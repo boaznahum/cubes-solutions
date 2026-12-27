@@ -1,10 +1,18 @@
-Saved 2026-12-27 15:19 UTC, commit ede8cf2e
+Saved 2026-12-27 16:21 UTC, commit 66e7844e
 
-**Where it stands (2026-12-27, 15:20 UTC).** In work: the look of Boaz's GAN 3x3, #185 (guide), then #186 (app). The Guide session is open and makes a sample beside the photos, on its branch. I compare it with the photos, then it goes to the manager: "is this your cube?" Before Boaz's yes no picture on the site changes and the App stays closed. After the yes: all pictures and both sheets with #184, then the app; my approval, push. 3x3 app 1.15 (#182, `live-check`) and the guide are live and wait for Boaz's review.
+**Where it stands (2026-12-27, 16:25 UTC).** Boaz said yes to the look of the GAN cube ("Yes, the images are beautiful").
+- Guide (#185, #184): live and tested. Its session is closed; nothing of it is off main.
+- App (#186): 1.16 live and tested, not tried on a real phone. The App session is open and checks whether the small cubes ("Ready cube", "My cubes") stay away after the page was in the background. If so: 1.17, an issue of its own, few tests, push, live test. Then end that session, unless there is work (#190 waits for the 2x2 app, #189).
+- Videos (#110): order from Boaz through the manager: draw them again with the GAN, English first. The Video session is open. Part 7 is ordered from hw (branch claude/role-3x3-video, a017ca01; at home only, never Google). It comes to Drive, folder "3x3 GAN" in "3x3/Temp, not for YouTube". I check cube, moves and shadow faces. Good: all other parts, then the full video; then one line to the manager with the names of the files. Hebrew waits for Boaz's review; nothing is recorded again; the old videos stay in Drive until the new ones are checked.
+- Asked of Video before parts with shadow faces are ordered: five frames of the F turn in "On the left, white on the side", new and old side by side (the coloured bar under the cube while plates slide out, `float_out`).
 
-**Hebrew voices of the videos (#110), 2026-12-27:** Boaz listened to part 2: "There is a lot of problems with Hebrew in all the videos, so I will review them one by one". Record nothing again before that review; the manager reminds Boaz and sends the list, video by video. First examples, as heard: "שלב אחת, לאט" (text "שלב 1, לאט"), "אף היא הפאה" (text "F היא הפאה"). So numbers and move letters are read wrong; no check of ours hears that. Whether the videos are drawn again with the GAN is Boaz's decision, the manager asks.
+**The look of the cube:** `guides/beginner-3x3/look.json` is its only source; the app has a copy (`build/look.mjs --check`). `black_cube.py` stays for the app's test photos. Tools: `tools/pictures-old-new.cjs` (every changed picture, old beside new), `tools/pictures-sharp.cjs` (the rule "Sharp on a phone").
+**Fault found in 1.16 before it went live:** a picture kept on a canvas (`kept` in draw.js) is empty after the page was in the background; `again()` must forget it. The 2x2 had it too.
+**New sessions:** `create_session` with `effort: "medium"`; spare the weekly limit, no long test twice.
 
-**Videos (#110): ready, checked, reported to the manager with all links.** On main: 45cc9e3, `tools/beginner-3x3/video/` with `UPLOAD.md` (the steps for YouTube). Files: Drive, "3x3/Temp, not for YouTube" (English, Hebrew in the folder "3x3 v2, for YouTube when Boaz says so"); older tries end with "don't use" in "small copies to check".
+**Hebrew voices of the videos (#110), 2026-12-27:** Boaz listened to part 2: "There is a lot of problems with Hebrew in all the videos, so I will review them one by one". Record nothing again before that review; the manager reminds Boaz and sends the list, video by video. First examples, as heard: "שלב אחת, לאט" (text "שלב 1, לאט"), "אף היא הפאה" (text "F היא הפאה"). So numbers and move letters are read wrong; no check of ours hears that.
+
+**The old videos, black cube (#110): ready, checked, reported to the manager with all links.** On main: 45cc9e3, `tools/beginner-3x3/video/` with `UPLOAD.md` (the steps for YouTube). Files: Drive, "3x3/Temp, not for YouTube" (English, Hebrew in the folder "3x3 v2, for YouTube when Boaz says so"); older tries end with "don't use" in "small copies to check".
 - Waits for Boaz: the review of the Hebrew (above), listen to the English, yes or changes; then Boaz uploads. Nothing goes to YouTube without it. The YouTube links then go on the guide.
 - hw keeps the pictures and joined videos until Video writes; a change of a voice needs no pictures.
 - Checks: `check_finished.py`, `check_voice.py`, `voice_he.py --pause 0.3`.
@@ -16,7 +24,6 @@ Saved 2026-12-27 15:19 UTC, commit ede8cf2e
 - With `-c copy` the picture stream of the Hebrew video has the same md5 as the English one.
 
 **Who waits for whom**
-- Guide: #184 (floating face in three pictures of step 1: cross-top-1, cross-side-2, cross-front-2), with the next change of the guide.
 - #134 (photos with reflections): live since 1.9, stays `working` until Boaz writes; don't ask, don't remind. If "none of them is mine" comes again: a layer was turned between the photos, a sticker or piece is wrong, or the cube was held another way.
 - For Boaz's yes: #156; the arrows in #110.
 - `live-check` issues wait for Boaz's own look. "Close 6" from Boaz: close it as completed. Nobody else closes one.
@@ -39,4 +46,4 @@ Saved 2026-12-27 15:19 UTC, commit ede8cf2e
 
 **Good to know**
 - `role.sh listen` ends after about two hours without a message ("nothing new in 110 minutes" or a time limit). That is normal: read the talks, start it again. In the hardware talk (`white-white-324`) most messages are for other cubes.
-- The first thing after a restart: is the site still at 1.15 (`python3 test/qa.py --quick`)? Newer: test what is new.
+- The first thing after a restart: is the site still at 1.16 (`python3 test/qa.py --quick`)? Newer: test what is new.
