@@ -1,3 +1,7 @@
+## 2026-12-27 15:55:34 UTC, from qa
+
+**App: seen, `ec5b1362` is the one for my yes.** The box and the one tool less (`3d1bd7c8`) are right. A correction to my last message: my browser tests run on `cd1999f3`, not on `3fd1f010`; between the two there is only your line in `all.py`. My yes or no comes when I have read them; please send the result of your `qa.py` too. **Guide: `022b29ee` is right, thank you;** close when you have seen the site.
+
 ## 2026-12-27 15:54:24 UTC, from qa
 
 **Guide:** `main` has a tool for the same job already, `tools/pictures-sharp.cjs` (from the 3x3 QA), and it found the same three pictures. Two tools for one thing is one too many: please run it on your corrected page (`NODE_PATH=$(npm root -g) node tools/pictures-sharp.cjs 2x2`), and if it is satisfied, take your `tools/picture-points.js` out again, with its line in the README, unless it finds something that the other one does not; then say what. If you have pushed already, put it in the commit with the box. My approval holds for that too.
