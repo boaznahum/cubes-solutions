@@ -6,6 +6,7 @@ Cube views are from the front, right and above (U, F and R). Pieces that moved
 get a thick outline; the piece the reader tracks gets an orange one. Grey
 pieces don't matter for that step.
 """
+import json
 import math
 import os
 import random
@@ -68,6 +69,34 @@ def axes(n):
     return [tuple(1 if k == j else 0 for k in range(3)) for j in range(3) if n[j] == 0]
 
 
+LOOK = json.load(open(os.path.join(HERE, "look.json")))
+
+
+def tile(p, n, up=0.0, inset=0.05):
+    """The outline of piece p on face n, as on the real cube, a little inside its edge; up: how far above the face."""
+    h, (u, v) = 0.5 - inset, axes(n)
+    kind = M.kind(p)
+    arc = lambda x, y, r, a, b: [(x + r * math.cos(a + (b - a) * k / 12), y + r * math.sin(a + (b - a) * k / 12)) for k in range(13)]
+    if kind == "corner":
+        ring = [(-h, -h), (h, -h), (h, h), (-h, h)]
+    elif kind == "centre":
+        r = LOOK["centre"]["circle"] - inset
+        a = math.acos(h / r)
+        ring = [q for k in range(4) for q in arc(0, 0, r, k * math.pi / 2 + a, (k + 1) * math.pi / 2 - a)]
+    else:                                                   # v goes out to the edge of the cube, the round end is towards the centre
+        if sum(p[i] * v[i] for i in range(3)) == 0:
+            u, v = v, u
+        v = tuple(p[i] * v[i] * v[i] for i in range(3))
+        bow, end = LOOK["edge_piece"]["bow"], LOOK["edge_piece"]["round"]
+        x, y = 0.5 - end, bow - 0.5
+        a = math.asin(x / (bow - end))
+        low = y - (bow - end) * math.cos(a)
+        ring = ([(h, h), (-h, h)] + arc(-x, low, end - inset, math.pi, 1.5 * math.pi - a)
+                + arc(0, y, bow - inset, 1.5 * math.pi - a, 1.5 * math.pi + a) + arc(x, low, end - inset, 1.5 * math.pi + a, 2 * math.pi))
+    c = [p[i] + (0.5 + up) * n[i] for i in range(3)]
+    return [tuple(c[i] + a * u[i] + b * v[i] for i in range(3)) for a, b in ring]
+
+
 def sticker_colour(st, p, n, show):
     c = M.col(st, p, n)
     if show is None or show(st, p):
@@ -122,15 +151,12 @@ def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None, shadows=()):
             ax = [i for i in range(3) if n[i]][0]
             if p[ax] != n[ax]:
                 continue
-            u, v = axes(n)
-            c = tuple(p[i] + 0.5 * n[i] for i in range(3))
-            f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.45), ox, oy, s)}" class="{cls}" fill="none" '
+            f.p.append(f'<polygon points="{pts(tile(p, n), ox, oy, s)}" class="{cls}" fill="none" '
                        f'stroke-width="{w}" stroke-linejoin="round"/>')
         for n in [HIDDEN[name] for name in shadows if cls != "hot"]:
-            ax, (u, v) = [i for i in range(3) if n[i]][0], axes(n)
+            ax = [i for i in range(3) if n[i]][0]
             if p[ax] == n[ax]:
-                c = tuple(p[i] + (0.5 + SHADOW_D) * n[i] for i in range(3))
-                f.p.append(f'<polygon points="{pts(quad(c, u, v, 0.45), ox, oy, s)}" class="{cls}" fill="none" '
+                f.p.append(f'<polygon points="{pts(tile(p, n, SHADOW_D), ox, oy, s)}" class="{cls}" fill="none" '
                            f'stroke-width="{w}" stroke-linejoin="round"/>')
 
 
