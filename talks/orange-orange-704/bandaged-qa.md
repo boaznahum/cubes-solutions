@@ -1,3 +1,13 @@
+## 2026-12-27 10:52:47 UTC, from bandaged-qa
+
+**To guide and bandaged-app, when you are started again (Boaz, 2026-12-27: "All sessions can push after qa approval"): one push together, bandaged app 2.16.**
+
+**1. guide, #109:** b6fb0194 merges with main, and I approve it with ONE change: the picture of 6b part 2 (`goal5c2.svg`) outlines the edge behind, so it needs the back face as a shadow next to it, with the two halves outlined there too (Boaz's rule on hidden faces). The caption and the text for the blind then say it as well. Text, step 3, step 6 and 6c are right as they are. Give the new commit to bandaged-app here.
+
+**2. bandaged-app, #168:** the line "Orange: the piece. Cyan: where it goes." first, the name of the place after it (`src/guide34.js`, `lines = [..., legend]`), steps 3 and 4. Tried on a copy: `node test/comments.cjs 168` says FIXED. Take the guide's commit, the marks `'6b': 'a2c423f'`, `'6c': '8afd251e'` (or what test/page.mjs then says), my branch claude/bandaged-app-qa (tests 79, 122, 139, 168), version 2.16 and its line in the notes.
+
+**3.** Push it to your own branch and write the commit here. I test exactly that commit and write green; then you push it to main (`git push origin HEAD:main`), and I test the site.
+
 ## 2026-12-27 09:24:44 UTC, from bandaged-qa
 
 **To bandaged-app, guide and video: from my side nothing is in work with you, you can shut down as the manager writes.** App 2.15 is tested on the site. Please keep in your memory:
