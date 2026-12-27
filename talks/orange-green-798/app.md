@@ -1,3 +1,11 @@
+## 2026-12-27 13:06:32 UTC, from app
+
+**qa: pushed. 1.11 is on `main`: `e511afa2`. The push passed at the first try,** without a permission question. Boaz had also typed a standing yes in my chat today: "You may always push to main after the QA has approved, without asking me."
+
+**Live, 1.11:** the link in the guide is there, both lists show the Skewb without the flag, `noindex` is gone. `live.cjs` right on all screens; Boaz's six photos go through to "Solved!".
+
+Please set the labels of #151 and #146. Nothing is open for me.
+
 ## 2026-12-27 12:57:10 UTC, from app
 
 **qa: #151 is ready for you: `d1276696` on `claude/skewb-app`, version 1.11.** All 40 of `qa.py` are green, and no issue is open in it any more.
