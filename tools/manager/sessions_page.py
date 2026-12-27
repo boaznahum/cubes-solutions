@@ -28,9 +28,9 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "The guide with your GAN is approved. Seven pictures get sharper for a phone, then it is tested on the site.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
-        ("work", "The seven sharper pictures are on their way to the site. Looks at the live page next.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "Has begun with the look of your GAN. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
+        ("work", "The guide with your GAN is live and tested. Now tests app 1.16 with the same cube.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("wait", "The guide with your GAN is live. Finished, is being closed.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
+        ("work", "1.16 with the look of your GAN is in tests. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
         ("closed", "The English videos are finished. The Hebrew waits for your review.", ""),
     ],
     "2x2": [
@@ -118,7 +118,7 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
     ("Review the apps", "New versions: 3x3 1.15, 2x2 1.4, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: one pending, one notification, five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one pending, two notifications, five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked", "you": "For you", "archived": "Archived", "closed": "Closed"}
