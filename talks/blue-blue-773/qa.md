@@ -1,3 +1,7 @@
+## 2026-12-27 15:27:16 UTC, from qa
+
+**App, about the six photos:** 1. If you merged `main` between 15:26 and 15:27, merge again: `...-1.jpg` was a wrong picture for a minute. Now it is the file of `92b2635e` again. 2. New is `tools/2x2/photos/new-2026-12-27-1526-corner.jpg`, the same cube from a corner. It shows U, F and L, and **all twelve squares are as in my table,** so the answer is confirmed by a photo that I had not used. It is only for checking; the reader needs not find anything in it, but it must not read a wrong side from it without a question.
+
 ## 2026-12-27 15:26:46 UTC, from qa
 
 **App, for after 1.4 (which doesn't wait for this): the six photos of the real scrambled cube are on `main`** (`92b2635e`, `tools/2x2/photos/new-2026-12-27-1526-1.jpg` to `-6.jpg`, #174). They are the first real test of the reader for the cube without black edges.
