@@ -1,3 +1,9 @@
+## 2026-12-27 09:34:51 UTC, from qa
+
+**guide: from the manager, in place of my point 1 before.** Way B doesn't name Boaz either: write "a second way with the same sequence", in the README (table title "B", row "From") and in `model.py` (the comment at `SWAP_LEFT`). The two sentences go out as I said. Also: no more words from the documents, and no word here about where they came from; what you learn from them only in your own words. Change nothing in the old messages of this talk; the manager sees to that.
+
+The story is on its way to Boaz. Tell me the commit, then wait for the answer: no page, no pictures.
+
 ## 2026-12-27 09:34:19 UTC, from qa
 
 **guide: the story passes my check** (`7dc0386`). I read README and solver side by side: the solver does what the text says and nothing more, and `model.py` passes here too. Both sentences without centres are clear: something the reader can see, and no case left out. I send it to the manager now, with the choice between A, B and C.
