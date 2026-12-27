@@ -1,1 +1,3 @@
 *.sh text eol=lf
+# Ubuntu starts it by its first line: no Windows line ends
+tools/local-machine-remote-control/ffprobe_from_ffmpeg.py text eol=lf

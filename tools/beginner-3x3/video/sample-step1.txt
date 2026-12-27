@@ -1,0 +1,22 @@
+# The sample of the new videos, to see before the rest is drawn (#110): shadow faces and turns, about 20 seconds.
+# "White and green" of part2-step1-v2.txt, word for word: its cubes and its voice are used again there.
+
+voice Umbriel
+solve solve-v2.txt
+speed 1.2
+
+title At the back, white at the back
+show solve y2 F' y' U' R U y'
+outline white green
+wait 1
+shadows back
+text The face that floats beside the cube is its back,|as if we could look through the cube.
+outline white green
+wait 1
+picture cross-back-1 white green
+text Green is on the right face,|and white is at the back.
+wait 1
+text The same idea: the top to the edge, the edge in, the top back.|Only the right face turns the other way.
+do U' R' U
+text Three edges are in place.
+wait 1

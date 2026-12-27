@@ -2,6 +2,7 @@
 
     set PYTHONUTF8=1
     python make_real_pc.py OUTDIR part1-story part2-step1 ...      # one video after the other, in this order
+    python make_real_pc.py OUTDIR --join part1-story-v2 ...        # only put together: stops when a cube picture is missing, draws nothing
     python make_real_pc.py OUTDIR --setup                          # once: what the Ubuntu side needs, into OUTDIR\\wsl-lib
 
 Windows draws the cubes with the card (realistic.py, 3 runs at once); WSL's Ubuntu puts the video together (make.py). The
@@ -55,6 +56,12 @@ def make(part):
     if os.path.exists(done):
         return say(part, "is there already")
     start = time.time()
+    if "--join" in sys.argv:
+        n = subprocess.run([sys.executable, "realistic.py", part + ".txt", CUBES, "--half", "--count"], cwd=HERE, capture_output=True,
+                           text=True, env={**os.environ, "PYTHONUTF8": "1"})
+        say(part, n.stdout.strip() or n.stderr[-300:])
+        if " 0 missing" not in n.stdout:
+            sys.exit(f"{part}: stopped, nothing was drawn")
     say(part, "drawing")
     for p in [pictures(part, (f"{i}/{RUNS}",)) for i in range(RUNS)]:
         p.wait()
@@ -80,6 +87,6 @@ if __name__ == "__main__":
         setup()
     else:
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)     # stay awake until this program ends
-        for name in sys.argv[2:]:
+        for name in [a for a in sys.argv[2:] if a != "--join"]:
             make(name)
         say("all done")

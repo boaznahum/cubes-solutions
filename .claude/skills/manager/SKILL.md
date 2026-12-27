@@ -24,28 +24,42 @@ First: `bash tools/role.sh who` (nothing printed = this session has no role yet)
 
 Run by the manager. Another session tells Boaz to say it to the manager, or does only step 2 for itself.
 
-1. **Which cube?** If Boaz didn't say it: ask with buttons.
+**One session or a group: every one of them updates its status in its own chat, as its last message** (Boaz, 2026-12-27: "when I asked to shut down someone or a group they all should update the status, fix the skill"). Boaz opens the chat and reads that message; what the page or the manager says doesn't replace it.
+
+- It holds for every shutdown: one role, a cube, "all closed sessions", an idle one (part F).
+- **A session that is closed already is no exception.** Its last message is old or not in the form of step 2, point 5: `unarchive_session`, then `send_message`: "You have ended and stay ended. Take no role, start no listener, change nothing. Check with `git diff --stat origin/main...origin/claude/role-ID` and write only your new last message:" and the form. Read it, then `archive_session` again.
+- **What it says must stay true.** Something of it changes after the closing (its last bit goes on main, say): let it write a new one, the same way.
+- Order: the message is there and right (`list_events`, kinds `result`), then `archive_session`, then the page "Cube sessions".
+
+1. **Which sessions?** If Boaz didn't say it: ask in the chat.
 2. Send each session of that cube, QA first, this message (`send_message`, its id is in `role.sh list`; **refused, for whatever reason, or no answer in 10 minutes: at once `tools/talk.sh send` in its talk**, without asking Boaz and without a box to paste, Boaz, 2026-12-27):
 
    > From the manager: Boaz wants to end the sessions of CUBE and start them again. Prepare to shut down now. You are the role ID.
    > 1. Stop at a clean point and begin nothing new. Stop what runs in the background, **but not `role.sh listen`: keep it running until you are archived.**
    > 2. Commit everything, on whatever branch you are; then `git fetch origin main && git merge origin/main`.
    > 3. `bash tools/role.sh down < memory.md`: it pushes your work to the branch of your role, keeps your memory for the next one, and says that you are ready. In the memory: what is in work and how far, what waits for whom, how to test, what was tried and didn't work, what Boaz said that stands nowhere else. Files that are only in your container: how to make them again. Short, and nothing private: the branch is public.
+   > 4. **Nothing may be left that is not on main** (Boaz, 2026-12-27: "not on main is not empty"): `git diff --stat origin/main...HEAD` is empty. Finished and small: push it now, after the QA's yes. Old pictures and trials that nobody needs: take them off the branch. Half done: it isn't ready; write NOT READY and what is missing.
+   > 5. Your last message, in your own chat, has this form:
+   >    **READY FOR SHUTDOWN** (or **NOT READY**, and why)
+   >    Not on main: nothing.
+   >    In work: nothing.
+   >    For Boaz to look at, any time, it doesn't stop the closing: #7, #8.
    > "this session has no role": first `bash tools/role.sh take ID`. Answer me only if it can't be done.
 
 3. `bash tools/role.sh ready CUBE` in the background: it ends when all are ready. Look at the list: is each memory there, and good enough for somebody who knows nothing?
-4. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each. The server refuses one ("trusted device"): only Boaz can archive that one, in the app (⋯, Archive); give the link, and `free` it after.
+4. Each one must have written its status, in the form of step 2, point 5, as the last message in its own chat; read it with `list_events`. Missing, or not true any more: it writes it again, before anything is closed. Approved work is on `main`: `git diff --stat origin/main...origin/claude/role-ID` must be empty; something there: not ready, however small, and it is not closed. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each. The server refuses one ("trusted device"): only Boaz can archive that one, in the app (⋯, Archive); give the link, and `free` it after.
 5. Start the cube again: part C.
 
 **A session that is open always listens to the git inbox** (Boaz, 2026-12-27: "If it's blocked by Claude or Anthropic, it should be used the Git inbox. Why I need to repeat it again and again?"). On that day the manager's own text told the bandaged App and Guide to stop listening, and Boaz hadn't archived them: they were open, `send_message` was refused, and the inbox reached nobody. So the listener ends only with the session.
 
 ## C. Start the sessions of a cube
 
-Run by the manager, after part B or when Boaz says "start the 3x3". **You open the sessions, not Boaz** (Boaz, 2026-12-27: "it is part of the skill").
+After part B, or when Boaz says "start the 3x3". Boaz opens no session (2026-12-27: "it is part of the skill"). **The manager opens only the QA; the QA opens its Guide, App and Video** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"). So each session stands under the one that leads it, also in the list of the Claude app: a session belongs for good to the one that made it.
 
-1. `bash tools/role.sh list CUBE`. Every one of the four roles that has no session gets one **when its work begins**: the QA always, Guide, App and Video only if there is work for them now. A session that only waits takes one of about 20 places, and Boaz then gets the warning "too many tasks" (2026-12-27). Never a second session for a role that is "working".
-2. `create_session` for each, the QA first: this repository, the title of the role, and as prompt only the sentence "You are the 3x3 QA" (app, guide, video).
-3. At once give Boaz the links to all of them, tappable, each on its own line.
+1. `bash tools/role.sh list CUBE`. A role that has no session gets one **when its work begins**: the QA always, Guide, App and Video only if there is work for them now. A session that only waits takes one of about 20 places, and Boaz then gets the warning "too many tasks" (2026-12-27). Never a second session for a role that is "working".
+2. **The manager:** `create_session` for the QA: this repository, the title of the role ("3x3 QA"), and as prompt only the sentence "You are the 3x3 QA". Is the QA there already: nothing to open. Then write to it which of its team have work now, and that it opens them itself.
+3. **The QA:** when it has its role, `create_session` for each of its team that has work: this repository, the title of the role ("3x3 app"), as prompt only "You are the 3x3 app" (guide, video). Then it sends the manager the links in one message. A start is refused: it tells the manager, who makes a place (part F). The manager doesn't open them in its stead.
+   Then the manager gives Boaz the links to all of them, tappable, each on its own line.
 4. Look at `role.sh list CUBE` until every role is "working" with its new session, and until each has reported: the QA to you, the others to the QA in the talk. Then the proof, part D.
 
 ## D. The proof that they reach each other
@@ -68,18 +82,25 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 **"Session list", "session status", "which sessions are there", "what is everybody doing"** (Boaz, 2026-12-27: "when asked session list update the artifact"): the manager brings the page **"Cube sessions"** up to date and gives its link, no table in the chat.
 
 1. Look: `bash tools/role.sh list`, `list_sessions`, the newest messages of the talks.
-2. `tools/manager/sessions_page.py`: change `STAMP` (Boaz's time), `ROWS`, `OTHERS` and `TODO`. "For you" only when Boaz must answer in that very chat: it looks like a link and opens the chat (Boaz, 2026-12-27). A session that has finished is "Idle", also when its guide or app waits for a review: the review stands in `TODO`.
+2. `tools/manager/sessions_page.py`: change `ROWS`, `OTHERS`, `OLD` and `TODO`; the time is written by itself. "For you" only when Boaz must answer in that very chat: it looks like a link and opens the chat (Boaz, 2026-12-27). A session that has finished is "Idle", also when its guide or app waits for a review: the review stands in `TODO`. A session that you have archived is **"Archived"** (Boaz, 2026-12-27: "change the state for archived"; before: "Ready to delete"), a link to its chat; look with `get_session`, `session_status` must say ARCHIVED. One that has ended but is not archived is "Idle", never "Archived". It stays so until Boaz has deleted it (`get_session`: not found); then "Closed". Older ended ones stand in `OLD`.
 3. `python3 tools/manager/sessions_page.py OUT.html`, then `node tools/manager/sessions_shot.cjs OUT.html OUTDIR` when the look has changed.
 4. Put it on **the same artifact** (`publish_files` with its slug and `base_version`), so the link stays. The slug is in the manager's memory, with the other private links, never in git.
 5. In the chat: how many work, wait, need Boaz and are closed; the link at the bottom.
+
+**Every ten minutes, without being asked** (Boaz, 2026-12-27: "update the artifact every ten minutes and make sure it is always available for me"):
+
+- `bash tools/manager/page_timer.sh` always runs in the background (timeout 7200000), beside `role.sh listen`; one of each, never two. After a clear or a restart: start both again.
+- It wakes you when something moved in the last ten minutes. Then: correct the rows, points 2 to 4, start it again. Nothing moved: the page is still true, and it stays silent.
+- Such a turn is not news for Boaz: one line in the chat at most, with the queue line.
+- The page is always at the same address, and it is pinned in Boaz's sidebar on claude.ai. Its link stands at the bottom of every message to Boaz that reports something.
 
 ## F. Places: only so many sessions run at once
 
 Seen on 2026-12-27: with about 20 cloud sessions open, a new one is made but not started ("its start was refused for a limit").
 
 1. **An idle session is closed, without asking Boaz** (Boaz, 2026-12-27: "shutdown any idle"). Idle: nothing in work, nothing running, it only listens or waits for an answer. Look for them before you start a team, and when a start was refused. Its memory brings it back in a minute.
-2. The message of part B, step 2, with this in front: "If something is in work or running at this moment, don't shut down: answer me in one line what it is." Only a session that is itself "ready to end" is closed; no "go" from Boaz is needed for these. Look first: the memory is there, and the branch of the role is at the commit that the memory names. Then `archive_session`, `role.sh free ID`.
+2. The message of part B, step 2, with this in front: "If something is in work or running at this moment, don't shut down: answer me in one line what it is." Only a session that is itself "ready to end" is closed; no "go" from Boaz is needed for these. Look first: the memory is there, nothing of the branch is missing on `main`, and the last message in its chat is the status of part B. Then `archive_session`, `role.sh free ID`.
 3. Stay open: you, `hw`, and the QA of each cube that is in work.
-4. **When work comes for a closed role, start it again** (part C, for that role alone) before you or its QA write to it. Tell the QA which of its team are closed: it asks you when it needs one.
+4. **When work comes for a closed role, start it again** (part C, for that role alone) before anybody writes to it: a QA you, one of its team its QA. Tell the QA which of its team are closed.
 5. A session that was made but not started: don't make a second one. When there is a place, send it one message; it starts, with its first prompt.
 6. Not enough places after that: ask Boaz which cubes to work on now (Boaz, 2026-12-27: "let's choose only two cubes to work on"), and close the teams of the others with part B.
