@@ -35,6 +35,8 @@ python3 test/colours.py DIR OUT.png               # after these two: the colour 
 
 **To do, from the common page** ([the features](../HOW-TO-MAKE-AN-APP.md#the-features), column "polaris app"): all that comes with the steps, and one thing that this part needs already: a reload loses the reader's cube, the other apps keep it.
 
+**Too slow a phone** (seen in `moving()` of `src/app.js`): the picture gets coarser when it takes 45 to 1000 ms, but not when it takes longer than a second. Such a phone would need it most.
+
 Two things that look like faults and aren't:
 
 - Single dark dots along the hairline between a leaf and its corner, in a picture of 800 points or less: the hairline is thinner than a point there. The page draws at least 2 points for each of the screen's, and in twice the size they are gone.
