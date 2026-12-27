@@ -131,7 +131,9 @@ def fitted(text, voice, room):
         if speed > FASTEST:
             LONG.append(f"too long ({length:.1f} s for {room:.1f} s), shorten it: {text}")
             break
-        path, length = speak(text, voice, speed)
+        faster = speak(text, voice, speed)
+        if faster[1] < length:           # Google sometimes says the same words much slower: then the next speed
+            path, length = faster
     return path, length, speed
 
 

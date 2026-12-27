@@ -493,7 +493,7 @@ All four match.
 כולן מתאימות.
 
 First, turn the top until the right edge matches.|Then look at the back.
-סובבו את העליונה, עד שהימנית מתאימה.|הסתכלו מאחור.
+סובבו עד שהצלע הימנית מתאימה,|והסתכלו מאחור.
 
 The edge for the back is on the left.|So turn the top once, do the swap, and turn the top back.
 הצלע האחורית משמאל.|אז העליונה פעם אחת, ההחלפה, והעליונה חוזרת.
@@ -732,7 +732,7 @@ White is in front. We know this case.
 הלבן מקדימה: מקרה מוכר.
 
 The top to the edge, the edge in, the top back.
-המקום לצלע, הצלע פנימה, והעליונה חוזרת.
+המקום לצלע, הצלע נכנסת, העליונה חוזרת.
 
 At the back again, but now white is on the right face.
 שוב מאחור, אבל עכשיו הלבן בפאה הימנית.
