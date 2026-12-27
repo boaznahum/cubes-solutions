@@ -7,7 +7,7 @@ Mixed up, it looks like this.|We bring it back one layer at a time.
 כשהיא מעורבבת, היא נראית כך.|נחזיר אותה למקום, שכבה אחרי שכבה.
 
 Each face has a centre. It tells you|the colour of that face.
-לכל פאה יש מרכז:|הוא הצבע של הפאה.
+לכל פאה יש מרכז,|והוא קובע את צבעה.
 
 Edges have two colours.
 לצלעות יש שני צבעים.
@@ -439,7 +439,7 @@ The yellow cross is there.
 הצלב הצהוב נמצא.
 
 Now the sides of the four edges. The round dots are the centres.|Each edge must match the dot next to it.
-עכשיו צדי הצלעות. העיגולים הם המרכזים.|כל צלע צריכה להתאים לעיגול שלידה.
+עכשיו הצדדים. העיגולים הם המרכזים.|כל צלע צריכה להתאים לעיגול שלידה.
 
 Turn the top, until the edge on the right matches its centre.
 סובבו את העליונה, עד שהצלע הימנית מתאימה.
