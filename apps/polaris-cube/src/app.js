@@ -1,0 +1,65 @@
+// The page: its first line, the menu, the cube and its buttons. What the buttons do is in live.js, how the pieces move in cube.js.
+import { menu } from '../../shared/menu.js';
+import { CORNERS, nameOf, on, solved, step as move } from './cube.js';
+import { GUIDE } from './guide.js';
+import { Live } from './live.js';
+import { ABOUT, NOTES } from './notes.js';
+import { PACE } from './pace.js';
+import { VERSION } from './version.js';
+
+if (history.state?.again) history.replaceState(null, '');
+const $ = id => document.getElementById(id);
+$('version').textContent = VERSION;
+menu({ version: VERSION, notes: NOTES, ...ABOUT });
+
+const canvas = $('cube'), { yaw, pitch } = GUIDE.clips.stars, view = { yaw, pitch }, OPEN = { kind: 'all', what: 60 }, CLOSE = { kind: 'all', what: -60 };      // view: from where we look; first as in the clips, then as the finger turns it
+let render = null, pose = null, live = null, fine = 3, before = 0, finger = null;      // fine: at most so many points of the picture for one of the page; less on a slow phone, while something moves; finger: the one that turns the whole cube
+let chosen = 'URF';      // the corner that the buttons mean, named as the cube is held now
+const size = () => { const { width, height } = canvas.getBoundingClientRect(); return { width, height, one: Math.min(width, height) / 3.55 }; };      // 3.55: the turned half fits in it too
+/** Where a corner is on the page, and how near to the eye. */
+const spot = c => { const { width, height, one } = size(), [x, y, z] = on(render.camera(view.yaw, view.pitch), c); return { x: width / 2 + x * one, y: height / 2 - y * one, z, one }; };
+/** Draws the cube as big as its place on the page; on a screen with large points twice as fine, so its edges are smooth. */
+function show(now = pose) {
+  pose = now; if (!render) return;
+  const { width, height, one } = size(), k = Math.min(Math.max(devicePixelRatio || 1, 2), live?.busy || finger ? fine : 3), w = Math.round(width * k), h = Math.round(height * k); if (!w || !h) return;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  render.draw(canvas, pose, { ...view, scale: one * k, x: w / 2, y: h / 2 });
+  const { x, y, z } = spot(CORNERS.find(c => nameOf(c) === chosen)), g = canvas.getContext('2d');      // the ring on the chosen corner; behind the cube it is faint and broken
+  g.globalAlpha = z < -.2 ? .45 : 1; g.setLineDash(z < -.2 ? [one * .1 * k, one * .09 * k] : []);
+  for (const [colour, line] of [['#fff', 6], ['#8a2be2', 3.5]]) { g.beginPath(); g.arc(x * k, y * k, one * .2 * k, 0, 7); g.lineWidth = line * k; g.strokeStyle = colour; g.stroke(); }
+  g.globalAlpha = 1; g.setLineDash([]);
+}
+/** While something moves: too few pictures in a second? Then coarser ones. */
+function moving(now) { const t = performance.now(); if ((live?.busy || finger) && t - before < 1000 && t - before > PACE.slowFrame) fine = Math.max(1, fine * .85); before = t; show(now); }
+const can = s => live.can(s), step = (kind, back) => ({ kind, what: (kind === 'twist' ? chosen.toLowerCase() : chosen) + (back ? "'" : '') });
+function changed() {
+  if (!live) return; const open = live.last.open;
+  $('all').textContent = open ? 'Twist every corner back half a click' : 'Twist every corner half a click'; $('all').className = open ? '' : 'go';
+  for (const id of ['turn', 'turnBack', 'twist', 'twistBack']) $(id).setAttribute('aria-disabled', !open); $('undo').disabled = !live.canUndo;
+  const text = open ? 'Tap a corner, then turn or twist it.\nSwipe the cube to see all its sides.' : 'In the cube shape nothing turns. First twist every corner half a click.'; if ($('say').innerText !== text) $('say').innerText = text;
+  if (!live.busy && !finger) show();      // at rest: as fine as it can be
+}
+try {
+  render = await import('./render.js'); render.scene();
+  live = new Live({ ms: s => GUIDE.seconds[s.kind] * 1000 * (s.kind === 'cube' ? Math.abs(s.what) / 180 : 1), show: moving, changed }); globalThis.polaris = Object.assign(live, { view });      // for the tests: state() and from where we look
+  const open = move(solved(), OPEN).next;      // the difference between the two words: each in the middle of its movement, what stays is pale
+  for (const kind of ['turn', 'twist']) { const c = $(kind + 'Shown'), { at, moving: mine } = move(open, { kind, what: kind === 'turn' ? "URF'" : "urf'" }), n = c.width = c.height = 192; render.draw(c, at(.5), { yaw, pitch, scale: n / 3.55, x: n / 2, y: n / 2, pale: q => !mine.includes(q) }); }
+  const press = { all: () => live.do(can(OPEN) ? OPEN : CLOSE), left: () => live.do({ kind: 'cube', what: -90 }), right: () => live.do({ kind: 'cube', what: 90 }), turn: () => live.do(step('turn')), turnBack: () => live.do(step('turn', true)), twist: () => live.do(step('twist')), twistBack: () => live.do(step('twist', true)), undo: () => live.undo(), scramble: () => live.scramble(), reset: () => { Object.assign(view, { yaw, pitch }); live.reset(); } };
+  const look = () => { const e = $('say'); e.className = ''; void e.offsetWidth; e.className = 'look'; };      // a switched-off button answers too: the sentence that says what comes first shows itself
+  for (const [id, f] of Object.entries(press)) $(id).onclick = () => { if (f() === false) look(); };
+  const tap = e => {      // the corner nearest to the finger; of two on the same place the one in front
+    const r = canvas.getBoundingClientRect(), far = c => { const p = spot(c); return Math.hypot(p.x - e.clientX + r.left, p.y - e.clientY + r.top) / p.one - p.z * .12; };
+    const near = CORNERS.filter(c => spot(c).z > -1).sort((a, b) => far(a) - far(b))[0]; if (far(near) < .75) { chosen = nameOf(near); show(); }
+  };
+  let asked = 0;      // the cube is drawn once for each picture of the screen, however often the finger is reported
+  canvas.onpointerdown = e => { if (finger || e.button) return; finger = { id: e.pointerId, x: e.clientX, y: e.clientY, far: false }; canvas.setPointerCapture(e.pointerId); };
+  canvas.onpointermove = e => {
+    if (e.pointerId !== finger?.id) return; const dx = e.clientX - finger.x, dy = e.clientY - finger.y; if (!finger.far && Math.hypot(dx, dy) < 9) return;      // less is a tap
+    const turn = 180 / Math.PI / (size().one * 1.4); view.yaw -= dx * turn; view.pitch = Math.max(-88, Math.min(88, view.pitch + dy * turn)); Object.assign(finger, { x: e.clientX, y: e.clientY, far: true });      // the cube follows the finger
+    if (!live.busy) asked ||= requestAnimationFrame(() => { asked = 0; if (finger) moving(pose); });
+  };
+  const up = lifted => e => { if (e.pointerId !== finger?.id) return; const { far } = finger; finger = null; if (far) { if (!live.busy) show(); } else if (lifted) tap(e); };
+  canvas.onpointerup = up(true); canvas.onpointercancel = up(false);
+  changed(); new ResizeObserver(() => show()).observe(canvas);
+  document.addEventListener('picturelost', () => setTimeout(show, 500));      // the phone took the picture away: draw it again
+} catch (e) { console.warn(e); render = null; $('play').hidden = true; $('problem').textContent = "This browser can't draw the cube."; $('problem').hidden = false; }
