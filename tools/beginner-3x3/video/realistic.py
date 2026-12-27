@@ -18,12 +18,18 @@ from PIL import Image, ImageDraw, ImageFilter
 
 SIZE, SAMPLES = 700, 12                   # pixels and quality of one cube picture
 VIEW = 5.4                                # how many cubies wide that picture is (room for a turning corner)
+VIEW_FACES, SIZE_FACES = 10.6, 1374       # the same with shadow faces round the cube
 LOOK = 1                                  # raise it when the cube's look changes: all pictures are drawn again
+
+
+def view(key):
+    """How many cubies wide the picture of this cube is, and its pixels."""
+    return (VIEW_FACES, SIZE_FACES) if len(key) > 3 else (VIEW, SIZE)
 
 
 def file_of(folder, key):
     look = (LOOK, "pink") if any(s[3] for s in key[0]) else LOOK         # the outlined cubes were orange before
-    return os.path.join(folder, hashlib.sha1(repr((key, SIZE, SAMPLES, look)).encode()).hexdigest()[:16] + ".png")
+    return os.path.join(folder, hashlib.sha1(repr((key, view(key)[1], SAMPLES, look)).encode()).hexdigest()[:16] + ".png")
 
 
 @functools.lru_cache(48)
@@ -54,8 +60,9 @@ def shadow(im, ox, oy, s):
 
 
 def paste(folder, im, ox, oy, s, key):
-    shadow(im, ox, oy, s)
-    px = round(VIEW * math.sqrt(1.5) * s)
+    if len(key) < 4 or "bottom" not in key[3][0]:      # no table under it when the bottom face floats there
+        shadow(im, ox, oy, s)
+    px = round(view(key)[0] * math.sqrt(1.5) * s)
     c = loaded(file_of(folder, key), px)
     im.paste(c, (round(ox - px / 2), round(oy - px / 2)), c)
 
@@ -67,16 +74,19 @@ def cubes(pic, K):
             yield from cubes(p, K)
         return
     sc, move, part = pic.args
-    yield K.cube_key(sc["state"], sc["colour"], move, part, sc["new"])
+    yield K.cube_key(sc["state"], sc["colour"], move, part, sc["new"], sc["faces"], sc["far"])
     if sc["goal"] and "shows" not in sc["goal"]:
-        yield K.cube_key(sc["goal"]["state"], sc["goal"]["colour"], new=sc["goal"].get("new", ()))
+        yield K.cube_key(sc["goal"]["state"], sc["goal"]["colour"], new=sc["goal"].get("new", ()),
+                         faces=sc["goal"].get("faces", ()), far=K.FAR)
 
 
-def scene(R, K, stickers, move):
-    """The cube in Blender; returns set_part(how far the turn is)."""
+def scene(R, K, stickers, move, faces=False):
+    """The cube in Blender; returns set_part(how far the turn is). With shadow faces: they are there too, hidden, and
+    set_part(part, (names, how far out)) puts them in their places; draw() then draws them without the cube, and the cube
+    over them, as real3d_guide.py does: beside the cube they would lie in its shadow."""
     import bpy
     bpy.context.preferences.edit.use_global_undo = False
-    R.setup(VIEW, SIZE, SIZE)
+    R.setup(*((VIEW_FACES, SIZE_FACES, SIZE_FACES) if faces else (VIEW, SIZE, SIZE)))
     r = bpy.context.scene.render
     r.threads_mode, r.threads, r.use_persistent_data = "FIXED", 1, True
     c = bpy.context.scene.cycles           # half the time of Blender's own settings, and no difference to see
@@ -85,6 +95,7 @@ def scene(R, K, stickers, move):
     ax, layers, quarters = K.turn_of(move) if move else (0, (), 0)
     if os.environ.get("CUBE_GPU") == "1":
         c.device = graphics_card()
+        c.denoising_use_gpu = True         # the noise removal on the card too: much faster, the look stays (Polaris, 2026-12-26)
     turning = bpy.data.objects.new("turning", None)
     bpy.context.collection.objects.link(turning)
     body = R.material("body", R.BODY, 0.3, 0.15)
@@ -102,7 +113,8 @@ def scene(R, K, stickers, move):
         o = R.rounded([c - R.CUBIE for c in p], [c + R.CUBIE for c in p], body, 0.08)
         if p[ax] in layers:
             o.parent = turning
-    for p, n, colour, outlined in stickers:
+
+    def paste_on(p, n, colour, outlined, parent):
         made = [R.sticker(p, n, paint[colour or "grey"])]
         if outlined:                       # a pink frame round the sticker, standing out a little
             i = next(k for k in range(3) if n[k])
@@ -112,13 +124,38 @@ def scene(R, K, stickers, move):
                 if mat is ring:
                     made.append(R.rounded(lo, hi, mat, 0.02))
             made[0].location = R.turned([0.012 * k for k in n])
-        for o in made:
-            if p[ax] in layers:
-                o.parent = turning
+        for o in made if parent else ():
+            o.parent = parent
+    for p, n, colour, outlined in stickers:
+        paste_on(p, n, colour, outlined, turning if p[ax] in layers else None)
+    cube, ghosts = [o for o in bpy.data.objects if o.type == "MESH"], {}
+    bpy.context.scene["faces"] = bool(faces)
+    for p, n, colour, outlined in stickers if faces else ():      # a black plate, its stickers on the side towards the cube
+        g = ghosts.get((n, p[ax]))
+        if not g:
+            g = ghosts[n, p[ax]] = bpy.data.objects.new("ghost", None)
+            bpy.context.collection.objects.link(g)
+            i = next(k for k in range(3) if n[k])
+            lo, hi = [-1.485] * 3, [1.485] * 3
+            if i != ax:
+                lo[ax], hi[ax] = p[ax] - 0.5, p[ax] + 0.5
+            lo[i], hi[i] = sorted((1.5 * n[i], 1.62 * n[i]))
+            R.rounded(lo, hi, body, 0.001).parent = g
+        paste_on(tuple(c + 0.98 * k for c, k in zip(p, n)), tuple(-k for k in n), colour, outlined, g)
+    for o in cube:
+        o["cube"] = True
     axis = [0, 2, 1][ax]                   # Blender's name for the model's axis; its third one points the other way
 
-    def set_part(part):
-        turning.rotation_euler[axis] = quarters * math.pi / 2 * part * (-1 if ax == 2 else 1)
+    def set_part(part, out=((), 0)):
+        a = quarters * math.pi / 2 * part
+        turning.rotation_euler[axis] = a * (-1 if ax == 2 else 1)
+        for (n, layer), g in ghosts.items():
+            m = K.spin(n, ax, a if layer in layers else 0)
+            far = K.float_out(m, *out)
+            g.rotation_euler[axis] = turning.rotation_euler[axis] if layer in layers else 0
+            g.location = R.turned([far * k for k in m])
+            for o in g.children:
+                o["out"] = far > 0
     return set_part
 
 
@@ -144,7 +181,19 @@ def draw(path):
     import bpy
     r = bpy.context.scene.render
     r.filepath = path[:-4] + f".{os.getpid()}.part.png"
-    bpy.ops.render.render(write_still=True)
+
+    def picture(shown):
+        for o in bpy.data.objects:
+            if o.type == "MESH":
+                o.hide_render = not shown(o)
+        bpy.ops.render.render(write_still=True)
+        with Image.open(r.filepath) as im:
+            return im.convert("RGBA")
+    if bpy.context.scene.get("faces"):
+        behind = picture(lambda o: o.get("out", False))
+        Image.alpha_composite(behind, picture(lambda o: o.get("cube", False))).save(r.filepath)
+    else:
+        bpy.ops.render.render(write_still=True)
     os.replace(r.filepath, path)
 
 
@@ -160,11 +209,11 @@ def blender():
 def draw_all(folder, keys, K):
     R, groups, done = blender(), {}, 0
     for key in keys:
-        groups.setdefault(key[:2], []).append(key)
-    for (stickers, move), some in groups.items():
-        set_part = scene(R, K, stickers, move)
+        groups.setdefault(key[:2] + (len(key) > 3,), []).append(key)
+    for (stickers, move, faces), some in groups.items():
+        set_part = scene(R, K, stickers, move, faces)
         for key in some:
-            set_part(key[2])
+            set_part(*key[2:])
             draw(file_of(folder, key))
             done += 1
             print(f"cube {done} of {len(keys)}", flush=True)

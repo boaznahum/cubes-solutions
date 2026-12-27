@@ -13,3 +13,9 @@ A live Polaris Cube on the phone. Under construction: `PLAN.md`. The rules of al
 | `test/page.cjs` | The page and its menu on phone sizes |
 | `test/rests.py` | `src/cube.js` against the clips' `moves.py`, all 38 matrices after each step |
 | `test/look.cjs` | The live cube beside Blender's pictures of the clip |
+| `test/qa.py` | All tests at once, with `live` also the page on the site; `test/qa_last.json`: what was tested last |
+| `test/comments.cjs` | One test for each issue of the app |
+| `test/site.cjs`, `test/live.cjs` | The page as a reader sees it, on four screens |
+| `test/update.cjs` | A new version comes while a browser still keeps the old files |
+| `test/stress.py` | Many mixed cubes against `model.py`; `broken`: does it find crude mistakes? |
+| `test/one_voice.cjs` | Says so when a voice comes in without its test |
