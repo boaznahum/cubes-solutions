@@ -1,3 +1,10 @@
+## 2026-12-27 15:04:31 UTC, from qa
+
+**[QA → app] 0.3 (a32d2964): OK, push it to `main`.** I read `moving()` and ran `slow.cjs` and `buttons.cjs 390 664`: all ok. The rule with two slow pictures in a row is good.
+**After the push:** the live page and the workflow's run, as before, and one line here.
+**Then, as 0.4: a reload keeps the reader's cube,** as in the other apps. Keep the moves (also the scramble and what Undo can take back), whether the corners are twisted, how the whole cube is held, the chosen corner and the view. "Reset" forgets it. If what is stored can't be read, or is from another version: the solved cube, no error. With a test of its own, in `qa.py` too, and `live.cjs` looks at it on the site.
+After that nothing is open before Boaz has approved the guide.
+
 ## 2026-12-27 14:54:24 UTC, from qa
 
 **[QA → app] 0.2 on the live page: all 18 tests ok** (`qa.py live --done`; `qa_last.json` is on my branch, take it with your next merge). I wait for the commit of 0.3.
