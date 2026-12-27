@@ -144,7 +144,7 @@ if __name__ == "__main__":
     G.cube, G.Fig.save = cube, save
     G.OUT = tempfile.mkdtemp()                            # draw elsewhere, then copy
     for fn in (lambda: G.fig_notation(2, "notation.svg"), lambda: G.fig_notation(4, "notation-wide.svg"), G.fig_goals,
-               G.fig_step1, G.fig_step2, G.fig_step3):
+               G.fig_step1, G.fig_step2, G.fig_step3, G.fig_swap):
         fn()
     if COUNT:
         print(f"{len(DONE)} pictures, {len(CACHE)} different cubes to draw, {sum(bool(p) for _, p in CACHE)} of them with shadow faces")
