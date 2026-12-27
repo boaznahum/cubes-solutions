@@ -34,14 +34,14 @@ const server = http.createServer((q, r) => {
   const fitsScreen = async what => { const o = await p.evaluate(() => { const r = id => document.getElementById(id).getBoundingClientRect(), c = r('cube'), b = r('bar'), s = r('subtitle'), t = r('title'); return { cube: Math.round(c.width), ok: c.top >= s.bottom - 1 - (c.right <= s.left ? 1e4 : 0) && c.bottom <= Math.max(b.top, c.right <= b.left ? innerHeight : 0) + 1 && b.bottom <= innerHeight + 1 && document.getElementById('title').scrollWidth <= document.getElementById('title').clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth && t.top >= 0 }; }); ok(o.ok && o.cube > 150, `${what}: everything on one screen, the cube is ${o.cube} pixels wide`); };
 
   if (await part('1')) {                                             // a whole cube, beginner: the start, a piece, a slow row; then the end
-    await p.click('#choose'); await p.waitForSelector('#list button'); await shot('8-bank'); await p.click('#bankBack'); await choose(4);
+    await p.click('#choose'); await p.waitForSelector('#list button'); await shot('8-bank'); await p.click('#bankBack'); await choose(6);
     await rest(); await shot('9-start'); await fitsScreen('the start');
     const seen = new Set();
     for (let k = 0; k < 90 && seen.size < 6; k++) { await next(); const kind = await p.evaluate(() => { const t = document.querySelector('#title'); return /^Step/.test(document.querySelector('#where').textContent) && (t.className !== 'big' ? /its place/.test(t.textContent) ? 'compare' : /-.*corner$/.test(t.textContent) ? 'corner' : /first corner/.test(t.textContent) ? 'first' : 'step' : t.children.length > 6 ? 'long' : t.children.length > 2 ? 'row' : null); }); if (kind && !seen.has(kind)) { seen.add(kind); await p.evaluate(() => document.querySelector('#pause').getAttribute('aria-label') === 'Go on' && document.querySelector('#pause').click()); await rest(); await shot('A-' + kind); await fitsScreen(kind); } }
     await p.click('#lostBtn'); await shot('B-lost'); let back = 0; while (!(await p.locator('#lostNo').isDisabled())) { await p.click('#lostNo'); back++; } ok(back > 5, `lost: ${back} turns back to the start`); await p.click('#lostYes'); await end('a whole cube, beginner, from the start again after being lost'); await shot('C-solved');
   }
   if (await part('2')) {                                             // one after the other: no turn while a sentence is said; Pause; the other way; opened again
-    await choose(2); await p.click('[data-way=advanced]');
+    await choose(4); await p.click('[data-way=advanced]');
     await p.evaluate(() => { window.both = 0; window.turns = 0; let saying = 0; const V = HTMLMediaElement.prototype, play = V.play; V.play = function () { saying++; const over = () => { saying--; this.removeEventListener('ended', over); this.removeEventListener('pause', over); }; this.addEventListener('ended', over); this.addEventListener('pause', over); return play.call(this); };
       const c = document.querySelector('#cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(c, 'globalAlpha', { get() { return alpha.get.call(c); }, set(v) { if (v === .3) { window.turns++; if (saying > 0) window.both++; } alpha.set.call(c, v); } }); });
     await rest(); await p.click('#next'); await rest(); await p.click('#next'); await p.waitForTimeout(500);
@@ -55,7 +55,7 @@ const server = http.createServer((q, r) => {
   if (await part('3')) {                                             // step 1: an arrow for every turn while the words are said, and none in a step without a turn
     await p.evaluate(() => { window.strokes = 0; const c = document.querySelector('#cube').getContext('2d'), s = c.stroke; c.stroke = function () { window.strokes++; return s.call(this); }; });
     const seen = {}, others = [];
-    for (const k of [4, 5, 6]) {
+    for (const k of [7, 8, 9]) {
       await choose(k);
       for (let i = 0; i < 60 && !/^Step 2/.test(await p.textContent('#where')); i++) {
         const t = (await p.textContent('#title')).trim(), turn = /^[UDFBRL]['2]?$/.test(t); await (turn ? p.waitForFunction(() => window.strokes, null, { timeout: 9000 }).catch(() => 0) : p.waitForTimeout(60)); await p.evaluate(() => { if (document.querySelector('#pause').getAttribute('aria-label') === 'Pause') document.querySelector('#pause').click(); });

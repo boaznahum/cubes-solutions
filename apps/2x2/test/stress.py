@@ -86,10 +86,10 @@ def referee(step, was, now, hit, ready, again):
             return "" if wrong == {"UFL", "UFR"} and len(after) == 4 else "the two swapped ones were not in front, or are not swapped back"
         if case == "places-swap":                               # from any side; after it a turn of the top brings two side by side
             return "" if any(len(in_place(M.run(u, now))) == 2 for u in ("", "U", "U2", "U'")) else "no two corners after it"
-        if case == "places-beside":
-            return "" if wrong == {"UFL", "UBL"} and len(after) == 4 else "the two swapped ones were not at the left, or are not swapped back"
-        if case == "places-across":
-            return "" if across and any(len(in_place(M.run(u, now))) == 4 for u in ("", "U", "U2", "U'")) else "not across, or no turn of the top is enough after it"
+        if case == "places-parity":                             # the front right one stays, the two at the left change places; then all are right, or only that one
+            if "UFR" not in before or any(M.colours(now, P(b)) != M.colours(was, P(a)) for a, b in (("UFR", "UFR"), ("UBR", "UBR"), ("UFL", "UBL"), ("UBL", "UFL"))):
+                return "no corner in its place at the front right, or not the two at the left were swapped"
+            return "" if len(after) == 4 or after == ["UFR"] else "still parity after it"
     if case == "twist":
         return "" if see(now, "UFR", "U") == "yellow" and all(was[P(k)] == now[P(k)] for k in TOP[1:]) else "not only this corner turned"
     return "an unknown case: " + case
@@ -108,7 +108,9 @@ def purpose(step, now, hit, ready, way):
     if step == "next":
         return "" if M.colours(now, P("UFL")) in ready and M.colours(now, P("UFR")) not in ready else "not a done corner at the front left and an open place beside it"
     if step == "places" and hit["do"] == "hold":
-        return "" if hit.get("over") or set(in_place(now)) in (({"UFR"}, {"UFR", "UBR"}) if way == "beginner" else ({"UBR", "UBL"},)) else "held the wrong way"
+        return "" if hit.get("over") or ("UFR" in in_place(now) if way == "beginner" else set(in_place(now)) == {"UBR", "UBL"}) else "held the wrong way"
+    if step == "places" and way == "beginner":
+        return "" if in_place(now) else "no corner is in its place after the turn of the top"
     if step == "twist":
         return "" if (see(now, "UFR", "F") == see(now, "DFR", "F") if hit.get("last") else see(now, "UFR", "U") != "yellow") else "the top was turned to the wrong place"
     return ""
@@ -217,11 +219,11 @@ SPOILS = [                                                      # the page: (wha
     ("step 1: white facing down, D the wrong way", put("R' D2 R D</code>", "R' D2 R D'</code>")),
     ("step 1: taken down with R instead of R'", put("R' D' R</code>", "R D' R'</code>")),
     ("step 1: not taken down at all", put(' data-case="corner-out" data-at="UFR"', "")),
-    ("step 2: a wrong turn", put('data-at="UFR">U R U\' L\' U R\' U\' L', 'data-at="UFR">U R U\' L\' U R\' U L')),
-    ("step 2: the sequence backwards", put('data-at="UFR">U R U\' L\' U R\' U\' L', 'data-at="UFR">L\' U R U\' L U R\' U\'')),
-    ("step 2, two side by side: U between, not U2", put('data-case="places-beside">U R U\' L\' U R\' U\' L U2', 'data-case="places-beside">U R U\' L\' U R\' U\' L U')),
-    ("step 2, two side by side: the last turn gone", put("U R U' L' U R' U' L U'</code>", "U R U' L' U R' U' L</code>")),
-    ("step 2, two across: U2 between, not U'", put('data-case="places-across">U R U\' L\' U R\' U\' L U\'', 'data-case="places-across">U R U\' L\' U R\' U\' L U2')),
+    ("step 2: a wrong turn", put('data-case="places" data-at="UFR">U R U\' L\' U R\' U\' L', 'data-case="places" data-at="UFR">U R U\' L\' U R\' U L')),
+    ("step 2: the sequence backwards", put('data-case="places" data-at="UFR">U R U\' L\' U R\' U\' L', 'data-case="places" data-at="UFR">L\' U R U\' L U R\' U\'')),
+    ("step 2, parity: U between, not U2", put('data-case="places-parity" data-at="UFR">U R U\' L\' U R\' U\' L U2', 'data-case="places-parity" data-at="UFR">U R U\' L\' U R\' U\' L U')),
+    ("step 2, parity: the last turn gone", put("U R U' L' U R' U' L U'</code>", "U R U' L' U R' U' L</code>")),
+    ("step 2, parity: its mark gone", put(' data-case="places-parity" data-at="UFR"', "")),
     ("advanced: a wrong turn", put('data-case="places-swap">R\' F R\' B2', 'data-case="places-swap">R\' F R\' B')),
     ("advanced: the last turn gone", put('data-case="places-swap">R\' F R\' B2 R F\' R\' B2 R2 U\'', 'data-case="places-swap">R\' F R\' B2 R F\' R\' B2 R2')),
     ("step 3: yellow in front only once", put(' data-times="2"', "")),
@@ -234,10 +236,12 @@ ENGINE = [                                                      # the solution i
     ("1b: any other white corner is next", put("p.includes('W') && p.includes(front)", "p.includes('W')")),
     ("1b: after taking down, any done corner at the front left", put("&& !done.includes(name(p))), about", "), about")),
     ("1b: D the wrong way", put("(layer, layer === 'D' ? 4 - n : n)", "(layer, n)")),
-    ("2: a corner with one colour the same counts", put("name(at).replace('Y', '') === name(LOW[k]).replace('W', '')", "[...name(at)].some(c => name(LOW[k]).includes(c))")),
-    ("2: two side by side, held a quarter turn wrong, advanced", put("(k + 3) % 4 : k", "k : k")),
-    ("2: two side by side, held a quarter turn wrong, beginner", put("(k + 3) % 4 : k", "(k + 3) % 4 : (k + 1) % 4")),
+    ("2: a corner with one colour the same counts", put("name(up).replace('Y', '') === name(low).replace('W', '')", "[...name(up)].some(c => name(low).includes(c))")),
+    ("2: two side by side, held a quarter turn wrong, advanced", put("(k + 3) % 4;", "k;")),
+    ("2: one corner, held a quarter turn wrong, beginner", put("hold(TOP.indexOf(one)", "hold(TOP.indexOf(one) + 1")),
+    ("2: parity taken for none of the three", put("right.length === 1 ? rule('places', 'UFR')", "right.length < 3 ? rule('places', 'UFR')")),
     ("2: two across taken for side by side", put("if (k < 0)", "if (k < -1)")),
+    ("2: the top turned the wrong way", put("bring('U', n), ...about, from", "bring('U', n + 1), ...about, from")),
     ("2: counted only twice", put("turned < 3", "turned < 1")),
     ("3: the sides at the end not matched", put("k ? { do: 'set', moves: bring('U', k), last: true } : { do: 'done' }", "{ do: 'done' }")),
 ]

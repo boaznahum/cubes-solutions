@@ -13,7 +13,7 @@ server.listen(0, async () => {
   const b = await chromium.launch(), url = `http://localhost:${server.address().port}/apps/2x2/`;
   for (const how of ['reload', 'opened again']) {
     from = old; const p = await (await b.newContext(devices['iPhone 13'])).newPage(), ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${how}: ${what}`); if (!is) bad++; }, errors = []; p.on('pageerror', e => errors.push(e.message));
-    await p.goto(url); await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(3).click(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(400);
+    await p.goto(url); await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(5).click(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(400);
     await p.addInitScript(() => { if (!location.protocol.startsWith('http')) return; const look = () => { const l = [...document.querySelectorAll('#ways svg')].map(e => e.getBoundingClientRect().height), was = +sessionStorage.high || 0; if (l.length) sessionStorage.high = Math.max(was, ...l); requestAnimationFrame(look); }; look(); });
     from = root; if (how === 'reload') await p.reload(); else { await p.goto('about:blank'); await p.goto(url); } await p.waitForTimeout(2500);
     const high = await p.evaluate(() => +sessionStorage.high || 0); ok(high < 60, `the buttons of the first screen are never without their looks (a symbol was at most ${Math.round(high)} px)`);

@@ -1,34 +1,42 @@
 [
  {
   "name": "Turn the last corners",
-  "colours": "BBBBWWWWYYGGRGRRGOOOYYRO"
+  "colours": "GGGGWWWWORBBOYOOYRRRYYBB"
  },
  {
   "name": "Turn all four corners",
   "colours": "YYGGWWWWORBBGYOOYGRRORBB"
  },
  {
+  "name": "Three corners go round, once",
+  "colours": "YOGGWWWWBYBBYYOORBRRGORG"
+ },
+ {
+  "name": "Three corners go round, twice",
+  "colours": "RRGGWWWWGBBBYYOOYYRRBGOO"
+ },
+ {
   "name": "Parity: two swapped corners, side by side",
-  "colours": "BYBBWWWWBYGGRYRRGOOOGYRO"
+  "colours": "BGBBWWWWRYGGYBRRGOOORYYO"
  },
  {
   "name": "Parity: two swapped corners, across",
-  "colours": "RRBBWWWWYYGGYBRRGYOOBGOO"
+  "colours": "ORRRWWWWYYOOGRGGOGBBYYBB"
  },
  {
   "name": "Three corners fit already",
-  "colours": "ROOOGRGGBRRWWOWWYYBYBGYB"
+  "colours": "GRBGOOWOGBYBYROGWWWYBRYR"
  },
  {
   "name": "A whole cube",
-  "colours": "WBWRYYYGOWROYBBGGBGOORWR"
+  "colours": "GYWGRGOORYBOBYYWOWWBRRGB"
  },
  {
   "name": "A hard cube",
-  "colours": "YGGROWYYGOGBRRBWWBROWOYB"
+  "colours": "RROWWRRWYYBYWOBOOBGGGYGB"
  },
  {
   "name": "The hardest cube",
-  "colours": "RROGBROYWROYYGYWWWGBBBOG"
+  "colours": "WBYOBGWRORYYWWBOGROBRGGY"
  }
 ]

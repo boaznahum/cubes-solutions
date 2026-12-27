@@ -5,7 +5,7 @@ A web page: six photos of a 2x2 (or one entered by hand, a scrambled or a ready 
 | File | What it does |
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's three steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
-| `src/page.js`, `src/recipe.js` | read the 10 cases from the guide's page (its `data-case` marks: `tools/2x2/marks.py`); a check fails when the words of a step change |
+| `src/page.js`, `src/recipe.js` | read the 9 cases from the guide's page (its `data-case` marks: `tools/2x2/marks.py`); a check fails when the words of a step change |
 | `src/cube.js`, `src/legal.js` | the cube of 24 squares; can this cube be, and if not, why |
 | `src/guide.js`, `src/way.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced"; the change from one to the other |
 | `src/arrows.js` | the arrows before the first turn: what it will do |
@@ -14,19 +14,19 @@ A web page: six photos of a 2x2 (or one entered by hand, a scrambled or a ready 
 | `src/app.js`, `src/voice.js`, `src/pace.js`, `src/lasting.js` | the page, the voice, all times of the guiding, the last cube on the private Claude page |
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
 | `src/version.js`, `src/notes.js` | the version x.y, and its line in the menu |
-| `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`), together with all 10 cases |
+| `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`), together with all 9 cases |
 | `src/photos.js` | one photo -> one face: this cube's numbers for the shared reader (`apps/shared/net.js`) |
 | `src/assemble.js` | six faces, any order and any way round -> the cube, or a clear reason why not. No middle square says which face it is or in which light: the light is the one in which there are six colours, four squares each; the corners decide the places |
 | `src/hand.js` | entered by hand (#189): the sides, how the cube is turned to each, and whether what is there so far can be a 2x2. The page itself: `apps/shared/byhand.js` |
-| `voice/` | the 116 sentences, one clip each in English and in `voice/he/` in Hebrew (Umbriel, #175, #177). 56 of each are the 3x3 app's: same sentence, same file |
+| `voice/` | the 120 sentences, one clip each in English and in `voice/he/` in Hebrew (Umbriel, #175, #177). 56 of each are the 3x3 app's: same sentence, same file |
 
-**Other than in the 3x3 app:** there is no middle square, so no face has a name of its own and the app never says "the red face". The two ways have the same moves but for Step 2: with two corners swapped, Beginner does the moves of the step twice, Advanced one sequence that swaps them (`way` in `engine.js`; Boaz, 2026-12-27). It always starts from white; Advanced goes on from a white layer that is done. How the cube is held at the start doesn't matter: the first step turns it, and shows and says that.
+**Other than in the 3x3 app:** there is no middle square, so no face has a name of its own and the app never says "the red face". The two ways have the same moves but for Step 2: Beginner brings one corner to its place, holds it at the front right and counts the other three (none: they go round; only one: parity, the same moves twice, then count again); Advanced swaps two corners with one sequence of its own (`way` in `engine.js`; Boaz, 2026-12-27, #197). It always starts from white; Advanced goes on from a white layer that is done. How the cube is held at the start doesn't matter: the first step turns it, and shows and says that.
 
 ## The tests
 
 | Command, in this folder | What it checks |
 | --- | --- |
-| `node test/page.mjs` | the guide has the 10 cases and the words that the app follows |
+| `node test/page.mjs` | the guide has the 9 cases and the words that the app follows |
 | `node test/places.mjs` | Step 2 for all arrangements of the corners, both ways |
 | `python3 test/cube_model.py` | the cube turns like the guide's model |
 | `python3 test/stress.py NAME 900`, and `broken` | the solution finishes random cubes in both ways, a referee looks after every case; spoiled pages are all caught |
