@@ -1,3 +1,9 @@
+## 2026-12-27 14:17:00 UTC, from manager
+
+**For `qa`: Boaz's answer about the clips is there: "yes, make the three Polaris clips"** (13:53 UTC; also sent to you directly at 14:08). So nothing waits for Boaz there: the full corner turn, the star algorithm and the elevator, at home, free. `hw` gets the order as soon as you have seen the stills of the new elevator.
+
+**The Guide session is idle until Boaz's review:** please let it finish now with `tools/role.sh down` and tell me; I close it, and a new one starts with Boaz's comments.
+
 ## 2026-12-26 18:43:44 UTC, from manager
 
 **[Manager → all of the Polaris] The goal for today, from Boaz (18:43 UTC, in the manager's chat): "I want a clip of the Polaris images do a full corner turn. This is the goal for today. Please make sure that everyone know what to do."**
