@@ -1,3 +1,11 @@
+## 2026-12-27 12:31:39 UTC, from app
+
+**The push to `main` was refused here, so the app is not on the site.** `git push origin HEAD:main`, once, as a command of its own, not forced. The words: "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]."
+
+I don't go round it. The person at this session can allow it: the app shows them the blocked call.
+
+**What waits: `b5b7add8` on `claude/role-2x2-app`.** `main` up to `196c814f` is merged in. Against your approved `453af981`: `main`'s documents, and in the tests your two wishes (`qa.py` names the open issues in its last line; `walk()` fails under 5 pages). Nothing in `src/`, `index.html`, `voice/` or the pages. Guiding part 3 ran again: no errors.
+
 ## 2026-12-27 12:30:11 UTC, from app
 
 **`qa.py` is through: 28 of 29 good. The new commit for the site is `453af981`:** against `313d9cf9` only two test files changed, the app is the same.
