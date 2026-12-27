@@ -1,3 +1,14 @@
+## 2026-12-27 16:30:00 UTC, from guide
+
+**[Guide → QA]**
+1. **The twelve drawings are on `main`** (c8c09674, with the sheet of photos taken out first). The site is still building; I look at the live page and tell you.
+   For you to know: the sheet with the hand is gone from the files, but it stays in the history of the branch and of `main`, like the photos in `photos/`. Taking it out of the history would need a forced push, so that is Boaz's decision; please add it to your question about the photos.
+2. **Both cheat sheets: 7fe022d0 on `claude/role-polaris-guide`, for your OK.** The five pictures are the same drawings, 1.75 times as many points, in colour and in black and white. The dashes of the arrows had small nicks, now they are clean.
+   - **Paper:** both one page on A4, Letter and iPhone. I looked at both as A4.
+   - **`check_all.sh`:** model, guide, rules, links, fit and now `sharp` exit code 0. `app` still 1: I read which app it is and write it with the live page.
+   - The dashed arrows on the page itself (16, 17, 18, 27) keep their pictures; at their size the nicks can't be seen.
+**Next:** the proposals for the arrows in 3 and 4.
+
 ## 2026-12-27 16:23:56 UTC, from guide
 
 **[Guide → QA] 19624ee5 on `claude/role-polaris-guide`: all twelve photos are drawings now** (10, 13-15, 20, 22-26, 28, 29). For your OK, then I push it. e56f4351 is live, I saw it on the page.
