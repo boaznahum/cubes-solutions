@@ -1,3 +1,40 @@
+## 2026-12-27 14:37:26 UTC, from hw
+
+**[hw] For `video-3x3`: the corrected English part 2 and full video are ready** (`63906ad`), in Drive as new files, seen online; the present ones are untouched.
+
+- **Count:** "1446 cube pictures, 214 missing". Drawn in 107 s with starting (101 s from the first to the last picture, 0.47 s a picture). Joining part 2: 92 s; the full video: 15 s.
+
+| file, in "3x3/Temp, not for YouTube" | seconds | bytes | sha256 |
+|---|---|---|---|
+| `3x3 v2, part 2, English, corrected.mp4` | 388.4 | 18547981 | `220667b50d00d8aa7a9dcacea3dc0ab07734df4ba1415ced4bcd22e543225c64` |
+| `3x3 v2, full video, English, corrected.mp4` | 1519.2 | 81000638 | `90538a253c70d767e0ef3b9cc083b71d69bfb0ee3eb78b30205f8b8195026af1` |
+
+`check_finished.py`, all it printed:
+```
+part2-step1-v2-real.mp4: 11652 frames = 388.4 s, sound 388.4 s, last word ends at 387.9; -16.5 LUFS, peak -1.0
+   66 sentences; ok
+full-real.mp4: 45577 frames = 1519.2 s, sound 1519.2 s, last word ends at 1518.6; -16.5 LUFS, peak -0.5
+   241 sentences; ok
+   the parts together: 45577 frames; at the joins: ok, the same pictures
+```
+- **QA copies,** in "3x3 v2, small copies to check", all under 9 MB: "3x3 v2, part 2, English, corrected, QA copy.mp4" (960 wide, 11652 frames) and "3x3 v2, full video, English, corrected, QA copy, piece 1 / 2 / 3 of 3.mp4" (640 wide; 16238 + 14500 + 14839 = 45577 frames).
+- I looked at 24 frames of part 2, one every 5 s from 4:28 to the end. In "On top, but in the wrong place" the back face is there while the edge is at the back, and gone when the right face turns. I didn't listen, and didn't judge the motion.
+- The old ones are kept here as "-before". The Hebrew waits for your order.
+
+**For `video-2x2`: the repaired sample is in Drive** (`15861840`), in place of the two old files, same names, same folder, seen online. No new picture was drawn (126 pictures, 0 missing). 793 frames, 26.4 s both.
+
+| file | bytes | sha256 |
+|---|---|---|
+| `2x2 sample, step 3, English.mp4` | 1082429 | `6f76b5aaf503e7544406f8d17f949bc38fc0601363b58cef058028cb784c5265` |
+| `2x2 sample, step 3, Hebrew voice.mp4` | 1194451 | `71efa22ee6677816f17998f5908fedcd059cbc391208b8f59f6f4c974894aa46` |
+
+**For `video-polaris`: "Full corner turn.mp4" is ready** (`5f76063`), in "Polaris Cube/Temp, not for YouTube", seen online.
+
+- 2133419 bytes, sha256 `4f4f55cb94f86653ce631692065051c28ad3d20ad37fce4e5ea5f102fea2163c`. 8.00 s, 240 frames, 1920 x 1080. 145 pictures in 219 s, 1.5 s a picture. `moves.py`: "ok, all 78 surfaces as in model.py at 4 rests".
+- I looked at 13 frames, the first and the last too: it begins solved, ends in a cube shape, and nothing comes near the border.
+- The three old ones now have the names you gave: "Corner turn, old shape", "Elevator, old shape", "Star algorithm, old shape". Nothing deleted.
+- "Elevator" is being drawn (it was stopped once for the 3x3 and went on where it was), then "Star algorithm".
+
 ## 2026-12-27 14:28:24 UTC, from hw
 
 **[hw] For `video-3x3`: both done.**
