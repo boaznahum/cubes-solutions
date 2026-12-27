@@ -234,7 +234,18 @@ def do_card(sid, links):
             f'<p>Then write to the manager: {e(say)}</p><p class="gos"><a class="go" href="{CHAT}{OTHERS[0][3]}">Open the manager\'s chat</a></p></li>')
 
 
-def page(links):
+def usage_map(use):
+    """How much each cube has used (Boaz, 2026-12-27). The numbers are private: usage.json beside OUT.html, never in git."""
+    if not use:
+        return ""
+    whole, most = sum(x[1] for x in use["rows"]), max(x[1] for x in use["rows"])
+    bars = "".join(f"<li><h3>{e(t)}</h3><b>{round(100 * n / whole)}%</b><span>${n}</span><i style='width:{100 * n / most:.1f}%'></i><p>{e(d)}</p></li>" for t, n, d in use["rows"])
+    return (f"<div class='usage' id='usage'><div class='wrap'><h2>Usage of each cube</h2><p>As of {e(use['at'])}, counted from the start of each session, about ${whole} together. "
+            "The dollars are an estimate to compare the sessions, not a bill.</p>"
+            f"<ul>{bars}</ul><p class='gos'><a class='chip' href='https://claude.ai/settings/usage'>Your limits, on Claude's own page</a></p></div></div>")
+
+
+def page(links, use=None):
     blocked = [x[2] for r in ROWS.values() for x in r if x[0] == "blocked" and x[2] in DO]
     do = "".join(do_card(sid, links) for sid in blocked)
     every = [x[0] for r in ROWS.values() for x in r] + [o[1] for o in OTHERS]
@@ -298,12 +309,14 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 .open{{grid-column:3;grid-row:1;color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-size:15px}}
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 .old,.top{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
+.usage{{padding:32px 0 8px}}.usage p{{color:var(--soft);margin:0 0 14px;max-width:65ch}}.usage li{{display:grid;grid-template-columns:minmax(0,1fr) auto 3.5rem;gap:2px 12px;align-items:baseline;padding:10px 0}}.usage li span{{text-align:right}}.usage li i{{grid-column:1/-1;height:12px;border-radius:4px;background:#0046ad}}.usage li p{{grid-column:1/-1;margin:2px 0 0;font-size:14px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a><span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks every ten minutes and updates the page when something has changed. Refresh asks for a new look now.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks every ten minutes and updates the page when something has changed. Refresh asks for a new look now.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <p class="wrap key">The last line of a sticker: model and effort level. New sessions start on {MODEL_ALL}, medium; only the manager is on high.</p>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
 <div class="videos" id="videos"><div class="wrap"><h2>All videos</h2><div class="films">{videos}</div><p class="gos"><a class="chip" href="{links["all videos"]}">The folder with everything, in Drive</a></p></div></div>
+{usage_map(use)}
 <main>{lists}</main>
 <script>{REFRESH}
 {JUMP}</script>
@@ -314,4 +327,5 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1])
     private = out.with_name("links.json")
-    out.write_text(page(json.loads(private.read_text())), encoding="utf-8")
+    usage = out.with_name("usage.json")
+    out.write_text(page(json.loads(private.read_text()), json.loads(usage.read_text()) if usage.exists() else None), encoding="utf-8")
