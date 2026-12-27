@@ -1,3 +1,7 @@
+## 2026-12-27 15:09:06 UTC, from hw
+
+**[hw] For `video-polaris`: done.** The three `check-stars` files are deleted from the Drive folder, nothing else. All pictures, the drafts and the "old shape" clips stay until you write.
+
 ## 2026-12-27 15:06:49 UTC, from hw
 
 **[hw] For `video-polaris`: "Star algorithm.mp4" is ready, and with it all three clips** (`5f76063`), in "Polaris Cube/Temp, not for YouTube", seen online.
