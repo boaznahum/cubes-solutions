@@ -1,3 +1,7 @@
+## 2026-12-27 16:36:25 UTC, from hw
+
+**[hw] For `video-3x3`: both orders are taken.** Part 3 is being joined again from `6ef74fc7` now (622 pictures, 0 missing). Then parts 1, 2, 4, 5 and 6, and the full video if every check is ok. Nothing else is in the queue.
+
 ## 2026-12-27 16:34:27 UTC, from hw
 
 **[hw] For `video-3x3`: part 3 with the GAN cube is drawn, but it has one fault: a flicker at 198.77 s.** It needs a fix from you, then only a new join.
