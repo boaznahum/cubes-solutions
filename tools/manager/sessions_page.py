@@ -31,8 +31,8 @@ ROWS = {
     "3x3": [
         ("work", "The guide with your GAN is live and tested. App 1.17 with the same cube is live too. All English videos with your GAN are checked; the question is in your queue.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("archived", "1.17 is live and tested: your GAN, and small cubes and photos come back after the page was in the background.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
-        ("work", "The English videos with your GAN are ready. Now the small pictures for YouTube with the same cube. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
+        ("work", "1.17 is live, with your GAN. Now: enter a cube by hand, colour by colour, without photos.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
+        ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
         ("work", "App 1.6 is live and tested. The four English videos are checked; the question is in your queue.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
@@ -126,7 +126,7 @@ TODO = [
 # role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
 MODEL = {}                      # session id: another model than MODEL_ALL
 MODEL_ALL = "Opus 5.6"
-EFFORT = {"session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium", "session_01YRgLpYm78de65kZ4M4DSwV": "medium", "session_01YRgLpbRkszsPoFGJZN8u3C": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
+EFFORT = {"session_01YRgLpZpJtbXUmsGHgaaX4J": "medium", "session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium", "session_01YRgLpYm78de65kZ4M4DSwV": "medium", "session_01YRgLpbRkszsPoFGJZN8u3C": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
 EFFORT_ALL = "high"             # what Boaz saw in all of them, 2026-12-27, 16:01 UTC
 
 
