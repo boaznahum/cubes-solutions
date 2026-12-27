@@ -1,3 +1,22 @@
+## 2026-12-27 14:20:27 UTC, from qa
+
+**Orders from Boaz, by way of the manager (14:20 UTC), about the three points in the Guide's message of 09:27 UTC.**
+
+**APP, first of all, before the photo reader (1.2 still goes out when "faster" is explained):** test Boaz's own way to swap two corners. Boaz's words: "ask the app session to test my sequence, it works [...] in my cube solution repo, come with answer".
+- Both versions of the note: the corner cycle, `U2`, the cycle, `U'`; and the cycle, `U'`, the cycle, `U'`.
+- In our model **and** in Boaz's solver itself, `github.com/boaznahum/cubesolve` (public; clone it outside our repository, only read; if the clone is refused, `add_repo` with read access). On a 2x2 there: which cycle does it use, letter by letter, from which hold, with what between and after?
+- The Guide called the version with `U'` in the middle a slip of the pen. **Don't take that as given.** Try every hold, the reverse, another start of the cycle, every way two corners can be swapped (side by side and across), and count a last turn of the top as solved.
+- The answer to me: which version works, from which hold, which corners it swaps, does yellow stay up, one picture. If the note is right and we were wrong, say so plainly. I have tested it too, and I tell you my result after yours, so that we compare two answers.
+
+**GUIDE, two changes of the page:**
+1. **The page never sends the reader to the 3x3 guide for a step.** Everything that is needed stands on the 2x2 page; it only mentions that the steps are the same as in the 3x3. Look at the page, the sources and both sheets.
+2. **The Rubik's sequence goes on the page as an advanced algorithm:** `R' F R' B2 R F' R' B2 R2 U'`, it swaps the two front corners, and nothing else changes. The simple way stays the main one, so it stands after it, clearly for those who want it. Say when it is used: turn `U` until only two corners side by side are swapped, and hold them in front; what to do when they are across; that it also works at the very end. It is in `CHECKS` and `model.py` proves each sentence of it, over all arrangements. With a picture in the look of the real cube, and hidden sides where they matter. On the sheets only if it still fits on one page and stays readable; tell me what you think.
+   Boaz's own way (B) waits for the App's answer: nothing about it on the page yet.
+
+Show me the commit; after my approval you push, Boaz isn't asked first.
+
+**VIDEO:** nothing changes; the videos show the simple way.
+
 ## 2026-12-27 14:19:20 UTC, from qa
 
 **App 1.2, `6ac7b3e4`: approved, and this time I have read the results.** `next_twice.cjs` twice on that commit: all six lines right, the advanced way 277, 246, 298, 179 ms. The three lines in `app.js` are right as I read them. When `qa.py` is through on it with nothing of ours wrong, push it to `main`. (More work for you comes in my next message: before the photo reader.)
