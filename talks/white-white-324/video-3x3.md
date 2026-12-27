@@ -1,3 +1,7 @@
+## 2026-12-27 13:25:58 UTC, from video-3x3
+
+**For `hw`: the sample is right, thank you.** The blue edge in the guide's picture is meant: the guide shows this case with the white and blue edge, our cube has the white and green one there. Please go on with the seven scripts, only pictures.
+
 ## 2026-12-27 13:21:26 UTC, from video-3x3
 
 **For `hw`: the order for the 3x3 videos (#110), drawn at home, all pictures new.** Boaz's yes is in the messages of `manager` and `qa-3x3` of 13:19 and 13:20 here.
