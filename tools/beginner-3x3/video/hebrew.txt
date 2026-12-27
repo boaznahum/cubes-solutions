@@ -702,7 +702,7 @@ Green is on the right face,|and white is at the back.
 הירוק בפאה הימנית,|והלבן מאחור.
 
 The same idea: the top to the edge, the edge in, the top back.|Only the right face turns the other way.
-אותו רעיון: המקום לצלע, הצלע פנימה, וחוזרים.|רק הפאה הימנית לכיוון השני.
+אותו רעיון: המקום לצלע, הצלע פנימה, והעליונה חוזרת.|רק הפאה הימנית לכיוון השני.
 
 It is at the bottom, on the left.|Now the bottom face floats under the cube.
 היא למטה, משמאל.|עכשיו הפאה התחתונה מרחפת מתחת לקובייה.

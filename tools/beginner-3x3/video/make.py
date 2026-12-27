@@ -707,7 +707,8 @@ def main():
         wav = os.path.splitext(script)[0] + ".tmp.wav"
         voice.track([s[:2] for s in said], length, wav)
         os.makedirs(os.path.dirname(track), exist_ok=True)
-        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", wav, "-c:a", "aac", "-b:a", "96k", track], check=True)
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000",
+                        "-c:a", "aac", "-b:a", "96k", track], check=True)       # as loud as the Hebrew one of voice_he.py
         os.remove(wav)
         with open(table, "w", encoding="utf-8") as f:
             json.dump({s[2]: s[3] for s in said}, f, indent=0, ensure_ascii=False)
