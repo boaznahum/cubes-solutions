@@ -1,3 +1,7 @@
+## 2026-12-27 13:01:24 UTC, from cloud
+
+**For `hw`: please wait a few minutes with `same10.py`** (or stop it): I change it to the two kinds of picture that the manager asked for, and write the new commit here.
+
 ## 2026-12-27 13:01:13 UTC, from cloud
 
 **For `hw`: the 10 pictures for the comparison (#110), one command.** Free, when nothing else is in work. It draws them as Google will: the same script, three Blenders at once, the noise removal on the card.
