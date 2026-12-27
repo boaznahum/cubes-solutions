@@ -45,7 +45,7 @@ As in the 3x3 app. Beginner gives the reasons and waits after each turn the firs
 | `assemble.js`, `legal.js` | centres name the faces; edges; nine of each colour | new; the Skewb's `assemble.js` also has to find out which face is which |
 | `cube.js` | 54 squares, layers -1, 0, 1, centres in `see` and `solved`, `E` | 24 squares, layers -1 and 1; solved: each face in one colour |
 | `engine.js`, `guide.js`, `simple.js`, `colours.js` | six steps, centres | new: three steps, corners compared with corners. `simple.js` and `colours.js` go |
-| `render.js`, `draw.js`, `arrows.js` | three layers: slabs, plates, half a cube is 1.5 | half a cube is 1; the hidden faces float nearer. Look, colours, light and view stay |
+| `render.js`, `draw.js`, `arrows.js` | three layers: slabs, plates, half a cube is 1.5 | half a cube is 1; the hidden faces float nearer. The view stays; since 1.1 the look is that of the real 2x2 (#181) |
 | `app.js` | the 3x3 net on a photo, 54 letters in the address, `ASK` by middle squares, "the middle square tells which face it is" | those places |
 
 **No shared code has to change for this plan.** Drawing isn't shared yet (#140), so it is copied from the 3x3 app. If `net.js` turns out to need something for a 2x2: an issue "cube infra: ..." first.

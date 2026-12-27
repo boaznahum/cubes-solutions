@@ -21,6 +21,7 @@ jobs:
       - run: node test/assemble.mjs
       - run: node test/hold.mjs
       - run: node build/bank.mjs check
+      - run: node build/look.mjs --check
       - run: python3 test/cube_model.py
       - run: python3 test/stress.py push 500
       - run: python3 test/stress.py broken

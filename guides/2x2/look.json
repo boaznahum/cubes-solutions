@@ -1,0 +1,14 @@
+{
+  "about": "How the real 2x2 looks, measured on the photos in photos/. Lengths: the edge of one piece is 1, the cube is 2. rim: the fine line round the whole cube, so that white shows on a white page (not on the real one). Read by cube3d.py; the app and the videos read it too.",
+  "round": 0.26,
+  "gap": 0.001,
+  "outer_edge": 0.085,
+  "inner_edge": 0.022,
+  "cap": 0.22,
+  "middle": {"about": "The core with its six screws is fixed to one corner and turns with the half that has it. turning-1 shows that this is a white corner; which of the four can't be seen, white-red-green is chosen.", "corner": ["white", "red", "green"]},
+  "screw": {"radius": 0.12, "depth": 0.2, "cross": 0.055, "cross_width": 0.036, "colour": "#8f8d89"},
+  "inside": "#141416",
+  "rim": "#8d8a83",
+  "roughness": 0.42,
+  "colours": {"white": "#e6e6e2", "yellow": "#f0dc22", "blue": "#0f60b4", "green": "#45b83a", "red": "#c8151d", "orange": "#ff7d1a", "grey": "#a3a19c"}
+}
