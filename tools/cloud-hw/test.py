@@ -14,7 +14,7 @@ import time
 import urllib.error
 import urllib.request
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -90,6 +90,30 @@ try:
                 check(f"{guide}: it shows a cube", im.mode == "RGBA" and im.getchannel("A").getextrema() == (0, 255) and len(im.getcolors(10**6)) > 1000, im)
                 if len(sys.argv) > 1:
                     im.save(os.path.join(sys.argv[1], guide + ".png"))
+
+    video = os.path.join(ROOT, "tools", "polaris-cube", "video")
+    if os.path.exists(os.path.join(video, "moves.py")):
+        good = {**good, "guide": "polaris-cube"}
+        for what, part in {"a clip too big": "corner-3840-128", "a clip with too many samples": "corner-1920-999", "a clip without its size": "corner"}.items():
+            check(f"{what}: refused", ask(GATE + "/draw", {**good, "part": part})[0] == 400)
+        for what, change in {"a clip that isn't in moves.py": {"part": "nothing-192-4"}, "a picture after the clip's end": {"part": "corner-192-4", "names": [f"{99999:016x}"]}}.items():
+            words = ask(GATE + "/draw", {**good, **change})[1]
+            check(f"{what}: not drawn", b'"why": "failed"' in words and b".png" not in words, words[-400:])
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as own:
+            def polaris(*more):
+                return subprocess.run([sys.executable, os.path.join(HERE, "order.py"), "polaris-cube", "corner", folder, *more], env=env, capture_output=True, text=True)
+            r = polaris("--size", "192", "4", "--limit", "3")
+            pictures = [f for f in sorted(os.listdir(folder)) if f.endswith(".png")]
+            check("polaris-cube: the first 3 pictures, with the names of moves.py", r.returncode == 0 and pictures == ["0000.png", "0001.png", "0002.png"], r.stdout + r.stderr)
+            r = polaris("--size", "192", "4", "--limit", "2")
+            check("polaris-cube: it goes on with the next ones", r.returncode == 0 and os.path.exists(os.path.join(folder, "0004.png")), r.stdout + r.stderr)
+            subprocess.run([sys.executable, os.path.join(video, "moves.py"), "corner", own, "192", "4", "--part", "4/200"], capture_output=True, check=True)
+            a, b = (Image.open(os.path.join(f, "0003.png")).convert("RGBA") for f in (folder, own))
+            check("polaris-cube: the same picture as from moves.py itself", max(m for _, m in ImageChops.difference(a, b).getextrema()) <= 1)
+            r = polaris("--size", "320", "4", "--count")
+            check("polaris-cube: another size in the same folder: refused", r.returncode and "new, empty folder" in r.stderr, r.stderr)
+            r = polaris("--count")
+            check("polaris-cube: no size: refused", r.returncode and "--size" in r.stderr, r.stderr)
 
     for p in both:
         p.kill()

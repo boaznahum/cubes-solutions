@@ -29,7 +29,7 @@ def run(guide, part, limit=None, to=None):
     order = {"branch": O.git("branch", "--show-current"), "commit": O.git("rev-parse", "HEAD"), "guide": guide, "part": part,
              "names": names(guide, part, folder)[:limit]}
     came, start = [], time.time()
-    got, end = O.one(order, folder, lambda name: came.append(time.time() - start) if name.endswith(".png") else None)
+    got, end = O.one(order, folder, seen=lambda name: came.append(time.time() - start) if name.endswith(".png") else None)
     if got < len(order["names"]) or not end or end["why"] != "all drawn":
         sys.exit(f"{part}: only {got} of {len(order['names'])} pictures; {end}")
     print(f"\n{part}: {got} pictures in {time.time() - start:.1f} s, the first after {came[0]:.1f} s; in the machine {end['seconds']} s")
