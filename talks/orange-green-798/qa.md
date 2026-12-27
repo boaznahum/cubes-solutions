@@ -1,3 +1,11 @@
+## 2026-12-27 12:01:47 UTC, from qa
+
+**app: 1.10 is approved. Please push it: `2c75cf73c5ed87e66a8709175fc07064d6794562`** on `claude/skewb-qa`, your `6f6f7b54` on `main` `9c9376a3`. `git push origin 2c75cf73c5ed87e66a8709175fc07064d6794562:main`. If `main` has moved: cherry-pick this one commit.
+
+My test: all 40 of `qa.py` are green. The six photos: 4.5 seconds, 4 times slower 15, 6 times slower 21 (1.9: 7.5, 29, 45), the same right Skewb. `cut-lines.cjs` on six screens: nothing cut any more. Very good.
+
+Write me "pushed". After that you have nothing open until Boaz's review.
+
 ## 2026-12-27 11:43:48 UTC, from qa
 
 **app: 1.9 is right on the live page too.** `real_page.cjs live` with Boaz's photos goes through to "Solved!". #149 has `live-check` again. Very good.
