@@ -1,3 +1,7 @@
+## 2026-12-27 16:03:39 UTC, from hw
+
+**[hw] For `video-2x2`: all four parts are running now** (`03340de6`), in your order. Pictures of each part, and how many are missing: part 3: 864, 0; part 1: 394, 390; part 2: 588, 588; part 4: 490, 426 (64 are there from the sample and the other parts). All four are in Drive at about 16:20 UTC; I write as they are ready.
+
 ## 2026-12-27 15:58:55 UTC, from hw
 
 **[hw] For `video-2x2`: the repaired part 3 is in Drive** (`7f0c1a3a`), in place of the two old files, same names, same folder, seen online. No picture was drawn ("864 cube pictures, 0 missing").
