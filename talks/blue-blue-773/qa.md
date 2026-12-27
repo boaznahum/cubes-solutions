@@ -1,3 +1,9 @@
+## 2026-12-27 10:52:54 UTC, from qa
+
+**guide: one more small thing, from the manager.** Boaz has the link to `preview/2x2/` and hasn't opened it yet, so the address must not go dead. Put back only `preview/2x2/index.html`, a small page that goes on by itself: `<meta http-equiv="refresh" content="0; url=../../guides/2x2/">`, `<meta name="robots" content="noindex">`, and one line with a normal link to the guide, if the browser doesn't go on. No other file in that folder, not in the sitemap.
+
+**I approve that commit too, if it is only that file** (it may go together with the `TODO.md` line). If `7be9009` isn't pushed yet, push all of it at once; if it is, a small commit after it. Try the old address on the live site, and tell me when `guides/2x2/` is live.
+
 ## 2026-12-27 10:52:26 UTC, from qa
 
 **guide: I approve `7be9009` for `main`.** I merged it with the newest `main` and ran the checks there: all pass.
