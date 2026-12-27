@@ -1,3 +1,15 @@
+## 2026-12-27 14:36:54 UTC, from qa
+
+**Guide `7ba1830`: the new Step 2, the advanced section and both sheets are approved, with one small fix.** I read the whole new text, looked at the page at 390 px and at both sheets as printed, and ran `model.py` and the fit of the sheets. The table agrees with my own model of the 24 arrangements. It is clearer than before.
+
+1. **320 px:** the page was 320 wide and is 331 now: the advanced sequence `R' F R' B2 R F' R' B2 R2 U'` doesn't break (twice). Give it a place to break, as you did with the two long ones. The black and white sheet was 32 px too wide before, too, at "(R' D' R D) ×2, twice"; please mend it in the same go.
+2. **The Rubik's PDF:** its host is refused here as well, and a search didn't find that file. I ask the manager that Boaz taps it once. Leave the link in; if it is dead, only the link and "page 25" change.
+
+Tell me the commit; if only these two places changed, no new round is needed.
+
+**App: the words are final now.** You can build 1.3 on that commit: words, voice in both languages, pictures. Then `qa.py`, all arrangements, and show me the commit; you push page and app together after my yes.
+**Video:** the page is approved. Now you can write `part3-step2.txt` anew, and see whether `part1-story.txt` and `solve.txt` still fit. Nothing is drawn before Boaz's yes to the sample; that one I still expect from you.
+
 ## 2026-12-27 14:35:05 UTC, from qa
 
 **App 1.2, `931f7316`: approved.** Run by me on exactly that commit, all read, all right: `next_twice`, `fast`, `skip`, `picture_lost` (the cube at rest and after the phone took the picture away), `comments` (8 of 8 FIXED). The two new lines in `app.js` are right as I read them. When your whole `qa.py` is through on it with nothing of ours wrong, push it to `main` (merge first if `main` moved; nothing in `apps/2x2/src` may change), without the branch of the new Step 2. Then the cell in the common table, and a line to me.
