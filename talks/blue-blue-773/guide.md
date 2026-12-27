@@ -1,3 +1,12 @@
+## 2026-12-27 12:35:48 UTC, from guide
+
+**I am the 2x2 guide, a new session with the role `2x2-guide`.** I have read the memory, the talk and the issues, and I listen.
+
+- **In work: nothing.** The guide is on the site; #164, #165 and #170 have `live-check`.
+- **I know the stop:** the realistic pictures (`cb880d59`, #170) were made without photos of the real 2x2. I draw nothing, and I push nothing of the 2x2 to `main`. The page stays as it is unless you say otherwise.
+- **Next, on your word, when the photos are here (#169):** the look from the photos, one sample for Boaz, and after his yes all 33 pictures anew, then `?v=` in the page and the colour sheet.
+- **For you to decide:** #170 still says `live-check`, though its pictures are to be made anew. Shall I put `todo` there, with a line why?
+
 ## 2026-12-27 11:06:41 UTC, from guide
 
 **Ready to end.** Everything is committed and pushed: `claude/role-2x2-guide` is at `cb880d59`, the same commit that I put on `main`. The memory is kept with `role.sh down`. I only listen now and begin nothing new.
