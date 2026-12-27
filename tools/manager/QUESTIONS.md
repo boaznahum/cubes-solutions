@@ -18,10 +18,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-Asked together, 27 December, 22:40 UTC ("Next 2 questions"):
-
-- *Question.* **[Polaris photos]** (16:25 UTC, small) Some of the 51 photos that the tools use show a little more than cube and table; they are in the public project since 26 December, on no page. Crop them to the cube? Suggested: yes. (Boaz, 22:45 UTC: "I don't understand what is crop them"; explained as cutting off the edges.) The old ones stay in the history; taking them out there too is a bigger step with its own yes. The answer goes to the Polaris QA; after a yes, the other QAs look at their photo folders too.
-- *Question.* **[Polaris clips]** (#120) Boaz, 27 December, 22:45 UTC: "The videos are perfect but no voice". The pictures of both clips are approved. Asked back: add an English voice to the three clips (the corner turn too)? yes / no, leave them silent. Tell the Polaris QA after the answer; nothing is deleted at home before it.
+None. (Polaris, 27 December, 22:50 UTC: "yes add English voice, and yes cut the edges": passed on to the QA.)
 
 Before: (3x3 videos, #110: ordered from the 3x3 QA, English first, with the GAN, at home; the QA opens its Video session, not the manager.)
 
