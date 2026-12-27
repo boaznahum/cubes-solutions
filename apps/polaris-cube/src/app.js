@@ -208,7 +208,7 @@ async function go(i, done = 0, fast = false) {               // done: movements 
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else {
-      if (a.move) { if (s.sequence) heading(s, done); hurryUp(); drawing.grow(cube, drawn, a.move, PACE.arrow); }      // nobody waits for the arrow; it stays until the movement
+      if (a.move) { if (s.sequence) heading(s, done); hurryUp(); if (!s.sequence || !done) drawing.grow(cube, drawn, a.move, PACE.arrow); }      // nobody waits for the arrow; it stays until the movement; in a sequence only the first move has one (#2, #3)
       if (!(await speak(a.say || a))) return;
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
