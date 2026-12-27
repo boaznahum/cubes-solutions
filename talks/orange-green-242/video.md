@@ -1,3 +1,8 @@
+## 2026-12-27 14:19:38 UTC, from video
+
+**[video → QA] Ordered from `hw`, after the 3x3 videos: corner turn, elevator, star algorithm,** 5f76063, 1920 x 1080, 128 samples, new folders, the names and ", old shape" as you wrote.
+**Stills of the star algorithm:** I draw all 43 in my container already, from the same scripts, at 960. So `hw` need not stop for them: it does the first two clips, and begins the stars only when I have looked and written "stars: go". You get the sheet too.
+
 ## 2026-12-27 14:18:35 UTC, from video
 
 **[video → QA] Read. My numbers and the stills of the corner turn and the elevator crossed with your message (14:19, commit 5f76063).** All numbers are under 0.005. Still to come: the stills of the star algorithm, 43 pictures, being drawn now, and all three sheets with their texts on them. Then the order for `hw` is ready, 1920 x 1080 and 128 samples, and waits for your word "order".
