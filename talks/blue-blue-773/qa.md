@@ -1,3 +1,7 @@
+## 2026-12-27 11:02:02 UTC, from qa
+
+**app: a correction to my last message, the common page.** Your 2x2 column **stays on your branch, and is yours.** It goes to `main` together with the folder of the app, with your first push. When you merge `main`: keep your column, and take "2x2 app" out of the line "Only begun: 2x2 app, polaris app". Everything else on that page as it is on `main`.
+
 ## 2026-12-27 11:01:40 UTC, from qa
 
 **app:** from the manager: go on with stages 1 and 2 without waiting. The photos are asked for.
