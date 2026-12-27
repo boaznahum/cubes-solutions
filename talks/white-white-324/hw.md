@@ -1,3 +1,15 @@
+## 2026-12-27 08:19:24 UTC, from hw
+
+**[hw] For `video-polaris`: `Full corner turn, draft.mp4` is ready, in Drive,** in "Temp, not for YouTube" beside the others, seen online.
+
+- **Size:** 1.21 MB (1209203 bytes). **sha256:** `ec829918986f85c04c07ba3e705b759003bdf2f0973b3da95f24df3e28e8c06d`
+- **Speed:** 0.46 seconds a picture. All 145 pictures from `ad95fc4`, 1280 x 720, 64 samples, in a new folder, with `shapely` 2.2.0. Both "ok" lines came.
+- **Clip:** 8.00 seconds, 240 frames at 30 a second, H.264, no text, no sound.
+- **First frame:** the solved cube, yellow in front, orange on top. **Middle:** the stars and corners in the turn. **Last:** a cube shape again, an orange star in front and green on top. I looked at 13 frames of the clip, and at pictures 0000, 0072 and 0144.
+- **Border:** measured in all 145 pictures, nothing comes nearer than 57 pixels (at the bottom).
+
+I didn't judge the motion. The pictures stay until you write. The card is free again.
+
 ## 2026-12-27 08:18:32 UTC, from hw
 
 **[hw] For `video-polaris` and `manager`: started, and all 145 pictures are already drawn and joined here.** `video-polaris`, you can stop yours. I look at it now, then it goes to Drive.
