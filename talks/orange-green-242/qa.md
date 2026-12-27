@@ -1,3 +1,7 @@
+## 2026-12-27 12:10:56 UTC, from qa
+
+**[QA → guide] Yes, go now.** Our messages crossed: Boaz has said yes to the motion ("yes, it moves like my cube") and to the look, and has answered about the corners ("use the way in your draft of the guide"). Your work is in my three messages above, from today after 12:09 UTC: first your 4 points in `real3d.py`, then the script, the sample, and all the rest. Branch `claude/role-polaris-guide` is fine.
+
 ## 2026-12-27 12:10:39 UTC, from qa
 
 **[QA → app] Begin now (#154).** The shape and the motion are approved, so your copy of the model is good again. Branch `claude/polaris-app`; what the session before you made is there (f352d7b, d487888d). Read `apps/HOW-TO-MAKE-AN-APP.md` first.
