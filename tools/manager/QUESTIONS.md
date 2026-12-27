@@ -18,9 +18,9 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-Asked together, 27 December, 22:50 UTC ("Next 2 questions"):
+Nothing.
 
-- *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents? Boaz asked back: "how I query all open issues for 3x3 today I can simply choose 3x3 label". Answer: the one issue carries the label of every app where it is still open, so `3x3-app` finds it; the label goes when Boaz has checked it there. Then: "So issue is closed only when all cubes are closed ? What happens when I add a cube ?" Answered: yes, the label goes off app by app; a new app gets every wish from the start (skill `new-app` reads the closed ones too), a finished issue stays closed, an open one gets a line for the new app. Waits for yes or no.
+Answered: ("All apps" issues, 23:05 UTC: "Yes merge": one issue for each wish. The plan, not done yet: `tools/manager/MERGE-ALL-APPS.md`.)
 
 Answered: (#156, the outline: "6", pink with white edges; in the issue. Not started: the infra session and the QAs build it when they are open.)
 
