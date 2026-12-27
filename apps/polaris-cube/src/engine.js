@@ -31,7 +31,6 @@ export function next(step, see, mine = null) {
   // --- Step 1. "Look first: does every face have one colour that all its 4 corners have? Then the corners are in place already"
   if (step === 'corners') {
     if (FACES.every(colour)) return { do: 'done' };
-    const RING = ['DRF', 'DLF', 'DLB', 'DRB'];      // the way that "Turn left" takes a bottom corner
     /** "Look straight at the corner you just did. Start at its white and go round anticlockwise: the next colour is the one you need." */
     const need = c => { const white = [...c].find(f => see[`${c}.${f}`] === 'W'); return white && see[`${c}.${after(c, white, 2)}`]; };
     const wanted = c => CORNERS.find(x => x !== c && piece(x).includes('W') && piece(x).includes(need(c)));
@@ -46,10 +45,10 @@ export function next(step, see, mine = null) {
     }
     if (!mine.turned) return mine.done < 4 ? play('left', [{ hold: 'UR' }], { mine: { ...mine, turned: true } }) : none();
     const at = wanted('DLF'), about = { look: 'DLF', colour: need('DLF'), corner: at }, did = { mine: { done: mine.done + 1, turned: false } };
-    if (at === RING[0]) return play('there', [], { ...about, ...did });
+    if (at === 'DRF') return play('there', [], { ...about, ...did });
     if (at === 'ULF') return play('right-down', [FOUR[0]], { ...about, ...did });
     if (at === 'URB') return play('right-up', [FOUR[2]], { ...about, ...did });
-    return at === 'DLB' && mine.done === 1 ? play('behind', [{ hold: 'UB' }, FOUR[2], { hold: 'UB' }], { ...about, mine }) : none(about);      // "Second corner only"
+    return none(about);      // "Second corner only: it can also be at the bottom back left": never here, because at least two white corners are in a row from the start (test/way.py proves it)
   }
 
   // --- Step 2, "Solving all six stars"

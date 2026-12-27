@@ -95,10 +95,6 @@ def judge(step, a, was, now, seen):
             if not want <= set(come) or come == row[-1]:
                 return "not the corner that comes next"
             row.append(come)
-        if case == "behind":
-            seen["behind"] = True
-            if len(row) != 1 or not {M.WHITE, M.next_colour(now, M.DLF)} <= set(M.piece_at(now, M.ULF)) and not {M.WHITE, M.next_colour(now, M.DLF)} <= set(M.piece_at(now, M.URB)):
-                return "the corner from behind isn't on top at the front left or the back right"
         return None
     if step == "stars":
         if not M.corners_placed(now):
@@ -178,6 +174,30 @@ def mixed(r, only=0):
     return [*out, {"hold": u + r.choice([f for f in faces if f not in (u, M.OPP[u])])}]
 
 
+def rows():
+    """The corners can lie in few ways, relative to each other. In each: how many white corners are in a row already, at best?"""
+    names = [M.cname(c) + d for c in M.CORNERS for d in ("", "'")]
+    key = lambda s: min(tuple(M.piece_at(M.whole(s, a), p) for p in M.CORNERS) for a in M.ROTATIONS)  # noqa: E731
+    seen, todo, out = {key(M.START): M.START}, [M.START], Counter()
+    while todo:
+        s = todo.pop()
+        for t in (M.run(n, s) for n in names):
+            if seen.setdefault(key(t), t) is t:
+                todo.append(t)
+    for s in seen.values():
+        best = 0
+        for t in (M.whole(s, a) for a in M.ROTATIONS):
+            n = 1 if M.WHITE in M.piece_at(t, M.DRF) else 0
+            while 0 < n < 4:
+                t = M.turn_left(t)
+                if not {M.WHITE, M.next_colour(t, M.DLF)} <= set(M.piece_at(t, M.DRF)):
+                    break
+                n += 1
+            best = max(best, n)
+        out[best] += 1
+    return out
+
+
 def play(app, jobs):
     r = subprocess.run(["node", "-e", CODE, app], input=json.dumps(jobs), capture_output=True, text=True)
     if r.returncode:
@@ -253,6 +273,9 @@ if __name__ == "__main__":
         why, count, longs = test(os.path.join(HERE, ".."), (args or ["push"])[0], many, pool)
     if why:
         sys.exit(f"WRONG: {why}")
+    if rows() != {2: 3, 3: 8, 4: 1}:
+        sys.exit("WRONG: not always two white corners in a row at the start of Step 1: the guide's special case for the second corner is needed")
+    print("ok  the corners can lie in 12 ways; in each at least two white ones are in a row already")
     print(f"ok  {many} mixed cubes, {sum(v for k, v in count.items() if ',' not in k and 'clockwise' not in k)} answers: each does what the guide says, all solved")
     if "--count" in sys.argv:
         for k in ("corners", "stars", "leaves", "end", "all", "holds", "runs"):
