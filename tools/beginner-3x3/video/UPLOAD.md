@@ -4,8 +4,12 @@ Only after Boaz's yes. Nothing is uploaded by a session. No link to a 3x3 video 
 
 ## The two folders in Drive
 
-1. `3x3/Temp, not for YouTube`: the videos.
-2. In it, `3x3 v2, for YouTube when Boaz says so`: all that goes with them, one folder per video.
+Both are in `3x3/Temp, not for YouTube`:
+
+1. `3x3 GAN`: the videos, with the real GAN cube (2026-12-27).
+2. `3x3 v2, for YouTube when Boaz says so`: all that goes with them, one folder per video. Texts, subtitles and voices are the same as before; only the cube is new.
+
+**Not these: `3x3 v2, ..., English.mp4`.** They show the old black cube. And not the files with ", small" at the end.
 
 **First listen** to a few minutes of `..., with the Hebrew voice.mp4` in a folder of number 2. The Hebrew voices were only measured, nobody has heard them yet.
 
@@ -13,16 +17,16 @@ Only after Boaz's yes. Nothing is uploaded by a session. No link to a 3x3 video 
 
 | Upload this | Its folder | Length | English title |
 |---|---|---|---|
-| `3x3 v2, full video, English.mp4` | `0 The full video` | 25:19 | How to solve the 3x3 cube: the full solution, step by step |
-| `3x3 v2, part 1, English.mp4` | `1 The story` | 2:26 | How to solve the 3x3 cube: the whole solution in short |
-| `3x3 v2, part 2, English.mp4` | `2 Step 1, the white cross` | 6:28 | How to solve the 3x3 cube: step 1, the white cross |
-| `3x3 v2, part 3, English.mp4` | `3 Step 2, the white corners` | 3:49 | How to solve the 3x3 cube: step 2, the white corners |
-| `3x3 v2, part 4, English.mp4` | `4 Step 3, the second layer` | 4:15 | How to solve the 3x3 cube: step 3, the second layer |
-| `3x3 v2, part 5, English.mp4` | `5 Step 4, the yellow cross` | 3:45 | How to solve the 3x3 cube: step 4, the yellow cross |
-| `3x3 v2, part 6, English.mp4` | `6 Step 5, the yellow corners in place` | 2:23 | How to solve the 3x3 cube: step 5, the yellow corners in place |
-| `3x3 v2, part 7, English.mp4` | `7 Step 6, turn the yellow corners` | 2:13 | How to solve the 3x3 cube: step 6, turn the yellow corners |
+| `3x3 GAN, full video, English.mp4` | `0 The full video` | 25:19 | How to solve the 3x3 cube: the full solution, step by step |
+| `3x3 GAN, part 1, English.mp4` | `1 The story` | 2:26 | How to solve the 3x3 cube: the whole solution in short |
+| `3x3 GAN, part 2, English.mp4` | `2 Step 1, the white cross` | 6:28 | How to solve the 3x3 cube: step 1, the white cross |
+| `3x3 GAN, part 3, English.mp4` | `3 Step 2, the white corners` | 3:49 | How to solve the 3x3 cube: step 2, the white corners |
+| `3x3 GAN, part 4, English.mp4` | `4 Step 3, the second layer` | 4:15 | How to solve the 3x3 cube: step 3, the second layer |
+| `3x3 GAN, part 5, English.mp4` | `5 Step 4, the yellow cross` | 3:45 | How to solve the 3x3 cube: step 4, the yellow cross |
+| `3x3 GAN, part 6, English.mp4` | `6 Step 5, the yellow corners in place` | 2:23 | How to solve the 3x3 cube: step 5, the yellow corners in place |
+| `3x3 GAN, part 7, English.mp4` | `7 Step 6, turn the yellow corners` | 2:13 | How to solve the 3x3 cube: step 6, turn the yellow corners |
 
-Not for YouTube: `..., with the Hebrew voice.mp4`. It is only to look at.
+Not for YouTube: `..., with the Hebrew voice.mp4`. It is only to listen to, and still shows the black cube.
 
 ## For each video, in YouTube Studio
 
