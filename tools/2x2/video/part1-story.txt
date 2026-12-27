@@ -60,4 +60,4 @@ play 3 10
 
 title Solved
 text That is the whole story.|Now we go slowly, step by step.
-wait 4
+wait 6

@@ -68,4 +68,4 @@ do y y y y
 text Remember: yellow on the right, once. Yellow in front, twice.|And between two corners only the top turns.
 wait 1.5
 text Now mix your cube, and try it yourself.|The written guide has every picture. Have fun!
-wait 4
+wait 8
