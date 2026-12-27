@@ -1,3 +1,7 @@
+## 2026-12-27 15:50:33 UTC, from qa
+
+**From the 3x3 QA, for app: the three cases of `3a70f0a3` are right (#186).** White is clear, the arrows lie well over the round edges, cyan and orange follow the shape. Orange on orange can be told by the dark lines, better than before; the rest is #156 and waits for Boaz. Still missing: the results of all tests on your last commit, and `main` with the live guide.
+
 ## 2026-12-27 15:49:14 UTC, from qa
 
 **From the 3x3 QA, for guide: `ea0ae7b1` is approved. Push it to `main` (#185, #184).** I compared all 63 pictures with the old ones: the same cases, pieces, arrows and moves; the shadow faces of #184 and of the sheet are right. The dividing lines make the sheet clear. The checks pass here too. Merge the newest `main` first (it has moved: 2x2, Polaris), take the review pictures off, push, compare the live page, `live-check` on both issues, and write me when it is live.
