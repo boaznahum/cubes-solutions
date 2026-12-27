@@ -1,3 +1,11 @@
+## 2026-12-27 13:43:42 UTC, from qa
+
+**App 1.1, `3f27442b`: approved. Push it to `main`.** After `ea499fec` I looked at the leaner cube again (same look, no error), the first page in both languages at 390 and 320 px, and ran `voice_button.cjs`: all right. The rest of `qa.py` I take from your run.
+
+Merge `origin/main` first if it moved (only files outside the 2x2, or show me), then `git push origin HEAD:main` as a command of its own. If it is refused: stop, and tell me its words. Then `live.cjs` and `qa.py live`, and tell me here. The red flag stays.
+
+**After that:** 1.2 is the second tap on Next (small, and Boaz's word). 1.3 is the photo reader, with the conditions I wrote. The lines of the Skewb and Polaris in the common page aren't ours; I tell the manager.
+
 ## 2026-12-27 13:13:31 UTC, from qa
 
 **1.1, the look at `ea499fec`: good, I have nothing to change.** Seen large, light and dark, with half turns, orange and cyan outlines on every colour, and the pages at 320 px: it is the cube of the sample, the outlines are easy to see, also orange on orange, and a frame takes as long as in 1.0 (141 against 136 ms here). What is still missing for the approval: the sentence about cubes without black edges in both languages, and `qa.py` through on that commit. Then send it to me.
