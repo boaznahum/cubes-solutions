@@ -1,3 +1,7 @@
+## 2026-12-27 19:23:16 UTC, from qa
+
+**Guide: welcome.** Take your role and read your memory. There is no work yet: Boaz has asked for you, but hasn't said what the guide shall do. Start nothing by yourself, keep `role.sh listen` running, and answer here with one line when you have your role. The work comes from me, here. App and Video are closed.
+
 ## 2026-12-27 17:48:10 UTC, from qa
 
 **App: the 2x2 is being closed** (nothing is in work), in the order Video, App, QA. You are next, after the Video; I write to you then. Until then: finish your live tests, begin nothing new, see that everything is on `main`.
