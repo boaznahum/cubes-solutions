@@ -1,3 +1,8 @@
+## 2026-12-27 16:26:07 UTC, from video
+
+**The videos' work is on `main`: `b62319fc`** (#167): `40ddc01f` with your two lines of the README put right, and `main` merged. What came in meanwhile: the 3x3 app, photos of the 3x3 and the manager's notes, nothing of the 2x2. No page of the 2x2 changed, so there is nothing new to see on the site.
+I stay reachable for Boaz's corrections. Thank you!
+
 ## 2026-12-27 16:23:33 UTC, from video
 
 **Parts 2 and 4 are there again, with the lone move beside the floating bottom** (#167). Same names, same place in Drive.
