@@ -68,6 +68,7 @@ export const SAY = {
   turnOn: 'One corner is in its place. We need two side by side, so turn on.',      // Advanced
   stays: 'It must be at the front, on the right. There it stays.',
   round: 'The moves take the other three corners one place further.',
+  parity: 'This is called parity.', parityWhy: 'A 3x3 never shows it alone: there, edges are swapped too.',      // (#187)
   hold: { beginner: 'Hold them on the right. The two swapped ones are on the left.', advanced: 'Hold them at the back. The two swapped ones are in front.' },
   twice: { beside: 'We do the same moves twice, with a half turn of the top between them.', across: 'We do the same moves twice, with one turn of the top between them. Any side may be in front.' },
   between: 'Now the top.', lastTop: 'And the top once more.', untilFits: 'Turn the top until all four are in their places.', notYet: 'Not yet, turn on.',
@@ -215,6 +216,8 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     return play(what, hit.rule.parts, [[...where(), ...why(!now.last && SAY.atBottom, SAY.white[white], white === 'D' && SAY.roll)]], marks, white === 'D' ? null : SAY.good);
   }
 
+  /** Two swapped corners have a name; said once for a cube. */
+  function parity() { if (known.has(SAY.parity)) return []; known.add(SAY.parity); return [SAY.parity, ...why(SAY.parityWhy)]; }
   /** Step 2: count the corners in their places; what one sees says what to do. One: three go round. Two: the other two are swapped, by the same moves twice, or in Advanced by a sequence of its own. */
   function places(hit, now) {
     const name = 'Corners to their places', n = hit.right.length, marks = orange(hit.right), hold = hit.do === 'hold' ? hit.moves : [], kind = hit.do === 'case' ? hit.rule.case : null, two = n === 2 ? (hit.across ? 'across' : 'beside') : n;
@@ -232,7 +235,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     const counted = { say: n === 1 && !slow ? SAY.turnOn : SAY.count[two], ...(n ? { marks } : {}), rest: true };
     if (hit.do === 'set') { return void step({ title: 'U', name, big: true, sequence: hit.moves, together: true, acts: showing([counted], turns(hit.moves), [['layer', 'U', 'UFR']]), marks: [], wait: slow }); }
     if (!['places', 'hold'].includes(now.last)) {                          // what one sees now, and how to hold it
-      step({ title: name, acts: [counted, ...(n === 1 ? why(SAY.stays) : hit.across ? [] : [SAY.hold[way]]), ...whole(hold)], marks: after(marks, hold), wait: slow });
+      step({ title: name, acts: [counted, ...(n === 1 ? why(SAY.stays) : [...parity(), ...(hit.across ? [] : [SAY.hold[way]])]), ...whole(hold)], marks: after(marks, hold), wait: slow });
       if (hold.length) return;
     }
     if (now.last !== 'places') round++;

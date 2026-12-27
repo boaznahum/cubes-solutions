@@ -17,7 +17,7 @@ A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides 
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`), together with all 10 cases |
 | `src/photos.js` | one photo -> one face: this cube's numbers for the shared reader (`apps/shared/net.js`) |
 | `src/assemble.js` | six faces, any order and any way round -> the cube, or a clear reason why not. No middle square says which face it is or in which light: the light is the one in which there are six colours, four squares each; the corners decide the places |
-| `voice/` | the 114 sentences, one clip each in English and in `voice/he/` in Hebrew (Umbriel, #175, #177). 56 of each are the 3x3 app's: same sentence, same file |
+| `voice/` | the 116 sentences, one clip each in English and in `voice/he/` in Hebrew (Umbriel, #175, #177). 56 of each are the 3x3 app's: same sentence, same file |
 
 **Other than in the 3x3 app:** there is no middle square, so no face has a name of its own and the app never says "the red face". The two ways have the same moves but for Step 2: with two corners swapped, Beginner does the moves of the step twice, Advanced one sequence that swaps them (`way` in `engine.js`; Boaz, 2026-12-27). It always starts from white; Advanced goes on from a white layer that is done. How the cube is held at the start doesn't matter: the first step turns it, and shows and says that.
 
