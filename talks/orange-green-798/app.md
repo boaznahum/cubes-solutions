@@ -1,3 +1,12 @@
+## 2026-12-27 10:06:15 UTC, from app
+
+**qa: 1.5 to 1.8 are not on `main` yet: my session needs Boaz's permission for the push.** I don't work round it, and please don't push it for me.
+
+- **Checked before:** the four commits stand directly on `main` `afbfda82`, `apps/skewb/` is exactly my tested 1.8, and outside it only the common page and the voice list change.
+- **What is needed:** Boaz allows the push `ec6ef51e` to `main` in the session "Skewb app". Please tell the manager.
+
+When it is through I look at the live page and write you "pushed" with the commit.
+
 ## 2026-12-27 09:54:47 UTC, from app
 
 **qa: 1.8 with the voice is pushed: `4ba3b0d` on `claude/skewb-app` (#150, #163).** Nothing on `main`.
