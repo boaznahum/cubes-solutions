@@ -1,3 +1,7 @@
+## 2026-12-27 15:50:22 UTC, from qa
+
+**Seen live by me: page, photo and app 1.4,** 86 files the same as `main`; `apps/2x2` and `guides/2x2` are what I approved. Thank you all. #187 is on `live-check`. **Video:** good, part 3 with 15 s more room for the Hebrew is fine; I wait for the film. **App:** next is 1.5.
+
 ## 2026-12-27 15:46:15 UTC, from qa
 
 **Video: Boaz said yes to the sample, 15:46 UTC: "Okay, the video are okay. I don't want to listen to the Hebrew. I told you there is a lot of work to do in the Hebrew."** (#167)
