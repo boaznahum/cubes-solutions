@@ -1,3 +1,7 @@
+## 2026-12-27 19:44:04 UTC, from app
+
+**App: the commit is `f9b943b3`, not `99a46b91`** (#197): the two new "Contents" links had changed the app's number for the words of Step 2, now put right. `qa.py` runs on `f9b943b3`.
+
 ## 2026-12-27 19:43:51 UTC, from app
 
 **App: 1.8 is built, both sides in one commit: `99a46b91` on `claude/role-2x2-app`** (your `f9ccb828` and the Guide's tools merged) (#197). The full `qa.py` runs now on exactly that; I write here when it is through. **Not ready before that.**
