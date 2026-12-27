@@ -261,13 +261,13 @@ def bottom(f, st, x, y, c=15, hot=(), track=(), show=None, label=True):
         f.text(x + 2.5 * c, y + 5 * c + 16, "bottom, top tipped away", 12, cls="muted")
 
 
-def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, bar_line=False):
+def unit(f, st, cx, top_y, hot=(), track=(), show=None, s=13, bar_line=False, only=frozenset({"bottom"})):
     """Cube and its bottom, centred on cx; top_y = top of the cube drawing. The bottom floats under the cube, seen
     through it, as in steps 2 and 3 (Boaz, 2026-12-23: the hidden faces the same way everywhere); until then it was
     bottom(), the square you see with the top tipped away. About 16 s high with its label."""
     global SHADOW_D
     old, SHADOW_D = SHADOW_D, UNIT_D
-    cube(f, st, cx, top_y + 5 * s, s, hot=hot, track=track, show=show, bar_line=bar_line, shadows=True, only={"bottom"})
+    cube(f, st, cx, top_y + 5 * s, s, hot=hot, track=track, show=show, bar_line=bar_line, shadows=True, only=only)
     SHADOW_D = old
 
 
@@ -589,12 +589,14 @@ NOW3 = M.run(NOW2_SEQ, M.SOLVED, M.BARS, check=True)     # end of step 3: tiles 
 assert all(NOW2[i] == MIX[i] for p in YELLOW_LAYER - CENTRES for i in M.PIECE_ST[p]), "yellow layer kept"
 
 
-def goal_new(name, st, keep, label, title, outline=(), track=()):
-    """outline: home places of long tiles, track: places of single pieces, both in orange."""
-    w, h = 200, 248
+def goal_new(name, st, keep, label, title, outline=(), track=(), back=False):
+    """outline: home places of long tiles, track: places of single pieces, both in orange. back: the back face floats
+    behind the cube too, where the outlined places are on it (Boaz, 2026-12-26: a hidden face that matters is drawn)."""
+    w, h, cx, up = (214, 290, 77, 42) if back else (200, 248, 100, 0)      # up: room for the back face above the cube
     f = Fig(w, h, label)
     f.text(w / 2, 20, title, 15, True)
-    unit(f, st, w / 2, 32, show=lambda hp: hp in keep, bar_line=set(outline) or False, track=track)
+    unit(f, st, cx, 32 + up, show=lambda hp: hp in keep, bar_line=set(outline) or False, track=track,
+         only={"bottom", "back"} if back else {"bottom"})
     f.save(name)
 
 
@@ -1652,9 +1654,10 @@ def main():
                    "again, by their recipes: everything solved, nothing swapped.")
     S5C2 = M.run("y", S5B)
     goal_new("goal5c2.svg", S5C2, STEP5C_SHOW, "Goal of part 2 of step 6b, the cube turned with y: the last two white edges, "
-             "in front and behind (orange outline), whole too, so all 4 white edges are whole. Grey: the side and white "
+             "in front and behind (orange outline), whole too, so all 4 white edges are whole. The back face floats behind "
+             "the cube, seen through it, the two halves of the edge behind outlined there too. Grey: the side and white "
              "centres, which don't matter yet.", "Goal of 6b part 2",
-             track=[(x, 2, z) for z in (2, -2) for x in (-1, 1)])
+             track=[(x, 2, z) for z in (2, -2) for x in (-1, 1)], back=True)
     for name, setup, seq, times, src, tgt in M.STEP5C_LAST:
         lab = (f"Part 2, the cube turned so the last two white edges are in front and behind; seen from the front "
                f"and right. Before: the half for the {SIDE_NAME[tgt]} is in the {SIDE_NAME[src]}, white "
