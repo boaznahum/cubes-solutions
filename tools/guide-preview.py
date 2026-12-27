@@ -35,7 +35,7 @@ for page in ("index.html", "cheat-sheet.html", "cheat-sheet-bw.html"):
         continue
     for shared in re.findall(r'(?:src|href)="\.\./(assets/[^"?#]+)', t):
         files[shared] = show("guides/" + shared)
-    for own in re.findall(r'(?:src|href)="((?!https?:|mailto:|\.\./|#|data:)[^"?#]+\.(?:svg|png|jpg|webp|js|css|json))', t):
+    for own in re.findall(r'(?:src|srcset|href)="((?!https?:|mailto:|\.\./|#|data:)[^"?#]+\.(?:svg|png|jpg|webp|js|css|json))', t):
         files[own] = show(f"guides/{guide}/{own}")
     t = t.replace('"../assets/', '"assets/')
     t = re.sub(r'href="\.\./', f'href="{SITE}', t)

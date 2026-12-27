@@ -208,10 +208,10 @@ const TESTS = {
     await away(now[0]); now = await names(p); if (now.length || !(await none(p))) return [false, `both deleted, and the list shows: ${now.join(', ') || 'no words about the empty list'}`];
     now = await again(); return [!now.length && await none(p) && !p.errors.length, now.length ? `after a reload ${now.join(', ')} is back` : `a trash in the row of each cube, with a name or without, it asks once; then the empty list says so, also after a reload ${p.errors.join(' ')}`];
   } },
-  47: { says: 'the buttons can be gone right after an update', test: async ({ page }) => {      // a new page with the old app.css: the address of app.css must change with its content, and each drawn symbol is right without any style
+  47: { says: 'the buttons can be gone right after an update', test: async ({ page }) => {      // a new page with the old app.css: the address of app.css must change with its content, and each drawn symbol is right without any style (the menu button brings its own, the site's blue)
     const p = await page('', devices['iPhone 13']), { href, now } = await p.evaluate(async () => { const e = document.querySelector('link[href^="app.css"]'), b = await (await fetch(e.href, { cache: 'no-cache' })).arrayBuffer(); return { href: e.getAttribute('href'), now: [...new Uint8Array(await crypto.subtle.digest('SHA-1', b))].map(x => x.toString(16).padStart(2, '0')).join('') }; });
     const v = /app\.css\?v=([0-9a-f]{6,40})$/.exec(href); if (!v) return [false, `the page asks for "${href}": an old one can come`]; if (!now.startsWith(v[1])) return [false, `the number in ${href} is old: now it is ${now.slice(0, 8)}`];
-    await p.route(/app\.css/, r => r.fulfill({ contentType: 'text/css', body: 'body { color: rgb(1, 2, 3); }  button, label { color: inherit; }' })); await p.goto('about:blank'); await p.goto(p.start); await p.waitForTimeout(700); const bad = await p.evaluate(() => { document.querySelectorAll('section, button').forEach(e => { e.hidden = false; }); return [...document.querySelectorAll('button svg, label svg')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width < 14 || r.width > 60 || r.height > 60 || ![c.fill, c.stroke].includes('rgb(1, 2, 3)'); }).map(e => e.closest('button, label').id || 'a button'); });
+    await p.route(/app\.css/, r => r.fulfill({ contentType: 'text/css', body: 'body { color: rgb(1, 2, 3); }  button, label { color: inherit; }' })); await p.goto('about:blank'); await p.goto(p.start); await p.waitForTimeout(700); const bad = await p.evaluate(() => { document.querySelectorAll('section, button').forEach(e => { e.hidden = false; }); return [...document.querySelectorAll('button svg, label svg')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width < 14 || r.width > 60 || r.height > 60 || ![c.fill, c.stroke].some(x => x === 'rgb(1, 2, 3)' || e.closest('#menuBtn') && x === 'rgb(47, 111, 214)'); }).map(e => e.closest('button, label').id || 'a button'); });
     return [!bad.length, bad.length ? `without the style these symbols are too big or have no colour: ${bad.join(', ')}` : `${href}, and each symbol is right without the style`];
   } },
   48: { says: 'another ready cube deletes the last cube', test: async ({ page, started }) => {      // three ready cubes without a name, also one from a link: all are in My cubes, each goes on where it was; the same one again is no second row
@@ -389,7 +389,53 @@ const TESTS = {
       return { bad: [...new Set(bad)], second, all: said.size }; });
     return [!bad.length && second > 0, bad.length ? `${bad.length} sentences with the wrong name: ${bad.slice(0, 6).join(' / ')}` : `${all} texts, "second layer" in ${second} of them, in both languages`];
   } },
-  144: { says: "a layer's role first, then its colour", test: async ({ page }) => {      // "the first layer, the yellow one" (Boaz, #1, #123): in all sentences and titles, and in the page's own messages; both languages. A place ("the top two layers", what Uw turns) is no name
+  122: { says: "step 1 says \"the other yellow edge comes home\" when two come home", test: async ({ page }) => {      // every ready cube, step 1: a sentence of one or of more yellow edges that come home is true; q21, the third cube, had the wrong one
+    const { execFileSync } = require('child_process'), root = require('path').join(__dirname, '..'), cubes = execFileSync('python3', ['build/bank.py', 'later', 'q21', '3', '0'], { cwd: root }), said = execFileSync('node', ['test/words1.mjs'], { cwd: root, input: cubes, encoding: 'utf8' }).trim().split('\n').pop();
+    return [/ 0 wrong/.test(said), said];
+  } },
+  168: { says: 'step 4, the line that explains orange and cyan is below the edge', test: async () => ran('lines_cut.cjs') },
+  79: { says: '3x3: in the first seconds on a slow connection a tap does nothing', test: async ({ page }) => {      // a new phone on a slow connection taps before the app is there: the tap counts, or the button is grey
+    const first = await page(), url = first.url().split('#')[0], b = first.context().browser(), WANT = { mine: 'library', choose: 'bank', scramble: 'mix', lang: 'he' };
+    const told = await Promise.all(Object.entries(WANT).flatMap(([id, want]) => [100, 1200].map(async wait => {
+      const c = await b.newContext(devices['iPhone 13']), p = await c.newPage(), cdp = await c.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 300, downloadThroughput: 600 * 125, uploadThroughput: 600 * 60 });
+      const t0 = Date.now(); await p.goto(url, { waitUntil: 'commit' }); await p.waitForSelector(`#${id}`); await p.waitForTimeout(wait); const early = !(await p.evaluate(i => document.getElementById(i).onclick, id)), off = await p.locator(`#${id}`).isDisabled(); if (!off) await p.evaluate(i => document.getElementById(i).click(), id);
+      const there = off || await p.waitForFunction(w => (w === 'he' ? document.documentElement.lang === 'he' : !document.getElementById(w).hidden), want, { timeout: 45000 }).then(() => Date.now() - t0, () => 0); await c.close(); return { id, wait, early, there };
+    }))), lost = told.filter(t => !t.there), early = told.filter(t => t.early).length;
+    return [!lost.length && early > 0, lost.length ? `lost: ${lost.map(t => `${t.id}, ${t.wait} ms after it was seen`).join('; ')}` : `${early} taps before the app was there, none lost`];
+  } },
+  139: { says: "photos with reflections, does the reader get the colours right?", test: async () => ran('shine_squares.mjs') },      // white light on some stickers; real photos: python3 test/photos.py DIR shine
+  137: { says: "a menu at the top left: the guide, release notes, about", test: async ({ page }) => {      // the three lines are there, in both languages, on three screens; the newest note is this version, each note one line; the guiding waits while the menu is open, voice on and off, and goes on after it
+    const wrong = [], view = (width, height) => ({ ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 1 }), step = p => p.evaluate(() => { const k = JSON.parse(localStorage['bandaged-step2']); return `${k.at}/${k.done || 0}`; }), now = p => p.evaluate(() => document.getElementById('subtitle').textContent.trim());
+    await Promise.all([[390, 664, 0, 1], [320, 568, 1, 0], [320, 568, 0, 0], [844, 390, 0, 1]].map(async ([w, h, he, voice]) => {
+      const at = `${w}x${h}${he ? ' Hebrew' : ''}, voice ${voice ? 'on' : 'off'}: `, p = await page('', view(w, h), 1); if (!(await p.$('#menuBtn'))) return wrong.push(at + 'no menu');
+      if (he) { await p.click('.crumb .lang'); await p.waitForTimeout(400); } await ready(p, 5); if (!voice) await p.click('#sound'); await p.waitForTimeout(500);
+      const v = (await p.textContent('#version')).trim(); await p.click('#menuBtn'); await p.waitForTimeout(1200); const was = [await step(p), await now(p)], cube = () => p.evaluate(() => document.getElementById('cube').toDataURL()), pic = await cube(); await p.waitForTimeout(9000);      // the sentence that was begun may end
+      const is = [await step(p), await now(p)]; if (is[0] !== was[0] || is[1] !== was[1]) wrong.push(`${at}the guiding goes on behind the open menu: ${was.join(' "')}" then ${is.join(' "')}"`); else if (await cube() !== pic) wrong.push(at + 'the cube moves behind the open menu');
+      const rows = await p.$$eval('#menu .m-row span', l => l.map(e => e.textContent)); if (rows.length !== 4) wrong.push(`${at}${rows.length} lines: ${rows}`); await p.click('#menu [data-part=notes]');
+      const notes = await p.$$eval('#menu li', l => l.map(e => [e.querySelector('b').textContent, e.querySelector('span').textContent, Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)), e.scrollWidth > e.clientWidth + 1])); if (!notes.length || !v.includes(notes[0][0])) wrong.push(`${at}the newest note is ${notes[0]}, the app is ${v}`); for (const n of notes) if (n[2] !== 1 || n[3]) wrong.push(`${at}"${n[1]}" is not one line`); if (he && notes.some(n => !/[א-ת]/.test(n[1]))) wrong.push(at + 'a note is not Hebrew');
+      if (!(await p.getAttribute('#menu a.m-row', 'href')).includes('guides/bandaged-5x5')) wrong.push(at + 'the guide is another one');
+      await p.click('#menuBtn'); await p.waitForTimeout(300); if (await p.$('#menu')) wrong.push(at + 'the cross does not close it'); const shut = await step(p); if (shut.split('/')[0] !== was[0].split('/')[0]) wrong.push(`${at}another step after closing: ${was[0]} then ${shut}`);
+      for (let k = 0, s; k < 100; k++) { s = [await step(p), await now(p)]; if (s[0] !== was[0] || s[1] !== was[1]) break; await p.waitForTimeout(150); if (k === 99) wrong.push(at + 'it does not go on after the menu is closed'); }
+      if (await p.isEnabled('#pause') && /Pause|השהיה|עצירה|הפסקה/.test(await p.textContent('#pause'))) { await p.click('#pause'); const word = await p.textContent('#pause'), i = await step(p); await p.click('#menuBtn'); await p.waitForTimeout(300); await p.click('#menuBtn'); await p.waitForTimeout(2500); if (await p.textContent('#pause') !== word || await step(p) !== i) wrong.push(at + 'the reader had pressed Pause, and closing the menu goes on'); } else wrong.push(at + 'the test could not press Pause');
+      if (p.errors.length) wrong.push(at + p.errors[0]);
+    }));
+    return [!wrong.length, wrong.slice(0, 5).join('; ') || 'three lines, both languages, three screens; the guiding waits while it is open and goes on after it, voice on and off'];
+  } },
+  158: { says: 'voice off, a tap on Next must not hide the turn', test: async ({ page }) => {      // a reader who taps Next before the turn has come sees the cube jump from picture to picture (Boaz saw it in the Skewb app)
+    const run = async wait => {
+      const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }, 1); await ready(p, 5); await p.click('#sound');
+      await p.evaluate(async () => { const { Drawing } = await import(new URL('src/draw.js', location.href).href), show = Drawing.prototype.show; window.turns = []; let still = true;
+        Drawing.prototype.show = function (c, m, t, ...more) { if (t && t.angle) { if (still || !turns.length) turns.push(0); still = false; turns[turns.length - 1]++; } else still = true; return show.call(this, c, m, t, ...more); }; });
+      const step = () => p.evaluate(() => JSON.parse(localStorage['bandaged-step2']).at);
+      const need = await p.evaluate(async () => { const at = f => new URL('src/' + f, location.href).href, [{ readPage }, { script }, { ready }] = await Promise.all(['page.js', 'guide.js', 'bank.js'].map(f => import(at(f)))), { cases } = readPage(await (await fetch('../../guides/bandaged-5x5/index.html')).text()); return script(ready((await (await fetch('cubes.json')).json())[5]), cases, 'learn').map(s => s.turn.length); });
+      let hidden = 0, all = 0, pages = 0; const t0 = Date.now();
+      while (pages < 40 && all < 10 && Date.now() - t0 < 60000) { const i = await step(); await p.evaluate(() => { turns.length = 0; }); await p.waitForTimeout(wait); if (await step() !== i) continue; await p.click('#next'); for (let k = 0; k < 60 && await step() === i; k++) await p.waitForTimeout(100); pages++; const seen = await p.evaluate(() => turns.filter(n => n > 3).length); if (need[i]) { all += need[i]; hidden += Math.max(0, need[i] - seen); } }
+      return [hidden, all, pages, p.errors.length];
+    };
+    const got = await Promise.all([run(250), run(900)]);
+    return [got.every(([hidden, all,, e]) => !hidden && all > 3 && !e), got.map(([hidden, all, pages], i) => `Next ${[.25, .9][i]} s after a page begins: ${hidden} of ${all} turns not seen on ${pages} pages`).join('; ')];
+  } },
+  144: { says: "say the role of a layer first, then its colour", test: async ({ page }) => {      // "the first layer, the yellow one" (Boaz, #1, #123): in all sentences and titles, and in the page's own messages; both languages. A place ("the top two layers", what Uw turns) is no name
     const p = await page('', undefined, 1), { bad, good, all } = await p.evaluate(async () => {
       const base = location.href.split(/[?#]/)[0], load = f => import(new URL('src/' + f, base).href), { ready } = await load('bank.js'), { script, SAY } = await load('guide.js'), { readPage, readLater } = await load('page.js'), text = async f => (await fetch('../../guides/' + f)).text(), html = await text('bandaged-5x5/index.html'), later = readLater(html, JSON.parse(await text('bandaged-5x5/algs.json')), await text('beginner-3x3/index.html')), { cases } = readPage(html), bank = await (await fetch('cubes.json')).json(), { hebrew } = await load('words.js');
       const said = new Set(), deep = v => { if (typeof v === 'string') said.add(v); else if (v && typeof v === 'object') Object.values(v).forEach(deep); }; deep(SAY);
@@ -400,7 +446,7 @@ const TESTS = {
       return { bad: [...new Set(bad)], good, all: said.size }; });
     return [!bad.length && good > 0, bad.length ? `${bad.length} texts name a layer by its colour or its place alone: ${bad.slice(0, 14).join(' / ')}` : `${all} sentences and the page's messages: role first in ${good} of them, in both languages`];
   } },
-  129: { says: 'the version number has no line of its own', test: async ({ page }) => {      // in the first line, beside its text; over nothing; without it the page is as high as with it; the first line is one line
+  129: { says: "the version number without a line of its own", test: async ({ page }) => {      // in the first line, beside its text; over nothing; without it the page is as high as with it; the first line is one line
     const bad = [], sizes = [[390, 664, ''], [390, 664, '?lang=he'], [320, 568, ''], [320, 568, '?lang=he']];
     await Promise.all(sizes.map(async ([width, height, q]) => { const p = await page(q, { ...devices['iPhone 13'], viewport: { width, height } }, 1);
       const look = async where => { const r = await p.evaluate(() => { const e = document.getElementById('version'), bad = []; if (!e || !e.getBoundingClientRect().width) return ['no version number'];

@@ -36,7 +36,7 @@ const NONE = 'We solve it in six steps, layer by layer.';
     },
     async () => {                                                      // Next at any moment; back: a new text
       const p = await open(false); await said(p, 1); const a = await state(p), from = await at(p); await p.click('#next'); await p.waitForTimeout(150); const b = await state(p); ok(a.next && await at(p) === from + 1, 'Next works while the text rolls'); ok(b.old.length === 1, 'the next page goes on with the same text');
-      for (let k = 0; k < 25; k++) { const was = await at(p); await p.click('#next'); await p.waitForTimeout(k % 3 * 160); if (await at(p) < was + 1) { ok(false, 'Next did nothing at page ' + was); break; } }
+      for (let k = 0; k < 25; k++) { const was = await at(p); await p.click('#next'); await p.waitForTimeout(k % 3 * 160); if (!(await p.waitForFunction(was => JSON.parse(localStorage.getItem('beginner-3x3')).at > was, was, { timeout: 25000 }).then(() => true, () => false))) { ok(false, 'Next did nothing at page ' + was); break; } }      // the turns of the page come first (issue 157)
       const i = await at(p); await p.click('#back'); await p.waitForTimeout(150); ok(await at(p) === i - 1 && !(await state(p)).old.length, 'Back: the text begins anew');
       await p.click('#fast'); await p.waitForFunction(() => !document.querySelector('#fast.on'), null, { timeout: 20000 }); ok(await at(p) >= i, '">>" works too'); await p.close();
     },
@@ -50,6 +50,6 @@ const NONE = 'We solve it in six steps, layer by layer.';
     },
   ].map(f => f().catch(e => ok(false, 'stopped: ' + e.message.split('\n')[0]))));
   // no other file has a time of its own
-  for (const f of ['app.js', 'voice.js', 'draw.js']) for (const [, name, t] of fs.readFileSync(path.join(own, 'src', f), 'utf8').matchAll(/\b(clock|later|wait)\((\d+)\)/g)) if (!(f === 'voice.js' && t === '400')) ok(false, `${f}: a time in the code: ${name}(${t})`);
+  for (const f of ['app.js', 'voice.js', 'draw.js']) for (const [, name, t] of fs.readFileSync(path.join(own, f === 'voice.js' ? '../shared' : 'src', f), 'utf8').matchAll(/\b(clock|later|wait)\((\d+)\)/g)) if (!(f === 'voice.js' && t === '400')) ok(false, `${f}: a time in the code: ${name}(${t})`);
   await browser.close(); server.close(); console.log(bad ? `${bad} WRONG` : 'all right'); process.exit(bad ? 1 : 0);
 })();

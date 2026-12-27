@@ -34,7 +34,7 @@ def on_site(f):
 
 def version():
     """(mark of the files on the site, files here that differ from them)"""
-    files = [f for f in git("ls-files", "apps/beginner-3x3").split("\n") if f.count("/") == 2 and f.endswith((".html", ".css", "cubes.json")) or "/src/" in f or f.endswith("/index.json")] + ["guides/beginner-3x3/index.html", "guides/assets/style.css"]
+    files = [f for f in git("ls-files", "apps/beginner-3x3").split("\n") if f.count("/") == 2 and f.endswith((".html", ".css", "cubes.json")) or "/src/" in f or f.endswith("/index.json")] + ["guides/beginner-3x3/index.html", "guides/assets/style.css"] + [f for f in git("ls-files", "apps/shared").split("\n") if f.count("/") == 2 and f.endswith(".js")]
     with ThreadPoolExecutor(8) as pool:
         got = dict(zip(files, pool.map(on_site, files)))
     return hashlib.sha1(b"".join(hashlib.sha1(got[f]).digest() for f in files)).hexdigest()[:12], [f for f in files if open(os.path.join(ROOT, f), "rb").read() != got[f]]

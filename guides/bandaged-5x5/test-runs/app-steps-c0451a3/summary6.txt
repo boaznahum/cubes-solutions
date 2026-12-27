@@ -1,0 +1,4 @@
+20000 cubes: {'finished': 20000} | turns 284, most 403; cases a cube 33.0, most 47
+cases: {'s6a-left': 55106, 's6a-right': 54705, 's6a-right out': 11194, 's6b-A': 9474, 's6b-A out': 2125, 's6b-A2': 7896, 's6b-Am': 13748, 's6b-Am out': 5432, 's6b-Am2': 7825, 's6b-B': 12799, 's6b-B2': 8276, 's6b-Bm': 8778, 's6b-Bm2': 8328, 's6b-S': 2475, 's6b-S out': 11660, 's6b-S2': 3241, 's6b-Sm': 4027, 's6b-Sm2': 8055, 's6b-parity swapped': 9992, 's6c-t-row-2': 56727, 's6c-t-row-2 out': 26276, 's6c-t-row-3': 56410, 's6c-t-row-3 out': 25791, 's6c-t-row-3-mirror': 56298, 's6c-t-row-3-mirror out': 26301, 's6c-x': 60909, 's6c-x out': 22951, 's6c-x-mirror': 61025, 's6c-x-mirror out': 22792}
+
+exit 0

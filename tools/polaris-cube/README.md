@@ -24,6 +24,10 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `leaf_on_photo.py` | The leaf laid over the straight photo of the white face: the old one, too small, and the measured one (`review/23-leaf-on-photo.jpg`) |
 | `star_leaf_measure.py` | The whole face measured on that photo: star, corner and leaf with their round tips and the pocket between them (`review/24-face-measured.jpg`). These are the numbers to draw from |
 | `sledge.py`, `mitm.py`, `stars.py` | Earlier searches (the Skewb centre-swap text, meet-in-the-middle, star arrangements) |
+| `real3d.py` | The realistic cube in Blender: shapes, colours, poses, one picture. `python3 real3d.py` checks its shapes and all 16 turns against `model.py` |
+| `real3d_guide.py` | Draws the guide's pictures with it, and the black-and-white line drawings (`--bw`) |
+| `gap_look.py`, `close_look.py` | Look for light through the gaps, and at single spots close by |
+| `check_all.sh`, `look.cjs` | All checks before a push at the same time; pictures of the page and PDFs of both sheets to look at |
 | `draw_card.py`, `draw_bl.py` | Draw the algorithm card and the BL-corner picture as SVG into `out/` |
 
 `photos/` holds Boaz's photos from the sessions, resized to 800 px:

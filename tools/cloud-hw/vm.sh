@@ -20,8 +20,8 @@ if [ "$hours" = off ]; then
     --update-env-vars="GPU_URL=$(gcloud run services describe card --region="$region" --format='value(status.url)')"
   exit
 fi
-read -rp "A machine for $hours hours, about $((hours * 3 / 4 + 1)) dollars. Type yes: " answer
-[ "$answer" = yes ] || { echo "Nothing was made."; exit 1; }
+answer=; while [ -z "${answer//[[:space:]]/}" ]; do read -rp "A machine for $hours hours, about $((hours * 3 / 4 + 1)) dollars. Type yes: " answer || break; done      # an empty Enter, for example from pasting, only asks again
+[[ ${answer,,} =~ ^[[:space:]]*yes[[:space:]]*$ ]] || { echo "Nothing was made."; exit 1; }
 gcloud services enable compute.googleapis.com
 start=$(mktemp); trap 'rm -f "$start"' EXIT
 cat > "$start" <<'X'
@@ -30,7 +30,7 @@ set -e
 export HOME=/root
 apt-get update && apt-get install -y git python3-venv libx11-6 libxrender1 libxfixes3 libxi6 libxkbcommon0 libxext6 libsm6 libice6 libgl1 libegl1 libgomp1
 python3 -m venv /opt/uv && /opt/uv/bin/pip install uv
-/opt/uv/bin/uv venv --python 3.13 /opt/draw && /opt/uv/bin/uv pip install --python /opt/draw/bin/python bpy==5.3.1 numpy==2.5.5 pillow==13.0.0
+/opt/uv/bin/uv venv --python 3.13 /opt/draw && /opt/uv/bin/uv pip install --python /opt/draw/bin/python bpy==5.3.1 numpy==2.5.5 pillow==13.0.0 shapely==2.2.0
 git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions /opt/repository
 useradd -m draw
 exec runuser -u draw -- env CUBE_GPU=1 LIMIT=900 PORT=8080 /opt/draw/bin/python /opt/repository/tools/cloud-hw/server.py

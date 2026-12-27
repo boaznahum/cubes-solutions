@@ -204,6 +204,9 @@ def is_down(mv):
     return m.WORDS[mv].endswith("down")
 
 
+ON = "#1f62c8"                 # an arrow on the puzzle: the dark blue on the dark page too, the pale one is lost on blue
+
+
 def arrow(f, mv, ox, oy, s, view="front", w=6):
     """Polaris-style arrow over the top front edge next to the turning corner."""
     cx = 0.5 if mv[0] == "R" else -0.5
@@ -217,10 +220,10 @@ def arrow(f, mv, ox, oy, s, view="front", w=6):
     bx, by = x1 - 0.6 * hl * math.cos(ang), y1 - 0.6 * hl * math.sin(ang)
     d = "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in xy[:-1]) + f" L{bx:.1f},{by:.1f}"
     f.p.append(f'<path d="{d}" class="case" stroke-width="{w + 5}" stroke-linejoin="round" stroke-linecap="round"/>')
-    f.p.append(f'<path d="{d}" class="arrow" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+    f.p.append(f'<path d="{d}" class="arrow" style="stroke:{ON}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
     l, r = ang + 2.6, ang - 2.6
     f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 + hl*math.cos(l):.1f},{y1 + hl*math.sin(l):.1f} '
-               f'L{x1 + hl*math.cos(r):.1f},{y1 + hl*math.sin(r):.1f} Z" class="head"/>')
+               f'L{x1 + hl*math.cos(r):.1f},{y1 + hl*math.sin(r):.1f} Z" class="head" style="fill:{ON}"/>')
 
 
 def check_arrows():
@@ -372,7 +375,7 @@ def fig_hold(name="hold.svg"):
         f.p.append(f'<path d="M{px:.0f},{py:.0f} L{px + dx:.0f},{py - 55:.0f}" class="arrow" stroke-width="2.5"/>')
         f.text(px + dx + (6 if anchor == "start" else -6), py - 58, txt, 22, True, anchor=anchor)
     tx, ty = proj((0, 1, 0), x, y, s)
-    f.text(tx, ty + 6, "top", 18, True)
+    f.text(tx, ty + 6, "top", 18, True, cls="on")
     rx, ry_ = proj((1, 0, 0), x, y, s)
     f.text(rx + 62, ry_, "right", 18, True)
     f.save(name)

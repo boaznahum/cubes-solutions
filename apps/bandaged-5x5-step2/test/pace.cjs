@@ -33,7 +33,7 @@ const KEEP = 'bandaged-step2', NONE = "The pale squares don't matter now. They j
     },
     async () => {                                                      // Next at any moment; back: a new text; the cube stays where it is
       const p = await open(false); await said(p, 1); const place = () => p.evaluate(() => { const r = document.getElementById('cube').getBoundingClientRect(); return [r.x, r.y, r.width, scrollY].map(Math.round).join(); }), a = await state(p), from = await at(p), spot = await place(), moved = new Set(); await p.click('#next'); await p.waitForTimeout(150); ok(a.next && await at(p) === from + 1, 'Next works while the text rolls');
-      for (let k = 0; k < 25; k++) { const was = await at(p); await p.click('#next'); await p.waitForTimeout(k % 3 * 160); const t = await place(); if (t !== spot) moved.add(t); if (await at(p) < was + 1) { ok(false, 'Next did nothing at page ' + was); break; } }
+      for (let k = 0; k < 25; k++) { const was = await at(p); await p.click('#next'); await p.waitForTimeout(k % 3 * 160); const t = await place(); if (t !== spot) moved.add(t); for (let n = 0; n < 150 && await at(p) < was + 1; n++) await p.waitForTimeout(100); /* turns that were not seen yet come first (#158): eight of them take 9 s */ if (await at(p) < was + 1) { ok(false, 'Next did nothing at page ' + was); break; } }
       ok(!moved.size, `the cube stays in its place ${spot} ${[...moved]}`);
       const i = await at(p); await p.click('#back'); await p.waitForTimeout(150); ok(await at(p) === i - 1 && !(await state(p)).old.length, 'Back: the text begins anew');
       await p.click('#fast'); await p.waitForFunction(() => !document.querySelector('#fast.on'), null, { timeout: 30000 }); ok(await at(p) >= i, '">>" works too');
@@ -49,7 +49,7 @@ const KEEP = 'bandaged-step2', NONE = "The pale squares don't matter now. They j
     },
   ].map(f => f().catch(e => ok(false, 'stopped: ' + e.message.split('\n')[0]))));
   // no other file has a time of its own (400: a moment that is not worth the words "The voice is loading"; 1000 in speed(): ">>" shows all but the turns at once)
-  for (const f of ['app.js', 'voice.js', 'draw.js']) for (const [, name, t] of fs.readFileSync(path.join(__dirname, '../src', f), 'utf8').matchAll(/\b(clock|later|wait|setTimeout)\((?:r, )?(\d{3,})\)/g)) if (!(f === 'voice.js' && t === '400')) ok(false, `${f}: a time in the code: ${name}(${t})`);
+  for (const f of ['app.js', 'voice.js', 'draw.js']) for (const [, name, t] of fs.readFileSync(path.join(__dirname, f === 'voice.js' ? '../../shared' : '../src', f), 'utf8').matchAll(/\b(clock|later|wait|setTimeout)\((?:r, )?(\d{3,})\)/g)) if (!(f === 'voice.js' && t === '400')) ok(false, `${f}: a time in the code: ${name}(${t})`);
   for (const p of all) if (p.errors.some(e => !/voice\/he\/index/.test(e))) ok(false, 'errors: ' + p.errors.join('; '));
   await s.close(); console.log(bad ? `${bad} WRONG` : 'all right'); process.exit(bad ? 1 : 0);
 })();
