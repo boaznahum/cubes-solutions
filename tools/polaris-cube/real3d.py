@@ -620,6 +620,7 @@ def fins(p):
                     mesh.materials.append(m)
                     o = bpy.data.objects.new(mesh.name, mesh)
                     o["slot"], o["dark"] = [AXIS[x] for x, _ in OUTLINES[q]].index(h), m is not colour   # for paint()
+                    o["leaf"] = FACE[f]                   # for pose()
                     bpy.context.collection.objects.link(o)
                     o.parent = piece
 
@@ -717,8 +718,13 @@ def pose(twist=None, turn=None):
     """Puts the built pieces in place: see matrices()."""
     from mathutils import Matrix
     to = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)
-    for q, m in matrices(twist, turn).items():
+    ms = matrices(twist, turn)
+    for q, m in ms.items():
         build.pieces[q].matrix_world = Matrix((to @ m @ to.T).tolist()).to_4x4()
+        for ch in build.pieces[q].children:                    # the dark bands only close a hairline: away from each
+            if ch.get("dark"):                                 # other, a leaf and its corner have sides of one colour
+                a, b = ms[("corner", q[1])], ms[("leaf", q[1], AXIS[ch["leaf"]])]
+                ch.hide_render = bool(np.trace(a.T @ b) < 1 + 2 * math.cos(math.radians(1.5)))
 
 
 def graphics_card(scene):
