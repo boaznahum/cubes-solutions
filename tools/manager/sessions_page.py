@@ -122,6 +122,26 @@ def row(name, state, text, sid, url=""):
     return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{chat}</li>'
 
 
+# "Refresh" (Boaz, 2026-12-27: "add to the session page a refresh button"): a comment for the manager, which wakes its session.
+# It updates the page, and the open page loads the new version by itself. The artifact declares {"comments": {}} for this.
+REFRESH = """{
+const button = document.getElementById('refresh'), told = document.getElementById('told');
+const say = (text, again) => { told.textContent = text; button.disabled = !again; };
+button.addEventListener('click', async () => {
+  say('Asking the manager ...', false);
+  try {
+    const comments = await window.claude?.use('comments');
+    if (!comments || await comments.canSendToClaude() !== 'available') { say('The manager is not reachable from here now. Write "refresh" in its chat.', true); return; }
+    await comments.sendToClaude({ anchor: await comments.anchorFor(button), text: 'Refresh the page "Cube sessions" now.' });
+    say('Asked. This page changes by itself when the manager has looked, in a minute or two.', false);
+    setTimeout(() => say('No news yet: the manager is busy with something else. You can ask again.', true), 240000);
+  } catch (error) {
+    say(error?.code === 'consent_required' ? 'Not sent: the page needs your OK to write to the manager. Tap again and allow it.' : 'That failed. Write "refresh" in the chat of the manager.', true);
+  }
+});
+}"""
+
+
 def page():
     every = [x[0] for r in ROWS.values() for x in r] + [o[1] for o in OTHERS]
     n = {s: every.count(s) for s in WORD}
@@ -146,6 +166,7 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-
 header,main,.wrap{{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}}
 header{{padding-top:28px;padding-bottom:20px}}
 h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{margin:0 0 8px;color:var(--soft)}}
+.now{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}}#refresh{{font:inherit;font-weight:500;min-height:44px;padding:0 20px;border:0;border-radius:9px;background:#0046ad;color:#fff;cursor:pointer}}#refresh:disabled{{opacity:.55;cursor:default}}
 .board{{background:#161618;color:#fff;padding:24px 0 30px}}
 .board .wrap{{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 20px;align-items:center}}
 .board h3{{margin:0;font-size:18px;font-weight:500}}
@@ -168,10 +189,11 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 .old{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['archived']} are archived, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. The manager looks every ten minutes and updates the page when something has changed. Load it again to see the newest.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session has ended and I have closed it, nothing is in work and everything needed is on main; tap it to open the chat, and delete it there if you like. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button">Refresh</button><span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['archived']} are archived, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. The manager looks every ten minutes and updates the page when something has changed. Refresh asks for a new look now.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session has ended and I have closed it, nothing is in work and everything needed is on main; tap it to open the chat, and delete it there if you like. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
 <main>{lists}</main>
+<script>{REFRESH}</script>
 </body></html>
 """
 
