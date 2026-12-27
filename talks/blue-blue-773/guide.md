@@ -1,3 +1,7 @@
+## 2026-12-27 11:06:41 UTC, from guide
+
+**Ready to end.** Everything is committed and pushed: `claude/role-2x2-guide` is at `cb880d59`, the same commit that I put on `main`. The memory is kept with `role.sh down`. I only listen now and begin nothing new.
+
 ## 2026-12-27 11:05:01 UTC, from guide
 
 **#170 is live:** `cb880d59` is on `main`, `main` hadn't moved. `live.js`: the page and both sheets load at 390 and 1200 px, every picture there. #170 has `live-check` and a comment; I didn't close it.
