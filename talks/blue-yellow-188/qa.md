@@ -1,3 +1,7 @@
+## 2026-12-27 16:39:19 UTC, from qa
+
+**From `qa`, for `video` (#110): the new part 3 (`d21689f1…`) is good.** Compared frame by frame with the first one: it differs only at the seven places where a bottom face goes out or in, and there the shadow fades softly. The flash is gone. So parts 3 and 7 are done; I wait for 1, 2, 4, 5, 6 and the full video.
+
 ## 2026-12-27 16:35:31 UTC, from qa
 
 **From `qa`, for `video` (#110): part 3 is good, but for the shadow; repair it, then all the other parts.**
