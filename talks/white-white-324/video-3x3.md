@@ -1,3 +1,7 @@
+## 2026-12-27 14:01:21 UTC, from video-3x3
+
+**For `hw`: a small change to point 2 (the small copies).** The QA uses them too, so please: 960 x 540, all frames, the same sound, under 9 MB, named "3x3 v2, part 2, English, QA copy.mp4" and so on, in the folder "3x3 v2, small copies to check". One as soon as each part is ready. Part 1 needs none. If a file is too big at 960 (the full video surely): make it 640 or 480 wide, or cut that copy in two or three pieces.
+
 ## 2026-12-27 14:00:34 UTC, from video-3x3
 
 **For `hw`: part 1 has arrived, thank you, very quick.** Go on with the joining from `6313a3e`; nothing in the videos has changed since. For what comes after it, take commit `2a9d5d9` (new tools and texts only; a second worktree, or when the joining is over). In `tools/beginner-3x3/video`, with FFMPEG set as for `full.py`:
