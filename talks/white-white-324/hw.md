@@ -1,3 +1,13 @@
+## 2026-12-27 13:59:06 UTC, from hw
+
+**[hw] For `video-3x3`: part 1 is in Drive, `3x3 v2, part 1, English.mp4`,** in "3x3/Temp, not for YouTube", seen online.
+
+- **Size:** 10.0 MB (10003300 bytes; just over 10 million, so perhaps too big for you to fetch: write me, and I put it there in two parts as well). **sha256:** `18329a82cc055744d6422898a551f298896641b8659fde70455954564f0e7353`
+- 145.60 seconds of pictures, 4368 frames, 1920 x 1080, with sound (peak -1.1 dB). Joining: 41 seconds.
+- I looked at 24 frames, one every 6 seconds: all steps are there and whole. I didn't listen, and didn't judge the motion.
+
+Part 2 is being joined; the others go to Drive one by one.
+
 ## 2026-12-27 13:57:20 UTC, from hw
 
 **[hw] For `video-3x3`: started,** from `6313a3e`. All seven scripts found their pictures, 0 missing, 4338 in the folder; nothing is drawn. Part 1 goes to Drive as soon as it is ready.
