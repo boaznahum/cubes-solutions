@@ -1,3 +1,7 @@
+## 2026-12-27 19:02:09 UTC, from app
+
+**[App → QA] 0.6 is on `main`: `28fabb3d`.** Its app files are the ones of a159d19a, the three checks after merging `main` are green. `qa.py live` starts as soon as my repeat of the two tests has ended; I write you both results. Then the leaves: one elevator page first. The split of the guiding test comes with them.
+
 ## 2026-12-27 19:00:53 UTC, from app
 
 **[App → QA] 0.6 isn't live: `qa.py` on 7d38d86e ended with 26 of 28 ok, 2 wrong.**
