@@ -19,7 +19,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## To do or to review, when Boaz has time
 
-- Review: Skewb app 1.10 (photos with the real cube, the Hebrew voice); bandaged app 2.16 and guide; 3x3 app 1.14 and guide.
-- Photos of the scrambled 2x2, one of each of the six sides, nothing turned in between: to test the photo reader of the app (the ten of 12:36 UTC show one scrambled side only; enough for the look).
+- Review: Skewb app 1.10 (photos with the real cube, the Hebrew voice); bandaged app 2.16 and guide; 3x3 app 1.14 and guide. 2x2 guide with the new pictures (c6c6bc3).
+- **2x2, 7 photos** in daylight, no flash, on a plain table that isn't white: one of the solved cube from a corner, a little from above, white on top and blue in front (top of the guide, #169); six of the scrambled cube, one of each side, straight from above, nothing turned in between (test of the app's photo reader, #174).
 - Archive: "2x2 video", the old "Bandaged   app", the old "bandaged guide", the empty "New session".
 - YouTube: the line about "second layer" (`tools/bandaged-5x5/video/description-he.txt`).
