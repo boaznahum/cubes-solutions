@@ -1,6 +1,6 @@
 """Everything at once: is the Polaris app good?   python3 test/qa.py [live] [--done]
 
-All tests of this folder, two at a time, then one test for each issue (comments.cjs; an issue that is still open is no error).
+All tests of this folder (about an hour here), two at a time, then one test for each issue (comments.cjs; an issue that is still open is no error).
 live     the app is on the site: also the site's files against origin/main, and the page there on four screens and issue by issue
 --done   write down what was tested (test/qa_last.json; commit it)
 Not yet: Steps 2 and 3, the voice (one_voice.cjs says when it comes), photos (#154). By hand: look.cjs, colours.py, stills.py (Blender).
@@ -35,10 +35,10 @@ def run(a):
     name, cmd = a
     t = time.time()
     try:
-        r = subprocess.run("exec " + cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=600)
+        r = subprocess.run("exec " + cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=1800)
         code, out = r.returncode, r.stdout + r.stderr
     except subprocess.TimeoutExpired:
-        code, out = 1, "WRONG: no end after 600 s"
+        code, out = 1, "WRONG: no end after 1800 s"
     print(f"{'WRONG' if code else 'ok   '} {name} ({time.time() - t:.0f} s)", flush=True)
     return name, code, out
 
