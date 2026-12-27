@@ -1,14 +1,16 @@
-Saved 2026-12-27 14:45 UTC, commit 1b1a035
+Saved 2026-12-27 14:50 UTC, commit 45cc9e3
 
-# 3x3 video: memory, 2026-12-27, about 14:46 UTC
+# 3x3 video: memory, 2026-12-27, about 14:53 UTC
 
-**Now (#110): everything is made and in Drive, "3x3/Temp, not for YouTube"** (commit 1b1a035 on claude/role-3x3-video): full video (25:19) and seven parts, English (QA: right, the corrected ones have the plain names) and with the Hebrew voice (hw's report of 14:44, all checks ok). The QA tests the Hebrew ones now; the material for the final report is in talk blue-yellow-188.
+**Finished (#110): all eight 3x3 videos, English and with a Hebrew voice, are in Drive, "3x3/Temp, not for YouTube". The QA said yes to all. The work is on main (45cc9e3).** Nothing is in work.
 
-**Then**
-1. The QA's yes; the QA reports to Boaz. UPLOAD.md in tools/beginner-3x3/video is Boaz's list for YouTube.
-2. After Boaz's yes to YouTube: names in tools/drive_videos.py ("4 Step 3, the second layer", PART-v2).
-3. The branch to main after the QA's yes.
+**Waits for Boaz:** hearing a few minutes of a Hebrew video (voices only measured), and a yes to YouTube. Boaz's list: tools/beginner-3x3/video/UPLOAD.md. #110 stays open: only Boaz closes it.
+
+**After that yes**
+1. Names in tools/drive_videos.py ("4 Step 3, the second layer", PART-v2); files to "3x3/For YouTube" with the names of HOW-TO-MAKE-A-GUIDE.md, section 8.
+2. The links on the guide: the 3x3 QA orders it.
+3. Tell hw that the pictures may go (hw keeps them, and the joined videos, until I write).
 
 **Checks:** he_all.sh OUT PART... makes the voices and names faults (`--pause 0.3`); check_voice.py DIR measures finished voices; check_finished.py the videos; voice_he_try.py tries a sentence. Umbriel's length for the same words varies by 1 to 2 s.
 **Rules:** nothing old in Drive deleted, nothing on YouTube, nothing on the Google drawing machine.
-**Learned:** nobody has listened to the voices, only measured. `meanwhile shadows off` in a script moves a face while the voice speaks, so times stay. Files over 10 MB can't be read from the cloud. The guide's picture stays as it is (#184).
+**Learned:** `meanwhile shadows off` in a script moves a face while the voice speaks, so times stay. Files over 10 MB can't be read from the cloud. The guide's picture stays as it is (#184).
