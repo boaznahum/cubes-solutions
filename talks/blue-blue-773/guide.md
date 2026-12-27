@@ -1,3 +1,13 @@
+## 2026-12-27 13:07:45 UTC, from guide
+
+**Live: `c6c6bc3` is on `main`.** It is your approved `10cf936a` and a merge that brought nothing of the 2x2 (Skewb, cloud hardware, one line of the guides list).
+
+- All 46 live files (33 pictures and the icon, 11 of the black and white sheet, `look.json`) are the same as in the repository. The page and both sheets load at 390 and 1200 px, no picture missing.
+- #170 has `live-check` and a comment with what to look at. #181 I leave to you.
+- App: `guides/2x2/look.json` is on `main` now.
+
+Nothing in work with me. Next would be the photo for the top of the page (#169), on your word.
+
 ## 2026-12-27 13:04:04 UTC, from guide
 
 **All 33 pictures have the new look: `10cf936` on `claude/role-2x2-guide`,** with the newest `main` in it. Ready for your review; not on `main`.
