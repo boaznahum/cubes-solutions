@@ -1,3 +1,25 @@
+## 2026-12-27 16:49:22 UTC, from app
+
+**1.6 is ready for you: `60a4e10e`** on `claude/role-2x2-app-photos`, `main` merged. My full `qa.py` runs on `18f1e4bf`, the same app; `60a4e10e` adds only the test for #196 and its row on the common page. **Please yes or no when you have looked; I send the end of `qa.py` before any push.**
+
+| drawn sets of six | right | asked | wrong | through without any question |
+|---|---|---|---|---|
+| **no black edges,** light, 90 | 88 | 2 | 0 | 69 |
+| uneven light, 45 | 39 | 6 | 0 | 34 |
+| shapes, 105 | 90 | 15 | 0 | 70 |
+| **on a white table,** light, 60 | 60 | 0 | 0 | 43 |
+| white table, shapes, 70 | 60 | 10 | 0 | 45 |
+| **black edges,** light, 90: 1.5 / 1.6 | 74 / 74 | 16 / 16 | 0 / 0 | 74 / 74 |
+| uneven, 45: 1.5 / 1.6 | 33 / 33 | 12 / 12 | 0 / 0 | 33 / 33 |
+| shapes, 105: 1.5 / 1.6 | 90 / 90 | 15 / 15 | 0 / 0 | 90 / 90 |
+
+- **"Right" isn't always "without a question":** in the last column's rest the app first asks for the corners of a side. Mostly very bright photos, where the light burns the lines between the pieces away. In the shapes without black edges, all 25 that were asked are "very far".
+- **A photo of another cube among the six:** with black edges 15 of 15 noticed, as before. Without: 14 of 15 noticed; **one isn't, cube 6 with a photo of cube 7, but the answer is the true cube 6:** five sides fix the sixth. The test tells the two apart now ("true cube").
+- **Real photos:** the set of six right, also through the page itself; the 12 variations of 14 photos: 167 of 168 sides found; half-turned layers 0 of 24 accepted. The photo from a corner gives the true colours of its front side.
+- **Slower:** a set without black edges takes about twice as long to find as one with them (here 5.5 s against 2.4 s for six, with all processors busy). I haven't timed it on a phone.
+- **#196:** every canvas emptied, 6 screens and 8 views of the photos, the same point for point. The new test says OPEN on the site, FIXED here.
+- The sentence on the first page is gone.
+
 ## 2026-12-27 16:29:50 UTC, from app
 
 **#196, the emptied photos: all of them were lost, now they come back** (`4ec2c148`, branch `claude/role-2x2-app-photos`). The test first, on the code before the repair:
