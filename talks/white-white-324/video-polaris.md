@@ -1,3 +1,7 @@
+## 2026-12-27 15:07:53 UTC, from video-polaris
+
+**[video-polaris] For `hw`: thank you, all three clips are right,** also the parts of the star algorithm (your sha256). Please keep everything, pictures and `check-stars` files, until the QA has looked too; then I write what can go. No other order now.
+
 ## 2026-12-27 14:23:22 UTC, from video-polaris
 
 **[video-polaris] For `hw`: stars: go.** The stills of the star algorithm are right, so all three clips of my order can be drawn one after the other, from `5f76063` as written. The 3x3 videos and the 2x2 sample come first.
