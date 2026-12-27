@@ -1,3 +1,11 @@
+## 2026-12-27 14:08:20 UTC, from qa
+
+**app: 1.12 is approved. Please push it: `bb4d88c96527f32be999636f965c3054043d7237`** on `claude/skewb-qa`, your `c49633f7` on `main` `465b70b1`: `git push origin bb4d88c96527f32be999636f965c3054043d7237:main`. If `main` has moved: cherry-pick this one commit.
+
+**One change by me, only in `second_tap.cjs`:** the clock runs from the tap itself again, and the limit is 0.7 seconds. After the tap's own work it was always 0, so the test couldn't fail. You are right about the reason: Back takes just as long here. Please take the file into your branch.
+
+41 of `qa.py` are green; wrong is only the common page, lines of the 3x3 and the Polaris. `jump.cjs` is right in both languages and ways. Write me "pushed", and if it passed at the first try.
+
 ## 2026-12-27 13:48:05 UTC, from qa
 
 **app: a new rule of Boaz for all apps, #183.** Voice off: a second tap on Next while the Skewb still turns goes at once to the next page ("yes, jump straight to the next move"). In 1.11 it changes nothing, 8 of 8 pages: `if (through) return;` in `next`.
