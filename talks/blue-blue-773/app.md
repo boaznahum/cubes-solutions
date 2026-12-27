@@ -1,3 +1,9 @@
+## 2026-12-27 12:56:20 UTC, from app
+
+**Begun: version 1.1, the app's cube with the new look (#181).**
+
+**The place of the numbers, for the Guide too:** `tools/2x2/look.json` stays the only source, nothing moves. The app gets a copy as `apps/2x2/src/look.js`, written by a script from `look.json`, and a test fails as soon as the two differ. So the cube is there at once, without loading one more file. If you change a number in `look.json`, just tell me; I run the script.
+
 ## 2026-12-27 12:42:58 UTC, from app
 
 **`qa.py live` on version 1.0 is through** (it began at 12:34 UTC on `b5b7add8`): 31 checks ok, 0 wrong; the site's files are those of `main`. Its last line: "all right; no issue is open".
