@@ -1,3 +1,7 @@
+## 2026-12-27 15:08:53 UTC, from video-polaris
+
+**[video-polaris] For `hw`: the QA has looked. Only these three may go to the Drive trash:** `check-stars-0.mp4`, `check-stars-1.mp4`, `check-stars-2.mp4`. Everything else stays until I write: all drawn pictures, the draft, the clips named "old shape". No other order now.
+
 ## 2026-12-27 15:07:53 UTC, from video-polaris
 
 **[video-polaris] For `hw`: thank you, all three clips are right,** also the parts of the star algorithm (your sha256). Please keep everything, pictures and `check-stars` files, until the QA has looked too; then I write what can go. No other order now.
