@@ -24,7 +24,14 @@ First: `bash tools/role.sh who` (nothing printed = this session has no role yet)
 
 Run by the manager. Another session tells Boaz to say it to the manager, or does only step 2 for itself.
 
-1. **Which cube?** If Boaz didn't say it: ask with buttons.
+**One session or a group: every one of them updates its status in its own chat, as its last message** (Boaz, 2026-12-27: "when I asked to shut down someone or a group they all should update the status, fix the skill"). Boaz opens the chat and reads that message; what the page or the manager says doesn't replace it.
+
+- It holds for every shutdown: one role, a cube, "all closed sessions", an idle one (part F).
+- **A session that is closed already is no exception.** Its last message is old or not in the form of step 2, point 5: `unarchive_session`, then `send_message`: "You have ended and stay ended. Take no role, start no listener, change nothing. Check with `git diff --stat origin/main...origin/claude/role-ID` and write only your new last message:" and the form. Read it, then `archive_session` again.
+- **What it says must stay true.** Something of it changes after the closing (its last bit goes on main, say): let it write a new one, the same way.
+- Order: the message is there and right (`list_events`, kinds `result`), then `archive_session`, then the page "Cube sessions".
+
+1. **Which sessions?** If Boaz didn't say it: ask in the chat.
 2. Send each session of that cube, QA first, this message (`send_message`, its id is in `role.sh list`; **refused, for whatever reason, or no answer in 10 minutes: at once `tools/talk.sh send` in its talk**, without asking Boaz and without a box to paste, Boaz, 2026-12-27):
 
    > From the manager: Boaz wants to end the sessions of CUBE and start them again. Prepare to shut down now. You are the role ID.
@@ -40,7 +47,7 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
    > "this session has no role": first `bash tools/role.sh take ID`. Answer me only if it can't be done.
 
 3. `bash tools/role.sh ready CUBE` in the background: it ends when all are ready. Look at the list: is each memory there, and good enough for somebody who knows nothing?
-4. Each one must have written READY FOR SHUTDOWN in its own chat (Boaz, 2026-12-27), so that Boaz sees it there; `list_events` shows it. Approved work is on `main`: `git diff --stat origin/main...origin/claude/role-ID` must be empty; something there: not ready, however small, and it is not closed. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each. The server refuses one ("trusted device"): only Boaz can archive that one, in the app (⋯, Archive); give the link, and `free` it after.
+4. Each one must have written its status, in the form of step 2, point 5, as the last message in its own chat; read it with `list_events`. Missing, or not true any more: it writes it again, before anything is closed. Approved work is on `main`: `git diff --stat origin/main...origin/claude/role-ID` must be empty; something there: not ready, however small, and it is not closed. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each. The server refuses one ("trusted device"): only Boaz can archive that one, in the app (⋯, Archive); give the link, and `free` it after.
 5. Start the cube again: part C.
 
 **A session that is open always listens to the git inbox** (Boaz, 2026-12-27: "If it's blocked by Claude or Anthropic, it should be used the Git inbox. Why I need to repeat it again and again?"). On that day the manager's own text told the bandaged App and Guide to stop listening, and Boaz hadn't archived them: they were open, `send_message` was refused, and the inbox reached nobody. So the listener ends only with the session.
@@ -91,7 +98,7 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 Seen on 2026-12-27: with about 20 cloud sessions open, a new one is made but not started ("its start was refused for a limit").
 
 1. **An idle session is closed, without asking Boaz** (Boaz, 2026-12-27: "shutdown any idle"). Idle: nothing in work, nothing running, it only listens or waits for an answer. Look for them before you start a team, and when a start was refused. Its memory brings it back in a minute.
-2. The message of part B, step 2, with this in front: "If something is in work or running at this moment, don't shut down: answer me in one line what it is." Only a session that is itself "ready to end" is closed; no "go" from Boaz is needed for these. Look first: the memory is there, and the branch of the role is at the commit that the memory names. Then `archive_session`, `role.sh free ID`.
+2. The message of part B, step 2, with this in front: "If something is in work or running at this moment, don't shut down: answer me in one line what it is." Only a session that is itself "ready to end" is closed; no "go" from Boaz is needed for these. Look first: the memory is there, nothing of the branch is missing on `main`, and the last message in its chat is the status of part B. Then `archive_session`, `role.sh free ID`.
 3. Stay open: you, `hw`, and the QA of each cube that is in work.
 4. **When work comes for a closed role, start it again** (part C, for that role alone) before you or its QA write to it. Tell the QA which of its team are closed: it asks you when it needs one.
 5. A session that was made but not started: don't make a second one. When there is a place, send it one message; it starts, with its first prompt.
