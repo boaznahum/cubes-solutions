@@ -28,6 +28,10 @@ th { color: var(--muted); font-weight: 600; }
 figure { margin: 20px 0; }
 figure img { width: 100%; height: auto; display: block; }
 figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* <body class="numbered">: "Figure 12." before each caption, counted by the page (every figure has one picture and a caption) */
+.numbered { counter-reset: figure; }
+.numbered figure { counter-increment: figure; }
+.numbered figcaption::before { content: "Figure " counter(figure) ". "; font-weight: 700; color: var(--fg); }
 .note { border-left: 3px solid var(--accent); padding: 4px 12px; color: var(--muted); }
 .credit { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--card);
           border-radius: 8px; padding: 10px 14px; margin: 0 0 20px; }

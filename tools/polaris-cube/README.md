@@ -29,6 +29,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `real3d_guide.py` | Draws the guide's pictures with it, and the black-and-white line drawings (`--bw`) |
 | `gap_look.py`, `close_look.py` | Look for light through the gaps, and at single spots close by |
 | `check_all.sh`, `look.cjs` | All checks before a push at the same time; pictures of the page and PDFs of both sheets to look at |
+| `figures_look.cjs` | Every figure by its number, one picture each: phone 320 (light, dark) and desktop; sizes, and what is missing or sticks out |
 | `video/moves.py`, `video/clip.py` | The clips: every sequence as a list of steps, checked against `model.py`, and the camera. The app's sequences come from `moves.py` |
 | `video/check_shape.sh`, `video/through.py` | After a new shape: does a piece go through another one in a move, and the stills to look at |
 | `video/compare.py`, `video/look.py`, `video/look_pair.sh` | Two sets of pictures compared; pictures to look at |

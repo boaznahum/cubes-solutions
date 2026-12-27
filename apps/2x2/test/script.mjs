@@ -27,6 +27,7 @@ function holds(t, c, marks, s, coming) {
     [SAY.atBottom]: () => at[0] === 'D', [SAY.under]: () => at[0] === 'D' && s.after.piece('DFR') === c.piece(at), [SAY.takeOut]: () => at === 'UFR', [SAY.roll]: () => c.see('DFR', 'D') === 'W', [SAY.sameTwo]: () => home(c, 'UFR'), [SAY.notSame]: () => !home(c, 'UFR'),
     [SAY.stays]: () => orange.length === 1 && home(c, at), [SAY.round]: () => home(c, 'UFR') && !orange.includes('UFR'), [SAY.roundAgain]: () => home(c, 'UFR') && TOP.filter(p => home(c, p)).length === 1, 
     [SAY.turnOn]: () => rights.length === 1, [SAY.hold.beginner]: () => rights.length === 2 && !across && [c, s.after].some(x => ['UFL', 'UBL'].every(p => !home(x, p))) && ['UFL', 'UBL'].every(p => !home(s.after, p) || all(s.after)), [SAY.hold.advanced]: () => rights.length === 2 && !across && ['UFL', 'UFR'].every(p => !home(s.after, p) || all(s.after)),
+    [SAY.parity]: () => rights.length === 2, [SAY.parityWhy]: () => rights.length === 2,
     [SAY.twice.beside]: () => others === 'UBL,UFL', [SAY.twice.across]: () => across, [SAY.untilFits]: () => ['', 'U', 'U2', "U'"].some(m => all(after(m))) && !all(c), [SAY.notYet]: () => !all(c), [SAY.swap]: () => others === 'UFL,UFR' && all(after("R' F R' B2 R F' R' B2 R2 U'")), [SAY.swapAcross]: () => across,
     [SAY.over.next]: () => TOP.every(fitsUp) && down(c) === 'x2', [SAY.over.places]: () => TOP.every(p => home(c, p)), [SAY.already.first]: () => down(c) !== null, [SAY.from]: () => down(c) !== null, [SAY.already.places]: () => TOP.every(p => home(c, p)) && down(c) === '',
     [SAY.already.twist]: () => c.solved(), [SAY.yellowUp]: () => down(c) === 'x2', [SAY.find]: () => TOP.some(p => c.see(p, 'U') !== 'Y') && c.see('UFR', 'U') === 'Y', [SAY.following]: () => c.see('UFR', 'U') === 'Y', [SAY.times[2]]: () => c.see('UFR', 'R') === 'Y', [SAY.times[4]]: () => c.see('UFR', 'F') === 'Y', [SAY.sides]: () => TOP.every(p => c.see(p, 'U') === 'Y') && s.after.solved(), [SAY.solved]: () => c.solved(), [SAY.ready]: () => c.solved() }[t];
@@ -51,6 +52,8 @@ function arrowTrue([kind, a, ...b], act, next, s, c, k) {
 }
 const total = { beginner: [0, 0, 0], advanced: [0, 0, 0] }, kinds = {};
 function check(steps, way, start) {
+  const told = steps.flatMap(s => s.acts.map(text)), swapped = told.findIndex(t => /The other two are swapped\.$/.test(t || ''));                       // two swapped corners: the name, right after it, once (#187)
+  if (way in total && (told.filter(t => t === SAY.parity).length !== (swapped < 0 ? 0 : 1) || swapped >= 0 && told[swapped + 1] !== SAY.parity)) wrong(`${way}: parity is not said once, right after the two swapped corners`);
   const end = steps[steps.length - 1];
   if (!end.after.solved() || !end.end) wrong(`${way}: not solved at the end`);
   steps.forEach((s, i) => {
