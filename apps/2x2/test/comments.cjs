@@ -73,6 +73,17 @@ const TESTS = {
     const { all } = await import('../build/voice_list.mjs'), clips = Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../voice/he/index.json'), 'utf8'))).length; if (clips < all.length) left.push(`${clips} of ${all.length} Hebrew clips`);
     return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `not yet: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
   } },
+  187: { says: 'two swapped corners are called parity', test: async ({ page }) => {
+    // What the reader sees on the way through the two ready cubes with that name; that it is said once and at the right moment: script.mjs
+    const wrong = [], names = await (await page()).evaluate(async () => (await (await fetch('cubes.json')).json()).map(c => c.name)), two = names.flatMap((n, i) => (/^Parity: two swapped corners/.test(n) ? [i] : [])); if (two.length !== 2) wrong.push(`${two.length} ready cubes with the name`);
+    await Promise.all(two.flatMap(i => ['beginner', 'advanced'].flatMap(way => ['en', 'he'].map(async lang => {
+      const p = await page('', { quick: true }); let seen = ''; if (lang === 'he') await p.click('#lang'); await ready(p, i); await p.click('#sound'); await p.click(`[data-way=${way}]`);
+      for (let k = 0; k < (way === 'advanced' ? 3 : 5); k++) { if (k > (way === 'advanced' ? 0 : 3)) await p.waitForFunction(() => /Repeat|שוב/.test(document.getElementById('pause').getAttribute('aria-label')), null, { timeout: 60000 }); /* a page says its sentences one after the other */ seen += ' ' + await p.textContent('#rolled'); await next(p); await p.waitForTimeout(150); } const word = lang === 'he' ? /קוראים פריטי/ : /called parity/, why = lang === 'he' ? /צלעות מתחלפות/ : /edges are swapped too/;
+      if (!word.test(seen)) wrong.push(`${lang}, ${way}, cube ${i + 1}: the word isn't seen`); if (why.test(seen) !== (way === 'beginner')) wrong.push(`${lang}, ${way}, cube ${i + 1}: the sentence about the 3x3`); wrong.push(...p.errors);
+    }))));
+    const guide = await (await page()).evaluate(async () => (await (await fetch('../../guides/2x2/index.html')).text()).includes('called parity')); if (!guide) wrong.push('the word is not in the guide');
+    return [!wrong.length, wrong.length ? few(wrong) : 'both ready cubes, both ways, English and Hebrew; the guide has it too'];
+  } },
 };
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
