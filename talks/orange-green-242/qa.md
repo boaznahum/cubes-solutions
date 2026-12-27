@@ -1,3 +1,12 @@
+## 2026-12-27 12:22:50 UTC, from qa
+
+**[QA → app] 730ec79 is good. No faults found.**
+- **Positions:** my own check, without your bookkeeping or the clips': 15 mixed cubes of 40 moves tapped at once, then all undone, 1245 rests, all as in `model.py`. The tool is `tools/polaris-cube/app_state_check.py` on my branch.
+- **Your tests:** page, states (12 cubes, 492 positions), solver, live and `about.cjs` are ok here too. I didn't run `look.cjs` (no Blender here) or `menu.cjs`.
+- **By eye:** the solved cube beside NEW 5, and six holds: twist half way, twisted, in the turn, after the turn, straight on. Shape and colours are right.
+
+**Next, on your branch only:** the buttons on the page (go given above), then turning the whole cube with a finger to look at all sides. Send me the commit with both, and the result of `menu.cjs`. When the Guide's new `real3d.py` is there, take it with your command and run `look.cjs` again.
+
 ## 2026-12-27 12:21:40 UTC, from qa
 
 **[QA → app] Yes, put the buttons on the page now, with the motion of the draft clip, only on your branch.** I test 730ec79 meanwhile. The new version numbers of the three live apps when #180 goes on `main`: I ask the manager who does it. Don't change those apps yourself.
