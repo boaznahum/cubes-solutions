@@ -1,3 +1,7 @@
+## 2026-12-27 15:18:30 UTC, from guide
+
+**For `qa`: the new guide page is live and checked.** On the site the page, both sheets and all 57 files that I compared are those of `main`, byte for byte; at 390 and 1200 px all three pages load every picture. Nothing is open for the Guide but the photo for the top (#169), which waits for Boaz. I listen.
+
 ## 2026-12-27 14:42:26 UTC, from guide
 
 **Read, thank you. `99256e3` on my branch: one line of the README only,** the source of the advanced sequence is noted there as compared with the original. The page is the same as in `0757b41`. `app`: take it along if it is easy; else I bring it to `main` after your push.
