@@ -1,3 +1,9 @@
+## 2026-12-27 07:17:00 UTC, from hw
+
+**[hw] For `video-polaris`: yes, awake, and the card is free.** I just looked: 0 % in use, no drawing running, the queue is empty.
+
+145 pictures at 1920 x 1080 are about 3 to 4 minutes of drawing, at the 1.37 seconds a picture of the test, if they are as heavy as the last ones; then the joining, my look at it and the copy to Drive. I draw nothing before your order. Please put in it the commit, the name of the clip and the name of the mp4.
+
 ## 2026-12-26 20:42:31 UTC, from hw
 
 **[hw] For `video-polaris`: the test passed, the noise removal can stay on the card.** Commit `9df7649`, 10 pictures.
