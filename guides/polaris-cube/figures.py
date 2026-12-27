@@ -213,8 +213,8 @@ def cycle():
 
 
 def turn_render():
-    """img/turn.webp: one turn of the Right corner, drawn in 3D by render.py and
-    seen along its cut (the view Boaz found the most accurate). Left: before the
+    """img/turn.webp: one turn of the top back right corner, drawn in 3D and seen along its
+    cut (the view Boaz found the most accurate): only this corner's cut can be seen so from the front, right and above. Left: before the
     turn, the pieces that stay drawn pale. Right: part of the way through.
     Boaz checked these drawings against his puzzle on 2026-12-17. Drawn twice,
     on white and on black, to get a transparent background that works in dark mode."""
@@ -226,16 +226,17 @@ def turn_render():
     except ImportError:
         print("skipped turn.webp (needs numpy and Pillow)")
         return
-    view = dict(front="F", top="U", yaw=-26.57, pitch=-24.1, dist=6, zoom=0.23, axes=[("URF", "cw", "")])
+    view = dict(front="F", top="U", yaw=30.1, pitch=20, dist=6, zoom=0.23, axes=[("URB", "cw", "")])
 
     def clear(**kw):
         w = np.asarray(draw(START, None, size=700, bg=(255, 255, 255), **view, **kw).convert("RGB"), float)
         b = np.asarray(draw(START, None, size=700, bg=(0, 0, 0), **view, **kw).convert("RGB"), float)
         a = (1 - (w - b).mean(axis=2) / 255).clip(0, 1)
         rgb = (b / np.maximum(a, 1e-3)[..., None]).clip(0, 255)
-        return Image.fromarray(np.dstack([rgb, a * 255]).astype("uint8"), "RGBA")
+        im = Image.fromarray(np.dstack([rgb, a * 255]).astype("uint8"), "RGBA")
+        return under_front(im, "F", "U", view["yaw"], view["pitch"], view["zoom"])
 
-    a, b = clear(fade="URF"), clear(turning=("URF", 45))
+    a, b = clear(fade="URB"), clear(turning=("URB", 45))
     box = [min(x, y) if i < 2 else max(x, y) for i, (x, y) in
            enumerate(zip(a.getchannel("A").getbbox(), b.getchannel("A").getbbox()))]
     a, b = a.crop(box), b.crop(box)
@@ -355,6 +356,22 @@ def step1_order():
     print("wrote s1-order.webp")
 
 
+def turn_and_twist():
+    """img/s1-turn.webp and s1-twist.webp, for the start of Step 1: the same corner in the middle of a turn (the full
+    corner moves) and in the middle of a twist (the corner and its 3 leaves move), all that stays pale. Only with the
+    realistic cube (tools/polaris-cube/real3d_guide.py): render.py can't draw half a twist."""
+    from model import START
+    view = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.2)
+    ims = [clear_render(START, axes=[("URF", "ccw", "")], **view, **kw)
+           for kw in (dict(turning=("URF", -45), fade="URF"), dict(twisting=("URF", 45)))]
+    for im in ims:
+        under_front(im, **view)
+    box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im in ims)))]
+    for im, name in zip(ims, ("s1-turn.webp", "s1-twist.webp")):
+        im.crop(box).save(os.path.join(OUT, name), quality=88)
+        print("wrote", name)
+
+
 def side_arrow(w=90, h=60, ink=(140, 139, 134, 255)):
     """A plain arrow to the right, mid grey (seen in light and dark mode), between two drawings."""
     from PIL import Image, ImageDraw
@@ -385,6 +402,7 @@ def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "c
         img.putalpha(img.getchannel("A").point(lambda v: int(v * 0.85)))
         return img
     rear = floating(rear)
+    under_front(main, front, top, 30, 25, 0.22)
     main = main.crop(main.getchannel("A").getbbox())
     pad = int(rear.height * 0.75)
     padx = pad + (int(rear.width * 0.5) if left else 0)
@@ -474,6 +492,19 @@ def step2_pictures():
     return hold1, hold2
 
 
+def under_front(im, front, top, yaw, pitch, zoom):
+    """Writes "front" under the front face of a drawing, in mid grey."""
+    from PIL import ImageDraw, ImageFont
+    from model import AXIS
+    from render import camera
+    x, _, _ = camera(front, top, yaw, pitch) @ [a - b for a, b in zip(AXIS[front], AXIS[top])]
+    x = im.width / 2 + x * im.width * zoom
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
+    low = im.getchannel("A").point(lambda v: 255 * (v > 128)).crop((int(x) - 48, 0, int(x) + 48, im.height)).getbbox()[3]
+    ImageDraw.Draw(im).text((x, low + 22), "front", fill=(140, 139, 134, 255), font=font, anchor="mm")
+    return im
+
+
 def leaf_story(start, steps, pieces, out, cols=2, only_corners=(), **view):
     """Step 3 pictures: the puzzle after each of `steps` [(label, moves so far)], with the leaves in `pieces`
     (piece names from model.START) in colour and outlined in orange, the stars and `only_corners` in colour, all
@@ -486,6 +517,8 @@ def leaf_story(start, steps, pieces, out, cols=2, only_corners=(), **view):
         t = run(seq, start) if seq else start
         places = [("leaf", cname(k[1]), FACE[k[2]]) for k, v in t.items() if k[0] == "leaf" and v in pieces]
         im = clear_render(t, size=640, only=("stars",) + tuple(only_corners) + tuple(places), outline=places, **view)
+        if "front" in view:
+            under_front(im, **view)
         panels.append((label, im))
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for _, im in panels)))]
     top, gap = 56, 30
@@ -504,7 +537,7 @@ def leaf_story(start, steps, pieces, out, cols=2, only_corners=(), **view):
 def step3_pictures():
     """img/s3-elevator.webp and s3-round.webp, from the model's own LEAF_CHECKS sequences.
     The elevator: source ULB above, target DLF below, the left star between them, rotation corner URF behind its
-    right corner (as the page holds it), seen from the front left. The leaf waits in the left star's gap, so it is
+    right corner (as the page holds it: that star is the model's L), seen from the front and right. The leaf waits in the left star's gap, so it is
     seen the whole time: "URF ulb' URF'" sends it from ULB.L to DLF.F. The round: ROUND on the solved puzzle, looked
     at straight on the corner ULB: its three leaves go one place round anticlockwise."""
     try:
@@ -519,11 +552,11 @@ def step3_pictures():
     before = run("URF ulb URF'")                                       # the leaf the elevator brings home is at ULB.L
     assert before[("leaf", corner("ULB"), AXIS["L"])] == leaf and run(elev, before) == START
     leaf_story(before, [("1-2: ready", ""), ("3: Up", "URF"), ("4: twist", "URF ulb'"), ("5: Down", elev)],
-               [leaf], "s3-elevator.webp", only_corners=("ULB", "DLF", "URF"), front="F", top="U", yaw=-40, pitch=28,
+               [leaf], "s3-elevator.webp", only_corners=("ULB", "DLF", "URF"), front="L", top="U", yaw=35, pitch=28,
                zoom=0.25)
     ulb = [START[("leaf", corner("ULB"), AXIS[f])] for f in "ULB"]
     leaf_story(START, [("Before", ""), ("After", ROUND)], ulb, "s3-round.webp", only_corners=("ULB",),
-               at="ULB", top="U", zoom=0.25)
+               front="B", top="U", yaw=45, pitch=35.26, zoom=0.25)
 
 
 def step3_goal():

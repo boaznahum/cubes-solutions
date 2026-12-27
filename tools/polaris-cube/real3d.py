@@ -793,6 +793,7 @@ def render(out, front="F", top="U", yaw=-28.0, pitch=24.0, px=1200, samples=32, 
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     scene.cycles.pixel_filter_type, scene.cycles.filter_width = "BLACKMAN_HARRIS", 1.5
+    scene.render.dither_intensity = 0 if raw else 1
     if raw:
         scene.cycles.samples, scene.cycles.use_denoising = 1, False
         scene.cycles.pixel_filter_type, scene.cycles.filter_width = "BOX", 0.01
