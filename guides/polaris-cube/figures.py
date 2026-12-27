@@ -289,50 +289,59 @@ def clear_render(state, size=700, **kw):
 def round_arrow(im, centre, frm, to, ink=(194, 37, 92), stop=16):
     """A thick round arrow about `centre` (picture pixels), from the point `frm` anticlockwise on the screen to
     the angle of `to`, ending `stop` degrees short of it, with a light rim so it shows on any colour."""
-    from PIL import ImageDraw
-    d = ImageDraw.Draw(im)
-    w = im.size[0]
-    cx, cy = centre
+    from PIL import Image, ImageDraw
+    big = Image.new("RGBA", (im.width * 4, im.height * 4), (0, 0, 0, 0))    # four times as large, then smoothed
+    d = ImageDraw.Draw(big)
+    w = big.width
+    (cx, cy), frm, to = ((4 * x, 4 * y) for x, y in (centre, frm, to))
     R = math.hypot(frm[0] - cx, frm[1] - cy)
     a0 = math.degrees(math.atan2(cy - frm[1], frm[0] - cx))           # angles with y up: anticlockwise grows
     a1 = math.degrees(math.atan2(cy - to[1], to[0] - cx))
     sweep = (a1 - a0) % 360 - stop
     pts = [(cx + R * math.cos(math.radians(a0 + t)), cy - R * math.sin(math.radians(a0 + t)))
-           for t in [sweep * i / 40 for i in range(41)]]
+           for t in [0, sweep]]
     a = math.radians(a0 + sweep)
     tx, ty = -math.sin(a), -math.cos(a)                             # the way it goes at the tip, on the screen
     nx, ny = -ty, tx
-    lw = max(9, w // 58)
+    lw = max(36, w // 58)
     k = lw * 2.2
     tip = pts[-1]
     head = [(tip[0] + tx * k, tip[1] + ty * k), (tip[0] - nx * k * 0.75, tip[1] - ny * k * 0.75),
             (tip[0] + nx * k * 0.75, tip[1] + ny * k * 0.75)]
     rim = (255, 255, 255, 255)
-    d.line(pts, fill=rim, width=lw + 8, joint="curve")
+
+    def arc(width, fill):
+        r = R + width / 2
+        d.arc([cx - r, cy - r, cx + r, cy + r], -(a0 + sweep), -a0, fill=fill, width=width)
+    arc(lw + 32, rim)
     gx, gy = sum(x for x, _ in head) / 3, sum(y for _, y in head) / 3
     d.polygon([(gx + (x - gx) * 1.45, gy + (y - gy) * 1.45) for x, y in head], fill=rim)   # the head's rim
     r0 = lw * 0.9                                                   # a dot where it starts: the middle of white
-    d.ellipse([pts[0][0] - r0 - 4, pts[0][1] - r0 - 4, pts[0][0] + r0 + 4, pts[0][1] + r0 + 4], fill=rim)
-    d.line(pts, fill=ink, width=lw, joint="curve")
+    d.ellipse([pts[0][0] - r0 - 16, pts[0][1] - r0 - 16, pts[0][0] + r0 + 16, pts[0][1] + r0 + 16], fill=rim)
+    arc(lw, ink)
     d.polygon(head, fill=ink)
     d.ellipse([pts[0][0] - r0, pts[0][1] - r0, pts[0][0] + r0, pts[0][1] + r0], fill=ink)
+    im.alpha_composite(big.resize(im.size, Image.LANCZOS))
     return im
 
 
 def swatches(im, colours, y, r=26, gap=34):
     """Round colour samples side by side, centred, at height y, with a "+" between them."""
-    from PIL import ImageDraw
-    d = ImageDraw.Draw(im)
+    from PIL import Image, ImageDraw
+    big = Image.new("RGBA", (im.width * 4, im.height * 4), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
     n = len(colours)
-    x0 = im.size[0] / 2 - (n * 2 * r + (n - 1) * gap) / 2 + r
+    y, r, gap = 4 * y, 4 * r, 4 * gap
+    x0 = big.width / 2 - (n * 2 * r + (n - 1) * gap) / 2 + r
     for i, c in enumerate(colours):
         x = x0 + i * (2 * r + gap)
-        d.ellipse([x - r - 3, y - r - 3, x + r + 3, y + r + 3], fill=(22, 22, 20, 255))
+        d.ellipse([x - r - 12, y - r - 12, x + r + 12, y + r + 12], fill=(22, 22, 20, 255))
         d.ellipse([x - r, y - r, x + r, y + r], fill=c + (255,))
         if i:
             xm, k = x - r - gap / 2, gap / 3.2
             for dx, dy in ((k, 0), (0, k)):                           # mid grey: seen in light and dark mode
-                d.line([(xm - dx, y - dy), (xm + dx, y + dy)], fill=(140, 139, 134, 255), width=7)
+                d.line([(xm - dx, y - dy), (xm + dx, y + dy)], fill=(140, 139, 134, 255), width=28)
+    im.alpha_composite(big.resize(im.size, Image.LANCZOS))
     return im
 
 
@@ -488,7 +497,7 @@ def moves_arrow(lines, words):
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", words)
     step = round(words * 1.2)
-    w, h = round(max(font.getlength(x) for x in lines)) + 16, step * len(lines) + 70
+    w, h = round(max(font.getlength(x) for x in lines)) + words, step * len(lines) + 70
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     for i, line in enumerate(lines):

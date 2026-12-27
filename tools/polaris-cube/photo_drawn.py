@@ -108,6 +108,18 @@ PHOTOS = {
 }
 
 
+# Narrow sides of leaves, where the drawing's place is a few pixels off the photo's: one pixel of the photo to read the
+# colour at (found with photo_unsettled.py). photo: [(place of the leaf, side, x, y)]
+SPOTS = {
+    "leaves-setup": [("DLB.B", "B", 409, 499)],
+    "elevator-1": [("ULB.B", "B", 352, 560)],
+    "elevator-2": [("ULB.B", "U", 357, 600), ("DRB.B", "B", 349, 605)],
+    "elevator-3": [("DRF.R", "D", 258, 606), ("DRF.R", "R", 242, 610), ("URB.R", "R", 245, 602), ("URB.R", "U", 239, 599)],
+    "round-before": [("DLF.D", "L", 149, 543), ("DRB.B", "B", 447, 576), ("URB.U", "U", 479, 342),
+                     ("URB.B", "R", 510, 480)],
+}
+
+
 def spun(w):
     a = np.linalg.norm(w)
     return np.eye(3) if a < 1e-9 else R.spin(w / a, np.degrees(a))
@@ -185,11 +197,11 @@ def numbers(path, x, base, box, k):
         R.render = real
 
 
-def colour(rgb):
-    """The name of a plastic's colour in a photo in warm light."""
+def colour(rgb, pale=0.45):
+    """The name of a plastic's colour in a photo in warm light. pale: less colour than this is white."""
     h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
     h *= 360
-    if s < 0.45:
+    if s < pale:
         return "white"
     if h < 9 or h > 330:
         return "red"
@@ -201,7 +213,7 @@ def read(photo, ident):
     a, out = np.asarray(photo.convert("RGB")), {}
     for n in range(len(SIDES)):
         mask = binary_erosion(ident == n + 1, iterations=4)
-        if mask.sum() >= 30:
+        if mask.sum() >= 60:
             seen = [colour(p) for p in a[mask][:: max(1, mask.sum() // 400)]]
             best = max(set(seen), key=seen.count)
             out[n] = (best, int(mask.sum()), seen.count(best) / len(seen))
@@ -222,7 +234,7 @@ def twists(t):
     return t if isinstance(t, dict) else {cname(c): t for c in R.CORNERS}
 
 
-SEEN = {}
+SEEN, IDENT, UNSETTLED = {}, {}, {}
 
 
 def look(name):
@@ -235,6 +247,7 @@ def look(name):
         R.pose(twists(twist))
         os.makedirs(RG.STORE, exist_ok=True)
         ident = numbers(os.path.join(RG.STORE, f"drawn-{name}.id.png"), x, base, (0, 0) + im.size, 1)
+        IDENT[name] = ident
         inside = Image.new("L", im.size, 0)                 # only inside the traced outline: no hand, no background
         ImageDraw.Draw(inside).polygon(G.OUTLINES[photo], fill=255)
         SEEN[name] = im, x, base, read(im, np.where(np.asarray(inside) > 0, ident, 0))
@@ -263,7 +276,14 @@ def mixed(example):
         if not isinstance(state, str) or state.split(":")[0] != example:
             continue
         after = run(state.split(":")[1])
-        for n, (seen, count, share) in look(name)[3].items():
+        im, _, _, found = look(name)
+        read_here = dict(found)
+        for place, side, px, py in SPOTS.get(name, []):
+            q = ("leaf", corner(place[:3]), AXIS[place[4]])
+            n = next(n for n, (piece, i) in enumerate(SIDES) if piece == q and R.OUTLINES[q][i][0] == side)
+            read_here[n] = (colour(np.median(np.asarray(im)[py - 1:py + 2, px - 1:px + 2], axis=(0, 1)), 0.25), 400, 1)
+            print(f"   {name}, leaf {place} side {side}: {read_here[n][0]} at {px},{py}")
+        for n, (seen, count, share) in read_here.items():
             q, i = SIDES[n]
             if q[0] == "corner":
                 c, f = corner_at[after[(q[1], AXIS[R.OUTLINES[q][i][0]])]]
@@ -295,6 +315,11 @@ def mixed(example):
                 g = rot(c, g)
             s[(c, f)] = START[(c, g)]
     hidden = [START[p][5:] for p in LEAF_PLACES if not read_at[home[p]]]
+    for p in LEAF_PLACES:                                   # one side seen, or none that settles it: SPOTS can help
+        might = [START[q][5:] for q in LEAF_PLACES if cost[home[p], home[q]] < cost[home[p], home[back[s[p]]]] + 20]
+        if len(might) > 1:
+            UNSETTLED[START[p][5:]] = might
+            print(f"   not settled at {START[p][5:]}: {s[p][5:]} taken of {' '.join(might)}")
     print(f"{example}: leaves found; {len(hidden)} places that no photo shows: {' '.join(hidden)}")
     MIXED[example] = s
     return s
@@ -324,7 +349,12 @@ def one(name):
     rings = [(m[0] + s * (m[2] + 6), m[1] + s * (m[2] + 6)) for m in marks for s in (-1, 1)]
     pts = np.concatenate([pts, rings]) if rings else pts
     pad = 0.03 * np.ptp(pts, axis=0).max()
-    box = tuple(np.r_[pts.min(axis=0) - pad, pts.max(axis=0) + pad].round().astype(int).tolist())
+    low, high = pts.min(axis=0) - pad, pts.max(axis=0) + pad
+    if name.split("-")[0] in ("demo", "elevator", "round"):  # side by side on the page: all square, so equally large
+        side = (high - low).max()
+        low, high = (low + high - side) / 2, (low + high + side) / 2
+    low, size = low.round().astype(int), (high - low).round().astype(int)
+    box = tuple(np.r_[low, low + size].tolist())
     width = 1200 if marks else 900                          # 3 points for each one of its width on a phone
     k = width / (box[2] - box[0])
     shoot(tmp + ".png", x, base, box, k)
@@ -344,8 +374,9 @@ def rings_on(im, marks, size=88):
     """The rings and names of figures.marks_on, for a drawing twice as large."""
     big = Image.new("RGBA", (im.width * 2, im.height * 2), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size * 2)
     for x, y, r, name, *at in marks:
+        small = size if len(name) < 3 else 68               # "Right" stays inside its ring
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", small * 2)
         for grow, ink, w in ((6, RG.WHITE, 48), (0, RG.PINK, 24)):
             d.ellipse([2 * (x - r) - grow * 2, 2 * (y - r) - grow * 2, 2 * (x + r) + grow * 2, 2 * (y + r) + grow * 2],
                       outline=ink + (255,), width=w)
