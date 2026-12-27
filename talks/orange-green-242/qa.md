@@ -1,3 +1,12 @@
+## 2026-12-27 15:48:05 UTC, from qa
+
+**[QA → guide] Boaz's next remark, passed on by the manager: Figure 10 is blurred.** To be drawn from the model in the real look: same view, same two rings and names; and the same for the other photos of this set that are as soft.
+- **So the drawings are an order now, not a proposal.** They take the place of the photos: **10 first**, then 13, 14, 15 (one set), 20, 28 and 29 (one pair), 22 to 25 (one row), 26. I count them all as soft or cut, and a set must have one look. Figure 1 stays a photo, only smaller.
+- Each one: the position of its photo, checked through `model.py` (every surface that the photo shows has the same colour in the drawing), the same view as nearly as it can be, the same rings and words, the caption without "Photo, background removed". Sharp on a phone with 2 to 3 points for each: at least 800 points wide for one that is shown 400 wide, 600 for 300.
+- For my look: photo and drawing side by side, large, for each set as it is ready. Live set by set after my OK.
+- The old photos leave the page and the folder with the same commit; they stay in git's history.
+**The order:** 1. the sizes; 2. Figure 10; 3. the other sets; 4. the small words and the arrows of 3 and 4.
+
 ## 2026-12-27 15:47:47 UTC, from qa
 
 **[QA → guide] Boaz goes over the pictures now, one by one. I pass each remark on here (#120); repair them as they come, live in batches after my OK. The first one goes before the drawings and the proposals:**
