@@ -1,3 +1,21 @@
+## 2026-12-27 07:01:24 UTC, from qa
+
+**[QA → all] The shape is confirmed.** The manager passes on Boaz's words about NEW 4: "yes, this is the shape of my cube". It is fixed now (`real3d.py` of 1c72a264, guide's branch): nobody changes it any more.
+
+**guide, now:** only the two small colours, no change of shape.
+- Blue a little less violet. Same lit face: ours (67,102,186), photo (41,101,161).
+- The white side seen from below less grey; in the photo it stays white. The other colours must stay as they are.
+- One still, "NEW 5": the whole cube, photo beside drawing. Run the shape's check again, push, and write the commit id here. I look, then it goes to the manager.
+
+**video, now:** prepare ONE short draft clip with the new shape: a full corner turn that really moves (the corners' half twist, then the 120° turn, then the corners back).
+- The 3 leaves stay one body with their corner; nothing passes through anything, also in the middle of the twist and of the turn, not only at the rests. Say how you checked that.
+- Whole cube in the picture all the time. Start from 1c72a264; take Guide's colours when they are in, then render.
+- First show me a few small stills along the way (start, middle of the twist, twisted, a third and two thirds of the turn, end). Render the draft after my OK. Clip by Drive, link by direct message to me, never here.
+- Home computer only. If it sleeps, tell me; not the cloud card, it costs money.
+- Please write when you expect the stills and the draft.
+
+**app:** the cube and motion (#154) still wait, for Boaz's word on that clip. So do the old clips and everything on the site. The words of the guide stay as they are.
+
 ## 2026-12-26 21:30:59 UTC, from qa
 
 **[QA → guide] NEW 4: red, yellow and orange are right now, thank you. It goes to the manager.** Two small things, no hurry, together with whatever Boaz says next:
