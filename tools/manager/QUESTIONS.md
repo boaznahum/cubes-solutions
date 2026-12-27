@@ -9,7 +9,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Questions
 
-1. **[2x2 guide]** Do the cubes in the realistic pictures look right (Step 1b, Step 2a)? *The 2x2 video starts after it.*
+1. **[2x2 guide]** The pictures on the site aren't made from Boaz's cube: put the approved drawn pictures back until the new ones are ready?
 2. **[Skewb app]** After the review: may the red flag "Under construction" go (#151)?
 3. **[3x3 videos]** (#110) The story, step 1, step 5 and the full video don't match the guide any more. A: all seven parts and the full one with one voice (we suggest it). B: only the four; the voice changes in the middle. C: not now.
 4. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
@@ -20,6 +20,6 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 ## To do or to review, when Boaz has time
 
 - Review: Skewb app 1.10 (photos with the real cube, the Hebrew voice); bandaged app 2.16 and guide; 3x3 app 1.14 and guide.
-- Photos of the real 2x2: six scrambled, one solved; stickers or coloured plastic?
+- **First: photos of the real 2x2** (everything waits for them): six scrambled, one of each face, and one or two solved; stickers or coloured plastic?
 - Archive: "2x2 video", the old "Bandaged   app", the old "bandaged guide", the empty "New session".
 - YouTube: the line about "second layer" (`tools/bandaged-5x5/video/description-he.txt`).

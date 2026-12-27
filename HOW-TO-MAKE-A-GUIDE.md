@@ -199,6 +199,7 @@ The words:
 
 **Realistic pictures: every guide gets them,** after its drawn pictures are final. **The guide session makes them** (App and Video take its drawing of the cube). `real3d_guide.py` uses the same `figures.py`, but Blender draws the cube; arrows, outlines and moves stay where they were.
 
+- **No photos of Boaz's own puzzle, no realistic pictures** (Boaz, 2026-12-27, about the 2x2: "I didn't upload my images so how one create realistic"). First ask Boaz for photos of that puzzle, solved and scrambled, on a plain table. Never take the look of another cube. The manager checks that the photos are there before the word "start"; then one sample beside the photo, for Boaz.
 - Copy `tools/beginner-3x3/real3d_guide.py` (or the 5x5's) to `tools/<guide>/`, and fit the look to photos of Boaz's own puzzle. Another shape needs its own Blender drawing.
 - Start with one step as a sample.
 - From then on run `real3d_guide.py` **instead of** `figures.py`: `figures.py` alone would put the flat pictures back.
@@ -306,6 +307,7 @@ Its sessions: [The sessions of a cube](#the-sessions-of-a-cube-boaz-2026-12-26).
 - [ ] Menu line and `img/icon.svg`, row in `README.md`, `sitemap.xml`, description and canonical link
 - [ ] Shadow faces wherever a hidden face matters for the move or sequence
 - [ ] Colour and black-and-white cheat sheets
+- [ ] Photos of Boaz's own puzzle are there (before any realistic picture)
 - [ ] Realistic pictures
 - [ ] Videos: story, steps, full, each with the files of section 8, the Hebrew voice too
 
