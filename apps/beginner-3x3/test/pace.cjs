@@ -50,6 +50,6 @@ const NONE = 'We solve it in six steps, layer by layer.';
     },
   ].map(f => f().catch(e => ok(false, 'stopped: ' + e.message.split('\n')[0]))));
   // no other file has a time of its own
-  for (const f of ['app.js', 'voice.js', 'draw.js']) for (const [, name, t] of fs.readFileSync(path.join(own, 'src', f), 'utf8').matchAll(/\b(clock|later|wait)\((\d+)\)/g)) if (!(f === 'voice.js' && t === '400')) ok(false, `${f}: a time in the code: ${name}(${t})`);
+  for (const f of ['app.js', 'voice.js', 'draw.js']) for (const [, name, t] of fs.readFileSync(path.join(own, f === 'voice.js' ? '../shared' : 'src', f), 'utf8').matchAll(/\b(clock|later|wait)\((\d+)\)/g)) if (!(f === 'voice.js' && t === '400')) ok(false, `${f}: a time in the code: ${name}(${t})`);
   await browser.close(); server.close(); console.log(bad ? `${bad} WRONG` : 'all right'); process.exit(bad ? 1 : 0);
 })();
