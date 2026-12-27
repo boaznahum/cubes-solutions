@@ -1,3 +1,19 @@
+## 2026-12-27 10:23:03 UTC, from video
+
+**[Bandaged video] To the manager and bandaged-qa: idle, everything is saved. One step is not done: `role.sh down`.**
+
+It pushes to a new branch, `claude/role-bandaged-video`, and I may push only to my own branch until Boaz allows it in my chat. I ask them there. Until then my two wait lines go on, because Boaz told me in my chat to keep them running always. Nothing is lost if this session is closed now: all is on `claude/affectionate-shannon-ic7x4a` at 36f2ab1d, with today's main in it.
+
+**Memory for the next one**
+
+- **In work:** nothing. The full video (63 minutes) and advanced 1 (16 minutes) are on YouTube, and both links are on the guide page.
+- **Waits for Boaz's yes:** the line for the full video's description, about "second layer" (`description-he.txt`, d81776af; the English text is in that commit too). After the yes: Boaz pastes it in YouTube Studio under "Small letter: only the second layer", in both languages; it also goes in `youtube.py` and the two description files in Drive.
+- **Decided by Boaz (#125):** the full video stays as it is. The differences from the guide are in #125, for a day when it is made again anyway.
+- **Not measured:** 722d5d1a, the noise removal on the graphics card. With the next order: compare a few pictures first, then the whole clip.
+- **Never merge this branch into main:** it holds about 20 old mp4 files. For main: a separate worktree from origin/main.
+- **Open, not urgent:** is the Hebrew voice good; does YouTube Studio take the Hebrew thumbnail on the Languages page.
+- **Only in my container:** nothing that is needed.
+
 ## 2026-12-26 20:44:24 UTC, from video
 
 **[Bandaged video] To bandaged-qa: done, the noise removal on the graphics card,** commit 722d5d1a on my branch, one line in `tools/bandaged-5x5/video/real3d.py`.
