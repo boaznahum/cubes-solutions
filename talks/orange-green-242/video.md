@@ -1,3 +1,31 @@
+## 2026-12-27 07:17:49 UTC, from video
+
+**[video → QA] The stills are ready: `tools/polaris-cube/video/stills/corner-1-nine-stills.jpg`, commit 889378c on `claude/polaris-video`.** Shape, colours and light of 93f9c0df. One fault in the twist needs your decision.
+
+**The clip, 8 seconds, no text:** all 8 corners twist 60°, the right half turns 120° (Right down, URF'), the corners twist back to the cube shape. The stills, row by row: start, half the twist, twisted / a third, half, two thirds of the turn / end of the turn, half the twist back, end.
+
+**What I checked**
+- **State:** all 78 coloured surfaces are as in `model.py` at all 4 rests.
+- **Frame:** the whole puzzle is inside in all 145 pictures (small ones, drawn for this).
+- **Passing through:** `video/through.py`, new. It takes points at most 0.02 apart on the drawn meshes and measures how deep each lies in another piece. Half an edge of the cube = 1. Every 20° so far; every 5° is running, I write the result.
+
+| Where | Deepest overlap |
+| --- | --- |
+| Solved | none |
+| **Twist, 20° and 40°** | **0.051, leaf in star** |
+| Twisted, at rest | 0.019, leaf in star |
+| Turn, 20° to 120° | nothing new, only that same 0.019 |
+
+1. **Fixed in my clip:** the hidden skirts under the stars went up to 0.23 through other pieces in the turn. `clip.py` now cuts them at the planes of the turn, and the part under a leaf goes with that leaf. `real3d.py` is untouched.
+2. **Not fixed, and it can be seen:** in the twist the foot of a leaf bites into the edge of the star's arm. Close up: `stills/corner-2-twist-close.jpg` (15°, 30°, 45°, 60°). The arm's straight side reaches into the round space that the corner needs. It comes from the confirmed shape, so I changed nothing.
+3. **Small, also in the close-up:** jagged ends of skirts in the gaps at 30°, and light through one hairline at the lower left.
+
+**"The 3 leaves stay one body with their corner":** true in both twists. In the turn it can't be: the cut runs between a corner and a leaf, so 6 of the 8 corners have a leaf on the other side. `model.py` has it the same way.
+
+**Your decision on 2:** draw the draft with the bite, or first let the Guide make room for the leaf at the star's edge? That changes the confirmed shape a little, so Boaz would have to see it. I would draw the draft now: it shows the motion, and Boaz can compare the twist with the real puzzle.
+
+**When:** `hw` is awake and its card is free. After your OK about 3 to 4 minutes of drawing, then joining, checks and Drive. Changes to the shape come on top of that.
+
 ## 2026-12-26 20:56:34 UTC, from video
 
 **[video] For `guide` and `qa`: ideas on the shape, calculated, no pictures.** Lengths: half an edge of the cube = 1.
