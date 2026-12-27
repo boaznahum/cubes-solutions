@@ -1,7 +1,7 @@
 """Is every recorded clip good? python3 build/voice_check.py [--again]     Both languages; needs ffmpeg and numpy.
 Wrong: no clip for a sentence, a clip without a sentence, silent, cut off at an end, clipped, too loud or too quiet beside the others, much too fast or slow, another pitch than the usual one.
 --again: makes the wrong ones new, up to 8 times each, a little slower if they were fast, and keeps the best take. In the cloud, as build/voice_he_clips.py."""
-import json, os, re, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 
@@ -28,7 +28,6 @@ def look(path, text, he):
 def faults(m, usual, text):
     """A cheer at the end (!) is slower and higher in every take, as it should be. English: a row of one-syllable words is slow by nature, so only much too slow counts."""
     speed, pitch, loud = usual; out = []; cheer = '!' in text
-    if re.fullmatch(r"[A-Za-z][2']?\.", text): return ['silent or clipped'] if m['length'] < .12 or not .05 < m['peak'] <= .985 else []      # one move, the clip of the 3x3 app: short by nature
     if m['length'] < .35 or m['peak'] < .05: out.append('silent')
     if m['peak'] > .985: out.append('clipped')
     if max(m['start'], m['end']) > .06: out.append('cut off at an end')
@@ -36,6 +35,14 @@ def faults(m, usual, text):
     if m['pitch'] and not cheer and not pitch / 1.32 < m['pitch'] < pitch * 1.32: out.append(f"{m['pitch']:.0f} Hz")
     if abs(m['loud'] - loud) > 5: out.append(f"{m['loud'] - loud:+.0f} dB")
     return out
+
+
+def same(clip):
+    """The very clip of the 3x3 app: it is on the site there, and one voice says a sentence in one way."""
+    other = APP.parent / 'beginner-3x3' / clip.relative_to(APP); return other.exists() and other.read_bytes() == clip.read_bytes()
+
+
+def known(clip, m): return ['silent or clipped'] if m['length'] < .12 or not .05 < m['peak'] <= .985 else []
 
 
 if __name__ == '__main__':
@@ -48,7 +55,7 @@ if __name__ == '__main__':
         usual = [np.median([m[k] for m in got.values() if k != 'speed' or m['long']]) for k in ('speed', 'pitch', 'loud')]
         print(f"{lang}: {len(got)} clips; usual {usual[0]:.1f} syllables a second, {usual[1]:.0f} Hz, {usual[2]:.0f} dB; all together {sum(m['length'] for m in got.values()):.0f} s; no clip {gone}; no sentence {sorted(lost)}"); bad += len(gone) + len(lost)
         for f, text in rows:
-            if f not in got or not (why := faults(got[f], usual, text)): continue
+            if f not in got or not (why := known(folder / f, got[f]) if same(folder / f) else faults(got[f], usual, text)): continue
             best, took = (len(why), 0), 0
             if AGAIN:
                 for k in range(8):

@@ -16,7 +16,7 @@ A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides 
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`), together with all 8 cases |
 | `src/photos.js` | one photo -> one face: this cube's numbers for the shared reader (`apps/shared/net.js`) |
 | `src/assemble.js` | six faces, any order and any way round -> the cube, or a clear reason why not. No middle square says which face it is or in which light: the light is the one in which there are six colours, four squares each; the corners decide the places |
-| `voice/` | the 102 English sentences, one clip each (Umbriel, #175). 56 are the 3x3 app's: same sentence, same file. `voice/he/`: no clips yet (#177), so the Hebrew guiding has subtitles only |
+| `voice/` | the 102 sentences, one clip each in English and in `voice/he/` in Hebrew (Umbriel, #175, #177). 56 of each are the 3x3 app's: same sentence, same file |
 
 **Other than in the 3x3 app:** there is no middle square, so no face has a name of its own and the app never says "the red face". Both ways have the same moves. It always starts from white; Advanced goes on from a white layer that is done. How the cube is held at the start doesn't matter: the first step turns it, and shows and says that.
 
@@ -46,6 +46,7 @@ The browser tests need `NODE_PATH=$(npm root -g)`.
 
 1. `node build/voice_list.mjs > voice/sentences.txt`. A clip that the 3x3 app has: copy it. Then `python3 ../../tools/bandaged-5x5/video/voice_clips.py voice/sentences.txt voice` makes only what is missing.
 2. `python3 build/voice_check.py [--again]`: silent, cut off, too fast, too loud, another pitch; `--again` makes the wrong ones new. `python3 build/voice_listen.py` (needs `pip install pocketsphinx`): a speech recogniser hears each clip as its own sentence, but for "D." and "U.".
-3. `node build/voice_list.mjs index`, then `node test/real_voice.cjs`: the clips through whole cubes.
+3. Hebrew: `node build/voice_list.mjs he > LIST.txt`, then `python3 build/voice_he_clips.py LIST.txt voice/he`. A few words get vowel points: `ONLY` in `src/he.js`. No recogniser hears them: only a person can say.
+4. `node build/voice_list.mjs index`, then `node test/real_voice.cjs`: the clips through whole cubes.
 
 **One cube to read:** `node test/solve.mjs 7` prints JSON: the start, what the engine answers, and for `beginner` and `advanced` every page with its sentences, outlines and moves. `node test/show.mjs beginner 7` is the same as short text. All sentences: `node build/voice_list.mjs | cut -f2`.
