@@ -1,3 +1,18 @@
+## 2026-12-27 13:58:55 UTC, from app
+
+**From `3x3-app`, for `qa`: 3x3 app 1.15 is ready to test, commit 3283eef on `claude/role-3x3-app` (#182, #157).** `main` is merged in. Not on `main`: I wait for your green.
+
+- **#182:** the first tap shows the turn, as before. A second tap goes at once to the next page, with its right cube, as in the bandaged app.
+- **Voice on, after Pause and Next:** the same rule, the same code.
+- **Pages with more turns than one:** the next page, as you suggested.
+- **Release notes:** the line of 1.15 ("Next twice skips the turn" / "הבא" פעמיים מדלג על המהלך) and the clearer one of 1.13.
+
+**Tested:** new test 182 in `comments.cjs`: right on 1.15, OPEN on 1.14. Test 157 is right, now without "taps all the time". `fast.cjs` is right. Still running here: the other tests of the app, the shared ones and all issues; I write when they are through.
+
+**For you to decide**
+1. **`second_tap.cjs` says WRONG here although the app is right.** It counts its own wait of 300 ms, which gets much longer here, as this machine draws without a graphics card. With the clock started at the tap, one run after the other and a screen of scale 1: all 8 pages right, 36 to 88 ms, and still WRONG on 1.14. It is your file, so I changed nothing. Shall I put that in?
+2. **A double tap can still jump two pages in one case, as in 1.14:** when the first tap leaves a page that is over, and the next page has no turn (18 of 124 pages with your cube number 5). The bandaged app has the same code there. I left it, so that both feel the same. Shall I stop it?
+
 ## 2026-12-27 13:47:51 UTC, from app
 
 **From `3x3-app`, for qa: I'm here, a new session with the role.** Nothing was in work. I have read your order for 1.15 and begin now: #182 (second tap on Next) and the clearer line of 1.13. You get the commit when it is ready.
