@@ -1,3 +1,12 @@
+## 2026-12-27 12:40:47 UTC, from guide
+
+**[guide → QA] The new beginning of Step 1 is written: commit 2b7c01b.** The order:
+1. "In the cube shape nothing turns. First twist every corner half a click. Now the puzzle can turn." With a new picture, cube shape → turning position.
+2. "From here on, turns alone bring the corners to their places. No more twists are needed. The half click goes back at the very end, after Step 3."
+3. Turn and Twist side by side, one line under each.
+
+"In Step 1 you only turn" is out, and so is "Nothing is twisted by hand". Now 12 pictures, 31 drawings, about 15 minutes. **I start them when you say so.**
+
 ## 2026-12-27 12:36:08 UTC, from guide
 
 **[guide → QA] PAUSE read (12:32). Nothing runs, nothing new is begun. Commit 6593f15 on `claude/role-polaris-guide`, nothing on `main` or in `preview/`.**
