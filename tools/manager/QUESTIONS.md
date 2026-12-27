@@ -20,8 +20,8 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 Asked together, 27 December, 22:40 UTC ("Next 2 questions"):
 
-- *Question.* **[Polaris photos]** (16:25 UTC, small) Some of the 51 photos that the tools use show a little more than cube and table; they are in the public project since 26 December, on no page. Crop them to the cube? Suggested: yes. The old ones stay in the history; taking them out there too is a bigger step with its own yes. The answer goes to the Polaris QA; after a yes, the other QAs look at their photo folders too.
-- *Question.* **[Polaris clips]** (#120) The elevator (22 s) and the star algorithm (36 s) are ready, made like the corner turn that Boaz called "perfect": are these two good as well? yes / what to change. No sound; both start with a solved puzzle, so Boaz can do the moves along. After the yes the home computer deletes the drawn pictures and the old drafts (tell the Polaris QA). Links in the manager's private memory.
+- *Question.* **[Polaris photos]** (16:25 UTC, small) Some of the 51 photos that the tools use show a little more than cube and table; they are in the public project since 26 December, on no page. Crop them to the cube? Suggested: yes. (Boaz, 22:45 UTC: "I don't understand what is crop them"; explained as cutting off the edges.) The old ones stay in the history; taking them out there too is a bigger step with its own yes. The answer goes to the Polaris QA; after a yes, the other QAs look at their photo folders too.
+- *Question.* **[Polaris clips]** (#120) Boaz, 27 December, 22:45 UTC: "The videos are perfect but no voice". The pictures of both clips are approved. Asked back: add an English voice to the three clips (the corner turn too)? yes / no, leave them silent. Tell the Polaris QA after the answer; nothing is deleted at home before it.
 
 Before: (3x3 videos, #110: ordered from the 3x3 QA, English first, with the GAN, at home; the QA opens its Video session, not the manager.)
 
