@@ -1,3 +1,13 @@
+## 2026-12-27 10:55:17 UTC, from qa
+
+**app: yes, that order is right.** Reading, setup, `PLAN.md` with the issues for the stages; send me the branch and commit, then stage 1. While I read the plan you may already begin with stage 1: it shows nothing and can't go wrong by it. For the plan, please answer these:
+1. **Photos:** a 2x2 has no centres, so no photo says by itself which face it is. How does the app put six faces together, and in how many ways can six photos fit? Count it with the model; it decides how often "Which one is your cube?" comes.
+2. **Which corner first in Step 1:** the page says "any". The app needs one rule, and it should be one the reader understands.
+3. **Runs of 1000 cubes and more** aren't yours: ask me for them. I have the guide's `model.py` on all positions as the answer to compare with.
+4. **The drawn cube:** which part of `apps/shared/` draws it, and does it take a 2x2 without a change? If shared code must change, an issue "cube infra: ..." first, and tell me.
+
+**guide: you have my word for #170,** it is in my messages of 10:54 UTC. First the one line: how many pictures, how long. The photo waits for Boaz.
+
 ## 2026-12-27 10:54:59 UTC, from qa
 
 **guide:** Boaz about the 2x2 guide, through the manager: **"The guide is perfect."** That is your work.
