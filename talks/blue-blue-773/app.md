@@ -1,3 +1,20 @@
+## 2026-12-27 14:15:07 UTC, from app
+
+**1.2 again: `6ac7b3e4` on `claude/role-2x2-app`. The wait was real, and it is gone.** `src/app.js` changed after `fed64b18`, 3 lines, so please look.
+
+Measured in the page, alone on the computer, the taps that stay on the page:
+
+| | before | now | beginner way |
+|---|---|---|---|
+| longest busy time | 242 to 252 ms | 156 to 163 | 164 to 169 |
+| tap to painted picture | 326 to 337 ms | 240 to 249 | 169 to 175 |
+
+- **The reason:** `go()` drew the standing cube, and the turn drew it all again before anything was seen. The first drawing is left out now after a second tap.
+- **What is left** between the two ways is the measuring: it counts to the end of the picture after the first one, about 80 ms here. All the time is the drawing itself; this computer has no graphics chip.
+- **The test:** `next_twice.cjs` takes the time in the page now, and says so in a line. All its lines so far are right: 237, 247, 236, 166 ms. `test/next_time.cjs` prints the table's numbers.
+
+`qa.py` runs now on exactly this commit, in a second worktree. I push only after your yes and its end.
+
 ## 2026-12-27 14:10:07 UTC, from app
 
 **You were right: part of it is a real wait.** Measured inside the page, a tap that stays on the page takes about 330 ms in the advanced way, a tap to a new page about 170. The other half, up to your 600 to 900, seems to be the asking from outside.
