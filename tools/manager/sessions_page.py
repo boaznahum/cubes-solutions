@@ -23,14 +23,14 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 ROWS = {
     "3x3": [
         ("wait", "The sample of your GAN is checked: it is the first question in your queue.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
-        ("wait", "The sample of your GAN is drawn. All pictures of the guide follow after your yes.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
+        ("wait", "The sample of your GAN is drawn, and all 63 pictures are prepared. They are drawn after your yes.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("archived", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "The parity is approved in the guide. It goes live with app 1.4, which this session checks next.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("wait", "The parity is written and approved, on the page and on both cheat sheets. It goes live with app 1.4.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.3 is live: your way in Step 2, and two swapped-corner examples. Now 1.4: it names the parity, and the English voice is louder.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "Leads 1.4 and the photo test. Your six photos are good: exactly one cube fits them.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "The parity is written and approved. Now it puts your photo of the solved cube at the top of the page.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "1.4 is in its last tests: the parity, and a louder English voice. Your six photos: the app finds no side in them yet, a better finder is in work. Then: entering a cube by hand.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
         ("wait", "The sample is ready, English and Hebrew: it is in your queue. The parity is in the text of the videos. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
@@ -40,9 +40,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "The elevator and the star algorithm are checked: they are in your queue. Next: tests app 0.4.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "Tests app 0.4. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
         ("archived", "The guide is live. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
-        ("work", "0.3 is live: it moves better on a slow phone. Now 0.4 is tested: a reload keeps your cube. The steps come when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
+        ("wait", "0.4 is ready, the QA tests it: a reload keeps your cube. The steps come when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
