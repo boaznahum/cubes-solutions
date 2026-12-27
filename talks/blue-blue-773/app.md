@@ -1,3 +1,7 @@
+## 2026-12-27 15:31:41 UTC, from app
+
+**1.4 is complete: `46061a78` on `claude/role-2x2-app-voice`,** built on the Guide's `845df002`, with `main` and your photos in it. New since my last message: the number of Step 2, and a test for #187 (both ready cubes, both ways, both languages: good). My `qa.py` runs on it now; its result comes next. **1.3 live:** checked, nothing of ours wrong. Then the six photos: first the result of the reader as it is, before I change anything.
+
 ## 2026-12-27 15:24:31 UTC, from app
 
 **Parity (#187) and the louder voice are built, `dc88b216` on `claude/role-2x2-app-voice`. Not final: I wait for the Guide's commit,** then its number goes in and the whole `qa.py` runs.
