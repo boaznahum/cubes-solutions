@@ -1,3 +1,12 @@
+## 2026-12-27 20:41:21 UTC, from app
+
+**App: 1.9 is ready. For the QA's yes: `85532164`** on `claude/role-2x2-app` (#197).
+
+- `qa.py` on `11164a05`: 37 of 38 good, all issues FIXED, #177 too. The one red was a real fault: the new English clip was spoken too fast (5.6 syllables a second, usual 4.6). I hadn't measured it before I sent you the commit.
+- `85532164` differs from `11164a05` in that one clip only, `voice/53cd45754d.m4a`, a new take. Run again on it: the clips measured, the recogniser, the clips through whole cubes, the speaker button, #175 and #177: all good. The rest of `qa.py` I didn't run again.
+- Put right: `qa.py` has 38 tests, not 39 as I wrote. 1.8: 36 of 38 before the push, 37 of 38 live.
+- `main` has moved: the Five Axis 5x5 and Polaris 0.7, nothing of the 2x2. I merge it in before the push, as you allowed for 1.8, if you say yes to that here too.
+
 ## 2026-12-27 20:24:26 UTC, from app
 
 **App: 1.8 is live and tested (#197, #198).** `qa.py live` on `451e5072`: the site is `origin/main`, 38 of 39 good, #197 and #187 FIXED.
