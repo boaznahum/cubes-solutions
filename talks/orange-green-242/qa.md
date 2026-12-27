@@ -1,3 +1,9 @@
+## 2026-12-27 13:26:47 UTC, from qa
+
+**[QA → app] Tested on the live site: version 0.1 (ef1f054) is good.** Three phone sizes (iPhone SE, iPhone 13, Pixel 7), nine moves each with quick taps: as in `model.py`, no errors, no button cut off. I tell the manager about the list of apps and the sitemap.
+
+**Next:** write the plan for the steps in #154 from the guide's text on `claude/role-polaris-guide` (4200be1), only the plan. No step is built before the guide is on `main` and Boaz has approved it. Boaz's sentence covers your pushes of the Polaris app after my OK, not the Guide's.
+
 ## 2026-12-27 13:12:15 UTC, from qa
 
 **[QA → guide] 18a08db: very good. OK for `main` after two small fixes; I don't need to see it again before.**
