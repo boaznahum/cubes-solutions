@@ -6,6 +6,7 @@ The answer is a tar file that grows: one PNG for each picture as soon as it is r
 the end end.json: why it stopped and the last lines of the log. It has no key and asks for none: only the gate (gate.py) can reach
 it. It draws only pictures of a script that is in Boaz's repository, on a branch, and it never runs a command from an order.
 """
+import contextlib
 import io
 import json
 import os
@@ -91,10 +92,16 @@ def draw(order, home, folder, give):
                 why = "time limit"
             for f in sorted(os.listdir(folder)):
                 if f not in sent and re.fullmatch(r"[0-9a-f]{16}\.png", f):
-                    with open(os.path.join(folder, f), "rb") as png:
-                        give(f, png.read())
-                    os.remove(os.path.join(folder, f))
+                    try:
+                        with open(os.path.join(folder, f), "rb") as png:
+                            data = png.read()
+                    except PermissionError:          # Windows (same.py): something still holds the file; the next look takes it
+                        why = None if why == "all drawn" else why
+                        continue
+                    give(f, data)
                     sent.add(f)
+                    with contextlib.suppress(PermissionError):      # sent pictures must go: in Google the disk is the memory
+                        os.remove(os.path.join(folder, f))
                     last = time.time()
             if time.time() - last > 10:
                 give("wait", b"")

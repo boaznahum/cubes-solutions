@@ -1,0 +1,9 @@
+// What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
+export const NOTES = [      // [version, English, Hebrew]
+  ['1.1', 'The cube looks like the real one', 'הקובייה נראית כמו האמיתית'],
+  ['1.0', 'From photos to a solved cube', 'מתמונות עד קובייה פתורה'],
+];
+export const ABOUT = {
+  guide: '../../guides/2x2/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/2x2',
+  does: { en: 'Photograph your 2x2, and the app guides you to a solved cube, move by move, with voice and pictures.', he: 'מצלמים את הקובייה, והאפליקציה מובילה אתכם מהלך אחר מהלך עד קובייה פתורה, עם קול ותמונות.' },
+};
