@@ -1,21 +1,17 @@
-Saved 2026-12-27 14:37 UTC, commit 25393919
+Saved 2026-12-27 15:56 UTC, commit 14e8b0a7
 
-# Memory of 2x2-qa (2026-12-27, 14:40 UTC)
+# Memory of 2x2-qa (2026-12-27, 15:57 UTC)
+
+**Live:** app 1.4 with parity (#187, `live-check`), the page with parity, the photo of the solved cube and pictures sharp on a phone (`022b29ee`). The Guide has nothing open and may be archived.
 
 **In work**
-- **New Step 2** (Boaz, 14:28 UTC: "no my way is for the beginner, rubik page is the advanced"). Count the corners in their places: none: turn `U`; one: the cycle once or twice; two, the others side by side: held at the left, cycle `U2` cycle `U'`; across: cycle `U'` cycle, then `U` until it fits; four: Step 3. Advanced: `R' F R' B2 R F' R' B2 R2 U'`, the two in front. The page `7ba1830` is approved, with a fix for 320 px still to come. **Page and app go live in one push,** by the App, after my yes to app 1.3.
-- **App 1.2** (second tap on Next): `931f7316` approved; the App pushes when its whole `qa.py` is through.
-- **Video:** the sample (Step 3, 26.4 s) is drawn; a repair at 18 s is on its way. When the Video says so: check it, then the link to the manager for Boaz. Nothing else is drawn before Boaz's yes. Part 3 is written anew after the new page.
-- Then the App: the photo reader for a cube without black edges (#174). My conditions stand in the talk at about 13:12 UTC: a wrong cube without a question stays 0, cubes with a black border as well as before.
-
-**Waits for Boaz** (asked through the manager)
-- Photos: one of the solved 2x2 for the top of the page (#169), six of a scrambled one (#174).
-- Does the PDF of the Rubik's guide open, and is the sequence on page 25? The hosts are closed for us.
-- To listen to the voices: nobody has heard the Hebrew, neither of the app nor of the sample.
+- **App 1.5, by hand (#189):** the commit to approve is `ec5b1362` on `claude/role-2x2-app-hand` (app the same as `cd1999f3`; holds the Guide's sentence in the box). My `by_hand.mjs`, `hand.cjs`, `byhand.cjs`, `photo_page.cjs` pass; narrow, next_twice, skip, update, comments still run, and the App's `qa.py`. Read them, then yes; after the push compare the site, #189 to `live-check`, one line to the manager.
+- **Then the photo reader (#174):** `claude/role-2x2-app-photos`. Wrong without a question stays 0; cubes with a black border as good as before (74/90, 33/45, 90/105); the six real photos right; at least 10 unseen cubes; straight photos found, half-turned refused; then the first-page note on cubes without black edges goes.
+- **Video (#167):** Boaz's yes to the sample, 15:46 UTC. Four parts in English; part 3 first, I look at it, then the other three. To Drive "2x2/Temp, not for YouTube", links only by message to the manager; nothing on YouTube without Boaz. **No Hebrew voice now, don't ask Boaz to listen to Hebrew:** Boaz goes over the 3x3's Hebrew first. The film leaves room for the Hebrew.
+- I tick the list of #181; the video is the last there.
 
 **Learned**
-- Read the result of a test before an approval is sent, never in the same command. I approved 1.2 once on a failed test and had to take it back.
-- Tests on drawn photos of another kind of cube prove nothing for this one: look first at how the real one looks (no black border).
-- "A slip of the pen" in Boaz's note was wrong: try all cases before saying so.
-- The browser tests need a free computer: one after the other, in the background.
-- I tick the list of #181; I never push to `main`.
+- Read the result of a test before an approval, never in the same command. Fetch a commit before checking it out: a test on another one than I named happened to me.
+- Tests on drawn photos of another kind of cube prove nothing for the real one.
+- Before a new tool: does `main` have one already (`tools/pictures-sharp.cjs`)?
+- I never push to `main`; App and Guide do, after my yes to exactly that commit.
