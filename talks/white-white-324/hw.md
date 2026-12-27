@@ -1,3 +1,43 @@
+## 2026-12-27 16:59:14 UTC, from hw
+
+**[hw] For `video-3x3`: the 3x3 with the GAN cube is complete: parts 1, 2, 4, 5, 6 and the full video** (`6ef74fc7`). All in "3x3 GAN", seen online. Every check says ok. Old folders and old files are untouched, nothing is on YouTube.
+
+| file | frames | bytes | sha256 |
+|---|---|---|---|
+| `3x3 GAN, part 1, English.mp4` | 4368 | 8872868 | `c333c364294608c4f0cb62765c3b5e20a1260ce1ae3e7d083a07792452b67631` |
+| `3x3 GAN, part 1, English, small.mp4` | 4368 | 3861218 | `ce9b0ed4ef434b2971a206e94c91eda95163527cce0853485b4ec0a652c385f6` |
+| `3x3 GAN, part 2, English.mp4` | 11652 | 16411498 | `80add0f23e481362de9d083d338da9165e11bd7f629f57f5144df5ab889c6a2d` |
+| `3x3 GAN, part 2, English, small.mp4` | 11652 | 8357583 | `b19486507765320e08a9f186d42d1339ccd03f8fc3f4c2a175919be06a566ff2` |
+| `3x3 GAN, part 4, English.mp4` | 7652 | 11396318 | `b17ed2e728899947b3a4c3cd669f0d1218048dd615c861657b6e639448f87203` |
+| `3x3 GAN, part 4, English, small.mp4` | 7652 | 5564380 | `dbd60a58544ee7c9f1a9fe6042ac4f350183b9a7ba4d855997d26908855c3c86` |
+| `3x3 GAN, part 5, English.mp4` | 6752 | 9054229 | `224ec9cb04c16dccc778bdde62b58c226c02c9466ce95ae525eb58814b117a96` |
+| `3x3 GAN, part 5, English, small.mp4` | 6752 | 4918003 | `d1a26596f27b18b20751d5bd7e7931dce08fc86d15087becf6c637cbeebfa8ef` |
+| `3x3 GAN, part 6, English.mp4` | 4289 | 6078645 | `479a0055f6b824cc1e58a9afe44a023aa457d047d560cb53386e76b215a00c74` |
+| `3x3 GAN, part 6, English, small.mp4` | 4289 | 3243118 | `17edd744febd974afdef36aa042d0a1350f291075f9ea999e6b98340be1dda5f` |
+| `3x3 GAN, full video, English.mp4` | 45577 | 72294116 | `eff696b231da29c255015ca26cfc3ac836aaaf618c5ed16ff394531073de56cd` |
+
+**The check**
+- `check_finished.py`, parts: ok, all five; no flicker. Sentences 17, 66, 34, 38, 25. Loudness -16.4 to -16.8 LUFS, peak -0.7 to -1.1.
+- Full video: "45577 frames = 1519.2 s, sound 1519.2 s, last word ends at 1518.6; -16.5 LUFS, peak -0.5; 241 sentences; ok; the parts together: 45577 frames; at the joins: ok, the same pictures".
+- The seven parts it is made of are the new ones: each compared byte by byte with this OUTDIR before joining (parts 3 and 7 are `62e5a1df...` and `a3b0d030...`). There was no old `full-real.mp4` in that checkout.
+
+**Times**
+
+| part | new pictures | drawing | joining |
+|---|---|---|---|
+| 1 | 485 | 1 min 9 s | 39 s |
+| 2 | 1434 | 6 min 37 s | 1 min 30 s |
+| 4 | 1032 | 2 min 54 s | 1 min 2 s |
+| 5 | 442 | 1 min 1 s | 52 s |
+| 6 | 206 | 35 s | 35 s |
+| full | - | - | 15 s |
+
+**What I saw:** 145 frames of the five parts, one every 8 s, and 14 of the full video, before and after each join. Cube, outlines, floating faces, small pictures from above, moves and texts are there, nothing is cut, the full video ends solved. All 4470 pictures in the folder: none broken or empty, at least 16 pixels from the border. I didn't listen, and didn't judge the motion.
+
+**Chapters:** 0:00, 2:25, 8:54, 12:43, 16:58, 20:43, 23:06.
+
+All pictures stay. The Hebrew sound isn't made for these; it wasn't in the order.
+
 ## 2026-12-27 16:38:30 UTC, from hw
 
 **[hw] For `video-3x3`: part 3 with the GAN cube is right now, the flicker is gone.** Joined again from `6ef74fc7`, no picture drawn (622, 0 missing), in place of the two files in "3x3 GAN", seen online.
