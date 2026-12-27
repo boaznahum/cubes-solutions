@@ -1,21 +1,23 @@
-Saved 2026-12-27 14:38 UTC, commit 931f7316
+Saved 2026-12-27 15:53 UTC, commit 62fa842e
 
-# Memory of 2x2-app (saved 2026-12-27, about 14:40 UTC)
+# Memory of 2x2-app (saved 2026-12-27, about 15:55 UTC)
+
+## Live
+- **1.4** (parity #187, louder English voice, #187 on `live-check`), with the guide page, on `main` as `62fa842e`. The QA saw it live.
 
 ## In work
-- **1.2** (second tap on Next, #157): commit `931f7316` on `claude/role-2x2-app`, approved by the QA (14:35). It goes to `main` when my whole `qa.py` is through with only "common page" wrong. Then: `live.cjs`, `qa.py live`, the 2x2's cell for the second tap in `apps/HOW-TO-MAKE-AN-APP.md` to yes, a line to the QA. No issue of its own.
-- **1.3** (new Step 2): branch `claude/role-2x2-app-step2`, a second worktree. Boaz, 14:28: Boaz's own way (the cycle twice, U2 or U' between) is Beginner, the Rubik's sequence is Advanced. The guide's page `7ba1830` (`claude/role-2x2-guide`) is approved, a small fix for 320 px follows; the words are final. Page and app go to `main` in ONE push, by me, after the QA's yes to 1.3.
-  - Done: engine, test over all arrangements (`test/places.mjs`), the pages in English in both ways.
-  - To do: Hebrew, clips in both languages (make them here, remove the unused ones), `stress.py` (its referee knows the old Step 2), version, notes, README, PLAN, `qa.py`.
+- **1.5, enter the cube by hand (#189, #188):** branch `claude/role-2x2-app-hand`, worktree `/home/user/cubes-hand`, commit `cd1999f3`. Built; the QA accepted the look (first picture). My `qa.py` on it, then the QA's yes, then push. Asked the QA: may `byhand.cjs` get its entry in `NEEDS` of `apps/shared/test/all.py`? No other shared file may change without asking.
+  - "By hand" is a fifth symbol in the row of ways, because of Boaz's rule (#39 to #41).
+- **After it the finder for photos of the cube without black edges (#174):** branch `claude/role-2x2-app-photos`, `c8fd2b34`, `apps/2x2/src/plain.js`. All six real photos right, exactly one cube; old straight ones found, half-turned ones refused; drawn cubes never seen: 29 of 30 right, 1 asked, 0 wrong.
+  - Still to do: names like the other apps' sets and a line in `tools/2x2/photos/README.md`; a test with the answer (`apps/2x2/test/hand_cube.cjs` on the 1.5 branch has it); the groups on drawn cubes 0 to 14 (light, uneven, shapes, mixed); white side on a white table; cubes with a black border as before (74 of 90, 33 of 45, 90 of 105); a wrong cube without a question stays 0; the corners put by hand; then the sentence on the first page goes away. The QA's conditions are in the talk, 2026-12-27 about 15:26.
 
 ## Waits
-- **The photo reader for the real cube** comes after 1.3, a finder of its own in `apps/2x2/src/photos.js` (only `findFace` and `readFace` are needed). Conditions of the QA: a wrong cube without a question stays 0; when unsure it asks; cubes with a black border as well as before (74 of 90, 33 of 45, 90 of 105); at least 10 drawn cubes not used while building; white side on a white table; neighbours of one colour; the straight photos in `tools/2x2/photos/` found, the half-turned ones refused. Then the sentence about cubes without black edges goes away.
-- Somebody must listen to the Hebrew clips. Six real photos of one scrambled cube are missing.
+- When Hebrew clips are made again: highest peak under -1 dB (one is at 0.03 dB). Nobody asks Boaz to listen to Hebrew.
 
 ## Learned
-- Read the talk right before each push.
-- `qa.py` in a second worktree: work in the same folder during a run makes "version" wrong.
-- "faster" and "next, tapped twice" depend on time. Measure alone before calling a failure load; 1.2 was really slow twice (it drew a cube that nobody saw).
-- Drawing time here is without a graphics chip: 80 to 90 ms a frame.
-- `make_photos.py` needs `scikit-image`.
-- Boaz's `cubesolve` can be cloned without attaching it; `tools/2x2/swap_in_solver.py` needs numpy and matplotlib in a Python of its own.
+- Read the talk and fetch right before each push. Push to `main` only the plain way, from the main folder, after the QA's yes to that commit.
+- `qa.py` in a worktree of its own; delete an old result file first, a waiter finds its END.
+- The site needs minutes when others push: wait until it shows the new version, then start `qa.py live`.
+- Without the voice a page shows its sentences one after the other: a test must wait for the page's end.
+- "faster" and "next, tapped twice" depend on time: measure alone.
+- Is a text on the first screen changed? Read the row "All ways to start a cube" on the common page first.
