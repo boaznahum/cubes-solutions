@@ -43,7 +43,7 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
 
 Run by the manager, after part B or when Boaz says "start the 3x3". **You open the sessions, not Boaz** (Boaz, 2026-12-27: "it is part of the skill").
 
-1. `bash tools/role.sh list CUBE`. Every one of the four roles that has no session gets one, **QA, App, Guide and Video, also a role that nobody has had yet**. Never a second session for a role that is "working".
+1. `bash tools/role.sh list CUBE`. Every one of the four roles that has no session gets one **when its work begins**: the QA always, Guide, App and Video only if there is work for them now. A session that only waits takes one of about 20 places, and Boaz then gets the warning "too many tasks" (2026-12-27). Never a second session for a role that is "working".
 2. `create_session` for each, the QA first: this repository, the title of the role, and as prompt only the sentence "You are the 3x3 QA" (app, guide, video).
 3. At once give Boaz the links to all of them, tappable, each on its own line.
 4. Look at `role.sh list CUBE` until every role is "working" with its new session, and until each has reported: the QA to you, the others to the QA in the talk. Then the proof, part D.
