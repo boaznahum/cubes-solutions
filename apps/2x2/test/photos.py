@@ -2,6 +2,7 @@
                               python3 test/photos.py DIR shapes  (the same photos turned, smaller, from further away, blurred)
                               python3 test/photos.py DIR uneven  (each of the six photos in another light, three mixes)
                               python3 test/photos.py DIR mixed   (five photos of one cube and one of another: is that noticed?)
+                              python3 test/photos.py sets        (real photos: every set in test/sets, all 24 colours and the one cube that fits; and single sides in tools/2x2/photos)
                               python3 test/photos.py six photos  (JPG, PNG or HEIC: prints what it read; look if it is right)
 right: the true cube is among those that the page shows. asked: the page says that something is wrong. WRONG: another cube, and the page doesn't notice."""
 import json, os, subprocess, sys, tempfile  # noqa: E401
@@ -69,11 +70,35 @@ def mixed(a):
     """Five photos of one cube, and one of another."""
     there, other, k = a
     r = read([f"{there}/{n}.jpg" for n in range(1, 7) if n != k] + [f"{other}/{k}.jpg"])
-    how = "noticed" if r.get("error") or not r.get("solvable") else "NOT NOTICED"
+    # five sides say what the sixth must be: the true cube may come out in spite of the strange photo, and that harms nobody
+    how = "noticed" if r.get("error") or not r.get("solvable") else "true cube" if r["names"] == names([json.load(open(f"{there}/truth.json"))["squares"]]) else "NOT NOTICED"
     return how, r, f"{how}  cube {os.path.basename(there)} with a photo of {os.path.basename(other)}: {r.get('error')}, bend {r.get('bend')}, cost {r.get('cost')}"
 
 
+def sets():
+    """Real photos. Each set of six: every side found, its 24 colours, exactly the true cube. Single sides, straight from above: found, with their colours. A half-turned layer: not sure."""
+    bad, here = [], os.path.join(HERE, "sets")
+    for name in sorted(os.listdir(here)):
+        d = os.path.join(here, name)
+        t, r = json.load(open(d + "/truth.json")), read([f"{d}/{k}.jpg" for k in range(1, 7)])
+        good = [all(r.get("sure") or [0]), r.get("seen") == t["seen"], len(r.get("names") or []) == 1 and r["names"] == names([t["squares"]])]
+        print("right" if all(good) else "WRONG", name, "sides found, colours, one cube:", good, "" if all(good) else json.dumps(r)[:400])
+        bad += [name] * (not all(good))
+    single = {"solved-blue": "BBBB", "solved-green": "GGGG", "solved-orange": "OOOO", "solved-red": "RRRR", "solved-white": "WWWW", "solved-yellow": "YYYY", "scrambled-face-1": "GRYO", "scrambled-face-2": "GRYO", "turning-1": None, "turning-2": None}
+    photos = os.path.join(HERE, "../../../tools/2x2/photos")
+    # six at a time, as read() wants them; only the finding counts here, the colours of single photos have no common light
+    for l in (list(single)[:6], list(single)[4:]):
+        r = read([f"{photos}/{n}.jpg" for n in l])
+        for n, sure in zip(l, r["sure"]):
+            ok = sure == (single[n] is not None)
+            print("right" if ok else "WRONG", n, "found" if sure else "refused")
+            bad += [n] * (not ok)
+    return bad
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["sets"]:
+        sys.exit(1 if sets() else 0)
     if not os.path.isdir(sys.argv[1]):
         print(json.dumps(read(sys.argv[1:7]), indent=1))
         sys.exit(0)
@@ -84,9 +109,11 @@ if __name__ == "__main__":
     true = names([json.load(open(f"{d}/truth.json"))["squares"] for d in dirs])
     jobs = [(d, dirs[(i + 1) % len(dirs)], 1 + i % 6) for i, d in enumerate(dirs)] if kind == "mixed" else [(d, n, x) for d, n in zip(dirs, true) for x in {"shapes": SHAPES, "uneven": UNEVEN}.get(kind, LIGHTS)]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        got = []
+        got, free, sides = [], 0, 0
         for g in pool.map(mixed if kind == "mixed" else one, jobs):
             got.append(g[0])
+            unsure = (g[1].get("sure") or [False] * 6).count(False)
+            free, sides = free + (g[0] == "right" and not unsure), sides + unsure
             print(g[2], flush=True)
-    print(", ".join(f"{got.count(h)} {h}" for h in dict.fromkeys(got)), f"of {len(got)}")
+    print(", ".join(f"{got.count(h)} {h}" for h in dict.fromkeys(got)), f"of {len(got)}" + ("" if kind == "mixed" else f"; {free} without any question; corners asked for {sides} of {6 * len(got)} sides"))
     sys.exit(1 if "WRONG" in got or "NOT NOTICED" in got else 0)

@@ -15,14 +15,14 @@ else {      // no version before this one: the same app with another number, ano
   for (const how of ['reload', 'opened again']) {
     from = old; const p = await (await b.newContext(devices['iPhone 13'])).newPage(), errors = [], ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${how}: ${what}`); if (!is) bad++; }; p.on('pageerror', e => errors.push(e.message));
     const there = () => p.waitForFunction(() => globalThis.polaris && document.getElementById('version').textContent, null, { timeout: 30000 }).then(() => true, () => false);
-    await p.goto(url); ok(await there() && await p.textContent('#version') === was, 'first the version of before');
-    from = root; if (how === 'reload') await p.reload(); else { await p.goto('about:blank'); await p.goto(url); } await p.waitForTimeout(1500);
+    await p.goto(url + '#turn'); ok(await there() && await p.textContent('#version') === was, 'first the version of before');
+    from = root; if (how === 'reload') await p.reload(); else { await p.goto('about:blank'); await p.goto(url + '#turn'); } await p.waitForTimeout(1500);
     ok(await there(), 'the page starts'); ok(await p.textContent('#version') === now, `the new version: ${await p.textContent('#version')}`); ok(!/^Old/.test(await p.title()), 'the page itself is new too');
     await p.click('#all'); ok(await p.waitForFunction(() => polaris.state().open, null, { timeout: 60000 }).then(() => true, () => false), 'the cube moves'); ok(!errors.length, `no error ${errors}`); await p.context().close();
   }
   {      // a slow connection: a tap before the app has started is not lost
-    const p = await (await b.newContext(devices['iPhone 13'])).newPage(); await p.route('**/src/*.js', async r => { await new Promise(f => setTimeout(f, 400)); r.continue(); }); await p.goto(url, { waitUntil: 'commit' }); await p.click('#all'); const early = await p.evaluate(() => !globalThis.polaris);
-    const is = early && await p.waitForFunction(() => globalThis.polaris?.state().open, null, { timeout: 60000 }).then(() => true, () => false); console.log(`${is ? 'ok' : 'WRONG'}: a tap before the app has started is done later`); if (!is) bad++;
+    const p = await (await b.newContext(devices['iPhone 13'])).newPage(); await p.route('**/src/*.js', async r => { await new Promise(f => setTimeout(f, 400)); r.continue(); }); await p.goto(url, { waitUntil: 'commit' }); await p.click('#choose'); const early = await p.evaluate(() => !globalThis.app);
+    const is = early && await p.waitForFunction(() => document.querySelector('#list button'), null, { timeout: 60000 }).then(() => true, () => false); console.log(`${is ? 'ok' : 'WRONG'}: a tap before the app has started is done later`); if (!is) bad++;
   }
   await b.close(); server.close(); fs.rmSync(old, { recursive: true }); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

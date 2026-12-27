@@ -35,6 +35,8 @@ A web page: six photos of a 2x2 (or one entered by hand, a scrambled or a ready 
 | `node test/hebrew.mjs`, `node build/bank.mjs check` | nothing is left in English; the ready cubes |
 | `node test/assemble.mjs 300` | six faces with plain colours: the true cube is found, and as many as fit; a twisted corner, one face twice, a layer turned |
 | `python3 test/make_photos.py DIR 0 14`, then `python3 test/photos.py DIR` (`uneven`, `shapes`, `mixed`) | realistic made-up photos (Blender: `pip install bpy`), read in other light, turned, small, blurred. After every change of the reader |
+| `python3 test/photos.py sets` | the real photos: every set in `test/sets` (six photos and their answer), single sides, and half-turned layers, which must be refused |
+| `python3 test/plain_numbers.py`, `python3 test/look_plain.py OUT.png PHOTO...` | the finder for a cube without black edges (`src/plain.js`): how far apart true and false sides are, in many sizes, turns and lights; where it sees the side in a photo |
 | `node test/hold.mjs` | the photo in "Which one is your cube?" says how to hold the cube, or the page says that it does not |
 | `node test/hand.mjs`, `node test/hand.cjs` | entered by hand: the check after each square (no false alarm on 1000 cubes, every fault caught); the page as a reader uses it, also narrow, on its side, in Hebrew. `look_hand.cjs OUTDIR` takes pictures |
 | `node test/photo_page.cjs - ` | the photos on the page: the check, the question with the reader's own photo, a doubled photo |

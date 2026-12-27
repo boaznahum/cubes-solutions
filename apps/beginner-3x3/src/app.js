@@ -71,6 +71,13 @@ function net(c, p, dots) {
   for (let i = 0; i < 4; i++) for (const [a, b] of [[[i / 3, 0], [i / 3, 1]], [[0, i / 3], [1, i / 3]]]) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
   if (dots) for (const [x, y] of p.q) { g.beginPath(); g.arc(x * k, y * k, c.width / 28, 0, 7); g.fillStyle = 'rgba(0,224,138,.45)'; g.fill(); g.stroke(); }
 }
+/** The phone may empty every canvas while the page is in the background, and the camera sends it there: back in the page the photos are put back from what was read (issue 196). */
+function photosBack() {
+  if (document.hidden) return;
+  photos.forEach((p, i) => { p.small.getContext('2d').putImageData(new ImageData(p.img.data, p.img.w, p.img.h), 0, 0); const c = $('thumbs').children[i]?.querySelector('canvas'); if (c) net(c, p); });
+  if (open && photos.includes(open)) net($('big'), open, true);
+}
+document.addEventListener('visibilitychange', photosBack); addEventListener('pageshow', photosBack);
 /** "Go on": forward again from the photos to where they led, at once, while nothing was changed (Boaz, issue 70). */
 let onward = null;
 function forth(f) { onward = f; $('onward').hidden = !f; }

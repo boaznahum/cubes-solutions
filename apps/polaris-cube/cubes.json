@@ -1,0 +1,18 @@
+[
+ {
+  "name": "One corner is missing",
+  "cube": "DLB'_urf_DLF'_urb'_drf'_ulb'_urf_ULB_DRF'_DLB_DRB_urb_DRB_ULB'_urf'_ulf_urb'_DLF'_ULF_dlf_URB'_urf_dlf_ULF'_DLB_ULB_DLF_drb_ULF'_DLF~UF~0"
+ },
+ {
+  "name": "One corner, the other way",
+  "cube": "dlb'_DRB_URF_DLF_URB_ulb_DRB'_DLB_urb'_ulb_DLF'_ULF'_urf'_DRB_ULB_DLB_DRB_urf'_dlf'_drb'_URB'_DRF'_DLF_dlb'_URF'_ULF_DRB'_URF_ULF_DRB'~UF~0"
+ },
+ {
+  "name": "Two corners are missing",
+  "cube": "URF_DRF_dlb_ULF'_ulb'_ulf'_urf'_DLF'_ULB_urb'_urf_URB_drf'_drb'_ulf'_urf_drb_urf_DRB_dlb'_urb'_urf_dlb_drb_DLB'_ULB'_URB_DRB_DLF'_ULF~UF~0"
+ },
+ {
+  "name": "Another mixed cube",
+  "cube": "DRF_DLF_urf_drf_urb_dlf'_urb'_DLB_dlf_URB'_DLF_urf_DLF'_DRF_drb'_URF_DRB_DLF'_DRB_DRF_URB_ulf_urb_DRB'_dlf_ulb'_URB_DRF'_ulb_urf~UF~0"
+ }
+]

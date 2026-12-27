@@ -54,6 +54,7 @@ SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one c
 PICTURES = {"turn.webp": "turn_render", "s1-order.webp": "step1_order",
             "s1-ready.webp": "step1_ready", "s1-turn.webp": "turn_and_twist", "s1-twist.webp": "turn_and_twist", "s2-goal.webp": "step2_pictures",
             "s2-three.webp": "step2_pictures", "s2-corner-1.webp": "step2_pictures", "s2-corner-2.webp": "step2_pictures",
+            "s2-moves.webp": "step2_moves", "s2-cycle.webp": "step2_moves",
             "s3-elevator.webp": "step3_pictures", "s3-round.webp": "step3_round", "s1-goal.webp": "step1_goal", "s3-goal.webp": "step3_goal",
             **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "short", "round")}}
 BW_PICTURES = {n: PICTURES[n] for n in PICTURES if n.startswith("sheet-")} | {"s1-order.webp": "step1_order"}
@@ -65,9 +66,11 @@ def grey_pieces(only):
     """The pieces that render.draw(only=...) shows grey."""
     if only is None:
         return ()
+    stars = [AXIS[c[5:]] for c in only if isinstance(c, str) and c.startswith("star ")]      # "star F": that one alone
+    only = [c for c in only if not (isinstance(c, str) and c.startswith("star "))]
     keep = FLAT.leaf_keys(only)
     names = [corner(c) for c in only if isinstance(c, str) and c not in ("stars", "corners")]
-    return tuple(q for q in PIECES if not (q[0] == "star" and "stars" in only
+    return tuple(q for q in PIECES if not (q[0] == "star" and ("stars" in only or q[1] in stars)
                                            or q[0] == "corner" and ("corners" in only or q[1] in names)
                                            or q[0] == "leaf" and q[1:] in keep))
 
@@ -265,6 +268,10 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
                for t in np.linspace(-way / 2, way / 2 - 0.15, 40)]
         if abs(cam[2] @ k) < 0.2:                            # seen from the side it is a line: only its near half
             arc = [q for q in arc if (q - p * out) @ to_eye > 0.05]
+        if abs(cam[2] @ k) < 0.42:                           # and it lies across the corner, not in the air beside it
+            arc = [q - p * (out - ON_CORNER) for q in arc]
+            if abs(cam[2] @ k) >= 0.2:                       # a bent one is shorter: its tip stays off the leaves
+                arc = arc[2:-9]
         stroke(arc, width, ink)
         head(arc[-1], arc[-4], 9, ink)
 
@@ -283,6 +290,9 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
     back = Image.new("RGBA", im.size, tuple(bg) + (255,))
     back.alpha_composite(im)
     return back.convert("RGB")
+
+
+ON_CORNER = 0.78           # how far out along the corner's axis an arrow seen from the side lies; 1 is the corner's tip
 
 
 def axis_ink(ax):
