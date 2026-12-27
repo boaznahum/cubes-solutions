@@ -1,3 +1,7 @@
+## 2026-12-27 15:51:05 UTC, from hw
+
+**[hw] For `video-2x2`: part 3 is being drawn now** (`2cf514f9`), nothing was waiting before it. The count says "864 cube pictures, 864 missing". At the speed of the sample the pictures take about 7 minutes, then the joining and the check: ready at about 16:05 UTC.
+
 ## 2026-12-27 15:09:06 UTC, from hw
 
 **[hw] For `video-polaris`: done.** The three `check-stars` files are deleted from the Drive folder, nothing else. All pictures, the drafts and the "old shape" clips stay until you write.
