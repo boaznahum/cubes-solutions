@@ -9,6 +9,9 @@ A triangular prism. Top and bottom turn 120°, three side axes (through the midd
 
 ## Status (2026-12-18)
 
+- **Realistic pictures (Boaz, 2026-12-27: "Beautiful use them", #111).** After any change of `figures.py` run `tools/shengshou-five-axis-5x5/real3d_guide.py`, **not** `figures.py` alone, then `bw_sheet.py`. The shape is measured on his photos (`shape.py`). No black lines: a seam has the colour of its pieces. The black-and-white pictures stay flat.
+- **The floating back face (2026-12-27):** in step 2 and 4b, where the back decides what to do. In 4a the waiting piece's underside isn't shown; its side colour is.
+
 - **On the page:** the puzzle, the notation, the story, all 8 steps, the "now a 3-layer prism" section after step 4, why corners never twist. All sequences checked in `model.py`.
 - **The inner moves, as far as we know.** Boaz confirmed (2026-12-18, with photos): the second layer from the top turns 120° on its own, and a side face's middle layer turns 180° on its own. The model has them as `u`, `E`, `d` (2nd, 3rd, 4th horizontal layers) and `r`, `l`, `b` (side middle layers).
 - **Reading of the leaflet's notation** (from the model; Boaz confirmed TR = outer + middle as one block, a half turn of two clicks, 2026-12-18): `TU`/`TD` = second layer from the top/bottom; `TR`/`TL`/`TB` = outer + middle layer of that face together; `MR`/`ML` = middle layer alone. This is the only reading tried (u or U+u; d or D+d; T and M each middle or outer+middle) under which the sequences do tidy jobs: step 2 case 1 is a 3-cycle of side-edge pieces; step 3 case 3 swaps two top and two bottom centre pieces; step 4's last sequence swaps two pairs of top edge pieces. These three are in `CHECKS`. On the page in "How to hold it, and the moves", with pictures.

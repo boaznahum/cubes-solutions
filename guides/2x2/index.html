@@ -34,13 +34,14 @@
     <li><a href="#places">Step 2: yellow corners to their places</a>
       <ol>
         <li><a href="#in-place">2a. Is a corner in its place?</a></li>
-        <li><a href="#count">2b. Count the corners in their places</a></li>
-        <li><a href="#cycle">2c. One: move the other three</a></li>
-        <li><a href="#beside">2d. Two side by side: swap the other two</a></li>
-        <li><a href="#across">2e. Two across: swap the other two</a></li>
+        <li><a href="#one">2b. One corner in its place, at the front right</a></li>
+        <li><a href="#count">2c. Count the other three</a></li>
+        <li><a href="#cycle">2d. None: move the other three</a></li>
+        <li><a href="#parity">2e. Only one: parity, swap two corners</a></li>
       </ol></li>
     <li><a href="#orient">Step 3: orient the yellow corners</a></li>
     <li><a href="#advanced">Advanced: swap two corners</a></li>
+    <li><a href="#why">Why it works: none is a circle, one is a swap</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
@@ -76,7 +77,7 @@
     <li><strong>Orient the yellow corners:</strong> turn each one in its place until yellow is on top. Then the cube is solved.</li>
   </ol>
   <p><strong>No centres: compare corners.</strong> On a 3x3 the centre tells you the colour of a face. Here you look at another corner instead: the one <strong>beside</strong> it in Step 1, the one <strong>below</strong> it in Step 2.</p>
-  <p><strong>If you know the 3x3:</strong> on a 2x2 two corners can be swapped, which never happens on a 3x3 after the yellow cross. This is <strong>parity</strong> (<a href="#count">Step 2b</a>). It needs no extra sequence: the one of Step 2, done twice with a turn of the top between, swaps them (Steps 2d and 2e). For those who want one more sequence, there is a shorter way: <a href="#advanced">Advanced: swap two corners</a>.</p>
+  <p><strong>If you know the 3x3:</strong> on a 2x2 two corners can be swapped, which never happens on a 3x3 after the yellow cross. This is <strong>parity</strong> (<a href="#parity">Step 2e</a>). It needs no extra sequence: the one of Step 2, done twice with a turn of the top between, swaps them. For those who want one more sequence, there is a shorter way: <a href="#advanced">Advanced: swap two corners</a>.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="white">Step 1: the first layer, the white one</h2>
@@ -159,80 +160,74 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="count">2b. Count the corners in their places</h3>
-  <p><strong>Goal: to know which case you have.</strong></p>
-  <p><strong>Matters:</strong> how many top corners are in their places, and where the others are.<br><strong>Doesn't matter:</strong> which way they face.</p>
-  <ul>
-    <li><strong>None?</strong> Turn the top, <code>U</code>, and count again. After three turns at most, there is one or more.</li>
-    <li><strong>One?</strong> Go to <a href="#cycle">2c</a>.</li>
-    <li><strong>Two, side by side?</strong> Go to <a href="#beside">2d</a>.</li>
-    <li><strong>Two, across from each other?</strong> Go to <a href="#across">2e</a>.</li>
-    <li><strong>All four?</strong> Go to <a href="#orient">Step 3</a>.</li>
-  </ul>
-  <p><strong>Two in their places?</strong> Then the other two are swapped. <strong>This is called parity.</strong> A 3x3 never shows it alone: there, edges are swapped together with the corners. A 2x2 has no edges, so you see only the corners.</p>
-  <p>Three can't be: then the fourth is in its place too.</p>
+  <h3 id="one">2b. One corner in its place, at the front right</h3>
+  <p><strong>Goal: one corner in its place, at the top front right.</strong></p>
+  <p><strong>Matters:</strong> one top corner, any one.<br><strong>Doesn't matter:</strong> the other three, and which way it faces.</p>
+  <ol>
+    <li>Turn the top, <code>U</code>, until a corner is in its place. There always is one. Best is the one at the top front right, or one beside it: then you turn the cube less.</li>
+    <li>Turn the whole cube (<code>y</code>: the right face comes to the front) until this corner is at the <strong>top front right</strong>.</li>
+  </ol>
   <figure>
-    <div class="pair">
-      <img src="img/count-0.svg?v=1227e" alt="The top from above. No corner has a tick: turn U and count again">
-      <img src="img/count-1.svg?v=1227e" alt="One corner has a tick, at the back left: go to 2c">
-    </div>
-    <figcaption>From above, with the sides folded out. The inner ring is the top row of the sides, the outer ring the row below it. A tick: in its place. Here yellow is on top everywhere, to make it easy to see; yours can be turned.</figcaption>
+    <img src="img/hold.svg?v=1227h" style="max-width:400px;margin:0 auto" alt="The corner at the top back right has a tick: it is in its place. After y, a turn of the whole cube, it is at the top front right. The left side and the back float beside the cube as shadow faces">
+    <figcaption>A tick: in its place. The left side and the back, which you can't see, float beside the cube. Here yellow is on top everywhere, to make it easy to see; yours can be turned.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>From now on, until Step 3, <strong>don't turn the whole cube</strong>.</p>
+
+  <h3 id="count">2c. Count the other three</h3>
+  <p><strong>Goal: to know which case you have.</strong></p>
+  <p><strong>Matters:</strong> how many of the other three top corners are in their places.<br><strong>Doesn't matter:</strong> which way they face.</p>
+  <ul>
+    <li><strong>All three?</strong> Go to <a href="#orient">Step 3</a>.</li>
+    <li><strong>None?</strong> Go to <a href="#cycle">2d</a>.</li>
+    <li><strong>Only one?</strong> This is parity: go to <a href="#parity">2e</a>.</li>
+  </ul>
+  <p>Two can't be: then the third is in its place too.</p>
   <figure>
     <div class="pair">
-      <img src="img/count-2.svg?v=1227e" alt="Two corners side by side have a tick, both at the right: go to 2d">
-      <img src="img/count-3.svg?v=1227e" alt="Two corners across from each other have a tick, at the back right and at the front left: go to 2e">
+      <img src="img/count-1.svg?v=1227h" alt="All four top corners have a tick: go to Step 3">
+      <img src="img/count-2.svg?v=1227h" alt="Only the front right corner has a tick: none of the other three, go to 2d">
+      <img src="img/count-3.svg?v=1227h" alt="The front right corner and one more, at the back left, have a tick: parity, go to 2e">
     </div>
-    <figcaption>Parity: the two without a tick are swapped. They are side by side, or across from each other.</figcaption>
+    <figcaption>The front right corner is in its place. How many of the other three? <a href="#why">Why this count is enough</a>.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="cycle">2c. One: move the other three</h3>
+  <h3 id="cycle">2d. None: move the other three</h3>
   <p><strong>Goal: all four top corners in their places.</strong></p>
   <p><strong>Matters:</strong> where the corners are. The front right one stays, and so does the first layer.<br><strong>Doesn't matter:</strong> which way they face. The sequence often turns them; Step 3 orients them.</p>
   <ol>
-    <li>Turn the whole cube (<code>y</code>: the right face comes to the front) until the corner that is in its place is at the <strong>top front right</strong>.</li>
     <li>Do <code data-case="places" data-at="UFR">U R U' L' U R' U' L</code>. It moves the other three round.</li>
-    <li>Look again. Not all in their places? The same sequence <strong>once more</strong>: <code>U R U' L' U R' U' L</code>. Now they are.</li>
+    <li>Look again. Not all in their places? The same sequence <strong>once more</strong>: <code>U R U' L' U R' U' L</code>. Now they are: go to <a href="#orient">Step 3</a>.</li>
   </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <div class="pair">
-      <img src="img/cycle-1.svg?v=1227e" alt="From above. The front right corner has a tick; arrows show the other three going anticlockwise. After U R U' L' U R' U' L all four have a tick; the two in front have blue on top, not yellow">
-      <img src="img/cycle-2.svg?v=1227e" alt="The same, but the three corners must go clockwise. After U R U' L' U R' U' L twice all four have a tick">
+      <img src="img/cycle-1.svg?v=1227h" alt="The front right corner has a tick; arrows show the other three going anticlockwise. After U R U' L' U R' U' L all four have a tick">
+      <img src="img/cycle-2.svg?v=1227h" alt="The same, but the three corners must go clockwise. After U R U' L' U R' U' L twice all four have a tick">
     </div>
     <figcaption>Arrows show where each corner must go. One way round: once. The other way round: twice.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="beside">2d. Two side by side: swap the other two</h3>
-  <p><strong>Goal: all four top corners in their places.</strong></p>
-  <p><strong>Matters:</strong> where the corners are. The two at the right are in their places, and the first layer stays.<br><strong>Doesn't matter:</strong> which way they face. The sequence turns them; Step 3 orients them.</p>
-  <p>It is the sequence of 2c twice, with <code>U2</code> between.</p>
+  <h3 id="parity">2e. Only one: parity, swap two corners</h3>
+  <p><strong>Goal: no parity any more.</strong> Then all four corners are in their places, or only the front right one.</p>
+  <p><strong>Matters:</strong> where the corners are. The front right one stays, and so does the first layer.<br><strong>Doesn't matter:</strong> which way they face, and which of the other three is in its place.</p>
+  <p>Two corners are in their places, the other two are swapped. <strong>This is called parity.</strong> A 3x3 never shows it alone: there, edges are swapped together with the corners. A 2x2 has no edges, so you see only the corners.</p>
+  <p>It is the sequence of 2d twice, with <code>U2</code> between and <code>U'</code> at the end. It swaps the two corners at the left.</p>
   <ol>
-    <li>Turn the whole cube (<code>y</code>: the right face comes to the front) until the two that are in their places are at the <strong>right</strong>. The swapped two are at the left.</li>
-    <li>Do <code data-case="places-beside">U R U' L' U R' U' L U2 <br>U R U' L' U R' U' L U'</code>. Now all four are in their places.</li>
+    <li>Do <code data-case="places-parity" data-at="UFR">U R U' L' U R' U' L U2 <br>U R U' L' U R' U' L U'</code>. Don't turn the whole cube before it.</li>
+    <li>Count the other three again. <strong>All three?</strong> Go to <a href="#orient">Step 3</a>. <strong>None?</strong> Go to <a href="#cycle">2d</a>. Parity doesn't come again.</li>
   </ol>
-  <figure>
-    <img src="img/beside.svg?v=1227e" style="max-width:560px;margin:0 auto" alt="From above. The two corners at the right have a tick; an arrow with two heads goes between the two at the left. After U R U' L' U R' U' L U2 U R U' L' U R' U' L U' all four have a tick">
-    <figcaption>The two at the left change places.</figcaption>
-  </figure>
-  <p><strong>Shorter, with one more sequence to learn:</strong> hold the swapped two in front instead, and see <a href="#advanced">Advanced: swap two corners</a>.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-
-  <h3 id="across">2e. Two across: swap the other two</h3>
-  <p><strong>Goal: all four top corners in their places.</strong></p>
-  <p><strong>Matters:</strong> where the corners are. The first layer stays.<br><strong>Doesn't matter:</strong> which way they face. The sequence turns them; Step 3 orients them.</p>
-  <p>Again the sequence of 2c twice, this time with <code>U'</code> between.</p>
-  <ol>
-    <li>Hold the cube with any side in front, yellow on top.</li>
-    <li>Do <code data-case="places-across">U R U' L' U R' U' L U' <br>U R U' L' U R' U' L</code>.</li>
-    <li>Turn <code>U</code> until all four are in their places.</li>
-  </ol>
   <figure>
-    <img src="img/across.svg?v=1227e" style="max-width:560px;margin:0 auto" alt="From above. The corners at the back right and the front left have a tick; an arrow with two heads goes between the other two. After U R U' L' U R' U' L U' U R U' L' U R' U' L all four have a tick">
-    <figcaption>Two across from each other change places. Here they fit at once; from another side you turn the top at the end.</figcaption>
+    <div class="pair">
+      <img src="img/parity-1.svg?v=1227h" alt="The two corners at the right have a tick; an arrow with two heads goes between the two at the left. After U R U' L' U R' U' L U2 U R U' L' U R' U' L U' all four have a tick">
+      <img src="img/parity-2.svg?v=1227h" alt="The corners at the front right and the back left have a tick. After the same sequence only the front right one has a tick: go on with 2d">
+    </div>
+    <figcaption>The other one at the back right: all four are in their places at once. The other one elsewhere: then it is none of the three, and 2d finishes it.</figcaption>
   </figure>
+  <p><strong>Shorter, with one more sequence to learn:</strong> see <a href="#advanced">Advanced: swap two corners</a>.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="orient">Step 3: orient the yellow corners</h2>
@@ -280,7 +275,7 @@
     <li>Do <code data-case="places-swap">R' F R' B2 R F' R' B2 R2 U'</code>. Now all four are in their places: go to <a href="#orient">Step 3</a>.</li>
   </ol>
   <figure>
-    <img src="img/swap.svg?v=1227e" style="max-width:640px;margin:0 auto" alt="The two top corners in front, outlined in orange, are swapped; an arrow with two heads goes between them. After R' F R' B2 R F' R' B2 R2 U' both are in their places and the sides match. The left side floats beside the cube as its shadow face">
+    <img src="img/swap.svg?v=1227h" style="max-width:640px;margin:0 auto" alt="The two top corners in front, outlined in orange, are swapped; an arrow with two heads goes between them. After R' F R' B2 R F' R' B2 R2 U' both are in their places and the sides match. The left side floats beside the cube as its shadow face">
     <figcaption>The two in front change places. A corner with yellow on top keeps it on top. The left side, which you can't see, floats beside the cube.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -290,14 +285,29 @@
     <li>Else two corners <strong>across from each other</strong> are swapped. Do <code>R' F R' B2 R F' R' B2 R2 U'</code> once, from any side, and begin again with 1. This comes at most once.</li>
   </ul>
   <figure>
-    <div class="pair">
-      <img src="img/swap-hold.svg?v=1227e" alt="The top from above. The two corners at the back have a tick; an arrow with two heads goes between the two in front">
-      <img src="img/swap-across.svg?v=1227e" alt="Two corners across from each other have a tick. After R' F R' B2 R F' R' B2 R2 U' and then U, two corners side by side have a tick, both at the left">
-    </div>
-    <figcaption>From above, with the sides folded out. A tick: in its place. Two side by side: hold them at the back. Two across: the sequence once, then a turn of the top brings two side by side.</figcaption>
+    <img src="img/swap-across.svg?v=1227h" style="max-width:400px;margin:0 auto" alt="Two corners across from each other have a tick. After R' F R' B2 R F' R' B2 R2 U' and then U, two corners side by side have a tick, both at the left. The left side and the back float beside the cube as shadow faces">
+    <figcaption>A tick: in its place. Two across: the sequence once, then a turn of the top brings two side by side. Now hold these two at the back.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>It also works at the very end.</strong> Is yellow on top on all four corners, and only two side by side are swapped? Hold these two in front and do <code>R' F R' B2 R F' R' B2 R2 U'</code>. The cube is solved.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="why">Why it works: none is a circle, one is a swap</h2>
+  <p><strong>You don't need this to solve the cube.</strong> It explains the count of <a href="#count">Step 2c</a>. The front right corner is in its place. Call the other three corners A, B and C.</p>
+  <p><strong>Only one in its place: the other two are swapped.</strong> Say A and B are swapped. Fill the four places one after the other:</p>
+  <table>
+    <tr><th>Place</th><th>Who is there</th></tr>
+    <tr><td>front right</td><td>its own corner</td></tr>
+    <tr><td>A's place</td><td>B</td></tr>
+    <tr><td>B's place</td><td>A</td></tr>
+    <tr><td>C's place</td><td>only C is left</td></tr>
+  </table>
+  <p>So C is in its place. Two swapped corners always leave the third one right: you count one, never none.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>None in its place: the three go round in a circle.</strong> Say C is in A's place. B can't be there too, and B isn't in its own place, so B is in C's place. For A only B's place is left. Nobody has simply changed places with another: it is a circle. It can go two ways round, so you do the sequence of <a href="#cycle">2d</a> once or twice.</p>
+  <p><strong>Why a circle is not parity.</strong> Parity means an odd number of swaps. A circle of three is two swaps. For example, B, C, A: swap the first two, C, B, A; then the first and the last, A, B, C. The sequence of 2d also moves three corners round, so it makes two swaps each time. It can undo a circle, but never one single swap.</p>
+  <p><strong>What the parity sequence adds.</strong> A quarter turn of the top moves four corners round, and that is three swaps: odd. The sequence of <a href="#parity">2e</a> is the one of 2d twice, with <code>U2</code> between, and one more quarter turn, <code>U'</code>, at the end. That last turn makes the number odd.</p>
+  <p><strong>Why one corner comes first.</strong> With all four in play, two pairs could be swapped, and none would be in its place. When the front right corner is right, only three are left, and the count tells you which case it is.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="sources">Sources</h2>

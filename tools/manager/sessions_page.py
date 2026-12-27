@@ -35,9 +35,9 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("work", "Leads your simpler Step 2: it tried all 648 positions, always right. Guide and app go live together.", "session_01YRgLpauPX3ran18DoU2AhC"),
-        ("work", "Your simpler Step 2, and shadow faces in place of the folded sides.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("work", "Open again: the simpler Step 2 in the app. 1.7 is live.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
+        ("work", "Your simpler Step 2 is live in guide and app; all 648 positions tried, always right. Tests the app on the site.", "session_01YRgLpauPX3ran18DoU2AhC"),
+        ("work", "Live: your simpler Step 2 and the shadow faces. Now: the section Why it works.", "session_01YRgLpaJou6McS2v9sMu1aD"),
+        ("work", "1.8 is live, with your simpler Step 2. Now: 1.9, one better sentence.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
         ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
@@ -60,7 +60,7 @@ ROWS = {
     ],
     "Five Axis 5x5": [
         ("work", "Compared the guide with the rules: all sequences are right, some texts get corrected. Leads the guide session.", "session_01YRgLpYD3p1cuXv9QkuZpsX"),
-        ("work", "Makes one sample of a realistic picture from your 12 photos, and shows it to you in its chat.", "session_01YRgLpZKzJR3S2wYSGaMQpc", SITE + "guides/shengshou-five-axis-5x5/"),
+        ("work", "Live: realistic pictures in the whole guide, from your 12 photos. Now: corrected texts.", "session_01YRgLpZKzJR3S2wYSGaMQpc", SITE + "guides/shengshou-five-axis-5x5/"),
         ("closed", "No app.", ""),
         ("closed", "No videos.", ""),
     ],
@@ -127,8 +127,8 @@ VIDEOS = [
 ]
 
 TODO = [
-    ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
-    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.7, Polaris 0.6, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
+    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.8, Polaris 0.6, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue: six notifications, seven questions, two tasks", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]

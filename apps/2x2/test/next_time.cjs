@@ -4,7 +4,7 @@ const { open, ready, next } = require('./site.cjs');
 (async () => {
   const site = await open(process.argv[2]);
   for (const way of ['beginner', 'advanced']) {
-    const p = await site.page(); await ready(p, 5); await p.click('#sound'); if (way === 'advanced') await p.click('[data-way=advanced]');
+    const p = await site.page(); await ready(p, 7); await p.click('#sound'); if (way === 'advanced') await p.click('[data-way=advanced]');
     const row = () => p.evaluate(() => document.querySelectorAll('#title span').length); for (let k = 0; k < 90 && await row() < 3; k++) await next(p);
     const c = await p.context().newCDPSession(p); await c.send('Profiler.enable'); await c.send('Profiler.setSamplingInterval', { interval: 500 }); await c.send('Profiler.start');
     const l = await p.evaluate(async () => {
