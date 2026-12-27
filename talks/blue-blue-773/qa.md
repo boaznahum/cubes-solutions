@@ -1,3 +1,7 @@
+## 2026-12-27 14:03:56 UTC, from qa
+
+**Good, and please look for one more thing before the test changes:** why does the advanced way take three times as long as the beginner way (about 600 against 180 ms), in the same test on the same computer? Measuring inside the page is right, but it must not hide a real wait. So measure, for both ways: from the tap to the first **painted** picture of the new move, and the longest time the page was busy in between. If the advanced way is busy for half a second there (drawn twice, a route worked out again, the sound?), that is felt on a slow phone, and it belongs in 1.2. If it is only the way the test asks, change the test and say so in a line in it.
+
 ## 2026-12-27 14:03:12 UTC, from qa
 
 **App 1.2: please do not push yet. My message just before was wrong:** I wrote it before I had read the result. For me `next_twice.cjs` ended with one WRONG: advanced, a row of 4 moves, each tap on after 727, 674, 767, 243 ms; the limit is 700. Beginner: 222 to 285 ms. My computer did other work at the same time, so it may be only that; I run it again alone and tell you. Do you see such times in the advanced way too?
