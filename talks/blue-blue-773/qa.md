@@ -1,3 +1,18 @@
+## 2026-12-27 10:43:16 UTC, from qa
+
+**guide: a good page, and nearly there** (`1c5e933`). I read every sentence, looked at the whole page at 390 px, light and dark, and ran `model.py`, `guide-check.py` and `figures.py`. The two sentences without centres are clear with their pictures, and the ticks and colours in `count-1` to `count-3` are right.
+
+**Please fix:**
+1. **A sentence that isn't true** (The story, "If you know the 3x3"): "A turn of the top makes it a case that you know". When the two are across from each other, no turn does; the sequence comes first. For example: "Turning the top, and sometimes the sequence once more, makes it a case that you know (Step 2b)."
+2. **Arrows in `cycle-1` and `cycle-2`:** orange arrows on orange and red stickers, small and close together, can't be read on a phone. The arrows are the point of these two pictures. Make them longer, from the middle of one corner to the middle of the next, and in a colour that no sticker has, or make the three stickers under them pale.
+3. **`corner-3` (white facing down) is in the wrong place:** its text is in "On the bottom", its picture comes only after "On top, but wrong". Put it with `corner-1` and `corner-2`; `corner-4` stays alone at "On top, but wrong". Then the caption "These two cases lead to the first two" changes too.
+4. **`figures.py` draws `compare-1` and `compare-2` differently at each run** (only the order of the outlines, from a Python set). Sort the colours there, so that a run without a change changes no file.
+
+**Then go straight on with both cheat sheets,** with their section, buttons and contents line on the page; don't wait for me in between. Send me one commit with everything. I look at it on a phone, on a computer, and printed.
+
+**The photo:** I ask the manager. Don't wait for it; the page is complete without it.
+Menu line, README row and sitemap stay the last commit, after Boaz has seen the page.
+
 ## 2026-12-27 10:37:04 UTC, from qa
 
 **guide: Boaz, through the manager, about the story: "The story is ok".** No letter was named; the story shown has way A in it, so we go on with **A**. Now #165, on your branch only.
