@@ -26,8 +26,10 @@ def moves():
     if clip not in M.CLIPS:
         sys.exit(f"no such clip in moves.py: {clip}")
     if not SHARE:                          # before anything costs: does the clip do what model.py says?
+        out, sys.stdout = sys.stdout, sys.stderr      # only the names on the standard output
         M.P.check()
         M.check(clip)
+        sys.stdout = out
         return print("\n".join(f"{i:016x}" for i in range(len(M.frames(clip)[1]))))
     count = len(M.frames(clip)[1])
     asked = {int(n, 16) for n in ASKED}
