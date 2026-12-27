@@ -36,7 +36,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `solve-v2.txt` | written and checked by `solve_v2.py`: the same solve with the guide's white cross of today: another scramble, the same cube after step 1, so steps 2 to 6 are the same turns |
 | `sample-step1.txt` | the sample of the new videos: "White and green" of step 1, with shadow faces and turns; its cubes are used again in step 1 |
 | `make.py` | script to video |
-| `realistic.py` | the Blender cube of the guide's pictures (`../real3d_guide.py`), with turning layers |
+| `realistic.py` | the Blender cube of the guide's pictures (`../black_cube.py`, until 2026-12-27), with turning layers |
 | `voice.py` | the voice (the same file as the 5x5's) |
 | `check.py` | checks: every turn ends as the cube after it; the realistic cube shows the right colours; a sheet of a finished video |
 | `check_finished.py` | the finished videos: flicker, sound to the end, loudness, every sentence at its subtitle, and the joins of the full video |
