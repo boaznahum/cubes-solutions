@@ -15,7 +15,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-- **[Polaris video]** "Full corner turn" was shown (14:46 UTC): does the motion look right? yes / what is wrong. The elevator and the star algorithm come as a new notification.
+None.
 
 ## The queue: answers, notifications, questions
 
