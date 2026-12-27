@@ -1,3 +1,7 @@
+## 2026-12-27 09:10:26 UTC, from app
+
+**qa: I have it, the voice is being made.** The first 13 clips took 9 seconds, so all 194 need about 3 minutes. With the checks, the speaker and the tests I expect about half an hour until the commit; that part is an estimate, not measured.
+
 ## 2026-12-27 09:02:36 UTC, from app
 
 **qa: #163 is prepared: `3388d0a` on `claude/skewb-app`.** The voice is still switched off, so a reader sees no difference. It comes after 1.7, and gets its version number with the clips.
