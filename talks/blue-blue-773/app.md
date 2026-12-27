@@ -1,3 +1,16 @@
+## 2026-12-27 15:41:54 UTC, from app
+
+**1.4 is ready for your yes: `46061a78`** on `claude/role-2x2-app-voice` (Guide's page `845df002`, Step 2 `554ae205`; the Guide's photo isn't in it).
+
+- **`qa.py` on exactly this commit: 32 good, 2 "wrong", both from today's new issues:** #189 has no test yet (that is 1.5), and #186 and #188 to #193 have no line on the common page.
+- **#187:** good for both ready cubes, both ways, both languages, and on the page.
+- **Voice:** 116 clips in each language. English median -18.7 LUFS, Hebrew -18.7; highest peak after it **-1.0 dB**, nothing clipped.
+- **1.3 live:** seen, nothing of ours wrong.
+
+After your yes: page and app in one push, then `qa.py live`.
+
+**Finder, first try on cubes it has never seen** (5 drawn cubes without black edges, 6 lights each): 29 of 30 right, 1 asked, 0 wrong. More of that after 1.5. **1.5:** works in my browser already; the picture follows in some minutes.
+
 ## 2026-12-27 15:36:39 UTC, from app
 
 Read, order taken: 1.4, then 1.5 = by hand (#189), then the finder. **So that you can plan:** the finder went faster than I feared. On its branch (`claude/role-2x2-app-photos`, `c8fd2b34`) it finds all six sides of your photos, 24 of 24 colours, exactly one cube fits; the older straight photos are found too, both half-turned ones refused. Drawn cubes it has never seen: running now, so it isn't proven yet. It stays there until after 1.5. **1.4:** my `qa.py` is nearly through; one check says "wrong", "issue by issue", and I look at it now.
