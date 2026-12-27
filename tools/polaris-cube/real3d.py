@@ -54,9 +54,11 @@ SKIRT = 34.45        # degrees: a corner with its leaves fills this round cone a
 # start-turning-white.jpg and midturn-2-yellow-star-front.jpg (the straight photos are washed out).
 # Yellow and orange a little stronger (2026-12-26), so a clip needs no extra light on the front.
 COLOUR = {"U": (250, 105, 18), "D": (236, 30, 42), "F": (246, 218, 20),
-          "B": (234, 234, 230), "R": (104, 212, 80), "L": (14, 84, 184)}
+          "B": (234, 234, 230), "R": (104, 212, 80), "L": (4, 86, 160)}   # blue less violet (2026-12-27)
 GREY = (169, 167, 161)
 DARK = (20, 20, 22)
+BELOW = 700          # a weak fourth light on the face opposite the top: a face seen from below stays white, as in
+#   the photos (2026-12-27); in the usual views, from above, that face is not seen
 LIGHT = 0.30         # a little more than the lights of the 3x3 (900, 950, 850), for a puzzle of half-edge 1
 ROUGH, COAT, WORLD = 0.5, 0.0, 0.2   # less gloss and a weaker sky than the 3x3's (0.35, 0.2, 0.45): the photos' lit
 #   faces are stronger in colour, measured with colour_measure.py (2026-12-26)
@@ -528,7 +530,9 @@ def render(out, front="F", top="U", yaw=-28.0, pitch=24.0, px=1200, samples=32, 
     scene.camera = cam
 
     seen = sorted(AXIS, key=lambda f: -float(np.dot(to @ np.array(AXIS[f], float), R[2])))[:3]   # the faces you see
-    for face, energy in zip(seen, (LIGHT * 900, LIGHT * 950, LIGHT * 850)):
+    below = next(f for f in AXIS if np.dot(AXIS[f], AXIS[top]) < -0.5)          # the face opposite the top
+    lights = list(zip(seen, (LIGHT * 900, LIGHT * 950, LIGHT * 850))) + [(below, LIGHT * BELOW)]
+    for face, energy in lights:
         d = to @ np.array(AXIS[face], float)
         ld = bpy.data.lights.new(face, "AREA")
         ld.energy, ld.size = energy, 8
