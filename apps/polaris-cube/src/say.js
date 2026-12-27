@@ -47,7 +47,7 @@ export const SAY = {
   go: { "URF'": 'Right down.', ULF: 'Left down.', URF: 'Right up.', "ULF'": 'Left up.' },
   halfround: 'Turn the whole puzzle half way round. The top stays on top.',
   again: 'Now the same four moves again.',
-  athome: c => `The ${NAMES[c]} star is at home.`, all3: 'All three are at home.', left: 'Another star had to leave its home. The next run brings it back too.',
+  athome: c => `The ${NAMES[c]} star is at home.`, all3: 'All three are at home.', leftHome: 'Another star had to leave its home. The next run brings it back too.',
   over: { corners: 'Step 1 is done.', stars: 'Step 2 is done.' },
   soon: 'The leaves come next. This app is not ready for them yet: go on with Step 3 in the guide.',
   no: 'The guide has no answer for this cube.',
