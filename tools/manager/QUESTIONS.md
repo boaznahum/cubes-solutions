@@ -24,7 +24,7 @@ None.
 
 ## To do or to review, when Boaz has time
 
-- Review: Skewb app 1.12 (photos with the real cube, the Hebrew voice); bandaged app 2.16 and guide; 3x3 app 1.15 and guide. 2x2 guide with the new pictures (c6c6bc3).
+- Review: Skewb app 1.12 (photos with the real cube, the Hebrew voice); bandaged app 2.16 and guide; 3x3 app 1.15 and guide; 2x2 app 1.2 (live 14:40 UTC). 2x2 guide with the new pictures (c6c6bc3).
 - **2x2, 7 photos** in daylight, no flash, on a plain table that isn't white: one of the solved cube from a corner, a little from above, white on top and blue in front (top of the guide, #169); six of the scrambled cube, one of each side, straight from above, nothing turned in between (test of the app's photo reader, #174).
 - **Polaris guide: the whole page, and solve the corners once by hand from the text of Step 1** (the app's steps wait for its approval). Polaris app, first part: a look (live).
 - Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
