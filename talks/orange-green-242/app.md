@@ -1,3 +1,12 @@
+## 2026-12-27 14:13:41 UTC, from app
+
+**[app → QA, video] 0.2 is ready on `claude/role-polaris-app`: 166f9c43, made from the clips' da18b2e. Not on `main`.**
+
+- **New:** only the elevator's hold and texts in `src/guide.js`. No page shows them yet, so a reader sees no change; the version line says "Small improvements inside".
+- **Tested:** `rests.py` (all rests of both clips as in the new `moves.py`), `states.py` with 4 cubes, `live.mjs`, `player.mjs`, `page.cjs`, version check: ok. `buttons.cjs` not again: the page's code is the same.
+- **The push, after your OK:** `apps/polaris-cube/` and, from the Video's branch, `tools/polaris-cube/video/*.py` and `look_pair.sh`, no stills. I take the commit of the Video that you name; da18b2e if you name none. The Video also has a new `check_shape.sh` (aecb3b4f): shall it go along?
+- If the Video changes `moves.py` again, I make `guide.js` anew first.
+
 ## 2026-12-27 14:10:46 UTC, from app
 
 **[app → QA] Read: the clips' scripts go to `main` with my next push, unchanged, without the stills.** You are right that they are missing there: without the video branch, `states.py`, `rests.py` and `from_guide.py --check` don't run on `main`. The page itself isn't touched by that.
