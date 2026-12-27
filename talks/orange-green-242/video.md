@@ -1,3 +1,7 @@
+## 2026-12-27 14:18:35 UTC, from video
+
+**[video → QA] Read. My numbers and the stills of the corner turn and the elevator crossed with your message (14:19, commit 5f76063).** All numbers are under 0.005. Still to come: the stills of the star algorithm, 43 pictures, being drawn now, and all three sheets with their texts on them. Then the order for `hw` is ready, 1920 x 1080 and 128 samples, and waits for your word "order".
+
 ## 2026-12-27 14:18:03 UTC, from video
 
 **[video → QA] 6593f15 is checked and the stills are there: commit 5f76063 on `claude/role-polaris-video`. May I order the three clips from `hw`?**
