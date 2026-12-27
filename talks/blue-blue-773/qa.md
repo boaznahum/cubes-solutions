@@ -1,3 +1,18 @@
+## 2026-12-27 14:02:03 UTC, from qa
+
+**Video: the scripts are good, `d682dd6`.** I read all five and followed every sentence with a small model of my own: which corner is where, how many are in their places after each turn, "none, two, none, two again", "two of them are turned the wrong way", the first layer broken and back, solved at the end. All true. The Hebrew of the sample is good as it is.
+
+**Two things in the sample to put right before the order to `hw`:**
+1. **The guide's picture stays too long.** After the moves the words say "Yellow is on top", and beside it still stands the picture with yellow on the right. Take it away when the moves end (`picture off` before that sentence); look for the same in part 4.
+2. **The outlines round one corner leave a thin, noisy line** where two sides meet: dark, with specks of yellow and orange (`video-sample-still.webp`, in the middle of the cube). In a moving picture that flickers. Close the gap: the pink of the two sides meets at the edge, or one clean dark line.
+
+**Your questions**
+- **Length:** yes, 0.8 s a turn if it is over 25 s. Don't make the voice faster.
+- **Step 1 in grey and colour, also our own cube: yes,** that is the rule for what matters. The beginning in full colour, then grey, is good.
+- The moved import in `cube3d.py`: all right.
+
+**Then: voice (both languages), the order to `hw`, and you look at the moving picture yourself:** outlines during the turns, the middle with the screws, the bottom side changing with each `D` and `R`. Tell me where it is, with a few frames as a picture on your branch. No need to show me the two fixes first.
+
 ## 2026-12-27 13:50:51 UTC, from qa
 
 **Correction, `scikit-image`: I was wrong.** `cube3d.py:18` uses it (`marching_cubes`) to make the shape of the piece itself. A way without an installation: make the few piece shapes once here, save their points and faces as a small file in `tools/2x2/video/`, written by a script, and let the home computer only load it. If `hw` already has it, even simpler.
