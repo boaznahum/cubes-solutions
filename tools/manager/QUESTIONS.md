@@ -13,7 +13,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-**[2x2 guide]** A few words from your own 2x2 notes stand in a public file of the sessions. Take them out? Yes / no. (We suggest yes.) *Asked at 13:16 UTC, with the words themselves.*
+None.
 
 ## Questions
 
@@ -26,5 +26,5 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **2x2, 7 photos** in daylight, no flash, on a plain table that isn't white: one of the solved cube from a corner, a little from above, white on top and blue in front (top of the guide, #169); six of the scrambled cube, one of each side, straight from above, nothing turned in between (test of the app's photo reader, #174).
 - **Polaris guide: the whole page, and solve the corners once by hand from the text of Step 1** (the app's steps wait for its approval). Polaris app, first part: a look (live).
 - Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
-- Archive: "2x2 video", the old "Bandaged   app", the old "bandaged guide", the empty "New session".
+- Delete the ended sessions: they are blue on the page "Cube sessions". The old "bandaged guide" is still open, only Boaz can end it.
 - YouTube: the line about "second layer" (`tools/bandaged-5x5/video/description-he.txt`).

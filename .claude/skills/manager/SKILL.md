@@ -31,10 +31,11 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
    > 1. Stop at a clean point and begin nothing new. Stop what runs in the background, **but not `role.sh listen`: keep it running until you are archived.**
    > 2. Commit everything, on whatever branch you are; then `git fetch origin main && git merge origin/main`.
    > 3. `bash tools/role.sh down < memory.md`: it pushes your work to the branch of your role, keeps your memory for the next one, and says that you are ready. In the memory: what is in work and how far, what waits for whom, how to test, what was tried and didn't work, what Boaz said that stands nowhere else. Files that are only in your container: how to make them again. Short, and nothing private: the branch is public.
+   > 4. As your last line, in your own chat, write: **READY FOR SHUTDOWN**, and in one line where your work is (on main, or what is only on the branch of your role).
    > "this session has no role": first `bash tools/role.sh take ID`. Answer me only if it can't be done.
 
 3. `bash tools/role.sh ready CUBE` in the background: it ends when all are ready. Look at the list: is each memory there, and good enough for somebody who knows nothing?
-4. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each. The server refuses one ("trusted device"): only Boaz can archive that one, in the app (⋯, Archive); give the link, and `free` it after.
+4. Each one must have written READY FOR SHUTDOWN in its own chat (Boaz, 2026-12-27), so that Boaz sees it there; `list_events` shows it. Approved work is on `main`: `git diff --stat origin/main...origin/claude/role-ID` is empty, or the memory says why not. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each. The server refuses one ("trusted device"): only Boaz can archive that one, in the app (⋯, Archive); give the link, and `free` it after.
 5. Start the cube again: part C.
 
 **A session that is open always listens to the git inbox** (Boaz, 2026-12-27: "If it's blocked by Claude or Anthropic, it should be used the Git inbox. Why I need to repeat it again and again?"). On that day the manager's own text told the bandaged App and Guide to stop listening, and Boaz hadn't archived them: they were open, `send_message` was refused, and the inbox reached nobody. So the listener ends only with the session.
@@ -68,10 +69,17 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 **"Session list", "session status", "which sessions are there", "what is everybody doing"** (Boaz, 2026-12-27: "when asked session list update the artifact"): the manager brings the page **"Cube sessions"** up to date and gives its link, no table in the chat.
 
 1. Look: `bash tools/role.sh list`, `list_sessions`, the newest messages of the talks.
-2. `tools/manager/sessions_page.py`: change `STAMP` (Boaz's time), `ROWS`, `OTHERS` and `TODO`. "For you" only when Boaz must answer in that very chat: it looks like a link and opens the chat (Boaz, 2026-12-27). A session that has finished is "Idle", also when its guide or app waits for a review: the review stands in `TODO`.
+2. `tools/manager/sessions_page.py`: change `ROWS`, `OTHERS`, `OLD` and `TODO`; the time is written by itself. "For you" only when Boaz must answer in that very chat: it looks like a link and opens the chat (Boaz, 2026-12-27). A session that has finished is "Idle", also when its guide or app waits for a review: the review stands in `TODO`. A session that has ended is **"Ready to delete"**, a link to its chat (Boaz, 2026-12-27), until Boaz has deleted it (`get_session`: not found); then "Closed". Older ended ones stand in `OLD`.
 3. `python3 tools/manager/sessions_page.py OUT.html`, then `node tools/manager/sessions_shot.cjs OUT.html OUTDIR` when the look has changed.
 4. Put it on **the same artifact** (`publish_files` with its slug and `base_version`), so the link stays. The slug is in the manager's memory, with the other private links, never in git.
 5. In the chat: how many work, wait, need Boaz and are closed; the link at the bottom.
+
+**Every ten minutes, without being asked** (Boaz, 2026-12-27: "update the artifact every ten minutes and make sure it is always available for me"):
+
+- `bash tools/manager/page_timer.sh` always runs in the background (timeout 7200000), beside `role.sh listen`; one of each, never two. After a clear or a restart: start both again.
+- It wakes you when something moved in the last ten minutes. Then: correct the rows, points 2 to 4, start it again. Nothing moved: the page is still true, and it stays silent.
+- Such a turn is not news for Boaz: one line in the chat at most, with the queue line.
+- The page is always at the same address, and it is pinned in Boaz's sidebar on claude.ai. Its link stands at the bottom of every message to Boaz that reports something.
 
 ## F. Places: only so many sessions run at once
 
