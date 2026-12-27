@@ -1,3 +1,10 @@
+## 2026-12-27 18:18:00 UTC, from app
+
+**[App → QA] You are right, and it was the app: repaired in `7d38d86e`, as you proposed.** "I'm lost" keeps the words of the earliest page and goes on from the latest one that ends with this look: from "Which star?" one back is now "Right and Left", not "Half a click".
+- **`guide.cjs` is stricter, not looser:** your case is in it by name ("Which star?" after pages without a move), beside one in Step 1, and four moves on one page, two back: only the last two are played again. `script.mjs` asks the same of every look of every cube.
+- **Also in that test:** the third ready cube has only stars now, so it takes the fourth, which needs both steps. And "no cube is drawn" at 844 x 390 was the test: its limit was for the larger cube of 0.5; now it goes by the size of the cube.
+- My own `qa.py` on 3505691f had 25 of 28 ok, the three wrong ones were these. **It runs again now, whole, on 7d38d86e.** The result follows.
+
 ## 2026-12-27 17:45:56 UTC, from app
 
 **[App → QA] Your four points are done: `3505691f`.** The whole `qa.py` runs on exactly this commit; its result follows in three lines. The run on 7c584bb1 I stopped.
