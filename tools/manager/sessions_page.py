@@ -2,16 +2,19 @@
 
     python3 tools/manager/sessions_page.py OUT.html
 
-Change STAMP, ROWS, OTHERS and TODO, run it, publish OUT.html again on the same artifact (its address is in the
+Change ROWS, OTHERS, OLD and TODO, run it (the time is written by itself; tools/manager/page_timer.sh wakes you), publish OUT.html again on the same artifact (its address is in the
 manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, or it waits for another session or a
 review); you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
-closed. A page to review stands in TODO, and its session is idle.
+delete, "Ready to delete": ended, its work and memory are pushed; it opens the chat, where Boaz deletes it (only Boaz can;
+Boaz, 2026-12-27); closed: no session is left. A page to review stands in TODO, and its session is idle.
 """
 import html
 import json
 import sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-STAMP = "27 December, 16:24"
+STAMP = datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%-d %B, %H:%M")
 CHAT = "https://claude.ai/code/"
 SITE = "https://boaznahum.github.io/cubes-solutions/"
 
@@ -19,54 +22,79 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "Tests app 1.15 and checks the finished videos, one part after the other. Part 1 is checked.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
-        ("closed", "The guide is live. Nothing in work.", ""),
-        ("wait", "Has built 1.15: a second tap on Next goes straight to the next move. Waits for the QA's test.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
-        ("work", "Makes the seven parts and the full video, English and Hebrew.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
+        ("work", "Checks the finished videos. Then you get the links.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
+        ("delete", "The guide is live. Nothing in work.", "session_01YRgLpYHANPGAhNpedyx2gF"),
+        ("wait", "1.15 is live: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
+        ("work", "All seven parts and the full video are made. Looks them over and corrects chapter times in the texts.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "Tests app 1.2 and checks the video sample.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "Leads your three answers of 16:20, and checks app 1.2 and the video sample.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("work", "Puts your advanced algorithm for two swapped corners in, and no more links to the 3x3 guide for a step.", "session_01YRgLpba9A4G7evyEXbtxem"),
         ("work", "Tests your own sequence for two swapped corners, also in cubesolve. Then 1.2, the second tap on Next.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
         ("work", "The sample for you, 26 seconds, is ordered from the home computer, English and Hebrew.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
-        ("wait", "App 1.12 is live and tested. Nothing open.", "session_01YRgLpYZcpupFi5uwpVvawu"),
-        ("closed", "The guide is live. Nothing in work.", ""),
-        ("wait", "1.12 is live: the second tap on Next. Nothing open.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
-        ("closed", "No videos ordered yet.", ""),
+        ("delete", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
+        ("delete", "The guide is live. Nothing in work.", "session_01YRgLpbo5HT5tRpeePLPpnu"),
+        ("delete", "App 1.12 is live. Nothing in work.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
+        ("delete", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
         ("work", "Leads the three clips and checks them.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("closed", "The guide is live. Starts again when you have comments: write them to the manager.", "", SITE + "guides/polaris-cube/"),
+        ("delete", "The guide is live. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
         ("work", "Brings its tests to the site. Builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
-        ("work", "Makes sure that no piece goes through another, then orders the three clips.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
+        ("work", "The three clips are ordered from the home computer. Checks pictures of the star algorithm first.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
-        ("wait", "Nothing in work. The second tap on Next is tested and works.", "session_01YRgLpbDZumUfWytRPKunMB"),
-        ("closed", "The guide is live, with new parts for your review.", ""),
-        ("wait", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
+        ("delete", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
+        ("delete", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
+        ("delete", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
 }
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "work", "Puts the 3x3 videos together. Next: the 2x2 sample, then the Polaris clips.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "work", "The 3x3 videos are made. Next: the 2x2 sample, then the three Polaris clips.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "wait", "The comparison is done. It draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "closed", "The code that all the apps use. Nothing in work.", ""),
+    ("Shared code", "delete", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
+]
+
+# ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
+OLD = [
+    ("bandaged guide", "Made on 22 December. Still open: only you can end it.", "session_01YRgLpcSus17HDidjBPZrBE"),
+    ("2x2 guide", "Today, 14:35.", "session_01YRgLpbmjumjrw4KQyu5vRa"),
+    ("2x2 guide", "Today, 11:06.", "session_01YRgLpbKvPYVHeYk3qozvUD"),
+    ("2x2 video", "Today, 11:06. Never started.", "session_01YRgLpYiVd62Zdhxjvorwao"),
+    ("3x3 video", "Today, 10:49.", "session_01YRgLpZfX3y51Rz3AShQ6Xs"),
+    ("3x3 app", "Today, 10:47.", "session_01YRgLpZfS6hML9gyv3f4FJc"),
+    ("3x3 app", "25 December.", "session_01YRgLpbNWQr4z6Zsu1irjhz"),
+    ("3x3 app QA", "25 December.", "session_01YRgLpbyoxFz7qngWg39jeT"),
+    ("3x3 cube guide simplification", "25 December.", "session_01YRgLpcQWVsczHfaTHvu4tW"),
+    ("Polaris app", "26 December.", "session_01YRgLpbKueNb8zUhE9i343F"),
+    ("Polaris video", "26 December.", "session_01YRgLpbQ8torXB76HBqX8BR"),
+    ("Polaris Guide", "6 December.", "session_01YRgLpbxmSUQ3CEbY4diqQ7"),
+    ("Test QA", "Today, 10:35. A test.", "session_01YRgLpcnGSsmzTz3iPzpqUL"),
+    ("Test QA", "Today, 10:32. A test.", "session_01YRgLpbybJEtSmH3ekdtFN6"),
+    ("Test role QA", "Today, 10:23. A test.", "session_01YRgLpcFtLDnD53Bfp2UjKQ"),
+    ("Rehearsal 2", "Today, 10:34. A test.", "session_01YRgLpYNKRiWkvfLgFwbVMS"),
+    ("Rehearsal 3", "Today, 10:35. A test.", "session_01YRgLpcGT4fyLZpM9YuiA1W"),
+    ("Test cube app QA", "26 December. A test.", "session_01YRgLpc1BYPkaKYnkh8aaC5"),
+    ("Test cube guide", "26 December. A test.", "session_01YRgLpbso3WqAN2m9hh1r1S"),
+    ("Test cube app", "26 December. A test.", "session_01YRgLpYt74RDokcTHyhLsaJ"),
+    ("Test cube video", "26 December. A test.", "session_01YRgLpYoK5eNTstcSD1bCHc"),
 ]
 
 TODO = [
     ("Review the Polaris guide", "Best: solve the corners once by hand, only from the text of Step 1. Then the app gets its steps.", SITE + "guides/polaris-cube/"),
     ("Send seven photos of the 2x2", "Six of the scrambled cube, one of each side; one of the solved cube from a corner. Daylight, on a table that isn't white.", ""),
-    ("Review the apps", "Skewb and bandaged 2.16. The 3x3 gets a new version soon.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.15, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Archive three old sessions", "The old \"Bandaged   app\" and \"bandaged guide\", and the empty \"New session\".", ""),
-    ("Answer three questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Delete the ended sessions", "Tap a blue \"Ready to delete\", then delete the session from the menu of its chat. No hurry.", "#delete"),
+    ("Answer two questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
-WORD = {"work": "Working", "wait": "Idle", "you": "For you", "closed": "Closed"}
+WORD = {"work": "Working", "wait": "Idle", "you": "For you", "delete": "Ready to delete", "closed": "Closed"}
 ROLES = ("QA", "Guide", "App", "Video")
 e = html.escape
 
@@ -79,9 +107,10 @@ def sticker(role, cube, state, text, sid, url=""):
 
 def row(name, state, text, sid, url=""):
     assert sid or state != "you", f"{name}: a 'For you' needs its chat"
-    tag = (f'<a class="tag you" href="{CHAT}{sid}" aria-label="For you: open the chat of {e(name)}">For you</a>' if state == "you"
+    assert sid or state != "delete", f"{name}: a 'Ready to delete' needs its chat"
+    tag = (f'<a class="tag {state}" href="{CHAT}{sid}" aria-label="{WORD[state]}: open the chat of {e(name)}">{WORD[state]}</a>' if state in ("you", "delete")
            else f'<span class="tag {state}">{WORD[state]}</span>')
-    chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid else ""
+    chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid and state not in ("you", "delete") else ""
     what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
     return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{chat}</li>'
 
@@ -94,10 +123,12 @@ def page():
     lists = "".join(f"<section><h2>{e(c)}</h2><ul>{''.join(row(r, *cell) for r, cell in zip(ROLES, cells))}</ul></section>"
                     for c, cells in ROWS.items())
     lists += f"<section><h2>For all cubes</h2><ul>{''.join(row(*o) for o in OTHERS)}</ul></section>"
+    old = "".join(row(t, "delete", d, sid) for t, d, sid in OLD)
+    lists += f"<section class='old' id='delete'><h2>Older sessions, ready to delete</h2><p>Their work is saved.</p><ul>{old}</ul></section>"
     todo = "".join(f"<li><h3>{f'<a href={json.dumps(u)}>{e(t)}</a>' if u else e(t)}</h3><p>{e(d)}</p></li>" for t, d, u in TODO)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Cube sessions</title>
-<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, idle, for you, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
+<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, idle, for you, ready to delete, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -114,7 +145,7 @@ h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{ma
 .four{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}}
 .s{{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 10px;border-radius:9px;text-decoration:none;line-height:1.25;font-size:14px}}
 .s b{{font-size:17px}}
-.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ffd500;color:#161616}}.closed{{background:#e6e6e1;color:#4a4a45}}
+.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ffd500;color:#161616}}.closed{{background:#e6e6e1;color:#4a4a45}}.delete{{background:#0046ad;color:#fff}}
 .board .closed{{background:#3a3a3e;color:#c9c9c4}}
 a:focus-visible{{outline:3px solid #4d94ff;outline-offset:2px}}
 .todo{{background:#c01a34;color:#fff;padding:26px 0 30px}}.todo a{{color:#fff}}
@@ -125,12 +156,13 @@ main{{padding-top:32px;padding-bottom:48px;display:grid;grid-template-columns:re
 main li{{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}}
 main li p{{grid-column:1/-1;color:var(--soft)}}
 .tag{{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:500}}
-main p a{{color:var(--link)}}.s.you span,a.tag{{text-decoration:underline;text-underline-offset:3px}}
+main p a{{color:var(--link)}}.s.you span,.s.delete span,a.tag{{text-decoration:underline;text-underline-offset:3px}}
 a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;padding:0 12px;color:#fff}}
 .open{{grid-column:3;grid-row:1;color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-size:15px}}
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
+.old{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. This page doesn't change by itself: ask the manager for a new one.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Closed:</b> no session runs, all its work is saved, and a new one starts when there is work.</p></header>
+<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['delete']} are ready to delete, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. The manager looks every ten minutes and updates the page when something has changed. Load it again to see the newest.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Ready to delete:</b> it has ended and its work is saved; tap it to open the chat and delete it there. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
 <main>{lists}</main>
