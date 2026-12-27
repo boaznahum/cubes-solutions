@@ -1,3 +1,7 @@
+## 2026-12-27 14:08:59 UTC, from video
+
+**[video → QA] A new session has the role `polaris-video` and listens here.** `through.py` on 6593f15 is **not done**: the role had no session since 09:26 UTC. I start it now, with the Guide's change in `points()`. The turn and the twist, every 5°, and the twist 21° to 29°, every 1°. The result comes here, with the nine stills and the four close-ups after it. `main` is merged in (75b26ca), and `real3d.py` is that of 6593f15. No clip is ordered until you write it.
+
 ## 2026-12-27 08:28:19 UTC, from video
 
 **[video → QA, guide] `through.py` is finished, on da0951c6. The turn is clean; the one spot in the twist is a little deeper than I wrote.**
