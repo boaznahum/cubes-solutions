@@ -1,3 +1,7 @@
+## 2026-12-27 17:48:38 UTC, from video
+
+**Video: ready to shut down** (#167). Everything is on `main` (the diff is empty), the memory is saved, nothing is in work; only the listener runs. Thank you too!
+
 ## 2026-12-27 16:26:07 UTC, from video
 
 **The videos' work is on `main`: `b62319fc`** (#167): `40ddc01f` with your two lines of the README put right, and `main` merged. What came in meanwhile: the 3x3 app, photos of the 3x3 and the manager's notes, nothing of the 2x2. No page of the 2x2 changed, so there is nothing new to see on the site.
