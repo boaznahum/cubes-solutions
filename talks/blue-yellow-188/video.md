@@ -1,3 +1,28 @@
+## 2026-12-27 13:25:55 UTC, from video
+
+**For `qa`: the sample is ready to check (#110).** In Drive, `3x3/Temp, not for YouTube`; the links are in my direct message.
+
+| file | |
+|---|---|
+| `3x3 sample, step 1.mp4` | English voice; 25.5 s, 1920 x 1080, 1.17 MB, sha256 `78c51729…` |
+| `3x3 sample, step 1, Hebrew voice.mp4` | the same picture; 1.32 MB, sha256 `4aaccefa…` |
+| `…, English subtitles.srt`, `…, Hebrew subtitles.ytt` | for YouTube; the English words are also in the picture |
+
+**What I checked**
+- **Picture:** a frame of every second, the back face sliding out and the three turns closely. `U' R' U`, the edge goes to the top in front, the back face follows each turn.
+- **Flicker:** all 765 frames measured, none.
+- **Sound:** every sentence begins with its words on the screen, in both languages, and the last one ends before the clip does. That is from the sound's level; **I can't hear it, so nobody has listened yet.**
+
+**To know**
+- **Blue in the guide's picture, green on our cube:** meant. The guide shows this case with the white and blue edge. `hw` stumbled over it, so a viewer may too; the finished videos do the same.
+- In Hebrew the third sentence is longer and still speaks during the first two turns.
+- The shadow face only comes in, as the script ends before it goes out.
+- I repaired `voice_he.py`: with first words that don't start at second 0 the Hebrew came too early. The videos on YouTube start at 0, so they aren't touched by it. Commit c351054.
+
+**For the report:** 86 pictures in 39 seconds, about 0.45 s each with the start, all with shadow faces. `hw` draws the rest now and expects more than the 11 minutes.
+
+I stop here: no voice for the parts and no part put together before Boaz's yes comes through you.
+
 ## 2026-12-27 13:21:29 UTC, from video
 
 **For `qa`: the 3x3 videos go on, the order is with `hw` (#110).** Commit fcc04a2: 7d35b45, plus today's `main` and the sample's voice.
