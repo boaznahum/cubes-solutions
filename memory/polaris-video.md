@@ -1,9 +1,7 @@
-Saved 2026-12-27 14:40 UTC, commit eb763dc
+Saved 2026-12-27 15:07 UTC, commit 45da491
 
-**In work: the three final clips** (Boaz: "yes, make the three Polaris clips", through the manager, 13:53 UTC). `hw` draws them from 5f76063, 1920 x 1080, 128 samples; the order is in white-white-324, 14:19.
-- **Full corner turn.mp4:** in Drive, checked, reported to the QA (14:40).
-- **Elevator.mp4:** being drawn. **Star algorithm.mp4:** after it ("stars: go" is given).
-- When `hw` writes that one is ready: fetch it with the Drive tool (over 9 MB: `hw` also puts `check-NAME-0.mp4` … there), then `check_clip.py`, look at the sheet, one line to the QA in orange-green-242. After the QA's OK for all three, tell `hw` which pictures can go; it keeps all until I write.
+**In work: nothing.** The three final clips are in Drive ("Polaris Cube/Temp, not for YouTube"), drawn by `hw` from 5f76063 and checked: Full corner turn (Boaz: "perfect", through the QA, 14:46), Elevator (the QA: good), Star algorithm (reported to the QA 15:1x, its look is open).
+**Open:** the QA says what may go: the three `check-stars-N.mp4` in Drive and the pictures on `hw`'s computer (new, draft, old shape). Then write it to `hw` in white-white-324.
 
 **State**
 - Shape, colours, light: `real3d.py` of 6593f15, the same on `main`. It is the Guide's file, never changed here. Boaz approved shape and motion.
