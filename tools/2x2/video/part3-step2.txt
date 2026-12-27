@@ -1,7 +1,7 @@
 # Part 3: step 2, slowly. Edit, then run:  python3 make.py part3-step2.txt
 # picture above = our own cube seen from above, after each turn; a tick: that corner is in its place.
 # picture count-3, cycle-2 = the guide's pictures seen from above; it stops if our cube isn't like that.
-# The same solve as the story's (solve.txt, line 2); then one more cube, for the case it doesn't meet.  All commands: README.md
+# The same solve as the story's (solve.txt, line 2): none, then one. Two more cubes: two side by side, and two across.  All commands: README.md
 
 voice Umbriel
 speed 1.1
@@ -27,22 +27,22 @@ text On top blue and orange, below it blue and red.|They are not the same two, s
 outline yellow blue orange: blue orange, white blue red: blue red
 wait 1.5
 
-title Turn the top until exactly one is
+title Count the corners in their places
 outline none
 picture above
 text This is our cube, seen from above. The inner ring is the top row|of the sides, and the outer ring is the row below it.
 wait 1.5
-text Count the corners that are in their places.|Here there is none. So turn the top, and count again.
+text Count the corners that are in their places. Here there is none.|So turn the top, and count again.
 do U
-text A tick: this corner is in its place.|It is exactly one, so we stop here.
+text A tick: this corner is in its place.|Now there is one.
 outline yellow blue orange
 wait 1
-text If there are two, turn on.|If all four are in their places, step 2 is done.
+text One, or two: each has its own way, and we see them all.|Never three. And if all four are in their places, this step is done.
 wait 1
 picture off
 
-title One in its place: to the front right
-text Now turn the whole cube,|until this corner is at the top front right.
+title One in its place
+text Our cube has one. Turn the whole cube,|until this corner is at the top front right.
 outline yellow blue orange
 do y'
 text Compare again: blue and orange, above blue and orange.|It is in its place, although it is turned and the colours don't meet.
@@ -65,26 +65,41 @@ same solve_step2
 text Some yellow sides are not on top yet. That is step 3.
 wait 1
 
-title Never exactly one
-show solved R' F R' B2 R F' R' B2 R2 U' U R' F R' B2 R F' R' B2 R2 U' U' R' F R' B2 R F' R' B2 R2 U'
-text Here is another cube.|You may meet this case too, but at most once in a solve.
+title Two side by side
+show solved R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U' U L' U R U' L U R' U' U2 L' U R U' L U R' U' y'
+text Here is another cube.|We count again.
 wait 1
 picture above
-text Two corners are in their places, across from each other.|Turn the top, and count each time.
-do U U U U
-text None, two, none, and two again.|Never exactly one, and never all four.
-wait 1
-text Then do the same moves once, from any side.
-do U R U' L' U R' U' L
-text And begin again: turn the top, and count.
-do U
-text Exactly one. Now it goes on as before:|turn the whole cube, until it is at the front right.
-do y y
-picture cycle-1
-text Here the other three must go the other way round.|The same moves again.
+text Two corners are in their places, side by side.|So the other two must change places.
+wait 1.5
+text Turn the whole cube, until the two that are in their places|are at the right. The other two are at the left.
+do y
+picture beside
+text The guide's picture: the two at the left change places.|The moves are the same as before, twice, with a half turn of the top between.
+wait 1.5
 picture above
-do U R U' L' U R' U' L
-text All four are in their places. This time, once was enough.
+text We do them, and at the end|we turn the top once more.
+do U R U' L' U R' U' L U2 U R U' L' U R' U' L U'
+text Now all four are in their places.
+wait 1.5
+picture off
+
+title Two across from each other
+show solved R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U' U2 L' U R U' L U R' U' U L' U R U' L U R' U'
+text And one more cube.
+wait 1
+picture above
+text Again two are in their places,|but now they are across from each other.
+wait 1.5
+picture count-3
+text This is how it looks in the guide. Here you can hold the cube|with any side in front, yellow on top.
+wait 1.5
+picture above
+text The same moves twice again,|this time with a quarter turn of the top between.
+do U R U' L' U R' U' L U' U R U' L' U R' U' L
+text No tick yet? Turn the top,|until all four are in their places.
+do U U
+text All four at once. Sometimes they fit without this turn.
 wait 1.5
 picture off
 

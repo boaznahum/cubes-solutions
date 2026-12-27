@@ -65,9 +65,10 @@ PICTURES = {                               # the guide's pictures: (turns from s
 def tops():
     """The guide's pictures seen from above: (the cube, the moves whose arrows are on it, or none)."""
     flat = lambda want: G.pick(lambda st: len(G.up(st)) == 4 and G.right(st) == want)  # noqa: E731
-    twice = f"{M.CYCLE} {M.CYCLE}"
-    return {"count-1": (flat({"UBL"}), ""), "count-2": (flat({"UBR", "UBL"}), ""), "count-3": (flat({"UFR", "UBL"}), ""),
-            "cycle-1": (M.run(M.inverse(M.CYCLE), G.PLACES_GOAL), M.CYCLE), "cycle-2": (M.run(M.inverse(twice), G.PLACES_GOAL), twice)}
+    counts = (set(), {"UBL"}, {"UFR", "UBR"}, {"UFL", "UBR"})          # none, one, two side by side, two across
+    does = {"cycle-1": M.CYCLE, "cycle-2": f"{M.CYCLE} {M.CYCLE}", "beside": M.SWAP_LEFT, "across": M.SWAP_ACROSS}
+    return {**{f"count-{i}": (flat(want), "") for i, want in enumerate(counts)},
+            **{name: (M.run(M.inverse(seq), G.PLACES_GOAL), seq) for name, seq in does.items()}}
 
 
 @functools.lru_cache(None)
@@ -240,6 +241,20 @@ def draw_top(d, state, ox, oy, c, colour="all", new=(), moves="", ticks=True):
             for x, y in (line[0], line[2]):
                 d.ellipse((x - w * k / 2, y - w * k / 2, x + w * k / 2, y + w * k / 2), fill=fill)
     done = M.run(moves) if moves else {}
+    swapped = [p for p in TOP if moves and p not in in_place(state)]
+    if len(swapped) == 2:                  # these two change places: one arrow with two heads
+        p, q = swapped
+        reach = 0.72 if p[0] == q[0] else 0.6
+        (ax, ay), (bx, by) = ((ox + a[0] * c * (0.5 if p[0] == q[0] else reach), oy + a[2] * c * reach) for a in (p, q))
+        t = math.atan2(by - ay, bx - ax)
+        co, si = math.cos(t), math.sin(t)
+        for w, grow, fill in ((11, 4, "#ffffff"), (6, 0, INK)):
+            d.line((ax + 12 * u * co, ay + 12 * u * si, bx - 12 * u * co, by - 12 * u * si), fill=fill, width=round(w * u))
+            for x, y, way in ((bx, by, 0), (ax, ay, math.pi)):
+                size = (21 + 1.6 * grow) * u
+                d.polygon([(x + grow * 1.6 * u * math.cos(t + way), y + grow * 1.6 * u * math.sin(t + way))]
+                          + [(x + size * math.cos(t + way + z), y + size * math.sin(t + way + z)) for z in (2.6, -2.6)], fill=fill)
+        done = {}
     for b, (a, _) in done.items():
         if a == b or b[1] < 0:
             continue
@@ -388,7 +403,7 @@ def like_top(st, name):
     pic, moves = tops()[name]
     mine, theirs = in_place(st), in_place(pic)
     if moves:                              # the picture's moves must do on our cube what they do there
-        return M.pos("UFR") in mine and len(mine) == 1 and len(in_place(M.run(moves, st))) == 4
+        return set(mine) == set(theirs) and len(in_place(M.run(moves, st))) == 4
     across = lambda q: len(q) == 2 and sum(p[0] for p in q) == 0 and sum(p[2] for p in q) == 0  # noqa: E731
     return len(mine) == len(theirs) and across(mine) == across(theirs)
 
