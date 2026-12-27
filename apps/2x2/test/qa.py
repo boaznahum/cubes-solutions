@@ -59,7 +59,8 @@ if __name__ == "__main__":
         if name == "issue by issue" or code:
             print(f"\n--- {name}\n" + "\n".join(out.strip().split("\n")[-14:]))
     bad += [n for n, c, _ in got if c]
-    print("\n" + ("WRONG: " + ", ".join(bad) if bad else "all right"))
+    still = [w.split()[1] for n, _, out in got if n == "issue by issue" for w in out.split("\n") if w.startswith("OPEN ")]
+    print("\n" + ("WRONG: " + ", ".join(bad) if bad else "all right") + (f"; issues still OPEN: {', '.join(still)}" if still else "; no issue is open"))
     if "--done" in sys.argv:
         version = open(os.path.join(APP, "src/version.js")).read().split("VERSION = '")[1].split("'")[0]
         json.dump({"version": version, "app": git("log", "-1", "--format=%h", "--", "apps/2x2/src", "apps/2x2/index.html").decode().strip(), "live": LIVE,

@@ -5,7 +5,7 @@ const { execFileSync } = require('child_process'), { devices } = require('playwr
 const GUIDE = '**/guides/2x2/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
 const few = l => [...new Set(l)].slice(0, 4).join(' | ');
 /** Next, until the last page; look(p) on each. How many pages there were. */
-async function walk(p, look) { for (let n = 0; n < 150; n++) { await look(p, n); if (/^(Solved!|פתורה!)$/.test(await title(p))) return n + 1; await next(p); await p.waitForTimeout(25); } throw new Error('no end after 150 pages'); }
+async function walk(p, look) { for (let n = 0; n < 150; n++) { await look(p, n); if (/^(Solved!|פתורה!)$/.test(await title(p))) { if (n < 4) throw new Error(`only ${n + 1} pages`); return n + 1; } await next(p); await p.waitForTimeout(25); } throw new Error('no end after 150 pages'); }
 const TESTS = {
   172: { says: 'the solution comes from the guide', test: async ({ page }) => {
     // The page's own solution, on 60 random cubes, both ways; then what the reader hears when the guide was changed or can't be read
