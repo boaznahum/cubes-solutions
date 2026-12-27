@@ -61,8 +61,8 @@ def round_on(at, by):
     return " ".join(to[m.rstrip("'")] + m[len(m.rstrip("'")):] for m in ROUND.split())
 
 
-# A state that is a string: the leaves are mixed; "example: the moves done since its first photo". Corners and stars are
-# at home in the first photo.
+# A state that is a string: the leaves (and maybe stars) are mixed; "example: the moves done since its first photo". The corners are in
+# their places.
 # name: photo, (right, up, towards the eye), state, degrees the corners are twisted, points: a corner; "B-U" the tip of
 # the star B on the side of U; "B/U" the middle of the edge between B and U
 PHOTOS = {
@@ -109,8 +109,9 @@ PHOTOS = {
 
 
 # Narrow sides of leaves, where the drawing's place is a few pixels off the photo's: one pixel of the photo to read the
-# colour at (found with photo_unsettled.py). photo: [(place of the leaf, side, x, y)]
+# colour at (found with photo_unsettled.py). photo: [(place of the leaf, or the star, side, x, y)]
 SPOTS = {
+    "leaves-wrong-place": [("F", "F", 322, 64)],
     "leaves-setup": [("DLB.B", "B", 409, 499)],
     "elevator-1": [("ULB.B", "B", 352, 560)],
     "elevator-2": [("ULB.B", "U", 357, 600), ("DRB.B", "B", 349, 605)],
@@ -258,8 +259,8 @@ MIXED = {}
 
 
 def mixed(example):
-    """The state at the first photo of an example: stars at home, each corner in its place but twisted by any number of
-    clicks, and the leaves that agree best with the colours in all its photos, each leaf once, only in places that turns
+    """The state at the first photo of an example: each corner in its place but twisted by any number of
+    clicks, and the stars and leaves that agree best with the colours in all its photos, each once, the leaves only in places that turns
     and twists can bring it to."""
     if example in MIXED:
         return MIXED[example]
@@ -267,6 +268,7 @@ def mixed(example):
     back = {START[p]: p for p in LEAF_PLACES}
     cost, read_at = np.zeros((24, 24)), np.zeros(24)
     clicks = {c: np.zeros(3) for c in R.CORNERS}
+    stars, faces = np.ones((6, 6)) - np.eye(6), list(AXIS)     # a star that no photo shows: at home where that is possible
     corner_at = {START[p]: p for p in START if p[0] != "leaf" and p[0] != p[1]}
     for group in leaf_sets()[0]:
         for p in LEAF_PLACES:
@@ -279,10 +281,10 @@ def mixed(example):
         im, _, _, found = look(name)
         read_here = dict(found)
         for place, side, px, py in SPOTS.get(name, []):
-            q = ("leaf", corner(place[:3]), AXIS[place[4]])
+            q = ("leaf", corner(place[:3]), AXIS[place[4]]) if "." in place else ("star", AXIS[place])
             n = next(n for n, (piece, i) in enumerate(SIDES) if piece == q and R.OUTLINES[q][i][0] == side)
             read_here[n] = (colour(np.median(np.asarray(im)[py - 1:py + 2, px - 1:px + 2], axis=(0, 1)), 0.25), 400, 1)
-            print(f"   {name}, leaf {place} side {side}: {read_here[n][0]} at {px},{py}")
+            print(f"   {name}, {place} side {side}: {read_here[n][0]} at {px},{py}")
         for n, (seen, count, share) in read_here.items():
             q, i = SIDES[n]
             if q[0] == "corner":
@@ -290,6 +292,9 @@ def mixed(example):
                 for k in range(3):
                     clicks[c][k] += count * share * (NAME[R.COLOUR[FACE[f]]] != seen)
                     f = rot(c, f)
+            if q[0] == "star":
+                at = faces.index(after[(q[1], q[1])].split()[1])
+                stars[at] += [min(count, 400) * share * (NAME[R.COLOUR[f]] != seen) for f in faces]
             if q[0] != "leaf":
                 continue
             p = back[after[q]]                              # where this leaf was in the first photo
@@ -302,6 +307,11 @@ def mixed(example):
     s = dict(START)
     for i, j in zip(at, leaf):
         s[LEAF_PLACES[i]] = START[LEAF_PLACES[j]]
+    for i, j in zip(*linear_sum_assignment(stars)):
+        v = AXIS[faces[i]]
+        s[(v, v)] = START[(AXIS[faces[j]], AXIS[faces[j]])]
+        if i != j:
+            print(f"{example}: the {NAME[R.COLOUR[faces[j]]]} star is on the {NAME[R.COLOUR[faces[i]]]} face")
     for group in leaf_sets()[0]:
         if not even(s, group):                              # a real puzzle: swap the two leaves that no photo tells apart
             a, b = min(((p, q) for p in group for q in group if p < q), key=lambda pq: sum(
@@ -371,7 +381,7 @@ def one(name):
 
 
 def rings_on(im, marks, size=88):
-    """The rings and names of figures.marks_on, for a drawing twice as large."""
+    """White and pink rings, each with its name if it has one."""
     big = Image.new("RGBA", (im.width * 2, im.height * 2), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
     for x, y, r, name, *at in marks:
