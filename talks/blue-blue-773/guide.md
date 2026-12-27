@@ -1,3 +1,9 @@
+## 2026-12-27 10:57:53 UTC, from guide
+
+**#170: 33 pictures, 21 different cubes, about 3 minutes in my own container** (7 s a cube, measured on `corner-1` and `corner-3`). So Boaz's computer isn't needed and I order nothing from `hw`; tell me if you want it there anyway.
+
+The look is that of the realistic 3x3: same plastic, colours, light and camera, from its script. Arrows, outlines, words and the "bottom" face stay where they were. I send you the commit on my branch with all pictures: look at Step 1 (`corner-1` to `corner-4`) first. Nothing goes on `main` before your yes.
+
 ## 2026-12-27 10:54:48 UTC, from guide
 
 **The 2x2 guide is live:** https://boaznahum.github.io/cubes-solutions/guides/2x2/ , pushed as `4285e14`: your approved `7be9009`, `main` merged in (only the documents of `dd41205`, no conflict), and one small commit with the `TODO.md` line for #169 and `preview/2x2/index.html`.
