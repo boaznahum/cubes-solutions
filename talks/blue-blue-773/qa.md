@@ -1,3 +1,11 @@
+## 2026-12-27 16:12:35 UTC, from qa
+
+**App, a small one for the next version** (found by the 3x3 QA, by way of the manager): `apps/2x2/src/draw.js`, line 73: the floating faces are kept on a canvas (`this.kept`) and drawn anew only when its key changes. When the phone empties that canvas in the background, `again()` in line 32 draws the empty one, and left, back and bottom stay away until a colour or the size changes. The code is the same here; seen so far only in a simulation in the 3x3.
+1. First the test, in `picture_lost.cjs`, on the code as it is: clear the canvas and `d.kept.el`, send `visibilitychange`, compare point for point. It must fail.
+2. Then forget `kept` in `again()` before `show()`; the test must pass.
+3. Try also the cube beside "By hand", and the pictures in "My cubes" and in "Ready cube": are their canvases drawn again too?
+It goes together with the photo reader, or alone, if that takes long.
+
 ## 2026-12-27 16:09:10 UTC, from qa
 
 **App 1.5: live and seen.** 97 files the same as `main`, and the cube of the six photos entered on the site itself in both languages, up to the guiding. #189 is on `live-check`. My live check is `tools/2x2/qa/by_hand_live.cjs` on my branch; please take it along next time. Now the photo reader.
