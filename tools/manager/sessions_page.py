@@ -28,8 +28,8 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "You said yes to the pictures of your GAN: it checks the full set, then the guide goes live with it. Then the app.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
-        ("work", "Draws all 63 pictures and both cheat sheets with your GAN.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
+        ("work", "The guide with your GAN is approved. Seven pictures get sharper for a phone, then it is tested on the site.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "All pictures are drawn with your GAN. Draws seven of them bigger, so that they are sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("work", "Has begun with the look of your GAN. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
         ("closed", "The English videos are finished. The Hebrew waits for your review.", ""),
     ],
@@ -61,7 +61,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "wait", "All three Polaris clips are drawn. The 3x3 videos and the 2x2 sample are ready.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "work", "Draws part 3 of the 2x2 video, 864 pictures. Ready at about 18:05.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
@@ -102,6 +102,17 @@ OLD = [
 # what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
 # "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
 DO = {}
+
+# the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
+# A link is https://... when it is public, else its name in links.json
+PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4 Second layer", "5 Yellow cross", "6 Yellow corners in place", "7 Turn the yellow corners")
+VIDEOS = [
+    ("3x3", [("English", [(t, f"3x3 English {n}") for n, t in enumerate(PARTS)]),
+             ("Hebrew voice, to be corrected", [(t, f"3x3 Hebrew {n}") for n, t in enumerate(PARTS)])]),
+    ("2x2", [("English, a sample. The four parts are being made", [("One corner of Step 3", "2x2 sample, English")])]),
+    ("Polaris", [("Clips, no sound", [(t, f"Polaris {t}") for t in ("Full corner turn", "Elevator", "Star algorithm")])]),
+    ("Bandaged 5x5", [("On YouTube", [("The full solution, 63 minutes", "https://youtu.be/UPlcvhL_EKM"), ("Step 2 cases, 16 minutes", "https://youtu.be/ypQKJUOwzPE")])]),
+]
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
@@ -200,6 +211,10 @@ def page(links):
     lists += f"<section class='old' id='archived'><h2>Older sessions</h2><p>Nothing of theirs is in work. Everything needed is on main, or went on in a newer session.</p><ul>{old}</ul></section>"
     todo = "".join(f"<li><h3>{f'<a href={json.dumps(u)}>{e(t)}</a>' if u else e(t)}</h3><p>{e(d)}</p></li>" for t, d, u in TODO)
     do = f"<h2>Blocked: only you can unblock it</h2><ul class='dos'>{do}</ul>" if do else ""
+    link = lambda name: name if name.startswith("https://") else links[name]
+    videos = "".join(f"<section><h3>{e(cube)}</h3>" + "".join(
+        f"<p>{e(what)}</p><p class='gos'>{''.join(f'<a class=chip href={json.dumps(link(u))}>{e(t)}</a>' for t, u in some)}</p>" for what, some in kinds) + "</section>"
+        for cube, kinds in VIDEOS)
     is_are = lambda k: f"{k} {'is' if k == 1 else 'are'}"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Cube sessions</title>
@@ -226,6 +241,8 @@ a:focus-visible{{outline:3px solid #4d94ff;outline-offset:2px}}
 .todo{{background:#c01a34;color:#fff;padding:26px 0 30px}}.todo a{{color:#fff}}
 h2{{font-size:25px;line-height:1.15;margin:0 0 12px}}
 .todo ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px}}
+.jump{{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:9px;border:2px solid currentColor;color:var(--link);font-weight:500;text-decoration:none}}
+.videos{{padding:32px 0 8px}}.films{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px 48px}}.films h3{{margin:0;font-size:19px}}.films p{{margin:4px 0;color:var(--soft)}}.gos{{display:flex;flex-wrap:wrap;gap:8px}}.films .gos{{margin:6px 0 12px}}.chip{{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line);color:var(--link);font-weight:500;text-decoration:none}}.chip:hover{{border-color:currentColor}}
 .todo .dos{{margin-bottom:30px}}.do{{background:#ffd500;color:#161616;border-radius:9px;padding:16px 18px 18px;scroll-margin-top:12px}}.todo .go{{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9px;background:#161616;color:#fff;text-decoration:none;font-weight:500}}.do .gos{{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}}.do h3{{font-size:20px}}
 ul{{list-style:none;margin:0;padding:0}}li h3{{margin:0;font-size:17px}}li p{{margin:2px 0 0}}
 main{{padding-top:32px;padding-bottom:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:36px 48px}}
@@ -238,9 +255,10 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 .old{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks every ten minutes and updates the page when something has changed. Refresh asks for a new look now.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a><span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks every ten minutes and updates the page when something has changed. Refresh asks for a new look now.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
+<div class="videos" id="videos"><div class="wrap"><h2>All videos</h2><div class="films">{videos}</div><p class="gos"><a class="chip" href="{links["all videos"]}">The folder with everything, in Drive</a></p></div></div>
 <main>{lists}</main>
 <script>{REFRESH}
 {JUMP}</script>
@@ -251,4 +269,4 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1])
     private = out.with_name("links.json")
-    out.write_text(page(json.loads(private.read_text()) if private.exists() else {}), encoding="utf-8")
+    out.write_text(page(json.loads(private.read_text())), encoding="utf-8")
