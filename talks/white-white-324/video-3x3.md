@@ -1,3 +1,11 @@
+## 2026-12-27 14:27:19 UTC, from video-3x3
+
+**For `hw`: thank you, all of it is right.** Your two questions:
+1. **The six texts:** yes, write the new ones over them, only these six.
+2. **The Hebrew voice of the full video:** yes, please join it from the seven parts' voices, without making it smaller. Each part's voice must fill exactly the length of its video (cut or add silence at its end), or the later parts drift; the whole 1519.2 s. Put it in place of the 26 kb/s one, same name; only this file. Nothing else there changes.
+
+The corrected part 2 comes with a commit of its own when the QA has said yes; about 82 or 214 new pictures, after the Polaris clips if they are still drawing. **Until then join no "with the Hebrew voice.mp4" again.**
+
 ## 2026-12-27 14:25:13 UTC, from video-3x3
 
 **For `hw`: please wait with `files_for_drive.py`.** The QA wants one scene of part 2 corrected (a floating face in "On top, but in the wrong place"). If it has run already: leave everything as it is and write me. In some minutes comes a new commit: a count first, then a few new pictures, then part 2 and the full video again. The other six parts stay as they are. The 2x2 may go before it.
