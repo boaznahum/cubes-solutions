@@ -139,9 +139,10 @@ class Stage:
         dark.matrix_world = self.turn4 @ Matrix.Translation(at) @ Matrix.Diagonal((*size, 1))
 
     def outline(self, p, n, out):
-        """A pink frame with thin dark edges on one side of a piece, standing out a little; out: on the floating side, towards the cube."""
+        """A pink frame on one side of a piece, standing out a little, with a thin dark line inside; it reaches just round the edge,
+        so that the frames of two sides meet there; out: on the floating side, towards the cube."""
         i, up = self.C.axis_of(n), -1 if out else 1
-        for a, b, high, mat in ((0.022, 0.112, 0.006, self.ink), (0.034, 0.1, 0.011, self.ring)):
+        for a, b, high, mat in ((0.05, 0.112, 0.006, self.ink), (-0.0095, 0.1, 0.011, self.ring)):
             loops = [[list(q) for q in self.K.G.tile(p, n, 0, inset)] for inset in (a, a, b, b)]
             for loop, h in zip(loops, (-0.01, high, high, -0.01)):
                 for q in loop:

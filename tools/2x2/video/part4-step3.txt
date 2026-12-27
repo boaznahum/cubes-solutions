@@ -28,9 +28,10 @@ wait 1
 picture twist-1 yellow blue orange
 text Yellow is on the right side of this corner.|So we do these moves once.
 do R' D' R D R' D' R D
-text Yellow is on top. The first layer looks broken now.|That is expected: it comes back after the last corner.
-wait 1.5
 picture off
+text Yellow is on top. The first layer looks broken now.|That is expected: it comes back after the last corner.
+outline yellow blue orange
+wait 1.5
 
 title The next corner
 text Turn only the top, until a corner without yellow on top|is at the front right.
@@ -49,9 +50,10 @@ do R' D' R D R' D' R D
 picture twist-1 yellow blue red
 text Now yellow is on the right, and not on top yet.|So once more.
 do R' D' R D R' D' R D
-text Yellow is on top, and the first layer is back.
-wait 1.5
 picture off
+text Yellow is on top, and the first layer is back.
+outline yellow blue red
+wait 1.5
 shadows off
 
 title The last turn

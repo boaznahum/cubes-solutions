@@ -552,7 +552,7 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
     lengths: the seconds of every sentence, when the voice itself is not here."""
     sc = {"title": "", "text": "", "card": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (),
           "place": ONE, "goal": None, "faces": (), "far": FAR}
-    speed, secs, quiet, speaker, said, log, last = 0.6, 0.0, 0.0, None, [], [], [None]
+    speed, secs, quiet, speaker, said, log, last, during = 0.6, 0.0, 0.0, None, [], [], [None], False
     SOLVE[0] = "solve.txt"
     put = emit
     if put:
@@ -562,7 +562,7 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
 
     def finish():
         """Hold the picture until the voice has finished."""
-        n = max(0, math.ceil((quiet - secs) * FPS))
+        n = 0 if during else max(0, math.ceil((quiet - secs) * FPS))
         if n and emit:
             emit(frame(sc), n)
         return secs + n / FPS
@@ -571,6 +571,11 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
         if not line or line.startswith("#"):
             continue
         cmd, _, arg = line.partition(" ")
+        during = cmd == "during"           # "during shadows bottom", "during picture ...": it comes while the sentence is said
+        if during:
+            cmd, _, arg = arg.partition(" ")
+            if cmd not in ("shadows", "picture"):
+                sys.exit(f"{os.path.basename(script)} line {no}: only shadows and picture can come during a sentence")
         if cmd == "voice":
             speaker = arg
         elif cmd == "solve":
@@ -671,6 +676,7 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                 secs += merge(emit, sc)
         else:
             sys.exit(f"{os.path.basename(script)} line {no}: unknown command {cmd!r}")
+    during = False
     secs = finish()
     print(f"moves ok, {secs:.1f} s; the cube at the end: {'solved' if M.solved(sc['state']) else 'not solved'}", flush=True)
     return secs, said, log

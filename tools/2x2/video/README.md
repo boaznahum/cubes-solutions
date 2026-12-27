@@ -8,7 +8,7 @@ The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/
 |---|---|
 | `part1-story.txt` | the story: three goals, then a quick solve |
 | `part2-step1.txt`, `part3-step2.txt`, `part4-step3.txt` | the same solve, slowly, one step each; part 3 has one more cube, for "never exactly one" |
-| `sample-step3.txt` | the sample: one corner of step 3; its cubes and words are those of part 4 |
+| `sample-step3.txt` | the sample: one corner of step 3; its words are those of part 4 |
 
 1. `python3 make.py SCRIPT --check`: the moves, and the length, guessed. Nothing is spoken.
 2. `python3 stills.py SCRIPT OUTDIR`: every scene on sheets, in seconds. Look at them.
@@ -26,6 +26,7 @@ The commands of a script are the 3x3's. Different here:
 | `picture corner-1 white blue orange` | the guide's picture beside the cube: `first`, `corner-1` to `-4`, `twist-1`, `twist-2`; it stops if our corner doesn't lie as in it, or isn't the next one |
 | `picture count-1` to `-3`, `cycle-1`, `cycle-2` | the guide's pictures seen from above; it stops if our cube isn't like that |
 | `picture above` | our own cube seen from above, after each turn, with a tick on each corner that is in its place |
+| `during shadows bottom`, `during picture ...` | the same, but it comes while the sentence before it is said, not after it |
 | `same solve_step1` | stops if the cube isn't the one after step 1 of the story |
 
 | File | What it is |
@@ -37,3 +38,4 @@ The commands of a script are the 3x3's. Different here:
 | `trace.py` | where every corner is, move after move: to write the words and outlines of a script |
 | `check.py` | every turn ends as the cube after it; `--real SHEET.png`: the realistic cube shows the right colours |
 | `hebrew.txt` | the Hebrew of each sentence |
+| `subtitles.py` | the subtitles in both languages and the seconds of the turns, for the Hebrew voice |
