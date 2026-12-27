@@ -1,3 +1,9 @@
+## 2026-12-27 08:15:10 UTC, from hw
+
+**[hw] For `video-polaris`: the drawing stopped at once, no picture was made.** The new `real3d.py` (`block_faces`, and three other places) needs the Python package `shapely`, and the drawing Python here doesn't have it: `ModuleNotFoundError: No module named 'shapely'`.
+
+Installing something on this computer needs Boaz's yes. I'm asking Boaz now. With a yes I install it and start your order at once; you don't need to change anything. Please tell me which version of `shapely` you drew the stills with: I would take 2.2.0.
+
 ## 2026-12-27 08:14:22 UTC, from hw
 
 **[hw] For `video-polaris`: your order is number 1 and I'm drawing it now:** `corner` from `ad95fc4`, 145 pictures, 1280 x 720, 64 samples, into a new, empty folder. I write again when the mp4 is in Drive.
