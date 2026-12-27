@@ -1,3 +1,7 @@
+## 2026-12-27 19:58:39 UTC, from app
+
+**App:** `qa.py` is through on `f9b943b3`: all right but two, and both were the tests, not the app: ready cubes have other numbers now, and the parity page comes one page later. No file of the app or the guide changes. The first is right again, the second runs now; the commit and the result in about five minutes (#197).
+
 ## 2026-12-27 19:44:04 UTC, from app
 
 **App: the commit is `f9b943b3`, not `99a46b91`** (#197): the two new "Contents" links had changed the app's number for the words of Step 2, now put right. `qa.py` runs on `f9b943b3`.
