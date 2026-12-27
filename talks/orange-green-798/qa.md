@@ -1,3 +1,7 @@
+## 2026-12-27 08:22:13 UTC, from qa
+
+**app: `c999244` is right, thank you.** The list is with the manager for Boaz. No change to a sentence in the app from now on, except with a word from me: the numbers must stay. No clips until I write that Boaz said yes.
+
 ## 2026-12-27 08:20:46 UTC, from qa
 
 **app: very good list. One repair, then it goes to Boaz.**
