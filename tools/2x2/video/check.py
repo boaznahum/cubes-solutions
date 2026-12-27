@@ -2,6 +2,7 @@
 
     python3 check.py                        # every turn: its last frame looks like the cube after it (seconds)
     python3 check.py --real sheet.png       # some realistic cubes beside the drawn ones: same colour at every sticker
+    python3 check.py --words                # all scripts, every frame: never two texts on each other
     python3 check.py --video X.mp4 sheet.png [seconds]      # length, biggest jumps, and a frame every 5 (or so) seconds
 
 After tools/beginner-3x3/video/check.py (from commit 4b1ddf8).
@@ -99,10 +100,40 @@ def video(path, sheet, every=5):
     print("wrote", sheet)
 
 
+def words():
+    """No frame of any script may hold two texts, one fading into the other: a change softens the cube, never the words."""
+    import glob
+    import json
+    bad = 0
+    for script in sorted(glob.glob(os.path.join(K.HERE, "*-*.txt"))):
+        table, frames, at = K.saved_sound(script)[1], [], 0
+        if not os.path.exists(table):
+            sys.exit(f"no voice for {os.path.basename(script)}: make.py SCRIPT --sound")
+        K.play(script, lambda pic, n: frames.append((pic, n)), half=True, lengths=json.load(open(table, encoding="utf-8")))
+        soft = 0
+        for pic, n in frames:
+            if pic.func is K.mix and 0 < pic.args[2] < 1:
+                soft += n
+                a, b = K.last_of(pic.args[0]).args[0], K.last_of(pic.args[1]).args[0]
+                two = [k for k in K.WORDS if a[k] != b[k]]
+                if a["goal"] and b["goal"] and a["goal"].get("label") != b["goal"].get("label"):
+                    two.append("label")
+                if two or pic.args[0].func is K.mix:
+                    bad += 1
+                    print(f"{os.path.basename(script)} {at / K.FPS:.2f} s: two texts at once: {two}")
+            at += n
+        print(f"{os.path.basename(script)}: {soft} frames of soft changes")
+    if bad:
+        sys.exit(f"{bad} frames with two texts")
+    print("ok  no frame holds two texts")
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--real"]:
         real(sys.argv[2])
     elif sys.argv[1:2] == ["--video"]:
         video(*sys.argv[2:])
+    elif sys.argv[1:2] == ["--words"]:
+        words()
     else:
         turns()

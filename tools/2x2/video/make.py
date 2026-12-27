@@ -448,7 +448,24 @@ def mix(a, b, t):
     return Image.blend(a, b, t).tobytes()
 
 
+WORDS = ("title", "card", "text", "moves", "at")
+
+
+def last_of(pic):
+    """The picture that a soft change ends with (or this picture itself)."""
+    while pic.func is mix:
+        pic = pic.args[1]
+    return pic
+
+
 def fade(a, b):
+    """From picture a to picture b. Only the cube and the picture beside it change softly: all words are those of b at once, for two
+    texts on each other can't be read (check.py --words)."""
+    (was, *turn), sc = last_of(a).args, last_of(b).args[0]
+    was = {**was, **{k: sc[k] for k in WORDS}}
+    if was["goal"] and sc["goal"]:
+        was["goal"] = {**was["goal"], "label": sc["goal"].get("label", "")}
+    a = functools.partial(render, was, *turn)
     return lambda t: functools.partial(mix, a, b, t)
 
 
@@ -491,8 +508,6 @@ def show_picture(emit, sc, name, words):
         old = frame(sc)
     sc["goal"] = {**goal, "label": label, "place": ABOVE if "above" in goal else spot(PICTURE, goal.get("faces"))}
     sc["new"] = ours
-    if old.args[0]["goal"]:                # one picture after another: the words above it change at once, or two lie on each other
-        old = functools.partial(render, {**old.args[0], "goal": {**old.args[0]["goal"], "label": label}}, *old.args[1:])
     return t0 + film(emit, 0.6, fade(old, frame(sc)))
 
 
@@ -685,12 +700,10 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
             secs += n / FPS
             if emit:
                 new, old = frame(sc), last[0]
-                if old and old.func is render:               # only the cube changes softly: two texts at once can't be read
-                    was, *turn = old.args
-                    old = frame({**was, **{x: sc[x] for x in ("title", "text", "moves", "at")}}, *turn)
                 k = min(n // 2, FPS // 2) if old else 0      # a soft change from the last picture
+                step = fade(old, new) if k else None
                 for i in range(k):
-                    emit(fade(old, new)((i + 1) / (k + 1)), 1)
+                    emit(step((i + 1) / (k + 1)), 1)
                 emit(new, n - k)
         elif cmd in ("do", "play"):
             if cmd == "do":                # written under the cube, one by one, after we have said it
