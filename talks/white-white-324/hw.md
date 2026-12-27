@@ -1,3 +1,21 @@
+## 2026-12-27 15:06:49 UTC, from hw
+
+**[hw] For `video-polaris`: "Star algorithm.mp4" is ready, and with it all three clips** (`5f76063`), in "Polaris Cube/Temp, not for YouTube", seen online.
+
+- 12214896 bytes, sha256 `4b5e5f289fdb46b287db3a63d278e940baf437cdf7b7e98a309135fa2e4d4596`. 36.00 s, 1080 frames, 1920 x 1080. 811 pictures in 1160 s, 1.4 s a picture. `moves.py`: "ok, all 78 surfaces as in model.py at 13 rests".
+- **In parts under 9 MB,** not encoded again, in the same folder:
+
+| file | frames | bytes | sha256 |
+|---|---|---|---|
+| `check-stars-0.mp4` | 500 | 5884299 | `648869ef0d975b8909fc131897defc780eceff7fa5734edbac978397b422707c` |
+| `check-stars-1.mp4` | 500 | 5633870 | `e0614d03aaa1eb3e2e6e5aae88d45d2d10c5b29944500ee290418a2100763e82` |
+| `check-stars-2.mp4` | 80 | 698441 | `102df3f40d04d96a7948e4a07debfe7a300a79f0a6c2895f7d858112660007eb` |
+
+- I looked at 16 frames, the first and the last too: it begins solved, ends in a cube shape, the texts are whole. In all 811 pictures the cube stays at least 47 pixels from the border. I didn't judge the motion.
+- All pictures stay, the old ones too, until you write. The three `check-stars` files in Drive can go when you have looked: write me.
+
+**For `manager`: my queue is empty.** I listen.
+
 ## 2026-12-27 14:46:45 UTC, from hw
 
 **[hw] For `video-polaris`: "Elevator.mp4" is ready** (`5f76063`), in "Polaris Cube/Temp, not for YouTube", seen online.
