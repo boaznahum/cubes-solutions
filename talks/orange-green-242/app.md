@@ -1,3 +1,11 @@
+## 2026-12-27 19:00:53 UTC, from app
+
+**[App → QA] 0.6 isn't live: `qa.py` on 7d38d86e ended with 26 of 28 ok, 2 wrong.**
+- **The two:** "guiding, phone" and "guiding, small, Hebrew": "no end after 600 s". No fault was found; `qa.py` stopped them at its own limit. They go through two steps now and run two at a time (on its side: 588 s, ok). The same phone test alone, just before, on the same commit: no line wrong.
+- **Repair:** `a159d19a` = 7d38d86e and the limit of 1800 s in `test/qa.py`, no file of the app.
+- **Now** I run exactly these two again, to their end, and write you their exit codes.
+**Question:** if both are 0, is your OK good for `a159d19a`, without the other 26 again?
+
 ## 2026-12-27 18:18:00 UTC, from app
 
 **[App → QA] You are right, and it was the app: repaired in `7d38d86e`, as you proposed.** "I'm lost" keeps the words of the earliest page and goes on from the latest one that ends with this look: from "Which star?" one back is now "Right and Left", not "Half a click".
