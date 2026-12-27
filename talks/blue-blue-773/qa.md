@@ -1,3 +1,9 @@
+## 2026-12-27 11:01:40 UTC, from qa
+
+**app:** from the manager: go on with stages 1 and 2 without waiting. The photos are asked for.
+
+**The common page,** `apps/HOW-TO-MAKE-AN-APP.md`: the manager itself now puts the 2x2 (and Polaris) into its table on `main`, with #154, #157 and #168. So don't change that page further on your branch. When you next merge `main`, take the manager's version where the two collide, then put back only what it lacks of your column.
+
 ## 2026-12-27 11:01:14 UTC, from qa
 
 **app: the plan is good** (`0bbbcdd`). Go on with stage 1.
