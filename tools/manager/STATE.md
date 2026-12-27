@@ -38,10 +38,10 @@ New sessions start with `effort: "medium"`; the manager is on high (`/effort hig
 
 ## Where things stand, 2026-12-27, 16:25 UTC
 
-The queue itself is in `QUESTIONS.md`: 5 notifications, 6 questions, 1 task, nothing pending.
+The queue itself is in `QUESTIONS.md`: 5 notifications, 7 questions, 1 task, nothing pending.
 
 - **Tokens are short.** The week was 52% used at 16:09 UTC and begins anew on Friday, 1 January, 21:00 Boaz's time; at that pace it is full about Tuesday midday. Boaz said "Don't switch" to pausing a cube (16:01). The biggest user was the manager's own long chat (about a third), so Boaz starts a new one.
-- **3x3:** guide and app 1.17 live, both with Boaz's GAN (#185, #186, #196). The App session is archived, its role is free; the QA opens it again when the 2x2 app has built #189 (#190 waits for the 2x2 too). Video: the English videos drawn again with the GAN (#110), parts 3 and 7 are ready with the QA's yes ("3x3 GAN 3", "3x3 GAN 7" on the page); 1, 2, 4, 5, 6 are drawn since about 16:42 UTC, then the full one. Replace the old-cube links on the page as they come; the QA writes when all are checked. The computer at home must stay awake.
+- **3x3:** guide and app 1.17 live, both with Boaz's GAN (#185, #186, #196). The App session is archived; the QA opens it again when the 2x2 app has built #189 (#190 waits for the 2x2 too). Video: all English videos with the GAN are ready (#110; "3x3 GAN 0" = the full one, 1 to 7, on the page and in the queue). Video draws the thumbnails with the GAN now, then the QA closes it. The Hebrew videos still show the old cube and wait for Boaz's review.
 - **2x2:** guide and app 1.5 live. App: the photo reader for cubes without black edges (#174), then 1.6. Video: all four English parts are ready and in the queue (question); after the yes: titles, thumbnails, the full film.
 - **Polaris:** Boaz's list of pictures is live, 11, 12 and 21 too (a39068ff). App 0.5, the guided Step 1, is live (3e895904); both in the queue. Next: the stars, 0.6. After Boaz's yes to the two clips (queue): tell the QA, then hw deletes its pictures and drafts.
 - **Skewb, bandaged, infra, cloud:** closed, all on main. Skewb app 1.12, bandaged app 2.16. Infra has #140, #162, #180; #156 waits in the queue. The branch `claude/wizardly-heisenberg-rv6qki` stays until the arrows question is answered.
@@ -58,7 +58,7 @@ The queue itself is in `QUESTIONS.md`: 5 notifications, 6 questions, 1 task, not
 ## The page "Cube sessions"
 
 `python3 tools/manager/sessions_page.py DIR/index.html`, then `publish_files` with the slug from the memory and the live version (`get_artifact`). A press on Refresh arrives as "[Artifact comment sent to Claude]": look at all sessions, correct the rows, make and publish the page, answer the comment, resolve it. It may still reach the old session: publish once from the new one and test it with Boaz.
-- `links.json` (private): one object, name → link, from the memory. The names are those in `VIDEOS` ("3x3 English 0" = the full one, 1 to 7 the parts; the same with Hebrew; "2x2 English 1" to 4; "Polaris Elevator" ...), and "all videos". A missing name stops the script and says which.
+- `links.json` (private): one object, name → link, from the memory. The names are those in `VIDEOS` ("3x3 GAN 0" = the full one, 1 to 7 the parts; the same with Hebrew; "2x2 English 1" to 4; "Polaris Elevator" ...), and "all videos". A missing name stops the script and says which.
 - `usage.json` (private): `{"at": "27 December, 18:16", "rows": [["Manager", 10, "text"], ...]}`; the numbers are `usage.cost_usd` of `get_session` for each session, open or archived, added up for each cube. Without the file the page has no map.
 - Look at it: `NODE_PATH=$(npm root -g) node tools/manager/sessions_shot.cjs PAGE OUTDIR`. Session ended or deleted: `sessions_gone.py`. To main: `push_main.sh`.
 

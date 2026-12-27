@@ -29,10 +29,10 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "The guide with your GAN is live and tested. App 1.17 with the same cube is live too. Now checks the new videos: parts 3 and 7 are good.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "The guide with your GAN is live and tested. App 1.17 with the same cube is live too. All English videos with your GAN are checked; the question is in your queue.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("archived", "1.17 is live and tested: your GAN, and small cubes and photos come back after the page was in the background.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
-        ("work", "Draws the English videos again with your GAN: parts 3 and 7 are ready, the others are being drawn, then the full video. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
+        ("work", "The English videos with your GAN are ready. Now the small pictures for YouTube with the same cube. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
         ("work", "App 1.5 is live and tested. Now looks at the four English videos as they come.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
@@ -62,7 +62,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "work", "Draws parts 1, 2, 4, 5 and 6 of the 3x3 videos with your GAN. Please leave the computer awake.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "wait", "All 3x3 videos with your GAN are drawn. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
@@ -108,8 +108,7 @@ DO = {}
 # A link is https://... when it is public, else its name in links.json
 PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4 Second layer", "5 Yellow cross", "6 Yellow corners in place", "7 Turn the yellow corners")
 VIDEOS = [
-    ("3x3", [("New, with your GAN. The other parts are being drawn now", [("3 White corners", "3x3 GAN 3"), ("7 Turn the yellow corners", "3x3 GAN 7")]),
-             ("Old cube, English", [(t, f"3x3 English {n}") for n, t in enumerate(PARTS)]),
+    ("3x3", [("English, with your GAN", [(t, f"3x3 GAN {n}") for n, t in enumerate(PARTS)]),
              ("Old cube, Hebrew voice, to be corrected", [(t, f"3x3 Hebrew {n}") for n, t in enumerate(PARTS)])]),
     ("2x2", [("English", [(t, f"2x2 English {n}") for n, t in enumerate(("1 The story", "2 First layer", "3 Yellow corners in place", "4 Turn the yellow corners"), 1)])]),
     ("Polaris", [("Clips, no sound", [(t, f"Polaris {t}") for t in ("Full corner turn", "Elevator", "Star algorithm")])]),
@@ -118,9 +117,9 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
-    ("Review the apps", "New versions: 3x3 1.16, 2x2 1.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.17, 2x2 1.5, Polaris 0.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: five notifications, six questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: five notifications, seven questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
