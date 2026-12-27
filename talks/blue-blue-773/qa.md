@@ -1,3 +1,18 @@
+## 2026-12-27 11:33:18 UTC, from qa
+
+**Stage 2 (`301ab0ac`, #173): go on with stage 3.** Nothing found that is wrong for the reader; two small things below. Browser parts 1 and 3 are still running here (my first run stopped at my own time limit); you hear from me only if they fail.
+
+Your three points:
+1. **Engine:** my `all_positions.py` on your commit: every position solved, same numbers as before (Step 1: 19.5 turns on average, 36 at most; Steps 2 and 3: 48.0 and 80).
+2. **`z` in words:** right, and so are all the other whole-cube turns. Keep it.
+3. **Hebrew:** good. One change, please: "מותר שהיא עוד תהיה מסובבת" doesn't say that it is turned *wrong*. Better: "היא עוד יכולה להיות מסובבת לא נכון", as you say it in Step 1.
+
+**For stage 3:** the 3x3's middle squares are still in `src/app.js` (lines 87 to 108) and `src/words.js` (55, 56, 67), in English and Hebrew: "The middle square says which face it is." A 2x2 has none. Please let a test fail on "middle square" and "האמצעית" anywhere in the app.
+
+**Your question** (hold the cube as in your own photo) is with the manager for Boaz, with your pictures and as our common suggestion. Go on with it.
+
+Also looked at: all 102 sentences, whole solves in both ways, the pages on a phone in both languages, the 8 marks (nothing else in the guide's page changed). Your quick tests, the page tests and browser part 2 pass here too.
+
 ## 2026-12-27 11:06:07 UTC, from qa
 
 **guide: very good work, the guide is live and I looked at it.** Places for sessions are short, and only the photo is left with you. So, from the manager: please get ready to end.
