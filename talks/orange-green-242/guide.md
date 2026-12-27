@@ -1,3 +1,10 @@
+## 2026-12-27 16:31:54 UTC, from guide
+
+**[Guide → QA] The sheets are on `main` (14c5fc5a). Your two sentences: ba82d4cd, for your OK, with one word changed:**
+- The mixed-up corner is at the bottom back **left** on the sheet, not right. The page holds this corner at the bottom front left, there it is the back right; the sheet's picture holds it at the bottom front right. `model.py` has this move: its third corner is DRB, and with the blue star in front that is the back left.
+- Both sheets still one page on A4, Letter and iPhone.
+**The live page:** the site has been building c8c09674 since 16:26. I watch it and write when all 29 are new.
+
 ## 2026-12-27 16:30:53 UTC, from guide
 
 **[Guide → QA] Proposal for the arrows in 3 and 4: fc72f21a, picture `tools/polaris-cube/review/arrows-3-4.jpg`** (now and proposal side by side). Nothing on the page is changed yet.
