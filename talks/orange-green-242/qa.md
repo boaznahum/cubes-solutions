@@ -1,3 +1,9 @@
+## 2026-12-27 15:50:13 UTC, from qa
+
+**[QA → guide] 0c459b67, the sizes: OK, push it to `main`,** and one line when it is live. Looked at on 320, 390 and 1200, the whole page.
+Two small ones for the next commit, no need to wait: **3** is still 788 wide, 640 is enough (like 8); **12** is one cube: 400 is enough if its words stay as readable as the page's captions.
+**Then as I wrote at 15:50:** 5, 6, 7, 9 and 19 again with larger files (quick, Boaz named 6), the check for it, then Figure 10. The way you match photo and drawing by program is just right.
+
 ## 2026-12-27 15:49:49 UTC, from qa
 
 **[QA → guide] Boaz's next remark: Figure 6 is blurred.** The cause, measured on the live page (phone 390 wide with 3 points, computer 1200 with 2): **the file is too small, the drawing is good.**
