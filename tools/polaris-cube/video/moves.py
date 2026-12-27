@@ -173,6 +173,10 @@ def show(pose):
     to = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)
     for q, m in pose.items():
         P.build.pieces[q].matrix_world = Matrix((to @ m @ to.T).tolist()).to_4x4()
+        for ch in P.build.pieces[q].children:                  # as real3d.py's pose(): the dark bands of a hairline
+            if ch.get("dark"):                                 # are hidden when the leaf and its corner have parted
+                a, b = pose[("corner", q[1])], pose[("leaf", q[1], AXIS[ch["leaf"]])]
+                ch.hide_render = bool(np.trace(a.T @ b) < 1 + 2 * np.cos(np.radians(1.5)))
 
 
 def draw(clip, folder, width, samples, part=(1, 1), stills=False):
