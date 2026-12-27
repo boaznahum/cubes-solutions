@@ -123,8 +123,11 @@ def reach(shadows, s):
             (1.5 + d + 1.5) * s if "bottom" in shadows else h)
 
 
-def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None, shadows=()):
-    """show(st, p) -> True if the piece at p is drawn in colour (else grey). shadows: names of HIDDEN."""
+NAME_AT = {"left": (0.75, 1.9), "back": (-0.75, 1.9), "bottom": (-1.75, 1.35)}        # the name of a shadow face, from its middle
+
+
+def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None, shadows=(), names=(NAME_AT, 13)):
+    """show(st, p) -> True if the piece at p is drawn in colour (else grey). shadows: names of HIDDEN; names: where they are written, how big."""
     for name in shadows:
         n = HIDDEN[name]
         ax, (u, v) = [i for i in range(3) if n[i]][0], axes(n)
@@ -135,8 +138,8 @@ def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None, shadows=()):
                 q = pts(quad(at(tuple(p[i] + 0.5 * n[i] for i in range(3))), u, v, 0.43), ox, oy, s)
                 f.p.append(f'<polygon points="{q}" fill="{sticker_colour(st, p, n, show)}" class="ln" stroke-width="1"/>')
         x, y = proj(at(tuple(1.5 * k for k in n)), ox, oy, s)
-        dx, dy = {"left": (0.75, 1.9), "back": (-0.75, 1.9), "bottom": (-1.75, 1.35)}[name]
-        f.text(x + dx * s, y + dy * s, name, 13, cls="muted")
+        dx, dy = names[0][name]
+        f.text(x + dx * s, y + dy * s, name, names[1], cls="muted")
     for n in VIEW:
         u, v = axes(n)
         f.p.append(f'<polygon points="{pts(quad(tuple(1.5*k for k in n), u, v, 1.5), ox, oy, s)}" class="body"/>')
@@ -340,11 +343,7 @@ def cheat_fig(name, label, case, show, view, track_fn):
     hot = changed(st0, st1) - set(tr1)
     w = 360
     if view == "cube":
-        s, h, mid = 30, 262, 126
-        f = Fig(w, h, label)
-        cube(f, st0, 90, mid, s, track=tr0, show=show)
-        cube(f, st1, 270, mid, s, hot={p for p in hot if show(st1, p)}, track=tr1, show=show)
-        f.arrow(166, mid, 194)
+        return cheat_cubes(name, label, (title, moves), (st0, tr0, ()), (st1, tr1, {p for p in hot if show(st1, p)}), show)
     else:
         yo, ce = view == "top-yellow", view == "top-cross"
         c = 27 if ce else 34
@@ -357,6 +356,40 @@ def cheat_fig(name, label, case, show, view, track_fn):
         f.arrow(166, y0 + 1.5 * c, 194)
     f.text(w / 2, 24, title, 22, True)
     f.text(w / 2, h - 8, moves, 23 if len(moves) < 24 else 19, True, mono=True)
+    f.save(name)
+
+
+# next to a face that floats above the cube there is room for a title of two short lines
+SHEET_TITLES = {"cross-back-1.svg": ("back right,", "white at back"), "cross-back-2.svg": ("back right,", "white on side"),
+                "cross-top-1.svg": ("on top,", "wrong place"), "corners-other-2.svg": ("stuck in", "the top")}
+
+
+def cheat_cubes(name, label, words, before, after, show):
+    """Two cubes for the cheat sheet, with their shadow faces. All have the same scale, so a picture with a shadow face is wider;
+    the page gives each one its width (--w there: the width / 30)."""
+    s, edge, half = 30, 3, 3 * C30 * 30
+    pic = name.removeprefix("cheat-")
+    sh0, sh1 = SHADOWS.get(pic, ((), ()))
+    up = 17 if pic.startswith(("cross", "corners-other")) else 0    # these stand in a row with one that has a face above the cube
+    mid = 126 + up
+    x0 = edge + half
+    if sh0 or sh1:
+        x1 = x0 + 6 + max(reach(sh0, s)[1] + half, half + reach(sh1, s)[0])
+    if not (sh0 or sh1) or x1 < x0 + 180:
+        x1 = x0 + 180
+    f = Fig(round(x1 + half + edge), mid + (195 if "bottom" in sh0 + sh1 else 136), label)
+    under = -1 if "bottom" in sh1 else 1
+    names = {"left": (0.6, 2.25), "back": (-0.45, 2.45), "bottom": (1.95 * under, 1.5)}, 20
+    cube(f, before[0], x0, mid, s, track=before[1], show=show, shadows=sh0, names=names)
+    cube(f, after[0], x1, mid, s, hot=after[2], track=after[1], show=show, shadows=sh1, names=names)
+    x, y = (x0 + x1) / 2, mid + (16 if {"left", "back"} & {*sh0, *sh1} else 0)
+    f.arrow(round(x - 14), y, round(x + 14))
+    if pic in SHEET_TITLES:
+        for line, up in zip(SHEET_TITLES[pic], (123, 99)):
+            f.text(x0, mid - up, line, 22, True)
+    else:
+        f.text(f.w / 2, mid - 102, words[0], 22, True)
+    f.text({(True, 1): x1, (True, -1): x0}.get(("bottom" in sh0 + sh1, under), f.w / 2), mid + 128, words[1], 23 if len(words[1]) < 24 else 19, True, mono=True)
     f.save(name)
 
 

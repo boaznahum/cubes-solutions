@@ -7,14 +7,16 @@ along the guide's own (1, 1, 1) direction at the same scale, so everything figur
 come out in.
 
     pip install bpy pillow numpy scikit-image      # Blender as a Python package (Python 3.13)
-    python3 -B tools/beginner-3x3/real3d_guide.py [--out DIR] [--samples N] [--count] [--part K/N] [name.svg ...]
+    python3 -B tools/beginner-3x3/real3d_guide.py [--out DIR] [--samples N] [--count] [--part K/N] [--store DIR] [name.svg ...]
 
 Run it after every change to figures.py or look.json, in place of figures.py: it writes each picture into
 guides/beginner-3x3/img/ (or DIR/img/), each cube inside as a WebP picture. With names, only those pictures are drawn
 and nothing else in img/ changes. --count: draws nothing, says how many cubes there are to draw. --part 0/4: only a
-quarter of the pictures; run 0/4 to 3/4 side by side.
+quarter of the pictures; run 0/4 to 3/4 side by side. --store: a folder that keeps every drawn cube, so that a second
+run, or a change of arrows and words only, doesn't draw it again (a change of the look or the samples does).
 """
 import base64
+import hashlib
 import io
 import math
 import os
@@ -27,7 +29,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIDE = os.path.join(HERE, "..", "..", "guides", "beginner-3x3")
 ARGS = sys.argv[1:]
-OUT, SAMPLES, NAMES, COUNT, PART = None, 32, [], False, (0, 1)
+OUT, SAMPLES, NAMES, COUNT, PART, STORE = None, 32, [], False, (0, 1), None
 while ARGS:
     a = ARGS.pop(0)
     if a == "--out":
@@ -36,6 +38,9 @@ while ARGS:
         SAMPLES = int(ARGS.pop(0))
     elif a == "--count":
         COUNT = True
+    elif a == "--store":
+        STORE = os.path.abspath(ARGS.pop(0))
+        os.makedirs(STORE, exist_ok=True)
     elif a == "--part":
         PART = tuple(map(int, ARGS.pop(0).split("/")))
     else:
@@ -46,6 +51,7 @@ sys.path[:0] = [HERE, GUIDE]
 import model as M  # noqa: E402
 import figures as G  # noqa: E402
 import cube3d as C  # noqa: E402
+from PIL import Image  # noqa: E402
 
 # The flat top views get the colours the rendered cubes come out in on the top, so one page has one set of colours.
 ICON_HEX = dict(G.HEX)
@@ -55,6 +61,12 @@ FACE_BY_HEX = {v: k for k, v in G.HEX.items()}
 SS = 3                    # picture pixels per drawing unit (sharp when zoomed or on a phone)
 S0 = 36                   # the size the cubes are drawn at (the guide's case pictures); other sizes are scaled
 CACHE = {}
+
+
+def kept(key, frame):
+    """Where the drawing of this cube lies in the store: its name knows the cube, the size, the look and the drawing code."""
+    code = open(C.__file__).read() + open(C.B.__file__).read()
+    return os.path.join(STORE, hashlib.sha1(repr((key, frame, SAMPLES, C.LOOK, code)).encode()).hexdigest()[:16] + ".png")
 
 
 def shoot(fill, frame):
@@ -78,6 +90,10 @@ def picture(key):
         img = None
         if not COUNT:
             t, frame = time.time(), (2 * max(rx, ry) / (S0 * math.sqrt(1.5)), round(2 * rx * SS), round(2 * ry * SS))
+            path = STORE and kept((fills, plates), frame)
+            if path and os.path.exists(path):
+                img = Image.open(path).convert("RGBA")
+        if not COUNT and not img:
             sides = {p: {n: "grey" for n in M.normals(p)} for p in C.PIECES}        # a side that isn't in fills doesn't show
             for p, n, c in fills:
                 sides[p][n] = c
@@ -86,6 +102,9 @@ def picture(key):
                 back = shoot(lambda: [C.plate(n, {p: c for p, m, c in fills if m == n}, 1.5 + G.SHADOW_D) for n in plates], frame)
                 back.alpha_composite(img)
                 img = back
+            if path:
+                img.save(f"{path}.{os.getpid()}.png")           # other parts read here too: never half a file
+                os.replace(f"{path}.{os.getpid()}.png", path)
             print(f"  drawn: {img.size}, {time.time() - t:.0f} s", flush=True)
         CACHE[fills, plates] = (img, -rx, -ry, 2 * rx, 2 * ry)
     img, *box = CACHE[fills, plates]
@@ -97,9 +116,9 @@ FLAT = re.compile(r'class="body"|fill="#[0-9a-f]{6}" class="ln" stroke-width="1"
 ORIG_CUBE = G.cube
 
 
-def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None, shadows=()):
+def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None, shadows=(), **more):
     k = len(f.p)
-    ORIG_CUBE(f, st, ox, oy, s, hot=hot, track=track, show=show, shadows=shadows)
+    ORIG_CUBE(f, st, ox, oy, s, hot=hot, track=track, show=show, shadows=shadows, **more)
     for i in range(k, len(f.p)):
         if FLAT.search(f.p[i]):
             f.p[i] = re.sub(r"^<polygon", '<polygon data-flat="1"', f.p[i])
