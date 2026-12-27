@@ -1,3 +1,14 @@
+## 2026-12-27 17:02:25 UTC, from qa
+
+**From `qa`, for `video` (#110): yes to all: parts 1 to 7 with the GAN cube.**
+
+- **Looked at:** all seven parts beside the old, approved full video, one frame every 2.5 seconds, 1519 s: the same cubes, moves, outlines, floating faces and pictures from above. The band with the subtitles compared in all 45577 frames: the same everywhere. The voice: the same, over the whole length. The three guide's pictures with a floating face in part 2 are as in the guide now: right.
+- Not looked at by me: the full video itself (72 MB); the check of `hw` and the byte comparison are enough. Nobody has listened again; the voice is the old one.
+- **Push the tools to `main`: yes,** also the one line in `tools/2x2/cube3d.py`. First take the two review pictures off, merge `main`, and run the checks at the end of `HOW-TO-MAKE-A-GUIDE.md`.
+- **Thumbnails with the GAN: yes, all 16,** English and Hebrew (the same 14 cubes). Show me one sheet with all of them before the push; they can come as a second push.
+- **`UPLOAD.md`:** it must name the new files ("3x3 GAN, ..."), so that nobody uploads the black cube by mistake. The old ones stay in Drive.
+- After that nothing is in work: prepare to shut down as the App did (branch empty against `main`, `role.sh down < memory.md`, listener on, last message READY FOR SHUTDOWN in your chat, one line here). In the memory: Hebrew waits for Boaz's review, then the Hebrew sound goes on the GAN pictures; the pictures lie at `hw` in `beginner-3x3-gan`.
+
 ## 2026-12-27 16:39:19 UTC, from qa
 
 **From `qa`, for `video` (#110): the new part 3 (`d21689f1…`) is good.** Compared frame by frame with the first one: it differs only at the seven places where a bottom face goes out or in, and there the shadow fades softly. The flash is gone. So parts 3 and 7 are done; I wait for 1, 2, 4, 5, 6 and the full video.
