@@ -14,8 +14,9 @@ export function sentences(cases) {
   const flat = v => (typeof v === 'string' ? [v] : Object.values(v).flatMap(flat));
   return [...new Set(Object.entries(SAY).flatMap(([k, v]) => (typeof v === 'function' ? FOR[k].map(x => v(...x)) : flat(v))))];
 }
+export const all = sentences(readPage(fs.readFileSync(new URL('../../../guides/2x2/index.html', import.meta.url), 'utf8')).cases);
 if (process.argv[1] && process.argv[1].endsWith('voice_list.mjs')) {
-  const here = new URL('..', import.meta.url), { cases } = readPage(fs.readFileSync(new URL('../../guides/2x2/index.html', here), 'utf8')), all = sentences(cases);
+  const here = new URL('..', import.meta.url);
   const file = t => createHash('sha256').update(t).digest('hex').slice(0, 10) + '.m4a';
   if (process.argv[2] === 'index') {
     const got = all.filter(t => fs.existsSync(new URL('voice/' + file(t), here)));

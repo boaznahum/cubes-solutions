@@ -189,13 +189,13 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes | yes | yes |
 | A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 |
 | **The voice** | | | | |
-| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | yes | todo |
-| The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes | yes | todo |
-| Off also while "The voice is loading …" (#21) | yes | yes | yes | todo |
+| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | yes | yes |
+| The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes | yes | yes |
+| Off also while "The voice is loading …" (#21) | yes | yes | yes | yes |
 | **Behind it** | | | | |
-| A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes | todo |
-| Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | todo |
-| One QA command, and one test for each issue (#18) | yes | yes | yes | todo |
+| A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes | yes |
+| Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes |
+| One QA command, and one test for each issue (#18) | yes | yes | yes | yes |
 
 ## How an app follows its guide
 
