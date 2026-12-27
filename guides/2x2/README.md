@@ -91,7 +91,7 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 
 | | Beginner: count, and act on it | Advanced: one swap | Before: turn the top until exactly one |
 | --- | --- | --- | --- |
-| From | the 3x3 guide's Step 5, and that sequence twice with `U2` or `U'` between | [Rubik's Mini Solution Guide](https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf), page 25 (the link has not been opened: the network of the sessions refuses that host) | the 3x3 guide, Step 5 |
+| From | the 3x3 guide's Step 5, and that sequence twice with `U2` or `U'` between | [Rubik's Mini Solution Guide](https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf), page 25 (sequence and page compared with the original, 2026-12-27) | the 3x3 guide, Step 5 |
 | New to learn | no new sequence | a sequence of 10 turns, with turns of the back | nothing |
 | Two swapped across | one go, from any side | the swap twice | the sequence once from any side, then again from the start |
 | Turns in Step 2: average, most | 13.2, 20 | 11.7, 24 | 12.7, 29 |
