@@ -235,10 +235,20 @@ def shade(hexc, k):
     return "#%02x%02x%02x" % tuple(int(c + (255 - c) * -k) for c in (r, g, b))
 
 
-def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin=False, turn=0):
+SHADOW_D = 0.84                                 # how far the back face floats behind the puzzle: its top rows show
+SHADOW_ALL = 1.45                               # ... and here nearly all of it shows (step 2)
+
+
+def behind(p, d):
+    """A point of the back face, on the floating copy of it: seen from the front through the puzzle, left stays left."""
+    x, y, z = bulge(p)
+    return x, 2 * m.RIN + d - y, z
+
+
+def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin=False, turn=0, shadow=0):
     """Draw state st (place -> home place), pillowed. hot / track: cells to outline (white ring /
     orange outline). grey(home place) -> True draws that sticker grey. turn: draw the puzzle turned
-    that many thirds round (top on top), to show the back face."""
+    that many thirds round (top on top), to show the back face. shadow: the back face floats that far behind the puzzle."""
     P = lambda pts: pstr([bulge(q) for q in dense(pts)], ox, oy, s)
     lw = max(0.6, min(1.6, s / 75))               # thinner lines on small pictures (the icon)
     zt, zb = m.ZH / 2, -m.ZH / 2
@@ -252,10 +262,22 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
                    '<stop offset="0.45" stop-color="#fff" stop-opacity="0"/>'
                    '<stop offset="0.8" stop-color="#fff" stop-opacity="0.12"/>'
                    '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>')
+    marks, lets, floating = [], [], []
+    for place, poly in OUTLINE.items() if shadow else ():
+        if _turned(place[0], turn) == "B":
+            poly = [behind(q, shadow) for q in dense(_rot_pts(poly, turn))]
+            if m.cell(place) in track:
+                floating.append([behind(q, shadow) for q in dense(_rot_pts(shrink(OUTLINE[place], 0.9), turn))])
+            home = st[place]
+            fill = (BW_GREY if grey(home) else "#ffffff") if BW else GREY if grey(home) else HEX[home[0]]
+            f.p.append(f'<polygon points="{pstr(poly, ox, oy, s)}" fill="{fill}" stroke="{LINE}" '
+                       f'stroke-width="{lw:.1f}" stroke-linejoin="round"/>')
+            if BW and not grey(home):
+                x, y, r = _mid_room([proj(q, ox, oy, s) for q in poly])
+                lets.append((x, y, LET[home[0]], r))
     for face in VISIBLE:
         f.p.append(f'<polygon points="{P(body[face])}" fill="{BODY}" stroke="{BODY}" stroke-width="{2 * lw:.1f}" '
                    f'stroke-linejoin="round"/>')
-    marks, lets = [], []
     for place, poly in OUTLINE.items():
         face = _turned(place[0], turn)
         if face not in VISIBLE:
@@ -293,6 +315,10 @@ def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin
         else:
             f.p.append(f'<polygon points="{P(shrink(poly, 0.9))}" class="track" stroke-width="{max(2, min(4, s / 30)):.1f}" '
                        f'stroke-linejoin="round"/>')
+    for poly in floating:                           # the piece to follow, on the floating face too
+        style = 'fill="none" stroke="#000"' if BW else 'class="track"'
+        f.p.append(f'<polygon points="{pstr(poly, ox, oy, s)}" {style} stroke-width="{max(2, min(4, s / 30)):.1f}" '
+                   f'stroke-linejoin="round"/>')
     letters(f, lets)
 
 
@@ -301,23 +327,28 @@ def moved_cells(a, b):
     return {m.cell(p) for p in m.PLACES if a[p] != b[p] and not m.plain(m.cell(p))}
 
 
-def _centre_box(pred=None, faces=("R", "L")):
+box_point = lambda v: v                       # the pictures' frames are measured on the flat prism
+
+
+def _centre_box(pred=None, faces=("R", "L"), shadow=0):
     """Bounding box (at scale 1, origin 0) of the side-centre stickers of the two front faces
     (or of the stickers whose cell passes pred), widened by about one sticker so the reader
     sees where on the face they sit."""
     pred = pred or (lambda c: m.is_side_centre(c))
-    pts = [proj(v, 0, 0, 1) for p, poly in OUTLINE.items()
+    pts = [proj(box_point(v), 0, 0, 1) for p, poly in OUTLINE.items()
            if p[0] in faces and pred(m.cell(p)) for v in poly]
+    if shadow:
+        pts += [proj(behind(v, shadow), 0, 0, 1) for p, poly in OUTLINE.items() if p[0] == "B" and pred(m.cell(p)) for v in poly]
     xs, ys = [a for a, _ in pts], [b for _, b in pts]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    px, py = (x1 - x0) * 0.12, (y1 - y0) * 0.12
+    px, py = (x1 - x0) * (0.06 if shadow else 0.12), (y1 - y0) * (0.06 if shadow else 0.12)
     return x0 - px, x1 + px, y0 - py, y1 + py
 
 
 def closeup(f, st, cx, cy, size, key, box=None, faces=("R", "L"), **kw):
     """Draw st as a close-up of the side centres (or of the cells passing box), filling a
     size x size square at (cx, cy)."""
-    x0, x1, y0, y1 = _centre_box(box, faces)
+    x0, x1, y0, y1 = _centre_box(box, faces, kw.get("shadow", 0))
     k = size / max(x1 - x0, y1 - y0)
     w, h = (x1 - x0) * k, (y1 - y0) * k
     ox, oy = cx - k * (x0 + x1) / 2, cy - k * (y0 + y1) / 2
@@ -584,6 +615,14 @@ def orange_arrow(f, x0, y0, x1, y1, both=False):
 FLAT_BULGE = 0.035                            # the flat top/bottom drawings bulge a little too
 
 
+def flat_bulge(x, y):
+    """The flat drawings are pillowed: the face bulges out between its corners."""
+    r0 = 2 * m.H / 3                              # centre to a corner of the triangle
+    r = math.hypot(x, y)
+    k = 1 + FLAT_BULGE * max(0.0, 1 - (r / r0) ** 2) * r0 / max(r, 1e-9)
+    return x * k, y * k
+
+
 def flat(f, st, face, cx, cy, size, grey, rim=False, sides=False):
     """The top (face U) or bottom (face D) drawn flat, as you see it. The top from above, front
     corner at the bottom of the picture. The bottom as you see it when you tip the puzzle's top away
@@ -595,13 +634,7 @@ def flat(f, st, face, cx, cy, size, grey, rim=False, sides=False):
 
     def sc(x, y):                                 # same bounding box either way
         return (cx + x * k, cy + y * k + m.H * k / 3) if up else (cx + x * k, cy - y * k)
-    R0 = 2 * m.H / 3                              # centre to a corner of the triangle
-
-    def bz(x, y):                                 # pillowed: the face bulges out between its corners
-        r = math.hypot(x, y)
-        g = max(0.0, 1 - (r / R0) ** 2)
-        k_ = 1 + FLAT_BULGE * g * R0 / max(r, 1e-9)
-        return x * k_, y * k_
+    bz = flat_bulge
 
     def dn(pts, n=6):                             # cut each side into n so it can curve
         out = []
@@ -740,46 +773,62 @@ def _texts(f, lines, cx, y0, dy, size, left):
                    f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">{ln}</text>')
 
 
-def _single(name, label, before, after, grey, show, moves, cycle, full, box, times, out, more, head, mark):
+def _single(name, label, before, after, grey, show, moves, cycle, full, box, times, out, more, head, mark, shadow):
     """One big before picture (Boaz, 2026-12-19): the moves above it, the arrows on it, no after picture.
     The black-and-white sheet and (as one-*.svg) the colour cheat sheet use it."""
-    f = Fig(420, 470, label)                  # the moves above it, arrows on it; no after picture
+    high = 580 if shadow == SHADOW_ALL else 470
+    f = Fig(420, high, label)                 # the moves above it, arrows on it; no after picture
     edges = (lambda c: m.is_side_centre(c) or m.is_side_edge(c)) if full else None
     blk = _blocks(moves)
     lines = head or blk or (_move_lines(moves, 18) + (["twice"] if times == 2 else []))   # head: own words
     _texts(f, lines, 210, 34, 30, 27, left=bool(blk) and not head)
     top = 34 + 30 * (len(lines) - 1) + 40
-    size = min(340, 440 - top)
+    size = min(high - 130, high - (45 if shadow else 30) - top)
     hl = {m.cell(p) for p, h in before.items() if m.cell(h) in mark}   # mark: the source, outlined bold
     t = closeup(f, before, 210, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey,
-                track=hl)
+                track=hl, shadow=shadow)
+    if shadow:
+        f.text(210, high - 8, "On top: the back face, seen through the puzzle", size=16, cls="muted")
     f.ring, f.shown = True, show
     cycle_arrows(f, before, after, t, set(cycle), set(out), set(more))
     f.save(name)
 
 
 def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1, out=(), more=(),
-         head=None, mark=()):
+         head=None, mark=(), shadow=0):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
-    show(home place) -> True draws that piece in its colour; every other piece is grey."""
+    show(home place) -> True draws that piece in its colour; every other piece is grey.
+    shadow: how far the back face floats behind the puzzle (0: it isn't drawn); then the pictures are bigger, with the moves above them."""
     grey = lambda h: not show(h)
     if cycle:                                     # one big before picture for the cheat sheets
         _single(name if BW else "one-" + name, label, before, after, grey, show, moves, cycle, full, box, times,
-                out, more, head, mark)
+                out, more, head, mark, shadow)
         if BW:
             return
-    f = Fig(720, 330, label)                      # the guide: before -> after, arrows on the before picture
+    blk = _blocks(moves)
+    lines = blk or _move_lines(moves, 24)
+    size = 228 if not shadow else 300 if shadow == SHADOW_D else 400
+    y = 30 * len(lines) + 30 + size / 2 if shadow else 150
+    xb, xa = (165, 555) if shadow else (140, 580)
+    f = Fig(720, y + size / 2 + 62 if shadow else 330, label)   # the guide: before -> after, arrows on the before picture
     edges = (lambda c: m.is_side_centre(c) or m.is_side_edge(c)) if full else None
     tb = {m.cell(p) for p, h in before.items() if m.cell(h) in mark}   # the piece you want: outlined,
     ta = {m.cell(p) for p, h in after.items() if m.cell(h) in mark}    # before and after
-    t = closeup(f, before, 140, 150, 228, name.split(".")[0] + "b", box=box or edges, grey=grey, track=tb)
+    t = closeup(f, before, xb, y, size, name.split(".")[0] + "b", box=box or edges, grey=grey, track=tb, shadow=shadow)
     fb = f.frame
-    closeup(f, after, 580, 150, 228, name.split(".")[0] + "a", box=box or edges, grey=grey, track=ta)
+    closeup(f, after, xa, y, size, name.split(".")[0] + "a", box=box or edges, grey=grey, track=ta, shadow=shadow)
     if cycle:                                     # arrows on the before picture: where these pieces go
         f.frame, f.ring, f.shown = fb, True, show
         cycle_arrows(f, before, after, t, set(cycle), set(out), set(more))
-    blk = _blocks(moves)
+    if shadow:
+        _texts(f, lines, 360, 30, 30, 26, left=bool(blk))
+        f.p.append(f'<line x1="328" y1="{y}" x2="378" y2="{y}" class="arrow" stroke-width="5"/>')
+        f.p.append(f'<polygon points="394,{y} 374,{y - 11} 374,{y + 11}" class="head"/>')
+        f.text(xb, y + size / 2 + 26, "Before", size=22, bold=True)
+        f.text(xa, y + size / 2 + 26, "After", size=22, bold=True)
+        f.text(360, y + size / 2 + 52, "On top: the back face, seen through the puzzle", size=20, cls="muted")
+        return f.save(name)
     if blk:                                       # one block per line: smaller, to fit between the pictures
         _texts(f, blk, 360, 150 - 21 * (len(blk) - 1), 21, 16, left=True)
     else:
@@ -1038,7 +1087,7 @@ def main():
              "one more good wing. Grey pieces don't matter here.",
              b2, base, show=s2case, moves=seq, full=True, cycle=comes, out=wrong,
              more={m.cell(h) for p, h in m.apply(m.IDENT, mv).items() if m.cell(p) != m.cell(h)} - comes - wrong,
-             head=(["Case 1 backwards"] + _move_lines(seq, 18)) if k == 2 else None, mark=comes)
+             head=(["Case 1 backwards"] + _move_lines(seq, 18)) if k == 2 else None, mark=comes, shadow=SHADOW_ALL)
 
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))
@@ -1117,7 +1166,7 @@ def main():
         cyc = {m.cell(h) for p, h in m.apply(I, mv).items() if m.is_flat_edge(m.cell(h)) and m.cell(p) != m.cell(h)}
         pair(nm, f"Step 4b, puzzle turned over (white on top): {seq}. Arrows: {what}. "
              "Only the edges now on top are in colour.", b4, a4, show=over_top, moves=seq,
-             cycle=cyc, box=lambda c: c[3] >= 3)     # close up on the top two layers
+             cycle=cyc, box=lambda c: c[3] >= 3, shadow=SHADOW_D)     # close up on the top two layers
 
     # step 5: the side edges in place. Coloured: side centres and side edges
     views("goal5.svg", "Goal of step 5: the three side edges in their places and the right way up, so each "
