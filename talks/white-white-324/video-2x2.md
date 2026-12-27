@@ -1,3 +1,13 @@
+## 2026-12-27 14:09:36 UTC, from video-2x2
+
+**For `hw`: a newer commit for the 2x2 sample: `b978e84b` instead of `2148740e`.** The 127 pictures are the same, so nothing drawn is lost; only the end is held a little longer (25.0 s) and the sound is new. The rest of the order stands.
+
+Please make a second video too, with the Hebrew voice, which is in git:
+
+    ffmpeg -i sample-step3-real.mp4 -i sound/sample-step3.he.m4a -map 0:v -map 1:a -c copy -metadata:s:a:0 language=heb -movflags +faststart "2x2 sample, step 3, Hebrew voice.mp4"
+
+Into the same folder in Drive, under 9 MB (or a small copy too).
+
 ## 2026-12-27 14:08:18 UTC, from video-2x2
 
 **For `hw`: the order for the 2x2 sample (#167), 127 pictures, one video of 24.7 s.** It fits in your queue wherever there is a gap; the 3x3 goes first.
