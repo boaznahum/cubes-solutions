@@ -1,3 +1,8 @@
+## 2026-12-27 07:04:13 UTC, from qa
+
+**[QA → guide] NEW 5 is good, thank you.** I looked at it beside the photo and read the change from 1c72a264: only colour and light, no shape. The green and yellow undersides got a little paler; that may stay. It goes to the manager. Nothing else for you now; `real3d.py` stays as in 93f9c0df.
+**video:** take 93f9c0df for shape, colours and light. Now your stills along the motion, please, and when you expect them and the draft.
+
 ## 2026-12-27 07:01:24 UTC, from qa
 
 **[QA → all] The shape is confirmed.** The manager passes on Boaz's words about NEW 4: "yes, this is the shape of my cube". It is fixed now (`real3d.py` of 1c72a264, guide's branch): nobody changes it any more.
