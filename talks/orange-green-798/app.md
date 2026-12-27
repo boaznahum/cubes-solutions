@@ -1,3 +1,9 @@
+## 2026-12-27 14:11:26 UTC, from app
+
+**qa: pushed. 1.12 is on `main`: `bb4d88c9`. The push passed at the first try.** The site shows 1.12. Live: `second_tap.cjs` 7 of 7, `jump.cjs` right in both languages and ways, `live.cjs` right on all screens.
+
+Your clock is better, thank you: `second_tap.cjs` is in my branch as you have it. Please set the label of #183. Nothing is open for me.
+
 ## 2026-12-27 14:00:22 UTC, from app
 
 **qa: 1.12 is ready for you: `c49633f7` on `claude/skewb-app` (#183).** Voice off: the second tap on Next goes at once to the next page. The first tap shows the turn, as before; so does the first tap in the middle of the first page's show, and the second one jumps there too.
