@@ -34,7 +34,7 @@ def material(name):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    colour = {"inside": LOOK["inside"], "screw": SCREW["colour"], "slot": "#77736b"}.get(name) or LOOK["colours"][name]
+    colour = {"inside": LOOK["inside"], "screw": SCREW["colour"], "slot": "#4b4842"}.get(name) or LOOK["colours"][name]
     b.inputs["Base Color"].default_value = linear(colour)
     b.inputs["Roughness"].default_value = {"inside": 0.6, "screw": 0.45}.get(name, LOOK["roughness"])
     b.inputs["Metallic"].default_value = 0.4 if name == "screw" else 0
@@ -48,10 +48,10 @@ def joined(a, b, r):
 
 
 def outline(a, b):
-    """The piece's side seen straight on: a square, small rounds outside, the big round at the middle of the cube's side."""
+    """The piece's side seen straight on: a square, a small round outside, smaller ones next to the other pieces, the big round at the middle of the cube's side."""
     lo, hi = GAP / 2, 1
     d = np.maximum(np.maximum(a - hi, lo - a), np.maximum(b - hi, lo - b))
-    for sa, sb, r in ((0, 0, R), (1, 0, OUT), (0, 1, OUT), (1, 1, OUT)):
+    for sa, sb, r in ((0, 0, R), (1, 0, IN), (0, 1, IN), (1, 1, OUT)):
         p = (a - hi if sa else lo - a) + r
         q = (b - hi if sb else lo - b) + r
         d = np.where((p > 0) & (q > 0), np.hypot(p, q) - r, d)
@@ -134,11 +134,11 @@ def solid(kind, mat, at, **size):
     return o
 
 
-def middle(turns=None):
+def middle(turn=None):
     """The dark core, and a screw in the middle of each side."""
     solid("uv_sphere", "inside", Matrix.Identity(4), radius=0.6, segments=64, ring_count=32)
     for n in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
-        a = (TURN @ (turns or {}).get(n, Matrix.Identity(3)) @ frame(n)).to_4x4()
+        a = (TURN @ (turn or Matrix.Identity(3)) @ frame(n)).to_4x4()
         top = 1 - SCREW["depth"]
         up = lambda z: a @ Matrix.Translation((0, 0, z))
         solid("cylinder", "inside", up(top / 2 - 0.03), radius=0.2, depth=top - 0.06, vertices=64)
@@ -148,12 +148,14 @@ def middle(turns=None):
 
 
 def cube(pieces, turn=None):
-    """turn: (outward direction of the layer, degrees clockwise): that layer is on its way."""
+    """turn: (outward direction of the layer, degrees clockwise): that layer is on its way, and the middle with it if its
+    corner is in that layer (look.json)."""
     side, m = turn and turn[0], turn and turned(*turn)
     for p, colours in pieces.items():
         moving = turn and p[axis_of(side)] == side[axis_of(side)]
         piece(p, colours, m if moving else None)
-    middle({tuple(side): m} if turn else None)
+    fixed = [p for p, colours in pieces.items() if set(colours.values()) == set(LOOK["middle"]["corner"])]
+    middle(m if turn and any(p[axis_of(side)] == side[axis_of(side)] for p in fixed) else None)
 
 
 def plate(n, colours, out):

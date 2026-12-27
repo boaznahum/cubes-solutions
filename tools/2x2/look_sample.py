@@ -155,7 +155,7 @@ def in_guide(st, show, hot, track, shadows):
         i = G.axis(n)
         a, b = [q for q in range(3) if q != i]
         pts = []
-        for ca, cb, r in ((0, 0, C.R), (1, 0, C.OUT), (1, 1, C.OUT), (0, 1, C.OUT)):
+        for ca, cb, r in ((0, 0, C.R), (1, 0, 0.05), (1, 1, C.OUT), (0, 1, 0.05)):
             lo, hi = 0.02, 0.985
             ma, mb = (hi - r if ca else lo + r), (hi - r if cb else lo + r)
             t0 = {(0, 0): 180, (1, 0): 270, (1, 1): 0, (0, 1): 90}[ca, cb]
