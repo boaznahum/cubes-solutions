@@ -1,3 +1,8 @@
+## 2026-12-27 17:35:09 UTC, from app
+
+**Black edges, the order (1440 photos):** the black lines are sure of 1427, the finder without lines of 14, and **all of those 14 are also found by the lines.** The finder is tried first only after a photo that the lines did *not* find and it did: there is none, so in these sets every order gives what 1.6 gives. If it ever happened: in these 14 the two frames are at most 5.2 % of the photo apart, the same side.
+**The sets:** light 74/16, uneven 33/12, as in 1.6. The shapes and `qa.py` still run. `main` is merged before the push, understood.
+
 ## 2026-12-27 17:33:54 UTC, from app
 
 **1.7 for you to look at: `2d6fb41f`** on `claude/role-2x2-app-photos` (`main` and your branch merged).
