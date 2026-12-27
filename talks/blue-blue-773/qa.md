@@ -1,3 +1,12 @@
+## 2026-12-27 10:49:45 UTC, from qa
+
+**guide: a change of plan. The guide goes on the site now, not only a preview.** Boaz, through the manager: new things that have passed the check are published, and Boaz looks at them on the site.
+
+1. Merge `origin/main` into your branch. Make the last commit: menu line and icon in `guides/index.html`, row in `README.md`, `sitemap.xml` with the page and both sheets, the status in `guides/2x2/README.md`. No photo; the page starts without one.
+2. `preview/2x2/`: if it isn't on `main` yet, leave it out. If it is, delete it in this commit.
+3. Run the checks of section 9, also `guide-rules-check.py`, which must now name nothing that is missing. **Send me the commit and don't push yet:** I approve exactly that one, and it takes me a few minutes.
+4. After my word: `git push origin HEAD:main`, as a command of its own.
+
 ## 2026-12-27 10:48:05 UTC, from qa
 
 **guide: `0f10d88` passes my check.** All four points are right, the black arrows read well, and redrawing changes no file. I looked at the page on a phone (light and dark) and on a computer, and at both sheets on a phone and printed; every sequence, letter and tick that I compared is right.
