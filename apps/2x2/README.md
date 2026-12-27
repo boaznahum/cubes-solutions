@@ -30,6 +30,7 @@ A web page: a scrambled or a ready 2x2 (six photos come with #174), then it guid
 | `node test/script.mjs 300` | the steps for the reader: every sentence true at its moment, outlines, arrows, change of way, "I'm lost" |
 | `node test/hebrew.mjs`, `node build/bank.mjs check` | nothing is left in English; the ready cubes |
 | `node test/browser.cjs -` (`PART=1`, `2`, `3` at the same time) | the page on a phone: everything on one screen, Pause, reload, small and big screens |
+| `bash test/pages.sh DIR` | the buttons ">>" and next step, the pace and the rolling text, a picture that the phone takes away |
 | `node test/look.cjs DIR [he]`, then `python3 test/sheet.py DIR OUT.png` | pictures of every kind of page, to look at |
 
 The browser tests need `NODE_PATH=$(npm root -g)`.

@@ -1,12 +1,12 @@
 // Fast forward (Boaz, issue 83): a button of its own beside Next. A tap at any moment, also on a page that waits, runs silent and fast to the start of the next sub-step, and the page there begins as always.
 //   NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]      OUTDIR: for pictures      (each moment and each page: comments.cjs 83)
-const path = require('path'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), out = process.argv[2];
+const path = require('path'), { devices } = require('playwright'), { open, ready, next, clips } = require('./site.cjs'), out = process.argv[2];
 (async () => {
   const site = await open(); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; }, look = { ...devices['iPhone 13'], deviceScaleFactor: out ? 2 : 1 };      // sharp pictures take 0.1 s each here, without a graphics chip: no place to measure speed
   const at = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2')).at), fast = p => p.evaluate(() => document.getElementById('fast').getAttribute('aria-pressed') === 'true' && !document.getElementById('fast').hidden);
   const tap = async p => { await p.waitForFunction(() => { const f = document.getElementById('fast'); return !f.hidden && !f.disabled; }, null, { polling: 20 }); await p.evaluate(() => document.getElementById('fast').click()); };
   /** The first page with a sentence before a row of moves. */
-  const row = async (way, he) => { const p = await site.page('', look); if (he) { await p.click('#lang'); await p.waitForTimeout(300); } await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]'); for (let k = 0; k < 90 && !(await p.evaluate(() => document.querySelectorAll('#title span').length > 2)); k++) await next(p); return p; };
+  const row = async (way, he) => { const p = await site.page('', look); await clips(p); if (he) { await p.click('#lang'); await p.waitForTimeout(300); } await ready(p, 5); if (way === 'advanced') await p.click('[data-way=advanced]'); for (let k = 0; k < 90 && !(await p.evaluate(() => document.querySelectorAll('#title span').length > 2)); k++) await next(p); return p; };
   await Promise.all([['beginner', false], ['advanced', true]].map(async ([way, he]) => {
     const p = await row(way, he), from = await at(p); await p.waitForTimeout(600); if (out) await p.screenshot({ path: path.join(out, `fast-${way}-1.png`) });
     await p.evaluate(() => { const l = window.log = [], t0 = performance.now(), play = HTMLMediaElement.prototype.play, $ = id => document.getElementById(id); let was = ''; HTMLMediaElement.prototype.play = function () { l.push([performance.now() - t0, 'sound', $('fast').className]); return play.call(this); };
