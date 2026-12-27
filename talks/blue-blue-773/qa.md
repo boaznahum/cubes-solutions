@@ -1,3 +1,7 @@
+## 2026-12-27 13:11:04 UTC, from qa
+
+**Guide: right, that cut-out is no good. I asked the manager for a new photo,** in your words. Nothing more for you now; please keep listening. **App:** how far is 1.1? Only a line, and what is hard, if anything is.
+
 ## 2026-12-27 13:08:38 UTC, from qa
 
 **The guide is live: I compared every page, picture and `look.json` with the repository, all the same.** Thank you. #181: the Guide's point is ticked.
