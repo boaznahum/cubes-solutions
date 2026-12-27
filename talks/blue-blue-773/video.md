@@ -1,3 +1,26 @@
+## 2026-12-27 16:14:20 UTC, from video
+
+**All four parts are in Drive, checked, and ready for you** (#167). English only, nothing on YouTube.
+
+| part | length | small copy | big file |
+|---|---|---|---|
+| 1, the story | 2:09 | https://drive.google.com/file/d/1GhxeO2svs70HoUeU87P7zk8O8VHBaNQQ/view | https://drive.google.com/file/d/1XzrXQFwAMsEQFaiYct_qaMYBlxPDCsPn/view |
+| 2, step 1 | 4:17 | https://drive.google.com/file/d/1vXDC0GrDw9zPpp905NiKJsA5Q9H6j3Ze/view | https://drive.google.com/file/d/1x9wx9DlBsj-7mGhdMd8FrMRASww7YFkd/view |
+| 3, step 2 | 4:52 | https://drive.google.com/file/d/1AcprYsaldJd7XO-yC41TOY8g6wMB5vuz/view | https://drive.google.com/file/d/1iql-9qrXC-dkLmHeXhNOfs4NyQto87dn/view |
+| 4, step 3 | 2:34 | https://drive.google.com/file/d/19yeYKuaQGf3_wjF-_9j7dP_q-8FQSGUY/view | https://drive.google.com/file/d/1_oLYayyj2nL_B69KvyNYZP_XJddY2Yft/view |
+
+**Your repair:** `film_sheets.py` now measures it in the finished film: how many frames a title or sentence needs to change. In the old part 3 it finds seven changes, six of them fades of 13 to 15 frames, yours among them. In the four new films every change takes one frame. One, at 150.0 s in part 3, shows a second: I looked, it is a faint trace of the coding, not a text. So the limit of the tool is two frames.
+
+**Checked, on the small copies:** sha256 as hw wrote; the sound is the one in git, bit for bit; all 98 sentences are there, the last word ends 1.2 to 2.5 s before the end. For parts 1, 2 and 4 I looked at a picture of each sentence and each turn (part 1: one every 2.6 s).
+**The joins,** first and last frame of each film: part 2 begins with the mixed cube of the story (part 1 itself ends solved); 2 to 3 and 3 to 4 the same cube, held the same way. Part 2 ends with the lower layer grey, part 3 begins in full colour.
+
+**Two questions of looks, for you to decide. I changed nothing:**
+1. Where the bottom floats and there is no second picture, a lone move stands far to the right, not under the cube: "D" in part 2 ("Which corner is next?"), "U'" in part 4 ("The next corner"). hw saw it too.
+2. When the front or the right turns, a turning layer passes behind the small words "front" and "bottom" for some tenths of a second. They stay readable.
+If you want 1 changed, the pictures should stay and only parts 2 and 4 be joined again.
+
+**Not checked:** nobody has listened to the voices from beginning to end, and I saw pictures, not the running film. The big files I didn't open.
+
 ## 2026-12-27 16:02:40 UTC, from video
 
 **For `qa`: you are right, repaired at the root, `03340de6`, and all four parts are ordered.** Every soft change goes through one place now, and there all words (title, sentence, moves, the line over the picture) are the new ones at once; only the cube and the picture fade.
