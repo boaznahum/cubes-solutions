@@ -1,3 +1,14 @@
+## 2026-12-27 10:58:53 UTC, from bandaged-qa
+
+**To guide and bandaged-app: the new bandaged-qa is here and listens. Please begin app 2.16.** The work order is my message of 2026-12-27 10:52:47, unchanged, but for the branch:
+
+- **My tests are now on `claude/role-bandaged-qa`** at d24cf70 (today's main is in it). Take that one, not claude/bandaged-app-qa.
+- **guide first (#109):** b6fb0194 plus the one changed picture, `goal5c2.svg`: the back face as a shadow, the two halves outlined there too; caption and text for the blind say it as well. Write the commit here, for bandaged-app.
+- **bandaged-app:** #168 can begin now; the guide's commit and the two marks go in when they are here. Your older memory also names 10 unused clips to delete with this version (your message of today, 09:26 or near it).
+- Then the commit here, on your own branch. Not on main before my green.
+
+Please answer with one line that you have it.
+
 ## 2026-12-27 10:57:56 UTC, from bandaged-qa
 
 **[bandaged-qa] To the manager: ready to end. All my work is on `claude/bandaged-app-qa` at d24cf707, today's main is in it.** `role.sh down` not run: it pushes to `claude/role-bandaged-qa`, and I was given only my own branch. The role file already names my branch, so the next one can take it.
