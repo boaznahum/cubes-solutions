@@ -447,11 +447,11 @@ def step1_goal():
     print("wrote s1-goal.webp")
 
 
-def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "corners"), words=28):
+def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "corners"), words=28, behind=True):
     """One drawing for Step 2: the puzzle as a cube (every star can be seen), held with `top` on top and `back` at
     the back, seen from the front and right, a little above; stars and corners in colour, leaves grey. The back
     face floats at the upper left, as if you saw through the puzzle (drawn from behind, then mirrored); with
-    left=True the left face floats too, at the left, lower down. star_panel.spots: where the three stars that a run
+    left=True the left face floats too, at the left, lower down; with behind=False the back face is left out. star_panel.spots: where the three stars that a run
     moves are in the drawing."""
     from PIL import Image, ImageOps
     from model import OPP, AXIS, cross
@@ -470,13 +470,17 @@ def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "c
     rear = floating(rear)
     under_front(main, front, top, 30, 25, 0.22, words)
     seen = {n: on_picture(main, AXIS[f], front, top, 30, 25, 0.22) for n, f in (("top", top), ("front", front))}
+    seen["right"] = on_picture(main, cross(AXIS[top], AXIS[front]), front, top, 30, 25, 0.22)
+    if (front, top) == ("F", "U"):                          # the two rotation corners, for the pictures of the moves
+        seen |= {"corner " + c: on_picture(main, [AXIS["U"][i] + AXIS["F"][i] + AXIS[c[1]][i] for i in range(3)], front, top, 30, 25, 0.22) for c in ("ULF", "URF")}
     cut = main.getchannel("A").getbbox()
     main = main.crop(cut)
     pad = int(rear.height * 0.75)
     padx = pad + (int(rear.width * 0.5) if left else 0)
     out = Image.new("RGBA", (main.width + padx, main.height + pad), (0, 0, 0, 0))
     out.paste(main, (padx, pad))
-    out.alpha_composite(rear, (padx - pad, 0))
+    if behind:
+        out.alpha_composite(rear, (padx - pad, 0))
     star_panel.spots = {n: (x - cut[0] + padx, y - cut[1] + pad) for n, (x, y) in seen.items()}
     star_panel.spots["back"] = (padx - pad + rear.width / 2, rear.height / 2)
     if left:
@@ -485,6 +489,7 @@ def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "c
         side = floating(clear_render(state, size=size, front=lf, top=top, yaw=0, pitch=0, cube=True, zoom=0.22,
                                      only=only))
         out.alpha_composite(side, (0, pad + int(main.height * 0.42)))
+        star_panel.spots["side"] = (side.width / 2, pad + int(main.height * 0.42) + side.height / 2)
     return out
 
 
@@ -507,7 +512,7 @@ def moves_arrow(lines, words):
 
 def with_run(panel):
     """The three stars' way in one run of the algorithm, as dashed arrows on the "before" just drawn by star_panel."""
-    at = star_panel.spots
+    at = {n: star_panel.spots[n] for n in ("top", "front", "back")}
     mid = [sum(p[i] for p in at.values()) / 3 for i in (0, 1)]
     im = with_margin(panel)
     for a, b in (("back", "top"), ("top", "front"), ("front", "back")):
@@ -535,6 +540,60 @@ def row(panels, out, lines=(), words=28):
 
 def inverse(seq):
     return " ".join(m[:-1] if m.endswith("'") else m + "'" for m in reversed(seq.split()))
+
+
+def moves_real():
+    """img/s2-moves.webp and s2-cycle.webp, a proposal for Figures 11 and 12 with the realistic cube: the four moves with
+    the three stars that each one moves, and one run of the star algorithm. Corners and leaves grey."""
+    from PIL import Image, ImageDraw, ImageFont
+    from model import START, corner, run, AXIS
+    global Z
+    Z, size = 1.35, 700
+    font = lambda n: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", round(n))
+    turns = {"Left down": ("ULF", "U F L"), "Right down": ("URF", "U F R"), "Left up": ("ULF", "F U L"), "Right up": ("URF", "F U R")}
+    where = {"U": "top", "F": "front", "L": "side", "R": "right"}
+    cells = []
+    for title, (c, way) in turns.items():
+        im = star_panel(START, size=size, only=[f"star {x}" for x in way.split()], left=c == "ULF", words=36, behind=False)
+        at = dict(star_panel.spots)
+        way = way.split()
+        mid = at["corner " + c]
+        im = with_margin(im)
+        for a, b in zip(way, way[1:] + way[:1]):
+            dashed_arrow(im, at[where[a]], at[where[b]], mid, 0.12, INK, 30, 30)
+        m = MARGIN * Z
+        d = ImageDraw.Draw(im)
+        d.ellipse([mid[0] + m - 17, mid[1] + m - 17, mid[0] + m + 17, mid[1] + m + 17], fill=INK, outline="white", width=5)
+        im = im.crop(im.getchannel("A").getbbox())
+        words = " → ".join({"U": "top", "F": "front", "L": "left", "R": "right"}[x] for x in way + way[:1])
+        w = max(im.width, round(font(34).getlength(words)))
+        cell = Image.new("RGBA", (w, im.height + 110), (0, 0, 0, 0))
+        cell.alpha_composite(im, (w - im.width, 0))
+        d = ImageDraw.Draw(cell)
+        d.text((w / 2, im.height + 34), title, fill=(118, 117, 112, 255), font=font(46), anchor="mm")
+        d.text((w / 2, im.height + 84), words, fill=(140, 139, 134, 255), font=font(34), anchor="mm")
+        cells.append(cell)
+    gap, col = 50, [max(cells[i].width, cells[i + 2].width) for i in (0, 1)]
+    rows = [max(cells[i].height, cells[i + 1].height) for i in (0, 2)]
+    out = Image.new("RGBA", (sum(col) + gap, sum(rows) + gap), (0, 0, 0, 0))
+    for i, cell in enumerate(cells):
+        x, y = i % 2 * (col[0] + gap), i // 2 * (rows[0] + gap)
+        out.alpha_composite(cell, (x + (col[i % 2] - cell.width) // 2, y + rows[i // 2] - cell.height))
+    out.save(os.path.join(OUT, "s2-moves.webp"), quality=88)
+    print("wrote s2-moves.webp", out.size)
+
+    Z = 1.75
+    im = with_margin(star_panel(START, size=960, only=("star B", "star U", "star F"), words=46))
+    at, m = {n: star_panel.spots[n] for n in ("back", "top", "front")}, MARGIN * Z
+    mid = [sum(p[i] for p in at.values()) / 3 for i in (0, 1)]
+    for a, b, n, dx, dy in (("back", "top", "1", 70, -105), ("top", "front", "2", 112, 0), ("front", "back", "3", -135, 10)):
+        dashed_arrow(im, at[a], at[b], mid, 0.3, INK, 34, 34)
+        x, y = (at[a][0] + at[b][0]) / 2 + m + dx, (at[a][1] + at[b][1]) / 2 + m + dy
+        ImageDraw.Draw(im).text((x, y), n, fill=INK, font=font(56), anchor="mm", stroke_width=6, stroke_fill="white")
+    im = im.crop(im.getchannel("A").getbbox())
+    print("s2-cycle.webp", im.size)
+    im.save(os.path.join(OUT, "s2-cycle.webp"), quality=88)
+    Z = 1
 
 
 def step2_pictures():
