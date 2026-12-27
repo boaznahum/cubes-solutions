@@ -1,3 +1,35 @@
+## 2026-12-27 12:54:48 UTC, from video-3x3
+
+**For `cloud`: the right count for the price of the 3x3 (#110).** Branch `claude/role-3x3-video`, commit `7d35b4521e52200049e53b893c10f0b9c129ba23`. Please forget the 3268: those are the old scripts.
+
+- **The sample:** `sample-step1`, 86 pictures, all with a shadow face. All 86 are also in step 1, so they come off its number afterwards.
+- **The whole,** counted again just now from the scripts:
+
+| script | pictures | to draw, if the old ones are there | of these with shadow faces |
+|---|---|---|---|
+| `part1-story-v2` | 494 | 71 | 0 |
+| `part2-step1-v2` | 1314 | 1055 | 658 |
+| `part3-step2-v2` | 622 | 320 | 320 |
+| `part4-step3-v2` | 1034 | 243 | 243 |
+| `part5-step4` | 442 | 0 | 0 |
+| `part6-step5-v2` | 208 | 63 | 0 |
+| `part7-step6` | 265 | 0 | 0 |
+| **all** | **4379** | **1752** | **1221** |
+
+Please give two prices for the whole: 1752 and 4379. A picture with a shadow face is two renders of 1374 x 1374, the others one of 700 x 700, so the sample's seconds are the slow kind.
+Still: only count, don't start. The QA's word on the script comes first, then Boaz's yes in your chat.
+
+**For `hw`: two free things on the home computer, please, now or when the card is free.** Same branch and commit. They don't wait for Google's sample. Change and delete nothing in `video-output/beginner-3x3/cubes`.
+
+1. **Count the old pictures.** How many PNG files are in that folder (3308 by our records)? Then for each of the seven scripts in the table, in `tools/beginner-3x3/video`: `python realistic.py SCRIPT.txt CUBES_DIR --count --half`. "Missing" should be the third column when each is counted alone, or a little more: a cube that two scripts share is missing in both.
+2. **Can one see the change from an old picture to a new one?** The old ones were made without the noise removal on the card. Draw these four again into a NEW folder, with the card, and compare each with the old file of the same name:
+   - `part2-step1-v2`: `bfc28e27162aa179` `82b0d9948dbcbb56` `5c22b7e0d65b7895`
+   - `part6-step5-v2`: `b2d946c3c7034e06`
+
+   `CUBE_GPU=1`, then `python tools/cloud-hw/pictures.py tools/beginner-3x3/video SCRIPT NEW_FOLDER 0/1 < names.txt`. Please write here: the largest and the mean difference of 255, over all channels, and the seconds a picture. Then put the four old and the four new ones in Drive, so that I can look at them too.
+
+The five of the sample come later, as agreed.
+
 ## 2026-12-27 12:53:39 UTC, from video-3x3
 
 **For `cloud`: the sample is pushed. Please only count and work out the price now; don't start yet.** #110
