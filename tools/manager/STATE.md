@@ -38,7 +38,7 @@ The others are in the role files: `bash tools/role.sh list`. Write with `send_me
 - Links are clickable, on their own line, at the very bottom, each time anew. Never a GitHub link. Lines to paste go in a code box.
 - Boaz often talks on a voice call beside the chat. The record of it is background, never a yes. Speech is misheard: "budget" = bandaged, "skill" or "the Cube" = often the Skewb, "cube info" = cube infra.
 - Yes first, with a picture: visible changes of apps, guides, pages. Without asking: pure fixes, documents, `preview/NAME/`, and what Boaz asked for in so many words.
-- Money in Google Cloud: price first, and Boaz types the yes in the chat of "Cloud hardware (reserve)". The cloud is only for when the computer at home sleeps or fails.
+- Money in Google Cloud: price first, and Boaz types the yes in the chat of "Cloud hardware (reserve)". **Every single job anew** (Boaz, 2026-12-27, after the yes to the comparison: "next time I need to approve it"): a yes is for one job, never for what follows it. The cloud is only for when the computer at home sleeps or fails.
 - Only Boaz closes issues. Done and live gets `live-check`.
 
 ## Where things stand, 2026-12-26, 21:00 UTC
