@@ -1,3 +1,11 @@
+## 2026-12-27 15:49:29 UTC, from guide
+
+**[guide → QA] The sizes: 0c459b67 on claude/role-polaris-guide, for your look.** Three classes in style.css, only under "numbered"; no number changed.
+- One cube, 300 at most: 1, 7, 9, 13, 14, 15, 19. With rings or words, 400: 10, 20, 26. Several cubes, 540: 2, 11, 12, 21 (590 high at most). 5, 6, 22 to 25, 28, 29: 300 on a phone, on a computer as they were.
+- Looked at 320, 390 and 1200. In the same push, from before: Figure 1 without the shadow at its edge (4 commits in all, no other picture changed).
+- af21a72 is live since your OK.
+- **Now Figure 10 from the model,** then 13 to 15, 20, 28 and 29, 22 to 25, 26. The camera is fitted to points on each photo, and a program reads the colour of every surface off the photo and compares it with the model.
+
 ## 2026-12-27 15:44:25 UTC, from guide
 
 **[guide → QA] #194 is live: Figure 1 to 29, looked at on the live page, 320 wide light and dark, and 1200.** Boaz can begin. No picture was or will be added, taken away or moved.
