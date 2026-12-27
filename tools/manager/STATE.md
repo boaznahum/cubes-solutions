@@ -32,7 +32,7 @@ The others are in the role files: `bash tools/role.sh list`. Write with `send_me
 
 - English, short, the answer first, **one thing at a time** ("Wait, too much for me").
 - **What Boaz says about how to work goes in the MD files, not in the memory** (Boaz, 2026-12-27: "Update Md not memory").
-- **The queue: `tools/manager/QUESTIONS.md`** (Boaz, 2026-12-27). **Everything goes in it, news too, until Boaz says "next q", no matter what** (14:29 UTC). End every message with "🔴 **x in queue: a answers, n notifications, q questions, p pending.**", in bold; pending: asked, no answer yet, then take no other one. Read its rules before you write to Boaz.
+- **The queue: `tools/manager/QUESTIONS.md`** (Boaz, 2026-12-27). **Everything goes in it, news too, until Boaz says "next q", no matter what** (14:29 UTC). End every message with "🔴 **x in queue: a answers, n notifications, q questions, t tasks, p pending.**", in bold (a task: only Boaz can do it); pending: asked, no answer yet, then take no other one. Read its rules before you write to Boaz.
 - **Photos, documents, videos from Boaz: pass them on, don't open or study them** (Boaz, 2026-12-27, not the first time). Photos: `python3 tools/manager/photos.py 2x2 PATHS`, commit, one line to the QA.
 - A question begins with where it comes from, "**[Skewb app]** ...", with its picture in the chat (`SendUserFile`), as text, no buttons. The action to approve is the last paragraph. No answer: wait, don't ask again.
 - Links are clickable, on their own line, at the very bottom, each time anew. Never a GitHub link. Lines to paste go in a code box.
@@ -125,3 +125,5 @@ The others are in the role files: `bash tools/role.sh list`. Write with `send_me
 ## Keep it true
 
 Change "Where things stand" when something big changes, and always when Boaz says "save the state" or "clear". Commit, push to the branch and to `main`.
+- **2026-12-27, 14:57 UTC:** the test cube is over: four sessions archived, roles and talk gone; only Boaz can delete the sessions and the branches `claude/role-test-cube-*`. 3x3 Video archived; 3x3 QA too: the whole 3x3 team is closed. The Five Axis session (session_01YRgLpc5nrv8jXM2cR2fEqo): its guides are on main, Boaz may delete it; the arrows on its branch are a question in the queue. The same for "Five Axis 3x3 cheat sheet" (session_01YRgLpYYaK6yjf87vG65umr): all on main, may be deleted. The same for "Shadow changes approval workflow" (session_01YRgLpaiZtUm7NaHQ2gMAeY): all on main, may be deleted.
+- **The 3x3 gets the look of Boaz's GAN** (15:14 UTC): twelve photos in `tools/beginner-3x3/photos/new-2026-12-27-1513-*.jpg`, guide #185, app #186. A new 3x3 QA is started for it; first a sample for Boaz ("is this my cube?"), then guide and app, the videos only after Boaz's word. The queue has a new kind, tasks (only Boaz can do them); none now.
