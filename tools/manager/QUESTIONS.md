@@ -14,12 +14,12 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-None.
+- **[2x2 guide]** Does this PDF open, and is the sequence for two swapped corners on page 25? yes / no. The page names it as the source of the advanced sequence, and no session can open it from here. No: the link goes out, the name stays. (2x2 QA, 14:36 UTC) https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf (asked 14:39 UTC)
 
 ## Questions
 
-1. **[2x2 guide]** Does this PDF open, and is the sequence for two swapped corners on page 25? yes / no. The page names it as the source of the advanced sequence, and no session can open it from here. No: the link goes out, the name stays. (2x2 QA, 14:36 UTC) https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf
-2. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
+1. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
+2. **[Polaris video]** News: the three clips. Ready: "Full corner turn" (8 s, no sound; checked by Video and QA). The elevator and the star algorithm follow: add them here, one item. Links in the manager's private memory. Then: is the motion right?
 3. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 
 ## To do or to review, when Boaz has time
