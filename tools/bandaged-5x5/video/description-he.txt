@@ -144,6 +144,9 @@ Capital letter with w: two layers together. Rw is the two right layers, Dw the t
 Small letter: only the second layer. r is the second layer from the right.
 אות קטנה: רק השכבה השנייה. r הוא השכבה השנייה מימין.
 
+In the written guide, "second layer" means the middle layer of the 3x3. In this video it means the one thin layer that a small letter turns.
+במדריך הכתוב (באנגלית), second layer היא השכבה האמצעית של ה-3x3. בסרטון הזה "השכבה השנייה" היא השכבה הדקה האחת שאות קטנה מסובבת.
+
 y: the whole cube turns like U, the right face comes to the front. ' is the other way, 2 is twice.
 האות y: כל הקובייה מסתובבת כמו U, והפאה הימנית עוברת לחזית. גרש פירושו לכיוון השני, 2 פירושו פעמיים.
 
