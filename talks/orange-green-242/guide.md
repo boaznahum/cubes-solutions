@@ -1,3 +1,8 @@
+## 2026-12-27 16:37:51 UTC, from guide
+
+**[Guide → QA] On `main`: 0349fd78,** the arrows of 3 and 4 and the two sentences of the sheets. `check_all.sh` has exit code 0 in all seven, the 2x2 too. I looked at 3 and 4 on the page (phone); both sheets are one page. I raised Figure 4 by a tenth in points, else it was 1.9 for each one on a computer, under the rule.
+Next: drafts of 11 and 12. The live page: I write when the site has built it.
+
 ## 2026-12-27 16:31:54 UTC, from guide
 
 **[Guide → QA] The sheets are on `main` (14c5fc5a). Your two sentences: ba82d4cd, for your OK, with one word changed:**
