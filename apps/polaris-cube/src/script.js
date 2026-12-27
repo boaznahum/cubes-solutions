@@ -86,14 +86,16 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
     const at = place => ({ piece: 'star:' + [...'UDFBRL'].find(f => pieceAt(cube, place) === 'star:' + f), colour: 'orange' }), spot = place => ({ place, colour: 'cyan' }), name = hit.case, colour = look(cube)[hit.star], n = hit.wrong.length, mark = at(hit.star), hides = [hit.star, hit.home].filter(f => HIDDEN.includes(f));
     const [hold] = hit.acts[0].hold && hit.acts.length === 10 ? [act(hit.acts[0])] : [], run = hit.acts.slice(-9).map(act), Name = Big(NAMES[colour]);
     round++; count = 6 - n;
-    if (slow && !known.has('two')) { known.add('two'); step({ title: 'Right and Left', acts: [SAY.four1, { say: SAY.two, marks: [spot('URF'), spot('ULF')], rest: true }, SAY.places, SAY.down], marks: [spot('URF'), spot('ULF')] }); }
+    const two = [{ ...spot('URF'), label: 'Right' }, { ...spot('ULF'), label: 'Left' }];
+    if (slow && !known.has('two')) { known.add('two'); step({ title: 'Right and Left', acts: [SAY.four1, { say: SAY.two, marks: two, rest: true }, SAY.places, SAY.down], marks: two }); }
     const marks = [spot(hit.home), mark], now = [spot(hold ? gone(hit.home, hold) : hit.home), mark];
     step({ title: 'Which star?', acts: [...(slow ? [SAY.wrong[n], ...(name === 'two-opposite' ? [SAY.opposite] : name === 'at-a-corner' ? [SAY.meet] : [])] : []), { say: SAY.star(colour), marks: [mark] }, ...(hides.length ? once(SAY.hidden) : []), { say: SAY.home(colour), marks, rest: true }, hold ? { move: hold, say: SAY.turnto[name] } : SAY.held[name]], marks: now, faces: hides, then: ['B'], wait: true });
     const four = run.slice(0, 4), title = `${Name} star`;
     step({ title: called(four[0]), sequence: four.map(called), part: title, acts: four.map(m => ({ move: m, say: SAY.go[m.what] })), before: now, marks: now, faces: ['B'], wait: slow });
+    const see = look(run.slice(4).reduce((c, m) => move(c, m).next, cube)), then = next('stars', see, null), same = then.do !== 'done' && then.wrong.length === n;      // the count stays: one that was at home had to leave it
     const turned = now.map(m => (m.place ? spot(gone(m.place, run[4])) : m));
     step({ title: 'Half way round', part: title, acts: [{ move: run[4], say: SAY.halfround }], before: now, marks: turned, faces: ['B'], wait: slow });
-    step({ title: called(four[0]), sequence: four.map(called), part: title, acts: [...why(SAY.again), ...run.slice(5).map(m => ({ move: m, say: SAY.go[m.what] })), name === 'two-opposite' ? SAY.all3 : SAY.athome(colour)], before: turned, marks: turned, faces: ['B'], wait: slow });
+    step({ title: called(four[0]), sequence: four.map(called), part: title, acts: [...why(SAY.again), ...run.slice(5).map(m => ({ move: m, say: SAY.go[m.what] })), name === 'two-opposite' ? SAY.all3 : SAY.athome(colour), ...(same ? [SAY.left] : [])], before: turned, marks: turned, faces: ['B'], wait: slow });
   }
 }
 
