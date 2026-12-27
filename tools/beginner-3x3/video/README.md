@@ -41,6 +41,7 @@ Needs `pip install pillow numpy onnxruntime bpy` (and `scikit-image` for `nets.p
 | `voice.py` | the voice (the same file as the 5x5's) |
 | `check.py` | checks: every turn ends as the cube after it; the realistic cube shows the right colours; a sheet of a finished video |
 | `check_finished.py` | the finished videos: flicker, sound to the end, loudness, every sentence at its subtitle, and the joins of the full video |
+| `check_table.py` | the shadow under the cube comes and goes softly, in all scripts; seconds, before the drawing |
 | `stills.py` | every scene of a script on sheets, in seconds, without voice: look before making the video; `--real CUBES_DIR 5 12+20`: some of them with the realistic cube |
 | `turn_frames.py` | five frames of a turn with a floating face, also as another checkout draws them, to compare |
 | `new_pictures.py` | how many new cube pictures a corrected script needs |

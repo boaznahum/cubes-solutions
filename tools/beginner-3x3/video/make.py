@@ -281,8 +281,7 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=(), place=ONE, labe
     if Real.folder:
         realistic.paste(Real.folder, im, ox, oy, s, key)
     else:
-        if "bottom" not in faces:
-            realistic.shadow(im, ox, oy, s)
+        realistic.shadow(im, ox, oy, s, realistic.on_table(faces, far))
         draw_flat(d, key, ox, oy, s)
     small = font(max(16 if faces else 13, round(s / SS * 0.29)))
     d.text((ox - 2.15 * s, oy + 2.45 * s), "front", font=small, fill=MUTED, anchor="mm")
