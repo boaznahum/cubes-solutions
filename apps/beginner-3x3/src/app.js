@@ -367,7 +367,7 @@ function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 
 /** With the voice Next is on only when the page waits for the reader: the step is over, or they pressed Pause. Without the voice it is on at any moment (Boaz, issue 95). >> is on always, but at the very end. */
 let waits = false;                                                    // does the page wait for the reader?
 function turnOf(reader) { waits = reader; const n = $('next'), f = $('fast'), end = steps[at].end; n.disabled = !!end || voice.on && !reader; n.classList.toggle('calls', reader && !end && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
-// Next while the page still runs: the turns that are still to come are played, without the sentences, then the next page begins. Another tap until then changes nothing (issue 157).
+// Next while the page still runs: the turns that are still to come are played, without the sentences, then the next page begins (issue 157). Next once more meanwhile: the next page at once, also in the middle of a turn (Boaz, issue 182).
 let leaving = false;
 // Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
 // There the page begins as always. Next and >> are two buttons, each always in its own place (Boaz, issue 83).
@@ -422,8 +422,8 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
 go.run = 0;
 function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
 $('next').onclick = () => {
-  tapped = 0; if (at >= steps.length - 1 || leaving && !paused) return;
-  if (!busy || turned >= steps[at].turn.length) return go(at + 1);
+  tapped = 0; if (at >= steps.length - 1) return;
+  if (!busy || leaving || turned >= steps[at].turn.length) return go(at + 1);
   hurry(false); leaving = true; inHand = false; voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false);
 };
 $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
