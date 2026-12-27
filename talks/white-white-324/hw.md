@@ -1,3 +1,14 @@
+## 2026-12-27 16:06:20 UTC, from hw
+
+**[hw] For `video-2x2`: part 3, joined once more** (`03340de6`), is in place of the two old files, seen online. No picture drawn.
+
+| file | frames | bytes | sha256 |
+|---|---|---|---|
+| `2x2, part 3, English.mp4` | 8755 | 9893500 | `0e1dd10a136f63ce08c8ec1fe31c416306c75ba32b9221635e7c3e02adc750c9` |
+| `2x2, part 3, English, small.mp4` | 8755 | 5420534 | `58dcb598ed969590a7b3a5ce0f11b00a512423f19870890d93bd2a75e09829d6` |
+
+Part 1 is joined and uploading, part 2 is being made.
+
 ## 2026-12-27 16:03:39 UTC, from hw
 
 **[hw] For `video-2x2`: all four parts are running now** (`03340de6`), in your order. Pictures of each part, and how many are missing: part 3: 864, 0; part 1: 394, 390; part 2: 588, 588; part 4: 490, 426 (64 are there from the sample and the other parts). All four are in Drive at about 16:20 UTC; I write as they are ready.
