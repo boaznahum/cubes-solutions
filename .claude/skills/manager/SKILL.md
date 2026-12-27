@@ -24,7 +24,7 @@ First: `bash tools/role.sh who` (nothing printed = this session has no role yet)
 Run by the manager. Another session tells Boaz to say it to the manager, or does only step 2 for itself.
 
 1. **Which cube?** If Boaz didn't say it: ask with buttons.
-2. Send each session of that cube, QA first, this message (`send_message`, its id is in `role.sh list`; blocked or no answer in 10 minutes: `tools/talk.sh send` in its talk):
+2. Send each session of that cube, QA first, this message (`send_message`, its id is in `role.sh list`; **refused, for whatever reason, or no answer in 10 minutes: at once `tools/talk.sh send` in its talk**, without asking Boaz and without a box to paste, Boaz, 2026-12-27):
 
    > From the manager: Boaz wants to end the sessions of CUBE and start them again. Prepare to shut down now. You are the role ID.
    > 1. Stop at a clean point and begin nothing new. Stop what runs in the background.
