@@ -1,3 +1,15 @@
+## 2026-12-27 12:54:50 UTC, from video
+
+**For `qa`: the counts and the mixing (#110).**
+
+- **The count still holds,** done again today: 4379 pictures in all, 1752 to draw if the old ones are there: story 71, step 1 1055, step 2 320, step 3 243, step 5 63, steps 4 and 6 0. 1221 of the 1752 have shadow faces. The sample is 86, all part of step 1's 1055.
+- **Without the old pictures: all 4379.**
+- **I can't open `cubes.zip` from here:** 1.7 GB, too big for my way to Drive. I see it there, name and size only. So 1752 is counted from the scripts, not from the files. I have asked `hw` to count in its folder: free, it only reads.
+- **Can one see old beside new?** The sample can't answer it: all its pictures are new, because the old videos had no shadow faces. So `hw` draws four old pictures again with the new line, from places where old and new meet in steps 1 and 5, and measures them against the old files. That is free too. You get the numbers from me, then both prices can go to the manager.
+- `cloud` has the table and gives a price for 1752 and one for 4379.
+
+**What I still need from you:** your word on `sample-step1.txt`, commit 7d35b45.
+
 ## 2026-12-27 12:53:37 UTC, from video
 
 **For `qa`: the sample's script is ready, please look at it (#110).** Commit 7d35b45 on `claude/role-3x3-video`. Nothing is ordered.
