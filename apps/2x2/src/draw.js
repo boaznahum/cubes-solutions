@@ -66,10 +66,15 @@ export class Drawing {
     if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); }
     const shown = id => (grey[id] ? 'grey' : cube.colours[id]);
     const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
-    const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.globalAlpha = 1; };
+    const layer = draw => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); };
     g.clearRect(0, 0, w, h);
-    if (!this.small) layer(() => floating(S, shown, turning ? [] : M), turning ? .3 : 1);          // the floating faces wait until the turn is over
-    layer(() => solid(S, shown, M, turning, turning && PLACES.find(p => cube.piece(p) === CORE)), 1);
+    if (!this.small && !turning) layer(() => floating(S, shown, M));
+    else if (!this.small) {                                           // the floating faces wait until the turn is over, pale: drawn once, then kept
+      const key = [w, h, ...CELLS.map(shown)].join();
+      if (this.kept?.key !== key) { const el = this.kept?.el || document.createElement('canvas'); el.width = w; el.height = h; S.start(w, h, this.s, this.ox, this.oy); floating(S, shown, []); el.getContext('2d').drawImage(S.el, 0, 0, w, h, 0, 0, w, h); this.kept = { key, el }; }
+      g.globalAlpha = .3; g.drawImage(this.kept.el, 0, 0); g.globalAlpha = 1;
+    }
+    layer(() => solid(S, shown, M, turning, turning && PLACES.find(p => cube.piece(p) === CORE)));
     if (this.small) return;
     if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;

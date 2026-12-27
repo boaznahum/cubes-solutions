@@ -51,7 +51,7 @@ const piece = (x, y, z) => Math.max(joined(outline(x, y), slab(z, GAP / 2), INNE
 const plate = (x, y, z) => joined(outline(x, y), slab(z, 1 - THICK), INNER);
 /** The net of such a shape. It has no hollows, so each point is found on a straight line from its middle. low: where it begins in z. */
 function net(far, low = 0) {
-  const line = [0, .004, .009, .014, .019, .024, .035, .05, .07, .09, .11, .13, .15, .17, .19, .21, .23, .25, .27, .3, .6, .9, .915, .93, .945, .96, .972, .977, .982, .987, .992, .996, 1], n = line.length;
+  const line = [0, .006, .014, .024, .045, .08, .115, .15, .185, .22, .25, .28, .9, .925, .95, .97, .98, .99, 1], n = line.length;
   const mid = [.5, .5, (1 + low) / 2], half = [.5, .5, (1 - low) / 2], V = [], e = 1e-3;
   for (let a = 0; a < 3; a++) for (const s of [0, 1]) {
     const grid = line.map(u => line.map(v => {
@@ -138,7 +138,9 @@ export function scene() {
 
 /** The piece from 0 to 1 is mirrored to its place; for a square, z of the net is the way that it looks. */
 const mirrored = id => { const n = SPIN[id], k = n.findIndex(Boolean), m = Array(9).fill(0); [(k + 1) % 3, (k + 2) % 3, k].forEach((axis, i) => { m[i * 3 + axis] = Math.sign(PLACE[id][axis]); }); return m; };
-const AXES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], WHERE = Object.fromEntries(PLACES.map(p => [p, squares(p)]));
+const AXES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], near = p => PLACE[squares(p)[0]].reduce((a, b) => a + b);
+const WHERE = Object.fromEntries([...PLACES].sort((a, b) => near(b) - near(a)).map(p => [p, squares(p)]));      // the nearest first: what is behind it needs no light
+
 const outlined = (S, m, id, how) => { for (const [mesh, colour] of [['line', 'line'], ['frame', m.colour]]) S.put(mesh, LIN[colour], { ...how, alpha: m.alpha ?? 1, plain: true }); };
 
 /** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the layer;
