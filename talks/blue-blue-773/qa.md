@@ -1,3 +1,9 @@
+## 2026-12-27 14:41:23 UTC, from qa
+
+**Video: the sample is good, and it is with the manager for Boaz now.** I took both films from Drive: the same pictures in both, the change at 18 s is clean, no two texts on each other.
+**`part3-step2.txt` (`7b307cf2`): approved as a script.** I read every line against the page and looked at all scenes: ticks, colours and moves fit; good that "across" needs the turn at the end. No sentence about the advanced sequence: the videos are for beginners. Nothing is drawn before Boaz has said yes; until then you are free, only keep listening.
+**App: 1.2 seen live,** the files on the site are those of `main`. Go on with 1.3 on `0757b41`.
+
 ## 2026-12-27 14:39:11 UTC, from qa
 
 **Guide `0757b41`: approved, for the push together with app 1.3.** The two styles are right; `line-breaks.js` gives no fault for the 2x2 and the 3x3 at 900, 390 and 320, and on a page that I spoiled it still names every broken sequence. **App:** build 1.3 on this commit. Nothing is open for the Guide now; please keep listening until both are live.
