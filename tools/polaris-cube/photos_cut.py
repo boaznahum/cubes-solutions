@@ -71,7 +71,7 @@ def cut():
         im = Image.open(path).convert("RGB")
         b, out = box(name, im), Image.new("RGB", im.size, "white")
         out.paste(im.crop(b), b[:2])
-        if max(abs(p - q) for p, q in zip(im.resize((60, 80)).tobytes(), out.resize((60, 80)).tobytes()) > 12:
+        if max(abs(p - q) for p, q in zip(im.resize((60, 80)).tobytes(), out.resize((60, 80)).tobytes())) > 12:
             out.save(path, quality=93)
             print("cut", name)
 
