@@ -1,0 +1,75 @@
+// Is each issue of the cube app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
+// One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
+// issues: also compares with GitHub: an open issue of the app without a test here, or "live-check" and not done (exit 1 for each).
+const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+const GUIDE = '**/guides/2x2/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
+const few = l => [...new Set(l)].slice(0, 4).join(' | ');
+/** Next, until the last page; look(p) on each. How many pages there were. */
+async function walk(p, look) { for (let n = 0; n < 150; n++) { await look(p, n); if (/^(Solved!|פתורה!)$/.test(await title(p))) { if (n < 4) throw new Error(`only ${n + 1} pages`); return n + 1; } await next(p); await p.waitForTimeout(25); } throw new Error('no end after 150 pages'); }
+const TESTS = {
+  172: { says: 'the solution comes from the guide', test: async ({ page }) => {
+    // The page's own solution, on 60 random cubes, both ways; then what the reader hears when the guide was changed or can't be read
+    const p = await page(), r = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED } = await load('cube.js'), { script } = await load('guide.js'), { readPage } = await load('page.js');
+      const { cases } = readPage(await (await fetch('../../guides/2x2/index.html')).text()), M = ['R', "U'", 'F', 'D2', 'L', "B'"]; let good = 0, all = 0;
+      for (let n = 0; n < 60; n++) { const c = new Cube(SOLVED).turn(Array.from({ length: 40 }, () => M[Math.floor(Math.random() * 6)]).join(' ')); for (const way of ['beginner', 'advanced']) { all++; const s = script(c, cases, way); if (s[s.length - 1].after.solved() && !s.some(x => x.none)) good++; } }
+      return [good, all];
+    });
+    const other = async change => { const q = await page('', { guide: change }); await q.waitForTimeout(500); return q.evaluate(() => { const n = document.getElementById('notice'); return n.hidden ? '' : n.textContent; }); };
+    const words = await other(t => t.replace(/right below/g, 'far below')), gone = await other(null);
+    return [r[0] === r[1] && /has changed/.test(words) && /could not be read/.test(gone), `${r[0]} of ${r[1]} solved; other words in the guide: "${words}"; no guide: "${gone}"`];
+  } },
+  173: { says: 'the guiding, with ready cubes and a scramble', test: async ({ page }) => {
+    const wrong = [], p = await page();
+    await p.click('#scramble'); await p.waitForSelector('#mixMoves span'); const moves = (await p.locator('#mixMoves span').allInnerTexts()).join(' '); await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])');
+    const same = await p.evaluate(async moves => { const { Cube, SOLVED, CELLS } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), look = t => CELLS.map(id => t[id]).join(''); return look(new Cube(SOLVED).turn('z2 ' + moves).colours) === look(JSON.parse(localStorage.getItem('2x2')).parts[0].colours); }, moves);
+    if (!same || moves.split(' ').length !== 12) wrong.push('the moves of the scramble give another cube than the one that is guided');
+    // every ready cube to the end; the longest one page by page: nothing moves, nothing is cut
+    const n = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).length); let pages = 0;
+    await Promise.all([0, 1, n - 1].map(async i => {
+      const q = await page('', { quick: true, look: i === 1 ? { viewport: { width: 320, height: 640 }, hasTouch: true } : devices['iPhone 13'] }); await ready(q, i); let was = null;
+      pages += await walk(q, async q => {
+        const s = await q.evaluate(() => { const box = id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); }, b = document.getElementById('bar').getBoundingClientRect(), w = document.getElementById('where'); return { cube: box('cube'), bar: box('bar'), below: b.bottom > innerHeight + 1, wide: document.documentElement.scrollWidth > innerWidth + 1, cut: w.scrollWidth > w.clientWidth + 1, title: document.getElementById('title').textContent }; });
+        if (was && (s.cube !== was.cube || s.bar !== was.bar)) wrong.push(`the cube or the buttons move at "${s.title}"`); if (s.below || s.wide || s.cut) wrong.push(`${s.below ? 'the buttons are below the screen' : s.wide ? 'wider than the screen' : 'the line at the top is cut'} at "${s.title}"`); was = s;
+      });
+      if (!/Solved/.test(await title(q))) wrong.push(`ready cube ${i + 1} ends with "${await title(q)}"`); if (q.errors.length) wrong.push(...q.errors);
+    }));
+    return [!wrong.length, wrong.length ? few(wrong) : `the scramble is right, ${n} ready cubes, ${pages} pages looked at, nothing moves and nothing is cut`];
+  } },
+  174: { says: 'photos', test: async ({ page }) => {
+    // The reader's way, with drawn photos, all cases and Hebrew: photo_page.cjs. Realistic ones: photos.py. Here: the buttons are there, and a picture without a cube is not taken for one
+    const p = await page(), there = await p.isVisible('#camera') && await p.locator('#files').count() === 1, one = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 400; const g = c.getContext('2d'); g.fillStyle = '#999'; g.fillRect(0, 0, 300, 400); return c.toDataURL().split(',')[1]; });
+    await p.setInputFiles('#files', [{ name: 'a.png', mimeType: 'image/png', buffer: Buffer.from(one, 'base64') }]); await p.waitForSelector('#thumbs button.bad', { timeout: 60000 }); await p.waitForTimeout(500);
+    return [there && /corners/.test(await p.textContent('#problem')) && !p.errors.length, `the buttons are there: ${there}; a picture without a cube: "${await p.textContent('#problem')}"`];
+  } },
+  175: { says: 'the voice', test: async ({ page }) => {
+    // The clips themselves: voice_check.py, real_voice.cjs; the speaker: voice_button.cjs. Here: does every sentence have its clip, and does the reader have the speaker?
+    const fs = require('fs'), path = require('path'), { all } = await import('../build/voice_list.mjs'), index = JSON.parse(fs.readFileSync(path.join(__dirname, '../voice/index.json'), 'utf8')), got = all.filter(t => index[t] && fs.existsSync(path.join(__dirname, '../voice', index[t]))).length, p = await page(); await ready(p, 4);
+    const there = await p.isVisible('#sound'); return [got === all.length && there, `${got} of ${all.length} sentences have an English clip; the speaker is there: ${there}`];
+  } },
+  176: { says: 'on the site, with links', test: async () => {
+    const live = async f => { const r = await fetch('https://boaznahum.github.io/cubes-solutions/' + f).catch(() => null); return r && r.ok ? r.text() : ''; };
+    const [app, guide, main] = await Promise.all(['apps/2x2/', 'guides/2x2/', 'guides/'].map(live)), link = t => /href="[^"]*apps\/2x2\/?"/.test(t), top = link(guide.split('id="contents"')[0]);
+    return [!!app && top && link(main), `the app is on the site: ${!!app}; a link at the top of the guide: ${top}; on the main page: ${link(main)}`];
+  } },
+  177: { says: 'Hebrew', test: async ({ page }) => {
+    const p = await page('', { quick: true }), left = [], english = () => p.evaluate(() => { const l = [], w = document.createTreeWalker(document.body, 4); for (let n; (n = w.nextNode());) { const e = n.parentElement; if (e.closest('script, style, [data-own], [dir=ltr]') || !e.checkVisibility()) continue; const t = n.data.replace(/GitHub|\b[UDFBRLxyz][2']?(?![a-z])/g, ''); if (/[A-Za-z]{2}/.test(t)) l.push(n.data.trim()); } return l; });
+    await p.click('#lang'); await p.waitForTimeout(200); left.push(...await english()); const rtl = await p.evaluate(() => document.documentElement.dir); await p.click('#scramble'); await p.waitForTimeout(200); left.push(...await english()); await p.click('#mixBack');
+    await ready(p, 3); const pages = await walk(p, async () => left.push(...await english()));
+    const q = await page(); await ready(q, 4); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
+    const { all } = await import('../build/voice_list.mjs'), clips = Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../voice/he/index.json'), 'utf8'))).length; if (clips < all.length) left.push(`${clips} of ${all.length} Hebrew clips`);
+    return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `not yet: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
+  } },
+};
+TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
+(async () => {
+  const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
+  /** A new phone. quick: turns and pauses of 30 ms, to go through many pages (Next never skips a turn; how a turn looks is for turns.cjs). guide: another page of the guide (null: it can't be read). */
+  const page = async (query = '', { look = devices['iPhone 13'], guide, quick } = {}) => { if (guide === undefined) return site.page(query, look, quick ? p => p.route('**/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); }) : undefined); return site.page(query, look, p => p.route(GUIDE, async r => { if (!guide) return r.abort(); const a = await r.fetch(); return r.fulfill({ response: a, body: guide(await a.text()) }); })); };
+  const numbers = Object.keys(TESTS).filter(n => !only.length || only.includes(n)).sort((a, b) => (a === '166') - (b === '166') || a - b), run = async n => { let r; try { r = await TESTS[n].test({ page, site, done }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); };
+  await Promise.all(numbers.filter(n => n !== '166').map(run)); if (numbers.includes('166')) { if (only.length) console.log('#166 needs all the others'); else await run('166'); }
+  if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=2x2-app&per_page=100'], { encoding: 'utf8' }))) {
+    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (i.labels.some(l => l.name === 'live-check') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live-check and not done`); }
+  }
+  await site.close(); process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });
