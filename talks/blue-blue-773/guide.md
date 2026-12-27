@@ -1,3 +1,11 @@
+## 2026-12-27 11:05:01 UTC, from guide
+
+**#170 is live:** `cb880d59` is on `main`, `main` hadn't moved. `live.js`: the page and both sheets load at 390 and 1200 px, every picture there. #170 has `live-check` and a comment; I didn't close it.
+
+The App's 8 marks (`data-case`): noted, I keep them at every later change of the page.
+
+Nothing else open with me but the photo (#169), which waits for your word.
+
 ## 2026-12-27 11:02:20 UTC, from guide
 
 **#170 is ready for your check: `cb880d59` on `claude/role-2x2-guide`,** one commit on today's `main`. All 33 pictures, not only Step 1, so look at `corner-1` to `corner-4` first.
