@@ -34,10 +34,10 @@ ROWS = {
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "Leads 1.4 and the photo test. Your six photos are good: exactly one cube fits them.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "1.4 is approved. Tests entering a cube by hand, for 1.5. Then the reader for your photos.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("work", "The parity is written and approved. Now it puts your photo of the solved cube at the top of the page.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.4 is in its last tests: the parity, and a louder English voice. Your six photos: the app finds no side in them yet, a better finder is in work. Then: entering a cube by hand.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("blocked", "Blocked by your yes to the sample video, English and Hebrew: it is in your queue. Then it makes the four parts.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "1.4 is on its way to the site: the parity, and a louder English voice. Entering a cube by hand works already, it comes as 1.5 after the tests.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "You said yes to the sample: it makes the four parts now, in English. The Hebrew waits for your review of the 3x3 videos.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -46,8 +46,8 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Starts the steps of the app, and the numbers under the pictures of the guide. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("work", "A number under each picture. Then it looks at all 29 pictures itself and repairs plain faults.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
+        ("work", "Checks the repaired pictures of the guide, and leads the steps of the app. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "The numbers are on the site, Figure 1 to 29. Repairs Figures 10, 13, 14, 20 and 22: white pieces had turned grey.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
         ("work", "You said go: now it gets its steps, with voice, all drawn from the model and nothing from the pictures of the guide. Live now is 0.4, only a cube to turn.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
@@ -100,21 +100,16 @@ OLD = [
     ("Test cube video", "26 December. A test.", "session_01YRgLpYoK5eNTstcSD1bCHc"),
 ]
 
-# what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write)
-DO = {
-    "session_01YRgLpavZiEwDeyjpSEXBTu": (
-        "2x2 video: is the sample right?",
-        "Watch both, 26 seconds each: one corner of Step 3. Listen to the voices, most of all the Hebrew.",
-        ["2x2 sample, English", "2x2 sample, Hebrew"],
-        "“2x2 sample yes”, or what to change. After your yes the four parts of the video are made."),
-}
+# what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
+# "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
+DO = {}
 
 TODO = [
-    ("Look at the pictures of the Polaris guide", "When they have numbers, I tell you. Then only write the numbers of the broken ones. The app goes on without it.", SITE + "guides/polaris-cube/"),
+    ("Look at the pictures of the Polaris guide", "They have numbers now, 1 to 29. Write only the number and what is wrong, like: Figure 7, stain. No need for 10, 13, 14, 20, 22 and 29: known already.", SITE + "guides/polaris-cube/"),
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
     ("Review the apps", "New versions: 3x3 1.15, 2x2 1.3, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: one pending, five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one notification, five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked", "you": "For you", "archived": "Archived", "closed": "Closed"}

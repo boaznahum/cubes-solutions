@@ -24,6 +24,7 @@ code { padding: 1px 5px; }
 pre { padding: 12px 14px; overflow-x: auto; font-size: 1.05rem; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95rem; }
 th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+@media (max-width: 400px) { table.tight { font-size: .85rem; } .tight th, .tight td { padding: 6px 4px; } }   /* four columns on a small phone */
 th { color: var(--muted); font-weight: 600; }
 figure { margin: 20px 0; }
 figure img { width: 100%; height: auto; display: block; }
