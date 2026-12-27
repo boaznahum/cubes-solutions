@@ -13,8 +13,8 @@ STAMP = "27 December, 16:14"
 CHAT = "https://claude.ai/code/"
 SITE = "https://boaznahum.github.io/cubes-solutions/"
 
-# cube: (QA, Guide, App, Video), each one (state, what it does now, session id); "you" also needs the page that Boaz
-# must open: a "For you" is always a link to it (Boaz, 2026-12-27)
+# cube: (QA, Guide, App, Video), each one (state, what it does now, session id); "you" also needs the page to
+# review. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
         ("work", "Tests app 1.15 and checks the finished videos, one part after the other. Part 1 is checked.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
@@ -71,17 +71,17 @@ e = html.escape
 
 def sticker(role, cube, state, text, sid, url=""):
     inner = f"<b>{role}</b><span>{WORD[state]}</span>"
-    to = url or (sid and CHAT + sid)
-    does = "open what waits for you" if url else "open the chat"
-    return (f'<a class="s {state}" href="{to}" aria-label="{e(cube)} {role}: {WORD[state]}, {does}">{inner}</a>'
-            if to else f'<div class="s {state}">{inner}</div>')
+    return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, open the chat">{inner}</a>'
+            if sid else f'<div class="s {state}">{inner}</div>')
 
 
 def row(name, state, text, sid, url=""):
-    assert url or state != "you", f"{name}: a 'For you' needs its link"
-    tag = f'<a class="tag {state}" href="{url}">{WORD[state]}</a>' if url else f'<span class="tag {state}">{WORD[state]}</span>'
+    assert sid and url or state != "you", f"{name}: a 'For you' needs its chat and its page"
+    tag = (f'<a class="tag you" href="{CHAT}{sid}" aria-label="For you: open the chat of {e(name)}">For you</a>' if state == "you"
+           else f'<span class="tag {state}">{WORD[state]}</span>')
     chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid else ""
-    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}</p>{chat}</li>'
+    what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
+    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{chat}</li>'
 
 
 def page():
@@ -123,11 +123,12 @@ main{{padding-top:32px;padding-bottom:48px;display:grid;grid-template-columns:re
 main li{{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}}
 main li p{{grid-column:1/-1;color:var(--soft)}}
 .tag{{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:500}}
+main p a{{color:var(--link)}}.s.you span,a.tag{{text-decoration:underline;text-underline-offset:3px}}
 a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;padding:0 12px;color:#fff}}
 .open{{grid-column:3;grid-row:1;color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-size:15px}}
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} wait, {n['you']} need you, {n['closed']} are closed. Tap a red sticker to open what waits for you, any other to open its chat. This page doesn't change by itself: ask the manager for a new one.</p></header>
+<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} wait, {n['you']} need you, {n['closed']} are closed. Tap a sticker to open the chat of its session. This page doesn't change by itself: ask the manager for a new one.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
 <main>{lists}</main>
