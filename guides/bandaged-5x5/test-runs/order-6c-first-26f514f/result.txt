@@ -1,0 +1,4 @@
+order 1 (6a, 6b, 6c): 1000 cubes: solved 1000 | turns mean 491.9 | parity in 6b: 523
+order 2 (6c, 6a, 6b (+ 6c again)): 1000 cubes: solved 1000 | turns mean 554.4 | parity in 6b: 523
+   6c twice: 523 cubes (523 of them with parity); the second 6c costs 124.0 turns on those cubes = 64.9 a cube over all cubes, 124.0 a cube over the parity cubes
+   cubes solved in both orders (1000): turns mean 491.9 (order 1) vs 554.4 (order 2)

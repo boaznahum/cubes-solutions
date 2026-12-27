@@ -91,7 +91,7 @@ cd guides/centre-orientation && python3 model.py && python3 figures.py
 cd guides/polaris-cube && python3 model.py && python3 figures.py
 cd guides/void-cube && python3 model.py && python3 figures.py
 cd guides/beginner-3x3 && python3 model.py && python3 figures.py
-cd guides/2x2 && python3 model.py && python3 figures.py
+cd guides/2x2 && python3 model.py && python3 ../../tools/2x2/real3d_guide.py   # not figures.py: it puts the drawn cubes back
 cd guides/void-cube-pyraminx && python3 model.py && python3 figures.py
 cd guides/skewb && python3 model.py && python3 figures.py
 cd guides/shengshou-five-axis-5x5 && python3 model.py && python3 figures.py
