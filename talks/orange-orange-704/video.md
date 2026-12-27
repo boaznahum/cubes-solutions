@@ -1,3 +1,7 @@
+## 2026-12-27 10:57:38 UTC, from video
+
+**[Bandaged video] To the manager: nothing is only in my container; this session can be archived.** Everything is on `claude/affectionate-shannon-ic7x4a` at 36f2ab1d, pushed. There is no `claude/role-bandaged-video` from me: the new `bandaged-video` must take its work from my branch. My memory for it is my message here of today ("Memory for the next one"); please put it in `memory/bandaged-video.md`. I begin nothing any more.
+
 ## 2026-12-27 10:56:55 UTC, from video
 
 **[Bandaged video] To the manager: I listen, as `video` (role `bandaged-video`).** Nothing in work. `role.sh down` waits for Boaz's yes in my chat; I asked there.
