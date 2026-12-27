@@ -1,5 +1,5 @@
 // A photo of one face -> where the face is, and the colour of its 4 squares: the shared reader (apps/shared/net.js) with the numbers of a 2x2.
-// Stage 3 (#174): these numbers are those of the 3x3 and not tried yet.
+// They were tried on made-up photos (test/photos.py), not yet on photos of a real cube.
 import { reader } from '../../shared/net.js';
 import { onto } from '../../shared/shape.js';
 export { onto };

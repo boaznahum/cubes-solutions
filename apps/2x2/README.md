@@ -32,6 +32,7 @@ A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides 
 | `node test/hebrew.mjs`, `node build/bank.mjs check` | nothing is left in English; the ready cubes |
 | `node test/assemble.mjs 300` | six faces with plain colours: the true cube is found, and as many as fit; a twisted corner, one face twice, a layer turned |
 | `python3 test/make_photos.py DIR 0 14`, then `python3 test/photos.py DIR` (`uneven`, `shapes`, `mixed`) | realistic made-up photos (Blender: `pip install bpy`), read in other light, turned, small, blurred. After every change of the reader |
+| `node test/hold.mjs` | the photo in "Which one is your cube?" says how to hold the cube, or the page says that it does not |
 | `node test/photo_page.cjs - ` | the photos on the page: the check, the question with the reader's own photo, a doubled photo |
 | `node test/browser.cjs -` (`PART=1`, `2`, `3` at the same time) | the page on a phone: everything on one screen, Pause, reload, small and big screens |
 | `bash test/pages.sh DIR` | the buttons ">>" and next step, the pace and the rolling text, a picture that the phone takes away |

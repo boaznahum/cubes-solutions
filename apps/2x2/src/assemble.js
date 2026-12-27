@@ -90,7 +90,15 @@ function nearness(a, b) {
   const [A, B] = [a, b].map(f => PLACE.map(i => linear(f.squares[i]).map(v => Math.max(v, .004))));
   return Math.min(...TURNS.map(w => { const pairs = TURNS.map(k => [A[k], B[(k + w) % 4]]), log = [0, 1, 2].map(k => mid(pairs.map(([x, y]) => Math.log(x[k] / y[k])))), all = (log[0] + log[1] + log[2]) / 3, g = log.map(v => Math.exp(all + Math.max(-LAMPS, Math.min(LAMPS, v - all)))); return pairs.reduce((s, [x, y]) => s + far(labOf(x), labOf(y.map((v, k) => v * g[k]))), 0) / 4; }));
 }
-/** faces: six of readFace(). {cubes, unsures: for each cube its squares that were hard to read, moved, solvable, cost, bend};
+/** Which photo says how to hold the cube, when more than one cube fits (they all have the same six faces): the first whose face looks different at every turn and is there once. clear: 'yes'; 'half': it looks the same after half a turn; 'no': after any turn, or the face is there twice. */
+export function holding(read) {
+  const face = p => TURNS.map(k => read[p * 4 + PLACE[k]]), like = (a, b, w) => TURNS.every(k => a[k] === b[(k + w) % 4]), clear = FACES.map((_, p) => {
+    const a = face(p); if (FACES.some((__, q) => q !== p && TURNS.some(w => like(a, face(q), w))) || like(a, a, 1)) return 'no'; return like(a, a, 2) ? 'half' : 'yes'; });
+  for (const c of ['yes', 'half', 'no']) if (clear.includes(c)) return { photo: clear.indexOf(c), clear: c };
+}
+/** The cube held with the face of this photo in front, as it was taken. */
+const inFront = (c, read, p) => HOLDS.map(m => c.copy().turn(m)).find(t => RING.every((k, i) => t.colours['F' + k] === CS[read[p * 4 + PLACE[i]]]));
+/** faces: six of readFace(). {cubes, front: the photo whose face is in front, see holding(), unsures: for each cube its squares that were hard to read, moved, solvable, cost, bend};
  *  or {error: 'twice', photos: these two show one face}, 'moved': the colours are plain, and yet no cube is like that, 'fit': the photos that are the least clear. */
 export function assemble(faces) {
   const all = readings(faces, 12), look = (l, cap) => l.map(r => { const t = together(r.d, cap); return t && { ...t, d: r.d, worth: r.cost + 3 * t.bend + (t.solvable ? 0 : 25) }; }).filter(Boolean).sort((a, b) => a.worth - b.worth);
@@ -101,9 +109,10 @@ export function assemble(faces) {
     const { d, cost } = all[0], bad = faces.map((_, i) => Math.max(...d.slice(i * 4, i * 4 + 4).map(r => Math.min(...r)))), most = Math.max(...bad); return most < 14 ? { error: 'moved', photos: [], cost } : { error: 'fit', photos: bad.map((v, i) => (v > most * .7 ? i : -1)).filter(i => i >= 0), cost };
   }
   const f = found[0], hard = f.d.map((r, i) => { const mine = r[f.read[i]]; return mine > 24 || r.some((v, c) => c !== f.read[i] && v < mine + 6); });
+  const front = f.cubes.length > 1 ? holding(f.read) : { photo: 0, clear: 'yes' }; if (front.photo) f.cubes = f.cubes.map(c => inFront(c, f.read, front.photo));
   // where each square of the cube is in the photos: by its reading, face by face
   const unsures = f.cubes.map(c => CELLS.filter(id => { const face = FACES.map(g => RING.map(k => CS.indexOf(c.colours[g + k]))), g = FACES.indexOf(id[0]), k = RING.indexOf(id.slice(1)); return faces.some((_, p) => TURNS.some(w => TURNS.every(n => f.read[p * 4 + PLACE[(n + w) % 4]] === face[g][n]) && hard[p * 4 + PLACE[(k + w) % 4]])); }));
-  return { cubes: f.cubes, unsures, unsure: unsures[0], moved: [], shine, solvable: f.solvable, cost: f.cost, bend: f.bend, gap: f.gap, read: f.read.map(c => CS[c]).join('') };
+  return { cubes: f.cubes, front, unsures, unsure: unsures[0], moved: [], shine, solvable: f.solvable, cost: f.cost, bend: f.bend, gap: f.gap, read: f.read.map(c => CS[c]).join('') };
 }
 /** What each photo shows by itself, row by row: for the tests. */
 export const seen = faces => { const { by } = readings(faces, 1)[0]; return faces.map((_, i) => by.slice(i * 4, i * 4 + 4).map(c => CS[c]).join('')); };

@@ -91,25 +91,25 @@ async function look() {
     return tell(`The six photos don't fit together.${r.photos.length ? ' The red ones fit least: tap them, remove them, and take them again.' : ''} Look that no lamp or window shines on the face, and that no layer was turned between the photos.`);
   }
   tell('');
-  const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsure, r.moved, null, only) : which(r.cubes, r.unsures)); onward();
+  const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsure, r.moved, null, only) : which(r.cubes, r.unsures, r.front)); onward();
 }
-/** The photos fit more than one cube: the reader chooses, the app never does (Boaz, issue 58). No face has a name on a 2x2, so the reader's own first photo says how to hold it: every cube here has that face in front, as it was taken.
+/** The photos fit more than one cube: the reader chooses, the app never does (Boaz, issue 58). No face has a name on a 2x2, so one of the reader's own photos says how to hold it: every cube here has that face in front, as it was taken.
  *  Up to four cubes: all of them, whole. More: first what the top can be, then the right side too, held the same all the time, until so few are left. */
 const LOOKS = ['UF', 'UFR'];
-const fitting = none({ screen: name => screen(name), hold: () => T('the face of your first photo in front, just as in the photo'), fresh: () => newPhotos() });
+const fitting = none({ screen: name => screen(name), hold: () => T('the face of your photo in front, just as in the photo'), fresh: () => newPhotos() });
 /** The face in a photo, cut out as it was taken. */
 function cutOut(p) {
   const c = $('whichPhoto'), g = c.getContext('2d'), [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
   c.width = c.height = 240; g.drawImage(p.small, mid(x) - wide / 2, mid(y) - wide / 2, wide, wide, 0, 0, 240, 240);
 }
-function which(cubes, hard) {
+function which(cubes, hard, front) {
   const all = cubes.map((c, i) => ({ c, hard: hard[i], note: {} })), photosAgain = () => screen('photos');
   const ask = (left, n, back) => {
     if (left.length === 1) return check(left[0].c, left[0].hard, [], back, left[0].note);
     const few = left.length < 5 || n >= LOOKS.length, seen = few ? 'UFRLBD' : LOOKS[n], looks = new Map();
     for (const o of left) { const k = CELLS.filter(id => seen.includes(id[0])).map(id => o.c.colours[id]).join(''); looks.has(k) ? looks.get(k).of.push(o) : looks.set(k, { c: o.c, of: [o] }); }
     if (looks.size === 1) return ask(left, n + 1, back);
-    screen('which'); cutOut(photos[0]); $('whichHold').textContent = T(n ? 'Hold it as before, with this face in front. Which one is yours?' : 'Hold the cube with this face in front, just as in your photo. Which one is yours?');
+    screen('which'); cutOut(photos[front.photo]); $('whichHold').textContent = T(n ? 'Hold it as before, with this face in front. Which one is yours?' : 'Hold the cube with this face in front, just as in your photo. Which one is yours?') + (front.clear === 'yes' ? '' : ' ' + T(front.clear === 'half' ? 'This face looks the same when you turn it. If none fits, turn the cube half round.' : 'You can hold this face in more than one way. If none fits, turn the cube until it looks like the photo again.'));
     const box = $('cubes'), across = looks.size < 5 ? 2 : looks.size > 9 ? 4 : 3; box.style.setProperty('--n', across); box.style.setProperty('--rows', Math.ceil(looks.size / across)); box.style.setProperty('--high', few ? 1.02 : 1.12);
     box.replaceChildren(...[...looks.values()].map(({ of }, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = few ? 'cube' : ''; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(e); b.onclick = () => ask(of, n + 1, () => ask(left, n, back)); return b; })); $('whichBack').onclick = back;
     const draw = () => [...looks.values()].forEach(({ c }, i) => { const d = new Drawing(box.children[i].firstChild, !few); if (!few) d.matters = (_, __, id) => seen.includes(id[0]); d.show(c); }); draw(); if (fitting()) draw();
