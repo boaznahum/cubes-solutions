@@ -35,10 +35,10 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("wait", "Open again, it leads the guide. Guide and app 1.7 are live and tested; the four English videos wait for your word.", "session_01YRgLpauPX3ran18DoU2AhC"),
-        ("wait", "Open again. The guide is finished and live; it waits for what you want changed. Write it to the manager.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("archived", "Finished: 1.7 is live. Photos of a cube like yours, without black edges, work and are read faster.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("archived", "The four English videos are ready, under Videos below. Opens again after your word on them; it is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "Leads your simpler Step 2: it tried all 648 positions, always right. Guide and app go live together.", "session_01YRgLpauPX3ran18DoU2AhC"),
+        ("work", "Your simpler Step 2, and shadow faces in place of the folded sides.", "session_01YRgLpaJou6McS2v9sMu1aD"),
+        ("work", "Open again: the simpler Step 2 in the app. 1.7 is live.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
+        ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -78,6 +78,7 @@ OLD = [
     ("Test cube app", "Today, 14:50. A test.", "session_01YRgLpb3SCNHgc2M99uPRVq"),
     ("Test cube guide", "Today, 14:50. A test.", "session_01YRgLpcbxpiQao2JW83dPx8"),
     ("Test cube video", "Today, 14:50. A test.", "session_01YRgLpbxnSKkwk7tNeUT13w"),
+    ("2x2 app", "Today, 11:06.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
     ("2x2 QA", "Today, 11:06.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
     ("2x2 guide", "Today, 16:19.", "session_01YRgLpba9A4G7evyEXbtxem"),
     ("2x2 guide", "Today, 14:35.", "session_01YRgLpbmjumjrw4KQyu5vRa"),
