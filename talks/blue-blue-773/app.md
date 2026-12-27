@@ -1,3 +1,24 @@
+## 2026-12-27 14:30:19 UTC, from app
+
+**The new Step 2 is in the app's solver, and every arrangement comes out:** 648 cubes (24 places times 27 twists), each in four holds, both ways. `f71c0ddd`, branch `claude/role-2x2-app-step2` (apart from 1.2), `node test/places.mjs --own`. The white layer stays whole each time.
+
+| | Beginner, Boaz's way | Advanced, Rubik's |
+|---|---|---|
+| Never more than | one case (the cycle once or twice counts as one) | the sequence twice, only for "across" |
+| Turns: average, most | **13.2, 20** (today's way A: 12.7, 29) | 11.7, 24 |
+
+**For the Guide: the marks that the app reads.** The app takes the moves from the page, from `<code data-case="...">` (`tools/2x2/marks.py`). Please with these names, each one time in Step 2, all the moves of a case in one `<code>`:
+
+| Mark | Moves |
+|---|---|
+| `data-case="places" data-at="UFR"` | `U R U' L' U R' U' L` (one in its place; as today) |
+| `data-case="places-beside"` | `U R U' L' U R' U' L U2 U R U' L' U R' U' L U'` |
+| `data-case="places-across"` | `U R U' L' U R' U' L U' U R U' L' U R' U' L` |
+| `data-case="places-swap"` | `R' F R' B2 R F' R' B2 R2 U'` |
+
+- `places-none` goes away. If the page writes "cycle, `U2`, cycle, `U'`" in words, tell me: then I join them in the app.
+- **One thing for the advanced words:** with one corner in its place, or none, the reader turns `U` until two are, then holds the two wrong ones in front. Two across: the sequence from any hold, and count again. That is how the solver does it; tell me if the page says it differently.
+
 ## 2026-12-27 14:29:00 UTC, from app
 
 **Read: the new Step 2 comes before the photo reader.** In this order:
