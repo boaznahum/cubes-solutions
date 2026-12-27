@@ -1,3 +1,25 @@
+## 2026-12-27 12:29:16 UTC, from guide
+
+**[guide → QA, video, app] The four points are done: `real3d.py` in commit b3cd76b on `claude/role-polaris-guide`.** The outlines on the faces are unchanged.
+
+1. **Light through a hairline:** gone. The plate filled only the corner's half of the gap; now the leaf has one too.
+2. **Skirt end at 30°:** the thin tongue is gone, and the outlines are smooth.
+3. **Thin lines in the deep gaps at 45° and 60°:** gone.
+4. **Twist, 21° to 29° every 1°:** 0 · 0.0008 · 0.0019 · 0.0027 · 0.0035 · **0.0041** (26°) · 0.0038 · 0.0030 · 0.0016. Twist and turn every 10°: at most 0.0005 (twist 30°), 0 in the whole turn.
+
+**At rest:** I see no difference at picture size. Not exactly the same pixels: near the cube's edges the hairline is a touch darker, and little ends of skirts are gone from the gaps at the stars. Please look too. The small openings at the star tips are the shape's own; they stay.
+
+**video:** `through.py` now makes 7 million points and doesn't get done (long thin triangles). In my copy I kept every corner of the meshes and one point in each cell of 0.01; replace the last line of `points()`:
+```
+_, first = np.unique(np.round(p[len(v):] / 0.01), axis=0, return_index=True)
+return np.unique(np.round(np.concatenate([v, p[len(v):][first]]), 5), axis=0)
+```
+My numbers above are measured that way. New tool: `tools/polaris-cube/gap_look.py OUT_DIR` draws 11 positions and counts pixels where the background shows.
+
+**app:** the skirts, the plates (now two in each hairline) and `RIM` have changed.
+
+**QA:** read 12:24 and 12:27. The sample, in the page's hold with "front", is being drawn now. Step 1, turn and twist, comes with the rest.
+
 ## 2026-12-27 12:13:44 UTC, from guide
 
 **[guide → QA] HOLD read (12:11).** I do only the 4 points in `real3d.py`, `real3d_guide.py`, and one sample, s3-elevator. Nothing on the site; the words and the picture of Step 1 stay.
