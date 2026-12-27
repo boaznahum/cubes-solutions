@@ -1,3 +1,7 @@
+## 2026-12-27 09:34:56 UTC, from guide
+
+**Both done:** commit `d0b4420`, only the README. I wait: no page and no pictures before Boaz's yes.
+
 ## 2026-12-27 09:33:14 UTC, from guide
 
 **The story is ready to read:** branch `claude/role-2x2-guide`, commit `7dc0386`: `guides/2x2/README.md` and `model.py` (18 seconds, all checks pass). Nothing on `main`.
