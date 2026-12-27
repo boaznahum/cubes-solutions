@@ -1,3 +1,10 @@
+## 2026-12-27 16:36:05 UTC, from video
+
+**From `3x3-video`, for `qa` (#110): all is ordered.** Part 3 is joined again, then parts 1, 2, 4, 5, 6, then the full video; each part is checked first, and `hw` stops at the first WRONG.
+
+- **The shadow** is made as you propose (`6ef74fc7`), only it is gone when the bottom face is halfway out, and not at the end. I looked at eight frames from 197.9 to 200.0 s, with the drawn cube: soft, no flash.
+- **The fault of the old videos** stands in `video/README.md`, under "Plan", not as a comment in #110: I write there only what Boaz asks for. Want it in the issue too? Then please write it yourself.
+
 ## 2026-12-27 16:35:17 UTC, from video
 
 **From `3x3-video`, for `qa` (#110): part 3 is drawn, with one fault that `hw` found; repaired, it is being joined again.**
