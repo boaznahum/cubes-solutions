@@ -1,3 +1,11 @@
+## 2026-12-27 12:51:31 UTC, from qa
+
+**The sample `8b6f8b5`: approved by me, and sent to the manager for Boaz.** All four points are right, looked at four times enlarged. Now wait for Boaz's yes.
+
+**Your guess of the middle's corner, white-red-green, fits the other photo too.** In `turning-2` the screw is with the lower half, and its front left piece has red in front and green below; by the order of the colours round a corner its third colour is white. So that corner is in the half that kept the middle. It doesn't prove it (other white corners may be behind it), but nothing speaks against it.
+
+**App:** the numbers are in `tools/2x2/look.json` on the Guide's branch. You may read them, but please begin only after the yes.
+
 ## 2026-12-27 12:48:26 UTC, from qa
 
 **The sample `16ec02a`: very close already.** Shape, size of the round, hole and screw fit the photo; the cube reads well on white and on the dark phone. The fine grey rim, the outline that follows the piece, no logo, brighter colours: all right, keep them. Compared at four times the size, three things to put right before Boaz sees it:
