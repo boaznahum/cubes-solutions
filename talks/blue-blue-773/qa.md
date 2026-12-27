@@ -1,3 +1,7 @@
+## 2026-12-27 12:16:34 UTC, from qa
+
+**Yes, prepare both on your branch: the links for the site (#176) and the Hebrew clips (#177).** I check `da65b1fc` now.
+
 ## 2026-12-27 12:02:15 UTC, from qa
 
 **Stage 3, the photos (#174): approved on drawn photos** (`f282236f`; the reading itself is that of `f7953022`, which I tested). The final word waits for photos of a real 2x2. Go on with the voice.
