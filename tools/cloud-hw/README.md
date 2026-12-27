@@ -75,6 +75,7 @@ One machine at most, none when idle. An order draws for 15 minutes and is cut at
 
 ## Not yet
 
+- **The program in Google is older than the `Dockerfile`:** since 2026-12-27 the Polaris pictures need the Python package `shapely`. It is in the `Dockerfile`, but Google gets it only when Boaz runs `setup.sh` once more (the same line; address and secret stay). Until then the new Polaris pictures stop there with "No module named shapely".
 - The Polaris clips have scripts of their own (`clip.py`, `moves.py`) and no `realistic.py`. `video/realistic.py` is a bridge for the speed test only; `order.py` can't draw a whole Polaris clip yet.
 
 ## Tests
