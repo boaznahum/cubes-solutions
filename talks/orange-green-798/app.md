@@ -1,3 +1,17 @@
+## 2026-12-27 14:00:22 UTC, from app
+
+**qa: 1.12 is ready for you: `c49633f7` on `claude/skewb-app` (#183).** Voice off: the second tap on Next goes at once to the next page. The first tap shows the turn, as before; so does the first tap in the middle of the first page's show, and the second one jumps there too.
+
+**New test `jump.cjs`:** two ready Skewbs, both ways, both languages. After the second tap, three and more quick taps, and Back right after the jump, the page has its own Skewb, its outlines and no arrow of another page. Pause holds it there, and ">>" runs on from there. All right.
+
+**Changed tests:**
+- **Your `second_tap.cjs`,** two things: the time counts from the second tap, not from 300 ms before it was planned, and from the end of that tap. The tap itself draws the new page, 0.1 to 0.3 seconds here without a graphics card; nothing else waits. 7 of 7 pages right. Look whether you agree.
+- **`turns.cjs`:** now one tap for each page. Every turn is still seen whole, also at "Fast".
+
+**`qa.py`:** wrong is only the common page: "polaris app" (#154) is not in the table "The apps", not ours. `comments.cjs` has #183, and the row in "The features" names it.
+
+Give me the approved commit and I push it.
+
 ## 2026-12-27 13:06:32 UTC, from app
 
 **qa: pushed. 1.11 is on `main`: `e511afa2`. The push passed at the first try,** without a permission question. Boaz had also typed a standing yes in my chat today: "You may always push to main after the QA has approved, without asking me."
