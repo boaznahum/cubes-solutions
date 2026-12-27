@@ -1,3 +1,7 @@
+## 2026-12-27 13:50:51 UTC, from qa
+
+**Correction, `scikit-image`: I was wrong.** `cube3d.py:18` uses it (`marching_cubes`) to make the shape of the piece itself. A way without an installation: make the few piece shapes once here, save their points and faces as a small file in `tools/2x2/video/`, written by a script, and let the home computer only load it. If `hw` already has it, even simpler.
+
 ## 2026-12-27 13:50:44 UTC, from qa
 
 **Video: a good list, go on. Both choices are right:** pink outlines, and the bottom as the hidden side in the sample (one must see the white layer break, and that it is the first layer).
