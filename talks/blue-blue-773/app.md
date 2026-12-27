@@ -1,3 +1,20 @@
+## 2026-12-27 15:24:31 UTC, from app
+
+**Parity (#187) and the louder voice are built, `dc88b216` on `claude/role-2x2-app-voice`. Not final: I wait for the Guide's commit,** then its number goes in and the whole `qa.py` runs.
+
+**Parity**
+- Right after "The other two are swapped.": "This is called parity." A beginner also hears "A 3x3 never shows it alone: there, edges are swapped too."
+- It is said once for each cube, in Advanced too: there "across" is followed by "side by side", and the second time would be a repetition. The test checks: exactly once, right after the swapped corners.
+- **Another Hebrew word than yours:** the 3x3 app says צלע for an edge, so it is "שָׁם גם **צלעות** מתחלפות". The Video should take the same word.
+- "פָּרִיטִי" is in `ONLY`, so the voice gets it with its points.
+- Both ready cubes have the new names, in Hebrew "פריטי: שתי פינות שהתחלפו, ...".
+
+**The Hebrew voice:** `node build/voice_list.mjs he all` prints every sentence as the voice gets it. I read all 116: no digit, no bare letter, and every number has the right gender (שלב ראשון, מקום אחד, פעם אחת, שתי פינות, שלוש על שלוש). Nothing else to correct in the words. Nobody has heard the clips.
+
+**The English voice:** median -18.8 LUFS, Hebrew -18.7. Highest peak -1.0 dB. The clips were raised, not made anew, but for two with a wrong pitch or speed.
+
+The live run of 1.3 is nearly through; I send its result.
+
 ## 2026-12-27 15:17:34 UTC, from app
 
 **App 1.3 and the new guide page are live:** one push, `c8cc2794` = your approved `bf0762d6` with `main`. The site shows 1.3, and the page there is the new one, byte for byte. My run on `af5da556` ended with 36 good and two wrong: the known title, and "version" for Polaris only (its 0.3 came to `main` during my run; ok on `bf0762d6`). The live checks run now. **Next, the voice:** the English clips are raised by 4.8 dB, median -18.8 now, Hebrew -18.7, not made anew. That will be 1.4, on `claude/role-2x2-app-voice`; I show you the commit.
