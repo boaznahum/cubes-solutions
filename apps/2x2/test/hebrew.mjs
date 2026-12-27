@@ -34,7 +34,7 @@ for (let k = 0; k < 60; k++) for (const way of ['beginner', 'advanced']) for (co
   if (!s.sequence) see('heading', s.title); if (s.name) see('name', s.name); if (s.sum) see('part', s.sum);
   const [i, name] = STAGES[s.stage] || []; if (i) { see('where', `Step ${i} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of 4 done`}`); see('link', `Step ${i} in the guide`); }
 }
-for (const c of JSON.parse(file('../cubes.json'))) { see('ready cube', c.name); see('about', about(ready(c), cases)); }
+for (const c of JSON.parse(file('../cubes.json'))) { see('ready cube', c.name); for (const way of ['beginner', 'advanced']) see('about', about(ready(c), cases, way)); }
 for (let k = 0; k < 400; k++) { const c = mix(), a = () => CELLS[rnd(24)]; for (let i = rnd(3); i >= 0; i--) { const [x, y] = [a(), a()]; [c.colours[x], c.colours[y]] = rnd(2) ? [c.colours[y], c.colours[x]] : [c.colours[x], 'WYBRGO'[rnd(6)]]; } const r = legal(c.colours); if (!r.ok) see(r.unsolvable ? 'not solvable' : 'wrong cube', r.why + (r.unsolvable ? '' : ' Compare, and tap the wrong squares.')); }
 const c = mix(); for (const moves of ['R U', "F L'"]) { const w = c.copy().turn(moves).colours; for (const [x, y] of [['U22', 'R11'], ['F12', 'U22']]) { const t = { ...w }; [t[x], t[y]] = [t[y], t[x]]; const r = legal(t); if (!r.ok) see('not solvable', r.why); } }
 for (const t of ['Skip to step 2', '6 more to go.', '1 more to go.', 'Reading photo 2 of 6…', 'Photo 3: Found', 'Photo 3: Take it again', 'Cube 2', "IMG_1.HEIC: this browser can't open the photo. Use a JPG or PNG.",

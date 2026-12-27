@@ -4,6 +4,7 @@
     python3 moves.py stars FRAMES_DIR 480 8            # draws the pictures: clip, folder, width, samples
     python3 moves.py stars FRAMES_DIR 480 8 --part 1/3 # only every third picture, to share the work between programs
     python3 moves.py corner FOLDER 960 32 --stills     # only a few pictures: the start, middle and end of each step, a turn in thirds
+    python3 moves.py corner FOLDER --sheet OUT.jpg     # the drawn stills on one picture, with the texts
     python3 moves.py stars FRAMES_DIR --join OUT.mp4   # puts the drawn pictures together, with the texts (Pillow, ffmpeg)
     CUBE_GPU=1 python3 moves.py ...                    # with the NVIDIA card
 
@@ -208,24 +209,48 @@ def draw(clip, folder, width, samples, part=(1, 1), stills=False):
             print(f"picture {i + 1} of {len(poses)}", flush=True)
 
 
-def join(clip, folder, out):
+def picture(folder, number, text):
+    """A drawn picture as it is in the video: on the background, with its text."""
     from PIL import Image, ImageDraw, ImageFont
+    puzzle = Image.open(os.path.join(folder, f"{number:04d}.png"))
+    w, h = puzzle.size
+    image = Image.new("RGB", (w, h), "#F4F3F0")
+    image.paste(puzzle, (0, 0), puzzle)
+    if text:
+        ImageDraw.Draw(image).text((h * 0.05, h * 0.95), text, font=ImageFont.load_default(h / 27), fill="#2b2b2b", anchor="ls")
+    return image
+
+
+def sheet(clip, folder, out, columns=5, width=640):
+    """All drawn stills of a clip on one picture, with their numbers and the texts of the video."""
+    from PIL import Image, ImageDraw
+    texts = {}
+    for number, text in frames(clip)[0]:
+        texts[number] = texts.get(number) or text
+    there = [n for n in texts if os.path.exists(os.path.join(folder, f"{n:04d}.png"))]
+    height = width * 9 // 16
+    whole = Image.new("RGB", (columns * width, -(-len(there) // columns) * height))
+    for i, n in enumerate(there):
+        small = picture(folder, n, texts[n]).resize((width, height), Image.LANCZOS)
+        ImageDraw.Draw(small).text((8, 8), str(n), fill="black", font_size=20)
+        ImageDraw.Draw(small).rectangle((0, 0, width - 1, height - 1), outline="#c8c6c0")
+        whole.paste(small, (i % columns * width, i // columns * height))
+    whole.save(out, quality=88)
+    print(out, len(there), "stills")
+
+
+def join(clip, folder, out):
+    from PIL import Image
     line = frames(clip)[0]
     first = Image.open(os.path.join(folder, "0000.png"))
     w, h = first.size
-    font = ImageFont.load_default(h / 27)
     pipe = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS),
                              "-i", "-", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "15", "-movflags", "+faststart", out],
                             stdin=subprocess.PIPE)
     last = data = None
     for number, text in line:
         if (number, text) != last:
-            image = Image.new("RGB", (w, h), "#F4F3F0")
-            puzzle = Image.open(os.path.join(folder, f"{number:04d}.png"))
-            image.paste(puzzle, (0, 0), puzzle)
-            if text:
-                ImageDraw.Draw(image).text((h * 0.05, h * 0.95), text, font=font, fill="#2b2b2b", anchor="ls")
-            last, data = (number, text), image.tobytes()
+            last, data = (number, text), picture(folder, number, text).tobytes()
         pipe.stdin.write(data)
     pipe.stdin.close()
     assert pipe.wait() == 0, "ffmpeg"
@@ -238,7 +263,9 @@ if __name__ == "__main__":
     for name in CLIPS if not args else args[:1]:
         line, poses = frames(name)
         print(f"{name}: ok, all 78 surfaces as in model.py at {check(name)} rests; {len(line) / FPS:.1f} s, {len(poses)} pictures", flush=True)
-    if "--join" in args:
+    if "--sheet" in args:
+        sheet(args[0], args[1], args[3])
+    elif "--join" in args:
         join(args[0], args[1], args[3])
     elif args:
         k = tuple(map(int, args[args.index("--part") + 1].split("/"))) if "--part" in args else (1, 1)
