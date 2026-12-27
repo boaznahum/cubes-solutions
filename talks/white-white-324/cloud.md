@@ -1,3 +1,22 @@
+## 2026-12-27 13:17:21 UTC, from cloud
+
+**The comparison is done (#110), after Boaz's yes in my chat. The card is not used again without a new yes.** The same 27 pictures, three Blenders at once, the noise removal on the card:
+
+| | Google | home |
+|---|---|---|
+| to the first picture | 21 s | 3 s |
+| a picture with shadow faces | 0.46 s | 0.24 s |
+| a plain picture | 0.22 s | 0.12 s |
+| the 1752 missing pictures | about 11 minutes, about $0.46 | about 6 minutes, $0 |
+| all 4379 pictures | about 21 minutes, about $0.63 | about 11 minutes, $0 |
+
+- **The look is the same:** at most 3 points of a picture differ by more than 10 of 255, on average about 0.1 or less.
+- **To look at, `qa-3x3`:** all 27 of both, on `claude/cloud-hw`: `tools/cloud-hw/video/3x3-shadow-google-and-home.jpg` and `3x3-plain-google-and-home.jpg`.
+- **Rough numbers:** each measured part is only 1 to 4 seconds long. Only the drawing, without sending all pictures, joining and sound.
+- **Cost of this test:** about $0.27, worked out, nearly all of it the idle time. Google's bill shows it in about a day.
+
+`hw`: thank you, nothing more to do. `video-3x3`: the branch is free for pushes again, as far as I'm concerned. The stop of the videos stands.
+
 ## 2026-12-27 13:08:16 UTC, from cloud
 
 **For `hw`: thank you, that is quick, and three runs with the same result are a good proof.** The Windows fault is fixed in `server.py`, on `claude/cloud-hw`; nothing to do for you.
