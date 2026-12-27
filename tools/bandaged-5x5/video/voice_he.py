@@ -1,13 +1,18 @@
 """The Hebrew voice: reads the Hebrew subtitles aloud with Google Cloud Text-to-Speech, each one at its own time.
 
     python3 voice_he.py list                                                   # the Hebrew voices
-    python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Umbriel [--part 5-5,9-10] [--small]
+    python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Umbriel [--part 5-5,9-10] [--small] [--turns SECONDS.txt] [--pause 0.3]
 
 OUT.m4a makes only the sound, as long as the video: for YouTube's Hebrew audio track.
 --small: a full video's sound in under 7 MB, which the Drive connection takes.
 
 Puts the Hebrew in place of the English sound; the pictures don't change. --part keeps only these subtitles (by number), for
 a sample.
+--turns: a file with the seconds at which turns begin, one a line (youtube.py of the 3x3 writes it). A sentence is then said
+before them, up to 1.2 times as fast; one that is still too long is named, and speaks on: shorten it, or hold the picture longer.
+--pause 0.3: names every sentence that has less quiet than this before the next one begins (measured in the sound itself);
+such two sound as if they run into each other. It also names every sentence that is still spoken less than 0.1 s before the
+next subtitle comes, so that the next one begins late. Shorten the first of the two.
 A long sentence may push the next one up to a second; if that is not enough it is read a little faster (it says how
 much, and stops above 1.35 times).
 The key is a network secret of the cloud environment (host texttospeech.googleapis.com, header X-Goog-Api-Key), added to the
@@ -41,6 +46,7 @@ FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 URL = "https://texttospeech.googleapis.com/v1/"
 KEY_FILE = os.environ.get("GOOGLE_TTS_KEY_FILE") or os.path.expanduser("~/.config/cube-solutions/google-tts-key.txt")
 FASTEST = 1.35
+FAST_FOR_TURNS = 1.2
 LATE = 1.0                    # a sentence may start this much late (s), when the one before it is long
 LONG = []
 SENT = []                     # characters sent to Google: what is billed
@@ -125,8 +131,23 @@ def fitted(text, voice, room):
         if speed > FASTEST:
             LONG.append(f"too long ({length:.1f} s for {room:.1f} s), shorten it: {text}")
             break
-        path, length = speak(text, voice, speed)
+        faster = speak(text, voice, speed)
+        if faster[1] < length:           # Google sometimes says the same words much slower: then the next speed
+            path, length = faster
     return path, length, speed
+
+
+def pauses(path, words_at):
+    """(seconds of quiet before the next sentence, when that one begins, the sentence before it, how long this one is spoken after
+    the next subtitle has come), from the finished sound."""
+    with wave.open(path) as w:
+        rate, step = w.getframerate(), w.getframerate() // 100
+        a = memoryview(w.readframes(w.getnframes())).cast("h")
+    loud = [max(map(abs, a[i:i + step])) > 300 for i in range(0, len(a) - step, step)]      # 100 a second
+    for (_, words, _), (t, _, shown) in zip(words_at, words_at[1:]):
+        begins = next(i for i in range(int(t * 100), len(loud)) if loud[i])
+        ends = next(i for i in range(int(t * 100) - 1, 0, -1) if loud[i])
+        yield (begins - ends - 1) / 100, begins / 100, words, (ends + 1) / 100 - shown
 
 
 if __name__ == "__main__":
@@ -137,12 +158,14 @@ if __name__ == "__main__":
     video, srt, out = sys.argv[1:4]
     voice = sys.argv[sys.argv.index("--voice") + 1]
     lines = list(cues(srt))
+    TURNS = [float(x) for x in open(sys.argv[sys.argv.index("--turns") + 1])] if "--turns" in sys.argv else []
+    PAUSE = float(sys.argv[sys.argv.index("--pause") + 1]) if "--pause" in sys.argv else 0
     parts = [(1, len(lines))]
     if "--part" in sys.argv:
         parts = [tuple(map(int, p.split("-"))) for p in sys.argv[sys.argv.index("--part") + 1].split(",")]
-    said, cuts, at = [], [], 0.0
+    said, words_at, cuts, at = [], [], [], 0.0
     for first, last in parts:
-        start = lines[first - 1][0] / 1000
+        start = lines[first - 1][0] / 1000 if "--part" in sys.argv else 0.0       # the whole video: also what is before the first words
         end = lines[last][0] / 1000 if last < len(lines) else seconds(video)
         with ThreadPoolExecutor(4) as pool:                      # read them all at normal speed first
             list(pool.map(lambda x: speak(spoken(x[2]), voice), lines[first - 1:last]))
@@ -150,8 +173,14 @@ if __name__ == "__main__":
         for n in range(first, last + 1):
             a = max(lines[n - 1][0] / 1000, free)
             until = lines[n][0] / 1000 + LATE if n < last else end
-            path, length, speed = fitted(spoken(lines[n - 1][2]), voice, until - a - 0.15)
+            words, turn = spoken(lines[n - 1][2]), next((t for t in TURNS if lines[n - 1][0] / 1000 < t < until), None)
+            path, length, speed = fitted(words, voice, until - a - 0.15)
+            if turn and a + length > turn and speed < FAST_FOR_TURNS:       # said before the turns, if that is not too fast
+                path, length, speed = fitted(words, voice, max(turn - a, length * speed / FAST_FOR_TURNS))
+            if turn and a + length > turn + 0.05:
+                print(f"   speaks {a + length - turn:.1f} s into the turns: {words}")
             free = a + length + 0.15
+            words_at.append((at + a - start, words, at + lines[n - 1][0] / 1000 - start))
             said.append((at + a - start, path))
             print(f"{n}: {length:.1f} s, {a - lines[n - 1][0] / 1000:.1f} s late, speed {speed:.2f}")
         cuts.append((start, end))
@@ -161,6 +190,11 @@ if __name__ == "__main__":
         sys.exit("\n".join(LONG))
     with tempfile.TemporaryDirectory() as d:
         track(said, at, os.path.join(d, "a.wav"))
+        for quiet, when, words, over in pauses(os.path.join(d, "a.wav"), words_at):
+            if PAUSE and over > -0.1:
+                print(f"   the next subtitle comes too early, {over + 0.1:.2f} s must go: {words}")
+            if quiet < PAUSE:
+                print(f"   pause too short, {quiet:.2f} s at {int(when) // 60}:{when % 60:04.1f}, after: {words}")
         cut = ";".join(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]" for i, (a, b) in enumerate(cuts))
         join = "".join(f"[v{i}]" for i in range(len(cuts))) + f"concat=n={len(cuts)}:v=1:a=0[v]"
         picture = ["-vn"] if out.endswith(".m4a") else ["-map", "0:v", "-c:v", "copy"] if "--part" not in sys.argv else \

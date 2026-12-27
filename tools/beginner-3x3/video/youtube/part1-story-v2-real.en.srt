@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:05,083
+Hello, and welcome!
+This is the 3x3 cube, and here we learn to solve it.
+
+2
+00:00:05,133 --> 00:00:11,050
+Mixed up, it looks like this.
+We bring it back one layer at a time.
+
+3
+00:00:11,100 --> 00:00:15,083
+Each face has a centre. It tells you
+the colour of that face.
+
+4
+00:00:15,133 --> 00:00:18,050
+Edges have two colours.
+
+5
+00:00:18,100 --> 00:00:20,550
+Corners have three.
+
+6
+00:00:20,600 --> 00:00:27,950
+We solve one layer after the other: the first layer, the white one,
+then the second layer, and the last layer, the yellow one.
+
+7
+00:00:28,000 --> 00:00:33,350
+First we go quickly over the main steps.
+Then we go slowly through each one.
+
+8
+00:00:33,400 --> 00:00:37,417
+We start from a scramble,
+with the white centre on top.
+
+9
+00:00:37,467 --> 00:00:49,417
+Goal: a white cross on top. The side of each edge
+matches its centre. Grey pieces don't matter yet.
+
+10
+00:00:53,867 --> 00:01:05,817
+Goal: the four white corners in place.
+Then the first layer, the white one, is done.
+
+11
+00:01:10,767 --> 00:01:15,450
+We turn the cube over: yellow on top.
+It stays that way to the end.
+
+12
+00:01:15,500 --> 00:01:27,450
+Goal: the four edges of the second layer.
+The first layer, the white one, stays solved.
+
+13
+00:01:32,400 --> 00:01:44,350
+Goal: a yellow cross on top.
+The side of each edge matches its centre.
+
+14
+00:01:46,800 --> 00:01:58,750
+Goal: each yellow corner in its own place.
+It may still be turned the wrong way.
+
+15
+00:02:02,200 --> 00:02:10,150
+Goal: the whole cube solved.
+We turn each corner until yellow is on top.
+
+16
+00:02:10,200 --> 00:02:20,550
+On the way the lower layers look broken.
+That's fine: they come back at the end.
+
+17
+00:02:20,600 --> 00:02:25,550
+That is the whole story.
+Now we go slowly, step by step.
+

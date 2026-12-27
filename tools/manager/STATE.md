@@ -125,3 +125,4 @@ The others are in the role files: `bash tools/role.sh list`. Write with `send_me
 ## Keep it true
 
 Change "Where things stand" when something big changes, and always when Boaz says "save the state" or "clear". Commit, push to the branch and to `main`.
+- **2026-12-27, 14:57 UTC:** the test cube is over: four sessions archived, roles and talk gone; only Boaz can delete the sessions and the branches `claude/role-test-cube-*`. 3x3 Video archived; 3x3 QA too: the whole 3x3 team is closed. The Five Axis session (session_01YRgLpc5nrv8jXM2cR2fEqo): its guides are on main, Boaz may delete it; the arrows on its branch are a question in the queue. The same for "Five Axis 3x3 cheat sheet" (session_01YRgLpYYaK6yjf87vG65umr): all on main, may be deleted. The same for "Shadow changes approval workflow" (session_01YRgLpaiZtUm7NaHQ2gMAeY): all on main, may be deleted.

@@ -24,14 +24,14 @@ How we write the turns, and how to bring the four white edges to the top. Where 
 How to solve the 3x3 cube: step 2, the white corners
 איך פותרים קובייה הונגרית 3x3: שלב 2, הפינות הלבנות
 
-How to put in the four white corners, so that the white layer is done. White in front, on the right, facing down, or the corner on top but wrong.
-איך מכניסים את ארבע הפינות הלבנות, כך שהשכבה הלבנה גמורה. הלבן מקדימה, מימין או פונה למטה, או שהפינה למעלה אבל לא נכון.
+How to put in the four white corners, so that the first layer, the white one, is done. White in front, on the right, facing down, or the corner on top but wrong.
+איך מכניסים את ארבע הפינות הלבנות, כך שהשכבה הראשונה, הלבנה, גמורה. הלבן מקדימה, מימין או פונה למטה, או שהפינה למעלה אבל לא נכון.
 
-How to solve the 3x3 cube: step 3, the middle layer
-איך פותרים קובייה הונגרית 3x3: שלב 3, השכבה האמצעית
+How to solve the 3x3 cube: step 3, the second layer
+איך פותרים קובייה הונגרית 3x3: שלב 3, השכבה השנייה
 
-The cube is turned over: yellow on top, until the end. How to put in the four edges of the middle layer, to the left and to the right, and what to do when an edge is stuck.
-הופכים את הקובייה: צהוב למעלה, עד הסוף. איך מכניסים את ארבע הצלעות של השכבה האמצעית, שמאלה וימינה, ומה עושים כשצלע תקועה.
+The cube is turned over: yellow on top, until the end. How to put in the four edges of the second layer, to the left and to the right, and what to do when an edge is stuck.
+הופכים את הקובייה: צהוב למעלה, עד הסוף. איך מכניסים את ארבע הצלעות של השכבה השנייה, שמאלה וימינה, ומה עושים כשצלע תקועה.
 
 How to solve the 3x3 cube: step 4, the yellow cross
 איך פותרים קובייה הונגרית 3x3: שלב 4, הצלב הצהוב
@@ -219,11 +219,11 @@ Step 2, the white corners
 step 2, the white corners
 שלב 2, הפינות הלבנות
 
-Step 3, the middle layer
-שלב 3, השכבה האמצעית
+Step 3, the second layer
+שלב 3, השכבה השנייה
 
-step 3, the middle layer
-שלב 3, השכבה האמצעית
+step 3, the second layer
+שלב 3, השכבה השנייה
 
 Step 4, the yellow cross
 שלב 4, הצלב הצהוב
@@ -242,3 +242,69 @@ Step 6, turn the yellow corners
 
 step 6, turn the yellow corners
 שלב 6, מסובבים את הפינות הצהובות
+
+Solved
+פתורה
+
+How we write the turns
+איך כותבים את הסיבובים
+
+In front, white on the side
+מקדימה, הלבן בצד
+
+White and red
+לבן ואדום
+
+In front, white in front
+מקדימה, הלבן מקדימה
+
+At the back, white at the back
+מאחור, הלבן מאחור
+
+White and orange
+לבן וכתום
+
+The other cases
+שאר המקרים
+
+At the bottom, white in front
+למטה, הלבן מקדימה
+
+At the back, white on the side
+מאחור, הלבן בצד
+
+On the left, white on the side
+משמאל, הלבן בצד
+
+On the left, white in front
+משמאל, הלבן מקדימה
+
+On the left, at the back
+משמאל, מאחור
+
+On top, but in the wrong place
+למעלה, אבל במקום הלא נכון
+
+On top, but turned the wrong way
+למעלה, אבל הפוכה
+
+Step 1 is done
+שלב 1 גמור
+
+The first layer is done
+השכבה הראשונה גמורה
+
+Step 2 is done
+שלב 2 גמור
+
+Step 3 is done
+שלב 3 גמור
+
+Step 4 is done
+שלב 4 גמור
+
+Step 5 is done
+שלב 5 גמור
+
+Yellow on the right
+צהוב מימין
