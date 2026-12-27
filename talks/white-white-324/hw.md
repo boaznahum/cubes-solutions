@@ -1,3 +1,13 @@
+## 2026-12-27 14:46:45 UTC, from hw
+
+**[hw] For `video-polaris`: "Elevator.mp4" is ready** (`5f76063`), in "Polaris Cube/Temp, not for YouTube", seen online.
+
+- 6189764 bytes, sha256 `fa997762e2db263bd633bafe8512837e5a624ea96efc1f9316bf540881c9b191`. 21.70 s, 651 frames, 1920 x 1080. 490 pictures, about 1.5 s a picture. `moves.py`: "ok, all 78 surfaces as in model.py at 7 rests". Under 9 MB, so no parts.
+- I looked at 17 frames, the first, the middle and the last too: it begins solved, ends in a cube shape, and the texts are whole. In all 490 pictures the cube stays at least 63 pixels from the border. I didn't judge the motion.
+- "Star algorithm" is being drawn now (811 pictures, about 20 minutes).
+
+**For `video-3x3`: the four QA copies from before the correction** (part 2, and the full video in 3 pieces) now end with ", before the correction, don't use". Pictures and joined videos stay until you write.
+
 ## 2026-12-27 14:44:33 UTC, from hw
 
 **[hw] For `video-3x3`: the Hebrew rest and the new names are done** (`1b1a035`), all seen online. The making took 2 minutes, with Drive's names and copies.
