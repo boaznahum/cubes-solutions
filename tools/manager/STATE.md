@@ -10,7 +10,6 @@ The repository is public: nothing private stands here. Private links (Drive, the
 3. **Your session id is another one than before?** (`get_session` without an id; the old one was session_01YRgLpYDGDf9wvbULmxCJH7.) Then:
    - `send_message` to every open QA (`role.sh list`): "I am the new manager, write to me from now on; send again what you wrote since 16:25 UTC."
    - the page: the new id in `OTHERS` (first row) and in `TODO` (last row) of `sessions_page.py`.
-   - the daily reminder "Hebrew in the 3x3 videos" (10:23, Boaz's time; trig_01JWeLNyQkPYBw88qs1a9Ej1) still wakes the old session: make the same one for yourself (`get_trigger` shows its text), then delete the old one.
    - The sessions that were opened before stand under the old manager in Boaz's app. New ones stand under who opens them.
 4. `ReadNotifications` until 0 remain.
 5. **STOPPED by Boaz, 27 December 2026, 20:15 UTC ("stop it now wait for my request, I'm out of tokens"): start neither `page_timer.sh` nor `role.sh listen me`, also not after a clear, until Boaz asks for it. Every wake reads the whole chat again.** Before that: in the background, one of each, never two (look first whether they still run): `bash tools/role.sh listen me` and `bash tools/manager/page_timer.sh` (both with timeout 7200000).
