@@ -4,7 +4,7 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/2x2/
 
 The ordinary 2x2x2: 8 corners, no centres and no edges. Not [Meffert's Pocket Cube](../mefferts-pocket-cube/), which changes its shape.
 
-**Status:** Boaz agreed to the story on 2026-12-27 (#164). The page and both cheat sheets are done, with way A in Step 2 (#165).
+**Status:** Boaz agreed to the story on 2026-12-27 (#164) and chose the new Step 2 on the same day. The page and both cheat sheets are done (#165).
 
 ## The method in short
 
@@ -13,13 +13,13 @@ The [3x3 guide](../beginner-3x3/) without its edge steps. Three steps, and **no 
 | 2x2 | from the 3x3 guide | Sequences |
 | --- | --- | --- |
 | 1. White corners, white on top | Step 2 | `R' D' R`; `R' D2 R D`, `D' R' D R`, `D F D' F'` |
-| 2. Yellow corners to their places, yellow on top | Step 5 | `U R U' L' U R' U' L`, once or twice |
+| 2. Yellow corners to their places, yellow on top | Step 5 | `U R U' L' U R' U' L`, once or twice; twice with `U2` or `U'` between |
 | 3. Orient the yellow corners | Step 6 | `(R' D' R D) ×2`, once or twice |
 
 What is different from the 3x3:
 
 - **No centres.** No face has a colour of its own before the first corner is there. The first corner decides, and after that the reader compares each corner with a corner beside it (Step 1) or below it (Step 2).
-- **Two corners can be swapped,** which can't happen on a 3x3 after its yellow cross. It needs no extra sequence: turning the top changes it into a case of the 3x3 (Step 2, way A).
+- **Two corners can be swapped,** which can't happen on a 3x3 after its yellow cross. It needs no extra sequence: the one of Step 2 twice, with a turn of the top between.
 
 ## The story
 
@@ -52,15 +52,17 @@ What is different from the 3x3:
 
 **In its place: compare the corner with the one right below it.** Leave out the yellow on the top one and the white on the bottom one. **The same two colours are left on both? Then the top corner is in its place,** also when it is turned and the colours don't meet. For example: yellow, red and blue belongs above white, red and blue.
 
-1. Count the corners that are in their places. Turn the top, `U`, and count again, up to three times.
-   - **All four?** Go to Step 3.
-   - **Exactly one?** Stop there and go to 2.
-   - **Never exactly one, and never all four?** Do `U R U' L' U R' U' L` once from any side, and begin again with 1. This comes at most once.
-2. Turn the whole cube (`y`) until the corner that is in its place is at the top front right.
-3. Do `U R U' L' U R' U' L`. It moves the other three round.
-4. Look again. Not all in their places? The same sequence once more. Now they are.
+Count the corners that are in their places, and act on what you see:
 
-Two in their places is not a stop: turn on. If they are beside each other, another turn has exactly one.
+| In their places | Do |
+| --- | --- |
+| none | turn the top, `U`, and count again (three turns at most) |
+| one | turn the whole cube (`y`) until it is at the top front right; `U R U' L' U R' U' L`. Not all in their places? The same once more |
+| two side by side | hold these two at the right, the swapped two at the left: `U R U' L' U R' U' L U2 U R U' L' U R' U' L U'` |
+| two across from each other | any side in front: `U R U' L' U R' U' L U' U R U' L' U R' U' L`, then turn `U` until all four are in their places |
+| all four | Step 3 |
+
+Three can't be. Each case comes out in one go; nobody has to count again.
 
 ### Step 3: orient the yellow corners
 
@@ -75,23 +77,28 @@ From now on don't turn the whole cube.
 2. Yellow on its right side: `(R' D' R D) ×2` once. Yellow in front: twice.
 3. Again from 1, until yellow is up on all four. Then turn `U` until the sides match.
 
+### Advanced: swap two corners
+
+On the page after Step 3, for those who want it. It takes the place of the sequences in Step 2.
+
+1. Turn `U` until two corners side by side are in their places. No turn does it, and never all four? Then two across from each other are swapped: the sequence of 3 once from any side, and again from 1. At most once.
+2. `y` until these two are at the back.
+3. `R' F R' B2 R F' R' B2 R2 U'`: the two in front change places, nothing else changes, and yellow on top stays on top. So it also works at the very end.
+
 ## Step 2, three ways
 
-Only the part "to their places" is different; Steps 1 and 3 are the same with each. **A is in the story above and on the page.** B and C stay here and in `model.py`; Step 2 is a part of its own, so another way can take its place.
+Only the part "to their places" is different; Steps 1 and 3 are the same with each. **Beginner and advanced are on the page** (decided by Boaz, 2026-12-27). The third was on the page until then; it stays in `model.py` (`turn`).
 
-| | A: turn the top first | B: a second way with the same sequence | C: the swap of the Rubik's guide |
+| | Beginner: count, and act on it | Advanced: one swap | Before: turn the top until exactly one |
 | --- | --- | --- | --- |
-| From | the 3x3 guide, Step 5 | the sequence of A, twice | [Rubik's Mini Solution Guide](https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf), page 25 (link not checked yet) |
-| Turn `U` until | exactly one corner is in its place | two are in their places | two are in their places |
-| Then | that one at the top front right, `U R U' L' U R' U' L` once or twice | the two others at the left: `U R U' L' U R' U' L`, `U2`, the same again, `U'` | the two others in front: `R' F R' B2 R F' R' B2 R2 U'` |
-| New to learn | nothing | no new sequence, a new pattern | a sequence of 10 turns, with turns of the back |
-| Cases to tell apart | 3: all four, exactly one, never one | 3: all four, two beside each other, two across | 3: the same as B |
-| Two swapped **across** from each other (1 cube of 6) | never exactly one: the sequence once from any side, then again from the start | the swap from any side, then again from the start; one more swap ends it | the same as B |
-| Turns in Step 2: average, most | 12.7, 29 | 19.7, 40 | 11.7, 24 |
-| Turns in Steps 2 and 3: average, most | 48.7, 81 | 55.7, 92 | 47.7, 76 |
+| From | the 3x3 guide's Step 5, and that sequence twice with `U2` or `U'` between | [Rubik's Mini Solution Guide](https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf), page 25 (sequence and page compared with the original, 2026-12-27) | the 3x3 guide, Step 5 |
+| New to learn | no new sequence | a sequence of 10 turns, with turns of the back | nothing |
+| Two swapped across | one go, from any side | the swap twice | the sequence once from any side, then again from the start |
+| Turns in Step 2: average, most | 13.2, 20 | 11.7, 24 | 12.7, 29 |
+| Turns in Steps 2 and 3: average, most | 49.2, 72 | 47.7, 76 | 48.7, 81 |
 
-- C turns no corner, so it can also come after Step 3, with yellow up already. A and B turn corners and must come before it.
-- In A the reader looks again after the first time. That is the 3x3 guide's own rule, "once or twice".
+- **`U2` between is for two side by side, `U'` for two across.** Neither does the other's work, from any side. The last turn only brings the top back: turn `U` until it fits.
+- The advanced sequence turns no corner, so it can also come after Step 3, with yellow up already. The others turn corners and must come before it.
 
 ## Files
 
@@ -105,12 +112,12 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 | `../../tools/2x2/real3d_guide.py` | The realistic cubes in the pictures, drawn from `look.json` by `cube3d.py`. **After a change to `figures.py` or `look.json` run this instead of `figures.py`** (`pip install bpy pillow numpy scikit-image`, about 3 minutes; with names only those pictures): `figures.py` alone puts the drawn cubes back. The views from above, the black-and-white sheet and the icon stay drawn; the first two in the same shape |
 | `../../tools/2x2/look_sample.py`, `look_measure.py` | The drawn cube beside the photos (`review/look-sample.png`), and where the numbers come from. Run them after a change of `look.json` |
 | `figures.py` | Draws every picture in `img/` from `model.py` states. `steps` and `notation` come twice, for phones and wide screens |
-| `model.py` | The 8 corners, with the notation, colours and sequences of `../beginner-3x3/model.py`. `CHECKS`: every sequence. `Solver` follows the story and compares only colours that the reader sees; `way` is A, B or C. It plays all 5,670 ways of the white corners, from each of the four first corners, and all 648 ways of the yellow ones with each way: together all 3,674,160 positions |
+| `model.py` | The 8 corners, with the notation, colours and sequences of `../beginner-3x3/model.py`. `CHECKS`: every sequence. `Solver` follows the story and compares only colours that the reader sees; `way` is one of `WAYS`. It plays all 5,670 ways of the white corners, from each of the four first corners, and all 648 ways of the yellow ones with each way: together all 3,674,160 positions |
 
 ## Sources
 
 - The method: the 3x3 beginner guide, and through it Boaz's [cubesolve](https://github.com/boaznahum/cubesolve).
-- The swaps B and C: see the table.
+- The advanced swap: see the table.
 
 ## Still missing
 

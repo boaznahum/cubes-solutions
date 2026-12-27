@@ -192,6 +192,17 @@ def corner_arrows(f, seq, x, y, c):
                    f'<path d="{line}" stroke="#1f1f1c" stroke-width="{6 * u:.1f}" stroke-linecap="round"/><path d="M{head} Z" fill="#1f1f1c"/>')
 
 
+def swap_arrow(f, a, b, u):
+    """One arrow with a head at each end, from point a to point b: these two change places. u: its size."""
+    t = math.atan2(b[1] - a[1], b[0] - a[0])
+    at = lambda p, r, d: f"{p[0] + r * u * math.cos(t + d):.1f},{p[1] + r * u * math.sin(t + d):.1f}"
+    line = f"M{at(a, 12, 0)} L{at(b, -12, 0)}"
+    heads = [f"M{at(b, 0, 0)} L{at(b, 21, 2.6)} L{at(b, 21, -2.6)} Z", f"M{at(a, 0, 0)} L{at(a, 21, math.pi + 2.6)} L{at(a, 21, math.pi - 2.6)} Z"]
+    f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="{11 * u:.1f}"/>'
+               + "".join(f'<path d="{h}" fill="#fff" stroke="#fff" stroke-width="{6 * u:.1f}" stroke-linejoin="round"/>' for h in heads)
+               + f'<path d="{line}" stroke="#1f1f1c" stroke-width="{6 * u:.1f}"/>' + "".join(f'<path d="{h}" fill="#1f1f1c"/>' for h in heads))
+
+
 def beside(f, x, y, label):
     """The moves above an arrow at (x, y), between the two cubes: lines of three or four turns, as even as can be."""
     if "×" in label:                                    # "(R' D' R D) ×2, twice": the group in one line
@@ -219,8 +230,8 @@ def room(shadows, s):
             (2 + SHADOW_D) * s if "bottom" in shadows else 2 * s)
 
 
-def case(name, label, title, sub, st0, seq, show, track, moves=None, marks=((), ()), shadows=((), ()), s=50):
-    """Before -> moves -> after. track(st) -> the corners to follow."""
+def case(name, label, title, sub, st0, seq, show, track, moves=None, marks=((), ()), shadows=((), ()), s=50, over=None):
+    """Before -> moves -> after. track(st) -> the corners to follow. over(fig, x, y, s): draws on the before picture."""
     st1 = M.run(seq, st0)
     a, b = room(shadows[0], s), room(shadows[1], s)
     w = max(560, 48 + a[0] + a[1] + 116 + b[0] + b[1] + 30)
@@ -234,6 +245,8 @@ def case(name, label, title, sub, st0, seq, show, track, moves=None, marks=((), 
     f.text(w / 2, 51, sub, 14, cls="muted")
     t0, t1 = (() if m else track(st) for m, st in zip(marks, (st0, st1)))
     cube(f, st0, x0, y, s, track=t0, marks=marks[0], show=show, shadows=shadows[0])
+    if over:
+        over(f, x0, y, s)
     hot = {p for p in CORNERS if st0[p] != st1[p] and show(st1, p)} - set(track(st1))
     cube(f, st1, x1, y, s, hot=hot, track=t1, marks=marks[1], show=show, shadows=shadows[1])
     beside(f, mid, y + 8, moves or seq)
@@ -247,6 +260,8 @@ def case(name, label, title, sub, st0, seq, show, track, moves=None, marks=((), 
     g = Fig(round(x1 + b[1] + 6), round(y + max(a[3], b[3]) + 36), label)
     g.text(g.w / 2, 24, title, 21, True)
     cube(g, st0, x0, y, s, track=t0, marks=marks[0], show=show, shadows=shadows[0])
+    if over:
+        over(g, x0, y, s)
     cube(g, st1, x1, y, s, hot=hot, track=t1, marks=marks[1], show=show, shadows=shadows[1])
     g.arrow(x0 + a[1] + 6, y, x0 + a[1] + 38)
     front(g, x0, y, s)
@@ -393,47 +408,61 @@ def fig_step2():
         one(f"compare-{i + 1}.svg", f"The top front right corner and the one below it, {title}. Without yellow and white, the outlined colours are: {foot}. "
             "The bottom floats under the cube as its shadow face", st, show=column, marks=marks, shadows=("bottom",), title=title, sub=sub, foot=foot, s=52)
     flat = lambda want: pick(lambda st: len(up(st)) == 4 and right(st) == want)
-    for i, (want, title, sub) in enumerate((({"UBL"}, "exactly one", "stop here"),
-                                            ({"UBR", "UBL"}, "two beside each other", "turn U on: one comes"),
-                                            ({"UFR", "UBL"}, "two across", "turn U on: never exactly one"))):
-        f = Fig(360, 330, f"The top from above, with the sides folded out: {title}. The corners in their places have a tick")
+    for i, (want, title, sub) in enumerate(((set(), "none", "turn U, count again"),
+                                            ({"UBL"}, "one", "go to 2c"),
+                                            ({"UFR", "UBR"}, "two, side by side", "go to 2d"),
+                                            ({"UFL", "UBR"}, "two, across from each other", "go to 2e"))):
+        f = Fig(360, 330, f"The top from above, with the sides folded out: {title} in place. The corners in their places have a tick")
         f.text(180, 26, title, 18, True)
         f.text(180, 47, sub, 14, cls="muted")
         top(f, flat(want), 180, 182, 66, good=[pos(k) for k in want])
-        f.save(f"count-{i + 1}.svg")
-    none = pick(lambda st: right(st) == {"UFR", "UBL"} and any(len(right(M.run(M.CYCLE + u, st))) == 1 for u in (" U", " U'")) and len(up(st)) == 4)
+        f.save(f"count-{i}.svg")
     once, twice = M.CYCLE, f"{M.CYCLE} {M.CYCLE}"
-    for name, title, sub, st, seq, moves in (
-            ("cycle-1.svg", "one in its place, front right", "here once is enough", M.run(M.inverse(once), PLACES_GOAL), once, None),
-            ("cycle-2.svg", "the other way round", "the same sequence twice", M.run(M.inverse(twice), PLACES_GOAL), twice, "U R U' | L' U R' | U' L | ×2"),
-            ("cycle-none.svg", "never exactly one", "once from any side: now a turn of U gives exactly one", none, once, None)):
-        end = M.run(seq, st)
-        three = [pos(k) for k in M.TOP if k != "UFR"] if name != "cycle-none.svg" else []
-        c = 60
+    a, b = "U R U' L'", "U R' U' L"                      # the sequence in two lines
+    before = lambda seq: M.run(M.inverse(seq), PLACES_GOAL)
+    for name, title, sub, cheat, st, seq, rows, small in (
+            ("cycle-1.svg", "one in its place, front right", "here once is enough", "one: do it once", before(once), once, ["U R U'", "L' U R'", "U' L"], [once]),
+            ("cycle-2.svg", "the other way round", "the same sequence twice", "the other way round: twice", before(twice), twice,
+             ["U R U'", "L' U R'", "U' L", "×2"], [f"({once}) ×2"]),
+            ("beside.svg", "two side by side", "the swapped two at the left", "two side by side", before(M.SWAP_LEFT), M.SWAP_LEFT, [a, b, "U2", a, b, "U'"],
+             [f"{once} U2", f"{once} U'"]),
+            ("across.svg", "two across from each other", "from any side; then U until it fits", "two across", before(M.SWAP_ACROSS), M.SWAP_ACROSS,
+             [a, b, "U'", a, b], [f"{once} U'", once])):
+        assert "".join(rows).replace(" ", "").replace("×2", "") * (2 if rows[-1] == "×2" else 1) == seq.replace(" ", "")
+        end, c = M.run(seq, st), 60
+        moving = [pos(k) for k in M.TOP if k not in right(st)]
+        assert len(right(st)) + len(moving) == 4 == len(right(end))
         h = half(c)
-        f = Fig(560, round(66 + 2 * h + 24), f"The top from above, with the sides folded out, before and after {moves or seq}. Ticked corners are in "
-                f"their places: {len(right(st))} before, {len(right(end))} after" + ("" if name == "cycle-none.svg" else ". Arrows show where the other three go"))
+        f = Fig(560, round(66 + 2 * h + 24), f"The top from above, with the sides folded out, before and after {seq}. Ticked corners are in their places: "
+                f"{len(right(st))} before, 4 after. Arrows show where the others go")
         f.text(280, 30, title, 18, True)
         f.text(280, 51, sub, 14, cls="muted")
         y = 66 + h
+
+        def arrows(g, x, y, c):
+            if len(moving) == 3:
+                corner_arrows(g, seq, x, y, c)
+            else:
+                p, q = moving
+                reach = 0.36 if p[0] == q[0] else 0.3
+                at = lambda p: (x + 2 * reach * p[0] * c if p[0] != q[0] else x + p[0] * c / 2, y + 2 * reach * p[2] * c)
+                swap_arrow(g, at(p), at(q), c / 63)
         for x, s in ((14 + h, st), (546 - h, end)):
-            top(f, s, x, y, c, good=[pos(k) for k in right(s)], pale=three if s is st else ())
-        if name != "cycle-none.svg":
-            assert right(st) == {"UFR"} and len(right(end)) == 4
-            corner_arrows(f, seq, 14 + h, y, c)
-            g = Fig(310, round(38 + 2 * h + 56), f.label)       # the cheat sheet's: only the before picture, with its arrows
-            g.text(155, 24, "do it once" if seq == once else "the other way round: twice", 21, True)
-            top(g, st, 155, 38 + h, c, good=[pos("UFR")], pale=three)
-            corner_arrows(g, seq, 155, 38 + h, c)
-            g.text(155, g.h - 8, once if seq == once else f"({once}) ×2", 23 if seq == once else 20, True, mono=True)
-            g.save("cheat-" + name)
-        if moves:                                       # the last line, "x2", under the arrow
-            rows = moves.split(" | ")
-            beside(f, 280, y + 6, " | ".join(rows[:-1]))
-            f.text(280, y + 6 + 11 + 30, "×2", 20, True)
-        else:
-            beside(f, 280, y + 6, "U R U' | L' U R' | U' L")
+            top(f, s, x, y, c, good=[pos(k) for k in right(s)], pale=moving if s is st else ())
+        arrows(f, 14 + h, y, c)
+        size = 19 if len(rows) < 5 else 16
+        y0 = y + 14 * (len(rows) - 3) / 1.3                     # the lines in the middle, the arrow below them
+        for k, row in enumerate(rows):
+            f.text(280, y0 - 12 - (size + 4) * (len(rows) - 1 - k), row, size, True, mono=True)
+        f.arrow(254, round(y0 + 6), 306)
         f.save(name)
+        g = Fig(310, round(38 + 2 * h + 34 + 22 * len(small)), f.label)       # the cheat sheet's: only the before picture, with its arrows
+        g.text(155, 24, cheat, 21, True)
+        top(g, st, 155, 38 + h, c, good=[pos(k) for k in right(st)], pale=moving)
+        arrows(g, 155, 38 + h, c)
+        for k, row in enumerate(small):
+            g.text(155, g.h - 8 - 22 * (len(small) - 1 - k), row, 23 if seq == once else 20, True, mono=True)
+        g.save("cheat-" + name)
 
 
 def fig_step3():
@@ -449,6 +478,37 @@ def fig_step3():
     assert up(st) == {"UFR", "UBR", "UBL"}
     one("twist-mess.svg", "The front right corner is oriented, the front left one not yet. The first layer, the white one, now at the bottom, looks broken; its moved corners are outlined",
         st, track=[p for p in CORNERS if p[1] == -1 and st[p] != M.SOLVED[p]], title="between two corners", sub="the first layer looks broken: keep going")
+
+
+def fig_swap():
+    """Advanced: the two corners in front change places."""
+    seq, two = M.SWAP_FRONT, (pos("UFL"), pos("UFR"))
+    st = M.run(M.inverse(seq))
+    assert right(st) == {"UBR", "UBL"} and len(up(st)) == 4
+    arrow = lambda f, x, y, s: swap_arrow(f, proj((-0.72, 1, 0.5), x, y, s), proj((0.72, 1, 0.5), x, y, s), s / 62)
+    case("swap.svg", f"The two top corners in front are swapped: an arrow with two heads goes between them. After {seq} both are in their places. The left "
+         "side floats beside the cube as its shadow face", "swap the two in front", "nothing else changes", st, seq, lambda st, p: True, lambda s: two,
+         shadows=(("left",), ("left",)), over=arrow)
+    f = Fig(360, 330, "The top from above, with the sides folded out: the two corners at the back have a tick. An arrow with two heads between the two in front")
+    f.text(180, 26, "two side by side", 18, True)
+    f.text(180, 47, "hold them at the back", 14, cls="muted")
+    top(f, st, 180, 182, 66, good=[pos("UBR"), pos("UBL")], pale=two)
+    swap_arrow(f, (180 - 48, 182 + 33), (180 + 48, 182 + 33), 1.05)
+    f.save("swap-hold.svg")
+    then = f"{seq} U"
+    st = pick(lambda s: len(up(s)) == 4 and right(s) == {"UFL", "UBR"} and right(M.run(then, s)) == {"UBL", "UFL"})
+    c = 60
+    h = half(c)
+    f = Fig(560, round(66 + 2 * h + 24), f"The top from above, before and after {then}. Before, two corners across from each other have a tick; after, two "
+            "side by side, at the left")
+    f.text(280, 30, "two across from each other", 18, True)
+    f.text(280, 51, "once from any side, then turn U: two side by side", 14, cls="muted")
+    y = 66 + h
+    for x, s in ((14 + h, st), (546 - h, M.run(then, st))):
+        top(f, s, x, y, c, good=[pos(k) for k in right(s)])
+    beside(f, 280, y + 6, "R' F R' | B2 R F' | R' B2 | R2 U'")
+    f.text(280, y + 6 + 22 + 28, "then U", 16, True)
+    f.save("swap-across.svg")
 
 
 def fig_icon():
@@ -473,4 +533,5 @@ if __name__ == "__main__":
     fig_step1()
     fig_step2()
     fig_step3()
+    fig_swap()
     fig_icon()

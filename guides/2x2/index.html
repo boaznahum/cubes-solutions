@@ -8,13 +8,14 @@
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/2x2/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
+<style>@media (max-width: 350px) { main.whole-moves #advanced ~ * li code { white-space: normal; } }  /* a very narrow phone: its long sequence may break */</style>
 </head>
 <body>
 <main class="whole-moves">
   <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>2x2 Cube: Beginner's Method</h1>
-  <p class="credit"><strong>Sources.</strong> The method is that of our <a href="../beginner-3x3/">3x3 guide</a>, which follows the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>. Notation: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</p>
-  <p class="lead">The 2x2 has 8 corners, and nothing else: no edges and no centres. You solve it like the corners of a 3x3, in three steps. If you know our 3x3 guide, there is no new sequence to learn.</p>
+  <p class="credit"><strong>Sources.</strong> The method follows the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>; the steps are the same as for the corners in our <a href="../beginner-3x3/">3x3 guide</a>. The advanced sequence: <a href="https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf">Rubik's Mini Solution Guide</a>, page 25. Notation: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</p>
+  <p class="lead">The 2x2 has 8 corners, and nothing else: no edges and no centres. You solve it like the corners of a 3x3, in three steps. Everything you need is on this page. If you know our 3x3 guide: the steps are the same, and there is no new sequence to learn.</p>
   <p id="app" class="note"><strong><a href="../../apps/2x2/">Your own cube, step by step: open the app</a></strong><br>Add six photos of your cube, or choose a ready one. The app follows the three steps below, one move at a time, with voice and pictures. The photos stay on your phone.</p>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
@@ -31,10 +32,13 @@
     <li><a href="#places">Step 2: yellow corners to their places</a>
       <ol>
         <li><a href="#in-place">2a. Is a corner in its place?</a></li>
-        <li><a href="#count">2b. Turn the top until exactly one is</a></li>
-        <li><a href="#cycle">2c. Move the other three</a></li>
+        <li><a href="#count">2b. Count the corners in their places</a></li>
+        <li><a href="#cycle">2c. One: move the other three</a></li>
+        <li><a href="#beside">2d. Two side by side: swap the other two</a></li>
+        <li><a href="#across">2e. Two across: swap the other two</a></li>
       </ol></li>
     <li><a href="#orient">Step 3: orient the yellow corners</a></li>
+    <li><a href="#advanced">Advanced: swap two corners</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
@@ -70,7 +74,7 @@
     <li><strong>Orient the yellow corners:</strong> turn each one in its place until yellow is on top. Then the cube is solved.</li>
   </ol>
   <p><strong>No centres: compare corners.</strong> On a 3x3 the centre tells you the colour of a face. Here you look at another corner instead: the one <strong>beside</strong> it in Step 1, the one <strong>below</strong> it in Step 2.</p>
-  <p><strong>If you know the 3x3:</strong> on a 2x2 two corners can be swapped, which never happens on a 3x3 after the yellow cross. It needs no extra sequence: turning the top, and sometimes the sequence of Step 2 once more, makes it a case that you know (Step 2b).</p>
+  <p><strong>If you know the 3x3:</strong> on a 2x2 two corners can be swapped, which never happens on a 3x3 after the yellow cross. It needs no extra sequence: the one of Step 2, done twice with a turn of the top between, swaps them (Steps 2d and 2e). For those who want one more sequence, there is a shorter way: <a href="#advanced">Advanced: swap two corners</a>.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="white">Step 1: the first layer, the white one</h2>
@@ -153,34 +157,35 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="count">2b. Turn the top until exactly one is</h3>
-  <p><strong>Goal: exactly one top corner in its place.</strong></p>
-  <p><strong>Matters:</strong> how many corners are in their places.<br><strong>Doesn't matter:</strong> which one it is.</p>
-  <p>Count the corners that are in their places. Turn the top, <code>U</code>, and count again, up to three times.</p>
+  <h3 id="count">2b. Count the corners in their places</h3>
+  <p><strong>Goal: to know which case you have.</strong></p>
+  <p><strong>Matters:</strong> how many top corners are in their places, and where the others are.<br><strong>Doesn't matter:</strong> which way they face.</p>
   <ul>
+    <li><strong>None?</strong> Turn the top, <code>U</code>, and count again. After three turns at most, there is one or more.</li>
+    <li><strong>One?</strong> Go to <a href="#cycle">2c</a>.</li>
+    <li><strong>Two, side by side?</strong> Go to <a href="#beside">2d</a>.</li>
+    <li><strong>Two, across from each other?</strong> Go to <a href="#across">2e</a>.</li>
     <li><strong>All four?</strong> Go to <a href="#orient">Step 3</a>.</li>
-    <li><strong>Exactly one?</strong> Stop there, and go to <a href="#cycle">2c</a>.</li>
-    <li><strong>Two?</strong> Turn on.</li>
-    <li><strong>Never exactly one, and never all four?</strong> Do <code data-case="places-none">U R U' L' U R' U' L</code> once, from any side, and begin 2b again. This comes at most once.</li>
   </ul>
+  <p>Three can't be: then the fourth is in its place too.</p>
   <figure>
     <div class="pair">
-      <img src="img/count-1.svg?v=1227d" alt="The top from above. Exactly one corner has a tick, at the back left: stop here">
-      <img src="img/count-2.svg?v=1227d" alt="Two corners beside each other have a tick, both at the back: turn U on, one turn has exactly one">
+      <img src="img/count-0.svg?v=1227e" alt="The top from above. No corner has a tick: turn U and count again">
+      <img src="img/count-1.svg?v=1227e" alt="One corner has a tick, at the back left: go to 2c">
     </div>
     <figcaption>From above, with the sides folded out. The inner ring is the top row of the sides, the outer ring the row below it. A tick: in its place. Here yellow is on top everywhere, to make it easy to see; yours can be turned.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <div class="pair">
-      <img src="img/count-3.svg?v=1227d" alt="Two corners across from each other have a tick, at the back left and at the front right: no turn of U gives exactly one">
-      <img src="img/cycle-none.svg?v=1227d" alt="The same two across. After U R U' L' U R' U' L two corners beside each other have a tick, and a turn of U gives exactly one">
+      <img src="img/count-2.svg?v=1227e" alt="Two corners side by side have a tick, both at the right: go to 2d">
+      <img src="img/count-3.svg?v=1227e" alt="Two corners across from each other have a tick, at the back right and at the front left: go to 2e">
     </div>
-    <figcaption>Two across from each other: no turn of the top gives exactly one. After <code>U R U' L' U R' U' L</code>, one does.</figcaption>
+    <figcaption>Two in their places: then the other two are swapped. They are side by side, or across from each other.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="cycle">2c. Move the other three</h3>
+  <h3 id="cycle">2c. One: move the other three</h3>
   <p><strong>Goal: all four top corners in their places.</strong></p>
   <p><strong>Matters:</strong> where the corners are. The front right one stays, and so does the first layer.<br><strong>Doesn't matter:</strong> which way they face. The sequence often turns them; Step 3 orients them.</p>
   <ol>
@@ -190,10 +195,40 @@
   </ol>
   <figure>
     <div class="pair">
-      <img src="img/cycle-1.svg?v=1227d" alt="From above. The front right corner has a tick; arrows show the other three going anticlockwise. After U R U' L' U R' U' L all four have a tick; the two in front have blue on top, not yellow">
-      <img src="img/cycle-2.svg?v=1227d" alt="The same, but the three corners must go clockwise. After U R U' L' U R' U' L twice all four have a tick">
+      <img src="img/cycle-1.svg?v=1227e" alt="From above. The front right corner has a tick; arrows show the other three going anticlockwise. After U R U' L' U R' U' L all four have a tick; the two in front have blue on top, not yellow">
+      <img src="img/cycle-2.svg?v=1227e" alt="The same, but the three corners must go clockwise. After U R U' L' U R' U' L twice all four have a tick">
     </div>
     <figcaption>Arrows show where each corner must go. One way round: once. The other way round: twice.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="beside">2d. Two side by side: swap the other two</h3>
+  <p><strong>Goal: all four top corners in their places.</strong></p>
+  <p><strong>Matters:</strong> where the corners are. The two at the right are in their places, and the first layer stays.<br><strong>Doesn't matter:</strong> which way they face. The sequence turns them; Step 3 orients them.</p>
+  <p>It is the sequence of 2c twice, with <code>U2</code> between.</p>
+  <ol>
+    <li>Turn the whole cube (<code>y</code>: the right face comes to the front) until the two that are in their places are at the <strong>right</strong>. The swapped two are at the left.</li>
+    <li>Do <code data-case="places-beside">U R U' L' U R' U' L U2 <br>U R U' L' U R' U' L U'</code>. Now all four are in their places.</li>
+  </ol>
+  <figure>
+    <img src="img/beside.svg?v=1227e" style="max-width:560px;margin:0 auto" alt="From above. The two corners at the right have a tick; an arrow with two heads goes between the two at the left. After U R U' L' U R' U' L U2 U R U' L' U R' U' L U' all four have a tick">
+    <figcaption>The two at the left change places.</figcaption>
+  </figure>
+  <p><strong>Shorter, with one more sequence to learn:</strong> hold the swapped two in front instead, and see <a href="#advanced">Advanced: swap two corners</a>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="across">2e. Two across: swap the other two</h3>
+  <p><strong>Goal: all four top corners in their places.</strong></p>
+  <p><strong>Matters:</strong> where the corners are. The first layer stays.<br><strong>Doesn't matter:</strong> which way they face. The sequence turns them; Step 3 orients them.</p>
+  <p>Again the sequence of 2c twice, this time with <code>U'</code> between.</p>
+  <ol>
+    <li>Hold the cube with any side in front, yellow on top.</li>
+    <li>Do <code data-case="places-across">U R U' L' U R' U' L U' <br>U R U' L' U R' U' L</code>.</li>
+    <li>Turn <code>U</code> until all four are in their places.</li>
+  </ol>
+  <figure>
+    <img src="img/across.svg?v=1227e" style="max-width:560px;margin:0 auto" alt="From above. The corners at the back right and the front left have a tick; an arrow with two heads goes between the other two. After U R U' L' U R' U' L U' U R U' L' U R' U' L all four have a tick">
+    <figcaption>Two across from each other change places. Here they fit at once; from another side you turn the top at the end.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -226,9 +261,46 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
+  <h2 id="advanced">Advanced: swap two corners</h2>
+  <p><strong>You don't need this:</strong> the three steps above solve every cube. It is one more sequence, for those who want it. It swaps two corners side by side and changes nothing else, and it can take the place of 2b to 2e.</p>
+  <p><strong>Goal: every corner of the last layer, the yellow one, in its place,</strong> as in Step 2.</p>
+  <p><strong>Matters:</strong> which corners are in their places (<a href="#in-place">2a</a>). The first layer stays done.<br><strong>Doesn't matter:</strong> which way the yellow corners face.</p>
+  <figure>
+    <img src="img/places-goal.svg?v=1227d" style="max-width:300px;margin:0 auto" alt="The goal: all four top corners in their places. The two at the front show yellow on a side, not on top">
+    <figcaption>The goal, the same as in Step 2.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>The first layer, the white one, is done and at the bottom, yellow on top.</p>
+  <ol>
+    <li>Turn <code>U</code> until <strong>two corners side by side</strong> are in their places. The other two are swapped.</li>
+    <li>Turn the whole cube (<code>y</code>: the right face comes to the front) until the two that are in their places are at the back. The swapped two are now in front.</li>
+    <li>Do <code data-case="places-swap">R' F R' B2 R F' R' B2 R2 U'</code>. Now all four are in their places: go to <a href="#orient">Step 3</a>.</li>
+  </ol>
+  <figure>
+    <img src="img/swap.svg?v=1227e" style="max-width:640px;margin:0 auto" alt="The two top corners in front, outlined in orange, are swapped; an arrow with two heads goes between them. After R' F R' B2 R F' R' B2 R2 U' both are in their places and the sides match. The left side floats beside the cube as its shadow face">
+    <figcaption>The two in front change places. A corner with yellow on top keeps it on top. The left side, which you can't see, floats beside the cube.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>No turn of <code>U</code> gives two side by side?</strong></p>
+  <ul>
+    <li>All four are in their places after one of the turns: there is nothing to swap. Go to Step 3.</li>
+    <li>Else two corners <strong>across from each other</strong> are swapped. Do <code>R' F R' B2 R F' R' B2 R2 U'</code> once, from any side, and begin again with 1. This comes at most once.</li>
+  </ul>
+  <figure>
+    <div class="pair">
+      <img src="img/swap-hold.svg?v=1227e" alt="The top from above. The two corners at the back have a tick; an arrow with two heads goes between the two in front">
+      <img src="img/swap-across.svg?v=1227e" alt="Two corners across from each other have a tick. After R' F R' B2 R F' R' B2 R2 U' and then U, two corners side by side have a tick, both at the left">
+    </div>
+    <figcaption>From above, with the sides folded out. A tick: in its place. Two side by side: hold them at the back. Two across: the sequence once, then a turn of the top brings two side by side.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>It also works at the very end.</strong> Is yellow on top on all four corners, and only two side by side are swapped? Hold these two in front and do <code>R' F R' B2 R F' R' B2 R2 U'</code>. The cube is solved.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="sources">Sources</h2>
   <ul>
-    <li>The method: Steps 2, 5 and 6 of our <a href="../beginner-3x3/">3x3 guide</a>, which follows the beginner solver of <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>.</li>
+    <li>The method: the beginner solver of <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>. The steps are the same as for the corners in our <a href="../beginner-3x3/">3x3 guide</a>.</li>
+    <li>The advanced sequence: <a href="https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf">Rubik's Mini Solution Guide</a>, page 25.</li>
     <li>Notation: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</li>
     <li>This page assumes the usual colours: yellow opposite white, blue opposite green, red opposite orange.</li>
   </ul>
