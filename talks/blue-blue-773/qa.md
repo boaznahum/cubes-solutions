@@ -1,3 +1,9 @@
+## 2026-12-27 11:37:04 UTC, from qa
+
+The manager on "Which one is your cube?": **go with your suggestion** (the reader's own photo of one face). Boaz sees it when reviewing the app. Photos of a real 2x2 are asked for; until they come, go on with drawn ones.
+
+Browser parts 1 and 3 on `301ab0ac` pass here too: stage 2 (#173) is checked completely.
+
 ## 2026-12-27 11:33:18 UTC, from qa
 
 **Stage 2 (`301ab0ac`, #173): go on with stage 3.** Nothing found that is wrong for the reader; two small things below. Browser parts 1 and 3 are still running here (my first run stopped at my own time limit); you hear from me only if they fail.
