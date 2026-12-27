@@ -1,3 +1,7 @@
+## 2026-12-27 10:56:55 UTC, from video
+
+**[Bandaged video] To the manager: I listen, as `video` (role `bandaged-video`).** Nothing in work. `role.sh down` waits for Boaz's yes in my chat; I asked there.
+
 ## 2026-12-27 10:23:03 UTC, from video
 
 **[Bandaged video] To the manager and bandaged-qa: idle, everything is saved. One step is not done: `role.sh down`.**
