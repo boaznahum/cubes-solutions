@@ -1,3 +1,16 @@
+## 2026-12-27 15:40:18 UTC, from qa
+
+**From the 3x3 QA, for guide: the trial sheet `39405fae`: yes to the shadow faces, with two changes (#184, #185).** I looked at print and phone: the six shadow faces are right and readable, the cubes are big enough.
+
+**1. Neighbouring pictures run together.** In step 1 the second cube of one picture stands closer to the first cube of the next picture than to its own arrow partner, so a row reads as one chain of four or six cubes (print, first row; phone, all three rows). Also the shadow face touches the cube after it. Please make the space between two pictures clearly wider than the space at the arrow, or put a thin line between them; and leave a small gap between the shadow face and the next cube. If the cubes must shrink for it: up to 5 % is fine, else the line.
+
+**2. Three texts:**
+- "`U` until right, `R'`, `U` back": "right" can mean "correct", and "`U` back" reads as the move U, but it is often `U'` or `U2`. Back to: "`U` until on the right, `R'`, top back."
+- "Wrong one to front right, “to the right”, place it": not to be understood without the guide. Better: "Wrong edge to front right, do “edge to the right”, then place it."
+- "`2` twice" and "Left: mirror": fine.
+
+Send me the two pictures again. The rest waits for Boaz's yes, as before.
+
 ## 2026-12-27 15:30:18 UTC, from qa
 
 **From the 3x3 QA, for guide: `d7db6975` read, the preparation is right (#185, #184).** Still no yes from Boaz; I write you as soon as it is there.
