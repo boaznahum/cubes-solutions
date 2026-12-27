@@ -29,15 +29,15 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 ROWS = {
     "3x3": [
         ("work", "The guide with your GAN is approved. Seven pictures get sharper for a phone, then it is tested on the site.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
-        ("work", "All pictures are drawn with your GAN. Draws seven of them bigger, so that they are sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
+        ("work", "The seven sharper pictures are on their way to the site. Looks at the live page next.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("work", "Has begun with the look of your GAN. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
         ("closed", "The English videos are finished. The Hebrew waits for your review.", ""),
     ],
     "2x2": [
-        ("work", "1.4 is live and tested. Checks the first part of the video, and entering a cube by hand.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("wait", "The parity and your photo of the solved cube are live. Nothing left to do now.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.4 is live: the parity, and a louder English voice. Now 1.5: entering a cube by hand. Then a better reader for your photos.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "Looks at part 3 in English, 4:52 long, drawn at 17:53. Then the other three parts.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "Tests app 1.5, where you can enter a cube by hand. Then looks at part 3 of the video.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("archived", "The guide is finished and live: the parity, your photo of the solved cube, all pictures sharp on a phone.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "1.5 is built: entering a cube by hand. It goes live after the yes of the QA. Then a better reader for your photos.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "Part 3 in English is drawn, 4:52 long. Two small faults are being repaired. Then the other three parts.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -46,9 +46,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Leads the steps of the app. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("work", "Has your list. Makes the large pictures smaller, and draws all photos anew from the model, set by set; only the photo at the top stays.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "You said go: now it gets its steps, with voice, all drawn from the model and nothing from the pictures of the guide. Live now is 0.4, only a cube to turn.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
+        ("work", "Checked how the app solves Step 1: 2,000 cubes, all right. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "The smaller sizes on the page are live. Next: the blurred pictures drawn larger, then Figure 10, then all photos drawn from the model; only the photo at the top stays.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
+        ("work", "Makes the page of Step 1, with cubes drawn from the model. Live now is 0.4, only a cube to turn.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
@@ -61,7 +61,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "wait", "Free. Part 3 of the 2x2 video is drawn.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "work", "Joins part 3 of the 2x2 video again, with two small repairs.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
