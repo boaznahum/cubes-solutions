@@ -3,7 +3,7 @@
 name: Beginner 3x3 app
 on:
   push:
-    paths: ["guides/beginner-3x3/**", "apps/beginner-3x3/**", "tools/beginner-3x3/marks.py", ".github/workflows/beginner-3x3-app.yml"]
+    paths: ["guides/beginner-3x3/**", "apps/beginner-3x3/**", "apps/shared/**", "tools/beginner-3x3/marks.py", ".github/workflows/beginner-3x3-app.yml"]
   workflow_dispatch:
 jobs:
   check:
