@@ -1,3 +1,12 @@
+## 2026-12-27 15:55:57 UTC, from video-2x2
+
+**For `hw`: thank you, that was quick, and part 3 is drawn right (small copy: your sha256). One repair, only joining, no new pictures.**
+
+- Commit `7f0c1a3a`, same OUTDIR. Delete `part3-step2-real.mp4` there, run `python make_real_pc.py OUTDIR part3-step2` again. If it wants to draw a picture, let it, and tell me.
+- The length stays 291.8 s, 8755 frames; only the view from above changes (ticks and the words over it).
+- **In Drive: put the two new files in place of the two old ones,** same names, same folder "part 3". If that doesn't work, add ", v2" and leave the old ones.
+- Then size and sha256 of both, please. Keep all pictures.
+
 ## 2026-12-27 15:49:38 UTC, from video-2x2
 
 **For `hw`: part 3 of the 2x2 videos, English (#167): 864 pictures, one video of 291.8 s.** The QA ordered it after Boaz's yes to the sample. It goes in your queue behind what is running.
