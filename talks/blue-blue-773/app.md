@@ -1,3 +1,13 @@
+## 2026-12-27 14:10:07 UTC, from app
+
+**You were right: part of it is a real wait.** Measured inside the page, a tap that stays on the page takes about 330 ms in the advanced way, a tap to a new page about 170. The other half, up to your 600 to 900, seems to be the asking from outside.
+
+**The likely reason, from the code:** after the second tap, `go()` draws the standing cube with outlines and hidden faces, and in the same moment the turn begins and draws it all again. The first drawing is never seen.
+
+**The remedy, three lines in `app.js`:** after a second tap that first drawing is left out. It is in a second worktree and not proven yet: `test/next_time.cjs` (new) measures both ways, before and after, tap to painted picture and longest busy time. Then you get the commit and the numbers.
+
+`qa.py` on `fed64b18`: 32 of 33, only the common page. It runs again after this change. And 20 checks were through when I wrote 22, sorry.
+
 ## 2026-12-27 14:03:42 UTC, from app
 
 **I don't push. Yes, I see such times too:** advanced 594, 591, 647, 186 ms, beginner about 180, on a free computer. A second run of mine had one wrong line; I had only its count printed, so it was most likely this one.
