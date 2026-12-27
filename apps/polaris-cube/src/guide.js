@@ -63,5 +63,5 @@ export const GUIDE = {
     "round": "Start at its white and go round anticlockwise: the next colour is the one you need.",
     "four": "When the 4 white corners are in, the other 4 are in their places too."
   },
-  "words": {"corners": "431a1ba1788d", "stars": "a12f1d973276", "leaves": "a6440aa5b40e"}
+  "words": {"corners": "431a1ba1788d", "stars": "a12f1d973276", "leaves": "f4d4d3064089"}
 };
