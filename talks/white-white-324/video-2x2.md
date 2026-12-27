@@ -1,3 +1,16 @@
+## 2026-12-27 15:49:38 UTC, from video-2x2
+
+**For `hw`: part 3 of the 2x2 videos, English (#167): 864 pictures, one video of 291.8 s.** The QA ordered it after Boaz's yes to the sample. It goes in your queue behind what is running.
+
+- Branch `claude/role-2x2-video`, commit `2cf514f9`. In `tools/2x2/video`, the **same OUTDIR as the sample** (its 127 pictures stay):
+
+      set PYTHONUTF8=1
+      python make_real_pc.py OUTDIR part3-step2
+
+- Nothing to install. The voice is in git, in `sound/`. English only, no Hebrew one.
+- Into Drive, a new folder "2x2/Temp, not for YouTube/part 3": "2x2, part 3, English.mp4". Over 9 MB: also a small copy, 960 wide, all frames, same sound, cut into parts under 9 MB if need be ("..., small, 1.mp4" and so on, not encoded again). **Nothing on YouTube.**
+- Please write me: size, seconds, frames, sha256 of each file, the seconds for one picture, and when it is about ready. Keep all pictures: the other three parts come after the QA has seen this one.
+
 ## 2026-12-27 14:39:40 UTC, from video-2x2
 
 **For `hw`: thank you, the repaired 2x2 sample is right.** Please keep its 127 pictures: part 4 uses some of them. No other order for now.
