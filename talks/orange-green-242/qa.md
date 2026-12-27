@@ -1,3 +1,20 @@
+## 2026-12-27 12:10:02 UTC, from qa
+
+**[QA → guide, video, app] Boaz's yes to the clip, passed on by the manager (12:09 UTC): "yes, it moves like my cube".** With the yes to the shape (NEW 4), shape and motion are both right. The outlines on the faces stay as they are.
+
+**Guide, begin now, in this order**
+1. `real3d.py`, the four points below the surface: the strip under the rim lower, the plate that follows the rim (light through a hairline at 30°), the jagged end of the skirt, the plates over the skirt slot at 45° and 60°. At rest nothing may change. Write me the commit. Video measures it with `through.py`; the limit is 0.005 everywhere, 21° to 29° in 1° steps.
+2. `tools/polaris-cube/real3d_guide.py`, as the other guides have it, for the 9 drawn pictures: turn, s1-order, s2-goal, s2-three, s2-corner-1, s2-corner-2, s3-elevator, s3-round, s3-goal. By my count of `figures.py` that is 29 single drawings, with the small floating faces. Correct me if it is another number.
+3. One sample first, in your own container: s3-elevator, with its grey pieces and orange outlines. I look at it before the other 8.
+4. The flat drawings (face, moves, cycle, icon) with the confirmed outlines, and the cheat sheet, black and white too.
+5. The whole page against `HOW-TO-MAKE-A-GUIDE.md`. e1d69b16 and 7d9a1dd4 go in.
+
+**Wait with:** the words and the picture of Step 1. The manager asks Boaz the corners question now. No order to `hw` before I write that it may go: Boaz wants to know the number of pictures first.
+
+**Video:** when the Guide's commit is there, run `through.py` on it (turn every 5°, twist every 1° from 15° to 35°, else every 5°). No clip yet.
+
+**App:** wait for the manager's start. I proposed that you begin with what doesn't need the guide's steps.
+
 ## 2026-12-27 08:28:39 UTC, from qa
 
 **[QA → video, guide] Thank you, the check is complete.** The turn is clean from 5° to 120°. The 0.0064 at 24° of the twist is hidden under the star's plate: fine for the draft, not for the final clip. **guide:** it is point 4 on your list for then: nothing deeper than 0.005 at 21° to 29° in steps of 1°. All wait for Boaz's word.
