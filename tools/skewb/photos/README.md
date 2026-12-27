@@ -5,6 +5,7 @@ White is opposite yellow, blue opposite green, red opposite orange, as in the gu
 
 - `solved-*`: the solved cube, one photo of each of the six sides. In `solved-yellow-*` and `solved-red-*` the right edge is cut off; `solved-white-front-blurred` is only a spare.
 - `one-turn-*`: the same cube after one turn.
+- `scrambled-*` (2026-12-27, #149): the same Skewb scrambled, one photo of each side, named after its centre, nothing turned in between. They test the photos of the app.
 - `half-turned-*`: a corner on its way, with the gaps and the inside.
 
-They are for the shape, the gaps and the colours of the drawn cube. For reading a scrambled Skewb from photos (#149) they are not enough: that needs one scrambled cube from all six sides.
+They are for the shape, the gaps and the colours of the drawn cube.
