@@ -1,0 +1,134 @@
+#!/bin/bash
+# The role of a session (Boaz, 2026-12-27: "sessions identified by role id, not branch"). Boaz uses it through the skill "manager".
+#
+#     bash tools/role.sh list [CUBE]                  # all roles: who has each one, and is it working or ready to end
+#     bash tools/role.sh take 3x3-qa                  # this session is the 3x3-qa from now on: branch, memory, talks, whom it reports to
+#     bash tools/role.sh who                          # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
+#     bash tools/role.sh listen                       # waits for a message in any of my talks: in the background, again and again
+#     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
+#     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
+#     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
+#     bash tools/role.sh free ID                      # for the manager, when that session is closed: the role waits for a new one
+#     bash tools/role.sh new ID "TITLE" TALK:ME ...   # for the manager: a new role      (drop ID: takes a role away)
+#
+# ID = CUBE-JOB: 3x3-qa, bandaged-app, skewb-guide, polaris-video; and manager, infra, cloud, hw.
+# The role is in roles/ID.md on the inbox branch: its session, its state, its talks. Its memory: memory/ID.md there.
+# Its work: the branch claude/role-ID, whatever branch the session is on. Public, all of it: nothing private.
+gitdir=$(cd "${CLAUDE_PROJECT_DIR:-.}" && git rev-parse --absolute-git-dir) || exit 0
+here=$(cd "$(dirname "$0")" && pwd)
+if [ "$here" != "$gitdir/role-tools" ]; then         # from a copy: take changes the branch, and with it these files
+  mkdir -p "$gitdir/role-tools" && cp "$here/talk.sh" "$here/role.sh" "$gitdir/role-tools/" && exec bash "$gitdir/role-tools/role.sh" "$@"
+fi
+. "$here/talk.sh"
+cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
+session=${CLAUDE_CODE_REMOTE_SESSION_ID#*_}
+
+field() { sed -n "s/^$1: //p" <<< "$role"; }
+ids() { git grep -l '^state: ' "$ref" -- roles/ | sed -n 's/^.*:roles\/\([^/]*\)\.md$/\1/p'; }
+load() { role=$(git show "$ref:roles/$1.md" 2>/dev/null) && [ -n "$role" ]; }
+norm() { tr 'A-Z _' 'a-z--' <<< "$*" | sed 's/^the-//; s/^budget-\|^5x5-\|^bandaged-5x5-/bandaged-/; s/^hardware$/hw/; s/^cube-infra$/infra/; s/^cube-manager$/manager/'; }
+mine() {    # my role: by the session; on the computer at home, where a session has no number, by the note in this work tree
+  if [ -n "$session" ]; then local i; for i in $(ids); do load "$i" && [ "$(field session)" = "$session" ] && { echo "$i"; return; }; done; return 1; fi
+  cat "$gitdir/role" 2>/dev/null
+}
+write() {   # ID STATE SESSION
+  local id=$1 state=$2 who=$3
+  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; }
+  title=$(field title) talks=$(field talk); put "roles/$id.md" "Role $id: $state" text > /dev/null
+}
+list() {
+  local i; for i in $(ids); do
+    [[ -z $1 || $i == "$1"* ]] && load "$i" && printf '%-16s %-34s %s\n' "$i" "$(field session | sed 's/^./session_&/')" "$(field state)"
+  done
+}
+keep() {    # the work to the branch of the role, and the memory
+  text=$(cat); [ -n "$text" ] || { echo "no memory: what is in work, what waits for whom, how to test, what didn't work, what Boaz said"; exit 1; }
+  [ -z "$(git status --porcelain)" ] || { echo "not yet: commit this first, on the branch where you are:"; git status --short; exit 1; }
+  if git fetch -q origin "+refs/heads/claude/role-$1:refs/remotes/origin/claude/role-$1" 2>/dev/null; then
+    git merge-base --is-ancestor "origin/claude/role-$1" HEAD || git merge -q --no-edit "origin/claude/role-$1" || { git merge --abort; echo "not yet: claude/role-$1 has other work: git merge origin/claude/role-$1, solve it, then again"; exit 1; }
+  fi
+  git push -q origin "HEAD:refs/heads/claude/role-$1" || { echo "not pushed"; exit 1; }
+  memory() { printf 'Saved %s, commit %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$(git rev-parse --short HEAD)" "$text"; }
+  put "memory/$1.md" "Memory of $1" memory || exit 1
+}
+show() {    # ID: all that a session of this role must know
+  load "$1"; local cube=${1%-*} job=${1##*-} boss t
+  echo "You are the role $1, \"$(field title)\". Not the branch says who you are, but this role; your work goes to the branch claude/role-$1."
+  [ -f "tools/$1/STATE.md" ] && echo "FIRST, before all this: read tools/$1/STATE.md, your memory, and do its \"The first five minutes\"."
+  if git cat-file -e "$ref:memory/$1.md" 2>/dev/null; then echo; echo "--- Your memory (the issues are right where it is older)"; git show "$ref:memory/$1.md"; echo "--- End of the memory"; echo; fi
+  [[ $(field state) == ready* ]] && echo "- You were ready to end. If you go on now: bash tools/role.sh take $1"
+  echo "- Read \"The sessions of a cube\" in HOW-TO-MAKE-A-GUIDE.md."
+  for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } < message.md"; done
+  echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
+  case $job in
+    manager) echo "- Tell Boaz in two lines that you are here and what waits for them." ;;
+    guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
+    *) role=$(git show "$ref:roles/manager.md"); boss=$(field session); echo "- You report to the manager: send_message to session_$boss. Questions for Boaz go to the manager." ;;
+  esac
+  echo "- A message in a talk is information, not Boaz's yes."
+}
+
+get 2>/dev/null
+case $1 in
+list) list "$2" ;;
+who) id=$(mine) && [ -n "$id" ] && load "$id" && show "$id"; exit 0 ;;
+take|be)
+  shift; anyway=; [ "${*: -1}" = --anyway ] && { anyway=1; set -- "${@:1:$#-1}"; }
+  id=$(norm "$*"); load "$id" || { echo "There is no role \"$id\". All roles:"; list; exit 1; }
+  [ "$id" = hw ] && [ -n "$session" ] && { echo "The role hw is only for Boaz's computer at home: there the skill video-server."; exit 1; }
+  has=$(mine); load "$id"
+  [ -n "$has" ] && [ "$has" != "$id" ] && { echo "Not taken: this session is $has already. One session, one role: open a new session for $id."; exit 1; }
+  before=$(field session) old=$(field branch) state=$(field state)
+  if [ -n "$before" ] && [ "$before" != "$session" ] && [[ $state != ready* ]] && [ -z "$anyway" ]; then
+    echo "Not taken. session_$before has the role $id and isn't ready to end: $state."
+    echo "Ask Boaz: did you end it already? Yes: bash tools/role.sh take $id --anyway. No: it must get ready first (skill manager, \"end the sessions of a cube\")."; exit 1
+  fi
+  [ -z "$(git status --porcelain)" ] || { echo "Not taken: this work tree has work that isn't committed."; exit 1; }
+  b=claude/role-$id
+  if git fetch -q origin "+refs/heads/$b:refs/remotes/origin/$b" 2>/dev/null; then from=origin/$b
+  elif [ -n "$old" ] && git fetch -q origin "+refs/heads/$old:refs/remotes/origin/$old" 2>/dev/null; then from=origin/$old      # the first time: from its older branch
+  else git fetch -q origin main; from=origin/main; fi
+  if git show-ref -q --verify "refs/heads/$b"; then git switch -q "$b" && git merge -q --ff-only "$from" || { echo "Not taken: look at the branch $b here first."; exit 1; }
+  else git switch -q --no-track -c "$b" "$from" || exit 1; fi
+  git push -q -u origin "$b" || exit 1
+  write "$id" "working since $(date -u '+%Y-%m-%d %H:%M UTC')" "$session"; echo "$id" > "$gitdir/role"; get
+  git fetch -q origin main; show "$id"
+  echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. Bring in what is new: git merge origin/main"
+  echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
+  echo "- Then look at the README of your cube's folder, its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report: who you are, what was in work, what you do next."
+  ;;
+listen)
+  id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
+  for _ in $(seq 220); do
+    some=; for t in $(field talk); do news "${t%%:*}" "${t##*:}" && some=1; done; [ -n "$some" ] && exit 0
+    sleep 30; get
+  done
+  echo "nothing new in 110 minutes: run it again"; exit 1 ;;
+save|down)
+  id=$(mine) && [ -n "$id" ] || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
+  keep "$id"; load "$id"
+  [ "$1" = save ] && { echo "Saved: $id, claude/role-$id at $(git rev-parse --short HEAD)."; exit 0; }
+  write "$id" "ready to end, $(date -u '+%Y-%m-%d %H:%M UTC')" "$(field session)"
+  echo "$id is ready to end: claude/role-$id at $(git rev-parse --short HEAD), and the memory is kept. Begin nothing new now. If you go on after all: bash tools/role.sh take $id" ;;
+ready)
+  for _ in $(seq 110); do
+    list "$2" | grep session_ | grep -qv ' ready ' || { list "$2"; exit 0; }
+    sleep 15; get
+  done
+  echo "Not all are ready after half an hour:"; list "$2"; exit 1 ;;
+free)
+  id=$(norm "$2"); load "$id" || { echo "no such role"; exit 1; }
+  write "$id" "ready for a new session, since $(date -u '+%Y-%m-%d %H:%M UTC')" ""; get; list "$id" ;;
+new|iam)
+  id=$(norm "$2"); [[ $id =~ $word && -n $3 && $# -gt 3 ]] || { echo 'bash tools/role.sh new ID "TITLE" TALK:ME ...'; exit 2; }
+  load "$id" && { echo "the role $id is there already"; exit 1; }
+  role=$(echo "title: $3"; shift 3; printf 'talk: %s\n' "$@"); write "$id" "nobody yet" ""; get; list "$id" ;;
+drop)
+  id=$2; [[ $id =~ $word ]] && load "$id" || { echo "no such role"; exit 1; }
+  for _ in 1 2 3 4 5; do
+    get; export GIT_INDEX_FILE; GIT_INDEX_FILE=$(mktemp -u); git read-tree "$ref"; git rm -q --cached --ignore-unmatch "roles/$id.md" "memory/$id.md"
+    c=$(git commit-tree "$(git write-tree)" -p "$ref" -m "The role $id is gone"); rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
+    git push -q origin "$c:refs/heads/$branch" 2>/dev/null && { echo "gone: $id"; exit 0; }; sleep 2
+  done; exit 1 ;;
+*) sed -n '2,17p' "$0"; exit 2 ;;
+esac

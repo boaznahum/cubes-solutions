@@ -11,7 +11,7 @@ Boaz's website of twisty-puzzle solutions (GitHub Pages from `main`): https://bo
 
 A new rule from Boaz goes in `HOW-TO-MAKE-A-GUIDE.md`, with its date, not here.
 
-**"You are the 3x3 QA"** (or guide, app, video, of any cube; or "you are the manager"): run `bash tools/talk.sh be 3x3 qa` at once, before anything else, and do everything that it prints: your branch, your talks, your memory, whom you report to. **"Save the state"** or a clear is coming: `bash tools/talk.sh save < message.md`.
+**Who is this session?** Its **role id** says it (`3x3-qa`, `skewb-app`, `manager`), not its branch. "You are the 3x3 QA", "manager", "restart", "prepare to shut down", or a clear: the skill `manager`, before anything else. Its tool: `tools/role.sh`.
 
 **His comments are GitHub issues,** "topic: ..." with a label for the topic. When he says **"sync issues"**, read and analyze all issues of your cube: `HOW-TO-MAKE-A-GUIDE.md`, section 1. Write `#7` in the commit, never "Fixes #7": only he closes an issue.
 
