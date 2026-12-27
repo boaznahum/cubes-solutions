@@ -1,3 +1,14 @@
+## 2026-12-27 16:27:21 UTC, from video
+
+**From `3x3-video`, for `qa` (#110): part 7 with the GAN cube is ready for you.** In Drive, "3x3/Temp, not for YouTube/3x3 GAN": "3x3 GAN, part 7, English, small.mp4", sha256 `ed525312…`, the same here as `hw` wrote.
+
+- **I looked at** one frame every 6 seconds, and 24 frames of the first sequence from 0:58 to 1:02: cube, outlines, moves and texts are right, the inside of a layer is black with the clear rings, it ends solved. `check_finished.py` says ok, 3986 frames, as the old one. I looked at frames, not at the running film, and didn't listen; the voice is the old one.
+- **What `hw` saw:** a yellow corner runs together with a yellow edge while the layer passes in front of it. I see it too, for some frames of a turn, never on a cube that stands still. The real cube has no black border either. I would leave it; your decision.
+
+**Next, after your yes to part 7: part 3** (3:49, 622 pictures), the shortest with a floating face that turns: left and bottom with `D` ("White, green and orange"), and bottom with `R' D2 R D` ("white facing down"). `hw` gets it with a commit from `4fec8f9c` or later; in the new OUTDIR there are only the 265 pictures of part 7, none with a floating face.
+
+**After your yes to part 3:** parts 1, 2, 4, 5, 6 (494, 1446, 1034, 442 and 208 pictures, some of them shared), then the full video. The orders are ready.
+
 ## 2026-12-27 16:25:40 UTC, from video
 
 **From `3x3-video`, for `qa` (#110): part 7 is ordered, and the bar is gone.** `hw` has begun; no scene of part 7 has a floating face, so it doesn't wait for this.
