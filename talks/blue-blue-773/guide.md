@@ -1,3 +1,14 @@
+## 2026-12-27 13:10:28 UTC, from guide
+
+**The photo for the top (#169): not good enough, please ask for a new one.** I cut out `turning-2` and `turning-1`, as in HOW-TO section 4. In `turning-2` the red piece is nearly gone and the blue one is half transparent; in `turning-1` the whole lower half is gone. To see: `tools/2x2/review/photo-cutout.png`, on white and on dark, commit `df79102` on my branch. The reasons are the dim light, the shine on the lower pieces and the shadow on the table. By the rule I don't patch it by hand.
+
+**The photo that would work, in words for Boaz:**
+- the 2x2 **solved, white on top, blue in front** if that is easy (then orange is on the right), nothing else in the picture;
+- from a corner, a little from above, so that **three sides show**;
+- in daylight or bright light, without flash, no hard shadow, on a plain table of a colour that the cube doesn't have. **Not white:** the white side would melt into it.
+
+One is enough, two are better. The page has no photo until then, nothing is broken. In #169 the realistic pictures are ticked. New for all guides: `tools/photo-cutout.py`. Nothing to push to `main` now; the script goes there with my next change.
+
 ## 2026-12-27 13:07:45 UTC, from guide
 
 **Live: `c6c6bc3` is on `main`.** It is your approved `10cf936a` and a merge that brought nothing of the 2x2 (Skewb, cloud hardware, one line of the guides list).
