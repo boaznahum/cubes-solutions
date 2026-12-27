@@ -1,0 +1,170 @@
+1
+00:00:00,000 --> 00:00:04,350
+Step 4, slowly. The two lower layers are done.
+
+2
+00:00:04,400 --> 00:00:06,517
+Yellow stays on top.
+
+3
+00:00:06,567 --> 00:00:15,517
+Goal: a yellow cross on top.
+The side of each edge matches its centre.
+
+4
+00:00:15,567 --> 00:00:20,483
+The four yellow corners don't matter yet: they are grey.
+
+5
+00:00:20,533 --> 00:00:27,450
+We do it in two parts. First, yellow up on the edges.
+Then, the side colours.
+
+6
+00:00:27,500 --> 00:00:35,217
+Here is the same cube, seen from above.
+We look only at the edges: where is yellow on top?
+
+7
+00:00:35,267 --> 00:00:42,450
+You see a line, an L, or only a dot.
+Or the cross is there already. Then skip this part.
+
+8
+00:00:42,500 --> 00:00:46,950
+On our cube it is a line, from the front to the back.
+
+9
+00:00:47,000 --> 00:00:54,350
+For the moves, the line must go from left to right.
+So turn the top once.
+
+10
+00:00:54,400 --> 00:00:58,217
+This is the picture in the guide:
+a line from left to right.
+
+11
+00:00:58,267 --> 00:01:04,417
+Now these six moves.
+
+12
+00:01:04,467 --> 00:01:07,083
+The yellow cross is there.
+
+13
+00:01:07,133 --> 00:01:14,483
+Now the sides of the four edges. The round dots are the centres.
+Each edge must match the dot next to it.
+
+14
+00:01:14,533 --> 00:01:19,217
+Turn the top, until the edge on the right matches its centre.
+
+15
+00:01:19,267 --> 00:01:23,483
+Here, the other three match too. We are lucky.
+
+16
+00:01:23,533 --> 00:01:30,450
+The yellow cross is done.
+Check each side: turn the whole cube.
+
+17
+00:01:30,500 --> 00:01:33,850
+Your cube may look different.
+
+18
+00:01:33,900 --> 00:01:38,117
+This is an L: two yellow edges, next to each other.
+
+19
+00:01:38,167 --> 00:01:44,983
+Turn the top, until the L is on the left and at the back.
+Here it is there already.
+
+20
+00:01:45,033 --> 00:01:54,850
+Then these six moves. Look carefully:
+here U comes before R.
+
+21
+00:01:54,900 --> 00:01:59,083
+The cross.
+
+22
+00:01:59,133 --> 00:02:03,383
+Only the centre is yellow. No edge shows yellow on top.
+
+23
+00:02:03,433 --> 00:02:09,517
+Do the moves for the L.
+
+24
+00:02:09,567 --> 00:02:15,350
+Now there is a line. Turn the top once,
+to make it go from left to right.
+
+25
+00:02:15,400 --> 00:02:20,783
+And the moves for the line.
+
+26
+00:02:20,833 --> 00:02:25,383
+From the dot to the cross.
+
+27
+00:02:25,433 --> 00:02:36,017
+Now the side colours. Here the right edge and the back edge match.
+But the front edge and the left edge must change places.
+
+28
+00:02:36,067 --> 00:02:38,050
+This is the picture in the guide.
+
+29
+00:02:38,100 --> 00:02:48,650
+These eight moves swap the front and the left edge.
+We call them the swap.
+
+30
+00:02:48,700 --> 00:02:50,317
+All four match.
+
+31
+00:02:50,367 --> 00:02:55,083
+First, turn the top until the right edge matches.
+Then look at the back.
+
+32
+00:02:55,133 --> 00:03:07,083
+The edge for the back is on the left.
+So turn the top once, do the swap, and turn the top back.
+
+33
+00:03:08,333 --> 00:03:09,950
+All four match.
+
+34
+00:03:10,000 --> 00:03:15,517
+Again the right edge matches.
+Now the edge for the back is in front.
+
+35
+00:03:15,567 --> 00:03:24,083
+First one swap: it brings that edge to the left.
+
+36
+00:03:24,133 --> 00:03:32,650
+And now it is the case we just saw.
+
+37
+00:03:32,700 --> 00:03:38,717
+All four match. If the front and the left are still wrong at the end,
+do the swap once more.
+
+38
+00:03:38,767 --> 00:03:45,017
+The yellow cross is done.
+Next, step 5: the yellow corners to their places.
+
