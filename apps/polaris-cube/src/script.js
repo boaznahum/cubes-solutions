@@ -60,7 +60,7 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
   function corners(hit) {
     if (hit.case === 'first') {
       round++; count = 0; const mark = orange(hit.corner), hold = hit.acts.map(act), row = hit.ready + 1;
-      step({ title: 'The first corner', acts: [...why(SAY.any), { say: SAY.take[row], marks: [mark], rest: true }, ...(hold.length ? hold.map(m => ({ move: m, say: SAY.bring })) : [SAY.here]), { say: SAY.into, marks: [PLACE, mark] }], close: { place: hit.corner }, marks: [PLACE, mark], mine: null, wait: slow });
+      step({ title: 'The first corner', acts: [...why(SAY.any), { say: SAY.take[row], marks: [mark], rest: true }, ...(hold.length ? hold.map(m => ({ move: m, say: SAY.bring })) : [SAY.here]), { say: SAY.into, marks: [PLACE] }], close: { place: hit.corner }, marks: [PLACE], mine: null, wait: slow });
       return;
     }
     if (hit.case === 'left') {

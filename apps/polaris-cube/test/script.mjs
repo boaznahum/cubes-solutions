@@ -5,7 +5,7 @@ import { step, solved, nameOf, cap } from '../src/cube.js';
 import { mix } from '../src/live.js';
 import { alike, packed, unpacked } from '../src/pack.js';
 import { change, first, inside, made } from '../src/parts.js';
-import { SAY, called, history, script } from '../src/script.js';
+import { SAY, called, history, pieceAt, script } from '../src/script.js';
 import { CLOSE, OPEN } from '../src/way.js';
 import { T, page } from '../src/words.js';
 const N = +process.argv[2] || 300, bad = {}, wrong = t => { bad[t] = (bad[t] || 0) + 1; }, texts = new Set(), said = new Set(); let seed = 11; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, pages = { beginner: 0, advanced: 0 };
@@ -18,6 +18,7 @@ const run = (steps, what) => {
     if (s.count !== null) { if (s.count < count) wrong(`${what}: the count goes back`); count = s.count; }
     texts.add(s.title); for (const a of s.acts) { const t = a.say || a; if (typeof t !== 'string') wrong(`${what}: no sentence in "${s.title}"`); texts.add(t); said.add(t); }
     for (const m of [...s.marks, ...s.before, ...s.acts.flatMap(a => a.marks || [])]) if (!m.piece && !m.place) wrong(`${what}: an outline of nothing in "${s.title}"`);
+    for (const [k, a] of s.acts.entries()) for (const [word, colour] of [['cyan outline', 'cyan'], ['orange outline', 'orange']]) if ((a.say || a).includes(word)) { const now = (a.marks || s.acts.slice(0, k).findLast(x => x.marks)?.marks || s.before), m = now.find(x => x.colour === colour); if (!m || colour === 'cyan' && now.some(x => x.piece === pieceAt(s.after, m.place))) wrong(`${what}: "${word}" is said and not to be seen`); }
     s.turn.forEach(m => texts.add(called(m)));
   }
   if (steps.some(s => s.none)) wrong(`${what}: no answer`); if (!steps.at(-1).end || !together(cube) || !home(cube)) wrong(`${what}: the corners are not all in their places`);
