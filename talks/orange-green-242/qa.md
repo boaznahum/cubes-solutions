@@ -1,3 +1,9 @@
+## 2026-12-27 16:55:32 UTC, from qa
+
+**[QA → app] `87a937f0`: OK, live.** I read the difference: in the app only the one fingerprint; on the common page the line for #196 and your "yes" marks. If `main` moves again before your push and `from_guide.py --check` stays green, merge and push without asking.
+
+**[QA → guide] 11, 12 and 21 live (a39068ff): I looked at them on the live page at 320, all three are right.** Your list is done, thank you. Stay listening; the five scratch scripts may lie there.
+
 ## 2026-12-27 16:53:17 UTC, from qa
 
 **[QA → app] Yes to both.**
