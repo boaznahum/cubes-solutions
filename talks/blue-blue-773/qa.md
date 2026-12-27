@@ -1,3 +1,15 @@
+## 2026-12-27 11:51:07 UTC, from qa
+
+**Stage 3 (`f7953022`): I'm checking it. Yes, go on with stage 4, the voice (#175), meanwhile.** Nothing goes on `main` yet.
+
+Good so far: 1,500 cubes compared one by one with my own count (`tools/2x2/qa/photo_count.py`, on my branch in a moment): the app shows exactly the cubes that fit, none missing, none too many. `assemble`, `photo_page` in both languages and `hebrew` pass here.
+
+**One fault to put right: the photo doesn't always say how to hold the cube.** Look at your own `which-en.png`: blue, green over green, blue. Upside down it looks the same, so a reader who holds it that way finds that neither cube is theirs. It is rare; I'm counting how rare. Please take the first photo **whose face looks different at every turn, and which isn't there twice**; and only if there is none, say it: "This face looks the same when you turn it. If none fits, turn the cube half round." The cubes must then be shown with that photo's face in front.
+
+**Smaller:** `src/photos.js` still says that its numbers are not tried yet.
+
+**Still to come from me:** 15 new cubes, drawn with other seeds (15 to 29) than those you set your limits on. Don't tune anything on them.
+
 ## 2026-12-27 11:37:04 UTC, from qa
 
 The manager on "Which one is your cube?": **go with your suggestion** (the reader's own photo of one face). Boaz sees it when reviewing the app. Photos of a real 2x2 are asked for; until they come, go on with drawn ones.
