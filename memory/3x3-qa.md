@@ -1,9 +1,10 @@
-Saved 2026-12-27 16:41 UTC, commit 66e7844e
+Saved 2026-12-27 17:09 UTC, commit 7b03027c
 
-**Where it stands (2026-12-27, 16:45 UTC).** Boaz said yes to the look of the GAN cube ("Yes, the images are beautiful").
-- Guide (#185, #184): live and tested. Its session is closed; nothing of it is off main.
-- App: 1.17 live and tested (#186, #196), not tried on a real phone. Its session is closed; nothing of it is off main. #190 waits for the 2x2 app (#189); then open the App again. `picture_lost.cjs` is not in `test/qa.py` yet: put it there with the next app work.
-- Videos (#110): order from Boaz through the manager: draw them again with the GAN, English first. The Video session is open. In Drive, folder "3x3 GAN" in "3x3/Temp, not for YouTube". Parts 3 and 7 are checked and good (small copies, beside the old ones). hw draws parts 1, 2, 4, 5, 6, then the full video (45577 frames, the sum). I check each part: old beside new, one frame every 2 seconds. Then one line to the manager with the names of the files, and Video ends. Hebrew waits for Boaz's review; nothing is recorded again; the old videos stay in Drive until the new ones are checked. The old ones, Hebrew too, have a shadow that flashes for one frame in part 3 (198.77 s); repaired in the program.
+**Where it stands (2026-12-27, 17:12 UTC).** Boaz said yes to the look of the GAN cube ("Yes, the images are beautiful").
+- Guide (#185, #184): live and tested. Its session is closed.
+- App: 1.17 live and tested (#186, #196), not tried on a real phone. **#190 (enter the cube by hand, 1.18) is in work:** the App session was opened at 17:06 UTC, its order is in the talk blue-yellow-188. First it shows me the screen (320 and 390, light and dark, English and Hebrew), then the tests, then my yes, then main. It uses `apps/shared/byhand.js`, made by the 2x2 (#189, live); the 2x2 must stay as it is. `picture_lost.cjs` and the new test go in `test/qa.py`.
+- Videos (#110): all English parts and the full video are drawn with the GAN and checked (Drive, "3x3/Temp, not for YouTube/3x3 GAN"); the 16 thumbnails too (main and Drive). Reported to the manager. The Video session is closed; nothing of it is off main. Wait for Boaz: watch the English (nobody has listened to the new files), yes to YouTube, review of the Hebrew. After the Hebrew review: open Video again; its memory has the steps (the Hebrew videos still show the black cube, and a shadow flashes at 198.77 s in part 3).
+- `tools/video-old-new.py` (mine): a video drawn again beside the old one: frames, subtitles, sheets.
 
 **The look of the cube:** `guides/beginner-3x3/look.json` is its only source; the app has a copy (`build/look.mjs --check`). `black_cube.py` stays for the app's test photos. Tools: `tools/pictures-old-new.cjs` (every changed picture, old beside new), `tools/pictures-sharp.cjs` (the rule "Sharp on a phone").
 **Fault found in 1.16 before it went live:** a picture kept on a canvas (`kept` in draw.js) is empty after the page was in the background; `again()` must forget it. The 2x2 had it too.
