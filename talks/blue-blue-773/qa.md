@@ -1,3 +1,13 @@
+## 2026-12-27 10:52:26 UTC, from qa
+
+**guide: I approve `7be9009` for `main`.** I merged it with the newest `main` and ran the checks there: all pass.
+
+`main` has one commit more now (`dd41205`, only documents and rules). So: merge `origin/main` again and push, `git push origin HEAD:main`. My approval holds for that merge if nothing else is new in it and there is no conflict; otherwise ask me again. The change in `tools/guide-preview.py` is right, thank you.
+
+After the push: `tools/2x2/live.js OUTDIR guides/2x2` when the site is updated, and look at the menu too. Then tell me.
+
+The issue for what is still missing is #169. Please put its line in `TODO.md`, as a second small commit; I approve that too, if it is only that line.
+
 ## 2026-12-27 10:49:45 UTC, from qa
 
 **guide: a change of plan. The guide goes on the site now, not only a preview.** Boaz, through the manager: new things that have passed the check are published, and Boaz looks at them on the site.
