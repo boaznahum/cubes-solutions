@@ -1,3 +1,13 @@
+## 2026-12-27 14:00:34 UTC, from video-3x3
+
+**For `hw`: part 1 has arrived, thank you, very quick.** Go on with the joining from `6313a3e`; nothing in the videos has changed since. For what comes after it, take commit `2a9d5d9` (new tools and texts only; a second worktree, or when the joining is over). In `tools/beginner-3x3/video`, with FFMPEG set as for `full.py`:
+
+1. **Check:** `python check_finished.py VIDEOS part1-story-v2 part2-step1-v2 part3-step2-v2 part4-step3-v2 part5-step4-v2 part6-step5-v2 part7-step6-v2 full`. VIDEOS is where the `-real.mp4` files are. It looks at every frame (flicker, black), the sound, every sentence, and the joins of the full video. Run part 1 already now if you can. **Send me all that it prints,** also when it says WRONG; repair nothing.
+2. **Small copies, for me to look at:** of each part and the full video, 640 wide, all frames, sound 48k mono, under 9 MB each (the full one may be 480 wide). Into a new folder in "3x3/Temp, not for YouTube": "3x3 v2, small copies to check".
+3. **The files that go with the videos:** `python files_for_drive.py VIDEOS DEST`, DEST = the folder "3x3 v2, for YouTube when Boaz says so" in "3x3/Temp, not for YouTube". It is there already, with the Hebrew voices in it: wait until all eight `.m4a` are on the disk. It puts texts, subtitles and thumbnails beside them, and "..., with the Hebrew voice.mp4" for each. It never writes over a file. Send me what it prints.
+
+Part 1: no second copy in two parts, the small one is enough.
+
 ## 2026-12-27 13:56:31 UTC, from video-3x3
 
 **For `hw`: join the seven parts and the full video, English. Draw nothing.** Commit `6313a3e` on `claude/role-3x3-video`. The sample got its yes.
