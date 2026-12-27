@@ -3,6 +3,8 @@
     python3 film_sheets.py part3-step2 FILM.mp4 OUTDIR     # OUTDIR/part3-step2-sentences-1.png ..., -turns-1.png ...
 
 Look for: the right layer turns, the blue move is the one that turns, outlines, ticks, no two texts on each other, words free.
+It also measures in the film itself that the sentence below and the title change at once: a change that takes several frames is a
+fade, with two texts on each other. Ends with "ok", or with the seconds of what is wrong.
 The times come from the script and sound/ (make.py SCRIPT --sound); FILM may be a small copy, but with all frames.
 """
 import json
@@ -26,6 +28,25 @@ def turn_seconds(script):
     return next((float(ln.split()[1]) for ln in reversed(open(script, encoding="utf-8").readlines()) if ln.startswith("speed ")), 0.6)
 
 
+def fades(film):
+    """The seconds at which the title or the sentence below takes long to change (a second frame can be a trace of the coding, a fade has
+    13 or more). Needs numpy."""
+    import numpy as np
+    w, h, bad = 480, 270, []
+    raw = subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-v", "error", "-i", film, "-an", "-fps_mode", "passthrough", "-vf",
+                          f"scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "-"], stdout=subprocess.PIPE, check=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, h, w)
+    for name, top, bottom in (("title", 6, 25), ("sentence", 236, 268)):
+        band = a[:, top:bottom].astype(np.int16)
+        # how many points of the words change from each frame to the next (the coding of the film changes them a little too)
+        moved = np.array([(np.abs(band[i + 1] - band[i]) > 12).sum() for i in range(len(band) - 1)])
+        many = np.flatnonzero(moved > 25)
+        runs = np.split(many, np.flatnonzero(np.diff(many) > 1) + 1) if len(many) else []
+        print(f"{name}: changes {len(runs)} times, in {max((len(x) for x in runs), default=0)} frame(s) at most")
+        bad += [f"{name} at {x[0] / K.FPS:.2f} s, {len(x)} frames" for x in runs if len(x) > 2]
+    return bad
+
+
 def main(part, film, out):
     script = os.path.join(K.HERE, part + ".txt")
     lengths = json.load(open(os.path.join(K.HERE, "sound", part + ".json"), encoding="utf-8"))
@@ -41,6 +62,8 @@ def main(part, film, out):
     for name, times, cols, width, many in (("sentences", said, 4, 480, 16), ("turns", middle, 6, 320, 24)):
         for i in range(0, len(times), many):
             sheet(film, times[i:i + many], os.path.join(out, f"{part}-{name}-{i // many + 1}.png"), cols, width)
+    bad = fades(film)
+    sys.exit("two texts on each other: " + "; ".join(bad) if bad else print("ok"))
 
 
 if __name__ == "__main__":
