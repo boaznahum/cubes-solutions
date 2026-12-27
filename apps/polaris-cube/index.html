@@ -43,7 +43,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 #where, #part { margin: 0; color: var(--muted); font-size: .95rem; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #where { margin-top: .4rem; }
 /* every line keeps its height, also when it is empty: the cube must not change its size or place from step to step */
 #guide h2 { margin: 0; height: 2.8rem; line-height: 2.8rem; border: 0; padding: 0; white-space: nowrap; } #guide h2.big { text-align: center; } #part { text-align: center; }
-#title .seq { color: var(--muted); font-weight: 500; } #title .now { color: var(--fg); } #title.four { font-size: clamp(.8rem, 4vw, 1rem); white-space: nowrap; }
+#title .seq { color: var(--muted); font-weight: 500; } #title .now { color: var(--fg); } #title.four { font-size: clamp(.8rem, 4vw, 1rem); white-space: nowrap; } html[lang=he] #title.four { font-size: clamp(.7rem, 3.8vw, 1rem); }
 #rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
 #rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
