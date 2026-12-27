@@ -70,7 +70,6 @@ export const HE = {
   'The same two colours: it is in its place.': `אוֹתָם שְׁנֵי צְבָעִים: הִיא ${HER}.`,
   'Not the same two colours: it is not in its place.': `לֹא אוֹתָם שְׁנֵי צְבָעִים: הִיא לֹא ${HER}.`,
   'We look at all four like that, and count.': 'כָּכָה בּוֹדְקִים אֶת כָּל הָאַרְבַּע, וְסוֹפְרִים.',
-  'Now we count again.': 'עַכְשָׁיו סוֹפְרִים שׁוּב.',
   'No corner is in its place: turn on.': `אַף פִּינָה לֹא ${HER}: מַמְשִׁיכִים לְסוֹבֵב.`,
   'One corner is in its place: orange.': `פִּינָה אַחַת ${HER}, ${ORANGE}.`,
   'Two corners are in their places, side by side: orange. The other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ לְיַד זוֹ, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,

@@ -1,7 +1,7 @@
 [
  {
   "name": "Turn the last corners",
-  "colours": "OOOOWWWWBGRRBYBBYGGGYYRR"
+  "colours": "BBBBWWWWYYGGRGRRGOOOYYRO"
  },
  {
   "name": "Turn all four corners",
@@ -9,26 +9,26 @@
  },
  {
   "name": "The last layer",
-  "colours": "ROOOWWWWYBRRBOBBRYGGYGGY"
+  "colours": "RYOOWWWWRYRRGBBBOYGGOGYB"
  },
  {
   "name": "The last layer, the long way",
-  "colours": "YOBBWWWWRYGGYYRRBBOOGOGR"
+  "colours": "YBBBWWWWOGGGRYRROGOOYRBY"
  },
  {
   "name": "Three corners fit already",
-  "colours": "YWWWRRGGOOYYRBRBBOGOBGWY"
+  "colours": "ROOOGRGGBRRWWOWWYYBYBGYB"
  },
  {
   "name": "A whole cube",
-  "colours": "GRRGRYWBOBWBGBOGWYOYYOWR"
+  "colours": "WBWRYYYGOWROYBBGGBGOORWR"
  },
  {
   "name": "A hard cube",
-  "colours": "RRBYOORWRGBWYGGYOWGOBBWY"
+  "colours": "YGGROWYYGOGBRRBWWBROWOYB"
  },
  {
   "name": "The hardest cube",
-  "colours": "BRRRGBBBOGRWGGWWWOOYYYYO"
+  "colours": "RROGBROYWROYYGYWWWGBBBOG"
  }
 ]

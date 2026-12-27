@@ -203,7 +203,7 @@ $('choose').onclick = async () => {
   try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
   screen('bank');
   const cubes = bank.map(ready);
-  $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i], rules)), () => begin(cubes[i], 'bank'))));
+  $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i], rules, lastWay())), () => begin(cubes[i], 'bank'))));
   pictures($('list'), cubes);
 };
 

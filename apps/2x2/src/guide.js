@@ -64,7 +64,6 @@ export const SAY = {
   sameTwo: 'The same two colours: it is in its place.',
   notSame: 'Not the same two colours: it is not in its place.',
   all4: 'We look at all four like that, and count.',
-  again: 'Now we count again.',
   count: { 0: 'No corner is in its place: turn on.', 1: 'One corner is in its place: orange.', beside: 'Two corners are in their places, side by side: orange. The other two are swapped.', across: 'Two corners are in their places, across from each other: orange. The other two are swapped.' },
   turnOn: 'One corner is in its place. We need two side by side, so turn on.',      // Advanced
   stays: 'It must be at the front, on the right. There it stays.',
@@ -230,18 +229,18 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
         step({ title: 'In its place?', acts: [SAY.compare, { say: SAY.above(...said('UFR', up)), marks: [a] }, { say: SAY.below(...said('DFR', low)), marks: [a, b], rest: true }, hit.right.includes('UFR') ? SAY.sameTwo : SAY.notSame, SAY.all4], marks: [a, b] });
       }
     }
-    const again = now.last === 'places-swap' ? why(SAY.again) : [], counted = { say: n === 1 && !slow ? SAY.turnOn : SAY.count[two], ...(n ? { marks } : {}), rest: true };
-    if (hit.do === 'set') { return void step({ title: 'U', name, big: true, sequence: hit.moves, together: true, acts: showing([...again, counted], turns(hit.moves), [['layer', 'U', 'UFR']]), marks: [], wait: slow }); }
+    const counted = { say: n === 1 && !slow ? SAY.turnOn : SAY.count[two], ...(n ? { marks } : {}), rest: true };
+    if (hit.do === 'set') { return void step({ title: 'U', name, big: true, sequence: hit.moves, together: true, acts: showing([counted], turns(hit.moves), [['layer', 'U', 'UFR']]), marks: [], wait: slow }); }
     if (!['places', 'hold'].includes(now.last)) {                          // what one sees now, and how to hold it
-      step({ title: name, acts: [...again, counted, ...(n === 1 ? why(SAY.stays) : hit.across ? [] : [SAY.hold[way]]), ...whole(hold)], marks: after(marks, hold), wait: slow });
+      step({ title: name, acts: [counted, ...(n === 1 ? why(SAY.stays) : hit.across ? [] : [SAY.hold[way]]), ...whole(hold)], marks: after(marks, hold), wait: slow });
       if (hold.length) return;
     }
     if (now.last !== 'places') round++;
     const three = orange(['UFL', 'UBR', 'UBL']), arrows = [['round', 'UFL', 'UBR', 'UBL']];
     if (kind === 'places') return void play(name, hit.rule.parts, [now.last === 'places' ? [SAY.roundAgain] : why(SAY.round)], three, null, [arrows]);
-    if (kind === 'places-swap') return void play(name, hit.rule.parts, [[hit.across ? SAY.swapAcross : SAY.swap]], orange(hit.across ? ['UFR', 'UFL'] : hit.wrong));
+    if (kind === 'places-swap') return void play(name, hit.rule.parts, [[hit.across ? SAY.swapAcross : SAY.swap]], orange(['UFR', 'UFL']), null, [[['swap', 'UFL', 'UFR']]]);
     const parts = pieces(hit.rule.moves);                                 // the same moves twice, the top between them: a row for each
-    play(name, parts, parts.map((_, k) => (k === 0 ? [SAY.twice[two]] : k === 1 ? [SAY.between] : k === 3 ? [SAY.lastTop] : [])), orange(hit.wrong));
+    play(name, parts, parts.map((_, k) => (k === 0 ? [SAY.twice[two]] : k === 1 ? [SAY.between] : k === 3 ? [SAY.lastTop] : [])), orange(hit.wrong), null, [[['swap', ...hit.wrong]]]);
   }
 
   /** Step 3: the corners one after the other at the front right; only U' between them. */

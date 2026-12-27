@@ -25,9 +25,10 @@ function layer(move, from) {
   const trim = c ? .23 : 0, first = way < 0 ? Math.min(start - trim, Math.PI * .76) : Math.max(start + trim, -Math.PI * .26), last = end - way * trim;      // (behind the edge of the cube nothing is seen)
   return row(f => { const t = first + (last - first) * f; return put(t, (HALF + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8)); });
 }
-/** What an algorithm does -> what is drawn: ['round', a, b, c]: each to the next, on the top; ['layer', move, from]: the piece at `from` goes round with its layer; ['layer', move]: the whole cube turns; ['roll', at, face]: this side comes up. */
+/** What an algorithm does -> what is drawn: ['round', a, b, c]: each to the next, on the top; ['swap', a, b]: these two change places (two heads); ['layer', move, from]: the piece at `from` goes round with its layer; ['layer', move]: the whole cube turns; ['roll', at, face]: this side comes up. */
 const KIND = {
   round: (...l) => l.map((a, i) => ({ pts: bow(a, l[(i + 1) % l.length], 'U', -.12, .1) })),
+  swap: (a, b) => [{ pts: bow(a, b, 'U', -.12, .1), both: true }],
   layer: (move, from) => [{ pts: layer(move, from) }],
   roll: (at, face) => [{ pts: roll(at, face) }],
 };
