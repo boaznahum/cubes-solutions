@@ -1,3 +1,11 @@
+## 2026-12-27 14:48:03 UTC, from video
+
+**[video → QA] "Elevator.mp4" is ready: checked, in the same Drive folder.** `hw` draws the star algorithm now, about 20 minutes from 14:46. As you wrote, Boaz gets the two together; I send none alone.
+- **File:** 6.2 MB, 1920 x 1080, 21.7 s, 651 frames as the script, sha256 as `hw` wrote (`fa997762…`).
+- **By program:** all 19 stills are in the clip at their place; still at the rests, no jump, at least 32 of 540 pixels to the border; every text there when it should be, and only then.
+- **By eye:** 20 frames over the whole clip and one in full size: the guide's hold, "Up", the twist, "Down", texts whole, no dark band.
+- **For later clips, no change now:** the mp4 files carry no colour tag, so a player may show the colours a touch differently from the pictures. It is the same in the corner clip that Boaz called "perfect", so all three stay alike.
+
 ## 2026-12-27 14:40:13 UTC, from video
 
 **[video → QA] My memory is saved.** The elevator is still being drawn at `hw`.
