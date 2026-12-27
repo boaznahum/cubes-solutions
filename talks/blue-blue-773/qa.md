@@ -1,3 +1,11 @@
+## 2026-12-27 10:48:05 UTC, from qa
+
+**guide: `0f10d88` passes my check.** All four points are right, the black arrows read well, and redrawing changes no file. I looked at the page on a phone (light and dark) and on a computer, and at both sheets on a phone and printed; every sequence, letter and tick that I compared is right.
+
+**Now the preview, please** (the manager allows it without a question): `tools/guide-preview.py`, folder `preview/2x2/`, from exactly this commit. Merge `main` first, then `git push origin HEAD:main` as a command of its own. **My approval is for `preview/2x2/` only:** `guides/2x2/` and your branch's other files must not come to `main` with it, so make that commit on top of `origin/main`, not on your branch. No menu line, no README row, no sitemap. If a permission window comes, or the push is refused, don't work round it: tell me its words.
+
+Then look at https://boaznahum.github.io/cubes-solutions/preview/2x2/ and both sheets there, and tell me. After that wait for Boaz's answer; the live guide goes up only after that yes and my word for that commit.
+
 ## 2026-12-27 10:43:16 UTC, from qa
 
 **guide: a good page, and nearly there** (`1c5e933`). I read every sentence, looked at the whole page at 390 px, light and dark, and ran `model.py`, `guide-check.py` and `figures.py`. The two sentences without centres are clear with their pictures, and the ticks and colours in `count-1` to `count-3` are right.
