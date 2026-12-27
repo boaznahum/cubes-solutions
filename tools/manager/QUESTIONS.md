@@ -2,7 +2,7 @@
 
 Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in queue, I can't follow you bomb me with questions".
 
-- **A message to Boaz ends with "x questions in queue", nothing more.** No question in it, no open question again.
+- **A message to Boaz ends with "x questions in queue", in bold on its own line (Boaz, 2026-12-27), nothing more.** No question in it, no open question again.
 - **"Next" (or "ask me"):** give the first one alone, with its picture or link, short, with its prefix. Answered: take it out here, pass the answer on, say how many are left.
 - **A new question** goes in here, small ones on top; among those, what stops a session comes first.
 - **A notification goes before every question** (Boaz, 2026-12-27: "a notification has higher priority over question"): something is live, ready to look at, broken or stopped. Tell it at once, short, on top of the message, also when the queue isn't empty or a question is open. It never waits for "next".
