@@ -2,7 +2,7 @@
 //
 //     NODE_PATH=$(npm root -g) node tools/line-breaks.js beginner-3x3 [WIDTH ...]      (widths 900, 390 and 320)
 //
-// The page's own switch for it: <main class="whole-moves">. Lists every <code> that breaks over two lines (not a file name with <wbr>), and what sticks out on the right. Exit 1 if there is any.
+// The page's own switch for it: <main class="whole-moves">. Lists every <code> that breaks over two lines (not a file name with <wbr>, not at a <br> of the page, not one that is longer than a whole line), and what sticks out on the right. Exit 1 if there is any.
 const { chromium } = require('playwright'), path = require('path');
 const [name, ...widths] = process.argv.slice(2);
 
@@ -14,8 +14,10 @@ const [name, ...widths] = process.argv.slice(2);
     await p.goto('file://' + path.join(__dirname, '..', 'guides', name, 'index.html'), { waitUntil: 'networkidle' });
     const { broken, wide, all } = await p.evaluate(() => {
       const codes = [...document.querySelectorAll('main code')].filter(c => !c.querySelector('wbr')), w = document.documentElement.clientWidth;
+      const lines = c => new Set([...c.getClientRects()].map(r => Math.round(r.top))).size;
+      const tooLong = c => { const box = c.closest('li, p, td, figcaption, main').getBoundingClientRect().width, old = c.style.whiteSpace; c.style.whiteSpace = 'nowrap'; const w = c.getBoundingClientRect().width; c.style.whiteSpace = old; return w > box; };
       return { all: codes.length,
-        broken: codes.filter(c => new Set([...c.getClientRects()].map(r => Math.round(r.top))).size > 1).map(c => c.textContent),
+        broken: codes.filter(c => lines(c) > 1 + c.querySelectorAll('br').length && !tooLong(c)).map(c => c.textContent),
         wide: [...document.querySelectorAll('main *')].filter(e => !e.closest('svg') && e.getBoundingClientRect().right > w + 0.5).map(e => e.tagName + ': ' + e.textContent.trim().slice(0, 50)) };
     });
     bad += broken.length + wide.length;
