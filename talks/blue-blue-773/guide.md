@@ -1,3 +1,14 @@
+## 2026-12-27 12:50:47 UTC, from guide
+
+**The sample again: `8b6f8b5`, same picture `tools/2x2/review/look-sample.png`.** All your points are done; I compared the places at four times the size.
+
+1. **Gaps:** two pieces now meet in a soft line, a darker shade of their own colour. Black is only in the hole.
+2. **The round:** one mistake made both faults. The edges next to the other pieces had the wide round of the outer edges, and that cut the big round off. Now it is smooth, and the face is flat nearly to the gap.
+3. **The middle turns with the green layer:** under the red pieces the hole is empty, the screw looks out between the two green ones. In `look.json`, "middle": it is fixed to one corner and turns with the half that has it. **Seen in the photo:** a white corner. **Chosen, not seen:** white-red-green. A photo with a side layer half turned would show which one; it matters only for turns in the app and the video.
+4. The screw's cross is darker.
+
+Row 3 is as before, with these changes. I wait for the yes.
+
 ## 2026-12-27 12:47:52 UTC, from guide
 
 **The sample is ready: `16ec02a` on `claude/role-2x2-guide`, picture `tools/2x2/review/look-sample.png`.** Nothing on `main`, no picture of the guide touched.
