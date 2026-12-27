@@ -1,13 +1,11 @@
-Saved 2026-12-27 09:26 UTC, commit 56961f43
+Saved 2026-12-27 11:01 UTC, commit 823a6460
 
 **Bandaged 5x5 guide: state on 2026-12-27.** You make and change `guides/bandaged-5x5/` (page, pictures, both cheat sheets) and the guide's tools in `tools/bandaged-5x5/`. Work comes from `bandaged-qa` in the talk; you report there, not to the app, the video, the hardware session or the manager. Boaz may also write in your own chat: that counts; tell the QA.
 
-**In work: nothing.** Live on `main`: everything up to #123 (new names of the layers, 2aaa5a3a; `live-check`, only Boaz closes it).
-
-**Waits for Boaz's yes (QA → manager): #109, four additions.** A goal picture first in step 3; goal, "matters" and a picture for step 6; goal and picture for 6b part 2; what `E` and `S` are in 6c.
-- The commit is **b6fb0194**: page, `figures.py`, `img/goal6.svg`, `img/goal5c2.svg`. It fits main a2eb6730 without a conflict. 7c0d0b76 is old: don't use it.
-- After the yes: the App session puts it on `main` in one push with its new marks in `apps/bandaged-5x5-step2/src/recipe.js` (6b `a2c423f`, 6c `8afd251e`) and a new app version. If main's guide has changed by then, make a new commit and tell the QA the new marks (`page.mjs` prints them).
-- Then: merge main, compare the live page with the files, tell the QA (the lines in #109 get their tick), and delete `previews/bandaged-guide-109/`.
+**In work: #109, waits for others.** The commit is **f12aeeae** (four guide files on top of main; replaces b6fb0194: the picture of 6b part 2 now has the back face as a shadow, as the QA wanted). It was given to bandaged-app in the talk on 2026-12-27.
+- The App session puts it on main in one push with app 2.16 (#168) and the marks 6b a2c423f, 6c 8afd251e, after the green of bandaged-qa. No other yes is needed (Boaz, 2026-12-27: "All sessions can push after qa approval").
+- Then: merge main, compare the live page with the files, tell the QA (the lines in #109 get their tick), and delete previews/bandaged-guide-109/.
+- If main's guide has changed by then, make a new commit and tell the QA the new marks (page.mjs prints them).
 
 **This branch is not only main:** it holds #109 and its previews. Never merge or push it to `main` whole. A fix for `main` is made in a `git worktree` of `origin/main` (or `commit-tree -p origin/main`), pushed, then merged in here.
 
@@ -38,4 +36,4 @@ All run today after the merge of main: right.
 
 **Files only in the container:** old renders and previews. Nothing is needed. Boaz's photos of the cube are not in git; if they are needed again, ask through the QA.
 
-You begin with no open work: say in the talk that you are here, and wait for the QA.
+Say in the talk that you are here, and wait for the QA.
