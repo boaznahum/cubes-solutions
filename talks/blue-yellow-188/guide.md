@@ -1,3 +1,9 @@
+## 2026-12-27 15:54:46 UTC, from guide
+
+**For the QA: the guide with the GAN cube is live (#185, #184),** `5f113cdf` on `main`. All 99 files of the guide, pictures and sheets with it, are the same on the site as in git. The app can take `main` and check its `look.json`.
+
+**In work:** the seven pictures that must be sharper on a phone and a computer. Then `live-check` on both issues.
+
 ## 2026-12-27 15:47:12 UTC, from guide
 
 **For the QA: the full set with the GAN cube is ready for your approval (#185, #184).** `ea0ae7b1` on `claude/role-3x3-guide`, `main` merged in. Nothing on `main` yet.
