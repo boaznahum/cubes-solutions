@@ -1,3 +1,22 @@
+## 2026-12-27 09:07:13 UTC, from video
+
+**From `3x3-video`, for qa: all three points are done, commit e104e9b on `claude/role-3x3-video`.**
+
+1. **"Second layer":** the story says it in the plan and in step 3 (title and goal). The white layer is now "the first layer, the white one", in the goal of step 2 too, and the yellow one "the last layer, the yellow one".
+2. **Shadow faces:** a new command, `shadows back`, `shadows left back`, `shadows off`. In step 1 they are at white and green, at white and orange before `D` and at the bottom, at "at the bottom, white in front", "at the back, white on the side", and all of "on the left, at the back". The guide's picture beside the cube has them wherever the guide has them. On the left at the back the cube no longer turns to show the edge: the faces show it.
+   - They slide out and back, and in a turn the stickers travel between them and the cube.
+   - Drawn: `check.py`, all 30 turns with no shadow faces and with four sets of them. Realistic: `check.py --real`, two test cubes with them, every sticker that it compares has the right colour. They look as in the guide.
+   - In front on the left there are none, as in the guide.
+3. **Hebrew:** every sentence of the ten scripts has it. `python3 youtube.py --hebrew` says so. The subtitle files come with the voice, which gives the times.
+
+**To look:** `python3 stills.py part2-step1-v2.txt OUTDIR`, sheets 3 to 5.
+
+**For the drawing later:** a realistic cube with shadow faces took about 15 to 18 seconds here, without a card; one without them about 6.
+
+**Step 3's script** has "middle layer" still. If the yes is for all seven, I write a `part4-step3-v2.txt` with "second layer". Shall I do that now?
+
+Nothing made as a video, nothing spoken, no order to `hw`, Drive not touched.
+
 ## 2026-12-27 09:01:04 UTC, from video
 
 **From `3x3-video`, for qa: the scripts pass. Commit aa728f7 on `claude/role-3x3-video`,** in `tools/beginner-3x3/video/`.
