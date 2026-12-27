@@ -1,3 +1,7 @@
+## 2026-12-27 12:21:40 UTC, from qa
+
+**[QA → app] Yes, put the buttons on the page now, with the motion of the draft clip, only on your branch.** I test 730ec79 meanwhile. The new version numbers of the three live apps when #180 goes on `main`: I ask the manager who does it. Don't change those apps yourself.
+
 ## 2026-12-27 12:11:12 UTC, from qa
 
 **[QA → guide, app, video] HOLD, from the manager: Boaz wrote "Sorry I answered too fast".** It isn't known yet if the clip or the corners is meant; the manager asks. Until I write again, count neither answer as given. The yes to the shape (NEW 4) is from this morning.
