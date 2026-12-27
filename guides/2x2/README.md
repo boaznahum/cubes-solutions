@@ -1,8 +1,10 @@
 # 2x2 Cube: Beginner's Method
 
+Page: https://boaznahum.github.io/cubes-solutions/guides/2x2/
+
 The ordinary 2x2x2: 8 corners, no centres and no edges. Not [Meffert's Pocket Cube](../mefferts-pocket-cube/), which changes its shape.
 
-**Status:** Boaz agreed to the story on 2026-12-27 (#164). The page and both cheat sheets are drafted, with way A in Step 2 (#165). Not on the site yet.
+**Status:** Boaz agreed to the story on 2026-12-27 (#164). The page and both cheat sheets are done, with way A in Step 2 (#165).
 
 ## The method in short
 
@@ -110,7 +112,6 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 ## Still missing
 
 - A photo of a real 2x2 for the top of the page.
-- Menu line in `guides/index.html`, row in `README.md`, entries in `sitemap.xml`: the last commit.
 - Realistic pictures, after the drawn ones are final.
 
 ## Assumptions
