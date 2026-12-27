@@ -37,6 +37,7 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 12. *Question.* **[2x2 videos]** (#167, #197, 19:33 UTC) The four English videos are ready, but part 3 (yellow corners in place) shows the old Step 2; Boaz is making that step simpler in the guide now. Make that part again when the new guide is live? yes / no. Until the answer nothing goes to YouTube. Other wishes for the videos can come with it; the links are on the page "Cube sessions", button "Videos". The answer goes to the 2x2 QA, which opens the Video session.
 13. *Question.* **[3x3 videos]** (#110, 17:02 UTC) All English videos are drawn again with Boaz's GAN: the full one, 25:19, and parts 1 to 7. Is the full video good for YouTube, or what should change? No hurry. The QA checked all parts in pictures (the voice is the same as before); nobody looked at the full video itself, only its parts, and nobody listened again. A shadow that flashed in part 3 is repaired. The Hebrew ones still show the old cube. Links: page "Cube sessions", button "Videos".
 14. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
+15. *Task.* **[Five Axis 5x5 guide]** (#111, 20:07 UTC) With the puzzle in the hand: do step 2, step 4a, and in 4b A, B and B backwards work as the page says? (A backwards and the parity were tried on 18 December.) Link: guides/shengshou-five-axis-5x5/.
 
 ## Long-term tasks (not in the queue, not in the last line)
 
