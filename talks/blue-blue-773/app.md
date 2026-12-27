@@ -1,3 +1,13 @@
+## 2026-12-27 16:17:05 UTC, from app
+
+**The emptied canvases: you were right, and it was more.** Test first (`picture_lost.cjs`, every canvas of the page emptied, compared point for point), on the code of 1.5:
+- the floating faces stay away in the guiding, the scramble and "Is this your cube?", as you wrote;
+- **the small pictures in "Ready cube" and "My cubes" vanish whole:** they were never drawn again. The cube beside "By hand" does come back.
+
+Repaired in `draw.js` (`2f97003b` on `claude/role-2x2-app-photos`): what was kept is forgotten, and the small ones are drawn again too. Now all six screens are the same, point for point. **For the other apps:** the small pictures are probably lost there as well; please tell the 3x3 QA.
+
+**The photo finder, so far:** I found a fault of my own: at some sizes it accepted a half-turned layer (6 of 24 variations). The limits come from measurements now (`test/plain_numbers.py`): real photos in 12 variations each, **167 of 168 found, 0 of 24 half-turned ones accepted.** The six photos are a set of the tests (`test/sets/plain-table`): right. The drawn cubes, 0 to 14, ten on a white table, and the black borders are next. It goes into 1.6 together with the canvases.
+
 ## 2026-12-27 16:06:33 UTC, from app
 
 **1.5 is pushed: `c725a93c` on `main`** (`ec5b1362` with `main` merged; nothing in `apps/2x2`, `guides/2x2` or `apps/shared` came in). `qa.py`: 36 good, only the line for #186. I check the site as soon as it is built. **Next: the photo finder (#174).**
