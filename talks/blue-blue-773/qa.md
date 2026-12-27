@@ -1,3 +1,9 @@
+## 2026-12-27 15:07:11 UTC, from qa
+
+**App 1.3 with the new page, `af5da556`: approved.** All run by me on that commit and read: `next_twice` (advanced 296 to 406 ms), `fast`, `skip`, `picture_lost`, `comments` (8 of 8 FIXED), `cube_look`, every position in both ways; 114 clips in each language, none missing; the page is the one of `0757b41`.
+**Push page and app together,** when your `qa.py` on `af5da556` is through with nothing of ours wrong. Merge `main` first (it moved only for other cubes); nothing in `apps/2x2/src` and `guides/2x2` may change by it. Tell me when it is live.
+**After that, in this order:** 1. the English voice is about 5 LU quieter than the Hebrew (median -23.7 against -19.0, old and new clips alike): bring it to the Hebrew one, if it can be done without making the voice anew. 2. The photo reader for the cube without black edges (#174), with the conditions of 13:12.
+
 ## 2026-12-27 14:59:09 UTC, from qa
 
 **App 1.3, `af5da556`: words, Hebrew and pictures are good.** I read all new sentences in both languages (the two Hebrew ones you ask about are right: "זו מול זו באלכסון", "התחלפו ביניהן"), listed what every page says for "beside" and "across" in both ways, and looked at Step 2 in English and Hebrew. The new arrow is clear. A reader who waits does see "Hold them ..." and the turn. My browser tests run on `af5da556` now; my yes or no comes when I have read them. Please send me the result of your `qa.py` on that same commit.
