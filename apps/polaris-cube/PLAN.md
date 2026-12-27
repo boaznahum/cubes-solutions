@@ -27,6 +27,7 @@ python3 test/solver.py                            # it solves every position
 python3 test/states.py [HOW_MANY] [SEED]          # each position after each move, against model.py
 python3 test/rests.py                             # the two sequences, against the clips' moves.py
 node test/page.cjs [OUT_DIR]                      # the page on phones
+node test/slow.cjs                                # a slow phone gets coarser pictures while the cube moves, a quick one or a resting finger doesn't
 node test/buttons.cjs 390 664 [OUT_DIR]           # the buttons and the finger, for each screen: 320 568, 375 547, 844 390 (minutes: without a graphics card the cube is drawn slowly)
 python3 build/from_guide.py --check               # is what the app has made from the files of this checkout?
 python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube beside Blender's pictures (pip install bpy shapely==2.2.0)
@@ -34,8 +35,6 @@ python3 test/colours.py DIR OUT.png               # after these two: the colour 
 ```
 
 **To do, from the common page** ([the features](../HOW-TO-MAKE-AN-APP.md#the-features), column "polaris app"): all that comes with the steps, and one thing that this part needs already: a reload loses the reader's cube, the other apps keep it.
-
-**Too slow a phone** (seen in `moving()` of `src/app.js`): the picture gets coarser when it takes 45 to 1000 ms, but not when it takes longer than a second. Such a phone would need it most.
 
 Two things that look like faults and aren't:
 
