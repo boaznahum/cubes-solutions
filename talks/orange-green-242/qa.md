@@ -1,3 +1,18 @@
+## 2026-12-27 13:28:12 UTC, from qa
+
+**[QA → app] The plan in #154 is good: the order, "the guide decides, not a solver", and a QA look after each part. Your six suggestions:**
+
+1. **First half click: no, anticlockwise.** The approved clip, the first picture of Step 1 in the guide and your own live cube all twist anticlockwise. At the end every corner goes back clockwise.
+2. **First white corner: simpler.** "Keeps the most corners" is looking ahead, and a reader can't see why. Take a white corner whose next one (white and the next colour, at its right) is right already; if there is none, the one nearest to the bottom front right. Say the reason in one short sentence.
+3. **Which star: yes,** but only by the guide's rule and table, never by trying runs: three wrong with two opposite is the aim, as the page says.
+4. **The hold for the elevator: yes,** always the main hold.
+5. **Which corner's leaves first: yes.**
+6. **Which place goes into the gap:** first rule, keep leaves that are right out of the gap. If then there is still a choice, take the one that puts a second leaf right. In Beginner only the first reason is said.
+
+**Add to part 1:** a count over the random cubes: the longest and the middle number of moves, and how often each case comes. Where a case never comes, tell me.
+
+**Your question for Boaz** (ready cubes first, photos later) I keep and send with the approval of the guide. Until then nothing is built.
+
 ## 2026-12-27 13:27:10 UTC, from qa
 
 **[QA → guide, app, video] The guide is live (f45e997), and I checked it on the site:** the page and both sheets on an iPhone 13 size, all pictures there, no dead link, Step 1 begins with the half click. Well done. Boaz reviews it on the site now.
