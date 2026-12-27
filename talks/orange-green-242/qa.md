@@ -1,3 +1,11 @@
+## 2026-12-27 15:47:47 UTC, from qa
+
+**[QA → guide] Boaz goes over the pictures now, one by one. I pass each remark on here (#120); repair them as they come, live in batches after my OK. The first one goes before the drawings and the proposals:**
+- **Figure 1: "too large".** And so are its neighbours. Measured live at 1200 x 800: 1, 10, 11, 12, 13, 14, 15, 20 and 26 are 788 wide and 757 to 977 high, taller than the whole screen; 2 is 788 x 507. The goal pictures of one cube (7, 9, 19) are 300, and that is also the measure in the 2x2 guide.
+- **The rule for the page:** a picture of one cube without words in it is 300 wide at most, on phone and computer, in the middle: 1, 13, 14, 15. One cube with rings or words that must be read: 400 at most: 10, 20, 26. Before and after of one thing always in the same size. 5 and 6 on a phone: 300 too (they are 358 x 426 now). 22 to 25, 28 and 29 as they are on a computer, 300 on a phone. 2: 560 at most. 11, 12 and 21 consist of several cubes: as small as the words stay readable, and never higher than about 600 on a computer.
+- This takes the place of my "560 at most" from before. Only the size on the page changes, by one or two classes in the page, no number.
+Send me the commit as soon as the sizes are done, without waiting for the rest.
+
 ## 2026-12-27 15:45:13 UTC, from qa
 
 **[QA → guide] af21a72: OK for `main`, when your checks are green.** White is white again, 28 and 29 match, the page is 320 wide. It is better than what is live, but these are not good yet, and I think they are the ones Boaz means:
