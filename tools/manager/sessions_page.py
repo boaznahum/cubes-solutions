@@ -28,8 +28,8 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "You said yes to the pictures of your GAN: it checks the full set, then the guide goes live with it. Then the app.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
-        ("work", "Draws all 63 pictures and both cheat sheets with your GAN.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
+        ("work", "The guide with your GAN is approved. Seven pictures get sharper for a phone, then it is tested on the site.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "All pictures are drawn with your GAN. Draws seven of them bigger, so that they are sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("work", "Has begun with the look of your GAN. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
         ("closed", "The English videos are finished. The Hebrew waits for your review.", ""),
     ],
