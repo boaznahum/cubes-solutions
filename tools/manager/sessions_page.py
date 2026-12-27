@@ -61,7 +61,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "wait", "All three Polaris clips are drawn. The 3x3 videos and the 2x2 sample are ready.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "work", "Draws part 3 of the 2x2 video, 864 pictures. Ready at about 18:05.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
