@@ -16,6 +16,8 @@ Stages: 1 the solution (#172), 2 the guiding with ready cubes (#173), 3 photos (
 
 Choice 1 in numbers (`tools/2x2/app/first_corner.py`, 900 random cubes, turns of Step 1): any corner 21.3 on average, the longest row 20.7. The best of the four would be 17.0, but no reader can see which one that is. So the rule is taken because it is easy to see, not because it is short.
 
+**What the app must say, from the QA (2026-12-27):** when it takes a row that fits already, why, in the words of the page: "these two fit already: the same colour in front". And in Step 2b with two in their places: "turn on", as the page says, because a reader expects to stop at two.
+
 **Always white first,** also in Advanced: the guide's words are for white. The 3x3 app's start from another colour that is done already isn't taken over.
 
 ## Beginner and Advanced
@@ -25,8 +27,8 @@ As in the 3x3 app. Beginner gives the reasons and waits after each turn the firs
 ## The photos: no centres
 
 - A photo doesn't say which face it is. Every order and every way round is tried: the first photo stays in front, 5! x 4^5 = 122,880 ways, and the corners decide. Most ways end after three faces.
-- **How many cubes fit the same six photos** (`tools/2x2/app/photo_ways.py`, by the guide's model, 2000 random cubes): one cube in 92 of 100, never more than 8. With only Step 3 left: one, in all 2000.
-- **So "Which one is your cube?" comes for about 1 scrambled cube in 12.** The app never chooses.
+- **How many cubes fit the same six photos** (`tools/2x2/qa/photo_fits.py`, by the QA, 20,000 random cubes): about 94 of 100 fit one cube only. The most seen is 10, so there is no fixed limit anywhere. With only Step 3 left: one, in all of 2000 (`tools/2x2/app/photo_ways.py`, the first count).
+- **So "Which one is your cube?" comes for about 1 scrambled cube in 16.** The app never chooses. More than four cubes: the rule of the common page, one question after the other.
 - **How to name a face** has to be asked first (Boaz, 2026-12-25, common page: an even cube has no middle square). Suggestion: by the reader's own photo. "Hold the cube with this face in front, as in your photo", with the photo beside it. It is true for every cube, and needs no name of a colour.
 - **The colours:** the shared `light.js` finds the light from the six centres, which are six known, different colours. Here: 24 squares, each colour four times. That stands in the app's own `src/assemble.js`, with the small functions that `light.js` already exports.
 
@@ -48,5 +50,5 @@ As in the 3x3 app. Beginner gives the reasons and waits after each turn the firs
 
 ## Still open
 
-- How a face is named in "Which one is your cube?": the question above.
+- How a face is named in "Which one is your cube?": the QA takes the question to Boaz, with a picture of how that page would look on a phone. The picture is due before stage 3; until his answer the suggestion above.
 - Photos of a real 2x2, scrambled, one of each face.
