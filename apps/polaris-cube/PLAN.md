@@ -37,6 +37,8 @@ python3 test/colours.py DIR OUT.png               # after these two: the colour 
 
 **To do, from the common page** ([the features](../HOW-TO-MAKE-AN-APP.md#the-features), column "polaris app"): all that comes with the steps. A reload keeps the cube already (`keep()` and `open()` in `src/live.js`, `save()` in `src/app.js`: the moves are stored, with a number for their form); with the steps it must keep the step too.
 
+**After the steps:** enter the cube by hand, colour by colour, without photos (#193). The 2x2 app builds it first (#189) and shares what fits all apps.
+
 Two things that look like faults and aren't:
 
 - Single dark dots along the hairline between a leaf and its corner, in a picture of 800 points or less: the hairline is thinner than a point there. The page draws at least 2 points for each of the screen's, and in twice the size they are gone.
