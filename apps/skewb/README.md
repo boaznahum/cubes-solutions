@@ -42,13 +42,14 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `node test/script.mjs 1500`, `node test/hebrew.mjs` | both ways, every sentence is said; every text has its Hebrew |
 | `node build/bank.mjs check` | the ready Skewbs use every case |
 | `node test/buttons.cjs [390 760]` | ⏮ ⏭, a reload, a lost picture, Advanced, "I'm lost", My Skewbs, in a browser |
-| `node test/turns.cjs [1000] [3] [fast]` | a tap on Next every 1000 ms: is every turn drawn to its end, with 5 pictures or more? |
+| `node test/turns.cjs [1000] [3] [fast]` | one tap on Next for each page, 1000 ms after it came: is every turn drawn to its end, with 5 pictures or more? |
 | `node test/read_photos.mjs [N] [WORD] [SEED] [plastic]` | drawn photos in every light -> the faces -> the Skewb; `plastic`: a stickerless one, its corners tapped by hand. All of it: 5 minutes |
 | `node test/photo_page.cjs [OUTDIR]` | the photos in the whole page, as a reader does it, also with the four dots |
 | `node test/plastic.mjs [N] [SEED] [all]` | a stickerless face found without a dot (`src/plastic.js`): the real photos, also from other places and in other light, drawn ones, and photos without a face |
 | `node test/real_scrambled.mjs` | the six photos of the real scrambled Skewb -> the Skewb that a person sees, in any order |
 | `node test/real_page.cjs [OUTDIR] [live]` | the same six in the whole page on a phone, without a dot, and guided to the end |
 | `node test/speed.mjs` | how long the search for the six faces takes |
+| `node test/second_tap.cjs`, `node test/jump.cjs` | voice off: a second tap on Next goes at once to the next page, and that page begins right, whatever the reader does next |
 | `node test/narrow.cjs [width] [height]` | every sentence whole in its box and every title in one line, on narrow phones |
 | `node test/real_photos.mjs` | the six real photos of a solved Skewb, corners by hand, and scrambled ones made of the same real fields |
 | `node test/twice.mjs [N] [plastic]` | one face photographed twice: is it noticed? |

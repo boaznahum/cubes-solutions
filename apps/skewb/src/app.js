@@ -420,12 +420,12 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
 }
 go.run = 0;
 function halt() { go.run++; busy = moving = through = showing = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
-/** Next, before the turns of this page are over: the talk ends at once, they are all played, and then the next page comes. So no turn is ever missed, however fast somebody taps. */
+/** Next, before the turns of this page are over: the talk ends at once, they are all played, and then the next page comes. A second tap, also while the Skewb turns, goes straight to the next page (Boaz, #183). So with one tap for each page every turn is seen. */
 let through = false, showing = false;                                 // showing: the turns of the first page, which only show something
 $('next').onclick = () => {
   tapped = 0; if (at >= steps.length - 1) return;
   if (!busy || !showing && turned >= steps[at].turn.length) { go(at + 1); return; }
-  if (through) return;
+  if (through) { go(at + 1); return; }
   through = true; hurry(false); if (!moving) drawing.rate = PACE.fast; voice.stop(); if (paused) { pauseIs('Pause'); free(); }
 };
 $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };

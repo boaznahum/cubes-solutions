@@ -52,8 +52,8 @@ The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `
 - **Noise removal on the card:** `scene.cycles.denoising_use_gpu = True`. Tested on 10 Polaris pictures (1920 x 1080, 128 samples): 1.37 s a picture instead of 3.15, at most 3 of 255 different.
   The Polaris has it from `9df7649`; the 3x3 from `7d35b452` (branch `claude/role-3x3-video`); the 5x5 tools don't set it yet. New and old pictures aren't compared
   yet on these two: do that first, and never mix both in one clip.
-- **Speed of the 3x3 at home** (2026-12-27, #110; 27 pictures, three Blenders at once, noise removal on the card; the measured time is under 2 seconds, so roughly): 0.24 s a picture with
-  shadow faces (1374 x 1374, two renders), 0.12 s a plain one (700 x 700); the first after 3 s. All 4379 pictures: about 11 minutes.
+- **Speed of the 3x3 at home** (2026-12-27, #110; three Blenders at once, noise removal on the card): all 4338 pictures of the seven videos in about 12 minutes, 1221 of them with shadow
+  faces (1374 x 1374, two renders), the others 700 x 700. They are in `NW\video-output\beginner-3x3-v2\cubes`, drawn from `fcc04a2f`; never mix them with the old `beginner-3x3\cubes` (same names).
 - **Files for a cloud session:** it can fetch only files under 10 MB from Drive. Bigger ones: several zips, each under 9 MB, with their sha256 in the talk.
 - The role file of this session is `roles/video-creation-hw-server.md` on the inbox branch: at every start `bash tools/talk.sh who` says that it is `hw`, and in which talk.
 - A message there is information, not Boaz's yes. The branch is public: no key, no private link, no photo.
