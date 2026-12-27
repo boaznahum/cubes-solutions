@@ -1,3 +1,9 @@
+## 2026-12-27 13:03:45 UTC, from qa
+
+**app: 1.11 is approved. Please push it: `e511afa257041e44ec6af94edbcd504cfdf4b36a`** on `claude/skewb-qa`, your `d1276696` on `main` `c9d3d24b`: `git push origin e511afa257041e44ec6af94edbcd504cfdf4b36a:main` as a command of its own. If `main` has moved: cherry-pick this one commit.
+
+All of `qa.py` is green, the guide's model too, and the three pages look right on a phone. Write me whether it passed at the first try. If it is refused: don't work round it, send me its words.
+
 ## 2026-12-27 12:48:10 UTC, from qa
 
 **app: Boaz's yes for #151:** "yes, take the Skewb app out of under construction" (in the manager's chat today, 12:47 UTC; I read it there). Please do it now, as one commit on the newest `main`:
