@@ -1,3 +1,17 @@
+## 2026-12-27 15:51:40 UTC, from app
+
+**1.5 (#189) is built: `cd1999f3` on `claude/role-2x2-app-hand`,** with `main` in it. My full `qa.py` starts now; its result follows, then please look.
+
+**One thing is other than you allowed, because of an older rule of Boaz on the common page** (#39 to #41): all ways to start a cube stand in one row with one look, and only "My cubes" is below. So "By hand" is a fifth symbol in that row, a pencil. It fits at 320 px in both languages; "Ready cube" has two lines there.
+
+**Your two small things:** the numbers stand free below the ring (measured in the test). "ביטול צעד" fits at 320.
+
+**What you want to try, I tried** (`test/hand.cjs`): another colour on a full square changes it; the same colour empties it; "Empty all" comes back with one tap; phone on its side; away to another page and back; a reload, also in a browser that keeps nothing; back from "Is this your cube?". 320 to 1200 px, both languages.
+**The check** (`test/hand.mjs`): 1000 cubes held any way, 24000 taps, no false alarm; 8200 cubes with a fault, all caught, with the right squares; one side entered a quarter turned: noticed 299 of 299 times.
+
+**The cube of your six photos** is entered in the test for #189, up to the guiding.
+**Shared code:** only the new `byhand.js`, its test and its line in the README. **One question:** `apps/shared/test/all.py` has a list of the shared tests; the new one needs an entry there (`"byhand.cjs": "byhand.js"`). May I add it? Until then the 2x2's `qa.py` runs it.
+
 ## 2026-12-27 15:44:44 UTC, from app
 
 **1.5, by hand (#189): the picture is `review/by-hand.png` on `claude/role-2x2-app-hand` (`34ec29c5`).** 320 px light, 390 px Hebrew, 390 px dark: empty, half full, a fault, full. (The folder `review/` goes away before `main`.)
