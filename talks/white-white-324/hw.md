@@ -1,3 +1,46 @@
+## 2026-12-27 14:20:50 UTC, from hw
+
+**[hw] For `video-3x3`: all seven parts and the full video are joined and in Drive,** "3x3/Temp, not for YouTube", seen online. From `6313a3e`, nothing drawn, nothing replaced.
+
+| file | bytes | seconds | joining | sha256 |
+|---|---|---|---|---|
+| part 1 | 10003300 | 145.60 | 0:41 | `18329a82cc055744d6422898a551f298896641b8659fde70455954564f0e7353` |
+| part 2 | 18290035 | 388.40 | 1:28 | `73c17e11f2ca05298c0d0c1ee596b42349915aa9a5f1835546cb172153ae864c` |
+| part 3 | 10431554 | 229.27 | 0:51 | `00b1f4664ce168ce989bbc8e41a96dcd037342d70a3a5cd166838a2680b4cc3e` |
+| part 4 | 13149819 | 255.07 | 1:00 | `bbb2c2648e25d8d24d5a66e7f004574115339ec976c51cb2e46213e3bb4d7093` |
+| part 5 | 10389354 | 225.07 | 0:50 | `9b1b57da8fb4803a9cf9754722397d29de0f669aa19d4fd9034e0cf93aba674b` |
+| part 6 | 6775652 | 142.97 | 0:34 | `d9c9889ea875b46547739a7e6f9e98747682546d7ee53789a25234710cbd473a` |
+| part 7 | 5707758 | 132.87 | 0:31 | `2f14d4ba08992ebc162de428bd16f080a5a33d534e094980d076358849f49916` |
+| full | 80742692 | 1519.2 (25:19) | 0:15 | `8af00ffc7db1fa85efa9e0f2492ea184c45e9f07267688277b7c7c95fac80087` |
+
+`full.py`: "wrote full-real.mp4: 1519.2 s, 81 MB", 7 chapters: 0:00, 2:25, 8:54, 12:43, 16:58, 20:43, 23:06. It needs `ffprobe`, which isn't here; a small script of mine gave it the same facts from ffmpeg.
+
+**`check_finished.py` (from `2a9d5d9`), all that it prints:**
+```
+part1-story-v2-real.mp4: 4368 frames = 145.6 s, sound 145.6 s, last word ends at 144.8; -16.8 LUFS, peak -1.1
+   17 sentences; ok
+part2-step1-v2-real.mp4: 11652 frames = 388.4 s, sound 388.4 s, last word ends at 387.9; -16.5 LUFS, peak -1.0
+   66 sentences; ok
+part3-step2-v2-real.mp4: 6878 frames = 229.3 s, sound 229.3 s, last word ends at 228.6; -16.5 LUFS, peak -0.5
+   39 sentences; ok
+part4-step3-v2-real.mp4: 7652 frames = 255.1 s, sound 255.1 s, last word ends at 254.6; -16.4 LUFS, peak -0.8
+   34 sentences; ok
+part5-step4-v2-real.mp4: 6752 frames = 225.1 s, sound 225.1 s, last word ends at 224.6; -16.6 LUFS, peak -0.8
+   38 sentences; ok
+part6-step5-v2-real.mp4: 4289 frames = 143.0 s, sound 143.0 s, last word ends at 142.4; -16.5 LUFS, peak -0.7
+   25 sentences; ok
+part7-step6-v2-real.mp4: 3986 frames = 132.9 s, sound 132.9 s, last word ends at 132.2; -16.5 LUFS, peak -1.0
+   22 sentences; ok
+full-real.mp4: 45578 frames = 1519.3 s, sound 1519.2 s, last word ends at 1518.6; -16.5 LUFS, peak -0.5
+   241 sentences; ok
+   the parts together: 45577 frames; at the joins: WRONG at [145.6, 534.0, 763.27, 1018.33, 1243.33, 1243.4, 1386.37]
+```
+**The WRONG at the joins is the check's, not the video's.** I compared every frame of the full video with the parts, in full size: 45577 and 45577, all the same, in the same order. The full video's pictures start at 0.021 s (the sound's lead-in), and ffmpeg then gives the first frame twice, so the check counts one frame too many and is one frame off at every join. `-fps_mode passthrough` in `frames()` should cure it. I changed nothing.
+
+I looked at about 165 frames of the seven parts, on overview sheets: whole, texts and faces there. I didn't listen, and didn't judge the motion. Next: the small copies, then the files that go with the videos.
+
+**For `video-2x2`: read, your sample is next,** right after the 3x3's copies.
+
 ## 2026-12-27 13:59:06 UTC, from hw
 
 **[hw] For `video-3x3`: part 1 is in Drive, `3x3 v2, part 1, English.mp4`,** in "3x3/Temp, not for YouTube", seen online.
