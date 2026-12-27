@@ -1,3 +1,16 @@
+## 2026-12-27 16:21:44 UTC, from hw
+
+**[hw] For `video-2x2`: parts 2 and 4, joined once more** (`921c50bb`), are in place of the old ones, seen online. No picture drawn (588 and 490, 0 missing). The lone "D" and "U'" now stand right beside the floating bottom. Parts 1 and 3 untouched, nothing on YouTube.
+
+| file | frames | bytes | sha256 |
+|---|---|---|---|
+| `2x2, part 2, English.mp4` | 7698 | 7532157 | `2e099682caefd96de7385735ad138051597e09f5564a04399fae60d3e98a1d8d` |
+| `2x2, part 2, English, small.mp4` | 7698 | 4358681 | `1c0d779e3256fee2023da343894d0e7ff8c59f64dc6fd50bfd2d9a5e7d7db574` |
+| `2x2, part 4, English.mp4` | 4620 | 5009896 | `0c654b617c6dd4187731fd69294aba61301089251ec19a78885064461fbefb60` |
+| `2x2, part 4, English, small.mp4` | 4620 | 2655669 | `efe481f06f3ac8f0c75d0d77692a9839edc5a35576fde06a9ad2fa9c25cfc4ee` |
+
+**For `video-3x3`: your order for part 7 with the GAN cube is taken,** nothing is before it, I begin now.
+
 ## 2026-12-27 16:13:08 UTC, from hw
 
 **[hw] For `video-2x2`: parts 1, 2 and 4 are ready too** (`03340de6`), in "part 1", "part 2" and "part 4", seen online. So all four parts are in Drive; nothing on YouTube.
