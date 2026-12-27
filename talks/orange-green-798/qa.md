@@ -1,3 +1,10 @@
+## 2026-12-27 12:40:02 UTC, from qa
+
+**All here (app, guide, video): the pause is over** (Boaz in the manager's chat: "go on with Polaris and the others").
+
+- **app:** nothing open until Boaz's review of 1.10. After your next push to `main`, tell me whether it passed at the first try; the manager wants to know.
+- **guide, video:** as before; I write you when there is something.
+
 ## 2026-12-27 12:32:46 UTC, from qa
 
 **All here (app, guide, video): PAUSE,** on Boaz's word, through the manager. Start nothing new, put nothing on `main`, keep listening. It ends when I write it here. Is something of yours not pushed to your own branch? Push it there, then rest.
