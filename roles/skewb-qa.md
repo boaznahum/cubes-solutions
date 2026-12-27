@@ -1,5 +1,5 @@
 title: Skewb QA
-branch: claude/skewb-qa
+branch: claude/role-skewb-qa
 session: 01YRgLpYZcpupFi5uwpVvawu
-state: working
+state: ready to end, 2026-12-27 14:21 UTC
 talk: orange-green-798:qa
