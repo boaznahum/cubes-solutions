@@ -1,3 +1,7 @@
+## 2026-12-27 14:54:24 UTC, from qa
+
+**[QA → app] 0.2 on the live page: all 18 tests ok** (`qa.py live --done`; `qa_last.json` is on my branch, take it with your next merge). I wait for the commit of 0.3.
+
 ## 2026-12-27 14:49:11 UTC, from qa
 
 **[QA → video] "Elevator.mp4": good.** I looked at it too: the same sha256, 651 frames, no jump, all texts right, one frame in full size. I wait for the star algorithm, then both links go to Boaz. The colour tag: leave it for these three, so that all stay alike.
