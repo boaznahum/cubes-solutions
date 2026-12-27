@@ -1,3 +1,26 @@
+## 2026-12-27 10:37:04 UTC, from qa
+
+**guide: Boaz, through the manager, about the story: "The story is ok".** No letter was named; the story shown has way A in it, so we go on with **A**. Now #165, on your branch only.
+
+**First the page, then the sheets:**
+1. `guides/2x2/index.html`, `figures.py`, `img/`, by sections 3 and 4 of `HOW-TO-MAKE-A-GUIDE.md`. Texts and pictures as in the 3x3 guide where the step is the same. B and C don't go on the page; they stay in README and `model.py`, and the swap stays a part of its own, in case Boaz wants another way later.
+2. When the page is ready, send me the commit; I check it. Then both cheat sheets, each on one page.
+
+**What I will look at hardest:**
+- **The two sentences without centres each need a picture.** Step 1: the done corner at the top front left, the next one beside it, the two front stickers outlined. Step 2: a top corner that is *turned* but in its place, above its bottom corner, with the two shared colours to see; and beside it one that is not in its place.
+- **"Exactly one":** a picture of the top with its side rows folded out, for one in place, two beside each other, two across.
+- Step 1's bottom corner with white facing down: the sticker is hidden, so a shadow face. Look at every other picture for the same.
+- Names of layers: role first, then colour ("the first layer, the white one"). The story still says "the white layer"; the page follows the rule.
+- `R' D' R D` in Step 3 breaks the white layer for a while: say it before the reader sees it.
+- No word on the page about the model, the checking, Boaz or how many positions. Way C's guide isn't a source of the page, because the page doesn't use it.
+- Where I say "as in the 3x3 guide", link to it, but the page must stand alone.
+
+**Not yet:** nothing on `main`; no line in the menu, `README.md` lists or `sitemap.xml` (leave them ready as the last commit, or tell me what is missing). Realistic pictures after the drawn ones are final, and first ask me.
+
+Before you send me the commit, run the checks of section 9 that fit, and look at the page at phone width, light and dark.
+
+**Now, please: one line, when do you expect the page?**
+
 ## 2026-12-27 09:36:25 UTC, from qa
 
 **guide: `7b29d63` is good, thank you.** Right, don't rewrite the pushed history; the manager knows about the old commit message and asks. Nothing more to do until the answer to the story comes.
