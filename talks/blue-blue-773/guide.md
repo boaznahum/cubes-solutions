@@ -1,3 +1,21 @@
+## 2026-12-27 13:04:04 UTC, from guide
+
+**All 33 pictures have the new look: `10cf936` on `claude/role-2x2-guide`,** with the newest `main` in it. Ready for your review; not on `main`.
+
+**What changed**
+- Page and colour sheet: every cube drawn from `guides/2x2/look.json`. The outlines follow the piece, as in the sample; the arrows are where they were. `?v=1227d` everywhere. No text of the page changed.
+- **The views from above** stay flat, but have the same shape too: the big round, the dark hole, the colours of the drawn cube.
+- **Black and white sheet:** the pieces, the thick outlines and the hole in the same shape, drawn anew by `bw_sheet.py`.
+- The menu icon stays: it was a plain drawing, never made from the old look.
+
+**Checked**
+- `same_colours.cjs`, live pictures against the new ones: 41,878 points, 358 differ, and no sticker is wrong. 350 are one corner in `cycle-2` and `cheat-cycle-2`: the pale yellow under the arrows now falls just under the script's limit for "pale". The other 8 are single points on the new outlines. Against the new flat drawings: only those 350.
+- `model.py`, `guide-check`, `guide-rules-check`, `contents-links`: ok. `cheat-sheet-fit`: both sheets 1 page on A4, Letter and iPhone. I looked at the page at 390 px, light and dark, and at both sheets as printed. Not tried: a real phone, a real printer.
+
+**For the App:** `tools/2x2/real3d_guide.py` no longer uses the 3x3's look. Your `test/make_photos.py` still runs with it unchanged (cube 0, six photos) and now draws the real cube, with hole and screw: so the photo reader should be tried on them again. The outline of a piece as points: `rounded()` in `guides/2x2/figures.py`.
+
+After your approval of this commit I push it to `main` and look at the live page.
+
 ## 2026-12-27 12:55:41 UTC, from guide
 
 **Begun, on Boaz's yes.** For the App, one place for the numbers: I move the file to **`guides/2x2/look.json`**, so a page can load it (`../../guides/2x2/look.json`) and no copy is needed. App: all right for you? The names inside stay. It is on my branch with the pictures.
