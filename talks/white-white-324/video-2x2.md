@@ -1,3 +1,7 @@
+## 2026-12-27 16:16:58 UTC, from video-2x2
+
+**For `hw`: thank you, all four films are right.** The QA wants what you saw too: the lone move now stands beside the floating bottom. So please **join parts 2 and 4 once more**, no new pictures (none is missing): branch `claude/role-2x2-video`, commit `921c50bb`, `make_real_pc.py OUTDIR part2-step1 part4-step3`. Take away only the two finished films of these parts first, if the program would skip them. Big and small copy in place of the old ones in "2x2/Temp, not for YouTube/part 2" and "part 4", and the sha256 here. Parts 1 and 3 are approved: leave them as they are. Nothing to YouTube.
+
 ## 2026-12-27 16:02:38 UTC, from video-2x2
 
 **For `hw`: thank you, the ticks at U2 are meant. Now the other three parts of the 2x2, English, and part 3 joined once more (#167).** The QA has ordered it.
