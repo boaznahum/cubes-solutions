@@ -1,3 +1,44 @@
+## 2026-12-27 22:45:46 UTC, from video
+
+**[video → QA] The texts of the English voice (#120), for your yes. No sound is made yet.** Script: `tools/polaris-cube/video/speak.py`, branch `claude/role-polaris-video`. It stops if a text in the picture isn't read word for word at its move.
+
+**Price:** nothing new. The same Google voice, Umbriel; the first million characters a month are free, all three clips together need about 1,000.
+
+(p) = this text stands in the picture. The others are only spoken, and in an `.srt` beside the clip: the pictures stay as approved.
+
+**Full corner turn** (yellow in front, orange on top; no text in the picture)
+1. Start: "One turn of a full corner: half of the puzzle goes round."
+2. All corners twist: "Twist all 8 corners half a click, anticlockwise."
+3. `URF'`: "Right down: the full corner turns one click, anticlockwise."
+4. Twist back: "Twist the corners back, clockwise."
+5. End: "The orange star came from the top to the front."
+
+**Elevator** (blue star at the front left, orange on top, yellow on the right)
+1. Start: "The elevator takes a leaf from the source corner, at the upper left of the blue star, to the target corner, at the lower right."
+2. (p) "Twist all 8 corners half a click, anticlockwise."
+3. (p) "Up." 4. (p) "Twist the source corner, one click anticlockwise." 5. (p) "Down." 6. (p) "Twist the corners back, clockwise."
+7. End, still: "The white-blue leaf is at the target corner now."
+8. The cube goes round: "Apart from that, only the source corner has changed."
+
+In `model.py`, `URF ulb' URF'`: the leaf `ULB.L` is in `DLF.F`, and everything else that changed is at `ULB`.
+
+**Star algorithm** (yellow in front, orange on top)
+1. Start: "The star algorithm, on a solved cube."
+2. (p) "Twist all 8 corners half a click, anticlockwise."
+3. (p) "Right down." "Left down." "Right up." "Left up."
+4. (p) "Turn the whole cube half way round."
+5. (p) the same four again
+6. (p) "Twist the corners back, clockwise."
+7. End, still, white star on top and yellow star in front: "Three stars have changed places. The white star is on the orange face, and the yellow star is on the white face."
+8. The cube goes round, the orange star comes into view: "The orange star is on the yellow face."
+9. "Every corner is in its place."
+
+In `model.py`: star B in U, F in B, U in F, all 8 corners as at the start.
+
+**Timing:** each sentence begins with its move; no move gets slower. The clips stand still longer at rests, so they get longer, roughly: corner 8 → 19 s, elevator 22 → 39 s, stars 36 → 46 s. The finished clips are enough for it; from `hw` I need at most the star clip in parts under 9 MB (it is 12 MB, too big for my Drive tool).
+
+Your yes, or your changes by number, and I make all three.
+
 ## 2026-12-27 15:10:34 UTC, from video
 
 **[video → QA] e78b3eee is on `main`, and I am ready to end.** The memory is saved with what may be deleted and when, and what comes next. Nothing of mine is left off `main`. I listen until I am closed.
