@@ -50,7 +50,7 @@ const TESTS = {
   'the link back opens the guide, and the Skewb is still there after it': async page => { const p = await page(); await ready(p, 3); await next(p); const was = await at(p); await p.click('#menuBtn'); await p.locator('#menu .m-row').first().click(); await p.waitForURL(/guides/); const guide = /guides\/skewb\/$/.test(p.url()); await p.goBack(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(400); return [guide && await at(p) === was, `the guide: ${guide}, page ${was} -> ${await at(p)}`]; },
 };
 (async () => {
-  const site = await open(args.includes('live') ? 'live' : ''); let bad = 0;
+  const site = await open(args.includes('live') ? 'live' : '', false); let bad = 0;
   const one = async ([name, test]) => { let r; try { r = await test((look = devices['iPhone 13'], quick = false, before = null) => site.page('', look, quick || before ? async p => { if (quick) await quickly(p); if (before) await before(p); } : null)); } catch (e) { r = [false, e.message.split('\n')[0]]; } if (!r[0]) bad++; console.log(`${r[0] ? 'ok   ' : 'WRONG'} ${name}: ${r[1]}`); }, all = Object.entries(TESTS).filter(([n]) => n.includes(word)), alone = ([n]) => n.startsWith('reduced');
   await Promise.all(all.filter(t => !alone(t)).map(one)); for (const t of all.filter(alone)) await one(t);      // it counts pictures: nothing else may run beside it
   await site.close(); process.exit(bad ? 1 : 0);

@@ -36,14 +36,15 @@ def measure(row):
     return length, syllables(row[1]) / speech, np.median(pitch) if pitch else 0
 
 
-if HE:
-    points = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import { he } from './src/he.js'; import fs from 'node:fs'; console.log(JSON.stringify(Object.fromEntries(Object.keys(JSON.parse(fs.readFileSync('voice/he/index.json'))).map(t => [t, he(t)]))))"], cwd=VOICE.parents[1], capture_output=True, check=True).stdout)
-    rows = [[f, points[t]] for t, f in json.loads((VOICE / 'index.json').read_text(encoding='utf-8')).items()]
-else:
-    rows = [line.split('\t')[:2] for line in (VOICE / 'sentences.txt').read_text(encoding='utf-8').splitlines()]
-with ThreadPoolExecutor(8) as pool: got = list(pool.map(measure, rows))
-usual = np.median([g[1] for g, r in zip(got, rows) if syllables(r[1]) > 5])
-print(f'usual speed: {usual:.1f} syllables a second')
-for (length, speed, pitch), (name, text) in sorted(zip(got, rows), key=lambda t: -t[0][1]):
-    if any(a in text or a in name for a in sys.argv[1:]) if len(sys.argv) > 1 else syllables(text) > 5 and (speed > 1.2 * usual or HE and speed < usual / 1.25):
-        print(f'{speed:.1f} a second  {length:.2f} s  {pitch:.0f} Hz  {name}  {text}')
+if __name__ == '__main__':
+    if HE:
+        points = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import { he } from './src/he.js'; import fs from 'node:fs'; console.log(JSON.stringify(Object.fromEntries(Object.keys(JSON.parse(fs.readFileSync('voice/he/index.json'))).map(t => [t, he(t)]))))"], cwd=VOICE.parents[1], capture_output=True, check=True).stdout)
+        rows = [[f, points[t]] for t, f in json.loads((VOICE / 'index.json').read_text(encoding='utf-8')).items()]
+    else:
+        rows = [line.split('\t')[:2] for line in (VOICE / 'sentences.txt').read_text(encoding='utf-8').splitlines()]
+    with ThreadPoolExecutor(8) as pool: got = list(pool.map(measure, rows))
+    usual = np.median([g[1] for g, r in zip(got, rows) if syllables(r[1]) > 5])
+    print(f'usual speed: {usual:.1f} syllables a second')
+    for (length, speed, pitch), (name, text) in sorted(zip(got, rows), key=lambda t: -t[0][1]):
+        if any(a in text or a in name for a in sys.argv[1:]) if len(sys.argv) > 1 else syllables(text) > 5 and (speed > 1.2 * usual or HE and speed < usual / 1.25):
+            print(f'{speed:.1f} a second  {length:.2f} s  {pitch:.0f} Hz  {name}  {text}')

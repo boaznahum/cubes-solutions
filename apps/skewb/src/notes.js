@@ -1,5 +1,6 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.8', 'New: a voice says every step', 'חדש: קול אומר כל שלב'],
   ['1.7', 'New: photos of your Skewb', 'חדש: צילום הסקיוב שלכם'],
   ['1.6', 'Looks like a real Skewb', 'נראה כמו סקיוב אמיתי'],
   ['1.5', 'New: this menu', 'חדש: התפריט הזה'],
@@ -11,5 +12,5 @@ export const NOTES = [      // [version, English, Hebrew]
 ];
 export const ABOUT = {
   guide: '../../guides/skewb/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/skewb',
-  does: { en: 'Photograph your Skewb, and the app guides you to a solved Skewb, move by move, with pictures.', he: 'מצלמים את הסקיוב, והאפליקציה מובילה אתכם מהלך אחר מהלך עד סקיוב פתור, עם תמונות.' },
+  does: { en: 'Photograph your Skewb, and the app guides you to a solved Skewb, move by move, with pictures and a voice.', he: 'מצלמים את הסקיוב, והאפליקציה מובילה אתכם מהלך אחר מהלך עד סקיוב פתור, עם תמונות וקול.' },
 };

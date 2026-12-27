@@ -1,4 +1,4 @@
-// The list of all sentences that the Skewb app says, for Boaz to read before the voice is recorded (#150): SENTENCES.md, English and Hebrew side by side.
+// The list of all sentences that the Skewb app says, for Boaz to read (#150): SENTENCES.md, English and Hebrew side by side.
 //   node tools/skewb/voice/sentences_page.mjs            writes SENTENCES.md beside this file
 //   node tools/skewb/voice/sentences_page.mjs --check    says whether SENTENCES.md is still what the app says; changes nothing
 // The words come from the app itself (apps/skewb/src/say.js, he.js). Here is only the order in which a reader hears them. A sentence of the app that has no place here, or two, stops the script.
@@ -39,7 +39,7 @@ for (const [title, note, list] of PARTS) {
 const wrong = [...place].filter(([, k]) => k !== 1); if (wrong.length) { console.error('not once in the list:', wrong); process.exit(1); }
 const page = `# Skewb app: every sentence that the voice will say
 
-**Please read it once, and write the number of each sentence that you want otherwise.** Nothing is recorded before your yes.
+**Is a sentence not as you want it? Write its number.** Its clip is then made new.
 
 - ${n} sentences. With their colours and numbers: ${all.length} clips in English and ${new Set(all.map(t => spoken(he(t)))).size} in Hebrew.
 - The voice says exactly what is on the screen.

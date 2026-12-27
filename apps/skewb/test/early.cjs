@@ -2,7 +2,7 @@
 //   NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]
 const { chromium, devices } = require('playwright'), { open } = require('./site.cjs'), live = process.argv.find(a => a.startsWith('http')), speed = +(process.argv.find(a => /^\d+$/.test(a)) || 1500);
 (async () => {
-  let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; }, site = live ? null : await open(), first = site && await site.page(), url = live || first.url().split('#')[0], b = live ? await chromium.launch() : first.context().browser();
+  let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; }, site = live ? null : await open('', false), first = site && await site.page(), url = live || first.url().split('#')[0], b = live ? await chromium.launch() : first.context().browser();
   const WANT = { scramble: 'mix', choose: 'bank', mine: 'library', lang: 'he' };
   for (const [id, want] of Object.entries(WANT)) for (const wait of [0, 600, 1500]) {
     const c = await b.newContext(devices['iPhone 13']), p = await c.newPage(), cdp = await c.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: speed * 125, uploadThroughput: speed * 60 });

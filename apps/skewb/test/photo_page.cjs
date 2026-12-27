@@ -8,7 +8,7 @@ function png({ data, w, h }) {
 }
 const S = { U: ['UULB', 'UURB', 'UURF', 'UULF'], F: ['FULF', 'FURF', 'FDRF', 'FDLF'], R: ['RURF', 'RURB', 'RDRB', 'RDRF'], B: ['BURB', 'BULB', 'BDLB', 'BDRB'], L: ['LULB', 'LULF', 'LDLF', 'LDLB'], D: ['DDLF', 'DDRF', 'DDRB', 'DDLB'] };
 (async () => {
-  const { Cube, SOLVED, CELLS } = await import('../src/cube.js'), { draw, random } = await import('./draw_photo.mjs'), { held } = await import('../src/guide.js'), site = await open(), r = random(7), n = k => Math.floor(r() * k), errors = [];
+  const { Cube, SOLVED, CELLS } = await import('../src/cube.js'), { draw, random } = await import('./draw_photo.mjs'), { held } = await import('../src/guide.js'), site = await open('', false), r = random(7), n = k => Math.floor(r() * k), errors = [];
   const look = (width, height) => ({ ...devices['iPhone 13'], viewport: { width, height } }), snap = async (p, name) => { if (out) { fs.mkdirSync(out, { recursive: true }); await p.screenshot({ path: path.join(out, name + '.png') }); } }, says = p => p.textContent('#problem');
   const same = (a, b) => ['', 'y', 'y2', "y'"].flatMap(y => ['', 'side', 'side side', 'side side side', 'y side', "y' side"].map(s => b.copy().turn(`${s} ${y}`))).some(x => CELLS.every((id, i) => x.colours[id] === a[i]));
   const set = (c, more) => [...'FURLDB'].map(f => { const w = n(4), face = [c.colours[f], ...S[f].map((_, k) => c.colours[S[f][(k + w) % 4]])], x = draw(face, { turn: (r() - .5) * .3, lamp: [.95, .9, .8], ...more }, r); return { ...x, face, file: { name: `${f}.png`, mimeType: 'image/png', buffer: png(x.img) } }; });

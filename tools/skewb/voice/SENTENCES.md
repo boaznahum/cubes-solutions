@@ -1,6 +1,6 @@
 # Skewb app: every sentence that the voice will say
 
-**Please read it once, and write the number of each sentence that you want otherwise.** Nothing is recorded before your yes.
+**Is a sentence not as you want it? Write its number.** Its clip is then made new.
 
 - 82 sentences. With their colours and numbers: 97 clips in English and 97 in Hebrew.
 - The voice says exactly what is on the screen.

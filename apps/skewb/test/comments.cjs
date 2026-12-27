@@ -57,7 +57,12 @@ const TESTS = {
     const there = await p.isVisible('#check'), got = there ? await p.evaluate(() => decodeURIComponent(location.hash).split('=')[1]) : '', cells = await p.evaluate(async () => (await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href)).CELLS), solved = there && new Set(cells.map((id, k) => id[0] + got[k])).size === 6;
     return [solved && await p.isEnabled('#yes') && !p.errors.length, there ? `six real photos: ${alone} faces found by itself, ${taps} with the four dots; "Is this your Skewb?" shows the solved one: ${solved}` : `it stands: ${await p.textContent('#problem')}`];
   } },
-  150: { says: 'the voice', test: async ({ page }) => { const p = await page(); await ready(p, 0); const on = await p.locator('#sound').isVisible(); return [on, on ? 'there is a speaker: WRITE THIS TEST' : 'no voice yet']; } },
+  150: { says: 'the voice', test: async () => {
+    // Each sentence that the app can say has its clip in both languages, and the clips play through the guiding: real_voice.cjs, voice_check.py. Here: the lists, against the app's sentences and the files
+    const fs = require('fs'), path = require('path'), { sentences } = await import('../build/sentences.mjs'), all = sentences(), out = [];
+    for (const dir of ['voice', 'voice/he']) { const d = path.join(__dirname, '..', dir), index = JSON.parse(fs.readFileSync(path.join(d, 'index.json'), 'utf8')); out.push(all.filter(t => index[t] && fs.existsSync(path.join(d, index[t]))).length); }
+    return [out.every(n => n === all.length), `${all.length} sentences; with a clip: English ${out[0]}, Hebrew ${out[1]}`];
+  } },
   151: { says: 'on the site, with links', test: async () => {
     const live = async f => { const r = await fetch('https://boaznahum.github.io/cubes-solutions/' + f).catch(() => null); return r && r.ok ? r.text() : ''; };
     const [app, guide, main] = await Promise.all(['apps/skewb/', 'guides/skewb/', 'guides/'].map(live)), link = t => /href="[^"]*apps\/skewb\/?"/.test(t), top = link(guide.split('id="contents"')[0]);
@@ -89,7 +94,7 @@ const TESTS = {
 };
 TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 146), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
-  const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
+  const site = await open(args.includes('live') ? 'live' : '', false), done = {}; let bad = 0;
   /** A new phone. quick: turns and pauses of 30 ms, to go through many pages (Next never skips a turn; how a turn looks is for turns.cjs). guide: another page of the guide (null: it can't be read). */
   const page = async (query = '', { look = devices['iPhone 13'], guide, quick } = {}) => { if (guide === undefined) return site.page(query, look, quick ? p => p.route('**/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); }) : null); return site.page(query, look, p => p.route(GUIDE, async r => { if (!guide) return r.abort(); const a = await r.fetch(); return r.fulfill({ response: a, body: guide(await a.text()) }); })); };
   const numbers = Object.keys(TESTS).filter(n => !only.length || only.includes(n)).sort((a, b) => (a === '146') - (b === '146') || a - b), run = async n => { let r; try { r = await TESTS[n].test({ page, site, done }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); };

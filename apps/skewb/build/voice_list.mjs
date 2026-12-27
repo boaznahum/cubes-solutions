@@ -1,6 +1,6 @@
 // Every sentence that the app can say, for the recorded voice: file name, tab, sentence.   node build/voice_list.mjs [en | he | index]
 // en, he: the clips that are still missing. en: FILE.m4a, tab, sentence, tab, as it is spoken, for tools/bandaged-5x5/video/voice_clips.py (into voice/). he: FILE.m4a|words, for build/voice_he_clips.py (into voice/he/).
-// index: writes voice/index.json and voice/he/index.json for the files that are there. Then VOICE in src/app.js can be true.
+// index: writes voice/index.json and voice/he/index.json for the files that are there.
 // The file's name comes from the words as they are in English, or as they are spoken in Hebrew: the same sentence in another app has the same file.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
