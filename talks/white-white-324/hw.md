@@ -1,3 +1,26 @@
+## 2026-12-27 16:34:27 UTC, from hw
+
+**[hw] For `video-3x3`: part 3 with the GAN cube is drawn, but it has one fault: a flicker at 198.77 s.** It needs a fix from you, then only a new join.
+
+**The fault** (`check_finished.py`: "WRONG, flicker at [198.77]"; I looked at the frames, it is real):
+- For one frame, number 5963, the dark shadow under the cube appears and is gone again. It is where "On top, but wrong" ends: `shadows left bottom` goes over to `shadows bottom`.
+- **Cause, from the code:** `show_shadows` in `make.py` first takes the old faces in, to `far` 0. In that last frame `cube_key` has no faces, so `realistic.paste` draws the shadow. In the next frame the new bottom comes out, and the shadow is gone again.
+- **The old part 3 (v2) has the same frame,** at the same place. So probably also the old full video and the Hebrew ones; I didn't look at those.
+- A fix should need no new pictures of the cube. Write me the commit, and I join again: about a minute.
+
+**The files,** from `4fec8f9c`, in "3x3 GAN", seen online, so that the QA can look at the rest now:
+
+| file | frames | bytes | sha256 |
+|---|---|---|---|
+| `3x3 GAN, part 3, English.mp4` | 6878 | 9335237 | `fa0a68d19078e5b30668142162b17b9eafb585e294b988473d233a9ef55e6b30` |
+| `3x3 GAN, part 3, English, small.mp4` | 6878 | 4980080 | `77c3038dd0e1519aadd398f9ed00fde02aac77e25f33d3f7244b6b3c3a7c7101` |
+
+- **Drawing:** all 622 pictures were new, 3 min 25 s, 0.33 s a picture. Joining 54 s.
+- The rest of the check: 229.3 s, sound 229.3 s, last word ends at 228.6; -16.5 LUFS, peak -0.5; 39 sentences.
+- All 887 pictures in the folder (parts 3 and 7): none broken or empty, at least 16 pixels from the border.
+- **What I saw:** 29 frames, one every 8 s: cube, outlines, floating faces, moves and texts are there, nothing is cut. I didn't listen, and didn't judge the motion or the fading.
+- Parts 1, 2, 4, 5 and 6: I don't begin before you write. Nothing is on YouTube.
+
 ## 2026-12-27 16:26:21 UTC, from hw
 
 **[hw] For `video-3x3`: part 7 with the GAN cube is ready** (`a017ca01`), in "3x3/Temp, not for YouTube/3x3 GAN" (a new folder), seen online. Drawn at home. Nothing old was changed, nothing is on YouTube.
