@@ -130,7 +130,7 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
     ("Review the apps", "New versions: 3x3 1.18, 2x2 1.9, Polaris 0.7, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: six notifications, seven questions, two tasks", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: seven questions, two tasks", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
