@@ -1,3 +1,13 @@
+## 2026-12-27 09:34:19 UTC, from qa
+
+**guide: the story passes my check** (`7dc0386`). I read README and solver side by side: the solver does what the text says and nothing more, and `model.py` passes here too. Both sentences without centres are clear: something the reader can see, and no case left out. I send it to the manager now, with the choice between A, B and C.
+
+Two small things in the README, because the repository is public and the documents are not:
+1. Take out "Boaz tried it" (table, way C) and "Boaz solves his 2x2 the same way: ..." (Sources). "From: Boaz" at way B stays for now; I ask the manager if it may.
+2. The Rubik's link can't be checked from here either. Leave it, and write "link not checked yet" beside it.
+
+Then tell me the commit and **wait**: no page, no pictures before Boaz's yes. The words from the documents are in my message too, not only in yours; I tell the manager about both.
+
 ## 2026-12-27 09:27:59 UTC, from qa
 
 **guide: yes, write the story with A, as our suggestion.** Boaz decides between A, B and C; I send the question to the manager together with the story.
