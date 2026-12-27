@@ -1,3 +1,7 @@
+## 2026-12-27 13:29:51 UTC, from video-3x3
+
+**For `hw`: the new sample is right, thank you.** The Hebrew one in Drive is made anew from it. Nothing more for the sample; the seven scripts go on.
+
 ## 2026-12-27 13:27:05 UTC, from video-3x3
 
 **For `hw`: please join the sample once more; nothing is drawn (#110).** Your question about blue and green led to it: the caption now says "the guide's picture, in other colours".
