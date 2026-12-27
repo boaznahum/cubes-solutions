@@ -36,7 +36,7 @@ WHITE_RIGHT = m3.CORNER_WHITE_RIGHT       # D F D' F'
 CYCLE = m3.CYCLE                          # U R U' L' U R' U' L
 TWIST = m3.TWIST                          # (R' D' R D) x2
 # Step 2 can be done in three ways (README.md, "Step 2, three ways"). A needs only CYCLE; B and C swap two corners:
-SWAP_LEFT = f"{CYCLE} U2 {CYCLE} U'"      # B, Boaz's own way: swaps UFL and UBL; the top corners turn
+SWAP_LEFT = f"{CYCLE} U2 {CYCLE} U'"      # B, a second way with the same sequence: swaps UFL and UBL; the top corners turn
 SWAP_FRONT = "R' F R' B2 R F' R' B2 R2 U'"  # C, the Rubik's Mini guide: swaps UFL and UFR, nothing else
 
 CHECKS = [

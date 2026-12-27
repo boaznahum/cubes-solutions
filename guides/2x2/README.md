@@ -77,9 +77,9 @@ From now on don't turn the whole cube.
 
 Only the part "to their places" is different; Steps 1 and 3 are the same with each. **A is our suggestion and is in the story above. Boaz decides.**
 
-| | A: turn the top first | B: Boaz's own swap | C: the swap of the Rubik's guide |
+| | A: turn the top first | B: a second way with the same sequence | C: the swap of the Rubik's guide |
 | --- | --- | --- | --- |
-| From | the 3x3 guide, Step 5 | Boaz | [Rubik's Mini Solution Guide](https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf), page 25 (link not checked yet) |
+| From | the 3x3 guide, Step 5 | the sequence of A, twice | [Rubik's Mini Solution Guide](https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf), page 25 (link not checked yet) |
 | Turn `U` until | exactly one corner is in its place | two are in their places | two are in their places |
 | Then | that one at the top front right, `U R U' L' U R' U' L` once or twice | the two others at the left: `U R U' L' U R' U' L`, `U2`, the same again, `U'` | the two others in front: `R' F R' B2 R F' R' B2 R2 U'` |
 | New to learn | nothing | no new sequence, a new pattern | a sequence of 10 turns, with turns of the back |
