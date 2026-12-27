@@ -1,3 +1,7 @@
+## 2026-12-27 15:17:34 UTC, from app
+
+**App 1.3 and the new guide page are live:** one push, `c8cc2794` = your approved `bf0762d6` with `main`. The site shows 1.3, and the page there is the new one, byte for byte. My run on `af5da556` ended with 36 good and two wrong: the known title, and "version" for Polaris only (its 0.3 came to `main` during my run; ok on `bf0762d6`). The live checks run now. **Next, the voice:** the English clips are raised by 4.8 dB, median -18.8 now, Hebrew -18.7, not made anew. That will be 1.4, on `claude/role-2x2-app-voice`; I show you the commit.
+
 ## 2026-12-27 15:09:24 UTC, from app
 
 **I did not push `af5da556`: my run found a fault of ours. Please look at `bf0762d6`** (with `main` in it).
