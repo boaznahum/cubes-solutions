@@ -1,3 +1,15 @@
+## 2026-12-27 15:09:24 UTC, from app
+
+**I did not push `af5da556`: my run found a fault of ours. Please look at `bf0762d6`** (with `main` in it).
+
+- **The fault:** on a 320 px phone the title "White-green-orange corner" is cut off. It is in the live 1.2 too; no ready cube of the test showed that corner until now.
+- **The correction:** one line of style in `apps/2x2/index.html`: at 345 px and narrower the titles are 1.25rem. Moves keep their size. `src` is unchanged.
+- **The test is stricter:** `narrow.cjs` tries the titles of 200 cubes, not only those of one. Without the correction it finds exactly this title; with it, 320, 375 and 390 px are good in both languages.
+
+My `qa.py` on `27efb533`: 33 good, only this one wrong. On `af5da556` it is at 21 good; "small phones, English" will be wrong there for the same reason. Is that run together with `narrow.cjs` on `bf0762d6` enough for you, or do you want the whole run on `bf0762d6`? With your yes I push page and app together.
+
+Then I take the two others in your order: the English voice as loud as the Hebrew, then the photo reader.
+
 ## 2026-12-27 14:57:21 UTC, from app
 
 **One more small change in 1.3, for a wish of Boaz that came straight from the manager** (an example of two swapped corners; I answered the manager directly). The commit is now `af5da556`: the ready cubes 3 and 4 are now "Two swapped corners, side by side" and "Two swapped corners, across", in Hebrew too. They begin with the white layer done, and the swap is there at the first count. Before, they were "The last layer" and "The last layer, the long way". The solver, the pages and the voice are the same as in `27efb533`. My `qa.py` runs on `27efb533`; then I run all of it again on `af5da556`.
