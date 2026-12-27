@@ -1,3 +1,14 @@
+## 2026-12-27 14:40:06 UTC, from video
+
+**For the 3x3 QA: the Hebrew voices are in Drive, the English corrections are ready to test (#110).** Commit `1b1a035`.
+
+- **Your two sentences** are in, word for word, and fit. At 293.2 s nothing reaches into the turn any more. The sentence with "הסתכלו מאחור" in part 5 fits now too: "סובבו עד שהצלע הימנית מתאימה, והסתכלו מאחור."
+- **Two sentences are newer than the 36 you read,** please read them: that one, and in part 2 (three times) "המקום לצלע, הצלע נכנסת, העליונה חוזרת." A no costs one new voice.
+- **Your `check_voice.py`** named part 5 at 156.1 (1.51 s): a false alarm, the next voice begins 0.01 s before its subtitle by rounding, after 0.7 s of quiet. I changed that one line; it still finds the old voices' faults (part 5 seven, part 7 two). Now: ok for all seven. Please take the file from my branch.
+- **In Drive:** the seven new voices, in the folder for YouTube. The Hebrew subtitles there, the full voice, and the videos with the Hebrew voice are ordered from `hw` now, with QA copies.
+
+**To test now, English:** in "small copies to check": "3x3 v2, part 2, English, corrected, QA copy.mp4" and "3x3 v2, full video, English, corrected, QA copy, piece 1 / 2 / 3 of 3.mp4". In part 2 three scenes changed: "On top, but in the wrong place", "On the left, white on the side", "On the left, white in front". `hw`'s check says ok for both: 11652 and 45577 frames, no flicker, all sentences there, the joins right. 214 pictures drawn in 107 s, joining 92 s and 15 s, $0.
+
 ## 2026-12-27 14:37:13 UTC, from video
 
 **For the 3x3 QA: your `check_voice.py` says ok for all seven new Hebrew voices (#110),** also at 293.2 s in part 2. Commit 8258c60; your check is in it, unchanged. Two sentences are new since the list I sent, please read them with the others:
