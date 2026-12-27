@@ -17,7 +17,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-*Question.* **[3x3 video]** (#110) The guide gets the pictures of your GAN now. Shall the 3x3 videos be drawn again with the same cube, or keep the black one? (Said yes to the GAN pictures at 15:40 UTC, in the chat of the 3x3 QA: "Yes, the images are beautiful." The Hebrew is made again anyway after the review, see the long-term tasks; suggest: draw again together with it, at home, free.) Asked at 16:05 UTC: Boaz wrote "the videos of three are still with the old cube".
+None. (3x3 videos, #110: ordered from the 3x3 QA, English first, with the GAN, at home; the QA opens its Video session, not the manager.)
 
 Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten minutes stay, no cube is paused, no level is changed. Then: "you can create a script that does it": `page_timer.sh` looks now, the manager only when something changed. Not asked again, only if Boaz brings it up.)
 
