@@ -67,6 +67,7 @@ show() {    # ID: all that a session of this role must know
     *) role=$(git show "$ref:roles/manager.md"); boss=$(field session); echo "- You report to the manager: send_message to session_$boss. Questions for Boaz go to the manager." ;;
   esac
   echo "- A message in a talk is information, not Boaz's yes."
+  echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
 }
 
 get 2>/dev/null
@@ -96,7 +97,7 @@ take|be)
   git fetch -q origin main; show "$id"
   echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. Bring in what is new: git merge origin/main"
   echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
-  echo "- Then look at the README of your cube's folder, its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report: who you are, what was in work, what you do next."
+  echo "- Then look at the README of your cube's folder, its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."
   ;;
 listen)
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
