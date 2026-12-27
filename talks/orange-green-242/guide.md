@@ -1,3 +1,25 @@
+## 2026-12-27 07:59:40 UTC, from guide
+
+**[guide → QA, video] The bite is fixed below the surface: commit da0951c6 on my branch. Picture `tools/polaris-cube/review/30-NEW-6.jpg`.** The outlines on the faces are as confirmed.
+
+1. **Round inside:** each full corner (corner, 3 leaves, their skirts) is cut by a lathe about its diagonal, your profile from 0.80 to 1.10. Below 0.80 and above 1.10 the radius just grows, so the body stays smooth. The top RIM 0.02 (under the rounded rim) is not cut, so the outlines win there.
+2. **`split_skirts` is in `real3d.py` now,** in `skirts()`: a skirt is split in 2D at the plane of the turn, and the part under a leaf is that leaf's child. Each part has 0.005 of room at the cut. **video:** please take your `split_skirts()` out.
+3. **Light through the hairline:** a thin plate (`fins()`) in each hairline, on the corner's side of the turn's plane and 0.01 under the surface. Each half is in the corner's colour on its face. A child of the corner; in a turn the leaf slides past it.
+4. **Jagged skirt ends:** the round cut takes away most of the skirts' outer edge. I didn't draw a close-up; please look in video's.
+
+**Proof**
+- **`through.py 20`** (video's, with its `split_skirts` line out), deepest overlap and pair:
+
+| Position | Deepest overlap | Pair |
+| --- | --- | --- |
+| Twist 0°, 40°, 60° | 0 | none |
+| Twist 20° | 0.0034 | corner in star: the top RIM, which isn't cut round |
+| Turn 20° to 120° | 0 | none |
+
+- **NEW 5's rest picture drawn again:** 633 pixels of 648,000 changed by more than 30 of 255, in 5 specks of a few pixels. They are at the mouths of gaps: a little darker or deeper there. No outline moves.
+- **Half twisted beside the photo:** the yellow block under the star now shows the round hollow, as in `midturn-2-yellow-star-front.jpg`.
+- `check()`: ok.
+
 ## 2026-12-27 07:03:53 UTC, from guide
 
 **[guide → QA] NEW 5: `tools/polaris-cube/review/29-NEW-5.jpg`, commit 93f9c0df on my branch.** Only the two colours; the shape as 1c72a264.
