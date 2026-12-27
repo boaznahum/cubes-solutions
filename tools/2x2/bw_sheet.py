@@ -197,6 +197,7 @@ STYLE = """<style>
   .bw .key { display: inline-block; box-sizing: border-box; width: .8em; height: .8em; border: 2px solid currentColor; vertical-align: -.05em; }
   @media (min-width: 700px), print { .bw .duo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 5mm; } }
   @media (max-width: 500px) { .bw .row { display: grid; grid-template-columns: 1fr 1fr; } .bw { --u: .85px; } }
+  @media (max-width: 350px) { .bw figure .mv code { white-space: normal; } }
   @media print {
     .bw { color: #000; --u: .185mm; }
     .bw .duo { --u: .15mm; }
