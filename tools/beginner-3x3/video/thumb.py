@@ -19,7 +19,7 @@ LIST = {"0": ("full-video", "FULL VIDEO", "Every step, slowly", "solve@all", "so
         "1": ("story", "THE STORY", "All the steps in 2.5 minutes", "solve@all", "solve_step6@all"),
         "2": ("step1", "STEP 1", "The white cross", "solve@step1", "solve_step1@step1"),
         "3": ("step2", "STEP 2", "The white corners", "solve_step1@step2", "solve_step2@step2"),
-        "4": ("step3", "STEP 3", "The middle layer", "solve_step2 x2@step3", "solve_step3@step3"),
+        "4": ("step3", "STEP 3", "The second layer", "solve_step2 x2@step3", "solve_step3@step3"),
         "5": ("step4", "STEP 4", "The yellow cross", "solve_step3@step4", "solve_step4@step4"),
         "6": ("step5", "STEP 5", "Yellow corners in place", "solve_step4 y@step5", "solve_step5@step5"),
         "7": ("step6", "STEP 6", "Turn the yellow corners", "solve_step5@step6", "solve_step6@step6")}

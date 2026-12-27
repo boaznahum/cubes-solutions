@@ -9,7 +9,9 @@ import sys
 
 import make as K
 import realistic
-from full import PARTS
+from full import PARTS as NEW
+
+PARTS = [(part.removesuffix("-v2"), name) for part, name in NEW]      # the videos of 2026-12-22
 
 
 def needed(name):

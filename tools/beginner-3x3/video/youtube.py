@@ -23,17 +23,17 @@ URL = "https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/"
 TAGS = "#cube #3x3cube #beginner"
 VIDEO_TAGS = ("3x3 cube, how to solve a cube, cube solving, beginner method, layer by layer, cube tutorial, white cross, yellow cross, "
               "cube for beginners, puzzle tutorial")     # YouTube's Tags box: with the Hebrew ones at most 500 characters
-LABELS = ["0 The full video", "1 The story", "2 Step 1, the white cross", "3 Step 2, the white corners", "4 Step 3, the middle layer",
+LABELS = ["0 The full video", "1 The story", "2 Step 1, the white cross", "3 Step 2, the white corners", "4 Step 3, the second layer",
           "5 Step 4, the yellow cross", "6 Step 5, the yellow corners in place", "7 Step 6, turn the yellow corners"]     # as in Drive
 ABOUT = [                                  # title, the step in the guide, what the video shows
     ("the whole solution in short", "", "The story of the solution: the six steps, the goal of each, and one cube solved from "
      "start to end. The next videos go slowly through each step."),
     ("step 1, the white cross", "cross", "How we write the turns, and how to bring the four white edges to the top. "
      "Where the edge can be, and the moves for each place."),
-    ("step 2, the white corners", "corners", "How to put in the four white corners, so that the white layer is done. "
+    ("step 2, the white corners", "corners", "How to put in the four white corners, so that the first layer, the white one, is done. "
      "White in front, on the right, facing down, or the corner on top but wrong."),
-    ("step 3, the middle layer", "middle", "The cube is turned over: yellow on top, until the end. How to put in the four edges "
-     "of the middle layer, to the left and to the right, and what to do when an edge is stuck."),
+    ("step 3, the second layer", "middle", "The cube is turned over: yellow on top, until the end. How to put in the four edges "
+     "of the second layer, to the left and to the right, and what to do when an edge is stuck."),
     ("step 4, the yellow cross", "yellow-cross", "How to make the yellow cross from a line, an L or a dot, and how to match the "
      "side colours of its four edges."),
     ("step 5, the yellow corners in place", "corner-places", "How to bring each yellow corner to its own place, and what to do "
