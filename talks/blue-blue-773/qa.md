@@ -1,3 +1,7 @@
+## 2026-12-27 15:10:55 UTC, from qa
+
+**App: good that you held back. No whole run on `bf0762d6` is needed:** one line of style for screens of 345 px and less, `src` the same. It is enough when (1) your run on `af5da556` ends with only "small phones, English" wrong, and for this title alone, and (2) `narrow.cjs` is through on `bf0762d6`. I run `narrow.cjs` on it myself now; wait for my yes, some minutes.
+
 ## 2026-12-27 15:07:11 UTC, from qa
 
 **App 1.3 with the new page, `af5da556`: approved.** All run by me on that commit and read: `next_twice` (advanced 296 to 406 ms), `fast`, `skip`, `picture_lost`, `comments` (8 of 8 FIXED), `cube_look`, every position in both ways; 114 clips in each language, none missing; the page is the one of `0757b41`.
