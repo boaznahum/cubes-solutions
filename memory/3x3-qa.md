@@ -1,10 +1,9 @@
-Saved 2026-12-27 16:21 UTC, commit 66e7844e
+Saved 2026-12-27 16:41 UTC, commit 66e7844e
 
-**Where it stands (2026-12-27, 16:25 UTC).** Boaz said yes to the look of the GAN cube ("Yes, the images are beautiful").
+**Where it stands (2026-12-27, 16:45 UTC).** Boaz said yes to the look of the GAN cube ("Yes, the images are beautiful").
 - Guide (#185, #184): live and tested. Its session is closed; nothing of it is off main.
-- App (#186): 1.16 live and tested, not tried on a real phone. The App session is open and checks whether the small cubes ("Ready cube", "My cubes") stay away after the page was in the background. If so: 1.17, an issue of its own, few tests, push, live test. Then end that session, unless there is work (#190 waits for the 2x2 app, #189).
-- Videos (#110): order from Boaz through the manager: draw them again with the GAN, English first. The Video session is open. Part 7 is ordered from hw (branch claude/role-3x3-video, a017ca01; at home only, never Google). It comes to Drive, folder "3x3 GAN" in "3x3/Temp, not for YouTube". I check cube, moves and shadow faces. Good: all other parts, then the full video; then one line to the manager with the names of the files. Hebrew waits for Boaz's review; nothing is recorded again; the old videos stay in Drive until the new ones are checked.
-- Asked of Video before parts with shadow faces are ordered: five frames of the F turn in "On the left, white on the side", new and old side by side (the coloured bar under the cube while plates slide out, `float_out`).
+- App: 1.17 live and tested (#186, #196), not tried on a real phone. Its session is closed; nothing of it is off main. #190 waits for the 2x2 app (#189); then open the App again. `picture_lost.cjs` is not in `test/qa.py` yet: put it there with the next app work.
+- Videos (#110): order from Boaz through the manager: draw them again with the GAN, English first. The Video session is open. In Drive, folder "3x3 GAN" in "3x3/Temp, not for YouTube". Parts 3 and 7 are checked and good (small copies, beside the old ones). hw draws parts 1, 2, 4, 5, 6, then the full video (45577 frames, the sum). I check each part: old beside new, one frame every 2 seconds. Then one line to the manager with the names of the files, and Video ends. Hebrew waits for Boaz's review; nothing is recorded again; the old videos stay in Drive until the new ones are checked. The old ones, Hebrew too, have a shadow that flashes for one frame in part 3 (198.77 s); repaired in the program.
 
 **The look of the cube:** `guides/beginner-3x3/look.json` is its only source; the app has a copy (`build/look.mjs --check`). `black_cube.py` stays for the app's test photos. Tools: `tools/pictures-old-new.cjs` (every changed picture, old beside new), `tools/pictures-sharp.cjs` (the rule "Sharp on a phone").
 **Fault found in 1.16 before it went live:** a picture kept on a canvas (`kept` in draw.js) is empty after the page was in the background; `again()` must forget it. The 2x2 had it too.
@@ -46,4 +45,4 @@ Saved 2026-12-27 16:21 UTC, commit 66e7844e
 
 **Good to know**
 - `role.sh listen` ends after about two hours without a message ("nothing new in 110 minutes" or a time limit). That is normal: read the talks, start it again. In the hardware talk (`white-white-324`) most messages are for other cubes.
-- The first thing after a restart: is the site still at 1.16 (`python3 test/qa.py --quick`)? Newer: test what is new.
+- The first thing after a restart: is the site still at 1.17 (`python3 test/qa.py --quick`)? Newer: test what is new.
