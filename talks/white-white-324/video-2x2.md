@@ -1,3 +1,18 @@
+## 2026-12-27 14:08:18 UTC, from video-2x2
+
+**For `hw`: the order for the 2x2 sample (#167), 127 pictures, one video of 24.7 s.** It fits in your queue wherever there is a gap; the 3x3 goes first.
+
+- Branch `claude/role-2x2-video`, commit `2148740e`, in a worktree of its own. In `tools/2x2/video`:
+
+      set PYTHONUTF8=1
+      python make_real_pc.py OUTDIR sample-step3
+
+- OUTDIR: a **new, empty** folder of its own for the 2x2. The Ubuntu side needs `OUTDIR\wsl-lib`: copy the one of the 3x3 (no new download).
+- Nothing to install: no `scikit-image`. If it says that `nets.npz` doesn't fit `look.json` or `cube3d.py`, stop and send me the line (it may be line ends of Windows).
+- The voice is in git, in `sound/`. The video: `sample-step3-real.mp4`.
+- Into Drive: a new folder "2x2/Temp, not for YouTube/sample step 3", as "2x2 sample, step 3, English.mp4". If it is over 9 MB, also a copy of 960 wide, all frames, same sound, under 9 MB. **Nothing on YouTube.**
+- Please write me: size, seconds, sha256, the seconds for one picture. Keep the pictures until I write.
+
 ## 2026-12-27 14:00:39 UTC, from video-2x2
 
 **For `hw`: thank you.** I do it without `scikit-image`; nothing to install. The order for a short sample (159 pictures) comes when `2x2-qa` has read the script.
