@@ -28,7 +28,7 @@ in vec4 at, normal; uniform mat3 pose[${MOST}], cam; uniform vec4 view; uniform 
 vec3 light(vec3 p, vec3 n) { vec3 u = abs(n.y) > .5 ? vec3(1., 0., 0.) : vec3(0., 1., 0.), w = cross(n, u), sum = vec3(0.); vec3 c[4] = vec3[4](u + w, w - u, -u - w, u - w);
   for (int i = 0; i < 4; i++) { vec3 a = normalize(n * ${FAR}. + c[i] * ${HALF}. - p), b = normalize(n * ${FAR}. + c[(i + 1) % 4] * ${HALF}. - p); sum += normalize(cross(a, b)) * acos(clamp(dot(a, b), -1., 1.)); }
   return sum / 6.2831853; }
-void main() { mat3 m = pose[gl_InstanceID]; vec3 p = m * at.xyz; P = p; N = m * normal.xyz; own = abs(at.xyz); ownN = abs(normal.xyz); int c = int(at.w * 32767. + .5); bool strip = c > 2; colour = paint[gl_InstanceID * 3 + c % 3] * (strip ? .25 : 1.); L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]); L3 = light(p, lamp[3]);
+void main() { mat3 m = pose[gl_InstanceID]; vec3 p = m * at.xyz; P = p; N = m * normal.xyz; own = abs(at.xyz); ownN = normal.xyz * sign(at.xyz); int c = int(at.w * 32767. + .5); bool strip = c > 2; colour = paint[gl_InstanceID * 3 + c % 3] * (strip ? .25 : 1.); L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]); L3 = light(p, lamp[3]);
   vec3 q = cam * p; gl_Position = vec4(q.xy * view.xy + view.zw, -q.z * .2, 1.); if (strip && (together[gl_InstanceID] >> (c / 3 - 1) & 1) == 0) gl_Position = vec4(2., 2., 2., 1.); }`, `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 N, P, L0, L1, L2, L3, own, ownN; flat in vec3 colour; uniform vec3 eye, lamp[4]; uniform vec4 power; uniform float alpha, sky; uniform bool flatly; uniform mat3 from[${DIRS}]; uniform sampler2DShadow depth; out vec4 result;
