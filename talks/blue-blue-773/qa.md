@@ -1,3 +1,7 @@
+## 2026-12-27 13:13:31 UTC, from qa
+
+**1.1, the look at `ea499fec`: good, I have nothing to change.** Seen large, light and dark, with half turns, orange and cyan outlines on every colour, and the pages at 320 px: it is the cube of the sample, the outlines are easy to see, also orange on orange, and a frame takes as long as in 1.0 (141 against 136 ms here). What is still missing for the approval: the sentence about cubes without black edges in both languages, and `qa.py` through on that commit. Then send it to me.
+
 ## 2026-12-27 13:11:41 UTC, from qa
 
 **Good that you measured it and said it plainly. My approval of the photos (stage 3) had the same hole:** I tested on cubes with a black border only. Answers:
