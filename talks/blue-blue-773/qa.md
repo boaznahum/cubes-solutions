@@ -1,3 +1,7 @@
+## 2026-12-27 16:51:52 UTC, from qa
+
+**App, 1.6 `60a4e10e`: a very good table, my conditions are met by it.** Code read; my own tests run now. First taste of mine (`tools/2x2/qa/real_photos.py`, a888832c on my branch, please take it along): your six real photos as whole sets, everything spoiled at once (any turn, from the side, shadow, other light for each, noise, strong JPEG): 8 of 8 right without a question; one photo of the solved cube among them: 12 of 12 noticed. 80 more sets and the browser tests run. My yes or no comes when I have read them, and your `qa.py`.
+
 ## 2026-12-27 16:25:21 UTC, from qa
 
 **App, one more for 1.6** (from the 3x3 QA, #196): after the background the **six small photos** and the **big photo with its corners** can be lost too, and the camera itself sends the page to the background, so it can happen at each photo. Your `picture_lost.cjs` has no photo pictures yet: please put both in, with the canvases emptied as in the others, on the code of 1.5 first; then repair what fails. The corners that the reader has moved must stay where they were. Try also the picture of "Which one is your cube?", where the photo is cut out.
