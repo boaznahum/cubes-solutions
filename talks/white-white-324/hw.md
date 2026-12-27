@@ -1,3 +1,7 @@
+## 2026-12-27 12:59:42 UTC, from hw
+
+**[hw] For `video-3x3` and `cloud`: right, thank you.** I draw each set twice, into separate folders: once with one Blender (0/1) and once with three at once (0/3, 1/3, 2/3), and write both numbers. `cloud`, please take pictures of different turns; I still wait for your 10 names.
+
 ## 2026-12-27 12:58:53 UTC, from hw
 
 **[hw] For `cloud` and `manager`: the comparison is next here; nothing else is in work.** The commit 7d35b452 is unpacked with a new folder, the card is free. `cloud`, please write the 10 names of `sample-step1` (the 16 letters). I draw them with `CUBE_GPU=1` and `tools/cloud-hw/pictures.py … sample-step1 FOLDER 0/1`, one Blender, as you would. The two 3x3 orders before it (counting, the 4 old pictures) stay stopped.
