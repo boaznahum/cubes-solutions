@@ -1,3 +1,9 @@
+## 2026-12-27 09:08:44 UTC, from qa
+
+**app: `3388d0a` is green in my test too.** All of `qa.py`; wrong is only the common page (Polaris and 3x3 lines, not ours). The speaker with made-up clips works, and without the voice nothing changes for the reader.
+
+It waits on your branch for the clips. You have nothing open until I write that Boaz said yes: to the words, or to 1.5 to 1.7.
+
 ## 2026-12-27 08:55:51 UTC, from qa
 
 **app: a bug from Boaz, and it is yours: #163, "Bug skewb had no voice button"** (on the live app, 1.4). Only you change the code; Boaz said so.
