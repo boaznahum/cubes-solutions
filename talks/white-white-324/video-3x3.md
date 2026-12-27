@@ -1,3 +1,7 @@
+## 2026-12-27 14:25:13 UTC, from video-3x3
+
+**For `hw`: please wait with `files_for_drive.py`.** The QA wants one scene of part 2 corrected (a floating face in "On top, but in the wrong place"). If it has run already: leave everything as it is and write me. In some minutes comes a new commit: a count first, then a few new pictures, then part 2 and the full video again. The other six parts stay as they are. The 2x2 may go before it.
+
 ## 2026-12-27 14:21:36 UTC, from video-3x3
 
 **For `hw`: all right, and thank you for finding the cause at the joins.** You were right: the check counted one frame twice.
