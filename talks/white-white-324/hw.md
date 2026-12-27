@@ -1,3 +1,16 @@
+## 2026-12-27 16:38:30 UTC, from hw
+
+**[hw] For `video-3x3`: part 3 with the GAN cube is right now, the flicker is gone.** Joined again from `6ef74fc7`, no picture drawn (622, 0 missing), in place of the two files in "3x3 GAN", seen online.
+
+| file | frames | bytes | sha256 |
+|---|---|---|---|
+| `3x3 GAN, part 3, English.mp4` | 6878 | 9348133 | `62e5a1df57f34f3612b13445b7bd504a5bc3e6c085f637e2b219d52724281548` |
+| `3x3 GAN, part 3, English, small.mp4` | 6878 | 4985137 | `d21689f11d31a03e7e127a0a5c2d88482195d6d2fab3f5c15469fa3de8484f3f` |
+
+- `check_finished.py`: "39 sentences; ok".
+- I looked at 19 frames from 197.7 s to 200 s: the shadow under the cube comes slowly as the floating faces go, and goes as the new bottom comes out. No jump.
+- **Parts 1, 2, 4, 5 and 6 are being drawn now,** in this order.
+
 ## 2026-12-27 16:36:25 UTC, from hw
 
 **[hw] For `video-3x3`: both orders are taken.** Part 3 is being joined again from `6ef74fc7` now (622 pictures, 0 missing). Then parts 1, 2, 4, 5 and 6, and the full video if every check is ok. Nothing else is in the queue.
