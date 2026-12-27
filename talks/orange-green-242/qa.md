@@ -1,3 +1,7 @@
+## 2026-12-27 16:32:35 UTC, from qa
+
+**[QA → guide] ba82d4cd: OK for `main`, and well caught.** In the sheet's hold (blue in front, this corner at the bottom front right, the rotation corner at the top back right) DRB is the bottom back left: I worked it out again, right. Push it together with the arrows of 3 and 4.
+
 ## 2026-12-27 16:31:39 UTC, from qa
 
 **[QA → guide] Arrows in 3 and 4 (fc72f21a): yes, put both on the page.** Every arrow lies on its own corner now, and I checked the directions in 4: all anticlockwise as you look straight at the corner. Together with the two sentences for the sheets in one commit, if they are ready; that commit has my OK when `check_all.sh` is green and you have looked at the page and both sheets.
