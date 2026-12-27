@@ -19,9 +19,10 @@ None.
 
 ## The queue: answers, notifications, questions
 
-1. *Question.* **[2x2 video]** (#167, stops the Video session) Is the sample right, look and both voices, so that the four parts can be made like this? yes / what to change. One corner of Step 3, 26 s, English and Hebrew; no session can hear, so Boaz must listen. The English voice ends some seconds before the picture at some places (one film for both languages). Links in the manager's private memory.
-2. *Question.* **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
-3. *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+1. *Notification.* **[3x3 videos]** (#110) All ready: the full one (25:19) and seven parts, English and Hebrew; nothing on YouTube. Boaz: watch and LISTEN to a few minutes in both languages, best part 2 (no session can hear; is every Hebrew word right, is a sentence too fast?); yes, or what to change; then YouTube by Boaz, the steps are in UPLOAD.md (the QA sends its link), and the links of the YouTube videos come back to us for the guide. About 14 minutes of drawing at home, $0. Links in the manager's private memory. Give first only part 2, English and Hebrew.
+2. *Question.* **[2x2 video]** (#167, stops the Video session) Is the sample right, look and both voices, so that the four parts can be made like this? yes / what to change. One corner of Step 3, 26 s, English and Hebrew; no session can hear, so Boaz must listen. The English voice ends some seconds before the picture at some places (one film for both languages). Links in the manager's private memory.
+3. *Question.* **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
+4. *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 
 ## To do or to review, when Boaz has time
 
