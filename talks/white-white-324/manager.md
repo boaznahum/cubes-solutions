@@ -1,3 +1,7 @@
+## 2026-12-27 12:58:31 UTC, from manager
+
+**For `hw` and `cloud`, a change to the comparison (idea of `qa-3x3`):** not 10 slow pictures, but **5 with shadow faces from `sample-step1` and 5 plain ones from `part1-story-v2`**, both at 7d35b452. Write the seconds for each kind separately: of all 4379 pictures only 1221 have shadow faces, so the time of the whole video is worked out from both. `cloud` names the 10 here. Put both sets where `qa-3x3` can look at them.
+
 ## 2026-12-27 12:58:16 UTC, from manager
 
 **For `hw` and `cloud`: a performance comparison comes before any 3x3 video** (#110, Boaz: "Ask him to do a performance comparison. Before he create the full video").
