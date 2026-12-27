@@ -3,18 +3,20 @@
     python3 tools/manager/sessions_page.py OUT.html
 
 Change STAMP, ROWS, OTHERS and TODO, run it, publish OUT.html again on the same artifact (its address is in the
-manager's memory, never in git). States: work, wait (for another session, or nothing to do), you (waits for Boaz), closed.
+manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, or it waits for another session or a
+review); you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
+closed. A page to review stands in TODO, and its session is idle.
 """
 import html
 import json
 import sys
 
-STAMP = "27 December, 16:14"
+STAMP = "27 December, 16:19"
 CHAT = "https://claude.ai/code/"
 SITE = "https://boaznahum.github.io/cubes-solutions/"
 
-# cube: (QA, Guide, App, Video), each one (state, what it does now, session id); "you" also needs the page that Boaz
-# must open: a "For you" is always a link to it (Boaz, 2026-12-27)
+# cube: (QA, Guide, App, Video), each one (state, what it does now, session id); A page to review can
+# follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
         ("work", "Tests app 1.15 and checks the finished videos, one part after the other. Part 1 is checked.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
@@ -36,14 +38,14 @@ ROWS = {
     ],
     "Polaris": [
         ("work", "Leads the three clips and checks them.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("you", "The guide is live. Waits for your review.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
-        ("you", "The first part is live. Builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
+        ("wait", "The guide is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
+        ("work", "Brings its tests to the site. Builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("work", "Makes sure that no piece goes through another, then orders the three clips.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
         ("wait", "Nothing in work. The second tap on Next is tested and works.", "session_01YRgLpbDZumUfWytRPKunMB"),
         ("closed", "The guide is live, with new parts for your review.", ""),
-        ("you", "App 2.16 is live. Waits for your review.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
+        ("wait", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
 }
@@ -56,7 +58,7 @@ OTHERS = [
 ]
 
 TODO = [
-    ("Review the Polaris guide", "Best: solve the corners once by hand, only from the text of Step 1.", SITE + "guides/polaris-cube/"),
+    ("Review the Polaris guide", "Best: solve the corners once by hand, only from the text of Step 1. Then the app gets its steps.", SITE + "guides/polaris-cube/"),
     ("Send seven photos of the 2x2", "Six of the scrambled cube, one of each side; one of the solved cube from a corner. Daylight, on a table that isn't white.", ""),
     ("Review the apps", "Skewb and bandaged 2.16. The 3x3 gets a new version soon.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
@@ -64,24 +66,24 @@ TODO = [
     ("Answer three questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
-WORD = {"work": "Working", "wait": "Waiting", "you": "For you", "closed": "Closed"}
+WORD = {"work": "Working", "wait": "Idle", "you": "For you", "closed": "Closed"}
 ROLES = ("QA", "Guide", "App", "Video")
 e = html.escape
 
 
 def sticker(role, cube, state, text, sid, url=""):
     inner = f"<b>{role}</b><span>{WORD[state]}</span>"
-    to = url or (sid and CHAT + sid)
-    does = "open what waits for you" if url else "open the chat"
-    return (f'<a class="s {state}" href="{to}" aria-label="{e(cube)} {role}: {WORD[state]}, {does}">{inner}</a>'
-            if to else f'<div class="s {state}">{inner}</div>')
+    return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, open the chat">{inner}</a>'
+            if sid else f'<div class="s {state}">{inner}</div>')
 
 
 def row(name, state, text, sid, url=""):
-    assert url or state != "you", f"{name}: a 'For you' needs its link"
-    tag = f'<a class="tag {state}" href="{url}">{WORD[state]}</a>' if url else f'<span class="tag {state}">{WORD[state]}</span>'
+    assert sid or state != "you", f"{name}: a 'For you' needs its chat"
+    tag = (f'<a class="tag you" href="{CHAT}{sid}" aria-label="For you: open the chat of {e(name)}">For you</a>' if state == "you"
+           else f'<span class="tag {state}">{WORD[state]}</span>')
     chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid else ""
-    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}</p>{chat}</li>'
+    what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
+    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{chat}</li>'
 
 
 def page():
@@ -95,7 +97,7 @@ def page():
     todo = "".join(f"<li><h3>{f'<a href={json.dumps(u)}>{e(t)}</a>' if u else e(t)}</h3><p>{e(d)}</p></li>" for t, d, u in TODO)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Cube sessions</title>
-<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, waiting, for you, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
+<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, idle, for you, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -123,11 +125,12 @@ main{{padding-top:32px;padding-bottom:48px;display:grid;grid-template-columns:re
 main li{{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}}
 main li p{{grid-column:1/-1;color:var(--soft)}}
 .tag{{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:500}}
+main p a{{color:var(--link)}}.s.you span,a.tag{{text-decoration:underline;text-underline-offset:3px}}
 a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;padding:0 12px;color:#fff}}
 .open{{grid-column:3;grid-row:1;color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-size:15px}}
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} wait, {n['you']} need you, {n['closed']} are closed. Tap a red sticker to open what waits for you, any other to open its chat. This page doesn't change by itself: ask the manager for a new one.</p></header>
+<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. This page doesn't change by itself: ask the manager for a new one.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
 <main>{lists}</main>

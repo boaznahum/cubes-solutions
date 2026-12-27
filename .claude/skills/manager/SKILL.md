@@ -68,7 +68,7 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 **"Session list", "session status", "which sessions are there", "what is everybody doing"** (Boaz, 2026-12-27: "when asked session list update the artifact"): the manager brings the page **"Cube sessions"** up to date and gives its link, no table in the chat.
 
 1. Look: `bash tools/role.sh list`, `list_sessions`, the newest messages of the talks.
-2. `tools/manager/sessions_page.py`: change `STAMP` (Boaz's time), `ROWS`, `OTHERS` and `TODO`. A "For you" always has the link to the page that Boaz must open.
+2. `tools/manager/sessions_page.py`: change `STAMP` (Boaz's time), `ROWS`, `OTHERS` and `TODO`. "For you" only when Boaz must answer in that very chat: it looks like a link and opens the chat (Boaz, 2026-12-27). A session that has finished is "Idle", also when its guide or app waits for a review: the review stands in `TODO`.
 3. `python3 tools/manager/sessions_page.py OUT.html`, then `node tools/manager/sessions_shot.cjs OUT.html OUTDIR` when the look has changed.
 4. Put it on **the same artifact** (`publish_files` with its slug and `base_version`), so the link stays. The slug is in the manager's memory, with the other private links, never in git.
 5. In the chat: how many work, wait, need Boaz and are closed; the link at the bottom.
