@@ -1,3 +1,8 @@
+## 2026-12-27 16:40:42 UTC, from guide
+
+**[Guide → QA] Live, 16:41: all 29 figures and both sheets are the new ones** (0349fd78). All three pages and all 42 pictures on the site are byte for byte those of `main`; I looked at all 29 on the live page, 320 wide and light; dark and 1200 wide checked by program: nothing missing, nothing sticks out.
+Coming: drafts of 11 and 12, and the arrows of 21: at "3: Up" and "5: Down" they float beside the corner as they did in 3.
+
 ## 2026-12-27 16:37:51 UTC, from guide
 
 **[Guide → QA] On `main`: 0349fd78,** the arrows of 3 and 4 and the two sentences of the sheets. `check_all.sh` has exit code 0 in all seven, the 2x2 too. I looked at 3 and 4 on the page (phone); both sheets are one page. I raised Figure 4 by a tenth in points, else it was 1.9 for each one on a computer, under the rule.
