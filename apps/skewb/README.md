@@ -11,7 +11,7 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `src/guide.js`, `src/way.js` | the steps for the reader, "Beginner" and "Advanced"; the change between them |
 | `src/say.js`, `src/he.js`, `src/words.js` | every sentence; its Hebrew; all other texts of the page |
 | `src/render.js`, `src/draw.js`, `src/arrows.js` | the realistic Skewb (WebGL), hidden faces, outlines, arrows |
-| `src/app.js`, `src/pace.js`, `src/voice.js`, `src/lasting.js` | the page; all its times; the voice (off until there are clips: `VOICE` in `app.js`); keeping on the private page |
+| `src/app.js`, `src/pace.js`, `src/lasting.js` | the page, with the voice of `apps/shared/voice.js` (off until there are clips: `VOICE` in `app.js`); the times that are other than in `apps/shared/pace.js`; keeping on the private page |
 | `src/version.js` | the version, x.y: `python3 tools/app-version-check.py` |
 | `cubes.json`, `src/bank.js`, `build/bank.mjs` | the ready Skewbs; together they use all 10 cases |
 | `build/preview.py` | a copy that stands alone, to try it as a private page |
@@ -47,6 +47,7 @@ When the words are accepted, in this folder:
 | `node test/real_photos.mjs` | the six real photos of a solved Skewb, corners by hand, and scrambled ones made of the same real fields |
 | `node test/twice.mjs [N] [plastic]` | one face photographed twice: is it noticed? |
 | `node tools/skewb/voice/sentences_page.mjs [--check]` (from the root) | `SENTENCES.md`: every sentence of the voice, for Boaz to read; `--check`: is it still what the app says? |
+| `node test/voice_button.cjs [OUTDIR]` | the speaker at the top: every sentence, off and on, while loading, clips missing; until there are clips with made-up ones |
 | `node test/legal.mjs` | can this Skewb be? |
 | `node test/real_look.cjs COMMIT OUT.png [dark]` | the drawing of an older commit above the one of now |
 | `node test/assemble.mjs` | six made-up photos -> the Skewb (`src/assemble.js`): any order, unclear colours, squares read wrong, Skewbs that can't be |

@@ -8,7 +8,7 @@ import { readPage } from './page.js';
 import { changed } from './recipe.js';
 import { STAGES, held, history, holding, matters } from './guide.js';
 import { change, first, made, pending, starts } from './way.js';
-import { LOADING, Voice } from './voice.js';
+import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';

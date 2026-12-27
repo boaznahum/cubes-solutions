@@ -70,6 +70,11 @@ const TESTS = {
     const q = await page(); await ready(q, 4); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
     return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `still English: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
   } },
+  163: { says: 'the speaker at the top', test: async ({ page }) => {
+    // All that it does, with made-up clips: voice_button.cjs. Here: does the reader have it, and are there clips behind it?
+    const p = await page(); await ready(p, 5); const there = await p.isVisible('#sound'), clips = ['voice/index.json', 'voice/he/index.json'].map(f => { try { return Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8'))).length; } catch { return 0; } });
+    return [there && clips.every(n => n > 0), `the speaker is there: ${there}; sentences with a clip: English ${clips[0]}, Hebrew ${clips[1]}`];
+  } },
   160: { says: 'the Skewb looks like the real one', test: async ({ page }) => {
     // The thick black gaps are gone, thin seams are there, and the yellow is the guide's: how much of the Skewb in the middle of the picture is black
     const p = await page(), r = await p.evaluate(async () => {
@@ -86,7 +91,7 @@ TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Obje
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
   /** A new phone. quick: turns and pauses of 30 ms, to go through many pages (Next never skips a turn; how a turn looks is for turns.cjs). guide: another page of the guide (null: it can't be read). */
-  const page = async (query = '', { look = devices['iPhone 13'], guide, quick } = {}) => { if (guide === undefined) return site.page(query, look, quick ? p => p.route('**/src/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); }) : null); return site.page(query, look, p => p.route(GUIDE, async r => { if (!guide) return r.abort(); const a = await r.fetch(); return r.fulfill({ response: a, body: guide(await a.text()) }); })); };
+  const page = async (query = '', { look = devices['iPhone 13'], guide, quick } = {}) => { if (guide === undefined) return site.page(query, look, quick ? p => p.route('**/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); }) : null); return site.page(query, look, p => p.route(GUIDE, async r => { if (!guide) return r.abort(); const a = await r.fetch(); return r.fulfill({ response: a, body: guide(await a.text()) }); })); };
   const numbers = Object.keys(TESTS).filter(n => !only.length || only.includes(n)).sort((a, b) => (a === '146') - (b === '146') || a - b), run = async n => { let r; try { r = await TESTS[n].test({ page, site, done }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); };
   await Promise.all(numbers.filter(n => n !== '146').map(run)); if (numbers.includes('146')) { if (only.length) console.log('#146 needs all the others'); else await run('146'); }
   if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=skewb-app&per_page=100'], { encoding: 'utf8' }))) {
