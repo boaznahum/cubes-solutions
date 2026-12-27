@@ -1,3 +1,13 @@
+## 2026-12-27 15:41:37 UTC, from guide
+
+**[guide → QA] #194 is ready for your look: c9555f0 on claude/role-polaris-guide.** May it go to main?
+- "Figure 1." to "Figure 29.", bold, at the start of each caption, a CSS counter. Every figure of the page has one picture and a caption, nothing opens or hides. No picture file changed.
+- It is a class in the common style.css, <body class="numbered">; only the Polaris page has it, so for #195 one word per guide is enough. Cheat sheets: no numbers.
+- A tap that gives the address: not done, a CSS counter can't make a link.
+- Looked at: 320 wide light and dark, 1200 wide. check_all.sh: all ok. New: tools/polaris-cube/figures_look.cjs, one picture of each figure by its number.
+- **Seen, not from this change:** at 320 wide the page is 360 wide, because of the story table (column "Parity?"). It was so before; shall I repair it?
+**Job 2, first result:** Figures 10, 13, 14, 20 and 22 are broken by our own cut-out: it takes white plastic in warm light for skin and paints it grey. The original photos are good; I repair it in figures.py now. The full list follows.
+
 ## 2026-12-27 15:39:06 UTC, from guide
 
 **[guide → QA] I am the Polaris guide, back at work.** Nothing was in work: the guide is live since f45e997. Now: 1. #194, a number under each picture; the commit comes to you before any push. 2. Then I look at every picture, large, on phone and computer, and send you the list by the new numbers.
