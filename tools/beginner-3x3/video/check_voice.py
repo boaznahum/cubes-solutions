@@ -7,7 +7,8 @@ DIR holds, for each voice, NAME.m4a and NAME.srt (its own subtitles), and NAME.t
 Prints length, loudness and peak, and what is wrong:
 - mute: a subtitle without a spoken word
 - into a turn: something is spoken when a turn begins
-- short pause: less than 0.3 seconds of quiet between two sentences, so they run into each other (the English voice never has less than 0.7)
+- speaks on: a voice that isn't quiet yet when the next subtitle comes (at, how long). The next sentence then begins late.
+How long it is quiet between two voices can't be heard safely here; `voice_he.py --pause 0.3` knows it, from the single voices.
 """
 import glob
 import os
@@ -18,7 +19,7 @@ import sys
 import numpy as np
 
 RATE = 16000
-PAUSE = 0.3
+LATE = 0.1
 
 
 def seconds(s):
@@ -41,22 +42,21 @@ def look(path):
             turns = [float(x.split()[0]) for x in f if x.strip()]
     mute = [s for s, t in subs if on[int(s * 100):int(t * 100)].sum() < 30]
     into = [t for t in turns if on[int((t - .04) * 100):int((t + .1) * 100)].any()]
-    short = []
+    late = []
     for s, _ in subs[1:]:
-        i, best, run = round(s * 100), 0, 0
-        for v in on[max(0, i - 60):i + 40]:
-            run = 0 if v else run + 1
-            best = max(best, run)
-        if best / 100 < PAUSE:
-            short.append((round(s, 1), best / 100))
+        i = n = round(s * 100)
+        while n < len(on) and on[n:n + 10].any():       # to the first tenth of a second of quiet
+            n += 1
+        if on[max(0, i - 10):i].any() and (n - i) / 100 > LATE:
+            late.append((round(s, 1), (n - i) / 100))
     log = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
                          check=True, capture_output=True, text=True).stderr
     print(f"{os.path.basename(b)}: {len(a) / RATE:.2f} s, {re.findall(r'I: +(\S+) LUFS', log)[-1]} LUFS, "
           f"peak {re.findall(r'Peak: +(\S+)', log)[-1]}, {len(subs)} sentences, {len(turns)} turns")
-    for name, bad in (("mute", mute), ("into a turn", into), ("short pause (at, seconds)", short)):
+    for name, bad in (("mute", mute), ("into a turn", into), ("speaks on (at, seconds)", late)):
         if bad:
             print("   ", name + ":", *bad)
-    return not (mute or into or short)
+    return not (mute or into or late)
 
 
 if __name__ == "__main__":
