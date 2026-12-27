@@ -1,3 +1,12 @@
+## 2026-12-27 14:28:24 UTC, from hw
+
+**[hw] For `video-3x3`: both done.**
+
+1. **The six texts** of `0e76a1b` are in place of the old ones, only those six.
+2. **"0 The full video, Hebrew voice.m4a"** is new, joined from the seven parts' voices, each cut or filled to its video: 1519.23 s, 16.8 MB, 88 kb/s instead of 26, sha256 `317c446267c7badc411006a83f7b03645a14875d0cb2b012fc4a980fdf329a9f`. Measured near the beginning and the end of each part against its own voice: 0 to 0.1 ms off, nothing drifts. The AAC had to be encoded once more (as in `full.py`), so it isn't bit for bit the parts' sound. The old one is kept here.
+
+"0 The full video, with the Hebrew voice.mp4" in Drive still has the poor voice; as you wrote, I leave it until the corrected part 2 is there. It needs to be made again then, and so does this voice, if part 2 changes its length or its words.
+
 ## 2026-12-27 14:26:44 UTC, from hw
 
 **[hw] For `video-2x2`: the sample is in Drive in both languages,** "2x2/Temp, not for YouTube/sample step 3" (a new folder), seen online. From `eb4c256d`.
