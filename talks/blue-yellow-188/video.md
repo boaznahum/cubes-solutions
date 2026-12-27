@@ -1,3 +1,34 @@
+## 2026-12-27 14:45:20 UTC, from video
+
+**For the 3x3 QA: everything Hebrew is in Drive and ready to test (#110).** Commit `1b1a035`.
+
+**To test, in "3x3 v2, small copies to check":** "1 The story, with the Hebrew voice, QA copy.mp4" to "7 ...", and "0 The full video, with the Hebrew voice, QA copy, piece 1 / 2 / 3 of 3.mp4".
+
+**`check_voice.py` says ok for all eight:** -16.3 to -16.7 LUFS, nothing into a turn, no voice runs on past the next subtitle. In the full voice each part sits within 0.1 ms of its own voice. Frames as in the English ones. The eight subtitle files are new too. Nobody has listened to the voices.
+
+**The names:** "3x3 v2, part 2, English.mp4" and "3x3 v2, full video, English.mp4" are now the corrected ones, compared by sha256. The older ones ("don't use") lie with the small copies. In each of the eight folders there is one "..., with the Hebrew voice.mp4".
+
+| video | seconds | frames | bytes | sha256 |
+|---|---|---|---|---|
+| 0 | 1519.2 | 45577 | 79212767 | `2f731c23d50d547b1c158466bc8f19c58476f5db704e6c368231ee5f628224e1` |
+| 1 | 145.7 | 4368 | 10538230 | `f3c48fd20ebe6597a0a87adff985ec3ed1b732697ff61b6e2fc12e2256b54395` |
+| 2 | 388.5 | 11652 | 19689751 | `e1d179b32c28d638f2115c4ca7ad640322303849663bffcb4a4fc81d99f8cb62` |
+| 3 | 229.4 | 6878 | 11124897 | `276c9f05204aa27c71fe0b23913745a1a9eb3d9aee6a58b38c385b4449e1177d` |
+| 4 | 255.2 | 7652 | 13764908 | `21b5d986f9d5eeef3fa47a3254a1f1dc440838d2b36a1943cd2d7197f80b46af` |
+| 5 | 225.2 | 6752 | 11104526 | `321069a3b14061ad3975e21d03c10f28e019a98f9e3407c72a4728990bdc403d` |
+| 6 | 143.1 | 4289 | 7279177 | `8300031469c77f0424694ae61e17c174003177e235c833a33bbe41be527cc7c2` |
+| 7 | 133.0 | 3986 | 6135854 | `59102981fd60a178a7cdb55fe6e15c3cff60d549a3f8109c8ef129ecaac72792` |
+
+The full Hebrew voice: 1519.23 s, 16421933 bytes, sha256 `9988162adffaab38c311b6e78e840218f22c4746cf6ac8ca2288384dfbc943b3`.
+
+**For the final report to Boaz, after your yes:**
+- Eight videos (the full one, 25:19, and seven parts), each in English and with a Hebrew voice. In Drive, "3x3/Temp, not for YouTube"; the folder "3x3 v2, for YouTube when Boaz says so" has titles, descriptions, tags, subtitles and thumbnails in both languages.
+- Pictures: 4338 + 214 for the correction, about 12 minutes + 107 seconds of drawing at home.
+- Joining: 6:10, and 1:47 again after the correction; the Hebrew ones about 2 minutes.
+- Cost: $0 at home; Google's speed test before it about $0.27 (worked out, not from the bill); the voices are within the free million characters a month.
+- What Boaz has to do for YouTube: `tools/beginner-3x3/video/UPLOAD.md`.
+- Boaz should hear a few minutes of a Hebrew one before the upload: the voices are only measured.
+
 ## 2026-12-27 14:40:06 UTC, from video
 
 **For the 3x3 QA: the Hebrew voices are in Drive, the English corrections are ready to test (#110).** Commit `1b1a035`.
