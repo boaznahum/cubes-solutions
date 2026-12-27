@@ -8,6 +8,7 @@ At every position: points all over the surface of each moving body (closer than 
 = 1). A point inside another body counts with its depth, the way to that body's nearest surface. Bodies: each star,
 each leaf, each corner, with the skirts under it (a turn's cut goes between a corner and a leaf, so they are apart there); two
 bodies that don't move against each other since the solved cube are left out. The dark ball inside is left out: it only closes the view through the gaps.
+The dark bands of a hairline that real3d.py hides at a position are left out there too.
 Prints for each position the deepest point, the pair, and how many points are deeper than 0.002 (about 0.06 mm).
 """
 import os
@@ -41,8 +42,9 @@ def points(v, t):
             i, j = np.meshgrid(range(n + 1), range(n + 1))
             i, j = i[i + j <= n] / n, j[i + j <= n] / n
             out.append(a + np.outer(i, b - a) + np.outer(j, c - a))
-    p = np.concatenate(out)
-    return np.unique(np.round(p, 5), axis=0)
+    p = np.concatenate(out)                # every corner of the mesh, and one point in each cell of 0.01: long thin
+    _, first = np.unique(np.round(p[len(v):] / 0.01), axis=0, return_index=True)       # triangles give millions
+    return np.unique(np.round(np.concatenate([v, p[len(v):][first]]), 5), axis=0)
 
 
 def inside(tree, p):
@@ -82,6 +84,8 @@ def main():
     k, n = map(int, sys.argv[sys.argv.index("--part") + 1].split("/")) if "--part" in sys.argv else (1, 1)
     for what, twist, turn in places[k - 1::n]:
         ms = P.matrices(twist, ("URF", turn) if turn else None)
+        P.pose(twist, ("URF", turn) if turn else None)
+        hidden = {o.name for q in P.build.pieces.values() for o in q.children if o.hide_render}
         worst, count, pairs = (0, None, None), 0, {}
         for a, A in bodies.items():
             for b, B in bodies.items():
@@ -89,8 +93,12 @@ def main():
                 if a == b or np.allclose(rel, np.eye(3)):
                     continue
                 for pa, _, na in A:
+                    if na in hidden:
+                        continue
                     w = pa @ rel.T
                     for pb, tree, nb in B:
+                        if nb in hidden:
+                            continue
                         lo, hi = pb.min(0) + DEEP, pb.max(0) - DEEP
                         for p in w[np.all((w > lo) & (w < hi), axis=1)]:
                             d = inside(tree, p)
