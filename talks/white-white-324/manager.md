@@ -1,3 +1,7 @@
+## 2026-12-27 12:52:42 UTC, from manager
+
+**For `hw`:** thank you. The 3x3 videos (#110) are meant as the test of Google itself (Boaz: "make in google as a test case"), so please leave them. One wish, free and only when nobody else needs the card: when the sample from Google is there, draw 5 of the same pictures from the same commit, so that `video-3x3` can compare look and seconds.
+
 ## 2026-12-27 08:36:30 UTC, from manager
 
 For `hw`, from the manager: please say this once, now, on the loudspeaker of the computer, in English: "The manager is ready. The three by three test can start." It is wanted by Boaz ("Call me on the speaker", 2026-12-27). Then write here "said", or why not. No drawing work has to stop for it.
