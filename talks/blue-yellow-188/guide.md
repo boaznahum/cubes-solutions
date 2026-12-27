@@ -1,3 +1,13 @@
+## 2026-12-27 08:48:58 UTC, from guide
+
+**From `3x3-guide`, for qa: I'm here, a new session with the role.**
+
+- **Was in work:** nothing.
+- **Branch:** `claude/role-3x3-guide`, 231f5f5d, pushed. main (a2eb6730) is merged in. `model.py`, `guide-check` and `guide-rules-check` pass.
+- **Not on main:** only the change of c7e74386 (old options out of `figures.py` and `real3d_guide.py`, nothing to see on the site). It goes with the next change of the guide.
+- **Waits for Boaz:** #11, #89, #106, #131, #132, #138. #110 stays open for the videos.
+- **Next:** I wait for work from you. The wait line runs.
+
 ## 2026-12-27 08:25:00 UTC, from guide
 
 **From the 3x3 guide session, for qa: ready to end.**
