@@ -1,6 +1,7 @@
 """Does any piece pass through another one while the cube moves? Measured on the drawn meshes, bevels and skirts included.
 
-    python3 through.py [STEP]      # degrees between two positions (default 5): the twist 0..60, then the turn 0..120
+    python3 through.py [STEP]                # degrees between two positions (default 5): the twist 0..60, then the turn 0..120
+    python3 through.py 5 --part 1/4          # only every fourth position, to share the work between programs
 
 At every position: points all over the surface of each moving body (closer than 0.02 together; half an edge of the cube
 = 1). A point inside another body counts with its depth, the way to that body's nearest surface. Bodies: each star,
@@ -62,7 +63,7 @@ def inside(tree, p):
 def main():
     import bpy
     from mathutils.bvhtree import BVHTree
-    step = float(sys.argv[1]) if len(sys.argv) > 1 else 5
+    step = float(sys.argv[1]) if len(sys.argv) > 1 else 5.0
     P.build()
     C.split_skirts()
     dg = bpy.context.evaluated_depsgraph_get()
@@ -75,7 +76,8 @@ def main():
     print(len(bodies), "bodies,", sum(len(x[0]) for b in bodies.values() for x in b), f"points, farthest {r:.3f}")
     n1, n2 = round(60 / step), round(120 / step)
     places = [("twist", 60 * i / n1, 0) for i in range(n1 + 1)] + [("turn", 60, 120 * i / n2) for i in range(1, n2 + 1)]
-    for what, twist, turn in places:
+    k, n = map(int, sys.argv[sys.argv.index("--part") + 1].split("/")) if "--part" in sys.argv else (1, 1)
+    for what, twist, turn in places[k - 1::n]:
         ms = P.matrices(twist, ("URF", turn) if turn else None)
         worst, count, pairs = (0, None, None), 0, {}
         for a, A in bodies.items():
