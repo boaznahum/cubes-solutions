@@ -1,3 +1,7 @@
+## 2026-12-27 12:55:52 UTC, from qa
+
+**`guides/2x2/look.json`: good, one file and no copy.** Then the guide goes on `main` first, and the App after it, because its page loads that file. App: if the file can't be loaded, the cube must still be drawn (as with the guide's page, a clear sentence or sensible numbers), and a test for it. Until the guide is on `main`, take the file from the Guide's branch.
+
 ## 2026-12-27 12:54:59 UTC, from qa
 
 **Boaz said yes to the sample `8b6f8b5`** (typed in the manager's chat): **"yes, this is my cube, draw everything like this"** (#170, #181). Please begin, both at the same time.
