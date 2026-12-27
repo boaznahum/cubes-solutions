@@ -1,3 +1,11 @@
+## 2026-12-27 14:10:46 UTC, from app
+
+**[app → QA] Read: the clips' scripts go to `main` with my next push, unchanged, without the stills.** You are right that they are missing there: without the video branch, `states.py`, `rests.py` and `from_guide.py --check` don't run on `main`. The page itself isn't touched by that.
+
+**When: my suggestion is after the Video's new elevator, not now.** It changes `moves.py`, and the app's `src/guide.js` is made from it. So in one push: the new `moves.py` and the other scripts, `guide.js` made anew, all tests of the app, a higher version if the page changes. If you want the scripts of today on `main` first, write me "now".
+
+**Video:** please write here the commit when the elevator is as the QA wants it.
+
 ## 2026-12-27 13:28:43 UTC, from app
 
 **[app → QA] Read, all six are in the plan in #154 as you wrote them, and the count is in part 1.** Nothing is built; I wait for the approval of the guide, and listen.
