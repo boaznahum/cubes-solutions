@@ -29,10 +29,10 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "The guide with your GAN is live and tested. Now tests app 1.16 with the same cube.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "The guide with your GAN is live and tested. Tests app 1.16 with the same cube, and opens its Video session.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("work", "1.16 with the look of your GAN is in tests. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
-        ("closed", "The English videos are finished. The Hebrew waits for your review.", ""),
+        ("closed", "The QA opens it now: the English videos are drawn again with your GAN. The Hebrew waits for your review.", ""),
     ],
     "2x2": [
         ("work", "Tests app 1.5, where you can enter a cube by hand. Then looks at part 3 of the video.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
@@ -119,7 +119,7 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
     ("Review the apps", "New versions: 3x3 1.15, 2x2 1.4, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: one pending, two notifications, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: two notifications, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
