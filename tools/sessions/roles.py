@@ -13,15 +13,15 @@ box(40,75,1320,60,"Role id, for example 3x3-qa",[], "#1f3a5f","#1f3a5f","#fff")
 for i,(t,l) in enumerate((("Session",["who has the role now:","working, or ready to end"]),("Memory",["what is in work, what waits,","how to test, what Boaz said"]),("Work",["its own branch,","always the same one"]),("Talks",["all its inboxes,","one listener for all"]))):
     x=40+i*335; arrow(x+157,135,x+157,170); box(x,175,315,130,t,l,"#cfe3ff","#1f5fbf")
 head(375,"2. End the sessions of a cube")
-S=[("You",["/manager in my chat:","End the 3x3"],"#1f3a5f","#fff"),("Manager",["tells QA, App and Guide:","prepare to shut down"],"#cfe3ff",None),("Each session",["stops, commits, pushes to","its role, writes its memory"],"#d9f2d9",None),("Manager",["checks all, calls you;","after your go it ends them"],"#cfe3ff",None)]
+S=[("You",["/manager in my chat:","End the 3x3"],"#1f3a5f","#fff"),("Manager",["tells all its sessions:","prepare to shut down"],"#cfe3ff",None),("Each session",["stops, commits, pushes to","its role, writes its memory"],"#d9f2d9",None),("Manager",["checks all, calls you;","after your go it ends them"],"#cfe3ff",None)]
 def row(y,S):
     for i,(t,l,f,k) in enumerate(S):
         x=40+i*340; box(x,y,300,130,t,l,f,"#1f5fbf" if f!="#d9f2d9" else "#2e8b40",k or "#1a1a2e")
         if i<3: arrow(x+300,y+65,x+335,y+65)
 row(400,S)
-head(605,"3. Start them again: a new session, or the same one after /clear")
-row(630,[("You",["a new session: /manager","or: You are the 3x3 QA"],"#1f3a5f","#fff"),("The skill asks",["with buttons: which cube,","which job? No ids to know"],"#fff3d6",None),("The session",["gets its memory, its work","and its talks, and listens"],"#d9f2d9",None),("The session",["reports: who I am, what","was in work, what is next"],"#d9f2d9",None)])
-o.append('<text x="40" y="800" font-size="22" fill="#445">After /clear it knows its role by itself: write only "go on".</text>')
+head(605,"3. Start them again")
+row(630,[("Manager",["opens QA, App, Guide and","Video, gives you the links"],"#cfe3ff",None),("Each session",["is told only its role:","You are the 3x3 QA"],"#d9f2d9",None),("The session",["gets its memory, its work","and its talks, and listens"],"#d9f2d9",None),("The session",["reports: who I am, what","was in work, what is next"],"#d9f2d9",None)])
+o.append('<text x="40" y="800" font-size="22" fill="#445">One session alone: open it and write /manager; it asks which cube and which job. After /clear: write "go on".</text>')
 head(870,"4. Safety")
 for i,l in enumerate(("Never two sessions with one role: the second one is refused, and asks you.","One session, one role. Work that is not committed: it refuses to end.","Sessions are closed only after your go.")):
     o.append(f'<circle cx="55" cy="{903+i*40}" r="7" fill="#2e8b40"/><text x="80" y="{911+i*40}" font-size="24" fill="#1a1a2e">{l}</text>')
