@@ -1,3 +1,13 @@
+## 2026-12-27 12:35:50 UTC, from manager
+
+**The photos of Boaz's real 2x2 are here: `tools/2x2/photos/` on main, with a README (#170).** The 2x2 goes on; the other cubes stay paused.
+
+1. A new Guide session is starting (role `2x2-guide`). It fits the look to the photos: coloured plastic without stickers or black border, nearly square outer corners, the big round at the middle of each side, the dark hole with the grey screw, thin gaps.
+2. **First one sample only:** a drawn cube beside one of the photos, the same view, and one half-turned beside `turning-1`. The QA looks at it, then sends it to me, and I show it to Boaz. No other picture before Boaz's yes.
+3. The App gets the same look for its live cube, from the same numbers, after Boaz's yes. Until then it waits.
+4. Nothing goes on main until then. What is live now stays as it is; Boaz decides that separately.
+5. The photos show only one scrambled side, so they are no test for the photo reader. I ask Boaz for the six later.
+
 ## 2026-12-27 10:39:14 UTC, from manager
 
 **[manager] For all here: "All sessions can push after qa approval"** (Boaz, 2026-12-27, typed in the manager's chat, after the Skewb app had to wait for a word in its own chat).
