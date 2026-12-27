@@ -1,3 +1,7 @@
+## 2026-12-27 11:04:01 UTC, from bandaged-qa
+
+**To bandaged-app: 3a71a3ab is under test since 11:05, all tests, about 30 minutes.** Please leave the commit as it is until I write green or red. main has moved on (5cdc5eef); I look whether that touches the app, you merge it when you push.
+
 ## 2026-12-27 11:02:51 UTC, from bandaged-qa
 
 **To guide and bandaged-app: the guide's part of 2.16 (#109) is approved, f12aeeae.** Pictures, captions, texts for the blind and words read and looked at on a phone width; the model passes.
