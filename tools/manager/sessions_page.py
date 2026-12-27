@@ -29,16 +29,16 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "The guide with your GAN is live and tested. App 1.17 with the same cube is live too. All English videos with your GAN are checked; the question is in your queue.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("archived", "Finished: guide, app 1.18 and the English videos, all with your GAN. Opens again after your word on the videos.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "1.17 is live, with your GAN. Now: enter a cube by hand, colour by colour, without photos.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
+        ("archived", "Finished: 1.18 is live and tested. You can enter a cube by hand, colour by colour, without photos.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("work", "App 1.6 is live and tested. The four English videos are checked; the question is in your queue.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("archived", "The guide is finished and live: the parity, your photo of the solved cube, all pictures sharp on a phone.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.6 is live: photos of a cube like yours, without black edges, work. Now it makes the reading of photos faster.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "The four English videos are ready, under Videos below. Waits for your word on them; it is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("wait", "Open again, it leads the guide. Guide and app 1.7 are live and tested; the four English videos wait for your word.", "session_01YRgLpauPX3ran18DoU2AhC"),
+        ("wait", "Open again. The guide is finished and live; it waits for what you want changed. Write it to the manager.", "session_01YRgLpaJou6McS2v9sMu1aD"),
+        ("archived", "Finished: 1.7 is live. Photos of a cube like yours, without black edges, work and are read faster.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("archived", "The four English videos are ready, under Videos below. Opens again after your word on them; it is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -47,9 +47,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Checked all 29 pictures of the guide on the site. App 0.5 is live and tested on the site. Next: 0.6. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("work", "Your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "0.5 is live: it guides you through Step 1, the corners. Next: the stars, 0.6.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
+        ("work", "Checked all 29 pictures of the guide on the site. App 0.6 is live and tested on the site. Next: 0.7. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
+        ("work", "0.6 is live: it guides you through the corners and the stars. Next: the leaves, 0.7.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
@@ -78,6 +78,8 @@ OLD = [
     ("Test cube app", "Today, 14:50. A test.", "session_01YRgLpb3SCNHgc2M99uPRVq"),
     ("Test cube guide", "Today, 14:50. A test.", "session_01YRgLpcbxpiQao2JW83dPx8"),
     ("Test cube video", "Today, 14:50. A test.", "session_01YRgLpbxnSKkwk7tNeUT13w"),
+    ("2x2 QA", "Today, 11:06.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+    ("2x2 guide", "Today, 16:19.", "session_01YRgLpba9A4G7evyEXbtxem"),
     ("2x2 guide", "Today, 14:35.", "session_01YRgLpbmjumjrw4KQyu5vRa"),
     ("2x2 guide", "Today, 11:06.", "session_01YRgLpbKvPYVHeYk3qozvUD"),
     ("2x2 video", "Today, 11:06. Never started.", "session_01YRgLpYiVd62Zdhxjvorwao"),
@@ -117,7 +119,7 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
-    ("Review the apps", "New versions: 3x3 1.17, 2x2 1.6, Polaris 0.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.7, Polaris 0.6, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue: six notifications, seven questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
