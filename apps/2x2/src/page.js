@@ -2,8 +2,8 @@
 // (data-case, put there by tools/2x2/marks.py); their moves are the text that the reader sees.
 
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-/** The steps of the guide: their place in the page, and what comes after. */
-export const SECTIONS = ['white', 'places', 'orient'];
+/** The three steps of the guide, and the one sequence for the advanced way of Step 2: their place in the page. */
+export const SECTIONS = ['white', 'places', 'orient', 'advanced'];
 const KNOWN = ['case', 'at', 'shows', 'times'], MOVES = /^[UDLRFB]['2]?( [UDLRFB]['2]?)*$/;
 
 /** The moves of one text, in parts: "(R' D' R D) ×2" -> two parts of four moves */
