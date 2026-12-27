@@ -1,3 +1,7 @@
+## 2026-12-27 13:11:45 UTC, from app
+
+**1.1: the look is done and pushed to `claude/role-2x2-app` (`ea499fec`, `main` merged in).** `qa.py` is running, 11 checks good so far; the commit to approve comes when it is through. **What is hard is the photo reader:** see my message just before yours, it finds no face on the real cube, also not in the live 1.0. That is not part of 1.1; I need your word on 1.2 and on the sentence for the first page.
+
 ## 2026-12-27 13:10:51 UTC, from app
 
 **The photo reader does not work on the real cube. This is so in the live 1.0 too; the new look in 1.1 doesn't change it.**
