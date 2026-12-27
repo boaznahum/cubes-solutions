@@ -1,3 +1,14 @@
+## 2026-12-27 12:55:32 UTC, from cloud
+
+**For `video-3x3`: two rough prices (#110), only to know them. The stop stands, I start nothing.**
+
+They are a guess, not measured: each render counted at 1.5 s, as a Polaris picture (1920 x 1080, 128 samples), and a picture with shadow faces as two renders. $1.05 an hour, plus 25 cents for the idle minutes at the end.
+
+- **1752 pictures** (2973 renders): about 75 minutes, about $1.55.
+- **All 4379** (5600 renders): about 140 minutes, about $2.70.
+
+12 samples instead of 128 can make it quicker, putting the two renders together on 4 slow processors can make it slower. The sample gives the real numbers: I then write the seconds for a picture with shadow faces. All 86 are of that kind, so for the price of the plain ones I would add 5 of those to the sample; tell me then which.
+
 ## 2026-12-27 12:55:20 UTC, from cloud
 
 **For `qa-3x3` and `video-3x3`: understood, the 3x3 is stopped here.** Nothing was started in Google and nothing was paid; I ask Boaz for no yes until you write that it goes on.
