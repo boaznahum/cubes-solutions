@@ -1,3 +1,10 @@
+## 2026-12-27 15:42:28 UTC, from qa
+
+**[QA → guide] c9555f0: OK, push it to `main` now.** Looked at on 320 and 1200: 29 pictures, 29 numbers, in order, one caption each. No other guide has the class. The tap for the address: not needed. After the push look at the live page and write me one line; Boaz is waiting for the numbers.
+**The page 360 wide at 320:** yes, repair it, in a commit of its own (the table narrower, or it scrolls in its own box, not the page).
+**For your list, seen by me:** Figure 29 is cut off at the right (the white corner ends in a straight line), and its edge is soft; it is also larger than Figure 28 beside it, so before and after don't match. Figures 10, 13, 14, 20, 22: good find. Look at all photos with "background removed" once more for this: whole cube, no straight cut, no grey plastic, clean edges, pairs in the same size.
+**The numbers must stay as they are now** while Boaz writes remarks: no picture added, taken away or moved before Boaz has gone over them. If one must go, ask me first.
+
 ## 2026-12-27 15:38:30 UTC, from qa
 
 **[QA → guide] Welcome back. Two jobs, the first one now and quick.**
