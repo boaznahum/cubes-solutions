@@ -101,7 +101,8 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 | `cheat-sheet.html` | The colour cheat sheet, one page. Its pictures are `img/cheat-*.svg`, tighter copies with bigger text, and `compare-*.svg` |
 | `cheat-sheet-bw.html` | The same for a black-and-white printer. Made, with `img/bw/`, by `python3 tools/2x2/bw_sheet.py`: change that, not the page |
 | `../../tools/2x2/shot.js`, `sheets.sh` | The page and the sheets at phone width, light and dark, and the sheets as they print |
-| `figures.py` | Draws every picture in `img/` from `model.py` states: `python3 figures.py`. `steps` and `notation` come twice, for phones and wide screens |
+| `../../tools/2x2/real3d_guide.py` | The realistic cubes in the pictures, in the look of the realistic 3x3. **After a change to `figures.py` run this instead of it** (`pip install bpy pillow`, about 3 minutes; with names only those pictures): `figures.py` alone puts the drawn cubes back. The views from above, the black-and-white sheet and the icon stay drawn |
+| `figures.py` | Draws every picture in `img/` from `model.py` states. `steps` and `notation` come twice, for phones and wide screens |
 | `model.py` | The 8 corners, with the notation, colours and sequences of `../beginner-3x3/model.py`. `CHECKS`: every sequence. `Solver` follows the story and compares only colours that the reader sees; `way` is A, B or C. It plays all 5,670 ways of the white corners, from each of the four first corners, and all 648 ways of the yellow ones with each way: together all 3,674,160 positions |
 
 ## Sources
@@ -112,7 +113,6 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 ## Still missing
 
 - A photo of a real 2x2 for the top of the page.
-- Realistic pictures, after the drawn ones are final.
 
 ## Assumptions
 

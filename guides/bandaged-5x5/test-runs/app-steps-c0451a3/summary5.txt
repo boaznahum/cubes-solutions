@@ -1,0 +1,4 @@
+20000 cubes: {'finished': 20000} | turns 112, most 173
+cases: {'cross-up ': 2584, 'cross-up UB UL': 11208, 'cross-up UL UR': 11219, 'middle-in UF FL': 34981, 'middle-in UF FR': 40025, 'middle-out FR': 7676, 'places UFR': 26680, 'places-none': 5021, 'sides UF UB': 6781, 'sides UL UB': 6542, 'swap UF UL': 10041, 'twist UFR yellow F': 26697, 'twist UFR yellow R': 26679}
+
+exit 0
