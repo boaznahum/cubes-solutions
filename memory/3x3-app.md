@@ -1,14 +1,12 @@
-Saved 2026-12-27 09:24 UTC, commit 0f3aae1
+Saved 2026-12-27 14:22 UTC, commit 9fcf2843
 
 # Memory of the 3x3 App session
 
-**State, 2026-12-27, about 09:25 UTC:** ended because the manager is ending idle sessions to make room. 3x3 app 1.14 is live. Nothing is in work; this session changed no file of the app, only merged `main` into the branch. The branch `claude/role-3x3-app` = `main` + QA's newest `test/comments.cjs` (test 136) and `qa_last.json`: only tests, they go to `main` with the next version. QA, 2026-12-27: every issue test and the photo set `white-shine` are right on the site; the other photo sets were not run. All talks reached (QA, `hw`). The 3x3 has a Video session now, `3x3-video`; its work is #110, nothing for the app.
+**State, 2026-12-27, 14:25 UTC:** 3x3 app 1.15 is live (9fcf284, #182: a second tap on Next goes at once to the next page) and tested on the site; #182 is `live-check`. Nothing is in work.
 
 ## Waits for whom
 - **#134** (photos with reflections) stays `working` until Boaz has tried his photos again on 1.9 or later. The reader was improved twice (1.6 and 1.9); six faces of his white cube are read right and eight cubes fit them, so the app asks which one. The test says "TO MARK: live-check": don't, before Boaz has tried.
 - All other open issues of the app: `live-check`, they wait for Boaz's own look. Only Boaz closes an issue.
-- **QA asked the manager:** a second tap on Next while the turns run: the bandaged app goes on at once, the 3x3 app plays all turns first. Which one is the rule? Change nothing before the answer.
-- **"Cube infra"** puts the line "On a bad net it goes on without the voice" / "ברשת חלשה ממשיכה בלי קול" for 1.13 in `src/notes.js` with the next version.
 - **Open, small:** `test/shine.mjs`, `colours_seen.*`, `uneven.mjs`, `turned.mjs`, `picture_lost.cjs`, `version_look.cjs` are not in `test/qa.py`. `test/` belongs to the QA: offer it, don't just do it.
 
 ## How a change goes live
@@ -26,6 +24,9 @@ Saved 2026-12-27 09:24 UTC, commit 0f3aae1
 - `browser.cjs` is slow: `PART=1..4`, one after the other. Under load a test can complain wrongly: run it again alone before you believe it.
 
 ## Tried, and what came out
+- **#182:** `leaving` in `src/app.js`: Next again calls `go(at + 1)`, also after Pause with the voice on. Two taps where the next page has no turn are two pages: the QA wants it so, as in the bandaged app.
+- **The tests take long:** `comments.cjs` about 12 minutes beside others, `hebrew_page.cjs` 4, `first.cjs` 5. Run them in the background, at most three at a time; 51 and 157 fail when the machine is overloaded, so run them again alone.
+- **A line in `src/notes.js`** must fit one line on 320 px: about 32 letters. `apps/shared/test/menu.cjs beginner-3x3` says it.
 - **Photo reader, dark, warm and shiny light:** a complete search over the colours, other orders of the centres, a rule for red against orange, and two limits (750 and 450): a cube that fits badly is called a misfit, not shown. In the trials no wrong cube in 91 readings, 2 of 39 in the harder ones. Not tested: real photos in dark or warm light, only changed ones.
 - With very warm photos 24 cubes can fit: then 16 small pictures come on one screen.
 - **#157:** Next during the talk plays the turns without the sentences, then goes on (`leaving` and `hurry` in `src/app.js`).
