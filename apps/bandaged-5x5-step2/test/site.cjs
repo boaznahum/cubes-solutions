@@ -19,6 +19,7 @@ exports.open = async address => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });
     if (clip) { const body = silence(clip); await p.route(/\.m4a$/, r => r.fulfill({ contentType: 'audio/wav', body })); }
     // played: the clips that were asked for; media: the one player
+    if (process.env.PLAIN) await p.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { return /webgl/.test(kind) ? null : get.call(this, kind, ...more); }; });      // PLAIN=1: the flat drawing (src/plain.js), much faster on a computer without a graphics card
     await p.addInitScript(() => { window.played = []; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.media = this; if (/m4a$/.test(this.src)) window.played.push(this.src); return play.call(this); }; });
     await p.goto(url + query); await started(p); return p;
   };
@@ -65,7 +66,7 @@ exports.toTheEnd = async (p, way = 'quick') => {
   if (way) await p.click(`[data-way=${way}]`);
   return p.evaluate(async key => {
     const $ = id => document.getElementById(id), keep = () => JSON.parse(localStorage.getItem(key)), t0 = performance.now(); let still = 0;
-    while (performance.now() - t0 < 60000) {
+    while (performance.now() - t0 < 240000) {      // (without a graphics card each picture takes a while)
       const was = keep().at; if (!$('next').disabled) $('next').click(); else if (/^(Pause|השהיה|עצירה|הפסקה)/.test($('pause').textContent) && !$('pause').disabled) $('pause').click();
       await new Promise(r => setTimeout(r, 5)); still = keep().at === was ? still + 1 : 0; if (still > 60) break;
     }

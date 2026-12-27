@@ -53,7 +53,7 @@ ee1283dbfe.m4a	Three white corners are in their places already.	Three white corn
 17c203b243.m4a	Three middle edges are in their places already.	Three middle edges are in their places already.
 7b2b5b13dc.m4a	Turn the whole cube, y: like U, so the right face comes to the front.	Turn the whole cube, Y: like U, so the right face comes to the front.
 ec6c46d31d.m4a	Turn the whole cube twice, y2: the back face comes to the front.	Turn the whole cube twice, Y 2: the back face comes to the front.
-43237bb131.m4a	Turn the whole cube back, y': the left face comes to the front.	Turn the whole cube back, Y prime: the left face comes to the front.
+ce25812336.m4a	Turn the whole cube the other way, y': the left face comes to the front.	Turn the whole cube the other way, Y prime: the left face comes to the front.
 bde2658ab1.m4a	Turn the whole cube over, x2: yellow comes to the top.	Turn the whole cube over, X 2: yellow comes to the top.
 d32af6950e.m4a	Now the white and blue edge: orange.	Now the white and blue edge: orange.
 54a991f76d.m4a	Now the white and red edge: orange.	Now the white and red edge: orange.
@@ -80,8 +80,8 @@ d7eb7347e2.m4a	U.	U.
 afe940d993.m4a	U2.	U 2.
 aff3bf291c.m4a	L'.	L prime.
 56a3f26f64.m4a	R'.	R prime.
-be651d5a8e.m4a	B.	B.
 5bfe62d9f7.m4a	L.	L.
+be651d5a8e.m4a	B.	B.
 9caedc0401.m4a	B'.	B prime.
 2547bfc2f5.m4a	F2.	F 2.
 997645d52e.m4a	D'.	D prime.
@@ -98,6 +98,7 @@ abdb75b387.m4a	We turn the top back.	We turn the top back.
 c4f5ecbbea.m4a	We turn the top back. The other white edges come home.	We turn the top back. The other white edges come home.
 e59d006d2a.m4a	It is in the second layer, in front.	It is in the second layer, in front.
 84eaab4579.m4a	It is in the second layer, at the back.	It is in the second layer, at the back.
+5174ef9b80.m4a	It must be at the front, on the left.	It must be at the front, on the left.
 b5dcac5184.m4a	It is at the bottom.	It is at the bottom.
 3abb087c2f.m4a	Turn D until it is right below its place.	Turn D until it is right below its place.
 a8b3cc0e08.m4a	White faces down.	White faces down.

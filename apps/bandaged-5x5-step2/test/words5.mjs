@@ -39,6 +39,7 @@ function check(cube, way, name) {
         if (say === S.first5) is(ctr('U') === 'Y' && right(one) && at(...one)); if (say === S.second5.left) is(!right(two) && at(...two)); if (say === S.second5.done) is(right(two) && at(...two));
         if (say === S.cross5.left) is(ctr('D') === 'W' && !(right(two) && right(cross)) && at(...cross)); if (say === S.cross5.done) is(right(two) && right(cross) && at(...cross));
         if (say === S.corners5.left) is(!(right(two) && right(cross) && right(four)) && at(...four)); if (say === S.corners5.only) is(right(two) && right(cross) && !right(four) && at(...four));
+        if (say === S.in3[5]) is(JSON.stringify((a.flash || []).map(m => m.place).sort()) === JSON.stringify([...nine].sort()) && a.flash.every(m => m.colour === 'cyan' && m.only)); if (say === S.wide) is(true);
         if (a.lit && say === undefined) no('a part is lit without a word', name);
         if (say === S.white) is(ctr('U') === 'W');
         if (say === S.already.middle) is(mid === 4); if (say === S.already.up) is(white === 4); if (say === S.already.sides) is([...'FRBL'].every(fit)); if (say === S.already.places) is(homes === 4); if (say === S.already.twist) is([...'FRBL'].every(f => Object.values(CORNER).every(k => col(k[0]) === 'W')));

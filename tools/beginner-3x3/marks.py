@@ -20,6 +20,8 @@ PAGE = os.path.join(ROOT, 'guides', 'beginner-3x3', 'index.html')
 sys.path.insert(0, os.path.join(ROOT, 'guides', 'beginner-3x3'))
 import model as m  # noqa: E402
 
+TURNED = ["<code>y</code> (the right face comes to the front), <code>U2 R U2</code>, and turn the cube back: <code>y'</code>",
+          "<code>y'</code> (the left face comes to the front), <code>U2 L' U2</code>, and turn the cube back: <code>y</code>"]
 # (section, words before the element, element as it stands in the page, marks)
 MARKS = [
     ('cross', 'white on the side.</strong> One turn: ', "<code>F'</code>", 'case="cross-in" at="FR" shows="white R"'),
@@ -27,9 +29,11 @@ MARKS = [
     ('cross', 'white in front.</strong> From the right: ', "<code>U' R U</code>", 'case="cross-in" at="FR" shows="white F"'),
     ('cross', "U' R U</code>. From the left: ", "<code>U L' U'</code>", 'case="cross-in" at="FL" shows="white F"'),
     ('cross', 'White at the back: ', "<code>U' R' U</code>", 'case="cross-in" at="BR" shows="white B"'),
-    ('cross', 'White on the side: ', '<code>U2 B U2</code>', 'case="cross-in" at="BR" shows="white R"'),
-    ('cross', 'On the back left, the mirror: ', "<code>U L U'</code>", 'case="cross-in" at="BL" shows="white B"'),
-    ('cross', 'with white at the back, ', "<code>U2 B' U2</code>", 'case="cross-in" at="BL" shows="white L"'),
+    ('cross', 'so that the edge comes to the front. ', f"<span>{TURNED[0]}</span>", 'case="cross-turn" at="BR" shows="white R"'),      # Beginner
+    ('cross', 'White at the back: ', "<code>U L U'</code>", 'case="cross-in" at="BL" shows="white B"'),
+    ('cross', 'White on the side: ', f"<span>{TURNED[1]}</span>", 'case="cross-turn" at="BL" shows="white L"'),
+    ('cross', 'On the back right: ', '<code>U2 B U2</code>', 'case="cross-in" at="BR" shows="white R"'),                                   # Advanced
+    ('cross', 'On the back left: ', "<code>U2 B' U2</code>", 'case="cross-in" at="BL" shows="white L"'),
     ('cross', 'White facing down: ', '<code>F2</code>', 'case="cross-in" at="DF" shows="white D"'),
     ('cross', 'White in front: ', "<span><code>F'</code> takes it to the front right, then <code>U' R U</code></span>", 'case="cross-in" at="DF" shows="white F"'),
     ('cross', 'until the edge is on the right, do ', "<code>R'</code>", 'case="cross-out" at="UR" to="FR"'),
@@ -56,7 +60,7 @@ MARKS = [
     ('twist', 'Yellow in front: ', '<span>do it twice</span>', 'case="twist" at="UFR" shows="yellow F" do="twist UFR yellow R" times="2"'),
 ]
 # Cases whose words had no element of their own: a <span>, once
-SPANS = ['do it twice', "<code>F'</code> takes it to the front right, then <code>U' R U</code>"]
+SPANS = ['do it twice', "<code>F'</code> takes it to the front right, then <code>U' R U</code>", *TURNED]
 BEFORE = {'do it twice': 'Yellow in front: '}
 MARK = re.compile(r' data-(?:case|at|shows|to|top|do|times)="[^"]*"')
 
@@ -80,14 +84,15 @@ def put(html):
 
 
 def sequences(html):
-    """Every sequence in a marked element, written out."""
-    for tag, text in re.findall(r'<(\w+) data-case="[^"]*"[^>]*>(.*?)</\1>', html, flags=re.S):
-        for seq in re.findall(r'<code>(.*?)</code>', text) or [text]:
+    """Every sequence in a marked element, written out. A turn of the whole cube before and after belongs to its sequence."""
+    for tag, name, text in re.findall(r'<(\w+) data-case="([^"]*)"[^>]*>(.*?)</\1>', html, flags=re.S):
+        codes = re.findall(r'<code>(.*?)</code>', text) or [text]
+        for seq in [' '.join(codes)] if name == 'cross-turn' else codes:
             seq = seq.replace('&#x27;', "'")
             x = re.fullmatch(r"\(([^)]*)\) ×(\d)", seq)
             if x:
                 seq = ' '.join([x[1]] * int(x[2]))
-            if re.fullmatch(r"[UDLRFBE]['2]?( [UDLRFBE]['2]?)*", seq):
+            if re.fullmatch(r"[UDLRFBEy]['2]?( [UDLRFBEy]['2]?)*", seq):
                 yield seq
 
 

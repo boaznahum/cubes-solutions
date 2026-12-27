@@ -10,10 +10,10 @@ import { readPage } from '../src/page.js';
 import { spoken } from '../src/voice.js';
 import { he as inHebrew, spoken as hebrew } from '../src/he.js';
 /** What is said only in step 1, which has turns only when white is the start colour. */
-const WHITE_ONLY = new Set([SAY.step.cross, SAY.goal.cross, SAY.over.cross, SAY.already.cross, ...Object.values(SAY.topBack), SAY.white.L, SAY.white.B]);
+const WHITE_ONLY = new Set([SAY.step.cross, SAY.goal.cross, SAY.over.cross, SAY.already.cross, ...Object.values(SAY.topBack), SAY.white.L, SAY.white.B, SAY.frontLeft]);
 const SIDES = ['blue', 'red', 'green', 'orange'], EDGES = ['BW', 'RW', 'GW', 'OW'], CORNERS = ['BRW', 'GRW', 'GOW', 'BOW'], MIDDLE = ['BR', 'GR', 'GO', 'BO'];
 export function sentences(cases) {
-  const FOR = { facing: ['white', 'yellow'].flatMap(u => SIDES.map(f => [u, f])), some: [1, 2, 3].flatMap(n => ['white edge', 'white corner', 'middle edge'].map(w => [n, w])), now: [...EDGES, ...CORNERS, ...MIDDLE], side: SIDES, noTurn: SIDES, move: [...new Set([...cases.flatMap(c => c.moves), ...'UD'].flatMap(m => ('UD'.includes(m) ? [m, m + "'", m + '2'] : [m])))] };
+  const FOR = { facing: ['white', 'yellow'].flatMap(u => SIDES.map(f => [u, f])), some: [1, 2, 3].flatMap(n => ['white edge', 'white corner', 'middle edge'].map(w => [n, w])), now: [...EDGES, ...CORNERS, ...MIDDLE], side: SIDES, noTurn: SIDES, move: [...new Set([...cases.flatMap(c => c.moves).filter(m => m[0] !== 'y'), ...'UD'].flatMap(m => ('UD'.includes(m) ? [m, m + "'", m + '2'] : [m])))] };
   const flat = v => (typeof v === 'string' ? [v] : Object.values(v).flatMap(flat));
   const of = base => Object.entries(SAY).flatMap(([k, v]) => (k === 'now' ? FOR.now.filter(p => base === 'W' || !EDGES.includes(p)).map(p => v(p, names(p, base))) : typeof v === 'function' ? FOR[k].map(x => (Array.isArray(x) ? v(...x) : v(x))) : flat(v)));
   return [...new Set([...ORDER].flatMap(base => of(base).filter(t => base === 'W' || !WHITE_ONLY.has(t) && !/white edges? (is|are)/.test(t)).map(t => back(t, base))))];

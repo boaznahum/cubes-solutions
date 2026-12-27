@@ -4,7 +4,7 @@
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 /** The steps of the guide: their place in the page, and what comes after. */
 export const SECTIONS = ['cross', 'corners', 'middle', 'yellow-cross', 'corner-places', 'twist'];
-const KNOWN = ['case', 'at', 'shows', 'to', 'top', 'do', 'times'], MOVES = /^[UDLRFBE]['2]?( [UDLRFBE]['2]?)*$/;
+const KNOWN = ['case', 'at', 'shows', 'to', 'top', 'do', 'times'], MOVES = /^[UDLRFBEy]['2]?( [UDLRFBEy]['2]?)*$/;
 
 /** The moves of one text, in parts: "(R' D' R D) ×2" -> two parts of four moves */
 function written(text) {

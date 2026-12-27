@@ -122,7 +122,7 @@ bfb5cda359.m4a	T-centre on white, next to the front edge.	T-centre on white, nex
 4ead04f280.m4a	T-centre in row 3 of the front, left of centre.	T-centre in row 3 of the front, left of centre.
 7b2b5b13dc.m4a	Turn the whole cube, y: like U, so the right face comes to the front.	Turn the whole cube, Y: like U, so the right face comes to the front.
 ec6c46d31d.m4a	Turn the whole cube twice, y2: the back face comes to the front.	Turn the whole cube twice, Y 2: the back face comes to the front.
-43237bb131.m4a	Turn the whole cube back, y': the left face comes to the front.	Turn the whole cube back, Y prime: the left face comes to the front.
+ce25812336.m4a	Turn the whole cube the other way, y': the left face comes to the front.	Turn the whole cube the other way, Y prime: the left face comes to the front.
 935baa918e.m4a	Turn Dw2: the bottom two layers, twice.	Turn D W 2: the bottom two layers, twice.
 34e25fb56d.m4a	Turn Dw': the bottom two layers, the other way.	Turn D W prime: the bottom two layers, the other way.
 10c302e469.m4a	The cube is held right already.	The cube is held right already.
@@ -181,7 +181,7 @@ afe940d993.m4a	U2.	U 2.
 c07624a83b.m4a	Good. Start again with green.	Good. Start again with green.
 d751e6c9e0.m4a	All eight long tiles are up. Step 2 is done.	All eight long tiles are up. Step 2 is done.
 003404a3c4.m4a	The guide has no case for this cube.	The guide has no case for this cube.
-863dfa2f51.m4a	Step 1: the yellow layer.	Step 1: the yellow layer.
+17fe9e931a.m4a	Step 1: the first layer, the yellow one.	Step 1: the first layer, the yellow one.
 108bb57236.m4a	Step 2: the long tiles up.	Step 2: the long tiles up.
 af67c385d5.m4a	Step 3: the long tiles home.	Step 3: the long tiles home.
 ad350b0d1a.m4a	Step 4: the yellow centres.	Step 4: the yellow centres.
@@ -210,7 +210,7 @@ cc0374ae8e.m4a	2 yellow pieces are not on top yet.	2 yellow pieces are not on to
 61c7da2894.m4a	6 yellow pieces are not on top yet.	6 yellow pieces are not on top yet.
 43ea49d4c5.m4a	7 yellow pieces are not on top yet.	7 yellow pieces are not on top yet.
 dcb803586c.m4a	8 yellow pieces are not on top yet.	8 yellow pieces are not on top yet.
-a2b185fc11.m4a	The yellow layer must match the centres of the sides.	The yellow layer must match the centres of the sides.
+aa779d86e8.m4a	The first layer, the yellow one, must match the centres of the sides.	The first layer, the yellow one, must match the centres of the sides.
 307fc60e25.m4a	This tile is blue. It belongs on the blue face, in the cyan outline.	This tile is blue. It belongs on the blue face, in the cyan outline.
 bee741472b.m4a	This tile is red. It belongs on the red face, in the cyan outline.	This tile is red. It belongs on the red face, in the cyan outline.
 a6b2788974.m4a	This tile is green. It belongs on the green face, in the cyan outline.	This tile is green. It belongs on the green face, in the cyan outline.
@@ -235,14 +235,16 @@ bd5af2c93a.m4a	Here f turns the other way.	Here small F turns the other way.
 1e6d3f62cd.m4a	Turn Uw: the top two layers.	Turn U W: the top two layers.
 c36c6c3887.m4a	Turn Uw2: the top two layers, twice.	Turn U W 2: the top two layers, twice.
 209de22b21.m4a	Turn Uw': the top two layers, the other way.	Turn U W prime: the top two layers, the other way.
-d1d883d92d.m4a	The yellow layer is done. Step 1 is done.	The yellow layer is done. Step 1 is done.
+a8b06f9f75.m4a	The first layer, the yellow one, is done. Step 1 is done.	The first layer, the yellow one, is done. Step 1 is done.
 9d58f26e68.m4a	All long tiles are home. Step 3 is done.	All long tiles are home. Step 3 is done.
 79acadfdb1.m4a	The whole yellow side is done. Step 4 is done.	The whole yellow side is done. Step 4 is done.
 2d8ae1ac47.m4a	The big 3x3 is solved. Step 5 is done.	The big 3 by 3 is solved. Step 5 is done.
 5e6ba99e2e.m4a	The whole cube is solved. Well done!	The whole cube is solved. Well done!
 78b5b90220.m4a	Some small squares were not read right. Press Put the colours right.	Some small squares were not read right. Press Put the colours right.
-44d7330a82.m4a	Now only nine squares of each face matter.	Now only nine squares of each face matter.
-601c4860df.m4a	They are the corners, the edge middles and the centre.	They are the corners, the edge middles and the centre.
+c931f03fa6.m4a	This cube has a 3x3: the corners, edge middles and centres.	This cube has a 3 by 3: the corners, edge middles and centres.
+4aa684e899.m4a	Back to the 3x3: the corners, the edge middles and the centres.	Back to the 3 by 3: the corners, the edge middles and the centres.
+bdc7e8c9f0.m4a	We do the moves of the 3x3, but each turn takes two layers.	We do the moves of the 3 by 3, but each turn takes two layers.
+fec71f7a3a.m4a	R becomes Rw, U becomes Uw.	R becomes R W, U becomes U W.
 447686eef8.m4a	The pale squares don't matter now. They just turn along.	The pale squares don't matter now. They just turn along.
 5a8413bff2.m4a	The first layer is done: the yellow one.	The first layer is done: the yellow one.
 14a27e4788.m4a	Still to do: the second layer, four edges.	Still to do: the second layer, four edges.
@@ -251,7 +253,6 @@ d1d883d92d.m4a	The yellow layer is done. Step 1 is done.	The yellow layer is don
 2bd5c63418.m4a	The white cross is done too.	The white cross is done too.
 75367a4337.m4a	And then its corners.	And then its corners.
 7906d23f42.m4a	Still to do: the white corners.	Still to do: the white corners.
-03aa5544c8.m4a	We solve it like a 3x3, and every turn takes two layers.	We solve it like a 3 by 3, and every turn takes two layers.
 c7e12c645e.m4a	Turn the whole cube over, z2: like a steering wheel.	Turn the whole cube over, Z 2: like a steering wheel.
 0c7af76891.m4a	White is on top now.	White is on top now.
 fa5f63321c.m4a	Now the second layer.	Now the second layer.
@@ -345,7 +346,7 @@ e6fb2e6822.m4a	A piece keeps its kind.	A piece keeps its kind.
 69605a8450.m4a	Turn U: the top layer.	Turn U: the top layer.
 fc0dca251f.m4a	Turn U2: the top layer, twice.	Turn U 2: the top layer, twice.
 c956c39cb3.m4a	Turn U': the top layer, the other way.	Turn U prime: the top layer, the other way.
-feab154cd4.m4a	A small letter turns only the second layer: f is the one behind F.	A small letter turns only the second layer: small F is the one behind F.
+e4c4d00ca9.m4a	A small letter turns only one layer: f is the one behind F.	A small letter turns only one layer: small F is the one behind F.
 e5c5c43065.m4a	E is the middle layer that lies flat. It turns like D.	E is the middle layer that lies flat. It turns like D.
 4d96b02c01.m4a	S is the middle layer behind f. It turns like F.	S is the middle layer behind small F. It turns like F.
 cfcadcf20a.m4a	We look for a half on top with no white.	We look for a half on top with no white.
@@ -366,8 +367,11 @@ afc2bbb842.m4a	Now the white and green half: orange.	Now the white and green hal
 1226af7de7.m4a	Its top colour fits the right centre: it goes to the right.	Its top colour fits the right centre: it goes to the right.
 5ae016f39c.m4a	Its top colour fits the left centre: it goes to the left.	Its top colour fits the left centre: it goes to the left.
 d6f994e18f.m4a	Every half on top has white. So one is stuck in a wrong place.	Every half on top has white. So one is stuck in a wrong place.
-6510278057.m4a	Turn U until the white layer fits.	Turn U until the white layer fits.
-0733525d28.m4a	The front and the back edge first.	The front and the back edge first.
+900a75a3ac.m4a	Turn U until the last layer, the white one, fits.	Turn U until the last layer, the white one, fits.
+d7d766795e.m4a	Part 1: the front and back edges.	Part 1: the front and back edges.
+6c40d6537e.m4a	Part 2: the left and right edges.	Part 2: the left and right edges.
+752c9b3efb.m4a	Now they are in front and at the back.	Now they are in front and at the back.
+9d9a7a0f5e.m4a	Part 1 is done already: two edges are right.	Part 1 is done already: two edges are right.
 b49bd46775.m4a	The left and the right edge are the store.	The left and the right edge are the store.
 651e5abcfc.m4a	It belongs to the back edge.	It belongs to the back edge.
 6bc0bd1221.m4a	It is in the left edge.	It is in the left edge.
@@ -379,7 +383,6 @@ b49bd46775.m4a	The left and the right edge are the store.	The left and the right
 ed279f3585.m4a	The store has no half for these two edges.	The store has no half for these two edges.
 176c54addd.m4a	These moves push a wrong half out to the store.	These moves push a wrong half out to the store.
 c3493b94dd.m4a	Only two edges are left: one in front, one at the back.	Only two edges are left: one in front, one at the back.
-ae499b90bd.m4a	The last two edges must be in front and at the back.	The last two edges must be in front and at the back.
 6c608028b4.m4a	A half that is home must be at the back.	A half that is home must be at the back.
 396f2b24ea.m4a	First three moves to prepare.	First three moves to prepare.
 ab6a770c54.m4a	Now the moves that bring it home.	Now the moves that bring it home.
@@ -387,7 +390,7 @@ bbbe1f3d83.m4a	And three moves to put it back.	And three moves to put it back.
 1bd0372357.m4a	All four halves are wrong. We do the moves once, then some are home.	All four halves are wrong. We do the moves once, then some are home.
 b5a4bb43d6.m4a	Two halves are swapped: orange. This is called parity.	Two halves are swapped: orange. This is called parity.
 70492697f5.m4a	It isn't your mistake. It happens on about half of all cubes.	It isn't your mistake. It happens on about half of all cubes.
-82d6c6765c.m4a	Turn u: only the second layer, like U.	Turn small U: only the second layer, like U.
+2d931e13d8.m4a	Turn u: only the layer below the top, like U.	Turn small U: only the layer below the top, like U.
 b5bdd2b468.m4a	Now the blue face.	Now the blue face.
 c67d551a3f.m4a	Now the red face.	Now the red face.
 a4215e71bd.m4a	Now the green face.	Now the green face.
@@ -414,8 +417,10 @@ a8f4d62e31.m4a	No green piece of this kind is on top.	No green piece of this kin
 80af686101.m4a	Back to the green face.	Back to the green face.
 bb616fb615.m4a	Back to the orange face.	Back to the orange face.
 d7258f3f1b.m4a	All side faces are done. Turn U until the top fits.	All side faces are done. Turn U until the top fits.
-c97e5c23ee.m4a	The yellow layer isn't done yet, so we begin with step 1.	The yellow layer isn't done yet, so we begin with step 1.
-e420988d55.m4a	Look only at nine squares of each face.	Look only at nine squares of each face.
+9e2fbc1a73.m4a	The first layer, the yellow one, isn't done yet, so we begin with step 1.	The first layer, the yellow one, isn't done yet, so we begin with step 1.
+db2025a4cf.m4a	Now its first layer, the yellow one.	Now its first layer, the yellow one.
+85a0a6b7c6.m4a	First its cross.	First its cross.
+07bf111f52.m4a	Then its corners.	Then its corners.
 8e9ad4f7d8.m4a	First a yellow cross on top.	First a yellow cross on top.
 b31490ae02.m4a	Now the yellow corners.	Now the yellow corners.
 786cc7f919.m4a	The goal: four yellow edges on top, and each also fits the centre below it.	The goal: four yellow edges on top, and each also fits the centre below it.
@@ -441,6 +446,7 @@ ee41fe7146.m4a	Its place is on top, in front: cyan.	Its place is on top, in fron
 d8c4fdafd2.m4a	It is on top, but not in its place.	It is on top, but not in its place.
 e54c71040e.m4a	It is in its place, but turned the wrong way.	It is in its place, but turned the wrong way.
 5dde097703.m4a	First it must be in front, on the right.	First it must be in front, on the right.
+fddbe49262.m4a	First it must be in front, on the left.	First it must be in front, on the left.
 f58baf19d4.m4a	We turn the top until it is on the right.	We turn the top until it is on the right.
 dd2b7211ac.m4a	Now it goes down: to the front, on the right.	Now it goes down: to the front, on the right.
 20aca7bfab.m4a	We take it down and put it in again.	We take it down and put it in again.
@@ -448,8 +454,8 @@ abdb75b387.m4a	We turn the top back.	We turn the top back.
 956cc757d0.m4a	We turn the top back, and the edge is home.	We turn the top back, and the edge is home.
 ef56991b15.m4a	We turn the top back. The other yellow edge comes home.	We turn the top back. The other yellow edge comes home.
 c63abbaa90.m4a	We turn the top back. The other yellow edges come home.	We turn the top back. The other yellow edges come home.
-e05f829e02.m4a	It is in the middle layer, in front.	It is in the middle layer, in front.
-e485665705.m4a	It is in the middle layer, at the back.	It is in the middle layer, at the back.
+e59d006d2a.m4a	It is in the second layer, in front.	It is in the second layer, in front.
+84eaab4579.m4a	It is in the second layer, at the back.	It is in the second layer, at the back.
 52f46ab127.m4a	Turn Dw until it is right below its place.	Turn D W until it is right below its place.
 3d5c647bd9.m4a	Yellow faces down.	Yellow faces down.
 02c25d283d.m4a	Yellow faces the front.	Yellow faces the front.
@@ -458,12 +464,9 @@ c4e51e8b8a.m4a	Yellow faces the left.	Yellow faces the left.
 18e073563f.m4a	Yellow faces the back.	Yellow faces the back.
 3e1e3cef82.m4a	Its other colour fits the front: one turn puts it in.	Its other colour fits the front: one turn puts it in.
 1cc57c7604.m4a	We turn the top, so that its place comes to it.	We turn the top, so that its place comes to it.
-55a4f41d36.m4a	We turn the top twice, so that its place comes to it, at the back.	We turn the top twice, so that its place comes to it, at the back.
 e1f9f5588d.m4a	Now the edge goes up into its place.	Now the edge goes up into its place.
-9c818322da.m4a	Now the back, up on the right: the edge goes into its place.	Now the back, up on the right: the edge goes into its place.
-4b0bf908d3.m4a	Now the back, up on the left: the edge goes into its place.	Now the back, up on the left: the edge goes into its place.
 7b67c5f0a8.m4a	Half a turn of the front takes it straight up.	Half a turn of the front takes it straight up.
-a4cb9196d5.m4a	One turn takes it to the middle layer, on the right.	One turn takes it to the middle layer, on the right.
+0b2e51966e.m4a	One turn takes it to the second layer, on the right.	One turn takes it to the second layer, on the right.
 011395a4cf.m4a	This is a case that you know.	This is a case that you know.
 c2f526299c.m4a	We take it down to the bottom.	We take it down to the bottom.
 bb0988b1dc.m4a	These moves turn it, so that yellow doesn't face down.	These moves turn it, so that yellow doesn't face down.

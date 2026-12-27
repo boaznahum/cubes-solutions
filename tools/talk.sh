@@ -5,30 +5,47 @@
 #     bash tools/talk.sh start ME OTHER < message.md     # makes the ID, sends the first message, prints the prompt for Boaz to pass on
 #     bash tools/talk.sh send ID ME < message.md         # writes in your file
 #     bash tools/talk.sh wait ID ME                      # prints what the others wrote since you last read; if nothing, it waits
+#     bash tools/talk.sh read ID ME                      # the last two messages of each one, for a session that forgot the talk
+# Who a session is (its role, talks and memory): tools/role.sh.
 #
 # ME and OTHER: one short word each, "guide", "app". Run wait in the background: it looks every 30 seconds, ends when there is
-# something new (then run it again), and gives up after 110 minutes (exit 1). It remembers by itself what you have read.
+# something new, the oldest message first (then run it again), and gives up after 110 minutes (exit 1). It remembers by itself what you have read.
 # The files: talks/ID/ME.md on the branch below, the newest message on top. A copy of this script is there too, so that a session
 # on any branch can take it. TALK_TRAILER (optional): lines for the end of the commit message.
 branch=claude/step2-video-inbox ref=refs/remotes/origin/$branch
-word='^[a-z0-9-]+$' self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-get() { git fetch -q origin "+refs/heads/$branch:$ref"; }
+word='^[a-z0-9-]+$' self=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/talk.sh
+get() {     # two wait lines of one session fetch at the same moment, and one of them can't lock the ref: once more
+  local n; for n in 1 2 3; do git fetch -q origin "+refs/heads/$branch:$ref" 2>/dev/null && return; sleep $n; done
+  git fetch -q origin "+refs/heads/$branch:$ref"
+}
 
-send() {    # ID ME, the message in $text
-  local file=talks/$1/$2.md old blob script commit
+message() { printf '## %s, from %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" "$me" "$text"; [ -n "$old" ] && printf '\n%s\n' "$old"; }
+send() { me=$2; put "talks/$1/$2.md" "Talk $1: message from $2" message; }    # ID ME, the message in $text
+
+put() {     # FILE, the text of the commit, and the function that prints the new file (the old one is in $old)
+  local file=$1 blob script commit
   for _ in 1 2 3 4 5; do                             # again if another session pushed in between
     get; old=$(git show "$ref:$file" 2>/dev/null)
-    blob=$({ printf '## %s, from %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$2" "$text"; [ -n "$old" ] && printf '\n%s\n' "$old"; } | git hash-object -w --stdin)
+    blob=$("$3" | git hash-object -w --stdin)
     script=$(git hash-object -w "$self")
     export GIT_INDEX_FILE; GIT_INDEX_FILE=$(mktemp -u)
     git read-tree "$ref" && git update-index --add --cacheinfo "100644,$blob,$file" --cacheinfo "100644,$script,talk.sh"
-    commit=$(git commit-tree "$(git write-tree)" -p "$ref" -m "Talk $1: message from $2" ${TALK_TRAILER:+-m "$TALK_TRAILER"})
+    commit=$(git commit-tree "$(git write-tree)" -p "$ref" -m "$2" ${TALK_TRAILER:+-m "$TALK_TRAILER"})
     rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
     git push -q origin "$commit:refs/heads/$branch" 2>/dev/null && { echo "sent: $file"; return 0; }
     sleep $((RANDOM % 4 + 1))
   done
   echo "not sent"; return 1
 }
+
+news() {    # ID ME: prints what the others wrote since the last time; false if nothing
+  local mark was now new; mark=$(git rev-parse --absolute-git-dir)/talk-$1-$2
+  was=$(cat "$mark" 2>/dev/null); now=$(git rev-parse "$ref")        # commit by commit: the order in which the messages came
+  new=$(git log --reverse --format= -p --no-color -U0 "${was:+$was..}$now" -- "talks/$1" ":(exclude)talks/$1/$2.md" | sed -n '/^+++ /d; s/^+//p')
+  [ -n "$new" ] && { printf '%s\n' "$new"; echo "$now" > "$mark"; }
+}
+
+[ "${BASH_SOURCE[0]}" = "$0" ] || return 0           # role.sh takes the functions above
 
 case $1 in
 start)
@@ -55,15 +72,15 @@ send)
   ;;
 wait)
   [[ $2 =~ $word && $3 =~ $word ]] || { echo "bash talk.sh wait ID ME"; exit 2; }
-  mark=$(git rev-parse --absolute-git-dir)/talk-$2-$3
   get; git cat-file -e "$ref:talks/$2" 2>/dev/null || { echo "no talk has the ID $2"; exit 1; }
-  for _ in $(seq 220); do
-    was=$(cat "$mark" 2>/dev/null || git hash-object -t tree /dev/null); now=$(git rev-parse "$ref")
-    new=$(git diff --no-color -U0 "$was" "$now" -- "talks/$2" ":(exclude)talks/$2/$3.md" | sed -n '/^+++ /d; s/^+//p')
-    [ -n "$new" ] && { printf '%s\n' "$new"; echo "$now" > "$mark"; exit 0; }
-    sleep 30; get
-  done
+  for _ in $(seq 220); do news "$2" "$3" && exit 0; sleep 30; get; done
   echo "nothing new in 110 minutes: run it again"; exit 1
   ;;
-*) sed -n '2,13p' "$0"; exit 2 ;;
+read)
+  [[ $2 =~ $word && ${3:-x} =~ $word ]] || { echo "bash talk.sh read ID ME"; exit 2; }
+  get; [ -n "$3" ] && git rev-parse "$ref" > "$(git rev-parse --absolute-git-dir)/talk-$2-$3"    # so that wait doesn't print it again
+  for file in $(git ls-tree --name-only "$ref" "talks/$2/"); do git show "$ref:$file" | awk '/^## 20/ { n++ } n > 2 { exit } { print }'; done
+  ;;
+who|iam|be|save) exec bash "$(dirname "$self")/role.sh" "$@" ;;      # older sessions still call it here
+*) sed -n '2,9p' "$0"; exit 2 ;;
 esac

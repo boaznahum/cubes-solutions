@@ -65,6 +65,7 @@ let shared = null;
 class Scene {
   constructor() {
     this.el = document.createElement('canvas');
+    this.el.addEventListener('webglcontextlost', () => document.dispatchEvent(new Event('picturelost')));
     const g = this.g = this.el.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
     if (!g) throw new Error("This browser can't draw the cube (no WebGL).");
     const p = g.createProgram();
@@ -93,7 +94,11 @@ class Scene {
     g.uniform4f(this.u.view, 2 * s / w, 2 * s / h, 2 * ox / w - 1, 1 - 2 * oy / h);
   }
 }
-export const scene = () => (shared = shared || new Scene());
+/** One for the whole page. A phone may take it away while the page is in the background: then a new one (Boaz, issue 100). Null: there is none now, ask again later. A browser that never had one: an error. */
+export function scene() {
+  if (shared && !shared.g.isContextLost()) return shared;
+  try { return shared = new Scene(); } catch (e) { if (!shared) throw e; return null; }
+}
 
 /** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the layer; t: {axis, layers, angle} while a layer turns. */
 export function solid(S, shown, marks, t) {

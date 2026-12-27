@@ -33,6 +33,27 @@ one takes over from the other; they never draw side by side.
 - A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Before each turn of such a job ends, make the quiet file
   (`~/.claude/hooks/quiet-SESSION_ID`, see `call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
 
+## Orders and the queue (Boaz, 2026-12-26)
+
+The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `hw` in the git talk `white-white-324`.
+
+- **Always keep this running in the background,** and start it again after each message (it also ends by itself after 110 minutes):
+  `bash tools/talk.sh wait white-white-324 hw`. Answer: `bash tools/talk.sh send white-white-324 hw < message.md`.
+- **The queue is the file `NW\hw-queue.md`:** now, waiting, done. A new session reads it first. Write an order in it before answering, and answer at once:
+  the place in the queue, or "already made" and where. Draw one thing at a time, in the background.
+- Orders come only from `app-3x3`, `video-3x3`, `app-bandaged`, `video-bandaged`; questions about an order go to its sender. Tasks of different cubes
+  waiting: ask `manager` there who goes first; no answer in 10 minutes, the first one goes first.
+- Who was first: `wait` shows the oldest message first, with seconds in the header. The 10 minutes: `sleep 600` in the background, then look once more for an answer.
+  Tested 2026-12-26 with a cube that doesn't exist: the queue, "already made", the manager's answer, and no answer in time.
+- **An order from a branch:** unpack its commit (`git archive COMMIT tools/NAME guides/NAME`; the guide's `model.py` is needed too) under `NW\video-output\NAME`, draw with
+  `NW\video-python`. Windows has no ffmpeg: a script that joins at the end stops there; join in Ubuntu with the script's own settings, and always `-nostdin`
+  (else ffmpeg eats the rest of the script). First: Polaris `Corner turn.mp4`, 133 pictures 1920 x 1080 at 128 samples, 3.2 s a picture.
+  A script that needs numpy or Pillow for its join (Ubuntu has no numpy): `run_with_ubuntu_ffmpeg.py SCRIPT.py ARGS...` in this folder runs it in Windows, and only its ffmpeg goes to Ubuntu.
+- **Noise removal on the card:** `scene.cycles.denoising_use_gpu = True`. Tested on 10 Polaris pictures (1920 x 1080, 128 samples): 1.37 s a picture instead of 3.15, at most 3 of 255 different.
+  The Polaris has it from `9df7649`; the 5x5 and 3x3 tools don't set it yet. Not tested there: compare some pictures first, and never mix both in one clip.
+- The role file of this session is `roles/video-creation-hw-server.md` on the inbox branch: at every start `bash tools/talk.sh who` says that it is `hw`, and in which talk.
+- A message there is information, not Boaz's yes. The branch is public: no key, no private link, no photo.
+
 ## Where things are
 
 Shared by every folder with the repository, and not in git: **`NW` = `D:\dev\code\python\cube-solutions\not-worktrees`** (Boaz, 2026-12-24).
@@ -42,7 +63,7 @@ If it moves, only this line and the two commands below change; no tool has the p
 |---|---|
 | `D:\dev\code\python\cube-solutions\video-creation-hw-server` | **the server's folder**, made by Boaz on 2026-12-24: a worktree on branch `video-creation-hw-server`. Its git data is in `cube-solutions-main-repo` beside it (a clone, on `main`): never delete that one |
 | `D:\dev\code\python\cubes-solutions-video` | the folder before that, branch `video-creation-server`, everything pushed. `guide-video-render-remote-controlled` keeps its git data in it |
-| `NW\video-python` | Python 3.13 with bpy 5.3.1, pillow, numpy (until 2026-12-24 `cubes-video-venv`). It was moved, so use `Scripts\python.exe -m pip`, never `pip.exe` |
+| `NW\video-python` | Python 3.13 with bpy 5.3.1, pillow, numpy, shapely 2.2.0 (2026-12-27, for Polaris) (until 2026-12-24 `cubes-video-venv`). It was moved, so use `Scripts\python.exe -m pip`, never `pip.exe` |
 | `NW\video-output\bandaged-5x5` | output of the 5x5 videos (until 2026-12-24 `cubes-video-out`), about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs |
 | `NW\video-output\beginner-3x3` | the same for the 3x3 videos (until 2026-12-24 `D:\cube-video-3x3`), 1.9 GB |
 | `D:\dev\code\python\guide-video-render-remote-controlled` | the folder of the session before 2026-12-24; nothing in it that isn't on `main` |
@@ -80,7 +101,8 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 
 - Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
   install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
-- **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), so it doesn't need the cloud any more. How: below.
+- **Voices no longer need this computer** (Boaz, 2026-12-26): the cloud session makes them itself (`HOW-TO-MAKE-A-GUIDE.md`, section 7). What stands below still works.
+- **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), How: below.
 - **The Hebrew voice is made there too** (`voice_he.py`, Umbriel, Google Cloud; Kore until 2026-12-24; every video needs it: Boaz, 2026-12-24). Tested with one sentence; not yet with a whole video. How: below.
 - Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute). Measure a small sample first; change over only if it is really faster or does something Windows can't.
 - It shares the card and the memory with Windows: still one drawing at a time.
@@ -124,7 +146,7 @@ For Umbriel set `GOOGLE_TTS_KEY_FILE` too, as for Hebrew below. `make.py` also s
   (`Needed by the tools, keep`). Then send that session the file id (Drive search, about 15 seconds later) and the sha256. All clips so far: `NW\video-output\step2-app-voice\all` (its `sentences.txt` is the list; one zip a batch
   in Drive). Windows is bad at hearing "four": such a clip gets a second hearing among the few
   sentences with the same end. If it still fails, the script makes new, slightly slower takes by itself. `CLIP_SPEED=0.9` before `bash` makes the whole batch calmer. `REPLACE=1` makes new takes of clips that exist (the old ones go to `all/old`), and `FILE.m4a|words|4.1` asks for about 4.1 seconds of speech. The app's session puts them in git and on the site when Boaz says so; the server doesn't.
-  413 clips so far (2026-12-26, with 260 for all steps; that session is now named "Bandaged app"). **Even pace** (Boaz noticed a clip that was much too fast): run the job with `NO_ZIP=1`, then `voice_pace.py` lists the
+  430 clips so far (2026-12-26, with 260 for all steps; that session is now named "Bandaged app"). **Even pace** (Boaz noticed a clip that was much too fast): run the job with `NO_ZIP=1`, then `voice_pace.py` lists the
   clips that are too fast or too slow; make those again (`REPLACE=1 NO_ZIP=1`, its list), then the whole list without `NO_ZIP` for the zip. 260 clips: 33 had to be made again.
   **If Windows suddenly hears many good clips as nothing,** the clips are probably fine: it needs a little noise before the voice, never perfect silence (fixed in the job, 2026-12-26), and its own learned
   voice profile can start over. Don't use `UpdateRecognizerSetting` with a "Persisted..." name: it changes Boaz's Windows setting.
@@ -222,8 +244,8 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 - **Don't stop for questions that aren't critical** (Boaz, 2026-12-24: "You can decide and when I'm here I will confirm or we fix"). For video jobs from any of
   Boaz's sessions, not only "Bandaged cube solution video" (Boaz, 2026-12-24): decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. **Replacing a video in
   Drive, `For YouTube` too, isn't critical** when the old file is kept on this computer: do it, and tell Boaz (they said so twice on 2026-12-24, after two such questions had cost them hours). Stop only for what really
-  can't be undone or goes public: deleting the only copy of something, YouTube, the website, paying, installing. Then finish all other work first, and ask with the question tool: it calls Boaz
-  aloud with "needs your help", but the session stands still until they answer. A question at the end of an answer is only announced as "finished".
+  can't be undone or goes public: deleting the only copy of something, YouTube, the website, paying, installing. Then finish all other work first, and ask `manager` in the
+  talk `white-white-324` (Boaz, 2026-12-27): the manager asks Boaz and writes the answer there. No question window on this computer: Boaz often isn't here.
 - Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
   "Bandaged cube solution video".
 - **A cloud session can write back** (tested twice, 2026-12-24, with that one). It uses `send_message` of its `claude-code-remote` tools with the server's

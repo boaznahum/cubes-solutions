@@ -1,0 +1,11 @@
+// All the times of the guiding, in one place (Boaz, issue 96): those of all apps, ../../shared/pace.js, and here the ones that are other or only in this app. Thousandths of a second.
+import { pace } from '../../shared/pace.js';
+export const { PACE, timeFor } = pace({
+  beforeMoves: 2000,      // the pause before the moves, or before the answer of a case: time to find the outlined tiles on the cube
+  nextPage: 700,          // the pause before a page that comes by itself
+  outline: 2000,          // the outlines come
+  // only in this app
+  afterCase: 1200,        // the answer of a case, before the next case
+  soonOutline: 700,       // outlines that come without a sentence
+  flash: 650,             // one flash of an outline
+});

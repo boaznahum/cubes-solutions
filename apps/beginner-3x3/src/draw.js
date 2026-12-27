@@ -1,5 +1,6 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating next to it, outlines that fade, flash and
 // turn with their piece. marks: [{at: 'UF', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
+import { PACE } from './pace.js';
 import { T } from './words.js';
 import { arrow, drawn } from './arrows.js';
 /** The first n points of an arrow that grows; with two heads it grows from its middle to both sides. */
@@ -24,9 +25,13 @@ export const carried = (marks, move) => marks.map(m => {
   return m.away ? { ...m, at: m.home, home: null, away: null } : { ...m, at, home: m.at, away: move[0] };
 });
 
+/** The big cubes of the page: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). */
+const big = new Map(), again = () => { if (!document.hidden) for (const [el, d] of big) if (!el.isConnected) big.delete(el); else if (d.last && el.clientWidth) d.show(...d.last); };
+const listen = () => { document.addEventListener('picturelost', again); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); };      // with the first cube: guide.js is also used without a page
+
 export class Drawing {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
-  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; }
+  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; if (!small) { listen(); big.set(canvas, this); } }
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
@@ -50,8 +55,10 @@ export class Drawing {
 
   /** this.matters(piece, colour, square) = false: that square is drawn grey. A piece keeps its colour or its grey when it moves. */
   show(cube, marks = [], turning) {
+    this.last = [cube, marks, turning];
+    const S = scene(); if (!S) return;                                // no picture to be had now: what was drawn last stays
     this.size();
-    const { width: w, height: h } = this.el, g = this.g, S = scene();
+    const { width: w, height: h } = this.el, g = this.g;
     const grey = {};
     if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); }
     const shown = id => (grey[id] ? 'grey' : cube.colours[id]);
@@ -67,7 +74,7 @@ export class Drawing {
     for (const [t, p] of [['left', [-1.5 - OUT, 1.86, -.36]], ['back', [-.36, 1.86, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]]) g.fillText(T(t), ...this.at(p));
   }
   stop() { this.run++; }
-  rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun
+  rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun (pace.js)
   /** How much of ms is over, 0 to 1. */
   clock(ms) { let f = 0, t = performance.now(); return () => { const now = performance.now(); f = Math.min(1, f + (now - t) * this.rate / ms); t = now; return f; }; }
 
@@ -100,7 +107,7 @@ export class Drawing {
     const run = ++this.run;
     let c = cube.copy();
     for (const m of moves) {
-      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, over = this.clock((k === 2 ? 1300 : 850) / speed);
+      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, over = this.clock((k === 2 ? PACE.halfTurn : PACE.turn) / speed);
       while (true) {
         const f = over();
         if (run !== this.run) return false;
@@ -110,7 +117,7 @@ export class Drawing {
       }
       c = c.copy().turn(m); marks = carried(marks, m);
       this.show(c, marks);
-      await new Promise(r => setTimeout(r, 260 / this.rate));
+      await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate));
       if (run !== this.run) return false;
     }
     return true;

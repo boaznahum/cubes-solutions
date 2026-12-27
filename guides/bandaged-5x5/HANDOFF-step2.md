@@ -19,7 +19,7 @@ The step 2 video and the full video still show the older marks, titles and texts
 
 **Only real cubes in the tests (Boaz, 2026-12-23: "stop create fake cubes").** The watcher's run on 9655ced: 17,000 of 17,000 cubes finished. `step2_every_way.py` (and the searches `step2_more_greens.py`, `step2_way_out.py`) now look only at ways the solved cube can reach: 3,786,730. `step2_real_cubes.py PAGE STARTS` tests that list itself (a minute): none of 194,497 sequences leads out of it, and 8000 of 8000 scrambled cubes are in it; run it when `SPREAD` changes. Result for the page: from every real position it finishes, whichever case the reader picks, except **4**: all 8 tiles down, 4 lying across and 4 flat (white or yellow), no case fits; about 1 cube in 300,000 (estimate).
 
-**Ranks (Boaz said yes, 2026-12-23):** case 5 "backup"; common "about 1 cube in 3 or more", very rare "fewer than 1 in 200".
+**Ranks (Boaz said yes, 2026-12-23):** case 5 "backup"; common "about 1 cube in 4 or more" (it was 3 until 2026-12-26: since the cases have their new order, 7 and 8 come up on about 1 cube in 4), very rare "fewer than 1 in 200".
 
 **New case 11 (Boaz said yes, 2026-12-23), instead of the old one:** a tile lying across, `Lw2 Dw2 Lw Dw2 Lw2` / mirror (the moves of case 9), grey, no free slot and no red. No real position is left without a case or with a circle, and still 11 cases. It must stay grey: in blue a circle is possible in 72 ways. The 4 positions above (for the page before this) are closed by it. The page: `step2_human_page.py OUTDIR`; the robot that plays it with nothing else: `step2_robot.py`. The big run is the watcher's: `step2_robot.py PAGE.html new SEED N OUT.txt`.
 

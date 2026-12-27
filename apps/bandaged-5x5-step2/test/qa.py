@@ -40,7 +40,7 @@ def on_site(f, method="GET"):
 def version():
     """(mark of the files on the site, files here that differ from them)"""
     ours = [f for f in git("ls-files", NAME).split("\n") if (f.count("/") == 2 and f.endswith((".html", ".css", "cubes.json"))) or f.startswith(NAME + "/src/") or f.endswith("/index.json")]
-    files = ours + GUIDE
+    files = ours + GUIDE + [f for f in git("ls-files", "apps/shared").split("\n") if f.count("/") == 2 and f.endswith(".js")]
     with ThreadPoolExecutor(8) as pool:
         got = dict(zip(files, pool.map(on_site, files)))
     return hashlib.sha1(b"".join(hashlib.sha1(got[f]).digest() for f in files)).hexdigest()[:12], [f for f in files if open(os.path.join(ROOT, f), "rb").read() != got[f]]
@@ -56,7 +56,7 @@ def clips():
 
 
 NODE = "node test/"
-SITE_TESTS = {**{f"the comments, on the site, part {k} of 3": f"PART={k} {NODE}comments.cjs live issues" for k in (1, 2, 3)}, "the site on four screens": NODE + "live.cjs", "every ready cube, step by step, on the site": "PART=1 " + NODE + "steps.cjs live", "every ready cube, advanced, on the site": "PART=2 " + NODE + "steps.cjs live", "reloads and lost, on the site": "PART=3 " + NODE + "steps.cjs live", "the voice clips on the site": clips}
+SITE_TESTS = {**{f"the comments, on the site, part {k} of 5": f"PART={k} {NODE}comments.cjs live issues" for k in range(1, 6)}, "the site on four screens": NODE + "live.cjs", "every ready cube, step by step, on the site": "PART=1 " + NODE + "steps.cjs live", "every ready cube, advanced, on the site": "PART=2 " + NODE + "steps.cjs live", "reloads and lost, on the site": "PART=3 " + NODE + "steps.cjs live", "the voice clips on the site": clips}
 if PHOTOS:
     SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS} live"
 # the longest first. STEPS: the solution of each step of the guide, on random cubes, and is that test strict?
@@ -70,15 +70,16 @@ STEPS = {"step 2: stress": "python3 test/stress.py qa 300", "step 2: stress is s
          "step 5: stress": "python3 test/stress5.py qa 100", "step 5: stress is strict": "python3 test/stress5.py broken",
          "step 6: stress": "python3 test/stress6.py qa 100", "step 6: stress is strict": "python3 test/stress6.py broken",
          "step 5: every sentence is true": "node test/words5.mjs 60", "step 5: the check of the sentences is strict": "node test/words5.mjs broken",
-         "step 1: stress": "python3 test/stress1.py qa 40", "step 1: stress is strict": "python3 test/stress1.py broken", "step 1: every sentence is true": "python3 build/bank.py later qa 16 0 | node test/words1.mjs", "step 1: the check of the sentences is strict": "python3 build/bank.py later qa 16 0 | node test/words1.mjs broken", "the other way, some 600 changes": "PART=0 node test/ways.mjs", "the other way, the other half": "PART=1 node test/ways.mjs"}
+         "step 1: stress": "python3 test/stress1.py qa 40", "every sentence has its clip": "python3 build/bank.py later qa 25 0 | node test/voice_all.mjs", "every sentence has its clip: strict": "node test/voice_all.mjs broken < /dev/null", "step 1: stress is strict": "python3 test/stress1.py broken", "step 1: every sentence is true": "python3 build/bank.py later qa 16 0 | node test/words1.mjs", "step 1: the check of the sentences is strict": "python3 build/bank.py later qa 16 0 | node test/words1.mjs broken", "the other way, some 600 changes": "PART=0 node test/ways.mjs", "the other way, the other half": "PART=1 node test/ways.mjs"}
 TESTS = {"photos, question, cube: back and forward": NODE + "ways_back.cjs", "the other way, as a reader": NODE + "ways.cjs", "one voice": NODE + "one_voice.cjs", "page, a case, the last cube": "PART=2 " + NODE + "browser.cjs", "lost": NODE + "lost.mjs", "seven screen sizes": NODE + "list.cjs", "the cube never moves": NODE + "heights.cjs", "which one is your cube": NODE + "which.cjs", "my cubes": NODE + "mine.cjs", "a colour put right": NODE + "mend.cjs", "to the next step": NODE + "skip.cjs", "speaker, camera": NODE + "sound.cjs", "Hebrew page": NODE + "hebrew.cjs",
          "page, lost": "PART=1 " + NODE + "browser.cjs", "page, advanced, reload": "PART=3 " + NODE + "browser.cjs", "page, steps 3 and 4": "PART=6 " + NODE + "browser.cjs", "page, steps 5 and 6": "PART=7 " + NODE + "browser.cjs", "page, clips that fail": "PART=5 " + NODE + "browser.cjs", **STEPS, "update": NODE + "update.cjs",
-         "photos any way round": "node test/ways_round.mjs 60", "guide's words": NODE + "page.mjs", "ready cubes": NODE + "bank.mjs", "cube = model": "python3 test/cube_model.py", "Hebrew words": NODE + "hebrew.mjs", "common page for all apps": "python3 ../../tools/app-page-check.py"}
+         "photos any way round": "node test/ways_round.mjs 60",
+         "a layer turned between two photos": "node test/turned_between.mjs 40", "sub-steps": "node test/substeps.mjs", "the 3x3 flashes in cyan": NODE + "flash.cjs", "voice off: the text rolls, the pace": NODE + "pace.cjs", ">>, step by step": NODE + "fast.cjs learn", ">>, advanced": NODE + "fast.cjs quick", "guide's words": NODE + "page.mjs", "ready cubes": NODE + "bank.mjs", "cube = model": "python3 test/cube_model.py", "Hebrew words": NODE + "hebrew.mjs", "common page for all apps": "python3 ../../tools/app-page-check.py"}
 if PHOTOS:
     real = sorted(glob.glob(os.path.join(PHOTOS, "real", "*")))
     TESTS = {"stickers moved": f"node test/stickers.mjs {PHOTOS}/faces.json 6", **({"page, real photos": "PART=4 " + NODE + "browser.cjs '' " + " ".join(f"{real[-1]}/{k}.jpg" for k in range(1, 7))} if real else {}), **TESTS}
-ALONE = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets"} if PHOTOS else {}      # it uses the whole computer
-NO_TEST = {"site.cjs", "lit_shots.cjs", "talk_shot.cjs", "slot_shots.cjs", "save_shots.cjs", "step1_shots.cjs", "arrow_shots.cjs", "reading_shots.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "ask6.mjs", "ask1.mjs", "buttons.cjs", "analyse_shots.cjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py", "look.cjs"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
+ALONE = {"all photo sets": f"python3 test/photos.py {PHOTOS} sets", "reflections on the stickers": f"python3 test/photos.py {PHOTOS} shine"} if PHOTOS else {}      # it uses the whole computer
+NO_TEST = {"pages_shots.cjs", "words_of.mjs", "site.cjs", "drawn_shots.cjs", "fast_shots.cjs", "parts6_shots.cjs", "three_shots.cjs", "pace_look.cjs", "safe_shots.cjs", "lit_shots.cjs", "talk_shot.cjs", "slot_shots.cjs", "save_shots.cjs", "step1_shots.cjs", "arrow_shots.cjs", "reading_shots.cjs", "ask.mjs", "ask34.mjs", "ask5.mjs", "ask6.mjs", "ask1.mjs", "buttons.cjs", "analyse_shots.cjs", "real_set.py", "qa.py", "turning.cjs", "hebrew_shots.cjs", "light.mjs", "squares.mjs", "crude_fixes.py", "look.cjs"}      # helpers, pictures for the eye, measurements; light.mjs runs in photos.py
 
 
 def run(a):
@@ -88,7 +89,7 @@ def run(a):
         if callable(cmd):
             code, out = cmd()
         else:
-            r = subprocess.run(cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=300)
+            r = subprocess.run(cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=600)
             code, out = r.returncode, r.stdout + r.stderr
     except Exception as e:  # noqa: BLE001  (a test that can't run is a wrong test, the others go on)
         code, out = 1, f"WRONG: {e}"

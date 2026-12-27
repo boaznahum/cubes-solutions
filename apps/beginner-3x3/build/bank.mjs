@@ -16,7 +16,8 @@ for (const [k, [stage, name]] of [...NAMES.entries()].reverse()) {              
   const best = some.map(x => [[...used(x[1])].filter(c => !seen.has(c)).reduce((n, c) => n + (c.startsWith('cross-in') ? 3 : 1), 0), x]).sort((a, b) => b[0] - a[0])[0][1];
   used(best[1]).forEach(c => seen.add(c)); list[k] = { name, colours: packed(best[0]) };
 }
-const miss = cases.filter(c => c.moves.length > 1 && !seen.has(id(c)) || c.moves.length === 1 && !seen.has(id(c)) && c.case !== 'cross-up');
+// (cross-turn: the beginner's way for two of the cross-in cases, the same edges)
+const miss = cases.filter(c => c.case !== 'cross-turn').filter(c => c.moves.length > 1 && !seen.has(id(c)) || c.moves.length === 1 && !seen.has(id(c)) && c.case !== 'cross-up');
 console.log(`${list.length} cubes, ${seen.size} cases used, not used: ${miss.map(id).join(' | ') || 'none'}`);
 if (process.argv[2] !== 'check') fs.writeFileSync(new URL('../cubes.json', import.meta.url), JSON.stringify(list, null, 1) + '\n');
 process.exit(miss.length ? 1 : 0);

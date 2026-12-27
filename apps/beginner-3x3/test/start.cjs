@@ -14,7 +14,7 @@ server.listen(0, async () => {
     const p = await (await b.newContext(devices['iPhone 13'])).newPage(), name = `${NAME[base]} ${stage === 'middle' ? 'layer' : 'cross'}`, ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${name}: ${what}`); if (!is) bad++; };
     p.on('pageerror', e => ok(false, e.message));
     const open = async part => { await p.goto(url); await p.evaluate(t => { localStorage.clear(); localStorage.setItem('beginner-3x3', t); }, JSON.stringify({ parts: [{ colours: made(stage, base), open: null, cut: 0, ...part }], from: 'photos', at: 0, look: '', sound: false })); await p.reload(); await p.click('#mine'); await p.locator('#mineList .pick').first().click(); await p.waitForSelector('#guide:not([hidden])'); };
-    const heard = async () => { const all = new Set(); for (let k = 0; k < 400; k++) { all.add(await p.textContent('#subtitle')); if (!(await p.locator('#next').isDisabled())) break; await p.waitForTimeout(50); } return [...all].join(' '); };
+    const heard = async () => { const all = new Set(); for (let k = 0; k < 400; k++) { all.add(await p.textContent('#subtitle')); if (await p.locator('#pause').getAttribute('aria-label') === 'Repeat') break;      /* the page is over; without the voice Next is on at any moment (#95) */ await p.waitForTimeout(50); } return [...all].join(' '); };
     const next = async () => { await p.click('#next'); await p.waitForTimeout(150); }, way = w => p.click(`[data-way=${w}]`);
     if (part === 1) {
     await open({ way: 'beginner', base: 'W' }); ok(!/done already\. We start/.test(await heard()), 'Beginner says nothing of it'); await next(); ok(/Step 1/.test(await p.textContent('#where')), 'Beginner: step 1');

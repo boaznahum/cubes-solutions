@@ -7,12 +7,13 @@ import { moved, spot, yellowLayer } from './cube.js';
 import { simple } from './page.js';
 import { NAMES } from './assemble.js';
 import { SAY34, SAY_Y } from './guide34.js';
-import { SAY5, solved5 } from './guide5.js';
+import { FIRST, SECOND } from './layers.js';
+import { SAY5, open3, solved5 } from './guide5.js';
 
 const ORDER = 'BRGO', NUMBER = ['', 'One', 'Two', 'Three'];
 export const SAY1 = {
-  first1: "The yellow layer isn't done yet, so we begin with step 1.",
-  nine1: 'Look only at nine squares of each face.',
+  first1: `The ${FIRST}, isn't done yet, so we begin with step 1.`,
+  layer1: { first: `Now its ${FIRST}.`, edges1: 'First its cross.', corners1: 'Then its corners.' },
   stage1: { cross: 'First a yellow cross on top.', corners: 'Now the yellow corners.' },
   aim1: { cross: 'The goal: four yellow edges on top, and each also fits the centre below it.', corners: 'The goal: yellow on top, and both sides fit their centres.' },
   already1: { cross: 'The yellow cross is done already.', corners: 'The yellow corners are done already.' },
@@ -23,23 +24,22 @@ export const SAY1 = {
   topWrong: 'It is on top, but not in its place.',
   topTurned: 'It is in its place, but turned the wrong way.',
   stuckFront1: 'First it must be in front, on the right.',
+  frontLeft1: 'First it must be in front, on the left.',
   // the cross
   toRight: 'We turn the top until it is on the right.',
   down1: 'Now it goes down: to the front, on the right.',
   again1: 'We take it down and put it in again.',
   topBack: { none: 'We turn the top back.', it: 'We turn the top back, and the edge is home.', one: 'We turn the top back. The other yellow edge comes home.', all: 'We turn the top back. The other yellow edges come home.' },
-  inFront: 'It is in the middle layer, in front.',
-  atBack: 'It is in the middle layer, at the back.',
+  inFront: `It is in the ${SECOND}, in front.`,
+  atBack: `It is in the ${SECOND}, at the back.`,
   atBottom: 'It is at the bottom.',
   under: 'Turn Dw until it is right below its place.',
   faces1: { D: 'Yellow faces down.', F: 'Yellow faces the front.', R: 'Yellow faces the right.', L: 'Yellow faces the left.', B: 'Yellow faces the back.' },
   fitsFront: 'Its other colour fits the front: one turn puts it in.',
   comes: 'We turn the top, so that its place comes to it.',
-  comesBack: 'We turn the top twice, so that its place comes to it, at the back.',
   up1: 'Now the edge goes up into its place.',
-  upBack1: { Bw: 'Now the back, up on the right: the edge goes into its place.', "Bw'": 'Now the back, up on the left: the edge goes into its place.' },
   straight: 'Half a turn of the front takes it straight up.',
-  toSide: 'One turn takes it to the middle layer, on the right.',
+  toSide: `One turn takes it to the ${SECOND}, on the right.`,
   known1: 'This is a case that you know.',
   // the corners
   takeOut: 'We take it down to the bottom.',
@@ -60,15 +60,15 @@ export function part1({ cube, step: add, next, slow, later, known }) {
   const square = at => spot(at, at[0]), road = (at, to) => [...(to && to !== at ? [{ place: square(to), colour: 'cyan' }] : []), { place: square(at), colour: 'orange' }];
   const why = (...l) => (slow() ? l.flat().filter(Boolean) : []), ride = (marks, moves) => marks.map(m => ({ ...m, place: after(m.place, moves) }));
   /** After a turn of the layers below, the place on top stays where it is. */
-  const carry = (marks, moves) => marks.map(m => (m.colour === 'cyan' ? { ...m, place: after(m.place, moves.filter(x => x[0] === 'U')) } : { ...m, place: after(m.place, moves) }));
+  const carry = (marks, moves) => marks.map(m => (m.colour === 'cyan' ? { ...m, place: after(m.place, moves.filter(x => 'Uy'.includes(x[0]))) } : { ...m, place: after(m.place, moves) }));
   const legend = { text: 'Orange: the piece. Cyan: where it goes.' }, right = name => GOAL[name].filter(at => [...at].every(f => see(at, f) === see(f, f))).length;
   let stage = null;
   const step = s => add({ part: 1, pale: stage ? stage + '1' : 'all', ...s, place: { part: 1, stage: stage && stage + '1', ...s.place } });
-  const turns = (moves, marks) => moves.map(move => { const along = marks; marks = carry(marks, [move]); return { move, say: `${move}.`, along }; });
+  const turns = (moves, marks) => moves.map(move => { const along = marks; marks = carry(marks, [move]); return { move, say: SAY_Y[move] || `${move}.`, along, ...(move[0] === 'y' && { arrows: [['turn', move]] }) }; });
   const whole = (moves, marks) => moves.map(move => ({ move, say: SAY_Y[move], along: marks }));
 
   next();
-  step({ title: 'Step 1', acts: [SAY34.part[1], S.nine1, SAY5.which, ...why(SAY5.pale), ...why(SAY5.like)] });
+  step({ opens: 1, title: 'Step 1, 3x3: the first layer', acts: [SAY34.part[1], ...open3(cube, 1, slow(), Object.entries(S.layer1).map(([part, say]) => ({ say, lit: 'lit-' + part })))] });
   if (!canSolve(cube, later, rules())) { step({ title: 'Some squares are not right', acts: [SAY5.odd], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true }); return false; }
   for (const name of STAGES1) {
     stage = name; next();
@@ -119,13 +119,18 @@ export function part1({ cube, step: add, next, slow, later, known }) {
   }
   /** The top turns so that the place comes to the edge, the edge goes in, the top goes back. */
   function cross(what, hit, now, marks, lines) {
-    const others = right('cross'), back = it => (others ? S.topBack[others === 1 ? 'one' : 'all'] : S.topBack[it ? 'it' : 'none']);
+    // the other yellow edges that are home when the top is back: also one that comes home by luck (#122)
+    const end = eyes(cube.copy().turn([...hit.before, ...hit.moves, ...hit.after].join(' '))), others = GOAL.cross.filter(at => [...at].every(f => end(at, f) === end(f, f)) && [...at].map(f => end(at, f)).sort().join('') !== hit.piece).length, back = it => (others ? S.topBack[others === 1 ? 'one' : 'all'] : S.topBack[it ? 'it' : 'none']);
     if (hit.rule.case === 'cross-out') {
       const reasons = hit.at === hit.to ? [S.topTurned, S.again1] : [S.topWrong], [there] = hit.before, [home] = hit.after;
       return thoughts('out ' + hit.at, [...(there ? [[there, [...reasons, S.toRight]]] : []), [hit.moves[0], [...(there ? [] : reasons), S.down1]], ...(home ? [[home, [back(false)]]] : [])], marks, lines);
     }
     const { at, shows, moves, parts } = hit.rule, side = shows.split(' ')[1], where = now.last ? null : at === 'DF' ? S.atBottom : at[0] === 'B' ? S.atBack : S.inFront;
-    const row = ([there, into, home], lead) => [[there, [...lead, there === 'Uw2' ? S.comesBack : S.comes]], [into, [S.upBack1[into] || S.up1]], [home, [back(true)]]];
+    const row = ([there, into, home], lead) => [[there, [...lead, S.comes]], [into, [S.up1]], [home, [back(true)]]];
+    if (parts.length === 3) {                                         // at the back, step by step: the whole cube turns, so that the edge is in front, and back at the end (#102)
+      const [[there], three, [home]] = parts;
+      return thoughts('in ' + at + side, [[there, [where, S.faces1[side], at === 'BR' ? S.stuckFront1 : S.frontLeft1]], ...row(three, [S.faces1.F]), [home, []]], marks, lines);
+    }
     if (parts.length === 2) {                                         // to the front right first; from there it is the case of that place
       if (!slow()) return thoughts('in ' + at + side, moves.map(m => [m, []]), marks, lines);
       return thoughts('in FRF', row(parts[1], [S.faces1.F]), thoughts('side', [[moves[0], [where, S.faces1[side], S.toSide]]], marks, lines, false), lines);

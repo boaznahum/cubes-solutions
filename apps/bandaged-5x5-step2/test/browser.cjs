@@ -75,7 +75,7 @@ const server = http.createServer((q, r) => {
     // a case: its name while its outlines fade in, time to look, then the answer; and Pause holds it, Go on says the sentence again
     await choose(1);
     for (let i = 0; i < 60 && !(await p.locator('#lines li[hidden]').count()); i++) await next();
-    await p.evaluate(() => { window.told = []; window.fades = []; const g = document.querySelector('#cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(g, 'globalAlpha', { get() { return alpha.get.call(g); }, set(v) { if (v > 0 && v < 1 && v !== .3) window.fades.push([performance.now(), v]); alpha.set.call(g, v); } }); const s = document.querySelector('#subtitle'), note = () => window.told.push([Math.round(performance.now()), s.textContent, document.querySelectorAll('#lines li:not([hidden])').length]); new MutationObserver(note).observe(s, { childList: true }); });
+    await p.evaluate(() => { window.told = []; window.fades = []; /* the white rim of each outline */ const put = WebGL2RenderingContext.prototype.uniform4f; WebGL2RenderingContext.prototype.uniform4f = function (at, ...v) { if (v[0] === 1 && v[1] === 1 && v[2] === 1 && v[3] > 0 && v[3] < 1) window.fades.push([performance.now(), v[3]]); return put.call(this, at, ...v); }; const s = document.querySelector('#subtitle'), note = () => window.told.push([Math.round(performance.now()), s.textContent, document.querySelectorAll('#lines li:not([hidden])').length]); new MutationObserver(note).observe(s, { childList: true }); });
     await p.click('#pause'); const label = await p.textContent('#pause'), open = await p.locator('#next').isEnabled(); await p.waitForTimeout(1500); const quiet = await p.evaluate(() => window.told.length); await p.click('#pause');
     if (label !== 'Go on' || quiet || !open || await p.locator('#next').isEnabled()) errors.push(`pause: ${label}, ${quiet} sentences while paused`);
     await p.waitForFunction(() => window.told.filter(t => t[1].startsWith('Look at case')).length && document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 60000 });
@@ -97,8 +97,8 @@ const server = http.createServer((q, r) => {
   for (const half of ['6', '7']) if (await part(half)) {
     // steps 3 to 6: a cube that starts there; the piece and its place are outlined, a case is explained once and flows after that
     const names = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).map(c => c.name)), wait = async ms => { await p.waitForFunction(() => document.querySelector('#pause').textContent === 'Repeat', null, { timeout: 90000 }); await p.waitForTimeout(ms); };
-    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4'], ['Step 5: nearly every case', 'Step 5'], ['Step 6: with two swapped halves', 'Step 6']].filter(([, s]) => (s < 'Step 5') === (half === '6'))) {
-      const n = first.slice(-1); await choose(names.indexOf(name)); await next(); if (await p.textContent('#title') !== first) errors.push(`${name} starts with ${await p.textContent('#title')}`);
+    for (const [name, first] of [['Step 3: four times', 'Step 3'], ['Step 4: all seven cases', 'Step 4'], ['Step 5: nearly every case', 'Step 5: back to the 3x3'], ['Step 6: with two swapped halves', 'Step 6']].filter(([, s]) => (s < 'Step 5') === (half === '6'))) {
+      const n = first[5]; await choose(names.indexOf(name)); await next(); if (await p.textContent('#title') !== first) errors.push(`${name} starts with ${await p.textContent('#title')}`);
       await wait(100); await shot(`E-step${n}-start`); const big = {}; let k = 0;
       while (await p.textContent('#title') !== `Step ${n} is done`) {
         if (++k > 300) throw new Error('no end of step ' + n);

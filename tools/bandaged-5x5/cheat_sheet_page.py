@@ -26,6 +26,9 @@ import model as M  # noqa: E402
 page = open(os.path.join(GUIDE, "index.html")).read()
 SHEET = os.path.join(GUIDE, "cheat-sheet.html")
 sheet = open(SHEET).read()
+# at every picture whose moves use one of these (Boaz, 2026-12-26: remind in the cheat sheets where they are used)
+MIDDLE = {"M": "<code>M</code> = middle column, like <code>L</code>", "E": "<code>E</code> = middle row, like <code>D</code>",
+          "S": "<code>S</code> = middle layer behind <code>f</code>, like <code>F</code>"}
 
 
 def between(a, b):
@@ -39,6 +42,10 @@ def figures(html):
         if re.search(r'src="img/goal', f):
             continue
         f = re.sub(r' data-[a-z]+="[^"]*"', "", f)     # the guide's copyable ids and the robot's data: clutter on a sheet
+        moves = " ".join(re.findall(r"<code>([^<]*)</code>", f)).split()
+        for letter, says in MIDDLE.items():
+            if any(mv.rstrip("'2") == letter for mv in moves):
+                f = f.replace("</figcaption>", f"<br><strong>{says}</strong></figcaption>")
         out.append(re.sub(r"<figure[^>]*>", "<figure>", f, count=1))
     return out
 

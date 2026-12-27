@@ -1,6 +1,6 @@
 """The Hebrew clips of this app: one sound file for each line FILE.m4a|words of a list. Umbriel, made with tools/bandaged-5x5/video/voice_he.py's connection.
 
-    python3 build/voice_he_clips.py LIST.txt OUTDIR      # on Boaz's computer in WSL, with PYTHONPATH, FFMPEG and GOOGLE_TTS_KEY_FILE as for voice_he.py
+    python3 build/voice_he_clips.py LIST.txt OUTDIR      # in the cloud environment as it is (it has the key); on Boaz's computer in WSL, with PYTHONPATH, FFMPEG and GOOGLE_TTS_KEY_FILE as for voice_he.py
 
 AAC, mono, 48 kbit/s, silence at the ends cut to 0.1 s, as the English clips (voice_clips.py). A file that is there already is kept: delete it for a new take.
 A take that is clipped (loudness at the maximum) is made again, a little slower each time. CLIP_SPEED=0.9 speaks slower.

@@ -55,6 +55,10 @@ First `git status -sb`, `git fetch origin`, and if nothing is unsaved `git merge
 
 ## 5. Can others reach you?
 
+**Listen to the git inbox** (Boaz, 2026-12-26): `bash tools/talk.sh wait white-white-324 hw`, always in the background; read what is new, answer with `bash tools/talk.sh send white-white-324 hw < message.md`, start `wait` again. Direct messages to you are blocked. Orders come from the App and Video sessions of each cube.
+
+**You keep the queue** (Boaz, 2026-12-26), in a file on this computer, not in the inbox. Take each order at once and answer at once: its place in the queue, or "already made" and where. Never the same thing twice. One drawing at a time, in the background, so that you go on reading. **More than one task in the queue, of different cubes?** Ask `manager` in that talk who goes first, with the tasks and how long each takes; it asks Boaz. No answer after 10 minutes: the first one in the queue. Any other question goes to the session that sent the order. More: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube".
+
 `ListAgents`, then send one session a short message with `SendMessage`: that the video server is ready, its name, and please answer. Best is
 "Bandaged cube solution video" (cloud), or the session Boaz names. Ask once; don't wait for it or ask again. No answer proves nothing: a
 cloud session can often not write back to a computer. Then Boaz can test it by asking another session to write to `video-creation-hw-server`.

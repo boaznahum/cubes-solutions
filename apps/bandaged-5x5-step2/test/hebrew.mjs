@@ -37,8 +37,8 @@ for (const t of texts) {
   const h = hebrew(t);
   if (missing.has(t)) wrong('no Hebrew', t);
   else if (/undefined|null|NaN/.test(h)) wrong('broken', `${t} -> ${h}`);
-  else if (/[A-Za-z]{2,}/.test(h.replace(/(?<![A-Za-z])[UDFBLR]w(?![A-Za-z])|JPG|PNG|a\.heic/g, '')) && !/\d/.test(t)) wrong('English left', `${t} -> ${h}`);
-  if (/[A-Za-z]/.test(spokenHe(h)) && !/JPG|heic|5x5|שלב 6[abc]/.test(h)) wrong('not spoken in Hebrew', `${t} -> ${spokenHe(h)}`);
+  else if (/[A-Za-z]{2,}/.test(h.replace(/(?<![A-Za-z])[UDFBLR]w(?![A-Za-z])|JPG|PNG|GitHub|a\.heic/g, '')) && !/\d/.test(t)) wrong('English left', `${t} -> ${h}`);
+  if (/[A-Za-z]/.test(spokenHe(h)) && !/JPG|heic|GitHub|5x5|שלב 6[abc]/.test(h)) wrong('not spoken in Hebrew', `${t} -> ${spokenHe(h)}`);
   if (/(?<!\u2066[^\u2069]*)['](?=\W|$)/.test(show(t)) && /[UDFBLRudfblry]'/.test(show(t).replace(/\u2066[^\u2069]*\u2069/g, ''))) wrong('a move can turn round', show(t));
 }
 console.log(`${texts.size} texts, ${bad} without good Hebrew`);

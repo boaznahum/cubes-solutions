@@ -1,7 +1,7 @@
 // Boaz's three simple rules (2026-12-25) in what the reader gets: the finished steps of a solve, in both modes. No code of the solution is used here.
 //   1. the white cross his way   2. one swap in the yellow cross   3. one corner sequence, once or twice, never the reverse
 export const SWAP = "R U R' U R U2 R' U", CYCLE = "U R U' L' U R' U' L", BACK = "L' U R U' L U R' U'";
-const IN = ["F'", 'F', "U' R U", "U L' U'", "U' R' U", "U L U'", 'U2 B U2', "U2 B' U2", 'F2', "F' U' R U"], OUT = ["R'", "U R' U'", "U2 R' U2", "U' R' U"], DOWN = ['D', "D'", 'D2'];
+const IN = ["F'", 'F', "U' R U", "U L' U'", "U' R' U", "U L U'", 'U2 B U2', "U2 B' U2", 'U2 R U2', "U2 L' U2", 'F2', "F' U' R U"], OUT = ["R'", "U R' U'", "U2 R' U2", "U' R' U"], DOWN = ['D', "D'", 'D2'];
 const isTurn = m => !/^[xyz]/.test(m), of = (steps, stage) => steps.filter(s => s.stage === stage);
 export function broken(steps) {
   const bad = [], cross = of(steps, 'cross'), all = steps.flatMap(s => s.turn).join(' ');

@@ -1,7 +1,8 @@
 """The stress test of step 2: the app's own solution (src/engine.js) against the guide's model of the cube.
 The solution gets only the page and where the 8 long tiles lie. The model turns the cube, and after EVERY case a referee checks that the
 case did what the page says: no blocked turn; the orange tile stands in the cyan slot (case 10: in the purple one) and no tile came down
-(case 10: only the purple one); cases without a slot: the orange tile only turned, nothing came down; the yellow layer is whole. It fails too when no case fits, or after 60 cases (a circle).
+(case 10: only the purple one); cases without a slot: the orange tile lies flat on white now, nothing came down;
+every other tile that was up is still in its own slot; the yellow layer is whole. It fails too when no case fits, or after 60 cases (a circle).
     python3 test/stress.py SEED N [OUT.txt] [--page PAGE.html]      # Boaz's stuck cube, the 4 stuck cubes, then N fresh cubes
     python3 test/stress.py broken                                   # is the test strict? Spoils the page in several ways: each must be found
 OUT.txt: one line a cube, as step2_robot.py writes it (step2_case_counts.py reads it). Big runs (1000+) are the watcher's job."""
@@ -23,6 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "bandaged-5x5"))
 import step2_robot as B  # noqa: E402  (only its cube in the hand, its fresh cubes; not its Robot)
 T, M = B.T, B.M
 UP = {f"{f}1{c} {f}2{c}" for f in "FRBL" for c in "24"}
+LIES = {9: "D", 11: "D"}                                # the cases without a slot: "the orange tile turns and lies flat on white"
 
 
 class Solution:
@@ -64,8 +66,12 @@ def referee(c, hit):
         return "the orange tile is not in its slot"
     if fell != ([slot] if hit["occupied"] else []):
         return "a tile came down that should stay"
+    if any(now[t] != was[t] for t in was if t != orange and was[t] in UP and now[t] in UP):
+        return "a tile that is up went to another slot"
     if not slot and (now[orange] in UP or now[orange] == was[orange]):
         return "the orange tile did not just turn"
+    if hit["number"] in LIES and now[orange][0] != LIES[hit["number"]]:
+        return "the orange tile is not where the case puts it"
     return "" if yellow(c.st) else "yellow broken"
 
 

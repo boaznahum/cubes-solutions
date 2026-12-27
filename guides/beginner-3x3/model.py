@@ -160,8 +160,10 @@ CROSS_RIGHT_FRONT = "U' R U"           # edge at FR, white facing front
 CROSS_LEFT_FRONT = "U L' U'"           # edge at FL, white facing front
 CROSS_BACK_RIGHT_BACK = "U' R' U"      # edge at BR, white facing back
 CROSS_BACK_LEFT_BACK = "U L U'"        # edge at BL, white facing back
-CROSS_BACK_RIGHT_SIDE = "U2 B U2"      # edge at BR, white facing right
-CROSS_BACK_LEFT_SIDE = "U2 B' U2"      # edge at BL, white facing left
+CROSS_BACK_RIGHT_SIDE = "y U2 R U2 y'" # edge at BR, white facing right: the whole cube turns, so that nothing is turned on the back (Boaz, 2026-12-26)
+CROSS_BACK_LEFT_SIDE = "y' U2 L' U2 y" # edge at BL, white facing left
+CROSS_BACK_RIGHT_ADV = "U2 B U2"       # the same without turning the cube: the note "A little more advanced"
+CROSS_BACK_LEFT_ADV = "U2 B' U2"
 CROSS_BOTTOM_DOWN = "F2"               # edge at DF, white facing down
 CROSS_BOTTOM_FRONT = "F' U' R U"       # edge at DF, white facing front: to FR, then as there
 CROSS_DOWN_FRONT = "F' R' D' R F2"     # not on the page any more; the videos made before 2026-12-25 use it
@@ -180,6 +182,7 @@ EDGE_RIGHT = "U R U' R' U' F' U F"    # UF -> FR
 EDGE_LEFT = "U' L' U L U F U' F'"     # UF -> FL
 FUR = "F U R U' R' F'"                # yellow cross: dot (then U and FRU), L shape
 FRU = "F R U R' U' F'"                # yellow cross: line
+DOT = FUR + " U " + FRU            # the same, all in one row, as the picture of the dot shows it
 SWAP = "R U R' U R U2 R' U"           # swaps the UF and UL edges (yellow cross kept)
 CYCLE = "U R U' L' U R' U' L"         # 3 top corners anticlockwise (from above), UFR stays
 CYCLE_BACK = "L' U R U' L U R' U'"    # the reverse; not on the page any more (Boaz, 2026-12-25: one sequence, twice if needed).
@@ -378,6 +381,8 @@ CHECKS = [
     ("Step 1: edge at the back left, white facing back", CROSS_BACK_LEFT_BACK),
     ("Step 1: edge at the back right, white facing right", CROSS_BACK_RIGHT_SIDE),
     ("Step 1: edge at the back left, white facing left", CROSS_BACK_LEFT_SIDE),
+    ("Step 1, a little more advanced: edge at the back right, white facing right", CROSS_BACK_RIGHT_ADV),
+    ("Step 1, a little more advanced: edge at the back left, white facing left", CROSS_BACK_LEFT_ADV),
     ("Step 1: edge under its place, white facing down", CROSS_BOTTOM_DOWN),
     ("Step 1: edge under its place, white facing front", CROSS_BOTTOM_FRONT),
     ("Step 2: corner below its place, white facing front", CORNER_WHITE_FRONT),
@@ -388,6 +393,7 @@ CHECKS = [
     ("Step 3: middle edge to the left", EDGE_LEFT),
     ("Step 4: yellow cross, L shape (and dot)", FUR),
     ("Step 4: yellow cross, line (and dot)", FRU),
+    ("Step 4: yellow cross, the dot in one row", DOT),
     ("Step 4: swap the front and left edges", SWAP),
     ("Step 5: cycle three corners anticlockwise; twice: clockwise", CYCLE),
     ("Step 6: twist the front-right corner", TWIST),
@@ -423,6 +429,9 @@ def check_sequences():
     for (at, face), seq in {**CROSS_CASES, ("UF", "F"): CROSS_FLIPPED}.items():
         st = run(seq, seen[pos(at), NORMAL[face]])
         assert done(st) and fits(st, pos("UF")), (at, face, seq)
+    for (at, face), short in {("BR", "R"): CROSS_BACK_RIGHT_ADV, ("BL", "L"): CROSS_BACK_LEFT_ADV}.items():
+        assert run(short, seen[pos(at), NORMAL[face]]) == run(CROSS_CASES[at, face], seen[pos(at), NORMAL[face]])      # the same cube
+    assert not any("B" in seq for seq in CROSS_CASES.values())
     # on top, wrong: it sits in the place of another edge, so that one isn't done; those that were stay done
     for k, turn in (("UR", ""), ("UB", "U"), ("UL", "U2"), ("UF", "U'")):
         for bad in ("", "flip"):
@@ -537,7 +546,7 @@ def check_fewer_sequences():
     for _ in range(100):
         s = Solver(run(" ".join(rnd.choice([f + x for f in FACES for x in SUFFIX]) for _ in range(25))))
         s.cross(); s.corners(); s.middle()
-        names = []
+        names, start = [], dict(s.st)
         while True:
             up = {k for k in ("UF", "UR", "UB", "UL") if s.yellow_up(pos(k))}
             names.append({0: "dot", 4: "cross"}.get(len(up)) or ("line" if up in ({"UF", "UB"}, {"UL", "UR"}) else "L"))
@@ -548,9 +557,13 @@ def check_fewer_sequences():
                 s.play("U")
             s.play(FRU)
         assert names == ["dot", "L", "line", "cross"][4 - len(names):], names
+        if names[0] == "dot":
+            after = run(DOT, start)
+            assert all(col(after, pos(k), NORMAL["U"]) == "yellow" for k in ("UF", "UR", "UB", "UL"))
+            assert all(fits(after, p) for p in PIECES if p[1] != 1)
         seen.add(names[0])
     assert {"dot", "L", "line"} <= seen
-    print("ok  F R U R' U' F' alone: a dot becomes an L, an L a line, a line the cross")
+    print("ok  F R U R' U' F' alone: a dot becomes an L, an L a line, a line the cross; the dot in one row, too")
     twice, back = run(CYCLE + " " + CYCLE), run(CYCLE_BACK)
     assert all(twice[pos(k)][0] == back[pos(k)][0] for k in ("UFR", "UBR", "UBL", "UFL"))
     print("ok  the corner sequence twice puts the corners where its reverse does")
