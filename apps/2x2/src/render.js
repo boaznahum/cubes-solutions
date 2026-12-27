@@ -81,7 +81,7 @@ function lathe(rows) {
 const ball = r => lathe(Array.from({ length: 21 }, (_, i) => { const t = (i / 20 - .5) * Math.PI, c = Math.cos(t), s = Math.sin(t); return [r * c, r * s, c, s]; }));
 const flat = (w, h, z) => [[-w, -h], [w, -h], [w, h], [-w, -h], [w, h], [-w, h]].flatMap(([x, y]) => [x / 2, y / 2, z, 0, 0, 1]);
 const TOP = 1 - SCREW.depth, MESH = {
-  piece: () => net(piece), plate: () => net(plate, 1 - THICK), frame: () => frame(-.022, .062, .012), line: () => frame(-.036, .076, .01),
+  piece: () => net(piece), plate: () => net(plate, 1 - THICK), frame: () => frame(-.026, .079, .012), line: () => frame(-.041, .094, .01),
   ball: () => ball(.6), post: () => lathe([[.2, .3, 1, 0], [.2, TOP - .03, 1, 0], [.2, TOP - .03, 0, 1], [0, TOP - .03, 0, 1]]), screw: () => lathe([[SCREW.radius, TOP - .1, 1, 0], [SCREW.radius, TOP, 1, 0], [SCREW.radius, TOP, 0, 1], [0, TOP, 0, 1]]),
   slot: () => [...flat(SCREW.cross * 2, SCREW.cross_width, TOP + .003), ...flat(SCREW.cross_width, SCREW.cross * 2, TOP + .003)], back: () => flat(1.88, 1.88, 0),
 };
