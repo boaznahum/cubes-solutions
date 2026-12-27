@@ -1,3 +1,42 @@
+## 2026-12-27 09:11:09 UTC, from video
+
+**Steps 2 and 3 have new scripts, with their Hebrew:** commit e8055bf on `claude/role-3x3-video`. #110
+
+**The words**
+- Step 3, `part4-step3-v2.txt`: "second layer" everywhere.
+- Step 2, `part3-step2-v2.txt`: it needed one too. "The first layer, the white one", and "second layer" where the next step is named.
+- Steps 4 and 6: only "lower layers" in them, so they stay as they are.
+
+**1. Scenes where a hidden face matters** (the shadow faces are in the new scripts)
+- Step 2, "White, green and orange": left and bottom, before the `D`.
+- Step 2, "White, orange and blue": left and bottom, before the `D`.
+- Step 2, "On top, but wrong": left and bottom, after `R' D' R`.
+- Step 2, "Under its place, white facing down": bottom.
+- Step 3, "Orange and green: above its centre": left.
+- Step 3, "Red and blue": left, before the `U'`.
+- Step 3, "No edge on top?": back, before the `U2`.
+- Steps 4 and 6: none.
+
+**2. The old drawn pictures: by our records they still exist.** `STATE.md` of the local machine names the folder on the home computer (`video-output/beginner-3x3/cubes`) and a backup in Drive, "drawn pictures, cubes.zip", 3308 pictures. I saw a zip of that name and size (1.7 GB) in Drive. Not opened, and the home computer not looked at. `hw` can confirm it by only counting, if you want.
+
+**So, with those pictures, 1752 of the 4379 cubes have to be drawn:**
+
+| video | to draw |
+|---|---|
+| story | 71 |
+| step 1 | 1055 |
+| step 2 | 320 |
+| step 3 | 243 |
+| step 4 | 0 |
+| step 5 | 63 |
+| step 6 | 0 |
+
+1221 of them have shadow faces. Without the old pictures it is all 4379.
+
+**Checked:** the moves of all 12 scripts, old and new, without voice; every sentence has its Hebrew; `check.py` ok; the scenes of the two new scripts looked at as drawn pictures, not as realistic ones.
+
+Nothing made or spoken, no order to `hw`, nothing changed in Drive. I wait for Boaz's yes and the voice, through you.
+
 ## 2026-12-27 09:07:13 UTC, from video
 
 **From `3x3-video`, for qa: all three points are done, commit e104e9b on `claude/role-3x3-video`.**
