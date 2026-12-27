@@ -59,6 +59,8 @@ G.HEX.update({"yellow": "#efed45", "white": "#f3f3f1", "blue": "#4769c0", "green
               "red": "#d54545", "orange": "#ff7e4a", "grey": "#b0b0ad"})        # from top_colours.py
 FACE_BY_HEX = {v: k for k, v in G.HEX.items()}
 SS = 3                    # picture pixels per drawing unit (sharp when zoomed or on a phone)
+FINER = {"twist-mess.svg": 5, **{f"{n}-goal.svg": 4 for n in ("cross", "corners", "middle", "yellow-cross", "places", "twist")}}
+#                           shown larger on the page: more pixels, until tools/pictures-sharp.cjs finds nothing
 S0 = 36                   # the size the cubes are drawn at (the guide's case pictures); other sizes are scaled
 CACHE = {}
 
@@ -69,17 +71,17 @@ def kept(key, frame):
     return os.path.join(STORE, hashlib.sha1(repr((key, frame, SAMPLES, C.LOOK, code)).encode()).hexdigest()[:16] + ".png")
 
 
-def shoot(fill, frame):
+def shoot(fill, frame, ss):
     sc = C.B.scene(SAMPLES)
     fill()
     C.B.guide_view(sc, *frame)
-    return C.B.rim(C.B.render(sc))
+    return C.B.rim(C.B.render(sc), round(2 * ss / SS))
 
 
-def picture(key):
+def picture(key, ss=SS):
     """key -> (RGBA picture, x, y, w, h in drawing units, relative to where figures.py put the cube)."""
     fills, size, plates = key
-    if (fills, plates) not in CACHE:            # the cheat sheet's copy is the same cube at another size: drawn once
+    if (fills, plates, ss) not in CACHE:            # the cheat sheet's copy is the same cube at another size: drawn once
         e = (-1.55, 1.55)
         xy = [G.proj((a, b, c), 0, 0, S0) for a in e for b in e for c in e]
         for n in plates:
@@ -89,7 +91,7 @@ def picture(key):
         rx, ry = max(abs(x) for x, _ in xy) + 2, max(abs(y) for _, y in xy) + 2
         img = None
         if not COUNT:
-            t, frame = time.time(), (2 * max(rx, ry) / (S0 * math.sqrt(1.5)), round(2 * rx * SS), round(2 * ry * SS))
+            t, frame = time.time(), (2 * max(rx, ry) / (S0 * math.sqrt(1.5)), round(2 * rx * ss), round(2 * ry * ss))
             path = STORE and kept((fills, plates), frame)
             if path and os.path.exists(path):
                 img = Image.open(path).convert("RGBA")
@@ -97,17 +99,17 @@ def picture(key):
             sides = {p: {n: "grey" for n in M.normals(p)} for p in C.PIECES}        # a side that isn't in fills doesn't show
             for p, n, c in fills:
                 sides[p][n] = c
-            img = shoot(lambda: C.cube(sides), frame)
+            img = shoot(lambda: C.cube(sides), frame, ss)
             if plates:                          # drawn without the cube, which would put them in its shadow
-                back = shoot(lambda: [C.plate(n, {p: c for p, m, c in fills if m == n}, 1.5 + G.SHADOW_D) for n in plates], frame)
+                back = shoot(lambda: [C.plate(n, {p: c for p, m, c in fills if m == n}, 1.5 + G.SHADOW_D) for n in plates], frame, ss)
                 back.alpha_composite(img)
                 img = back
             if path:
                 img.save(f"{path}.{os.getpid()}.png")           # other parts read here too: never half a file
                 os.replace(f"{path}.{os.getpid()}.png", path)
             print(f"  drawn: {img.size}, {time.time() - t:.0f} s", flush=True)
-        CACHE[fills, plates] = (img, -rx, -ry, 2 * rx, 2 * ry)
-    img, *box = CACHE[fills, plates]
+        CACHE[fills, plates, ss] = (img, -rx, -ry, 2 * rx, 2 * ry)
+    img, *box = CACHE[fills, plates, ss]
     return (img, *(v * size / S0 for v in box))
 
 
@@ -150,7 +152,7 @@ def save(self, name):
             parts.append(e)
             continue
         key, x, y = self.real[int(m.group(1))]
-        img, dx, dy, w, h = picture(key)
+        img, dx, dy, w, h = picture(key, FINER.get(name, SS))
         if COUNT:
             continue
         buf = io.BytesIO()
@@ -183,7 +185,7 @@ if __name__ == "__main__":
     G.OUT = tempfile.mkdtemp()          # figures may remove old files in its folder: draw elsewhere, then copy
     main()
     if COUNT:
-        print(f"{len(DONE)} pictures, {len(CACHE)} different cubes to draw, {sum(bool(p) for _, p in CACHE)} of them with shadow faces")
+        print(f"{len(DONE)} pictures, {len(CACHE)} different cubes to draw, {sum(bool(p) for _, p, _ in CACHE)} of them with shadow faces")
     else:
         os.makedirs(IMG, exist_ok=True)
         for name in [n for n in os.listdir(G.OUT) if not NAMES or n in NAMES]:
