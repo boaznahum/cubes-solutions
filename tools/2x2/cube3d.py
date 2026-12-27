@@ -1,21 +1,23 @@
 """Boaz's 2x2 as a Blender drawing: coloured plastic, no stickers, no black border (#170). All numbers of the look are in
-look.json, measured on the photos in photos/.
+guides/2x2/look.json, measured on the photos in photos/.
 
     import cube3d as C
-    C.clear(); C.cube(pieces); ...     # pieces: {corner: {outward direction: colour name}}, corner = (±1, ±1, ±1)
+    sc = C.scene(32); C.cube(pieces); C.guide_view(sc, scale, w, h); C.render(sc)     # pieces: {corner: {outward direction: colour name}}, corner = (±1, ±1, ±1)
 
-Axes as in guides/2x2/model.py: right, up, front. pip install bpy numpy scikit-image
+Axes as in guides/2x2/model.py: right, up, front. pip install bpy pillow numpy scikit-image
 """
 import json
 import math
 import os
+import tempfile
 
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
+from PIL import Image, ImageFilter
 from skimage.measure import marching_cubes
 
-LOOK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "look.json")))
+LOOK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides", "2x2", "look.json")))
 R, GAP, OUT, IN, CAP = (LOOK[k] for k in ("round", "gap", "outer_edge", "inner_edge", "cap"))
 SCREW = LOOK["screw"]
 TURN = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))               # model (right, up, front) to Blender (right, back, up)
@@ -100,7 +102,12 @@ def add(name, v, tri, slot, normals, mats, at):
     return o
 
 
-def turned(axis, deg):
+def turned(v):
+    """Model (right, up, front) to Blender (right, back, up)."""
+    return v[0], -v[2], v[1]
+
+
+def layer(axis, deg):
     """A turn of a layer, seen from outside clockwise; axis = its outward direction."""
     return Matrix.Rotation(-math.radians(deg), 3, axis)
 
@@ -120,7 +127,6 @@ def piece(p, colours, turn=None):
 
 def frame(n):
     """A rotation that brings z to n."""
-    from mathutils import Vector
     return Vector((0, 0, 1)).rotation_difference(Vector(n)).to_matrix()
 
 
@@ -150,7 +156,7 @@ def middle(turn=None):
 def cube(pieces, turn=None):
     """turn: (outward direction of the layer, degrees clockwise): that layer is on its way, and the middle with it if its
     corner is in that layer (look.json)."""
-    side, m = turn and turn[0], turn and turned(*turn)
+    side, m = turn and turn[0], turn and layer(*turn)
     for p, colours in pieces.items():
         moving = turn and p[axis_of(side)] == side[axis_of(side)]
         piece(p, colours, m if moving else None)
@@ -179,3 +185,59 @@ def plate(n, colours, out):
     size = [1.88] * 3
     size[i] = 0.02
     solid("cube", "inside", TURN.to_4x4() @ Matrix.Translation(dark) @ Matrix.Diagonal((*size, 1)), size=1)
+
+
+# ---- the picture -----------------------------------------------------------------------------------------------------
+def scene(samples):
+    """An empty scene, nothing round the cube."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.world = bpy.data.worlds.new("w")
+    sc.world.use_nodes = True
+    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.9, 0.93, 1, 1)
+    r = sc.render
+    r.engine, sc.cycles.samples, sc.cycles.use_denoising = "CYCLES", samples, True
+    sc.view_settings.view_transform = "Standard"
+    r.image_settings.file_format, r.film_transparent = "PNG", True
+    return sc
+
+
+def light(at, power, size):
+    bpy.ops.object.light_add(type="AREA", location=at)
+    o = bpy.context.object
+    o.data.energy, o.data.size = power, size
+    o.rotation_euler = (-o.location).to_track_quat("-Z", "Y").to_euler()
+
+
+def camera(sc, w, h):
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    bpy.context.collection.objects.link(cam)
+    sc.camera = cam
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100
+    return cam
+
+
+def guide_view(sc, scale, w, h):
+    """The camera and the light of the guide's pictures: along (1, 1, 1), one big light square on to each side that shows."""
+    sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.45
+    for at, power in (((-2, 2, 12), 900), ((-3, -12, 2), 950), ((12, 3, 2), 850)):
+        light(at, power, 8)
+    cam = camera(sc, w, h)
+    cam.location = turned((30, 30, 30))
+    cam.rotation_euler = (-cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam.data.type, cam.data.ortho_scale, cam.data.clip_end = "ORTHO", scale, 100
+
+
+def render(sc):
+    with tempfile.TemporaryDirectory() as d:
+        sc.render.filepath = os.path.join(d, "x.png")
+        bpy.ops.render.render(write_still=True)
+        return Image.open(sc.render.filepath).convert("RGBA")
+
+
+def rim(img, wide=2):
+    """A fine line round it, so that white can be seen on a white page."""
+    back = Image.new("RGBA", img.size, LOOK["rim"])
+    back.putalpha(img.getchannel("A").filter(ImageFilter.MaxFilter(2 * wide + 1)))
+    back.alpha_composite(img)
+    return back

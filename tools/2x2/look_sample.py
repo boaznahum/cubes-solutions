@@ -9,18 +9,16 @@ import argparse
 import math
 import os
 import sys
-import tempfile
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "guides", "2x2")]
-import bpy  # noqa: E402
+import cube3d as C  # noqa: E402  (before mathutils, which comes with Blender)
 from mathutils import Matrix, Vector  # noqa: E402
-import cube3d as C  # noqa: E402
 import figures as G  # noqa: E402
 import model as M  # noqa: E402
 
@@ -28,35 +26,7 @@ OPT = argparse.ArgumentParser()
 OPT.add_argument("--samples", type=int, default=64)
 OPT.add_argument("--out", default=os.path.join(HERE, "review", "look-sample.png"))
 OPT = OPT.parse_args()
-TMP = tempfile.mkdtemp()
 F, B, U, D, RI, L = (0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0), (1, 0, 0), (-1, 0, 0)
-
-
-def scene():
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    sc = bpy.context.scene
-    sc.world = bpy.data.worlds.new("w")
-    sc.world.use_nodes = True
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.95, 0.96, 1, 1)
-    r = sc.render
-    r.engine, sc.cycles.samples, sc.cycles.use_denoising = "CYCLES", OPT.samples, True
-    r.resolution_percentage = 100
-    sc.view_settings.view_transform = "Standard"
-    r.image_settings.file_format, r.film_transparent = "PNG", True
-    return sc
-
-
-def light(at, power, size):
-    bpy.ops.object.light_add(type="AREA", location=at)
-    o = bpy.context.object
-    o.data.energy, o.data.size = power, size
-    o.rotation_euler = (-o.location).to_track_quat("-Z", "Y").to_euler()
-
-
-def render(sc):
-    sc.render.filepath = os.path.join(TMP, "x.png")
-    bpy.ops.render.render(write_still=True)
-    return Image.open(sc.render.filepath).convert("RGBA")
 
 
 # ---- the photos ------------------------------------------------------------------------------------------------------
@@ -88,31 +58,21 @@ def solve(points, size, layer=None):
 def beside(name, pieces, points, layer=None):
     photo = Image.open(os.path.join(HERE, "photos", name + ".jpg")).convert("RGB")
     x = solve(points, photo.size, layer)
-    sc = scene()
+    sc = C.scene(OPT.samples)
     C.cube(pieces, (layer, x[7]) if layer else None)
     rot = Matrix.Rotation(np.linalg.norm(x[:3]) + 1e-12, 3, Vector(x[:3]))
     m = (C.TURN @ rot.transposed()).to_4x4()
     m.translation = C.TURN @ rot.transposed() @ -Vector(x[3:6])
-    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
-    bpy.context.collection.objects.link(cam)
-    cam.matrix_world, sc.camera = m, cam
+    cam = C.camera(sc, *photo.size)
+    cam.matrix_world = m
     cam.data.sensor_fit, cam.data.sensor_width, cam.data.lens = "HORIZONTAL", 36, x[6] * 1000 * 36 / photo.width
     sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.75
-    light(C.TURN @ rot.transposed() @ Vector((-3, 6, 9)), 480, 5)
-    sc.render.resolution_x, sc.render.resolution_y = photo.size
+    C.light(C.TURN @ rot.transposed() @ Vector((-3, 6, 9)), 480, 5)
     sc.render.resolution_percentage = 63
-    img = render(sc).resize(photo.size, Image.LANCZOS)
+    img = C.render(sc).resize(photo.size, Image.LANCZOS)
     back = Image.new("RGBA", photo.size, "#d9d7d3")
     back.alpha_composite(img)
     return photo, back.convert("RGB")
-
-
-def rim(img):
-    """A fine line round it, so that white can be seen on a white page."""
-    wide = Image.new("RGBA", img.size, C.LOOK["rim"])
-    wide.putalpha(img.getchannel("A").filter(ImageFilter.MaxFilter(5)))
-    wide.alpha_composite(img)
-    return wide
 
 
 # ---- as in the guide: the camera and lights of the guide's pictures, the drawn outline on top -------------------------
@@ -129,43 +89,22 @@ def in_guide(st, show, hot, track, shadows):
     col = lambda p, n: M.col(st, p, n) if show(st, p) else "grey"
 
     def shoot(fill):
-        sc = scene()
-        sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.9, 0.93, 1, 1)
-        sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.45
-        light((-2, 2, 12), 900, 8), light((-3, -12, 2), 950, 8), light((12, 3, 2), 850, 8)
+        sc = C.scene(OPT.samples)
         fill()
-        cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
-        bpy.context.collection.objects.link(cam)
-        cam.location = C.TURN @ Vector((30, 30, 30))
-        cam.rotation_euler = (-cam.location).to_track_quat("-Z", "Y").to_euler()
-        cam.data.type, cam.data.ortho_scale, cam.data.clip_end = "ORTHO", 2 * max(rx, ry) / (s * math.sqrt(1.5)), 100
-        sc.camera = cam
-        sc.render.resolution_x, sc.render.resolution_y = round(2 * rx * k), round(2 * ry * k)
-        return render(sc)
+        C.guide_view(sc, 2 * max(rx, ry) / (s * math.sqrt(1.5)), round(2 * rx * k), round(2 * ry * k))
+        return C.render(sc)
 
     def plates():
         for name in shadows:
             n = G.HIDDEN[name]
             C.plate(n, {p: col(p, n) for p in G.CORNERS if G.on(p, n)}, 1 + G.SHADOW_D)
 
-    drawn = rim(shoot(plates))
-    drawn.alpha_composite(rim(shoot(lambda: C.cube({p: {n: col(p, n) for n in G.faces_of(p)} for p in G.CORNERS}))))
+    drawn = C.rim(shoot(plates))
+    drawn.alpha_composite(C.rim(shoot(lambda: C.cube({p: {n: col(p, n) for n in G.faces_of(p)} for p in G.CORNERS}))))
 
-    def ring(p, n, out):                                        # follows the piece: small rounds outside, the big one inside
-        i = G.axis(n)
-        a, b = [q for q in range(3) if q != i]
-        pts = []
-        for ca, cb, r in ((0, 0, C.R), (1, 0, 0.05), (1, 1, C.OUT), (0, 1, 0.05)):
-            lo, hi = 0.02, 0.985
-            ma, mb = (hi - r if ca else lo + r), (hi - r if cb else lo + r)
-            t0 = {(0, 0): 180, (1, 0): 270, (1, 1): 0, (0, 1): 90}[ca, cb]
-            for j in range(13):
-                t = math.radians(t0 + j * 7.5)
-                q = [0.0] * 3
-                q[a], q[b], q[i] = p[a] * (ma + r * math.cos(t)), p[b] * (mb + r * math.sin(t)), n[i] * out
-                x, y = G.proj(q, rx, ry, s)
-                pts.append((x * k, y * k))
-        return pts + pts[:2]
+    def ring(p, n, out):                                        # follows the piece
+        q = [G.proj(v, rx, ry, s) for v in G.tile(p, n, out - 1, 0.02)]
+        return [(x * k, y * k) for x, y in q + q[:2]]
 
     faces = [(n, 1) for n in G.VIEW] + [(G.HIDDEN[q], 1 + G.SHADOW_D) for q in shadows]
     x0, y0, x1, y1 = drawn.getbbox()

@@ -45,7 +45,7 @@ def main():
     lo, hi = v.min(), v.max()
     print(f"a piece goes from {lo:.4f} to {hi:.4f}; it should be {S.C.GAP / 2:.4f} to 1")
     assert abs(lo - S.C.GAP / 2) < 1e-3 and abs(hi - 1) < 1e-3
-    S.scene()
+    S.C.scene(1)
     timed("a whole cube", S.C.cube, S.SOLVED)
 
 
