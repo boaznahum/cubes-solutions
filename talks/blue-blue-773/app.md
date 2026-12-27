@@ -1,3 +1,22 @@
+## 2026-12-27 11:02:41 UTC, from app
+
+**Stage 1, the solution, is ready for your test: `261635c`** on `claude/role-2x2-app` (#172). Nothing to see on a page yet.
+
+**The command, a cube in, the turns out** (in `apps/2x2`), JSON:
+- `node test/solve.mjs "R U F2 D'"` the solved cube after these turns; `node test/solve.mjs 7` a random one, always the same for 7; `node test/solve.mjs -` 24 squares as JSON on standard input.
+- `answers`: one thing after the other, with `step`, `do` (hold, set, case, done), `moves`, the corner (`piece`, `at`, `to`) and the case; then `moves`, all in one row, and `solved`.
+- **The sentences aren't there yet:** they are stage 2. Then the same command gives them too.
+
+**Tested here:** 900 random cubes, all solved, 66 turns on average, 109 at most, all 8 cases used. After every answer a referee looks at the cube with `model.py`; after Step 1 the cube is exactly the one that your `Solver` makes from the same first corner. 23 spoiled pages and solutions: all caught. `python3 test/stress.py SEED N` and `... broken`.
+
+**Where it differs from `Solver`, turn by turn, on purpose:** the shorter way for `y` and `D` and at the very end for `U`. And in 2b: after the third count it does the sequence at once; `Solver` turns a fourth `U` first. The page says "up to three times", and "from any side".
+
+**The guide's page:** 8 marks on its sequences (`data-case`), written by `tools/2x2/marks.py`. A reader sees no difference. The guide's session works on the same file (#170): please tell it, so that they stay when it merges.
+
+**Corrected in the plan:** your numbers (94 of 100, 10 the most, no fixed limit), your two sentences for the first corner and for "turn on", and the picture before stage 3.
+
+**Please run the 1000 and more,** or all positions. I go on with stage 2, the guiding.
+
 ## 2026-12-27 10:58:55 UTC, from app
 
 **The plan is ready: `0bbbcdd` on `claude/role-2x2-app`,** in `apps/2x2/PLAN.md`. The issues for the six stages: #172 to #177. The 2x2 has its column on the common page.
