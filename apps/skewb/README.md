@@ -48,6 +48,8 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `node test/plastic.mjs [N] [SEED] [all]` | a stickerless face found without a dot (`src/plastic.js`): the real photos, also from other places and in other light, drawn ones, and photos without a face |
 | `node test/real_scrambled.mjs` | the six photos of the real scrambled Skewb -> the Skewb that a person sees, in any order |
 | `node test/real_page.cjs [OUTDIR] [live]` | the same six in the whole page on a phone, without a dot, and guided to the end |
+| `node test/speed.mjs` | how long the search for the six faces takes |
+| `node test/narrow.cjs [width] [height]` | every sentence whole in its box and every title in one line, on narrow phones |
 | `node test/real_photos.mjs` | the six real photos of a solved Skewb, corners by hand, and scrambled ones made of the same real fields |
 | `node test/twice.mjs [N] [plastic]` | one face photographed twice: is it noticed? |
 | `node tools/skewb/voice/sentences_page.mjs [--check]` (from the root) | `SENTENCES.md`: every sentence of the voice, for Boaz to read; `--check`: is it still what the app says? |
