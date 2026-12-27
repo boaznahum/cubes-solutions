@@ -31,11 +31,16 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
    > 1. Stop at a clean point and begin nothing new. Stop what runs in the background, **but not `role.sh listen`: keep it running until you are archived.**
    > 2. Commit everything, on whatever branch you are; then `git fetch origin main && git merge origin/main`.
    > 3. `bash tools/role.sh down < memory.md`: it pushes your work to the branch of your role, keeps your memory for the next one, and says that you are ready. In the memory: what is in work and how far, what waits for whom, how to test, what was tried and didn't work, what Boaz said that stands nowhere else. Files that are only in your container: how to make them again. Short, and nothing private: the branch is public.
-   > 4. As your last line, in your own chat, write: **READY FOR SHUTDOWN**, and in one line where your work is (on main, or what is only on the branch of your role).
+   > 4. **Nothing may be left that is not on main** (Boaz, 2026-12-27: "not on main is not empty"): `git diff --stat origin/main...HEAD` is empty. Finished and small: push it now, after the QA's yes. Old pictures and trials that nobody needs: take them off the branch. Half done: it isn't ready; write NOT READY and what is missing.
+   > 5. Your last message, in your own chat, has this form:
+   >    **READY FOR SHUTDOWN** (or **NOT READY**, and why)
+   >    Not on main: nothing.
+   >    In work: nothing.
+   >    For Boaz to look at, any time, it doesn't stop the closing: #7, #8.
    > "this session has no role": first `bash tools/role.sh take ID`. Answer me only if it can't be done.
 
 3. `bash tools/role.sh ready CUBE` in the background: it ends when all are ready. Look at the list: is each memory there, and good enough for somebody who knows nothing?
-4. Each one must have written READY FOR SHUTDOWN in its own chat (Boaz, 2026-12-27), so that Boaz sees it there; `list_events` shows it. Approved work is on `main`: `git diff --stat origin/main...origin/claude/role-ID` is empty, or the memory says why not. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each. The server refuses one ("trusted device"): only Boaz can archive that one, in the app (⋯, Archive); give the link, and `free` it after.
+4. Each one must have written READY FOR SHUTDOWN in its own chat (Boaz, 2026-12-27), so that Boaz sees it there; `list_events` shows it. Approved work is on `main`: `git diff --stat origin/main...origin/claude/role-ID` must be empty; something there: not ready, however small, and it is not closed. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each. The server refuses one ("trusted device"): only Boaz can archive that one, in the app (⋯, Archive); give the link, and `free` it after.
 5. Start the cube again: part C.
 
 **A session that is open always listens to the git inbox** (Boaz, 2026-12-27: "If it's blocked by Claude or Anthropic, it should be used the Git inbox. Why I need to repeat it again and again?"). On that day the manager's own text told the bandaged App and Guide to stop listening, and Boaz hadn't archived them: they were open, `send_message` was refused, and the inbox reached nobody. So the listener ends only with the session.

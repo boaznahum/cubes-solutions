@@ -22,9 +22,9 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "Checks the finished videos. Then you get the links.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
+        ("work", "Checks the finished videos: five of the seven English parts are right. When all are checked, you get the links.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
         ("delete", "The guide is live. Nothing in work.", "session_01YRgLpYHANPGAhNpedyx2gF"),
-        ("wait", "1.15 is live: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
+        ("delete", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
         ("work", "All seven parts and the full video are made. Looks them over and corrects chapter times in the texts.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
@@ -91,7 +91,7 @@ TODO = [
     ("Review the apps", "New versions: 3x3 1.15, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Delete the ended sessions", "Tap a blue \"Ready to delete\", then delete the session from the menu of its chat. No hurry.", "#delete"),
-    ("Answer two questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Answer three questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "you": "For you", "delete": "Ready to delete", "closed": "Closed"}
@@ -124,7 +124,7 @@ def page():
                     for c, cells in ROWS.items())
     lists += f"<section><h2>For all cubes</h2><ul>{''.join(row(*o) for o in OTHERS)}</ul></section>"
     old = "".join(row(t, "delete", d, sid) for t, d, sid in OLD)
-    lists += f"<section class='old' id='delete'><h2>Older sessions, ready to delete</h2><p>Their work is saved.</p><ul>{old}</ul></section>"
+    lists += f"<section class='old' id='delete'><h2>Older sessions, ready to delete</h2><p>Nothing of theirs is in work. Everything needed is on main, or went on in a newer session.</p><ul>{old}</ul></section>"
     todo = "".join(f"<li><h3>{f'<a href={json.dumps(u)}>{e(t)}</a>' if u else e(t)}</h3><p>{e(d)}</p></li>" for t, d, u in TODO)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Cube sessions</title>
@@ -162,7 +162,7 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 .old{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['delete']} are ready to delete, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. The manager looks every ten minutes and updates the page when something has changed. Load it again to see the newest.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Ready to delete:</b> it has ended and its work is saved; tap it to open the chat and delete it there. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['delete']} are ready to delete, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. The manager looks every ten minutes and updates the page when something has changed. Load it again to see the newest.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Ready to delete:</b> it has ended, nothing is in work and everything needed is on main; tap it to open the chat and delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
 <main>{lists}</main>

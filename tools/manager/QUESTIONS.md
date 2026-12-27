@@ -5,7 +5,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **A message to Boaz ends with "x questions in queue", in bold on its own line (Boaz, 2026-12-27), nothing more.** No question in it, no open question again.
 - **A question that was asked and has no answer yet is "pending"** (Boaz, 2026-12-27: "dont pop from queue", say that a question is pending). As long as one is pending, no other question is taken from the queue. The last line shows both: "🔴 **3 questions in queue, 1 pending question.**"; also with an empty queue: "🔴 **0 questions in queue, 1 pending question.**" The pending one stands below under "Pending", not in the numbered list.
 - **"Next" (or "ask me"):** give the first one alone, with its picture or link, short, with its prefix. Answered: take it out here, pass the answer on, say how many are left.
-- **A new question** goes in here, small ones on top; among those, what stops a session comes first.
+- **Every new question goes in here, also one that comes with an answer Boaz asked for** (Boaz, 2026-12-27: "why the message above didn't enter the queue?"): tell the result alone, the question waits for "next". A new question goes in here, small ones on top; among those, what stops a session comes first.
 - **A notification goes before every question** (Boaz, 2026-12-27: "a notification has higher priority over question"): something is live, ready to look at, broken or stopped. Tell it at once, short, on top of the message, also when the queue isn't empty or a question is open. It never waits for "next".
 - **Only what Boaz can look at or must decide is a notification** (Boaz, 2026-12-27: "My chat was filled with messages so I no longer can follow, I lost again"). Talk between sessions, counts, progress and corrections of small things: no message; where the program wants an answer, three words. The line "x questions in queue" stays under every message all the same (Boaz missed it: "What happens to queue?"). Boaz is lost: start again with one thing, its picture sent anew, one question.
 - Things to do or to review are not questions: the list below.
@@ -17,8 +17,9 @@ None.
 
 ## Questions
 
-1. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
-2. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+1. **[2x2 guide]** (#165) Your own way to swap two corners: also on the 2x2 page, as advanced, beside the Rubik's one? Suggested: yes. (Boaz has seen the result and the picture, 14:27 UTC. The answer goes to the 2x2 QA.)
+2. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
+3. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 
 ## To do or to review, when Boaz has time
 
