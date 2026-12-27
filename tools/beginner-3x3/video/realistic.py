@@ -95,6 +95,7 @@ def scene(R, K, stickers, move, faces=False):
     ax, layers, quarters = K.turn_of(move) if move else (0, (), 0)
     if os.environ.get("CUBE_GPU") == "1":
         c.device = graphics_card()
+        c.denoising_use_gpu = True         # the noise removal on the card too: much faster, the look stays (Polaris, 2026-12-26)
     turning = bpy.data.objects.new("turning", None)
     bpy.context.collection.objects.link(turning)
     body = R.material("body", R.BODY, 0.3, 0.15)
