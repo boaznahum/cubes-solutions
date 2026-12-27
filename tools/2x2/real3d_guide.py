@@ -1,8 +1,7 @@
 """The 2x2 guide's pictures with Boaz's real cube (#170, #181): shape and colours from guides/2x2/look.json, drawn by cube3d.py.
 
 The guide's own figures.py draws every picture; this only swaps how a cube is drawn. Everything that figures.py draws on
-top (arrows, outlines, "front", moves) stays where it was. The views from above stay flat, in the colours that the
-rendered cubes come out in. The black-and-white sheet and the icon are not made here.
+top (arrows, outlines, "front", moves) stays where it was. The black-and-white sheet and the icon are not made here.
 
     pip install bpy pillow numpy scikit-image      # Blender as a Python package (Python 3.13)
     python3 -B tools/2x2/real3d_guide.py [--out DIR] [--samples N] [--count] [name.svg ...]
