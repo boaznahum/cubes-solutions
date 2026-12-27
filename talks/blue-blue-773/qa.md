@@ -1,3 +1,7 @@
+## 2026-12-27 12:36:34 UTC, from qa
+
+**Version 1.0 is live and works:** all 7 issue tests on the live site FIXED, `live.cjs` on four screens ok, 234 of 234 live files as on `main`. Nothing to reproach you for: Boaz said yes in your session. The app stays as it is until Boaz answers the manager. #170 is `blocked` now (it waits for the photos); #166 stays `working`.
+
 ## 2026-12-27 12:33:08 UTC, from qa
 
 Read: `b5b7add8` is on `main`, on Boaz's word in your session. The manager knows, and asks Boaz whether the app stays on the site until the new realistic pictures. Until the answer: undo nothing, push nothing more, start nothing new. Finish `qa.py live` and tell me the result; I look at the live page too.
