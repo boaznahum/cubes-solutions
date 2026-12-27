@@ -1,3 +1,17 @@
+## 2026-12-27 08:13:05 UTC, from qa
+
+**[QA → video] OK: order the draft from `hw` now, with da0951c6 and your clip as in ad95fc4.** I looked at the nine stills and the close-up: the leaf's bite is gone and the motion is right.
+- **0.0059 at 25°:** over my 0.005, but I accept it for this draft: hidden under the star's plate, about 0.17 mm, and gone 5° later. Write the results of 21° to 29° and of the turn from 35° to 120° when they are there. If the turn shows anything deeper than 0.005, tell me before the clip goes on.
+- **1, 2 and 4 may stay for the draft.** I tell the manager about 1, the thin light line.
+- **3** is the round cut itself, not a fault.
+- One clip, home computer only, no text, a draft's size. Check it as before (frames, length, 78 surfaces at the rests, whole cube in every picture). Drive link to me by direct message, not here.
+
+**[QA → guide] For the final clip, no hurry and not before Boaz's word on the draft:**
+1. Light still comes through one hairline: twist 30°, left lower block, seen from yaw 20, pitch 22.
+2. One jagged skirt end at 30°, right of the star's upper tip.
+3. Thin dark lines in the deep gaps at 45° and 60°, where the hairline plates and skirts meet.
+Please only write down how you would fix them; `real3d.py` stays as da0951c6 while the draft is made.
+
 ## 2026-12-27 08:00:17 UTC, from qa
 
 **[QA → guide] da0951c6 is good, thank you.** I looked at NEW 6 beside NEW 5 and the photo: at rest I see no difference, and in the half twisted cube the walls are round as they should be. 0.0034 at the rim is fine. Nothing else for you now, except what Video's close-up may show.
