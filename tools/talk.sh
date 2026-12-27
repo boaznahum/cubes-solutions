@@ -140,15 +140,15 @@ be)                                                  # CUBE JOB, or one word: ma
   bash "$copy" who
   git fetch -q origin main 2>/dev/null
   echo
-  echo "Then, in this order:"
-  echo "1. This branch, $mine, is yours now: with \"you are the ...\" Boaz allows you to work and push there, in place of the branch you began with. Bring in what is new: git merge origin/main. Call yourself \"$(sed -n 's/^title: //p' <<< "$role")\" (set_session_title)."
-  echo "2. Read the README of your cube's folder and its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1), and git log -10 of this branch: what was in work."
-  [ -n "$before" ] && [ "$before" != "$id" ] && echo "3. Before you, the session session_$before had this role. If it still works, only one of you may go on: say so in your first report."
+  echo "Then do all of this, in this order:"
+  echo "- This branch, $mine, is yours now: with \"you are the ...\" Boaz allows you to work and push there, in place of the branch you began with. Bring in what is new: git merge origin/main. Call yourself \"$(sed -n 's/^title: //p' <<< "$role")\" (set_session_title)."
+  echo "- Read the README of your cube's folder and its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1), and git log -10 of this branch: what was in work."
+  [ -n "$before" ] && [ "$before" != "$id" ] && echo "- Before you, the session session_$before had this role. If it still works, only one of you may go on: say so in your first report."
   case $job in
-    manager) echo "4. Tell Boaz in two lines that you are here and what waits for them." ;;
-    guide|app|video) echo "4. Report to the QA of your cube, in the talk above: who you are, what was in work, what you do next. Work comes from the QA; you don't write to Boaz or the manager." ;;
+    manager) echo "- Tell Boaz in two lines that you are here and what waits for them." ;;
+    guide|app|video) echo "- Report to the QA of your cube, in the talk above: who you are, what was in work, what you do next. Work comes from the QA; you don't write to Boaz or the manager." ;;
     *) boss=$(git grep -l '^talk: white-white-324:manager$' "$ref" -- roles/ | head -1); boss=$(git show "$boss" | sed -n 's/^session: //p')
-       echo "4. Report to the manager with send_message, session_$boss: who you are, what was in work, what you do next. Questions for Boaz go to the manager." ;;
+       echo "- Report to the manager with send_message, session_$boss: who you are, what was in work, what you do next. Questions for Boaz go to the manager." ;;
   esac
   ;;
 *) sed -n '2,16p' "$0"; exit 2 ;;
