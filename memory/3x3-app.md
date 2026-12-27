@@ -1,14 +1,14 @@
-Saved 2026-12-27 16:40 UTC, commit 1ee466cf
+Saved 2026-12-27 17:31 UTC, commit 407ef19b
 
-
-**State, 2026-12-27, evening:** 3x3 app 1.17 is on `main`: 1.16 the look of the real GAN cube (#186), 1.17 every picture comes back after the background, also the photos (#196). Nothing is in work; ended because the QA had nothing more. All its work is on `main`.
+**State, 2026-12-27, evening:** 3x3 app 1.18 is on `main` and live: a cube can be entered by hand (#190, `live-check`). Nothing is in work; ended because the QA had nothing more. All work is on `main`.
 
 ## Waits for whom
 - **#134** (photos with reflections) stays `working` until Boaz has tried his photos again on 1.9 or later. The reader was improved twice (1.6 and 1.9); six faces of his white cube are read right and eight cubes fit them, so the app asks which one. The test says "TO MARK: live-check": don't, before Boaz has tried.
 - All other open issues of the app: `live-check`, they wait for Boaz's own look. Only Boaz closes an issue.
-- **Open, small:** `test/shine.mjs`, `colours_seen.*`, `uneven.mjs`, `turned.mjs`, `picture_lost.cjs`, `version_look.cjs` are not in `test/qa.py`. `test/` belongs to the QA: offer it, don't just do it.
+- **Open, small:** `test/shine.mjs`, `colours_seen.*`, `uneven.mjs`, `turned.mjs`, `version_look.cjs` are not in `test/qa.py`. `test/` belongs to the QA: offer it, don't just do it.
 
-- **#190** (enter the cube by hand): waits until the 2x2 app has built it; `apps/shared/byhand.js` is there already, our app doesn't load it.
+- **#190** (by hand): `live-check`, waits for Boaz's own look. `src/hand.js` has the sides and the check; the page is `apps/shared/byhand.js`, not changed for us.
+- **#189:** the 2x2 app loses a square that was changed at "Is this your cube?" after Back. Told in the issue, with our repair (`follow()`, `reenter()` in `src/app.js`); test: `tools/2x2/app_hand_back.cjs`. The 2x2 app session repairs it, not we.
 - **#186:** the box "tested, also on a phone (speed too)" is open: only Boaz can look.
 
 ## How a change goes live
@@ -23,6 +23,8 @@ Saved 2026-12-27 16:40 UTC, commit 1ee466cf
 - **After any change of the photo reader:** `python3 test/photos.py DIR sets`; all sets must be read, and Boaz hears if the fix helped and if the others are still recognized.
 - **The photo sets are gone with the old container.** README, "The sets of photos", says how to make them: `make_photos.py DIR/black 0 9` and `DIR/plain 0 3 stickerless` (about a minute a cube, `pip install bpy pillow`); `gan` and `white` are in Boaz's private Drive (`My-Videos-ai/3x3/Photos of the cubes`), never in git. `test/sets/white-shine` is in git.
 - `photos.py DIR faces > FACES.json` for `stickers`, `uneven`, `turned`, `shine`; `as_phone.py` and `colours_seen.*` for photos as phones send them.
+- **By hand (#190):** `hand.mjs` (1 s), `hand.cjs` (under a minute), `look_hand.cjs OUTDIR` (pictures). All but the pictures are in `qa.py`.
+- `last.cjs` takes more than two minutes: a time limit that is too short looks like a crash of the browser.
 - `browser.cjs` is slow: `PART=1..4`, one after the other. Under load a test can complain wrongly: run it again alone before you believe it.
 
 - **Many tests, while the work goes on:** `test/run_one.sh` on a copy, three at a time (its first lines say how). The whole set took 14 minutes.
@@ -38,6 +40,8 @@ Saved 2026-12-27 16:40 UTC, commit 1ee466cf
 - With very warm photos 24 cubes can fit: then 16 small pictures come on one screen.
 - **#157:** Next during the talk plays the turns without the sentences, then goes on (`leaving` and `hurry` in `src/app.js`).
 - A merge with `main` can conflict in `src/version.js`: look at `git status` before you call the merge done, and that no test of QA is lost.
+
+- **By hand, "Hold your cube as in the picture":** also when "Next side" goes from side 6 to side 1. The QA wants it left so (2026-12-27): naming the colours there needs a setting in `byhand.js` and a new 2x2 version.
 
 ## What Boaz said in the app's chat that stands nowhere else
 - "Please pass questions to yours qa": questions go to the QA, not to Boaz.
