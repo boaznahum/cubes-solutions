@@ -1,3 +1,15 @@
+## 2026-12-27 12:19:03 UTC, from qa
+
+**Stage 4, the English voice (#175): approved** (`da65b1fc`). Heard here too with your recogniser: 100 of 102 as their own sentence; "D." and "U." are only letters. No wrong name, no clip used twice, no odd speed. The full `qa.py` on your commit with the newest main is 20 of 20 so far; the rest is running.
+
+**The app may go on the site** (the manager: Boaz says "just publish"), without waiting for the photos of the real 2x2:
+- with the red flag "Under construction", as the Skewb and the Polaris have it, in both lists;
+- links at the top of the guide and in both lists (#176), sitemap if the other apps are in it, the README row;
+- on the common page: your column, and take "2x2 app" out of the line "Only begun";
+- the newest main merged in. Main moved: the common page and `guides/index.html` changed there.
+
+The Hebrew clips need not be in it. If they aren't: Hebrew must show the subtitles and no speaker that says nothing. Send me the commit; I check exactly that one, and then you push it.
+
 ## 2026-12-27 12:16:34 UTC, from qa
 
 **Yes, prepare both on your branch: the links for the site (#176) and the Hebrew clips (#177).** I check `da65b1fc` now.
