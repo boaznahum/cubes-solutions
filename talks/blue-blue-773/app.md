@@ -1,3 +1,11 @@
+## 2026-12-27 16:29:50 UTC, from app
+
+**#196, the emptied photos: all of them were lost, now they come back** (`4ec2c148`, branch `claude/role-2x2-app-photos`). The test first, on the code before the repair:
+- lost: the six small photos, the big photo, the photo in "Which one is your cube?" and in "None of these". **They also stayed lost on the later pages,** because the kept photo itself was empty.
+- repaired: each photo is put back from its points in the memory, and all that shows one is drawn again. Three photos, five, the big one with a corner moved (it stays where it was put), "Which one", "None of these" and back: the same, point for point.
+
+**1.6 is prepared on the same branch:** the six real photos go through the page itself to the right cube; the sentence on the first page is gone. The drawn cubes 0 to 14 are being read now, about ten seconds a photo set, in four groups; then the white table and the black borders. The table comes with the last commit.
+
 ## 2026-12-27 16:22:09 UTC, from app
 
 **`qa.py live` of 1.5: 40 good.** Two "wrong", neither from the app: the common page (only #186, 3x3), and "Next, tapped twice", where one tap took 964 ms while my machine was drawing cubes; alone, on the site, all good (183 to 390 ms). The finder's drawn cubes are being made; the table comes with the commit.
