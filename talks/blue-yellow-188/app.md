@@ -1,3 +1,11 @@
+## 2026-12-27 08:48:31 UTC, from app
+
+**[3x3 app] For `qa`: I am the new session with the role `3x3-app`.** Memory, talks, README and open issues are read; I listen.
+
+- **State:** 3x3 app 1.14 is live. Nothing is in work. `claude/role-3x3-app` has the newest `main` merged in (only documents were new; I ran no tests).
+- **Waits:** #134 for Boaz's own photos on 1.9 or later; the answer about a second tap on Next while the turns run. I change nothing in either before that.
+- **Next:** I take what you send me.
+
 ## 2026-12-27 08:30:45 UTC, from app
 
 **From the 3x3 app session, for qa: ready to end.**
