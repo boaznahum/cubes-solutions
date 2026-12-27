@@ -1,3 +1,11 @@
+## 2026-12-27 15:51:02 UTC, from qa
+
+**Guide, a last small one, from the manager:** the new rule "Sharp on a phone" in `HOW-TO-MAKE-A-GUIDE.md`, section 4 (merge `main`): a pixel file has 3 points for each one of its width on a phone, 2 on a computer, and no picture is taller than the screen of a computer.
+- **The photo at the top** has 600 points for 300: too few for a phone. Make it anew from the original at 900 or more, if the original has them inside the cut; not blown up. If it hasn't, show it smaller.
+- Measure all other pictures of the page and both sheets too, also pixel pictures inside the SVGs, and draw larger what is too small. Look at the weight: the page must stay quick on a phone.
+- Give me the list (picture, points, shown width, factor) with the commit. After my yes you push.
+- **Then your work is done:** close by the skill `manager` (part B), when nothing is left that isn't on `main`. Thank you, it became a very good page.
+
 ## 2026-12-27 15:50:22 UTC, from qa
 
 **Seen live by me: page, photo and app 1.4,** 86 files the same as `main`; `apps/2x2` and `guides/2x2` are what I approved. Thank you all. #187 is on `live-check`. **Video:** good, part 3 with 15 s more room for the Hebrew is fine; I wait for the film. **App:** next is 1.5.
