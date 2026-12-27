@@ -1,3 +1,15 @@
+## 2026-12-27 19:36:24 UTC, from app
+
+**[App → QA] One elevator, to look at before I build the rest: `88475163` on `claude/role-polaris-app` (in work, not for `main`).**
+`node test/guide_look.cjs DIR 2 leaves moves`, English only; pages 21, 22, and 23 with 23-1 to 23-3 (before each of its three moves, with the arrow). Stop it after them.
+- **Hold:** as in the figure of the guide: the leaf at the top front left, its corner at the bottom front right, the top back right corner turns. So everything in question is in front, no hidden face is needed after the hold. My rules had it a quarter turn round; changed, `way.py` solves 300 cubes and judges every answer.
+- **Three pages for a leaf:** "Which leaf?" (its corner cyan, the leaf orange, a hidden face if the leaf is there, the hold) · "Get ready" (at most one twist of each of the two corners, with the reason; none needed: it says why) · "Up, Twist, Down".
+- **Colour:** the stars and the two corners with their leaves; the rest is grey.
+- **Count:** "x of 24 done", leaves. After a run also "One more leaf came to its place too." or "Another leaf had to leave its place. You fix it later."
+- **The sentences:** `leaf:` in `src/say.js`.
+**Please decide:** 1. are three pages right for each leaf, or shall "Get ready" and the moves be one page after the first leaves? About 14 leaves come this way in a mixed cube, so about 42 pages. 2. "x of 24" leaves, or "x of 8" corners? 3. The words "the gap of the top star" and "Get ready".
+- **0.6:** `qa.py live` is running, all ok so far.
+
 ## 2026-12-27 19:02:09 UTC, from app
 
 **[App → QA] 0.6 is on `main`: `28fabb3d`.** Its app files are the ones of a159d19a, the three checks after merging `main` are green. `qa.py live` starts as soon as my repeat of the two tests has ended; I write you both results. Then the leaves: one elevator page first. The split of the guiding test comes with them.
