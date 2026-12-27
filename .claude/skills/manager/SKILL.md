@@ -93,6 +93,7 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 
 - `bash tools/manager/page_timer.sh` always runs in the background (timeout 7200000), beside `role.sh listen`; one of each, never two. After a clear or a restart: start both again.
 - It wakes you when something moved in the last ten minutes. Then: correct the rows, points 2 to 4, start it again. Nothing moved: the page is still true, and it stays silent.
+- **Never ask Boaz to delete archived sessions,** not as a task, a question or a reminder (Boaz, 2026-12-27: "Don't give me a task to delete archive. They don't bother me"; they don't appear in the app).
 - **The button "Refresh"** (Boaz, 2026-12-27) sends you a comment on the artifact, which wakes this session, with the name of the thread. Look at everything at once, points 1 to 4, also when nothing changed (then only the time is new: that is the answer), and mark the thread resolved (`resolve_comment`). The artifact must keep its declaration `{"comments": {}}` (`declare_capabilities`); `publish_files` keeps it.
 - Such a turn is not news for Boaz: one line in the chat at most, with the queue line.
 - The page is always at the same address, and it is pinned in Boaz's sidebar on claude.ai. Its link stands at the bottom of every message to Boaz that reports something.
