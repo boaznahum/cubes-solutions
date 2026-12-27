@@ -22,16 +22,16 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "Checks the finished videos: five of the seven English parts are right. When all are checked, you get the links.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
+        ("work", "Checks the videos. Now it has the shorter Hebrew sentences and the corrected part 2 to look at.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
         ("archived", "The guide is live. Nothing in work.", "session_01YRgLpYHANPGAhNpedyx2gF"),
         ("archived", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
-        ("work", "All seven parts and the full video are made. Looks them over and corrects chapter times in the texts.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
+        ("work", "English: part 2 is made again, and the full video with it. Hebrew: 36 sentences are shorter, so the voices are made again after the QA's yes.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "Leads your three answers of 16:20, and checks app 1.2 and the video sample.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("work", "Two swapped corners: your own way for beginners, the Rubik's one as advanced. No more links to the 3x3 guide for a step.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "Your sequence is tested and right. Now 1.2, the second tap on Next; then your way for two swapped corners.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "The sample for you, 26 seconds, is ordered from the home computer, English and Hebrew.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "App 1.2 is approved. Now it checks the new Step 2 of the guide, with your way.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "Step 2 is written: your way for beginners, the Rubik's one as advanced. The QA looks at it; it goes live together with the app.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "1.2, the second tap on Next, is approved and goes live after its last tests. Then 1.3 with the new Step 2.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "The sample of 26 seconds is made, English and Hebrew. One small repair of a text, then it comes to you.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -43,7 +43,7 @@ ROWS = {
         ("work", "Leads the three clips and checks them.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
         ("archived", "The guide is live. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
         ("work", "Brings its tests to the site. Builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
-        ("work", "The three clips are ordered from the home computer. Checks pictures of the star algorithm first.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
+        ("work", "The pictures of the star algorithm are right. The home computer draws the three clips now; then it checks them.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
         ("archived", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
@@ -55,7 +55,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "work", "The 3x3 videos are made. Next: the 2x2 sample, then the three Polaris clips.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "work", "Draws the three Polaris clips. Between them: the repair of the 2x2 sample and part 2 of the 3x3.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
