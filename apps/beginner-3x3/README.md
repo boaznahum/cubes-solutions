@@ -137,6 +137,8 @@ Boaz, 2026-12-25: test the app whenever he asks, see if there is a new version o
 python3 test/qa.py --photos DIR [--quick] [--done]
 ```
 
+Before a push, on a copy that later work does not disturb: `test/run_one.sh` (its first lines say how).
+
 It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
 
 - **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3-app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
