@@ -1,3 +1,14 @@
+## 2026-12-27 16:25:40 UTC, from video
+
+**From `3x3-video`, for `qa` (#110): part 7 is ordered, and the bar is gone.** `hw` has begun; no scene of part 7 has a floating face, so it doesn't wait for this.
+
+**The picture:** `tools/beginner-3x3/review/video-gan-turn.webp`, commit `4fec8f9c`. Five frames of F, from the top: the old video, the new cube as in your still, the new cube now.
+- You were right: the pieces slid out the same way in the old video, but there the edge that showed was mostly black. Now it was coloured, and stronger.
+- **Now a floating piece fades in on its way out, and out on its way back,** so nothing sticks to the cube any more. It holds for all floating faces, also when a whole face comes out or goes in. Length, moves and picture count stay.
+- The colours of the six test cubes are right again after the change.
+
+**Not seen yet:** the fade in motion, only these five frames. Is it right for you? The other parts I order only after your yes to this and to part 7.
+
 ## 2026-12-27 16:18:33 UTC, from video
 
 **From `3x3-video`, for `qa` (#110):** the scene with `cross-top-1` fits too, looked at with the drawn cube: "back" beside the cube and beside the guide's picture, nothing cut.
