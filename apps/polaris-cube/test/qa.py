@@ -13,7 +13,7 @@ SITE, NODE = "https://boaznahum.github.io/cubes-solutions/", "node test/"
 TESTS = {"four screens": NODE + "live.cjs" + ("" if LIVE else " here"), "an update of an open page": NODE + "update.cjs", "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""),
          "buttons, phone": NODE + "buttons.cjs 390 664", "buttons, small": NODE + "buttons.cjs 320 568", "buttons, on its side": NODE + "buttons.cjs 844 390",
          "the page and its menu": NODE + "page.cjs", "a reload keeps the cube": NODE + "keep.cjs" + (" live" if LIVE else ""), "a slow phone": NODE + "slow.cjs", "the row of taps": NODE + "live.mjs", "the row of steps": NODE + "player.mjs", "one voice": NODE + "one_voice.cjs",
-         "stress": f"python3 test/stress.py qa{int(time.time()) % 1000} 60", "stress is strict": "python3 test/stress.py broken", "the clips' moves": "python3 test/rests.py", "the solver of the tests": "python3 test/solver.py",
+         "the guide's steps": f"python3 test/way.py qa{int(time.time()) % 1000} 1000", "the steps' test is strict": "python3 test/way.py broken", "stress": f"python3 test/stress.py qa{int(time.time()) % 1000} 60", "stress is strict": "python3 test/stress.py broken", "the clips' moves": "python3 test/rests.py", "the solver of the tests": "python3 test/solver.py",
          "from the guide": "python3 build/from_guide.py --check", "guide's model": "python3 ../../guides/polaris-cube/model.py", "version": "python3 ../../tools/app-version-check.py", "common page": "python3 ../../tools/app-page-check.py"}
 
 

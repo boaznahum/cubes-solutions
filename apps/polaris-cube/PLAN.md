@@ -1,6 +1,6 @@
 # Polaris Cube: the app (#154)
 
-**First part: the Polaris as a live cube to turn, "Under construction".** Then the guide's steps, their words and the voice, when Boaz has approved them. Not before: guiding from a scrambled cube, photos.
+**First part: the Polaris as a live cube to turn, "Under construction".** Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice. Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
 
 | Part | State |
 | --- | --- |
@@ -12,11 +12,14 @@
 | A solver for tests only (`test/solver.py`), and every position against `model.py` (`test/states.py`) | done |
 | The sequences with <<, Next, >> (`src/player.js`) | the buttons' logic is done; waits for the guide |
 
+| The guide's three steps without a page: the colours that a reader sees (`src/see.js`), the rules (`src/engine.js`), the whole solve (`src/way.js`) | done; `test/way.py` judges every answer |
+| The page of Step 1 with ready cubes and "Scramble a cube", then the stars, then the leaves and the end; "I'm lost", both languages, the voice; an icon drawn from the model | to do, in this order, each live after the QA's yes |
+
 What isn't there yet has no button.
 
 **What the app itself assumes about the puzzle:** there are stars, corners and leaves (6, 8, 24); the pieces of one kind have the same shape; the half click is 60 degrees and a click 120 (`step()` in `src/cube.js`); all 8 corners are twisted before a turn; a dark ball is in the middle. Everything else is read from the guide's and the clips' files, so a better model needs only `python3 build/from_guide.py --shape`.
 
-**Part 1 is live** (0.1, 2026-12-27). **Part 2, the guide's steps: the plan is in [#154](https://github.com/boaznahum/cubes-solutions/issues/154#issuecomment-8121431840).** Nothing of it is built before Boaz has approved the guide.
+**Part 1 is live** (0.1, 2026-12-27). **Part 2, the guide's steps: the plan is in [#154](https://github.com/boaznahum/cubes-solutions/issues/154#issuecomment-8121431840).** The first of its parts, the logic, is done.
 
 ## Tests
 
@@ -27,6 +30,7 @@ python3 test/solver.py                            # it solves every position
 python3 test/states.py [HOW_MANY] [SEED]          # each position after each move, against model.py
 python3 test/rests.py                             # the two sequences, against the clips' moves.py
 node test/page.cjs [OUT_DIR]                      # the page on phones
+python3 test/way.py [NAME] [HOW_MANY] [--count]   # the guide's steps (src/engine.js) on mixed cubes, every answer judged with model.py; broken: is it strict?
 node test/keep.cjs [live]                         # a reload keeps the cube, Undo, corner and view; Reset forgets them; something unreadable does no harm
 node test/slow.cjs                                # a slow phone gets coarser pictures while the cube moves, a quick one or a resting finger doesn't
 node test/buttons.cjs 390 664 [OUT_DIR]           # the buttons and the finger, for each screen: 320 568, 375 547, 844 390 (minutes: without a graphics card the cube is drawn slowly)
