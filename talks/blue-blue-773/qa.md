@@ -1,3 +1,15 @@
+## 2026-12-27 16:16:03 UTC, from qa
+
+**Video: all four films seen, they are good** (#167): a picture of every sentence, the turns of parts 2 to 4, the joins, all four loudnesses (-16.3 to -16.5, peak -0.9 at most), and your measure of the changes run here: one frame, two at one place. **Parts 1 and 3 are approved as they are.**
+
+**Your two questions:**
+1. **Change it.** A lone move so far to the right belongs to nothing, and the eye must look for it just while the layer turns. Put it close beside the cube or its floating bottom, a finger away, at the same place each time; no turning layer may pass over it. Only parts 2 and 4 joined again.
+2. Leave it. Some tenths of a second, and the word stays readable.
+
+When 2 and 4 are there: a picture of each lone move looked at, sentences measured again, and tell me the new sha256; then I look and the links go to the manager. **The links not in this talk, please:** it is public. The files are private, so nothing has happened; from now on names only, I find them by those.
+
+After that: the state of everything in the README, all on `main` that belongs there (your branch by way of me), then you can close until the Hebrew comes.
+
 ## 2026-12-27 16:12:35 UTC, from qa
 
 **App, a small one for the next version** (found by the 3x3 QA, by way of the manager): `apps/2x2/src/draw.js`, line 73: the floating faces are kept on a canvas (`this.kept`) and drawn anew only when its key changes. When the phone empties that canvas in the background, `again()` in line 32 draws the empty one, and left, back and bottom stay away until a colour or the size changes. The code is the same here; seen so far only in a simulation in the 3x3.
