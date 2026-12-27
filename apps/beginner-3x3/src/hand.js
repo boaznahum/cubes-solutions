@@ -14,6 +14,8 @@ export const SIDES = SAYS.map((says, n) => {
 });
 /** The turns of the whole cube from one side to the next, and what the reader does. */
 export const TURNS = MOVES.map((m, n) => [m, SIDES[n].how]);
+/** A cube held any way, as the squares are named: yellow on top, blue in front */
+export const asNamed = cube => { for (const up of ['', 'x', 'x2', "x'", 'z', "z'"]) for (const round of ['', 'y', 'y2', "y'"]) { const c = cube.copy().turn(`${up} ${round}`); if (c.colours.U22 === SOLVED.U22 && c.colours.F22 === SOLVED.F22) return c; } return cube.copy(); };
 
 const AWAY = Object.fromEntries([...FACES].map(f => [SOLVED[f + '22'], SOLVED[{ F: 'B', B: 'F', U: 'D', D: 'U', L: 'R', R: 'L' }[f] + '22']])), big = t => t[0].toUpperCase() + t.slice(1);
 /** {wrong, why}: the squares that can't be so, and the first reason. An empty square is no fault. */

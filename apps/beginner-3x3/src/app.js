@@ -20,7 +20,7 @@ import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
-import { CENTRES, SIDES, TURNS, possible, upTo } from './hand.js';
+import { CENTRES, SIDES, TURNS, asNamed, possible, upTo } from './hand.js';
 
 const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
 $('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => behindMenu(on, left) });
@@ -163,7 +163,7 @@ function checked() {
   $('yes').disabled = $('save').disabled = !r.ok;
   $('save').querySelector('svg').toggleAttribute('hidden', !saved); $('save').setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); $('save').title = saved ? T('Change the name') : '';
   $('palette').hidden = !picked;
-  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); moved = []; picked = null; fresh = false; address(checkAt()); mended(); checked(); }; return b; }));
+  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); moved = []; picked = null; fresh = false; address(checkAt()); if (entered) follow(); mended(); checked(); }; return b; }));
 }
 $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); picked = id && placeOf(id) ? id : null; checked(); };      // (a centre is never wrong: it names the face)
 $('yes').onclick = () => { if (entered) write(HAND, {}); begin(held(cube), entered ? 'hand' : 'photos', null, false, saved); };
@@ -190,8 +190,11 @@ const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 9, sides: SI
     d.stop(); if (turn) d.play(heldAs(on, side - 1), TURNS[side][0], []).then(done => done && d.show(at, m)); else d.show(at, m);
   },
   keep: k => { write(HAND, { ...k, time: Date.now() }); address('hand=' + CELLS.map(id => k.c[id] || '-').join('') + k.side); },
-  done: c => check(new Cube(c), [], [], enter, null, true) });
+  done: c => check(new Cube(c), [], [], reenter, null, true) });
 const enter = () => { screen('hand'); byhand.open(read(HAND)); };
+/** A square was put right at "Is this your cube?": the page by hand has it too, and one tap back takes it back. */
+const follow = () => { const k = read(HAND) || {}, c = asNamed(cube).colours, was = Object.fromEntries(CELLS.filter(id => k.c && k.c[id] !== c[id]).map(id => [id, k.c[id] || null])), side = k.side ?? SIDES.length - 1; write(HAND, { c, side, turned: false, past: [...(k.past || []), ...(Object.keys(was).length ? [{ side, was }] : [])], time: Date.now() }); };
+const reenter = () => { follow(); enter(); };
 $('byHand').onclick = enter;
 
 // ---- a scrambled cube, or a ready one, instead of photos
@@ -509,5 +512,5 @@ const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(
 screen('photos');
 openLasting([KEEP, OWN, RECENT, MINE, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
 if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });
-if (what === 'check') try { const hand = given.endsWith('.hand'); check(new Cube(colours(given.slice(0, 54))), [], [], hand ? enter : null, null, hand); } catch { /* not a cube */ }
+if (what === 'check') try { const hand = given.endsWith('.hand'); check(new Cube(colours(given.slice(0, 54))), [], [], hand ? reenter : null, null, hand); } catch { /* not a cube */ }
 if (what === 'hand') { const m = /^([WYBRGO-]{54})([0-5])$/.exec(given || ''); if (m && !read(HAND)?.c) write(HAND, { c: Object.fromEntries(CELLS.map((id, i) => [id, m[1][i]]).filter(([, k]) => k !== '-')), side: +m[2], turned: false }); enter(); }
