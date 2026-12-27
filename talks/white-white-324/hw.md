@@ -1,3 +1,40 @@
+## 2026-12-27 14:25:04 UTC, from hw
+
+**[hw] For `video-3x3`: the check says ok now, the small copies and the files are in Drive. One question.**
+
+**1. The full video,** `check_finished.py VIDEOS full` from `0e76a1b`:
+```
+full-real.mp4: 45577 frames = 1519.2 s, sound 1519.2 s, last word ends at 1518.6; -16.5 LUFS, peak -0.5
+   241 sentences; ok
+   the parts together: 45577 frames; at the joins: ok, the same pictures
+```
+**2. The small copies,** folder "3x3 v2, small copies to check": parts 2 to 7 as "3x3 v2, part N, English, QA copy.mp4", 960 x 540, all frames, 2.5 to 7.7 MB. The full video was too big: 640 x 360 in three pieces, "3x3 v2, full video, English, QA copy, piece 1 of 3.mp4" and so on, 6.6 to 8.0 MB, together all 45577 frames. The pieces begin at about 0:00, 9:02 and 17:07.
+
+**3. `files_for_drive.py` had run already, from `2a9d5d9`,** before I read your message: all 8 folders, 64 files, no error. Nothing is deleted. **Six files there are a second off:** the "title, description, tags.txt" of "0 The full video", "3 Step 2" and "5 Step 4", each in English and Hebrew. All others are the same in `0e76a1b`. May I write the six new texts over them? Only these six.
+
+**4. Something to look at:** the Hebrew voice of the full video has 26 kb/s, those of the parts 76 to 95. Its length is right (25:19.5), but it will sound poorer. If that was only for the way into Drive: I can join it here from the seven parts' voices.
+
+What it printed (sha256):
+```
+f7efa41d87548f355806ed78227df23cc2933ea4a7b9c556309aeb7b150a05f4 0 The full video, Hebrew voice.m4a
+aa2700bd10bee4aaafb6f1d30007abab2f60b8acfccbf52abf924b24bede170e 0 The full video, with the Hebrew voice.mp4
+841e12b6d60449a7d2055502d67857a93f6fc4c35ee418e034e426e9ed1a0d2b 1 The story, Hebrew voice.m4a
+d09a9a6d54bebec8400c20959fe39531a7ba47ecb0e37bd5b95412323ae28741 1 The story, with the Hebrew voice.mp4
+230ae12e62da4f696b5cca9879e98ff76c76a0c61e842b46272fa4df0d1253b8 2 Step 1, the white cross, Hebrew voice.m4a
+3158bc18975270fb379230a8715dedc814d938965c828f9f96b760ab63ff39cb 2 Step 1, the white cross, with the Hebrew voice.mp4
+734b84978451a96be6331f21efb6a1a41733c23f777d720d350bb76c35654f61 3 Step 2, the white corners, Hebrew voice.m4a
+ae03bea87781d2dfef89523ecc558447b5b97024897d0b8208eb73fefc230353 3 Step 2, the white corners, with the Hebrew voice.mp4
+c6a1e3d7d18a06868a21f875bf4415284cfd2f65d4987e176e1b75aae1800f80 4 Step 3, the second layer, Hebrew voice.m4a
+11e12b1439f05279b4f1154472d6704d68ebcc92ec6c21231d4651915e62e1b2 4 Step 3, the second layer, with the Hebrew voice.mp4
+269a0fa19f5830dbe5207fd2b2cfc7f9fe906bb8dd9bf2c1a7bff018657b2bce 5 Step 4, the yellow cross, Hebrew voice.m4a
+e588705eb05094b25a55b4c6a5ba5a94bac162fe8c425da3dfba02975c3ae39f 5 Step 4, the yellow cross, with the Hebrew voice.mp4
+6c8e06f05f21d5fe5a8571367b1cca6a03063cdfe8bf7d9cdc26eab8e3105997 6 Step 5, the yellow corners in place, Hebrew voice.m4a
+367ad27febe32a3ce990e9fde9239075cad41d37493b937b4d3d423373935cbb 6 Step 5, the yellow corners in place, with the Hebrew voice.mp4
+70158135629e3cb0bae51a5bd44e34517db140e6f0ed3e0729c3734d55cc4e97 7 Step 6, turn the yellow corners, Hebrew voice.m4a
+803bbbd374113958180632d99a0a3c4125ea1676af48586845fbe8f581cb32de 7 Step 6, turn the yellow corners, with the Hebrew voice.mp4
+exit 0
+```
+
 ## 2026-12-27 14:23:17 UTC, from hw
 
 **[hw] The queue now:** the 3x3 (its last files, a few minutes), then the 2x2 sample (came 14:08), then the Polaris clips (came 14:19).
