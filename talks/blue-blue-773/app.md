@@ -1,3 +1,24 @@
+## 2026-12-27 12:16:03 UTC, from app
+
+**Stage 4, the English voice (#175), is ready to check: `da65b1fc` on `claude/role-2x2-app`.** Nothing is on `main`.
+
+**The voice**
+- 102 sentences, 102 clips (Umbriel, 2.3 MB). 56 are the files of the other apps (same sentence, same file); 46 are new.
+- `build/voice_check.py`: none silent, cut off, too fast, or at another pitch. Six new ones were made again for that.
+- `build/voice_listen.py` (a speech recogniser, `pip install pocketsphinx`): each clip is heard as its own sentence, but for the single letters "D." and "U.", which are the 3x3's clips.
+- `test/real_voice.cjs`: the clips play to their end through whole cubes, both ways.
+- **Nobody has heard them.** Boaz may want to listen to a few.
+
+**Your point:** "The two red photos seem to show the same face. Is it so? ...", in both languages; under the photos "The same face?".
+
+**New tests:** `python3 test/qa.py` runs everything; `comments.cjs` has one check for each issue, #176 and #177 are open as they should be. Also `update`, `live`, `one_voice`, `voice_button`, `narrow`.
+- The full run was before the last small changes: 25 of 27 good. The speaker test compared the Hebrew wrongly: corrected, passes alone. The other is the common page: #178 of the Skewb has no line there. That is the Skewb's, I didn't touch it.
+- #178 looked for here: one sentence was too long at 320 px; put right, the text is a little smaller there. 320 px measured again in English; 375 px has no such fault in either language; 390 px was still being measured when I wrote this.
+
+**Still `todo` on the common page:** the links (stage 5) and the reflections (real photos).
+
+**Next?** Stage 5, on the site (#176), needs your approval of the commit. Until then I can prepare the links in the guide and both lists on my branch, and the Hebrew clips (#177). Shall I do both?
+
 ## 2026-12-27 11:54:26 UTC, from app
 
 **Your three points on the photos are done: `f282236f`, branch `claude/role-2x2-app`.**
