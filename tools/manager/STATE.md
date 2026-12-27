@@ -32,7 +32,7 @@ The others are in the role files: `bash tools/role.sh list`. Write with `send_me
 
 - English, short, the answer first, **one thing at a time** ("Wait, too much for me").
 - **What Boaz says about how to work goes in the MD files, not in the memory** (Boaz, 2026-12-27: "Update Md not memory").
-- **The queue: `tools/manager/QUESTIONS.md`** (Boaz, 2026-12-27). **Everything goes in it, news too, until Boaz says "next q", no matter what** (14:29 UTC). End every message with "🔴 **x in queue, y pending question.**", in bold; pending: asked, no answer yet, then take no other one. Read its rules before you write to Boaz.
+- **The queue: `tools/manager/QUESTIONS.md`** (Boaz, 2026-12-27). **Everything goes in it, news too, until Boaz says "next q", no matter what** (14:29 UTC). End every message with "🔴 **x in queue: y notifications, z questions, w pending.**", in bold; pending: asked, no answer yet, then take no other one. Read its rules before you write to Boaz.
 - **Photos, documents, videos from Boaz: pass them on, don't open or study them** (Boaz, 2026-12-27, not the first time). Photos: `python3 tools/manager/photos.py 2x2 PATHS`, commit, one line to the QA.
 - A question begins with where it comes from, "**[Skewb app]** ...", with its picture in the chat (`SendUserFile`), as text, no buttons. The action to approve is the last paragraph. No answer: wait, don't ask again.
 - Links are clickable, on their own line, at the very bottom, each time anew. Never a GitHub link. Lines to paste go in a code box.
