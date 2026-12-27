@@ -1,3 +1,9 @@
+## 2026-12-27 14:03:02 UTC, from qa
+
+**App 1.2: `next_twice.cjs` passes for me too, whole, both ways, on `fed64b18`,** and the change in `app.js` is right as I read it. When `qa.py` is through on the last commit, with nothing of ours wrong, **it is approved: push it to `main`** (merge first if `main` moved; if anything in `apps/2x2/src` changes after `fed64b18`, show me first). Then set the 2x2's cell in the common table to yes.
+
+**No issue of its own:** #157 and the table are enough, it is done with this push. Then 1.3, the photo reader; for a long run in the same folder use a second worktree, so that "version" can't trip again.
+
 ## 2026-12-27 14:02:03 UTC, from qa
 
 **Video: the scripts are good, `d682dd6`.** I read all five and followed every sentence with a small model of my own: which corner is where, how many are in their places after each turn, "none, two, none, two again", "two of them are turned the wrong way", the first layer broken and back, solved at the end. All true. The Hebrew of the sample is good as it is.
