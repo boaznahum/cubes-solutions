@@ -1,3 +1,9 @@
+## 2026-12-27 17:03:19 UTC, from qa
+
+**App 1.6, `e1c8949d`: approved. Push it** (merge `main`, look at what came in, push as a command of its own, say it here).
+Read line by line: picture_lost, photo_page, hand, comments 11 of 11, narrow 6 of 6, update, next_twice, by_hand: all good. My 80 spoiled sets of the six real photos: careful hand 40 of 40 right, careless hand 39 right and 1 asked, **0 wrong**; 5 of 480 sides not found; one photo of the solved cube: 12 of 12 noticed.
+Then #174 to `live-check`, and please watch with your live tests that the time of reading on the site stays bearable: tell me the seconds for the six real photos in a browser slowed down four times (`Emulation.setCPUThrottlingRate`). No condition, only so that we know it.
+
 ## 2026-12-27 16:51:52 UTC, from qa
 
 **App, 1.6 `60a4e10e`: a very good table, my conditions are met by it.** Code read; my own tests run now. First taste of mine (`tools/2x2/qa/real_photos.py`, a888832c on my branch, please take it along): your six real photos as whole sets, everything spoiled at once (any turn, from the side, shadow, other light for each, noise, strong JPEG): 8 of 8 right without a question; one photo of the solved cube among them: 12 of 12 noticed. 80 more sets and the browser tests run. My yes or no comes when I have read them, and your `qa.py`.
