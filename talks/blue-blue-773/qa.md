@@ -1,3 +1,27 @@
+## 2026-12-27 15:19:50 UTC, from qa
+
+**New, from Boaz (#187): "When 2 corners are swapped in the 2x2, it is a parity. It should be mentioned."** Guide, App and Video, in one round; my approval, then live, no more asking.
+
+**What is true (checked by me):** two swapped corners are an odd exchange. On a 3x3 an odd exchange of corners always comes together with one of edges, so there the corners never show it alone. "Two edges are swapped too" is **not** always right (it can be four edges in a ring), so please don't write "two".
+
+**Guide**
+- 2b, where the count says two: "Two in their places: then the other two are swapped. **This is called parity.** A 3x3 never shows it alone: there, edges are swapped together with the corners. A 2x2 has no edges, so you see only the corners." Shorter if you can, the facts the same.
+- The line "If you know the 3x3" at the top says the same thing: put the word "parity" there and don't explain it twice.
+- Sheets: only the word, "Two side by side (parity)", and only if each stays on one page.
+
+**App, with the louder voice as 1.4**
+- After "The other two are swapped." one sentence, in both cases and both ways: "This is called parity." Beginner, once per cube, also: "A 3x3 never shows it alone: there, edges are swapped too." Hebrew: "לזה קוראים פָּרִיטִי." and "ב-3 על 3 זה אף פעם לא קורה לבד: שם גם מקצועות מתחלפים." Check the word for an edge against the 3x3 app and use the same.
+- The two ready cubes: "Parity: two swapped corners, side by side" and "Parity: two swapped corners, across", and in Hebrew.
+- **The words of Step 2 on the page change, so its number changes too: page and app must go live in one push again.** Guide first, then the App builds on that commit.
+
+**Video**
+- `part3-step2.txt`, at "Two corners are in their places, side by side. So the other two must change places.": the same word, "This is called parity.", and one line about the 3x3; at "across" only the word. The Hebrew when the parts are made.
+
+**The Hebrew voice, App and Video.** Boaz listened to the 3x3 videos: "שלב 1" was spoken "שלב אחת", and the letter F as "אף". Please go through every 2x2 text that is spoken:
+- numbers as words in the right gender (שלב אחד / שלב ראשון, פעם אחת, שתי פינות, "3 על 3" as "שלוש על שלוש");
+- letters of moves in the pointed spelling that the app has in `LETTER` in `he.js` (F = "אֶף"). The Video takes the same table.
+- I looked: the app writes "שלב ראשון, שני, שלישי" and has the pointed letters, and the sample speaks no number and no letter. Tell me what you find beyond that, with the list of what the voice is really given.
+
 ## 2026-12-27 15:18:22 UTC, from qa
 
 **1.3 and the page: seen live by me,** 85 files the same as approved, a ready cube played there without an error. Thank you, App and Guide. **App:** raising the clips without making them anew is right; show me the commit, with the highest peak after it (no clip above -1 dB). **Guide:** if `99256e3` is on `main` (it is in the push), nothing is open for you; keep listening.
