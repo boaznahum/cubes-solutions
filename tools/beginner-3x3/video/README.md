@@ -31,7 +31,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | File | What it is |
 |---|---|
 | `solve.txt` | one whole solve, a line per step, by the guide's own method; `python3 solve.py 506` writes it, `--pick` finds short ones |
-| `solve-v2.txt` | the same solve with the guide's white cross of today: another scramble, the same cube after step 1, so steps 2 to 6 are the same turns |
+| `solve-v2.txt` | written and checked by `solve_v2.py`: the same solve with the guide's white cross of today: another scramble, the same cube after step 1, so steps 2 to 6 are the same turns |
 | `make.py` | script to video |
 | `realistic.py` | the Blender cube of the guide's pictures (`../real3d_guide.py`), with turning layers |
 | `voice.py` | the voice (the same file as the 5x5's) |
