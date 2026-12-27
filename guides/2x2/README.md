@@ -2,7 +2,7 @@
 
 The ordinary 2x2x2: 8 corners, no centres and no edges. Not [Meffert's Pocket Cube](../mefferts-pocket-cube/), which changes its shape.
 
-**Status:** Boaz agreed to the story on 2026-12-27 (#164). The page is drafted, with way A in Step 2 (#165). Not on the site yet.
+**Status:** Boaz agreed to the story on 2026-12-27 (#164). The page and both cheat sheets are drafted, with way A in Step 2 (#165). Not on the site yet.
 
 ## The method in short
 
@@ -96,6 +96,9 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 | File | What it is |
 | --- | --- |
 | `index.html` | The page |
+| `cheat-sheet.html` | The colour cheat sheet, one page. Its pictures are `img/cheat-*.svg`, tighter copies with bigger text, and `compare-*.svg` |
+| `cheat-sheet-bw.html` | The same for a black-and-white printer. Made, with `img/bw/`, by `python3 tools/2x2/bw_sheet.py`: change that, not the page |
+| `../../tools/2x2/shot.js`, `sheets.sh` | The page and the sheets at phone width, light and dark, and the sheets as they print |
 | `figures.py` | Draws every picture in `img/` from `model.py` states: `python3 figures.py`. `steps` and `notation` come twice, for phones and wide screens |
 | `model.py` | The 8 corners, with the notation, colours and sequences of `../beginner-3x3/model.py`. `CHECKS`: every sequence. `Solver` follows the story and compares only colours that the reader sees; `way` is A, B or C. It plays all 5,670 ways of the white corners, from each of the four first corners, and all 648 ways of the yellow ones with each way: together all 3,674,160 positions |
 
@@ -106,7 +109,6 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 
 ## Still missing
 
-- Both cheat sheets, their section on the page and their buttons in its crumb line.
 - A photo of a real 2x2 for the top of the page.
 - Menu line in `guides/index.html`, row in `README.md`, entries in `sitemap.xml`: the last commit.
 - Realistic pictures, after the drawn ones are final.
