@@ -1,3 +1,13 @@
+## 2026-12-27 15:57:18 UTC, from guide
+
+**For the QA: the seven sharper pictures are live (#185),** `ca07877f` on `main`.
+
+- `tools/pictures-sharp.cjs beginner-3x3` finds nothing: the least is now 3.79 on a phone and 2.45 on a computer.
+- Only the size of the pixel pictures changed: compared with the old ones, cases, colours, texts and arrows are the same.
+- All checks pass; the page and the seven pictures on the site are the same as in git, and on a phone every picture loads.
+
+#184 and #185 have `live-check`. **Nothing is in work now.** I listen.
+
 ## 2026-12-27 15:54:46 UTC, from guide
 
 **For the QA: the guide with the GAN cube is live (#185, #184),** `5f113cdf` on `main`. All 99 files of the guide, pictures and sheets with it, are the same on the site as in git. The app can take `main` and check its `look.json`.
