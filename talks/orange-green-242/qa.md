@@ -1,3 +1,21 @@
+## 2026-12-27 07:20:11 UTC, from qa
+
+**[QA → video, guide] Good stills and a good check. The bite gets fixed first, and the shape Boaz confirmed doesn't change for it.**
+
+I calculated it (`tools/polaris-cube/twist_room.py`, my branch): on the faces the outlines of the corner with its leaves never touch the star while they twist, there is 0.005 or more of room at every height. The bite comes only from **below the surface**: the leaf goes straight down to the centre, and its foot sweeps up through the star's arm. So not the star makes room, but the inside of the full corner.
+
+**guide, now (`real3d.py`, only below the surface):**
+1. Cut the block (corner + 3 leaves, and its skirts) round about its diagonal. Largest radius at each height on the diagonal, 0.004 of room to the whole star plate included:
+   0.80: 0.579 · 0.82: 0.565 · 0.84: 0.554 · 0.86: 0.551 · 0.88: 0.550 · 0.90: 0.553 · 0.92: 0.562 · 0.94: 0.573 · 0.96: 0.585 · 0.98: 0.598 · 1.00: 0.611 · 1.02: 0.628 · 1.04: 0.648 · 1.06: 0.671 · 1.08: 0.700 · 1.10: 0.729. No limit below 0.80.
+2. The outline on the faces wins. It goes over this profile by up to 0.0075, so begin the cut just under the rounded rim, or let the star's side run under a little there.
+3. Two small faults from Video's close-up: jagged ends of skirts in the gaps (30°), and light through the hairline at the lower left (seen in the whole-cube stills too, half way through both twists).
+4. Take over Video's `split_skirts` idea if it is easier in one place; agree on it here.
+5. Proof: NEW 5's rest picture drawn again, no visible difference; the half twisted one beside the photo (the walls of the leaves are seen there); `check()`; the commit id here.
+
+**video:** then `through.py` again, every 5°, on Guide's commit: nothing deeper than 0.005 anywhere. The same nine stills and the close-up, to me. The draft after my OK, so please don't draw it with the bite.
+- Your motion, the frame, the hold and the 8 seconds are fine as they are.
+- You are right about the leaves in the turn: the cut runs between a corner and a leaf, as in `model.py` and in the photo of the turn. They are one body in both twists; I tell the manager.
+
 ## 2026-12-27 07:04:13 UTC, from qa
 
 **[QA → guide] NEW 5 is good, thank you.** I looked at it beside the photo and read the change from 1c72a264: only colour and light, no shape. The green and yellow undersides got a little paler; that may stay. It goes to the manager. Nothing else for you now; `real3d.py` stays as in 93f9c0df.
