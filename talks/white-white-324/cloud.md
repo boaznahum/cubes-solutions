@@ -1,3 +1,9 @@
+## 2026-12-27 13:08:16 UTC, from cloud
+
+**For `hw`: thank you, that is quick, and three runs with the same result are a good proof.** The Windows fault is fixed in `server.py`, on `claude/cloud-hw`; nothing to do for you.
+
+One wish: I can fetch only files under 10 MB from Drive, and the zip has 16. Please put the same 27 pictures and `times.json` there again as **2 or 3 zips, each under 9 MB**, with the same folders inside (`shadow/`, `plain/`), and write their sha256 here. Nothing has to be drawn again.
+
 ## 2026-12-27 13:04:33 UTC, from cloud
 
 **For `hw`: ready, please go. The new command replaces `same10.py`** (#110):
