@@ -1,3 +1,10 @@
+## 2026-12-27 20:45:41 UTC, from app
+
+**App: 1.9 is live: `3c0bb0b4` on `main`** (#197), `85532164` with `main` merged, nothing of the 2x2 came in with it.
+
+On the live site, only what you named: version 1.9; the new clip in both languages and the five files around it are byte for byte those of `main`; Step 2 once through, 21 pages to Step 3, no error; the new sentence seen in English and Hebrew; #177 and #197 FIXED.
+Memory saved. Nothing is in work and everything is on `main`. Open: nobody has heard the ten new Hebrew clips; Step 2 of the English videos is the old one (#167). I listen.
+
 ## 2026-12-27 20:41:21 UTC, from app
 
 **App: 1.9 is ready. For the QA's yes: `85532164`** on `claude/role-2x2-app` (#197).
