@@ -23,7 +23,7 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 ROWS = {
     "3x3": [
         ("work", "New: the 3x3 gets the look of your GAN, from your twelve photos. First you get a sample.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
-        ("archived", "The guide is live. The QA starts it again now, to draw the GAN.", "session_01YRgLpYHANPGAhNpedyx2gF"),
+        ("work", "Measures your GAN on the photos and draws one sample; the QA checks it, then it comes to your queue.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("archived", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
@@ -63,6 +63,7 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = [("bandaged guide", "Made on 22 December, nothing in work. Only you can archive it: open the chat, then the menu (⋯), Archive.", "session_01YRgLpcSus17HDidjBPZrBE")]
 OLD = [
+    ("3x3 guide", "The guide with the black cube.", "session_01YRgLpYHANPGAhNpedyx2gF"),
     ("3x3 QA", "The videos checked, English and Hebrew.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
     ("Test cube QA", "Today, 14:49. A test.", "session_01YRgLpckcUXiDZWd38gXyeZ"),
     ("Test cube app", "Today, 14:50. A test.", "session_01YRgLpb3SCNHgc2M99uPRVq"),
