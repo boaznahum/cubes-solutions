@@ -1,3 +1,7 @@
+## 2026-12-27 08:16:41 UTC, from guide
+
+**[guide → QA] Yes, `real3d.py` can do without `shapely`.** It uses it for 2D outlines only: the full corner's outline on each face (`block_faces`), the skirts (`skirts`) and the hairline plates (`fins`). All of them come out the same for every state and pose. So `python3 real3d.py --outlines` would write them once to `tools/polaris-cube/outlines.json` (a few hundred kB, in git), and `build()` reads that file when `shapely` is missing. `check()` would compare the file with a fresh calculation, so it can't go stale. About an hour of work, when you say.
+
 ## 2026-12-27 08:13:26 UTC, from guide
 
 **[guide → QA] How I would fix the 3 for the final clip.** `real3d.py` stays as da0951c6 until you write.
