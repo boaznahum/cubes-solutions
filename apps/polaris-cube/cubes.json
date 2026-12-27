@@ -14,5 +14,17 @@
  {
   "name": "Another mixed cube",
   "cube": "DRF_DLF_urf_drf_urb_dlf'_urb'_DLB_dlf_URB'_DLF_urf_DLF'_DRF_drb'_URF_DRB_DLF'_DRB_DRF_URB_ulf_urb_DRB'_dlf_ulb'_URB_DRF'_ulb_urf~UF~0"
+ },
+ {
+  "name": "Three stars, one run",
+  "cube": "DRF'_DLF_DRF_DLF'_ULF'_URF_ULF_URF'~FU~0"
+ },
+ {
+  "name": "Three stars, two runs",
+  "cube": "ULB'_URB_ULB_URB'_URF'_ULF_URF_ULF'_ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_ULB'_ULF_ULB_ULF'_DLF'_DLB_DLF_DLB'~LD~0"
+ },
+ {
+  "name": "Only the stars",
+  "cube": "ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_DRB'_DRF_DRB_DRF'_URF'_URB_URF_URB'_DRF'_URF_DRF_URF'_URB'_DRB_URB_DRB'_URF'_URB_URF_URB'_DRB'_DRF_DRB_DRF'_DLB'_DLF_DLB_DLF'_DRF'_DRB_DRF_DRB'~DR~0"
  }
 ]

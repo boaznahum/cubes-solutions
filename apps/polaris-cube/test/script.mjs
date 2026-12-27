@@ -12,13 +12,14 @@ const N = +process.argv[2] || 300, bad = {}, wrong = t => { bad[t] = (bad[t] || 
 const home = c => { const at = Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [q.slice(7), nameOf(cap(c.pose[q], q))]), all = at.every(([, p]) => p); if (!all) return false; const sides = new Set(at.map(([q, p]) => [...'UDFBLR'].map(f => +q.includes(f)).join('') + p)); return sides.size === 8; };
 const together = c => { const at = Object.fromEntries(Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [nameOf(cap(c.pose[q], q)), q.slice(7)])); return [...'UDFBLR'].every(f => { const four = Object.keys(at).filter(p => p.includes(f)).map(p => at[p]); return [...'UDFBLR'].some(s => four.length === 4 && four.every(q => q.includes(s))); }); };      // around each face the four corners have one side in common
 const run = (steps, what) => {
-  let count = 0, cube = steps[0].cube;
+  let count = 0, stage = '', cube = steps[0].cube;
   for (const s of steps) {
     if (!alike(cube, s.cube)) wrong(`${what}: a step doesn't begin where the last one ended`); cube = s.turn.reduce((c, m) => step(c, m).next, s.cube); if (!alike(cube, s.after)) wrong(`${what}: after`);
+    if (s.stage !== stage) { stage = s.stage; count = 0; }
     if (s.count !== null) { if (s.count < count) wrong(`${what}: the count goes back`); count = s.count; }
     texts.add(s.title); for (const a of s.acts) { const t = a.say || a; if (typeof t !== 'string') wrong(`${what}: no sentence in "${s.title}"`); texts.add(t); said.add(t); }
     for (const m of [...s.marks, ...s.before, ...s.acts.flatMap(a => a.marks || [])]) if (!m.piece && !m.place) wrong(`${what}: an outline of nothing in "${s.title}"`);
-    for (const [k, a] of s.acts.entries()) for (const [word, colour] of [['cyan outline', 'cyan'], ['orange outline', 'orange']]) if ((a.say || a).includes(word)) { const now = (a.marks || s.acts.slice(0, k).findLast(x => x.marks)?.marks || s.before), m = now.find(x => x.colour === colour); if (!m || colour === 'cyan' && now.some(x => x.piece === pieceAt(s.after, m.place))) wrong(`${what}: "${word}" is said and not to be seen`); }
+    for (const [k, a] of s.acts.entries()) for (const [word, colour] of [['cyan outline', 'cyan'], ['orange outline', 'orange']]) if ((a.say || a).includes(word)) { const now = (a.marks || s.acts.slice(0, k).findLast(x => x.marks)?.marks || s.before), m = now.find(x => x.colour === colour), then = s.acts.slice(0, k + 1).filter(x => x.move && !a.marks).reduce((c, x) => step(c, x.move).next, s.cube); if (!m || colour === 'cyan' && now.some(x => x.piece === pieceAt(then, m.place))) wrong(`${what}: "${word}" is said and not to be seen`); }
     s.turn.forEach(m => texts.add(called(m)));
   }
   if (steps.some(s => s.none)) wrong(`${what}: no answer`); if (!steps.at(-1).end || !together(cube) || !home(cube)) wrong(`${what}: the corners are not all in their places`);
@@ -35,8 +36,8 @@ JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8')).f
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), body = html.slice(html.indexOf('<body>'), html.indexOf('<script type="module">')).replace(/<script>.*?<\/script>|<!--.*?-->/gs, '').replace(/<(\w+)[^>]* data-own[^>]*>.*?<\/\1>/gs, '');
 for (const [, t] of body.matchAll(/>([^<>]*[A-Za-z][^<>]*)</g)) texts.add(t.trim()); for (const [, t] of body.matchAll(/aria-label="([^"]+)"/g)) if (t !== 'Menu') texts.add(t);
 for (const f of ['app', 'draw', 'free']) for (const [, t] of fs.readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8').matchAll(/\bT\((?:[^()]*\? )?'((?:[^'\\]|\\.)+)'/g)) texts.add(t.replace(/\\n/g, '\n'));
-['Step 1 of 3: The corners · 2 of 4 done', 'Step 1 of 3: The corners', 'Step 2 in the guide', 'White-red corner', 'Step 1 · 2 turns', 'Step 1 · 1 turn', 'Now.', 'Now, just after Right down.', '1 move back, just after the turn to the left.', '9 moves back, the cube you started with.'].forEach(t => texts.add(t));
-texts.delete('&nbsp;'); texts.delete(', the cube you started with');
+['Step 2 of 3: The stars · 3 of 6 done', 'Steps 1 and 2 · 19 turns', 'White star', 'Skip to Step 2', 'Skip to the end of Step 2', 'Step 1 of 3: The corners · 2 of 4 done', 'Step 1 of 3: The corners', 'Step 2 in the guide', 'White-red corner', 'Step 1 · 2 turns', 'Step 1 · 1 turn', 'Now.', 'Now, just after Right down.', '1 move back, just after the turn to the left.', '9 moves back, the cube you started with.'].forEach(t => texts.add(t));
+texts.delete('&nbsp;'); texts.delete('star'); texts.delete(', the cube you started with');
 page.lang = 'he'; ['every corner was twisted half a click', 'the turn to the left', 'the whole puzzle was turned'].forEach(t => { texts.delete(t); texts.add(`2 moves back, just after ${t}.`); });
 const none = [...texts].filter(t => { const h = T(t); return !/[א-ת]/.test(h) || /[A-Za-z]{3,}/.test(h.replace('GitHub', '').replace('Cookie', '')); });
 console.log(`${N} cubes: pages ${Math.round(pages.beginner / N)} beginner, ${Math.round(pages.advanced / N)} advanced; ${texts.size} texts`);
