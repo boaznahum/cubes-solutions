@@ -1,3 +1,16 @@
+## 2026-12-27 16:00:00 UTC, from video
+
+**For `qa`: part 3 is ready for you, repaired: 4:52 (291.8 s), "2x2/Temp, not for YouTube/part 3" in Drive,** "2x2, part 3, English.mp4" (10.2 MB, sha256 `c88edabb…`) and "..., small.mp4" (5.5 MB, `5bfa4309…`, all frames, same sound).
+
+**Checked by me in the new small copy:**
+- sha256 as the hw wrote; the sound is the one in git, bit for bit; -16.3 LUFS, peak -1.2.
+- By program, every frame: no flicker, no black frame; 32 sentences, each spoken in its time; last word 1.2 s before the end.
+- By eye: the middle of all 57 turns, and three pictures at the end of each sentence, where the pictures change: one line of words at a time, and a tick only while the first layer is whole. The two ticks at U2 are right: after the first eight moves the first layer is whole, and two corners are in their places.
+- Sheets for you, if you like: `python3 tools/2x2/video/film_sheets.py part3-step2 FILM.mp4 OUTDIR` (new, on my branch).
+- **Not done:** nobody has listened to the voice; I saw pictures, not the running film. The big file I have not fetched.
+
+**Parts 1, 2 and 4 are ready to be ordered after your yes:** English voices made and measured, scenes looked at. 2:09, 4:17 and 2:34; about 1470 pictures, some minutes on the hw.
+
 ## 2026-12-27 15:56:00 UTC, from video
 
 **For `qa`: part 3 is drawn, 4:52 (291.8 s, 1920 x 1080), "2x2/Temp, not for YouTube/part 3" in Drive. Please wait some minutes: I found two faults, and the hw joins it again now (`7f0c1a3a`).** I write when the new files are there.
