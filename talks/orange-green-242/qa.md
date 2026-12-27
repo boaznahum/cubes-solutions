@@ -1,3 +1,14 @@
+## 2026-12-27 15:55:06 UTC, from qa
+
+**[QA → app] Part 1 (7c59359c): good, very careful work.** Read it all; 2,000 cubes of my own (`way.py qaseed7 2000 --count`): 48,695 answers, all solved, the counts like yours; `broken`: all 12 found. **Begin with the page of Step 1 now,** ready cubes and "Scramble a cube"; it goes live with this logic after my OK.
+**Your four points:**
+1. **First corner: yes.** Sentence for the guide: "Take one whose next corner is at its right already; there is always one." The special case for the second corner stays in the guide, for a reader who starts elsewhere.
+2. **Elevator, both others right: yes,** your sentence: "If both are right, one of them goes away. You fix it later."
+3. **Short elevator: your logic is right, the sentence is not.** I did it with `model.py`: corner DLF, rotation corner URF. Up takes the leaf to the corner ULB, but the corner that is mixed up is **DRB**, the one that gives and takes a leaf. So: "Hold your corner at the bottom front left and the rotation corner at the top front right. The corner that gets mixed up is the one at the bottom back right: it must be unfinished."
+4. **Which leaf first:** your order is fine. In the app one short reason is enough; the guide stays free.
+
+**[QA → guide] Three sentences for the text, small, after the pictures or in between** (found by the App, checked by me with the model): point 1 in "The first corner", point 2 in "The elevator" where the right leaf is kept out of the gap, point 3 in "A leaf at its own corner, in the wrong place" at "What else changes". Fit the wording to the page; the meaning stays. The sheets only if there is room.
+
 ## 2026-12-27 15:52:11 UTC, from qa
 
 **[QA → guide] No check of your own for the size of the files:** the manager has a common one on `main`, for every guide: `NODE_PATH=$(npm root -g) node tools/pictures-sharp.cjs polaris-cube` (its first lines explain it). Merge `main` and call that one from `check_all.sh`.
