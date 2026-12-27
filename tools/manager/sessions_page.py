@@ -35,9 +35,9 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("work", "Your simpler Step 2 is live in guide and app; all 648 positions tried, always right. Tests the app on the site.", "session_01YRgLpauPX3ran18DoU2AhC"),
-        ("work", "Live: your simpler Step 2 and the shadow faces. Now: the section Why it works.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("work", "1.8 is live, with your simpler Step 2. Now: 1.9, one better sentence.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
+        ("archived", "Finished: your simpler Step 2 is live in guide and app, all 648 positions tried. Opens again after your word on the videos or the app.", "session_01YRgLpauPX3ran18DoU2AhC"),
+        ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
+        ("archived", "Finished: 1.9 is live, with your simpler Step 2.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
         ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
@@ -47,10 +47,10 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Checked all 29 pictures of the guide on the site. App 0.6 is live and tested on the site. Next: 0.7, a wrong sentence in Step 1 repaired. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "Checked all 29 pictures of the guide on the site. App 0.7 is live and tested on the site. Waits for 0.8, the leaves and the end, to test it. Next to it: an English voice for the three clips, and the edges of the photos cut off.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "0.6 is live: it guides you through the corners and the stars. Next: 0.7 repairs a wrong sentence in Step 1, then the leaves, 0.8.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
-        ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
+        ("work", "0.7 is live: it guides you through the corners and the stars. Now: 0.8, the leaves and the end; its tests are running.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
+        ("archived", "The pictures of all three clips are approved. Opens again for the English voice.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
         ("archived", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
@@ -59,8 +59,8 @@ ROWS = {
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
-        ("work", "Compared the guide with the rules: all sequences are right, some texts get corrected. Leads the guide session.", "session_01YRgLpYD3p1cuXv9QkuZpsX"),
-        ("work", "Makes one sample of a realistic picture from your 12 photos, and shows it to you in its chat.", "session_01YRgLpZKzJR3S2wYSGaMQpc", SITE + "guides/shengshou-five-axis-5x5/"),
+        ("archived", "Finished: the whole guide is checked and live. Opens again after your try on the puzzle or your comments.", "session_01YRgLpYD3p1cuXv9QkuZpsX"),
+        ("archived", "Finished and live: realistic pictures from your photos, a recipe for 1a, corrected texts.", "session_01YRgLpZKzJR3S2wYSGaMQpc", SITE + "guides/shengshou-five-axis-5x5/"),
         ("closed", "No app.", ""),
         ("closed", "No videos.", ""),
     ],
@@ -127,10 +127,10 @@ VIDEOS = [
 ]
 
 TODO = [
-    ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
-    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.8, Polaris 0.6, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
+    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.9, Polaris 0.7, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: five notifications, seven questions, two tasks", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
@@ -322,7 +322,7 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 .old,.top{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 .usage{{padding:32px 0 8px}}.usage p{{color:var(--soft);margin:0 0 14px;max-width:65ch}}.usage li{{display:grid;grid-template-columns:minmax(0,1fr) auto 3.5rem;gap:2px 12px;align-items:baseline;padding:10px 0}}.usage li span{{text-align:right}}.usage li i{{grid-column:1/-1;height:12px;border-radius:4px;background:#0046ad}}.usage li p{{grid-column:1/-1;margin:2px 0 0;font-size:14px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks every ten minutes and updates the page when something has changed. Refresh asks for a new look now.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks when you press Refresh, or when a session is finished.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <p class="wrap key">The last line of a sticker: model and effort level. New sessions start on {MODEL_ALL}, medium; only the manager is on high.</p>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>

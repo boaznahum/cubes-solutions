@@ -63,7 +63,7 @@ export const SAY = {
   below: (a, b) => `The one below it, without white: ${a} and ${b}.`,
   sameTwo: 'The same two colours: it is in its place.',
   notSame: 'Not the same two colours: it is not in its place.',
-  all4: 'We look at all four like that, and count.',
+  others4: 'We look at the others like that too.',
   count: { 0: 'No corner is in its place: turn on.', beside: 'Two corners are in their places, side by side: orange. The other two are swapped.', across: 'Two corners are in their places, across from each other: orange. The other two are swapped.' },
   turnOn: 'One corner is in its place. We need two side by side, so turn on.',      // Advanced
   none1: 'No corner is in its place.', untilOne: 'Turn the top until a corner is in its place.',      // the beginner's way: one corner first (#197)
@@ -233,7 +233,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
       if (slow && !known.has(SAY.compare)) {
         known.add(SAY.compare);
         const both = (at, not) => [...at].filter(f => see(at, f) !== not), up = both('UFR', 'Y'), low = both('DFR', 'W'), said = (at, l) => names(l.map(f => see(at, f)).join('')), a = { ids: up.map(f => square('UFR', f)), colour: 'orange' }, b = { ids: low.map(f => square('DFR', f)), colour: 'cyan' };
-        step({ title: 'In its place?', acts: [SAY.compare, { say: SAY.above(...said('UFR', up)), marks: [a] }, { say: SAY.below(...said('DFR', low)), marks: [a, b], rest: true }, hit.right.includes('UFR') ? SAY.sameTwo : SAY.notSame, SAY.all4], marks: [a, b] });
+        step({ title: 'In its place?', acts: [SAY.compare, { say: SAY.above(...said('UFR', up)), marks: [a] }, { say: SAY.below(...said('DFR', low)), marks: [a, b], rest: true }, hit.right.includes('UFR') ? SAY.sameTwo : SAY.notSame, SAY.others4], marks: [a, b] });
       }
     }
     return (slow ? oneFirst : swapTwo)(hit, now, name, hold);
