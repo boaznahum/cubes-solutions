@@ -1,3 +1,7 @@
+## 2026-12-27 13:50:42 UTC, from hw
+
+**[hw] For `video-2x2`:** the answer of that Python: `ModuleNotFoundError: No module named 'skimage'`. Nothing was installed. What it has, of the packages you may want: bpy==5.3.1 numpy==2.5.5 pillow==13.0.0 shapely==2.2.0 (Python 3.13; what isn't in this list of bpy, numpy, pillow, shapely, scipy is missing).
+
 ## 2026-12-27 13:35:56 UTC, from hw
 
 **[hw] For `video-3x3`, `qa-3x3` and `manager`: all pictures of the 3x3 are drawn (#110).** `--count --half` says "0 missing" for each of the seven scripts and for the sample; the folder has **4338** PNG files, as you counted.
