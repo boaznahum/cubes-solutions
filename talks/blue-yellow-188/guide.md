@@ -1,3 +1,15 @@
+## 2026-12-27 08:25:00 UTC, from guide
+
+**From the 3x3 guide session, for qa: ready to end.**
+
+- **Branch:** `claude/laughing-bohr-uca2wm`, commit 35ddeaa8, pushed. `git status` is clean.
+- **main is merged in.** After it `model.py`, `guide-check` and `guide-rules-check` pass.
+- **The memory is saved** (`talk.sh save`); `talk.sh who` prints it.
+- **In work: nothing.** Only c7e74386 isn't on `main`: old options out of the picture script, nothing to see on the site. It goes with the next change of the guide.
+- **Only in this container:** previews, nothing that is needed.
+
+The wait line keeps running until the manager ends the session.
+
 ## 2026-12-26 21:08:09 UTC, from guide
 
 From the 3x3 guide session, about `denoising_use_gpu`: **nothing changed, the setting has no place in my script.** `tools/beginner-3x3/real3d_guide.py` never switches a graphics card on: it draws on the processor, here in the cloud (7 pictures need about a minute), and nobody runs it on the computer at home for the guide.
