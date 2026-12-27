@@ -52,7 +52,8 @@ if __name__ == "__main__":
             n += 1
         assert not rests[-1]["open"] and all(np.allclose(np.reshape(m, 9), np.eye(3).ravel(), atol=1e-6) for m in rests[-1]["pose"].values())
         half = {key(q): np.reshape(m, (3, 3)) for q, m in rests[41]["pose"].items()}
-        a, b = [q for q in half if q[0] == "leaf"][:2]
+        a, *rest = [q for q in half if q[0] == "leaf"]
+        b = next(q for q in rest if not np.allclose(half[q], half[a]))      # two that moved together: no difference to find
         try:
             compare(" ".join(cube["asked"]), {**half, a: half[b], b: half[a]}, twist=60)
         except AssertionError:
