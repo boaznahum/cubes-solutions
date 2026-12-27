@@ -1,7 +1,7 @@
-Saved 2026-12-27 15:07 UTC, commit 45da491
+Saved 2026-12-27 15:08 UTC, commit 45da491
 
-**In work: nothing.** The three final clips are in Drive ("Polaris Cube/Temp, not for YouTube"), drawn by `hw` from 5f76063 and checked: Full corner turn (Boaz: "perfect", through the QA, 14:46), Elevator (the QA: good), Star algorithm (reported to the QA 15:1x, its look is open).
-**Open:** the QA says what may go: the three `check-stars-N.mp4` in Drive and the pictures on `hw`'s computer (new, draft, old shape). Then write it to `hw` in white-white-324.
+**In work: nothing.** The three final clips are in Drive ("Polaris Cube/Temp, not for YouTube"), drawn by `hw` from 5f76063, checked by me and the QA: Full corner turn (Boaz: "perfect", through the QA, 14:46), Elevator, Star algorithm (Boaz has the links of these two since 15:08, no answer yet).
+**Open:** after Boaz's answer the QA writes what may go: the pictures on `hw`'s computer, the draft, the clips "old shape". Until then all stays. `hw` has the word to trash the three `check-stars` files only.
 
 **State**
 - Shape, colours, light: `real3d.py` of 6593f15, the same on `main`. It is the Guide's file, never changed here. Boaz approved shape and motion.
