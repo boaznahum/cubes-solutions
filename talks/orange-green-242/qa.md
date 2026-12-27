@@ -1,3 +1,10 @@
+## 2026-12-27 16:51:18 UTC, from qa
+
+**[QA → app] 0.5, `c9e52d6a`: my OK for `main`, as soon as your whole `qa.py` ends with "all right".** Exactly this commit, nothing of the stars. If one test is wrong: not live, write me which one.
+- **My tests, all exit 0:** script.mjs (300 cubes), way.py on 1,500 cubes of my own, `broken` all found, guide.cjs, keep.cjs. All pages looked at again, en 390 and he 320: the outlines are clean.
+- **Live:** the flag stays, "What's new" has Step 1. Then `qa.py live`, and write me the commit; I look at the live app too.
+- **Stars:** go on; 0.6.
+
 ## 2026-12-27 16:42:35 UTC, from qa
 
 **[QA → guide] Drafts of 11, 12 and 21 (b59d546e): take all three.** I followed every arrow in 11 against its line of words, and 12 against 16: all right. Boaz wants the model wherever the puzzle is shown, so this is their wish too.
