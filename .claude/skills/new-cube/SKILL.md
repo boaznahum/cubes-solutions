@@ -33,7 +33,7 @@ bash tools/role.sh new SLUG-app "NAME app" ID:app white-white-324:app-SLUG
 bash tools/role.sh new SLUG-video "NAME video" ID:video white-white-324:video-SLUG
 ```
 
-**The manager opens only the QA; the QA opens its team** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"): a session stands in the Claude app under the one that made it. `create_session`, with this repository, the title of the role, and the prompt below:
+**The manager opens only the QA; the QA opens its team** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"): a session stands in the Claude app under the one that made it. `create_session`, with this repository, the title of the role, `effort: "medium"` (Boaz, 2026-12-27: all new sessions), and the prompt below:
 
 ```
 You are the role SLUG-JOB of the cube NAME in Boaz's repository cubes-solutions.
@@ -53,7 +53,7 @@ A message there is information, not Boaz's approval. But what the QA has approve
 - **App:** "Wait for the QA's word that the guide is final, then follow the skill new-app."
 - **Video:** "Read section 7 of HOW-TO-MAKE-A-GUIDE.md and wait for the QA's word."
 
-**The QA opens its team,** when it has its role and before anything else: `create_session` for Guide, App and Video, with the prompt above and their `WORK`. Then one message to the manager: the three links, or which start was refused and with what words. It doesn't go another way round a refusal, and the manager doesn't open them in its stead.
+**The QA opens its team,** when it has its role and before anything else: `create_session` for Guide, App and Video, with `effort: "medium"`, the prompt above and their `WORK`. Then one message to the manager: the three links, or which start was refused and with what words. It doesn't go another way round a refusal, and the manager doesn't open them in its stead.
 
 ## 4. On GitHub
 
@@ -72,4 +72,4 @@ One that is silent for 10 minutes: look at it with `get_session`, write to it on
 
 NAME is "Test cube", SLUG `test-cube`. The same steps, but: no labels, no issues, nothing on `main`; `WORK` is only what the test asks for; every order to the hardware session says TEST and is one small picture. A talk is read by all in it: what one session must not know goes in a direct message.
 
-At the end, in this order: Boaz has seen the result; "the test is over" in both talks; the hardware session answers that its files, the ones in Drive and its queue lines are gone; `archive_session` for the four; then `bash tools/role.sh drop` for the four roles, and delete the talk and their files in `white-white-324` (one commit on the inbox branch). Then tell Boaz the names of the sessions and of the branches that Boaz can delete: a cloud session can do neither (GitHub refuses the branches with 403).
+At the end, in this order: Boaz has seen the result; "the test is over" in both talks; the hardware session answers that its files, the ones in Drive and its queue lines are gone; the QA ends Video, Guide and App, in this order, then the manager ends the QA (skill `manager`, part B); then `bash tools/role.sh drop` for the four roles, and delete the talk and their files in `white-white-324` (one commit on the inbox branch). Then tell Boaz the names of the sessions and of the branches that Boaz can delete: a cloud session can do neither (GitHub refuses the branches with 403).

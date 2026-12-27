@@ -3,7 +3,8 @@
 //   NODE_PATH=$(npm root -g) node test/narrow.cjs [live] [folder for screenshots]      ONLY=390,664,en before it: that screen alone
 const { open, ready, next } = require('./site.cjs'), out = process.argv.slice(2).find(a => a !== 'live');
 (async () => {
-  const site = await open(process.argv.includes('live') ? 'live' : ''), { all } = await import('../build/voice_list.mjs'), { he, shown } = await import('../src/he.js'); let bad = 0;
+  const site = await open(process.argv.includes('live') ? 'live' : ''), { all } = await import('../build/voice_list.mjs'), { he, shown } = await import('../src/he.js'), words = await import('../src/words.js'), { scramble, CASES } = await import('./solve.mjs'), { Cube, SOLVED } = await import('../src/cube.js'), { script } = await import('../src/guide.js'); let bad = 0;
+  const every = [...new Set(Array.from({ length: 200 }, (_, k) => script(new Cube(SOLVED).turn(scramble(k)), CASES, k % 2 ? 'advanced' : 'beginner')).flat().filter(s => !s.sequence).map(s => s.title))];
   await Promise.all([[390, 664], [320, 568], [375, 553]].flatMap(size => ['en', 'he'].map(lang => [...size, lang])).filter(s => !process.env.ONLY || s.join() === process.env.ONLY).map(async ([w, h, lang]) => {
     const p = await site.page('', { viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, p => p.route('**/pace.js*', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); })), found = new Map(); let pages = 0; if (lang === 'he') await p.click('#lang');
     for (const way of ['beginner', 'advanced']) for (const n of [4]) {
@@ -21,6 +22,8 @@ const { open, ready, next } = require('./site.cjs'), out = process.argv.slice(2)
         if (/^(Solved!|פתורה!)$/.test(r.title)) break; await next(p); await p.waitForTimeout(20);
       }
     }
+    words.page.lang = lang; const titles = every.map(words.T);                 // the titles of 200 cubes, not only of this one
+    for (const t of await p.evaluate(l => { const h = document.getElementById('title'), was = h.innerHTML, name = h.className; h.className = ''; h.style.fontSize = ''; const r = l.filter(t => { h.textContent = t; return h.scrollWidth > h.clientWidth + 1; }); h.innerHTML = was; h.className = name; return r; }, titles)) found.set(`title is cut: ${t}`, '');
     const long = await p.evaluate(l => { const s = document.getElementById('subtitle'), box = document.getElementById('rolled'), was = s.textContent; box.classList.remove('off'); const r = l.filter(t => { s.textContent = t; const g = document.createRange(); g.selectNodeContents(s); return g.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom + 2; }); s.textContent = was; return r; }, all.map(t => (lang === 'he' ? shown(he(t)) : t)));
     for (const t of long) found.set(`too long for its box with the voice: ${t}`, '');
     console.log(`${found.size ? 'LOOK' : 'ok  '} ${w} x ${h}, ${lang}: ${pages} pages, errors ${p.errors.length}`); for (const [x, t] of found) { bad++; console.log(`      ${x}${t ? `   (${t})` : ''}`); }

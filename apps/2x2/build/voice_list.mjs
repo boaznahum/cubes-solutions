@@ -1,6 +1,6 @@
 // Every sentence that the page can say, for the recorded voice: file name, tab, sentence, tab, as it is spoken.   node build/voice_list.mjs > voice/sentences.txt
 // The files go in voice/, and `node build/voice_list.mjs index` writes voice/index.json for the files that are there.
-// Hebrew: node build/voice_list.mjs he > voice/he/order.txt lists the clips that are still missing, FILE.m4a|words, for build/voice_he_clips.py; they go in voice/he/.
+// Hebrew: node build/voice_list.mjs he > voice/he/order.txt lists the clips that are still missing, FILE.m4a|words, for build/voice_he_clips.py; they go in voice/he/. `he all`: every one, English and what the Hebrew voice is given, to read.
 // The file's name comes from the sentence (a Hebrew one's from the words as they are spoken): the same sentence in the 3x3 app has the same file.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -25,6 +25,8 @@ if (process.argv[1] && process.argv[1].endsWith('voice_list.mjs')) {
     const he = all.filter(t => fs.existsSync(new URL('voice/he/' + file(hebrew(inHebrew(t))), here)));
     fs.writeFileSync(new URL('voice/he/index.json', here), JSON.stringify(Object.fromEntries(he.map(t => [t, file(hebrew(inHebrew(t)))])), null, 1));
     console.log(`Hebrew: ${he.length} of ${all.length}`);
+  } else if (process.argv[2] === 'he' && process.argv[3] === 'all') {
+    console.log(all.map(t => [t, hebrew(inHebrew(t))].join('\t')).join('\n'));
   } else if (process.argv[2] === 'he') {
     console.log([...new Set(all.map(t => hebrew(inHebrew(t))))].filter(w => !fs.existsSync(new URL('voice/he/' + file(w), here))).map(w => `${file(w)}|${w}`).join('\n'));
   } else console.log(all.map(t => [file(t), t, spoken(t)].join('\t')).join('\n'));

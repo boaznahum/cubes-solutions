@@ -1,0 +1,32 @@
+TITLE
+How to solve the 3x3 cube: step 3, the second layer
+
+DESCRIPTION
+The cube is turned over: yellow on top, until the end. How to put in the four edges of the second layer, to the left and to the right, and what to do when an edge is stuck.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#middle
+
+Chapters
+0:00 Step 3: the second layer
+0:34 Which edges?
+0:44 Orange and green: above its centre
+1:05 To the left
+1:37 Blue and orange
+2:07 Red and blue
+2:38 Two layers are done
+3:16 No edge on top?
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 3: step 2, the white corners
+Video 5: step 4, the yellow cross
+Video 6: step 5, the yellow corners in place
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+TAGS
+3x3 cube, how to solve a cube, cube solving, beginner method, layer by layer, cube tutorial, white cross, yellow cross, cube for beginners, puzzle tutorial

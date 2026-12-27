@@ -17,6 +17,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `turn_blockers.py` | Which corners block a Right turn in the cube shape (six of them: all but the Right corner and the one opposite it), and that a half twist either way clears them |
 | `clip_state_check.py` | Does a clip show what `model.py` says? (Not a comparison with the real puzzle: that is `photo_match.py`.) Works out every piece's place from its matrix at the rests of a clip and compares all 78 coloured surfaces with `model.py`; tests itself with slips |
 | `app_state_check.py` | The app's live cube against `model.py` with `clip_state_check.py`: mixed cubes tapped very fast, then all undone, every rest compared |
+| `clip_look.sh` | A finished clip at a glance: size, jumps, 24 frames on one sheet, one in full size |
 | `corners_question.py` | The picture for the question to Boaz about the corners: mixed, and all 8 in place (`review/21-corners-question.png`) |
 | `photo_match.py` | Two photos of the real puzzle (at rest, and in the middle of a turn) beside the drawing of `real3d.py` from the same side; the camera is fitted to points on the photo (`review/22-real-and-ours.jpg`). It needs `real3d.py` of the branch of the guide. |
 | `twist_room.py` | How much room does a full corner need while it twists? Shows that the outlines on the faces never touch the star, only the parts below the surface do, and prints the round profile that the inside must stay within. Needs numpy, shapely and `real3d.py` of the branch of the guide. |
@@ -28,6 +29,9 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `real3d_guide.py` | Draws the guide's pictures with it, and the black-and-white line drawings (`--bw`) |
 | `gap_look.py`, `close_look.py` | Look for light through the gaps, and at single spots close by |
 | `check_all.sh`, `look.cjs` | All checks before a push at the same time; pictures of the page and PDFs of both sheets to look at |
+| `figures_look.cjs` | Every figure by its number, one picture each: phone 320 (light, dark) and desktop; sizes, and what is missing or sticks out |
+| `figures_sheet.py`, `part_look.cjs` | Many of those pictures on one sheet; one part of the page at one width, and what sticks out there |
+| `photos_look.py` | The cut-out photos on one sheet, or (`--lines`) each photo with its traced outline |
 | `video/moves.py`, `video/clip.py` | The clips: every sequence as a list of steps, checked against `model.py`, and the camera. The app's sequences come from `moves.py` |
 | `video/check_shape.sh`, `video/through.py` | After a new shape: does a piece go through another one in a move, and the stills to look at |
 | `video/compare.py`, `video/look.py`, `video/look_pair.sh` | Two sets of pictures compared; pictures to look at |
