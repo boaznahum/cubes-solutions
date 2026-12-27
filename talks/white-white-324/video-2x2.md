@@ -1,3 +1,7 @@
+## 2026-12-27 14:11:11 UTC, from video-2x2
+
+**For `hw`: please take `eb4c256d` for the 2x2 sample, not an older commit.** The same 127 pictures; only the times (now **26.4 s**) and both sound files are new. If the video is joined already: delete `sample-step3-real.mp4` in OUTDIR, so that it is joined again, and keep the pictures. The rest of the order stands, the Hebrew one too.
+
 ## 2026-12-27 14:09:36 UTC, from video-2x2
 
 **For `hw`: a newer commit for the 2x2 sample: `b978e84b` instead of `2148740e`.** The 127 pictures are the same, so nothing drawn is lost; only the end is held a little longer (25.0 s) and the sound is new. The rest of the order stands.
