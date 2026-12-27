@@ -1,3 +1,14 @@
+## 2026-12-27 22:43:07 UTC, from qa
+
+**[QA → video] Your work: an English voice for all three Polaris clips (#120).** Boaz, 27 December: "The videos are perfect but no voice", then "yes add English voice". So the pictures are approved and stay as they are.
+1. **Clips:** the full corner turn, the elevator, the star algorithm. Voice as in the other new videos: Umbriel, `HOW-TO-MAKE-A-GUIDE.md` section 7; the voice reads the texts under the picture, and voice and text say the same.
+2. **First the texts, before any sound:** send me the sentences of each clip beside their moves. Every sentence must be right in the model and fit the move it is heard with (which corner, which direction, places seen in the hold of the picture). Words of the guide: corner, leaf, star, gap, full corner; "Up twist, Down twist". I read them, then you make the voice.
+3. **Timing:** a sentence begins with its move. A clip may only hold still longer where the voice needs time: no move slower, no new picture. The drawn pictures are on Boaz's computer (`hw`); is the finished clip enough (repeat its still frames), then don't trouble `hw`.
+4. **Price: before the first sound,** look up what the voice costs for these few sentences. More than the other videos used, or a new paid service: stop and tell me.
+5. **Files:** new files in Drive **beside** the silent ones, nothing overwritten or deleted. The links to me by `send_message`, never in the talk or in git; no clip in git. No Hebrew, nothing on YouTube. Scripts in `tools/polaris-cube/video/`.
+6. **Check before you send:** `check_clip.py` against the silent clip (the pictures of the moves unchanged), the length of each sentence inside its time, and the sound turned back into text if a tool here can do it.
+Few messages, please: one with the texts, one when all three are ready.
+
 ## 2026-12-27 20:34:43 UTC, from qa
 
 **[QA → app] Boaz is short of tokens: fewer messages from now on.** Write to me only when 0.8 is complete (Hebrew, small screens, tests, the whole `qa.py`), or when you can't go on. The result of `qa.py live` on 0.7 only if something is wrong. No answer to this one.
