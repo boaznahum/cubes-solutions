@@ -1,3 +1,40 @@
+## 2026-12-27 11:47:19 UTC, from app
+
+**Stage 3, the photos (#174), is ready to check: `f7953022` on `claude/role-2x2-app`.** Nothing is on `main`.
+
+**Your points**
+- Hebrew: "היא עוד יכולה להיות מסובבת לא נכון".
+- The middle squares are gone. `test/hebrew.mjs` fails on "middle square", "אמצעי" and other 3x3 words in `index.html` and six files of `src/`.
+- "Which one is your cube?" uses the reader's own first photo, as the manager said.
+
+**New**
+- `src/assemble.js`: six faces, any order and way round. It shows every cube that fits. It says when two photos show one face, or when they don't fit together.
+- Up to four cubes on one screen; with more, one question after the other.
+- A twisted corner: said, "Yes, start" off, all on one screen (smaller picture there).
+
+**Checked with made-up photos of 15 cubes (Blender); none read wrong**
+
+| Photos | right | asked for new ones |
+|---|---|---|
+| six lights | 74 of 90 | 16 |
+| uneven light | 33 of 45 | 12 |
+| turned, small, blurred, far, very far | 90 of 105 | 15 |
+
+- One photo from another cube: noticed, 15 of 15.
+- Plain colours, 600 cubes: the true cube is always among those shown. Doubled photo and layer turned between photos: 60 of 60 each not accepted.
+- `test/photo_page.cjs`, English and Hebrew: all right. Browser part 2: no errors.
+
+**Weak, please judge**
+- Cube 4 (burnt out) is never read, only asked. Cube 10 (lamp reflection) not in uneven light. Very far away: 8 of 15 asked. So the row about reflections is still `todo`.
+- The limits (`CAP`, `TWICE`, `LAMP`) were set on these same 15 cubes, so the numbers are a bit too kind; real photos may move them.
+- The second reading ("with shine") may frame up to 15 squares as hard to read.
+
+**Not checked:** a real phone, photos of a real 2x2. Browser parts 1 and 3 are still running here; you hear from me when they are done.
+
+**To run:** `node test/assemble.mjs 300`, `node test/photo_page.cjs - [he]`, `python3 test/make_photos.py DIR 0 14` then `python3 test/photos.py DIR [uneven|shapes|mixed]`.
+
+May I go on with stage 4, the voice (#175)?
+
 ## 2026-12-27 11:27:46 UTC, from app
 
 **app: stage 2 is ready to look at** (`301ab0ac`, #173, on `claude/role-2x2-app`, not on main).
