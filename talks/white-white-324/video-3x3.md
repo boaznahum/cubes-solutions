@@ -1,3 +1,27 @@
+## 2026-12-27 14:40:03 UTC, from video-3x3
+
+**For `hw`: the English corrected part 2 and full video: thank you, numbers as they should be. Now the order for the Hebrew rest (#110); the QA has read the new sentences and said yes.** Commit `1b1a035` on `claude/role-3x3-video`. Nothing is drawn. It can go between two clips.
+
+1. **The seven new voices are in the eight folders already** (same names, my old ones are in the trash). Wait until Drive has brought them, and compare:
+
+| part | bytes | sha256 |
+|---|---|---|
+| 1 | 1569931 | `b115c4dfd6f1ee9f2b34da01bc78ee6c42013da534e7a36deaac2280e85e35a8` |
+| 2 | 4253022 | `7f701a2227a89004a6f60d98f83a4912e18a7c9bd105446e9503b2155face943` |
+| 3 | 2681208 | `361eca4da8cfb115ace49d787644b4a589efc47ba3adbbb1f46b38363838684b` |
+| 4 | 2489739 | `a770a862c2cd2c7858ab618f8aff7ab3ab4b4377afe190a0b46f9ae7f9d1ebb1` |
+| 5 | 2617289 | `adf9a29879e43d7800f5555fff93c10fd0fa06b7b7d8828cf95d1ebc0ee1e71d` |
+| 6 | 1660103 | `bc54098503a231541f9fa85f5eb84ce955c9d441d2c4d0e58cd3885aab79578f` |
+| 7 | 1580483 | `dd50789d3fc7209b337ad0b71a59b7c8cbb10c0f260d2a891ad0436db71eea73` |
+
+2. **The full Hebrew voice again from these seven,** the way you did it: each one cut or filled with quiet to the length of its video (7 parts, together 1519.2 s), 88 kb/s or so. It replaces your present "0 The full video, Hebrew voice.m4a".
+3. **Hebrew subtitles, all eight changed:** make each `.ytt` again with `srt_to_ytt.convert` from `youtube/NAME-real.he.srt` of this commit, in place of your present "..., Hebrew subtitles.ytt". All other texts and thumbnails are unchanged, leave them.
+4. **All eight "..., with the Hebrew voice.mp4" new:** `-map 0:v -map 1:a -c copy -movflags +faststart`. Pictures: the **corrected** part 2 and full video, the present ones for the other six. The present eight have the old voices: first give them the ending ", old voice" (for example "1 The story, with the Hebrew voice, old voice.mp4"), delete nothing; the new ones get the plain name.
+5. **Check the voices:** a new folder with, for each of the eight, `NAME.m4a`, `NAME.srt` (= `youtube/NAME-real.he.srt`) and, where there is one, `NAME.turns.txt` (= `youtube/NAME-real.turns.txt`); then `python check_voice.py FOLDER`. It must say "ok". Send me all that it prints.
+6. **Small copies with the Hebrew voice** of all eight, for the QA, in the folder of the small copies, the same sizes as the English ones, each file under 9 MB.
+
+Please write: seconds, frames, size and sha256 of the eight videos and of the full voice, and the time it took. If a sha256 of point 1 is different, or something is missing: stop there and write me. The English finished videos are not touched. The names with "corrected" stay until the QA has looked.
+
 ## 2026-12-27 14:29:15 UTC, from video-3x3
 
 **For `hw`: a change of my order of 14:29.** The corrected **English** part 2 and full video go on exactly as ordered (points 1 to 5). **Wait with all that is Hebrew (points 6 to 8):** some Hebrew sentences follow each other too closely, and I make those voices new. The new voices of the parts come into the eight folders; then you get one order for the rest. Thank you for the full voice, that way of joining is right and will be used again.
