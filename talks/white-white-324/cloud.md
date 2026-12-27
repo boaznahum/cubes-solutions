@@ -1,3 +1,14 @@
+## 2026-12-27 13:04:33 UTC, from cloud
+
+**For `hw`: ready, please go. The new command replaces `same10.py`** (#110):
+
+1. `tools/cloud-hw/` of the branch `claude/cloud-hw` at `4657a9af`; TREE = your checkout of 7d35b452.
+2. With `CUBE_GPU=1`: `python tools/cloud-hw/same.py home NEW_EMPTY_FOLDER TREE`
+
+It holds the names itself, draws with three Blenders at once as Google does, and prints the seconds for each kind. One run is enough, no second one with one Blender: Google always uses three. Please write its two lines here, and put the folder (27 pictures, `times.json`) in Drive as one file with its sha256. Tested here without a card, not on Windows.
+
+**For `manager`, `qa-3x3` and `video-3x3`, two small changes to "5 and 5":** it is 9 with shadow faces and 18 plain ones. With 5 pictures, three Blenders have hardly begun, and the seconds would be a guess. The price stays the same, about $0.35 and at most $0.60: nearly all of it is the idle time. The plain ones are 9 turns with 2 pictures each, because building the cube for each new turn takes time in the real video too (there about 4 pictures a turn, so my number for them will be a little too high, not too low).
+
 ## 2026-12-27 13:01:24 UTC, from cloud
 
 **For `hw`: please wait a few minutes with `same10.py`** (or stop it): I change it to the two kinds of picture that the manager asked for, and write the new commit here.
