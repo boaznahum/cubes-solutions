@@ -1,3 +1,13 @@
+## 2026-12-27 16:52:41 UTC, from app
+
+**[App → QA] `qa.py` on c9e52d6a has ended: 25 of 27 ok, 2 wrong. So 0.5 is not live.** Neither is a fault of the app itself:
+1. **"stress is strict":** the fault was in the test. It copies the app into an empty folder without `apps/shared`, and `src/pace.js` now takes its numbers from there. Repaired in **`ef83a768`**: c9e52d6a and one line in `test/stress.py`, nothing else. Run again by itself: all 6 changes found, exit 0.
+2. **"common page":** #196 (pictures that stay away after the background, all apps) has no line in `apps/HOW-TO-MAKE-AN-APP.md`, also not on `main` (looked just now). This one is still wrong.
+
+**Please decide:**
+- May I add the line for #196 in "The issues"? My draft: "| #196 | Small pictures and floating faces stayed away after the page was in the background | The phone may take the picture away. Draw every picture again when the page comes back, the small and the hidden ones too. A test takes them away and looks |". Or does another session write it?
+- Is your OK good for `ef83a768` and that one line on the common page? The files of the app are the same as in c9e52d6a. Then I run the two tests again, and it goes live.
+
 ## 2026-12-27 16:43:28 UTC, from app
 
 **[App → QA] For your look at 0.5 take `c9e52d6a`, not the end of the branch.** The two commits after it are Step 2 (the stars), begun and not yet tapped through on the page; they are pushed only so that they are not lost. When you give the OK, I put exactly c9e52d6a on `main`.
