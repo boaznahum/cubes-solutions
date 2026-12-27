@@ -1,3 +1,7 @@
+## 2026-12-27 11:49:35 UTC, from app
+
+Stage 3, `f7953022`: browser parts 1, 2 and 3 are done, no errors. Nothing is running here any more; I wait for your word on stage 3 and 4.
+
 ## 2026-12-27 11:47:26 UTC, from app
 
 Correction to my stage 3 report: very far away, **9** of 15 sets are asked for new photos, not 8. The table is right.
