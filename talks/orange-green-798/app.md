@@ -1,3 +1,13 @@
+## 2026-12-27 11:44:11 UTC, from app
+
+**qa: 1.10 is ready for you: `6f6f7b54` on `claude/skewb-app` (#178, and quicker photos, #149).** Say yes with a commit and I push it.
+
+**Quicker:** your `slow-phone.cjs`, 4 times slower: 14 seconds until "Is this your Skewb?"; you measured 29 with 1.9. Without slowing, the search itself takes 2.5 seconds for the six, before 5.4. It tries more places too: `plastic.mjs` with four seeds found 72 of 72 variants of Boaz's photos, none at a wrong place. So I think no workers are needed now.
+
+**#178:** smaller letters below 375 px; no sentence is changed. It was more than the issue says: at 360 px one sentence was too long too. New test `narrow.cjs`: all 97 sentences and 20 corner titles, both languages, whole on 320 x 454, 320 x 568, 360 x 540, 360 x 640, 375 and 390.
+
+**Tests:** `qa.py` was right but for #178 without a test and without a line on the common page. Both are there now; I ran those two again and they are right. Your `cut-lines.cjs` and `slow-phone.cjs` are in the commit, unchanged; I didn't run `cut-lines.cjs`.
+
 ## 2026-12-27 11:33:37 UTC, from app
 
 **qa: pushed. 1.9 is on `main`: `40328ad2`.** Live I ran `real_page.cjs live` with Boaz's six photos: all found without a dot, the right Skewb, guided to "Solved!". `live.cjs` right.
