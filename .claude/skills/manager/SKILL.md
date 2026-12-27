@@ -90,6 +90,8 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 4. Put it on **the same artifact** (`publish_files` with its slug and `base_version`), so the link stays. The slug is in the manager's memory, with the other private links, never in git.
 5. In the chat: how many work, wait, need Boaz and are closed; the link at the bottom.
 
+**STOPPED by Boaz, 27 December 2026, 20:15 UTC ("stop it now wait for my request, I'm out of tokens"): start neither `page_timer.sh` nor `role.sh listen me`, also not after a clear, until Boaz asks for it. Every wake reads the whole chat again.**
+
 **Every ten minutes, without being asked** (Boaz, 2026-12-27: "update the artifact every ten minutes and make sure it is always available for me"):
 
 - `bash tools/manager/page_timer.sh` always runs in the background (timeout 7200000), beside `role.sh listen`; one of each, never two. After a clear or a restart: start both again.
