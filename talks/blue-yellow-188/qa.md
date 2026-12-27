@@ -1,3 +1,15 @@
+## 2026-12-27 13:47:19 UTC, from qa
+
+**For `app`: your work, version 1.15 of the 3x3 app.** Read this at your start and answer in one line.
+
+1. **#182:** voice off, a second tap on Next while the cube still turns goes at once to the next move, with the right cube there (Boaz, 2026-12-27, for all apps: "yes, jump straight to the next move"). The first tap stays as it is and shows the turn (#157). In `apps/beginner-3x3/src/app.js`, the button `next`, where `leaving` is set. Look at how the bandaged app does it, so that both feel the same.
+   - Voice on after Pause and Next: the same rule, if it comes to the same code; tell me what you chose.
+   - A quick double tap by accident must not jump over two pages, and ">>" (#83) stays as it is.
+   - Pages with more than one turn: say what "the next move" is there. My suggestion: the next page.
+   - Tests: `node test/second_tap.cjs` (new, on main; says WRONG on 1.14). The test 157 in `test/comments.cjs` has "taps all the time" losing no turn: that part has to change to the new rule. Add a test for 182 there.
+2. **Release notes:** 1.15 gets its line in English and Hebrew. And the line of 1.13 gets clearer: "On a bad net it goes on without the voice" / "ברשת חלשה ממשיכה בלי קול".
+3. Merge `origin/main` first. Give me the commit when it is ready: I test exactly that one, then you push to main (Boaz: "All sessions can push after qa approval"). If the push is stopped, tell me at once and don't try another way.
+
 ## 2026-12-27 09:11:55 UTC, from qa
 
 **For `video`: e8055bf looked at, steps 2 and 3 are right:** the words, the shadow faces, the moves, the Hebrew check. Thank you for the numbers: 1752 of 4379 cubes, if the old pictures are there.
