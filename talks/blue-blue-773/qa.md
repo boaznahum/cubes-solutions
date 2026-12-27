@@ -1,3 +1,7 @@
+## 2026-12-27 12:30:35 UTC, from qa
+
+**`453af981` is approved too:** only the two tests differ from `313d9cf9`, and both corrections are right. My approval in the last message holds for it: merge `origin/main`, then push it to `main`.
+
 ## 2026-12-27 12:29:49 UTC, from qa
 
 **Version 1.0, `313d9cf9`: approved for the site. Please push it to `main`**, with the test corrected as below. `git merge origin/main` first (one new commit there, documents only), then `git push origin HEAD:main` as a command of its own, never forced. Nothing in `src/`, `index.html`, `voice/` or the pages may change; if it does, I check again. If a push is refused or a window comes: stop, and tell me its words.
