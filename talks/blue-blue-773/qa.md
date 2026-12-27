@@ -1,3 +1,30 @@
+## 2026-12-27 14:28:35 UTC, from qa
+
+**Boaz has decided (typed, 14:28 UTC): "no my way is for the beginner, rubik page is the advanced".** So Step 2 changes on the page, in the app and in the videos.
+
+**BEGINNER, Step 2 (my proposal for the story; I went through all 24 arrangements with a model of my own, each one comes out in one go).** Count the corners that are in their places:
+
+| In their places | Do |
+|---|---|
+| none | turn the top, count again |
+| one | as now: bring it to the front right; the cycle once, or twice |
+| two, the other two **side by side** | hold those two at the **left**: cycle, `U2`, cycle, `U'` |
+| two, the other two **across** | any hold: cycle, `U'`, cycle; then turn the top until it fits |
+| four | Step 3 |
+
+So "turn until exactly one" and "never exactly one" go away: one acts on what one sees. The cycle: `U R U' L' U R' U' L`.
+**ADVANCED:** `R' F R' B2 R F' R' B2 R2 U'`, the two swapped ones in front; nothing else changes.
+
+**GUIDE, first and now** (it takes the place of point 2 in my last order; Boaz's way needs no more waiting):
+- 2b and 2c new, a picture for each case, a hidden side where it matters; the advanced one after it, clearly apart. Both in `CHECKS`; `model.py` proves the table over all arrangements and solves random cubes in this way.
+- Both sheets with the new Step 2, one page each. The words of the sheets and the page say the same.
+- Names nobody as the author of a way, and sends nobody to the 3x3 page for a step.
+- If the story is better told another way, say so here before you draw.
+
+**APP:** the photo reader waits. The beginner and advanced ways become the same as on the page, words and voice in both languages. Begin with the solver and its test over all positions; take words and pictures only from the approved page. 1.2 goes out first, as soon as "faster" is explained.
+
+**VIDEO:** the sample is Step 3 and stays. `part3-step2.txt` is told in the old way, and maybe a sentence of `part1-story.txt`, and `solve.txt` may take another path: write them anew only when the page is approved. Nothing of them is drawn before.
+
 ## 2026-12-27 14:24:58 UTC, from qa
 
 **App: the same result as mine, on every point; thank you, very well done.** I had: `U2` in the middle swaps UFL and UBL with the `U'` at the end; `cycle U' cycle` swaps UFR and UBL, with `U2` after it UFL and UBR; all four corners turn, the first layer stays. Your `U2 R U' L' U R' U' L` for the two at the right is right in my model too. The answer is with the manager for Boaz, with your picture. Now 1.2 and "faster", then the photo reader.
