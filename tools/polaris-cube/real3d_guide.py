@@ -48,7 +48,7 @@ from model import AXIS, corner  # noqa: E402
 
 LOOK = hashlib.sha1(open(R.__file__, "rb").read()).hexdigest()[:8]          # a change of real3d.py: everything anew
 SS = 2                                                      # drawn at twice the size, as render.py does
-PINK, WHITE, ORANGE = (194, 37, 92), (255, 255, 255), (240, 120, 0)
+PINK, WHITE, ORANGE, DEEP = (194, 37, 92), (255, 255, 255), (240, 120, 0), (214, 78, 0)
 PIECES = list(R.OUTLINES)
 SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
 PICTURES = {"turn.webp": "turn_render", "s1-order.webp": "step1_order",
@@ -183,7 +183,7 @@ def grown(mask, r):
 
 
 def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None, cube=False, size=640, axes=(),
-         turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=()):
+         turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), strong=False):
     """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
     axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", or "half" for the half click into the
     turning position. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
@@ -192,6 +192,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
     zoom = zoom or (0.155 if axes else 0.27)
     S = size * SS
+    u = max(1, S / 1400)                                     # lines grow with the picture
     pale = tuple(q for q in PIECES if R.side(q, fade) < 0) if fade else ()
     if twisting:
         pale = tuple(q for q in PIECES if q[0] == "star" or q[1] != corner(twisting[0]))
@@ -224,10 +225,10 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         for n, (q, _) in enumerate(SIDES):
             half[n + 1] = 1 if R.side(q, ax[0]) > 0 else -1
         h = half[ident]
-        a, b = grown(h > 0, 4), grown(h < 0, 4)             # the pieces don't touch: where both are near
+        a, b = grown(h > 0, round(4 * u)), grown(h < 0, round(4 * u))             # the pieces don't touch: where both are near
         cut = a & b
-        lay(grown(cut, 4), WHITE)
-        lay(grown(cut, 1), axis_ink(ax))
+        lay(grown(cut, round(4 * u)), WHITE)
+        lay(grown(cut, round(u)), axis_ink(ax))
     if outline:                                              # round the biggest visible part of each leaf's bigger side
         mask = np.zeros(ident.shape, bool)
         for c, f in FLAT.leaf_keys(outline):
@@ -235,18 +236,18 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             parts, k = label(ident == n)
             if k:
                 mask |= parts == 1 + int(np.argmax(np.bincount(parts.ravel())[1:]))
-        lay(grown(mask, 9) & ~mask, WHITE)
-        lay(grown(mask, 6) & ~mask, BLACK if BW else ORANGE)
+        lay(grown(mask, round((14 if strong else 9) * u)) & ~mask, WHITE)      # strong: seen also on a leaf, star and corner of one colour
+        lay(grown(mask, round((10 if strong else 6) * u)) & ~mask, BLACK if BW else DEEP if strong else ORANGE)
     d = ImageDraw.Draw(im)
 
     def stroke(pts, width, ink):
         pts = [project(q) for q in pts]
-        d.line(pts, fill=WHITE + (255,), width=width + 8, joint="curve")
-        d.line(pts, fill=ink + (255,), width=width, joint="curve")
+        d.line(pts, fill=WHITE + (255,), width=round((width + 8) * u), joint="curve")
+        d.line(pts, fill=ink + (255,), width=round(width * u), joint="curve")
 
     def head(tip, back, width, ink):
         (x, y), (bx, by) = project(tip), project(back)
-        n = math.hypot(x - bx, y - by) or 1.0
+        n = (math.hypot(x - bx, y - by) or 1.0) / u
         ux, uy = (x - bx) / n * width * 3.2, (y - by) / n * width * 3.2
         d.polygon([(x + ux, y + uy), (x - ux * 0.3 - uy * 0.75, y - uy * 0.3 + ux * 0.75),
                    (x - ux * 0.3 + uy * 0.75, y - uy * 0.3 - ux * 0.75)], fill=ink + (255,), outline=WHITE + (255,))
