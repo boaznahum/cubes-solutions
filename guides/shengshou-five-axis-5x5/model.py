@@ -568,6 +568,59 @@ def _():
     assert top_row("L") == {"R"} and top_row("B") == {"L"} and top_row("R") == {"B"}
 
 
+S1A = {("row", "L"): "MU'", ("row", "B"): "MU", ("col", "L"): "MB", ("col", "B"): "ML"}   # 1a, our own: single turns
+
+
+def s1a_solve(st):
+    """1a as the page says it: the cross of the right face, with only R, L, B and one inner turn for each piece."""
+    used, good = [], None
+
+    def do(seq):
+        nonlocal st
+        used.append(seq)
+        st = apply(st, notation(seq))
+
+    def cross(face):                              # {(row, column): colour} of the 4 pieces round the middle
+        return {centre_spot(p)[1:]: st[p][0] for p in PLACES
+                if p[0] == face and is_cross(p) and centre_spot(p)[1:] != (3, 3)}
+
+    def bring(face, ok, spot):                    # turn that face's block until the spot has what is wanted
+        if not ok(cross(face)[spot]):
+            do(face)
+        assert ok(cross(face)[spot]), (face, spot)
+    colour = next(st[p][0] for p in PLACES if p[0] == "R" and centre_spot(p) == ("R", 3, 3))
+    want, wrong = (lambda c: c == colour), (lambda c: c != colour)
+    while any(wrong(c) for c in cross("R").values()):
+        kind = "row" if any(wrong(cross("R")[k]) for k in ((2, 3), (4, 3))) else "col"
+        spots = ((2, 3), (4, 3)) if kind == "row" else ((3, 2), (3, 4))
+        face = next(f for f in "LB" if any(want(cross(f)[k]) for k in spots))
+        if kind == "row":                         # both above their middle
+            to, src = (2, 3), (2, 3)
+        else:                                     # both by the back edge, or both by the edge the move joins
+            to, src = ((3, 4), (3, 2)) if face == "L" else ((3, 2), (3, 4))
+        bring("R", wrong, to)
+        bring(face, want, src)
+        now = sum(map(want, cross("R").values()))
+        do(S1A[kind, face])
+        assert sum(map(want, cross("R").values())) == now + 1
+    return used, st
+
+
+@check("step 1a recipe: from 500 random mixes, R, L, B and one inner turn (MU', MU, MB, ML) for each piece build "
+       "the cross of the right face, in at most 4 rounds")
+def _():
+    import random
+    rnd = random.Random(1)
+    names = [a + b for a in ("U", "D", "MU", "MD") for b in ("", "'")] + ["R", "L", "B", "MR", "ML", "MB"]
+    for _ in range(500):
+        st = SOLVED
+        for _ in range(40):
+            st = apply(st, notation(rnd.choice(names)))
+        used, st = s1a_solve(st)
+        assert len({st[p][0] for p in PLACES if p[0] == "R" and is_cross(p)}) == 1
+        assert sum(u in S1A.values() for u in used) <= 4 and len(used) <= 12, used
+
+
 S1_EXAMPLE = ["R", "L", S1_ROW, S1_COL]     # the worked example in 1b
 
 
