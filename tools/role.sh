@@ -39,7 +39,7 @@ write() {   # ID STATE SESSION
 list() {
   local i; for i in $(ids); do
     [[ -z $1 || $i == "$1"* ]] && load "$i" && printf '%-16s %-34s %s\n' "$i" "$(field session | sed 's/^./session_&/')" "$(field state)"
-  done
+  done; return 0
 }
 keep() {    # the work to the branch of the role, and the memory
   text=$(cat); [ -n "$text" ] || { echo "no memory: what is in work, what waits for whom, how to test, what didn't work, what Boaz said"; exit 1; }

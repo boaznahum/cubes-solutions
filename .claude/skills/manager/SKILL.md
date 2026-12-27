@@ -10,7 +10,7 @@ Boaz, 2026-12-27: sessions are known by a **role id**, not by a branch, and Boaz
 First: `bash tools/role.sh who` (nothing printed = this session has no role yet) and `bash tools/role.sh list`.
 
 **What does Boaz want?** If the words say it ("you are the 3x3 QA", "end the 3x3"), don't ask. Else ask once, with buttons:
-"What shall I do?" → **Take a role** · **End the sessions of a cube** · **Show all roles**
+"What shall I do?" → **Take a role** · **End the sessions of a cube** (and start them again) · **Start the sessions of a cube** · **Show all roles**
 
 ## A. Take a role (a new session, or after a clear)
 
@@ -33,10 +33,18 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
    > "this session has no role": first `bash tools/role.sh take ID`. Answer me only if it can't be done.
 
 3. `bash tools/role.sh ready CUBE` in the background: it ends when all are ready. Look at the list: is each memory there, and good enough for somebody who knows nothing?
-4. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each.
-5. Give Boaz the next step: a new session for each role, on this repository, with `/manager` or only "You are the 3x3 QA". The QA first.
-6. As they come, look at `role.sh list`: every role "working" with a new session, and each has reported. Then tell Boaz in one line.
+4. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each. The server refuses one ("trusted device"): only Boaz can archive that one, in the app (⋯, Archive); give the link, and `free` it after.
+5. Start the cube again: part C.
 
-## C. Show all roles
+## C. Start the sessions of a cube
+
+Run by the manager, after part B or when Boaz says "start the 3x3". **You open the sessions, not Boaz** (Boaz, 2026-12-27: "it is part of the skill").
+
+1. `bash tools/role.sh list CUBE`. Every one of the four roles that has no session gets one, **QA, App, Guide and Video, also a role that nobody has had yet**. Never a second session for a role that is "working".
+2. `create_session` for each, the QA first: this repository, the title of the role, and as prompt only the sentence "You are the 3x3 QA" (app, guide, video).
+3. At once give Boaz the links to all of them, tappable, each on its own line.
+4. Look at `role.sh list CUBE` until every role is "working" with its new session, and until each has reported: the QA to you, the others to the QA in the talk. Then tell Boaz in one line.
+
+## D. Show all roles
 
 `role.sh list` as a small table for Boaz: role, working or ready or nobody. No ids of sessions, no branches.
