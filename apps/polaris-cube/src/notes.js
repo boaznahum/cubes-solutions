@@ -4,6 +4,5 @@ export const NOTES = [      // [version, English, Hebrew]
 ];
 export const ABOUT = {
   guide: '../../guides/polaris-cube/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/polaris-cube',
-  photos: false,      // it takes none: "About" doesn't speak of them (#180)
   does: { en: 'A live Polaris Cube on your phone. The app is still being built.', he: 'פולאריס קיוב חי בטלפון. האפליקציה עוד בבנייה.' },
 };
