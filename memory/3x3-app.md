@@ -1,8 +1,8 @@
-Saved 2026-12-27 08:43 UTC, commit cf7ed7c
+Saved 2026-12-27 09:24 UTC, commit 0f3aae1
 
 # Memory of the 3x3 App session
 
-**State, 2026-12-27, about 08:45 UTC:** ended on the word of Boaz ("yes, end the 3x3"), for the test of #124. 3x3 app 1.14 is live. Nothing is in work. The branch `claude/role-3x3-app` (before: `claude/awesome-lamport-6dqlve`) = `main` + QA's newest `test/comments.cjs` (test 136) and `qa_last.json`: only tests, they go to `main` with the next push. All 40 issue tests are FIXED on it.
+**State, 2026-12-27, about 09:25 UTC:** ended because the manager is ending idle sessions to make room. 3x3 app 1.14 is live. Nothing is in work; this session changed no file of the app, only merged `main` into the branch. The branch `claude/role-3x3-app` = `main` + QA's newest `test/comments.cjs` (test 136) and `qa_last.json`: only tests, they go to `main` with the next version. QA, 2026-12-27: every issue test and the photo set `white-shine` are right on the site; the other photo sets were not run. All talks reached (QA, `hw`). The 3x3 has a Video session now, `3x3-video`; its work is #110, nothing for the app.
 
 ## Waits for whom
 - **#134** (photos with reflections) stays `working` until Boaz has tried his photos again on 1.9 or later. The reader was improved twice (1.6 and 1.9); six faces of his white cube are read right and eight cubes fit them, so the app asks which one. The test says "TO MARK: live-check": don't, before Boaz has tried.
