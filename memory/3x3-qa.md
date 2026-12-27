@@ -1,4 +1,4 @@
-Saved 2026-12-27 08:24 UTC
+Saved 2026-12-27 08:41 UTC, commit 7af48277
 
 **Where it stands (2026-12-27, morning).** The 3x3 app is live at 1.14, all of it tested on the site. Nothing waits to be tested. The full QA was on 1.9; since then what each version touched, all photo sets, and on 1.11 all issue tests.
 
@@ -18,7 +18,7 @@ Saved 2026-12-27 08:24 UTC
 - A layer is named by its role first, then its colour. A face is named by its centre (cubes with an odd number of layers). Beginner avoids back moves.
 - ">>" and Next stay two buttons (#83). A wish for all apps that is shared code is one issue "cube infra: ...".
 - Each new issue gets its own test; it must say OPEN on the old app before it is trusted.
-- The session is called "Beginner 3x3 app QA"; if it was renamed, set the title again.
+- The session keeps the name of its role; Boaz sees it renamed by itself now and then: set the title again.
 
 **How to test** (`apps/beginner-3x3/README.md` has all of it; `export NODE_PATH=$(npm root -g)`)
 - The photo sets are not in the container of a new session. DIR/black: `python3 test/make_photos.py DIR/black 0 9`; DIR/plain: `python3 test/make_photos.py DIR/plain 0 3 stickerless` (needs `pip install bpy pillow`, about a minute a cube). DIR/real/gan and DIR/real/white: Drive, `My-Videos-ai/3x3/Photos of the cubes`, each with its truth.json (never in git). `test/sets/white-shine` is in the repo.
@@ -27,5 +27,8 @@ Saved 2026-12-27 08:24 UTC
 - Four cores: at most two or three heavy tests at once. With more, 46, 51, 54, 66, 157, one_voice, fast and last fail only by their time limits; repeat them alone before you call it a bug.
 - `browser.cjs` part 1 takes about nine minutes: run it in the background.
 
-**Tried, and it doesn't work:** the wait lines of the talks end after about two hours without a message ("nothing new in 110 minutes" or a time limit). That is normal: read the talk, start them again.
-In the hardware talk (`white-white-324`) most messages are for other cubes.
+**Good to know**
+- `role.sh listen` ends after about two hours without a message ("nothing new in 110 minutes" or a time limit). That is normal: read the talks, start it again. In the hardware talk (`white-white-324`) most messages are for other cubes.
+- Before 2026-12-27 my work was on the branch `claude/wonderful-hawking-5txs7j`; the app's was on `claude/awesome-lamport-6dqlve`, the guide's on `claude/laughing-bohr-uca2wm`. There is no 3x3 Video session.
+- Guide, not on main: c7e74386 (old options out of the picture script, nothing to see on the site). It goes with the next change of the guide.
+- The first thing after a restart: is the site still at 1.14 (`python3 test/qa.py --quick`)? Newer: test what is new.
