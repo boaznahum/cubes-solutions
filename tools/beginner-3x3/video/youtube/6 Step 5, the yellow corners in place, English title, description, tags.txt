@@ -10,16 +10,16 @@ This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/begin
 
 Chapters
 0:00 Step 5: the yellow corners in place
-0:20 Is a corner in its place?
-0:45 The other three go round
-1:08 The other way round
-1:41 No corner in its place
+0:18 Is a corner in its place?
+0:41 The other three go round
+1:03 The other way round
+1:43 No corner in its place
 
 The other videos in this series
 Video 1: the whole solution in short
 Video 2: step 1, the white cross
 Video 3: step 2, the white corners
-Video 4: step 3, the middle layer
+Video 4: step 3, the second layer
 Video 5: step 4, the yellow cross
 Video 7: step 6, turn the yellow corners
 

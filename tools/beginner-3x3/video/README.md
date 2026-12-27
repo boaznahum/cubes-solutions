@@ -45,6 +45,8 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `thumb.py`, `thumbnails/` | the YouTube thumbnails, before → after, in the look of the 5x5 ones |
 | `speed.py` | how long Blender needs for one picture |
 | `make_real_pc.py` | the realistic videos on Boaz's Windows computer with its NVIDIA card |
+| `he_all.sh` | the Hebrew voice of the parts, and which sentences are too long |
+| `files_for_drive.py` | one folder per video for Drive: texts, subtitles, thumbnails, and the video with the Hebrew voice |
 | `sound/`, `fonts/` | the voice of each finished script, with the seconds of every sentence (written by `make.py`); the letters |
 
 ## On Boaz's Windows computer
@@ -75,10 +77,13 @@ The 3x3 needs about 3 to 5 minutes a part there.
 - **The full video** (`full-real.mp4`, 24:19, made by `full.py`): done 2026-12-22, for Boaz's review. All of it, with titles, descriptions and
   subtitles, is also in Boaz's Google Drive, `My-Videos-ai/3x3/For YouTube`, one folder per video (`HOW-TO-MAKE-A-GUIDE.md`, section 8).
   Thumbnails: `thumbnails/`.
-- **New scripts, not made yet** (2026-12-27, #110): `part1-story-v2.txt`, `part2-step1-v2.txt`, `part3-step2-v2.txt`, `part4-step3-v2.txt`, `part6-step5-v2.txt`, as the guide is
-  since 2026-12-26: its own white cross without back moves, and one sequence in step 5, twice if needed, shadow faces, and "second layer". The finished videos and their
-  scripts stay; they are made again only after Boaz's yes. Parts 5 and 7 fit the new ones as they are (3 and 4 too: the solve is the same). A quick check of the
-  moves alone, without speaking: a copy without the `voice` line, `python3 make.py COPY --check`.
+- **The new videos** (2026-12-27, #110; Boaz: "yes, draw the 3x3 videos at home", then "sample is ok"): `PART-v2.txt`, all seven parts and the
+  full video (25:19), as the guide is since 2026-12-26: its own white cross without back moves, one sequence in step 5, twice if needed,
+  shadow faces, "second layer". Both voices are Umbriel, equally loud. `youtube/` and `thumbnails/` belong to them; the texts of the old videos
+  are in git before that day. The old scripts stay as they are. In Drive they wait in `3x3/Temp, not for YouTube`, until Boaz says yes to
+  YouTube; then `tools/drive_videos.py` gets the new names.
+  The Hebrew sound: `bash he_all.sh OUT PART-v2 ...`, then `files_for_drive.py`. The moves alone, without speaking: a copy without the
+  `voice` line, `python3 make.py COPY --check`.
 
 Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
 not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. The tools, scripts and texts are on `main`; the

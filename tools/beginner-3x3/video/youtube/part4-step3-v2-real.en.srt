@@ -1,154 +1,154 @@
 1
-00:00:00,000 --> 00:00:04,050
-Step 3, slowly. The white layer is done.
+00:00:00,000 --> 00:00:04,983
+Step 3, slowly. The first layer, the white one, is done.
 
 2
-00:00:04,100 --> 00:00:11,183
+00:00:05,033 --> 00:00:12,750
 First we turn the whole cube over.
 White goes down, and yellow comes up.
 
 3
-00:00:11,233 --> 00:00:14,850
+00:00:12,800 --> 00:00:15,750
 Yellow stays on top, until the end.
 
 4
-00:00:14,900 --> 00:00:23,850
-Goal: the four edges of the middle layer.
+00:00:15,800 --> 00:00:24,750
+Goal: the four edges of the second layer.
 Then the two lower layers are done.
 
 5
-00:00:23,900 --> 00:00:31,683
-On the right, grey doesn't matter yet.
-On the left, the four middle edges have a pink outline.
+00:00:24,800 --> 00:00:34,350
+On the right, grey doesn't matter yet. On the left,
+the four edges of the second layer have a pink outline.
 
 6
-00:00:31,733 --> 00:00:37,483
-The middle edges are the edges without yellow.
+00:00:34,400 --> 00:00:39,783
+The edges of the second layer are the ones without yellow.
 Look for them in the top layer.
 
 7
-00:00:37,533 --> 00:00:42,817
+00:00:39,833 --> 00:00:44,783
 Here is one: orange on the side, and green on top.
 No yellow.
 
 8
-00:00:42,867 --> 00:00:50,983
+00:00:44,833 --> 00:00:53,950
 Look at the colour on the side: orange.
 Turn the whole cube, until the orange centre is in front.
 
 9
-00:00:51,033 --> 00:00:58,683
+00:00:54,000 --> 00:01:01,583
 The edge is on the left now. Turn the top,
 until the edge is above the orange centre.
 
 10
-00:00:58,733 --> 00:01:04,383
+00:01:01,633 --> 00:01:06,617
 Orange above orange: the edge and the centre match.
 
 11
-00:01:04,433 --> 00:01:11,883
+00:01:06,667 --> 00:01:14,683
 Now look at the colour on top: green.
 The green centre is on the left, so the edge goes to the left.
 
 12
-00:01:11,933 --> 00:01:23,883
+00:01:14,733 --> 00:01:26,683
 These eight moves bring it there.
 
 13
-00:01:24,467 --> 00:01:31,083
+00:01:27,000 --> 00:01:32,583
 The edge first moves away. A white corner comes up to meet it,
 and they go down together.
 
 14
-00:01:31,133 --> 00:01:35,150
-The white layer is whole again.
+00:01:32,633 --> 00:01:37,650
+The first layer, the white one, is whole again.
 
 15
-00:01:35,200 --> 00:01:39,450
+00:01:37,700 --> 00:01:41,583
 The next edge: blue on the side, orange on top.
 
 16
-00:01:39,500 --> 00:01:46,450
+00:01:41,633 --> 00:01:47,750
 Blue in front. The edge is above its centre at once.
 
 17
-00:01:46,500 --> 00:01:52,450
+00:01:47,800 --> 00:01:53,983
 On top is orange, and the orange centre is on the left.
 The same picture.
 
 18
-00:01:52,500 --> 00:02:04,450
+00:01:54,033 --> 00:02:05,983
 The same eight moves.
 
 19
-00:02:05,733 --> 00:02:09,483
+00:02:07,033 --> 00:02:10,250
 One more: red on the side, blue on top.
 
 20
-00:02:09,533 --> 00:02:13,083
+00:02:10,300 --> 00:02:14,117
 Red in front.
 
 21
-00:02:13,133 --> 00:02:19,083
+00:02:14,167 --> 00:02:20,717
 Turn the top, until red is above red.
 
 22
-00:02:19,133 --> 00:02:31,083
+00:02:20,767 --> 00:02:32,717
 Blue is on the left. To the left again.
 
 23
-00:02:33,333 --> 00:02:37,817
+00:02:34,633 --> 00:02:38,250
 The fourth edge, red and green, was already in place.
 
 24
-00:02:37,867 --> 00:02:47,917
+00:02:38,300 --> 00:02:47,517
 The two lower layers are done.
 Check each side: turn the whole cube.
 
 25
-00:02:47,967 --> 00:02:54,783
+00:02:47,567 --> 00:02:55,583
 On this cube, every edge went to the left.
 It can also go to the right.
 
 26
-00:02:54,833 --> 00:03:00,850
+00:02:55,633 --> 00:03:00,817
 Red is above red. On top is green,
 and the green centre is on the right.
 
 27
-00:03:00,900 --> 00:03:12,850
+00:03:00,867 --> 00:03:12,817
 So the edge goes to the right: the mirror moves.
 
 28
-00:03:14,500 --> 00:03:17,750
+00:03:13,833 --> 00:03:16,217
 In place.
 
 29
-00:03:17,800 --> 00:03:23,483
+00:03:16,267 --> 00:03:21,583
 Sometimes every edge on top has yellow,
-but the middle layer is not done.
+but the second layer is not done.
 
 30
-00:03:23,533 --> 00:03:30,383
-Then a middle edge is stuck: in the wrong place,
+00:03:21,633 --> 00:03:29,383
+Then an edge of the second layer is stuck: in the wrong place,
 or in its own place, turned the wrong way, as here.
 
 31
-00:03:30,433 --> 00:03:42,383
+00:03:29,433 --> 00:03:41,383
 Turn the whole cube, so that it is at the front right.
 Then the moves to the right bring it up to the top.
 
 32
-00:03:46,833 --> 00:03:54,250
+00:03:47,200 --> 00:03:55,783
 Now it is on top, and we go on as before:
 red above red.
 
 33
-00:03:54,300 --> 00:04:06,250
+00:03:55,833 --> 00:04:07,783
 Green is on the right. So, to the right.
 
 34
-00:04:08,700 --> 00:04:14,050
+00:04:09,700 --> 00:04:15,017
 The two lower layers are done.
 Next, step 4: the yellow cross.
 

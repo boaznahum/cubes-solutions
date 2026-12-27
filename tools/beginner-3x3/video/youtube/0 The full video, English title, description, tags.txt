@@ -9,12 +9,12 @@ Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginne
 
 Chapters
 0:00 The whole method in short
-2:26 Step 1: the white cross
-7:29 Step 2: the white corners
-11:23 Step 3: the middle layer
-15:37 Step 4: the yellow cross
-19:35 Step 5: the yellow corners in place
-21:59 Step 6: turn the yellow corners
+2:25 Step 1: the white cross
+8:53 Step 2: the white corners
+12:43 Step 3: the second layer
+16:58 Step 4: the yellow cross
+20:43 Step 5: the yellow corners in place
+23:06 Step 6: turn the yellow corners
 
 #cube #3x3cube #beginner
 

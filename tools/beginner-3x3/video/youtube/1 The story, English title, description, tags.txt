@@ -10,18 +10,17 @@ Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginne
 Chapters
 0:00 Welcome
 0:11 The pieces
-0:21 The plan
 0:37 Step 1: the white cross
 0:53 Step 2: the white corners
-1:10 Step 3: the middle layer
-1:33 Step 4: the yellow cross
-1:47 Step 5: the yellow corners in place
-2:03 Step 6: turn the yellow corners
+1:10 Step 3: the second layer
+1:32 Step 4: the yellow cross
+1:46 Step 5: the yellow corners in place
+2:02 Step 6: turn the yellow corners
 
 The other videos in this series
 Video 2: step 1, the white cross
 Video 3: step 2, the white corners
-Video 4: step 3, the middle layer
+Video 4: step 3, the second layer
 Video 5: step 4, the yellow cross
 Video 6: step 5, the yellow corners in place
 Video 7: step 6, turn the yellow corners

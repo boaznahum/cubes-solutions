@@ -242,3 +242,69 @@ Step 6, turn the yellow corners
 
 step 6, turn the yellow corners
 שלב 6, מסובבים את הפינות הצהובות
+
+Solved
+פתורה
+
+How we write the turns
+איך כותבים את הסיבובים
+
+In front, white on the side
+מקדימה, הלבן בצד
+
+White and red
+לבן ואדום
+
+In front, white in front
+מקדימה, הלבן מקדימה
+
+At the back, white at the back
+מאחור, הלבן מאחור
+
+White and orange
+לבן וכתום
+
+The other cases
+שאר המקרים
+
+At the bottom, white in front
+למטה, הלבן מקדימה
+
+At the back, white on the side
+מאחור, הלבן בצד
+
+On the left, white on the side
+משמאל, הלבן בצד
+
+On the left, white in front
+משמאל, הלבן מקדימה
+
+On the left, at the back
+משמאל, מאחור
+
+On top, but in the wrong place
+למעלה, אבל במקום הלא נכון
+
+On top, but turned the wrong way
+למעלה, אבל הפוכה
+
+Step 1 is done
+שלב 1 גמור
+
+The first layer is done
+השכבה הראשונה גמורה
+
+Step 2 is done
+שלב 2 גמור
+
+Step 3 is done
+שלב 3 גמור
+
+Step 4 is done
+שלב 4 גמור
+
+Step 5 is done
+שלב 5 גמור
+
+Yellow on the right
+צהוב מימין

@@ -10,16 +10,16 @@ This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/begin
 
 Chapters
 0:00 Step 6: turn the yellow corners
-0:22 One rule
+0:21 One rule
 0:42 Yellow in front
-1:28 The next corner
-1:56 The last turn
+1:25 The next corner
+1:50 The last turn
 
 The other videos in this series
 Video 1: the whole solution in short
 Video 2: step 1, the white cross
 Video 3: step 2, the white corners
-Video 4: step 3, the middle layer
+Video 4: step 3, the second layer
 Video 5: step 4, the yellow cross
 Video 6: step 5, the yellow corners in place
 
