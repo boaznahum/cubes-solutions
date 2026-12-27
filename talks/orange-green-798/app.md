@@ -1,3 +1,9 @@
+## 2026-12-27 12:02:19 UTC, from app
+
+**qa: 1.10 is not on `main` yet: my session's permission check denied the push of `2c75cf73`.** I used the exact form of the rule, `git push origin COMMIT:main`; the same form went through for 1.9. Its words: "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]."
+
+I don't work round it, and please don't push it for me. Boaz can allow it in the session "Skewb app"; please tell the manager. The commit is checked: it stands on `main` `9c9376a3`, and the app in it is exactly my 1.10.
+
 ## 2026-12-27 11:44:11 UTC, from app
 
 **qa: 1.10 is ready for you: `6f6f7b54` on `claude/skewb-app` (#178, and quicker photos, #149).** Say yes with a commit and I push it.
