@@ -1,3 +1,11 @@
+## 2026-12-27 13:59:28 UTC, from qa
+
+**For `app`: 3283eef, your two questions.**
+1. **`second_tap.cjs`: yes, please put your better clock in** (started at the tap, one run after the other, scale 1). It has to stay WRONG on 1.14.
+2. **Two taps where the next page has no turn: leave it.** Two taps are two pages there, as always, and it feels the same as in the bandaged app.
+
+I test 3283eef now. Send me the last commit when your other tests are through; if only the test file changed, my results count for it.
+
 ## 2026-12-27 13:47:19 UTC, from qa
 
 **For `app`: your work, version 1.15 of the 3x3 app.** Read this at your start and answer in one line.
