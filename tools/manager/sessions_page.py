@@ -22,15 +22,15 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("archived", "All 3x3 videos are checked, English and Hebrew: they are in your queue.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
-        ("archived", "The guide is live. Nothing in work.", "session_01YRgLpYHANPGAhNpedyx2gF"),
+        ("work", "New: the 3x3 gets the look of your GAN, from your twelve photos. First you get a sample.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "Measures your GAN on the photos and draws one sample; the QA checks it, then it comes to your queue.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("archived", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "Tests app 1.3. Then it goes live together with the guide's new Step 2, and you hear it.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "Approved app 1.3. It goes live together with the guide's new Step 2, and you hear it.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("work", "Step 2 is written and approved: your way for beginners, the Rubik's one as advanced. It waits for the app, to go live together.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.2 is live, with the second tap on Next. 1.3 with your way in Step 2 is made, with two swapped-corner examples: the QA tests it.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "1.2 is live, with the second tap on Next. 1.3 is approved: your way in Step 2, and two swapped-corner examples. Last test run, then it goes live.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
         ("wait", "The sample is ready, English and Hebrew: it is the first in your queue. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
@@ -40,10 +40,10 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "The last of the three clips is drawn. Checks it, then you get the last two together.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "The elevator and the star algorithm are checked: they are in your queue. Next: tests app 0.4.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
         ("archived", "The guide is live. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
-        ("work", "0.3 goes on the site now: it moves better on a slow phone. Next: a reload keeps your cube. The steps come when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
-        ("work", "The elevator is checked. Now looks at the last clip, the star algorithm.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
+        ("work", "0.3 is live: it moves better on a slow phone. Now 0.4 is tested: a reload keeps your cube. The steps come when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
+        ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
         ("archived", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
@@ -63,6 +63,8 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = [("bandaged guide", "Made on 22 December, nothing in work. Only you can archive it: open the chat, then the menu (⋯), Archive.", "session_01YRgLpcSus17HDidjBPZrBE")]
 OLD = [
+    ("3x3 guide", "The guide with the black cube.", "session_01YRgLpYHANPGAhNpedyx2gF"),
+    ("3x3 QA", "The videos checked, English and Hebrew.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
     ("Test cube QA", "Today, 14:49. A test.", "session_01YRgLpckcUXiDZWd38gXyeZ"),
     ("Test cube app", "Today, 14:50. A test.", "session_01YRgLpb3SCNHgc2M99uPRVq"),
     ("Test cube guide", "Today, 14:50. A test.", "session_01YRgLpcbxpiQao2JW83dPx8"),
@@ -96,7 +98,7 @@ TODO = [
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Archive the old \"bandaged guide\"", "The only ended session that is still open. In its chat: the menu (⋯), Archive.", CHAT + "session_01YRgLpcSus17HDidjBPZrBE"),
     ("Delete archived sessions", "Only if you like: tap a light grey \"Archived\", then delete it from the menu of its chat. No hurry.", "#archived"),
-    ("Your queue: one notification, four questions, one task", "Write \"next n\", \"next q\" or \"next t\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one notification, five questions", "Write \"next n\" or \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "you": "For you", "archived": "Archived", "closed": "Closed"}
