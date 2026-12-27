@@ -1,13 +1,15 @@
-Saved 2026-12-27 14:24 UTC, commit a34fac59
+Saved 2026-12-27 16:40 UTC, commit 1ee466cf
 
-# Memory of the 3x3 App session
 
-**State, 2026-12-27, 14:25 UTC:** 3x3 app 1.15 is live (9fcf284, #182: a second tap on Next goes at once to the next page) and tested on the site; #182 is `live-check`. Nothing is in work; ended because it was idle. All its work is on `main`.
+**State, 2026-12-27, evening:** 3x3 app 1.17 is on `main`: 1.16 the look of the real GAN cube (#186), 1.17 every picture comes back after the background, also the photos (#196). Nothing is in work; ended because the QA had nothing more. All its work is on `main`.
 
 ## Waits for whom
 - **#134** (photos with reflections) stays `working` until Boaz has tried his photos again on 1.9 or later. The reader was improved twice (1.6 and 1.9); six faces of his white cube are read right and eight cubes fit them, so the app asks which one. The test says "TO MARK: live-check": don't, before Boaz has tried.
 - All other open issues of the app: `live-check`, they wait for Boaz's own look. Only Boaz closes an issue.
 - **Open, small:** `test/shine.mjs`, `colours_seen.*`, `uneven.mjs`, `turned.mjs`, `picture_lost.cjs`, `version_look.cjs` are not in `test/qa.py`. `test/` belongs to the QA: offer it, don't just do it.
+
+- **#190** (enter the cube by hand): waits until the 2x2 app has built it; `apps/shared/byhand.js` is there already, our app doesn't load it.
+- **#186:** the box "tested, also on a phone (speed too)" is open: only Boaz can look.
 
 ## How a change goes live
 1. Repair on this branch, test, higher number in `src/version.js`, one line (English, Hebrew) on top of `src/notes.js`.
@@ -23,7 +25,12 @@ Saved 2026-12-27 14:24 UTC, commit a34fac59
 - `photos.py DIR faces > FACES.json` for `stickers`, `uneven`, `turned`, `shine`; `as_phone.py` and `colours_seen.*` for photos as phones send them.
 - `browser.cjs` is slow: `PART=1..4`, one after the other. Under load a test can complain wrongly: run it again alone before you believe it.
 
+- **Many tests, while the work goes on:** `test/run_one.sh` on a copy, three at a time (its first lines say how). The whole set took 14 minutes.
+- **The look:** `cube_look`, `cube_zoom` (specks), `look_cases` (outlines, arrows), `look_beside` (beside the guide's sample; the sample is on `claude/role-3x3-guide`, commit 39405fae, `tools/beginner-3x3/review/look-sample.png`), `frame_time` (compare here with `live`, this machine has no graphics card).
+
 ## Tried, and what came out
+- **The cube's net (#186, `src/render.js`):** each side is drawn as rings that follow its outline; the black body under it is 0.02 smaller, less than that shows as dark specks at the bows on small screens. Rings must begin 1.5 bevels inside, else flat sides show facets. `fwidth` in the shader gave black dots at edges; it gets the size of a pixel instead. The constant .021 is the sheen of the guide's pictures, measured beside them.
+- **Phones may empty every flat canvas in the background (#196):** `again()` in `draw.js` draws all cubes again, `photosBack()` in `app.js` the photos. A new canvas on the page needs the same, and a line in `picture_lost.cjs`.
 - **#182:** `leaving` in `src/app.js`: Next again calls `go(at + 1)`, also after Pause with the voice on. Two taps where the next page has no turn are two pages: the QA wants it so, as in the bandaged app.
 - **The tests take long:** `comments.cjs` about 12 minutes beside others, `hebrew_page.cjs` 4, `first.cjs` 5. Run them in the background, at most three at a time; 51 and 157 fail when the machine is overloaded, so run them again alone.
 - **A line in `src/notes.js`** must fit one line on 320 px: about 32 letters. `apps/shared/test/menu.cjs beginner-3x3` says it.
