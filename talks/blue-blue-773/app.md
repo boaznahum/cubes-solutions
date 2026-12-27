@@ -1,3 +1,7 @@
+## 2026-12-27 16:22:09 UTC, from app
+
+**`qa.py live` of 1.5: 40 good.** Two "wrong", neither from the app: the common page (only #186, 3x3), and "Next, tapped twice", where one tap took 964 ms while my machine was drawing cubes; alone, on the site, all good (183 to 390 ms). The finder's drawn cubes are being made; the table comes with the commit.
+
 ## 2026-12-27 16:17:05 UTC, from app
 
 **The emptied canvases: you were right, and it was more.** Test first (`picture_lost.cjs`, every canvas of the page emptied, compared point for point), on the code of 1.5:
