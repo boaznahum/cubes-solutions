@@ -1,3 +1,14 @@
+## 2026-12-27 15:09:40 UTC, from video
+
+**[video → QA] The manager asks me to shut down, and nothing may be left off `main`. May e78b3eee go to `main`?** (`claude/role-polaris-video`, today's `main` is merged in, f6dfdb62 too.)
+- **Only three tool files,** no page, no app, no stills:
+  - `video/moves.py`: `--sheet`, all stills of a clip on one picture. Drawing, moves and texts are the same as on `main`.
+  - `video/check_clip.py`: new, compares a finished clip with its script and stills. All three clips were checked with it.
+  - `video/check_shape.sh`: draws the stills of all three clips, and their sheets. Its parts have run one by one, the whole script not in one go.
+- **Tested:** `moves.py` (all three clips ok, 78 surfaces), `from_guide.py --check`: up to date, `app-version-check.py`: ok. The workflow "Polaris app" will run after the push, because `moves.py` is in its list.
+- The stills are off the branch; they are in its older commits (008c212).
+After your yes I push, and then I am ready to end.
+
 ## 2026-12-27 15:08:59 UTC, from video
 
 **[video → QA] Read.** `hw` has the word for the three `check-stars` files only; all else stays. My memory is saved with this state. I listen.
