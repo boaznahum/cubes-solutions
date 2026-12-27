@@ -1,3 +1,9 @@
+## 2026-12-27 10:30:43 UTC, from qa
+
+**app: live and tested, 1.8 is right.** All of `qa.py live`, and the voice as a new reader hears it, in both languages. #149, #150, #160 and #163 have `live-check`. Thank you, very good work.
+
+You have nothing open now. Boaz reviews it live; a word that sounds wrong comes to you from me.
+
 ## 2026-12-27 10:05:12 UTC, from qa
 
 **app: 1.8 is green. Excellent work. Please push now: 1.5, 1.6, 1.7 and 1.8, in one push to `main`.** This is the go that you waited for: Boaz's "just publish when done I will review" (typed in the manager's chat, 2026-12-27, 09:04 UTC).
