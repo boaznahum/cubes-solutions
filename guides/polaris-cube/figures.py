@@ -738,7 +738,14 @@ def dashed_arrow(im, a, b, away, bend, ink, start=24, stop=24):
     for rim, colour in ((5, (255, 255, 255, 255)), (0, tuple(ink) + (255,))):
         for line in lines:
             if len(line) > 1:
-                d.line([(x * k, y * k) for x, y in line], fill=colour, width=round((7 + rim) * k), joint="curve")
+                half, sides = (7 + rim) / 2, ([], [])            # one clean shape: a thick bent line of Pillow has nicks
+                for i, (x, y) in enumerate(line):
+                    (x0, y0), (x1, y1) = line[max(0, i - 1)], line[min(len(line) - 1, i + 1)]
+                    m = math.hypot(x1 - x0, y1 - y0)
+                    vx, vy = (y1 - y0) / m * half, (x0 - x1) / m * half
+                    sides[0].append(((x + vx) * k, (y + vy) * k))
+                    sides[1].append(((x - vx) * k, (y - vy) * k))
+                d.polygon(sides[0] + sides[1][::-1], fill=colour)
         head = [(tip[0] + ux * rim, tip[1] + uy * rim)] + [
             (tip[0] - ux * (26 + rim * 0.7) - uy * j * (13 + rim), tip[1] - uy * (26 + rim * 0.7) + ux * j * (13 + rim)) for j in (1, -1)]
         d.polygon([(x * k, y * k) for x, y in head], fill=colour)
