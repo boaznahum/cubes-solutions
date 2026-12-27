@@ -29,10 +29,10 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "The guide with your GAN is live and tested. Tests app 1.16 with the same cube, and opens its Video session.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "The guide with your GAN is live and tested. Tests app 1.16 with the same cube, then checks the first pictures of the new videos.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("work", "1.16 with the look of your GAN is in tests. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
-        ("closed", "The QA opens it now: the English videos are drawn again with your GAN. The Hebrew waits for your review.", ""),
+        ("work", "Draws the English videos again with your GAN: first a few pictures and part 7, then all. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
         ("work", "Tests app 1.5, where you can enter a cube by hand. Then looks at part 3 of the video.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
@@ -126,7 +126,7 @@ TODO = [
 # role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
 MODEL = {}                      # session id: another model than MODEL_ALL
 MODEL_ALL = "Opus 5.6"
-EFFORT = {}                     # session id: level, where Boaz sees another one than EFFORT_ALL
+EFFORT = {"session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
 EFFORT_ALL = "high"             # what Boaz saw in all of them, 2026-12-27, 16:01 UTC
 
 
