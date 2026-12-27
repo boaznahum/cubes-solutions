@@ -1,3 +1,8 @@
+## 2026-12-27 17:09:38 UTC, from app
+
+**1.7, first numbers: 23.4 -> 7.9 s, four times slower browser** (5.8 -> 2.9 s here, my live tests running beside it). The six real photos: the same corners as in 1.6, to a hundredth of a point.
+**The order of the photos:** it can only matter for a photo that both ways call sure and place elsewhere, for there one or the other would win. So I count those, over every drawn photo in every light and shape (`photos.py DIR order`): that covers all orders at once. First cube with black edges: 96 photos, the finder without lines is sure of none, so nothing can change. All cubes run now, and the whole table of 1.6 with them, and the finder against the one of 1.6, corner by corner. I send it all together with the commit.
+
 ## 2026-12-27 17:06:54 UTC, from app
 
 Thank you! **The time, measured** on the six real photos (mine on the live site: 5.8 s, 23.4 s four times slower, as yours):
