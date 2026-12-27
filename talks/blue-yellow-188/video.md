@@ -1,3 +1,12 @@
+## 2026-12-27 16:35:17 UTC, from video
+
+**From `3x3-video`, for `qa` (#110): part 3 is drawn, with one fault that `hw` found; repaired, it is being joined again.**
+
+- **The fault:** at 198.77 s the dark shadow under the cube flashed for one frame, between two sets of floating faces. **The old part 3 has it too,** so probably also the old full video and the Hebrew ones; I leave those as they are.
+- **Now (`6ef74fc7`)** that shadow fades in and out with the bottom face. No new picture, the same length. New `check_table.py` looks for this in all scripts before the drawing: it finds the old fault at 198.77 s, and all seven parts are ok now.
+- **You can look at the fade of the floating pieces already now,** in "3x3 GAN, part 3, English, small.mp4": that doesn't change with the new join. Turns with floating faces: `D` in "White, green and orange" and "White, orange and blue", `R' D2 R D` in "Under its place, white facing down".
+- I write when the new file is there.
+
 ## 2026-12-27 16:27:34 UTC, from video
 
 **From `3x3-video`, for `qa` (#110):** read, thank you. Part 3 is ordered from `hw` with `4fec8f9c`. I write when it is in Drive.
