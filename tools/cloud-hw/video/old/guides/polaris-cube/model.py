@@ -1,0 +1,577 @@
+"""Computer model of the Polaris Cube, used to check every sequence on the page.
+
+What Boaz found on his puzzle (see README.md):
+  - Pieces: 8 corners, 6 stars, 24 leaves (3 around each corner).
+  - From the solved cube nothing turns. Each corner is first twisted half a
+    click; then the puzzle is in the "turning position" and can turn. At the
+    end each corner is twisted back half a click. This model works in the
+    turning position: START is the solved puzzle after those 8 half twists.
+  - In the turning position each leaf sits in a gap of one star: one leaf
+    per (corner, face). Each star has 4 leaves, one from each of its corners.
+
+Moves (both go 120 deg = one click, 3 clicks = back to the start):
+  - Turn, named by a corner in capitals, e.g. "URF": the half of the puzzle
+    on that corner's side turns clockwise, seen from outside that corner.
+    It moves 4 corners (that one and its 3 neighbours) and 3 stars. Each star
+    takes its 4 leaves with it. So the corner you hold keeps all 3 of its
+    leaves, and each neighbour keeps 2 (the third is on a star that stays).
+  - Twist, named by a corner in small letters, e.g. "urf": that corner alone
+    turns one click clockwise with its 3 leaves.
+  - "'" goes the other way.
+
+Geometry: the cube is centred at the origin with faces at x, y, z = +-1;
+corners at (+-1, +-1, +-1). A corner sticker is (corner, face). A star is
+its face. A leaf place is ("leaf", corner, face). Each place holds the name
+of the piece now there, written as where it started.
+
+Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
+"""
+from itertools import product
+
+AXIS = {"U": (0, 1, 0), "D": (0, -1, 0), "R": (1, 0, 0),
+        "L": (-1, 0, 0), "F": (0, 0, 1), "B": (0, 0, -1)}
+FACE = {v: k for k, v in AXIS.items()}
+CORNERS = [p for p in product((-1, 1), repeat=3)]
+
+
+def add(*vs):
+    return tuple(map(sum, zip(*vs)))
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def corner(name):
+    """'URF' or 'urf' -> (1, 1, 1)."""
+    return add(*(AXIS[c] for c in name.upper()))
+
+
+def cname(p):
+    """(1, 1, 1) -> 'URF' (always in the order U/D, R/L, F/B)."""
+    return ("U" if p[1] > 0 else "D") + ("R" if p[0] > 0 else "L") + ("F" if p[2] > 0 else "B")
+
+
+def faces_of(p):
+    return [tuple(p[j] if j == i else 0 for j in range(3)) for i in range(3)]
+
+
+def rot(a, v):
+    """Turn v 120 deg clockwise about corner axis a, seen from outside the corner."""
+    w = cross(a, v)
+    d = dot(a, v)
+    out = tuple(-x - y + d * z for x, y, z in zip(v, w, a))
+    assert all(x % 2 == 0 for x in out)
+    return tuple(x // 2 for x in out)
+
+
+def label(place):
+    if place[0] == "leaf":
+        return f"leaf {cname(place[1])}.{FACE[place[2]]}"
+    if place[0] == place[1]:
+        return f"star {FACE[place[0]]}"
+    return f"corner {cname(place[0])}.{FACE[place[1]]}"
+
+
+def solved():
+    s = {}
+    for p in CORNERS:
+        for n in faces_of(p):
+            s[(p, n)] = label((p, n))
+            s[("leaf", p, n)] = label(("leaf", p, n))
+    for n in AXIS.values():
+        s[(n, n)] = label((n, n))
+    return s
+
+
+START = solved()
+
+
+def turn(s, name):
+    """One click of the half on corner `name`'s side."""
+    a = corner(name)
+    t = dict(s)
+    for place, piece in s.items():
+        if place[0] == "leaf":
+            _, c, f = place
+            if dot(f, a) > 0:                       # the leaf goes with its star
+                t[("leaf", rot(a, c), rot(a, f))] = piece
+        else:
+            p, n = place
+            if dot(p, a) > 0:                       # corners and stars on that side
+                t[(rot(a, p), rot(a, n))] = piece
+    return t
+
+
+def twist(s, name):
+    """One click of corner `name` on its own, with its 3 leaves."""
+    a = corner(name)
+    t = dict(s)
+    for place, piece in s.items():
+        if place[0] == "leaf" and place[1] == a:
+            t[("leaf", a, rot(a, place[2]))] = piece
+        elif place[0] == a:
+            t[(a, rot(a, place[1]))] = piece
+    return t
+
+
+def run(seq, s=START):
+    """Apply a move string such as "URF urf' ULB"."""
+    for m in seq.split():
+        k = 2 if m.endswith("'") else 1
+        name = m.rstrip("'")
+        move = twist if name.islower() else turn
+        for _ in range(k):
+            s = move(s, name)
+    return s
+
+
+def moved(s):
+    return {place for place in s if s[place] != START[place]}
+
+
+def kinds(places):
+    """How many corners, stars and leaves the places belong to."""
+    c = {p[0] for p in places if p[0] != "leaf" and p[0] != p[1]}
+    st = {p for p in places if p[0] != "leaf" and p[0] == p[1]}
+    lv = {p for p in places if p[0] == "leaf"}
+    return len(c), len(st), len(lv)
+
+
+def leaves_at(s, c):
+    """The leaves now in corner c's 3 places."""
+    return {s[("leaf", c, f)] for f in faces_of(c)}
+
+
+def where(s, piece):
+    return next(place for place, x in s.items() if x == piece)
+
+
+# Sequences and what each must do: {sequence: {star's face before: its face after}}.
+# Every other star and every corner must end where it started. Each sequence on
+# the page goes here first.
+CHECKS = {
+    # Boaz's star 3-cycle, confirmed on his puzzle (stars, corners and leaves):
+    # Right down, Left down, Right up, Left up; turn the whole cube half way round; the same 4.
+    "URF' ULF URF ULF' ULB' URB ULB URB'": {"B": "U", "U": "F", "F": "B"},
+    # The same again with the whole cube turned half way round: every star is back.
+    "URF' ULF URF ULF' ULB' URB ULB URB' ULB' URB ULB URB' URF' ULF URF ULF'": {},
+}
+
+# The page's four moves and where each sends the stars.
+MOVES = {
+    "URF'": ("Right down", {"U": "F", "F": "R", "R": "U"}),
+    "URF": ("Right up", {"F": "U", "U": "R", "R": "F"}),
+    "ULF": ("Left down", {"U": "F", "F": "L", "L": "U"}),
+    "ULF'": ("Left up", {"F": "U", "U": "L", "L": "F"}),
+}
+
+
+def star_moves(s):
+    """{star's face before: its face after}, for the stars that moved."""
+    return {a: FACE[where(s, f"star {a}")[0]] for a in AXIS if where(s, f"star {a}")[0] != AXIS[a]}
+
+
+STAR_ALG = "URF' ULF URF ULF' ULB' URB ULB URB'"      # held with the face `top` on top and `back` at the back
+
+
+def in_hold(seq, top, back):
+    """The sequence as done with face `top` on top and face `back` at the back (face letters)."""
+    y, z = AXIS[top], tuple(-v for v in AXIS[back])          # up and front
+    x = cross(y, z)                                           # right
+    out = []
+    for m in seq.split():
+        c = corner(m.rstrip("'"))
+        v = add(*(tuple(k * a for a in axis) for k, axis in zip(c, (x, y, z))))
+        name = cname(v) if m[0].isupper() else cname(v).lower()
+        out.append(name + ("'" if m.endswith("'") else ""))
+    return " ".join(out)
+
+
+OPP = {"U": "D", "D": "U", "F": "B", "B": "F", "L": "R", "R": "L"}
+
+
+def cyc(st, top, back):
+    """What one run does to the stars: back -> top, top -> front, front -> back. st = {face: star on it}."""
+    t = dict(st)
+    t[top], t[OPP[back]], t[back] = st[back], st[top], st[OPP[back]]
+    return t
+
+
+def check_star_method():
+    """The page's way of solving the stars (Boaz's rule and the cases table), tried on every arrangement the stars can be in."""
+    # 1. cyc() is what the model does, in all 24 holds, and no corner moves.
+    home = {f: f for f in AXIS}
+    for top in AXIS:
+        for back in AXIS:
+            if back in (top, OPP[top]):
+                continue
+            s = run(in_hold(STAR_ALG, top, back))
+            assert kinds(moved(s))[0] == 0
+            assert {f: s[(AXIS[f], AXIS[f])].split()[1] for f in AXIS} == cyc(home, top, back)
+    # 2. Every arrangement reachable with corners solved (found by running the algorithm in every hold).
+    key = lambda st: tuple(st[f] for f in "UDFBLR")
+    seen, todo = {key(home): home}, [home]
+    while todo:
+        st = todo.pop()
+        for top in AXIS:
+            for back in AXIS:
+                if back not in (top, OPP[top]):
+                    n = cyc(st, top, back)
+                    if key(n) not in seen:
+                        seen[key(n)] = n
+                        todo.append(n)
+    assert len(seen) == 360
+    # 3. Three ways a run brings a star home, and the third star that moves with it (the table on the page).
+    arr = list(seen.values())
+    wrong = lambda st: [f for f in AXIS if st[f] != f]
+    for st in arr:
+        for place in wrong(st):
+            h = st[place]                                           # this star's home
+            if place == OPP[h]:                                     # opposite its home: star in front, home at the back
+                assert all(cyc(st, top, h)[h] == h for top in AXIS if top not in (h, place))
+            else:                                                   # next to its home
+                assert cyc(st, h, place)[h] == h                    # home on top, star at the back (front also moves)
+                assert cyc(st, place, OPP[h])[h] == h               # home in front, star on top (back also moves)
+    # 4. The cases on the page, by how many stars are wrong.
+    homes = lambda st: {f for f in AXIS if st[f] == f}
+    holds = [(top, back) for top in AXIS for back in AXIS if back not in (top, OPP[top])]
+    safe = lambda st: [n for n in (cyc(st, top, back) for top, back in holds) if homes(st) < homes(n)]
+    at_corner = lambda st: len(wrong(st)) == 3 and not any(OPP[a] in wrong(st) for a in wrong(st))
+    assert not any(len(wrong(st)) in (1, 2) for st in arr)          # one or two wrong stars never happens
+    for st in arr:
+        w = wrong(st)
+        if len(w) == 3 and not at_corner(st):                       # two of the three opposite: one run
+            top = next(f for f in w if OPP[f] not in w)
+            assert st[top] in w and OPP[st[top]] in w               # the top star belongs in front or at the back
+            assert cyc(st, top, OPP[st[top]]) == home               # hold its home in front: all three come home
+        elif at_corner(st):                                         # the only case where the rule is stuck
+            assert not safe(st)
+            for place in w:
+                n = cyc(st, st[place], place)                       # home on top, star at the back
+                assert len(wrong(n)) == 3 and not at_corner(n)      # ... leaves the case above
+        elif st != home:
+            assert safe(st)                                         # a run brings a star home and moves no home star
+    # 5. Boaz's rule, with every choice the reader can make: the most runs it can take.
+    key2 = lambda st: tuple(st[f] for f in "UDFBLR")
+    memo = {key2(home): 0}
+
+    def most(st):
+        k = key2(st)
+        if k not in memo:
+            nxt = safe(st) or [cyc(st, st[place], place) for place in wrong(st)]
+            memo[k] = 1 + max(most(n) for n in nxt)
+        return memo[k]
+    by_wrong = {}
+    for st in arr:
+        by_wrong[len(wrong(st))] = max(by_wrong.get(len(wrong(st)), 0), most(st))
+    assert by_wrong == {0: 0, 3: 2, 4: 3, 5: 4, 6: 5}, by_wrong
+    return max(by_wrong.values())
+
+
+def check_star_halves():
+    """The self-check on the page: what each four moves of the star algorithm do, and two slips that do no harm."""
+    right_first, left_first = "URF' ULF URF ULF'", "ULF URF' ULF' URF"
+    swap = {"U": "F", "F": "U", "L": "R", "R": "L"}
+    placed = lambda s: all(s[(c, f)].split()[1].split(".")[0] == cname(c) for c in CORNERS for f in faces_of(c))
+    for top in AXIS:
+        for back in AXIS:
+            if back in (top, OPP[top]):
+                continue
+            want = {in_hold_face(a, top, back): in_hold_face(b, top, back) for a, b in swap.items()}
+            for four in (right_first, left_first):
+                s = run(in_hold(four, top, back))
+                assert star_moves(s) == want and placed(s)          # front <-> top, left <-> right, corners in place
+            # left first in both fours: the same run
+            s = run(in_hold(left_first + " URB ULB' URB' ULB", top, back))
+            assert kinds(moved(s))[0] == 0 and star_moves(s) == star_moves(run(in_hold(STAR_ALG, top, back)))
+    assert run("URF' ULF ULF' URF") == START                         # undone in the wrong order: nothing moved
+
+
+# ---- Step 3: the leaves --------------------------------------------------
+# One hold stands for every setup on the page: rotation corner URF (on the
+# right), source corner ULB (upper left), target corner DLF (lower left).
+#   Up    = URF   the star at the target comes up to the source corner
+#   Down  = URF'
+#   twist = ulb   the upper corner, one click clockwise
+# {sequence: {leaf place after: the place that leaf came from}}. No other leaf
+# and no star may move, and no corner but the one that is twisted.
+LEAF_CHECKS = {
+    # The elevator (Up, twist, Down) with the leaf waiting in the back gap ...
+    "URF ulb URF'": {"DLF.F": "ULB.B", "ULB.B": "ULB.L", "ULB.L": "DLF.F"},
+    # ... and with the leaf waiting in the left gap: the twist goes the other way.
+    "URF ulb' URF'": {"DLF.F": "ULB.L", "ULB.L": "ULB.B", "ULB.B": "DLF.F"},
+    # The elevator the other way up: source below (DLF), target above (ULB). The star at
+    # the target comes down to the source and goes back up. Holding the source and target
+    # on the right with the rotation corner on the left is this same case.
+    "URF' dlf URF": {"ULB.U": "DLF.L", "DLF.L": "DLF.D", "DLF.D": "ULB.U"},
+    # The elevator to the far corner: the third corner the turn leaves in place (DRB). Turn
+    # the other way first, so the star at DRB comes to the source, then twist and turn back.
+    "URF' ulb URF": {"DRB.R": "ULB.B", "ULB.B": "ULB.L", "ULB.L": "DRB.R"},
+    "URF' ulb' URF": {"DRB.R": "ULB.L", "ULB.L": "ULB.B", "ULB.B": "DRB.R"},
+    # The short elevator for a leaf at its own corner (the lower corner, DLF) in the wrong
+    # place: Up takes the leaf away in the star's gap, the corner twists, Down brings the
+    # leaf back to the same gap, which is now another place on the corner. Seen in space the
+    # leaf is back where it was and the corner's other two leaves moved; the leaf that was in
+    # the right place goes to the third diagonal corner (DRB), whose leaf comes here.
+    "URF dlf URF'": {"DLF.L": "DLF.D", "DLF.D": "DRB.R", "DRB.R": "DLF.L"},
+    "URF dlf' URF'": {"DLF.L": "DRB.R", "DLF.D": "DLF.L", "DRB.R": "DLF.D"},
+    # Up twist, Down twist, Up twist, Down: the upper corner's leaves go one place round.
+    "URF ulb URF' ulb URF ulb URF'": {"ULB.L": "ULB.B", "ULB.B": "ULB.U", "ULB.U": "ULB.L"},
+    # The same with every twist anticlockwise: the leaves go round the other way (= the line above done twice).
+    "URF ulb' URF' ulb' URF ulb' URF'": {"ULB.L": "ULB.U", "ULB.U": "ULB.B", "ULB.B": "ULB.L"},
+}
+ROUND = "URF ulb URF' ulb URF ulb URF'"
+LEAF_PLACES = [p for p in START if p[0] == "leaf"]
+
+
+def leaf_moves(s):
+    """{place after: place before} for the leaves that changed place, as 'ULB.U'."""
+    return {label(p)[5:]: s[p][5:] for p in LEAF_PLACES if s[p] != START[p]}
+
+
+def leaf_sets():
+    """The groups of leaf places that turns and twists can carry a leaf between."""
+    step = {p: set() for p in LEAF_PLACES}
+    back = {START[p]: p for p in LEAF_PLACES}
+    gens = [n for c in CORNERS for n in (cname(c), cname(c).lower())]
+    for g in gens:
+        s = run(g)
+        for p in LEAF_PLACES:
+            step[back[s[p]]].add(p)
+    sets, seen = [], set()
+    for p in LEAF_PLACES:
+        if p in seen:
+            continue
+        group, todo = {p}, [p]
+        while todo:
+            for q in step[todo.pop()]:
+                if q not in group:
+                    group.add(q)
+                    todo.append(q)
+        seen |= group
+        sets.append(group)
+    return sets, gens
+
+
+def even(s, group):
+    """Is the change s an even permutation of the leaf places in `group`?"""
+    back = {START[p]: p for p in LEAF_PLACES}
+    left, swaps = set(group), 0
+    while left:
+        p = start = left.pop()
+        while back[s[p]] != start:
+            p = back[s[p]]
+            left.discard(p)
+            swaps += 1
+    return swaps % 2 == 0
+
+
+def check_leaves():
+    sets, gens = leaf_sets()
+    assert sorted(map(len, sets)) == [12, 12]
+    for group in sets:
+        cs = {p[1] for p in group}
+        assert len(cs) == 4 and all(("leaf", c, f) in group for c in cs for f in faces_of(c))
+        # every two of the four corners are opposite corners of one star
+        assert all(sum(x != y for x, y in zip(a, b)) == 2 for a in cs for b in cs if a != b)
+        assert all(even(run(g), group) for g in gens)
+    # twins: the two leaves with the same two colours are never in the same set
+    colours = lambda p: frozenset((p[2], rot(p[1], p[2])))
+    for p in LEAF_PLACES:
+        twin = [q for q in LEAF_PLACES if q != p and colours(q) == colours(p)]
+        assert len(twin) == 1 and not any(p in g and twin[0] in g for g in sets)
+    print("ok  leaves: two sets of 12, each the 3 places at 4 corners; every two of those corners are diagonal across a star")
+    print("ok  leaves: the two leaves with the same colours are in different sets")
+    print("ok  leaves: every turn and twist is an even change in each set (so the last corner of a set is right or one place round)")
+    for seq, want in LEAF_CHECKS.items():
+        s = run(seq)
+        assert leaf_moves(s) == want, f"{seq}: leaves {leaf_moves(s)}, want {want}"
+        twisted = {corner(m.rstrip("'")) for m in seq.split() if m[0].islower()}
+        assert all(p[0] in twisted for p in moved(s) if p[0] != "leaf"), f"{seq}: something else moved"
+        print(f"ok  {seq}: leaves {want}")
+    # the same in every hold, and with the turn going the other way round
+    holds = [(t, b) for t in AXIS for b in AXIS if b not in (t, OPP[t])]
+    assert len(holds) == 24
+    for top, bk in holds:
+        for seq in (ROUND, ROUND.replace("URF'", "x").replace("URF", "URF'").replace("x", "URF")):
+            s = run(in_hold(seq, top, bk))
+            c = corner(in_hold("ULB", top, bk))
+            assert kinds(moved(s)) == (0, 0, 3) and {p[1] for p in moved(s)} == {c}
+            # clockwise twists send the leaves round anticlockwise
+            assert all(s[("leaf", c, f)] == START[("leaf", c, rot(c, f))] for f in faces_of(c))
+            # anticlockwise twists send them round clockwise: the same as doing the clockwise one twice
+            back = run(in_hold(seq.replace("ulb", "ulb'"), top, bk))
+            assert kinds(moved(back)) == (0, 0, 3) and {p[1] for p in moved(back)} == {c}
+            assert all(back[("leaf", c, rot(c, f))] == START[("leaf", c, f)] for f in faces_of(c))
+            assert back == run(in_hold(seq + " " + seq, top, bk))
+        s = run(in_hold("URF ulb URF'", top, bk))
+        tgt = ("leaf", corner(in_hold("DLF", top, bk)), AXIS[in_hold_face("F", top, bk)])
+        assert s[tgt].startswith("leaf " + in_hold("ULB", top, bk))
+    print("ok  leaves: the elevator and 'Up twist, Down twist, Up twist, Down' do the same in all 24 holds;")
+    print("    clockwise twists send the corner's three leaves one place round anticlockwise,")
+    print("    anticlockwise twists send them round clockwise (the same as doing it twice)")
+
+
+def check_turn_cut():
+    """What a turn moves and what it leaves (the page's 'A turn, and what it cuts' and its drawing)."""
+    for a in CORNERS:
+        s = run(cname(a))
+        m = moved(s)
+        stars = {p[0] for p in m if p[0] in FACE and p[0] == p[1]}
+        assert stars == set(faces_of(a))                                   # the 3 stars that touch the corner
+        corners = {p[0] for p in m if p[0] in CORNERS}
+        assert corners == {a} | {c for c in CORNERS if dot(c, a) == 1}     # the corner and the 3 next to it
+        leaves = {(p[1], p[2]) for p in m if p[0] == "leaf"}
+        assert leaves == {(c, f) for f in faces_of(a) for c in CORNERS if dot(c, f) > 0}   # the 4 in each star's gaps
+        for c in CORNERS:
+            mine = {f for (cc, f) in leaves if cc == c}
+            if dot(c, a) == -1:                                            # a diagonal corner: stays, loses one leaf
+                assert len(mine) == 1 and dot(next(iter(mine)), a) > 0
+            elif dot(c, a) == -3:                                          # the corner straight through the puzzle
+                assert not mine
+            elif dot(c, a) == 1:                                           # next to it: goes round with 2 of its 3 leaves
+                assert len(mine) == 2
+
+
+def check_elevator_ring():
+    """Which three leaves one elevator moves, named by the source corner's own faces (the page's 'With practice' note)."""
+    src, tgt = corner("ULB"), corner("DLF")
+    for seq, a_face in (("URF ulb URF'", "B"), ("URF ulb' URF'", "L")):
+        s = run(seq)
+        slot = lambda st, f: st[(src, AXIS[f])]            # the corner sticker on that side names the place on the corner
+        leaf = lambda st, c, f: st[("leaf", c, AXIS[f])]
+        b_face = "L" if a_face == "B" else "B"
+        sent, gap, third, wrong = leaf(START, src, a_face), leaf(START, src, "U"), leaf(START, src, b_face), leaf(START, tgt, "F")
+        before = {leaf(START, src, f): slot(START, f) for f in "ULB"}
+        after = {slot(s, f): leaf(s, src, f) for f in "ULB"}
+        assert leaf(s, tgt, "F") == sent                    # 1. the leaf you send is at the target
+        assert after[before[gap]] == wrong                  # 2. the target's wrong leaf sits where the gap leaf was
+        assert after[before[sent]] == gap                   # 3. the gap leaf sits where the sent leaf was
+        assert after[before[third]] == third                # the source corner's third leaf stays
+        assert all(leaf(s, tgt, f) == leaf(START, tgt, f) for f in "DL")
+
+
+def in_hold_face(face, top, back):
+    y, z = AXIS[top], tuple(-v for v in AXIS[back])
+    x = cross(y, z)
+    k = AXIS[face]
+    return FACE[add(*(tuple(k[i] * a for a in axis) for i, axis in enumerate((x, y, z))))]
+
+
+
+
+def check_corners_from_skewb(n=2000, seed=1):
+    """Step 1 (the corners) links to Step 1 of the Skewb page. Checked here with that page's own model
+    (../skewb/model.py): its turns move corners and stars as these turns do, and its Step 1, held with
+    the white star at the bottom, puts all 8 corners in place (relative to each other) on scrambles of
+    turns and twists. How each corner is turned where it sits is left as it is."""
+    import importlib.util
+    import os
+    import random
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skewb", "model.py")
+    spec = importlib.util.spec_from_file_location("skewb_model", path)
+    sk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sk)
+
+    def to_skewb(ps):                       # a Skewb state: each corner sticker and star by its home face
+        st = {(c, f): AXIS[ps[(c, f)].split(".")[1]] for c in CORNERS for f in faces_of(c)}
+        st.update({(f, f): AXIS[ps[(f, f)].split()[1]] for f in AXIS.values()})
+        return st
+    for c in CORNERS:
+        assert to_skewb(turn(START, cname(c))) == sk.turn(sk.SOLVED, c)
+    placed = lambda st: all({st[(c, f)] for f in faces_of(c)} == set(faces_of(c)) for c in CORNERS)
+    rng = random.Random(seed)
+    for _ in range(n):
+        s = START
+        for _ in range(40):
+            s = run(cname(rng.choice(CORNERS)) + rng.choice(("", "'")), s)
+            if rng.random() < 0.3:
+                s = run(cname(rng.choice(CORNERS)).lower(), s)
+        st = sk.step1(sk.hold_white_down(to_skewb(s)))
+        assert any(placed({k: f(v) for k, v in st.items()}) for f in sk.ALL_TURNS)
+
+
+def check_star_face(n=2000, seed=2):
+    """Step 2 names a star's face by its corners. After Step 1 the corners are in place but may be turned any
+    way where they sit, so the colour they SHOW on a face is often not the same for all 4. What is always
+    true: the 4 corners around a face have exactly one colour in common, and it is that face's colour.
+    Returns how many faces (of n * 6) showed one colour on all 4 corners."""
+    import random
+    rng = random.Random(seed)
+    same = 0
+    for _ in range(n):
+        s = START
+        for c in CORNERS:
+            s = run(" ".join([cname(c).lower()] * rng.randrange(3)) or "urf urf urf", s)
+        for f in AXIS.values():
+            around = [c for c in CORNERS if dot(c, f) > 0]
+            have = [set(s[(c, faces_of(c)[0])].split()[1].split(".")[0]) for c in around]
+            assert set.intersection(*have) == {FACE[f]}
+            same += len({s[(c, f)].split(".")[1] for c in around}) == 1
+    return same
+
+
+def main():
+    assert len(START) == 8 * 3 + 6 + 24
+    names = [cname(p) for p in CORNERS]
+    for n in names:
+        a = corner(n)
+        assert run(f"{n} {n} {n}") == START and run(f"{n} {n}'") == START
+        assert kinds(moved(run(n))) == (4, 3, 12)
+        l = n.lower()
+        assert run(f"{l} {l} {l}") == START and run(f"{l} {l}'") == START
+        assert kinds(moved(run(l))) == (1, 0, 3)
+        # what Boaz saw in one turn
+        s = run(n)
+        assert leaves_at(s, a) == leaves_at(START, a)                  # held corner: all 3 leaves
+        for c in CORNERS:
+            if dot(c, a) == 1:                                         # its 3 neighbours
+                new = rot(a, c)
+                kept = leaves_at(START, c) & leaves_at(s, new)
+                assert len(kept) == 2                                  # 2 of 3 go with it
+        for f in AXIS.values():
+            if dot(f, a) > 0:                                          # each turning star
+                mine = {START[("leaf", c, f)] for c in CORNERS if dot(c, f) > 0}
+                g = rot(a, f)
+                assert mine == {s[("leaf", c, g)] for c in CORNERS if dot(c, g) > 0}
+    print("ok  turns: 3 clicks = back, each moves 4 corners + 3 stars + 12 leaves")
+    print("ok  twists: 3 clicks = back, each moves 1 corner + 3 leaves")
+    print("ok  in a turn the held corner keeps 3 leaves, its neighbours keep 2, each star keeps its 4")
+    s = run("URF")
+    assert s[((1, 1, 1), AXIS["R"])] == "corner URF.U"
+    print("ok  URF turns clockwise (the U sticker of URF goes to R)")
+    for seq, want in CHECKS.items():
+        s = run(seq)
+        got = star_moves(s)
+        assert got == want, f"{seq}: stars {got}, want {want}"
+        assert kinds(moved(s))[0] == 0, f"{seq}: a corner moved"
+        print(f"ok  {seq}: stars {want}, corners unchanged")
+    for m, (name, want) in MOVES.items():
+        assert star_moves(run(m)) == want, name
+    print("ok  Right down, Right up, Left down, Left up move the stars as the page says")
+    assert STAR_ALG in CHECKS
+    worst = check_star_method()
+    print(f"ok  stars rule (keep home stars on left, right, bottom; bring one more home): works for all 360")
+    print(f"    arrangements, stuck only with three wrong stars at a corner, never more than {worst} runs")
+    check_star_halves()
+    print("ok  star algorithm: each four swaps front/top and left/right with every corner in place; left first works too")
+    check_turn_cut()
+    print("ok  a turn moves the corner, the 3 stars around it with their 12 leaves and the 3 corners next to it;")
+    print("    the 3 diagonal corners stay and each loses one leaf; the far corner and far stars stay")
+    check_leaves()
+    check_elevator_ring()
+    print("ok  one elevator moves three leaves in a ring: sent leaf -> target, target's wrong leaf -> the gap leaf's place, gap leaf -> the sent leaf's place")
+    check_corners_from_skewb()
+    same = check_star_face()
+    print(f"ok  a star's face: the 4 corners around a face have exactly one colour in common, that face's, however")
+    print(f"    they are turned where they sit (2000 random twists of the corners; all 4 showed it on {same} of 12000 faces)")
+    print("ok  corners: Step 1 of the Skewb page (white star at the bottom) puts all 8 corners in place, 2000 scrambles with twists")
+
+
+if __name__ == "__main__":
+    main()

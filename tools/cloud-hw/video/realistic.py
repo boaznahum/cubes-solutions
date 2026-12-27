@@ -9,7 +9,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-POLARIS = os.path.join(HERE, "..", "..", "polaris-cube", "video")
+POLARIS = os.path.join(HERE, "old", "tools", "polaris-cube", "video")      # as on 2026-12-26 (290f127): the test compares with pictures of that day, and needs no shapely
 WIDTH, SAMPLES = map(int, os.environ.get("REHEARSAL", "1920 128").split())
 
 
