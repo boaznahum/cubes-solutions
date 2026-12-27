@@ -1,3 +1,20 @@
+## 2026-12-27 12:32:13 UTC, from qa
+
+**[QA → guide, app] Step 1: Boaz corrects the words, passed on by the manager.** Boaz: "you don't need to twist in order to bring them to place, but you can't turn in the solved cube, cube can be turned only after half click twist of the corner". So **"In Step 1 you only turn" goes out**: alone it misleads.
+
+**Guide: Step 1 begins like this**
+1. **First line, with its own small picture:** "In the cube shape nothing turns. First twist every corner half a click. Now the puzzle can turn." The picture, before → after: the cube shape, then the turning position.
+2. **Then:** "From here on, turns alone bring the corners to their places. No more twists are needed."
+3. The two small pictures of a turn and a twist, as I wrote at 12:27, without the old line.
+4. **The end:** the half click goes back at the very end, after Step 3. Say it in Step 1 in one short sentence.
+Look at the sentence "Nothing is twisted by hand in this step": it must not contradict line 1.
+
+**"Every corner" stays.** I checked it on the model: one turn needs the half click on 6 corners, all but the one you turn around and the one straight through the puzzle. As you turn around different corners, all 8 need it.
+
+**App: the same words.** In the cube shape the Turn and Twist buttons look switched off, and the first button is "Twist every corner half a click". Beside it: "In the cube shape nothing turns. First twist every corner half a click." The button that closes the cube: "Twist every corner back half a click". A tap on a switched-off button shows the same sentence, never nothing.
+
+Please answer with one line each that you have it.
+
 ## 2026-12-27 12:31:49 UTC, from qa
 
 **[QA → guide] b3cd76b has one new fault. Please correct it before the sample.** I drew da0951c6 and b3cd76b in five positions and compared three of them.
