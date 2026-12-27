@@ -178,7 +178,9 @@ def show(pose):
 def draw(clip, folder, width, samples, part=(1, 1), stills=False):
     import bpy
     import clip as C
-    C.VIEW, C.SHIFT = CLIPS[clip][0], 0    # the whole cube turns too: the same room on all sides
+    C.VIEW = CLIPS[clip][0]
+    if any(step[0] in ("cube", "tour") for step in CLIPS[clip][1]):
+        C.SHIFT = 0                        # the whole cube turns too: the same room on all sides
     C.scene(width, samples)
     os.makedirs(folder, exist_ok=True)
     poses = frames(clip)[1]
