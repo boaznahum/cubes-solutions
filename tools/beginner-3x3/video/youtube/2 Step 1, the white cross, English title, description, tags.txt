@@ -1,0 +1,35 @@
+TITLE
+How to solve the 3x3 cube: step 1, the white cross
+
+DESCRIPTION
+How we write the turns, and how to bring the four white edges to the top. Where the edge can be, and the moves for each place.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#cross
+
+Chapters
+0:00 Step 1: the white cross
+1:09 White and blue
+1:23 White and red: find it
+1:44 In the middle layer, on the left
+2:16 At the bottom, white facing down
+2:32 White and green
+3:07 White and orange: find it
+3:20 At the bottom, white facing the front
+3:45 The white cross is done
+3:58 In the middle layer, on the right
+4:18 On top, but wrong
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 3: step 2, the white corners
+Video 4: step 3, the middle layer
+Video 5: step 4, the yellow cross
+Video 6: step 5, the yellow corners in place
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+TAGS
+3x3 cube, how to solve a cube, cube solving, beginner method, layer by layer, cube tutorial, white cross, yellow cross, cube for beginners, puzzle tutorial
