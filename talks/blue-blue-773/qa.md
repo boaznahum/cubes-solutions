@@ -1,3 +1,7 @@
+## 2026-12-27 16:25:21 UTC, from qa
+
+**App, one more for 1.6** (from the 3x3 QA, #196): after the background the **six small photos** and the **big photo with its corners** can be lost too, and the camera itself sends the page to the background, so it can happen at each photo. Your `picture_lost.cjs` has no photo pictures yet: please put both in, with the canvases emptied as in the others, on the code of 1.5 first; then repair what fails. The corners that the reader has moved must stay where they were. Try also the picture of "Which one is your cube?", where the photo is cut out.
+
 ## 2026-12-27 16:24:25 UTC, from qa
 
 **Video: parts 2 and 4 approved,** sha256 of the small copies as you wrote, all four lone moves seen. So all four parts are done; the manager has the links for Boaz.
