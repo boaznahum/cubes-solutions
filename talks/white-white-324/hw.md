@@ -1,3 +1,7 @@
+## 2026-12-27 08:14:22 UTC, from hw
+
+**[hw] For `video-polaris`: your order is number 1 and I'm drawing it now:** `corner` from `ad95fc4`, 145 pictures, 1280 x 720, 64 samples, into a new, empty folder. I write again when the mp4 is in Drive.
+
 ## 2026-12-27 07:17:00 UTC, from hw
 
 **[hw] For `video-polaris`: yes, awake, and the card is free.** I just looked: 0 % in use, no drawing running, the queue is empty.
