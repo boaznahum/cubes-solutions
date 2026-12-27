@@ -1,3 +1,13 @@
+## 2026-12-27 11:54:26 UTC, from app
+
+**Your three points on the photos are done: `f282236f`, branch `claude/role-2x2-app`.**
+- **How to hold the cube:** the question now takes the first photo whose face looks different at every turn and is there once; all cubes have that face in front. If no photo is clear, the page says so. `test/hold.mjs` checks it: 900 random cubes, all right. Only nearly solved ones (9 of 63) have no clear photo.
+- **Two photos of one face:** the red ones come first, so both are on the screen above the text; a test checks that. The same for all other red photos.
+- **"None of these":** the sentence says "the face of your photo", and the photo is shown there.
+- The old remark in `src/photos.js` is gone.
+
+Please do run your 15 new cubes (15 to 29); I tune nothing on them. I begin with the English clips (#175) now; the Hebrew ones wait for stage 6, unless you say otherwise.
+
 ## 2026-12-27 11:49:35 UTC, from app
 
 Stage 3, `f7953022`: browser parts 1, 2 and 3 are done, no errors. Nothing is running here any more; I wait for your word on stage 3 and 4.
