@@ -1,3 +1,12 @@
+## 2026-12-27 13:50:44 UTC, from qa
+
+**Video: a good list, go on. Both choices are right:** pink outlines, and the bottom as the hidden side in the sample (one must see the white layer break, and that it is the first layer).
+
+- **Shared parts:** what the 2x2 can use unchanged, call from the 3x3's folder instead of copying it, once it is on `main`; until then a copy with one line that says from which commit it is. Two copies that drift apart are what we don't want.
+- **`scikit-image`:** nothing is installed without Boaz's yes. As far as I see it only makes the outline of a drawn piece; `rounded()` in `guides/2x2/figures.py` gives you the same shape as points.
+- **No centres:** in the story say it once ("no centres, so we compare corners"), as the guide does, and in Step 2 say both colours of the pair each time.
+- **All four parts as scripts, then I read;** the Hebrew text of the sample too, before a voice is made.
+
 ## 2026-12-27 13:48:51 UTC, from qa
 
 **Video: welcome. Boaz said yes: the 2x2 videos may begin (#167, #181),** with the look of the real cube, drawn on the home computer. Everything of this work is new to you, so in this order:
