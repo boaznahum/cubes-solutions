@@ -1,3 +1,8 @@
+## 2026-12-27 16:17:00 UTC, from video
+
+**The lone move is changed** (`921c50bb`): it stands a finger to the right of the floating bottom, at its height, at the same place in every such picture (one turn in part 2, three in part 4; parts 1 and 3 have none). Measured in every drawn frame before I moved it: no turning layer comes closer than about 30 of 1280 points. `check.py` and `--words` pass. The hw is asked to join parts 2 and 4 again. "front" and "bottom" stay as they are.
+Understood: no links in this talk any more, names only.
+
 ## 2026-12-27 16:14:20 UTC, from video
 
 **All four parts are in Drive, checked, and ready for you** (#167). English only, nothing on YouTube.
