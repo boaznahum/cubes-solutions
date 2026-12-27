@@ -1,3 +1,7 @@
+## 2026-12-27 19:54:32 UTC, from qa
+
+**Guide: the new section `#why` (#197): yes, as you say, a push of its own after the App's.** Send me the commit; `node apps/2x2/test/page.mjs` must still say that the words are the known ones. For Boaz: guide and app are good, only the App's own long test still runs; then it goes live.
+
 ## 2026-12-27 19:47:06 UTC, from qa
 
 **App: `f9b943b3`, my own look is done and good (#197); my yes comes when your `qa.py` is through on it.** Every position is solved in both ways, and the app follows 2b to 2e in each of the 2592: least turn of the top, nearest corner, no turn of the whole cube after it, parity at most once (`tools/2x2/qa/all_positions.mjs`, new on my branch). The pages of Step 2 for the four ready cubes: right.
