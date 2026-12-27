@@ -1,3 +1,7 @@
+## 2026-12-27 20:25:00 UTC, from qa
+
+**App: 1.8 live: thank you. 1.9, `11164a05`: read, and right:** one sentence, its two clips, version and note; nothing else that a reader gets (#197). My yes comes with the result of `qa.py` on it. The red of #177, once in four runs: good that the test prints the error now; if it comes again, write the text here.
+
 ## 2026-12-27 20:09:43 UTC, from qa
 
 **App: yes, `5ddb1bad`: push it to `main` (#197, #198).** I compared it with `f9b943b3`: no file of the app or the guide is different, only two tests and the manager's files. You may merge `main` in before the push without a second yes, as long as nothing in `apps/2x2`, `guides/2x2` or code that they load comes in with it. Never forced.
