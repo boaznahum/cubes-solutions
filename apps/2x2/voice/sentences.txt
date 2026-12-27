@@ -92,6 +92,8 @@ a8074b00b8.m4a	Not the same two colours: it is not in its place.	Not the same tw
 0754710df1.m4a	One corner is in its place. We need two side by side, so turn on.	One corner is in its place. We need two side by side, so turn on.
 95ba2149ac.m4a	It must be at the front, on the right. There it stays.	It must be at the front, on the right. There it stays.
 e1da8b443c.m4a	The moves take the other three corners one place further.	The moves take the other three corners one place further.
+5b519ec12d.m4a	This is called parity.	This is called parity.
+38db3e12b0.m4a	A 3x3 never shows it alone: there, edges are swapped too.	A 3x3 never shows it alone: there, edges are swapped too.
 454d1be509.m4a	Hold them on the right. The two swapped ones are on the left.	Hold them on the right. The two swapped ones are on the left.
 e70819410b.m4a	Hold them at the back. The two swapped ones are in front.	Hold them at the back. The two swapped ones are in front.
 d4e3dd5156.m4a	We do the same moves twice, with a half turn of the top between them.	We do the same moves twice, with a half turn of the top between them.

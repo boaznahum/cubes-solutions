@@ -75,6 +75,8 @@ export const HE = {
   'Two corners are in their places, side by side: orange. The other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ לְיַד זוֹ, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
   'Two corners are in their places, across from each other: orange. The other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ מוּל זוֹ בַּאֲלַכְסוֹן, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
   'One corner is in its place. We need two side by side, so turn on.': `פִּינָה אַחַת ${HER}. צָרִיךְ שְׁתַּיִים, זוֹ לְיַד זוֹ, אָז מַמְשִׁיכִים לְסוֹבֵב.`,
+  'This is called parity.': 'לָזֶה קוֹרְאִים פָּרִיטִי.',
+  'A 3x3 never shows it alone: there, edges are swapped too.': 'בְּשָׁלוֹשׁ עַל שָׁלוֹשׁ זֶה אַף פַּעַם לֹא קוֹרֶה לְבַד: שָׁם גַּם צְלָעוֹת מִתְחַלְּפוֹת.',
   'Hold them on the right. The two swapped ones are on the left.': 'הַחְזִיקוּ אוֹתָן מִיָּמִין. הַשְּׁתַּיִים שֶׁהִתְחַלְּפוּ נִמְצָאוֹת מִשְּׂמֹאל.',
   'Hold them at the back. The two swapped ones are in front.': 'הַחְזִיקוּ אוֹתָן מֵאָחוֹר. הַשְּׁתַּיִים שֶׁהִתְחַלְּפוּ נִמְצָאוֹת מִקָּדִימָה.',
   'We do the same moves twice, with a half turn of the top between them.': 'עוֹשִׂים אוֹתָם מַהֲלָכִים פַּעֲמַיִים, וּבֵינֵיהֶם חֲצִי סִיבּוּב שֶׁל הַשִּׁכְבָה הָעֶלְיוֹנָה.',
@@ -121,7 +123,7 @@ export const shown = t => t.replace(POINTS, '').replace(/קוביה/g, 'קובי
 const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר', x: 'אֶקס', y: 'וואי', z: 'זֶד' }, AFTER = { "'": ' גֵרֵש', 2: ' שתיים' };
 /** What the voice gets: only these points. All of them sound awful in this voice, a few are the best (Boaz, 2026-12-25). Each is on a word that can be read in
  *  two ways: he or she (פונה), or another word (עשו: do, not Esau). */
-const ONLY = { 'פונה': 'פונֶה', 'עולה': 'עולָה', 'מעלה': 'מעלֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'אליה': 'אליהָ', 'הפכו': 'הִפכו', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צלע': 'צֶלע', 'צבע': 'צֶבע', 'קו': 'קַו', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'מחדש': 'מֵחדש', 'מכניס': 'מַכניס' };
+const ONLY = { 'פריטי': 'פָּרִיטִי', 'פונה': 'פונֶה', 'עולה': 'עולָה', 'מעלה': 'מעלֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'אליה': 'אליהָ', 'הפכו': 'הִפכו', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צלע': 'צֶלע', 'צבע': 'צֶבע', 'קו': 'קַו', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'מחדש': 'מֵחדש', 'מכניס': 'מַכניס' };
 /** As it is spoken: moves in Hebrew words, and only the points of ONLY. */
 export function spoken(t) {
   const plain = t.replace(POINTS, '').replace(/קוביה/g, 'קובייה').replace(/השניה/g, 'השנייה');

@@ -19,8 +19,8 @@ const UI = {
   'Choose a cube': 'בחרו קובייה', 'From the last step alone to a whole cube.': 'מהשלב האחרון בלבד ועד קובייה שלמה.', 'Back': 'חזרה', 'Another': 'ערבוב אחר', 'Start': 'התחלה',
   'With a solved cube in your hand: white on top, blue in front. Do these moves:': 'עם קובייה פתורה ביד: לבן למעלה, כחול מקדימה. עשו את המהלכים האלה:',
   'Now it looks like this. No cube in your hand? Just start and watch.': 'עכשיו היא נראית כך. אין לכם קובייה ביד? פשוט התחילו וצפו.',
-  'Turn the last corners': 'סיבוב הפינות האחרונות', 'Two swapped corners, side by side': 'שתי פינות שהתחלפו, זו ליד זו', 
-  'Turn all four corners': 'סיבוב כל ארבע הפינות', 'Two swapped corners, across': 'שתי פינות שהתחלפו, זו מול זו באלכסון', 'Three corners fit already': 'שלוש פינות כבר מתאימות', 'A whole cube': 'קובייה שלמה', 'A hard cube': 'קובייה קשה', 'The hardest cube': 'הקובייה הקשה ביותר',
+  'Turn the last corners': 'סיבוב הפינות האחרונות', 'Parity: two swapped corners, side by side': 'פריטי: שתי פינות שהתחלפו, זו ליד זו', 
+  'Turn all four corners': 'סיבוב כל ארבע הפינות', 'Parity: two swapped corners, across': 'פריטי: שתי פינות שהתחלפו, זו מול זו באלכסון', 'Three corners fit already': 'שלוש פינות כבר מתאימות', 'A whole cube': 'קובייה שלמה', 'A hard cube': 'קובייה קשה', 'The hardest cube': 'הקובייה הקשה ביותר',
   // the photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'להסיר את התמונה', 'Done': 'סיימתי',
   'Tap: show the corners': 'לחצו: סמנו את הפינות', 'Take it again': 'צלמו שוב', 'Found': 'נמצאה',
