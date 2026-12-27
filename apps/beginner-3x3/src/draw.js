@@ -25,8 +25,8 @@ export const carried = (marks, move) => marks.map(m => {
   return m.away ? { ...m, at: m.home, home: null, away: null } : { ...m, at, home: m.at, away: move[0] };
 });
 
-/** The big cubes of the page: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). */
-const big = new Map(), again = () => { if (!document.hidden) for (const [el, d] of big) if (!el.isConnected) big.delete(el); else if (d.last && el.clientWidth) d.show(...d.last); };
+/** The big cubes of the page: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). What is kept is forgotten: the phone may have emptied it too. */
+const big = new Map(), again = () => { for (const [el, d] of big) { if (d.kept) d.kept.key = null; if (!el.isConnected) big.delete(el); else if (!document.hidden && d.last && el.clientWidth) d.show(...d.last); } };
 const listen = () => { document.addEventListener('picturelost', again); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); };      // with the first cube: guide.js is also used without a page
 
 export class Drawing {
@@ -67,7 +67,7 @@ export class Drawing {
     g.clearRect(0, 0, w, h);
     if (!this.small) {                                                // the floating faces are drawn once and kept, only their outlines come anew; while a layer turns they wait, pale and without outlines
       const key = [w, h, ...CELLS.map(shown)].join();
-      if (this.kept?.key !== key) { const el = this.kept?.el || document.createElement('canvas'); el.width = w; el.height = h; S.start(w, h, this.s, this.ox, this.oy); floating(S, shown); el.getContext('2d').drawImage(S.el, 0, 0, w, h, 0, 0, w, h); this.kept = { key, el }; }
+      if (this.kept?.key !== key) { const el = this.kept?.el || document.createElement('canvas'); el.width = w; el.height = h; S.start(w, h, this.s, this.ox, this.oy); floating(S, shown); el.getContext('2d').drawImage(S.el, 0, 0, w, h, 0, 0, w, h); this.kept = { key: S.g.isContextLost() ? null : key, el }; }
       g.globalAlpha = turning ? .3 : 1; g.drawImage(this.kept.el, 0, 0); g.globalAlpha = 1;
       if (!turning && M.length) layer(() => outlines(S, M));
     }
