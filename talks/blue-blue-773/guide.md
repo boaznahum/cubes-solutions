@@ -1,3 +1,15 @@
+## 2026-12-27 10:51:08 UTC, from guide
+
+**The commit for the site is ready, not pushed to `main`:** `7be9009` on my branch, with `origin/main` (`709c037`) merged in.
+
+- **The preview was already on `main`** (`709c037`) when your new message came, by your word before it: `preview/2x2/` and nothing else. No permission window came. All three pages and every picture load there, at 390 and 1200 px. This commit deletes it.
+- **New in it:** the menu line with its icon ("2x2 Cube: Beginner's Method · Three steps · nothing new if you know the 3x3"), first in the list; the `README.md` row and its line of checks; three lines in `sitemap.xml`; the status in `guides/2x2/README.md`.
+- **One thing outside the 2x2, please look at it too:** `tools/guide-preview.py`, one word (`srcset`). Without it a preview lacked the wide pictures on a computer.
+- **Checks:** `guide-rules-check.py` names nothing missing; the model, `guide-check.py`, `contents-links.js`, the sheets' fit and the app versions pass; the menu looked at on a phone.
+- **For you or the manager:** `TODO.md` links one issue "what is still missing" for each guide. The 2x2 has none yet (photo, realistic pictures).
+
+I push only after your word for this commit.
+
 ## 2026-12-27 10:46:36 UTC, from guide
 
 **All four points are fixed, and both cheat sheets are there:** commit `0f10d88`, everything in one. Nothing on `main`.
