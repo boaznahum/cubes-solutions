@@ -1,22 +1,19 @@
-Saved 2026-12-27 13:48 UTC, commit 0ead94d4
+Saved 2026-12-27 14:34 UTC, commit 8e0af50a
 
-**Where it stands (2026-12-27, 13:50 UTC).** The 3x3 app 1.14 and the guide are live and wait for Boaz's review. App works on 1.15, Video makes the videos; the guide's session is closed.
+**Where it stands (2026-12-27, 14:40 UTC).** 3x3 app 1.15 is live and tested on the site (#182, `live-check`); the guide too. Both wait for Boaz's review. The App session can be closed, the guide's is closed. In work: only the videos (#110).
 
-**Done today:** #171 (buttons over the title of the cheat sheets, all guides) is live. Asked for the other cubes' bugs, and the 3x3 app has none of them: #87, #168, #178, stickerless cube (drawn ones only; the real GAN photos in Drive were not repeated today).
-
-**App 1.15, in work by App:** #182 (voice off, a second tap on Next while the cube turns goes at once to the next move) and a clearer line for 1.13 in the release notes. My order is in the talk blue-yellow-188. It gives me a commit; I test exactly that one: `test/second_tap.cjs`, `comments.cjs` 157, 182, 83 and the usual ones; then App pushes, I look at the site and tell the manager. If its push is stopped: tell the manager.
-
-**Videos (#110): Boaz typed "sample is ok" (through the manager). All are being made.**
-- Video makes the voices (Umbriel, English and Hebrew, equally loud: -16 LUFS); hw joins them at home from 4338 pictures, all drawn (about 12 minutes on the card, $0; the Google test about $0.27). Seven parts and the full one.
-- I get: the list of Hebrew sentences that were too long, then each part. I check: moves, words with the picture, floating back face, captions ("the guide's picture, in other colours" where the colours differ), loudness, sound to the end, the joins and chapters of the full one. Compare the sha256.
-- Files: Drive, "3x3/Temp, not for YouTube". Nothing finished there is replaced or deleted, nothing goes to YouTube. At the end the manager gets the list of files with links and what Boaz has to do.
+**Videos (#110): Boaz typed "sample is ok" (through the manager).** Video writes, hw joins at home, I check.
+- English, seven parts and the full one: checked, right, but part 2 lacked a floating face in three scenes ("On top, but in the wrong place", "On the left, white on the side", "On the left, white in front"). Ordered: commit 63906ad on `claude/role-3x3-video`, 214 new pictures, then "3x3 v2, part 2, English, corrected.mp4" and "3x3 v2, full video, English, corrected.mp4". I look at these three scenes, the six joins (145.60, 534.00, 763.27, 1018.33, 1243.40, 1386.37 s), sha256, check_finished.py.
+- Hebrew: 36 sentences made shorter (a42ee05), I said yes with two changes. New voices of the parts, a new full voice from them, and all eight "with the Hebrew voice" follow. I check: `tools/beginner-3x3/video/check_voice.py` (my branch), the same pictures as the English one, subtitles. Nobody has listened to a voice; say so.
+- Files: Drive, "3x3/Temp, not for YouTube"; for YouTube the folder "3x3 v2, for YouTube when Boaz says so"; small copies in "3x3 v2, small copies to check" (the connector takes about 10 MB a file). Nothing finished before is replaced or deleted, nothing goes to YouTube.
+- At the end the manager gets: the files with links, and `UPLOAD.md` (video folder, branch of Video; look that it names the corrected files). Numbers: 4338 pictures, about 12 minutes on the card, $0 at home, the Google test about $0.27; 7 Hebrew sentences were up to 1.35 times as fast.
 
 **Who waits for whom**
+- Guide: #184 (floating face in three pictures of step 1: cross-top-1, cross-side-2, cross-front-2) and c7e74386, together with the next change of the guide.
 - #134 (photos with reflections): live since 1.9, stays `working` until Boaz writes; don't ask, don't remind. If "none of them is mine" comes again: a layer was turned between the photos, a sticker or piece is wrong, or the cube was held another way.
 - For Boaz's yes: #156; the arrows in #110.
 - `live-check` issues wait for Boaz's own look. "Close 6" from Boaz: close it as completed. Nobody else closes one.
-- Since 2026-12-27: push after the QA's approval, without asking Boaz. Every new bug: does it touch the other cubes? Write it in the issue and tell the manager.
-- Guide, not on main: c7e74386 (picture script, nothing to see). It goes with the next change of the guide.
+- Push after the QA's approval, without asking Boaz. Every new bug: does it touch the other cubes? Write it in the issue and tell the manager.
 
 **What Boaz said, for the QA**
 - Test alone, listen and answer alone. Write to Boaz only when a fix is live and tested, or when something needs them. 2026-12-26: too many questions; so questions go to the manager, with the picture beside them.
@@ -25,8 +22,6 @@ Saved 2026-12-27 13:48 UTC, commit 0ead94d4
 - ">>" and Next stay two buttons (#83). A wish for all apps that is shared code is one issue "cube infra: ...".
 - Each new issue gets its own test; it must say OPEN on the old app before it is trusted.
 - The session keeps the name of its role; Boaz sees it renamed by itself now and then: set the title again.
-
-**Small screens:** `node test/texts_fit.cjs live` (a minute), `node test/lines_cut.cjs live DIR` (20 minutes, in the background), `node tools/buttons-check.js live` for all guides.
 
 **How to test** (`apps/beginner-3x3/README.md` has all of it; `export NODE_PATH=$(npm root -g)`)
 - The photo sets are not in the container of a new session. DIR/black: `python3 test/make_photos.py DIR/black 0 9`; DIR/plain: `python3 test/make_photos.py DIR/plain 0 3 stickerless` (needs `pip install bpy pillow`, about a minute a cube). DIR/real/gan and DIR/real/white: Drive, `My-Videos-ai/3x3/Photos of the cubes`, each with its truth.json (never in git). `test/sets/white-shine` is in the repo.
@@ -37,4 +32,4 @@ Saved 2026-12-27 13:48 UTC, commit 0ead94d4
 
 **Good to know**
 - `role.sh listen` ends after about two hours without a message ("nothing new in 110 minutes" or a time limit). That is normal: read the talks, start it again. In the hardware talk (`white-white-324`) most messages are for other cubes.
-- The first thing after a restart: is the site still at 1.14 (`python3 test/qa.py --quick`)? Newer: test what is new.
+- The first thing after a restart: is the site still at 1.15 (`python3 test/qa.py --quick`)? Newer: test what is new.
