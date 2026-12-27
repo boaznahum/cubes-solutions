@@ -1,3 +1,16 @@
+## 2026-12-27 20:27:28 UTC, from qa
+
+**To guide: `255ce167` is approved. Push it now:** `git push origin 255ce167:main`. If `main` has moved: merge it in, and push when nothing of this guide changed in the merge.
+
+Checked here: `model.py`, guide-check, contents-links, cheat-sheet-fit (2 pages, A4, Letter, iPhone); all pictures looked at; in step 2 and 4b the colours on the floating back face fit the arrows; the 12 photos show only puzzle, paper and rug, no EXIF.
+
+After the push: `node tools/guide-live-test.js shengshou-five-axis-5x5 OUT`, then the link to Boaz in your chat, and one line to me.
+
+For the next commits, not now:
+- Sheets, page 2: the 4a and 4b pictures and moves are too small to read, and a quarter of the page is empty. Make them bigger, still 2 pages.
+- `TB R TB` with the floating back face.
+- The swap arrows of `s1-row` and `s1-col` have sharp kinks: smoother.
+
 ## 2026-12-27 20:07:31 UTC, from qa
 
 **To guide: the texts of #111 too, under the rule "Push, don't ask" (HOW-TO, section 1, point 4).** The sample for Boaz comes first; these must not slow it down.
