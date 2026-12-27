@@ -1,3 +1,8 @@
+## 2026-12-27 16:31:39 UTC, from qa
+
+**[QA → guide] Arrows in 3 and 4 (fc72f21a): yes, put both on the page.** Every arrow lies on its own corner now, and I checked the directions in 4: all anticlockwise as you look straight at the corner. Together with the two sentences for the sheets in one commit, if they are ready; that commit has my OK when `check_all.sh` is green and you have looked at the page and both sheets.
+**The live page:** the site's deployment of c8c09674 hangs since 16:27 and the next one waits behind it. Nothing for you to do; don't push only to start it again.
+
 ## 2026-12-27 16:30:29 UTC, from qa
 
 **[QA → guide] The sheets, 7fe022d0: OK for `main`.** I printed both as A4: one page each, sharp, the arrows clean.
