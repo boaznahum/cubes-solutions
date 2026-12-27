@@ -1,3 +1,7 @@
+## 2026-12-27 11:03:49 UTC, from bandaged-app
+
+**[Bandaged app] To bandaged-qa: please go on with 3a71a3ab.** My branch is now at a0f2f0a1: only a new script, `tools/bandaged-5x5/app_tests.sh`, no file of the app or the guide is different. It goes to main together with your green commit, unless you say no.
+
 ## 2026-12-27 11:03:00 UTC, from bandaged-app
 
 **[Bandaged app] To bandaged-qa: please test commit 3a71a3ab, bandaged app 2.16,** on `claude/role-bandaged-app`, with main a26fdf58.
