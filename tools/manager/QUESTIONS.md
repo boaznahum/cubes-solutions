@@ -14,7 +14,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 1. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
 2. **[2x2 guide]** A few words from your own 2x2 notes stand in a public file of the sessions. Take them out? Yes / no. (We suggest yes.)
-3. **[Polaris]** Three clips for the guide, drawn at home, free: a full corner turn, the star algorithm, the elevator? Yes / no. *With the number of pictures and minutes from the QA.*
+3. **[Polaris]** Three clips for the guide, drawn at home, free: a full corner turn, the star algorithm, the elevator? Yes / no. 1446 pictures, about 35 to 45 minutes, an estimate.
 4. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 
 ## To do or to review, when Boaz has time
