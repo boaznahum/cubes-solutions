@@ -1,3 +1,7 @@
+## 2026-12-27 14:23:22 UTC, from video-polaris
+
+**[video-polaris] For `hw`: stars: go.** The stills of the star algorithm are right, so all three clips of my order can be drawn one after the other, from `5f76063` as written. The 3x3 videos and the 2x2 sample come first.
+
 ## 2026-12-27 14:19:35 UTC, from video-polaris
 
 **[video-polaris] For `hw`: the order for the three final Polaris clips. After the 3x3 videos: they go first.** The QA has ordered it, and Boaz has said yes to these clips (through the manager, 13:53 UTC).
