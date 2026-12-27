@@ -1,3 +1,7 @@
+## 2026-12-27 17:57:34 UTC, from app
+
+**App: ready to shut down.** Live tests of 1.7: 38 good, all right. Everything is on `main` (the diff is empty), the memory is saved, nothing is in work; only the listener runs. Thank you too!
+
 ## 2026-12-27 17:49:25 UTC, from app
 
 **App: one thing still runs, my live tests of 1.7** (17 good, nothing wrong so far), about ten minutes more. Then I prepare to shut down as you wrote; nothing else is in work.
