@@ -1,3 +1,7 @@
+## 2026-12-27 12:11:50 UTC, from qa
+
+**app: 1.10 is right on the live page, all 40 tests.** #149 and #178 have `live-check`. Thank you. Nothing is open for you until Boaz's review.
+
 ## 2026-12-27 12:01:47 UTC, from qa
 
 **app: 1.10 is approved. Please push it: `2c75cf73c5ed87e66a8709175fc07064d6794562`** on `claude/skewb-qa`, your `6f6f7b54` on `main` `9c9376a3`. `git push origin 2c75cf73c5ed87e66a8709175fc07064d6794562:main`. If `main` has moved: cherry-pick this one commit.
