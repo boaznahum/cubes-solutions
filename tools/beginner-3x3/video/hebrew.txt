@@ -642,7 +642,7 @@ Remember: yellow on the right, once. Yellow in front, twice.|And only the top tu
 Now mix your cube, and try it yourself.|The written guide has every picture. Have fun!
 עכשיו ערבבו את הקובייה, ונסו בעצמכם.|במדריך הכתוב יש את כל התמונות. תיהנו!
 
-# The new scripts of 2026-12-27 (part1-story-v2, part2-step1-v2, part6-step5-v2)
+# The new scripts of 2026-12-27 (part*-v2.txt)
 
 We solve one layer after the other: the first layer, the white one,|then the second layer, and the last layer, the yellow one.
 פותרים שכבה אחרי שכבה: השכבה הראשונה, הלבנה,|אחר כך השכבה השנייה, ובסוף השכבה האחרונה, הצהובה.
@@ -811,3 +811,33 @@ Then do the eight moves once, from any side.
 
 The same eight moves again.
 שוב אותם שמונה מהלכים.
+
+The first layer, the white one, is done.|Check each side: turn the whole cube.
+השכבה הראשונה, הלבנה, גמורה.|בדקו כל צד: סובבו את כל הקובייה.
+
+Now white faces down.|On the sides are only blue and orange.
+עכשיו הלבן פונה למטה.|בצדדים יש רק כחול וכתום.
+
+The first layer, the white one, is done.|Next, step 3: the second layer.
+השכבה הראשונה, הלבנה, גמורה.|הבא: שלב 3, השכבה השנייה.
+
+Step 3, slowly. The first layer, the white one, is done.
+שלב 3, לאט. השכבה הראשונה, הלבנה, גמורה.
+
+Goal: the four edges of the second layer.|Then the two lower layers are done.
+המטרה: ארבע הצלעות של השכבה השנייה.|ואז שתי השכבות התחתונות גמורות.
+
+On the right, grey doesn't matter yet. On the left,|the four edges of the second layer have a pink outline.
+בצד ימין, האפור עוד לא חשוב. בצד שמאל,|לארבע הצלעות של השכבה השנייה יש מסגרת ורודה.
+
+The edges of the second layer are the ones without yellow.|Look for them in the top layer.
+הצלעות של השכבה השנייה הן אלה שאין בהן צהוב.|חפשו אותן בשכבה העליונה.
+
+The first layer, the white one, is whole again.
+השכבה הראשונה, הלבנה, שוב שלמה.
+
+Sometimes every edge on top has yellow,|but the second layer is not done.
+לפעמים בכל צלע למעלה יש צהוב,|אבל השכבה השנייה לא גמורה.
+
+Then an edge of the second layer is stuck: in the wrong place,|or in its own place, turned the wrong way, as here.
+אז צלע של השכבה השנייה תקועה: במקום הלא נכון,|או במקום שלה אבל הפוכה, כמו כאן.

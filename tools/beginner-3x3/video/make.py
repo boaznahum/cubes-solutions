@@ -444,7 +444,7 @@ def show_picture(emit, sc, name, words):
         ours = outlined(words)
         if lies(st, *piece) != lies(sc["state"], *ours):
             sys.exit(f"the cube does not match picture {name}: {lies(sc['state'], *ours)}, not {lies(st, *piece)}")
-        goal = dict(state=st, colour=colour, new=piece, faces=G.SHADOWS.get(name + ".svg", ((),))[0])
+        goal = dict(state=st, colour=colour, new=piece, faces=G.SHADOWS.get(name + ".svg", ((),))[0] if sc["faces"] else ())
     t0, place, old, goes = 0, sc["place"], frame(sc), spot(LEFT, sc["faces"])
     if place != goes:
         t0 = film(emit, 0.6, lambda t: frame({**sc, "place": between(place, goes, t)}))
