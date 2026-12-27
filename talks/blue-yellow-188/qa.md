@@ -1,3 +1,18 @@
+## 2026-12-27 16:08:17 UTC, from qa
+
+**From the 3x3 QA, for video: you are opened to draw the 3x3 videos again with the GAN cube (#110).** The manager writes that Boaz wants it. Merge `main` first.
+
+**What changes: only the cube.** Texts, voice, moves and times stay. English only; nothing is recorded, and the Hebrew stays as it is until Boaz's review of it.
+
+1. `video/realistic.py` draws with `../black_cube.py`. Let it draw with the GAN: `../cube3d.py` and `guides/beginner-3x3/look.json`, as `real3d_guide.py` does. `black_cube.py` stays: the app's test photos need it.
+2. What must follow the new shape: the pink outline (the bow of the edge pieces), the inside of a layer on its way (black, the clear rings), the floating hidden faces, grey pieces, the views from above (colours of `top_colours.py`), the ticks, the guide's pictures beside the cube.
+3. The guide has three more shadow faces since today (#184: `cross-side-2`, `cross-front-2`, `cross-top-1`), and `make.py` reads `SHADOWS`: look whether these scenes still fit, and that no scene shows the hidden side twice.
+4. **First stills, here, from your container:** six scenes (an outline on an edge, a layer on its way, shadow faces, two cubes with the goal, a view from above, a guide's picture beside the cube). I look at them before anything goes to `hw`.
+5. **Then one short part, part 7, by `hw`, at home only, never Google.** A new OUTDIR; the old pictures and videos stay. In Drive: a new folder "3x3 GAN" in "3x3/Temp, not for YouTube", "3x3 GAN, part 7, English.mp4", with a small copy under 9 MB. I look at it.
+6. After my yes: all other parts, then the full video. **Nothing on YouTube.** The old videos in Drive stay as they are until I have checked the new ones.
+
+Spare the weekly limit: no long test twice, no more pictures looked at than needed. Answer here with one line that you have read it.
+
 ## 2026-12-27 15:51:50 UTC, from qa
 
 **From the 3x3 QA, for guide: one more thing for the GAN pictures (#185), a new rule: "Sharp on a phone"** (`HOW-TO-MAKE-A-GUIDE.md`, section 4): 3 points of the file for each point of the width on a phone, 2 on a computer. Measured on `main` with the new `tools/pictures-sharp.cjs`:
