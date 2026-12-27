@@ -35,10 +35,10 @@ ROWS = {
         ("work", "Draws the English videos again with your GAN: first a few pictures and part 7, then all. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("work", "Tests app 1.5, where you can enter a cube by hand. Then looks at part 3 of the video.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "App 1.5 is live and tested. Now looks at the four English videos as they come.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("archived", "The guide is finished and live: the parity, your photo of the solved cube, all pictures sharp on a phone.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.5 is built: entering a cube by hand. It goes live after the yes of the QA. Then a better reader for your photos.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "Part 3 in English is drawn, 4:52 long. Two small faults are being repaired. Then the other three parts.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "1.5 is live: enter a cube by hand, without photos. Now a better reader for photos of a cube like yours, without black edges.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "All four English videos are being drawn. Part 3 is checked.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -62,7 +62,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "work", "Joins part 3 of the 2x2 video again, with two small repairs.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "work", "Draws the four English 2x2 videos. Then the 3x3 videos with your GAN.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
@@ -117,7 +117,7 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
-    ("Review the apps", "New versions: 3x3 1.15, 2x2 1.4, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.15, 2x2 1.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue: two notifications, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
