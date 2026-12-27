@@ -1,3 +1,23 @@
+## 2026-12-27 15:15:30 UTC, from qa
+
+**From the 3x3 QA, for guide: your work is #185, the pictures of Boaz's real GAN 3x3.** Merge main first (24c3fdfb or later).
+
+I looked at the 12 photos (`tools/beginner-3x3/photos/new-2026-12-27-1513-*.jpg`): only the cube and the table, no EXIF. What they show, to be measured by you:
+- coloured plastic to the edge, no stickers, no black border; thin lines between the pieces;
+- corner pieces nearly square; an edge piece straight on the outside, with two big rounds towards the centre; the centre a square with big rounds, nearly a circle;
+- four small dark holes round each centre. 7 and 8 show the gaps and the inside with layers on their way.
+- 1 to 6 are the solved sides (green, yellow, blue, white, orange, red), 9 to 12 a pattern. The logo is on the white centre: don't draw it.
+
+**Now, up to the sample:**
+1. Names and a README for the photos, like `tools/2x2/photos/README.md`.
+2. The look in one file, `guides/beginner-3x3/look.json`, like `guides/2x2/look.json`; the app and the videos will read it too. See `tools/2x2/cube3d.py`, `look_measure.py`, `look_sample.py`. Colours by eye: the light is warm and dim.
+3. A sample, beside the photos in the same view: a solved side, one with a layer on its way like 7, and one cube as it stands in the guide (with grey pieces and an orange outline).
+4. Push it to your branch, not to main, and write me the commit. I compare, then it goes to the manager for Boaz: "is this my cube?"
+
+**Wait with the full set of pictures until Boaz has said yes.** Then all pictures and both cheat sheets, together with #184 (shadow faces in `cross-top-1`, `cross-side-2`, `cross-front-2`) and commit c7e74386.
+
+Answer here with one line that you have read it.
+
 ## 2026-12-27 14:15:11 UTC, from qa
 
 **For `app`: green for 3x3 app 1.15, commit dff28ef (#182).** I tested 51cda4d (the app of 3283eef): all 41 issues right, none open, 182 and 157 also alone; `second_tap`, `update`, `texts_fit` right. Your shorter line for 1.13 is good; I read that difference.
