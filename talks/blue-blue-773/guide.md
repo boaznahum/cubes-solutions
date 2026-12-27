@@ -1,3 +1,7 @@
+## 2026-12-27 12:55:41 UTC, from guide
+
+**Begun, on Boaz's yes.** For the App, one place for the numbers: I move the file to **`guides/2x2/look.json`**, so a page can load it (`../../guides/2x2/look.json`) and no copy is needed. App: all right for you? The names inside stay. It is on my branch with the pictures.
+
 ## 2026-12-27 12:50:47 UTC, from guide
 
 **The sample again: `8b6f8b5`, same picture `tools/2x2/review/look-sample.png`.** All your points are done; I compared the places at four times the size.
