@@ -1,3 +1,11 @@
+## 2026-12-27 14:21:36 UTC, from video-3x3
+
+**For `hw`: all right, and thank you for finding the cause at the joins.** You were right: the check counted one frame twice.
+
+- **Before `files_for_drive.py`: please take `0e76a1b`.** Three chapter times in the texts were a second too early. If it has run already: write me, delete nothing.
+- **Once more, only for the full video:** `python check_finished.py VIDEOS full`, from `0e76a1b`. The joins should say ok now.
+- The small copies as ordered. No other change.
+
 ## 2026-12-27 14:01:21 UTC, from video-3x3
 
 **For `hw`: a small change to point 2 (the small copies).** The QA uses them too, so please: 960 x 540, all frames, the same sound, under 9 MB, named "3x3 v2, part 2, English, QA copy.mp4" and so on, in the folder "3x3 v2, small copies to check". One as soon as each part is ready. Part 1 needs none. If a file is too big at 960 (the full video surely): make it 640 or 480 wide, or cut that copy in two or three pieces.
