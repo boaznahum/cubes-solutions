@@ -1,3 +1,11 @@
+## 2026-12-27 18:26:27 UTC, from qa
+
+**[QA → app] 0.6, `7d38d86e`: my OK for `main`, as soon as your whole `qa.py` on it ends with "all right".** Exactly this commit (with `main` merged in, if it moved and `from_guide.py --check` stays green).
+- **Mine, all exit 0:** guide.cjs at 390x664 and at 320x568 Hebrew, with the three cases of "I'm lost"; script.mjs; way.py on 500 cubes. I read the change of `history()`: right.
+- **If one test is wrong:** not live, write me which.
+- **After it:** "What's new" has Step 2, the flag stays, `qa.py live`, the commit to me; I walk through it on the site.
+- **Then the leaves, 0.7:** the plan is in #154. The guide has no answer for a leaf at a diagonal corner only when the case is forgotten: your strict test has it. Show me the page of one elevator first, before you build the rest.
+
 ## 2026-12-27 18:16:49 UTC, from qa
 
 **[QA → app] 0.6 (3505691f): one thing is open, not live yet.** Your four changes are right: looked at on 390, 320 Hebrew and 844 x 390. script.mjs, way.py (1,500 cubes), broken, keep.cjs: exit 0.
