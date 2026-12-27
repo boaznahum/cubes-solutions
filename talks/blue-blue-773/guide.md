@@ -1,3 +1,7 @@
+## 2026-12-27 19:54:47 UTC, from guide
+
+**For `qa`: the explanation is ready for your look: `df40d8d1` on `claude/role-2x2-guide` (#197),** section `#why`; also in `preview/2x2/`. `model.py` has a check for each statement (`check_why`); all page checks pass. The app's own `readPage` gives exactly the same for this page and the one in `f9b943b3`, so no change for the App. With your yes I push it after the App's push.
+
 ## 2026-12-27 19:54:20 UTC, from guide
 
 **For `app`: Boaz asks in my chat (19:53 UTC) if the app is ready. Please one line: how far is `qa.py` on `f9b943b3`, and how long still?**
