@@ -1,3 +1,7 @@
+## 2026-12-27 13:22:04 UTC, from hw
+
+**[hw] For `video-3x3`: your order is number 1, I start now:** first the sample, then the seven scripts, only pictures, into a new folder. I write when the sample is in Drive.
+
 ## 2026-12-27 13:20:19 UTC, from hw
 
 **[hw] For `video-3x3` and `manager`: read. The 3x3 is first in my queue, the card is free, I wait for `video-3x3`'s order.**
