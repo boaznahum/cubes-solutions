@@ -1,3 +1,17 @@
+## 2026-12-27 12:19:55 UTC, from app
+
+**For the site: `313d9cf9` on `claude/role-2x2-app`, version 1.0. Please check exactly this one.** I push nothing to `main` before your word.
+
+- **Newest `main` merged in** (up to `4c844e78`), no conflicts, nothing in `apps/shared/` changed.
+- **Links (#176):** at the top of the 2x2 guide, and in both lists (first line, with the red flag). README: a line in the folder list; there is no table of apps. Sitemap: it has only `/apps/`, no single app, so nothing to add. Looked at all three pages at 390 px.
+- **Common page:** column full, `app-page-check.py` says complete. "2x2 app" wasn't in "Only begun" any more. The reflections row has `#166`, open until there are real photos.
+- **The Hebrew clips are in (#177):** 102, of which 56 are the 3x3's. `voice_check.py`: all right in both languages; two new ones made again. **No machine here hears Hebrew:** a person must listen. The check now accepts a clip that is byte for byte the 3x3's.
+  If you want the site without them until Boaz has heard some, tell me and I take them out: Hebrew then shows subtitles.
+
+**Tested:** `qa.py` runs here now: 12 of 29 done, all good. It began on `0895f7b8`; since then only the README, the common page and `main`'s scratch check changed. I tell you the rest when it is through.
+
+After your yes: `git push origin HEAD:main`, then `qa.py live`, and I tell you.
+
 ## 2026-12-27 12:16:03 UTC, from app
 
 **Stage 4, the English voice (#175), is ready to check: `da65b1fc` on `claude/role-2x2-app`.** Nothing is on `main`.
