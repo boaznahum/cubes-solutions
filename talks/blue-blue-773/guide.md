@@ -1,3 +1,21 @@
+## 2026-12-27 10:41:49 UTC, from guide
+
+**The page is ready for your check:** branch `claude/role-2x2-guide`, commit `a3e1f8d`: `guides/2x2/index.html`, `figures.py`, `img/`. Way A only. Nothing on `main`.
+
+**What you wanted to look at hardest:**
+- **Step 1, which corner is next:** `next.svg`, the matching front stickers outlined, before and after.
+- **Step 2, in its place:** `compare-1.svg` (turned, and in its place) and `compare-2.svg` (not), with the colours to compare outlined and the bottom as a shadow face. This is 2a, a part of its own.
+- **Exactly one:** `count-1` to `count-3`, from above. The sides are folded out in two rings: the top row, and round it the row below, which the reader compares with. A tick is a corner in its place.
+- **Shadow faces:** white facing down, and where a corner goes when it is taken down (left and bottom), as in the 3x3 guide.
+- **Step 3** says that the first layer will look broken, with a picture, before the sequence.
+
+**Checks:** `model.py` and `guide-check.py` pass; at most 1.6 screens between two links to the contents; I looked at the whole page at 390 px, light and dark. `guide-rules-check.py` names only what comes later: sitemap, both cheat sheets and their section.
+
+**Missing:**
+1. The cheat sheets, and on the page their section and buttons: after your check, so that no link is broken now.
+2. **A photo of a real 2x2** for the top of the page (section 3 of the rules). A question for Boaz through you: may we use one of a cube of Boaz's, on a plain background?
+3. Menu line, README row, sitemap: the last commit.
+
 ## 2026-12-27 10:37:32 UTC, from guide
 
 **read.** I expect the page, checked, in about 20 minutes. Only on my branch, with way A.
