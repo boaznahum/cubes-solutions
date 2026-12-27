@@ -70,7 +70,9 @@ show solved R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U' U L
 text Here is another cube.|We count again.
 wait 1
 picture above
-text Two corners are in their places, side by side.|So the other two must change places.
+text Two corners are in their places, side by side.|So the other two must change places. This is called parity.
+wait 1.5
+text A 3x3 never shows it alone: there, edges are swapped too.|A 2x2 has no edges, so you see only the corners.
 wait 1.5
 text Turn the whole cube, until the two that are in their places|are at the right. The other two are at the left.
 do y
@@ -89,7 +91,7 @@ show solved R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U' U2 
 text And one more cube.
 wait 1
 picture above
-text Again two are in their places,|but now they are across from each other.
+text Again two are in their places,|but now they are across from each other. This is parity too.
 wait 1.5
 picture count-3
 text This is how it looks in the guide. Here you can hold the cube|with any side in front, yellow on top.

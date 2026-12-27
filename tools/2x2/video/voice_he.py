@@ -1,5 +1,6 @@
 """The Hebrew voice of a script: hebrew.txt spoken by Google's Umbriel, each sentence at its own time and at its normal speed.
 
+    python3 voice_he.py --words                               # what the voice is given for every line of hebrew.txt; speaks nothing
     python3 voice_he.py sample-step3 [VIDEO.mp4 OUT.mp4]      # sound/sample-step3.he.m4a; and the video with this voice
 
 It speaks each sentence several times (the voice says it a little differently each time), makes long pauses inside it short,
@@ -35,6 +36,27 @@ def google():
     if here:
         sys.modules["voice_he"] = here
     return other
+
+
+NUMBERS = [(r"שלב 1(?!\d)", "שלב ראשון"), (r"שלב 2(?!\d)", "שלב שני"), (r"שלב 3(?!\d)", "שלב שלישי"),
+           (r"2x2", "שתיים על שתיים"), (r"3x3", "שלוש על שלוש")]
+
+
+def spoken(texts):
+    """What the voice gets: numbers as words, then the app's own way with letters of moves and pointed words (apps/2x2/src/he.js)."""
+    out = []
+    for t in texts:
+        t = re.sub("[\u200e\u200f\u202a-\u202e]", "", t).replace("|", " ")
+        for a, b in NUMBERS:
+            t = re.sub(a, b, t)
+        out.append(re.sub(r"(?<![א-ת])(וה|[והבלכמש])-(?=[א-ת])", r"\1", t))       # "ה-2x2" is said as one word
+    js = "import(process.argv[1]).then(m => console.log(JSON.stringify(JSON.parse(process.argv[2]).map(m.spoken))))"
+    app = "file://" + os.path.abspath(os.path.join(K.HERE, "..", "..", "..", "apps", "2x2", "src", "he.js"))
+    out = json.loads(subprocess.run(["node", "-e", js, app, json.dumps(out)], capture_output=True, text=True, check=True).stdout)
+    bad = [t for t in out if re.search("[A-Za-z0-9]", t)]
+    if bad:
+        sys.exit("a number or a letter that the voice would say wrongly: write it as a word\n" + "\n".join(bad))
+    return out
 
 
 def shorter(path):
@@ -77,6 +99,13 @@ def takes(G, text, voice="Umbriel"):
         return sorted(pool.map(one, range(TAKES)), key=lambda x: x[1])
 
 
+def show():
+    """Every line of hebrew.txt, and under it what the voice gets."""
+    lines = list(hebrew().values())
+    for line, said in zip(lines, spoken(lines)):
+        print(line.replace("|", " "), "\n  ->", said)
+
+
 def main(part, video=None, out=None):
     G, he = google(), hebrew()
     lengths = json.load(open(os.path.join(K.HERE, "sound", part + ".json"), encoding="utf-8"))
@@ -84,11 +113,12 @@ def main(part, video=None, out=None):
     texts = [(t, w) for t, kind, w in log if kind == "text"]
     turns = [t for t, kind, _ in log if kind == "turns"]
     said, free, bad = [], 0.0, False
+    words = spoken([he[w] for _, w in texts])
     for i, (t, w) in enumerate(texts):
         a, after = max(t, free), texts[i + 1][0] if i + 1 < len(texts) else total
         turn = next((x for x in turns if t < x < after), None)
         until = turn or (after + LATE - GAP if i + 1 < len(texts) else total - END)
-        all_takes = takes(G, G.spoken(he[w]))
+        all_takes = takes(G, words[i])
         path, length = all_takes[0]
         free = a + length + GAP
         said.append((a, path))
@@ -111,4 +141,4 @@ def main(part, video=None, out=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    show() if sys.argv[1:] == ["--words"] else main(*sys.argv[1:])
