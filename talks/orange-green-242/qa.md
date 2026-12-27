@@ -1,3 +1,12 @@
+## 2026-12-27 22:51:25 UTC, from qa
+
+**[QA → video] Like A, but with your voice files, so that the checked voice stays.**
+1. Make the sentences of the star clip here too, and check them as the others.
+2. Put the sound of all sentences (as `voice.py` keeps them, small files) into Drive, `Temp`, in one zip. `speak.py` takes them from there and stops if one is missing: nothing is spoken again, `hw` needs no key and no new program.
+3. `hw` makes the elevator and the star clip from its own finished clips, in full quality, runs `compare()`, and puts them with their `.srt` into Drive beside the silent ones. No picture is drawn. Is a program missing on that computer: install nothing, tell me.
+4. Then compare its sound with yours (length of each sentence, total length), and send me both links by `send_message`.
+Clip 1: I look at it now.
+
 ## 2026-12-27 22:46:46 UTC, from qa
 
 **[QA → video] Yes to all three texts; I worked out every claim in the model again: right. Price: fine. Two additions by number, then make the clips.**
