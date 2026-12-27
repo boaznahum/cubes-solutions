@@ -35,7 +35,7 @@ const UI = {
 const moves = n => (+n === 1 ? 'מהלך אחד' : `${n} מהלכים`), AFTER = { 'the turn to the left': 'הסיבוב שמאלה', 'the whole puzzle was turned': 'שסובבתם את כל הפאזל', 'every corner was twisted half a click': 'שפיתלתם כל פינה חצי נקישה', 'every corner was twisted back half a click': 'שפיתלתם כל פינה חצי נקישה חזרה' };
 const LIKE = [
   [/^Step (\d) of 3: ([^·]+?)(?: · (\d+) of (\d+) done)?$/, (_, n, name, done, all) => `שלב ${n} מתוך 3: ${T(name)}${done ? ` · ${done} מתוך ${all}` : ''}`],
-  [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`], [/^White-(\w+) corner$/, (_, c) => `פינה לבן-${M[c]}`], [/^(\w+)-(\w+) leaf$/, (_, a, b) => `העלה ${M[a.toLowerCase()]}-${M[b]}`], [/^(\w+) star$/, (_, c) => `הכוכב ה${M[c.toLowerCase()]}`], [/^Steps? (\d)(?: (and|to) (\d))? · (\d+) turns?$/, (_, n, to, m, k) => `${m ? `שלבים ${n} ${to === 'to' ? 'עד ' : 'ו-'}${m}` : `שלב ${n}`} · ${k === '1' ? 'סיבוב אחד' : `${k} סיבובים`}`],
+  [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`], [/^White-(\w+) corner$/, (_, c) => `פינה לבן-${M[c]}`], [/^(\w+)-(\w+) leaf$/, (_, a, b) => `העלה ה${M[a.toLowerCase()]}-${M[b]}`], [/^(\w+) star$/, (_, c) => `הכוכב ה${M[c.toLowerCase()]}`], [/^Steps? (\d)(?: (and|to) (\d))? · (\d+) turns?$/, (_, n, to, m, k) => `${m ? `שלבים ${n} ${to === 'to' ? 'עד ' : 'ו-'}${m}` : `שלב ${n}`} · ${k === '1' ? 'סיבוב אחד' : `${k} סיבובים`}`],
   [/^(?:Now|(\d+) moves? back)(?:, just after ([^,]+?)|(, the cube you started with))?\.$/, (_, n, move, first) => `${n ? `${moves(n)} אחורה` : 'עכשיו'}${move ? `, מיד אחרי ${AFTER[move] || MOVE[move] || T(move)}` : first ? ', הקובייה שהתחלתם איתה' : ''}.`],
 ];
 /** A text of the page in its language. A text without a Hebrew one stays English: test/hebrew.mjs finds it. */

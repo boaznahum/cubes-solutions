@@ -43,7 +43,8 @@ export class Drawing {
     }
     if (this.small) return;
     if (this.close && !turning) this.straight(cube);
-    if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1; g.drawImage(this.side, 0, this.el.height - this.side.height * this.s / this.side.s, this.side.width * this.s / this.side.s, this.side.height * this.s / this.side.s); g.restore(); }
+    if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1;      // a little smaller where there is little height: it stays clear of the cube
+      const k = this.s / this.side.s * Math.max(.86, Math.min(1, .86 + .3 * (this.el.height / this.s - 4.5))); g.drawImage(this.side, 0, this.el.height - this.side.height * k, this.side.width * k, this.side.height * k); g.restore(); }
     if (!turning) for (const a of this.arrows) arrow(this.g, a.map(p => this.at(p)), this.s * .62);
   }
   /** The hidden faces in question, small, beside the cube, as if you saw them through the puzzle: the star and its four corners. They go as a movement begins and come with their new colours as it ends; in a row of moves only after the last one. */

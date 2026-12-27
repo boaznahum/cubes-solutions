@@ -44,8 +44,8 @@ const L = SAY.leaf, HE = {
 };
 const LIKE = [
   [/^Take the (\w+)-(\w+)-(\w+) corner, with the cyan outline\.$/, (_, a, b, c) => `קחו את הפינה ${M[a]}-${M[b]}-${M[c]}, עם המסגרת בתכלת.`],
-  [/^It still needs its (\w+)-(\w+) leaf\.$/, (_, a, b) => `חסר לה העלה ${M[a]}-${M[b]}.`],
-  [/^The (\w+)-(\w+) leaf is in its place\.$/, (_, a, b) => `העלה ${M[a]}-${M[b]} במקום שלו.`],
+  [/^It still needs its (\w+)-(\w+) leaf\.$/, (_, a, b) => `חסר לה העלה ה${M[a]}-${M[b]}.`],
+  [/^The (\w+)-(\w+) leaf is in its place\.$/, (_, a, b) => `העלה ה${M[a]}-${M[b]} במקום שלו.`],
   [/^Hold it with the (\w+) star on top and the (\w+) star in front\.$/, (_, u, f) => `החזיקו אותה כשהכוכב ה${M[u]} למעלה והכוכב ה${M[f]} מקדימה.`],
   [/^Take the (\w+) star, with the orange outline\.$/, (_, c) => `קחו את הכוכב ה${M[c]}, עם המסגרת הכתומה.`],
   [/^All 4 corners here have (\w+): the cyan outline is its home\.$/, (_, c) => `בכל ארבע הפינות כאן יש ${M[c]}: המסגרת בתכלת היא הבית שלו.`],
