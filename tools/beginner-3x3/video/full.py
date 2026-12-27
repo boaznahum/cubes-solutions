@@ -1,7 +1,7 @@
 """Joins the finished parts into the full video, without drawing or losing anything: the pictures are copied as they are.
 
-    python3 full.py                        # part1-story-real.mp4 ... part7-step6-real.mp4 -> full-real.mp4
-    python3 full.py --drawn                # part1-story.mp4 ... -> full.mp4, to try it before the realistic parts are there
+    python3 full.py                        # part1-story-v2-real.mp4 ... part7-step6-v2-real.mp4 -> full-real.mp4
+    python3 full.py --drawn                # part1-story-v2.mp4 ... -> full.mp4, to try it before the realistic parts are there
 
 Every part must have the same size, pictures per second and sound; it stops if a part is missing or the lengths don't add
 up. The video gets a chapter per part; their times are printed too, for the YouTube text. FFMPEG and FFPROBE = other programs.
@@ -14,10 +14,10 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FFMPEG, FFPROBE = os.environ.get("FFMPEG", "ffmpeg"), os.environ.get("FFPROBE", "ffprobe")
-PARTS = [("part1-story", "The whole method in short"), ("part2-step1", "Step 1: the white cross"),
-         ("part3-step2", "Step 2: the white corners"), ("part4-step3", "Step 3: the middle layer"),
-         ("part5-step4", "Step 4: the yellow cross"), ("part6-step5", "Step 5: the yellow corners in place"),
-         ("part7-step6", "Step 6: turn the yellow corners")]
+PARTS = [("part1-story-v2", "The whole method in short"), ("part2-step1-v2", "Step 1: the white cross"),
+         ("part3-step2-v2", "Step 2: the white corners"), ("part4-step3-v2", "Step 3: the second layer"),
+         ("part5-step4-v2", "Step 4: the yellow cross"), ("part6-step5-v2", "Step 5: the yellow corners in place"),
+         ("part7-step6-v2", "Step 6: turn the yellow corners")]
 
 
 def look(path):

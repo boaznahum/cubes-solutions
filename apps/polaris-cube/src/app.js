@@ -13,7 +13,7 @@ $('version').textContent = VERSION;
 menu({ version: VERSION, notes: NOTES, ...ABOUT });
 
 const canvas = $('cube'), { yaw, pitch } = GUIDE.clips.stars, view = { yaw, pitch }, OPEN = { kind: 'all', what: 60 }, CLOSE = { kind: 'all', what: -60 };      // view: from where we look; first as in the clips, then as the finger turns it
-let render = null, pose = null, live = null, fine = 3, before = 0, finger = null;      // fine: at most so many points of the picture for one of the page; less on a slow phone, while something moves; finger: the one that turns the whole cube
+let render = null, pose = null, live = null, fine = 3, before = 0, away = 0, finger = null;      // fine: at most so many points of the picture for one of the page; less on a slow phone, while something moves; before: the time that the last one took; away: when the page was hidden or came back; finger: the one that turns the whole cube
 let chosen = 'URF';      // the corner that the buttons mean, named as the cube is held now
 const size = () => { const { width, height } = canvas.getBoundingClientRect(); return { width, height, one: Math.min(width, height) / 3.55 }; };      // 3.55: the turned half fits in it too
 /** Where a corner is on the page, and how near to the eye. */
@@ -29,8 +29,15 @@ function show(now = pose) {
   for (const [colour, line] of [['#fff', 6], ['#8a2be2', 3.5]]) { g.beginPath(); g.arc(x * k, y * k, one * .2 * k, 0, 7); g.lineWidth = line * k; g.strokeStyle = colour; g.stroke(); }
   g.globalAlpha = 1; g.setLineDash([]);
 }
-/** While something moves: too few pictures in a second? Then coarser ones. */
-function moving(now) { const t = performance.now(); if ((live?.busy || finger) && t - before < 1000 && t - before > PACE.slowFrame) fine = Math.max(1, fine * .85); before = t; show(now); }
+/** While something moves: too few pictures in a second? Then coarser ones, the slower the phone the sooner. The time runs from a picture to the next one that the screen can take, so a finger that rests isn't slow. */
+function moving(now) {
+  const t = performance.now(); show(now); if (!live?.busy && !finger) return;
+  const drawn = fine; requestAnimationFrame(() => {
+    const took = performance.now() - t, both = Math.min(took, before); before = document.hidden || away > t ? 0 : took;      // two slow ones in a row: a single one can be anything else on the phone
+    if (before && fine === drawn && both > PACE.slowFrame) fine = Math.max(1, Math.min(fine, Math.max(devicePixelRatio || 1, 2)) * Math.min(.85, Math.max(.5, Math.sqrt(PACE.slowFrame / both))));
+  });
+}
+document.addEventListener('visibilitychange', () => { away = performance.now(); });      // a page that nobody sees gets no pictures
 const can = s => live.can(s), step = (kind, back) => ({ kind, what: (kind === 'twist' ? chosen.toLowerCase() : chosen) + (back ? "'" : '') });
 function changed() {
   if (!live) return; const open = live.last.open;

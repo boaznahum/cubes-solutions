@@ -4,7 +4,7 @@ The camera and, for the photo in the middle of a turn, the angle of the turn are
 (star tips, corner points; pixels below). The error it prints says how well the model's shape fits the puzzle.
 
     pip install bpy pillow numpy scipy
-    python3 photo_match.py OUT.jpg            # about a minute; needs real3d.py (branch of the guide)
+    python3 photo_match.py OUT.jpg ["NEW drawing"]    # about a minute; needs real3d.py (branch of the guide)
 """
 import os
 import sys
@@ -88,7 +88,7 @@ def main():
     sheet, font = Image.new("RGB", (1640, 1690), "white"), ImageFont.load_default(40)
     pen = ImageDraw.Draw(sheet)
     pen.text((410, 35), "The real puzzle", font=font, fill="#222", anchor="mm")
-    pen.text((1230, 35), "Our drawing", font=font, fill="#222", anchor="mm")
+    pen.text((1230, 35), sys.argv[2] if len(sys.argv) > 2 else "Our drawing", font=font, fill="#222", anchor="mm")
     for row, (name, box, view, twist, turning, points) in enumerate((REST, TURN)):
         photo = Image.open(os.path.join(HERE, "photos", name)).convert("RGB")
         axis = corner(turning) if turning else None

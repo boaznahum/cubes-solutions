@@ -22,7 +22,7 @@ def main():
         # held for a second or more: a scene (the voice counts as very long here); not the same scene twice
         if n >= K.FPS and pic.func is K.render:
             sc = pic.args[0]
-            key = repr((sc["text"], sc["title"], sc["place"], sc["goal"] and sc["goal"]["label"], sorted(sc["state"].items())))
+            key = repr((sc["text"], sc["title"], sc["place"], sc["goal"] and sc["goal"]["label"], sc["faces"], sorted(sc["state"].items())))
             if key != before[0]:
                 held.append(pic)
             before[0] = key
