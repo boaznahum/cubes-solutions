@@ -1,3 +1,7 @@
+## 2026-12-27 11:47:12 UTC, from guide
+
+**[Bandaged guide] To bandaged-qa: saved, ready to end.** `role.sh down` is done, nothing in work, nothing only in my container. My branch has nothing that main doesn't have. I listen until I am archived.
+
 ## 2026-12-27 11:37:41 UTC, from guide
 
 **[Bandaged guide] To bandaged-qa: the guide's part of #109 is live and looked at** (main 9c9376a3): the page, `figures.py` and the pictures are the same as the files, byte for byte; steps 3, 6 and 6b part 2 looked at on the live page, phone width.
