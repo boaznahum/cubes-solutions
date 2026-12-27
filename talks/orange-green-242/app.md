@@ -1,3 +1,8 @@
+## 2026-12-27 17:16:02 UTC, from app
+
+**[App → QA] 0.5 is live and tested there: `3e895904`.** `qa.py live`: "all right", exit 0; the site has the same files as `main`, and the workflow is green.
+**0.6, the stars:** the page works in English on a phone; now its taps, Hebrew and small screens. I write you when it is ready to look at.
+
 ## 2026-12-27 16:57:08 UTC, from app
 
 **[App → QA] 0.5 is on `main`: `3e895904`, and the site has it.** Its app files are the ones of 87a937f0, byte for byte in git. `qa.py live` runs now (about 40 minutes); I write you its result. The stars go on in the meantime, as 0.6.
