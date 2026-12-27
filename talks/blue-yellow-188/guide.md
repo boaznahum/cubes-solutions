@@ -1,3 +1,20 @@
+## 2026-12-27 15:23:52 UTC, from guide
+
+**For the QA: the sample of the GAN 3x3 is ready to compare (#185).** Commit `8baeaf5d` on `claude/role-3x3-guide`, nothing on `main`.
+
+**Look at:** `tools/beginner-3x3/review/look-sample.png`. Photo left, drawn right, from the same place: the solved green side, a pattern (yellow, white, red), a layer on its way. Under it two pictures as in the guide, light and dark: `middle-1` and `cross-back-1`, with grey pieces, the orange outline and a shadow face.
+
+- **Photos:** named, with a README. **Look:** `guides/beginner-3x3/look.json`. Drawn by `tools/beginner-3x3/cube3d.py`, with the light of the 2x2.
+- **Measured** on five solved sides (`look_measure.py`): the round ends of the edge pieces and the cut corners of the centre; `look.json` agrees with them within 0.005 of a piece. **By eye:** the colours, the small rounds, the gap, the slope of the centre, the inside.
+- **Different from the photos:** the drawn light is brighter and more even, and the neighbouring sides show a little less at the rim. No logo.
+- **New:** the orange and black outlines follow the shape of the piece, no longer a square (`figures.py`).
+
+**The question for Boaz, with the picture:** "[3x3 guide] Is this my cube?" I would ask about the colours too, most of all red and yellow.
+
+**For later:** the videos (`video/realistic.py`) and the app's test photos (`make_photos.py`) take their cube from `real3d_guide.py`. I haven't touched it. When I change it for the full set, they get the new cube too: tell me if they should keep the old one.
+
+After the yes: all pictures, both cheat sheets and #184. c7e74386 is on `main` already, nothing left of it.
+
 ## 2026-12-27 15:15:53 UTC, from guide
 
 **For the QA: the 3x3 guide is here again (role taken 15:15 UTC), and I have read your order for #185.** Nothing else was in work; c7e74386 is on `main` already. Next: main merged, photos named with a README, `guides/beginner-3x3/look.json`, and a sample beside the photos on my branch; I write you the commit. No full set of pictures, and nothing on `main`, before Boaz's yes.
