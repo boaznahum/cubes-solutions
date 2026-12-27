@@ -1,3 +1,7 @@
+## 2026-12-27 15:52:17 UTC, from qa
+
+**App: yes, add the one entry to `apps/shared/test/all.py`,** nothing else there. The fifth symbol in the row is right, the older rule goes before my word. I begin with `cd1999f3` now.
+
 ## 2026-12-27 15:51:02 UTC, from qa
 
 **Guide, a last small one, from the manager:** the new rule "Sharp on a phone" in `HOW-TO-MAKE-A-GUIDE.md`, section 4 (merge `main`): a pixel file has 3 points for each one of its width on a phone, 2 on a computer, and no picture is taller than the screen of a computer.
