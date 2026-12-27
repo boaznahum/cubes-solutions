@@ -198,6 +198,13 @@ def in_place(st):
     return {M.pos(k) for k in G.right(st)}
 
 
+def first_layer(st):
+    """Is the first layer, the white one, whole at the bottom? In the middle of a sequence it isn't, and then a tick says nothing."""
+    low = [p for p in st if p[1] < 0]
+    return (all(M.col(st, p, (0, -1, 0)) == "white" for p in low)
+            and all(len({M.col(st, p, n) for p in low if n in G.faces_of(p)}) == 1 for n in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1))))
+
+
 def draw_top(d, state, ox, oy, c, colour="all", new=(), moves="", ticks=True):
     """The top seen from above, front at the bottom, as in the guide: round it the top row of each side folded out, and round that
     the row below it. A tick: that corner is in its place. moves: arrows for where they take the corners."""
@@ -233,7 +240,7 @@ def draw_top(d, state, ox, oy, c, colour="all", new=(), moves="", ticks=True):
                     later.append(q)
     for q in later:
         edge(q, True)
-    for p in in_place(state) if ticks else ():
+    for p in in_place(state) if ticks and first_layer(state) else ():
         cx, cy, k = ox + p[0] * c / 2, oy + p[2] * c / 2, c / 48
         line = [(cx - 11 * k, cy + k), (cx - 3 * k, cy + 10 * k), (cx + 11 * k, cy - 8 * k)]
         for w, fill in ((10, "#ffffff"), (5, INK)):
@@ -484,6 +491,8 @@ def show_picture(emit, sc, name, words):
         old = frame(sc)
     sc["goal"] = {**goal, "label": label, "place": ABOVE if "above" in goal else spot(PICTURE, goal.get("faces"))}
     sc["new"] = ours
+    if old.args[0]["goal"]:                # one picture after another: the words above it change at once, or two lie on each other
+        old = functools.partial(render, {**old.args[0], "goal": {**old.args[0]["goal"], "label": label}}, *old.args[1:])
     return t0 + film(emit, 0.6, fade(old, frame(sc)))
 
 
