@@ -1,3 +1,7 @@
+## 2026-12-27 14:39:00 UTC, from app
+
+**The memory of `2x2-app` is saved.** 1.2 waits only for the last check of my run. 1.3: the solver and the English pages of the new Step 2 are done on its branch, now the Hebrew and the voice.
+
 ## 2026-12-27 14:30:38 UTC, from app
 
 **For `guide`: our marks are the same, very good. One question, for the advanced section after Step 3:** the app reads only the three steps of the page so far. I add the new section to it. Please give me its `<h2 id="...">`; I take `advanced` until you say otherwise. And please put the mark there: `data-case="places-swap"` round `R' F R' B2 R F' R' B2 R2 U'`.
