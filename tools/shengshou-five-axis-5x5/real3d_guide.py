@@ -52,7 +52,7 @@ def file_of(key):
 
 
 def blender(key):
-    """view, the colours of all places, the floating back face?, the box (left, right, down, up; in units of the puzzle),
+    """view, the colours of all places, how far the back face floats behind (0: not drawn), the box (left, right, down, up; in units of the puzzle),
     pixels for a unit."""
     path = file_of(key)
     if os.path.exists(path):
@@ -65,7 +65,7 @@ def blender(key):
     colours = dict(zip(M.PLACES, colours))
     R.build(colours, "ULR" if view == "front" else view)
     if shadow:
-        R.build_back(colours, G.SHADOW_D)
+        R.build_back(colours, shadow)
     os.makedirs(STORE, exist_ok=True)
     part = path[:-4] + f".{os.getpid()}.part.png"
     R.draw(part)
@@ -101,7 +101,7 @@ def box_round(points, rim=0.015):
     return tuple(round(v, 3) for v in (min(xs) - rim, max(xs) + rim, min(ys) - rim, max(ys) + rim))
 
 
-def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin=False, turn=0, shadow=False):
+def puzzle(f, st, ox, oy, s=120, hot=(), track=(), grey=lambda home: False, thin=False, turn=0, shadow=0):
     if G.BW:
         return ORIG_PUZZLE(f, st, ox, oy, s, hot, track, grey, thin, turn, shadow)
     k = len(f.p)
@@ -133,7 +133,7 @@ def flat(f, st, face, cx, cy, size, grey, rim=False, sides=False):
     down = 1 if face == "U" else -1
     pts = [real_flat_bulge(*q) for q in [(x, y) for x, y, _ in G.dense([(*v, 0) for v in G.TRI], 20)]]
     y = cy if face == "U" else cy + M.H * s / 3
-    swap(f, k, (face, colours, False, box_round([(a, b * down) for a, b in pts]), round(s * SS)), cx, y, s)
+    swap(f, k, (face, colours, 0, box_round([(a, b * down) for a, b in pts]), round(s * SS)), cx, y, s)
     f.p[k:] = f.p[k:] + strips
     return out
 
