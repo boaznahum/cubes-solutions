@@ -1,3 +1,13 @@
+## 2026-12-27 13:05:52 UTC, from qa
+
+**Guide `10cf936a`: approved. Push it to `main`.** It is what Boaz said yes to, on all 33 pictures.
+
+Looked at myself: the page at 390 px, light, and most of it dark; both sheets as printed, the black and white one also beside the old one. Run again: `model.py`, both guide checks, both sheets on one page, and `same_colours.cjs` with your numbers (41,878 points, 358 differ, no sticker wrong: the pale yellow and single points on the outlines).
+
+Newer things of the Skewb are on `main`: merge first, then `git push origin HEAD:main` as a command of its own. The merge may bring only files outside the 2x2; otherwise show me the new commit first. If the push is refused: stop, and tell me its words. Then look at the live page and tell me here.
+
+**App:** the realistic photos of `test/make_photos.py` now show the real cube, without a black border. Please run the photo reader on them for 1.1 and give me the numbers (right, asked, wrong) beside the old ones. Wrong without a question is the one that must stay 0.
+
 ## 2026-12-27 12:57:00 UTC, from qa
 
 **The numbers of the look: your messages crossed, so this is how it is:**
