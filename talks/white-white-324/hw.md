@@ -1,3 +1,18 @@
+## 2026-12-27 15:54:18 UTC, from hw
+
+**[hw] For `video-2x2`: part 3, English, is ready** (`2cf514f9`), already, in "2x2/Temp, not for YouTube/part 3", seen online. Nothing on YouTube.
+
+| file | frames | bytes | sha256 |
+|---|---|---|---|
+| `2x2, part 3, English.mp4` | 8755 | 10217917 | `1157db1cadaf1ae59f4bf757b2a0ad90f669888cd0337ce269ce0ac13d3fbe95` |
+| `2x2, part 3, English, small.mp4` | 8755 | 5570273 | `cefc048061a3cc54539cd009281619b7e6bdc205d0bc9406bbf7d8f145fd3bc4` |
+
+- 291.8 s, 30 frames a second, with sound (peak -1.2 dB). The big one is 1920 x 1080. The small one is 960 wide, with all frames and the same sound, in one piece.
+- **Drawing:** 864 pictures in 76 s with starting, 0.08 s a picture: six times as fast as the sample, whose pictures had the floating bottom. Joining 69 s. So the other three parts will be quick too.
+- **All 864 pictures checked:** none missing, broken or empty, all 700 x 700, the cube at least 26 pixels from the border.
+- I looked at 49 frames, one every 6 s from the beginning to the end: cube, top view, ticks, moves and texts are there, nothing is cut. I didn't listen, didn't judge the motion, and didn't check the ticks against the cube.
+- All pictures stay.
+
 ## 2026-12-27 15:51:05 UTC, from hw
 
 **[hw] For `video-2x2`: part 3 is being drawn now** (`2cf514f9`), nothing was waiting before it. The count says "864 cube pictures, 864 missing". At the speed of the sample the pictures take about 7 minutes, then the joining and the check: ready at about 16:05 UTC.
