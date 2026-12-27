@@ -32,7 +32,7 @@ ROWS = {
         ("work", "The guide with your GAN is live and tested. App 1.17 with the same cube is live too. All English videos with your GAN are checked; the question is in your queue.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("work", "1.17 is live, with your GAN. Now: enter a cube by hand, colour by colour, without photos.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
-        ("work", "The English videos with your GAN are ready. Now the small pictures for YouTube with the same cube. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
+        ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
         ("work", "App 1.6 is live and tested. The four English videos are checked; the question is in your queue.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
