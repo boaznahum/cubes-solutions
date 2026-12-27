@@ -5,6 +5,7 @@ The look is that of the 3x3 guide's figures.py. Each SVG carries its own light/d
 <img>. Cube views are from the front, right and above (U, F and R). Pieces that moved get a thick outline; the piece the
 reader tracks, or the stickers to compare, get an orange one. Grey pieces don't matter for that step.
 """
+import json
 import math
 import os
 
@@ -26,6 +27,7 @@ HEX = {"yellow": "#f2d21b", "white": "#f4f4f0", "blue": "#2f7fd0", "green": "#2f
 VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
 HIDDEN = {"left": (-1, 0, 0), "back": (0, 0, -1), "bottom": (0, -1, 0)}
 SHADOW_D = 2.2          # how far out a shadow face floats: just clear of the cube (half its width is 1)
+LOOK = json.load(open(os.path.join(HERE, "look.json")))     # the shape of the real cube's pieces
 C30, S30 = math.cos(math.radians(30)), 0.5
 CORNERS = list(M.SOLVED)
 pos = M.pos
@@ -65,6 +67,27 @@ def quad(c, u, v, d):
     return [tuple(c[i] + a * u[i] * d + b * v[i] * d for i in range(3)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
 
 
+def rounded(a, b, inset=0):
+    """The side of a piece, straight on, as points; a, b = +-1 say on which side of the middle it is. One big round at the
+    middle, small ones outside, as on the real cube. inset: that much smaller all round. The side is 1 long."""
+    out = []
+    for ca, cb, r, t0, k in ((0, 0, LOOK["round"], 180, 9), (1, 0, 0.05, 270, 3), (1, 1, LOOK["outer_edge"], 0, 3), (0, 1, 0.05, 90, 3)):
+        r = max(r - inset, 0.012)
+        x, y = (1 - inset - r if c else inset + r for c in (ca, cb))
+        for j in range(k + 1):
+            t = math.radians(t0 + 90 * j / k)
+            out.append((a * (x + r * math.cos(t)), b * (y + r * math.sin(t))))
+    return out
+
+
+def tile(p, n, d=0, inset=0):
+    """The same on face n of the corner p, in the cube's space; d: how far out the face floats."""
+    i = axis(n)
+    j, k = (q for q in range(3) if q != i)
+    at = lambda a, b: tuple({i: n[i] * (1 + d), j: a, k: b}[q] for q in range(3))
+    return [at(a, b) for a, b in rounded(p[j], p[k], inset)]
+
+
 def axis(n):
     return next(i for i in range(3) if n[i])
 
@@ -85,13 +108,12 @@ def cube(f, st, ox, oy, s=52, hot=(), track=(), marks=(), show=None, shadows=())
     """show(st, p) -> True if the corner at p is in colour (else grey). marks: (corner, face normal) of single stickers to
     outline in orange. shadows: names of HIDDEN; such a face floats beside the cube, seen through it."""
     faces = [(HIDDEN[k], SHADOW_D, k) for k in shadows] + [(n, 0, None) for n in VIEW]
-    mid = lambda p, n, d: tuple(0.5 * p[i] + (0.5 + d) * n[i] for i in range(3))
     for n, d, name in faces:
         u, v = axes(n)
         f.p.append(f'<polygon points="{pts(quad(tuple((1 + d) * k for k in n), u, v, 1), ox, oy, s)}" class="body"/>')
         for p in CORNERS:
             if on(p, n):
-                f.p.append(f'<polygon points="{pts(quad(mid(p, n, d), u, v, 0.45), ox, oy, s)}" fill="{fill(st, p, n, show)}" '
+                f.p.append(f'<polygon points="{pts(tile(p, n, d, 0.012), ox, oy, s)}" fill="{fill(st, p, n, show)}" '
                            f'class="ln" stroke-width="1"/>')
         if name:
             x, y = proj(tuple((1 + d) * k for k in n), ox, oy, s)
@@ -102,7 +124,7 @@ def cube(f, st, ox, oy, s=52, hot=(), track=(), marks=(), show=None, shadows=())
     seen += [(p, n, d) for p, n in marks for m, d, _ in faces if m == n]
     lines += [(*t, "ln", 8) for t in seen] + [(*t, "track", 4.5) for t in seen]
     for p, n, d, cls, w in lines:
-        f.p.append(f'<polygon points="{pts(quad(mid(p, n, d), *axes(n), 0.46), ox, oy, s)}" class="{cls}" fill="none" '
+        f.p.append(f'<polygon points="{pts(tile(p, n, d, 0.04), ox, oy, s)}" class="{cls}" fill="none" '
                    f'stroke-width="{w}" stroke-linejoin="round"/>')
 
 
@@ -115,13 +137,16 @@ def top(f, st, x, y, c=48, good=(), show=None, below=True, pale=()):
     (below) the row of the first layer, which the corners are compared with. good: corners in their places, ticked. pale:
     corners whose top is pale, so that an arrow on it can be read."""
     g, gap = 0.34 * c, 4
+    f.p.append(f'<rect x="{x - 0.2 * c:.1f}" y="{y - 0.2 * c:.1f}" width="{0.4 * c:.1f}" height="{0.4 * c:.1f}" class="body"/>')     # the hole
     for p in [q for q in CORNERS if q[1] == 1]:
         cx, cy = x + p[0] * c / 2, y + p[2] * c / 2
         rect = lambda a, b, w, h, col, r: f.p.append(
             f'<rect x="{a - w / 2:.1f}" y="{b - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{col}" class="ln" stroke-width="1.1"/>')
-        rect(cx, cy, c - 3, c - 3, fill(st, p, (0, 1, 0), show), 4)
+        shape = lambda inset: " ".join(f"{x + u * c:.1f},{y + v * c:.1f}" for u, v in rounded(p[0], p[2], inset))
+        face = lambda col: f.p.append(f'<polygon points="{shape(1.5 / c)}" fill="{col}" class="ln" stroke-width="1.1"/>')
+        face(fill(st, p, (0, 1, 0), show))
         if p in pale:
-            rect(cx, cy, c - 3, c - 3, '#fff" fill-opacity="0.72', 4)
+            face('#fff" fill-opacity="0.72')
         for n in ((p[0], 0, 0), (0, 0, p[2])):
             for k, q in enumerate([p, (p[0], -1, p[2])][:2 if below else 1]):
                 r = c / 2 + gap + g / 2 + k * (g + gap + 3)
@@ -129,7 +154,7 @@ def top(f, st, x, y, c=48, good=(), show=None, below=True, pale=()):
                 rect(a, b, g if n[0] else c - 3, g if n[2] else c - 3, fill(st, q, n, show), 2)
         if p in good:
             for cls, w in (("ln", 8), ("track", 4.5)):
-                f.p.append(f'<rect x="{cx - c / 2 + 1:.1f}" y="{cy - c / 2 + 1:.1f}" width="{c - 2:.1f}" height="{c - 2:.1f}" rx="5" '
+                f.p.append(f'<polygon points="{shape(1 / c)}" stroke-linejoin="round" '
                            f'class="{cls}" fill="none" stroke-width="{w}"/>')
         if p in good:
             k = c / 48
