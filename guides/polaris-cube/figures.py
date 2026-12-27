@@ -1,4 +1,4 @@
-"""Draw the flat drawings (img/*.svg) and the photos for the Polaris Cube page. The pictures of the whole puzzle are put
+"""Draw the flat drawings (img/*.svg) and the photo for the Polaris Cube page. The pictures of the whole puzzle are put
 together here too, but drawn by tools/polaris-cube/real3d_guide.py: run that for turn, s1-*, s2-*, s3-* and sheet-*.
 
 Run:  python3 figures.py
@@ -7,10 +7,9 @@ Each SVG carries its own light/dark colours, so it works as a plain <img>.
 The outlines on a face are measured on the straight photos of the solved faces (tools/polaris-cube/photos/face-*.jpg):
 a 4-pointed star, 4 corner pieces and 8 leaves.
 
-corners.jpg is Boaz's photo of the turning position with the Left and Right
-corners marked. The pictures for the leaves step (leaves-setup, elevator-0 to 3,
-round-before, round-after) are also his photos, cropped and marked. These need
-Pillow; without it they are skipped.
+photo.webp is Boaz's photo of one solved face, cut out of its background. The pictures corners, demo-*, leaves-setup,
+elevator-*, leaves-wrong-place and round-* show the same as his other photos, drawn from the model:
+tools/polaris-cube/photo_drawn.py. Pillow is needed; without it the photo is skipped.
 """
 import math
 import os
@@ -696,13 +695,15 @@ def step3_goal():
 
 
 # ---- The cheat sheets' own pictures ------------------------------------------
-MARGIN = 120            # round a cheat sheet drawing, for the names beside the puzzle
+Z = 1                   # how much larger than 640 a cheat sheet drawing is, with its arrows and names; sheet_pictures sets it
+MARGIN = 120            # round a cheat sheet drawing, for the names beside the puzzle (times Z)
 
 
 def with_margin(im):
     from PIL import Image
-    out = Image.new("RGBA", (im.width + 2 * MARGIN, im.height + 2 * MARGIN), (0, 0, 0, 0))
-    out.paste(im, (MARGIN, MARGIN))
+    m = round(MARGIN * Z)
+    out = Image.new("RGBA", (im.width + 2 * m, im.height + 2 * m), (0, 0, 0, 0))
+    out.paste(im, (m, m))
     return out
 
 
@@ -710,9 +711,9 @@ def dashed_arrow(im, a, b, away, bend, ink, start=24, stop=24):
     """A dashed arrow from a to b that bows away from the point `away`, with a white rim; it begins `start` after a and
     ends `stop` before b, so that the letters there can be read. The points are in the drawing without its margin."""
     from PIL import Image, ImageDraw
-    a, b, away = ((x + MARGIN, y + MARGIN) for x, y in (a, b, away))
-    k = 3
-    layer = Image.new("RGBA", (im.width * k, im.height * k), (0, 0, 0, 0))
+    a, b, away = ((x / Z + MARGIN, y / Z + MARGIN) for x, y in (a, b, away))      # all lengths below are of a drawing 640 large
+    k = 3 * Z
+    layer = Image.new("RGBA", (im.width * 3, im.height * 3), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
     n = math.hypot(b[0] - a[0], b[1] - a[1])
@@ -737,7 +738,7 @@ def dashed_arrow(im, a, b, away, bend, ink, start=24, stop=24):
     for rim, colour in ((5, (255, 255, 255, 255)), (0, tuple(ink) + (255,))):
         for line in lines:
             if len(line) > 1:
-                d.line([(x * k, y * k) for x, y in line], fill=colour, width=(7 + rim) * k, joint="curve")
+                d.line([(x * k, y * k) for x, y in line], fill=colour, width=round((7 + rim) * k), joint="curve")
         head = [(tip[0] + ux * rim, tip[1] + uy * rim)] + [
             (tip[0] - ux * (26 + rim * 0.7) - uy * j * (13 + rim), tip[1] - uy * (26 + rim * 0.7) + ux * j * (13 + rim)) for j in (1, -1)]
         d.polygon([(x * k, y * k) for x, y in head], fill=colour)
@@ -749,14 +750,14 @@ def named(im, point, at, text, ink):
     """A name beside the puzzle, with a line to `point`. Mid grey letters and a dark dot: seen in light and dark mode."""
     from PIL import ImageDraw, ImageFont
     d = ImageDraw.Draw(im)
-    point, at = ((x + MARGIN, y + MARGIN) for x, y in (point, at))
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 30)
+    point, at = ((x + MARGIN * Z, y + MARGIN * Z) for x, y in (point, at))
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", round(30 * Z))
     x0, y0, x1, y1 = d.textbbox(at, text, font=font, anchor="mm")
-    near = (min(max(point[0], x0 - 10), x1 + 10), min(max(point[1], y0 - 8), y1 + 8))
+    near = (min(max(point[0], x0 - 10 * Z), x1 + 10 * Z), min(max(point[1], y0 - 8 * Z), y1 + 8 * Z))
     for w, c in ((10, (255, 255, 255, 255)), (4, tuple(ink) + (255,))):
-        d.line([near, point], fill=c, width=w)
-    r = 8
-    d.ellipse([point[0] - r - 3, point[1] - r - 3, point[0] + r + 3, point[1] + r + 3], fill=(255, 255, 255, 255))
+        d.line([near, point], fill=c, width=round(w * Z))
+    r = 8 * Z
+    d.ellipse([point[0] - r - 3 * Z, point[1] - r - 3 * Z, point[0] + r + 3 * Z, point[1] + r + 3 * Z], fill=(255, 255, 255, 255))
     d.ellipse([point[0] - r, point[1] - r, point[0] + r, point[1] + r], fill=tuple(ink) + (255,))
     d.text(at, text, fill=(118, 117, 112, 255), font=font, anchor="mm")
     return im
@@ -785,7 +786,9 @@ def sheet_pictures():
     moves stand above it on the sheet). Only with the realistic cube, which also draws them in black and white.
     Every arrow comes from the model's own sequence."""
     from model import START, run, corner, AXIS, ROUND, STAR_ALG, LEAF_CHECKS
-    ink = INK
+    global Z
+    ink, Z = INK, 1.75                                          # 3 points for each one of its width on a phone
+    size, words = round(640 * Z), round(28 * Z)
 
     def save(im, name):
         im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, name), quality=88)
@@ -793,29 +796,29 @@ def sheet_pictures():
 
     # the hold and the two rotation corners
     view = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.23)
-    im = under_front(clear_render(START, only=("stars", "ULF", "URF"), **view), **view)
+    im = under_front(clear_render(START, size=size, only=("stars", "ULF", "URF"), **view), **view, words=words)
     at = [(on_picture(im, [0.9 * q for q in corner(c)], **view), *r) for c, *r in
           (("ULF", 0, 0, 0, -130, "Left"), ("URF", 62, 32, 330, 32, "Right"))]       # a dot that covers no letter
     im = with_margin(im)
     for (x, y), px, py, dx, dy, text in at:
-        named(im, (x + px, y + py), (x + dx, y + dy), text, ink)
+        named(im, (x + px * Z, y + py * Z), (x + dx * Z, y + dy * Z), text, ink)
     save(im, "sheet-hold.webp")
     # the star algorithm: three wrong, two of them opposite
     before = run(inverse(STAR_ALG))
     assert run(STAR_ALG, before) == START
-    save(with_run(star_panel(before)), "sheet-stars.webp")
+    save(with_run(star_panel(before, size=round(620 * Z), words=words)), "sheet-stars.webp")
     # the elevator and the short one, held as in s3-elevator.webp
     view = dict(front="L", top="U", yaw=35, pitch=28, zoom=0.23)
 
     def leaf_picture(state, frm, to, corners, names, out):
         place = ("leaf",) + tuple(frm.split("."))
-        im = clear_render(state, size=640, only=("stars",) + corners + (place,), outline=[place], **view)
-        under_front(im, **view)
+        im = clear_render(state, size=size, only=("stars",) + corners + (place,), outline=[place], **view)
+        under_front(im, **view, words=words)
         at = [(on_picture(im, [0.95 * q for q in corner(c)], **view), *r) for c, *r in names]
         away = (im.width * 0.7, im.height * 0.4)
         im = with_margin(im)
         for (x, y), text, dx, dy in at:
-            named(im, (x, y), (x + dx, y + dy), text, ink)
+            named(im, (x, y), (x + dx * Z, y + dy * Z), text, ink)
         dashed_arrow(im, leaf_at(frm), leaf_at(to), away, 0.18, ink, 22, 0)
         save(im, out)
     elev = "URF ulb' URF'"
@@ -835,13 +838,14 @@ def sheet_pictures():
     # Up twist, Down twist, Up twist, Down
     places = [("leaf",) + tuple(p.split(".")) for p in LEAF_CHECKS[ROUND]]
     view = dict(front="B", top="U", yaw=45, pitch=35.26, zoom=0.25)
-    im = clear_render(START, size=640, only=("stars", "ULB") + tuple(places), outline=places, **view)
+    im = clear_render(START, size=size, only=("stars", "ULB") + tuple(places), outline=places, **view)
     im = round_arrows(im, view)
     save(round_cut(im, 0.21), "sheet-round.webp")             # only the corner and its leaves, close by
+    Z = 1
 
 
 # ---- Photos -----------------------------------------------------------------
-# Boaz's photos (600 x 800, in tools/polaris-cube/photos) are cut out of their
+# Boaz's photos (up to 800 high, in tools/polaris-cube/photos) are cut out of their
 # background, so his hand does not show: he asked for that on 2026-12-04. Each
 # outline was traced by hand, in the photo's own pixels, also around a finger that lies
 # on the puzzle: nothing is painted in. (No filter for the colour of skin: white plastic
@@ -878,28 +882,10 @@ def cutout(photo):
     return im
 
 
-def save_photo(im, out, box, width=560):
-    from PIL import Image
+def save_photo(im, out, box):
     im = im.crop(box)
-    im = im.resize((width, round(width * im.height / im.width)), Image.LANCZOS)
     im.save(os.path.join(OUT, out), quality=88, method=6)
     print("wrote", out)
-
-
-def marks_on(im, marks, size=44):
-    """White and pink rings, with an optional label, drawn on top of a cut-out photo."""
-    from PIL import ImageDraw, ImageFont
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
-    except OSError:
-        font = ImageFont.load_default()
-    d = ImageDraw.Draw(im)
-    for x, y, r, name, *at in marks:
-        d.ellipse((x - r - 3, y - r - 3, x + r + 3, y + r + 3), outline=(255, 255, 255, 255), width=12)
-        d.ellipse((x - r, y - r, x + r, y + r), outline=(194, 37, 92, 255), width=6)
-        if name:
-            d.text(tuple(at) or (x, y), name, font=font, fill=(255, 255, 255, 255), anchor="mm",
-                   stroke_width=5, stroke_fill=(0, 0, 0, 255))
 
 
 def around(photo, marks=(), pad=14):
@@ -914,9 +900,10 @@ def around(photo, marks=(), pad=14):
 
 
 # (output name, photo, [(x, y, radius, label)]); a mark may end with the label's own
-# x, y, to keep the letter off what the ring shows.
+# x, y, to keep the letter off what the ring shows. Only the first is a photo on the page; tools/polaris-cube/photo_drawn.py
+# draws the others from the model and takes the rings from here.
 PAGE_PHOTOS = [
-    ("photo.png", "face-solved-yellow.jpg", []),
+    ("photo.webp", "face-solved-yellow.jpg", []),
     ("corners.webp", "run2-turning-position-right-and-left-corners.jpg",
      [(128, 352, 62, "Left"), (352, 372, 62, "Right")]),
     ("demo-before.webp", "start-cube-white-red-green.jpg", []),
@@ -935,21 +922,14 @@ PAGE_PHOTOS = [
 ]
 
 
-# Before and after, side by side on the page: a crop box of the same size for both. (The second
-# photo itself ends in the middle of the white corner, so its box ends there too.)
-SAME_SIZE = {"round-before.webp": (58, 151, 582, 685), "round-after.webp": (76, 172, 600, 706)}
-
-
 def page_photos():
     try:
         import PIL  # noqa: F401
     except ImportError:
         print("skipped the photos (needs Pillow)")
         return
-    for out, photo, marks in PAGE_PHOTOS:
-        im = cutout(photo)
-        marks_on(im, marks, 34 if out.startswith("corners") else 44)
-        save_photo(im, out, SAME_SIZE.get(out) or around(photo, marks))
+    out, photo, _ = PAGE_PHOTOS[0]                                # the only one; photo_drawn.py draws the others
+    save_photo(cutout(photo), out, around(photo))
 
 
 if __name__ == "__main__":
