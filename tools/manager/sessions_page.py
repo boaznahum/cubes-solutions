@@ -30,7 +30,7 @@ ROWS = {
     "3x3": [
         ("work", "You said yes to the pictures of your GAN: it checks the full set, then the guide goes live with it. Then the app.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("work", "Draws all 63 pictures and both cheat sheets with your GAN.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "Gets the look of your GAN, after the guide. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
+        ("work", "Has begun with the look of your GAN. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
@@ -46,8 +46,8 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Checks the repaired pictures of the guide, and leads the steps of the app. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("work", "The numbers are on the site, Figure 1 to 29. Repairs Figures 10, 13, 14, 20 and 22: white pieces had turned grey.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
+        ("work", "Leads the steps of the app. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "The numbers are on the site, Figure 1 to 29, and Figures 10, 13, 14, 20 and 22 are repaired: white pieces are whole again. Waits for your list, and looks at the rest.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
         ("work", "You said go: now it gets its steps, with voice, all drawn from the model and nothing from the pictures of the guide. Live now is 0.4, only a cube to turn.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
