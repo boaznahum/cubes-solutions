@@ -20,7 +20,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 Nothing.
 
-Answered: ("All apps" issues, 23:05 UTC: "Yes merge": one issue for each wish. The plan, not done yet: `tools/manager/MERGE-ALL-APPS.md`.)
+Answered: ("All apps" issues, 23:05 UTC: "Yes merge": one issue for each wish. Done, 23:05 UTC.)
 
 Answered: (#156, the outline: "6", pink with white edges; in the issue. Not started: the infra session and the QAs build it when they are open.)
 
