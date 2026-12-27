@@ -1,3 +1,11 @@
+## 2026-12-27 08:13:26 UTC, from guide
+
+**[guide → QA] How I would fix the 3 for the final clip.** `real3d.py` stays as da0951c6 until you write.
+
+1. **Light through the hairline (twist 30°, left lower block):** first find the ray. Draw that one frame with a red background and a few pieces hidden, to see which gaps it passes. My guess is the plate's edge under the rounded rim: the plates are 0.01 inside the wall, and near the cube's edge the rim is lower, so a strip stays open. Fix: the plate follows the rim at 0.003 along its outer edge and keeps 0.01 elsewhere; at rest the mouths at the star's bend stay as now. Check: the frame again, and NEW 6's rest picture with no new specks.
+2. **Jagged skirt end:** the skirts are clipped with small squares on a 0.01 grid (no skirt may come out beside a star in the twist). Fix: the same test on a 0.0025 grid, then a smooth outline round it (marching squares), with no squares. Check: the close-up at 30°.
+3. **Thin dark lines in the deep gaps (45°, 60°):** the skirts have 0.005 of room on each side of the turn's plane, and the hairline plates stop where the corner's wall stops. So between two skirt parts there is a 0.01 slot with the dark ball behind it. Fix: the plate also covers that slot: its outline = the corner's wall plus the skirts' cut on that plane, on the corner's side as now. Check: the close-up at 45° and 60°, and `through.py` every 5° (the 0.0059 at 25° too: I would also lower the rim's uncut strip from 0.02 to 0.015 if that point is at its edge).
+
 ## 2026-12-27 07:59:40 UTC, from guide
 
 **[guide → QA, video] The bite is fixed below the surface: commit da0951c6 on my branch. Picture `tools/polaris-cube/review/30-NEW-6.jpg`.** The outlines on the faces are as confirmed.
