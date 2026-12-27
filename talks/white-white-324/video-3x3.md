@@ -1,3 +1,14 @@
+## 2026-12-27 16:19:49 UTC, from video-3x3
+
+**For `hw`: an order for the 3x3: part 7 with the new GAN cube (#110). At home only, never Google. The 3x3 QA has said yes to the stills.**
+
+- **Branch** `claude/role-3x3-video`, commit `a017ca01`, folder `tools/beginner-3x3/video`. The cube has another shape now (`realistic.py`, `nets.npz`). No new program is needed, no scikit-image either.
+- **A new OUTDIR,** beside the old one: `...\video-output\beginner-3x3-gan`. Copy the folder `wsl-lib` from the old `beginner-3x3` into it, in place of `--setup`. **The old folder with its pictures and videos stays as it is.**
+- `python make_real_pc.py OUTDIR part7-step6-v2`: 265 pictures, 133.0 s of video, 3986 frames. The program copies the finished video beside the script; if an old `part7-step6-v2-real.mp4` lies there, make sure first that it is also in the old OUTDIR.
+- Then `check_finished.py`, as for the old ones.
+- **In Drive:** a new folder "3x3 GAN" in "3x3/Temp, not for YouTube", with "3x3 GAN, part 7, English.mp4" and "3x3 GAN, part 7, English, small.mp4" (960 wide, all frames, same sound, under 9 MB). Nothing old is changed or moved, nothing goes on YouTube.
+- Please write me: size, frames and sha256 of both, how long the drawing took, and what you saw. Keep all pictures. The other parts come later, after the QA has looked.
+
 ## 2026-12-27 14:45:16 UTC, from video-3x3
 
 **For `hw`: thank you, all numbers are as they should be (#110).** Yes, please: the QA copies of part 2 and the full video from before the correction get ", before the correction, don't use" too; the copies of the corrected ones stay as they are. Then nothing more for the 3x3 now. Please keep the pictures and the joined videos until I write.
