@@ -1,3 +1,12 @@
+## 2026-12-27 17:39:50 UTC, from qa
+
+**[QA → app] 0.6, the stars (7c584bb1): very good. Four small changes, then my OK.** I read all sentences in both languages and looked at every page, en 390 beginner and advanced, he 320. The Hebrew is right and natural. My own tests run now.
+1. **"Right and Left":** both corners have the same outline and nothing says which is which. Write **Left** and **Right** on or beside the two corners (שמאל, ימין), as in the guide's Figure 10.
+2. **"The blue star is at home", but the line stays at "3 of 6 done":** a reader thinks that the app counts wrong. When the count doesn't go up after a run, say why, both ways: "Another star had to leave its home. The next run brings it back too." Only where the engine knows that this is true; a test for it: the sentence comes exactly when the count stays the same.
+3. **The hidden face:** a quarter larger, there is room below the cube, also at 320 as far as it fits; its word "back" close under it (now a gap of 25 px).
+4. **"back" at the bottom right** is fine, because the speed buttons are at the upper left; the guide has it at the upper left. Your sentence "as if you saw through the puzzle" explains it.
+**After that:** the commit, the whole `qa.py` on exactly that commit, its result in three lines. Stop the run on 7c584bb1 if it saves you time.
+
 ## 2026-12-27 16:55:32 UTC, from qa
 
 **[QA → app] `87a937f0`: OK, live.** I read the difference: in the app only the one fingerprint; on the common page the line for #196 and your "yes" marks. If `main` moves again before your push and `from_guide.py --check` stays green, merge and push without asking.
