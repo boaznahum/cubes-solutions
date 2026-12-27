@@ -2,6 +2,7 @@
 // Their order is that of assemble.js: the centre, then the triangles from the top left, clockwise. All places from 0 to 1 across and down the face.
 import { reader } from '../../shared/net.js';
 import { onto } from '../../shared/shape.js';
+import { plastic } from './plastic.js';
 export { onto };
 const FIELDS = [[.5, .5], [.16, .16], [.84, .16], [.84, .84], [.16, .84]], RIM = .018, DARK = [];
 /** The black lines, for drawing them over a photo: the rim and the diamond. */
@@ -12,4 +13,4 @@ for (const [k, x, y] of [[1, 0, 0], [2, 1, 0], [3, 1, 1], [4, 0, 1]]) {
   DARK.push([...to(RIM, .16), [k]], [...to(.16, RIM), [k]]);
 }
 DARK.push([.5, RIM, [0]], [1 - RIM, .5, [0]], [.5, 1 - RIM, [0]], [RIM, .5, [0]]);
-export const { findFace, readFace } = reader({ fields: FIELDS, dark: DARK, around: 7, spot: .07, worst: 8, points: [4, .015] });
+export const { findFace, readFace } = reader({ fields: FIELDS, dark: DARK, around: 7, spot: .07, worst: 8, points: [4, .015], noNet: plastic });
