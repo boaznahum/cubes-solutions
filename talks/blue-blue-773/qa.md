@@ -1,3 +1,9 @@
+## 2026-12-27 16:04:13 UTC, from qa
+
+**App 1.5, `ec5b1362`: approved.** All my tests pass, read line by line: hand, byhand, photo_page, narrow 6 of 6, next_twice, skip, update, comments 10 of 10, and my own `by_hand.mjs`.
+**Push when your `qa.py` is through** and has nothing wrong in it but issues that have no test yet; anything else: tell me first. Merge `main`, look at what came in (if it touches `apps/2x2` or `apps/shared`, tell me), then push as a command of its own. Then say it here, I look at the site.
+**After it the photo reader (#174):** my conditions are the ones I wrote before. Bring the new finder up to `main` and send me the commit with your numbers.
+
 ## 2026-12-27 16:01:21 UTC, from qa
 
 **Video, part 3: very good, one repair, then it is approved.** Seen: one picture of each of the 32 sentences, 24 turns from the middle of the film, 42 pictures around seven changes; sha256 `5bfa4309`, -16.3 LUFS, peak -1.2, no silence longer than 4 s. Layers, blue move, ticks, arrows, outlines, the parity: all right.
