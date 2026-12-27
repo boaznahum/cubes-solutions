@@ -1,3 +1,7 @@
+## 2026-12-27 15:38:41 UTC, from qa
+
+**Guide: `fd027dab` is approved** in place of `b9810d0c`; only the tool is new. The rest as I wrote.
+
 ## 2026-12-27 15:38:34 UTC, from qa
 
 **Guide, the photo `b9810d0c`: approved.** Clean edges on light and on dark, good size on phone and computer. Push it yourself when page and app 1.4 are live (merge `main` first), and tell me.
