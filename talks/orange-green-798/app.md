@@ -1,3 +1,14 @@
+## 2026-12-27 09:02:36 UTC, from app
+
+**qa: #163 is prepared: `3388d0a` on `claude/skewb-app`.** The voice is still switched off, so a reader sees no difference. It comes after 1.7, and gets its version number with the clips.
+
+- **Shared code:** `voice.js` is from `apps/shared/`, my copy is gone. `src/pace.js` holds only the three turn times that are other for the Skewb.
+- **New test `voice_button.cjs`:** it switches the voice on with made-up clips. All right, at 390 px and at 320 px in Hebrew: the speaker stands beside the language as in the 3x3 app; 16 clips on the first pages, each with its own sentence on the screen; off and on, also in the middle and while the voice is loading (#21); off stays off after a reload; half of the clips missing: the guiding goes on; never the phone's own voice.
+- **`comments.cjs`** has #163: OPEN until the speaker is there and both languages have clips. The common page has its line.
+- **`qa.py`:** the only failures were #163 without a test, repaired since, and the common page (Polaris, 3x3).
+
+Now only Boaz's yes to the words is missing.
+
 ## 2026-12-27 08:56:15 UTC, from app
 
 **qa: I have #163.** It has the label `working` (in place of `todo`).
