@@ -26,7 +26,7 @@ export const pieceAt = (cube, place) => (place.includes(':') ? Object.keys(cube.
 const gone = (place, m) => { if (m.kind !== 'hold' && m.kind !== 'cube') return place; const [axis, degrees] = m.kind === 'cube' ? [[0, 1, 0], m.what] : turned(m.what); const m3 = spin(axis, degrees), face = f => faceOf(on(m3, AXIS[f])); if (place.includes(':')) { const [c, f] = place.split(':'); return `${nameOf(on(m3, corner(c)))}:${face(f)}`; } return place.length === 1 ? faceOf(on(m3, AXIS[place])) : nameOf(on(m3, corner(place))); };
 export const carried = (marks, m) => marks.map(x => (x.place ? { ...x, place: gone(x.place, m) } : x));
 /** A movement in words, for "I'm lost". */
-export const called = m => (m.kind === 'all' ? 'every corner was twisted half a click' : m.kind === 'hold' ? (m.what === 'UR' ? 'the turn to the left' : 'the whole puzzle was turned') : { "URF'": 'Right down', URF: 'Right up', ULF: 'Left down', "ULF'": 'Left up', URB: 'Up', "URB'": 'Down' }[m.what] || 'a twist');
+export const called = m => (m.kind === 'all' ? `every corner was twisted ${m.what < 0 ? 'back ' : ''}half a click` : m.kind === 'hold' ? (m.what === 'UR' ? 'the turn to the left' : 'the whole puzzle was turned') : { "URF'": 'Right down', URF: 'Right up', ULF: 'Left down', "ULF'": 'Left up', URB: 'Up', "URB'": 'Down' }[m.what] || 'a twist');
 /** A movement of Step 3 in the title. */
 const called3 = a => (a.turn ? a.say : 'Twist');
 export const Big = t => t[0].toUpperCase() + t.slice(1);
@@ -98,7 +98,7 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
     const see = look(run.slice(4).reduce((c, m) => move(c, m).next, cube)), then = next('stars', see, null), same = then.do !== 'done' && then.wrong.length === n;      // the count stays: one that was at home had to leave it
     const turned = now.map(m => (m.place ? spot(gone(m.place, run[4])) : m));
     step({ title: 'Half way round', part: title, acts: [{ move: run[4], say: SAY.halfround }], before: now, marks: turned, faces: ['B'], wait: slow });
-    step({ title: called(four[0]), sequence: four.map(called), part: title, acts: [...why(SAY.again), ...run.slice(5).map(m => ({ move: m, say: SAY.go[m.what] })), name === 'two-opposite' ? SAY.all3 : SAY.athome(colour), ...(same ? [SAY.left] : [])], before: turned, marks: turned, faces: ['B'], wait: slow });
+    step({ title: called(four[0]), sequence: four.map(called), part: title, acts: [...why(SAY.again), ...run.slice(5).map(m => ({ move: m, say: SAY.go[m.what] })), name === 'two-opposite' ? SAY.all3 : SAY.athome(colour), ...(same ? [SAY.leftHome] : [])], before: turned, marks: turned, faces: ['B'], wait: slow });
   }
   // ---- Step 3: one answer of the engine: a leaf from an opposite corner, a leaf at its own corner in the wrong place, or the last three leaves of a corner
   function leaves(hit) {
@@ -118,7 +118,7 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
     }
     const row = long || round3 ? run : turns, end = rightLeaves(look(row.reduce((c, a) => move(c, a.m).next, cube))).length - was, last = 'DRF:R', gapNow = { elevator: 'ULF:U' }[hit.case];
     const marksOf = a => (round3 ? mine : a.say === 'Down' ? [...(hit.case === 'short' ? [spot(last)] : []), ...mine] : a.say === 'into the gap' ? [spot(gapNow), ...mine] : seen);
-    step({ title: called3(row[0]), sequence: row.map(called3), arrows: true, part: title, acts: [...(round3 ? tell(L.against[hit.clockwise ? 1 : 0]) : []), ...row.map(a => ({ move: a.m, say: said(a), marks: marksOf(a) })), round3 ? L.home : A.home(...two), ...(!round3 && end > 1 ? [A.more[end - 1]] : end < 1 ? [A.left] : [])], before: long && !round3 ? seen : now, marks: round3 ? mine : [spot(last), ...mine], faces: floats(cube), then: round3 ? floats(after(row)) : [], colour3, wait: slow });
+    step({ title: called3(row[0]), sequence: row.map((a, i) => (round3 && i % 2 ? 'twist' : called3(a))), arrows: true, part: title, acts: [...(round3 ? tell(L.against[hit.clockwise ? 1 : 0]) : []), ...row.map(a => ({ move: a.m, say: said(a), marks: marksOf(a) })), round3 ? L.home : A.home(...two), ...(!round3 && end > 1 ? [A.more[end - 1]] : end < 1 ? [A.left] : [])], before: long && !round3 ? seen : now, marks: round3 ? mine : [spot(last), ...mine], faces: floats(cube), then: round3 ? floats(after(row)) : [], colour3, wait: slow });
   }
   // ---- The end: every corner back half a click; before it one more click for those that would close with the wrong colours
   function close() {

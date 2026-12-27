@@ -48,7 +48,7 @@ export const SAY = {
   go: { "URF'": 'Right down.', ULF: 'Left down.', URF: 'Right up.', "ULF'": 'Left up.' },
   halfround: 'Turn the whole puzzle half way round. The top stays on top.',
   again: 'Now the same four moves again.',
-  athome: c => `The ${NAMES[c]} star is at home.`, all3: 'All three are at home.', left: 'Another star had to leave its home. The next run brings it back too.',
+  athome: c => `The ${NAMES[c]} star is at home.`, all3: 'All three are at home.', leftHome: 'Another star had to leave its home. The next run brings it back too.',
   // the leaves
   leaf: {
     aim: 'The goal: every corner has its own 3 leaves, each in its right place.', each: 'A leaf lies between two faces of its corner and shows their two colours.', still: 'The corners and the stars stay where they are.',
@@ -79,7 +79,7 @@ export const SAY = {
       Up: 'Up: turn the top back right corner, one click clockwise.', Down: 'Down: turn the top back right corner back.', home: 'All three leaves are in their places.',
     },
   },
-  end: { wrong: 'Now every corner goes back half a click. Some would close with the wrong colours: first one more click for each of them.', click: { 1: 'This corner: one click clockwise.', 2: 'This corner: one click anticlockwise.' }, back: 'Twist every corner half a click back, all anticlockwise.', solved: 'The cube is solved!' },
+  end: { wrong: 'Now every corner goes back half a click. Some would close with the wrong colours: first one more click for each of them.', click: { 1: 'This corner: one click clockwise.', 2: 'This corner: one click anticlockwise.' }, back: 'Twist every corner half a click back, all clockwise.', solved: 'The cube is solved!' },
   over: { corners: 'Step 1 is done.', stars: 'Step 2 is done.', leaves: 'Step 3 is done.' },
   no: 'The guide has no answer for this cube.',
 };
