@@ -538,6 +538,17 @@ def _():
         assert step3(step2(st))[(U, U)] == U
 
 
+@check("Step 4 begins with 4, 1 or 0 of the side centres right, never 2 or 3; all four right = solved (all 540 cases)")
+def _():
+    seen = set()
+    for st in white_face_states():
+        t = step3(step2(st))
+        n = sum(t[(f, f)] == f_colour(t, f) for f in (F, R_, B, L_))
+        assert (n == 4) == is_solved(t)
+        seen.add(n)
+    assert seen == {0, 1, 4}
+
+
 @check("Step 4: none of the 4 side centres right -> lay it on its side, star -> exactly one right; one right -> "
        "turn it to the right, lay it on its side (it goes to the bottom), turn half round if the top centre "
        "belongs at the back, star -> solved (all 540 cases)")
@@ -546,6 +557,26 @@ def _():
         log = []
         assert is_solved(step4(step3(step2(st)), log))
         assert log.count("star") <= 1 and log.count("none") <= 1
+
+
+@check("Step 4, one right, laid on its side: the top centre has the colour of the front, or has it after half round; "
+       "none right: after the star, tipping the top to the right again stands it up, white at the bottom, one right")
+def _():
+    sides = (F, R_, B, L_)
+    for st in white_face_states():
+        t = step3(step2(st))
+        right = [f for f in sides if t[(f, f)] == f_colour(t, f)]
+        if not right:
+            for h in TURNS:
+                up = run(f"side {STAR} side", held(t, h))
+                assert up[(D, D)] == D and up[(U, U)] == U
+                assert sum(up[(f, f)] == f_colour(up, f) for f in sides) == 1
+        if len(right) == 1:
+            t = next(x for x in (held(t, h) for h in TURNS) if x[(R_, R_)] == f_colour(x, R_))
+            t = run("side", t)
+            if t[(U, U)] != f_colour(t, F):
+                t = run("y2", t)
+            assert t[(U, U)] == f_colour(t, F) and is_solved(run(STAR, t))
 
 
 @check("the whole method solves 500 random scrambles")

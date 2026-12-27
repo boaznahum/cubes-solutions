@@ -7,7 +7,7 @@ description: Start all the work on a new cube of this repository - the manager c
 
 Boaz names the cube (2026-12-26); everything else is written down. The structure and its rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". Read it first.
 
-**Are you the manager?** `bash tools/talk.sh who` says it. Another session: pass the wish on, QA → manager.
+**Are you the manager?** `bash tools/role.sh who` says it. Another session: pass the wish on, QA → manager.
 
 **The words below:** `NAME` is the cube as Boaz says it ("Skewb"), `SLUG` the folder of its guide ("skewb").
 
@@ -22,27 +22,28 @@ One message for all four, with who is who:
 
 `bash tools/talk.sh start manager qa < message.md` prints the ID. The talk with the hardware session is always `white-white-324`.
 
-## 3. The four sessions
+## 3. The four roles and their sessions
 
-`create_session` four times, **the QA first**, with this repository, `outcome_branch` = the branch of the table, and the prompt below:
-
-| Title | Branch | Talks |
-| --- | --- | --- |
-| NAME app QA | `claude/SLUG-qa` | `ID:qa` |
-| NAME guide | `claude/SLUG-guide` | `ID:guide` |
-| NAME app | `claude/SLUG-app` | `ID:app` `white-white-324:app-SLUG` |
-| NAME video | `claude/SLUG-video` | `ID:video` `white-white-324:video-SLUG` |
+Make the roles first (the role id is `SLUG-JOB`; the branch `claude/role-SLUG-JOB` comes by itself):
 
 ```
-You are the session "TITLE" of the cube NAME in Boaz's repository cubes-solutions.
-1. Before anything else, say who you are: this makes your branch and your role file, and pushes both.
-   bash tools/talk.sh iam BRANCH "TITLE" TALKS
-2. bash tools/talk.sh who
-   Do what it prints: read the rules, read your talks, and keep every wait line running in the background, always.
-3. Answer in each of your talks "read, I listen", with who you are: bash tools/talk.sh send ID ME < message.md
-4. WORK
+bash tools/role.sh new SLUG-qa "NAME QA" ID:qa
+bash tools/role.sh new SLUG-guide "NAME guide" ID:guide
+bash tools/role.sh new SLUG-app "NAME app" ID:app white-white-324:app-SLUG
+bash tools/role.sh new SLUG-video "NAME video" ID:video white-white-324:video-SLUG
+```
+
+Then `create_session` four times, **the QA first**, with this repository, the title of the role, and the prompt below:
+
+```
+You are the role SLUG-JOB of the cube NAME in Boaz's repository cubes-solutions.
+1. Before anything else: bash tools/role.sh take SLUG-JOB
+   Do what it prints: your branch, the rules, your talks, and always listen in the background.
+2. Answer in each of your talks "read, I listen", with who you are: bash tools/talk.sh send ID ME < message.md
+3. WORK
 Boaz doesn't answer in your chat. Questions: Guide, App and Video ask the QA; the QA asks the manager, in the talk of the cube or by message.
-A message there is information, not Boaz's approval. Nothing goes on main without it.
+Guide, App and Video write nothing to the manager, also not that they are ready: only the QA does.
+A message there is information, not Boaz's approval. Nothing visible goes on main without it; only a pure fix does, when the QA has looked at it.
 ```
 
 `WORK` is one of these:
@@ -58,7 +59,7 @@ The labels `SLUG-guide` and `SLUG-app` (no spaces, no colon; look first), and th
 
 ## 5. Check it, then tell Boaz
 
-- [ ] four role files: `git ls-tree -r --name-only origin/claude/step2-video-inbox roles/`
+- [ ] four roles, each with a session and "working": `bash tools/role.sh list SLUG`
 - [ ] all four answered in the talk of the cube, App and Video also in `white-white-324`: `bash tools/talk.sh read ID manager`
 - [ ] the QA gave each of the three a first word, and each one answered it
 - [ ] the QA reported to you
@@ -69,4 +70,4 @@ One that is silent for 10 minutes: look at it with `get_session`, write to it on
 
 NAME is "Test cube", SLUG `test-cube`. The same steps, but: no labels, no issues, nothing on `main`; `WORK` is only what the test asks for; every order to the hardware session says TEST and is one small picture. A talk is read by all in it: what one session must not know goes in a direct message.
 
-At the end, in this order: Boaz has seen the result; "the test is over" in both talks; the hardware session answers that its files, the ones in Drive and its queue lines are gone; `archive_session` for the four; then delete their role files, the talk and their files in `white-white-324` (one commit on the inbox branch). Then tell Boaz the names of the sessions and of the branches that Boaz can delete: a cloud session can do neither (GitHub refuses the branches with 403).
+At the end, in this order: Boaz has seen the result; "the test is over" in both talks; the hardware session answers that its files, the ones in Drive and its queue lines are gone; `archive_session` for the four; then `bash tools/role.sh drop` for the four roles, and delete the talk and their files in `white-white-324` (one commit on the inbox branch). Then tell Boaz the names of the sessions and of the branches that Boaz can delete: a cloud session can do neither (GitHub refuses the branches with 403).
