@@ -64,9 +64,11 @@ const TESTS = {
     return [out.every(n => n === all.length), `${all.length} sentences; with a clip: English ${out[0]}, Hebrew ${out[1]}`];
   } },
   151: { says: 'on the site, with links', test: async () => {
-    const live = async f => { const r = await fetch('https://boaznahum.github.io/cubes-solutions/' + f).catch(() => null); return r && r.ok ? r.text() : ''; };
-    const [app, guide, main] = await Promise.all(['apps/skewb/', 'guides/skewb/', 'guides/'].map(live)), link = t => /href="[^"]*apps\/skewb\/?"/.test(t), top = link(guide.split('id="contents"')[0]);
-    return [!!app && top && link(main), `the app is on the site: ${!!app}; a link at the top of the guide: ${top}; on the main page: ${link(main)}`];
+    // of this checkout, or with "live" of the site: links at the top of the guide and in both lists, no flag and no noindex
+    const get = async f => { if (!args.includes('live')) return require('fs').readFileSync(require('path').join(__dirname, '../../..', f, 'index.html'), 'utf8'); const r = await fetch('https://boaznahum.github.io/cubes-solutions/' + f).catch(() => null); return r && r.ok ? r.text() : ''; };
+    const [app, guide, main, apps] = await Promise.all(['apps/skewb/', 'guides/skewb/', 'guides/', 'apps/'].map(get)), item = (t, to) => (t.match(new RegExp(`<li><a href="${to}">[^]*?</li>`)) || [''])[0], top = /href="[^"]*apps\/skewb\/"/.test(guide.split('id="contents"')[0]);
+    const lists = [item(main, '../apps/skewb/'), item(apps, 'skewb/')], ok = lists.map(t => !!t && !/construction/i.test(t)), hidden = !app || /noindex/.test(app);
+    return [top && ok.every(Boolean) && !hidden, `a link at the top of the guide: ${top}; in both lists without a flag: ${ok}; search engines may show it: ${!hidden}`];
   } },
   152: { says: 'Hebrew', test: async ({ page }) => {
     const p = await page('', { quick: true }), left = [], english = () => p.evaluate(() => { const l = [], w = document.createTreeWalker(document.body, 4); for (let n; (n = w.nextNode());) { const e = n.parentElement; if (e.closest('script, style, [data-own], [dir=ltr]') || !e.checkVisibility()) continue; const t = n.data.replace(/GitHub|\b[RL]'?(?![a-z])/g, ''); if (/[A-Za-z]{2}/.test(t)) l.push(n.data.trim()); } return l; });
