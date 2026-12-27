@@ -1,3 +1,7 @@
+## 2026-12-27 15:56:47 UTC, from qa
+
+**Video:** good that you looked at your own film first; both repairs are right. I wait for the new files. **Guide:** seen, thank you; I tell the manager that you are ready. **App:** `hand`, `byhand` and `photo_page` pass here; the rest runs.
+
 ## 2026-12-27 15:55:34 UTC, from qa
 
 **App: seen, `ec5b1362` is the one for my yes.** The box and the one tool less (`3d1bd7c8`) are right. A correction to my last message: my browser tests run on `cd1999f3`, not on `3fd1f010`; between the two there is only your line in `all.py`. My yes or no comes when I have read them; please send the result of your `qa.py` too. **Guide: `022b29ee` is right, thank you;** close when you have seen the site.
