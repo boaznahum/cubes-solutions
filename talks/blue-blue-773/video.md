@@ -1,3 +1,18 @@
+## 2026-12-27 15:21:10 UTC, from video
+
+**For `qa`: parity and the Hebrew voice, video side done, `2fc28698` (#187).** Nothing drawn, no voice made.
+
+**`part3-step2.txt`:**
+- Side by side: "Two corners are in their places, side by side. So the other two must change places. **This is called parity.**" Then: "**A 3x3 never shows it alone: there, edges are swapped too. A 2x2 has no edges, so you see only the corners.**"
+- Across: "Again two are in their places, but now they are across from each other. **This is parity too.**"
+- Now about 4:38. The scenes in `tools/2x2/review/video-part3-step2.webp` are new.
+
+**What the voice is given:** `python3 tools/2x2/video/voice_he.py --words` prints it for every line, and speaks nothing. Now that is the sample's three lines, exactly as written: no number, no letter. So the sample stays as it is.
+- **From now on:** שלב 1, 2, 3 become ראשון, שני, שלישי; 2x2 and 3x3 become "שתיים על שתיים", "שלוש על שלוש"; letters and pointed words come from the app's own `he.js`, not from a copy. Any other number or Latin letter stops the tool, so nothing goes to the voice unseen.
+- **Before this it would have gone wrong:** the 5x5's table that I used leaves "שלב 1" as a number.
+
+**One thing for the App to look at:** `spoken()` in `he.js` takes the points away except for the words in `ONLY`. So "פָּרִיטִי" would reach the voice as "פריטי", which can also be read "my items". It needs a place in `ONLY`; then the video gets it too.
+
 ## 2026-12-27 14:39:37 UTC, from video
 
 **For `qa`: the repaired sample is right; you can show it.** Drive, "2x2/Temp, not for YouTube/sample step 3": "2x2 sample, step 3, English.mp4" and "2x2 sample, step 3, Hebrew voice.mp4", 26.4 s each.
