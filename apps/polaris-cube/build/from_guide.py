@@ -113,6 +113,7 @@ def shape():
     graph = bpy.context.evaluated_depsgraph_get()
     ball = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.parent and o not in made.values()]
     assert len(ball) == 1, ball                                 # nothing else in the picture that the app doesn't know
+    beside = lambda o: 0 if o.parent is made[FIRST["leaf"]] else next(k for k in range(3) if np.allclose(P.spin((1, 1, 1), 120 * k) @ (0, 0, 1), model.AXIS[o["leaf"]]))      # noqa: E731   the leaf at this strip, counted from the stored one anticlockwise round the corner
     out = {}
     for kind, q in FIRST.items():
         seen, points, index = {}, [], []
@@ -120,7 +121,7 @@ def shape():
         for o in [made[q], *made[q].children_recursive]:
             mesh = o.evaluated_get(graph).to_mesh()
             mesh.calc_loop_triangles()
-            part = [paint.index(m.name.removesuffix(" dark")) + 3 * m.name.endswith(" dark") if m else None for m in o.data.materials]      # a child has one of the colours of its piece, or its dark shade: 3 more; a cut leaves an empty place in the list, which no triangle may use
+            part = [paint.index(m.name.removesuffix(" dark")) + (3 + 3 * beside(o) if m.name.endswith(" dark") else 0) if m else None for m in o.data.materials]      # a child has one of the colours of its piece, or its dark shade; a cut leaves an empty place in the list, which no triangle may use
             for t in mesh.loop_triangles:
                 for loop, v in zip(t.loops, t.vertices):
                     p, n = mesh.vertices[v].co, mesh.corner_normals[loop].vector
@@ -137,7 +138,7 @@ def shape():
         out[kind] = f"  {kind}: {{\n    points: '{code(data)}',\n    triangles: '{code(np.array(index, '<u2'))}',\n  }},\n"
         print(f"{kind}: {len(points)} points, {len(index) // 3} triangles")
     return (f"// Made by build/from_guide.py --shape from the guide's real3d.py ({stamp()}). Don't change it by hand.\n"
-            "// A point: four whole numbers of 2 bytes (right, up, front, each 32000 for 1; number of the coloured face, 3 more for its dark shade), then its normal, 4 of 1 byte (127 for 1). inside: how big the dark ball is.\n"
+            "// A point: four whole numbers of 2 bytes (right, up, front, each 32000 for 1; number of the coloured face; 3 and more: a dark strip in a hairline, 3 + 3 x its number of the leaf + the coloured face), then its normal, 4 of 1 byte (127 for 1). inside: how big the dark ball is.\n"
             f"export const SHAPE = {{\n{''.join(out.values())}  inside: {number(ball[0].dimensions[0] / 2)},\n}};\n")
 
 

@@ -23,13 +23,13 @@ const SHADOW = [`#version 300 es
 in vec4 at; uniform mat3 pose[${MOST}], from; void main() { vec3 p = from * (pose[gl_InstanceID] * at.xyz); gl_Position = vec4(p.xy / ${REACH}, -p.z / ${REACH}, 1.); }`, `#version 300 es
 void main() {}`];
 const PICTURE = [`#version 300 es
-in vec4 at, normal; uniform mat3 pose[${MOST}], cam; uniform vec4 view; uniform vec3 lamp[4], paint[${MOST * 3}]; out vec3 N, P, L0, L1, L2, L3; flat out vec3 colour;
+in vec4 at, normal; uniform mat3 pose[${MOST}], cam; uniform vec4 view; uniform vec3 lamp[4], paint[${MOST * 3}]; uniform int together[${MOST}]; out vec3 N, P, L0, L1, L2, L3; flat out vec3 colour;
 // The light of a square lamp on a point, for every direction that the surface can have: its product with the normal is the light.
 vec3 light(vec3 p, vec3 n) { vec3 u = abs(n.y) > .5 ? vec3(1., 0., 0.) : vec3(0., 1., 0.), w = cross(n, u), sum = vec3(0.); vec3 c[4] = vec3[4](u + w, w - u, -u - w, u - w);
   for (int i = 0; i < 4; i++) { vec3 a = normalize(n * ${FAR}. + c[i] * ${HALF}. - p), b = normalize(n * ${FAR}. + c[(i + 1) % 4] * ${HALF}. - p); sum += normalize(cross(a, b)) * acos(clamp(dot(a, b), -1., 1.)); }
   return sum / 6.2831853; }
-void main() { mat3 m = pose[gl_InstanceID]; vec3 p = m * at.xyz; P = p; N = m * normal.xyz; int c = int(at.w * 32000. + .5); colour = paint[gl_InstanceID * 3 + c % 3] * (c > 2 ? .25 : 1.); L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]); L3 = light(p, lamp[3]);
-  vec3 q = cam * p; gl_Position = vec4(q.xy * view.xy + view.zw, -q.z * .2, 1.); }`, `#version 300 es
+void main() { mat3 m = pose[gl_InstanceID]; vec3 p = m * at.xyz; P = p; N = m * normal.xyz; int c = int(at.w * 32767. + .5); bool strip = c > 2; colour = paint[gl_InstanceID * 3 + c % 3] * (strip ? .25 : 1.); L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]); L3 = light(p, lamp[3]);
+  vec3 q = cam * p; gl_Position = vec4(q.xy * view.xy + view.zw, -q.z * .2, 1.); if (strip && (together[gl_InstanceID] >> (c / 3 - 1) & 1) == 0) gl_Position = vec4(2., 2., 2., 1.); }`, `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 N, P, L0, L1, L2, L3; flat in vec3 colour; uniform vec3 eye, lamp[4]; uniform vec4 power; uniform float alpha, sky; uniform mat3 from[${DIRS}]; uniform sampler2DShadow depth; out vec4 result;
 const int LAMP[${LAMP.length}] = int[](${LAMP});
@@ -66,7 +66,7 @@ function ball(r, m = 48, n = 24) {
 /** The matrix to look from a direction: rows right, up, towards the lamp. */
 const lookFrom = d => { const z = unit(d), x = unit(cross(Math.abs(z[1]) < .9 ? [0, 1, 0] : [1, 0, 0], z)); return [...x, ...cross(z, x), ...z]; };
 
-const KINDS = ['star', 'corner', 'leaf'], OF = Object.fromEntries(KINDS.map(k => [k, PIECES.filter(q => q.startsWith(k + ':'))])), SHORT = 32767 / 32000;      // a stored 32000 is 1
+const KINDS = ['star', 'corner', 'leaf'], OF = Object.fromEntries(KINDS.map(k => [k, PIECES.filter(q => q.startsWith(k + ':'))])), SHORT = 32767 / 32000, SIDES_OF = [0, 120, 240].map(d => spin([1, 1, 1], d));      // a stored 32000 is 1; SIDES_OF: the three leaves of a corner, from the stored one
 let shared = null;
 class Scene {
   constructor() {
@@ -80,7 +80,7 @@ class Scene {
       g.bindAttribLocation(p, 0, 'at'); g.bindAttribLocation(p, 1, 'normal'); g.linkProgram(p);
       return { p, ...Object.fromEntries(names.map(n => [n, g.getUniformLocation(p, n)])) };
     };
-    this.shadow = program(SHADOW, ['pose', 'from']); this.picture = program(PICTURE, ['pose', 'cam', 'view', 'lamp', 'paint', 'eye', 'power', 'alpha', 'sky', 'from', 'depth']);
+    this.shadow = program(SHADOW, ['pose', 'from']); this.picture = program(PICTURE, ['pose', 'cam', 'view', 'lamp', 'paint', 'together', 'eye', 'power', 'alpha', 'sky', 'from', 'depth']);
     this.mesh = {};
     for (const [name, [points, index]] of Object.entries({ ...Object.fromEntries(Object.entries(SHAPE).filter(([, s]) => s.points).map(([k, s]) => [k, [bytes(s.points), new Uint16Array(bytes(s.triangles).buffer)]])), core: ball(SHAPE.inside) })) {
       const a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, points, g.STATIC_DRAW);
@@ -93,10 +93,16 @@ class Scene {
     this.small = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, this.small); g.framebufferTexture2D(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.TEXTURE_2D, this.depth, 0); g.drawBuffers([g.NONE]);
     g.enable(g.DEPTH_TEST); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
   }
+  /** The dark strips in the hairlines: only where a leaf and a corner lie side by side now, whichever they are; apart from each other their sides have one colour (as pose() in real3d.py). For each corner three bits, for each leaf one. */
+  strips() {
+    const at = k => OF[k].map((_, i) => [...this.placed[k].subarray(i * 9, i * 9 + 9)].map(v => v / SHORT)), corners = at('corner'), leaves = at('leaf'), out = { star: [0], corner: corners.map(() => 0), leaf: leaves.map(() => 0) };
+    corners.forEach((c, i) => { const inv = [0, 3, 6, 1, 4, 7, 2, 5, 8].map(j => c[j]); leaves.forEach((l, j) => { const m = times(inv, l); SIDES_OF.forEach((s, k) => { if (s.reduce((a, v, n) => a + v * m[n], 0) > 1 + 2 * Math.cos(1.5 * Math.PI / 180)) { out.corner[i] |= 1 << k; out.leaf[j] = 1; } }); }); });
+    return out;
+  }
   /** All pieces of one kind at once. poses: their matrices one after the other; colours: three for each piece */
-  put(p, name, poses, colours) {
+  put(p, name, poses, colours, together) {
     const { g } = this, [a, n] = this.mesh[name];
-    g.uniformMatrix3fv(p.pose, true, poses); if (colours) g.uniform3fv(p.paint, colours);
+    g.uniformMatrix3fv(p.pose, true, poses); if (colours) g.uniform3fv(p.paint, colours); if (together) g.uniform1iv(p.together, together);
     g.bindVertexArray(a); g.drawElementsInstanced(g.TRIANGLES, n, g.UNSIGNED_SHORT, 0, poses.length / 9);
   }
   /** Lamps before the three faces of the hold that this camera sees; then all their small pictures. pose: {piece: matrix}. */
@@ -126,7 +132,7 @@ export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false
   g.useProgram(p.p); g.uniformMatrix3fv(p.cam, true, cam); g.uniform4fv(p.view, S.view); g.uniform3fv(p.lamp, S.lamps.flat()); g.uniform3fv(p.eye, S.eye); g.uniform1f(p.alpha, 1);
   g.uniform4fv(p.power, GUIDE.light.watts.map((v, i) => (i === 3 && S.lamps.indexOf(AXIS.D) < 3 ? 0 : v)).map(v => v / (Math.PI * 4 * HALF * HALF))); g.uniform1f(p.sky, GUIDE.light.sky); g.uniformMatrix3fv(p.from, true, S.from.flat()); g.uniform1i(p.depth, 0);
   S.put(p, 'core', ONE.map(v => v * SHORT), [LIN.dark, LIN.dark, LIN.dark].flat());
-  for (const k of KINDS) S.put(p, k, S.placed[k], OF[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => (grey(q) ? LIN.grey : pale(q) ? PALE[c] : LIN[c]))));
+  const strips = S.strips(); for (const k of KINDS) S.put(p, k, S.placed[k], OF[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => (grey(q) ? LIN.grey : pale(q) ? PALE[c] : LIN[c]))), strips[k]);
   const o = canvas.getContext('2d'); o.clearRect(0, 0, w, h); o.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
   return true;
 }
