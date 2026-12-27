@@ -204,6 +204,9 @@ def page(links):
     n = {s: every.count(s) for s in WORD}
     board = "".join(f"<h3>{e(c)}</h3><div class='four'>{''.join(sticker(r, c, *cell) for r, cell in zip(ROLES, cells))}</div>"
                     for c, cells in ROWS.items())
+    # the two machines that draw the videos (Boaz, 2026-12-27: "also the status of the two hardware")
+    machines = {"Home computer": "Home", "Google (reserve)": "Google"}
+    board += f"<h3>Hardware</h3><div class='four'>{''.join(sticker(machines[o[0]], 'Hardware', *o[1:]) for o in OTHERS if o[0] in machines)}</div>"
     lists = "".join(f"<section><h2>{e(c)}</h2><ul>{''.join(row(r, *cell) for r, cell in zip(ROLES, cells))}</ul></section>"
                     for c, cells in ROWS.items())
     lists += f"<section><h2>For all cubes</h2><ul>{''.join(row(*o) for o in OTHERS)}</ul></section>"
