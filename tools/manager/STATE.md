@@ -38,7 +38,7 @@ New sessions start with `effort: "medium"`; the manager is on high (`/effort hig
 
 ## Where things stand, 2026-12-27, 16:25 UTC
 
-The queue itself is in `QUESTIONS.md`: 6 notifications, 7 questions, 1 task, nothing pending.
+The queue itself is in `QUESTIONS.md`.
 
 - **Tokens are short.** The week was 52% used at 16:09 UTC and begins anew on Friday, 1 January, 21:00 Boaz's time; at that pace it is full about Tuesday midday. Boaz said "Don't switch" to pausing a cube (16:01). The biggest user was the manager's own long chat (about a third), so Boaz starts a new one.
 - **3x3:** guide and app 1.18 live: Boaz's GAN, a cube entered by hand (#185, #186, #190, #196). All English videos with the GAN are ready (#110; "3x3 GAN 0" = the full one, 1 to 7, on the page and in the queue), the thumbnails too. The whole 3x3 is archived since 17:34 UTC, every role free, nothing off main. Open the QA again: after Boaz's word on the videos, or the review of the Hebrew ones (they still show the old cube).
