@@ -4,7 +4,7 @@
 
 | Part | State |
 | --- | --- |
-| Shape, colours, lamps, sequences and texts from the guide's files (`build/from_guide.py`) | done, from `real3d.py` of da0951c6 |
+| Shape, colours, lamps, sequences and texts from the guide's files (`build/from_guide.py`) | done, from `real3d.py` of 6593f15 |
 | The live drawing (`src/render.js`), beside Blender's pictures (`test/look.cjs`) | done |
 | The page: menu, "About" (its photos sentence goes with #180, later), the cube and its buttons, a finger turns the whole cube | done |
 | What the buttons do (`src/live.js`): turns, twists, undo, reset, scramble; every tap is played | done |
@@ -12,9 +12,11 @@
 | A solver for tests only (`test/solver.py`), and every position against `model.py` (`test/states.py`) | done |
 | The sequences with <<, Next, >> (`src/player.js`) | the buttons' logic is done; waits for the guide |
 
-**On `main` only after the QA's word.** What isn't there yet has no button.
+What isn't there yet has no button.
 
 **What the app itself assumes about the puzzle:** there are stars, corners and leaves (6, 8, 24); the pieces of one kind have the same shape; the half click is 60 degrees and a click 120 (`step()` in `src/cube.js`); all 8 corners are twisted before a turn; a dark ball is in the middle. Everything else is read from the guide's and the clips' files, so a better model needs only `python3 build/from_guide.py --shape`.
+
+**Part 1 is live** (0.1, 2026-12-27). **Part 2, the guide's steps: the plan is in [#154](https://github.com/boaznahum/cubes-solutions/issues/154#issuecomment-8121431840).** Nothing of it is built before Boaz has approved the guide.
 
 ## Tests
 
