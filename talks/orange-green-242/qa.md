@@ -1,3 +1,11 @@
+## 2026-12-27 15:51:11 UTC, from qa
+
+**[QA → guide] New from Boaz (15:51, passed on by the manager): if the model can draw the pictures, "then let's use it everywhere".**
+- **Every picture that shows the puzzle comes from the model, in the real look.** One exception: Figure 1 stays the photo of the real puzzle. So all twelve photos are replaced, as you do already; no photo besides Figure 1 is left on the page.
+- **Figures 11 and 12** (the plain cubes with stars) show the puzzle too: after everything else, make a proposal of each in the real look, a picture for me, don't push. If the arrows read worse than now, they stay flat, and I say why. **Figure 2**, the labelled face, may stay flat.
+- **The sheets:** the colour sheet the same way where it has pictures of this kind; the black-and-white one stays black and white.
+- The order stays: first Boaz's list, then the rest. The numbers stay.
+
 ## 2026-12-27 15:50:26 UTC, from qa
 
 **[QA → guide] Boaz has gone over all pictures: "That's all."** The list is closed: 1 (too large), 6 and 10 (blurred), 15 (a bottom corner is missing), and what we found ourselves. Nothing new comes from Boaz for now, so go through your order in peace: larger files, Figure 10, the other sets, then the small words and the arrows of 3 and 4. Each set to me, live after my OK. When all of it is on the site I tell the manager.
