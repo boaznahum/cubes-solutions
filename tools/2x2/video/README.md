@@ -2,7 +2,16 @@
 
 The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/video/README.md); Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md).
 
-**Status (2026-12-27, #167):** Boaz said yes to the sample. All four parts are made in English and are in Drive, "2x2/Temp, not for YouTube"; the QA looks at them. No Hebrew voice yet: `hebrew.txt` is a draft, and the films leave room for it (`room hebrew`). Nothing goes to YouTube.
+**Status (2026-12-27, #167):** Boaz said yes to the sample. All four parts are made, **English only**, in Drive, "2x2/Temp, not for YouTube". Parts 1 and 3 are approved by the QA; parts 2 and 4 were joined again (a lone move stands beside the floating bottom) and are with the QA. Then Boaz looks. Nothing goes to YouTube.
+
+| Part | Length |
+|---|---|
+| 1, the story | 2:09 |
+| 2, step 1 | 4:17 |
+| 3, step 2 | 4:52 |
+| 4, step 3 | 2:34 |
+
+Still to do: the Hebrew voice (`hebrew.txt` is a draft that nobody has gone over; the films leave room for it, `room hebrew`), titles, thumbnails, the full video.
 
 | Script | What it is |
 |---|---|
