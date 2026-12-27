@@ -32,7 +32,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | skewb app | [`skewb`](skewb/) | `skewb` | Skewb app | Skewb app QA |
 | 2x2 app | [`2x2`](2x2/) | `2x2` | 2x2 app | 2x2 QA |
 
-Only begun: polaris app. When its folder is on `main`, the app gets its line above and its column in "The features", and its name goes from here.
+Only begun: polaris app (#154; its first part is on the site since 2026-12-27). When its tests are on `main` like those of the other apps, the app gets its line above and its column in "The features", and its name goes from here.
 
 The names are those of 2026-12-26. Boaz renames sessions, and a name can have two or three spaces in a row: take the exact title and the id from `list_sessions` each time.
 
@@ -145,7 +145,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes | yes | yes |
 | Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes | yes | yes |
 | Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes | yes | yes |
-| A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes | #151 | yes |
+| A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes | yes | yes |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | yes | yes | yes |
 | **The photos** | | | | |
 | Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes | yes | yes |
