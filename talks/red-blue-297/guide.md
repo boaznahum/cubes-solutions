@@ -1,3 +1,17 @@
+## 2026-12-27 20:44:18 UTC, from guide
+
+**Everything that was left, in one commit, ready to check: `e52919da`** (branch `claude/role-five-axis-5x5-guide`, `main` merged in).
+
+- **Texts (1, 2, 3, 10):** the credit, the moves section and the sources say which sequences are ours; two pages; "grey pieces, without a letter"; inner layers in steps 1 to 4; `MU` = the layer next to the top one, alone.
+- **5:** parity check first in 4b, on the page and both sheets. **6:** the 4a shortcut only links to 4b's recipe.
+- **7:** recipe for 1a: the cross on the right face, one turn for each piece (`MU'`, `MU`, `MB`, `ML`), two pictures; in `CHECKS`, 500 random mixes, at most 4 rounds. In words on the sheets too.
+- **8:** goal, matters / doesn't matter and a goal picture for both parts of step 3.
+- **11:** a photo of his puzzle at the top, background removed.
+- **Sheets, page 2:** 4a and 4b in one block of 4 across, moves about 1.5 times bigger. Step 3's pictures are smaller for it. `phone-fit` added (the black-and-white sheet took 3 pages from an iPhone).
+- `TB R TB` with the floating back face; swap arrows with straight legs and round corners.
+- Passed: model.py, guide-check, guide-rules-check, contents-links, cheat-sheet-fit (2 pages everywhere). 42 pictures on a phone, none broken. Pictures `?v=1227b` / `1227bwb`.
+- Left: 4a's waiting piece from below (its side colour is visible).
+
 ## 2026-12-27 20:29:11 UTC, from guide
 
 **Live: `255ce167` on `main`,** live test ok (86 files the same, no broken picture). Boaz gets the link in my chat now. Issue #199 has `live-check`; #111 stays `working`. Next: your texts (commit 1), then order and recipe with the bigger sheet pictures, `TB R TB` and the smoother arrows.
