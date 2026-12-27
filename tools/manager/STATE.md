@@ -58,6 +58,7 @@ The others are in the role files: `git grep "^session:" origin/claude/step2-vide
 - The test of the strongest cloud card (about $0.60, at most $1.60): Boaz has the line (`tools/cloud-hw/strong.sh`) and may run it or not. If it ran, look that it was taken away again.
 - #134: try the 3x3 cube again with the photos. #149: six photos of one scrambled Skewb.
 - The real cost on Google's bill, from 2026-12-27.
+- The reserve in Google needs `shapely` for the new Polaris pictures: Boaz runs the setup line of `FOR-BOAZ.md` once more (5 to 10 minutes, a few cents, at most about 25), only when Cloud Shell is open anyway. The computer at home has Boaz's yes for `shapely` 2.2.0 (2026-12-27).
 
 - **The phone call works** (Boaz: "I need a phone call"; test on 2026-12-27, 07:30 UTC, answered): `python3 tools/manager/call.py ring` when something is ready that Boaz waits for, beside the message in the chat; not at night, not for progress. The free account plays only Twilio's sample message; our own words need a paid account (no upgrade without Boaz's yes). Boaz wants an API key instead of the Auth Token: the same form (`request_credential`, api.twilio.com, basic: the SID with SK, and its secret), then `call.py check`.
 - **Polaris: the shape is approved** (2026-12-27, 07:01 UTC, on NEW 4, `tools/polaris-cube/review/28-NEW-4.jpg`: "yes, this is the shape of my cube"). The QA now finishes blue and white, then makes one short draft clip of a full corner turn, which I show Boaz. App (#154), more clips and the site wait for the yes to that clip.
