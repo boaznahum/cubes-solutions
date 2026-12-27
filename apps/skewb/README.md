@@ -1,6 +1,6 @@
 # Skewb: guided
 
-A web page: a scrambled or a ready Skewb, then it guides to the solved one with a realistic drawn Skewb and subtitles, in English and Hebrew. All of it runs in the browser. Not on the site yet; photos (#149) and the voice (#150) are still to come. The choices it takes: `PLAN.md`. Copied from `../beginner-3x3`, same names of files and ids.
+A web page: a scrambled or a ready Skewb, then it guides to the solved one with a realistic drawn Skewb and subtitles, in English and Hebrew. All of it runs in the browser. It reads photos of the Skewb and says every step with a recorded voice. The choices it takes: `PLAN.md`. Copied from `../beginner-3x3`, same names of files and ids.
 
 | File | What it does |
 | --- | --- |
@@ -11,20 +11,21 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `src/guide.js`, `src/way.js` | the steps for the reader, "Beginner" and "Advanced"; the change between them |
 | `src/say.js`, `src/he.js`, `src/words.js` | every sentence; its Hebrew; all other texts of the page |
 | `src/render.js`, `src/draw.js`, `src/arrows.js` | the realistic Skewb (WebGL), hidden faces, outlines, arrows |
-| `src/app.js`, `src/pace.js`, `src/voice.js`, `src/lasting.js` | the page; all its times; the voice (off until there are clips: `VOICE` in `app.js`); keeping on the private page |
+| `src/app.js`, `src/pace.js`, `src/lasting.js` | the page, with the voice of `apps/shared/voice.js` ; the times that are other than in `apps/shared/pace.js`; keeping on the private page |
 | `src/version.js` | the version, x.y: `python3 tools/app-version-check.py` |
 | `cubes.json`, `src/bank.js`, `build/bank.mjs` | the ready Skewbs; together they use all 10 cases |
 | `build/preview.py` | a copy that stands alone, to try it as a private page |
 
-## The voice (#150, prepared; no clip yet)
+## The voice (#150)
 
-When the words are accepted, in this folder:
+97 clips in each language, `voice/` and `voice/he/`: Umbriel, one for every sentence. A sentence changed or new, in this folder:
 
-1. Copy the clips that `../beginner-3x3/voice/` and `voice/he/` have already: same words, same file name (7 English, 6 Hebrew).
-2. `node build/voice_list.mjs en > LIST.txt`, then `python3 ../../tools/bandaged-5x5/video/voice_clips.py LIST.txt voice`.
-3. `node build/voice_list.mjs he > LIST.txt`, then `python3 build/voice_he_clips.py LIST.txt voice/he`. A few words get vowel points: `ONLY` in `src/he.js`.
-4. `node build/voice_list.mjs > voice/sentences.txt`, `node build/voice_list.mjs index`, `python3 build/voice_speed.py` and `... he`.
-5. `VOICE = true` in `src/app.js`, and a new version.
+1. `node build/voice_list.mjs en > LIST.txt`, then `python3 ../../tools/bandaged-5x5/video/voice_clips.py LIST.txt voice`. Only what is missing is made.
+2. `node build/voice_list.mjs he > LIST.txt`, then `python3 build/voice_he_clips.py LIST.txt voice/he`. A few words get vowel points: `ONLY` in `src/he.js`.
+3. `python3 build/voice_check.py`: every sentence has a clip, no clip is left over, silent, cut off, clipped, too fast, too high or too loud. It names old clips without a sentence: delete them. `--again` makes the wrong ones new.
+4. `python3 build/voice_listen.py`: a speech recogniser hears each English clip as its own sentence. Hebrew: only a person can say.
+5. `node build/voice_list.mjs > voice/sentences.txt`, `node build/voice_list.mjs index`, `node ../../tools/skewb/voice/sentences_page.mjs`, and a new version.
+6. `node test/real_voice.cjs`: the clips themselves, through whole Skewbs.
 
 ## Tests
 
@@ -42,6 +43,19 @@ When the words are accepted, in this folder:
 | `node build/bank.mjs check` | the ready Skewbs use every case |
 | `node test/buttons.cjs [390 760]` | ⏮ ⏭, a reload, a lost picture, Advanced, "I'm lost", My Skewbs, in a browser |
 | `node test/turns.cjs [1000] [3] [fast]` | a tap on Next every 1000 ms: is every turn drawn to its end, with 5 pictures or more? |
+| `node test/read_photos.mjs [N] [WORD] [SEED] [plastic]` | drawn photos in every light -> the faces -> the Skewb; `plastic`: a stickerless one, its corners tapped by hand. All of it: 5 minutes |
+| `node test/photo_page.cjs [OUTDIR]` | the photos in the whole page, as a reader does it, also with the four dots |
+| `node test/real_photos.mjs` | the six real photos of a solved Skewb, corners by hand, and scrambled ones made of the same real fields |
+| `node test/twice.mjs [N] [plastic]` | one face photographed twice: is it noticed? |
+| `node tools/skewb/voice/sentences_page.mjs [--check]` (from the root) | `SENTENCES.md`: every sentence of the voice, for Boaz to read; `--check`: is it still what the app says? |
+| `node test/voice_button.cjs [OUTDIR]` | the speaker at the top: every sentence, off and on, while loading, clips missing; with made-up clips |
+| `node test/one_voice.cjs` | never the phone's own voice; the list of clips never comes, or clips fail |
+| `node test/real_voice.cjs [Skewbs] [how fast]` | the recorded clips through whole Skewbs, both languages and ways |
+| `node test/legal.mjs` | can this Skewb be? |
+| `node test/real_look.cjs COMMIT OUT.png [dark]` | the drawing of an older commit above the one of now |
+| `node test/assemble.mjs` | six made-up photos -> the Skewb (`src/assemble.js`): any order, unclear colours, squares read wrong, Skewbs that can't be |
+| `python3 test/photos_model.py` | the same with photos that `guides/skewb/model.py` makes: it would show a mirrored face |
+| `node --max-old-space-size=6000 test/photo_fit.mjs 200` | how many Skewbs fit the same six photos, taken in any order (for #149) |
 | `node test/star_shot.cjs OUT.png 5` | the star algorithm on a phone: first page, half round, last page |
 | `node test/row_look.cjs OUT.png 3 5 advanced` | a film strip of one page while its turns run |
 | `node test/motion.cjs skewb 1000 [3]` | how many turns a reader sees who taps Next every 1000 ms, and the time between two pictures; also for `beginner-3x3` |

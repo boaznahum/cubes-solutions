@@ -18,4 +18,4 @@ Beginner gives the reasons and waits after each turn the first time that a case 
 
 ## Still open
 
-Photos: the shared reader (#140) and photos of a real Skewb (#130). Voice: after the words are accepted. The files `test/qa.py`, `comments.cjs`, `site.cjs`, `live.cjs`, `one_voice.cjs`, `update.cjs` are missing.
+Photos: the shared reader (#140) and photos of a real Skewb (#130). `src/assemble.js` is ready; it can take a second or more on a phone, so "Analyzing your Skewb…" must be on the screen before it begins (QA, #149). Voice: made on 2026-12-27; Boaz reviews the words when it is done.

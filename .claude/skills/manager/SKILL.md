@@ -10,7 +10,8 @@ Boaz, 2026-12-27: sessions are known by a **role id**, not by a branch, and Boaz
 First: `bash tools/role.sh who` (nothing printed = this session has no role yet) and `bash tools/role.sh list`.
 
 **What does Boaz want?** If the words say it ("you are the 3x3 QA", "end the 3x3"), don't ask. Else ask once, with buttons:
-"What shall I do?" → **Take a role** · **End the sessions of a cube** (and start them again) · **Start the sessions of a cube** · **Show all roles**
+"What shall I do?" → **Take a role** · **End the sessions of a cube** (and start them again) · **Start the sessions of a cube** · **Close idle sessions** (part F)
+"Show all roles" and "prove it" Boaz types, or you do it by yourself when it helps.
 
 ## A. Take a role (a new session, or after a clear)
 
@@ -61,3 +62,14 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 ## E. Show all roles
 
 `role.sh list` as a small table for Boaz: role, working or ready or nobody. No ids of sessions, no branches.
+
+## F. Places: only so many sessions run at once
+
+Seen on 2026-12-27: with about 20 cloud sessions open, a new one is made but not started ("its start was refused for a limit").
+
+1. **An idle session is closed, without asking Boaz** (Boaz, 2026-12-27: "shutdown any idle"). Idle: nothing in work, nothing running, it only listens or waits for an answer. Look for them before you start a team, and when a start was refused. Its memory brings it back in a minute.
+2. The message of part B, step 2, with this in front: "If something is in work or running at this moment, don't shut down: answer me in one line what it is." Only a session that is itself "ready to end" is closed; no "go" from Boaz is needed for these. Look first: the memory is there, and the branch of the role is at the commit that the memory names. Then `archive_session`, `role.sh free ID`.
+3. Stay open: you, `hw`, and the QA of each cube that is in work.
+4. **When work comes for a closed role, start it again** (part C, for that role alone) before you or its QA write to it. Tell the QA which of its team are closed: it asks you when it needs one.
+5. A session that was made but not started: don't make a second one. When there is a place, send it one message; it starts, with its first prompt.
+6. Not enough places after that: ask Boaz which cubes to work on now (Boaz, 2026-12-27: "let's choose only two cubes to work on"), and close the teams of the others with part B.
