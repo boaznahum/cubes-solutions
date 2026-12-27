@@ -31,7 +31,7 @@ outline corners
 wait 2.5
 
 title The plan
-text First the white layer, then the middle layer,|and last the yellow layer.
+text We solve one layer after the other: the first layer, the white one,|then the second layer, and the last layer, the yellow one.
 wait 4
 text First we go quickly over the main steps.|Then we go slowly through each one.
 wait 4
@@ -46,16 +46,16 @@ goal 1 step1 5
 play 1 5
 
 title Step 2: the white corners
-text Goal: the four white corners in place.|Then the whole white layer is done.
+text Goal: the four white corners in place.|Then the first layer, the white one, is done.
 goal 2 step2 5
 play 2 5
 
-title Step 3: the middle layer
+title Step 3: the second layer
 text We turn the cube over: yellow on top.|It stays that way to the end.
 wait 1.5
 play over 1
 wait 1.5
-text Goal: the four edges of the middle layer.|The white layer stays solved.
+text Goal: the four edges of the second layer.|The first layer, the white one, stays solved.
 goal 3 step3 4
 play 3 6
 

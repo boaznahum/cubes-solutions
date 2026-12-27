@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "beginner-3x3"))
+import figures as G  # noqa: E402
 import model as M  # noqa: E402
 
 W, H, FPS, SS = 1280, 720, 30, 2          # SS: drawn this much bigger, then shrunk (smooth edges)
@@ -33,6 +34,7 @@ LEFT, RIGHT = (345, 325, 66), (935, 325, 66)      # split in two: the cube, and 
 BESIDE, SMALL = (545, 325, 70), (1080, 250, 37)   # the goal shrunk, the cube beside it
 PICTURE = (985, 330, 56)                  # the guide's picture, the cube on the left
 C30 = math.cos(math.radians(30))
+FAR = G.SHADOW_D                          # how far out the shadow faces float, as in the guide's pictures
 
 CENTRES = {p for p in M.PIECES if M.kind(p) == "centre"}
 WHITE = {p for p in M.PIECES if p[1] == -1}       # by where a piece belongs: white below, yellow on top
@@ -101,8 +103,28 @@ def on_screen(v, ox, oy, s):
     return ox + (v[0] - v[2]) * C30 * s, oy + ((v[0] + v[2]) / 2 - v[1]) * s
 
 
-def cube_key(state, colour, move=None, part=0.0, new=()):
-    """All that decides how a cube looks: (stickers, turn, how far); a sticker is (place, side, colour or None, outlined)."""
+def spot(base, faces):
+    """Where a cube goes that has these shadow faces: a little smaller, and moved to make room for them."""
+    if not faces:
+        return base
+    left, right, up, down = G.reach(faces, 1)
+    s = min(base[2], 54, 455 / (up + down))
+    return base[0] + (left - right) / 2 * s, 107 + up * s, s
+
+
+def float_out(m, faces, far):
+    """How far out a sticker floats that faces m (it may be turning): 0 on the sides we see, far on a shadow face, and
+    between them on the way, so that nothing jumps."""
+    if sum(m) > -1e-6 or not faces:
+        return 0.0
+    hidden = [max(0.0, -x) ** 2 for x in m]
+    out = sum(h for h, name in zip(hidden, ("left", "bottom", "back")) if name in faces)
+    return far * min(1.0, -sum(m)) * out / sum(hidden)
+
+
+def cube_key(state, colour, move=None, part=0.0, new=(), faces=(), far=0.0):
+    """All that decides how a cube looks: (stickers, turn, how far); a sticker is (place, side, colour or None, outlined).
+    With shadow faces also (their names, how far out they are)."""
     if move and part >= 1:
         state, move = M.move(state, move), None
     if not move or part <= 0:
@@ -111,7 +133,8 @@ def cube_key(state, colour, move=None, part=0.0, new=()):
     for p, (home, _) in state.items():
         for n in M.normals(p):
             out.append((p, n, M.col(state, p, n) if home in COLOURS[colour] else None, home in new))
-    return tuple(sorted(out, key=lambda t: t[:2])), move, round(part, 4)
+    key = tuple(sorted(out, key=lambda t: t[:2])), move, round(part, 4)
+    return key + ((tuple(sorted(faces)), round(far, 3)),) if faces and far > 0 else key
 
 
 def side(ax, sign, lo, hi):
@@ -126,7 +149,7 @@ def side(ax, sign, lo, hi):
 
 
 def draw_flat(d, key, ox, oy, s):
-    stickers, move, part = key
+    stickers, move, part = key[:3]
     ax, layers, quarters = turn_of(move) if move else (0, (), 0)
     slabs = []                             # layers that move together, far to near
     for c in (-1, 0, 1):
@@ -134,6 +157,30 @@ def draw_flat(d, key, ox, oy, s):
             slabs[-1][0].append(c)
         else:
             slabs.append(([c], c in layers))
+    for cs, turning in sorted(slabs, key=lambda x: x[1]) if len(key) > 3 else ():      # the shadow faces, behind the cube
+        a = quarters * math.pi / 2 * part if turning else 0
+        lo, hi = [-1.5] * 3, [1.5] * 3
+        lo[ax], hi[ax] = cs[0] - 0.5, cs[-1] + 0.5
+
+        def out(q, n):
+            m = spin(n, ax, a)
+            g = float_out(m, *key[3])
+            return g and [on_screen([x + g * k for x, k in zip(spin(c, ax, a), m)], ox, oy, s) for c in q]
+        for k in range(3):
+            for sign in (-1, 1):
+                q = side(k, sign, lo, hi)
+                if abs(q[0][k]) == 1.5 and (q := out(q, [sign if i == k else 0 for i in range(3)])):
+                    d.polygon(q, fill=BODY)
+        for p, n, colour, outlined in stickers:
+            if p[ax] not in cs:
+                continue
+            k = next(i for i in range(3) if n[i])
+            for half, fill in ((0.475, PINK),) * outlined + ((0.39, HEX.get(colour, GREY)),):
+                q = side(k, n[k], [c - half for c in p], [c + half for c in p])
+                for c in q:
+                    c[k] = 1.5 * n[k]
+                if q := out(q, n):
+                    d.polygon(q, fill=fill)
     for cs, turning in slabs:
         a = quarters * math.pi / 2 * part if turning else 0
         lo, hi = [-1.5] * 3, [1.5] * 3
@@ -229,18 +276,24 @@ class Real:
     folder = None
 
 
-def draw_cube(im, d, state, colour, move=None, part=0.0, new=(), place=ONE, label=""):
+def draw_cube(im, d, state, colour, move=None, part=0.0, new=(), place=ONE, label="", faces=(), far=FAR):
     ox, oy, s = (v * SS for v in place)
-    key = cube_key(state, colour, move, part, new)
+    key = cube_key(state, colour, move, part, new, faces, far)
     import realistic
     if Real.folder:
         realistic.paste(Real.folder, im, ox, oy, s, key)
     else:
-        realistic.shadow(im, ox, oy, s)
+        if "bottom" not in faces:
+            realistic.shadow(im, ox, oy, s)
         draw_flat(d, key, ox, oy, s)
-    d.text((ox - 2.15 * s, oy + 2.45 * s), "front", font=font(max(13, round(s / SS * 0.29))), fill=MUTED, anchor="mm")
+    small = font(max(16 if faces else 13, round(s / SS * 0.29)))
+    d.text((ox - 2.15 * s, oy + 2.45 * s), "front", font=small, fill=MUTED, anchor="mm")
+    for name in faces if far == FAR else ():
+        x, y = on_screen([(1.5 + far) * k for k in G.HIDDEN[name]], ox, oy, s)
+        dx, dy = {"left": (0.95, 2.1), "back": (-0.95, 2.1), "bottom": (-1.95, 1.5)}[name]
+        d.text((x + dx * s, y + dy * s), name, font=small, fill=MUTED, anchor="mm")
     if label:
-        d.text((ox, oy - 3.5 * s), label, font=font(24), fill=INK, anchor="mm")
+        d.text((ox, 87 * SS if faces else oy - 3.5 * s), label, font=font(24), fill=INK, anchor="mm")
 
 
 def frame(sc, move=None, part=0.0):
@@ -261,7 +314,7 @@ def render(sc, move, part):
             d.text((640 * SS, (325 + 76 * (i - (len(rows) - 1) / 2)) * SS), ln, font=font(58, True), fill=INK, anchor="lm")
     else:
         centred(42, sc["title"], font(38, True))
-    draw_cube(im, d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"])
+    draw_cube(im, d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], faces=sc["faces"], far=sc["far"])
     if sc["goal"] and "shows" in sc["goal"]:
         g = sc["goal"]                     # seen from above: a picture of the guide, or (no state) our cube, after each turn
         ox, oy, s = (v * SS for v in g["place"])
@@ -272,9 +325,11 @@ def render(sc, move, part):
     if sc["moves"]:                        # the moves, the one being done in blue
         f, gap = font(34, True), 14 * SS
         ws = [d.textlength(t, font=f) for t in sc["moves"]]
-        x = (W * SS - sum(ws) - gap * (len(ws) - 1)) / 2
+        # the bottom face, when it floats there, needs the room under the cube
+        mid, y = (1000, 470) if "bottom" in sc["faces"] and not sc["goal"] else (W / 2, 578)
+        x = mid * SS - (sum(ws) + gap * (len(ws) - 1)) / 2
         for i, (t, w) in enumerate(zip(sc["moves"], ws)):
-            d.text((x, 578 * SS), t, font=f, fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY, anchor="lm")
+            d.text((x, y * SS), t, font=f, fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY, anchor="lm")
             x += w + gap
     for i, ln in enumerate(sc["text"].split("|")):
         centred(653 + 36 * i, ln, font(29))
@@ -373,8 +428,8 @@ def show_picture(emit, sc, name, words):
         old = frame(sc)
         sc["goal"], sc["new"] = None, ()
         t0 = film(emit, 0.4, fade(old, frame(sc)))
-        place, sc["place"] = sc["place"], ONE
-        return t0 + film(emit, 0.6, lambda t: frame({**sc, "place": between(place, ONE, t)}))
+        place, sc["place"] = sc["place"], spot(ONE, sc["faces"])
+        return t0 + film(emit, 0.6, lambda t: frame({**sc, "place": between(place, sc["place"], t)}))
     if name in TOPS:
         turns, shows, moves, kind = TOPS[name]
         if not like_top(sc["state"], name):
@@ -389,21 +444,37 @@ def show_picture(emit, sc, name, words):
         ours = outlined(words)
         if lies(st, *piece) != lies(sc["state"], *ours):
             sys.exit(f"the cube does not match picture {name}: {lies(sc['state'], *ours)}, not {lies(st, *piece)}")
-        goal = dict(state=st, colour=colour, new=piece)
-    t0, place, old = 0, sc["place"], frame(sc)
-    if place != LEFT:
-        t0 = film(emit, 0.6, lambda t: frame({**sc, "place": between(place, LEFT, t)}))
-        sc["place"] = LEFT
+        goal = dict(state=st, colour=colour, new=piece, faces=G.SHADOWS.get(name + ".svg", ((),))[0])
+    t0, place, old, goes = 0, sc["place"], frame(sc), spot(LEFT, sc["faces"])
+    if place != goes:
+        t0 = film(emit, 0.6, lambda t: frame({**sc, "place": between(place, goes, t)}))
+        sc["place"] = goes
         old = frame(sc)
-    sc["goal"] = {**goal, "label": "your cube, seen from above" if name == "above" else "the guide's picture", "place": PICTURE}
+    sc["goal"] = {**goal, "label": "your cube, seen from above" if name == "above" else "the guide's picture", "place": spot(PICTURE, goal.get("faces"))}
     sc["new"] = ours
     return t0 + film(emit, 0.6, fade(old, frame(sc)))
+
+
+def show_shadows(emit, sc, faces):
+    """The named hidden faces (left, back, bottom) float out from behind the cube, seen through it; none: back in."""
+    base, t0 = LEFT if sc["goal"] else ONE, 0
+    if sc["faces"] and faces != sc["faces"]:
+        place = sc["place"]
+        t0 = film(emit, 1, lambda t: frame({**sc, "place": between(place, base, t), "far": FAR * (1 - soft(t))}))
+        sc["faces"], sc["place"] = (), base
+    if faces and faces != sc["faces"]:
+        sc["faces"], sc["far"] = faces, FAR
+        place, sc["place"] = sc["place"], spot(base, faces)
+        t0 += film(emit, 1.2, lambda t: frame({**sc, "place": between(place, sc["place"], t), "far": FAR if t == 1 else FAR * soft(t)}))
+    return t0
 
 
 def show_goal(emit, sc, step, colour, secs, keep=False):
     """The cube splits in two; on the right the step's new pieces fade in at their goal places; the goal shrinks; then
     the same pieces get their colour on the left (Boaz's idea for the bandaged 5x5, 2026-12-21).
     keep: the cube on the left stays in its real colours."""
+    if sc["faces"]:
+        sys.exit("shadows off before a goal")
     end = M.run(solve_line(step), sc["state"])
     old = "none" if sc["colour"] == "all" and colour != "step6" else sc["colour"]
     if keep and step != "1":               # on the right, what the step before has done stays in colour
@@ -461,7 +532,7 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
     voiced False: every picture that may have to wait for the voice is held, so that realistic.py sees them all.
     lengths: the seconds of every sentence, when the voice itself is not here."""
     sc = {"title": "", "text": "", "card": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (),
-          "place": ONE, "goal": None}
+          "place": ONE, "goal": None, "faces": (), "far": FAR}
     speed, secs, quiet, speaker, said, log, last = 0.6, 0.0, 0.0, None, [], [], [None]
     SOLVE[0] = "solve.txt"
     put = emit
@@ -525,6 +596,13 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                 continue
             step, colour, t, *keep = arg.split()
             secs += show_goal(emit, sc, step, colour, float(t), bool(keep))
+        elif cmd == "shadows":             # shadows left back = these hidden faces beside the cube; shadows off
+            secs = finish()
+            sc["moves"] = []
+            faces = () if arg == "off" else tuple(arg.split())
+            if set(faces) - set(G.HIDDEN):
+                sys.exit(f"no hidden face {arg!r}")
+            secs += show_shadows(emit, sc, faces)
         elif cmd == "picture":
             secs = finish()
             sc["moves"] = []

@@ -641,3 +641,173 @@ Remember: yellow on the right, once. Yellow in front, twice.|And only the top tu
 
 Now mix your cube, and try it yourself.|The written guide has every picture. Have fun!
 עכשיו ערבבו את הקובייה, ונסו בעצמכם.|במדריך הכתוב יש את כל התמונות. תיהנו!
+
+# The new scripts of 2026-12-27 (part1-story-v2, part2-step1-v2, part6-step5-v2)
+
+We solve one layer after the other: the first layer, the white one,|then the second layer, and the last layer, the yellow one.
+פותרים שכבה אחרי שכבה: השכבה הראשונה, הלבנה,|אחר כך השכבה השנייה, ובסוף השכבה האחרונה, הצהובה.
+
+Goal: the four white corners in place.|Then the first layer, the white one, is done.
+המטרה: ארבע הפינות הלבנות במקום.|ואז השכבה הראשונה, הלבנה, גמורה.
+
+Goal: the four edges of the second layer.|The first layer, the white one, stays solved.
+המטרה: ארבע הצלעות של השכבה השנייה.|השכבה הראשונה, הלבנה, נשארת פתורה.
+
+R is the right face, L is the left one,|U is up, and D is down.
+R היא הפאה הימנית, L השמאלית,|U למעלה, ו-D למטה.
+
+Its place is at the top, in front.
+המקום שלה למעלה, מקדימה.
+
+Here is the edge: in the second layer, in front, on the right.
+הנה הצלע: בשכבה השנייה, מקדימה, מימין.
+
+White is on the right side,|and blue already matches the front.
+הלבן בצד ימין,|והכחול כבר מתאים לפאה הקדמית.
+
+So one turn brings it up.
+אז סיבוב אחד מעלה אותה.
+
+White and blue is in place.
+הצלע הלבנה-כחולה במקום.
+
+Next, white and red. Turn the whole cube:|red in front.
+הבאה: לבן ואדום. סובבו את כל הקובייה:|אדום מקדימה.
+
+The edge is on the right again.|But now white is in front.
+הצלע שוב מימין.|אבל עכשיו הלבן מקדימה.
+
+Now one turn is not enough.|First turn the top, so that the place comes to the edge.
+עכשיו סיבוב אחד לא מספיק.|קודם סובבו את השכבה העליונה, כך שהמקום יגיע אל הצלע.
+
+Put the edge in.
+הכניסו את הצלע.
+
+And turn the top back.
+והחזירו את השכבה העליונה.
+
+White and red is in place,|and white and blue is home again.
+הצלע הלבנה-אדומה במקום,|והלבנה-כחולה חזרה למקומה.
+
+This is the idea of the whole step:|the place comes to the edge, the edge goes in, the top goes back.
+זה הרעיון של כל השלב:|המקום מגיע אל הצלע, הצלע נכנסת, השכבה העליונה חוזרת.
+
+The edge is in the second layer, on the right face, at the back.
+הצלע בשכבה השנייה, בפאה הימנית, מאחור.
+
+The face that floats beside the cube is its back,|as if we could look through the cube.
+הפאה שמרחפת ליד הקובייה היא הפאה האחורית,|כאילו אפשר לראות דרך הקובייה.
+
+Green is on the right face,|and white is at the back.
+הירוק בפאה הימנית,|והלבן מאחור.
+
+The same idea: the top to the edge, the edge in, the top back.|Only the right face turns the other way.
+אותו רעיון: המקום אל הצלע, הצלע נכנסת, השכבה העליונה חוזרת.|רק הפאה הימנית מסתובבת לכיוון השני.
+
+It is at the bottom, on the left.|Now the bottom face floats under the cube.
+היא למטה, משמאל.|עכשיו הפאה התחתונה מרחפת מתחת לקובייה.
+
+Turn the bottom, until the edge is under its place.
+סובבו את השכבה התחתונה, עד שהצלע מתחת למקום שלה.
+
+Orange is in front, and white faces down.
+הכתום מקדימה, והלבן פונה למטה.
+
+Half a turn brings it up.
+חצי סיבוב מעלה אותה.
+
+All four are in place.
+כל הארבע במקום.
+
+Your cube will also show you other cases.|We look at them one by one, on this cube.
+בקובייה שלכם יופיעו גם מקרים אחרים.|נראה אותם אחד אחד, על הקובייה הזאת.
+
+The edge is under its place,|but white is in front.
+הצלע מתחת למקום שלה,|אבל הלבן מקדימה.
+
+Half a turn would bring it up the wrong way round.|So first turn the front: the edge goes to the right.
+חצי סיבוב היה מעלה אותה הפוכה.|לכן קודם סובבו את הפאה הקדמית: הצלע עוברת ימינה.
+
+White is in front. We know this case.
+הלבן מקדימה. את המקרה הזה אנחנו מכירים.
+
+The top to the edge, the edge in, the top back.
+המקום אל הצלע, הצלע נכנסת, השכבה העליונה חוזרת.
+
+At the back again, but now white is on the right face.
+שוב מאחור, אבל עכשיו הלבן בפאה הימנית.
+
+Turn the whole cube, so that the edge comes to the front.
+סובבו את כל הקובייה, כך שהצלע תעבור קדימה.
+
+Its place is on the other side now.|So the top makes half a turn, there and back.
+המקום שלה עכשיו בצד השני.|לכן השכבה העליונה עושה חצי סיבוב, הלוך וחזור.
+
+And turn the cube back.
+והחזירו את הקובייה.
+
+On the left everything is the same, in the mirror.
+משמאל הכול אותו דבר, כמו במראה.
+
+Here white is on the left side, and orange matches the front.|One turn, clockwise.
+כאן הלבן בצד שמאל, והכתום מתאים לפאה הקדמית.|סיבוב אחד, עם כיוון השעון.
+
+On the left, with white in front.
+משמאל, והלבן מקדימה.
+
+Not in front, not on the right, not at the bottom?|Then the edge is on the left, at the back.
+לא מקדימה, לא מימין, לא למטה?|אז הצלע משמאל, מאחור.
+
+Here white is at the back.
+כאן הלבן מאחור.
+
+And here white is on the left side.
+וכאן הלבן בצד שמאל.
+
+Turn the whole cube, so that the left face comes to the front.
+סובבו את כל הקובייה, כך שהפאה השמאלית תעבור קדימה.
+
+Then half a turn of the top, there and back.
+ואז חצי סיבוב של השכבה העליונה, הלוך וחזור.
+
+This edge is on top, but at the back. That is not its place.
+הצלע הזאת למעלה, אבל מאחור. זה לא המקום שלה.
+
+Take it down first. Turn the top, until the edge is on the right.
+קודם מורידים אותה. סובבו את השכבה העליונה, עד שהצלע מימין.
+
+The right face takes it down, and the top goes back.
+הפאה הימנית מורידה אותה, והשכבה העליונה חוזרת.
+
+Now it is at the front right, with white in front.|You know the moves.
+עכשיו היא מקדימה מימין, והלבן מקדימה.|את המהלכים אתם כבר מכירים.
+
+This one is in its place, but white is in front.
+הצלע הזאת במקום שלה, אבל הלבן מקדימה.
+
+The same: the edge to the right, down, and the top back.
+אותו דבר: הצלע ימינה, למטה, והשכבה העליונה חוזרת.
+
+Now white is on the side. One turn.
+עכשיו הלבן בצד. סיבוב אחד.
+
+We need no other moves. We do the same eight.
+לא צריך מהלכים אחרים. עושים את אותם שמונה.
+
+Look again: the other three|are not in their places yet.
+הסתכלו שוב: שלוש האחרות|עוד לא במקום שלהן.
+
+So, the same eight moves once more.
+אז שוב אותם שמונה מהלכים.
+
+Now every corner is in its place.
+עכשיו כל פינה במקום שלה.
+
+One way round: do it once.|The other way round: do it twice.
+לכיוון אחד: עושים פעם אחת.|לכיוון השני: עושים פעמיים.
+
+Then do the eight moves once, from any side.
+אז עושים את שמונת המהלכים פעם אחת, מכל צד.
+
+The same eight moves again.
+שוב אותם שמונה מהלכים.

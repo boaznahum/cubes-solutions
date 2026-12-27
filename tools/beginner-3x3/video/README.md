@@ -24,6 +24,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `goal 1 step1 5 keep`, `goal off` | the same, but the cube on the left stays in its real colours / the goal away (the slow parts) |
 | `picture bottom-1 white red`, `picture off` | the guide's picture beside the cube; it stops if our white-red edge doesn't lie as in the picture (`PICTURES` in `make.py`) |
 | `picture top-line` (`top-L`, `top-dot`, `top-swap`, `top-cycle-1 yellow green orange`) | the guide's pictures seen from above, with their arrows; it stops if the picture's moves don't solve our cube too (`TOPS`) |
+| `shadows back`, `shadows left bottom`, `shadows off` | these hidden faces float beside the cube, seen through it, as in the guide / back in; the pictures of the guide that have them show them by themselves |
 | `picture above cross` (`yellow`, `corners`) | our own cube seen from above, after each turn: no corners / only yellow / everything |
 | `play 2 4` | the whole of step 2 of `solve.txt` in about 4 seconds, moves not written; ends by merging the two cubes |
 | `speed 1`, then `do U R U' R'` | these moves, 1 second each, written under the cube |

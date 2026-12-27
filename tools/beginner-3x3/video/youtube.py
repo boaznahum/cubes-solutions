@@ -1,6 +1,7 @@
 """What YouTube needs beside the videos: titles, descriptions (links, chapter times) and subtitles in English and Hebrew.
 
     python3 youtube.py OUTDIR
+    python3 youtube.py --hebrew     # only: the sentences of all part*.txt, the new ones too, that have no Hebrew yet
 
 Writes for every video and the full one its text files, with the names they have in Drive ("1 The story, English title,
 description, tags.txt" and the Hebrew one, made by tools/youtube_description_he.py from description-he.txt), and PART.en.srt and PART.he.srt (YouTube: Subtitles,
@@ -117,5 +118,15 @@ def main(out):
     print(f"wrote {out}: titles, descriptions and subtitles of {len(LABELS)} videos, {clock(total)} in all")
 
 
+def without_hebrew():
+    he, scripts = hebrew(), sorted(f for f in os.listdir(K.HERE) if f.startswith("part") and f.endswith(".txt"))
+    said = [ln[5:].strip() for f in scripts for ln in open(os.path.join(K.HERE, f), encoding="utf-8") if ln.startswith("text ")]
+    missing = [w for w in dict.fromkeys(said) if w not in he]
+    print("\n".join(missing) or f"every sentence of {len(scripts)} scripts has its Hebrew")
+    sys.exit(bool(missing))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--hebrew":
+        without_hebrew()
     main(sys.argv[1])

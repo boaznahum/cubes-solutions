@@ -2,6 +2,7 @@
 # The guide's white cross of today (2026-12-26): the top turns to the edge and back; no turns of the middle layer, none at the back.
 # do = these moves, written under the cube.  picture cross-side-1 white blue = the guide's picture beside the cube; it stops if
 # our white-blue edge doesn't lie as in the picture.  The same solve as the story's (solve-v2.txt, line 1).
+# shadows back = the hidden face beside the cube, seen through it, wherever the edge has a side that we don't see.
 # All commands: README.md
 
 voice Umbriel
@@ -81,34 +82,44 @@ text Next, white and green. Green in front.
 do y'
 text The edge is in the second layer, on the right face, at the back.
 outline white green
+wait 1
+shadows back
+text The face that floats beside the cube is its back,|as if we could look through the cube.
+outline white green
 wait 1.5
 
 title At the back, white at the back
 picture cross-back-1 white green
-text We see green on the right face.|So white is at the back, where we don't see it.
+text Green is on the right face,|and white is at the back.
 wait 1.5
 text The same idea: the top to the edge, the edge in, the top back.|Only the right face turns the other way.
 do U' R' U
 text Three edges are in place.
 wait 1
 picture off
+shadows off
 
 title White and orange
 text The last one: white and orange. Orange in front.
 do y'
-text It is at the bottom. Turn the bottom,|until the edge is under its place.
+text It is at the bottom, on the left.|Now the bottom face floats under the cube.
+shadows bottom
+outline white orange
+wait 1.5
+text Turn the bottom, until the edge is under its place.
 outline white orange
 do D
 
 title At the bottom, white facing down
 picture cross-bottom-1 white orange
-text Orange is in front, and white faces down,|where we don't see it.
+text Orange is in front, and white faces down.
 wait 1.5
 text Half a turn brings it up.
 do F2
 text All four are in place.
 wait 1
 picture off
+shadows off
 
 title The white cross is done
 colour step1
@@ -125,6 +136,7 @@ wait 1
 
 title At the bottom, white in front
 show solve_step1 U' R' U F
+shadows bottom
 picture cross-bottom-2 white orange
 text The edge is under its place,|but white is in front.
 wait 1.5
@@ -135,9 +147,11 @@ wait 0.5
 text The top to the edge, the edge in, the top back.
 do U' R U
 picture off
+shadows off
 
 title At the back, white on the side
 show solve_step1 y U2 R' U2 y'
+shadows back
 picture cross-back-2 white orange
 text At the back again, but now white is on the right face.
 wait 1.5
@@ -150,6 +164,7 @@ do y'
 text In place.
 wait 1
 picture off
+shadows off
 
 title On the left, white on the side
 show solve_step1 F'
@@ -171,19 +186,21 @@ picture off
 
 title On the left, at the back
 show solve_step1 U L' U'
-text Not in front, not on the right, not at the bottom?|Turn the cube, and look at the left side.
-do y'
-text Here it is. White is at the back of the cube, when orange is in front.
+text Not in front, not on the right, not at the bottom?|Then the edge is on the left, at the back.
+shadows left back
+outline white orange
+wait 1.5
+text Here white is at the back.
 outline white orange
 wait 1
-text Turn back, so that orange is in front again.
-outline white orange
-do y
 text The top to the edge, the edge in, the top back.
 outline white orange
 do U L U'
 show solve_step1 y' U2 L U2 y
-text And with white on the left side:|turn the whole cube, so that the left face comes to the front.
+text And here white is on the left side.
+outline white orange
+wait 1
+text Turn the whole cube, so that the left face comes to the front.
 outline white orange
 do y'
 text Then half a turn of the top, there and back.
@@ -192,6 +209,7 @@ do U2 L' U2
 text And turn the cube back.
 outline white orange
 do y
+shadows off
 
 title On top, but in the wrong place
 show solve_step1 U' R' U2 R U'
