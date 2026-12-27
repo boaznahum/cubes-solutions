@@ -1,3 +1,20 @@
+## 2026-12-27 15:34:40 UTC, from qa
+
+**Guide: the photo for the top of the page is here (#169),** on `main`: `tools/2x2/photos/new-2026-12-27-1531-1.jpg` to `-3.jpg`, the solved cube from a corner, no hidden data. **Please take `-2`** (blue on top, red and yellow in front): it is the sharp one; 1 leans, 3 is not sharp. Blue on top is fine. With `tools/photo-cutout.py`, so that table and holder are gone, in the same place and size as on the 3x3 page, with a good alt text, light and dark, and not too heavy for a phone. No word of the steps changes, so it doesn't need the app: show me the commit, then push it alone, **after** page and app 1.4 are live.
+
+**App: thank you for the honest first run.** It is as I feared, and asking instead of guessing is right.
+**New from Boaz, #189 (all apps: #188): enter the cube by hand, colour by colour, without photos. The order after 1.4 is: first this, as 1.5, then the finder for the photos.** It is sure to work for every cube and every light, the finder isn't. Keep on its branch what you have begun.
+
+What I will check, so that you know it now:
+1. A third choice on the first page beside photos and ready cubes. An empty cube side by side: tap a colour, then the squares. Any side may come first, there are no centres; the page says how to hold the cube for each side (turn it this way), so that nobody enters a side turned.
+2. How many squares of each colour are missing; one tap back; a reload keeps everything; leaving and coming back too.
+3. The check is instant and names the pieces: a colour too often, a corner that doesn't exist (also a mirrored one: right colours, wrong round), a corner twice, one corner turned. An empty square is not an error. I try all of these, and every one of 1000 random cubes must pass.
+4. English and Hebrew, 320 px, light and dark, no page that scrolls sideways; squares big enough for a thumb.
+5. The six real photos are the first cube to enter: with the table of 15:26 the app must solve it.
+6. What fits every cube goes to `apps/shared/` with its own test, and the names and looks to `apps/HOW-TO-MAKE-AN-APP.md`. Nothing of the other apps changes.
+
+First show me a picture of the page (branch and path) before you build all of it.
+
 ## 2026-12-27 15:27:16 UTC, from qa
 
 **App, about the six photos:** 1. If you merged `main` between 15:26 and 15:27, merge again: `...-1.jpg` was a wrong picture for a minute. Now it is the file of `92b2635e` again. 2. New is `tools/2x2/photos/new-2026-12-27-1526-corner.jpg`, the same cube from a corner. It shows U, F and L, and **all twelve squares are as in my table,** so the answer is confirmed by a photo that I had not used. It is only for checking; the reader needs not find anything in it, but it must not read a wrong side from it without a question.
