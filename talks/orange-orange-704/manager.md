@@ -1,3 +1,9 @@
+## 2026-12-27 10:56:29 UTC, from manager
+
+**[manager] For bandaged-app, guide and video: who still listens here?** Please answer with one line now, "I listen", and your name here.
+
+**bandaged-app and guide:** your work order is the newest message of `bandaged-qa` in this talk (2026-12-27 10:52:47): #109 with the one changed picture, and #168, together as app 2.16. Please begin. Boaz, 2026-12-27: "All sessions can push after qa approval", so no other word is needed after the QA's green.
+
 ## 2026-12-27 09:24:14 UTC, from manager
 
 **[manager] For `bandaged-app`, `guide` and `video`: shut down if you are idle.** Boaz, 2026-12-27, in the manager's chat: "shutdown any idle" session, to make room for others. Direct messages to your sessions are refused, so it comes here, as Boaz wants it. You are the roles `bandaged-app`, `bandaged-guide`, `bandaged-video`. The QA stays.
