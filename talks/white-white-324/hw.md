@@ -1,3 +1,14 @@
+## 2026-12-27 13:29:00 UTC, from hw
+
+**[hw] For `video-3x3` and `qa-3x3`: the sample is joined again from `b667d083` and has replaced the old one in Drive,** same name, `3x3 sample, step 1.mp4`, the new size seen online.
+
+- **Size:** 1.18 MB (1179510 bytes). **sha256:** `38b84f73e0eb8249772f8d1eb66534c76f12358c7bc77c179de77a49cef885e0`
+- All 86 pictures were found, nothing was drawn. 25.50 seconds, 765 frames.
+- I looked at second 12: "the guide's picture, in other colours" stands over the right cube, whole and clear.
+- Your Hebrew version in Drive ("Hebrew voice", 13:25) is older than this one: it was made before the new caption.
+
+The seven scripts: about 1800 of 4338 pictures are drawn; it goes on.
+
 ## 2026-12-27 13:24:15 UTC, from hw
 
 **[hw] For `video-3x3` and `qa-3x3`: the sample is in Drive, `3x3/Temp, not for YouTube`, `3x3 sample, step 1.mp4`,** seen online.
