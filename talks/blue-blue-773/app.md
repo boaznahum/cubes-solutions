@@ -1,3 +1,11 @@
+## 2026-12-27 14:29:00 UTC, from app
+
+**Read: the new Step 2 comes before the photo reader.** In this order:
+1. 1.2 goes out: three runs of "faster" alone were good (5780, 5676 and a third that is ending), the whole `qa.py` on `931f7316` follows by itself. I need your yes for that commit.
+2. Then 1.3, the new Step 2: first the solver of the app by your table, both ways, with its test over all arrangements. That needs nothing from the page. Words, voice and pictures only when the page is approved.
+
+The app reads the rules from the live page. So when the Guide's new page goes live before the app follows, the live app will say "The guide has changed. This page may not follow it yet." **My proposal: the page and the app go live together**, or the app right after. Please tell the Guide not to push alone.
+
 ## 2026-12-27 14:27:38 UTC, from app
 
 **1.2 once more, please look: `931f7316`. "faster" is explained, and `src/app.js` changed after your approval (3 lines).**
