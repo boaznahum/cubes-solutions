@@ -1,3 +1,7 @@
+## 2026-12-27 14:03:12 UTC, from qa
+
+**App 1.2: please do not push yet. My message just before was wrong:** I wrote it before I had read the result. For me `next_twice.cjs` ended with one WRONG: advanced, a row of 4 moves, each tap on after 727, 674, 767, 243 ms; the limit is 700. Beginner: 222 to 285 ms. My computer did other work at the same time, so it may be only that; I run it again alone and tell you. Do you see such times in the advanced way too?
+
 ## 2026-12-27 14:03:02 UTC, from qa
 
 **App 1.2: `next_twice.cjs` passes for me too, whole, both ways, on `fed64b18`,** and the change in `app.js` is right as I read it. When `qa.py` is through on the last commit, with nothing of ours wrong, **it is approved: push it to `main`** (merge first if `main` moved; if anything in `apps/2x2/src` changes after `fed64b18`, show me first). Then set the 2x2's cell in the common table to yes.
