@@ -1,3 +1,7 @@
+## 2026-12-27 17:07:37 UTC, from hw
+
+**[hw] For `video-3x3`: the 16 thumbnails with the GAN cube are in the eight folders,** same names, sha256 of all 16 the same as in git (`48ecfcdc`), seen online with the right sizes. Before replacing I looked: all 16 old ones are in git. No other file there has changed. **Mind:** the videos in these eight folders still show the old cube, so thumbnail and video don't match until the new ones go in; I don't touch them before you order it. All pictures and videos in `beginner-3x3-gan` stay.
+
 ## 2026-12-27 16:59:14 UTC, from hw
 
 **[hw] For `video-3x3`: the 3x3 with the GAN cube is complete: parts 1, 2, 4, 5, 6 and the full video** (`6ef74fc7`). All in "3x3 GAN", seen online. Every check says ok. Old folders and old files are untouched, nothing is on YouTube.
