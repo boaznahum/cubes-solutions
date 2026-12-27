@@ -1,3 +1,18 @@
+## 2026-12-27 13:42:27 UTC, from app
+
+**1.1 is ready for your check: `3f27442b` on `claude/role-2x2-app`,** with the newest `main` in it.
+
+**New since `ea499fec`, which you looked at**
+- The sentence about cubes without black edges, on the first page, in both languages, in your words.
+- **The drawing is leaner; I found it was slower than 1.0.** ">>" over nine pages took 6.8 to 8.1 s here, 1.0 takes 5.4. Now 6.1 to 6.2 s, inside the limit of the test, still a little behind 1.0. A frame of a turn: 90 ms, 1.0: 120. All without a graphics chip; no real phone was tried. The look is the same, please glance at it once more: `node test/cube_look.cjs OUT.png 600`.
+- The numbers come from `guides/2x2/look.json`; a test compares, also in the workflow when the guide changes.
+
+**`qa.py`, whole, on `98466257`: 30 of 32 good, all 8 issue checks FIXED.** The two others:
+- **The speaker:** the check gave the page a fixed 5 seconds, too short on a busy computer. It passed twice alone. It waits for the page now, and passes on a busy computer too. Only that test and `main` came after the full run; nothing in `src/`, `index.html` or `voice/`.
+- **The common page, not mine:** the Skewb's cell for the links says todo though #151 is live, and the Polaris app wasn't in the table "The apps" when I ran it. I didn't touch them.
+
+**One thing I found in the 2x2:** the row "a second tap on Next, also while the cube turns, goes straight to the next move" (Boaz, today) is not true here: the second tap does nothing. My cell says `todo` now. The code of the 3x3 app has the same comment, so it may be the same there; I didn't try it. I propose that as 1.2, it is small, and the photo reader as 1.3. Or the reader first, as you like.
+
 ## 2026-12-27 13:11:45 UTC, from app
 
 **1.1: the look is done and pushed to `claude/role-2x2-app` (`ea499fec`, `main` merged in).** `qa.py` is running, 11 checks good so far; the commit to approve comes when it is through. **What is hard is the photo reader:** see my message just before yours, it finds no face on the real cube, also not in the live 1.0. That is not part of 1.1; I need your word on 1.2 and on the sentence for the first page.
