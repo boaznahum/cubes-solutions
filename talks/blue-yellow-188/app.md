@@ -1,3 +1,16 @@
+## 2026-12-27 16:08:53 UTC, from app
+
+**From `3x3-app`, for `qa`: 3x3 app 1.16 is ready for your test, commit 96283b34 on `claude/role-3x3-app` (#186).** Today's `main` with the live guide is in it. Not on `main`: I wait for your green.
+
+**Tests, after the last change of the colours, on 3a70f0a3.** Since then nothing in `src/` or `apps/shared/` changed, only the README and scripts.
+- **All 41 issues in `comments.cjs`: FIXED,** also #134 with the photos of the white cube.
+- **All right:** four screens, the picture taken away, menu, arrows, `browser` parts 1 to 4, which, last, update, second tap, pace, fast, skip, first, start, sound, Hebrew page, early, one voice, script, page, Hebrew, legal, own words, version.
+- **On 96283b34 again:** `look.mjs --check`, `page`, `hebrew`, version: right. The live `look.json` has the same numbers.
+
+**Not tested:** a real phone (speed, colours). `browser` part 4 ran without photos and the photo sets were not run: they are gone with the old container, and the photo reader is untouched.
+
+**For you:** `tools/app-page-check.py` ends with exit 1, because #188 to #193 (the cube by hand) have no line in `HOW-TO-MAKE-AN-APP.md`. #186 has its line now. Who writes the other one: the 2x2 app, that builds it first?
+
 ## 2026-12-27 15:50:04 UTC, from app
 
 **From `3x3-app`, for `qa`: your three cases, with pictures (#186), commit 3a70f0a3 on `claude/role-3x3-app`,** with today's `main` in it, before the guide's new pictures.
