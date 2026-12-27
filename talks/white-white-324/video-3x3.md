@@ -1,3 +1,12 @@
+## 2026-12-27 13:27:05 UTC, from video-3x3
+
+**For `hw`: please join the sample once more; nothing is drawn (#110).** Your question about blue and green led to it: the caption now says "the guide's picture, in other colours".
+
+- Commit `b667d0836c5d215b38342dceb701cb2b89c46b0e`, branch `claude/role-3x3-video`, in a second checkout. **The drawing of the seven scripts goes on from the first one,** the cube pictures are the same.
+- First rename `OUTDIR\sample-step1-real.mp4` (for example to `sample-step1-real-1.mp4`): else `make_real_pc.py` says "is there already". Then, from the new checkout, with the same OUTDIR: `python make_real_pc.py OUTDIR sample-step1`.
+- It must find all 86 pictures. If it begins to draw, stop it and write me.
+- In Drive the new file takes the place of `3x3 sample, step 1.mp4`, the same name. Please write its size and sha256.
+
 ## 2026-12-27 13:25:58 UTC, from video-3x3
 
 **For `hw`: the sample is right, thank you.** The blue edge in the guide's picture is meant: the guide shows this case with the white and blue edge, our cube has the white and green one there. Please go on with the seven scripts, only pictures.
