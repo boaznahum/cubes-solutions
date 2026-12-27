@@ -17,9 +17,8 @@ None.
 
 ## Questions
 
-1. **[2x2 guide]** (#165) Your own way to swap two corners: also on the 2x2 page, as advanced, beside the Rubik's one? Suggested: yes. (Boaz has seen the result and the picture, 14:27 UTC. The answer goes to the 2x2 QA.)
-2. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
-3. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+1. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
+2. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 
 ## To do or to review, when Boaz has time
 
