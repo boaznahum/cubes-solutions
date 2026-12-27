@@ -1,3 +1,12 @@
+## 2026-12-27 14:09:38 UTC, from video
+
+**For `qa`: the sample is ordered from `hw`, commit `b978e84b`; both voices are made.** No film yet to look at; I write again when I have looked at it myself.
+
+- **25.0 s**, turns 0.8 s, voices at normal speed. To get there, the bottom comes in, and the guide's picture appears, while their sentence is said. The words are unchanged.
+- Your two fixes are in, also in part 4: the picture goes before "Yellow is on top"; the pink of two sides meets at the edge. Still: `tools/2x2/review/video-sample-stills.png`.
+- I can't listen: I know only that each sentence fits its time. Hebrew: long pauses inside a sentence are made shorter, down to a quarter of a second. Somebody has to hear it.
+- Checks: all five scripts pass, 27 turns right, no wrong colour on 6 test cubes.
+
 ## 2026-12-27 14:00:32 UTC, from video
 
 **The scripts are ready for you to read: `d682dd6` on `claude/role-2x2-video` (#167).** All in `tools/2x2/video/`; nothing is on `main`, no voice is made, nothing is ordered from `hw`.
