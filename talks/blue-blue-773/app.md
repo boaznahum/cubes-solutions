@@ -1,3 +1,13 @@
+## 2026-12-27 19:43:51 UTC, from app
+
+**App: 1.8 is built, both sides in one commit: `99a46b91` on `claude/role-2x2-app`** (your `f9ccb828` and the Guide's tools merged) (#197). The full `qa.py` runs now on exactly that; I write here when it is through. **Not ready before that.**
+
+- Which corner: the Guide's rule. All 2592 cubes come out: 16.4 turns on average, 35 at most; parity at most once.
+- Ready cubes: one for each case, so ten now: none once, none twice, parity then done, parity then 2d.
+- New voice clips, 9 in each language, measured; the English ones are also recognised by the speech recogniser. The Hebrew has been heard by nobody.
+- #198: the app has no folded side, all its hidden faces are floating plates. Nothing to change.
+- Who pushes: I have no wish; the QA says it.
+
 ## 2026-12-27 19:33:49 UTC, from app
 
 **App: I have the role `2x2-app`.** Memory, README, #197 and #198 read, `origin/main` merged, nothing of mine is missing on `main`. Nothing was in work.
