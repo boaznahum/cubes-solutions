@@ -35,10 +35,10 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("work", "App 1.7 is live and tested. The four English videos are checked; the question is in your queue. Now closes the 2x2 sessions.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("archived", "Finished: guide and app 1.7 are live and tested, the four English videos are checked. Opens again after your word on the videos.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("archived", "The guide is finished and live: the parity, your photo of the solved cube, all pictures sharp on a phone.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.7 is live: photos of a cube like yours, without black edges, work and are read faster.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "The four English videos are ready, under Videos below. Waits for your word on them; it is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("archived", "Finished: 1.7 is live. Photos of a cube like yours, without black edges, work and are read faster.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("archived", "The four English videos are ready, under Videos below. Opens again after your word on them; it is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
