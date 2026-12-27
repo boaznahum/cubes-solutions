@@ -35,11 +35,13 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `figures_sheet.py`, `part_look.cjs` | Many of those pictures on one sheet; one part of the page at one width, and what sticks out there |
 | `photos_look.py` | The cut-out photos on one sheet, or (`--lines`) each photo with its traced outline |
 | `video/moves.py`, `video/clip.py` | The clips: every sequence as a list of steps, checked against `model.py`, and the camera. The app's sequences come from `moves.py` |
+| `video/check_clip.py` | A finished clip against its script and the stills: every still at its place, the texts, jumps, the border |
+| `video/speak.py`, `video/listen.py` | The English voice of a finished clip: the sentences beside their moves, the clip held still where the voice needs time, the `.srt`; and the sound turned back into text |
 | `video/check_shape.sh`, `video/through.py` | After a new shape: does a piece go through another one in a move, and the stills to look at |
 | `video/compare.py`, `video/look.py`, `video/look_pair.sh` | Two sets of pictures compared; pictures to look at |
 | `draw_card.py`, `draw_bl.py` | Draw the algorithm card and the BL-corner picture as SVG into `out/` |
 
-`photos/` holds Boaz's photos from the sessions, resized to 800 px:
+`photos/` holds Boaz's photos from the sessions, resized to 800 px, white outside a box round the cube (`photos_cut.py`; the size stays, so points measured on them stay right):
 
 | Photos | What they show |
 | --- | --- |

@@ -42,6 +42,7 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
    > 2. Commit everything, on whatever branch you are; then `git fetch origin main && git merge origin/main`.
    > 3. `bash tools/role.sh down < memory.md`: it pushes your work to the branch of your role, keeps your memory for the next one, and says that you are ready. In the memory: what is in work and how far, what waits for whom, how to test, what was tried and didn't work, what Boaz said that stands nowhere else. Files that are only in your container: how to make them again. Short, and nothing private: the branch is public.
    > 4. **Nothing may be left that is not on main** (Boaz, 2026-12-27: "not on main is not empty"): `git diff --stat origin/main...HEAD` is empty. Finished and small: push it now, after the QA's yes. Old pictures and trials that nobody needs: take them off the branch. Half done: it isn't ready; write NOT READY and what is missing.
+   > Also: **every issue of your work says how it stands today** (Boaz, 2026-12-27: "I hope before session is closed it updates the issues"): what is live, what waits for Boaz, the right label; an older comment that is no longer true gets a new one after it.
    > 5. Your last message, in your own chat, has this form:
    >    **READY FOR SHUTDOWN** (or **NOT READY**, and why)
    >    Not on main: nothing.

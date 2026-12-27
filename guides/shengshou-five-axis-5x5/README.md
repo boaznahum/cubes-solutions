@@ -10,7 +10,9 @@ A triangular prism. Top and bottom turn 120°, three side axes (through the midd
 ## Status (2026-12-18)
 
 - **Realistic pictures (Boaz, 2026-12-27: "Beautiful use them", #111).** After any change of `figures.py` run `tools/shengshou-five-axis-5x5/real3d_guide.py`, **not** `figures.py` alone, then `bw_sheet.py`. The shape is measured on his photos (`shape.py`). No black lines: a seam has the colour of its pieces. The black-and-white pictures stay flat.
-- **The floating back face (2026-12-27):** in step 2 and 4b, where the back decides what to do. In 4a the waiting piece's underside isn't shown; its side colour is.
+- **1a has a recipe (2026-12-27, our own):** the cross on the right face, one turn (`MU'`, `MU`, `MB`, `ML`) for each piece; `s1a_solve` in `model.py`, from 500 mixes at most 4 rounds. 4b: the parity check comes first. The 4a shortcut only links to 4b's recipe.
+- **The photo at the top** (`img/photo.png`): `tools/shengshou-five-axis-5x5/photo_top.py`.
+- **The floating back face (2026-12-27):** in step 2, 4b and `TB R TB`, where the back decides what to do. In 4a the waiting piece's underside isn't shown; its side colour is.
 
 - **On the page:** the puzzle, the notation, the story, all 8 steps, the "now a 3-layer prism" section after step 4, why corners never twist. All sequences checked in `model.py`.
 - **The inner moves, as far as we know.** Boaz confirmed (2026-12-18, with photos): the second layer from the top turns 120° on its own, and a side face's middle layer turns 180° on its own. The model has them as `u`, `E`, `d` (2nd, 3rd, 4th horizontal layers) and `r`, `l`, `b` (side middle layers).

@@ -492,14 +492,19 @@ def ring_arrows(f, before, after, at, where, only, out, more=()):
             pts[0] = _toward(pts[0], pts[1], gap)
             pts[-1] = _toward(pts[-1], pts[-2], gap + 6)
             _path_arrow(f, pts, dotted=(kind != "in"))
+        elif (c0, c1) in swapped:
+            # round the outside in straight legs with round corners (2026-12-27: no kinks). From the right face:
+            # out to the side, over the top, down into the left piece; from the left face: out to the side,
+            # under the bottom, up into the right piece. So the two arrows part at a right angle.
+            sx = cx + rx if p0[0] > p1[0] else cx - rx
+            sy = cy - ry if p0[0] > p1[0] else cy + ry
+            pts = _rounded([p0, (sx, p0[1]), (sx, sy), (p1[0], sy), p1], 26)
+            pts[0] = _toward(pts[0], pts[1], gap)
+            pts[-1] = _toward(pts[-1], pts[-2], gap + 6)
+            _path_arrow(f, pts, dotted=(kind != "in"), legs=True)
         else:
             a0, a1 = ang(p0), ang(p1)
             d = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi          # the shorter way round
-            if (c0, c1) in swapped:                                     # from the right: over the top
-                up = p0[0] > p1[0]
-                mid = a0 + d / 2
-                if (math.sin(mid) < 0) != up:
-                    d -= math.copysign(2 * math.pi, d)
             e = math.copysign(min(0.3, abs(d) / 4), d)                # legs slant the way they go, so the arrow
             a0, d = a0 + e, d - 2 * e                                   # out of a piece and the one into it part
             n = max(2, int(abs(d) / 0.2))
@@ -525,6 +530,17 @@ def _toward(a, b, g):
     return a[0] + dx / dd * min(g, dd * 0.5), a[1] + dy / dd * min(g, dd * 0.5)
 
 
+def _rounded(pts, r, n=8):
+    """The corners of a line of straight legs made round (radius r, less where a leg is short)."""
+    out = [pts[0]]
+    for a, b, c in zip(pts, pts[1:], pts[2:]):
+        g = min(r, math.dist(a, b) / 2, math.dist(b, c) / 2)
+        p, q = _toward(b, a, g), _toward(b, c, g)
+        out += [((1 - t) ** 2 * p[0] + 2 * t * (1 - t) * b[0] + t * t * q[0],
+                 (1 - t) ** 2 * p[1] + 2 * t * (1 - t) * b[1] + t * t * q[1]) for t in (i / n for i in range(n + 1))]
+    return out + [pts[-1]]
+
+
 def _cross(f, x0, y0, r=9):
     for col, w in (("#fff", 8), ("#222", 4)):
         for sx in (1, -1):
@@ -532,9 +548,10 @@ def _cross(f, x0, y0, r=9):
                        f'stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
 
 
-def _path_arrow(f, pts, dotted=False, both=False):
+def _path_arrow(f, pts, dotted=False, both=False, legs=False):
     """A smooth arrow through pts (Catmull-Rom curve), black dashed (dotted for a piece going out).
-    both=True: a head at each end (a swap), drawn as two halves from the middle out."""
+    both=True: a head at each end (a swap), drawn as two halves from the middle out. legs=True: straight from
+    point to point (_rounded has made the corners round)."""
     if both:
         k = len(pts) // 2
         _path_arrow(f, pts[k:], dotted)
@@ -544,7 +561,9 @@ def _path_arrow(f, pts, dotted=False, both=False):
         orange_arrow(f, -100, -100, -90, -100)    # only to add the arrow-head markers
         f.p.pop(); f.p.pop()
     d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
-    for i in range(len(pts) - 1):
+    if legs:
+        d += "".join(f" L{x:.1f},{y:.1f}" for x, y in pts[1:])
+    for i in range(0 if legs else len(pts) - 1):
         p0, p1, p2, p3 = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, len(pts) - 1)]
         c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
         c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
@@ -777,31 +796,34 @@ def _single(name, label, before, after, grey, show, moves, cycle, full, box, tim
     """One big before picture (Boaz, 2026-12-19): the moves above it, the arrows on it, no after picture.
     The black-and-white sheet and (as one-*.svg) the colour cheat sheet use it."""
     high = 580 if shadow == SHADOW_ALL else 470
-    f = Fig(420, high, label)                 # the moves above it, arrows on it; no after picture
+    wide = 356 if name.startswith("s4-") or name == "s1-col.svg" else 420   # narrow, so it is bigger on the sheet
+    f = Fig(wide, high, label)                # the moves above it, arrows on it; no after picture
     edges = (lambda c: m.is_side_centre(c) or m.is_side_edge(c)) if full else None
     blk = _blocks(moves)
     lines = head or blk or (_move_lines(moves, 18) + (["twice"] if times == 2 else []))   # head: own words
-    _texts(f, lines, 210, 34, 30, 27, left=bool(blk) and not head)
+    _texts(f, lines, wide / 2, 34, 30, 27, left=bool(blk) and not head)
     top = 34 + 30 * (len(lines) - 1) + 40
-    size = min(high - 130, high - (45 if shadow else 30) - top)
+    size = min(high - 130, high - (45 if shadow else 30) - top, wide - 16)
     hl = {m.cell(p) for p, h in before.items() if m.cell(h) in mark}   # mark: the source, outlined bold
-    t = closeup(f, before, 210, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey,
+    t = closeup(f, before, wide / 2, top + size / 2, size, name.split(".")[0] + "b", box=box or edges, grey=grey,
                 track=hl, shadow=shadow)
     if shadow:
-        f.text(210, high - 8, "On top: the back face, seen through the puzzle", size=16, cls="muted")
+        f.text(wide / 2, high - 8, "On top: the back face, seen through the puzzle", size=15, cls="muted")
     f.ring, f.shown = True, show
     cycle_arrows(f, before, after, t, set(cycle), set(out), set(more))
     f.save(name)
 
 
 def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=None, times=1, out=(), more=(),
-         head=None, mark=(), shadow=0):
+         head=None, mark=(), shadow=0, sheet=True):
     """Before -> after as the tutorial leaflet draws it: two close-ups of the side centres side by
     side, the moves over the arrow, and only the pieces that matter in colour.
     show(home place) -> True draws that piece in its colour; every other piece is grey.
     shadow: how far the back face floats behind the puzzle (0: it isn't drawn); then the pictures are bigger, with the moves above them."""
     grey = lambda h: not show(h)
-    if cycle:                                     # one big before picture for the cheat sheets
+    if BW and not sheet:
+        return
+    if cycle and sheet:                           # one big before picture for the cheat sheets
         _single(name if BW else "one-" + name, label, before, after, grey, show, moves, cycle, full, box, times,
                 out, more, head, mark, shadow)
         if BW:
@@ -811,7 +833,8 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
     size = 228 if not shadow else 300 if shadow == SHADOW_D else 400
     y = 30 * len(lines) + 30 + size / 2 if shadow else 150
     xb, xa = (165, 555) if shadow else (140, 580)
-    f = Fig(720, y + size / 2 + 62 if shadow else 330, label)   # the guide: before -> after, arrows on the before picture
+    low = y + size / 2 + (16 if shadow == SHADOW_ALL and not mark else 0)    # room for an arrow under the picture
+    f = Fig(720, low + 62 if shadow else 330, label)   # the guide: before -> after, arrows on the before picture
     edges = (lambda c: m.is_side_centre(c) or m.is_side_edge(c)) if full else None
     tb = {m.cell(p) for p, h in before.items() if m.cell(h) in mark}   # the piece you want: outlined,
     ta = {m.cell(p) for p, h in after.items() if m.cell(h) in mark}    # before and after
@@ -825,9 +848,9 @@ def pair(name, label, before, after, show, moves="", cycle=(), full=False, box=N
         _texts(f, lines, 360, 30, 30, 26, left=bool(blk))
         f.p.append(f'<line x1="328" y1="{y}" x2="378" y2="{y}" class="arrow" stroke-width="5"/>')
         f.p.append(f'<polygon points="394,{y} 374,{y - 11} 374,{y + 11}" class="head"/>')
-        f.text(xb, y + size / 2 + 26, "Before", size=22, bold=True)
-        f.text(xa, y + size / 2 + 26, "After", size=22, bold=True)
-        f.text(360, y + size / 2 + 52, "On top: the back face, seen through the puzzle", size=20, cls="muted")
+        f.text(xb, low + 26, "Before", size=22, bold=True)
+        f.text(xa, low + 26, "After", size=22, bold=True)
+        f.text(360, low + 52, "On top: the back face, seen through the puzzle", size=20, cls="muted")
         return f.save(name)
     if blk:                                       # one block per line: smaller, to fit between the pictures
         _texts(f, blk, 360, 150 - 21 * (len(blk) - 1), 21, 16, left=True)
@@ -1014,6 +1037,23 @@ def main():
     views("goal1b.svg", "Goal of 1b, the second and third crosses: the green (left) and red (right) faces "
           "have their crosses too, and the blue cross at the back stays done. The centre corners and "
           "everything else are grey.", I, grey=gx)
+    # 1a: one inner turn brings one piece. The puzzle held with the face to build (blue) on the right
+    hold = {}
+    for p in m.PLACES:
+        (x, y, z), = _rot_pts([p[1:]], 1)
+        hold[p] = m.snap(_turned(p[0], 1), x, y, z)
+    turned = {hold[p]: p for p in m.PLACES}       # place -> the piece there: solved, turned a third
+    for nm, seq, spot, src, what in (
+            ("s1-first1.svg", "MU'", ("R", 2, 3), ("L", 2, 3), "above the middle on both faces"),
+            ("s1-first2.svg", "MB", ("R", 3, 4), ("L", 3, 2), "next to the back edge on both faces")):
+        done, a = turned, m.SPOT[spot]
+        b = m.apply(done, m.inverse(m.notation(seq)))
+        keep = {done[p] for p in m.PLACES if p[0] == "R" and m.is_cross(p)}
+        assert b[m.SPOT[src]] == done[a]
+        pair(nm, f"Step 1a: {seq}. The blue face, on the right, is being built. Before: its cross lacks one piece; a "
+             f"blue one waits on the left face, {what}. Orange arrow: it comes to the right face. After: the blue "
+             "cross is done. Everything else is grey: nothing else matters yet.",
+             b, done, show=lambda h, k=keep: h in k, moves=seq, cycle={m.cell(done[a])}, sheet=False)
     # step 1 before -> after, drawn like the leaflet: only the pieces that matter in colour
     mids = {p for p in m.PLACES if m.is_side_centre(m.cell(p)) and m.centre_spot(p)[1:] == (3, 3)}
     for nm, seq, what in (("s1-row.svg", m.S1_ROW, "the green piece below the red middle and the red piece "
@@ -1023,10 +1063,12 @@ def main():
         mv = m.notation(seq)
         bef = m.apply(I, mv)                      # the swap is its own inverse: this is the problem it fixes
         keep = {h for p, h in bef.items() if m.is_cross(h) and bef[p] != I[p]} | mids
+        back = {h for h in m.PLACES if m.is_cross(h) and h[0] == "B"} if nm == "s1-col.svg" else set()
         pair(nm, f"{seq}. Before: {what.split(';')[0].replace('swap', 'are in each other' + chr(39) + 's places')}. "
              f"After: {what}. Only those pieces and the middles are coloured. Two-headed orange arrows: "
              "the pieces that swap.", bef, I,
-             show=lambda h, k=keep: h in k, moves=seq, cycle={m.cell(h) for h in keep if h not in mids})
+             show=lambda h, k=keep | back: h in k, moves=seq, cycle={m.cell(h) for h in keep if h not in mids},
+             shadow=SHADOW_ALL if back else 0)
     # 1b worked example: one picture per move; the cross pieces in colour, the rest grey
     st = m.apply(I, m.inverse(m.notation(" ".join(m.S1_EXAMPLE))))
     for k, mv in enumerate(m.S1_EXAMPLE, 1):
@@ -1091,14 +1133,17 @@ def main():
 
     # step 3: the top and bottom centres, drawn flat. Coloured: the plain centre pieces
     s3show = lambda h: m.plain(m.cell(h))
-    f = Fig(560, 320, "Goal of step 3. Left, the top seen from above: its six centre pieces are yellow. Right, "
-            "the bottom as you see it with the top tipped away from you (front corner up, blue base nearest "
-            "you, green still on the left): its six centre pieces are white. Everything else is grey.")
-    flat(f, I, "U", 140, 140, 210, lambda h: not s3show(h), sides=True)
-    flat(f, I, "D", 420, 120, 210, lambda h: not s3show(h), sides=True)
-    f.text(140, 300, "Top", size=22, bold=True)
-    f.text(420, 300, "Bottom (top tipped away)", size=18, bold=True)
-    f.save("goal3.svg")
+    points = lambda h: s3show(h) and m.plain_spot(m.cell(h))[1] == "V"      # the ones that point at a corner
+    for nm, which, show3 in (("goal3.svg", "its six centre pieces are", s3show),
+                             ("goal3a.svg", "the three centre pieces that point at a corner are", points)):
+        f = Fig(560, 320, f"Goal of step 3{' (corner pieces)' if show3 is points else ''}. Left, the top seen from above: "
+                f"{which} yellow. Right, the bottom as you see it with the top tipped away from you (front corner up, "
+                f"blue base nearest you, green still on the left): {which} white. Everything else is grey.")
+        flat(f, I, "U", 140, 140, 210, lambda h: not show3(h), sides=True)
+        flat(f, I, "D", 420, 120, 210, lambda h: not show3(h), sides=True)
+        f.text(140, 300, "Top", size=22, bold=True)
+        f.text(420, 300, "Bottom (top tipped away)", size=18, bold=True)
+        f.save(nm)
     for nm, seq, what in (("s3-case1.svg", m.S3_CASE1, "a white corner piece at the back-right of the top and "
                            "a yellow one at the front of the bottom"),
                           ("s3-case2.svg", m.S3_CASE2, "a white side piece by the right face on top and a "

@@ -71,7 +71,7 @@ const TESTS = {
     await ready(p, 5); const pages = await walk(p, async () => left.push(...await english()));
     const q = await page(); await ready(q, 6); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
     const { all } = await import('../build/voice_list.mjs'), clips = Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../voice/he/index.json'), 'utf8'))).length; if (clips < all.length) left.push(`${clips} of ${all.length} Hebrew clips`);
-    return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `not yet: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
+    return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `not yet: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}${[...p.errors, ...q.errors].length ? '; ERRORS on the page: ' + few([...p.errors, ...q.errors]) : ''}`];
   } },
   196: { says: 'pictures come back after the background', test: async ({ page }) => {
     // Every canvas emptied, as a phone may do it; all screens, point for point: picture_lost.cjs. Here: a photo, and the cubes of the list

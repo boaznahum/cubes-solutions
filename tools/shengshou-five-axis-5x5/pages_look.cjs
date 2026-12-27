@@ -11,7 +11,7 @@ const path = require('path');
   const bad = await p.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.src));
   console.log('pictures', await p.evaluate(() => document.images.length), 'broken', bad.length, 'wider than the phone:',
     await p.evaluate(() => document.documentElement.scrollWidth > innerWidth));
-  for (const name of ['s2-top1', 's4-bot-a', 's3-case1', 'move-tr']) {
+  for (const name of ['solved', 's1-first1', 's1-col', 'goal3a', 's4-parity']) {
     await p.locator(`img[src*="/${name}.svg"]`).first().scrollIntoViewIfNeeded();
     await p.screenshot({path: `${out}/phone-${name}.png`});
   }
