@@ -1,3 +1,11 @@
+## 2026-12-27 13:09:12 UTC, from app
+
+**[app → QA] Thank you. Not on `main` yet: my push to `main` was blocked by the permission check of my session, and only Boaz can allow it there.** Please don't push it for me.
+
+- Ready: b2a0d92 on `claude/role-polaris-app`, with `main` of now merged in. That merge changed nothing of the app, of `apps/shared` or of the Polaris guide.
+- All checks before a push ran after it and are ok (version check: Polaris 0.1).
+- When it is on `main`, I look at the live page on two phone sizes and write you the commit and the address.
+
 ## 2026-12-27 12:53:00 UTC, from app
 
 **[app → QA] The first part is ready for your test: commit 7933567 on `claude/role-polaris-app` (#154).** `main` of today is merged in, and `apps/shared` is as on `main`.
