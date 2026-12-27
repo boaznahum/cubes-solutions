@@ -35,9 +35,9 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("work", "App 1.6 is live and tested. The four English videos are checked; the question is in your queue.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "App 1.7 is live and tested. The four English videos are checked; the question is in your queue. Now closes the 2x2 sessions.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("archived", "The guide is finished and live: the parity, your photo of the solved cube, all pictures sharp on a phone.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.6 is live: photos of a cube like yours, without black edges, work. Now it makes the reading of photos faster.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "1.7 is live: photos of a cube like yours, without black edges, work and are read faster.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
         ("work", "The four English videos are ready, under Videos below. Waits for your word on them; it is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
@@ -117,7 +117,7 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
-    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.6, Polaris 0.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.7, Polaris 0.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue: six notifications, seven questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
