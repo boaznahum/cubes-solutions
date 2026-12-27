@@ -18,9 +18,10 @@ None.
 
 ## Questions
 
-1. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
-2. **[Polaris video]** News: the three clips. Ready: "Full corner turn" (8 s, no sound; checked by Video and QA). The elevator and the star algorithm follow: add them here, one item. Links in the manager's private memory. Then: is the motion right?
-3. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+1. **[2x2 video]** (#167, stops the Video session) Is the sample right, look and both voices, so that the four parts can be made like this? yes / what to change. One corner of Step 3, 26 s, English and Hebrew; no session can hear, so Boaz must listen. The English voice ends some seconds before the picture at some places (one film for both languages). Links in the manager's private memory.
+2. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
+3. **[Polaris video]** News: the three clips. Ready: "Full corner turn" (8 s, no sound; checked by Video and QA). The elevator and the star algorithm follow: add them here, one item. Links in the manager's private memory. Then: is the motion right?
+4. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 
 ## To do or to review, when Boaz has time
 

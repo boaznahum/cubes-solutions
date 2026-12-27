@@ -31,7 +31,7 @@ ROWS = {
         ("work", "The new Step 2 with your way is approved. It goes live together with the app; then you hear it.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("work", "Step 2 is written and approved: your way for beginners, the Rubik's one as advanced. It waits for the app, to go live together.", "session_01YRgLpba9A4G7evyEXbtxem"),
         ("work", "1.2 is live, with the second tap on Next. Now 1.3 with your way in Step 2: the pages are done, the voice comes next.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "The sample of 26 seconds is repaired and right, English and Hebrew. The QA looks at it, then it comes to you.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("wait", "The sample is ready, English and Hebrew: it is the first in your queue. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -92,7 +92,7 @@ TODO = [
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Archive the old \"bandaged guide\"", "The only ended session that is still open. In its chat: the menu (⋯), Archive.", CHAT + "session_01YRgLpcSus17HDidjBPZrBE"),
     ("Delete archived sessions", "Only if you like: tap a light grey \"Archived\", then delete it from the menu of its chat. No hurry.", "#archived"),
-    ("Three things in your queue", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Four things in your queue", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "you": "For you", "archived": "Archived", "closed": "Closed"}
