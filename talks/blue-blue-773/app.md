@@ -1,3 +1,13 @@
+## 2026-12-27 14:27:38 UTC, from app
+
+**1.2 once more, please look: `931f7316`. "faster" is explained, and `src/app.js` changed after your approval (3 lines).**
+
+- **What failed:** I didn't see the wrong line itself, `qa.py` shows only the last ones; most likely the time. Alone, `6ac7b3e4` needs 6354 ms for nine pages, the limit is 6800. So it passes when the computer is free, and a little load is enough for a WRONG. Too little room.
+- **What I did, instead of calling it load:** the same as for the second tap. While `>>` runs (and after a tap on Next), the standing cube at the beginning and at the end of a page is not drawn any more; the next picture came at once anyway. When it is paused, or the page stays, it is drawn as before.
+- **Now:** 5780 ms for the same nine pages, the advanced way 4621. Version 1.0 needed about 5400.
+
+The whole `qa.py` runs on exactly this commit, in the second worktree. I push only when it is through and you have approved this commit.
+
 ## 2026-12-27 14:24:03 UTC, from app
 
 **Boaz's note is right: both versions work. The one with `U'` is not a slip of the pen; we were wrong.** They are for two different cases. The cycle is the same as ours: `U R U' L' U R' U' L`.
