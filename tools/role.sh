@@ -9,6 +9,7 @@
 #     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
 #     bash tools/role.sh free ID                      # for the manager, when that session is closed: the role waits for a new one
+#     bash tools/role.sh proof CUBE [WORD]            # do they all reach each other? (skill manager, part D). Without WORD: gives a new one
 #     bash tools/role.sh new ID "TITLE" TALK:ME ...   # for the manager: a new role      (drop ID: takes a role away)
 #
 # ID = CUBE-JOB: 3x3-qa, bandaged-app, skewb-guide, polaris-video; and manager, infra, cloud, hw.
@@ -119,6 +120,24 @@ ready)
 free)
   id=$(norm "$2"); load "$id" || { echo "no such role"; exit 1; }
   write "$id" "ready for a new session, since $(date -u '+%Y-%m-%d %H:%M UTC')" ""; get; list "$id" ;;
+proof)      # who wrote the word where; hw's answer "WORD NAME NUMBER" must be back in the talk of the cube
+  cube=$2 word=$3; [ -n "$word" ] || { echo "proof-$(od -An -N3 -tx1 /dev/urandom | tr -d ' ')"; exit 0; }
+  hwtalk=$(git show "$ref:roles/hw.md" | sed -n 's/^talk: \(.*\):hw$/\1/p'); bad=0
+  has() { git show "$ref:talks/$1.md" 2>/dev/null | grep -qF -- "$2"; }
+  say() { if [ "$1" = 0 ]; then echo "yes  $2"; else echo "NO   $2"; bad=1; fi; }
+  for id in $(ids); do
+    [[ $id == "$cube"-* ]] || continue; load "$id"; talks=$(field talk); home=
+    for t in $talks; do [ "${t%%:*}" = "$hwtalk" ] || home=${t/:/\/}; done
+    if [[ $id == *-qa ]]; then has "$home" "$word"; say $? "$id asked its team in the talk"; continue; fi
+    has "$home" "$word"; say $? "$id answered the QA"
+    [[ $id == *-guide ]] && continue
+    for t in $talks; do [ "${t%%:*}" = "$hwtalk" ] || continue
+      name=${t##*:}; has "${t/:/\/}" "$word"; say $? "$id wrote to hw"
+      n=$(git show "$ref:talks/$hwtalk/hw.md" | grep -oE "$word $name [0-9]+" | head -1 | grep -oE '[0-9]+$')
+      [ -n "$n" ]; say $? "hw answered $id${n:+: $n}"
+      [ -n "$n" ] && has "$home" "$n"; say $? "$id gave the number of hw to the QA"
+    done
+  done; exit $bad ;;
 new|iam)
   id=$(norm "$2"); [[ $id =~ $word && -n $3 && $# -gt 3 ]] || { echo 'bash tools/role.sh new ID "TITLE" TALK:ME ...'; exit 2; }
   load "$id" && { echo "the role $id is there already"; exit 1; }
@@ -130,5 +149,5 @@ drop)
     c=$(git commit-tree "$(git write-tree)" -p "$ref" -m "The role $id is gone"); rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
     git push -q origin "$c:refs/heads/$branch" 2>/dev/null && { echo "gone: $id"; exit 0; }; sleep 2
   done; exit 1 ;;
-*) sed -n '2,17p' "$0"; exit 2 ;;
+*) sed -n '2,18p' "$0"; exit 2 ;;
 esac
