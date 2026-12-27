@@ -98,10 +98,10 @@ export function part(n, { cube, step, next, slow, later, known }) {
     const acts = n === 3
       ? [{ say: now.length > 1 ? S.two : S.tile(NAMES[c0[now[0][0].split(' ')[0]]]), marks: marks(now) }, ...y(S.bring)]
       : [{ say: S.piece, marks: out('orange', now.map(p => p[0])) }, ...y(S.front), { say: S.spot, marks: marks(hit.pairs) }, ...uw.flatMap(m => [S.yellow, { move: m, say: S.turnUw[m], along: orange }, { marks: marks(hit.pairs) }])];
-    const title = c.title.replace(/\.?$/, '.'), split = n === 4 && apart(c, later[4]), lines = [split ? { text: c.title } : { ok: true, text: c.title }, legend];
+    const title = c.title.replace(/\.?$/, '.'), split = n === 4 && apart(c, later[4]), lines = [legend, split ? { text: c.title } : { ok: true, text: c.title }];
     step({ title: [...turns, ...uw].length ? `Turn ${[...turns, ...uw].join(' ')}` : 'Hold it as it is', place: place({ name: c.title }), acts: [...acts, title], marks: marks(hit.pairs), lines, part: n });
     const at = moves.reduce((l, m) => [...l, l[l.length - 1].map(p => moved(p, m))], [hit.pairs.map(p => p[0])]);
-    const one = { big: true, place: place({ name: c.title, id: c.id }), sequence: moves, lines: lines.slice(0, 1), part: n };
+    const one = { big: true, place: place({ name: c.title, id: c.id }), sequence: moves, lines: lines.slice(1), part: n };
     const from = hit.pairs[0];
     if (split) { elsewhere(split, from, one, at.map(l => l[0])); continue; }
     const m4 = middle(moves), go = { say: 'Now do the moves.', ...(n === 4 ? { arrows: [['to', ...from]] } : {}) };
