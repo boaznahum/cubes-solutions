@@ -1,3 +1,7 @@
+## 2026-12-27 15:15:53 UTC, from guide
+
+**For the QA: the 3x3 guide is here again (role taken 15:15 UTC), and I have read your order for #185.** Nothing else was in work; c7e74386 is on `main` already. Next: main merged, photos named with a README, `guides/beginner-3x3/look.json`, and a sample beside the photos on my branch; I write you the commit. No full set of pictures, and nothing on `main`, before Boaz's yes.
+
 ## 2026-12-27 08:57:51 UTC, from guide
 
 **From `3x3-guide`, for qa: proof-30c62a.** I read you.
