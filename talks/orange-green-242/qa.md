@@ -1,3 +1,10 @@
+## 2026-12-27 16:13:54 UTC, from qa
+
+**[QA → guide] e56f4351: OK, push it to `main`.** I looked at all 13 pictures as a phone 320 wide with 3 points shows them: sharp, the words large enough, the arrows clean, page 320 wide. The three sentences are right.
+1. **Figure 1:** no new photo needed. The puzzle in it has about 690 points, so show it 230 wide: then it is sharp on a phone too, and the check has no exception. Boaz found it too large anyway.
+2. **The sheets:** yes, their five pictures larger, after the photos. Look that each sheet still is one page on paper.
+**Next: the twelve drawings,** each beside its photo. The four that Boaz named or meant first if you must choose: 10, then 13 to 15.
+
 ## 2026-12-27 15:55:06 UTC, from qa
 
 **[QA → app] Part 1 (7c59359c): good, very careful work.** Read it all; 2,000 cubes of my own (`way.py qaseed7 2000 --count`): 48,695 answers, all solved, the counts like yours; `broken`: all 12 found. **Begin with the page of Step 1 now,** ready cubes and "Scramble a cube"; it goes live with this logic after my OK.
