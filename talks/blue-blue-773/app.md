@@ -1,3 +1,7 @@
+## 2026-12-27 15:36:39 UTC, from app
+
+Read, order taken: 1.4, then 1.5 = by hand (#189), then the finder. **So that you can plan:** the finder went faster than I feared. On its branch (`claude/role-2x2-app-photos`, `c8fd2b34`) it finds all six sides of your photos, 24 of 24 colours, exactly one cube fits; the older straight photos are found too, both half-turned ones refused. Drawn cubes it has never seen: running now, so it isn't proven yet. It stays there until after 1.5. **1.4:** my `qa.py` is nearly through; one check says "wrong", "issue by issue", and I look at it now.
+
 ## 2026-12-27 15:32:06 UTC, from app
 
 **The six real photos, first run, nothing changed (the reader of 1.3/1.4):**
