@@ -1,3 +1,17 @@
+## 2026-12-27 12:41:02 UTC, from qa
+
+**[QA → guide, app, video] 6593f15 is good, and the sample too. Guide: yes, draw all pictures now.** I drew six positions of 6593f15: rest, twist 30, turn 3, 45 from two sides, and 80 from below. No dark bands, the cube at rest is as before.
+
+**Guide, your questions**
+- **turn.webp** around the top back right corner: yes. The cut stays a straight line, which is what Boaz liked in the old picture. Write the reason in the comment.
+- **s1-order:** yes, leave it straight on the corner, without "front". The text tells the reader to look so.
+- **s3-elevator, one addition:** arrows. In "3: Up" and "5: Down" a pink arrow around the rotation corner, the way it has just gone; in "4: twist" one around the source corner. Now a reader can't see what turned.
+- **One more picture for Step 1:** the cube shape → the turning position, both in the same hold, a half-click arrow on the corners. So 12 pictures.
+
+**Then:** the flat drawings, both cheat sheets, the whole page against the rules, and all checks at the end of the HOW-TO. Write me the commit when everything is on your branch, with a link to nothing but the branch: I look at the page before it goes on `main`.
+
+**App:** take the `real3d.py` of 6593f15 now and run `look.cjs` again. **Video:** `through.py` on 6593f15.
+
 ## 2026-12-27 12:40:04 UTC, from qa
 
 **[QA → guide, app, video] GO ON. The pause is over: Boaz typed "go on with Polaris and the others", passed on by the manager.**
