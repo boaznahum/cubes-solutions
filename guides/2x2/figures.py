@@ -132,64 +132,38 @@ def front(f, x, y, s, size=13):
     f.text(x - s * C30 - 22, y + 1.75 * s, "front", size, cls="muted")
 
 
-def top(f, st, x, y, c=48, good=(), show=None, below=True, pale=()):
-    """The top from above, its middle at x, y: the top face, round it the top row of each side folded out, and round that
-    (below) the row of the first layer, which the corners are compared with. good: corners in their places, ticked. pale:
-    corners whose top is pale, so that an arrow on it can be read."""
-    g, gap = 0.34 * c, 4
-    f.p.append(f'<rect x="{x - 0.2 * c:.1f}" y="{y - 0.2 * c:.1f}" width="{0.4 * c:.1f}" height="{0.4 * c:.1f}" class="body"/>')     # the hole
-    for p in [q for q in CORNERS if q[1] == 1]:
-        cx, cy = x + p[0] * c / 2, y + p[2] * c / 2
-        rect = lambda a, b, w, h, col, r: f.p.append(
-            f'<rect x="{a - w / 2:.1f}" y="{b - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{col}" class="ln" stroke-width="1.1"/>')
-        shape = lambda inset: " ".join(f"{x + u * c:.1f},{y + v * c:.1f}" for u, v in rounded(p[0], p[2], inset))
-        face = lambda col: f.p.append(f'<polygon points="{shape(1.5 / c)}" fill="{col}" class="ln" stroke-width="1.1"/>')
-        face(fill(st, p, (0, 1, 0), show))
-        if p in pale:
-            face('#fff" fill-opacity="0.72')
-        for n in ((p[0], 0, 0), (0, 0, p[2])):
-            for k, q in enumerate([p, (p[0], -1, p[2])][:2 if below else 1]):
-                r = c / 2 + gap + g / 2 + k * (g + gap + 3)
-                a, b = cx + n[0] * r, cy + n[2] * r
-                rect(a, b, g if n[0] else c - 3, g if n[2] else c - 3, fill(st, q, n, show), 2)
-        if p in good:
-            for cls, w in (("ln", 8), ("track", 4.5)):
-                f.p.append(f'<polygon points="{shape(1 / c)}" stroke-linejoin="round" '
-                           f'class="{cls}" fill="none" stroke-width="{w}"/>')
-        if p in good:
-            k = c / 48
-            d = f"M{cx - 11 * k:.1f},{cy + 1 * k:.1f} l{8 * k:.1f},{9 * k:.1f} l{14 * k:.1f},{-18 * k:.1f}"
-            f.p.append(f'<path d="{d}" fill="none" stroke="#fff" stroke-width="{10 * k:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
-                       f'<path d="{d}" fill="none" stroke="#1f1f1c" stroke-width="{5 * k:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
-    f.text(x, y + half(c, below) + 16, "front", 12, cls="muted")
+def ticks(f, places, x, y, s):
+    """An orange outline and a tick on the top of each corner in places: it is in its place."""
+    for p in places:
+        for cls, w in (("ln", 8), ("track", 4.5)):
+            f.p.append(f'<polygon points="{pts(tile(p, (0, 1, 0), 0, 0.04), x, y, s)}" class="{cls}" fill="none" stroke-width="{w}" stroke-linejoin="round"/>')
+        cx, cy = proj((0.52 * p[0], 1, 0.52 * p[2]), x, y, s)
+        k = s / 60
+        d = f"M{cx - 13 * k:.1f},{cy + 0.5 * k:.1f} l{9 * k:.1f},{8 * k:.1f} l{17 * k:.1f},{-17 * k:.1f}"
+        for col, w in (("#fff", 11), ("#1f1f1c", 5.5)):
+            f.p.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w * k:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def half(c, below=True):
-    """From the middle of top() to its edge."""
-    return c + (2 * (0.34 * c + 4) + 3 if below else 0.34 * c + 4)
-
-
-def corner_arrows(f, seq, x, y, c):
-    """Arrows on a top view: where each corner goes that moves."""
+def corner_arrows(f, seq, x, y, s):
+    """Arrows on the top of the cube: where each top corner goes that moves; two that change places get one arrow."""
     st = M.run(seq)
-    for b in [pos(k) for k in M.TOP]:
-        a = st[b][0]
-        if a == b:
-            continue
-        (ax, ay), (bx, by) = ((x + q[0] * c / 2, y + q[2] * c / 2) for q in (a, b))
-        t = math.atan2(by - ay, bx - ax)
-        mx, my = (ax + bx) / 2 - x, (ay + by) / 2 - y           # a little outwards, so that they don't meet
-        if math.hypot(mx, my) < 1:                              # the long one, across: away from the corner that stays
-            mx, my = -1, -1
-        out = 0.13 * c / math.hypot(mx, my)
-        ax, ay, bx, by = ax + mx * out, ay + my * out, bx + mx * out, by + my * out
-        u, a0, a1 = c / 60, 0.08 * c, 0.1 * c
-        sx, sy, ex, ey = ax + a0 * math.cos(t), ay + a0 * math.sin(t), bx - a1 * math.cos(t), by - a1 * math.sin(t)
-        line = f"M{sx:.1f},{sy:.1f} L{ex - 12 * u * math.cos(t):.1f},{ey - 12 * u * math.sin(t):.1f}"
-        head = " L".join(f"{ex + r * u * math.cos(t + d):.1f},{ey + r * u * math.sin(t + d):.1f}" for r, d in ((0, 0), (21, 2.6), (21, -2.6)))
-        f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="{11 * u:.1f}" stroke-linecap="round"/>'
+    go = [(st[b][0], b) for b in map(pos, M.TOP) if st[b][0] != b]
+    if len(go) == 2:
+        a, b = go[0]
+        return swap_arrow(f, *(proj((0.62 * p[0], 1, 0.62 * p[2]), x, y, s) for p in (a, b)), s / 62)
+    for a, b in go:
+        mx, mz = (a[0] + b[0]) / 2, (a[2] + b[2]) / 2           # a little outwards, so that they don't meet
+        if not (mx or mz):                                      # the long one, across: away from the corner that stays
+            mx, mz = 0, 0
+        out = 0.3 if mx or mz else 0
+        at = lambda t: proj((0.5 * (a[0] + t * (b[0] - a[0])) + mx * out, 1, 0.5 * (a[2] + t * (b[2] - a[2])) + mz * out), x, y, s)
+        (ax, ay), (bx, by) = at(0.06), at(0.94)
+        t, u = math.atan2(by - ay, bx - ax), s / 62
+        line = f"M{ax:.1f},{ay:.1f} L{bx - 12 * u * math.cos(t):.1f},{by - 12 * u * math.sin(t):.1f}"
+        head = " L".join(f"{bx + r * u * math.cos(t + d):.1f},{by + r * u * math.sin(t + d):.1f}" for r, d in ((0, 0), (18, 2.6), (18, -2.6)))
+        f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="{10 * u:.1f}" stroke-linecap="round"/>'
                    f'<path d="M{head} Z" fill="#fff" stroke="#fff" stroke-width="{6 * u:.1f}" stroke-linejoin="round"/>'
-                   f'<path d="{line}" stroke="#1f1f1c" stroke-width="{6 * u:.1f}" stroke-linecap="round"/><path d="M{head} Z" fill="#1f1f1c"/>')
+                   f'<path d="{line}" stroke="#1f1f1c" stroke-width="{5 * u:.1f}" stroke-linecap="round"/><path d="M{head} Z" fill="#1f1f1c"/>')
 
 
 def swap_arrow(f, a, b, u):
@@ -408,60 +382,76 @@ def fig_step2():
         one(f"compare-{i + 1}.svg", f"The top front right corner and the one below it, {title}. Without yellow and white, the outlined colours are: {foot}. "
             "The bottom floats under the cube as its shadow face", st, show=column, marks=marks, shadows=("bottom",), title=title, sub=sub, foot=foot, s=52)
     flat = lambda want: pick(lambda st: len(up(st)) == 4 and right(st) == want)
-    for i, (want, title, sub) in enumerate(((set(), "none", "turn U, count again"),
-                                            ({"UBL"}, "one", "go to 2c"),
-                                            ({"UFR", "UBR"}, "two, side by side", "go to 2d"),
-                                            ({"UFL", "UBR"}, "two, across from each other", "go to 2e"))):
-        f = Fig(360, 330, f"The top from above, with the sides folded out: {title} in place. The corners in their places have a tick")
-        f.text(180, 26, title, 18, True)
-        f.text(180, 47, sub, 14, cls="muted")
-        top(f, flat(want), 180, 182, 66, good=[pos(k) for k in want])
-        f.save(f"count-{i}.svg")
-    once, twice = M.CYCLE, f"{M.CYCLE} {M.CYCLE}"
-    a, b = "U R U' L'", "U R' U' L"                      # the sequence in two lines
+    three = lambda st: "the other three: " + {4: "all", 2: "one", 1: "none"}[len(right(st))]
+    # 2b: a corner in its place comes to the top front right
+    st = flat({"UBR"})
+    assert right(M.run("y", st)) == {"UFR"}
+    down("hold.svg", "one in its place", "bring it to the top front right", st, "y", ["y"], cheat=None, arrows=False)
+    # 2c: the other three
+    for i, (want, title, sub) in enumerate(((set(M.TOP), "all three", "go to Step 3"), ({"UFR"}, "none", "go to 2d"), ({"UFR", "UBL"}, "only one", "parity: go to 2e"))):
+        st = flat(want)
+        s = 52
+        a = room(BEHIND, s)
+        f = Fig(400, round(62 + a[2] + a[3] + 10), f"The front right corner is in its place; of the other three: {title}. The corners in their places have a tick. "
+                "The left side and the back float beside the cube as shadow faces")
+        f.text(200, 26, title, 18, True)
+        f.text(200, 47, sub, 14, cls="muted")
+        y = 62 + a[2]
+        cube(f, st, 200, y, s, shadows=BEHIND)
+        ticks(f, [pos(k) for k in want], 200, y, s)
+        front(f, 200, y, s)
+        f.save(f"count-{i + 1}.svg")
+    # 2d and 2e
+    once, twice, swap = M.CYCLE, f"{M.CYCLE} {M.CYCLE}", M.SWAP_LEFT
     before = lambda seq: M.run(M.inverse(seq), PLACES_GOAL)
-    for name, title, sub, cheat, st, seq, rows, small in (
-            ("cycle-1.svg", "one in its place, front right", "here once is enough", "one: do it once", before(once), once, ["U R U'", "L' U R'", "U' L"], [once]),
-            ("cycle-2.svg", "the other way round", "the same sequence twice", "the other way round: twice", before(twice), twice,
-             ["U R U'", "L' U R'", "U' L", "×2"], [f"({once}) ×2"]),
-            ("beside.svg", "two side by side", "the swapped two at the left", "two side by side", before(M.SWAP_LEFT), M.SWAP_LEFT, [a, b, "U2", a, b, "U'"],
-             [f"{once} U2", f"{once} U'"]),
-            ("across.svg", "two across from each other", "from any side; then U until it fits", "two across", before(M.SWAP_ACROSS), M.SWAP_ACROSS,
-             [a, b, "U'", a, b], [f"{once} U'", once])):
-        assert "".join(rows).replace(" ", "").replace("×2", "") * (2 if rows[-1] == "×2" else 1) == seq.replace(" ", "")
-        end, c = M.run(seq, st), 60
-        moving = [pos(k) for k in M.TOP if k not in right(st)]
-        assert len(right(st)) + len(moving) == 4 == len(right(end))
-        h = half(c)
-        f = Fig(560, round(66 + 2 * h + 24), f"The top from above, with the sides folded out, before and after {seq}. Ticked corners are in their places: "
-                f"{len(right(st))} before, 4 after. Arrows show where the others go")
-        f.text(280, 30, title, 18, True)
-        f.text(280, 51, sub, 14, cls="muted")
-        y = 66 + h
+    assert right(before(once)) == right(before(twice)) == {"UFR"} and right(before(swap)) == {"UFR", "UBR"}
+    down("cycle-1.svg", "none: move the three", "here once is enough", before(once), once, [once], cheat="none: do it once")
+    down("cycle-2.svg", "none: the other way round", "the same sequence twice", before(twice), twice, [f"({once}) ×2"], cheat="other way round: twice")
+    down("parity-1.svg", "parity, the other one at the back right", "now all four are in their places", before(swap), swap, [f"{once} U2", f"{once} U'"], cheat="only one: parity")
+    st = pick(lambda s: len(up(s)) == 4 and right(s) == {"UFR", "UBL"})
+    assert right(M.run(swap, st)) == {"UFR"}
+    down("parity-2.svg", "parity, the other one elsewhere", "now it is none of the three: 2d", st, swap, [f"{once} U2", f"{once} U'"], cheat=None, arrows=False)
 
-        def arrows(g, x, y, c):
-            if len(moving) == 3:
-                corner_arrows(g, seq, x, y, c)
-            else:
-                p, q = moving
-                reach = 0.36 if p[0] == q[0] else 0.3
-                at = lambda p: (x + 2 * reach * p[0] * c if p[0] != q[0] else x + p[0] * c / 2, y + 2 * reach * p[2] * c)
-                swap_arrow(g, at(p), at(q), c / 63)
-        for x, s in ((14 + h, st), (546 - h, end)):
-            top(f, s, x, y, c, good=[pos(k) for k in right(s)], pale=moving if s is st else ())
-        arrows(f, 14 + h, y, c)
-        size = 19 if len(rows) < 5 else 16
-        y0 = y + 14 * (len(rows) - 3) / 1.3                     # the lines in the middle, the arrow below them
+
+BEHIND = ("left", "back")
+
+
+def down(name, title, sub, st, seq, rows, cheat, arrows=True):
+    """Before, the moves, after, one below the other: with two shadow faces each, two cubes side by side are too small on a
+    phone. Ticks: in its place. cheat: the title of the cheat sheet's copy, which has only the cube before; None: no copy."""
+    end, s = M.run(seq, st), 52
+    a = room(BEHIND, s)
+    h = a[2] + a[3]
+    gap = 34 + 24 * len(rows)
+    f = Fig(400, round(60 + 2 * h + gap + 8), f"{title}. Before and after {seq}. Corners with a tick are in their places: {len(right(st))} before, {len(right(end))} after. "
+            "The left side and the back float beside the cube as shadow faces")
+    f.text(200, 26, title, 18, True)
+    f.text(200, 47, sub, 14, cls="muted")
+    y0, y1 = 60 + a[2], 60 + h + gap + a[2]
+    for y, now in ((y0, st), (y1, end)):
+        cube(f, now, 200, y, s, shadows=BEHIND)
+        ticks(f, [pos(k) for k in right(now)], 200, y, s)
+        front(f, 200, y, s)
+    if arrows:
+        corner_arrows(f, seq, 200, y0, s)
+    y = 60 + h + 8
+    for k, row in enumerate(rows):
+        f.text(222, y + 17 + 24 * k, row, 18, True, mono=True)
+    f.p.append(f'<path d="M62,{y - 2} L62,{y + 24 * len(rows) + 4}" class="arrow" stroke-width="4"/>'
+               f'<path d="M62,{y + 24 * len(rows) + 16} l-8,-14 l16,0 Z" class="head"/>')
+    f.save(name)
+    if cheat:
+        s = 46
+        a = room(BEHIND, s)
+        g = Fig(350, round(36 + a[2] + a[3] + 14 + 24 * len(rows)), f.label)
+        g.text(175, 24, cheat, 21, True)
+        y = 36 + a[2]
+        cube(g, st, 175, y, s, shadows=BEHIND)
+        ticks(g, [pos(k) for k in right(st)], 175, y, s)
+        corner_arrows(g, seq, 175, y, s)
+        front(g, 175, y, s)
         for k, row in enumerate(rows):
-            f.text(280, y0 - 12 - (size + 4) * (len(rows) - 1 - k), row, size, True, mono=True)
-        f.arrow(254, round(y0 + 6), 306)
-        f.save(name)
-        g = Fig(310, round(38 + 2 * h + 34 + 22 * len(small)), f.label)       # the cheat sheet's: only the before picture, with its arrows
-        g.text(155, 24, cheat, 21, True)
-        top(g, st, 155, 38 + h, c, good=[pos(k) for k in right(st)], pale=moving)
-        arrows(g, 155, 38 + h, c)
-        for k, row in enumerate(small):
-            g.text(155, g.h - 8 - 22 * (len(small) - 1 - k), row, 23 if seq == once else 20, True, mono=True)
+            g.text(175, g.h - 8 - 24 * (len(rows) - 1 - k), row, 20, True, mono=True)
         g.save("cheat-" + name)
 
 
@@ -489,26 +479,9 @@ def fig_swap():
     case("swap.svg", f"The two top corners in front are swapped: an arrow with two heads goes between them. After {seq} both are in their places. The left "
          "side floats beside the cube as its shadow face", "swap the two in front", "nothing else changes", st, seq, lambda st, p: True, lambda s: two,
          shadows=(("left",), ("left",)), over=arrow)
-    f = Fig(360, 330, "The top from above, with the sides folded out: the two corners at the back have a tick. An arrow with two heads between the two in front")
-    f.text(180, 26, "two side by side", 18, True)
-    f.text(180, 47, "hold them at the back", 14, cls="muted")
-    top(f, st, 180, 182, 66, good=[pos("UBR"), pos("UBL")], pale=two)
-    swap_arrow(f, (180 - 48, 182 + 33), (180 + 48, 182 + 33), 1.05)
-    f.save("swap-hold.svg")
     then = f"{seq} U"
     st = pick(lambda s: len(up(s)) == 4 and right(s) == {"UFL", "UBR"} and right(M.run(then, s)) == {"UBL", "UFL"})
-    c = 60
-    h = half(c)
-    f = Fig(560, round(66 + 2 * h + 24), f"The top from above, before and after {then}. Before, two corners across from each other have a tick; after, two "
-            "side by side, at the left")
-    f.text(280, 30, "two across from each other", 18, True)
-    f.text(280, 51, "once from any side, then turn U: two side by side", 14, cls="muted")
-    y = 66 + h
-    for x, s in ((14 + h, st), (546 - h, M.run(then, st))):
-        top(f, s, x, y, c, good=[pos(k) for k in right(s)])
-    beside(f, 280, y + 6, "R' F R' | B2 R F' | R' B2 | R2 U'")
-    f.text(280, y + 6 + 22 + 28, "then U", 16, True)
-    f.save("swap-across.svg")
+    down("swap-across.svg", "two across from each other", "once from any side, then U: two side by side", st, then, ["R' F R' B2 R F'", "R' B2 R2 U'  then U"], cheat=None, arrows=False)
 
 
 def fig_icon():

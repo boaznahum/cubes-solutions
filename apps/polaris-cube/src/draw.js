@@ -6,10 +6,13 @@ import { arrow, arrows } from './arrows.js';
 import { AXIS, CORNERS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
+import { NAMES } from './say.js';
 import { carried, pieceAt } from './script.js';
+import { look } from './see.js';
 
 export const VIEW = { yaw: 32, pitch: 27 };      // the reader's hold: the front, the top and the right side are seen; so are all corners but the one at the bottom back left
 const INK = { orange: '#ff8a00', cyan: '#00c8ff' }, frame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
+const SMALL = .625, NAME = { L: 'left', B: 'back', D: 'bottom' };      // the hidden faces float at the bottom, left and right of the cube
 const sheet = () => document.createElement('canvas'), ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));      // ends: 1 as a movement begins and ends, 0 in the middle
 const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };
 const drawn = new Map(), again = () => { if (!document.hidden) for (const [el, d] of drawn) if (!el.isConnected) drawn.delete(el); else if (el.clientWidth && d.last) d.show(...d.last); };      // every picture of the page, the small ones too (#196)
@@ -17,35 +20,52 @@ document.addEventListener('picturelost', () => setTimeout(again, 500)); document
 
 export class Drawing {
   /** small: only the puzzle, for the lists */
-  constructor(canvas, small = false) { Object.assign(this, { el: canvas, g: canvas.getContext('2d'), small, run: 0, rate: 1, matters: null, arrows: [], close: null, fine: 3, mask: sheet(), ring: sheet(), side: sheet() }); drawn.set(canvas, this); }
+  constructor(canvas, small = false) { Object.assign(this, { el: canvas, g: canvas.getContext('2d'), small, run: 0, rate: 1, matters: null, arrows: [], close: null, faces: [],  fine: 3, mask: sheet(), ring: sheet(), side: sheet() }); drawn.set(canvas, this); }
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
-    this.s = Math.min(W / (this.small ? 3.6 : 4.75), H / 3.6); this.x = W / 2 + (this.small ? 0 : .52 * this.s); this.y = H / 2;      // the corner beside it has its place at the bottom left, always: nothing moves when it comes
+    this.s = Math.min(W / (this.small ? 3.6 : 5.2), H / 3.6); this.x = W / 2; this.y = this.small ? H / 2 : Math.max(1.72 * this.s, H / 2 - .55 * this.s);      // the corner and the hidden faces beside it have their places, always: nothing moves when they come
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */
   show(cube, marks = [], turning = null) {
     this.last = [cube, marks, turning]; this.moving = !!turning; this.size(); this.cam = camera(VIEW.yaw, VIEW.pitch); const pose = turning ? turning.pose : cube.pose, how = { ...VIEW, scale: this.s, x: this.x, y: this.y }, grey = this.matters ? q => !this.matters(q) : undefined;
     if (!draw(this.el, pose, { ...how, grey })) return;                      // no picture to be had now: what was drawn last stays
-    const over = marks.map(m => m.piece).filter(Boolean);
-    for (const m of [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange'))) {      // orange last: a place that is reached shows its piece
+    const over = marks.map(m => m.piece).filter(Boolean), all = [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange'));
+    if (!this.small) this.float(cube, turning, how, grey, all, over);
+    for (const m of all) {      // orange last: a place that is reached shows its piece
       const q = m.piece || pieceAt(cube, m.place), gone = m.place && turning && turning.moving.includes(q) && !turning.whole; if (m.place && over.includes(q)) continue;
       this.outline(pose, how, q, INK[m.colour], (m.alpha ?? 1) * (gone ? ends(turning.f) : 1));      // a place that is empty for a moment has no outline
+    }
+    for (const m of all) if (m.label && !turning) {      // the name of a place, on its corner
+      const g = this.g, size = .23 * this.s, [x, y] = this.at(corner(m.place).map(v => v * .66)); g.save(); g.globalAlpha = m.alpha ?? 1; g.font = `600 ${size}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const wide = g.measureText(T(m.label)).width + .7 * size;
+      g.fillStyle = '#fffffff0'; g.strokeStyle = '#1b1b1b'; g.lineWidth = .02 * this.s; g.beginPath(); g.roundRect(x - wide / 2, y - .75 * size, wide, 1.5 * size, .4 * size); g.fill(); g.stroke(); g.fillStyle = '#1b1b1b'; g.fillText(T(m.label), x, y + .04 * size); g.restore();
     }
     if (this.small) return;
     if (this.close && !turning) this.straight(cube);
     if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1; g.drawImage(this.side, 0, this.el.height - this.side.height * this.s / this.side.s, this.side.width * this.s / this.side.s, this.side.height * this.s / this.side.s); g.restore(); }
     if (!turning) for (const a of this.arrows) arrow(this.g, a.map(p => this.at(p)), this.s * .62);
   }
+  /** The hidden faces in question, small, beside the cube, as if you saw them through the puzzle: the star and its four corners. They go as a movement begins and come with their new colours as it ends; in a row of moves only after the last one. */
+  float(cube, turning, how, grey, marks, over) {
+    const come = turning?.f > .5, faces = come ? turning.faces || this.faces : this.faces, alpha = turning ? (come ? !turning.more : !this.away) * ends(turning.f) : +!this.away; if (!faces.length || !alpha) return;
+    this.floats = []; const from = come ? turning.next : cube, s = this.s * SMALL, { width: w, height: h } = this.el, c = this.apart ||= sheet(); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } this.g.save(); this.g.globalAlpha = alpha;
+    for (const f of faces) {
+      const mid = on(this.cam, AXIS[f].map(v => -v)), px = Math.min(w / 2 / this.s - .88, 2.3) * (f === 'L' || (f === 'D' && faces.includes('B')) ? -1 : 1), py = -Math.min(1.72, (h - this.y) / this.s - .98) + (f === 'D' ? .12 : 0), x = this.x + px * this.s - mid[0] * s, y = this.y - py * this.s + mid[1] * s, mine = new Set([pieceAt(from, f), ...CORNERS.map(nameOf).filter(n => n.includes(f)).map(n => pieceAt(from, n))]), view = { ...how, scale: s, x, y, mirror: f, only: q => mine.has(q) };
+      if (!draw(c, from.pose, { ...view, grey })) break; this.g.drawImage(c, 0, 0); this.floats.push({ f, x: this.x + px * this.s, y: this.y - py * this.s, star: NAMES[look(from)[f]] });
+      for (const m of marks) { const q = m.piece || pieceAt(from, m.place); if (q === pieceAt(from, f) && !(m.place && over.includes(q))) this.outline(from.pose, view, q, INK[m.colour], alpha * (m.alpha ?? 1), .8); }
+      this.g.fillStyle = matchMedia('(prefers-color-scheme: dark)').matches ? '#b9b7ae' : '#6b6a64'; this.g.font = `${.2 * this.s}px system-ui, sans-serif`; this.g.textAlign = 'center'; this.g.fillText(T(NAME[f]), this.x + px * this.s, this.y - py * this.s + (f === 'D' ? 1.02 : .9) * this.s);
+    }
+    this.g.restore();
+  }
   /** Round the outer faces of a piece that look our way; the piece alone, so that no tip of a star before it makes a dent. */
-  outline(pose, how, piece, ink, alpha) {
-    if (!alpha) return; const { width: w, height: h } = this.el, { mask, ring } = this; for (const c of [mask, ring]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    draw(mask, pose, { ...how, only: q => q === piece, mask: () => true }); const g = ring.getContext('2d');
+  outline(pose, how, piece, ink, alpha, wide = 1) {
+    if (!alpha || (piece.startsWith('star') && !how.mirror && dot(on(pose[piece], AXIS[piece.slice(5)]), this.cam.slice(6)) <= 0)) return; const { width: w, height: h } = this.el, { mask, ring } = this; for (const c of [mask, ring]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    draw(mask, pose, { ...how, keep: false, only: q => q === piece, mask: () => true }); const g = ring.getContext('2d');
     for (const [colour, r] of [['#1a1a1a', .072], [ink, .056]]) {
-      g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h); for (let i = 0; i < 20; i++) g.drawImage(mask, Math.cos(i * Math.PI / 10) * r * this.s, Math.sin(i * Math.PI / 10) * r * this.s);
+      g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h); for (let i = 0; i < 20; i++) g.drawImage(mask, Math.cos(i * Math.PI / 10) * r * wide * this.s, Math.sin(i * Math.PI / 10) * r * wide * this.s);
       g.globalCompositeOperation = 'source-in'; g.fillStyle = colour; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-out'; g.drawImage(mask, 0, 0);
-      this.g.globalAlpha = alpha; this.g.drawImage(ring, 0, 0); this.g.globalAlpha = 1;
+      this.g.save(); this.g.globalAlpha = alpha; this.g.drawImage(ring, 0, 0); this.g.restore();
     }
   }
   /** One corner alone, as you look straight at it: {place, piece, round}. round: from its white anticlockwise to the next colour. */
@@ -77,12 +97,12 @@ export class Drawing {
     return true;
   }
   /** Plays one movement; the outlines go with it. True when it reached its end. */
-  async play(cube, m, marks = []) {
+  async play(cube, m, marks = [], faces = this.faces, more = false) {
     const run = ++this.run, { at, next, moving } = move(cube, m), then = carried(marks, m), whole = m.kind === 'hold' || m.kind === 'cube', over = this.clock(PACE[whole ? 'wholeTurn' : m.kind === 'all' ? 'openTurn' : 'turn']); let before = 0;
     for (let f = 0; f < 1;) {
-      f = over(); const t = performance.now(); this.show(cube, marks, { pose: at(f), f, moving, whole }); await frame(); if (run !== this.run) return false;
+      f = over(); const t = performance.now(); this.show(cube, marks, { pose: at(f), f, moving, whole, next, faces, more }); await frame(); if (run !== this.run) return false;
       const took = performance.now() - t, both = Math.min(took, before); before = document.hidden ? 0 : took; if (both > PACE.slowFrame) { this.fine = Math.max(1, Math.min(this.fine, 3) * Math.max(.5, Math.sqrt(PACE.slowFrame / both))); before = 0; }      // a slow phone: coarser pictures while it moves
     }
-    this.show(next, then); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); return run === this.run;
+    this.faces = faces; this.away = more; this.show(next, then); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); return run === this.run;
   }
 }

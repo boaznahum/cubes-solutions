@@ -10,7 +10,7 @@ const { devices } = require('playwright'), fs = require('fs'), path = require('p
       await p.addInitScript(() => { window.phone = 0; window.played = 0; if (window.speechSynthesis) speechSynthesis.speak = () => { window.phone++; }; addEventListener('DOMContentLoaded', () => 0); const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (/m4a$/.test(this.src)) { this.playbackRate = 6; this.addEventListener('ended', () => { window.played++; }, { once: true }); } return play.call(this); }; });
       if (how === 'the list never comes') await p.route('**/voice/index.json', r => r.abort()); else await p.route('**/voice/*.m4a', r => (parseInt(r.request().url().match(/(\w)\.m4a$/)[1], 16) % 2 ? r.abort() : (asked++, r.continue())));
     });
-    await ready(p, 4); for (let k = 0; k < 3; k++) { await p.waitForFunction(() => !document.getElementById('next').disabled, null, { timeout: 60000 }); await p.click('#next'); } await p.waitForFunction(() => !document.getElementById('next').disabled, null, { timeout: 60000 });
+    await ready(p, 6); for (let k = 0; k < 3; k++) { await p.waitForFunction(() => !document.getElementById('next').disabled, null, { timeout: 60000 }); await p.click('#next'); } await p.waitForFunction(() => !document.getElementById('next').disabled, null, { timeout: 60000 });
     const { phone, played } = await p.evaluate(() => ({ phone: window.phone, played: window.played })), at = await p.evaluate(() => JSON.parse(localStorage.getItem('2x2')).at);
     ok(!phone && at >= 3 && (how === 'the list never comes' ? !played : played > 1), `${how}: ${played} clips heard, the phone's own voice ${phone} times, and the guiding went on to page ${at}`);
   }));

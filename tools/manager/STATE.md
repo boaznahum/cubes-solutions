@@ -10,10 +10,9 @@ The repository is public: nothing private stands here. Private links (Drive, the
 3. **Your session id is another one than before?** (`get_session` without an id; the old one was session_01YRgLpYDGDf9wvbULmxCJH7.) Then:
    - `send_message` to every open QA (`role.sh list`): "I am the new manager, write to me from now on; send again what you wrote since 16:25 UTC."
    - the page: the new id in `OTHERS` (first row) and in `TODO` (last row) of `sessions_page.py`.
-   - the daily reminder "Hebrew in the 3x3 videos" (10:23, Boaz's time; trig_01JWeLNyQkPYBw88qs1a9Ej1) still wakes the old session: make the same one for yourself (`get_trigger` shows its text), then delete the old one.
    - The sessions that were opened before stand under the old manager in Boaz's app. New ones stand under who opens them.
 4. `ReadNotifications` until 0 remain.
-5. In the background, one of each, never two (look first whether they still run): `bash tools/role.sh listen me` and `bash tools/manager/page_timer.sh` (both with timeout 7200000).
+5. **STOPPED by Boaz, 27 December 2026, 20:15 UTC ("stop it now wait for my request, I'm out of tokens"): start neither `page_timer.sh` nor `role.sh listen me`, also not after a clear, until Boaz asks for it. Every wake reads the whole chat again.** Before that: in the background, one of each, never two (look first whether they still run): `bash tools/role.sh listen me` and `bash tools/manager/page_timer.sh` (both with timeout 7200000).
 6. The page "Cube sessions" (skill, part E): `links.json` and `usage.json` must lie beside the file that you make; missing: "The page" below.
 7. Tell Boaz in two lines that you are here, then the queue line. No long list.
 
@@ -38,12 +37,13 @@ New sessions start with `effort: "medium"`; the manager is on high (`/effort hig
 
 ## Where things stand, 2026-12-27, 16:25 UTC
 
-The queue itself is in `QUESTIONS.md`: 6 notifications, 7 questions, 1 task, nothing pending.
+The queue itself is in `QUESTIONS.md`.
 
 - **Tokens are short.** The week was 52% used at 16:09 UTC and begins anew on Friday, 1 January, 21:00 Boaz's time; at that pace it is full about Tuesday midday. Boaz said "Don't switch" to pausing a cube (16:01). The biggest user was the manager's own long chat (about a third), so Boaz starts a new one.
 - **3x3:** guide and app 1.18 live: Boaz's GAN, a cube entered by hand (#185, #186, #190, #196). All English videos with the GAN are ready (#110; "3x3 GAN 0" = the full one, 1 to 7, on the page and in the queue), the thumbnails too. The whole 3x3 is archived since 17:34 UTC, every role free, nothing off main. Open the QA again: after Boaz's word on the videos, or the review of the Hebrew ones (they still show the old cube).
-- **2x2:** guide and app 1.7 live. The QA was asked at 17:48 UTC to close Video, App and then itself; it writes when ready, then archive it and `role.sh free 2x2-qa`. Video: all four English parts are ready and in the queue (question); after the yes: titles, thumbnails, the full film.
-- **Polaris:** Boaz's list of pictures is live, 11, 12 and 21 too (a39068ff). App 0.5, the guided Step 1, is live (3e895904); both in the queue. Next: the stars, 0.6. After Boaz's yes to the two clips (queue): tell the QA, then hw deletes its pictures and drafts.
+- **2x2:** guide with Boaz's simpler Step 2 (#197) and shadow faces (#198), "Why it works", and app 1.9, all live (20:46 UTC). The QA closes the team now, then I archive the QA. Video is archived; nothing to YouTube before Boaz's answer (queue). Video: all four English parts are ready, part 3 with the old Step 2 (question in the queue); after that: titles, thumbnails, the full film.
+- **Five Axis 5x5** (`guides/shengshou-five-axis-5x5/`): new on 27 December, because Boaz asked for a guide session. Roles five-axis-5x5-qa and five-axis-5x5-guide, no App, no Video; talk red-blue-297; #111. Boaz sent the Guide 12 photos and asked for realistic pictures: one sample first, shown in the Guide's chat. Beside it, wrong texts are corrected without a question. (The Five Axis 3x3 sessions of 20:00 UTC were a mix-up, closed; what they found stands in #112, not in the queue.)
+- **Polaris:** Boaz's list of pictures is live, 11, 12 and 21 too (a39068ff). App 0.7, Steps 1 and 2, is live (9f17d981); both in the queue. Next: Step 3, the leaves, 0.8. The Guide session is archived since 19:06 UTC; the QA opens a new one after Boaz's word on the pictures. Open now: QA and App. After Boaz's yes to the two clips (queue): tell the QA, then hw deletes its pictures and drafts.
 - **Skewb, bandaged, infra, cloud:** closed, all on main. Skewb app 1.12, bandaged app 2.16. Infra has #140, #162, #180; #156 waits in the queue. The branch `claude/wizardly-heisenberg-rv6qki` stays until the arrows question is answered.
 - **#196** (new): all apps, small pictures and floating faces stay away after the background; also the photo pictures, the 2x2 tests them before 1.6.
 - **hw** (the computer at home, "video-creation-hw-server"): `send_message` is refused, write in the talk `white-white-324`; its record can be read. It is on Auto, but Auto can still ask: at 16:23 UTC a copy of the finished video into Drive really waited until Boaz allowed it at 16:26. So "asks permission" is not a false alarm. Look at once: `list_events` of it, a tool call without a result is the one that waits; tell Boaz what it does and whether it is harmless. Boaz has two chats with this name: the real one (local id 5a177721..., the terminal, also seen in the app) and a copy that names the same claude.ai id but isn't in the record; only the copy may be closed. The mode is changed with `/` → permission mode, not by tapping the word.

@@ -4,7 +4,7 @@ Page: https://boaznahum.github.io/cubes-solutions/guides/2x2/
 
 The ordinary 2x2x2: 8 corners, no centres and no edges. Not [Meffert's Pocket Cube](../mefferts-pocket-cube/), which changes its shape.
 
-**Status:** Boaz agreed to the story on 2026-12-27 (#164) and chose the new Step 2 on the same day. The page and both cheat sheets are done (#165).
+**Status:** Boaz agreed to the story on 2026-12-27 (#164) and gave the Step 2 of now, one corner first and then the other three, on the same day (#197). The page and both cheat sheets are done (#165).
 
 ## The method in short
 
@@ -13,7 +13,7 @@ The [3x3 guide](../beginner-3x3/) without its edge steps. Three steps, and **no 
 | 2x2 | from the 3x3 guide | Sequences |
 | --- | --- | --- |
 | 1. White corners, white on top | Step 2 | `R' D' R`; `R' D2 R D`, `D' R' D R`, `D F D' F'` |
-| 2. Yellow corners to their places, yellow on top | Step 5 | `U R U' L' U R' U' L`, once or twice; twice with `U2` or `U'` between |
+| 2. Yellow corners to their places, yellow on top | Step 5 | `U R U' L' U R' U' L`, once or twice; for parity twice with `U2` between |
 | 3. Orient the yellow corners | Step 6 | `(R' D' R D) ×2`, once or twice |
 
 What is different from the 3x3:
@@ -53,17 +53,16 @@ What is different from the 3x3:
 
 **In its place: compare the corner with the one right below it.** Leave out the yellow on the top one and the white on the bottom one. **The same two colours are left on both? Then the top corner is in its place,** also when it is turned and the colours don't meet. For example: yellow, red and blue belongs above white, red and blue.
 
-Count the corners that are in their places, and act on what you see:
+1. **One corner first.** Turn `U` until a corner is in its place; there always is one. Best is the one at the top front right, or one beside it. Turn the whole cube (`y`) until it is at the top front right. From here on don't turn the whole cube.
+2. **Count the other three:**
 
-| In their places | Do |
+| Of the other three, in their places | Do |
 | --- | --- |
-| none | turn the top, `U`, and count again (three turns at most) |
-| one | turn the whole cube (`y`) until it is at the top front right; `U R U' L' U R' U' L`. Not all in their places? The same once more |
-| two side by side | hold these two at the right, the swapped two at the left: `U R U' L' U R' U' L U2 U R U' L' U R' U' L U'` |
-| two across from each other | any side in front: `U R U' L' U R' U' L U' U R U' L' U R' U' L`, then turn `U` until all four are in their places |
-| all four | Step 3 |
+| all three | Step 3 |
+| none | `U R U' L' U R' U' L`. Not all in their places? The same once more |
+| only one, any of them (parity) | `U R U' L' U R' U' L U2 U R U' L' U R' U' L U'`, then count the other three again: all three, or none |
 
-Three can't be. Each case comes out in one go; nobody has to count again.
+Two can't be. Parity comes at most once.
 
 ### Step 3: orient the yellow corners
 
@@ -86,19 +85,20 @@ On the page after Step 3, for those who want it. It takes the place of the seque
 2. `y` until these two are at the back.
 3. `R' F R' B2 R F' R' B2 R2 U'`: the two in front change places, nothing else changes, and yellow on top stays on top. So it also works at the very end.
 
-## Step 2, three ways
+## Step 2, four ways
 
-Only the part "to their places" is different; Steps 1 and 3 are the same with each. **Beginner and advanced are on the page** (decided by Boaz, 2026-12-27). The third was on the page until then; it stays in `model.py` (`turn`).
+Only the part "to their places" is different; Steps 1 and 3 are the same with each. **Beginner and advanced are on the page.** The beginner way is Boaz's (2026-12-27: the one before was "too complicated"). The two others were on the page before; they stay in `model.py` (`count`, `turn`).
 
-| | Beginner: count, and act on it | Advanced: one swap | Before: turn the top until exactly one |
-| --- | --- | --- | --- |
-| From | the 3x3 guide's Step 5, and that sequence twice with `U2` or `U'` between | [Rubik's Mini Solution Guide](https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf), page 25 (sequence and page compared with the original, 2026-12-27) | the 3x3 guide, Step 5 |
-| New to learn | no new sequence | a sequence of 10 turns, with turns of the back | nothing |
-| Two swapped across | one go, from any side | the swap twice | the sequence once from any side, then again from the start |
-| Turns in Step 2: average, most | 13.2, 20 | 11.7, 24 | 12.7, 29 |
-| Turns in Steps 2 and 3: average, most | 49.2, 72 | 47.7, 76 | 48.7, 81 |
+| | Beginner: one corner first, then the other three | Advanced: one swap | Before: count all four | Before that: turn the top until exactly one |
+| --- | --- | --- | --- | --- |
+| From | Boaz; the sequences: the 3x3 guide's Step 5, and that sequence twice with `U2` between | [Rubik's Mini Solution Guide](https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf), page 25 (sequence and page compared with the original, 2026-12-27) | the 3x3 guide, Step 5, twice with `U2` or `U'` between | the 3x3 guide, Step 5 |
+| New to learn | no new sequence, one hold for everything | a sequence of 10 turns, with turns of the back | no new sequence, but a case and a hold each for two side by side and two across | nothing |
+| Two swapped across | the same as every parity | the swap twice | one go, from any side | the sequence once from any side, then again from the start |
+| Turns in Step 2: average, most | 16.0, 35 | 11.7, 24 | 13.2, 20 | 12.7, 29 |
+| Turns in Steps 2 and 3: average, most | 52.0, 87 | 47.7, 76 | 49.2, 72 | 48.7, 81 |
 
-- **`U2` between is for two side by side, `U'` for two across.** Neither does the other's work, from any side. The last turn only brings the top back: turn `U` until it fits.
+- **Easier to remember, a little longer:** about 3 turns more on average than counting all four.
+- The parity sequence swaps the two at the left. Is the other corner that is in its place at the back right, then all four fit at once; else the front right one alone, and the three go round.
 - The advanced sequence turns no corner, so it can also come after Step 3, with yellow up already. The others turn corners and must come before it.
 
 ## Files
@@ -110,7 +110,7 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 | `cheat-sheet-bw.html` | The same for a black-and-white printer. Made, with `img/bw/`, by `python3 tools/2x2/bw_sheet.py`: change that, not the page |
 | `../../tools/2x2/shot.js`, `sheets.sh` | The page and the sheets at phone width, light and dark, and the sheets as they print |
 | `look.json` | How Boaz's real cube looks, measured on its photos (`../../tools/2x2/photos/`): round corners, gaps, screw, colours. The one source for the guide, the app and the videos |
-| `../../tools/2x2/real3d_guide.py` | The realistic cubes in the pictures, drawn from `look.json` by `cube3d.py`. **After a change to `figures.py` or `look.json` run this instead of `figures.py`** (`pip install bpy pillow numpy scikit-image`, about 3 minutes; with names only those pictures): `figures.py` alone puts the drawn cubes back. The views from above, the black-and-white sheet and the icon stay drawn; the first two in the same shape |
+| `../../tools/2x2/real3d_guide.py` | The realistic cubes in the pictures, drawn from `look.json` by `cube3d.py`. **After a change to `figures.py` or `look.json` run this instead of `figures.py`** (`pip install bpy pillow numpy scikit-image`, about 3 minutes; with names only those pictures): `figures.py` alone puts the drawn cubes back. The black-and-white sheet and the icon stay drawn |
 | `img/photo.webp` | The photo at the top: `tools/photo-cutout.py tools/2x2/photos/new-2026-12-27-1531-2.jpg guides/2x2/img/photo.webp --size 900`. 883 points wide, all that the original has: shown at most 290 wide |
 | `../../tools/2x2/look_sample.py`, `look_measure.py` | The drawn cube beside the photos (`review/look-sample.png`), and where the numbers come from. Run them after a change of `look.json` |
 | `figures.py` | Draws every picture in `img/` from `model.py` states. `steps` and `notation` come twice, for phones and wide screens |

@@ -1,6 +1,6 @@
 """Make cheat-sheet-bw.html, the black-and-white cheat sheet, from cheat-sheet.html.
 
-Run:  python3 bw_sheet.py   (after python3 figures.py, which draws img/bw/)
+Run:  python3 bw_sheet.py   (after tools/shengshou-five-axis-5x5/real3d_guide.py, which draws img/bw/ too)
 Boaz prints in black and white (2026-12-19). The same sheet, with the pictures of img/bw/:
 letters for colours, light grey for pieces that don't matter, dashed black arrows. Two pages,
 three pictures across (Boaz allowed two pages). Change cheat-sheet.html, then run this again.
@@ -24,7 +24,7 @@ def main():
     rep('cheat-sheet.html">', 'cheat-sheet-bw.html">')                       # the canonical link
     rep('<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>',
         '<a class="print-btn" href="cheat-sheet.html">In colour</a>')
-    c = c.replace('src="img/one-s', 'src="img/bw/s').replace(".svg?v=1220d", ".svg?v=1220bw3")   # bump with the pictures
+    c = c.replace('src="img/one-s', 'src="img/bw/s').replace(".svg?v=1227b", ".svg?v=1227bwb")   # bump with the pictures
     c = c.replace("Orange double arrows", "Dashed double arrows")
     rep("<h1>Five Axis 5x5: steps 1 to 4</h1>",
         "<h1>Five Axis 5x5: steps 1 to 4 <small>(black and white)</small></h1>")

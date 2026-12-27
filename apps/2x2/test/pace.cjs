@@ -14,7 +14,7 @@ const NONE = 'We solve it in three steps.';
     await p.addInitScript(k => { for (const [a, b] of Object.entries(k)) if (localStorage.getItem(a) === null) localStorage.setItem(a, b); }, { '2x2-sound': JSON.stringify({ time: 1, on }), ...kept });
     await p.goto(`http://localhost:${server.address().port}/apps/2x2/`); await p.click('#choose'); await p.waitForSelector('#list button');
     await p.evaluate(() => { window.said = []; const s = document.getElementById('subtitle'); new MutationObserver(() => window.said.push([performance.now(), s.textContent])).observe(s, { childList: true, characterData: true, subtree: true }); });
-    await p.locator('#list button').nth(6).click(); await p.waitForSelector('#guide:not([hidden])'); return p;
+    await p.locator('#list button').nth(8).click(); await p.waitForSelector('#guide:not([hidden])'); return p;
   };
   const said = (p, k) => p.waitForFunction(x => window.said.length >= x, k, { timeout: 30000 }).then(() => p.evaluate(() => window.said)), at = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2')).at), near = (a, b) => Math.abs(a - b) < 260;
   const state = p => p.evaluate(() => { const b = document.getElementById('rolled'), s = document.getElementById('subtitle').getBoundingClientRect(), r = b.getBoundingClientRect(); return { old: [...b.querySelectorAll('.old')].map(e => e.textContent), text: document.getElementById('subtitle').textContent, low: Math.round(r.bottom - s.bottom), next: !document.getElementById('next').disabled, choice: document.getElementById('pace').checkVisibility(), pressed: document.querySelector('[data-pace][aria-pressed=true]')?.dataset.pace }; });

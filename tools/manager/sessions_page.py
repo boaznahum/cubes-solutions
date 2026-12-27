@@ -35,10 +35,10 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("work", "App 1.7 is live and tested. The four English videos are checked; the question is in your queue. Now closes the 2x2 sessions.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("archived", "The guide is finished and live: the parity, your photo of the solved cube, all pictures sharp on a phone.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.7 is live: photos of a cube like yours, without black edges, work and are read faster.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "The four English videos are ready, under Videos below. Waits for your word on them; it is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "Your simpler Step 2 is live in guide and app; all 648 positions tried, always right. Tests the app on the site.", "session_01YRgLpauPX3ran18DoU2AhC"),
+        ("work", "Live: your simpler Step 2 and the shadow faces. Now: the section Why it works.", "session_01YRgLpaJou6McS2v9sMu1aD"),
+        ("work", "1.8 is live, with your simpler Step 2. Now: 1.9, one better sentence.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
+        ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -47,9 +47,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Checked all 29 pictures of the guide on the site. App 0.5 is live and tested on the site. Next: 0.6. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("work", "Your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "0.5 is live: it guides you through Step 1, the corners. Next: the stars, 0.6.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
+        ("work", "Checked all 29 pictures of the guide on the site. App 0.7 is live and tested on the site. Next: 0.8, the leaves. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
+        ("work", "0.7 is live: it guides you through the corners and the stars. Next: the leaves, 0.8.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
@@ -57,6 +57,12 @@ ROWS = {
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
         ("archived", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
+    ],
+    "Five Axis 5x5": [
+        ("work", "Compared the guide with the rules: all sequences are right, some texts get corrected. Leads the guide session.", "session_01YRgLpYD3p1cuXv9QkuZpsX"),
+        ("work", "Live: realistic pictures in the whole guide, from your 12 photos. Now: corrected texts.", "session_01YRgLpZKzJR3S2wYSGaMQpc", SITE + "guides/shengshou-five-axis-5x5/"),
+        ("closed", "No app.", ""),
+        ("closed", "No videos.", ""),
     ],
 }
 
@@ -70,6 +76,8 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("Five Axis 3x3 QA", "Today, 22:00. Opened by mistake.", "session_01YRgLpcAFkGe31RpmYMMguf"),
+    ("Five Axis 3x3 guide", "Today, 22:01. Opened by mistake.", "session_01YRgLpc9EjiEYaKdj7nb9Y3"),
     ("Polaris guide", "Today, 14:09.", "session_01YRgLpaUSqRiSHyaQmkB3qr"),
     ("bandaged guide", "22 December.", "session_01YRgLpcSus17HDidjBPZrBE"),
     ("3x3 guide", "The guide with the black cube.", "session_01YRgLpYHANPGAhNpedyx2gF"),
@@ -78,6 +86,9 @@ OLD = [
     ("Test cube app", "Today, 14:50. A test.", "session_01YRgLpb3SCNHgc2M99uPRVq"),
     ("Test cube guide", "Today, 14:50. A test.", "session_01YRgLpcbxpiQao2JW83dPx8"),
     ("Test cube video", "Today, 14:50. A test.", "session_01YRgLpbxnSKkwk7tNeUT13w"),
+    ("2x2 app", "Today, 11:06.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+    ("2x2 QA", "Today, 11:06.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+    ("2x2 guide", "Today, 16:19.", "session_01YRgLpba9A4G7evyEXbtxem"),
     ("2x2 guide", "Today, 14:35.", "session_01YRgLpbmjumjrw4KQyu5vRa"),
     ("2x2 guide", "Today, 11:06.", "session_01YRgLpbKvPYVHeYk3qozvUD"),
     ("2x2 video", "Today, 11:06. Never started.", "session_01YRgLpYiVd62Zdhxjvorwao"),
@@ -116,10 +127,10 @@ VIDEOS = [
 ]
 
 TODO = [
-    ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
-    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.7, Polaris 0.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
+    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.8, Polaris 0.7, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: six notifications, seven questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: six notifications, seven questions, two tasks", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the

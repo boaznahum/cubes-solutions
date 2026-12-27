@@ -14,13 +14,14 @@
 
 | The guide's three steps without a page: the colours that a reader sees (`src/see.js`), the rules (`src/engine.js`), the whole solve (`src/way.js`) | done; `test/way.py` judges every answer |
 | The page of Step 1: ready cubes, "Scramble a cube", "My cubes", Beginner and Advanced, "I'm lost", both languages, no voice; an icon drawn from the model (`build/icon.cjs`) | done (0.5), with the QA |
-| Then the stars, then the leaves and the end; the voice when the words are approved | to do, in this order, each live after the QA's yes |
+| The page of Step 2, the stars; hidden faces float beside the cube (0.6) | in work |
+| Then the leaves and the end; the voice when the words are approved | to do, in this order, each live after the QA's yes |
 
 What isn't there yet has no button.
 
 **The files of the guiding:** `say.js` (every sentence; the guide's own come from its page), `he.js` and `words.js` (Hebrew), `script.js` (the steps as data), `parts.js` (a change of the way), `pack.js` (a cube as text), `bank.js` with `cubes.json` (ready cubes, made by `build/bank.mjs`), `draw.js` and `arrows.js` (the puzzle on the page), `app.js` (the page). The live cube is `free.js`, address `#turn`.
 
-**"Straight on":** in Step 1 a corner's colours are read as you look straight at it, and one of its sides is often hidden. So the page shows that corner alone, straight on, beside the cube, and no hidden face: a hidden face floats as a mirror image, and there "anticlockwise" is wrong.
+**"Straight on":** in Step 1 a corner's colours are read as you look straight at it, and one of its sides is often hidden. So the page shows that corner alone, straight on, beside the cube, and no hidden face: a hidden face floats as a mirror image, and there "anticlockwise" is wrong. In Step 2 the hidden face with the star in question floats at the bottom right (left for the left face), as if you saw it through the puzzle; it goes as the cube moves and comes back with the new colours.
 
 **What the app itself assumes about the puzzle:** there are stars, corners and leaves (6, 8, 24); the pieces of one kind have the same shape; the half click is 60 degrees and a click 120 (`step()` in `src/cube.js`); all 8 corners are twisted before a turn; a dark ball is in the middle. Everything else is read from the guide's and the clips' files, so a better model needs only `python3 build/from_guide.py --shape`.
 

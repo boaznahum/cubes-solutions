@@ -6,10 +6,10 @@ const TESTS = {
   154: { says: 'the whole app', test: async ({ page }) => {
     // Its parts one after the other (PLAN.md). The flag goes only with Boaz's word, when the steps, the words and the voice are on the site.
     const p = await page(), first = await state(p); await p.click('#all'); await rest(p); await p.click('#turnBack'); await rest(p); const s = await state(p), cube = !first.open && s.open && s.moves === "URF'" && !p.errors.length;
-    const parts = { 'the live cube': cube, 'Step 1': await p.locator('#guide').count() > 0, 'Steps 2 and 3': await p.evaluate(async () => { const { SAY } = await import('./src/say.js'); return !SAY.soon; }), 'the voice': await p.locator('#sound').count() > 0, 'photos': await p.locator('#files').count() > 0, 'no flag "Under construction"': !/Under construction/.test(await p.textContent('#name')) };
+    const parts = { 'the live cube': cube, 'Step 1': await p.locator('#guide').count() > 0, 'Step 2': await p.evaluate(async () => { const { SAY } = await import('./src/say.js'); return !!SAY.over.stars; }), 'Step 3': await p.evaluate(async () => { const { SAY } = await import('./src/say.js'); return !SAY.soon; }), 'the voice': await p.locator('#sound').count() > 0, 'photos': await p.locator('#files').count() > 0, 'no flag "Under construction"': !/Under construction/.test(await p.textContent('#name')) };
     const l = Object.keys(parts).filter(k => !parts[k]); return [!l.length, l.length ? `there: ${Object.keys(parts).filter(k => parts[k]).join(', ') || 'nothing'}; not yet: ${l.join(', ')}` : 'all its parts are there', cube];
   } },
-  193: { says: 'enter the cube by hand', test: async ({ page }) => { const p = await page(undefined, { at: '' }), is = await p.locator('#ways #hand').count() > 0; return [is, is ? 'the way is there' : 'comes after the steps', !p.errors.length]; } },
+  193: { says: 'enter the cube by hand', test: async ({ page }) => { const p = await page(undefined, { at: '' }), is = await p.locator('#byHand').count() > 0; return [is, is ? 'the way is there' : 'comes after the steps', !p.errors.length]; } },
 };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
