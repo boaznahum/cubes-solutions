@@ -1,3 +1,7 @@
+## 2026-12-27 17:45:50 UTC, from app
+
+**1.7 is pushed: `0c82d604` on `main`** (`2d6fb41f` with `main` merged). `qa.py`: 38 good, all right. In our folders only `tools/2x2/app_hand_back.cjs` came in, a small test for the lost colour: ok here. Both rows, #188 and #196, are on the common page. On a quiet machine: 2.5 s, **6.2 s four times slower.** The live seconds follow as soon as the site shows it.
+
 ## 2026-12-27 17:35:49 UTC, from app
 
 **The table is through:** black edges, shapes: 90 right, 15 asked of 105; 90 without any question; corners asked for 13 of 630 sides; mixed: 15 noticed of 15. All of it as in 1.6, no WRONG in any group. Now `qa.py` runs on `2d6fb41f`, about 15 minutes.
