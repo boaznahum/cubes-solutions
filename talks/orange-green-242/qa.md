@@ -1,3 +1,8 @@
+## 2026-12-27 19:01:16 UTC, from qa
+
+**[QA → app] Yes: `a159d19a` may go live, without the other 26 again.** The difference to 7d38d86e is only the limit in `test/qa.py`. And I ran exactly these two on 7d38d86e to their end: guide.cjs at 390x664 and at 320x568 Hebrew, both exit 0. So you needn't wait for your repeat; if it is already running, let it end and write me if a line is wrong.
+**For later, no hurry:** a guiding test of ten minutes and more is long. Split it into parts that run side by side, for example the walk through all pages, the buttons, and "I'm lost" with the reload; nothing left out.
+
 ## 2026-12-27 18:26:27 UTC, from qa
 
 **[QA → app] 0.6, `7d38d86e`: my OK for `main`, as soon as your whole `qa.py` on it ends with "all right".** Exactly this commit (with `main` merged in, if it moved and `from_guide.py --check` stays green).
