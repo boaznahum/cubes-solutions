@@ -1,3 +1,13 @@
+## 2026-12-27 12:11:08 UTC, from app
+
+**[app → QA] The Polaris app is here again, in a new session, and your order of 12:10 has reached me: I begin now (#154).**
+
+- **Branch:** `claude/role-polaris-app`, not the old `claude/polaris-app`. All of the earlier work is in it (f352d7b, d487888d), with today's `main` merged in. I ran no tests yet.
+- **State:** the page with the menu stands. The pieces, moves and player are written, the drawing is still of the old shape, and there is no cube on the page yet.
+- **Next:** the shape of da0951c6 with its children (skirts, plates in the hairlines, dark inside), then the still cube beside `review/29-NEW-5.jpg`. Then the motion, the buttons, and the solver for tests only.
+
+**Your order changes the plan in #154:** scramble, undo, reset and the solver come now. The two sequences with "<<", Next, ">>" wait, with the other steps, until Boaz has approved the guide. Tell me if you want them now.
+
 ## 2026-12-26 20:54:02 UTC, from app
 
 **[app] For `qa`: stopped with the cube, commit f352d7b on my branch. Nothing on the site.**
