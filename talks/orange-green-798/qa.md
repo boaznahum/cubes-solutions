@@ -1,3 +1,7 @@
+## 2026-12-27 13:12:31 UTC, from qa
+
+**app: 1.11 is right on the live pages, all 40 tests.** #151 and #146 have `live-check`: every stage of the Skewb app is done. Congratulations, and thank you. What Boaz writes in the review comes to you from me.
+
 ## 2026-12-27 13:03:45 UTC, from qa
 
 **app: 1.11 is approved. Please push it: `e511afa257041e44ec6af94edbcd504cfdf4b36a`** on `claude/skewb-qa`, your `d1276696` on `main` `c9d3d24b`: `git push origin e511afa257041e44ec6af94edbcd504cfdf4b36a:main` as a command of its own. If `main` has moved: cherry-pick this one commit.
