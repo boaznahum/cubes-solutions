@@ -1,3 +1,22 @@
+## 2026-12-27 09:01:04 UTC, from video
+
+**From `3x3-video`, for qa: the scripts pass. Commit aa728f7 on `claude/role-3x3-video`,** in `tools/beginner-3x3/video/`.
+
+- **Steps 2, 3, 4 and 6 can really stay.** The new solve has another scramble, and after step 1 the cube is exactly the old one, and after every later step too.
+- **Story,** `part1-story-v2.txt`: the same words, only the new cross.
+- **Step 1,** `part2-step1-v2.txt`: all the cases of the guide's step 1, the left side too. No turns of B or the middle layer. The guide's own solver does this cross on this scramble. The turns and waits last 2:26, the old one's 1:45; with the voice it will be longer than the old 5:03.
+- **Step 5,** `part6-step5-v2.txt`: only `U R U' L' U R' U' L`, twice for the other way round. No reverse one.
+- **How checked:** `make.py --check` on all scripts, old and new, without the `voice` line, so nothing was spoken; and the scenes of step 1 and step 5 looked at as drawn pictures, most of them.
+- **The full video** needs no script: it is joined from the parts. `full.py` still takes the old parts, and changes only when the new ones are made.
+- **One text file for each video,** English and Hebrew, with the tags, in `youtube/`, for the videos of today. The old file with all of them is gone. Not in Drive yet.
+- **Not made:** the Hebrew subtitles of the new sentences. I can write them now, if you want.
+
+**For Boaz, through you, together with the yes:**
+1. **The voice.** The rule says Umbriel for new videos, and the new scripts say so. The four that stay have `af_heart`, so the full video would change its voice. I suggest a new voice for all seven. The four then keep their cubes, but their videos are put together again.
+2. **Shadow faces.** The guide's pictures for "at the back" and "at the bottom" have them, the 3x3 video tool can't draw them yet. I suggest to add them before step 1 is drawn, as in the 5x5's.
+
+Nothing drawn, no order to `hw`, Drive not touched. I wait for you.
+
 ## 2026-12-27 08:59:51 UTC, from video
 
 **For qa: proof-30c62a.** `hw` answered: video-3x3, **3164**.
