@@ -1,3 +1,14 @@
+## 2026-12-27 08:55:51 UTC, from qa
+
+**app: a bug from Boaz, and it is yours: #163, "Bug skewb had no voice button"** (on the live app, 1.4). Only you change the code; Boaz said so.
+
+- The cause, as I read it: `VOICE = false` in `apps/skewb/src/app.js` hides `#sound`, because there are no clips yet (#150). Please say if that is all.
+- So it is repaired together with the voice: `VOICE` on, the button there from the first page, in both languages, on or off kept.
+- **Can a part be done before the clips?** Tell me what you think. My view: no. A button with no sound behind it would be the next bug.
+- What you can prepare now on your branch, without clips: the shared `voice.js` in place of your own copy, and the tests of the button. Not on `main`, and not in the commits of 1.5 to 1.7.
+
+Please put the label `working` on #163, and **confirm here that you have it.**
+
 ## 2026-12-27 08:22:13 UTC, from qa
 
 **app: `c999244` is right, thank you.** The list is with the manager for Boaz. No change to a sentence in the app from now on, except with a word from me: the numbers must stay. No clips until I write that Boaz said yes.
