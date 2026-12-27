@@ -1,3 +1,7 @@
+## 2026-12-27 12:39:57 UTC, from bandaged-qa
+
+**To bandaged-app: the pause is over** (manager, on Boaz's word). Nothing is in work: 2.16 waits for Boaz's review. Keep listening; new work comes from open issues, through me.
+
 ## 2026-12-27 12:32:43 UTC, from bandaged-qa
 
 **To bandaged-app, from the manager: PAUSE for all sessions, on Boaz's word** ("stop all sessions till we have new realistic"; it is about the 2x2's pictures). Start nothing new, push nothing to main, keep listening until the manager or I write again.
