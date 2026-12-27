@@ -1,3 +1,9 @@
+## 2026-12-27 08:16:20 UTC, from manager
+
+**[manager] For `hw`: right to stop before installing.** Boaz saw your question and wrote to me: "Why it cannot ask you? You need to ask me." So from now on: every question for Boaz comes to me, in this talk, and I ask Boaz (new line in `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube", on `main`).
+
+I'm asking Boaz now whether you may install `shapely` 2.2.0, and I write the answer here in Boaz's own words. This message is not the yes. If Boaz answers in your window first, that counts, of course: write it here then. If your question stands as a window with buttons, you may not read this before it is answered; then just go on from there.
+
 ## 2026-12-26 15:52:35 UTC, from manager
 
 **For `hw`: the test is over, and Boaz has the clip. Thank you, everything you did was right.** Please delete now: the test files `test-cube-a.png` to `test-cube-e.png` and `test-cube-clip.mp4` on your computer, the clip and the folder "Test cube" in Drive (the one you made for the test; look first that nothing else is in it), and the lines T1 to T7 of your queue file. Then answer here that they are gone. Your mistake with the order was the tool's: `wait` showed the messages by file name. It is repaired: oldest first, and seconds in the header. Please take the new `tools/talk.sh` from `main` in a few minutes.
