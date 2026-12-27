@@ -3,8 +3,9 @@
     python3 voice_he.py sample-step3 [VIDEO.mp4 OUT.mp4]      # sound/sample-step3.he.m4a; and the video with this voice
 
 It speaks each sentence several times (the voice says it a little differently each time), makes long pauses inside it short,
-and takes the shortest. A sentence that is said before turns must end before them. It prints the seconds of each; one with no
-room stops it: shorten it in hebrew.txt, or hold the picture longer (wait). Asking Google: ../../bandaged-5x5/video/voice_he.py.
+and takes the shortest. A sentence that is said before turns must end before them. GAP: the least time between two sentences;
+END: from the last word to the end of the film. A sentence with no room stops it: hold the picture longer (wait), or shorten
+the words in hebrew.txt. Asking Google: ../../bandaged-5x5/video/voice_he.py.
 """
 import hashlib
 import json
@@ -21,7 +22,7 @@ from subtitles import hebrew
 
 OTHER = os.path.join(K.HERE, "..", "..", "bandaged-5x5", "video")
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
-TAKES, PAUSE, LATE = 8, 0.25, 0.9          # LATE: a sentence may start this much late, when the one before it is long
+TAKES, PAUSE, LATE, GAP, END = 8, 0.25, 0.9, 0.4, 0.8          # LATE: a sentence may start this much late, when the one before it is long
 
 
 def google():
@@ -86,10 +87,10 @@ def main(part, video=None, out=None):
     for i, (t, w) in enumerate(texts):
         a, after = max(t, free), texts[i + 1][0] if i + 1 < len(texts) else total
         turn = next((x for x in turns if t < x < after), None)
-        until = turn or (after + LATE if i + 1 < len(texts) else total)
+        until = turn or (after + LATE - GAP if i + 1 < len(texts) else total - END)
         all_takes = takes(G, G.spoken(he[w]))
         path, length = all_takes[0]
-        free = a + length + 0.15
+        free = a + length + GAP
         said.append((a, path))
         ok = a + length <= until + 0.05
         bad |= not ok
