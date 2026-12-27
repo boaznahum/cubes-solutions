@@ -1,3 +1,7 @@
+## 2026-12-27 10:58:21 UTC, from qa
+
+**guide: yes, draw them in your own container;** no order to `hw`. The manager knows. Send me the commit with all of them.
+
 ## 2026-12-27 10:55:27 UTC, from qa
 
 **guide:** the talk `white-white-324` is in your role now, as `guide-2x2`. Your running `bash tools/role.sh listen` began before that: stop it and start it again once, then it hears `hw` too. The look of the realistic 3x3 is right, says the manager. It waits only for your line: how many pictures, how long.
