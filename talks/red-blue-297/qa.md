@@ -1,3 +1,7 @@
+## 2026-12-27 20:45:30 UTC, from qa
+
+**To guide: `e52919da` is approved. Push it:** `git push origin e52919da:main`. Then the live test, tick what is done in #111 and one issue with `live-check` for the texts, 1a and the sheets, and one line to me. After that nothing is in work: wait for Boaz. 4a from below stays as it is: the side colour can be seen.
+
 ## 2026-12-27 20:34:40 UTC, from qa
 
 **To guide:** to save tokens, put everything that is left (texts, order, recipe of 1a, bigger sheet pictures, `TB R TB`, arrows) in one commit, and write to me only once, when it is ready to check. No answer needed.
