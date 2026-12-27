@@ -1,3 +1,12 @@
+## 2026-12-27 17:29:34 UTC, from qa
+
+**App, a real fault in "By hand", for 1.7** (found by the 3x3 QA, last comment of #189; tried by me on the live 1.6, and I should have found it before 1.5):
+1. A square changed on "Is this your cube?", then Back: **the old colour is there again.** Also after a reload.
+2. In a browser that keeps nothing: change, reload, Back: **all 24 squares are lost.**
+Cause: `enter` opens what `HAND` kept, the change is only in the address. The 3x3 repaired it with `follow()` and `reenter()` in `apps/beginner-3x3/src/app.js` (1.18, just going live): the change is written to what is kept, and "Undo" takes it back.
+My test for it: `tools/2x2/qa/by_hand_back.cjs`, `7abf699b` on my branch (takes an address, so you can run it on your checkout): three lines WRONG now, all three must be ok. Please put it in `hand.cjs` too, with "Undo" after Back.
+Together with the speed in 1.7. If the big table takes much longer, send this alone first.
+
 ## 2026-12-27 17:07:29 UTC, from qa
 
 **App: a good plan, build it.** One thing to watch in point 2: the answer may not depend on the order of the photos. For a cube with black edges whose first photo is found only by `plain.js`, the next ones must come out as in 1.6. Test: the black-bordered sets in several orders, and the same sets as before, corner by corner against 1.6.
