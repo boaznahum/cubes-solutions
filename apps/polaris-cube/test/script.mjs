@@ -1,16 +1,19 @@
 // The steps as data (src/script.js), on many mixed cubes in both ways: at the end all corners are home; the count never goes back; every sentence and title has its Hebrew one, and every sentence is said by somebody;
 // a change of the way in the middle still solves it; the address of a cube gives the same cube back; "I'm lost" shows each look once.     node test/script.mjs [HOW_MANY]
 import fs from 'node:fs';
-import { step, solved, nameOf, cap } from '../src/cube.js';
+import { CORNERS, step, solved, nameOf, cap } from '../src/cube.js';
 import { mix } from '../src/live.js';
 import { alike, packed, unpacked } from '../src/pack.js';
 import { change, first, inside, made } from '../src/parts.js';
 import { SAY, called, history, pieceAt, script } from '../src/script.js';
+import { look } from '../src/see.js';
 import { CLOSE, OPEN } from '../src/way.js';
 import { T, page } from '../src/words.js';
 const N = +process.argv[2] || 300, bad = {}, wrong = t => { bad[t] = (bad[t] || 0) + 1; }, texts = new Set(), said = new Set(); let seed = 11; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, pages = { beginner: 0, advanced: 0 };
 const home = c => { const at = Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [q.slice(7), nameOf(cap(c.pose[q], q))]), all = at.every(([, p]) => p); if (!all) return false; const sides = new Set(at.map(([q, p]) => [...'UDFBLR'].map(f => +q.includes(f)).join('') + p)); return sides.size === 8; };
 const together = c => { const at = Object.fromEntries(Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [nameOf(cap(c.pose[q], q)), q.slice(7)])); return [...'UDFBLR'].every(f => { const four = Object.keys(at).filter(p => p.includes(f)).map(p => at[p]); return [...'UDFBLR'].some(s => four.length === 4 && four.every(q => q.includes(s))); }); };      // around each face the four corners have one side in common
+/** The colour that all four corners of this face have: the home of its star. */
+const common = (see, f) => [...'WYBGRO'].find(c => CORNERS.map(nameOf).filter(p => p.includes(f)).every(p => [...p].some(x => see[`${p}.${x}`] === c)));
 const run = (steps, what) => {
   let count = 0, stage = '', cube = steps[0].cube;
   for (const s of steps) {
@@ -21,8 +24,9 @@ const run = (steps, what) => {
     for (const m of [...s.marks, ...s.before, ...s.acts.flatMap(a => a.marks || [])]) if (!m.piece && !m.place) wrong(`${what}: an outline of nothing in "${s.title}"`);
     for (const [k, a] of s.acts.entries()) for (const [word, colour] of [['cyan outline', 'cyan'], ['orange outline', 'orange']]) if ((a.say || a).includes(word)) { const now = (a.marks || s.acts.slice(0, k).findLast(x => x.marks)?.marks || s.before), m = now.find(x => x.colour === colour), then = s.acts.slice(0, k + 1).filter(x => x.move && !a.marks).reduce((c, x) => step(c, x.move).next, s.cube); if (!m || colour === 'cyan' && now.some(x => x.piece === pieceAt(then, m.place))) wrong(`${what}: "${word}" is said and not to be seen`); }
     s.turn.forEach(m => texts.add(called(m)));
+    if (s.stage === 'stars') for (const [when, marks, c] of [['before', s.before, s.cube], ['at the end', s.marks, s.after], ['while it is said', s.acts.find(a => a.say?.startsWith('All 4 corners'))?.marks || [], s.cube]]) { const to = marks.find(m => m.place?.length === 1), star = marks.find(m => m.piece?.startsWith('star')); if (!to) continue; const see = look(c), f = [...'UDFBLR'].find(x => pieceAt(c, x) === star.piece); if (common(see, to.place) !== see[f]) wrong(`${what}: "${s.title}", ${when}: the outlined home is not the one of the star`); }
   }
-  if (steps.some(s => s.none)) wrong(`${what}: no answer`); if (!steps.at(-1).end || !together(cube) || !home(cube)) wrong(`${what}: the corners are not all in their places`);
+  const see = look(cube); if ([...'UDFBLR'].some(f => common(see, f) !== see[f])) wrong(`${what}: not every star is at home`); if (steps.some(s => s.none)) wrong(`${what}: no answer`); if (!steps.at(-1).end || !together(cube) || !home(cube)) wrong(`${what}: the corners are not all in their places`);
 };
 for (let n = 0; n < N; n++) {
   let cube = n ? [OPEN, ...mix(3 + n % 30, random)].reduce((c, m) => step(c, m).next, solved()) : solved(); if (n % 2 && n > 1) cube = step(cube, CLOSE).next;
