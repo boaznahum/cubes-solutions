@@ -36,6 +36,8 @@ def issues():
 
 
 apps = {r[0]: r for r in table("The apps")[1:]}
+line = re.search(r"^Only begun: ([^.]+)\.", text, re.M)
+begun = set(line.group(1).split(", ")) if line else set()      # their issues don't have to be on the page yet
 folders = {label: re.search(r"`([^`]+)`", r[1]).group(1) for label, r in apps.items()}
 for d in sorted(os.listdir(os.path.join(ROOT, "apps"))):
     if os.path.isfile(os.path.join(ROOT, "apps", d, "index.html")) and d not in folders.values():
@@ -69,6 +71,8 @@ if "--offline" not in sys.argv:
     for i in issues():
         labels, n = [x["name"] for x in i["labels"]], i["number"]
         topic[n], done[n] = i["title"].split(":")[0], i["state"] == "closed" or "live-check" in labels
+        if topic[n] in begun:
+            continue
         if (topic[n] in apps or topic[n].endswith(" app") or topic[n].lower() == "all apps" or "all-apps" in labels) and n not in named and i.get("state_reason") != "not_planned":
             bad.append(f'#{n} "{i["title"]}" is not on the page: a line in "The features", or in "The issues"')
         if topic[n].endswith(" app") and topic[n] not in apps:

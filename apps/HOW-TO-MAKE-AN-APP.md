@@ -31,6 +31,8 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | bandaged app | [`bandaged-5x5-step2`](bandaged-5x5-step2/) | `bandaged-5x5` | Bandaged app | Bandaged 5x5 app QA |
 | skewb app | [`skewb`](skewb/) | `skewb` | Skewb app | Skewb app QA |
 
+Only begun: 2x2 app, polaris app. When its folder is on `main`, the app gets its line above and its column in "The features", and its name goes from here.
+
 The names are those of 2026-12-26. Boaz renames sessions, and a name can have two or three spaces in a row: take the exact title and the id from `list_sessions` each time.
 
 ## Shared code, "cube infra"
@@ -49,7 +51,7 @@ The whole structure, with the Guide and the Video session of a cube: [The sessio
 
 | Session | Does | Never |
 | --- | --- | --- |
-| **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), asks "Push?" through its QA, pushes to `main`, sets the labels | |
+| **App,** one for each app, "NAME app" | builds the app, answers Boaz's comments, makes the voice (section 6), pushes to `main` after its QA's approval, sets the labels | |
 | **QA,** one for each app, "NAME app QA" | one test for each issue, the whole QA after every push, new bugs as issues | changes the app, pushes to `main`, closes an issue |
 | **Manager,** one for all, "Cube manager" (Boaz, 2026-12-26) | keeps this page, opens issues, gives work for an app to its QA, which takes it to the app session. **What needs Boaz's confirmation goes QA → manager → Boaz,** and the answer comes back the same way, in Boaz's words | writes to an app session; changes an app; tests an app: only the QA sessions test (Boaz, 2026-12-26) |
 | **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures | touches the app in git |
@@ -67,7 +69,7 @@ The whole structure, with the Guide and the Video session of a cube: [The sessio
 1. **The app session takes an issue** (`urgent` first, then the lowest number) and sets `working` at once: Boaz follows the work on GitHub. **The QA writes the test at the same time,** on its branch: it says OPEN now.
 2. The app session builds it, tests it, and pushes its own branch. It tells the QA: the commit, the issues, what to look at, what it is not sure of.
 3. **A big change: the QA tests that branch first** and answers "17 fine", or what is wrong. A small fix goes on without waiting.
-4. **"Push 3x3 app 1.4?" and every other question for Boaz goes app → QA → manager → Boaz** (2026-12-26), with the version, what the reader will see, and a suggestion. No push of a visible change before the answer. A yes to an issue counts when it stands in the issue and `need-confirmation` is gone. **Nobody asks Boaz in their own chat:** "I don't want work pushed by workers waiting to my confirmation all should arrive here" (2026-12-26). What he says there himself still counts. Only a pure fix (no new feature, no changed look) goes live without a question; the QA tells the manager after it. Then `git fetch`, merge `main`, the checks, push to `main`.
+4. **"3x3 app 1.4 is ready": the app tells its QA, the QA tests exactly that commit and approves, the app pushes** (Boaz, 2026-12-27: "All sessions can push after qa approval", "just publish"). Boaz isn't asked first; he reviews on the site. **A real question for Boaz goes app → QA → manager → Boaz** (2026-12-26), with a suggestion. A yes to an issue counts when it stands in the issue and `need-confirmation` is gone. **Nobody asks Boaz in their own chat:** "I don't want work pushed by workers waiting to my confirmation all should arrive here" (2026-12-26). What he says there himself still counts. After every push the QA tells the manager what is new and where to look. The push: `git fetch`, merge `main`, the checks, push to `main`.
 5. **The app session looks at the live page. Only then** `live-check` and "Live in 1.4" in the issue. Once a push was refused, and it had already been called live.
 6. The QA merges `main`, runs `qa.py --done`, commits and answers in a few lines. **During that run nothing is pushed:** a push in the middle mixes two versions (it happened on 2026-12-25).
 7. The app session merges the QA's branch.
@@ -180,7 +182,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | yes | yes | yes |
 | A part that is solved like another cube says so first: the squares of that cube flash in cyan, and the words tell how its moves are written here ("R becomes Rw") (#93) | no: it is that cube | yes | no: it is like no other cube |
 | **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes | yes |
-| Voice off: Next before the turn of a page is seen shows that turn first, at once and at the usual speed, then the next page; a second tap goes on (#157, #158) | #157 | yes | yes |
+| Voice off: Next before the turn of a page is seen shows that turn first, at once and at the usual speed, then the next page; a second tap goes on (#157, #158) | yes | yes | yes |
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78, #160) | yes | yes | yes |
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes | yes |
@@ -414,10 +416,10 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 
 ## 8. Putting it on the site
 
-- Work on the session's branch. When a visible change is ready and tested, ask "Push?" on the way of "One round of app and QA"; the manager asks Boaz with buttons. A fix needs no question (Boaz, 2026-12-25). Then push to `main`, and compare the live files with the repository.
+- Work on the session's branch. When a change is ready and tested, it goes the way of "One round of app and QA"; after the QA's approval push to `main` (Boaz, 2026-12-27), and compare the live files with the repository.
 - **Every push that changes an app has a new version number, x.y** (Boaz, 2026-12-26, #97). x: a big new feature, and y begins again at 0. y: a fix or a small change (1.9, then 1.10). It begins with 1.0, each app counts for itself, and it stands only in `src/version.js` (`VERSION`); the page shows it at the top, small and gray (`#version`). A push of only tests or documents keeps the number. The check: `git fetch origin main`, then `python3 tools/app-version-check.py`.
 - **Every new version adds its line in `src/notes.js`,** English and Hebrew, one line on a 320 px phone: what the reader gets (#135). `tools/app-version-check.py` and `apps/shared/test/menu.cjs` say when it is missing or too long.
-- **Say the version whenever you ask him to approve,** "Push 3x3 app 1.4?", and when you tell him or write in an issue that something is live, "Live in 1.4". All sessions, the QA too.
+- **Say the version whenever you tell him** or write in an issue that something is live, "Live in 1.4". All sessions, the QA too.
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
 - **After a push a reload can mix old and new files,** and then the app stops before it shows anything, so the cube looks forgotten. From the start: the loader at the end of `index.html` asks for the newest of each file before it starts the app, and the address carries the cube and the step after `#`, so a reload goes on there. Copy `test/update.cjs`; its new version must rename something that the old `app.js` uses, or the test shows nothing.
 - **Every app is in two lists** (Boaz, 2026-12-26, #159): `apps/index.html`, the page with all apps that the menu links to, and "Apps" on the main page `guides/index.html`. A new cube gets its line when its work begins: class `soon`, no link, the red flag "Under construction". When the app is live, the line gets its link and loses the flag, in both. A guide that isn't finished has the flag in the list of guides.
@@ -472,6 +474,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #122 | One turn brought two edges home, and the sentence said "the other edge" | A sentence that counts pieces is true only for one case: count them in the code, and test the sentence on many cubes |
 | #85 | A new sentence was too long for a phone 320 px wide, and the cube moved | Each new sentence through the test of the heights before it goes to the voice |
 | #87 | The soft edge of the list lay over the buttons on a small screen: they looked disabled | Look at a picture of 320 x 568 with a long list; the bar lies above everything else |
+| #168 | Two lines under the cube, and the one that explains orange and cyan lay below the edge, also on an ordinary iPhone (390 x 664) | The line that the reader needs comes first, the name of the place after it. Measure on 390 x 664 and 320 x 568 that every line under the cube is seen without scrolling |
 | #64 | "Which one is your cube?" said "the blue face at the bottom" and meant the middle square, but the reader saw the tiles beside it, turned a quarter: he tapped a wrong cube, and a wrong cube can be solvable too | On an odd cube name the face by its middle square, and say so: "the blue middle square at the bottom". Never by the tiles beside it: in general they have many colours. Warn when a layer is turned against the middles. Test such a page with turned layers |
 | #53, #55 | Right photos, but another cube: a face fits in more than one way round, and the app took the first | Real colours are not enough: count also what the puzzle can't have (here: a long tile without yellow). If more than one cube is still left, ask. Take only the different ways of a face, or doubles of one cube push the right one out. Test with a face photographed four ways round, also near the solved cube, and play real photos to the last step |
 | #49, #54, #56 | In the middle of a step "Advanced" showed another cube: the two ways have different turns, and the page went back to the start of the piece | What is played stays; the other way goes on from the cube in the hand. Test the change of the way in the middle of every step, and compare the cube, not only the step. It must be the cube in the hand, not one from before the last turns (#56). In the 3x3 app (`src/way.js`): nothing turned yet for this piece: at once; else the piece is finished first, and a line says "Advanced starts after this piece" |
