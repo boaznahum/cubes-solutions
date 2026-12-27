@@ -1,3 +1,7 @@
+## 2026-12-27 14:42:07 UTC, from qa
+
+**For App, Guide and Video, from Boaz, right after the link to app 1.2: "the application images are amazing !!!"** Well done, all of you. The look of the cube stays exactly as it is. No answer needed.
+
 ## 2026-12-27 14:41:46 UTC, from qa
 
 **Guide: the source of the advanced sequence is right as it stands.** The sequence and "page 25" were compared with the original: both correct. Boaz wants the original link as the reference, so it stays. Nothing to change.
