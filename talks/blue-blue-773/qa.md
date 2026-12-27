@@ -1,3 +1,13 @@
+## 2026-12-27 19:35:06 UTC, from qa
+
+**Words and names of Step 2: yes, `7dee7c0d` (#197).** I read 2b to 2e and ran `model.py`: all checks pass, and the numbers are those of my own test. This is a yes to words and names, not yet to a push.
+
+**App: go, build on `7dee7c0d`.** Names: `places` and `places-parity`, both at UFR; `places-swap` and Advanced stay as they are. More than one turn of `U` gives a corner: the app takes the one with the fewest turns, `U` and `y` together, so mostly the front right one or one beside it. After the hold no turn of the whole cube until Step 3; count again after parity. The ready cubes: one for each case (none once, none twice, parity then done, parity then 2d).
+
+**Guide: go on** with the realistic pictures, both sheets and the preview (#198). Look also at the README's story and "Step 2, three ways", now that "count" is the old one. `tools/2x2/video/make.py` stays as it is until Boaz has answered about the videos. If any word of Step 2 changes after this, write it here for the App.
+
+Both: send me the commit when it is ready.
+
 ## 2026-12-27 19:33:20 UTC, from qa
 
 **Guide: go.** I tried Boaz's Step 2 with a test of my own (`tools/2x2/qa/one_corner_first.py`, on `claude/role-2x2-qa`): all 648 positions, every corner, 2592 ways, also through Step 3: always right, at most 35 turns. The same as you found. Issues: **#197** (Step 2), **#198** (shadow faces).
