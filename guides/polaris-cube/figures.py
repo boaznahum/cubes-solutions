@@ -28,41 +28,51 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 </style>"""
 
 
-def rot90(p, k):
-    """Turn point p (in a 0..100 square) k quarter turns clockwise about the middle."""
-    x, y = p
+# One quarter of the face, in half edges from its middle (x right, y up); the rest is this turned. The outlines are
+# those of the realistic cube (tools/polaris-cube/real3d.py), measured on the straight photos of the solved faces. The
+# face is mirror symmetric: the two leaves at a corner are mirror images. (point, how far from it its rounding starts)
+STAR = [((0.98, 0), 0.14), ((0.25, 0.25), 0.13)]
+CORNER = [((1, 1), 0), ((1, 0.4), 0), ((0.25, 0.25), 0.12), ((0.4, 1), 0)]
+LEAF = [((1, 0.4), 0), ((0.43, 0.286), 0.045), ((0.43, 0.195), 0.045), ((1, 0.01), 0)]      # on the right edge
+
+
+def rounded(pts):
+    """[(point, radius)] -> points, with round corners."""
+    out = []
+    for i, (v, r) in enumerate(pts):
+        if not r:
+            out.append(v)
+            continue
+        ends = []
+        for w in (pts[i - 1][0], pts[(i + 1) % len(pts)][0]):
+            n = math.hypot(w[0] - v[0], w[1] - v[1])
+            ends.append((v[0] + (w[0] - v[0]) * r / n, v[1] + (w[1] - v[1]) * r / n))
+        (ax, ay), (bx, by) = ends
+        for t in (0, 0.2, 0.4, 0.6, 0.8, 1):
+            out.append(((1 - t) ** 2 * ax + 2 * t * (1 - t) * v[0] + t * t * bx,
+                        (1 - t) ** 2 * ay + 2 * t * (1 - t) * v[1] + t * t * by))
+    return out
+
+
+def turned(pts, k):
+    """k quarter turns anticlockwise."""
     for _ in range(k):
-        x, y = 100 - y, x
-    return x, y
+        pts = [((-y, x), r) for (x, y), r in pts]
+    return pts
 
 
-# One quarter of the face (the top-right corner region); the rest is this turned.
-# Measured on Boaz's straight-on photo (tools/polaris-cube/photos/face-solved-white-straight.jpg)
-# and on face-solved-yellow.jpg straightened to a square: both agree. The face is mirror
-# symmetric: the two triangles at a corner are mirror images (no pinwheel).
-TIP = (50, 0)          # star tip, in the middle of the top edge
-INNER = (64, 36)       # star's inner corner between the top and right tips
-CUT_TOP = (70, 0)      # where the corner piece meets the top edge
-CUT_RIGHT = (100, 30)  # where the corner piece meets the right edge
-APEX_TOP = (60.5, 27)  # the top triangle's point, on the star's arm
-APEX_RIGHT = (73, 39.5)  # the right triangle's point, on the star's arm
+def star_outline():
+    return rounded([p for k in range(4) for p in turned(STAR, k)])
 
 
 def face_parts(x0=0, y0=0, s=1.0):
-    """Polygons for one face: [('star', pts), ('corner', pts), ('tri', pts), ...]."""
-    def tr(p):
-        return (x0 + p[0] * s, y0 + p[1] * s)
-
-    parts, star = [], []
+    """Polygons for one face of edge 100 s: [('star', pts), ('corner', pts), ('tri', pts), ...]."""
+    def tr(pts):
+        return [(x0 + (50 + 50 * x) * s, y0 + (50 - 50 * y) * s) for x, y in pts]
+    parts = [("star", tr(star_outline()))]
+    mirrored = [((y, x), r) for (x, y), r in reversed(LEAF)]
     for k in range(4):
-        r = lambda p: tr(rot90(p, k))
-        tip, inner = r(TIP), r(INNER)
-        tip2 = r(rot90(TIP, 1))
-        parts.append(("corner", [r(CUT_TOP), r((100, 0)), r(CUT_RIGHT), r(APEX_RIGHT), inner, r(APEX_TOP)]))
-        parts.append(("tri", [tip, r(CUT_TOP), r(APEX_TOP)]))
-        parts.append(("tri", [r(CUT_RIGHT), tip2, r(APEX_RIGHT)]))
-        star += [tip, inner]
-    parts.insert(0, ("star", star))
+        parts += [(c, tr(rounded(turned(q, k)))) for c, q in (("corner", CORNER), ("tri", LEAF), ("tri", mirrored))]
     return parts
 
 
@@ -95,22 +105,17 @@ def face():
 
     label(x0 + 150, y0 + 150, 380, 120, "star centre (1)")
     label(x0 + 285, y0 + 15, 380, 50, "corner piece (4)")
-    label(x0 + 264, y0 + 120, 380, 190, "triangle (8)")
+    label(x0 + 270, y0 + 118, 380, 190, "leaf (8)")
     body.append('<text class="ink" x="30" y="25" font-size="17" font-weight="600">One face, solved</text>')
     write("face.svg", 560, 360, "\n".join(body),
           "One solved face: a four-pointed star in the middle, a large piece in each corner, "
-          "and two small triangles beside each corner piece")
+          "and two small leaves beside each corner piece")
 
 
-def star_in(o, u, v, r=0.36, w=0.1):
-    """A 4-pointed star in the middle of the face with corner o and edge vectors u, v."""
-    pts = []
-    for k in range(8):
-        rad = r if k % 2 == 0 else w
-        a = math.radians(k * 45)
-        px, py = 0.5 + rad * math.cos(a), 0.5 + rad * math.sin(a)
-        pts.append((o[0] + px * u[0] + py * v[0], o[1] + px * u[1] + py * v[1]))
-    return pts
+def star_in(o, u, v, k=0.84):
+    """The star in the middle of the face with corner o and edge vectors u, v; k: its size (1 = the real one)."""
+    return [(o[0] + (0.5 + x * k / 2) * u[0] + (0.5 - y * k / 2) * v[0], o[1] + (0.5 + x * k / 2) * u[1] + (0.5 - y * k / 2) * v[1])
+            for x, y in star_outline()]
 
 
 def arrow(body, a, b, away, bend=0.55, sw=4):
@@ -128,23 +133,27 @@ def arrow(body, a, b, away, bend=0.55, sw=4):
 
 
 def cube_move(body, x0, y0, s, right, down):
-    """A cube seen from the front and a little from above and one side, with the 3 stars one turn moves."""
-    d = (0.5 * s, -0.42 * s) if right else (-0.5 * s, -0.42 * s)
-    fo = (x0, y0)                                            # front face: top-left corner
+    """A cube seen from the front and right, a little from above, with the 3 stars one turn moves. The left face is
+    hidden: for a Left move it floats at the left, as if you saw through the puzzle."""
+    d = (0.5 * s, -0.42 * s)
     side_x = x0 + s if right else x0                         # the edge shared with the side face
-    faces = {"front": (fo, (s, 0), (0, s)),
+    faces = {"front": ((x0, y0), (s, 0), (0, s)),
              "top": ((x0 + d[0], y0 + d[1]), (s, 0), (-d[0], -d[1])),
-             "side": ((side_x, y0), d, (0, s))}
+             "right": ((x0 + s, y0), d, (0, s))}
+    if not right:
+        faces["left"] = ((x0 - 0.72 * s, y0 + 0.1 * s), d, (0, s))
     mid = {}
     for name, (o, u, v) in faces.items():
         quad = [o, (o[0] + u[0], o[1] + u[1]), (o[0] + u[0] + v[0], o[1] + u[1] + v[1]), (o[0] + v[0], o[1] + v[1])]
         body.append(poly("side", quad, 2.5))
-        body.append(poly("star", star_in(o, u, v), 2))
+        if right or name != "right":
+            body.append(poly("star", star_in(o, u, v), 2))
         mid[name] = (o[0] + (u[0] + v[0]) / 2, o[1] + (u[1] + v[1]) / 2)
+    mid["side"] = mid["right" if right else "left"]
     c = (side_x, y0)                                         # the corner the turn goes around
     body.append(f'<circle class="go" cx="{c[0]}" cy="{c[1]}" r="9"/>')
     pull = lambda p, k=0.5: (c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k)
-    t, f, sd = pull(mid["top"], 0.62), pull(mid["front"], 0.62), pull(mid["side"], 0.62)
+    t, f, sd = pull(mid["top"], 0.62), pull(mid["front"], 0.62), pull(mid["side"], 0.62 if right else 0.8)
     side = "right" if right else "left"
     if down:
         arrow(body, t, f, c, 0.25)                           # top -> front
@@ -158,6 +167,8 @@ def cube_move(body, x0, y0, s, right, down):
         path = f"front → top → {side} → front"
     title = ("Right" if right else "Left") + (" down" if down else " up")
     mx = x0 + s / 2 + d[0] / 2                                # the middle of the whole drawing of this cube
+    body.append(f'<text class="dim" x="{x0 + s / 2}" y="{y0 + s + 18}" font-size="15" text-anchor="middle">front</text>')
+    y0 += 16
     body.append(f'<text class="ink" x="{mx}" y="{y0 + s + 34}" font-size="23" font-weight="600" text-anchor="middle">{title}</text>')
     body.append(f'<text class="dim" x="{mx}" y="{y0 + s + 60}" font-size="17" text-anchor="middle">{path}</text>')
     body.append(f'<circle class="go" cx="{mx - 70}" cy="{y0 + s + 80}" r="7"/>')
@@ -167,10 +178,11 @@ def cube_move(body, x0, y0, s, right, down):
 def moves():
     body = []
     for row, down in enumerate((True, False)):
-        cube_move(body, 85, 75 + row * 310, 140, False, down)
-        cube_move(body, 280, 75 + row * 310, 140, True, down)
-    write("moves.svg", 505, 630, "\n".join(body),
-          "Four cubes, one for each move, seen from the front. Left down: around the top-left corner the top star goes "
+        cube_move(body, 112, 75 + row * 320, 140, False, down)
+        cube_move(body, 372, 75 + row * 320, 140, True, down)
+    write("moves.svg", 595, 650, "\n".join(body),
+          "Four cubes, one for each move, seen from the front and right. For the Left moves the hidden left face floats "
+          "at the left. Left down: around the top-left corner the top star goes "
           "to the front, the front star to the left side, the left star to the top. Right down: the same around the "
           "top-right corner, with the right side. Left up and Right up: the same turns the other way, so the front "
           "star goes to the top")
@@ -192,7 +204,7 @@ def cycle():
             body.append(poly("star", star_in(o, u, v), 2))
     # the back star is hidden behind the puzzle: draw it above the far edge, with a broken outline
     g = (x0 + d[0] + s / 2, y0 + d[1] - 62)
-    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in star_in((g[0] - 45, g[1] - 45), (90, 0), (0, 90), 0.5, 0.14))
+    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in star_in((g[0] - 45, g[1] - 45), (90, 0), (0, 90), 1))
     body.append(f'<polygon class="star cut" points="{pts}" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>')
     body.append(f'<text class="ink" x="{g[0] + 54}" y="{g[1] - 2}" font-size="17" font-weight="600">back star</text>')
     body.append(f'<text class="dim" x="{g[0] + 54}" y="{g[1] + 18}" font-size="15">(hidden)</text>')
@@ -204,17 +216,19 @@ def cycle():
     body.append(f'<text class="go" x="{g[0] + 10}" y="{g[1] + 40}" font-size="16" font-weight="600">1</text>')  # beside arrow 1, above the edge
     body.append(f'<text class="go" x="{t[0] - 62}" y="{(t[1] + f[1]) / 2 - 6}" font-size="16" font-weight="600">2</text>')
     body.append(f'<text class="go" x="{x0 - 14}" y="{y0 - 80}" font-size="16" font-weight="600">3</text>')
-    ly = y0 + s + 34
+    body.append(f'<text class="dim" x="{x0 + s / 2}" y="{y0 + s + 18}" font-size="15" text-anchor="middle">front</text>')
+    ly = y0 + s + 50
     for i, line in enumerate(("1  the back star comes over to the top", "2  the top star comes down to the front", "3  the front star goes round to the back")):
         body.append(f'<text class="ink" x="{x0 - 60}" y="{ly + i * 24}" font-size="16">{line}</text>')
-    write("cycle.svg", 470, y0 + s + 100, "\n".join(body),
+    write("cycle.svg", 470, y0 + s + 116, "\n".join(body),
           "The puzzle seen from the front and a little from above. The hidden back star comes over to the top, "
           "the top star comes down to the front, and the front star goes round to the back")
 
 
 def turn_render():
     """img/turn.webp: one turn of the top back right corner, drawn in 3D and seen along its
-    cut (the view Boaz found the most accurate): only this corner's cut can be seen so from the front, right and above. Left: before the
+    cut (the view Boaz found the most accurate): of the corners at the front
+    and top only this one's cut can be seen edge-on from the front and right, a little above, as every picture must be. Left: before the
     turn, the pieces that stay drawn pale. Right: part of the way through.
     Boaz checked these drawings against his puzzle on 2026-12-17. Drawn twice,
     on white and on black, to get a transparent background that works in dark mode."""
@@ -357,10 +371,13 @@ def step1_order():
 
 
 def step1_ready():
-    """img/s1-ready.webp, the first picture of Step 1: the cube shape, where nothing turns, and the turning position."""
+    """img/s1-ready.webp, the first picture of Step 1: the cube shape, where nothing turns, and the turning position,
+    with an arrow of half a click on the corners. Only with the realistic cube, as turn_and_twist."""
     from model import START
-    view = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.25)
-    panels = [under_front(clear_render(START, cube=cube, **view), **view) for cube in (True, False)]
+    view = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.23)
+    half = [(c, "half", "") for c in ("ULF", "URF", "DLF", "DRF", "URB")]          # the corners you see well
+    panels = [under_front(clear_render(START, cube=cube, axes=half if cube else (), **view), **view)
+              for cube in (True, False)]
     row([im.crop(im.getchannel("A").getbbox()) for im in panels], "s1-ready.webp")
 
 
@@ -514,17 +531,19 @@ def under_front(im, front, top, yaw, pitch, zoom):
 
 
 def leaf_story(start, steps, pieces, out, cols=2, only_corners=(), **view):
-    """Step 3 pictures: the puzzle after each of `steps` [(label, moves so far)], with the leaves in `pieces`
+    """Step 3 pictures: the puzzle after each of `steps` [(label, moves so far, and the corner that has
+    just moved as in draw(axes=))], with the leaves in `pieces`
     (piece names from model.START) in colour and outlined in orange, the stars and `only_corners` in colour, all
     else grey. Labels are drawn above each drawing in mid grey (seen in light and dark mode)."""
     from PIL import Image, ImageDraw, ImageFont
     from model import run, cname, FACE
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
     panels = []
-    for label, seq in steps:
+    for label, seq, *moved in steps:
         t = run(seq, start) if seq else start
         places = [("leaf", cname(k[1]), FACE[k[2]]) for k, v in t.items() if k[0] == "leaf" and v in pieces]
-        im = clear_render(t, size=640, only=("stars",) + tuple(only_corners) + tuple(places), outline=places, **view)
+        im = clear_render(t, size=640, only=("stars",) + tuple(only_corners) + tuple(places), outline=places,
+                          axes=moved, **view)
         if "front" in view:
             under_front(im, **view)
         panels.append((label, im))
@@ -559,9 +578,10 @@ def step3_pictures():
     leaf = START[("leaf", corner("DLF"), AXIS["F"])]
     before = run("URF ulb URF'")                                       # the leaf the elevator brings home is at ULB.L
     assert before[("leaf", corner("ULB"), AXIS["L"])] == leaf and run(elev, before) == START
-    leaf_story(before, [("1-2: ready", ""), ("3: Up", "URF"), ("4: twist", "URF ulb'"), ("5: Down", elev)],
+    leaf_story(before, [("1-2: ready", ""), ("3: Up", "URF", ("URF", "cw", "")),
+                        ("4: twist", "URF ulb'", ("ULB", "ccw", "")), ("5: Down", elev, ("URF", "ccw", ""))],
                [leaf], "s3-elevator.webp", only_corners=("ULB", "DLF", "URF"), front="L", top="U", yaw=35, pitch=28,
-               zoom=0.25)
+               zoom=0.23)
     ulb = [START[("leaf", corner("ULB"), AXIS[f])] for f in "ULB"]
     leaf_story(START, [("Before", ""), ("After", ROUND)], ulb, "s3-round.webp", only_corners=("ULB",),
                front="B", top="U", yaw=45, pitch=35.26, zoom=0.25)
@@ -702,7 +722,6 @@ if __name__ == "__main__":
     moves()
     cycle()
     turn_render()
-    step1_ready()
     step1_order()
     step2_pictures()
     step3_goal()

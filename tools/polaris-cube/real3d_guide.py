@@ -139,7 +139,8 @@ def grown(mask, r):
 def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None, cube=False, size=640, axes=(),
          turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=()):
     """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
-    twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
+    axes: as render.draw's, with the cut, where a half is pale or caught in a turn. Else only a round arrow for a click that
+    is done: "cw", "ccw", or "half" for the half click into the turning position. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
     state = state or R.START
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -168,7 +169,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
     turn = (turning[0], -turning[1]) if turning else None
     place = R.matrices(view_twist, turn)
     for ax in axes:                                          # the cut between the two halves
-        if not ax[1] or cube or twisting:
+        if not ax[1] or cube or twisting or not (fade or turning):
             continue
         half = np.zeros(256, int)
         for n, (q, _) in enumerate(SIDES):
@@ -203,6 +204,15 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
     for ax in axes:                                          # the arrow out of the corner, and the round one about it
         p, ink = np.array(corner(ax[0]), float), axis_ink(ax)
         k = p / math.sqrt(3)
+        if not (fade or turning or twisting):                # what has just moved: only a round arrow, as long as the
+            to_eye = cam[2] - (cam[2] @ k) * k               # way it went (a click 120 degrees), on the reader's side
+            to_eye /= np.linalg.norm(to_eye)
+            sign, way = -1 if ax[1] == "cw" else 1, math.radians(60 if ax[1] == "half" else 120)
+            arc = [p * 1.02 + 0.5 * (math.cos(t) * to_eye + sign * math.sin(t) * np.cross(k, to_eye))
+                   for t in np.linspace(-way / 2, way / 2 - 0.15, 30)]
+            stroke(arc, 11, ink)
+            head(arc[-1], arc[-4], 9, ink)
+            continue
         stroke([p * 0.98, p * 1.62], 12, ink)
         head(p * 1.62, p * 1.5, 12, ink)
         if ax[1] and not cube:
