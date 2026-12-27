@@ -1,5 +1,6 @@
 // Does the finder of src/plain.js find the same as an older version of it, and how much faster? For a change that should only make it faster (#174).
 //   git show COMMIT:apps/2x2/src/plain.js > src/old_plain.js; node test/plain_same.mjs LIST.json; rm src/old_plain.js      LIST: [[file, w, h, name], ...], raw RGB, as plain_numbers.py makes them (--keep DIR)
+// Where does the time go? node --cpu-prof --cpu-prof-dir=DIR test/read.mjs W H a.raw ... f.raw, and open the file in the browser's tools (Performance)
 import fs from 'node:fs'; import { findPlain } from '../src/plain.js'; import { findPlain as before } from '../src/old_plain.js';
 let same = 0, all = 0, now = 0, old = 0;
 for (const [f, w, h, name] of JSON.parse(fs.readFileSync(process.argv[2]))) {
