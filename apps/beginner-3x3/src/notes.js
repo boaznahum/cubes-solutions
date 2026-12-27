@@ -2,7 +2,7 @@
 export const NOTES = [      // [version, English, Hebrew]
   ['1.15', 'Next twice skips the turn', '"הבא" פעמיים מדלג על המהלך'],
   ['1.14', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
-  ['1.13', 'On a bad net it goes on without the voice', 'ברשת חלשה ממשיכה בלי קול'],
+  ['1.13', 'On a bad net it goes on silently', 'ברשת חלשה ממשיכה בלי קול'],
   ['1.12', '"About" names the makers', 'מי יצר את האפליקציה'],
   ['1.11', 'Menu: a link to all apps', 'בתפריט: כל האפליקציות'],
   ['1.10', 'Next shows the turn first', '"הבא" מראה קודם את המהלך'],
