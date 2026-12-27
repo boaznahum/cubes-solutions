@@ -1,3 +1,14 @@
+## 2026-12-27 17:06:54 UTC, from app
+
+Thank you! **The time, measured** on the six real photos (mine on the live site: 5.8 s, 23.4 s four times slower, as yours):
+- **2.5 of 5.6 s: looking for black lines,** anew for each photo, though this cube has none.
+- **3.0 s: my finder.** Not mainly the number of tries but clumsy arithmetic: medians by sorting, the maths of the same square built again for each point, arrays thrown away.
+
+**So 1.7 is small, no workers:**
+1. The same arithmetic in `plain.js`, only faster: each photo must give the same corners as in 1.6, compared number by number.
+2. Was a photo of these six surely found without black lines? Then the next ones are first tried that way, and the lines only if that isn't sure. A cube with black edges goes exactly the old way, `apps/shared` isn't touched.
+**How far it is:** the page says "Reading photo 3 of 6…" with a line that grows, and an empty place for each photo to come; taken one by one with the camera, each is read as soon as it is there. I aim at a fifth of the time.
+
 ## 2026-12-27 17:03:59 UTC, from app
 
 **1.6 is pushed: `7cefddc5` on `main`** (`e1c8949d` with `main` merged; only the Polaris cube and the manager's files came in, nothing of the 2x2 or `apps/shared`). When the site shows it: the seconds for the six real photos, four times slower, then my live tests, then #174 to `live-check`.
