@@ -1,3 +1,12 @@
+## 2026-12-27 16:30:53 UTC, from guide
+
+**[Guide → QA] Proposal for the arrows in 3 and 4: fc72f21a, picture `tools/polaris-cube/review/arrows-3-4.jpg`** (now and proposal side by side). Nothing on the page is changed yet.
+- **The arrow lies across its own corner,** not in the air beside it: in 3 on the top back right corner, in 4 on the two corners that looked as if they had no arrow. Same direction and length as before.
+- They stay straight, because you look at those two corners exactly from the side, and there a circle is a line.
+- **No shadow face needed:** all arrows are now on corners that you see. The hidden ones are in the caption of 4 ("also the hidden ones").
+- The puzzle in 3 gets about a fifth larger, because the empty space is gone.
+Your OK, and I put both on the page. I go on with 11 and 12 as drafts.
+
 ## 2026-12-27 16:30:00 UTC, from guide
 
 **[Guide → QA]**
