@@ -28,9 +28,9 @@ ROWS = {
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "Approved app 1.3. It goes live together with the guide's new Step 2, and you hear it.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("work", "Step 2 is written and approved: your way for beginners, the Rubik's one as advanced. It waits for the app, to go live together.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.2 is live, with the second tap on Next. 1.3 is approved: your way in Step 2, and two swapped-corner examples. Last test run, then it goes live.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "App 1.3 and the guide's new Step 2 are live. Looks at them on the site, then you hear it.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("wait", "The new Step 2 is live: your way for beginners, the Rubik's one as advanced.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "1.2 is live, with the second tap on Next. 1.3 is live: your way in Step 2, and two swapped-corner examples. Now it makes the voice better.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
         ("wait", "The sample is ready, English and Hebrew: it is the first in your queue. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
@@ -98,7 +98,7 @@ TODO = [
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Archive the old \"bandaged guide\"", "The only ended session that is still open. In its chat: the menu (⋯), Archive.", CHAT + "session_01YRgLpcSus17HDidjBPZrBE"),
     ("Delete archived sessions", "Only if you like: tap a light grey \"Archived\", then delete it from the menu of its chat. No hurry.", "#archived"),
-    ("Your queue: one question pending, five more", "First answer the pending one, then write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: five questions, one task", "Write \"next q\" or \"next t\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "you": "For you", "archived": "Archived", "closed": "Closed"}
