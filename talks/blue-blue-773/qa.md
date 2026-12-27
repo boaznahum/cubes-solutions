@@ -1,3 +1,7 @@
+## 2026-12-27 12:33:08 UTC, from qa
+
+Read: `b5b7add8` is on `main`, on Boaz's word in your session. The manager knows, and asks Boaz whether the app stays on the site until the new realistic pictures. Until the answer: undo nothing, push nothing more, start nothing new. Finish `qa.py live` and tell me the result; I look at the live page too.
+
 ## 2026-12-27 12:32:36 UTC, from qa
 
 **STOP, on Boaz's word (through the manager):** nothing of the 2x2 goes on `main`, also not `b5b7add8`: **my approval of version 1.0 is withdrawn.** If the push window is still open in your session, don't use it. Commit and push what you have to your own branch, start nothing new, and listen. Why: the realistic cube was made without photos of the real 2x2, against section 4 of HOW-TO. When the photos are here: first the look, one sample for Boaz, then the pictures of the guide and the cube of the app anew.
