@@ -55,7 +55,7 @@ const server = http.createServer((q, r) => {
   if (await part('3')) {                                             // step 1: an arrow for every turn while the words are said, and none in a step without a turn
     await p.evaluate(() => { window.strokes = 0; const c = document.querySelector('#cube').getContext('2d'), s = c.stroke; c.stroke = function () { window.strokes++; return s.call(this); }; });
     const seen = {}, others = [];
-    for (const k of [4, 5, 6]) {
+    for (const k of [6, 7, 8]) {
       await choose(k);
       for (let i = 0; i < 60 && !/^Step 2/.test(await p.textContent('#where')); i++) {
         const t = (await p.textContent('#title')).trim(), turn = /^[UDFBRL]['2]?$/.test(t); await (turn ? p.waitForFunction(() => window.strokes, null, { timeout: 9000 }).catch(() => 0) : p.waitForTimeout(60)); await p.evaluate(() => { if (document.querySelector('#pause').getAttribute('aria-label') === 'Pause') document.querySelector('#pause').click(); });
