@@ -1,6 +1,6 @@
 # Polaris Cube: the app (#154)
 
-**First part: the Polaris as a live cube to turn, "Under construction".** Then the guide's steps, their words and the voice, when Boaz has approved them. Not before: guiding from a scrambled cube, photos.
+**First part: the Polaris as a live cube to turn, "Under construction".** Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice. Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
 
 | Part | State |
 | --- | --- |
@@ -12,11 +12,19 @@
 | A solver for tests only (`test/solver.py`), and every position against `model.py` (`test/states.py`) | done |
 | The sequences with <<, Next, >> (`src/player.js`) | the buttons' logic is done; waits for the guide |
 
+| The guide's three steps without a page: the colours that a reader sees (`src/see.js`), the rules (`src/engine.js`), the whole solve (`src/way.js`) | done; `test/way.py` judges every answer |
+| The page of Step 1: ready cubes, "Scramble a cube", "My cubes", Beginner and Advanced, "I'm lost", both languages, no voice; an icon drawn from the model (`build/icon.cjs`) | done (0.5), with the QA |
+| Then the stars, then the leaves and the end; the voice when the words are approved | to do, in this order, each live after the QA's yes |
+
 What isn't there yet has no button.
+
+**The files of the guiding:** `say.js` (every sentence; the guide's own come from its page), `he.js` and `words.js` (Hebrew), `script.js` (the steps as data), `parts.js` (a change of the way), `pack.js` (a cube as text), `bank.js` with `cubes.json` (ready cubes, made by `build/bank.mjs`), `draw.js` and `arrows.js` (the puzzle on the page), `app.js` (the page). The live cube is `free.js`, address `#turn`.
+
+**"Straight on":** in Step 1 a corner's colours are read as you look straight at it, and one of its sides is often hidden. So the page shows that corner alone, straight on, beside the cube, and no hidden face: a hidden face floats as a mirror image, and there "anticlockwise" is wrong.
 
 **What the app itself assumes about the puzzle:** there are stars, corners and leaves (6, 8, 24); the pieces of one kind have the same shape; the half click is 60 degrees and a click 120 (`step()` in `src/cube.js`); all 8 corners are twisted before a turn; a dark ball is in the middle. Everything else is read from the guide's and the clips' files, so a better model needs only `python3 build/from_guide.py --shape`.
 
-**Part 1 is live** (0.1, 2026-12-27). **Part 2, the guide's steps: the plan is in [#154](https://github.com/boaznahum/cubes-solutions/issues/154#issuecomment-8121431840).** Nothing of it is built before Boaz has approved the guide.
+**Part 1 is live** (0.1, 2026-12-27). **Part 2, the guide's steps: the plan is in [#154](https://github.com/boaznahum/cubes-solutions/issues/154#issuecomment-8121431840).** The first of its parts, the logic, is done.
 
 ## Tests
 
@@ -27,6 +35,11 @@ python3 test/solver.py                            # it solves every position
 python3 test/states.py [HOW_MANY] [SEED]          # each position after each move, against model.py
 python3 test/rests.py                             # the two sequences, against the clips' moves.py
 node test/page.cjs [OUT_DIR]                      # the page on phones
+python3 test/way.py [NAME] [HOW_MANY] [--count]   # the guide's steps (src/engine.js) on mixed cubes, every answer judged with model.py; broken: is it strict?
+node test/guide.cjs [live] [390x664] [he]         # the guiding, tapped as a reader does
+node test/script.mjs [HOW_MANY]                   # the steps as data on mixed cubes, and is every text there in Hebrew?
+node build/bank.mjs check                         # do the ready cubes use every case?
+node test/guide_look.cjs DIR [he] [advanced] [320x568]; node test/arrow_look.cjs DIR; python3 test/sheet.py DIR      # pictures of every page and arrow, for the eye
 node test/keep.cjs [live]                         # a reload keeps the cube, Undo, corner and view; Reset forgets them; something unreadable does no harm
 node test/slow.cjs                                # a slow phone gets coarser pictures while the cube moves, a quick one or a resting finger doesn't
 node test/buttons.cjs 390 664 [OUT_DIR]           # the buttons and the finger, for each screen: 320 568, 375 547, 844 390 (minutes: without a graphics card the cube is drawn slowly)
@@ -35,11 +48,12 @@ python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube besi
 python3 test/colours.py DIR OUT.png               # after these two: the colour of each star, to fit the light
 ```
 
-**To do, from the common page** ([the features](../HOW-TO-MAKE-AN-APP.md#the-features), column "polaris app"): all that comes with the steps. A reload keeps the cube already (`keep()` and `open()` in `src/live.js`, `save()` in `src/app.js`: the moves are stored, with a number for their form); with the steps it must keep the step too.
+**To do, from the common page** ([the features](../HOW-TO-MAKE-AN-APP.md#the-features), column "polaris app"): what says "todo" there.
 
 **After the steps:** enter the cube by hand, colour by colour, without photos (#193). The 2x2 app builds it first (#189) and shares what fits all apps.
 
-Two things that look like faults and aren't:
+**Hebrew words, also for the guide when it gets its Hebrew:** turn = סיבוב, twist = פיתול, click = נקישה (the QA, 2026-12-27).
+
+One thing that looks like a fault and isn't:
 
 - Single dark dots along the hairline between a leaf and its corner, in a picture of 800 points or less: the hairline is thinner than a point there. The page draws at least 2 points for each of the screen's, and in twice the size they are gone.
-- `apps/shared/test/loader.cjs polaris-cube` stops with an error: it waits for the button `#choose`, which this app doesn't have yet.

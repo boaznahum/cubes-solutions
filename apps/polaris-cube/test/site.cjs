@@ -15,10 +15,10 @@ exports.serve = async (from, keep = false) => {
 exports.open = async address => {
   let url = address === 'live' ? LIVE : address, server = null; if (!url) ({ server, url } = await exports.serve(() => root));
   const b = await chromium.launch();
-  /** A phone that has never seen the page. errors: what went wrong in it. quick: a movement takes 10 ms, because a computer without a graphics card draws slowly. */
-  const page = async (look = devices['iPhone 13'], { quick = true } = {}) => {
+  /** A phone that has never seen the page. at: '#turn': the live cube's screen; '': the first screen. errors: what went wrong in it. quick: a movement takes 10 ms, because a computer without a graphics card draws slowly. */
+  const page = async (look = devices['iPhone 13'], { quick = true, at = '#turn' } = {}) => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });
-    await p.goto(url); await p.waitForFunction(() => globalThis.polaris, null, { timeout: 60000 }); if (quick) await p.evaluate(() => { polaris.ms = () => 10; }); return p;
+    await p.goto(url + at); await p.waitForFunction(live => live ? globalThis.polaris : globalThis.app, at === '#turn', { timeout: 60000 }); if (quick && at === '#turn') await p.evaluate(() => { polaris.ms = () => 10; }); return p;
   };
   return { url, page, close: async () => { await b.close(); if (server) server.close(); } };
 };
