@@ -1,5 +1,5 @@
 // Small phones: every page of some ready cubes, both ways and both languages. Is a line of text below the edge, under the buttons or cut off, and does anything lie over the buttons?   NODE_PATH=$(npm root -g) node test/lines_cut.cjs [live] [picture folder]
-// The link to the guide (#more) lies below the screen on purpose. The words that the voice says (#subtitle) roll by themselves (issue 95): only their box is checked. Exit 1: something is wrong.
+// A long title may go into the empty margin ("White-green-orange corner" on 320 px), as long as all of it is on the screen. The link to the guide (#more) lies below the screen on purpose. The words that the voice says (#subtitle) roll by themselves (issue 95): only their box is checked. Exit 1: something is wrong.
 const { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), live = args.includes('live') ? 'live' : undefined, folder = args.find(a => a !== 'live');
 const CUBES = [0, 5], SIZES = [[390, 664], [320, 568]];
 /** What is wrong on the page that is shown now. */
@@ -9,7 +9,7 @@ const wrong = () => {
   for (const id of ['where', 'title', 'part', 'rolled', 'cube']) {
     const e = $(id), r = e.getBoundingClientRect(); if (!r.height || (id !== 'cube' && !e.textContent.trim())) continue;
     if (r.bottom > innerHeight + 1) out.push(`${id} below the edge: "${e.textContent.trim().slice(0, 60)}"`); else if (r.bottom > bar.top + 1) out.push(`${id} under the buttons`);
-    if (['where', 'title', 'part'].includes(id) && e.scrollWidth > e.clientWidth + 1) out.push(`${id} cut off: "${e.textContent.trim().slice(0, 80)}"`);
+    if (['where', 'title', 'part'].includes(id) && (id === 'title' ? r.left + e.scrollWidth > innerWidth : e.scrollWidth > e.clientWidth + 1)) out.push(`${id} cut off: "${e.textContent.trim().slice(0, 80)}"`);
   }
   for (const b of $('bar').querySelectorAll('button')) {
     const r = b.getBoundingClientRect(); if (!r.width) continue; if (r.bottom > innerHeight + 1) out.push(`button ${b.id} below the edge`);
