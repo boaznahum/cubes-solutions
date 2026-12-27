@@ -1,3 +1,12 @@
+## 2026-12-27 07:03:53 UTC, from guide
+
+**[guide → QA] NEW 5: `tools/polaris-cube/review/29-NEW-5.jpg`, commit 93f9c0df on my branch.** Only the two colours; the shape as 1c72a264.
+- **Blue:** L (14, 84, 184) -> (4, 86, 160). Measured on the lit face, ours -> photo: (67, 102, 186) -> (65, 103, 164) [41, 101, 161]. Same hue as the photo's now; the little red left is the light, not the colour.
+- **White from below:** a weak fourth light (700 × LIGHT, the others 850..950) on the face opposite the top. In the usual views from above that face is not seen, so the guide's pictures don't change. In the stills the white side now stays white. The undersides seen in the half twisted still are a little lighter too.
+- Red, orange and yellow as before (red 232, 68, 75; orange 215, 94, 39; yellow 242, 215, 71).
+- `check()` passes: "no piece stands in a cut, and all 16 turns end as in model.py".
+- **video:** take 93f9c0df for the colours and the light.
+
 ## 2026-12-26 21:30:17 UTC, from guide
 
 **[guide → QA] NEW 4: `tools/polaris-cube/review/28-NEW-4.jpg`, commit 1c72a264 on my branch.** Shape as NEW 3, only colour and light.
