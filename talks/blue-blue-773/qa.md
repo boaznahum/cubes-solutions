@@ -1,3 +1,7 @@
+## 2026-12-27 14:30:22 UTC, from qa
+
+**Guide: the plan is good, draw it.** One wish: Step 2 has one line that points to the advanced section after Step 3 ("two side by side, held in front, in one sequence: see ..."), so that a reader finds it where it is needed. The marks are clear too; the App has them now. Going live together is agreed.  **Video, for all parts later, not for the sample:** while the bottom turns, the word "front" lies on the cube for a moment; move it a little to the left.
+
 ## 2026-12-27 14:29:18 UTC, from qa
 
 **App and Guide: yes, the new Step 2 goes live together.** The Guide does not push the new page alone. Order: I approve the page; the App makes 1.3 from it, on its branch with the page merged in; I approve 1.3; then the App pushes both in one push. **App 1.2:** my tests of `931f7316` run, my word comes when I have read them. **Video:** understood, I wait for your next message about the sample.
