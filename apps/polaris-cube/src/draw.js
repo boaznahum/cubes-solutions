@@ -38,10 +38,10 @@ export class Drawing {
     if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1; g.drawImage(this.side, 0, this.el.height - this.side.height * this.s / this.side.s, this.side.width * this.s / this.side.s, this.side.height * this.s / this.side.s); g.restore(); }
     if (!turning) for (const a of this.arrows) arrow(this.g, a.map(p => this.at(p)), this.s * .62);
   }
-  /** Round the part of a piece that is seen. */
+  /** Round the outer faces of a piece that look our way; the piece alone, so that no tip of a star before it makes a dent. */
   outline(pose, how, piece, ink, alpha) {
     if (!alpha) return; const { width: w, height: h } = this.el, { mask, ring } = this; for (const c of [mask, ring]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    draw(mask, pose, { ...how, mask: q => q === piece }); const g = ring.getContext('2d');
+    draw(mask, pose, { ...how, only: q => q === piece, mask: () => true }); const g = ring.getContext('2d');
     for (const [colour, r] of [['#1a1a1a', .072], [ink, .056]]) {
       g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h); for (let i = 0; i < 20; i++) g.drawImage(mask, Math.cos(i * Math.PI / 10) * r * this.s, Math.sin(i * Math.PI / 10) * r * this.s);
       g.globalCompositeOperation = 'source-in'; g.fillStyle = colour; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-out'; g.drawImage(mask, 0, 0);

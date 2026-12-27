@@ -52,6 +52,8 @@ python3 test/colours.py DIR OUT.png               # after these two: the colour 
 
 **After the steps:** enter the cube by hand, colour by colour, without photos (#193). The 2x2 app builds it first (#189) and shares what fits all apps.
 
+**Hebrew words, also for the guide when it gets its Hebrew:** turn = סיבוב, twist = פיתול, click = נקישה (the QA, 2026-12-27).
+
 One thing that looks like a fault and isn't:
 
 - Single dark dots along the hairline between a leaf and its corner, in a picture of 800 points or less: the hairline is thinner than a point there. The page draws at least 2 points for each of the screen's, and in twice the size they are gone.
