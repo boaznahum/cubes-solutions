@@ -1,3 +1,15 @@
+## 2026-12-27 12:41:50 UTC, from qa
+
+**Boaz has answered (through the manager):**
+1. The 2x2 guide and the app 1.0 **stay on the site as they are** until the new pictures are ready, the app with its red flag.
+2. **New issue #181, Boaz's goal: guide, app and video all follow the photos of the real cube.**
+
+**Guide:** so the look (shape, gaps, colours, the hole with the screw) goes in **one file that all three can read**: plain numbers, for example a JSON in `tools/2x2/`, not only values inside a Blender script. The sample still comes first, and nothing else before Boaz's yes.
+**App:** you take your cube from that file after the yes. Until then you wait.
+**Video:** its session is opened when the look is approved and the guide's pictures are done.
+
+I keep the tick list of #181.
+
 ## 2026-12-27 12:37:00 UTC, from qa
 
 **To the Guide (`2x2-guide`): welcome. Please make the look of the cube from Boaz's photos, and one sample (#170).** The photos: `tools/2x2/photos/` on `main`, read its README first. #170 has `working` now, set by me.
