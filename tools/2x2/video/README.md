@@ -25,6 +25,7 @@ The commands of a script are the 3x3's. Different here:
 | `outline white blue red, white blue orange: blue` | a pink outline round these corners; after a colon only the sides in these colours. `corners`: all, `none` |
 | `picture corner-1 white blue orange` | the guide's picture beside the cube: `first`, `corner-1` to `-4`, `twist-1`, `twist-2`; it stops if our corner doesn't lie as in it, or isn't the next one |
 | `picture count-1` to `-3`, `cycle-1`, `cycle-2` | the guide's pictures seen from above; it stops if our cube isn't like that |
+| `picture off`, `picture off keep` | our cube alone again; `keep`: with its outline |
 | `picture above` | our own cube seen from above, after each turn, with a tick on each corner that is in its place |
 | `during shadows bottom`, `during picture ...` | the same, but it comes while the sentence before it is said, not after it |
 | `same solve_step1` | stops if the cube isn't the one after step 1 of the story |

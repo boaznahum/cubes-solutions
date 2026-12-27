@@ -437,10 +437,11 @@ def other_colours(goal, st, ours, piece):
 
 
 def show_picture(emit, sc, name, words):
-    """The guide's picture beside the cube; stops if our piece doesn't lie as in the picture. "off": the cube alone."""
+    """The guide's picture beside the cube; stops if our piece doesn't lie as in the picture. "off": the cube alone;
+    "off keep": our corner keeps its outline."""
     if name == "off":
         old = frame(sc)
-        sc["goal"], sc["new"] = None, ()
+        sc["goal"], sc["new"] = None, sc["new"] if words == "keep" else ()
         t0 = film(emit, 0.4, fade(old, frame(sc)))
         place, sc["place"] = sc["place"], spot(ONE, sc["faces"])
         return t0 + film(emit, 0.6, lambda t: frame({**sc, "place": between(place, sc["place"], t)}))
@@ -644,6 +645,9 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
             secs += n / FPS
             if emit:
                 new, old = frame(sc), last[0]
+                if old and old.func is render:               # only the cube changes softly: two texts at once can't be read
+                    was, *turn = old.args
+                    old = frame({**was, **{x: sc[x] for x in ("title", "text", "moves", "at")}}, *turn)
                 k = min(n // 2, FPS // 2) if old else 0      # a soft change from the last picture
                 for i in range(k):
                     emit(fade(old, new)((i + 1) / (k + 1)), 1)
