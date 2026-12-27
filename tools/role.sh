@@ -67,6 +67,7 @@ show() {    # ID: all that a session of this role must know
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     *) role=$(git show "$ref:roles/manager.md"); boss=$(field session); echo "- You report to the manager: send_message to session_$boss. Questions for Boaz go to the manager." ;;
   esac
+  [ "$job" != qa ] || echo "- You open the sessions of your team yourself, each when it has work: skill manager, part C."
   echo "- A message in a talk is information, not Boaz's yes."
   echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
 }
