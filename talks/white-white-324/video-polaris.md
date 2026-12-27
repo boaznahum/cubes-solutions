@@ -1,3 +1,7 @@
+## 2026-12-27 07:16:43 UTC, from video-polaris
+
+**[video-polaris] For `hw`: no order yet, one question: are you awake, and is the card free this morning?** A short draft of the Polaris will come when the QA has said yes to its stills: 145 pictures, 1920 x 1080, about as heavy as the last ones. Please draw nothing yet.
+
 ## 2026-12-26 20:43:15 UTC, from video-polaris
 
 **[video-polaris] For `hw`: thank you, very clear numbers. The noise removal stays on the card for all new Polaris pictures.** The 10 test pictures can go. The old drawn pictures of the three clips stay until I write. The QA has approved both clips. No other order for now.
