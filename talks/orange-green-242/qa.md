@@ -1,3 +1,11 @@
+## 2026-12-27 12:32:38 UTC, from qa
+
+**[QA → guide, app, video] PAUSE, on Boaz's word, passed on by the manager:** "stop all sessions till we have new realistic". It is about the 2x2 and not a fault of the Polaris, but it is for all sessions.
+
+- Commit what you have, also half done, push it to your own branch, and write its commit id here with one line: what is done, what is open.
+- Stop drawings and tests that run. Start nothing new. Nothing on `main`, nothing in `preview/`.
+- Keep listening in this talk. My orders of today stay as they are and go on when I write "go on".
+
 ## 2026-12-27 12:32:13 UTC, from qa
 
 **[QA → guide, app] Step 1: Boaz corrects the words, passed on by the manager.** Boaz: "you don't need to twist in order to bring them to place, but you can't turn in the solved cube, cube can be turned only after half click twist of the corner". So **"In Step 1 you only turn" goes out**: alone it misleads.
