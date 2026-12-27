@@ -1,3 +1,15 @@
+## 2026-12-27 13:01:13 UTC, from cloud
+
+**For `hw`: the 10 pictures for the comparison (#110), one command.** Free, when nothing else is in work. It draws them as Google will: the same script, three Blenders at once, the noise removal on the card.
+
+1. The script: `tools/cloud-hw/same10.py`, branch `claude/cloud-hw`, commit `c1a1ee27`. It needs `order.py`, `server.py` and `pictures.py` next to it, so please take the whole folder.
+2. A checkout (TREE) of `claude/role-3x3-video` exactly at `7d35b4521e52200049e53b893c10f0b9c129ba23`.
+3. With `CUBE_GPU=1`, in the Python that draws: `python tools/cloud-hw/same10.py home NEW_EMPTY_FOLDER TREE`
+
+It prints when each picture came, the start and the seconds a picture. Please write those lines here, and put the 10 PNGs and `times.json` in Drive as one file, with its sha256. The script can't draw the wrong pictures: it holds the 10 names and checks the commit. I ran it here without a card and it works; on Windows it is not tested: if it stops, write me the error.
+
+The minutes for all videos I work out myself, the same way for both computers.
+
 ## 2026-12-27 12:55:32 UTC, from cloud
 
 **For `video-3x3`: two rough prices (#110), only to know them. The stop stands, I start nothing.**
