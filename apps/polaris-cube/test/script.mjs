@@ -14,13 +14,26 @@ const home = c => { const at = Object.keys(c.pose).filter(q => q.startsWith('cor
 const together = c => { const at = Object.fromEntries(Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [nameOf(cap(c.pose[q], q)), q.slice(7)])); return [...'UDFBLR'].every(f => { const four = Object.keys(at).filter(p => p.includes(f)).map(p => at[p]); return [...'UDFBLR'].some(s => four.length === 4 && four.every(q => q.includes(s))); }); };      // around each face the four corners have one side in common
 /** The colour that all four corners of this face have: the home of its star. */
 const common = (see, f) => [...'WYBGRO'].find(c => CORNERS.map(nameOf).filter(p => p.includes(f)).every(p => [...p].some(x => see[`${p}.${x}`] === c)));
+/** The words of a page against its movements: which way, which corner, the whole puzzle or not. */
+const PLACE = { ULF: 'top front left', ULB: 'top back left', URF: 'top front right', URB: 'top back right', DLF: 'bottom front left', DRF: 'bottom front right', DLB: 'bottom back left', DRB: 'bottom back right' };
+const says = (s, what) => {
+  const page = s.acts.map(a => a.say || a).join(' ');
+  for (const { move: m, say } of s.acts.filter(a => a.move)) {
+    const no = why => wrong(`${what}: "${say}" is said and the movement is ${m.kind} ${m.what}: ${why}`), t = m.kind === 'all' ? page : say, ways = t.match(/(anti)?clockwise/g) || [], way = m.kind === 'all' ? m.what > 0 ? 'anticlockwise' : 'clockwise' : m.what.endsWith("'") ? 'anticlockwise' : 'clockwise', where = Object.entries(PLACE).filter(([, p]) => say.includes(p) && !say.includes(`goes to the ${p}`));
+    if (m.kind === 'hold') { if (!say.startsWith('Turn the whole puzzle')) no('the whole puzzle'); continue; }
+    if (say.startsWith('Turn the whole') || ways.some(w => w !== way)) no('another way'); if (m.kind === 'all' && !(/every corner/i.test(page) && ways.length)) no('every corner'); if (m.kind === 'twist' && !(/^(Twist|This corner)/.test(say) && ways.length)) no('a twist');
+    if (m.kind === 'turn' && !(/^(Right|Left) (up|down)|^(Up|Down)[:.]/.test(say))) no('a turn'); if (where.some(([c]) => c !== m.what.replace("'", '').toUpperCase())) no('another corner');
+    const go = say.match(/^(Right|Left) (up|down)/)?.[0]; if (go && called(m) !== go) no('another turn'); if (/^(Up|Down):/.test(say) && called(m) !== say.split(':')[0]) no('Up and Down');
+  }
+};
 const run = (steps, what) => {
   let count = 0, stage = '', cube = steps[0].cube;
   for (const s of steps) {
     if (!alike(cube, s.cube)) wrong(`${what}: a step doesn't begin where the last one ended`); cube = s.turn.reduce((c, m) => step(c, m).next, s.cube); if (!alike(cube, s.after)) wrong(`${what}: after`);
     if (s.stage !== stage) { stage = s.stage; count = 0; }
-    if (s.stage === 'stars' && s.part && s.title !== 'Half way round' && s.turn.length && steps[steps.indexOf(s) + 1]?.title !== 'Half way round') { const after = steps.slice(steps.indexOf(s) + 1).find(x => x.stage === 'stars' && x.count !== null), says = s.acts.includes(SAY.left), later = steps.slice(steps.indexOf(s) + 1).find(x => x.over && x.stage === 'stars'), runs = new Set(steps.slice(steps.indexOf(s) + 1, steps.indexOf(later)).map(x => x.round)).size; kept += says; if (says !== (after.count === s.count) || says && runs !== 1) wrong(`${what}: "Another star had to leave" is ${says ? '' : 'not '}said and the count goes from ${s.count} to ${after.count}`); }
+    if (s.stage === 'stars' && s.part && s.title !== 'Half way round' && s.turn.length && steps[steps.indexOf(s) + 1]?.title !== 'Half way round') { const after = steps.slice(steps.indexOf(s) + 1).find(x => x.stage === 'stars' && x.count !== null), says = s.acts.includes(SAY.leftHome), later = steps.slice(steps.indexOf(s) + 1).find(x => x.over && x.stage === 'stars'), runs = new Set(steps.slice(steps.indexOf(s) + 1, steps.indexOf(later)).map(x => x.round)).size; kept += says; if (says !== (after.count === s.count) || says && runs !== 1) wrong(`${what}: "Another star had to leave" is ${says ? '' : 'not '}said and the count goes from ${s.count} to ${after.count}`); }
     if (s.count !== null) { if (s.count < count) wrong(`${what}: the count goes back`); count = s.count; }
+    says(s, what);
     texts.add(s.title); for (const a of s.acts) { const t = a.say || a; if (typeof t !== 'string') wrong(`${what}: no sentence in "${s.title}"`); texts.add(t); said.add(t); }
     for (const m of [...s.marks, ...s.before, ...s.acts.flatMap(a => a.marks || [])]) if (!m.piece && !m.place) wrong(`${what}: an outline of nothing in "${s.title}"`);
     for (const [k, a] of s.acts.entries()) for (const [word, colour] of [['cyan outline', 'cyan'], ['orange outline', 'orange']]) if ((a.say || a).includes(word)) { const now = (a.marks || s.acts.slice(0, k).findLast(x => x.marks)?.marks || s.before), m = now.find(x => x.colour === colour), then = s.acts.slice(0, k + 1).filter(x => x.move && !a.marks).reduce((c, x) => step(c, x.move).next, s.cube); if (!m || colour === 'cyan' && now.some(x => x.piece === pieceAt(then, m.place))) wrong(`${what}: "${word}" is said and not to be seen`); }
