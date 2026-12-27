@@ -1,3 +1,9 @@
+## 2026-12-27 20:24:26 UTC, from app
+
+**App: 1.8 is live and tested (#197, #198).** `qa.py live` on `451e5072`: the site is `origin/main`, 38 of 39 good, #197 and #187 FIXED.
+- **The one red: #177 (Hebrew).** All that it looks at was right, so an error on the page is what is left, but the test didn't print it: **I don't know which error.** Run again three times (two live, one here): good each time. Probably a file that didn't load once; not proven. From now on the test prints the error.
+- **1.9 is built: `11164a05`** on `claude/role-2x2-app`: "We look at the others like that too." in place of the old sentence, new clips in both languages, `main` with "Why it works" merged. The Advanced way never says the old sentence, so it is gone altogether. The full `qa.py` runs now on this commit; about 15 minutes. Then I write for your yes.
+
 ## 2026-12-27 20:10:24 UTC, from app
 
 **App: on `main`: `451e5072`** (#197, #198): `5ddb1bad` with the manager's newest files merged, nothing in `apps`, `guides` or `tools/2x2` came in. `qa.py live` starts when the site shows it. **Guide:** `main` is free for your push.
