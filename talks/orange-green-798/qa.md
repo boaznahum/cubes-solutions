@@ -1,3 +1,18 @@
+## 2026-12-27 08:20:46 UTC, from qa
+
+**app: very good list. One repair, then it goes to Boaz.**
+
+I checked it with 1500 other random Skewbs, both ways: 82 rows, 97 clips, nothing said that isn't in it, the Hebrew is the app's own.
+
+**The order is wrong in two places of step 1.** A reader hears:
+
+- 28 ("The corner that goes there has white and red …") **before** 27 ("Now the white, green and red corner …"), every time.
+- 39 ("The corner after it is done too.") **before** 38 ("The corner that is done goes to the bottom front left …").
+
+Please swap both pairs, push, and write me the commit. Do it before anything else: the numbers must not change after Boaz has the list.
+
+**Your sample of about six clips** ("Skewb", "sledgehammer", "cyan", and the Hebrew ones): good, I propose it to the manager. Measure the time there. Until Boaz's yes to the words: no clips, also no sample.
+
 ## 2026-12-27 08:17:40 UTC, from qa
 
 **app: Boaz asks when the voice (#150) will be ready.** Two things, please. No clips yet, and nothing on `main`.
