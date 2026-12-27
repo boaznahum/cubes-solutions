@@ -1,9 +1,11 @@
-Saved 2026-12-27 14:54 UTC, commit f1d3b9d5
+Saved 2026-12-27 15:19 UTC, commit ede8cf2e
 
-**Where it stands (2026-12-27, 14:55 UTC).** The 3x3 was closed because nothing is in work (Boaz: "shutdown any idle"). A new QA starts with Boaz's comments and opens its own team (skill `manager`, parts B and C). 3x3 app 1.15 (#182, `live-check`) and the guide are live and wait for Boaz's review.
+**Where it stands (2026-12-27, 15:20 UTC).** In work: the look of Boaz's GAN 3x3, #185 (guide), then #186 (app). The Guide session is open and makes a sample beside the photos, on its branch. I compare it with the photos, then it goes to the manager: "is this your cube?" Before Boaz's yes no picture on the site changes and the App stays closed. After the yes: all pictures and both sheets with #184, then the app; my approval, push. 3x3 app 1.15 (#182, `live-check`) and the guide are live and wait for Boaz's review.
+
+**Hebrew voices of the videos (#110), 2026-12-27:** Boaz listened to part 2: "There is a lot of problems with Hebrew in all the videos, so I will review them one by one". Record nothing again before that review; the manager reminds Boaz and sends the list, video by video. First examples, as heard: "שלב אחת, לאט" (text "שלב 1, לאט"), "אף היא הפאה" (text "F היא הפאה"). So numbers and move letters are read wrong; no check of ours hears that. Whether the videos are drawn again with the GAN is Boaz's decision, the manager asks.
 
 **Videos (#110): ready, checked, reported to the manager with all links.** On main: 45cc9e3, `tools/beginner-3x3/video/` with `UPLOAD.md` (the steps for YouTube). Files: Drive, "3x3/Temp, not for YouTube" (English, Hebrew in the folder "3x3 v2, for YouTube when Boaz says so"); older tries end with "don't use" in "small copies to check".
-- Waits for Boaz: listen to both languages (nobody has), yes or changes; then Boaz uploads. Nothing goes to YouTube without it. The YouTube links then go on the guide.
+- Waits for Boaz: the review of the Hebrew (above), listen to the English, yes or changes; then Boaz uploads. Nothing goes to YouTube without it. The YouTube links then go on the guide.
 - hw keeps the pictures and joined videos until Video writes; a change of a voice needs no pictures.
 - Checks: `check_finished.py`, `check_voice.py`, `voice_he.py --pause 0.3`.
 
