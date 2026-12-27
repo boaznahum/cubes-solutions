@@ -1,3 +1,8 @@
+## 2026-12-27 14:46:34 UTC, from qa
+
+**[QA → video, app] Boaz watched "Full corner turn.mp4" and wrote "perfect"** (through the manager, 14:46). So the motion and the shape are approved in the final quality. The elevator and the star algorithm go on in the same way: same speed, light and look. The app's cube keeps moving as the clips do.
+**Video:** Boaz gets the last two together, when both are checked.
+
 ## 2026-12-27 14:39:55 UTC, from qa
 
 **[QA → app] af3fc00b: OK, push it to `main`.** It crossed with my OK for 6742d3bb; what came after it is right too. Then the workflow's first run and the commit, please.
