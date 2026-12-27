@@ -9,14 +9,13 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Questions
 
-1. **[Polaris]** "Sorry I answered too fast": is it the clip ("yes, it moves like my cube"), the corners ("use the way in your draft of the guide"), or are both fine? *Stops the Polaris: nothing goes on the site.*
-2. **[2x2 guide]** Do the cubes in the realistic pictures look right (Step 1b, Step 2a)? *The 2x2 video starts after it.*
-3. **[Skewb app]** After the review: may the red flag "Under construction" go (#151)?
-4. **[3x3 videos]** (#110) The story, step 1, step 5 and the full video don't match the guide any more. A: all seven parts and the full one with one voice (we suggest it). B: only the four; the voice changes in the middle. C: not now.
-5. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
-6. **[All apps]** (#156) The orange outline can't be seen on an orange square: which way? *With its picture.*
-7. **[All apps]** A second tap on Next while the cube turns goes on at once: right so?
-8. **[2x2 guide]** A few words of Boaz's own notes were quoted in the sessions' public talk: take them out?
+1. **[2x2 guide]** Do the cubes in the realistic pictures look right (Step 1b, Step 2a)? *The 2x2 video starts after it.*
+2. **[Skewb app]** After the review: may the red flag "Under construction" go (#151)?
+3. **[3x3 videos]** (#110) The story, step 1, step 5 and the full video don't match the guide any more. A: all seven parts and the full one with one voice (we suggest it). B: only the four; the voice changes in the middle. C: not now.
+4. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+5. **[All apps]** (#156) The orange outline can't be seen on an orange square: which way? *With its picture.*
+6. **[All apps]** A second tap on Next while the cube turns goes on at once: right so?
+7. **[2x2 guide]** A few words of Boaz's own notes were quoted in the sessions' public talk: take them out?
 
 ## To do or to review, when Boaz has time
 
