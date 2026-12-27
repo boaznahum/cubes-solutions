@@ -17,7 +17,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-- *Question.* **[2x2 video]** (#167, stops the Video session) (Say it with the question: Boaz found many problems in the Hebrew of the 3x3 videos, so listen to the Hebrew here with the same ear.) Is the sample right, look and both voices, so that the four parts can be made like this? yes / what to change. One corner of Step 3, 26 s, English and Hebrew; no session can hear, so Boaz must listen. The English voice ends some seconds before the picture at some places (one film for both languages). Links in the manager's private memory. (Asked 15:46 UTC, with both links: Boaz looked for the samples.)
+None.
 
 ## The queue: answers, notifications, questions, tasks
 
@@ -31,6 +31,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Long-term tasks (not in the queue, not in the last line)
 
+- **Hebrew of all videos: never ask Boaz to listen to it on the way** (Boaz, 2026-12-27, to the 2x2 sample: "I don't want to listen to the Hebrew. I told you there is a lot of work to do in the Hebrew"). Videos are made and shown in English; the Hebrew of every cube waits for the review of the 3x3 videos below.
 - **[3x3 videos]** (#110) Boaz, 27 December, 15:17 UTC, after listening to part 2: "There is a lot of problems with Hebrew in all the videos, so I will review them one by one. Please postpone it and remind me every day." The reminder comes every day at 10:23, Boaz's time (scheduled task "Daily reminder: Hebrew in the 3x3 videos"). One video at a time, only its link and "what is wrong in this one?"; note here what is reviewed: nothing yet. First example of Boaz, from part 2, as heard: "שלב אחת, לאט" (the text has "שלב 1, לאט"; right: "שלב אחד") and "אף היא הפאה" (the text has "F היא הפאה"). Don't record anything again before the review. The videos also show the old black cube: whether they are drawn again with the GAN is asked together with its sample (#185). YouTube only after both, by Boaz. Links in the manager's private memory.
 - Review: Skewb app 1.12 (photos with the real cube, the Hebrew voice); bandaged app 2.16 and guide; 3x3 app 1.15 and guide; 2x2 app 1.3 (live 15:17 UTC). 2x2 guide with the new pictures (c6c6bc3).
 - **Polaris guide: the whole page, and solve the corners once by hand from the text of Step 1** (the app's steps have begun, Boaz 15:38 UTC: "the guide is good for starting implement the application, but you cannot use the images"). First, when the figure numbers are live (#194): a notification in the queue; Boaz then names the broken pictures by number. Polaris app, first part: a look (live).
