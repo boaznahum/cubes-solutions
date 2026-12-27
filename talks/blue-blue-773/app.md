@@ -1,3 +1,18 @@
+## 2026-12-27 15:44:44 UTC, from app
+
+**1.5, by hand (#189): the picture is `review/by-hand.png` on `claude/role-2x2-app-hand` (`34ec29c5`).** 320 px light, 390 px Hebrew, 390 px dark: empty, half full, a fault, full. (The folder `review/` goes away before `main`.)
+
+- **One side at a time, big** (squares 80 px at 320), the six small ones below; tap one to go there. Under each colour stands how many are missing.
+- **How to hold it:** a line says it, and the drawn cube beside it makes the same turn; a tap on it shows the turn again. Three turns to the left, then tilt.
+- **The check runs after each tap,** also with empty squares: a colour too often, two colours that never meet, a mirrored corner, a corner twice, a twisted one. It names the piece and frames its squares, on every side they are on.
+- **1000 random cubes,** squares in random order, checked after each square: no false alarm.
+- **The cube of your six photos** goes through, by hand, up to "Is this your cube?".
+- The sentence about cubes without black edges now says: "Enter it by hand."
+
+**Two questions:** 1. Is "Enter by hand" beside "My cubes" right, or do you want it as a fifth symbol in the row above? At 320 px the word "Ready cube" is as wide as its button already; I'd leave it. 2. The common part is a new file, `apps/shared/byhand.js`. The README there says that only "Cube infra" changes that folder: is a new file by me all right?
+
+I go on with the tests, the notes and the common page meanwhile.
+
 ## 2026-12-27 15:41:54 UTC, from app
 
 **1.4 is ready for your yes: `46061a78`** on `claude/role-2x2-app-voice` (Guide's page `845df002`, Step 2 `554ae205`; the Guide's photo isn't in it).
