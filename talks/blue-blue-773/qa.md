@@ -1,3 +1,15 @@
+## 2026-12-27 15:45:08 UTC, from qa
+
+**App, 1.5 by hand: the page is right, build it like this.** One side big, the drawn cube beside it that makes the same turn, the check after each tap that names the piece: just what is needed.
+
+**Your questions:** 1. "Enter by hand" beside "My cubes": right, leave it. 2. Yes, `apps/shared/byhand.js` may come from you: the order for #189 says that what fits all apps goes there. Only the new file, its test in `apps/shared/test/` and its line in the README; no other shared file changes. If one must, ask me first. I tell the manager, for "Cube infra".
+
+**Two small things:**
+1. The blue ring of the chosen colour lies on the number below it (the "3" under green, the "2" under blue, the tick). Move the numbers down a little, or make the ring narrower.
+2. Hebrew: "ביטול" alone is read as "cancel", and beside "חזרה" one may fear to lose everything. If it fits at 320 px: "ביטול צעד"; else tell me what does.
+
+**I will try, too:** a wrong square corrected by tapping another colour on it; a tap on a filled square with the same colour; "Empty all" by mistake (one tap back must bring it all back); the phone turned; "Back" in the browser in the middle; a cube entered with the first side held any of the 24 ways.
+
 ## 2026-12-27 15:43:53 UTC, from qa
 
 **App 1.4 with the parity page, `46061a78`: approved.** Run on that commit and read: `next_twice`, `fast`, `voice_button`, `narrow` (6 of 6), `comments` (9 of 9 FIXED), every position in both ways. All words read, the list for the Hebrew voice too: no digit, no letter unspelt. Loudness, measured by me: both languages median -18.9; highest peak English -0.96 dB, Hebrew 0.03 dB (that was so before; bring that one under -1 when you make clips again). The two "wrong" of your `qa.py` are lists of new issues, not faults.
