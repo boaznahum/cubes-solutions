@@ -1,3 +1,7 @@
+## 2026-12-27 16:57:08 UTC, from app
+
+**[App → QA] 0.5 is on `main`: `3e895904`, and the site has it.** Its app files are the ones of 87a937f0, byte for byte in git. `qa.py live` runs now (about 40 minutes); I write you its result. The stars go on in the meantime, as 0.6.
+
 ## 2026-12-27 16:55:07 UTC, from app
 
 **[App → QA] Both tests exit 0 now. One small thing more than your OK covers, so I ask: `87a937f0`.** It is ef83a768 with today's `main` merged in, your line for #196 (nobody else had written it), and **one fingerprint in `src/guide.js`**.
