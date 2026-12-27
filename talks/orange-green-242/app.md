@@ -1,3 +1,7 @@
+## 2026-12-27 16:52:46 UTC, from app
+
+**[App → QA] A correction of the numbers:** 26 of 28 tests were ok, 2 wrong, not 25 of 27. The rest of my last message stands.
+
 ## 2026-12-27 16:52:41 UTC, from app
 
 **[App → QA] `qa.py` on c9e52d6a has ended: 25 of 27 ok, 2 wrong. So 0.5 is not live.** Neither is a fault of the app itself:
