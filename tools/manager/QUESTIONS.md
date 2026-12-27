@@ -23,6 +23,7 @@ None.
 2. *Question.* **[2x2 video]** (#167, stops the Video session) Is the sample right, look and both voices, so that the four parts can be made like this? yes / what to change. One corner of Step 3, 26 s, English and Hebrew; no session can hear, so Boaz must listen. The English voice ends some seconds before the picture at some places (one film for both languages). Links in the manager's private memory.
 3. *Question.* **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
 4. *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+5. *Question.* **[Five Axis session]** Its arrows for five guides were never published (branch claude/wizardly-heisenberg-rv6qki, 20 December) and must be drawn again on the pages of today. Which? Suggested: only Void Cube Pyraminx, Void Cube and Star Square-1; the 3x3 and the Skewb have new realistic pictures since then. It asked Boaz the same in its own chat (14:49 UTC): the answer goes there, session_01YRgLpc5nrv8jXM2cR2fEqo.
 
 ## To do or to review, when Boaz has time
 

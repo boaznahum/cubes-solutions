@@ -33,12 +33,6 @@ ROWS = {
         ("work", "1.2 is live, with the second tap on Next. Now 1.3 with your way in Step 2: the pages are done, the voice comes next.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
         ("wait", "The sample is ready, English and Hebrew: it is the first in your queue. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
-    "Test cube": [
-        ("work", "A test of today: the QA opens its team itself.", "session_01YRgLpckcUXiDZWd38gXyeZ"),
-        ("closed", "The QA opens it now.", ""),
-        ("closed", "The QA opens it now.", ""),
-        ("closed", "The QA opens it now.", ""),
-    ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
         ("archived", "The guide is live. Nothing in work.", "session_01YRgLpbo5HT5tRpeePLPpnu"),
@@ -63,6 +57,7 @@ OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
     ("Home computer", "work", "Draws the Polaris clips: one of three is done. The 3x3 videos and the 2x2 sample are ready.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
+    ("Five Axis 5x5", "you", "Its guides are on the site. Asks whether to draw its arrows for five other guides again; the question is in my queue too.", "session_01YRgLpc5nrv8jXM2cR2fEqo", SITE + "guides/shengshou-five-axis-5x5/"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
 
@@ -98,7 +93,7 @@ TODO = [
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Archive the old \"bandaged guide\"", "The only ended session that is still open. In its chat: the menu (⋯), Archive.", CHAT + "session_01YRgLpcSus17HDidjBPZrBE"),
     ("Delete archived sessions", "Only if you like: tap a light grey \"Archived\", then delete it from the menu of its chat. No hurry.", "#archived"),
-    ("Your queue: one notification, three questions", "Write \"next n\" or \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one notification, four questions", "Write \"next n\" or \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "you": "For you", "archived": "Archived", "closed": "Closed"}
