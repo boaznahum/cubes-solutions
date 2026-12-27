@@ -73,6 +73,12 @@ const TESTS = {
     const { all } = await import('../build/voice_list.mjs'), clips = Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../voice/he/index.json'), 'utf8'))).length; if (clips < all.length) left.push(`${clips} of ${all.length} Hebrew clips`);
     return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `not yet: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
   } },
+  196: { says: 'pictures come back after the background', test: async ({ page }) => {
+    // Every canvas emptied, as a phone may do it; all screens, point for point: picture_lost.cjs. Here: a photo, and the cubes of the list
+    const p = await page(), blank = sel => p.evaluate(async sel => { const full = () => [...document.querySelectorAll(sel)].filter(c => c.width && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v)).length, was = full(); for (const c of document.querySelectorAll(sel)) c.getContext('2d').clearRect(0, 0, c.width, c.height); const gone = full(); document.dispatchEvent(new Event('visibilitychange')); await new Promise(r => setTimeout(r, 600)); return [was, gone, full()]; }, sel);
+    await p.setInputFiles('#files', require('path').join(__dirname, 'sets/plain-table/1.jpg')); await p.waitForFunction(() => document.querySelectorAll('#thumbs canvas').length === 1 && !document.getElementById('problem').classList.contains('busy'), null, { timeout: 60000 });
+    const photo = await blank('#thumbs canvas'); await p.click('#choose'); await p.waitForSelector('#list canvas'); await p.waitForTimeout(800); const list = await blank('#list canvas'), good = ([was, gone, now]) => was > 0 && gone === 0 && now === was;
+    return [good(photo) && good(list), `emptied and drawn again: the photo ${good(photo)}, the ${list[0]} cubes of the list ${good(list)}`]; } },
   187: { says: 'two swapped corners are called parity', test: async ({ page }) => {
     // What the reader sees on the way through the two ready cubes with that name; that it is said once and at the right moment: script.mjs
     const wrong = [], names = await (await page()).evaluate(async () => (await (await fetch('cubes.json')).json()).map(c => c.name)), two = names.flatMap((n, i) => (/^Parity: two swapped corners/.test(n) ? [i] : [])); if (two.length !== 2) wrong.push(`${two.length} ready cubes with the name`);
