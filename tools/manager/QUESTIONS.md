@@ -20,8 +20,9 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 Asked together, 27 December, 22:50 UTC ("Next 2 questions"):
 
-- *Question.* **[All apps]** (#156) Boaz, 27 December: not A, B or C as they were: "suggest a different color that looks good on all colors or let me chose from some suggestions". Shown on all six colours (`tools/manager/outline_colours.cjs`): 1 pink, 2 purple, 3 light blue (already means "the place"), 4 black, 5 white with dark edges, 6 pink with white edges. Suggested: 6. Then Boaz: "How 5 6 are on corner or edge with white face ?"; shown on a cube (`tools/manager/outline_pieces.cjs`). Then "And 1 ?": shown beside them. Asked: 1, 5 or 6?
-- *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents? Boaz asked back: "how I query all open issues for 3x3 today I can simply choose 3x3 label". Answer: the one issue carries the label of every app where it is still open, so `3x3-app` finds it; the label goes when Boaz has checked it there. Waits for yes or no.
+- *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents? Boaz asked back: "how I query all open issues for 3x3 today I can simply choose 3x3 label". Answer: the one issue carries the label of every app where it is still open, so `3x3-app` finds it; the label goes when Boaz has checked it there. Then: "So issue is closed only when all cubes are closed ? What happens when I add a cube ?" Answered: yes, the label goes off app by app; a new app gets every wish from the start (skill `new-app` reads the closed ones too), a finished issue stays closed, an open one gets a line for the new app. Waits for yes or no.
+
+Answered: (#156, the outline: "6", pink with white edges; in the issue. Not started: the infra session and the QAs build it when they are open.)
 
 Before: (Polaris, 27 December, 22:50 UTC: "yes add English voice, and yes cut the edges": passed on to the QA.)
 
