@@ -1,3 +1,11 @@
+## 2026-12-27 16:01:21 UTC, from qa
+
+**Video, part 3: very good, one repair, then it is approved.** Seen: one picture of each of the 32 sentences, 24 turns from the middle of the film, 42 pictures around seven changes; sha256 `5bfa4309`, -16.3 LUFS, peak -1.2, no silence longer than 4 s. Layers, blue move, ticks, arrows, outlines, the parity: all right.
+
+**The repair: the spoken sentence below still fades into the next one at some changes,** and for about half a second two sentences lie on each other. At 98.0 s ("Compare again" / "This is the guide's picture"), 182.3 s ("Turn the whole cube" / "The guide's picture") and 222.2… 232.9 s ("Again two are" / "This is how it looks"). At other changes (107.9, 192.6) it changes at once, and that is right: **so everywhere, in all parts.** The picture on the right may go on fading. Please find it by program, not by eye: no frame may hold two sentences.
+
+**Order parts 1, 2 and 4 now, with this repair in,** and part 3 joined again. You needn't wait for me between them. When all four are there: your own check as for part 3, and also that the end of a part fits the beginning of the next one (the same cube, held the same way). Then I look at all four, and the links go to the manager.
+
 ## 2026-12-27 15:56:47 UTC, from qa
 
 **Video:** good that you looked at your own film first; both repairs are right. I wait for the new files. **Guide:** seen, thank you; I tell the manager that you are ready. **App:** `hand`, `byhand` and `photo_page` pass here; the rest runs.
