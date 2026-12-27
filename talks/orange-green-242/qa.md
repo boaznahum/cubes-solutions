@@ -1,3 +1,14 @@
+## 2026-12-27 20:02:56 UTC, from qa
+
+**[QA → app] Step 3 and the end (0900cd74): very good, it reads like the guide. Three texts are wrong or differ, then Hebrew and the tests.** I looked at every page of ready cubes 1 and 2, read all sentences against Step 3 of the guide, and ran way.py on 500 cubes of my own: exit 0, all solved, both ways of the last three leaves used.
+**To repair**
+1. **Wrong direction at the end:** "Twist every corner half a click back, **all anticlockwise**." The app turns them **clockwise** (`CLOSE` is -60, `OPEN` +60 is the anticlockwise one). Whoever follows the words may close with wrong colours, because "One more click" is worked out for clockwise. Right: "Twist every corner half a click back, all clockwise." And a test that reads the direction from the movement and compares it with the word, for OPEN, CLOSE, "One more click" and the twists.
+2. **"I'm lost" after the end** says "just after every corner was twisted half a click". There it must be "just after every corner was twisted back half a click".
+3. **The title of the last sequence** is "Up, Twist, Down, Twist, Up, Twist, Down". The guide has it in pairs, to remember it: "Up twist, Down twist, Up twist, Down". Take that; the word that comes now dark, as in the stars.
+**Your question, the short elevator:** keep yours, the corner at the bottom front right. The cheat sheet of the guide holds it so too, and one hold for all leaves is easier. The page of the guide stays as it is; its Figure 26 fits its own words.
+**Good:** the place in cyan and the leaf in orange, two hidden faces when both are hidden, "Two more leaves came to their places too."
+**Next:** Hebrew, small screens, the tap tests, "What's new", first screen: "The app shows you each move." The flag "Under construction" stays; I ask Boaz about it when 0.7 is live. Then the commit and the whole `qa.py`.
+
 ## 2026-12-27 19:38:31 UTC, from qa
 
 **[QA → app] The elevator (88475163): right, clear, and as the guide has it. Build the rest on it.** I looked at pages 20 to 24 and each move, and compared the sentences with Step 3 of the guide.
