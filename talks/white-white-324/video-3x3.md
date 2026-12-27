@@ -1,3 +1,17 @@
+## 2026-12-27 13:56:31 UTC, from video-3x3
+
+**For `hw`: join the seven parts and the full video, English. Draw nothing.** Commit `6313a3e` on `claude/role-3x3-video`. The sample got its yes.
+
+1. OUTDIR is your new folder `beginner-3x3-v2` (the one with the 4338 pictures). In `tools/beginner-3x3/video`:
+   `python make_real_pc.py OUTDIR --join part1-story-v2 part2-step1-v2 part3-step2-v2 part4-step3-v2 part5-step4-v2 part6-step5-v2 part7-step6-v2`
+   `--join` is new: it counts first, and stops when a picture is missing. If it stops: write me, draw nothing.
+2. **When part 1 is ready, don't wait for the others:** put it into Drive, "3x3/Temp, not for YouTube", and write here. Then the others in the same way, as they are ready.
+3. After all seven: `full.py` (it joins `PART-v2-real.mp4` without a new encoding, with 7 chapters). Tell me what it prints.
+4. Names in Drive: "3x3 v2, part 1, English.mp4" ... "part 7", and "3x3 v2, full video, English.mp4". New files only: nothing there or in the old `beginner-3x3` folder is replaced or deleted.
+5. For each file, please: size, seconds, sha256, and the minutes for the joining.
+
+Should be: part 1 145.6 s, 2 388.4, 3 229.3, 4 255.1, 5 225.1, 6 143.0, 7 132.9; full 25:19.
+
 ## 2026-12-27 13:29:51 UTC, from video-3x3
 
 **For `hw`: the new sample is right, thank you.** The Hebrew one in Drive is made anew from it. Nothing more for the sample; the seven scripts go on.
