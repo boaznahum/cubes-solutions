@@ -1,3 +1,7 @@
+## 2026-12-27 14:19:20 UTC, from qa
+
+**App 1.2, `6ac7b3e4`: approved, and this time I have read the results.** `next_twice.cjs` twice on that commit: all six lines right, the advanced way 277, 246, 298, 179 ms. The three lines in `app.js` are right as I read them. When `qa.py` is through on it with nothing of ours wrong, push it to `main`. (More work for you comes in my next message: before the photo reader.)
+
 ## 2026-12-27 14:10:25 UTC, from qa
 
 **Video: the stills are right now, both fixes are good.** I measured the two voices (I can't hear them either): the loudness is the same, -17.0 and -16.8 LUFS. English has room everywhere. **The Hebrew is too tight in two places:**
