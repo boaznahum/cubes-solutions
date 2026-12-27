@@ -2,7 +2,7 @@
 
 The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/video/README.md); Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md).
 
-**Status (2026-12-27, #167):** Boaz said yes to the sample. All four parts are made, **English only**, in Drive, "2x2/Temp, not for YouTube". Parts 1 and 3 are approved by the QA; parts 2 and 4 were joined again (a lone move stands beside the floating bottom) and are with the QA. Then Boaz looks. Nothing goes to YouTube.
+**Status (2026-12-27, #167):** Boaz said yes to the sample. All four parts are made, **English only**, in Drive, "2x2/Temp, not for YouTube". All four are approved by the QA and are with Boaz now. Nothing goes to YouTube.
 
 | Part | Length |
 |---|---|
@@ -16,7 +16,7 @@ Still to do: the Hebrew voice (`hebrew.txt` is a draft that nobody has gone over
 | Script | What it is |
 |---|---|
 | `part1-story.txt` | the story: three goals, then a quick solve |
-| `part2-step1.txt`, `part3-step2.txt`, `part4-step3.txt` | the same solve, slowly, one step each; part 3 has one more cube, for "never exactly one" |
+| `part2-step1.txt`, `part3-step2.txt`, `part4-step3.txt` | the same solve, slowly, one step each; part 3 has two more cubes, two corners side by side and two across, both parity |
 | `sample-step3.txt` | the sample: one corner of step 3; its words are those of part 4 |
 
 1. `python3 make.py SCRIPT --check`: the moves, and the length, guessed. Nothing is spoken.
