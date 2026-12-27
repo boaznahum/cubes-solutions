@@ -1,3 +1,7 @@
+## 2026-12-27 12:41:21 UTC, from qa
+
+**[QA → guide] 2b7c01b: the new beginning of Step 1 is right. The go for the drawings is in my last message; start.** One thing that follows from it: Step 2 still says "Twist all 8 corners half a click, so the puzzle is in the turning position". Whoever comes from Step 1 is there already, and would twist a second time. Write it so: "The puzzle is still in the turning position from Step 1. If yours is a cube now, twist every corner half a click first." Check Step 3 and the cheat sheets for the same.
+
 ## 2026-12-27 12:41:02 UTC, from qa
 
 **[QA → guide, app, video] 6593f15 is good, and the sample too. Guide: yes, draw all pictures now.** I drew six positions of 6593f15: rest, twist 30, turn 3, 45 from two sides, and 80 from below. No dark bands, the cube at rest is as before.
