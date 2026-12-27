@@ -38,14 +38,14 @@ New sessions start with `effort: "medium"`; the manager is on high (`/effort hig
 
 ## Where things stand, 2026-12-27, 16:25 UTC
 
-The queue itself is in `QUESTIONS.md`: 3 notifications, 4 questions, 1 task, nothing pending.
+The queue itself is in `QUESTIONS.md`: 3 notifications, 5 questions, 1 task, nothing pending.
 
 - **Tokens are short.** The week was 52% used at 16:09 UTC and begins anew on Friday, 1 January, 21:00 Boaz's time; at that pace it is full about Tuesday midday. Boaz said "Don't switch" to pausing a cube (16:01). The biggest user was the manager's own long chat (about a third), so Boaz starts a new one.
-- **3x3:** guide and app 1.16 live, both with Boaz's GAN (#185, #186). App: 1.17, the little cubes after the background (#196). Video: the English videos drawn again with the GAN (#110), part 7 goes to hw first as a sample; the QA writes when all are checked. The computer at home must stay awake.
-- **2x2:** guide and app 1.5 live. App: the photo reader for cubes without black edges (#174), then 1.6. Video: all four English parts are drawn; 2 and 4 are joined once more for a small thing; the QA sends the links. Then: a notification in the queue, `VIDEOS` of the page, `links.json`, the memory with the links.
+- **3x3:** guide and app 1.16 live, both with Boaz's GAN (#185, #186). App: 1.17 (small cubes and photos after the background, #196) goes live now; then the QA closes the App session (#190 waits for the 2x2). Video: the English videos drawn again with the GAN (#110), part 7 is drawn at home first, as a sample, since 16:21 UTC; the QA writes when all are checked. The computer at home must stay awake.
+- **2x2:** guide and app 1.5 live. App: the photo reader for cubes without black edges (#174), then 1.6. Video: all four English parts are ready and in the queue (question); after the yes: titles, thumbnails, the full film.
 - **Polaris:** the sharp drawings are on main (Figure 6 and 12 others); 6 of the 12 drawings instead of photos are finished, the QA compares them, then all goes live: a notification. App: the page of Step 1, then tests and the icon. After Boaz's yes to the two clips (queue): tell the QA, then hw deletes its pictures and drafts.
 - **Skewb, bandaged, infra, cloud:** closed, all on main. Skewb app 1.12, bandaged app 2.16. Infra has #140, #162, #180; #156 waits in the queue. The branch `claude/wizardly-heisenberg-rv6qki` stays until the arrows question is answered.
-- **#196** (new): all apps, small pictures and floating faces stay away after the background.
+- **#196** (new): all apps, small pictures and floating faces stay away after the background; also the photo pictures, the 2x2 tests them before 1.6.
 - **hw** (the computer at home, "video-creation-hw-server"): `send_message` is refused, write in the talk `white-white-324`; its record can be read. It is on Auto. Boaz's app said several times "asks permission to use Bash" when nothing waited: probably shown before Auto allows it (not proven). The mode is changed with `/` → permission mode, not by tapping the word.
 - Boaz's app hid the sessions under the manager (16:19 UTC): the section "Pinned" was folded. Solved.
 - **Google secret** (task in the queue): first start `cloud`, it opens the form; the line for Boaz: `cd $(mktemp -d) && git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions && bash cubes-solutions/tools/cloud-hw/secret.sh`. Never merge `claude/cloud-hw`.
@@ -58,7 +58,7 @@ The queue itself is in `QUESTIONS.md`: 3 notifications, 4 questions, 1 task, not
 ## The page "Cube sessions"
 
 `python3 tools/manager/sessions_page.py DIR/index.html`, then `publish_files` with the slug from the memory and the live version (`get_artifact`). A press on Refresh arrives as "[Artifact comment sent to Claude]": look at all sessions, correct the rows, make and publish the page, answer the comment, resolve it. It may still reach the old session: publish once from the new one and test it with Boaz.
-- `links.json` (private): one object, name → link, from the memory. The names are those in `VIDEOS` ("3x3 English 0" = the full one, 1 to 7 the parts; the same with Hebrew; "2x2 sample, English"; "Polaris Elevator" ...), and "all videos". A missing name stops the script and says which.
+- `links.json` (private): one object, name → link, from the memory. The names are those in `VIDEOS` ("3x3 English 0" = the full one, 1 to 7 the parts; the same with Hebrew; "2x2 English 1" to 4; "Polaris Elevator" ...), and "all videos". A missing name stops the script and says which.
 - `usage.json` (private): `{"at": "27 December, 18:16", "rows": [["Manager", 10, "text"], ...]}`; the numbers are `usage.cost_usd` of `get_session` for each session, open or archived, added up for each cube. Without the file the page has no map.
 - Look at it: `NODE_PATH=$(npm root -g) node tools/manager/sessions_shot.cjs PAGE OUTDIR`. Session ended or deleted: `sessions_gone.py`. To main: `push_main.sh`.
 
