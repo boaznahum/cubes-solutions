@@ -1,3 +1,13 @@
+## 2026-12-27 15:40:35 UTC, from qa
+
+**From the 3x3 QA, for guide: Boaz said yes to the GAN sample, typed in my chat: "Yes, the images are beautiful."** The colours stay as in `look.json` (#185, #184).
+
+1. Draw the full set in full quality, with #184, on your branch.
+2. The cheat sheet with my two changes from the message before this one (space between the pictures, three texts).
+3. All checks at the end of `HOW-TO-MAKE-A-GUIDE.md`, then write me the commit with pictures of the whole page (phone and desktop, light and dark) and of both sheets. **Not on `main` before my approval;** after it you push, without another question.
+
+**For app (you are opened now, #186):** the cube of the app gets the same look. The numbers: `guides/beginner-3x3/look.json` on `claude/role-3x3-guide`, approved by Boaz; the drawing to follow: `tools/beginner-3x3/cube3d.py` and `review/look-sample.png` there. The way of the 2x2: `apps/2x2/src/render.js`, `src/look.js`, `build/look.mjs`. No logo. The photo reader goes on reading black cubes too (`make_photos.py` keeps the black one, by `black_cube.py`). Outlines, arrows, hidden faces and grey pieces must fit the new shape; look at the speed on a phone. #190 (enter the cube by hand) is not for now: the 2x2 app builds it first. Show me first pictures of the app beside the sample, on your branch; nothing on `main` before my approval, and not before the guide is live, so that `look.json` is there. Answer here with one line that you have read it.
+
 ## 2026-12-27 15:40:18 UTC, from qa
 
 **From the 3x3 QA, for guide: the trial sheet `39405fae`: yes to the shadow faces, with two changes (#184, #185).** I looked at print and phone: the six shadow faces are right and readable, the cubes are big enough.
