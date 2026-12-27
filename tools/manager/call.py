@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Ring Boaz's phone with a short spoken message, through Twilio (Boaz, 2026-12-26: "I need a phone call").
+"""Ring Boaz's phone through Twilio (Boaz, 2026-12-26: "I need a phone call"). The message itself stands in the chat.
 
-  python3 tools/manager/call.py check                      is the key right? Calls nobody
-  python3 tools/manager/call.py "The new picture is ready"  one call, says the sentence twice
+  python3 tools/manager/call.py check   is the key right? Calls nobody
+  python3 tools/manager/call.py ring    one call; prints how it ended. What it is about stands in the chat
 
 Runs only in the cloud environment "cubes-solutions": the proxy adds the key to api.twilio.com, so it is in no file here.
-The numbers are not here either: from = the account's own number, to = the number confirmed in the account.
-A call that is answered costs money or trial credit. Only for something Boaz waits for, and not at night.
+The numbers are not here either: both are those of the first call in the account's log, the test that Boaz made
+on Twilio's page on 2026-12-26 (a trial account has no number of its own in the lists).
+A trial account plays Twilio's own ready speech. Our own words didn't work on 2026-12-27: "Twiml" and "Timeout" are
+refused (400), and with the address of Twilio's demo or echo page the call only says that something is wrong with the URL.
+Rules of the trial: https://www.twilio.com/docs/usage/trials/try-out-voice (75 minutes in all, 30 days).
+Only for something Boaz waits for, and not at night.
 """
-import json, re, sys, urllib.error, urllib.parse, urllib.request
-from xml.sax.saxutils import escape
+import json, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://api.twilio.com/2010-04-01"
+SPEECH = "https://webhooks.twilio.com/v1/Voice/Template/voice_text_to_speech"
+ENDED = ("completed", "no-answer", "busy", "failed", "canceled")
 
 
 def ask(path, data=None):
@@ -27,25 +32,24 @@ def ask(path, data=None):
         sys.exit("Twilio says %d: %s" % (e.code, re.sub(r"\+?\d{7,}|AC\w{8,}", "...", said)))
 
 
-def only(things, what):
-    if len(things) != 1:
-        sys.exit("%d %s in the account, expected 1" % (len(things), what))
-    return things[0]
-
-
 def main():
-    if len(sys.argv) != 2:
+    if sys.argv[1:] not in (["check"], ["ring"]):
         sys.exit(__doc__)
-    account = only(ask("/Accounts.json")["accounts"], "accounts")
+    account = ask("/Accounts.json")["accounts"][0]
     base = "/Accounts/" + account["sid"]
-    own = only(ask(base + "/IncomingPhoneNumbers.json")["incoming_phone_numbers"], "own numbers")["phone_number"]
-    to = only(ask(base + "/OutgoingCallerIds.json")["outgoing_caller_ids"], "confirmed numbers")["phone_number"]
-    print("Account %s, %s. One own number, one confirmed number." % (account["status"], account["type"]))
+    calls = ask(base + "/Calls.json?PageSize=1000")["calls"]
+    if not calls:
+        sys.exit("No call in the log yet: Boaz makes one on Twilio's page, \"Try out voice\"")
+    print("Account %s, %s. Calls in the log: %d." % (account["status"], account["type"], len(calls)))
     if sys.argv[1] == "check":
         return
-    say = "<Say>%s</Say>" % escape("Hello Boaz. " + sys.argv[1])
-    call = ask(base + "/Calls.json", {"To": to, "From": own, "Timeout": 25, "Twiml": "<Response>%s<Pause/>%s</Response>" % (say, say)})
-    print("Call:", call["status"])
+    call = ask(base + "/Calls.json", {"To": calls[-1]["to"], "From": calls[-1]["from"], "Url": SPEECH})
+    for _ in range(11):  # under a minute
+        time.sleep(5)
+        now = ask("%s/Calls/%s.json" % (base, call["sid"]))
+        if now["status"] in ENDED:
+            break
+    print("Call: %s, %s s." % (now["status"], now["duration"]))
 
 
 main()

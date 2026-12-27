@@ -13,7 +13,7 @@ If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws
 
 The same picture from Google and from a processor look the same (largest difference 14 of 255).
 
-**The setting: `scene.cycles.denoising_use_gpu = True`.** After drawing, Blender takes the noise out of each picture, by default with the processors, and the cloud machine has only 4. On the card that goes from 10.6 to 1.5 seconds a picture, and the look is the same: the largest difference in 10 pictures is 2 of 255. Only the speed test (`video/polaris-10-card.txt`) sets it so far; until a guide's own scene has this line, its pictures are drawn at the slow speed.
+**The setting: `scene.cycles.denoising_use_gpu = True`.** After drawing, Blender takes the noise out of each picture, by default with the processors, and the cloud machine has only 4. On the card that goes from 10.6 to 1.5 seconds a picture, and the look is the same: the largest difference in 10 pictures is 2 of 255. The Polaris has this line since 2026-12-27 (`real3d.py`, `graphics_card()`, on the branch `claude/polaris-video`). The 3x3 and 5x5 don't have it yet: their pictures are drawn at the slow speed.
 
 ## How it works
 
@@ -50,6 +50,14 @@ python3 tools/cloud-hw/order.py bandaged-5x5 part3-step2 CUBES           # draws
 cd tools/bandaged-5x5/video && python3 make.py part3-step2.txt --real CUBES --half --old-sound
 ```
 
+A clip of the Polaris, from its `moves.py`: the clip's name, a new, empty folder, the width and the samples. The branch needs both the clip and `tools/cloud-hw/` of `main`. The clip is checked against `model.py` before anything is ordered, and a folder with pictures of another clip, size or script is refused.
+
+```
+python3 tools/cloud-hw/order.py polaris-cube stars FRAMES_DIR --size 1920 128 --count
+python3 tools/cloud-hw/order.py polaris-cube stars FRAMES_DIR --size 1920 128
+python3 tools/polaris-cube/video/moves.py stars FRAMES_DIR --join OUT.mp4
+```
+
 First unpack the pictures that are already drawn (`cubes.zip` in Drive, `HOW-TO-MAKE-A-GUIDE.md`, section 8), or everything is drawn again. `--old-sound` needs the drawn video or `sound/`, as at home.
 
 ## After a new setup
@@ -75,7 +83,8 @@ One machine at most, none when idle. An order draws for 15 minutes and is cut at
 
 ## Not yet
 
-- The Polaris clips have scripts of their own (`clip.py`, `moves.py`) and no `realistic.py`. `video/realistic.py` is a bridge for the speed test only; `order.py` can't draw a whole Polaris clip yet.
+- **The program in Google is older than the `Dockerfile`:** since 2026-12-27 the Polaris pictures need the Python package `shapely`. It is in the `Dockerfile`, but Google gets it only when Boaz runs `setup.sh` once more (the same line; address and secret stay). Until then the new Polaris pictures stop there with "No module named shapely".
+- **Whole Polaris clips** (`moves.py`) can be ordered since 2026-12-27, tried here without a card: a clip of 145 tiny pictures, from the order to the mp4. Google needs the new program for them, the same `setup.sh` run as above. `clip.py` can't be ordered; its clip is `corner` in `moves.py`.
 
 ## Tests
 
