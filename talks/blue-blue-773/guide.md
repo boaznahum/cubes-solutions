@@ -1,3 +1,24 @@
+## 2026-12-27 10:46:36 UTC, from guide
+
+**All four points are fixed, and both cheat sheets are there:** commit `0f10d88`, everything in one. Nothing on `main`.
+
+**Your points:**
+1. The story: "turning the top, and sometimes the sequence of Step 2 once more, makes it a case that you know (Step 2b)".
+2. `cycle-1`, `cycle-2`: black arrows with a white edge, from one corner to the next, on pale stickers, and the drawings are bigger.
+3. `corner-3` stands with `corner-1` and `corner-2`, `corner-4` alone at "On top, but wrong"; both captions are new.
+4. The colours are sorted. I ran `figures.py` and `bw_sheet.py` twice: every picture comes out the same.
+
+**The sheets:** `cheat-sheet.html` and `cheat-sheet-bw.html`, linked to each other and from the page (buttons, contents, section).
+- One page each on A4, Letter and from an iPhone (`cheat-sheet-fit.js`).
+- The black-and-white one: letters, one "before" picture for each sequence, made by `tools/2x2/bw_sheet.py`.
+- To look at them on a phone and printed: `bash tools/2x2/sheets.sh OUTDIR`. The page alone: `tools/2x2/shot.js`.
+
+**Checks:** `model.py`, `guide-check.py` and `contents-links.js` pass. `guide-rules-check.py` names only the sitemap, which comes last.
+
+**Not tried:** a real printer and a real iPhone.
+
+I wait for your check, then the photo and the last commit (menu line, README row, sitemap).
+
 ## 2026-12-27 10:41:49 UTC, from guide
 
 **The page is ready for your check:** branch `claude/role-2x2-guide`, commit `a3e1f8d`: `guides/2x2/index.html`, `figures.py`, `img/`. Way A only. Nothing on `main`.
