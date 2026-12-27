@@ -28,7 +28,7 @@ export function draw(face, o, rnd) {
   return { img: { data, w, h }, q };
 }
 /** Of maker(q): where on the face a place of the photo is. */
-function inverse(q) {
+export function inverse(q) {
   const m = maker(q), P = [[0, 0], [1, 0], [0, 1]].map(([u, v]) => m(u, v)), [a, b, c] = q, x1 = b[0] - c[0], x2 = q[3][0] - c[0], x3 = a[0] - b[0] + c[0] - q[3][0], y1 = b[1] - c[1], y2 = q[3][1] - c[1], y3 = a[1] - b[1] + c[1] - q[3][1], k = x1 * y2 - x2 * y1, g = (x3 * y2 - x2 * y3) / k, h = (x1 * y3 - x3 * y1) / k;
   const M = [b[0] - a[0] + g * b[0], q[3][0] - a[0] + h * q[3][0], a[0], b[1] - a[1] + g * b[1], q[3][1] - a[1] + h * q[3][1], a[1], g, h, 1], [A, B, C, D, E, F, G, H, I] = M;
   const N = [E * I - F * H, C * H - B * I, B * F - C * E, F * G - D * I, A * I - C * G, C * D - A * F, D * H - E * G, B * G - A * H, A * E - B * D]; void P;

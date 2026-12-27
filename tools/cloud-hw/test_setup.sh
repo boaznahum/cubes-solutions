@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runs setup.sh, strong.sh, vm.sh and remove.sh here without Google: a stand-in for gcloud gives made-up answers, and lets the real gcloud
+# Runs setup.sh, strong.sh, secret.sh, vm.sh and remove.sh here without Google: a stand-in for gcloud gives made-up answers, and lets the real gcloud
 # check the words and flags of each command, without an account and with the network cut off. Nothing is made anywhere.
 #     bash tools/cloud-hw/test_setup.sh
 here=$(cd "$(dirname "$0")" && pwd); dir=$(mktemp -d); trap 'rm -rf "$dir"' EXIT
@@ -17,6 +17,9 @@ case "$*" in
   "projects create"*) echo "$3" > "$T/project" ;;
   "iam service-accounts describe"*|"secrets describe"*|"artifacts repositories describe"*) exit 1 ;;
   "secrets versions access"*) cat "$T/secret" ;;
+  "secrets versions add"*basename*) echo 3 ;;
+  "secrets versions list"*destroyed*) printf '2\n1\n' ;;
+  "run services update gate"*--update-secrets=GATE_KEY=gate-key:3*) [ -f "$T/stuck" ] || cp "$T/secret" "$T/gate-has" ;;
   "run deploy card"*europe-west1\ *) echo "no quota" >&2; exit 1 ;;
   "run deploy strong"*) [ ! -f "$T/nocard" ] && [[ "$*" != *europe-west4\ * ]] || { echo "no quota" >&2; exit 1; }; touch "$T/strong" ;;
   "run services delete strong"*) rm -f "$T/strong" ;;
@@ -32,10 +35,14 @@ case "$*" in
 esac
 exit 0
 X
-chmod +x "$dir/gcloud"; export PATH=$dir:$PATH; touch "$dir/bad"; bad=0
+cat > "$dir/curl" <<'X'
+#!/bin/bash
+read -r _ key; [ "$key" = "$(cat "$T/gate-has")" ] && printf 200 || printf 403      # the gate
+X
+chmod +x "$dir/gcloud" "$dir/curl"; export PATH=$dir:$PATH; touch "$dir/bad"; bad=0
 sleep() { :; }; export -f sleep
 check() { if eval "$2"; then echo "ok  $1"; else echo "BAD $1"; bad=1; fi; }
-echo no | bash "$here/setup.sh" > "$dir/out0" 2>&1; check "setup: without yes nothing is made" '! grep -qE "create|enable|deploy|link" "$T/calls"'
+printf '\n  \nno\n' | bash "$here/setup.sh" > "$dir/out0" 2>&1; check "setup: without yes nothing is made" '! grep -qE "create|enable|deploy|link" "$T/calls"'
 echo ' Yes ' | bash "$here/setup.sh" > "$dir/out" 2>&1; code=$?
 check "setup: to the end" '[ $code = 0 ] && grep -q READY "$T/out"'
 check "setup: the secret has 64 letters and is shown" '[ "$(wc -c < "$T/secret")" = 64 ] && grep -q "$(cat "$T/secret")" "$T/out"'
@@ -56,6 +63,12 @@ rm "$dir/drawn"; strong yes "" out8; check "strong: no test comes, gone too" '[ 
 touch "$dir/nocard"; strong yes "" out9; rm "$dir/nocard"
 check "strong: no such card anywhere, a clear end and nothing left" '[ $code = 1 ] && grep -q "Google gave no such card" "$T/out9" && [ ! -f "$T/strong" ] && ! grep -q "GPU_URL=https://strong-abc" "$T/now" && gate card'
 touch "$dir/strong"; strong "" off out10; check "strong off: gone, the gate back" '[ $code = 0 ] && [ ! -f "$T/strong" ] && gate card'
+secret() { : > "$T/calls"; echo "$1" | bash "$here/secret.sh" > "$T/$2" 2>&1; code=$?; cp "$T/calls" "$T/now"; cat "$T/calls" >> "$T/all"; }
+cp "$dir/secret" "$dir/gate-has"; cp "$dir/secret" "$dir/first"
+secret no out11; check "secret: without yes nothing changes" '[ $code = 1 ] && ! grep -qE "versions add|update|destroy" "$T/now"'
+secret Yes out12; check "secret: a new one of 64 letters, shown once, the old one not" '[ $code = 0 ] && [ "$(wc -c < "$T/secret")" = 64 ] && ! cmp -s "$T/secret" "$T/first" && [ "$(grep -c "$(cat "$T/secret")" "$T/out12")" = 1 ] && ! grep -q "$(cat "$T/first")" "$T/out12"'
+check "secret: the gate has the new one, the old ones are destroyed, the new one isn't" 'cmp -s "$T/secret" "$T/gate-has" && [ "$(grep -oE "versions destroy [0-9]+" "$T/now" | tr "\n" " ")" = "versions destroy 2 versions destroy 1 " ]'
+touch "$dir/stuck"; secret yes out13; rm "$dir/stuck"; check "secret: the gate doesn't take it: a clear end, nothing destroyed" '[ $code = 1 ] && grep -q "Run the same line again" "$T/out13" && ! grep -q "versions destroy" "$T/now"'
 mv "$dir/all" "$dir/calls"
 echo yes | bash "$here/vm.sh" 2 > "$dir/out2" 2>&1; check "vm: made, with its end" 'grep "instances create" "$T/calls" | grep -e --max-run-duration=2h | grep -qe --instance-termination-action=DELETE'
 bash "$here/vm.sh" off > "$dir/out3" 2>&1; check "vm off: deleted" 'grep -q "instances delete card" "$T/calls"'

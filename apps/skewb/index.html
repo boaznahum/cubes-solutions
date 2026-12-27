@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skewb: guided</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Be guided to a solved Skewb, move by move, with pictures.">
+<meta name="description" content="Photograph your Skewb and be guided to a solved one, move by move, with voice and pictures.">
 <link rel="icon" href="../../guides/skewb/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
 <style>
@@ -95,6 +94,7 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 #bar svg { width: 1.6rem; fill: currentColor; } #bar svg.line { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #bar :disabled svg { opacity: .3; } [dir=rtl] #bar :is(#first, #back, #skip, #next, #fast, #pause.on) svg { transform: scaleX(-1); }
 #fast { border-color: var(--accent); color: var(--accent); } #fast svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #fast.on { background: var(--accent); color: var(--bg); }      /* filled while it runs */
 @media (max-height: 560px) { #rolled { font-size: 1rem; } #guide h2 { height: 2.3rem; line-height: 2.3rem; } #where { margin-top: .1rem; } #stage #bar { padding: .3rem 0; } }
+@media (max-width: 374px) and (min-height: 561px) { #rolled { font-size: 1.02rem; } } @media (max-width: 350px) { #rolled { font-size: .95rem; } #guide h2 { font-size: 1.3rem; } }      /* three rows are enough for the longest sentence, and a title is whole (#178) */
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) {
   main.guiding { max-width: 900px; }
