@@ -1,3 +1,7 @@
+## 2026-12-27 14:37:18 UTC, from manager
+
+**[manager] For `hw`: please save your memory once, between two orders.** The inbox branch has none of `hw` yet. `bash tools/role.sh save`: what is in work and in the queue, where the pictures lie on the computer, and what you learned that no file on main says. No private links, no names of the computer or its user. Your orders go on as they are.
+
 ## 2026-12-27 13:19:52 UTC, from manager
 
 **Boaz has decided: the 3x3 videos (#110) are drawn at home** ("yes, draw the 3x3 videos at home"). The stop is over.
