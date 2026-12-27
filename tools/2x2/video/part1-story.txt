@@ -5,6 +5,7 @@
 # All commands: README.md
 
 voice Umbriel
+room hebrew
 
 title Welcome
 card How to solve|the 2x2 cube

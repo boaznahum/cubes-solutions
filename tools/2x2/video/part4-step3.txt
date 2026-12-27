@@ -3,6 +3,7 @@
 # stops if our corner doesn't lie as in the picture.  The same solve as the story's (solve.txt, line 3).  All commands: README.md
 
 voice Umbriel
+room hebrew
 speed 1
 
 title Step 3: orient the yellow corners

@@ -105,3 +105,198 @@ This is our cube again.|Every corner is in its place, and the first layer is sti
 
 Next, step 3: we orient the yellow corners.
 הבא, שלב 3: מסובבים את הפינות הצהובות.
+
+# Part 1
+
+Hello, and welcome!|This is the 2x2 cube, and here we learn to solve it.
+שלום וברוכים הבאים!|זאת קובייה 2x2, וכאן נלמד לפתור אותה.
+
+Mixed up, it looks like this.|We solve it in three steps.
+כשהיא מעורבבת, היא נראית כך.|נפתור אותה בשלושה שלבים.
+
+The cube has eight corners, and nothing else:|no edges, and no centres.
+לקובייה יש שמונה פינות, ושום דבר אחר:|אין צלעות, ואין מרכזים.
+
+On a 3x3, the centre tells you the colour of a face.|Here there is none, so we compare corners with each other.
+ב-3x3 המרכז קובע את הצבע של הפאה.|כאן אין מרכז, ולכן משווים פינות זו לזו.
+
+If you know our way for the 3x3,|there is no new sequence to learn.
+אם אתם מכירים את הדרך שלנו ל-3x3,|אין כאן אף רצף חדש ללמוד.
+
+We begin with the first layer, the white one. Then the yellow corners|to their places. And last, we orient the yellow corners.
+מתחילים בשכבה הראשונה, הלבנה. אחר כך הפינות הצהובות|עוברות למקומות שלהן. ובסוף מסובבים אותן.
+
+First we go quickly over the main steps.|Then we go slowly through each one.
+קודם עוברים מהר על השלבים.|אחר כך לאט, על כל שלב.
+
+We start from a scramble. We hold it|with one white corner at the top front left.
+מתחילים מקובייה מעורבבת. מחזיקים אותה|עם פינה לבנה אחת למעלה, מקדימה משמאל.
+
+Goal: the first layer, the white one, on top. The top row of each side|has one colour. Grey pieces don't matter yet.
+המטרה: השכבה הראשונה, הלבנה, למעלה. בשורה העליונה של כל צד|יש צבע אחד. החלקים האפורים עוד לא חשובים.
+
+We turn the cube over: yellow comes on top,|and the first layer goes to the bottom.
+הופכים את הקובייה: הצהוב עובר למעלה,|והשכבה הראשונה למטה.
+
+Goal: every yellow corner in its place.|It may still be turned the wrong way.
+המטרה: כל פינה צהובה במקום שלה.|היא עוד יכולה להיות מסובבת לא נכון.
+
+Goal: the whole cube solved.|We turn each corner in its place, until yellow is on top.
+המטרה: כל הקובייה פתורה.|מסובבים כל פינה במקום שלה, עד שהצהוב למעלה.
+
+On the way the first layer looks broken.|That is expected: it comes back after the last corner.
+בדרך השכבה הראשונה נראית מקולקלת.|זה צפוי: היא חוזרת אחרי הפינה האחרונה.
+
+That is the whole story.|Now we go slowly, step by step.
+זה כל הסיפור.|עכשיו נעבור לאט, שלב אחרי שלב.
+
+# Part 2
+
+Step 1, slowly: the first layer, the white one.
+שלב 1, לאט: השכבה הראשונה, הלבנה.
+
+Goal: four whites on top,|and the top row of each side in one colour.
+המטרה: ארבעה לבנים למעלה,|וצבע אחד בשורה העליונה של כל צד.
+
+On the right is the goal. The four corners with a pink outline|are the white ones. The grey corners don't matter yet.
+מימין המטרה. ארבע הפינות במסגרת ורודה|הן הלבנות. הפינות האפורות עוד לא חשובות.
+
+White stays on top, all through this step.
+הלבן נשאר למעלה לאורך כל השלב הזה.
+
+Take any corner with white. Hold the cube so that its white is on top,|and the corner is at the top front left.
+קחו איזו פינה עם לבן שתרצו. החזיקו את הקובייה כך שהלבן שלה למעלה,|והפינה למעלה, מקדימה משמאל.
+
+It is done, without a turn.|The other three follow it.
+היא גמורה, בלי אף סיבוב.|שלוש האחרות באות אחריה.
+
+Look at the front colour of the corner that is done.|Here it is blue.
+הסתכלו על הצבע הקדמי של הפינה הגמורה.|כאן הוא כחול.
+
+The next one is the other corner with white and blue.|There is only one.
+הבאה היא הפינה השנייה עם לבן וכחול.|יש רק אחת כזאת.
+
+The left side and the bottom, which we can't see, float beside the cube.|Here is our corner: white is on the left, and blue is on the bottom.
+הצד השמאלי והתחתון, שלא רואים, מרחפים ליד הקובייה.|הנה הפינה שלנו: הלבן משמאל, והכחול למטה.
+
+Its place is beside the first one, at the top front right.|Turn the bottom, until it is right below its place.
+המקום שלה ליד הראשונה, למעלה, מקדימה מימין.|סובבו את השכבה התחתונה, עד שהיא בדיוק מתחת למקום שלה.
+
+The corner is at the bottom front right.|Its white side faces the front.
+הפינה למטה, מקדימה מימין.|הצד הלבן שלה פונה קדימה.
+
+This is the first picture. These four moves put it in.
+זאת התמונה הראשונה. ארבעת המהלכים האלה מכניסים אותה.
+
+White is on top, and the two front sides have one colour: blue.|So two corners are done.
+הלבן למעלה, ולשני הצדדים מקדימה יש צבע אחד: כחול.|אז שתי פינות גמורות.
+
+Turn the whole cube, so that the right side comes to the front.|The corner that we just finished is now at the top front left.
+סובבו את כל הקובייה, כך שהצד הימני עובר קדימה.|הפינה שזה עתה גמרנו נמצאת עכשיו למעלה, מקדימה משמאל.
+
+Its front colour is orange. So the next corner|is the other one with white and orange.
+הצבע הקדמי שלה כתום. אז הפינה הבאה|היא השנייה עם לבן וכתום.
+
+This corner is on top already, but not in its place.|First we take it down.
+הפינה הזאת כבר למעלה, אבל לא במקום שלה.|קודם מורידים אותה למטה.
+
+Turn the whole cube, until it is at the top front right.
+סובבו את כל הקובייה, עד שהיא למעלה, מקדימה מימין.
+
+These three moves take it down.
+שלושת המהלכים האלה מורידים אותה.
+
+Do the same when a corner is in its own place,|but turned the wrong way.
+עושים אותו דבר כשפינה נמצאת במקום שלה,|אבל מסובבת לא נכון.
+
+Now turn the whole cube back, until a corner that is done|is at the front left, and the one beside it isn't done.
+עכשיו מסובבים את כל הקובייה בחזרה, עד שפינה גמורה|נמצאת מקדימה משמאל, וזאת שלידה עוד לא גמורה.
+
+The corner is right below its place.|But white faces down: we see it on the bottom, which floats below.
+הפינה בדיוק מתחת למקום שלה.|אבל הלבן פונה למטה: רואים אותו בפאה התחתונה, שמרחפת מתחת.
+
+First we turn the corner,|so that white comes to a side.
+קודם מסובבים את הפינה,|כך שהלבן עובר לצד.
+
+It is still below its place,|and now its white side faces right.
+היא עדיין מתחת למקום שלה,|ועכשיו הצד הלבן שלה פונה ימינה.
+
+This is the second picture. Now the front turns too.
+זאת התמונה השנייה. עכשיו גם הפאה הקדמית מסתובבת.
+
+White is on top, and the two front sides are orange.|Three corners are done.
+הלבן למעלה, ושני הצדדים מקדימה כתומים.|שלוש פינות גמורות.
+
+Again, turn the whole cube: the right side comes to the front.
+שוב מסובבים את כל הקובייה: הצד הימני עובר קדימה.
+
+The front colour is green. The last corner is the one|with white, green and red.
+הצבע הקדמי ירוק. הפינה האחרונה|היא זאת עם לבן, ירוק ואדום.
+
+It is at the bottom front left.|Turn the bottom, until it is below its place.
+היא למטה, מקדימה משמאל.|סובבו את השכבה התחתונה, עד שהיא מתחת למקום שלה.
+
+White is in front. You know the moves.
+הלבן מקדימה. את המהלכים אתם מכירים.
+
+If a corner is in its place already, with white on top|and the front sides matching, there is nothing to do: go on.
+אם פינה כבר במקום שלה, הלבן למעלה|והצדדים מקדימה מתאימים, אין מה לעשות: ממשיכים.
+
+The first layer is done.|Check each side: turn the whole cube.
+השכבה הראשונה גמורה.|בדקו כל צד: סובבו את כל הקובייה.
+
+Four whites on top, and the top row of each side has one colour.
+ארבעה לבנים למעלה, ובשורה העליונה של כל צד צבע אחד.
+
+Next, step 2: the yellow corners.
+הבא, שלב 2: הפינות הצהובות.
+
+# Part 4
+
+Step 3, the last one. Every corner is in its place.|Two of them are still turned the wrong way.
+שלב 3, האחרון. כל פינה במקום שלה.|שתיים מהן עוד מסובבות לא נכון.
+
+Goal: the whole cube solved.
+המטרה: כל הקובייה פתורה.
+
+The two corners with a pink outline must turn,|until yellow is on top.
+שתי הפינות במסגרת ורודה צריכות להסתובב,|עד שהצהוב למעלה.
+
+From now on, don't turn the whole cube. Keep yellow on top,|and the same side in front until the end.
+מעכשיו לא מסובבים את כל הקובייה. הצהוב נשאר למעלה,|ואותו צד נשאר מקדימה עד הסוף.
+
+Only the top turns, to bring the next corner|to the top front right.
+רק השכבה העליונה מסתובבת, כדי להביא את הפינה הבאה|למעלה, מקדימה מימין.
+
+Turn only the top, until a corner without yellow on top|is at the front right.
+סובבו רק את השכבה העליונה, עד שפינה בלי צהוב למעלה|נמצאת מקדימה מימין.
+
+Yellow is on top here. This corner is good, so turn on.
+כאן הצהוב למעלה. הפינה הזאת בסדר, אז ממשיכים לסובב.
+
+This one is good too.
+גם זאת בסדר.
+
+This corner has its yellow side in front.|So we do the same moves twice.
+בפינה הזאת הצהוב מקדימה.|לכן עושים את אותם מהלכים פעמיים.
+
+Once.
+פעם אחת.
+
+Now yellow is on the right, and not on top yet.|So once more.
+עכשיו הצהוב מימין, ועוד לא למעלה.|אז עוד פעם.
+
+Yellow is on top, and the first layer is back.
+הצהוב למעלה, והשכבה הראשונה חזרה.
+
+Yellow is on top of all four corners.|Now turn the top, until the sides match.
+הצהוב למעלה בכל ארבע הפינות.|עכשיו סובבו את השכבה העליונה, עד שהצדדים מתאימים.
+
+The cube is solved!
+הקובייה פתורה!
+
+Remember: yellow on the right, once. Yellow in front, twice.|And between two corners only the top turns.
+זכרו: צהוב מימין, פעם אחת. צהוב מקדימה, פעמיים.|ובין שתי פינות רק השכבה העליונה מסתובבת.
+
+Now mix your cube, and try it yourself.|The written guide has every picture. Have fun!
+עכשיו ערבבו את הקובייה שלכם ונסו בעצמכם.|במדריך הכתוב יש את כל התמונות. תיהנו!

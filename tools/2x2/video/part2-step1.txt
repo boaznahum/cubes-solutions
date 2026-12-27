@@ -5,6 +5,7 @@
 # All commands: README.md
 
 voice Umbriel
+room hebrew
 speed 1.1
 
 title Step 1: the first layer
@@ -125,4 +126,4 @@ same solve_step1
 text Four whites on top, and the top row of each side has one colour.
 wait 1
 text Next, step 2: the yellow corners.
-wait 2
+wait 5
