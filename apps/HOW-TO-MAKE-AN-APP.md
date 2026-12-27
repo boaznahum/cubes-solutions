@@ -134,28 +134,28 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Feature | 3x3 app | bandaged app | skewb app | 2x2 app |
 | --- | --- | --- | --- | --- |
 | **The first screen** | | | | |
-| "Take a photo" opens the camera (`capture="environment"`), only on phones; "Add photos" opens the gallery; the page counts how many are missing (#7, #12) | yes | yes | yes | todo |
-| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | yes | yes | todo |
+| "Take a photo" opens the camera (`capture="environment"`), only on phones; "Add photos" opens the gallery; the page counts how many are missing (#7, #12) | yes | yes | yes | yes |
+| All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | yes | yes | yes |
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes | yes | yes |
 | "Scramble a cube": the moves to do on a solved cube, and "Another" (#76) | yes | yes | yes | yes |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes | yes | yes |
-| "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25). **On an odd cube (3x3, 5x5) a face is always named by its middle square**, which is the colour of the face, in the words and in the picture; never by the squares or tiles beside it: they are not all of one colour. An even cube (2x2, 4x4) has no middle square: ask Boaz how to name its faces, before you build it (Boaz, 2026-12-25) (#53, #55, #57, #58, #59, #60, #64) | yes | yes | yes | todo |
-| The same question says first "Your photos are read. More than one cube fits them.", and has "None of these" beside "Back": a page with three things to do, then "Look again" or "New photos"; all of it on one screen, also at 320 x 568 (#145); shared code: `apps/shared/none.js` | yes | yes | yes | todo |
-| "Save" on the page "Is this your cube?", in the row with "Back" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | yes | yes | yes | todo |
+| "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25). **On an odd cube (3x3, 5x5) a face is always named by its middle square**, which is the colour of the face, in the words and in the picture; never by the squares or tiles beside it: they are not all of one colour. An even cube (2x2, 4x4) has no middle square: ask Boaz how to name its faces, before you build it (Boaz, 2026-12-25) (#53, #55, #57, #58, #59, #60, #64) | yes | yes | yes | yes |
+| The same question says first "Your photos are read. More than one cube fits them.", and has "None of these" beside "Back": a page with three things to do, then "Look again" or "New photos"; all of it on one screen, also at 320 x 568 (#145); shared code: `apps/shared/none.js` | yes | yes | yes | yes |
+| "Save" on the page "Is this your cube?", in the row with "Back" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | yes | yes | yes | yes |
 | A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes | yes | yes |
 | Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes | yes | yes |
 | Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes | yes | todo |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes | #151 | todo |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | yes | yes | yes |
 | **The photos** | | | | |
-| Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes | yes | todo |
-| "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes | yes | todo |
-| Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes | yes | todo |
-| Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Cubes that can't be solved are not offered; if the reader's own can't be, the page says so, and there is no "Yes, start". Also when there is no doubt about the photos (#65, #66, #67) | yes | yes | yes | todo |
-| Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes | yes | todo |
-| No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes | yes | todo |
-| A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes | yes | todo |
-| Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes | yes | todo |
+| Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes | yes | yes |
+| "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes | yes | yes |
+| Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes | yes | yes |
+| Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Cubes that can't be solved are not offered; if the reader's own can't be, the page says so, and there is no "Yes, start". Also when there is no doubt about the photos (#65, #66, #67) | yes | yes | yes | yes |
+| Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes | yes | yes |
+| No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes | yes | yes |
+| A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes | yes | yes |
+| Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes | yes | yes |
 | Reflections of a lamp on the stickers: the cube is still read right; a test has such photos (#134, #139) | yes | yes | yes | todo |
 | **The guiding** | | | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes | yes | yes |
@@ -180,7 +180,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | One way to do one job; the beginner turns the whole cube rather than use moves on the back (#10, #11, #88, #89, #102) | yes | yes | yes | yes |
 | Every step of the guide, from a full scramble to the solved cube (#22 to #26) | yes | yes | yes | yes |
 | The cube never changes its size or place from step to step; each line of text keeps its height (#32) | yes | yes | yes | yes |
-| A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | yes | yes | yes | todo |
+| A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | yes | yes | yes | yes |
 | A part that is solved like another cube says so first: the squares of that cube flash in cyan, and the words tell how its moves are written here ("R becomes Rw") (#93) | no: it is that cube | yes | no: it is like no other cube | no: its moves are written as on that cube |
 | **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes | yes | yes |
 | Voice off: Next before the turn of a page is seen shows that turn first, at once and at the usual speed, then the next page; a second tap goes on (#157, #158) | yes | yes | yes | yes |

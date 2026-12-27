@@ -1,6 +1,6 @@
 # Beginner 2x2: guided
 
-A web page: a scrambled or a ready 2x2 (six photos come with #174), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI. How and why: `PLAN.md`. Begun as a copy of [`apps/beginner-3x3`](../beginner-3x3/README.md): what isn't told here is as it is there.
+A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. Begun as a copy of [`apps/beginner-3x3`](../beginner-3x3/README.md): what isn't told here is as it is there.
 
 | File | What it does |
 | --- | --- |
@@ -14,7 +14,8 @@ A web page: a scrambled or a ready 2x2 (six photos come with #174), then it guid
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
 | `src/version.js`, `src/notes.js` | the version x.y, and its line in the menu |
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`), together with all 8 cases |
-| `src/photos.js`, `src/assemble.js` | not built yet (#174): the two buttons for photos are hidden |
+| `src/photos.js` | one photo -> one face: this cube's numbers for the shared reader (`apps/shared/net.js`) |
+| `src/assemble.js` | six faces, any order and any way round -> the cube, or a clear reason why not. No middle square says which face it is or in which light: the light is the one in which there are six colours, four squares each; the corners decide the places |
 | `voice/` | no clips yet (#175): every sentence is a subtitle |
 
 **Other than in the 3x3 app:** there is no middle square, so no face has a name of its own and the app never says "the red face". Both ways have the same moves. It always starts from white; Advanced goes on from a white layer that is done. How the cube is held at the start doesn't matter: the first step turns it, and shows and says that.
@@ -29,6 +30,9 @@ A web page: a scrambled or a ready 2x2 (six photos come with #174), then it guid
 | `python3 ../../tools/2x2/qa/all_positions.py` | the solution finishes every possible 2x2 |
 | `node test/script.mjs 300` | the steps for the reader: every sentence true at its moment, outlines, arrows, change of way, "I'm lost" |
 | `node test/hebrew.mjs`, `node build/bank.mjs check` | nothing is left in English; the ready cubes |
+| `node test/assemble.mjs 300` | six faces with plain colours: the true cube is found, and as many as fit; a twisted corner, one face twice, a layer turned |
+| `python3 test/make_photos.py DIR 0 14`, then `python3 test/photos.py DIR` (`uneven`, `shapes`, `mixed`) | realistic made-up photos (Blender: `pip install bpy`), read in other light, turned, small, blurred. After every change of the reader |
+| `node test/photo_page.cjs - ` | the photos on the page: the check, the question with the reader's own photo, a doubled photo |
 | `node test/browser.cjs -` (`PART=1`, `2`, `3` at the same time) | the page on a phone: everything on one screen, Pause, reload, small and big screens |
 | `bash test/pages.sh DIR` | the buttons ">>" and next step, the pace and the rolling text, a picture that the phone takes away |
 | `node test/look.cjs DIR [he]`, then `python3 test/sheet.py DIR OUT.png` | pictures of every kind of page, to look at |

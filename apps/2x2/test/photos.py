@@ -62,7 +62,7 @@ def one(a):
     t, r = json.load(open(f"{there}/truth.json")), read([f"{there}/{k}.jpg" for k in range(1, 7)], {**LIGHTS, **UNEVEN}.get(name, LIGHTS["as it is"]), SHAPES.get(name, lambda im: im))
     how = "right" if truth in (r.get("names") or []) else "asked" if r.get("error") or r.get("solvable") is False or not all(r["sure"]) else "WRONG"
     note = "" if how == "right" and all(r["sure"]) else json.dumps({k: r.get(k) for k in ("error", "photos", "sure", "fit", "seen", "solvable")})
-    return how, r, f"{how}  cube {os.path.basename(there)} ({t['light']}), {name}: {len(r.get('names') or [])} fit, cost {r.get('cost')}, bend {r.get('bend')}, gap {r.get('gap')}, {len(r.get('unsure') or [])} hard to read, {r.get('ms')} ms {note}"
+    return how, r, f"{how}  cube {os.path.basename(there)} ({t['light']}), {name}: {len(r.get('names') or [])} fit, cost {r.get('cost')}, bend {r.get('bend')}, gap {r.get('gap')}, {len(r.get('unsure') or [])} hard to read{', with shine' if r.get('shine') else ''}, {r.get('ms')} ms {note}"
 
 
 def mixed(a):

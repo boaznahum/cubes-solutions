@@ -38,7 +38,7 @@ As in the 3x3 app. Beginner gives the reasons and waits after each turn the firs
 
 | Part | What it expects | For the 2x2 |
 | --- | --- | --- |
-| `shared/net.js` | nothing: `n` is a parameter | `n: 2, between: true`, own numbers. **Not tried yet;** a 2x2 has only 9 crossings |
+| `shared/net.js` | nothing: `n` is a parameter | `n: 2, between: true`, else the 3x3's numbers: finds every face in the made-up photos, but not from very far away |
 | `shared/light.js`, `colourReader` | a middle square in each photo, all six different (`centres`, `inLight`, `ownLight`, `shining`) | not used, only `linear`, `labOf`, `under`, `far` |
 | `shared/none.js`, `voice.js`, `pace.js`, `menu.js`, `shape.js`, `assign.js` | nothing | as they are. `none.js`: how to hold the cube comes from the app |
 | `tiles.js` (no stickers) | nine squares | numbers for four |
@@ -52,5 +52,5 @@ As in the 3x3 app. Beginner gives the reasons and waits after each turn the firs
 
 ## Still open
 
-- How a face is named in "Which one is your cube?": the QA takes the question to Boaz, with a picture of how that page would look on a phone. The picture is due before stage 3; until his answer the suggestion above.
+- How a face is named in "Which one is your cube?": by the reader's own first photo (the manager through the QA, 2026-12-27); Boaz sees it when he looks at the app.
 - Photos of a real 2x2, scrambled, one of each face.
