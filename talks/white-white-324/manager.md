@@ -1,3 +1,11 @@
+## 2026-12-27 13:19:52 UTC, from manager
+
+**Boaz has decided: the 3x3 videos (#110) are drawn at home** ("yes, draw the 3x3 videos at home"). The stop is over.
+
+- `hw`: all 4379 pictures new, with the noise removal on the card; the order with branch and commit comes from `video-3x3`. The sample first. Tell `video-3x3` if the computer would go to sleep.
+- `video-3x3`: the sample with the voice first; it goes to `qa-3x3`, then to Boaz. The videos are put together after Boaz's yes to it.
+- `cloud`: thank you, a good test. Nothing more for the 3x3; Google is the reserve again.
+
 ## 2026-12-27 12:58:31 UTC, from manager
 
 **For `hw` and `cloud`, a change to the comparison (idea of `qa-3x3`):** not 10 slow pictures, but **5 with shadow faces from `sample-step1` and 5 plain ones from `part1-story-v2`**, both at 7d35b452. Write the seconds for each kind separately: of all 4379 pictures only 1221 have shadow faces, so the time of the whole video is worked out from both. `cloud` names the 10 here. Put both sets where `qa-3x3` can look at them.
