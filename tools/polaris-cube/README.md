@@ -28,7 +28,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `real3d.py` | The realistic cube in Blender: shapes, colours, poses, one picture. `python3 real3d.py` checks its shapes and all 16 turns against `model.py` |
 | `real3d_guide.py` | Draws the guide's pictures with it, and the black-and-white line drawings (`--bw`) |
 | `photo_drawn.py` | Draws the puzzle of one of Boaz's photos from the model: the same position, the same view, the same rings. It reads the photo's colours by program and compares them with the model |
-| `photo_unsettled.py` | For it: a sheet of the narrow leaf sides that it could not read, to choose a pixel for `SPOTS` |
+| `photo_unsettled.py` | (All twelve beside their photos: `review/photos-and-drawings.jpg`.) For it: a sheet of the narrow leaf sides that it could not read, to choose a pixel for `SPOTS` |
 | `gap_look.py`, `close_look.py` | Look for light through the gaps, and at single spots close by |
 | `check_all.sh`, `look.cjs` | All checks before a push at the same time; pictures of the page and PDFs of both sheets to look at |
 | `figures_look.cjs` | Every figure by its number, one picture each: phone 320 (light, dark) and desktop; sizes, and what is missing or sticks out |
