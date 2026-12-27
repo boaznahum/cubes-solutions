@@ -47,7 +47,7 @@ async function add(file) {
   g.drawImage(im, 0, 0, c.width, c.height);
   const p = { small: c, img: { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height } };
   await pause(20);
-  photos.push(Object.assign(p, findFace(p.img)));
+  photos.push(Object.assign(p, findFace(p.img, undefined, photos)));
 }
 function thumbs() {
   $('thumbs').replaceChildren(...photos.map((p, i) => {
@@ -149,7 +149,7 @@ function corners(p) {
   c.onpointermove = e => { if (held < 0) return; p.q[held] = at(e); p.moved = true; net(c, p, true); };
   c.onpointerup = c.onpointercancel = () => { held = -1; };
 }
-$('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } const same = open.sure && !open.moved; open.sure = true; open.moved = false; screen('photos'); same && onward ? onward() : look(); };
+$('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q, photos.filter(p => p !== open)); if (f.sure) { open.q = f.q; open.plain = f.plain; } } const same = open.sure && !open.moved; open.sure = true; open.moved = false; screen('photos'); same && onward ? onward() : look(); };
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
 $('no').onclick = () => { if (note) note.was = { cube, unsure, moved, fresh, saved }; again ? again() : screen('photos'); };
 
