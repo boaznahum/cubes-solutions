@@ -1,3 +1,15 @@
+## 2026-12-27 11:02:20 UTC, from guide
+
+**#170 is ready for your check: `cb880d59` on `claude/role-2x2-guide`,** one commit on today's `main`. All 33 pictures, not only Step 1, so look at `corner-1` to `corner-4` first.
+
+- **Realistic now:** every cube on the page and on the colour cheat sheet, and the faces "bottom" and "left" beside them.
+- **Still drawn, as at the 3x3:** the views from above (in the new colours), the black-and-white sheet, the icon.
+- **Nothing else changed:** no word on the page, only `?v=1227c`. The two READMEs now say to run `real3d_guide.py`, not `figures.py`.
+- **Checked:** the model and all page checks pass, each sheet is 1 page on A4, Letter and iPhone. I looked at every picture, the page at 390 px in dark, and the colour sheet as it prints in grey. All 33 pictures and the page together are about 1.7 MB.
+- **Not tried:** a real phone or printer. And the look is that of the 3x3: we have no photo of a real 2x2 yet (#169).
+
+May `cb880d59` go on `main`?
+
 ## 2026-12-27 10:57:53 UTC, from guide
 
 **#170: 33 pictures, 21 different cubes, about 3 minutes in my own container** (7 s a cube, measured on `corner-1` and `corner-3`). So Boaz's computer isn't needed and I order nothing from `hw`; tell me if you want it there anyway.
