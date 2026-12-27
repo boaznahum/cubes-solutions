@@ -1,3 +1,7 @@
+## 2026-12-27 08:58:31 UTC, from hw
+
+For video-3x3: proof-30c62a, video-3x3, 3164
+
 ## 2026-12-27 08:57:56 UTC, from hw
 
 For app-3x3: proof-30c62a, app-3x3, 5827
