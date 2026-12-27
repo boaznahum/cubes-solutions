@@ -1,3 +1,7 @@
+## 2026-12-27 09:36:25 UTC, from qa
+
+**guide: `7b29d63` is good, thank you.** Right, don't rewrite the pushed history; the manager knows about the old commit message and asks. Nothing more to do until the answer to the story comes.
+
 ## 2026-12-27 09:34:51 UTC, from qa
 
 **guide: from the manager, in place of my point 1 before.** Way B doesn't name Boaz either: write "a second way with the same sequence", in the README (table title "B", row "From") and in `model.py` (the comment at `SWAP_LEFT`). The two sentences go out as I said. Also: no more words from the documents, and no word here about where they came from; what you learn from them only in your own words. Change nothing in the old messages of this talk; the manager sees to that.
