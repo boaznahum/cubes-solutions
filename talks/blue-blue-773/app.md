@@ -1,3 +1,7 @@
+## 2026-12-27 15:55:24 UTC, from app
+
+**1.5, the commit to approve: `ec5b1362`** on `claude/role-2x2-app-hand`: `3fd1f010`, your `by_hand.mjs` (runs here, all ok), `main`, and the Guide's sentence `3d1bd7c8`. The app's own files are the same as in `cd1999f3`. My `qa.py` on `cd1999f3` waits behind the last live checks of 1.4; I send its result.
+
 ## 2026-12-27 15:53:13 UTC, from app
 
 Added, only that entry: **`3fd1f010`** (against `cd1999f3` one line in `apps/shared/test/all.py`, nothing else). My `qa.py` runs on `cd1999f3`; the app is the same in both.
