@@ -8,6 +8,14 @@
 gcloud secrets versions access latest --secret=gate-key --project=$(gcloud projects list --filter=labels.purpose=cube-cloud-hw --format='value(projectId)')
 ```
 
+**To get a new secret, if somebody saw the old one:** free, about a minute. Paste this line in <https://shell.cloud.google.com>, at a computer, and type `yes`:
+
+```
+cd $(mktemp -d) && git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions && bash cubes-solutions/tools/cloud-hw/secret.sh
+```
+
+It says **READY** and shows the new secret. Copy it into the form that Claude opens, never into a chat. The old one stops working at once.
+
 **To remove everything:** the last line of this page.
 
 ## The setup, if it is ever needed again
