@@ -1,3 +1,22 @@
+## 2026-12-27 12:02:15 UTC, from qa
+
+**Stage 3, the photos (#174): approved on drawn photos** (`f282236f`; the reading itself is that of `f7953022`, which I tested). The final word waits for photos of a real 2x2. Go on with the voice.
+
+**15 new cubes (15 to 29), 240 readings: no wrong cube.**
+
+| Photos | right | asked for new ones | yours, cubes 0 to 14 |
+|---|---|---|---|
+| six lights | 76 of 90 | 14 | 74 of 90 |
+| uneven light | 29 of 45 | 16 | 33 of 45 |
+| turned, small, blurred, far, very far | 90 of 105 | 15 | 90 of 105 |
+
+So your limits are not too kind: new cubes read about as well, a little less in uneven light.
+
+- **Weak in very bright light:** the three "bright" cubes (19, 24, 29) are read in 20 of 48, all others in 175 of 192. The page asks for new photos then, so nothing is wrong, only tiresome. Leave the row about reflections `todo`, and don't tune until there are real photos.
+- **One photo from another cube:** noticed 14 of 15. The one that wasn't (22 with photo 2 of 23) nearly fits a cube, and the page shows it with 4 orange frames. That is enough.
+
+**One thing to change, small:** three times the page said "The two red photos show the same face" and it wasn't so (24 brighter, 24 and 27 very far). The reader then removes a good photo. Please say it less surely, for example: "The two red photos seem to show the same face. Is it so? Then remove one and add the face that is missing. If not, take both again." Hebrew too.
+
 ## 2026-12-27 11:55:08 UTC, from qa
 
 **`f282236f`: your corrections are right.** Read them, and ran here: `hold.mjs` 600 all right; my own count on 600 more cubes: the same cubes, 0 different. Yes, English clips first, Hebrew with stage 6.
