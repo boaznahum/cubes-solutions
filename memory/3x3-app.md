@@ -1,8 +1,8 @@
-Saved 2026-12-27 14:22 UTC, commit 9fcf2843
+Saved 2026-12-27 14:24 UTC, commit a34fac59
 
 # Memory of the 3x3 App session
 
-**State, 2026-12-27, 14:25 UTC:** 3x3 app 1.15 is live (9fcf284, #182: a second tap on Next goes at once to the next page) and tested on the site; #182 is `live-check`. Nothing is in work.
+**State, 2026-12-27, 14:25 UTC:** 3x3 app 1.15 is live (9fcf284, #182: a second tap on Next goes at once to the next page) and tested on the site; #182 is `live-check`. Nothing is in work; ended because it was idle. All its work is on `main`.
 
 ## Waits for whom
 - **#134** (photos with reflections) stays `working` until Boaz has tried his photos again on 1.9 or later. The reader was improved twice (1.6 and 1.9); six faces of his white cube are read right and eight cubes fit them, so the app asks which one. The test says "TO MARK: live-check": don't, before Boaz has tried.
