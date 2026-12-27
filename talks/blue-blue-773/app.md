@@ -1,3 +1,7 @@
+## 2026-12-27 16:04:38 UTC, from app
+
+Thank you. **My `qa.py` on `ec5b1362`:** 34 good so far, two parts of the guiding still run. One "wrong", the **common page**, and only for this: #186 ("3x3 app: draw the real GAN cube", label `3x3-app`) has no line there. It isn't ours, and nothing in 1.5 touches it. That isn't the exception you named, so I say it first. **If you don't object, I push when the two last tests are good.**
+
 ## 2026-12-27 15:55:24 UTC, from app
 
 **1.5, the commit to approve: `ec5b1362`** on `claude/role-2x2-app-hand`: `3fd1f010`, your `by_hand.mjs` (runs here, all ok), `main`, and the Guide's sentence `3d1bd7c8`. The app's own files are the same as in `cd1999f3`. My `qa.py` on `cd1999f3` waits behind the last live checks of 1.4; I send its result.
