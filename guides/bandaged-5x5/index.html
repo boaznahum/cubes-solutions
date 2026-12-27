@@ -313,13 +313,13 @@
   <p class="back"><a href="#step2-recipe">Moves done? Start again with green ↑</a> · <a href="#contents">↑ Contents</a></p>
 
   <h2 id="step3">Step 3: the long tiles home</h2>
-  <p><strong>The pictures:</strong> the cube from the front and right, as always. A face you can't see that a swap uses (the left face, the back) floats next to it as its <strong>shadow</strong>: seen <strong>through the cube</strong>, from where you stand. So the back's left side is on your left, as you look at the front; don't turn the cube round to compare. Same as in step 2.</p>
   <p><strong>Goal: the top two rows of every side face solved:</strong> five long tiles of the face's colour. Starts from step 2: the first layer (the yellow one) solved, the 8 long tiles up, maybe on the wrong faces.</p>
   <ul>
     <li><strong>Matters:</strong> each long tile on the face of its colour, and the yellow layer (these moves keep it).</li>
     <li><strong>Doesn't matter:</strong> the rest of the 3x3 (step 5; these moves don't change it either); the small pieces below the tiles and inside the yellow face (they get mixed here; steps 4 and 6 sort them).</li>
   </ul>
   <figure style="max-width:220px"><img src="img/goal3.svg?v=1223c" alt="The goal of step 3: yellow on top; on each side face the top two rows are five long tiles of its colour. The rest of the 3x3 and the small pieces are grey. The bottom face below: only its centre in colour."><figcaption>The goal of step 3. Grey: doesn't matter yet.</figcaption></figure>
+  <p><strong>The pictures:</strong> the cube from the front and right, as always. A face you can't see that a swap uses (the left face, the back) floats next to it as its <strong>shadow</strong>: seen <strong>through the cube</strong>, from where you stand. So the back's left side is on your left, as you look at the front; don't turn the cube round to compare. Same as in step 2.</p>
   <p><strong>Left stays left.</strong> Each side face has two of these tiles: one left of its centre and one right of it, as you look straight at that face. A tile left of centre always stays left of centre, whatever face it is on. So sort the 4 left tiles among the faces, and the 4 right tiles.</p>
   <p><strong>How:</strong> hold yellow on top.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -424,7 +424,13 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="step6">Step 6: the small pieces</h2>
-  <p><strong>Goal: solved.</strong> Starts from step 5, the cube still turned over: the big 3x3, all 16 long tiles and the yellow centres home. Left: the small pieces not on a long tile (12 edge halves, 12 X-centres, 16 T-centres).</p>
+  <p><strong>Goal: solved.</strong> Starts from step 5, the cube still turned over: the big 3x3, all 16 long tiles and the yellow centres home.</p>
+  <ul>
+    <li><strong>Matters:</strong> the small pieces not on a long tile: 12 edge halves, 12 X-centres, 16 T-centres. Everything solved before stays solved.</li>
+    <li><strong>Doesn't matter:</strong> which centre of a colour is where (they look alike).</li>
+  </ul>
+  <figure style="max-width:560px"><img src="img/goal6.svg?v=1226a" alt="Two cubes, turned over (yellow at the bottom, white on top), seen from the front and right, the front the left half, marked front; the left, back and bottom faces float next to each, seen through it. Left: now, at the end of step 5: on every face the corners, edge middles and centre in its colour, the long tiles and the yellow face home; the small pieces between them are mixed. Right: the goal of step 6: solved."><figcaption>Where step 6 starts, and its goal: solved. Only the small pieces are still mixed.</figcaption></figure>
+  <p><strong>In three parts:</strong></p>
   <ul>
     <li><strong>6a: the side edges.</strong> The upper half of each of the 4 side edges.</li>
     <li><strong>6b: the white edges.</strong> The 8 halves of the white edges, still turned over. Parity can come up here: two halves left swapped (fix: <code>u</code>, then 6a and 6b again).</li>
@@ -503,6 +509,8 @@
   </div>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h4 id="step6b-part2">Part 2: the left and right edges</h4>
+  <p><strong>Goal: the last two white edges whole too,</strong> so all 4 are whole. Doesn't matter yet: the centres (6c).</p>
+  <figure style="max-width:220px"><img src="img/goal5c2.svg?v=1226a" alt="The goal of part 2 of step 6b, the cube turned with y: the last two white edges, in front and behind (orange outline), whole too; all 4 white edges are whole. The side and white centres grey: they don't matter yet."><figcaption>The goal of part 2, after <code>y</code>: the outlined edges, in front and behind. Grey: doesn't matter yet.</figcaption></figure>
   <p>Turn the cube (<code>y</code>: like <code>U</code>, round the yellow–white axis; the right face comes to the front) so the last two edges are in front and behind. Their 4 halves are now in these two edges. Look for a <strong>good half</strong> (home) in them; turn the cube round (<code>y2</code>) if needed, so it is at the back.</p>
   <ul>
     <li><strong>Good half at the back right:</strong> fill the front edge's right half. The set-up <code>r' U' r</code> brings the halves round so part 1's front-right sequence works; <code>r' U r</code> undoes it.</li>
@@ -510,6 +518,7 @@
     <li>All 4 wrong: do any picture's moves once, then look again.</li>
   </ul>
   <p>The same rule: white on top, forwards; on the side, backwards. If at the end two halves are left <strong>swapped</strong>, that's parity: see below.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <div class="grid2">
     <figure><img src="img/s5c-S.svg?v=1222r" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the back edge, left half, white on top; the back edge's right half is home. Arrows show the 3 halves going round, the orange one home. r' U' r R' F R f R' F' R f' r' U r. After: it is home."><figcaption>Good half at the back right; back edge, left half, white on top, forwards: <code data-alg="s6b-S:6b65af2c">r' U' r R' F R f R' F' R f' r' U r</code></figcaption></figure>
     <figure><img src="img/s5c-S2.svg?v=1222r" alt="Part 2: the last two white edges in front and behind, seen from the front and right. Before: the half for the front edge's right half is in the front edge, left half, white on the side; the back edge's right half is home. Arrows show the 3 halves going round, the orange one home. r' U' r f R' F R f' R' F' R r' U r. After: it is home."><figcaption>Good half at the back right; front edge, left half, white on the side, backwards: <code data-alg="s6b-S2:5bbde412">r' U' r f R' F R f' R' F' R r' U r</code></figcaption></figure>
@@ -540,7 +549,7 @@
   </ul>
   <figure style="max-width:220px"><img src="img/goal5d.svg?v=1223c" alt="The goal of step 6c, the cube held as in 6b (white on top): solved."><figcaption>The goal of step 6c: solved.</figcaption></figure>
   <p><strong>How it works.</strong> The white top is the store, like the white layer in 6a. Fill the side faces one at a time from the top. Each sequence drops a piece from the top into one spot of the front and sends the front's wrong piece up. When the 4 side faces are done, the 8 pieces left on top are the white ones.</p>
-  <p><strong>The pattern.</strong> All five have one shape: <code>U</code>, <code>f</code>, turn the row's layer, <code>f'</code>, <code>U'</code>, <code>f</code>, the layer back, <code>f'</code>. Row 2's layer is <code>u</code>, row 3's is <code>E</code>. The T in the middle of row 2 uses <code>S</code> (the middle layer) in place of <code>f</code>. The right-hand cases are mirror images of the left.</p>
+  <p><strong>The pattern.</strong> All five have one shape: <code>U</code>, <code>f</code>, turn the row's layer, <code>f'</code>, <code>U'</code>, <code>f</code>, the layer back, <code>f'</code>. Row 2's layer is <code>u</code>, row 3's is <code>E</code> (the middle row, turned like <code>D</code>). The T in the middle of row 2 uses <code>S</code> (the middle layer behind <code>f</code>, turned like <code>F</code>) in place of <code>f</code>. The right-hand cases are mirror images of the left.</p>
   <ol>
     <li>Hold white on top, a side face in front. Its colour is its centre's.</li>
     <li>Pick a spot on the front with a wrong piece.</li>
