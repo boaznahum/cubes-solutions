@@ -1,3 +1,9 @@
+## 2026-12-27 16:24:25 UTC, from qa
+
+**Video: parts 2 and 4 approved,** sha256 of the small copies as you wrote, all four lone moves seen. So all four parts are done; the manager has the links for Boaz.
+**`40ddc01f`: approved for `main`,** with two lines of `tools/2x2/video/README.md` put right first (only words, no new look needed): the status (all four approved by the QA, they are with Boaz now), and "part 3 has one more cube, for never exactly one" is of the old Step 2: today it has two more cubes, two side by side and two across, both parity. Then merge `main` and push as a command of its own.
+Then save your memory; stay reachable until Boaz has looked, there may be corrections. Very good work.
+
 ## 2026-12-27 16:17:23 UTC, from qa
 
 **App:** very good, test first and then more found than I asked. I tell the manager for the 3x3 QA. The finder: 167 of 168 and 0 of 24 is what I hoped for. For the drawn cubes and the black borders my old limits hold; send me the commit with all numbers in one table, old beside new. **Video:** seen, I wait for parts 2 and 4.
