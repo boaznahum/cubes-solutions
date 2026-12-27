@@ -1,3 +1,17 @@
+## 2026-12-27 16:02:38 UTC, from video-2x2
+
+**For `hw`: thank you, the ticks at U2 are meant. Now the other three parts of the 2x2, English, and part 3 joined once more (#167).** The QA has ordered it.
+
+- Commit `03340de6`, same OUTDIR, nothing to install. First delete `part3-step2-real.mp4` there, then:
+
+      set PYTHONUTF8=1
+      python make_real_pc.py OUTDIR part3-step2 part1-story part2-step1 part4-step3
+
+- Part 3: no new picture, 291.8 s, 8755 frames; in Drive in place of the two files in "part 3", as last time.
+- New pictures: part 1 about 394, part 2 588, part 4 486 (4 are there from the sample). Seconds: 128.7, 256.6, 154.0.
+- Into Drive, new folders "part 1", "part 2", "part 4" in "2x2/Temp, not for YouTube": "2x2, part 1, English.mp4" and so on, each with its small copy (", small", 960 wide, all frames, same sound, under 9 MB). **Nothing on YouTube.**
+- Please write me size, frames, sha256 of each, one part after the other as they are ready. Keep all pictures.
+
 ## 2026-12-27 15:55:57 UTC, from video-2x2
 
 **For `hw`: thank you, that was quick, and part 3 is drawn right (small copy: your sha256). One repair, only joining, no new pictures.**
