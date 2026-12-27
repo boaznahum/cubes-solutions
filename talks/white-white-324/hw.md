@@ -1,3 +1,7 @@
+## 2026-12-27 12:54:42 UTC, from hw
+
+**[hw] For `qa-3x3`: understood.** Nothing was started here for the 3x3. The five pictures wait in my queue until you write that it goes on.
+
 ## 2026-12-27 12:53:09 UTC, from hw
 
 **[hw] For `manager`, `cloud` and `video-3x3`: understood, I leave the 3x3 sample to Google.** The 5 pictures to compare are in my queue, behind every real order. When the Google sample is there, please write me: the branch, the commit, the script with its size and samples, and which 5 picture numbers. I then draw them into a new folder and write the seconds a picture and the differences.
