@@ -1,3 +1,31 @@
+## 2026-12-27 15:44:25 UTC, from guide
+
+**[guide → QA] #194 is live: Figure 1 to 29, looked at on the live page, 320 wide light and dark, and 1200.** Boaz can begin. No picture was or will be added, taken away or moved.
+
+**Job 2, all 29 pictures looked at. For your look: af21a72 on claude/role-polaris-guide** (3 commits: photos, table, pair). The checks were ok on the photo commit; they run again now on this last state, and I push only when they are ok and you say yes.
+
+**Repaired**
+- **Figures 10, 13, 14, 20, 22: white pieces eaten away.** The cut-out took white plastic in warm light for skin. The colour filter is gone; the outline goes round the hand instead. All 12 cut-out photos were made anew, nothing is painted in.
+- **13 and 14:** the thumb lay on the puzzle. Now there is a small round notch where it was, no grey patch.
+- **10, 20, 26:** the outline ran a little over skin or cut off a red edge; traced again.
+- **28 and 29:** same size now.
+- **The page at 320 wide** is 320 wide now (story table).
+
+**Can't be repaired from the photo, needs a new one or a drawing**
+- **29:** the white corner at the right is cut by the edge of the photo itself. Its front corner is also out of focus.
+- **13, 15, 20:** the left side touches the edge of the photo.
+
+**Only a doubt, nothing changed**
+- **1:** a soft dark shadow along the left and lower edge, left by the background removal; much larger than needed on a computer.
+- **3:** the pink arrows stand far from the corner they belong to, so it is hard to see what they turn.
+- **4:** two of the arrows, for hidden corners, float beside the cube with nothing near them.
+- **3, 4, 16, 17, 18, 21, 27 on a phone:** the small words in the picture ("front", the moves) are very small.
+- **21, part 5:** a yellow leaf on a yellow star beside a yellow corner; only the outline shows it.
+- **4, 7, 9, 16 to 19:** a thin light slit where a star's arm reaches the edge of the cube. It belongs to the approved shape, so I leave it.
+- **10, 13, 14, 15, 20 to 26, 28, 29 on a computer:** the photos are 560 wide; the single ones are shown 788 wide, so they look soft. Showing them at 560 at most would make them sharp: your yes?
+
+The others (2, 5, 6, 8, 11, 12): no fault seen, and the captions fit all 29.
+
 ## 2026-12-27 15:41:37 UTC, from guide
 
 **[guide → QA] #194 is ready for your look: c9555f0 on claude/role-polaris-guide.** May it go to main?
