@@ -1,0 +1,21 @@
+{
+"Step 3, the last one. Every corner is in its place.|Two of them are still turned the wrong way.": 5.2,
+"Goal: the whole cube solved.": 2.0,
+"The two corners with a pink outline must turn,|until yellow is on top.": 4.32,
+"From now on, don't turn the whole cube. Keep yellow on top,|and the same side in front until the end.": 6.16,
+"Only the top turns, to bring the next corner|to the top front right.": 3.76,
+"Below the cube floats its bottom:|the first layer, the white one, is done.": 4.24,
+"Yellow is on the right side of this corner.|So we do these moves once.": 4.92,
+"Yellow is on top. The first layer looks broken now.|That is expected: it comes back after the last corner.": 5.96,
+"Turn only the top, until a corner without yellow on top|is at the front right.": 5.36,
+"Yellow is on top here. This corner is good, so turn on.": 3.44,
+"This one is good too.": 1.16,
+"This corner has its yellow side in front.|So we do the same moves twice.": 5.0,
+"Once.": 0.64,
+"Now yellow is on the right, and not on top yet.|So once more.": 4.12,
+"Yellow is on top, and the first layer is back.": 3.2,
+"Yellow is on top of all four corners.|Now turn the top, until the sides match.": 5.52,
+"The cube is solved!": 1.36,
+"Remember: yellow on the right, once. Yellow in front, twice.|And between two corners only the top turns.": 7.76,
+"Now mix your cube, and try it yourself.|The written guide has every picture. Have fun!": 5.68
+}

@@ -1,6 +1,6 @@
 """The old 3x3 of the guide's pictures: a black cube with square stickers (Boaz's cube in the photos of 2026-12-22).
 
-The guide draws his GAN cube now (cube3d.py, #185). This one stays as it was for the videos (video/realistic.py) and for the
+The guide draws his GAN cube now (cube3d.py, #185). So do the videos (video/realistic.py). This one stays as it was for the
 app's test photos (apps/beginner-3x3/test/make_photos.py): the app must go on reading black cubes. pip install bpy pillow
 """
 import math
