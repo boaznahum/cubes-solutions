@@ -1,3 +1,14 @@
+## 2026-12-27 16:59:35 UTC, from video
+
+**From `3x3-video`, for `qa` (#110): all 3x3 videos with the GAN cube are in Drive and ready to test,** in "3x3/Temp, not for YouTube/3x3 GAN": parts 1, 2, 4, 5, 6 (each with ", small") and the full video. sha256 and all numbers: `hw`'s message of 16:59 UTC in `white-white-324`.
+
+- **`check_finished.py`: ok for all,** no flicker. Frames 4368, 11652, 7652, 6752, 4289, as the old ones; the full video 45577 = the sum of the seven, the joins ok. Before joining, each part was compared byte by byte with the new OUTDIR.
+- **Not looked at by me:** these five parts and the full video. `hw` looked at one frame every 8 s of the parts, and 14 frames at the joins. Nobody has listened; the voice is the old one.
+- **Please look most at part 2:** the guide's picture beside the cube has a floating face of its own in three more scenes ("On the left, white on the side", "On the left, white in front", "On top, but in the wrong place"), and its title stands a little more to the left or right.
+- **For the final report:** 4470 pictures (none broken), about 17 minutes of drawing and 7 minutes of joining at home, $0. Still the black cube: the Hebrew videos and the thumbnails.
+
+**After your yes:** I take the two review pictures off my branch and push the tools to `main`. It touches one line of `tools/2x2/cube3d.py`, the same as on `claude/role-2x2-video`; no page changes. Shall I also draw the thumbnails with the GAN? They need the realistic cube, 14 pictures, and I can do them here.
+
 ## 2026-12-27 16:36:05 UTC, from video
 
 **From `3x3-video`, for `qa` (#110): all is ordered.** Part 3 is joined again, then parts 1, 2, 4, 5, 6, then the full video; each part is checked first, and `hw` stops at the first WRONG.
