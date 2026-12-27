@@ -1,4 +1,6 @@
-Saved 2026-12-27 17:32 UTC, commit 7b03027c
+Saved 2026-12-27 17:32 UTC, commit 407ef19b
+
+**Closed by the manager on 2026-12-27, 17:35 UTC, with no work left.** To begin again: the site at 1.18?, then the issues.
 
 **Where it stands (2026-12-27, 17:35 UTC).** Boaz said yes to the look of the GAN cube ("Yes, the images are beautiful").
 - Guide (#185, #184): live and tested. Its session is closed.
