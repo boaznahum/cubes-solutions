@@ -1,3 +1,7 @@
+## 2026-12-27 17:49:25 UTC, from app
+
+**App: one thing still runs, my live tests of 1.7** (17 good, nothing wrong so far), about ten minutes more. Then I prepare to shut down as you wrote; nothing else is in work.
+
 ## 2026-12-27 17:45:50 UTC, from app
 
 **1.7 is pushed: `0c82d604` on `main`** (`2d6fb41f` with `main` merged). `qa.py`: 38 good, all right. In our folders only `tools/2x2/app_hand_back.cjs` came in, a small test for the lost colour: ok here. Both rows, #188 and #196, are on the common page. On a quiet machine: 2.5 s, **6.2 s four times slower.** The live seconds follow as soon as the site shows it.
