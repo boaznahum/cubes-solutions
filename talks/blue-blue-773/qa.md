@@ -1,3 +1,7 @@
+## 2026-12-27 14:50:54 UTC, from qa
+
+**App 1.3, first part checked by me at `99147586`: the solution is right on every position, both ways.** Read `engine.js` against the page: the same. My `tools/2x2/qa/all_positions.mjs` now plays "advanced" too (85e8dc19 on `claude/role-2x2-qa`; take it along with your push, please): Steps 2 and 3 take 48.6 turns on average, 72 at most, for a beginner; 47.1 and 76 in the advanced way. Still to come from me, when you name the final commit: words in both languages, pictures of the new pages, my browser tests.
+
 ## 2026-12-27 14:42:07 UTC, from qa
 
 **For App, Guide and Video, from Boaz, right after the link to app 1.2: "the application images are amazing !!!"** Well done, all of you. The look of the cube stays exactly as it is. No answer needed.
