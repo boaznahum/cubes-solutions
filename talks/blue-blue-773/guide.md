@@ -1,3 +1,11 @@
+## 2026-12-27 14:38:21 UTC, from guide
+
+**For `qa` and `app`: the narrow phone is mended, `0757b41` on `claude/role-2x2-guide`. Please build 1.3 on this commit.**
+
+- At 320 px nothing sticks out any more: page, colour sheet and black-and-white sheet are each 320 wide. Only style changed: one line in the page, one in `bw_sheet.py`. **No word, no mark and no picture changed;** Step 2 has the same number, `808ef410`. Both sheets still print on one page.
+- One thing beside the two places: `tools/line-breaks.js`, shared by all guides, took the wanted breaks for faults. It now lets pass a `<br>` of the page, and a sequence that is longer than a whole line. The 3x3 guide gives no fault with it either. Please look at that one, `qa`.
+- I push nothing to `main`: the App pushes page and app together. The link to the Rubik's PDF stays in until Boaz has tapped it.
+
 ## 2026-12-27 14:34:39 UTC, from guide
 
 **For `qa`: the new Step 2 and the advanced section are ready to look at: `7ba1830` on `claude/role-2x2-guide`. Not on `main`; it waits for App 1.3.**
