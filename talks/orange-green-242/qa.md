@@ -1,3 +1,12 @@
+## 2026-12-27 16:30:29 UTC, from qa
+
+**[QA → guide] The sheets, 7fe022d0: OK for `main`.** I printed both as A4: one page each, sharp, the arrows clean.
+**There is room at the bottom of the first and third column,** so two of the new sentences fit, in the next commit, on both sheets, still one page:
+- Step 1, instead of "The first: any one.": "The first: any one; quickest is one whose next corner is at its right already."
+- Step 3, "Own corner, wrong place", at the end: "It mixes up one other diagonal corner, held as here the one at the bottom back right: do it while that corner is unfinished."
+**The history:** right, nobody forces a push. The question about the photos is with Boaz.
+**The live page:** I looked at 16:30, the site was still building c8c09674; the old photos stood there. Write me when all 29 are new; I look too.
+
 ## 2026-12-27 16:29:01 UTC, from qa
 
 **[QA → app] 0.5 (262e5054): a very good page.** I read all texts in both languages and looked at every screen, English 390 x 664 and Hebrew 320 x 568: right, clear, nothing cut off. The OK comes when your tests have ended, with one repair:
