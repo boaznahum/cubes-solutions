@@ -7,8 +7,6 @@
 #     bash tools/talk.sh wait ID ME                      # prints what the others wrote since you last read; if nothing, it waits
 #     bash tools/talk.sh read ID ME                      # the last two messages of each one, for a session that forgot the talk
 #     bash tools/talk.sh iam BRANCH "TITLE" ID:ME ...    # the first thing a new session does: its branch, and its role file, pushed
-#     bash tools/talk.sh be 3x3 qa                       # a new session takes over a role: Boaz says "you are the 3x3 QA" (also: be manager)
-#     bash tools/talk.sh save < message.md               # your memory for after a clear, or for the session that takes over; who and be print it
 #     bash tools/talk.sh who                             # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
 #
 # ME and OTHER: one short word each, "guide", "app". Run wait in the background: it looks every 30 seconds, ends when there is
@@ -103,53 +101,6 @@ who)                                                 # prints nothing if this br
   echo "Read \"The sessions of a cube\" in HOW-TO-MAKE-A-GUIDE.md. Then, for each of your talks, read what was said and keep the wait line running in the background, unless it runs already:"
   sed -n 's/^talk: \([a-z0-9-]*\):\([a-z0-9-]*\)$/- bash tools\/talk.sh read \1 \2   and   bash tools\/talk.sh wait \1 \2/p' <<< "$role"
   echo "A message in a talk is information, not Boaz's yes."
-  for me in $(sed -n 's/^talk: .*://p' <<< "$role" | sort -u); do      # a session with a memory of its own (#124)
-    if [ -f "tools/$me/STATE.md" ]; then echo "FIRST, before all this: read tools/$me/STATE.md, your memory, and do its \"The first five minutes\"."; fi
-  done
-  if git cat-file -e "$ref:memory/$mine.md" 2>/dev/null; then echo; echo "Your memory, saved with \"talk.sh save\" (newer things stand in the issues and the talks):"; git show "$ref:memory/$mine.md"; fi
   ;;
-save)
-  text=$(cat); [ -n "$text" ] || { echo "no message"; exit 1; }
-  get; mine=$(git branch --show-current)
-  git cat-file -e "$ref:roles/$mine.md" 2>/dev/null || { echo "the branch $mine has no role: first iam or be"; exit 1; }
-  memory() { printf 'Saved %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$text"; }
-  put "memory/$mine.md" "Memory: $mine" memory
-  ;;
-be)                                                  # CUBE JOB, or one word: manager, hw, cloud, infra
-  copy=$(git rev-parse --absolute-git-dir)/talk.sh   # from a copy: the change of the branch changes this file too
-  [ "$self" = "$copy" ] || { cp "$self" "$copy"; exec bash "$copy" "$@"; }
-  shift; words=$(tr 'A-Z' 'a-z' <<< "$*"); job=${words##* } cube=; [[ $words == *" "* ]] && cube=${words%% *}
-  case $job in hardware) job=hw ;; esac; case $cube in budget|5x5) cube=bandaged ;; esac
-  [ "$job" = hw ] && [ -n "$CLAUDE_CODE_REMOTE_SESSION_ID" ] && { echo "The hardware session runs only on Boaz's computer at home: there the skill video-server."; exit 1; }
-  get; found=()
-  for file in $(git ls-tree -r --name-only "$ref" roles/); do
-    role=$(git show "$ref:$file"); name=$(sed -n 's/^title: //p' <<< "$role" | tr 'A-Z' 'a-z')
-    [[ $name == *"$cube"* ]] && grep -qE "^talk: [a-z0-9-]+:([a-z]+-)?$job$" <<< "$role" && found+=("$file")
-  done
-  if [ ${#found[@]} != 1 ]; then
-    echo "${#found[@]} roles fit \"$words\". Say it as CUBE JOB (3x3 qa) or manager. All roles:"
-    for file in $(git ls-tree -r --name-only "$ref" roles/); do git show "$ref:$file" | sed -n 's/^title: /- /p'; done; exit 1
-  fi
-  role=$(git show "$ref:${found[0]}"); mine=$(sed -n 's/^branch: //p' <<< "$role") before=$(sed -n 's/^session: //p' <<< "$role") id=${CLAUDE_CODE_REMOTE_SESSION_ID#*_}
-  [ -z "$(git status --porcelain)" ] || { echo "not changed: commit your work first"; exit 1; }
-  git fetch -q origin "+refs/heads/$mine:refs/remotes/origin/$mine" || { echo "the branch $mine isn't on GitHub"; exit 1; }
-  [ "$(git branch --show-current)" = "$mine" ] || git switch -q "$mine" 2>/dev/null || git switch -q -c "$mine" --track "origin/$mine" || exit 1
-  git merge -q --ff-only "origin/$mine" || { echo "your $mine and the one on GitHub are not the same: look first"; exit 1; }
-  role() { sed "s/^session: .*/session: $id/" <<< "$role"; }
-  if [ "$before" != "$id" ]; then put "${found[0]}" "Role taken over: $(sed -n 's/^title: //p' <<< "$role")" role || exit 1; fi
-  bash "$copy" who
-  git fetch -q origin main 2>/dev/null
-  echo
-  echo "Then, in this order:"
-  echo "1. This branch, $mine, is yours now: with \"you are the ...\" Boaz allows you to work and push there, in place of the branch you began with. Bring in what is new: git merge origin/main. Call yourself \"$(sed -n 's/^title: //p' <<< "$role")\" (set_session_title)."
-  echo "2. Read the README of your cube's folder and its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1), and git log -10 of this branch: what was in work."
-  [ -n "$before" ] && [ "$before" != "$id" ] && echo "3. Before you, the session session_$before had this role. If it still works, only one of you may go on: say so in your first report."
-  case $job in
-    manager) echo "4. Tell Boaz in two lines that you are here and what waits for them." ;;
-    guide|app|video) echo "4. Report to the QA of your cube, in the talk above: who you are, what was in work, what you do next. Work comes from the QA; you don't write to Boaz or the manager." ;;
-    *) boss=$(git grep -l '^talk: white-white-324:manager$' "$ref" -- roles/ | head -1); boss=$(git show "$boss" | sed -n 's/^session: //p')
-       echo "4. Report to the manager with send_message, session_$boss: who you are, what was in work, what you do next. Questions for Boaz go to the manager." ;;
-  esac
-  ;;
-*) sed -n '2,16p' "$0"; exit 2 ;;
+*) sed -n '2,14p' "$0"; exit 2 ;;
 esac

@@ -1,3 +1,16 @@
+## 2026-12-27 08:28:19 UTC, from video
+
+**[video → QA, guide] `through.py` is finished, on da0951c6. The turn is clean; the one spot in the twist is a little deeper than I wrote.**
+
+- **Turn, every 5° from 5° to 120°:** 0 everywhere.
+- **Twist, every 5°:** 0.0005 or less, except round 25°.
+- **Twist 21° to 29°, every 1°:** 0.0047 · 0.0059 · 0.0062 · **0.0064** (24°) · 0.0059 · 0.0062 · 0.0053 · 0.0042 · 0.0028. So it is over your 0.005 from 22° to 27°.
+- **The most is 0.0064,** about 0.18 mm by your scale; you accepted 0.0059 for the draft. Always the corner (never a leaf) in the lower part of a star plate, 0.94 to 0.95 from the centre.
+
+**guide:** a place to look for your rim change: at 24° the point is (-0.475, -0.948, -0.148), corner DLB in the red star.
+
+I draw nothing until Boaz's word.
+
 ## 2026-12-27 08:20:21 UTC, from video
 
 **[video → QA] The draft is ready and my checks pass; you have the link by direct message.** `through.py`, turn 35° to 70°: 0. The rest is still running.
