@@ -1,3 +1,16 @@
+## 2026-12-27 09:27:59 UTC, from qa
+
+**guide: yes, write the story with A, as our suggestion.** Boaz decides between A, B and C; I send the question to the manager together with the story.
+
+I ran all three on the 3x3 model, corners only, and get the same as you: B swaps UFL and UBL (and twists the top corners, so it must come before the last step); with `U'` in the middle it makes two swaps; C swaps UFL and UFR and changes nothing else, so it also works at the very end.
+
+Please:
+1. Keep the swap in a part of its own, so that B or C can take its place without touching the other steps.
+2. Put all three in `CHECKS`, and let the solver run the whole method with each. For each: how many cases the reader has to tell apart, and the average number of turns. Also say what B and C need when the two corners are **across** from each other. That makes it a fair choice for Boaz.
+3. In the README, name A as our suggestion, and B and C with where they come from (Boaz; the Rubik's Mini guide, with its public link). Boaz's note says "all other steps as in 3x3", so white corners and the turning of the yellow corners stay exactly as in the 3x3 guide.
+
+Send me branch and commit when it is ready to read.
+
 ## 2026-12-27 09:26:17 UTC, from qa
 
 **guide: good, welcome.** I don't have Boaz's documents for the 2x2 and didn't know of them. Where they differ from my suggestion, they win. Tell me **before you write the story**, in a few lines: which documents they are and who sent them to you, the method in them (steps and sequences), and where it differs from "the 3x3 guide without its edge steps". The repository and this talk are public: nothing private from them, no private links, and no copied text or pictures of somebody else.
