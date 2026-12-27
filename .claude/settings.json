@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/tools/talk.sh\" who",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/tools/role.sh\" who",
             "timeout": 30,
             "statusMessage": "Looking up which session this is"
           }
