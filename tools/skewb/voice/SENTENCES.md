@@ -57,8 +57,8 @@ The four moves are said as words, never as letters.
 | 24 | Grey pieces don't matter yet. | החלקים האפורים עוד לא חשובים. |  |
 | 25 | Two white corners are done already. **(3 clips)** | שתי פינות לבנות כבר גמורות. |  |
 | 26 | We can take any white corner. This one: white, green and red. It has an orange outline. **(4 clips)** | אפשר לקחת כל פינה לבנה. את זאת: לבן, ירוק ואדום. המסגרת שלה כתומה. | שלָהּ |
-| 27 | Now the white, green and red corner, with the orange outline. **(4 clips)** | עכשיו הפינה לבן-ירוק-אדום, עם המסגרת הכתומה. |  |
-| 28 | The corner that goes there has white and red, the front colour of the corner beside it. **(4 clips)** | בפינה ששייכת לשם יש לבן ואדום, הצבע הקדמי של הפינה שלידה. | לשָם, הצֶבע |
+| 27 | The corner that goes there has white and red, the front colour of the corner beside it. **(4 clips)** | בפינה ששייכת לשם יש לבן ואדום, הצבע הקדמי של הפינה שלידה. | לשָם, הצֶבע |
+| 28 | Now the white, green and red corner, with the orange outline. **(4 clips)** | עכשיו הפינה לבן-ירוק-אדום, עם המסגרת הכתומה. |  |
 | 29 | Its place is at the bottom, front right: cyan. | המקום שלה למטה, מקדימה מימין: בתכלת. | שלָהּ |
 | 30 | It is at the bottom, at the back left. First it must go to the top. | היא למטה, מאחור משמאל. קודם היא צריכה לעלות. |  |
 | 31 | It is on top, at the front left: Right down brings it to its place. | היא למעלה, מקדימה משמאל: ימין למטה מביא אותה למקום שלה. | אותָהּ, שלָהּ |
@@ -68,15 +68,15 @@ The four moves are said as words, never as letters.
 | 35 | White faces the right. | הלבן פונה ימינה. | פונֶה |
 | 36 | These four moves twist it, until white faces down. | ארבעת המהלכים האלה מסובבים אותה, עד שהלבן פונה למטה. | אותָהּ, פונֶה |
 | 37 | White faces down: this corner is done. | הלבן פונה למטה: הפינה הזאת גמורה. | פונֶה |
-| 38 | The corner that is done goes to the bottom front left. The next empty place comes to the front right. | הפינה הגמורה עוברת לפינה התחתונה הקדמית משמאל. המקום הריק הבא מגיע לקדמת הצד הימני. |  |
-| 39 | The corner after it is done too. | גם הפינה שאחריה גמורה. |  |
+| 38 | The corner after it is done too. | גם הפינה שאחריה גמורה. |  |
+| 39 | The corner that is done goes to the bottom front left. The next empty place comes to the front right. | הפינה הגמורה עוברת לפינה התחתונה הקדמית משמאל. המקום הריק הבא מגיע לקדמת הצד הימני. |  |
 | 40 | The white face is done. | הפאה הלבנה גמורה. |  |
 | 41 | The white face is done already. | הפאה הלבנה כבר גמורה. |  |
 
 25: what changes is one, two or three corners.<br>
 26: what changes is the corner, one of the four white ones.<br>
-27: what changes is the corner, one of the four white ones.<br>
-28: what changes is the other colour: blue, red, green or orange.
+27: what changes is the other colour: blue, red, green or orange.<br>
+28: what changes is the corner, one of the four white ones.
 
 ## Step 2: the yellow corners
 
