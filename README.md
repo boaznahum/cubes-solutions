@@ -9,6 +9,7 @@ Everything for the website lives in `guides/`, so other things can sit next to i
 
 | Puzzle | Folder | Page |
 | --- | --- | --- |
+| 2x2 Cube: Beginner's Method | [`guides/2x2/`](guides/2x2/) | [page](https://boaznahum.github.io/cubes-solutions/guides/2x2/) |
 | 3x3 Cube: Beginner's Method (Layer by Layer) | [`guides/beginner-3x3/`](guides/beginner-3x3/) | [page](https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/) |
 | 3x3 Octahedron | [`guides/3x3-octahedron/`](guides/3x3-octahedron/) | [page](https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/) |
 | Bandaged 5x5 | [`guides/bandaged-5x5/`](guides/bandaged-5x5/) | [page](https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/) |
@@ -90,6 +91,7 @@ cd guides/centre-orientation && python3 model.py && python3 figures.py
 cd guides/polaris-cube && python3 model.py && python3 figures.py
 cd guides/void-cube && python3 model.py && python3 figures.py
 cd guides/beginner-3x3 && python3 model.py && python3 figures.py
+cd guides/2x2 && python3 model.py && python3 ../../tools/2x2/real3d_guide.py   # not figures.py: it puts the drawn cubes back
 cd guides/void-cube-pyraminx && python3 model.py && python3 figures.py
 cd guides/skewb && python3 model.py && python3 figures.py
 cd guides/shengshou-five-axis-5x5 && python3 model.py && python3 figures.py

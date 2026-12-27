@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 318" role="img" aria-label="The top from above, with the sides folded out, before and after U R U' | L' U R' | U' L | ×2. Ticked corners are in their places: 1 before, 4 after. Arrows show where the other three go"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><text x="155" y="24" font-size="21" font-weight="600" class="ink" text-anchor="middle">the other way round: twice</text>
+<rect x="96.5" y="91.3" width="57.0" height="57.0" rx="4" fill="#cb3f48" class="ln" stroke-width="1.1"/>
+<rect x="96.5" y="91.3" width="57.0" height="57.0" rx="4" fill="#fff" fill-opacity="0.72" class="ln" stroke-width="1.1"/>
+<rect x="70.6" y="91.3" width="20.4" height="57.0" rx="2" fill="#f8e843" class="ln" stroke-width="1.1"/>
+<rect x="43.2" y="91.3" width="20.4" height="57.0" rx="2" fill="#fb923c" class="ln" stroke-width="1.1"/>
+<rect x="96.5" y="65.4" width="57.0" height="20.4" rx="2" fill="#52b85a" class="ln" stroke-width="1.1"/>
+<rect x="96.5" y="38.0" width="57.0" height="20.4" rx="2" fill="#52b85a" class="ln" stroke-width="1.1"/>
+<rect x="96.5" y="151.3" width="57.0" height="57.0" rx="4" fill="#52b85a" class="ln" stroke-width="1.1"/>
+<rect x="96.5" y="151.3" width="57.0" height="57.0" rx="4" fill="#fff" fill-opacity="0.72" class="ln" stroke-width="1.1"/>
+<rect x="70.6" y="151.3" width="20.4" height="57.0" rx="2" fill="#fb923c" class="ln" stroke-width="1.1"/>
+<rect x="43.2" y="151.3" width="20.4" height="57.0" rx="2" fill="#fb923c" class="ln" stroke-width="1.1"/>
+<rect x="96.5" y="213.8" width="57.0" height="20.4" rx="2" fill="#f8e843" class="ln" stroke-width="1.1"/>
+<rect x="96.5" y="241.2" width="57.0" height="20.4" rx="2" fill="#3d5dce" class="ln" stroke-width="1.1"/>
+<rect x="156.5" y="91.3" width="57.0" height="57.0" rx="4" fill="#f8e843" class="ln" stroke-width="1.1"/>
+<rect x="156.5" y="91.3" width="57.0" height="57.0" rx="4" fill="#fff" fill-opacity="0.72" class="ln" stroke-width="1.1"/>
+<rect x="219.0" y="91.3" width="20.4" height="57.0" rx="2" fill="#fb923c" class="ln" stroke-width="1.1"/>
+<rect x="246.4" y="91.3" width="20.4" height="57.0" rx="2" fill="#cb3f48" class="ln" stroke-width="1.1"/>
+<rect x="156.5" y="65.4" width="57.0" height="20.4" rx="2" fill="#3d5dce" class="ln" stroke-width="1.1"/>
+<rect x="156.5" y="38.0" width="57.0" height="20.4" rx="2" fill="#52b85a" class="ln" stroke-width="1.1"/>
+<rect x="156.5" y="151.3" width="57.0" height="57.0" rx="4" fill="#3d5dce" class="ln" stroke-width="1.1"/>
+<rect x="219.0" y="151.3" width="20.4" height="57.0" rx="2" fill="#f8e843" class="ln" stroke-width="1.1"/>
+<rect x="246.4" y="151.3" width="20.4" height="57.0" rx="2" fill="#cb3f48" class="ln" stroke-width="1.1"/>
+<rect x="156.5" y="213.8" width="57.0" height="20.4" rx="2" fill="#cb3f48" class="ln" stroke-width="1.1"/>
+<rect x="156.5" y="241.2" width="57.0" height="20.4" rx="2" fill="#3d5dce" class="ln" stroke-width="1.1"/>
+<rect x="156.0" y="150.8" width="58.0" height="58.0" rx="5" class="ln" fill="none" stroke-width="8"/>
+<rect x="156.0" y="150.8" width="58.0" height="58.0" rx="5" class="track" fill="none" stroke-width="4.5"/>
+<path d="M171.2,181.1 l10.0,11.2 l17.5,-22.5" fill="none" stroke="#fff" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M171.2,181.1 l10.0,11.2 l17.5,-22.5" fill="none" stroke="#1f1f1c" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="155" y="278" font-size="12" class="muted" text-anchor="middle">front</text>
+<path d="M129.8,112.0 L167.0,112.0" stroke="#fff" stroke-width="11.0" stroke-linecap="round"/><path d="M179.0,112.0 L161.0,122.8 L161.0,101.2 Z" fill="#fff" stroke="#fff" stroke-width="6.0" stroke-linejoin="round"/><path d="M129.8,112.0 L167.0,112.0" stroke="#1f1f1c" stroke-width="6.0" stroke-linecap="round"/><path d="M179.0,112.0 L161.0,122.8 L161.0,101.2 Z" fill="#1f1f1c"/>
+<path d="M117.2,175.0 L117.2,137.8" stroke="#fff" stroke-width="11.0" stroke-linecap="round"/><path d="M117.2,125.8 L128.0,143.8 L106.4,143.8 Z" fill="#fff" stroke="#fff" stroke-width="6.0" stroke-linejoin="round"/><path d="M117.2,175.0 L117.2,137.8" stroke="#1f1f1c" stroke-width="6.0" stroke-linecap="round"/><path d="M117.2,125.8 L128.0,143.8 L106.4,143.8 Z" fill="#1f1f1c"/>
+<path d="M176.1,117.7 L132.2,161.6" stroke="#fff" stroke-width="11.0" stroke-linecap="round"/><path d="M123.7,170.0 L128.8,149.7 L144.1,165.0 Z" fill="#fff" stroke="#fff" stroke-width="6.0" stroke-linejoin="round"/><path d="M176.1,117.7 L132.2,161.6" stroke="#1f1f1c" stroke-width="6.0" stroke-linecap="round"/><path d="M123.7,170.0 L128.8,149.7 L144.1,165.0 Z" fill="#1f1f1c"/>
+<text x="155" y="310" font-size="20" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">(U R U' L' U R' U' L) ×2</text></svg>
