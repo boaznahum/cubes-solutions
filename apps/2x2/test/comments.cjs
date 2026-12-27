@@ -52,6 +52,19 @@ const TESTS = {
     const [app, guide, main] = await Promise.all(['apps/2x2/', 'guides/2x2/', 'guides/'].map(live)), link = t => /href="[^"]*apps\/2x2\/?"/.test(t), top = link(guide.split('id="contents"')[0]);
     return [!!app && top && link(main), `the app is on the site: ${!!app}; a link at the top of the guide: ${top}; on the main page: ${link(main)}`];
   } },
+  181: { says: 'the cube looks like the real one', test: async ({ page }) => {
+    // Coloured to the edge: no black border (version 1.0 had 22 of 100 pixels black). Half a turn: the middle goes with the half of the white-red-green corner, whichever half that is
+    const p = await page(), r = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Drawing } = await load('draw.js'), { Cube, SOLVED } = await load('cube.js');
+      const c = document.createElement('canvas'); c.style.width = '360px'; document.body.append(c); const d = new Drawing(c, true), g = c.getContext('2d');
+      const pixels = () => g.getImageData(0, 0, c.width, c.height).data, dark = () => { const v = pixels(); let n = 0, all = 0; for (let i = 0; i < v.length; i += 4) if (v[i + 3] > 200) { all++; if (Math.max(v[i], v[i + 1], v[i + 2]) < 50) n++; } return 100 * n / all; };
+      d.show(new Cube(SOLVED)); const black = dark(), { LOOK } = await load('look.js').catch(() => ({})); if (!LOOK) return { black, core: [] };
+      const R = await load('render.js'), S = R.scene(), put = S.put, core = [];
+      for (const [turns, layer] of [['', -.5], ['', .5], ['x2', -.5], ['x2', .5]]) { let went = false; S.put = function (mesh, colour, how) { if (mesh === 'screw') went = Math.abs(how.turn[0] - 1) > .01; return put.call(this, mesh, colour, how); }; d.show(new Cube(SOLVED).turn(turns), [], { axis: 1, layers: [layer], angle: .8 }); core.push(went); }
+      S.put = put; return { black, core };
+    });
+    return [r.black < 2 && r.core.join() === 'true,false,false,true', `${r.black.toFixed(1)} of 100 pixels black; the middle turns with the bottom, top, and turned over: ${r.core.join(', ')}`];
+  } },
   177: { says: 'Hebrew', test: async ({ page }) => {
     const p = await page('', { quick: true }), left = [], english = () => p.evaluate(() => { const l = [], w = document.createTreeWalker(document.body, 4); for (let n; (n = w.nextNode());) { const e = n.parentElement; if (e.closest('script, style, [data-own], [dir=ltr]') || !e.checkVisibility()) continue; const t = n.data.replace(/GitHub|\b[UDFBRLxyz][2']?(?![a-z])/g, ''); if (/[A-Za-z]{2}/.test(t)) l.push(n.data.trim()); } return l; });
     await p.click('#lang'); await p.waitForTimeout(200); left.push(...await english()); const rtl = await p.evaluate(() => document.documentElement.dir); await p.click('#scramble'); await p.waitForTimeout(200); left.push(...await english()); await p.click('#mixBack');
