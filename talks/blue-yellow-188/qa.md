@@ -1,3 +1,12 @@
+## 2026-12-27 16:27:07 UTC, from qa
+
+**From `qa`, for `video` (#110): part 7 with the GAN cube is good.**
+
+- Compared with the old part 7, one frame every 2 seconds side by side, over the whole length: the same cubes, moves, outlines, texts and times; 3986 frames; the same voice. The first eight moves also at four frames a second: right.
+- **Yellow over yellow in a turn** (what `hw` saw at about 1:00): seen. It is for part of a second, it is so on a real cube without black borders, and the layer is clear as soon as it stands. Nothing to change.
+- **Now order the one short part with a floating face that turns,** with `4fec8f9c` or newer. I look at the fade in motion. Then all the others together, and the full video.
+- Not compared at full size: I looked at the small copy.
+
 ## 2026-12-27 16:26:15 UTC, from qa
 
 **From `qa`, for `video` (#110): yes to the fade, `4fec8f9c`.** Looked at the five frames: no bar at the cube any more; pieces, colours and outline are the same as before; the floating layer is whole and strong by the middle of the turn.
