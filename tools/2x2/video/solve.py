@@ -74,13 +74,14 @@ def solve(num):
 
 
 def pick(job):
-    """Step 1: all four cases; Step 2: the sequence twice; Step 3: one corner with yellow on the right, one in front."""
+    """Step 1: all four cases, white in front first; Step 2: turn the top, then the sequence twice; Step 3: first a corner with
+    yellow on the right, then one with yellow in front."""
     share, until, best = job[0], time.time() + job[1], []
     num = share
     while time.time() < until:
         _, steps, (one, _, two, three) = solve(num)
         if {M.TAKE_DOWN, M.WHITE_DOWN, M.WHITE_FRONT, M.WHITE_RIGHT} <= set(one) and two == [M.CYCLE] * 2 \
-                and sorted(map(len, three)) == [len(M.TWIST), 2 * len(M.TWIST) + 1]:
+                and one[0] == M.WHITE_FRONT and steps[2][1][0][0] == "U" and [len(q) for q in three] == [len(M.TWIST), 2 * len(M.TWIST) + 1]:
             best = sorted(best + [(sum(len(q) for _, q in steps), num, [len(q) for _, q in steps], one, three)])[:5]
         num += 4
     return best
@@ -89,7 +90,7 @@ def pick(job):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--pick"]:
         with multiprocessing.Pool(4) as pool:
-            for total, num, n, one, three in sorted(sum(pool.map(pick, [(i, 25) for i in range(4)]), []))[:10]:
+            for total, num, n, one, three in sorted(sum(pool.map(pick, [(i, 25) for i in range(4)]), []))[:12]:
                 print(f"scramble {num}: {total} turns, by step {n}; step 1: {' | '.join(one)}; step 3: {[len(t.split()) for t in three]}")
         sys.exit()
     start, steps, _ = solve(int(sys.argv[1]))
