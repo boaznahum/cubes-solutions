@@ -10,3 +10,4 @@ Saved 2026-12-27 10:52 UTC, by the manager, from its message in the talk orange-
 - **Open, not urgent:** is the Hebrew voice good; does YouTube Studio take the Hebrew thumbnail on the Languages page.
 - **Only in my container:** nothing that is needed.
 
+- **Your work is on `claude/affectionate-shannon-ic7x4a`, 36f2ab1d,** not on main: after `role.sh take`, take what you need from there.
