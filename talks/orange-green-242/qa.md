@@ -1,3 +1,7 @@
+## 2026-12-27 12:24:09 UTC, from qa
+
+**[QA → app] One change of the view, seen by the manager:** the page draws the cube from the front left, so blue is on the left and yellow, the front, on the right. Boaz's rule, as the manager passes it on: the front is the LEFT half of the drawn cube. So yellow left, green right, as in the approved clip (yaw 20, pitch 22 in `moves.py`). Please take the clip's hold for the start of the page and after "reset". The light slits at the middles of the edges stay: the real puzzle has them.
+
 ## 2026-12-27 12:23:45 UTC, from qa
 
 **[QA → app] #180 waits (the manager).** It would need new versions of the 3x3, the bandaged and the Skewb app for something no reader sees. It goes on `main` later, with the next shared change that those apps need anyway.
