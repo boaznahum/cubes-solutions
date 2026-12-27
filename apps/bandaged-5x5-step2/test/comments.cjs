@@ -394,6 +394,15 @@ const TESTS = {
     return [/ 0 wrong/.test(said), said];
   } },
   168: { says: 'step 4, the line that explains orange and cyan is below the edge', test: async () => ran('lines_cut.cjs') },
+  79: { says: '3x3: in the first seconds on a slow connection a tap does nothing', test: async ({ page }) => {      // a new phone on a slow connection taps before the app is there: the tap counts, or the button is grey
+    const first = await page(), url = first.url().split('#')[0], b = first.context().browser(), WANT = { mine: 'library', choose: 'bank', scramble: 'mix', lang: 'he' };
+    const told = await Promise.all(Object.entries(WANT).flatMap(([id, want]) => [100, 1200].map(async wait => {
+      const c = await b.newContext(devices['iPhone 13']), p = await c.newPage(), cdp = await c.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 300, downloadThroughput: 600 * 125, uploadThroughput: 600 * 60 });
+      const t0 = Date.now(); await p.goto(url, { waitUntil: 'commit' }); await p.waitForSelector(`#${id}`); await p.waitForTimeout(wait); const early = !(await p.evaluate(i => document.getElementById(i).onclick, id)), off = await p.locator(`#${id}`).isDisabled(); if (!off) await p.evaluate(i => document.getElementById(i).click(), id);
+      const there = off || await p.waitForFunction(w => (w === 'he' ? document.documentElement.lang === 'he' : !document.getElementById(w).hidden), want, { timeout: 45000 }).then(() => Date.now() - t0, () => 0); await c.close(); return { id, wait, early, there };
+    }))), lost = told.filter(t => !t.there), early = told.filter(t => t.early).length;
+    return [!lost.length && early > 0, lost.length ? `lost: ${lost.map(t => `${t.id}, ${t.wait} ms after it was seen`).join('; ')}` : `${early} taps before the app was there, none lost`];
+  } },
   139: { says: "photos with reflections, does the reader get the colours right?", test: async () => ran('shine_squares.mjs') },      // white light on some stickers; real photos: python3 test/photos.py DIR shine
   137: { says: "a menu at the top left: the guide, release notes, about", test: async ({ page }) => {      // the three lines are there, in both languages, on three screens; the newest note is this version, each note one line; the guiding waits while the menu is open, voice on and off, and goes on after it
     const wrong = [], view = (width, height) => ({ ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 1 }), step = p => p.evaluate(() => { const k = JSON.parse(localStorage['bandaged-step2']); return `${k.at}/${k.done || 0}`; }), now = p => p.evaluate(() => document.getElementById('subtitle').textContent.trim());
