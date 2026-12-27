@@ -3,16 +3,21 @@ import fs from 'node:fs';
 import { step, solved } from '../src/cube.js';
 import { mix } from '../src/live.js';
 import { packed } from '../src/pack.js';
-import { ready } from '../src/bank.js';
+import { about, ready } from '../src/bank.js';
 import { CLOSE, OPEN, way } from '../src/way.js';
-const FILE = new URL('../cubes.json', import.meta.url), WANTED = ['first 2', 'first 3', 'left', 'there', 'right-down', 'right-up'];      // first: how many corners are in a row from the start
+const FILE = new URL('../cubes.json', import.meta.url), WANTED = ['first 2', 'first 3', 'left', 'there', 'right-down', 'right-up', 'two-opposite', 'at-a-corner', 'beside-top', 'beside-front', 'opposite'];      // first: how many corners are in a row from the start
 let seed = 7; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-const cases = cube => way(cube).filter(x => x.step === 'corners').map(x => x.answer.case + (x.answer.case === 'first' ? ` ${x.answer.ready + 1}` : '')), seen = new Set();
+const STARS = ['two-opposite', 'at-a-corner', 'beside-top', 'beside-front', 'opposite'], runs = c => c.filter(x => STARS.includes(x)).length;      // runs: how many for the stars
+const cases = cube => way(cube).filter(x => x.step === 'corners' || x.step === 'stars').map(x => x.answer.case + (x.answer.case === 'first' ? ` ${x.answer.ready + 1}` : '')), seen = new Set();
 if (process.argv[2] !== 'check') {
-  const list = [['One corner is missing', c => c.includes('first 3') && c.includes('right-down')], ['One corner, the other way', c => c.includes('first 3') && c.includes('right-up')], ['Two corners are missing', c => c.includes('first 2') && c.includes('right-down') && c.includes('right-up')], ['Another mixed cube', c => c.includes('first 2') && c.filter(x => x === 'right-down').length + c.filter(x => x === 'right-up').length === 2]].map(([name, good]) => {
+  const list = [['One corner is missing', c => c.includes('first 3') && c.includes('right-down') && runs(c) === 1], ['One corner, the other way', c => c.includes('first 3') && c.includes('right-up') && runs(c) === 2], ['Two corners are missing', c => c.includes('first 2') && c.includes('right-down') && c.includes('right-up') && runs(c) === 2], ['Another mixed cube', c => c.includes('first 2') && c.filter(x => x === 'right-down').length + c.filter(x => x === 'right-up').length === 2 && runs(c) === 4 && c.includes('beside-front')]].map(([name, good]) => {
     for (;;) { let c = [OPEN, ...mix(30, random)].reduce((c, s) => step(c, s).next, solved()); c = step(c, CLOSE).next; if (good(cases(c))) return { name, cube: packed(c) }; }
   });
+  // only the stars: whole runs of the guide's algorithm from the solved cube, so the corners are at home
+  const HOLD = ['UF', 'FD', 'UR', 'RF', 'LF', 'UL', 'UB'], RUN = ["URF'", 'ULF', 'URF', "ULF'"].map(what => ({ kind: 'turn', what })), run = c => [{ kind: 'hold', what: HOLD[Math.floor(random() * 7)] }, ...RUN, { kind: 'hold', what: 'UB' }, ...RUN].reduce((c, m) => step(c, m).next, c);
+  for (const [name, n, good] of [['Three stars, one run', 1, c => c.join() === 'two-opposite'], ['Three stars, two runs', 3, c => c.join() === 'at-a-corner,two-opposite'], ['Only the stars', 5, c => c.length > 3 && c.includes('opposite') && c.includes('beside-top')]]) for (;;) { let c = step(solved(), OPEN).next; for (let i = 0; i < n; i++) c = run(c); c = step(c, CLOSE).next; if (good(cases(c))) { list.push({ name, cube: packed(c) }); break; } }
+  const turns = l => +about(ready(l)).match(/(\d+) turn/)[1]; list.sort((a, b) => turns(a) - turns(b));      // from easy to hard
   fs.writeFileSync(FILE, JSON.stringify(list, null, 1) + '\n');
 }
 for (const c of JSON.parse(fs.readFileSync(FILE, 'utf8'))) cases(ready(c)).forEach(x => seen.add(x));
-const miss = WANTED.filter(c => !seen.has(c)); console.log(`${WANTED.length - miss.length} of ${WANTED.length} cases of Step 1 used${miss.length ? ', not: ' + miss : ''}`); process.exit(miss.length ? 1 : 0);
+const miss = WANTED.filter(c => !seen.has(c)); console.log(`${WANTED.length - miss.length} of ${WANTED.length} cases of Steps 1 and 2 used${miss.length ? ', not: ' + miss : ''}`); process.exit(miss.length ? 1 : 0);

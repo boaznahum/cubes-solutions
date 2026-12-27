@@ -1,18 +1,30 @@
 [
  {
+  "name": "Three stars, one run",
+  "cube": "ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'~LB~0"
+ },
+ {
   "name": "One corner is missing",
-  "cube": "DLB'_urf_DLF'_urb'_drf'_ulb'_urf_ULB_DRF'_DLB_DRB_urb_DRB_ULB'_urf'_ulf_urb'_DLF'_ULF_dlf_URB'_urf_dlf_ULF'_DLB_ULB_DLF_drb_ULF'_DLF~UF~0"
+  "cube": "ULB_urf'_DRF_DLF_URB'_ULB_drf'_URB_ulf_DRF_ULF_DRB'_urb'_DRB_ulb'_urb'_ulb'_DRB'_URF'_ulf'_ulb_DRF_ULB_URF_DLB_ULF'_urf_DLB_URB_DLF~UF~0"
+ },
+ {
+  "name": "Three stars, two runs",
+  "cube": "ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_ULB'_ULF_ULB_ULF'_DLF'_DLB_DLF_DLB'_DLB'_DRB_DLB_DRB'_URB'_ULB_URB_ULB'~BU~0"
  },
  {
   "name": "One corner, the other way",
-  "cube": "dlb'_DRB_URF_DLF_URB_ulb_DRB'_DLB_urb'_ulb_DLF'_ULF'_urf'_DRB_ULB_DLB_DRB_urf'_dlf'_drb'_URB'_DRF'_DLF_dlb'_URF'_ULF_DRB'_URF_ULF_DRB'~UF~0"
+  "cube": "drf'_DLF'_URF'_ULF_dlb_DRB'_ULF'_dlb'_urf_dlf_ulb'_ULF'_ulb'_ULF_URF_DRB'_DLB'_DLF'_DRB'_ULF_DLF_ULF'_ulb'_DLB_ULF_dlf'_DLB_URB'_ULB'_dlb'~UF~0"
  },
  {
   "name": "Two corners are missing",
-  "cube": "URF_DRF_dlb_ULF'_ulb'_ulf'_urf'_DLF'_ULB_urb'_urf_URB_drf'_drb'_ulf'_urf_drb_urf_DRB_dlb'_urb'_urf_dlb_drb_DLB'_ULB'_URB_DRB_DLF'_ULF~UF~0"
+  "cube": "DLF_ulb_urb_URF'_ulf_URF'_dlb_DRB_urb_DRF'_urb_dlf_drb'_DLF'_URB'_DLF_DRB_DLB'_DRF_ULB_drb_DLB_URF'_URB'_ULB_DLF_DLB_ULF'_DRF'_ulb~UF~0"
+ },
+ {
+  "name": "Only the stars",
+  "cube": "DRF'_URF_DRF_URF'_URB'_DRB_URB_DRB'_DRB'_DLB_DRB_DLB'_DLF'_DRF_DLF_DRF'_ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_DRB'_URB_DRB_URB'_ULB'_DLB_ULB_DLB'_URB'_ULB_URB_ULB'_DLB'_DRB_DLB_DRB'~BD~0"
  },
  {
   "name": "Another mixed cube",
-  "cube": "DRF_DLF_urf_drf_urb_dlf'_urb'_DLB_dlf_URB'_DLF_urf_DLF'_DRF_drb'_URF_DRB_DLF'_DRB_DRF_URB_ulf_urb_DRB'_dlf_ulb'_URB_DRF'_ulb_urf~UF~0"
+  "cube": "ulb_dlb'_URB_dlb'_DRB_DLB_URB'_dlb'_urb'_ulf'_ULB_DRB'_DLB'_URB'_dlb'_urb_dlb'_ULF'_URF'_dlb_URB'_DRB_ULB_drf'_DRB'_ulf_DLF_ulf'_ulb'_DRB~UF~0"
  }
 ]

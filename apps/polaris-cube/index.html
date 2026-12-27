@@ -43,6 +43,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 #where, #part { margin: 0; color: var(--muted); font-size: .95rem; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #where { margin-top: .4rem; }
 /* every line keeps its height, also when it is empty: the cube must not change its size or place from step to step */
 #guide h2 { margin: 0; height: 2.8rem; line-height: 2.8rem; border: 0; padding: 0; white-space: nowrap; } #guide h2.big { text-align: center; } #part { text-align: center; }
+#title .seq { color: var(--muted); font-weight: 500; } #title .now { color: var(--fg); } #title.four { font-size: clamp(.8rem, 4vw, 1rem); white-space: nowrap; } html[lang=he] #title.four { font-size: clamp(.7rem, 3.8vw, 1rem); }
 #rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
 #rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
@@ -96,7 +97,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   <p class="notice" id="problem" hidden></p>
 
   <section id="begin">
-    <p class="lead">The app shows you each move of Step 1, the corners. The stars and the leaves come later.</p>
+    <p class="lead">The app shows you each move of Steps 1 and 2, the corners and the stars. The leaves come later.</p>
     <div id="ways">
       <button id="scramble" aria-label="Scramble a cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.6 9.8c1-1.6 2.2-2.8 3.9-2.8H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Scramble</span></button>
       <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready one</span></button>
@@ -118,7 +119,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 
   <section id="bank" hidden>
     <h2>Choose a cube</h2>
-    <p>From one missing corner to a mixed cube.</p>
+    <p>From one missing corner to a mixed cube. Some start with the stars.</p>
     <div id="list" class="list"></div>
     <div class="row"><button id="bankBack">Back</button></div>
   </section>
