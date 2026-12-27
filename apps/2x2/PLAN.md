@@ -18,6 +18,8 @@ Choice 1 in numbers (`tools/2x2/app/first_corner.py`, 900 random cubes, turns of
 
 **What the app must say, from the QA (2026-12-27):** when it takes a row that fits already, why, in the words of the page: "these two fit already: the same colour in front". And in Step 2b with two in their places: "turn on", as the page says, because a reader expects to stop at two.
 
+**The first corner can be anywhere,** so the whole cube may have to turn sideways: `z` and `z'` (and `x`, `x'`). The guide has no letter for these, it says "turn the whole cube". So the app always says with the letter what happens: "Turn the whole cube, z: like F, so the left face comes to the top."
+
 **Always white first,** also in Advanced: the guide's words are for white. The 3x3 app's start from another colour that is done already isn't taken over.
 
 ## Beginner and Advanced

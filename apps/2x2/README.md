@@ -1,0 +1,37 @@
+# Beginner 2x2: guided
+
+A web page: a scrambled or a ready 2x2 (six photos come with #174), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI. How and why: `PLAN.md`. Begun as a copy of [`apps/beginner-3x3`](../beginner-3x3/README.md): what isn't told here is as it is there.
+
+| File | What it does |
+| --- | --- |
+| `src/engine.js` | **the solution**: the guide's three steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
+| `src/page.js`, `src/recipe.js` | read the 8 cases from the guide's page (its `data-case` marks: `tools/2x2/marks.py`); a check fails when the words of a step change |
+| `src/cube.js`, `src/legal.js` | the cube of 24 squares; can this cube be, and if not, why |
+| `src/guide.js`, `src/way.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced"; the change from one to the other |
+| `src/arrows.js` | the arrows before the first turn: what it will do |
+| `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
+| `src/app.js`, `src/voice.js`, `src/pace.js`, `src/lasting.js` | the page, the voice, all times of the guiding, the last cube on the private Claude page |
+| `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
+| `src/version.js`, `src/notes.js` | the version x.y, and its line in the menu |
+| `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`), together with all 8 cases |
+| `src/photos.js`, `src/assemble.js` | not built yet (#174): the two buttons for photos are hidden |
+| `voice/` | no clips yet (#175): every sentence is a subtitle |
+
+**Other than in the 3x3 app:** there is no middle square, so no face has a name of its own and the app never says "the red face". Both ways have the same moves. It always starts from white; Advanced goes on from a white layer that is done. How the cube is held at the start doesn't matter: the first step turns it, and shows and says that.
+
+## The tests
+
+| Command, in this folder | What it checks |
+| --- | --- |
+| `node test/page.mjs` | the guide has the 8 cases and the words that the app follows |
+| `python3 test/cube_model.py` | the cube turns like the guide's model |
+| `python3 test/stress.py NAME 900`, and `broken` | the solution finishes random cubes, a referee looks after every case; spoiled pages are all caught |
+| `python3 ../../tools/2x2/qa/all_positions.py` | the solution finishes every possible 2x2 |
+| `node test/script.mjs 300` | the steps for the reader: every sentence true at its moment, outlines, arrows, change of way, "I'm lost" |
+| `node test/hebrew.mjs`, `node build/bank.mjs check` | nothing is left in English; the ready cubes |
+| `node test/browser.cjs -` (`PART=1`, `2`, `3` at the same time) | the page on a phone: everything on one screen, Pause, reload, small and big screens |
+| `node test/look.cjs DIR [he]`, then `python3 test/sheet.py DIR OUT.png` | pictures of every kind of page, to look at |
+
+The browser tests need `NODE_PATH=$(npm root -g)`.
+
+**One cube to read:** `node test/solve.mjs 7` prints JSON: the start, what the engine answers, and for `beginner` and `advanced` every page with its sentences, outlines and moves. `node test/show.mjs beginner 7` is the same as short text. All sentences: `node build/voice_list.mjs | cut -f2`.

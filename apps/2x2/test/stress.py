@@ -219,7 +219,7 @@ ENGINE = [                                                      # the solution i
     ("1a: the shortest row, not the longest", put("Math.max(...all.map", "Math.min(...all.map")),
     ("1a: held a quarter turn wrong", put("moves: [tilt, turn('y', n)]", "moves: [tilt, turn('y', n + 1)]")),
     ("1b: any other white corner is next", put("p.includes('W') && p.includes(front)", "p.includes('W')")),
-    ("1b: after taking down, any done corner at the front left", put("&& !done.includes(name(p)));", ");")),
+    ("1b: after taking down, any done corner at the front left", put("&& !done.includes(name(p))), about", "), about")),
     ("1b: D the wrong way", put("(layer, layer === 'D' ? 4 - n : n)", "(layer, n)")),
     ("2: a corner with one colour the same counts", put("name(at).replace('Y', '') === name(LOW[k]).replace('W', '')", "[...name(at)].some(c => name(LOW[k]).includes(c))")),
     ("2: two in their places is a stop", put("right.length === 1", "right.length === 1 || right.length === 2")),

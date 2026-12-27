@@ -49,7 +49,8 @@ export function next(step, cases, see, mine = null) {
     // "The next one is the other corner with white and that colour"
     if (!piece) piece = PLACES.map(name).find(p => p !== name('UFL') && p.includes('W') && p.includes(front));
     if (!piece) return { do: 'none' };
-    const at = find(piece), about = { piece, at, to: 'UFR', mine: { done, piece } };
+    // n: "until a done corner is at the top front left and the corner beside it, at the top front right, isn't done": how many turns that is; TOP[n] is the open place
+    const at = find(piece), n = TOP.findIndex((p, k) => done.includes(name(TOP[(k + 3) % 4])) && !done.includes(name(p))), about = { piece, at, to: TOP[n], mine: { done, piece } };
     // "white on top and the front stickers matching? Then it is done"; "Then the next one: turn the whole cube, y"
     if (done.includes(name('UFL')) && at === 'UFR' && see(at, 'U') === 'W' && see(at, 'F') === front) {
       const now = { ...about, already: !mine?.piece, mine: { done: [...done, piece] } };
@@ -57,8 +58,6 @@ export function next(step, cases, see, mine = null) {
     }
     // "On top, but wrong": to the top front right, and down
     if (at[0] === 'U') return at === 'UFR' ? play(rule('corner-out', 'UFR'), about) : hold(TOP.indexOf(at), { ...about, out: true });
-    // "until a done corner is at the top front left and the corner beside it, at the top front right, isn't done"
-    const n = TOP.findIndex((p, k) => done.includes(name(TOP[(k + 3) % 4])) && !done.includes(name(p)));
     if (n) return hold(n, { ...about, back: true });
     if (at !== 'DFR') return { do: 'set', moves: bring('D', LOW.indexOf(at)), ...about };
     return play(rule('corner-in', 'DFR'), about);
