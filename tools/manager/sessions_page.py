@@ -62,7 +62,7 @@ TODO = [
     ("Send seven photos of the 2x2", "Six of the scrambled cube, one of each side; one of the solved cube from a corner. Daylight, on a table that isn't white.", ""),
     ("Review the apps", "Skewb and bandaged 2.16. The 3x3 gets a new version soon.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Archive four old sessions", "The old \"2x2 video\", \"Bandaged   app\" and \"bandaged guide\", and the empty \"New session\".", ""),
+    ("Archive three old sessions", "The old \"Bandaged   app\" and \"bandaged guide\", and the empty \"New session\".", ""),
     ("Answer three questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
