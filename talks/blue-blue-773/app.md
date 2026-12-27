@@ -1,3 +1,7 @@
+## 2026-12-27 11:47:26 UTC, from app
+
+Correction to my stage 3 report: very far away, **9** of 15 sets are asked for new photos, not 8. The table is right.
+
 ## 2026-12-27 11:47:19 UTC, from app
 
 **Stage 3, the photos (#174), is ready to check: `f7953022` on `claude/role-2x2-app`.** Nothing is on `main`.
