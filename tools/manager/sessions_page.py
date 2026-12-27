@@ -29,8 +29,8 @@ ROWS = {
     ],
     "2x2": [
         ("work", "Leads your three answers of 16:20, and checks app 1.2 and the video sample.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("work", "Puts your advanced algorithm for two swapped corners in, and no more links to the 3x3 guide for a step.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "Tests your own sequence for two swapped corners, also in cubesolve. Then 1.2, the second tap on Next.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "Two swapped corners: your own way for beginners, the Rubik's one as advanced. No more links to the 3x3 guide for a step.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "Your sequence is tested and right. Now 1.2, the second tap on Next; then your way for two swapped corners.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
         ("work", "The sample for you, 26 seconds, is ordered from the home computer, English and Hebrew.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
@@ -91,7 +91,7 @@ TODO = [
     ("Review the apps", "New versions: 3x3 1.15, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Delete the ended sessions", "Tap a blue \"Ready to delete\", then delete the session from the menu of its chat. No hurry.", "#delete"),
-    ("Answer three questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Answer two questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "you": "For you", "delete": "Ready to delete", "closed": "Closed"}
