@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polaris Cube: the app</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A live Polaris Cube on your phone.">
+<link rel="icon" href="../../guides/polaris-cube/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../guides/assets/style.css">
+<style>
+/* The looks of the app. In the page itself, not in a file of their own: a phone keeps each file for 10 minutes, and a new page with old looks has no buttons (issue 45). */
+[hidden] { display: none !important; }
+main { max-width: 640px; padding-top: .3rem; }      /* no empty strip above the first line, on any screen (#128) */
+.crumb { display: flex; justify-content: space-between; align-items: center; }
+#menuBtn { width: 44px; height: 44px; margin: -.5rem 0; margin-inline-start: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: inline-grid; place-items: center; vertical-align: middle; }
+.home { white-space: nowrap; display: inline-flex; align-items: center; position: relative; } #version { margin-inline-start: 0; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
+.early { animation: early 1s ease-in-out infinite alternate; } @keyframes early { to { opacity: .4; } }
+.notice { color: #c0261f; font-weight: 600; } @media (prefers-color-scheme: dark) { .notice { color: #ff8b85; } }
+#play { display: grid; gap: .5rem; margin-top: .4rem; }
+#cube { display: block; width: 100%; height: clamp(170px, calc(100vh - 21rem), 420px); height: clamp(170px, calc(100svh - 21rem), 420px); touch-action: none; cursor: grab; }      /* its place is there before the cube, so nothing jumps; the buttons fit under it on one screen */
+#say { margin: 0; min-height: 2.9em; text-align: center; text-wrap: balance; font-size: .95rem; line-height: 1.45; } #say.look { animation: look .35s ease-in-out 4 alternate; } @keyframes look { to { color: var(--accent); transform: scale(1.04); } }
+#buttons { display: grid; gap: .5rem; } #buttons > div { display: flex; gap: .5rem; } #buttons > div > * { flex: 1 1 0; min-width: 0; }
+#buttons button { font: inherit; font-size: .95rem; line-height: 1.2; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .3rem .4rem; min-height: 46px; cursor: pointer; touch-action: manipulation; } #buttons button:disabled, #buttons [aria-disabled=true] { opacity: .4; cursor: default; } #buttons button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#buttons #all { flex: 2.4 1 0; } @media (max-width: 359px) { #buttons #all { flex-grow: 3.2; font-size: .88rem; padding-inline: .2rem; } }      /* its words stay on two lines */ #buttons .go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; } @media (prefers-color-scheme: dark) { #buttons .go { color: #14181f; } }
+.pair { display: grid; grid-template-columns: 48px 1fr 1fr; gap: .15rem .3rem; } .pair canvas { width: 48px; height: 48px; } .pair b { color: var(--fg); } .pair span { grid-column: 1 / 4; white-space: nowrap; text-align: center; font-size: .8rem; line-height: 1.3; color: var(--muted); } #buttons svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
+h1 { font-size: 1.25rem; margin: 0; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+@media (orientation: landscape) and (max-height: 560px) { main { max-width: 900px; } #play { grid-template-columns: 1fr 1fr; align-items: center; } #cube { height: calc(100vh - 7rem); height: calc(100svh - 7rem); grid-row: 1 / 3; } #say { align-self: end; } #buttons { align-self: start; } }
+.flag { display: inline-block; background: #c0261f; color: #fff; font-size: .8rem; font-weight: 700; border-radius: 6px; padding: .15rem .5rem; }
+</style>
+<script>
+// A tap before the app has started counts too (issue 79): it is remembered from the first moment, the button shows it, and it is done when the app is there. Also when the page opens itself again after an update.
+function early(e) { const b = e.target.closest('button'); if (!b || !b.id) return; document.querySelectorAll('.early').forEach(o => o.classList.remove('early')); b.classList.add('early'); early.id = b.id; }
+early.id = ''; early.before = history.state && history.state.tap || ''; document.addEventListener('click', early);
+</script>
+</head>
+<body>
+<main>
+  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span></div>
+  <h1 id="name">Polaris Cube <span class="flag">Under construction</span></h1>
+  <p class="notice" id="problem" hidden></p>
+  <div id="play">
+    <canvas id="cube" role="img" aria-label="The Polaris Cube. Tap a corner to choose it."></canvas>
+    <p id="say" aria-live="polite">&nbsp;<br>&nbsp;</p>
+    <div id="buttons">
+      <div><button id="all" type="button">Twist every corner half a click</button><button id="left" type="button" aria-label="Turn the whole cube to the left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="right" type="button" aria-label="Turn the whole cube to the right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div><div class="pair"><span><b>Turn</b>: half the puzzle</span><canvas id="turnShown" role="img" aria-label="Half the puzzle moves, the rest stays"></canvas><button id="turnBack" type="button" aria-label="Turn anticlockwise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v5h5M5.5 9a8 8 0 1 1-1 5"/></svg></button><button id="turn" type="button" aria-label="Turn clockwise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v5h-5M18.5 9a8 8 0 1 0 1 5"/></svg></button></div><div class="pair"><span><b>Twist</b>: one corner</span><canvas id="twistShown" role="img" aria-label="One corner moves, the rest stays"></canvas><button id="twistBack" type="button" aria-label="Twist anticlockwise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v5h5M5.5 9a8 8 0 1 1-1 5"/></svg></button><button id="twist" type="button" aria-label="Twist clockwise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v5h-5M18.5 9a8 8 0 1 0 1 5"/></svg></button></div></div>
+      <div><button id="undo" type="button">Undo</button><button id="scramble" type="button">Scramble</button><button id="reset" type="button">Reset</button></div>
+    </div>
+  </div>
+</main>
+<script type="module">
+// A browser may keep each file for 10 minutes: after an update a page of new and old files doesn't work. So first ask for the newest of each (one that hasn't changed isn't sent again).
+const text = (f, cache) => fetch(f, { cache }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }), seen = new Set();
+const newest = async f => { if (seen.has(f)) return; seen.add(f); const t = await text(f, 'no-cache'); await Promise.all([...t.matchAll(/ from '(\.[^']+\.js)'/g)].map(m => newest(new URL(m[1], new URL(f, location.href)).href))); };      // its own files and those of apps/shared
+const changed = async f => { const was = await text(f, 'force-cache'); return was !== await text(f, 'no-cache'); };      // this page itself, with its looks: it is here already, so open it again
+try {
+  const [again] = await Promise.race([Promise.all([changed(location.href.split('#')[0]), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
+  if (again && !history.state?.again) { history.replaceState({ again: true, tap: early.id }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
+} catch { /* no connection: go on with what there is */ }
+await import('./src/app.js');
+document.removeEventListener('click', early); const tapped = document.getElementById(early.id || early.before); document.querySelectorAll('.early').forEach(b => b.classList.remove('early')); tapped?.click();
+</script>
+</body>
+</html>

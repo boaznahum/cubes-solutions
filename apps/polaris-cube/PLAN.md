@@ -1,0 +1,36 @@
+# Polaris Cube: the app (#154)
+
+**First part: the Polaris as a live cube to turn, "Under construction".** Then the guide's steps, their words and the voice, when Boaz has approved them. Not before: guiding from a scrambled cube, photos.
+
+| Part | State |
+| --- | --- |
+| Shape, colours, lamps, sequences and texts from the guide's files (`build/from_guide.py`) | done, from `real3d.py` of da0951c6 |
+| The live drawing (`src/render.js`), beside Blender's pictures (`test/look.cjs`) | done |
+| The page: menu, "About" (its photos sentence goes with #180, later), the cube and its buttons, a finger turns the whole cube | done |
+| What the buttons do (`src/live.js`): turns, twists, undo, reset, scramble; every tap is played | done |
+| The motion, only in `step()` of `src/cube.js` | as in the draft clip; **may change** |
+| A solver for tests only (`test/solver.py`), and every position against `model.py` (`test/states.py`) | done |
+| The sequences with <<, Next, >> (`src/player.js`) | the buttons' logic is done; waits for the guide |
+
+**On `main` only after the QA's word.** What isn't there yet has no button.
+
+**What the app itself assumes about the puzzle:** there are stars, corners and leaves (6, 8, 24); the pieces of one kind have the same shape; the half click is 60 degrees and a click 120 (`step()` in `src/cube.js`); all 8 corners are twisted before a turn; a dark ball is in the middle. Everything else is read from the guide's and the clips' files, so a better model needs only `python3 build/from_guide.py --shape`.
+
+## Tests
+
+```
+node test/live.mjs; node test/player.mjs          # the buttons, without a page
+python3 test/solver.py                            # it solves every position
+python3 test/states.py [HOW_MANY] [SEED]          # each position after each move, against model.py
+python3 test/rests.py                             # the two sequences, against the clips' moves.py
+node test/page.cjs [OUT_DIR]                      # the page on phones
+node test/buttons.cjs 390 664 [OUT_DIR]           # the buttons and the finger, for each screen: 320 568, 375 547, 844 390 (minutes: without a graphics card the cube is drawn slowly)
+python3 build/from_guide.py --check               # is what the app has the newest?
+python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube beside Blender's pictures (pip install bpy shapely==2.2.0)
+python3 test/colours.py DIR OUT.png               # after these two: the colour of each star, to fit the light
+```
+
+Two things that look like faults and aren't:
+
+- Single dark dots along the hairline between a leaf and its corner, in a picture of 800 points or less: the hairline is thinner than a point there. The page draws at least 2 points for each of the screen's, and in twice the size they are gone.
+- `apps/shared/test/loader.cjs polaris-cube` stops with an error: it waits for the button `#choose`, which this app doesn't have yet.
