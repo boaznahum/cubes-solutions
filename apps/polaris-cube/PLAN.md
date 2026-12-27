@@ -26,4 +26,5 @@ python3 test/rests.py                             # the two sequences, against t
 node test/page.cjs [OUT_DIR]                      # the page on phones
 python3 build/from_guide.py --check               # is what the app has the newest?
 python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube beside Blender's pictures (pip install bpy shapely==2.2.0)
+python3 test/colours.py DIR OUT.png               # after these two: the colour of each star, to fit the light
 ```
