@@ -75,6 +75,8 @@ take|be)
   shift; anyway=; [ "${*: -1}" = --anyway ] && { anyway=1; set -- "${@:1:$#-1}"; }
   id=$(norm "$*"); load "$id" || { echo "There is no role \"$id\". All roles:"; list; exit 1; }
   [ "$id" = hw ] && [ -n "$session" ] && { echo "The role hw is only for Boaz's computer at home: there the skill video-server."; exit 1; }
+  has=$(mine); load "$id"
+  [ -n "$has" ] && [ "$has" != "$id" ] && { echo "Not taken: this session is $has already. One session, one role: open a new session for $id."; exit 1; }
   before=$(field session) old=$(field branch) state=$(field state)
   if [ -n "$before" ] && [ "$before" != "$session" ] && [[ $state != ready* ]] && [ -z "$anyway" ]; then
     echo "Not taken. session_$before has the role $id and isn't ready to end: $state."
