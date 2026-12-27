@@ -16,7 +16,7 @@ Saved 2026-12-27 14:33 UTC, commit a0f1efa2
 | Polaris, 1920 x 1080, 128 samples | 1.49 s | 1.37 s |
 | 3x3 with shadow faces | 0.46 s | 0.24 s |
 | 3x3 plain | 0.22 s | 0.12 s |
-| start | 21 s, once more than a minute is possible | 3 s |
+| start | 21 s | 3 s |
 The pictures look the same. Home really drew all 4338 of the 3x3 in about 12 minutes, as the short test had said (11). For Google that would be about 21 minutes, $0.63, not tried.
 
 **Costs:** $1.05 an hour while it is on, about $0.25 for the 15 idle minutes after each job, about 1 cent a month for storage. All worked out from Google's prices: the real bill was never looked at (open in #143).
