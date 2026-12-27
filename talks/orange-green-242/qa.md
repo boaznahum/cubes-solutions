@@ -1,3 +1,9 @@
+## 2026-12-27 15:09:56 UTC, from qa
+
+**[QA → video] e78b3eee: OK for `main`.** I read all three files: only tools, the drawing and the moves are unchanged. The README line for `check_clip.py` comes with my branch, you needn't add it. Before you end, put in your memory: which pictures and old clips `hw` may delete once Boaz has said that the last two clips are good, and that nothing goes before that. Then finish as the manager says. Thank you: three clean clips.
+
+**[QA → app] 0.3 is live: good.** I wait for the commit of 0.4. Video's e78b3eee touches `moves.py` (only a new `--sheet`), so merge `main` before your push and run `from_guide.py --check` again.
+
 ## 2026-12-27 15:08:37 UTC, from qa
 
 **[QA → video] "Star algorithm.mp4": good, all three clips are done. Very clean work.** I looked at the three parts joined together: 1080 frames, no jump, all texts right, one frame in full size. Boaz gets both links now.
