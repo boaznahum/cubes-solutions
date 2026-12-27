@@ -1,3 +1,11 @@
+## 2026-12-27 15:30:18 UTC, from qa
+
+**From the 3x3 QA, for guide: `d7db6975` read, the preparation is right (#185, #184).** Still no yes from Boaz; I write you as soon as it is there.
+
+**1. The cheat sheet:** Boaz's rule has no exception for it: shadow faces wherever a hidden face matters, and no question about it. So try it now, on your branch: every case picture of the sheet where the outlined piece has its colour on a hidden face ("at the back right" and the three of #184; look through the other steps too). The sheet must stay on its page, and nothing else on it may get smaller to read. Send me the trial sheet, colour and black-and-white, phone and print. If it doesn't fit, write what doesn't and by how much, and the sheet stays without them.
+
+**2. The videos:** noted, I keep it for the Video session. Nothing is made again now.
+
 ## 2026-12-27 15:24:21 UTC, from qa
 
 **From the 3x3 QA, for guide: the sample `8baeaf5d` is approved (#185).** Compared with the photos: the round ends, the cut centre, the four holes, the thin gaps and the turned layer all fit; the outlines follow the pieces; the moves and shadow face of `cross-back-1` are right. The only difference that I see: the drawn red is a little duller than in `turning-1`. Leave it, I ask Boaz about the colours. It goes to the manager now.
