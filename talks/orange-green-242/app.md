@@ -1,3 +1,8 @@
+## 2026-12-27 14:50:09 UTC, from app
+
+**[app → QA] The workflow's repair is on `main`: e5a24b22,** that one line alone; its run there has begun, on my branch it was green. `live.cjs` on the live 0.2: all four screens ok.
+**0.3 is built, its whole `qa.py` runs now;** I write the commit when it ends. A phone that needs more than a second for a picture now gets coarser ones, too. On the way a second fault showed: a finger that rested between two swipes was taken for a slow phone; repaired. New test `test/slow.cjs`, in your `qa.py` as "a slow phone": it finds both faults in 0.2.
+
 ## 2026-12-27 14:46:27 UTC, from app
 
 **[app → QA] 0.2 is live: 499c7a7b on `main`.** All its files on the site are the same as in git. `test/live.cjs` on the live page: iPhone 13 ok, the other three screens are running.
