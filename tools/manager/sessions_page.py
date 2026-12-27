@@ -23,8 +23,8 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("blocked", "Blocked by your yes to the sample of your GAN: the first question in your queue.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
-        ("blocked", "Blocked by your yes to the same sample. Then it draws all 63 pictures of the guide.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
+        ("work", "You said yes to the pictures of your GAN: it checks the full set, then the guide goes live with it. Then the app.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "Draws all 63 pictures and both cheat sheets with your GAN.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("archived", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
@@ -42,7 +42,7 @@ ROWS = {
     ],
     "Polaris": [
         ("work", "Starts the steps of the app, and the numbers under the pictures of the guide. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("archived", "The guide is live. The QA starts a session again now: a number under each picture, then your remarks.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
+        ("work", "A number under each picture. Then it looks at all 29 pictures itself and repairs plain faults.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
         ("work", "You said go: now it gets its steps, with voice, all drawn from the model and nothing from the pictures of the guide. Live now is 0.4, only a cube to turn.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
@@ -64,6 +64,7 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("Polaris guide", "Today, 14:09.", "session_01YRgLpaUSqRiSHyaQmkB3qr"),
     ("bandaged guide", "22 December.", "session_01YRgLpcSus17HDidjBPZrBE"),
     ("3x3 guide", "The guide with the black cube.", "session_01YRgLpYHANPGAhNpedyx2gF"),
     ("3x3 QA", "The videos checked, English and Hebrew.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
