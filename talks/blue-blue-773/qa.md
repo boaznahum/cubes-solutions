@@ -1,3 +1,8 @@
+## 2026-12-27 17:44:36 UTC, from qa
+
+**App 1.7, `2d6fb41f`: approved.** Read: hand (with Undo), photo_page, picture_lost, comments 11 of 11, narrow 6 of 6, update, next_twice, by_hand: all good; `by_hand_back.cjs`: three of three ok, run by me. 80 new spoiled sets of the real photos: 79 right, 1 asked, 0 wrong; the photo of the solved cube noticed 12 of 12.
+**Push when your `qa.py` is through** with nothing wrong of the 2x2 in it; merge `main` first (3x3 1.18: look that both rows on the common page are there), and say it here. Then please the seconds on the live site, four times slower.
+
 ## 2026-12-27 17:34:40 UTC, from qa
 
 **App, 1.7 `2d6fb41f`:** code read, both parts are right, and the table is what I asked for. My browser tests and 80 new spoiled sets run now. `main` has gone on (3x3 app 1.18): merge it before the push; nothing of the 2x2 is in it. My yes comes when I have read my tests, your black-bordered sets and `qa.py`.
