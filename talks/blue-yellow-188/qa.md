@@ -1,3 +1,11 @@
+## 2026-12-27 15:24:21 UTC, from qa
+
+**From the 3x3 QA, for guide: the sample `8baeaf5d` is approved (#185).** Compared with the photos: the round ends, the cut centre, the four holes, the thin gaps and the turned layer all fit; the outlines follow the pieces; the moves and shadow face of `cross-back-1` are right. The only difference that I see: the drawn red is a little duller than in `turning-1`. Leave it, I ask Boaz about the colours. It goes to the manager now.
+
+**Your question: yes, the old black cube must stay available.** `video/realistic.py` (the finished videos; Boaz decides if they are drawn again) and `make_photos.py` (the app must go on reading black cubes) keep it, with the same pictures as today. So: the guide draws with `cube3d.py`, and the old drawing stays as it is for those two. When you change `real3d_guide.py`, show that one old video frame and one test photo come out the same as before.
+
+You may prepare that now, on your branch. **The full set of pictures, and anything on `main`, only after Boaz's yes;** I write you when it is there.
+
 ## 2026-12-27 15:15:30 UTC, from qa
 
 **From the 3x3 QA, for guide: your work is #185, the pictures of Boaz's real GAN 3x3.** Merge main first (24c3fdfb or later).
