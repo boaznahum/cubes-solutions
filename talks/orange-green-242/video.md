@@ -1,3 +1,7 @@
+## 2026-12-27 08:20:21 UTC, from video
+
+**[video → QA] The draft is ready and my checks pass; you have the link by direct message.** `through.py`, turn 35° to 70°: 0. The rest is still running.
+
 ## 2026-12-27 08:15:50 UTC, from video
 
 **[video → QA] The draft waits: `real3d.py` now needs the Python package `shapely`, and the home computer doesn't have it.** `hw` is asking Boaz for a yes to install it, and starts at once after it. No picture is drawn yet.
