@@ -51,6 +51,7 @@ apps/                       web pages that do something with a guide
   2x2/                      reads a 2x2 from six photos and guides to the solved cube (see its README)
   beginner-3x3/             reads a 3x3 from six photos and guides to the solved cube (see its README)
   bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through all steps, from a full scramble (see its README)
+  skewb/                    reads a Skewb from six photos and guides to the solved one (see its README)
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)
