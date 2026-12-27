@@ -1,0 +1,27 @@
+"""A copy of the app that stands alone, to try it as a private artifact before it is on the site.   python3 build/preview.py OUTDIR
+The guide's steps and the site's style are packed in (a copy: it does not follow the guide)."""
+import os, shutil, sys  # noqa: E401
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GUIDES, OUT, SITE = os.path.join(APP, "../../guides"), os.path.abspath(sys.argv[1]), "https://boaznahum.github.io/cubes-solutions/guides/"
+os.makedirs(OUT, exist_ok=True)
+shutil.copytree(os.path.join(APP, "src"), os.path.join(OUT, "src"), dirs_exist_ok=True)
+shutil.copy(os.path.join(APP, "cubes.json"), OUT)
+shutil.copy(os.path.join(GUIDES, "assets/style.css"), os.path.join(OUT, "style.css"))
+
+
+def change(name, pairs):
+    s = open(os.path.join(APP, name), encoding="utf-8").read()
+    for a, b in pairs:
+        assert a in s, (name, a)
+        s = s.replace(a, b)
+    open(os.path.join(OUT, name), "w", encoding="utf-8").write(s)
+
+
+shutil.copy(os.path.join(GUIDES, "skewb/index.html"), os.path.join(OUT, "guide.txt"))
+change("index.html", [('<link rel="icon" href="../../guides/skewb/img/icon.svg" type="image/svg+xml">\n', '<meta name="claude:search" content="A phone page that scrambles a Skewb, or takes a ready one, and guides to the solved puzzle move by move, with a realistic drawn Skewb and subtitles, in English and Hebrew.">\n'),
+                      ("../../guides/assets/style.css", "style.css"), ("../../guides/", SITE)])
+# the private page is served whole, one version at a time: no loader that asks for the newest files
+page = os.path.join(OUT, "index.html"); text = open(page, encoding="utf-8").read(); i = text.index('<script type="module">'); j = text.index("</script>", i)
+open(page, "w", encoding="utf-8").write(text[:i] + '<script type="module" src="src/app.js">' + text[j:])
+change("src/app.js", [("fetch('../../guides/skewb/index.html'", "fetch('guide.txt'"), ("../../guides/", SITE)])
+print(sum(len(f) for _, _, f in os.walk(OUT)), "files in", OUT)

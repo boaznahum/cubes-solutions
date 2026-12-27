@@ -60,8 +60,12 @@ def repository(order):
         if git("checkout", "-q", "--force", "--detach", order["commit"]).returncode:
             raise No("could not check out the commit")
     home = os.path.join(COPY, "tools", order["guide"], "video")
-    if not all(os.path.isfile(os.path.join(home, f)) for f in ("realistic.py", order["part"] + ".txt")):
-        raise No("there is no such script")
+    def there(*files):
+        return all(os.path.isfile(os.path.join(home, f)) for f in files)
+    clip = re.fullmatch(r"[a-z][a-z0-9]*-([0-9]{2,4})-([0-9]{1,3})", order["part"])       # a clip of moves.py: name, width, samples
+    if not there("realistic.py", order["part"] + ".txt") and not (
+            clip and there("moves.py") and not there("realistic.py") and int(clip[1]) <= 1920 and int(clip[2]) <= 256):
+        raise No("there is no such script, or it asks for more than 1920 x 1080 and 256 samples")
     return home
 
 

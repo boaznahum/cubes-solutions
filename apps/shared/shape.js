@@ -1,4 +1,4 @@
-// Shapes in a photo, for photos.js and tiles.js.
+// Shapes in a photo: the four corners of a face, and any place on it. For every app (#140).
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
 
 /** -> (u, v), each 0..1 across the face: its place in the photo. q = corners: top left, top right, bottom right, bottom left. */
