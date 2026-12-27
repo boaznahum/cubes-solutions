@@ -2,8 +2,8 @@
 // Its words, looks and what it does are here; what belongs to one app comes in: menu({ version, guide, code, does: { en, he }, notes: [[version, English, Hebrew], newest first], hold }).
 // hold(true): it opens, the guiding waits as with Pause; hold(false): it is closed, the guiding goes on where it was, if it was going on before; hold(false, true): the reader left for the guide or the page with all apps: it stays on Pause, because Safari may keep this page and show it again. The phone's Back closes it. The language is the one of <html lang>.
 const TEXT = {
-  en: { menu: 'Menu', close: 'Close the menu', guide: 'The guide', apps: 'All apps', notes: 'Release notes', about: 'About', now: 'Current version', safe: 'Free, nothing to install, no sign-up. Your photos never leave your phone.', code: 'Its code, open to everyone' },
-  he: { menu: 'תפריט', close: 'סגירת התפריט', guide: 'המדריך', apps: 'כל האפליקציות', notes: 'מה חדש', about: 'על האפליקציה', now: 'הגרסה הנוכחית', safe: 'בחינם, בלי התקנה ובלי הרשמה. התמונות לא יוצאות מהטלפון.', code: 'הקוד, פתוח לכולם' },
+  en: { menu: 'Menu', close: 'Close the menu', guide: 'The guide', apps: 'All apps', notes: 'Release notes', about: 'About', now: 'Current version', safe: 'Free, nothing to install, no sign-up. Your photos never leave your phone.', code: 'Its code, open to everyone', made: 'Made by Boaz Nahum and Claude', ask: 'Questions or corrections: ' },
+  he: { menu: 'תפריט', close: 'סגירת התפריט', guide: 'המדריך', apps: 'כל האפליקציות', notes: 'מה חדש', about: 'על האפליקציה', now: 'הגרסה הנוכחית', safe: 'בחינם, בלי התקנה ובלי הרשמה. התמונות לא יוצאות מהטלפון.', code: 'הקוד, פתוח לכולם', made: 'נוצר על ידי בועז נחום ו-\u2066Claude\u2069', ask: 'שאלות או תיקונים: ' },
 };
 // The looks come with the code: an older page of the browser's store still gets them (#45). Only the closed button stands in the page's own looks too, so that nothing jumps at the start (test/menu.cjs compares them).
 const LOOKS = `
@@ -14,8 +14,9 @@ const LOOKS = `
 #menu .m-row { box-sizing: content-box; display: flex; flex: none; align-items: center; gap: 12px; min-height: 50px; margin: 0; padding: 0 16px; border: 0; border-radius: 0; background: none; font: inherit; font-weight: 600; text-align: start; color: var(--fg); text-decoration: none; cursor: pointer; } #menu .m-row ~ .m-row { border-top: 1px solid var(--line); } #menu .m-row:focus-visible { outline-offset: -3px; }
 #menu .m-row svg:first-child { color: var(--accent); flex: none; } #menu .m-row .m-end { margin-inline-start: auto; color: var(--muted); } [dir=rtl] #menu .m-go { transform: scaleX(-1); }
 #menu .m-in { flex: none; padding: 0 16px 14px; } #menu .now { color: var(--muted); font-size: .9rem; margin: 0 0 6px; } #menu ul { list-style: none; margin: 0; padding: 0; } #menu li { display: flex; gap: 10px; margin: 0; line-height: 1.75; } #menu li b { flex: none; width: 2.1em; color: var(--muted); font-weight: 600; } #menu li:first-child, #menu li:first-child b { font-weight: 700; color: var(--fg); }
-#menu .m-in p { margin: 0 0 8px; line-height: 1.45; } #menu .m-in p:last-child { margin: 0; }
+#menu .m-in p { margin: 0 0 8px; line-height: 1.45; } #menu .m-in p:last-child { margin: 0; } #menu .made { font-weight: 600; } #menu .ask a { display: inline-block; }
 @media (max-width: 374px) { #menu { inset-inline: 6px; } #menu .m-row, #menu .m-in { padding-inline: 12px; } #menu li { gap: 6px; font-size: .95rem; } #menu .m-row { min-height: 46px; } }`;
+const MAIL = 'boaznahum2@gmail.com';      // the contact line of the guides (HOW-TO-MAKE-A-GUIDE.md)
 const SVG = 'http://www.w3.org/2000/svg', BARS = 'M4 7h16M4 12h16M4 17h16', CROSS = 'M6 6l12 12M18 6L6 18', DOWN = 'M6 9l6 6 6-6', UP = 'M6 15l6-6 6 6';
 const APPS = 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', BOOK = 'M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13', STAR = 'M12 3l2.6 5.8 6.2.7-4.6 4.2 1.3 6.2L12 16.7l-5.5 3.2 1.3-6.2L3.2 9.5l6.2-.7z', INFO = 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5M12 7.5v.1';
 const make = (name, more = {}, ...inside) => { const e = document.createElement(name); for (const [k, v] of Object.entries(more)) k === 'class' ? (e.className = v) : k in e ? (e[k] = v) : e.setAttribute(k, v); e.append(...inside); return e; };
@@ -33,7 +34,7 @@ export function menu({ version, guide, code, does, notes, hold = () => {} }) {
     const link = (name, d, href) => make('a', { class: 'm-row', href, onclick: go }, icon(d), make('span', {}, w[name]), icon('M9 6l6 6-6 6', 'm-end m-go'));
     panel.replaceChildren(link('guide', BOOK, guide), link('apps', APPS, '../'),
       fold('notes', STAR), ...(part === 'notes' ? [make('div', { class: 'm-in' }, make('p', { class: 'now' }, w.now + ': ', make('bdi', {}, version)), make('ul', {}, ...notes.map(n => make('li', {}, make('b', {}, n[0]), make('span', {}, n[he ? 2 : 1])))))] : []),
-      fold('about', INFO), ...(part === 'about' ? [make('div', { class: 'm-in' }, make('p', {}, does[he ? 'he' : 'en']), make('p', {}, w.safe), make('p', {}, make('a', { href: code }, w.code)))] : []));
+      fold('about', INFO), ...(part === 'about' ? [make('div', { class: 'm-in' }, make('p', { class: 'made' }, w.made), make('p', {}, does[he ? 'he' : 'en']), make('p', {}, w.safe), make('p', {}, make('a', { href: code }, w.code)), make('p', { class: 'ask' }, w.ask, make('a', { href: 'mailto:' + MAIL, dir: 'ltr' }, MAIL)))] : []));
   };
   const open = () => {
     if (panel) return; part = ''; shade = make('div', { id: 'menuShade', onclick: leave }); panel = make('div', { id: 'menu' }); fill(); document.body.append(shade, panel); home.classList.add('open'); label(); hold(true);
