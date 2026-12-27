@@ -9,10 +9,12 @@ import html
 import json
 import sys
 
-STAMP = "27 December, 16:12"
+STAMP = "27 December, 16:14"
 CHAT = "https://claude.ai/code/"
+SITE = "https://boaznahum.github.io/cubes-solutions/"
 
-# cube: (QA, Guide, App, Video), each one (state, what it does now, session id)
+# cube: (QA, Guide, App, Video), each one (state, what it does now, session id); "you" also needs the page that Boaz
+# must open: a "For you" is always a link to it (Boaz, 2026-12-27)
 ROWS = {
     "3x3": [
         ("work", "Tests app 1.15 and checks the finished videos, one part after the other. Part 1 is checked.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
@@ -21,27 +23,27 @@ ROWS = {
         ("work", "Makes the seven parts and the full video, English and Hebrew.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "Tests app 1.2 and reads the video scripts.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "Tests app 1.2 and checks the video sample.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("closed", "The guide is live with your cube. Starts again when you send the photo for the top.", ""),
-        ("work", "Finishes 1.2, the second tap on Next. After that: reading photos of your cube.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "Has ordered the sample for you, 25 seconds.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "Makes 1.2 quicker after the second tap on Next. After that: reading photos of your cube.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "The sample for you, 26 seconds, is ordered from the home computer, English and Hebrew.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
-        ("work", "Checks app 1.12 on the live site.", "session_01YRgLpYZcpupFi5uwpVvawu"),
+        ("wait", "App 1.12 is live and tested by its session. The QA's last look comes next.", "session_01YRgLpYZcpupFi5uwpVvawu"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("wait", "Has just put 1.12 on the site: the second tap on Next. Waits for the QA's check.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
+        ("wait", "1.12 is live: the second tap on Next. Nothing open.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
         ("closed", "No videos ordered yet.", ""),
     ],
     "Polaris": [
         ("work", "Leads the three clips and checks them.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("you", "The guide is live. Waits for your review.", "session_01YRgLpaUSqRiSHyaQmkB3qr"),
-        ("you", "The first part is live. Builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7"),
+        ("you", "The guide is live. Waits for your review.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
+        ("you", "The first part is live. Builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("work", "Makes sure that no piece goes through another, then orders the three clips.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
         ("wait", "Nothing in work. The second tap on Next is tested and works.", "session_01YRgLpbDZumUfWytRPKunMB"),
         ("closed", "The guide is live, with new parts for your review.", ""),
-        ("you", "App 2.16 is live. Waits for your review.", "session_01YRgLpYUVFd5ExuJeF22k3a"),
+        ("you", "App 2.16 is live. Waits for your review.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
 }
@@ -54,9 +56,9 @@ OTHERS = [
 ]
 
 TODO = [
-    ("Review the Polaris guide", "Best: solve the corners once by hand, only from the text of Step 1.", "https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/"),
+    ("Review the Polaris guide", "Best: solve the corners once by hand, only from the text of Step 1.", SITE + "guides/polaris-cube/"),
     ("Send seven photos of the 2x2", "Six of the scrambled cube, one of each side; one of the solved cube from a corner. Daylight, on a table that isn't white.", ""),
-    ("Review the apps", "Skewb and bandaged 2.16. The 3x3 gets a new version soon.", "https://boaznahum.github.io/cubes-solutions/apps/"),
+    ("Review the apps", "Skewb and bandaged 2.16. The 3x3 gets a new version soon.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Archive four old sessions", "The old \"2x2 video\", \"Bandaged   app\" and \"bandaged guide\", and the empty \"New session\".", ""),
     ("Answer three questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
@@ -67,21 +69,25 @@ ROLES = ("QA", "Guide", "App", "Video")
 e = html.escape
 
 
-def sticker(state, role, cube, sid):
+def sticker(role, cube, state, text, sid, url=""):
     inner = f"<b>{role}</b><span>{WORD[state]}</span>"
-    return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, open the chat">{inner}</a>'
-            if sid else f'<div class="s {state}">{inner}</div>')
+    to = url or (sid and CHAT + sid)
+    does = "open what waits for you" if url else "open the chat"
+    return (f'<a class="s {state}" href="{to}" aria-label="{e(cube)} {role}: {WORD[state]}, {does}">{inner}</a>'
+            if to else f'<div class="s {state}">{inner}</div>')
 
 
-def row(name, state, text, sid):
-    link = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid else ""
-    return f'<li><span class="tag {state}">{WORD[state]}</span><h3>{e(name)}</h3><p>{e(text)}</p>{link}</li>'
+def row(name, state, text, sid, url=""):
+    assert url or state != "you", f"{name}: a 'For you' needs its link"
+    tag = f'<a class="tag {state}" href="{url}">{WORD[state]}</a>' if url else f'<span class="tag {state}">{WORD[state]}</span>'
+    chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid else ""
+    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}</p>{chat}</li>'
 
 
 def page():
     every = [x[0] for r in ROWS.values() for x in r] + [o[1] for o in OTHERS]
     n = {s: every.count(s) for s in WORD}
-    board = "".join(f"<h3>{e(c)}</h3><div class='four'>{''.join(sticker(s, r, c, i) for r, (s, _, i) in zip(ROLES, cells))}</div>"
+    board = "".join(f"<h3>{e(c)}</h3><div class='four'>{''.join(sticker(r, c, *cell) for r, cell in zip(ROLES, cells))}</div>"
                     for c, cells in ROWS.items())
     lists = "".join(f"<section><h2>{e(c)}</h2><ul>{''.join(row(r, *cell) for r, cell in zip(ROLES, cells))}</ul></section>"
                     for c, cells in ROWS.items())
@@ -117,10 +123,11 @@ main{{padding-top:32px;padding-bottom:48px;display:grid;grid-template-columns:re
 main li{{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}}
 main li p{{grid-column:1/-1;color:var(--soft)}}
 .tag{{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:500}}
+a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;padding:0 12px;color:#fff}}
 .open{{grid-column:3;grid-row:1;color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-size:15px}}
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} wait, {n['you']} need you, {n['closed']} are closed. Tap a sticker to open its chat. This page doesn't change by itself: ask the manager for a new one.</p></header>
+<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} wait, {n['you']} need you, {n['closed']} are closed. Tap a red sticker to open what waits for you, any other to open its chat. This page doesn't change by itself: ask the manager for a new one.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
 <main>{lists}</main>
