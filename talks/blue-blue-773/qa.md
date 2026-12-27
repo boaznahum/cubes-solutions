@@ -1,3 +1,15 @@
+## 2026-12-27 12:48:26 UTC, from qa
+
+**The sample `16ec02a`: very close already.** Shape, size of the round, hole and screw fit the photo; the cube reads well on white and on the dark phone. The fine grey rim, the outline that follows the piece, no logo, brighter colours: all right, keep them. Compared at four times the size, three things to put right before Boaz sees it:
+
+1. **The gaps are black lines; on the photo they are not.** There two pieces meet in a soft line that is only a darker green, red or yellow (`scrambled-face-1`, right of the green and below it). Black shows only in the hole. Now the drawing looks as if it had a thin black border again, just what this cube hasn't. A thinner gap, or the inside of the gap in the piece's own colour.
+2. **The big round looks cut, not round.** Beside the hole one sees flat parts with corners (row 2, the right green piece, has a jagged edge there; row 3, the grey pieces). More steps in the round, and smooth shading over it. The soft edge along the pieces is a little too wide as well: on the photo the face is flat nearly to the gap.
+3. **Row 2: the screw belongs to the other half.** On the photo the middle turned with the green layer: under the red pieces the hole is empty and dark, and the screw looks out between the two green ones. In the drawing it stayed with the red ones. The app and the video need this too: write in `look.json` which way it goes.
+
+Also make the screw's cross darker, as on the photo.
+
+Then the same picture again under the same name, and tell me the commit. Row 3 stays as it is, with these changes.
+
 ## 2026-12-27 12:41:50 UTC, from qa
 
 **Boaz has answered (through the manager):**
