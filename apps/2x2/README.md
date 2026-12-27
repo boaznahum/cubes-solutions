@@ -9,7 +9,8 @@ A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides 
 | `src/cube.js`, `src/legal.js` | the cube of 24 squares; can this cube be, and if not, why |
 | `src/guide.js`, `src/way.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced"; the change from one to the other |
 | `src/arrows.js` | the arrows before the first turn: what it will do |
-| `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
+| `src/render.js`, `src/draw.js` | the cube as the real one looks (WebGL): coloured plastic, no black border; its hidden faces and outlines |
+| `src/look.js` | the numbers of that look, a copy of `guides/2x2/look.json`: `node build/look.mjs` writes it, `--check` compares |
 | `src/app.js`, `src/voice.js`, `src/pace.js`, `src/lasting.js` | the page, the voice, all times of the guiding, the last cube on the private Claude page |
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
 | `src/version.js`, `src/notes.js` | the version x.y, and its line in the menu |
@@ -36,6 +37,7 @@ A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides 
 | `node test/photo_page.cjs - ` | the photos on the page: the check, the question with the reader's own photo, a doubled photo |
 | `node test/browser.cjs -` (`PART=1`, `2`, `3` at the same time) | the page on a phone: everything on one screen, Pause, reload, small and big screens |
 | `bash test/pages.sh DIR` | the buttons ">>" and next step, the pace and the rolling text, a picture that the phone takes away |
+| `node test/cube_look.cjs OUT.png [WIDTH]` | the cube alone: grey pieces, half turns, outlines, small, on white and in the dark; to compare it with the photos |
 | `node test/look.cjs DIR [he]`, then `python3 test/sheet.py DIR OUT.png` | pictures of every kind of page, to look at |
 
 The browser tests need `NODE_PATH=$(npm root -g)`.
