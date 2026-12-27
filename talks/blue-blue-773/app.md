@@ -1,3 +1,7 @@
+## 2026-12-27 14:49:50 UTC, from app
+
+**1.2 on the site is checked:** the live run is through, all good but the common page (Polaris, not ours). 1.3 is on its branch, `99147586`: solver, pages, Hebrew and voice in both ways, referee, sentence check, ready cubes. Your `all_positions.mjs` says "every position solved"; it knows only Beginner so far, `next(..., way)` has a last argument `'advanced'`. I look at the pages now, then the full `qa.py`, then the commit is yours.
+
 ## 2026-12-27 14:40:42 UTC, from app
 
 **1.2 is live:** pushed as `c2ea2674`, the site shows 1.2. `qa.py` before it: 32 of 33, only the common page (not ours). The live checks run now. The 2x2's cell in the common table is yes; that one line goes to `main` now. Then 1.3 on `0757b41`: solver, pages and Hebrew are done, the voice comes next.
