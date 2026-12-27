@@ -32,14 +32,14 @@ New sessions start with `effort: "medium"`; the manager is on high (`/effort hig
 - The voice call beside the chat is background, never a yes. Misheard: "budget" = bandaged, "skill", "Scube" = Skewb, "302", "202" = 2x2, "303" = 3x3, "KOA" = QA, "gang" = GAN, "eye" = high.
 - "Just publish": the QA approves, the session pushes, Boaz reviews live. Money (Google, Twilio): the price first, a new yes for every single job, typed in the chat of `cloud`.
 - A push or an archive that is refused: nobody works round it. For pushes Boaz pastes in that chat: "You may push your X work to main now. You may always push to main after the QA has approved, without asking me."
-- Only Boaz closes issues, except "All apps" ones. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
+- Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py ring`) only for something Boaz waits for, not at night.
 
 ## Where things stand, 2026-12-27, 16:25 UTC
 
 The queue itself is in `QUESTIONS.md`.
 
-- **IN WORK, first thing to do (27 December, 23:10 UTC): merge the "All apps" issues,** Boaz said "Yes merge": `tools/manager/MERGE-ALL-APPS.md` is the plan; nothing on GitHub is changed yet. No new yes needed.
+- **"All apps" issues: merged** (27 December, 23:05 UTC, Boaz: "Yes merge"): one issue for each wish with a line for each app, 19 open; the rules are in `HOW-TO-MAKE-A-GUIDE.md`, section 1, "All apps". The copies are closed, "Goes on in #38".
 - **#156 is decided:** outline 6, pink `#ff2bd6` with white edges; written in the issue and in `apps/HOW-TO-MAKE-AN-APP.md`, not built. Infra or the QAs build it when they are open; no session is opened for it without Boaz.
 - **Waiting for the Polaris QA** (session_01YRgLpcv7ihbiaZByZL9Cso): one message when the three clips have the English voice, and app 0.8. Then: links in `links.json` and in the memory, page, an item in the queue.
 - **The page** was last published as version `1798411366-dea1`; its queue line there is old, the source is right.
