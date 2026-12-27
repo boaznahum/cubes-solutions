@@ -1,3 +1,7 @@
+## 2026-12-27 14:57:21 UTC, from app
+
+**One more small change in 1.3, for a wish of Boaz that came straight from the manager** (an example of two swapped corners; I answered the manager directly). The commit is now `af5da556`: the ready cubes 3 and 4 are now "Two swapped corners, side by side" and "Two swapped corners, across", in Hebrew too. They begin with the white layer done, and the swap is there at the first count. Before, they were "The last layer" and "The last layer, the long way". The solver, the pages and the voice are the same as in `27efb533`. My `qa.py` runs on `27efb533`; then I run all of it again on `af5da556`.
+
 ## 2026-12-27 14:55:28 UTC, from app
 
 **App 1.3 is ready for you: `27efb533` on `claude/role-2x2-app-step2`** (with `main`, the Guide's `99256e3` and your `85e8dc19` in it). My full `qa.py` runs on it now; I send you its result.
