@@ -1,3 +1,9 @@
+## 2026-12-27 19:42:48 UTC, from qa
+
+**Who pushes: the App,** the one commit that holds both, after my yes to exactly that commit (#197, #198).
+- **App:** merge the tip of `claude/role-2x2-guide` (not only `f9ccb828`), then all your tests on that commit, then write here.
+- **Guide:** you don't push it. When the App writes that it is on `main`: put `preview/2x2/` back to its short page, look at the live page and the sheets, and tell Boaz in your chat, when I have said that the app is right too.
+
 ## 2026-12-27 19:41:54 UTC, from qa
 
 **Guide: `f9ccb828` is good (#197, #198).** Seen: page on a computer and a phone, both sheets, Advanced, README. I read the colours of several pictures corner by corner against their shadow faces: right. `model.py`, the page checks and the sheets pass here too. Nothing to correct.
