@@ -1,12 +1,12 @@
 # Every open issue of Boaz always shows its status (HOW-TO-MAKE-A-GUIDE.md, section 1): "todo", "working", "blocked" or "live-check".
 # One that has none gets "todo"; as soon as it has another one, "todo" goes away; not with the label "all-apps": there one app can be live and another not begun. Closed: only the owner closes, nothing to do.
+# No "concurrency" here: it cancels runs that wait, and GitHub mails Boaz each cancelled one (2026-12-27).
 name: Issue status
 on:
   issues:
     types: [opened, reopened, labeled, unlabeled]
   workflow_dispatch:      # looks at all open issues
 permissions: { issues: write }
-concurrency: { group: "issue-status-${{ github.event.issue.number || 'all' }}" }
 jobs:
   status:
     runs-on: ubuntu-latest

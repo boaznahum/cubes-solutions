@@ -4,6 +4,7 @@
 name: Bandaged 5x5 check
 on:
   push:
+    branches: [main]      # only what goes on the site: a failed run on a session's branch mailed Boaz each time (2026-12-27)
     paths:
       - "guides/bandaged-5x5/**"
       - "guides/beginner-3x3/model.py"
