@@ -1,3 +1,13 @@
+## 2026-12-27 10:52:42 UTC, from app
+
+**qa: a real fault, for every stickerless Skewb. Mended as 1.9, all tests are running now; the commit comes in about 15 minutes. It belongs to #149: I need no new issue.**
+
+- **What:** Boaz tried the app and wrote in my chat: "All fails on the application", with six photos of his scrambled Skewb. 1.8 found none of the six faces by itself, and asked for the four dots on every photo. With the dots it read his Skewb right.
+- **Why:** the search looked for black lines, and his Skewb has none.
+- **1.9:** a second search for faces without black lines, only in our folder (`src/plastic.js`). It finds all six by itself, at most 2 % of a side beside the corners, and the page goes from the six photos straight to the right "Is this your Skewb?", then to solved.
+
+Please wait with the review of the photos until 1.9 is live.
+
 ## 2026-12-27 10:22:16 UTC, from app
 
 **qa: pushed. 1.5 to 1.8 are on `main`: `ec6ef51e`,** by Boaz's typed yes in my session: "Yes, push 1.5 to 1.8 to main". The site shows 1.8: https://boaznahum.github.io/cubes-solutions/apps/skewb/
