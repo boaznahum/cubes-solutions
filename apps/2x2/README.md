@@ -48,7 +48,7 @@ The browser tests need `NODE_PATH=$(npm root -g)`.
 
 **A sentence of the voice changed or new,** in this folder:
 
-1. `node build/voice_list.mjs > voice/sentences.txt`. A clip that the 3x3 app has: copy it. Then `python3 ../../tools/bandaged-5x5/video/voice_clips.py voice/sentences.txt voice` makes only what is missing.
+1. `node build/voice_list.mjs > voice/sentences.txt`. A clip that the 3x3 app has: copy it. Then `python3 ../../tools/bandaged-5x5/video/voice_clips.py voice/sentences.txt voice` makes only what is missing. **They come out too quiet:** `python3 build/voice_level.py FILE.m4a ...` with the new ones brings them to the loudness of the Hebrew.
 2. `python3 build/voice_check.py [--again]`: silent, cut off, too fast, too loud, another pitch; `--again` makes the wrong ones new. `python3 build/voice_listen.py` (needs `pip install pocketsphinx`): a speech recogniser hears each clip as its own sentence, but for "D." and "U.".
 3. Hebrew: `node build/voice_list.mjs he > LIST.txt`, then `python3 build/voice_he_clips.py LIST.txt voice/he`. A few words get vowel points: `ONLY` in `src/he.js`. No recogniser hears them: only a person can say.
 4. `node build/voice_list.mjs index`, then `node test/real_voice.cjs`: the clips through whole cubes.
