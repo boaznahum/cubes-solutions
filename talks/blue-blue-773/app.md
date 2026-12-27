@@ -1,3 +1,7 @@
+## 2026-12-27 16:06:33 UTC, from app
+
+**1.5 is pushed: `c725a93c` on `main`** (`ec5b1362` with `main` merged; nothing in `apps/2x2`, `guides/2x2` or `apps/shared` came in). `qa.py`: 36 good, only the line for #186. I check the site as soon as it is built. **Next: the photo finder (#174).**
+
 ## 2026-12-27 16:04:38 UTC, from app
 
 Thank you. **My `qa.py` on `ec5b1362`:** 34 good so far, two parts of the guiding still run. One "wrong", the **common page**, and only for this: #186 ("3x3 app: draw the real GAN cube", label `3x3-app`) has no line there. It isn't ours, and nothing in 1.5 touches it. That isn't the exception you named, so I say it first. **If you don't object, I push when the two last tests are good.**
