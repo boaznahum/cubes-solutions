@@ -389,6 +389,21 @@ const TESTS = {
       return { bad: [...new Set(bad)], second, all: said.size }; });
     return [!bad.length && second > 0, bad.length ? `${bad.length} sentences with the wrong name: ${bad.slice(0, 6).join(' / ')}` : `${all} texts, "second layer" in ${second} of them, in both languages`];
   } },
+  122: { says: "step 1 says \"the other yellow edge comes home\" when two come home", test: async ({ page }) => {      // every ready cube, step 1: a sentence of one or of more yellow edges that come home is true; q21, the third cube, had the wrong one
+    const { execFileSync } = require('child_process'), root = require('path').join(__dirname, '..'), cubes = execFileSync('python3', ['build/bank.py', 'later', 'q21', '3', '0'], { cwd: root }), said = execFileSync('node', ['test/words1.mjs'], { cwd: root, input: cubes, encoding: 'utf8' }).trim().split('\n').pop();
+    return [/ 0 wrong/.test(said), said];
+  } },
+  168: { says: 'step 4, the line that explains orange and cyan is below the edge', test: async () => ran('lines_cut.cjs') },
+  79: { says: '3x3: in the first seconds on a slow connection a tap does nothing', test: async ({ page }) => {      // a new phone on a slow connection taps before the app is there: the tap counts, or the button is grey
+    const first = await page(), url = first.url().split('#')[0], b = first.context().browser(), WANT = { mine: 'library', choose: 'bank', scramble: 'mix', lang: 'he' };
+    const told = await Promise.all(Object.entries(WANT).flatMap(([id, want]) => [100, 1200].map(async wait => {
+      const c = await b.newContext(devices['iPhone 13']), p = await c.newPage(), cdp = await c.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 300, downloadThroughput: 600 * 125, uploadThroughput: 600 * 60 });
+      const t0 = Date.now(); await p.goto(url, { waitUntil: 'commit' }); await p.waitForSelector(`#${id}`); await p.waitForTimeout(wait); const early = !(await p.evaluate(i => document.getElementById(i).onclick, id)), off = await p.locator(`#${id}`).isDisabled(); if (!off) await p.evaluate(i => document.getElementById(i).click(), id);
+      const there = off || await p.waitForFunction(w => (w === 'he' ? document.documentElement.lang === 'he' : !document.getElementById(w).hidden), want, { timeout: 45000 }).then(() => Date.now() - t0, () => 0); await c.close(); return { id, wait, early, there };
+    }))), lost = told.filter(t => !t.there), early = told.filter(t => t.early).length;
+    return [!lost.length && early > 0, lost.length ? `lost: ${lost.map(t => `${t.id}, ${t.wait} ms after it was seen`).join('; ')}` : `${early} taps before the app was there, none lost`];
+  } },
+  139: { says: "photos with reflections, does the reader get the colours right?", test: async () => ran('shine_squares.mjs') },      // white light on some stickers; real photos: python3 test/photos.py DIR shine
   137: { says: "a menu at the top left: the guide, release notes, about", test: async ({ page }) => {      // the three lines are there, in both languages, on three screens; the newest note is this version, each note one line; the guiding waits while the menu is open, voice on and off, and goes on after it
     const wrong = [], view = (width, height) => ({ ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 1 }), step = p => p.evaluate(() => { const k = JSON.parse(localStorage['bandaged-step2']); return `${k.at}/${k.done || 0}`; }), now = p => p.evaluate(() => document.getElementById('subtitle').textContent.trim());
     await Promise.all([[390, 664, 0, 1], [320, 568, 1, 0], [320, 568, 0, 0], [844, 390, 0, 1]].map(async ([w, h, he, voice]) => {
@@ -396,7 +411,7 @@ const TESTS = {
       if (he) { await p.click('.crumb .lang'); await p.waitForTimeout(400); } await ready(p, 5); if (!voice) await p.click('#sound'); await p.waitForTimeout(500);
       const v = (await p.textContent('#version')).trim(); await p.click('#menuBtn'); await p.waitForTimeout(1200); const was = [await step(p), await now(p)], cube = () => p.evaluate(() => document.getElementById('cube').toDataURL()), pic = await cube(); await p.waitForTimeout(9000);      // the sentence that was begun may end
       const is = [await step(p), await now(p)]; if (is[0] !== was[0] || is[1] !== was[1]) wrong.push(`${at}the guiding goes on behind the open menu: ${was.join(' "')}" then ${is.join(' "')}"`); else if (await cube() !== pic) wrong.push(at + 'the cube moves behind the open menu');
-      const rows = await p.$$eval('#menu .m-row span', l => l.map(e => e.textContent)); if (rows.length !== 3) wrong.push(`${at}${rows.length} lines: ${rows}`); await p.click('#menu [data-part=notes]');
+      const rows = await p.$$eval('#menu .m-row span', l => l.map(e => e.textContent)); if (rows.length !== 4) wrong.push(`${at}${rows.length} lines: ${rows}`); await p.click('#menu [data-part=notes]');
       const notes = await p.$$eval('#menu li', l => l.map(e => [e.querySelector('b').textContent, e.querySelector('span').textContent, Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)), e.scrollWidth > e.clientWidth + 1])); if (!notes.length || !v.includes(notes[0][0])) wrong.push(`${at}the newest note is ${notes[0]}, the app is ${v}`); for (const n of notes) if (n[2] !== 1 || n[3]) wrong.push(`${at}"${n[1]}" is not one line`); if (he && notes.some(n => !/[א-ת]/.test(n[1]))) wrong.push(at + 'a note is not Hebrew');
       if (!(await p.getAttribute('#menu a.m-row', 'href')).includes('guides/bandaged-5x5')) wrong.push(at + 'the guide is another one');
       await p.click('#menuBtn'); await p.waitForTimeout(300); if (await p.$('#menu')) wrong.push(at + 'the cross does not close it'); const shut = await step(p); if (shut.split('/')[0] !== was[0].split('/')[0]) wrong.push(`${at}another step after closing: ${was[0]} then ${shut}`);

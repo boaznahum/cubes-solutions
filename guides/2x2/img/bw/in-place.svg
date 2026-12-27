@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90.6 -104.0 181.2 319.5" role="img" aria-label="In its place, but turned: yellow, red, blue above white, red, blue"><style>text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#000}</style>
+<polygon points="0.0,110.0 43.3,135.0 0.0,160.0 -43.3,135.0" fill="#eee" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-43.3,135.0 0.0,160.0 -43.3,185.0 -86.6,160.0" fill="#eee" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="43.3,135.0 86.6,160.0 43.3,185.0 0.0,160.0" fill="#eee" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="0.0,160.0 43.3,185.0 0.0,210.0 -43.3,185.0" fill="#fff" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="0.0,110.0 86.6,160.0 0.0,210.0 -86.6,160.0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+<text x="57.5" y="207.9" font-size="15" font-weight="400" text-anchor="middle">bottom</text>
+<polygon points="0.0,-100.0 43.3,-75.0 0.0,-50.0 -43.3,-75.0" fill="#f3f3f3" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-43.3,-75.0 0.0,-50.0 -43.3,-25.0 -86.6,-50.0" fill="#f3f3f3" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="43.3,-75.0 86.6,-50.0 43.3,-25.0 0.0,-50.0" fill="#f3f3f3" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="0.0,-50.0 43.3,-25.0 0.0,0.0 -43.3,-25.0" fill="#fff" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="0.0,-100.0 86.6,-50.0 0.0,0.0 -86.6,-50.0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="-86.6,50.0 -43.3,75.0 -43.3,25.0 -86.6,0.0" fill="#e9e9e9" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-86.6,0.0 -43.3,25.0 -43.3,-25.0 -86.6,-50.0" fill="#e9e9e9" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-43.3,75.0 0.0,100.0 0.0,50.0 -43.3,25.0" fill="#fff" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-43.3,25.0 0.0,50.0 0.0,0.0 -43.3,-25.0" fill="#fff" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-86.6,50.0 0.0,100.0 0.0,0.0 -86.6,-50.0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="86.6,50.0 86.6,0.0 43.3,25.0 43.3,75.0" fill="#dcdcdc" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="43.3,75.0 43.3,25.0 0.0,50.0 0.0,100.0" fill="#fff" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="86.6,0.0 86.6,-50.0 43.3,-25.0 43.3,25.0" fill="#dcdcdc" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="43.3,25.0 43.3,-25.0 0.0,0.0 0.0,50.0" fill="#fff" stroke="#888" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="86.6,50.0 86.6,-50.0 0.0,0.0 0.0,100.0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+<text x="0.0" y="194.7" font-size="27" font-weight="700" text-anchor="middle">W</text>
+<polygon points="0.0,-48.5 40.7,-25.0 0.0,-1.5 -40.7,-25.0" fill="none" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/>
+<text x="0.0" y="-15.3" font-size="27" font-weight="700" text-anchor="middle">R</text>
+<text x="-21.7" y="72.2" font-size="27" font-weight="700" text-anchor="middle">B</text>
+<polygon points="-42.0,24.2 -1.3,47.8 -1.3,0.8 -42.0,-22.7" fill="none" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/>
+<text x="-21.7" y="22.2" font-size="27" font-weight="700" text-anchor="middle">Y</text>
+<text x="21.7" y="72.2" font-size="27" font-weight="700" text-anchor="middle">R</text>
+<polygon points="42.0,24.2 42.0,-22.7 1.3,0.8 1.3,47.8" fill="none" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/>
+<text x="21.7" y="22.2" font-size="27" font-weight="700" text-anchor="middle">B</text>
+<text x="-55.3" y="92.9" font-size="15" font-weight="400" text-anchor="middle">front</text></svg>

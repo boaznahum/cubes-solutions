@@ -1,6 +1,6 @@
-// A photo of one face -> where the face is, and the colour of its squares. For every cube with square stickers and black lines (#140): the size comes in as a parameter.
+// A photo of one face -> where the face is, and the colour of its fields. For every cube with bright stickers and black lines on a square face (#140): what the face looks like comes in as a parameter.
 // No library, no AI, nothing leaves the phone. An image is {data, w, h}: RGBA, as from a canvas.
-// The face is found by its black body: a net of black lines, one connected dark shape, with a bright square in every hole.
+// The face is found by its black body: a net of black lines, one connected dark shape, with a bright field in every hole.
 
 import { fourSides, hullOf, inOrder, onto } from './shape.js';
 
@@ -54,29 +54,39 @@ function guesses(b, { around: share }) {
   return [out, rough];
 }
 
-/** How well the net fits: at each crossing, is it darker than the squares round it? The worst ones count double,
+/** What a face looks like, as places on it from 0 to 1. looks: for each field, the five points that must be bright and alike. reads: the points that its colour is taken from. dark: [across, down, the fields round it], black lines.
+ *  An app with other fields than n x n squares gives them itself: fields: [[across, down], ...], their middles, and dark; spot and points are then parts of the whole face. */
+function layout({ n = 1, fields, dark, spot, edge: rim, between, points: [half, apart] }) {
+  const at = fields ? fields.map(([u, v]) => (i, j) => [u + i, v + j]) : Array.from({ length: n * n }, (_, k) => (i, j) => [(k % n + .5 + i) / n, (Math.floor(k / n) + .5 + j) / n]);
+  const looks = at.map(p => [[0, 0], [-spot, -spot], [spot, -spot], [-spot, spot], [spot, spot]].map(([i, j]) => p(i, j)));
+  const reads = at.map(p => { const l = []; for (let i = -half; i <= half; i++) for (let j = -half; j <= half; j++) l.push(p(i * apart, j * apart)); return l; });
+  if (fields) return { looks, reads, dark };
+  const lines = [], edge = i => (i === 0 ? rim : i === n ? 1 - rim : i / n), line = (u, v, near) => lines.push([u, v, near.map(([r, c]) => r * n + c)]);
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
+    const near = [];
+    for (const [r, c] of [[i - 1, j - 1], [i - 1, j], [i, j - 1], [i, j]]) if (r >= 0 && c >= 0 && r < n && c < n) near.push([r, c]);
+    line(edge(j), edge(i), near);
+    // and the middle of each line between two crossings, where there are few crossings
+    if (between && j < n) line((j + .5) / n, edge(i), near.filter(([, c]) => c === j));
+    if (between && i < n) line(edge(j), (i + .5) / n, near.filter(([r]) => r === i));
+  }
+  return { looks, reads, dark: lines };
+}
+
+/** How well the net fits: is each place of a black line darker than the fields round it? The worst ones count double,
  *  so a net that lies one row beside the cube loses. 0 = nothing, about 0.8 = a clean photo. */
-function fit(b, q, { n, spot, edge: rim, worst, between }) {
+function fit(b, q, { looks, dark, worst }) {
   const { v, W, H } = b;
   const at = (a, c) => { const p = onto(q, a, c), x = Math.floor(p[0]), y = Math.floor(p[1]); return x >= 0 && y >= 0 && x < W && y < H ? v[y * W + x] : -1; };
   const sq = [];
   let rough = 0;
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-    const s = [[0, 0], [-spot, -spot], [spot, -spot], [-spot, spot], [spot, spot]].map(([i, j]) => at((c + .5 + i) / n, (r + .5 + j) / n));
+  for (const points of looks) {
+    const s = points.map(p => at(p[0], p[1]));
     if (Math.min(...s) < 0) return -1;
     const m = mean(s);
-    sq.push(m); rough += (Math.max(...s) - Math.min(...s)) / Math.max(40, m) / (n * n);
+    sq.push(m); rough += (Math.max(...s) - Math.min(...s)) / Math.max(40, m) / looks.length;
   }
-  const gain = [], edge = i => (i === 0 ? rim : i === n ? 1 - rim : i / n);
-  const probe = (u, v, near) => { const d = at(u, v), m = mean(near.map(([r, c]) => sq[r * n + c])); gain.push(d < 0 ? -1 : (m - d) / Math.max(40, m)); };
-  for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
-    const near = [];
-    for (const [r, c] of [[i - 1, j - 1], [i - 1, j], [i, j - 1], [i, j]]) if (r >= 0 && c >= 0 && r < n && c < n) near.push([r, c]);
-    probe(edge(j), edge(i), near);
-    // and the middle of each line between two crossings, where there are few crossings
-    if (between && j < n) probe((j + .5) / n, edge(i), near.filter(([, c]) => c === j));
-    if (between && i < n) probe(edge(j), (i + .5) / n, near.filter(([r]) => r === i));
-  }
+  const gain = dark.map(([u, v, near]) => { const d = at(u, v), m = mean(near.map(i => sq[i])); return d < 0 ? -1 : (m - d) / Math.max(40, m); });
   gain.sort((x, y) => x - y);
   return (mean(gain) + mean(gain.slice(0, worst))) / 2 - rough * .5;
 }
@@ -133,7 +143,7 @@ function findFace(grid, photo, near) {
   }
   // one row or column beside the best one?
   tries.sort((x, y) => y[1] - x[1]);
-  if (!near) for (const [q] of tries.slice(0, 2)) for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+  if (!near && n) for (const [q] of tries.slice(0, 2)) for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
     const t = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([u, v]) => onto(q, u + i / n, v + j / n));
     if (fits(t) > .1) tries.push(done(t));
   }
@@ -142,14 +152,13 @@ function findFace(grid, photo, near) {
   return { q: tries[0][0].map(p => [p[0] * s, p[1] * s]), sure: tries[0][1] > SURE, fit: tries[0][1] };
 }
 
-/** The squares, row by row: [red, green, blue] of each. With grid.joins also the lines: for each pair of neighbours, how bright the line between them is
+/** The fields, squares row by row or in the app's own order: [red, green, blue] of each. With grid.joins also the lines: for each pair of neighbours, how bright the line between them is
  *  (0 = black, 1 = as bright as the squares: one long tile). */
-function readFace({ n, points: [half, apart], joins: lines }, { data, w, h }, q) {
+function readFace({ n, reads, joins: lines }, { data, w, h }, q) {
   const px = (u, v) => { const [x, y] = onto(q, u, v).map(Math.round); if (!(x >= 0 && y >= 0 && x < w && y < h)) return null; const a = (y * w + x) * 4; return [data[a], data[a + 1], data[a + 2]]; };
   const squares = [], joins = [];
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-    const s = [];
-    for (let i = -half; i <= half; i++) for (let j = -half; j <= half; j++) { const p = px((c + .5 + i * apart) / n, (r + .5 + j * apart) / n); if (p) s.push(p); }
+  for (const points of reads) {
+    const s = points.map(p => px(p[0], p[1])).filter(Boolean);
     squares.push(s.length ? [0, 1, 2].map(k => median(s.map(p => p[k]))) : [0, 0, 0]);
   }
   if (!lines) return { squares };
@@ -168,7 +177,7 @@ function readFace({ n, points: [half, apart], joins: lines }, { data, w, h }, q)
 }
 
 /** The reader of one kind of cube: {findFace(img, near), readFace(img, q)}. grid:
- *  n: squares in a row. around: the light round a point is the mean of 1/around of the photo. spot: how far from a square's middle its colour is still looked at. edge: how far inside the rim the outer black line is.
+ *  n: squares in a row; or fields and dark, see layout. around: the light round a point is the mean of 1/around of the photo. spot: how far from a square's middle its colour is still looked at. edge: how far inside the rim the outer black line is.
  *  worst: so many of the worst crossings count double. between: look at the lines between the crossings too. points: [k, d]: a square's colour is the middle one of (2k+1)² points, d apart. joins: tell which squares are one long tile.
  *  noNet(img, settle, near): finds a face that has no black lines, {q, fit} or null. */
-export const reader = grid => ({ findFace: (img, near) => findFace(grid, img, near), readFace: (img, q) => readFace(grid, img, q) });
+export const reader = given => { const grid = { ...given, ...layout(given) }; return { findFace: (img, near) => findFace(grid, img, near), readFace: (img, q) => readFace(grid, img, q) }; };

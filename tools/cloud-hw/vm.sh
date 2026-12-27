@@ -20,7 +20,7 @@ if [ "$hours" = off ]; then
     --update-env-vars="GPU_URL=$(gcloud run services describe card --region="$region" --format='value(status.url)')"
   exit
 fi
-read -rp "A machine for $hours hours, about $((hours * 3 / 4 + 1)) dollars. Type yes: " answer
+answer=; while [ -z "${answer//[[:space:]]/}" ]; do read -rp "A machine for $hours hours, about $((hours * 3 / 4 + 1)) dollars. Type yes: " answer || break; done      # an empty Enter, for example from pasting, only asks again
 [[ ${answer,,} =~ ^[[:space:]]*yes[[:space:]]*$ ]] || { echo "Nothing was made."; exit 1; }
 gcloud services enable compute.googleapis.com
 start=$(mktemp); trap 'rm -f "$start"' EXIT
