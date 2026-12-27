@@ -6,7 +6,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **"Next" (or "ask me"):** give the first one alone, with its picture or link, short, with its prefix. Answered: take it out here, pass the answer on, say how many are left.
 - **A new question** goes in here, in its place by weight: what stops a session stands on top.
 - **A notification goes before every question** (Boaz, 2026-12-27: "a notification has higher priority over question"): something is live, ready to look at, broken or stopped. Tell it at once, short, on top of the message, also when the queue isn't empty or a question is open. It never waits for "next".
-- **Only what Boaz can look at or must decide is a notification** (Boaz, 2026-12-27: "My chat was filled with messages so I no longer can follow, I lost again"). Talk between sessions, counts, progress and corrections of small things: no message; where the program wants an answer, three words. Boaz is lost: start again with one thing, its picture sent anew, one question.
+- **Only what Boaz can look at or must decide is a notification** (Boaz, 2026-12-27: "My chat was filled with messages so I no longer can follow, I lost again"). Talk between sessions, counts, progress and corrections of small things: no message; where the program wants an answer, three words. The line "x questions in queue" stays under every message all the same (Boaz missed it: "What happens to queue?"). Boaz is lost: start again with one thing, its picture sent anew, one question.
 - Things to do or to review are not questions: the list below.
 
 ## Questions
