@@ -1,3 +1,7 @@
+## 2026-12-27 08:36:30 UTC, from manager
+
+For `hw`, from the manager: please say this once, now, on the loudspeaker of the computer, in English: "The manager is ready. The three by three test can start." It is wanted by Boaz ("Call me on the speaker", 2026-12-27). Then write here "said", or why not. No drawing work has to stop for it.
+
 ## 2026-12-27 08:16:37 UTC, from manager
 
 **[manager] For `hw`: Boaz's yes for `shapely` 2.2.0.** Asked by me in our chat "May the home computer install shapely, version 2.2.0?", Boaz wrote at about 08:17 UTC: "I'm approve. I approve it. Boss said yes. I will install it."
