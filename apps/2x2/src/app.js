@@ -51,7 +51,7 @@ function thumbs() {
   $('thumbs').replaceChildren(...photos.map((p, i) => {
     const b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span');
     c.width = 240; c.height = Math.round(240 * p.img.h / p.img.w);
-    net(c, p); const state = !p.sure ? 'Tap: show the corners' : p.again ? 'Take it again' : 'Found'; s.textContent = T(state);
+    net(c, p); const state = !p.sure ? 'Tap: show the corners' : p.again || 'Found'; s.textContent = T(state);
     b.className = p.sure && !p.again ? '' : 'bad'; b.setAttribute('aria-label', T(`Photo ${i + 1}: ${state}`)); b.append(c, s); b.onclick = () => corners(p);
     return b;
   }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
@@ -77,38 +77,42 @@ async function look() {
   const run = look.run = (look.run || 0) + 1; busyWith(''); forth(null);
   photos.forEach(p => { p.again = false; });
   thumbs();
-  const tell = t => { told = t; $('problem').textContent = T(t); }, list = a => a.map(c => NAMES[c]).join(' and ');
+  const tell = t => { told = t; $('problem').textContent = T(t); };
   if (photos.some(p => !p.sure)) return tell('Tap the red photos and show me the corners.');
   if (photos.length < 6) return tell(photos.length ? `${6 - photos.length} more to go.` : '');
   if (photos.length > 6) return tell('There are more than six photos. Tap the extra ones and remove them.');
   busyWith('Analyzing your cube…', 1, true); const since = performance.now(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // on the screen before the work begins, and long enough to read
   const r = assemble(photos.map(p => readFace(p.img, p.q))); await pause(Math.max(0, 600 - (performance.now() - since)));
   if (run !== look.run) return; busyWith(''); if ($('photos').hidden) return;
-  if (r.error === 'twice') return tell(`Two photos show the ${list(r.twice)} face, and the ${list(r.missing)} face is missing. The middle square tells which face it is. Remove one and add the other.`);
+  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face'; }); thumbs(); return tell('The two red photos show the same face. Remove one of them and add the face that is missing.'); }
   if (r.error === 'moved') return tell("Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.");
   if (r.error) {
-    photos.forEach((p, i) => { p.again = r.photos.includes(i); }); thumbs();
+    photos.forEach((p, i) => { p.again = r.photos.includes(i) && 'Take it again'; }); thumbs();
     return tell(`The six photos don't fit together.${r.photos.length ? ' The red ones fit least: tap them, remove them, and take them again.' : ''} Look that no lamp or window shines on the face, and that no layer was turned between the photos.`);
   }
   tell('');
   const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsure, r.moved, null, only) : which(r.cubes, r.unsures)); onward();
 }
-/** The photos fit more than one cube: the reader chooses, the app never does (Boaz, issue 58). Up to four cubes: all of them, whole. More: one picture for each look of the yellow and the blue face
- *  together, then of the next two faces, until one cube is left. A face is named by its middle square. */
-const ASK = [['Y', 'B', ''], ['W', 'R', 'x2 y'], ['O', 'G', 'x2 z']];      // the middle squares on top and in front, and the turn from yellow on top, blue in front
-let asked = ['yellow', 'blue'];                                   // the middle squares on top and in front in the question that is asked now
-const fitting = none({ screen: name => screen(name), hold: () => T(`the ${asked[0]} middle square on top, the ${asked[1]} one in front`), fresh: () => newPhotos() });
+/** The photos fit more than one cube: the reader chooses, the app never does (Boaz, issue 58). No face has a name on a 2x2, so the reader's own first photo says how to hold it: every cube here has that face in front, as it was taken.
+ *  Up to four cubes: all of them, whole. More: first what the top can be, then the right side too, held the same all the time, until so few are left. */
+const LOOKS = ['UF', 'UFR'];
+const fitting = none({ screen: name => screen(name), hold: () => T('the face of your first photo in front, just as in the photo'), fresh: () => newPhotos() });
+/** The face in a photo, cut out as it was taken. */
+function cutOut(p) {
+  const c = $('whichPhoto'), g = c.getContext('2d'), [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
+  c.width = c.height = 240; g.drawImage(p.small, mid(x) - wide / 2, mid(y) - wide / 2, wide, wide, 0, 0, 240, 240);
+}
 function which(cubes, hard) {
-  const few = cubes.length < 5, all = cubes.map((c, i) => ({ c, hard: hard[i], note: {} })), photosAgain = () => screen('photos');
+  const all = cubes.map((c, i) => ({ c, hard: hard[i], note: {} })), photosAgain = () => screen('photos');
   const ask = (left, n, back) => {
     if (left.length === 1) return check(left[0].c, left[0].hard, [], back, left[0].note);
-    const [top, front, turn] = ASK[n], looks = new Map();
-    for (const o of left) { const c = turn ? o.c.copy().turn(turn) : o.c, k = CELLS.filter(id => few || 'UF'.includes(id[0])).map(id => c.colours[id]).join(''); looks.has(k) ? looks.get(k).of.push(o) : looks.set(k, { c, of: [o] }); }
+    const few = left.length < 5 || n >= LOOKS.length, seen = few ? 'UFRLBD' : LOOKS[n], looks = new Map();
+    for (const o of left) { const k = CELLS.filter(id => seen.includes(id[0])).map(id => o.c.colours[id]).join(''); looks.has(k) ? looks.get(k).of.push(o) : looks.set(k, { c: o.c, of: [o] }); }
     if (looks.size === 1) return ask(left, n + 1, back);
-    asked = [NAMES[top], NAMES[front]]; screen('which'); $('whichHold').textContent = T(`${n ? 'Now hold' : 'Hold'} the cube with the ${NAMES[top]} middle square on top and the ${NAMES[front]} middle square in front. Which one is yours?`);
+    screen('which'); cutOut(photos[0]); $('whichHold').textContent = T(n ? 'Hold it as before, with this face in front. Which one is yours?' : 'Hold the cube with this face in front, just as in your photo. Which one is yours?');
     const box = $('cubes'), across = looks.size < 5 ? 2 : looks.size > 9 ? 4 : 3; box.style.setProperty('--n', across); box.style.setProperty('--rows', Math.ceil(looks.size / across)); box.style.setProperty('--high', few ? 1.02 : 1.12);
     box.replaceChildren(...[...looks.values()].map(({ of }, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = few ? 'cube' : ''; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(e); b.onclick = () => ask(of, n + 1, () => ask(left, n, back)); return b; })); $('whichBack').onclick = back;
-    const draw = () => [...looks.values()].forEach(({ c }, i) => { const d = new Drawing(box.children[i].firstChild, !few); if (!few) d.matters = (_, __, id) => 'UF'.includes(id[0]); d.show(c); }); draw(); if (fitting()) draw();
+    const draw = () => [...looks.values()].forEach(({ c }, i) => { const d = new Drawing(box.children[i].firstChild, !few); if (!few) d.matters = (_, __, id) => seen.includes(id[0]); d.show(c); }); draw(); if (fitting()) draw();
   };
   return () => ask(all, 0, photosAgain);
 }

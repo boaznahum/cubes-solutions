@@ -20,7 +20,7 @@ export const HE = {
   'Step 1: the first layer, the white one.': 'שָׁלָב רִאשׁוֹן: ' + FIRST + '.',
   'Now the last layer, the yellow one. Step 2: the yellow corners go to their places.': 'וְעַכְשָׁיו ' + LAST + '. שָׁלָב שֵׁנִי: הַפִּינוֹת הַצְּהוּבּוֹת עוֹבְרוֹת לַמְּקוֹמוֹת שֶׁלָּהֶן.',
   'Step 3: turn the yellow corners.': 'שָׁלָב שְׁלִישִׁי: מְסוֹבְבִים אֶת הַפִּינוֹת הַצְּהוּבּוֹת.',
-  'The goal: every yellow corner in its place. It may still be turned the wrong way.': GOAL + 'כָּל פִּינָה צְהוּבָּה ' + HER + '. מוּתָּר שֶׁהִיא עוֹד תִּהְיֶה מְסוֹבֶבֶת.',
+  'The goal: every yellow corner in its place. It may still be turned the wrong way.': GOAL + 'כָּל פִּינָה צְהוּבָּה ' + HER + '. הִיא עוֹד יְכוֹלָה לִהְיוֹת מְסוֹבֶבֶת לֹא נָכוֹן.',
   'The first layer, the white one, is done already.': FIRST + ', כְּבָר גְּמוּרָה.',
   'The goal: the whole first layer, the white one, with one colour in the top row of each face.': GOAL + 'כָּל ' + FIRST + ', עִם צֶבַע אֶחָד בַּשּׁוּרָה הָעֶלְיוֹנָה שֶׁל כָּל פֵּאָה.',
   'The goal: the cube is solved.': GOAL + 'הַקּוּבִּיָּה פְּתוּרָה.',

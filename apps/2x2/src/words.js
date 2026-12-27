@@ -25,6 +25,8 @@ const UI = {
   'Tap: show the corners': 'לחצו: סמנו את הפינות', 'Take it again': 'צלמו שוב', 'Found': 'נמצאה',
   'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
   'Which one is your cube?': 'איזו מהן הקובייה שלכם?', 
+  'The same face': 'אותה פאה', 'The two red photos show the same face. Remove one of them and add the face that is missing.': 'שתי התמונות האדומות מראות את אותה פאה. הסירו אחת מהן והוסיפו את הפאה שחסרה.',
+  'Hold the cube with this face in front, just as in your photo. Which one is yours?': 'החזיקו את הקובייה כך שהפאה הזאת מקדימה, בדיוק כמו בתמונה שלכם. איזו מהן שלכם?', 'Hold it as before, with this face in front. Which one is yours?': 'החזיקו אותה כמו קודם, הפאה הזאת מקדימה. איזו מהן שלכם?', 'the face of your first photo in front, just as in the photo': 'הפאה שבתמונה הראשונה שלכם מקדימה, בדיוק כמו בתמונה', 'The face in your first photo': 'הפאה שבתמונה הראשונה שלכם',
   'Is this your cube?': 'זאת הקובייה שלכם?', 'Hold your cube like this one, and compare. Is a square wrong? Tap it.': 'החזיקו את הקובייה שלכם כמו זאת, והשוו. יש משבצת לא נכונה? לחצו עליה.', 'Turn the whole cube until you see it from the same side.': 'סובבו את כל הקובייה עד שתראו אותה מאותו צד.', 'Yes, start': 'כן, להתחיל',
   'The squares with an orange frame were hard to read. Compare them well.': 'היה קשה לקרוא את המשבצות עם המסגרת הכתומה. השוו אותן היטב.',
   "Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.": 'כנראה יש מדבקות שלא במקום שלהן. ככה אי אפשר לפתור את הקובייה עד שמחזירים אותן למקום. או שאולי סובבתם שכבה בין התמונות, או שהאור היה שונה מאוד? אז צלמו שוב את כל השש, באותו אור.',
@@ -52,8 +54,6 @@ const piece = cols => `פינה ${cols.toLowerCase().split('-').map(c => M[c]).j
 const and = l => l.split(' and ').map(c => 'ה' + F[c]).join(' וה').replace(/והה/g, 'וה');
 const PIECE = '([A-Za-z]+(?:-[a-z]+){2}) corner';
 const LIKE = [
-  [/^(Hold|Now hold) the cube with the (\w+) middle square on top and the (\w+) middle square in front\. Which one is yours\?$/, (_, w, a, b) => `${w === 'Hold' ? '' : 'עכשיו '}החזיקו את הקובייה כשהמשבצת האמצעית ה${F[a]} למעלה והמשבצת האמצעית ה${F[b]} מקדימה. איזו מהן שלכם?`],
-  [/^the (\w+) middle square on top, the (\w+) one in front$/, (_, a, b) => `המשבצת האמצעית ה${F[a]} למעלה, וה${F[b]} מקדימה`],
   [/^Step (\d) of 3: ([^·]+)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 3: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
   [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`],
   [/^(\d) of (\d)$/, (_, a, b) => `חלק ${a} מתוך ${b}`],
@@ -64,7 +64,6 @@ const LIKE = [
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Cube (\d+)$/, (_, n) => `קובייה ${n}`],
   [/^(.*): this browser can't open the photo\. Use a JPG or PNG\.$/, (_, name) => `${ltr(name)}: הדפדפן לא יכול לפתוח את התמונה. השתמשו ב-JPG או PNG.`],
-  [/^Two photos show the (.*) face, and the (.*) face is missing\..*$/, (_, twice, miss) => `שתי תמונות מראות את הפאה ${and(twice)}, וחסרה הפאה ${and(miss)}. המשבצת האמצעית קובעת איזו פאה זאת. הסירו אחת והוסיפו את החסרה.`],
   [/^The six photos don't fit together\.( The red ones.*?again\.)? Look.*$/, (_, red) => `שש התמונות לא מתאימות זו לזו.${red ? ' האדומות מתאימות הכי פחות: לחצו עליהן, הסירו אותן וצלמו שוב.' : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם שום שכבה בין התמונות.`],
   [/^There (?:is|are) (\d+) (\w+) squares and only (\d+) (\w+) ones\. Each colour must be there 4 times\.(.*)$/, (_, a, x, b, y, more) => `יש ${a} משבצות ${MANY[x]} ורק ${b} ${MANY[y]}. כל צבע צריך להופיע 4 פעמים.${compare(more)}`],
   [new RegExp(`^No cube has a ${PIECE}\\.(.*)$`), (_, cols, more) => `אין בשום קובייה ${piece(cols)}.${compare(more)}`],
