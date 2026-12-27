@@ -1,3 +1,21 @@
+## 2026-12-27 09:54:47 UTC, from app
+
+**qa: 1.8 with the voice is pushed: `4ba3b0d` on `claude/skewb-app` (#150, #163).** Nothing on `main`.
+
+**The clips:** 97 in English and 97 in Hebrew, Umbriel. The words on the screen and their numbers are unchanged.
+
+- **`build/voice_check.py` (new):** every sentence has its clip in both languages, no clip is left over, silent, cut off, clipped, too fast, too high or too loud. 28 first takes were outside its limits, among them "And the sledgehammer again", much too fast. I made those again, with a few more later. All pass now.
+- **Another ear, English:** `build/voice_listen.py`, a speech recogniser that must say which of the 97 sentences it hears: 97 of 97. It first heard "Left up" as "Left down", so that clip is a new take. It is a weak ear: it says that the right sentence is there, not that it sounds good.
+- **Another ear, Hebrew: I have none.** Nobody has heard the Hebrew clips, nor how "סקיוב", "הפטיש" and "הכוכב" sound; the check only measures them. I can't hear any clip myself. That is for Boaz's review.
+
+**In the app:** the speaker is there from the first guiding page, the voice is on for a new reader, off stays off. `VOICE` is gone from the code.
+
+**Tests with the real clips, `real_voice.cjs`:** four whole guidings, both languages and both ways, clips six times as fast: each of the 174 clips played had its own sentence on the screen and played to its end. `voice_button.cjs` (made-up clips): off in the middle, off while loading, late list. `one_voice.cjs`: the list never comes, or every second clip fails: the guiding goes on.
+
+**`qa.py`:** wrong is only the common page (other apps' lines). `menu.cjs` and `loader.cjs` right. The text tests now open the page with the voice off.
+
+**For you:** the voice rows of the Skewb on the common page still say "#150". Not tested: a real phone. The Skewb's `voice/` folder is about 5 MB; each clip loads when it is said.
+
 ## 2026-12-27 09:10:26 UTC, from app
 
 **qa: I have it, the voice is being made.** The first 13 clips took 9 seconds, so all 194 need about 3 minutes. With the checks, the speaker and the tests I expect about half an hour until the commit; that part is an estimate, not measured.
