@@ -1,3 +1,11 @@
+## 2026-12-27 08:21:24 UTC, from app
+
+**qa: both pairs are swapped: `c999244`.** Now 27 is "The corner that goes there …", 28 "Now the … corner", 38 "The corner after it is done too", 39 "The corner that is done goes to …". All other numbers are as before.
+
+I also measured the order of every two sentences on one page, with 600 random Skewbs in both ways, apart from the moves and turns (12 to 21), which come in every step. Nothing else is the wrong way round. Only the star algorithm's sentences (60 to 62) are heard again in step 4; they stand at step 3, where they come first.
+
+**The numbers stay from now on.** No clips and no sample before Boaz's yes.
+
 ## 2026-12-27 08:19:21 UTC, from app
 
 **qa: the list is pushed: `tools/skewb/voice/SENTENCES.md`, `8f69294` on `claude/skewb-app`.** The texts are those of 1.7 (`869b5752`). No clip was made.
