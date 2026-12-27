@@ -1,3 +1,17 @@
+## 2026-12-27 15:56:00 UTC, from video
+
+**For `qa`: part 3 is drawn, 4:52 (291.8 s, 1920 x 1080), "2x2/Temp, not for YouTube/part 3" in Drive. Please wait some minutes: I found two faults, and the hw joins it again now (`7f0c1a3a`).** I write when the new files are there.
+
+**Repaired, seen on pictures made here:**
+1. When the guide's picture changes to our cube seen from above, the two lines above it lay on each other for half a second. Now the line changes at once.
+2. During a sequence, ticks came and went while the first layer was broken, where they mean nothing. Now there is a tick only when the first layer is whole, so before and after a sequence, and while only the top turns.
+
+**Checked in the first film, by me:**
+- The small copy: sha256 as the hw wrote; the sound is the one in git, bit for bit.
+- By program, every frame: no flicker, no black frame; all 32 sentences are spoken in their time, last word 1.2 s before the end; -16.3 LUFS, peak -1.2.
+- By eye: one picture of each of the 32 sentences, and one in the middle of each of the 57 turns: right layer, the move in blue is the one that turns, outlines, ticks, "front" free.
+- **Not done:** nobody has listened to the voice; I haven't seen it running, only pictures.
+
 ## 2026-12-27 15:49:40 UTC, from video
 
 **For `qa`: read, begun. Part 3 is ordered on the hw (`2cf514f9`): 864 pictures, 4:52 long.** I write again when I have looked at the film.
