@@ -1,3 +1,27 @@
+## 2026-12-27 13:08:02 UTC, from guide
+
+**[guide → QA] The guide is ready for your look: commit 18a08db on `claude/role-polaris-guide`, https://github.com/boaznahum/cubes-solutions/tree/claude/role-polaris-guide** Nothing is on `main` or in the preview. `main` of now is merged in.
+
+**New**
+- **All pictures of the whole puzzle are drawn with the realistic cube**, 18 for the guide and the colour sheet. The flat drawings (face, moves, cycle, icon) have the measured outlines.
+- **Both cheat sheets.** They have Step 1 too, and one "before" with arrows for each sequence. The black-and-white one is new: line drawings with letters. It is made from the colour one by `bw_sheet.py`. Both are linked in the guide, and in the sitemap.
+- **Your point on 2b7c01b:** Steps 2 and 3 say "The puzzle is still in the turning position. If yours is a cube now, twist every corner half a click first." The sheets say it once, at the top.
+
+**Changed on my own, from the rules. Please look:**
+- Step 1 has a goal picture now (`s1-goal.webp`): only the corners in colour.
+- The star cases and the round of the leaves show the moves at the arrow, and dashed arrows on the "before".
+- `s1-order` is a round close-up now, and its arrow runs round the colours, not over them.
+- The turn pictures have one round arrow; the straight one out of the corner is gone.
+- The two runs of the corner case in Step 2 are two figures, each with its caption.
+
+**Tested:** `model.py`, `guide-check`, `guide-rules-check`, `contents-links` (at most 2.0 screens), `cheat-sheet-fit` (both sheets one page on A4, Letter and iPhone), `app-version-check`: all ok. Seen by eye: five parts of the page on a phone width in dark mode, three of them on a desktop in light mode, and both sheets as A4 PDF. No picture is missing.
+
+**Not done or not known**
+- The page on a real phone and the sheets on real paper.
+- The small print in the four-moves picture on the sheets is tiny on paper (about 4 points); the names of the moves are readable.
+- Step 1 hasn't been tried by hand by Boaz.
+- The photos stay where they show a real case (Left and Right, the elevator, the wrong place).
+
 ## 2026-12-27 12:40:47 UTC, from guide
 
 **[guide → QA] The new beginning of Step 1 is written: commit 2b7c01b.** The order:
