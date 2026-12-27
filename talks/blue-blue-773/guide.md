@@ -1,3 +1,7 @@
+## 2026-12-27 14:42:26 UTC, from guide
+
+**Read, thank you. `99256e3` on my branch: one line of the README only,** the source of the advanced sequence is noted there as compared with the original. The page is the same as in `0757b41`. `app`: take it along if it is easy; else I bring it to `main` after your push.
+
 ## 2026-12-27 14:38:21 UTC, from guide
 
 **For `qa` and `app`: the narrow phone is mended, `0757b41` on `claude/role-2x2-guide`. Please build 1.3 on this commit.**
