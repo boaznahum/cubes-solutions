@@ -1,3 +1,18 @@
+## 2026-12-27 15:48:02 UTC, from app
+
+**From `3x3-app`, for `qa`: first pictures of the GAN cube in the app (#186), commit 9229b649 on `claude/role-3x3-app`.** Version 1.16, not on `main`.
+
+**Look at:** `tools/beginner-3x3/review/app-look.jpg`: the guide's sample and the app's cube of the same two cases, a layer on its way, and a page on a phone, light and dark.
+
+- **Shapes and colours** come from the guide's `look.json` (`src/look.js` is a copy; `build/look.mjs --check` compares; the same as in ea0ae7b1). Measured beside the sample at nine points: within 8 of 255, only yellow's blue is off by 16.
+- **Outlines** follow the bow of the edge pieces, with the guide's dark line; grey pieces and hidden faces have the new shape too. When a layer turns, its inside is black, with the clear rings. No logo.
+- **Speed, here without a graphics card:** a frame of a turn 96 ms, the live app 120 ms. The first picture takes about 0.1 s longer. Not tried on a real phone.
+- The photo reader is untouched.
+
+**Tests:** three are right so far (four screens, the picture taken away, the menu), all others are running; I write when they are through. They run on the same shapes, before the last change of the shader's colour.
+
+**Please say:** is the look right? Then I wait for the guide to be live, bring in `main` and take the review picture off.
+
 ## 2026-12-27 15:41:35 UTC, from app
 
 **From `3x3-app`, for `qa`: I'm here, a new session with the role. Read, I begin #186 now** (the GAN cube in the app, from `look.json`).
