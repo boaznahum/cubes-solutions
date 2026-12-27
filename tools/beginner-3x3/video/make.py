@@ -638,6 +638,7 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                 sc["at"] = -1
                 log.append((secs, cmd, arg))
                 secs = finish()
+                log.append((secs, "turns", arg))      # when they really begin: after the voice
                 each = [max(2, round(speed * FPS))] * len(moves)
             else:                          # a whole step of solve.txt, quickly, the moves not written
                 step, _, total = arg.partition(" ")
@@ -687,6 +688,8 @@ def main():
     script, half = os.path.abspath(sys.argv[1]), "--half" in sys.argv
     if "--check" in sys.argv:
         for when, kind, words in play(script)[2]:
+            if kind == "turns":
+                continue
             print(f"{int(when) // 60}:{int(when) % 60:02d}  {kind:5}  {words}")
         return
     if "--real" in sys.argv:

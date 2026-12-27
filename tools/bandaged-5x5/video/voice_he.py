@@ -1,13 +1,15 @@
 """The Hebrew voice: reads the Hebrew subtitles aloud with Google Cloud Text-to-Speech, each one at its own time.
 
     python3 voice_he.py list                                                   # the Hebrew voices
-    python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Umbriel [--part 5-5,9-10] [--small]
+    python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Umbriel [--part 5-5,9-10] [--small] [--turns SECONDS.txt]
 
 OUT.m4a makes only the sound, as long as the video: for YouTube's Hebrew audio track.
 --small: a full video's sound in under 7 MB, which the Drive connection takes.
 
 Puts the Hebrew in place of the English sound; the pictures don't change. --part keeps only these subtitles (by number), for
 a sample.
+--turns: a file with the seconds at which turns begin, one a line (youtube.py of the 3x3 writes it). A sentence is then said
+before them, up to 1.2 times as fast; one that is still too long is named, and speaks on: shorten it, or hold the picture longer.
 A long sentence may push the next one up to a second; if that is not enough it is read a little faster (it says how
 much, and stops above 1.35 times).
 The key is a network secret of the cloud environment (host texttospeech.googleapis.com, header X-Goog-Api-Key), added to the
@@ -41,6 +43,7 @@ FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 URL = "https://texttospeech.googleapis.com/v1/"
 KEY_FILE = os.environ.get("GOOGLE_TTS_KEY_FILE") or os.path.expanduser("~/.config/cube-solutions/google-tts-key.txt")
 FASTEST = 1.35
+FAST_FOR_TURNS = 1.2
 LATE = 1.0                    # a sentence may start this much late (s), when the one before it is long
 LONG = []
 SENT = []                     # characters sent to Google: what is billed
@@ -137,6 +140,7 @@ if __name__ == "__main__":
     video, srt, out = sys.argv[1:4]
     voice = sys.argv[sys.argv.index("--voice") + 1]
     lines = list(cues(srt))
+    TURNS = [float(x) for x in open(sys.argv[sys.argv.index("--turns") + 1])] if "--turns" in sys.argv else []
     parts = [(1, len(lines))]
     if "--part" in sys.argv:
         parts = [tuple(map(int, p.split("-"))) for p in sys.argv[sys.argv.index("--part") + 1].split(",")]
@@ -150,7 +154,12 @@ if __name__ == "__main__":
         for n in range(first, last + 1):
             a = max(lines[n - 1][0] / 1000, free)
             until = lines[n][0] / 1000 + LATE if n < last else end
-            path, length, speed = fitted(spoken(lines[n - 1][2]), voice, until - a - 0.15)
+            words, turn = spoken(lines[n - 1][2]), next((t for t in TURNS if lines[n - 1][0] / 1000 < t < until), None)
+            path, length, speed = fitted(words, voice, until - a - 0.15)
+            if turn and a + length > turn and speed < FAST_FOR_TURNS:       # said before the turns, if that is not too fast
+                path, length, speed = fitted(words, voice, max(turn - a, length * speed / FAST_FOR_TURNS))
+            if turn and a + length > turn + 0.05:
+                print(f"   speaks {a + length - turn:.1f} s into the turns: {words}")
             free = a + length + 0.15
             said.append((at + a - start, path))
             print(f"{n}: {length:.1f} s, {a - lines[n - 1][0] / 1000:.1f} s late, speed {speed:.2f}")

@@ -4,7 +4,7 @@
     python3 youtube.py --hebrew     # only: the sentences of all part*.txt, the new ones too, that have no Hebrew yet
 
 Writes for every video and the full one its text files, with the names they have in Drive ("1 The story, English title,
-description, tags.txt" and the Hebrew one, made by tools/youtube_description_he.py from description-he.txt), and PART.en.srt and PART.he.srt (YouTube: Subtitles,
+description, tags.txt" and the Hebrew one, made by tools/youtube_description_he.py from description-he.txt), and PART.en.srt, PART.he.srt and PART.turns.txt (for voice_he.py --turns; YouTube: Subtitles,
 Add language, Upload file, With timing). The Hebrew is in hebrew.txt; it stops if a sentence is missing there.
 
 Times come from the scripts and the stored voice (sound/), so nothing is said or drawn; it takes a few seconds. After
@@ -59,6 +59,17 @@ def timed(part):
     return seconds, [(t, words) for t, kind, words in log if kind == "title"], [(t, w) for t, kind, w in log if kind == "text"]
 
 
+def turns(part):
+    """The seconds at which the written turns of a part begin, for voice_he.py --turns."""
+    lengths = json.load(open(os.path.join(K.HERE, "sound", part + ".json"), encoding="utf-8"))
+    return [t for t, kind, _ in K.play(os.path.join(K.HERE, part + ".txt"), lengths=lengths)[2] if kind == "turns"]
+
+
+def turns_file(out, name, when):
+    with open(os.path.join(out, name + ".turns.txt"), "w") as f:
+        f.write("".join(f"{t:.2f}\n" for t in when))
+
+
 def hebrew():
     lines = [x for x in open(os.path.join(K.HERE, "hebrew.txt"), encoding="utf-8").read().splitlines() if x and x[0] != "#"]
     return dict(zip(lines[::2], lines[1::2]))
@@ -110,10 +121,12 @@ def main(out):
         "with every case.", "", *GUIDE, "", "Chapters", *[f"{clock(t)} {name}" for t, (_, name) in zip(starts, PARTS)], "", TAGS])
     for i, ((part, _), (title, anchor, about), (length, titles, said)) in enumerate(zip(PARTS, ABOUT, times), 1):
         subtitles(out, part + "-real", said, length)
+        turns_file(out, part + "-real", turns(part))
         lines = [about, "", *GUIDE, *([f"This step in the guide: {URL}#{anchor}"] if anchor else []), *chapters(titles, length),
                  "", "The other videos in this series",
                  *[f"Video {j}: {a[0]}" for j, a in enumerate(ABOUT, 1) if j != i], "", TAGS]
         entry(out, LABELS[i], f"How to solve the 3x3 cube: {title}", lines)
+    turns_file(out, "full-real", [start + t for start, (part, _) in zip(starts, PARTS) for t in turns(part)])
     subtitles(out, "full-real", [(start + t, w) for start, x in zip(starts, times) for t, w in x[2]], total)
     print(f"wrote {out}: titles, descriptions and subtitles of {len(LABELS)} videos, {clock(total)} in all")
 
