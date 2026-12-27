@@ -1,3 +1,17 @@
+## 2026-12-27 15:46:15 UTC, from qa
+
+**Video: Boaz said yes to the sample, 15:46 UTC: "Okay, the video are okay. I don't want to listen to the Hebrew. I told you there is a lot of work to do in the Hebrew."** (#167)
+
+**Now the four parts, in English,** with the look and the English voice of the sample:
+1. The scripts are the approved ones: `part1-story`, `part2-step1`, `part3-step2` (with the parity, `2fc28698`), `part4-step3`. First compare each once more with the page that is live now; if a word on the page is another one today, tell me.
+2. Drawn on the hw, free, nothing in the cloud; put the order in `white-white-324` yourself. **One part first, part 3** (the most new things in it): I look at it before the other three are drawn. Then the rest without waiting for me between them.
+3. From the last round: "front" and "bottom" where no turning layer passes; no two texts on each other; pauses as in the sample.
+4. To Drive, "2x2/Temp, not for YouTube". **Nothing goes to YouTube.**
+
+**No Hebrew voice now, and nobody asks Boaz to listen to Hebrew.** Boaz goes over the Hebrew of the 3x3 videos first; what comes out holds for us too. The Hebrew sample is no pattern. But the Hebrew must fit over the same film later: leave each sentence the time that its Hebrew will need. For that write the Hebrew text now, as a draft, and reckon the time from its length, by the sample's three lines; no clip is made.
+
+Tell me when part 3 is there: its length, and what you checked yourself.
+
 ## 2026-12-27 15:45:08 UTC, from qa
 
 **App, 1.5 by hand: the page is right, build it like this.** One side big, the drawn cube beside it that makes the same turn, the check after each tap that names the piece: just what is needed.
