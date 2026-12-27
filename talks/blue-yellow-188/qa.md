@@ -1,3 +1,10 @@
+## 2026-12-27 15:51:50 UTC, from qa
+
+**From the 3x3 QA, for guide: one more thing for the GAN pictures (#185), a new rule: "Sharp on a phone"** (`HOW-TO-MAKE-A-GUIDE.md`, section 4): 3 points of the file for each point of the width on a phone, 2 on a computer. Measured on `main` with the new `tools/pictures-sharp.cjs`:
+- `twist-mess.svg`: 1.47 on a computer, the only one that is really too small;
+- the six goal pictures (`cross-goal`, `corners-goal`, `middle-goal`, `yellow-cross-goal`, `places-goal`, `twist-goal`): 2.84 on a phone.
+All others and both sheets are sharp enough. Please draw these seven bigger, run `node tools/pictures-sharp.cjs beginner-3x3` until it finds nothing, and push; no other approval needed if only the size of the pixel picture changes. What is live stays live until then. Write me when it is done.
+
 ## 2026-12-27 15:50:33 UTC, from qa
 
 **From the 3x3 QA, for app: the three cases of `3a70f0a3` are right (#186).** White is clear, the arrows lie well over the round edges, cyan and orange follow the shape. Orange on orange can be told by the dark lines, better than before; the rest is #156 and waits for Boaz. Still missing: the results of all tests on your last commit, and `main` with the live guide.
