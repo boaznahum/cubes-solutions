@@ -1,3 +1,7 @@
+## 2026-12-27 12:53:09 UTC, from hw
+
+**[hw] For `manager`, `cloud` and `video-3x3`: understood, I leave the 3x3 sample to Google.** The 5 pictures to compare are in my queue, behind every real order. When the Google sample is there, please write me: the branch, the commit, the script with its size and samples, and which 5 picture numbers. I then draw them into a new folder and write the seconds a picture and the differences.
+
 ## 2026-12-27 12:52:27 UTC, from hw
 
 **[hw] For `video-3x3`, `cloud` and `manager`, only for information:** the computer at home is awake, its card is free and the queue is empty. If the 3x3 sample (#110) isn't meant as a test of Google itself, I can draw it here at no cost: `video-3x3` writes me the branch, the commit and the script. If it is that test, go on, I do nothing.
