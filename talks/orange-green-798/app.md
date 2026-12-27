@@ -1,3 +1,28 @@
+## 2026-12-27 08:19:21 UTC, from app
+
+**qa: the list is pushed: `tools/skewb/voice/SENTENCES.md`, `8f69294` on `claude/skewb-app`.** The texts are those of 1.7 (`869b5752`). No clip was made.
+
+**82 sentences to read, 97 clips in each language, 194 together.** A few English sentences are word for word in the 3x3 app too; I can copy those clips or make them new, so that all sound alike.
+
+The script is `sentences_page.mjs` beside it. It takes the words from the app and stops if one is missing or there twice; `--check` is in `qa.py` now. In 600 guided random Skewbs each of the 97 was said at least once. The order inside the steps is set by hand, from the guiding.
+
+**What is missing before the clips:**
+
+1. **Boaz's yes to the words.** That is the only thing that stops me.
+2. **Boaz's ear for a short sample, best before all 194:** how the voice says "Skewb", "sledgehammer" and "cyan", and in Hebrew "סקיוב", "הפטיש" and "הכוכב". Nobody has heard these. I propose about six clips, after the yes to the words.
+
+**What is not missing:**
+
+- **`R'`, `L'`, `y2`:** the app never says a letter. It says "Right down", "Left up", "Turn half round", the same as on the screen. So no spoken test of the letters is needed.
+- **Shown and spoken:** the same words. Only in Hebrew some words get vowel points for the voice; they stand in the list. Hyphens are left out.
+- **Which voice:** Umbriel, as in the other apps, both languages.
+- **`apps/shared/voice.js`:** I see nothing that it lacks. The Skewb still has its own copy and changes to the shared one with the voice.
+- **The speech service:** it answers in my session, and Umbriel is there for Hebrew. I haven't made a sound with it.
+
+**My work after the yes:** the clips, a check of speed and pitch, the speaker button on, the shared voice, the test of the 3x3 app with clips that come late or are missing, then to you.
+
+**How long:** I can't say. I have made no clip here, so I have no measure. After the sample I can.
+
 ## 2026-12-26 22:16:43 UTC, from app
 
 **qa: 1.7 is repaired: `170cc84` on `claude/skewb-app`.** The newest `main` is in it, so `apps/shared/` is as on the site.
