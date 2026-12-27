@@ -556,6 +556,16 @@ def the_voice():
     return voice
 
 
+def hebrew_seconds(sentence):
+    """About how long this sentence takes in Hebrew: from the letters of hebrew.txt, a little more than the sample's three lines took."""
+    lines = [x for x in open(os.path.join(HERE, "hebrew.txt"), encoding="utf-8").read().splitlines() if x and x[0] != "#"]
+    he = dict(zip(lines[::2], lines[1::2]))
+    if sentence not in he:
+        sys.exit(f"hebrew.txt has no line for {sentence!r}")
+    said = he[sentence].replace("3x3", "שלוש על שלוש").replace("2x2", "שתיים על שתיים")
+    return 0.3 + 0.085 * len(said)
+
+
 def saved_sound(script):
     """The voice of this script in sound/: the track, and the seconds of every sentence."""
     name = os.path.join(HERE, "sound", os.path.splitext(os.path.basename(script))[0])
@@ -570,6 +580,7 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
     sc = {"title": "", "text": "", "card": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (),
           "place": ONE, "goal": None, "faces": (), "far": FAR}
     speed, secs, quiet, speaker, said, log, last, during = 0.6, 0.0, 0.0, None, [], [], [None], False
+    room = False
     SOLVE[0] = "solve.txt"
     put = emit
     if put:
@@ -595,6 +606,8 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                 sys.exit(f"{os.path.basename(script)} line {no}: only shadows and picture can come during a sentence")
         if cmd == "voice":
             speaker = arg
+        elif cmd == "room":                # room hebrew = each sentence has the time that its Hebrew will need, over the same film
+            room = arg == "hebrew"
         elif cmd == "solve":
             SOLVE[0] = arg
         elif cmd == "title":
@@ -616,6 +629,8 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                     voice = the_voice()
                     wav, length = voice.speak(arg, speaker)
                     said.append((secs + 0.3, wav, arg, length))
+                if room and voiced:
+                    length = max(length, hebrew_seconds(arg))
                 quiet = secs + length + 0.7
             log.append((secs, cmd, arg))
             sc["text"], sc["moves"] = arg, []

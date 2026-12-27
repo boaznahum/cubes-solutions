@@ -2,7 +2,7 @@
 
 The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/video/README.md); Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md).
 
-**Status (2026-12-27, #167):** the four scripts and the sample's script are written. Nothing is drawn with the realistic cube and no voice is made yet. The sample goes to the QA, then to Boaz; everything else only after Boaz's yes.
+**Status (2026-12-27, #167):** Boaz said yes to the sample. The four parts are made in English, part 3 first, then the QA looks at it, then the others. No Hebrew voice yet: `hebrew.txt` is a draft, and the films leave room for it (`room hebrew`). Nothing goes to YouTube.
 
 | Script | What it is |
 |---|---|
@@ -28,6 +28,7 @@ The commands of a script are the 3x3's. Different here:
 | `picture off`, `picture off keep` | our cube alone again; `keep`: with its outline |
 | `picture above` | our own cube seen from above, after each turn, with a tick on each corner that is in its place |
 | `during shadows bottom`, `during picture ...` | the same, but it comes while the sentence before it is said, not after it |
+| `room hebrew` | each sentence gets the time that its Hebrew will need, reckoned from its length in `hebrew.txt`; so the Hebrew voice fits over the same film later |
 | `same solve_step1` | stops if the cube isn't the one after step 1 of the story |
 
 | File | What it is |
@@ -38,6 +39,6 @@ The commands of a script are the 3x3's. Different here:
 | `nets.py`, `nets.npz` | the shape of a piece, saved, so that the computer that draws needs no `scikit-image`. Run it after a change of `look.json` or `cube3d.py` |
 | `trace.py` | where every corner is, move after move: to write the words and outlines of a script |
 | `check.py` | every turn ends as the cube after it; `--real SHEET.png`: the realistic cube shows the right colours |
-| `hebrew.txt` | the Hebrew of each sentence |
+| `hebrew.txt` | the Hebrew of each sentence, a draft |
 | `subtitles.py` | the subtitles in both languages, and the seconds of the turns |
 | `voice_he.py` | the Hebrew voice, into `sound/`; at normal speed, only long pauses are made short |

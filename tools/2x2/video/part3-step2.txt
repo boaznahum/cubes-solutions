@@ -5,6 +5,7 @@
 
 voice Umbriel
 speed 1.1
+room hebrew
 
 title Step 2: yellow corners to their places
 show solve_step1
@@ -110,4 +111,4 @@ show solve_step2
 text This is our cube again.|Every corner is in its place, and the first layer is still done.
 wait 1
 text Next, step 3: we orient the yellow corners.
-wait 2
+wait 5
