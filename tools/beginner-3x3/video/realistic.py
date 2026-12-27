@@ -1,4 +1,4 @@
-"""The realistic cube for the 3x3 videos: the Blender cube of the guide's pictures (../real3d_guide.py), layers turning.
+"""The realistic cube for the 3x3 videos: the black Blender cube that the guide had until 2026-12-27 (../black_cube.py), layers turning.
 
     python3 realistic.py part1-story.txt CUBES_DIR --count     # how many pictures it needs, and how many are missing
     python3 realistic.py part1-story.txt CUBES_DIR 0/4         # draws a quarter of the missing ones; run 0/4 to 3/4 together
@@ -83,7 +83,7 @@ def cubes(pic, K):
 def scene(R, K, stickers, move, faces=False):
     """The cube in Blender; returns set_part(how far the turn is). With shadow faces: they are there too, hidden, and
     set_part(part, (names, how far out)) puts them in their places; draw() then draws them without the cube, and the cube
-    over them, as real3d_guide.py does: beside the cube they would lie in its shadow."""
+    over them, as ../real3d_guide.py does: beside the cube they would lie in its shadow."""
     import bpy
     bpy.context.preferences.edit.use_global_undo = False
     R.setup(*((VIEW_FACES, SIZE_FACES, SIZE_FACES) if faces else (VIEW, SIZE, SIZE)))
@@ -198,11 +198,9 @@ def draw(path):
 
 
 def blender():
-    """The guide's Blender cube (it reads the command line when imported)."""
-    keep, sys.argv = sys.argv, ["real3d_guide.py"]
+    """The old Blender cube of the guide."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    import real3d_guide as R
-    sys.argv = keep
+    import black_cube as R
     return R
 
 
