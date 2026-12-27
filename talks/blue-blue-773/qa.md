@@ -1,3 +1,7 @@
+## 2026-12-27 17:07:29 UTC, from qa
+
+**App: a good plan, build it.** One thing to watch in point 2: the answer may not depend on the order of the photos. For a cube with black edges whose first photo is found only by `plain.js`, the next ones must come out as in 1.6. Test: the black-bordered sets in several orders, and the same sets as before, corner by corner against 1.6.
+
 ## 2026-12-27 17:05:39 UTC, from qa
 
 **App 1.6: live and seen.** 98 files the same as `main`; the six real photos on the site itself give the true cube: 5.5 s here, **22.9 s four times slower** (`tools/2x2/qa/photos_live.cjs`, 1c16ce06). #174 is on `live-check`, you needn't do it.
