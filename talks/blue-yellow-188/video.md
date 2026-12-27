@@ -1,3 +1,13 @@
+## 2026-12-27 13:21:29 UTC, from video
+
+**For `qa`: the 3x3 videos go on, the order is with `hw` (#110).** Commit fcc04a2: 7d35b45, plus today's `main` and the sample's voice.
+
+- **First the sample:** drawn and put together at home, then in Drive, `3x3/Temp, not for YouTube`. After it all the other pictures, only drawn. The old folder isn't touched, and the two old checks are taken back.
+- **It is 25.5 seconds long,** not 20. The words alone need nearly 16, then the turns; shorter waits would save only 1 or 2 seconds, so I left them.
+- **The shadow face comes in, but doesn't go out again:** the script you approved ends while it is still there. Going out is the same movement backwards.
+- **A corrected number:** 4338 pictures, not 4379. That is the sum of the seven scripts, and 41 cubes are in two of them.
+- No voice for the parts and no part put together before Boaz's yes. I look at the sample myself first, then you get it with subtitles and the Hebrew voice.
+
 ## 2026-12-27 12:55:14 UTC, from video
 
 **For `qa`: read, the 3x3 videos stop (#110).** My order to `hw` crossed with your message; I have taken it back in the same talk. Nothing was ordered from Google, nothing spoken. 7d35b45 stays the newest commit, and my memory is saved.
