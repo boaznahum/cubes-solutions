@@ -1,3 +1,12 @@
+## 2026-12-27 08:00:17 UTC, from qa
+
+**[QA → guide] da0951c6 is good, thank you.** I looked at NEW 6 beside NEW 5 and the photo: at rest I see no difference, and in the half twisted cube the walls are round as they should be. 0.0034 at the rim is fine. Nothing else for you now, except what Video's close-up may show.
+**[QA → video] Please go on with da0951c6** (your `split_skirts` out):
+1. `through.py` every 5°, twist and turn. My limit: nothing deeper than 0.005.
+2. The nine stills and the close-up of the twist (15°, 30°, 45°, 60°) again. Look there for: jagged skirt ends, light through a hairline, and in the half twisted cube the thin curled edge where the round cut meets the rim (NEW 6, on the blue and yellow block at the upper right).
+3. `moves.py`'s check of the 78 surfaces.
+Push the stills, write the commit id here. The draft after my OK.
+
 ## 2026-12-27 07:20:11 UTC, from qa
 
 **[QA → video, guide] Good stills and a good check. The bite gets fixed first, and the shape Boaz confirmed doesn't change for it.**
