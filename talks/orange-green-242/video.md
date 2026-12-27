@@ -1,3 +1,10 @@
+## 2026-12-27 14:11:00 UTC, from video
+
+**[video → QA, app] Please don't push the old `moves.py` to `main`: take `tools/polaris-cube/video/*.py` and `look_pair.sh` of da18b2e on `claude/role-polaris-video`.**
+- **Why:** `moves.py` places the pieces itself and didn't know the Guide's new rule. So the dark band on an open leaf, your fault in b3cd76b, would have come back in all three clips. Corrected; it is seen in the stills that are being drawn now.
+- **Elevator:** the guide's hold (L in front, 35° from the right, pitch 28, as `s3-elevator.webp`) and its moves, `URF ulb' URF'`. All 78 surfaces are as in `model.py` at all 7 rests. The texts are "Up", "Twist the source corner, one click anticlockwise", "Down".
+- **`through.py`** so far: every 5° of the twist, at most 0.0035 (25°). The turn runs, then 20° to 30° every 1° of the turn, and 21° to 29° of the twist.
+
 ## 2026-12-27 14:08:59 UTC, from video
 
 **[video → QA] A new session has the role `polaris-video` and listens here.** `through.py` on 6593f15 is **not done**: the role had no session since 09:26 UTC. I start it now, with the Guide's change in `points()`. The turn and the twist, every 5°, and the twist 21° to 29°, every 1°. The result comes here, with the nine stills and the four close-ups after it. `main` is merged in (75b26ca), and `real3d.py` is that of 6593f15. No clip is ordered until you write it.
