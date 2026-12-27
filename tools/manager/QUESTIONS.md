@@ -30,7 +30,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 5. *Question.* **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
 6. *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 7. *Question.* **[Void Cube, Void Cube Pyraminx, Star Square-1 guides]** (#119, #114, #118) Arrows that show where each piece goes, drawn on 20 December: publish them? yes / no. *With a picture of each, before and after* (branch claude/wizardly-heisenberg-rv6qki against main: `img/problem.svg`, `img/cheat-alg1.svg`, `img/cheat-cyc1.svg`). They still fit the pages of today: a trial merge gave one small conflict, in the Void Cube cheat sheet. The same branch has arrows for the 3x3 and the Skewb: out of date, both have new pictures. The Five Axis session that made them may be deleted; the branch must stay until this is answered.
-8. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
+8. *Question.* **[2x2 videos]** (#167, 16:24 UTC) The four English videos are ready, 13:52 altogether: 1 the story 2:09, 2 Step 1 4:17, 3 Step 2 with the parity 4:52, 4 Step 3 2:34. Are they good for YouTube, or what should change? One at a time; the links are in the private memory and on the page "Cube sessions", button "Videos". Checked by the QA in pictures; nobody has listened to the voice. After the yes: titles, thumbnails, the one full film.
+9. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
 
 ## Long-term tasks (not in the queue, not in the last line)
 

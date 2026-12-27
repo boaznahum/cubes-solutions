@@ -31,14 +31,14 @@ ROWS = {
     "3x3": [
         ("work", "The guide with your GAN is live and tested. App 1.16 with the same cube is live too. Now checks the new videos; the first pictures are right.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "1.16 is live: the cube looks like your GAN. Now 1.17, small: the little cubes must come back after the page was in the background.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
+        ("work", "1.16 is live: the cube looks like your GAN. 1.17 goes live now: small cubes and photos come back after the page was in the background.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
         ("work", "Draws the English videos again with your GAN: the first pictures are right, now part 7 as a sample, then all. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
         ("work", "App 1.5 is live and tested. Now looks at the four English videos as they come.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("archived", "The guide is finished and live: the parity, your photo of the solved cube, all pictures sharp on a phone.", "session_01YRgLpba9A4G7evyEXbtxem"),
         ("work", "1.5 is live: enter a cube by hand, without photos. Now a better reader for photos of a cube like yours, without black edges.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "All four English videos are drawn. Checks them now; then you get the links.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "The four English videos are ready, under Videos below. Waits for your word on them; it is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -110,7 +110,7 @@ PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4
 VIDEOS = [
     ("3x3", [("English", [(t, f"3x3 English {n}") for n, t in enumerate(PARTS)]),
              ("Hebrew voice, to be corrected", [(t, f"3x3 Hebrew {n}") for n, t in enumerate(PARTS)])]),
-    ("2x2", [("English, a sample. The four parts are being made", [("One corner of Step 3", "2x2 sample, English")])]),
+    ("2x2", [("English", [(t, f"2x2 English {n}") for n, t in enumerate(("1 The story", "2 First layer", "3 Yellow corners in place", "4 Turn the yellow corners"), 1)])]),
     ("Polaris", [("Clips, no sound", [(t, f"Polaris {t}") for t in ("Full corner turn", "Elevator", "Star algorithm")])]),
     ("Bandaged 5x5", [("On YouTube", [("The full solution, 63 minutes", "https://youtu.be/UPlcvhL_EKM"), ("Step 2 cases, 16 minutes", "https://youtu.be/ypQKJUOwzPE")])]),
 ]
@@ -119,7 +119,7 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
     ("Review the apps", "New versions: 3x3 1.16, 2x2 1.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: three notifications, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: three notifications, five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
