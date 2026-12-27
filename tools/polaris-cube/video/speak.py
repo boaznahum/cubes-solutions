@@ -2,15 +2,20 @@
 
     python3 speak.py                                   # checks the sentences and prints them beside their moves; no sound, no cost
     python3 speak.py corner SILENT.mp4 OUT.mp4         # makes the clip with the voice, and OUT.srt with the same words
+    python3 speak.py corner SILENT.mp4 OUT.mp4 VOICE   # the same with the sentences in the folder VOICE: nothing is spoken anew
+    python3 speak.py --voice VOICE                     # puts the sentences of all clips in the folder VOICE, for another computer
 
 SAY: (seconds in the silent clip, sentence); "" = nothing is said, but the clip goes on from there only now. Where the picture has a text, the voice reads exactly that text and begins with
 it: check() stops if not. Where it has none (the start, the end), the sentence is in the .srt only. No move gets slower:
 a clip only stands still longer at the end of a rest before the next sentence. The voice: ../../bandaged-5x5/video/voice.py;
 every sentence is kept there, so it is paid for once.
 """
+import hashlib
 import os
+import re
 import subprocess
 import sys
+import wave
 
 import numpy as np
 
@@ -86,20 +91,43 @@ def stamp(t):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
-def make(clip, silent, out):
+def sentence(s, folder=None):
+    """(the wav file of a sentence, its length). With a folder: only from there. A long silence before the first word is cut off."""
+    if not folder:
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "bandaged-5x5", "video"))
+        import voice
+        spoken, _ = voice.speak(s, VOICE)
+        with wave.open(spoken) as f:
+            rate, x = f.getframerate(), np.frombuffer(f.readframes(f.getnframes()), "<i2")
+        first = int(np.nonzero(np.abs(x.astype(int)) > 400)[0][0])
+        x = x[first - rate // 20:] if first > rate // 2 else x
+        folder = os.path.join(os.path.dirname(spoken), "polaris")
+        os.makedirs(folder, exist_ok=True)
+        with wave.open(name(s, folder), "wb") as f:
+            f.setparams((1, 2, rate, 0, "NONE", ""))
+            f.writeframes(x.tobytes())
+    with wave.open(name(s, folder)) as f:                  # not there: it stops
+        return name(s, folder), f.getnframes() / f.getframerate()
+
+
+def name(s, folder):
+    return os.path.join(folder, hashlib.sha256(s.encode()).hexdigest()[:16] + ".wav")
+
+
+def make(clip, silent, out, folder=None):
     sys.path.insert(0, os.path.join(HERE, "..", "..", "bandaged-5x5", "video"))
     import voice
     assert not os.path.exists(out) and os.path.abspath(silent) != os.path.abspath(out), "nothing is overwritten"
     line = check(clip)
-    sound = [voice.speak(s, VOICE) if s else (None, 0) for _, s in SAY[clip]]
+    sound = [sentence(s, folder) if s else (None, 0) for _, s in SAY[clip]]
     order, starts = plan(line, [(round(t * M.FPS), n) for (t, _), (_, n) in zip(SAY[clip], sound)])
     for (_, s), a, (_, n), b in zip(SAY[clip], starts, sound, starts[1:] + [len(order) / M.FPS]):
         assert a + n < b or not s, s
         print(f"{a:6.2f} - {a + n:6.2f}  (next {b:6.2f})  {s}")
     wav = out + ".wav"
     voice.track([(a, p) for a, (p, _) in zip(starts, sound) if p], len(order) / M.FPS, wav)
-    w, h = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of",
-                                    "csv=p=0:s=x", silent], check=True, capture_output=True, text=True).stdout.strip().split("x"))
+    info = subprocess.run(["ffmpeg", "-hide_banner", "-i", silent], capture_output=True, text=True).stderr
+    w, h = map(int, re.search(r"Video:.*? (\d{3,})x(\d{3,})", info).groups())
     size = w * h * 3 // 2
     read = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", silent, "-f", "rawvideo", "-pix_fmt", "yuv420p", "-"], stdout=subprocess.PIPE)
     write = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{w}x{h}", "-r", str(M.FPS), "-i", "-",
@@ -115,7 +143,7 @@ def make(clip, silent, out):
     write.stdin.close()
     assert write.wait() == 0 and read.wait() == 0, "ffmpeg"
     os.remove(wav)
-    with open(os.path.splitext(out)[0] + ".srt", "w", encoding="utf-8") as f:
+    with open(os.path.splitext(out)[0] + ".srt", "w", encoding="utf-8", newline="\n") as f:
         for i, ((_, s), a, (_, n)) in enumerate([x for x in zip(SAY[clip], starts, sound) if x[0][1]], 1):
             f.write(f"{i}\n{stamp(a)} --> {stamp(a + n)}\n{s}\n\n")
     compare(line, order, silent, out)
@@ -138,7 +166,12 @@ def compare(line, order, silent, out, w=960, h=540):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4:
+    if sys.argv[1:2] == ["--voice"]:
+        import shutil
+        os.makedirs(sys.argv[2], exist_ok=True)
+        for s in sorted({s for said in SAY.values() for _, s in said if s}):
+            shutil.copy(sentence(s)[0], sys.argv[2])
+    elif len(sys.argv) in (4, 5):
         make(*sys.argv[1:])
     else:
         for name in SAY:
