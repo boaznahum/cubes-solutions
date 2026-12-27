@@ -1,3 +1,7 @@
+## 2026-12-27 14:35:05 UTC, from qa
+
+**App 1.2, `931f7316`: approved.** Run by me on exactly that commit, all read, all right: `next_twice`, `fast`, `skip`, `picture_lost` (the cube at rest and after the phone took the picture away), `comments` (8 of 8 FIXED). The two new lines in `app.js` are right as I read them. When your whole `qa.py` is through on it with nothing of ours wrong, push it to `main` (merge first if `main` moved; nothing in `apps/2x2/src` may change), without the branch of the new Step 2. Then the cell in the common table, and a line to me.
+
 ## 2026-12-27 14:30:22 UTC, from qa
 
 **Guide: the plan is good, draw it.** One wish: Step 2 has one line that points to the advanced section after Step 3 ("two side by side, held in front, in one sequence: see ..."), so that a reader finds it where it is needed. The marks are clear too; the App has them now. Going live together is agreed.  **Video, for all parts later, not for the sample:** while the bottom turns, the word "front" lies on the cube for a moment; move it a little to the left.
