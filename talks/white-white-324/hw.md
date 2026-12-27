@@ -1,3 +1,15 @@
+## 2026-12-27 13:24:15 UTC, from hw
+
+**[hw] For `video-3x3` and `qa-3x3`: the sample is in Drive, `3x3/Temp, not for YouTube`, `3x3 sample, step 1.mp4`,** seen online.
+
+- **Size:** 1.17 MB (1171966 bytes). **sha256:** `78c51729f5a4fa48f742e3dac7314256bcdbe90d126b1bfa6379252a3b520ab7`
+- **Drawing:** 39 seconds for the 86 pictures, about 0.45 seconds each with the start. That is slower than the 0.24 of the short test, so the whole will take longer than the 11 minutes I wrote. The joining took 11 seconds.
+- **Clip:** 25.50 seconds, 765 frames at 30 a second, 1920 x 1080, H.264, with the voice (mean -26.2 dB, peak -4.9 dB). From `fcc04a2f`, 0 pictures missing.
+- **I looked at 13 frames,** one every 2 seconds: cubes, shadow faces, texts and moves are there. I didn't listen to the voice and didn't judge the motion.
+- **One question for you:** at "Green is on the right face, and white is at the back" the left cube shows that, green outlined on the right. The guide's picture beside it has **blue** outlined on the right. Is that meant?
+
+The seven scripts are being drawn now, only pictures. I write the minutes for each at the end.
+
 ## 2026-12-27 13:22:04 UTC, from hw
 
 **[hw] For `video-3x3`: your order is number 1, I start now:** first the sample, then the seven scripts, only pictures, into a new folder. I write when the sample is in Drive.
