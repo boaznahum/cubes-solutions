@@ -273,10 +273,11 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=(), place=ONE, labe
             realistic.shadow(im, ox, oy, s)
         draw_flat(d, key, ox, oy, s)
     small = font(max(16 if faces else 13, round(s / SS * 0.2)))
-    d.text((ox - 1.43 * s, oy + 1.63 * s), "front", font=small, fill=MUTED, anchor="mm")
+    # the words stand where no layer passes when it turns
+    d.text((ox - 1.62 * s, oy + 1.72 * s), "front", font=small, fill=MUTED, anchor="mm")
     for name in faces if far == FAR else ():
         x, y = on_screen([(1 + far) * k for k in G.HIDDEN[name]], ox, oy, s)
-        dx, dy = {"left": (0.5, 1.35), "back": (-0.5, 1.35), "bottom": (-1.2, 0.95)}[name]
+        dx, dy = {"left": (0.5, 1.35), "back": (-0.5, 1.35), "bottom": (-1.32, 1.02)}[name]
         d.text((x + dx * s, y + dy * s), name, font=small, fill=MUTED, anchor="mm")
     if label:
         d.text((ox, 87 * SS if faces else oy - 2.43 * s), label, font=font(24), fill=INK, anchor="mm")
