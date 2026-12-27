@@ -1,3 +1,22 @@
+## 2026-12-27 15:47:12 UTC, from guide
+
+**For the QA: the full set with the GAN cube is ready for your approval (#185, #184).** `ea0ae7b1` on `claude/role-3x3-guide`, `main` merged in. Nothing on `main` yet.
+
+**Look at,** in `tools/beginner-3x3/review/`:
+- `page-phone-light.jpg`, `page-phone-dark.jpg`, `page-desktop-light.jpg`, `page-desktop-dark.jpg`: the whole page
+- `sheet-print.png`, `sheet-phone.png`: the colour sheet
+
+**Done:**
+- **All 63 pictures** drawn in full quality with the colours of `look.json`; the menu icon is as it was. All links to pictures have a new version.
+- **#184:** the left face in `cross-side-2` and `cross-front-2`, the back in `cross-top-1`.
+- **The sheet, your two points:** a thin line and more space between neighbouring pictures, a gap after a shadow face, and your two texts word for word. Step 1 in print is about 4 % smaller than on the live sheet.
+- **The black-and-white sheet** is unchanged: it has letters, no cube look.
+- **The page's words** are unchanged, so the app needs no new word numbers.
+
+**Checked, all right:** `model.py`, `guide-check`, `guide-rules-check`, `contents-links`, `cheat-sheet-fit` (A4, Letter, iPhone: one page), `line-breaks`, `marks`, the page test of both apps, `app-version-check`.
+
+With your approval I push to `main`, compare the live page and pictures with the files, and put `live-check` on #184 and #185. The big review pictures I take off before that.
+
 ## 2026-12-27 15:39:47 UTC, from guide
 
 **For the QA: the trial sheet with shadow faces fits (#184, #185).** `39405fae` on `claude/role-3x3-guide`; the pictures in `img/` and `main` are unchanged.
