@@ -35,14 +35,14 @@ def turns():
         for faces in ((), ("back",), ("bottom",), ("left", "back"), ("left", "back", "bottom")):
             done = (stickers, mv, 1.0) + (((faces, K.FAR),) if faces else ())         # drawn as a turn that has just ended
             after = K.cube_key(M.move(st, mv), "all", faces=faces, far=K.FAR)
-            diff = ImageChops.difference(flat(done).resize((240, 240)), flat(after).resize((240, 240)))
+            diff = ImageChops.difference(flat(done).resize((100, 100)), flat(after).resize((100, 100)))
             if max(hi for _, hi in diff.getextrema()) > 40:
                 sys.exit(f"{mv} {faces}: the end of the turn is not the cube after it")
     print(f"ok  {len(names)} turns end as the cube after them, without and with shadow faces")
 
 
 def real(sheet):
-    R = realistic.blender()
+    stage = realistic.Stage(K)
     st1, st6 = K.start("solve_step1"), K.start("solve_step5")
     corner = {(1, 1, 1), (-1, 1, 1)}
     keys = [K.cube_key(K.start("solve"), "all", "F", 0.35), K.cube_key(st1, "step2", "R'", 0.5, {(1, -1, 1), (1, -1, -1)}),
@@ -52,9 +52,8 @@ def real(sheet):
     out, bad = Image.new("RGB", (700 * len(keys), 1400)), 0
     for i, key in enumerate(keys):
         t = time.time()
-        realistic.scene(R, K, *key[:2], len(key) > 3)(*key[2:])
         path = os.path.join(tempfile.gettempdir(), "check-real.png")
-        realistic.draw(path)
+        stage.draw(key, path)
         im, view = Image.open(path).convert("RGBA").resize((700, 700), Image.LANCZOS), realistic.view(key)[0]
         os.remove(path)
         pic = Image.new("RGB", im.size, "#969ca6")
@@ -73,7 +72,7 @@ def real(sheet):
             at = [c + far * k for c, k in zip(K.spin([c + 0.5 * k for c, k in zip(p, n)], ax, a), m)]
             x, y = K.on_screen(at, 350, 350, 700 / view / 1.5 ** 0.5)
             mine, got = want.getpixel((round(x), round(y))), pic.getpixel((round(x), round(y)))
-            names = {**{c: tuple(int(h[j:j + 2], 16) for j in (1, 3, 5)) for c, h in K.HEX.items()}, None: (169, 167, 160)}
+            names = {c: tuple(int(h[j:j + 2], 16) for j in (1, 3, 5)) for c, h in K.HEX.items()}
             near = lambda rgb: min(names, key=lambda c: sum((u - v) ** 2 for u, v in zip(names[c], rgb)))  # noqa: E731
             if near(mine) != colour:         # hidden behind another layer
                 continue

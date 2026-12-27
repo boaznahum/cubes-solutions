@@ -1,5 +1,5 @@
 """The 3x3 beginner guide's pictures with Boaz's real GAN cube (#185): shape and colours from guides/beginner-3x3/look.json,
-drawn by cube3d.py. (Until 2026-12-27 a black cube with stickers: black_cube.py, still used by the videos and test photos.)
+drawn by cube3d.py. (Until 2026-12-27 a black cube with stickers: black_cube.py, still used by the test photos.)
 
 The guide's own figures.py draws every picture; this only swaps how a cube is drawn. The camera is orthographic and looks
 along the guide's own (1, 1, 1) direction at the same scale, so everything figures.py draws on top (arrows, outlines,
