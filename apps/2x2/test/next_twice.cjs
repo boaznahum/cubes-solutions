@@ -13,9 +13,14 @@ const { open, ready, next } = require('./site.cjs');
     const took = []; let was = await see(p);
     for (let k = 1; k <= s.moves; k++) {
       if (k > 1 && was.fresh) await tap(p, 60);      // a new page: its first tap begins its own turn
-      await p.waitForTimeout(150); const t = Date.now(); await tap(p, 0);
-      const there = await until(p, ([at, now]) => { const a = JSON.parse(localStorage.getItem('2x2')).at, n = [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now'); return a === at && n === now + 1 || a === at + 1; }, [was.at, was.now]), is = await see(p);
-      took.push(there ? Date.now() - t : `not on: ${JSON.stringify([was, is])}`); if (!there) break; is.fresh = is.at > was.at; was = is; if (is.moves !== s.moves) break;
+      await p.waitForTimeout(150);
+      // the time is taken in the page: from the tap to the end of the first picture that has the new move (asked from outside, it counts the page's other work too)
+      const ms = await p.evaluate(([at, now]) => new Promise(done => {
+        const t0 = performance.now(), on = () => { const a = JSON.parse(localStorage.getItem('2x2')).at, n = [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now'); return a === at && n === now + 1 || a === at + 1; };
+        document.getElementById('next').click();
+        (function each() { if (on()) requestAnimationFrame(() => setTimeout(() => done(performance.now() - t0))); else if (performance.now() - t0 > 3000) done(null); else requestAnimationFrame(each); })();
+      }), [was.at, was.now]), there = ms !== null, is = await see(p);
+      took.push(there ? Math.round(ms) : `not on: ${JSON.stringify([was, is])}`); if (!there) break; is.fresh = is.at > was.at; was = is; if (is.moves !== s.moves) break;
       await p.evaluate(() => document.getElementById('next').disabled) && took.push('Next is off');
     }
     ok(took.length && took.every(m => m < 700), `${way}: a row of ${s.moves} moves from page ${s.at} to ${was.at}, each tap goes one on, after ${took.join(', ')} ms`);
