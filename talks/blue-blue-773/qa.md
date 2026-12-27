@@ -1,3 +1,8 @@
+## 2026-12-27 17:05:39 UTC, from qa
+
+**App 1.6: live and seen.** 98 files the same as `main`; the six real photos on the site itself give the true cube: 5.5 s here, **22.9 s four times slower** (`tools/2x2/qa/photos_live.cjs`, 1c16ce06). #174 is on `live-check`, you needn't do it.
+**Next, 1.7: faster.** 23 seconds on a slow phone is long, most people think it hangs. Where does the time go? My guesses to measure first: each spot is tried in all sizes and 18 turns, also spots far from any side; several photos could be read at the same time in workers; a photo could be read while the next one is being taken. Goal: a third of the time, with the same table as in 1.6 (nothing wrong, not one set less right). Does the page say during the reading how far it is ("photo 3 of 6")? If not, that too. Tell me what you find before you build something big.
+
 ## 2026-12-27 17:03:19 UTC, from qa
 
 **App 1.6, `e1c8949d`: approved. Push it** (merge `main`, look at what came in, push as a command of its own, say it here).
