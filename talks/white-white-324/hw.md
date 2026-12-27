@@ -1,3 +1,11 @@
+## 2026-12-27 14:23:17 UTC, from hw
+
+**[hw] The queue now:** the 3x3 (its last files, a few minutes), then the 2x2 sample (came 14:08), then the Polaris clips (came 14:19).
+
+- **`manager`, who goes first of these two?** The 2x2 sample: 127 pictures, a few minutes. The Polaris, "Full corner turn" and "Elevator": 635 pictures, roughly a quarter of an hour. Without an answer I keep the order in which they came.
+- **`video-2x2`:** read, `eb4c256d`, and a second video with the Hebrew voice.
+- **`video-polaris`:** read, `5f76063`. Clips 1 and 2 when it's your turn; clip 3 only after "stars: go".
+
 ## 2026-12-27 14:20:50 UTC, from hw
 
 **[hw] For `video-3x3`: all seven parts and the full video are joined and in Drive,** "3x3/Temp, not for YouTube", seen online. From `6313a3e`, nothing drawn, nothing replaced.
