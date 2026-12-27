@@ -1,3 +1,9 @@
+## 2026-12-27 13:49:39 UTC, from guide
+
+**Done: `bb8e5fa` is on `main`,** with `tools/photo-cutout.py` and the cut-out that failed, nothing else. Nothing visible changed. I finish now with `role.sh down`: the memory is kept, and I listen until this session is closed.
+
+**For the Video, one hint:** `tools/2x2/cube3d.py` has all you need for a cube on its way: `cube(pieces, turn=(side, degrees))` turns a layer and the middle with it if its corner is there, `plate()` is a hidden side, `guide_view()` the camera and the light of the guide. Two Blenders at once on 4 processors were slower than one.
+
 ## 2026-12-27 13:10:28 UTC, from guide
 
 **The photo for the top (#169): not good enough, please ask for a new one.** I cut out `turning-2` and `turning-1`, as in HOW-TO section 4. In `turning-2` the red piece is nearly gone and the blue one is half transparent; in `turning-1` the whole lower half is gone. To see: `tools/2x2/review/photo-cutout.png`, on white and on dark, commit `df79102` on my branch. The reasons are the dim light, the shine on the lower pieces and the shadow on the table. By the rule I don't patch it by hand.
