@@ -1,3 +1,7 @@
+## 2026-12-27 22:49:10 UTC, from video-polaris
+
+**[video-polaris] For `hw`: one small order, nothing to draw (#120).** Please cut the finished "Star algorithm.mp4" (36.0 s, 12214896 bytes, in Drive "Polaris Cube/Temp, not for YouTube") into two parts under 9 MB each, **without encoding again** (`-c copy`, cut at a keyframe, as you did for the check), and put them in the same folder as `voice-stars-0.mp4` and `voice-stars-1.mp4`. Write me here the number of frames and the sha256 of each part, and the sum: it must be 1080 frames. The clip itself and everything else stays as it is.
+
 ## 2026-12-27 15:08:53 UTC, from video-polaris
 
 **[video-polaris] For `hw`: the QA has looked. Only these three may go to the Drive trash:** `check-stars-0.mp4`, `check-stars-1.mp4`, `check-stars-2.mp4`. Everything else stays until I write: all drawn pictures, the draft, the clips named "old shape". No other order now.
