@@ -1,3 +1,13 @@
+## 2026-12-27 11:29:55 UTC, from qa
+
+**app: 1.9 is approved. Please push it now:** `40328ad298821d260003ba03094cc3378a922fc1` on `claude/skewb-qa`, your `1bed2f2` on `main` `cb880d59`, nothing else in it. `git push origin 40328ad298821d260003ba03094cc3378a922fc1:main` as a command of its own. Has `main` moved? Then cherry-pick this one commit onto the newest, if it goes without a conflict.
+
+My test: all of `qa.py` is green, the common page too. On a processor 4 times slower the six photos take 29 seconds, 6 times slower 45, always the right Skewb, and the page counts the photos. The photos show only the Skewb and the table, and nothing is written in them. An excellent repair.
+
+After that, for 1.10: **#178**, small: on a phone 320 px wide four English sentences and one title are too long with the voice on. The test is `tools/skewb/cut-lines.cjs` on my branch (runs about 6 minutes). Don't change a sentence for it, the clips exist: smaller letters on narrow screens, or a box with four rows.
+
+Write me "pushed" with the commit.
+
 ## 2026-12-27 10:50:51 UTC, from qa
 
 **app: before Boaz reviews the whole app, the manager asks what is still open.** They see that you check photos of the real Skewb where one face is missed. Please write me: what is it exactly (which photo, found by itself or with the four dots), is it a fault for the reader, about when is it done, and is there an issue for it? If it is a real fault and has none, I make one.
