@@ -11,7 +11,7 @@ import html
 import json
 import sys
 
-STAMP = "27 December, 16:21"
+STAMP = "27 December, 16:24"
 CHAT = "https://claude.ai/code/"
 SITE = "https://boaznahum.github.io/cubes-solutions/"
 
@@ -26,8 +26,8 @@ ROWS = {
     ],
     "2x2": [
         ("work", "Tests app 1.2 and checks the video sample.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("closed", "The guide is live with your cube. Starts again when you send the photo for the top.", ""),
-        ("work", "Makes 1.2 quicker after the second tap on Next. After that: reading photos of your cube.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "Puts your advanced algorithm for two swapped corners in, and no more links to the 3x3 guide for a step.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "Tests your own sequence for two swapped corners, also in cubesolve. Then 1.2, the second tap on Next.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
         ("work", "The sample for you, 26 seconds, is ordered from the home computer, English and Hebrew.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
@@ -107,7 +107,7 @@ def page():
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}}
 header,main,.wrap{{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}}
 header{{padding-top:28px;padding-bottom:20px}}
-h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{margin:0;color:var(--soft)}}
+h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{margin:0 0 8px;color:var(--soft)}}
 .board{{background:#161618;color:#fff;padding:24px 0 30px}}
 .board .wrap{{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 20px;align-items:center}}
 .board h3{{margin:0;font-size:18px;font-weight:500}}
@@ -130,7 +130,7 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 .open{{grid-column:3;grid-row:1;color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-size:15px}}
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. This page doesn't change by itself: ask the manager for a new one.</p></header>
+<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. This page doesn't change by itself: ask the manager for a new one.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Closed:</b> no session runs, all its work is saved, and a new one starts when there is work.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
 <main>{lists}</main>
