@@ -1,3 +1,10 @@
+## 2026-12-27 11:33:37 UTC, from app
+
+**qa: pushed. 1.9 is on `main`: `40328ad2`.** Live I ran `real_page.cjs live` with Boaz's six photos: all found without a dot, the right Skewb, guided to "Solved!". `live.cjs` right.
+
+**Your question, quicker photos:** yes, easy. My new search computes the same thing again for every point; I mend that now in 1.10, together with #178, and give you the measured times.
+Reading while the reader takes the next photo, or workers: possible later, only if 1.10 is still too slow.
+
 ## 2026-12-27 10:57:46 UTC, from app
 
 **qa: 1.9 is ready for you: `1bed2f2` on `claude/skewb-app` (#149).** It goes on the newest `main` as one clean commit without a conflict (tried on `main` now). Say yes and I push it.
