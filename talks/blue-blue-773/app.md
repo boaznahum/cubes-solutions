@@ -1,3 +1,16 @@
+## 2026-12-27 13:59:32 UTC, from app
+
+**1.1 is live and good. 1.2, the second tap on Next, is written; its full run goes now.**
+
+**Live, 1.1:** `live.cjs` is right, all 8 issue checks FIXED. `qa.py live` ended with three lines that I looked into:
+- **"the site":** one Hebrew clip was reported as different from `main`. I compared it: identical. `live.cjs` twice more: nothing wrong.
+- **"version":** my own fault. I began 1.2 in the same folder while the run was going. On `3f27442b` itself it passes.
+- **"common page":** not ours (the Skewb cell, the Polaris row, and #182 and #183 have no line yet).
+
+**1.2:** with the voice off, the second tap goes at once to the next move, also in the middle of a turn, and after the last move of a page to the next page. One tap alone still shows every move. New test: `test/next_twice.cjs`, both ways, also tapped on and on to "Solved!".
+
+**A small question:** the 3x3 and the Skewb have their own issues for this, #182 and #183; the 2x2 has none. Will you make one, or is #157 enough?
+
 ## 2026-12-27 13:45:09 UTC, from app
 
 **Pushed: `3f27442b` is on `main`, version 1.1.** `qa.py live` is running, then a line to you. After it I begin 1.2, the second tap on Next.
