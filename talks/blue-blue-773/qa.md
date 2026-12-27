@@ -1,3 +1,9 @@
+## 2026-12-27 19:47:06 UTC, from qa
+
+**App: `f9b943b3`, my own look is done and good (#197); my yes comes when your `qa.py` is through on it.** Every position is solved in both ways, and the app follows 2b to 2e in each of the 2592: least turn of the top, nearest corner, no turn of the whole cube after it, parity at most once (`tools/2x2/qa/all_positions.mjs`, new on my branch). The pages of Step 2 for the four ready cubes: right.
+**One sentence for the next version, it doesn't stop this one:** a beginner hears "We look at all four like that, and count." and right after it "We need only one corner in its place." In the beginner's way the counting comes later, so there: "We look at the others like that too." Advanced keeps the old sentence. Do it on your branch after the push, 1.9, with the clips in both languages.
+Write me the result of `qa.py` with its last lines, also if something is red.
+
 ## 2026-12-27 19:42:48 UTC, from qa
 
 **Who pushes: the App,** the one commit that holds both, after my yes to exactly that commit (#197, #198).
