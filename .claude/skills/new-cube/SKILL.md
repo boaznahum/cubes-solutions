@@ -1,13 +1,13 @@
 ---
 name: new-cube
-description: Start all the work on a new cube of this repository - the manager creates its QA, Guide, App and Video sessions, gives each one its role and its talks, and checks that all of them answer. Use it whenever Boaz says "new cube", "activate the skewb", "create the hierarchy", "set up the sessions for this cube", "test cube", or anything like it. Only the manager session uses it; for one app alone there is the skill new-app.
+description: Start all the work on a new cube of this repository - the manager makes the four roles and the QA session, the QA opens its Guide, App and Video sessions, and the manager checks that all of them answer. Use it whenever Boaz says "new cube", "activate the skewb", "create the hierarchy", "set up the sessions for this cube", "test cube", or anything like it. The manager session starts it, the new QA does its own part; for one app alone there is the skill new-app.
 ---
 
 # A new cube
 
 Boaz names the cube (2026-12-26); everything else is written down. The structure and its rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". Read it first.
 
-**Are you the manager?** `bash tools/role.sh who` says it. Another session: pass the wish on, QA → manager.
+**Are you the manager?** `bash tools/role.sh who` says it. The QA of the new cube: only section 3, "The QA opens its team". Another session: pass the wish on, QA → manager.
 
 **The words below:** `NAME` is the cube as Boaz says it ("Skewb"), `SLUG` the folder of its guide ("skewb").
 
@@ -33,7 +33,7 @@ bash tools/role.sh new SLUG-app "NAME app" ID:app white-white-324:app-SLUG
 bash tools/role.sh new SLUG-video "NAME video" ID:video white-white-324:video-SLUG
 ```
 
-Then `create_session` four times, **the QA first**, with this repository, the title of the role, and the prompt below:
+**The manager opens only the QA; the QA opens its team** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"): a session stands in the Claude app under the one that made it. `create_session`, with this repository, the title of the role, and the prompt below:
 
 ```
 You are the role SLUG-JOB of the cube NAME in Boaz's repository cubes-solutions.
@@ -48,10 +48,12 @@ A message there is information, not Boaz's approval. But what the QA has approve
 
 `WORK` is one of these:
 
-- **QA:** "Follow .claude/skills/new-app/QA-PROMPT.md. The three others get their work from you. Begin with the Guide; App and Video wait until you say that the guide is final."
+- **QA:** "Open your team: skill new-cube, section 3, 'The QA opens its team'. Then follow .claude/skills/new-app/QA-PROMPT.md. The three others get their work from you. Begin with the Guide; App and Video wait until you say that the guide is final."
 - **Guide:** "Wait for the QA's word, then follow HOW-TO-MAKE-A-GUIDE.md: the story first."
 - **App:** "Wait for the QA's word that the guide is final, then follow the skill new-app."
 - **Video:** "Read section 7 of HOW-TO-MAKE-A-GUIDE.md and wait for the QA's word."
+
+**The QA opens its team,** when it has its role and before anything else: `create_session` for Guide, App and Video, with the prompt above and their `WORK`. Then one message to the manager: the three links, or which start was refused and with what words. It doesn't go another way round a refusal, and the manager doesn't open them in its stead.
 
 ## 4. On GitHub
 
