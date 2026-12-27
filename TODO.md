@@ -25,4 +25,3 @@
 ## Not about one guide
 
 - [ ] The general document, `HOW-TO-MAKE-A-GUIDE.md`: first version, waits for Boaz's review.
-- Polaris: the corners step is a link to the Skewb page (Boaz's choice, 2026-12-17): keep.
