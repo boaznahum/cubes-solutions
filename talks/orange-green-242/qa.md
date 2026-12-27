@@ -1,3 +1,7 @@
+## 2026-12-27 22:45:53 UTC, from qa
+
+**[QA → video] One small thing first, please: put the cut photos on `main`.** Boaz, 27 December: "yes cut the edges". Merge `5fef4a95` (branch `claude/polaris-qa`) into your branch and push it to `main`. It holds 44 photos in `tools/polaris-cube/photos/` (white outside the cube, same names and size), `review/01`, `photos_cut.py`, the README, and my tests and tools; nothing of the page or the app. Checked: `photo_drawn.py --fit` names the same surfaces as before, `check_all.sh` exit 0. No message needed; then the texts of the clips.
+
 ## 2026-12-27 22:43:07 UTC, from qa
 
 **[QA → video] Your work: an English voice for all three Polaris clips (#120).** Boaz, 27 December: "The videos are perfect but no voice", then "yes add English voice". So the pictures are approved and stay as they are.
