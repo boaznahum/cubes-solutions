@@ -1,0 +1,112 @@
+1
+00:00:00,000 --> 00:00:03,950
+Step 5, slowly. The yellow cross is done.
+
+2
+00:00:04,000 --> 00:00:05,750
+Four corners are left.
+
+3
+00:00:05,800 --> 00:00:14,750
+Goal: each yellow corner in its own place.
+It may still be turned the wrong way.
+
+4
+00:00:14,800 --> 00:00:18,783
+Turning them comes later, in step 6.
+
+5
+00:00:18,833 --> 00:00:26,017
+A corner is in its place, when its colours
+are the colours of the centres around it.
+
+6
+00:00:26,067 --> 00:00:30,883
+Look at this corner, at the back right:
+yellow, green and orange.
+
+7
+00:00:30,933 --> 00:00:37,183
+The centres next to it are green and orange.
+So it is in its place. The other three are not.
+
+8
+00:00:37,233 --> 00:00:42,250
+Turn the whole cube,
+until this corner is at the front right.
+
+9
+00:00:42,300 --> 00:00:48,183
+The front right corner stays.
+The other three must go round, as the arrows show.
+
+10
+00:00:48,233 --> 00:00:57,417
+This way, anticlockwise, these eight moves do it.
+
+11
+00:00:57,467 --> 00:01:04,750
+Now every corner is in its place.
+Some are turned the wrong way. That is fine.
+
+12
+00:01:04,800 --> 00:01:10,183
+On another cube, the three corners
+must go the other way: clockwise.
+
+13
+00:01:10,233 --> 00:01:15,617
+Again, the corner at the front right is in its place, and it stays.
+
+14
+00:01:15,667 --> 00:01:24,283
+We need no other moves. We do the same eight.
+
+15
+00:01:24,333 --> 00:01:28,117
+Look again: the other three
+are not in their places yet.
+
+16
+00:01:28,167 --> 00:01:35,183
+So, the same eight moves once more.
+
+17
+00:01:35,233 --> 00:01:37,617
+Now every corner is in its place.
+
+18
+00:01:37,667 --> 00:01:44,683
+One way round: do it once.
+The other way round: do it twice.
+
+19
+00:01:44,733 --> 00:01:47,450
+Sometimes no corner is in its place.
+
+20
+00:01:47,500 --> 00:01:55,283
+Then do the eight moves once, from any side.
+
+21
+00:01:55,333 --> 00:02:00,017
+Now one corner is in its place: here, at the back right.
+
+22
+00:02:00,067 --> 00:02:07,383
+Turn the whole cube, to bring it to the front right.
+And go on as before.
+
+23
+00:02:07,433 --> 00:02:14,883
+The same eight moves again.
+
+24
+00:02:14,933 --> 00:02:17,917
+Every corner is in its place.
+
+25
+00:02:17,967 --> 00:02:22,917
+The corners are in their places.
+Next, the last step: turn them.
+

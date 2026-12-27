@@ -80,12 +80,8 @@ SHADOW_D = 3.25         # how far out a shadow face floats: just clear of the cu
 # Shadow faces: a hidden face floats beside the cube, seen through it, as in the bandaged 5x5 guide. picture -> (faces before, faces after).
 SHADOWS = {"cross-back-1.svg": (("back",), ()), "cross-back-2.svg": (("back",), ()),
            "cross-bottom-1.svg": (("bottom",), ()), "cross-bottom-2.svg": (("bottom",), ()),
-           "corners-other-1.svg": (("bottom",), ()), "corners-other-2.svg": ((), ("left", "bottom")),
-           "middle-2.svg": ((), ("left",))}
-# Boaz's answers (2026-12-26): yes to these six, no to middle-2, which stays without. real3d_guide.py --shadows draws
-# them all, to show.
-APPROVED = {"cross-back-1.svg", "cross-back-2.svg", "cross-bottom-1.svg", "cross-bottom-2.svg",
-            "corners-other-1.svg", "corners-other-2.svg"}
+           "corners-other-1.svg": (("bottom",), ()), "corners-other-2.svg": ((), ("left", "bottom"))}
+# A new picture gets one wherever a hidden face matters for its moves (HOW-TO-MAKE-A-GUIDE.md); middle-2 stays without (Boaz, 2026-12-26).
 
 
 def reach(shadows, s):
@@ -247,7 +243,7 @@ def case_fig(name, label, cases, show, view="cube", w=560, h=285, s=28, track_fn
         if os.path.exists(stale):
             os.remove(stale)
         return
-    if name in SHADOWS and name in APPROVED:
+    if name in SHADOWS:
         shadow_fig(name, label, cases[0], show, s, track_fn)
         cheat_fig("cheat-" + name, label, cases[0], show, view, track_fn)
         return

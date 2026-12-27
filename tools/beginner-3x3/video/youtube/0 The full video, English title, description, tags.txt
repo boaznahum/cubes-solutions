@@ -1,0 +1,22 @@
+TITLE
+How to solve the 3x3 cube: the full solution, step by step
+
+DESCRIPTION
+The whole beginner solution of the 3x3 cube, layer by layer: first the story in short, then every step slowly, with every case.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+
+Chapters
+0:00 The whole method in short
+2:25 Step 1: the white cross
+8:54 Step 2: the white corners
+12:43 Step 3: the second layer
+16:58 Step 4: the yellow cross
+20:43 Step 5: the yellow corners in place
+23:06 Step 6: turn the yellow corners
+
+#cube #3x3cube #beginner
+
+TAGS
+3x3 cube, how to solve a cube, cube solving, beginner method, layer by layer, cube tutorial, white cross, yellow cross, cube for beginners, puzzle tutorial
