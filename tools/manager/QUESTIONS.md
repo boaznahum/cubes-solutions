@@ -13,7 +13,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-None.
+**[2x2 guide]** Boaz's own way to swap two corners (both versions are right: U2 side by side, U' across; 2x2 QA, 14:25 UTC): on the 2x2 page too, as advanced, beside the Rubik's sequence? Suggested: yes. The answer goes to the 2x2 QA.
 
 ## Questions
 
