@@ -34,10 +34,10 @@ ROWS = {
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "1.4 is approved. Tests entering a cube by hand, for 1.5. Then the reader for your photos.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("work", "The parity is written and approved. Now it puts your photo of the solved cube at the top of the page.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.4 is on its way to the site: the parity, and a louder English voice. Entering a cube by hand works already, it comes as 1.5 after the tests.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "You said yes to the sample: it makes the four parts now, in English. The Hebrew waits for your review of the 3x3 videos.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "1.4 is live and tested. Checks the first part of the video, and entering a cube by hand.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("wait", "The parity and your photo of the solved cube are live. Nothing left to do now.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "1.4 is live: the parity, and a louder English voice. Now 1.5: entering a cube by hand. Then a better reader for your photos.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "Makes the four parts in English; part 3 is being drawn, almost 5 minutes long. The Hebrew waits for your review of the 3x3 videos.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -106,9 +106,9 @@ DO = {}
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
-    ("Review the apps", "New versions: 3x3 1.15, 2x2 1.3, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.15, 2x2 1.4, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one notification, five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked", "you": "For you", "archived": "Archived", "closed": "Closed"}
