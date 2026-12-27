@@ -3,6 +3,7 @@
     python3 moves.py                                   # checks every clip below against the guide's model.py, draws nothing
     python3 moves.py stars FRAMES_DIR 480 8            # draws the pictures: clip, folder, width, samples
     python3 moves.py stars FRAMES_DIR 480 8 --part 1/3 # only every third picture, to share the work between programs
+    python3 moves.py corner FOLDER 960 32 --stills     # only 9 pictures: the start, middle and end of each step, the turn in thirds
     python3 moves.py stars FRAMES_DIR --join OUT.mp4   # puts the drawn pictures together, with the texts (Pillow, ffmpeg)
     CUBE_GPU=1 python3 moves.py ...                    # with the NVIDIA card
 
@@ -37,6 +38,7 @@ FOUR = [("turn", m, MOVES[m][0]) for m in ("URF'", "ULF", "URF", "ULF'")]
 OPEN = [("rest", 1.0), ("all", 60, "Twist all 8 corners half a click, anticlockwise")]
 CLOSE = [("all", -60, "Twist the corners back, clockwise"), ("rest", 0.4)]
 CLIPS = {                                  # name: (the camera's yaw and pitch, steps)
+    "corner": ((20, 22), [("rest", 0.8), ("all", 60, ""), ("turn", "URF'", ""), ("all", -60, ""), ("rest", 0.6)]),
     "stars": ((20, 22), OPEN + FOUR + [("cube", 180, "Turn the whole cube half way round")] + FOUR + CLOSE + [("tour",), ("rest", 1.0)]),
     "elevator": ((-20, 22), OPEN + [("turn", "URF", "Right up"), ("twist", "ulb'", "Upper back left corner: one click anticlockwise"),
                                     ("turn", "URF'", "Right down")] + CLOSE + [("tour",), ("rest", 1.0)]),
@@ -173,14 +175,20 @@ def show(pose):
         P.build.pieces[q].matrix_world = Matrix((to @ m @ to.T).tolist()).to_4x4()
 
 
-def draw(clip, folder, width, samples, part=(1, 1)):
+def draw(clip, folder, width, samples, part=(1, 1), stills=False):
     import bpy
     import clip as C
     C.VIEW, C.SHIFT = CLIPS[clip][0], 0    # the whole cube turns too: the same room on all sides
     C.scene(width, samples)
     os.makedirs(folder, exist_ok=True)
     poses = frames(clip)[1]
+    if stills:                             # for the clip "corner"
+        n = {k: round(s * FPS) for k, s in SECONDS.items()}
+        t, u = n["all"], n["turn"]
+        want = {0, t // 2, t, t + u // 3, t + u // 2, t + u - u // 3, t + u, t + u + t // 2, t + u + t}
     for i, pose in enumerate(poses):
+        if stills and i not in want:
+            continue
         path = os.path.abspath(os.path.join(folder, f"{i:04d}.png"))
         if i % part[1] == part[0] - 1 and not os.path.exists(path):
             show(pose)
@@ -223,4 +231,4 @@ if __name__ == "__main__":
         join(args[0], args[1], args[3])
     elif args:
         k = tuple(map(int, args[args.index("--part") + 1].split("/"))) if "--part" in args else (1, 1)
-        draw(args[0], args[1], int(args[2]), int(args[3]), k)
+        draw(args[0], args[1], int(args[2]), int(args[3]), k, "--stills" in args)

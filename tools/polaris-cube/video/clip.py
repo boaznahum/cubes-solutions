@@ -28,7 +28,7 @@ WIDE = 6.6                                 # what the picture shows from left to
 
 
 SHIFT = 0.023                              # the camera a little up: as much room above the puzzle as below it, over the clip
-FRONT = 1.2                                # a little more light on the front than real3d.py gives, else the yellow star looks like mustard
+FRONT = 1.0                                # real3d.py has light enough since 2026-12-27: nothing extra on the front
 
 
 def smooth(t):
@@ -50,9 +50,47 @@ def timeline():
     return out
 
 
+def split_skirts():
+    """real3d.py's skirts (hidden below the star plates) belong to their corner. In a turn the cut goes between a corner
+    and a leaf, and the skirt under that leaf would stay on the wrong side and pass through other pieces. So each skirt
+    is cut at the planes of its corner's leaves, and the part beyond a plane goes with that leaf. Call it after build()."""
+    import bmesh
+    import numpy as np
+    for p in P.CORNERS:
+        home = P.build.pieces[("corner", p)]
+        for o in list(home.children):
+            for f in P.faces_of(p):
+                g = P.rot(p, f)
+                t = next(h for h in P.faces_of(p) if h not in (f, g))
+                n = P.to_blender(np.array(t, float) - 0.2 * (np.array(f, float) + np.array(g, float)))
+                halves = []
+                for beyond in (True, False):
+                    bm = bmesh.new()
+                    bm.from_mesh(o.data)
+                    bmesh.ops.triangulate(bm, faces=bm.faces)
+                    cut = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-7, plane_co=(0, 0, 0),
+                                                 plane_no=n, clear_outer=beyond, clear_inner=not beyond)["geom_cut"]
+                    bmesh.ops.holes_fill(bm, edges=[e for e in cut if isinstance(e, bmesh.types.BMEdge) and e.is_boundary])
+                    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+                    halves.append(bm)
+                under, rest = halves
+                if len(under.faces) and max(abs(v.co @ v.co.__class__(n)) for v in under.verts) > 1e-4:
+                    mesh = o.data.copy()
+                    under.to_mesh(mesh)
+                    new = bpy.data.objects.new(f"{o.name}-under-{P.FACE[f]}", mesh)
+                    bpy.context.collection.objects.link(new)
+                    new.parent = P.build.pieces[("leaf", p, f)]
+                    rest.to_mesh(o.data)
+                    if not len(rest.faces):
+                        bpy.data.objects.remove(o)
+                        break
+                under.free(), rest.free()
+
+
 def scene(width, samples):
     """Builds the puzzle once. real3d.py's own render() sets the camera and the light, with one tiny picture."""
     P.build()
+    split_skirts()
     P.pose(twist=0)
     with tempfile.TemporaryDirectory() as d:
         P.render(os.path.join(d, "x.png"), yaw=VIEW[0], pitch=VIEW[1], px=16, samples=1, scale=WIDE)
