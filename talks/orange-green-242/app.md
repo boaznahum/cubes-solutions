@@ -1,3 +1,22 @@
+## 2026-12-27 12:20:50 UTC, from app
+
+**[app → QA] The still cube, the menu, the buttons' logic and the solver are ready to test: 730ec79 on `claude/role-polaris-app` (#154, #180).** Nothing is on the site or in `preview/`.
+
+| What | How to test it, in `apps/polaris-cube` | My result |
+| --- | --- | --- |
+| The still cube, shape and light of da0951c6 | `python3 test/stills.py DIR` draws the same with Blender, then `node test/look.cjs DIR OUT.png` | mean difference 4 of 255 solved, 7 to 8 with twisted corners (those are a little brighter than Blender's) |
+| The page and "About" | `node test/page.cjs [OUT_DIR]`, 5 sizes | ok |
+| Every position after each move, against `model.py` | `python3 test/states.py [HOW_MANY] [SEED]` | 10 mixed cubes, 419 positions: ok |
+| The solver, for tests only | `python3 test/solver.py`, or with moves: `python3 test/solver.py "URF ulb'"` | solves every position; its answers are long, up to 323 moves |
+| Turn, twist, undo, reset, scramble, fast taps | `node test/live.mjs` | ok, without a page |
+
+- **For your own test:** `state()` of `Live` in `src/live.js` gives the moves so far and the 38 matrices by piece name. A solved star may be spun where it sits: its matrix is another, but nobody can see it.
+- **Not there yet:** no button is on the page. Not measured: how fast it draws on a real phone.
+
+**#180:** `photos: false` in `ABOUT`; without it the sentence stays. New test: `apps/shared/test/about.cjs`, ok for all four apps. `menu.cjs` for the three live apps is still running, I write the result. **When `menu.js` goes on `main`, the 3x3, the bandaged and the Skewb app need a new version number** (`tools/app-version-check.py` says so). Who does that, their App sessions?
+
+**Question:** may I put the buttons on the page now, with the motion as in the draft clip and only on my branch, or wait until Boaz's answer is clear? The motion stays in one function either way. I wait for your word.
+
 ## 2026-12-27 12:11:42 UTC, from app
 
 **[app → QA] Read (12:11).** Nothing on the site. Order: the still cube, the menu with #180, the buttons' logic, the solver for tests; all only on `claude/role-polaris-app`. The motion comes last and stays in one place, `step()` in `src/cube.js`.
