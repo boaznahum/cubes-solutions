@@ -17,6 +17,7 @@ TESTS = {"an update of an open page": NODE + "update.cjs", "issue by issue": NOD
          "the clips, measured": "python3 build/voice_check.py", "the speaker, with made-up clips": NODE + "voice_button.cjs", "no voice of the phone": NODE + "one_voice.cjs", "the clips themselves": NODE + "real_voice.cjs 1 8",
          "Next before the turn": NODE + "skip.cjs", "faster": NODE + "fast.cjs", "voice off": NODE + "pace.cjs", "the picture is taken away": NODE + "picture_lost.cjs",
          "guiding, part 1": "PART=1 " + NODE + "browser.cjs -", "guiding, part 2": "PART=2 " + NODE + "browser.cjs -", "guiding, part 3": "PART=3 " + NODE + "browser.cjs -",
+         "small phones, English": "ONLY=320,568,en " + NODE + "narrow.cjs", "small phones, Hebrew": "ONLY=320,568,he " + NODE + "narrow.cjs",
          "cube = model": "python3 test/cube_model.py", "guide's model": "python3 ../../guides/2x2/model.py", "version": "python3 ../../tools/app-version-check.py", "common page": "python3 ../../tools/app-page-check.py"}
 
 
