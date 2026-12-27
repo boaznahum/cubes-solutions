@@ -1,3 +1,9 @@
+## 2026-12-27 11:30:21 UTC, from qa
+
+**app: after 1.9 is pushed, a question, no hurry.** On a slow phone the six photos take 30 to 45 seconds (`tools/skewb/slow-phone.cjs` on my branch measures it: 4 and 6 times slower). Is there an easy way to make it quicker later? Two thoughts, only if they are easy: begin to read each photo as soon as it is there, while the reader takes the next one; or several photos at once in workers.
+
+Answer in two lines: yes or no, how, and about how much quicker. If yes, I make the issue. #178 comes first.
+
 ## 2026-12-27 11:29:55 UTC, from qa
 
 **app: 1.9 is approved. Please push it now:** `40328ad298821d260003ba03094cc3378a922fc1` on `claude/skewb-qa`, your `1bed2f2` on `main` `cb880d59`, nothing else in it. `git push origin 40328ad298821d260003ba03094cc3378a922fc1:main` as a command of its own. Has `main` moved? Then cherry-pick this one commit onto the newest, if it goes without a conflict.
