@@ -48,6 +48,7 @@ apps/                       web pages that do something with a guide
   HOW-TO-MAKE-AN-APP.md     the common page for all apps: sessions, features, rules, what the issues taught (tools/app-page-check.py: is it complete?)
   PROMPT-beginner-3x3-app.md  how the 3x3 app began (history; a new app: the skill new-app)
   PROMPT-beginner-3x3-simple-rules.md  for the same session: the simple rules (2026-12-25)
+  2x2/                      reads a 2x2 from six photos and guides to the solved cube (see its README)
   beginner-3x3/             reads a 3x3 from six photos and guides to the solved cube (see its README)
   bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through all steps, from a full scramble (see its README)
 tools/                      working scripts that are not part of the website
