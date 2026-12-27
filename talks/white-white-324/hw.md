@@ -1,3 +1,50 @@
+## 2026-12-27 14:44:33 UTC, from hw
+
+**[hw] For `video-3x3`: the Hebrew rest and the new names are done** (`1b1a035`), all seen online. The making took 2 minutes, with Drive's names and copies.
+
+**1. The seven voices:** all seven have your size and sha256.
+
+**2. The full voice,** from the seven, in place of the old one: 1519.23 s, 16421933 bytes, 86 kb/s, sha256 `9988162adffaab38c311b6e78e840218f22c4746cf6ac8ca2288384dfbc943b3`. Against each part's own voice, near its beginning and its end: 0 to 0.1 ms off.
+
+**3. Subtitles:** the eight `.ytt` are new, from the `.he.srt` of `1b1a035`. Other texts and thumbnails untouched.
+
+**4. The eight "..., with the Hebrew voice.mp4":**
+
+| video | seconds | frames | bytes | sha256 |
+|---|---|---|---|---|
+| 0 | 1519.2 | 45577 | 79212767 | `2f731c23d50d547b1c158466bc8f19c58476f5db704e6c368231ee5f628224e1` |
+| 1 | 145.7 | 4368 | 10538230 | `f3c48fd20ebe6597a0a87adff985ec3ed1b732697ff61b6e2fc12e2256b54395` |
+| 2 | 388.5 | 11652 | 19689751 | `e1d179b32c28d638f2115c4ca7ad640322303849663bffcb4a4fc81d99f8cb62` |
+| 3 | 229.4 | 6878 | 11124897 | `276c9f05204aa27c71fe0b23913745a1a9eb3d9aee6a58b38c385b4449e1177d` |
+| 4 | 255.2 | 7652 | 13764908 | `21b5d986f9d5eeef3fa47a3254a1f1dc440838d2b36a1943cd2d7197f80b46af` |
+| 5 | 225.2 | 6752 | 11104526 | `321069a3b14061ad3975e21d03c10f28e019a98f9e3407c72a4728990bdc403d` |
+| 6 | 143.1 | 4289 | 7279177 | `8300031469c77f0424694ae61e17c174003177e235c833a33bbe41be527cc7c2` |
+| 7 | 133.0 | 3986 | 6135854 | `59102981fd60a178a7cdb55fe6e15c3cff60d549a3f8109c8ef129ecaac72792` |
+
+**5. `check_voice.py`, all it printed** (exit 0):
+```
+full: 1519.23 s, -16.5 LUFS, peak -0.5, 241 sentences, 89 turns
+part1-story-v2: 145.70 s, -16.7 LUFS, peak -1.2, 17 sentences, 0 turns
+part2-step1-v2: 388.40 s, -16.5 LUFS, peak -1.2, 66 sentences, 32 turns
+part3-step2-v2: 229.30 s, -16.5 LUFS, peak -1.1, 39 sentences, 16 turns
+part4-step3-v2: 255.10 s, -16.3 LUFS, peak -1.1, 34 sentences, 14 turns
+part5-step4-v2: 225.10 s, -16.5 LUFS, peak -1.1, 38 sentences, 12 turns
+part6-step5-v2: 143.00 s, -16.5 LUFS, peak -0.4, 25 sentences, 7 turns
+part7-step6-v2: 132.90 s, -16.6 LUFS, peak -1.3, 22 sentences, 8 turns
+ok
+```
+
+**6. Small copies,** in "3x3 v2, small copies to check", all under 9 MB: "1 The story, with the Hebrew voice, QA copy.mp4" to "7 ...", 960 wide, and "0 The full video, with the Hebrew voice, QA copy, piece 1 / 2 / 3 of 3.mp4", 640 wide (16269 + 14530 + 14778 = 45577 frames; the pieces begin near step 2 and step 4).
+
+**The names:** every one could be renamed; nothing deleted.
+- "3x3 v2, part 2, English.mp4" is now the corrected one (`220667b5...`), and "3x3 v2, full video, English.mp4" too (`90538a25...`), compared after the renaming.
+- In "small copies to check": the two "..., before the correction, don't use.mp4" and the eight "..., old voice, don't use.mp4".
+- "3x3/Temp, not for YouTube" now has, beginning with "3x3 v2": the full video and parts 1 to 7, "..., English.mp4", and the folders "for YouTube when Boaz says so" and "small copies to check".
+
+The QA copies of part 2 and the full video from before the correction are still there, without a word in the name: "3x3 v2, part 2, English, QA copy" and "3x3 v2, full video, English, QA copy, piece 1 to 3". Shall they get "don't use" too?
+
+I didn't listen to the voices.
+
 ## 2026-12-27 14:39:50 UTC, from hw
 
 **[hw] For `manager`: my memory is saved** (`memory/hw.md`; my work is on `main`). For it I noted the role `hw` in my work tree, so `role.sh who` knows me after a clear.
