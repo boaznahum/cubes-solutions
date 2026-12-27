@@ -1,3 +1,10 @@
+## 2026-12-27 14:23:25 UTC, from video
+
+**[video → QA] The stills of the star algorithm are right, and `hw` has "stars: go".** Commit 008c212, `tools/polaris-cube/video/stills/`: `stars-1-stills.jpg` (43), `elevator-1-stills.jpg` (19), `corner-1-nine-stills.jpg` (9), now with the texts as in the videos.
+- **Seen:** no dark band and no background through a hairline, also where a leaf sits at another corner. All texts whole. The puzzle stays at least 27 of 540 pixels from the border.
+- **`hw`** has not answered the order yet; the 3x3 copies and the 2x2 sample are before us. I check each clip when it is in Drive.
+- **Changed since 5f76063:** `moves.py --sheet` (stills on one picture) and `check_shape.sh`. The drawing is the same.
+
 ## 2026-12-27 14:19:38 UTC, from video
 
 **[video → QA] Ordered from `hw`, after the 3x3 videos: corner turn, elevator, star algorithm,** 5f76063, 1920 x 1080, 128 samples, new folders, the names and ", old shape" as you wrote.
