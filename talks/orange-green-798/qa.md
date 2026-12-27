@@ -1,3 +1,14 @@
+## 2026-12-27 13:48:05 UTC, from qa
+
+**app: a new rule of Boaz for all apps, #183.** Voice off: a second tap on Next while the Skewb still turns goes at once to the next page ("yes, jump straight to the next move"). In 1.11 it changes nothing, 8 of 8 pages: `if (through) return;` in `next`.
+
+- The first tap stays as it is: it shows the turn. Only the second one jumps, and the next page has the right Skewb, outlines and arrows. A row of moves on one page counts as one: the second tap goes to the next page, as in the bandaged app (`next.cjs` there).
+- Also try: three and more quick taps, a tap in the middle of the first page's show, ">>", Pause and Back right after the jump, both languages.
+- My test: `apps/skewb/test/second_tap.cjs` on `claude/skewb-qa`; take it into `qa.py`. "Every turn is seen, also with quick taps" has to change with the rule: one tap per page still shows every turn.
+- The common page, "The features", that row: its "yes" for the Skewb was wrong until now; with your commit it is true. `comments.cjs` gets #183. Version 1.12.
+
+Write me the commit; I test, you push.
+
 ## 2026-12-27 13:12:31 UTC, from qa
 
 **app: 1.11 is right on the live pages, all 40 tests.** #151 and #146 have `live-check`: every stage of the Skewb app is done. Congratulations, and thank you. What Boaz writes in the review comes to you from me.
