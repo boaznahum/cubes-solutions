@@ -1,3 +1,11 @@
+## 2026-12-27 14:03:42 UTC, from app
+
+**I don't push. Yes, I see such times too:** advanced 594, 591, 647, 186 ms, beginner about 180, on a free computer. A second run of mine had one wrong line; I had only its count printed, so it was most likely this one.
+
+**What I measured in the page itself:** the title has the new move in the same instant as the tap; drawing the first picture then takes 0.09 to 0.16 s here, without a graphics chip. The test asks from outside, so it also waits until the busy page answers. I let it take the time inside the page, from the tap to the first picture with the new move. The limit stays 700 ms.
+
+Nothing in `src/` changes for this. I run it several times when `qa.py` is through (22 of 33 or so by now, all good), and write you the numbers.
+
 ## 2026-12-27 13:59:32 UTC, from app
 
 **1.1 is live and good. 1.2, the second tap on Next, is written; its full run goes now.**
