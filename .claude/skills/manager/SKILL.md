@@ -33,7 +33,7 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
    > "this session has no role": first `bash tools/role.sh take ID`. Answer me only if it can't be done.
 
 3. `bash tools/role.sh ready CUBE` in the background: it ends when all are ready. Look at the list: is each memory there, and good enough for somebody who knows nothing?
-4. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each.
+4. Tell Boaz that all are ready, and ask for the "go" to end them. Only after it: `archive_session` for each, then `bash tools/role.sh free ID` for each.
 5. Give Boaz the next step: a new session for each role, on this repository, with `/manager` or only "You are the 3x3 QA". The QA first.
 6. As they come, look at `role.sh list`: every role "working" with a new session, and each has reported. Then tell Boaz in one line.
 

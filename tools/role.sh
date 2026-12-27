@@ -8,6 +8,7 @@
 #     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
 #     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
+#     bash tools/role.sh free ID                      # for the manager, when that session is closed: the role waits for a new one
 #     bash tools/role.sh new ID "TITLE" TALK:ME ...   # for the manager: a new role      (drop ID: takes a role away)
 #
 # ID = CUBE-JOB: 3x3-qa, bandaged-app, skewb-guide, polaris-video; and manager, infra, cloud, hw.
@@ -75,6 +76,8 @@ take|be)
   shift; anyway=; [ "${*: -1}" = --anyway ] && { anyway=1; set -- "${@:1:$#-1}"; }
   id=$(norm "$*"); load "$id" || { echo "There is no role \"$id\". All roles:"; list; exit 1; }
   [ "$id" = hw ] && [ -n "$session" ] && { echo "The role hw is only for Boaz's computer at home: there the skill video-server."; exit 1; }
+  has=$(mine); load "$id"
+  [ -n "$has" ] && [ "$has" != "$id" ] && { echo "Not taken: this session is $has already. One session, one role: open a new session for $id."; exit 1; }
   before=$(field session) old=$(field branch) state=$(field state)
   if [ -n "$before" ] && [ "$before" != "$session" ] && [[ $state != ready* ]] && [ -z "$anyway" ]; then
     echo "Not taken. session_$before has the role $id and isn't ready to end: $state."
@@ -109,10 +112,13 @@ save|down)
   echo "$id is ready to end: claude/role-$id at $(git rev-parse --short HEAD), and the memory is kept. Begin nothing new now. If you go on after all: bash tools/role.sh take $id" ;;
 ready)
   for _ in $(seq 110); do
-    list "$2" | grep session_ | grep -qv ' ready to end' || { list "$2"; exit 0; }
+    list "$2" | grep session_ | grep -qv ' ready ' || { list "$2"; exit 0; }
     sleep 15; get
   done
   echo "Not all are ready after half an hour:"; list "$2"; exit 1 ;;
+free)
+  id=$(norm "$2"); load "$id" || { echo "no such role"; exit 1; }
+  write "$id" "ready for a new session, since $(date -u '+%Y-%m-%d %H:%M UTC')" ""; get; list "$id" ;;
 new|iam)
   id=$(norm "$2"); [[ $id =~ $word && -n $3 && $# -gt 3 ]] || { echo 'bash tools/role.sh new ID "TITLE" TALK:ME ...'; exit 2; }
   load "$id" && { echo "the role $id is there already"; exit 1; }
@@ -124,5 +130,5 @@ drop)
     c=$(git commit-tree "$(git write-tree)" -p "$ref" -m "The role $id is gone"); rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
     git push -q origin "$c:refs/heads/$branch" 2>/dev/null && { echo "gone: $id"; exit 0; }; sleep 2
   done; exit 1 ;;
-*) sed -n '2,16p' "$0"; exit 2 ;;
+*) sed -n '2,17p' "$0"; exit 2 ;;
 esac
