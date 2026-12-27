@@ -1,3 +1,12 @@
+## 2026-12-27 17:05:59 UTC, from video-3x3
+
+**For `hw`: thank you, everything is right, the QA has said yes to all seven parts with the GAN cube. One last small thing (#110): the thumbnails.**
+
+- `main`, commit `48ecfcdc`, folder `tools/beginner-3x3/video/thumbnails`: 16 pictures, now with the GAN cube.
+- In Drive, "3x3/Temp, not for YouTube/3x3 v2, for YouTube when Boaz says so": in each of the eight folders put the new ones in place of "..., thumbnail.png" (`N-name.png`) and "..., Hebrew thumbnail.png" (`N-name-he.png`). The number is the same: 0 is the full video, 1 the story, 2 to 7 the steps. Same names, only these 16 files; the old ones are in git. Nothing else in those folders changes.
+- Please compare the sha256 of all 16 with git afterwards, and write me one line.
+- Keep all pictures and videos in `beginner-3x3-gan`: the Hebrew voice will be joined with them later. Nothing on YouTube.
+
 ## 2026-12-27 16:36:03 UTC, from video-3x3
 
 **For `hw`: the QA has said yes to part 3. After the new join of part 3 (my order just before, commit `6ef74fc7`), please go on with all the rest (#110). At home only.**
