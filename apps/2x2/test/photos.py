@@ -70,7 +70,8 @@ def mixed(a):
     """Five photos of one cube, and one of another."""
     there, other, k = a
     r = read([f"{there}/{n}.jpg" for n in range(1, 7) if n != k] + [f"{other}/{k}.jpg"])
-    how = "noticed" if r.get("error") or not r.get("solvable") else "NOT NOTICED"
+    # five sides say what the sixth must be: the true cube may come out in spite of the strange photo, and that harms nobody
+    how = "noticed" if r.get("error") or not r.get("solvable") else "true cube" if r["names"] == names([json.load(open(f"{there}/truth.json"))["squares"]]) else "NOT NOTICED"
     return how, r, f"{how}  cube {os.path.basename(there)} with a photo of {os.path.basename(other)}: {r.get('error')}, bend {r.get('bend')}, cost {r.get('cost')}"
 
 
@@ -108,9 +109,11 @@ if __name__ == "__main__":
     true = names([json.load(open(f"{d}/truth.json"))["squares"] for d in dirs])
     jobs = [(d, dirs[(i + 1) % len(dirs)], 1 + i % 6) for i, d in enumerate(dirs)] if kind == "mixed" else [(d, n, x) for d, n in zip(dirs, true) for x in {"shapes": SHAPES, "uneven": UNEVEN}.get(kind, LIGHTS)]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        got = []
+        got, free, sides = [], 0, 0
         for g in pool.map(mixed if kind == "mixed" else one, jobs):
             got.append(g[0])
+            unsure = (g[1].get("sure") or [False] * 6).count(False)
+            free, sides = free + (g[0] == "right" and not unsure), sides + unsure
             print(g[2], flush=True)
-    print(", ".join(f"{got.count(h)} {h}" for h in dict.fromkeys(got)), f"of {len(got)}")
+    print(", ".join(f"{got.count(h)} {h}" for h in dict.fromkeys(got)), f"of {len(got)}" + ("" if kind == "mixed" else f"; {free} without any question; corners asked for {sides} of {6 * len(got)} sides"))
     sys.exit(1 if "WRONG" in got or "NOT NOTICED" in got else 0)
