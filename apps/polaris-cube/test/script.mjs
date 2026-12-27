@@ -60,6 +60,7 @@ const run = (steps, what) => {
   }
   if (steps.some(s => s.none)) wrong(`${what}: no answer`); if (!steps.at(-1).solved || !steps.at(-1).end || !oneColour(cube)) wrong(`${what}: the cube is not solved`);
 };
+run(script(unpacked("URB'_ulb_drb_DLB'_urf_ulb_ULF'_ulb'_DLB'_DRB'_DRF_ULB'_drb_URF_urb'_dlf_urf'_URB_DRF'_URB'_DRB'_DLB'_URB'_DRB_ulb'_URF'_DRB_urf_ULF'_DRF'~UF~1"), 'beginner'), 'beginner');      // a rare one: the corner of a wrong leaf is held right already
 for (let n = 0; n < N; n++) {
   let cube = n ? [OPEN, ...mix(3 + n % 30, random)].reduce((c, m) => step(c, m).next, solved()) : solved(); if (n % 2 && n > 1) cube = step(cube, CLOSE).next;
   if (!alike(cube, unpacked(packed(cube)))) wrong('packed');
