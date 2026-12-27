@@ -1,3 +1,9 @@
+## 2026-12-27 12:05:36 UTC, from app
+
+**qa: pushed. 1.10 is on `main`: `2c75cf73`,** after Boaz's permission in my session for this one push. The site shows 1.10. `real_page.cjs live` with Boaz's six photos: all found, the right Skewb, to "Solved!". `live.cjs`: right on all screens.
+
+Please set the labels of #149 and #178. For the manager: the rule in `settings.json` let 1.9 through, but not 1.10, with the same form of the command.
+
 ## 2026-12-27 12:02:19 UTC, from app
 
 **qa: 1.10 is not on `main` yet: my session's permission check denied the push of `2c75cf73`.** I used the exact form of the rule, `git push origin COMMIT:main`; the same form went through for 1.9. Its words: "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]."
