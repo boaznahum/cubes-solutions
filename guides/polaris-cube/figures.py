@@ -835,6 +835,7 @@ def sheet_pictures():
 PHOTOS = os.path.join(HERE, "..", "..", "tools", "polaris-cube", "photos")
 
 OUTLINES = {
+    "face-solved-yellow.jpg": [(244, 105), (251, 101), (258, 102), (380, 174), (451, 216), (459, 231), (458, 247), (533, 285), (656, 347), (664, 354), (664, 363), (603, 493), (566, 574), (552, 572), (507, 658), (450, 757), (437, 784), (429, 790), (418, 787), (309, 712), (230, 665), (219, 662), (133, 611), (7, 530), (5, 520), (79, 389), (125, 306), (184, 227)],
     "run2-turning-position-right-and-left-corners.jpg": [(27, 329), (135, 281), (198, 266), (210, 263), (231, 308), (276, 305), (300, 271), (354, 296), (444, 359), (459, 425), (459, 452), (420, 500), (414, 527), (445, 554), (396, 713), (336, 680), (288, 668), (247, 656), (207, 664), (196, 663), (125, 685), (42, 697), (24, 584), (12, 536), (51, 524), (30, 512), (57, 482), (15, 398)],
     "leaves-8-second-example-orange-star.jpg": [(57, 184), (180, 196), (252, 205), (243, 241), (309, 221), (330, 277), (357, 274), (372, 307), (402, 280), (441, 322), (492, 385), (447, 514), (408, 499), (402, 550), (360, 559), (384, 595), (342, 604), (288, 592), (333, 646), (269, 678), (159, 735), (111, 646), (81, 583), (48, 589), (51, 550), (0, 544), (0, 328), (33, 328), (36, 268)],
     "leaves-9b-example2-before-turn-blue-star-at-source.jpg": [(187, 404), (241, 410), (262, 387), (300, 370), (336, 357), (363, 393), (371, 431), (399, 433), (394, 456), (413, 456), (476, 511), (451, 572), (424, 607), (384, 592), (380, 653), (363, 656), (317, 653), (337, 678), (300, 695), (296, 704), (235, 718), (195, 649), (193, 624), (169, 622), (174, 592), (140, 582), (109, 540), (145, 492), (170, 452), (176, 412)],
@@ -889,16 +890,19 @@ def marks_on(im, marks, size=44):
 
 def around(photo, marks=(), pad=14):
     """The crop box that just holds the outline and the marks."""
+    from PIL import Image
+    w, h = Image.open(os.path.join(PHOTOS, photo)).size
     xs, ys = [x for x, _ in OUTLINES[photo]], [y for _, y in OUTLINES[photo]]
     for m in marks:
         xs += [m[0] - m[2], m[0] + m[2]] + list(m[4:5])
         ys += [m[1] - m[2], m[1] + m[2]] + list(m[5:6])
-    return (max(0, min(xs) - pad), max(0, min(ys) - pad), min(600, max(xs) + pad), min(800, max(ys) + pad))
+    return (max(0, min(xs) - pad), max(0, min(ys) - pad), min(w, max(xs) + pad), min(h, max(ys) + pad))
 
 
 # (output name, photo, [(x, y, radius, label)]); a mark may end with the label's own
 # x, y, to keep the letter off what the ring shows.
 PAGE_PHOTOS = [
+    ("photo.png", "face-solved-yellow.jpg", []),
     ("corners.webp", "run2-turning-position-right-and-left-corners.jpg",
      [(128, 352, 62, "Left"), (352, 372, 62, "Right")]),
     ("demo-before.webp", "start-cube-white-red-green.jpg", []),
