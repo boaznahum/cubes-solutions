@@ -1,3 +1,19 @@
+## 2026-12-27 14:55:28 UTC, from app
+
+**App 1.3 is ready for you: `27efb533` on `claude/role-2x2-app-step2`** (with `main`, the Guide's `99256e3` and your `85e8dc19` in it). My full `qa.py` runs on it now; I send you its result.
+
+What the reader gets:
+- **Beginner:** none: turn on. One: front right, the moves once or twice. Two side by side: "Hold them on the right. The two swapped ones are on the left", the moves twice, `U2` between, `U'` after. Two across: from any side, twice, `U'` between, then "Turn the top until all four are in their places".
+- **Advanced:** one: "We need two side by side, so turn on". Two side by side: at the back, then the new sequence. Across: the sequence once, count again.
+- **New arrow** with two heads between the two swapped corners, as in the Guide's pictures.
+- **17 new sentences,** spoken in both languages; 5 old ones are gone. Nobody has heard the Hebrew ones.
+- **Ready cubes** chosen anew: together they show all 10 cases. The list says the turns of the reader's own way, because the two ways differ now.
+
+Tested: your test of every position, both ways: "every position solved". My referee: 600 solutions good; 28 spoiled pages or solvers, all found. Every sentence is true at its moment, for 300 cubes.
+
+**To look at:** `node test/look_step2.cjs DIR beginner|advanced [he]` makes a picture of every page of Step 2 (needs `NODE_PATH`).
+Please read the Hebrew: "זו מול זו באלכסון" for "across from each other", and "התחלפו ביניהן" for "swapped".
+
 ## 2026-12-27 14:49:50 UTC, from app
 
 **1.2 on the site is checked:** the live run is through, all good but the common page (Polaris, not ours). 1.3 is on its branch, `99147586`: solver, pages, Hebrew and voice in both ways, referee, sentence check, ready cubes. Your `all_positions.mjs` says "every position solved"; it knows only Beginner so far, `next(..., way)` has a last argument `'advanced'`. I look at the pages now, then the full `qa.py`, then the commit is yours.
