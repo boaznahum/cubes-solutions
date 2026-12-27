@@ -157,12 +157,13 @@ export function solid(S, shown, marks, t, core) {
   for (const n of AXES) for (const [mesh, colour] of [['post', 'inside'], ['screw', 'screw'], ['slot', 'slot']]) S.put(mesh, LIN[colour], { spin: facing(n), turn });
   for (const m of marks) for (const id of m.ids) outlined(S, m, id, { spin: mirrored(id), turn: m.still ? ONE : turnOf(id) });
 }
+const FACE = HALF + OUT - .07, hidden = id => SPIN[id].some(v => v < 0);
+/** Where a square of a floating face is. The plate looks to the cube, and its thickness goes away from it: z of the net is turned round. */
+const afloat = id => { const spin = mirrored(id).map((v, i) => (i > 5 ? -v : v)); return { spin, place: SPIN[id].map(v => v * (FACE + 1)) }; };
 /** The three hidden faces: plates that float beside the cube, seen from inside, as if through the cube. */
-export function floating(S, shown, marks) {
-  const FACE = HALF + OUT - .07, hidden = id => SPIN[id].some(v => v < 0);
-  /** The plate looks to the cube, and its thickness goes away from it: z of the net is turned round. */
-  const how = id => { const spin = mirrored(id).map((v, i) => (i > 5 ? -v : v)); return { spin, place: SPIN[id].map(v => v * (FACE + 1)) }; };
-  S.rimmed(() => { for (const id of Object.values(WHERE).flat()) if (hidden(id)) S.put('plate', LIN[shown(id)], { ...how(id), gaps: true }); });
+export function floating(S, shown) {
+  S.rimmed(() => { for (const id of Object.values(WHERE).flat()) if (hidden(id)) S.put('plate', LIN[shown(id)], { ...afloat(id), gaps: true }); });
   for (const n of AXES) if (n.some(v => v < 0)) S.put('back', LIN.inside, { place: n.map(v => v * (FACE + THICK * .9)), spin: facing(n.map(v => -v)) });
-  for (const m of marks) for (const id of m.ids) if (hidden(id)) outlined(S, m, id, how(id));
 }
+/** The outlines on them. */
+export function outlines(S, marks) { for (const m of marks) for (const id of m.ids) if (hidden(id)) outlined(S, m, id, afloat(id)); }

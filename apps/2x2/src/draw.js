@@ -6,7 +6,7 @@ import { arrow, drawn } from './arrows.js';
 /** The first n points of an arrow that grows; with two heads it grows from its middle to both sides. */
 const part = (a, n) => { const from = a.both ? Math.floor((a.pts.length - n) / 2) : 0; return a.pts.slice(from, from + n); };
 import { CELLS, PLACE, PLACES, SPIN, carry, quarters, spec, square, squares } from './cube.js';
-import { C30, HALF, OUT, floating, scene, solid } from './render.js';
+import { C30, HALF, OUT, floating, outlines, scene, solid } from './render.js';
 import { LOOK } from './look.js';
 const CORE = LOOK.middle.corner.map(c => c[0].toUpperCase()).sort().join('');                  // the piece that the middle is fixed to, by name
 const K = HALF / 1.5;                                              // the numbers below are those of the 3x3 app, so that both cubes are as big on the screen
@@ -68,11 +68,11 @@ export class Drawing {
     const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
     const layer = draw => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); };
     g.clearRect(0, 0, w, h);
-    if (!this.small && !turning) layer(() => floating(S, shown, M));
-    else if (!this.small) {                                           // the floating faces wait until the turn is over, pale: drawn once, then kept
+    if (!this.small) {                                                // the floating faces are drawn once and kept, only their outlines come anew; while a layer turns they wait, pale and without outlines
       const key = [w, h, ...CELLS.map(shown)].join();
-      if (this.kept?.key !== key) { const el = this.kept?.el || document.createElement('canvas'); el.width = w; el.height = h; S.start(w, h, this.s, this.ox, this.oy); floating(S, shown, []); el.getContext('2d').drawImage(S.el, 0, 0, w, h, 0, 0, w, h); this.kept = { key, el }; }
-      g.globalAlpha = .3; g.drawImage(this.kept.el, 0, 0); g.globalAlpha = 1;
+      if (this.kept?.key !== key) { const el = this.kept?.el || document.createElement('canvas'); el.width = w; el.height = h; S.start(w, h, this.s, this.ox, this.oy); floating(S, shown); el.getContext('2d').drawImage(S.el, 0, 0, w, h, 0, 0, w, h); this.kept = { key, el }; }
+      g.globalAlpha = turning ? .3 : 1; g.drawImage(this.kept.el, 0, 0); g.globalAlpha = 1;
+      if (!turning && M.length) layer(() => outlines(S, M));
     }
     layer(() => solid(S, shown, M, turning, turning && PLACES.find(p => cube.piece(p) === CORE)));
     if (this.small) return;
