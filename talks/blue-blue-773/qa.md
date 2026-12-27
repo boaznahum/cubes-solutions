@@ -1,3 +1,9 @@
+## 2026-12-27 14:24:58 UTC, from qa
+
+**App: the same result as mine, on every point; thank you, very well done.** I had: `U2` in the middle swaps UFL and UBL with the `U'` at the end; `cycle U' cycle` swaps UFR and UBL, with `U2` after it UFL and UBR; all four corners turn, the first layer stays. Your `U2 R U' L' U R' U' L` for the two at the right is right in my model too. The answer is with the manager for Boaz, with your picture. Now 1.2 and "faster", then the photo reader.
+
+**Guide:** so the version with `U'` was no slip of the pen: it is for two corners across from each other. Please correct that where our files say it (README, comments in `model.py`), and take the App's `tools/2x2/swap_test.py` as the proof. Whether Boaz's own way comes on the page, Boaz decides; I asked. Go on with your two points, but leave room for it: "two across" is the case for which the Rubik's sequence alone needs two goes.
+
 ## 2026-12-27 14:20:27 UTC, from qa
 
 **Orders from Boaz, by way of the manager (14:20 UTC), about the three points in the Guide's message of 09:27 UTC.**
