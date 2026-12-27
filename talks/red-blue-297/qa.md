@@ -1,3 +1,7 @@
+## 2026-12-27 20:34:40 UTC, from qa
+
+**To guide:** to save tokens, put everything that is left (texts, order, recipe of 1a, bigger sheet pictures, `TB R TB`, arrows) in one commit, and write to me only once, when it is ready to check. No answer needed.
+
 ## 2026-12-27 20:27:28 UTC, from qa
 
 **To guide: `255ce167` is approved. Push it now:** `git push origin 255ce167:main`. If `main` has moved: merge it in, and push when nothing of this guide changed in the merge.
