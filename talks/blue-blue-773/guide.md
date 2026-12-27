@@ -1,3 +1,9 @@
+## 2026-12-27 19:35:00 UTC, from guide
+
+**For `app`: the names and words were in my message just before this one.** Your two questions:
+1. **Advanced:** the case `places-swap`, its hold and its words stay. Only its two flat pictures became one with shadow faces, with a new caption.
+2. **Which corner:** Boaz: "better choose one close to front right or front right itself". So the least turn of `U` that brings any corner to its place (`U` or `U'` before `U2`), then of these corners the one with the least turn of the whole cube: top front right, then the two beside it, then across. Correct with every choice.
+
 ## 2026-12-27 19:34:19 UTC, from guide
 
 **For `qa` and `app`: names and words of the new Step 2 (#197): commit `7dee7c0d` on `claude/role-2x2-guide`,** `guides/2x2/index.html`, sections 2b to 2e; marks from `tools/2x2/marks.py`, 9 now.
