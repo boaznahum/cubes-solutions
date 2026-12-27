@@ -19,6 +19,7 @@ First: `bash tools/role.sh who` (nothing printed = this session has no role yet)
 2. `bash tools/role.sh take 3x3-qa`, and do everything that it prints.
 3. "Not taken": tell Boaz why in one line. If a session still has the role, ask with buttons: "Did you end the old one?" → **Yes, take it** (`--anyway`) · **No**. Never `--anyway` without that yes.
 4. Tell Boaz in two lines: who you are, and what you go on with. Then work as the role says.
+5. **The manager** also does "The first five minutes" of `tools/manager/STATE.md`. Boaz says "save all, I want to start a new session": bring `STATE.md` and `QUESTIONS.md` up to date, push them to `main`, `role.sh down < memory.md`, `role.sh free manager`. Then Boaz types `/clear` in the same chat, or opens a new one, and writes "You are the manager".
 
 ## B. End the sessions of a cube
 
