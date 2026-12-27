@@ -12,6 +12,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 2. **Story first** (section 2). Boaz agrees to it before any step is written.
 3. **One step at a time:** model, text, pictures, checks, then show it.
 4. **Preview or push?** When a visible change is ready and checked, ask Boaz with buttons. He decides each time. **Fixes need no question** (Boaz, 2026-12-25): check them, push to `main`, look at the live page, tell him. The same for documents that no reader of the site sees, such as the common app page (Boaz, 2026-12-26: "Push we don't need to ask").
+   **"All sessions can push after qa approval"** (Boaz, 2026-12-27, in the manager's chat). So an App, Guide or Video session pushes to `main` when its QA has approved exactly that commit, and doesn't wait for a word of Boaz in its own chat. `.claude/settings.json` allows it in this form: `git push origin HEAD:main` (or a commit in place of `HEAD`), as a command of its own; never forced. A visible change is shown to Boaz first as before, by the manager: the QA approves after that yes.
 5. **A question is not an order.** When Boaz asks or discusses, answer in short; change things when he says so.
 6. **Order:** guide, cheat sheets, realistic pictures, videos. The cheat sheet waits until the guide is finished; the videos wait until the guide is final and on `main`.
 7. **No session leaves a script behind** (Boaz, 2026-12-21). Every script written for the work (searches, tests, figure or screenshot helpers) goes in `tools/<guide>/`, shared ones in `tools/`, from the start. It imports the guide's `model.py`, never a copy, opens with a docstring (what it is for, how to run it), and is committed with the work that used it. The scratch folder is only for output. A Stop hook runs `tools/scratch-scripts-check.py` and stops the session until this is right. Videos never go in git.
@@ -83,6 +84,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 | Bandaged 5x5: QA, App, Guide, Video | `orange-orange-704` as `bandaged-qa`, `bandaged-app`, `guide`, `video` | App `app-bandaged`, Video `video-bandaged` |
 | Skewb: QA, App, Guide, Video | `orange-green-798` as `qa`, `app`, `guide`, `video` | App `app-skewb`, Video `video-skewb` |
 | Polaris: QA, App, Guide ("Polaris Cube handoff guide"), Video | `orange-green-242` as `qa`, `app`, `guide`, `video` | App `app-polaris`, Video `video-polaris`, Guide `guide-polaris` |
+| 2x2 (the ordinary one): QA, App, Guide, Video | `blue-blue-773` as `qa`, `app`, `guide`, `video` | App `app-2x2`, Video `video-2x2` |
 | Hardware | | `hw` |
 | Cloud hardware (reserve) | | `cloud` |
 | Manager | | `manager`, only for "who goes first?" |
@@ -92,6 +94,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 ![What a role is; ending the sessions of a cube; starting them again](tools/sessions/roles.svg)
 
 - **Before sessions end: "prepare to shut down"** (Boaz, 2026-12-27), the same skill in the manager's session. Each session of the cube stops, commits everything and runs `tools/role.sh down < memory.md`, which pushes its work to the branch of the role whatever branch it is on, keeps its memory, and says that it is ready. In the memory: what is in work and how far, what waits for whom, how to test, what was tried and didn't work, what Boaz said that stands nowhere else. Nothing private: the branch is public. When all are ready and Boaz has said "go", the manager ends them. `tools/role.sh save < memory.md` keeps work and memory in between, without an end.
+- **An idle session is closed** (Boaz, 2026-12-27: "shutdown any idle"): only about 20 sessions run at once. The manager closes who has nothing in work, after it has saved its memory, and starts the role again when there is work. A QA that needs a closed one of its team asks the manager.
 - **The manager after a clear** (Boaz, 2026-12-26: "I need a way to continue this session after clear"): its memory is `tools/manager/STATE.md`; `role.sh who` names it at every start. The manager brings it up to date before a clear and after something big, and pushes it to `main`.
 - **A new cube** (the skill `new-cube`) that Boaz activates: the manager creates the four sessions ("NAME app QA", "NAME app", "NAME guide", "NAME video"), their talk, the labels and the first issues, gives each session its text, and sees that each one answers. The Guide begins; App and Video read the rules and wait until the QA says that the guide is final.
 - **No answer in a talk for 15 minutes, and you wait for it:** send that session a direct message, or tell the manager (2026-12-26: two hours were lost, because nobody did). To the hardware session a direct message is blocked: tell the manager.

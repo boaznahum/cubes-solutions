@@ -3,7 +3,7 @@
 import { PACE } from './pace.js';
 import { T } from './words.js';
 import { arrow, drawn } from './arrows.js';
-import { PLACES, inTurn, movedTo, placeOf, spec, squares, whole } from './cube.js';
+import { CELLS, PLACE, PLACES, SPIN, inTurn, movedTo, placeOf, spec, squares, whole } from './cube.js';
 import { floating, onPicture, scene, solid } from './render.js';
 export { movedTo };
 /** The first n points of an arrow that grows. */
@@ -28,6 +28,17 @@ export class Drawing {
     this.s = this.el.width / (this.small ? 2.9 : 6.2); this.ox = this.el.width * (this.small ? .5 : .44); this.oy = this.el.height * (this.small ? .5 : .418);
   }
   at(p) { const [x, y] = p.length === 2 ? p : onPicture(p); return [this.ox + x * this.s, this.oy - y * this.s]; }
+
+  /** The square under a tap (x, y in the canvas's own CSS pixels), or null. */
+  squareAt(x, y) {
+    const k = this.el.width / this.el.clientWidth, P = [x * k, y * k];
+    return CELLS.find(id => {
+      const n = SPIN[id], float = 'LBD'.includes(id[0]); if (float && this.small) return false;
+      const [i, j] = [0, 1, 2].filter(a => !n[a]), p = PLACE[id], flat = id.length === 1 ? [[1, 0], [0, 1], [-1, 0], [0, -1]] : [[p[i], p[j]], [p[i], 0], [0, p[j]]];
+      const q = flat.map(([a, b]) => { const c = [...n]; c[i] = a; c[j] = b; return this.at(onPicture(c, float ? id[0] : undefined)); }), side = q.map((a, m) => { const b = q[(m + 1) % q.length]; return (b[0] - a[0]) * (P[1] - a[1]) - (b[1] - a[1]) * (P[0] - a[0]) > 0; });
+      return side.every(v => v === side[0]);
+    }) || null;
+  }
 
   /** this.matters(piece, colour, square) = false: that square is drawn grey. A piece keeps its colour or its grey when it moves. */
   show(cube, marks = [], turning) {

@@ -38,8 +38,31 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.length ? few(wrong) : `the scramble is right, ${n} ready Skewbs, ${pages} pages looked at, nothing moves and nothing is cut`];
   } },
-  149: { says: 'photos', test: async ({ page }) => { const p = await page(), n = await p.locator('input[type=file]').count(); return [n > 0, n ? 'there are buttons for photos: WRITE THIS TEST' : 'no photos yet']; } },
-  150: { says: 'the voice', test: async ({ page }) => { const p = await page(); await ready(p, 0); const on = await p.locator('#sound').isVisible(); return [on, on ? 'there is a speaker: WRITE THIS TEST' : 'no voice yet']; } },
+  149: { says: 'photos', test: async ({ page }) => {
+    // As the reader does it: the six real photos of the solved Skewb, a finger on the four dots, "Is this your Skewb?". Drawn photos, scrambled ones and Hebrew: photo_page.cjs
+    const p = await page(); if (!await p.locator('#files').count()) return [false, 'no photos yet'];
+    const dir = require('path').join(__dirname, '../../../tools/skewb/photos/solved-'), W = 620, H = 827;      // the corners in a photo of this size; two of the faces are cut by its edge
+    const Q = [['white-front-green-top', [110, 245], [584, 208], [579, 617], [132, 662]], ['red-front-green-top', [173, 165], [619, 135], [619, 568], [185, 598]], ['blue-front-yellow-top', [68, 132], [611, 134], [602, 612], [92, 614]], ['yellow-front-green-top', [213, 200], [619, 185], [619, 622], [223, 632]], ['green-front-white-top', [8, 133], [553, 130], [552, 608], [50, 610]], ['orange-front-green-top', [68, 263], [512, 225], [516, 617], [97, 654]]];
+    const rest = () => p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 90000 });
+    await p.setInputFiles('#files', Q.map(q => `${dir}${q[0]}.jpg`)); await rest(); await p.waitForTimeout(600); const alone = 6 - await p.locator('#thumbs button.bad').count(); let taps = 0;
+    if (alone < 6) {
+      await p.locator('#thumbs button.bad').first().click();
+      for (; taps < 6 && await p.isVisible('#corners'); taps++) {
+        const i = await p.evaluate(() => [...document.querySelectorAll('#thumbs button')].findIndex(b => b.classList.contains('bad'))), b = await p.locator('#big').boundingBox();
+        for (const [x, y] of Q[i].slice(1)) { const at = [b.x + x * b.width / W, b.y + y * b.height / H]; await p.mouse.move(...at); await p.mouse.down(); await p.mouse.move(at[0] + 1, at[1], { steps: 2 }); await p.mouse.up(); }
+        await p.click('#cornersOk'); await p.waitForTimeout(200);
+      }
+      await rest(); await p.waitForTimeout(900);
+    }
+    const there = await p.isVisible('#check'), got = there ? await p.evaluate(() => decodeURIComponent(location.hash).split('=')[1]) : '', cells = await p.evaluate(async () => (await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href)).CELLS), solved = there && new Set(cells.map((id, k) => id[0] + got[k])).size === 6;
+    return [solved && await p.isEnabled('#yes') && !p.errors.length, there ? `six real photos: ${alone} faces found by itself, ${taps} with the four dots; "Is this your Skewb?" shows the solved one: ${solved}` : `it stands: ${await p.textContent('#problem')}`];
+  } },
+  150: { says: 'the voice', test: async () => {
+    // Each sentence that the app can say has its clip in both languages, and the clips play through the guiding: real_voice.cjs, voice_check.py. Here: the lists, against the app's sentences and the files
+    const fs = require('fs'), path = require('path'), { sentences } = await import('../build/sentences.mjs'), all = sentences(), out = [];
+    for (const dir of ['voice', 'voice/he']) { const d = path.join(__dirname, '..', dir), index = JSON.parse(fs.readFileSync(path.join(d, 'index.json'), 'utf8')); out.push(all.filter(t => index[t] && fs.existsSync(path.join(d, index[t]))).length); }
+    return [out.every(n => n === all.length), `${all.length} sentences; with a clip: English ${out[0]}, Hebrew ${out[1]}`];
+  } },
   151: { says: 'on the site, with links', test: async () => {
     const live = async f => { const r = await fetch('https://boaznahum.github.io/cubes-solutions/' + f).catch(() => null); return r && r.ok ? r.text() : ''; };
     const [app, guide, main] = await Promise.all(['apps/skewb/', 'guides/skewb/', 'guides/'].map(live)), link = t => /href="[^"]*apps\/skewb\/?"/.test(t), top = link(guide.split('id="contents"')[0]);
@@ -52,13 +75,28 @@ const TESTS = {
     const q = await page(); await ready(q, 4); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
     return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `still English: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
   } },
-  160: { says: 'the Skewb looks like the real one', test: async () => [false, 'the drawing is not changed yet'] },
+  163: { says: 'the speaker at the top', test: async ({ page }) => {
+    // All that it does, with made-up clips: voice_button.cjs. Here: does the reader have it, and are there clips behind it?
+    const p = await page(); await ready(p, 5); const there = await p.isVisible('#sound'), clips = ['voice/index.json', 'voice/he/index.json'].map(f => { try { return Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8'))).length; } catch { return 0; } });
+    return [there && clips.every(n => n > 0), `the speaker is there: ${there}; sentences with a clip: English ${clips[0]}, Hebrew ${clips[1]}`];
+  } },
+  160: { says: 'the Skewb looks like the real one', test: async ({ page }) => {
+    // The thick black gaps are gone, thin seams are there, and the yellow is the guide's: how much of the Skewb in the middle of the picture is black
+    const p = await page(), r = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Drawing } = await load('draw.js'), { Cube, SOLVED } = await load('cube.js');
+      const c = document.createElement('canvas'); c.style.width = '390px'; document.body.append(c); new Drawing(c).show(new Cube(SOLVED), []); await new Promise(x => setTimeout(x, 300));
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let black = 0, dark = 0, all = 0, yellow = 0;
+      for (let k = 0; k < d.length; k += 4) { if (d[k + 3] < 250) continue; const m = Math.max(d[k], d[k + 1], d[k + 2]); all++; if (m < 45) black++; if (m < 110) dark++; if (d[k] > 200 && d[k + 1] > 200 && d[k + 2] < 90) yellow++; }
+      return { black: black / all, dark: dark / all, yellow: yellow / all };
+    });
+    return [r.black < .02 && r.dark > .005 && r.yellow > .03, `black ${(r.black * 100).toFixed(1)} %, seams and black ${(r.dark * 100).toFixed(1)} %, the guide's yellow ${(r.yellow * 100).toFixed(1)} %`];
+  } },
 };
 TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 146), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
-  const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
+  const site = await open(args.includes('live') ? 'live' : '', false), done = {}; let bad = 0;
   /** A new phone. quick: turns and pauses of 30 ms, to go through many pages (Next never skips a turn; how a turn looks is for turns.cjs). guide: another page of the guide (null: it can't be read). */
-  const page = async (query = '', { look = devices['iPhone 13'], guide, quick } = {}) => { if (guide === undefined) return site.page(query, look, quick ? p => p.route('**/src/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); }) : null); return site.page(query, look, p => p.route(GUIDE, async r => { if (!guide) return r.abort(); const a = await r.fetch(); return r.fulfill({ response: a, body: guide(await a.text()) }); })); };
+  const page = async (query = '', { look = devices['iPhone 13'], guide, quick } = {}) => { if (guide === undefined) return site.page(query, look, quick ? p => p.route('**/pace.js', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); }) : null); return site.page(query, look, p => p.route(GUIDE, async r => { if (!guide) return r.abort(); const a = await r.fetch(); return r.fulfill({ response: a, body: guide(await a.text()) }); })); };
   const numbers = Object.keys(TESTS).filter(n => !only.length || only.includes(n)).sort((a, b) => (a === '146') - (b === '146') || a - b), run = async n => { let r; try { r = await TESTS[n].test({ page, site, done }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); };
   await Promise.all(numbers.filter(n => n !== '146').map(run)); if (numbers.includes('146')) { if (only.length) console.log('#146 needs all the others'); else await run('146'); }
   if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=skewb-app&per_page=100'], { encoding: 'utf8' }))) {
