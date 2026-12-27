@@ -12,7 +12,7 @@ const SHOTS = [['solved', 0, 0], ['open', 1, 0], ['turn', 1, .5], ['left', 0, 0,
     const still = 'data:image/png;base64,' + fs.readFileSync(path.join(stills, name + '.png')).toString('base64');
     const r = await page.evaluate(async ([still, open, turn, yaw, pitch]) => {
       const { solved, step } = await import('/apps/polaris-cube/src/cube.js'), { draw } = await import('/apps/polaris-cube/src/render.js');
-      let cube = solved(), pose = cube.pose; if (open) { cube = step(cube, { kind: 'all', what: 60 }).next; pose = cube.pose; } if (turn) pose = step(cube, { kind: 'turn', what: "URF'" }).at(turn);
+      let cube = solved(), pose = cube.pose; if (open) { cube = step(cube, { kind: 'all', what: 60 }).next; pose = cube.pose; } if (turn) pose = step(cube, { kind: 'turn', what: "URF'" }).at(turn);      // half of the time is half of the way
       const img = new Image(); img.src = still; await img.decode(); const w = img.width, h = img.height, scale = w / 4.2, mine = Object.assign(document.createElement('canvas'), { width: w, height: h }), its = Object.assign(document.createElement('canvas'), { width: w, height: h });
       const t = performance.now(); draw(mine, pose, { scale, x: w / 2, y: h / 2, yaw, pitch }); mine.getContext('2d').getImageData(0, 0, 1, 1); const ms = performance.now() - t;
       const g = its.getContext('2d'); g.drawImage(img, 0, 0); const [a, b] = [mine, its].map(c => c.getContext('2d').getImageData(0, 0, w, h).data);

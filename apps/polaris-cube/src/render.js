@@ -7,6 +7,7 @@ import { AXIS, ONE, PIECES, dot, spin, times } from './cube.js';
 
 const linear = c => c.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
 const LIN = Object.fromEntries(Object.entries({ ...GUIDE.colours, dark: GUIDE.dark, grey: GUIDE.grey }).map(([k, v]) => [k, linear(v)]));
+const PALE = Object.fromEntries(Object.entries(GUIDE.colours).map(([k, c]) => [k, linear(c.map(v => .22 * v + .78 * 235))]));      // as paint() in real3d.py
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
 
 /** Where we look from, as in the guide's render.py: rows right, up, towards the eye. yaw: walk round to the right; pitch: rise above. */
@@ -27,7 +28,7 @@ in vec4 at, normal; uniform mat3 pose[${MOST}], cam; uniform vec4 view; uniform 
 vec3 light(vec3 p, vec3 n) { vec3 u = abs(n.y) > .5 ? vec3(1., 0., 0.) : vec3(0., 1., 0.), w = cross(n, u), sum = vec3(0.); vec3 c[4] = vec3[4](u + w, w - u, -u - w, u - w);
   for (int i = 0; i < 4; i++) { vec3 a = normalize(n * ${FAR}. + c[i] * ${HALF}. - p), b = normalize(n * ${FAR}. + c[(i + 1) % 4] * ${HALF}. - p); sum += normalize(cross(a, b)) * acos(clamp(dot(a, b), -1., 1.)); }
   return sum / 6.2831853; }
-void main() { mat3 m = pose[gl_InstanceID]; vec3 p = m * at.xyz; P = p; N = m * normal.xyz; colour = paint[gl_InstanceID * 3 + int(at.w * 32000. + .5)]; L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]); L3 = light(p, lamp[3]);
+void main() { mat3 m = pose[gl_InstanceID]; vec3 p = m * at.xyz; P = p; N = m * normal.xyz; int c = int(at.w * 32000. + .5); colour = paint[gl_InstanceID * 3 + c % 3] * (c > 2 ? .25 : 1.); L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]); L3 = light(p, lamp[3]);
   vec3 q = cam * p; gl_Position = vec4(q.xy * view.xy + view.zw, -q.z * .2, 1.); }`, `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 N, P, L0, L1, L2, L3; flat in vec3 colour; uniform vec3 eye, lamp[4]; uniform vec4 power; uniform float alpha, sky; uniform mat3 from[${DIRS}]; uniform sampler2DShadow depth; out vec4 result;
@@ -117,15 +118,15 @@ class Scene {
 }
 /** The one WebGL canvas; null while the phone has taken it away. */
 export function scene() { if (shared?.g.isContextLost()) shared = null; if (!shared) { shared = new Scene(); if (shared.g.isContextLost()) shared = null; } return shared; }
-/** Draws a Polaris into a 2D canvas. how: {scale, x, y: in points of the canvas, yaw, pitch, grey(piece)} */
-export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false }) {
+/** Draws a Polaris into a 2D canvas. how: {scale, x, y: in points of the canvas, yaw, pitch, grey(piece), pale(piece): almost white, what a move leaves in its place} */
+export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false, pale = () => false }) {
   const S = scene(); if (!S) return false;
   const { g, picture: p } = S, cam = camera(yaw, pitch), { width: w, height: h } = canvas;
   S.light(pose, cam); S.start(w, h, scale, x, y);
   g.useProgram(p.p); g.uniformMatrix3fv(p.cam, true, cam); g.uniform4fv(p.view, S.view); g.uniform3fv(p.lamp, S.lamps.flat()); g.uniform3fv(p.eye, S.eye); g.uniform1f(p.alpha, 1);
   g.uniform4fv(p.power, GUIDE.light.watts.map((v, i) => (i === 3 && S.lamps.indexOf(AXIS.D) < 3 ? 0 : v)).map(v => v / (Math.PI * 4 * HALF * HALF))); g.uniform1f(p.sky, GUIDE.light.sky); g.uniformMatrix3fv(p.from, true, S.from.flat()); g.uniform1i(p.depth, 0);
   S.put(p, 'core', ONE.map(v => v * SHORT), [LIN.dark, LIN.dark, LIN.dark].flat());
-  for (const k of KINDS) S.put(p, k, S.placed[k], OF[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => LIN[grey(q) ? 'grey' : c])));
+  for (const k of KINDS) S.put(p, k, S.placed[k], OF[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => (grey(q) ? LIN.grey : pale(q) ? PALE[c] : LIN[c]))));
   const o = canvas.getContext('2d'); o.clearRect(0, 0, w, h); o.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
   return true;
 }

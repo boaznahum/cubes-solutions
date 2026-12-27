@@ -6,9 +6,9 @@
 | --- | --- |
 | Shape, colours, lamps, sequences and texts from the guide's files (`build/from_guide.py`) | done, from `real3d.py` of da0951c6 |
 | The live drawing (`src/render.js`), beside Blender's pictures (`test/look.cjs`) | done |
-| The page: menu, "About" without photos (#180), the solved cube | done |
-| What the buttons do (`src/live.js`): turns, twists, undo, reset, scramble; every tap is played | done, tested without a page; **not on the page** |
-| The motion, only in `step()` of `src/cube.js` | as in the clip; **may change**, last |
+| The page: menu, "About" (its photos sentence goes with #180, later), the cube and its buttons, a finger turns the whole cube | done |
+| What the buttons do (`src/live.js`): turns, twists, undo, reset, scramble; every tap is played | done |
+| The motion, only in `step()` of `src/cube.js` | as in the draft clip; **may change** |
 | A solver for tests only (`test/solver.py`), and every position against `model.py` (`test/states.py`) | done |
 | The sequences with <<, Next, >> (`src/player.js`) | the buttons' logic is done; waits for the guide |
 
@@ -24,6 +24,7 @@ python3 test/solver.py                            # it solves every position
 python3 test/states.py [HOW_MANY] [SEED]          # each position after each move, against model.py
 python3 test/rests.py                             # the two sequences, against the clips' moves.py
 node test/page.cjs [OUT_DIR]                      # the page on phones
+node test/buttons.cjs 390 664 [OUT_DIR]           # the buttons and the finger, for each screen: 320 568, 375 547, 844 390 (minutes: without a graphics card the cube is drawn slowly)
 python3 build/from_guide.py --check               # is what the app has the newest?
 python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube beside Blender's pictures (pip install bpy shapely==2.2.0)
 python3 test/colours.py DIR OUT.png               # after these two: the colour of each star, to fit the light

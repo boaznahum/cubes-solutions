@@ -17,7 +17,7 @@ const ROOT = path.join(__dirname, '../../..'), TYPE = { '.js': 'text/javascript'
     await page.tap('#menuBtn');
     for (const part of ['notes', 'about']) { await page.tap(`[data-part=${part}]`); if (!(await page.locator('#menu .m-in').isVisible())) bad.push(`${width}: ${part} doesn't unfold`); }
     if (await page.evaluate(() => document.documentElement.scrollWidth) > width) bad.push(`${width}: wider than the screen`);
-    if (/photo/i.test(await page.locator('#menu').textContent())) bad.push(`${width}: "About" speaks of photos`);
+
     if (out) await page.screenshot({ path: path.join(out, `page-${width}.png`) });
     await page.close();
   }

@@ -16,8 +16,8 @@ export function spin(axis, degrees) {
 }
 /** 'URF' or 'urf' -> [1, 1, 1] */
 export const corner = name => [...name.toUpperCase()].reduce((v, f) => v.map((x, i) => x + AXIS[f][i]), [0, 0, 0]);
-const nameOf = v => `${v[1] > 0 ? 'U' : 'D'}${v[0] > 0 ? 'R' : 'L'}${v[2] > 0 ? 'F' : 'B'}`;
-const CORNERS = ['URF', 'URB', 'ULF', 'ULB', 'DRF', 'DRB', 'DLF', 'DLB'].map(corner);
+export const nameOf = v => `${v[1] > 0 ? 'U' : 'D'}${v[0] > 0 ? 'R' : 'L'}${v[2] > 0 ? 'F' : 'B'}`;
+export const CORNERS = ['URF', 'URB', 'ULF', 'ULB', 'DRF', 'DRB', 'DLF', 'DLB'].map(corner);
 
 /** A Polaris: pose {piece: matrix}, whole: how the whole cube was turned, open: are the corners twisted half a click?, moves: what was done so far, in the letters of the first hold. */
 export const solved = () => ({ pose: Object.fromEntries(PIECES.map(q => [q, ONE])), whole: ONE, open: false, moves: [] });
@@ -54,7 +54,7 @@ export function step(cube, { kind: k, what }) {
     next.moves = [...cube.moves, (k === 'turn' ? name : name.toLowerCase()) + (back ? "'" : '')];
   }
   const how = Object.fromEntries(PIECES.map(q => [q, about(q)]));
-  const at = f => Object.fromEntries(PIECES.map(q => [q, how[q] ? times(spin(how[q][0], how[q][1] * f), cube.pose[q]) : cube.pose[q]]));
+  const at = part => { const f = part * part * part * (part * (6 * part - 15) + 10); return Object.fromEntries(PIECES.map(q => [q, how[q] ? times(spin(how[q][0], how[q][1] * f), cube.pose[q]) : cube.pose[q]])); };      // it begins and ends softly, as in the clips
   next.pose = at(1);
   return { at, next, moving: PIECES.filter(q => how[q]) };
 }

@@ -5,7 +5,7 @@
     python3 from_guide.py --check    # writes nothing; stops if one of the two files isn't up to date
 
 Read from: guides/polaris-cube/model.py and render.py, tools/polaris-cube/real3d.py, tools/polaris-cube/video/moves.py.
-A file that isn't in this checkout yet is read from the branch it is made on (BRANCH). Every sequence is checked against
+Each file is read from the branch it is made on (BRANCH, git fetch it first), and from this checkout when that branch is gone. Every sequence is checked against
 model.py by moves.py's own check(), and must be one that model.py proves.
 """
 import base64
@@ -31,9 +31,8 @@ def sources():
     """The four files side by side in a temporary folder, as in the repository."""
     top = tempfile.mkdtemp()
     for name, branch in BRANCH.items():
-        here = os.path.join(ROOT, name)
-        data = open(here, "rb").read() if os.path.exists(here) else subprocess.run(
-            ["git", "show", f"{branch}:{name}"], cwd=ROOT, check=True, capture_output=True).stdout
+        got = subprocess.run(["git", "show", f"{branch}:{name}"], cwd=ROOT, capture_output=True)
+        data = got.stdout if not got.returncode else open(os.path.join(ROOT, name), "rb").read()
         os.makedirs(os.path.dirname(os.path.join(top, name)), exist_ok=True)
         with open(os.path.join(top, name), "wb") as f:
             f.write(data)
@@ -121,7 +120,7 @@ def shape():
         for o in [made[q], *made[q].children_recursive]:
             mesh = o.evaluated_get(graph).to_mesh()
             mesh.calc_loop_triangles()
-            part = [paint.index(m.name) if m else None for m in o.data.materials]      # a child has one of the colours of its piece; a cut leaves an empty place in the list, which no triangle may use
+            part = [paint.index(m.name.removesuffix(" dark")) + 3 * m.name.endswith(" dark") if m else None for m in o.data.materials]      # a child has one of the colours of its piece, or its dark shade: 3 more; a cut leaves an empty place in the list, which no triangle may use
             for t in mesh.loop_triangles:
                 for loop, v in zip(t.loops, t.vertices):
                     p, n = mesh.vertices[v].co, mesh.corner_normals[loop].vector
@@ -138,7 +137,7 @@ def shape():
         out[kind] = f"  {kind}: {{\n    points: '{code(data)}',\n    triangles: '{code(np.array(index, '<u2'))}',\n  }},\n"
         print(f"{kind}: {len(points)} points, {len(index) // 3} triangles")
     return (f"// Made by build/from_guide.py --shape from the guide's real3d.py ({stamp()}). Don't change it by hand.\n"
-            "// A point: four whole numbers of 2 bytes (right, up, front, each 32000 for 1; number of the coloured face), then its normal, 4 of 1 byte (127 for 1). inside: how big the dark ball is.\n"
+            "// A point: four whole numbers of 2 bytes (right, up, front, each 32000 for 1; number of the coloured face, 3 more for its dark shade), then its normal, 4 of 1 byte (127 for 1). inside: how big the dark ball is.\n"
             f"export const SHAPE = {{\n{''.join(out.values())}  inside: {number(ball[0].dimensions[0] / 2)},\n}};\n")
 
 
@@ -152,8 +151,9 @@ def main():
     with open(path, "w") as f:
         f.write(text)
     if "--shape" in sys.argv:
+        made = shape()                                          # takes a while: the old file stays until the new one is whole
         with open(solid, "w") as f:
-            f.write(shape())
+            f.write(made)
 
 
 if __name__ == "__main__":
