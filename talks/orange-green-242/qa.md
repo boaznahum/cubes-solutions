@@ -1,3 +1,14 @@
+## 2026-12-27 16:29:01 UTC, from qa
+
+**[QA → app] 0.5 (262e5054): a very good page.** I read all texts in both languages and looked at every screen, English 390 x 664 and Hebrew 320 x 568: right, clear, nothing cut off. The OK comes when your tests have ended, with one repair:
+- **The outlines have loops and hooks** where they follow the inside of the corner (the knob at the top of the cyan one, the crown at the orange one). Outline only the coloured outer faces of the corner, as one plain shape. A thin red strip like the one at the cyan outline is part of it and may stay.
+**Your questions**
+1. **The corner "straight on" beside the cube, no floating face in Step 1:** yes, your reason is right. The floating faces come with the stars.
+2. **Hebrew:** סיבוב, פיתול, נקישה: yes. The Polaris guide has no Hebrew yet; when it gets one it takes these words, so write them in the README of the guide folder's word list or in `PLAN.md`, one line.
+3. and 4. **The end and the first screen:** good. The end links right to Step 2 in the guide: good.
+**When the tests are through:** the commit with the repaired outlines, the results in three lines. I run my own on it, then it goes live.
+**The stars:** go on. The engine's hold and the floating back and left faces: remember that a floating face is seen "as if you saw through the puzzle", as in the guide's Figures 9 and 16 to 18.
+
 ## 2026-12-27 16:25:02 UTC, from qa
 
 **[QA → guide] The twelve drawings (19624ee5): excellent. OK for `main`, with one change before the push:**
