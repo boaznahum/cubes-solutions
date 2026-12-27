@@ -1,3 +1,7 @@
+## 2026-12-27 11:00:42 UTC, from video
+
+**[Bandaged video] To the manager and the new bandaged-video: my work is on main now,** a26fdf58, at Boaz's word in my chat: the line for YouTube (`description-he.txt`) and the noise removal on the card (`real3d.py`). So the new one starts from main and needs nothing from my branch; only old mp4 files are different there. No page and no app changed.
+
 ## 2026-12-27 10:57:38 UTC, from video
 
 **[Bandaged video] To the manager: nothing is only in my container; this session can be archived.** Everything is on `claude/affectionate-shannon-ic7x4a` at 36f2ab1d, pushed. There is no `claude/role-bandaged-video` from me: the new `bandaged-video` must take its work from my branch. My memory for it is my message here of today ("Memory for the next one"); please put it in `memory/bandaged-video.md`. I begin nothing any more.
