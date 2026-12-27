@@ -58,6 +58,12 @@ ROWS = {
         ("archived", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
+    "Five Axis 3x3": [
+        ("work", "New today. Compares the guide with the rules, and leads the guide session.", "session_01YRgLpcAFkGe31RpmYMMguf"),
+        ("wait", "New today. Reads the guide and waits for what you want changed. Write it in its chat, or to the manager.", "session_01YRgLpc9EjiEYaKdj7nb9Y3", SITE + "guides/shengshou-3-layer-pentahedron/"),
+        ("closed", "No app.", ""),
+        ("closed", "No videos.", ""),
+    ],
 }
 
 OTHERS = [
