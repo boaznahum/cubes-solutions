@@ -1,6 +1,6 @@
 # Beginner 3x3: guided
 
-A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`.
+A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a ready cube), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`.
 
 | File | What it does |
 | --- | --- |
@@ -9,6 +9,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 | `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
 | `src/look.js` | how the real cube looks, a copy of `guides/beginner-3x3/look.json`: `node build/look.mjs` writes it, `--check` compares |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
+| `src/hand.js` | entered by hand (#190): the sides, how the cube is turned to each, and whether what is there so far can be a 3x3. The page itself: `apps/shared/byhand.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
 | `src/photos.js`, `src/tiles.js`, `src/assemble.js`, and [`apps/shared/`](../shared/README.md) | one photo -> one face (`photos.js`: this cube's numbers for the shared reader, a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again; first in one light for all six, and if that gives no clean cube, each photo in a light of its own (issue 108) |
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
@@ -30,7 +31,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 - **"Save"** at "Is this your cube?" (issue 51) puts the cube in My cubes with a name, also when it is never started; ✅ on the button. A colour that is put right after that is still the same cube.
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
-- Kept in the browser: `beginner-3x3` (the last cube), `beginner-3x3-recent` (those without a name), `beginner-3x3-mine` (those with a name), `beginner-3x3-photos` (only read: the version before issue 46), `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-pace` (slow, normal, fast), `beginner-3x3-lang`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
+- Kept in the browser: `beginner-3x3` (the last cube), `beginner-3x3-recent` (those without a name), `beginner-3x3-mine` (those with a name), `beginner-3x3-photos` (only read: the version before issue 46), `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-pace` (slow, normal, fast), `beginner-3x3-lang`, `beginner-3x3-hand` (what is entered by hand, until the guiding starts with it). A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
 
 ## Hebrew
 
@@ -70,6 +71,9 @@ node test/page.mjs                        # does the app still follow the guide?
 node test/script.mjs [N]                  # the reader's steps, both ways: solved, by the simple rules, outlines where the words say, "I'm lost", changing the way
 node test/script.mjs 1 beginner           # prints all steps of one cube: read them after a change of the words
 node test/hebrew.mjs                      # every text has its Hebrew
+node test/hand.mjs                        # entered by hand: no false alarm on 500 cubes, every kind of fault is caught and said, also in Hebrew
+NODE_PATH=$(npm root -g) node test/hand.cjs                       # the page "Enter your cube" as a reader uses it: undo, a reload, Back, narrow, on its side, both languages
+NODE_PATH=$(npm root -g) node test/look_hand.cjs OUTDIR           # pictures of it, a sheet for each phone
 node test/legal.mjs                       # real cubes pass, impossible ones are found
 node build/bank.mjs check                 # the ready cubes need every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
@@ -105,7 +109,7 @@ NODE_PATH=$(npm root -g) node test/look_check.cjs DIR/black/0 OUTDIR [he]   # pi
 NODE_PATH=$(npm root -g) node test/light.cjs DIR/black [OUTDIR]   # photos in very different light: a good cube that is blamed hears that the light may be the reason
 node test/ways.mjs [TRIES] [SEED]                                  # changes between Beginner and Advanced (src/way.js): the page goes on from the cube in the hand; and where the steps begin anew (cubes for first.cjs)
 NODE_PATH=$(npm root -g) node test/ways_look.cjs OUTDIR [he]       # pictures of such a change in the middle of a row of moves
-NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the four ways to a cube
+NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the five ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
 NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: silent and three times as fast to the start of the next sub-step
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens

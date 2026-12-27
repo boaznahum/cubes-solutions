@@ -282,9 +282,9 @@ const TESTS = {
     if (wrong.length) return [false, wrong.join('; ')];
     return [!p.errors.length, `the steps it goes to: ${way.join(', ')}; six buttons in one row on three phones, in both languages`];
   } },
-  40: { says: 'all ways to start a cube in one row', test: async ({ page }) => {      // take a photo, add photos, scramble, a ready cube: one row, one look, on the screen without scrolling, also with photos there; and each still works
+  40: { says: 'all ways to start a cube in one row', test: async ({ page }) => {      // take a photo, add photos, scramble, a ready cube, by hand: one row, one look, on the screen without scrolling, also with photos there; and each still works
     const wrong = [], look = p => p.evaluate(() => {
-      const find = { 'Take a photo': '#shot', 'Add photos': '#files', Scramble: '#scramble', 'Ready cube': '#choose' }, l = Object.entries(find).map(([name, q]) => { let e = document.querySelector(q); if (e && e.matches('input')) e = e.closest('label') || document.querySelector(`label[for="${e.id}"]`); return { name, e, r: e && e.getBoundingClientRect() }; });
+      const find = { 'Take a photo': '#shot', 'Add photos': '#files', Scramble: '#scramble', 'Ready cube': '#choose', 'By hand': '#byHand' }, l = Object.entries(find).map(([name, q]) => { let e = document.querySelector(q); if (e && e.matches('input')) e = e.closest('label') || document.querySelector(`label[for="${e.id}"]`); return { name, e, r: e && e.getBoundingClientRect() }; });
       const none = l.filter(x => !x.e || !x.r.width).map(x => x.name); if (none.length) return { bad: `${none.join(', ')}: not there` }; const all = f => l.map(f), far = v => Math.max(...v) - Math.min(...v), style = e => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.borderRadius, c.fontSize].join(); };
       const cut = l.filter(x => { const t = document.createRange(); t.selectNodeContents(x.e); return x.e.scrollWidth > x.e.clientWidth + 1 || x.e.scrollHeight > x.e.clientHeight + 1 || [...t.getClientRects()].some(b => b.width > 2 && (b.left < x.r.left - 1 || b.right > x.r.right + 1)); }).map(x => x.name);
       const bad = [far(all(x => x.r.top)) > 4 && 'not in one row', far(all(x => x.r.height)) > 3 && 'not equally high', far(all(x => x.r.width)) > 12 && 'not equally wide', new Set(all(x => style(x.e))).size > 1 && 'not the same look', Math.min(...all(x => x.r.height)) < 44 && 'too low for a finger', cut.length && `cut: ${cut.join(', ')}`, l.some(x => x.r.bottom + scrollY > innerHeight || x.r.left < 0 || x.r.right > innerWidth) && 'not on the screen without scrolling'].filter(Boolean).join(', ');
@@ -295,8 +295,8 @@ const TESTS = {
       if (p.errors.length) wrong.push(p.errors[0]);
     })));
     if (wrong.length) return [false, wrong.sort().slice(0, 3).join('; ')];
-    const p = await page(), seen = q => p.locator(q).isVisible(); await p.click('#scramble'); const mix = await seen('#mix'); await p.click('#mixBack'); await p.click('#choose'); await p.waitForSelector('#list button'); await p.click('#bankBack'); const [open] = await Promise.all([p.waitForEvent('filechooser', { timeout: 5000 }).catch(() => null), p.locator('label:has(#files)').click()]);
-    return [mix && !!open && !p.errors.length, `one row, one look, on three phones, in both languages, also with five photos; ${mix && open ? 'each opens its page' : 'a button does not work'}`];
+    const p = await page(), seen = q => p.locator(q).isVisible(); await p.click('#scramble'); const mix = await seen('#mix'); await p.click('#mixBack'); await p.click('#byHand'); const hand = await seen('#hand'); await p.click('#hand [data-do=back]'); await p.click('#choose'); await p.waitForSelector('#list button'); await p.click('#bankBack'); const [open] = await Promise.all([p.waitForEvent('filechooser', { timeout: 5000 }).catch(() => null), p.locator('label:has(#files)').click()]);
+    return [mix && hand && !!open && !p.errors.length, `one row, one look, on three phones, in both languages, also with five photos; ${mix && hand && open ? 'each opens its page' : 'a button does not work'}`];
   } },
   43: { says: 'delete a cube in "My cubes" with a trash icon', test: async ({ page }) => {      // a trash in the row of every cube, with a name or without; it deletes this one and no other, also after a reload; the last one gone: the empty list
     const p = await page(), home = async (p, he) => { await p.click('#restart'); await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); await p.waitForTimeout(150); }, names = p => p.locator('#mineList .pick b').allTextContents();
@@ -523,6 +523,15 @@ const TESTS = {
       }, [voice, after, skips]); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.taps} pages, ${r.many} of them with more turns than one`;
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `the next page at once, with its cube: ${told.join('; ')}`];
+  } },
+  190: { says: 'enter the cube by hand, colour by colour, without photos', test: async ({ page }) => {      // a whole scrambled cube, side by side, as the turns say; the guiding begins with this cube. All the rest: hand.mjs, hand.cjs
+    const p = await page(); if (!await p.locator('#byHand').count()) return [false, 'there is no button "By hand" on the first page']; await p.click('#byHand');
+    const held = await p.evaluate(async () => { const { Cube, SOLVED } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(SOLVED).turn("z2 F R U2 B' L D2 R' F2 U L2 B D' R2 U' F"), out = []; for (const m of ['', 'y', 'y', 'y', "x'", "x' x'"]) { c.turn(m); out.push([1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[`F${r}${k}`]))); } return out; });
+    const says = []; let first = '';
+    for (const [n, side] of held.entries()) { says.push(await p.textContent('#hand .how')); for (const [i, k] of side.entries()) if (i !== 4) { await p.click(`#hand [data-key=colour${k}]`); await p.click(`#hand .face button:nth-child(${i + 1})`); } if (n === 0) first = await p.textContent('#hand .say'); if (n < 5) await p.click('#hand [data-do=on]'); }
+    const good = await p.textContent('#hand .say'); await p.click('#hand [data-do=on]'); const warn = await p.textContent('#warn'), start = await p.isEnabled('#yes'); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])');
+    const same = await p.evaluate(async want => { const { Cube } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(JSON.parse(localStorage.getItem('beginner-3x3')).parts[0].colours); return [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[`F${r}${k}`])).join('') === want; }, held[0].join(''));
+    return [/^40 squares/.test(first) && /fit/.test(good) && !warn && start && same && says.slice(1).every(t => /middle square comes to the front/.test(t)) && !p.errors.length, `${says.length} sides entered, "${good}"; the guiding begins with ${same ? 'this cube' : 'ANOTHER cube'}`];
   } },
   186: { says: 'draw the real GAN cube', test: async ({ page }) => {      // coloured plastic to the edge: between two squares of one colour there is only a fine line, no black border; round each centre dark holes (the fourth is behind the centre, seen from here). On the three sides that are seen and on the three that float, light and dark
     const bad = [], lines = [], p = await page();

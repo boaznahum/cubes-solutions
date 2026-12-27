@@ -73,6 +73,15 @@ function net(c, p, dots) {
   for (let i = 0; i < 3; i++) for (const [a, b] of [[[i / 2, 0], [i / 2, 1]], [[0, i / 2], [1, i / 2]]]) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
   if (dots) for (const [x, y] of p.q) { g.beginPath(); g.arc(x * k, y * k, c.width / 28, 0, 7); g.fillStyle = 'rgba(0,224,138,.45)'; g.fill(); g.stroke(); }
 }
+/** A phone may empty every canvas while the page is in the background, and the camera sends it there at each photo (#196): the photos are put back from their points in the memory, and all that shows one is drawn again. */
+function photosBack() {
+  if (document.hidden) return;
+  for (const p of new Set([...photos, open, cut])) if (p) p.small.getContext('2d').putImageData(new ImageData(p.img.data, p.img.w, p.img.h), 0, 0);
+  [...$('thumbs').querySelectorAll('canvas')].forEach((c, i) => net(c, photos[i]));
+  if (open && !$('corners').hidden) net($('big'), open, true);
+  if (cut) for (const c of [$('whichPhoto'), ...document.querySelectorAll('.facePhoto')]) cutOut(cut, c);
+}
+document.addEventListener('visibilitychange', photosBack); addEventListener('pageshow', photosBack);
 /** "Go on": forward again from the photos to where they led, at once, while nothing was changed (Boaz, issue 70). */
 let onward = null;
 function forth(f) { onward = f; $('onward').hidden = !f; }
@@ -102,12 +111,13 @@ async function look() {
 const LOOKS = ['UF', 'UFR'];
 const fitting = none({ screen: name => screen(name), hold: () => T('the face of your photo in front, just as in the photo'), fresh: () => newPhotos() });
 /** The face in a photo, cut out as it was taken. */
-function cutOut(p) {
-  const c = $('whichPhoto'), g = c.getContext('2d'), [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
+let cut = null;                                                    // the photo it is from
+function cutOut(p, c = $('whichPhoto')) {
+  cut = p; const g = c.getContext('2d'), [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
   c.width = c.height = 240; g.drawImage(p.small, mid(x) - wide / 2, mid(y) - wide / 2, wide, wide, 0, 0, 240, 240);
 }
 // "None of these" speaks of the photo: so it is there too
-$('whichNone').addEventListener('click', () => { const c = document.createElement('canvas'), from = $('whichPhoto'); c.className = 'facePhoto'; c.width = c.height = 240; c.getContext('2d').drawImage(from, 0, 0); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('The face in your photo')); $('none').querySelector('h2').after(c); });
+$('whichNone').addEventListener('click', () => { const c = document.createElement('canvas'); c.className = 'facePhoto'; cutOut(cut, c); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('The face in your photo')); $('none').querySelector('h2').after(c); });
 function which(cubes, hard, front) {
   const all = cubes.map((c, i) => ({ c, hard: hard[i], note: {} })), photosAgain = () => screen('photos');
   const ask = (left, n, back) => {

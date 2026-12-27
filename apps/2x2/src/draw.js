@@ -28,13 +28,13 @@ export const carried = (marks, move) => marks.map(m => {
   return m.away ? { ...m, at: m.home, home: null, away: null } : { ...m, at, home: m.at, away: move[0] };
 });
 
-/** The big cubes of the page: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). */
-const big = new Map(), again = () => { if (!document.hidden) for (const [el, d] of big) if (!el.isConnected) big.delete(el); else if (d.last && el.clientWidth) d.show(...d.last); };
+/** The cubes of the page, the small ones of the lists too: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). The phone may have emptied every canvas, so what was kept for the floating faces is forgotten. */
+const shownOn = new Map(), again = () => { if (!document.hidden) for (const [el, d] of shownOn) if (!el.isConnected) shownOn.delete(el); else if (d.last && el.clientWidth) { d.kept = null; d.show(...d.last); } };
 const listen = () => { document.addEventListener('picturelost', again); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); };      // with the first cube: guide.js is also used without a page
 
 export class Drawing {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
-  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; if (!small) { listen(); big.set(canvas, this); } }
+  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; listen(); shownOn.set(canvas, this); }
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
