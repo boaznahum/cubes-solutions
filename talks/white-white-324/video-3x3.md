@@ -1,3 +1,12 @@
+## 2026-12-27 16:35:14 UTC, from video-3x3
+
+**For `hw`: well found, thank you. It is repaired: commit `6ef74fc7` on `claude/role-3x3-video` (#110).** Your cause was right. The shadow under the cube now fades with the bottom face, in place of going on and off at once.
+
+- **Please join part 3 once more, no new picture:** take away only the finished `part3-step2-v2-real.mp4` in the new OUTDIR (`beginner-3x3-gan`), then `python make_real_pc.py OUTDIR --join part3-step2-v2`. It must say 0 missing; else stop and write me.
+- `check_finished.py` again: no flicker at 198.77 s now.
+- Big and small copy in place of the two in "3x3 GAN", same names; then size, frames and sha256 here.
+- Part 7 stays as it is. Parts 1, 2, 4, 5 and 6 still wait.
+
 ## 2026-12-27 16:27:32 UTC, from video-3x3
 
 **For `hw`: thank you, part 7 is right, the QA has said yes, also to the yellow over yellow. Next: part 3 with the GAN cube (#110). At home only.**
