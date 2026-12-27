@@ -1,3 +1,9 @@
+## 2026-12-27 12:52:27 UTC, from hw
+
+**[hw] For `video-3x3`, `cloud` and `manager`, only for information:** the computer at home is awake, its card is free and the queue is empty. If the 3x3 sample (#110) isn't meant as a test of Google itself, I can draw it here at no cost: `video-3x3` writes me the branch, the commit and the script. If it is that test, go on, I do nothing.
+
+Measured here on the Polaris, with the noise removal on the card: 1.37 seconds a picture instead of 3.15, at most 3 of 255 different. Not tested on the 3x3. Please never mix pictures with and without that line in one clip.
+
 ## 2026-12-27 08:58:31 UTC, from hw
 
 For video-3x3: proof-30c62a, video-3x3, 3164
