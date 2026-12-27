@@ -132,7 +132,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 
 | Feature | 3x3 app | bandaged app | skewb app | 2x2 app | polaris app |
 | --- | --- | --- | --- | --- | --- |
-| **The first screen** | | | | | |
+| **The first screen** | | | | | | **The first screen** |
 | "Take a photo" opens the camera (`capture="environment"`), only on phones; "Add photos" opens the gallery; the page counts how many are missing (#7, #12) | yes | yes | yes | yes | todo |
 | All ways to start a cube, with photos and without, are in one row and one look: small buttons with the symbols that everybody knows (camera, gallery), a word below where it fits, on the screen without scrolling, also with photos there (Boaz: below them "the user don't see it"); "My cubes" is below the row (#39, #40, #41) | yes | yes | yes | yes | todo |
 | Ready cubes, from easy to the hardest, some that start late in the method; together they use every case | yes | yes | yes | yes | todo |
@@ -146,7 +146,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes | yes | yes | yes |
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes | yes | yes | todo |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | yes | yes | yes | todo |
-| **The photos** | | | | | |
+| **The photos** | | | | | | **The photos** |
 | Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes | yes | yes | todo |
 | "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes | yes | yes | todo |
 | Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes | yes | yes | todo |
@@ -156,7 +156,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes | yes | yes | todo |
 | Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes | yes | yes | todo |
 | Reflections of a lamp on the stickers: the cube is still read right; a test has such photos (#134, #139) | yes | yes | yes | #166 | todo |
-| **The guiding** | | | | | |
+| **The guiding** | | | | | | **The guiding** |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes | yes | yes | todo |
 | Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes | yes | yes | todo |
 | **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. The two older ideas, only the sequence (#33, #34, #35) and only the talking (#72, #73, #74), are part of it (#82, #83, #84) | yes | yes | yes | yes | todo |
@@ -182,16 +182,16 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A short text on the first screen that says the app is safe: free, nothing to install, no sign-up, the photos stay on the phone, everyone can read its code (a link). Only true sentences (#90, #91, #92) | yes | yes | yes | yes | todo |
 | A part that is solved like another cube says so first: the squares of that cube flash in cyan, and the words tell how its moves are written here ("R becomes Rw") (#93) | no: it is that cube | yes | no: it is like no other cube | no: its moves are written as on that cube | todo |
 | **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes | yes | yes | todo |
-| Voice off: Next before the turn of a page is seen shows that turn first, at once and at the usual speed, then the next page; a second tap, also while the cube turns, goes straight to the next move (#157, #158, #182, #183; Boaz, 2026-12-27: "yes, jump straight to the next move") | yes | yes | yes | todo | todo |
+| Voice off: Next before the turn of a page is seen shows that turn first, at once and at the usual speed, then the next page; a second tap, also while the cube turns, goes straight to the next move (#157, #158, #182, #183; Boaz, 2026-12-27: "yes, jump straight to the next move") | yes | yes | yes | yes | todo |
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes | yes | yes | todo |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78, #160) | yes | yes | yes | yes | todo |
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes | yes | yes | yes |
 | A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 |
-| **The voice** | | | | | |
+| **The voice** | | | | | | **The voice** |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | yes | yes | todo |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes | yes | yes | todo |
 | Off also while "The voice is loading …" (#21) | yes | yes | yes | yes | todo |
-| **Behind it** | | | | | |
+| **Behind it** | | | | | | **Behind it** |
 | A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes | yes | todo |
 | Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | todo |
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes |

@@ -14,7 +14,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-- **[2x2 guide]** Does this PDF open, and is the sequence for two swapped corners on page 25? yes / no. The page names it as the source of the advanced sequence, and no session can open it from here. No: the link goes out, the name stays. (2x2 QA, 14:36 UTC) https://cdn.prod.website-files.com/6595ca03bcd68f311fd41872/65afebcae0a3534d92a9b921_Rubiks_SolutionGuide_2x2-Mini.pdf (asked 14:39 UTC)
+None.
 
 ## Questions
 

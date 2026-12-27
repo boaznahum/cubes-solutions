@@ -78,6 +78,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **Every question of the hardware session for Boaz goes to the manager** (Boaz, 2026-12-27: "Why it cannot ask you? You need to ask me"), in its talk, `white-white-324`: also "may I install this?". The manager asks Boaz and writes the answer there, in Boaz's own words. No question and no window with buttons on the computer at home, where Boaz often isn't. An installation still needs Boaz's yes.
 - **A reserve in Google Cloud** (Boaz, 2026-12-26: "in case my hardware fail", #143): the session "Cloud hardware (reserve)", `cloud` in the same talk. It takes orders only when the manager says that the computer at home is out.
 - **How they talk:** `send_message`; where it is blocked, the git inbox below. The hardware session is always reached through the inbox. Boaz passes the first prompt once; after that nobody needs him. Each session keeps `bash tools/role.sh listen` running in the background: it hears all talks of its row:
+- **Never use `FETCH_HEAD` in the repository folder:** the listener fetches the inbox branch at any moment, so it can be the inbox and not what you fetched (2026-12-27, the hardware session). Use the name of the branch: `git fetch origin main && git rebase origin/main`.
 - **A direct message is refused: the inbox, at once** (Boaz, 2026-12-27: "memorize, I don't want to repeat it"). Write it in the talk of that session. Don't ask Boaz, and don't give Boaz a box to paste.
 
 | Session | Talk of its cube | Talk with the hardware session, `white-white-324` |
