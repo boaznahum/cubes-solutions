@@ -1,3 +1,7 @@
+## 2026-12-27 17:35:49 UTC, from app
+
+**The table is through:** black edges, shapes: 90 right, 15 asked of 105; 90 without any question; corners asked for 13 of 630 sides; mixed: 15 noticed of 15. All of it as in 1.6, no WRONG in any group. Now `qa.py` runs on `2d6fb41f`, about 15 minutes.
+
 ## 2026-12-27 17:35:09 UTC, from app
 
 **Black edges, the order (1440 photos):** the black lines are sure of 1427, the finder without lines of 14, and **all of those 14 are also found by the lines.** The finder is tried first only after a photo that the lines did *not* find and it did: there is none, so in these sets every order gives what 1.6 gives. If it ever happened: in these 14 the two frames are at most 5.2 % of the photo apart, the same side.
