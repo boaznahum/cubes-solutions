@@ -48,6 +48,7 @@ TIP, INNER_CORNER = (0.98, 0.0), (0.25, 0.25)      # the star's outer edge: stra
 LEAF_END, LEAF_BLUNT, LEAF_FOOT = 0.43, 0.195, 0.01   # the leaf, measured by the QA on face-solved-white-straight.jpg:
 #   its blunt end at x = LEAF_END, from the cut line down to LEAF_BLUNT, and its foot this far from the edge's middle
 SKIRT_TOP = 0.86     # the skirts begin this far from the centre, as a part of the way to the face
+SKIRT_ROOM = 0.006   # while it twists, the top of a skirt stays this far under the plates of the stars
 SKIRT = 34.45        # degrees: a corner with its leaves fills this round cone about its diagonal (its leaves' feet are
 #   on it). Below the star plates the cone is filled too, a skirt of the same colour: no background through the gaps
 # Below the surface a corner with its leaves is round about its diagonal, so it twists past the stars' plates: at each
@@ -56,7 +57,8 @@ SKIRT = 34.45        # degrees: a corner with its leaves fills this round cone a
 PROFILE = [(0.60, 0.879), (0.70, 0.729), (0.80, 0.579), (0.82, 0.565), (0.84, 0.554), (0.86, 0.551), (0.88, 0.550),
            (0.90, 0.553), (0.92, 0.562), (0.94, 0.573), (0.96, 0.585), (0.98, 0.598), (1.00, 0.611), (1.02, 0.628),
            (1.04, 0.648), (1.06, 0.671), (1.08, 0.700), (1.10, 0.729), (1.20, 0.929), (1.30, 1.129)]
-RIM = 0.02           # the top of a piece, under its rounded rim, is not cut round
+RIM = 0.006          # the top of a piece, under its rounded rim, is not cut round; no more, or a twist carries this uncut
+#   strip down into a star's plate (0.02: 0.0064 deep at 24 degrees)
 # Colours of Boaz's puzzle, from the faces turned to the light in start-cube-white-red-green.jpg,
 # start-turning-white.jpg and midturn-2-yellow-star-front.jpg (the straight photos are washed out).
 # Yellow and orange a little stronger (2026-12-26), so a clip needs no extra light on the front.
@@ -158,7 +160,7 @@ def check():
                     place, j = places[key(now[q], q, i)]
                     home = (q[1], q[1]) if q[0] == "star" else (q[1], AXIS[faces[i][0]]) if q[0] == "corner" else q
                     assert end[place] == START[home] and i * (q[0] == "leaf") == j * (q[0] == "leaf"), (move, q)
-    print("standin.py: ok, no piece stands in a cut, and all 16 turns end as in model.py")
+    print("real3d.py: ok, no piece stands in a cut, and all 16 turns end as in model.py")
 
 
 # --- Blender -----------------------------------------------------------------------------------------------------------
@@ -218,9 +220,8 @@ ROUND = {"star": lambda v: 0.14 if np.sum(np.abs(v) > 0.8) > 1 else 0.13,     # 
 def skirts():
     """{(corner, face): [outlines]}: the parts of a star's outline that lie inside the round cone about the corner's
     diagonal. Below the star plate the corner with its leaves fills them."""
-    from shapely.geometry import Point, Polygon
-    from shapely.ops import unary_union
-    out = {}
+    from shapely.geometry import Polygon
+    out, skirts.whole = {}, {}                                 # whole: {(corner, face): outlines}, before the cuts of the turns
     cos = math.cos(math.radians(SKIRT))
     for n in AXIS.values():
         a = next(vec(*f) for f in AXIS.values() if np.dot(f, n) == 0)
@@ -239,15 +240,14 @@ def skirts():
                     lo, hi = (t, hi) if v @ d / np.linalg.norm(v) > cos else (lo, t)
                 ring.append((v @ a, v @ b))
             part = star.intersection(Polygon(ring))
-            bad = []                                           # a skirt may not come out beside a star while it twists
-            x0, y0, x1, y1 = part.bounds
-            for x in np.arange(x0, x1, 0.01):
-                for y in np.arange(y0, y1, 0.01):
-                    v = (vec(*n) + x * a + y * b) * SKIRT_TOP
-                    if any(np.max(np.abs(spin(p, deg) @ v)) > 1 - STAR_DEPTH for deg in (15, 30, 45, 60)):
-                        bad.append(Point(x, y).buffer(0.012, cap_style=3))
-            if bad:
-                part = part.difference(unary_union(bad))
+            for deg in np.arange(2.5, 60.1, 2.5):              # a skirt may not come out beside a star while it twists:
+                for m in spin(p, deg):                         # its top stays under the plates' undersides, 6 straight
+                    for s in (1, -1):                          # cuts for each angle, together a smooth outline
+                        w = -s * m * SKIRT_TOP
+                        part = part.intersection(halfplane(1 - STAR_DEPTH - SKIRT_ROOM + w @ vec(*n), w @ a, w @ b,
+                                                           inside=True))
+            part = part.buffer(-0.035).buffer(0.035, quad_segs=8)   # round ends, no thin tongues
+            skirts.whole[(p, n)] = [[vec(*n) + x * a + y * b for x, y in g.exterior.coords[:-1]] for g in polygons(part)]
             owners = []                                        # a turn's cut goes between a corner and a leaf: the part
             for f in faces_of(p):                              # of a skirt under a leaf goes with that leaf
                 g, t = rot(p, f), next(h for h in faces_of(p) if h not in (f, rot(p, f)))
@@ -265,8 +265,10 @@ def polygons(g):
     return [g] if g.geom_type == "Polygon" else [x for x in getattr(g, "geoms", []) if x.geom_type == "Polygon"]
 
 
-def halfplane(c, bx, by, big=4.0):
-    """The polygon of the points (x, y) of the square of side 2 big where c + bx x + by y < 0."""
+def halfplane(c, bx, by, big=4.0, inside=False):
+    """The polygon of the points (x, y) of the square of side 2 big where c + bx x + by y < 0 (inside: > 0)."""
+    if inside:
+        c, bx, by = -c, -bx, -by
     from shapely.geometry import Polygon
     box = [(-big, -big), (big, -big), (big, big), (-big, big)]
     val = [c + bx * x + by * y for x, y in box]
@@ -521,10 +523,50 @@ def block(p, state, grey, mat):
     fins(p)
 
 
+def outer(e1, e2, r=0.9):
+    """In the plane of e1 and e2: all that is farther than r on the way to a face of the cube."""
+    from shapely.geometry import box
+    square = box(-3, -3, 3, 3)
+    for h in AXIS.values():
+        for s in (1, -1):
+            w = s * vec(*h)
+            square = square.intersection(halfplane(-r, w @ e1, w @ e2))
+    return box(-3, -3, 3, 3).difference(square)
+
+
+def slots(p, n, mid):
+    """Where the turn's plane (normal `mid`, through the centre) cuts the skirt of corner p under the star n: four
+    corner points for each part. The skirts of the corner and of the leaf keep 0.005 away from it on each side."""
+    from shapely.geometry import LineString, Polygon
+    a, b = [vec(*f) for f in faces_of(p) if f != n]
+    n = vec(*n)
+    c, u = mid @ n, vec(mid @ a, mid @ b, 0)[:2]              # on the face: c + u . (x, y) = 0
+    at, along = -c * u / (u @ u), np.array([-u[1], u[0]]) / np.linalg.norm(u)
+    out = []
+    for pts in skirts.whole.get((p, tuple(int(k) for k in n)), []):
+        hit = Polygon([(v @ a, v @ b) for v in pts]).intersection(LineString([at - 4 * along, at + 4 * along]))
+        for line in [hit] if hit.geom_type == "LineString" else getattr(hit, "geoms", []):
+            if line.geom_type == "LineString" and line.length > 1e-4:
+                s, t = [n + x * a + y * b for x, y in (line.coords[0], line.coords[-1])]
+                out.append([s * INNER, t * INNER, t * (SKIRT_TOP - 0.01), s * (SKIRT_TOP - 0.01)])
+    return out
+
+
+def under_profile(p, e1, e2, room):
+    """In the plane of e1 and e2: what is nearer to corner p's diagonal than PROFILE, less `room`. e1 is square to it."""
+    from shapely.geometry import Polygon
+    k = e2 @ vec(*p) / math.sqrt(3)
+    right = []
+    for h, r in [(0.2, PROFILE[0][1])] + PROFILE:
+        y = h / k
+        right.append((math.sqrt(max((r - room) ** 2 - y * y * (1 - k * k), 0)), y))
+    return Polygon(right + [(-x, y) for x, y in reversed(right)]).buffer(0)
+
+
 def fins(p):
-    """A thin plate in each hairline of corner p, on the corner's side of the gap, a little below the surface and in
-    the corner's colour on that face: no view through the gap to the background when the pieces around it have moved
-    away. In a turn the leaf slides past it, along the plane of the turn."""
+    """Two thin plates in each hairline of corner p, and in the slot between the skirts under it: one belongs to the
+    corner, one to the leaf, each on its own side of the turn's plane and in its piece's colour on that face. No view
+    through the gap to the background, also from along it; in a turn the two slide past each other."""
     import bpy
     import bmesh
     from shapely.geometry import Polygon
@@ -548,27 +590,52 @@ def fins(p):
                 flat.append(Polygon([(x @ e1, x @ e2) for x in xs]).buffer(0))
         if not flat:
             continue
-        whole = unary_union(flat).buffer(-0.01)
-        colour = {h: corner.data.materials[[AXIS[x] for x, _ in OUTLINES[("corner", p)]].index(h)] for h in (f, g)}
-        parts = [(h, region) for h, side in ((f, -1), (g, 1))  # the hairline runs over 2 faces: each half in the
-                 for region in polygons(whole.intersection(halfplane(0, side, 0)))]   # colour of its face
-        for k, (h, region) in enumerate(parts):
-            pts = [x * e1 + y * e2 for x, y in region.exterior.coords[:-1]]
-            bm = bmesh.new()
-            a, b = [[bm.verts.new(to_blender(v + (s - 0.2) * (FG @ v) * t)) for v in pts]
-                    for s in (0.2 + 0.3 * GAP, 0.2 + 0.7 * GAP)]
-            bm.faces.new(a)
-            bm.faces.new(b[::-1])
-            for j in range(len(pts)):
-                bm.faces.new([a[j - 1], b[j - 1], b[j], a[j]])
-            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-            mesh = bpy.data.meshes.new(f"fin-{cname(p)}-{FACE[f]}-{k}")
-            bm.to_mesh(mesh)
-            bm.free()
-            mesh.materials.append(colour[h])
-            o = bpy.data.objects.new(mesh.name, mesh)
-            bpy.context.collection.objects.link(o)
-            o.parent = corner
+        wall = unary_union(flat)
+        slot = unary_union([Polygon([(x @ e1, x @ e2) for x in quad]) for n in (f, g) for quad in slots(p, n, mid)])
+        slot = slot.intersection(under_profile(p, e1, e2, 0.003)).buffer(-0.002)
+        plate = {}                                             # the leaf's lies deeper, so that the line stays dark
+        for kind, deep in (("corner", 0.01), ("leaf", 0.03)):
+            plate[kind] = wall.buffer(-deep).union(slot).buffer(0.004, join_style=2).buffer(-0.004, join_style=2)
+        e = e2 @ (vec(*f) + vec(*g) + 0.4 * t)                 # where the hairline crosses the cube's edge the plates
+        edge = Polygon([(0, 0), (0.12 * e, 1.2 * e), (-0.12 * e, 1.2 * e)])      # go on up to the surface, in a dark
+        band = wall.buffer(-0.005).difference(wall.buffer(-0.031)).intersection(outer(e1, e2)).intersection(edge)   # shade, as the line is
+        for q, sign in ((("corner", p), 1), (("leaf", p, f), -1)):   # each on its own side of the turn's plane
+            piece = build.pieces[q]
+            for h, side in ((f, -1), (g, 1)):                  # the hairline runs over 2 faces: each half in the
+                colour = piece.data.materials[[AXIS[x] for x, _ in OUTLINES[q]].index(h)]   # colour of its face
+                half = halfplane(0, side, 0)
+                for k, (region, m) in enumerate([(x, colour) for x in polygons(plate[q[0]].intersection(half))]
+                                                + [(x, shade(colour)) for x in polygons(band.difference(plate[q[0]]).intersection(half))]):
+                    pts = [x * e1 + y * e2 for x, y in region.exterior.coords[:-1]]
+                    bm = bmesh.new()
+                    a, b = [[bm.verts.new(to_blender(v + s * sign * GAP * (FG @ v) * t)) for v in pts] for s in (0.05, 0.7)]
+                    bm.faces.new(a)
+                    bm.faces.new(b[::-1])
+                    for j in range(len(pts)):
+                        bm.faces.new([a[j - 1], b[j - 1], b[j], a[j]])
+                    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+                    mesh = bpy.data.meshes.new(f"fin-{cname(p)}-{FACE[f]}-{q[0]}-{FACE[h]}-{k}")
+                    bm.to_mesh(mesh)
+                    bm.free()
+                    mesh.materials.append(m)
+                    o = bpy.data.objects.new(mesh.name, mesh)
+                    o["slot"], o["dark"] = [AXIS[x] for x, _ in OUTLINES[q]].index(h), m is not colour   # for paint()
+                    bpy.context.collection.objects.link(o)
+                    o.parent = piece
+
+
+def shade(colour):
+    """A dark shade of a plastic, made once."""
+    import bpy
+    name = colour.name + " dark"
+    m = bpy.data.materials.get(name)
+    if not m:
+        m = colour.copy()
+        m.name = name
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs
+        b["Base Color"].default_value = [0.25 * x for x in b["Base Color"].default_value[:3]] + [1]
+        b["Specular IOR Level"].default_value, b["Roughness"].default_value = 0, 1
+    return m
 
 
 def build(state=START, grey=()):
@@ -583,6 +650,7 @@ def build(state=START, grey=()):
         if c not in cache:
             cache[c] = material(f"plastic {len(cache)}", c, 0.5 if c == GREY else ROUGH, 0 if c == GREY else COAT)
         return cache[c]
+    build.mat = mat
     dark = material("inside", DARK, 0.6, 0)
     build.pieces, build.lathes = {}, {}
     for q, faces in OUTLINES.items():
@@ -593,10 +661,11 @@ def build(state=START, grey=()):
         for c in piece_colours(state, q, grey):
             o.data.materials.append(mat(c))
         build.pieces[q] = o
+    under = skirts()                                           # first: the plates in the hairlines cover their slots too
     for p in CORNERS:                                          # a corner with its leaves: one body, then the hairlines
         block(p, state, grey, mat)
 
-    for (p, n), parts in skirts().items():                     # below the star plates, round about the diagonal
+    for (p, n), parts in under.items():                        # below the star plates, round about the diagonal
         top = SKIRT_TOP
         corner_obj = build.pieces[("corner", p)]
         i = [AXIS[f] for f, _ in OUTLINES[("corner", p)]].index(n)
@@ -616,6 +685,7 @@ def build(state=START, grey=()):
             o = bpy.data.objects.new(mesh.name, mesh)
             bpy.context.collection.objects.link(o)
             cut_away(o, build.lathes[p])
+            o["slot"], o["corner"] = i, cname(p)               # for paint()
             o.parent = build.pieces[q]                         # it twists and turns with its corner or leaf
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=SKIRT_TOP - 0.02)   # the dark inside,
     #   just under the skirts: seen through the gaps, never through to the other side
@@ -625,6 +695,22 @@ def build(state=START, grey=()):
     build.lathes = {}
     pose(60)
     return build.pieces
+
+
+def paint(state=START, grey=(), pale=()):
+    """New colours on the built pieces, much quicker than another build(). grey: as build(); pale: names of pieces
+    that are drawn pale, where the rest must stand out."""
+    def mat(q, i):
+        c = piece_colours(state, q, grey)[i]
+        if q in pale:
+            c = tuple(round(0.22 * x + 0.78 * 235) for x in c)
+        return build.mat(c)
+    for q, o in build.pieces.items():
+        for i in range(len(o.data.materials)):
+            o.data.materials[i] = mat(q, i)
+        for ch in o.children:
+            m = mat(("corner", corner(ch["corner"])) if "corner" in ch else q, ch["slot"])
+            ch.data.materials[0] = shade(m) if ch.get("dark") else m
 
 
 def pose(twist=None, turn=None):
@@ -655,8 +741,10 @@ def graphics_card(scene):
     return False
 
 
-def render(out, front="F", top="U", yaw=-28.0, pitch=24.0, px=1200, samples=32, gpu=False, scale=4.2):
-    """Draw the scene into `out` (PNG, see-through background). Returns the seconds it took."""
+def render(out, front="F", top="U", yaw=-28.0, pitch=24.0, px=1200, samples=32, gpu=False, scale=4.2, at=None, raw=False):
+    """Draw the scene into `out` (PNG, see-through background). at="URF" looks straight at that corner, as render.py's.
+    raw: one ray in the middle of each pixel and the colours as they are, for pictures that hold numbers. Returns the
+    seconds it took."""
     import bpy
     from mathutils import Matrix
     from render import camera
@@ -666,7 +754,7 @@ def render(out, front="F", top="U", yaw=-28.0, pitch=24.0, px=1200, samples=32, 
     scene = bpy.context.scene
     for ob in [o for o in scene.objects if o.type in ("CAMERA", "LIGHT")]:
         bpy.data.objects.remove(ob)
-    R = camera(front, top, yaw, pitch) @ to.T                   # rows: right, up, towards the eye, in Blender
+    R = camera(front, top, yaw, pitch, 0, at) @ to.T                   # rows: right, up, towards the eye, in Blender
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     scene.collection.objects.link(cam)
     M = np.eye(4)
@@ -704,9 +792,13 @@ def render(out, front="F", top="U", yaw=-28.0, pitch=24.0, px=1200, samples=32, 
         print("no graphics card: CPU")
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
+    scene.cycles.pixel_filter_type, scene.cycles.filter_width = "BLACKMAN_HARRIS", 1.5
+    if raw:
+        scene.cycles.samples, scene.cycles.use_denoising = 1, False
+        scene.cycles.pixel_filter_type, scene.cycles.filter_width = "BOX", 0.01
     scene.render.resolution_x = scene.render.resolution_y = px
     scene.render.film_transparent = True
-    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.view_transform = "Raw" if raw else "Standard"
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.filepath = os.path.abspath(out)
