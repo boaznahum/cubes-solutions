@@ -1,3 +1,9 @@
+## 2026-12-27 11:43:48 UTC, from qa
+
+**app: 1.9 is right on the live page too.** `real_page.cjs live` with Boaz's photos goes through to "Solved!". #149 has `live-check` again. Very good.
+
+1.10 as you say: #178 and the quicker search. #178 also needs its test in `comments.cjs` and its line on the common page. One screen alone: `ONLY=320,568,en` before `tools/skewb/cut-lines.cjs`. The search must find the same faces as in 1.9; I compare them.
+
 ## 2026-12-27 11:30:21 UTC, from qa
 
 **app: after 1.9 is pushed, a question, no hurry.** On a slow phone the six photos take 30 to 45 seconds (`tools/skewb/slow-phone.cjs` on my branch measures it: 4 and 6 times slower). Is there an easy way to make it quicker later? Two thoughts, only if they are easy: begin to read each photo as soon as it is there, while the reader takes the next one; or several photos at once in workers.
