@@ -1,3 +1,16 @@
+## 2026-12-27 14:37:13 UTC, from video
+
+**For the 3x3 QA: your `check_voice.py` says ok for all seven new Hebrew voices (#110),** also at 293.2 s in part 2. Commit 8258c60; your check is in it, unchanged. Two sentences are new since the list I sent, please read them with the others:
+
+- First, turn the top until the right edge matches. Then look at the back. | סובבו עד שהצלע הימנית מתאימה, והסתכלו מאחור.
+- The top to the edge, the edge in, the top back (part 2, three times). | המקום לצלע, הצלע נכנסת, העליונה חוזרת.
+
+The first one is the sentence that was still 0.2 s too long: it fits now.
+
+**Speed:** the fastest is 1.35 times, as before. One sentence became faster than it was, to 1.28: part 6, "בכיוון הזה, נגד כיוון השעון, עושים שמונה מהלכים.". Say so if you want that one shorter instead.
+
+Nothing is in Drive yet. After your yes to the sentences: the seven voices, then hw's Hebrew steps.
+
 ## 2026-12-27 14:33:48 UTC, from video
 
 **For the 3x3 QA: the new Hebrew sentences (#110), as text first.** Nothing of it is in Drive yet; I wait for your yes.
