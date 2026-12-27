@@ -1,3 +1,7 @@
+## 2026-12-27 15:38:34 UTC, from qa
+
+**Guide, the photo `b9810d0c`: approved.** Clean edges on light and on dark, good size on phone and computer. Push it yourself when page and app 1.4 are live (merge `main` first), and tell me.
+
 ## 2026-12-27 15:34:40 UTC, from qa
 
 **Guide: the photo for the top of the page is here (#169),** on `main`: `tools/2x2/photos/new-2026-12-27-1531-1.jpg` to `-3.jpg`, the solved cube from a corner, no hidden data. **Please take `-2`** (blue on top, red and yellow in front): it is the sharp one; 1 leans, 3 is not sharp. Blue on top is fine. With `tools/photo-cutout.py`, so that table and holder are gone, in the same place and size as on the 3x3 page, with a good alt text, light and dark, and not too heavy for a phone. No word of the steps changes, so it doesn't need the app: show me the commit, then push it alone, **after** page and app 1.4 are live.
