@@ -383,7 +383,7 @@ let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};         
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
-async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
+async function go(i, done = 0, fast = false, seen = true) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step; seen = false: the next turn begins at once, so the cube before it is not drawn, nobody would see it
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
   inHand = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
@@ -394,7 +394,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
-  drawing.show(cube, drawn);
+  if (seen) drawing.show(cube, drawn);
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
@@ -425,7 +425,7 @@ go.run = 0;
 function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
 $('next').onclick = () => {
   tapped = 0; if (at >= steps.length - 1) return;
-  if (leaving && !paused) { const to = turned + 1; if (to >= steps[at].turn.length) return go(at + 1); go(at, to); leaving = true; turnOf(false); return; }      // (go begins anew at this turn, and runs on without the sentences)
+  if (leaving && !paused) { const to = turned + 1; if (to >= steps[at].turn.length) return go(at + 1); go(at, to, false, false); leaving = true; turnOf(false); return; }      // (go begins anew at this turn, and runs on without the sentences)
   if (!busy || turned >= steps[at].turn.length) return go(at + 1);
   hurry(false); leaving = true; inHand = false; voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false);
 };
