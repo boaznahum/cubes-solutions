@@ -1,5 +1,5 @@
 title: 3x3 guide
-branch: claude/laughing-bohr-uca2wm
+branch: claude/role-3x3-guide
 session: 01YRgLpcQWVsczHfaTHvu4tW
-state: working
+state: ready to end, 2026-12-27 08:41 UTC
 talk: blue-yellow-188:guide
