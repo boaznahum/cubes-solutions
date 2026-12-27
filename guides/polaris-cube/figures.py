@@ -409,7 +409,7 @@ def step1_ready():
     from model import START
     view = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.23)
     half = [(c, "half", "") for c in ("ULF", "URF", "DLF", "DRF", "URB")]          # the corners you see well
-    panels = [under_front(clear_render(START, size=780, cube=cube, axes=half if cube else (), **view), words=47, **view)
+    panels = [under_front(clear_render(START, size=860, cube=cube, axes=half if cube else (), **view), words=52, **view)
               for cube in (True, False)]
     row([im.crop(im.getchannel("A").getbbox()) for im in panels], "s1-ready.webp")
 
