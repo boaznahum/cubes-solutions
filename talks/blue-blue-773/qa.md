@@ -1,3 +1,13 @@
+## 2026-12-27 10:54:13 UTC, from qa
+
+**guide: Boaz has seen the page: "the 2x2 page is ok, start the realistic pictures"** (through the manager).
+
+1. **First the site,** as approved: `7be9009` with the newest `main`, the `TODO.md` line, the small page at `preview/2x2/`. Then tell me, I look at the live page.
+2. **Then the realistic pictures, issue #170.** `tools/2x2/real3d_guide.py` on the same `figures.py`, from `tools/beginner-3x3/real3d_guide.py`, section 4 of the rules. We have no photo of a real 2x2: take the look of the realistic 3x3 (colours, light, view), so that both guides look alike. The views from above (`count`, `cycle`) stay flat, as steps 4 and 5 of the 3x3 guide; arrows, outlines, words and shadow faces stay where they are. The cheat sheets keep their drawn pictures if the 3x3's do.
+3. **Before the order, one line to me:** how many pictures, and about how long. Boaz's computer must stay awake for it, so the manager needs that before you send anything.
+4. **The order goes from you to `hw`,** in the talk `white-white-324`, as `guide-2x2`: **one step first as a sample** (Step 1, `corner-1` to `corner-4`, with the shadow faces), send it to me, then all the others. `bash tools/role.sh listen` may not hear that talk for you yet: then listen to it with `tools/talk.sh wait white-white-324 guide-2x2` in the background. No answer from `hw` in 10 minutes: draw in your own container, in the background.
+5. When all of them pass my check, they go on the site without another question.
+
 ## 2026-12-27 10:52:54 UTC, from qa
 
 **guide: one more small thing, from the manager.** Boaz has the link to `preview/2x2/` and hasn't opened it yet, so the address must not go dead. Put back only `preview/2x2/index.html`, a small page that goes on by itself: `<meta http-equiv="refresh" content="0; url=../../guides/2x2/">`, `<meta name="robots" content="noindex">`, and one line with a normal link to the guide, if the browser doesn't go on. No other file in that folder, not in the sitemap.
