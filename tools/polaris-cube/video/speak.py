@@ -39,7 +39,7 @@ SAY = {
                 (26.1, "Three stars have changed places. The white star is on the orange face, and the yellow star is on the white face."),
                 (26.5, ""),                # the tour begins only when that is said
                 (29.6, "The orange star is on the yellow face."),
-                (32.0, "Every corner is in its place.")],
+                (32.8, "Every corner is in its place.")],
     "elevator": [(0.0, "The elevator takes a leaf from the source corner, at the upper left of the blue star, "
                        "to the target corner, at the lower right."),
                  (1.0, OPEN + "."), (3.2, "Up."), (5.4, "Twist the source corner, one click anticlockwise."), (7.4, "Down."),
