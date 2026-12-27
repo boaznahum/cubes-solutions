@@ -10,11 +10,10 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Questions
 
-1. **[3x3 videos]** (#110) The story, step 1, step 5 and the full video don't match the guide any more. A: all seven parts and the full one with one voice (we suggest it). B: only the four; the voice changes in the middle. C: not now.
-2. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
-3. **[All apps]** (#156) The orange outline can't be seen on an orange square: which way? *With its picture.*
-4. **[All apps]** A second tap on Next while the cube turns goes on at once: right so?
-5. **[2x2 guide]** A few words of Boaz's own notes were quoted in the sessions' public talk: take them out?
+1. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+2. **[All apps]** (#156) The orange outline can't be seen on an orange square: which way? *With its picture.*
+3. **[All apps]** A second tap on Next while the cube turns goes on at once: right so?
+4. **[2x2 guide]** A few words of Boaz's own notes were quoted in the sessions' public talk: take them out?
 
 ## To do or to review, when Boaz has time
 
