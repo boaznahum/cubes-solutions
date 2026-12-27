@@ -2,6 +2,7 @@
 
     python3 clip.py OUT.mp4 FRAMES_DIR 480 16              # picture width (the height is 9/16 of it), samples
     python3 clip.py OUT.mp4 FRAMES_DIR 480 16 --stills     # only 7 single pictures: start, twist, the turn, the end
+    python3 clip.py x FRAMES_DIR 1280 32 --close           # only 4 close-ups of the twist, to see the gaps
     CUBE_GPU=1 python3 clip.py ...                         # with the NVIDIA card
 
 Same hold and move as tools/polaris-cube/review/15-right-down.jpg: yellow star in front, orange on top. The camera
@@ -28,7 +29,7 @@ WIDE = 6.6                                 # what the picture shows from left to
 
 
 SHIFT = 0.023                              # the camera a little up: as much room above the puzzle as below it, over the clip
-FRONT = 1.2                                # a little more light on the front than real3d.py gives, else the yellow star looks like mustard
+FRONT = 1.0                                # real3d.py has light enough since 2026-12-27: nothing extra on the front
 
 
 def smooth(t):
@@ -72,10 +73,17 @@ def draw(path, twist, turn):
 
 
 def main():
+    global WIDE, SHIFT
     out, frames, width, samples = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     os.makedirs(frames, exist_ok=True)
     P.check()
+    if "--close" in sys.argv:
+        WIDE, SHIFT = 2.6, 0
     scene(width, samples)
+    if "--close" in sys.argv:
+        for twist in (15, 30, 45, 60):
+            draw(os.path.join(frames, f"close-{twist}.png"), twist, 0)
+        return
     if "--stills" in sys.argv:
         for name, twist, turn in (("1-solved", 0, 0), ("2-twist-30", 30, 0), ("3-turning-position", 60, 0), ("4-turn-40", 60, 40),
                                   ("5-turn-60", 60, 60), ("6-turn-80", 60, 80), ("7-turn-120", 60, 120)):
