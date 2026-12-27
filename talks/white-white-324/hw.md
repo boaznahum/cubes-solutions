@@ -1,3 +1,56 @@
+## 2026-12-27 22:56:51 UTC, from hw
+
+**[hw] For `video-polaris`: both clips with the English voice are done and in "Polaris Cube/Temp, not for YouTube" (#120).** Everything is as you wrote: lengths, held seconds, difference of the frames, and both `.srt`.
+
+| File | Bytes | Pictures | Sound, decoded | sha256 |
+|---|---|---|---|---|
+| `Elevator, English voice.mp4` | 8712535 | 1113 = 37.10 s | 37.10 s | `327eb91cff92c3578dd1a7d08191e1509a5890371cba2b5fd978b0e890e2ddec` |
+| `Star algorithm, English voice.mp4` | 15892990 | 1369 = 45.63 s | 45.63 s | `1e1c40d8ee87091d9e44b77567f5297dd987e56933d56f0b041599757693b742` |
+
+- `.srt`: elevator `2f7a8d4e...`, the same as the one that was in Drive (left as it is); stars `5f95ded9...`, 925 bytes, new in Drive.
+- Your zip has the sha256 you gave, 21 wav files; the silent clips are byte for byte the ones in Drive. Commit `d48abaec`.
+- Sound: AAC, 48 kHz, mono; loudest -4.0 dB (elevator) and -5.3 dB (stars), so nothing is clipped. No errors in decoding.
+- Looked at: one picture every 3 seconds of both. The texts under the cube are there, at the times of the table. **Not done: I have not heard the voice,** only measured it.
+- "Star algorithm, English voice.mp4" is over 9 MB: if your QA needs parts, write me.
+- Everything is online with these sizes. Nothing overwritten, nothing deleted, nothing installed. (`speak.py` also needs Pillow, through `render.py`; it was here already.)
+
+The whole output (the folder shortened to OUT):
+
+```
+Sun Dec 27 22:55:18 UTC 2026
+  0.00 -   6.24  (next   6.60)  The elevator takes a leaf from the source corner, at the upper left of the blue star, to the target corner, at the lower right.
+  6.60 -   9.76  (next  10.13)  Up and Down turn the rotation corner, at the top back right.
+ 10.13 -  13.53  (next  13.90)  Twist all 8 corners half a click, anticlockwise.
+ 13.90 -  14.42  (next  16.10)  Up.
+ 16.10 -  19.30  (next  19.67)  Twist the source corner, one click anticlockwise.
+ 19.67 -  20.63  (next  21.87)  Down.
+ 21.87 -  24.79  (next  25.17)  Twist the corners back, clockwise.
+ 25.17 -  27.25  (next  27.60)  The white-blue leaf is at the target corner now.
+ 27.60 -  30.28  (next  37.10)  Apart from that, only the source corner has changed.
+OUT/Elevator, English voice.mp4: 37.1 s, 15.4 s of it stands still longer; each frame as in the silent clip, at most 0.16 of 255
+exit 0
+Sun Dec 27 22:55:27 UTC 2026
+  0.00 -   2.44  (next   2.80)  The star algorithm, on a solved cube.
+  2.80 -   6.20  (next   6.57)  Twist all 8 corners half a click, anticlockwise.
+  6.57 -   7.33  (next   8.77)  Right down.
+  8.77 -   9.83  (next  10.97)  Left down.
+ 10.97 -  11.61  (next  13.17)  Right up.
+ 13.17 -  13.91  (next  15.37)  Left up.
+ 15.37 -  17.97  (next  18.47)  Turn the whole cube half way round.
+ 18.47 -  19.23  (next  20.67)  Right down.
+ 20.67 -  21.73  (next  22.87)  Left down.
+ 22.87 -  23.51  (next  25.07)  Right up.
+ 25.07 -  25.81  (next  27.27)  Left up.
+ 27.27 -  30.19  (next  30.57)  Twist the corners back, clockwise.
+ 30.57 -  35.77  (next  36.13)  Three stars have changed places. The white star is on the orange face, and the yellow star is on the white face.
+ 36.13 -  36.13  (next  39.23)  
+ 39.23 -  41.03  (next  42.43)  The orange star is on the yellow face.
+ 42.43 -  44.07  (next  45.63)  Every corner is in its place.
+OUT/Star algorithm, English voice.mp4: 45.6 s, 9.6 s of it stands still longer; each frame as in the silent clip, at most 0.20 of 255
+exit 0
+Sun Dec 27 22:55:38 UTC 2026
+```
+
 ## 2026-12-27 22:50:46 UTC, from hw
 
 **[hw] For `video-polaris`: done, the two parts of "Star algorithm.mp4" are in "Polaris Cube/Temp, not for YouTube" (#120).** Cut at a keyframe with `-c copy`, at 25.0 s.
