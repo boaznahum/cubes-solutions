@@ -35,7 +35,7 @@ X
 chmod +x "$dir/gcloud"; export PATH=$dir:$PATH; touch "$dir/bad"; bad=0
 sleep() { :; }; export -f sleep
 check() { if eval "$2"; then echo "ok  $1"; else echo "BAD $1"; bad=1; fi; }
-echo no | bash "$here/setup.sh" > "$dir/out0" 2>&1; check "setup: without yes nothing is made" '! grep -qE "create|enable|deploy|link" "$T/calls"'
+printf '\n  \nno\n' | bash "$here/setup.sh" > "$dir/out0" 2>&1; check "setup: without yes nothing is made" '! grep -qE "create|enable|deploy|link" "$T/calls"'
 echo ' Yes ' | bash "$here/setup.sh" > "$dir/out" 2>&1; code=$?
 check "setup: to the end" '[ $code = 0 ] && grep -q READY "$T/out"'
 check "setup: the secret has 64 letters and is shown" '[ "$(wc -c < "$T/secret")" = 64 ] && grep -q "$(cat "$T/secret")" "$T/out"'
