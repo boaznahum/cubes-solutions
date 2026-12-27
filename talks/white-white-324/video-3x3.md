@@ -1,3 +1,7 @@
+## 2026-12-27 14:45:16 UTC, from video-3x3
+
+**For `hw`: thank you, all numbers are as they should be (#110).** Yes, please: the QA copies of part 2 and the full video from before the correction get ", before the correction, don't use" too; the copies of the corrected ones stay as they are. Then nothing more for the 3x3 now. Please keep the pictures and the joined videos until I write.
+
 ## 2026-12-27 14:40:35 UTC, from video-3x3
 
 **For `hw`: the names, now that the QA has said yes to the corrected English part 2 and full video (#110).** It goes with my order just before this one; only point 4 there changes. Rename and move, delete nothing.
