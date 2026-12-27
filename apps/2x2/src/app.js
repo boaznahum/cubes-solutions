@@ -86,7 +86,7 @@ async function look() {
   busyWith('Analyzing your cube…', 1, true); const since = performance.now(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // on the screen before the work begins, and long enough to read
   const r = assemble(photos.map(p => readFace(p.img, p.q))); await pause(Math.max(0, 600 - (performance.now() - since)));
   if (run !== look.run) return; busyWith(''); if ($('photos').hidden) return;
-  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face'; }); redFirst(); return tell('The two red photos show the same face. Remove one of them and add the face that is missing.'); }
+  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face?'; }); redFirst(); return tell('The two red photos seem to show the same face. Is it so? Then remove one and add the face that is missing. If not, take both again.'); }
   if (r.error === 'moved') return tell("Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.");
   if (r.error) {
     photos.forEach((p, i) => { p.again = r.photos.includes(i) && 'Take it again'; }); redFirst();
