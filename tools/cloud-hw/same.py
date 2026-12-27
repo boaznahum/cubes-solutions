@@ -70,6 +70,12 @@ def each(came):
     return (came[last] - came[2]) / (last - 2)
 
 
+def on_grey(im):
+    """As the video shows it: a see-through point has a colour that nobody sees."""
+    from PIL import Image
+    return Image.alpha_composite(Image.new("RGBA", im.size, (180, 185, 190, 255)), im).convert("RGB")
+
+
 def table(google, home):
     from PIL import Image, ImageChops, ImageStat
     print("| | Google | home |\n|---|---|---|")
@@ -83,12 +89,14 @@ def table(google, home):
         line(what, [f"{g:.0f} minutes, ${g / 60 * O.HOUR + O.HOUR / 4:.2f}", f"{h:.0f} minutes, $0"])
     for kind, (_, names) in KINDS.items():
         for name in names:
-            a, b = (Image.open(os.path.join(f, kind, name + ".png")).convert("RGBA") for f in (google, home))
+            a, b = (on_grey(Image.open(os.path.join(f, kind, name + ".png")).convert("RGBA")) for f in (google, home))
             d = ImageChops.difference(a, b)
-            print(kind, name, "largest difference", max(m for _, m in d.getextrema()), "mean", round(sum(ImageStat.Stat(d).mean) / 4, 3))
-        both = Image.new("RGBA", (a.width * 2, a.height), (180, 185, 190, 255))
-        both.alpha_composite(a, (0, 0)), both.alpha_composite(b, (a.width, 0))
-        both.convert("RGB").save(os.path.join(google, kind + "-side-by-side.png"))
+            seen = max(sum(d.getchannel(c).histogram()[11:]) for c in "RGB")
+            print(kind, name, "largest difference", max(m for _, m in d.getextrema()), "mean", round(sum(ImageStat.Stat(d).mean) / 3, 3),
+                  "points with more than 10 of 255:", seen, "of", a.width * a.height)
+        both = Image.new("RGB", (a.width * 2, a.height))
+        both.paste(a, (0, 0)), both.paste(b, (a.width, 0))
+        both.save(os.path.join(google, kind + "-side-by-side.png"))
 
 
 if __name__ == "__main__":
