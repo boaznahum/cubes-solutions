@@ -4,19 +4,18 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 - **A message to Boaz ends with "x questions in queue", nothing more.** No question in it, no open question again.
 - **"Next" (or "ask me"):** give the first one alone, with its picture or link, short, with its prefix. Answered: take it out here, pass the answer on, say how many are left.
-- **A new question** goes in here, in its place by weight: what stops a session stands on top. News of the sessions that change nothing for Boaz: no message, or one line.
+- **A new question** goes in here, in its place by weight: what stops a session stands on top.
+- **A notification goes before every question** (Boaz, 2026-12-27: "a notification has higher priority over question"): something is live, ready to look at, broken or stopped. Tell it at once, short, on top of the message, also when the queue isn't empty or a question is open. It never waits for "next".
 - Things to do or to review are not questions: the list below.
 
 ## Questions
 
-1. **[Polaris and the others]** Polaris, Skewb, 3x3 and bandaged are still paused. The Polaris was made from Boaz's own photos and Boaz approved its shape: may they all go on?
-2. **[2x2]** The pictures of the guide and the cube in the app (both on the site) aren't made from Boaz's cube: leave them until the new ones are ready, or put the approved drawn pictures back and take the app off?
-3. **[Skewb app]** After the review: may the red flag "Under construction" go (#151)?
-4. **[3x3 videos]** (#110) The story, step 1, step 5 and the full video don't match the guide any more. A: all seven parts and the full one with one voice (we suggest it). B: only the four; the voice changes in the middle. C: not now.
-5. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
-6. **[All apps]** (#156) The orange outline can't be seen on an orange square: which way? *With its picture.*
-7. **[All apps]** A second tap on Next while the cube turns goes on at once: right so?
-8. **[2x2 guide]** A few words of Boaz's own notes were quoted in the sessions' public talk: take them out?
+1. **[Skewb app]** After the review: may the red flag "Under construction" go (#151)?
+2. **[3x3 videos]** (#110) The story, step 1, step 5 and the full video don't match the guide any more. A: all seven parts and the full one with one voice (we suggest it). B: only the four; the voice changes in the middle. C: not now.
+3. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+4. **[All apps]** (#156) The orange outline can't be seen on an orange square: which way? *With its picture.*
+5. **[All apps]** A second tap on Next while the cube turns goes on at once: right so?
+6. **[2x2 guide]** A few words of Boaz's own notes were quoted in the sessions' public talk: take them out?
 
 ## To do or to review, when Boaz has time
 
