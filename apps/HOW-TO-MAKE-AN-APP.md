@@ -308,7 +308,7 @@ One job for each file, no build step, no library: plain ES modules that the brow
 | `assemble.js` | six faces, any order, any way round -> one cube, or a clear reason why not. The light and the colours: `apps/shared/light.js` | the pieces change |
 | `guide.js` | the solution -> steps. **Every sentence is in `SAY`** | new sentences, same shape |
 | `draw.js` | the drawn cube, the floating hidden faces, outlines that fade, flash and turn with their layer | the size changes |
-| `voice.js` | recorded clips, one after the other | the same |
+| `voice.js` | how this cube's moves are spoken, for the list of clips. The voice itself is shared: `apps/shared/voice.js` | the moves |
 | `render.js`, `arrows.js` | the realistic cube (WebGL), the purple arrows | the size changes |
 | `words.js`, `he.js` | every text in the reader's language | new sentences |
 | `pace.js`, `version.js`, `notes.js` | all times (section 5), the version (section 8), what the menu says: the release notes and "about" | the same names |
@@ -363,7 +363,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 ### Without the voice (#94, #95)
 
 - **One door for waiting:** the guiding only says "say this and wait" (`voice.say`). With the voice that is the clip's end; without the voice, or without a clip, a time from `src/pace.js`. Turned off or on in the middle: it goes on from the sentence that is there.
-- **All times stand in `src/pace.js`, nowhere else.** One number changed there is changed for every reader. The names are the same in all apps:
+- **All times stand in `apps/shared/pace.js`, and in `src/pace.js` only the ones that are other in this app; nowhere else.** One number changed there is changed for every reader. The names are the same in all apps:
 
 | Name | What | 3x3 app |
 | --- | --- | --- |

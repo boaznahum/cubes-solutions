@@ -49,7 +49,7 @@ const KEEP = 'bandaged-step2', NONE = "The pale squares don't matter now. They j
     },
   ].map(f => f().catch(e => ok(false, 'stopped: ' + e.message.split('\n')[0]))));
   // no other file has a time of its own (400: a moment that is not worth the words "The voice is loading"; 1000 in speed(): ">>" shows all but the turns at once)
-  for (const f of ['app.js', 'voice.js', 'draw.js']) for (const [, name, t] of fs.readFileSync(path.join(__dirname, '../src', f), 'utf8').matchAll(/\b(clock|later|wait|setTimeout)\((?:r, )?(\d{3,})\)/g)) if (!(f === 'voice.js' && t === '400')) ok(false, `${f}: a time in the code: ${name}(${t})`);
+  for (const f of ['app.js', 'voice.js', 'draw.js']) for (const [, name, t] of fs.readFileSync(path.join(__dirname, f === 'voice.js' ? '../../shared' : '../src', f), 'utf8').matchAll(/\b(clock|later|wait|setTimeout)\((?:r, )?(\d{3,})\)/g)) if (!(f === 'voice.js' && t === '400')) ok(false, `${f}: a time in the code: ${name}(${t})`);
   for (const p of all) if (p.errors.some(e => !/voice\/he\/index/.test(e))) ok(false, 'errors: ' + p.errors.join('; '));
   await s.close(); console.log(bad ? `${bad} WRONG` : 'all right'); process.exit(bad ? 1 : 0);
 })();
