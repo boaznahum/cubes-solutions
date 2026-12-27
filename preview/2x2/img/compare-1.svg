@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 422" role="img" aria-label="The top front right corner and the one below it, in its place. Without yellow and white, the outlined colours are: red, blue = red, blue. The bottom floats under the cube as its shadow face"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><text x="180" y="26" font-size="18" font-weight="600" class="ink" text-anchor="middle">in its place</text>
+<text x="180" y="47" font-size="14" class="muted" text-anchor="middle">also when it is turned like here</text>
+<polygon points="180.0,276.4 270.1,328.4 180.0,380.4 89.9,328.4" class="body"/>
+<polygon points="180.0,279.0 220.5,302.4 180.0,325.8 139.5,302.4" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="135.0,305.0 175.5,328.4 135.0,351.8 94.4,328.4" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="225.0,305.0 265.6,328.4 225.0,351.8 184.5,328.4" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="180.0,331.0 220.5,354.4 180.0,377.8 139.5,354.4" fill="#f4f4f0" class="ln" stroke-width="1"/>
+<text x="118" y="378" font-size="13" class="muted" text-anchor="middle">bottom</text>
+<polygon points="180.0,58.0 270.1,110.0 180.0,162.0 89.9,110.0" class="body"/>
+<polygon points="180.0,60.6 220.5,84.0 180.0,107.4 139.5,84.0" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="135.0,86.6 175.5,110.0 135.0,133.4 94.4,110.0" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="225.0,86.6 265.6,110.0 225.0,133.4 184.5,110.0" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="180.0,112.6 220.5,136.0 180.0,159.4 139.5,136.0" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="89.9,214.0 180.0,266.0 180.0,162.0 89.9,110.0" class="body"/>
+<polygon points="92.2,212.7 132.7,236.1 132.7,189.3 92.2,165.9" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="92.2,160.7 132.7,184.1 132.7,137.3 92.2,113.9" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="137.2,238.7 177.7,262.1 177.7,215.3 137.2,191.9" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="137.2,186.7 177.7,210.1 177.7,163.3 137.2,139.9" fill="#f2d21b" class="ln" stroke-width="1"/>
+<polygon points="270.1,214.0 270.1,110.0 180.0,162.0 180.0,266.0" class="body"/>
+<polygon points="267.8,212.7 267.8,165.9 227.3,189.3 227.3,236.1" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="222.8,238.7 222.8,191.9 182.3,215.3 182.3,262.1" fill="#d8312c" class="ln" stroke-width="1"/>
+<polygon points="267.8,160.7 267.8,113.9 227.3,137.3 227.3,184.1" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="222.8,186.7 222.8,139.9 182.3,163.3 182.3,210.1" fill="#2f7fd0" class="ln" stroke-width="1"/>
+<polygon points="223.2,187.0 223.2,139.1 181.8,163.0 181.8,210.9" class="ln" fill="none" stroke-width="8" stroke-linejoin="round"/>
+<polygon points="180.0,112.1 221.4,136.0 180.0,159.9 138.6,136.0" class="ln" fill="none" stroke-width="8" stroke-linejoin="round"/>
+<polygon points="136.8,239.0 178.2,262.9 178.2,215.0 136.8,191.1" class="ln" fill="none" stroke-width="8" stroke-linejoin="round"/>
+<polygon points="223.2,239.0 223.2,191.1 181.8,215.0 181.8,262.9" class="ln" fill="none" stroke-width="8" stroke-linejoin="round"/>
+<polygon points="223.2,187.0 223.2,139.1 181.8,163.0 181.8,210.9" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+<polygon points="180.0,112.1 221.4,136.0 180.0,159.9 138.6,136.0" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+<polygon points="136.8,239.0 178.2,262.9 178.2,215.0 136.8,191.1" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+<polygon points="223.2,239.0 223.2,191.1 181.8,215.0 181.8,262.9" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+<text x="113" y="253" font-size="13" class="muted" text-anchor="middle">front</text>
+<text x="180" y="412" font-size="15" font-weight="600" class="ink" text-anchor="middle">red, blue = red, blue</text></svg>
