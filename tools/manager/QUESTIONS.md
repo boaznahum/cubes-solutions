@@ -27,7 +27,7 @@ None.
 4. *Question.* **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
 5. *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 6. *Question.* **[Void Cube, Void Cube Pyraminx, Star Square-1 guides]** (#119, #114, #118) Arrows that show where each piece goes, drawn on 20 December: publish them? yes / no. *With a picture of each, before and after* (branch claude/wizardly-heisenberg-rv6qki against main: `img/problem.svg`, `img/cheat-alg1.svg`, `img/cheat-cyc1.svg`). They still fit the pages of today: a trial merge gave one small conflict, in the Void Cube cheat sheet. The same branch has arrows for the 3x3 and the Skewb: out of date, both have new pictures. The Five Axis session that made them may be deleted; the branch must stay until this is answered.
-7. *Task.* **[2x2] One photo** of the solved cube from a corner, a little from above, white on top and blue in front, in daylight, no flash, on a plain table that isn't white (top of the guide, #169). The six of the scrambled cube came at 15:25 UTC (`tools/2x2/photos/new-2026-12-27-*`, #174).
+7. *Task.* **[2x2] One photo** of the solved cube from a corner, a little from above, white on top and blue in front, in daylight, no flash, on a plain table that isn't white (top of the guide, #169). One from a corner came at 15:26 UTC, but the cube is still scrambled in it. The six of the scrambled cube came at 15:25 UTC (`tools/2x2/photos/new-2026-12-27-*`, #174).
 8. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
 
 ## Long-term tasks (not in the queue, not in the last line)
