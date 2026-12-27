@@ -3,6 +3,12 @@
 import { PACE } from './pace.js';
 
 const frame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; globalThis.requestAnimationFrame?.(go); setTimeout(go, globalThis.requestAnimationFrame ? 100 : 5); });      // (a hidden page gets no frames)
+/** One motion from 0 to 1 in so many ms; rate(): how fast now; on(): false when it is not wanted any more. Returns true when it came to its end. */
+export async function motion(ms, rate, show, on) {
+  let f = 0, t = performance.now();
+  while (f < 1) { await frame(); if (!on()) return false; const now = performance.now(); f = Math.min(1, f + (now - t) * rate() / ms); t = now; show(f); }
+  return true;
+}
 export class Player {
   /** steps: [{ms}]; show(i, f): step i is done up to the part f (0 to 1), (steps.length, 0) is the end; changed(): the buttons may look different now */
   constructor({ steps, show, changed = () => {} }) { Object.assign(this, { steps, show, changed, at: 0, busy: false, rush: false, wanted: 0, pace: 'normal', run: 0 }); }
@@ -15,8 +21,7 @@ export class Player {
   async go() {
     const mine = ++this.run, on = () => mine === this.run; this.busy = true; this.changed();
     while (this.wanted) {
-      const { ms } = this.steps[this.at]; let f = 0, t = performance.now();
-      while (f < 1) { await frame(); if (!on()) return; const now = performance.now(); f = Math.min(1, f + (now - t) * this.rate / ms); t = now; this.show(this.at, f); }
+      if (!await motion(this.steps[this.at].ms, () => this.rate, f => this.show(this.at, f), on)) return;
       this.at++; this.wanted--; this.show(this.at, 0); this.changed();
       if (this.wanted) { await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); if (!on()) return; }
     }

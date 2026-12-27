@@ -1,16 +1,29 @@
 # Polaris Cube: the app (#154)
 
-**Part 1: the Polaris as a live cube.** No solving yet: guiding from a scrambled cube, photos and voice come later, and no solution step that Boaz hasn't approved.
+**First part: the Polaris as a live cube to turn, "Under construction".** Then the guide's steps, their words and the voice, when Boaz has approved them. Not before: guiding from a scrambled cube, photos.
 
 | Part | State |
 | --- | --- |
-| Shape, colours, sequences and texts from the guide's files (`build/from_guide.py`) | works; **stopped**, see below |
-| The motion without a picture (`src/cube.js`), and `rests()` for the QA's test | works; **stopped** |
-| The live drawing (`src/render.js`) | first version, not on the page; **stopped** |
-| What the buttons do (`src/player.js`): <<, Next, >>, Slow / Normal / Fast | done, tested without a page |
-| The page with the menu and "About" | begun |
-| The two sequences on the page, the back star floating | waits |
+| Shape, colours, lamps, sequences and texts from the guide's files (`build/from_guide.py`) | done, from `real3d.py` of da0951c6 |
+| The live drawing (`src/render.js`), beside Blender's pictures (`test/look.cjs`) | done |
+| The page: menu, "About" without photos (#180), the solved cube | done |
+| What the buttons do (`src/live.js`): turns, twists, undo, reset, scramble; every tap is played | done, tested without a page; **not on the page** |
+| The motion, only in `step()` of `src/cube.js` | as in the clip; **may change**, last |
+| A solver for tests only (`test/solver.py`), and every position against `model.py` (`test/states.py`) | done |
+| The sequences with <<, Next, >> (`src/player.js`) | the buttons' logic is done; waits for the guide |
 
-**Stopped on 2026-12-26 (the QA, in the talk):** Boaz says that the clip isn't close to his cube. Until the model of the puzzle is right, nothing is drawn or turned on the page.
+**On `main` only after the QA's word.** What isn't there yet has no button.
 
 **What the app itself assumes about the puzzle:** there are stars, corners and leaves (6, 8, 24); the pieces of one kind have the same shape; the half click is 60 degrees and a click 120 (`step()` in `src/cube.js`); all 8 corners are twisted before a turn; a dark ball is in the middle. Everything else is read from the guide's and the clips' files, so a better model needs only `python3 build/from_guide.py --shape`.
+
+## Tests
+
+```
+node test/live.mjs; node test/player.mjs          # the buttons, without a page
+python3 test/solver.py                            # it solves every position
+python3 test/states.py [HOW_MANY] [SEED]          # each position after each move, against model.py
+python3 test/rests.py                             # the two sequences, against the clips' moves.py
+node test/page.cjs [OUT_DIR]                      # the page on phones
+python3 build/from_guide.py --check               # is what the app has the newest?
+python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube beside Blender's pictures (pip install bpy shapely==2.2.0)
+```
