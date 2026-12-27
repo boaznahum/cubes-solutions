@@ -336,9 +336,11 @@ def render(sc, move, part):
     if sc["moves"]:                        # the moves, the one being done in blue
         f, gap = font(34, True), 14 * SS
         ws = [d.textlength(t, font=f) for t in sc["moves"]]
-        # the bottom face, when it floats there, needs the room under the cube
-        mid, y = (1000, 470) if "bottom" in sc["faces"] and not sc["goal"] else (W / 2, 578)
-        x = mid * SS - (sum(ws) + gap * (len(ws) - 1)) / 2
+        x, y = W / 2 * SS - (sum(ws) + gap * (len(ws) - 1)) / 2, 578
+        if "bottom" in sc["faces"] and not sc["goal"]:
+            # the bottom face floats where they would stand: a finger to the right of it (it ends 1.74 from the middle, turning too)
+            ox, oy, s = sc["place"]
+            x, y = (ox + 2.2 * s) * SS, on_screen([(1 + FAR) * k for k in G.HIDDEN["bottom"]], ox, oy, s)[1]
         for i, (t, w) in enumerate(zip(sc["moves"], ws)):
             d.text((x, y * SS), t, font=f, fill=HOT if i == sc["at"] else INK if i > sc["at"] else GREY, anchor="lm")
             x += w + gap
