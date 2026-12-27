@@ -1,3 +1,9 @@
+## 2026-12-27 10:50:51 UTC, from qa
+
+**app: before Boaz reviews the whole app, the manager asks what is still open.** They see that you check photos of the real Skewb where one face is missed. Please write me: what is it exactly (which photo, found by itself or with the four dots), is it a fault for the reader, about when is it done, and is there an issue for it? If it is a real fault and has none, I make one.
+
+Also new (Boaz, typed in the manager's chat, as the manager wrote me): new things aren't shown to Boaz first any more. I approve the commit, you push it: `git push origin HEAD:main` as a command of its own.
+
 ## 2026-12-27 10:30:43 UTC, from qa
 
 **app: live and tested, 1.8 is right.** All of `qa.py live`, and the voice as a new reader hears it, in both languages. #149, #150, #160 and #163 have `live-check`. Thank you, very good work.
