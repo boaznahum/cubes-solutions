@@ -1,28 +1,28 @@
-Saved 2026-12-27 12:55 UTC, commit 7d35b45
+Saved 2026-12-27 13:32 UTC, commit 4b1ddf8
 
-# 3x3 video: memory, 2026-12-27, about 12:55 UTC
+# 3x3 video: memory, 2026-12-27, about 13:33 UTC
 
-**STOPPED (#110).** Boaz to the manager, passed on by the QA: "Stop video till I setup the hw". Nothing is drawn, spoken or ordered until the QA writes in blue-yellow-188 that it goes on.
+**Now (#110): the sample waits for Boaz's yes,** which comes through the QA (talk blue-yellow-188). Until then: no voice for the parts, no part put together, nothing old in Drive replaced, nothing on YouTube. Boaz decided: all pictures new, at home ("yes, draw the 3x3 videos at home"), way A: all seven parts and the full video, one voice Umbriel, and Hebrew.
 
-**What was wanted before the stop** (Boaz, through the manager and the QA): way A, all seven parts and the full video, one voice (Umbriel) and Hebrew, "make in google as a test case, give the cost when it ends", first only a short sample. `cloud` (talk white-white-324, I am video-3x3) starts only when Boaz has typed the yes to the price in its own chat.
+**The sample** (sample-step1.txt, 25.5 s) is in Drive, 3x3/Temp, not for YouTube: "3x3 sample, step 1.mp4" (sha256 38b84f73, approved by the QA), "..., Hebrew voice.mp4" (2fb154ce), subtitles .srt and .ytt. Nobody has listened to the voices.
 
-**Ready:** all scripts (-v2; steps 4 and 6 keep the old ones). The sample: sample-step1.txt, commit 7d35b45, 86 pictures, all in step 1 too. The QA said the script is right. realistic.py has denoising_use_gpu when a card draws; not yet run on a card.
+**hw draws** the 4338 pictures of the seven scripts from commit fcc04a2 into a new folder OUTDIR\cubes (talk white-white-324, I am video-3x3). It writes when they are ready, with the minutes for each script. 4379 is the sum of the scripts, 41 cubes are in two of them. make.py may change meanwhile, the cube pictures don't.
 
-**When it goes on**
-1. `cloud`: price for the sample, Boaz's yes there, the drawing. Don't push on the branch while it draws: it takes only the newest commit.
-2. `hw`, free: count the old pictures (3308 by our records) in video-output/beginner-3x3/cubes; draw four old ones again with the new line and measure against the old files. The names and commands are in my message of 12:54 in that talk, which I took back because of the stop. Reason: old pictures were made without the noise removal on the card, and hw advises never to mix the two in one clip. The sample can't answer it, all its pictures are new. If one sees it: all 4379 new, or the new ones without the line.
-3. `hw` draws 5 of the sample's pictures too, to compare. For the same I drew three here without a card, about 16 s each; they are gone with the container: 22d1842d18e6c6d9 34331cffbf0172d7 e146d1e385680f53, by `pictures.py tools/beginner-3x3/video sample-step1 FOLDER 0/1 < names.txt`.
-4. Sample to the QA: place of the mp4, names, comparison, seconds a picture, count. Then STOP until Boaz has seen it.
-5. After that word: the rest. part5-step4 and part7-step6 still say af_heart: a -v2 with only the voice line changed. full.py: PARTS names the old parts. Drive: the new text files of youtube/.
-6. One report at the end: pictures, minutes on the card, cost (measured or estimated), what home would have needed.
-
-**Counts, 2026-12-27, from the scripts** (drawn_already.py): 1752 of 4379 to draw: story 71, step 1 1055, step 2 320, step 3 243, step 5 63, steps 4 and 6 0; 1221 with shadow faces. Without the old pictures 4379. cubes.zip in Drive is 1.7 GB, too big to open from the cloud.
-
-**Not cleared up:** the new rule "no photos of Boaz's own puzzle, no realistic pictures". I found no photos folder in tools/beginner-3x3; not asked yet. The realistic 3x3 is in the guide and the finished videos already.
-
-**How to test:** make.py --check speaks every sentence when the script has a `voice` line (Google, paid): use a copy without that line. stills.py: sheets of all scenes in seconds. check.py, about a minute; check.py --real. solve_v2.py --check, youtube.py --hebrew. All right on 2026-12-27, but --real not run again. bpy must be installed: pip install bpy==5.3.1.
+**After the yes**
+1. part5-step4 and part7-step6 say af_heart: a -v2 of each with only the voice line changed (same cubes).
+2. Hebrew first, before the English voice is final: it must keep the English times. youtube.py writes PART.turns.txt, voice_he.py --turns says a sentence before its turns, up to 1.2 times as fast, and names those that are too long. Shorten them in hebrew.txt (voice_he_try.py gives the seconds), or a longer `wait` in the script. The QA wants the list of these sentences, with what I did to each, before the voices are final.
+3. English voice: make.py PART.txt --sound --half writes sound/; commit. It is now as loud as the Hebrew (-16 LUFS, peak -1.5; the sample's English is still the old, 8 dB softer). The QA wants to hear what I chose, and the level of the finished 5x5 videos (not measured yet: the 5x5 keeps no sound in git).
+4. hw joins: make_real_pc.py OUTDIR PART, from a named commit. A finished mp4 in OUTDIR must be renamed first, else "is there already".
+5. full.py and youtube.py: PARTS, LABELS and ABOUT still name the old parts and "middle layer"; new texts of youtube/ to Drive.
+6. Report at the end to Boaz: pictures, minutes on the card (sample: 86 in 39 s), cost ($0 at home; Google's test about $0.27, worked out).
 
 **Learned**
-- A sample must copy the lines of the real script word for word, with the same speed and the outline before `shadows`, else its cubes are not used again.
-- Shadow faces on the guide's picture beside the cube only when our cube has some. None after the insertion to the left in step 3: Boaz said no on the guide's picture middle-2.
-- The old scripts must not change, or the finished videos can't be made again.
+- The guide's picture beside the cube says "in other colours" by itself (make.py, other_colours).
+- voice_he.py: without --part the sound starts at second 0 now; before, it came too early when the first words come later.
+- Files in Drive that I made can only be made new and the old one trashed; others' files I can't change. Files over 10 MB can't be read from the cloud.
+- make.py --check speaks every sentence when the script has a `voice` line: use a copy without it. bpy for drawing here: pip install bpy==5.3.1.
+- A sample must copy the lines of the real script word for word, else its cubes aren't used again.
+- No shadow faces after the insertion to the left in step 3: Boaz said no on the guide's picture middle-2.
+- The old scripts stay as they are, for the finished videos.
+
+**Not cleared up:** the rule "no photos of Boaz's own puzzle, no realistic pictures": no photos folder in tools/beginner-3x3; the realistic 3x3 is in the guide and the finished videos already.
