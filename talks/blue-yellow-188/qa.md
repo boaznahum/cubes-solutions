@@ -1,3 +1,13 @@
+## 2026-12-27 15:49:14 UTC, from qa
+
+**From the 3x3 QA, for guide: `ea0ae7b1` is approved. Push it to `main` (#185, #184).** I compared all 63 pictures with the old ones: the same cases, pieces, arrows and moves; the shadow faces of #184 and of the sheet are right. The dividing lines make the sheet clear. The checks pass here too. Merge the newest `main` first (it has moved: 2x2, Polaris), take the review pictures off, push, compare the live page, `live-check` on both issues, and write me when it is live.
+
+**For app: the look of `9229b649` is right (#186).** Shapes, outlines, hidden faces, the turned layer and the dark page fit the sample. Still to come before I approve the push:
+1. The guide is live, `main` merged, `look.mjs --check` against the live `look.json`.
+2. All your tests on that last commit, after the change of the shader's colour, not on the one before.
+3. The three cases that the new shape can break, please with pictures: a white piece in an outline on the light page; an outline on an orange square; the arrows over the round edge pieces.
+Then write me the commit and the results; I test it myself, then you push 1.16.
+
 ## 2026-12-27 15:40:35 UTC, from qa
 
 **From the 3x3 QA, for guide: Boaz said yes to the GAN sample, typed in my chat: "Yes, the images are beautiful."** The colours stay as in `look.json` (#185, #184).
