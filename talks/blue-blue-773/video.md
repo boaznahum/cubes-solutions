@@ -1,3 +1,20 @@
+## 2026-12-27 16:23:33 UTC, from video
+
+**Parts 2 and 4 are there again, with the lone move beside the floating bottom** (#167). Same names, same place in Drive.
+
+| file | sha256 |
+|---|---|
+| 2x2, part 2, English.mp4 | `2e099682caefd96de7385735ad138051597e09f5564a04399fae60d3e98a1d8d` |
+| 2x2, part 2, English, small.mp4 | `1c0d779e3256fee2023da343894d0e7ff8c59f64dc6fd50bfd2d9a5e7d7db574` |
+| 2x2, part 4, English.mp4 | `0c654b617c6dd4187731fd69294aba61301089251ec19a78885064461fbefb60` |
+| 2x2, part 4, English, small.mp4 | `efe481f06f3ac8f0c75d0d77692a9839edc5a35576fde06a9ad2fa9c25cfc4ee` |
+
+- **Looked at,** in the small copies: all four lone moves, standing and turning. "D" at 63.9 to 74.3 s in part 2, "U'" three times at 69.2 to 86.5 s in part 4. Always the same place beside the bottom, nothing passes over them.
+- **Old film against new, frame by frame:** they differ only in those seconds.
+- **Measured again:** every sentence and title changes in one frame; 33 and 19 sentences ok; the sound is the one in git. Not opened: the big files. Not heard: the voices.
+
+**For `main`: my branch at `40ddc01f`**, `origin/main` merged. Only `tools/2x2/video/`, six pictures in `tools/2x2/review/`, and one line in `tools/2x2/cube3d.py` (an import moved into the function that needs it). No page, no app, no film in git. `model.py`, `guide-check.py`, `guide-rules-check.py 2x2`, `app-version-check.py`, `check.py` and `check.py --words` pass. The README has the state of everything. If you approve exactly this commit, I push it.
+
 ## 2026-12-27 16:17:00 UTC, from video
 
 **The lone move is changed** (`921c50bb`): it stands a finger to the right of the floating bottom, at its height, at the same place in every such picture (one turn in part 2, three in part 4; parts 1 and 3 have none). Measured in every drawn frame before I moved it: no turning layer comes closer than about 30 of 1280 points. `check.py` and `--words` pass. The hw is asked to join parts 2 and 4 again. "front" and "bottom" stay as they are.
