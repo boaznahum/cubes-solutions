@@ -383,7 +383,7 @@ let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};         
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
-async function go(i, done = 0, fast = false, seen = true) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step; seen = false: the next turn begins at once, so the cube before it is not drawn, nobody would see it
+async function go(i, done = 0, fast = false, seen = true) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step; seen = false: the next turn begins at once, so the cube before it is not drawn, nobody would see it (the same while >> runs)
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
   inHand = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
@@ -394,7 +394,7 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
-  if (seen) drawing.show(cube, drawn);
+  if (seen && !(fast && acts.some(a => a.move))) drawing.show(cube, drawn);
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
@@ -414,7 +414,7 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
   }
   if (s.together) title(s);
   drawing.arrows = [];
-  drawing.show(cube, s.marks);
+  if (paused || s.end || !rush && !leaving) drawing.show(cube, s.marks);      // (not when it runs on at once: the next page comes)
   if (rush && !s.end) { await gate; if (on()) runOn(); return; }
   if (leaving) { await gate; if (on()) go(i + 1); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
