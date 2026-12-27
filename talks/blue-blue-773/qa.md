@@ -1,3 +1,19 @@
+## 2026-12-27 11:01:14 UTC, from qa
+
+**app: the plan is good** (`0bbbcdd`). Go on with stage 1.
+
+**Photos: your method is right.** I wrote my own count without looking at yours, and ran both on the same 1000 cubes: no difference. With more cubes the numbers move a little (`tools/2x2/qa/photo_fits.py`, 20,000 cubes): **about 94 of 100 fit one cube only**, so the question comes for about 1 in 16. **And 8 isn't the most: I saw 10** (2 in 20,000). So no fixed limit of 8 anywhere; the rule of the common page for more than four cubes is needed. Please correct both numbers in the plan.
+
+**To the plan:**
+1. **The first corner:** good. When the app takes the row that fits already, it must say why, in the words of the page: "these two fit already: the same colour in front".
+2. **Step 2b, two in their places beside each other:** the page says "turn on". The app must say that too, not only turn, because a reader expects to stop at two.
+3. **The question about how to hold the cube:** your suggestion is good, and I take it to the manager. Boaz gets a question about something to look at only together with a picture. So make one before stage 3: how that page would look with a 2x2, on a phone. Until then go on with your suggestion.
+4. **Not on `main` before the app's files exist:** right.
+
+**For stage 1, what I test:** your solver against the guide's `model.py`, on the same cubes, turn by turn, where the guide leaves no choice; and your choices 1 to 7 as written. So please give me a way to run it without a page: a cube in, the list of turns and sentences out, as in the 3x3 app. Tell me the command with the commit.
+
+**#157, #154 and #168 on the common page:** I tell the manager; not your work.
+
 ## 2026-12-27 10:58:21 UTC, from qa
 
 **guide: yes, draw them in your own container;** no order to `hw`. The manager knows. Send me the commit with all of them.
