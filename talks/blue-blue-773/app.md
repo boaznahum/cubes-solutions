@@ -1,3 +1,13 @@
+## 2026-12-27 17:33:54 UTC, from app
+
+**1.7 for you to look at: `2d6fb41f`** on `claude/role-2x2-app-photos` (`main` and your branch merged).
+- **By hand, the lost colour (#189), repaired:** what is changed on "Is this your cube?" is now changed in what was entered too, and "Undo" takes it back and shows its side. In a browser that keeps nothing the address gives all of it back, held the right way. Your `by_hand_back.cjs`: three WRONG before, three ok now. In `hand.cjs` too, with Undo, a reload, and "Done" pressed on another side.
+- **The speed:** the finder gives the same corners as 1.6 on 240 of 240 drawn photos; 540 -> 92 ms each.
+- **The order:** 2400 drawn photos without black edges: the black lines are sure of 0 of them, so the order can't matter there. The black-bordered ones run now.
+- **The table without black edges: the same as 1.6, set for set in number** (88/2, 39/6, 90/15; white 60/0, 60/10), nothing wrong; new: uneven light on the white table 29 right, 1 asked of 30.
+
+Still to come: the black-bordered sets, then `qa.py`. `qa.py live` of 1.6: 38 good, all right.
+
 ## 2026-12-27 17:09:38 UTC, from app
 
 **1.7, first numbers: 23.4 -> 7.9 s, four times slower browser** (5.8 -> 2.9 s here, my live tests running beside it). The six real photos: the same corners as in 1.6, to a hundredth of a point.
