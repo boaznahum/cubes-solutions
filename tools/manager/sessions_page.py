@@ -3,13 +3,19 @@
     python3 tools/manager/sessions_page.py OUT.html
 
 Change ROWS, OTHERS, OLD and TODO, run it (the time is written by itself; tools/manager/page_timer.sh wakes you), publish OUT.html again on the same artifact (its address is in the
-manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, or it waits for another session or a
-review); you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
+manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, nothing is left to do); blocked: work is left, but
+it can't go on before something else is there, most often a yes from Boaz; its text begins with "Blocked by ..." (Boaz, 2026-12-27:
+"don't say idle, say blocked"); you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
 archived, "Archived": ended, its work and memory are pushed; it opens the chat, where Boaz deletes it (only Boaz can;
-Boaz, 2026-12-27); closed: no session is left. A page to review stands in TODO, and its session is idle.
+Boaz, 2026-12-27); closed: no session is left. A page to review stands in TODO.
+A session blocked by Boaz has an entry in DO (Boaz, 2026-12-27: "It should be easier for me when I block on something to see what I
+can do"): the question, what to open, and what to write. Its yellow sticker jumps there, not to its chat, where nothing is to be found.
+Private links (Drive) never stand here: DO names them, and links.json beside OUT.html has them, {"name": "https://..."}; they are in
+the manager's memory "private links".
 """
 import html
 import json
+import pathlib
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -22,27 +28,27 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "New: the 3x3 gets the look of your GAN, from your twelve photos. First you get a sample.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
-        ("archived", "The guide is live. The QA starts it again now, to draw the GAN.", "session_01YRgLpYHANPGAhNpedyx2gF"),
-        ("archived", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
+        ("work", "You said yes to the pictures of your GAN: it checks the full set, then the guide goes live with it. Then the app.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "Draws all 63 pictures and both cheat sheets with your GAN.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
+        ("work", "Gets the look of your GAN, after the guide. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
         ("archived", "The videos are finished and wait in your queue.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
     ],
     "2x2": [
-        ("work", "Tests app 1.3. Then it goes live together with the guide's new Step 2, and you hear it.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("work", "Step 2 is written and approved: your way for beginners, the Rubik's one as advanced. It waits for the app, to go live together.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.2 is live, with the second tap on Next. 1.3 with your way in Step 2 is made, with two swapped-corner examples: the QA tests it.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("wait", "The sample is ready, English and Hebrew: it is the first in your queue. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "1.4 is approved. Tests entering a cube by hand, for 1.5. Then the reader for your photos.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+        ("work", "The parity is written and approved. Now it puts your photo of the solved cube at the top of the page.", "session_01YRgLpba9A4G7evyEXbtxem"),
+        ("work", "1.4 is on its way to the site: the parity, and a louder English voice. Entering a cube by hand works already, it comes as 1.5 after the tests.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("work", "You said yes to the sample: it makes the four parts now, in English. The Hebrew waits for your review of the 3x3 videos.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
-        ("archived", "The guide is live. Nothing in work.", "session_01YRgLpbo5HT5tRpeePLPpnu"),
+        ("closed", "The guide is live. Nothing in work.", ""),
         ("archived", "App 1.12 is live. Nothing in work.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "The elevator and the star algorithm are checked: they are in your queue. Now the app 0.3.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("archived", "The guide is live. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
-        ("work", "0.3 goes on the site now: it moves better on a slow phone. Next: a reload keeps your cube. The steps come when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
+        ("work", "Checks the repaired pictures of the guide, and leads the steps of the app. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "The numbers are on the site, Figure 1 to 29. Repairs Figures 10, 13, 14, 20 and 22: white pieces had turned grey.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
+        ("work", "You said go: now it gets its steps, with voice, all drawn from the model and nothing from the pictures of the guide. Live now is 0.4, only a cube to turn.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
@@ -61,8 +67,12 @@ OTHERS = [
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
-NOT_ARCHIVED = [("bandaged guide", "Made on 22 December, nothing in work. Only you can archive it: open the chat, then the menu (⋯), Archive.", "session_01YRgLpcSus17HDidjBPZrBE")]
+NOT_ARCHIVED = []
 OLD = [
+    ("3x3 app", "Today, up to 1.15.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
+    ("Polaris guide", "Today, 14:09.", "session_01YRgLpaUSqRiSHyaQmkB3qr"),
+    ("bandaged guide", "22 December.", "session_01YRgLpcSus17HDidjBPZrBE"),
+    ("3x3 guide", "The guide with the black cube.", "session_01YRgLpYHANPGAhNpedyx2gF"),
     ("3x3 QA", "The videos checked, English and Hebrew.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
     ("Test cube QA", "Today, 14:49. A test.", "session_01YRgLpckcUXiDZWd38gXyeZ"),
     ("Test cube app", "Today, 14:50. A test.", "session_01YRgLpb3SCNHgc2M99uPRVq"),
@@ -90,23 +100,27 @@ OLD = [
     ("Test cube video", "26 December. A test.", "session_01YRgLpYoK5eNTstcSD1bCHc"),
 ]
 
+# what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
+# "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
+DO = {}
+
 TODO = [
-    ("Review the Polaris guide", "Best: solve the corners once by hand, only from the text of Step 1. Then the app gets its steps.", SITE + "guides/polaris-cube/"),
-    ("Send seven photos of the 2x2", "Six of the scrambled cube, one of each side; one of the solved cube from a corner. Daylight, on a table that isn't white.", ""),
-    ("Review the apps", "New versions: 3x3 1.15, 2x2 1.2, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Look at the pictures of the Polaris guide", "They have numbers now, 1 to 29. Write only the number and what is wrong, like: Figure 7, stain. No need for 10, 13, 14, 20, 22 and 29: known already.", SITE + "guides/polaris-cube/"),
+    ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
+    ("Review the apps", "New versions: 3x3 1.15, 2x2 1.3, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Archive the old \"bandaged guide\"", "The only ended session that is still open. In its chat: the menu (⋯), Archive.", CHAT + "session_01YRgLpcSus17HDidjBPZrBE"),
-    ("Delete archived sessions", "Only if you like: tap a light grey \"Archived\", then delete it from the menu of its chat. No hurry.", "#archived"),
-    ("Your queue: one notification, five questions", "Write \"next n\" or \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one notification, five questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
-WORD = {"work": "Working", "wait": "Idle", "you": "For you", "archived": "Archived", "closed": "Closed"}
+WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked", "you": "For you", "archived": "Archived", "closed": "Closed"}
 ROLES = ("QA", "Guide", "App", "Video")
 e = html.escape
 
 
 def sticker(role, cube, state, text, sid, url=""):
     inner = f"<b>{role}</b><span>{WORD[state]}</span>"
+    if sid in DO and state == "blocked":
+        return f'<a class="s {state}" href="#do-{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, see what you can do">{inner}</a>'
     return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, open the chat">{inner}</a>'
             if sid else f'<div class="s {state}">{inner}</div>')
 
@@ -114,14 +128,69 @@ def sticker(role, cube, state, text, sid, url=""):
 def row(name, state, text, sid, url=""):
     assert sid or state != "you", f"{name}: a 'For you' needs its chat"
     assert sid or state != "archived", f"{name}: an 'Archived' needs its chat"
-    tag = (f'<a class="tag {state}" href="{CHAT}{sid}" aria-label="{WORD[state]}: open the chat of {e(name)}">{WORD[state]}</a>' if state in ("you", "archived")
+    assert state != "blocked" or "your" not in text or sid in DO, f"{name}: blocked by Boaz, so DO must say what Boaz can do"
+    todo = sid in DO and state == "blocked"
+    tag = (f'<a class="tag {state}" href="#do-{sid}">What you can do</a>' if todo
+           else f'<a class="tag {state}" href="{CHAT}{sid}" aria-label="{WORD[state]}: open the chat of {e(name)}">{WORD[state]}</a>' if state in ("you", "archived")
            else f'<span class="tag {state}">{WORD[state]}</span>')
     chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid and state not in ("you", "archived") else ""
     what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
     return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{chat}</li>'
 
 
-def page():
+# "Refresh" (Boaz, 2026-12-27: "add to the session page a refresh button"): a comment for the manager, which wakes its session.
+# It updates the page, and the open page loads the new version by itself. The artifact declares {"comments": {}} for this.
+REFRESH = """{
+const button = document.getElementById('refresh'), told = document.getElementById('told'), KEY = 'refresh-asked', WAIT = 5 * 60000;
+const made = Number(button.dataset.made);
+const show = (label, text) => { button.textContent = label; told.textContent = text; };
+const clock = time => new Date(time).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+let asked = 0;
+const keep = time => { asked = time; try { time ? sessionStorage.setItem(KEY, time) : sessionStorage.removeItem(KEY); } catch {} };
+const waiting = () => asked && Date.now() - asked < WAIT;
+const wait = () => show('Asked, please wait', 'Asked at ' + clock(asked) + '. The manager looks now; this page changes by itself in a minute or two.');
+try { asked = Number(sessionStorage.getItem(KEY)) || 0; } catch {}
+if (asked && made > asked) { keep(0); show('Refresh', 'Done: new since ' + clock(made) + '.'); }
+else if (waiting()) wait();
+setInterval(() => { if (asked && !waiting()) { keep(0); show('Refresh', 'No news yet: the manager is busy with something else. Tap to ask again.'); } }, 5000);
+button.addEventListener('click', async () => {
+  if (button.dataset.busy || waiting()) { if (waiting()) wait(); return; }
+  button.dataset.busy = 1;
+  show('Asking ...', 'One moment. If a question appears, allow this page to write to the manager.');
+  try {
+    const comments = await window.claude?.use('comments');
+    if (!comments || await comments.canSendToClaude() !== 'available') show('Refresh', 'The manager is not reachable from here now. Write "refresh" in its chat.');
+    else {
+      const now = Date.now();
+      await comments.sendToClaude({ anchor: await comments.anchorFor(button), text: 'Refresh the page "Cube sessions" now.' });
+      keep(now); wait();
+    }
+  } catch (error) {
+    show('Refresh', error?.code === 'consent_required' ? 'Not sent: the page needs your OK to write to the manager. Tap again and allow it.' : 'That failed. Write "refresh" in the chat of the manager.');
+  }
+  delete button.dataset.busy;
+});
+}"""
+
+
+# a link inside the page: some viewers of the artifact don't follow "#..." by themselves
+JUMP = """for (const link of document.querySelectorAll('a[href^="#"]')) link.addEventListener('click', event => {
+  event.preventDefault(); document.getElementById(link.getAttribute('href').slice(1)).scrollIntoView({ behavior: 'smooth', block: 'start' });
+});"""
+
+
+def do_card(sid, links):
+    title, how, names, say = DO[sid]
+    missing = [n for n in names if n not in links]
+    assert not missing, f"links.json lacks {missing}: they are in the manager's memory \"private links\""
+    watch = "".join(f'<a class="go" href="{e(links[n])}">{e(n)}</a>' for n in names)
+    return (f'<li class="do" id="do-{sid}"><h3>{e(title)}</h3><p>{e(how)}</p><p class="gos">{watch}</p>'
+            f'<p>Then write to the manager: {e(say)}</p><p class="gos"><a class="go" href="{CHAT}{OTHERS[0][3]}">Open the manager\'s chat</a></p></li>')
+
+
+def page(links):
+    blocked = [x[2] for r in ROWS.values() for x in r if x[0] == "blocked" and x[2] in DO]
+    do = "".join(do_card(sid, links) for sid in blocked)
     every = [x[0] for r in ROWS.values() for x in r] + [o[1] for o in OTHERS]
     n = {s: every.count(s) for s in WORD}
     board = "".join(f"<h3>{e(c)}</h3><div class='four'>{''.join(sticker(r, c, *cell) for r, cell in zip(ROLES, cells))}</div>"
@@ -132,9 +201,11 @@ def page():
     old = "".join(row(t, "wait", d, sid) for t, d, sid in NOT_ARCHIVED) + "".join(row(t, "archived", d, sid) for t, d, sid in OLD)
     lists += f"<section class='old' id='archived'><h2>Older sessions</h2><p>Nothing of theirs is in work. Everything needed is on main, or went on in a newer session.</p><ul>{old}</ul></section>"
     todo = "".join(f"<li><h3>{f'<a href={json.dumps(u)}>{e(t)}</a>' if u else e(t)}</h3><p>{e(d)}</p></li>" for t, d, u in TODO)
+    do = f"<h2>Blocked: only you can unblock it</h2><ul class='dos'>{do}</ul>" if do else ""
+    is_are = lambda k: f"{k} {'is' if k == 1 else 'are'}"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Cube sessions</title>
-<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, idle, for you, archived, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
+<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, blocked, idle, for you, archived, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -145,35 +216,41 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-
 header,main,.wrap{{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}}
 header{{padding-top:28px;padding-bottom:20px}}
 h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{margin:0 0 8px;color:var(--soft)}}
+.now{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}}#refresh{{font:inherit;font-weight:500;min-height:44px;padding:0 20px;border:0;border-radius:9px;background:#0046ad;color:#fff;cursor:pointer}}#refresh:hover{{background:#003a90}}#refresh:active{{transform:scale(.96)}}#told{{color:var(--ink);font-weight:500}}
 .board{{background:#161618;color:#fff;padding:24px 0 30px}}
 .board .wrap{{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 20px;align-items:center}}
 .board h3{{margin:0;font-size:18px;font-weight:500}}
 .four{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}}
 .s{{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 10px;border-radius:9px;text-decoration:none;line-height:1.25;font-size:14px}}
 .s b{{font-size:17px}}
-.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ff8000;color:#161616}}.closed{{background:#3a3a3e;color:#d6d6d1}}.archived{{background:#a6a6aa;color:#161616}}
+.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ff8000;color:#161616}}.blocked{{background:#ffd500;color:#161616}}.closed{{background:#3a3a3e;color:#d6d6d1}}.archived{{background:#a6a6aa;color:#161616}}
 a:focus-visible{{outline:3px solid #4d94ff;outline-offset:2px}}
 .todo{{background:#c01a34;color:#fff;padding:26px 0 30px}}.todo a{{color:#fff}}
 h2{{font-size:25px;line-height:1.15;margin:0 0 12px}}
 .todo ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px}}
+.todo .dos{{margin-bottom:30px}}.do{{background:#ffd500;color:#161616;border-radius:9px;padding:16px 18px 18px;scroll-margin-top:12px}}.todo .go{{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9px;background:#161616;color:#fff;text-decoration:none;font-weight:500}}.do .gos{{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}}.do h3{{font-size:20px}}
 ul{{list-style:none;margin:0;padding:0}}li h3{{margin:0;font-size:17px}}li p{{margin:2px 0 0}}
 main{{padding-top:32px;padding-bottom:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:36px 48px}}
 main li{{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}}
 main li p{{grid-column:1/-1;color:var(--soft)}}
 .tag{{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:500}}
-main p a{{color:var(--link)}}.s.you span,.s.archived span,a.tag{{text-decoration:underline;text-underline-offset:3px}}
+main p a{{color:var(--link)}}.s.you span,.s.blocked span,.s.archived span,a.tag{{text-decoration:underline;text-underline-offset:3px}}
 a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;padding:0 12px}}
 .open{{grid-column:3;grid-row:1;color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-size:15px}}
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
 .old{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['archived']} are archived, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. The manager looks every ten minutes and updates the page when something has changed. Load it again to see the newest.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session has ended and I have closed it, nothing is in work and everything needed is on main; tap it to open the chat, and delete it there if you like. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks every ten minutes and updates the page when something has changed. Refresh asks for a new look now.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <div class="board"><div class="wrap">{board}</div></div>
-<div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
+<div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
 <main>{lists}</main>
+<script>{REFRESH}
+{JUMP}</script>
 </body></html>
 """
 
 
 if __name__ == "__main__":
-    open(sys.argv[1], "w", encoding="utf-8").write(page())
+    out = pathlib.Path(sys.argv[1])
+    private = out.with_name("links.json")
+    out.write_text(page(json.loads(private.read_text()) if private.exists() else {}), encoding="utf-8")

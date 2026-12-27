@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" role="img" aria-label="The top from above, with the sides folded out: exactly one. The corners in their places have a tick"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" role="img" aria-label="The top from above, with the sides folded out: one in place. The corners in their places have a tick"><style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
-</style><text x="180" y="26" font-size="18" font-weight="600" class="ink" text-anchor="middle">exactly one</text>
-<text x="180" y="47" font-size="14" class="muted" text-anchor="middle">stop here</text>
+</style><text x="180" y="26" font-size="18" font-weight="600" class="ink" text-anchor="middle">one</text>
+<text x="180" y="47" font-size="14" class="muted" text-anchor="middle">go to 2c</text>
 <rect x="166.8" y="168.8" width="26.4" height="26.4" class="body"/>
 <polygon points="178.5,164.8 178.3,167.6 177.6,170.2 176.4,172.7 174.8,174.9 172.9,176.8 170.7,178.4 168.2,179.6 165.6,180.3 162.8,180.5 117.3,180.5 116.4,180.3 115.7,179.6 115.5,178.7 115.5,121.6 116.1,119.6 117.6,118.1 119.6,117.5 176.7,117.5 177.6,117.7 178.3,118.4 178.5,119.3" fill="#fbe949" class="ln" stroke-width="1.1"/>
 <rect x="87.6" y="117.5" width="22.4" height="63.0" rx="2" fill="#ff8d46" class="ln" stroke-width="1.1"/>

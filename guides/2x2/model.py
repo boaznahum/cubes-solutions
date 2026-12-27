@@ -28,16 +28,18 @@ pos, col, colours, inverse, NORMAL = m3.pos, m3.col, m3.colours, m3.inverse, m3.
 SOLVED = {p: v for p, v in m3.SOLVED.items() if m3.kind(p) == "corner"}
 TOP = ("UFR", "UBR", "UBL", "UFL")
 
-# ---- the sequences: all of them are the 3x3 guide's, none is new --------------------------------
+# ---- the sequences: the 3x3 guide's, and one advanced --------------------------------
 TAKE_DOWN = m3.CORNER_OUT["UFR"]          # R' D' R
 WHITE_DOWN = m3.CORNER_WHITE_DOWN         # R' D2 R D
 WHITE_FRONT = m3.CORNER_WHITE_FRONT       # D' R' D R
 WHITE_RIGHT = m3.CORNER_WHITE_RIGHT       # D F D' F'
 CYCLE = m3.CYCLE                          # U R U' L' U R' U' L
 TWIST = m3.TWIST                          # (R' D' R D) x2
-# Step 2 can be done in three ways (README.md, "Step 2, three ways"). A needs only CYCLE; B and C swap two corners:
-SWAP_LEFT = f"{CYCLE} U2 {CYCLE} U'"      # B, a second way with the same sequence: swaps UFL and UBL; the top corners turn
-SWAP_FRONT = "R' F R' B2 R F' R' B2 R2 U'"  # C, the Rubik's Mini guide: swaps UFL and UFR, nothing else
+# Two corners swapped: the same sequence twice, with a turn of the top between
+SWAP_LEFT = f"{CYCLE} U2 {CYCLE} U'"      # side by side: swaps UFL and UBL; the top corners turn
+SWAP_ACROSS = f"{CYCLE} U' {CYCLE}"       # across: swaps UFR and UBL, or with U2 after it UFL and UBR; the top corners turn
+WAYS = ("beginner", "advanced", "turn")   # of Step 2 (README.md, "Step 2, three ways")
+SWAP_FRONT = "R' F R' B2 R F' R' B2 R2 U'"  # advanced, the Rubik's Mini guide: swaps UFL and UFR, nothing else
 
 CHECKS = [
     ("Step 1: a white corner on top, wrong: take it down", TAKE_DOWN),
@@ -46,8 +48,9 @@ CHECKS = [
     ("Step 1: corner below its place, white facing right", WHITE_RIGHT),
     ("Step 2: three corners go round, the front right one stays", CYCLE),
     ("Step 3: turn the front right corner", TWIST),
-    ("Step 2, way B: swap the two at the left", SWAP_LEFT),
-    ("Step 2, way C: swap the two in front, nothing else changes", SWAP_FRONT),
+    ("Step 2: two side by side: swap the two at the left", SWAP_LEFT),
+    ("Step 2: two across from each other: swap them, then U until it fits", SWAP_ACROSS),
+    ("Advanced: swap the two in front, nothing else changes", SWAP_FRONT),
 ]
 
 
@@ -61,9 +64,9 @@ def solved(st):
 
 
 class Solver:
-    """Follows the story, and only what it says. way: which of the three ways it takes in Step 2."""
+    """Follows the story, and only what it says. way: which way it takes in Step 2, one of WAYS."""
 
-    def __init__(self, st, way="A"):
+    def __init__(self, st, way="beginner"):
         self.way = way
         self.st, self.moves, self.notes = dict(st), [], Counter()
 
@@ -132,29 +135,54 @@ class Solver:
         return sum(self.in_place(k) for k in TOP)
 
     def corner_places(self):
-        """Only this part is different in the ways A, B and C."""
-        {"A": self.places_a, "B": self.places_swap, "C": self.places_swap}[self.way]()
+        """Only this part is different in the three ways."""
+        {"beginner": self.places_beginner, "advanced": self.places_advanced, "turn": self.places_turn}[self.way]()
         assert self.count() == 4
 
-    def places_swap(self):
-        """Ways B and C: turn the top until two corners are in their places, or all four."""
-        hold, seq = {"B": (("UFR", "UBR"), SWAP_LEFT), "C": (("UBR", "UBL"), SWAP_FRONT)}[self.way]
+    def swapped_across(self):
+        """Two are in their places: are the other two across from each other?"""
+        return self.in_place("UFR") == self.in_place("UBL")
+
+    def places_beginner(self):
+        """The page: count the corners that are in their places, and do what stands there for that number."""
+        self.turn_until(lambda: self.count() > 0, "U")      # none: turn the top, count again
+        n = self.count()
+        if n == 1:
+            self.turn_until(lambda: self.in_place("UFR"))
+            self.play(CYCLE)
+            if self.count() != 4:
+                assert self.in_place("UFR")
+                self.play(CYCLE)
+                self.notes["one, twice"] += 1
+            else:
+                self.notes["one, once"] += 1
+        elif n == 2 and self.swapped_across():              # from any side, then turn the top until it fits
+            self.play(SWAP_ACROSS)
+            self.turn_until(lambda: self.count() == 4, "U")
+            self.notes["two across"] += 1
+        elif n == 2:
+            self.turn_until(lambda: self.in_place("UFR") and self.in_place("UBR"))
+            self.play(SWAP_LEFT)
+            self.notes["two side by side"] += 1
+
+    def places_advanced(self):
+        """The page's "Advanced": turn the top until two beside each other are in their places, or all four."""
         for _ in range(3):
             self.turn_until(lambda: self.count() in (2, 4), "U")
             if self.count() == 4:
                 return
-            here = [self.in_place(k) for k in TOP]
-            if here[0] == here[2]:                  # across from each other: the swap from any side, then look again
+            if self.swapped_across():                       # the swap from any side, then look again
                 self.notes["across"] += 1
-            else:                                   # beside each other: the two others at the left (B) or in front (C)
-                self.turn_until(lambda: all(self.in_place(k) for k in hold))
-            self.play(seq)
+            else:
+                self.turn_until(lambda: self.in_place("UBR") and self.in_place("UBL"))
+            self.play(SWAP_FRONT)
             self.notes["swap"] += 1
 
-    def places_a(self):
+    def places_turn(self):
+        """The way of the page before 2026-12-27: turn the top until exactly one is in its place."""
         for again in range(2):
             seen = []
-            for _ in range(4):                      # turn the top until exactly one is in its place, or all four
+            for _ in range(4):
                 seen.append(self.count())
                 if seen[-1] in (1, 4):
                     break
@@ -167,10 +195,7 @@ class Solver:
             self.play(CYCLE)
         if self.count() == 1:
             self.turn_until(lambda: self.in_place("UFR"))
-            self.play(CYCLE)
-            self.notes["cycle"] += 1
-            if self.count() != 4:
-                assert self.in_place("UFR")
+            while self.count() != 4:
                 self.play(CYCLE)
                 self.notes["cycle"] += 1
 
@@ -235,8 +260,10 @@ def check_sequences():
     st = run(SWAP_FRONT)
     assert same(st, BOTTOM) and goes(st) == {"UFL": "UFR", "UFR": "UFL"}
     assert all(col(st, pos(k), NORMAL["U"]) == "yellow" for k in TOP)
-    assert goes(run(f"{CYCLE} U' {CYCLE} U'")) == {"UFL": "UFR", "UFR": "UFL", "UBL": "UBR", "UBR": "UBL"}     # not U'
-    print("ok  Step 2: way B swaps the two at the left, way C the two in front; C changes nothing else")
+    st = run(SWAP_ACROSS)
+    assert same(st, BOTTOM) and goes(st) == {"UFR": "UBL", "UBL": "UFR"}
+    assert goes(run("U2", st)) == {"UFL": "UBR", "UBR": "UFL"}      # the other pair across: two more turns of the top
+    print("ok  Step 2: the sequence twice swaps two at the left (U2 between) or two across (U' between); the advanced one the two in front, nothing else")
 
 
 def check_step1(first):
@@ -284,11 +311,89 @@ def check_steps23(way):
         print(f"      {n:3} of 648: " + (", ".join(f"{a} x{b}" for a, b in k) or "only U"))
 
 
+def check_advanced():
+    """Every sentence of the page's "Advanced: swap two corners", for all 648 ways of the yellow corners."""
+    seen = Counter()
+    beside = lambda s: s.count() == 2 and s.in_place("UFR") != s.in_place("UBL")
+    for st in yellow_ways():
+        end = run(SWAP_FRONT, st)
+        assert same(end, BOTTOM) and all(end[pos(k)] == st[pos(k)] for k in ("UBR", "UBL"))
+        for a, b in (("UFL", "UFR"), ("UFR", "UFL")):       # the two in front change places; yellow on top stays on top
+            assert colours(end, pos(b)) == colours(st, pos(a))
+            assert (col(end, pos(b), NORMAL["U"]) == "yellow") == (col(st, pos(a), NORMAL["U"]) == "yellow")
+        s = Solver(st)
+        for again in range(2):
+            views = [Solver(run(" ".join(["U"] * n), s.st)) for n in range(4)]
+            if any(v.count() == 4 for v in views):
+                assert not again and not any(map(beside, views))
+                seen["all four"] += 1
+                break
+            if any(map(beside, views)):
+                s.turn_until(lambda: beside(s), "U")
+                s.turn_until(lambda: s.in_place("UBR") and s.in_place("UBL"))
+                s.play(SWAP_FRONT)
+                assert s.count() == 4
+                seen["across first" if again else "two beside each other"] += 1
+                break
+            assert not again and all(v.count() in (0, 2) for v in views)      # two across from each other are swapped
+            for v in views:                                 # "once from any side"
+                for turn in ("", "y", "y2", "y'"):
+                    w = Solver(run(f"{turn} {SWAP_FRONT}", v.st))
+                    assert any(beside(Solver(run(" ".join(["U"] * n), w.st))) for n in range(4))
+            s.play(SWAP_FRONT)
+    print(f"ok  Advanced: the swap, all 648 ways: {dict(seen)}")
+    assert solved(run(SWAP_FRONT, run(inverse(SWAP_FRONT))))
+    for turn in ("", "y", "y2", "y'"):                      # at the very end: only two beside each other are swapped
+        hold = run(turn)
+        assert solved(run(SWAP_FRONT, run(inverse(SWAP_FRONT), hold)))
+
+
+def odd(st, places):
+    """Is it an odd exchange of the pieces in these places? (st: place -> where its piece came from)"""
+    seen, swaps = set(), 0
+    for p in places:
+        n = 0
+        while p not in seen:
+            seen.add(p)
+            p, n = st[p][0], n + 1
+        swaps += max(0, n - 1)
+    return swaps % 2 == 1
+
+
+def check_parity():
+    """"A 3x3 never shows it alone": on a 3x3 corners and edges are always both odd or both even; here two swapped corners are odd."""
+    kinds = {k: [p for p in m3.SOLVED if m3.kind(p) == k] for k in ("corner", "edge")}
+    assert [len(v) for v in kinds.values()] == [8, 12]
+    both = lambda st: [odd(st, v) for v in kinds.values()]
+    for f in "RLUDFB":                                      # each turn changes both, so they stay equal for ever
+        assert both(m3.run(f, m3.SOLVED)) == [True, True]
+    rnd = random.Random(3)
+    for _ in range(200):
+        a, b = both(m3.run(" ".join(rnd.choice("RLUDFB") for _ in range(rnd.randint(1, 30))), m3.SOLVED))
+        assert a == b
+    assert all(odd(run(q), SOLVED) for q in (SWAP_LEFT, SWAP_ACROSS, SWAP_FRONT)) and not odd(run(CYCLE), SOLVED)
+    print("ok  Parity: on a 3x3 the corners are never odd without the edges; two swapped corners are odd, three going round are not")
+
+
+def check_beginner():
+    """The page's table for Step 2: which numbers come, and that two across can be held in any way."""
+    seen = Counter()
+    for st in yellow_ways():
+        s = Solver(st)
+        n = s.count()
+        assert n in (0, 1, 2, 4)
+        seen[n if n != 2 else "2 across" if s.swapped_across() else "2 side by side"] += 1
+        if n == 2 and s.swapped_across():
+            for hold in ("", "y", "y2", "y'"):
+                assert any(Solver(run(f"{hold} {SWAP_ACROSS} {u}", st)).count() == 4 for u in ("", "U", "U2", "U'"))
+    print(f"ok  Step 2: in their places, before any turn, of 648: {dict(sorted(seen.items(), key=str))}; two across: from any side")
+
+
 def check_c_last():
-    # way C as the very last thing: yellow up first, then the places
+    # the advanced way as the very last thing: yellow up first, then the places
     both = []
     for st in yellow_ways():
-        s = Solver(st, "C")
+        s = Solver(st, "advanced")
         for _ in range(4):
             if s.c("UFR", "U") != "yellow":
                 s.play(TWIST if s.c("UFR", "R") == "yellow" else f"{TWIST} {TWIST}")
@@ -296,7 +401,7 @@ def check_c_last():
         s.corner_places()
         assert solved(s.st)
         both.append(turns(s.moves))
-    print(f"ok  Way C after Step 3 works too: {average(both)}")
+    print(f"ok  Way advanced after Step 3 works too: {average(both)}")
 
 
 def check_whole(way, n=300):
@@ -315,8 +420,8 @@ def text_of(check, *args):
 
 
 if __name__ == "__main__":
-    parts = [(check_sequences,), *[(check_step1, i) for i in range(4)], *[(check_steps23, w) for w in "ABC"], (check_c_last,),
-             *[(check_whole, w) for w in "ABC"]]
+    parts = [(check_sequences,), *[(check_step1, i) for i in range(4)], *[(check_steps23, w) for w in WAYS], (check_parity,), (check_beginner,), (check_advanced,), (check_c_last,),
+             *[(check_whole, w) for w in WAYS]]
     with concurrent.futures.ProcessPoolExecutor() as pool:
         for job in [pool.submit(text_of, *p) for p in parts]:
             print(job.result(), end="", flush=True)     # a check that fails raises here

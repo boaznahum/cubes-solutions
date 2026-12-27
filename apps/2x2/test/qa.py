@@ -11,7 +11,7 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT, LAST, LIVE = os.path.abspath(os.path.join(APP, "../..")), os.path.join(APP, "test/qa_last.json"), "live" in sys.argv[1:]
 SITE, NODE = "https://boaznahum.github.io/cubes-solutions/", "node test/"
 TESTS = {"an update of an open page": NODE + "update.cjs", "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""), "four screens": NODE + "live.cjs" + ("" if LIVE else " here"),
-         "solution, 300 cubes": NODE + "script.mjs 300", "stress": f"python3 test/stress.py qa{int(time.time()) % 1000} 500", "stress is strict": "python3 test/stress.py broken",
+         "solution, 300 cubes": NODE + "script.mjs 300", "stress": f"python3 test/stress.py qa{int(time.time()) % 1000} 500", "Step 2, all arrangements": NODE + "places.mjs", "stress is strict": "python3 test/stress.py broken",
          "guide's marks": "python3 ../../tools/2x2/marks.py --check", "guide's words": NODE + "page.mjs", "ready cubes": "node build/bank.mjs check", "Hebrew texts": NODE + "hebrew.mjs",
          "six faces -> one cube": NODE + "assemble.mjs 300", "how to hold the cube": NODE + "hold.mjs", "photos in the page": NODE + "photo_page.cjs -", "photos in the page, Hebrew": NODE + "photo_page.cjs - he",
          "the clips, measured": "python3 build/voice_check.py", "the speaker, with made-up clips": NODE + "voice_button.cjs", "no voice of the phone": NODE + "one_voice.cjs", "the clips themselves": NODE + "real_voice.cjs 1 8",
