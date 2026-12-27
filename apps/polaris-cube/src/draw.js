@@ -43,7 +43,8 @@ export class Drawing {
     }
     if (this.small) return;
     if (this.close && !turning) this.straight(cube);
-    if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1; g.drawImage(this.side, 0, this.el.height - this.side.height * this.s / this.side.s, this.side.width * this.s / this.side.s, this.side.height * this.s / this.side.s); g.restore(); }
+    if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1;      // a little smaller where there is little height: it stays clear of the cube
+      const k = this.s / this.side.s * Math.max(.86, Math.min(1, .86 + .3 * (this.el.height / this.s - 4.5))); g.drawImage(this.side, 0, this.el.height - this.side.height * k, this.side.width * k, this.side.height * k); g.restore(); }
     if (!turning) for (const a of this.arrows) arrow(this.g, a.map(p => this.at(p)), this.s * .62);
   }
   /** The hidden faces in question, small, beside the cube, as if you saw them through the puzzle: the star and its four corners. They go as a movement begins and come with their new colours as it ends; in a row of moves only after the last one. */
@@ -51,9 +52,9 @@ export class Drawing {
     const come = turning?.f > .5, faces = come ? turning.faces || this.faces : this.faces, alpha = turning ? (come ? !turning.more : !this.away) * ends(turning.f) : +!this.away; if (!faces.length || !alpha) return;
     this.floats = []; const from = come ? turning.next : cube, s = this.s * SMALL, { width: w, height: h } = this.el, c = this.apart ||= sheet(); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } this.g.save(); this.g.globalAlpha = alpha;
     for (const f of faces) {
-      const mid = on(this.cam, AXIS[f].map(v => -v)), px = Math.min(w / 2 / this.s - .88, 2.3) * (f === 'L' || (f === 'D' && faces.includes('B')) ? -1 : 1), py = -Math.min(1.72, (h - this.y) / this.s - .98) + (f === 'D' ? .12 : 0), x = this.x + px * this.s - mid[0] * s, y = this.y - py * this.s + mid[1] * s, mine = new Set([pieceAt(from, f), ...CORNERS.map(nameOf).filter(n => n.includes(f)).map(n => pieceAt(from, n))]), view = { ...how, scale: s, x, y, mirror: f, only: q => mine.has(q) };
+      const mid = on(this.cam, AXIS[f].map(v => -v)), px = Math.min(w / 2 / this.s - .88, 2.3) * (f === 'L' || (f === 'D' && faces.includes('B')) ? -1 : 1), py = -Math.min(1.72, (h - this.y) / this.s - .98) + (f === 'D' ? .12 : 0), x = this.x + px * this.s - mid[0] * s, y = this.y - py * this.s + mid[1] * s, mine = new Set([pieceAt(from, f), ...CORNERS.map(nameOf).filter(n => n.includes(f)).map(n => pieceAt(from, n)), ...(this.leaves ? CORNERS.map(nameOf).filter(n => n.includes(f)).map(n => pieceAt(from, `${n}:${f}`)) : [])]), view = { ...how, scale: s, x, y, mirror: f, only: q => mine.has(q) };
       if (!draw(c, from.pose, { ...view, grey })) break; this.g.drawImage(c, 0, 0); this.floats.push({ f, x: this.x + px * this.s, y: this.y - py * this.s, star: NAMES[look(from)[f]] });
-      for (const m of marks) { const q = m.piece || pieceAt(from, m.place); if (q === pieceAt(from, f) && !(m.place && over.includes(q))) this.outline(from.pose, view, q, INK[m.colour], alpha * (m.alpha ?? 1), .8); }
+      for (const m of marks) { const q = m.piece || pieceAt(from, m.place); if ((q === pieceAt(from, f) || (mine.has(q) && this.leaves)) && !(m.place && over.includes(q))) this.outline(from.pose, view, q, INK[m.colour], alpha * (m.alpha ?? 1), .8); }
       this.g.fillStyle = matchMedia('(prefers-color-scheme: dark)').matches ? '#b9b7ae' : '#6b6a64'; this.g.font = `${.2 * this.s}px system-ui, sans-serif`; this.g.textAlign = 'center'; this.g.fillText(T(NAME[f]), this.x + px * this.s, this.y - py * this.s + (f === 'D' ? 1.02 : .9) * this.s);
     }
     this.g.restore();

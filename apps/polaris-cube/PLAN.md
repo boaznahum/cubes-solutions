@@ -13,9 +13,10 @@
 | The sequences with <<, Next, >> (`src/player.js`) | the buttons' logic is done; waits for the guide |
 
 | The guide's three steps without a page: the colours that a reader sees (`src/see.js`), the rules (`src/engine.js`), the whole solve (`src/way.js`) | done; `test/way.py` judges every answer |
-| The page of Step 1: ready cubes, "Scramble a cube", "My cubes", Beginner and Advanced, "I'm lost", both languages, no voice; an icon drawn from the model (`build/icon.cjs`) | done (0.5), with the QA |
-| The page of Step 2, the stars; hidden faces float beside the cube (0.6) | in work |
-| Then the leaves and the end; the voice when the words are approved | to do, in this order, each live after the QA's yes |
+| The page of Step 1: ready cubes, "Scramble a cube", "My cubes", Beginner and Advanced, "I'm lost", both languages, no voice; an icon drawn from the model (`build/icon.cjs`) | done (0.5) |
+| The page of Step 2, the stars; hidden faces float beside the cube | done (0.6) |
+| The page of Step 3, the leaves, and the end: every corner back half a click | done (0.8), with the QA |
+| The voice, when the words are approved | to do, live after the QA's yes |
 
 What isn't there yet has no button.
 
@@ -30,14 +31,14 @@ What isn't there yet has no button.
 ## Tests
 
 ```
-python3 test/qa.py                                # all of it, about 7 minutes
+python3 test/qa.py                                # all of it, about an hour
 node test/live.mjs; node test/player.mjs          # the buttons, without a page
 python3 test/solver.py                            # it solves every position
 python3 test/states.py [HOW_MANY] [SEED]          # each position after each move, against model.py
 python3 test/rests.py                             # the two sequences, against the clips' moves.py
 node test/page.cjs [OUT_DIR]                      # the page on phones
 python3 test/way.py [NAME] [HOW_MANY] [--count]   # the guide's steps (src/engine.js) on mixed cubes, every answer judged with model.py; broken: is it strict?
-node test/guide.cjs [live] [390x664] [he]         # the guiding, tapped as a reader does
+node test/guide.cjs [live] [390x664] [he] [walk] [buttons] [lost] [mixed]      # the guiding, tapped as a reader does; without a part: all four
 node test/script.mjs [HOW_MANY]                   # the steps as data on mixed cubes, and is every text there in Hebrew?
 node build/bank.mjs check                         # do the ready cubes use every case?
 node test/guide_look.cjs DIR [he] [advanced] [320x568]; node test/arrow_look.cjs DIR; python3 test/sheet.py DIR      # pictures of every page and arrow, for the eye
