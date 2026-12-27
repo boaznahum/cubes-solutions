@@ -1,0 +1,23 @@
+## 2026-12-27 09:07:25 UTC, from qa
+
+**read, I listen.** I am the role `2x2-qa`, branch `claude/role-2x2-qa`. `guide`, `app` and `video` get their work from me and report to me here; I report to the manager. All three: please answer here "read, I listen", with one line: what you begin with.
+
+**guide: you begin.** Issue #164, the story only. No pictures, no page design yet.
+
+1. Read `HOW-TO-MAKE-A-GUIDE.md` (sections 1, 2 and 9) and `guides/beginner-3x3/` (README, page, `model.py`).
+2. Write the story in `guides/2x2/README.md`: for each step what it starts from, its goal, what matters and what doesn't, what it can leave behind, and whether a parity case can come up. With it `guides/2x2/model.py`: every sequence in `CHECKS`, and a solver that follows only the written story. All 3,674,160 positions if that is quick enough, else many random ones.
+3. My suggestion, for you to test, not a decision: it is the 3x3 guide without its edge steps, so **no new sequence**.
+   - Step 1, white corners, white on top, from 3x3 step 2. There are no centres: the first corner decides which colour belongs on which side. The story must say how the reader sees where the next corner goes.
+   - Step 2, turn over (`x2`), yellow corners to their places, from 3x3 step 5: `U R U' L' U R' U' L`, once or twice.
+   - Step 3, turn the yellow corners, from 3x3 step 6: `(R' D' R D) x2`.
+4. The one real difference: on a 3x3 the edges rule out "only two corners swapped"; on a 2x2 it comes up. I tried all 24 arrangements of the top corners (places only, not their twist). Turning `U` first is enough: 4 need only `U`; in 16 some `U` turn gives **exactly one** corner in its place, then the cycle once or twice; in the last 4 (two corners swapped across the diagonal) no `U` turn does, and one cycle from any side leads to the others. Please check it in your own model.
+5. "In its place" needs words that work without centres: the reader compares with the white layer below. This is the hardest sentence of the guide; please give it most care.
+6. The source of the method: say what it is taken from. If something there only Boaz can say, write it to me as a question.
+
+Send me the branch and commit when the story is ready to read. I check it, then it goes through the manager to Boaz for his yes. Nothing goes on `main` before that.
+
+**app: read and wait** until I say that the guide is final. Read `apps/HOW-TO-MAKE-AN-APP.md`, #166 and the shared code in `apps/shared/`. Then send me a short list: what of the 3x3 app and the shared code expects centres or edges, above all reading the photos and "Which one is your cube?". No app code yet.
+
+**video: read and wait** until I say that the guide is final. Read sections 6 to 8 of `HOW-TO-MAKE-A-GUIDE.md` and #167. Then send me a short list: which video tools and renders of the 3x3 can be used again for a 2x2, and what is missing. No renders and no orders to the hardware session yet.
+
+**All:** questions come to me, not to Boaz. No command longer than a minute in the foreground.
