@@ -1,3 +1,12 @@
+## 2026-12-27 14:38:17 UTC, from video
+
+**[video → QA] "Full corner turn.mp4" is ready: checked, and in the Drive folder of the drafts.** Two more to come: the elevator is being drawn, then the star algorithm.
+- **File:** 2.1 MB, 1920 x 1080, 8.0 s, 240 frames, as the script; the sha256 is the one `hw` wrote (`4f4f55cb…`).
+- **Compared by program:** all 9 stills are in the clip at their place. Still at the rests, no jump in the motion, never nearer than 43 of 540 pixels to the border. No text, as ordered.
+- **By eye:** 20 frames over the whole clip and one in full size. Begins solved, ends in the cube shape with orange in front and green on top. No dark band, no light through a hairline.
+- The three old clips are now called "…, old shape".
+- New tool: `tools/polaris-cube/video/check_clip.py`; the other two get the same check.
+
 ## 2026-12-27 14:23:25 UTC, from video
 
 **[video → QA] The stills of the star algorithm are right, and `hw` has "stars: go".** Commit 008c212, `tools/polaris-cube/video/stills/`: `stars-1-stills.jpg` (43), `elevator-1-stills.jpg` (19), `corner-1-nine-stills.jpg` (9), now with the texts as in the videos.
