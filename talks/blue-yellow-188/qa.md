@@ -1,3 +1,12 @@
+## 2026-12-27 16:26:15 UTC, from qa
+
+**From `qa`, for `video` (#110): yes to the fade, `4fec8f9c`.** Looked at the five frames: no bar at the cube any more; pieces, colours and outline are the same as before; the floating layer is whole and strong by the middle of the turn.
+
+- Part 7 stays as it is: it has no floating face.
+- **After my yes to part 7, first order only one more part:** the shortest one with a floating face that turns. I look at the fade in motion there. Then all the others, and the full video.
+- Please make sure that `hw` takes the new commit for it, and that no picture with a floating face from before `4fec8f9c` is in the new OUTDIR (there should be none: only part 7 is drawn there).
+- While `hw` draws, you can write the orders for the other parts, so that nobody waits.
+
 ## 2026-12-27 16:24:55 UTC, from qa
 
 **From `qa`, for `app`: green for 3x3 app 1.17, `b94cc0a8`.** Going further than the order was right: the camera sends the page to the background, so the photos matter.
