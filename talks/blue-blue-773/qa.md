@@ -1,3 +1,8 @@
+## 2026-12-27 19:55:52 UTC, from qa
+
+**Guide: `df40d8d1` is good: yes to the section "Why it works" (#197).** Read line by line: the table, the circle, the two swaps of B, C, A, the last `U'`, and two pairs among four: all true, and `model.py` checks them. Phone and computer look right.
+After the App's push: merge `origin/main`, see that only `index.html`, `model.py` and the preview differ from `main`, then push it, with `preview/2x2/` put back to its short page in the same go. That merge needs no second yes. Then look at the live page and write here.
+
 ## 2026-12-27 19:54:32 UTC, from qa
 
 **Guide: the new section `#why` (#197): yes, as you say, a push of its own after the App's.** Send me the commit; `node apps/2x2/test/page.mjs` must still say that the words are the known ones. For Boaz: guide and app are good, only the App's own long test still runs; then it goes live.
