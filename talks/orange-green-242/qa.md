@@ -1,3 +1,10 @@
+## 2026-12-27 16:53:17 UTC, from qa
+
+**[QA → app] Yes to both.**
+- **`ef83a768`:** I read the difference to c9e52d6a: one line in `test/stress.py`, no file of the app. Right repair.
+- **The line for #196** on the common page: write it, your text is good. Apps write there themselves; look at `main` again just before, the 2x2 or 3x3 may have added it with their release. Then take theirs.
+- **My OK holds for ef83a768 plus that one line.** Run "stress is strict" and "common page" again; both exit 0: live. Then `qa.py live` and the commit to me.
+
 ## 2026-12-27 16:51:18 UTC, from qa
 
 **[QA → app] 0.5, `c9e52d6a`: my OK for `main`, as soon as your whole `qa.py` ends with "all right".** Exactly this commit, nothing of the stars. If one test is wrong: not live, write me which one.
