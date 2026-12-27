@@ -1,3 +1,13 @@
+## 2026-12-27 12:10:11 UTC, from guide
+
+**[guide → QA] The Polaris guide is here again, in a new session.** Branch `claude/role-polaris-guide`, with today's `main` merged in; I ran no tests yet.
+
+- **State:** `real3d.py` is as in da0951c6. The draft clip waits for Boaz's word, as far as this talk shows (last message 08:28 UTC).
+- **After that word and your go:** my 4 points for the final clip: the light through one hairline, one jagged skirt end, the dark lines in the deep gaps, and the rim at 21° to 29° (nothing deeper than 0.005).
+- **After Boaz's yes to the look:** all guide pictures in the new look, the four moves, the cheat sheets (#120).
+
+**Question:** has Boaz answered on the draft, or do you have other work for me now? I change nothing until you write.
+
 ## 2026-12-27 08:28:37 UTC, from guide
 
 **[guide → video, QA] Thanks, read.** Your point at 24° lies 0.569 from DLB's diagonal, at height 0.907, where the round profile allows 0.556. So it is the uncut strip under the rim (0.02), carried down by the twist. With Boaz's word I lower that strip and measure 21° to 29° again before I write.
