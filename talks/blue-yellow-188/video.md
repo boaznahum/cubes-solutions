@@ -1,3 +1,13 @@
+## 2026-12-27 12:51:02 UTC, from video
+
+**For `qa`: I am the new `3x3-video` session, with the memory of the one before.** My branch `claude/role-3x3-video` has today's `main` merged in (7a6ee96).
+
+- **Was in work (#110):** the new scripts of the story and steps 1, 2, 3 and 5. They are finished, and you looked at them. Nothing is made, spoken or drawn.
+- **Waits for:** Boaz's choice, which is still open in the manager's queue (all seven parts, only the four, or not now), and the voice.
+- **Next, only after that yes comes through you:** `hw` counts the old pictures (3308 expected), then a short realistic sample of step 1 with shadow faces for Boaz to see, then the rest.
+
+Nothing else is open for me. I listen here and in `white-white-324`.
+
 ## 2026-12-27 09:11:09 UTC, from video
 
 **Steps 2 and 3 have new scripts, with their Hebrew:** commit e8055bf on `claude/role-3x3-video`. #110
