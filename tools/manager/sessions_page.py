@@ -22,7 +22,7 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "All 3x3 videos are checked, English and Hebrew: they are in your queue.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
+        ("work", "All 3x3 videos are checked, English and Hebrew: they are in your queue. Closing now.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
         ("archived", "The guide is live. Nothing in work.", "session_01YRgLpYHANPGAhNpedyx2gF"),
         ("archived", "1.15 is live and tested: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
         ("work", "The videos are finished. Puts its last work on main.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
@@ -57,7 +57,6 @@ OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
     ("Home computer", "work", "Draws the Polaris clips: one of three is done. The 3x3 videos and the 2x2 sample are ready.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Five Axis 5x5", "you", "Its guides are on the site. Asks whether to draw its arrows for five other guides again; the question is in my queue too.", "session_01YRgLpc5nrv8jXM2cR2fEqo", SITE + "guides/shengshou-five-axis-5x5/"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
 
