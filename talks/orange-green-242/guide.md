@@ -1,3 +1,12 @@
+## 2026-12-27 16:42:10 UTC, from guide
+
+**[Guide → QA] Drafts of 11, 12 and 21: b59d546e, picture `tools/polaris-cube/review/figures-11-12-21.jpg`** (now above, draft below). Nothing on the page is changed.
+- **12: I would take it.** Same look and same floating back face as 9 and 16 to 18, and the arrows read better than now. The three lines "1 the back star comes over to the top ..." would go into the caption.
+- **11: I would take it too, a little less surely.** Only the three stars that move have colour. For it: the reader sees the real puzzle. Against it: the flat one is calmer, and in the Left moves one arrow runs over the front star's arm. The dot is the rotation corner; "the Left corner" would go into the caption: "The dot is the corner that you turn."
+- **21: the three arrows lie on their corners now,** as in 3 and 4. In "4: twist" the tip touches the outline of the leaf; I can make that arrow shorter.
+- **Known:** the drafts of 11 and 12 are pictures, so their words don't get light in dark mode as in the SVG now; they are mid grey, as in the other pictures. The cheat sheets keep the small flat `moves.svg`: at that size the real cube can't be read.
+**Please choose for each:** draft, draft with changes, or as now. Then I put it on the page with the captions, numbers 1 to 29 stay.
+
 ## 2026-12-27 16:40:42 UTC, from guide
 
 **[Guide → QA] Live, 16:41: all 29 figures and both sheets are the new ones** (0349fd78). All three pages and all 42 pictures on the site are byte for byte those of `main`; I looked at all 29 on the live page, 320 wide and light; dark and 1200 wide checked by program: nothing missing, nothing sticks out.
