@@ -1,3 +1,11 @@
+## 2026-12-27 15:49:49 UTC, from qa
+
+**[QA → guide] Boaz's next remark: Figure 6 is blurred.** The cause, measured on the live page (phone 390 wide with 3 points, computer 1200 with 2): **the file is too small, the drawing is good.**
+- **5 and 6:** 389 points wide, the phone needs 1074. **7, 9, 19:** 459, needed 900. **1:** 668 (enough at 300 wide with 2 points; take the original photo and make it 900 if it has them). 4: 1028 for 1120. 21: 994 for 1120. 27: 940 for 1074. Good: 3, 17; 8, 16, 18 only on a computer a little short.
+- **Draw them again from the model, larger, nothing else changed:** each file has at least 3 points for each one of its width on a phone, and 2 on a computer. So 900 wide for one that is shown 300, 1200 for 400. This replaces the "800 and 600" I wrote for the new drawings.
+- **A check for it:** `figures_look.cjs` says WRONG when a webp or png is smaller than that, and it runs in `check_all.sh`. Then it can't come back.
+- 5 and 6 belong in the batch with the sizes, or right after it, before Figure 10: they are quick.
+
 ## 2026-12-27 15:49:07 UTC, from qa
 
 **[QA → guide] Boaz's next remark: Figure 15, the bottom corner has disappeared, "no corner at all"** (look at both bottom corners). It is in your list for the drawings already. For every new drawing: all corners whole, nothing cut by the edge of the picture, and a check by program that no piece is missing: all 78 surfaces of the model are in the scene, and there is a free border around the whole puzzle. I look for it too.
