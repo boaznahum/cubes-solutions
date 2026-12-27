@@ -64,12 +64,12 @@ export const SAY = {
       Up: 'Up: turn the top back right corner, one click clockwise. The right star comes to the top.', Down: 'Down: turn it back. The star takes the leaf to its corner.',
     },
     short: {
-      there: 'It is at the corner itself, but in the wrong place: the orange outline.', why: ['The leaf goes up, the corner twists under it, and the leaf comes down into the right place.', 'This mixes up one other corner, the one at the bottom back right. So hold an unfinished corner there.'],
-      turnto: 'Turn the whole puzzle: the corner at the bottom front left.', held: 'You hold it right: the corner at the bottom front left.',
-      twist: { 'the leaf into the gap': way => `Twist the bottom front left corner, ${CLICK[way]}: the leaf goes into the gap of the front star.`, 'its place into the gap': way => `Twist the bottom front left corner, ${CLICK[way]}: the right place goes into the gap of the front star.` },
-      short: { 'the leaf into the gap': way => `Twist the bottom front left corner, ${CLICK[way]}.`, 'its place into the gap': way => `Twist the bottom front left corner, ${CLICK[way]}.` },
-      is: { 'the leaf into the gap': 'The leaf is in the gap of the front star. So it moves in the next turn.' },
-      Up: 'Up: turn the top front right corner, one click clockwise. The front star takes the leaf to the top.', Down: 'Down: turn it back. The leaf comes down into its right place.',
+      there: 'It is at the corner itself, but in the wrong place: the orange outline.', why: ['The leaf goes up, the corner twists under it, and the leaf comes down into the right place.', 'This mixes up one other corner, the one at the bottom back left. So hold an unfinished corner there.'],
+      turnto: 'Turn the whole puzzle: the corner at the bottom front right.', held: 'You hold it right: the corner at the bottom front right.',
+      twist: { 'the leaf into the gap': way => `Twist the bottom front right corner, ${CLICK[way]}: the leaf goes into the gap of the right star.`, 'its place into the gap': way => `Twist the bottom front right corner, ${CLICK[way]}: the right place goes into the gap of the right star.` },
+      short: { 'the leaf into the gap': way => `Twist the bottom front right corner, ${CLICK[way]}.`, 'its place into the gap': way => `Twist the bottom front right corner, ${CLICK[way]}.` },
+      is: { 'the leaf into the gap': 'The leaf is in the gap of the right star. So it moves in the next turn.' },
+      Up: 'Up: turn the top back right corner, one click clockwise. The right star takes the leaf to the top.', Down: 'Down: turn it back. The leaf comes down into its right place.',
     },
     round: {
       there: 'Its own three leaves are all here, but each one place round: the orange outlines.', why: ['No corner is left to carry them to. So all three go round here, at once.'],

@@ -94,9 +94,9 @@ export function next(step, see, mine = null) {
     if (places.some(f => !find(f, [corner]).length)) return none(about);
     // "If the leaf is at the corner itself but in the wrong place, use the short elevator. It mixes up a diagonal corner that is not finished"
     const shorts = places.flatMap(f => { const [{ g }] = find(f, [corner]); return near.flatMap(turning => near.filter(x => x !== turning && !finished(x)).flatMap(other => {
-      const h = holding({ DLF: corner, URF: turning, DRB: other }); if (!h) return [];
-      const n = until('DLF', h.to[g], 'F'), m = until('DLF', after('DLF', h.to[f], n), 'F'), gone = [...other].find(x => h.to[x] === 'R');
-      return [{ ...play('short', [...hold(h), ...clicks('DLF', n).map(a => ({ ...a, say: 'the leaf into the gap' })), { turn: 'URF', say: 'Up' }, ...clicks('DLF', m).map(a => ({ ...a, say: 'its place into the gap' })), { turn: "URF'", say: 'Down' }], { ...about, place: f, leaf: g, other, breaks: right(other, gone) }), cost: [+right(other, gone), +!!n, h.far] }];
+      const h = holding({ DRF: corner, URB: turning, DLB: other }); if (!h) return [];
+      const n = until('DRF', h.to[g], 'R'), m = until('DRF', after('DRF', h.to[f], n), 'R'), gone = [...other].find(x => h.to[x] === 'B');
+      return [{ ...play('short', [...hold(h), ...clicks('DRF', n).map(a => ({ ...a, say: 'the leaf into the gap' })), { turn: 'URB', say: 'Up' }, ...clicks('DRF', m).map(a => ({ ...a, say: 'its place into the gap' })), { turn: "URB'", say: 'Down' }], { ...about, place: f, leaf: g, other, breaks: right(other, gone) }), cost: [+right(other, gone), +!!n, h.far] }];
     })); });
     if (shorts.length) return least(shorts);
     // "when a corner holds its own three leaves, each one place round, and no diagonal corner is left unfinished"
