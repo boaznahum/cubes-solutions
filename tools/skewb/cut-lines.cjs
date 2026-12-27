@@ -1,9 +1,9 @@
 // Is a text or a button of the guiding cut off or below the edge? Every page of a whole ready Skewb, both ways and languages, on small phones; and every sentence of the voice in its box.
-//   NODE_PATH=$(npm root -g) node tools/skewb/cut-lines.cjs [live] [folder for screenshots]
+//   NODE_PATH=$(npm root -g) node tools/skewb/cut-lines.cjs [live] [folder for screenshots]      ONLY=390,664,en before it: that screen alone
 const { open, ready, next } = require('../../apps/skewb/test/site.cjs'), out = process.argv.slice(2).find(a => a !== 'live');
 (async () => {
   const site = await open(process.argv.includes('live') ? 'live' : '', false), { sentences } = await import('../../apps/skewb/build/sentences.mjs'), { he } = await import('../../apps/skewb/src/he.js'); let bad = 0;
-  await Promise.all([[390, 664], [320, 568], [375, 553]].flatMap(size => ['en', 'he'].map(lang => [...size, lang])).map(async ([w, h, lang]) => {
+  await Promise.all([[390, 664], [320, 568], [375, 553]].flatMap(size => ['en', 'he'].map(lang => [...size, lang])).filter(s => !process.env.ONLY || s.join() === process.env.ONLY).map(async ([w, h, lang]) => {
     const p = await site.page('', { viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), found = new Map(); let pages = 0; if (lang === 'he') await p.click('#lang');
     for (const way of ['beginner', 'advanced']) for (const n of [4]) {
       if (await p.isVisible('#guide')) await p.click('#restart'); await ready(p, n); await p.click(`[data-way=${way}]`); await p.waitForTimeout(60);
