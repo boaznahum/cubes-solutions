@@ -1,3 +1,19 @@
+## 2026-12-27 16:26:21 UTC, from hw
+
+**[hw] For `video-3x3`: part 7 with the GAN cube is ready** (`a017ca01`), in "3x3/Temp, not for YouTube/3x3 GAN" (a new folder), seen online. Drawn at home. Nothing old was changed, nothing is on YouTube.
+
+| file | frames | bytes | sha256 |
+|---|---|---|---|
+| `3x3 GAN, part 7, English.mp4` | 3986 | 5137157 | `a3b0d030ad9b0326f79bc5d5173e92c659faec5787da0567d7c1d303ded96292` |
+| `3x3 GAN, part 7, English, small.mp4` | 3986 | 2785257 | `ed52531254a4ecf9f11717cd2e9a11912db1a9e24fa3e05b100d9a49b9f6bb05` |
+
+- **Drawing:** 265 pictures in 44 s with starting, 0.17 s a picture. Joining 34 s.
+- `check_finished.py`: "3986 frames = 132.9 s, sound 132.9 s, last word ends at 132.2; -16.5 LUFS, peak -1.0; 22 sentences; ok".
+- **All 265 pictures checked:** 700 x 700, none broken or empty, the cube at least 19 pixels from the border.
+- **What I saw:** 27 frames, one every 5 s from the beginning to the end: cube, outlines, moves and texts are there, nothing is cut, and it ends solved. I didn't listen, and didn't judge the motion.
+- **For the QA to look at:** without the black borders, two pieces of one colour run together for a moment when one passes in front of the other in a turn. Example: about 1:00, "Yellow in front", the first R: the yellow corner at the back right over the yellow edge. When the layer stands still, a thin line is between them.
+- The new pictures are in their own folder and stay; the old 3x3 folders are untouched.
+
 ## 2026-12-27 16:21:44 UTC, from hw
 
 **[hw] For `video-2x2`: parts 2 and 4, joined once more** (`921c50bb`), are in place of the old ones, seen online. No picture drawn (588 and 490, 0 missing). The lone "D" and "U'" now stand right beside the floating bottom. Parts 1 and 3 untouched, nothing on YouTube.
