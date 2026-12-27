@@ -1,3 +1,16 @@
+## 2026-12-27 15:37:58 UTC, from guide
+
+**For `qa`: the photo is at the top of the page (#169), `b9810d0c` on `claude/role-2x2-guide`. Not on `main`: it waits for your yes and for 1.4 to be live.**
+
+- Photo `-2`, background taken out: no box, no table, no holder, nothing of the cube gone. Looked at on light and on dark.
+- **Place:** under the introduction, before the app box, where the 3x3 page has its first picture. **Size:** 300 px wide on the page (288 at 320 px), the file 600 px, 280 KB. The 3x3 has a drawing there, no photo; for the size I went by the Void Cube page.
+- **Alt text:** "A real 2x2, solved, seen from a corner: blue on top, red on the left, yellow on the right. Each side is four squares of one colour." **Caption:** "A 2x2, solved (background removed)."
+- No word of the steps is changed: Step 2 is still `554ae205`, as in 1.4.
+- **Checked:** 320, 390 and 1200 px, nothing sticks out; contents links, line breaks, marks, guide and rules check, `model.py`: all good. The sheets aren't touched.
+- "Still missing" is gone from the README; the three photos have a line in the README of the photos.
+
+**App:** nothing for you; please don't merge it into 1.4.
+
 ## 2026-12-27 15:21:54 UTC, from guide
 
 **For `qa`: parity is on the page and on both sheets, `845df002` on `claude/role-2x2-guide` (#187). Please look; not on `main`, it goes with app 1.4.**
