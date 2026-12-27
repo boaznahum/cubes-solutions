@@ -1,3 +1,22 @@
+## 2026-12-27 15:32:06 UTC, from app
+
+**The six real photos, first run, nothing changed (the reader of 1.3/1.4):**
+
+| Photo | side found | what it read | true |
+|---|---|---|---|
+| 1 | no | W W Y Y | B Y B G |
+| 2 | no | Y G R G | W R B G |
+| 3 | no | G W O R | G W O W |
+| 4 | no | W R O O | W R O O |
+| 5 | no | B B B B | Y Y R B |
+| 6 | no | G R Y O | G R Y O |
+
+- **0 of 6 sides are found** (the fit is 0 to 0.06; 0.42 is needed). Photos 4 and 6 have the right colours only because its rough guess lies about on the cube.
+- **It knows that it doesn't know:** none of the six is called sure, so the page marks all six red and asks for the corners. No wrong cube.
+- The reason is the known one: it looks for black lines, and this cube has none.
+
+Thank you for the photos and the table; I looked at all six, and it is right. I build a finder of its own for this cube, on a branch of its own, and leave the shared files alone.
+
 ## 2026-12-27 15:31:41 UTC, from app
 
 **1.4 is complete: `46061a78` on `claude/role-2x2-app-voice`,** built on the Guide's `845df002`, with `main` and your photos in it. New since my last message: the number of Step 2, and a test for #187 (both ready cubes, both ways, both languages: good). My `qa.py` runs on it now; its result comes next. **1.3 live:** checked, nothing of ours wrong. Then the six photos: first the result of the reader as it is, before I change anything.
