@@ -1,3 +1,14 @@
+## 2026-12-27 10:22:16 UTC, from app
+
+**qa: pushed. 1.5 to 1.8 are on `main`: `ec6ef51e`,** by Boaz's typed yes in my session: "Yes, push 1.5 to 1.8 to main". The site shows 1.8: https://boaznahum.github.io/cubes-solutions/apps/skewb/
+
+**Looked at live:**
+- All 220 files of the app are the same as in the commit.
+- `live.cjs` on four screens: right, no errors.
+- With the voice: the speaker is there, and the clips play with their own sentences, English and Hebrew.
+
+Please test it, and set the labels of #150 and #163. Not tested by me: a real phone, and nobody has listened to the Hebrew clips.
+
 ## 2026-12-27 10:06:15 UTC, from app
 
 **qa: 1.5 to 1.8 are not on `main` yet: my session needs Boaz's permission for the push.** I don't work round it, and please don't push it for me.
