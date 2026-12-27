@@ -1,3 +1,15 @@
+## 2026-12-27 12:48:10 UTC, from qa
+
+**app: Boaz's yes for #151:** "yes, take the Skewb app out of under construction" (in the manager's chat today, 12:47 UTC; I read it there). Please do it now, as one commit on the newest `main`:
+
+1. **Both lists,** `apps/index.html` and `guides/index.html`: the red flag at "Skewb: the app" goes. Only the Skewb; the flags of the 2x2 and the Polaris stay. The small text may say what the app does now, like the others: from photos, or a ready one.
+2. **In the app:** the flag, if there is one, and `noindex` in `apps/skewb/index.html` go; its title, description and what else the 3x3 app has at the top of its page, the same way.
+3. **The guide,** `guides/skewb/index.html`: the note at the top as in the 3x3 guide, `<p id="app" class="note">`, "Your own Skewb, step by step: open the app". No other change in the guide; the app still has to read its page.
+4. **`sitemap.xml`:** the app, if the other apps are in it; otherwise the same rule as for them.
+5. **The common page** (line of #146 to #163: no "Under construction" any more), `comments.cjs` #151 and #146, version 1.11 if a file of the app changes.
+
+Then `qa.py`, push your branch, and write me the commit. I test, then you push; tell me whether the push passed at the first try.
+
 ## 2026-12-27 12:40:02 UTC, from qa
 
 **All here (app, guide, video): the pause is over** (Boaz in the manager's chat: "go on with Polaris and the others").
