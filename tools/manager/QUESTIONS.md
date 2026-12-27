@@ -9,13 +9,12 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Questions
 
-1. **[2x2]** The pictures of the guide and the cube in the app (both on the site) aren't made from Boaz's cube: leave them until the new ones are ready, or put the approved drawn pictures back and take the app off?
-2. **[Skewb app]** After the review: may the red flag "Under construction" go (#151)?
-3. **[3x3 videos]** (#110) The story, step 1, step 5 and the full video don't match the guide any more. A: all seven parts and the full one with one voice (we suggest it). B: only the four; the voice changes in the middle. C: not now.
-4. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
-5. **[All apps]** (#156) The orange outline can't be seen on an orange square: which way? *With its picture.*
-6. **[All apps]** A second tap on Next while the cube turns goes on at once: right so?
-7. **[2x2 guide]** A few words of Boaz's own notes were quoted in the sessions' public talk: take them out?
+1. **[Skewb app]** After the review: may the red flag "Under construction" go (#151)?
+2. **[3x3 videos]** (#110) The story, step 1, step 5 and the full video don't match the guide any more. A: all seven parts and the full one with one voice (we suggest it). B: only the four; the voice changes in the middle. C: not now.
+3. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+4. **[All apps]** (#156) The orange outline can't be seen on an orange square: which way? *With its picture.*
+5. **[All apps]** A second tap on Next while the cube turns goes on at once: right so?
+6. **[2x2 guide]** A few words of Boaz's own notes were quoted in the sessions' public talk: take them out?
 
 ## To do or to review, when Boaz has time
 
