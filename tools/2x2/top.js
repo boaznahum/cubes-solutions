@@ -14,7 +14,7 @@ const page = 'file://' + path.resolve(__dirname, '../../guides/2x2/index.html');
     const p = await browser.newPage({ viewport: { width, height: 844 }, colorScheme });
     await p.goto(page, { waitUntil: 'load' });
     const [w, h, all] = await p.evaluate(() => {
-      const r = document.querySelector('img[src*="photo.png"]').getBoundingClientRect();
+      const r = document.querySelector('img[src*="photo."]').getBoundingClientRect();
       return [r.width, r.height, document.documentElement.scrollWidth];
     });
     console.log(`${width} ${colorScheme}: photo ${Math.round(w)} x ${Math.round(h)}, page ${all} wide${all > width ? '  STICKS OUT' : ''}`);
