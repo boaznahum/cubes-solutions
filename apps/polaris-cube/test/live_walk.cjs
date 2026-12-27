@@ -4,7 +4,7 @@ const [dir, url = 'https://boaznahum.github.io/cubes-solutions/apps/polaris-cube
 (async () => {
   const b = await chromium.launch(), c = await b.newContext({ ...devices['iPhone 13'] }), p = await c.newPage(), bad = [];
   p.on('pageerror', e => bad.push('error: ' + e.message)); p.on('response', r => r.status() >= 400 && bad.push(r.status() + ' ' + r.url()));
-  const button = t => p.getByRole('button', { name: t, exact: true }).locator('visible=true').first(), title = () => p.evaluate(() => [...document.querySelectorAll('h1,h2')].filter(h => h.offsetParent).map(h => h.textContent.trim()).join(' / '));
+  const button = t => p.locator('button:visible, [role=button]:visible').filter({ hasText: new RegExp('^\\s*' + t + '\\s*$') }).first(), title = () => p.evaluate(() => [...document.querySelectorAll('h1,h2')].filter(h => h.offsetParent).map(h => h.textContent.trim()).join(' / '));
   await p.goto(url + '?x=' + Date.now(), { waitUntil: 'networkidle' }); await p.screenshot({ path: dir + '/1.png' });
   await button('Scramble').click(); await p.waitForTimeout(2500); await p.screenshot({ path: dir + '/2.png' });
   await button('Start').click(); await p.waitForTimeout(3000);
