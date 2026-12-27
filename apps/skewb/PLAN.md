@@ -1,0 +1,21 @@
+# The Skewb app: the plan
+
+Stages: 1 the solution (#147), 2 the guiding with ready Skewbs (#148), 3 photos (#149), 4 the voice (#150), 5 on the site (#151), 6 Hebrew (#152). The whole: #146.
+
+## Where the guide leaves a choice
+
+| Choice | What the app does |
+| --- | --- |
+| Which white corner first | the longest row of white corners that already fit together stays; the app goes on from there |
+| No white corner fits yet | the one that needs no turn of the whole Skewb, if there is one |
+| Several ways to hold it for a case | the one with the fewest turns of the whole Skewb |
+| Which colour to start with | always white, as in the guide, also in Advanced |
+| A step that is done already | skipped, and the first words say so |
+
+## Beginner and Advanced
+
+Beginner gives the reasons and waits after each turn the first time that a case comes. Advanced says what to do and runs a case to its end. The moves are the same.
+
+## Still open
+
+Photos: the shared reader (#140) and photos of a real Skewb (#130). Voice: after the words are accepted. The files `test/qa.py`, `comments.cjs`, `site.cjs`, `live.cjs`, `one_voice.cjs`, `update.cjs` are missing.

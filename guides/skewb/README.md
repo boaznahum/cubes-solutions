@@ -30,7 +30,20 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 | `cheat-sheet.html` | The colour cheat sheet, one page (A4, Letter, iPhone): every sequence with before → after. Its pictures: `img/cheat-*.svg` (`fig_cheat`) |
 | `cheat-sheet-bw.html`, `bw_sheet.py` | The same for a black-and-white printer, with letters and arrows (`img/bw/`, `fig_bw`). Made from the colour sheet: change that one, then run `python3 bw_sheet.py` |
 | `model.py` | Sticker model, the page's notation, the step rules as code, and `CHECKS`: every sequence and claim, all 540 states after Step 1 for Steps 2 and 3, 3000 random scrambles for Step 1, 500 full solves |
-| `figures.py` | Draws `img/*.svg` and writes `anim.js` (three players: Step 2, star algorithm, Step 4) from `model.py`. Arrows are built from the model's rotation and checked (`check_arrows`). Never edit the SVGs or `anim.js` by hand |
+| `figures.py` | The drawing of every picture from `model.py`, and of `anim.js` (three players: Step 2, star algorithm, Step 4). Arrows are built from the model's rotation and checked (`check_arrows`). **Don't run it alone:** it would put the flat pictures back |
+| `../../tools/skewb/real3d_guide.py` | **Run this instead:** the same pictures with the realistic Skewb, into `img/` and `anim.js`. Never edit the SVGs or `anim.js` by hand |
+
+## Realistic pictures
+
+Boaz said yes on 2026-12-26 (#130). `tools/skewb/real3d.py` draws his Skewb in Blender after `tools/skewb/photos/`: shape, seams, colours. Look at one picture with it beside two photos: `tools/skewb/review/real-skewb.jpg`.
+
+    pip install bpy pillow
+    python3 -B tools/skewb/real3d_guide.py                            # everything, about 5 minutes on 4 cores
+    python3 -B tools/skewb/real3d_guide.py --out DIR s3.svg           # only this one, somewhere else
+    NODE_PATH=$(npm root -g) node tools/skewb/old-new.js DIR OUTDIR   # old beside new, light and dark
+    python3 -B tools/skewb/figures-same.py                            # do they still agree with figures.py?
+
+The seams are a little wider than the real ones, and every field has a thin line, so that grey beside grey and white on white can be read. The black-and-white sheet and the icon stay flat. Then raise `?v=` in the pages.
 
 ## Assumptions
 
@@ -43,4 +56,4 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 
 - **Photo:** done (2026-12-17). Boaz sent a solved Skewb on a white table in the page's hold (blue front, yellow top, red right). Cut out with `rembg` (`isnet-general-use`), cropped to the puzzle, 800 px: `img/photo-hold.png`, in the hold section next to the drawing.
 
-- Nobody has solved a real Skewb from the page yet. Boaz approved the drawn guide on 2026-12-26; the realistic pictures wait for photos (#130).
+- Nobody has solved a real Skewb from the page yet. Boaz approved the guide on 2026-12-26.

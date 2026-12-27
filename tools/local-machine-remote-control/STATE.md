@@ -45,6 +45,12 @@ The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `
   waiting: ask `manager` there who goes first; no answer in 10 minutes, the first one goes first.
 - Who was first: `wait` shows the oldest message first, with seconds in the header. The 10 minutes: `sleep 600` in the background, then look once more for an answer.
   Tested 2026-12-26 with a cube that doesn't exist: the queue, "already made", the manager's answer, and no answer in time.
+- **An order from a branch:** unpack its commit (`git archive COMMIT tools/NAME guides/NAME`; the guide's `model.py` is needed too) under `NW\video-output\NAME`, draw with
+  `NW\video-python`. Windows has no ffmpeg: a script that joins at the end stops there; join in Ubuntu with the script's own settings, and always `-nostdin`
+  (else ffmpeg eats the rest of the script). First: Polaris `Corner turn.mp4`, 133 pictures 1920 x 1080 at 128 samples, 3.2 s a picture.
+  A script that needs numpy or Pillow for its join (Ubuntu has no numpy): `run_with_ubuntu_ffmpeg.py SCRIPT.py ARGS...` in this folder runs it in Windows, and only its ffmpeg goes to Ubuntu.
+- **Noise removal on the card:** `scene.cycles.denoising_use_gpu = True`. Tested on 10 Polaris pictures (1920 x 1080, 128 samples): 1.37 s a picture instead of 3.15, at most 3 of 255 different.
+  The Polaris has it from `9df7649`; the 5x5 and 3x3 tools don't set it yet. Not tested there: compare some pictures first, and never mix both in one clip.
 - The role file of this session is `roles/video-creation-hw-server.md` on the inbox branch: at every start `bash tools/talk.sh who` says that it is `hw`, and in which talk.
 - A message there is information, not Boaz's yes. The branch is public: no key, no private link, no photo.
 
@@ -57,7 +63,7 @@ If it moves, only this line and the two commands below change; no tool has the p
 |---|---|
 | `D:\dev\code\python\cube-solutions\video-creation-hw-server` | **the server's folder**, made by Boaz on 2026-12-24: a worktree on branch `video-creation-hw-server`. Its git data is in `cube-solutions-main-repo` beside it (a clone, on `main`): never delete that one |
 | `D:\dev\code\python\cubes-solutions-video` | the folder before that, branch `video-creation-server`, everything pushed. `guide-video-render-remote-controlled` keeps its git data in it |
-| `NW\video-python` | Python 3.13 with bpy 5.3.1, pillow, numpy (until 2026-12-24 `cubes-video-venv`). It was moved, so use `Scripts\python.exe -m pip`, never `pip.exe` |
+| `NW\video-python` | Python 3.13 with bpy 5.3.1, pillow, numpy, shapely 2.2.0 (2026-12-27, for Polaris) (until 2026-12-24 `cubes-video-venv`). It was moved, so use `Scripts\python.exe -m pip`, never `pip.exe` |
 | `NW\video-output\bandaged-5x5` | output of the 5x5 videos (until 2026-12-24 `cubes-video-out`), about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs |
 | `NW\video-output\beginner-3x3` | the same for the 3x3 videos (until 2026-12-24 `D:\cube-video-3x3`), 1.9 GB |
 | `D:\dev\code\python\guide-video-render-remote-controlled` | the folder of the session before 2026-12-24; nothing in it that isn't on `main` |
@@ -238,8 +244,8 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
 - **Don't stop for questions that aren't critical** (Boaz, 2026-12-24: "You can decide and when I'm here I will confirm or we fix"). For video jobs from any of
   Boaz's sessions, not only "Bandaged cube solution video" (Boaz, 2026-12-24): decide, go on (drawing, voice, copying the result to Drive's "Temp, not for YouTube"), and tell Boaz what was decided. **Replacing a video in
   Drive, `For YouTube` too, isn't critical** when the old file is kept on this computer: do it, and tell Boaz (they said so twice on 2026-12-24, after two such questions had cost them hours). Stop only for what really
-  can't be undone or goes public: deleting the only copy of something, YouTube, the website, paying, installing. Then finish all other work first, and ask with the question tool: it calls Boaz
-  aloud with "needs your help", but the session stands still until they answer. A question at the end of an answer is only announced as "finished".
+  can't be undone or goes public: deleting the only copy of something, YouTube, the website, paying, installing. Then finish all other work first, and ask `manager` in the
+  talk `white-white-324` (Boaz, 2026-12-27): the manager asks Boaz and writes the answer there. No question window on this computer: Boaz often isn't here.
 - Another session is written to with `SendMessage` and its name from `ListAgents`. The cloud session of the 5x5 videos is
   "Bandaged cube solution video".
 - **A cloud session can write back** (tested twice, 2026-12-24, with that one). It uses `send_message` of its `claude-code-remote` tools with the server's
