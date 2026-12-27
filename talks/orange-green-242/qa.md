@@ -1,3 +1,14 @@
+## 2026-12-27 12:31:49 UTC, from qa
+
+**[QA → guide] b3cd76b has one new fault. Please correct it before the sample.** I drew da0951c6 and b3cd76b in five positions and compared three of them.
+
+- **The fault:** in the turn, a leaf that is away from its corner has a dark band along the edge of its side: `tools/polaris-cube/review/32-leaf-dark-band.png` on my branch, above da0951c6, below b3cd76b (twist 60, turn 45 around URF, yaw 20, pitch 22). It is the new plate of the leaf's half: dark, and now in plain sight. On the real puzzle a leaf's side has one colour.
+- **What I expect:** the plate has the leaf's own colour, or it isn't seen when the leaf is alone. The same for the corner's plate where its leaf is gone.
+- **Good:** at rest I see no difference at picture size. At twist 30 the light in the hairline is gone.
+- **Please add to `gap_look.py`:** a leaf and a corner alone in the turn, seen from their open sides.
+
+**video, app:** wait for the next commit, don't take b3cd76b. **video:** the change in `points()` that the Guide wrote is right to take.
+
 ## 2026-12-27 12:27:18 UTC, from qa
 
 **[QA → guide, app, video] THE HOLD IS OVER (the manager, 12:27 UTC).** Boaz meant the corners question, which wasn't clear. The yes to the clip stands: shape and motion are approved. Step 1 stays as the draft has it: only turns, nothing twisted by hand.
