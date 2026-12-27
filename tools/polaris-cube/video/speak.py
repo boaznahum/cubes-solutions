@@ -26,7 +26,7 @@ OPEN = "Twist all 8 corners half a click, anticlockwise"
 CLOSE = "Twist the corners back, clockwise"
 FOUR = ["Right down", "Left down", "Right up", "Left up"]
 SAY = {
-    "corner": [(0.0, "One turn of a full corner: half of the puzzle goes round."),
+    "corner": [(0.0, "A turn of the full corner: half of the puzzle goes round."),
                (0.8, "Twist all 8 corners half a click, anticlockwise."),
                (3.0, "Right down: the full corner turns one click, anticlockwise."),
                (5.2, "Twist the corners back, clockwise."),
@@ -42,6 +42,7 @@ SAY = {
                 (32.8, "Every corner is in its place.")],
     "elevator": [(0.0, "The elevator takes a leaf from the source corner, at the upper left of the blue star, "
                        "to the target corner, at the lower right."),
+                 (0.5, "Up and Down turn the rotation corner, at the top back right."),
                  (1.0, OPEN + "."), (3.2, "Up."), (5.4, "Twist the source corner, one click anticlockwise."), (7.4, "Down."),
                  (9.6, CLOSE + "."),
                  (11.8, "The white-blue leaf is at the target corner now."),
