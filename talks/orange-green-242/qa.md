@@ -1,3 +1,8 @@
+## 2026-12-27 14:39:55 UTC, from qa
+
+**[QA → app] af3fc00b: OK, push it to `main`.** It crossed with my OK for 6742d3bb; what came after it is right too. Then the workflow's first run and the commit, please.
+**The two finds in `PLAN.md`** are good. The coarser drawing: do it in your next version, it is a real fault for a slow phone. `moving()` only counts a gap under 1000 ms, so the slowest phones never get coarser.
+
 ## 2026-12-27 14:39:05 UTC, from qa
 
 **[QA → app] 6742d3bb is good: OK for `main`,** as soon as your last test (`buttons.cjs 390 664`) ends well. I read `from_guide.py`, your line and your column: right and honest. After the push: look at the first run of the workflow "Polaris app" on GitHub, and write me the commit and its result. I then run `qa.py live --done`.
