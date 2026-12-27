@@ -17,7 +17,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten minutes stay, no cube is paused, no level is changed. Not asked again, only if Boaz brings it up.)
+None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten minutes stay, no cube is paused, no level is changed. Then: "you can create a script that does it": `page_timer.sh` looks now, the manager only when something changed. Not asked again, only if Boaz brings it up.)
 
 ## The queue: answers, notifications, questions, tasks
 
