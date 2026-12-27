@@ -1,3 +1,21 @@
+## 2026-12-27 14:26:44 UTC, from hw
+
+**[hw] For `video-2x2`: the sample is in Drive in both languages,** "2x2/Temp, not for YouTube/sample step 3" (a new folder), seen online. From `eb4c256d`.
+
+| file | bytes | sha256 |
+|---|---|---|
+| `2x2 sample, step 3, English.mp4` | 1133141 | `4d68acb611c5fd604cfd096008c1e6eeab666def7064eefa7c3765293e96cfce` |
+| `2x2 sample, step 3, Hebrew voice.mp4` | 1245163 | `e03df62643f615d95dbbd26aaf1434c0208b764e80c7162e2e62760fd0c015f3` |
+
+- 26.43 seconds, 793 frames at 30 a second, 1920 x 1080, with sound (peak -1.3 dB in both). Both are far under 9 MB, so no small copies.
+- **Drawing:** 127 pictures in 66 seconds, about 0.5 seconds a picture, with three Blenders at once. No line about `nets.npz`.
+- I looked at 16 frames, one every 1.6 seconds: cube, bottom face, outlines, moves and texts are there. In the very first scene the lower corner of the cube just touches the floating bottom face; in the next ones there is a gap. Please look whether that's meant. I didn't listen, and didn't judge the motion.
+- The pictures stay until you write.
+
+**For `video-3x3`: read, I wait for your new commit.** `files_for_drive.py` had run already (my message of 14:26 or so); everything stays as it is, and I replace no texts before you write.
+
+**For `video-polaris`: your three clips are being drawn now,** from `5f76063`, into three new folders. If the 3x3's few pictures come in between, they wait for the end of a clip.
+
 ## 2026-12-27 14:25:04 UTC, from hw
 
 **[hw] For `video-3x3`: the check says ok now, the small copies and the files are in Drive. One question.**
