@@ -15,6 +15,7 @@
   <h1>2x2 Cube: Beginner's Method</h1>
   <p class="credit"><strong>Sources.</strong> The method is that of our <a href="../beginner-3x3/">3x3 guide</a>, which follows the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>. Notation: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</p>
   <p class="lead">The 2x2 has 8 corners, and nothing else: no edges and no centres. You solve it like the corners of a 3x3, in three steps. If you know our 3x3 guide, there is no new sequence to learn.</p>
+  <p id="app" class="note"><strong><a href="../../apps/2x2/">Your own cube, step by step: open the app</a></strong><br>Add six photos of your cube, or choose a ready one. The app follows the three steps below, one move at a time, with voice and pictures. The photos stay on your phone.</p>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
@@ -103,9 +104,9 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>On the bottom:</strong> turn <code>D</code> until it is right below its place, at the bottom front right. Where does its white face?</p>
   <ul>
-    <li>White facing front: <code>D' R' D R</code>.</li>
-    <li>White facing right: <code>D F D' F'</code>.</li>
-    <li>White facing down: first <code>R' D2 R D</code>. Now white faces a side, and it is one of the two above.</li>
+    <li>White facing front: <code data-case="corner-in" data-at="DFR" data-shows="white F">D' R' D R</code>.</li>
+    <li>White facing right: <code data-case="corner-in" data-at="DFR" data-shows="white R">D F D' F'</code>.</li>
+    <li>White facing down: first <code data-case="corner-in" data-at="DFR" data-shows="white D">R' D2 R D</code>. Now white faces a side, and it is one of the two above.</li>
   </ul>
   <figure>
     <div class="pair">
@@ -119,7 +120,7 @@
   <p><strong>On top, but wrong</strong> (in another place, or turned the wrong way): take it down first.</p>
   <ul>
     <li>Turn the whole cube (<code>y</code>: the right face comes to the front) until this corner is at the top front right.</li>
-    <li>Take it down: <code>R' D' R</code>.</li>
+    <li>Take it down: <code data-case="corner-out" data-at="UFR">R' D' R</code>.</li>
     <li>Turn the whole cube until a done corner is at the top front left and the corner beside it, at the top front right, isn't done. Go on with "On the bottom".</li>
   </ul>
   <figure>
@@ -160,7 +161,7 @@
     <li><strong>All four?</strong> Go to <a href="#orient">Step 3</a>.</li>
     <li><strong>Exactly one?</strong> Stop there, and go to <a href="#cycle">2c</a>.</li>
     <li><strong>Two?</strong> Turn on.</li>
-    <li><strong>Never exactly one, and never all four?</strong> Do <code>U R U' L' U R' U' L</code> once, from any side, and begin 2b again. This comes at most once.</li>
+    <li><strong>Never exactly one, and never all four?</strong> Do <code data-case="places-none">U R U' L' U R' U' L</code> once, from any side, and begin 2b again. This comes at most once.</li>
   </ul>
   <figure>
     <div class="pair">
@@ -184,7 +185,7 @@
   <p><strong>Matters:</strong> where the corners are. The front right one stays, and so does the first layer.<br><strong>Doesn't matter:</strong> which way they face. The sequence often turns them; Step 3 orients them.</p>
   <ol>
     <li>Turn the whole cube (<code>y</code>: the right face comes to the front) until the corner that is in its place is at the <strong>top front right</strong>.</li>
-    <li>Do <code>U R U' L' U R' U' L</code>. It moves the other three round.</li>
+    <li>Do <code data-case="places" data-at="UFR">U R U' L' U R' U' L</code>. It moves the other three round.</li>
     <li>Look again. Not all in their places? The same sequence <strong>once more</strong>: <code>U R U' L' U R' U' L</code>. Now they are.</li>
   </ol>
   <figure>
@@ -212,7 +213,7 @@
   <p>From now on, <strong>don't turn the whole cube</strong>. Keep yellow on top and the same face in front until the end.</p>
   <ol>
     <li>Turn <code>U'</code> until a corner whose yellow isn't on top is at the top front right.</li>
-    <li>Yellow on its right side: do <code>(R' D' R D) ×2</code> once. Yellow in front: do <code>(R' D' R D) ×2</code> twice.</li>
+    <li>Yellow on its right side: do <code data-case="twist" data-at="UFR" data-shows="yellow R">(R' D' R D) ×2</code> once. Yellow in front: do <code data-case="twist" data-at="UFR" data-shows="yellow F" data-times="2">(R' D' R D) ×2</code> twice.</li>
     <li>Go back to 1, until every corner has yellow on top. Then turn <code>U</code> until the sides match.</li>
   </ol>
   <p class="back"><a href="#contents">↑ Contents</a></p>
