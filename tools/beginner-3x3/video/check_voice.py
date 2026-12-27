@@ -44,10 +44,10 @@ def look(path):
     into = [t for t in turns if on[int((t - .04) * 100):int((t + .1) * 100)].any()]
     late = []
     for s, _ in subs[1:]:
-        i = n = round(s * 100)
+        i = n = round(s * 100)                          # the next voice may begin 0.01 s before its subtitle: rounding
         while n < len(on) and on[n:n + 10].any():       # to the first tenth of a second of quiet
             n += 1
-        if on[max(0, i - 10):i].any() and (n - i) / 100 > LATE:
+        if on[max(0, i - 10):i - 3].any() and (n - i) / 100 > LATE:
             late.append((round(s, 1), (n - i) / 100))
     log = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
                          check=True, capture_output=True, text=True).stderr
