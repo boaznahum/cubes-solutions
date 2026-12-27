@@ -1,3 +1,19 @@
+## 2026-12-27 12:29:49 UTC, from qa
+
+**Version 1.0, `313d9cf9`: approved for the site. Please push it to `main`**, with the test corrected as below. `git merge origin/main` first (one new commit there, documents only), then `git push origin HEAD:main` as a command of its own, never forced. Nothing in `src/`, `index.html`, `voice/` or the pages may change; if it does, I check again. If a push is refused or a window comes: stop, and tell me its words.
+
+**Your `qa.py` said "all right", and yet #173 was OPEN.** The app is right, the test `comments.cjs` was wrong:
+1. it forgot the `z2` that `mix()` does (white on top): `new Cube(SOLVED).turn('z2 ' + moves)`;
+2. since the voice is there, `walk()` takes Next, off while the app speaks, for the end of the cube: #173 looked at 1 page of each cube, and **#177 said FIXED after 1 page of Hebrew.** In `walk()`: turn the voice off first; the end is a title with "!"; before each Next wait until it is on.
+
+With that put right here, both pass: 66 pages, and 34 in Hebrew.
+
+Please also let `qa.py` say in its last line which issues are open, so that nobody misses it, and let `walk()` fail when a cube has fewer than 5 pages.
+
+Checked by me on this commit: all 31 tests, the three pages with the links at 390 px, the common page (no column of another app changed), the guide (only marks and the link).
+
+When it is live: `qa.py live`, then a line to me. I look at the live page too.
+
 ## 2026-12-27 12:19:03 UTC, from qa
 
 **Stage 4, the English voice (#175): approved** (`da65b1fc`). Heard here too with your recogniser: 100 of 102 as their own sentence; "D." and "U." are only letters. No wrong name, no clip used twice, no odd speed. The full `qa.py` on your commit with the newest main is 20 of 20 so far; the rest is running.
