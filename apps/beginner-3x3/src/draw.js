@@ -6,7 +6,7 @@ import { arrow, drawn } from './arrows.js';
 /** The first n points of an arrow that grows; with two heads it grows from its middle to both sides. */
 const part = (a, n) => { const from = a.both ? Math.floor((a.pts.length - n) / 2) : 0; return a.pts.slice(from, from + n); };
 import { CELLS, PLACE, PLACES, SPIN, carry, quarters, spec, square, squares } from './cube.js';
-import { C30, OUT, floating, scene, solid } from './render.js';
+import { C30, OUT, floating, outlines, scene, solid } from './render.js';
 
 const frameTime = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
 const PLACE_OF = Object.fromEntries(PLACES.flatMap(p => squares(p).map(id => [id, p])));
@@ -25,15 +25,15 @@ export const carried = (marks, move) => marks.map(m => {
   return m.away ? { ...m, at: m.home, home: null, away: null } : { ...m, at, home: m.at, away: move[0] };
 });
 
-/** The big cubes of the page: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). */
-const big = new Map(), again = () => { if (!document.hidden) for (const [el, d] of big) if (!el.isConnected) big.delete(el); else if (d.last && el.clientWidth) d.show(...d.last); };
+/** The cubes of the page, the small ones too, also on a screen that is hidden now: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). What is kept is forgotten: the phone may have emptied it too. */
+const drawings = new Map(), again = () => { for (const [el, d] of drawings) { if (d.kept) d.kept.key = null; if (!el.isConnected) drawings.delete(el); else if (!document.hidden && d.last) d.show(...d.last); } };
 const listen = () => { document.addEventListener('picturelost', again); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); };      // with the first cube: guide.js is also used without a page
 
 export class Drawing {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
-  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; if (!small) { listen(); big.set(canvas, this); } }
+  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; listen(); drawings.set(canvas, this); }
   size() {
-    const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
+    const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
     this.s = this.el.width / (this.small ? 5.5 : 10.44); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
   }
@@ -63,10 +63,15 @@ export class Drawing {
     if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); }
     const shown = id => (grey[id] ? 'grey' : cube.colours[id]);
     const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
-    const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.globalAlpha = 1; };
+    const layer = draw => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); };
     g.clearRect(0, 0, w, h);
-    if (!this.small) layer(() => floating(S, shown, turning ? [] : M), turning ? .3 : 1);          // the floating faces wait until the turn is over
-    layer(() => solid(S, shown, M, turning), 1);
+    if (!this.small) {                                                // the floating faces are drawn once and kept, only their outlines come anew; while a layer turns they wait, pale and without outlines
+      const key = [w, h, ...CELLS.map(shown)].join();
+      if (this.kept?.key !== key) { const el = this.kept?.el || document.createElement('canvas'); el.width = w; el.height = h; S.start(w, h, this.s, this.ox, this.oy); floating(S, shown); el.getContext('2d').drawImage(S.el, 0, 0, w, h, 0, 0, w, h); this.kept = { key: S.g.isContextLost() ? null : key, el }; }
+      g.globalAlpha = turning ? .3 : 1; g.drawImage(this.kept.el, 0, 0); g.globalAlpha = 1;
+      if (!turning && M.length) layer(() => outlines(S, M));
+    }
+    layer(() => solid(S, shown, M, turning));
     if (this.small) return;
     if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;

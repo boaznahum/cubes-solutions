@@ -48,12 +48,13 @@ from model import AXIS, corner  # noqa: E402
 
 LOOK = hashlib.sha1(open(R.__file__, "rb").read()).hexdigest()[:8]          # a change of real3d.py: everything anew
 SS = 2                                                      # drawn at twice the size, as render.py does
-PINK, WHITE, ORANGE = (194, 37, 92), (255, 255, 255), (240, 120, 0)
+PINK, WHITE, ORANGE, DEEP = (194, 37, 92), (255, 255, 255), (240, 120, 0), (214, 78, 0)
 PIECES = list(R.OUTLINES)
 SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
 PICTURES = {"turn.webp": "turn_render", "s1-order.webp": "step1_order",
             "s1-ready.webp": "step1_ready", "s1-turn.webp": "turn_and_twist", "s1-twist.webp": "turn_and_twist", "s2-goal.webp": "step2_pictures",
             "s2-three.webp": "step2_pictures", "s2-corner-1.webp": "step2_pictures", "s2-corner-2.webp": "step2_pictures",
+            "s2-moves.webp": "step2_moves", "s2-cycle.webp": "step2_moves",
             "s3-elevator.webp": "step3_pictures", "s3-round.webp": "step3_round", "s1-goal.webp": "step1_goal", "s3-goal.webp": "step3_goal",
             **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "short", "round")}}
 BW_PICTURES = {n: PICTURES[n] for n in PICTURES if n.startswith("sheet-")} | {"s1-order.webp": "step1_order"}
@@ -65,9 +66,11 @@ def grey_pieces(only):
     """The pieces that render.draw(only=...) shows grey."""
     if only is None:
         return ()
+    stars = [AXIS[c[5:]] for c in only if isinstance(c, str) and c.startswith("star ")]      # "star F": that one alone
+    only = [c for c in only if not (isinstance(c, str) and c.startswith("star "))]
     keep = FLAT.leaf_keys(only)
     names = [corner(c) for c in only if isinstance(c, str) and c not in ("stars", "corners")]
-    return tuple(q for q in PIECES if not (q[0] == "star" and "stars" in only
+    return tuple(q for q in PIECES if not (q[0] == "star" and ("stars" in only or q[1] in stars)
                                            or q[0] == "corner" and ("corners" in only or q[1] in names)
                                            or q[0] == "leaf" and q[1:] in keep))
 
@@ -183,7 +186,7 @@ def grown(mask, r):
 
 
 def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None, cube=False, size=640, axes=(),
-         turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=()):
+         turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), strong=False):
     """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
     axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", or "half" for the half click into the
     turning position. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
@@ -192,6 +195,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
     zoom = zoom or (0.155 if axes else 0.27)
     S = size * SS
+    u = max(1, S / 1400)                                     # lines grow with the picture
     pale = tuple(q for q in PIECES if R.side(q, fade) < 0) if fade else ()
     if twisting:
         pale = tuple(q for q in PIECES if q[0] == "star" or q[1] != corner(twisting[0]))
@@ -224,10 +228,10 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         for n, (q, _) in enumerate(SIDES):
             half[n + 1] = 1 if R.side(q, ax[0]) > 0 else -1
         h = half[ident]
-        a, b = grown(h > 0, 4), grown(h < 0, 4)             # the pieces don't touch: where both are near
+        a, b = grown(h > 0, round(4 * u)), grown(h < 0, round(4 * u))             # the pieces don't touch: where both are near
         cut = a & b
-        lay(grown(cut, 4), WHITE)
-        lay(grown(cut, 1), axis_ink(ax))
+        lay(grown(cut, round(4 * u)), WHITE)
+        lay(grown(cut, round(u)), axis_ink(ax))
     if outline:                                              # round the biggest visible part of each leaf's bigger side
         mask = np.zeros(ident.shape, bool)
         for c, f in FLAT.leaf_keys(outline):
@@ -235,18 +239,18 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             parts, k = label(ident == n)
             if k:
                 mask |= parts == 1 + int(np.argmax(np.bincount(parts.ravel())[1:]))
-        lay(grown(mask, 9) & ~mask, WHITE)
-        lay(grown(mask, 6) & ~mask, BLACK if BW else ORANGE)
+        lay(grown(mask, round((14 if strong else 9) * u)) & ~mask, WHITE)      # strong: seen also on a leaf, star and corner of one colour
+        lay(grown(mask, round((10 if strong else 6) * u)) & ~mask, BLACK if BW else DEEP if strong else ORANGE)
     d = ImageDraw.Draw(im)
 
     def stroke(pts, width, ink):
         pts = [project(q) for q in pts]
-        d.line(pts, fill=WHITE + (255,), width=width + 8, joint="curve")
-        d.line(pts, fill=ink + (255,), width=width, joint="curve")
+        d.line(pts, fill=WHITE + (255,), width=round((width + 8) * u), joint="curve")
+        d.line(pts, fill=ink + (255,), width=round(width * u), joint="curve")
 
     def head(tip, back, width, ink):
         (x, y), (bx, by) = project(tip), project(back)
-        n = math.hypot(x - bx, y - by) or 1.0
+        n = (math.hypot(x - bx, y - by) or 1.0) / u
         ux, uy = (x - bx) / n * width * 3.2, (y - by) / n * width * 3.2
         d.polygon([(x + ux, y + uy), (x - ux * 0.3 - uy * 0.75, y - uy * 0.3 + ux * 0.75),
                    (x - ux * 0.3 + uy * 0.75, y - uy * 0.3 - ux * 0.75)], fill=ink + (255,), outline=WHITE + (255,))
@@ -264,6 +268,10 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
                for t in np.linspace(-way / 2, way / 2 - 0.15, 40)]
         if abs(cam[2] @ k) < 0.2:                            # seen from the side it is a line: only its near half
             arc = [q for q in arc if (q - p * out) @ to_eye > 0.05]
+        if abs(cam[2] @ k) < 0.42:                           # and it lies across the corner, not in the air beside it
+            arc = [q - p * (out - ON_CORNER) for q in arc]
+            if abs(cam[2] @ k) >= 0.2:                       # a bent one is shorter: its tip stays off the leaves
+                arc = arc[2:-9]
         stroke(arc, width, ink)
         head(arc[-1], arc[-4], 9, ink)
 
@@ -282,6 +290,9 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
     back = Image.new("RGBA", im.size, tuple(bg) + (255,))
     back.alpha_composite(im)
     return back.convert("RGB")
+
+
+ON_CORNER = 0.78           # how far out along the corner's axis an arrow seen from the side lies; 1 is the corner's tip
 
 
 def axis_ink(ax):

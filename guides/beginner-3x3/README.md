@@ -16,13 +16,15 @@ A full beginner (layer-by-layer) guide for the 3x3, following Boaz's cubesolve b
 
 ## Realistic pictures
 
-The cubes in the pictures are Blender renders that look like Boaz's own 3x3 (his photos, 2026-12-22). After a change to `figures.py`, run this instead of it:
+The cubes in the pictures are Blender renders that look like Boaz's own GAN 3x3 (#185; his photos: `tools/beginner-3x3/photos/`). Shape and colours stand in one place, `look.json`; `tools/beginner-3x3/cube3d.py` draws it. After a change to `figures.py` or `look.json`, run this instead of `figures.py`:
 
-    pip install bpy pillow
-    python3 tools/beginner-3x3/real3d_guide.py            # all pictures, about 10 minutes
-    python3 tools/beginner-3x3/real3d_guide.py swap.svg   # only the named ones
+    pip install bpy pillow numpy scikit-image
+    python3 -B tools/beginner-3x3/real3d_guide.py --part 0/4   # and 1/4, 2/4, 3/4 side by side: all pictures
+    python3 -B tools/beginner-3x3/real3d_guide.py swap.svg     # only the named ones
 
-Running `figures.py` itself puts the flat pictures back. The top views (steps 4 and 5) are flat on purpose. To look at the result: `tools/beginner-3x3/shot.js` (pictures on one sheet) and `preview_page.py` (a copy of the guide to publish as a private page).
+Running `figures.py` itself puts the flat pictures back. The top views (steps 4 and 5) are flat on purpose; their colours come from `top_colours.py`. The outlines follow the shape of the pieces (`tile` in `figures.py`). To look at the result: `tools/beginner-3x3/shot.js` (pictures on one sheet) and `preview_page.py` (a copy of the guide to publish as a private page). Beside the photos: `look_sample.py`; the measured numbers: `look_measure.py`.
+
+The black cube with stickers that the pictures had until 2026-12-27 is `tools/beginner-3x3/black_cube.py`: the finished videos and the app's test photos still use it.
 
 ## The method (as in cubesolve, but for step 1)
 

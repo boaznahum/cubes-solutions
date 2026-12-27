@@ -27,8 +27,13 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `sledge.py`, `mitm.py`, `stars.py` | Earlier searches (the Skewb centre-swap text, meet-in-the-middle, star arrangements) |
 | `real3d.py` | The realistic cube in Blender: shapes, colours, poses, one picture. `python3 real3d.py` checks its shapes and all 16 turns against `model.py` |
 | `real3d_guide.py` | Draws the guide's pictures with it, and the black-and-white line drawings (`--bw`) |
+| `photo_drawn.py` | Draws the puzzle of one of Boaz's photos from the model: the same position, the same view, the same rings. It reads the photo's colours by program and compares them with the model |
+| `photo_unsettled.py` | For it: a sheet of the narrow leaf sides that it could not read, to choose a pixel for `SPOTS` |
 | `gap_look.py`, `close_look.py` | Look for light through the gaps, and at single spots close by |
 | `check_all.sh`, `look.cjs` | All checks before a push at the same time; pictures of the page and PDFs of both sheets to look at |
+| `figures_look.cjs` | Every figure by its number, one picture each: phone 320 (light, dark) and desktop; sizes, and what is missing or sticks out |
+| `figures_sheet.py`, `part_look.cjs` | Many of those pictures on one sheet; one part of the page at one width, and what sticks out there |
+| `photos_look.py` | The cut-out photos on one sheet, or (`--lines`) each photo with its traced outline |
 | `video/moves.py`, `video/clip.py` | The clips: every sequence as a list of steps, checked against `model.py`, and the camera. The app's sequences come from `moves.py` |
 | `video/check_clip.py` | A finished clip against its script and the stills: every still at its place, the texts, jumps, the border |
 | `video/check_shape.sh`, `video/through.py` | After a new shape: does a piece go through another one in a move, and the stills to look at |

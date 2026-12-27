@@ -6,7 +6,7 @@ const { open, ready, next } = require('./site.cjs');
   const see = p => p.evaluate(() => { const l = [...document.querySelectorAll('#title span')]; return { at: JSON.parse(localStorage.getItem('2x2')).at, moves: l.length, now: l.findIndex(e => e.className === 'now') }; });
   const tap = (p, ms) => p.evaluate(ms => { document.getElementById('next').click(); return new Promise(r => setTimeout(r, ms)); }, ms), until = (p, f, a) => p.waitForFunction(f, a, { timeout: 3000, polling: 20 }).then(() => true, () => false);
   for (const way of ['beginner', 'advanced']) {                                                                       // one after the other: the times count
-    const p = await site.page(); await ready(p, 5); await p.click('#sound'); if (way === 'advanced') await p.click('[data-way=advanced]');
+    const p = await site.page(); await ready(p, 7); await p.click('#sound'); if (way === 'advanced') await p.click('[data-way=advanced]');
     for (let k = 0; k < 90 && (await see(p)).moves < 3; k++) await next(p);                                                   // the first page with a row of moves
     const s = await see(p); await tap(p, 60);                                                                       // the first tap: the first move begins, also in the middle of a sentence
     // each more tap: one move on, on this page (the moves together) or on the next one (a page for each move), at once; after the last move another page

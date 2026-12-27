@@ -36,7 +36,7 @@ def broken():
     missed = 0
     for file, old, new, what in CHANGES:
         with tempfile.TemporaryDirectory() as top:
-            for d in ("apps/polaris-cube/src", "apps/polaris-cube/build", "apps/polaris-cube/test", "tools/polaris-cube", "guides/polaris-cube"):
+            for d in ("apps/polaris-cube/src", "apps/polaris-cube/build", "apps/polaris-cube/test", "apps/shared", "tools/polaris-cube", "guides/polaris-cube"):
                 shutil.copytree(os.path.join(ROOT, d), os.path.join(top, d), ignore=lambda _, names: [n for n in names if n.endswith((".jpg", ".png", ".webp", ".svg", ".html"))])
             shutil.copy(os.path.join(ROOT, "apps/polaris-cube/package.json"), os.path.join(top, "apps/polaris-cube"))
             if what == CHANGES[0][3]:      # first the copy as it is: it must be right

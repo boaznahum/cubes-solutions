@@ -35,7 +35,9 @@ mine() {    # my role: by the session; on the computer at home, where a session 
 }
 write() {   # ID STATE SESSION
   local id=$1 state=$2 who=$3
-  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; }
+  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; [ -z "$effort" ] || printf 'effort: %s\n' "$effort"; }
+  # the effort level of the session, for the page "Cube sessions": each one can read only its own (Boaz, 2026-12-27)
+  local effort=; [ "$who" = "$session" ] && effort=$CLAUDE_EFFORT
   title=$(field title) talks=$(field talk); put "roles/$id.md" "Role $id: $state" text > /dev/null
 }
 list() {
@@ -103,6 +105,7 @@ take|be)
   ;;
 listen)
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
+  [ -z "$CLAUDE_EFFORT" ] || [ "$CLAUDE_EFFORT" = "$(field effort)" ] || write "$id" "$(field state)" "$(field session)"   # it was changed
   for _ in $(seq 220); do
     some=
     for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue

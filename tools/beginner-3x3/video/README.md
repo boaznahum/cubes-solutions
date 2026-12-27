@@ -8,7 +8,7 @@ The videos of the guide `guides/beginner-3x3/`, made as the bandaged 5x5 ones (`
    2/4, 3/4 at the same time), then `python3 make.py part1-story.txt --real CUBES_DIR --half` writes `part1-story-real.mp4`.
    Same script, voice and timing.
 
-Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the voice downloads about 120 MB from npm once).
+Needs `pip install pillow numpy onnxruntime bpy` (and `scikit-image` for `nets.py`), `ffmpeg`, node and npm (the voice downloads about 120 MB from npm once).
 
 | Command | What it does |
 |---|---|
@@ -36,11 +36,14 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `solve-v2.txt` | written and checked by `solve_v2.py`: the same solve with the guide's white cross of today: another scramble, the same cube after step 1, so steps 2 to 6 are the same turns |
 | `sample-step1.txt` | the sample of the new videos: "White and green" of step 1, with shadow faces and turns; its cubes are used again in step 1 |
 | `make.py` | script to video |
-| `realistic.py` | the Blender cube of the guide's pictures (`../real3d_guide.py`), with turning layers |
+| `realistic.py` | Boaz's GAN cube as in the guide's pictures (`../cube3d.py`, `look.json`; until 2026-12-27 `../black_cube.py`), with turning layers |
+| `nets.py`, `nets.npz` | the shapes of its pieces, ready made, so that the drawing computer needs no scikit-image; run `nets.py` after a change of `look.json` or `../cube3d.py` |
 | `voice.py` | the voice (the same file as the 5x5's) |
 | `check.py` | checks: every turn ends as the cube after it; the realistic cube shows the right colours; a sheet of a finished video |
 | `check_finished.py` | the finished videos: flicker, sound to the end, loudness, every sentence at its subtitle, and the joins of the full video |
-| `stills.py` | every scene of a script on sheets, in seconds, without voice: look before making the video |
+| `check_table.py` | the shadow under the cube comes and goes softly, in all scripts; seconds, before the drawing |
+| `stills.py` | every scene of a script on sheets, in seconds, without voice: look before making the video; `--real CUBES_DIR 5 12+20`: some of them with the realistic cube |
+| `turn_frames.py` | five frames of a turn with a floating face, also as another checkout draws them, to compare |
 | `new_pictures.py` | how many new cube pictures a corrected script needs |
 | `drawn_already.py` | how many realistic cubes the new scripts need that the finished videos don't have: look before ordering the drawing |
 | `full.py` | joins the seven finished parts into the full video, with a chapter for each |
@@ -87,6 +90,10 @@ The 3x3 needs about 3 to 5 minutes a part there.
   YouTube; then `tools/drive_videos.py` gets the new names.
   The Hebrew sound: `bash he_all.sh OUT PART-v2 ...`, then `files_for_drive.py`. The moves alone, without speaking: a copy without the
   `voice` line, `python3 make.py COPY --check`.
+- **With the GAN cube** (from 2026-12-27, #110): the same scripts, voices and times, drawn again by `realistic.py`; English only, in Drive in
+  `3x3/Temp, not for YouTube/3x3 GAN`. The Hebrew ones are still the black cube and wait for Boaz's review. **All black ones have a fault that
+  the new ones don't:** in part 3 at 198.77 s, and there in the full video, the shadow under the cube flashes for one frame. Joining the Hebrew ones
+  again with the new pictures takes it away.
 
 Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
 not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. The tools, scripts and texts are on `main`; the
