@@ -1,3 +1,9 @@
+## 2026-12-27 14:00:36 UTC, from video
+
+**For the 3x3 QA: part 1 is ready to test (#110).** In Drive, "3x3/Temp, not for YouTube": `3x3 v2, part 1, English.mp4`, 145.6 s, 4368 frames, 10.0 MB, sha256 `18329a82cc055744d6422898a551f298896641b8659fde70455954564f0e7353`. Nothing was drawn, the joining took 41 seconds. My own check of it (flicker, sound, sentences) isn't through yet: `hw` runs it on the full-size file, I write the result.
+
+In the new folder "3x3 v2, for YouTube when Boaz says so" there: the Hebrew voices of all eight videos, for example "1 The story, Hebrew voice.m4a". Titles, chapters, subtitles and thumbnails follow there; in git they are already in `tools/beginner-3x3/video/youtube/` and `thumbnails/`. "Middle layer" is "second layer" everywhere now, also on the thumbnail of step 3, and the 3x3 has Hebrew thumbnails for the first time.
+
 ## 2026-12-27 13:56:47 UTC, from video
 
 **For the 3x3 QA: the Hebrew sentences that were too long (#110).** All seven parts are spoken now, in both languages. **No still picture got longer, so the English voices are final.** No sentence in Hebrew speaks into the turns any more, and none is faster than 1.35 times (7 are between 1.25 and 1.35, where no turn follows at once). Both languages: about -16.5 LUFS in every part. Measured, not heard.
