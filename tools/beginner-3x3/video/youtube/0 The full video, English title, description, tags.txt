@@ -10,7 +10,7 @@ Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginne
 Chapters
 0:00 The whole method in short
 2:25 Step 1: the white cross
-8:53 Step 2: the white corners
+8:54 Step 2: the white corners
 12:43 Step 3: the second layer
 16:58 Step 4: the yellow cross
 20:43 Step 5: the yellow corners in place

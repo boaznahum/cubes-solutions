@@ -23,7 +23,7 @@ W, H, FPS, RATE = 320, 180, 30, 16000
 
 
 def frames(path):
-    p = subprocess.Popen([FFMPEG, "-v", "error", "-i", path, "-an", "-vf", f"scale={W}:{H}:flags=area,format=gray", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    p = subprocess.Popen([FFMPEG, "-v", "error", "-i", path, "-an", "-fps_mode", "passthrough", "-vf", f"scale={W}:{H}:flags=area,format=gray", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
     while len(b := p.stdout.read(W * H)) == W * H:
         yield np.frombuffer(b, np.uint8).astype(np.int16)
     assert p.wait() == 0, path

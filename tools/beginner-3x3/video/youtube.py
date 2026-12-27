@@ -45,7 +45,8 @@ GUIDE = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print
 
 
 def clock(t):
-    return f"{int(t) // 60}:{int(t) % 60:02}"
+    t = int(t + 0.01)                                         # 533.9999 is 8:54
+    return f"{t // 60}:{t % 60:02}"
 
 
 def stamp(t):

@@ -17,7 +17,7 @@ Chapters
 1:57 Only a dot
 2:24 Two edges must change places
 2:50 The back edge is on the left
-3:09 The back edge is in front
+3:10 The back edge is in front
 
 The other videos in this series
 Video 1: the whole solution in short
