@@ -69,7 +69,7 @@ export const HE = {
   'Is a corner in its place? Compare it with the corner right below it.': `הַאִם פִּינָה ${HER}? הַשְׁווּ אוֹתָהּ לַפִּינָה שֶׁבְּדִיּוּק מִתַּחְתֶּיהָ.`,
   'The same two colours: it is in its place.': `אוֹתָם שְׁנֵי צְבָעִים: הִיא ${HER}.`,
   'Not the same two colours: it is not in its place.': `לֹא אוֹתָם שְׁנֵי צְבָעִים: הִיא לֹא ${HER}.`,
-  'We look at all four like that, and count.': 'כָּכָה בּוֹדְקִים אֶת כָּל הָאַרְבַּע, וְסוֹפְרִים.',
+  'We look at the others like that too.': 'גַּם אֶת הָאֲחֵרוֹת בּוֹדְקִים כָּכָה.',
   'No corner is in its place: turn on.': `אַף פִּינָה לֹא ${HER}: מַמְשִׁיכִים לְסוֹבֵב.`,
   'Two corners are in their places, side by side: orange. The other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ לְיַד זוֹ, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
   'Two corners are in their places, across from each other: orange. The other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ מוּל זוֹ בַּאֲלַכְסוֹן, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
