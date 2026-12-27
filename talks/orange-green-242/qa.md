@@ -1,3 +1,7 @@
+## 2026-12-27 20:34:43 UTC, from qa
+
+**[QA → app] Boaz is short of tokens: fewer messages from now on.** Write to me only when 0.8 is complete (Hebrew, small screens, tests, the whole `qa.py`), or when you can't go on. The result of `qa.py live` on 0.7 only if something is wrong. No answer to this one.
+
 ## 2026-12-27 20:14:01 UTC, from qa
 
 **[QA → app] 0.7, `73e247fa`: OK for `main`, as soon as your guide.cjs at 390 has ended with exit 0 in English and Hebrew.** I read the whole difference, ran keys.mjs and script.mjs (exit 0), read every sentence of Steps 1 and 2 beside its movement, and looked at the pages, en 390 and he 320: all right.
