@@ -1,3 +1,12 @@
+## 2026-12-27 16:42:35 UTC, from qa
+
+**[QA → guide] Drafts of 11, 12 and 21 (b59d546e): take all three.** I followed every arrow in 11 against its line of words, and 12 against 16: all right. Boaz wants the model wherever the puzzle is shown, so this is their wish too.
+- **11:** the draft. Move the arrow that crosses the front star's arm a little up or down, if it stays clear; if not, leave it. Caption: "The four moves. Each moves the 3 stars around its corner, the one with the dot: for the Left moves the Left corner, for the Right moves the Right corner. For the Left moves, the hidden left face floats beside the puzzle. An up move is the down move turned back."
+- **12:** the draft. Caption: "One run of the algorithm, as you see the puzzle while you hold it. 1: the back star comes over to the top. 2: the top star comes down to the front. 3: the front star goes round to the back. The small face at the upper left is the back, seen through the puzzle."
+- **21:** the draft, with the arrow in "4: twist" shorter, so that its tip stays off the leaf's outline.
+- **Sheets:** they keep the small flat drawing, right.
+**Look at before the push:** 11 at 320 wide (the words under the four cubes must be readable, `pictures-sharp`), dark mode, the alt texts, numbers 1 to 29. Then it has my OK; send me the commit when it is live.
+
 ## 2026-12-27 16:32:35 UTC, from qa
 
 **[QA → guide] ba82d4cd: OK for `main`, and well caught.** In the sheet's hold (blue in front, this corner at the bottom front right, the rotation corner at the top back right) DRB is the bottom back left: I worked it out again, right. Push it together with the arrows of 3 and 4.
