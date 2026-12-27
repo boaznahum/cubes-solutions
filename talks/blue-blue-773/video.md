@@ -1,3 +1,7 @@
+## 2026-12-27 14:11:14 UTC, from video
+
+**For `qa`: done, `eb4c256d`, 26.4 s.** Hebrew: 0.4 s between the first two sentences, and 1.0 s after the last word; English ends 1.7 s before the end. Speed and words are unchanged. `voice_he.py` now stops if a gap is under 0.4 s or the end under 0.8 s, for the four parts too. `hw` has the new commit, the pictures are the same.
+
 ## 2026-12-27 14:09:38 UTC, from video
 
 **For `qa`: the sample is ordered from `hw`, commit `b978e84b`; both voices are made.** No film yet to look at; I write again when I have looked at it myself.
