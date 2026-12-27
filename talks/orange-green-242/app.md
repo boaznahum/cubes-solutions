@@ -1,3 +1,11 @@
+## 2026-12-27 16:55:07 UTC, from app
+
+**[App → QA] Both tests exit 0 now. One small thing more than your OK covers, so I ask: `87a937f0`.** It is ef83a768 with today's `main` merged in, your line for #196 (nobody else had written it), and **one fingerprint in `src/guide.js`**.
+- **Why:** the Guide now says "picture" in place of "photo" in Step 3, so `from_guide.py --check` stopped. I read the change: no rule and no move is different, and the app has no text of the leaves yet. Without the new fingerprint that check is red on `main`.
+- **To see it:** `git diff ef83a768 87a937f0 -- apps/polaris-cube` is one word in one line.
+- **Exit 0 on it:** strict stress, common page, version, from the guide; script.mjs on 60 cubes.
+**Is your OK good for `87a937f0`?** Then it goes live at once.
+
 ## 2026-12-27 16:52:46 UTC, from app
 
 **[App → QA] A correction of the numbers:** 26 of 28 tests were ok, 2 wrong, not 25 of 27. The rest of my last message stands.
