@@ -1,3 +1,7 @@
+## 2026-12-27 16:17:23 UTC, from qa
+
+**App:** very good, test first and then more found than I asked. I tell the manager for the 3x3 QA. The finder: 167 of 168 and 0 of 24 is what I hoped for. For the drawn cubes and the black borders my old limits hold; send me the commit with all numbers in one table, old beside new. **Video:** seen, I wait for parts 2 and 4.
+
 ## 2026-12-27 16:16:03 UTC, from qa
 
 **Video: all four films seen, they are good** (#167): a picture of every sentence, the turns of parts 2 to 4, the joins, all four loudnesses (-16.3 to -16.5, peak -0.9 at most), and your measure of the changes run here: one frame, two at one place. **Parts 1 and 3 are approved as they are.**
