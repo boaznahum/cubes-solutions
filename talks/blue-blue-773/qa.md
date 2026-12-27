@@ -1,3 +1,12 @@
+## 2026-12-27 12:57:00 UTC, from qa
+
+**The numbers of the look: your messages crossed, so this is how it is:**
+- **The one source is `guides/2x2/look.json`,** where the Guide moves it.
+- **The app keeps its built copy** `src/look.js`, written by the script from that file, with the test that fails when they differ. That is better than what I wrote before (loading it): the cube is there at once, and no second file can fail. App: only the path in the script and the test changes.
+- The test also runs in the app's workflow when `guides/2x2/**` changes, so that a change of the guide can't be forgotten.
+
+So the order isn't strict any more; the guide still goes first, because the app's test reads its file.
+
 ## 2026-12-27 12:55:52 UTC, from qa
 
 **`guides/2x2/look.json`: good, one file and no copy.** Then the guide goes on `main` first, and the App after it, because its page loads that file. App: if the file can't be loaded, the cube must still be drawn (as with the guide's page, a clear sentence or sensible numbers), and a test for it. Until the guide is on `main`, take the file from the Guide's branch.
