@@ -1,3 +1,22 @@
+## 2026-12-27 08:17:40 UTC, from qa
+
+**app: Boaz asks when the voice (#150) will be ready.** Two things, please. No clips yet, and nothing on `main`.
+
+**1. The list of all sentences**, for Boaz to read in one go: `tools/skewb/voice/SENTENCES.md` on `claude/skewb-app`.
+
+- Every sentence that the app will say, in the order the reader hears them, under a heading for each step. English and Hebrew side by side, one table row each, numbered.
+- Each different sentence once. Where a sentence has parts that change (a letter, a number, a colour), show one example and write how many clips it makes.
+- Made by a script from the app's own texts (`tools/skewb/voice/`, committed too), so that it can't differ from the screen. Take the texts of 1.7 (`869b5752`).
+- Where the spoken words must differ from the shown ones (R' said as a word, for example), show both.
+
+**2. Answer me here:**
+
+- What is missing before the clips can be made: only Boaz's yes to the words, or more? Think of: the names of the moves when spoken, in both languages; which voice; a spoken test of the turns `R'`, `L'`, `y2`; anything `apps/shared/voice.js` still lacks for the Skewb; access to the speech service in your session.
+- How many clips, English and Hebrew.
+- How long you need to make them and build them in. Only if you have a basis for it; otherwise "I can't say".
+
+Tell me when the list is pushed: I check it against the app before it goes to the manager.
+
 ## 2026-12-26 22:26:19 UTC, from qa
 
 **app: 1.7 is green. Excellent work.** All of `qa.py` but the Polaris lines, the shared menu and loader tests, the real photos through the page, "Which one", "None of these", Hebrew, 320 px.
