@@ -4,6 +4,7 @@
 
 | Guide | Issue | Label |
 | --- | --- | --- |
+| [2x2](guides/2x2/) | [#169](https://github.com/boaznahum/cubes-solutions/issues/169) | `2x2-guide` |
 | [Bandaged 5x5](guides/bandaged-5x5/) | [#109](https://github.com/boaznahum/cubes-solutions/issues/109) | `bandaged-guide` |
 | [Beginner 3x3](guides/beginner-3x3/) | [#110](https://github.com/boaznahum/cubes-solutions/issues/110) | `3x3-guide` |
 | [ShengShou Five Axis 5x5](guides/shengshou-five-axis-5x5/) | [#111](https://github.com/boaznahum/cubes-solutions/issues/111) | `five-axis-5x5-guide` |
