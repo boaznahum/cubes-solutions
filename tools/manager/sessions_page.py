@@ -29,7 +29,7 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 ROWS = {
     "3x3": [
         ("work", "The guide with your GAN is live and tested. Now tests app 1.16 with the same cube.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
-        ("wait", "The guide with your GAN is live. Finished, is being closed.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
+        ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("work", "1.16 with the look of your GAN is in tests. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
         ("closed", "The English videos are finished. The Hebrew waits for your review.", ""),
     ],

@@ -17,7 +17,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-*Question.* **[Manager]** The weekly limit (Boaz sent the line of the app, 15:57 UTC: 51 % used, new week Friday 1 January, 21:00 Boaz's time). At this pace it is full about Tuesday, 29 December, midday. Suggested, from Boaz's own words "if I reach the limit let's choose only two cubes to work on": the 2x2 and Polaris go on; the 3x3 stops when the guide with the GAN is live and tested, and the App saves what it has; the manager looks at the sessions every 30 minutes instead of 10 (Refresh works as before). After a yes: tell the 3x3 QA, change the clock, the page.
+*Question.* **[Manager]** The weekly limit (Boaz sent the line of the app, 15:57 UTC: 51 % used, new week Friday 1 January, 21:00 Boaz's time). At this pace it is full about Tuesday, 29 December, midday. Suggested, from Boaz's own words "if I reach the limit let's choose only two cubes to work on": the 2x2 and Polaris go on; the 3x3 stops when the guide with the GAN is live and tested, and the App saves what it has; the manager looks at the sessions every 30 minutes instead of 10 (Refresh works as before). After a yes: tell the 3x3 QA, change the clock, the page. **Asked first, alone (15:59 UTC): only the 30 minutes.** By the estimates the manager's own chat uses about half of all (its chat is long, every look reads it again), more than the 3x3.
 
 ## The queue: answers, notifications, questions, tasks
 
