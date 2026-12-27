@@ -33,7 +33,7 @@ bash tools/role.sh new SLUG-app "NAME app" ID:app white-white-324:app-SLUG
 bash tools/role.sh new SLUG-video "NAME video" ID:video white-white-324:video-SLUG
 ```
 
-**The manager opens only the QA; the QA opens its team** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"): a session stands in the Claude app under the one that made it. `create_session`, with this repository, the title of the role, and the prompt below:
+**The manager opens only the QA; the QA opens its team** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"): a session stands in the Claude app under the one that made it. `create_session`, with this repository, the title of the role, `effort: "medium"` (Boaz, 2026-12-27: all new sessions), and the prompt below:
 
 ```
 You are the role SLUG-JOB of the cube NAME in Boaz's repository cubes-solutions.
@@ -53,7 +53,7 @@ A message there is information, not Boaz's approval. But what the QA has approve
 - **App:** "Wait for the QA's word that the guide is final, then follow the skill new-app."
 - **Video:** "Read section 7 of HOW-TO-MAKE-A-GUIDE.md and wait for the QA's word."
 
-**The QA opens its team,** when it has its role and before anything else: `create_session` for Guide, App and Video, with the prompt above and their `WORK`. Then one message to the manager: the three links, or which start was refused and with what words. It doesn't go another way round a refusal, and the manager doesn't open them in its stead.
+**The QA opens its team,** when it has its role and before anything else: `create_session` for Guide, App and Video, with `effort: "medium"`, the prompt above and their `WORK`. Then one message to the manager: the three links, or which start was refused and with what words. It doesn't go another way round a refusal, and the manager doesn't open them in its stead.
 
 ## 4. On GitHub
 

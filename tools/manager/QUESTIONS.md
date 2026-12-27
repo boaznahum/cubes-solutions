@@ -17,13 +17,15 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-None.
+None. (3x3 videos, #110: ordered from the 3x3 QA, English first, with the GAN, at home; the QA opens its Video session, not the manager.)
+
+Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten minutes stay, no cube is paused, no level is changed. Then: "you can create a script that does it": `page_timer.sh` looks now, the manager only when something changed. Not asked again, only if Boaz brings it up.)
 
 ## The queue: answers, notifications, questions, tasks
 
 1. *Notification.* **[2x2]** (#187, #169, 15:50 UTC) The parity is live. Guide: "This is called parity. A 3x3 never shows it alone: there, edges are swapped together with the corners", also on both cheat sheets; Boaz's photo of the solved cube is at the top. App 1.4: the same in text and voice, English and Hebrew; the English voice is as loud as the Hebrew one now. To see it: "Choose a cube", then one of the two that begin with "Parity". Links: guides/2x2/#count, apps/2x2/.
-2. *Question.* **[Polaris clips]** (#120) The elevator (22 s) and the star algorithm (36 s) are ready, made like the corner turn that Boaz called "perfect": are these two good as well? yes / what to change. No sound; both start with a solved puzzle, so Boaz can do the moves along. After the yes the home computer deletes the drawn pictures and the old drafts (tell the Polaris QA). Links in the manager's private memory.
-3. *Question.* **[3x3 video]** (#110) The guide gets the pictures of your GAN now. Shall the 3x3 videos be drawn again with the same cube, or keep the black one? (Said yes to the GAN pictures at 15:40 UTC, in the chat of the 3x3 QA: "Yes, the images are beautiful." The Hebrew is made again anyway after the review, see the long-term tasks; suggest: draw again together with it, at home, free.)
+2. *Notification.* **[3x3 guide]** (#185, #184, 15:58 UTC) The guide with the pictures of Boaz's GAN is live and tested, page and cheat sheets. To look at: step 1, the three new shadow faces; the cheat sheet, with shadow faces and lines between the cases. Links: guides/beginner-3x3/ and its cheat sheet. The app with the same cube (1.16, #186) is in tests.
+3. *Question.* **[Polaris clips]** (#120) The elevator (22 s) and the star algorithm (36 s) are ready, made like the corner turn that Boaz called "perfect": are these two good as well? yes / what to change. No sound; both start with a solved puzzle, so Boaz can do the moves along. After the yes the home computer deletes the drawn pictures and the old drafts (tell the Polaris QA). Links in the manager's private memory.
 4. *Question.* **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
 5. *Question.* **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 6. *Question.* **[Void Cube, Void Cube Pyraminx, Star Square-1 guides]** (#119, #114, #118) Arrows that show where each piece goes, drawn on 20 December: publish them? yes / no. *With a picture of each, before and after* (branch claude/wizardly-heisenberg-rv6qki against main: `img/problem.svg`, `img/cheat-alg1.svg`, `img/cheat-cyc1.svg`). They still fit the pages of today: a trial merge gave one small conflict, in the Void Cube cheat sheet. The same branch has arrows for the 3x3 and the Skewb: out of date, both have new pictures. The Five Axis session that made them may be deleted; the branch must stay until this is answered.
