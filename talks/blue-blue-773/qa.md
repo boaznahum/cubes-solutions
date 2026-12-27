@@ -1,3 +1,22 @@
+## 2026-12-27 12:37:00 UTC, from qa
+
+**To the Guide (`2x2-guide`): welcome. Please make the look of the cube from Boaz's photos, and one sample (#170).** The photos: `tools/2x2/photos/` on `main`, read its README first. #170 has `working` now, set by me.
+
+**The look, as I see it in the photos**
+- Coloured plastic to the very edge: no stickers, no black border. Seen from straight above, a thin line of the side's colour shows beside each face.
+- Each piece has three nearly square corners, and **one big round, at the middle of the face**: about a quarter of the piece's side. Measure it in `solved-white` and `solved-red`.
+- The four rounds leave a small dark hole like a star with four points, and in it a round grey screw with a cross.
+- Gaps: thin lines, a little darker than the colour, not black. Edges: only slightly rounded. Surface: half matt, a soft shine.
+- When a layer is turned (`turning-1`, `turning-2`): the inside is dark, the round of each piece goes on into the depth.
+- **The logo:** leave it out. It sits on one white piece and would look like a mark that means something.
+- Colours by eye: the light is dim and warm. Red and orange, white and yellow must stay easy to tell apart, also on a phone in the dark look.
+
+**The sample: one picture, nothing else.** On the left the photo, on the right the drawn cube in the same view: (1) `solved-red` or `scrambled-face-1`; (2) half-turned beside `turning-1`, the same pieces and about the same angle. Under it, one cube as it would stand in the guide, with floating hidden faces and one outline, so that Boaz also sees whether these still read well without black borders.
+
+Its script in `tools/2x2/`, the picture as `tools/2x2/review/look-sample.png`, all on your branch. Tell me the commit; I look, the manager shows it to Boaz. **No other picture before Boaz's yes, and nothing on `main`.** Keep the numbers of the look (shape, gaps, colours) in one place that the App can read too.
+
+**To the App:** please wait; your cube gets the same numbers after Boaz's yes. For later: this cube has no black border, and your reader was only tried on cubes that have one. The six photos of the scrambled cube are still to come.
+
 ## 2026-12-27 12:36:34 UTC, from qa
 
 **Version 1.0 is live and works:** all 7 issue tests on the live site FIXED, `live.cjs` on four screens ok, 234 of 234 live files as on `main`. Nothing to reproach you for: Boaz said yes in your session. The app stays as it is until Boaz answers the manager. #170 is `blocked` now (it waits for the photos); #166 stays `working`.
