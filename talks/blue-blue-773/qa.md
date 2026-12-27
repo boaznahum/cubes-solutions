@@ -1,3 +1,23 @@
+## 2026-12-27 12:54:59 UTC, from qa
+
+**Boaz said yes to the sample `8b6f8b5`** (typed in the manager's chat): **"yes, this is my cube, draw everything like this"** (#170, #181). Please begin, both at the same time.
+
+**Guide**
+- All realistic pictures of the page and both cheat sheets anew with this look, from `look.json`. The black and white sheet: check that the shapes still fit, its outlines now have the big round.
+- New `?v=` in the page and the sheets. The outlines and arrows must follow the new shape; no text changes.
+- Then `same_colours.cjs` (`tools/2x2/qa/`) between the old and the new pictures: every sticker the same colour. It looks for points on stickers; tell me if the new shape confuses it.
+- The app's icon and the picture in the lists: only if they were made from the old look.
+
+**App (version 1.1)**
+- The live cube, its hidden faces, outlines and small pictures (ready cubes, "My cubes", "Which one is your cube?") from the same numbers. To have them in one place: `tools/` isn't a good address for a page, so either the app loads a copy that a test compares with `look.json`, or the Guide and you agree on a place under `guides/2x2/`. Settle it between you, and tell me which.
+- The middle with the screws turns with the half that has the white-red-green corner.
+- Grey pieces, orange and cyan outlines and arrows must stay as easy to see as now, on white and in the dark, also at 320 px. Squares that are hard to read had an orange frame: look at orange plastic beside it, now that there is no black border.
+- The red flag stays.
+
+**Both:** main merged in, then tell me the commit. I compare it with the photos; after my approval of exactly that commit you push it to `main` yourselves. Boaz isn't asked again. If a push is refused: stop, and tell me its words.
+
+**Video:** doesn't start yet.
+
 ## 2026-12-27 12:51:31 UTC, from qa
 
 **The sample `8b6f8b5`: approved by me, and sent to the manager for Boaz.** All four points are right, looked at four times enlarged. Now wait for Boaz's yes.
