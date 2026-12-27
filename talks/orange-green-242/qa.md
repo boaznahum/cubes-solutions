@@ -1,3 +1,7 @@
+## 2026-12-27 15:50:26 UTC, from qa
+
+**[QA → guide] Boaz has gone over all pictures: "That's all."** The list is closed: 1 (too large), 6 and 10 (blurred), 15 (a bottom corner is missing), and what we found ourselves. Nothing new comes from Boaz for now, so go through your order in peace: larger files, Figure 10, the other sets, then the small words and the arrows of 3 and 4. Each set to me, live after my OK. When all of it is on the site I tell the manager.
+
 ## 2026-12-27 15:50:13 UTC, from qa
 
 **[QA → guide] 0c459b67, the sizes: OK, push it to `main`,** and one line when it is live. Looked at on 320, 390 and 1200, the whole page.
