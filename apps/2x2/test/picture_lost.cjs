@@ -15,7 +15,7 @@ const points = sel => { let n = 0, sum = 0; for (const c of document.querySelect
   const { url, close } = await open(process.argv[2]), b = await chromium.launch(); let wrong = 0;
   const ok = (yes, what) => { if (!yes) wrong++; console.log(`${yes ? 'ok' : 'WRONG'}: ${what}`); };
   const page = async () => { const p = await (await b.newContext({ viewport: { width: 390, height: 664 } })).newPage(); await p.addInitScript(spy); p.on('pageerror', e => ok(false, 'an error: ' + e.message)); await p.goto(url); await p.click('#choose'); await p.waitForSelector('#list canvas'); return p; };
-  const start = async p => { await p.locator('#list button').nth(6).click(); await p.waitForSelector('#guide:not([hidden])'); return p; };
+  const start = async p => { await p.locator('#list button').nth(8).click(); await p.waitForSelector('#guide:not([hidden])'); return p; };
   const over = p => p.waitForFunction(() => document.getElementById('pause').getAttribute('aria-label') === 'Repeat', null, { timeout: 40000 }), cube = p => p.evaluate(points, '#cube');
   /** The same way through the app each time: to the page with the first turns, and its end */
   const way = async (p, during = async () => {}, before = async () => {}) => { await start(p); await over(p); await before(p); for (let k = 0; k < 3; k++) { await p.click('#next'); if (k === 2) await during(p); await over(p); } return cube(p); };

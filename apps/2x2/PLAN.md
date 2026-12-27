@@ -1,6 +1,6 @@
 # The 2x2 app: the plan
 
-Stages: 1 the solution (#172), 2 the guiding with ready cubes (#173), 3 photos (#174), 4 the voice (#175), 5 on the site (#176), 6 Hebrew (#177). The whole: #166. Copied from `../beginner-3x3`, same names of files and ids. The guide: `guides/2x2/`, with its Step 2 of 2026-12-27 (Boaz): what the reader sees, none, one or two corners in their places, says what to do.
+Stages: 1 the solution (#172), 2 the guiding with ready cubes (#173), 3 photos (#174), 4 the voice (#175), 5 on the site (#176), 6 Hebrew (#177). The whole: #166. Copied from `../beginner-3x3`, same names of files and ids. The guide: `guides/2x2/`, with its Step 2 of 2026-12-27 (Boaz, #197): one corner in its place, held at the front right; then the other three are counted.
 
 ## Where the guide leaves a choice
 
@@ -9,8 +9,8 @@ Stages: 1 the solution (#172), 2 the guiding with ready cubes (#173), 3 photos (
 | 1 | Step 1a: any corner with white | **the one that begins the longest row of white corners that fit together already** (1 cube in 5 has such a row). No two fit: a corner with white on top already, the front left one first, then round with `y`; none on top: the first white one at the front, then on the right, back, left, bottom |
 | 2 | Step 1b: the next corner | fixed by the guide: white and the front colour of the done corner |
 | 3 | "turn `D` (or `U`, `y`) until ..." | the shorter way: `U'`, not `U` three times. Only Step 3 always uses `U'`, as the guide says |
-| 4 | Step 2: turn the top and count again | one `U` at a time, counted after each. Not the shorter way: the reader looks for it |
-| 5 | Step 2, two across from each other: any side may be in front | as the cube is held now |
+| 4 | Step 2: turn `U` until a corner is in its place | the least turn of `U` that does it (`U` or `U'` before `U2`), then of these corners the one with the least turn of the cube: front right, beside it, across. Advanced looks for two: one `U` at a time, counted after each |
+| 5 | Advanced, two across from each other: any side may be in front | as the cube is held now |
 | 6 | Step 3: "then turn `U` until the sides match" | the shorter way |
 | 7 | a step that is done already | skipped, and the first words say so |
 
@@ -18,7 +18,7 @@ Choice 1 in numbers (`tools/2x2/app/first_corner.py`, 900 random cubes, turns of
 
 **What the app must say, from the QA (2026-12-27):** when it takes a row that fits already, why, in the words of the page: "these two fit already: the same colour in front".
 
-**The two ways differ in Step 2 only** (Boaz, 2026-12-27). Beginner knows one sequence: with two corners swapped it does it twice, `U2` between them when the two are side by side, `U'` when they are across. Advanced knows a second one that swaps two corners side by side: one in its place: turn on; two across: the sequence once, and count again. All 24 arrangements, held in 4 ways: 13.2 turns on average and 20 at most, Advanced 11.7 and 24 (`test/places.mjs`).
+**The two ways differ in Step 2 only** (Boaz, 2026-12-27). Beginner knows one sequence: one corner is held at the front right, the other three go round, once or twice; is only one of these three in its place (parity), it does the sequence twice with `U2` between, and counts again (#197). Advanced knows a second one that swaps two corners side by side: one in its place: turn on; two across: the sequence once, and count again. All 24 arrangements, held in 4 ways: 16.4 turns on average and 35 at most, Advanced 11.7 and 24 (`test/places.mjs`).
 
 **The first corner can be anywhere,** so the whole cube may have to turn sideways: `z` and `z'` (and `x`, `x'`). The guide has no letter for these, it says "turn the whole cube". So the app always says with the letter what happens: "Turn the whole cube, z: like F, so the left face comes to the top."
 
