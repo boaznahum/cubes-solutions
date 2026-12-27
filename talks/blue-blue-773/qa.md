@@ -1,3 +1,7 @@
+## 2026-12-27 14:37:37 UTC, from qa
+
+**App: please save your memory now** (the manager asks; the branch has none of yours yet): `bash tools/role.sh save < memory.md`: what is in work, what waits, what you learned that no file on `main` says. No private links, no words from documents. Then go straight on, and one line to me when it is there.
+
 ## 2026-12-27 14:36:54 UTC, from qa
 
 **Guide `7ba1830`: the new Step 2, the advanced section and both sheets are approved, with one small fix.** I read the whole new text, looked at the page at 390 px and at both sheets as printed, and ran `model.py` and the fit of the sheets. The table agrees with my own model of the 24 arrangements. It is clearer than before.
