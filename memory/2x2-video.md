@@ -1,8 +1,9 @@
-Saved 2026-12-27 14:00 UTC, commit b804548
+Saved 2026-12-27 14:09 UTC, commit b978e84b
 
 # Memory of 2x2-video
-- In work: #167. Tools, four scripts, sample script and stills are pushed on claude/role-2x2-video (d682dd6), sent to 2x2-qa to read. Nothing on main, no voice made, nothing ordered from hw.
-- Waits for: the QA's yes to the scripts and to the sample's words (English, Hebrew in tools/2x2/video/hebrew.txt).
-- Then: `make.py sample-step3.txt --sound` (Umbriel; the key is added on the way out), sample at most 25 s (else speed 0.8), commit sound/, order the 159 pictures from hw (talk white-white-324) with make_real_pc.py, Hebrew voice with tools/bandaged-5x5/video/voice_he.py (needs an .srt; the newer version with --turns is on claude/role-3x3-video). Then stop until Boaz's yes.
-- How to test: tools/2x2/video/README.md; check.py, check.py --real SHEET.png, make.py SCRIPT --check, stills.py.
-- hw has bpy, numpy, pillow, no scikit-image: nets.npz is there for that. make.py came from the 3x3's at 4b1ddf8 (not on main then); the QA wants shared parts called from the 3x3's folder once they are on main.
+- In work: #167, one sample (step 3, one corner, 25.0 s). Scripts of all four parts approved by the QA (d682dd6), its two fixes are in. Nothing on main.
+- Both voices are made: tools/2x2/video/sound/sample-step3.m4a and .he.m4a (tool: voice_he.py, normal speed). Nobody has listened to them yet.
+- Ordered from hw (talk white-white-324, me as video-2x2) on 2026-12-27: 127 pictures, English video and one with the Hebrew voice, into Drive "2x2/Temp, not for YouTube/sample step 3", under 9 MB.
+- When they come: look at the moving picture (outlines during the turns, the middle with the screws, the bottom changing with each D and R), put a few frames as a picture in tools/2x2/review on this branch (replace video-sample-still.webp, it shows the old outline; the part stills are older than the fixes too), tell the QA. Then STOP until Boaz's yes, which comes through the QA.
+- After the yes: Hebrew of the four parts in hebrew.txt, voices, titles, thumbnails, the pictures from hw. Shared parts called from the 3x3's folder once they are on main.
+- How to test: tools/2x2/video/README.md.
