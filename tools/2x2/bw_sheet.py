@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 import figures as F                                                                                   # noqa: E402
 import model as M                                                                                     # noqa: E402
 
-V = "1227d"
+V = "1227e"
 OUT = os.path.join(ROOT, "img", "bw")
 pos, proj = F.pos, F.proj
 TINT = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e9e9e9", (1, 0, 0): "#dcdcdc", (-1, 0, 0): "#eee", (0, -1, 0): "#eee"}
@@ -99,8 +99,9 @@ def cube(name, label, st, show, thick, to=None, shadows=(), arrow=None):
     f.save(name, label)
 
 
-def top(name, label, st, good, seq=None):
-    """From above, with the two rows of the sides folded out. seq: draw where it takes the corners."""
+def top(name, label, st, good, seq=None, swap=False):
+    """From above, with the two rows of the sides folded out. seq: draw where it takes the corners. swap: the two
+    others change places."""
     f, c, g = Pic(), 56, 26
     f.poly([(-9, 0), (0, -9), (9, 0), (0, 9)], "#555", "none", 0)              # the hole
     for p in [q for q in F.CORNERS if q[1] == 1]:
@@ -116,9 +117,14 @@ def top(name, label, st, good, seq=None):
                 f.text(a, b, letter(st, q, n), 18, k == 0)
         if p in good:
             f.p.append(f'<path d="M{x - 13},{y + 1} l9,10 l17,-21" fill="none" stroke="#000" stroke-width="6"/>')
-        elif not seq:
+        elif not seq and not swap:
             f.text(x, y, letter(st, p, (0, 1, 0)), 22)
     f.poly([(-c, -c), (c, -c), (c, c), (-c, c)], "none", "#000", 4)
+    if swap:                                                # one arrow with two heads: two halves from the middle
+        for k in (-1, 1):
+            (x0, y0), (x1, y1) = [(q[0] * c / 2, q[2] * c / 2) for q in F.CORNERS if q[1] == 1 and q not in good]
+            mx, my, far = (x0 + x1) / 2, (y0 + y1) / 2, 1.1 if x0 != x1 and y0 != y1 else 1.44
+            f.arrow((mx, my), (mx + k * far * (x1 - x0) / 2, my + k * far * (y1 - y0) / 2), 0)
     if seq:
         end = M.run(seq)
         for b in [pos(k) for k in M.TOP]:
@@ -163,8 +169,13 @@ def pictures():
         st = M.run(M.inverse(seq), F.PLACES_GOAL)
         assert F.right(st) == {"UFR"} and len(F.right(M.run(seq, st))) == 4
         top(name, "From above: the front right corner is in its place; arrows show where the other three go", st, [place], seq)
-    flat = F.pick(lambda s: len(F.up(s)) == 4 and F.right(s) == {"UFR", "UBL"})
-    top("across", "From above: two corners in their places, across from each other", flat, [place, pos("UBL")])
+    for name, seq, start, words in (("beside", M.SWAP_LEFT, F.PLACES_GOAL, "the two at the right are in their places; the two at the left"),
+                                    ("across", M.SWAP_ACROSS, F.PLACES_GOAL, "two across from each other are in their places; the other two"),
+                                    ("swap", M.SWAP_FRONT, M.SOLVED, "the two at the back are in their places; the two in front")):
+        st = M.run(M.inverse(seq), start)
+        good = [pos(k) for k in M.TOP if k in F.right(st)]
+        assert len(good) == 2 and len(F.right(M.run(seq, st))) == 4
+        top(name, f"From above: {words} change places", st, good, swap=True)
     for name, n, seq in (("twist-right", (1, 0, 0), M.TWIST), ("twist-front", (0, 0, 1), f"{M.TWIST} {M.TWIST}")):
         st = M.run(M.inverse(seq))
         assert F.mark(st, place, "yellow")[1] == n
@@ -184,10 +195,13 @@ STYLE = """<style>
   .bw figure .mv code { font-weight: 700; font-size: .95rem; }
   .bw img { display: block; width: calc(var(--w) * var(--u)); max-width: 100%; height: auto; margin: 4px auto 0; background: #fff; }
   .bw .key { display: inline-block; box-sizing: border-box; width: .8em; height: .8em; border: 2px solid currentColor; vertical-align: -.05em; }
+  @media (min-width: 700px), print { .bw .duo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 5mm; } }
   @media (max-width: 500px) { .bw .row { display: grid; grid-template-columns: 1fr 1fr; } .bw { --u: .85px; } }
   @media print {
     .bw { color: #000; --u: .185mm; }
-    .bw .row { display: flex; } .bw .row.five { --u: .15mm; gap: 1mm; flex-wrap: nowrap; }
+    .bw .duo { --u: .15mm; }
+    .bw .row { display: flex; } .bw .row.six { --u: .126mm; gap: .5mm; flex-wrap: nowrap; justify-content: space-between; }
+    .bw .row.six figure p { font-size: 7.6pt; } .bw .row.six .mv code { font-size: 8.4pt; }
     body.cheat .bw h1 { font-size: 12.5pt; margin: 0 0 1mm; }
     .bw > p, .bw .say { font-size: 8.8pt; line-height: 1.28; } .bw > p { margin: 0 0 1mm; }
     .bw section { margin-top: 1.8mm; padding-top: .6mm; border-top-width: 1pt; }
@@ -235,18 +249,25 @@ def page():
 {fig("corner-stuck", "On top, wrong: take it down", M.TAKE_DOWN, "On top, wrong: take it down. " + M.TAKE_DOWN)}</div>
   </section>
   <section>
-    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> Turn <code>U</code> until exactly one is in its place, then <code>y</code> until it is at the top front right. Never exactly one: the sequence once from any side, and turn <code>U</code> again. All four: step 3.</p>
-    <div class="row five">{fig("in-place", "In its place:<br>R B, R B", "", "In its place, although turned: red and blue on both corners")}
+    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> Count them. None: turn <code>U</code>, count again. One: <code>y</code> until it is at the top front right. Two side by side: hold them at the right. Two across: hold it any way, and at the end <code>U</code> until it fits. All four: step 3.</p>
+    <div class="row six">{fig("in-place", "In its place:<br>R B, R B", "", "In its place, although turned: red and blue on both corners")}
 {fig("not-in-place", "Not in its place:<br>R G, R B", "", "Not in its place: red and green above red and blue")}
-{fig("cycle-once", "Exactly one:<br>this way round, once", two, "One corner in its place, the others go anticlockwise. " + c)}
-{fig("cycle-twice", "The other way round:<br>twice", f"({two}) ×2", "The others go clockwise: the same sequence twice")}
-{fig("across", "Two across: once,<br>then exactly one comes", two, "Two in their places, across from each other. " + c)}</div>
+{fig("cycle-once", "One, this way<br>round: once", two, "One corner in its place, the others go anticlockwise. " + c)}
+{fig("cycle-twice", "The other way<br>round: twice", f"({two}) ×2", "The others go clockwise: the same sequence twice")}
+{fig("beside", "Two side by side,<br>at the right", f"{two} U2<br>{two} U'", "Two in their places at the right, the two at the left are swapped. " + M.SWAP_LEFT)}
+{fig("across", "Two across,<br>from any side", f"{two} U'<br>{two}", "Two in their places, across from each other; the other two are swapped. " + M.SWAP_ACROSS)}</div>
   </section>
+  <div class="duo">
   <section>
     <h2>3. Orient the yellow corners</h2><p class="say">Don't turn the whole cube. <code>U'</code> until a corner with yellow not on top is at the top front right. After it <code>U'</code> to the next one. The first layer looks broken until the last corner. At the end <code>U</code> until the sides match.</p>
     <div class="row">{fig("twist-right", "Yellow on the right: once", "(R' D' R D) ×2", "Yellow on the right. (R' D' R D) x2")}
 {fig("twist-front", "Yellow in front: twice", "(R' D' R D) ×2, twice", "Yellow in front. (R' D' R D) x2, twice")}</div>
   </section>
+  <section>
+    <h2>Advanced: swap two corners</h2><p class="say">If you like, in place of the sequences in step 2: <code>U</code> until two side by side are in their places, and hold them at the back. Never two side by side or all four: once, then <code>U</code> again.</p>
+    <div class="row" style="display:flex">{fig("swap", "The two in front change places", M.SWAP_FRONT, "Two in their places at the back, the two in front change places. " + M.SWAP_FRONT)}</div>
+  </section>
+  </div>
 </main>
 <script src="../assets/zoom.js" defer></script>
 </body>
