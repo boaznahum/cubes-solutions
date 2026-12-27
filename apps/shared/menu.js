@@ -1,9 +1,10 @@
 // The menu at the start of the first line: the guide, all apps (the page apps/, #159), the release notes, about (#141). It looks like the picture that Boaz chose (tools/cube-infra/menu_preview.cjs).
-// Its words, looks and what it does are here; what belongs to one app comes in: menu({ version, guide, code, does: { en, he }, notes: [[version, English, Hebrew], newest first], hold }).
+// Its words, looks and what it does are here; what belongs to one app comes in: menu({ version, guide, code, does: { en, he }, notes: [[version, English, Hebrew], newest first], photos, hold }).
+// photos: false: the app takes no photos, so "About" doesn't speak of them (#180).
 // hold(true): it opens, the guiding waits as with Pause; hold(false): it is closed, the guiding goes on where it was, if it was going on before; hold(false, true): the reader left for the guide or the page with all apps: it stays on Pause, because Safari may keep this page and show it again. The phone's Back closes it. The language is the one of <html lang>.
 const TEXT = {
-  en: { menu: 'Menu', close: 'Close the menu', guide: 'The guide', apps: 'All apps', notes: 'Release notes', about: 'About', now: 'Current version', safe: 'Free, nothing to install, no sign-up. Your photos never leave your phone.', code: 'Its code, open to everyone', made: 'Made by Boaz Nahum and Claude', ask: 'Questions or corrections: ' },
-  he: { menu: 'תפריט', close: 'סגירת התפריט', guide: 'המדריך', apps: 'כל האפליקציות', notes: 'מה חדש', about: 'על האפליקציה', now: 'הגרסה הנוכחית', safe: 'בחינם, בלי התקנה ובלי הרשמה. התמונות לא יוצאות מהטלפון.', code: 'הקוד, פתוח לכולם', made: 'נוצר על ידי בועז נחום ו-\u2066Claude\u2069', ask: 'שאלות או תיקונים: ' },
+  en: { menu: 'Menu', close: 'Close the menu', guide: 'The guide', apps: 'All apps', notes: 'Release notes', about: 'About', now: 'Current version', safe: 'Free, nothing to install, no sign-up.', photos: 'Your photos never leave your phone.', code: 'Its code, open to everyone', made: 'Made by Boaz Nahum and Claude', ask: 'Questions or corrections: ' },
+  he: { menu: 'תפריט', close: 'סגירת התפריט', guide: 'המדריך', apps: 'כל האפליקציות', notes: 'מה חדש', about: 'על האפליקציה', now: 'הגרסה הנוכחית', safe: 'בחינם, בלי התקנה ובלי הרשמה.', photos: 'התמונות לא יוצאות מהטלפון.', code: 'הקוד, פתוח לכולם', made: 'נוצר על ידי בועז נחום ו-\u2066Claude\u2069', ask: 'שאלות או תיקונים: ' },
 };
 // The looks come with the code: an older page of the browser's store still gets them (#45). Only the closed button stands in the page's own looks too, so that nothing jumps at the start (test/menu.cjs compares them).
 const LOOKS = `
@@ -22,7 +23,7 @@ const APPS = 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', BOOK = 'M4 5a
 const make = (name, more = {}, ...inside) => { const e = document.createElement(name); for (const [k, v] of Object.entries(more)) k === 'class' ? (e.className = v) : k in e ? (e[k] = v) : e.setAttribute(k, v); e.append(...inside); return e; };
 const icon = (d, name = '') => { const s = document.createElementNS(SVG, 'svg'), p = document.createElementNS(SVG, 'path'); for (const [k, v] of Object.entries({ class: name, width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v); p.setAttribute('d', d); s.append(p); return s; };
 
-export function menu({ version, guide, code, does, notes, hold = () => {} }) {
+export function menu({ version, guide, code, does, notes, photos = true, hold = () => {} }) {
   const root = document.documentElement, home = document.querySelector('.home'), t = () => TEXT[root.lang === 'he' ? 'he' : 'en'];
   document.head.append(make('style', { id: 'menuCss', textContent: LOOKS }));
   let button = document.getElementById('menuBtn'); if (!button) { button = make('button', { id: 'menuBtn', type: 'button' }); const link = home.querySelector('a'); link ? link.replaceWith(button) : home.prepend(button); }      // a page from before the menu
@@ -34,7 +35,7 @@ export function menu({ version, guide, code, does, notes, hold = () => {} }) {
     const link = (name, d, href) => make('a', { class: 'm-row', href, onclick: go }, icon(d), make('span', {}, w[name]), icon('M9 6l6 6-6 6', 'm-end m-go'));
     panel.replaceChildren(link('guide', BOOK, guide), link('apps', APPS, '../'),
       fold('notes', STAR), ...(part === 'notes' ? [make('div', { class: 'm-in' }, make('p', { class: 'now' }, w.now + ': ', make('bdi', {}, version)), make('ul', {}, ...notes.map(n => make('li', {}, make('b', {}, n[0]), make('span', {}, n[he ? 2 : 1])))))] : []),
-      fold('about', INFO), ...(part === 'about' ? [make('div', { class: 'm-in' }, make('p', { class: 'made' }, w.made), make('p', {}, does[he ? 'he' : 'en']), make('p', {}, w.safe), make('p', {}, make('a', { href: code }, w.code)), make('p', { class: 'ask' }, w.ask, make('a', { href: 'mailto:' + MAIL, dir: 'ltr' }, MAIL)))] : []));
+      fold('about', INFO), ...(part === 'about' ? [make('div', { class: 'm-in' }, make('p', { class: 'made' }, w.made), make('p', {}, does[he ? 'he' : 'en']), make('p', {}, photos ? `${w.safe} ${w.photos}` : w.safe), make('p', {}, make('a', { href: code }, w.code)), make('p', { class: 'ask' }, w.ask, make('a', { href: 'mailto:' + MAIL, dir: 'ltr' }, MAIL)))] : []));
   };
   const open = () => {
     if (panel) return; part = ''; shade = make('div', { id: 'menuShade', onclick: leave }); panel = make('div', { id: 'menu' }); fill(); document.body.append(shade, panel); home.classList.add('open'); label(); hold(true);
