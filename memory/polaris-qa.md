@@ -1,14 +1,16 @@
-Saved 2026-12-27 14:37 UTC, commit f4990d8d
+Saved 2026-12-27 15:11 UTC, commit 6a1311cb
 
-# polaris-qa: memory (2026-12-27, 14:40 UTC)
+# polaris-qa: memory (2026-12-27, 15:12 UTC)
 
-**On the site:** the guide (f45e997) and the app 0.1 "Under construction" (ef1f054). Both checked there. The flag goes only with Boaz's word.
+**On the site:** the guide (f45e997) and the app 0.3 "Under construction" (f6dfdb62). 0.2 had the whole `qa.py live --done`: 18 tests ok. The flag goes only with Boaz's word.
 
 **In work**
-- **App:** merges the QA's branch (tests, workflow `polaris-app.yml`, the clips' scripts), makes `from_guide.py` read from the checkout and not from the branches of Guide and Video, writes its line and column in `apps/HOW-TO-MAKE-AN-APP.md`. 0.2 (166f9c43) is tested and good. Then it sends me the commit; I look; it pushes to main itself.
-- **Video:** three clips ordered from `hw`, after the 3x3 videos: "Full corner turn", "Elevator", "Star algorithm" (145 + 490 + 811 pictures, 1920 x 1080, 128 samples, commit 5f76063). All stills are seen and right. When a clip is in Drive: check it with `clip_state_check.py` and by eye, then the link to the manager by direct message, never in a talk.
+- **App:** 0.4, a reload keeps the reader's cube (moves, Undo, twisted or not, how it is held, chosen corner, view; Reset forgets it; stored data that can't be read: the solved cube). Built, its `qa.py` runs; then it sends me the commit, I look, it pushes to main itself. After that nothing is open before Boaz has approved the guide.
+- **Video:** all three clips done and checked, its tools on main (e78b3eee), its session is ready to end. A new one starts when there is a clip or video to make (#155, after the review of the guide).
+- **Guide:** its session is finished; a new one starts with Boaz's comments.
 
 **Waits for Boaz**
+- Are the clips "Elevator" and "Star algorithm" good? The links went to the manager by direct message at 15:08. "Full corner turn": "perfect". After the yes `hw` may delete the drawn pictures, the draft and the old clips; nothing before.
 - The review of the guide. The best test: Step 1 by hand, only from the text. Nobody has done it.
 - After the approval: the app's steps, plan in #154 with my six answers. The question for Boaz then: may the steps go live with ready cubes first, photos later? (App and I say yes.)
 - #180 (the sentence about photos in the shared menu, fda1674) waits for the next change of the shared code.
@@ -21,10 +23,11 @@ Saved 2026-12-27 14:37 UTC, commit f4990d8d
 - Clips: "yes, make the three Polaris clips", at home, free, nothing in Google.
 
 **How to test**
-- `python3 apps/polaris-cube/test/qa.py [live] [--done]`: about 7 minutes, in the background. `test/qa_last.json` isn't written yet: do it with `--done` after the App's push.
+- `python3 apps/polaris-cube/test/qa.py [live] [--done]`: about 13 minutes, in the background.
 - A container without a graphics card needs over a second for one picture of the cube: many quick taps only with `quick()` of `site.cjs`, or a test seems to hang.
 - `state().moves` also counts the undone moves.
 - Guide: `bash tools/polaris-cube/check_all.sh`, then look at the page and both sheets by eye.
+- A clip: `bash tools/polaris-cube/clip_look.sh CLIP OUT_DIR`; against its script: `video/check_clip.py`. The Drive tool gives no file over 10 MB: let `hw` cut it in parts without encoding again.
 
 **What didn't work**
 - A question to Boaz about the corners in words only: it was misunderstood twice. A picture helped.
