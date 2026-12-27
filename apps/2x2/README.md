@@ -1,6 +1,6 @@
 # Beginner 2x2: guided
 
-A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. Begun as a copy of [`apps/beginner-3x3`](../beginner-3x3/README.md): what isn't told here is as it is there.
+A web page: six photos of a 2x2 (or one entered by hand, a scrambled or a ready one), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. Begun as a copy of [`apps/beginner-3x3`](../beginner-3x3/README.md): what isn't told here is as it is there.
 
 | File | What it does |
 | --- | --- |
@@ -17,6 +17,7 @@ A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides 
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`), together with all 10 cases |
 | `src/photos.js` | one photo -> one face: this cube's numbers for the shared reader (`apps/shared/net.js`) |
 | `src/assemble.js` | six faces, any order and any way round -> the cube, or a clear reason why not. No middle square says which face it is or in which light: the light is the one in which there are six colours, four squares each; the corners decide the places |
+| `src/hand.js` | entered by hand (#189): the sides, how the cube is turned to each, and whether what is there so far can be a 2x2. The page itself: `apps/shared/byhand.js` |
 | `voice/` | the 116 sentences, one clip each in English and in `voice/he/` in Hebrew (Umbriel, #175, #177). 56 of each are the 3x3 app's: same sentence, same file |
 
 **Other than in the 3x3 app:** there is no middle square, so no face has a name of its own and the app never says "the red face". The two ways have the same moves but for Step 2: with two corners swapped, Beginner does the moves of the step twice, Advanced one sequence that swaps them (`way` in `engine.js`; Boaz, 2026-12-27). It always starts from white; Advanced goes on from a white layer that is done. How the cube is held at the start doesn't matter: the first step turns it, and shows and says that.
@@ -34,7 +35,11 @@ A web page: six photos of a 2x2 (or a scrambled or a ready one), then it guides 
 | `node test/hebrew.mjs`, `node build/bank.mjs check` | nothing is left in English; the ready cubes |
 | `node test/assemble.mjs 300` | six faces with plain colours: the true cube is found, and as many as fit; a twisted corner, one face twice, a layer turned |
 | `python3 test/make_photos.py DIR 0 14`, then `python3 test/photos.py DIR` (`uneven`, `shapes`, `mixed`) | realistic made-up photos (Blender: `pip install bpy`), read in other light, turned, small, blurred. After every change of the reader |
+| `python3 test/photos.py sets` | the real photos: every set in `test/sets` (six photos and their answer), single sides, and half-turned layers, which must be refused |
+| `python3 test/plain_numbers.py`, `python3 test/look_plain.py OUT.png PHOTO...` | the finder for a cube without black edges (`src/plain.js`): how far apart true and false sides are, in many sizes, turns and lights; where it sees the side in a photo |
+| `python3 test/photos.py DIR order`, `node test/plain_same.mjs LIST`, `node test/photo_time.cjs [live] [4]` | the order of the photos doesn't matter; a faster finder finds the same as before; how long six photos take, also in a browser made slower |
 | `node test/hold.mjs` | the photo in "Which one is your cube?" says how to hold the cube, or the page says that it does not |
+| `node test/hand.mjs`, `node test/hand.cjs` | entered by hand: the check after each square (no false alarm on 1000 cubes, every fault caught); the page as a reader uses it, also narrow, on its side, in Hebrew. `look_hand.cjs OUTDIR` takes pictures |
 | `node test/photo_page.cjs - ` | the photos on the page: the check, the question with the reader's own photo, a doubled photo |
 | `node test/browser.cjs -` (`PART=1`, `2`, `3` at the same time) | the page on a phone: everything on one screen, Pause, reload, small and big screens |
 | `bash test/pages.sh DIR` | the buttons ">>" and next step, the pace and the rolling text, a picture that the phone takes away |

@@ -10,6 +10,9 @@ const UI = {
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פשוט הקשיבו לקול.',
   'Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read': 'בחינם, בלי התקנה ובלי הרשמה. התמונות נשארות בטלפון שלכם. זה דף אינטרנט פשוט ב-GitHub, וכל אחד יכול לקרוא', 'its code': 'את הקוד שלו',
   "Hold the phone straight above each face, and don't turn any layer between the photos.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו שום שכבה בין התמונות.',
+  // by hand; the words of the page itself are in ../../shared/byhand.js
+  'By hand': 'ביד', 'Enter your cube by hand': 'להזין את הקובייה ביד', 'The cube you entered': 'הקובייה שהזנתם',
+  'Hold your cube with the white middle square on top and the blue one in front.': 'החזיקו את הקובייה כשהמשבצת האמצעית הלבנה למעלה, והכחולה מקדימה.',
   'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי',
   'Tap a cube to go on with it. The last five stay here, and all those with a name.': 'לחצו על קובייה כדי להמשיך איתה. חמש האחרונות נשמרות כאן, וגם כל אלה שיש להן שם.', 'No cubes yet. A cube that you start is kept here, and you can give it a name.': 'אין עדיין קוביות. קובייה שמתחילים לפתור נשמרת כאן, ואפשר לתת לה שם.', 'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
   'Last cube': 'הקובייה האחרונה', 'The cube from your photos': 'הקובייה מהתמונות', 'Name it': 'לתת שם', 'Edit': 'עריכה', 'A name for this cube': 'שם לקובייה', 'Save': 'שמירה', 'Saved': 'נשמרה', 'OK': 'אישור', 'Change the name': 'שינוי השם', 'Waiting for your photos…': 'מחכים לתמונות שלכם…', 'Analyzing your cube…': 'בודקים את הקובייה שלכם…', 'Cancel': 'ביטול', 'Delete': 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', 'No': 'לא', 'Solved. Tap to start again.': 'פתורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה',
@@ -56,6 +59,8 @@ const LIKE = [
   [/^(Hold|Now hold) the cube with the (\w+) middle square on top and the (\w+) middle square in front\. Which one is yours\?$/, (_, w, a, b) => `${w === 'Hold' ? '' : 'עכשיו '}החזיקו את הקובייה כשהמשבצת האמצעית ה${F[a]} למעלה והמשבצת האמצעית ה${F[b]} מקדימה. איזו מהן שלכם?`],
   [/^the (\w+) middle square on top, the (\w+) one in front$/, (_, a, b) => `המשבצת האמצעית ה${F[a]} למעלה, וה${F[b]} מקדימה`],
   [/^the (\w+) face on top and the (\w+) face in front$/, (_, a, b) => `הפאה ה${F[a]} למעלה והפאה ה${F[b]} מקדימה`],
+  [/^Turn the whole cube to the left: the (\w+) middle square comes to the front\.$/, (_, c) => `סובבו את כל הקובייה שמאלה: המשבצת האמצעית ה${F[c]} עוברת קדימה.`],
+  [/^Tilt (the whole cube towards you|it towards you twice more): the (\w+) middle square comes to the front\.$/, (_, how, c) => `${how[0] === 't' ? 'הטו את כל הקובייה אליכם' : 'הטו אותה אליכם עוד פעמיים'}: המשבצת האמצעית ה${F[c]} עוברת קדימה.`],
   [/^Hold it with (.*)\.$/, (_, hold) => `החזיקו אותה כש${T(hold)}.`],
   [/^Step (\d) of 6: ([^·]+)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 6: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
   [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`],
@@ -71,9 +76,16 @@ const LIKE = [
   [/^The six photos don't fit together\.( The red ones.*?again\.)? Look.*$/, (_, red) => `שש התמונות לא מתאימות זו לזו.${red ? ' האדומות מתאימות הכי פחות: לחצו עליהן, הסירו אותן וצלמו שוב.' : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם שום שכבה בין התמונות.`],
   [/^There (?:is|are) (\d+) (\w+) squares and only (\d+) (\w+) ones\. Each colour must be there 9 times\.(.*)$/, (_, a, x, b, y, more) => `יש ${a} משבצות ${MANY[x]} ורק ${b} ${MANY[y]}. כל צבע צריך להופיע 9 פעמים.${compare(more)}`],
   [new RegExp(`^No cube has a ${PIECE}\\.(.*)$`), (_, cols, k, more) => `אין בשום קובייה ${piece(cols, k)}.${compare(more)}`],
-  [new RegExp(`^The ${PIECE} is there twice\\.(.*)$`), (_, cols, k, more) => `יש פעמיים ${piece(cols, k)}.${compare(more)}`],
-  [/^Every piece is there, but this cube can't be solved by turning: (.*?)\. If all.*$/, (_, why) => `כל החלקים נמצאים, אבל אי אפשר לפתור את הקובייה הזאת בסיבובים: ${why.replace('one corner is twisted in its place', 'פינה אחת מסובבת במקום שלה').replace('one edge is flipped', 'צלע אחת הפוכה').replace('two pieces are swapped', 'שני חלקים הוחלפו').replace(/, and /g, ', ')}. אם כל המשבצות כמו בקובייה שלכם, חלק הורכב פעם לא נכון: הוציאו אותו והרכיבו אותו נכון.`],
+  [new RegExp(`^The ${PIECE} is there twice\\.(.*)$`), (_, cols, k, more) => `יש פעמיים ${piece(cols, k)}.${/held/.test(more) ? asHeld(more) : compare(more)}`],
+  [/^There are (\d+) (\w+) squares\. Each colour is there 9 times\.(.*)$/, (_, n, x, more) => `יש ${n} משבצות ${MANY[x]}. כל צבע מופיע 9 פעמים.${asHeld(more)}`],
+  [/^No (corner|edge) has (\w+) twice\.(.*)$/, (_, k, x, more) => `אין ${kind[k]} עם ${M[x]} פעמיים.${asHeld(more)}`],
+  [/^(\w+) and (\w+) are never on the same (corner|edge)\.(.*)$/, (_, a, b, k, more) => `${M[a.toLowerCase()]} ו${M[b]} אף פעם לא נמצאים על אותה ${kind[k]}.${asHeld(more)}`],
+  [/^The (\S+) corner is the wrong way round: two of its colours have changed places\.(.*)$/, (_, cols, more) => `${piece(cols, 'corner')} הפוכה: שניים מהצבעים שלה התחלפו.${asHeld(more)}`],
+  [/^((?:One|Two) .*?): no turns can solve that\..*$/, (_, why) => `${unsolved(why[0].toLowerCase() + why.slice(1))}: אי אפשר לפתור את זה בסיבובים. השוו את כל המשבצות. ואולי חלק הורכב פעם לא נכון?`],
+  [/^Every piece is there, but this cube can't be solved by turning: (.*?)\. If all.*$/, (_, why) => `כל החלקים נמצאים, אבל אי אפשר לפתור את הקובייה הזאת בסיבובים: ${unsolved(why)}. אם כל המשבצות כמו בקובייה שלכם, חלק הורכב פעם לא נכון: הוציאו אותו והרכיבו אותו נכון.`],
 ];
+const unsolved = why => why.replace('one corner is twisted in its place', 'פינה אחת מסובבת במקום שלה').replace('one edge is flipped', 'צלע אחת הפוכה').replace('two pieces are swapped', 'שני חלקים הוחלפו').replace(/, and /g, ', ');
+const asHeld = more => (more ? ' האם החזקתם כל פאה כמו בתמונה?' : '');
 const compare = more => (more ? ' השוו, ולחצו על המשבצות הלא נכונות.' : '');
 /** A text of the page in its language. A text without a Hebrew one stays English: test/hebrew.* finds it. */
 export function T(t) {

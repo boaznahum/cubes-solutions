@@ -16,7 +16,6 @@ import os
 import bpy
 import numpy as np
 from mathutils import Matrix
-from skimage.measure import marching_cubes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("base_2x2", os.path.join(HERE, "..", "2x2", "cube3d.py"))
@@ -90,6 +89,7 @@ _net = {}
 def net(key, f, slots):
     """(points, triangles, slot of each triangle, normals), made once."""
     if key not in _net:
+        from skimage.measure import marching_cubes              # here, so that the videos, with their saved nets, do without it
         t = np.arange(-0.5 - 2 * GRID, 0.5 + 3 * GRID, GRID)
         v, tri, _, _ = marching_cubes(f(*np.meshgrid(t, t, t, indexing="ij")).astype(np.float32), 0, spacing=(GRID,) * 3)
         v = v + t[0]

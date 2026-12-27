@@ -28,7 +28,8 @@ import model as M  # noqa: E402
 W, H, FPS, SS = 1280, 720, 30, 2          # SS: drawn this much bigger, then shrunk (smooth edges)
 OW, OH = 1920, 1080                       # the size of the video
 INK, MUTED, BODY, HOT, GREY, PINK = "#1f1f1c", "#4a4944", "#26262a", "#1f62c8", "#a9a7a0", "#ff1f9c"
-HEX = {"yellow": "#f2e01c", "white": "#f8f8f6", "blue": "#2f58cc", "green": "#46b84a", "red": "#c8202e", "orange": "#fb8a1c"}
+HEX = {"yellow": "#efed45", "white": "#f3f3f1", "blue": "#4769c0", "green": "#51ba4e", "red": "#d54545", "orange": "#ff7e4a",
+       None: "#b0b0ad"}                   # as the realistic cube comes out on top (../top_colours.py); None: a grey piece
 ONE = (W / 2, 325, 70)                    # one cube alone: its middle and size
 LEFT, RIGHT = (345, 325, 66), (935, 325, 66)      # split in two: the cube, and its copy that becomes the goal
 BESIDE, SMALL = (545, 325, 70), (1080, 250, 37)   # the goal shrunk, the cube beside it
@@ -172,15 +173,8 @@ def draw_flat(d, key, ox, oy, s):
                 if abs(q[0][k]) == 1.5 and (q := out(q, [sign if i == k else 0 for i in range(3)])):
                     d.polygon(q, fill=BODY)
         for p, n, colour, outlined in stickers:
-            if p[ax] not in cs:
-                continue
-            k = next(i for i in range(3) if n[i])
-            for half, fill in ((0.475, PINK),) * outlined + ((0.39, HEX.get(colour, GREY)),):
-                q = side(k, n[k], [c - half for c in p], [c + half for c in p])
-                for c in q:
-                    c[k] = 1.5 * n[k]
-                if q := out(q, n):
-                    d.polygon(q, fill=fill)
+            if p[ax] in cs and out((p,), n):
+                paint(d, p, n, colour, outlined, s, lambda q: out(q, n))
     for cs, turning in slabs:
         a = quarters * math.pi / 2 * part if turning else 0
         lo, hi = [-1.5] * 3, [1.5] * 3
@@ -192,14 +186,17 @@ def draw_flat(d, key, ox, oy, s):
                 if sum(spin(n, ax, a)) > 1e-6:
                     d.polygon(put(side(k, sign, lo, hi)), fill=BODY)
         for p, n, colour, outlined in stickers:
-            if p[ax] not in cs or sum(spin(n, ax, a)) <= 1e-6:
-                continue
-            k = next(i for i in range(3) if n[i])
-            for half, fill in ((0.475, PINK),) * outlined + ((0.39, HEX.get(colour, GREY)),):
-                q = side(k, n[k], [c - half for c in p], [c + half for c in p])
-                for c in q:
-                    c[k] = 1.5 * n[k]
-                d.polygon(put(q), fill=fill)
+            if p[ax] in cs and sum(spin(n, ax, a)) > 1e-6:
+                paint(d, p, n, colour, outlined, s, put)
+
+
+def paint(d, p, n, colour, outlined, s, put):
+    """One side of a piece in its real shape; put: its corners on the screen."""
+    d.polygon(put(G.tile(p, n, 0, 0.012)), fill=HEX[colour])
+    if outlined:
+        q = put(G.tile(p, n, 0, 0.055))
+        for w, fill in ((0.12, INK), (0.08, PINK)):
+            d.line(q + q[:2], fill=fill, width=round(w * s), joint="curve")
 
 
 def draw_top(d, state, shows, ox, oy, s, new=(), arrows=()):
@@ -207,26 +204,27 @@ def draw_top(d, state, shows, ox, oy, s, new=(), arrows=()):
     shows: yellow (only yellow, no corners), cross (no corners) or corners (all)."""
     c = 1.12 * s
 
-    def box(x, y, w, h, fill):
-        d.rounded_rectangle((ox + (x - w / 2) * c, oy + (y - h / 2) * c, ox + (x + w / 2) * c, oy + (y + h / 2) * c),
-                            radius=0.07 * c, fill=fill)
+    later = []
 
-    def paint(p, n):
-        colour = M.col(state, p, n)
-        if M.kind(p) == "corner" and shows != "corners" or shows == "yellow" and colour != "yellow":
-            return GREY
-        return HEX[colour]
-    box(0, 0, 3.08, 3.08, BODY)
-    for p in [q for q in state if q[1] == 1]:
-        outlined = state[p][0] in new
+    def box(x, y, w, h, fill, outlined):
+        at = (ox + (x - w / 2) * c, oy + (y - h / 2) * c, ox + (x + w / 2) * c, oy + (y + h / 2) * c)
+        d.rounded_rectangle(at, radius=0.07 * c, fill=fill, outline=INK, width=round(0.03 * c))
         if outlined:
-            box(p[0], p[2], 0.99, 0.99, PINK)
-        box(p[0], p[2], 0.82, 0.82, paint(p, (0, 1, 0)))
+            later.append(at)
+
+    def shade(p, n):
+        colour = M.col(state, p, n)
+        return HEX[None if M.kind(p) == "corner" and shows != "corners" or shows == "yellow" and colour != "yellow" else colour]
+    for p in [q for q in state if q[1] == 1]:      # coloured plastic, no border, as in the guide: only thin lines between the pieces
+        outlined = state[p][0] in new
+        box(p[0], p[2], 0.97, 0.97, shade(p, (0, 1, 0)), outlined)
         for n in M.normals(p):
             if n[1] == 0:
-                x, y, long, wide = p[0] + 0.79 * n[0], p[2] + 0.79 * n[2], 0.82, 0.24
-                for grow, fill in ((0.14, PINK),) * outlined + ((0, paint(p, n)),):
-                    box(x, y, (wide if n[0] else long) + grow, (long if n[0] else wide) + grow, fill)
+                box(p[0] + 0.7 * n[0], p[2] + 0.7 * n[2], 0.3 if n[0] else 0.97, 0.97 if n[0] else 0.3, shade(p, n), outlined)
+    for at in later:                       # over all of them, or the next piece would cover it
+        for w, fill in ((0.13, INK), (0.09, PINK)):
+            k = w / 2 * c - 0.02 * c
+            d.rounded_rectangle((at[0] - k, at[1] - k, at[2] + k, at[3] + k), radius=0.09 * c, outline=fill, width=round(w * c))
     if shows != "yellow":
         for n in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1)):
             x, y, q = ox + 2.18 * n[0] * c, oy + 2.18 * n[2] * c, 0.15 * c
@@ -283,8 +281,7 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=(), place=ONE, labe
     if Real.folder:
         realistic.paste(Real.folder, im, ox, oy, s, key)
     else:
-        if "bottom" not in faces:
-            realistic.shadow(im, ox, oy, s)
+        realistic.shadow(im, ox, oy, s, realistic.on_table(faces, far))
         draw_flat(d, key, ox, oy, s)
     small = font(max(16 if faces else 13, round(s / SS * 0.29)))
     d.text((ox - 2.15 * s, oy + 2.45 * s), "front", font=small, fill=MUTED, anchor="mm")
@@ -293,7 +290,8 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=(), place=ONE, labe
         dx, dy = {"left": (0.95, 2.1), "back": (-0.95, 2.1), "bottom": (-1.95, 1.5)}[name]
         d.text((x + dx * s, y + dy * s), name, font=small, fill=MUTED, anchor="mm")
     if label:
-        d.text((ox, 87 * SS if faces else oy - 3.5 * s), label, font=font(24), fill=INK, anchor="mm")
+        left, right = G.reach(faces, s)[:2]        # over the middle of the cube and its floating faces together
+        d.text((ox + (right - left) / 2, 87 * SS if faces else oy - 3.5 * s), label, font=font(24), fill=INK, anchor="mm")
 
 
 def frame(sc, move=None, part=0.0):

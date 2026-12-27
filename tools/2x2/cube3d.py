@@ -15,7 +15,6 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from PIL import Image, ImageFilter
-from skimage.measure import marching_cubes
 
 LOOK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides", "2x2", "look.json")))
 R, GAP, OUT, IN, CAP = (LOOK[k] for k in ("round", "gap", "outer_edge", "inner_edge", "cap"))
@@ -71,6 +70,7 @@ _net = {}
 def net(thick=None):
     """(points, triangles, slot of each triangle, normals). thick: only the outer skin of the z side, for a floating face."""
     if thick not in _net:
+        from skimage.measure import marching_cubes              # here, so that the videos, with their saved nets, do without it
         t = np.arange(-2 * GRID, 1 + 3 * GRID, GRID)
         f = lambda x, y, z: distance(x, y, z) if thick is None else np.maximum(joined(outline(x, y), np.maximum(z - 1, 1 - thick - z), IN), -9)
         v, tri, _, _ = marching_cubes(f(*np.meshgrid(t, t, t, indexing="ij")).astype(np.float32), 0, spacing=(GRID,) * 3)

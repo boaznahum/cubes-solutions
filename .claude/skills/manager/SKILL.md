@@ -19,6 +19,7 @@ First: `bash tools/role.sh who` (nothing printed = this session has no role yet)
 2. `bash tools/role.sh take 3x3-qa`, and do everything that it prints.
 3. "Not taken": tell Boaz why in one line. If a session still has the role, ask with buttons: "Did you end the old one?" → **Yes, take it** (`--anyway`) · **No**. Never `--anyway` without that yes.
 4. Tell Boaz in two lines: who you are, and what you go on with. Then work as the role says.
+5. **The manager** also does "The first five minutes" of `tools/manager/STATE.md`. Boaz says "save all, I want to start a new session": bring `STATE.md` and `QUESTIONS.md` up to date, push them to `main`, `role.sh down < memory.md`, `role.sh free manager`. Then Boaz types `/clear` in the same chat, or opens a new one, and writes "You are the manager".
 
 ## B. End the sessions of a cube
 
@@ -59,8 +60,8 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
 After part B, or when Boaz says "start the 3x3". Boaz opens no session (2026-12-27: "it is part of the skill"). **The manager opens only the QA; the QA opens its Guide, App and Video** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"). So each session stands under the one that leads it, also in the list of the Claude app: a session belongs for good to the one that made it.
 
 1. `bash tools/role.sh list CUBE`. A role that has no session gets one **when its work begins**: the QA always, Guide, App and Video only if there is work for them now. A session that only waits takes one of about 20 places, and Boaz then gets the warning "too many tasks" (2026-12-27). Never a second session for a role that is "working".
-2. **The manager:** `create_session` for the QA: this repository, the title of the role ("3x3 QA"), and as prompt only the sentence "You are the 3x3 QA". Is the QA there already: nothing to open. Then write to it which of its team have work now, and that it opens them itself.
-3. **The QA:** when it has its role, `create_session` for each of its team that has work: this repository, the title of the role ("3x3 app"), as prompt only "You are the 3x3 app" (guide, video). Then it sends the manager the links in one message. A start is refused: it tells the manager, who makes a place (part F). The manager doesn't open them in its stead.
+2. **The manager:** `create_session` for the QA, **always with `effort: "medium"`** (Boaz, 2026-12-27, for all new sessions: "Medium"; it saves the weekly limit; **only the manager is on high**: "the manager should be high", so a new manager session gets `effort: "high"`, or Boaz types `/effort high` in it): this repository, the title of the role ("3x3 QA"), and as prompt only the sentence "You are the 3x3 QA". Is the QA there already: nothing to open. Then write to it which of its team have work now, and that it opens them itself.
+3. **The QA:** when it has its role, `create_session` for each of its team that has work, also with `effort: "medium"`: this repository, the title of the role ("3x3 app"), as prompt only "You are the 3x3 app" (guide, video). Then it sends the manager the links in one message. A start is refused: it tells the manager, who makes a place (part F). The manager doesn't open them in its stead.
    Then the manager gives Boaz the links to all of them, tappable, each on its own line.
 4. Look at `role.sh list CUBE` until every role is "working" with its new session, and until each has reported: the QA to you, the others to the QA in the talk. Then the proof, part D.
 
@@ -92,7 +93,7 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 **Every ten minutes, without being asked** (Boaz, 2026-12-27: "update the artifact every ten minutes and make sure it is always available for me"):
 
 - `bash tools/manager/page_timer.sh` always runs in the background (timeout 7200000), beside `role.sh listen`; one of each, never two. After a clear or a restart: start both again.
-- It wakes you when something moved in the last ten minutes. Then: correct the rows, points 2 to 4, start it again. Nothing moved: the page is still true, and it stays silent.
+- **The script looks every ten minutes, not you: that costs no tokens** (Boaz, 2026-12-27: "you can create a script that does it, so it won't cost tokens"). It wakes you only when a role changed (taken, free, ready to end) or an app has a new version on `main`, and once an hour for what a script can't see: a session that waits for a permission, a deleted session. Then: correct the rows, points 2 to 4, start it again. A message of a session or Refresh wakes you as before; correct the page then too.
 - **Never ask Boaz to delete archived sessions,** not as a task, a question or a reminder (Boaz, 2026-12-27: "Don't give me a task to delete archive. They don't bother me"; they don't appear in the app).
 - **The button "Refresh"** (Boaz, 2026-12-27) sends you a comment on the artifact, which wakes this session, with the name of the thread. Look at everything at once, points 1 to 4, also when nothing changed (then only the time is new: that is the answer), and mark the thread resolved (`resolve_comment`). The artifact must keep its declaration `{"comments": {}}` (`declare_capabilities`); `publish_files` keeps it.
 - Such a turn is not news for Boaz: one line in the chat at most, with the queue line.

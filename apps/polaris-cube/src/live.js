@@ -5,9 +5,10 @@ import { motion } from './player.js';
 import { PACE } from './pace.js';
 
 const back = s => ({ ...s, what: s.kind === 'turn' || s.kind === 'twist' ? (s.what.endsWith("'") ? s.what.slice(0, -1) : s.what + "'") : -s.what });
-const CORNERS = ['URF', 'URB', 'ULF', 'ULB', 'DRF', 'DRB', 'DLF', 'DLB'], OPEN = { kind: 'all', what: 60 };
+const OPEN = { kind: 'all', what: 60 };
+const CORNERS = ['URF', 'URB', 'ULF', 'ULB', 'DRF', 'DRB', 'DLF', 'DLB'];
 /** 60 -> {kind: 'all', what: 60}: the step that is called so. */
-const read = what => {
+export const read = what => {
   if (typeof what === 'number') { const kind = { 60: 'all', 90: 'cube' }[Math.abs(what)]; if (kind) return { kind, what }; }
   else if (typeof what === 'string') { const c = what.replace(/'$/, ''); if (CORNERS.includes(c)) return { kind: 'turn', what }; if (c === c.toLowerCase() && CORNERS.includes(c.toUpperCase())) return { kind: 'twist', what }; }
   throw new Error(`No such step: ${what}`);

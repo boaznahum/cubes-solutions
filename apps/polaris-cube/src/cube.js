@@ -23,7 +23,7 @@ export const CORNERS = ['URF', 'URB', 'ULF', 'ULB', 'DRF', 'DRB', 'DLF', 'DLB'].
 export const solved = () => ({ pose: Object.fromEntries(PIECES.map(q => [q, ONE])), whole: ONE, open: false, moves: [] });
 
 /** The corner in whose cap this corner piece or leaf is now. */
-const cap = (m, q) => { const v = on(m, GUIDE.pieces[q].middle); return CORNERS.reduce((a, b) => (dot(v, b) > dot(v, a) ? b : a)); };
+export const cap = (m, q) => { const v = on(m, GUIDE.pieces[q].middle); return CORNERS.reduce((a, b) => (dot(v, b) > dot(v, a) ? b : a)); };
 /** The pieces on this corner's side of its cut. It refuses when a piece stands in the cut: then the real puzzle doesn't turn either. */
 function half(cube, axis) {
   const out = [], stuck = [];
@@ -34,6 +34,14 @@ function half(cube, axis) {
   if (stuck.length) throw new Error(`${nameOf(axis)} can't turn: ${stuck.length} pieces stand in its cut. First twist all corners half a click.`);
   return out;
 }
+/** Another hold: 'RF' = the face that is on the right now comes to the top, the front stays in front. -> [axis, degrees anticlockwise], the shortest way. */
+export function held(what) {
+  const up = AXIS[what[0]], front = AXIS[what[1]], right = [up[1] * front[2] - up[2] * front[1], up[2] * front[0] - up[0] * front[2], up[0] * front[1] - up[1] * front[0]], m = [...right, ...up, ...front];
+  if (dot(up, front)) throw new Error(`No such hold: ${what}`);
+  const degrees = Math.round(Math.acos((m[0] + m[4] + m[8] - 1) / 2) * 180 / Math.PI); if (!degrees) return [AXIS.U, 0];
+  if (degrees < 180) return [[m[7] - m[5], m[2] - m[6], m[3] - m[1]], degrees];
+  const row = [0, 1, 2].find(i => m[4 * i] > -1); return [[0, 1, 2].map(i => m[3 * row + i] + (i === row)), 180];
+}
 /** One step of a sequence, {kind, what} -> {at(f): the pose when the part f of it is done, moving: its pieces, next: the cube after it}. */
 export function step(cube, { kind: k, what }) {
   let about;                                                        // piece -> [axis, degrees], or null: it stays
@@ -43,6 +51,8 @@ export function step(cube, { kind: k, what }) {
     about = q => (kind(q) === 'star' ? null : [cap(cube.pose[q], q), what]); next.open = what > 0;
   } else if (k === 'cube') {
     about = () => [AXIS.U, what]; next.whole = times(spin(AXIS.U, what), cube.whole).map(x => Math.round(x));
+  } else if (k === 'hold') {
+    const [axis, degrees] = held(what); about = () => [axis, degrees]; next.whole = times(spin(axis, degrees), cube.whole).map(x => Math.round(x));
   } else {
     if (k !== 'turn' && k !== 'twist') throw new Error(`No such step: ${k}`);
     if (!cube.open) throw new Error('Nothing turns in the cube shape. First twist all corners half a click.');

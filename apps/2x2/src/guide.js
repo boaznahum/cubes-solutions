@@ -15,7 +15,7 @@ export const STAGES = { first: [1, 'First layer', 'white'], next: [1, 'First lay
 const FIRST = 'first layer, the white one,', LAST = 'last layer, the yellow one';
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all). Many are word for word those of the 3x3 app: the same words are the same clip.
 export const SAY = {
-  cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
+  cube: { photos: 'This is your cube.', hand: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
   like: 'Hold it like the one on the screen.',
   from: `The ${FIRST} is done already. We start from it.`,             // only Advanced
   plan: 'We solve it in three steps.',
