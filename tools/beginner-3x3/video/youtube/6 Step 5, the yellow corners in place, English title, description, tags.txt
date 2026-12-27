@@ -1,0 +1,29 @@
+TITLE
+How to solve the 3x3 cube: step 5, the yellow corners in place
+
+DESCRIPTION
+How to bring each yellow corner to its own place, and what to do when no corner is in its place.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#corner-places
+
+Chapters
+0:00 Step 5: the yellow corners in place
+0:18 Is a corner in its place?
+0:41 The other three go round
+1:03 The other way round
+1:43 No corner in its place
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 3: step 2, the white corners
+Video 4: step 3, the second layer
+Video 5: step 4, the yellow cross
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+TAGS
+3x3 cube, how to solve a cube, cube solving, beginner method, layer by layer, cube tutorial, white cross, yellow cross, cube for beginners, puzzle tutorial

@@ -1,5 +1,9 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.5', 'Enter your cube by hand, no photos', 'אפשר להזין את הקובייה ביד, בלי תמונות'],
+  ['1.4', 'Two swapped corners: that is parity', 'שתי פינות שהתחלפו: זה פריטי'],
+  ['1.3', 'Step 2 is shorter, in both ways', 'שלב 2 קצר יותר, בשתי הדרכים'],
+  ['1.2', 'Tap Next again: straight to the next move', 'עוד לחיצה על הבא: ישר למהלך הבא'],
   ['1.1', 'The cube looks like the real one', 'הקובייה נראית כמו האמיתית'],
   ['1.0', 'From photos to a solved cube', 'מתמונות עד קובייה פתורה'],
 ];

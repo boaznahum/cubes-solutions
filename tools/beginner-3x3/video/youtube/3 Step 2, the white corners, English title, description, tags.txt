@@ -1,0 +1,34 @@
+TITLE
+How to solve the 3x3 cube: step 2, the white corners
+
+DESCRIPTION
+How to put in the four white corners, so that the first layer, the white one, is done. White in front, on the right, facing down, or the corner on top but wrong.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#corners
+
+Chapters
+0:00 Step 2: the white corners
+0:27 White, blue and red: its place
+0:45 Under its place, white in front
+1:08 White, red and green
+1:29 White, green and orange
+1:59 White, orange and blue
+2:17 The first layer is done
+2:30 Under its place, white on the right
+2:52 On top, but wrong
+3:17 Under its place, white facing down
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 4: step 3, the second layer
+Video 5: step 4, the yellow cross
+Video 6: step 5, the yellow corners in place
+Video 7: step 6, turn the yellow corners
+
+#cube #3x3cube #beginner
+
+TAGS
+3x3 cube, how to solve a cube, cube solving, beginner method, layer by layer, cube tutorial, white cross, yellow cross, cube for beginners, puzzle tutorial

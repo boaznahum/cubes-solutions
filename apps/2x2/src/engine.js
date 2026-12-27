@@ -25,7 +25,8 @@ function held(at, up) {
   return { front: sides[n], right: sides[(n + 1) % 4], moves: [tilt, turn('y', n)].filter(Boolean) };
 }
 
-export function next(step, cases, see, mine = null) {
+/** way: only Step 2 has two ways, the beginner's (the cycle) and the advanced one (one sequence that swaps two). */
+export function next(step, cases, see, mine = null, way = 'beginner') {
   const colours = at => [...at].map(f => see(at, f)), name = at => colours(at).sort().join(''), find = piece => PLACES.find(at => name(at) === piece);
   const rule = (c, at) => cases.find(x => x.case === c && (!at || x.at === at) && (!x.shows || see(x.at, x.shows.split(' ')[1]) === x.shows[0].toUpperCase()));
   const play = (r, more = {}) => (r ? { do: 'case', rule: r, moves: r.moves, ...more } : { do: 'none', ...more });
@@ -66,12 +67,16 @@ export function next(step, cases, see, mine = null) {
   // --- Step 2: every top corner to its place; it may still be turned
   if (step === 'places') {
     if (LOW.some(at => see(at, 'D') !== 'W')) return { do: 'hold', over: true, moves: ['x2'] };
-    // 2a: "Leave out the yellow of the top one and the white of the bottom one. The same two?"
+    // "Leave out the yellow of the top one and the white of the bottom one. The same two?" Count them; what to do is said by what one sees (Boaz, 2026-12-27)
     const right = TOP.filter((at, k) => name(at).replace('Y', '') === name(LOW[k]).replace('W', '')), turned = mine?.turned || 0, about = { right, turned };
+    const on = () => (turned < 3 ? { do: 'set', moves: ['U'], ...about, mine: { turned: turned + 1 } } : { do: 'none', ...about });
     if (right.length === 4) return { do: 'done', ...about };
-    if (right.length === 1) return right[0] === 'UFR' ? play(rule('places', 'UFR'), about) : hold(TOP.indexOf(right[0]), about);      // 2c: once; then look again, and once more if needed
-    // 2b: "Turn the top, U, and count again, up to three times"
-    return turned < 3 ? { do: 'set', moves: ['U'], ...about, mine: { turned: turned + 1 } } : play(rule('places-none'), about);
+    if (right.length === 0) return on();                                                       // none: turn the top, count again
+    if (right.length === 1) return way === 'advanced' ? on() : right[0] === 'UFR' ? play(rule('places', 'UFR'), about) : hold(TOP.indexOf(right[0]), about);      // one: it stays at the front right, three go round; then look again
+    const k = TOP.findIndex((at, n) => right.includes(at) && right.includes(TOP[(n + 1) % 4])), wrong = TOP.filter(at => !right.includes(at));      // two, side by side: number k and the one behind it
+    if (k < 0) return play(rule(way === 'advanced' ? 'places-swap' : 'places-across'), { ...about, wrong, across: true });      // across: any hold. Beginner: then turn the top until it fits. Advanced: then count again
+    const n = way === 'advanced' ? (k + 3) % 4 : k;                                            // the two wrong ones: at the left (beginner), in front (advanced)
+    return n ? hold(n, { ...about, wrong }) : play(rule(way === 'advanced' ? 'places-swap' : 'places-beside'), { ...about, wrong });
   }
 
   // --- Step 3: turn the corners, only U' between them
