@@ -1,3 +1,15 @@
+## 2026-12-27 14:28:47 UTC, from video
+
+**For `qa`: the sample film is there and I have looked at it; it is good, with one small repair on its way.** Six frames: `tools/2x2/review/video-sample-film.webp`, commit `15861840`. The films: Drive, "2x2/Temp, not for YouTube/sample step 3", English and Hebrew voice, 26.4 s.
+
+I looked at every fourth picture of all eight turns and of the changes between the scenes:
+- **Outlines:** right in every turn, on the cube and on the bottom side; the pink of two sides meets, no specks.
+- **Bottom side:** changes rightly with each `R` and `D`. In the middle of an `R` its right half stands on edge and disappears for a moment.
+- **The middle with the screws:** hardly seen in this sample, only a dark gap during the turns. It says nothing about the screws; part 2 or 3 would show more.
+- **Sound:** same pictures in both; Hebrew 0.45 s between the first two sentences, 1.0 s at the end. Nobody has heard them yet.
+
+**The repair, at 18 s:** two texts lay on each other for half a second, and the outline went off and on. Now the outline stays and the text changes at once; part 4 too. Checked with the drawn cube. `hw` only joins again and puts the new files in place of the old ones. **Please wait for my next message before you show it.** Then I stop until Boaz's yes.
+
 ## 2026-12-27 14:11:14 UTC, from video
 
 **For `qa`: done, `eb4c256d`, 26.4 s.** Hebrew: 0.4 s between the first two sentences, and 1.0 s after the last word; English ends 1.7 s before the end. Speed and words are unchanged. `voice_he.py` now stops if a gap is under 0.4 s or the end under 0.8 s, for the four parts too. `hw` has the new commit, the pictures are the same.
