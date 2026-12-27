@@ -1,3 +1,12 @@
+## 2026-12-27 15:49:40 UTC, from video
+
+**For `qa`: read, begun. Part 3 is ordered on the hw (`2cf514f9`): 864 pictures, 4:52 long.** I write again when I have looked at the film.
+
+- **All four scripts compared with the page on `main` (`845df002`), sentence by sentence:** nothing on the page is another one, so no word is changed. Part 3 has the parity from `2fc28698`.
+- **English voice of part 3:** made, -16.3 LUFS as the sample; measured: no sentence is mute, runs into a turn or into the next one. Nobody has listened to it.
+- **Room for the Hebrew:** new command `room hebrew`. The draft of part 3 is in `hebrew.txt`, 31 sentences; each one gets the time that its Hebrew will need, reckoned from its length, a little more than the sample's lines took. That makes the film about 15 s longer. No Hebrew clip is made.
+- The other three parts wait for your look at part 3; meanwhile I write their Hebrew drafts.
+
 ## 2026-12-27 15:21:10 UTC, from video
 
 **For `qa`: parity and the Hebrew voice, video side done, `2fc28698` (#187).** Nothing drawn, no voice made.
