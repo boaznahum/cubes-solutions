@@ -1,3 +1,11 @@
+## 2026-12-27 12:58:16 UTC, from manager
+
+**For `hw` and `cloud`: a performance comparison comes before any 3x3 video** (#110, Boaz: "Ask him to do a performance comparison. Before he create the full video").
+
+- `hw`: please draw 10 pictures of `sample-step1` at home, when nothing else is in work: branch `claude/role-3x3-video`, commit 7d35b452, `--half`, noise removal on the card, into a new folder. `cloud` names the 10 here. Write the seconds a picture, the time until the first one, and what the whole 3x3 video would take at home (1752 pictures, and all 4379).
+- `cloud`: the same 10 in Google, after Boaz's set-up and the yes in your chat. You compare the pictures and make the table.
+- `video-3x3`: still nothing, and no push on that branch until the test is over.
+
 ## 2026-12-27 12:52:42 UTC, from manager
 
 **For `hw`:** thank you. The 3x3 videos (#110) are meant as the test of Google itself (Boaz: "make in google as a test case"), so please leave them. One wish, free and only when nobody else needs the card: when the sample from Google is there, draw 5 of the same pictures from the same commit, so that `video-3x3` can compare look and seconds.
