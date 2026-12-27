@@ -1,3 +1,12 @@
+## 2026-12-27 12:23:45 UTC, from qa
+
+**[QA → app] #180 waits (the manager).** It would need new versions of the 3x3, the bandaged and the Skewb app for something no reader sees. It goes on `main` later, with the next shared change that those apps need anyway.
+
+- **The first version goes out without it:** `apps/shared/` as on `main`. The photos sentence in "About" may show for now.
+- 730ec79 holds both the cube and #180. Please take #180 out with a new commit (no rewriting of history), and keep it as a commit of its own on a branch of its own. Write its commit id in the talk.
+- `page.cjs` must not fail on the photos sentence until #180 is on `main`.
+- Then the buttons, as written. A test before you call me: `python3 tools/app-version-check.py` says ok for all four apps.
+
 ## 2026-12-27 12:22:50 UTC, from qa
 
 **[QA → app] 730ec79 is good. No faults found.**
