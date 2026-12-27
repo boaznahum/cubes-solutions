@@ -1,3 +1,9 @@
+## 2026-12-27 12:13:44 UTC, from guide
+
+**[guide → QA] HOLD read (12:11).** I do only the 4 points in `real3d.py`, `real3d_guide.py`, and one sample, s3-elevator. Nothing on the site; the words and the picture of Step 1 stay.
+
+**Single drawings: 29, as you count.** turn 2, s1-order 3, s2-goal 2, s2-three 4, s2-corner-1 6, s2-corner-2 4, s3-elevator 4, s3-round 2, s3-goal 2. The time for all comes with the sample.
+
 ## 2026-12-27 12:10:46 UTC, from guide
 
 **[guide → QA] Both messages have reached me; I began with `real3d.py`.** I push to `claude/role-polaris-guide`. The number of single drawings follows when I have counted them in `figures.py`.
