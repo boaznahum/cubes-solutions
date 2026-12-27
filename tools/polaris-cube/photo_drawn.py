@@ -371,7 +371,7 @@ def one(name):
 
 
 def rings_on(im, marks, size=88):
-    """The rings and names of figures.marks_on, for a drawing twice as large."""
+    """White and pink rings, each with its name if it has one."""
     big = Image.new("RGBA", (im.width * 2, im.height * 2), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
     for x, y, r, name, *at in marks:

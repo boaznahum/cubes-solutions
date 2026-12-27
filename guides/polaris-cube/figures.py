@@ -1,4 +1,4 @@
-"""Draw the flat drawings (img/*.svg) and the photos for the Polaris Cube page. The pictures of the whole puzzle are put
+"""Draw the flat drawings (img/*.svg) and the photo for the Polaris Cube page. The pictures of the whole puzzle are put
 together here too, but drawn by tools/polaris-cube/real3d_guide.py: run that for turn, s1-*, s2-*, s3-* and sheet-*.
 
 Run:  python3 figures.py
@@ -7,10 +7,9 @@ Each SVG carries its own light/dark colours, so it works as a plain <img>.
 The outlines on a face are measured on the straight photos of the solved faces (tools/polaris-cube/photos/face-*.jpg):
 a 4-pointed star, 4 corner pieces and 8 leaves.
 
-corners.jpg is Boaz's photo of the turning position with the Left and Right
-corners marked. The pictures for the leaves step (leaves-setup, elevator-0 to 3,
-round-before, round-after) are also his photos, cropped and marked. These need
-Pillow; without it they are skipped.
+photo.webp is Boaz's photo of one solved face, cut out of its background. The pictures corners, demo-*, leaves-setup,
+elevator-*, leaves-wrong-place and round-* show the same as his other photos, drawn from the model:
+tools/polaris-cube/photo_drawn.py. Pillow is needed; without it the photo is skipped.
 """
 import math
 import os
@@ -841,7 +840,7 @@ def sheet_pictures():
 
 
 # ---- Photos -----------------------------------------------------------------
-# Boaz's photos (600 x 800, in tools/polaris-cube/photos) are cut out of their
+# Boaz's photos (up to 800 high, in tools/polaris-cube/photos) are cut out of their
 # background, so his hand does not show: he asked for that on 2026-12-04. Each
 # outline was traced by hand, in the photo's own pixels, also around a finger that lies
 # on the puzzle: nothing is painted in. (No filter for the colour of skin: white plastic
@@ -878,28 +877,10 @@ def cutout(photo):
     return im
 
 
-def save_photo(im, out, box, width=560):
-    from PIL import Image
+def save_photo(im, out, box):
     im = im.crop(box)
-    im = im.resize((width, round(width * im.height / im.width)), Image.LANCZOS)
     im.save(os.path.join(OUT, out), quality=88, method=6)
     print("wrote", out)
-
-
-def marks_on(im, marks, size=44):
-    """White and pink rings, with an optional label, drawn on top of a cut-out photo."""
-    from PIL import ImageDraw, ImageFont
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
-    except OSError:
-        font = ImageFont.load_default()
-    d = ImageDraw.Draw(im)
-    for x, y, r, name, *at in marks:
-        d.ellipse((x - r - 3, y - r - 3, x + r + 3, y + r + 3), outline=(255, 255, 255, 255), width=12)
-        d.ellipse((x - r, y - r, x + r, y + r), outline=(194, 37, 92, 255), width=6)
-        if name:
-            d.text(tuple(at) or (x, y), name, font=font, fill=(255, 255, 255, 255), anchor="mm",
-                   stroke_width=5, stroke_fill=(0, 0, 0, 255))
 
 
 def around(photo, marks=(), pad=14):
@@ -914,9 +895,10 @@ def around(photo, marks=(), pad=14):
 
 
 # (output name, photo, [(x, y, radius, label)]); a mark may end with the label's own
-# x, y, to keep the letter off what the ring shows.
+# x, y, to keep the letter off what the ring shows. Only the first is a photo on the page; tools/polaris-cube/photo_drawn.py
+# draws the others from the model and takes the rings from here.
 PAGE_PHOTOS = [
-    ("photo.png", "face-solved-yellow.jpg", []),
+    ("photo.webp", "face-solved-yellow.jpg", []),
     ("corners.webp", "run2-turning-position-right-and-left-corners.jpg",
      [(128, 352, 62, "Left"), (352, 372, 62, "Right")]),
     ("demo-before.webp", "start-cube-white-red-green.jpg", []),
@@ -935,21 +917,14 @@ PAGE_PHOTOS = [
 ]
 
 
-# Before and after, side by side on the page: a crop box of the same size for both. (The second
-# photo itself ends in the middle of the white corner, so its box ends there too.)
-SAME_SIZE = {"round-before.webp": (58, 151, 582, 685), "round-after.webp": (76, 172, 600, 706)}
-
-
 def page_photos():
     try:
         import PIL  # noqa: F401
     except ImportError:
         print("skipped the photos (needs Pillow)")
         return
-    for out, photo, marks in PAGE_PHOTOS:
-        im = cutout(photo)
-        marks_on(im, marks, 34 if out.startswith("corners") else 44)
-        save_photo(im, out, SAME_SIZE.get(out) or around(photo, marks))
+    out, photo, _ = PAGE_PHOTOS[0]                                # the only one; photo_drawn.py draws the others
+    save_photo(cutout(photo), out, around(photo))
 
 
 if __name__ == "__main__":
