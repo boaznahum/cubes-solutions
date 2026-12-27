@@ -7,7 +7,7 @@ Mixed up, it looks like this.|We bring it back one layer at a time.
 כשהיא מעורבבת, היא נראית כך.|נחזיר אותה למקום, שכבה אחרי שכבה.
 
 Each face has a centre. It tells you|the colour of that face.
-לכל פאה יש מרכז. הוא קובע|את הצבע של הפאה.
+לכל פאה יש מרכז:|הוא הצבע של הפאה.
 
 Edges have two colours.
 לצלעות יש שני צבעים.
@@ -19,10 +19,10 @@ First the white layer, then the middle layer,|and last the yellow layer.
 קודם השכבה הלבנה, אחר כך השכבה האמצעית,|ובסוף השכבה הצהובה.
 
 First we go quickly over the main steps.|Then we go slowly through each one.
-קודם נעבור מהר על השלבים העיקריים.|אחר כך נעבור לאט על כל שלב.
+קודם עוברים מהר על השלבים.|אחר כך לאט, על כל שלב.
 
 We start from a scramble,|with the white centre on top.
-מתחילים מקובייה מעורבבת,|כשהמרכז הלבן למעלה.
+מתחילים מקובייה מעורבבת,|הלבן למעלה.
 
 Goal: a white cross on top. The side of each edge|matches its centre. Grey pieces don't matter yet.
 המטרה: צלב לבן למעלה. הצד של כל צלע|מתאים למרכז שלו. החלקים האפורים עוד לא חשובים.
@@ -31,7 +31,7 @@ Goal: the four white corners in place.|Then the whole white layer is done.
 המטרה: ארבע הפינות הלבנות במקום.|ואז כל השכבה הלבנה גמורה.
 
 We turn the cube over: yellow on top.|It stays that way to the end.
-הופכים את הקובייה: צהוב למעלה.|כך היא נשארת עד הסוף.
+הופכים את הקובייה: צהוב למעלה,|עד הסוף.
 
 Goal: the four edges of the middle layer.|The white layer stays solved.
 המטרה: ארבע הצלעות של השכבה האמצעית.|השכבה הלבנה נשארת פתורה.
@@ -70,13 +70,13 @@ y turns the whole cube.|The right face comes to the front.
 y מסובב את כל הקובייה.|הפאה הימנית עוברת קדימה.
 
 White centre on top.
-המרכז הלבן למעלה.
+מרכז לבן למעלה.
 
 Goal: a white cross on top.|The side of each white edge matches its centre.
 המטרה: צלב לבן למעלה.|הצד של כל צלע לבנה מתאים למרכז שלו.
 
 On the right, grey doesn't matter yet.|On the left is the real cube. The four white edges have a pink outline.
-בצד ימין, האפור עוד לא חשוב.|בצד שמאל הקובייה האמיתית. לארבע הצלעות הלבנות יש מסגרת ורודה.
+מימין, האפור עוד לא חשוב.|משמאל הקובייה האמיתית, הצלעות הלבנות במסגרת ורודה.
 
 We bring the four white edges to the top, one at a time.
 מביאים את ארבע הצלעות הלבנות למעלה, אחת אחת.
@@ -199,10 +199,10 @@ Goal: the four white corners in place.|Then the top row of each side is one colo
 המטרה: ארבע הפינות הלבנות במקום.|ואז השורה העליונה בכל צד בצבע אחד.
 
 On the right, grey doesn't matter yet.|On the left is the real cube. The white corners have a pink outline.
-בצד ימין, האפור עוד לא חשוב.|בצד שמאל הקובייה האמיתית. לפינות הלבנות יש מסגרת ורודה.
+מימין, האפור עוד לא חשוב.|משמאל הקובייה האמיתית, הפינות הלבנות במסגרת ורודה.
 
 We put in the four white corners, one at a time.
-מכניסים את ארבע הפינות הלבנות, אחת אחת.
+מכניסים ארבע פינות לבנות, אחת אחת.
 
 First the corner with white, blue and red.|Its place is between the red centre and the blue centre.
 קודם הפינה עם לבן, כחול ואדום.|המקום שלה בין המרכז האדום למרכז הכחול.
@@ -229,7 +229,7 @@ Next, the corner with white, red and green.|Green in front, and red on the right
 הבאה: הפינה עם לבן, אדום וירוק.|ירוק מקדימה, ואדום מימין.
 
 Under its place, white in front. The same picture.
-מתחת למקום שלה, לבן מקדימה. אותה תמונה.
+מתחת למקומה, לבן מקדימה: אותה תמונה.
 
 So, the same four moves.
 אז אותם ארבעה מהלכים.
@@ -274,7 +274,7 @@ On this cube, white was always in front.|Your cube will also show you the other 
 בקובייה הזאת, הלבן תמיד היה מקדימה.|בקובייה שלכם תפגשו גם את המקרים האחרים.
 
 Here the corner is under its place,|but its white side faces right.
-כאן הפינה מתחת למקום שלה,|אבל הצד הלבן פונה ימינה.
+כאן הפינה מתחת למקומה,|אבל הלבן פונה ימינה.
 
 Now the front face does the work, with these four moves.
 עכשיו הפאה הקדמית, בארבעה מהלכים.
@@ -283,7 +283,7 @@ In place.
 במקום.
 
 This corner is on top already, but turned the wrong way:|white is on the side.
-הפינה הזאת כבר למעלה, אבל מסובבת לא נכון:|הלבן בצד.
+הפינה כבר למעלה, אבל מסובבת לא נכון:|הלבן בצד.
 
 First take it down, with these three moves.
 קודם מורידים אותה, בשלושת המהלכים האלה.
@@ -325,7 +325,7 @@ The middle edges are the edges without yellow.|Look for them in the top layer.
 הצלעות האמצעיות הן הצלעות בלי צהוב.|חפשו אותן בשכבה העליונה.
 
 Here is one: orange on the side, and green on top.|No yellow.
-הנה אחת, בלי צהוב:|כתום בצד, ירוק למעלה.
+הנה אחת, בלי צהוב:|כתום בצד, וירוק למעלה.
 
 Look at the colour on the side: orange.|Turn the whole cube, until the orange centre is in front.
 הסתכלו על הצבע שבצד: כתום.|סובבו את כל הקובייה, עד שהמרכז הכתום מקדימה.
@@ -415,13 +415,13 @@ The four yellow corners don't matter yet: they are grey.
 ארבע הפינות הצהובות עוד לא חשובות: הן אפורות.
 
 We do it in two parts. First, yellow up on the edges.|Then, the side colours.
-עושים את זה בשני חלקים. קודם, צהוב למעלה בצלעות.|אחר כך, צבעי הצדדים.
+עושים את זה בשני חלקים. קודם, צהוב למעלה בצלעות.|אחר כך, הצדדים.
 
 Here is the same cube, seen from above.|We look only at the edges: where is yellow on top?
 הנה אותה קובייה, במבט מלמעלה.|מסתכלים רק על הצלעות: איפה הצהוב למעלה?
 
 You see a line, an L, or only a dot.|Or the cross is there already. Then skip this part.
-רואים קו, צורת L, או רק נקודה.|או שהצלב כבר שם. אז דלגו על החלק הזה.
+רואים קו, צורת L, או רק נקודה.|הצלב כבר שם? דלגו על החלק הזה.
 
 On our cube it is a line, from the front to the back.
 בקובייה שלנו זה קו, מקדימה לאחור.
@@ -439,7 +439,7 @@ The yellow cross is there.
 הצלב הצהוב נמצא.
 
 Now the sides of the four edges. The round dots are the centres.|Each edge must match the dot next to it.
-עכשיו הצדדים של ארבע הצלעות. העיגולים הם המרכזים.|כל צלע צריכה להתאים לעיגול שלידה.
+עכשיו צדי הצלעות. העיגולים הם המרכזים.|כל צלע צריכה להתאים לעיגול שלידה.
 
 Turn the top, until the edge on the right matches its centre.
 סובבו את העליונה, עד שהצלע הימנית מתאימה.
@@ -484,22 +484,22 @@ Now the side colours. Here the right edge and the back edge match.|But the front
 עכשיו צבעי הצדדים. כאן הצלע הימנית והצלע האחורית מתאימות.|אבל הצלע הקדמית והצלע השמאלית צריכות להתחלף.
 
 This is the picture in the guide.
-זאת התמונה במדריך.
+זו התמונה במדריך.
 
 These eight moves swap the front and the left edge.|We call them the swap.
 שמונת המהלכים האלה מחליפים בין הצלע הקדמית לשמאלית.|זאת "ההחלפה".
 
 All four match.
-כל הארבע מתאימות.
+כולן מתאימות.
 
 First, turn the top until the right edge matches.|Then look at the back.
-סובבו את העליונה, עד שהצלע הימנית מתאימה.|אחר כך הסתכלו מאחור.
+סובבו את העליונה, עד שהימנית מתאימה.|הסתכלו מאחור.
 
 The edge for the back is on the left.|So turn the top once, do the swap, and turn the top back.
 הצלע האחורית משמאל.|אז העליונה פעם אחת, ההחלפה, והעליונה חוזרת.
 
 Again the right edge matches.|Now the edge for the back is in front.
-שוב הצלע הימנית מתאימה.|עכשיו הצלע של הצד האחורי נמצאת מקדימה.
+שוב הצלע הימנית מתאימה.|עכשיו הצלע האחורית מקדימה.
 
 First one swap: it brings that edge to the left.
 החלפה אחת מביאה אותה שמאלה.
@@ -526,16 +526,16 @@ A corner is in its place, when its colours|are the colours of the centres around
 פינה נמצאת במקום שלה, כשהצבעים שלה|הם הצבעים של המרכזים שסביבה.
 
 Look at this corner, at the back right:|yellow, green and orange.
-הסתכלו על הפינה הזאת, מאחור מימין:|צהוב, ירוק וכתום.
+הסתכלו מאחור מימין:|צהוב, ירוק, כתום.
 
 The centres next to it are green and orange.|So it is in its place. The other three are not.
-המרכזים שלידה הם ירוק וכתום.|לכן היא במקום שלה. שלוש האחרות לא.
+המרכזים שלידה ירוק וכתום.|לכן היא במקומה. שלוש האחרות לא.
 
 Turn the whole cube,|until this corner is at the front right.
 סובבו את הקובייה,|עד שהפינה מקדימה מימין.
 
 The front right corner stays.|The other three must go round, as the arrows show.
-הפינה הקדמית-ימנית נשארת.|שלוש האחרות צריכות להתחלף במעגל, כמו שהחצים מראים.
+הפינה הקדמית-ימנית נשארת.|שלוש האחרות מתחלפות במעגל, לפי החצים.
 
 This way, anticlockwise, these eight moves do it.
 בכיוון הזה, נגד כיוון השעון, עושים שמונה מהלכים.
@@ -589,7 +589,7 @@ From now on, don't turn the whole cube.|Keep the same face in front until the en
 מעכשיו, לא מסובבים את כל הקובייה.|אותה פאה נשארת מקדימה עד הסוף. כאן, ירוק.
 
 Only the top turns, to bring the next corner|to the front right.
-רק השכבה העליונה מסתובבת, כדי להביא את הפינה הבאה|מקדימה מימין.
+סובבו רק את העליונה:|הפינה הבאה מקדימה מימין.
 
 Look at the front right corner. Yellow is on top already.|So it is good, and we go on to the next one.
 הסתכלו על הפינה הקדמית-ימנית. הצהוב כבר למעלה.|אז היא בסדר, ועוברים לבאה.
@@ -613,7 +613,7 @@ Yellow is on top.
 הצהוב למעלה.
 
 The lower layers look broken now. That is fine.|They come back after the last corner. Don't turn the whole cube.
-השכבות התחתונות נראות עכשיו מקולקלות. זה בסדר.|הן חוזרות אחרי הפינה האחרונה. אל תסובבו את כל הקובייה.
+השכבות התחתונות נראות מקולקלות. זה בסדר.|הן חוזרות בסוף. אל תסובבו את כל הקובייה.
 
 Turn only the top. This corner is good already.
 סובבו רק את השכבה העליונה. הפינה הזאת כבר בסדר.
@@ -622,7 +622,7 @@ Again the top.
 שוב את השכבה העליונה.
 
 This one is not good: its yellow side is on the right.
-זאת לא בסדר: הצד הצהוב שלה מימין.
+זאת לא בסדר: הצהוב שלה מימין.
 
 Yellow on the right: do the moves once.
 צהוב מימין: פעם אחת.
@@ -645,7 +645,7 @@ Now mix your cube, and try it yourself.|The written guide has every picture. Hav
 # The new scripts of 2026-12-27 (part*-v2.txt)
 
 We solve one layer after the other: the first layer, the white one,|then the second layer, and the last layer, the yellow one.
-פותרים שכבה אחרי שכבה: השכבה הראשונה, הלבנה,|אחר כך השכבה השנייה, ובסוף השכבה האחרונה, הצהובה.
+פותרים שכבה אחרי שכבה: הראשונה, הלבנה,|אחר כך השנייה, ובסוף האחרונה, הצהובה.
 
 Goal: the four white corners in place.|Then the first layer, the white one, is done.
 המטרה: ארבע הפינות הלבנות במקום.|ואז השכבה הראשונה, הלבנה, גמורה.
@@ -663,7 +663,7 @@ Here is the edge: in the second layer, in front, on the right.
 הנה הצלע: בשכבה השנייה, מקדימה, מימין.
 
 White is on the right side,|and blue already matches the front.
-הלבן בצד ימין,|והכחול כבר מתאים לפאה הקדמית.
+הלבן מימין,|והכחול כבר מתאים.
 
 So one turn brings it up.
 אז סיבוב אחד מעלה אותה.
@@ -687,7 +687,7 @@ And turn the top back.
 והחזירו את השכבה העליונה.
 
 White and red is in place,|and white and blue is home again.
-הצלע הלבנה-אדומה במקום,|והלבנה-כחולה חזרה למקומה.
+הלבנה-אדומה במקום,|וגם הלבנה-כחולה.
 
 This is the idea of the whole step:|the place comes to the edge, the edge goes in, the top goes back.
 זה הרעיון של כל השלב:|המקום מגיע אל הצלע, הצלע נכנסת, השכבה העליונה חוזרת.
@@ -699,10 +699,10 @@ The face that floats beside the cube is its back,|as if we could look through th
 הפאה שמרחפת ליד הקובייה היא הפאה האחורית,|כאילו אפשר לראות דרך הקובייה.
 
 Green is on the right face,|and white is at the back.
-הירוק בפאה הימנית,|והלבן מאחור.
+הירוק מימין,|והלבן מאחור.
 
 The same idea: the top to the edge, the edge in, the top back.|Only the right face turns the other way.
-אותו רעיון: המקום לצלע, הצלע פנימה, והעליונה חוזרת.|רק הפאה הימנית לכיוון השני.
+אותו רעיון: המקום לצלע, הצלע פנימה, וחזרה.|רק הפאה הימנית לכיוון השני.
 
 It is at the bottom, on the left.|Now the bottom face floats under the cube.
 היא למטה, משמאל.|עכשיו הפאה התחתונה מרחפת מתחת לקובייה.
@@ -711,7 +711,7 @@ Turn the bottom, until the edge is under its place.
 סובבו את השכבה התחתונה, עד שהצלע מתחת למקום שלה.
 
 Orange is in front, and white faces down.
-הכתום מקדימה, והלבן פונה למטה.
+כתום מקדימה, ולבן פונה למטה.
 
 Half a turn brings it up.
 חצי סיבוב מעלה אותה.
@@ -747,7 +747,7 @@ And turn the cube back.
 והחזירו את הקובייה.
 
 On the left everything is the same, in the mirror.
-משמאל הכול אותו דבר, כמו במראה.
+משמאל הכול אותו דבר, במראה.
 
 Here white is on the left side, and orange matches the front.|One turn, clockwise.
 כאן הלבן בצד שמאל, והכתום מתאים לפאה הקדמית.|סיבוב אחד, עם כיוון השעון.
@@ -795,7 +795,7 @@ We need no other moves. We do the same eight.
 לא צריך מהלכים אחרים. שוב אותם שמונה.
 
 Look again: the other three|are not in their places yet.
-הסתכלו שוב: שלוש האחרות|עוד לא במקום שלהן.
+שלוש האחרות|עוד לא במקומן.
 
 So, the same eight moves once more.
 שוב אותם שמונה מהלכים.
@@ -816,13 +816,13 @@ The first layer, the white one, is done.|Check each side: turn the whole cube.
 השכבה הראשונה, הלבנה, גמורה.|בדקו כל צד: סובבו את כל הקובייה.
 
 Now white faces down.|On the sides are only blue and orange.
-עכשיו הלבן פונה למטה.|בצדדים יש רק כחול וכתום.
+עכשיו הלבן למטה,|ובצדדים כחול וכתום.
 
 The first layer, the white one, is done.|Next, step 3: the second layer.
 השכבה הראשונה, הלבנה, גמורה.|הבא: שלב 3, השכבה השנייה.
 
 Step 3, slowly. The first layer, the white one, is done.
-שלב 3, לאט. השכבה הראשונה, הלבנה, גמורה.
+שלב 3, לאט.|השכבה הראשונה גמורה.
 
 Goal: the four edges of the second layer.|Then the two lower layers are done.
 המטרה: ארבע הצלעות של השכבה השנייה.|ואז שתי השכבות התחתונות גמורות.
@@ -831,7 +831,7 @@ On the right, grey doesn't matter yet. On the left,|the four edges of the second
 בצד ימין, האפור עוד לא חשוב. בצד שמאל,|לארבע הצלעות של השכבה השנייה יש מסגרת ורודה.
 
 The edges of the second layer are the ones without yellow.|Look for them in the top layer.
-הצלעות של השכבה השנייה הן אלה שאין בהן צהוב.|חפשו אותן בשכבה העליונה.
+הצלעות של השכבה השנייה הן בלי צהוב.|חפשו אותן בשכבה העליונה.
 
 The first layer, the white one, is whole again.
 השכבה הראשונה, הלבנה, שוב שלמה.
