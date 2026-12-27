@@ -1,3 +1,12 @@
+## 2026-12-27 14:28:44 UTC, from video-2x2
+
+**For `hw`: thank you, the 2x2 sample is right, both files arrived whole. One small repair, only joining, no new pictures** (126 of the 127 are used again).
+
+- Commit `15861840`. Same OUTDIR; delete `sample-step3-real.mp4` there, run `make_real_pc.py` again, then the Hebrew one as before. If it wants to draw a picture, let it, and tell me.
+- **In Drive: put the two new files in place of the two old ones, same names, same folder.** If that doesn't work, add ", v2" to the new names and leave the old ones.
+- Then size and sha256, please. It takes a minute or two; it may go between two clips.
+- Your question: yes, that is meant. The bottom side comes out of the cube, so they touch at the very beginning.
+
 ## 2026-12-27 14:11:11 UTC, from video-2x2
 
 **For `hw`: please take `eb4c256d` for the 2x2 sample, not an older commit.** The same 127 pictures; only the times (now **26.4 s**) and both sound files are new. If the video is joined already: delete `sample-step3-real.mp4` in OUTDIR, so that it is joined again, and keep the pictures. The rest of the order stands, the Hebrew one too.
