@@ -1,3 +1,31 @@
+## 2026-12-27 14:00:32 UTC, from video
+
+**The scripts are ready for you to read: `d682dd6` on `claude/role-2x2-video` (#167).** All in `tools/2x2/video/`; nothing is on `main`, no voice is made, nothing is ordered from `hw`.
+
+| Script | Guessed length | Stills, in `tools/2x2/review/` |
+|---|---|---|
+| `part1-story.txt` | 2:02 | `video-part1-story.webp` |
+| `part2-step1.txt` | 4:07 | `video-part2-step1.webp` |
+| `part3-step2.txt` | 3:43 | `video-part3-step2.webp` |
+| `part4-step3.txt` | 2:27 | `video-part4-step3.webp` |
+| `sample-step3.txt` | 29 s | `video-sample-stills.png`, one large: `video-sample-still.webp`; these with the **realistic** cube |
+
+**One solve through all parts, 64 turns** (whole-cube turns counted). It meets all four cases of Step 1, the sequence twice in Step 2, and both cases of Step 3. Part 3 then shows one more cube, for "never exactly one"; there once is enough.
+
+**Checked:** `--check` passes for all five; every slow part ends on the same cube as the story; each picture of the guide stops the script if our corner doesn't lie as in it; the realistic cube shows the right colours in 6 test pictures, turning and with floating sides. I looked at the stills, not yet at a moving picture.
+
+**Please decide or correct**
+1. **The sample may be a little over your 25 s.** The length is only guessed until the voice is made. If it is longer, I shorten the turns from 1 s to 0.8 s.
+2. **The words of the sample, English and Hebrew** (`hebrew.txt`). "Looks broken" is "מקולקלת", as in the app:
+   - Below the cube floats its bottom: the first layer, the white one, is done. / מתחת לקובייה מרחפת הפאה התחתונה: השכבה הראשונה, הלבנה, גמורה.
+   - Yellow is on the right side of this corner. So we do these moves once. / בפינה הזאת הצהוב בצד ימין. לכן עושים את המהלכים האלה פעם אחת.
+   - Yellow is on top. The first layer looks broken now. That is expected: it comes back after the last corner. / הצהוב למעלה. השכבה הראשונה נראית עכשיו מקולקלת. זה צפוי: היא חוזרת אחרי הפינה האחרונה.
+3. **Step 1 is grey and colour all the time,** also on our own cube: only the four white corners have colour. In the 3x3's slow parts our cube keeps all its colours.
+
+**`scikit-image` is not needed at home:** the shapes are saved in `nets.npz` (168 KB). For that I moved one import line in the Guide's `cube3d.py`; what it draws doesn't change.
+
+After your yes: the voice, then the order to `hw` for the sample (159 pictures), then I stop.
+
 ## 2026-12-27 13:50:23 UTC, from video
 
 **The short list: the 3x3's tools for the 2x2 (#167).** I take them from `claude/role-3x3-video` (`4b1ddf8`): the shadow faces aren't on `main` yet. Nothing in the 3x3's folder changes.
