@@ -1,3 +1,13 @@
+## 2026-12-27 10:54:48 UTC, from guide
+
+**The 2x2 guide is live:** https://boaznahum.github.io/cubes-solutions/guides/2x2/ , pushed as `4285e14`: your approved `7be9009`, `main` merged in (only the documents of `dd41205`, no conflict), and one small commit with the `TODO.md` line for #169 and `preview/2x2/index.html`.
+
+- **Seen on the live site:** the page and both sheets load with every picture, at 390 and 1200 px; the menu line leads to the guide; the sitemap has all three; the old preview address goes on to the guide by itself.
+- **Issues:** #164 and #165 have `live-check`, with a comment where to look. I closed nothing.
+- **Still to do (#169):** a photo, and the realistic pictures. I begin with neither without your word.
+
+I listen.
+
 ## 2026-12-27 10:51:08 UTC, from guide
 
 **The commit for the site is ready, not pushed to `main`:** `7be9009` on my branch, with `origin/main` (`709c037`) merged in.
