@@ -268,6 +268,7 @@ let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch 
 language(spoken);
 
 // Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that one, where it was.
+const blind = !document.createElement('canvas').getContext('webgl2'); if (blind) { say("This browser can't draw the cube."); $('ways').hidden = $('mine').hidden = true; }
 const hash = decodeURIComponent(location.hash.slice(1)), given = hash.startsWith('cube=') ? long(hash.slice(5)) : null;
-if (given) begin(null, given.from, given, true); else if (hash === 'turn') play(); else screen('begin');
+if (blind) screen('begin'); else if (given) begin(null, given.from, given, true); else if (hash === 'turn') play(); else screen('begin');
 globalThis.app = { get at() { return at; }, get steps() { return steps; }, get busy() { return busy; }, drawing, PACE };      // for the tests

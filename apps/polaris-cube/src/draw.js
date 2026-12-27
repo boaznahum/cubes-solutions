@@ -12,12 +12,12 @@ export const VIEW = { yaw: 32, pitch: 27 };      // the reader's hold: the front
 const INK = { orange: '#ff8a00', cyan: '#00c8ff' }, frame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
 const sheet = () => document.createElement('canvas'), ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));      // ends: 1 as a movement begins and ends, 0 in the middle
 const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };
-const big = new Set(), again = () => { if (!document.hidden) for (const d of big) if (d.el.isConnected && d.el.clientWidth && d.last) d.show(...d.last); };
+const drawn = new Map(), again = () => { if (!document.hidden) for (const [el, d] of drawn) if (!el.isConnected) drawn.delete(el); else if (el.clientWidth && d.last) d.show(...d.last); };      // every picture of the page, the small ones too (#196)
 document.addEventListener('picturelost', () => setTimeout(again, 500)); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again);      // the phone may take the picture away in the background (issue 100)
 
 export class Drawing {
   /** small: only the puzzle, for the lists */
-  constructor(canvas, small = false) { Object.assign(this, { el: canvas, g: canvas.getContext('2d'), small, run: 0, rate: 1, matters: null, arrows: [], close: null, fine: 3, mask: sheet(), ring: sheet(), side: sheet() }); if (!small) big.add(this); }
+  constructor(canvas, small = false) { Object.assign(this, { el: canvas, g: canvas.getContext('2d'), small, run: 0, rate: 1, matters: null, arrows: [], close: null, fine: 3, mask: sheet(), ring: sheet(), side: sheet() }); drawn.set(canvas, this); }
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }

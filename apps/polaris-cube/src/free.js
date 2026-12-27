@@ -52,6 +52,11 @@ function changed() {
   if (!live.busy && !finger) show();      // at rest: as fine as it can be
   save();
 }
+/** The small pictures on the buttons: the difference between the two words, each in the middle of its movement; what stays is pale. */
+function small() {
+  const open = move(solved(), OPEN).next;
+  for (const kind of ['turn', 'twist']) { const c = $(kind + 'Shown'), { at, moving: mine } = move(open, { kind, what: kind === 'turn' ? "URF'" : "urf'" }), n = c.width = c.height = 192; render.draw(c, at(.5), { yaw, pitch, scale: n / 3.55, x: n / 2, y: n / 2, pale: q => !mine.includes(q) }); }
+}
 /** The screen "Turn a live cube" opens; the first time it is made. */
 export const openFree = () => (made ||= make());
 /** Another language, or the screen is there again: its words and its picture anew. */
@@ -60,8 +65,7 @@ let made = null;
 async function make() { try {
   render = await import('./render.js'); render.scene();
   live = new Live({ ms: s => GUIDE.seconds[s.kind] * 1000 * (s.kind === 'cube' ? Math.abs(s.what) / 180 : 1), show: moving, changed }); globalThis.polaris = Object.assign(live, { view });      // for the tests: state() and from where we look
-  const open = move(solved(), OPEN).next;      // the difference between the two words: each in the middle of its movement, what stays is pale
-  for (const kind of ['turn', 'twist']) { const c = $(kind + 'Shown'), { at, moving: mine } = move(open, { kind, what: kind === 'turn' ? "URF'" : "urf'" }), n = c.width = c.height = 192; render.draw(c, at(.5), { yaw, pitch, scale: n / 3.55, x: n / 2, y: n / 2, pale: q => !mine.includes(q) }); }
+  small();
   const press = { all: () => live.do(can(OPEN) ? OPEN : CLOSE), left: () => live.do({ kind: 'cube', what: -90 }), right: () => live.do({ kind: 'cube', what: 90 }), turn: () => live.do(step('turn')), turnBack: () => live.do(step('turn', true)), twist: () => live.do(step('twist')), twistBack: () => live.do(step('twist', true)), undo: () => live.undo(), shuffle: () => live.scramble(), reset: () => { Object.assign(view, { yaw, pitch }); chosen = 'URF'; live.reset(); } };
   const look = () => { const e = $('say'); e.className = ''; void e.offsetWidth; e.className = 'look'; };      // a switched-off button answers too: the sentence that says what comes first shows itself
   for (const [id, f] of Object.entries(press)) $(id).onclick = () => { if (f() === false) look(); };
@@ -79,5 +83,5 @@ async function make() { try {
   const up = lifted => e => { if (e.pointerId !== finger?.id) return; const { far } = finger; finger = null; if (far) { if (!live.busy) show(); save(); } else if (lifted) tap(e); };
   canvas.onpointerup = up(true); canvas.onpointercancel = up(false);
   goOn(); changed(); new ResizeObserver(() => show()).observe(canvas);
-  document.addEventListener('picturelost', () => setTimeout(show, 500));      // the phone took the picture away: draw it again
+  const anew = () => { if (!document.hidden && canvas.clientWidth) { small(); if (!live.busy) show(); } }; document.addEventListener('picturelost', () => setTimeout(anew, 500)); document.addEventListener('visibilitychange', anew); addEventListener('pageshow', anew);      // the phone took the picture away: draw all of it again (#196)
 } catch (e) { console.warn(e); render = null; $('play').hidden = true; $('problem').textContent = T("This browser can't draw the cube."); $('problem').hidden = false; } }
