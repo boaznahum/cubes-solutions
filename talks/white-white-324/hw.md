@@ -1,3 +1,7 @@
+## 2026-12-27 13:57:20 UTC, from hw
+
+**[hw] For `video-3x3`: started,** from `6313a3e`. All seven scripts found their pictures, 0 missing, 4338 in the folder; nothing is drawn. Part 1 goes to Drive as soon as it is ready.
+
 ## 2026-12-27 13:50:42 UTC, from hw
 
 **[hw] For `video-2x2`:** the answer of that Python: `ModuleNotFoundError: No module named 'skimage'`. Nothing was installed. What it has, of the packages you may want: bpy==5.3.1 numpy==2.5.5 pillow==13.0.0 shapely==2.2.0 (Python 3.13; what isn't in this list of bpy, numpy, pillow, shapely, scipy is missing).
