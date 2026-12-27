@@ -38,7 +38,7 @@ const { open } = require('./site.cjs'), args = process.argv.slice(2), size = arg
     await p.click('#restart'); await p.click('#mine'); ok(await p.locator('#mineList .own').count() === 1, 'My cubes: one'); await p.click('#mineList .own .link >> nth=0'); await p.fill('#mineList input', 'Mine'); await p.press('#mineList input', 'Enter'); ok(/Mine/.test(await p.textContent('#mineList')), 'with a name'); await p.click('#mineBack');
   }
   if (part('lost')) {      // "I'm lost" in every step, and from the cube of the start
-    await choose(6); await rest();
+    await choose(7); await rest();
     const lost = async what => { const turn = await at(); await p.click('#lostBtn'); await p.click('#lostNo'); await p.click('#lostYes'); await rest(); await look(); const before = await at() === turn - 1; if (before) { await p.click('#next'); await rest(); await look(); } ok(before && await at() === turn, `"I'm lost", one move back: the page before, and Next plays the move, page ${turn + 1}, ${what}`); };
     await find('a turn in Step 1', () => app.steps[app.at].turn.length === 1 && app.steps[app.at].count > 0); await lost('Step 1');
     await find('a star with a hold', () => app.steps[app.at].title === 'Which star?' && app.steps[app.at].turn.length); await lost('Which star?');      // pages without a move are before it: not back to the first of them
