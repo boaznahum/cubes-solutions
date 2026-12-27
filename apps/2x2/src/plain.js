@@ -97,7 +97,7 @@ export function findPlain(img, near) {
   }
   if (!tries.length) return null;
   tries.sort((x, y) => y[1] - x[1]);
-  const done = []; for (const [q] of tries) { if (done.length > 5) break; if (!done.some(([, , o]) => Math.max(...o.map((p, k) => Math.min(...q.map(r => Math.hypot(p[0] - r[0], p[1] - r[1]))))) < size(q) * .06)) done.push([...settle(b, q), q]); }
+  const done = []; for (const [q] of tries) { if (done.length > 7) break; if (!done.some(([, , o]) => Math.max(...o.map((p, k) => Math.min(...q.map(r => Math.hypot(p[0] - r[0], p[1] - r[1]))))) < size(q) * .06)) done.push([...settle(b, q), q]); }
   const [q, f] = done.sort((x, y) => y[1] - bent(y[0]) - x[1] + bent(x[0]))[0], r = fit(b, q, true), lean = bent(q);
-  return { q: q.map(p => p.map(v => v * b.step)), fit: f, lean, one: r.one, end: r.end, ends: r.ends, hole: r.hole, cross: r.cross, sure: r.one > .55 && r.most > .75 && r.cross > .5 && r.end > .5 && r.ends > .65 && r.hole > .5 && lean < .25 };
+  return { q: q.map(p => p.map(v => v * b.step)), fit: f, lean, one: r.one, end: r.end, ends: r.ends, hole: r.hole, cross: r.cross, most: r.most, sure: r.one > .55 && r.most > .75 && r.cross > .3 && r.end > .45 && r.ends > .7 && r.hole > .85 && f > 2.55 && lean < .25 };
 }
