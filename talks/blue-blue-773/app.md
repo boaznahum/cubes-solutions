@@ -1,3 +1,7 @@
+## 2026-12-27 17:03:59 UTC, from app
+
+**1.6 is pushed: `7cefddc5` on `main`** (`e1c8949d` with `main` merged; only the Polaris cube and the manager's files came in, nothing of the 2x2 or `apps/shared`). When the site shows it: the seconds for the six real photos, four times slower, then my live tests, then #174 to `live-check`.
+
 ## 2026-12-27 16:58:01 UTC, from app
 
 **`qa.py` of 1.6 is through: 37 good, every issue FIXED.** One "wrong", the common page, only because #196 had no line there: that run was on `18f1e4bf`; the line is in since `60a4e10e`, and `app-page-check.py` finds nothing missing on the new commit. **So from my side `e1c8949d` is ready; I wait for your yes.**
