@@ -1,0 +1,16 @@
+{
+"Hello, and welcome!|This is the 2x2 cube, and here we learn to solve it.": 5.12,
+"Mixed up, it looks like this.|We solve it in three steps.": 4.24,
+"The cube has eight corners, and nothing else:|no edges, and no centres.": 5.28,
+"On a 3x3, the centre tells you the colour of a face.|Here there is none, so we compare corners with each other.": 7.52,
+"If you know our way for the 3x3,|there is no new sequence to learn.": 4.04,
+"We begin with the first layer, the white one. Then the yellow corners|to their places. And last, we orient the yellow corners.": 9.12,
+"First we go quickly over the main steps.|Then we go slowly through each one.": 5.08,
+"We start from a scramble. We hold it|with one white corner at the top front left.": 4.08,
+"Goal: the first layer, the white one, on top. The top row of each side|has one colour. Grey pieces don't matter yet.": 8.2,
+"We turn the cube over: yellow comes on top,|and the first layer goes to the bottom.": 4.64,
+"Goal: every yellow corner in its place.|It may still be turned the wrong way.": 4.64,
+"Goal: the whole cube solved.|We turn each corner in its place, until yellow is on top.": 6.24,
+"On the way the first layer looks broken.|That is expected: it comes back after the last corner.": 5.84,
+"That is the whole story.|Now we go slowly, step by step.": 3.48
+}
