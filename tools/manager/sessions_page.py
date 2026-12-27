@@ -29,16 +29,16 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "The guide with your GAN is live and tested. App 1.16 with the same cube is live too. Now checks the new videos; the first pictures are right.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "The guide with your GAN is live and tested. App 1.17 with the same cube is live too. Now checks the new videos: parts 3 and 7 are good.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "1.16 is live: the cube looks like your GAN. Now 1.17, small: the little cubes must come back after the page was in the background.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
-        ("work", "Draws the English videos again with your GAN: the first pictures are right, now part 7 as a sample, then all. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
+        ("archived", "1.17 is live and tested: your GAN, and small cubes and photos come back after the page was in the background.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
+        ("work", "Draws the English videos again with your GAN: parts 3 and 7 are ready, the others are being drawn, then the full video. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
         ("work", "App 1.5 is live and tested. Now looks at the four English videos as they come.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("archived", "The guide is finished and live: the parity, your photo of the solved cube, all pictures sharp on a phone.", "session_01YRgLpba9A4G7evyEXbtxem"),
         ("work", "1.5 is live: enter a cube by hand, without photos. Now a better reader for photos of a cube like yours, without black edges.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "All four English videos are drawn. Checks them now; then you get the links.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "The four English videos are ready, under Videos below. Waits for your word on them; it is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -47,9 +47,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Checked how the app solves Step 1: 2,000 cubes, all right. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("work", "The smaller sizes on the page are live. Next: the blurred pictures drawn larger, then Figure 10, then all photos drawn from the model; only the photo at the top stays.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "Makes the page of Step 1, with cubes drawn from the model. Live now is 0.4, only a cube to turn.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
+        ("work", "Checked all 29 pictures of the guide on the site. Next: app 0.5. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "Your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Now figures 11 and 12 in the real look.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
+        ("work", "0.5, which guides you through Step 1, is in its last tests. Live now is 0.4, only a cube to turn.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
@@ -62,7 +62,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "wait", "The four English 2x2 videos are drawn. Next: the 3x3 videos with your GAN, when their order comes.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Home computer", "work", "Draws parts 1, 2, 4, 5 and 6 of the 3x3 videos with your GAN. Please leave the computer awake.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
@@ -108,9 +108,10 @@ DO = {}
 # A link is https://... when it is public, else its name in links.json
 PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4 Second layer", "5 Yellow cross", "6 Yellow corners in place", "7 Turn the yellow corners")
 VIDEOS = [
-    ("3x3", [("English", [(t, f"3x3 English {n}") for n, t in enumerate(PARTS)]),
-             ("Hebrew voice, to be corrected", [(t, f"3x3 Hebrew {n}") for n, t in enumerate(PARTS)])]),
-    ("2x2", [("English, a sample. The four parts are being made", [("One corner of Step 3", "2x2 sample, English")])]),
+    ("3x3", [("New, with your GAN. The other parts are being drawn now", [("3 White corners", "3x3 GAN 3"), ("7 Turn the yellow corners", "3x3 GAN 7")]),
+             ("Old cube, English", [(t, f"3x3 English {n}") for n, t in enumerate(PARTS)]),
+             ("Old cube, Hebrew voice, to be corrected", [(t, f"3x3 Hebrew {n}") for n, t in enumerate(PARTS)])]),
+    ("2x2", [("English", [(t, f"2x2 English {n}") for n, t in enumerate(("1 The story", "2 First layer", "3 Yellow corners in place", "4 Turn the yellow corners"), 1)])]),
     ("Polaris", [("Clips, no sound", [(t, f"Polaris {t}") for t in ("Full corner turn", "Elevator", "Star algorithm")])]),
     ("Bandaged 5x5", [("On YouTube", [("The full solution, 63 minutes", "https://youtu.be/UPlcvhL_EKM"), ("Step 2 cases, 16 minutes", "https://youtu.be/ypQKJUOwzPE")])]),
 ]
@@ -119,7 +120,7 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
     ("Review the apps", "New versions: 3x3 1.16, 2x2 1.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: three notifications, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: four notifications, six questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
