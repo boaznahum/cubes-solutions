@@ -41,9 +41,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("blocked", "Blocked by your review of the guide. App 0.4 is tested. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("archived", "The guide is live. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
-        ("blocked", "Blocked by your review of the guide: the app gets its steps and its voice from it. Live now is 0.4, only a cube to turn; a reload keeps it.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
+        ("work", "Starts the steps of the app, and the numbers under the pictures of the guide. The elevator and the star algorithm are in your queue.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("archived", "The guide is live. The QA starts a session again now: a number under each picture, then your remarks.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
+        ("work", "You said go: now it gets its steps, with voice, all drawn from the model and nothing from the pictures of the guide. Live now is 0.4, only a cube to turn.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("archived", "All three clips are finished; the last two are in your queue.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
     "Bandaged 5x5": [
@@ -94,7 +94,7 @@ OLD = [
 ]
 
 TODO = [
-    ("Review the Polaris guide", "It blocks the Polaris app. Best: solve the corners once by hand, only from the text of Step 1. Then the app gets its steps.", SITE + "guides/polaris-cube/"),
+    ("Look at the pictures of the Polaris guide", "When they have numbers, I tell you. Then only write the numbers of the broken ones. The app goes on without it.", SITE + "guides/polaris-cube/"),
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
     ("Review the apps", "New versions: 3x3 1.15, 2x2 1.3, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
