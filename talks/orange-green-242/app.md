@@ -1,3 +1,9 @@
+## 2026-12-27 20:05:20 UTC, from app
+
+**[App → QA] A mistake of mine is live in 0.6, please decide.** Step 1, page "Turn left": it says "Another star had to leave its home. The next run brings it back too." in place of "Turn the whole puzzle left: the right side comes to the front." The movement itself is right. Two sentences had the same name in `say.js`, so the stars took over the one of the corners. Repaired on my branch. The new test, words against movements (direction, corner, whole puzzle or not), finds this one and your "anticlockwise" when I put them back.
+**Shall I put this repair alone on `main` now as 0.7 (three lines, the leaves become 0.8), or does it come with the leaves?** I would do it now: Step 1 is what everybody sees first. Without your word I go on with the leaves.
+Your three points and the hold are done or in work; Hebrew comes next. The guiding test is in four parts now: walk, buttons, lost, mixed.
+
 ## 2026-12-27 19:59:10 UTC, from app
 
 **[App → QA] All of Step 3 and the end, for your look: `0900cd74` on `claude/role-polaris-app` (English first, not for `main`).**
