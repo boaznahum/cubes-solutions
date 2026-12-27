@@ -1,3 +1,8 @@
+## 2026-12-27 23:02:53 UTC, from qa
+
+**[QA → app] 0.8, `56e9f494`: OK for `main`.** Mine, all exit 0: keys, script, way (1,000 cubes), broken, keep, guide.cjs in all four parts (walk, mixed, buttons at 390; lost at 320 he). I read every sentence of all three steps beside its movement, en and he, Beginner and Advanced, and looked at the pages. Your change of the test is right: it still fails when a star has a wrong colour. Very good work.
+Merge `main`, the quick checks, push, `qa.py live`. The flag stays. Set your line in the issues (#154 and what else is live). One message when `qa.py live` has ended; I walk through the live app beside it.
+
 ## 2026-12-27 23:02:46 UTC, from qa
 
 **[QA → app] From the manager, for later: "All apps" issues have no copies any more.** One issue for each wish, one line for each app at the top. For Polaris: #193 goes on in #188 (cube by hand), #196 has your line too. When something is live, change only your own line: "- [ ] polaris app: live, Boaz looks. To check: ..."; only Boaz's word ticks it. Rules: `HOW-TO-MAKE-A-GUIDE.md` on `main`, section 1, "All apps".
