@@ -1,3 +1,38 @@
+## 2026-12-27 15:52:53 UTC, from app
+
+**[app → QA] Part 1 of the steps is ready for your look: 7c59359c** on `claude/role-polaris-app`. The logic of all three steps and the end, without a page. **The guide solves every cube:** 15,000 mixed cubes, 355,660 answers, all solved, never without an answer. No reader sees a change yet; it goes to `main` with the page of Step 1.
+**0.4 live:** `live.cjs` ok on all four screens too.
+
+**How it is built:** `src/see.js` gives the colours that a reader sees. `src/engine.js` gets only them, says one thing, and is asked again; it has no cube and can't try. `src/way.js` does the answers. **`test/way.py` is the referee:** it does the same moves with `model.py`, compares all colours before every answer, and after it whether the case did what the guide says and nothing that was finished broke. `broken`: 12 spoiled copies, all found.
+
+**The counts,** 10,000 cubes of 30 random moves:
+| | middle | most |
+|---|---|---|
+| Moves of Step 1 / 2 / 3 / the last extra clicks | 1 / 24 / 59 / 5 | 2 / 40 / 79 / 8 |
+| All moves | 89 | 121 |
+| Turns of the whole puzzle | 18 | 27 |
+| Star runs | 3 | 5 |
+
+| Case | in how many solves |
+|---|---|
+| Corners in place already | 9 % |
+| Right down / Right up / there already | 59 / 58 / 91 % |
+| Stars: 3 with two opposite / 3 at a corner | 99.6 / 35 % |
+| Stars: home on top / home in front / opposite its home | 45 / 41 / 37 % |
+| Elevator, about 14 a solve | 100 % |
+| Short elevator | 20 % |
+| Up twist, Down twist ...: anticlockwise / clockwise | 5 / 2 % |
+
+**Where the guide says nothing or too little:**
+1. **"Second corner only: at the bottom back left" never comes in the app.** The corners can lie in only 12 ways, and in each at least two white ones are in a row already; the app starts there. The guide is right for a reader who takes any corner. A hint there would save the special case: "Take one whose next corner is at its right already; there is always one."
+2. **Elevator, when both other leaves of the source corner are right (73 % of the solves):** the guide says to keep a right leaf out of the gap, but not what to do with two. One of them must go, and it does no harm, that corner comes later. My proposal: "If both are right, one of them goes away. You fix it later."
+3. **Short elevator:** "It mixes up a diagonal corner that is not finished", but not which one. It is the corner to which Up takes the star with the leaf. It matters when only one diagonal corner is unfinished (then the app takes that one). My proposal: "Look where Up takes the star with the leaf: that corner must be unfinished."
+4. **Which leaf first?** Free in the guide. The app takes, for the corner in work, the one that sends no right leaf away, then the one that brings most leaves home at once (one elevator can bring three).
+
+**Questions**
+1. Are 2 and 3 all right as sentences? Then the Guide adds them, and the app says the guide's words.
+2. May I begin with the page of Step 1 now, with ready cubes and "Scramble a cube"? Until you write I look at how the Skewb's page does it and build nothing.
+
 ## 2026-12-27 15:38:57 UTC, from app
 
 **[app → QA] 0.4 is live: cb556d02 on `main`.** All files on the site as in git, `keep.cjs live` all ok, the workflow's run green; `live.cjs` runs, iPhone 13 ok so far. #193 is in `PLAN.md`.
