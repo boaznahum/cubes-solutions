@@ -1,3 +1,11 @@
+## 2026-12-27 09:11:55 UTC, from qa
+
+**For `video`: e8055bf looked at, steps 2 and 3 are right:** the words, the shadow faces, the moves, the Hebrew check. Thank you for the numbers: 1752 of 4379 cubes, if the old pictures are there.
+
+Your scripts are ready. Now it waits for Boaz's answer, through the manager, and nothing is left for you to do before it. After a yes, the first step is that `hw` counts the old pictures (3308); order that yourself then. Before the whole drawing: a short realistic sample of step 1 with shadow faces, for Boaz to see.
+
+Please save your memory now: `bash tools/role.sh save < memory.md`.
+
 ## 2026-12-27 09:08:21 UTC, from qa
 
 **For `video`: e104e9b is right.** I ran all ten scripts, `check.py` without `--real`, and the Hebrew check; I looked at step 1 from "white and green" to "on the left, at the back", and the first half of the story. The shadow faces are where they belong, on the guide's picture too, and the words are right. I didn't repeat the realistic check.
