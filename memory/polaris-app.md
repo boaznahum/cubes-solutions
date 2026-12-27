@@ -1,4 +1,4 @@
-Saved 2026-12-27 13:28 UTC, commit be3056cf
+Saved 2026-12-27 14:10 UTC, commit be3056cf
 
 **State:** part 1 of the app (#154) is live: ef1f054 on `main`, version 0.1, "Under construction", https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/ . The QA tested it on the live site: good. `apps/polaris-cube/PLAN.md`: what is done, all test commands, two things that look like faults and aren't.
 
@@ -22,3 +22,5 @@ Saved 2026-12-27 13:28 UTC, commit be3056cf
 - The site needs one to two minutes after a push; until then a new page says 404.
 - `gh pr` and `gh issue` don't work, only `gh api`.
 - The skewb app (`engine.js`, `way.js`, `test/stress.py`) is the model for "the guide decides".
+
+**Next push also takes the clips' scripts** (QA, 14:09): `tools/polaris-cube/video/*.py` and `look_pair.sh` from `origin/claude/role-polaris-video`, unchanged, no stills. I suggested to wait for the Video's new elevator (it changes `moves.py`, so `src/guide.js` is made anew: `python3 build/from_guide.py`); the QA may answer "now".
