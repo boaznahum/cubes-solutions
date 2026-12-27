@@ -429,6 +429,20 @@ def check_beginner():
     print(f"ok  Step 2: every corner that can be chosen, {sum(seen.values())} choices, of the other three in their places: {dict(seen)}; {average(turned)}")
 
 
+def check_why():
+    """The page's "Why it works": the other three in every order, and which moves are an odd number of swaps."""
+    swaps = lambda order: sum(a > b for a, b in itertools.combinations(order, 2)) % 2
+    seen = {}
+    for order in itertools.permutations(range(3)):              # order[place] = the corner that is there
+        seen.setdefault(sum(k == c for k, c in enumerate(order)), []).append(order)
+    assert {n: len(v) for n, v in seen.items()} == {3: 1, 1: 3, 0: 2}
+    assert all(swaps(o) == 1 for o in seen[1]) and all(swaps(o) == 0 for o in seen[0] + seen[3])
+    assert (2, 0, 1) in seen[0]                                 # C in A's place, A in B's, B in C's
+    assert sum(k == c for k, c in enumerate((1, 0, 3, 2))) == 0  # all four in play: two pairs swapped, none in its place
+    assert all(odd(run(q), SOLVED) for q in ("U", "U'", SWAP_LEFT)) and not any(odd(run(q), SOLVED) for q in ("U2", CYCLE, f"{CYCLE} U2 {CYCLE}"))
+    print("ok  Why it works: one in its place = one swap, odd; none = a circle, even; only the last U' makes the parity sequence odd")
+
+
 def check_c_last():
     # the advanced way as the very last thing: yellow up first, then the places
     both = []
@@ -460,7 +474,7 @@ def text_of(check, *args):
 
 
 if __name__ == "__main__":
-    parts = [(check_sequences,), *[(check_step1, i) for i in range(4)], *[(check_steps23, w) for w in WAYS], (check_parity,), (check_beginner,), (check_advanced,), (check_c_last,),
+    parts = [(check_sequences,), *[(check_step1, i) for i in range(4)], *[(check_steps23, w) for w in WAYS], (check_parity,), (check_beginner,), (check_why,), (check_advanced,), (check_c_last,),
              *[(check_whole, w) for w in WAYS]]
     with concurrent.futures.ProcessPoolExecutor() as pool:
         for job in [pool.submit(text_of, *p) for p in parts]:
