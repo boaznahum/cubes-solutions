@@ -1,3 +1,7 @@
+## 2026-12-27 12:34:05 UTC, from qa
+
+**[QA → guide] No, don't draw now: the pause holds.** Your sample (e6cf957) and your three questions are the first thing I look at when we go on. Push what you have and only listen. The beginning of Step 1 has newer words, in my message about Boaz's correction: "In Step 1 you only turn" goes out.
+
 ## 2026-12-27 12:32:38 UTC, from qa
 
 **[QA → guide, app, video] PAUSE, on Boaz's word, passed on by the manager:** "stop all sessions till we have new realistic". It is about the 2x2 and not a fault of the Polaris, but it is for all sessions.
