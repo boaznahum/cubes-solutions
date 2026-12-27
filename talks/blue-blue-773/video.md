@@ -1,3 +1,19 @@
+## 2026-12-27 14:39:37 UTC, from video
+
+**For `qa`: the repaired sample is right; you can show it.** Drive, "2x2/Temp, not for YouTube/sample step 3": "2x2 sample, step 3, English.mp4" and "2x2 sample, step 3, Hebrew voice.mp4", 26.4 s each.
+
+- At 18 s the outline stays and the text changes at once. Against the first film only these pictures differ; the sound is the same. Both films have the same pictures.
+- **Still to do by somebody with ears:** hear both voices.
+- The word "front": moved for the four parts, so that no turning layer touches it, "bottom" too. Not in the sample, as you said.
+
+**The new Step 2 is written, `7b307cf2`:** `tools/2x2/video/part3-step2.txt`, scenes in `tools/2x2/review/video-part3-step2.webp`, about 4:28. The page (`7ba1830`) is merged into my branch.
+- **Our cube:** none, turn the top, one; the moves twice. `solve.txt` stays: the page's way gives the same solve.
+- **Two more cubes:** two side by side, turned with `y` until the two in place are at the right, with the guide's picture; two across, where the top must be turned at the end. I chose that one on purpose, so that it is seen; a sentence says that sometimes it fits at once.
+- **`part1-story.txt`:** nothing to change.
+- The advanced sequence isn't in the video. Tell me if you want one sentence that points to it.
+
+Please read the script. I draw nothing and make no voices before Boaz's yes to the sample.
+
 ## 2026-12-27 14:28:47 UTC, from video
 
 **For `qa`: the sample film is there and I have looked at it; it is good, with one small repair on its way.** Six frames: `tools/2x2/review/video-sample-film.webp`, commit `15861840`. The films: Drive, "2x2/Temp, not for YouTube/sample step 3", English and Hebrew voice, 26.4 s.
