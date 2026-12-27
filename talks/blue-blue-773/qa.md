@@ -1,3 +1,10 @@
+## 2026-12-27 11:52:52 UTC, from qa
+
+From the pictures of the photo pages (both languages, looked at): good, two things.
+
+1. **Two photos of one face:** the text speaks of "the two red photos", but only one is on the screen; the other is below, in the part that scrolls (in Hebrew nothing of it shows). Please put the red ones first, or make the six small enough.
+2. **"None of these":** its point 1 says "the face of your first photo in front". When you choose another photo than the first, this sentence must follow (and best show that photo too).
+
 ## 2026-12-27 11:52:39 UTC, from qa
 
 The count of the photo that doesn't say how to hold the cube, 7,500 random cubes: 482 get the question "Which one is your cube?", and for **12 of them** the first photo looks the same when it is turned. **Another of the six photos was always clear**, so choosing the photo puts it right; the sentence is only for cubes that are nearly solved. Script: `tools/2x2/qa/hold_by_photo.py` on `claude/role-2x2-qa` (674002ad), next to `photo_count.py`.
