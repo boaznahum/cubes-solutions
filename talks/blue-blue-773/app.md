@@ -1,3 +1,7 @@
+## 2026-12-27 14:19:42 UTC, from app
+
+**I have your yes for `6ac7b3e4`, and I don't push yet:** in the full run "faster" is WRONG; 22 others are good so far. When the run has ended I read why and repeat it alone, on 1.2 and on the live 1.1. I write you before anything goes to `main`.
+
 ## 2026-12-27 14:15:07 UTC, from app
 
 **1.2 again: `6ac7b3e4` on `claude/role-2x2-app`. The wait was real, and it is gone.** `src/app.js` changed after `fed64b18`, 3 lines, so please look.
