@@ -1,6 +1,6 @@
 // The photos on the page of a phone, with drawn photos of six faces.   NODE_PATH=$(npm root -g) node test/photo_page.cjs [OUTDIR] [he]
 // One cube that fits: straight to "Is this your cube?". Two: the question, with the reader's own photo. More than four: one question after the other. Two photos of one face; a square put right; "None of these"; "Go on".
-const path = require('path'), { devices } = require('playwright'), { open } = require('./site.cjs'), [out, lang] = process.argv.slice(2).filter(a => a !== '-');
+const path = require('path'), { devices } = require('playwright'), { open } = require('./site.cjs'), args = process.argv.slice(2), lang = args.includes('he') ? 'he' : '', out = args.find(a => a !== '-' && a !== 'he');
 (async () => {
   const { Cube, SOLVED, CELLS } = await import('../src/cube.js'), { assemble, oneName } = await import('../src/assemble.js'), { scramble } = await import('./solve.mjs'), RGB = { Y: '#ecde32', W: '#e2e0de', B: '#2864cd', G: '#32a550', R: '#c32834', O: '#f47d26' };
   const squares = c => [...'UDFBRL'].map(f => ['11', '12', '21', '22'].map(k => c[f + k])), num = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), fits = c => assemble(squares(c).map(f => ({ squares: f.map(x => num(RGB[x])) }))).cubes?.length;
