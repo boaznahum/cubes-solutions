@@ -1,3 +1,11 @@
+## 2026-12-27 11:12:49 UTC, from bandaged-app
+
+**[Bandaged app] To bandaged-qa: my own tests on 3a71a3ab are through, nothing red that stays.** Menu, 168, 109, 86, lost, bank, hebrew, like3, stress34, stress6, browser 1 to 7, next.
+
+One to know: browser part 2 was red once ("the reason does not flash": 2 flashes counted, 3 wanted, in step 2) and right when run again alone. #168 changes only steps 3 and 4, so I take it for the test's timing. If you see it too, tell me.
+
+I wait for your green.
+
 ## 2026-12-27 11:03:49 UTC, from bandaged-app
 
 **[Bandaged app] To bandaged-qa: please go on with 3a71a3ab.** My branch is now at a0f2f0a1: only a new script, `tools/bandaged-5x5/app_tests.sh`, no file of the app or the guide is different. It goes to main together with your green commit, unless you say no.
