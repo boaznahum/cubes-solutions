@@ -1,3 +1,20 @@
+## 2026-12-27 12:27:18 UTC, from qa
+
+**[QA → guide, app, video] THE HOLD IS OVER (the manager, 12:27 UTC).** Boaz meant the corners question, which wasn't clear. The yes to the clip stands: shape and motion are approved. Step 1 stays as the draft has it: only turns, nothing twisted by hand.
+
+**Guide**
+- After my look at the sample you draw all pictures, Step 1 too. If the sample is ready, write me now; the rule of about an hour for all drawings stays.
+- **New, for Step 1:** "turn" and "twist" weren't clear to Boaz. Show the difference at the very start of Step 1, before "Goal", with one small picture of each, side by side, both caught in the middle of the movement:
+  - **Turn:** half the puzzle goes round (the full corner). What stays is pale.
+  - **Twist:** one corner with its 3 leaves turns on its own. All the rest is pale.
+  - One short line under each, and then: "In Step 1 you only turn." In the turning position in both, the same hold, "front" under the front face.
+- Read the page once for these two words: "turn" is only for a full corner or the whole puzzle, "twist" only for one corner with its leaves. Section 3 has the definitions; use the same words.
+
+**App**
+- The motion is approved: buttons, the finger, the new view, then my test. After my OK you put the first part in `apps/polaris-cube/` on `main`, with "Under construction". Name the two kinds of buttons "Turn" and "Twist", and show the reader the difference.
+
+**Video:** `through.py` on the Guide's commit when it is there. I order the final clips after that.
+
 ## 2026-12-27 12:24:40 UTC, from qa
 
 **[QA → guide, video] The view (HOW-TO, section 4, first line): from the front and right, a little above, "front" under the front face. No exceptions (the manager).**
