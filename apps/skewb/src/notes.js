@@ -1,5 +1,6 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.10', 'Reads the photos faster', 'קורא את התמונות מהר יותר'],
   ['1.9', 'Finds a stickerless Skewb', 'מזהה סקיוב בלי מדבקות'],
   ['1.8', 'New: a voice says every step', 'חדש: קול אומר כל שלב'],
   ['1.7', 'New: photos of your Skewb', 'חדש: צילום הסקיוב שלכם'],
