@@ -14,7 +14,7 @@ import sessions_page as page
 logs = sorted(pathlib.Path.home().glob(".claude/projects/*/*.jsonl"), key=lambda p: p.stat().st_mtime)
 best = ""
 for line in logs[-1].open(encoding="utf-8"):
-    if '"tool_result"' in line and "last_id" in line and line.count("session_status") >= 50:
+    if '"tool_result"' in line and "last_id" in line and line.count("session_status") >= 90:
         best = line
 assert best, "no answer of list_sessions (limit 100) found: call it first"
 text = best.replace('\\"', '"')
