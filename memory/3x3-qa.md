@@ -1,11 +1,17 @@
-Saved 2026-12-27 14:51 UTC, commit 43a3f888
+Saved 2026-12-27 14:51 UTC, commit f1d3b9d5
 
-**Where it stands (2026-12-27, 14:55 UTC).** Nothing is in work. 3x3 app 1.15 (#182, `live-check`) and the guide are live and wait for Boaz's review.
+**Where it stands (2026-12-27, 14:55 UTC).** The 3x3 was closed because nothing is in work (Boaz: "shutdown any idle"). A new QA starts with Boaz's comments and opens its own team (skill `manager`, parts B and C). 3x3 app 1.15 (#182, `live-check`) and the guide are live and wait for Boaz's review.
 
 **Videos (#110): ready, checked, reported to the manager with all links.** On main: 45cc9e3, `tools/beginner-3x3/video/` with `UPLOAD.md` (the steps for YouTube). Files: Drive, "3x3/Temp, not for YouTube" (English, Hebrew in the folder "3x3 v2, for YouTube when Boaz says so"); older tries end with "don't use" in "small copies to check".
 - Waits for Boaz: listen to both languages (nobody has), yes or changes; then Boaz uploads. Nothing goes to YouTube without it. The YouTube links then go on the guide.
 - hw keeps the pictures and joined videos until Video writes; a change of a voice needs no pictures.
 - Checks: `check_finished.py`, `check_voice.py`, `voice_he.py --pause 0.3`.
+
+**What I learned with the videos**
+- Look at each scene for a hidden side of the outlined piece while READING the script, before anything is drawn: I missed three scenes. Search the script for `outline` without `shadows`.
+- The Drive connector gives files up to about 10 MB, so hw makes small copies ("QA copy"). Look at a sheet of frames, one every 2 seconds (ffmpeg `fps=1/2,tile=5x8`). A changed video: compare it with the one before, frame by frame (`psnr`), then look only at what differs.
+- Three pieces joined again are 0.04 to 0.07 s off in sound: `check_voice.py` then says WRONG without a fault. Run it on the voice file itself.
+- With `-c copy` the picture stream of the Hebrew video has the same md5 as the English one.
 
 **Who waits for whom**
 - Guide: #184 (floating face in three pictures of step 1: cross-top-1, cross-side-2, cross-front-2) and c7e74386, together with the next change of the guide.
