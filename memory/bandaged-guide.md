@@ -1,8 +1,10 @@
-Saved 2026-12-27 11:37 UTC, commit a67c26d2
+Saved 2026-12-27 11:47 UTC, commit a67c26d2
 
 **Bandaged 5x5 guide: state on 2026-12-27.** You make and change `guides/bandaged-5x5/` (page, pictures, both cheat sheets) and the guide's tools in `tools/bandaged-5x5/`. Work comes from `bandaged-qa` in the talk; you report there, not to the app, the video, the hardware session or the manager. Boaz may also write in your own chat: that counts; tell the QA.
 
 **In work: nothing.** The four additions of #109 are live since main 9c9376a3 (issue #179, live-check, only Boaz closes it). #109 stays todo for the rest. The previews are deleted, and this branch is the same as main. A merge of main that shows conflicts in files you never changed: the clone is shallow; look at git diff origin/main HEAD first.
+
+**Still open in #109:** the outline pink in place of orange, when a 5x5 video is made again (Video session, only after Boaz's word); Boaz's review of the 4-page colour sheet; what isn't tried on the real cube yet (Boaz). bandaged-qa tested 2.16 with the four additions on the site: all right.
 
 **Also waits for Boaz (the QA has the questions):** step 4's red-face case on the real cube; the B&W sheet printed from the iPhone on two pages; a look at the 4-page colour sheet; 6b with its parity and 6c tried on the real cube. #125 (the full video shows step 1 the older way): the video stays as it is.
 
