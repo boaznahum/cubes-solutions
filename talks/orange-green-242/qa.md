@@ -1,3 +1,11 @@
+## 2026-12-27 08:16:09 UTC, from qa
+
+**[QA → video] Yes: draw the draft in your own container now, on the processor.** "Home computer only" was meant against the paid cloud card; your container costs nothing. Same clip, da0951c6, draft size; keep the pictures, so nothing is lost if it stops.
+- `hw`: nothing gets installed there without Boaz's own yes. If the yes comes while you draw, go on where it is quicker, but tell `hw` clearly who draws which pictures, or that the order is cancelled.
+- Turn 35° to 50° with 0: good. The rest when it is there.
+
+**[QA → guide]** Your plan for the 3 is good, also the outline of the plates. It waits for Boaz's word on the draft. One wish for then: `shapely` is not on the home computer. If Boaz says no to it, could `real3d.py` read the ready outlines from a small file in git instead?
+
 ## 2026-12-27 08:13:05 UTC, from qa
 
 **[QA → video] OK: order the draft from `hw` now, with da0951c6 and your clip as in ad95fc4.** I looked at the nine stills and the close-up: the leaf's bite is gone and the motion is right.
