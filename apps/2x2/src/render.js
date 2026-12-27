@@ -49,9 +49,10 @@ function outline(a, b) {
 const slab = (t, lo) => Math.max(t - 1, lo - t);
 const piece = (x, y, z) => Math.max(joined(outline(x, y), slab(z, GAP / 2), INNER), joined(outline(y, z), slab(x, GAP / 2), INNER), joined(outline(x, z), slab(y, GAP / 2), INNER));
 const plate = (x, y, z) => joined(outline(x, y), slab(z, 1 - THICK), INNER);
+const FINE = [0, .006, .014, .024, .045, .08, .115, .15, .185, .22, .25, .28, .9, .925, .95, .97, .98, .99, 1], COARSE = [0, .012, .03, .08, .14, .2, .28, .9, .955, .985, 1];
 /** The net of such a shape. It has no hollows, so each point is found on a straight line from its middle. low: where it begins in z. */
-function net(far, low = 0) {
-  const line = [0, .006, .014, .024, .045, .08, .115, .15, .185, .22, .25, .28, .9, .925, .95, .97, .98, .99, 1], n = line.length;
+function net(far, line, low = 0) {
+  const n = line.length;
   const mid = [.5, .5, (1 + low) / 2], half = [.5, .5, (1 - low) / 2], V = [], e = 1e-3;
   for (let a = 0; a < 3; a++) for (const s of [0, 1]) {
     const grid = line.map(u => line.map(v => {
@@ -81,7 +82,7 @@ function lathe(rows) {
 const ball = r => lathe(Array.from({ length: 21 }, (_, i) => { const t = (i / 20 - .5) * Math.PI, c = Math.cos(t), s = Math.sin(t); return [r * c, r * s, c, s]; }));
 const flat = (w, h, z) => [[-w, -h], [w, -h], [w, h], [-w, -h], [w, h], [-w, h]].flatMap(([x, y]) => [x / 2, y / 2, z, 0, 0, 1]);
 const TOP = 1 - SCREW.depth, MESH = {
-  piece: () => net(piece), plate: () => net(plate, 1 - THICK), frame: () => frame(-.026, .079, .012), line: () => frame(-.041, .094, .01),
+  piece: () => net(piece, FINE), rough: () => net(piece, COARSE), plate: () => net(plate, COARSE, 1 - THICK), frame: () => frame(-.026, .079, .012), line: () => frame(-.041, .094, .01),
   ball: () => ball(.6), post: () => lathe([[.2, .3, 1, 0], [.2, TOP - .03, 1, 0], [.2, TOP - .03, 0, 1], [0, TOP - .03, 0, 1]]), screw: () => lathe([[SCREW.radius, TOP - .1, 1, 0], [SCREW.radius, TOP, 1, 0], [SCREW.radius, TOP, 0, 1], [0, TOP, 0, 1]]),
   slot: () => [...flat(SCREW.cross * 2, SCREW.cross_width, TOP + .003), ...flat(SCREW.cross_width, SCREW.cross * 2, TOP + .003)], back: () => flat(1.88, 1.88, 0),
 };
@@ -150,7 +151,7 @@ export function solid(S, shown, marks, t, core) {
   S.rimmed(rim => { for (const ids of Object.values(WHERE)) {
     const side = PLACE[ids[0]].map(Math.sign), sides = Array(9).fill(0);
     if (!rim) for (const id of ids) sides.splice(3 * SPIN[id].findIndex(Boolean), 3, ...LIN[shown(id)]);
-    S.put('piece', LIN.inside, { spin: [side[0], 0, 0, 0, side[1], 0, 0, 0, side[2]], turn: turnOf(ids[0]), sides });
+    S.put(rim ? 'rough' : 'piece', LIN.inside, { spin: [side[0], 0, 0, 0, side[1], 0, 0, 0, side[2]], turn: turnOf(ids[0]), sides });
   } });
   const turn = core ? turnOf(WHERE[core][0]) : ONE;
   S.put('ball', LIN.inside, { turn });
