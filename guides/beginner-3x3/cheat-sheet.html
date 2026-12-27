@@ -10,20 +10,27 @@
 <link rel="stylesheet" href="../assets/style.css">
 <style>
   /* every picture has the same scale: --w is its width in stickers, --row what fits in a row (tools/beginner-3x3/sheet_widths.py) */
-  .cheat-card .cyc { --row: 25.4; display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 2px 0; max-width: 480px; margin: 0 auto; }
-  .cheat-card .cyc figure { width: calc(100% * var(--w) / var(--row)); }
+  .cheat-card .cyc { --row: 25.9; --gap: .5; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px calc(100% * var(--gap) / var(--row)); max-width: 480px; margin: 0 auto; }
+  .cheat-card .cyc figure { position: relative; width: calc(100% * var(--w) / var(--row)); }
+  .cheat-card .cyc figure::before { content: ""; position: absolute; top: 6%; bottom: 6%; left: calc(-50% * var(--gap) / var(--w)); border-left: 1px solid var(--line); }
   .cheat-card .cyc img { max-width: none; }
+  .cheat-card .cyc:not(.three) figure:nth-child(odd)::before { display: none; }
+  @media not print { .cheat-card .cyc.three figure:nth-child(odd)::before { display: none; } }
   /* two columns that pack top to bottom, under a strip with the moves, so the pictures stay big enough to read */
   @media print {
     .cheat-grid { display: block; columns: 2; column-gap: 6px; }
-    .cheat-card { margin-bottom: 6px; }
+    .cheat-card { margin-bottom: 5px; }
     .cheat-card.strip { column-span: all; }
     .cheat-card.strip h2 { float: left; margin-right: 14px; }
     .cheat-card.strip p { margin: 0; }
     body.cheat { font-size: 8.5pt; }
     .cheat-card { font-size: 8pt; line-height: 1.28; padding: 5px 5px 5px 8px; }
-    .cheat-card .cyc { max-width: 80%; }
-    .cheat-card .cyc.three { --row: 38.8; max-width: none; margin-left: -4px; }
+    .cheat-card p { margin: 2.5px 0; }
+    .cheat-card p code { padding: 0 2px; }
+    .cheat-card .cyc { max-width: 80%; row-gap: 0; }
+    .cheat-card .cyc.three { --row: 40.4; --gap: .6; max-width: none; margin-left: -4px; }
+    .cheat-card .cyc.three figure:nth-child(3n + 1)::before { display: none; }
+    .cheat-card .cyc img { margin: 2px auto; }
     .cheat-card img.one { max-width: 42%; }
     .cheat-card .cyc.small { max-width: 76%; }
   }
@@ -45,13 +52,13 @@
       <h2>Step 1: white cross</h2>
       <p><strong>Goal:</strong> white cross on top, side colours matching the centres.</p>
       <p>Per edge: <code>y</code> so its side colour's centre is in front. Left: mirror.</p>
-      <p><strong>Front right, white on side:</strong> <code>F'</code>. <strong>Bottom:</strong> <code>D</code> until under its place; white down <code>F2</code>. <strong>On top, wrong:</strong> <code>U</code> until right, <code>R'</code>, <code>U</code> back.</p>
+      <p><strong>Front right, white on side:</strong> <code>F'</code>. <strong>Bottom:</strong> <code>D</code> until under its place; white down <code>F2</code>. <strong>On top, wrong:</strong> <code>U</code> until on the right, <code>R'</code>, top back.</p>
       <div class="cyc three">
         <figure style="--w:11.4"><img src="img/cheat-cross-front-1.svg?v=1227a" alt="White-blue edge at the front right, white in front. After U' R U it is in place on top"></figure>
-        <figure style="--w:13.6"><img src="img/cheat-cross-back-1.svg?v=1227a" alt="White-blue edge at the back right, white at the back. After U' R' U it is in place on top"></figure>
-        <figure style="--w:13.6"><img src="img/cheat-cross-back-2.svg?v=1227a" alt="White-blue edge at the back right, white on the side. After y U2 R U2 y' it is in place on top"></figure>
+        <figure style="--w:13.9"><img src="img/cheat-cross-back-1.svg?v=1227a" alt="White-blue edge at the back right, white at the back. After U' R' U it is in place on top"></figure>
+        <figure style="--w:13.9"><img src="img/cheat-cross-back-2.svg?v=1227a" alt="White-blue edge at the back right, white on the side. After y U2 R U2 y' it is in place on top"></figure>
         <figure style="--w:11.4"><img src="img/cheat-cross-bottom-2.svg?v=1227a" alt="White-blue edge at the bottom front, white in front. After F' U' R U it is in place on top"></figure>
-        <figure style="--w:13.6"><img src="img/cheat-cross-top-1.svg?v=1227a" alt="White-blue edge on top at the back. After U R' U' it is at the front right, white in front"></figure>
+        <figure style="--w:13.9"><img src="img/cheat-cross-top-1.svg?v=1227a" alt="White-blue edge on top at the back. After U R' U' it is at the front right, white in front"></figure>
         <figure style="--w:11.4"><img src="img/cheat-cross-top-2.svg?v=1227a" alt="White-blue edge in its place but flipped. After U' R' U F' it is right"></figure>
       </div>
     </section>
@@ -64,7 +71,7 @@
         <figure style="--w:11.4"><img src="img/cheat-corners-1.svg?v=1227a" alt="Corner below its place, white facing front. After D' R' D R it is in place"></figure>
         <figure style="--w:11.4"><img src="img/cheat-corners-2.svg?v=1227a" alt="Corner below its place, white facing right. After D F D' F' it is in place"></figure>
         <figure style="--w:11.4"><img src="img/cheat-corners-other-1.svg?v=1227a" alt="Corner below its place, white facing down. After R' D2 R D white faces a side"></figure>
-        <figure style="--w:13.6"><img src="img/cheat-corners-other-2.svg?v=1227a" alt="Corner in the top front right, turned. After R' D' R it is at the bottom front left"></figure>
+        <figure style="--w:13.9"><img src="img/cheat-corners-other-2.svg?v=1227a" alt="Corner in the top front right, turned. After R' D' R it is at the bottom front left"></figure>
       </div>
     </section>
 
@@ -76,7 +83,7 @@
         <figure style="--w:11.4"><img src="img/cheat-middle-1.svg?v=1227a" alt="Edge at the top front goes to the front right slot with U R U' R' U' F' U F"></figure>
         <figure style="--w:11.4"><img src="img/cheat-middle-2.svg?v=1227a" alt="Edge at the top front goes to the front left slot with U' L' U L U F U' F'"></figure>
       </div>
-      <p>None on top? Wrong one to front right, “to the right”, place it.</p>
+      <p>None on top? Wrong edge to front right, do “edge to the right”, then place it.</p>
     </section>
 
     <section class="cheat-card">

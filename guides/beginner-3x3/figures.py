@@ -374,7 +374,7 @@ def cheat_cubes(name, label, words, before, after, show):
     mid = 126 + up
     x0 = edge + half
     if sh0 or sh1:
-        x1 = x0 + 6 + max(reach(sh0, s)[1] + half, half + reach(sh1, s)[0])
+        x1 = x0 + 14 + max(reach(sh0, s)[1] + half, half + reach(sh1, s)[0])
     if not (sh0 or sh1) or x1 < x0 + 180:
         x1 = x0 + 180
     f = Fig(round(x1 + half + edge), mid + (195 if "bottom" in sh0 + sh1 else 136), label)

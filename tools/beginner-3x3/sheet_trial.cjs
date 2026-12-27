@@ -15,6 +15,7 @@ const { execFileSync } = require('child_process');
   const b = await chromium.launch(), page = 'file://' + path.join(guide, 'cheat-sheet.html');
   const p = await b.newPage(); await p.goto(page);
   await p.pdf({ path: path.join(dir, 'print.pdf'), format: 'Letter', printBackground: true });
+  console.log('Letter with the page\'s own margins:', execFileSync('pdfinfo', [path.join(dir, 'print.pdf')]).toString().match(/Pages:\s+(\d+)/)[1], 'page(s)');
   execFileSync('pdftoppm', ['-r', '150', '-f', '1', '-singlefile', '-png', path.join(dir, 'print.pdf'), path.join(out, 'print')]);
   const q = await b.newPage({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2 }); await q.goto(page);
   await q.screenshot({ path: path.join(out, 'phone.png'), fullPage: true });

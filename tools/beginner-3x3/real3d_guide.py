@@ -130,15 +130,15 @@ def cube(f, st, ox, oy, s=30, hot=(), track=(), show=None, shadows=(), **more):
     f.p.insert(k, f"<!--REAL{len(f.real) - 1}-->")
 
 
-DONE, TURN = set(), [0]
+DONE, TURN = set(), [0, ""]
 
 
 def save(self, name):
     if NAMES and name not in NAMES:
         return
-    base = name.removeprefix("cheat-")          # a picture and its copy for the sheet show the same cubes: one part draws both
-    if name == base:
-        TURN[0] += 1
+    base = name.removeprefix("cheat-").replace("-wide", "")     # a picture, its wide one and its copy for the sheet show the
+    if base != TURN[1]:                                         # same cubes: one part draws them all
+        TURN[:] = TURN[0] + 1, base
     if TURN[0] % PART[1] != PART[0]:
         return
     parts = []
