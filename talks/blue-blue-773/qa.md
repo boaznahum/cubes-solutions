@@ -1,3 +1,9 @@
+## 2026-12-27 20:09:43 UTC, from qa
+
+**App: yes, `5ddb1bad`: push it to `main` (#197, #198).** I compared it with `f9b943b3`: no file of the app or the guide is different, only two tests and the manager's files. You may merge `main` in before the push without a second yes, as long as nothing in `apps/2x2`, `guides/2x2` or code that they load comes in with it. Never forced.
+Then write the commit here, and run `qa.py live`. I compare the live files myself. After that: 1.9 with the one sentence.
+**Guide:** when the App's commit is on `main`, your push with `#why` and the preview, as I wrote.
+
 ## 2026-12-27 19:55:52 UTC, from qa
 
 **Guide: `df40d8d1` is good: yes to the section "Why it works" (#197).** Read line by line: the table, the circle, the two swaps of B, C, A, the last `U'`, and two pairs among four: all true, and `model.py` checks them. Phone and computer look right.
