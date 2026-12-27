@@ -12,7 +12,7 @@ const UI = {
   "Hold the phone straight above each face, and don't turn any layer between the photos.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו שום שכבה בין התמונות.',
   "A cube without black edges: photos don't work well yet. Enter it by hand.": 'קובייה בלי קצוות שחורים: התמונות עוד לא עובדות טוב. הזינו אותה ביד.',
   // by hand; the words of the page itself are in ../../shared/byhand.js
-  'Enter by hand': 'להזין ביד', 'The cube you entered': 'הקובייה שהזנתם',
+  'By hand': 'ביד', 'Enter your cube by hand': 'להזין את הקובייה ביד', 'The cube you entered': 'הקובייה שהזנתם',
   'Hold your cube any way you like. This is the side in front.': 'החזיקו את הקובייה איך שנוח לכם. זאת הפאה שמקדימה.',
   'Turn the whole cube to the left: the side on the right comes to the front.': 'סובבו את כל הקובייה שמאלה: הפאה שמימין עוברת קדימה.',
   'Tilt the whole cube towards you: the top comes to the front.': 'הטו את כל הקובייה אליכם: הפאה העליונה עוברת קדימה.',
