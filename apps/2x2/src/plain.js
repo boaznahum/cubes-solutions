@@ -1,7 +1,7 @@
 // A photo of one side of a 2x2 without black edges -> where the side is (#174). The shared reader (apps/shared/net.js) looks for black lines; this cube has none. What it always has:
 // a small dark hole in the middle of the side, with a grey screw in it; round it four fields, each of one colour up to its edge; and there the side ends.
 // So: every small dark spot may be the middle. Round each one a square is tried in all sizes and turns, and the best ones are moved until they fit.
-import { onto } from '../../shared/shape.js';
+import { inOrder, onto } from '../../shared/shape.js';
 const median = a => a.slice().sort((x, y) => x - y)[a.length >> 1], mean = a => a.reduce((s, v) => s + v, 0) / a.length, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 /** A small copy of the photo: red, green, blue and the strongest of them, for each point. */
@@ -99,5 +99,6 @@ export function findPlain(img, near) {
   tries.sort((x, y) => y[1] - x[1]);
   const done = []; for (const [q] of tries) { if (done.length > 7) break; if (!done.some(([, , o]) => Math.max(...o.map((p, k) => Math.min(...q.map(r => Math.hypot(p[0] - r[0], p[1] - r[1]))))) < size(q) * .06)) done.push([...settle(b, q), q]); }
   const [q, f] = done.sort((x, y) => y[1] - bent(y[0]) - x[1] + bent(x[0]))[0], r = fit(b, q, true), lean = bent(q);
-  return { q: q.map(p => p.map(v => v * b.step)), fit: f, lean, one: r.one, end: r.end, ends: r.ends, hole: r.hole, cross: r.cross, most: r.most, sure: r.one > .55 && r.most > .75 && r.cross > .3 && r.end > .45 && r.ends > .7 && r.hole > .85 && f > 2.55 && lean < .25 };
+  return { q: inOrder(q).map(p => p.map(v => v * b.step)),      // from the corner at the top left on: how the photo was taken counts, when more than one cube fits
+    fit: f, lean, one: r.one, end: r.end, ends: r.ends, hole: r.hole, cross: r.cross, most: r.most, sure: r.one > .55 && r.most > .75 && r.cross > .3 && r.end > .45 && r.ends > .7 && r.hole > .85 && f > 2.55 && lean < .25 };
 }
