@@ -30,8 +30,8 @@ ROWS = {
     "2x2": [
         ("work", "The new Step 2 with your way is approved. It goes live together with the app; then you hear it.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
         ("work", "Step 2 is written and approved: your way for beginners, the Rubik's one as advanced. It waits for the app, to go live together.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "1.2, the second tap on Next, is approved and goes live after its last tests. Then 1.3 with the new Step 2.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "The sample of 26 seconds is made, English and Hebrew. One small repair of a text, then it comes to you.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("work", "1.2 is live, with the second tap on Next. Now 1.3 with your way in Step 2: the pages are done, the voice comes next.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+        ("wait", "The sample is ready, English and Hebrew: it is the first in your queue. The four parts are made after your yes.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
         ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -88,11 +88,11 @@ OLD = [
 TODO = [
     ("Review the Polaris guide", "Best: solve the corners once by hand, only from the text of Step 1. Then the app gets its steps.", SITE + "guides/polaris-cube/"),
     ("Send seven photos of the 2x2", "Six of the scrambled cube, one of each side; one of the solved cube from a corner. Daylight, on a table that isn't white.", ""),
-    ("Review the apps", "New versions: 3x3 1.15, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.15, 2x2 1.2, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Archive the old \"bandaged guide\"", "The only ended session that is still open. In its chat: the menu (⋯), Archive.", CHAT + "session_01YRgLpcSus17HDidjBPZrBE"),
     ("Delete archived sessions", "Only if you like: tap a light grey \"Archived\", then delete it from the menu of its chat. No hurry.", "#archived"),
-    ("Three things in your queue", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Four things in your queue", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 WORD = {"work": "Working", "wait": "Idle", "you": "For you", "archived": "Archived", "closed": "Closed"}

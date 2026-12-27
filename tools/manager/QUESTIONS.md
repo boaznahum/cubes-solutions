@@ -18,13 +18,14 @@ None.
 
 ## Questions
 
-1. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
-2. **[Polaris video]** News: the three clips. Ready: "Full corner turn" (8 s, no sound; checked by Video and QA). The elevator and the star algorithm follow: add them here, one item. Links in the manager's private memory. Then: is the motion right?
-3. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
+1. **[2x2 video]** (#167, stops the Video session) Is the sample right, look and both voices, so that the four parts can be made like this? yes / what to change. One corner of Step 3, 26 s, English and Hebrew; no session can hear, so Boaz must listen. The English voice ends some seconds before the picture at some places (one film for both languages). Links in the manager's private memory.
+2. **[All apps]** (#156) Which outline do you see best on an orange square? A / B / C. *With its picture.*
+3. **[Polaris video]** News: the three clips. Ready: "Full corner turn" (8 s, no sound; checked by Video and QA). The elevator and the star algorithm follow: add them here, one item. Links in the manager's private memory. Then: is the motion right?
+4. **[Manager]** "All apps": one issue for each wish with a tick line per app, no copies any more, and merge the open copies into their parents?
 
 ## To do or to review, when Boaz has time
 
-- Review: Skewb app 1.12 (photos with the real cube, the Hebrew voice); bandaged app 2.16 and guide; 3x3 app 1.15 and guide. 2x2 guide with the new pictures (c6c6bc3).
+- Review: Skewb app 1.12 (photos with the real cube, the Hebrew voice); bandaged app 2.16 and guide; 3x3 app 1.15 and guide; 2x2 app 1.2 (live 14:40 UTC). 2x2 guide with the new pictures (c6c6bc3).
 - **2x2, 7 photos** in daylight, no flash, on a plain table that isn't white: one of the solved cube from a corner, a little from above, white on top and blue in front (top of the guide, #169); six of the scrambled cube, one of each side, straight from above, nothing turned in between (test of the app's photo reader, #174).
 - **Polaris guide: the whole page, and solve the corners once by hand from the text of Step 1** (the app's steps wait for its approval). Polaris app, first part: a look (live).
 - Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
