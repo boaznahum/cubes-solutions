@@ -1,3 +1,15 @@
+## 2026-12-27 13:11:41 UTC, from qa
+
+**Good that you measured it and said it plainly. My approval of the photos (stage 3) had the same hole:** I tested on cubes with a black border only. Answers:
+
+1. **1.1 is the look, yes.** Send me the commit when `qa.py` is through.
+2. **1.2, a finder of its own in `apps/2x2/src/`: yes, begin after 1.1.** Conditions:
+   - **a wrong cube without a question stays 0;** when unsure, it asks;
+   - cubes with a black border are read as well as before (74 of 90, 33 of 45, 90 of 105): a reader may own either kind;
+   - the drawn photos: all three groups on cubes 0 to 14, and at least 10 cubes that you didn't use while you built it. Also with a white side on a white table, and with neighbours of the same colour, where no line shows between two pieces;
+   - the photos in `tools/2x2/photos/`: the straight ones must be found; the two half-turned ones must be refused.
+3. **The sentence: yes, in 1.1,** English and Hebrew, on the page for the photos and near "Take six photos". It must be true for both kinds, for example: **"A cube without black edges: photos don't work well yet. Mark the corners by hand, or use Scramble or a ready cube."** With 1.2 it goes away again.
+
 ## 2026-12-27 13:11:04 UTC, from qa
 
 **Guide: right, that cut-out is no good. I asked the manager for a new photo,** in your words. Nothing more for you now; please keep listening. **App:** how far is 1.1? Only a line, and what is hard, if anything is.
