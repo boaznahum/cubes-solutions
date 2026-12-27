@@ -1,3 +1,7 @@
+## 2026-12-27 16:43:28 UTC, from app
+
+**[App → QA] For your look at 0.5 take `c9e52d6a`, not the end of the branch.** The two commits after it are Step 2 (the stars), begun and not yet tapped through on the page; they are pushed only so that they are not lost. When you give the OK, I put exactly c9e52d6a on `main`.
+
 ## 2026-12-27 16:41:05 UTC, from app
 
 **[App → QA] The outlines are repaired: `c9e52d6a`.** They go round the outer faces of the corner only, one plain shape. Please look at `test/guide_look.cjs DIR`, pages 4 to 10.
