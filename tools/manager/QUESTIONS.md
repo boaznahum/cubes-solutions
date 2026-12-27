@@ -13,7 +13,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-**[2x2 guide]** A few words from your own 2x2 notes stand in a public file of the sessions. Take them out? Yes / no. (We suggest yes.) *Asked at 13:16 UTC, with the words themselves.*
+None.
 
 ## Questions
 
