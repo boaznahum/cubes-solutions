@@ -393,6 +393,7 @@ const TESTS = {
     const { execFileSync } = require('child_process'), root = require('path').join(__dirname, '..'), cubes = execFileSync('python3', ['build/bank.py', 'later', 'q21', '3', '0'], { cwd: root }), said = execFileSync('node', ['test/words1.mjs'], { cwd: root, input: cubes, encoding: 'utf8' }).trim().split('\n').pop();
     return [/ 0 wrong/.test(said), said];
   } },
+  168: { says: 'step 4, the line that explains orange and cyan is below the edge', test: async () => ran('lines_cut.cjs') },
   139: { says: "photos with reflections, does the reader get the colours right?", test: async () => ran('shine_squares.mjs') },      // white light on some stickers; real photos: python3 test/photos.py DIR shine
   137: { says: "a menu at the top left: the guide, release notes, about", test: async ({ page }) => {      // the three lines are there, in both languages, on three screens; the newest note is this version, each note one line; the guiding waits while the menu is open, voice on and off, and goes on after it
     const wrong = [], view = (width, height) => ({ ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 1 }), step = p => p.evaluate(() => { const k = JSON.parse(localStorage['bandaged-step2']); return `${k.at}/${k.done || 0}`; }), now = p => p.evaluate(() => document.getElementById('subtitle').textContent.trim());
