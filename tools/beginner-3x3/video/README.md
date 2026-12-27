@@ -38,6 +38,7 @@ Needs `pip install pillow numpy onnxruntime bpy`, `ffmpeg`, node and npm (the vo
 | `realistic.py` | the Blender cube of the guide's pictures (`../real3d_guide.py`), with turning layers |
 | `voice.py` | the voice (the same file as the 5x5's) |
 | `check.py` | checks: every turn ends as the cube after it; the realistic cube shows the right colours; a sheet of a finished video |
+| `check_finished.py` | the finished videos: flicker, sound to the end, loudness, every sentence at its subtitle, and the joins of the full video |
 | `stills.py` | every scene of a script on sheets, in seconds, without voice: look before making the video |
 | `drawn_already.py` | how many realistic cubes the new scripts need that the finished videos don't have: look before ordering the drawing |
 | `full.py` | joins the seven finished parts into the full video, with a chapter for each |
