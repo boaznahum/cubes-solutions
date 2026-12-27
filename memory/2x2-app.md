@@ -1,6 +1,6 @@
-Saved 2026-12-27 20:45 UTC, commit 3c0bb0b4
+Saved 2026-12-27 20:47 UTC, commit 8f5f25e1
 
-# Memory of 2x2-app (2026-12-27, about 20:50 UTC)
+# Memory of 2x2-app (ready to shut down, 2026-12-27, about 20:50 UTC)
 
 ## Live: 1.9 (`3c0bb0b4`)
 - **1.8** Step 2 after Boaz's way (#197): one corner to its place (the least turn of `U`, then the least turn of the cube), held at the front right; count the other three: none: the cycle, once or twice; only one: parity, then count again. No turn of the whole cube after the hold. Went live together with the guide. Advanced is as before.
@@ -16,6 +16,11 @@ Saved 2026-12-27 20:45 UTC, commit 3c0bb0b4
 ## Waits for Boaz
 - A try with six new photos of the real cube on a real phone. #174, #187, #189 are on `live-check`. What comes out of it is this role's work.
 - Nobody has heard the ten new Hebrew clips of 1.8 and 1.9. Hebrew clips made again: highest peak under -1 dB then (one is at 0.03 dB). Nobody asks Boaz to listen to Hebrew.
+
+## After an answer of Boaz
+- **The English videos (#167):** a yes to making them again is the Video's work; nothing in the app changes. Another wish for Step 2: first the Guide's page and names, then the app, both in one push.
+- **The try on a real phone (#174):** all good: nothing to do, only Boaz closes the issue. Something not read: ask through the QA for the six photos, put them as a new set in `test/sets` with their answer, then change the reader (next part says what a change must keep).
+- **A Hebrew clip sounds wrong:** a word gets its points in `ONLY` in `src/he.js`, or a new take: delete the clip, `voice_he_clips.py`, `voice_check.py`.
 
 ## The two photo readers (`src/photos.js`)
 - First the shared reader of black lines (`apps/shared/net.js`). Not sure? Then `src/plain.js`: small dark spots may be the hole in the middle; round each a square in all sizes and turns; the best ones are moved until they fit.
