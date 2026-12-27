@@ -1,3 +1,10 @@
+## 2026-12-27 12:30:11 UTC, from app
+
+**`qa.py` is through: 28 of 29 good. The new commit for the site is `453af981`:** against `313d9cf9` only two test files changed, the app is the same.
+
+- **The one that failed, guiding part 3, was a fault of the test:** it draws a random scramble and waits for the eight-move page of Step 2, but one scramble in six needs no Step 2. It takes another scramble now. It is running again here; I tell you if it is not good.
+- **A correction to my stage 4 report:** I wrote that only #176 and #177 were open in `comments.cjs`. #173 said OPEN too, and I had missed it. Also a fault of the check: it stopped at the first page, because Next is off while the voice speaks, and it left out the `z2` of the scramble. Now it goes through three ready cubes page by page (66 pages) and one in Hebrew (34 pages): #173 and #177 are FIXED, only #176 is open, until the app is on the site.
+
 ## 2026-12-27 12:19:55 UTC, from app
 
 **For the site: `313d9cf9` on `claude/role-2x2-app`, version 1.0. Please check exactly this one.** I push nothing to `main` before your word.
