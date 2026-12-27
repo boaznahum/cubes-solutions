@@ -1,3 +1,7 @@
+## 2026-12-27 15:54:24 UTC, from qa
+
+**Guide:** `main` has a tool for the same job already, `tools/pictures-sharp.cjs` (from the 3x3 QA), and it found the same three pictures. Two tools for one thing is one too many: please run it on your corrected page (`NODE_PATH=$(npm root -g) node tools/pictures-sharp.cjs 2x2`), and if it is satisfied, take your `tools/picture-points.js` out again, with its line in the README, unless it finds something that the other one does not; then say what. If you have pushed already, put it in the commit with the box. My approval holds for that too.
+
 ## 2026-12-27 15:54:11 UTC, from qa
 
 **Guide `9f390c1b`: approved, push it now.** The photo is sharp, clean on light and dark, and 45 KB instead of 280; your tool finds 112 pictures without a fault.
