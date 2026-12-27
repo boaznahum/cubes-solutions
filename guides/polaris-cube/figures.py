@@ -356,6 +356,14 @@ def step1_order():
     print("wrote s1-order.webp")
 
 
+def step1_ready():
+    """img/s1-ready.webp, the first picture of Step 1: the cube shape, where nothing turns, and the turning position."""
+    from model import START
+    view = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.25)
+    panels = [under_front(clear_render(START, cube=cube, **view), **view) for cube in (True, False)]
+    row([im.crop(im.getchannel("A").getbbox()) for im in panels], "s1-ready.webp")
+
+
 def turn_and_twist():
     """img/s1-turn.webp and s1-twist.webp, for the start of Step 1: the same corner in the middle of a turn (the full
     corner moves) and in the middle of a twist (the corner and its 3 leaves move), all that stays pale. Only with the
@@ -694,6 +702,7 @@ if __name__ == "__main__":
     moves()
     cycle()
     turn_render()
+    step1_ready()
     step1_order()
     step2_pictures()
     step3_goal()

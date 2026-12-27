@@ -1,4 +1,4 @@
-"""The Polaris guide's drawings with the realistic cube (real3d.py), #120. For these 11 pictures run this INSTEAD of
+"""The Polaris guide's drawings with the realistic cube (real3d.py), #120. For these 12 pictures run this INSTEAD of
 figures.py, which alone would put the flat drawings back.
 
 guides/polaris-cube/figures.py composes every picture; this only swaps render.draw, which draws one cube: the same
@@ -6,7 +6,7 @@ state, view and size, but by Blender. The arrows, labels, floating faces and col
 them. Grey surfaces, the pale half and the orange outline are made as render.py makes them.
 
     pip install bpy shapely pillow numpy scipy                    # Blender as a Python package
-    python3 -B tools/polaris-cube/real3d_guide.py                 # all 11, into guides/polaris-cube/img/
+    python3 -B tools/polaris-cube/real3d_guide.py                 # all 12, into guides/polaris-cube/img/
     python3 -B tools/polaris-cube/real3d_guide.py --out DIR [name.webp ...]    # into DIR, only these pictures
     python3 -B tools/polaris-cube/real3d_guide.py --count [name.webp ...]      # how many single drawings; draws nothing
     --samples N (32); --store DIR: finished single drawings, nothing in it is drawn twice; --share 1/2: draws only half
@@ -52,7 +52,7 @@ PINK, WHITE, ORANGE = (194, 37, 92), (255, 255, 255), (240, 120, 0)
 PIECES = list(R.OUTLINES)
 SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
 PICTURES = {"turn.webp": "turn_render", "s1-order.webp": "step1_order",
-            "s1-turn.webp": "turn_and_twist", "s1-twist.webp": "turn_and_twist", "s2-goal.webp": "step2_pictures",
+            "s1-ready.webp": "step1_ready", "s1-turn.webp": "turn_and_twist", "s1-twist.webp": "turn_and_twist", "s2-goal.webp": "step2_pictures",
             "s2-three.webp": "step2_pictures", "s2-corner-1.webp": "step2_pictures", "s2-corner-2.webp": "step2_pictures",
             "s3-elevator.webp": "step3_pictures", "s3-round.webp": "step3_pictures", "s3-goal.webp": "step3_goal"}
 
