@@ -3,7 +3,7 @@
     python3 moves.py                                   # checks every clip below against the guide's model.py, draws nothing
     python3 moves.py stars FRAMES_DIR 480 8            # draws the pictures: clip, folder, width, samples
     python3 moves.py stars FRAMES_DIR 480 8 --part 1/3 # only every third picture, to share the work between programs
-    python3 moves.py corner FOLDER 960 32 --stills     # only 9 pictures: the start, middle and end of each step, the turn in thirds
+    python3 moves.py corner FOLDER 960 32 --stills     # only a few pictures: the start, middle and end of each step, a turn in thirds
     python3 moves.py stars FRAMES_DIR --join OUT.mp4   # puts the drawn pictures together, with the texts (Pillow, ffmpeg)
     CUBE_GPU=1 python3 moves.py ...                    # with the NVIDIA card
 
@@ -40,8 +40,9 @@ CLOSE = [("all", -60, "Twist the corners back, clockwise"), ("rest", 0.4)]
 CLIPS = {                                  # name: (the camera's yaw and pitch, steps)
     "corner": ((20, 22), [("rest", 0.8), ("all", 60, ""), ("turn", "URF'", ""), ("all", -60, ""), ("rest", 0.6)]),
     "stars": ((20, 22), OPEN + FOUR + [("cube", 180, "Turn the whole cube half way round")] + FOUR + CLOSE + [("tour",), ("rest", 1.0)]),
-    "elevator": ((-20, 22), OPEN + [("turn", "URF", "Right up"), ("twist", "ulb'", "Upper back left corner: one click anticlockwise"),
-                                    ("turn", "URF'", "Right down")] + CLOSE + [("tour",), ("rest", 1.0)]),
+    # the guide's hold, as in its s3-elevator.webp: the star L in front, 35 degrees from the right. Yaw counts from F, so 35 - 90
+    "elevator": ((-55, 28), OPEN + [("turn", "URF", "Up"), ("twist", "ulb'", "Twist the source corner, one click anticlockwise"),
+                                    ("turn", "URF'", "Down")] + CLOSE + [("tour",), ("rest", 1.0)]),
 }
 
 
@@ -173,6 +174,10 @@ def show(pose):
     to = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)
     for q, m in pose.items():
         P.build.pieces[q].matrix_world = Matrix((to @ m @ to.T).tolist()).to_4x4()
+        for ch in P.build.pieces[q].children:                  # as real3d.py's pose(): the dark bands of a hairline
+            if ch.get("dark"):                                 # are hidden when the leaf and its corner have parted
+                a, b = pose[("corner", q[1])], pose[("leaf", q[1], AXIS[ch["leaf"]])]
+                ch.hide_render = bool(np.trace(a.T @ b) < 1 + 2 * np.cos(np.radians(1.5)))
 
 
 def draw(clip, folder, width, samples, part=(1, 1), stills=False):
@@ -184,10 +189,14 @@ def draw(clip, folder, width, samples, part=(1, 1), stills=False):
     C.scene(width, samples)
     os.makedirs(folder, exist_ok=True)
     poses = frames(clip)[1]
-    if stills:                             # for the clip "corner"
-        n = {k: round(s * FPS) for k, s in SECONDS.items()}
-        t, u = n["all"], n["turn"]
-        want = {0, t // 2, t, t + u // 3, t + u // 2, t + u - u // 3, t + u, t + u + t // 2, t + u + t}
+    if stills:
+        want, at = {0}, 0
+        for step in CLIPS[clip][1]:
+            if step[0] != "rest":
+                n = round(SECONDS[step[0]] * FPS)
+                want |= {at + n // 2, at + n} | ({at + n // 3, at + n - n // 3} if step[0] in ("turn", "tour") else set())
+                at += n
+        assert at + 1 == len(poses)
     for i, pose in enumerate(poses):
         if stills and i not in want:
             continue
