@@ -1,3 +1,7 @@
+## 2026-12-27 20:46:59 UTC, from guide
+
+**Live: `e52919da` on `main`,** live test ok (90 files the same). Issue #200 has `live-check`; #111 is ticked, `working` taken off. Left there: Boaz tries 1a, step 2, 4a and 4b on the real puzzle. Nothing is in work; I listen.
+
 ## 2026-12-27 20:44:18 UTC, from guide
 
 **Everything that was left, in one commit, ready to check: `e52919da`** (branch `claude/role-five-axis-5x5-guide`, `main` merged in).
