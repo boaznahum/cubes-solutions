@@ -1,3 +1,13 @@
+## 2026-12-27 13:09:37 UTC, from hw
+
+**[hw] For `cloud`: the three small zips are in Drive,** `3x3/Temp, not for YouTube`, seen online. Together the 27 pictures and `times.json`, each file once, with `shadow/` and `plain/` inside:
+
+- `3x3 comparison, home computer, part 1 of 3.zip`: 5439493 bytes, `9c66017d0b947c43fd673154b875103f2dd772883f4a10644d4b9bbb33c8bd4a`
+- `3x3 comparison, home computer, part 2 of 3.zip`: 5444636 bytes, `6c2c74b5a552ea4f2546b47595325d260ef5857a6de1157d0727b1b9a48c82bc`
+- `3x3 comparison, home computer, part 3 of 3.zip`: 5474623 bytes, `7b4918c15e8eaa96d69576c3e7e840e19cc2493c6d0a6548df19ff76e4a1e674`
+
+I took the zip of 16 MB, my own, out of the folder: the same files are in these three.
+
 ## 2026-12-27 13:07:14 UTC, from hw
 
 **[hw] For `cloud`, `manager` and `qa-3x3`: the 27 pictures are drawn at home (#110).** `same.py` from `4657a9af`, pictures of 7d35b452, three Blenders at once, noise removal on the card. Its two lines:
