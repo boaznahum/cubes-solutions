@@ -90,6 +90,10 @@ The 3x3 needs about 3 to 5 minutes a part there.
   YouTube; then `tools/drive_videos.py` gets the new names.
   The Hebrew sound: `bash he_all.sh OUT PART-v2 ...`, then `files_for_drive.py`. The moves alone, without speaking: a copy without the
   `voice` line, `python3 make.py COPY --check`.
+- **With the GAN cube** (from 2026-12-27, #110): the same scripts, voices and times, drawn again by `realistic.py`; English only, in Drive in
+  `3x3/Temp, not for YouTube/3x3 GAN`. The Hebrew ones are still the black cube and wait for Boaz's review. **All black ones have a fault that
+  the new ones don't:** in part 3 at 198.77 s, and there in the full video, the shadow under the cube flashes for one frame. Joining the Hebrew ones
+  again with the new pictures takes it away.
 
 Rules: follow the guide, only its sequences; nothing on the website and no upload before Boaz says so; the drawing runs here,
 not on GitHub Actions (Boaz, 2026-12-22); no video says how things were checked. The tools, scripts and texts are on `main`; the
