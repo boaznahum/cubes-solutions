@@ -5,42 +5,24 @@
     python3 from_guide.py --check    # writes nothing; stops if one of the two files isn't up to date
 
 Read from: guides/polaris-cube/model.py and render.py, tools/polaris-cube/real3d.py, tools/polaris-cube/video/moves.py.
-Each file is read from the branch it is made on (BRANCH, git fetch it first), and from this checkout when that branch is gone. Every sequence is checked against
+They are read from this checkout, so the check says the same here and in the workflow: merge the Guide's or the Video's branch first to build from it. Every sequence is checked against
 model.py by moves.py's own check(), and must be one that model.py proves.
 """
 import base64
 import hashlib
 import json
 import os
-import subprocess
 import sys
-import tempfile
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SRC = os.path.join(HERE, "..", "src")
-GUIDE, VIDEO = "origin/claude/role-polaris-guide", "origin/claude/role-polaris-video"
-BRANCH = {"guides/polaris-cube/model.py": GUIDE, "guides/polaris-cube/render.py": GUIDE,
-          "tools/polaris-cube/real3d.py": GUIDE, "tools/polaris-cube/video/moves.py": VIDEO}
 SEQUENCES = {"stars": "Star algorithm", "elevator": "Elevator"}      # the clips that the app plays
 
 
-def sources():
-    """The four files side by side in a temporary folder, as in the repository."""
-    top = tempfile.mkdtemp()
-    for name, branch in BRANCH.items():
-        got = subprocess.run(["git", "show", f"{branch}:{name}"], cwd=ROOT, capture_output=True)
-        data = got.stdout if not got.returncode else open(os.path.join(ROOT, name), "rb").read()
-        os.makedirs(os.path.dirname(os.path.join(top, name)), exist_ok=True)
-        with open(os.path.join(top, name), "wb") as f:
-            f.write(data)
-    return top
-
-
-TOP = sources()
-sys.path[:0] = [os.path.join(TOP, "tools/polaris-cube/video"), os.path.join(TOP, "tools/polaris-cube"), os.path.join(TOP, "guides/polaris-cube")]
+sys.path[:0] = [os.path.join(ROOT, "tools/polaris-cube/video"), os.path.join(ROOT, "tools/polaris-cube"), os.path.join(ROOT, "guides/polaris-cube")]
 sys.dont_write_bytecode = True
 import model  # noqa: E402
 import moves  # noqa: E402
@@ -101,7 +83,7 @@ def guide():
 
 def stamp():
     """Which real3d.py the stored pieces come from."""
-    with open(os.path.join(TOP, "tools/polaris-cube/real3d.py"), "rb") as f:
+    with open(os.path.join(ROOT, "tools/polaris-cube/real3d.py"), "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()[:16]
 
 

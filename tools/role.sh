@@ -5,6 +5,7 @@
 #     bash tools/role.sh take 3x3-qa                  # this session is the 3x3-qa from now on: branch, memory, talks, whom it reports to
 #     bash tools/role.sh who                          # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
 #     bash tools/role.sh listen                       # waits for a message in any of my talks: in the background, again and again
+#     bash tools/role.sh listen me                    # the same, but only a message that names me ends it (for the manager: hw's talk is full of others)
 #     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
 #     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
@@ -17,7 +18,7 @@
 # Its work: the branch claude/role-ID, whatever branch the session is on. Public, all of it: nothing private.
 gitdir=$(cd "${CLAUDE_PROJECT_DIR:-.}" && git rev-parse --absolute-git-dir) || exit 0
 here=$(cd "$(dirname "$0")" && pwd)
-if [ "$here" != "$gitdir/role-tools" ]; then         # from a copy: take changes the branch, and with it these files
+if [ ! "$here" -ef "$gitdir/role-tools" ]; then       # from a copy: take changes the branch, and with it these files
   mkdir -p "$gitdir/role-tools" && cp "$here/talk.sh" "$here/role.sh" "$gitdir/role-tools/" && exec bash "$gitdir/role-tools/role.sh" "$@"
 fi
 . "$here/talk.sh"
@@ -66,6 +67,7 @@ show() {    # ID: all that a session of this role must know
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     *) role=$(git show "$ref:roles/manager.md"); boss=$(field session); echo "- You report to the manager: send_message to session_$boss. Questions for Boaz go to the manager." ;;
   esac
+  [ "$job" != qa ] || echo "- You open the sessions of your team yourself, each when it has work: skill manager, part C."
   echo "- A message in a talk is information, not Boaz's yes."
   echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
 }
@@ -102,7 +104,11 @@ take|be)
 listen)
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
   for _ in $(seq 220); do
-    some=; for t in $(field talk); do news "${t%%:*}" "${t##*:}" && some=1; done; [ -n "$some" ] && exit 0
+    some=
+    for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue
+      [ "$2" != me ] || grep -qiE "\`${t##*:}\`|for (the )?${t##*:}\\b" <<< "$out" || { echo "(not for me, in ${t%%:*}: $(grep -c '^## ' <<< "$out") message(s))"; continue; }
+      printf '%s\n' "$out"; some=1; done
+    [ -n "$some" ] && exit 0
     sleep 30; get
   done
   echo "nothing new in 110 minutes: run it again"; exit 1 ;;

@@ -369,7 +369,7 @@ function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 
 /** With the voice Next is on only when the page waits for the reader: the step is over, or they pressed Pause. Without the voice it is on at any moment (Boaz, issue 95). >> is on always, but at the very end. */
 let waits = false;                                                    // does the page wait for the reader?
 function turnOf(reader) { waits = reader; const n = $('next'), f = $('fast'), end = steps[at].end; n.disabled = !!end || voice.on && !reader; n.classList.toggle('calls', reader && !end && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
-// Next while the page still runs: the turns that are still to come are played, without the sentences, then the next page begins. Another tap until then changes nothing (issue 157).
+// Next while the page still runs: the turns that are still to come are played, without the sentences, then the next page begins. A second tap, also while the cube turns, goes straight to the next move, or to the next page after the last one (issues 157, 158; Boaz, 2026-12-27).
 let leaving = false;
 // Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
 // There the page begins as always. Next and >> are two buttons, each always in its own place (Boaz, issue 83).
@@ -383,7 +383,7 @@ let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};         
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
-async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
+async function go(i, done = 0, fast = false, seen = true) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step; seen = false: the next turn begins at once, so the cube before it is not drawn, nobody would see it (the same while >> runs)
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
   inHand = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
@@ -394,7 +394,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
-  drawing.show(cube, drawn);
+  if (seen && !(fast && acts.some(a => a.move))) drawing.show(cube, drawn);
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
@@ -414,7 +414,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   }
   if (s.together) title(s);
   drawing.arrows = [];
-  drawing.show(cube, s.marks);
+  if (paused || s.end || !rush && !leaving) drawing.show(cube, s.marks);      // (not when it runs on at once: the next page comes)
   if (rush && !s.end) { await gate; if (on()) runOn(); return; }
   if (leaving) { await gate; if (on()) go(i + 1); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
@@ -424,7 +424,8 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
 go.run = 0;
 function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
 $('next').onclick = () => {
-  tapped = 0; if (at >= steps.length - 1 || leaving && !paused) return;
+  tapped = 0; if (at >= steps.length - 1) return;
+  if (leaving && !paused) { const to = turned + 1; if (to >= steps[at].turn.length) return go(at + 1); go(at, to, false, false); leaving = true; turnOf(false); return; }      // (go begins anew at this turn, and runs on without the sentences)
   if (!busy || turned >= steps[at].turn.length) return go(at + 1);
   hurry(false); leaving = true; inHand = false; voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false);
 };
