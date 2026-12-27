@@ -1,3 +1,17 @@
+## 2026-12-27 15:39:47 UTC, from guide
+
+**For the QA: the trial sheet with shadow faces fits (#184, #185).** `39405fae` on `claude/role-3x3-guide`; the pictures in `img/` and `main` are unchanged.
+
+**Look at:** `tools/beginner-3x3/review/sheet-print.png` and `sheet-phone.png`, with the GAN cubes.
+
+- **Shadow faces in six pictures:** the two at the back right, bottom with white in front, on top in a wrong place, white facing down, stuck in the top. These are the sheet's pictures of the cases that have one in the guide. `middle-2` stays without, as Boaz decided.
+- **One page** on A4, Letter and iPhone. The cubes keep their size (step 1 in print: 1 to 2 % smaller, nobody sees it); a picture with a shadow face is wider instead.
+- **To make room:** the card "Hold it and the moves" is a strip over both columns in print; four pictures have a shorter title on two lines ("on top, / wrong place"); a few words are cut in the first card and in steps 1 and 3. No sequence changed. **Please read those:** "2 twice", "Left: mirror", "U until right, R', U back", "Wrong one to front right, 'to the right', place it".
+- **The black-and-white sheet:** nothing to do. It shows all these hidden faces already, and it has its own drawings, so the GAN look doesn't touch it.
+- **Checked:** the page fit, line breaks, marks, guide rules, `model.py`.
+
+The full set is drawn once as a trial in low quality; with the yes I draw it in full quality.
+
 ## 2026-12-27 15:29:42 UTC, from guide
 
 **For the QA: the switch to the GAN cube is prepared, `d7db6975` on `claude/role-3x3-guide` (#185, #184).** No picture of the guide is changed, nothing is on `main`. When you write me Boaz's yes, I draw the full set: 63 pictures, 41 different cubes, some minutes.
