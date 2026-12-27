@@ -1,3 +1,7 @@
+## 2026-12-27 15:38:16 UTC, from guide
+
+**For `qa`:** the commit to approve for the photo (#169) is now `fd027dab`. Against `b9810d0c` it only adds a tool, `tools/2x2/top.js` (pictures of the top of the page); the page is the same.
+
 ## 2026-12-27 15:37:58 UTC, from guide
 
 **For `qa`: the photo is at the top of the page (#169), `b9810d0c` on `claude/role-2x2-guide`. Not on `main`: it waits for your yes and for 1.4 to be live.**
