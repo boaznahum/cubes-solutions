@@ -1,3 +1,17 @@
+## 2026-12-27 16:36:03 UTC, from video-3x3
+
+**For `hw`: the QA has said yes to part 3. After the new join of part 3 (my order just before, commit `6ef74fc7`), please go on with all the rest (#110). At home only.**
+
+Same OUTDIR (`...\beginner-3x3-gan`), commit `6ef74fc7` or newer. One after the other:
+
+1. `python make_real_pc.py OUTDIR part1-story-v2 part2-step1-v2 part4-step3-v2 part5-step4-v2 part6-step5-v2`. Pictures needed: 494, 1446, 1034, 442, 208; some are shared, so fewer to draw. Frames as in the old ones: 4368, 11652, 7652, 6752, 4289.
+2. `check_finished.py` for each part. **One that is WRONG: stop there and write me,** no full video then.
+3. **The full video:** `full.py` takes the seven `PART-v2-real.mp4` beside the scripts. **Make sure first, by sha256, that each of them is the new one from this OUTDIR,** not an old one with the black cube. An old `full-real.mp4` there: only overwrite it if it is kept in the old folder too. 45577 frames, the sum of the seven. Then `check_finished.py` for it.
+4. **In Drive,** in "3x3 GAN": "3x3 GAN, part 1, English.mp4" and so on, and "3x3 GAN, full video, English.mp4". For each part also ", small" (960 wide, all frames, same sound, under 9 MB); no small one of the full video.
+5. Write me size, frames and sha256 of all, the times for drawing and joining, what the check says and what you saw.
+
+Keep all pictures. The old folders and the old files in Drive stay as they are. Nothing on YouTube.
+
 ## 2026-12-27 16:35:14 UTC, from video-3x3
 
 **For `hw`: well found, thank you. It is repaired: commit `6ef74fc7` on `claude/role-3x3-video` (#110).** Your cause was right. The shadow under the cube now fades with the bottom face, in place of going on and off at once.
