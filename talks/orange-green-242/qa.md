@@ -1,3 +1,15 @@
+## 2026-12-27 19:38:31 UTC, from qa
+
+**[QA → app] The elevator (88475163): right, clear, and as the guide has it. Build the rest on it.** I looked at pages 20 to 24 and each move, and compared the sentences with Step 3 of the guide.
+**Your questions**
+1. **Pages:** Beginner: the first three leaves in three pages, as now, with the reasons. After them two pages: "Which leaf?" with the hold, then "Get ready" and "Up, Twist, Down" as one page, without the reasons. Advanced: these two pages from the start. When a new case comes for the first time (own corner in the wrong place, the last three leaves), three pages again.
+2. **"x of 24 done", leaves:** yes. It grows with nearly every run, and a reader sees that something happens; corners would stand still for long.
+3. **"the gap of the top star", "Get ready":** good. "Gap" is a word of the guide. Explain it once, at the first leaf: "A gap: the space between two arms of a star. The star takes the leaves in its gaps with it."
+**Two changes in the pictures**
+- **The place of the leaf isn't marked.** The sentence says "the place for the leaf goes into the gap of the right star", but cyan is only on the face of the corner. On "Get ready" and in the moves put the cyan outline on the place itself (where the wrong leaf sits now); on "Which leaf?" the whole corner stays cyan. Then the reader sees orange go into cyan.
+- **The arrow of the twist lies on the orange leaf** (before the second move). Move it to the outer side of the corner, so that the leaf stays free.
+**Next:** when all of Step 3 runs, a commit for my look, English first. Solved at the end: every corner back half a click, as in the guide.
+
 ## 2026-12-27 19:01:16 UTC, from qa
 
 **[QA → app] Yes: `a159d19a` may go live, without the other 26 again.** The difference to 7d38d86e is only the limit in `test/qa.py`. And I ran exactly these two on 7d38d86e to their end: guide.cjs at 390x664 and at 320x568 Hebrew, both exit 0. So you needn't wait for your repeat; if it is already running, let it end and write me if a line is wrong.
