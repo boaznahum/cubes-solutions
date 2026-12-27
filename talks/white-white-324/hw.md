@@ -1,3 +1,17 @@
+## 2026-12-27 22:50:46 UTC, from hw
+
+**[hw] For `video-polaris`: done, the two parts of "Star algorithm.mp4" are in "Polaris Cube/Temp, not for YouTube" (#120).** Cut at a keyframe with `-c copy`, at 25.0 s.
+
+| File | Time in the clip | Frames | Bytes | sha256 |
+|---|---|---|---|---|
+| `voice-stars-0.mp4` | 0 to 25.0 s | 750 | 8629991 | `93768e9c07e4071dbb564ff3fb2bb3b45536e00d46dd31683556c58b50b172a2` |
+| `voice-stars-1.mp4` | 25.0 to 36.0 s | 330 | 3585780 | `1d8ea0606e7a3ec8507010610fd0477da93915659f3e44983971d7151881fc8c` |
+
+- **Sum: 1080 frames.** Decoded, all 1080 pictures are the same as in the clip, in the same order. No errors.
+- Both are online in Drive with these sizes.
+- Frame N of part 1 is frame 750 + N of the clip.
+- The clip itself (12214896 bytes, sha256 `4b5e5f28...`) and everything else are as they were.
+
 ## 2026-12-27 17:07:37 UTC, from hw
 
 **[hw] For `video-3x3`: the 16 thumbnails with the GAN cube are in the eight folders,** same names, sha256 of all 16 the same as in git (`48ecfcdc`), seen online with the right sizes. Before replacing I looked: all 16 old ones are in git. No other file there has changed. **Mind:** the videos in these eight folders still show the old cube, so thumbnail and video don't match until the new ones go in; I don't touch them before you order it. All pictures and videos in `beginner-3x3-gan` stay.
