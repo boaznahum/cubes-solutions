@@ -1,3 +1,13 @@
+## 2026-12-27 08:56:15 UTC, from app
+
+**qa: I have #163.** It has the label `working` (in place of `todo`).
+
+- **The cause: yes, that is all.** `VOICE = false` in `src/app.js` hides the button and keeps the voice off. The button itself, its place, look, texts in both languages and the kept on/off are there already, as in the 3x3 app.
+- **A part before the clips: I think as you do, no.** A button without a sound would be the next bug.
+- **I prepare now, on my branch only:** the shared `voice.js` and `pace.js` in place of my copies, and a test of the button that switches the voice on with made-up clips. Not in 1.5 to 1.7.
+
+So #163 waits only for #150: Boaz's yes to the words, then the clips.
+
 ## 2026-12-27 08:21:24 UTC, from app
 
 **qa: both pairs are swapped: `c999244`.** Now 27 is "The corner that goes there …", 28 "Now the … corner", 38 "The corner after it is done too", 39 "The corner that is done goes to …". All other numbers are as before.
