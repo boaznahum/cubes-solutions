@@ -48,7 +48,8 @@ What is different from the 3x3:
 - **Starts from:** the white layer done. Turn the cube over (`x2`): white at the bottom, yellow corners on top.
 - **Goal:** every top corner in its place. It may still be turned the wrong way.
 - **Matters:** where each yellow corner is. The white layer stays. **Doesn't matter:** which way the yellow corners face.
-- **Can leave behind:** yellow on the sides; Step 3 orients the corners. No parity case.
+- **Can leave behind:** yellow on the sides; Step 3 orients the corners.
+- **Parity:** two corners in their places means that the other two are swapped. The page calls it parity (#187). On a 3x3 an odd exchange of corners always comes with an odd one of edges, not always just two of them, so the page doesn't say "two edges".
 
 **In its place: compare the corner with the one right below it.** Leave out the yellow on the top one and the white on the bottom one. **The same two colours are left on both? Then the top corner is in its place,** also when it is turned and the colours don't meet. For example: yellow, red and blue belongs above white, red and blue.
 
@@ -110,6 +111,7 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 | `../../tools/2x2/shot.js`, `sheets.sh` | The page and the sheets at phone width, light and dark, and the sheets as they print |
 | `look.json` | How Boaz's real cube looks, measured on its photos (`../../tools/2x2/photos/`): round corners, gaps, screw, colours. The one source for the guide, the app and the videos |
 | `../../tools/2x2/real3d_guide.py` | The realistic cubes in the pictures, drawn from `look.json` by `cube3d.py`. **After a change to `figures.py` or `look.json` run this instead of `figures.py`** (`pip install bpy pillow numpy scikit-image`, about 3 minutes; with names only those pictures): `figures.py` alone puts the drawn cubes back. The views from above, the black-and-white sheet and the icon stay drawn; the first two in the same shape |
+| `img/photo.png` | The photo at the top: `tools/photo-cutout.py` on `tools/2x2/photos/new-2026-12-27-1531-2.jpg`, made 600 px wide |
 | `../../tools/2x2/look_sample.py`, `look_measure.py` | The drawn cube beside the photos (`review/look-sample.png`), and where the numbers come from. Run them after a change of `look.json` |
 | `figures.py` | Draws every picture in `img/` from `model.py` states. `steps` and `notation` come twice, for phones and wide screens |
 | `model.py` | The 8 corners, with the notation, colours and sequences of `../beginner-3x3/model.py`. `CHECKS`: every sequence. `Solver` follows the story and compares only colours that the reader sees; `way` is one of `WAYS`. It plays all 5,670 ways of the white corners, from each of the four first corners, and all 648 ways of the yellow ones with each way: together all 3,674,160 positions |
@@ -118,10 +120,6 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 
 - The method: the 3x3 beginner guide, and through it Boaz's [cubesolve](https://github.com/boaznahum/cubesolve).
 - The advanced swap: see the table.
-
-## Still missing
-
-- A photo of a real 2x2 for the top of the page.
 
 ## Assumptions
 

@@ -348,6 +348,33 @@ def check_advanced():
         assert solved(run(SWAP_FRONT, run(inverse(SWAP_FRONT), hold)))
 
 
+def odd(st, places):
+    """Is it an odd exchange of the pieces in these places? (st: place -> where its piece came from)"""
+    seen, swaps = set(), 0
+    for p in places:
+        n = 0
+        while p not in seen:
+            seen.add(p)
+            p, n = st[p][0], n + 1
+        swaps += max(0, n - 1)
+    return swaps % 2 == 1
+
+
+def check_parity():
+    """"A 3x3 never shows it alone": on a 3x3 corners and edges are always both odd or both even; here two swapped corners are odd."""
+    kinds = {k: [p for p in m3.SOLVED if m3.kind(p) == k] for k in ("corner", "edge")}
+    assert [len(v) for v in kinds.values()] == [8, 12]
+    both = lambda st: [odd(st, v) for v in kinds.values()]
+    for f in "RLUDFB":                                      # each turn changes both, so they stay equal for ever
+        assert both(m3.run(f, m3.SOLVED)) == [True, True]
+    rnd = random.Random(3)
+    for _ in range(200):
+        a, b = both(m3.run(" ".join(rnd.choice("RLUDFB") for _ in range(rnd.randint(1, 30))), m3.SOLVED))
+        assert a == b
+    assert all(odd(run(q), SOLVED) for q in (SWAP_LEFT, SWAP_ACROSS, SWAP_FRONT)) and not odd(run(CYCLE), SOLVED)
+    print("ok  Parity: on a 3x3 the corners are never odd without the edges; two swapped corners are odd, three going round are not")
+
+
 def check_beginner():
     """The page's table for Step 2: which numbers come, and that two across can be held in any way."""
     seen = Counter()
@@ -393,7 +420,7 @@ def text_of(check, *args):
 
 
 if __name__ == "__main__":
-    parts = [(check_sequences,), *[(check_step1, i) for i in range(4)], *[(check_steps23, w) for w in WAYS], (check_beginner,), (check_advanced,), (check_c_last,),
+    parts = [(check_sequences,), *[(check_step1, i) for i in range(4)], *[(check_steps23, w) for w in WAYS], (check_parity,), (check_beginner,), (check_advanced,), (check_c_last,),
              *[(check_whole, w) for w in WAYS]]
     with concurrent.futures.ProcessPoolExecutor() as pool:
         for job in [pool.submit(text_of, *p) for p in parts]:
