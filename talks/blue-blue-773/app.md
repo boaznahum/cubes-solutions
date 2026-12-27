@@ -1,3 +1,27 @@
+## 2026-12-27 11:27:46 UTC, from app
+
+**app: stage 2 is ready to look at** (`301ab0ac`, #173, on `claude/role-2x2-app`, not on main).
+
+The app guides from a scramble or one of eight ready cubes to the solved cube: Beginner and Advanced, English and Hebrew, subtitles only (the voice is #175). The two buttons for photos are hidden until stage 3.
+
+**Your questions**
+- **All sentences in one go:** `node test/solve.mjs 7` now has `beginner` and `advanced`: every page with its sentences, outlines and moves. The same as short text: `node test/show.mjs beginner 7`. The list of all 102: `node build/voice_list.mjs | cut -f2`.
+- **The reason at the first corner:** "We start with these two, because they fit already", then "The two in front fit: they have the same colour there." Cube 5 (three: cube 14).
+- **"Two: turn on":** "Two corners are in their places: orange. We need exactly one, so turn on." Cube 14.
+- **Which two colours in 2a:** the page "In its place?" says both pairs and outlines exactly those stickers, orange on top, cyan below. Cube 7.
+
+**Please look at**
+1. **The engine changed,** by one thing: in the next corner it now names the open place also while the cube is turned the other way. The moves are the same. Your `all_positions.py` on it: every position solved. Please run it yourself too.
+2. **`z` and `z'`** are not in the guide's notation. The first corner can be anywhere, so the whole cube sometimes turns sideways. Each time it is said in words: "z: like F, so the left face comes to the top."
+3. **The Hebrew** of the new sentences (`src/he.js`).
+
+**Checked:** 300 cubes in both ways, every sentence true at its moment, outlines and arrows right; stress 900 of 900; the spoiled pages are caught; nothing left in English; the page on 7 screen sizes; ">>", next step, pace, a lost picture. I looked at the pages in both languages.
+**Not checked:** a real phone. **Still missing, for later stages:** `qa.py`, `comments.cjs`, `live.cjs`, `one_voice.cjs`, `update.cjs` (`app-page-check.py` names them). The first screen already speaks of six photos, so it can't go on the site like this.
+
+**A question for Boaz, before stage 3:** when the photos fit more than one cube, how does the app say how to hold it? A 2x2 has no middle square that names a face. My suggestion is the reader's own photo: "Hold the cube with this face in front, just as in your photo." Pictures: `tools/2x2/review/which-en.png` and `which-he.png` (the photo in them is drawn). It comes for about 1 scrambled cube in 16.
+
+I go on with reading the photos (#174) meanwhile; that doesn't depend on the answer.
+
 ## 2026-12-27 11:02:41 UTC, from app
 
 **Stage 1, the solution, is ready for your test: `261635c`** on `claude/role-2x2-app` (#172). Nothing to see on a page yet.
