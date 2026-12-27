@@ -56,6 +56,8 @@ function thumbs() {
     return b;
   }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
 }
+/** The red ones first, so that they are on the screen beside the text that speaks of them. */
+function redFirst() { const red = p => !p.sure || !!p.again; photos = [...photos.filter(red), ...photos.filter(p => !red(p))]; thumbs(); $('thumbs').scrollIntoView({ block: 'nearest' }); }
 /** While the app works on the photos a line stays at the bottom of the screen: how far it is, an empty place for each photo that is still to come, and at the end a sand clock (Boaz, issues 62 and 66). */
 let coming = 0;
 function busyWith(text, part = 0, sand = false) { const e = $('problem'); told = text; e.textContent = T(text); e.classList.toggle('busy', !!text); e.classList.toggle('sand', sand); e.style.setProperty('--part', `${Math.round(part * 100)}%`); }
@@ -78,16 +80,16 @@ async function look() {
   photos.forEach(p => { p.again = false; });
   thumbs();
   const tell = t => { told = t; $('problem').textContent = T(t); };
-  if (photos.some(p => !p.sure)) return tell('Tap the red photos and show me the corners.');
+  if (photos.some(p => !p.sure)) { redFirst(); return tell('Tap the red photos and show me the corners.'); }
   if (photos.length < 6) return tell(photos.length ? `${6 - photos.length} more to go.` : '');
   if (photos.length > 6) return tell('There are more than six photos. Tap the extra ones and remove them.');
   busyWith('Analyzing your cube…', 1, true); const since = performance.now(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // on the screen before the work begins, and long enough to read
   const r = assemble(photos.map(p => readFace(p.img, p.q))); await pause(Math.max(0, 600 - (performance.now() - since)));
   if (run !== look.run) return; busyWith(''); if ($('photos').hidden) return;
-  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face'; }); thumbs(); return tell('The two red photos show the same face. Remove one of them and add the face that is missing.'); }
+  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face'; }); redFirst(); return tell('The two red photos show the same face. Remove one of them and add the face that is missing.'); }
   if (r.error === 'moved') return tell("Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.");
   if (r.error) {
-    photos.forEach((p, i) => { p.again = r.photos.includes(i) && 'Take it again'; }); thumbs();
+    photos.forEach((p, i) => { p.again = r.photos.includes(i) && 'Take it again'; }); redFirst();
     return tell(`The six photos don't fit together.${r.photos.length ? ' The red ones fit least: tap them, remove them, and take them again.' : ''} Look that no lamp or window shines on the face, and that no layer was turned between the photos.`);
   }
   tell('');
@@ -102,6 +104,8 @@ function cutOut(p) {
   const c = $('whichPhoto'), g = c.getContext('2d'), [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
   c.width = c.height = 240; g.drawImage(p.small, mid(x) - wide / 2, mid(y) - wide / 2, wide, wide, 0, 0, 240, 240);
 }
+// "None of these" speaks of the photo: so it is there too
+$('whichNone').addEventListener('click', () => { const c = document.createElement('canvas'), from = $('whichPhoto'); c.className = 'facePhoto'; c.width = c.height = 240; c.getContext('2d').drawImage(from, 0, 0); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('The face in your photo')); $('none').querySelector('h2').after(c); });
 function which(cubes, hard, front) {
   const all = cubes.map((c, i) => ({ c, hard: hard[i], note: {} })), photosAgain = () => screen('photos');
   const ask = (left, n, back) => {
