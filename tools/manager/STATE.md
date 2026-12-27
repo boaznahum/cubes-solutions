@@ -8,7 +8,7 @@ The repository is public: nothing private stands here (links to Drive, private p
 
 1. `memory_list`, and open the notes about the manager, links, pictures and questions for Boaz.
 2. `ReadNotifications` until 0 remain: the QA sessions write there.
-3. `bash tools/talk.sh wait white-white-324 manager` in the background (the hardware session asks there who goes first).
+3. `bash tools/role.sh listen` in the background (the hardware session asks there who goes first).
 4. The open issues: `gh api repos/boaznahum/cubes-solutions/issues -f state=open -X GET`. The issues are right when this file is older.
 5. Tell Boaz in one or two lines that you are back, and what waits for them. No long list.
 
@@ -26,7 +26,7 @@ I write to the QA sessions, to "Cube infra" and "Cloud hardware", never to a Gui
 | Cube infra (shared app code) | session_01YRgLpaL7n9fNo2UDYEXmrz (its context is nearly full; what a successor needs is in #140) |
 | Cloud hardware (reserve) | session_01YRgLpaVqup5FTN9TLM6KXj |
 
-The others are in the role files: `git grep "^session:" origin/claude/step2-video-inbox -- roles/`. Write with `send_message`, begin with "From the manager".
+The others are in the role files: `bash tools/role.sh list`. Write with `send_message`, begin with "From the manager".
 
 ## How to talk with Boaz
 
@@ -60,7 +60,7 @@ The others are in the role files: `git grep "^session:" origin/claude/step2-vide
 - The real cost on Google's bill, from 2026-12-27.
 - The reserve in Google needs `shapely` for the new Polaris pictures: Boaz runs the setup line of `FOR-BOAZ.md` once more (5 to 10 minutes, a few cents, at most about 25), only when Cloud Shell is open anyway. The computer at home has Boaz's yes for `shapely` 2.2.0 (2026-12-27).
 
-- **The restart test with the 3x3** (#124, Boaz, 2026-12-27: "for one cube end all the session and start it again"): `talk.sh be` and `save` are on `main`; the 3x3 QA prepares App and Guide and writes "3x3 ready to end". Then ring Boaz; after Boaz's "go" I archive the three sessions, and Boaz opens three new ones: "You are the 3x3 QA", "... app", "... guide". Dummy role for my own try: branch `claude/test-role-qa`; its role, memory and talk `test-role-1` go afterwards, the branch only Boaz can delete.
+- **The restart test with the 3x3** (#124, Boaz, 2026-12-27): sessions are known by role ids now, tool `tools/role.sh`, skill `manager`, plan `tools/sessions/roles.svg`. Tried with a dummy role on 2026-12-27: take, work, "prepare to shut down", end, a new session took over with memory, work and talk. Boaz starts the test ("End the 3x3"): then the skill, part B. The 3x3 QA wrote at 08:31 UTC that all three are pushed and their memories saved, but with the older script: they still need `role.sh down`.
 - **Polaris clip** "Full corner turn, draft" given to Boaz at 08:23 UTC: "Does it move like your cube?" The yes opens app, clips and site.
 - **Skewb voice** (#150): `tools/skewb/voice/SENTENCES.md` on `claude/skewb-app`, 82 sentences for Boaz to read (as a Google Doc or page, not GitHub), then six sample clips, then all 194.
 - **The phone call works** (Boaz: "I need a phone call"; test on 2026-12-27, 07:30 UTC, answered): `python3 tools/manager/call.py ring` when something is ready that Boaz waits for, beside the message in the chat; not at night, not for progress. The free account plays only Twilio's sample message; our own words need a paid account (no upgrade without Boaz's yes). Boaz wants an API key instead of the Auth Token: the same form (`request_credential`, api.twilio.com, basic: the SID with SK, and its secret), then `call.py check`.
