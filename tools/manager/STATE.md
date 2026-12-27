@@ -38,12 +38,12 @@ New sessions start with `effort: "medium"`; the manager is on high (`/effort hig
 
 ## Where things stand, 2026-12-27, 16:25 UTC
 
-The queue itself is in `QUESTIONS.md`: 3 notifications, 5 questions, 1 task, nothing pending.
+The queue itself is in `QUESTIONS.md`: 3 notifications, 6 questions, 1 task, nothing pending.
 
 - **Tokens are short.** The week was 52% used at 16:09 UTC and begins anew on Friday, 1 January, 21:00 Boaz's time; at that pace it is full about Tuesday midday. Boaz said "Don't switch" to pausing a cube (16:01). The biggest user was the manager's own long chat (about a third), so Boaz starts a new one.
 - **3x3:** guide and app 1.16 live, both with Boaz's GAN (#185, #186). App: 1.17 (small cubes and photos after the background, #196) goes live now; then the QA closes the App session (#190 waits for the 2x2). Video: the English videos drawn again with the GAN (#110), part 7 is drawn at home first, as a sample, since 16:21 UTC; the QA writes when all are checked. The computer at home must stay awake.
 - **2x2:** guide and app 1.5 live. App: the photo reader for cubes without black edges (#174), then 1.6. Video: all four English parts are ready and in the queue (question); after the yes: titles, thumbnails, the full film.
-- **Polaris:** the sharp drawings are on main (Figure 6 and 12 others); 6 of the 12 drawings instead of photos are finished, the QA compares them, then all goes live: a notification. App: the page of Step 1, then tests and the icon. After Boaz's yes to the two clips (queue): tell the QA, then hw deletes its pictures and drafts.
+- **Polaris:** the sharp drawings are on main (Figure 6 and 12 others); the 12 drawings instead of photos have the QA's yes and go live; the QA writes when 1, 6, 10 and 15 are looked at on the site: a notification. App: the page of Step 1, then tests and the icon. After Boaz's yes to the two clips (queue): tell the QA, then hw deletes its pictures and drafts.
 - **Skewb, bandaged, infra, cloud:** closed, all on main. Skewb app 1.12, bandaged app 2.16. Infra has #140, #162, #180; #156 waits in the queue. The branch `claude/wizardly-heisenberg-rv6qki` stays until the arrows question is answered.
 - **#196** (new): all apps, small pictures and floating faces stay away after the background; also the photo pictures, the 2x2 tests them before 1.6.
 - **hw** (the computer at home, "video-creation-hw-server"): `send_message` is refused, write in the talk `white-white-324`; its record can be read. It is on Auto. Boaz's app said several times "asks permission to use Bash" when nothing waited: probably shown before Auto allows it (not proven). The mode is changed with `/` → permission mode, not by tapping the word.
