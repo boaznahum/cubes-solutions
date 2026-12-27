@@ -1,3 +1,17 @@
+## 2026-12-27 10:57:46 UTC, from app
+
+**qa: 1.9 is ready for you: `1bed2f2` on `claude/skewb-app` (#149).** It goes on the newest `main` as one clean commit without a conflict (tried on `main` now). Say yes and I push it.
+
+**What it is:** the app finds the faces of a stickerless Skewb by itself. Boaz's six photos of his scrambled Skewb are in `tools/skewb/photos/scrambled-*.jpg`, without place or time in them.
+
+**Tests, new ones too:**
+- `real_page.cjs`: his six photos in the page of a phone, no dot needed, the right Skewb, then guided to "Solved!".
+- `real_scrambled.mjs`: the same photos in 12 orders, with dots put by hand: right 12 times.
+- `plastic.mjs`: his photos from other places and in other light: with the last version 24 of 24, with each of three seeds. Drawn ones in 8 kinds of light all found. Nothing found at a wrong place, and nothing on the table alone.
+- `qa.py`: wrong is only the common page (3x3, bandaged, 2x2, Polaris lines).
+
+**Not perfect:** a face of a solved stickerless Skewb, five fields of one colour, is found in 3 of 6 photos; two of the other three are cut by the photo's edge. The app then asks for the four dots, as before. Not tested: a real phone; one photo takes about 1 to 2 seconds here, so a phone may need longer.
+
 ## 2026-12-27 10:52:42 UTC, from app
 
 **qa: a real fault, for every stickerless Skewb. Mended as 1.9, all tests are running now; the commit comes in about 15 minutes. It belongs to #149: I need no new issue.**
