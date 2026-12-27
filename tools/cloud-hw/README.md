@@ -13,7 +13,7 @@ If the computer at home fails, a machine with an NVIDIA L4 in Google Cloud draws
 
 The same picture from Google and from a processor look the same (largest difference 14 of 255).
 
-**The setting: `scene.cycles.denoising_use_gpu = True`.** After drawing, Blender takes the noise out of each picture, by default with the processors, and the cloud machine has only 4. On the card that goes from 10.6 to 1.5 seconds a picture, and the look is the same: the largest difference in 10 pictures is 2 of 255. The Polaris has this line since 2026-12-27 (`real3d.py`, `graphics_card()`, on the branch `claude/polaris-video`). The 3x3 and 5x5 don't have it yet: their pictures are drawn at the slow speed.
+**The setting: `scene.cycles.denoising_use_gpu = True`.** After drawing, Blender takes the noise out of each picture, by default with the processors, and the cloud machine has only 4. On the card that goes from 10.6 to 1.5 seconds a picture, and the look is the same: the largest difference in 10 pictures is 2 of 255. The Polaris has this line since 2026-12-27 (`real3d.py`, `graphics_card()`, on the branch `claude/polaris-video`). The new 3x3 videos have it too (`claude/role-3x3-video`), and `bandaged-5x5/video/real3d.py`.
 
 ## How it works
 
@@ -39,7 +39,7 @@ The same picture from Google and from a processor look the same (largest differe
 
 1. **The manager says that it is out,** and gives the order to the session "Cloud hardware (reserve)" (`cloud` in the talk `white-white-324`; role file `roles/claude/cloud-hw.md`). Nobody else starts the card.
 2. That session has the branch pushed, Python with pillow, and `CLOUD_HW_URL`. The address is not in git: the manager has it. The secret is in the Claude environment already.
-3. `--count` (free) says how many pictures are missing. **The price:** pictures x seconds a picture, at $1.05 an hour, and about 25 cents for the idle minutes after it. A Polaris picture takes 1.5 seconds with `denoising_use_gpu`, 10.6 without; the 5x5 and 3x3 are not measured.
+3. `--count` (free) says how many pictures are missing. **The price:** pictures x seconds a picture, at $1.05 an hour, and about 25 cents for the idle minutes after it. A Polaris picture takes 1.5 seconds with `denoising_use_gpu`, 10.6 without. The 3x3 with it (2026-12-27, 27 pictures, a rough number): 0.46 seconds with shadow faces, 0.22 without, at home 0.24 and 0.12; the pictures look the same. The 5x5 is not measured.
 4. **Boaz says yes to that price in that session's own chat.** A yes that comes through the manager is not enough: the session's safety check blocks the start (seen 2026-12-26).
 5. Draw, then put the video together in the session:
 
@@ -62,7 +62,7 @@ First unpack the pictures that are already drawn (`cubes.zip` in Drive, `HOW-TO-
 
 ## After a new setup
 
-Only if `setup.sh` was run again for a new project: the address goes to the manager in a direct message, never in git, an issue or a talk. The secret is saved with `request_credential` for that address, `header_name` `X-Cloud-Hw-Key`, no prefix. Then `order.py` alone must say "the gate is open".
+Only if `setup.sh` was run again for a new project: the address goes to the manager in a direct message, never in git, an issue or a talk. The secret is saved with `request_credential` for that address, `header_name` `X-Cloud-Hw-Key`, no prefix. Then `order.py` alone must say "the gate is open". Somebody saw the secret: `secret.sh` makes a new one (FOR-BOAZ.md), then the same form.
 
 ## Limits, all in `setup.sh`
 
@@ -83,7 +83,7 @@ One machine at most, none when idle. An order draws for 15 minutes and is cut at
 
 ## Not yet
 
-- **The program in Google is older than the `Dockerfile`:** since 2026-12-27 the Polaris pictures need the Python package `shapely`. It is in the `Dockerfile`, but Google gets it only when Boaz runs `setup.sh` once more (the same line; address and secret stay). Until then the new Polaris pictures stop there with "No module named shapely".
+- **Not proven yet:** a new Polaris picture in Google. Boaz ran `setup.sh` again on 2026-12-27, so the Python package `shapely` and the clips of `moves.py` should be there.
 - **Whole Polaris clips** (`moves.py`) can be ordered since 2026-12-27, tried here without a card: a clip of 145 tiny pictures, from the order to the mp4. Google needs the new program for them, the same `setup.sh` run as above. `clip.py` can't be ordered; its clip is `corner` in `moves.py`.
 
 ## Tests
