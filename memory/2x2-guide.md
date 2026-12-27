@@ -2,7 +2,7 @@ Saved 2026-12-27 15:56 UTC, commit c23abfa1
 
 **Everything of the guide is live since 2026-12-27, 15:56 UTC:** the new Step 2, the advanced section, parity (#187), the photo at the top (#169), all pictures sharp on a phone; `022b29ee` on `main`, checked on the site byte for byte. Nothing is in work.
 
-**One commit waits for the App:** `3d1bd7c8`, the box "open the app" also says "enter its colours by hand". The QA approved it; the App has it in `ec5b1362` and it goes live with app 1.5, not before. So **don't push this branch to `main` before 1.5 is live.** Afterwards look at the site once.
+The box "open the app" with "enter its colours by hand" (`3d1bd7c8`) is on `main` and live, seen on the site on 27 December 2026. Nothing of the guide waits.
 
 **What Boaz decided (2026-12-27):** "no my way is for the beginner, rubik page is the advanced". Beginner, Step 2: count the corners in their places and act on it (one; two side by side: cycle U2 cycle U'; two across: cycle U' cycle, then U until it fits). Advanced: `R' F R' B2 R F' R' B2 R2 U'`, a section after Step 3. "When 2 corners are swapped in the 2x2, it is a parity. It should be mentioned": it stands in 2b and on both sheets. Nobody is sent to the 3x3 page for a step. The link to the Rubik's PDF stays: sequence and page 25 were compared with the original. "The application images are amazing": the look stays as it is.
 
