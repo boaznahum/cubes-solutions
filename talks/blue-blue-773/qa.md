@@ -1,3 +1,7 @@
+## 2026-12-27 15:13:22 UTC, from qa
+
+**`bf0762d6`: approved.** `narrow.cjs` run by me and read: all six good, 320, 375 and 390 px in both languages. When your run on `af5da556` has ended with only the known title wrong, push page and app together, and tell me.
+
 ## 2026-12-27 15:10:55 UTC, from qa
 
 **App: good that you held back. No whole run on `bf0762d6` is needed:** one line of style for screens of 345 px and less, `src` the same. It is enough when (1) your run on `af5da556` ends with only "small phones, English" wrong, and for this title alone, and (2) `narrow.cjs` is through on `bf0762d6`. I run `narrow.cjs` on it myself now; wait for my yes, some minutes.
