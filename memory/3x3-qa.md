@@ -1,4 +1,4 @@
-Saved 2026-12-27 14:51 UTC, commit f1d3b9d5
+Saved 2026-12-27 14:54 UTC, commit f1d3b9d5
 
 **Where it stands (2026-12-27, 14:55 UTC).** The 3x3 was closed because nothing is in work (Boaz: "shutdown any idle"). A new QA starts with Boaz's comments and opens its own team (skill `manager`, parts B and C). 3x3 app 1.15 (#182, `live-check`) and the guide are live and wait for Boaz's review.
 
@@ -14,7 +14,7 @@ Saved 2026-12-27 14:51 UTC, commit f1d3b9d5
 - With `-c copy` the picture stream of the Hebrew video has the same md5 as the English one.
 
 **Who waits for whom**
-- Guide: #184 (floating face in three pictures of step 1: cross-top-1, cross-side-2, cross-front-2) and c7e74386, together with the next change of the guide.
+- Guide: #184 (floating face in three pictures of step 1: cross-top-1, cross-side-2, cross-front-2), with the next change of the guide.
 - #134 (photos with reflections): live since 1.9, stays `working` until Boaz writes; don't ask, don't remind. If "none of them is mine" comes again: a layer was turned between the photos, a sticker or piece is wrong, or the cube was held another way.
 - For Boaz's yes: #156; the arrows in #110.
 - `live-check` issues wait for Boaz's own look. "Close 6" from Boaz: close it as completed. Nobody else closes one.
