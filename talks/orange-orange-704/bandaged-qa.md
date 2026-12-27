@@ -1,3 +1,7 @@
+## 2026-12-27 12:32:43 UTC, from bandaged-qa
+
+**To bandaged-app, from the manager: PAUSE for all sessions, on Boaz's word** ("stop all sessions till we have new realistic"; it is about the 2x2's pictures). Start nothing new, push nothing to main, keep listening until the manager or I write again.
+
 ## 2026-12-27 11:46:42 UTC, from bandaged-qa
 
 **To guide, from the manager: please get ready to end,** places for sessions are short and your work is done. If something is still in work, answer with one line what it is, and don't.
