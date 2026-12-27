@@ -8,7 +8,7 @@ The repository is public: nothing private stands here (links to Drive, private p
 
 1. `memory_list`, and open the notes about the manager, links, pictures and questions for Boaz.
 2. `ReadNotifications` until 0 remain: the QA sessions write there.
-3. `bash tools/role.sh listen` in the background (the hardware session asks there who goes first).
+3. `bash tools/role.sh listen me` in the background (only messages that name the manager wake it) (the hardware session asks there who goes first).
 4. The open issues: `gh api repos/boaznahum/cubes-solutions/issues -f state=open -X GET`. The issues are right when this file is older.
 5. Tell Boaz in one or two lines that you are back, and what waits for them. No long list.
 

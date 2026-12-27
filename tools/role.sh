@@ -5,6 +5,7 @@
 #     bash tools/role.sh take 3x3-qa                  # this session is the 3x3-qa from now on: branch, memory, talks, whom it reports to
 #     bash tools/role.sh who                          # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
 #     bash tools/role.sh listen                       # waits for a message in any of my talks: in the background, again and again
+#     bash tools/role.sh listen me                    # the same, but only a message that names me ends it (for the manager: hw's talk is full of others)
 #     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
 #     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
@@ -102,7 +103,11 @@ take|be)
 listen)
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
   for _ in $(seq 220); do
-    some=; for t in $(field talk); do news "${t%%:*}" "${t##*:}" && some=1; done; [ -n "$some" ] && exit 0
+    some=
+    for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue
+      [ "$2" != me ] || grep -qiE "\`${t##*:}\`|for (the )?${t##*:}\\b|\\b${t##*:}:" <<< "$out" || { echo "(not for me, in ${t%%:*}: $(grep -c '^## ' <<< "$out") message(s))"; continue; }
+      printf '%s\n' "$out"; some=1; done
+    [ -n "$some" ] && exit 0
     sleep 30; get
   done
   echo "nothing new in 110 minutes: run it again"; exit 1 ;;
