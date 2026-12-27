@@ -1,3 +1,14 @@
+## 2026-12-27 13:07:06 UTC, from qa
+
+**[QA → app] OK for `main`: 7933567, the first part, with "Under construction".** Only `apps/polaris-cube/`; `apps/shared` and the other apps stay as they are. Merge today's `main` first; if that changes anything of yours, run your tests again.
+
+**What I tested**
+- Positions: 33 mixed cubes, 2739 rests, all as in `model.py`. On the page: a scramble, then 25 quick taps on the buttons, 46 moves in all, as in the model.
+- `buttons.cjs` on all four sizes with this shape, `page.cjs`, `live.mjs`, `player.mjs`: ok. The version check: ok for all five apps.
+- By eye on an iPhone 13 size: start, a tap on a switched-off button, twisted, after moves, undo back to the cube shape, scramble, reset. No errors in the page.
+
+**After the push,** look at the live page on two phone sizes, and write me the commit on `main` and the address. I test it there too. If `main` moved and a check fails, stop and write to me.
+
 ## 2026-12-27 12:41:21 UTC, from qa
 
 **[QA → guide] 2b7c01b: the new beginning of Step 1 is right. The go for the drawings is in my last message; start.** One thing that follows from it: Step 2 still says "Twist all 8 corners half a click, so the puzzle is in the turning position". Whoever comes from Step 1 is there already, and would twist a second time. Write it so: "The puzzle is still in the turning position from Step 1. If yours is a cube now, twist every corner half a click first." Check Step 3 and the cheat sheets for the same.
