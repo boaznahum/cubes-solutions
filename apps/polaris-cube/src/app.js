@@ -136,13 +136,13 @@ function ways() {
 }
 /** The title; the moves of a sequence stand there one after the other, the one that comes now is dark. */
 function heading(s, now = -1) {
-  const h = $('title'); h.className = s.big ? 'big' : s.sequence ? 'four' : ''; if (!s.sequence) { h.textContent = T(s.title); return; }
+  const h = $('title'); h.className = s.big ? 'big' : s.sequence?.length > 3 ? 'four' : ''; if (!s.sequence) { h.textContent = T(s.title); return; }
   h.replaceChildren(...s.sequence.flatMap((m, i) => { const e = document.createElement('span'); e.className = i === now || now < 0 ? 'now' : 'seq'; e.textContent = T(m); return i ? [', ', e] : [e]; }));
 }
 function paint(s) {
   const [n, name, anchor] = STAGES[s.stage] || [];
   $('where').textContent = n ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of ${ALL[s.stage]} done`}`) : ''; ways();
-  $('skip').disabled = ahead() < 0; const to = steps[ahead()]; $('skip').title = to ? T(to.end ? 'Skip to the end of Step 2' : `Skip to Step ${number(ahead())}`) : ''; heading(s);
+  $('skip').disabled = ahead() < 0; const to = steps[ahead()]; $('skip').title = to ? T(to.end ? 'Skip to the end of Step 3' : `Skip to Step ${number(ahead())}`) : ''; heading(s);
   const m = $('more'); m.replaceChildren(); if (n) { const a = document.createElement('a'), next = s.end && !s.none; a.href = `../../guides/polaris-cube/#${next ? 'leaves' : anchor}`; a.target = '_blank'; a.textContent = T(`Step ${next ? n + 1 : n} in the guide`); (s.end ? $('part') : m).append(a); }      // at the end it is what the reader needs next, so it stands under the title
   $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T('Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title);
 }
@@ -199,7 +199,7 @@ async function go(i, done = 0, fast = false) {               // done: movements 
   let cube = inside(s, done), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); drawing.away = false; paint(s); pauseIs('Pause'); turnOf(false);
-  drawing.matters = matters(s); drawing.arrows = []; drawing.close = beside(s); drawing.faces = (done ? s.then : null) || s.faces || [];
+  drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; drawing.close = beside(s); drawing.faces = (done ? s.then : null) || s.faces || [];
   let drawn = done ? s.turn.slice(0, done).reduce(carried, s.marks) : i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.before;       // the outlines that are on the cube now
   drawing.show(cube, drawn);
   for (const a of acts) {
@@ -225,7 +225,7 @@ async function go(i, done = 0, fast = false) {               // done: movements 
 }
 go.run = 0;
 const hurryUp = () => { if (through) drawing.rate = PACE.fast; };
-function halt() { go.run++; busy = moving = through = false; hurry(false); free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.arrows = []; drawing.close = beside(s); drawing.faces = s.then || s.faces || []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
+function halt() { go.run++; busy = moving = through = false; hurry(false); free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; drawing.close = beside(s); drawing.faces = s.then || s.faces || []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
 /** Next, before the movements of this page are over: the talk ends at once, they are all played, and then the next page comes. A second tap, also while the puzzle turns, goes straight to the next page (Boaz, #183). So with one tap for each page every movement is seen. */
 let through = false;
 $('next').onclick = () => {

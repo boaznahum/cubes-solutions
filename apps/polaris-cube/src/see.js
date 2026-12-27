@@ -21,3 +21,8 @@ export function look(cube) {
   }
   return see;
 }
+
+/** The place of a leaf: 'URF:U' is the gap of the upper star at that corner, as in look(). */
+export function leafPlace(cube, q) { const m = cube.pose[q], c = nameOf(cap(m, q)), home = times(back[c], m), at = [...GUIDE.pieces[q].colours].map(x => faceOf(on(home, AXIS[x]))); return `${c}:${[...c].find(f => at.includes(f) && at.includes(AFTER[c][f]))}`; }
+/** The places whose leaf is right: each of its colours beside the corner's face of the same colour. */
+export const rightLeaves = see => Object.keys(see).filter(k => k[3] === ':').filter(k => { const [c, f] = k.split(':'); return see[k] === see[`${c}.${f}`] + see[`${c}.${AFTER[c][f]}`]; });

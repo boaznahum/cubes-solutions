@@ -3,10 +3,10 @@
 // marks: {piece: 'corner:URF', colour: 'orange'} goes with its piece; {place: 'DRF', colour: 'cyan'} is a place and goes only with the whole puzzle.
 // close: {place, round}: a small picture beside the cube, the corner at this place as you look straight at it; round: with the arrow from white to the next colour.
 // faces: the hidden faces ('B') that float beside the cube, because a piece in question is there; then: the ones after its movements, if they are others. sequence: the moves of the title, one after the other.
-// Two ways. "beginner": with the reasons; "advanced": what to do. Step 3 is not in the app yet.
+// Two ways. "beginner": with the reasons; "advanced": what to do. In work: Step 3, only its elevator has its words.
 import { AXIS, cap, held as turned, nameOf, on, corner, spin, step as move } from './cube.js';
 import { next } from './engine.js';
-import { look } from './see.js';
+import { AFTER, leafPlace, look, rightLeaves } from './see.js';
 import { OPEN, act } from './way.js';
 import { NAMES, SAY } from './say.js';
 export { SAY };
@@ -15,18 +15,18 @@ const faceOf = v => Object.keys(AXIS).find(f => AXIS[f].every((x, i) => Math.abs
 /** The guide's steps: their number, their name, their place in the guide's page. */
 export const STAGES = { corners: [1, 'The corners', 'corners'], stars: [2, 'The stars', 'stars'], leaves: [3, 'The leaves', 'leaves'] };
 /** Which pieces have their colour in this step; the others are grey. */
-const MATTERS = { corners: q => q.startsWith('corner'), stars: q => !q.startsWith('leaf') }, HIDDEN = ['L', 'B', 'D'];
+const MATTERS = { corners: q => q.startsWith('corner'), stars: q => !q.startsWith('leaf') },      // of the leaves only the ones at the corners in question: see leaves()
+  HIDDEN = ['L', 'B', 'D'];
 /** How many there are to do. */
-export const ALL = { corners: 4, stars: 6 };
-export const matters = s => MATTERS[s.stage] || null;
-/** The corner piece at a place. */
-/** place: 'URF', or 'U': the star there. */
-export const pieceAt = (cube, place) => (place.length === 1 ? Object.keys(cube.pose).find(q => q.startsWith('star') && faceOf(on(cube.pose[q], AXIS[q.slice(5)])) === place) : Object.keys(cube.pose).find(q => q.startsWith('corner') && nameOf(cap(cube.pose[q], q)) === place));
+export const ALL = { corners: 4, stars: 6, leaves: 24 };
+export const matters = s => s.colour3 || MATTERS[s.stage] || null;
+/** The piece at a place: 'URF' the corner, 'U' the star, 'URF:U' the leaf in the gap of the upper star at that corner. */
+export const pieceAt = (cube, place) => (place.includes(':') ? Object.keys(cube.pose).find(q => q.startsWith('leaf') && leafPlace(cube, q) === place) : place.length === 1 ? Object.keys(cube.pose).find(q => q.startsWith('star') && faceOf(on(cube.pose[q], AXIS[q.slice(5)])) === place) : Object.keys(cube.pose).find(q => q.startsWith('corner') && nameOf(cap(cube.pose[q], q)) === place));
 /** Where a place goes when the whole puzzle is turned. */
-const gone = (place, m) => { if (m.kind !== 'hold' && m.kind !== 'cube') return place; const [axis, degrees] = m.kind === 'cube' ? [[0, 1, 0], m.what] : turned(m.what); const m3 = spin(axis, degrees); return place.length === 1 ? faceOf(on(m3, AXIS[place])) : nameOf(on(m3, corner(place))); };
+const gone = (place, m) => { if (m.kind !== 'hold' && m.kind !== 'cube') return place; const [axis, degrees] = m.kind === 'cube' ? [[0, 1, 0], m.what] : turned(m.what); const m3 = spin(axis, degrees), face = f => faceOf(on(m3, AXIS[f])); if (place.includes(':')) { const [c, f] = place.split(':'); return `${nameOf(on(m3, corner(c)))}:${face(f)}`; } return place.length === 1 ? faceOf(on(m3, AXIS[place])) : nameOf(on(m3, corner(place))); };
 export const carried = (marks, m) => marks.map(x => (x.place ? { ...x, place: gone(x.place, m) } : x));
 /** A movement in words, for "I'm lost". */
-export const called = m => (m.kind === 'all' ? 'every corner was twisted half a click' : m.kind === 'hold' ? (m.what === 'UR' ? 'the turn to the left' : 'the whole puzzle was turned') : { "URF'": 'Right down', URF: 'Right up', ULF: 'Left down', "ULF'": 'Left up' }[m.what]);
+export const called = m => (m.kind === 'all' ? 'every corner was twisted half a click' : m.kind === 'hold' ? (m.what === 'UR' ? 'the turn to the left' : 'the whole puzzle was turned') : { "URF'": 'Right down', URF: 'Right up', ULF: 'Left down', "ULF'": 'Left up', URB: 'Up', "URB'": 'Down' }[m.what] || 'a twist');
 export const Big = t => t[0].toUpperCase() + t.slice(1);
 
 /** All steps from this cube to the end. Each: {stage, round, count, cube (before the movement), after, turn: [movements], title, acts, before, marks (the outlines at its start and its end), close, wait, ...}
@@ -53,7 +53,7 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
     if (hit.do === 'done' && !here) { step({ title: STAGES[name][1], acts: [SAY.step[name], SAY.already[name]], intro: true, wait: false }); return true; }
     if (!here || here.intro) step({ title: STAGES[name][1], acts: [SAY.step[name], ...why(words)], intro: true });
     for (let n = 0; hit.do !== 'done'; n++) {
-      if (hit.do === 'none' || n > 20) { round++; step({ title: 'No answer', acts: [SAY.no], end: true, none: true }); return false; }
+      if (hit.do === 'none' || n > 60) { round++; step({ title: 'No answer', acts: [SAY.no], end: true, none: true }); return false; }
       tell(hit); mine = hit.mine || null; hit = mine?.done === 4 ? { do: 'done' } : next(name, look(cube), mine);
     }
     if (!here?.end) { round++; count = all; step({ title: STAGES[name][1], acts: [...why(last), SAY.over[name]], over: true, wait: after }); }
@@ -61,7 +61,8 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
   };
   if (!open || open.stage === 'corners') { if (!go('corners', 4, corners, [SAY.goal, SAY.common, SAY.grey], SAY.four, true)) return steps; }
   if (!go('stars', 6, stars, [SAY.aim, SAY.face, SAY.grey], [], false)) return steps;
-  round++; count = null; step({ title: 'The stars are done', acts: [SAY.soon], end: true, wait: false });
+  if (!go('leaves', 24, leaves, [SAY.leaf.aim, SAY.leaf.each, SAY.leaf.still], [], false)) return steps;
+  round++; count = null; step({ title: 'The leaves are done', acts: [SAY.soon], end: true, wait: false });
   return steps;
 
   // ---- Step 1: one answer of the engine -> steps for the reader
@@ -96,6 +97,20 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
     const turned = now.map(m => (m.place ? spot(gone(m.place, run[4])) : m));
     step({ title: 'Half way round', part: title, acts: [{ move: run[4], say: SAY.halfround }], before: now, marks: turned, faces: ['B'], wait: slow });
     step({ title: called(four[0]), sequence: four.map(called), part: title, acts: [...why(SAY.again), ...run.slice(5).map(m => ({ move: m, say: SAY.go[m.what] })), name === 'two-opposite' ? SAY.all3 : SAY.athome(colour), ...(same ? [SAY.left] : [])], before: turned, marks: turned, faces: ['B'], wait: slow });
+  }
+  // ---- Step 3: one leaf with the elevator
+  function leaves(hit) {
+    const see = look(cube), L = SAY.leaf, was = rightLeaves(see).length, colours = [...hit.corner].map(f => see[`${hit.corner}.${f}`]), order = 'WYBGRO', by = l => [...l].sort((a, b) => order.indexOf(a) - order.indexOf(b)), pair = [see[`${hit.corner}.${hit.place}`], see[`${hit.corner}.${AFTER[hit.corner][hit.place]}`]], two = by(pair), moves = hit.acts.map(a => ({ ...a, m: act(a) }));
+    round++; count = was;
+    if (hit.case !== 'elevator') { step({ title: hit.case, acts: moves.map(a => ({ move: a.m, say: a.say || 'the hold' })), wait: true }); return; }
+    const leaf = { piece: pieceAt(cube, `${hit.source}:${hit.leaf}`), colour: 'orange' }, wrong = pieceAt(cube, `${hit.corner}:${hit.place}`), target = { place: hit.corner, colour: 'cyan' }, hold = moves.find(a => a.hold)?.m, title = `${Big(NAMES[two[0]])}-${NAMES[two[1]]} leaf`, way = m => (m.what.endsWith("'") ? "'" : '');
+    const pieces = Object.keys(cube.pose), near = pieces.filter(q => q.startsWith('star') || [hit.source, hit.corner].includes(q.startsWith('leaf') ? leafPlace(cube, q).split(':')[0] : nameOf(cap(cube.pose[q], q)))), colour3 = q => near.includes(q);
+    const faces = [...new Set([hit.leaf, ...([...hit.corner].every(f => HIDDEN.includes(f)) ? [hit.place] : [])])].filter(f => HIDDEN.includes(f)), now = [{ ...target, place: 'DRF' }, leaf];
+    step({ title: 'Which leaf?', acts: [{ say: L.corner(...by(colours)), marks: [target] }, L.needs(...two), ...once(L.twin), { say: L.there, marks: [target, leaf], rest: true }, ...(faces.length ? once(SAY.hidden) : []), hold ? { move: hold, say: L.turnto } : L.held], marks: now, faces, then: [], colour3, wait: true });
+    const source = moves.find(a => a.say === 'source')?.m, room = moves.find(a => a.say === 'target')?.m, place = { piece: wrong, colour: 'cyan' };
+    step({ title: 'Get ready', part: title, acts: [source ? { move: source, say: L.stay(way(source)) } : L.stays, ...(room ? [{ move: room, say: L.room(way(room)), marks: [place, leaf] }] : [{ say: L.rooms, marks: [place, leaf], rest: true }])], before: now, marks: now, colour3, wait: true });
+    const [up, into, down] = moves.slice(-3).map(a => a.m), then = rightLeaves(look(moves.reduce((c, a) => move(c, a.m).next, { ...steps.at(-2).cube }))).length - was;
+    step({ title: 'Up', sequence: ['Up', 'Twist', 'Down'], part: title, acts: [{ move: up, say: L.up }, { move: into, say: L.into(way(into)) }, { move: down, say: L.down }, L.home(...two), ...(then > 1 ? [L.more[then - 1]] : then < 1 ? [L.left] : [])], before: now, marks: now, colour3, wait: slow });
   }
 }
 

@@ -1,6 +1,7 @@
 // Every sentence of the guiding, in English. The Hebrew ones: he.js. What the guide says in one sentence is taken from its page (GUIDE.says, build/from_guide.py), so it is the same here.
 // Every sentence is one of a limited number, so that each can be a sound file.
 import { GUIDE } from './guide.js';
+const CLICK = { '': 'one click clockwise', "'": 'one click anticlockwise' };
 export const NAMES = { W: 'white', Y: 'yellow', B: 'blue', G: 'green', R: 'red', O: 'orange' };
 const says = GUIDE.says;
 export const SAY = {
@@ -12,8 +13,8 @@ export const SAY = {
   start: 'Press Next to start.',
   way: 'Always anticlockwise, as you look straight at the corner.',
   grey: "Grey pieces don't matter yet.",
-  step: { corners: 'Step 1: the corners.', stars: 'Step 2: the stars.' },
-  already: { corners: 'The corners are in their places already.', stars: 'Every star is at home already.' },
+  step: { corners: 'Step 1: the corners.', stars: 'Step 2: the stars.', leaves: 'Step 3: the leaves.' },
+  already: { corners: 'The corners are in their places already.', stars: 'Every star is at home already.', leaves: 'Every leaf is in its place already.' },
   // the first corner
   any: 'We can take any corner with white.',
   take: { 2: 'This one is good: the next corner is at its right already.', 3: 'This one is good: the next two corners are in their places already.' },      // how many are in a row
@@ -48,7 +49,18 @@ export const SAY = {
   halfround: 'Turn the whole puzzle half way round. The top stays on top.',
   again: 'Now the same four moves again.',
   athome: c => `The ${NAMES[c]} star is at home.`, all3: 'All three are at home.', left: 'Another star had to leave its home. The next run brings it back too.',
-  over: { corners: 'Step 1 is done.', stars: 'Step 2 is done.' },
-  soon: 'The leaves come next. This app is not ready for them yet: go on with Step 3 in the guide.',
+  // the leaves
+  leaf: {
+    aim: 'The goal: every corner has its own 3 leaves, each in its right place.', each: 'A leaf lies between two faces of its corner and shows their two colours.', still: 'The corners and the stars stay where they are.',
+    corner: (a, b, c) => `Take the ${NAMES[a]}-${NAMES[b]}-${NAMES[c]} corner, with the cyan outline.`, needs: (a, b) => `It still needs its ${NAMES[a]}-${NAMES[b]} leaf.`,
+    twin: 'Two leaves have these colours. Yours is at the corner itself, or at the opposite corner of one of its stars.', there: 'Here it is at an opposite corner: the orange outline.',
+    turnto: 'Turn the whole puzzle: the leaf at the top front left, its corner at the bottom front right.', held: 'You hold it right: the leaf at the top front left, its corner at the bottom front right.',
+    stay: way => `Twist the top front left corner, ${CLICK[way]}: the leaf must not sit in the gap of the top star.`, stays: 'The leaf is not in the gap of the top star. So it stays there in the next turn.',
+    room: way => `Twist the bottom front right corner, ${CLICK[way]}: the place for the leaf goes into the gap of the right star.`, rooms: 'The place for the leaf is in the gap of the right star. So it moves in the next turn.',
+    up: 'Up: turn the top back right corner, one click clockwise. The right star comes to the top.', into: way => `Twist the top front left corner, ${CLICK[way]}: the leaf goes into the gap of that star.`, down: 'Down: turn it back. The star takes the leaf to its corner.',
+    home: (a, b) => `The ${NAMES[a]}-${NAMES[b]} leaf is in its place.`, more: { 1: 'One more leaf came to its place too.', 2: 'Two more leaves came to their places too.' }, left: 'Another leaf had to leave its place. You fix it later.',
+  },
+  over: { corners: 'Step 1 is done.', stars: 'Step 2 is done.', leaves: 'Step 3 is done.' },
+  soon: 'Now every corner goes back half a click. This app is not ready for that yet: go on in the guide.',
   no: 'The guide has no answer for this cube.',
 };

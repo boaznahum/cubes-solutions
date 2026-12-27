@@ -83,11 +83,11 @@ export function next(step, see, mine = null) {
 
     // "If the leaf is at a diagonal corner, bring it with the elevator."
     const lifts = places.flatMap(f => find(f, near).flatMap(({ c: source, g }) => {
-      const h = holding({ ULB: source, DLF: corner }), from = h.to[g], to = h.to[f];      // source above, target below; the rotation corner URF; its stars U and F
-      return ['B', 'L'].map(wait => {
-        const n = until('ULB', from, wait), m = until('DLF', to, 'F'), gap = [...source].find(x => after('ULB', h.to[x], n) === 'U');      // the place of the source corner that goes into the gap
+      const h = holding({ ULF: source, DRF: corner }), from = h.to[g], to = h.to[f];      // source above, target below; the rotation corner URB; its stars U and R: the guide's hold, everything in question is seen
+      return ['F', 'L'].map(wait => {
+        const n = until('ULF', from, wait), m = until('DRF', to, 'R'), gap = [...source].find(x => after('ULF', h.to[x], n) === 'U');      // the place of the source corner that goes into the gap
         const breaks = right(source, gap), second = [[leaf(corner, f), gap], [leaf(source, gap), g]].filter(([l, to]) => set(l) === set(beside(source, to))).length;      // the ring: the target's wrong leaf goes to the gap's place, the gap's leaf to the place of the sent one. How many of these two come home?
-        return { ...play('elevator', [...hold(h), ...clicks('ULB', n).map(a => ({ ...a, say: 'source' })), ...clicks('DLF', m).map(a => ({ ...a, say: 'target' })), { turn: 'URF', say: 'Up' }, { twist: wait === 'B' ? 'ulb' : "ulb'", say: 'into the gap' }, { turn: "URF'", say: 'Down' }], { ...about, place: f, source, leaf: g, gap, breaks, second }), cost: [+breaks, -second, !!n + !!m, h.far] };
+        return { ...play('elevator', [...hold(h), ...clicks('ULF', n).map(a => ({ ...a, say: 'source' })), ...clicks('DRF', m).map(a => ({ ...a, say: 'target' })), { turn: 'URB', say: 'Up' }, { twist: wait === 'L' ? 'ulf' : "ulf'", say: 'into the gap' }, { turn: "URB'", say: 'Down' }], { ...about, place: f, source, leaf: g, gap, breaks, second }), cost: [+breaks, -second, !!n + !!m, h.far] };
       });
     }));
     if (lifts.length) return least(lifts);
@@ -101,7 +101,7 @@ export function next(step, see, mine = null) {
     if (shorts.length) return least(shorts);
     // "when a corner holds its own three leaves, each one place round, and no diagonal corner is left unfinished"
     if (places.length !== 3 || near.some(c => !finished(c))) return none(about);
-    const [f] = places, onward = find(f, [corner])[0].g === after(corner, f, 2), t = onward ? "ulb'" : 'ulb', h = HOLDS.find(h => where(h, corner) === 'ULB'), up = { turn: 'URF', say: 'Up' }, down = { turn: "URF'", say: 'Down' }, twist = { twist: t, say: 'twist' };
+    const [f] = places, onward = find(f, [corner])[0].g === after(corner, f, 2), t = onward ? "ulf'" : 'ulf', h = HOLDS.find(h => where(h, corner) === 'ULF'), up = { turn: 'URB', say: 'Up' }, down = { turn: "URB'", say: 'Down' }, twist = { twist: t, say: 'twist' };
     return play('round', [...hold(h), up, twist, down, twist, up, twist, down], { ...about, clockwise: onward });      // "the twists always go against the way the leaves must go"
   }
 

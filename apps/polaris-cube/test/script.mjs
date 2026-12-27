@@ -1,7 +1,8 @@
 // The steps as data (src/script.js), on many mixed cubes in both ways: at the end all corners are home; the count never goes back; every sentence and title has its Hebrew one, and every sentence is said by somebody;
 // a change of the way in the middle still solves it; the address of a cube gives the same cube back; "I'm lost" shows each look once.     node test/script.mjs [HOW_MANY]
 import fs from 'node:fs';
-import { CORNERS, step, solved, nameOf, cap } from '../src/cube.js';
+import { arrows } from '../src/arrows.js';
+import { AXIS, CORNERS, dot, step, solved, nameOf, cap } from '../src/cube.js';
 import { mix } from '../src/live.js';
 import { alike, packed, unpacked } from '../src/pack.js';
 import { change, first, inside, made } from '../src/parts.js';
@@ -14,6 +15,11 @@ const home = c => { const at = Object.keys(c.pose).filter(q => q.startsWith('cor
 const together = c => { const at = Object.fromEntries(Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [nameOf(cap(c.pose[q], q)), q.slice(7)])); return [...'UDFBLR'].every(f => { const four = Object.keys(at).filter(p => p.includes(f)).map(p => at[p]); return [...'UDFBLR'].some(s => four.length === 4 && four.every(q => q.includes(s))); }); };      // around each face the four corners have one side in common
 /** The colour that all four corners of this face have: the home of its star. */
 const common = (see, f) => [...'WYBGRO'].find(c => CORNERS.map(nameOf).filter(p => p.includes(f)).every(p => [...p].some(x => see[`${p}.${x}`] === c)));
+// the arrow of a turn goes with a star: from where it is to where it comes
+for (const what of ['URF', "URF'", 'ULF', "ULF'", 'URB', "URB'"]) {
+  const pts = arrows({ kind: 'turn', what }, [0, 0, 1])[0], near = p => [...'UDFBLR'].reduce((a, b) => (dot(AXIS[b], p) > dot(AXIS[a], p) ? b : a)), c = step(solved(), OPEN).next, d = step(c, { kind: 'turn', what }).next, from = near(pts[0]), to = near(pts.at(-1));
+  if (from === to || pieceAt(d, to) !== pieceAt(c, from) || [from, to].some(f => 'LBD'.includes(f) && what.slice(0, 3) !== 'ULF')) wrong(`the arrow of ${what} goes from ${from} to ${to}`);
+}
 const run = (steps, what) => {
   let count = 0, stage = '', cube = steps[0].cube;
   for (const s of steps) {
