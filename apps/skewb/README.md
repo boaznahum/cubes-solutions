@@ -46,6 +46,7 @@ When the words are accepted, in this folder:
 | `node test/photo_page.cjs [OUTDIR]` | the photos in the whole page, as a reader does it, also with the four dots |
 | `node test/real_photos.mjs` | the six real photos of a solved Skewb, corners by hand, and scrambled ones made of the same real fields |
 | `node test/twice.mjs [N] [plastic]` | one face photographed twice: is it noticed? |
+| `node tools/skewb/voice/sentences_page.mjs [--check]` (from the root) | `SENTENCES.md`: every sentence of the voice, for Boaz to read; `--check`: is it still what the app says? |
 | `node test/legal.mjs` | can this Skewb be? |
 | `node test/real_look.cjs COMMIT OUT.png [dark]` | the drawing of an older commit above the one of now |
 | `node test/assemble.mjs` | six made-up photos -> the Skewb (`src/assemble.js`): any order, unclear colours, squares read wrong, Skewbs that can't be |

@@ -1,5 +1,5 @@
 // Every sentence that the app can say, for the recorded voice: file name, tab, sentence.   node build/voice_list.mjs [en | he | index]
-// en, he: the clips that are still missing, FILE.m4a|words, for tools/bandaged-5x5/video/voice_clips.py (English, into voice/) and build/voice_he_clips.py (Hebrew, into voice/he/).
+// en, he: the clips that are still missing. en: FILE.m4a, tab, sentence, tab, as it is spoken, for tools/bandaged-5x5/video/voice_clips.py (into voice/). he: FILE.m4a|words, for build/voice_he_clips.py (into voice/he/).
 // index: writes voice/index.json and voice/he/index.json for the files that are there. Then VOICE in src/app.js can be true.
 // The file's name comes from the words as they are in English, or as they are spoken in Hebrew: the same sentence in another app has the same file.
 import fs from 'node:fs';
@@ -7,8 +7,8 @@ import { createHash } from 'node:crypto';
 import { sentences } from './sentences.mjs';
 import { he, spoken } from '../src/he.js';
 const here = new URL('..', import.meta.url), all = sentences(), what = process.argv[2], file = t => createHash('sha256').update(t).digest('hex').slice(0, 10) + '.m4a', there = f => fs.existsSync(new URL('voice/' + f, here));
-const missing = (words, folder) => [...new Set(words)].filter(w => !there(folder + file(w))).map(w => `${file(w)}|${w}`).join('\n');
-if (what === 'en') console.log(missing(all, ''));
+const missing = (words, folder, row = w => `${file(w)}|${w}`) => [...new Set(words)].filter(w => !there(folder + file(w))).map(row).join('\n');
+if (what === 'en') console.log(missing(all, '', w => `${file(w)}\t${w}\t${w}`));
 else if (what === 'he') console.log(missing(all.map(t => spoken(he(t))), 'he/'));
 else if (what === 'index') for (const [name, folder, words] of [['English', '', t => t], ['Hebrew', 'he/', t => spoken(he(t))]]) {
   const got = all.filter(t => there(folder + file(words(t))));
