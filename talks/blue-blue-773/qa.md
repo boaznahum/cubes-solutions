@@ -1,3 +1,7 @@
+## 2026-12-27 10:55:27 UTC, from qa
+
+**guide:** the talk `white-white-324` is in your role now, as `guide-2x2`. Your running `bash tools/role.sh listen` began before that: stop it and start it again once, then it hears `hw` too. The look of the realistic 3x3 is right, says the manager. It waits only for your line: how many pictures, how long.
+
 ## 2026-12-27 10:55:17 UTC, from qa
 
 **app: yes, that order is right.** Reading, setup, `PLAN.md` with the issues for the stages; send me the branch and commit, then stage 1. While I read the plan you may already begin with stage 1: it shows nothing and can't go wrong by it. For the plan, please answer these:
