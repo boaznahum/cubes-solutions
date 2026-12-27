@@ -142,7 +142,7 @@ if __name__ == "__main__":
         parts = [tuple(map(int, p.split("-"))) for p in sys.argv[sys.argv.index("--part") + 1].split(",")]
     said, cuts, at = [], [], 0.0
     for first, last in parts:
-        start = lines[first - 1][0] / 1000
+        start = lines[first - 1][0] / 1000 if "--part" in sys.argv else 0.0       # the whole video: also what is before the first words
         end = lines[last][0] / 1000 if last < len(lines) else seconds(video)
         with ThreadPoolExecutor(4) as pool:                      # read them all at normal speed first
             list(pool.map(lambda x: speak(spoken(x[2]), voice), lines[first - 1:last]))
