@@ -41,6 +41,7 @@
       </ol></li>
     <li><a href="#orient">Step 3: orient the yellow corners</a></li>
     <li><a href="#advanced">Advanced: swap two corners</a></li>
+    <li><a href="#why">Why it works: none is a circle, one is a swap</a></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
@@ -188,7 +189,7 @@
       <img src="img/count-2.svg?v=1227h" alt="Only the front right corner has a tick: none of the other three, go to 2d">
       <img src="img/count-3.svg?v=1227h" alt="The front right corner and one more, at the back left, have a tick: parity, go to 2e">
     </div>
-    <figcaption>The front right corner is in its place. How many of the other three?</figcaption>
+    <figcaption>The front right corner is in its place. How many of the other three? <a href="#why">Why this count is enough</a>.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -289,6 +290,24 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>It also works at the very end.</strong> Is yellow on top on all four corners, and only two side by side are swapped? Hold these two in front and do <code>R' F R' B2 R F' R' B2 R2 U'</code>. The cube is solved.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="why">Why it works: none is a circle, one is a swap</h2>
+  <p><strong>You don't need this to solve the cube.</strong> It explains the count of <a href="#count">Step 2c</a>. The front right corner is in its place. Call the other three corners A, B and C.</p>
+  <p><strong>Only one in its place: the other two are swapped.</strong> Say A and B are swapped. Fill the four places one after the other:</p>
+  <table>
+    <tr><th>Place</th><th>Who is there</th></tr>
+    <tr><td>front right</td><td>its own corner</td></tr>
+    <tr><td>A's place</td><td>B</td></tr>
+    <tr><td>B's place</td><td>A</td></tr>
+    <tr><td>C's place</td><td>only C is left</td></tr>
+  </table>
+  <p>So C is in its place. Two swapped corners always leave the third one right: you count one, never none.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>None in its place: the three go round in a circle.</strong> Say C is in A's place. B can't be there too, and B isn't in its own place, so B is in C's place. For A only B's place is left. Nobody has simply changed places with another: it is a circle. It can go two ways round, so you do the sequence of <a href="#cycle">2d</a> once or twice.</p>
+  <p><strong>Why a circle is not parity.</strong> Parity means an odd number of swaps. A circle of three is two swaps. For example, B, C, A: swap the first two, C, B, A; then the first and the last, A, B, C. The sequence of 2d also moves three corners round, so it makes two swaps each time. It can undo a circle, but never one single swap.</p>
+  <p><strong>What the parity sequence adds.</strong> A quarter turn of the top moves four corners round, and that is three swaps: odd. The sequence of <a href="#parity">2e</a> is the one of 2d twice, with <code>U2</code> between, and one more quarter turn, <code>U'</code>, at the end. That last turn makes the number odd.</p>
+  <p><strong>Why one corner comes first.</strong> With all four in play, two pairs could be swapped, and none would be in its place. When the front right corner is right, only three are left, and the count tells you which case it is.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="sources">Sources</h2>
