@@ -29,10 +29,10 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "The guide with your GAN is live and tested. Tests app 1.16 with the same cube, then checks the first pictures of the new videos.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("work", "The guide with your GAN is live and tested. App 1.16 with the same cube is live too. Now checks the new videos; the first pictures are right.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "1.16 with the look of your GAN is in tests. Live now is 1.15.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
-        ("work", "Draws the English videos again with your GAN: first a few pictures and part 7, then all. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
+        ("work", "1.16 is live: the cube looks like your GAN. Now 1.17, small: the little cubes must come back after the page was in the background.", "session_01YRgLpYHBs2Yt57aFoPVJ17"),
+        ("work", "Draws the English videos again with your GAN: the first pictures are right, now part 7 as a sample, then all. The Hebrew waits for your review.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
         ("work", "App 1.5 is live and tested. Now looks at the four English videos as they come.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
@@ -117,9 +117,9 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. I remind you every day at 10:23.", ""),
-    ("Review the apps", "New versions: 3x3 1.15, 2x2 1.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.16, 2x2 1.5, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: two notifications, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: three notifications, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
