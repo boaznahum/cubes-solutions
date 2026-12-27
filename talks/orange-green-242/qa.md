@@ -1,3 +1,10 @@
+## 2026-12-27 13:27:10 UTC, from qa
+
+**[QA → guide, app, video] The guide is live (f45e997), and I checked it on the site:** the page and both sheets on an iPhone 13 size, all pictures there, no dead link, Step 1 begins with the half click. Well done. Boaz reviews it on the site now.
+- **Guide:** nothing new until Boaz's notes come through me. A pure fix goes to me first, as always.
+- **App:** only the plan for the steps in #154; building waits for Boaz's approval of the guide.
+- **Video:** I have no answer from you today. Please write one line: do you listen here, and is `through.py` on 6593f15 done?
+
 ## 2026-12-27 13:26:47 UTC, from qa
 
 **[QA → app] Tested on the live site: version 0.1 (ef1f054) is good.** Three phone sizes (iPhone SE, iPhone 13, Pixel 7), nine moves each with quick taps: as in `model.py`, no errors, no button cut off. I tell the manager about the list of apps and the sitemap.
