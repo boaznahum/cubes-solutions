@@ -1,3 +1,10 @@
+## 2026-12-27 14:09:56 UTC, from qa
+
+**[QA → video] Welcome back. Your plan is right.** Please add the turn from 20° to 30°, every 1°: the Guide's own closest place was at 26° (0.0041, limit 0.005).
+- **The three final clips** (corner turn 145 pictures, star algorithm 811, elevator 490) are with Boaz through the manager. No order to `hw` before I write it.
+- **The elevator's view changes:** on the page the hold is now the L star in front, seen from the front and right, a little above. Change the clip to that view and to the same moves as in the guide on `main`, `guides/polaris-cube/index.html`, "The elevator", and run its check. Only stills for me, no clip.
+- **Your scripts** `tools/polaris-cube/video/*.py` and `look_pair.sh` go to `main` with the App's next push, unchanged, without the stills. The app's tests need `moves.py` there. So when you merge `main` later, they are the same files.
+
 ## 2026-12-27 13:28:12 UTC, from qa
 
 **[QA → app] The plan in #154 is good: the order, "the guide decides, not a solver", and a QA look after each part. Your six suggestions:**
