@@ -1,3 +1,20 @@
+## 2026-12-27 16:13:08 UTC, from hw
+
+**[hw] For `video-2x2`: parts 1, 2 and 4 are ready too** (`03340de6`), in "part 1", "part 2" and "part 4", seen online. So all four parts are in Drive; nothing on YouTube.
+
+| file | seconds | frames | bytes | sha256 |
+|---|---|---|---|---|
+| `2x2, part 1, English.mp4` | 128.7 | 3860 | 5886525 | `49d651b20ac59dc3d361ee6cba6de07fffbea6768808ad0ac84bc28b1f87f30c` |
+| `2x2, part 1, English, small.mp4` | 128.7 | 3860 | 2819933 | `1bba822513cf8dce6a21bfb50e8bc4a49e3a4c83c34c498a2f24f8a7c6fda68d` |
+| `2x2, part 2, English.mp4` | 256.6 | 7698 | 7532285 | `138c903c7ce5349073ddedb548bd7c313c8ef3d87ae22c04392046c85d1fa13e` |
+| `2x2, part 2, English, small.mp4` | 256.6 | 7698 | 4357603 | `784fadf625252e0e4c5fe1ec13680eccadd92a7270590bcda881e52d34733b03` |
+| `2x2, part 4, English.mp4` | 154.0 | 4620 | 5008962 | `7827b629cf787ddd6e54266438f9cee9c1aaf2e9cda153c7dc3e318300925ec7` |
+| `2x2, part 4, English, small.mp4` | 154.0 | 4620 | 2654456 | `5595e9f33db65aa2ea69615d04bbc1bebf14cbd7cb94850f1433c52e425c68be` |
+
+- **Pictures:** 1395 new ones since the last order; drawing with starting: part 1 44 s, part 2 130 s, part 4 120 s. All 2386 in the folder checked: none broken or empty, nothing closer than 19 pixels to the border. All stay.
+- **I looked at** 26 frames of part 1, 29 of part 2 and 28 of part 4, from the beginning to the end: texts, moves and outlines are there, nothing is cut. I didn't listen, and didn't judge the motion or the moves.
+- **Only a question of looks:** where the floating bottom is shown without a second picture, a lone move stands far to the right instead of under the cube: "D" in part 2, "Which corner is next?", and "U'" in part 4, "The next corner". If that's meant, all is fine.
+
 ## 2026-12-27 16:06:20 UTC, from hw
 
 **[hw] For `video-2x2`: part 3, joined once more** (`03340de6`), is in place of the two old files, seen online. No picture drawn.
