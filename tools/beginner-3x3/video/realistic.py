@@ -81,6 +81,13 @@ def cubes(pic, K):
                          faces=sc["goal"].get("faces", ()), far=K.FAR)
 
 
+def strength(far, whole):
+    """How much of a floating piece shows, 0 to 1: it fades in on its way out. Right beside the cube it looked like a coloured bar
+    stuck to it (the 3x3 QA, 2026-12-27)."""
+    t = min(1.0, max(0.0, (far / whole - 0.15) / 0.35))
+    return round(t * t * (3 - 2 * t), 3)
+
+
 class Stage:
     """The cube in Blender, made once: show(key) paints its pieces, turns its layer and puts the floating sides and the outlines
     in their places. After tools/2x2/video/realistic.py."""
@@ -164,7 +171,7 @@ class Stage:
         angle = quarters * math.pi / 2 * part
         still = Matrix.Identity(4)
         on_way = self.turn4 @ Matrix.Rotation(angle, 4, [int(k == ax) for k in range(3)]) @ self.turn4.inverted()
-        self.front, self.behind = {o for o, _ in self.core}, set()
+        self.front, self.behind = {o for o, _ in self.core}, {}         # behind: the floating pieces by (how far out, how strong)
         for p, things in self.pieces.items():
             for o, at in things:
                 o.matrix_world = (on_way if p[ax] in layers else still) @ at
@@ -178,11 +185,13 @@ class Stage:
             far = K.float_out(m, *faces)
             away = Matrix.Translation(B.turned([far * k for k in m]))
             next(o for o, _ in self.plates[p, n] if o.name.startswith("plate")).data.materials[0] = paint
-            for things, to, shown in ((self.plates[p, n], self.behind, far > 0), (self.rings[p, n, True], self.behind, far > 0 and outlined),
-                                      (self.rings[p, n, False], self.front, outlined)):
-                for o, at in things if shown else ():
-                    o.matrix_world = (away if to is self.behind else still) @ turn @ at
-                    to.add(o)
+            for o, at in self.rings[p, n, False] if outlined else ():
+                o.matrix_world = turn @ at
+                self.front.add(o)
+            strong = strength(far, K.FAR)
+            for o, at in self.plates[p, n] + (self.rings[p, n, True] if outlined else []) if strong else ():
+                o.matrix_world = away @ turn @ at
+                self.behind.setdefault((round(far, 3) if strong < 1 else K.FAR, strong), set()).add(o)
         wide, px = view(key)
         self.sc.camera.data.ortho_scale, self.sc.render.resolution_x, self.sc.render.resolution_y = wide, px, px
 
@@ -206,11 +215,13 @@ class Stage:
         """The floating sides are drawn without the cube, and the cube over them, as in the guide: else they lie in its shadow."""
         self.show(key)
         part = path[:-4] + f".{os.getpid()}.part.png"
-        im = self.picture(self.front, part)
-        if self.behind:
-            back = self.picture(self.behind, part)
-            back.alpha_composite(im)
-            im = back
+        im, back = self.picture(self.front, part), None
+        for (_, strong), some in sorted(self.behind.items(), key=lambda x: x[0], reverse=True):       # the farthest first
+            one = self.picture(some, part)
+            if strong < 1:
+                one.putalpha(one.getchannel("A").point(lambda a: round(a * strong)))
+            back = Image.alpha_composite(back, one) if back else one
+        im = Image.alpha_composite(back, im) if back else im
         im.save(part)
         os.replace(part, path)
 

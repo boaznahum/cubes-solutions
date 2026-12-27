@@ -67,7 +67,7 @@ def real(sheet):
             a = q * 3.14159265 / 2 * key[2] if p[ax] in layers else 0
             m = K.spin(n, ax, a)
             far = K.float_out(m, *key[3]) if len(key) > 3 else 0
-            if abs(sum(m)) < 0.5 or sum(m) < 0 and far < 0.5:       # seen nearly edge-on: too dull to tell the colour
+            if abs(sum(m)) < 0.5 or sum(m) < 0 and far < 0.6 * K.FAR:       # seen nearly edge-on, or still fading in
                 continue
             at = [c + far * k for c, k in zip(K.spin([c + 0.5 * k for c, k in zip(p, n)], ax, a), m)]
             x, y = K.on_screen(at, 350, 350, 700 / view / 1.5 ** 0.5)
