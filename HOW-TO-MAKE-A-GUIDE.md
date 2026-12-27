@@ -289,7 +289,7 @@ Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12
 | English subtitles, `.srt` | one per video |
 | Hebrew subtitles, `.ytt` | one per video |
 | Thumbnail, English | one per video |
-| Thumbnail, Hebrew (Boaz, 2026-12-24; the 3x3 has none yet) | one per video |
+| Thumbnail, Hebrew (Boaz, 2026-12-24) | one per video |
 | Hebrew voice, `.m4a` | one per video |
 
 - Five parts = five text files. When they are joined into one video, their texts are joined into one file too.

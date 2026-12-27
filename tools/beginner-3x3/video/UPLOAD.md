@@ -2,9 +2,14 @@
 
 Only after Boaz's yes. Nothing is uploaded by a session. No link to a 3x3 video on YouTube stands on the site or in this repository, so as far as we know none is there yet. If an old one is: see the end.
 
-## The files
+## The two folders in Drive
 
-In Drive, `3x3/Temp, not for YouTube`. The videos are there; all that goes with them is in the folder `3x3 v2, for YouTube when Boaz says so`, one folder per video.
+1. `3x3/Temp, not for YouTube`: the videos.
+2. In it, `3x3 v2, for YouTube when Boaz says so`: all that goes with them, one folder per video.
+
+**First listen** to a few minutes of `..., with the Hebrew voice.mp4` in a folder of number 2. The Hebrew voices were only measured, nobody has heard them yet.
+
+## The files
 
 | Upload this | Its folder | Length | English title |
 |---|---|---|---|
