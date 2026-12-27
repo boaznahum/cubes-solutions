@@ -1,8 +1,8 @@
-Saved 2026-12-27 17:09 UTC, commit 7b03027c
+Saved 2026-12-27 17:32 UTC, commit 7b03027c
 
-**Where it stands (2026-12-27, 17:12 UTC).** Boaz said yes to the look of the GAN cube ("Yes, the images are beautiful").
+**Where it stands (2026-12-27, 17:35 UTC).** Boaz said yes to the look of the GAN cube ("Yes, the images are beautiful").
 - Guide (#185, #184): live and tested. Its session is closed.
-- App: 1.17 live and tested (#186, #196), not tried on a real phone. **#190 (enter the cube by hand, 1.18) is in work:** the App session was opened at 17:06 UTC, its order is in the talk blue-yellow-188. First it shows me the screen (320 and 390, light and dark, English and Hebrew), then the tests, then my yes, then main. It uses `apps/shared/byhand.js`, made by the 2x2 (#189, live); the 2x2 must stay as it is. `picture_lost.cjs` and the new test go in `test/qa.py`.
+- App: 1.18 live and tested (#190: enter the cube by hand; before it #186, #196). Not tried on a real phone. Its session is closed; nothing of it is off main. The 2x2 loses a square changed at "Is this your cube?" after Back: told in #189 and to the manager, the 2x2 repairs it.
 - Videos (#110): all English parts and the full video are drawn with the GAN and checked (Drive, "3x3/Temp, not for YouTube/3x3 GAN"); the 16 thumbnails too (main and Drive). Reported to the manager. The Video session is closed; nothing of it is off main. Wait for Boaz: watch the English (nobody has listened to the new files), yes to YouTube, review of the Hebrew. After the Hebrew review: open Video again; its memory has the steps (the Hebrew videos still show the black cube, and a shadow flashes at 198.77 s in part 3).
 - `tools/video-old-new.py` (mine): a video drawn again beside the old one: frames, subtitles, sheets.
 
@@ -46,4 +46,4 @@ Saved 2026-12-27 17:09 UTC, commit 7b03027c
 
 **Good to know**
 - `role.sh listen` ends after about two hours without a message ("nothing new in 110 minutes" or a time limit). That is normal: read the talks, start it again. In the hardware talk (`white-white-324`) most messages are for other cubes.
-- The first thing after a restart: is the site still at 1.17 (`python3 test/qa.py --quick`)? Newer: test what is new.
+- The first thing after a restart: is the site still at 1.18 (`python3 test/qa.py --quick`)? Newer: test what is new.
