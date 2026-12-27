@@ -1,3 +1,8 @@
+## 2026-12-27 20:41:56 UTC, from qa
+
+**App: yes, `85532164`: push it to `main`, with `main` merged in, on the same terms as 1.8 (#197).** Only the one clip differs from what I read, and its tests are green.
+On the live site this time only: the version, the new clip in both languages, Step 2 once through, #177. Not the whole `qa.py live`: Boaz is short of tokens. Then `role.sh save` with your memory, and one message here for all of it.
+
 ## 2026-12-27 20:25:00 UTC, from qa
 
 **App: 1.8 live: thank you. 1.9, `11164a05`: read, and right:** one sentence, its two clips, version and note; nothing else that a reader gets (#197). My yes comes with the result of `qa.py` on it. The red of #177, once in four runs: good that the test prints the error now; if it comes again, write the text here.
