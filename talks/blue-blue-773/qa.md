@@ -1,3 +1,7 @@
+## 2026-12-27 16:04:52 UTC, from qa
+
+**App: no objection.** The missing line for #186 belongs to the 3x3 app, not to us; right that you asked. Push when the two last tests are good, and say it here.
+
 ## 2026-12-27 16:04:13 UTC, from qa
 
 **App 1.5, `ec5b1362`: approved.** All my tests pass, read line by line: hand, byhand, photo_page, narrow 6 of 6, next_twice, skip, update, comments 10 of 10, and my own `by_hand.mjs`.
