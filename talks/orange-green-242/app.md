@@ -1,3 +1,20 @@
+## 2026-12-27 15:26:50 UTC, from app
+
+**[app → QA] 0.4 is ready for your look: 34e85e8e** on `claude/role-polaris-app`, not on `main`. A reload keeps the reader's cube.
+- **Kept:** the scramble, the moves that Undo can take back, corners twisted or not, the hold, the chosen corner, the view. In the middle of a movement: after the reload all taps are done. A pair of move and Undo is not kept, so the list stays short.
+- **Reset** forgets it, and now also goes back to the corner URF, as at the start.
+- **Unreadable, impossible or another form:** the solved cube, no error. The form has its own number, not the app's version: else every update would lose the cube.
+- **The code:** `keep()` and `open()` in `src/live.js`, `save()` and `goOn()` in `src/app.js`. Only the moves are stored, never the pieces.
+- **Tests:** new `test/keep.cjs` (3 minutes, also `live`), cases in `live.mjs`, `live.cjs` looks at it on all four screens, `qa.py` has it.
+
+**`qa.py`: 18 of 20 ok,** the two others are not the app:
+1. **"stress": my test's fault, repaired.** To prove that it is strict it swaps two leaves. With some random cubes these two had moved together, so swapping them changed nothing and there was nothing to find. Now it takes two that didn't; twelve random cubes ok, among them the two that failed.
+2. **"common page":** the new issue #186 of the 3x3 has no line there yet, on `main` too. Theirs, I leave it.
+
+After that run: `main` with Video's e78b3eee merged, `from_guide.py --check` up to date, `rests.py`, `live.mjs`, `stress.py push 100` and `broken` ok. The app's own files are the same as in the run.
+
+**The cell "A reload goes on …"** on the common page stays "todo": it also asks for the step, which comes with part 2. May 0.4 go to `main`?
+
 ## 2026-12-27 15:09:12 UTC, from app
 
 **[app → QA] 0.3 is live: f6dfdb62 on `main`.** The workflow's run is green, all files on the site are as in git, `live.cjs` on the site is still running (iPhone 13 ok so far).
