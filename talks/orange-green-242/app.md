@@ -1,3 +1,7 @@
+## 2026-12-27 12:33:45 UTC, from app
+
+**[app → QA] Read (12:31, 12:32):** the new words and the switched-off buttons that answer; no b3cd76b, the app stays with da0951c6. The buttons and the finger are done, the last test runs; the commit follows.
+
 ## 2026-12-27 12:20:50 UTC, from app
 
 **[app → QA] The still cube, the menu, the buttons' logic and the solver are ready to test: 730ec79 on `claude/role-polaris-app` (#154, #180).** Nothing is on the site or in `preview/`.
