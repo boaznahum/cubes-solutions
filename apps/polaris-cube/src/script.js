@@ -99,13 +99,14 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
   }
 }
 
-/** The way back for "I'm lost": every look that the cube had, the newest first: {step, done (movements of that step), cube}. */
+/** The way back for "I'm lost": every look that the cube had, the newest first: {step, done (movements of that step), cube, on: where to go on, the last page that ends with this look}. */
 export function history(steps, at) {
   const out = [];
   for (let i = at; i >= 0; i--) for (let done = steps[i].turn.length; done >= 0; done--) {
+    let on = { step: i, done };
     const cube = steps[i].turn.slice(0, done).reduce((c, m) => move(c, m).next, steps[i].cube), last = out[out.length - 1];
-    if (last && last.cube.moves.length === cube.moves.length && last.cube.open === cube.open && last.cube.whole.every((v, k) => v === cube.whole[k])) out.pop();      // the same look: the earlier step has the movement that led to it
-    out.push({ step: i, done, cube });
+    if (last && last.cube.moves.length === cube.moves.length && last.cube.open === cube.open && last.cube.whole.every((v, k) => v === cube.whole[k])) { out.pop(); if (last.on.done === steps[last.on.step].turn.length) on = last.on; }      // the same look: the earlier step has the movement that led to it, but nobody reads the pages between again
+    out.push({ step: i, done, cube, on });
   }
   return out;
 }

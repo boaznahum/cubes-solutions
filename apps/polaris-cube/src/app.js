@@ -258,7 +258,7 @@ function compare(k) {
 $('lostBtn').onclick = () => { halt(); past = history(steps, at); compare(0); };
 $('lostNo').onclick = () => compare(back + 1);
 $('lostYes').onclick = () => {
-  const { step, done } = past[back]; screen('guide');
+  const { step, done } = past[back].on; screen('guide');
   if (done < steps[step].turn.length) go(step, done); else { at = step; keep(); halt(); line('Press Next to go on.'); }      // the rest of its movements
 };
 $('again').onclick = () => { halt(); parts = [{ ...parts[0], way: wayNow() }]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press New cube.'); };
