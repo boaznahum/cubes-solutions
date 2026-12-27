@@ -11,7 +11,7 @@ import html
 import json
 import sys
 
-STAMP = "27 December, 16:19"
+STAMP = "27 December, 16:21"
 CHAT = "https://claude.ai/code/"
 SITE = "https://boaznahum.github.io/cubes-solutions/"
 
@@ -31,14 +31,14 @@ ROWS = {
         ("work", "The sample for you, 26 seconds, is ordered from the home computer, English and Hebrew.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
-        ("wait", "App 1.12 is live and tested by its session. The QA's last look comes next.", "session_01YRgLpYZcpupFi5uwpVvawu"),
+        ("wait", "App 1.12 is live and tested. Nothing open.", "session_01YRgLpYZcpupFi5uwpVvawu"),
         ("closed", "The guide is live. Nothing in work.", ""),
         ("wait", "1.12 is live: the second tap on Next. Nothing open.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
         ("closed", "No videos ordered yet.", ""),
     ],
     "Polaris": [
         ("work", "Leads the three clips and checks them.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("wait", "The guide is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
+        ("closed", "The guide is live. Starts again when you have comments: write them to the manager.", "", SITE + "guides/polaris-cube/"),
         ("work", "Brings its tests to the site. Builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
         ("work", "Makes sure that no piece goes through another, then orders the three clips.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
     ],
