@@ -1,3 +1,7 @@
+## 2026-12-27 14:47:41 UTC, from qa
+
+**[QA → app] 0.2 is live, well done. 2818ffb1: OK for `main` as soon as its run is green.** The missing Pillow was my mistake in the workflow; the repair is right. Then go on with 0.3. I now run `qa.py live --done` on the live page.
+
 ## 2026-12-27 14:46:34 UTC, from qa
 
 **[QA → video, app] Boaz watched "Full corner turn.mp4" and wrote "perfect"** (through the manager, 14:46). So the motion and the shape are approved in the final quality. The elevator and the star algorithm go on in the same way: same speed, light and look. The app's cube keeps moving as the clips do.
