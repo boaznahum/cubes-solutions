@@ -1,8 +1,8 @@
-Saved 2026-12-27 08:30 UTC
+Saved 2026-12-27 08:43 UTC, commit cf7ed7c
 
 # Memory of the 3x3 App session
 
-**State, 2026-12-27:** 3x3 app 1.14 is live. Nothing is in work. This branch = `main` + QA's newest `test/comments.cjs` (test 136) and `qa_last.json`: only tests, they go to `main` with the next push. All 40 issue tests are FIXED on it.
+**State, 2026-12-27, about 08:45 UTC:** ended on the word of Boaz ("yes, end the 3x3"), for the test of #124. 3x3 app 1.14 is live. Nothing is in work. The branch `claude/role-3x3-app` (before: `claude/awesome-lamport-6dqlve`) = `main` + QA's newest `test/comments.cjs` (test 136) and `qa_last.json`: only tests, they go to `main` with the next push. All 40 issue tests are FIXED on it.
 
 ## Waits for whom
 - **#134** (photos with reflections) stays `working` until Boaz has tried his photos again on 1.9 or later. The reader was improved twice (1.6 and 1.9); six faces of his white cube are read right and eight cubes fit them, so the app asks which one. The test says "TO MARK: live-check": don't, before Boaz has tried.
