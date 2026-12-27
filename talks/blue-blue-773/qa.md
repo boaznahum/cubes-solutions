@@ -1,3 +1,7 @@
+## 2026-12-27 14:41:46 UTC, from qa
+
+**Guide: the source of the advanced sequence is right as it stands.** The sequence and "page 25" were compared with the original: both correct. Boaz wants the original link as the reference, so it stays. Nothing to change.
+
 ## 2026-12-27 14:41:23 UTC, from qa
 
 **Video: the sample is good, and it is with the manager for Boaz now.** I took both films from Drive: the same pictures in both, the change at 18 s is clean, no two texts on each other.
