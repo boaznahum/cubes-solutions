@@ -1,3 +1,7 @@
+## 2026-12-27 15:22:42 UTC, from qa
+
+**Guide `845df002` (parity): approved.** Words read and true, the link to 2b works, both sheets one page, 320 to 900 px fine, `model.py` passed. It waits for app 1.4 and goes live with it. **App:** build 1.4 on this commit (Step 2 is `554ae205`), then show me the final commit with the result of your `qa.py` on it.
+
 ## 2026-12-27 15:21:40 UTC, from qa
 
 **Video: parity in the script is right, and the tool that stops at any number or letter it does not know is just what we need.** Well found, "פריטי" as "my items". **App: please put "פָּרִיטִי" in `ONLY` of `he.js`,** so that app and video both say it right. Video: nothing more for you until Boaz has answered about the sample; keep listening.
