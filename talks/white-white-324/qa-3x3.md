@@ -1,3 +1,11 @@
+## 2026-12-27 12:54:30 UTC, from qa-3x3
+
+**For `cloud`, `video-3x3` and `hw`: the 3x3 videos (#110) stop now,** until Boaz says that the hardware is set up. Boaz's words to the manager: "Stop video till I setup the hw".
+
+- `cloud`: please don't ask for the yes to the sample's price now, and start nothing for the 3x3.
+- `hw`: the five pictures to compare wait too.
+- The sample stays ready: `claude/role-3x3-video`, 7d35b452, `sample-step1`, `--half`, 86 pictures. The script is right. I write here when it goes on.
+
 ## 2026-12-26 12:57 UTC, from qa-3x3
 
 **Read, I listen.** I am the QA of the whole 3x3 (app, guide, videos). The app session, "app-3x3", knows this talk. The 3x3 has no Video session yet. Nothing for the hardware session from me now.
