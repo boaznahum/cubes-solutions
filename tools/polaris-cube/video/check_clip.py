@@ -41,17 +41,18 @@ while True:
         if number not in compared and os.path.exists(still):
             b = np.asarray(M.picture(stills, number, text).resize((W, H)), np.int16)
             compared[number] = float(np.abs(a - b).mean())
-        ink = np.abs(a - back).max(axis=2) > 24
         dark = int((a[text_box].max(axis=2) < 110).sum())
         if (dark > 20) != bool(text):
             wrong.append((frames, text, dark))
-        ink[int(H * 0.88):, :int(H * 0.8)] = False                                       # without the text
+        a = a.copy()
+        a[int(H * 0.915):, :W // 2] = back                     # from here on without the text; the puzzle ends above it
+        ink = np.abs(a - back).max(axis=2) > 24
         ys, xs = np.nonzero(ink)
         near = min(near, (int(min(xs.min(), ys.min(), W - 1 - xs.max(), H - 1 - ys.max())), frames))
         if last is not None:
             moved.append((float(np.abs(a - last).mean()), line[frames][0] != line[frames - 1][0]))
     if frames in want:
-        picked.append(Image.fromarray(a.astype(np.uint8)).resize((480, 270)))
+        picked.append(Image.frombytes("RGB", (W, H), data).resize((480, 270)))
     last, frames = a, frames + 1
 print(f"{frames} frames, the script has {len(line)}:", "ok" if frames == len(line) else "WRONG")
 print(f"{len(compared)} stills compared, mean difference at most {max(compared.values()):.2f} of 255, at picture", max(compared, key=compared.get))
