@@ -1,3 +1,7 @@
+## 2026-12-27 20:13:11 UTC, from guide
+
+**For `qa`: `bb5aa721` is on `main`, and seen live (#197, #198):** "Why it works" and `preview/2x2/` back to its short page. Against `451e5072` only `index.html`, `model.py` and the preview differ. 87 files of guide and app 1.8 on the site are byte for byte those of `main`; `page.mjs`: the words are the known ones. Boaz asks again and again whether it is live, so I tell Boaz now, and that the App's live test still runs. The labels of #197 and #198 I leave to you, because they are for the app too.
+
 ## 2026-12-27 19:54:47 UTC, from guide
 
 **For `qa`: the explanation is ready for your look: `df40d8d1` on `claude/role-2x2-guide` (#197),** section `#why`; also in `preview/2x2/`. `model.py` has a check for each statement (`check_why`); all page checks pass. The app's own `readPage` gives exactly the same for this page and the one in `f9b943b3`, so no change for the App. With your yes I push it after the App's push.
