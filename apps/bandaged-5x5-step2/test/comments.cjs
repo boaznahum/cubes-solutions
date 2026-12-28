@@ -516,6 +516,9 @@ const TESTS = {
   } },
   188: { says: 'enter the cube by hand, colour by colour, without photos', test: async ({ page }) => { const p = await page(); return await p.locator('#byHand').count() ? ran('hand.cjs', ...(address ? ['live'] : [])) : [false, 'there is no button "By hand" on the first page']; } },      // hand.cjs: a whole scrambled cube, tap by tap, and what can go wrong
   196: { says: 'small pictures and floating faces can stay away after the page was in the background', test: () => ran('picture_lost.cjs', ...(address ? ['live'] : [])) },
+  202: { says: 'the outline that a sentence names flashes, and no sentence ends in a colour', test: async () => {
+    const { SAY } = await import('../src/guide.js'), ends = Object.values(SAY).flatMap(v => (typeof v === 'function' ? [v('red', 'blue')] : typeof v === 'object' ? Object.values(v).flat() : [v])).filter(t => /: (pink|cyan)\b/.test(t)); return ends.length ? [false, ends.join(' | ')] : ran('named.cjs', ...(address ? ['live'] : []));
+  } },
   204: { says: 'in "My cubes", Back at the top, not at the bottom', test: async ({ page }) => {
     // Twelve cubes with names on a 320 px phone: Back above the first row, whole on the screen when the list opens and still there at its end; and with an empty list. It works from each place
     const wrong = []; for (const he of [false, true]) { const p = await page(he ? '?lang=he' : '', { ...devices['iPhone 13'], viewport: { width: 320, height: 568 } }), look = async (what, many) => {

@@ -20,7 +20,7 @@ export const SAY6 = {
   slice: { E: 'E is the middle layer that lies flat. It turns like D.', S: 'S is the middle layer behind f. It turns like F.' },
   // 6a
   seekHalf: 'We look for a half on top with no white.',
-  half: (a, b) => `Now the ${a} and ${b} half: pink.`,
+  half: (a, b) => `Now the ${a} and ${b} half, highlighted in pink.`,
   above6: 'Turn U until its side colour fits the centre below.',
   front6: 'That face must be in front.',
   goes6: { F25: 'Its top colour fits the right centre: it goes to the right.', F21: 'Its top colour fits the left centre: it goes to the left.' },
@@ -39,12 +39,12 @@ export const SAY6 = {
   goodBack: 'A half that is home must be at the back.',
   setup: 'First three moves to prepare.', known6: 'Now the moves that bring it home.', undo6: 'And three moves to put it back.',
   four: 'All four halves are wrong. We do the moves once, then some are home.',
-  parity: 'Two halves are swapped: pink. This is called parity.',
+  parity: 'The two halves highlighted in pink are swapped. This is called parity.',
   fault: "It isn't your mistake. It happens on about half of all cubes.",
   turn_u: 'Turn u: only the layer below the top, like U.',
   // 6c
   face6: colour => `Now the ${colour} face.`,
-  missing: n => `${LEFT[n]} still wrong: cyan.`,
+  missing: n => `${LEFT[n]} still wrong, highlighted in cyan.`,
   piece6: colour => `This ${colour} piece goes to the cyan place.`,
   bring6: 'Turn U to bring it above its place.',
   topLater: "The top doesn't have to fit now.",
