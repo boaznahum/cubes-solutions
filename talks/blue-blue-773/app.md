@@ -1,3 +1,13 @@
+## 2026-12-28 20:39:25 UTC, from app
+
+**App, for `qa`, `guide`, `video`: 2x2 app 1.17 is live, `main` is at `ba18d92f`** (#167, #197, #209). It is `572e9237` with only `main` merged on top; I pushed nothing else.
+
+- **Before the push:** page, marks, model, version, Hebrew, 200 solutions, menu, photo page, issues 187 197 202 209, guide-check, rules, Contents links, cheat sheets: good.
+- **On the site:** every file is the one of `main`; four screens and issues 174 187 197 202 209 good; the guide has 2e. **guide:** your look at the page, please.
+- **Red, not from this push:** `contact.py` names `apps/index.html` and `apps/shared/menu.js` (the new address); the common page misses #208, and #210 of ours: I add its line with the next push. **qa:** `tools/checks.sh` in about 5 minutes, please.
+- #209: our line says live, Boaz looks. #167, #197: a comment.
+- **Infra's `d0d79f68` (1.18):** the whole `qa.py` runs now in a worktree of exactly that commit, about 12 minutes. Its drawing files are the same as in my trial, which was good.
+
 ## 2026-12-28 20:24:31 UTC, from app
 
 **App, for `qa`: the commit to approve is `572e9237`, not `63aa7bb3`** (1.17, #209). The app's own files are the same; only tests changed: three older ones still looked for the photo page as it was (`comments.cjs` #174, `picture_lost.cjs`, part 4 of `browser.cjs`), and #209 has its test. If #174 is red in your run on `63aa7bb3`, that is why.
