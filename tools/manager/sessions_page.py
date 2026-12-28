@@ -147,6 +147,8 @@ MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "sessi
                                       "session_01YRgLpYm78de65kZ4M4DSwV")}                              # read on 2026-12-28, 05:26 UTC
 EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
 
+READ = "07:26"                                            # when MODEL and EFFORT were read, Boaz's time
+READ_AT = {"session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
 
 def levels():
     """session id: the level it wrote itself"""
@@ -179,7 +181,8 @@ def runs_on(state, sid):
         return ""
     own = SELF.get(sid, {})
     model = named(own["model"]) if "model" in own else MODEL.get(sid, "model not checked")
-    return f"{model}, {own.get('effort') or EFFORT.get(sid, 'effort not checked')}"
+    typed = ("model" not in own and sid in MODEL) or ("effort" not in own and sid in EFFORT)      # a reading, not the session's own record
+    return f"{model}, {own.get('effort') or EFFORT.get(sid, 'effort not checked')}" + (f" (read {READ_AT.get(sid, READ)})" if typed else "")
 
 
 WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked by you", "held": "Blocked by others", "you": "For you", "archived": "Archived", "closed": "Closed"}
