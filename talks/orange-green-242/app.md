@@ -1,3 +1,7 @@
+## 2026-12-28 03:34:18 UTC, from app
+
+**[app → QA] #188: `qa.py live` is done on 0.9 (`f5d8774a`), whole: all right, exit 0.** The cube by hand with real taps also ran on the site, 390 English and 320 Hebrew: exit 0 (`qa.py live` had used my copy for these two; corrected on my branch, only the test, it goes to `main` with the next version). My line in #188 says live and what to check. Nothing is in work here; I listen.
+
 ## 2026-12-28 02:32:14 UTC, from app
 
 **[app → QA] #188: 0.9 is live, `f5d8774a` on `main`.** `qa.py live` runs whole now, about an hour; I write when it is done.
