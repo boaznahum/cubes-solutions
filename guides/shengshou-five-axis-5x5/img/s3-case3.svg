@@ -27,11 +27,11 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="360" y="120" font-size="19" font-weight="600" class="muted" text-anchor="middle">Top</text>
 <text x="360" y="470" font-size="19" font-weight="600" class="muted" text-anchor="middle">Bottom</text>
 <text x="360" y="494" font-size="16" class="muted" text-anchor="middle">(top tipped away)</text>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
-<line x1="165.0" y1="183.3" x2="165.0" y2="467.3" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
-<line x1="165.0" y1="183.3" x2="165.0" y2="467.3" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)" marker-start="url(#ah2)"/>
-<line x1="138.7" y1="137.8" x2="138.7" y2="512.8" stroke="#26262a" stroke-width="7" stroke-linecap="round"/>
-<line x1="138.7" y1="137.8" x2="138.7" y2="512.8" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)" marker-start="url(#ah2)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="18.4" markerHeight="18.4" markerUnits="userSpaceOnUse" overflow="visible" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8f35e6"/></marker><marker id="ahw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="18.4" markerHeight="18.4" markerUnits="userSpaceOnUse" overflow="visible" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="18.4" markerHeight="18.4" markerUnits="userSpaceOnUse" overflow="visible" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8f35e6"/></marker><marker id="ah2w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="18.4" markerHeight="18.4" markerUnits="userSpaceOnUse" overflow="visible" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/></marker></defs>
+<path d="M165.0,183.3 L165.0,467.3" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" marker-end="url(#ahw)" marker-start="url(#ah2w)"/>
+<path d="M165.0,183.3 L165.0,467.3" fill="none" stroke="#8f35e6" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)" marker-start="url(#ah2)"/>
+<path d="M138.7,137.8 L138.7,512.8" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" marker-end="url(#ahw)" marker-start="url(#ah2w)"/>
+<path d="M138.7,137.8 L138.7,512.8" fill="none" stroke="#8f35e6" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)" marker-start="url(#ah2)"/>
 <text x="360" y="282" font-size="24" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">ML MR ML MR</text>
 <line x1="300" y1="306" x2="404" y2="306" class="arrow" stroke-width="5"/>
 <polygon points="420,306 400,295 400,317" class="head"/></svg>

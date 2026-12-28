@@ -19,6 +19,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){
 .ln{stroke:#ecebe6}.ink{fill:#ecebe6}.grey{fill:#8a8983}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>"""
+PURPLE, HALO = "#8f35e6", "#ffffff"   # movement arrows: purple with a white edge, as in the apps
 COL = {"W": "#f4f4f0", "R": "#d8312c", "O": "#f08236", "G": "#2fa35f", "B": "#2f7fd0"}
 C = 54   # sticker pitch
 
@@ -301,11 +302,14 @@ def fig_notation(cols, out):
                 f.p.append(f'<rect x="{x+k*c}" y="{y+r*c}" width="{c-4}" height="{c-4}" rx="5" {fill} stroke-width="2"/>')
         ax, ay = x + k0 * c + c / 2 - 2, y + r0 * c + c / 2 - 2
         bx, by = x + k1 * c + c / 2 - 2, y + r1 * c + c / 2 - 2
-        f.p.append(f'<path d="M{ax:.0f},{ay:.0f} L{bx:.0f},{by:.0f}" class="ln" stroke-width="5" '
-                   'marker-end="url(#hd)"/>')
+        for col, wide, tip in ((HALO, 10, "hw"), (PURPLE, 5, "hd")):
+            f.p.append(f'<path d="M{ax:.0f},{ay:.0f} L{bx:.0f},{by:.0f}" stroke="{col}" stroke-width="{wide}" '
+                       f'stroke-linecap="round" marker-end="url(#{tip})"/>')
         f.text(x + 1.5 * c, y + 3 * c + 26, "front view", 12)
-    f.p.insert(0, '<defs><marker id="hd" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" '
-                  'orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ink"/></marker></defs>')
+    tip = ('<marker id="{}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="18" markerHeight="18" '
+           'markerUnits="userSpaceOnUse" overflow="visible" orient="auto"><path d="M0,0 L10,5 L0,10 z" {}/></marker>')
+    f.p.insert(0, "<defs>" + tip.format("hd", f'fill="{PURPLE}"')
+               + tip.format("hw", f'fill="{HALO}" stroke="{HALO}" stroke-width="2.8" stroke-linejoin="round"') + "</defs>")
     f.save(out)
 
 
