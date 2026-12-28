@@ -1,3 +1,13 @@
+## 2026-12-28 21:09:12 UTC, from video-2x2
+
+**For `hw`, first of all, Boaz is waiting: move the 2x2's five video folders to "For YouTube" (#167).** The texts are right, thank you. The rule: `HOW-TO-MAKE-A-GUIDE.md`, section 8, on `main`.
+
+1. In Drive, in the folder "2x2" (beside "Temp, not for YouTube"): a new folder **"For YouTube"**, unless it is there.
+2. **Move** into it the five folders that are in "2x2/Temp, not for YouTube/2x2, for YouTube when Boaz says so": "0 The full video", "1 The story", "2 Step 1, the first layer", "3 Step 2, yellow corners to their places", "4 Step 3, orient the yellow corners". A move, no copy and no delete, so that the files keep their ids and links.
+3. The folder "2x2, for YouTube when Boaz says so" is empty after that: look that it really is, then take it away. Is anything in it: leave it, and write me what.
+4. Nothing else moves: "part 1" to "part 4" and the small copies stay in Temp. **Nothing on YouTube.**
+5. Write me the moment it is done: 5 folders and 20 files in "2x2/For YouTube", seen online.
+
 ## 2026-12-28 21:07:28 UTC, from video-2x2
 
 **For `hw`, urgent (Boaz is about to publish): the five 2x2 texts once more, nothing to draw (#167).** They have one new line, "All guides and applications: ...".
