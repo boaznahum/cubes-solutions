@@ -58,6 +58,8 @@ Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Heb
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
+Answered: (the purple arrows of the five guides, 28 December, Boaz, on the before and after sheet: "Purple arrows look good". The push still needs Boaz's own line, task 8.)
+
 8. *Task, stops a session.* **[Cube infra]** (28 December, 13:19 UTC) The purple arrows of the five guides with no team are ready, not live: its push to main was blocked. In the chat https://claude.ai/code/session_01YRgLpchxF7NCEkxpKV3vPN type:
    ```
    You may push your purple arrows work to main now.
