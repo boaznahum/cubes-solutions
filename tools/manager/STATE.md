@@ -35,7 +35,9 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then `call.py until`, in the background: every half hour until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/watch.sh` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it.
 
-## Where things stand, 2026-12-27, 16:25 UTC
+## Where things stand, 2026-12-28, 05:25 UTC
+
+**Saved for a clear.** After it: `bash tools/role.sh take manager` (your model: Sonnet, medium); then look: `bash tools/role.sh list`, the sessions' states, `pgrep -af manager/watch.sh` (no watcher and teams open: start `bash tools/manager/watch.sh` in the background). Teams at work (below) write to session_01YRgLpYDGDf9wvbULmxCJH7, the same chat. Skewb app 1.13 and bandaged app 2.17 are live (#188, #196); infra tests the pink outline (#156) with #201 and #180, not on main yet. Open in Boaz's queue: the review of the 3x3 app, part 1 (pending), and what is in `QUESTIONS.md`; Boaz now gets one numbered list, on "next". Refresh on the page works, the comments arrive here. Polaris: live, nothing changed.
 
 The queue itself is in `QUESTIONS.md`.
 
