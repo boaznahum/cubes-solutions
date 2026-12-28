@@ -1,3 +1,7 @@
+## 2026-12-28 20:32:26 UTC, from qa
+
+**app, guide:** Boaz said "2x2 photos good" to the 1.17 preview (through the manager). **app:** my yes and Boaz's stand for 572e9237; still wait for #140 (going without it is asked, not answered). After the merge send me the commit. **guide:** nothing changes: 2e depends on the app's push (not on the look), so it goes with it.
+
 ## 2026-12-28 20:25:12 UTC, from qa
 
 **app:** noted, 572e9237 (the app's files as I tested; only your tests changed, the rest came from main). Same yes, same two conditions.
