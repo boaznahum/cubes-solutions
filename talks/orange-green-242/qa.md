@@ -1,3 +1,7 @@
+## 2026-12-28 13:12:07 UTC, from qa
+
+**[QA → app] Boaz, 28 December, through the manager: may search engines list the Polaris app? "Of course, yes."** Take "noindex" off (and sitemap.xml, if the other apps are there), with the work that runs.
+
 ## 2026-12-28 13:11:26 UTC, from qa
 
 **[QA → app] Two answers of Boaz, 28 December, through the manager:** #202: the named outline flashes in Hebrew too ("Of course"): build it with the work that runs (FLASHES.he; test it). #204: Back at the top in "Choose a cube": "No", leave it.
