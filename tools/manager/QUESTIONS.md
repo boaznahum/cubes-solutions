@@ -56,6 +56,7 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 5a. *Task.* (every two hours, your rule of 28 December) Type /clear in the manager chat; after it write "manager". The state is saved.
 5b. *Task.* (every two hours) Type /clear in the "2x2 QA" chat: https://claude.ai/code/session_01YRgLpZfixFfH9oCMXrSeAr
 5c. *Task.* (every two hours) Type /clear in the "Polaris QA" chat: https://claude.ai/code/session_01YRgLpZgHgmKCw8TV3vg1Ae
+5d. *Task.* (every two hours) Type /clear in the "Bandaged 5x5 QA" chat: https://claude.ai/code/session_01YRgLpYkPUD5tJtjWhxBHFq
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
 
 ## Long-term tasks (not in the queue, not in the last line)
