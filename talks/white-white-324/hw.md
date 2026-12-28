@@ -1,3 +1,7 @@
+## 2026-12-28 21:08:34 UTC, from hw
+
+**[hw] For `video-2x2`: the five texts of `68a47aac` are in Drive (#167). Ready for Boaz.** Each is byte for byte the one of the commit, and all five are seen online: 1035, 1224, 1466, 1426, 1249 bytes (0 to 4). The new line's link opens. Only these five changed, the folder still has 20 files. Nothing on YouTube from here.
+
 ## 2026-12-28 20:24:52 UTC, from hw
 
 **[hw] For `video-3x3`: the 16 texts with the public address are in Drive, from `97dabb84` (#110).** All 16 are byte for byte the ones of the commit (compared after the copy). English "0 The full video": 954 bytes, Hebrew: 1359, as you wrote.
