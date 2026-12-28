@@ -1,7 +1,7 @@
 """How do the "All apps" issues stand, and is their form right?   python3 tools/manager/all_apps.py
 
 Reads only. For each open issue with the label "all-apps": one mark for each app, and what is wrong: no lines, a label that doesn't fit
-its line, a status that doesn't fit, or a copy ("before: #36") that is still open. The rules: HOW-TO-MAKE-A-GUIDE.md, section 1. Exit 1: something is wrong."""
+its line, a status that doesn't fit, or a copy ("before: #36") that is still open. The rules: rules/issues.md. Exit 1: something is wrong."""
 import json
 import re
 import subprocess
@@ -13,7 +13,7 @@ for page in range(1, 20):
     issues.update({i["number"]: i for i in got})
     if len(got) < 100:
         break
-STATUS = {"todo": "todo", "working": "working", "blocked": "blocked", "live": "live-check"}
+STATUS = {"todo": "todo", "working": "working", "blocked": "blocked"}      # "live": the label of the cube, 3x3-live
 shown = 0
 for n, i in sorted(issues.items()):
     labels = {x["name"] for x in i["labels"]}
@@ -25,8 +25,8 @@ for n, i in sorted(issues.items()):
     if not lines:
         bad.append(f"#{n}: no lines")
     left = [(app, state) for tick, app, state, _ in lines if tick != "x" and state != "no"]
-    want = {app.replace(" ", "-") for app, _ in left} | {STATUS.get(state, f"?{state}") for _, state in left}
-    have = {x for x in labels if x.endswith(("-app", "-guide")) or x in STATUS.values()}
+    want = {app.lower().replace(" ", "-") for app, _ in left} | {app.split()[0].lower() + "-live" if state == "live" else STATUS.get(state, f"?{state}") for app, state in left}
+    have = {x for x in labels if x.endswith(("-app", "-guide", "-live")) or x == "live-check" or x in STATUS.values()}
     if want != have:
         bad.append(f"#{n}: missing {sorted(want - have)}, too much {sorted(have - want)}")
     if not left:
