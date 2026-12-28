@@ -34,6 +34,7 @@ Nothing.
 **[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #187, #197, #198". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
 
 
+Answered: (2x2 YouTube, 28 December, Boaz: "ok i publsihed the 2x2 video , waiting for hebrew audio and that all". Asked: make the Hebrew now, or after the 3x3 review?)
 Answered: (2x2 app 1.17 before #140, 28 December, Boaz: "Publish 2x2 1.17 now"; to the 2x2 QA.)
 Answered: (2x2 photo page, 28 December, Boaz: "2x2 photos good"; to the 2x2 QA. Going live before #140: not answered.)
 Answered: (2x2 film part 3, realistic, 28 December, Boaz: "2x2 part 3 good"; to the 2x2 QA. All four films approved; no upload ordered.)
@@ -74,7 +75,6 @@ Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Heb
 2. *Question.* **[3x3 film parts]** (3x3 QA, 21:09 UTC) Parts 1 to 7 of the new GAN film are still in Temp. Good too? "the 3x3 parts are good". Links: page "Cube sessions", button "Videos".
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes). First the manager starts `cloud`, which opens the form; then Boaz runs: `cd $(mktemp -d) && git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions && bash cubes-solutions/tools/cloud-hw/secret.sh`. Never merge `claude/cloud-hw`.
 7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong. Also the photo numbers and the trash icon (#209).
-8. *Task.* **[2x2 YouTube]** Ready, publish when you like (told at once, 28 December, 21:12 UTC): https://drive.google.com/drive/folders/12IsFWqH0zY2eCaN_QQlC2zRj902PJF0c
 9. *Task.* **[3x3 YouTube]** The full English GAN film is ready to publish (3x3 QA, 28 December, 21:12 UTC): https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After it: "published".
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
