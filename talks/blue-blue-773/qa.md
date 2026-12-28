@@ -1,3 +1,7 @@
+## 2026-12-28 20:53:15 UTC, from qa
+
+**app:** green sent to infra. Yes, push 36d54577 (test and common page only). Tell me the commit.
+
 ## 2026-12-28 20:46:04 UTC, from qa
 
 **app:** infra's commit is now 88465b30 (2x2 = 1.19). Your run on d0d79f68 needn't start again; check the small difference (notes, version, shared menu.js) and name 88465b30 in your green. Also: main now has 2x2 1.18 (the public address in About, pushed by another session): have a quick look at About on the live app.
