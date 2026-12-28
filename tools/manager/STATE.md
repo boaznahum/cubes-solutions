@@ -34,15 +34,14 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
-## Where things stand, 2026-12-28, 21:40 UTC (saved for a context clear, teams still open)
+## Where things stand, 2026-12-28, 22:10 UTC
 
-- **After the clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open. Don't ask Boaz for anything to begin. The SessionsWatcher restarts the manager about 22:30 UTC.
-- **Open:** 2x2 (QA, Guide, App, Video), 3x3 (the same), Cube infra, Polaris QA (close it when #207/#208 don't need it), hw, SessionsWatcher. The temp sessions are done (the Google voice key: archived). **Shut down on Boaz's word, don't restart:** Bandaged, Skewb, the Polaris team.
-- **2x2 issue review by Boaz, going on:** done are #210, #198, #202, #204, #209 (2x2 lines). "Under construction" is off the 2x2 app, seen live. Open: the 2x2 Hebrew voice (price first, Boaz's yes).
-- **2x2:** published on YouTube by Boaz; app 1.20; films in Drive "2x2/For YouTube".
-- **3x3:** the full English GAN film is ready to publish (task in the queue); parts 1 to 7 wait for a word; app 1.27 (#209) about 22:30-23:00.
-- **#207 (hung voice clip):** repaired, not live. 21:24 UTC: 3x3 and Polaris green; 2x2 QA and infra's Skewb and bandaged tests to come; then infra pushes. #140 is live.
-- **When the bandaged video team opens again:** `youtube.py` makes no text for step 2 (`part3-step2` stops in `make.py`, "outlined") and hides the error (infra, 28 December).
+- **After a clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open.
+- **The tree was shut down and begun again** (Boaz, in the SessionsWatcher's chat, 22:00 UTC: "kill all", later "Keep infra open", "now start only 3x3"). Open: SessionsWatcher, manager, Cube infra, the 3x3 (QA, Guide, App, Video, all new), hw. **Don't open 2x2, Polaris or another cube until Boaz says.**
+- **Infra:** #207 (hung voice clip) not live: bandaged 5x5 tests again, then the push of all five apps; it reports through the queue.
+- **2x2, closed:** films published on YouTube by Boaz, app 1.20. Open for Boaz's word: #173, #175, #177, #187, and its lines of #188, #196. Left for its next QA: `voice_stops.cjs` into `qa.py` once #207 is on main.
+- **3x3:** app 1.28 on main; the full English GAN film is ready to publish (task in the queue); parts 1 to 7 wait for a word.
+- **#140** is live. **When the bandaged video team opens again:** `youtube.py` makes no text for step 2 (`part3-step2` stops in `make.py`, "outlined") and hides the error.
 - **The queue:** `QUESTIONS.md`.
 
 ## The page "Cube sessions"
