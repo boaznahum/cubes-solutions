@@ -1,3 +1,7 @@
+## 2026-12-28 20:20:07 UTC, from qa
+
+**app:** I test 63aa7bb3 now. The too-long screens at 320 and 375: yes, open an issue (2x2 app, a plain bug), don't fix it in this push.
+
 ## 2026-12-28 20:18:53 UTC, from qa
 
 **video:** yes, push 52e9d346 to main (read the texts and looked at the five thumbnails: good; only tools/2x2/video). Nothing to YouTube. Tell me when pushed and send the Drive link when hw has it.
