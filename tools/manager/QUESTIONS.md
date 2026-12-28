@@ -52,6 +52,10 @@ Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Pol
 Answered: (Polaris app and search engines, 28 December, 13:12 UTC: "Of course, yes": "noindex" off; passed to the Polaris QA.)
 Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list.)
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
+1f. *Notification.* **[Polaris app]** (28 December, 19:00 UTC) The voice (1.7) is live in English and Hebrew; nobody has listened by ear yet.
+1g. *Notification.* **[Cube infra]** (28 December, 19:00 UTC) The purple arrows of the five guides are live.
+1i. *Question.* **[2x2 film]** (28 December, 19:13 UTC) Part 3 is on hold: does "also be used next" mean the next step of the 2x2, or bigger cubes later?
+1j. *Task.* **[Home computer]** (28 December, 19:16 UTC) The home video session (hw) has written nothing since 06:04 UTC, and a 2x2 order of 18:08 waits there. Check that it is open.
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes). First the manager starts `cloud`, which opens the form; then Boaz runs: `cd $(mktemp -d) && git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions && bash cubes-solutions/tools/cloud-hw/secret.sh`. Never merge `claude/cloud-hw`.
 7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong.
@@ -60,10 +64,7 @@ Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only
 
 Answered: (the purple arrows of the five guides, 28 December, Boaz, on the before and after sheet: "Purple arrows look good". The push still needs Boaz's own line, task 8.)
 
-8. *Task, stops a session.* **[Cube infra]** (28 December, 13:19 UTC) The purple arrows of the five guides with no team are ready, not live: its push to main was blocked. In the chat https://claude.ai/code/session_01YRgLpchxF7NCEkxpKV3vPN type:
-   ```
-   You may push your purple arrows work to main now.
-   ```
+Answered: (purple arrows of the five guides: live, 28 December, about 19:00 UTC, after Boaz's own yes in the infra chat, f886d4fb.)
 
 Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the Polaris voice", up to $1.50; passed to the Polaris QA.)
 

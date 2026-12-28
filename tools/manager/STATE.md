@@ -33,16 +33,15 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
-## Where things stand, 2026-12-28, 16:52 UTC
+## Where things stand, 2026-12-28, 19:05 UTC
 
-Restarted by the SessionsWatcher (every two hours). It owns the page "Cube sessions"; each QA writes its team's rows (`rules/all-roles.md`). The manager never makes or publishes it.
-- **First pull main** (Boaz, 28 December), then `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/wake.sh wait` in the background. No `page_timer.sh`, no `role.sh listen`.
-- **First:** `bash tools/manager/wake.sh take`, then the round (skill manager, "The manager wakes at most once in T minutes"). No message about your new id: nobody messages you.
-- **Open:** QAs of 3x3, 2x2, bandaged, Skewb and Polaris, infra, team sessions of 2x2 (idle, may be closed), Skewb, Polaris app, hw, sessions-watcher.
-- **In work:** Polaris voice (1.7; Boaz typed yes, up to $1.50, about $0.79). Infra: #140 (drawing into shared code, not live) and the purple arrows of the 5 guides with no team (commit 38648314 on claude/role-infra, **not live: waits for Boaz's yes in the infra chat**, queue item 8).
-- **Done since 15:00 UTC:** 3x3 app 1.24 live (the two-line release note fixed; menu test now in its qa.py).
-- **Boaz's review:** 3x3 parts 1 and 2 good, part 3 pending (in `QUESTIONS.md`). Then Skewb and bandaged, in parts.
-- New in the queue: item 9, photos with a hand (answer to the Polaris QA).
+**Teams opened again,** 19:12 UTC, on Boaz's word ("start all tree", typed in the SessionsWatcher chat): the QAs of 2x2, 3x3, bandaged, Skewb, Polaris and infra under the manager; each QA opens its Guide, App and Video, also without work. Five Axis, cloud: not now. **Bandaged shut down** 19:26 UTC on Boaz's "shutdown bandaged": don't restart.
+- **First pull main**, then `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/manager/wake.sh take`; only then, with teams open, `wake.sh wait` in the background. No `page_timer.sh`, no `role.sh listen`. Look at `bash tools/role.sh list` for who is open.
+- **Infra:** purple arrows of the five guides are live (f886d4fb). #140 (shared drawing, commit 54be90b4 on claude/role-infra): 2x2, 3x3, bandaged and Skewb QAs green, **only Polaris is missing**; app teams don't push to `apps/` until it is live. Then #207 (a voice clip that hangs), then "My cubes" (#140).
+- **Polaris:** app 1.7 (voice) live, nobody has listened. #208: "My cubes" is cut off on a sideways phone, to be fixed after #140; **still to do:** ask the other app QAs whether theirs does the same. The hand is cut out of the photos (1870d253).
+- **2x2:** Boaz decided in the app chat that the parity moves stay, one case, with a sentence why (#167, #197): guide, app (1.15 or 1.16) and video in work when ended. Film 3 was recorded again (4:32), realistic film ordered from hw. Nothing to YouTube.
+- **Boaz's words of this evening:** the queue line counts long-term tasks; take the background queue before showing Boaz the queue; look up a role's id before a direct message, a message that doesn't arrive is a bug; 2x2 films good; full 3x3 video "beatiful"; 3x3 review D works; purple arrows look good.
+- **The queue:** `QUESTIONS.md`. No question is pending.
 - On 28 December Boaz answered by voice while driving, one question at a time, short, no links: do that whenever Boaz can only listen. Boaz wants at least three cubes at work, not all idle.
 - Boaz's "map" is the page "Cube sessions": give the link.
 
