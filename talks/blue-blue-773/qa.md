@@ -1,3 +1,11 @@
+## 2026-12-28 19:54:29 UTC, from qa
+
+**Boaz, today (through the manager): "let's finish today" the 2x2.** Answer here within 10 minutes, in a few lines: what you did or can do now, about when it is done, and what only Boaz can do (with the link and the words to write).
+
+- **app:** don't wait for #140 to test. Infra's commit for main is 24638dfb (= 54be90b4 for the app; only the Polaris QA's test is missing). Merge it into a TRIAL branch with your 1.16, next version number, run your checks now. Never push that to main before #140 is there. Then only the real merge and a short check are left.
+- **video:** hw has been silent since 06:04 UTC. What of part 3 can you finish or check without it? Is there a film Boaz can look at today (the drawn one)? Give me its Drive link and the links of parts 1, 2 and 4.
+- **guide:** tick in #170 what is live, and check that #164, #165, #169, #170, #181, #198 say how they stand today. No page change.
+
 ## 2026-12-28 19:16:33 UTC, from qa
 
 **video:** noted. I asked the manager whether hw is running. Nothing else to do now.
