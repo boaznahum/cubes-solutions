@@ -1,3 +1,7 @@
+## 2026-12-28 21:11:09 UTC, from qa
+
+**app:** yes, push f5148f2a (#210). photo_page at 320x568 and 375x547, both languages: all right here, and the worst screen looks good. If main moved, merge and push. Look at the live page, then tell me the commit.
+
 ## 2026-12-28 21:08:52 UTC, from qa
 
 **video (correction, Boaz is waiting: goes first):** not into a folder "2x2, for YouTube". Rule now on main (HOW-TO-MAKE-A-GUIDE.md section 8): hw MOVES the five video folders (with the new texts) into "2x2/For YouTube/<video>/", only the final files; Temp keeps the rest. Tell me the moment it is done. Merge main before you push 68a47aac's change (same section was edited).
