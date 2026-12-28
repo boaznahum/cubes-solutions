@@ -25,13 +25,12 @@
 "Count the other three: only one is in its place.|So the other two are swapped. This is called parity.": 6.4,
 "A 3x3 never shows it alone: there, edges are swapped too.|A 2x2 has no edges, so you see only the corners.": 8.56,
 "The guide's picture: the two at the left change places.|Don't turn the whole cube before the moves.": 5.6,
-"The moves are the same as before, twice,|with a half turn of the top between, and one more turn of the top at the end.": 6.44,
+"It is the sequence that you just learned,|the one that moves three corners round.": 3.48,
+"Do it, turn the top halfway, do it again,|then turn the top back a quarter.": 4.2,
+"You use it next,|when none of the three is in its place.": 3.04,
+"And if you know our way for the 3x3, you know it already.|So there is no new sequence to memorize.": 5.68,
 "Count the other three again.|All three are in their places, so this step is done.": 5.08,
-"And one more cube. Again only one of the other three is in its place,|but now it is the one at the back left.": 6.64,
-"It doesn't matter which one it is.|This is parity too, and the moves are the same.": 3.8,
-"Count the other three again: now it is none.|You know what to do then: move the other three.": 6.36,
-"Not yet, so once more.": 1.48,
-"Now all four are in their places.|Parity doesn't come again.": 3.48,
+"If it is none, move the other three, as before.|Parity doesn't come again.": 5.28,
 "This is our cube again.|Every corner is in its place, and the first layer is still done.": 5.08,
 "Next, step 3: we orient the yellow corners.": 3.04
 }

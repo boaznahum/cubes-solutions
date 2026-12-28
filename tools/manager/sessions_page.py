@@ -38,7 +38,7 @@ ROWS = {
         ('wait', '2x2 app 1.14 is live. Part 3 of the films is on hold.', 'session_01YRgLpcCqXdAukM7HyJ5MYi'),
         ('wait', 'Nothing in work.', 'session_01YRgLpcH8jgRy95KwaaLjnm'),
         ('held', 'Blocked by infra: 1.16 waits for the shared drawing (#140).', 'session_01YRgLpbHZ1jxwqB1oN2cpSk'),
-        ('blocked', 'Blocked by your answer about part 3 of the films. The realistic film also waits for the home computer.', 'session_01YRgLpZ64tuQ2SBZELDJugh'),
+        ("work", "The drawn film is ready and being checked; the home computer has the realistic one.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
     ],
     "Skewb": [
         ('archived', 'Shut down on your word. App 1.18 is live.', 'session_01YRgLpZB6mTfj5tTBQ2bAdR'),
@@ -47,7 +47,7 @@ ROWS = {
         ('archived', 'Shut down. No videos in work.', 'session_01YRgLpbneycAcbVbGgwa8XK'),
     ],
     "Polaris": [
-        ('archived', 'Shut down. The test of #140 is not finished: 23 of 55 passed, 31 not run.', 'session_01YRgLpcaWm63WXW37P1Manj'),
+        ("work", "Started again for the verdict on the shared drawing (#140) only.", "session_01YRgLpZPa7NpfJAZRyzACmX"),
         ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpYYz8FBnYUb6cQfpvK', SITE + "guides/polaris-cube/"),
         ('archived', 'Shut down. App 1.7 is on main.', 'session_01YRgLpcjta4KCDRYGvagtxQ', SITE + "apps/polaris-cube/"),
         ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpbXtUVKSBLpDTEqQFq'),
@@ -69,15 +69,16 @@ ROWS = {
 OTHERS = [
     ('Manager', 'work', 'This is me. Brings your answers to the sessions, and their news to you.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
     ('SessionsWatcher', 'work', 'Restarts the manager and the QAs every two hours, and makes this page.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ('Home computer', 'closed', 'No session of it is found. The 2x2 order to it has had no answer since this morning.', ''),
+    ("Home computer", "work", "Back again: joining the realistic 2x2 film.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
-    ('Shared code', 'blocked', 'Blocked by your answer: may the shared drawing (#140) go live without the Polaris test?', 'session_01YRgLpa3nkcvXXHL6YuQfDF'),
+    ("Shared code", "work", "The shared drawing (#140) waits for the tests, on your word.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
     ('Temporary session', 'work', 'A short job that the manager opened.', 'session_01YRgLpYwEaUH1HV7FzXUJpT'),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("Polaris QA", "28 December.", "session_01YRgLpcaWm63WXW37P1Manj"),
     ('3x3 QA', '28 December.', 'session_01YRgLpaH9g3vp1AxUxrEHSX'),
     ('3x3 guide', '28 December.', 'session_01YRgLpZT2UrnBF4vGQwUu5m'),
     ('3x3 app', '28 December.', 'session_01YRgLpaRdAB5mb1PoZBSozS'),
@@ -177,10 +178,7 @@ OLD = [
 
 # what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
 # "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
-DO = {
-    "session_01YRgLpZ64tuQ2SBZELDJugh": ("2x2 video: what did you mean by “used in next ..”?", "The next step of the 2x2 (the film stays), or bigger cubes later (one sentence is recorded again).", [], "“next step” or “bigger cubes”."),
-    "session_01YRgLpa3nkcvXXHL6YuQfDF": ("May the shared drawing (#140) go live?", "Polaris is closed, so its own test is missing. It would go on the four green QAs and infra's Polaris tests, if they pass.", [], "“#140 yes”, or “#140 wait”."),
-}
+DO = {}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
 BY = {"session_01YRgLpazTrc6Bsb23fp3KLm": "infra", "session_01YRgLpbHZ1jxwqB1oN2cpSk": "infra"}
@@ -209,10 +207,11 @@ TODO = [
 MODEL = {sid: "Sonnet 5.6" for sid in ("session_01YRgLpchH4D31L1PUdXnt6Z", "session_01YRgLpbyTN3P1tJMoMyefgU", "session_01YRgLpZAnvAZuDv6nRs6hPr")}
 MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "session_01YRgLpZYNCYjDJ754N94ixx", "session_01YRgLpYLmA7DHmMTMGhkKq4",
                                       "session_01YRgLpYm78de65kZ4M4DSwV")}                              # read on 2026-12-28, 05:26 UTC
+MODEL["session_01YRgLpcNrnYz4zqYj4cdmkz"] = "Opus 5.6"                                # read on 2026-12-28, 20:03 UTC
 EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
 
 READ = "07:26"                                            # when MODEL and EFFORT were read, Boaz's time
-READ_AT = {"session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
+READ_AT = {"session_01YRgLpcNrnYz4zqYj4cdmkz": "22:03", "session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
 
 def levels():
     """session id: the level it wrote itself"""
