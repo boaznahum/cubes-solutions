@@ -1,13 +1,15 @@
-Saved 2026-12-28 17:22 UTC, commit 3b6d55f8
+Saved 2026-12-28 19:01 UTC, commit 7f258dfa
 
-**Memory of the SessionsWatcher** (saved for Boaz's restart of me, 2026-12-28 17:23 UTC)
+**Memory of the SessionsWatcher** (saved 2026-12-28 about 19:02 UTC, Boaz: "perpare to reset your self")
 
-**State:** all my work is on main. Manager (session_01YRgLpYteocvG2XwwBDo7s2, 16:52) and the four cube QAs (2x2, 3x3, bandaged, Polaris, 17:10-17:13) are new. Skewb QA since 15:27, infra since 13:06. Page "Cube sessions" (slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf, last version 1798478100-5401) is up to date.
+**Why:** Boaz typed in the usage-analysis session (session_01YRgLpZKMcUazPjiEe2jgK2, 19:00 UTC): "i want the sessions watcher to be stand on it own, and I wnat to sees cube manager under it". Here he chose "Shut down the watcher". The new watcher should be a session Boaz opens himself (no parent).
+**Due now:** the manager (session_01YRgLpYteocvG2XwwBDo7s2, 128 min at 19:00) is NOT restarted: restart it from the new watcher, so it sits under it. Nobody else due; no restart half done.
+**State:** all work on main. Skewb QA new at 18:00 (session_01YRgLpZ9CvD6g3WAb1CeT8E). Page "Cube sessions" (slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf, version 1798481066-b282) up to date. Usage report now has a "Lived" column (on main).
+**Private links:** links.json for the page is in Google Drive, file "cube-sessions-links.json": copy it beside the OUT.html before building.
 
 **Start again:** `bash tools/role.sh listen` and `bash tools/sessions-watcher/wait.sh` in the background (timeout 7200000).
-**Backstop task:** trig_01VENzjWZrL8J3VXPw3FZ3uw is TURNED OFF for the restart, bound to session_01YRgLpZzjTiwQ5iiEzJzz8u. In the same session (/clear): update_trigger enabled=true. In a new session: delete it, make a new one, archive the old watcher.
+**Backstop task:** trig_01VENzjWZrL8J3VXPw3FZ3uw is TURNED OFF, bound to session_01YRgLpZzjTiwQ5iiEzJzz8u. In that same session (/clear): update_trigger enabled=true. In a new session: delete it, make a new one, and archive the old watcher (session_01YRgLpZzjTiwQ5iiEzJzz8u).
 **Helper:** `python3 -I tools/sessions-watcher/typed.py SAVED-LIST-EVENTS-FILE`: did Boaz type there.
 
-**New today, Boaz's design (on main):** the manager wakes at most once in T (tools/manager/period, 30) from a raw queue (tools/manager/wake.sh; watch.sh writes into it); it rings at its own wakes; a hook (tools/manager/no_direct.py) refuses send_message to the manager except from me. My restart message to the manager still goes directly. Boaz decided: two-hour restart stays; the empty wake after 110 min is accepted.
-**Not verified:** no real wake from the raw queue seen yet; the hook tested with made-up calls only; the night case of a call not tested.
-**Boaz's way:** when Boaz says "one by one": one item per message, stay on it until Boaz closes it. Any message Boaz types in the manager's chat wakes it at once.
+**Boaz's design (on main):** the manager wakes at most once in T (tools/manager/period) from a raw queue (tools/manager/wake.sh); a hook refuses send_message to the manager except from the watcher. Two-hour restart stays.
+**Boaz's way:** "one by one" = one item per message until Boaz closes it. Minimize token use.
