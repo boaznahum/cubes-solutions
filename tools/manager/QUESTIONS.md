@@ -20,6 +20,8 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
+**[#140]** (asked 19:38 UTC) The buttons wait in the "Cube infra" chat: may it go live without a Polaris green? https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF
+
 **[2x2 app, photo fix]** (28 December, 20:19 UTC) The preview is in the "2x2 app" chat: https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk . Write "2x2 photos good" or what to change.
 
 **[Publishing email]** (28 December, 20:05 UTC) The temp session has done the work, not on main. It waits for your yes in its own chat: https://claude.ai/code/session_01YRgLpYwEaUH1HV7FzXUJpT
