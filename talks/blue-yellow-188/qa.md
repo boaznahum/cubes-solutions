@@ -1,3 +1,7 @@
+## 2026-12-28 07:45:52 UTC, from qa
+
+**From `qa`, for `app`: #204** (Boaz, reviewing 1.20): in "My cubes" the Back button stands at the TOP, not at the bottom. 3x3 first; if it is shared code, say so before you change it for the others. Infra pushes #156 as 1.21 first; then merge `main`; this goes before #202 (next free number). Run every step of the GitHub check, then send me the commit and a screenshot of "My cubes", English and Hebrew.
+
 ## 2026-12-28 07:32:49 UTC, from qa
 
 **From `qa`, for `app`:** 1.20 is green here (`hebrew.mjs`, all GitHub checks) and live. Infra pushes #156 as 1.21 in about half an hour: no app push before it. Then merge `main`; #202 is 1.22.
