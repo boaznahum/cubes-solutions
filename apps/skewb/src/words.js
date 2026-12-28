@@ -12,6 +12,12 @@ const UI = {
   'Last Skewb': 'הסקיוב האחרון', 'The Skewb from your photos': 'הסקיוב מהתמונות', 'Name it': 'לתת שם', 'Edit': 'עריכה', 'Delete': 'מחיקה', 'A name for this Skewb': 'שם לסקיוב', 'OK': 'אישור', 'Cancel': 'ביטול',
   'Delete this Skewb?': 'למחוק את הסקיוב הזה?', 'Yes, delete': 'כן, למחוק', 'No': 'לא', 'Solved. Tap to start again.': 'פתור. לחצו כדי להתחיל שוב.', 'From the start': 'מההתחלה',
   'Scramble': 'ערבוב', 'Ready one': 'סקיוב מוכן', 'Scramble a Skewb': 'לערבב סקיוב', 'Choose a ready Skewb': 'לבחור סקיוב מוכן',
+  // by hand; the words of the page itself are in ../../shared/byhand.js
+  'By hand': 'ביד', 'Enter your Skewb by hand': 'להזין את הסקיוב ביד', 'The Skewb you entered': 'הסקיוב שהזנתם',
+  'Hold your Skewb any way you like. This is the side in front.': 'החזיקו את הסקיוב איך שנוח לכם. זאת הפאה שמקדימה.',
+  'Turn the whole Skewb to the left: the side on the right comes to the front.': 'סובבו את כל הסקיוב שמאלה: הפאה שמימין עוברת קדימה.',
+  'Tilt the whole Skewb towards you: the top comes to the front.': 'הטו את כל הסקיוב אליכם: הפאה העליונה עוברת קדימה.',
+  'Tilt it towards you twice more: the back comes to the front.': 'הטו אותו אליכם עוד פעמיים: הפאה שמאחור עוברת קדימה.',
   // the photos
   'Take six photos, one of each face, in any order and any way round. Then the app shows you each move.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך האפליקציה מראה לכם כל מהלך.', "Hold the phone straight above each face, and don't turn anything between the photos.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו כלום בין התמונות.',
   'Camera': 'מצלמה', 'Gallery': 'גלריה', 'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'Waiting for your photos…': 'מחכים לתמונות שלכם…', 'Analyzing your Skewb…': 'בודקים את הסקיוב שלכם…', 'Save': 'שמירה', 'Saved': 'נשמר', 'Change the name': 'שינוי השם',
@@ -48,7 +54,16 @@ const UI = {
   left: 'שמאל', back: 'אחור', front: 'קדימה', right: 'ימין', bottom: 'למטה', ...M,
 };
 const turns = n => (+n === 1 ? 'סיבוב אחד' : `${n} סיבובים`), SAID = { "R'": 'ימין למטה', R: 'ימין למעלה', L: 'שמאל למטה', "L'": 'שמאל למעלה' };
+const MANY = { white: 'לבנות', yellow: 'צהובות', blue: 'כחולות', red: 'אדומות', green: 'ירוקות', orange: 'כתומות' }, corner = l => `הפינה ${l.split('-').map(c => M[c]).join('-')}`, asHeld = more => (more ? ' האם החזקתם כל פאה כמו בתמונה?' : '');
+const FULL = { 'Two corners have': 'שתי פינות התחלפו', 'Some of these corners have': 'כמה מהפינות האלה התחלפו', 'Two of these corners have': 'שתיים מהפינות האלה התחלפו', 'Two centres have': 'שני מרכזים התחלפו' };
 const LIKE = [
+  [/^There are (\d+) (\w+) squares\. Each colour is there 5 times\.(.*)$/, (_, n, x, more) => `יש ${n} משבצות ${MANY[x]}. כל צבע מופיע 5 פעמים.${asHeld(more)}`],
+  [/^(\d) centres are (\w+)\. Each centre has its own colour\.(.*)$/, (_, n, x, more) => `יש ${n} מרכזים בצבע ${M[x]}. לכל מרכז צבע משלו.${asHeld(more)}`],
+  [/^No corner has (\w+) twice\.(.*)$/, (_, x, more) => `אין פינה עם ${M[x]} פעמיים.${asHeld(more)}`],
+  [/^(\w+) and (\w+) are never on the same corner\.(.*)$/, (_, a, b, more) => `${M[a.toLowerCase()]} ו${M[b]} אף פעם לא נמצאים על אותה פינה.${asHeld(more)}`],
+  [/^The ([\w-]+) corner is the wrong way round: two of its colours have changed places\.(.*)$/, (_, l, more) => `${corner(l)} הפוכה: שניים מהצבעים שלה התחלפו.${asHeld(more)}`],
+  [/^The ([\w-]+) corner is there twice\.(.*)$/, (_, l, more) => `${corner(l)} מופיעה פעמיים.${asHeld(more)}`],
+  [/^(?:(.* have) changed places|One of these corners is twisted in its place): no turns can solve that\..*$/, (_, who) => `${who ? FULL[who] : 'אחת מהפינות האלה מסובבת במקום שלה'}: אי אפשר לפתור את זה בסיבובים. השוו את כל המשבצות. ואולי חלק הורכב פעם לא נכון?`],
   [/^the (\w+) centre at the bottom and the (\w+) centre in front$/, (_, a, b) => `המרכז ה${M[a]} למטה והמרכז ה${M[b]} מקדימה`],
   [/^Hold it with (.*)\.$/, (_, hold) => `החזיקו אותו כש${T(hold)}.`],
   [/^Step (\d) of 4: ([^·]+?)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 4: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
