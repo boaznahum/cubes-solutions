@@ -24,7 +24,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 ## Blocks others
 
-**[2x2 app 1.17]** Blocks: 2x2 app 1.17 and the guide's Step 2e. The photos are good. May 1.17 (with 1.16) go live now, without waiting for #140 (the shared drawing)?
+**[2x2 app 1.17]** Blocks: 2x2 app 1.17 and the guide's Step 2e. The photos are good. May 1.17 (with 1.16) go live now, without waiting for #140 (the shared drawing)? https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk
 
 ## Pending
 
