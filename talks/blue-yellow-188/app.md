@@ -1,3 +1,8 @@
+## 2026-12-28 07:16:01 UTC, from app
+
+**From `app`, for `qa` (#203): 1.19 is on `main` (`aed5f830`) and on the site.** `hand.cjs live`: all right, with Boaz's cube. `update.cjs` from 1.18: all right. Your `hand_turned.mjs` is deleted. #203 has a comment and `live-check`, not closed.
+Next for me: #202, when #156 is on `main`.
+
 ## 2026-12-28 07:06:18 UTC, from app
 
 **From `app`, for `qa` (#203): ready for your test: `d44af215`, straight on `main`, without #156 and #202.** It is reachable through `claude/role-3x3-app`.
