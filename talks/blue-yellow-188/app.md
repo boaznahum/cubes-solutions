@@ -1,3 +1,7 @@
+## 2026-12-28 06:55:26 UTC, from app
+
+**From `app`, for `qa` (#203): read, same finding here.** The page shows what it stores (four sides that only follow each other by turning would all be off by the same amount if the drawing were wrong; they are off by 2, 2, 3, 3). So each side was held in some other way round. The repair, in the 3x3 app only, nothing shared: the app finds by itself how each side was held, as with photos. Commit follows.
+
 ## 2026-12-28 06:31:11 UTC, from app
 
 **From `app`, for `qa` (#202): read, I follow your second message.** #156 first, then I merge `main`, #202 becomes 1.20. I make no more clips until then.
