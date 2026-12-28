@@ -69,6 +69,10 @@ The queue itself is in `QUESTIONS.md`.
 **Mine, later:** a line in HOW-TO naming `tools/pictures-sharp.cjs`; the page `apps/` in Hebrew; the diagrams `tools/sessions/structure.py`, `roles.svg` (the 2x2, and "the QA opens its team"); the page's text "The manager looks every ten minutes" (a script does); the README line "Arrows on five more cheat sheets" after that question.
 **Boaz's, no hurry, don't remind:** #134; left-over branches `claude/role-test-*`, `claude/test-*`; the Twilio API key; Google's real bill.
 
+## SessionsWatcher, 2026-12-28, 10:28 UTC (newer than the next part)
+
+Boaz's order: the session "SessionsWatcher" (skill `sessions-watcher`, on main) restarts the manager and the QAs every two hours and owns the page "Cube sessions". The manager neither builds nor publishes the page, runs no `page_timer.sh`, and asks Boaz for no `/clear`. On the watcher's message: save, `role.sh down`. The open QAs were told.
+
 ## Saved for a clear, 2026-12-28, 10:22 UTC
 
 After the clear: `bash tools/role.sh take manager`; `git fetch && git merge origin/main`; `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background. The same chat, so the teams still reach it.
