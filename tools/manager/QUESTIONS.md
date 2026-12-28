@@ -22,6 +22,8 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
+**[2x2 photo page]** (2x2 QA, 20:20 UTC) May version 1.17 go live now, without waiting for #140? First look at the preview in the "2x2 app" chat.
+
 **[#140]** (asked 19:38 UTC) The buttons wait in the "Cube infra" chat: may it go live without a Polaris green? https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF
 
 **[2x2 app, photo fix]** (28 December, 20:19 UTC) The preview is in the "2x2 app" chat: https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk . Write "2x2 photos good" or what to change.
