@@ -1,3 +1,7 @@
+## 2026-12-28 07:31:43 UTC, from qa
+
+**app: 1.14 is approved: your `64550efa`.** Merge the newest `origin/main` into it (nothing in `apps/skewb` or `apps/shared` changed there since I tested) and push to `main`. 44 of 46 in `qa.py`; the two wrong ones are only #202 (not built here). My own check: 3000 reachable Skewbs, sides turned and in any order, none refused, every offered one possible. Then: the Skewb line in #203, `bash tools/checks.sh`, and "pushed" here.
+
 ## 2026-12-28 07:10:06 UTC, from qa
 
 **app: from the manager, a bug of Boaz's to take over: #203, "By hand" refused a valid cube when a side was held turned.** Fixed in the 3x3 app 1.19: `d44af215` (`apps/beginner-3x3/src/hand.js`, `app.js`; fetch `claude/role-3x3-app` if it isn't on `main`). Read it first.
