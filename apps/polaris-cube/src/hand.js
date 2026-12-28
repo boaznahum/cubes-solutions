@@ -18,15 +18,22 @@ export const TURNS = [
 /** How the cube is held for this side: the matrix from the first hold. */
 export const heldFor = n => whole(TURNS.slice(0, n + 1).flatMap(t => t[0]).reduce((m, t) => times(t, m), ONE));
 export const FIELDS = PIECES.flatMap(q => Object.keys(GUIDE.pieces[q].faces).map(f => `${q}|${f}`));
+const OUTLINE = {};      // of each field on its side, from 0 to 1
 const pct = v => `${Math.round(v * 1000) / 10}%`;
 /** For byhand.js: the 13 fields of each side, a star, 4 corners and 8 leaves, with their shapes from the model. */
 export const SIDES = TURNS.map(([, how], n) => {
   const m = heldFor(n);
   return { how, cells: FIELDS.filter(id => faceOf(on(m, AXIS[id.split('|')[1]])) === 'F').map(id => {
     const [q, f] = id.split('|'), l = GUIDE.pieces[q].faces[f], p = l.flatMap((_, i) => (i % 3 ? [] : [on(m, l.slice(i, i + 3))])).map(([x, y]) => [(x + 1) / 2, (1 - y) / 2]), xs = p.map(v => v[0]), ys = p.map(v => v[1]), x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y;
-    return [id, x, y, w, h, `polygon(${p.map(v => `${pct((v[0] - x) / w)} ${pct((v[1] - y) / h)}`).join(', ')})`];
+    OUTLINE[id] = p; return [id, x, y, w, h, `polygon(${p.map(v => `${pct((v[0] - x) / w)} ${pct((v[1] - y) / h)}`).join(', ')})`];
   }).sort((a, b) => a[2] - b[2] || a[1] - b[1]) };
 });
+
+/** The field of this side that a point is in, or the nearest one: a finger often meets the gap between two leaves. */
+export function nearest(side, x, y) {
+  const far = p => { let best = 9, inside = false; p.forEach(([ax, ay], i) => { const [bx, by] = p[(i + 1) % p.length], [ux, uy] = [bx - ax, by - ay], t = Math.max(0, Math.min(1, ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy))); best = Math.min(best, Math.hypot(x - ax - t * ux, y - ay - t * uy)); if ((ay > y) !== (by > y) && x < ax + ux * (y - ay) / uy) inside = !inside; }); return inside ? 0 : best; };
+  return side.cells.map(([id]) => [far(OUTLINE[id]), id]).sort((a, b) => a[0] - b[0])[0][1];
+}
 
 // ---- the pieces
 export const SPOTS = PIECES.map(q => { const c = kind(q) === 'star' ? null : corner(q.split(':')[1].slice(0, 3)), l = Object.keys(GUIDE.pieces[q].faces); return { q, kind: kind(q), fields: (kind(q) === 'corner' ? round(l, c) : kind(q) === 'leaf' && round(l.concat([...q.slice(5, 8)].filter(f => !l.includes(f))), c).indexOf(l[0]) >= 0 ? pair(l, c) : l).map(f => `${q}|${f}`), group: c ? +(c[0] * c[1] * c[2] > 0) : 0 }; });
@@ -51,27 +58,27 @@ export function possible(colours) {
     const there = s.fields.filter(id => colours[id]), cols = there.map(id => colours[id]), two = there.flatMap((a, i) => there.slice(0, i).map(b => [b, a])).find(([a, b]) => colours[a] === colours[b] || AWAY[colours[a]] === colours[b]);
     if (two) { const [a, b] = two.map(id => NAMES[colours[id]]); bad(two, a === b ? `No ${s.kind} has ${a} twice.` : `${big(a)} and ${b} are never on the same ${s.kind}.`); continue; }
     if (there.length < s.fields.length) continue;
-    const p = HOME.get(s.kind + cols.join('')); if (!p) { bad(there, `The ${words(cols)} corner is the wrong way round: two of its colours have changed places.`); continue; }
+    const p = HOME.get(s.kind + cols.join('')); if (!p) { bad(there, `The ${words(cols)} corner: two of its colours are swapped.`); continue; }
     if (at.has(p)) twice.push([p, at.get(p), s.q]); else at.set(p, s.q);
   }
   // which way the whole cube is held against the pieces: every corner and every leaf must say the same
-  const other = (p, q) => +(SPOT[p].group !== SPOT[q].group), says = [...at].filter(([p]) => kind(p) !== 'star' && !twice.some(t => t[0] === p)).map(([p, q]) => ({ p, q, side: other(p, q) })), one = says.filter(x => x.side), most = one.length * 2 > says.length ? 1 : 0, fewer = says.filter(x => x.side !== most), tie = one.length * 2 === says.length && one.length, flipped = l => `The ${l} leaf is the wrong way round: its two colours have changed places.`;
+  const other = (p, q) => +(SPOT[p].group !== SPOT[q].group), says = [...at].filter(([p]) => kind(p) !== 'star' && !twice.some(t => t[0] === p)).map(([p, q]) => ({ p, q, side: other(p, q) })), one = says.filter(x => x.side), most = one.length * 2 > says.length ? 1 : 0, fewer = says.filter(x => x.side !== most), tie = one.length * 2 === says.length && one.length, flipped = l => `The ${l} leaf: its two colours are swapped.`;
   for (const [p, a, b] of twice) {
     const k = kind(p), cols = SPOT[b].fields.map(id => colours[id]), off = says.length > 2 && !tie && k !== 'star' ? [a, b].filter(q => other(p, q) !== most) : [], l = off.length === 1 ? off : [a, b];
     bad(l.flatMap(q => SPOT[q].fields), k === 'star' ? `There are two ${NAMES[cols[0]]} stars.` : k === 'leaf' && off.length === 1 ? flipped(words(cols)) : `The same ${words(cols)} ${k} is there twice.`);
   }
-  if (!why.length) for (const k of Object.keys(AWAY)) { const ids = FIELDS.filter(id => colours[id] === k); if (ids.length > 13) bad(ids, `There are ${ids.length} ${NAMES[k]} squares. Each colour is there 13 times.`); }
+  if (!why.length) for (const k of Object.keys(AWAY)) { const ids = FIELDS.filter(id => colours[id] === k); if (ids.length > 13) bad(ids, `${big(NAMES[k])} is there ${ids.length} times. Each colour is there 13 times.`); }
   if (why.length) return { wrong: [...wrong], why: why[0] };
   if (fewer.length) {
-    const l = tie ? says : fewer, s = SPOT[l[0].q], cols = words(s.fields.map(id => colours[id])); bad(l.flatMap(x => SPOT[x.q].fields), tie ? 'These pieces are never together like this. Look at them again.' : s.kind === 'leaf' ? flipped(cols) : `The ${cols} corner can't be here. Has it changed places with another one?`); return { wrong: [...wrong], why: why[0] };
+    const l = tie ? says : fewer, s = SPOT[l[0].q], cols = words(s.fields.map(id => colours[id])); bad(l.flatMap(x => SPOT[x.q].fields), tie ? 'These pieces are never together like this. Look at them again.' : s.kind === 'leaf' ? flipped(cols) : `The ${cols} corner can't be here. Is it swapped with another one?`); return { wrong: [...wrong], why: why[0] };
   }
   if (at.size < PIECES.length) return { wrong: [], why: '' };
   const side = most, sits = Object.fromEntries([...at]), groups = [['star', 0], ['corner', 0], ['corner', 1], ['leaf', 0], ['leaf', 1]].map(([k, n]) => SPOTS.filter(s => s.kind === k && s.group === n).map(s => s.q));
   for (const g of groups) {
     const home = g.map(p => (side ? away[p] : p)), order = g.map(p => home.indexOf(sits[p])); if (even(order)) continue;
-    const k = kind(g[0]); bad(home.flatMap(q => SPOT[q].fields), { star: 'Two stars have changed places. Look at the middle of all six sides.', corner: 'Two of these four corners have changed places.', leaf: 'Two of these leaves have changed places.' }[k]);
+    const k = kind(g[0]); bad(home.flatMap(q => SPOT[q].fields), { star: 'Two stars are swapped.', corner: 'Two of these four corners are swapped.', leaf: 'Two of these leaves are swapped.' }[k]);
   }
-  return { wrong: [...wrong], why: why.length ? `${why[0]} All as on your cube? Then it was once taken apart, and turning can't solve it.` : '' };
+  return { wrong: [...wrong], why: why.length ? `${why[0]} Is it so on your cube? Then it was taken apart once.` : '' };
 }
 
 const ROTATIONS = Object.values(AXIS).flatMap(u => Object.values(AXIS).filter(f => !dot(u, f)).map(f => [u[1] * f[2] - u[2] * f[1], u[2] * f[0] - u[0] * f[2], u[0] * f[1] - u[1] * f[0], ...u, ...f]).map(back));

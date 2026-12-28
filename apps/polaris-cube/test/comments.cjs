@@ -9,7 +9,7 @@ const TESTS = {
     const parts = { 'the live cube': cube, 'Step 1': await p.locator('#guide').count() > 0, 'Step 2': await p.evaluate(async () => { const { SAY } = await import('./src/say.js'); return !!SAY.over.stars; }), 'Step 3': await p.evaluate(async () => { const { SAY } = await import('./src/say.js'); return !!SAY.end?.solved; }), 'the voice': await p.locator('#sound').count() > 0, 'photos': await p.locator('#files').count() > 0, 'no flag "Under construction"': !/Under construction/.test(await p.textContent('#name')) };
     const l = Object.keys(parts).filter(k => !parts[k]); return [!l.length, l.length ? `there: ${Object.keys(parts).filter(k => parts[k]).join(', ') || 'nothing'}; not yet: ${l.join(', ')}` : 'all its parts are there', cube];
   } },
-  193: { says: 'enter the cube by hand', test: async ({ page }) => { const p = await page(undefined, { at: '' }), is = await p.locator('#byHand').count() > 0; return [is, is ? 'the way is there' : 'comes after the steps', !p.errors.length]; } },
+  188: { says: 'enter the cube by hand', test: async ({ page }) => { const p = await page(undefined, { at: '' }); await p.click('#byHand'); const n = await p.locator('.face button').count(); await p.click('[data-key=colourR]'); await p.click('.face button >> nth=0'); const is = n === 13 && await p.locator('.face .has').count() === 1; return [is, `a side has ${n} fields, and a tap colours one`, !p.errors.length]; } },
 };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
