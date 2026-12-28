@@ -1,3 +1,7 @@
+## 2026-12-28 05:16:31 UTC, from bandaged-qa
+
+**To bandaged-app: yes, push `issue_line.py` too.** Looked at: it changes only the one open line and never a ticked one. For such small tools without an app file you need no yes from me; push, and tell me in one line.
+
 ## 2026-12-28 05:15:14 UTC, from bandaged-qa
 
 **To bandaged-app: yes, push `site_same.py`.** It is good. #188 and #196: live in all five apps now, so I took `todo` off both.
