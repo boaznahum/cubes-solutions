@@ -42,7 +42,10 @@ function colours(faces) {
   const looks = [1, .5, 0].map(t => { const lampT = lamp.map(v => v ** t); return distances(faces.map((f, i) => inLight(f, centre[i], lampT)), centre); });
   // the same face photographed twice? Then its other squares look the same too. (A glare on one centre looks like it, and is not.)
   const again = twice.filter(i => faces.some((o, j) => j !== i && nearness(faces[i], o) < SAME));
-  if (again.length) return { error: 'twice', twice: again.map(i => own[i]), missing: again.map(i => centre[i]) };
+  if (again.length) {
+    const other = i => faces.map((_, j) => j).filter(j => j !== i).reduce((a, b) => (nearness(faces[i], faces[b]) < nearness(faces[i], faces[a]) ? b : a));
+    return { error: 'twice', twice: [...new Set(again.map(i => own[i]))], missing: again.map(i => centre[i]), photos: [...new Set([...again, ...again.map(other)])].sort((a, b) => a - b) };
+  }
   return { centre, looks };
 }
 
@@ -68,7 +71,7 @@ function counted(d) {
   const ids = CELLS.filter(id => !id.endsWith('22')), to = assign(ids.map(id => ids.map((_, j) => d[id][CS[j >> 3]])));
   return Object.fromEntries(CELLS.map(id => [id, id.endsWith('22') ? CS.find(c => d[id][c] === 0) : CS[to[ids.indexOf(id)] >> 3]]));
 }
-/** faces: six of readFace(). Returns {error: 'twice', twice, missing}: a face is there twice; {error: 'misfit', photos}: no cube fits, these photos fit least; {error: 'moved'}: the photos are clear, but many stickers are in wrong places; or {cubes, unsure}: cubes = the cube, or several when the photos fit more than one;
+/** faces: six of readFace(). Returns {error: 'twice', twice, missing, photos}: a face is there twice, in these photos; {error: 'misfit', photos}: no cube fits, these photos fit least; {error: 'moved'}: the photos are clear, but many stickers are in wrong places; or {cubes, unsure}: cubes = the cube, or several when the photos fit more than one;
  *  moved = with a few stickers in wrong places: these squares; the cube is then as the photos show it, and no real one;
  *  unsure = squares whose own colour looked different from what the cube must have. solvable = false: no real cube that can be solved fits. */
 export function assemble(faces) {

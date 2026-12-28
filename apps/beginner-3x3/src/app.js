@@ -38,7 +38,8 @@ const page = fetch('../../guides/beginner-3x3/index.html', { cache: 'no-cache' }
 }).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 
 // ---- 1. photos
-let photos = [], open = null;                                      // photo: {img, small, q, sure}
+const TRASH = 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5';
+let photos = [], open = null;                                      // photo: {n, img, small, q, sure}. n: its number on the page; it keeps it, and a new photo takes the lowest one that is free (Boaz, issue 209)
 async function add(file) {
   const im = new Image(), url = URL.createObjectURL(file);
   im.src = url;
@@ -49,17 +50,29 @@ async function add(file) {
   g.drawImage(im, 0, 0, c.width, c.height);
   const p = { small: c, img: { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height } };
   await pause(20);
-  photos.push(Object.assign(p, findFace(p.img)));
+  Object.assign(p, findFace(p.img)); p.n = 1; while (photos.some(o => o.n === p.n)) p.n++;
+  photos = [...photos, p].sort((a, b) => a.n - b.n);
 }
 function thumbs() {
-  $('thumbs').replaceChildren(...photos.map((p, i) => {
-    const b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span');
+  $('thumbs').replaceChildren(...photos.map(p => {
+    const tile = document.createElement('div'), foot = document.createElement('div'), n = document.createElement('b'), b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span');
     c.width = 240; c.height = Math.round(240 * p.img.h / p.img.w);
-    net(c, p); const state = !p.sure ? 'Tap: show the corners' : p.again ? 'Take it again' : 'Found'; s.textContent = T(state);
-    b.className = p.sure && !p.again ? '' : 'bad'; b.setAttribute('aria-label', T(`Photo ${i + 1}: ${state}`)); b.append(c, s); b.onclick = () => corners(p);
-    return b;
+    net(c, p); const state = !p.sure ? 'Tap: show the corners' : p.again || 'Found'; s.textContent = T(state);
+    tile.className = p.sure && !p.again ? '' : 'bad'; b.setAttribute('aria-label', T(`Photo ${p.n}: ${state}`)); b.append(c, s); b.onclick = () => corners(p);
+    n.textContent = p.n; foot.append(n, symbol(TRASH, T(`Remove photo ${p.n}`), () => away(p))); tile.append(b, foot);
+    return tile;
   }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
 }
+/** The photos that the text speaks of are brought on the screen, above the text that stays at its bottom. They keep their order: the text names them by number. */
+function toRed() {
+  const red = [...$('thumbs').querySelectorAll('.bad')].map(e => e.getBoundingClientRect()); if (!red.length) return;
+  const top = red[0].top - 8, hidden = red[red.length - 1].bottom + 8 - (innerHeight - $('problem').offsetHeight); scrollBy(0, top < 0 ? top : Math.max(0, Math.min(top, hidden)));
+}
+const listed = l => (l.length === 1 ? `${l[0]}` : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`);
+/** "photo 3", "photos 2 and 5", "photos 1, 2 and 5" */
+const called = l => `photo${l.length > 1 ? 's' : ''} ${listed(l.map(p => p.n))}`;
+/** Takes a photo away. While others are still being read the page only shows it; it looks at them all when they are there. */
+function away(p) { photos = photos.filter(o => o !== p); if (coming) thumbs(); else look(); }
 /** While the app works on the photos a line stays at the bottom of the screen: how far it is, an empty place for each photo that is still to come, and at the end a sand clock (Boaz, issues 62 and 66). */
 let coming = 0;
 function busyWith(text, part = 0, sand = false) { const e = $('problem'); told = text; e.textContent = T(text); e.classList.toggle('busy', !!text); e.classList.toggle('sand', sand); e.style.setProperty('--part', `${Math.round(part * 100)}%`); }
@@ -88,18 +101,21 @@ async function look() {
   const run = look.run = (look.run || 0) + 1; busyWith(''); forth(null);
   photos.forEach(p => { p.again = false; });
   thumbs();
-  const tell = t => { told = t; $('problem').textContent = T(t); }, list = a => a.map(c => NAMES[c]).join(' and ');
-  if (photos.some(p => !p.sure)) return tell('Tap the red photos and show me the corners.');
+  const tell = t => { told = t; $('problem').textContent = T(t); toRed(); };
+  const lost = photos.filter(p => !p.sure); if (lost.length) return tell(`Tap ${called(lost)} and show me the corners.`);
   if (photos.length < 6) return tell(photos.length ? `${6 - photos.length} more to go.` : '');
-  if (photos.length > 6) return tell('There are more than six photos. Tap the extra ones and remove them.');
+  if (photos.length > 6) return tell('There are more than six photos. Remove the extra ones with the trash icon.');
   busyWith('Analyzing your cube…', 1, true); const since = performance.now(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // on the screen before the work begins, and long enough to read
   const r = assemble(photos.map(p => readFace(p.img, p.q))); await pause(Math.max(0, 600 - (performance.now() - since)));
   if (run !== look.run) return; busyWith(''); if ($('photos').hidden) return;
-  if (r.error === 'twice') return tell(`Two photos show the ${list(r.twice)} face, and the ${list(r.missing)} face is missing. The middle square tells which face it is. Remove one and add the other.`);
+  if (r.error === 'twice') {
+    r.photos.forEach(i => { photos[i].again = 'The same face?'; }); thumbs(); const list = a => `${listed(a.map(c => NAMES[c]))} face${a.length > 1 ? 's' : ''}`, one = r.missing.length === 1;
+    return tell(`P${called(photos.filter(p => p.again)).slice(1)} show the ${list(r.twice)}, and the ${list(r.missing)} ${one ? 'is' : 'are'} missing. The middle square tells which face it is. ${one ? `Remove one and add the other.` : `Remove the extra ones and add the missing ones.`}`);
+  }
   if (r.error === 'moved') return tell("Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.");
   if (r.error) {
-    photos.forEach((p, i) => { p.again = r.photos.includes(i); }); thumbs();
-    return tell(`The six photos don't fit together.${r.photos.length ? ' The red ones fit least: tap them, remove them, and take them again.' : ''} Look that no lamp or window shines on the face, and that no layer was turned between the photos.`);
+    photos.forEach((p, i) => { p.again = r.photos.includes(i) && 'Take it again'; }); thumbs(); const least = photos.filter(p => p.again);
+    return tell(`The six photos don't fit together.${least.length ? ` P${called(least).slice(1)} ${least.length > 1 ? 'fit least: remove them and take them again' : 'fits least: remove it and take it again'}.` : ''} Look that no lamp or window shines on the face, and that no layer was turned between the photos.`);
   }
   tell('');
   const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsure, r.moved, null, only) : which(r.cubes, r.unsures)); onward();
@@ -137,7 +153,7 @@ $('files').onchange = $('shot').onchange = async e => {
   if (bad.length) $('problem').textContent = bad.join(' ');
 };
 function corners(p) {
-  open = p; screen('corners');
+  open = p; screen('corners'); $('corners').querySelector('h2').textContent = T(`Photo ${p.n}: Put the four dots on the corners of the face`);
   const c = $('big'); c.width = p.img.w; c.height = p.img.h; net(c, p, true);
   let held = -1;
   const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
@@ -146,7 +162,7 @@ function corners(p) {
   c.onpointerup = c.onpointercancel = () => { held = -1; };
 }
 $('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } const same = open.sure && !open.moved; open.sure = true; open.moved = false; screen('photos'); same && onward ? onward() : look(); };
-$('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
+$('remove').onclick = () => { screen('photos'); away(open); };
 $('no').onclick = () => { if (note) note.was = { cube, unsure, moved, fresh, saved }; again ? again() : screen('photos'); };
 
 // ---- 2. Is this your cube? The reader can put a square right
@@ -163,12 +179,20 @@ function check(c, hard = [], wrong = [], back = null, mine = null, hand = false)
 const checkAt = () => 'check=' + packed(cube) + (entered ? '.hand' : '');
 function checked() {
   const r = legal(cube.colours), marks = r.ok ? unsure : moved.length ? moved : r.squares, stickers = !r.ok && !r.unsolvable && !r.count;
-  view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
   $('warn').textContent = T(stickers ? "The stickers with a pink frame seem to be in wrong places. Like this, the cube can't be solved. Is one of them different on your cube? Tap it." : r.ok ? (unsure.length ? 'The squares with a pink frame were hard to read. Compare them well.' : '') : `${r.why}${r.unsolvable ? '' : ' Compare, and tap the wrong squares.'}`) + (fresh && !r.ok ? ' ' + T('Are several squares different? The light may be the reason: take the photos again, all in the same light.') : '');
   $('yes').disabled = $('save').disabled = !r.ok;
   $('save').querySelector('svg').toggleAttribute('hidden', !saved); $('save').setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); $('save').title = saved ? T('Change the name') : '';
   $('palette').hidden = !picked;
   $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); moved = []; picked = null; fresh = false; address(checkAt()); if (entered) follow(); mended(); checked(); }; return b; }));
+  fitCheck();
+  view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
+}
+/** The whole page on a small phone too, with the buttons (issue 210): first a smaller cube, but never too small to compare; a long text gets smaller letters. */
+function fitCheck() {
+  const box = $('check'), over = () => document.documentElement.scrollHeight - innerHeight, wide = () => $('checkCube').clientWidth, room = w => { box.style.setProperty('--room', `${w}px`); view.size(); };
+  box.classList.remove('long'); box.style.removeProperty('--room'); view.size(); const full = wide(), small = Math.min(full, 230);
+  if (over() > 0) room(Math.max(small, Math.floor(full - over() / 1.02)));
+  if (over() > 0) { box.classList.add('long'); room(full); if (over() > 0) room(Math.max(Math.min(full, 200), Math.floor(full - over() / 1.02))); }
 }
 $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); picked = id && placeOf(id) ? id : null; checked(); };      // (a centre is never wrong: it names the face)
 $('yes').onclick = () => { if (entered) write(HAND, {}); begin(held(cube), entered ? 'hand' : 'photos', null, false, saved); };
@@ -290,7 +314,7 @@ async function library() {
   screen('library'); $('mineNone').hidden = !!all.length; $('mineHow').hidden = !all.length; $('mineLost').hidden = lasts || !!window.claude;
   $('mineList').replaceChildren(...all.map(c => {
     const box = document.createElement('div'); box.className = 'own';
-    box.append(row(c.name, T(c.line), () => begin(null, c.k.from, c.k)), symbol('M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5', `${T(c.saved ? 'Edit' : 'Name it')}: ${c.name}`, () => naming(box, c)), symbol('M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5', `${T('Delete')}: ${c.name}`, () => deleting(box, c))); return box;
+    box.append(row(c.name, T(c.line), () => begin(null, c.k.from, c.k)), symbol('M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5', `${T(c.saved ? 'Edit' : 'Name it')}: ${c.name}`, () => naming(box, c)), symbol(TRASH, `${T('Delete')}: ${c.name}`, () => deleting(box, c))); return box;
   }));
   pictures($('mineList'), all.map(c => c.cube));
 }

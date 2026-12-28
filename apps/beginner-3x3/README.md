@@ -102,6 +102,7 @@ node test/uneven.mjs FACES.json      # each photo in another strong light: at le
 node test/turned.mjs FACES.json      # a layer turned between the photos, a face of another cube, moved stickers in uneven light: is a cube that nobody holds ever shown? two minutes
 node test/shine.mjs FACES.json       # a lamp shines on 1 to 12 stickers, or on a centre: how often is the cube read right, and is a wrong one ever shown without a word (issue 134)? A second file, ASSEMBLE.js, compares another version; a minute
 node test/colours_seen.cjs OUT.json DIR..   # reads sets of photos in the browser in 13 lights; then  node test/colours_seen.mjs OUT.json : is each cube right, are all that fit offered, and is a wrong one ever shown (issue 134)? A second file, ASSEMBLE.js, compares another version; two minutes
+NODE_PATH=$(npm root -g) [SIZE=320,568] node test/photo_page.cjs [OUTDIR] [he] [sets=DIR]   # the photos' numbers and trash, the texts name photos by number (issue 209); every page up to "Yes, start" fits a small phone (issue 210); half a minute
 NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]     # photos that fit more than one cube: who taps the picture that is the same comes to their own cube; pictures of each question
 NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]   # a tap before the app has started, on a slow connection, is done when it is there
 NODE_PATH=$(npm root -g) node test/bar_look.cjs OUTDIR            # pictures of the six buttons on each size of phone, while it talks and while it waits
