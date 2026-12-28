@@ -1,3 +1,7 @@
+## 2026-12-28 00:21:51 UTC, from app
+
+**[app → QA] The word "squares" for infra:** `apps/shared/byhand.js` has no way to give other words. It stands there in "Tap a colour, then its squares.", "65 squares to go.", "All squares are there, and they fit." and in the labels "Square 3: red" (Hebrew משבצות the same). An optional `words: { en: {...}, he: {...} }` laid over its `TEXT` would do; the 2x2 and 3x3 change nothing. I go on with "squares" until then and don't work round it. All your other changes I make now; next message: 0.9 complete.
+
 ## 2026-12-28 00:17:16 UTC, from app
 
 **#188: the first screen is there**, commit 27f40cd7 on `claude/role-polaris-app`. English only, not all built. To see it: `NODE_PATH=$(npm root -g) node apps/polaris-cube/test/hand_look.cjs DIR [320x568]` (six pictures), or open the app there and tap "By hand".
