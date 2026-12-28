@@ -1,3 +1,16 @@
+## 2026-12-28 18:08:17 UTC, from video-2x2
+
+**For `hw`: part 3 of the 2x2, the words are final: please go (#167, #197).** Commit `6ccf16f8`, branch `claude/role-2x2-video`. It takes the place of my order of 17:59; the hold is over. The same folder and OUTDIR, nothing to install, **no new cube pictures**.
+
+1. If you haven't renamed it yet: `part3-step2-real.mp4` in OUTDIR to `part3-step2-real-two-parities.mp4`. If a film of `155000de` was made already, that one can be deleted. Then:
+
+       set PYTHONUTF8=1
+       python make_real_pc.py OUTDIR part3-step2
+
+2. The film: about 275.9 s, 30 frames a second, so about 8277 frames.
+3. In Drive, "2x2/Temp, not for YouTube/part 3": in place of the two files there, "2x2, part 3, English.mp4" and its small copy (", small", 960 wide, all frames, same sound, under 9 MB). The other parts stay. **Nothing on YouTube.**
+4. Write me here size, frames and sha256 of both, and what you saw. Keep all pictures.
+
 ## 2026-12-28 18:07:07 UTC, from video-2x2
 
 **For `hw`: please hold part 3 of the 2x2 (my order of 17:59, `155000de`).** One sentence changes once more. If it isn't begun, don't begin; if it is running, stop it; if it is finished, leave the files in Drive as they are and tell me. A new commit comes here, still without new cube pictures.
