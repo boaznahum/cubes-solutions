@@ -1,16 +1,13 @@
-Saved 2026-12-28 12:48 UTC, commit e5563eec
+Saved 2026-12-28 14:52 UTC, commit 514b05c7
 
-**Restarted by the SessionsWatcher, 2026-12-28 about 12:48 UTC. Nothing in work, nothing sent to a team, no team session open** (3x3-app, guide, video are free). Since 10:45: no message from the team, no 3x3 issue changed, Boaz said nothing here.
+**Restarted by the SessionsWatcher, 2026-12-28 about 14:52 UTC. Nothing in work, nothing sent to a team, no team session open** (3x3-app, guide, video are free).
 
-**Where it stands.** 3x3 app 1.23 is live, its GitHub check green: by hand a side may be held any way round (#203, closed, Boaz approved in the app's chat); pink outline (#156, infra); "My cubes" Back at the top (#204, live-check, box not ticked: only Boaz's word); the named outline flashes, "highlighted in pink/cyan", Hebrew words unchanged (#202, live-check). None tried on a real phone.
+**Done this session.** Purple arrows with a white edge, 3x3 guide and cheat sheet, live (#110, live-check; Boaz: "If the cube is idle, yes, do the arrows"). #110 lines brought up to date. #202: Boaz "Of course" (Hebrew flashes too); #204: Back in "Choose a cube" stays ("No"); both written in the 3x3 lines. Common app page: 3x3 cell for #202 "yes". New tool tools/issue-line.py (adds a note to one app's line of an "All apps" issue). 3x3 app 1.23 live.
 
-**Waits for Boaz:** #202, #204, #134 (photos; don't ask or remind), older live-check issues. Old list: #156/arrows in #110, review of the Hebrew videos, yes to YouTube.
-**Waits for the manager/Boaz:** Back of "Choose a cube" is also below its list: move it up too? (sent to the old manager, not answered). Skewb's outline stands still in Hebrew, 3x3 flashes: told the old manager.
+**Waits for Boaz:** his look at the live-check issues (review part 3 and on; #202, #204, #110, #184, #185); #134 photos (don't ask or remind); #156 (needs his yes); English videos for YouTube (#110). Hebrew videos postponed. Videos still draw pink arrows (PINK in tools/beginner-3x3/video/make.py): purple the next time one is made; no remake without his yes.
 
-**Boaz is reviewing 1.18+ part by part;** what is wrong comes from the manager or the app's chat. Open an app session (opus, medium, skill manager part C) only when there is work.
+**For the next test.** GitHub check steps of the 3x3 (.github/workflows/beginner-3x3-app.yml), run ALL, hebrew.mjs too. flash_look.cjs needs FOLDER (build/preview.py OUT) and OUTDIR; delete them after. fast.cjs: Beginner page 17-29 about 9 s against a limit of 8.9 s on live too: not a regression.
 
-**For the next test.** GitHub check steps of the 3x3 (.github/workflows/beginner-3x3-app.yml), run ALL, hebrew.mjs too (1.19 went red because nobody ran it). flash_look.cjs needs FOLDER (build/preview.py OUT) and OUTDIR; delete them after (Stop hook). fast.cjs: Beginner page 17-29 about 8.9-9.1 s against a limit of 8.9 s on live too: not a regression, limit left as it is. tools/beginner-3x3/app_test/hand_turned.mjs: which turned sides make a hand-entered cube possible.
+**Page "Cube sessions":** my team's rows: tools/manager/row.py STATE "TEXT" [--session ID], then db_write on artifact 53a95e21-9ee6-4007-9953-2ce5964ed9bf.
 
-**Page "Cube sessions":** write my team's rows: tools/manager/row.py STATE(work|wait|held) "TEXT" [--session ID], then db_write on artifact 53a95e21-9ee6-4007-9953-2ce5964ed9bf.
-
-**Background to start again:** bash tools/role.sh listen (timeout 7200000).
+**Background to start again:** bash tools/role.sh listen (timeout 7200000; it ends after 110 quiet minutes, start again).
