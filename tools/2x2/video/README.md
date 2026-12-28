@@ -26,6 +26,12 @@ Still to do: the Hebrew voice (`hebrew.txt` is a draft that nobody has gone over
 3. `python3 make.py SCRIPT`: the drawn video with the voice.
 4. After the yes: `realistic.py`, then `make.py SCRIPT --real CUBES_DIR --half`; on Boaz's computer `make_real_pc.py` does both.
 
+**The realistic film without Boaz's computer,** in a cloud session, free (tried 2026-12-28: `pip install bpy` works with Python 3.13; 4 processors drew a picture in about 5.6 s, so the 701 of part 3 take a bit more than an hour; stopped after about 45, because the computer at home was back and has them all). In the background; a stopped run goes on where it was:
+
+    for i in 0 1 2 3; do python3 realistic.py part3-step2.txt CUBES_DIR $i/4 --half & done; wait
+    python3 realistic.py part3-step2.txt CUBES_DIR --half          # what is left over
+    python3 make.py part3-step2.txt --real CUBES_DIR --half --old-sound
+
 Needs `pip install pillow numpy`, `ffmpeg`, `bpy` for the realistic cube, and `scikit-image` only for `nets.py`. The voice and the letters are the 3x3's own files, not copies.
 
 The commands of a script are the 3x3's. Different here:
