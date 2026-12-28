@@ -53,9 +53,9 @@ ROWS = {
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("work", "#203 is in the bandaged app too: being fixed as 2.18.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
+        ("held", "#204 goes live after the shared code (#156). #203 is fixed (2.18).", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("work", "#203: fixing By hand, as 2.18.", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
+        ("held", "#204 is built (2.20); it goes live after the shared code (#156).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
@@ -70,7 +70,7 @@ OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "work", "The pink outline with white edges for all apps, with new voice clips. Bandaged 5x5 almost tested; 3x3 and Polaris still running. Not on the site yet.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
+    ("Shared code", "work", "The pink outline with white edges for all apps, with new voice clips. The last Polaris test is running; it goes to the site after it.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
@@ -130,7 +130,7 @@ DO = {"session_01YRgLpZfixFfH9oCMXrSeAr": ("2x2 videos: are the four films good 
       ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {f"session_{i}": "infra" for i in ("01YRgLpZmDrKU6U6nFtu7dNd", "01YRgLpaRdAB5mb1PoZBSozS", "01YRgLpZHZxWgRyiaSHQBLEf", "01YRgLpbyTN3P1tJMoMyefgU", "01YRgLpbnEgqFh9Bd6pHyEnE", "01YRgLpZgHgmKCw8TV3vg1Ae", "01YRgLpZJhArAweRQQxstCnW")}
+BY = {f"session_{i}": "infra" for i in ("01YRgLpZmDrKU6U6nFtu7dNd", "01YRgLpaRdAB5mb1PoZBSozS", "01YRgLpZHZxWgRyiaSHQBLEf", "01YRgLpbyTN3P1tJMoMyefgU", "01YRgLpbnEgqFh9Bd6pHyEnE", "01YRgLpZgHgmKCw8TV3vg1Ae", "01YRgLpZJhArAweRQQxstCnW", "01YRgLpYkPUD5tJtjWhxBHFq", "01YRgLpZYNCYjDJ754N94ixx")}
 
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json
