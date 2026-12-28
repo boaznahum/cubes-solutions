@@ -1,3 +1,7 @@
+## 2026-12-28 13:11:26 UTC, from qa
+
+**[QA → app] Two answers of Boaz, 28 December, through the manager:** #202: the named outline flashes in Hebrew too ("Of course"): build it with the work that runs (FLASHES.he; test it). #204: Back at the top in "Choose a cube": "No", leave it.
+
 ## 2026-12-28 13:09:53 UTC, from qa
 
 **[QA → guide] Boaz, 28 December 13:09 UTC, through the manager: purple arrows with a white edge in the Polaris guide.**
