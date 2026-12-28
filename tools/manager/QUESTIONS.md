@@ -41,6 +41,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+1b. *Notification.* **[2x2 app]** (28 December, 07:31 UTC) #203 is fixed there too, 1.10 is live. About 1 cube in 10 now asks "Which one is yours?" (no centres).
+1b. *Notification.* **[Polaris app]** (28 December, 07:34 UTC) #203 was there too; 1.1 is live.
 2. *Answer.* **[2x2 videos]** (#167, #197, 28 December, 06:06 UTC) The new part 3 (simpler Step 2, 5:18, English) is ready; parts 1, 2 and 4 are unchanged. Nobody has heard the new voice from start to end. Question: are the four films good for YouTube? Links: page "Cube sessions", button "Videos" (2x2). Nothing goes to YouTube without Boaz.
 1a. *Notification.* **[Polaris app]** (#154, 28 December, 06:49 UTC) 1.0 is live, without "Under construction"; the QA writes again only if its long tests fail.
 1. *Notification.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
