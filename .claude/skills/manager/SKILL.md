@@ -5,6 +5,8 @@ description: Give this session its role, start a role again after a clear or in 
 
 # The roles of the sessions
 
+**First of all: pull main** (`rules/all-roles.md`, "First pull main"): `git fetch origin main && git merge --no-edit origin/main`, then read this skill again if it changed.
+
 Boaz, 2026-12-27: sessions are known by a **role id**, not by a branch, and Boaz remembers no ids: **you ask, with buttons.** The tool is `tools/role.sh` (its first lines explain it). Rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube".
 
 First: `bash tools/role.sh who` (nothing printed = this session has no role yet) and `bash tools/role.sh list`.

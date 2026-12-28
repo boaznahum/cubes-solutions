@@ -1,0 +1,4 @@
+// After a push: which version the site shows, and its four newest release notes with their height at 320 px (27 = one line, 53 = two), English and Hebrew.
+//   NODE_PATH=$(npm root -g) node tools/beginner-3x3/app_test/notes_live.cjs [ADDRESS]
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const l of ['en','he']){const p=await b.newPage({viewport:{width:320,height:568}});const e=[];p.on('pageerror',x=>e.push(x.message));await p.goto((process.argv[2]||'https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3')+'/');await p.waitForSelector('#menuBtn');if(l==='he')await p.click('#lang');await p.waitForTimeout(1500);await p.click('#menuBtn');await p.click('#menu [data-part=notes]');await p.waitForTimeout(300);
+console.log(l,await p.textContent('#version'),await p.$$eval('#menu li span',s=>s.slice(0,4).map(x=>x.textContent+' h'+Math.round(x.getBoundingClientRect().height))),'errors',e);}await b.close()})()
