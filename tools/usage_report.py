@@ -8,11 +8,12 @@ record on disk, so no number is typed again.
     python3 tools/usage_report.py start current          # or: 5h, 2d, or FROM TO ("2026-12-28 07:20" "2026-12-28 12:20")
     python3 tools/usage_report.py todo                   # which tool calls are still missing; repeat until "nothing"
     python3 tools/usage_report.py report                 # the tables, in Markdown
+    python3 tools/usage_report.py report --html FILE     # the same, and a page for the phone in FILE
 
 Times without an offset are in --tz (default Asia/Jerusalem). "current" is the running 5-hour limit window.
 A session that began inside the window is counted by its own total; an older one, turn by turn.
 """
-import argparse, glob, json, os, re, sys
+import argparse, glob, html, json, os, re, sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -198,7 +199,57 @@ def classify(title):
     return cube, role
 
 
-def report(state, tz):
+PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Token use</title>
+<meta name="claude:search" content="Token use and estimated cost of Claude Code sessions in one time window: a total, a bar for each project group, and a table by job. A report page made for reading on a phone.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#fcfcfb;--ink:#0b0b0b;--muted:#52514e;--line:#e4e3df;--bar:#2a78d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a1a19;--ink:#fff;--muted:#c3c2b7;--line:#383835;--bar:#3987e5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1a19;--ink:#fff;--muted:#c3c2b7;--line:#383835;--bar:#3987e5}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:36rem;margin:0 auto;padding:1.25rem 1rem 2rem}
+h1{font-size:1.1rem;margin:0}h2{font-size:1rem;margin:2rem 0 .5rem}p{color:var(--muted);margin:.25rem 0}
+.hero{font-size:2.6rem;font-weight:650;margin:1rem 0 0;color:var(--ink)}
+.row{margin:.9rem 0}.label{display:flex;justify-content:space-between;gap:1rem}.label span:last-child{color:var(--muted);white-space:nowrap}
+.bar{height:10px;border-radius:0 4px 4px 0;background:var(--bar);margin-top:.3rem;min-width:2px}
+.jobs{font-size:.85rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.4rem 0 .4rem .5rem;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{color:var(--muted);font-weight:500}
+.note{font-size:.85rem;margin-top:1.5rem}
+</style></head><body><main>
+"""
+
+
+def job(role):
+    return "QA" if role == "qa" else role
+
+
+def page(path, window_text, as_of, total, groups, notes):
+    """groups: [(cube, [sessions, tokens, cost] of the cube, [(role, [tokens, cost, sessions])])]"""
+    e = html.escape
+    most = max((g[1][0] for g in groups), default=1)
+    out = [PAGE, f"<h1>Token use</h1><p>{e(window_text)}</p><p>Counted at {e(as_of)}</p>",
+           f'<p class="hero">{total[0] / 1e6:.1f} M</p><p>tokens · est. ${total[1]:.2f} · {total[2]} sessions</p><h2>By cube</h2>']
+    for cube, (tokens, cost, _), jobs in groups:
+        parts = " · ".join(f"{job(r)} {v[0] / 1e6:.1f}" for r, v in jobs)
+        out.append(f'<div class="row"><div class="label"><span>{e(cube)}</span><span>{tokens / 1e6:.1f} M · ${cost:.2f}</span></div>'
+                   f'<div class="bar" style="width:{100 * tokens / most:.1f}%"></div><div class="jobs">{e(parts)}</div></div>')
+    out.append("<h2>By job</h2><table><tr><th>Job</th><th>Sessions</th><th>M tokens</th><th>Est. $</th></tr>")
+    by_job = {}
+    for cube, sub, jobs in groups:
+        for name, v in jobs or [(cube, sub)]:
+            row = by_job.setdefault(job(name), [0, 0.0, 0])
+            by_job[job(name)] = [row[n] + v[n] for n in range(3)]
+    for name, v in sorted(by_job.items(), key=lambda x: -x[1][0]):
+        out.append(f"<tr><td>{e(name)}</td><td>{v[2]}</td><td>{v[0] / 1e6:.1f}</td><td>{v[1]:.2f}</td></tr>")
+    out.append("</table>" + "".join(f'<p class="note">{e(n)}</p>' for n in notes) + "</main></body></html>\n")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("".join(out))
+
+
+def report(state, tz, html_path=None):
     sessions, pages, _, limit_end = collect(state)
     span = window(state, limit_end)
     missing = todo(state)
@@ -225,26 +276,29 @@ def report(state, tz):
     print(f"**Total: {total[0] / 1e6:.1f} M tokens, est. ${total[1]:.2f}, {total[2]} sessions**\n")
     print("| Cube, job | Sessions | M tokens | Est. $ |\n|---|---:|---:|---:|")
     cubes = sorted({c for c, _ in table}, key=lambda c: -sum(v[0] for k, v in table.items() if k[0] == c))
+    groups = []
     for cube in cubes:
         rows = sorted(((r, v) for (c, r), v in table.items() if c == cube),
                       key=lambda x: ROLES.index(x[0]) if x[0] in ROLES else 0)
-        if rows[0][0] == "":  # manager, infra, video server: one line
-            v = rows[0][1]
-            print(f"| **{cube}** | {v[2]} | **{v[0] / 1e6:.1f}** | **{v[1]:.2f}** |")
-            continue
         sub = [sum(v[n] for _, v in rows) for n in range(3)]
+        jobs = [] if cube == "Other" or rows[0][0] == "" else rows  # manager, infra, video server: one line
+        groups.append((cube, sub, jobs))
         print(f"| **{cube}** | {sub[2]} | **{sub[0] / 1e6:.1f}** | **{sub[1]:.2f}** |")
-        for role, v in rows:
-            if cube == "Other":
-                continue
-            print(f"| {cube} {'QA' if role == 'qa' else role} | {v[2]} | {v[0] / 1e6:.1f} | {v[1]:.2f} |")
+        for role, v in jobs:
+            print(f"| {cube} {job(role)} | {v[2]} | {v[0] / 1e6:.1f} | {v[1]:.2f} |")
+    notes = []
     if unknown:
-        print("\nNo token count: " + ", ".join(sorted(unknown)))
+        notes.append("No token count: " + ", ".join(sorted(unknown)))
     if empty:
-        print("\nActive in the window, but no tokens recorded: " + ", ".join(sorted(empty)))
+        notes.append("Active in the window, but no tokens recorded: " + ", ".join(sorted(empty)))
     if missing:
-        print(f"\n**Not complete:** {len(missing)} tool calls are still missing (run todo).")
-    print("\nCost is the system's estimate, not a bill. A turn still running in an older session is not in yet.")
+        notes.append(f"Not complete: {len(missing)} tool calls are still missing (run todo).")
+    notes.append("Cost is the system's estimate, not a bill. A turn still running in an older session is not in yet.")
+    for note in notes:
+        print("\n" + note)
+    if html_path:
+        as_of = when(state["since"]).astimezone(tz).strftime("%d %b %H:%M")
+        page(html_path, f"{local[0]} to {local[1]} ({tz.key})", as_of, total, groups, notes)
 
 
 def main():
@@ -252,6 +306,7 @@ def main():
     p.add_argument("command", choices=["start", "todo", "report"])
     p.add_argument("window", nargs="*", help="current | 5h | 2d | FROM TO")
     p.add_argument("--tz", default="Asia/Jerusalem")
+    p.add_argument("--html", help="with report: also write a page to this file")
     a = p.parse_args()
     tz = ZoneInfo(a.tz)
     if a.command == "start":
@@ -276,7 +331,7 @@ def main():
         if len(left) > 20:
             print(f"... and {len(left) - 20} more")
     else:
-        report(state, ZoneInfo(state["tz"]))
+        report(state, ZoneInfo(state["tz"]), a.html)
 
 
 if __name__ == "__main__":
