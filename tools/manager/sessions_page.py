@@ -53,9 +53,9 @@ ROWS = {
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("work", "The shared code is live (bandaged 2.19); #204 goes next.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
+        ("wait", "#204 is live (bandaged 2.20); #202 not built yet.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("work", "Pushing #204.", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
+        ("wait", "#204 is live (2.20).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
