@@ -1,0 +1,247 @@
+# Part 2: step 1, slowly. Edit, then run:  python3 make.py part2-step1-v2.txt
+# The guide's white cross of today (2026-12-26): the top turns to the edge and back; no turns of the middle layer, none at the back.
+# do = these moves, written under the cube.  picture cross-side-1 white blue = the guide's picture beside the cube; it stops if
+# our white-blue edge doesn't lie as in the picture.  The same solve as the story's (solve-v2.txt, line 1).
+# shadows back = the hidden face beside the cube, seen through it, wherever the edge has a side that we don't see.
+# All commands: README.md
+
+voice Umbriel
+solve solve-v2.txt
+
+title Step 1: the white cross
+show solve
+text Step 1, slowly. We start from the same scramble.
+wait 2
+
+title How we write the turns
+show solved
+speed 1.2
+text F is the front face. F turns it clockwise.|With a mark, it turns the other way.
+do F F'
+text With a 2, it makes half a turn.
+do F2 F2
+text R is the right face, L is the left one,|U is up, and D is down.
+do R R' L L' U U' D D'
+text y turns the whole cube.|The right face comes to the front.
+do y y'
+
+title Step 1: the white cross
+show solve
+text White centre on top.
+wait 1
+text Goal: a white cross on top.|The side of each white edge matches its centre.
+goal 1 step1 5 keep
+text On the right, grey doesn't matter yet.|On the left is the real cube. The four white edges have a pink outline.
+wait 1
+goal off
+text We bring the four white edges to the top, one at a time.
+wait 1
+
+title White and blue
+text First the white and blue edge.|Turn the whole cube, until the blue centre is in front.
+do y2
+text Its place is at the top, in front.
+wait 0.5
+text Here is the edge: in the second layer, in front, on the right.
+outline white blue
+wait 1
+
+title In front, white on the side
+picture cross-side-1 white blue
+text White is on the right side,|and blue already matches the front.
+wait 1.5
+text So one turn brings it up.
+do F'
+text White and blue is in place.
+wait 1
+picture off
+
+title White and red
+text Next, white and red. Turn the whole cube:|red in front.
+do y'
+text The edge is on the right again.|But now white is in front.
+outline white red
+wait 1.5
+
+title In front, white in front
+picture cross-front-1 white red
+text Now one turn is not enough.|First turn the top, so that the place comes to the edge.
+do U'
+text Put the edge in.
+do R
+text And turn the top back.
+do U
+text White and red is in place,|and white and blue is home again.
+wait 1
+text This is the idea of the whole step:|the place comes to the edge, the edge goes in, the top goes back.
+wait 1.5
+picture off
+
+title White and green
+text Next, white and green. Green in front.
+do y'
+text The edge is in the second layer, on the right face, at the back.
+outline white green
+wait 1
+shadows back
+text The face that floats beside the cube is its back,|as if we could look through the cube.
+outline white green
+wait 1.5
+
+title At the back, white at the back
+picture cross-back-1 white green
+text Green is on the right face,|and white is at the back.
+wait 1.5
+text The same idea: the top to the edge, the edge in, the top back.|Only the right face turns the other way.
+do U' R' U
+text Three edges are in place.
+wait 1
+picture off
+shadows off
+
+title White and orange
+text The last one: white and orange. Orange in front.
+do y'
+text It is at the bottom, on the left.|Now the bottom face floats under the cube.
+shadows bottom
+outline white orange
+wait 1.5
+text Turn the bottom, until the edge is under its place.
+outline white orange
+do D
+
+title At the bottom, white facing down
+picture cross-bottom-1 white orange
+text Orange is in front, and white faces down.
+wait 1.5
+text Half a turn brings it up.
+do F2
+text All four are in place.
+wait 1
+picture off
+shadows off
+
+title The white cross is done
+colour step1
+text The white cross is done.|Check each side: turn the whole cube.
+wait 1
+do y y y y
+text Each edge matches its centre.
+wait 1
+
+title The other cases
+colour all
+text Your cube will also show you other cases.|We look at them one by one, on this cube.
+wait 1
+
+title At the bottom, white in front
+show solve_step1 U' R' U F
+shadows bottom
+picture cross-bottom-2 white orange
+text The edge is under its place,|but white is in front.
+wait 1.5
+text Half a turn would bring it up the wrong way round.|So first turn the front: the edge goes to the right.
+do F'
+text White is in front. We know this case.
+wait 0.5
+text The top to the edge, the edge in, the top back.
+do U' R U
+picture off
+shadows off
+
+title At the back, white on the side
+show solve_step1 y U2 R' U2 y'
+shadows back
+picture cross-back-2 white orange
+text At the back again, but now white is on the right face.
+wait 1.5
+text Turn the whole cube, so that the edge comes to the front.
+do y
+text Its place is on the other side now.|So the top makes half a turn, there and back.
+do U2 R U2
+text And turn the cube back.
+do y'
+text In place.
+wait 1
+picture off
+shadows off
+
+title On the left, white on the side
+show solve_step1 F'
+shadows left
+text On the left everything is the same, in the mirror.
+meanwhile picture cross-side-2 white orange
+wait 1
+text Here white is on the left side, and orange matches the front.|One turn, clockwise.
+do F
+picture off
+
+title On the left, white in front
+show solve_step1 U L U'
+picture cross-front-2 white orange
+text On the left, with white in front.
+wait 1
+text The top to the edge, the edge in, the top back.
+do U L' U'
+picture off
+
+title On the left, at the back
+show solve_step1 U L' U'
+text Not in front, not on the right, not at the bottom?|Then the edge is on the left, at the back.
+meanwhile shadows off
+shadows left back
+outline white orange
+wait 1.5
+text Here white is at the back.
+outline white orange
+wait 1
+text The top to the edge, the edge in, the top back.
+outline white orange
+do U L U'
+show solve_step1 y' U2 L U2 y
+text And here white is on the left side.
+outline white orange
+wait 1
+text Turn the whole cube, so that the left face comes to the front.
+outline white orange
+do y'
+text Then half a turn of the top, there and back.
+outline white orange
+do U2 L' U2
+text And turn the cube back.
+outline white orange
+do y
+shadows off
+
+title On top, but in the wrong place
+show solve_step1 U' R' U2 R U'
+shadows back
+text This edge is on top, but at the back. That is not its place.
+meanwhile picture cross-top-1 white orange
+wait 1.5
+text Take it down first. Turn the top, until the edge is on the right.
+do U
+text The right face takes it down, and the top goes back.
+meanwhile shadows off
+do R' U'
+text Now it is at the front right, with white in front.|You know the moves.
+do U' R U
+picture off
+
+title On top, but turned the wrong way
+show solve_step1 F U' R U
+picture cross-top-2 white orange
+text This one is in its place, but white is in front.
+wait 1.5
+text The same: the edge to the right, down, and the top back.
+do U' R' U
+text Now white is on the side. One turn.
+do F'
+text In place.
+wait 1
+picture off
+
+title Step 1 is done
+colour step1
+text The white cross is done.|Next, step 2: the white corners.
+wait 3

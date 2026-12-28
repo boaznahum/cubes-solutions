@@ -20,7 +20,7 @@ S = 150                                    # drawing units per cubie in the chec
 
 
 def flat(key, px=realistic.SIZE):
-    s = px / realistic.VIEW / 1.5 ** 0.5
+    s = px / realistic.view(key)[0] / 1.5 ** 0.5
     im = Image.new("RGB", (px, px), "#969ca6")
     K.draw_flat(ImageDraw.Draw(im), key, px / 2, px / 2, s)
     return im
@@ -32,26 +32,29 @@ def turns():
     for mv in names:
         ax, layers, q = K.turn_of(mv)
         stickers, _, _ = K.cube_key(st, "all")
-        done = (stickers, mv, 1.0)          # drawn as a turn that has just ended
-        diff = ImageChops.difference(flat(done).resize((240, 240)), flat(K.cube_key(M.move(st, mv), "all")).resize((240, 240)))
-        if max(hi for _, hi in diff.getextrema()) > 40:
-            sys.exit(f"{mv}: the end of the turn is not the cube after it")
-    print(f"ok  {len(names)} turns end as the cube after them")
+        for faces in ((), ("back",), ("bottom",), ("left", "back"), ("left", "back", "bottom")):
+            done = (stickers, mv, 1.0) + (((faces, K.FAR),) if faces else ())         # drawn as a turn that has just ended
+            after = K.cube_key(M.move(st, mv), "all", faces=faces, far=K.FAR)
+            diff = ImageChops.difference(flat(done).resize((100, 100)), flat(after).resize((100, 100)))
+            if max(hi for _, hi in diff.getextrema()) > 40:
+                sys.exit(f"{mv} {faces}: the end of the turn is not the cube after it")
+    print(f"ok  {len(names)} turns end as the cube after them, without and with shadow faces")
 
 
 def real(sheet):
-    R = realistic.blender()
+    stage = realistic.Stage(K)
     st1, st6 = K.start("solve_step1"), K.start("solve_step5")
     corner = {(1, 1, 1), (-1, 1, 1)}
     keys = [K.cube_key(K.start("solve"), "all", "F", 0.35), K.cube_key(st1, "step2", "R'", 0.5, {(1, -1, 1), (1, -1, -1)}),
-            K.cube_key(st6, "all", new=corner), K.cube_key(st1, "step1", "U2", 0.3)]
+            K.cube_key(st6, "all", new=corner), K.cube_key(st1, "step1", "U2", 0.3),
+            K.cube_key(K.start("solve_step1 U R U'"), "all", "R'", 0.4, {(1, -1, 0)}, ("back",), K.FAR),
+            K.cube_key(st1, "all", "y", 0.0, set(M.PIECES) - K.WHITE - K.CENTRES, ("left", "back", "bottom"), K.FAR)]
     out, bad = Image.new("RGB", (700 * len(keys), 1400)), 0
     for i, key in enumerate(keys):
         t = time.time()
-        realistic.scene(R, K, *key[:2])(key[2])
         path = os.path.join(tempfile.gettempdir(), "check-real.png")
-        realistic.draw(path)
-        im = Image.open(path).convert("RGBA")
+        stage.draw(key, path)
+        im, view = Image.open(path).convert("RGBA").resize((700, 700), Image.LANCZOS), realistic.view(key)[0]
         os.remove(path)
         pic = Image.new("RGB", im.size, "#969ca6")
         pic.paste(im, (0, 0), im)
@@ -62,11 +65,14 @@ def real(sheet):
         n_ok = 0
         for p, n, colour, _ in key[0]:       # the colour in the middle of every sticker the drawing shows there
             a = q * 3.14159265 / 2 * key[2] if p[ax] in layers else 0
-            if sum(K.spin(n, ax, a)) < 0.5:          # seen nearly edge-on: too dull to tell the colour
+            m = K.spin(n, ax, a)
+            far = K.float_out(m, *key[3]) if len(key) > 3 else 0
+            if abs(sum(m)) < 0.5 or sum(m) < 0 and far < 0.6 * K.FAR:       # seen nearly edge-on, or still fading in
                 continue
-            x, y = K.on_screen(K.spin([c + 0.5 * k for c, k in zip(p, n)], ax, a), 350, 350, 700 / realistic.VIEW / 1.5 ** 0.5)
+            at = [c + far * k for c, k in zip(K.spin([c + 0.5 * k for c, k in zip(p, n)], ax, a), m)]
+            x, y = K.on_screen(at, 350, 350, 700 / view / 1.5 ** 0.5)
             mine, got = want.getpixel((round(x), round(y))), pic.getpixel((round(x), round(y)))
-            names = {**{c: tuple(int(h[j:j + 2], 16) for j in (1, 3, 5)) for c, h in K.HEX.items()}, None: (169, 167, 160)}
+            names = {c: tuple(int(h[j:j + 2], 16) for j in (1, 3, 5)) for c, h in K.HEX.items()}
             near = lambda rgb: min(names, key=lambda c: sum((u - v) ** 2 for u, v in zip(names[c], rgb)))  # noqa: E731
             if near(mine) != colour:         # hidden behind another layer
                 continue

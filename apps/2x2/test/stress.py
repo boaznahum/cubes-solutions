@@ -71,21 +71,31 @@ def referee(step, was, now, hit, ready, again):
         return "" if at == "UFR" and see(now, at, "U") == "white" and see(now, at, "F") == see(now, "UFL", "F") else "the corner is not in its place"
     if step == "places" and not layer(now, "D", LOW, "white"):
         return "the first layer is broken"
-    if case == "places-none":
-        if any(len(in_place(M.run(u, was))) in (1, 4) for u in ("", "U", "U2", "U'")):
-            return "a turn of the top was enough"
-        return "" if any(len(in_place(M.run(u, now))) in (1, 4) for u in ("", "U", "U2", "U'")) else "still never exactly one"
-    if case == "places":
-        n = len(in_place(now))                                  # once or twice; the second time all four must be home
+    before, after = in_place(was), in_place(now)
+    if case == "places":                                        # one is in its place, at the front right; the other three go round, once or twice
+        if before != ["UFR"]:
+            return "not one corner in its place, at the front right"
         if any(M.colours(now, P(b)) != M.colours(was, P(a)) for a, b in (("UFL", "UBR"), ("UBR", "UBL"), ("UBL", "UFL"))):
             return "the three corners did not go anticlockwise"
-        return "" if "UFR" in in_place(now) and (n == 4 or not again) else "the corners are not in their places"
+        return "" if len(after) == 4 or after == ["UFR"] and not again else "the corners are not in their places"
+    if case.startswith("places-"):
+        wrong, across = set(TOP) - set(before), set(before) in ({"UFR", "UBL"}, {"UFL", "UBR"})
+        if len(before) != 2:
+            return "not two corners in their places"
+        if case == "places-swap" and not across:
+            return "" if wrong == {"UFL", "UFR"} and len(after) == 4 else "the two swapped ones were not in front, or are not swapped back"
+        if case == "places-swap":                               # from any side; after it a turn of the top brings two side by side
+            return "" if any(len(in_place(M.run(u, now))) == 2 for u in ("", "U", "U2", "U'")) else "no two corners after it"
+        if case == "places-parity":                             # the front right one stays, the two at the left change places; then all are right, or only that one
+            if "UFR" not in before or any(M.colours(now, P(b)) != M.colours(was, P(a)) for a, b in (("UFR", "UFR"), ("UBR", "UBR"), ("UFL", "UBL"), ("UBL", "UFL"))):
+                return "no corner in its place at the front right, or not the two at the left were swapped"
+            return "" if len(after) == 4 or after == ["UFR"] else "still parity after it"
     if case == "twist":
         return "" if see(now, "UFR", "U") == "yellow" and all(was[P(k)] == now[P(k)] for k in TOP[1:]) else "not only this corner turned"
     return "an unknown case: " + case
 
 
-def purpose(step, now, hit, ready):
+def purpose(step, now, hit, ready, way):
     """The cube or a layer was turned to bring something somewhere: is it there now? What is wrong, or ''."""
     piece = frozenset(FULL[c] for c in hit.get("piece", ""))
     at = next((k for k in TOP + LOW if M.colours(now, P(k)) == piece), None)
@@ -98,7 +108,9 @@ def purpose(step, now, hit, ready):
     if step == "next":
         return "" if M.colours(now, P("UFL")) in ready and M.colours(now, P("UFR")) not in ready else "not a done corner at the front left and an open place beside it"
     if step == "places" and hit["do"] == "hold":
-        return "" if hit.get("over") or in_place(now) == ["UFR"] else "the corner in its place is not at the front right"
+        return "" if hit.get("over") or ("UFR" in in_place(now) if way == "beginner" else set(in_place(now)) == {"UBR", "UBL"}) else "held the wrong way"
+    if step == "places" and way == "beginner":
+        return "" if in_place(now) else "no corner is in its place after the turn of the top"
     if step == "twist":
         return "" if (see(now, "UFR", "F") == see(now, "DFR", "F") if hit.get("last") else see(now, "UFR", "U") != "yellow") else "the top was turned to the wrong place"
     return ""
@@ -108,23 +120,23 @@ class Solution:
     def __init__(self, page, app):
         self.p = subprocess.Popen(["node", os.path.join(app, "test", "ask.mjs"), page], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
 
-    def ask(self, step, st, mine):
-        self.p.stdin.write(json.dumps({"step": step, "squares": squares(st), "mine": mine}) + "\n")
+    def ask(self, step, st, mine, way):
+        self.p.stdin.write(json.dumps({"step": step, "squares": squares(st), "mine": mine, "way": way}) + "\n")
         self.p.stdin.flush()
         return json.loads(self.p.stdout.readline())
 
 
-def solve(bot, st):
+def solve(bot, st, way):
     """-> (end, the cases that were played, number of turns)"""
     used, turns, asked = [], 0, 0
     for step in STEPS:
-        mine, rounds, none, ready = None, 0, 0, set()
+        mine, rounds, others, ready = None, 0, 0, set()
         if step == "next":
             ready = {M.colours(st, P("UFL"))}
             own = M.Solver(st)                                  # the guide's own way, from the same first corner
             own.white_layer(M.colours(st, P("UFL")))
         while True:
-            hit, asked = bot.ask(step, st, mine), asked + 1
+            hit, asked = bot.ask(step, st, mine, way), asked + 1
             if asked > 100:
                 return f"{step}: in a circle", used, turns
             if hit["do"] == "none":
@@ -147,7 +159,7 @@ def solve(bot, st):
             if hit["do"] != "hold":
                 turns += len(moves)
             if hit["do"] != "case":
-                bad = purpose(step, now, hit, ready)
+                bad = purpose(step, now, hit, ready, way)
                 if bad:
                     return f"{step}: {bad}", used, turns
             if hit["do"] == "case":
@@ -157,8 +169,8 @@ def solve(bot, st):
                 if bad:
                     return f"{step}: {r['case']}: {bad}", used, turns
                 rounds = rounds + 1 if r["case"] == "places" else 0
-                none += r["case"] == "places-none"
-                if rounds > 2 or none > 1:
+                others += r["case"].startswith("places-")
+                if rounds > 2 or others > (2 if way == "advanced" else 1):
                     return "places: played too often", used, turns
             st = now
         if not done(step, st):
@@ -168,24 +180,24 @@ def solve(bot, st):
     return "finished", used, turns
 
 
-BOT = {}
+BOT, WAYS = {}, ("beginner", "advanced")                          # every cube both ways
 
 
 def job(a):
-    page, app, seed, i = a
+    page, app, seed, i, way = a
     if (page, app) not in BOT:
         BOT[page, app] = Solution(page, app)
     rng = random.Random(f"{seed}:{i}")
     st = M.run(" ".join(rng.choice("UDLRFB") + rng.choice(["", "'", "2"]) for _ in range(rng.choice((2, 5, 25)) if i % 5 == 0 else 25)))
     try:
-        return i, *solve(BOT[page, app], st)
+        return i, *solve(BOT[page, app], st, way)
     except (json.JSONDecodeError, BrokenPipeError):             # the page can't be read: the app says so too
         del BOT[page, app]
         return i, "the page can't be read", [], 0
 
 
 def run(pool, page, seed, n, app=APP):
-    return pool.map(job, [(page, app, seed, i) for i in range(n)], chunksize=5)
+    return pool.map(job, [(page, app, seed, i, way) for i in range(n) for way in WAYS], chunksize=5)
 
 
 def put(a, b):
@@ -207,10 +219,13 @@ SPOILS = [                                                      # the page: (wha
     ("step 1: white facing down, D the wrong way", put("R' D2 R D</code>", "R' D2 R D'</code>")),
     ("step 1: taken down with R instead of R'", put("R' D' R</code>", "R D' R'</code>")),
     ("step 1: not taken down at all", put(' data-case="corner-out" data-at="UFR"', "")),
-    ("step 2: a wrong turn", put('data-at="UFR">U R U\' L\' U R\' U\' L', 'data-at="UFR">U R U\' L\' U R\' U L')),
-    ("step 2: the sequence backwards", put('data-at="UFR">U R U\' L\' U R\' U\' L', 'data-at="UFR">L\' U R U\' L U R\' U\'')),
-    ("step 2: a wrong turn when none is alone", put('data-case="places-none">U R U\' L\' U R\' U\' L', 'data-case="places-none">U R U\' L\' U R\' U L')),
-    ("step 2: only U when none is alone", put('data-case="places-none">U R U\' L\' U R\' U\' L', 'data-case="places-none">U')),
+    ("step 2: a wrong turn", put('data-case="places" data-at="UFR">U R U\' L\' U R\' U\' L', 'data-case="places" data-at="UFR">U R U\' L\' U R\' U L')),
+    ("step 2: the sequence backwards", put('data-case="places" data-at="UFR">U R U\' L\' U R\' U\' L', 'data-case="places" data-at="UFR">L\' U R U\' L U R\' U\'')),
+    ("step 2, parity: U between, not U2", put('data-case="places-parity" data-at="UFR">U R U\' L\' U R\' U\' L U2', 'data-case="places-parity" data-at="UFR">U R U\' L\' U R\' U\' L U')),
+    ("step 2, parity: the last turn gone", put("U R U' L' U R' U' L U'</code>", "U R U' L' U R' U' L</code>")),
+    ("step 2, parity: its mark gone", put(' data-case="places-parity" data-at="UFR"', "")),
+    ("advanced: a wrong turn", put('data-case="places-swap">R\' F R\' B2', 'data-case="places-swap">R\' F R\' B')),
+    ("advanced: the last turn gone", put('data-case="places-swap">R\' F R\' B2 R F\' R\' B2 R2 U\'', 'data-case="places-swap">R\' F R\' B2 R F\' R\' B2 R2')),
     ("step 3: yellow in front only once", put(' data-times="2"', "")),
     ("step 3: right and in front mixed up", swapped('data-shows="yellow R"', 'data-shows="yellow F" ')),
     ("step 3: a move left out", lambda s: s.replace('data-shows="yellow R">(R\' D\' R D)', 'data-shows="yellow R">(R\' D\' R)')),
@@ -221,8 +236,12 @@ ENGINE = [                                                      # the solution i
     ("1b: any other white corner is next", put("p.includes('W') && p.includes(front)", "p.includes('W')")),
     ("1b: after taking down, any done corner at the front left", put("&& !done.includes(name(p))), about", "), about")),
     ("1b: D the wrong way", put("(layer, layer === 'D' ? 4 - n : n)", "(layer, n)")),
-    ("2: a corner with one colour the same counts", put("name(at).replace('Y', '') === name(LOW[k]).replace('W', '')", "[...name(at)].some(c => name(LOW[k]).includes(c))")),
-    ("2: two in their places is a stop", put("right.length === 1", "right.length === 1 || right.length === 2")),
+    ("2: a corner with one colour the same counts", put("name(up).replace('Y', '') === name(low).replace('W', '')", "[...name(up)].some(c => name(low).includes(c))")),
+    ("2: two side by side, held a quarter turn wrong, advanced", put("(k + 3) % 4;", "k;")),
+    ("2: one corner, held a quarter turn wrong, beginner", put("hold(TOP.indexOf(one)", "hold(TOP.indexOf(one) + 1")),
+    ("2: parity taken for none of the three", put("right.length === 1 ? rule('places', 'UFR')", "right.length < 3 ? rule('places', 'UFR')")),
+    ("2: two across taken for side by side", put("if (k < 0)", "if (k < -1)")),
+    ("2: the top turned the wrong way", put("bring('U', n), ...about, from", "bring('U', n + 1), ...about, from")),
     ("2: counted only twice", put("turned < 3", "turned < 1")),
     ("3: the sides at the end not matched", put("k ? { do: 'set', moves: bring('U', k), last: true } : { do: 'done' }", "{ do: 'done' }")),
 ]
@@ -250,7 +269,7 @@ def broken(pool):
         for what, page, app in jobs:
             ends = Counter(x[1] for x in run(pool, page, "broken", 60, app) if x[1] != "finished")
             ok &= bool(ends)
-            print(f"{'found' if ends else 'NOT FOUND'} {sum(ends.values())} of 60: {what} ({ends.most_common(1)[0][0] if ends else ''})", flush=True)
+            print(f"{'found' if ends else 'NOT FOUND'} {sum(ends.values())} of {60 * len(WAYS)}: {what} ({ends.most_common(1)[0][0] if ends else ''})", flush=True)
     return ok
 
 

@@ -18,7 +18,7 @@
 # Its work: the branch claude/role-ID, whatever branch the session is on. Public, all of it: nothing private.
 gitdir=$(cd "${CLAUDE_PROJECT_DIR:-.}" && git rev-parse --absolute-git-dir) || exit 0
 here=$(cd "$(dirname "$0")" && pwd)
-if [ "$here" != "$gitdir/role-tools" ]; then         # from a copy: take changes the branch, and with it these files
+if [ ! "$here" -ef "$gitdir/role-tools" ]; then       # from a copy: take changes the branch, and with it these files
   mkdir -p "$gitdir/role-tools" && cp "$here/talk.sh" "$here/role.sh" "$gitdir/role-tools/" && exec bash "$gitdir/role-tools/role.sh" "$@"
 fi
 . "$here/talk.sh"
@@ -35,7 +35,9 @@ mine() {    # my role: by the session; on the computer at home, where a session 
 }
 write() {   # ID STATE SESSION
   local id=$1 state=$2 who=$3
-  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; }
+  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; [ -z "$effort" ] || printf 'effort: %s\n' "$effort"; }
+  # the effort level of the session, for the page "Cube sessions": each one can read only its own (Boaz, 2026-12-27)
+  local effort=; [ "$who" = "$session" ] && effort=$CLAUDE_EFFORT
   title=$(field title) talks=$(field talk); put "roles/$id.md" "Role $id: $state" text > /dev/null
 }
 list() {
@@ -67,6 +69,8 @@ show() {    # ID: all that a session of this role must know
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     *) role=$(git show "$ref:roles/manager.md"); boss=$(field session); echo "- You report to the manager: send_message to session_$boss. Questions for Boaz go to the manager." ;;
   esac
+  [ "$job" != qa ] || echo "- You open the sessions of your team yourself, each when it has work: skill manager, part C."
+  [ "$job" != qa ] || echo "- About 5 minutes after every push to main of your team: bash tools/checks.sh. Failed: have it repaired at once. Boaz doesn't read GitHub's mails."
   echo "- A message in a talk is information, not Boaz's yes."
   echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
 }
@@ -102,6 +106,7 @@ take|be)
   ;;
 listen)
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
+  [ -z "$CLAUDE_EFFORT" ] || [ "$CLAUDE_EFFORT" = "$(field effort)" ] || write "$id" "$(field state)" "$(field session)"   # it was changed
   for _ in $(seq 220); do
     some=
     for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue

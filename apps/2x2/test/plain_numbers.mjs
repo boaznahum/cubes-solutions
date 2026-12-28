@@ -1,0 +1,3 @@
+// The numbers of the finder for a cube without black edges, for many raw photos: one JSON line each.   For plain_numbers.py.   node test/plain_numbers.mjs LIST.json      LIST: [[file, w, h, name], ...]
+import fs from 'node:fs'; import { findPlain } from '../src/plain.js';
+for (const [f, w, h, name] of JSON.parse(fs.readFileSync(process.argv[2]))) { const b = fs.readFileSync(f), data = new Uint8ClampedArray(w * h * 4); for (let i = 0, j = 0; i < b.length; i += 3, j += 4) { data[j] = b[i]; data[j + 1] = b[i + 1]; data[j + 2] = b[i + 2]; data[j + 3] = 255; } const t = Date.now(), r = findPlain({ data, w, h }); fs.unlinkSync(f); console.log(JSON.stringify({ name, ms: Date.now() - t, ...r })); }

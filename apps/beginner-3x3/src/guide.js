@@ -17,7 +17,7 @@ export const STAGES = { cross: [1, 'White cross', 'cross'], corners: [2, 'White 
 const FIRST = 'first layer, the white one,', SECOND = 'second layer', LAST = 'last layer, the yellow one', TWO = 'first two layers';
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all).
 export const SAY = {
-  cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
+  cube: { photos: 'This is your cube.', hand: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
   facing: (up, front) => `The ${up} face is on top, the ${front} face is in front.`,
   from: { layer: `The ${FIRST} is done already. We start from it.`, cross: `The cross of the ${FIRST} is done already. We start from it.` },      // only Advanced: what is done, in any colour
   plan: 'We solve it in six steps, layer by layer.',

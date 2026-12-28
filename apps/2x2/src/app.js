@@ -17,8 +17,10 @@ import { VERSION } from './version.js';
 import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
+import { byHand } from '../../shared/byhand.js';
+import { SIDES, TURNS, possible, upTo } from './hand.js';
 
-const $ = id => document.getElementById(id), KEEP = '2x2', SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
+const $ = id => document.getElementById(id), KEEP = '2x2', SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
 $('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => behindMenu(on, left) });
 const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
@@ -45,7 +47,7 @@ async function add(file) {
   g.drawImage(im, 0, 0, c.width, c.height);
   const p = { small: c, img: { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height } };
   await pause(20);
-  photos.push(Object.assign(p, findFace(p.img)));
+  photos.push(Object.assign(p, findFace(p.img, undefined, photos)));
 }
 function thumbs() {
   $('thumbs').replaceChildren(...photos.map((p, i) => {
@@ -71,6 +73,15 @@ function net(c, p, dots) {
   for (let i = 0; i < 3; i++) for (const [a, b] of [[[i / 2, 0], [i / 2, 1]], [[0, i / 2], [1, i / 2]]]) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
   if (dots) for (const [x, y] of p.q) { g.beginPath(); g.arc(x * k, y * k, c.width / 28, 0, 7); g.fillStyle = 'rgba(0,224,138,.45)'; g.fill(); g.stroke(); }
 }
+/** A phone may empty every canvas while the page is in the background, and the camera sends it there at each photo (#196): the photos are put back from their points in the memory, and all that shows one is drawn again. */
+function photosBack() {
+  if (document.hidden) return;
+  for (const p of new Set([...photos, open, cut])) if (p) p.small.getContext('2d').putImageData(new ImageData(p.img.data, p.img.w, p.img.h), 0, 0);
+  [...$('thumbs').querySelectorAll('canvas')].forEach((c, i) => net(c, photos[i]));
+  if (open && !$('corners').hidden) net($('big'), open, true);
+  if (cut) for (const c of [$('whichPhoto'), ...document.querySelectorAll('.facePhoto')]) cutOut(cut, c);
+}
+document.addEventListener('visibilitychange', photosBack); addEventListener('pageshow', photosBack);
 /** "Go on": forward again from the photos to where they led, at once, while nothing was changed (Boaz, issue 70). */
 let onward = null;
 function forth(f) { onward = f; $('onward').hidden = !f; }
@@ -100,12 +111,13 @@ async function look() {
 const LOOKS = ['UF', 'UFR'];
 const fitting = none({ screen: name => screen(name), hold: () => T('the face of your photo in front, just as in the photo'), fresh: () => newPhotos() });
 /** The face in a photo, cut out as it was taken. */
-function cutOut(p) {
-  const c = $('whichPhoto'), g = c.getContext('2d'), [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
+let cut = null;                                                    // the photo it is from
+function cutOut(p, c = $('whichPhoto')) {
+  cut = p; const g = c.getContext('2d'), [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
   c.width = c.height = 240; g.drawImage(p.small, mid(x) - wide / 2, mid(y) - wide / 2, wide, wide, 0, 0, 240, 240);
 }
 // "None of these" speaks of the photo: so it is there too
-$('whichNone').addEventListener('click', () => { const c = document.createElement('canvas'), from = $('whichPhoto'); c.className = 'facePhoto'; c.width = c.height = 240; c.getContext('2d').drawImage(from, 0, 0); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('The face in your photo')); $('none').querySelector('h2').after(c); });
+$('whichNone').addEventListener('click', () => { const c = document.createElement('canvas'); c.className = 'facePhoto'; cutOut(cut, c); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('The face in your photo')); $('none').querySelector('h2').after(c); });
 function which(cubes, hard, front) {
   const all = cubes.map((c, i) => ({ c, hard: hard[i], note: {} })), photosAgain = () => screen('photos');
   const ask = (left, n, back) => {
@@ -137,19 +149,20 @@ function corners(p) {
   c.onpointermove = e => { if (held < 0) return; p.q[held] = at(e); p.moved = true; net(c, p, true); };
   c.onpointerup = c.onpointercancel = () => { held = -1; };
 }
-$('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } const same = open.sure && !open.moved; open.sure = true; open.moved = false; screen('photos'); same && onward ? onward() : look(); };
+$('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q, photos.filter(p => p !== open)); if (f.sure) { open.q = f.q; open.plain = f.plain; } } const same = open.sure && !open.moved; open.sure = true; open.moved = false; screen('photos'); same && onward ? onward() : look(); };
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
 $('no').onclick = () => { if (note) note.was = { cube, unsure, moved, fresh, saved }; again ? again() : screen('photos'); };
 
 // ---- 2. Is this your cube? The reader can put a square right
 const view = new Drawing($('checkCube'));
-let cube = null, picked = null, unsure = [], moved = [], fresh = false, saved = null;      // fresh: as the photos were read, no square changed yet; saved: the id of this cube in "My cubes", if it has a name there
+let entered = false, cube = null, picked = null, unsure = [], moved = [], fresh = false, saved = null;      // fresh: as the photos were read, no square changed yet; saved: the id of this cube in "My cubes", if it has a name there
 let again = null, note = null;                                                   // the question before "Is this your cube?", when the photos fit more than one; what the reader put right, for "Go on" after "Back"
-function check(c, hard = [], wrong = [], back = null, mine = null) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
-  cube = c.copy(); unsure = [...hard]; moved = [...wrong]; picked = null; fresh = true; nameHere(null); saved = named().find(k => start(k) === packed(cube))?.id || null;
+function check(c, hard = [], wrong = [], back = null, mine = null, hand = false) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
+  entered = hand; cube = c.copy(); unsure = [...hard]; moved = [...wrong]; picked = null; fresh = true; nameHere(null); saved = named().find(k => start(k) === packed(cube))?.id || null;
   again = back; note = mine; if (note?.was) { ({ cube, unsure, moved, fresh, saved } = note.was); if (!named().some(k => k.id === saved)) saved = null; }
-  screen('check'); address('check=' + packed(cube)); checked();
+  screen('check'); address(checkAt()); if (entered) follow(); checked();
 }
+const checkAt = () => 'check=' + packed(cube) + (entered ? '.hand' + heldFor : '');
 function checked() {
   const r = legal(cube.colours), marks = r.ok ? unsure : moved.length ? moved : r.squares, stickers = !r.ok && !r.unsolvable && !r.count;
   view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
@@ -158,12 +171,12 @@ function checked() {
   $('yes').disabled = $('save').disabled = !r.ok;
   $('save').querySelector('svg').toggleAttribute('hidden', !saved); $('save').setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); $('save').title = saved ? T('Change the name') : '';
   $('palette').hidden = !picked;
-  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); moved = []; picked = null; fresh = false; address('check=' + packed(cube)); mended(); checked(); }; return b; }));
+  $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); moved = []; picked = null; fresh = false; address(checkAt()); if (entered) follow(); mended(); checked(); }; return b; }));
 }
 $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); picked = id || null; checked(); };
-$('yes').onclick = () => begin(cube, 'photos', null, false, saved);
+$('yes').onclick = () => { if (entered) write(HAND, {}); begin(cube, entered ? 'hand' : 'photos', null, false, saved); };
 // "Save": in "My cubes" with a name, also when it is never started (Boaz, issue 51)
-const asKept = () => ({ parts: [first(cube.colours, lastWay())], from: 'photos', at: 0, sound: voice.on, time: Date.now() });
+const asKept = () => ({ parts: [first(cube.colours, lastWay())], from: entered ? 'hand' : 'photos', at: 0, sound: voice.on, time: Date.now() });
 /** A colour was put right after it was saved: the same cube, the same name. (One that was solved already on this phone stays as it is.) */
 function mended() { const k = saved && named().find(x => x.id === saved); if (!k) return; if (k.at) saved = null; else if (legal(cube.colours).ok) setNamed(named().map(x => (x.id === saved ? { ...asKept(), id: saved, name: x.name } : x))); }
 function nameHere(form) { const row = $('no').parentNode; if (row.nextElementSibling) row.nextElementSibling.remove(); row.hidden = !!form; if (form) { row.after(form); form.ready(); } }
@@ -175,6 +188,26 @@ $('save').onclick = () => {
     back();
   }, back));
 };
+
+// ---- or entered by hand, colour by colour (#189). What is there is kept until the guiding starts with it; it is in the address too, for a browser that keeps nothing.
+const HAND = KEEP + '-hand', COLOURS = Object.fromEntries(Object.entries({ W: '#fff', Y: '#ffd800', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }).map(([k, v]) => [k, [v, NAMES[k]]]));
+const heldAs = (c, side) => new Cube(c).turn(upTo(side)), handView = new Map();
+const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 4, sides: SIDES, check: possible, T, leave: () => screen('photos'),
+  draw(el, c, side, wrong, turn) {      // small, without the hidden faces: each side is on the page anyway
+    if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el), on = Object.fromEntries(CELLS.map(id => [id, c[id] || 'grey'])), at = heldAs(on, side), marks = heldAs(Object.fromEntries(CELLS.map(id => [id, wrong.includes(id)])), side).colours, ids = CELLS.filter(id => marks[id] && 'UFR'.includes(id[0])), m = ids.length ? [{ ids, colour: 'orange' }] : [];
+    d.stop(); if (turn) d.play(heldAs(on, side - 1), TURNS[side][0], []).then(done => done && d.show(at, m)); else d.show(at, m);
+  },
+  keep: k => { write(HAND, { ...k, time: Date.now() }); address('hand=' + CELLS.map(id => k.c[id] || '-').join('') + k.side); },
+  done: (c, side) => { heldFor = side; check(heldAs(c, side), [], [], enter, null, true); } });
+/** A colour put right on "Is this your cube?" is put right in what was entered too: "Back" shows it, and "Undo" there takes it back. heldFor: the side for which the cube is held on that page. */
+let heldFor = 0;
+function follow() {
+  const from = heldAs(Object.fromEntries(CELLS.map(id => [id, id])), heldFor).colours, c = Object.fromEntries(CELLS.map(id => [from[id], cube.colours[id]])), old = read(HAND), other = CELLS.filter(id => old?.c?.[id] !== c[id]); if (!other.length) return;
+  const past = old?.c ? [...(Array.isArray(old.past) ? old.past : []), { side: SIDES.findIndex(s => s.cells.some(([id]) => id === other[0])), was: Object.fromEntries(other.map(id => [id, old.c[id] || null])) }] : [];
+  write(HAND, { c, side: heldFor, turned: false, past, time: Date.now() });
+}
+const enter = () => { screen('hand'); byhand.open(read(HAND)); };
+$('byHand').onclick = enter;
 
 // ---- a scrambled cube, or a ready one, instead of photos
 let mixed = null;
@@ -203,7 +236,7 @@ $('choose').onclick = async () => {
   try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
   screen('bank');
   const cubes = bank.map(ready);
-  $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i], rules)), () => begin(cubes[i], 'bank'))));
+  $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i], rules, lastWay())), () => begin(cubes[i], 'bank'))));
   pictures($('list'), cubes);
 };
 
@@ -228,7 +261,7 @@ const start = k => packed(new Cube(k.parts[0].colours)), idOf = k => k.id || 'k'
 /** The cubes without a name, the newest first, each once. */
 const recent = () => { const names = new Set(named().map(x => x.id)), seen = new Set(); return [...(read(RECENT)?.list || []), kept()].filter(Boolean).map(k => ({ ...k, id: idOf(k) })).sort((a, b) => (b.time || 0) - (a.time || 0)).filter(k => !names.has(k.id) && !seen.has(start(k)) && seen.add(start(k))); };
 /** Five, and the newest one from photos also when five others came after it. */
-const setRecent = list => { const own = list.find(k => k.from === 'photos'); write(RECENT, { time: Date.now(), list: list.filter((k, i) => i < 5 || k === own) }); };
+const setRecent = list => { const own = list.find(k => ['photos', 'hand'].includes(k.from)); write(RECENT, { time: Date.now(), list: list.filter((k, i) => i < 5 || k === own) }); };
 const keep = () => {
   const k = { parts, from, at, look: lookOf(steps[at]), sound: voice.on, time: Date.now(), id: mine }, list = named();
   if (list.some(x => x.id === mine)) { setRecent(recent()); setNamed(list.map(x => (x.id === mine ? { ...k, name: x.name } : x))); } else setRecent([k, ...recent().filter(x => x.id !== mine && start(x) !== start(k))]);
@@ -252,7 +285,7 @@ const lastWay = () => { const k = read(KEEP); return k?.parts ? k.parts[k.parts.
 
 // ---- my cubes: the last five without a name, and those with a name, each where the reader left it
 function cubes() {
-  const last = kept() && idOf(kept()), name = k => T(k.id === last ? 'Last cube' : { photos: 'The cube from your photos', scramble: 'The scrambled cube' }[k.from] || 'The cube you chose');
+  const last = kept() && idOf(kept()), name = k => T(k.id === last ? 'Last cube' : { photos: 'The cube from your photos', hand: 'The cube you entered', scramble: 'The scrambled cube' }[k.from] || 'The cube you chose');
   return [...recent().map(k => ({ k, name: name(k) })), ...named().sort((a, b) => b.time - a.time).map(k => ({ k, name: k.name, saved: true }))];
 }
 async function library() {
@@ -369,7 +402,7 @@ function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 
 /** With the voice Next is on only when the page waits for the reader: the step is over, or they pressed Pause. Without the voice it is on at any moment (Boaz, issue 95). >> is on always, but at the very end. */
 let waits = false;                                                    // does the page wait for the reader?
 function turnOf(reader) { waits = reader; const n = $('next'), f = $('fast'), end = steps[at].end; n.disabled = !!end || voice.on && !reader; n.classList.toggle('calls', reader && !end && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
-// Next while the page still runs: the turns that are still to come are played, without the sentences, then the next page begins. Another tap until then changes nothing (issue 157).
+// Next while the page still runs: the turns that are still to come are played, without the sentences, then the next page begins. A second tap, also while the cube turns, goes straight to the next move, or to the next page after the last one (issues 157, 158; Boaz, 2026-12-27).
 let leaving = false;
 // Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
 // There the page begins as always. Next and >> are two buttons, each always in its own place (Boaz, issue 83).
@@ -383,7 +416,7 @@ let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};         
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
-async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
+async function go(i, done = 0, fast = false, seen = true) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step; seen = false: the next turn begins at once, so the cube before it is not drawn, nobody would see it (the same while >> runs)
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
   inHand = false; free(); at = i; busy = true; moving = false; turned = done; hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
@@ -394,7 +427,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
-  drawing.show(cube, drawn);
+  if (seen && !(fast && acts.some(a => a.move))) drawing.show(cube, drawn);
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
@@ -414,7 +447,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   }
   if (s.together) title(s);
   drawing.arrows = [];
-  drawing.show(cube, s.marks);
+  if (paused || s.end || !rush && !leaving) drawing.show(cube, s.marks);      // (not when it runs on at once: the next page comes)
   if (rush && !s.end) { await gate; if (on()) runOn(); return; }
   if (leaving) { await gate; if (on()) go(i + 1); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
@@ -424,7 +457,8 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
 go.run = 0;
 function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
 $('next').onclick = () => {
-  tapped = 0; if (at >= steps.length - 1 || leaving && !paused) return;
+  tapped = 0; if (at >= steps.length - 1) return;
+  if (leaving && !paused) { const to = turned + 1; if (to >= steps[at].turn.length) return go(at + 1); go(at, to, false, false); leaving = true; turnOf(false); return; }      // (go begins anew at this turn, and runs on without the sentences)
   if (!busy || turned >= steps[at].turn.length) return go(at + 1);
   hurry(false); leaving = true; inHand = false; voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false);
 };
@@ -487,4 +521,5 @@ const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(
 screen('photos');
 openLasting([KEEP, RECENT, MINE, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
 if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });
-if (what === 'check') try { check(new Cube(colours(given))); } catch { /* not a cube */ }
+if (what === 'check') try { const at = /\.hand([0-5]?)$/.exec(given), hand = !!at; if (hand) heldFor = +(at[1] || read(HAND)?.side || 0); check(new Cube(colours(given.slice(0, 24))), [], [], hand ? enter : null, null, hand); } catch { /* not a cube */ }
+if (what === 'hand') { const m = /^([WYBRGO-]{24})([0-5])$/.exec(given || ''); if (m && !read(HAND)?.c) write(HAND, { c: Object.fromEntries(CELLS.map((id, i) => [id, m[1][i]]).filter(([, k]) => k !== '-')), side: +m[2], turned: false }); enter(); }

@@ -25,7 +25,8 @@ function held(at, up) {
   return { front: sides[n], right: sides[(n + 1) % 4], moves: [tilt, turn('y', n)].filter(Boolean) };
 }
 
-export function next(step, cases, see, mine = null) {
+/** way: only Step 2 has two ways: the beginner's (one corner at the front right, then the other three) and the advanced one (one sequence that swaps two). */
+export function next(step, cases, see, mine = null, way = 'beginner') {
   const colours = at => [...at].map(f => see(at, f)), name = at => colours(at).sort().join(''), find = piece => PLACES.find(at => name(at) === piece);
   const rule = (c, at) => cases.find(x => x.case === c && (!at || x.at === at) && (!x.shows || see(x.at, x.shows.split(' ')[1]) === x.shows[0].toUpperCase()));
   const play = (r, more = {}) => (r ? { do: 'case', rule: r, moves: r.moves, ...more } : { do: 'none', ...more });
@@ -66,12 +67,21 @@ export function next(step, cases, see, mine = null) {
   // --- Step 2: every top corner to its place; it may still be turned
   if (step === 'places') {
     if (LOW.some(at => see(at, 'D') !== 'W')) return { do: 'hold', over: true, moves: ['x2'] };
-    // 2a: "Leave out the yellow of the top one and the white of the bottom one. The same two?"
-    const right = TOP.filter((at, k) => name(at).replace('Y', '') === name(LOW[k]).replace('W', '')), turned = mine?.turned || 0, about = { right, turned };
+    const fits = (up, low) => name(up).replace('Y', '') === name(low).replace('W', '');
+    // "Leave out the yellow of the top one and the white of the bottom one. The same two?" Count them; what to do is said by what one sees (Boaz, 2026-12-27)
+    const right = TOP.filter((at, k) => fits(at, LOW[k])), turned = mine?.turned || 0, about = { right, turned };
+    const on = () => (turned < 3 ? { do: 'set', moves: ['U'], ...about, mine: { turned: turned + 1 } } : { do: 'none', ...about });
     if (right.length === 4) return { do: 'done', ...about };
-    if (right.length === 1) return right[0] === 'UFR' ? play(rule('places', 'UFR'), about) : hold(TOP.indexOf(right[0]), about);      // 2c: once; then look again, and once more if needed
-    // 2b: "Turn the top, U, and count again, up to three times"
-    return turned < 3 ? { do: 'set', moves: ['U'], ...about, mine: { turned: turned + 1 } } : play(rule('places-none'), about);
+    if (way !== 'advanced') {                                                                  // one corner first, at the front right (Boaz, 2026-12-27, #197): the least turn of the top that brings one to its place, then the one with the least turn of the cube
+      for (const n of right.length ? [] : [1, 3, 2]) for (const k of [0, 1, 3, 2]) if (fits(TOP[(k + n) % 4], LOW[k])) return { do: 'set', moves: bring('U', n), ...about, from: TOP[(k + n) % 4] };
+      const one = ['UFR', 'UBR', 'UFL', 'UBL'].find(at => right.includes(at)); if (!one) return { do: 'none', ...about }; if (one !== 'UFR') return hold(TOP.indexOf(one), { ...about, one });
+      return play(right.length === 1 ? rule('places', 'UFR') : right.length === 2 ? rule('places-parity', 'UFR') : null, { ...about, one });      // the other three: none, or only one; then count them again
+    }
+    if (right.length < 2) return on();
+    const k = TOP.findIndex((at, n) => right.includes(at) && right.includes(TOP[(n + 1) % 4])), wrong = TOP.filter(at => !right.includes(at));      // two, side by side: number k and the one behind it
+    if (k < 0) return play(rule('places-swap'), { ...about, wrong, across: true });      // across: any hold, then count again
+    const n = (k + 3) % 4;                                                                     // the two wrong ones in front
+    return n ? hold(n, { ...about, wrong }) : play(rule('places-swap'), { ...about, wrong });
   }
 
   // --- Step 3: turn the corners, only U' between them

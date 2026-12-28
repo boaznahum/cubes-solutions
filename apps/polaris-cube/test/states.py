@@ -51,7 +51,8 @@ if __name__ == "__main__":
             assert np.allclose(m, np.eye(3), atol=1e-6) or q[0] == "star" and np.allclose(m @ q[1], q[1], atol=1e-6) and np.allclose(np.linalg.matrix_power(m, 4), np.eye(3), atol=1e-6), ("not solved", q)
     # the test sees a wrong cube: two pieces with each other's matrices
     moves, whole, open_, pose = mixed[0][-1]
-    a, b = [q for q in pose if q[0] == "leaf"][:2]
+    a, *rest = [q for q in pose if q[0] == "leaf"]
+    b = next(q for q in rest if not np.allclose(pose[q], pose[a], atol=1e-3))      # two that moved together have the same matrix: nothing to find
     try:
         compare("wrong", [(moves, whole, open_, {**pose, a: pose[b], b: pose[a]})])
     except AssertionError:

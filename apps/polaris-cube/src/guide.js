@@ -47,8 +47,21 @@ export const GUIDE = {
   "light": {"watts": [270.0, 285.0, 255.0, 210.0], "sky": 0.2},
   "clips": {
     "stars": {"title": "Star algorithm", "moves": "URF' ULF URF ULF' ULB' URB ULB URB'", "yaw": 20, "pitch": 22, "steps": [{"kind": "all", "what": 60, "text": "Twist all 8 corners half a click, anticlockwise"}, {"kind": "turn", "what": "URF'", "text": "Right down"}, {"kind": "turn", "what": "ULF", "text": "Left down"}, {"kind": "turn", "what": "URF", "text": "Right up"}, {"kind": "turn", "what": "ULF'", "text": "Left up"}, {"kind": "cube", "what": 180, "text": "Turn the whole cube half way round"}, {"kind": "turn", "what": "URF'", "text": "Right down"}, {"kind": "turn", "what": "ULF", "text": "Left down"}, {"kind": "turn", "what": "URF", "text": "Right up"}, {"kind": "turn", "what": "ULF'", "text": "Left up"}, {"kind": "all", "what": -60, "text": "Twist the corners back, clockwise"}]},
-    "elevator": {"title": "Elevator", "moves": "URF ulb' URF'", "yaw": -20, "pitch": 22, "steps": [{"kind": "all", "what": 60, "text": "Twist all 8 corners half a click, anticlockwise"}, {"kind": "turn", "what": "URF", "text": "Right up"}, {"kind": "twist", "what": "ulb'", "text": "Upper back left corner: one click anticlockwise"}, {"kind": "turn", "what": "URF'", "text": "Right down"}, {"kind": "all", "what": -60, "text": "Twist the corners back, clockwise"}]}
+    "elevator": {"title": "Elevator", "moves": "URF ulb' URF'", "yaw": -55, "pitch": 28, "steps": [{"kind": "all", "what": 60, "text": "Twist all 8 corners half a click, anticlockwise"}, {"kind": "turn", "what": "URF", "text": "Up"}, {"kind": "twist", "what": "ulb'", "text": "Twist the source corner, one click anticlockwise"}, {"kind": "turn", "what": "URF'", "text": "Down"}, {"kind": "all", "what": -60, "text": "Twist the corners back, clockwise"}]}
   },
   "seconds": {"all": 1.6, "turn": 1.6, "twist": 1.4, "cube": 2.5, "tour": 8.5},
-  "pause": 0.6
+  "pause": 0.6,
+  "says": {
+    "nothing": "In the cube shape nothing turns.",
+    "half": "First twist every corner half a click.",
+    "can": "Now the puzzle can turn.",
+    "goal": "Goal: all 8 corners in their places.",
+    "common": "A corner may still be twisted any way where it sits: around each face, the 4 corners have one colour in common.",
+    "right": "Right is the top front right corner.",
+    "goes": "The corner you just did goes to the bottom front left.",
+    "look": "Look straight at the corner you just did.",
+    "round": "Start at its white and go round anticlockwise: the next colour is the one you need.",
+    "four": "When the 4 white corners are in, the other 4 are in their places too."
+  },
+  "words": {"corners": "431a1ba1788d", "stars": "a12f1d973276", "leaves": "f4d4d3064089"}
 };

@@ -11,11 +11,11 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT, LAST, LIVE = os.path.abspath(os.path.join(APP, "../..")), os.path.join(APP, "test/qa_last.json"), "live" in sys.argv[1:]
 SITE, NODE = "https://boaznahum.github.io/cubes-solutions/", "node test/"
 TESTS = {"an update of an open page": NODE + "update.cjs", "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""), "four screens": NODE + "live.cjs" + ("" if LIVE else " here"),
-         "solution, 300 cubes": NODE + "script.mjs 300", "stress": f"python3 test/stress.py qa{int(time.time()) % 1000} 500", "stress is strict": "python3 test/stress.py broken",
+         "solution, 300 cubes": NODE + "script.mjs 300", "stress": f"python3 test/stress.py qa{int(time.time()) % 1000} 500", "Step 2, all arrangements": NODE + "places.mjs", "stress is strict": "python3 test/stress.py broken",
          "guide's marks": "python3 ../../tools/2x2/marks.py --check", "guide's words": NODE + "page.mjs", "ready cubes": "node build/bank.mjs check", "Hebrew texts": NODE + "hebrew.mjs",
-         "six faces -> one cube": NODE + "assemble.mjs 300", "how to hold the cube": NODE + "hold.mjs", "photos in the page": NODE + "photo_page.cjs -", "photos in the page, Hebrew": NODE + "photo_page.cjs - he",
+         "six faces -> one cube": NODE + "assemble.mjs 300", "real photos": "python3 test/photos.py sets", "how to hold the cube": NODE + "hold.mjs", "entered by hand, the check": NODE + "hand.mjs", "entered by hand, the page": NODE + "hand.cjs", "the shared page for it": "node ../shared/test/byhand.cjs", "photos in the page": NODE + "photo_page.cjs -", "photos in the page, Hebrew": NODE + "photo_page.cjs - he",
          "the clips, measured": "python3 build/voice_check.py", "the speaker, with made-up clips": NODE + "voice_button.cjs", "no voice of the phone": NODE + "one_voice.cjs", "the clips themselves": NODE + "real_voice.cjs 1 8",
-         "Next before the turn": NODE + "skip.cjs", "faster": NODE + "fast.cjs", "voice off": NODE + "pace.cjs", "the picture is taken away": NODE + "picture_lost.cjs",
+         "Next before the turn": NODE + "skip.cjs", "Next, tapped twice": NODE + "next_twice.cjs", "faster": NODE + "fast.cjs", "voice off": NODE + "pace.cjs", "the picture is taken away": NODE + "picture_lost.cjs",
          "guiding, part 1": "PART=1 " + NODE + "browser.cjs -", "guiding, part 2": "PART=2 " + NODE + "browser.cjs -", "guiding, part 3": "PART=3 " + NODE + "browser.cjs -",
          "small phones, English": "ONLY=320,568,en " + NODE + "narrow.cjs", "small phones, Hebrew": "ONLY=320,568,he " + NODE + "narrow.cjs",
          "the look = look.json": "node build/look.mjs --check", "cube = model": "python3 test/cube_model.py", "guide's model": "python3 ../../guides/2x2/model.py", "version": "python3 ../../tools/app-version-check.py", "common page": "python3 ../../tools/app-page-check.py"}

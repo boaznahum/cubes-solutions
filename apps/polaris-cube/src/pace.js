@@ -1,7 +1,9 @@
-// All the times of the app, in one place (Boaz, issue 95); no other file has a time of its own. The names are the same in all apps: apps/HOW-TO-MAKE-AN-APP.md. Times are in thousandths of a second.
-export const PACE = {
+// All the times of the app, in one place (Boaz, issue 95): those of all apps, ../../shared/pace.js, and here only the ones that are other for the Polaris. No other file has a time of its own.
+import { pace } from '../../shared/pace.js';
+export const { PACE, timeFor } = pace({
+  turn: 1600,             // a turn or a twist: as slow as in the clips
+  openTurn: 1600,         // every corner half a click
+  wholeTurn: 1600,        // the whole puzzle anew
   afterTurn: 600,         // the rest after a step, before the next one comes by itself
   slowFrame: 45,          // a moving cube with more time than this between two pictures gets coarser ones
-  fast: 3,                // ">>": so many times as fast; also what is left of a step when Next is pressed in the middle of it
-  reader: { slow: .6, normal: 1, fast: 1.7 },      // the reader's choice: so many times as fast
-};
+});

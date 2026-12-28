@@ -4,43 +4,37 @@
     python3 from_guide.py --shape    # also ../src/shape.js: the three kinds of pieces as real3d.py makes them (needs bpy)
     python3 from_guide.py --check    # writes nothing; stops if one of the two files isn't up to date
 
-Read from: guides/polaris-cube/model.py and render.py, tools/polaris-cube/real3d.py, tools/polaris-cube/video/moves.py.
-Each file is read from the branch it is made on (BRANCH, git fetch it first), and from this checkout when that branch is gone. Every sequence is checked against
+Read from: guides/polaris-cube/index.html (sentences), model.py and render.py, tools/polaris-cube/real3d.py, tools/polaris-cube/video/moves.py.
+They are read from this checkout, so the check says the same here and in the workflow: merge the Guide's or the Video's branch first to build from it. Every sequence is checked against
 model.py by moves.py's own check(), and must be one that model.py proves.
 """
 import base64
 import hashlib
 import json
+import html
 import os
-import subprocess
+import re
 import sys
-import tempfile
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SRC = os.path.join(HERE, "..", "src")
-GUIDE, VIDEO = "origin/claude/role-polaris-guide", "origin/claude/role-polaris-video"
-BRANCH = {"guides/polaris-cube/model.py": GUIDE, "guides/polaris-cube/render.py": GUIDE,
-          "tools/polaris-cube/real3d.py": GUIDE, "tools/polaris-cube/video/moves.py": VIDEO}
 SEQUENCES = {"stars": "Star algorithm", "elevator": "Elevator"}      # the clips that the app plays
 
 
-def sources():
-    """The four files side by side in a temporary folder, as in the repository."""
-    top = tempfile.mkdtemp()
-    for name, branch in BRANCH.items():
-        got = subprocess.run(["git", "show", f"{branch}:{name}"], cwd=ROOT, capture_output=True)
-        data = got.stdout if not got.returncode else open(os.path.join(ROOT, name), "rb").read()
-        os.makedirs(os.path.dirname(os.path.join(top, name)), exist_ok=True)
-        with open(os.path.join(top, name), "wb") as f:
-            f.write(data)
-    return top
+# The sentences that the app says in the guide's own words: name: (part of the page, how the sentence begins). A sentence that isn't there any more is an error.
+SENTENCES = {
+    "nothing": ("corners", "In the cube shape nothing"), "half": ("corners", "First twist every corner"), "can": ("corners", "Now the puzzle can turn"),
+    "goal": ("corners", "Goal: all 8 corners"), "common": ("corners", "A corner may still be twisted"),
+    "right": ("corners", "Right is the top"), "goes": ("corners", "The corner you just did goes"),
+    "look": ("corners", "Look straight at the corner"), "round": ("corners", "Start at its white"), "four": ("corners", "When the 4 white corners"),
+}
+STEPS = {"corners": "stars", "stars": "leaves", "leaves": "sources"}      # each step of the guide, and the part after it
 
 
-TOP = sources()
-sys.path[:0] = [os.path.join(TOP, "tools/polaris-cube/video"), os.path.join(TOP, "tools/polaris-cube"), os.path.join(TOP, "guides/polaris-cube")]
+sys.path[:0] = [os.path.join(ROOT, "tools/polaris-cube/video"), os.path.join(ROOT, "tools/polaris-cube"), os.path.join(ROOT, "guides/polaris-cube")]
 sys.dont_write_bytecode = True
 import model  # noqa: E402
 import moves  # noqa: E402
@@ -72,6 +66,27 @@ def number(x):
     return int(x) if x == int(x) else x
 
 
+def words():
+    """The words of the three steps as they stand on the page, without the pictures."""
+    with open(os.path.join(ROOT, "guides/polaris-cube/index.html"), encoding="utf-8") as f:
+        page = f.read()
+    out = {}
+    for name, after in STEPS.items():
+        part = page[page.index(f'<h2 id="{name}">'):page.index(f'<h2 id="{after}">')]
+        part = re.sub(r'<figure.*?</figure>|<p class="back">.*?</p>', " ", part, flags=re.S)
+        out[name] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"</(p|li|h\d|td)>", " ", part)))).strip()
+    return out
+
+
+def sentences(text):
+    out = {}
+    for name, (part, begins) in SENTENCES.items():
+        found = re.findall(re.escape(begins) + r"[^.]*\.", text[part])
+        assert len(found) == 1, f"{len(found)} sentences in the guide's part '{part}' begin with: {begins}"
+        out[name] = found[0]
+    return out
+
+
 def guide():
     P.check()
     pieces = {}
@@ -90,10 +105,12 @@ def guide():
         assert end == model.STAR_ALG or end in model.LEAF_CHECKS, f"{clip}: {end} is not proved by model.py"
         clips[clip] = {"title": title, "moves": end, "yaw": view[0], "pitch": view[1],
                        "steps": [{"kind": s[0], "what": s[1], "text": s[2]} for s in steps if s[0] not in ("rest", "tour")]}
+    text = words()
     data = {"pieces": pieces, "colours": {k: list(v) for k, v in P.COLOUR.items()}, "dark": list(P.DARK), "grey": list(P.GREY),
-            "light": {"watts": [P.LIGHT * w for w in (900, 950, 850, P.BELOW)], "sky": P.WORLD}, "clips": clips, "seconds": moves.SECONDS, "pause": moves.PAUSE}
+            "light": {"watts": [P.LIGHT * w for w in (900, 950, 850, P.BELOW)], "sky": P.WORLD}, "clips": clips, "seconds": moves.SECONDS, "pause": moves.PAUSE,
+            "says": sentences(text), "words": {k: hashlib.sha256(v.encode()).hexdigest()[:12] for k, v in text.items()}}
     lines = ",\n".join(f"  {json.dumps(k)}: " + ("{\n" + ",\n".join(f"    {json.dumps(n)}: {json.dumps(p)}" for n, p in v.items()) + "\n  }"
-                                                  if k in ("pieces", "clips") else json.dumps(v)) for k, v in data.items())
+                                                  if k in ("pieces", "clips", "says") else json.dumps(v)) for k, v in data.items())
     return ("// Made by build/from_guide.py from the guide's model.py and real3d.py and the clips' moves.py. Don't change it by hand.\n"
             "// Directions: right, up, front; the solved cube goes from -1 to 1. A matrix is written row by row.\n"
             f"export const GUIDE = {{\n{lines}\n}};\n")
@@ -101,7 +118,7 @@ def guide():
 
 def stamp():
     """Which real3d.py the stored pieces come from."""
-    with open(os.path.join(TOP, "tools/polaris-cube/real3d.py"), "rb") as f:
+    with open(os.path.join(ROOT, "tools/polaris-cube/real3d.py"), "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()[:16]
 
 
@@ -142,9 +159,18 @@ def shape():
             f"export const SHAPE = {{\n{''.join(out.values())}  inside: {number(ball[0].dimensions[0] / 2)},\n}};\n")
 
 
+def known(text):
+    """The marks of the guide's words in a guide.js."""
+    m = re.search(r'^  "words": (\{.*\})', text, re.M)
+    return json.loads(m[1]) if m else {}
+
+
 def main():
     text, path, solid = guide(), os.path.join(SRC, "guide.js"), os.path.join(SRC, "shape.js")
     if "--check" in sys.argv:
+        new, old = known(text), known(open(path).read())
+        for k in new:
+            assert new[k] == old.get(k), f"The guide has other words now in '{k}'. Read them, and src/engine.js and src/say.js: do they still say the same? Then python3 build/from_guide.py"
         assert open(path).read() == text, "src/guide.js is old: python3 build/from_guide.py"
         assert stamp() in open(solid).readline(), "src/shape.js is old: python3 build/from_guide.py --shape"
         print("src/guide.js and src/shape.js are up to date")

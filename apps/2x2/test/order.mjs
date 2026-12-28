@@ -1,0 +1,4 @@
+// May the order of the photos change what is read? Only for a photo that both ways call sure (src/photos.js: black lines, and plain.js) and place elsewhere.   For photos.py DIR order.   node test/order.mjs W H FILE...   raw RGB
+import fs from 'node:fs'; import { lines } from '../src/photos.js'; import { findPlain } from '../src/plain.js';
+const [w, h] = process.argv.slice(2, 4).map(Number);
+console.log(JSON.stringify(process.argv.slice(4).map(f => { const b = fs.readFileSync(f), data = new Uint8ClampedArray(w * h * 4); for (let i = 0, j = 0; i < b.length; i += 3, j += 4) { data[j] = b[i]; data[j + 1] = b[i + 1]; data[j + 2] = b[i + 2]; data[j + 3] = 255; } const a = lines.findFace({ data, w, h }), p = findPlain({ data, w, h }); return { lines: a.sure, plain: !!p?.sure, far: p ? Math.max(...a.q.map(x => Math.min(...p.q.map(y => Math.hypot(x[0] - y[0], x[1] - y[1]))))) / Math.min(w, h) : 0 }; })));

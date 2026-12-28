@@ -1,34 +1,42 @@
 [
  {
   "name": "Turn the last corners",
-  "colours": "OOOOWWWWBGRRBYBBYGGGYYRR"
+  "colours": "GGGGWWWWORBBOYOOYRRRYYBB"
  },
  {
   "name": "Turn all four corners",
   "colours": "YYGGWWWWORBBGYOOYGRRORBB"
  },
  {
-  "name": "The last layer",
-  "colours": "ROOOWWWWYBRRBOBBRYGGYGGY"
+  "name": "Three corners go round, once",
+  "colours": "YOGGWWWWBYBBYYOORBRRGORG"
  },
  {
-  "name": "The last layer, the long way",
-  "colours": "YOBBWWWWRYGGYYRRBBOOGOGR"
+  "name": "Three corners go round, twice",
+  "colours": "RRGGWWWWGBBBYYOOYYRRBGOO"
+ },
+ {
+  "name": "Parity: two swapped corners, side by side",
+  "colours": "BGBBWWWWRYGGYBRRGOOORYYO"
+ },
+ {
+  "name": "Parity: two swapped corners, across",
+  "colours": "ORRRWWWWYYOOGRGGOGBBYYBB"
  },
  {
   "name": "Three corners fit already",
-  "colours": "YWWWRRGGOOYYRBRBBOGOBGWY"
+  "colours": "GRBGOOWOGBYBYROGWWWYBRYR"
  },
  {
   "name": "A whole cube",
-  "colours": "GRRGRYWBOBWBGBOGWYOYYOWR"
+  "colours": "GYWGRGOORYBOBYYWOWWBRRGB"
  },
  {
   "name": "A hard cube",
-  "colours": "RRBYOORWRGBWYGGYOWGOBBWY"
+  "colours": "RROWWRRWYYBYWOBOOBGGGYGB"
  },
  {
   "name": "The hardest cube",
-  "colours": "BRRRGBBBOGRWGGWWWOOYYYYO"
+  "colours": "WBYOBGWRORYYWWBOGROBRGGY"
  }
 ]

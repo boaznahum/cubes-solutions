@@ -3,13 +3,20 @@
     python3 tools/manager/sessions_page.py OUT.html
 
 Change ROWS, OTHERS, OLD and TODO, run it (the time is written by itself; tools/manager/page_timer.sh wakes you), publish OUT.html again on the same artifact (its address is in the
-manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, or it waits for another session or a
-review); you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
-delete, "Ready to delete": ended, its work and memory are pushed; it opens the chat, where Boaz deletes it (only Boaz can;
-Boaz, 2026-12-27); closed: no session is left. A page to review stands in TODO, and its session is idle.
+manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, nothing is left to do); blocked: work is left, but
+it can't go on before something else is there, most often a yes from Boaz; its text begins with "Blocked by ..." (Boaz, 2026-12-27:
+"don't say idle, say blocked"); you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
+archived, "Archived": ended, its work and memory are pushed; it opens the chat, where Boaz deletes it (only Boaz can;
+Boaz, 2026-12-27); closed: no session is left. A page to review stands in TODO.
+A session blocked by Boaz has an entry in DO (Boaz, 2026-12-27: "It should be easier for me when I block on something to see what I
+can do"): the question, what to open, and what to write. Its yellow sticker jumps there, not to its chat, where nothing is to be found.
+Private links (Drive) never stand here: DO names them, and links.json beside OUT.html has them, {"name": "https://..."}; they are in
+the manager's memory "private links".
 """
 import html
 import json
+import pathlib
+import subprocess
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -22,113 +29,262 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "Checks the finished videos. Then you get the links.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
-        ("delete", "The guide is live. Nothing in work.", "session_01YRgLpYHANPGAhNpedyx2gF"),
-        ("wait", "1.15 is live: with the voice off, a second tap on Next goes straight to the next move.", "session_01YRgLpYqVZ5taXYG2Uxn1SP"),
-        ("work", "All seven parts and the full video are made. Looks them over and corrects chapter times in the texts.", "session_01YRgLpZeW2vCDHyhh8pAnHw"),
+        ("archived", "Finished: guide, app 1.18 and the English videos, all with your GAN. Opens again after your word on the videos.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
+        ("archived", "Finished: 1.18 is live and tested. You can enter a cube by hand, colour by colour, without photos.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
+        ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("work", "Leads your three answers of 16:20, and checks app 1.2 and the video sample.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
-        ("work", "Puts your advanced algorithm for two swapped corners in, and no more links to the 3x3 guide for a step.", "session_01YRgLpba9A4G7evyEXbtxem"),
-        ("work", "Tests your own sequence for two swapped corners, also in cubesolve. Then 1.2, the second tap on Next.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
-        ("work", "The sample for you, 26 seconds, is ordered from the home computer, English and Hebrew.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("archived", "Finished: your simpler Step 2 is live in guide and app, all 648 positions tried. Opens again after your word on the videos or the app.", "session_01YRgLpauPX3ran18DoU2AhC"),
+        ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
+        ("archived", "Finished: 1.9 is live, with your simpler Step 2.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
+        ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
-        ("delete", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
-        ("delete", "The guide is live. Nothing in work.", "session_01YRgLpbo5HT5tRpeePLPpnu"),
-        ("delete", "App 1.12 is live. Nothing in work.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
-        ("delete", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
+        ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
+        ("closed", "The guide is live. Nothing in work.", ""),
+        ("archived", "App 1.12 is live. Nothing in work.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
+        ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Leads the three clips and checks them.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
-        ("delete", "The guide is live. Starts again when you have comments: write them to the manager.", "session_01YRgLpaUSqRiSHyaQmkB3qr", SITE + "guides/polaris-cube/"),
-        ("work", "Brings its tests to the site. Builds the steps when you have approved the guide.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "guides/polaris-cube/"),
-        ("work", "The three clips are ordered from the home computer. Checks pictures of the star algorithm first.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
+        ("archived", "Finished: app 0.9, the guide and the three clips are checked. Opens again after your word on the app or the clips.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
+        ("archived", "Finished: 0.9 is live. It guides you through all three steps to the solved cube, and you can enter your cube by hand.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
+        ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("delete", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
-        ("delete", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("delete", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
+        ("archived", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
+        ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
+        ("archived", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
+    ],
+    "Five Axis 5x5": [
+        ("archived", "Finished: the whole guide is checked and live. Opens again after your try on the puzzle or your comments.", "session_01YRgLpYD3p1cuXv9QkuZpsX"),
+        ("archived", "Finished and live: realistic pictures from your photos, a recipe for 1a, corrected texts.", "session_01YRgLpZKzJR3S2wYSGaMQpc", SITE + "guides/shengshou-five-axis-5x5/"),
+        ("closed", "No app.", ""),
+        ("closed", "No videos.", ""),
     ],
 }
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
-    ("Home computer", "work", "The 3x3 videos are made. Next: the 2x2 sample, then the three Polaris clips.", "session_01YRgLpYm78de65kZ4M4DSwV"),
-    ("Google (reserve)", "wait", "The comparison is done. It draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "delete", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
+    ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
+    ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
+    ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
+NOT_ARCHIVED = []
 OLD = [
-    ("bandaged guide", "Made on 22 December. Still open: only you can end it.", "session_01YRgLpcSus17HDidjBPZrBE"),
-    ("2x2 guide", "Today, 14:35.", "session_01YRgLpbmjumjrw4KQyu5vRa"),
-    ("2x2 guide", "Today, 11:06.", "session_01YRgLpbKvPYVHeYk3qozvUD"),
-    ("2x2 video", "Today, 11:06. Never started.", "session_01YRgLpYiVd62Zdhxjvorwao"),
-    ("3x3 video", "Today, 10:49.", "session_01YRgLpZfX3y51Rz3AShQ6Xs"),
-    ("3x3 app", "Today, 10:47.", "session_01YRgLpZfS6hML9gyv3f4FJc"),
+    ("Five Axis 3x3 QA", "27 December, 22:00. Opened by mistake.", "session_01YRgLpcAFkGe31RpmYMMguf"),
+    ("Five Axis 3x3 guide", "27 December, 22:01. Opened by mistake.", "session_01YRgLpc9EjiEYaKdj7nb9Y3"),
+    ("Polaris video", "27 December, 16:08. The pictures of the three clips.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
+    ("Polaris guide", "27 December, 14:09.", "session_01YRgLpaUSqRiSHyaQmkB3qr"),
+    ("bandaged guide", "22 December.", "session_01YRgLpcSus17HDidjBPZrBE"),
+    ("3x3 guide", "The guide with the black cube.", "session_01YRgLpYHANPGAhNpedyx2gF"),
+    ("3x3 QA", "The videos checked, English and Hebrew.", "session_01YRgLpaH7TAdm3pLwUrN9jp"),
+    ("Test cube QA", "27 December, 14:49. A test.", "session_01YRgLpckcUXiDZWd38gXyeZ"),
+    ("Test cube app", "27 December, 14:50. A test.", "session_01YRgLpb3SCNHgc2M99uPRVq"),
+    ("Test cube guide", "27 December, 14:50. A test.", "session_01YRgLpcbxpiQao2JW83dPx8"),
+    ("Test cube video", "27 December, 14:50. A test.", "session_01YRgLpbxnSKkwk7tNeUT13w"),
+    ("2x2 app", "27 December, 11:06.", "session_01YRgLpb8tcwdaoJKCmiY4Gq"),
+    ("2x2 QA", "27 December, 11:06.", "session_01YRgLpbRkszsPoFGJZN8u3C"),
+    ("2x2 guide", "27 December, 16:19.", "session_01YRgLpba9A4G7evyEXbtxem"),
+    ("2x2 guide", "27 December, 14:35.", "session_01YRgLpbmjumjrw4KQyu5vRa"),
+    ("2x2 guide", "27 December, 11:06.", "session_01YRgLpbKvPYVHeYk3qozvUD"),
+    ("2x2 video", "27 December, 11:06. Never started.", "session_01YRgLpYiVd62Zdhxjvorwao"),
+    ("3x3 video", "27 December, 10:49.", "session_01YRgLpZfX3y51Rz3AShQ6Xs"),
+    ("3x3 app", "27 December, 10:47.", "session_01YRgLpZfS6hML9gyv3f4FJc"),
     ("3x3 app", "25 December.", "session_01YRgLpbNWQr4z6Zsu1irjhz"),
     ("3x3 app QA", "25 December.", "session_01YRgLpbyoxFz7qngWg39jeT"),
     ("3x3 cube guide simplification", "25 December.", "session_01YRgLpcQWVsczHfaTHvu4tW"),
     ("Polaris app", "26 December.", "session_01YRgLpbKueNb8zUhE9i343F"),
     ("Polaris video", "26 December.", "session_01YRgLpbQ8torXB76HBqX8BR"),
     ("Polaris Guide", "6 December.", "session_01YRgLpbxmSUQ3CEbY4diqQ7"),
-    ("Test QA", "Today, 10:35. A test.", "session_01YRgLpcnGSsmzTz3iPzpqUL"),
-    ("Test QA", "Today, 10:32. A test.", "session_01YRgLpbybJEtSmH3ekdtFN6"),
-    ("Test role QA", "Today, 10:23. A test.", "session_01YRgLpcFtLDnD53Bfp2UjKQ"),
-    ("Rehearsal 2", "Today, 10:34. A test.", "session_01YRgLpYNKRiWkvfLgFwbVMS"),
-    ("Rehearsal 3", "Today, 10:35. A test.", "session_01YRgLpcGT4fyLZpM9YuiA1W"),
+    ("Test QA", "27 December, 10:35. A test.", "session_01YRgLpcnGSsmzTz3iPzpqUL"),
+    ("Test QA", "27 December, 10:32. A test.", "session_01YRgLpbybJEtSmH3ekdtFN6"),
+    ("Test role QA", "27 December, 10:23. A test.", "session_01YRgLpcFtLDnD53Bfp2UjKQ"),
+    ("Rehearsal 2", "27 December, 10:34. A test.", "session_01YRgLpYNKRiWkvfLgFwbVMS"),
+    ("Rehearsal 3", "27 December, 10:35. A test.", "session_01YRgLpcGT4fyLZpM9YuiA1W"),
     ("Test cube app QA", "26 December. A test.", "session_01YRgLpc1BYPkaKYnkh8aaC5"),
     ("Test cube guide", "26 December. A test.", "session_01YRgLpbso3WqAN2m9hh1r1S"),
     ("Test cube app", "26 December. A test.", "session_01YRgLpYt74RDokcTHyhLsaJ"),
     ("Test cube video", "26 December. A test.", "session_01YRgLpYoK5eNTstcSD1bCHc"),
 ]
 
-TODO = [
-    ("Review the Polaris guide", "Best: solve the corners once by hand, only from the text of Step 1. Then the app gets its steps.", SITE + "guides/polaris-cube/"),
-    ("Send seven photos of the 2x2", "Six of the scrambled cube, one of each side; one of the solved cube from a corner. Daylight, on a table that isn't white.", ""),
-    ("Review the apps", "New versions: 3x3 1.15, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
-    ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Delete the ended sessions", "Tap a blue \"Ready to delete\", then delete the session from the menu of its chat. No hurry.", "#delete"),
-    ("Answer two questions", "Write \"next q\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+# what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
+# "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
+DO = {}
+
+# the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
+# A link is https://... when it is public, else its name in links.json
+PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4 Second layer", "5 Yellow cross", "6 Yellow corners in place", "7 Turn the yellow corners")
+VIDEOS = [
+    ("3x3", [("English, with your GAN", [(t, f"3x3 GAN {n}") for n, t in enumerate(PARTS)]),
+             ("Old cube, Hebrew voice, to be corrected", [(t, f"3x3 Hebrew {n}") for n, t in enumerate(PARTS)])]),
+    ("2x2", [("English", [(t, f"2x2 English {n}") for n, t in enumerate(("1 The story", "2 First layer", "3 Yellow corners in place", "4 Turn the yellow corners"), 1)])]),
+    ("Polaris", [("Clips, English voice", [(t, f"Polaris English {t}") for t in ("Full corner turn", "Elevator", "Star algorithm")])]),
+    ("Bandaged 5x5", [("On YouTube", [("The full solution, 63 minutes", "https://youtu.be/UPlcvhL_EKM"), ("Step 2 cases, 16 minutes", "https://youtu.be/ypQKJUOwzPE")])]),
 ]
 
-WORD = {"work": "Working", "wait": "Idle", "you": "For you", "delete": "Ready to delete", "closed": "Closed"}
+TODO = [
+    ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
+    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.9, Polaris 0.9, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
+    ("Your queue: one notification, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+]
+
+# model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
+# role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
+MODEL = {}                      # session id: another model than MODEL_ALL
+MODEL_ALL = "Opus 5.6"
+EFFORT = {"session_01YRgLpZpJtbXUmsGHgaaX4J": "medium", "session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium", "session_01YRgLpYm78de65kZ4M4DSwV": "medium", "session_01YRgLpbRkszsPoFGJZN8u3C": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
+EFFORT_ALL = "high"             # what Boaz saw in all of them, 2026-12-27, 16:01 UTC
+
+
+def levels():
+    """session id: the level it wrote itself"""
+    ref = "origin/claude/step2-video-inbox"
+    subprocess.run(["git", "fetch", "-q", "origin", "claude/step2-video-inbox"], check=False)
+    roles = subprocess.run(["git", "grep", "-h", "-E", "^(title|session|effort): ", ref, "--", "roles/"], capture_output=True, text=True, check=True).stdout
+    found, sid = {}, ""
+    for line in roles.splitlines():
+        key, _, value = line.partition(": ")
+        if key == "title":
+            sid = ""
+        elif key == "session":
+            sid = f"session_{value.strip()}"
+        elif sid:
+            found[sid] = value.strip()
+    return found
+
+
+LEVELS = levels()
+
+
+def runs_on(state, sid):
+    if not sid or state in ("archived", "closed"):
+        return ""
+    return f"{MODEL.get(sid, MODEL_ALL)}, {LEVELS.get(sid) or EFFORT.get(sid, EFFORT_ALL)}"
+
+
+WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked", "you": "For you", "archived": "Archived", "closed": "Closed"}
 ROLES = ("QA", "Guide", "App", "Video")
 e = html.escape
 
 
 def sticker(role, cube, state, text, sid, url=""):
-    inner = f"<b>{role}</b><span>{WORD[state]}</span>"
+    on = runs_on(state, sid)
+    inner = f"<b>{role}</b><span>{WORD[state]}</span>" + (f"<small>{e(on)}</small>" if on else "")
+    if sid in DO and state == "blocked":
+        return f'<a class="s {state}" href="#do-{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, see what you can do">{inner}</a>'
     return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, open the chat">{inner}</a>'
             if sid else f'<div class="s {state}">{inner}</div>')
 
 
 def row(name, state, text, sid, url=""):
     assert sid or state != "you", f"{name}: a 'For you' needs its chat"
-    assert sid or state != "delete", f"{name}: a 'Ready to delete' needs its chat"
-    tag = (f'<a class="tag {state}" href="{CHAT}{sid}" aria-label="{WORD[state]}: open the chat of {e(name)}">{WORD[state]}</a>' if state in ("you", "delete")
+    assert sid or state != "archived", f"{name}: an 'Archived' needs its chat"
+    assert state != "blocked" or "your" not in text or sid in DO, f"{name}: blocked by Boaz, so DO must say what Boaz can do"
+    todo = sid in DO and state == "blocked"
+    tag = (f'<a class="tag {state}" href="#do-{sid}">What you can do</a>' if todo
+           else f'<a class="tag {state}" href="{CHAT}{sid}" aria-label="{WORD[state]}: open the chat of {e(name)}">{WORD[state]}</a>' if state in ("you", "archived")
            else f'<span class="tag {state}">{WORD[state]}</span>')
-    chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid and state not in ("you", "delete") else ""
+    chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid and state not in ("you", "archived") else ""
     what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
-    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{chat}</li>'
+    on = f'<p class="on">{e(runs_on(state, sid))}</p>' if runs_on(state, sid) else ""
+    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{on}{chat}</li>'
 
 
-def page():
+# "Refresh" (Boaz, 2026-12-27: "add to the session page a refresh button"): a comment for the manager, which wakes its session.
+# It updates the page, and the open page loads the new version by itself. The artifact declares {"comments": {}} for this.
+REFRESH = """{
+const button = document.getElementById('refresh'), told = document.getElementById('told'), KEY = 'refresh-asked', WAIT = 5 * 60000;
+const made = Number(button.dataset.made);
+const show = (label, text) => { button.textContent = label; told.textContent = text; };
+const clock = time => new Date(time).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+let asked = 0;
+const keep = time => { asked = time; try { time ? sessionStorage.setItem(KEY, time) : sessionStorage.removeItem(KEY); } catch {} };
+const waiting = () => asked && Date.now() - asked < WAIT;
+const wait = () => show('Asked, please wait', 'Asked at ' + clock(asked) + '. The manager looks now; this page changes by itself in a minute or two.');
+try { asked = Number(sessionStorage.getItem(KEY)) || 0; } catch {}
+if (asked && made > asked) { keep(0); show('Refresh', 'Done: new since ' + clock(made) + '.'); }
+else if (waiting()) wait();
+setInterval(() => { if (asked && !waiting()) { keep(0); show('Refresh', 'No news yet: the manager is busy with something else. Tap to ask again.'); } }, 5000);
+button.addEventListener('click', async () => {
+  if (button.dataset.busy || waiting()) { if (waiting()) wait(); return; }
+  button.dataset.busy = 1;
+  show('Asking ...', 'One moment. If a question appears, allow this page to write to the manager.');
+  try {
+    const comments = await window.claude?.use('comments');
+    if (!comments || await comments.canSendToClaude() !== 'available') show('Refresh', 'The manager is not reachable from here now. Write "refresh" in its chat.');
+    else {
+      const now = Date.now();
+      await comments.sendToClaude({ anchor: await comments.anchorFor(button), text: 'Refresh the page "Cube sessions" now.' });
+      keep(now); wait();
+    }
+  } catch (error) {
+    show('Refresh', error?.code === 'consent_required' ? 'Not sent: the page needs your OK to write to the manager. Tap again and allow it.' : 'That failed. Write "refresh" in the chat of the manager.');
+  }
+  delete button.dataset.busy;
+});
+}"""
+
+
+# a link inside the page: some viewers of the artifact don't follow "#..." by themselves
+JUMP = """for (const link of document.querySelectorAll('a[href^="#"]')) link.addEventListener('click', event => {
+  event.preventDefault(); document.getElementById(link.getAttribute('href').slice(1)).scrollIntoView({ behavior: 'smooth', block: 'start' });
+});"""
+
+
+def do_card(sid, links):
+    title, how, names, say = DO[sid]
+    missing = [n for n in names if n not in links]
+    assert not missing, f"links.json lacks {missing}: they are in the manager's memory \"private links\""
+    watch = "".join(f'<a class="go" href="{e(links[n])}">{e(n)}</a>' for n in names)
+    return (f'<li class="do" id="do-{sid}"><h3>{e(title)}</h3><p>{e(how)}</p><p class="gos">{watch}</p>'
+            f'<p>Then write to the manager: {e(say)}</p><p class="gos"><a class="go" href="{CHAT}{OTHERS[0][3]}">Open the manager\'s chat</a></p></li>')
+
+
+def usage_map(use):
+    """How much each cube has used (Boaz, 2026-12-27). The numbers are private: usage.json beside OUT.html, never in git."""
+    if not use:
+        return ""
+    whole, most = sum(x[1] for x in use["rows"]), max(x[1] for x in use["rows"])
+    bars = "".join(f"<li><h3>{e(t)}</h3><b>{round(100 * n / whole)}%</b><span>${n}</span><i style='width:{100 * n / most:.1f}%'></i><p>{e(d)}</p></li>" for t, n, d in use["rows"])
+    return (f"<div class='usage' id='usage'><div class='wrap'><h2>Usage of each cube</h2><p>As of {e(use['at'])}, counted from the start of each session, about ${whole} together. "
+            "The dollars are an estimate to compare the sessions, not a bill.</p>"
+            f"<ul>{bars}</ul><p class='gos'><a class='chip' href='https://claude.ai/settings/usage'>Your limits, on Claude's own page</a></p></div></div>")
+
+
+def page(links, use=None):
+    blocked = [x[2] for r in ROWS.values() for x in r if x[0] == "blocked" and x[2] in DO]
+    do = "".join(do_card(sid, links) for sid in blocked)
     every = [x[0] for r in ROWS.values() for x in r] + [o[1] for o in OTHERS]
     n = {s: every.count(s) for s in WORD}
     board = "".join(f"<h3>{e(c)}</h3><div class='four'>{''.join(sticker(r, c, *cell) for r, cell in zip(ROLES, cells))}</div>"
                     for c, cells in ROWS.items())
+    # the manager above all (Boaz, 2026-12-27)
+    board = f"<h3>All cubes</h3><div class='four'>{sticker('Manager', 'All cubes', *OTHERS[0][1:])}</div>" + board
+    # the two machines that draw the videos (Boaz, 2026-12-27: "also the status of the two hardware")
+    machines = {"Home computer": "Home", "Google (reserve)": "Google"}
+    board += f"<h3>Hardware</h3><div class='four'>{''.join(sticker(machines[o[0]], 'Hardware', *o[1:]) for o in OTHERS if o[0] in machines)}</div>"
     lists = "".join(f"<section><h2>{e(c)}</h2><ul>{''.join(row(r, *cell) for r, cell in zip(ROLES, cells))}</ul></section>"
                     for c, cells in ROWS.items())
-    lists += f"<section><h2>For all cubes</h2><ul>{''.join(row(*o) for o in OTHERS)}</ul></section>"
-    old = "".join(row(t, "delete", d, sid) for t, d, sid in OLD)
-    lists += f"<section class='old' id='delete'><h2>Older sessions, ready to delete</h2><p>Their work is saved.</p><ul>{old}</ul></section>"
+    lists = f"<section class='top'><h2>Manager</h2><ul>{row(*OTHERS[0])}</ul></section>" + lists
+    lists += f"<section><h2>For all cubes</h2><ul>{''.join(row(*o) for o in OTHERS[1:])}</ul></section>"
+    old = "".join(row(t, "wait", d, sid) for t, d, sid in NOT_ARCHIVED) + "".join(row(t, "archived", d, sid) for t, d, sid in OLD)
+    lists += f"<section class='old' id='archived'><h2>Older sessions</h2><p>Nothing of theirs is in work. Everything needed is on main, or went on in a newer session.</p><ul>{old}</ul></section>"
     todo = "".join(f"<li><h3>{f'<a href={json.dumps(u)}>{e(t)}</a>' if u else e(t)}</h3><p>{e(d)}</p></li>" for t, d, u in TODO)
+    do = f"<h2>Blocked: only you can unblock it</h2><ul class='dos'>{do}</ul>" if do else ""
+    link = lambda name: name if name.startswith("https://") else links[name]
+    videos = "".join(f"<section><h3>{e(cube)}</h3>" + "".join(
+        f"<p>{e(what)}</p><p class='gos'>{''.join(f'<a class=chip href={json.dumps(link(u))}>{e(t)}</a>' for t, u in some)}</p>" for what, some in kinds) + "</section>"
+        for cube, kinds in VIDEOS)
+    is_are = lambda k: f"{k} {'is' if k == 1 else 'are'}"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Cube sessions</title>
-<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, idle, for you, ready to delete, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
+<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, blocked, idle, for you, archived, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -139,36 +295,49 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-
 header,main,.wrap{{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}}
 header{{padding-top:28px;padding-bottom:20px}}
 h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{margin:0 0 8px;color:var(--soft)}}
+.now{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}}#refresh{{font:inherit;font-weight:500;min-height:44px;padding:0 20px;border:0;border-radius:9px;background:#0046ad;color:#fff;cursor:pointer}}#refresh:hover{{background:#003a90}}#refresh:active{{transform:scale(.96)}}#told{{color:var(--ink);font-weight:500}}
 .board{{background:#161618;color:#fff;padding:24px 0 30px}}
 .board .wrap{{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 20px;align-items:center}}
 .board h3{{margin:0;font-size:18px;font-weight:500}}
 .four{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}}
 .s{{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 10px;border-radius:9px;text-decoration:none;line-height:1.25;font-size:14px}}
-.s b{{font-size:17px}}
-.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ffd500;color:#161616}}.closed{{background:#e6e6e1;color:#4a4a45}}.delete{{background:#0046ad;color:#fff}}
-.board .closed{{background:#3a3a3e;color:#c9c9c4}}
+.s b{{font-size:17px}}.s small{{font-size:13px;margin-top:3px}}main li p.on{{font-size:14px;color:var(--ink)}}
+.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ff8000;color:#161616}}.blocked{{background:#ffd500;color:#161616}}.closed{{background:#3a3a3e;color:#d6d6d1}}.archived{{background:#a6a6aa;color:#161616}}
 a:focus-visible{{outline:3px solid #4d94ff;outline-offset:2px}}
 .todo{{background:#c01a34;color:#fff;padding:26px 0 30px}}.todo a{{color:#fff}}
+.key{{margin-bottom:14px;color:var(--soft)}}
 h2{{font-size:25px;line-height:1.15;margin:0 0 12px}}
 .todo ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px}}
+.jump{{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:9px;border:2px solid currentColor;color:var(--link);font-weight:500;text-decoration:none}}
+.videos{{padding:32px 0 8px}}.films{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px 48px}}.films h3{{margin:0;font-size:19px}}.films p{{margin:4px 0;color:var(--soft)}}.gos{{display:flex;flex-wrap:wrap;gap:8px}}.films .gos{{margin:6px 0 12px}}.chip{{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--line);color:var(--link);font-weight:500;text-decoration:none}}.chip:hover{{border-color:currentColor}}
+.todo .dos{{margin-bottom:30px}}.do{{background:#ffd500;color:#161616;border-radius:9px;padding:16px 18px 18px;scroll-margin-top:12px}}.todo .go{{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9px;background:#161616;color:#fff;text-decoration:none;font-weight:500}}.do .gos{{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}}.do h3{{font-size:20px}}
 ul{{list-style:none;margin:0;padding:0}}li h3{{margin:0;font-size:17px}}li p{{margin:2px 0 0}}
 main{{padding-top:32px;padding-bottom:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:36px 48px}}
 main li{{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}}
 main li p{{grid-column:1/-1;color:var(--soft)}}
 .tag{{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:500}}
-main p a{{color:var(--link)}}.s.you span,.s.delete span,a.tag{{text-decoration:underline;text-underline-offset:3px}}
-a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;padding:0 12px;color:#fff}}
+main p a{{color:var(--link)}}.s.you span,.s.blocked span,.s.archived span,a.tag{{text-decoration:underline;text-underline-offset:3px}}
+a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;padding:0 12px}}
 .open{{grid-column:3;grid-row:1;color:var(--link);display:inline-flex;align-items:center;min-height:44px;font-size:15px}}
 @media(max-width:640px){{.board .wrap{{grid-template-columns:minmax(0,1fr);gap:6px}}.board h3{{margin-top:8px;font-size:16px}}.s{{padding:8px;font-size:13px}}.s b{{font-size:16px}}}}
-.old{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
+.old,.top{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
+.usage{{padding:32px 0 8px}}.usage p{{color:var(--soft);margin:0 0 14px;max-width:65ch}}.usage li{{display:grid;grid-template-columns:minmax(0,1fr) auto 3.5rem;gap:2px 12px;align-items:baseline;padding:10px 0}}.usage li span{{text-align:right}}.usage li i{{grid-column:1/-1;height:12px;border-radius:4px;background:#0046ad}}.usage li p{{grid-column:1/-1;margin:2px 0 0;font-size:14px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p>As of {e(STAMP)}, your time. {n['work']} work, {n['wait']} are idle, {n['delete']} are ready to delete, {n['closed']} are closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session. The manager looks every ten minutes and updates the page when something has changed. Load it again to see the newest.</p><p><b>Idle:</b> the session is open and has nothing to do now. <b>Ready to delete:</b> it has ended and its work is saved; tap it to open the chat and delete it there. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks when you press Refresh, or when a session is finished.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<p class="wrap key">The last line of a sticker: model and effort level. New sessions start on {MODEL_ALL}, medium; only the manager is on high.</p>
 <div class="board"><div class="wrap">{board}</div></div>
-<div class="todo"><div class="wrap"><h2>What waits for you</h2><ul>{todo}</ul></div></div>
+<div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
+<div class="videos" id="videos"><div class="wrap"><h2>All videos</h2><div class="films">{videos}</div><p class="gos"><a class="chip" href="{links["all videos"]}">The folder with everything, in Drive</a></p></div></div>
+{usage_map(use)}
 <main>{lists}</main>
+<script>{REFRESH}
+{JUMP}</script>
 </body></html>
 """
 
 
 if __name__ == "__main__":
-    open(sys.argv[1], "w", encoding="utf-8").write(page())
+    out = pathlib.Path(sys.argv[1])
+    private = out.with_name("links.json")
+    usage = out.with_name("usage.json")
+    out.write_text(page(json.loads(private.read_text()), json.loads(usage.read_text()) if usage.exists() else None), encoding="utf-8")

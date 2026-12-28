@@ -24,10 +24,20 @@ code { padding: 1px 5px; }
 pre { padding: 12px 14px; overflow-x: auto; font-size: 1.05rem; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95rem; }
 th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+@media (max-width: 400px) { table.tight { font-size: .85rem; } .tight th, .tight td { padding: 6px 4px; } }   /* four columns on a small phone */
 th { color: var(--muted); font-weight: 600; }
 figure { margin: 20px 0; }
 figure img { width: 100%; height: auto; display: block; }
 figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+/* <body class="numbered">: "Figure 12." before each caption, counted by the page (every figure has one picture and a caption) */
+.numbered { counter-reset: figure; }
+.numbered figure { counter-increment: figure; }
+.numbered figcaption::before { content: "Figure " counter(figure) ". "; font-weight: 700; color: var(--fg); }
+/* how large a picture is at most: one cube; one cube with rings or words; several cubes. On a phone also the pictures in pairs */
+.numbered .one img { max-width: 300px; margin: 0 auto; }
+.numbered .words img { max-width: 400px; margin: 0 auto; }
+.numbered .several img { max-width: 540px; margin: 0 auto; }
+@media (max-width: 560px) { .numbered .grid2 img { max-width: 300px; margin: 0 auto; } }
 .note { border-left: 3px solid var(--accent); padding: 4px 12px; color: var(--muted); }
 .credit { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--card);
           border-radius: 8px; padding: 10px 14px; margin: 0 0 20px; }

@@ -11,6 +11,7 @@ run guide python3 tools/guide-check.py &
 run rules python3 tools/guide-rules-check.py polaris-cube &
 run links node tools/contents-links.js &
 run fit node tools/cheat-sheet-fit.js &
+run sharp node tools/pictures-sharp.cjs polaris-cube &
 run app python3 tools/app-version-check.py &
 wait
 for f in "$T"/*; do echo "== $(basename "$f")"; grep -i polaris "$f"; tail -n 2 "$f"; done

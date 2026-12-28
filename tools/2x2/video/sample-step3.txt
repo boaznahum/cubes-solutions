@@ -1,0 +1,17 @@
+# The sample, to see before the rest is drawn (#167): one corner of step 3, 26 seconds. Its words are those of part 4.
+
+voice Umbriel
+speed 0.8
+
+title Step 3: orient the yellow corners
+show solve_step2
+text Below the cube floats its bottom:|the first layer, the white one, is done.
+during shadows bottom
+wait 4.2
+text Yellow is on the right side of this corner.|So we do these moves once.
+during picture twist-1 yellow blue orange
+do R' D' R D R' D' R D
+picture off keep
+text Yellow is on top. The first layer looks broken now.|That is expected: it comes back after the last corner.
+outline yellow blue orange
+wait 8

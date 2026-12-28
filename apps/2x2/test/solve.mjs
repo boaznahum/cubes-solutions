@@ -19,10 +19,10 @@ export function scramble(seed, n = 20) {
 export const PAGE = new URL('../../../guides/2x2/index.html', import.meta.url);
 export const { cases: CASES } = readPage(fs.readFileSync(PAGE, 'utf8'));
 /** Plays a cube to its end: {answers, moves, cube}. */
-export function solve(start, cases = CASES) {
+export function solve(start, cases = CASES, way = 'beginner') {
   const cube = start.copy(), answers = [], moves = [];
   for (const step of STEPS) for (let mine = null, n = 0; ; n++) {
-    const hit = next(step, cases, (at, f) => cube.see(at, f), mine); if (hit.do === 'none' || n > 40) throw new Error(`${step}: ${n > 40 ? 'in a circle' : 'no case fits'}`);
+    const hit = next(step, cases, (at, f) => cube.see(at, f), mine, way); if (hit.do === 'none' || n > 40) throw new Error(`${step}: ${n > 40 ? 'in a circle' : 'no case fits'}`);
     const { rule, mine: keep, ...said } = hit; mine = keep || null;
     answers.push({ step, ...said, ...(rule ? { case: rule.case, shows: rule.shows } : {}) });
     if (hit.do === 'done') break;

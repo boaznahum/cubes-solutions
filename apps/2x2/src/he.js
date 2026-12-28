@@ -69,13 +69,29 @@ export const HE = {
   'Is a corner in its place? Compare it with the corner right below it.': `הַאִם פִּינָה ${HER}? הַשְׁווּ אוֹתָהּ לַפִּינָה שֶׁבְּדִיּוּק מִתַּחְתֶּיהָ.`,
   'The same two colours: it is in its place.': `אוֹתָם שְׁנֵי צְבָעִים: הִיא ${HER}.`,
   'Not the same two colours: it is not in its place.': `לֹא אוֹתָם שְׁנֵי צְבָעִים: הִיא לֹא ${HER}.`,
-  'We look at all four like that, and count. We need exactly one in its place.': 'כָּכָה בּוֹדְקִים אֶת כָּל הָאַרְבַּע, וְסוֹפְרִים. צָרִיךְ שֶׁבְּדִיּוּק אַחַת תִּהְיֶה בַּמָּקוֹם שֶׁלָּהּ.',
-  'Now we count again.': 'עַכְשָׁיו סוֹפְרִים שׁוּב.',
+  'We look at the others like that too.': 'גַּם אֶת הָאֲחֵרוֹת בּוֹדְקִים כָּכָה.',
   'No corner is in its place: turn on.': `אַף פִּינָה לֹא ${HER}: מַמְשִׁיכִים לְסוֹבֵב.`,
-  'Exactly one corner is in its place: orange.': `בְּדִיּוּק פִּינָה אַחַת ${HER}, ${ORANGE}.`,
-  'Two corners are in their places: orange. We need exactly one, so turn on.': `שְׁתֵּי פִּינוֹת ${THEIRS}, ${THEY}. צָרִיךְ בְּדִיּוּק אַחַת, אָז מַמְשִׁיכִים לְסוֹבֵב.`,
-  'Three turns, and never exactly one. So we do the moves once, and count again after them.': 'שְׁלוֹשָׁה סִיבּוּבִים, וְאַף פַּעַם לֹא בְּדִיּוּק אַחַת. אָז עוֹשִׂים אֶת הַמַּהֲלָכִים פַּעַם אַחַת, וְאַחֲרֵיהֶם סוֹפְרִים שׁוּב.',
+  'Two corners are in their places, side by side: orange. The other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ לְיַד זוֹ, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
+  'Two corners are in their places, across from each other: orange. The other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ מוּל זוֹ בַּאֲלַכְסוֹן, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
+  'One corner is in its place. We need two side by side, so turn on.': `פִּינָה אַחַת ${HER}. צָרִיךְ שְׁתַּיִים, זוֹ לְיַד זוֹ, אָז מַמְשִׁיכִים לְסוֹבֵב.`,
+  'This is called parity.': 'לָזֶה קוֹרְאִים פָּרִיטִי.',
+  'A 3x3 never shows it alone: there, edges are swapped too.': 'בְּשָׁלוֹשׁ עַל שָׁלוֹשׁ זֶה אַף פַּעַם לֹא קוֹרֶה לְבַד: שָׁם גַּם צְלָעוֹת מִתְחַלְּפוֹת.',
+  'Hold them at the back. The two swapped ones are in front.': 'הַחְזִיקוּ אוֹתָן מֵאָחוֹר. הַשְּׁתַּיִים שֶׁהִתְחַלְּפוּ נִמְצָאוֹת מִקָּדִימָה.',
+  'We do the same moves twice, with a half turn of the top between them.': 'עוֹשִׂים אוֹתָם מַהֲלָכִים פַּעֲמַיִים, וּבֵינֵיהֶם חֲצִי סִיבּוּב שֶׁל הַשִּׁכְבָה הָעֶלְיוֹנָה.',
+  'Now the top.': 'עַכְשָׁיו הַשִּׁכְבָה הָעֶלְיוֹנָה.',
+  'And the top once more.': 'וְשׁוּב הַשִּׁכְבָה הָעֶלְיוֹנָה.',
+  'The moves swap the two in front, and nothing else.': 'הַמַּהֲלָכִים מַחְלִיפִים בֵּין הַשְּׁתַּיִים שֶׁמִּקָּדִימָה, וְשׁוּם דָּבָר אַחֵר לֹא מִשְׁתַּנֶּה.',
+  'We do the moves once, from any side, and then count again.': 'עוֹשִׂים אֶת הַמַּהֲלָכִים פַּעַם אַחַת, מִכָּל צַד שֶׁרוֹצִים, וְאָז סוֹפְרִים שׁוּב.',
   'It must be at the front, on the right. There it stays.': 'הִיא צְרִיכָה לִהְיוֹת מִקָּדִימָה, מִיָּמִין. שָׁם הִיא נִשְׁאֶרֶת.',
+  'No corner is in its place.': `אַף פִּינָה לֹא ${HER}.`,
+  'Turn the top until a corner is in its place.': `סוֹבְבוּ אֶת הַשִּׁכְבָה הָעֶלְיוֹנָה עַד שֶׁפִּינָה ${HER}.`,
+  'We need only one corner in its place.': `מַסְפִּיקָה פִּינָה אַחַת ${HER}.`,
+  "From now on, until Step 3, don't turn the whole cube.": `מֵעַכְשָׁיו וְעַד שָׁלָב שָׁלוֹשׁ לֹא מְסוֹבְבִים ${ALL}.`,
+  'Now count the other three.': 'עַכְשָׁיו סוֹפְרִים אֶת שָׁלוֹשׁ הָאֲחֵרוֹת.',
+  'Count the other three again.': 'סוֹפְרִים שׁוּב אֶת שָׁלוֹשׁ הָאֲחֵרוֹת.',
+  'None of them is in its place.': `אַף אַחַת מֵהֶן לֹא ${HER}.`,
+  'Only one of them is in its place: orange. The other two are swapped.': `רַק אַחַת מֵהֶן ${HER}, ${ORANGE}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
+  "It doesn't matter which corner is in its place: the moves swap the two on the left.": 'לֹא מְשַׁנֶּה אֵיזוֹ פִּינָה בַּמָּקוֹם שֶׁלָּהּ: הַמַּהֲלָכִים מַחְלִיפִים בֵּין הַשְּׁתַּיִים שֶׁמִּשְּׂמֹאל.',
   'The moves take the other three corners one place further.': 'הַמַּהֲלָכִים מְקַדְּמִים אֶת שָׁלוֹשׁ הַפִּינוֹת הָאֲחֵרוֹת מָקוֹם אֶחָד.',
   'They are not in their places yet. The same moves once more.': `הֵן עוֹד לֹא ${THEIRS}. אוֹתָם מַהֲלָכִים עוֹד פַּעַם.`,
   // step 3
@@ -111,7 +127,7 @@ export const shown = t => t.replace(POINTS, '').replace(/קוביה/g, 'קובי
 const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר', x: 'אֶקס', y: 'וואי', z: 'זֶד' }, AFTER = { "'": ' גֵרֵש', 2: ' שתיים' };
 /** What the voice gets: only these points. All of them sound awful in this voice, a few are the best (Boaz, 2026-12-25). Each is on a word that can be read in
  *  two ways: he or she (פונה), or another word (עשו: do, not Esau). */
-const ONLY = { 'פונה': 'פונֶה', 'עולה': 'עולָה', 'מעלה': 'מעלֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'אליה': 'אליהָ', 'הפכו': 'הִפכו', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צלע': 'צֶלע', 'צבע': 'צֶבע', 'קו': 'קַו', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'מחדש': 'מֵחדש', 'מכניס': 'מַכניס' };
+const ONLY = { 'פריטי': 'פָּרִיטִי', 'פונה': 'פונֶה', 'עולה': 'עולָה', 'מעלה': 'מעלֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'אליה': 'אליהָ', 'הפכו': 'הִפכו', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צלע': 'צֶלע', 'צבע': 'צֶבע', 'קו': 'קַו', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'מחדש': 'מֵחדש', 'מכניס': 'מַכניס' };
 /** As it is spoken: moves in Hebrew words, and only the points of ONLY. */
 export function spoken(t) {
   const plain = t.replace(POINTS, '').replace(/קוביה/g, 'קובייה').replace(/השניה/g, 'השנייה');
