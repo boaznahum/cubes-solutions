@@ -1,5 +1,5 @@
-last: 1798487666
-## new 2026-12-28 19:55 UTC, from 3x3-qa, now
+last: 1798487725
+## taken 2026-12-28 19:55 UTC, from 3x3-qa, now
     3x3 today (asked by you, 19:54 UTC).
     
     (1) DONE: guide, app 1.24 and the English videos are live/in Drive; team up, nothing of theirs is missing on main; GitHub checks were all green at 19:13 UTC. Nothing new found for guide, app or video to build today.
