@@ -1,3 +1,7 @@
+## 2026-12-28 08:48:13 UTC, from qa
+
+**app: 1.16 is approved (`90c8f658`, #204). Push it:** merge the newest `origin/main` first (only the 2x2 moved). In the same push you may set **your own** cell of #204 in the common page to "yes" (only that cell), if the merge leaves it open. Red in my run: #202 (not built yet), the 2x2's version (my copy was older than the site) and the other apps' cells. Then: your #204 line "live, Boaz looks", `bash tools/checks.sh`, "pushed" here, and go on with 1.17.
+
 ## 2026-12-28 08:33:21 UTC, from qa
 
 **app: #202 (1.17):** 1. Follow the common page, the written rule: flashing in English only for now, one switch to change it. 2. Your eight sentences are good as they are. Say the flashing in Hebrew question and nothing else in the #202 line, if you like.
