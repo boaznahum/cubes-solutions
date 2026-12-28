@@ -209,7 +209,7 @@ PAGE = """<!DOCTYPE html>
 :root[data-theme=dark]{color-scheme:dark;--bg:#1a1a19;--ink:#fff;--muted:#c3c2b7;--line:#383835;--bar:#3987e5}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
 main{max-width:36rem;margin:0 auto;padding:1.25rem 1rem 2rem}
-h1{font-size:1.1rem;margin:0}h2{font-size:1rem;margin:2rem 0 .5rem}p{color:var(--muted);margin:.25rem 0}
+h1{font-size:1.1rem;margin:0}h3{font-size:.95rem;margin:1.25rem 0 0}h2{font-size:1rem;margin:2rem 0 .5rem}p{color:var(--muted);margin:.25rem 0}
 .hero{font-size:2.6rem;font-weight:650;margin:1rem 0 0;color:var(--ink)}
 .row{margin:.9rem 0}.label{display:flex;justify-content:space-between;gap:1rem}.label span:last-child{color:var(--muted);white-space:nowrap}
 .bar{height:10px;border-radius:0 4px 4px 0;background:var(--bar);margin-top:.3rem;min-width:2px}
@@ -236,6 +236,14 @@ def page(path, window_text, as_of, total, groups, notes):
         parts = " · ".join(f"{job(r)} {v[0] / 1e6:.1f}" for r, v in jobs)
         out.append(f'<div class="row"><div class="label"><span>{e(cube)}</span><span>{tokens / 1e6:.1f} M · ${cost:.2f}</span></div>'
                    f'<div class="bar" style="width:{100 * tokens / most:.1f}%"></div><div class="jobs">{e(parts)}</div></div>')
+    out.append("<h2>Per cube</h2>")
+    for cube, (tokens, cost, _), jobs in groups:
+        if not jobs:  # manager, infra, other: nothing to split
+            continue
+        out.append(f"<h3>{e(cube)}</h3><table><tr><th>Job</th><th>M tokens</th><th>Est. $</th><th>Share</th></tr>")
+        for name, v in jobs:
+            out.append(f"<tr><td>{e(job(name))}</td><td>{v[0] / 1e6:.1f}</td><td>{v[1]:.2f}</td><td>{100 * v[0] / tokens:.0f}%</td></tr>")
+        out.append(f"<tr><td><b>Total</b></td><td><b>{tokens / 1e6:.1f}</b></td><td><b>{cost:.2f}</b></td><td></td></tr></table>")
     out.append("<h2>By job</h2><table><tr><th>Job</th><th>Sessions</th><th>M tokens</th><th>Est. $</th></tr>")
     by_job = {}
     for cube, sub, jobs in groups:
