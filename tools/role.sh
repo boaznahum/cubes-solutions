@@ -84,7 +84,16 @@ show() {    # ID: all that a session of this role must know
   [ -f "tools/$1/STATE.md" ] && echo "FIRST, before all this: read tools/$1/STATE.md, your memory, and do its \"The first five minutes\"."
   if git cat-file -e "$ref:memory/$1.md" 2>/dev/null; then echo; echo "--- Your memory (the issues are right where it is older)"; git show "$ref:memory/$1.md"; echo "--- End of the memory"; echo; fi
   [[ $(field state) == ready* ]] && echo "- You were ready to end. If you go on now: bash tools/role.sh take $1"
-  echo "- Read \"The sessions of a cube\" in HOW-TO-MAKE-A-GUIDE.md."
+  local read="rules/all-roles.md"      # each role reads only its own rules (Boaz, 2026-12-28)
+  case $job in
+    manager) read="$read rules/sessions.md rules/issues.md" ;;
+    qa) read="$read rules/sessions.md rules/issues.md, and HOW-TO-MAKE-A-GUIDE.md section 1 (its other sections when you check that work)" ;;
+    guide) read="$read rules/worker.md rules/issues.md HOW-TO-MAKE-A-GUIDE.md" ;;
+    app) read="$read rules/worker.md rules/issues.md apps/HOW-TO-MAKE-AN-APP.md" ;;
+    video) read="$read rules/worker.md, and HOW-TO-MAKE-A-GUIDE.md sections 6 to 8" ;;
+    watcher) read="rules/all-roles.md and the skill sessions-watcher" ;;
+  esac
+  echo "- Read these rules, and no others unless your work needs them: $read."
   case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
   echo "- FIRST check your model and effort (get_session): $m, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } < message.md"; done
