@@ -10,6 +10,16 @@ const TESTS = {
     const l = Object.keys(parts).filter(k => !parts[k]); return [!l.length, l.length ? `there: ${Object.keys(parts).filter(k => parts[k]).join(', ') || 'nothing'}; not yet: ${l.join(', ')}` : 'all its parts are there', cube];
   } },
   188: { says: 'enter the cube by hand', test: async ({ page }) => { const p = await page(undefined, { at: '' }); await p.click('#byHand'); const n = await p.locator('.face button').count(); await p.click('[data-key=colourR]'); await p.click('.face button >> nth=0'); const is = n === 13 && await p.locator('.face .has').count() === 1; return [is, `a side has ${n} fields, and a tap colours one`, !p.errors.length]; } },
+  196: { says: 'every picture comes back after the background', test: async ({ page }) => {      // the other screens: page.cjs. Here also the two pictures of "Is this your cube?"
+    const cube = await page(undefined, { at: '' }), at = await cube.evaluate(async () => { const { FIELDS, read } = await import('./src/hand.js'), { ready } = await import('./src/bank.js'), c = read(ready((await (await fetch('cubes.json')).json())[9])); return '#check=' + FIELDS.map(id => c[id]).join('') + '0'; });
+    const said = []; let good = true;
+    for (const [what, hash, least] of [['the live cube', '#turn', 3], ['"Is this your cube?"', at, 2]]) {
+      const p = await page(undefined, { at: hash }), points = () => p.evaluate(() => [...document.querySelectorAll('canvas')].filter(c => c.clientWidth).map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 128; return n; }));
+      await p.waitForTimeout(1500); const was = await points(), none = await p.evaluate(() => { let left = 0; for (const c of document.querySelectorAll('canvas')) { const g = c.getContext('2d'); if (!c.width || !g) continue; g.clearRect(0, 0, c.width, c.height); left += g.getImageData(0, 0, c.width, c.height).data.some(v => v); } return left; });
+      await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(2500); const now = await points(), ok = was.length >= least && was.every(n => n > 500) && !none && now.join() === was.join() && !p.errors.length; good &&= ok; said.push(`${what}: ${was.length} pictures, ${ok ? 'all back' : `${was} -> ${now}`}`);
+    }
+    return [good, said.join('; '), good];
+  } },
 };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;

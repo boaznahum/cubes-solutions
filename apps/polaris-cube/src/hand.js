@@ -76,7 +76,7 @@ export function possible(colours) {
   const side = most, sits = Object.fromEntries([...at]), groups = [['star', 0], ['corner', 0], ['corner', 1], ['leaf', 0], ['leaf', 1]].map(([k, n]) => SPOTS.filter(s => s.kind === k && s.group === n).map(s => s.q));
   for (const g of groups) {
     const home = g.map(p => (side ? away[p] : p)), order = g.map(p => home.indexOf(sits[p])); if (even(order)) continue;
-    const k = kind(g[0]); bad(home.flatMap(q => SPOT[q].fields), { star: 'Two stars are swapped.', corner: 'Two of these four corners are swapped.', leaf: 'Two of these leaves are swapped.' }[k]);
+    const k = kind(g[0]); bad(home.flatMap(q => SPOT[q].fields), { star: 'Two stars are swapped.', corner: 'Two of these corners are swapped.', leaf: 'Two of these leaves are swapped.' }[k]);
   }
   return { wrong: [...wrong], why: why.length ? `${why[0]} Is it so on your cube? Then it was taken apart once.` : '' };
 }

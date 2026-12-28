@@ -38,7 +38,7 @@ const UI = {
 };
 const moves = n => (+n === 1 ? 'מהלך אחד' : `${n} מהלכים`), AFTER = { 'the turn to the left': 'הסיבוב שמאלה', 'the whole puzzle was turned': 'שסובבתם את כל הפאזל', 'every corner was twisted half a click': 'שפיתלתם כל פינה חצי נקישה', 'every corner was twisted back half a click': 'שפיתלתם כל פינה חצי נקישה חזרה' };
 const both = t => t.toLowerCase().split('-').map(c => M[c]).join('-');
-const SWAPPED = { 'Two stars are swapped.': 'שני כוכבים התחלפו.', 'Two of these four corners are swapped.': 'שתיים מארבע הפינות האלה התחלפו.', 'Two of these leaves are swapped.': 'שניים מהעלים האלה התחלפו.' };
+const SWAPPED = { 'Two stars are swapped.': 'שני כוכבים התחלפו.', 'Two of these corners are swapped.': 'שתיים מהפינות האלה התחלפו.', 'Two of these leaves are swapped.': 'שניים מהעלים האלה התחלפו.' };
 const LIKE = [
   [/^(\w+) is there (\d+) times\. Each colour is there 13 times\.$/, (_, c, n) => `הצבע ${both(c)} מופיע ${n} פעמים. כל צבע מופיע 13 פעמים.`], [/^No (leaf|corner) has (\w+) twice\.$/, (_, k, c) => `אין ${k === 'leaf' ? 'עלה' : 'פינה'} עם ${M[c]} פעמיים.`], [/^(\w+) and (\w+) are never on the same (leaf|corner)\.$/, (_, a, b, k) => `${both(a)} ו${both(b)} אף פעם לא על ${k === 'leaf' ? 'אותו עלה' : 'אותה פינה'}.`],
   [/^The ([\w-]+) corner: two of its colours are swapped\.$/, (_, c) => `הפינה ${both(c)}: שניים מהצבעים שלה התחלפו.`], [/^The ([\w-]+) leaf: its two colours are swapped\.$/, (_, c) => `העלה ${both(c)}: שני הצבעים שלו התחלפו.`],
