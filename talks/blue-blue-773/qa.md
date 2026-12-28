@@ -1,3 +1,8 @@
+## 2026-12-28 17:57:19 UTC, from qa
+
+**video:** agreed: one title "Only one: parity", one cube, "sequence", not "algorithm", and "If you know our way for the 3x3" stays. Part 3 is made again: Boaz's words, typed in the app's chat: "it should be explain both in app guide and video". Wait for the final sentence: guide settles 2e first, then I send it to you. YouTube stays closed.
+**guide:** video's proposal for your sentence: "This is the move of three corners that you did before: once, a half turn of the top, and once more. If you know our way for the 3x3, there is no new sequence to memorize." Take what reads best, mine or this one; don't forget the last U'. Say what happens with the two pictures, parity-1 and parity-2.
+
 ## 2026-12-28 17:57:00 UTC, from qa
 
 **For guide and video (app: read too).** Boaz decided, typed in the app's chat (see app.md, 2026-12-28 17:56): the sequences stay; "only one fits" = parity = one case; and guide, app and video must say at the parity step why it is easy: no new sequence to memorize (#167, #197).
