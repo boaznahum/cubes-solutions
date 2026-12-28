@@ -29,9 +29,9 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("held", "Blocked by the 3x3 app's tests of #202 (1.23). #204 is live.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+        ("wait", "#204 and #202 are live (3x3 1.23).", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "#202 (1.23): the last long tests are running.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
+        ("archived", "Finished: #204 and #202 are live (3x3 1.23).", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
@@ -130,7 +130,7 @@ DO = {"session_01YRgLpZfixFfH9oCMXrSeAr": ("2x2 videos: are the four films good 
       ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {"session_01YRgLpZmDrKU6U6nFtu7dNd": "3x3 app"}
+BY = {}
 
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json
@@ -145,7 +145,7 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
-    ("Review the apps", "New versions: 3x3 1.22, 2x2 1.11, Polaris 1.2, Skewb 1.15, bandaged 2.19.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.23, 2x2 1.12, Polaris 1.3, Skewb 1.17, bandaged 2.20.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue: one notification, four questions, one task, and two waiting for your answer", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
