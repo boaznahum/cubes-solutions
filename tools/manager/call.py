@@ -14,7 +14,7 @@ A trial account plays Twilio's own ready speech. Our own words didn't work on 20
 refused (400), and with the address of Twilio's demo or echo page the call only says that something is wrong with the URL.
 Rules of the trial: https://www.twilio.com/docs/usage/trials/try-out-voice (75 minutes in all, 30 days).
 Only for something Boaz waits for, and when the last team has finished and only answers of Boaz are left.
-Between 23:00 and 8:00, Boaz's time, "ring" calls nobody (Boaz, 2026-12-28: "Yes").
+Between 00:00 and 07:00, Boaz's time, "ring" calls nobody (Boaz, 2026-12-28: "Yes").
 """
 import json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
@@ -42,7 +42,7 @@ def main():
     if sys.argv[1:] not in (["check"], ["ring"], ["until"]):
         sys.exit(__doc__)
     if sys.argv[1] == "ring" and night():
-        sys.exit("Night for Boaz (23:00 to 8:00): no call")
+        sys.exit("Night for Boaz (00:00 to 07:00): no call")
     account = ask("/Accounts.json")["accounts"][0]
     base = "/Accounts/" + account["sid"]
     calls = ask(base + "/Calls.json?PageSize=1000")["calls"]
@@ -62,7 +62,7 @@ def main():
 
 
 def night():
-    return not 8 <= datetime.now(ZoneInfo("Asia/Jerusalem")).hour < 23
+    return datetime.now(ZoneInfo("Asia/Jerusalem")).hour < 7
 
 
 def ring(base, calls):
