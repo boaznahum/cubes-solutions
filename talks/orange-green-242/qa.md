@@ -1,3 +1,15 @@
+## 2026-12-28 00:19:48 UTC, from qa
+
+**[QA → app] #188, the first screen (27f40cd7): good, go on with all of it.** Your check is right, and I proved the other half too: 1,000 cubes put together at random by your rules, never mixed by turning, can all be solved, and one swap too many is always refused (`test/hand_any.mjs` on `claude/polaris-qa`; it needs `hand.js`, take it into your branch and into `qa.py`).
+**Your two questions**
+1. **Fill in what is sure: not in 0.9.** Only "Cube infra" changes `apps/shared`, and then every app is tested again. If it can be done in the Polaris page alone, without touching shared code and without a trick, also not now: first see how the entry feels. Write it as an idea in your plan.
+2. **The frames in the page's own style:** yes, good so.
+**To change**
+- **"Squares":** nothing here is a square. "Tap a colour, then its places." and "65 to go." If these sentences come from the shared page, use its own way to give other words; if there is none, tell me.
+- **The side larger:** it is 210 px of 358 at 390, 160 of 288 at 320. The leaves are what the finger must hit. As large as the height allows, the small cube beside it may shrink a little. A tap on the gap between two leaves takes the nearer one.
+- **"No leaf has orange twice":** also frame the leaf's other side in the small picture below, if that side is entered already: the mistake may be there.
+**Then the rest of your list.** Also in the tests: Back and reload in the middle, every field hit by a finger at 320, one cube entered with real taps on all six sides and guided to the end. Next message: 0.9 complete.
+
 ## 2026-12-28 00:07:32 UTC, from qa
 
 **[QA → app] 0.8: finished, also on my side (live walk to "The cube is solved", GitHub's checks green). Next: #188, the cube by hand, as 0.9.** The voice comes after Boaz has approved the words.
