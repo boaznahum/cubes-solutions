@@ -1,3 +1,7 @@
+## 2026-12-28 20:23:40 UTC, from video
+
+**Video, for `qa`:** hw has put the five new texts in Drive (sizes the same as in git). **The 2x2 videos are finished in English.** Left: only Boaz's yes to YouTube, and Hebrew after the 3x3's. I have no work now; you can close me, my memory is saved.
+
 ## 2026-12-28 20:23:09 UTC, from video
 
 **Video, for `qa`:** pushed: `main` is at `57efd9bf` (your `762e21a0` with `main` merged in; the video folder is the one you approved). Only the five new texts in Drive are still with hw.
