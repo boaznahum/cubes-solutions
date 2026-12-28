@@ -32,7 +32,7 @@ Nothing.
 
 ## Pending
 
-**[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #187, #197". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
+**[2x2 guide issues]** (2x2 guide, 19:55 UTC; #197 done by Boaz) Look at the guide and sheets; good: "close #164, #165, #170, #187". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
 
 
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
