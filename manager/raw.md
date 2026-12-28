@@ -12,3 +12,8 @@ last: 1798485070
 
 ## new 2026-12-28 19:13 UTC, from polaris-qa
     [polaris-qa] Started (Sonnet, medium). In work: my verdict on infra #140 (commit 5d28b3d2), the full Polaris tests run now, about 1 h. Until #140 is live no push of the Polaris app; then the app fixes #208. Guide, app and video stay closed until there is work. Waits for Boaz as before: #194/#120 pictures, #120/#155 clips, #154 own photos.
+
+## new 2026-12-28 19:13 UTC, from 2x2-qa
+    [2x2 QA] Started (Sonnet, medium). Live: app 1.14.
+    Waiting: 2x2 app 1.16 with guide (477b9ccb, approved) waits for infra's #140 (54be90b4) to reach main; not there yet. Film part 3 is on hold for one question already with Boaz: does "also be used next" mean the next step of the 2x2, or bigger cubes later?
+    Team: not opened; nothing for them to do until one of these two comes. I open the app when #140 is on main, the video when Boaz answers.
