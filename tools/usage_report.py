@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Token use of all sessions in a time window, per cube and job (the skill "usage").
+
+Python can't ask for another session's data. The session that runs the skill asks with its tools
+(list_sessions, get_session, list_events); this script reads the answers from that session's own
+record on disk, so no number is typed again.
+
+    python3 tools/usage_report.py start current          # or: 5h, 2d, or FROM TO ("2026-12-28 07:20" "2026-12-28 12:20")
+    python3 tools/usage_report.py todo                   # which tool calls are still missing; repeat until "nothing"
+    python3 tools/usage_report.py report                 # the tables, in Markdown
+
+Times without an offset are in --tz (default Asia/Jerusalem). "current" is the running 5-hour limit window.
+A session that began inside the window is counted by its own total; an older one, turn by turn.
+"""
+import argparse, glob, json, os, re, sys
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+HOME = os.path.expanduser("~")
+SID = os.environ.get("CLAUDE_CODE_SESSION_ID", "")
+STATE = os.path.join(os.environ.get("TMPDIR", "/tmp"), f"usage-report-{SID or 'x'}.json")
+ROLES = ["qa", "app", "guide", "video", "other"]
+
+
+def when(text):
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def records():
+    files = glob.glob(f"{HOME}/.claude/projects/*/{SID or '*'}.jsonl")
+    files += glob.glob(f"{HOME}/.claude/projects/*/{SID or '*'}/**/*.jsonl", recursive=True)
+    for path in files:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    yield json.loads(line)
+                except ValueError:
+                    pass  # a line that is still being written
+
+
+def payload(text):
+    """The {"ccr": ...} object in a tool's answer, also when the answer went to a file."""
+    saved = re.search(r"(?:Output has been saved to|Full output saved to:) (\S+\.(?:txt|json))", text)
+    if saved and os.path.exists(saved.group(1)):
+        text = open(saved.group(1), encoding="utf-8").read()
+        if text.startswith("["):  # [{"type": "text", "text": ...}]
+            text = "".join(b.get("text", "") for b in json.loads(text))
+    at = text.find('{"ccr":')
+    if at < 0:
+        return None
+    return json.JSONDecoder().raw_decode(text[at:])[0]["ccr"]
+
+
+def calls(since):
+    """(tool, input, answer) of every session tool call made after `since`, oldest first."""
+    asked, out = {}, []
+    for r in records():
+        content = (r.get("message") or {}).get("content")
+        if not isinstance(content, list) or not r.get("timestamp") or when(r["timestamp"]) < since:
+            continue
+        for block in content:
+            if block.get("type") == "tool_use":
+                name = block["name"].rsplit("__", 1)[-1]
+                if name in ("list_sessions", "get_session", "list_events"):
+                    asked[block["id"]] = (name, block.get("input") or {})
+            elif block.get("type") == "tool_result" and block.get("tool_use_id") in asked:
+                c = block.get("content")
+                text = c if isinstance(c, str) else "".join(b.get("text", "") for b in c or [])
+                answer = payload(text)
+                if answer is not None:
+                    out.append((r["timestamp"], *asked[block["tool_use_id"]], answer))
+    return [c[1:] for c in sorted(out, key=lambda c: c[0])]
+
+
+def collect(state):
+    sessions, pages, listing, limit_end = {}, {}, [], 0
+    for name, arg, answer in calls(when(state["since"])):
+        if name == "list_sessions":
+            listing.append((arg, answer))
+            for s in answer.get("data", []):
+                sessions.setdefault(s["id"], {}).update(s)
+        elif name == "get_session":
+            sessions.setdefault(answer["id"], {}).update(answer)
+            sessions[answer["id"]]["asked"] = True
+            info = (answer.get("external_metadata") or {}).get("rate_limit_info") or {}
+            if info.get("rateLimitType") == "five_hour":
+                limit_end = max(limit_end, info.get("resetsAt", 0))
+        else:
+            pages.setdefault(arg["session_id"], []).append((arg, answer))
+    return sessions, pages, listing, limit_end
+
+
+def window(state, limit_end):
+    if state["from"]:
+        return when(state["from"]), when(state["to"])
+    if not limit_end:
+        return None
+    end = datetime.fromtimestamp(limit_end, timezone.utc)
+    return end - timedelta(hours=5), end
+
+
+def kind(s, start, end):
+    """'skip' (no work in the window), 'total' (its own total is the answer) or 'turns'."""
+    created, updated = when(s["created_at"]), when(s["updated_at"])
+    running = s.get("session_status") == "SESSION_STATUS_RUNNING"
+    if created > end or (updated < start and not running):
+        return "skip"
+    if created >= start and (updated <= end or end >= datetime.now(timezone.utc)):
+        return "total"
+    return "turns"
+
+
+def next_page(pages, start):
+    """None when the turns are read back to the start of the window, else the arguments of the next call."""
+    if not pages:
+        return {}
+    for _, answer in pages:
+        older = any(when(e["created_at"]) < start for e in answer.get("data", []))
+        if older or (not answer.get("has_more")):
+            return None
+    used = {arg.get("before_id") for arg, _ in pages}
+    ends = [a["first_id"] for _, a in pages if a.get("first_id") and a["first_id"] not in used]
+    return {"before_id": ends[-1]} if ends else {}
+
+
+def todo(state):
+    sessions, pages, listing, limit_end = collect(state)
+    if not listing:
+        return ["list_sessions limit=100"]
+    after = {arg.get("after_id") for arg, _ in listing}
+    # newest first by creation: stop once a page reaches sessions begun long before the window
+    far = when(state["from"] or state["since"]) - timedelta(days=30)
+    more = [a["last_id"] for _, a in listing if a.get("has_more") and a["last_id"] not in after
+            and not any(when(s["created_at"]) < far for s in a.get("data", []))]
+    if more:
+        return [f"list_sessions limit=100 after_id={more[-1]}"]
+    span = window(state, limit_end)
+    if not span:  # "current": the end of the limit window is in a session that is working now
+        newest = max(sessions.values(), key=lambda s: s["updated_at"])
+        return [f"get_session session_id={newest['id']}"]
+    out = []
+    for i, s in sessions.items():
+        k = kind(s, *span)
+        if k == "skip":
+            continue
+        if not s.get("asked"):
+            out.append(f"get_session session_id={i}")
+        if k == "turns":
+            page = next_page(pages.get(i, []), span[0])
+            if page is not None:
+                extra = "".join(f" {a}={b}" for a, b in page.items())
+                out.append(f'list_events session_id={i} kinds=["user","assistant","result"] limit=100{extra}')
+    return out
+
+
+def counts(source, names):
+    return [sum(source.get(n) or 0 for n in names[0]), source.get(names[1]) or 0]
+
+
+def from_total(s):
+    u = (s.get("external_metadata") or {}).get("usage")
+    if not u:
+        return None
+    return counts(u, (("input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens"), "cost_usd"))
+
+
+def from_turns(pages, start, end):
+    seen, total = set(), [0, 0.0]
+    for _, answer in pages:
+        for e in answer.get("data", []):
+            if "result" not in e or not start <= when(e["created_at"]) <= end:
+                continue
+            body = e["result"].get("internal_anthropic_catchall") or e["result"]
+            uid = e["result"].get("uuid") or e["created_at"]
+            if uid in seen:
+                continue
+            seen.add(uid)
+            for m in (body.get("model_usage_since_last_result") or {}).values():
+                t, c = counts(m, (("inputTokens", "outputTokens", "cacheReadInputTokens",
+                                   "cacheCreationInputTokens"), "costUSD"))
+                total = [total[0] + t, total[1] + c]
+    return total
+
+
+def classify(title):
+    t = title.lower()
+    if "manager" in t:
+        return "Manager", ""
+    if "infra" in t or "shared app code" in t:
+        return "Infra", ""
+    if "hw-server" in t or "video server" in t or "hardware" in t:
+        return "Video server", ""
+    cube = next((name for pattern, name in [
+        (r"test cube", "Test cube"), (r"five axis 3x3", "Five Axis 3x3"), (r"five axis", "Five Axis 5x5"),
+        (r"bandaged", "Bandaged 5x5"), (r"skewb", "Skewb"), (r"polaris", "Polaris"),
+        (r"2x2|pocket", "2x2"), (r"3x3", "3x3")] if re.search(pattern, t)), "Other")
+    role = next((r for r in ("qa", "video", "app", "guide") if re.search(rf"\b{r}\b", t)), "other")
+    return cube, role
+
+
+def report(state, tz):
+    sessions, pages, _, limit_end = collect(state)
+    span = window(state, limit_end)
+    missing = todo(state)
+    if not span:
+        sys.exit("no window yet: run todo")
+    table, unknown, empty = {}, [], []
+    for i, s in sessions.items():
+        k = kind(s, *span)
+        if k == "skip":
+            continue
+        used = from_total(s) if k == "total" else from_turns(pages.get(i, []), *span)
+        if used is None:
+            unknown.append(s.get("title", i))
+        elif used[0]:
+            row = table.setdefault(classify(s.get("title", "")), [0, 0.0, 0])
+            row[0] += used[0]
+            row[1] += used[1]
+            row[2] += 1
+        else:
+            empty.append(s.get("title", i))
+    total = [sum(r[n] for r in table.values()) for n in range(3)]
+    local = [x.astimezone(tz).strftime("%d %b %H:%M") for x in span]
+    print(f"**{local[0]} to {local[1]}** ({tz.key})\n")
+    print(f"**Total: {total[0] / 1e6:.1f} M tokens, est. ${total[1]:.2f}, {total[2]} sessions**\n")
+    print("| Cube, job | Sessions | M tokens | Est. $ |\n|---|---:|---:|---:|")
+    cubes = sorted({c for c, _ in table}, key=lambda c: -sum(v[0] for k, v in table.items() if k[0] == c))
+    for cube in cubes:
+        rows = sorted(((r, v) for (c, r), v in table.items() if c == cube),
+                      key=lambda x: ROLES.index(x[0]) if x[0] in ROLES else 0)
+        if rows[0][0] == "":  # manager, infra, video server: one line
+            v = rows[0][1]
+            print(f"| **{cube}** | {v[2]} | **{v[0] / 1e6:.1f}** | **{v[1]:.2f}** |")
+            continue
+        sub = [sum(v[n] for _, v in rows) for n in range(3)]
+        print(f"| **{cube}** | {sub[2]} | **{sub[0] / 1e6:.1f}** | **{sub[1]:.2f}** |")
+        for role, v in rows:
+            if cube == "Other":
+                continue
+            print(f"| {cube} {'QA' if role == 'qa' else role} | {v[2]} | {v[0] / 1e6:.1f} | {v[1]:.2f} |")
+    if unknown:
+        print("\nNo token count: " + ", ".join(sorted(unknown)))
+    if empty:
+        print("\nActive in the window, but no tokens recorded: " + ", ".join(sorted(empty)))
+    if missing:
+        print(f"\n**Not complete:** {len(missing)} tool calls are still missing (run todo).")
+    print("\nCost is the system's estimate, not a bill. A turn still running in an older session is not in yet.")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("command", choices=["start", "todo", "report"])
+    p.add_argument("window", nargs="*", help="current | 5h | 2d | FROM TO")
+    p.add_argument("--tz", default="Asia/Jerusalem")
+    a = p.parse_args()
+    tz = ZoneInfo(a.tz)
+    if a.command == "start":
+        now = datetime.now(timezone.utc)
+        w = a.window or ["current"]
+        span = [None, None]
+        last = re.fullmatch(r"(\d+)([hd])", w[0])
+        if len(w) == 2:
+            span = [(d if d.tzinfo else d.replace(tzinfo=tz)).isoformat() for d in map(when, w)]
+        elif last:
+            size = timedelta(**{"hours" if last[2] == "h" else "days": int(last[1])})
+            span = [(now - size).isoformat(), now.isoformat()]
+        elif w != ["current"]:
+            p.error("window: current, 5h, 2d, or FROM TO")
+        json.dump({"since": now.isoformat(), "from": span[0], "to": span[1], "tz": a.tz}, open(STATE, "w"))
+        print("started; now run todo")
+        return
+    state = json.load(open(STATE))
+    if a.command == "todo":
+        left = todo(state)
+        print("\n".join(left[:20]) if left else "nothing")
+        if len(left) > 20:
+            print(f"... and {len(left) - 20} more")
+    else:
+        report(state, ZoneInfo(state["tz"]))
+
+
+if __name__ == "__main__":
+    main()
