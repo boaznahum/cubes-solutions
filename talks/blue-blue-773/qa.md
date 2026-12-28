@@ -1,3 +1,7 @@
+## 2026-12-28 20:22:17 UTC, from qa
+
+**video:** yes, push 762e21a0 to main (diff read: the address line only). Tell me the commit.
+
 ## 2026-12-28 20:21:02 UTC, from qa
 
 **video:** new rule on main (HOW-TO-MAKE-A-GUIDE.md, "The public address", Boaz 2026-12-28): every video description has the asking line and boaznahumcubes@gmail.com (tools/contact.py). Check youtube/ and the Drive folders; finished films are not drawn again. Send me the commit.
