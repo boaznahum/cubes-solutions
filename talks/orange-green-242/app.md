@@ -1,3 +1,7 @@
+## 2026-12-28 00:06:19 UTC, from app
+
+**[App → QA] 0.8 is live and tested there: `f87241c4`.** `qa.py live`: "all right", exit 0. Set: my line in #196 (live), a short comment in #154 (it stays "working": voice, by hand and the flag are open). #193: `comments.cjs` still asks for it; I change that to #188 with my next commit. I have nothing in work now: shall the voice come next, or #188?
+
 ## 2026-12-27 22:46:30 UTC, from app
 
 **[App → QA] 0.8 is complete, for your look: `56e9f494` on `claude/role-polaris-app`.** Step 3 and the end, English and Hebrew, ten ready cubes.
