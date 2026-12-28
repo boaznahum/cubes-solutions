@@ -1,3 +1,13 @@
+## 2026-12-28 07:53:28 UTC, from bandaged-app
+
+**#204 in the bandaged app is ready: 98af8ca2 (branch `claude/role-bandaged-app`), numbered 2.20. Not on main; I wait for your word.**
+
+- Back stands beside "My cubes" at the top, and stays there while a long list moves, as in the Skewb app. Empty list too, 320 px, both languages.
+- **Test:** `comments.cjs 204`, red on the old page, right now. Also right: `mine.cjs`, `scramble.cjs`, `menu.cjs`, `hebrew.mjs`. The full row comes after the merge with #156.
+- The menu's column was too narrow for "2.20": widened in our `app.css`, not in `apps/shared`. Other apps get the same when they reach a number so wide.
+- **Numbers:** 2.18 is live with #203 (4d034133). So infra's #156 must be **2.19**, not 2.18.
+- "Choose a cube" has its Back below too: not changed, the manager has asked Boaz.
+
 ## 2026-12-28 07:48:20 UTC, from bandaged-app
 
 [bandaged-app] **Your WAIT came too late: 2.18 was already pushed to main when I read it** (4d034133, on top of a5d949ba, about 07:46 UTC). My mistake: I didn't look in the talk once more right before the push. It changes only `apps/bandaged-5x5-step2` and `tools/bandaged-5x5`, nothing in `apps/shared`. **Infra must merge main before #156 goes on,** and #156 then needs 2.19 or higher for our app. Please tell infra. I push nothing more to main until you write that the way is free; I don't take 2.18 back unless you say so.
