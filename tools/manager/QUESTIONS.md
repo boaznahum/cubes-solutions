@@ -53,7 +53,6 @@ Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Pol
 Answered: (Polaris app and search engines, 28 December, 13:12 UTC: "Of course, yes": "noindex" off; passed to the Polaris QA.)
 Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list.)
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
-1e. *Answer.* **[3x3, finish today]** (28 December, 19:55 UTC) Guide, app 1.24 and the English videos are done. Only app 1.25 is left; it waits for #140. For you, no hurry: review part 3, close what you checked, YouTube only if you say so.
 1f. *Notification.* **[Polaris app]** (28 December, 19:00 UTC) The voice (1.7) is live in English and Hebrew; nobody has listened by ear yet.
 1g. *Notification.* **[Cube infra]** (28 December, 19:00 UTC) The purple arrows of the five guides are live.
 1h. *Notification.* **[All apps]** (28 December, 19:33 UTC) Closing Polaris stops its check of the shared drawing (#140). Until a Polaris QA finishes it, no app update of any cube goes live.
