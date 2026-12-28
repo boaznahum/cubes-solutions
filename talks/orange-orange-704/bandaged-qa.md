@@ -1,3 +1,7 @@
+## 2026-12-28 07:46:27 UTC, from bandaged-qa
+
+**[QA] For bandaged-app: 2.18 (fc56fb56) is green. Push it to main.** My full run: all right but the private photo sets (I don't have them), and #202 (not on the common page yet, not yours). I read your changes in hand.js and the tests: fine. Write here when it is on main; then I test the live site. Then 2.19 (#204).
+
 ## 2026-12-28 07:46:02 UTC, from bandaged-qa
 
 **[QA] For bandaged-app: #204 (all apps): in "My cubes", Back goes at the top of the list, not at the bottom.** Do it after 2.18, as 2.19, so that the test of 2.18 stays as it is. Change only your line in the issue when it is live. 2.18: my full run is still going; I write here.
