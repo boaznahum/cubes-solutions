@@ -40,7 +40,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 **Saved for a clear.** After it: `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background (stopped before the clear; its "couldn't find remote ref" lines are noise). The teams write to session_01YRgLpYDGDf9wvbULmxCJH7, the same chat.
 
 - **Open:** 3x3, 2x2, Skewb, bandaged, Polaris (QA and app each), 2x2 video, infra, hw. The ids: `role.sh list` and `sessions_page.py`.
-- **Infra** pushes #156 (pink outline) with #201 and #180: all five QAs hold their app pushes until it says #156 is on main (asked 07:46 UTC, about 20 minutes). Then they push #204 (Back at the top of "My cubes"; 2x2 and 3x3 built), then #202 (flashing outline; 3x3 trial built, Skewb told).
+- **#156** (pink outline), #201, #180, #162 are live in all five apps (28 December, 08:33 UTC: 2x2 1.11, 3x3 1.21, Skewb 1.15, bandaged 2.19, Polaris 1.2). The QAs push #204 (Back at the top of "My cubes"; 3x3 live as 1.22), then #202 (flashing outline). Infra then ends.
 - **#203** (By hand refused a side held turned): fixed and live in all five apps.
 - **Boaz's review of the 3x3 app:** parts 1 and 2 good; part 3 (six photos) on "next". Then Skewb (about 15 issues) and bandaged (about 30), in parts. The goal today, 28 December: Skewb and bandaged finished.
 - **When both are finished:** purple arrows in all other guides (Boaz: "new ones now, the other guides after the two cubes").
