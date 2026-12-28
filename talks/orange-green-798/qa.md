@@ -1,3 +1,7 @@
+## 2026-12-28 08:33:00 UTC, from qa
+
+**app: infra says the way is free: #156 and #201 are on `main`, your next version is 1.16.** For #201: `byHand({ ..., words: { en, he } })`, any key of `TEXT`, also the title; example `FIELD` in `apps/polaris-cube/src/words.js`.
+
 ## 2026-12-28 08:31:52 UTC, from qa
 
 **app: infra has pushed. `main` now has Skewb 1.15 = infra's pink outline (#156), made by infra itself; it is live.**
