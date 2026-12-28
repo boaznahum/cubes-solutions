@@ -8,7 +8,7 @@ export const names = piece => [...piece].sort((a, b) => ORDER.indexOf(a) - ORDER
 
 // Every sentence is one of a limited number, so that each can be a sound file.
 export const SAY = {
-  cube: { photos: 'This is your Skewb.', bank: 'This is the Skewb you chose.', scramble: 'This is the scrambled Skewb.' },
+  cube: { photos: 'This is your Skewb.', hand: 'This is your Skewb.', bank: 'This is the Skewb you chose.', scramble: 'This is the scrambled Skewb.' },
   facing: (down, front) => `Hold it with the ${down} centre at the bottom and the ${front} centre in front.`,
   from: { white: 'The white face is done already. We start from there.', yellow: 'All the corners are done already. We start with the centres.', top: 'The corners and the yellow centre are done already. We start from there.' },      // only Advanced
   plan: 'We solve it in four steps: first the corners, then the centres.',

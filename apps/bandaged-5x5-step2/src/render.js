@@ -11,6 +11,7 @@ const linear = c => { const v = c / 255; return v <= .04045 ? v / 12.92 : ((v + 
 const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, body: BODY }).map(([k, h]) => [k, rgb(h).map(linear)])), FLAT = Object.fromEntries(Object.entries(MARK).map(([k, h]) => [k, rgb(h).map(c => c / 255)]));      // FLAT: without light
 /** A colour that doesn't matter now: mixed with grey, still to be recognized. */
 for (const [k, h] of Object.entries(PLASTIC)) LIN[k + 'pale'] = rgb(h).map((c, i) => linear(c * .3 + GREY[i] * .7));
+LIN.grey = GREY.map(linear);                                       // a square that nobody has entered yet
 
 const VERTEX = `#version 300 es
 in vec3 at, normal; uniform mat3 turn, spin; uniform vec3 place; uniform vec4 view; out vec3 N, P;
@@ -57,6 +58,7 @@ class Scene {
     this.el = document.createElement('canvas');
     const g = this.g = this.el.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
     if (!g) throw new Error('no WebGL');
+    this.el.addEventListener('webglcontextlost', () => document.dispatchEvent(new Event('picturelost')));
     const p = this.program = g.createProgram();
     for (const [t, s] of [[g.VERTEX_SHADER, VERTEX], [g.FRAGMENT_SHADER, PIXEL]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(x)); g.attachShader(p, x); }
     g.linkProgram(p); g.useProgram(p);
@@ -83,10 +85,10 @@ class Scene {
     g.uniform4f(this.u.view, 2 * s / w, 2 * s / h, 2 * ox / w - 1, 1 - 2 * oy / h);
   }
 }
-/** One for the whole page. A phone may take it away while the page is in the background: then a new one. Null: it has none (plain.js draws then). */
+/** One for the whole page. A phone may take it away while the page is in the background: then a new one. Null: it has none, or gives none at this moment (plain.js draws then). */
 export function scene() {
   if (shared === false || shared && !shared.g.isContextLost()) return shared || null;
-  try { shared = new Scene(); } catch { shared = false; }
+  const had = shared !== null; try { shared = new Scene(); } catch { if (!had) shared = false; return null; }
   return shared || null;
 }
 

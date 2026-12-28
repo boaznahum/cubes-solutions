@@ -33,11 +33,20 @@ mine() {    # my role: by the session; on the computer at home, where a session 
   if [ -n "$session" ]; then local i; for i in $(ids); do load "$i" && [ "$(field session)" = "$session" ] && { echo "$i"; return; }; done; return 1; fi
   cat "$gitdir/role" 2>/dev/null
 }
+model() {   # the model that answered last, from the record of this session: it is read, never assumed (Boaz, 2026-12-28)
+  local f; for f in "$HOME"/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl; do [ -n "$CLAUDE_CODE_SESSION_ID" ] && [ -f "$f" ] &&
+    jq -r 'select(.type=="assistant" and (.isSidechain|not)) | .message.model // empty' "$f" 2>/dev/null | grep '^claude-' | tail -1; done
+}
+stamp() {   # ID: model or effort changed since the role was written? Write it again
+  load "$1" && [ "$(field session)" = "$session" ] && [ -n "$session" ] || return 0
+  local m; m=$(model)
+  { [ -z "$m" ] || [ "$m" = "$(field model)" ]; } && { [ -z "$CLAUDE_EFFORT" ] || [ "$CLAUDE_EFFORT" = "$(field effort)" ]; } || write "$1" "$(field state)" "$session"
+}
 write() {   # ID STATE SESSION
   local id=$1 state=$2 who=$3
-  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; [ -z "$effort" ] || printf 'effort: %s\n' "$effort"; }
-  # the effort level of the session, for the page "Cube sessions": each one can read only its own (Boaz, 2026-12-27)
-  local effort=; [ "$who" = "$session" ] && effort=$CLAUDE_EFFORT
+  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; [ -z "$effort" ] || printf 'effort: %s\n' "$effort"; [ -z "$used" ] || printf 'model: %s\n' "$used"; }
+  # model and effort level of the session, for the page "Cube sessions": each one can read only its own (Boaz, 2026-12-27)
+  local effort= used=; [ "$who" = "$session" ] && { effort=$CLAUDE_EFFORT; used=$(model); }
   title=$(field title) talks=$(field talk); put "roles/$id.md" "Role $id: $state" text > /dev/null
 }
 list() {
@@ -62,6 +71,8 @@ show() {    # ID: all that a session of this role must know
   if git cat-file -e "$ref:memory/$1.md" 2>/dev/null; then echo; echo "--- Your memory (the issues are right where it is older)"; git show "$ref:memory/$1.md"; echo "--- End of the memory"; echo; fi
   [[ $(field state) == ready* ]] && echo "- You were ready to end. If you go on now: bash tools/role.sh take $1"
   echo "- Read \"The sessions of a cube\" in HOW-TO-MAKE-A-GUIDE.md."
+  case $job in qa|manager) m=Sonnet ;; *) m=Opus ;; esac
+  echo "- FIRST check your model and effort (get_session): $m, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } < message.md"; done
   echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
   case $job in
@@ -78,7 +89,7 @@ show() {    # ID: all that a session of this role must know
 get 2>/dev/null
 case $1 in
 list) list "$2" ;;
-who) id=$(mine) && [ -n "$id" ] && load "$id" && show "$id"; exit 0 ;;
+who) id=$(mine) && [ -n "$id" ] && load "$id" && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; }; exit 0 ;;
 take|be)
   shift; anyway=; [ "${*: -1}" = --anyway ] && { anyway=1; set -- "${@:1:$#-1}"; }
   id=$(norm "$*"); load "$id" || { echo "There is no role \"$id\". All roles:"; list; exit 1; }
@@ -106,7 +117,7 @@ take|be)
   ;;
 listen)
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
-  [ -z "$CLAUDE_EFFORT" ] || [ "$CLAUDE_EFFORT" = "$(field effort)" ] || write "$id" "$(field state)" "$(field session)"   # it was changed
+  stamp "$id"; load "$id"
   for _ in $(seq 220); do
     some=
     for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue
@@ -118,7 +129,7 @@ listen)
   echo "nothing new in 110 minutes: run it again"; exit 1 ;;
 save|down)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
-  keep "$id"; load "$id"
+  keep "$id"; stamp "$id"; load "$id"
   [ "$1" = save ] && { echo "Saved: $id, claude/role-$id at $(git rev-parse --short HEAD)."; exit 0; }
   write "$id" "ready to end, $(date -u '+%Y-%m-%d %H:%M UTC')" "$(field session)"
   echo "$id is ready to end: claude/role-$id at $(git rev-parse --short HEAD), and the memory is kept. Begin nothing new now. If you go on after all: bash tools/role.sh take $id" ;;

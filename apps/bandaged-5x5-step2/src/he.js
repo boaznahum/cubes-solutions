@@ -7,6 +7,7 @@ import { EXACT1, PATTERNS1 } from './he1.js';
 import { FIRST_HE } from './layers.js';
 import { EXACT5, PATTERNS5 } from './he5.js';
 import { EXACT6, PATTERNS6 } from './he6.js';
+import { EXACTHAND, PATTERNSHAND } from './hehand.js';
 
 const FACE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה', yellow: 'הצהובה', white: 'הלבנה' };
 const CASES = { green: 'הירוקים', blue: 'הכחולים', grey: 'האפורים' }, CHIP = { green: 'ירוק', blue: 'כחול', grey: 'אפור' };
@@ -152,15 +153,15 @@ export const EXACT = {
   'All eight tiles to place': 'כל שמונת האריחים', 'All eight tiles, the long way': 'כל שמונת האריחים, הדרך הארוכה', 'The rarest: case 11': 'הנדירה ביותר: מקרה 11', 'All eight tiles, and case 11': 'כל שמונת האריחים, וגם מקרה 11',
   'The hardest: ten cases, three of them blue': 'הקשה ביותר: עשרה מקרים, שלושה מהם כחולים',
   'Step 3: one swap, then step 4': 'שלב 3: החלפה אחת, ואז שלב 4', 'Step 3: two swaps at once, then two more': 'שלב 3: שתי החלפות בבת אחת, ואז עוד שתיים', 'Step 3: four times': 'שלב 3: ארבע פעמים', 'Step 4: only three pieces': 'שלב 4: רק שלושה חלקים', 'Step 5: a short one': 'שלב 5: קצרה', 'Step 5: nearly every case': 'שלב 5: כמעט כל המקרים', 'Step 4: all seven cases': 'שלב 4: כל שבעת המקרים',
-  ...EXACT1, ...EXACT5, ...EXACT6, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
+  ...EXACT1, ...EXACT5, ...EXACT6, ...EXACTHAND, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
 };
 
 const WHERE = { top: 'למעלה', bottom: 'למטה' };
 /** Texts with a number, a colour or a move in them. t: the Hebrew of a part. */
 export const PATTERNS = [
   [/^This cube can't be solved: ((?:one corner is twisted|one edge middle is flipped|two pieces are swapped|, and )+)\.$/, (_, l) => `אי אפשר לפתור את הקובייה הזאת: ${l.split(', and ').map(x => ({ 'one corner is twisted': 'פינה אחת מסובבת במקום שלה', 'one edge middle is flipped': 'אמצע צלע אחד הפוך', 'two pieces are swapped': 'שני חלקים התחלפו' }[x])).join(', וגם ')}.`],
-  [/^Is every square as on your cube\? Then (.*), and take new photos\.$/, (_, what) => `כל הריבועים כמו בקובייה שלכם? אז ${{ 'twist one corner that has no long tile a third of a turn, clockwise': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, עם כיוון השעון', 'twist one corner that has no long tile a third of a turn, against the clock': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, נגד כיוון השעון', 'take out one edge middle that has no long tile, and put it back turned round': 'הוציאו אמצע צלע אחד בלי אריח ארוך, והחזירו אותו הפוך', 'take out two edge middles that have no long tile, and swap them': 'הוציאו שני אמצעי צלעות בלי אריח ארוך, והחליפו ביניהם' }[what]}, וצלמו שוב.`],
-  ...PATTERNS1, ...PATTERNS5, ...PATTERNS6,
+  [/^Is every square as on your cube\? Then (.*), and (take new photos|enter it again)\.$/, (_, what, then) => `כל הריבועים כמו בקובייה שלכם? אז ${{ 'twist one corner that has no long tile a third of a turn, clockwise': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, עם כיוון השעון', 'twist one corner that has no long tile a third of a turn, against the clock': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, נגד כיוון השעון', 'take out one edge middle that has no long tile, and put it back turned round': 'הוציאו אמצע צלע אחד בלי אריח ארוך, והחזירו אותו הפוך', 'take out two edge middles that have no long tile, and swap them': 'הוציאו שני אמצעי צלעות בלי אריח ארוך, והחליפו ביניהם' }[what]}, ${then[0] === 't' ? 'וצלמו שוב' : 'והזינו אותה שוב'}.`],
+  ...PATTERNS1, ...PATTERNS5, ...PATTERNS6, ...PATTERNSHAND,
   [/^The yellow face is on top, the (\w+) face is in front\.$/, (_, c) => `הפאה הצהובה למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^The (yellow|white) face on top, the (\w+) face in front\.$/, (_, u, c) => `הפאה ${FACE[u]} למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^(\d) long tiles are not in place yet\.$/, (_, n) => `${OF(+n)} אריחים ארוכים עוד לא במקום.`],

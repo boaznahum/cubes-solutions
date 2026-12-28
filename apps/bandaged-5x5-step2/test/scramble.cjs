@@ -1,4 +1,4 @@
-// "Scramble a cube" (#76) on the page: the four buttons in one row, the moves, another, start, reload, "My cubes".   NODE_PATH=$(npm root -g) node test/scramble.cjs [OUTDIR] [live]
+// "Scramble a cube" (#76) on the page: the five buttons in one row, the moves, another, start, reload, "My cubes".   NODE_PATH=$(npm root -g) node test/scramble.cjs [OUTDIR] [live]
 const path = require('path'), { devices } = require('playwright'), { open } = require('./site.cjs'), args = process.argv.slice(2), out = args.find(a => a !== 'live');
 (async () => {
   const site = await open(args.includes('live') ? 'live' : undefined); let bad = 0; const ok = (is, what) => { if (!is) bad++; console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); };
@@ -6,7 +6,7 @@ const path = require('path'), { devices } = require('playwright'), { open } = re
     const p = await site.page(name.startsWith('he') ? '?he' : '', look), shot = n => out && p.screenshot({ path: path.join(out, `scramble-${name || 'phone'}-${n}.png`) }), text = q => p.locator(q).textContent();
     if (name.startsWith('he')) { await p.click('.crumb .lang'); await p.waitForTimeout(300); }
     const row = await p.evaluate(() => [...document.querySelectorAll('#ways > *')].map(e => { const r = e.getBoundingClientRect(), s = e.querySelector('span').getBoundingClientRect(); return [Math.round(r.top), r.width >= 40 && r.right <= innerWidth && s.width <= r.width - 1 && s.left >= r.left && s.right <= r.right]; }));
-    ok(row.length === 4 && new Set(row.map(r => r[0])).size === 1 && row.every(r => r[1]), `${name}: four buttons in one row, each word inside its button`); await shot('1-row');
+    ok(row.length === 5 && new Set(row.map(r => r[0])).size === 1 && row.every(r => r[1]), `${name}: five buttons in one row, each word inside its button`); await shot('1-row');
     await p.click('#scramble'); await p.waitForSelector('#mixGo:enabled'); const one = await text('#mixMoves'), n = (await p.locator('#mixMoves span').allTextContents()).join(' ').split(' '); ok(n.length === 40, `${name}: ${n.join(' ')}`); await shot('2-moves');
     const wide = await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('#mixMoves span')].every(e => e.getClientRects().length && e.offsetHeight < 45)); ok(wide, `${name}: nothing wider than the screen, each four on one line`);
     await p.locator('#mixGo').scrollIntoViewIfNeeded(); await shot('3-below');

@@ -14,12 +14,18 @@ main { max-width: 640px; padding-top: .3rem; }      /* no empty strip above the 
 button, :where(#ways) label { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
 .go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .go { color: #14181f; } }
-/* the four ways to a cube: one row, one look, a symbol and a small word */
+/* the five ways to a cube: one row, one look, a symbol and a small word */
 #ways { display: flex; gap: .4rem; } #ways > * { flex: 1 1 0; min-width: 0; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: center; gap: .15rem; padding: .4rem .1rem; min-height: 60px; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
 #ways svg { width: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-@media (max-width: 359px) { #ways > * { font-size: .7rem; } }
+@media (max-width: 400px) { #ways { gap: .3rem; } #ways > * { white-space: normal; text-align: center; padding-inline: 0; font-size: .75rem; align-content: start; padding-top: .5rem; } } @media (max-width: 340px) { #ways { gap: .2rem; } #ways > * { font-size: .7rem; } }
 #ways label:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
+/* by hand: triangles and a diamond, so their edge is the same shape a little larger behind them, and a triangle shrinks to the middle of its own circle */
+#hand .face button { background: var(--muted); } #hand .face .has { background: #55524a; } #hand .face .wrong { background: repeating-linear-gradient(45deg, #111 0 4px, #ff2bd6 4px 9px); } #hand .face button:focus-visible { background: var(--accent); }
+#hand .face button i { inset: 0; border: 0; border-radius: 0; outline: 0; clip-path: inherit; transform: scale(.9); } #hand .face button:nth-child(3) i { transform: scale(.955); } #hand .face .wrong i { transform: scale(.7); } #hand .face .wrong:nth-child(3) i { transform: scale(.86); }
+#hand .face button:nth-child(1) i { transform-origin: 29.3% 29.3%; } #hand .face button:nth-child(2) i { transform-origin: 70.7% 29.3%; } #hand .face button:nth-child(4) i { transform-origin: 29.3% 70.7%; } #hand .face button:nth-child(5) i { transform-origin: 70.7% 70.7%; }
+#hand .face button:not(.has) i, #hand .sides i:not(.has) { background: #b4b1a9; } @media (prefers-color-scheme: dark) { #hand .face button:not(.has) i, #hand .sides i:not(.has) { background: #55534d; } }      /* an empty one is grey as on the drawn Skewb: a white one must not look empty */
+#hand .sides i { border-radius: 0; box-shadow: none; } #hand .sides i.wrong { outline: 0; background: repeating-linear-gradient(45deg, #111 0 2px, #ff2bd6 2px 4px) !important; } #hand .sides button:has(.wrong) { border-color: #ff2bd6; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 /* the version, in the first line beside the link that every screen has (#128): no line and no height of its own */
 #menuBtn { width: 44px; height: 44px; margin: -.5rem 0; margin-inline-start: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: inline-grid; place-items: center; vertical-align: middle; }
@@ -120,6 +126,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <div id="ways">
       <label id="camera"><input type="file" id="shot" accept="image/*" capture="environment" aria-label="Take a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5a2 2 0 0 1 2-2h2.6L9 4h6l1.4 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 9a3.7 3.7 0 1 1 0 7.4A3.7 3.7 0 0 1 12 9"/></svg><span>Camera</span></label>
       <label><input type="file" id="files" accept="image/*" multiple aria-label="Add photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3.5 17.5l5-5.5 4 4 3-2.8 5 4.6M15.5 7.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6"/></svg><span>Gallery</span></label>
+      <button id="byHand" aria-label="Enter your Skewb by hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5"/></svg><span>By hand</span></button>
       <button id="scramble" aria-label="Scramble a Skewb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.6 9.8c1-1.6 2.2-2.8 3.9-2.8H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Scramble</span></button>
       <button id="choose" aria-label="Choose a ready Skewb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4l8 8-8 8-8-8z"/></svg><span>Ready one</span></button>
     </div>
@@ -156,6 +163,8 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <p class="quiet">Now it looks like this. No Skewb in your hand? Just start and watch.</p>
     <div class="row"><button id="mixBack">Back</button><button id="mixNew">Another</button><button id="mixGo" class="go">Start</button></div>
   </section>
+
+  <section id="hand" hidden></section>
 
   <section id="corners" hidden>
     <h2>Put the four dots on the corners of the face</h2>
