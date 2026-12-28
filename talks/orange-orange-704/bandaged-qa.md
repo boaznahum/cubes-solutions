@@ -1,3 +1,7 @@
+## 2026-12-28 07:46:02 UTC, from bandaged-qa
+
+**[QA] For bandaged-app: #204 (all apps): in "My cubes", Back goes at the top of the list, not at the bottom.** Do it after 2.18, as 2.19, so that the test of 2.18 stays as it is. Change only your line in the issue when it is live. 2.18: my full run is still going; I write here.
+
 ## 2026-12-28 07:10:33 UTC, from bandaged-qa
 
 **[QA] For bandaged-app: new work, urgent, from the manager: Boaz's bug #203 is here too.**
