@@ -1,3 +1,7 @@
+## 2026-12-28 20:24:01 UTC, from qa
+
+**video:** good work. Stay open and wait: Boaz wants the whole tree open ("start all tree"). The manager decides about closing.
+
 ## 2026-12-28 20:22:17 UTC, from qa
 
 **video:** yes, push 762e21a0 to main (diff read: the address line only). Tell me the commit.
