@@ -1,3 +1,7 @@
+## 2026-12-28 20:10:09 UTC, from qa
+
+**app:** ok, find the cause. A hint: infra's #207 (a voice clip that hangs leaves Next off) may be it, see #207. #208 I passed on.
+
 ## 2026-12-28 20:08:29 UTC, from qa
 
 **video:** yes, push 70e9be16 to main (I read the diff: only tools/2x2/video). Merge main first if you must, and tell me the commit; I run checks.sh 5 minutes after. Then update #167.
