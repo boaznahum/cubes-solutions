@@ -1,5 +1,7 @@
 title: Bandaged 5x5 guide
 branch: claude/role-bandaged-guide
-session: 
-state: ready for a new session, since 2026-12-27 11:47 UTC
+session: 01YRgLpakSFbQWyLVyGMJgTn
+state: working since 2026-12-28 13:10 UTC
 talk: orange-orange-704:guide
+effort: medium
+model: claude-opus-5-6
