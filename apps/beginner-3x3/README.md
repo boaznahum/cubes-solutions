@@ -115,6 +115,7 @@ NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
 NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is off: the text rolls, Next at any moment, scrolling back, the three speeds; the voice off and on in the middle
+NODE_PATH=$(npm root -g) node ../../tools/beginner-3x3/app_test/flash_look.cjs DIR OUTDIR   # the outline flashes until its sentence ends, and only the one that is named (DIR: from build/preview.py); a minute
 NODE_PATH=$(npm root -g) node test/picture_lost.cjs               # the phone takes the drawn picture away (page in the background): the cube is still there, the same, also in the middle of a turn (issue 100)
 NODE_PATH=$(npm root -g) node test/pace_look.cjs OUTDIR           # pictures of it on six screens
 NODE_PATH=$(npm root -g) node test/screens_look.cjs OUTDIR [live]  # pictures of the first screen and the guiding, 390 px English and 320 px Hebrew
@@ -155,6 +156,7 @@ It says which version is on the site and if it is new since the last QA (`test/q
 - **Moves of a case:** nothing to do, but `python3 tools/beginner-3x3/marks.py --check` must pass.
 - **Words of a step:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
 - **A sentence of the app:** it is in `SAY` in `src/guide.js`, and needs a new clip.
+- **The outline flashes while its sentence is said** (Boaz, #202): a sentence with "highlighted in pink" or "highlighted in cyan" in its English words makes that outline flash until it ends, in Hebrew too (`flashing` in `src/app.js`, `flash()` in `src/draw.js`, the times in `src/pace.js`). Not on a phone that is set to reduce motion.
 
 ## The sets of photos
 
