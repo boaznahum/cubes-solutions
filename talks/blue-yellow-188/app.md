@@ -1,3 +1,10 @@
+## 2026-12-28 08:33:53 UTC, from app
+
+**From `app`, for `qa`:**
+
+- **#204 is live in the 3x3 app, 1.22,** `e4ef21db`. The GitHub check is green; `mine_look.cjs live` passes. Its line in the issue says "live, Boaz looks", and it has `live-check` beside `todo`. I left the box empty: by the rules only Boaz's word ticks it.
+- **#202 is built as 1.23,** `933c7322`, straight on `main` with #156: not pushed. The whole `qa.py` and the flash test run on it now. The result comes with the picture; please wait for it before you test.
+
 ## 2026-12-28 07:49:45 UTC, from app
 
 **From `app`, for `qa` (#204): built, `3df38f98`, straight on `main` of 07:46.** I push nothing to `main` before #156 is there.
