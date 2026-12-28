@@ -94,26 +94,20 @@ Count the other three: only one is in its place.|So the other two are swapped. T
 The guide's picture: the two at the left change places.|Don't turn the whole cube before the moves.
 התמונה מהמדריך: השתיים משמאל מתחלפות.|אל תסובבו את כל הקובייה לפני המהלכים.
 
-The moves are the same as before, twice,|with a half turn of the top between, and one more turn of the top at the end.
-אותם מהלכים כמו קודם, פעמיים,|ביניהם חצי סיבוב של השכבה העליונה, ובסוף עוד סיבוב שלה.
+It is the sequence that you just did, the one that moves|three corners round, as on the 3x3.
+זה הרצף שעשיתם עכשיו, זה שמעביר|שלוש פינות במעגל, כמו ב-3x3.
+
+Do it, turn the top halfway, do it again,|then turn the top back a quarter.
+עושים אותו, מסובבים את השכבה העליונה חצי סיבוב, עושים אותו שוב,|ואז מחזירים את השכבה העליונה רבע סיבוב.
+
+So there is no new sequence to memorize.|If you know our way for the 3x3, you know this one already.
+אז אין רצף חדש לזכור.|אם אתם מכירים את הדרך שלנו ל-3x3, אתם כבר מכירים אותו.
 
 Count the other three again.|All three are in their places, so this step is done.
 סופרים שוב את שלוש האחרות.|כל השלוש במקומות שלהן, אז השלב גמור.
 
-And one more cube. Again only one of the other three is in its place,|but now it is the one at the back left.
-ועוד קובייה אחת. שוב רק אחת משלוש האחרות במקום שלה,|אבל עכשיו זאת שמאחורה משמאל.
-
-It doesn't matter which one it is.|This is parity too, and the moves are the same.
-לא משנה איזו מהן.|גם זה פריטי, והמהלכים אותם מהלכים.
-
-Count the other three again: now it is none.|You know what to do then: move the other three.
-סופרים שוב את שלוש האחרות: עכשיו אין אף אחת.|אתם כבר יודעים מה עושים: מעבירים את שלוש האחרות.
-
-Not yet, so once more.
-עוד לא, אז עוד פעם.
-
-Now all four are in their places.|Parity doesn't come again.
-עכשיו כל הארבע במקומות שלהן.|הפריטי לא חוזר.
+If it is none, move the other three, as before.|Parity doesn't come again.
+אם אין אף אחת, מעבירים את שלוש האחרות, כמו קודם.|הפריטי לא חוזר.
 
 Next, step 3: we orient the yellow corners.
 הבא, שלב 3: מסובבים את הפינות הצהובות.

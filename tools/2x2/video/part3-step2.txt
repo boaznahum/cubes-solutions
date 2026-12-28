@@ -93,9 +93,9 @@ text The guide's picture: the two at the left change places.|Don't turn the whol
 wait 1
 text It is the sequence that you just did, the one that moves|three corners round, as on the 3x3.
 wait 0.5
-text Do it, turn the top halfway, do it again,|and then turn the top a quarter.
+text Do it, turn the top halfway, do it again,|then turn the top back a quarter.
 wait 0.5
-text So there is no new sequence to memorize.
+text So there is no new sequence to memorize.|If you know our way for the 3x3, you know this one already.
 wait 0.5
 do U R U' L' U R' U' L U2 U R U' L' U R' U' L U'
 picture off
