@@ -277,7 +277,6 @@ def page(path, window_text, as_of, total, groups, notes):
     out.append("<h2>Per cube</h2>")
     for cube, (tokens, cost, _), _, of_all, rows in groups:
         out.append(f"<h3>{e(cube)}</h3>" + th("Job", "M tokens", "Est. $", "Of cube", "Of all"))
-        rows = rows or [("all", [tokens, cost], 100, of_all)]
         for r, v, c, a in rows:
             out.append(tr(job(r), m(v[0]), f"{v[1]:.2f}", f"{c}%", f"{a}%"))
         out.append(tr("Total", m(tokens), f"{cost:.2f}", "100%", f"{of_all}%", bold=True) + "</table>")
@@ -285,11 +284,12 @@ def page(path, window_text, as_of, total, groups, notes):
                + tr("Total", m(total[0]), f"{total[1]:.2f}", "100%", bold=True) + "</table>")
 
     by_job = {}
-    for cube, sub, jobs, _, _ in groups:
-        for name, v in jobs or [(cube, sub)]:
+    for _, _, jobs, _, _ in groups:
+        for name, v in jobs:
+            name = "Other" if name == "Other sessions" else name
             row = by_job.setdefault(job(name), [0, 0.0, 0])
             by_job[job(name)] = [row[n] + v[n] for n in range(3)]
-    ordered = sorted(by_job.items(), key=lambda x: -x[1][0])
+    ordered = sorted(by_job.items(), key=lambda x: (x[0] == "Other", -x[1][0]))
     out.append("<h2>By job</h2>" + th("Job", "Sessions", "M tokens", "%", "Est. $"))
     for (name, v), pc in zip(ordered, shares([v[0] for _, v in ordered])):
         out.append(tr(name, v[2], m(v[0]), f"{pc}%", f"{v[1]:.2f}"))
@@ -326,17 +326,21 @@ def report(state, tz, html_path=None):
     print(f"**Total: {total[0] / 1e6:.1f} M tokens, est. ${total[1]:.2f}, {total[2]} sessions**\n")
     print("| Cube, job | Sessions | M tokens | % | Est. $ |\n|---|---:|---:|---:|---:|")
     cubes = sorted({c for c, _ in table}, key=lambda c: -sum(v[0] for k, v in table.items() if k[0] == c))
-    groups = []
+    groups, rest = [], {}
     for cube in cubes:
         rows = sorted(((r, v) for (c, r), v in table.items() if c == cube),
                       key=lambda x: ROLES.index(x[0]) if x[0] in ROLES else 0)
-        sub = [sum(v[n] for _, v in rows) for n in range(3)]
-        jobs = [] if cube == "Other" or rows[0][0] == "" else rows  # manager, infra, video server: one line
-        groups.append((cube, sub, jobs))
+        if cube == "Other" or rows[0][0] == "":  # not a cube: manager, infra, video server, other sessions
+            rest["Other sessions" if cube == "Other" else cube] = [sum(v[n] for _, v in rows) for n in range(3)]
+        else:
+            groups.append((cube, [sum(v[n] for _, v in rows) for n in range(3)], rows))
+    if rest:  # one group "Other", the last one in every view
+        jobs = sorted(rest.items(), key=lambda x: -x[1][0])
+        groups.append(("Other", [sum(v[n] for _, v in jobs) for n in range(3)], jobs))
     for cube, sub, _, of_all, rows in with_shares(groups):
         print(f"| **{cube}** | {sub[2]} | **{m(sub[0])}** | **{of_all}%** | **{sub[1]:.2f}** |")
         for role, v, _, a in rows:
-            print(f"| {cube} {job(role)} | {v[2]} | {m(v[0])} | {a}% | {v[1]:.2f} |")
+            print(f"| {cube}: {job(role)} | {v[2]} | {m(v[0])} | {a}% | {v[1]:.2f} |")
     print(f"| **Total** | **{total[2]}** | **{m(total[0])}** | **100%** | **{total[1]:.2f}** |")
     notes = []
     if unknown:
