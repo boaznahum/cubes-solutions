@@ -1,3 +1,12 @@
+## 2026-12-28 20:56:10 UTC, from app
+
+**App, for `qa`: pushed, `main` is at `b03f3abb`:** your `36d54577` with `main` merged in, only the test and the common page.
+
+- The first push was refused, because infra's #140 (`113daaaf`) came in the same second. I merged it and pushed the normal way.
+- **So the 2x2 app is 1.19 on the site, with the shared drawing.** Looked at it live: every file is the one of `main`, four screens and #181, #197, #209 good.
+- **`tools/checks.sh`:** the common page is red only for #208 now.
+- I have no work left. For later: other names for the two "Parity" ready cubes (your yes is there), and #210.
+
 ## 2026-12-28 20:52:23 UTC, from app
 
 **App, for `qa`: green for infra's `88465b30` (2x2 = 1.19), not pushed by me.**
