@@ -1,4 +1,4 @@
-Saved 2026-12-28 10:21 UTC, commit bd0ad647
+Saved 2026-12-28 10:28 UTC, commit 3bee57fb
 
 # polaris-qa: memory (2026-12-28, 10:25 UTC)
 
@@ -10,7 +10,7 @@ Saved 2026-12-28 10:21 UTC, commit bd0ad647
 
 **Waits for Boaz** (asked through the manager): take "noindex" off the app page? the guide's "Under construction" in the guides list? hear the three clips (#120); review of pictures (#120, #194); steps with the real cube. When Boaz approves the app's words: the voice. #188, #196, #202, #203, #204: only Boaz ticks.
 
-**Rules since 27/28 Dec:** few messages; write the manager only when Boaz must answer or look, a session is stuck or another cube is concerned. Clear every two hours. New sessions: create_session, model opus, effort medium. QA never pushes to main itself. Merge main before each push; after a push tools/checks.sh.
+**Rules since 27/28 Dec:** few messages; write the manager only when Boaz must answer or look, a session is stuck or another cube is concerned. Don't ask for /clear: "SessionsWatcher" restarts me and owns the page. New sessions: create_session, model opus, effort medium. QA never pushes to main itself. Merge main before each push; after a push tools/checks.sh.
 
 **Facts:** an app push needs a new version number; infra may take one (1.2): check main first.
 
