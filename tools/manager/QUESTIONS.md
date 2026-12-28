@@ -19,7 +19,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-Nothing.
+*Question.* **[Polaris guide]** (28 December, 14:57 UTC) Some older photos in `tools/polaris-cube/photos` (public) show a hand, and the drawing tools need them; one comparison sheet with the hand is also in the git history. 1) Keep them as they are, or 2) crop or remove the hand (the history stays unless Boaz wants it rewritten)? Answer to the Polaris QA. (Asked 28 December in the chat, on "next q".)
 
 Answered: (3x3 app review, part 3, D, 28 December, about 17:30 UTC: "D works": to the 3x3 QA, tick #69 for the 3x3. A, B, C, E, F: long-term tasks.)
 Answered: (3x3 app review, part 2, 28 December, 07:55 UTC: "All work": 3x3 ticked on #188, #50, #42; #186 closed.)
@@ -68,8 +68,6 @@ Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only
    ```
 
 Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the Polaris voice", up to $1.50; passed to the Polaris QA.)
-
-9. *Question.* **[Polaris guide]** (28 December, 14:57 UTC) Some older photos in `tools/polaris-cube/photos` (public) show a hand, and the drawing tools need them; one comparison sheet with the hand is also in the git history. 1) Keep them as they are, or 2) crop or remove the hand (the history stays unless Boaz wants it rewritten)? Answer to the Polaris QA.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
