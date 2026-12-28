@@ -13,7 +13,8 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Long or simple?** (Boaz, 27 December, 22:40 UTC: "if tasks are long then call them long-term tasks simple tasks are tasks"): only a simple thing of a few minutes is a task; a try of several steps on a real puzzle is long-term.
 - **Long-term tasks are not popped from the queue** (Boaz, 2026-12-27: "it's a long-term task. I don't want to add it to the queue"). A *task* is something Boaz does in a few minutes. A *long-term task* takes longer or has no hurry (review a guide, listen to videos): it stands in its own list below and never comes with "next". **It is counted in the last line, after the tasks** (Boaz, 2026-12-28: "I need to see them just that I need explicitly ask to pop next"): "🔴 **3 tasks, 7 long-term**". Only "next long task" shows the first of them, "long tasks" the list; it stays until it is done.
 - **"Next a", "next n", "next q", "next t"** (Boaz, 2026-12-27: "next n"): the first answer, notification, question or task. "Next", "next item", "next item from queue": the first item of all, by the priority (pending, answers, notifications, questions, tasks), at once and alone: no question back which kind, no list, nothing before it (Boaz, 2026-12-27: "When I say next item from queue, just bring me the next item. According to the priority").
-- **"Next q" ("next", "ask me"):** give the first one alone, a question or news, with its picture or link, short, with its prefix. Answered: take it out here, pass the answer on, say how many are left.
+- **"Next q" ("next", "ask me"):** give the first one alone, a question or news, with its picture or link, short, with its prefix. Answered: (#140, 28 December, about 20:30 UTC, Boaz: "wait, refresh": wait for the Polaris tests and green; to Cube infra.)
+Answered: take it out here, pass the answer on, say how many are left.
 - **Every new question goes in here, also one that comes with an answer Boaz asked for** (Boaz, 2026-12-27: "why the message above didn't enter the queue?"): the result and its question are one item. A new question goes in here, small ones on top; among those, what stops a session comes first.
 - **Only what Boaz can look at or must decide becomes an item** (Boaz, 2026-12-27: "My chat was filled with messages so I no longer can follow, I lost again"). Talk between sessions, counts, progress and corrections of small things: no message; where the program wants an answer, three words. The line "x questions in queue" stays under every message all the same (Boaz missed it: "What happens to queue?"). Boaz is lost: start again with one thing, its picture sent anew, one question.
 - Things to do or to review are not questions: the list below.
@@ -22,8 +23,6 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 1e. *Answer.* **[2x2 videos]** (28 December, 20:22 UTC) The full film (13:35) and all five with texts and thumbnails are in Drive: https://drive.google.com/drive/folders/1hrHZVP9WSr-XtWTYlzaw5H37jBOckg4C . Nobody has listened to the full film through. YouTube waits for your yes.
 
 ## Blocks others
-
-**[#140]** Blocks: the 2x2, 3x3 and Skewb apps, and the new address in the apps. (Cube infra, 19:38 UTC) May the shared drawing go live without a Polaris green? https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF
 
 **[2x2 photo page]** Blocks: 2x2 app 1.17 and the guide's Step 2e. (2x2 app and QA, 20:20 UTC) Look at the preview, then "2x2 photos good" or what to change. And may 1.17 go live without waiting for #140? https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk
 

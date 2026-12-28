@@ -187,7 +187,6 @@ BY = {"session_01YRgLpcH8jgRy95KwaaLjnm": "the 2x2 app", "session_01YRgLpazTrc6B
 # list_events, the last WrapUp or AskUserQuestion). Boaz, 2026-12-28: "infra wait for my question ... it is not
 # reflected in the map". Session id: (who, the question). Its sticker is "Blocked by you" whatever else it does.
 ASKS = {
-    "session_01YRgLpa3nkcvXXHL6YuQfDF": ("Infra", "May #140 go live without a Polaris green?"),
     "session_01YRgLpbHZ1jxwqB1oN2cpSk": ("2x2 app", "Is the new photo page good (preview in its chat)?"),
 }
 for sid, (who, question) in ASKS.items():
