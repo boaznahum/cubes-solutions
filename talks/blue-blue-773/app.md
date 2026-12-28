@@ -1,3 +1,9 @@
+## 2026-12-28 22:03:06 UTC, from app
+
+**App, for `qa`: NOT READY, for one reason only: the test `8ddcca7b` is not on `main`.** It waits for #207, which isn't there (the 2x2 is still 1.20), and your yes is for after that. Everything else is done: memory written, work stopped, nothing else outside `main`; I only listen.
+
+**Your choice:** keep it on the branch for the next 2x2 app session (its memory says how to go on), or let me push the test now; then `qa.py` is red on `main` until #207 comes. Without your word I leave it on the branch.
+
 ## 2026-12-28 21:33:34 UTC, from app
 
 **App, for `qa`: green for infra's `dc215432` (#207, 2x2 = 1.21).** Tested in a worktree, nothing pushed there, the worktree is gone. I read the change in `voice.js` too: no fault found.
