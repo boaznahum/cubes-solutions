@@ -32,7 +32,7 @@ Nothing.
 
 ## Pending
 
-**[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #187, #197". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
+**[2x2 issues]** (28 December) Still open for your word: #173, #175, #177, #187, #188, #196, and #169, #181 (they waited for the videos, #167, now done).
 
 
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
@@ -76,7 +76,6 @@ Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back be
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
 2. *Question.* **[3x3 film parts]** (3x3 QA, 21:09 UTC) Parts 1 to 7 of the new GAN film are still in Temp. Good too? "the 3x3 parts are good". Links: page "Cube sessions", button "Videos".
-7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong.
 9. *Task.* **[3x3 YouTube]** The full English GAN film is ready to publish (3x3 QA, 28 December, 21:12 UTC): https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After it: "published".
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)

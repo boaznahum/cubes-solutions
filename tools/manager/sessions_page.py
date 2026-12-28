@@ -29,16 +29,16 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("wait", "The guide has the new public address, and the apps got new versions.", "session_01YRgLpYu7LSEYavN68BtMxB"),
+        ("work", "Checking 3x3 app 1.27.", "session_01YRgLpaLZ5JY2vf36JYYwTV"),
         ('wait', 'Nothing in work.', 'session_01YRgLpZtKzSRJWMhC5i5J6i'),
-        ("work", "Running the tests of its change to the 3x3 app.", "session_01YRgLpazTrc6Bsb23fp3KLm"),
+        ("held", "Blocked by the 3x3 QA: version 1.27 waits for its yes.", "session_01YRgLpazTrc6Bsb23fp3KLm"),
         ('wait', 'No order from the QA.', 'session_01YRgLpbLJDpMkN8d74MmKMv'),
     ],
     "2x2": [
-        ("wait", "You published the 2x2 videos. The Hebrew voice is being made.", "session_01YRgLpcCqXdAukM7HyJ5MYi"),
-        ("wait", "No work left: the 2x2 app is live as 1.19.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
+        ("wait", "The Hebrew voice is made. Some 2x2 issues still wait for your word.", "session_01YRgLpccd1qN4YQWuea39Sm"),
+        ("wait", "Your review of the guide is on hold: you are changing the order of the steps.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
         ("wait", "Live as version 1.19, with the new photo numbers and the shared drawing.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
-        ("work", "Making the Hebrew voice for the 2x2 videos.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
+        ("wait", "Hebrew voice for all five 2x2 videos is in Drive, not yet listened to.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
     ],
     "Skewb": [
         ('archived', 'Shut down on your word. App 1.18 is live.', 'session_01YRgLpZB6mTfj5tTBQ2bAdR'),
@@ -69,7 +69,7 @@ ROWS = {
 OTHERS = [
     ('Manager', 'work', 'This is me. Brings your answers to the sessions, and their news to you.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
     ('SessionsWatcher', 'work', 'Restarts the manager and the QAs every two hours, and makes this page.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ("Home computer", "wait", "Hebrew thumbnails for the five 2x2 videos are in Drive.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ("Home computer", "wait", "Hebrew voice tracks for the five 2x2 videos are in Drive.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
     ("Shared code", "wait", "The shared drawing is live in all five apps. Polaris tests are still running.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
     ("Temporary session", "wait", "The new public address is live on the pages.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
@@ -78,6 +78,8 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("3x3 QA", "28 December, 23:53.", "session_01YRgLpYu7LSEYavN68BtMxB"),
+    ("2x2 QA", "28 December, 23:47.", "session_01YRgLpcCqXdAukM7HyJ5MYi"),
     ("Temporary session", "28 December. The Google voice key.", "session_01YRgLpcGJP4ei8ypg5h9mKh"),
     ("Polaris QA", "28 December.", "session_01YRgLpcaWm63WXW37P1Manj"),
     ('3x3 QA', '28 December.', 'session_01YRgLpaH9g3vp1AxUxrEHSX'),
@@ -182,7 +184,7 @@ OLD = [
 DO = {}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {"session_01YRgLpYwEaUH1HV7FzXUJpT": "infra", "session_01YRgLpcH8jgRy95KwaaLjnm": "the 2x2 app", "session_01YRgLpazTrc6Bsb23fp3KLm": "infra"}
+BY = {"session_01YRgLpazTrc6Bsb23fp3KLm": "the 3x3 QA", "session_01YRgLpYwEaUH1HV7FzXUJpT": "infra", "session_01YRgLpcH8jgRy95KwaaLjnm": "the 2x2 app"}
 
 # Questions with buttons that stand open in a session's own chat (get_session: external_metadata.open_ask; its words:
 # list_events, the last WrapUp or AskUserQuestion). Boaz, 2026-12-28: "infra wait for my question ... it is not
