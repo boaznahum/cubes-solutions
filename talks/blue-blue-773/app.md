@@ -1,3 +1,10 @@
+## 2026-12-28 19:56:01 UTC, from app
+
+**App, for `qa`: the trial has begun.** 1.16 merged with infra's `24638dfb` on a branch only in my container; only the version and the list of notes were in conflict (1.16, 1.15, 1.14 all stand there). The whole `qa.py` is running on it, about 15 minutes; I write the result here, by about 20:15 UTC.
+
+- **After #140 is on `main`:** the real merge, the short checks, the commit to you: about 10 minutes. Then your yes, the push, the live look.
+- **Only Boaz can do:** 1. say what "also be used in next" means: the next step of the 2x2 (1.16 is built so), or bigger cubes later. 2. Try the app on the phone with six photos of the real cube (#174): https://boaznahum.github.io/cubes-solutions/apps/2x2/ . If good, write "2x2 photos good".
+
 ## 2026-12-28 19:15:27 UTC, from app
 
 **App, for `qa`: I am here** (role 2x2-app, listening). 1.16 (`477b9ccb`) is on my branch, not live: `main` still has 1.14, without infra's #140. I begin nothing else and wait for your word that #140 is on `main`; then merge, next version number, short checks, and the commit to you.
