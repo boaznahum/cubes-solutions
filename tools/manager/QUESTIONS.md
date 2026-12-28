@@ -20,7 +20,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
-1f. *Answer.* **[2x2 done for today]** (28 December, 20:56 UTC) App 1.19 and the guide's new parity text are live, the English films are in Drive: https://boaznahum.github.io/cubes-solutions/apps/2x2/ and https://boaznahum.github.io/cubes-solutions/guides/2x2/
+1f. *Answer.* **[2x2 done for today]** (28 December, 20:56 UTC) App 1.19 and the guide's new parity text are live, the English films are in Drive: https://boaznahum.github.io/cubes-solutions/apps/2x2/ and https://boaznahum.github.io/cubes-solutions/guides/2x2/ #210 (small phones) is live in app 1.20 (21:14 UTC).
 1h. *Notification.* **[#140]** (28 December, 20:55 UTC) The shared drawing is live in all five apps. Next: #207, a voice clip that hangs.
 1g. *Notification.* **[Public address]** (28 December, 20:46 UTC) Live: the list of apps and each app's "About" have the new address (2x2 1.18, 3x3 1.25, Skewb 1.19, bandaged 2.23, Polaris 1.8): https://boaznahum.github.io/cubes-solutions/apps/ . Published YouTube descriptions are yours to change.
 1i. *Answer.* **[Google voice key]** (28 December, 21:04 UTC) Done: the new key is in the environment and on your computer, and English and Hebrew were tested. The key list in Google wasn't seen from a session.
@@ -75,6 +75,7 @@ Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Heb
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes). First the manager starts `cloud`, which opens the form; then Boaz runs: `cd $(mktemp -d) && git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions && bash cubes-solutions/tools/cloud-hw/secret.sh`. Never merge `claude/cloud-hw`.
 7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong. Also the photo numbers and the trash icon (#209).
 8. *Task.* **[2x2 YouTube]** Ready, publish when you like (told at once, 28 December, 21:12 UTC): https://drive.google.com/drive/folders/12IsFWqH0zY2eCaN_QQlC2zRj902PJF0c
+9. *Task.* **[3x3 YouTube]** The full English GAN film is ready to publish (3x3 QA, 28 December, 21:12 UTC): https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After it: "published".
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
