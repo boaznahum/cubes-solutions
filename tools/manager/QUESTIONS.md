@@ -25,6 +25,11 @@ Answered: take it out here, pass the answer on, say how many are left.
 1g. *Notification.* **[Public address]** (28 December, 20:46 UTC) Live: the list of apps and each app's "About" have the new address (2x2 1.18, 3x3 1.25, Skewb 1.19, bandaged 2.23, Polaris 1.8): https://boaznahum.github.io/cubes-solutions/apps/ . Published YouTube descriptions are yours to change.
 1i. *Answer.* **[Google voice key]** (28 December, 21:04 UTC) Done: the new key is in the environment and on your computer, and English and Hebrew were tested. The key list in Google wasn't seen from a session.
 1j. *Notification.* **[2x2 Hebrew voice]** (2x2 QA, 28 December, 21:40 UTC) The voices are made, spoken on your own order before the price was told (the QA: probably free, at most about $1.50). They go to Drive "2x2/For YouTube".
+1k. *Notification.* **[3x3 decisions]** (3x3 QA, 28 December, 22:10 UTC) All 3x3 tasks are given out. Decided without you: the video session moves film parts 1-7 to "3x3/For YouTube" if its own check is good (nothing goes to YouTube); #195 stays for later; #134 untouched; for the Hebrew videos you get the list and the cost first.
+1l. *Notification.* **[#211, play mode]** (28 December) Opened: https://github.com/boaznahum/cubes-solutions/issues/211 . The 3x3 App designs it with a UX expert; nothing is built before your yes.
+1m. *Notification.* **[3x3 videos]** (3x3 QA, 22:14 UTC) Film parts 1-7 passed the video's check (not listened to) and move to "3x3/For YouTube"; nothing on YouTube. In parts 4 and 5 the arrows are still pink, left as is.
+1n. *Notification.* **[Weekly limit]** (28 December, 22:20 UTC) The sessions show a warning on the 7-day limit; it resets about 1 January, 19:00 UTC.
+1o. *Answer.* **[Polaris under construction]** (infra, 28 December, 22:49 UTC) Live and looked at: in the Polaris app (1.10, both languages), in the list of apps and on both Polaris lines of the list of guides. The guide's own page has no flag. https://boaznahum.github.io/cubes-solutions/guides/
 
 ## Blocks others
 
@@ -77,6 +82,7 @@ Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back be
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
 2. *Question.* **[3x3 film parts]** (3x3 QA, 21:09 UTC) Parts 1 to 7 of the new GAN film are still in Temp. Good too? "the 3x3 parts are good". Links: page "Cube sessions", button "Videos".
+3. *Question.* **[3x3 Hebrew voices]** (3x3 QA, 22:14 UTC) Speak them again now, before your review? You had said to record nothing before it. Cost: probably 0, at most about $0.60 for one take or $5 for eight. The video session suggests yes. Needs your typed yes.
 9. *Task.* **[3x3 YouTube]** The full English GAN film is ready to publish (3x3 QA, 28 December, 21:12 UTC): https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After it: "published".
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)

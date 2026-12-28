@@ -1,7 +1,7 @@
 // Is each issue of the cube app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
-// issues: also compares with GitHub: an open issue of the app without a test here, or "live-check" and not done (exit 1 for each).
-const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+// issues: also compares with GitHub: an open issue of the app without a test here, or live (../../shared/test/_live.cjs) and not done (exit 1 for each).
+const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
 const GUIDE = '**/guides/2x2/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
 const few = l => [...new Set(l)].slice(0, 4).join(' | ');
 /** Next, until the last page; look(p) on each. How many pages there were. */
@@ -172,7 +172,7 @@ TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Obje
   const numbers = Object.keys(TESTS).filter(n => !only.length || only.includes(n)).sort((a, b) => (a === '166') - (b === '166') || a - b), run = async n => { let r; try { r = await TESTS[n].test({ page, site, done }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); };
   await Promise.all(numbers.filter(n => n !== '166' && n !== '202').map(run)); if (numbers.includes('202')) await run('202');      /* #202 alone: beside all the others there is a picture only every second or so, too few to see a flash */ if (numbers.includes('166')) { if (only.length) console.log('#166 needs all the others'); else await run('166'); }
   if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=2x2-app&per_page=100'], { encoding: 'utf8' }))) {
-    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (i.labels.some(l => l.name === 'live-check') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live-check and not done`); }
+    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (live(i.labels.map(l => l.name), '2x2') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live and not done`); }
   }
   await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

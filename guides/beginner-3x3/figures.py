@@ -786,10 +786,11 @@ def fig_twist():
 
 
 def fig_twist_mess():
-    st = M.run(M.TWIST)
-    f = Fig(450, 350, "After one twist the lower layers look scrambled. That is expected: keep going, and they "
-                      "come back after the last corner")
-    f.text(225, 30, "after a twist: don't panic", 17, True)
+    st = M.run(M.inverse(f"U' {M.TWIST} U"))     # the front right corner is done, the front left one is still to do
+    assert M.col(st, M.pos("UFR"), M.NORMAL["U"]) == "yellow" == M.col(st, M.pos("UFL"), M.NORMAL["F"])
+    f = Fig(450, 350, "Between two corners: the front right one is done, the front left one is still turned, and the lower "
+                      "layers look scrambled. That is expected: keep going, and they come back after the last corner")
+    f.text(225, 30, "between two corners: don't panic", 17, True)
     f.text(225, 50, "the lower layers come back at the end", 13, cls="muted")
     cube(f, st, 225, 200, 42, hot={p for p in M.moved(st) if p[1] != 1})
     f.text(225 - 1.5 * 42 * C30 - 20, 200 + 1.5 * 42 * 1.75, "front", 13, cls="muted")
