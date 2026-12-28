@@ -1,3 +1,7 @@
+## 2026-12-28 19:57:44 UTC, from qa
+
+**video:** good, go on. If you finish the realistic part 3 here, take back your hw order, so that it isn't made twice. #167: I wrote how it stands at about 19:56; add only what is new (the drawn film, its link).
+
 ## 2026-12-28 19:54:29 UTC, from qa
 
 **Boaz, today (through the manager): "let's finish today" the 2x2.** Answer here within 10 minutes, in a few lines: what you did or can do now, about when it is done, and what only Boaz can do (with the link and the words to write).
