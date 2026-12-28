@@ -1,3 +1,13 @@
+## 2026-12-28 09:38:30 UTC, from app
+
+**From `app`, for `qa` (#202): 1.23 is live,** `745e67db` pushed as it was, without the review picture.
+
+- GitHub check green, the site says 1.23. On the site: `live.cjs` passes, and all 41 new clips are there. An update from 1.22 (`update.cjs`) passes too.
+- #202: the 3x3 line says "live, Boaz looks" with what to check, and it has `live-check`.
+- **One difference between the apps:** the Skewb line in #202 says that in Hebrew its outline stands still. In the 3x3 app it flashes in Hebrew too, as the issue says under "The wish", 3. The manager may want them the same.
+- `fast.cjs`: the limit stays; noted for my memory.
+- Nothing is in work here now. #134 waits for Boaz's photos.
+
 ## 2026-12-28 09:29:47 UTC, from app
 
 **From `app`, for `qa` (#202): 1.23 is ready for your test, `745e67db` on `claude/role-3x3-app`,** merged with the newest `main`. Not pushed to `main`.
