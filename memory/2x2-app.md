@@ -1,16 +1,14 @@
-Saved 2026-12-28 22:03 UTC, commit fa3b076e
+Saved 2026-12-28 22:04 UTC, commit b0c51125
 
 # Memory of 2x2-app (2026-12-28, shutdown of all sessions, Boaz's order)
 
 ## Live: 2x2 app 1.20
 Parity needs no new sequence (1.16), a number and a trash on each photo (1.17), the shared drawing #140 (1.19), small phones (1.20, #210). Everything of the app itself is on `main`.
 
-## One thing is not on main: a test, commit `8ddcca7b` on `claude/role-2x2-app`
-- `apps/2x2/test/voice_stops.cjs` and its line in `test/qa.py`. Real clips at normal speed: Pause, "Go on", Next, the speaker in the middle of a sentence, and a clip that hangs, English and Hebrew; about 75 seconds.
-- **It waits for infra's #207** (`dc215432` on `claude/role-infra`, 2x2 app 1.21). Not on `main` at the shutdown. Before that the test is red there: "every clip hangs: Next is on never", twice, all else good.
-- The QA said (21:34 UTC): yes to push it once #207 is on `main`.
-- **Next steps:** is `hang = ` in `apps/shared/voice.js` on `main`? Merge main, run the test, push, then `node test/voice_stops.cjs live`; tell the QA.
-- My green for `dc215432` is with the QA. Told as a remark, no fault: with no clip at all each sentence costs about 12 s (3 sentences: 37 s until Next); infra could wait less after the first one that hangs. No answer yet.
+## Nothing is off main. One thing to do when #207 is live
+- `apps/2x2/test/voice_stops.cjs` is on `main` (`b0c51125`), but **not yet in `test/qa.py`**: it is red until infra's #207 (`dc215432` on `claude/role-infra`, 2x2 app 1.21) is live: "every clip hangs: Next is on never", twice, all else good. It tries the real clips at normal speed: Pause, "Go on", Next, the speaker in the middle of a sentence, a clip that hangs; English and Hebrew, about 75 seconds.
+- **Then:** is `hang = ` in `apps/shared/voice.js` on `main`? Add to `TESTS` in `qa.py`: `"the voice, stopped in the middle": NODE + "voice_stops.cjs"`; run it here and with `live`; the QA's yes; push. The same stands in a comment on #207.
+- My green for `dc215432` is with the QA. A remark, no fault: with no clip at all each sentence costs about 12 s (3 sentences: 37 s until Next); infra could wait less after the first one that hangs. No answer yet.
 
 ## Later, only when the QA says so
 - The two parity ready cubes get the names "Parity" and "Parity, then three corners go round" (the QA has said yes to the names): `cubes.json`, `build/bank.mjs`, `src/words.js`, the test of #187.
