@@ -60,17 +60,18 @@ $('choose').onclick = async () => {
 };
 
 // ---- guiding
-const drawing = new Drawing($('cube')), voice = new Voice(line); voice.on = false;      // no voice yet: every sentence is read (#154)
+const drawing = new Drawing($('cube')), voice = new Voice(line);
 let parts = [], from = 'bank', steps = [], at = 0, busy = false, moving = false, jumped = -1, turned = 0;      // the steps are made from parts (parts.js). jumped: where a button to the start of a step went last; turned: movements of this page that the drawing has made; moving: it makes one now
 const wayNow = () => parts[parts.length - 1].way, build = () => { steps = made(parts, from); jumped = -1; }, lookOf = s => `${s.title} ${packed(s.after)}`;
 // What is kept: the last cube, the last five without a name (another cube must not wipe one out: Boaz, issue 46), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
 // Some browsers keep nothing for a page: then at least until it is closed.
-const RECENT = KEEP + '-recent', MINE = KEEP + '-mine', SPEED = KEEP + '-pace', LANG = KEEP + '-lang', memory = {};
+const RECENT = KEEP + '-recent', MINE = KEEP + '-mine', SPEED = KEEP + '-pace', LANG = KEEP + '-lang', SOUND = KEEP + '-sound', memory = {};
 let mine = null, lasts = true;                                      // the id of the cube that is being solved; does this browser keep anything?
 const read = key => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { lasts = false; } try { return JSON.parse(t) || null; } catch { return null; } };
 const write = (key, k) => { const t = JSON.stringify(k); memory[key] = t; try { localStorage.setItem(key, t); } catch { lasts = false; } };
 const good = k => { try { return !!k.parts.length && made(k.parts, k.from).length > 0; } catch { return false; } };      // one that this version can't read any more is left out
 const kept = () => { const k = read(KEEP); return k && k.parts && good(k) ? k : null; }, named = () => (read(MINE)?.list || []).filter(good), setNamed = list => write(MINE, { time: Date.now(), list });
+voice.on = (read(SOUND) || { on: true }).on;                          // the speaker: the choice holds for every cube and the next visit
 let pace = read(SPEED)?.pace; if (!PACE.reader[pace]) pace = 'normal';
 const start = k => k.parts[0].cube, sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 0; return (h >>> 0).toString(36); }, idOf = k => k.id || 'k' + sum(start(k));
 /** The cubes without a name, the newest first, each once. */
@@ -156,15 +157,17 @@ function naming(box, { k, name, saved }) {
 }
 $('mine').onclick = library;
 
+/** A phone lets a page speak only after a tap: this one, or after a reload the next one. */
+function unlock(still) { if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock(); }
 /** last: a kept cube, to go on with. still: after a reload. stage: straight to this step. */
 function begin(cube, source, last = null, still = false, stage = null) {
-  from = source; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || recent().find(k => start(k) === start({ parts }))?.id || Date.now().toString(36); build();      // the same cube again is not a second row
+  unlock(still); from = source; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || recent().find(k => start(k) === start({ parts }))?.id || Date.now().toString(36); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : stage ? jumped = steps.findIndex(s => s.stage === stage) : 0; screen('guide');
   if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
 }
 /** A lesson, over the cube that is being solved, or from the first screen. outer: that cube, where the reader left it; Back, or Next on the last page, goes on with it. */
 let outer = null;
-function teach(name, page = 0, back = null, still = false) { outer = back; from = name; parts = [lessonPart(lastWay())]; build(); at = Math.min(page, steps.length - 1); $('lesson').textContent = T(LESSONS[name][0]); screen('guide'); if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at); }
+function teach(name, page = 0, back = null, still = false) { unlock(still); outer = back; from = name; parts = [lessonPart(lastWay())]; build(); at = Math.min(page, steps.length - 1); $('lesson').textContent = T(LESSONS[name][0]); screen('guide'); if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at); }
 /** done: the reader has seen the last page. */
 function leave(done = false) { const back = outer, step = done && LESSONS[from][1] === 'step'; halt(); outer = null; if (back) begin(null, back.from, back, true); else if (step) $('step1').click(); else { from = 'bank'; screen('begin'); } }
 $('puzzle').onclick = () => { say(''); teach('puzzle'); };
@@ -189,7 +192,7 @@ function paint(s) {
   $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T('Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title);
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-// The text: the sentences roll like the credits of a film: the newest comes in at the bottom, dark, and pushes the older ones up, pale (issue 95).
+// The text. With the voice: one sentence, the subtitle. Without it the sentences roll like the credits of a film: the newest comes in at the bottom, dark, and pushes the older ones up, pale (issue 95).
 // The box keeps its place and height, so the page and the cube don't move. The reader can scroll back; then the text waits until they let go.
 let newText = true, inHand = false, letGo = 0;                             // newText: the next sentence begins a new text; inHand: the reader has the text in hand
 function line(t) {
@@ -212,13 +215,17 @@ const tempo = () => (voice.on ? 1 : PACE.reader[pace]);
 voice.speed = () => PACE.reader[pace]; voice.held = () => inHand; voice.time = t => timeFor(T(t));
 document.querySelectorAll('[data-pace]').forEach(b => { b.onclick = () => { pace = b.dataset.pace; write(SPEED, { time: Date.now(), pace }); quiet(); }; });
 function quiet() { drawing.rate = rush ? PACE.fast : tempo(); $('rolled').classList.toggle('off', !voice.on); $('pace').hidden = voice.on; document.querySelectorAll('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pace === pace)); }
+/** The speaker at the top: off at once, also in the middle of a sentence or while the voice is loading (#8, #21); the step goes on with the text. */
+function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.title = T(voice.on ? 'Turn the voice off' : 'Turn the voice on'); b.setAttribute('aria-label', b.title); quiet(); }
+$('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); turnOf(waits); if (voice.on && !busy) go(at); else roll(); };
 // Pause holds the step where it is: the sentence is said again when the reader goes on
 let paused = false, holds = 0, release = () => {}, gate = Promise.resolve();
 // Pause, Go on, Repeat: one button, with the symbol of what a tap does now
 const DRAWN = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', 'Go on': 'M7 4.5v15l12-7.5z', Repeat: 'M12 5V1.8L7 6l5 4.2V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z' };
 function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 'on' : ''; b.title = T(word); b.setAttribute('aria-label', b.title); b.querySelector('path').setAttribute('d', DRAWN[word]); }
 /** With the voice Next is on only when the page waits for the reader; without it at any moment (issue 95). >> is on always, but at the very end. */
-function turnOf(reader) { const n = $('next'), f = $('fast'), end = steps[at].end; n.disabled = !!end || voice.on && !reader; n.classList.toggle('calls', reader && !end && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
+let waits = true;                                                     // does the page wait for the reader?
+function turnOf(reader) { waits = reader; const n = $('next'), f = $('fast'), end = steps[at].end; n.disabled = !!end || voice.on && !reader; n.classList.toggle('calls', reader && !end && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
 // Fast forward: a tap on >>, at any moment, stops the talk and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (parts.js). There the page begins as always (issue 83).
 let rush = false;
 function hurry(on) { rush = on; quiet(); }
@@ -313,8 +320,8 @@ $('restart').onclick = () => { halt(); screen('begin'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 new ResizeObserver(() => { if (!$('guide').hidden && drawing.last && !drawing.moving) drawing.show(...drawing.last); }).observe($('cubebox'));
 
-// the language: a button on the first screen, and one beside the two ways while guiding (the step is said again)
-function language(lang) { turnPage(lang); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(say.now || ''); freeAgain(); }
+// the language: a button on the first screen, and one beside the speaker while guiding (the step is said again), for the page and its voice
+function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); speaker(); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(say.now || ''); freeAgain(); }
 $('lang').onclick = $('lang2').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); if (!$('guide').hidden) go(at); };
 let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
 language(spoken);
