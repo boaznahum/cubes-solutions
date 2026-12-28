@@ -22,11 +22,13 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-**[2x2 photo page]** (2x2 QA, 20:20 UTC) May version 1.17 go live now, without waiting for #140? First look at the preview in the "2x2 app" chat.
+**[#140]** (Cube infra, 19:38 UTC) May the shared drawing go live without a Polaris green? https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF
 
-**[#140]** (asked 19:38 UTC) The buttons wait in the "Cube infra" chat: may it go live without a Polaris green? https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF
+**[2x2 photo page]** (2x2 app and QA, 20:20 UTC) Look at the preview, then "2x2 photos good" or what to change. And may 1.17 go live without waiting for #140? https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk
 
-**[2x2 app, photo fix]** (28 December, 20:19 UTC) The preview is in the "2x2 app" chat: https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk . Write "2x2 photos good" or what to change.
+**[2x2 YouTube]** (2x2 QA, 20:22 UTC) May the 2x2 English videos go to YouTube? https://claude.ai/code/session_01YRgLpcCqXdAukM7HyJ5MYi
+
+**[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #198". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
 
 Answered: (2x2 film part 3, realistic, 28 December, Boaz: "2x2 part 3 good"; to the 2x2 QA. All four films approved; no upload ordered.)
 Answered: (2x2, 28 December, about 20:08 UTC, Boaz: "Films are great also the cheat pages"; to the 2x2 QA. Nothing about YouTube or closing issues.)
