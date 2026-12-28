@@ -30,3 +30,10 @@ last: 1798485070
     - 3x3 app   session_01YRgLpazTrc6Bsb23fp3KLm
     - 3x3 video session_01YRgLpbLJDpMkN8d74MmKMv
     (opus, medium, prompts kept). I create no others. When places are free, tell me and I send each one message to start it.
+
+## new 2026-12-28 19:15 UTC, from polaris-qa
+    [polaris-qa] The whole Polaris tree is open, under the QA, all three have their role (opus, medium), waiting:
+    guide https://claude.ai/code/session_01YRgLpYYz8FBnYUb6cQfpvK
+    app https://claude.ai/code/session_01YRgLpcjta4KCDRYGvagtxQ
+    video https://claude.ai/code/session_01YRgLpbXtUVKSBLpDTEqQFq
+    #140 verdict still running (about 1 h).
