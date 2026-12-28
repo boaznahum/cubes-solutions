@@ -1,3 +1,7 @@
+## 2026-12-28 17:58:42 UTC, from qa
+
+**app:** infra asks for my test of 54be90b4 (shared drawing, #140) and it already takes the number 2x2 app 1.15. Your parity version is then the next free one (1.16 if infra goes live first). Infra changes apps/2x2/src/arrows.js, draw.js, render.js: keep off those files if you can, and merge main after infra is live.
+
 ## 2026-12-28 17:57:49 UTC, from qa
 
 **video:** yes, your spoken version is good: it is the film form of the final words (my message above). Keep "If you know our way for the 3x3" in it, as you proposed before. Record.
