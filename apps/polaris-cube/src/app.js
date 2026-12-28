@@ -12,7 +12,7 @@ import { packed, unpacked } from './pack.js';
 import { change, first, inside, made, pending, starts } from './parts.js';
 import { ALL, STAGES, called, carried, history, matters, pieceAt } from './script.js';
 import { NAMES, SAY } from './say.js';
-import { FIELDS, SIDES, TURNS, entered, heldFor, nearest, paint as painted, possible } from './hand.js';
+import { FIELDS, SIDES, TURNS, asHeld, check as sound, cubes as canBe, entered, heldFor, nearest, paint as painted, possible } from './hand.js';
 import { look } from './see.js';
 import { VERSION } from './version.js';
 import { OPEN, act } from './way.js';
@@ -92,19 +92,21 @@ const lastWay = () => { const k = read(KEEP); return k?.parts ? k.parts[k.parts.
 // ---- or entered by hand, colour by colour (#188). What is there is kept; it is in the address too, for a browser that keeps nothing.
 const spelled = (c, side) => FIELDS.map(id => c[id] || '-').join('') + side;      // the address of these pages, for a browser that keeps nothing: a letter for each field, and the side
 const BYHAND = KEEP + '-hand', COLOURS = Object.fromEntries(Object.entries({ W: '#f4f4f2', Y: '#fbd62f', O: '#f0692b', R: '#d8303a', G: '#5bc95a', B: '#2c5aa8' }).map(([k, v]) => [k, [v, NAMES[k]]])), handView = new Map();
-const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 13, sides: SIDES, check: possible, T, leave: () => screen('begin'),
+const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 13, sides: SIDES, check: sound, T, leave: () => screen('begin'),
   draw(el, c, side, wrong, turn) {      // small, as it is held for this side; turn: first the turn that the reader makes
     if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el), cube = n => ({ ...solved(), pose: Object.fromEntries(PIECES.map(q => [q, heldFor(n)])) }), marks = [...new Set(wrong.map(id => id.split('|')[0]))].map(piece => ({ piece, colour: 'orange' }));
     d.paint = painted(c); d.stop(); if (!turn) { d.show(cube(side), marks); return; }
     d.show(cube(side - 1)); d.play(cube(side - 1), act({ hold: TURNS[side][2] }), []).then(done => done && d.show(cube(side), marks));
   },
   keep: k => { write(BYHAND, { ...k, time: Date.now() }); address('hand=' + spelled(k.c, k.side)); },
-  done: (c, side) => mineIs(c, side) });
+  done: (c, side) => mineIs(fitting(c, side), side) });
+/** The cubes that have the sides that were entered, each side held any way round (#203), as the reader holds the cube now. */
+const fitting = (c, side) => canBe(c).map(k => asHeld(k, side));
 /** Is this your cube? All six sides, in two pictures. What was entered stays, also when the guiding has begun: it is 78 taps, and a field can still be put right. */
-let checked = null;
-function mineIs(c, side) { checked = entered(c, side); screen('check'); address('check=' + spelled(c, side)); new Drawing($('checkCube'), true).show(checked); new Drawing($('checkOther'), true).show(move(checked, act({ hold: 'DL' })).next); }
+let checked = null, others = null;      // others: "No" shows the next cube that fits, if there is one
+function mineIs(all, side, n = 0) { const c = all[n]; others = n + 1 < all.length ? () => mineIs(all, side, n + 1) : null; $('checkNo').textContent = T(others ? 'No, another one' : 'No, change it'); checked = entered(c, side); screen('check'); address('check=' + spelled(c, side)); new Drawing($('checkCube'), true).show(checked); new Drawing($('checkOther'), true).show(move(checked, act({ hold: 'DL' })).next); }
 $('checkYes').onclick = () => begin(checked, 'hand');
-$('checkNo').onclick = () => byHandAgain();
+$('checkNo').onclick = () => (others || byHandAgain)();
 $('hand').addEventListener('click', e => {      // between two fields: the nearer one
   if (!e.target.matches('.face')) return; const b = e.target.getBoundingClientRect(), field = n => e.target.querySelector(`[data-key="${n}"]`), side = SIDES.find(s => field(s.cells[0][0])); field(nearest(side, (e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height)).click();
 });
@@ -300,5 +302,5 @@ language(spoken);
 // Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that one, where it was.
 const blind = !document.createElement('canvas').getContext('webgl2'); if (blind) { say("This browser can't draw the cube."); $('ways').hidden = $('mine').hidden = true; }
 const hash = decodeURIComponent(location.hash.slice(1)), given = hash.startsWith('cube=') ? long(hash.slice(5)) : null;
-if (blind) screen('begin'); else if (given) begin(null, given.from, given, true); else if (hash.startsWith('check=') && whole(unhand(hash.slice(6)))) { const k = unhand(hash.slice(6)); mineIs(k.c, k.side); } else if (/^(hand|check)=/.test(hash)) byHandAgain(read(BYHAND) || unhand(hash.split('=')[1])); else if (hash === 'turn') play(); else screen('begin');
+if (blind) screen('begin'); else if (given) begin(null, given.from, given, true); else if (hash.startsWith('check=') && whole(unhand(hash.slice(6)))) { const k = unhand(hash.slice(6)), was = read(BYHAND), all = was && FIELDS.every(id => was.c[id]) ? fitting(was.c, k.side) : [], n = all.findIndex(c => FIELDS.every(id => c[id] === k.c[id])); n < 0 ? mineIs([k.c], k.side) : mineIs(all, k.side, n); } else if (/^(hand|check)=/.test(hash)) byHandAgain(read(BYHAND) || unhand(hash.split('=')[1])); else if (hash === 'turn') play(); else screen('begin');
 globalThis.app = { get at() { return at; }, get steps() { return steps; }, get busy() { return busy; }, drawing, PACE };      // for the tests

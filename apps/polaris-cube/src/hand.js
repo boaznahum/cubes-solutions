@@ -81,6 +81,41 @@ export function possible(colours) {
   return { wrong: [...wrong], why: why.length ? `${why[0]} Is it so on your cube? Then it was taken apart once.` : '' };
 }
 
+// ---- a side may be held any way round (#203): the colours of each side are right, how the side was turned is found here
+/** Where each field goes when the whole cube is turned like this: field -> field. */
+const carried = r => Object.fromEntries(FIELDS.map(id => { const [q, f] = id.split('|'), v = on(r, GUIDE.pieces[q].middle); return [id, `${PIECES.filter(x => kind(x) === kind(q)).reduce((a, b) => (near(b, v) < near(a, v) ? b : a))}|${faceOf(on(r, AXIS[f]))}`]; }));
+/** ROUND[side][n]: the whole cube turned n quarters clockwise, as the reader sees that side. */
+const ROUND = SIDES.map((_, side) => { const m = heldFor(side); return [0, 1, 2, 3].map(n => carried(whole(times(back(m), times(spin(AXIS.F, -90 * n), m))))); });
+const move = (colours, to, ids = FIELDS) => Object.fromEntries(ids.filter(id => colours[id]).map(id => [to[id], colours[id]])), IDS = SIDES.map(s => s.cells.map(c => c[0]));
+/** The six sides, each turned so many quarters clockwise. */
+export const placed = (colours, turns) => Object.assign({}, ...turns.map((n, side) => move(colours, ROUND[side][n], IDS[side])));
+/** The turns of each side that look different: a side of one colour has only one. */
+const differ = colours => SIDES.map((_, side) => { const seen = new Set(); return [0, 1, 2, 3].filter(n => { const c = move(colours, ROUND[side][n], IDS[side]), k = IDS[side].map(id => c[id]).join(''); return !seen.has(k) && seen.add(k); }); });
+/** Every cube that has exactly these six sides, each turned any way round: [{colours, turns}], first the one with the fewest turned sides. All fields are there. Nearly always one; a cube of 3 to 5 moves has two now and then. */
+export function cubes(colours) {
+  let l = [[]]; for (const some of differ(colours)) l = l.flatMap(t => some.map(n => [...t, n])).filter(t => !possible(placed(colours, t)).why);
+  const all = new Map(); for (const turns of l) { const c = placed(colours, turns), key = FIELDS.map(id => c[id]).join(''); if (!all.has(key)) all.set(key, { colours: c, turns }); } return [...all.values()].sort((a, b) => a.turns.filter(Boolean).length - b.turns.filter(Boolean).length);
+}
+/** The cube as the reader holds it now, with this side in front the way round it was entered. */
+export const asHeld = ({ colours, turns }, side) => move(colours, ROUND[side][(4 - turns[side]) % 4]);
+let last = {};
+/** What the page says after each tap. While fields are missing: only what is wrong however the sides are held. All there, and no cube has them: the faults with the sides turned so that the fewest are left. */
+export function check(colours) {
+  const key = FIELDS.map(id => colours[id] || '-').join(''); if (last.key === key) return last.says;
+  const says = key.includes('-') ? simple(colours) : cubes(colours).length ? { wrong: [], why: '' } : fewest(colours); last = { key, says }; return says;
+}
+function simple(colours) {
+  const many = Object.keys(AWAY).map(k => [k, FIELDS.filter(id => colours[id] === k)]).find(([, l]) => l.length > 13); if (many) return { wrong: many[1], why: `${big(NAMES[many[0]])} is there ${many[1].length} times. Each colour is there 13 times.` };
+  return possible(Object.fromEntries(FIELDS.filter(id => kind(id) === 'star' && colours[id]).map(id => [id, colours[id]])));
+}
+/** How many pieces there are that no Polaris has. More sides never make it fewer, and each is at least two wrong fields. */
+const broken = c => SPOTS.filter(s => s.fields.length > 1 && s.fields.every(id => c[id]) && !HOME.has(s.kind + s.fields.map(id => c[id]).join(''))).length;
+function fewest(colours) {
+  const some = differ(colours); let best = { ...possible(colours), turns: [0, 0, 0, 0, 0, 0] };
+  const go = turns => { const c = placed(colours, turns); if (broken(c) * 2 >= best.wrong.length) return; if (turns.length === SIDES.length) { const r = possible(c); if (r.wrong.length < best.wrong.length) best = { ...r, turns }; return; } for (const n of some[turns.length]) go([...turns, n]); }; go([]);
+  const from = Object.fromEntries(best.turns.flatMap((n, side) => IDS[side].map(id => [ROUND[side][n][id], id]))); return { wrong: best.wrong.map(id => from[id]), why: best.why };
+}
+
 const ROTATIONS = Object.values(AXIS).flatMap(u => Object.values(AXIS).filter(f => !dot(u, f)).map(f => [u[1] * f[2] - u[2] * f[1], u[2] * f[0] - u[0] * f[2], u[0] * f[1] - u[1] * f[0], ...u, ...f]).map(back));
 /** The cube with these colours, held for this side, as every other cube of the app: with the moves that lead to it from the solved one. They come from the guide's own way to solve it, backwards. */
 export function entered(colours, n = 0) {
