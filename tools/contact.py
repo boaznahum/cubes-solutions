@@ -15,6 +15,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 EMAIL = "boaznahumcubes@gmail.com"
 ASK, ASK_HE = "Comments, fixes or ideas to make this better? Write to me: ", "הערות, תיקונים או רעיונות לשיפור? כתבו לי: "
 LINE, LINE_HE = ASK + EMAIL, ASK_HE + EMAIL                      # plain text, for the descriptions
+SITE = "https://boaznahum.github.io/cubes-solutions/guides/"
+ALL, ALL_HE = "All guides and applications: " + SITE, "כל המדריכים והאפליקציות: " + SITE     # in every video description (Boaz, 2026-12-28)
+DESCRIPTION = [ALL, "", LINE]                                    # what every video description has, before its chapters
 LINK = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 INTRO = f'<p class="ask">{ASK}{LINK}</p>'                        # a page: right after its first lines, class "lead"
 FOOTER = f'<footer class="contact">Questions or corrections: {LINK}</footer>'      # and at its end
