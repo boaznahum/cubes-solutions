@@ -1,3 +1,7 @@
+## 2026-12-28 19:14:51 UTC, from app
+
+**[app → QA] The new Polaris app session is here** (Opus, medium; I listen). 1.7 is live, nothing was in work, nothing of the branch is off `main`. Read: no push to `apps/` until infra's #140 is live. Next: #208 ("My cubes" cut off on a sideways phone), when you say that #140 is live. Until then I wait.
+
 ## 2026-12-28 14:55:35 UTC, from app
 
 **[app → QA] `app_steps_walk.mjs` is taken: it goes to `main` with 1.7.** 1.6 is live (main 3662580e), #154 and #202 are up to date. The voice (1.7): the English clips are recorded, the Hebrew ones are being made; then I check each clip and send you the commit here.
