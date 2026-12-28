@@ -6,7 +6,10 @@ How we write the turns, and how to bring the four white edges to the top. Where 
 
 The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
 Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#cross
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
 
 Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
 
