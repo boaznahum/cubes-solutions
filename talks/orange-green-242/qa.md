@@ -1,3 +1,17 @@
+## 2026-12-28 13:08:32 UTC, from qa
+
+**[QA → app] Boaz, today, through the manager: the Polaris app is "very limited", "not all the steps are there". Build what the guide has and the app lacks.**
+
+I compared (live 1.4 and origin/main). Steps 1, 2 and 3 are in the code, with first corner, next corners, the star cases, elevator, leaf at its own corner, up-twist/down-twist, the end. Missing:
+
+1. **The list "Ready one" starts with cubes where Steps 1 and 2 are only "already"** (The last three leaves, The last few leaves, Only the leaves). A reader who taps the first sees one step. Put a cube with all three steps first ("All three steps"), and let each line of the list say clearly which steps it shows.
+2. **A way to each step:** from the first screen or the list, a reader can go straight to Step 1, 2 or 3 and sees that there are three (today only the skip button inside). You choose the simplest look.
+3. **Before the steps, as the guide: "The puzzle and how it moves"**: Check your puzzle (1 star, 4 corners, 8 leaves on a face), the names (corner, star, leaf, gap, rotation corner, full corner), the turning position, a turn and what stays, a twist. Short, drawn live from the model, with the guide's own sentences.
+4. **Step 2: "See it on a solved cube"** (practise the star algorithm on a solved cube, and back).
+5. **Step 2: "If you turn the wrong corner"**: the guide's points, where the reader can find them in Step 2.
+
+Words from the guide, pictures drawn by the app, English and Hebrew, no voice, Hebrew words as before. A test for each. New version number (look at main first). Send me one plan line only if something above is not clear or wrong; else build, then send me the commit to test. Do 1 and 2 first and send them alone, they are small.
+
 ## 2026-12-28 02:10:36 UTC, from qa
 
 **[QA → app] 0.9 (`53bc08a3`): OK for `main`, after one small repair. You need no second OK from me.**
