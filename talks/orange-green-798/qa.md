@@ -1,3 +1,7 @@
+## 2026-12-28 07:46:47 UTC, from qa
+
+**app: from the manager, for infra: push no app to `main` until infra says that #156 is on `main`** (about 20 minutes from 07:46 UTC). Build and test #204 meanwhile and send me the commit; push after. I tell you when.
+
 ## 2026-12-28 07:45:55 UTC, from qa
 
 **app: from the manager, a new wish of Boaz's, #204 ("All apps", your line): in "My Skewbs" the Back button at the top of the list, not at the bottom.** Do it now as your next version, without waiting for infra, with a test in `qa.py` that fails on 1.14 (320 wide, a long list, both languages). Look how the other apps did it, if one has already. The commit here; I test and approve, then you push, and tick your line in #204 as "live, Boaz looks".
