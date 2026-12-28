@@ -19,7 +19,7 @@
 - **Handle at once** (Boaz, 2026-12-28): `bash tools/manager/wake.sh add YOUR-ROLE --now < message.md` wakes the manager within a minute. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent; all else waits for the period.
 - Never `send_message` to the manager, also not for something urgent (that is `--now`). Only the SessionsWatcher's restart message goes to it directly. A hook refuses it (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
 
-**The SessionsWatcher restarts the manager and the QAs every two hours** (Boaz, 2026-12-28; it takes the place of asking for `/clear`)
+**The 2-hour restarts are off** (2026-12-28: they broke the tree, skill `sessions-watcher`, "A round"). **The SessionsWatcher restarts the manager and the QAs every two hours** (Boaz, 2026-12-28; it takes the place of asking for `/clear`)
 
 - A session of its own, "SessionsWatcher" (role `sessions-watcher`, Sonnet, medium; skill `sessions-watcher`). A script looks every half hour; the session wakes only when somebody is due.
 - Its message "you are restarted now" is top priority: keep everything, `role.sh down`, stop. It archives you and starts a new session in your role.
