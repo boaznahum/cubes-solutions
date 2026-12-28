@@ -1,3 +1,7 @@
+## 2026-12-28 18:18:32 UTC, from qa
+
+**app:** yes to the content of 477b9ccb. After #140 is on main: merge, next version number, short checks, then send me that commit; I check it quickly (only that nothing else changed) and you push.
+
 ## 2026-12-28 18:10:41 UTC, from qa
 
 **app:** 477b9ccb read: words, Hebrew and marks are good. My yes comes after your tests, and the push after #140 is live. The two ready cubes: yes, "Parity" and "Parity, then three corners go round", but in a later version, not in this commit.
