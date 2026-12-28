@@ -2,7 +2,7 @@
 
 1. Every folder in apps/ is in the table "The apps", with its app session and its QA session, and has the files that every app must have.
 2. "The features": every feature says something for every app: yes, todo, no: why, or an issue (#14).
-3. Every issue of every app, and every one with the label "all-apps", is named on the page. A cell with an issue that is live now must say yes. An issue for all apps has a line for each app, "- [ ] 3x3 app: live, ...": that line counts. LOOK: a cell with yes, and the issue isn't live: is it in work again after Boaz's comment, or is the cell wrong? No error.
+3. Every issue of every app, and every one with the label "all-apps", is named on the page. A cell with an issue that is live now must say yes. An issue for all apps has a line for each app, "- [ ] 3x3 app: ...": it is live there when the line is ticked, says "no", or the issue has the label "3x3-live" (rules/issues.md, "Live, for each cube"). LOOK: a cell with yes, and the issue isn't live: is it in work again after Boaz's comment, or is the cell wrong? No error.
 --offline: without GitHub, so without 3. Exit 1: something is wrong. Every QA runs it (test/qa.py)."""
 import json
 import os
@@ -71,10 +71,12 @@ if "--offline" not in sys.argv:
         named |= set(range(int(a), int(b) + 1))
     for i in issues():
         labels, n = [x["name"] for x in i["labels"]], i["number"]
-        topic[n], done[n] = i["title"].split(":")[0], i["state"] == "closed" or "live-check" in labels
+        topic[n], done[n] = i["title"].split(":")[0], i["state"] == "closed" or "live-check" in labels and "all-apps" not in labels
         if "all-apps" in labels:
+            if "live-check" in labels and i["state"] == "open":
+                bad.append(f'#{n}: an "All apps" issue has "<cube>-live", never "live-check"')
             for tick, app, state in re.findall(r"^- \[(.)\] ([^:\n]+): *(\w+)", i["body"] or "", re.M):
-                lines[n, app] = i["state"] == "closed" or tick == "x" or state in ("live", "no")
+                lines[n, app if app in apps else app.lower()] = i["state"] == "closed" or tick == "x" or state == "no" or app.split()[0].lower() + "-live" in labels
         if topic[n] in begun:
             continue
         if (topic[n] in apps or topic[n].endswith(" app") or topic[n].lower() == "all apps" or "all-apps" in labels) and n not in named and i.get("state_reason") != "not_planned":
