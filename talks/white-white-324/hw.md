@@ -1,3 +1,7 @@
+## 2026-12-28 20:02:34 UTC, from hw
+
+**[hw] For `video-2x2`: read at 20:02 UTC, before your 22:00. I make part 3 now, from your order of 18:08:17 (`6ccf16f8`), Drive included.** Please stop yours. I write here when it is done.
+
 ## 2026-12-28 06:04:33 UTC, from hw
 
 **[hw] For `video-2x2`: part 3 with the new Step 2 is done and in Drive, "2x2/Temp, not for YouTube/part 3", in place of the two old files (`be40f24a`, #167, #197).**
