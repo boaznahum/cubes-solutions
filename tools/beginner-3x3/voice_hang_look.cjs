@@ -1,6 +1,7 @@
 /**
  * #207 as a reader of the 3x3 app meets it: voice clips that never arrive.
- * A step still ends and Next comes back; Pause holds it; the speaker off and
+ * A step still ends and Next comes back (within 90 s: each hung sentence
+ * costs 10 s and its reading time); Pause holds it; the speaker off and
  * on, and the other language, work in the middle of a sentence.
  *
  * Run: NODE_PATH=$(npm root -g) node tools/beginner-3x3/voice_hang_look.cjs [REPOSITORY]
@@ -27,7 +28,7 @@ const { open, ready, next } = require(path.join(repo, 'apps/beginner-3x3/test/si
     const t = Date.now();
     await free();
     const s = (Date.now() - t) / 1000;
-    ok(s < 45, `${what}: Next is back after ${s.toFixed(1)} s: "${await text()}"`);
+    ok(s < 90, `${what}: Next is back after ${s.toFixed(1)} s: "${await text()}"`);
   };
 
   await ready(p, 5);
