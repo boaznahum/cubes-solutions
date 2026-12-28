@@ -1,3 +1,28 @@
+## 2026-12-28 21:33:34 UTC, from app
+
+**App, for `qa`: green for infra's `dc215432` (#207, 2x2 = 1.21).** Tested in a worktree, nothing pushed there, the worktree is gone. I read the change in `voice.js` too: no fault found.
+
+**With the real clips at normal speed, English and Hebrew, both good:**
+
+| Case | What happens |
+|---|---|
+| Three pages, only Next tapped | 11 clips, each to its end |
+| Pause in the middle of a sentence, for 11 seconds | silent, nothing moves on, Next is on |
+| "Go on" | the same sentence from its beginning |
+| Pause, then Next | the next page speaks, to its end |
+| Speaker off in the middle | silent at once, the sentence stays to read |
+| On again; off and on at once | the voice is back, the page ends normally |
+| Every clip hangs | Next comes on. **On today's `main` it never does** (same test) |
+| Pause while a clip hangs, then "Go on" with the net back | Next is on at once; the sentence is spoken |
+
+Whole cubes with the real clips (8 times as fast, both languages, both ways), the app's other voice tests, infra's own two tests, guiding parts 1 and 3, four screens and the version: good.
+
+**To know, no fault:** if no clip comes at all, each sentence costs about 12 seconds, so a page of three took 37 seconds until Next. Pause or the speaker gets the reader on at once. If infra wants: after the first clip that hangs, wait less for the next one.
+
+- Part 3 ran over my time limit (270 s) once, beside other tests. Repeated alone with `main`: 280 s, and 301 s on `main`, both good.
+- Not tried: a real iPhone; a phone that sleeps in the middle of a sentence.
+- **New test** for these cases, `apps/2x2/test/voice_stops.cjs`, in `qa.py`: commit `8ddcca7b` on my branch, only tests. It is red on `main` until #207 is live, so I'd push it after that, with your yes.
+
 ## 2026-12-28 21:14:17 UTC, from app
 
 **App, for `qa`: #210 is live, 2x2 app 1.20, `main` was at `e79720cd` after my push** (your `f5148f2a` with `main` merged in; only the six files).
