@@ -1,21 +1,20 @@
-Saved 2026-12-27 22:24 UTC, commit 4b0fc388
+Saved 2026-12-28 00:07 UTC, commit b74b5ec4
 
-# polaris-qa: memory (2026-12-27, evening UTC)
+# polaris-qa: memory (2026-12-28, 00:15 UTC)
 
-**On the site:** the guide with Boaz's whole list done: 29 numbered pictures (#194), both sheets. The app 0.7 "Under construction" (9f17d981): Steps 1 and 2, en and he. The flag goes only with Boaz's word.
+**On the site:** the guide with Boaz's whole list done: 29 numbered pictures (#194), both sheets. The app 0.8 "Under construction" (f87241c4): all three steps and the end, en and he, tested live. The flag goes only with Boaz's word.
+**Clips (#120):** all three with the English voice, in Drive, checked by me; no person has listened yet. The manager has the links (28 Dec).
+**Photos:** cut (photos_cut.py keeps the size, white outside), on main.
 
 **In work**
-- **App** (session_01YRgLpaQUTXwZbFHiVovnL7, branch claude/role-polaris-app): 0.8, Step 3 and the end. English seen and good at 0900cd74, except three texts it repairs: the last twist is CLOCKWISE (CLOSE -60), "I'm lost" after the end, the title "Up twist, Down twist, Up twist, Down". Then Hebrew, small screens (the round picture "straight on" touches the cube at 320), tests, whole qa.py. It writes only when 0.8 is complete.
-- Then I: read all three steps with test/said.mjs (en, he, advanced), way.py, script.mjs, keep.cjs, the guide tests, pages by eye, OK, live, live_walk.cjs, one message to the manager.
-- **Guide, Video:** closed; new ones (effort medium) when there is work: Boaz's words on the pictures, #155.
+- **App** (session_01YRgLpaQUTXwZbFHiVovnL7): #188, the cube by hand, as 0.9. It shows me the first screen before it builds all. The voice comes after Boaz has approved the words.
+- **Guide, Video:** closed; new ones (effort medium) when there is work.
 
-**Boaz is short of tokens** (manager, 12-27): write to the manager only when 0.8 is live and finished, or when only Boaz can answer something. Few messages in the talk too.
+**Rules since 27 Dec:** few messages (Boaz is short of tokens). Merge main into a branch before each push. About 5 minutes after every push to main of my team: `bash tools/checks.sh`; failed: repair at once. "All apps" issues: one issue, one line per app, change only our line.
 
 **Waits for Boaz**
-- Are the clips "Elevator" and "Star algorithm" good? Until the yes `hw` deletes nothing of them. "Full corner turn": "perfect".
-- The review of the pictures (#120, #194); Steps 1 and 2 with the real cube. When 0.8 is live: may the flag go?
-- Photos: on my question whether they may stay public, "Always true" was typed in my chat. I took it as yes and told Boaz so; the manager doesn't know yet: put it in the next message.
-- Later: #193 cube by hand, colour by colour, after the app's steps (2x2 first, #189). #180 waits for the next change of the shared code.
+- May the flag go? Hear the clips. The review of the pictures (#120, #194); the steps with the real cube.
+- #180 waits for the next change of the shared code.
 
 **What Boaz said, as the manager passed it on**
 - The words stay: corner, leaf, star, gap, full corner. Shape and motion: yes.
