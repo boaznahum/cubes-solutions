@@ -42,6 +42,17 @@ stamp() {   # ID: model or effort changed since the role was written? Write it a
   local m; m=$(model)
   { [ -z "$m" ] || [ "$m" = "$(field model)" ]; } && { [ -z "$CLAUDE_EFFORT" ] || [ "$CLAUDE_EFFORT" = "$(field effort)" ]; } || write "$1" "$(field state)" "$session"
 }
+beat() {    # ID: when this session last did a step, to runs/ID.md, at most each 10 minutes; no tokens. The manager's watcher
+            # reads it: a session that should work and does no step is found (Boaz, 2026-12-28)
+  local f at="" old
+  for f in "$HOME"/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl; do [ -n "$CLAUDE_CODE_SESSION_ID" ] && [ -f "$f" ] &&
+    at=$(jq -r 'select(.type=="assistant" and (.isSidechain|not)) | .timestamp // empty' "$f" 2>/dev/null | tail -1); done
+  [ -n "$at" ] && at=$(date -d "$at" +%s) || return 0
+  old=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p')
+  [ $((at - ${old:-0})) -ge 600 ] || return 0
+  said() { printf 'title: %s\nsession: %s\nlast: %s\n' "$1" "$session" "$at"; }
+  local who=$1; line() { said "$who"; }; put "runs/$1.md" "$1: last step" line > /dev/null
+}
 write() {   # ID STATE SESSION
   local id=$1 state=$2 who=$3
   text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; [ -z "$effort" ] || printf 'effort: %s\n' "$effort"; [ -z "$used" ] || printf 'model: %s\n' "$used"; }
@@ -117,8 +128,8 @@ take|be)
   ;;
 listen)
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
-  stamp "$id"; load "$id"
   for _ in $(seq 220); do
+    stamp "$id"; beat "$id"; load "$id"    # model, effort and last step: the manager's watcher reads them
     some=
     for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue
       [ "$2" != me ] || grep -qiE "\`${t##*:}\`|for (the )?${t##*:}\\b" <<< "$out" || { echo "(not for me, in ${t%%:*}: $(grep -c '^## ' <<< "$out") message(s))"; continue; }
