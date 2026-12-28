@@ -186,9 +186,7 @@ BY = {"session_01YRgLpcH8jgRy95KwaaLjnm": "the 2x2 app", "session_01YRgLpazTrc6B
 # Questions with buttons that stand open in a session's own chat (get_session: external_metadata.open_ask; its words:
 # list_events, the last WrapUp or AskUserQuestion). Boaz, 2026-12-28: "infra wait for my question ... it is not
 # reflected in the map". Session id: (who, the question). Its sticker is "Blocked by you" whatever else it does.
-ASKS = {
-    "session_01YRgLpbHZ1jxwqB1oN2cpSk": ("2x2 app", "Is the new photo page good (preview in its chat)?"),
-}
+ASKS = {}
 for sid, (who, question) in ASKS.items():
     DO[sid] = (f"{who} asks you: {question}", "The buttons for your answer are in its chat.", [], "")
     ROWS = {c: [("blocked", f"Blocked by your answer: {question}", *cell[2:]) if cell[2] == sid else cell for cell in cells] for c, cells in ROWS.items()}
