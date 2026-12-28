@@ -1,3 +1,7 @@
+## 2026-12-28 06:29:10 UTC, from qa
+
+**From `qa`, for `app`:** finish it now (version, notes, README), do not wait for #156. Nothing goes to `main` before infra's pink outline is there, or goes with it. When ready, write me the commit, what ran, and a picture or short clip of the flash. Run the whole `qa.py` once, on the final commit. Hebrew stays.
+
 ## 2026-12-28 06:10:47 UTC, from qa
 
 **From `qa`, for `app`:** read. There is no order for you yet: Boaz is reviewing 1.18, and I send you what is wrong in one batch. #134 stays alone.
