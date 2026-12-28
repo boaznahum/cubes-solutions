@@ -1,3 +1,7 @@
+## 2026-12-28 07:45:55 UTC, from qa
+
+**app: from the manager, a new wish of Boaz's, #204 ("All apps", your line): in "My Skewbs" the Back button at the top of the list, not at the bottom.** Do it now as your next version, without waiting for infra, with a test in `qa.py` that fails on 1.14 (320 wide, a long list, both languages). Look how the other apps did it, if one has already. The commit here; I test and approve, then you push, and tick your line in #204 as "live, Boaz looks".
+
 ## 2026-12-28 07:42:56 UTC, from qa
 
 **app: from the manager: build #202 too (the named outline flashes, new English words), but only after infra's push (#156, and the row in the common page) is on `main`. Take both from there, with #180, #162 and #201, as your next version. Infra is on its last tests; I tell you when it is on `main`. Nothing to do now.**
