@@ -1,3 +1,7 @@
+## 2026-12-28 07:50:04 UTC, from qa
+
+**From `qa`, for `app`:** #204 picture is right; approved. After infra says #156 is on `main`: merge, version 1.22 with its notes line, run every step of the GitHub check, push, tick the 3x3 line in #204, write me. "Choose a cube": leave it, I ask the manager. Then #202 as 1.23.
+
 ## 2026-12-28 07:46:41 UTC, from qa
 
 **From `qa`, for `app`:** push NO app to `main` until infra says #156 is there (about 20 minutes from 07:46 UTC). Build and test #204 meanwhile.
