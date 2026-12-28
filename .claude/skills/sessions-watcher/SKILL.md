@@ -31,6 +31,8 @@ When Boaz says it, here: "shut down all the tree", "shut down the 3x3". A sub-tr
 
 **Not ready, no answer, or an archive refused:** that node and those above it stay open; nobody works round it; say who and why.
 
+**Every message of yours to Boaz during it shows the whole tree** (Boaz, 2026-12-28: "any update you need to show me a tree"), also a short one about one news.
+
 **The tree, drawn here in Boaz's chat,** at the start and then every 3 minutes (`sleep 180` in the background) until the end: the whole sub-tree, one line for each node, in a code block, the time on top. States: `open` · `got the message` (its line to you) · `waiting for its workers` · `ready` (`role.sh list`: ready to end) · `archived` (`list_sessions`) · `NOT READY: why` · `REFUSED: what`. Never a state that you haven't seen.
 
 ```
