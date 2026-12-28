@@ -15,7 +15,7 @@ record on disk, so no number is typed again.
 Times without an offset are in --tz (default Asia/Jerusalem). "current" is the running 5-hour limit window.
 A session that began inside the window is counted by its own total; an older one, turn by turn.
 """
-import argparse, glob, html, json, os, re, subprocess, sys, time
+import argparse, contextlib, glob, html, io, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -189,7 +189,7 @@ def from_turns(pages, start, end):
 
 def classify(title):
     t = title.lower()
-    if "manager" in t:
+    if t.strip() in ("cube manager", "manager"):  # the role only, not a session that has the word in its name
         return "Manager", ""
     if "infra" in t or "shared app code" in t:
         return "Infra", ""
@@ -265,7 +265,7 @@ def m(tokens):
     return f"{tokens / 1e6:.1f}"
 
 
-def page(path, window_text, as_of, total, groups, notes):
+def page(path, window_text, as_of, total, groups, notes, every):
     """groups: [(cube, [tokens, cost, sessions] of the cube, [(role, [tokens, cost, sessions])])]"""
     e = html.escape
     most = max((g[1][0] for g in groups), default=1)
@@ -288,9 +288,9 @@ def page(path, window_text, as_of, total, groups, notes):
                + tr("Total", m(total[0]), f"{total[1]:.2f}", "100%", bold=True) + "</table>")
 
     by_job = {}
-    for _, _, jobs, _, _ in groups:
+    for cube, _, jobs, _, _ in groups:
         for name, v in jobs:
-            name = "Other" if name == "Other sessions" else name
+            name = name if cube != "Other" or name in ("Manager", "Infra", "Video server") else "Other"
             row = by_job.setdefault(job(name), [0, 0.0, 0])
             by_job[job(name)] = [row[n] + v[n] for n in range(3)]
     ordered = sorted(by_job.items(), key=lambda x: (x[0] == "Other", -x[1][0]))
@@ -298,6 +298,10 @@ def page(path, window_text, as_of, total, groups, notes):
     for (name, v), pc in zip(ordered, shares([v[0] for _, v in ordered])):
         out.append(tr(name, v[2], m(v[0]), f"{pc}%", f"{v[1]:.2f}"))
     out.append(tr("Total", total[2], m(total[0]), "100%", f"{total[1]:.2f}", bold=True) + "</table>")
+    out.append("<h2>All sessions</h2>" + th("Session, started", "M tokens", "%", "Est. $"))
+    for name, started, tokens, pc, cost in every:
+        out.append(tr(f"{name}, {started}" if started else name, tokens, pc, cost))
+    out.append("</table>")
     out.append("".join(f'<p class="note">{e(n)}</p>' for n in notes) + "</main></body></html>\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("".join(out))
@@ -375,22 +379,35 @@ def ask(state, minutes):
         time.sleep(30)
 
 
-def report(state, tz, html_path=None):
+def report(state, tz, html_path=None, quiet=False):
+    if quiet:  # the page only: print one line, so that no model has to carry or retype the tables
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            report(state, tz, html_path)
+        print(next(line for line in out.getvalue().splitlines() if line.startswith("**Total:")).strip("*"))
+        print(html_path)
+        return
     sessions, pages, _, limit_end = collect(state)
     span = window(state, limit_end)
     missing = todo(state)
     if not span:
         sys.exit("no window yet: run todo")
-    table, unknown, empty = {}, [], []
+    table, unknown, empty, every = {}, [], [], []  # every: (name, started, [tokens, cost] or None) of each session
     for i, s in sessions.items():
         k = kind(s, *span)
         if k == "skip" or at_home(s):
             continue
         used = from_total(s) if k == "total" else from_turns(pages.get(i, []), *span)
+        started = when(s["created_at"]).astimezone(tz).strftime("%d %b %H:%M") if s.get("created_at") else ""
+        old = " (old)" if str(s.get("session_status", "")).endswith("ARCHIVED") else ""  # replaced or ended; still counted
+        every.append(((s.get("title") or i).replace("|", "/") + old, started, used))
         if used is None:
             unknown.append(s.get("title", i))
         elif used[0]:
-            row = table.setdefault(classify(s.get("title", "")), [0, 0.0, 0])
+            group = classify(s.get("title", ""))
+            if group[0] == "Other":  # each by its name (Boaz, 2026-12-28: "in the usage I want to see list of other")
+                group = ("Other", (s.get("title") or i).replace("|", "/"))
+            row = table.setdefault(group, [0, 0.0, 0])
             row[0] += used[0]
             row[1] += used[1]
             row[2] += 1
@@ -400,6 +417,12 @@ def report(state, tz, html_path=None):
     if home and home[0]:
         table[("Video server", "")] = [home[0], 0.0, home[1]]
     total = [sum(r[n] for r in table.values()) for n in range(3)]
+    if home and home[0]:
+        every.append(("Video server at home", "", [home[0], 0.0]))
+    every.sort(key=lambda x: (-(x[2][0] if x[2] else -1), x[0]))  # most tokens first, unknown last
+    parts = iter(shares([x[2][0] for x in every if x[2]]))
+    every = [(name, started, m(u[0]) if u else "?", f"{next(parts)}%" if u else "?", f"{u[1]:.2f}" if u else "?")
+             for name, started, u in every]
     local = [x.astimezone(tz).strftime("%d %b %H:%M") for x in span]
     print(f"**{local[0]} to {local[1]}** ({tz.key})\n")
     print(f"**Total: {total[0] / 1e6:.1f} M tokens, est. ${total[1]:.2f}, {total[2]} sessions**\n")
@@ -409,8 +432,10 @@ def report(state, tz, html_path=None):
     for cube in cubes:
         rows = sorted(((r, v) for (c, r), v in table.items() if c == cube),
                       key=lambda x: ROLES.index(x[0]) if x[0] in ROLES else 0)
-        if cube == "Other" or rows[0][0] == "":  # not a cube: manager, infra, video server, other sessions
-            rest["Other sessions" if cube == "Other" else cube] = [sum(v[n] for _, v in rows) for n in range(3)]
+        if cube == "Other":
+            rest.update(rows)
+        elif rows[0][0] == "":  # not a cube: manager, infra, video server
+            rest[cube] = [sum(v[n] for _, v in rows) for n in range(3)]
         else:
             groups.append((cube, [sum(v[n] for _, v in rows) for n in range(3)], rows))
     if rest:  # one group "Other", the last one in every view
@@ -421,6 +446,10 @@ def report(state, tz, html_path=None):
         for role, v, _, a in rows:
             print(f"| {cube}: {job(role)} | {v[2]} | {m(v[0])} | {a}% | {v[1]:.2f} |")
     print(f"| **Total** | **{total[2]}** | **{m(total[0])}** | **100%** | **{total[1]:.2f}** |")
+    print("\n**All sessions**\n")
+    print("| Session | Started | M tokens | % | Est. $ |\n|---|---|---:|---:|---:|")
+    for row in every:
+        print("| " + " | ".join(row) + " |")
     notes = []
     if unknown:
         notes.append("No token count: " + ", ".join(sorted(unknown)))
@@ -438,7 +467,7 @@ def report(state, tz, html_path=None):
         print("\n" + note)
     if html_path:
         as_of = when(state["since"]).astimezone(tz).strftime("%d %b %H:%M")
-        page(html_path, f"{local[0]} to {local[1]} ({tz.key})", as_of, total, groups, notes)
+        page(html_path, f"{local[0]} to {local[1]} ({tz.key})", as_of, total, groups, notes, every)
 
 
 def main():
@@ -448,6 +477,7 @@ def main():
     p.add_argument("--minutes", type=float, default=5, help="with ask: how long to wait for the answer")
     p.add_argument("--tz", default="Asia/Jerusalem")
     p.add_argument("--html", help="with report: also write a page to this file")
+    p.add_argument("--quiet", action="store_true", help="with report --html: print only the total and the path")
     a = p.parse_args()
     if a.command == "local":  # no time zone names here: Windows may not have them
         start, end, request = a.window
@@ -479,7 +509,7 @@ def main():
     elif a.command == "ask":
         ask(state, a.minutes)
     else:
-        report(state, ZoneInfo(state["tz"]), a.html)
+        report(state, ZoneInfo(state["tz"]), a.html, a.quiet and bool(a.html))
 
 
 if __name__ == "__main__":
