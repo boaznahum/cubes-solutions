@@ -1,23 +1,18 @@
-Saved 2026-12-28 17:09 UTC, commit b3ee6fbf
+Saved 2026-12-28 19:04 UTC, commit f886d4fb
 
-# Memory of 2x2-qa (2026-12-28, 17:10 UTC; restarted by the SessionsWatcher)
+# Memory of 2x2-qa (2026-12-28, 19:05 UTC; ALL sessions ended by the SessionsWatcher, Boaz's order; no restart until Boaz asks)
 
-**Live:** 2x2 app 1.14 (#202). Guide and colour cheat sheet: purple arrows with a white edge (bdf3cc18). Common page: 2x2 reflections "yes" (tools/2x2/qa/glare.mjs).
-**#181:** guide, app and video match the photos, ticked; blocked only for the films (#167).
-**Boaz's answers (by the manager, 28 Dec):** arrows yes (done); #202 Hebrew "Of course" (done); #204 Back in "Choose a cube": "No". Don't ask again.
+**Live:** 2x2 app 1.14, guide without the parity change.
 
-**In work:** nothing. No tests run since the restart at 14:52.
-**Team:** 2x2-app, 2x2-guide, 2x2-video idle, nothing in work; the manager may close them (told it). Ids: role.sh list.
+**In work, not on main (#167, #197): Boaz's "why parity is easy".** Final words at 2e: "Parity needs no new sequence: do the three-corner cycle of 2d, then U2, then the same cycle again, and U' at the end. You use the same cycle next, when none of the three is in its place. And if you know our 3x3 guide, you know it already. So there is nothing new to memorize." One case, one picture (parity-1).
+- App commit 477b9ccb (app 1.16 + guide 880ae399; branch claude/role-2x2-app): tests good, content approved by me. Guide must not go live without the app.
+- **Next:** infra's #140 (54be90b4, shared drawing; I sent GREEN) must be on main first (not yet at 19:05). Then app merges main, next version number, short checks, QA looks that nothing else changed, app pushes. Labels, live look, checks.sh.
+- **Video:** film part 3 recorded with these words (spoken form), branch claude/role-2x2-video (6ccf16f8 and later); hw has the order, holds the file back from Drive. Waits for Boaz's answer: does "also be used in next" mean the next step of the 2x2, or bigger cubes later? Bigger cubes: third sentence changes in guide, app and film.
+- Boaz on the four films: good; only this was the point. Nothing to YouTube without Boaz's word.
+- Later version: ready cubes "Parity: two swapped corners, side by side / across" -> "Parity" and "Parity, then three corners go round".
 
-## Waits for Boaz (all in the manager's queue)
-1. Are the four films good for YouTube? (#167; Drive "2x2/Temp, not for YouTube", part 3 new.) After a yes: titles, thumbnails, full film (Video), my check, YouTube only as Boaz says. No Hebrew voice before Boaz has gone over the 3x3's Hebrew.
-2. Six new phone photos of the real cube (#174).
-3. The live-check issues (#188, #197, #202, #203 ...). New English clips and Hebrew lines heard by no person.
+**Also waiting for Boaz:** six phone photos (#174); live-check issues. #181 ticked, blocked only for the films.
 
-## Rules and how to test
-- To the manager only by `bash tools/manager/wake.sh add 2x2-qa < message.md`, never send_message.
-- QA never pushes to main: a worker (the App) merges my branch and pushes. A Stop hook asks to push claude/role-2x2-qa after each merge of main: check the diff to origin/main, push.
-- Tests: tools/2x2/qa/ (each says at top how), apps/2x2/test/flash.cjs, comments.cjs, hand.mjs, qa.py.
-- After a push: bash tools/checks.sh about 5 minutes later.
-- Team rows on "Cube sessions" (slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf; tools/manager/row.py work|wait|held + db_write).
-- Background to start again: bash tools/role.sh listen (ends after 110 quiet minutes, then start again). Nothing else runs.
+**How to test:** apps/2x2/test/qa.py (about 15 min, background); tools/2x2/qa/page_look.cjs for the guide page.
+**Background:** only `bash tools/role.sh listen`. No scheduled tasks. Team: 2x2-app, 2x2-guide, 2x2-video (ids: role.sh list).
+**To the manager** only by tools/manager/wake.sh add 2x2-qa.
