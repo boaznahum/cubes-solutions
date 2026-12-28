@@ -91,11 +91,13 @@ wait 1
 picture parity-1
 text The guide's picture: the two at the left change places.|Don't turn the whole cube before the moves.
 wait 1
-text It is the sequence that you just did, the one that moves|three corners round, as on the 3x3.
+text It is the sequence that you just learned,|the one that moves three corners round.
 wait 0.5
 text Do it, turn the top halfway, do it again,|then turn the top back a quarter.
 wait 0.5
-text So there is no new sequence to memorize.|If you know our way for the 3x3, you know this one already.
+text You use it next,|when none of the three is in its place.
+wait 0.5
+text And if you know our way for the 3x3, you know it already.|So there is no new sequence to memorize.
 wait 0.5
 do U R U' L' U R' U' L U2 U R U' L' U R' U' L U'
 picture off

@@ -94,14 +94,17 @@ Count the other three: only one is in its place.|So the other two are swapped. T
 The guide's picture: the two at the left change places.|Don't turn the whole cube before the moves.
 התמונה מהמדריך: השתיים משמאל מתחלפות.|אל תסובבו את כל הקובייה לפני המהלכים.
 
-It is the sequence that you just did, the one that moves|three corners round, as on the 3x3.
-זה הרצף שעשיתם עכשיו, זה שמעביר|שלוש פינות במעגל, כמו ב-3x3.
+It is the sequence that you just learned,|the one that moves three corners round.
+זה הרצף שלמדתם עכשיו,|זה שמעביר שלוש פינות במעגל.
 
 Do it, turn the top halfway, do it again,|then turn the top back a quarter.
 עושים אותו, מסובבים את השכבה העליונה חצי סיבוב, עושים אותו שוב,|ואז מחזירים את השכבה העליונה רבע סיבוב.
 
-So there is no new sequence to memorize.|If you know our way for the 3x3, you know this one already.
-אז אין רצף חדש לזכור.|אם אתם מכירים את הדרך שלנו ל-3x3, אתם כבר מכירים אותו.
+You use it next,|when none of the three is in its place.
+תשתמשו בו גם בהמשך,|כשאף אחת משלוש הפינות לא במקום שלה.
+
+And if you know our way for the 3x3, you know it already.|So there is no new sequence to memorize.
+ואם אתם מכירים את הדרך שלנו ל-3x3, אתם כבר מכירים אותו.|אז אין רצף חדש לזכור.
 
 Count the other three again.|All three are in their places, so this step is done.
 סופרים שוב את שלוש האחרות.|כל השלוש במקומות שלהן, אז השלב גמור.
