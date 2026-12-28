@@ -108,12 +108,10 @@ async function look() {
  *  together, then of the next two faces, until one cube is left. A face is named by its middle square. */
 const ASK = [['Y', 'B', ''], ['W', 'R', 'x2 y'], ['O', 'G', 'x2 z']];      // the middle squares on top and in front, and the turn from yellow on top, blue in front
 let asked = ['yellow', 'blue'];                                   // the middle squares on top and in front in the question that is asked now
-const HAND_WORDS = {      // the same question for a cube that was entered by hand (issue 203)
-  en: { read: 'All squares are there.', fresh: 'Back to the squares', say: hold => [['Hold it as in the pictures', ` and look once more: ${hold}.`], ['Is a square wrong?', ' Go back and compare all six sides.'], ['Still none?', " Then a sticker or a piece is in a wrong place. The cube can't be solved until that is put right."]] },
-  he: { read: 'כל המשבצות מלאות.', fresh: 'חזרה למשבצות', say: hold => [['החזיקו אותה כמו בתמונות שעל המסך', ` והסתכלו שוב: ${hold}.`], ['יש משבצת לא נכונה?', ' חזרו והשוו את כל שש הפאות.'], ['עדיין אף אחת?', ' אז יש מדבקה או חלק במקום לא נכון. אי אפשר לפתור את הקובייה עד שמתקנים את זה.']] },
-};
+/** The same question for a cube that was entered by hand (issue 203). */
+const handWords = () => (byHandNow ? { read: T('All squares are there.'), fresh: T('Back to the squares'), say: hold => [[T('Hold it as in the pictures'), ` ${T('and look once more')}: ${hold}.`], [T('Is a square wrong?'), ` ${T('Go back and compare all six sides.')}`], [T('Still none?'), ` ${T("Then a sticker or a piece is in a wrong place. The cube can't be solved until that is put right.")}`]] } : {});
 let byHandNow = false;
-const fitting = none({ screen: name => screen(name), hold: () => T(`the ${asked[0]} middle square on top, the ${asked[1]} one in front`), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return byHandNow ? HAND_WORDS.en : {}; }, get he() { return byHandNow ? HAND_WORDS.he : {}; } } });
+const fitting = none({ screen: name => screen(name), hold: () => T(`the ${asked[0]} middle square on top, the ${asked[1]} one in front`), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return handWords(); }, get he() { return handWords(); } } });
 /** byHandAgain: the cube was entered by hand, its sides held any way round (issue 203): the way back to there. */
 function which(cubes, hard, byHandAgain = null) {
   byHandNow = !!byHandAgain; document.documentElement.lang += '';      // the words of the question are written anew when the language is set (shared/none.js)
