@@ -44,6 +44,7 @@ node test/hand.mjs [HOW_MANY]                     # the cube by hand: the same c
 node test/hand.cjs [live] [he] [320x568]          # entered with taps, a mistake, Undo, reload, "Is this your cube?", the start of the guiding
 node build/bank.mjs check                         # do the ready cubes use every case?
 node test/guide_look.cjs DIR [he] [advanced] [320x568]; node test/arrow_look.cjs DIR; python3 test/sheet.py DIR      # pictures of every page and arrow, for the eye
+node test/lesson.mjs; node test/lesson_look.cjs DIR   # the lessons: is it true what they say; pictures of their pages
 node test/keep.cjs [live]                         # a reload keeps the cube, Undo, corner and view; Reset forgets them; something unreadable does no harm
 node test/slow.cjs                                # a slow phone gets coarser pictures while the cube moves, a quick one or a resting finger doesn't
 node test/flash.cjs [live] [OUTDIR]                # the outline that a sentence names flashes, only that one; in Hebrew too; not with reduce motion
