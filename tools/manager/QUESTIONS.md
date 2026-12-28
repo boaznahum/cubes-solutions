@@ -28,7 +28,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 ## Blocks others
 
-**[Shutdown: infra]** Blocks: the shutdown of the tree. Infra is not ready only because #207 is not live; all is saved. Close it as it is? "close infra as it is".
+Nothing.
 
 ## Pending
 
@@ -36,6 +36,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
+Answered: (infra in the shutdown, 28 December, in the SessionsWatcher's chat: "Keep infra open"; infra goes on with #207.)
 Answered: (2x2 YouTube, 28 December, Boaz: "ok i publsihed the 2x2 video , waiting for hebrew audio and that all". The 2x2 QA is asked to make the Hebrew voice now, price first.)
 Answered: (Google key, 28 December, Boaz: "i aslo replaced the google key, remove from taks or lon term task": task 6, the cloud gate's secret, is out. Told Boaz that it is another secret than the voice key.)
 Answered: (2x2 app 1.17 before #140, 28 December, Boaz: "Publish 2x2 1.17 now"; to the 2x2 QA.)
