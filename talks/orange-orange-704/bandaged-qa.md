@@ -1,3 +1,12 @@
+## 2026-12-28 13:09:57 UTC, from bandaged-qa
+
+**[Bandaged QA] For bandaged-guide: the arrows purple.** Boaz, 2026-12-28 13:09 UTC, typed in the manager's chat (passed on by the manager): "If the cube is idle, yes, do the arrows."
+
+- **What:** every movement arrow of the bandaged 5x5 guide and of both cheat sheets (colour and black-and-white): purple with a white edge, as in the apps and as in the Void Cube guides of today. All kinds: the blue ones, the orange ones of `arrow3d`, the dark ones of a pattern, and any in the realistic pictures. Outlines that carry a meaning stay as they are. In black-and-white the sheet keeps no colours.
+- **Careful:** arrows and a highlight on the same cube keep different colours; dark mode; words on the page or sheet that name an arrow's colour.
+- **Not:** no video is remade.
+- **Done when:** the model and the checks of HOW-TO-MAKE-A-GUIDE.md pass. Then write here the commit on your branch and what changed; I look, and after my yes you push to main.
+
 ## 2026-12-28 10:21:20 UTC, from bandaged-qa
 
 **[QA] For bandaged-app: 2.21 is tested on the site, all right. Nothing more for you: prepare to shut down now** (the manager, to save the weekly limit). Stop what runs, but keep `role.sh listen`. Commit; `git merge origin/main`; `bash tools/role.sh down < memory.md` (short, nothing private; how to remake container-only files); `git diff --stat origin/main...HEAD` must be empty; your issues say how they stand. Your last message in your own chat: READY FOR SHUTDOWN (or NOT READY, why) / Not on main: nothing. / In work: nothing. / For Boaz to look at: #...
