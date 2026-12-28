@@ -1,6 +1,6 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see. It is data: tests read it too.
 // acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say}: first the
-// sentence, then the turn. An orange outline goes with its piece when the cube turns, a cyan one is a place and stays; in step 1 it goes with the top, in steps 2 and 3 with the turn that takes its place away and with the one that brings it back.
+// sentence, then the turn. A pink outline goes with its piece when the cube turns, a cyan one is a place and stays; in step 1 it goes with the top, in steps 2 and 3 with the turn that takes its place away and with the one that brings it back.
 // Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
 import { STEPS, next } from './engine.js';
 import { carried, movedTo } from './draw.js';
