@@ -48,6 +48,8 @@ The commands of a script are the 3x3's. Different here:
 | `nets.py`, `nets.npz` | the shape of a piece, saved, so that the computer that draws needs no `scikit-image`. Run it after a change of `look.json` or `cube3d.py` |
 | `trace.py` | where every corner is, move after move: to write the words and outlines of a script |
 | `check.py` | every turn ends as the cube after it; `--words`: no frame of any script holds two texts; `--real SHEET.png`: the realistic cube shows the right colours |
+| `turn_stills.py` | three frames of each turn of a script on one sheet, to look at before the film is made |
+| `new_pictures.py` | how many new cube pictures a changed script needs |
 | `film_sheets.py` | a finished film: sheets with a picture of each sentence and of each turn, to look at; and it measures that no text fades into the next |
 | `hebrew.txt` | the Hebrew of each sentence, a draft |
 | `subtitles.py` | the subtitles in both languages, and the seconds of the turns |
