@@ -4,13 +4,13 @@ The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/
 
 **Status (2026-12-28, #167, #197):** all four parts are made, **English only**, in Drive, "2x2/Temp, not for YouTube". Part 3 is made again with the new Step 2, one corner first and then the other three (Boaz said yes). The solve is the same, so parts 1, 2 and 4 stay as they are. Nothing goes to YouTube.
 
-**In work:** part 3 again: parity is one case, and the film says why it needs no new sequence. The script is a draft until the guide's sentence is final; the voice and the film in Drive are still the old ones.
+Part 3 was made once more on the same day: parity is one case, and the film says why it needs no new sequence.
 
 | Part | Length |
 |---|---|
 | 1, the story | 2:09 |
 | 2, step 1 | 4:17 |
-| 3, step 2 | 5:18 |
+| 3, step 2 | 4:32 |
 | 4, step 3 | 2:34 |
 
 Still to do: the Hebrew voice (`hebrew.txt` is a draft that nobody has gone over; the films leave room for it, `room hebrew`), titles, thumbnails, the full video.
@@ -35,7 +35,7 @@ The commands of a script are the 3x3's. Different here:
 | `colour step1`, `step2`, `step3`, `all` | what is in colour; the rest is grey |
 | `outline white blue red, white blue orange: blue` | a pink outline round these corners; after a colon only the sides in these colours. `corners`: all, `none` |
 | `picture corner-1 white blue orange` | the guide's picture beside the cube: `first`, `corner-1` to `-4`, `twist-1`, `twist-2`; it stops if our corner doesn't lie as in it, or isn't the next one |
-| `picture count-1` to `-3`, `cycle-1`, `cycle-2`, `parity-1`, `parity-2` | the guide's pictures of 2c to 2e, with ticks, arrows, the left side and the back; it stops if other corners are in their places on our cube, before or after the moves |
+| `picture count-1` to `-3`, `cycle-1`, `cycle-2`, `parity-1` | the guide's pictures of 2c to 2e, with ticks, arrows, the left side and the back; it stops if other corners are in their places on our cube, before or after the moves |
 | `picture off`, `picture off keep` | our cube alone again; `keep`: with its outline |
 | `ticks on`, `ticks off` | a tick on each corner of our cube that is in its place, as in the guide; not in the middle of a sequence, where it would only flash |
 | `during shadows bottom`, `during picture ...` | the same, but it comes while the sentence before it is said, not after it |
