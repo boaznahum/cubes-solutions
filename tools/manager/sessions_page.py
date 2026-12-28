@@ -29,33 +29,33 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("held", "#204 is built and approved; it goes live after the shared code (#156).", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+        ("work", "#204 is live (3x3 1.22); testing #202.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("held", "#204 is built; it goes live after the shared code (#156), then #202.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
+        ("work", "#204 is live (1.22); #202 is being tested.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #203 is fixed (1.10).", "session_01YRgLpZfixFfH9oCMXrSeAr"),
+        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("held", "#204 is built (1.11); it goes live after the shared code (#156).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
+        ("wait", "#204 is live (1.12).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("held", "#204 goes live after the shared code (#156). #203 is fixed (1.14).", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("work", "#204 is live (Skewb 1.16); #202 next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("held", "#204 goes live after the shared code (#156), then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
+        ("work", "#204 is live (1.16); then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("held", "#204 goes live after the shared code (#156).", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
+        ("wait", "#204 is live (Polaris 1.3).", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("held", "#204 goes live after the shared code (#156).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
+        ("wait", "#204 is live (1.3).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("work", "#203 is in the bandaged app too: being fixed as 2.18.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
+        ("work", "The shared code is live (bandaged 2.19); #204 goes next.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("work", "#203: fixing By hand, as 2.18.", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
+        ("work", "Pushing #204.", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
@@ -70,7 +70,7 @@ OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "work", "The pink outline with white edges for all apps, with new voice clips. Bandaged 5x5 almost tested; 3x3 and Polaris still running. Not on the site yet.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
+    ("Shared code", "archived", "Finished: the pink outline is live in all five apps. Opens again for a new shared change.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
@@ -130,7 +130,7 @@ DO = {"session_01YRgLpZfixFfH9oCMXrSeAr": ("2x2 videos: are the four films good 
       ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {f"session_{i}": "infra" for i in ("01YRgLpZmDrKU6U6nFtu7dNd", "01YRgLpaRdAB5mb1PoZBSozS", "01YRgLpZHZxWgRyiaSHQBLEf", "01YRgLpbyTN3P1tJMoMyefgU", "01YRgLpbnEgqFh9Bd6pHyEnE", "01YRgLpZgHgmKCw8TV3vg1Ae", "01YRgLpZJhArAweRQQxstCnW")}
+BY = {}
 
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json
@@ -145,7 +145,7 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
-    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.9, Polaris 0.9, Skewb 1.13, bandaged 2.17.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.22, 2x2 1.11, Polaris 1.2, Skewb 1.15, bandaged 2.19.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue: one notification, four questions, one task, and two waiting for your answer", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
