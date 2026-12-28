@@ -28,6 +28,7 @@ VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
 HIDDEN = {"left": (-1, 0, 0), "back": (0, 0, -1), "bottom": (0, -1, 0)}
 SHADOW_D = 2.2          # how far out a shadow face floats: just clear of the cube (half its width is 1)
 LOOK = json.load(open(os.path.join(HERE, "look.json")))     # the shape of the real cube's pieces
+PURPLE, EDGE = "#8f35e6", "#ffffff"      # the arrows on a cube: purple with a white edge, as in the apps (Boaz, 2026-12-28)
 C30, S30 = math.cos(math.radians(30)), 0.5
 CORNERS = list(M.SOLVED)
 pos = M.pos
@@ -144,6 +145,13 @@ def ticks(f, places, x, y, s):
             f.p.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w * k:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
+def purple(f, line, heads, w, edge):
+    """An arrow on a cube: its line and its heads (paths), w wide, with a white edge of that width all round."""
+    for col, more in ((EDGE, 2 * edge), (PURPLE, 0)):
+        f.p.append(f'<path d="{line}" fill="none" stroke="{col}" stroke-width="{w + more:.1f}" stroke-linecap="round"/>'
+                   + "".join(f'<path d="{h}" fill="{col}" stroke="{col}" stroke-width="{1 + more:.1f}" stroke-linejoin="round"/>' for h in heads))
+
+
 def corner_arrows(f, seq, x, y, s):
     """Arrows on the top of the cube: where each top corner goes that moves; two that change places get one arrow."""
     st = M.run(seq)
@@ -160,10 +168,8 @@ def corner_arrows(f, seq, x, y, s):
         (ax, ay), (bx, by) = at(0.06), at(0.94)
         t, u = math.atan2(by - ay, bx - ax), s / 62
         line = f"M{ax:.1f},{ay:.1f} L{bx - 12 * u * math.cos(t):.1f},{by - 12 * u * math.sin(t):.1f}"
-        head = " L".join(f"{bx + r * u * math.cos(t + d):.1f},{by + r * u * math.sin(t + d):.1f}" for r, d in ((0, 0), (18, 2.6), (18, -2.6)))
-        f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="{10 * u:.1f}" stroke-linecap="round"/>'
-                   f'<path d="M{head} Z" fill="#fff" stroke="#fff" stroke-width="{6 * u:.1f}" stroke-linejoin="round"/>'
-                   f'<path d="{line}" stroke="#1f1f1c" stroke-width="{5 * u:.1f}" stroke-linecap="round"/><path d="M{head} Z" fill="#1f1f1c"/>')
+        head = " L".join(f"{bx + r * u * math.cos(t + d):.1f},{by + r * u * math.sin(t + d):.1f}" for r, d in ((0, 0), (22, 2.6), (22, -2.6)))
+        purple(f, line, [f"M{head} Z"], 8 * u, 2.5 * u)
 
 
 def swap_arrow(f, a, b, u):
@@ -172,9 +178,7 @@ def swap_arrow(f, a, b, u):
     at = lambda p, r, d: f"{p[0] + r * u * math.cos(t + d):.1f},{p[1] + r * u * math.sin(t + d):.1f}"
     line = f"M{at(a, 12, 0)} L{at(b, -12, 0)}"
     heads = [f"M{at(b, 0, 0)} L{at(b, 21, 2.6)} L{at(b, 21, -2.6)} Z", f"M{at(a, 0, 0)} L{at(a, 21, math.pi + 2.6)} L{at(a, 21, math.pi - 2.6)} Z"]
-    f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="{11 * u:.1f}"/>'
-               + "".join(f'<path d="{h}" fill="#fff" stroke="#fff" stroke-width="{6 * u:.1f}" stroke-linejoin="round"/>' for h in heads)
-               + f'<path d="{line}" stroke="#1f1f1c" stroke-width="{6 * u:.1f}"/>' + "".join(f'<path d="{h}" fill="#1f1f1c"/>' for h in heads))
+    purple(f, line, heads, 8 * u, 2.5 * u)
 
 
 def beside(f, x, y, label):
@@ -312,10 +316,8 @@ def fig_notation(cols, name):
             a, b = (proj([c[k] + q * 0.7 * v[k] for k in range(3)], x, y, s) for q in (-1, 1))
             t = math.atan2(b[1] - a[1], b[0] - a[0])
             line = f"M{a[0]:.1f},{a[1]:.1f} L{b[0] - 6 * math.cos(t):.1f},{b[1] - 6 * math.sin(t):.1f}"
-            head = " L".join(f"{b[0] + r * math.cos(t + d):.1f},{b[1] + r * math.sin(t + d):.1f}" for r, d in ((0, 0), (12, 2.6), (12, -2.6)))
-            f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'
-                       f'<path d="M{head} Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>'
-                       f'<path d="{line}" stroke="#1f1f1c" stroke-width="3.6" stroke-linecap="round"/><path d="M{head} Z" fill="#1f1f1c"/>')
+            head = " L".join(f"{b[0] + r * math.cos(t + d):.1f},{b[1] + r * math.sin(t + d):.1f}" for r, d in ((0, 0), (15, 2.6), (15, -2.6)))
+            purple(f, line, [f"M{head} Z"], 5.5, 1.8)
     f.save(name)
 
 
