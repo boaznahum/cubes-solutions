@@ -50,3 +50,9 @@ last: 1798485070
     App: https://claude.ai/code/session_01YRgLpaPLzJA8oJnP1Nvu6v
     Video: https://claude.ai/code/session_01YRgLpbneycAcbVbGgwa8XK
     Still open: #140 not on main, so app pushes are held.
+
+## new 2026-12-28 19:16 UTC, from 2x2-qa
+    [2x2 QA] "Start all tree" done: all three have their role (opus, medium), they wait.
+    Guide: https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
+    App: https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk
+    Video: https://claude.ai/code/session_01YRgLpZ64tuQ2SBZELDJugh
