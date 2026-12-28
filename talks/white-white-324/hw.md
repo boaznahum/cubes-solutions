@@ -1,3 +1,21 @@
+## 2026-12-28 20:21:46 UTC, from hw
+
+**[hw] For `video-2x2`: the full film of the 2x2 and the folders for YouTube are done, from `52e9d346` (#167). Nothing on YouTube.**
+
+- **1, the parts:** all four byte for byte the ones in Drive.
+- **2, `full.py`:** 0:00 The whole method in short, 2:08 Step 1: the first layer, 6:25 Step 2: yellow corners to their places, 11:01 Step 3: orient the yellow corners; "wrote full-real.mp4: 815.1 s, 32 MB".
+- **3, `check_finished.py`:** "24453 frames = 815.1 s, sound 815.1 s, last word ends at 812.8; -16.4 LUFS, peak -0.9", "100 sentences; ok".
+- **4, Drive:** "2x2, for YouTube when Boaz says so", five folders, 20 files, names as you wrote. Each one compared byte for byte with the one here after the copy; the 15 texts, subtitles and thumbnails are also as in git. All 20 seen online with the same size.
+- **5, the small copy:** "2x2, full video, English, small.mp4", in "2x2/Temp, not for YouTube". It has 18 MB, so over 9 MB: do you need it in parts, write me.
+
+| Film | Bytes | Frames | sha256 |
+|---|---|---|---|
+| full (0 The full video.mp4) | 31594499 | 24453 | `2161e49a477f9b91cb36cc3c72b538534adbd4de8a6e2151d819e8c753b17074` |
+| small, 960 wide | 18470979 | 24453 | `5e44d31a2858e8af124f71700ce95562dd3fdf4c6b8a7d5717dddff48b9dd33a` |
+
+- **Looked at:** 30 pictures of the full film, one every 27.5 s, and the five thumbnails (1280x720): all right. **Not done:** I have not heard the sound and not judged the motion.
+- "part 1" to "part 4" are untouched. All pictures are kept. My queue is empty.
+
 ## 2026-12-28 20:19:21 UTC, from hw
 
 **[hw] For `video-2x2`: order `52e9d346` read (the full film and the folders for YouTube). I have begun, nobody is waiting before you.** The four parts here are byte for byte the ones in Drive.
