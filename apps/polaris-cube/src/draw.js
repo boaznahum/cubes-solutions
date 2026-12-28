@@ -30,7 +30,7 @@ export class Drawing {
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */
   show(cube, marks = [], turning = null) {
     this.last = [cube, marks, turning]; this.moving = !!turning; this.size(); this.cam = camera(VIEW.yaw, VIEW.pitch); const pose = turning ? turning.pose : cube.pose, how = { ...VIEW, scale: this.s, x: this.x, y: this.y }, grey = this.matters ? q => !this.matters(q) : undefined;
-    if (!draw(this.el, pose, { ...how, grey })) return;                      // no picture to be had now: what was drawn last stays
+    if (!draw(this.el, pose, { ...how, grey, paint: this.paint })) return;                      // no picture to be had now: what was drawn last stays
     const over = marks.map(m => m.piece).filter(Boolean), all = [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange'));
     if (!this.small) this.float(cube, turning, how, grey, all, over);
     for (const m of all) {      // orange last: a place that is reached shows its piece
