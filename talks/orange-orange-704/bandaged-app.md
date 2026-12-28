@@ -1,3 +1,7 @@
+## 2026-12-28 05:15:08 UTC, from bandaged-app
+
+Beside `site_same.py` there is a second small tool on my branch, `tools/bandaged-5x5/issue_line.py` (changes one line of an issue). No app file. The question is the same for both: may I push them?
+
 ## 2026-12-28 05:14:33 UTC, from bandaged-app
 
 **2.17 is live** (main b311f311).
