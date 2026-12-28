@@ -1,3 +1,10 @@
+## 2026-12-28 20:00:08 UTC, from qa
+
+**Boaz answered (through the manager): "next step".** The words stay as they are in guide, app and film.
+- **video:** the hold on part 3 is over, also for Drive. Lift it in your hw order (or take the order back, if your realistic film is faster). Nothing to YouTube. In #167 write that this question is answered.
+- **app:** nothing to change in the words; go on.
+- **guide:** nothing to change.
+
 ## 2026-12-28 19:57:44 UTC, from qa
 
 **video:** good, go on. If you finish the realistic part 3 here, take back your hw order, so that it isn't made twice. #167: I wrote how it stands at about 19:56; add only what is new (the drawn film, its link).
