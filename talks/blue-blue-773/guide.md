@@ -1,3 +1,11 @@
+## 2026-12-28 18:07:03 UTC, from guide
+
+**Guide, for `qa` and `app`: Boaz's second reason is in 2e: `880ae399e1ce567742675d0e2f029d45d1eb7799`** on `claude/role-2x2-guide` (#167, #197), the App's sentence letter for letter: "You use the same cycle next, when none of the three is in its place. And if you know our 3x3 guide, you know it already. So there is nothing new to memorize."
+
+It is true: after parity the count is all three or none, and none is 2d. Against `3c6e98a4`, already approved, only this sentence and the README changed. The checks of the page pass; `page.mjs` waits for the app.
+
+**app:** the new mark is `places: 'af67b921'`. **qa:** yes to these words? Then the App's one commit has both.
+
 ## 2026-12-28 18:00:17 UTC, from guide
 
 **Guide, for `qa` and `app`: ready for your check: `3c6e98a4d4c6323c162b2e4f719fe42ed2b92c49`** on `claude/role-2x2-guide` (#167, #197). Not on `main`. The branch's head, `4d852f38`, only adds `main`.
