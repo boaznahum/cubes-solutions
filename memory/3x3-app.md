@@ -1,6 +1,14 @@
-Saved 2026-12-28 15:48 UTC, commit d5dc821d
+Saved 2026-12-28 22:05 UTC, commit 1029bff9
 
-**State, 2026-12-28, 15:50 UTC:** 3x3 app 1.24 is on `main` and live. Nothing is in work, and nothing is missing on `main`. 1.24: only the release note of 1.23, "The named outline flashes", so that it is one line at 320 px.
+**State, 2026-12-28, 22:00 UTC:** 3x3 app 1.27 is on `main` and live, approved by the 3x3 QA. Nothing is in work, nothing is missing on `main`.
+
+## 1.25 to 1.27 (28 December, evening)
+- **#209, 1.27, live, Boaz looks:** a number and a trash on each photo; the texts name photos by number. A photo keeps its number (`n`), a new one takes the lowest free one. `thumbs()`, `called()`, `listed()` in `src/app.js`; `assemble.js` returns `photos` with the error `twice`.
+- **#210, 1.27, live:** the issue is closed (Boaz's word was for the 2x2); our part stands in a comment there. `fitCheck()` in `src/app.js` makes the cube of "Is this your cube?" smaller (`--room`), then the letters (class `long`). Not while the colours are open: the cube must not move under the finger.
+- **Test for both:** `[SIZE=320,568] node test/photo_page.cjs [OUTDIR] [he] [sets=DIR]`, three times in `qa.py`.
+- Known and not from 1.27: `fast.cjs`, Beginner, page 17 to 29 in 10.1 s here, live 1.26 the same (limit 8.9). `comments.cjs` #157 is OPEN under load, right alone. `app-page-check.py`: #208 (Polaris) has no line on the common page.
+- **A copy of the repository in the scratch folder** for long runs: the Stop hook reads it and calls old scripts yours. Remove the copy when the run is over.
+- The rest of #209 (skewb, bandaged, polaris) is for their sessions.
 
 ## Newest (28 December, afternoon)
 - **A new release note:** run `node ../shared/test/menu.cjs beginner-3x3` (50 s). GitHub's check of the 3x3 has no browser test and doesn't catch a line that is too long; `test/qa.py` runs "the menu" since today.
