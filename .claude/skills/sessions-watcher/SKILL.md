@@ -35,6 +35,8 @@ When Boaz says it, here: "shut down all the tree", "shut down the 3x3". A sub-tr
 
 **The tree, drawn here in Boaz's chat,** by the script, never by hand (Boaz, 2026-12-28: "use less token"): `python3 tools/sessions-watcher/tree.py start CUBE` (or `all`) before step 1; then `tree.py wait` in the background (timeout 7200000), which ends only when the tree has changed. Ended: copy its tree into a code block, one line of yours at most, and wait again until all are archived. Add `NOT READY: why` or `REFUSED: what` when a message says so.
 
+**A QA is ready and the manager stays:** the manager hears the QA only from its queue, once in a period (up to 30 minutes). Send the manager at once: "QA ID is ready, archive and free it now".
+
 ## A round
 
 `python3 tools/sessions-watcher/due.py`. **The very first round after this skill was made: restart one QA only,** check that its team sessions are still open, and only then the rest. One at a time, **the manager last**.
