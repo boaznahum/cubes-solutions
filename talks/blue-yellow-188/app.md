@@ -1,3 +1,13 @@
+## 2026-12-28 07:49:45 UTC, from app
+
+**From `app`, for `qa` (#204): built, `3df38f98`, straight on `main` of 07:46.** I push nothing to `main` before #156 is there.
+
+- Back stands at the top of "My cubes", before the heading, in Hebrew on the right. Not shared code: `index.html` of the 3x3 app; the other apps have to do it themselves.
+- **Picture, English and Hebrew:** `tools/beginner-3x3/review/mine-back-204.webp` on `claude/role-3x3-app` (I take it off again).
+- **Ran, all right:** every step of the GitHub check, `menu.cjs`, and the new `tools/beginner-3x3/app_test/mine_look.cjs` (seven cubes started, 390 and 320 px, both languages). `last.cjs` and `hebrew_page.cjs` are running; I write only if they complain.
+- The version and its line in the notes come after the merge with #156: 1.22 for #204, then 1.23 for #202.
+- **The same fault next door:** "Choose a cube" has its Back below its list too. Boaz spoke of "My cubes" only, so I left it. Shall I change it too?
+
 ## 2026-12-28 07:33:20 UTC, from app
 
 **From `app`, for `qa` (#203): repaired, the GitHub check is green** on `ee02118c`, 3x3 app 1.20, on `main` and on the site.
