@@ -7,6 +7,7 @@ import { EXACT1, PATTERNS1 } from './he1.js';
 import { FIRST_HE } from './layers.js';
 import { EXACT5, PATTERNS5 } from './he5.js';
 import { EXACT6, PATTERNS6 } from './he6.js';
+import { EXACTHAND, PATTERNSHAND } from './hehand.js';
 
 const FACE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה', yellow: 'הצהובה', white: 'הלבנה' };
 const CASES = { green: 'הירוקים', blue: 'הכחולים', grey: 'האפורים' }, CHIP = { green: 'ירוק', blue: 'כחול', grey: 'אפור' };
@@ -59,7 +60,7 @@ export const EXACT = {
   'Turn Dw once more: the bottom is back where it was.': 'מסובבים Dw עוד פעם: החלק התחתון חזר למקומו.',
   'Then turn the whole cube, y: like U, so the right face comes to the front.': 'עכשיו מסובבים את כל הקובייה, y: כמו U, והפאה הימנית עוברת לחזית.',
   'No tile to check in front.': 'אין בחזית אריח לבדוק.',
-  'There is one tile to check in front: orange.': 'בחזית יש אריח אחד לבדוק, במסגרת כתומה.',
+  'There is one tile to check in front, highlighted in pink.': 'בחזית יש אריח אחד לבדוק, במסגרת ורודה.',
   'A tile stands in the cyan slot.': 'אריח עומד במשבצת התכלת.',
   'A tile stands in the purple slot.': 'אריח עומד במשבצת הסגולה.',
   'The purple slot is empty.': 'המשבצת הסגולה ריקה.',
@@ -94,7 +95,7 @@ export const EXACT = {
   'All long tiles are home. Step 3 is done.': 'כל האריחים הארוכים בבית. שלב 3 הסתיים.', 'The whole yellow side is done. Step 4 is done.': 'כל הצד הצהוב גמור. שלב 4 הסתיים.',
   'Some small squares were not read right. Press Put the colours right.': 'כמה ריבועים קטנים לא נקראו נכון. לחצו על לתקן את הצבעים.',
   'Some squares are not right': 'כמה ריבועים לא נכונים',
-  'Step 3 is done': 'שלב 3 הסתיים', 'Step 4 is done': 'שלב 4 הסתיים', 'Step 5 is done': 'שלב 5 הסתיים', 'Step 6 is done': 'שלב 6 הסתיים', 'All 8 long tiles are home.': 'כל 8 האריחים הארוכים בבית.', 'The yellow side is done.': 'הצד הצהוב גמור.', 'Orange: the piece. Cyan: where it goes.': 'כתום: החלק. תכלת: לאן הוא עובר.',
+  'Step 3 is done': 'שלב 3 הסתיים', 'Step 4 is done': 'שלב 4 הסתיים', 'Step 5 is done': 'שלב 5 הסתיים', 'Step 6 is done': 'שלב 6 הסתיים', 'All 8 long tiles are home.': 'כל 8 האריחים הארוכים בבית.', 'The yellow side is done.': 'הצד הצהוב גמור.', 'Pink: the piece. Cyan: where it goes.': 'ורוד: החלק. תכלת: לאן הוא עובר.',
   // headings and the list
   'Your cube': 'הקובייה שלכם', 'The cube you chose': 'הקובייה שבחרתם', 'No case fits': 'שום מקרה לא מתאים',
   '1 tile not in place yet': 'אריח אחד עוד לא במקום',
@@ -132,10 +133,10 @@ export const EXACT = {
   'Some small squares were hard to read, also in the first layer, the yellow one. If yours is done and the long tiles match, go on.': 'היה קשה לקרוא כמה ריבועים קטנים, גם בשכבה הראשונה, הצהובה. אם היא גמורה אצלכם והאריחים הארוכים תואמים, המשיכו.',
   'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.': 'היה קשה לקרוא כמה ריבועים קטנים, ומשלב 3 הם חשובים. השוו, וגעו בריבועים הלא נכונים.',
   'Some small squares were hard to read. Step 2 needs only the long tiles, but step 4 needs every square: compare, and tap the wrong ones.': 'היה קשה לקרוא כמה ריבועים קטנים. שלב 2 צריך רק את האריחים הארוכים, אבל שלב 4 צריך כל ריבוע: השוו, וגעו בריבועים הלא נכונים.',
-  "Some stickers seem to be in wrong places. Like this, the cube can't be solved.": 'כנראה יש מדבקות שלא במקום שלהן. ככה אי אפשר לפתור את הקובייה.', "Orange frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it.": 'מסגרות כתומות: לפחות אחת מהמדבקות האלה לא במקום שלה. אחת מהן נראית אחרת בקובייה שלכם? געו בה.', 'Is a sticker different on your cube? Tap it.': 'מדבקה נראית אחרת בקובייה שלכם? געו בה.',
+  "Some stickers seem to be in wrong places. Like this, the cube can't be solved.": 'כנראה יש מדבקות שלא במקום שלהן. ככה אי אפשר לפתור את הקובייה.', "Pink frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it.": 'מסגרות ורודות: לפחות אחת מהמדבקות האלה לא במקום שלה. אחת מהן נראית אחרת בקובייה שלכם? געו בה.', 'Is a sticker different on your cube? Tap it.': 'מדבקה נראית אחרת בקובייה שלכם? געו בה.',
   'Analyzing your cube…': 'מנתחים את הקובייה…', "This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.": 'אי אפשר לפתור את הקובייה הזאת: לפחות ריבוע אחד לא נכון. השוו, וגעו בריבועים הלא נכונים.', 'Is every square right? Then a piece of your cube was twisted or put in wrongly.': 'כל הריבועים נכונים? אז חלק בקובייה סובב במקום או הורכב לא נכון.',
   'Which one is your cube?': 'איזו היא הקובייה שלכם?', 'Some squares were hard to read: you can put them right on the next page.': 'היה קשה לקרוא כמה ריבועים: אפשר לתקן אותם בעמוד הבא.',
-  'Orange frames: at least one of these squares is wrong.': 'מסגרות כתומות: לפחות אחד מהריבועים האלה לא נכון.', 'Now all squares fit together.': 'עכשיו כל הריבועים מתאימים.',
+  'Pink frames: at least one of these squares is wrong.': 'מסגרות ורודות: לפחות אחד מהריבועים האלה לא נכון.', 'Now all squares fit together.': 'עכשיו כל הריבועים מתאימים.',
   'Compare it with the picture. Is a square wrong? Tap it.': 'השוו אותה לציור. ריבוע לא נכון? געו בו.', 'The right colour': 'הצבע הנכון', 'Put the colours right': 'לתקן את הצבעים', 'Put the colours right, or take new photos.': 'תקנו את הצבעים, או צלמו שוב.',
   'Is this your cube?': 'זו הקובייה שלכם?',
   'Yes, start': 'כן, מתחילים',
@@ -152,15 +153,15 @@ export const EXACT = {
   'All eight tiles to place': 'כל שמונת האריחים', 'All eight tiles, the long way': 'כל שמונת האריחים, הדרך הארוכה', 'The rarest: case 11': 'הנדירה ביותר: מקרה 11', 'All eight tiles, and case 11': 'כל שמונת האריחים, וגם מקרה 11',
   'The hardest: ten cases, three of them blue': 'הקשה ביותר: עשרה מקרים, שלושה מהם כחולים',
   'Step 3: one swap, then step 4': 'שלב 3: החלפה אחת, ואז שלב 4', 'Step 3: two swaps at once, then two more': 'שלב 3: שתי החלפות בבת אחת, ואז עוד שתיים', 'Step 3: four times': 'שלב 3: ארבע פעמים', 'Step 4: only three pieces': 'שלב 4: רק שלושה חלקים', 'Step 5: a short one': 'שלב 5: קצרה', 'Step 5: nearly every case': 'שלב 5: כמעט כל המקרים', 'Step 4: all seven cases': 'שלב 4: כל שבעת המקרים',
-  ...EXACT1, ...EXACT5, ...EXACT6, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
+  ...EXACT1, ...EXACT5, ...EXACT6, ...EXACTHAND, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
 };
 
 const WHERE = { top: 'למעלה', bottom: 'למטה' };
 /** Texts with a number, a colour or a move in them. t: the Hebrew of a part. */
 export const PATTERNS = [
   [/^This cube can't be solved: ((?:one corner is twisted|one edge middle is flipped|two pieces are swapped|, and )+)\.$/, (_, l) => `אי אפשר לפתור את הקובייה הזאת: ${l.split(', and ').map(x => ({ 'one corner is twisted': 'פינה אחת מסובבת במקום שלה', 'one edge middle is flipped': 'אמצע צלע אחד הפוך', 'two pieces are swapped': 'שני חלקים התחלפו' }[x])).join(', וגם ')}.`],
-  [/^Is every square as on your cube\? Then (.*), and take new photos\.$/, (_, what) => `כל הריבועים כמו בקובייה שלכם? אז ${{ 'twist one corner that has no long tile a third of a turn, clockwise': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, עם כיוון השעון', 'twist one corner that has no long tile a third of a turn, against the clock': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, נגד כיוון השעון', 'take out one edge middle that has no long tile, and put it back turned round': 'הוציאו אמצע צלע אחד בלי אריח ארוך, והחזירו אותו הפוך', 'take out two edge middles that have no long tile, and swap them': 'הוציאו שני אמצעי צלעות בלי אריח ארוך, והחליפו ביניהם' }[what]}, וצלמו שוב.`],
-  ...PATTERNS1, ...PATTERNS5, ...PATTERNS6,
+  [/^Is every square as on your cube\? Then (.*), and (take new photos|enter it again)\.$/, (_, what, then) => `כל הריבועים כמו בקובייה שלכם? אז ${{ 'twist one corner that has no long tile a third of a turn, clockwise': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, עם כיוון השעון', 'twist one corner that has no long tile a third of a turn, against the clock': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, נגד כיוון השעון', 'take out one edge middle that has no long tile, and put it back turned round': 'הוציאו אמצע צלע אחד בלי אריח ארוך, והחזירו אותו הפוך', 'take out two edge middles that have no long tile, and swap them': 'הוציאו שני אמצעי צלעות בלי אריח ארוך, והחליפו ביניהם' }[what]}, ${then[0] === 't' ? 'וצלמו שוב' : 'והזינו אותה שוב'}.`],
+  ...PATTERNS1, ...PATTERNS5, ...PATTERNS6, ...PATTERNSHAND,
   [/^The yellow face is on top, the (\w+) face is in front\.$/, (_, c) => `הפאה הצהובה למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^The (yellow|white) face on top, the (\w+) face in front\.$/, (_, u, c) => `הפאה ${FACE[u]} למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^(\d) long tiles are not in place yet\.$/, (_, n) => `${OF(+n)} אריחים ארוכים עוד לא במקום.`],
@@ -168,13 +169,13 @@ export const PATTERNS = [
   [/^It is at the (top|bottom)\.$/, (_, w) => `הוא ${WHERE[w]}.`],
   [/^All of them are at the (top|bottom)\.$/, (_, w) => `כולם ${WHERE[w]}.`],
   [/^(\w+) at the (top|bottom)\.$/, (_, n, w) => `${N[WORD[n.toLowerCase()]]} ${WHERE[w]}.`],
-  [/^Orange: (?:(\d) at the top)?(?:, )?(?:(\d) at the bottom)?\.$/, (_, a, b) => `במסגרת כתומה: ${[a && `${N[a]} למעלה`, b && `${N[b]} למטה`].filter(Boolean).join(', ')}.`],
+  [/^Pink: (?:(\d) at the top)?(?:, )?(?:(\d) at the bottom)?\.$/, (_, a, b) => `במסגרת ורודה: ${[a && `${N[a]} למעלה`, b && `${N[b]} למטה`].filter(Boolean).join(', ')}.`],
   [/^Now only the (\w+) cases\.$/, (_, c) => `עכשיו רק המקרים ${CASES[c]}.`],
   [/^The (\w+) face is in front now\.$/, (_, c) => `עכשיו הפאה ${FACE[c]} מלפנים.`],
   [/^No tile in front is one for the (\w+) cases\.$/, (_, c) => `אף אריח בחזית לא מתאים למקרים ${CASES[c]}.`],
   [/^There are (\w+) tiles to check in front\. We take them one by one\.$/, (_, n) => `בחזית יש ${OF(WORD[n])} אריחים לבדוק. בודקים אותם אחד אחד.`],
-  [/^The first tile: orange\.$/, () => 'האריח הראשון, במסגרת כתומה.'],
-  [/^Now the (\w+) tile: orange\.$/, (_, n) => `עכשיו האריח ${NTH[n]}, במסגרת כתומה.`],
+  [/^The first tile, highlighted in pink\.$/, () => 'האריח הראשון, במסגרת ורודה.'],
+  [/^Now the (\w+) tile, highlighted in pink\.$/, (_, n) => `עכשיו האריח ${NTH[n]}, במסגרת ורודה.`],
   [/^Look at case (\d+)\.$/, (_, n) => `הסתכלו על מקרה ${n}.`],
   [/^Case (\d+) doesn't fit\.$/, (_, n) => `מקרה ${n} לא מתאים.`],
   [/^Case (\d+) fits(\.?)$/, (_, n, dot) => `מקרה ${n} מתאים${dot}`],

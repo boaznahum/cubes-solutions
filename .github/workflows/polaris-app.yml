@@ -3,6 +3,7 @@
 name: Polaris app
 on:
   push:
+    branches: [main]      # only what goes on the site: a failed run on a session's branch mailed Boaz each time (2026-12-27)
     paths: ["guides/polaris-cube/**", "apps/polaris-cube/**", "tools/polaris-cube/*.py", "tools/polaris-cube/video/moves.py", ".github/workflows/polaris-app.yml"]
   workflow_dispatch:
 jobs:

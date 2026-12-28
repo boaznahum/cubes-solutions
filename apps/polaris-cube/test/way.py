@@ -229,11 +229,11 @@ CHANGES = [("engine.js", "const white = [...c].find(f => see[`${c}.${f}`] === 'W
            ("engine.js", "by('beside-top', { U: h, B: f }", "by('beside-top', { U: h, F: f }", "the star in front, not at the back"),
            ("engine.js", "...(bad(OPP[f]) ? [by('beside-top'", "...(!bad(OPP[f]) ? [by('beside-top'", "the star that also moves is home already"),
            ("engine.js", "{ U: third, F: home[third] }", "{ U: third, B: home[third] }", "the last run held the wrong way round"),
-           ("engine.js", "twist: wait === 'B' ? 'ulb' : \"ulb'\"", "twist: wait === 'L' ? 'ulb' : \"ulb'\"", "the leaf is twisted out of the gap"),
-           ("engine.js", "m = until('DLF', to, 'F'), gap", "m = 0, gap", "the target corner isn't twisted"),
+           ("engine.js", "twist: wait === 'L' ? 'ulf' : \"ulf'\"", "twist: wait === 'F' ? 'ulf' : \"ulf'\"", "the leaf is twisted out of the gap"),
+           ("engine.js", "m = until('DRF', to, 'R'), gap", "m = 0, gap", "the target corner isn't twisted"),
            ("engine.js", "const breaks = right(source, gap), second", "const breaks = false, second", "a right leaf goes away without a word"),
            ("engine.js", "if (lifts.length) return least(lifts);", "if (lifts.length && places.length > 1) return least(lifts);", "a leaf at a diagonal corner is forgotten"),
-           ("engine.js", "t = onward ? \"ulb'\" : 'ulb'", "t = onward ? 'ulb' : \"ulb'\"", "the last leaves go the wrong way round"),
+           ("engine.js", "t = onward ? \"ulf'\" : 'ulf'", "t = onward ? 'ulf' : \"ulf'\"", "the last leaves go the wrong way round"),
            ("engine.js", "see[`${c}.${f}`] === see[after(c, f, n)]", "see[`${c}.${f}`] === see[after(c, f, 2 * n)]", "a corner closes with the wrong colours"),
            ("see.js", "see[`${c}:${f}`] = at[f] + at[AFTER[c][f]]", "see[`${c}:${f}`] = at[AFTER[c][f]] + at[f]", "the app sees the leaves the wrong way round")]
 

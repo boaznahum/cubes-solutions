@@ -7,23 +7,21 @@ The repository is public: nothing private stands here. Private links (Drive, the
 
 1. `bash tools/role.sh take manager`, if you haven't. Read the skill `manager`, then the rules at the top of `tools/manager/QUESTIONS.md` (the queue), then "The sessions of a cube" in `HOW-TO-MAKE-A-GUIDE.md`.
 2. `memory_list`, and open `manager-private-links` and the notes about how to talk with Boaz.
-3. **Your session id is another one than before?** (`get_session` without an id; the old one was session_01YRgLpYDGDf9wvbULmxCJH7.) Then:
+3. **Your session id is another one than before?** (`get_session` without an id; the old one was session_01YRgLpbrF2cmjNzCe6BWLvL.) Then:
    - `send_message` to every open QA (`role.sh list`): "I am the new manager, write to me from now on; send again what you wrote since 16:25 UTC."
-   - the page: the new id in `OTHERS` (first row) and in `TODO` (last row) of `sessions_page.py`.
    - The sessions that were opened before stand under the old manager in Boaz's app. New ones stand under who opens them.
 4. `ReadNotifications` until 0 remain.
-5. **STOPPED by Boaz, 27 December 2026, 20:15 UTC ("stop it now wait for my request, I'm out of tokens"): start neither `page_timer.sh` nor `role.sh listen me`, also not after a clear, until Boaz asks for it. Every wake reads the whole chat again.** Before that: in the background, one of each, never two (look first whether they still run): `bash tools/role.sh listen me` and `bash tools/manager/page_timer.sh` (both with timeout 7200000).
-6. The page "Cube sessions" (skill, part E): `links.json` and `usage.json` must lie beside the file that you make; missing: "The page" below.
-7. Tell Boaz in two lines that you are here, then the queue line. No long list.
+5. **STOPPED by Boaz, 27 December 2026, 20:15 UTC ("stop it now wait for my request, I'm out of tokens"): don't start `role.sh listen me`, also not after a clear, until Boaz asks for it. Every wake reads the whole chat again.** Before that: in the background, one of each, never two (look first whether they still run): `bash tools/role.sh listen me` (timeout 7200000).
+6. Tell Boaz in two lines that you are here, then the queue line. No long list.
 
 ## Who I am
 
 Boaz → manager → one QA for each cube → Guide, App, Video. **The manager opens only the QA; the QA opens its Guide, App and Video, and closes them** (Video, Guide, App, then the QA). I write only to the QAs (and infra, cloud, hw in its talk), touch no app code, run no app tests, and am the only one that asks Boaz.
-New sessions start with `effort: "medium"`; the manager is on high (`/effort high`, Boaz types it).
+Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit" (Boaz, 28 December). Manager and QA: Sonnet, medium; the others: Opus, medium. Every few hours: save, and tell Boaz that you are ready for `/clear`.
 
 ## How to talk with Boaz
 
-- English, short, the answer first, **one thing at a time**. They/them. When Boaz is discussing: a short answer, no action.
+- English, short, the answer first, times as 07:00 and 23:00, **one thing at a time**. They/them. When Boaz is discussing: a short answer, no action.
 - **Everything goes in the queue** until Boaz says "next". What Boaz asks or orders in the chat is answered at once, and only that. The last lines of every message: `🔴 **3 notifications, 4 questions, 1 task**` (only the kinds that aren't empty), then the link to "Cube sessions".
 - Something woke me and Boaz wrote nothing: "Nothing to do now.", the queue line, the link. No news.
 - Whatever waits for Boaz comes with its link or picture and the words to write. Links clickable at the bottom, each time anew; no GitHub links; lines to paste in a code box. A question begins with "**[Skewb app]** ...".
@@ -32,35 +30,23 @@ New sessions start with `effort: "medium"`; the manager is on high (`/effort hig
 - The voice call beside the chat is background, never a yes. Misheard: "budget" = bandaged, "skill", "Scube" = Skewb, "302", "202" = 2x2, "303" = 3x3, "KOA" = QA, "gang" = GAN, "eye" = high.
 - "Just publish": the QA approves, the session pushes, Boaz reviews live. Money (Google, Twilio): the price first, a new yes for every single job, typed in the chat of `cloud`.
 - A push or an archive that is refused: nobody works round it. For pushes Boaz pastes in that chat: "You may push your X work to main now. You may always push to main after the QA has approved, without asking me."
-- Only Boaz closes issues, except "All apps" ones. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines.
-- The phone call (`tools/manager/call.py ring`) only for something Boaz waits for, not at night.
+- Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
+- The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then `call.py until`, in the background: every half hour until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/watch.sh` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it.
 
-## Where things stand, 2026-12-27, 16:25 UTC
+## Where things stand, 2026-12-28, 12:55 UTC
 
-The queue itself is in `QUESTIONS.md`.
-
-- **Tokens are short.** The week was 52% used at 16:09 UTC and begins anew on Friday, 1 January, 21:00 Boaz's time; at that pace it is full about Tuesday midday. Boaz said "Don't switch" to pausing a cube (16:01). The biggest user was the manager's own long chat (about a third), so Boaz starts a new one.
-- **3x3:** guide and app 1.18 live: Boaz's GAN, a cube entered by hand (#185, #186, #190, #196). All English videos with the GAN are ready (#110; "3x3 GAN 0" = the full one, 1 to 7, on the page and in the queue), the thumbnails too. The whole 3x3 is archived since 17:34 UTC, every role free, nothing off main. Open the QA again: after Boaz's word on the videos, or the review of the Hebrew ones (they still show the old cube).
-- **2x2:** guide with Boaz's simpler Step 2 (#197) and shadow faces (#198), "Why it works", and app 1.9, all live (20:46 UTC). The QA closes the team now, then I archive the QA. Video is archived; nothing to YouTube before Boaz's answer (queue). Video: all four English parts are ready, part 3 with the old Step 2 (question in the queue); after that: titles, thumbnails, the full film.
-- **Five Axis 5x5** (`guides/shengshou-five-axis-5x5/`): new on 27 December, because Boaz asked for a guide session. Roles five-axis-5x5-qa and five-axis-5x5-guide, no App, no Video; talk red-blue-297; #111. All live and checked (20:47 UTC): realistic pictures (#199), texts, 1a, order in 4b (#200). The QA closes the Guide, then I archive the QA. Open again after Boaz's try on the puzzle or comments.
-- **Polaris:** Boaz's list of pictures is live, 11, 12 and 21 too (a39068ff). App 0.7, Steps 1 and 2, is live (9f17d981); both in the queue. Next: Step 3, the leaves, 0.8. The Guide session is archived since 19:06 UTC; the QA opens a new one after Boaz's word on the pictures. Open now: QA and App. After Boaz's yes to the two clips (queue): tell the QA, then hw deletes its pictures and drafts.
-- **Skewb, bandaged, infra, cloud:** closed, all on main. Skewb app 1.12, bandaged app 2.16. Infra has #140, #162, #180; #156 waits in the queue. The branch `claude/wizardly-heisenberg-rv6qki` stays until the arrows question is answered.
-- **#196** (new): all apps, small pictures and floating faces stay away after the background; also the photo pictures, the 2x2 tests them before 1.6.
-- **hw** (the computer at home, "video-creation-hw-server"): `send_message` is refused, write in the talk `white-white-324`; its record can be read. It is on Auto, but Auto can still ask: at 16:23 UTC a copy of the finished video into Drive really waited until Boaz allowed it at 16:26. So "asks permission" is not a false alarm. Look at once: `list_events` of it, a tool call without a result is the one that waits; tell Boaz what it does and whether it is harmless. Boaz has two chats with this name: the real one (local id 5a177721..., the terminal, also seen in the app) and a copy that names the same claude.ai id but isn't in the record; only the copy may be closed. The mode is changed with `/` → permission mode, not by tapping the word.
-- Boaz's app hid the sessions under the manager (16:19 UTC): the section "Pinned" was folded. Solved.
-- **Google secret** (task in the queue): first start `cloud`, it opens the form; the line for Boaz: `cd $(mktemp -d) && git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions && bash cubes-solutions/tools/cloud-hw/secret.sh`. Never merge `claude/cloud-hw`.
-
-**Asked, not answered, in no hurry:** nothing. The usage map is on the page (button "Usage"); it is renewed at a Refresh or when Boaz asks, not by the clock.
-
-**Mine, later:** a line in HOW-TO naming `tools/pictures-sharp.cjs`; the page `apps/` in Hebrew; the diagrams `tools/sessions/structure.py`, `roles.svg` (the 2x2, and "the QA opens its team"); the page's text "The manager looks every ten minutes" (a script does); the README line "Arrows on five more cheat sheets" after that question.
-**Boaz's, no hurry, don't remind:** #134; left-over branches `claude/role-test-*`, `claude/test-*`; the Twilio API key; Google's real bill.
+Restarted by the SessionsWatcher (every two hours; skill `sessions-watcher`). It owns the page "Cube sessions"; the manager doesn't build or publish it, asks for no `/clear`, and saves when the watcher says so.
+- **After the start:** `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background (stopped before the restart). No `page_timer.sh`, no `role.sh listen`. A STALLED alarm: look first, the "work" rows in `sessions_page.py` can be old (then tell the watcher).
+- **Your session id is new:** `send_message` once to each open QA: "I am the new manager, write to me from now on."
+- **Open:** 3x3 QA, 2x2 QA and video, bandaged QA, Polaris QA (all QAs new at 12:48 to 12:51 UTC, nothing in work), hw, sessions-watcher. All app sessions, Skewb and infra: finished and archived. A review that finds something: the QA opens its App again.
+- **Live:** #156 (pink outline), #204 (Back at the top) and #202 (flashing outline; in Hebrew only the 3x3) in all five apps: 2x2 1.13, 3x3 1.23, Skewb 1.17, bandaged 2.21, Polaris 1.4.
+- **Boaz's review:** 3x3 parts 1 and 2 good, part 3 pending (in `QUESTIONS.md`). Then Skewb (about 15 issues) and bandaged (about 30), in parts; both are ready (the goal for 28 December). When both are finished: purple arrows in all other guides.
+- The queue's count at the save: 1 pending, 1 answer, 6 notifications, 4 questions, 2 tasks.
+- Boaz's "map" is the page "Cube sessions": give the link. On it orange is "Idle", yellow "Blocked by you"; a legend was added on 28 December, at Boaz's wish.
 
 ## The page "Cube sessions"
 
-`python3 tools/manager/sessions_page.py DIR/index.html`, then `publish_files` with the slug from the memory and the live version (`get_artifact`). A press on Refresh arrives as "[Artifact comment sent to Claude]": look at all sessions, correct the rows, make and publish the page, answer the comment, resolve it. It may still reach the old session: publish once from the new one and test it with Boaz.
-- `links.json` (private): one object, name → link, from the memory. The names are those in `VIDEOS` ("3x3 GAN 0" = the full one, 1 to 7 the parts; the same with Hebrew; "2x2 English 1" to 4; "Polaris Elevator" ...), and "all videos". A missing name stops the script and says which.
-- `usage.json` (private): `{"at": "27 December, 18:16", "rows": [["Manager", 10, "text"], ...]}`; the numbers are `usage.cost_usd` of `get_session` for each session, open or archived, added up for each cube. Without the file the page has no map.
-- Look at it: `NODE_PATH=$(npm root -g) node tools/manager/sessions_shot.cjs PAGE OUTDIR`. Session ended or deleted: `sessions_gone.py`. To main: `push_main.sh`.
+**Not mine** (Boaz, 2026-12-28): the SessionsWatcher builds and publishes it. I don't run a page timer or `sessions_page.py`, nor publish, nor renew it when asked: I give the link. For something of Boaz's I edit `TODO`, `DO` or `VIDEOS` and push.
 
 ## Keep it true
 

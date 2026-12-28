@@ -514,6 +514,21 @@ const TESTS = {
     })));
     return [!bad.length, `the cyan outline is there while the moves are played: ${Object.entries(n).map(([k, v]) => `step ${k}: ${v.join(' of ')}`).join(', ')}${bad.length ? '; ' + bad.slice(0, 5).join('; ') : ''}`];
   } },
+  188: { says: 'enter the cube by hand, colour by colour, without photos', test: async ({ page }) => { const p = await page(); return await p.locator('#byHand').count() ? ran('hand.cjs', ...(address ? ['live'] : [])) : [false, 'there is no button "By hand" on the first page']; } },      // hand.cjs: a whole scrambled cube, tap by tap, and what can go wrong
+  196: { says: 'small pictures and floating faces can stay away after the page was in the background', test: () => ran('picture_lost.cjs', ...(address ? ['live'] : [])) },
+  202: { says: 'the outline that a sentence names flashes, and no sentence ends in a colour', test: async () => {
+    const ends = require('fs').readFileSync(require('path').join(__dirname, '../voice/sentences.txt'), 'utf8').split('\n').map(l => l.split('\t')[1]).filter(t => /: (pink|cyan|orange)\b/.test(t)); return ends.length ? [false, ends.join(' | ')] : ran('named.cjs', ...(address ? ['live'] : []));
+  } },
+  204: { says: 'in "My cubes", Back at the top, not at the bottom', test: async ({ page }) => {
+    // Twelve cubes with names on a 320 px phone: Back above the first row, whole on the screen when the list opens and still there at its end; and with an empty list. It works from each place
+    const wrong = []; for (const he of [false, true]) { const p = await page(he ? '?lang=he' : '', { ...devices['iPhone 13'], viewport: { width: 320, height: 568 } }), look = async (what, many) => {
+      await p.waitForTimeout(150); const r = await p.evaluate(() => { const b = document.getElementById('mineBack'), q = b.getBoundingClientRect(), h = document.querySelector('#library h2'), over = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); return { rows: document.querySelectorAll('#mineList .own').length, before: !!(b.compareDocumentPosition(document.getElementById('mineList')) & 4), there: q.top >= 0 && q.bottom <= innerHeight && over === b, high: q.height, cut: h.scrollWidth > h.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth, long: document.documentElement.scrollHeight > 2 * innerHeight }; });
+      if (r.rows !== many || many && !r.long || !r.before || !r.there || r.high < 44 || r.cut) wrong.push(`${he ? 'Hebrew' : 'English'}, ${what}: ${JSON.stringify(r)}`); if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/mine-${what.replace(/ /g, '-')}${he ? '-he' : ''}.png` }); await p.click('#mineBack'); if (!await p.isVisible('#photos')) wrong.push('Back does not lead back'); };
+      await p.click('#mine'); await p.waitForSelector('#mineNone:not([hidden])'); await look('empty', 0); await ready(p, 5);
+      await p.evaluate(() => { const [k] = JSON.parse(localStorage.getItem('bandaged-step2-cubes')); localStorage.setItem('bandaged-step2-cubes', JSON.stringify(Array.from({ length: 12 }, (_, i) => ({ ...k, name: 'Cube ' + (i + 1), n: i + 1, time: i + 1 })))); }); await p.click('#restart');
+      for (const end of [false, true]) { await p.click('#mine'); await p.waitForSelector('#mineList .own'); if (end) await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await look(end ? 'the end' : 'the start', 12); }
+      if (p.errors.length) wrong.push(p.errors.join()); } return [!wrong.length, wrong[0] || 'above the list, and there at its end too, in both languages'];
+  } },
   59: { says: 'when the photos fit more than one cube, ask for the yellow and blue layout', test: s => TESTS[53].test(s) },      // four at the most here, so all of them at once: the second half of 53
 };
 /** The faces of a ready cube as facesOf gives them, the blue middle in front, after a turn; piece: [its squares, by how many places its colours go round]. */
@@ -537,7 +552,7 @@ async function ways(page, right, what, cubes = [[19, 3], [20, 4]], from = null) 
 }
 
 /** A test that is a file of its own: right or not, and what it says at its end */
-const ran = (f, ...more) => new Promise((r, no) => require('child_process').execFile('node', [require('path').join(__dirname, f), ...more], { encoding: 'utf8', maxBuffer: 1e8 }, (e, out, err) => { const l = out.trim().split('\n').filter(Boolean); if (!l.length) return no(new Error(err.slice(0, 200))); r([!e, `${l.pop().trim()}${e && l.length ? `; ${l.slice(0, 6).map(x => x.trim()).join('; ')}` : ''}`]); }));
+const ran = (f, ...more) => new Promise((r, no) => require('child_process').execFile('node', [require('path').join(__dirname, f), ...more], { encoding: 'utf8', maxBuffer: 1e8 }, (e, out, err) => { const l = out.trim().split('\n').filter(Boolean); if (!l.length) return no(new Error(err.slice(0, 200))); r([!e, `${l.pop().trim()}${e && err.trim() ? `; ${err.trim().split('\n').find(x => /Error/.test(x)) || err.trim().split('\n')[0]}` : ''}${e && l.length ? `; ${l.slice(0, 6).map(x => x.trim()).join('; ')}` : ''}`]); }));
 
 (async () => {
   const site = await open(address), result = {}, mine = Object.entries(TESTS).filter(([n], i) => (!only.length || only.includes(n)) && (!part || i % 5 === part - 1)); let bad = 0; const page = async (...a) => { const p = await site.page(...a); p.start = site.url; return p; };
@@ -547,16 +562,18 @@ const ran = (f, ...more) => new Promise((r, no) => require('child_process').exec
   if (github) {
     const list = []; for (let page = 1, got; page === 1 || got.length === 100; page++) list.push(...(got = api(`issues?state=all&creator=${BOAZ}&per_page=100&page=${page}`)));      // GitHub gives at most 100 at a time
     const all = list.filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
-    for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => has(i, LABEL) || i.title.startsWith(TOPIC + ':'))) {
-      const t = TESTS[n], done = state === 'closed' || labels.some(l => l.name === LIVE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
-      if (part > 1 && !result[n]) continue;
-      if (!labels.some(l => l.name === LABEL) || !title.startsWith(TOPIC + ':')) console.log(`NO TOPIC  #${n} ${title}: the title starts with "${TOPIC}:", and the label is "${LABEL}"`);
+    for (const { number: n, title, state, labels, comments, body: text, ...i } of all.filter(i => has(i, LABEL) || i.title.startsWith(TOPIC + ':'))) {
+      const every = title.startsWith('All apps:'), line = every && (text || '').split(/\r?\n/).find(l => new RegExp(`^- \\[[ x]\\] ${TOPIC}: `).test(l)) || '', old = +(/before: #(\d+)/.exec(line) || [])[1], name = TESTS[n] ? n : TESTS[old] ? old : n;      // one issue for all apps: our line in it says how it stands here, and names our copy of before, whose number the test may still have
+      if (every && !line) { wrong(`NO LINE  #${n} ${title}: it has the label "${LABEL}", but no line "${TOPIC}: ..." at the top`); continue; } if (/: no: /.test(line)) continue;
+      const t = TESTS[name], done = every ? /^- \[x\]|: live/.test(line) : state === 'closed' || labels.some(l => l.name === LIVE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
+      if (part > 1 && !result[name]) continue;
+      if (!labels.some(l => l.name === LABEL) || !every && !title.startsWith(TOPIC + ':')) console.log(`NO TOPIC  #${n} ${title}: the title starts with "${TOPIC}:", and the label is "${LABEL}"`);
       if (said && state === 'open' && !/Generated by \[Claude Code\]/.test(said.body)) console.log(`READ  #${n}: Boaz wrote last: ${said.body.replace(/\s+/g, ' ').slice(0, 200)}`);
       if (!t && labels.some(l => l.name === 'need-confirmation')) { console.log(`WAITS  #${n} ${title}: a suggestion of ours; no test before Boaz says yes there`); continue; }
-      if (!t) { if (i.state_reason !== 'not_planned') wrong(`NO TEST  #${n} ${title}`); continue; } if (!result[n]) continue;
-      if (title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
-      if (done && !result[n][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${LIVE}"`}, and it isn't fixed`);
-      if (!done && result[n][0]) console.log(`TO MARK  #${n}: fixed; give it the label "${LIVE}"${address ? '' : ' when it is on the site'}`);
+      if (!t) { if (!['not_planned', 'duplicate'].includes(i.state_reason)) wrong(`NO TEST  #${n} ${title}`); continue; } if (!result[name]) continue;
+      if (!every && title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
+      if (done && !result[name][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${LIVE}"`}, and it isn't fixed`);
+      if (!done && result[name][0]) console.log(`TO MARK  #${n}: fixed; give it the label "${LIVE}"${address ? '' : ' when it is on the site'}`);
     }
     for (const n of Object.keys(TESTS)) if (!all.some(i => i.number === +n)) wrong(`GONE  #${n} is not on GitHub`);
   }

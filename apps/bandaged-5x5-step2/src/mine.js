@@ -16,7 +16,10 @@ export const last = () => { const k = read(LAST); return whole(k) ? k : null; };
 /** The list, the last used first. name: the reader's own; n: else it is "Cube n" */
 export const list = () => [].concat(read(LIST) || []).filter(whole).sort((a, b) => b.time - a.time);
 
-const FEW = 5, passing = k => !k.name && k.from !== 'photos';      // ready cubes without a name: only the last few
+/** What was entered by hand so far (hand.js), until the guiding starts with it */
+export const hand = () => read(LAST + '-hand') || {}, setHand = k => write(LAST + '-hand', k);
+
+const FEW = 5, passing = k => !k.name && !['photos', 'hand'].includes(k.from);      // ready cubes without a name: only the last few
 /** Keeps the cube that is being solved: as the last one, and in the list. */
 export function save(k) {
   k = { ...k, time: Date.now() }; write(LAST, k);

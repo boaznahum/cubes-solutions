@@ -1,6 +1,6 @@
 # Polaris Cube: the app (#154)
 
-**First part: the Polaris as a live cube to turn, "Under construction".** Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice. Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
+**First part: the Polaris as a live cube to turn.** The flag "Under construction" went away with 1.0 (Boaz, 2026-12-28); the voice is not decided yet. Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice. Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
 
 | Part | State |
 | --- | --- |
@@ -13,9 +13,10 @@
 | The sequences with <<, Next, >> (`src/player.js`) | the buttons' logic is done; waits for the guide |
 
 | The guide's three steps without a page: the colours that a reader sees (`src/see.js`), the rules (`src/engine.js`), the whole solve (`src/way.js`) | done; `test/way.py` judges every answer |
-| The page of Step 1: ready cubes, "Scramble a cube", "My cubes", Beginner and Advanced, "I'm lost", both languages, no voice; an icon drawn from the model (`build/icon.cjs`) | done (0.5), with the QA |
-| The page of Step 2, the stars; hidden faces float beside the cube (0.6) | in work |
-| Then the leaves and the end; the voice when the words are approved | to do, in this order, each live after the QA's yes |
+| The page of Step 1: ready cubes, "Scramble a cube", "My cubes", Beginner and Advanced, "I'm lost", both languages, no voice; an icon drawn from the model (`build/icon.cjs`) | done (0.5) |
+| The page of Step 2, the stars; hidden faces float beside the cube | done (0.6) |
+| The page of Step 3, the leaves, and the end: every corner back half a click | done (0.8), with the QA |
+| The voice, when the words are approved | to do, live after the QA's yes |
 
 What isn't there yet has no button.
 
@@ -30,19 +31,22 @@ What isn't there yet has no button.
 ## Tests
 
 ```
-python3 test/qa.py                                # all of it, about 7 minutes
+python3 test/qa.py                                # all of it, about an hour
 node test/live.mjs; node test/player.mjs          # the buttons, without a page
 python3 test/solver.py                            # it solves every position
 python3 test/states.py [HOW_MANY] [SEED]          # each position after each move, against model.py
 python3 test/rests.py                             # the two sequences, against the clips' moves.py
 node test/page.cjs [OUT_DIR]                      # the page on phones
 python3 test/way.py [NAME] [HOW_MANY] [--count]   # the guide's steps (src/engine.js) on mixed cubes, every answer judged with model.py; broken: is it strict?
-node test/guide.cjs [live] [390x664] [he]         # the guiding, tapped as a reader does
+node test/guide.cjs [live] [390x664] [he] [walk] [buttons] [lost] [mixed]      # the guiding, tapped as a reader does; without a part: all four
 node test/script.mjs [HOW_MANY]                   # the steps as data on mixed cubes, and is every text there in Hebrew?
+node test/hand.mjs [HOW_MANY]                     # the cube by hand: the same cube comes out, every mistake is found; node test/hand_any.mjs: every cube that is let through can be solved; node test/hand_look.cjs DIR: pictures
+node test/hand.cjs [live] [he] [320x568]          # entered with taps, a mistake, Undo, reload, "Is this your cube?", the start of the guiding
 node build/bank.mjs check                         # do the ready cubes use every case?
 node test/guide_look.cjs DIR [he] [advanced] [320x568]; node test/arrow_look.cjs DIR; python3 test/sheet.py DIR      # pictures of every page and arrow, for the eye
 node test/keep.cjs [live]                         # a reload keeps the cube, Undo, corner and view; Reset forgets them; something unreadable does no harm
 node test/slow.cjs                                # a slow phone gets coarser pictures while the cube moves, a quick one or a resting finger doesn't
+node test/flash.cjs [live] [OUTDIR]                # the outline that a sentence names flashes, only that one; not in Hebrew, not with reduce motion
 node test/buttons.cjs 390 664 [OUT_DIR]           # the buttons and the finger, for each screen: 320 568, 375 547, 844 390 (minutes: without a graphics card the cube is drawn slowly)
 python3 build/from_guide.py --check               # is what the app has made from the files of this checkout?
 python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube beside Blender's pictures (pip install bpy shapely==2.2.0)
@@ -51,7 +55,14 @@ python3 test/colours.py DIR OUT.png               # after these two: the colour 
 
 **To do, from the common page** ([the features](../HOW-TO-MAKE-AN-APP.md#the-features), column "polaris app"): what says "todo" there.
 
-**After the steps:** enter the cube by hand, colour by colour, without photos (#193). The 2x2 app builds it first (#189) and shares what fits all apps.
+**The cube by hand (#188), version 0.9.** `src/hand.js` on the shared page `apps/shared/byhand.js`. Six sides of 13 fields (star, 4 corners, 8 leaves), their shapes from the model; the cube is in its cube shape.
+
+- *What can be reached:* a turn moves stars, corners and leaves in threes. So corners stay in their two groups of 4 and leaves in their two of 12 (turning the whole cube to the side swaps the groups), and in each group, and for the stars, only an even number of swaps is possible. A corner may be twisted in its place. `possible()` checks exactly this, and `entered()` then finds real moves for the cube with the guide's own way, backwards.
+- *A side may be held any way round (#203, version 1.1).* `cubes()` tries the four turns of each side and keeps what can be a Polaris. Nearly always one cube is left; of 21,600 different ones, 13 (3 to 5 moves from solved) had two: then "No" on "Is this your cube?" shows the other. While fields are missing, only two stars of one colour and a colour that is there more than 13 times are faults. All there and no cube fits: the sides are turned so that the fewest faults are left, and those are framed. `node test/hand_turned.mjs`, and `hand.cjs turned` with taps.
+- *Proof:* `node test/hand.mjs 1000`: 1,000 mixed cubes come out the same; a wrong colour, two swapped stars, corners or leaves and a leaf the wrong way round are found, and the frame is on them. When two whole pieces of one group have changed places, the app frames the whole group: which two it was can't be known.
+- *Fewer taps:* `node build/hand_taps.mjs`: of the last two sides about 8 and 12 of the 13 fields are sure from the others. An idea, not built (the QA, 2026-12-28: first see how the entry feels); it needs a small addition to the shared page.
+- *Then:* "Is this your cube?" shows all six sides in two pictures. What was entered stays, also after the start.
+- *To do in the shared page (infra):* other words than "squares" (the QA knows).
 
 **Hebrew words, also for the guide when it gets its Hebrew:** turn = סיבוב, twist = פיתול, click = נקישה (the QA, 2026-12-27).
 

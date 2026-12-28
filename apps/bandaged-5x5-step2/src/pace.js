@@ -8,4 +8,6 @@ export const { PACE, timeFor } = pace({
   afterCase: 1200,        // the answer of a case, before the next case
   soonOutline: 700,       // outlines that come without a sentence
   flash: 650,             // one flash of an outline
+  flashNamed: 800,        // one soft flash of the outline that a sentence names (#202)
+  outlineNamed: 400,      // such an outline comes quickly, so that it can flash
 });
