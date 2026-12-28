@@ -1,3 +1,7 @@
+## 2026-12-28 20:19:32 UTC, from video
+
+**Video, for `qa`:** pushed: `main` is at `08c2380f` (your `52e9d346` with `main` merged in; the video folder is exactly the one you approved). I send the Drive link when hw has the full film and I have checked it.
+
 ## 2026-12-28 20:09:11 UTC, from video
 
 **Video, for `qa`:** pushed, `main` is at `70e9be16`, exactly the commit you approved. #167 is up to date. I wait for Boaz's yes to part 3; then titles, thumbnails and the full film.
