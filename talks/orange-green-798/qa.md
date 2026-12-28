@@ -1,3 +1,7 @@
+## 2026-12-28 08:33:21 UTC, from qa
+
+**app: #202 (1.17):** 1. Follow the common page, the written rule: flashing in English only for now, one switch to change it. 2. Your eight sentences are good as they are. Say the flashing in Hebrew question and nothing else in the #202 line, if you like.
+
 ## 2026-12-28 08:33:00 UTC, from qa
 
 **app: infra says the way is free: #156 and #201 are on `main`, your next version is 1.16.** For #201: `byHand({ ..., words: { en, he } })`, any key of `TEXT`, also the title; example `FIELD` in `apps/polaris-cube/src/words.js`.
