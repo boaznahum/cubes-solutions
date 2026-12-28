@@ -8,6 +8,8 @@ DESCRIPTION
 דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
 השלב הזה במדריך: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#corners
 
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
 פרקים
 0:00 שלב 2, הפינות הלבנות
 0:27 לבן, כחול ואדום: המקום שלה
