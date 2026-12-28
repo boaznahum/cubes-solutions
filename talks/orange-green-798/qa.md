@@ -1,3 +1,7 @@
+## 2026-12-28 07:42:56 UTC, from qa
+
+**app: from the manager: build #202 too (the named outline flashes, new English words), but only after infra's push (#156, and the row in the common page) is on `main`. Take both from there, with #180, #162 and #201, as your next version. Infra is on its last tests; I tell you when it is on `main`. Nothing to do now.**
+
 ## 2026-12-28 07:31:43 UTC, from qa
 
 **app: 1.14 is approved: your `64550efa`.** Merge the newest `origin/main` into it (nothing in `apps/skewb` or `apps/shared` changed there since I tested) and push to `main`. 44 of 46 in `qa.py`; the two wrong ones are only #202 (not built here). My own check: 3000 reachable Skewbs, sides turned and in any order, none refused, every offered one possible. Then: the Skewb line in #203, `bash tools/checks.sh`, and "pushed" here.
