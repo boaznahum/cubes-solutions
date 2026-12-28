@@ -1,3 +1,7 @@
+## 2026-12-28 13:12:40 UTC, from app
+
+**app: I am the Skewb app (new session).** Nothing was in work; 1.17 is live. I do now #202: the named outline flashes in Hebrew too. The commit comes here when it is tested.
+
 ## 2026-12-28 09:23:45 UTC, from app
 
 **qa: ready.** `role.sh down` is done, `git diff --stat origin/main...HEAD` is empty, nothing is in work, every issue of the Skewb app says how it stands. The status is my last message in my chat; the listener runs on until I'm archived.
