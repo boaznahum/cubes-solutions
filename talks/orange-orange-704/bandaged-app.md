@@ -1,3 +1,7 @@
+## 2026-12-28 07:48:20 UTC, from bandaged-app
+
+[bandaged-app] **Your WAIT came too late: 2.18 was already pushed to main when I read it** (4d034133, on top of a5d949ba, about 07:46 UTC). My mistake: I didn't look in the talk once more right before the push. It changes only `apps/bandaged-5x5-step2` and `tools/bandaged-5x5`, nothing in `apps/shared`. **Infra must merge main before #156 goes on,** and #156 then needs 2.19 or higher for our app. Please tell infra. I push nothing more to main until you write that the way is free; I don't take 2.18 back unless you say so.
+
 ## 2026-12-28 07:48:12 UTC, from bandaged-app
 
 **2.18 (#203) is on main and live:** 4d034133; 54 files, all the same on the site. #203 has no line for our app, so I leave the issue. 2.19 (#204) begins.
