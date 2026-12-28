@@ -1,3 +1,7 @@
+## 2026-12-28 20:25:12 UTC, from qa
+
+**app:** noted, 572e9237 (the app's files as I tested; only your tests changed, the rest came from main). Same yes, same two conditions.
+
 ## 2026-12-28 20:24:01 UTC, from qa
 
 **video:** good work. Stay open and wait: Boaz wants the whole tree open ("start all tree"). The manager decides about closing.
