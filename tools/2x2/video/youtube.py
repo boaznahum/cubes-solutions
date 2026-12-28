@@ -34,7 +34,7 @@ ABOUT = [                                  # title, the step in the guide, what 
 ]
 LINKS = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print: {URL}cheat-sheet.html",
          f"The app, for your own cube, step by step: {APP}"]
-MAIL = ["", contact.LINE]                    # in every description, before the chapters (Boaz, 2026-12-28)
+COMMON = ["", *contact.DESCRIPTION]          # in every description: all guides and applications, the address (Boaz, 2026-12-28)
 
 
 def clock(t):
@@ -85,11 +85,11 @@ def main(out):
     total = sum(x[0] for x in times)
     entry(out, LABELS[0], "How to solve the 2x2 cube: the full solution, step by step", [
         "The whole beginner solution of the 2x2 cube, in three steps: first the story in short, then every step slowly, "
-        "with every case.", "", *LINKS, *MAIL, "", "Chapters", *[f"{clock(t)} {name}" for t, (_, name) in zip(starts, PARTS)], "", TAGS])
+        "with every case.", "", *LINKS, *COMMON, "", "Chapters", *[f"{clock(t)} {name}" for t, (_, name) in zip(starts, PARTS)], "", TAGS])
     subtitles(out, LABELS[0], [(start + t, w) for start, x in zip(starts, times) for t, w in x[2]], total)
     for i, ((title, anchor, about), (length, titles, said)) in enumerate(zip(ABOUT, times), 1):
         entry(out, LABELS[i], f"How to solve the 2x2 cube: {title}", [
-            about, "", *LINKS, *([f"This step in the guide: {URL}#{anchor}"] if anchor else []), *MAIL, *chapters(titles, length),
+            about, "", *LINKS, *([f"This step in the guide: {URL}#{anchor}"] if anchor else []), *COMMON, *chapters(titles, length),
             "", "The other videos in this series", *[f"Video {j}: {a[0]}" for j, a in enumerate(ABOUT, 1) if j != i], "", TAGS])
         subtitles(out, LABELS[i], said, length)
     print(f"wrote {out}: {len(LABELS)} videos, " + " + ".join(clock(x[0]) for x in times) + f" = {clock(total)}")
