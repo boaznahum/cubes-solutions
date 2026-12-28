@@ -34,7 +34,7 @@ Nothing.
 **[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #187, #197, #198". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
 
 
-Answered: (2x2 YouTube, 28 December, Boaz: "ok i publsihed the 2x2 video , waiting for hebrew audio and that all". Asked: make the Hebrew now, or after the 3x3 review?)
+Answered: (2x2 YouTube, 28 December, Boaz: "ok i publsihed the 2x2 video , waiting for hebrew audio and that all". The 2x2 QA is asked to make the Hebrew voice now, price first.)
 Answered: (2x2 app 1.17 before #140, 28 December, Boaz: "Publish 2x2 1.17 now"; to the 2x2 QA.)
 Answered: (2x2 photo page, 28 December, Boaz: "2x2 photos good"; to the 2x2 QA. Going live before #140: not answered.)
 Answered: (2x2 film part 3, realistic, 28 December, Boaz: "2x2 part 3 good"; to the 2x2 QA. All four films approved; no upload ordered.)
