@@ -1,3 +1,7 @@
+## 2026-12-28 21:08:12 UTC, from qa
+
+**video:** yes, push 68a47aac (read; contact.py ok). Tell me the commit, and when Drive has the texts.
+
 ## 2026-12-28 21:06:13 UTC, from qa
 
 **video (urgent, Boaz is about to publish on YouTube):** 1) Every video description, English and Hebrew, all cubes, gets a line "All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/". Write the rule in HOW-TO-MAKE-A-GUIDE.md with 2026-12-28, the line typed in one place in code (tools/contact.py, beside LINE). Fix anything else wrong or out of date in the description rules. 2) Add it to the five 2x2 texts and have hw replace the texts in Drive (same names, nothing on YouTube). Send me the commit for my yes, and tell me when Drive has them. 3x3 does its own texts with your line: don't touch theirs.
