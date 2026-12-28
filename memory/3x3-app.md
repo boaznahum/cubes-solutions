@@ -1,8 +1,14 @@
-Saved 2026-12-28 09:39 UTC, commit 2184ad890
+Saved 2026-12-28 15:48 UTC, commit d5dc821d
 
-**State, 2026-12-28, midday:** 3x3 app 1.23 is on `main` and live. Nothing is in work, and nothing is missing on `main`. Today: 1.19 and 1.20 by hand (#203, Boaz: "Approved"), 1.21 the pink outline (#156, by infra), 1.22 Back at the top of "My cubes" (#204), 1.23 the outline flashes and "highlighted in pink" (#202).
+**State, 2026-12-28, 15:50 UTC:** 3x3 app 1.24 is on `main` and live. Nothing is in work, and nothing is missing on `main`. 1.24: only the release note of 1.23, "The named outline flashes", so that it is one line at 320 px.
 
-## New since the last memory
+## Newest (28 December, afternoon)
+- **A new release note:** run `node ../shared/test/menu.cjs beginner-3x3` (50 s). GitHub's check of the 3x3 has no browser test and doesn't catch a line that is too long; `test/qa.py` runs "the menu" since today.
+- **After a push:** `node tools/beginner-3x3/app_test/notes_live.cjs` shows the version and the newest notes on the site.
+- **The site stays old after a push:** look at the run "pages build and deployment". Today GitHub answered 503. This session may not start a run again (403); the next real push to `main` deploys everything.
+- **A new container is a shallow clone:** `git merge origin/main` then shows dozens of false conflicts, and `role.sh` breaks. First `git merge --abort`, `git fetch --unshallow --filter=blob:none origin main claude/role-3x3-app`, then merge.
+
+## New on 28 December, morning
 - **#202 and #204** have `live-check` for the 3x3 line and wait for Boaz's look. #202: Hebrew words stay as they are ("leave Hebrew. For a while."), but the outline flashes in Hebrew too; in the Skewb it stands still there (told to the QA).
 - **#203, by hand:** the filled squares go through `assemble()`, the same path as photos (Boaz wanted that), so a side may be held any way round; several cubes fit: "Which one is your cube?".
 - **Flash:** `flashing` in `go()` (`src/app.js`), `flash()` in `src/draw.js`; not while ">>" or Next runs on, and not with reduced motion. Marks are called `'orange'` (drawn pink) and `'cyan'` in the code. Test: `build/preview.py DIR`, then `tools/beginner-3x3/app_test/flash_look.cjs DIR OUTDIR`.
