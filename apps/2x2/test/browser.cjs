@@ -67,7 +67,7 @@ const server = http.createServer((q, r) => {
   }
   if (await part('3')) {                                             // scramble, small and big screens
     await p.click('#scramble'); await p.waitForTimeout(200); await shot('F-scramble'); const m = await p.textContent('#mixMoves'); await p.click('#mixNew'); ok(m !== await p.textContent('#mixMoves'), 'another scramble: ' + await p.textContent('#mixMoves')); await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])');
-    await p.click('[data-way=advanced]'); for (let k = 0; k < 200 && !/^Step 2/.test(await p.textContent('#where')); k++) await next(); for (let tries = 0; await p.evaluate(() => document.querySelector('#title').children.length < 8); ) {      // (one scramble in six has nothing to do in Step 2: then another one)
+    await p.click('[data-way=advanced]'); for (let k = 0; k < 200 && !/^Step 2/.test(await p.textContent('#where')) && (await p.textContent('#title')).trim() !== 'Solved!'; k++) await next(); for (let tries = 0; await p.evaluate(() => document.querySelector('#title').children.length < 8); ) {      // (one scramble in six has nothing to do in Step 2, one in 160 is solved after Step 1: then another one)
       if (!/^Solved!/.test((await p.textContent('#title')).trim())) { await next(); continue; }
       if (++tries > 9) throw new Error('no scramble with a Step 2'); await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.goto(url); await p.click('#scramble'); await p.waitForTimeout(200); await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])'); await p.click('[data-way=advanced]'); await p.waitForTimeout(100);
     }
