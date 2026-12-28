@@ -71,3 +71,14 @@ const LIKE = [
 ];
 /** The Hebrew of a sentence, or nothing: then it is no sentence of the guiding. */
 export function he(t) { if (HE[t]) return HE[t]; for (const [like, make] of LIKE) if (like.test(t)) return t.replace(like, make); return null; }
+
+/** What the voice gets instead of a number: it reads "3 הכוכבים" and "שלב 1" wrong. Every sentence with a digit needs its row (test/voice.mjs). */
+const NUMBERS = [
+  ['13 חלקים', 'שלושה עשר חלקים'], ['4 קצוות', 'ארבעה קצוות'], ['4 חלקי פינה', 'ארבעה חלקי פינה'], ['8 עלים', 'שמונה עלים'], ['מ-8 החלקים', 'משמונת החלקים'], ['4 זרועות', 'ארבע זרועות'], ['6 כאלה', 'שישה כאלה'],
+  ['מ-24 החלקים', 'מעשרים וארבעה החלקים'], ['3 עלים', 'שלושה עלים'], ['3 נקישות', 'שלוש נקישות'], ['3 הכוכבים', 'שלושת הכוכבים'], ['4 העלים', 'ארבעת העלים'], ['3 הפינות', 'שלוש הפינות'], ['3 פינות', 'שלוש פינות'], ['3 העלים', 'שלושת העלים'],
+  ['שלב 1', 'שלב אחד'], ['שלב 3', 'שלב שלוש'], ['8 הפינות', 'שמונה הפינות'],
+];
+/** What the voice gets: only these points, each on a word that can be read in two ways. All points sound awful in this voice, a few are the best (2026-12-25, the 3x3 app). */
+const ONLY = { 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צבע': 'צֶבע', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'עלה': 'עלֶה', 'עולה': 'עולָה', 'רצף': 'רֶצף', 'פתלו': 'פַּתלו' };
+/** As it is spoken: numbers in words, the points of ONLY, also after "and", "the", "to"; no hyphens. */
+export const spoken = t => NUMBERS.reduce((s, [n, w]) => s.replace(new RegExp(`(?<!\\d)(ו-)?${n}`, 'g'), (_, and) => (and ? 'ו' : '') + w), t).replace(/(?<![א-ת])(וה|ש?ה|ו|ל|מ)?([א-ת]+)/g, (w, a = '', b) => (w === 'האלה' || w === 'כאלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ');
