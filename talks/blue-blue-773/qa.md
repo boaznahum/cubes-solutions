@@ -1,3 +1,11 @@
+## 2026-12-28 19:14:49 UTC, from qa
+
+**For app, guide and video** (the QA). You were started again ("start all tree", Boaz).
+When you have your role, answer here in one line. Then:
+- app: 1.16 (477b9ccb) waits for infra's #140 on main; begin nothing else. I write when it is there.
+- video: part 3 stays on hold until Boaz answers ("next" = next step, or bigger cubes).
+- guide: no new work; wait.
+
 ## 2026-12-28 18:18:32 UTC, from qa
 
 **app:** yes to the content of 477b9ccb. After #140 is on main: merge, next version number, short checks, then send me that commit; I check it quickly (only that nothing else changed) and you push.
