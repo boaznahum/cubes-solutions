@@ -37,7 +37,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 - **After the clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open. Don't ask Boaz for anything to begin.
 - **Open:** 2x2 (QA, Guide, App, Video), 3x3 (the same), Cube infra, Polaris QA (only for the #140 verdict: close it after), the temp session "publishing email", the temp session "Google voice key" (session_01YRgLpcGJP4ei8ypg5h9mKh, opened 20:38 on Boaz's word; archive when it is done), hw, SessionsWatcher. **Shut down on Boaz's word, don't restart:** Bandaged, Skewb, the Polaris team.
-- **#140 (shared drawing):** Boaz said "wait" (20:30 UTC). Infra runs the Polaris tests on 24638dfb (20:25: 35 passed, 4 failed, 23 left; list about 21:00, repeats 21:30); with the Polaris QA's green it pushes. Held behind it: 2x2 app 1.16/1.17, 3x3 app 1.25, the temp session's two app commits (address in the apps), then #207 and "My cubes".
+- **#140 (shared drawing):** live since 20:55 UTC (113daaaf). Infra does #207 next (all five apps; each QA tests its own). The 2x2 is finished for today (1.19). Polaris QA: close it when nothing of #207/#208 needs it.
 - **2x2:** all films good ("2x2 part 3 good"); nothing to YouTube without a yes. App 1.17 (photo numbers and trash icon, #209 for the other apps) waits for Boaz's "2x2 photos good".
 - **3x3:** done but 1.25.
 - **Boaz's orders of this evening:** finish 2x2 and 3x3 today; what waits for Boaz is in the queue; "blocks others" stands apart from pending (`queue_line.py`), and only it is yellow on the map (`ASKS` in `sessions_page.py`, `sessions_page_test.py`).
