@@ -19,8 +19,9 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-*Question.* **[Polaris guide]** (28 December, 14:57 UTC) Some older photos in `tools/polaris-cube/photos` (public) show a hand, and the drawing tools need them; one comparison sheet with the hand is also in the git history. 1) Keep them as they are, or 2) crop or remove the hand (the history stays unless Boaz wants it rewritten)? Answer to the Polaris QA. (Asked 28 December in the chat, on "next q".)
+Nothing.
 
+Answered: (Polaris photos with a hand, 28 December, Boaz: "Crop": to the Polaris QA. The git history stays.)
 Answered: (3x3 app review, part 3, D, 28 December, about 17:30 UTC: "D works": to the 3x3 QA, tick #69 for the 3x3. A, B, C, E, F: long-term tasks.)
 Answered: (3x3 app review, part 2, 28 December, 07:55 UTC: "All work": 3x3 ticked on #188, #50, #42; #186 closed.)
 Answered: (3x3 app review, part 1, the first screen, 28 December, 06:05 UTC: "Okay, cool. All.": #39, #90, #97, #127, #135 ticked for the 3x3, #5 closed.)
