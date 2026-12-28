@@ -1,6 +1,6 @@
 # Polaris Cube: the app (#154)
 
-**First part: the Polaris as a live cube to turn, "Under construction".** Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice. Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
+**First part: the Polaris as a live cube to turn.** The flag "Under construction" went away with 1.0 (Boaz, 2026-12-28); the voice is not decided yet. Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice. Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
 
 | Part | State |
 | --- | --- |
@@ -46,6 +46,7 @@ node build/bank.mjs check                         # do the ready cubes use every
 node test/guide_look.cjs DIR [he] [advanced] [320x568]; node test/arrow_look.cjs DIR; python3 test/sheet.py DIR      # pictures of every page and arrow, for the eye
 node test/keep.cjs [live]                         # a reload keeps the cube, Undo, corner and view; Reset forgets them; something unreadable does no harm
 node test/slow.cjs                                # a slow phone gets coarser pictures while the cube moves, a quick one or a resting finger doesn't
+node test/flash.cjs [live] [OUTDIR]                # the outline that a sentence names flashes, only that one; not in Hebrew, not with reduce motion
 node test/buttons.cjs 390 664 [OUT_DIR]           # the buttons and the finger, for each screen: 320 568, 375 547, 844 390 (minutes: without a graphics card the cube is drawn slowly)
 python3 build/from_guide.py --check               # is what the app has made from the files of this checkout?
 python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube beside Blender's pictures (pip install bpy shapely==2.2.0)
@@ -57,6 +58,7 @@ python3 test/colours.py DIR OUT.png               # after these two: the colour 
 **The cube by hand (#188), version 0.9.** `src/hand.js` on the shared page `apps/shared/byhand.js`. Six sides of 13 fields (star, 4 corners, 8 leaves), their shapes from the model; the cube is in its cube shape.
 
 - *What can be reached:* a turn moves stars, corners and leaves in threes. So corners stay in their two groups of 4 and leaves in their two of 12 (turning the whole cube to the side swaps the groups), and in each group, and for the stars, only an even number of swaps is possible. A corner may be twisted in its place. `possible()` checks exactly this, and `entered()` then finds real moves for the cube with the guide's own way, backwards.
+- *A side may be held any way round (#203, version 1.1).* `cubes()` tries the four turns of each side and keeps what can be a Polaris. Nearly always one cube is left; of 21,600 different ones, 13 (3 to 5 moves from solved) had two: then "No" on "Is this your cube?" shows the other. While fields are missing, only two stars of one colour and a colour that is there more than 13 times are faults. All there and no cube fits: the sides are turned so that the fewest faults are left, and those are framed. `node test/hand_turned.mjs`, and `hand.cjs turned` with taps.
 - *Proof:* `node test/hand.mjs 1000`: 1,000 mixed cubes come out the same; a wrong colour, two swapped stars, corners or leaves and a leaf the wrong way round are found, and the frame is on them. When two whole pieces of one group have changed places, the app frames the whole group: which two it was can't be known.
 - *Fewer taps:* `node build/hand_taps.mjs`: of the last two sides about 8 and 12 of the 13 fields are sure from the others. An idea, not built (the QA, 2026-12-28: first see how the entry feels); it needs a small addition to the shared page.
 - *Then:* "Is this your cube?" shows all six sides in two pictures. What was entered stays, also after the start.

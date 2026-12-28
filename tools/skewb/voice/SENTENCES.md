@@ -56,10 +56,10 @@ The four moves are said as words, never as letters.
 | 23 | The goal: four white corners round the white centre, and on each side the two bottom corners show the same colour. | המטרה: ארבע פינות לבנות סביב המרכז הלבן, ובכל צד לשתי הפינות התחתונות יש אותו צבע. | צֶבע |
 | 24 | Grey pieces don't matter yet. | החלקים האפורים עוד לא חשובים. |  |
 | 25 | Two white corners are done already. **(3 clips)** | שתי פינות לבנות כבר גמורות. |  |
-| 26 | We can take any white corner. This one: white, green and red. It has an orange outline. **(4 clips)** | אפשר לקחת כל פינה לבנה. את זאת: לבן, ירוק ואדום. המסגרת שלה כתומה. | שלָהּ |
+| 26 | We can take any white corner. This one, highlighted in pink, is white, green and red. **(4 clips)** | אפשר לקחת כל פינה לבנה. את זאת: לבן, ירוק ואדום. המסגרת שלה ורודה. | שלָהּ |
 | 27 | The corner that goes there has white and red, the front colour of the corner beside it. **(4 clips)** | בפינה ששייכת לשם יש לבן ואדום, הצבע הקדמי של הפינה שלידה. | לשָם, הצֶבע |
-| 28 | Now the white, green and red corner, with the orange outline. **(4 clips)** | עכשיו הפינה לבן-ירוק-אדום, עם המסגרת הכתומה. |  |
-| 29 | Its place is at the bottom, front right: cyan. | המקום שלה למטה, מקדימה מימין: בתכלת. | שלָהּ |
+| 28 | Now the white, green and red corner, highlighted in pink. **(4 clips)** | עכשיו הפינה לבן-ירוק-אדום, עם המסגרת הוורודה. |  |
+| 29 | Its place, highlighted in cyan, is at the bottom, front right. | המקום שלה למטה, מקדימה מימין: בתכלת. | שלָהּ |
 | 30 | It is at the bottom, at the back left. First it must go to the top. | היא למטה, מאחור משמאל. קודם היא צריכה לעלות. |  |
 | 31 | It is on top, at the front left: Right down brings it to its place. | היא למעלה, מקדימה משמאל: ימין למטה מביא אותה למקום שלה. | אותָהּ, שלָהּ |
 | 32 | It is on top, at the back right: Right up brings it to its place. | היא למעלה, מאחור מימין: ימין למעלה מביא אותה למקום שלה. | אותָהּ, שלָהּ |
@@ -87,9 +87,9 @@ The four moves are said as words, never as letters.
 | 44 | They are in their places already. They can only be twisted. | הן כבר במקומות שלהן. ייתכן רק שהן מסובבות. |  |
 | 45 | Look at the four top corners. How many show yellow on top? | הסתכלו על ארבע הפינות העליונות. בכמה מהן הצהוב פונה למעלה? | מֵהן, פונֶה |
 | 46 | None shows yellow on top. | באף אחת הצהוב לא פונה למעלה. | פונֶה |
-| 47 | Two corners beside each other show yellow on the same side: orange. That side must be on the right. | בשתי פינות סמוכות הצהוב פונה לאותו צד: בכתום. הצד הזה צריך להיות מימין. | פונֶה |
+| 47 | The two corners highlighted in pink show yellow on the same side. That side must be on the right. | בשתי פינות סמוכות הצהוב פונה לאותו צד: בוורוד. הצד הזה צריך להיות מימין. | פונֶה |
 | 48 | Two show yellow on top. | בשתיים הצהוב פונה למעלה. | פונֶה |
-| 49 | One of the other two must be at the top front right, and its yellow must face the front: orange. | אחת משתי האחרות צריכה להיות למעלה, מקדימה מימין, כשהצהוב שלה פונה קדימה: בכתום. | שלָהּ, פונֶה |
+| 49 | One of the other two, highlighted in pink, must be at the top front right, and its yellow must face the front. | אחת משתי האחרות צריכה להיות למעלה, מקדימה מימין, כשהצהוב שלה פונה קדימה: בוורוד. | שלָהּ, פונֶה |
 | 50 | These four moves are called the sledgehammer. | לארבעת המהלכים האלה קוראים הפטיש. |  |
 | 51 | Do the sledgehammer. | עשו את הפטיש. | עֲשו |
 | 52 | Now none shows yellow on top. That is the next case. | עכשיו באף אחת הצהוב לא פונה למעלה. זה המצב הבא. | פונֶה |
@@ -103,7 +103,7 @@ The four moves are said as words, never as letters.
 |---|---|---|---|
 | 56 | Step 3: the yellow centre. | שלב שלישי: המרכז הצהוב. |  |
 | 57 | The goal: the yellow centre on top. | המטרה: המרכז הצהוב למעלה. |  |
-| 58 | The yellow centre is here: orange. | המרכז הצהוב נמצא כאן: בכתום. |  |
+| 58 | The yellow centre, highlighted in pink, is here. | המרכז הצהוב נמצא כאן: בוורוד. |  |
 | 59 | It must be at the back. | הוא צריך להיות מאחור. |  |
 | 60 | Do the sledgehammer, turn half round, and do the sledgehammer again. This is the star algorithm. | עשו את הפטיש, סובבו חצי סיבוב, ועשו שוב את הפטיש. זה אלגוריתם הכוכב. | עֲשו, סובְבו, ועֲשו |
 | 61 | It moves three centres: from the back to the top, from the top to the front, from the front to the back. No corner moves. | הוא מזיז שלושה מרכזים: מאחור למעלה, מלמעלה קדימה, ומקדימה לאחור. אף פינה לא זזה. |  |
@@ -122,11 +122,11 @@ The four moves are said as words, never as letters.
 | 69 | A centre matches when it has the colour of the corners round it. Look at the four side centres. | מרכז מתאים כשיש לו הצבע של הפינות שסביבו. הסתכלו על ארבעת המרכזים שבצדדים. | הצֶבע |
 | 70 | None matches. | אף אחד לא מתאים. |  |
 | 71 | We do the star algorithm once, and then one matches. | נעשה את אלגוריתם הכוכב פעם אחת, ואז אחד יתאים. |  |
-| 72 | One matches: orange. | אחד מתאים: בכתום. |  |
+| 72 | One matches, highlighted in pink. | אחד מתאים: בוורוד. |  |
 | 73 | It must be on the right. | הוא צריך להיות מימין. |  |
 | 74 | White and yellow are at the sides now. There they stay. | עכשיו הלבן והצהוב בצדדים. שם הם נשארים. | שָם |
 | 75 | The centre that matches goes to the bottom, and stays there. | המרכז שמתאים עובר למטה, ונשאר שם. | שָם |
-| 76 | Look at the top centre: orange. | הסתכלו על המרכז העליון: בכתום. |  |
+| 76 | Look at the top centre, highlighted in pink. | הסתכלו על המרכז העליון: בוורוד. |  |
 | 77 | It has the colour of the front. | יש לו הצבע של הפאה הקדמית. | הצֶבע |
 | 78 | It has the colour of the back. After half round it has the colour of the front. | יש לו הצבע של הפאה האחורית. אחרי חצי סיבוב יהיה לו הצבע של הפאה הקדמית. | הצֶבע |
 | 79 | Now the star algorithm solves it. | עכשיו אלגוריתם הכוכב פותר אותו. |  |

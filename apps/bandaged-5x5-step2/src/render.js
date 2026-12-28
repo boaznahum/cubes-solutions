@@ -2,14 +2,16 @@
 // (tools/bandaged-5x5/real3d_guide.py; only the tiles stand out less, so that a white one keeps its black edge on a white page), drawn live with WebGL, so that turns look the same. (After apps/beginner-3x3/src/render.js.)
 // One hidden canvas draws for every cube on the page: a phone allows only a few WebGL canvases.
 import { CELLS, PLACE, SPIN } from './cube.js';
+import { PINK } from '../../shared/marks.js';
 
 const PLASTIC = { Y: '#ece22e', W: '#f1f1ee', B: '#4d9fe0', G: '#22a045', R: '#c01f35', O: '#f97a14' }, BODY = '#0a0a0b', GREY = [150, 149, 143];
-const MARK = { white: '#ffffff', red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
+const MARK = { white: '#ffffff', red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: PINK };
 export const C30 = Math.cos(Math.PI / 6), OUT = 4.6;               // the hidden faces float this far out
 const linear = c => { const v = c / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, body: BODY }).map(([k, h]) => [k, rgb(h).map(linear)])), FLAT = Object.fromEntries(Object.entries(MARK).map(([k, h]) => [k, rgb(h).map(c => c / 255)]));      // FLAT: without light
 /** A colour that doesn't matter now: mixed with grey, still to be recognized. */
 for (const [k, h] of Object.entries(PLASTIC)) LIN[k + 'pale'] = rgb(h).map((c, i) => linear(c * .3 + GREY[i] * .7));
+LIN.grey = GREY.map(linear);                                       // a square that nobody has entered yet
 
 const VERTEX = `#version 300 es
 in vec3 at, normal; uniform mat3 turn, spin; uniform vec3 place; uniform vec4 view; out vec3 N, P;
@@ -56,6 +58,7 @@ class Scene {
     this.el = document.createElement('canvas');
     const g = this.g = this.el.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
     if (!g) throw new Error('no WebGL');
+    this.el.addEventListener('webglcontextlost', () => document.dispatchEvent(new Event('picturelost')));
     const p = this.program = g.createProgram();
     for (const [t, s] of [[g.VERTEX_SHADER, VERTEX], [g.FRAGMENT_SHADER, PIXEL]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(x)); g.attachShader(p, x); }
     g.linkProgram(p); g.useProgram(p);
@@ -82,10 +85,10 @@ class Scene {
     g.uniform4f(this.u.view, 2 * s / w, 2 * s / h, 2 * ox / w - 1, 1 - 2 * oy / h);
   }
 }
-/** One for the whole page. A phone may take it away while the page is in the background: then a new one. Null: it has none (plain.js draws then). */
+/** One for the whole page. A phone may take it away while the page is in the background: then a new one. Null: it has none, or gives none at this moment (plain.js draws then). */
 export function scene() {
   if (shared === false || shared && !shared.g.isContextLost()) return shared || null;
-  try { shared = new Scene(); } catch { shared = false; }
+  const had = shared !== null; try { shared = new Scene(); } catch { if (!had) shared = false; return null; }
   return shared || null;
 }
 

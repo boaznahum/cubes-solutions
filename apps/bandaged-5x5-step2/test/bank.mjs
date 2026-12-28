@@ -19,14 +19,14 @@ const on6 = all => { let to = null; return all.filter(s => s.part === 6).every(s
   if (!s.sequence || s.lines.some(l => /^Part [12] /.test(l.text)) || (s.at ?? s.sequence.length - 1) < s.sequence.length - 1 || !to) return true;
   const end = orange(s)[0].place, good = pieceOf(end).includes(to) && pieceOf(end).every(q => s.after.colours[q] === s.after.colours[q[0] + '33']); to = null; return good;
 }); };
-// steps 3 and 4: during a case's moves the orange outline ends where the cyan one was, and is on the face of its colour (4: on yellow)
+// steps 3 and 4: during a case's moves the pink outline ends where the cyan one was, and is on the face of its colour (4: on yellow)
 const on34 = all => { let cyan; return all.filter(s => s.part > 2 && s.part < 5).every(s => {
   if (s.place.name && !s.tiles) cyan = s.marks.filter(m => m.colour === 'cyan').map(m => m.place).join();
   if (!s.tiles || (s.at !== undefined && s.at + 1 < s.sequence.length)) return true;
   const end = orange(s).map(m => m.place), c = s.after.colours;
   return end.join() === cyan && end.every(p => p.split(' ').every(q => c[q] === c[q[0] + '33']));
 }); };
-// the orange outline stays on one tile through the moves: it lies on a long tile before and after each of them, and at the end of a green case it is up
+// the pink outline stays on one tile through the moves: it lies on a long tile before and after each of them, and at the end of a green case it is up
 // no screen without a word or a turn
 const speaks = all => all.every(s => s.acts.length || s.tries?.length || s.turn.length);
 const follows = all => speaks(all) && on34(all) && on5(all) && on6(all) && all.filter(s => s.tile).every((s, i, l) => s.cube.look().includes(s.tile) && s.after.look().includes(orange(s)[0].place) && (l[i + 1] && s.at + 1 < s.sequence.length ? l[i + 1].tile === orange(s)[0].place : UP.includes(orange(s)[0].place) || !solves(s)));

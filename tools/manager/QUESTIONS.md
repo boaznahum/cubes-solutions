@@ -6,6 +6,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **The order (Boaz, 2026-12-27, 14:45 UTC: "answers first priority, then notifications, then questions, above all the pending"):** the pending one, then answers, then notifications, then questions, then tasks. Among the questions: first what stops a session, then small ones, then what needs a picture or a review. News of the same thing becomes one item; what is no longer true goes out.
 - **A message to Boaz ends with one short line: only the kinds that aren't empty, in the order of the priority, in bold on its own line, nothing more: "🔴 **5 questions, 2 tasks**", "🔴 **1 pending, 1 answer, 4 questions**"; nothing at all: "🔴 **Queue empty**".** (Boaz, 2026-12-27, 15:23 UTC: "we have too many categories, there is no space on the line"; before: all five, also with 0, and the sum.) An answer is what Boaz asked for, from me or from another session; a notification is news, also with something to look at; a question needs an answer of Boaz; **a task is something that only Boaz can do** (Boaz, 2026-12-27: "add to q my pending task, seems it is a new category"), like taking photos. A task comes last, because Boaz does it at a time of their own; it stays until it is done. Every item below says which it is. No question in it, no open question again.
 - **A question that was asked and has no answer yet is "pending"** (Boaz, 2026-12-27: "dont pop from queue", say that a question is pending). As long as one is pending, no other question is taken from the queue. The last line begins with it: "🔴 **1 pending, 1 notification, 2 questions**". The pending one stands below under "Pending", not in the numbered list.
+- **One numbered batch** (Boaz, 2026-12-28): the manager gives Boaz all questions of all cubes in one numbered list, Boaz answers them in one message, and each QA gets one message with its answers. It replaces "one question at a time" below; what is said there about "pending", "next" and tasks stays.
 - **"Next task" only shows a task; it never takes it out** (Boaz, 2026-12-27: "when I say next task, you don't remove it from queue"). It goes out only when Boaz has fulfilled it: Boaz says so, or the result is there (the photos came, the review is given). Until then it counts in the last line, and it is not "pending", so questions go on. "Next task" again: the one after it, and after the last the first again.
 - **Long or simple?** (Boaz, 27 December, 22:40 UTC: "if tasks are long then call them long-term tasks simple tasks are tasks"): only a simple thing of a few minutes is a task; a try of several steps on a real puzzle is long-term.
 - **Long-term tasks are not in the queue** (Boaz, 2026-12-27: "it's a long-term task. I don't want to add it to the queue"). A *task* is something Boaz does in a few minutes. A *long-term task* takes longer or has no hurry (review a guide, listen to videos): it stands in its own list below, isn't counted in the last line and never comes with "next". Only "next long task" shows the first of them, "long tasks" the list; it stays until it is done.
@@ -18,7 +19,12 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-Nothing.
+**[3x3 app] The review, part 3** (next, when you say "next"): 3. Six photos: #57, #60, #55, #62, #65, #69, #107, #7, #6. 4. Guided, with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79. Boaz, 07:45 UTC, on "My cubes": Back belongs at the top, all apps: #204, sent to the QAs. "good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134.
+
+Answered: (3x3 app review, part 2, 28 December, 07:55 UTC: "All work": 3x3 ticked on #188, #50, #42; #186 closed.)
+Answered: (3x3 app review, part 1, the first screen, 28 December, 06:05 UTC: "Okay, cool. All.": #39, #90, #97, #127, #135 ticked for the 3x3, #5 closed.)
+
+Answered: (rules to save the weekly limit, 28 December, 05:21 UTC: "yes, save the rules"; in HOW-TO, "To save the weekly limit".)
 
 Answered: ("All apps" issues, 23:05 UTC: "Yes merge": one issue for each wish. Done, 23:05 UTC.)
 
@@ -30,13 +36,24 @@ Before: (3x3 videos, #110: ordered from the 3x3 QA, English first, with the GAN,
 
 Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten minutes stay, no cube is paused, no level is changed. Then: "you can create a script that does it": `page_timer.sh` looks now, the manager only when something changed. Not asked again, only if Boaz brings it up.)
 
+**Batch of three, answered** (28 December, 05:43 UTC: "yes for all, but"): Polaris sign yes (to the Polaris QA), 2x2 part 3 yes (to the 2x2 QA); items 2 and 4 below are done.
+
+**[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Still to do, after the Skewb and bandaged 5x5 are finished:** the arrows of all other guides, purple.
+
 ## The queue: answers, notifications, questions, tasks
 
+1b. *Notification.* **[2x2 app]** (28 December, 07:31 UTC) #203 is fixed there too, 1.10 is live. About 1 cube in 10 now asks "Which one is yours?" (no centres).
+1c. *Notification.* **[Polaris app]** (28 December, 07:34 UTC) #203 was there too; 1.1 is live.
+1d. *Notification.* **[All apps]** (#156, 28 December, 08:38 UTC) The pink outline with white edges is live in all five apps, and #201, #180, #162 too. To look at, any time: the outline on an orange square. Nobody has listened to the new voice clips.
+1e. *Notification.* **[Skewb app]** (28 December, 09:24 UTC) Finished: 1.17 is live, ready for your review (the goal for today). Not tried on a real phone. The flashing outline is English only.
+2. *Answer.* **[2x2 videos]** (#167, #197, 28 December, 06:06 UTC) The new part 3 (simpler Step 2, 5:18, English) is ready; parts 1, 2 and 4 are unchanged. Nobody has heard the new voice from start to end. Question: are the four films good for YouTube? Links: page "Cube sessions", button "Videos" (2x2). Nothing goes to YouTube without Boaz.
+1a. *Notification.* **[Polaris app]** (#154, 28 December, 06:49 UTC) 1.0 is live, without "Under construction"; the QA writes again only if its long tests fail.
 1. *Notification.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
-2. *Question.* **[Polaris app]** (28 December, 03:35 UTC) 0.9 is live: all three steps, from a mixed cube to the solved one, English and Hebrew; also the cube entered by hand, without photos (#188). Tested by App and QA, not with a real Polaris in the hand. May the sign "Under construction" go? yes / no. Link: apps/polaris-cube/. With it, no hurry: the app has no voice until Boaz says that its words are good.
-3. *Question.* **[Void Cube, Void Cube Pyraminx, Star Square-1 guides]** (#119, #114, #118) Arrows that show where each piece goes, drawn on 20 December: publish them? yes / no. *With a picture of each, before and after* (branch claude/wizardly-heisenberg-rv6qki against main: `img/problem.svg`, `img/cheat-alg1.svg`, `img/cheat-cyc1.svg`). They still fit the pages of today: a trial merge gave one small conflict, in the Void Cube cheat sheet. The same branch has arrows for the 3x3 and the Skewb: out of date, both have new pictures. The Five Axis session that made them may be deleted; the branch must stay until this is answered.
-4. *Question.* **[2x2 videos]** (#167, #197, 19:33 UTC) The four English videos are ready, but part 3 (yellow corners in place) shows the old Step 2; the simpler one is live in guide and app since 20:11 UTC. Make that part again? yes / no. Until the answer nothing goes to YouTube. Other wishes for the videos can come with it; the links are on the page "Cube sessions", button "Videos". The answer goes to the 2x2 QA, which opens the Video session.
+3. *Question.* **[Polaris]** (small, 06:49 UTC) Two yes or no: (a) may search engines list the Polaris app (take "noindex" off)? (b) may "Under construction" go from the Polaris guide in the list of guides too? Answers go to the Polaris QA.
+3b. *Question.* **[All apps]** (small, #204, 07:48 UTC) "Choose a cube" has its Back below the list too: move it to the top as well? Yes or no, to every QA with #204.
+3c. *Question.* **[All apps]** (small, #202, 28 December, 09:39 UTC) In Hebrew, should the outline flash too? The 3x3 flashes in Hebrew, the Skewb stands still. Yes (flash) or no (still), the same for every app; to every QA with #202.
 5. *Question.* **[3x3 videos]** (#110, 17:02 UTC) All English videos are drawn again with Boaz's GAN: the full one, 25:19, and parts 1 to 7. Is the full video good for YouTube, or what should change? No hurry. The QA checked all parts in pictures (the voice is the same as before); nobody looked at the full video itself, only its parts, and nobody listened again. A shadow that flashed in part 3 is repaired. The Hebrew ones still show the old cube. Links: page "Cube sessions", button "Videos".
+5a. *Task.* (every two hours, your rule of 28 December) Type /clear in the manager chat; after it write "manager". The state is saved.
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
 
 ## Long-term tasks (not in the queue, not in the last line)

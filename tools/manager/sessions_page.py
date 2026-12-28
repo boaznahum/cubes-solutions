@@ -3,9 +3,9 @@
     python3 tools/manager/sessions_page.py OUT.html
 
 Change ROWS, OTHERS, OLD and TODO, run it (the time is written by itself; tools/manager/page_timer.sh wakes you), publish OUT.html again on the same artifact (its address is in the
-manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, nothing is left to do); blocked: work is left, but
-it can't go on before something else is there, most often a yes from Boaz; its text begins with "Blocked by ..." (Boaz, 2026-12-27:
-"don't say idle, say blocked"); you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
+manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, nothing is left to do); blocked (yellow, "Blocked by you"): work is left, but it can't go on without Boaz; held (blue, "Blocked by others", Boaz, 2026-12-28):
+it waits for another session. Both texts begin with "Blocked by ..." (Boaz, 2026-12-27: "don't say idle, say blocked");
+you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
 archived, "Archived": ended, its work and memory are pushed; it opens the chat, where Boaz deletes it (only Boaz can;
 Boaz, 2026-12-27); closed: no session is left. A page to review stands in TODO.
 A session blocked by Boaz has an entry in DO (Boaz, 2026-12-27: "It should be easier for me when I block on something to see what I
@@ -29,33 +29,33 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("archived", "Finished: guide, app 1.18 and the English videos, all with your GAN. Opens again after your word on the videos.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("wait", "#204 and #202 are live (3x3 1.23).", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("archived", "Finished: 1.18 is live and tested. You can enter a cube by hand, colour by colour, without photos.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
+        ("archived", "Finished: #204 and #202 are live (3x3 1.23).", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("archived", "Finished: your simpler Step 2 is live in guide and app, all 648 positions tried. Opens again after your word on the videos or the app.", "session_01YRgLpauPX3ran18DoU2AhC"),
+        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("archived", "Finished: 1.9 is live, with your simpler Step 2.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
-        ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("archived", "Finished: #204 and #202 are live (2x2 1.13).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
+        ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
+        ("archived", "Finished: app 1.17 is live, with #188 to #204. Opens again for your review.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("archived", "App 1.12 is live. Nothing in work.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
+        ("archived", "Finished: app 1.17 is live.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "App 0.8, the whole solution, is live and tested. The three clips have an English voice, the photos show only the cube. Now it waits for the app's page by hand, to test it.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "#204 is live (1.3); #202 next.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "0.8 is live: it guides you through all three steps, to the solved cube. Now: enter the cube by hand, without photos.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
+        ("wait", "#202 is live (Polaris 1.4).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("archived", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
+        ("work", "#204 is live (2.20); #202 next.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("archived", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
+        ("wait", "#202 is live (bandaged 2.21).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
@@ -70,12 +70,24 @@ OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
+    ("Shared code", "archived", "Finished: the pink outline is live in all five apps. Opens again for a new shared change.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("2x2 app", "27 December, 22:47.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
+    ("3x3 app", "27 December, 19:31.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
+    ("3x3 QA", "27 December, 19:33.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+    ("2x2 video", "27 December, 19:48.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+    ("Polaris app", "28 December, 05:36.", "session_01YRgLpaQUTXwZbFHiVovnL7"),
+    ("2x2 QA", "27 December, 22:49.", "session_01YRgLpauPX3ran18DoU2AhC"),
+    ("Polaris QA", "28 December, 05:41.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+    ("Skewb app", "27 December.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
+    ("Bandaged 5x5 app", "27 December.", "session_01YRgLpYUVFd5ExuJeF22k3a"),
+    ("Skewb QA", "27 December.", "session_01YRgLpYZcpupFi5uwpVvawu"),
+    ("Bandaged 5x5 QA", "27 December.", "session_01YRgLpbDZumUfWytRPKunMB"),
+    ("Shared code", "27 December.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
     ("Five Axis 3x3 QA", "27 December, 22:00. Opened by mistake.", "session_01YRgLpcAFkGe31RpmYMMguf"),
     ("Five Axis 3x3 guide", "27 December, 22:01. Opened by mistake.", "session_01YRgLpc9EjiEYaKdj7nb9Y3"),
     ("Polaris video", "27 December, 16:08. The pictures of the three clips.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
@@ -114,7 +126,11 @@ OLD = [
 
 # what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
 # "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
-DO = {}
+DO = {"session_01YRgLpZfixFfH9oCMXrSeAr": ("2x2 videos: are the four films good for YouTube?", "Watch part 3 (new, 5:18); parts 1, 2 and 4 are unchanged.",
+      ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
+
+# who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
+BY = {}
 
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json
@@ -129,24 +145,27 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
-    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.9, Polaris 0.8, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.23, 2x2 1.13, Polaris 1.4, Skewb 1.17, bandaged 2.21.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: one notification, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one notification, four questions, one task, and two waiting for your answer", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
-# model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
-# role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
-MODEL = {}                      # session id: another model than MODEL_ALL
-MODEL_ALL = "Opus 5.6"
-EFFORT = {"session_01YRgLpZpJtbXUmsGHgaaX4J": "medium", "session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium", "session_01YRgLpYm78de65kZ4M4DSwV": "medium", "session_01YRgLpbRkszsPoFGJZN8u3C": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
-EFFORT_ALL = "high"             # what Boaz saw in all of them, 2026-12-27, 16:01 UTC
+# model and effort level of every open session (Boaz, 2026-12-27). Never assumed (Boaz, 2026-12-28: "It should check, not assuming"):
+# each session writes its own in its role on the inbox branch (role.sh). For one that hasn't yet, MODEL and EFFORT hold what the
+# manager read with get_session; neither: the page says "not checked".
+MODEL = {sid: "Sonnet 5.6" for sid in ("session_01YRgLpYDGDf9wvbULmxCJH7", "session_01YRgLpbyTN3P1tJMoMyefgU", "session_01YRgLpYkPUD5tJtjWhxBHFq")}
+MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "session_01YRgLpZYNCYjDJ754N94ixx", "session_01YRgLpYLmA7DHmMTMGhkKq4",
+                                      "session_01YRgLpYm78de65kZ4M4DSwV")}                              # read on 2026-12-28, 05:26 UTC
+EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
 
+READ = "07:26"                                            # when MODEL and EFFORT were read, Boaz's time
+READ_AT = {"session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
 
 def levels():
     """session id: the level it wrote itself"""
     ref = "origin/claude/step2-video-inbox"
     subprocess.run(["git", "fetch", "-q", "origin", "claude/step2-video-inbox"], check=False)
-    roles = subprocess.run(["git", "grep", "-h", "-E", "^(title|session|effort): ", ref, "--", "roles/"], capture_output=True, text=True, check=True).stdout
+    roles = subprocess.run(["git", "grep", "-h", "-E", "^(title|session|effort|model): ", ref, "--", "roles/", "runs/"], capture_output=True, text=True, check=True).stdout
     found, sid = {}, ""
     for line in roles.splitlines():
         key, _, value = line.partition(": ")
@@ -155,45 +174,59 @@ def levels():
         elif key == "session":
             sid = f"session_{value.strip()}"
         elif sid:
-            found[sid] = value.strip()
+            found.setdefault(sid, {})[key] = value.strip()
     return found
 
 
-LEVELS = levels()
+SELF = levels()
+
+
+def named(model):
+    """claude-sonnet-5-6 -> Sonnet 5.6"""
+    name, *version = model.removeprefix("claude-").split("-")
+    return f"{name.capitalize()} {'.'.join(version)}"
 
 
 def runs_on(state, sid):
     if not sid or state in ("archived", "closed"):
         return ""
-    return f"{MODEL.get(sid, MODEL_ALL)}, {LEVELS.get(sid) or EFFORT.get(sid, EFFORT_ALL)}"
+    own = SELF.get(sid, {})
+    model = named(own["model"]) if "model" in own else MODEL.get(sid, "model not checked")
+    typed = ("model" not in own and sid in MODEL) or ("effort" not in own and sid in EFFORT)      # a reading, not the session's own record
+    return f"{model}, {own.get('effort') or EFFORT.get(sid, 'effort not checked')}" + (f" (read {READ_AT.get(sid, READ)})" if typed else "")
 
 
-WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked", "you": "For you", "archived": "Archived", "closed": "Closed"}
+WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked by you", "held": "Blocked by others", "you": "For you", "archived": "Archived", "closed": "Closed"}
 ROLES = ("QA", "Guide", "App", "Video")
 e = html.escape
 
 
+def word(state, sid):
+    assert state != "held" or sid in BY, f"{sid}: held, so BY must say by whom"
+    return f"Blocked by {BY[sid]}" if state == "held" else WORD[state]
+
+
 def sticker(role, cube, state, text, sid, url=""):
     on = runs_on(state, sid)
-    inner = f"<b>{role}</b><span>{WORD[state]}</span>" + (f"<small>{e(on)}</small>" if on else "")
+    inner = f"<b>{role}</b><span>{word(state, sid)}</span>" + (f"<small>{e(on)}</small>" if on else "")
     if sid in DO and state == "blocked":
-        return f'<a class="s {state}" href="#do-{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, see what you can do">{inner}</a>'
-    return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, open the chat">{inner}</a>'
+        return f'<a class="s {state}" href="#do-{sid}" data-sid="{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, see what you can do">{inner}</a>'
+    return (f'<a class="s {state}" data-sid="{sid}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {word(state, sid)}, open the chat">{inner}</a>'
             if sid else f'<div class="s {state}">{inner}</div>')
 
 
 def row(name, state, text, sid, url=""):
     assert sid or state != "you", f"{name}: a 'For you' needs its chat"
     assert sid or state != "archived", f"{name}: an 'Archived' needs its chat"
-    assert state != "blocked" or "your" not in text or sid in DO, f"{name}: blocked by Boaz, so DO must say what Boaz can do"
+    assert state != "blocked" or sid in DO, f"{name}: blocked by Boaz, so DO must say what Boaz can do"
     todo = sid in DO and state == "blocked"
     tag = (f'<a class="tag {state}" href="#do-{sid}">What you can do</a>' if todo
            else f'<a class="tag {state}" href="{CHAT}{sid}" aria-label="{WORD[state]}: open the chat of {e(name)}">{WORD[state]}</a>' if state in ("you", "archived")
-           else f'<span class="tag {state}">{WORD[state]}</span>')
+           else f'<span class="tag {state}">{word(state, sid)}</span>')
     chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid and state not in ("you", "archived") else ""
     what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
     on = f'<p class="on">{e(runs_on(state, sid))}</p>' if runs_on(state, sid) else ""
-    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{on}{chat}</li>'
+    return f'<li data-sid="{sid}">{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{on}{chat}</li>'
 
 
 # "Refresh" (Boaz, 2026-12-27: "add to the session page a refresh button"): a comment for the manager, which wakes its session.
@@ -231,6 +264,33 @@ button.addEventListener('click', async () => {
 }"""
 
 
+# the rows that the QA sessions write themselves (tools/manager/row.py), so that the manager is not woken for them (Boaz,
+# 2026-12-28): the database of the artifact, collection "rows". The newest of each session is shown, when it is newer
+# than the page. Their text is set as text, never as markup. The artifact declares {"comments": {}, "db": {}}.
+LIVE = """(async () => {
+const db = await window.claude?.use('db');
+if (!db) return;
+const made = Number(document.getElementById('refresh').dataset.made);
+const words = { work: 'Working', wait: 'Idle', held: 'Blocked by others' };
+db.collection('rows').orderBy('at', 'desc').limit(300).onSnapshot(snap => {
+  const newest = new Map();
+  for (const doc of snap.docs) { const r = doc.data(); if (r.at > made && words[r.state] && !newest.has(r.sid)) newest.set(r.sid, r); }
+  for (const [sid, r] of newest) {
+    const word = r.state === 'held' && r.by ? 'Blocked by ' + String(r.by) : words[r.state];
+    for (const box of document.querySelectorAll('[data-sid="' + CSS.escape(sid) + '"]')) {
+      if (box.classList.contains('s')) { box.className = 's ' + r.state; box.querySelector('span').textContent = word; box.removeAttribute('aria-label'); }
+      else {
+        const tag = box.querySelector('.tag'), p = box.querySelector('p');
+        tag.className = 'tag ' + r.state; tag.textContent = word;
+        if (p.firstChild?.nodeType === 3) p.firstChild.textContent = String(r.text); else p.prepend(String(r.text));
+      }
+    }
+  }
+  if (newest.size) document.getElementById('live').textContent = ' Rows changed since then: ' + newest.size + '; the counts above are from before.';
+});
+})();"""
+
+
 # a link inside the page: some viewers of the artifact don't follow "#..." by themselves
 JUMP = """for (const link of document.querySelectorAll('a[href^="#"]')) link.addEventListener('click', event => {
   event.preventDefault(); document.getElementById(link.getAttribute('href').slice(1)).scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -265,7 +325,7 @@ def page(links, use=None):
     board = "".join(f"<h3>{e(c)}</h3><div class='four'>{''.join(sticker(r, c, *cell) for r, cell in zip(ROLES, cells))}</div>"
                     for c, cells in ROWS.items())
     # the manager above all (Boaz, 2026-12-27)
-    board = f"<h3>All cubes</h3><div class='four'>{sticker('Manager', 'All cubes', *OTHERS[0][1:])}</div>" + board
+    board = f"<h3>All cubes</h3><div class='four'>{sticker('Manager', 'All cubes', *OTHERS[0][1:])}{''.join(sticker('Infra', 'All cubes', *o[1:]) for o in OTHERS if o[0] == 'Shared code')}</div>" + board
     # the two machines that draw the videos (Boaz, 2026-12-27: "also the status of the two hardware")
     machines = {"Home computer": "Home", "Google (reserve)": "Google"}
     board += f"<h3>Hardware</h3><div class='four'>{''.join(sticker(machines[o[0]], 'Hardware', *o[1:]) for o in OTHERS if o[0] in machines)}</div>"
@@ -284,7 +344,7 @@ def page(links, use=None):
     is_are = lambda k: f"{k} {'is' if k == 1 else 'are'}"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Cube sessions</title>
-<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, blocked, idle, for you, archived, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
+<meta name="claude:search" content="Status board of the sessions that work on the cube guides, apps and videos. A black board of coloured stickers shows one row per cube and one sticker per session: working, blocked by you, blocked by others, idle, for you, archived, or closed. Below it, what each session does now, with a link to its chat, and a to-do list.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -302,7 +362,7 @@ h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{ma
 .four{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}}
 .s{{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 10px;border-radius:9px;text-decoration:none;line-height:1.25;font-size:14px}}
 .s b{{font-size:17px}}.s small{{font-size:13px;margin-top:3px}}main li p.on{{font-size:14px;color:var(--ink)}}
-.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ff8000;color:#161616}}.blocked{{background:#ffd500;color:#161616}}.closed{{background:#3a3a3e;color:#d6d6d1}}.archived{{background:#a6a6aa;color:#161616}}
+.work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ff8000;color:#161616}}.blocked{{background:#ffd500;color:#161616}}.held{{background:#0a63d8;color:#fff}}.closed{{background:#3a3a3e;color:#d6d6d1}}.archived{{background:#a6a6aa;color:#161616}}
 a:focus-visible{{outline:3px solid #4d94ff;outline-offset:2px}}
 .todo{{background:#c01a34;color:#fff;padding:26px 0 30px}}.todo a{{color:#fff}}
 .key{{margin-bottom:14px;color:var(--soft)}}
@@ -323,15 +383,16 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 .old,.top{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 .usage{{padding:32px 0 8px}}.usage p{{color:var(--soft);margin:0 0 14px;max-width:65ch}}.usage li{{display:grid;grid-template-columns:minmax(0,1fr) auto 3.5rem;gap:2px 12px;align-items:baseline;padding:10px 0}}.usage li span{{text-align:right}}.usage li i{{grid-column:1/-1;height:12px;border-radius:4px;background:#0046ad}}.usage li p{{grid-column:1/-1;margin:2px 0 0;font-size:14px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks when you press Refresh, or when a session is finished.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
-<p class="wrap key">The last line of a sticker: model and effort level. New sessions start on {MODEL_ALL}, medium; only the manager is on high.</p>
+<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked by you, {is_are(n['held'])} blocked by others, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks when you press Refresh, or when a session is finished.<span id="live"></span></p><p><b>Blocked by you</b> (yellow): the session can't go on without you; tap it and you see what to do. <b>Blocked by others</b> (blue): it waits for another session, and there is nothing for you to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<p class="wrap key">The last line of a sticker: model and effort level. It is read from each session, not assumed.</p>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
 <div class="videos" id="videos"><div class="wrap"><h2>All videos</h2><div class="films">{videos}</div><p class="gos"><a class="chip" href="{links["all videos"]}">The folder with everything, in Drive</a></p></div></div>
 {usage_map(use)}
 <main>{lists}</main>
 <script>{REFRESH}
-{JUMP}</script>
+{JUMP}
+{LIVE}</script>
 </body></html>
 """
 

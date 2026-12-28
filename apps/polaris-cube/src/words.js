@@ -3,7 +3,7 @@ import { M, he } from './he.js';
 export const page = { lang: 'en' };
 const MOVE = { 'Right down': 'ימין למטה', 'Right up': 'ימין למעלה', 'Left down': 'שמאל למטה', 'Left up': 'שמאל למעלה' };
 const UI = {
-  'Polaris Cube': 'פולאריס קיוב', 'Under construction': 'בבנייה', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Back': 'חזרה',
+  'Polaris Cube': 'פולאריס קיוב', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Back': 'חזרה',
   'The app shows you each move.': 'האפליקציה מראה לכם כל מהלך.',
   'Free, nothing to install, no sign-up. This is a plain web page on GitHub, and everyone can read': 'בחינם, בלי התקנה ובלי הרשמה. זה דף אינטרנט פשוט ב-GitHub, וכל אחד יכול לקרוא', 'its code': 'את הקוד שלו',
   'Scramble': 'ערבוב', 'Ready one': 'קובייה מוכנה', 'Turn it': 'לשחק', 'Scramble a cube': 'לערבב קובייה', 'Choose a ready cube': 'לבחור קובייה מוכנה', 'Turn a live cube': 'לסובב קובייה חיה', 'My cubes': 'הקוביות שלי',
@@ -31,7 +31,7 @@ const UI = {
   'Turn': 'סיבוב', 'Twist': 'פיתול', ': half the puzzle': ': חצי מהפאזל', ': one corner': ': פינה אחת', 'The Polaris Cube. Tap a corner to choose it.': 'הפולאריס קיוב. לחצו על פינה כדי לבחור אותה.', 'Turn the whole cube to the left': 'לסובב את כל הקובייה שמאלה', 'Turn the whole cube to the right': 'לסובב את כל הקובייה ימינה',
   'Half the puzzle moves, the rest stays': 'חצי מהפאזל זז, השאר נשאר', 'One corner moves, the rest stays': 'פינה אחת זזה, השאר נשאר', 'Turn anticlockwise': 'לסובב נגד כיוון השעון', 'Turn clockwise': 'לסובב עם כיוון השעון', 'Twist anticlockwise': 'לפתל נגד כיוון השעון', 'Twist clockwise': 'לפתל עם כיוון השעון',
   // the cube by hand
-  'By hand': 'ידנית', 'Enter your cube by hand': 'להזין את הקובייה ידנית', 'The cube you entered': 'הקובייה שהזנתם', 'Is this your cube?': 'זאת הקובייה שלכם?', 'As you hold it now: the front, the top and the right.': 'כמו שאתם מחזיקים אותה עכשיו: מקדימה, מלמעלה ומימין.', 'The other three sides: upside down, the left side in front.': 'שלוש הפאות האחרות: הפוכה, והפאה השמאלית מקדימה.', 'Your cube, from the front, the top and the right': 'הקובייה שלכם, מקדימה, מלמעלה ומימין', 'Your cube upside down, the left side in front': 'הקובייה שלכם הפוכה, הפאה השמאלית מקדימה', 'No, change it': 'לא, לתקן', 'Yes, start': 'כן, להתחיל', 'white': 'לבן', 'yellow': 'צהוב', 'orange': 'כתום', 'red': 'אדום', 'green': 'ירוק', 'blue': 'כחול',
+  'By hand': 'ידנית', 'Enter your cube by hand': 'להזין את הקובייה ידנית', 'The cube you entered': 'הקובייה שהזנתם', 'Is this your cube?': 'זאת הקובייה שלכם?', 'As you hold it now: the front, the top and the right.': 'כמו שאתם מחזיקים אותה עכשיו: מקדימה, מלמעלה ומימין.', 'The other three sides: upside down, the left side in front.': 'שלוש הפאות האחרות: הפוכה, והפאה השמאלית מקדימה.', 'Your cube, from the front, the top and the right': 'הקובייה שלכם, מקדימה, מלמעלה ומימין', 'Your cube upside down, the left side in front': 'הקובייה שלכם הפוכה, הפאה השמאלית מקדימה', 'No, change it': 'לא, לתקן', 'No, another one': 'לא, אחרת', 'Yes, start': 'כן, להתחיל', 'white': 'לבן', 'yellow': 'צהוב', 'orange': 'כתום', 'red': 'אדום', 'green': 'ירוק', 'blue': 'כחול',
   'Hold your cube any way you like. This is the side in front.': 'החזיקו את הקובייה איך שנוח לכם. זאת הפאה הקדמית.', 'Turn the whole cube to the left: the side on the right comes to the front.': 'סובבו את כל הקובייה שמאלה: הפאה הימנית עוברת קדימה.', 'Tilt the whole cube towards you: the top comes to the front.': 'הטו את כל הקובייה אליכם: הפאה העליונה עוברת קדימה.', 'Tilt it towards you twice more: the back comes to the front.': 'הטו אותה אליכם עוד פעמיים: הפאה האחורית עוברת קדימה.',
   'These pieces are never together like this. Look at them again.': 'החלקים האלה אף פעם לא ביחד ככה. בדקו אותם שוב.',
   ...MOVE,
@@ -64,3 +64,9 @@ export function turnPage(lang, doc = document) {
   for (let n; (n = walk.nextNode());) { if (n.parentElement.closest('script, [data-own]')) continue; if (!first.has(n)) first.set(n, n.data); const t = first.get(n), key = t.trim(); if (UI[key]) n.data = t.replace(key, () => T(key)); }
   for (const e of doc.querySelectorAll('[aria-label]')) { if (!first.has(e)) first.set(e, e.getAttribute('aria-label')); e.setAttribute('aria-label', T(first.get(e))); }
 }
+
+/** "Enter your cube" in the words of the Polaris: apps/shared/byhand.js says "squares", here they are stars, leaves and corners (#201). */
+export const FIELD = {
+  en: { first: 'Tap a colour, then its fields.', more: n => (n === 1 ? '1 field to go.' : `${n} fields to go.`), good: 'All fields are there, and they fit.', square: (n, c) => `Field ${n}: ${c}` },
+  he: { first: 'לחצו על צבע, ואחר כך על השדות שלו.', more: n => (n === 1 ? 'נשאר שדה אחד.' : `נשארו ${n} שדות.`), good: 'כל השדות מלאים, והכול מתאים.', empty: 'ריק', square: (n, c) => `שדה ${n}: ${c}`, small: (n, k, all) => `פאה ${n}: ${k} מתוך ${all} מלאים` },
+};

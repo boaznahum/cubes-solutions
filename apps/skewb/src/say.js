@@ -8,7 +8,7 @@ export const names = piece => [...piece].sort((a, b) => ORDER.indexOf(a) - ORDER
 
 // Every sentence is one of a limited number, so that each can be a sound file.
 export const SAY = {
-  cube: { photos: 'This is your Skewb.', bank: 'This is the Skewb you chose.', scramble: 'This is the scrambled Skewb.' },
+  cube: { photos: 'This is your Skewb.', hand: 'This is your Skewb.', bank: 'This is the Skewb you chose.', scramble: 'This is the scrambled Skewb.' },
   facing: (down, front) => `Hold it with the ${down} centre at the bottom and the ${front} centre in front.`,
   from: { white: 'The white face is done already. We start from there.', yellow: 'All the corners are done already. We start with the centres.', top: 'The corners and the yellow centre are done already. We start from there.' },      // only Advanced
   plan: 'We solve it in four steps: first the corners, then the centres.',
@@ -30,9 +30,9 @@ export const SAY = {
   moves: 'Now do the moves.',
   same: 'You know these moves.',
   // step 1
-  any: names => `We can take any white corner. This one: ${list(names)}. It has an orange outline.`,
-  now: names => `Now the ${list(names)} corner, with the orange outline.`,
-  place: 'Its place is at the bottom, front right: cyan.',
+  any: names => `We can take any white corner. This one, highlighted in pink, is ${list(names)}.`,
+  now: names => `Now the ${list(names)} corner, highlighted in pink.`,
+  place: 'Its place, highlighted in cyan, is at the bottom, front right.',
   left: 'The corner that is done goes to the bottom front left. The next empty place comes to the front right.',
   too: 'The corner after it is done too.',
   finds: colour => `The corner that goes there has white and ${colour}, the front colour of the corner beside it.`,
@@ -45,13 +45,13 @@ export const SAY = {
   // step 2
   many: 'Look at the four top corners. How many show yellow on top?',
   up: { 0: 'None shows yellow on top.', 2: 'Two show yellow on top.' },
-  pair: 'Two corners beside each other show yellow on the same side: orange. That side must be on the right.',
-  twisted: 'One of the other two must be at the top front right, and its yellow must face the front: orange.',
+  pair: 'The two corners highlighted in pink show yellow on the same side. That side must be on the right.',
+  twisted: 'One of the other two, highlighted in pink, must be at the top front right, and its yellow must face the front.',
   sledge: { first: 'These four moves are called the sledgehammer.', again: 'Do the sledgehammer.' },
   none: 'Now none shows yellow on top. That is the next case.',
   all: 'All four show yellow on top.',
   // steps 3 and 4
-  here: 'The yellow centre is here: orange.',
+  here: 'The yellow centre, highlighted in pink, is here.',
   toBack: 'It must be at the back.',
   star: 'Do the sledgehammer, turn half round, and do the sledgehammer again. This is the star algorithm.',
   starAgain: 'Do the star algorithm.',
@@ -60,12 +60,12 @@ export const SAY = {
   second: 'And the sledgehammer again.',
   onTop: 'The yellow centre is on top.',
   match: 'A centre matches when it has the colour of the corners round it. Look at the four side centres.',
-  fits: { 0: 'None matches.', 1: 'One matches: orange.' },
+  fits: { 0: 'None matches.', 1: 'One matches, highlighted in pink.' },
   once: 'We do the star algorithm once, and then one matches.',
   right: 'It must be on the right.',
   rest: 'White and yellow are at the sides now. There they stay.',
   down: 'The centre that matches goes to the bottom, and stays there.',
-  look: 'Look at the top centre: orange.',
+  look: 'Look at the top centre, highlighted in pink.',
   front: 'It has the colour of the front.',
   behind: 'It has the colour of the back. After half round it has the colour of the front.',
   last: 'Now the star algorithm solves it.',

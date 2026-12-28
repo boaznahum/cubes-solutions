@@ -18,7 +18,7 @@ import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
-import { SIDES, TURNS, possible, upTo } from './hand.js';
+import { SIDES, TURNS, check as sound, cubes as canBe, heldNow, WORDS as HAND_WORDS, upTo } from './hand.js';
 
 const $ = id => document.getElementById(id), KEEP = '2x2', SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
 $('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => behindMenu(on, left) });
@@ -109,23 +109,30 @@ async function look() {
 /** The photos fit more than one cube: the reader chooses, the app never does (Boaz, issue 58). No face has a name on a 2x2, so one of the reader's own photos says how to hold it: every cube here has that face in front, as it was taken.
  *  Up to four cubes: all of them, whole. More: first what the top can be, then the right side too, held the same all the time, until so few are left. */
 const LOOKS = ['UF', 'UFR'];
-const fitting = none({ screen: name => screen(name), hold: () => T('the face of your photo in front, just as in the photo'), fresh: () => newPhotos() });
+let byHandNow = false;
+const fitting = none({ screen: name => screen(name), hold: () => T(byHandNow ? 'the side beside the question in front, just as you entered it' : 'the face of your photo in front, just as in the photo'), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return byHandNow ? HAND_WORDS.en : {}; }, get he() { return byHandNow ? HAND_WORDS.he : {}; } } });
 /** The face in a photo, cut out as it was taken. */
 let cut = null;                                                    // the photo it is from
 function cutOut(p, c = $('whichPhoto')) {
-  cut = p; const g = c.getContext('2d'), [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
+  cut = p; const g = c.getContext('2d'); if (p.side) {      // a side that was entered by hand: its four squares, as they were entered
+    c.width = c.height = 240; g.fillStyle = '#15171a'; g.beginPath(); g.roundRect(0, 0, 240, 240, 26); g.fill();
+    p.side.forEach((k, i) => { g.fillStyle = COLOURS[k][0]; g.beginPath(); g.roundRect(12 + i % 2 * 111, 12 + (i >> 1) * 111, 105, 105, 14); g.fill(); }); return;
+  }
+  const [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
   c.width = c.height = 240; g.drawImage(p.small, mid(x) - wide / 2, mid(y) - wide / 2, wide, wide, 0, 0, 240, 240);
 }
 // "None of these" speaks of the photo: so it is there too
-$('whichNone').addEventListener('click', () => { const c = document.createElement('canvas'); c.className = 'facePhoto'; cutOut(cut, c); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('The face in your photo')); $('none').querySelector('h2').after(c); });
-function which(cubes, hard, front) {
-  const all = cubes.map((c, i) => ({ c, hard: hard[i], note: {} })), photosAgain = () => screen('photos');
+$('whichNone').addEventListener('click', () => { const c = document.createElement('canvas'); c.className = 'facePhoto'; cutOut(cut, c); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T(byHandNow ? 'The side as you entered it' : 'The face in your photo')); $('none').querySelector('h2').after(c); });
+/** sides: the cube was entered by hand, its sides held any way round (#203): the way back is to there, and the side stands in place of the photo. */
+function which(cubes, hard, front, sides = null) {
+  byHandNow = !!sides; document.documentElement.lang += '';      // the words of the question are written anew when the language is set (shared/none.js)
+  const all = cubes.map((c, i) => ({ c, hard: hard[i], note: {} })), photosAgain = sides ? enter : () => screen('photos');
   const ask = (left, n, back) => {
-    if (left.length === 1) return check(left[0].c, left[0].hard, [], back, left[0].note);
+    if (left.length === 1) return check(left[0].c, left[0].hard, [], back, left[0].note, !!sides);
     const few = left.length < 5 || n >= LOOKS.length, seen = few ? 'UFRLBD' : LOOKS[n], looks = new Map();
     for (const o of left) { const k = CELLS.filter(id => seen.includes(id[0])).map(id => o.c.colours[id]).join(''); looks.has(k) ? looks.get(k).of.push(o) : looks.set(k, { c: o.c, of: [o] }); }
     if (looks.size === 1) return ask(left, n + 1, back);
-    screen('which'); cutOut(photos[front.photo]); $('whichHold').textContent = T(n ? 'Hold it as before, with this face in front. Which one is yours?' : 'Hold the cube with this face in front, just as in your photo. Which one is yours?') + (front.clear === 'yes' ? '' : ' ' + T(front.clear === 'half' ? 'This face looks the same when you turn it. If none fits, turn the cube half round.' : 'You can hold this face in more than one way. If none fits, turn the cube until it looks like the photo again.'));
+    screen('which'); cutOut(sides ? { side: sides[front.photo] } : photos[front.photo]); $('whichPhoto').setAttribute('aria-label', T(sides ? 'The side as you entered it' : 'The face in your photo')); $('whichHold').textContent = T(n ? 'Hold it as before, with this face in front. Which one is yours?' : sides ? 'Hold the cube with this side in front, just as you entered it. Which one is yours?' : 'Hold the cube with this face in front, just as in your photo. Which one is yours?') + (front.clear === 'yes' ? '' : ' ' + T(front.clear === 'half' ? 'This face looks the same when you turn it. If none fits, turn the cube half round.' : sides ? 'You can hold this side in more than one way. If none fits, turn the cube until it looks like this again.' : 'You can hold this face in more than one way. If none fits, turn the cube until it looks like the photo again.'));
     const box = $('cubes'), across = looks.size < 5 ? 2 : looks.size > 9 ? 4 : 3; box.style.setProperty('--n', across); box.style.setProperty('--rows', Math.ceil(looks.size / across)); box.style.setProperty('--high', few ? 1.02 : 1.12);
     box.replaceChildren(...[...looks.values()].map(({ of }, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = few ? 'cube' : ''; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(e); b.onclick = () => ask(of, n + 1, () => ask(left, n, back)); return b; })); $('whichBack').onclick = back;
     const draw = () => [...looks.values()].forEach(({ c }, i) => { const d = new Drawing(box.children[i].firstChild, !few); if (!few) d.matters = (_, __, id) => seen.includes(id[0]); d.show(c); }); draw(); if (fitting()) draw();
@@ -166,7 +173,7 @@ const checkAt = () => 'check=' + packed(cube) + (entered ? '.hand' + heldFor : '
 function checked() {
   const r = legal(cube.colours), marks = r.ok ? unsure : moved.length ? moved : r.squares, stickers = !r.ok && !r.unsolvable && !r.count;
   view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
-  $('warn').textContent = T(stickers ? "The stickers with an orange frame seem to be in wrong places. Like this, the cube can't be solved. Is one of them different on your cube? Tap it." : r.ok ? (unsure.length ? 'The squares with an orange frame were hard to read. Compare them well.' : '') : `${r.why}${r.unsolvable ? '' : ' Compare, and tap the wrong squares.'}`) + (fresh && !r.ok ? ' ' + T('Are several squares different? The light may be the reason: take the photos again, all in the same light.') : '');
+  $('warn').textContent = T(stickers ? "The stickers with a pink frame seem to be in wrong places. Like this, the cube can't be solved. Is one of them different on your cube? Tap it." : r.ok ? (unsure.length ? 'The squares with a pink frame were hard to read. Compare them well.' : '') : `${r.why}${r.unsolvable ? '' : ' Compare, and tap the wrong squares.'}`) + (fresh && !r.ok ? ' ' + T('Are several squares different? The light may be the reason: take the photos again, all in the same light.') : '');
   $('check').classList.toggle('long', !!r.unsolvable && !picked);      // much to read and nothing to tap: all on one screen
   $('yes').disabled = $('save').disabled = !r.ok;
   $('save').querySelector('svg').toggleAttribute('hidden', !saved); $('save').setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); $('save').title = saved ? T('Change the name') : '';
@@ -192,14 +199,17 @@ $('save').onclick = () => {
 // ---- or entered by hand, colour by colour (#189). What is there is kept until the guiding starts with it; it is in the address too, for a browser that keeps nothing.
 const HAND = KEEP + '-hand', COLOURS = Object.fromEntries(Object.entries({ W: '#fff', Y: '#ffd800', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }).map(([k, v]) => [k, [v, NAMES[k]]]));
 const heldAs = (c, side) => new Cube(c).turn(upTo(side)), handView = new Map();
-const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 4, sides: SIDES, check: possible, T, leave: () => screen('photos'),
+const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 4, sides: SIDES, check: sound, T, leave: () => screen('photos'),
   draw(el, c, side, wrong, turn) {      // small, without the hidden faces: each side is on the page anyway
     if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el), on = Object.fromEntries(CELLS.map(id => [id, c[id] || 'grey'])), at = heldAs(on, side), marks = heldAs(Object.fromEntries(CELLS.map(id => [id, wrong.includes(id)])), side).colours, ids = CELLS.filter(id => marks[id] && 'UFR'.includes(id[0])), m = ids.length ? [{ ids, colour: 'orange' }] : [];
     d.stop(); if (turn) d.play(heldAs(on, side - 1), TURNS[side][0], []).then(done => done && d.show(at, m)); else d.show(at, m);
   },
   keep: k => { write(HAND, { ...k, time: Date.now() }); address('hand=' + CELLS.map(id => k.c[id] || '-').join('') + k.side); },
-  done: (c, side) => { heldFor = side; check(heldAs(c, side), [], [], enter, null, true); } });
-/** A colour put right on "Is this your cube?" is put right in what was entered too: "Back" shows it, and "Undo" there takes it back. heldFor: the side for which the cube is held on that page. */
+  done: (c, side) => {
+    const { cubes: all, front } = canBe(c); if (all.length === 1) { heldFor = side; return check(heldNow(c, side), [], [], enter, null, true); }
+    heldFor = front.photo; which(all, all.map(() => []), front, SIDES.map(s => s.cells.map(([id]) => c[id])))();
+  } });
+/** A colour put right on "Is this your cube?" is put right in what was entered too, and sides that were held some other way round are turned there: "Back" shows it, and "Undo" there takes it back. heldFor: the side for which the cube is held on that page. */
 let heldFor = 0;
 function follow() {
   const from = heldAs(Object.fromEntries(CELLS.map(id => [id, id])), heldFor).colours, c = Object.fromEntries(CELLS.map(id => [from[id], cube.colours[id]])), old = read(HAND), other = CELLS.filter(id => old?.c?.[id] !== c[id]); if (!other.length) return;
@@ -415,6 +425,9 @@ function free() { paused = false; release(); }
 let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};                                                       // the menu is open: Pause, and it goes on after it, but not when the reader had pressed Pause before. left: they went to the guide, so it stays on Pause
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
+/** The outline that a sentence names flashes until the sentence is over: pink for a piece, cyan for its place (#202). The languages in which it does: Hebrew keeps its words for now, and stands still (Boaz, 2026-12-28). */
+const FLASHES = { en: true, he: false }, namedIn = t => (FLASHES[words.lang] && { pink: 'orange', cyan: 'cyan' }[/highlighted in (pink|cyan)/.exec(t)?.[1]]) || null;
+
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false, seen = true) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step; seen = false: the next turn begins at once, so the cube before it is not drawn, nobody would see it (the same while >> runs)
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
@@ -422,6 +435,7 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
   const speak = async t => { while (true) { await gate; if (!on()) return false; if (leaving) return true; if (rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush && !leaving) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !rush && !leaving; t += 50 * tempo()) { await gate; if (!on()) return false; await pause(50); } await gate; return on(); };
+  const flashing = async (text, marks, saying) => { const colour = namedIn(text); if (!colour || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; saying.then(() => { over = true; }); return drawing.flash(cube, marks, colour, () => over || leaving || rush, () => paused); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
@@ -431,12 +445,13 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
-      const [said, there] = await Promise.all([speak(a.say), wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)))]);
+      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else if (typeof a === 'string' || a.say) {
-      if (a.arrows) drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow);      // nobody waits for them; they stay until the first turn
-      if (!(await speak(a.say || a))) return;
+      const t = a.say || a, grown = a.arrows && drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow), saying = speak(t);      // nobody waits for the arrows; they stay until the first turn
+      if (drawn.some(m => m.colour === namedIn(t))) { await grown; if (!on() || !(await flashing(t, drawn, saying))) return; }      // the outline that it names is there already
+      if (!(await saying)) return;
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
     if (!a.move) continue;
