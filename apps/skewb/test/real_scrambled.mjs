@@ -22,6 +22,6 @@ for (let k = 0; k < N; k++) {
   const order = Object.keys(SEEN).map(c => [k ? r() : 0, c]).sort((a, b) => a[0] - b[0]).map(x => x[1]), x = assemble(order.map(c => readFace(img[c], beside(SEEN[c].slice(1))))), at = x.error ? -1 : x.cubes.findIndex(fits);
   if (at >= 0) { right++; if (x.cubes.length > 1) more++; if (x.unsures[at].length) frames++; if (!legal(x.cubes[at].colours).ok) other['cannot be'] = 1; if (!k) console.log('the Skewb:', CELLS.map(id => x.cubes[at].colours[id]).join('')); } else { const t = x.error || 'another Skewb'; other[t] = (other[t] || 0) + 1; }
 }
-console.log(right === N ? 'ok   ' : 'WRONG', `with the four dots, ${N} orders: the Skewb that a person sees ${right}, of them among several ${more}, with orange frames ${frames}`, other); if (right < N) bad++;
+console.log(right === N ? 'ok   ' : 'WRONG', `with the four dots, ${N} orders: the Skewb that a person sees ${right}, of them among several ${more}, with pink frames ${frames}`, other); if (right < N) bad++;
 process.exit(bad ? 1 : 0);
 }

@@ -29,6 +29,9 @@ field() { sed -n "s/^$1: //p" <<< "$role"; }
 ids() { git grep -l '^state: ' "$ref" -- roles/ | sed -n 's/^.*:roles\/\([^/]*\)\.md$/\1/p'; }
 load() { role=$(git show "$ref:roles/$1.md" 2>/dev/null) && [ -n "$role" ]; }
 norm() { tr 'A-Z _' 'a-z--' <<< "$*" | sed 's/^the-//; s/^budget-\|^5x5-\|^bandaged-5x5-/bandaged-/; s/^hardware$/hw/; s/^cube-infra$/infra/; s/^cube-manager$/manager/'; }
+due() {     # ID: the manager and the QAs are cleared every two hours (Boaz, 2026-12-28); said at every start and after a clear
+  case $1 in manager|*-qa) echo "- Clear is due at $(date -u -d '+2 hours' '+%H:%M UTC'). From then on, at your next step: save your memory, and ask Boaz to type /clear in this chat (HOW-TO-MAKE-A-GUIDE.md, \"To save the weekly limit\")." ;; esac
+}
 mine() {    # my role: by the session; on the computer at home, where a session has no number, by the note in this work tree
   if [ -n "$session" ]; then local i; for i in $(ids); do load "$i" && [ "$(field session)" = "$session" ] && { echo "$i"; return; }; done; return 1; fi
   cat "$gitdir/role" 2>/dev/null
@@ -100,7 +103,7 @@ show() {    # ID: all that a session of this role must know
 get 2>/dev/null
 case $1 in
 list) list "$2" ;;
-who) id=$(mine) && [ -n "$id" ] && load "$id" && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; }; exit 0 ;;
+who) id=$(mine) && [ -n "$id" ] && load "$id" && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; due "$id"; }; exit 0 ;;
 take|be)
   shift; anyway=; [ "${*: -1}" = --anyway ] && { anyway=1; set -- "${@:1:$#-1}"; }
   id=$(norm "$*"); load "$id" || { echo "There is no role \"$id\". All roles:"; list; exit 1; }
@@ -121,7 +124,7 @@ take|be)
   else git switch -q --no-track -c "$b" "$from" || exit 1; fi
   git push -q -u origin "$b" || exit 1
   write "$id" "working since $(date -u '+%Y-%m-%d %H:%M UTC')" "$session"; echo "$id" > "$gitdir/role"; get
-  git fetch -q origin main; show "$id"
+  git fetch -q origin main; show "$id"; due "$id"
   echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. Bring in what is new: git merge origin/main"
   echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
   echo "- Then look at the README of your cube's folder, its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."

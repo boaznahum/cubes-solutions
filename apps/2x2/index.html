@@ -62,6 +62,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 .own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; } .own svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .own p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .own p b { display: block; text-align: match-parent; } .own p ~ button { flex: none; padding-inline: .7rem; }
 .naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }
+.top { display: flex; align-items: center; gap: .8rem; } .top button { flex: none; min-height: 44px; padding: .35rem .9rem; }      /* Back beside the heading: a long list never hides it (#204) */
 #library h2, #bank h2, #mix h2, #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p { margin: .3rem 0; }
 #mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 40svh); }
 /* guiding: everything on one screen, the cube takes the room that is left */
@@ -133,12 +134,11 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   </section>
 
   <section id="library" hidden>
-    <h2>My cubes</h2>
+    <div class="top"><button id="mineBack">Back</button><h2>My cubes</h2></div>
     <p id="mineHow">Tap a cube to go on with it. The last five stay here, and all those with a name.</p>
     <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
     <p id="mineNone" hidden>No cubes yet. A cube that you start is kept here, and you can give it a name.</p>
     <div id="mineList" class="list"></div>
-    <div class="row"><button id="mineBack">Back</button></div>
   </section>
 
   <section id="bank" hidden>

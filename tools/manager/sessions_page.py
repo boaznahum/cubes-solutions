@@ -210,8 +210,8 @@ def sticker(role, cube, state, text, sid, url=""):
     on = runs_on(state, sid)
     inner = f"<b>{role}</b><span>{word(state, sid)}</span>" + (f"<small>{e(on)}</small>" if on else "")
     if sid in DO and state == "blocked":
-        return f'<a class="s {state}" href="#do-{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, see what you can do">{inner}</a>'
-    return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {word(state, sid)}, open the chat">{inner}</a>'
+        return f'<a class="s {state}" href="#do-{sid}" data-sid="{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, see what you can do">{inner}</a>'
+    return (f'<a class="s {state}" data-sid="{sid}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {word(state, sid)}, open the chat">{inner}</a>'
             if sid else f'<div class="s {state}">{inner}</div>')
 
 
@@ -226,7 +226,7 @@ def row(name, state, text, sid, url=""):
     chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid and state not in ("you", "archived") else ""
     what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
     on = f'<p class="on">{e(runs_on(state, sid))}</p>' if runs_on(state, sid) else ""
-    return f'<li>{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{on}{chat}</li>'
+    return f'<li data-sid="{sid}">{tag}<h3>{e(name)}</h3><p>{e(text)}{what}</p>{on}{chat}</li>'
 
 
 # "Refresh" (Boaz, 2026-12-27: "add to the session page a refresh button"): a comment for the manager, which wakes its session.
@@ -262,6 +262,33 @@ button.addEventListener('click', async () => {
   delete button.dataset.busy;
 });
 }"""
+
+
+# the rows that the QA sessions write themselves (tools/manager/row.py), so that the manager is not woken for them (Boaz,
+# 2026-12-28): the database of the artifact, collection "rows". The newest of each session is shown, when it is newer
+# than the page. Their text is set as text, never as markup. The artifact declares {"comments": {}, "db": {}}.
+LIVE = """(async () => {
+const db = await window.claude?.use('db');
+if (!db) return;
+const made = Number(document.getElementById('refresh').dataset.made);
+const words = { work: 'Working', wait: 'Idle', held: 'Blocked by others' };
+db.collection('rows').orderBy('at', 'desc').limit(300).onSnapshot(snap => {
+  const newest = new Map();
+  for (const doc of snap.docs) { const r = doc.data(); if (r.at > made && words[r.state] && !newest.has(r.sid)) newest.set(r.sid, r); }
+  for (const [sid, r] of newest) {
+    const word = r.state === 'held' && r.by ? 'Blocked by ' + String(r.by) : words[r.state];
+    for (const box of document.querySelectorAll('[data-sid="' + CSS.escape(sid) + '"]')) {
+      if (box.classList.contains('s')) { box.className = 's ' + r.state; box.querySelector('span').textContent = word; box.removeAttribute('aria-label'); }
+      else {
+        const tag = box.querySelector('.tag'), p = box.querySelector('p');
+        tag.className = 'tag ' + r.state; tag.textContent = word;
+        if (p.firstChild?.nodeType === 3) p.firstChild.textContent = String(r.text); else p.prepend(String(r.text));
+      }
+    }
+  }
+  if (newest.size) document.getElementById('live').textContent = ' Rows changed since then: ' + newest.size + '; the counts above are from before.';
+});
+})();"""
 
 
 # a link inside the page: some viewers of the artifact don't follow "#..." by themselves
@@ -356,7 +383,7 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 .old,.top{{grid-column:1/-1}}.old>p{{margin:0 0 12px;color:var(--soft)}}.old ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px}}
 .usage{{padding:32px 0 8px}}.usage p{{color:var(--soft);margin:0 0 14px;max-width:65ch}}.usage li{{display:grid;grid-template-columns:minmax(0,1fr) auto 3.5rem;gap:2px 12px;align-items:baseline;padding:10px 0}}.usage li span{{text-align:right}}.usage li i{{grid-column:1/-1;height:12px;border-radius:4px;background:#0046ad}}.usage li p{{grid-column:1/-1;margin:2px 0 0;font-size:14px}}
 </style></head><body>
-<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked by you, {is_are(n['held'])} blocked by others, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks when you press Refresh, or when a session is finished.</p><p><b>Blocked by you</b> (yellow): the session can't go on without you; tap it and you see what to do. <b>Blocked by others</b> (blue): it waits for another session, and there is nothing for you to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
+<header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked by you, {is_are(n['held'])} blocked by others, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks when you press Refresh, or when a session is finished.<span id="live"></span></p><p><b>Blocked by you</b> (yellow): the session can't go on without you; tap it and you see what to do. <b>Blocked by others</b> (blue): it waits for another session, and there is nothing for you to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <p class="wrap key">The last line of a sticker: model and effort level. It is read from each session, not assumed.</p>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
@@ -364,7 +391,8 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 {usage_map(use)}
 <main>{lists}</main>
 <script>{REFRESH}
-{JUMP}</script>
+{JUMP}
+{LIVE}</script>
 </body></html>
 """
 
