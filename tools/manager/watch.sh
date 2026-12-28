@@ -8,7 +8,9 @@
 # NOBODY: no team is open any more: queue, page, a message in the chat, call.py until.
 # WRONG: a session is not on the model and effort of its role (Boaz, 2026-12-28: "I want to get alert ... call me"): check with
 # get_session, then a message in the chat and call.py until. Each one is told once. It reads what the sessions wrote in their
-# roles (role.sh), so it knows only what they recorded; the computer at home records nothing.
+# roles (role.sh), so it knows only what they recorded. The computer at home records nothing: it is asked in its git inbox, the
+# talk white-white-324, every two hours (Boaz, 2026-12-28), and its line "MODEL-CHECK: model effort" is read. No answer in 30
+# minutes: it ends too, "NO ANSWER" (its computer may be off: say so in the chat, no call).
 cd "$(git rev-parse --show-toplevel)" || exit 1
 told="$(git rev-parse --absolute-git-dir)/watch-told"; touch "$told"
 wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wants and wasn't told yet
@@ -23,10 +25,27 @@ wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wa
     grep -qxF "$id $m $e" "$told" || echo "$id $m $e"
   done
 }
+asked="$(git rev-parse --absolute-git-dir)/watch-hw-asked"      # one line: when it was asked, and "open" until the answer
+hw() {      # asks, or reads the answer; prints only when something is wrong
+  local t=0 open="" now line m e; [ -f "$asked" ] && read -r t open < "$asked"; now=$(date +%s)
+  if [ -n "$open" ]; then
+    git fetch -q origin claude/step2-video-inbox || return 0
+    line=$(git log -p --since="@$t" --format= origin/claude/step2-video-inbox -- talks/white-white-324/hw.md | grep -m1 '^+.*MODEL-CHECK: ')
+    if [ -n "$line" ]; then
+      read -r m e <<<"${line#*MODEL-CHECK: }"; e=${e%%[^a-z]*}; echo "$t" > "$asked"
+      [[ $m == claude-opus-* && $e = medium ]] || echo "WRONG model or effort: hw $m $e"
+    elif [ $((now - t)) -gt 1800 ]; then echo "$t" > "$asked"; echo "NO ANSWER from hw about its model and effort"; fi
+  elif [ $((now - t)) -ge 7200 ]; then
+    printf '**For `hw`, from the manager\x27s watcher:** your model and effort now? Look, do not answer from memory (`echo $CLAUDE_EFFORT`, your model). Answer here with one line, exactly: `MODEL-CHECK: claude-... effort`. Change nothing.\n' |
+      timeout 60 bash tools/talk.sh send white-white-324 manager > /dev/null 2>&1 && echo "$now open" > "$asked"
+  fi
+}
 quiet=${1:-45}; last=""; since=$(date +%s); red=0; round=0
 while :; do
   bad=$(wrong)
   [ -z "$bad" ] || { echo "$bad" >> "$told"; echo "WRONG model or effort:"; echo "$bad"; exit 0; }
+  answer=$(hw)
+  [ -z "$answer" ] || { echo "$answer"; exit 0; }
   roles=$(bash tools/role.sh list 2>/dev/null) || roles=""
   if [ -n "$roles" ]; then
     open=$(grep 'session_' <<<"$roles" | awk '{print $1}' | grep -vx -e manager -e hw)
