@@ -116,6 +116,22 @@ const TESTS = {
     for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); let f = s.cells.map(([id]) => real[id]); for (let k = 0; k <= n % 3; k++) f = [f[2], f[0], f[3], f[1]]; for (const [i, [id]] of s.cells.entries()) { await p.click(`#hand [data-key=colour${f[i]}]`); await p.click(`#hand .face [data-key=${id}]`); if (await p.locator('#hand .say.bad').count()) faults.push(await p.textContent('#hand .say')); } }
     await p.click('#hand [data-do=on]'); const right = await p.isVisible('#check') && await p.isEnabled('#yes'); return [right && !faults.length && !p.errors.length, `each side turned: ${faults.length} false faults, goes on to "Is this your cube?": ${right} ${p.errors.join()}`];
   } },
+  204: { says: '"My cubes": Back at the top', test: async ({ page }) => {
+    // Twelve cubes with a name, so the list is longer than the screen; the smallest phone too, both languages, and the empty list
+    const wrong = [];
+    await Promise.all([[320, 568, 'en'], [320, 568, 'he'], [390, 780, 'en'], [844, 390, 'he']].map(async ([width, height, lang]) => {
+      const p = await page('', { look: { viewport: { width, height }, isMobile: true, hasTouch: true } }), at = `${width} ${lang}`; if (lang === 'he') await p.click('#lang');
+      for (const n of [0, 12]) {
+        if (n) { await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(5).click(); await p.waitForSelector('#guide:not([hidden])'); await p.evaluate(() => document.getElementById('restart').click()); await p.click('#mine'); await p.waitForSelector('#mineList .own'); await p.locator('#mineList .link').first().click(); await p.fill('.naming input', 'Mine'); await p.click('.naming .go');
+          await p.evaluate(n => { const kept = JSON.parse(localStorage['2x2-mine']), one = kept.list[0]; localStorage['2x2-mine'] = JSON.stringify({ ...kept, time: Date.now(), list: Array.from({ length: n }, (_, i) => ({ ...one, id: 'n' + i, name: 'Cube ' + i })) }); }, n); await p.click('#mineBack'); }
+        await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); await p.waitForTimeout(200);
+        const l = await p.evaluate(n => { const l = [], b = document.getElementById('mineBack').getBoundingClientRect(), h = document.querySelector('#library h2').getBoundingClientRect(), first = document.querySelector('#mineList .own'), rows = document.querySelectorAll('#mineList .own').length, all = [...document.querySelectorAll('#library button')].filter(e => /^(Back|חזרה)$/.test(e.textContent)).length;
+          if (n && rows < n) l.push(`only ${rows} cubes`); if (n && document.documentElement.scrollHeight <= innerHeight) l.push('the list is not long'); if (scrollY || b.top < 0 || b.bottom > innerHeight) l.push('Back is not on the screen'); if (first && b.bottom > first.getBoundingClientRect().top) l.push('Back is not above the list'); if (b.height < 44 || b.width < 44) l.push('Back is small'); if (b.left < h.right && h.left < b.right) l.push('Back lies on the heading'); if (all !== 1) l.push(`${all} times Back`); if (document.documentElement.scrollWidth > innerWidth) l.push('scrolls sideways'); return l; }, n);
+        wrong.push(...l.map(x => `${at}, ${n} cubes: ${x}`)); if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}-${width}-${lang}-${n}.png` }); await p.click('#mineBack'); if (!await p.isVisible('#photos')) wrong.push(`${at}: Back leads elsewhere`);
+      }
+      wrong.push(...p.errors);
+    })); return [!wrong.length, wrong.length ? few(wrong) : 'beside the heading, on the screen with 12 cubes and with none; 3 screens, English and Hebrew'];
+  } },
 };
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
