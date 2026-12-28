@@ -29,6 +29,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 1l. *Notification.* **[#211, play mode]** (28 December) Opened: https://github.com/boaznahum/cubes-solutions/issues/211 . The 3x3 App designs it with a UX expert; nothing is built before your yes.
 1m. *Notification.* **[3x3 videos]** (3x3 QA, 22:14 UTC) Film parts 1-7 passed the video's check (not listened to) and move to "3x3/For YouTube"; nothing on YouTube. In parts 4 and 5 the arrows are still pink, left as is.
 1n. *Notification.* **[Weekly limit]** (28 December, 22:20 UTC) The sessions show a warning on the 7-day limit; it resets about 1 January, 19:00 UTC.
+1o. *Answer.* **[Polaris under construction]** (infra, 28 December, 22:49 UTC) Live and looked at: in the Polaris app (1.10, both languages), in the list of apps and on both Polaris lines of the list of guides. The guide's own page has no flag. https://boaznahum.github.io/cubes-solutions/guides/
 
 ## Blocks others
 

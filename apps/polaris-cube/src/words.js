@@ -3,7 +3,7 @@ import { M, he } from './he.js';
 export const page = { lang: 'en' };
 const MOVE = { 'Right down': 'ימין למטה', 'Right up': 'ימין למעלה', 'Left down': 'שמאל למטה', 'Left up': 'שמאל למעלה' };
 const UI = {
-  'Polaris Cube': 'פולאריס קיוב', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Back': 'חזרה',
+  'Polaris Cube': 'פולאריס קיוב', 'Under construction': 'בבנייה', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Back': 'חזרה',
   'The app shows you each move.': 'האפליקציה מראה לכם כל מהלך.',
   'Free, nothing to install, no sign-up. This is a plain web page on GitHub, and everyone can read': 'בחינם, בלי התקנה ובלי הרשמה. זה דף אינטרנט פשוט ב-GitHub, וכל אחד יכול לקרוא', 'its code': 'את הקוד שלו',
   'Scramble': 'ערבוב', 'Ready one': 'קובייה מוכנה', 'Turn it': 'לשחק', 'Scramble a cube': 'לערבב קובייה', 'Choose a ready cube': 'לבחור קובייה מוכנה', 'Turn a live cube': 'לסובב קובייה חיה', 'My cubes': 'הקוביות שלי',
