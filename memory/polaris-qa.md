@@ -1,17 +1,15 @@
-Saved 2026-12-28 17:12 UTC, commit 73992435
+Saved 2026-12-28 19:04 UTC, commit 76948590
 
-# polaris-qa: memory (2026-12-28, 17:13 UTC, restart by the SessionsWatcher)
+# polaris-qa: memory (2026-12-28, 19:04 UTC; ALL sessions ended by Boaz's order, via the SessionsWatcher)
 
-**1.7 (voice):** approved by me, on main as a263abd1 (seen 17:13 UTC). Before approval all passed: one_voice, real_voice en+he, flash, guide.cjs 320 he steps, 390 walk, 390 mixed, keep (walk needs more than 15 min). The live page is NOT checked by me yet; the app's line with the result has not reached me.
+**1.7 (voice): done and live** (a263abd1; later pushes 926d0692, 1870d253, 8e622ddd tests and photos only). Whole live test passed except "My cubes" cut off on a sideways phone = #208 (not from #140). GitHub check green on 1870d253. Manager told (background queue) that Boaz can listen; nobody has listened by ear.
 
-**To do:** check live 1.7; bash tools/checks.sh 5 min after its push; run test/qa.py live whole once on 1.7 (background, in a worktree); #154 and #202 labels; then tell the manager (raw queue) that 1.7 is live and Boaz can listen (nobody has listened to the clips, Hebrew unchecked by ear).
+**Infra #140 (shared drawing): MY VERDICT IS STILL MISSING**, the only one of the five apps. Commit 54be90b4 on claude/role-infra (Polaris 1.8). My full `python3 test/qa.py` on it was stopped after one test (passed: update of an open page). Infra's own Polaris run: all right except "844x390 steps" (= #208), two long walks were being run again. To do: worktree of the newest infra commit, qa.py in the background (about 1 h), answer infra "green" or what is wrong; look at outlines, arrows, turns, picture after background. Infra session was session_01YRgLpchxF7NCEkxpKV3vPN (look it up again: role.sh list).
+**Until #140 is live: no push of the Polaris app to apps/** (manager; app was told). After it: the app fixes #208.
 
-**Sessions:** app session_01YRgLpcAqDj51DRp6FJGhXn (working). Guide closed 14:57 UTC (all on main); video closed. SessionsWatcher session_01YRgLpZzjTiwQ5iiEzJzz8u.
+**Photos with a hand:** Boaz "Crop"; done and on main (1870d253). Git history unchanged.
+**#207** opened (cube infra: a voice clip that hangs would leave Next off).
+**Waits for Boaz:** review of app and guide pictures (#120, #194), hear the clips (#120, #155: guide videos blocked until then), photos of one's own cube in the app (#154).
 
-**Manager:** never send_message; `bash tools/manager/wake.sh add polaris-qa < message.md`. Sent to it already: the question about old photos in tools/polaris-cube/photos showing a hand (keep or crop) - waits for Boaz.
-
-**Waits for Boaz:** review of app and guide pictures (#120, #194), hear the three clips (#120, #155: guide videos blocked until then), photos of one's own cube in the app undecided (#154). Only Boaz ticks and closes.
-
-**Page "Cube sessions":** tools/manager/row.py wait|work TEXT [--session ID], then db_write on slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf.
-
-**Start:** pull main first; `bash tools/role.sh listen` in the background (timeout 7200000). Talk orange-green-242 as qa. Never ask for /clear.
+**Sessions of the team:** app done and idle at 18:04 (nothing missing on main); guide and video closed.
+**Scripts/files only in this container:** none needed. No scheduled tasks of mine.
