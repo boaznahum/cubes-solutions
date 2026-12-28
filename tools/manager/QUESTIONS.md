@@ -54,7 +54,6 @@ Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back be
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
 1f. *Notification.* **[Polaris app]** (28 December, 19:00 UTC) The voice (1.7) is live in English and Hebrew; nobody has listened by ear yet.
 1g. *Notification.* **[Cube infra]** (28 December, 19:00 UTC) The purple arrows of the five guides are live.
-1h. *Notification.* **[3x3 app, guide, video]** (28 December, 19:14 UTC) The 3x3 QA made all three, but none started: "the session was created, but its start was refused for a limit". Not retried; when there is a place the 3x3 QA sends each one message.
 1i. *Question.* **[2x2 film]** (28 December, 19:13 UTC) Part 3 is on hold: does "also be used next" mean the next step of the 2x2, or bigger cubes later?
 1j. *Task.* **[Home computer]** (28 December, 19:16 UTC) The home video session (hw) has written nothing since 06:04 UTC, and a 2x2 order of 18:08 waits there. Check that it is open.
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
