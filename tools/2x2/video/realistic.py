@@ -54,15 +54,24 @@ def shade(px):
     return m.filter(ImageFilter.GaussianBlur(px * 0.03))
 
 
-def shadow(im, ox, oy, s):
+def on_table(faces=(), far=0.0):
+    """How dark the shadow under the cube is, 0 to 1: it fades away while the bottom face comes out, for that face floats where the
+    table would be."""
+    return round(max(0.0, 1 - far / 1.6), 3) if "bottom" in faces else 1.0
+
+
+def shadow(im, ox, oy, s, dark=1.0):
+    if not dark:
+        return
     px = round(VIEW * math.sqrt(1.5) * s)
     m = shade(px)
+    if dark < 1:
+        m = m.point(lambda a: round(a * dark))
     im.paste((70, 68, 64), (round(ox - px / 2), round(oy + 0.42 * px - m.height / 2)), m)
 
 
 def paste(folder, im, ox, oy, s, key):
-    if len(key) < 5 or "bottom" not in key[4][0]:      # no table under it when the bottom face floats there
-        shadow(im, ox, oy, s)
+    shadow(im, ox, oy, s, on_table(*key[4]) if len(key) > 4 else 1.0)
     px = round(view(key)[0] * math.sqrt(1.5) * s)
     c = loaded(file_of(folder, key), px)
     im.paste(c, (round(ox - px / 2), round(oy - px / 2)), c)
@@ -76,7 +85,7 @@ def cubes(pic, K):
         return
     sc, move, part = pic.args
     yield K.cube_key(sc["state"], sc["colour"], move, part, sc["new"], sc["faces"], sc["far"])
-    if sc["goal"] and "above" not in sc["goal"]:
+    if sc["goal"]:
         yield K.cube_key(sc["goal"]["state"], sc["goal"]["colour"], new=sc["goal"].get("new", ()),
                          faces=sc["goal"].get("faces", ()), far=K.FAR)
 
