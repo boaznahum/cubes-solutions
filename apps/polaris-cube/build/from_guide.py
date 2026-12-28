@@ -30,8 +30,19 @@ SENTENCES = {
     "goal": ("corners", "Goal: all 8 corners"), "common": ("corners", "A corner may still be twisted"),
     "right": ("corners", "Right is the top"), "goes": ("corners", "The corner you just did goes"),
     "look": ("corners", "Look straight at the corner"), "round": ("corners", "Start at its white"), "four": ("corners", "When the 4 white corners"),
+    # the lessons (src/lesson.js): the puzzle and how it moves
+    "face": ("check", "Look at one face while"), "parts": ("check", "It should have 13 parts: 1 star"), "parts4": ("check", "4 corner pieces"), "parts8": ("check", "8 leaves, the small"),
+    "corner": ("turns", "Corner: one of"), "corner3": ("turns", "It shows three"), "star": ("turns", "Star: the piece"), "star6": ("turns", "There are 6"), "leafIs": ("turns", "Leaf: one of"), "leaf3": ("turns", "Each corner has 3 leaves"), "leaf2": ("turns", "A leaf shows two"),
+    "solvedStill": ("turns", "The solved cube doesn't"), "halfFirst": ("turns", "Twist every corner half"), "gap": ("turns", "Gap: the space"), "inGap": ("turns", "In the turning position every leaf"), "halfBack": ("turns", "At the end, twist every"),
+    "rotation": ("turns", "Rotation corner: the"), "full": ("turns", "Full corner: a corner"), "fullHalf": ("turns", "It is half the"), "turn": ("turns", "A turn goes around one"), "click": ("turns", "One click is a third"),
+    "turns": ("turns", "Turns (the full corner): the"), "stays": ("turns", "Stays: the far"), "cut": ("turns", "Look where the cut"), "leafGoes": ("turns", "So the corner stays, but"), "built": ("turns", "The leaves step is"),
+    "twist": ("turns", "In the turning position a corner also"), "twistIs": ("turns", "That is a twist"), "twistCut": ("turns", "The cut is only"), "nextGap": ("turns", "Each leaf goes to the gap of the next star. 3 clicks"), "story": ("story", "First the corners, then"),
+    # Step 2: on a solved cube, and the wrong corner
+    "demoHold": ("stars", "Hold the solved cube with"), "demoOpen": ("stars", "Twist all 8 corners"), "demoClose": ("stars", "Twist the corners back"), "demoThree": ("stars", "Three stars moved round"), "demoLeaves": ("stars", "Some leaves changed place"), "demoBack": ("stars", "To put the stars back"),
+    "placesNot": ("stars", "Left and Right are places"), "placesAre": ("stars", "They are always the two corners"), "placesLook": ("stars", "The piece sitting there"), "ddUu": ("stars", "Down, down, up, up. Each corner"), "firstUp": ("stars", "The one that went down first"),
+    "after4": ("stars", "Check after each four moves. The front"), "after4sides": ("stars", "So have the left"), "after4corners": ("stars", "All 8 corners are back"), "after4top": ("stars", "The four top ones"), "slips": ("stars", "Two slips do no"), "slipLeft": ("stars", "Starting with Left"), "slipUndo": ("stars", "Undoing in the wrong"),
 }
-STEPS = {"corners": "stars", "stars": "leaves", "leaves": "sources"}      # each step of the guide, and the part after it
+STEPS = {"check": "turns", "turns": "story", "story": "corners", "corners": "stars", "stars": "leaves", "leaves": "sources"}      # the parts of the guide, and the one after each
 
 
 sys.path[:0] = [os.path.join(ROOT, "tools/polaris-cube/video"), os.path.join(ROOT, "tools/polaris-cube"), os.path.join(ROOT, "guides/polaris-cube")]
@@ -67,7 +78,7 @@ def number(x):
 
 
 def words():
-    """The words of the three steps as they stand on the page, without the pictures."""
+    """The words of these parts as they stand on the page, without the pictures."""
     with open(os.path.join(ROOT, "guides/polaris-cube/index.html"), encoding="utf-8") as f:
         page = f.read()
     out = {}
