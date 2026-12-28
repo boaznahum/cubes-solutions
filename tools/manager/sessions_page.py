@@ -154,7 +154,7 @@ def levels():
     """session id: the level it wrote itself"""
     ref = "origin/claude/step2-video-inbox"
     subprocess.run(["git", "fetch", "-q", "origin", "claude/step2-video-inbox"], check=False)
-    roles = subprocess.run(["git", "grep", "-h", "-E", "^(title|session|effort|model): ", ref, "--", "roles/"], capture_output=True, text=True, check=True).stdout
+    roles = subprocess.run(["git", "grep", "-h", "-E", "^(title|session|effort|model): ", ref, "--", "roles/", "runs/"], capture_output=True, text=True, check=True).stdout
     found, sid = {}, ""
     for line in roles.splitlines():
         key, _, value = line.partition(": ")
