@@ -33,7 +33,7 @@ function check(cube, way, name) {
     let place = start;
     for (const a of s.acts) {
       const say = tell(typeof a === 'string' ? a : a.say), next = turns[k], is = ok => { heard.add(say); sentences++; if (!ok) no(say, `${name}, ${way}, ${s.title}`); };
-      const e = /^Now the yellow and (\w+) edge: orange\.$/.exec(say), v = /^Now the yellow, (\w+) and (\w+) corner: orange\.$/.exec(say);
+      const e = /^Now the yellow and (\w+) edge: pink\.$/.exec(say), v = /^Now the yellow, (\w+) and (\w+) corner: pink\.$/.exec(say);
       if (e || v) { mine = ['Y', ...(e || v).slice(1).map(w => NAMES[w])].sort().join(''); is(!!where() && where() !== undefined && !fit(where())); place = start = goal(); told = new Set(); net = {}; }
       if (a.marks) marked(a.marks, 'said'); if (a.move && a.along) marked(a.along, 'during a turn');
       if (say === SAY5.in3[1]) is(JSON.stringify((a.flash || []).map(m => m.place).sort()) === JSON.stringify([...'UDFRBL'].flatMap(f => ['11', '13', '15', '31', '33', '35', '51', '53', '55'].map(x => f + x)).sort()));

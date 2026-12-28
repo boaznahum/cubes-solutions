@@ -1,6 +1,6 @@
 // The Hebrew of step 5 (guide5.js). Words as in the beginner 3x3 app: edge = צלע, corner = פינה, centre = מרכז.
 const FACE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה', yellow: 'הצהובה', white: 'הלבנה' }, SHE = { blue: 'כחולה', red: 'אדומה', green: 'ירוקה', orange: 'כתומה' }, HE = { blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' };
-const ORANGE = 'במסגרת כתומה', STAGE = { 'the second layer': 'השכבה השנייה', 'the white cross': 'הצלב הלבן', 'the side colours': 'צבעי הצדדים', 'corner places': 'מקומות הפינות', 'turn the corners': 'סיבוב הפינות' };
+const PINK = 'במסגרת ורודה', STAGE = { 'the second layer': 'השכבה השנייה', 'the white cross': 'הצלב הלבן', 'the side colours': 'צבעי הצדדים', 'corner places': 'מקומות הפינות', 'turn the corners': 'סיבוב הפינות' };
 
 export const EXACT5 = {
   'Step 5: finish the 3x3.': 'שלב 5: מסיימים את ה-3x3.', 'Step 5: finish the 3x3': 'שלב 5: מסיימים את ה-3x3',
@@ -25,10 +25,10 @@ export const EXACT5 = {
   'Turn Uw until the L is at the left and at the back.': 'מסובבים Uw עד שצורת L נמצאת משמאל ומאחור.', 'Turn Uw, so that the line goes from left to right.': 'מסובבים Uw, כך שהקו עובר משמאל לימין.',
   'The same moves make an L of the dot.': 'אותם מהלכים הופכים את הנקודה לצורת L.', 'The same moves make a line of the L.': 'אותם מהלכים הופכים את צורת L לקו.', 'The same moves make the cross of the line.': 'אותם מהלכים הופכים את הקו לצלב.',
   'These moves make an L of the dot.': 'המהלכים האלה הופכים את הנקודה לצורת L.', 'These moves make a line of the L.': 'המהלכים האלה הופכים את צורת L לקו.', 'These moves make the cross of the line.': 'המהלכים האלה הופכים את הקו לצלב.', 'These moves make the cross.': 'המהלכים האלה יוצרים את הצלב.',
-  'Turn Uw until the right edge fits the right centre.': 'מסובבים Uw עד שהצלע הימנית מתאימה למרכז הימני.', 'The edge for the back is on the left: orange.': `הצלע של הפאה האחורית נמצאת משמאל, ${ORANGE}.`, 'The edge for the back is in front: orange.': `הצלע של הפאה האחורית נמצאת מלפנים, ${ORANGE}.`,
+  'Turn Uw until the right edge fits the right centre.': 'מסובבים Uw עד שהצלע הימנית מתאימה למרכז הימני.', 'The edge for the back is on the left: pink.': `הצלע של הפאה האחורית נמצאת משמאל, ${PINK}.`, 'The edge for the back is in front: pink.': `הצלע של הפאה האחורית נמצאת מלפנים, ${PINK}.`,
   'The right and the back fit. The left and the front must be swapped.': 'הימנית והאחורית מתאימות. צריך להחליף בין השמאלית לקדמית.', 'This is the swap: the left and the front edge change places.': 'זאת ההחלפה: הצלע השמאלית והצלע הקדמית מתחלפות.', 'It is the same swap: the left and the front edge change places.': 'זאת אותה החלפה: הצלע השמאלית והצלע הקדמית מתחלפות.',
   'We turn the top, so that the two edges are in front and on the left.': 'מסובבים את החלק העליון, כדי ששתי הצלעות יהיו מלפנים ומשמאל.', 'Turn Uw back.': 'מחזירים את Uw.',
-  'One corner is in its place: orange.': `פינה אחת במקום שלה, ${ORANGE}.`,
+  'One corner is in its place: pink.': `פינה אחת במקום שלה, ${PINK}.`,
   'The first two layers are done.': 'שתי השכבות הראשונות גמורות.', 'The white cross is there.': 'יש צלב לבן.', 'The white cross is done.': 'הצלב הלבן גמור.', 'All four corners are in their places.': 'כל ארבע הפינות במקומות שלהן.',
   'No corner is in its place. We do the moves once, then one is.': 'אף פינה לא במקום. עושים את המהלכים פעם אחת, ואחת תהיה במקום.',
   'It must be at the front, on the right. There it stays.': 'היא צריכה להיות מלפנים, מימין. שם היא נשארת.', 'The moves take the other three corners one place further.': 'המהלכים מקדמים את שלוש הפינות האחרות מקום אחד.', 'They are not in their places yet. The same moves once more.': 'הן עוד לא במקומות שלהן. אותם מהלכים עוד פעם.',
@@ -41,7 +41,7 @@ export const EXACT5 = {
 };
 const C = '(blue|red|green|orange)';
 export const PATTERNS5 = [
-  [new RegExp(`^Now the ${C} and ${C} edge: orange\\.$`), (_, a, b) => `עכשיו הצלע ${FACE[a]}-${SHE[b]}, ${ORANGE}.`], [new RegExp(`^The ${C}-${C} edge$`), (_, a, b) => `הצלע ${FACE[a]}-${SHE[b]}`],
+  [new RegExp(`^Now the ${C} and ${C} edge: pink\\.$`), (_, a, b) => `עכשיו הצלע ${FACE[a]}-${SHE[b]}, ${PINK}.`], [new RegExp(`^The ${C}-${C} edge$`), (_, a, b) => `הצלע ${FACE[a]}-${SHE[b]}`],
   [new RegExp(`^Its side colour is ${C}: the \\w+ centre must be in front\\.$`), (_, c) => `הצבע שלה בצד הוא ${HE[c]}: המרכז ה${HE[c]} צריך להיות מלפנים.`],
   [new RegExp(`^From now on, don't turn the whole cube\\. The ${C} face stays in front\\.$`), (_, c) => `מעכשיו לא מסובבים את כל הקובייה. הפאה ${FACE[c]} נשארת מלפנים.`],
   [/^Part (\d) of (\d)$/, (_, k, n) => `חלק ${k} מתוך ${n}`], [/^Step 5, 3x3: ([a-z ]+)$/, (_, s) => `שלב 5, 3x3: ${STAGE[s]}`],

@@ -33,7 +33,7 @@ export const SAY = {
   // turning the whole cube: said each time what it does
   turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube the other way, y': the left face comes to the front.", x2: 'Turn the whole cube over, x2: yellow comes to the top.' },
   // a piece
-  now: (piece, names) => `Now the ${list(names)} ${kind(piece)}: orange.`,
+  now: (piece, names) => `Now the ${list(names)} ${kind(piece)}: pink.`,
   place: { cross: 'Its place is at the top, in front: cyan.', corners: 'Its place is at the top, in front, on the right: cyan.' },
   good: 'Good, it is in its place.',
   moves: 'Now do the moves.',
@@ -81,15 +81,15 @@ export const SAY = {
   makesFirst: { dot: 'These moves make an L of the dot.', L: 'These moves make a line of the L.', line: 'These moves make the cross of the line.' },
   cross: 'These moves make the cross.',
   right4: 'Turn U until the right edge fits the right centre.',
-  backLeft: 'The edge for the back is on the left: orange.',
-  backFront: 'The edge for the back is in front: orange.',
+  backLeft: 'The edge for the back is on the left: pink.',
+  backFront: 'The edge for the back is in front: pink.',
   lastTwo: 'The right and the back fit. The left and the front must be swapped.',
   swap: 'This is the swap: the left and the front edge change places.',
   sameSwap: 'It is the same swap: the left and the front edge change places.',
   swapReady: 'We turn the top, so that the two edges are in front and on the left.',
   swapBack: 'Turn U back.',
   // step 5
-  one: 'One corner is in its place, between the centres of its three colours: orange.',
+  one: 'One corner is in its place, between the centres of its three colours: pink.',
   none: 'No corner is in its place. We do the moves once, then one is.',
   stays: 'It must be at the front, on the right. There it stays.',
   round: 'The moves take the other three corners one place further.',

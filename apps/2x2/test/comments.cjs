@@ -102,7 +102,7 @@ const TESTS = {
       for (let k = 0; k < 5; k++) { seen += ' ' + await q.textContent('#rolled'); await next(q); await q.waitForTimeout(150); } seen += ' ' + await q.textContent('#rolled'); if (!(lang === 'he' ? /סופרים את שלוש האחרות/ : /Now count the other three/).test(seen)) wrong.push(`${lang}: the counting isn't seen`); wrong.push(...q.errors); }));
     return [!wrong.length, wrong.length ? few(wrong) : 'none (once, twice) and parity (then done, then the moves twice); no turn of the whole cube after the counting; English and Hebrew'];
   } },
-  189: { says: 'enter the cube by hand', test: async ({ page }) => {
+  188: { says: 'enter the cube by hand', test: async ({ page }) => {
     // The cube of the six real photos, from the button to the guiding, with a fault on the way. All the rest: hand.mjs, hand.cjs
     const p = await page('', { quick: true }), real = require('./hand_cube.cjs').real(), { SIDES } = await import('../src/hand.js'), put = async (id, k = real[id]) => { await p.click(`#hand [data-key=colour${k}]`); await p.click(`#hand .face [data-key=${id}]`); };
     await p.click('#byHand'); let fault = ''; for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); for (const [id] of s.cells) { if (id === SIDES[2].cells[0][0]) { await put(id, 'B'); fault = await p.textContent('#hand .say'); } await put(id); } if (n === 3) await p.reload(); }

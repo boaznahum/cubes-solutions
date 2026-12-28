@@ -147,7 +147,7 @@ function held2(c) { const way = holding(c), from = new Cube(Object.fromEntries(C
 function checked() {
   const r = legal(cube.colours), marks = r.ok ? unsure : r.squares;
   view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
-  $('warn').textContent = [r.ok ? unsure.length && 'The fields with an orange frame were hard to read. Compare them well.' : r.why, fresh && !r.ok && 'Are several fields different? The light may be the reason: take the photos again, all in the same light.'].filter(Boolean).map(T).join(' ');
+  $('warn').textContent = [r.ok ? unsure.length && 'The fields with a pink frame were hard to read. Compare them well.' : r.why, fresh && !r.ok && 'Are several fields different? The light may be the reason: take the photos again, all in the same light.'].filter(Boolean).map(T).join(' ');
   $('yes').disabled = $('save').disabled = !r.ok;
   $('save').querySelector('svg').toggleAttribute('hidden', !saved); $('save').setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); $('save').title = saved ? T('Change the name') : '';
   $('palette').hidden = !picked;
