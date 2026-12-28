@@ -35,21 +35,21 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("work", "Its app session fixes #203 in the 2x2. Your yes to the four films is still open in the queue.", "session_01YRgLpZfixFfH9oCMXrSeAr"),
+        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #203 is fixed (1.10).", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("work", "Just opened: #203, By hand with a side held turned.", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
+        ("wait", "#203 is fixed and live (1.10).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("work", "Checks #203 in the Skewb; the shared code is still being tested.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("held", "Waits for the shared code to go live (#156). #203 is fixed (1.14).", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("work", "#203: By hand with a side held turned.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
+        ("held", "Waits for the shared code to go live, then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Checks #203 in the Polaris.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
+        ("wait", "#203 is fixed and live (1.1).", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "#203: By hand with a side held turned.", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
+        ("wait", "#203 is fixed and live (1.1).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
