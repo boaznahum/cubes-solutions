@@ -1,8 +1,8 @@
-Saved 2026-12-28 16:53 UTC, commit 723fa558
+Saved 2026-12-28 17:12 UTC, commit 73992435
 
-# polaris-qa: memory (2026-12-28, 16:55 UTC)
+# polaris-qa: memory (2026-12-28, 17:13 UTC, restart by the SessionsWatcher)
 
-**Approved:** app 1.7, the voice (114db71d; ce2cee05 same app files). The app pushes it and sends me the main commit. All passed: one_voice, real_voice en+he, flash, guide.cjs 320 he steps, 390 walk, 390 mixed, keep (walk needs more than 15 min).
+**1.7 (voice):** approved by me, on main as a263abd1 (seen 17:13 UTC). Before approval all passed: one_voice, real_voice en+he, flash, guide.cjs 320 he steps, 390 walk, 390 mixed, keep (walk needs more than 15 min). The live page is NOT checked by me yet; the app's line with the result has not reached me.
 
 **To do:** check live 1.7; bash tools/checks.sh 5 min after its push; run test/qa.py live whole once on 1.7 (background, in a worktree); #154 and #202 labels; then tell the manager (raw queue) that 1.7 is live and Boaz can listen (nobody has listened to the clips, Hebrew unchecked by ear).
 
