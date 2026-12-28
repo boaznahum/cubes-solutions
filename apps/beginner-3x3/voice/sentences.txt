@@ -55,20 +55,20 @@ ee1283dbfe.m4a	Three white corners are in their places already.	Three white corn
 ec6c46d31d.m4a	Turn the whole cube twice, y2: the back face comes to the front.	Turn the whole cube twice, Y 2: the back face comes to the front.
 ce25812336.m4a	Turn the whole cube the other way, y': the left face comes to the front.	Turn the whole cube the other way, Y prime: the left face comes to the front.
 bde2658ab1.m4a	Turn the whole cube over, x2: yellow comes to the top.	Turn the whole cube over, X 2: yellow comes to the top.
-850294e421.m4a	Now the white and blue edge: pink.	Now the white and blue edge: pink.
-1023f2af53.m4a	Now the white and red edge: pink.	Now the white and red edge: pink.
-99e2466e85.m4a	Now the white and green edge: pink.	Now the white and green edge: pink.
-396e5d5697.m4a	Now the white and orange edge: pink.	Now the white and orange edge: pink.
-243381db95.m4a	Now the white, blue and red corner: pink.	Now the white, blue and red corner: pink.
-d114f9c2b4.m4a	Now the white, red and green corner: pink.	Now the white, red and green corner: pink.
-4365a72b29.m4a	Now the white, green and orange corner: pink.	Now the white, green and orange corner: pink.
-cd23d4a987.m4a	Now the white, blue and orange corner: pink.	Now the white, blue and orange corner: pink.
-b19e03b1bf.m4a	Now the blue and red edge: pink.	Now the blue and red edge: pink.
-6868de35c9.m4a	Now the red and green edge: pink.	Now the red and green edge: pink.
-3d3080d810.m4a	Now the green and orange edge: pink.	Now the green and orange edge: pink.
-364369becc.m4a	Now the blue and orange edge: pink.	Now the blue and orange edge: pink.
-379bfbefc4.m4a	Its place is at the top, in front: cyan.	Its place is at the top, in front: cyan.
-b3d7ac4816.m4a	Its place is at the top, in front, on the right: cyan.	Its place is at the top, in front, on the right: cyan.
+cdfddd6ef2.m4a	Now the white and blue edge, highlighted in pink.	Now the white and blue edge, highlighted in pink.
+bc52fb5319.m4a	Now the white and red edge, highlighted in pink.	Now the white and red edge, highlighted in pink.
+379fd693a5.m4a	Now the white and green edge, highlighted in pink.	Now the white and green edge, highlighted in pink.
+c0e0ff04ee.m4a	Now the white and orange edge, highlighted in pink.	Now the white and orange edge, highlighted in pink.
+098032aab6.m4a	Now the white, blue and red corner, highlighted in pink.	Now the white, blue and red corner, highlighted in pink.
+6b1ed4fa72.m4a	Now the white, red and green corner, highlighted in pink.	Now the white, red and green corner, highlighted in pink.
+55b24256fd.m4a	Now the white, green and orange corner, highlighted in pink.	Now the white, green and orange corner, highlighted in pink.
+32d02d11fc.m4a	Now the white, blue and orange corner, highlighted in pink.	Now the white, blue and orange corner, highlighted in pink.
+b98edc8515.m4a	Now the blue and red edge, highlighted in pink.	Now the blue and red edge, highlighted in pink.
+f1130c90a9.m4a	Now the red and green edge, highlighted in pink.	Now the red and green edge, highlighted in pink.
+74a6beb2a4.m4a	Now the green and orange edge, highlighted in pink.	Now the green and orange edge, highlighted in pink.
+8cc6da1013.m4a	Now the blue and orange edge, highlighted in pink.	Now the blue and orange edge, highlighted in pink.
+57c29db6a3.m4a	Its place, highlighted in cyan, is at the top, in front.	Its place, highlighted in cyan, is at the top, in front.
+a428e8d48e.m4a	Its place, highlighted in cyan, is at the top, in front, on the right.	Its place, highlighted in cyan, is at the top, in front, on the right.
 2bf31fda1c.m4a	Good, it is in its place.	Good, it is in its place.
 89a2a60824.m4a	Now do the moves.	Now do the moves.
 4791218c8d.m4a	You know these moves.	You know these moves.
@@ -142,14 +142,14 @@ f1481754e5.m4a	These moves make an L of the dot.	These moves make an L of the do
 a8d1e87df9.m4a	These moves make the cross of the line.	These moves make the cross of the line.
 7966880fd2.m4a	These moves make the cross.	These moves make the cross.
 21e6b75425.m4a	Turn U until the right edge fits the right centre.	Turn U until the right edge fits the right centre.
-c4a5399e91.m4a	The edge for the back is on the left: pink.	The edge for the back is on the left: pink.
-afd77eac8d.m4a	The edge for the back is in front: pink.	The edge for the back is in front: pink.
+ad3d3c48e9.m4a	The edge for the back, highlighted in pink, is on the left.	The edge for the back, highlighted in pink, is on the left.
+4f8a955cc8.m4a	The edge for the back, highlighted in pink, is in front.	The edge for the back, highlighted in pink, is in front.
 7f3e1284f6.m4a	The right and the back fit. The left and the front must be swapped.	The right and the back fit. The left and the front must be swapped.
 560c1adbbb.m4a	This is the swap: the left and the front edge change places.	This is the swap: the left and the front edge change places.
 ce94882f71.m4a	It is the same swap: the left and the front edge change places.	It is the same swap: the left and the front edge change places.
 735074ef25.m4a	We turn the top, so that the two edges are in front and on the left.	We turn the top, so that the two edges are in front and on the left.
 b37fd47b0a.m4a	Turn U back.	Turn U back.
-c6c1869226.m4a	One corner is in its place, between the centres of its three colours: pink.	One corner is in its place, between the centres of its three colours: pink.
+6bcb149f24.m4a	The corner highlighted in pink is already in its place, between the centres of its three colours.	The corner highlighted in pink is already in its place, between the centres of its three colours.
 dd69e07b12.m4a	No corner is in its place. We do the moves once, then one is.	No corner is in its place. We do the moves once, then one is.
 95ba2149ac.m4a	It must be at the front, on the right. There it stays.	It must be at the front, on the right. There it stays.
 e1da8b443c.m4a	The moves take the other three corners one place further.	The moves take the other three corners one place further.
@@ -184,10 +184,10 @@ ad49bd7922.m4a	One yellow corner is in its place already.	One yellow corner is i
 2e715356a1.m4a	Two yellow corners are in their places already.	Two yellow corners are in their places already.
 dc4777f1b1.m4a	Three yellow corners are in their places already.	Three yellow corners are in their places already.
 af346bc97a.m4a	Turn the whole cube over, x2: white comes to the top.	Turn the whole cube over, X 2: white comes to the top.
-a3ac9fc030.m4a	Now the yellow, blue and orange corner: pink.	Now the yellow, blue and orange corner: pink.
-53e3f31608.m4a	Now the yellow, green and orange corner: pink.	Now the yellow, green and orange corner: pink.
-1a16570632.m4a	Now the yellow, red and green corner: pink.	Now the yellow, red and green corner: pink.
-9f7341ffa2.m4a	Now the yellow, blue and red corner: pink.	Now the yellow, blue and red corner: pink.
+070e5b1704.m4a	Now the yellow, blue and orange corner, highlighted in pink.	Now the yellow, blue and orange corner, highlighted in pink.
+44d4d37c09.m4a	Now the yellow, green and orange corner, highlighted in pink.	Now the yellow, green and orange corner, highlighted in pink.
+a60cf6626c.m4a	Now the yellow, red and green corner, highlighted in pink.	Now the yellow, red and green corner, highlighted in pink.
+8db7e8e4bc.m4a	Now the yellow, blue and red corner, highlighted in pink.	Now the yellow, blue and red corner, highlighted in pink.
 3d5c647bd9.m4a	Yellow faces down.	Yellow faces down.
 02c25d283d.m4a	Yellow faces the front.	Yellow faces the front.
 929198226b.m4a	Yellow faces the right.	Yellow faces the right.
@@ -227,12 +227,12 @@ a41dbab427.m4a	The goal: the first two layers. Four edges are missing, the ones 
 be6aff4915.m4a	Two blue corners are in their places already.	Two blue corners are in their places already.
 761eeac611.m4a	Three blue corners are in their places already.	Three blue corners are in their places already.
 e57cb2f171.m4a	Turn the whole cube over, x2: green comes to the top.	Turn the whole cube over, X 2: green comes to the top.
-8ee215b66e.m4a	Now the blue, white and red corner: pink.	Now the blue, white and red corner: pink.
-5a3d18f2fc.m4a	Now the blue, white and orange corner: pink.	Now the blue, white and orange corner: pink.
-82f16b1735.m4a	Now the blue, yellow and orange corner: pink.	Now the blue, yellow and orange corner: pink.
-a48889fbdb.m4a	Now the blue, yellow and red corner: pink.	Now the blue, yellow and red corner: pink.
-ed2267ad1a.m4a	Now the yellow and orange edge: pink.	Now the yellow and orange edge: pink.
-4b3c003d1d.m4a	Now the yellow and red edge: pink.	Now the yellow and red edge: pink.
+df4a47f062.m4a	Now the blue, white and red corner, highlighted in pink.	Now the blue, white and red corner, highlighted in pink.
+279eb52ed6.m4a	Now the blue, white and orange corner, highlighted in pink.	Now the blue, white and orange corner, highlighted in pink.
+0931b5e73e.m4a	Now the blue, yellow and orange corner, highlighted in pink.	Now the blue, yellow and orange corner, highlighted in pink.
+a146323750.m4a	Now the blue, yellow and red corner, highlighted in pink.	Now the blue, yellow and red corner, highlighted in pink.
+ea17b5b58b.m4a	Now the yellow and orange edge, highlighted in pink.	Now the yellow and orange edge, highlighted in pink.
+2019bed831.m4a	Now the yellow and red edge, highlighted in pink.	Now the yellow and red edge, highlighted in pink.
 67a5733020.m4a	Blue faces down.	Blue faces down.
 95e830a574.m4a	Blue faces the front.	Blue faces the front.
 9037aa79a2.m4a	Blue faces the right.	Blue faces the right.
@@ -276,12 +276,12 @@ e8a760fe5d.m4a	The orange cross is there already.	The orange cross is there alre
 be7857c4df.m4a	Two red corners are in their places already.	Two red corners are in their places already.
 060aaa57c1.m4a	Three red corners are in their places already.	Three red corners are in their places already.
 751085ab58.m4a	Turn the whole cube over, x2: orange comes to the top.	Turn the whole cube over, X 2: orange comes to the top.
-3f7187aae4.m4a	Now the red, yellow and blue corner: pink.	Now the red, yellow and blue corner: pink.
-5e72029bf2.m4a	Now the red, yellow and green corner: pink.	Now the red, yellow and green corner: pink.
-325106a3cf.m4a	Now the red, white and green corner: pink.	Now the red, white and green corner: pink.
-29d263079d.m4a	Now the red, white and blue corner: pink.	Now the red, white and blue corner: pink.
-b19164611f.m4a	Now the yellow and blue edge: pink.	Now the yellow and blue edge: pink.
-645d2fcc5f.m4a	Now the yellow and green edge: pink.	Now the yellow and green edge: pink.
+2b2b2d778a.m4a	Now the red, yellow and blue corner, highlighted in pink.	Now the red, yellow and blue corner, highlighted in pink.
+e787d9db82.m4a	Now the red, yellow and green corner, highlighted in pink.	Now the red, yellow and green corner, highlighted in pink.
+179521305a.m4a	Now the red, white and green corner, highlighted in pink.	Now the red, white and green corner, highlighted in pink.
+0f603730a3.m4a	Now the red, white and blue corner, highlighted in pink.	Now the red, white and blue corner, highlighted in pink.
+e70d4b43f6.m4a	Now the yellow and blue edge, highlighted in pink.	Now the yellow and blue edge, highlighted in pink.
+927f11fc55.m4a	Now the yellow and green edge, highlighted in pink.	Now the yellow and green edge, highlighted in pink.
 6855ad5e84.m4a	Red faces down.	Red faces down.
 8b43a05b83.m4a	Red faces the front.	Red faces the front.
 0a3f28c810.m4a	Red faces the right.	Red faces the right.
@@ -313,10 +313,10 @@ b9d8a7d175.m4a	The blue cross is there already.	The blue cross is there already.
 0897fe3db4.m4a	Two green corners are in their places already.	Two green corners are in their places already.
 1820fb1fe2.m4a	Three green corners are in their places already.	Three green corners are in their places already.
 098b224a5e.m4a	Turn the whole cube over, x2: blue comes to the top.	Turn the whole cube over, X 2: blue comes to the top.
-c4b0ad38c2.m4a	Now the green, yellow and red corner: pink.	Now the green, yellow and red corner: pink.
-2137b2acb4.m4a	Now the green, yellow and orange corner: pink.	Now the green, yellow and orange corner: pink.
-6faa574eed.m4a	Now the green, white and orange corner: pink.	Now the green, white and orange corner: pink.
-9da8041a28.m4a	Now the green, white and red corner: pink.	Now the green, white and red corner: pink.
+7d6c88e34f.m4a	Now the green, yellow and red corner, highlighted in pink.	Now the green, yellow and red corner, highlighted in pink.
+51f3fb77c4.m4a	Now the green, yellow and orange corner, highlighted in pink.	Now the green, yellow and orange corner, highlighted in pink.
+8c5eb85c2f.m4a	Now the green, white and orange corner, highlighted in pink.	Now the green, white and orange corner, highlighted in pink.
+2da51e5547.m4a	Now the green, white and red corner, highlighted in pink.	Now the green, white and red corner, highlighted in pink.
 3101501a3e.m4a	Green faces down.	Green faces down.
 377e1c42bb.m4a	Green faces the front.	Green faces the front.
 f3f666af80.m4a	Green faces the right.	Green faces the right.
@@ -348,10 +348,10 @@ bef3d5fd14.m4a	Step 2: the orange corners.	Step 2: the orange corners.
 c41a674989.m4a	Two orange corners are in their places already.	Two orange corners are in their places already.
 0c21a0f1a5.m4a	Three orange corners are in their places already.	Three orange corners are in their places already.
 9d0da7ecba.m4a	Turn the whole cube over, x2: red comes to the top.	Turn the whole cube over, X 2: red comes to the top.
-18b1013f46.m4a	Now the orange, white and blue corner: pink.	Now the orange, white and blue corner: pink.
-798982e0cb.m4a	Now the orange, white and green corner: pink.	Now the orange, white and green corner: pink.
-eedbe409af.m4a	Now the orange, yellow and green corner: pink.	Now the orange, yellow and green corner: pink.
-0a2c5963c2.m4a	Now the orange, yellow and blue corner: pink.	Now the orange, yellow and blue corner: pink.
+8df4f5f761.m4a	Now the orange, white and blue corner, highlighted in pink.	Now the orange, white and blue corner, highlighted in pink.
+7023e560aa.m4a	Now the orange, white and green corner, highlighted in pink.	Now the orange, white and green corner, highlighted in pink.
+de0a3f729a.m4a	Now the orange, yellow and green corner, highlighted in pink.	Now the orange, yellow and green corner, highlighted in pink.
+b30562538e.m4a	Now the orange, yellow and blue corner, highlighted in pink.	Now the orange, yellow and blue corner, highlighted in pink.
 0da30d7aa0.m4a	Orange faces down.	Orange faces down.
 799d018fa9.m4a	Orange faces the front.	Orange faces the front.
 cf9525d533.m4a	Orange faces the right.	Orange faces the right.

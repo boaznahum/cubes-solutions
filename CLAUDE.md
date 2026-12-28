@@ -4,16 +4,16 @@ Boaz's website of twisty-puzzle solutions (GitHub Pages from `main`): https://bo
 
 ## Read first
 
-1. **`HOW-TO-MAKE-A-GUIDE.md`: all the rules**, for the story, page, pictures, cheat sheets, videos, English and Hebrew. Read it before you change a page, picture, sheet or video.
+1. **Your role's rules** (`tools/role.sh` names them at the start; folder `rules/`). The rules for the story, page, pictures, cheat sheets, videos, English and Hebrew are in `HOW-TO-MAKE-A-GUIDE.md`: read it before you change a page, picture, sheet or video.
 2. The README of the puzzle folder you work on, and `TODO.md` for what that guide still lacks.
 3. `README.md`: folders, and how to add a puzzle.
 4. **Any app, or a new one:** `apps/HOW-TO-MAKE-AN-APP.md`, the common page for all apps. Boaz says "new app": the skill `new-app`.
 
-A new rule from Boaz goes in `HOW-TO-MAKE-A-GUIDE.md`, with its date, not here.
+A new rule from Boaz goes in `rules/` or `HOW-TO-MAKE-A-GUIDE.md`, where its readers look, with its date, not here.
 
 **Who is this session?** Its **role id** says it (`3x3-qa`, `skewb-app`, `manager`), not its branch. "You are the 3x3 QA", "manager", "restart", "prepare to shut down", or a clear: the skill `manager`, before anything else. Its tool: `tools/role.sh`.
 
-**His comments are GitHub issues,** "topic: ..." with a label for the topic. When he says **"sync issues"**, read and analyze all issues of your cube: `HOW-TO-MAKE-A-GUIDE.md`, section 1. Write `#7` in the commit, never "Fixes #7": only he closes an issue.
+**His comments are GitHub issues,** "topic: ..." with a label for the topic. When he says **"sync issues"**, read and analyze all issues of your cube: `rules/issues.md`. Write `#7` in the commit, never "Fixes #7": only he closes an issue.
 
 ## Never miss these
 

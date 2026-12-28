@@ -98,6 +98,21 @@ export class Drawing {
     for (let f = 0; f < 1;) { f = over(); this.show(cube, [...stay, ...go.map(m => ({ ...m, alpha: 1 - f })), ...come.map(m => ({ ...m, alpha: f }))]); await frame(); if (run !== this.run) return false; }
     return true;
   }
+  /** The outlines of this colour flash, softly, until over() says that the sentence is done; then they stand still again. While held() they wait (#202).
+   *  The cube is drawn only twice, without these outlines and with them; each frame mixes the two pictures, so that a phone has little to do. */
+  async flash(cube, marks, colour, over, held) {
+    const run = ++this.run, without = sheet(), whole = sheet(), keep = (c, l) => { this.show(cube, l); c.width = this.el.width; c.height = this.el.height; c.getContext('2d').drawImage(this.el, 0, 0); }; let ms = 0, t = performance.now(), last = null;
+    while (!over()) {
+      if (this.last !== last) { keep(without, marks.map(m => (m.colour === colour ? { ...m, alpha: 0 } : m))); keep(whole, marks); last = this.last; t = performance.now(); }      // at the start, and when the page has drawn the cube anew: another size, back from the background
+      const now = performance.now(); if (!held()) ms += now - t; t = now;
+      this.mix(without, whole, .58 + .42 * Math.cos(ms / PACE.flash * 2 * Math.PI)); await frame(); if (run !== this.run) return false;
+    }
+    this.show(cube, marks); return true;
+  }
+  /** Between two pictures: f = 0 the first, 1 the second. */
+  mix(one, two, f) {
+    const g = this.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'copy'; g.globalAlpha = 1 - f; g.drawImage(one, 0, 0); g.globalCompositeOperation = 'lighter'; g.globalAlpha = f; g.drawImage(two, 0, 0); g.restore();
+  }
   /** Plays one movement; the outlines go with it. True when it reached its end. */
   async play(cube, m, marks = [], faces = this.faces, more = false) {
     const run = ++this.run, { at, next, moving } = move(cube, m), then = carried(marks, m), whole = m.kind === 'hold' || m.kind === 'cube', over = this.clock(PACE[whole ? 'wholeTurn' : m.kind === 'all' ? 'openTurn' : 'turn']); let before = 0;

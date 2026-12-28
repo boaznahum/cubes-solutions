@@ -29,6 +29,9 @@ field() { sed -n "s/^$1: //p" <<< "$role"; }
 ids() { git grep -l '^state: ' "$ref" -- roles/ | sed -n 's/^.*:roles\/\([^/]*\)\.md$/\1/p'; }
 load() { role=$(git show "$ref:roles/$1.md" 2>/dev/null) && [ -n "$role" ]; }
 norm() { tr 'A-Z _' 'a-z--' <<< "$*" | sed 's/^the-//; s/^budget-\|^5x5-\|^bandaged-5x5-/bandaged-/; s/^hardware$/hw/; s/^cube-infra$/infra/; s/^cube-manager$/manager/'; }
+due() {     # ID: the manager and the QAs are restarted every two hours by the SessionsWatcher (Boaz, 2026-12-28)
+  case $1 in manager|*-qa) echo "- The SessionsWatcher restarts you about $(date -u -d '+2 hours' '+%H:%M UTC'): wait for its message, don't ask for /clear." ;; esac
+}
 mine() {    # my role: by the session; on the computer at home, where a session has no number, by the note in this work tree
   if [ -n "$session" ]; then local i; for i in $(ids); do load "$i" && [ "$(field session)" = "$session" ] && { echo "$i"; return; }; done; return 1; fi
   cat "$gitdir/role" 2>/dev/null
@@ -81,13 +84,23 @@ show() {    # ID: all that a session of this role must know
   [ -f "tools/$1/STATE.md" ] && echo "FIRST, before all this: read tools/$1/STATE.md, your memory, and do its \"The first five minutes\"."
   if git cat-file -e "$ref:memory/$1.md" 2>/dev/null; then echo; echo "--- Your memory (the issues are right where it is older)"; git show "$ref:memory/$1.md"; echo "--- End of the memory"; echo; fi
   [[ $(field state) == ready* ]] && echo "- You were ready to end. If you go on now: bash tools/role.sh take $1"
-  echo "- Read \"The sessions of a cube\" in HOW-TO-MAKE-A-GUIDE.md."
-  case $job in qa|manager) m=Sonnet ;; *) m=Opus ;; esac
+  local read="rules/all-roles.md"      # each role reads only its own rules (Boaz, 2026-12-28)
+  case $job in
+    manager) read="$read rules/sessions.md rules/issues.md" ;;
+    qa) read="$read rules/sessions.md rules/issues.md, and HOW-TO-MAKE-A-GUIDE.md section 1 (its other sections when you check that work)" ;;
+    guide) read="$read rules/worker.md rules/issues.md HOW-TO-MAKE-A-GUIDE.md" ;;
+    app) read="$read rules/worker.md rules/issues.md apps/HOW-TO-MAKE-AN-APP.md" ;;
+    video) read="$read rules/worker.md, and HOW-TO-MAKE-A-GUIDE.md sections 6 to 8" ;;
+    watcher) read="rules/all-roles.md and the skill sessions-watcher" ;;
+  esac
+  echo "- Read these rules, and no others unless your work needs them: $read."
+  case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
   echo "- FIRST check your model and effort (get_session): $m, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } < message.md"; done
   echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
   case $job in
     manager) echo "- Tell Boaz in two lines that you are here and what waits for them." ;;
+    watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     *) role=$(git show "$ref:roles/manager.md"); boss=$(field session); echo "- You report to the manager: send_message to session_$boss. Questions for Boaz go to the manager." ;;
   esac
@@ -100,7 +113,7 @@ show() {    # ID: all that a session of this role must know
 get 2>/dev/null
 case $1 in
 list) list "$2" ;;
-who) id=$(mine) && [ -n "$id" ] && load "$id" && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; }; exit 0 ;;
+who) id=$(mine) && [ -n "$id" ] && load "$id" && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; due "$id"; }; exit 0 ;;
 take|be)
   shift; anyway=; [ "${*: -1}" = --anyway ] && { anyway=1; set -- "${@:1:$#-1}"; }
   id=$(norm "$*"); load "$id" || { echo "There is no role \"$id\". All roles:"; list; exit 1; }
@@ -121,7 +134,7 @@ take|be)
   else git switch -q --no-track -c "$b" "$from" || exit 1; fi
   git push -q -u origin "$b" || exit 1
   write "$id" "working since $(date -u '+%Y-%m-%d %H:%M UTC')" "$session"; echo "$id" > "$gitdir/role"; get
-  git fetch -q origin main; show "$id"
+  git fetch -q origin main; show "$id"; due "$id"
   echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. Bring in what is new: git merge origin/main"
   echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
   echo "- Then look at the README of your cube's folder, its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."

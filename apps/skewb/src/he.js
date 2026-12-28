@@ -60,8 +60,8 @@ export const HE = {
 };
 const LIKE = [
   [/^Hold it with the (\w+) centre at the bottom and the (\w+) centre in front\.$/, (_, d, f) => `החזיקו אותו כש${centre(d)} למטה ו${centre(f)} מקדימה.`],
-  [/^We can take any white corner\. This one: (.*)\. It has a pink outline\.$/, (_, l) => `אפשר לקחת כל פינה לבנה. את זאת: ${row(l)}. המסגרת שלה ורודה.`],
-  [/^Now the (.*) corner, with the pink outline\.$/, (_, l) => `עכשיו הפינה ${all(l)}, עם המסגרת הוורודה.`],
+  [/^We can take any white corner\. This one, highlighted in pink, is (.*)\.$/, (_, l) => `אפשר לקחת כל פינה לבנה. את זאת: ${row(l)}. המסגרת שלה ורודה.`],
+  [/^Now the (.*) corner, highlighted in pink\.$/, (_, l) => `עכשיו הפינה ${all(l)}, עם המסגרת הוורודה.`],
   [/^The corner that goes there has white and (\w+), the front colour of the corner beside it\.$/, (_, c) => `בפינה ששייכת לשם יש לבן ו${M[c]}, הצבע הקדמי של הפינה שלידה.`],
 ];
 /** The Hebrew of a sentence, or nothing: then it is no sentence of the guiding. */

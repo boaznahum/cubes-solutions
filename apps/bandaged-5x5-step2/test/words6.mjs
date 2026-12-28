@@ -39,7 +39,7 @@ function check(cube, way, name) {
     for (const [i, a] of acts.entries()) {
       const plain = typeof a === 'string', say = tell(plain ? a : a.say), next = acts.slice(i).find(x => x.along || x.marks), l = a.marks || a.along || (acts.slice(i).some(x => x.move) ? s.before || next?.along || next?.marks : s.marks), orange = off(pick(l, 'orange')), cyan = pick(l, 'cyan'), wing = orange.length === 2 ? orange : null;
       if (six && say) {
-        const m = say.match(/^Now the (\w+) and (\w+) half: pink\.$/); if (m) true6(say, wing && wing.map(id => NAMES[col(id)]).sort().join() === [m[1], m[2]].sort().join());
+        const m = say.match(/^Now the (\w+) and (\w+) half, highlighted in pink\.$/); if (m) true6(say, wing && wing.map(id => NAMES[col(id)]).sort().join() === [m[1], m[2]].sort().join());
         const white = all.filter(p => !p.some(id => col(id) === 'W')).length, sides = SIDES.filter(good).length;
         if (say === S.seekHalf) true6(say, white > 0); if (say === S.stuck6) true6(say, white === 0 && sides < 4);
         if (say === S.goes6.F25 || say === S.goes6.F21) true6(say, wing && wing.every(id => 'UF'.includes(id[0])) && col(side(wing)) === ctr('F') && col(wing.find(id => id[0] === 'U')) === ctr(say === S.goes6.F25 ? 'R' : 'L'));

@@ -43,16 +43,16 @@ const L = SAY.leaf, HE = {
   })),
 };
 const LIKE = [
-  [/^Take the (\w+)-(\w+)-(\w+) corner, with the cyan outline\.$/, (_, a, b, c) => `קחו את הפינה ${M[a]}-${M[b]}-${M[c]}, עם המסגרת בתכלת.`],
+  [/^Take the (\w+)-(\w+)-(\w+) corner, highlighted in cyan\.$/, (_, a, b, c) => `קחו את הפינה ${M[a]}-${M[b]}-${M[c]}, עם המסגרת בתכלת.`],
   [/^It still needs its (\w+)-(\w+) leaf\.$/, (_, a, b) => `חסר לה העלה ה${M[a]}-${M[b]}.`],
   [/^The (\w+)-(\w+) leaf is in its place\.$/, (_, a, b) => `העלה ה${M[a]}-${M[b]} במקום שלו.`],
   [/^Hold it with the (\w+) star on top and the (\w+) star in front\.$/, (_, u, f) => `החזיקו אותה כשהכוכב ה${M[u]} למעלה והכוכב ה${M[f]} מקדימה.`],
-  [/^Take the (\w+) star, with the pink outline\.$/, (_, c) => `קחו את הכוכב ה${M[c]}, עם המסגרת הוורודה.`],
-  [/^All 4 corners here have (\w+): the cyan outline is its home\.$/, (_, c) => `בכל ארבע הפינות כאן יש ${M[c]}: המסגרת בתכלת היא הבית שלו.`],
+  [/^Take the (\w+) star, highlighted in pink\.$/, (_, c) => `קחו את הכוכב ה${M[c]}, עם המסגרת הוורודה.`],
+  [/^All 4 corners here have (\w+): this is its home, highlighted in cyan\.$/, (_, c) => `בכל ארבע הפינות כאן יש ${M[c]}: המסגרת בתכלת היא הבית שלו.`],
   [/^The (\w+) star is at home\.$/, (_, c) => `הכוכב ה${M[c]} בבית.`],
   [/^After white comes (\w+)\.$/, (_, c) => `אחרי הלבן בא ${M[c]}.`],
-  [/^So the next corner has white and (\w+): the one with the pink outline\.$/, (_, c) => `אז בפינה הבאה יש לבן ו${M[c]}: זאת עם המסגרת הוורודה.`],
-  [/^Now the corner with white and (\w+), with the pink outline\.$/, (_, c) => `עכשיו הפינה עם לבן ו${M[c]}, עם המסגרת הוורודה.`],
+  [/^So the next corner has white and (\w+): the one highlighted in pink\.$/, (_, c) => `אז בפינה הבאה יש לבן ו${M[c]}: זאת עם המסגרת הוורודה.`],
+  [/^Now the corner with white and (\w+), highlighted in pink\.$/, (_, c) => `עכשיו הפינה עם לבן ו${M[c]}, עם המסגרת הוורודה.`],
 ];
 /** The Hebrew of a sentence, or nothing: then it is no sentence of the guiding. */
 export function he(t) { if (HE[t]) return HE[t]; for (const [like, make] of LIKE) if (like.test(t)) return t.replace(like, make); return null; }

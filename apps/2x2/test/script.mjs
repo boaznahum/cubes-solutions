@@ -17,7 +17,7 @@ function holds(t, c, marks, s, coming) {
   const orange = marks.filter(m => m.colour === 'orange' && m.at).map(m => m.at), cyan = marks.filter(m => m.colour === 'cyan' && m.at).map(m => m.at), at = orange[0], list = l => l.map(w => LETTER[w]).sort().join(''), fitsUp = p => c.see(p, 'U') === 'W';
   const m = (() => { for (const k of ['which', 'above', 'below']) { const r = new RegExp('^' + (k === 'which' ? SAY.which('(\\w+)') : SAY[k]('(\\w+)', '(\\w+)')).replace(/\./g, '\\.') + '$').exec(t); if (r) return [k, ...r.slice(1)]; } })();
   if (m) { if (m[0] === 'which') return m[1] === m[2] && c.see('UFL', 'F') === LETTER[m[1]] && fitsUp('UFL'); return list(m.slice(1)) === c.piece(m[0] === 'above' ? 'UFR' : 'DFR').replace(m[0] === 'above' ? 'Y' : 'W', ''); }
-  const now = /^Now the (\w+), (\w+) and (\w+) corner: pink\.$/.exec(t); if (now) return orange.length === 1 && c.piece(at) === list(now.slice(1)) && c.piece(at).includes('W') && c.piece(at).includes(c.see('UFL', 'F'));
+  const now = /^Now the (\w+), (\w+) and (\w+) corner, highlighted in pink\.$/.exec(t); if (now) return orange.length === 1 && c.piece(at) === list(now.slice(1)) && c.piece(at).includes('W') && c.piece(at).includes(c.see('UFL', 'F'));
   const white = Object.entries(SAY.white).find(([, x]) => x === t); if (white) return at === 'DFR' && c.see(at, white[0]) === 'W';
   const row = Object.entries(SAY.take).find(([, x]) => x === t); if (row && s.stage === 'places') return orange.length === 1 && home(c, at); if (row) return orange.length === +row[0] && orange.every(p => c.piece(p).includes('W'));
   const rights = TOP.filter(p => home(c, p)), others = TOP.filter(p => !home(c, p)).sort().join(), across = ['UBL,UFR', 'UBR,UFL'].includes([...rights].sort().join()), after = m => c.copy().turn(m), all = x => TOP.every(p => home(x, p));
@@ -53,7 +53,7 @@ function arrowTrue([kind, a, ...b], act, next, s, c, k) {
 }
 const total = { beginner: [0, 0, 0], advanced: [0, 0, 0] }, kinds = {};
 function check(steps, way, start) {
-  const told = steps.flatMap(s => s.acts.map(text)), swapped = told.findIndex(t => /The other two are swapped\.$/.test(t || ''));                       // two swapped corners: the name, right after it, once (#187)
+  const told = steps.flatMap(s => s.acts.map(text)), swapped = told.findIndex(t => /the other two are swapped\.$/.test(t || ''));                       // two swapped corners: the name, right after it, once (#187)
   if (way in total && (told.filter(t => t === SAY.parity).length !== (swapped < 0 ? 0 : 1) || swapped >= 0 && told[swapped + 1] !== SAY.parity)) wrong(`${way}: parity is not said once, right after the two swapped corners`);
   const end = steps[steps.length - 1];
   if (!end.after.solved() || !end.end) wrong(`${way}: not solved at the end`);
@@ -67,7 +67,8 @@ function check(steps, way, start) {
       if (a.marks) marks = a.marks;
       const next = s.acts.slice(k).find(x => x.move)?.move, t = text(a);
       if (t && !holds(t, c, marks, s, next)) wrong(`${way}: not true: ${t} (${s.title})`);
-      if (/: pink\./.test(t || '') && !marks.some(m => m.colour === 'orange')) wrong(`"orange" is said, nothing is orange: ${t}`);
+      if (/highlighted in pink/.test(t || '') && !marks.some(m => m.colour === 'orange') || /highlighted in cyan/.test(t || '') && !marks.some(m => m.colour === 'cyan')) wrong(`an outline is named that is not there: ${t}`);
+      if (/: (pink|cyan)\./.test(t || '')) wrong(`a sentence ends in the colour of the outline (#202): ${t}`);
       for (const arrow of a.arrows || []) { kinds[arrow[0]] = (kinds[arrow[0]] || 0) + 1; if (n && !/[xyz]/.test(next)) wrong('an arrow after the first turn'); if (!arrowTrue(arrow, a, next, s, c, k)) wrong(`${way}: the arrow ${arrow} is not what happens (${s.title})`); }
       if (a.move) { n++; c = c.copy().turn(a.move); marks = carried(marks, a.move); }
     });
