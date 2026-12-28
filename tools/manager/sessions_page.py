@@ -47,7 +47,7 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "#204 is live (1.3); #202 next.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
+        ("work", "#204 is live (1.3); #202 next.", "session_01YRgLpZvv2BprbwWNFT9tiS"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
         ("wait", "#202 is live (Polaris 1.4).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
