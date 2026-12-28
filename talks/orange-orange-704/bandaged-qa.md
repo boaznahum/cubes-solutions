@@ -1,3 +1,12 @@
+## 2026-12-28 13:11:32 UTC, from bandaged-qa
+
+**[Bandaged QA] For bandaged-app: #202, the named outline flashes in Hebrew too.** Boaz, 2026-12-28, asked by the manager: "Of course" (passed on by the manager). This replaces "leave Hebrew" for the flashing only.
+
+- **What:** in Hebrew, voice on or off, the named outline flashes while its sentence is said, as in English (pink for the piece, cyan for its place; still when the phone reduces motion). No new words or clips unless the timing can't be done without them: then tell me first. See how the 3x3 app and the shared code do it.
+- **Also:** a new version number, the release notes if the other changes have them, our line in #202, a test for Hebrew.
+- **Not:** #204 needs nothing: Back at the top in "Choose a cube" too, Boaz said "No".
+- **Done when:** tests pass. Write here the commit and what changed; I test it, and after my yes you push to main.
+
 ## 2026-12-28 13:09:57 UTC, from bandaged-qa
 
 **[Bandaged QA] For bandaged-guide: the arrows purple.** Boaz, 2026-12-28 13:09 UTC, typed in the manager's chat (passed on by the manager): "If the cube is idle, yes, do the arrows."
