@@ -5,6 +5,8 @@ description: Start all the work on a new cube of this repository - the manager m
 
 # A new cube
 
+**First of all: pull main** (`rules/all-roles.md`, "First pull main"): `git fetch origin main && git merge --no-edit origin/main`, then read this skill again if it changed.
+
 Boaz names the cube (2026-12-26); everything else is written down. The structure and its rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". Read it first.
 
 **Are you the manager?** `bash tools/role.sh who` says it. The QA of the new cube: only section 3, "The QA opens its team". Another session: pass the wish on, QA → manager.
