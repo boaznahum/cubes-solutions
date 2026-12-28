@@ -1,9 +1,10 @@
-Saved 2026-12-28 20:23 UTC, commit 57efd9bf
+Saved 2026-12-28 20:23 UTC, commit f02529ed
+
 
 # Memory of 2x2-video (2026-12-28, 20:26 UTC)
 **All is on main** (`57efd9bf`), nothing half done. Boaz said yes to all four films (#167). ENGLISH ONLY.
 **In Drive,** "2x2/Temp, not for YouTube": "2x2, for YouTube when Boaz says so" (five folders: full film 13:35 and four parts, each film, text, subtitles, thumbnail), "2x2, full video, English, small.mp4", and "part 1" to "part 4".
-**Waits for hw** (talk white-white-324, as video-2x2): it puts the five "English title, description, tags.txt" of `762e21a0` in those folders (they have the public address boaznahumcubes@gmail.com). Look that all five are changed (size and time), tell the QA.
+**hw has nothing open for me.** The texts in Drive are those of `762e21a0`, with the public address.
 **Waits for Boaz:** the yes to YouTube; nothing goes up before.
 **Hebrew:** waits until Boaz has gone over the 3x3's Hebrew. `hebrew.txt` is a draft; the films leave room (`room hebrew`); `voice_he.py` stops if a sentence is too long. Then also Hebrew texts, subtitles (.ytt), thumbnails (`tools/thumb_he.py`).
 **A new or changed film gets the public address in the corner** (`contact.on_video`, in `make.py` since today); finished ones are not drawn again for it.
