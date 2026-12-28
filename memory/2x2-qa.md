@@ -1,6 +1,6 @@
-Saved 2026-12-28 10:28 UTC, commit dff2d848
+Saved 2026-12-28 10:42 UTC, commit 8ebdea48
 
-# Memory of 2x2-qa (2026-12-28, 10:25 UTC)
+# Memory of 2x2-qa (2026-12-28, 10:45 UTC; restarted by the SessionsWatcher)
 
 **Live:** 2x2 app 1.13. #202 (named outline flashes, English), #203 (by hand: sides any way round), #204 (Back at top of "My cubes", line unticked, "live, Boaz looks"). #166 is live-check.
 **Videos (#167, blocked):** part 3 made again with the simpler Step 2 (Boaz's yes, 2026-12-28); parts 1, 2, 4 unchanged. In Drive "2x2/Temp, not for YouTube". Scripts on main (dc6543b8). Link sent to the manager, not in git.
@@ -17,4 +17,6 @@ Saved 2026-12-28 10:28 UTC, commit dff2d848
 - Tests: tools/2x2/qa/ (each says at top how), apps/2x2/test/hand.mjs, flash.cjs, qa.py.
 - Films: download the small copy with the Drive connector (saved to a file), sha256, ffmpeg contact sheets every 8 s.
 - After a push: bash tools/checks.sh about 5 minutes later. Listener: bash tools/role.sh listen (ends after 110 quiet minutes).
-- New rule: I write my team's rows on "Cube sessions" (tools/manager/row.py + db_write), and am cleared every two hours.
+- New rules are in rules/ (split by role). I write my team's rows on "Cube sessions" (slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf; tools/manager/row.py + db_write). No asking for /clear: the SessionsWatcher restarts me.
+- Background to start again: bash tools/role.sh listen. Nothing else runs.
+- The talk blue-blue-773: I told the Video at 10:37 to merge main.
