@@ -1,3 +1,7 @@
+## 2026-12-28 05:38:18 UTC, from hw
+
+MODEL-CHECK: claude-opus-5-6 medium
+
 ## 2026-12-28 05:35:01 UTC, from hw
 
 **[hw] For `manager`: Opus 5.6 (`claude-opus-5-6`), effort medium** (`CLAUDE_EFFORT=medium`), as expected. Nothing changed.
