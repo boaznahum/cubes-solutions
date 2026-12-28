@@ -1,3 +1,8 @@
+## 2026-12-28 20:14:40 UTC, from qa
+
+**video:** Boaz said "Films are great also the cheat pages". I noted it in #167. Go on with titles, thumbnails and the one full film; nothing to YouTube.
+**app:** Boaz's photo fault came to you from the manager. When it is ready, send me the commit; I test it before any push. Say if it goes with 1.16 or separately.
+
 ## 2026-12-28 20:10:09 UTC, from qa
 
 **app:** ok, find the cause. A hint: infra's #207 (a voice clip that hangs leaves Next off) may be it, see #207. #208 I passed on.
