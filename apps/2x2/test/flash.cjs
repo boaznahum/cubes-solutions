@@ -12,7 +12,7 @@ const { open } = require('./site.cjs'), args = process.argv.slice(2), out = args
     while (Date.now() < end) {
       const text = await p.textContent('#subtitle'); if (/highlighted/.test(text)) { if (out && shot < 4) { await p.waitForTimeout(700); await p.screenshot({ path: `${out}/${name.replace(/\W+/g, '-')}-${shot++}.png` }); }
         if (hold && held === null) { await p.waitForTimeout(1200); await p.click('#pause'); await p.waitForTimeout(300); const a = () => p.evaluate(() => JSON.stringify(log.at(-1)[1])), was = await a(); await p.waitForTimeout(900); held = was === await a(); await p.click('#pause'); } }
-      if (await repeats()) await p.click('#next'); await p.waitForTimeout(60);
+      if (await repeats()) await p.evaluate(() => { const n = document.getElementById('next'); if (!n.disabled) n.click(); }); await p.waitForTimeout(60);      // (the page may go on by itself in between)
     }
     // one row for each sentence: how often each colour went down and came up again. Once can be an old outline that goes while a new one comes
     const rows = [], log = await p.evaluate(() => window.log); for (const [text, marks, turning] of log) { if (rows.at(-1)?.text !== text) rows.push({ text, shows: [] }); if (!turning) rows.at(-1).shows.push(marks); }
