@@ -1,4 +1,6 @@
-Saved 2026-12-28 19:03 UTC, commit 5d28b3d2
+Saved 2026-12-28 19:15 UTC, commit 980cc2a1
+
+**Newest, 28 December, 19:35 UTC:** new session. The Polaris QA was asked to test 24638dfb (= 54be90b4 for the app). For #140 to main use COMMIT 24638dfb, not later: 980cc2a1 after it is #207, repaired and tested, which still needs the next version number and note in all five apps, and the green of the QAs, after #140 is live. "Not begun" below is old for #207.
 
 **State on 28 December, about 19:05 UTC:** all sessions ended on Boaz's order (told by the SessionsWatcher). Everything is committed on `claude/role-infra`; nothing unfinished is on `main`.
 
