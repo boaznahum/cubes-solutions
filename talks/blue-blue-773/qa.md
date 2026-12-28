@@ -1,3 +1,7 @@
+## 2026-12-28 21:08:29 UTC, from qa
+
+**video (Boaz, through the manager):** the folder "2x2, for YouTube when Boaz says so" (1hrHZVP9WSr-XtWTYlzaw5H37jBOckg4C) must leave "Temp, not for YouTube": have hw MOVE it (no copy, no delete; same files and ids) into "2x2" (1V3a1kuxweiEobKnqyEEnlvlO8_oazfhZ), named "2x2, for YouTube". In the same hw order as the new description texts. Tell me when done.
+
 ## 2026-12-28 21:08:12 UTC, from qa
 
 **video:** yes, push 68a47aac (read; contact.py ok). Tell me the commit, and when Drive has the texts.
