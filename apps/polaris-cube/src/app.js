@@ -48,9 +48,12 @@ function row(title, line, onclick) {
 }
 const pictures = (list, cubes) => [...list.querySelectorAll('canvas')].forEach((e, i) => new Drawing(e, true).show(cubes[i]));
 let bank = null;
+const loaded = async () => { try { bank ||= await (await fetch('cubes.json', { cache: 'no-cache' })).json(); say(''); return true; } catch { say('The cubes could not be loaded. Check your connection and try again.'); return false; } };
+/** Straight to one of the three steps: the first ready cube, at the page where this step begins. */
+Object.keys(STAGES).forEach(stage => { $('step' + STAGES[stage][0]).onclick = async () => { if (await loaded()) begin(ready(bank[0]), 'bank', null, false, stage); }; });
 $('choose').onclick = async () => {
-  try { bank ||= await (await fetch('cubes.json', { cache: 'no-cache' })).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
-  say(''); screen('bank'); const cubes = bank.map(ready);
+  if (!await loaded()) return;
+  screen('bank'); const cubes = bank.map(ready);
   $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i])), () => begin(cubes[i], 'bank')))); pictures($('list'), cubes);
 };
 
@@ -150,10 +153,10 @@ function naming(box, { k, name, saved }) {
 }
 $('mine').onclick = library;
 
-/** last: a kept cube, to go on with. still: after a reload. */
-function begin(cube, source, last = null, still = false) {
+/** last: a kept cube, to go on with. still: after a reload. stage: straight to this step. */
+function begin(cube, source, last = null, still = false, stage = null) {
   from = source; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || recent().find(k => start(k) === start({ parts }))?.id || Date.now().toString(36); build();      // the same cube again is not a second row
-  at = last ? stepOf(steps, last) : 0; screen('guide');
+  at = last ? stepOf(steps, last) : stage ? jumped = steps.findIndex(s => s.stage === stage) : 0; screen('guide');
   if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
 }
 /** The two ways, and the small line under the heading. */
@@ -216,8 +219,8 @@ function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r
 
 /** What the page shows beside the cube: the corner in question, straight on. */
 const beside = s => (s.close ? { piece: pieceAt(s.cube, s.close.place), round: !!s.close.round } : null);
-/** The outline that a sentence names flashes until the sentence is over: pink the piece, cyan its place (#202). The languages in which it does: Hebrew keeps its words for now, and stands still (Boaz, 2026-12-28). */
-const FLASHES = { en: true, he: false }, namedIn = t => (FLASHES[words.lang] && { pink: 'orange', cyan: 'cyan' }[/highlighted in (pink|cyan)/.exec(t)?.[1]]) || null;
+/** The outline that a sentence names flashes until the sentence is over: pink the piece, cyan its place (#202). In Hebrew too (Boaz, 2026-12-28); t is always the English sentence. */
+const namedIn = t => ({ pink: 'orange', cyan: 'cyan' })[/highlighted in (pink|cyan)/.exec(t)?.[1]] || null;
 /** Shows step i. One thing after the other: a sentence, then the movement it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {               // done: movements of this step that the reader has made already; fast: it runs to the next sub-step
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it

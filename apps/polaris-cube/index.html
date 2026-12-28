@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polaris Cube: the app</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="Be guided through a Polaris Cube, move by move, with a live cube on your phone.">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="stylesheet" href="../../guides/assets/style.css">
@@ -32,6 +31,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
 #safe { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: 1rem 0 0; }
 #mine { width: 100%; margin-top: .6rem; }
+#three { margin: .8rem 0 .3rem; } #steps { display: flex; gap: .4rem; } #steps button { flex: 1 1 0; min-width: 0; padding: .4rem .1rem; line-height: 1.3; } #steps button > * { display: block; pointer-events: none; } #steps span { font-size: .85rem; white-space: nowrap; }
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 .pick canvas { width: 84px; height: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
 .own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; } .own svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -106,6 +106,8 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
       <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready one</span></button>
       <button id="free" aria-label="Turn a live cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v5h-5M19.5 9A8 8 0 1 0 20 13.5M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2L12 15.5l-1.2-2.3L8.5 12l2.3-1.2z"/></svg><span>Turn it</span></button>
     </div>
+    <p id="three">The three steps. Tap one to see it:</p>
+    <div id="steps"><button id="step1"><b>Step 1</b><span>The corners</span></button><button id="step2"><b>Step 2</b><span>The stars</span></button><button id="step3"><b>Step 3</b><span>The leaves</span></button></div>
     <button id="mine">My cubes</button>
     <!-- it must stay true (issue 91): if the app ever sends something away, or needs a sign-up, these words change first -->
     <p id="safe">Free, nothing to install, no sign-up. This is a plain web page on GitHub, and everyone can read <a href="https://github.com/boaznahum/cubes-solutions/tree/main/apps/polaris-cube">its code</a>.</p>
@@ -121,7 +123,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 
   <section id="bank" hidden>
     <h2>Choose a cube</h2>
-    <p>From the last three leaves to a mixed cube.</p>
+    <p>The first five go through all three steps.</p>
     <div id="list" class="list"></div>
     <div class="row"><button id="bankBack">Back</button></div>
   </section>
