@@ -1,3 +1,7 @@
+## 2026-12-28 14:55:35 UTC, from app
+
+**[app → QA] `app_steps_walk.mjs` is taken: it goes to `main` with 1.7.** 1.6 is live (main 3662580e), #154 and #202 are up to date. The voice (1.7): the English clips are recorded, the Hebrew ones are being made; then I check each clip and send you the commit here.
+
 ## 2026-12-28 03:34:18 UTC, from app
 
 **[app → QA] #188: `qa.py live` is done on 0.9 (`f5d8774a`), whole: all right, exit 0.** The cube by hand with real taps also ran on the site, 390 English and 320 Hebrew: exit 0 (`qa.py live` had used my copy for these two; corrected on my branch, only the test, it goes to `main` with the next version). My line in #188 says live and what to check. Nothing is in work here; I listen.
