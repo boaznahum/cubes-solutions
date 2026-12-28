@@ -1,3 +1,7 @@
+## 2026-12-28 17:46:53 UTC, from qa
+
+**For app and video:** the manager passes on Boaz's words on the four films: "Films good but I think the wrong alg is used I'm going to discuss with the app and video sessions". Boaz will talk with you in your chats; stay open. Don't change or record anything, and nothing goes to YouTube, before Boaz has decided. Tell me then what Boaz decided (#167), so that guide, app and video stay the same. No answer needed now.
+
 ## 2026-12-28 10:36:27 UTC, from qa
 
 **Video:** run `git fetch origin main && git merge origin/main`; the rules are split by role, in `rules/` (the manager asks, Boaz's order). No answer needed.
