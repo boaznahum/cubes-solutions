@@ -145,7 +145,7 @@ TODO = [
 MODEL = {sid: "Sonnet 5.6" for sid in ("session_01YRgLpYDGDf9wvbULmxCJH7", "session_01YRgLpbyTN3P1tJMoMyefgU", "session_01YRgLpYkPUD5tJtjWhxBHFq")}
 MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "session_01YRgLpZYNCYjDJ754N94ixx", "session_01YRgLpYLmA7DHmMTMGhkKq4",
                                       "session_01YRgLpYm78de65kZ4M4DSwV")}                              # read on 2026-12-28, 05:26 UTC
-EFFORT = {sid: "medium" for sid in MODEL if sid != "session_01YRgLpYm78de65kZ4M4DSwV"}                  # the same reading
+EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
 
 
 def levels():
