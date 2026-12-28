@@ -10,6 +10,7 @@ Stages: 1 the solution (#147), 2 the guiding with ready Skewbs (#148), 3 photos 
 | No white corner fits yet | the one that needs no turn of the whole Skewb, if there is one |
 | Several ways to hold it for a case | the one with the fewest turns of the whole Skewb |
 | Which colour to start with | always white, as in the guide, also in Advanced |
+| By hand: which side first (#188) | any: the centres move, so none is given and none is named. The first side is the front, then three turns to the left, then tilted towards you |
 | A step that is done already | skipped, and the first words say so |
 
 ## Beginner and Advanced

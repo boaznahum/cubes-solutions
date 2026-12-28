@@ -8,7 +8,7 @@ from the text itself. The marks don't change how the page looks. Never type them
     python3 tools/2x2/marks.py --check    # are they all there, and is every sequence one that model.py has checked?
 
 data-case    the name of the case               data-at      where the corner is (UFR = top front right; places: the one that stays)
-             places-beside: the swapped two at the left. places-across: any hold, then U until it fits. places-swap: the swapped two in front
+             places-parity: swaps the two at the left; then count the other three again. places-swap: the swapped two in front
 data-shows   "white D": its white faces down    data-times   so many times ("twice")
 """
 import os
@@ -27,8 +27,7 @@ MARKS = [
     ('white', '<li>White facing down: first ', "R' D2 R D", 'case="corner-in" at="DFR" shows="white D"'),
     ('white', '<li>Take it down: ', "R' D' R", 'case="corner-out" at="UFR"'),
     ('places', '<li>Do ', "U R U' L' U R' U' L", 'case="places" at="UFR"'),
-    ('places', '<li>Do ', "U R U' L' U R' U' L U2 <br>U R U' L' U R' U' L U'", 'case="places-beside"'),
-    ('places', '<li>Do ', "U R U' L' U R' U' L U' <br>U R U' L' U R' U' L", 'case="places-across"'),
+    ('places', '<li>Do ', "U R U' L' U R' U' L U2 <br>U R U' L' U R' U' L U'", 'case="places-parity" at="UFR"'),
     ('orient', 'Yellow on its right side: do ', "(R' D' R D) ×2", 'case="twist" at="UFR" shows="yellow R"'),
     ('orient', 'Yellow in front: do ', "(R' D' R D) ×2", 'case="twist" at="UFR" shows="yellow F" times="2"'),
     ('advanced', '<li>Do ', "R' F R' B2 R F' R' B2 R2 U'", 'case="places-swap"'),

@@ -23,18 +23,18 @@ const SHADOW = [`#version 300 es
 in vec4 at; uniform mat3 pose[${MOST}], from; void main() { vec3 p = from * (pose[gl_InstanceID] * at.xyz); gl_Position = vec4(p.xy / ${REACH}, -p.z / ${REACH}, 1.); }`, `#version 300 es
 void main() {}`];
 const PICTURE = [`#version 300 es
-in vec4 at, normal; uniform mat3 pose[${MOST}], cam; uniform vec4 view; uniform vec3 lamp[4], paint[${MOST * 3}]; uniform int together[${MOST}]; out vec3 N, P, L0, L1, L2, L3, own, ownN; flat out vec3 colour;
+in vec4 at, normal; uniform mat3 pose[${MOST}], cam; uniform vec4 view; uniform vec3 eye, lamp[4], paint[${MOST * 3}]; uniform int together[${MOST}]; out vec3 N, P, L0, L1, L2, L3, own, ownN, ownEye; flat out vec3 colour;
 // The light of a square lamp on a point, for every direction that the surface can have: its product with the normal is the light.
 vec3 light(vec3 p, vec3 n) { vec3 u = abs(n.y) > .5 ? vec3(1., 0., 0.) : vec3(0., 1., 0.), w = cross(n, u), sum = vec3(0.); vec3 c[4] = vec3[4](u + w, w - u, -u - w, u - w);
   for (int i = 0; i < 4; i++) { vec3 a = normalize(n * ${FAR}. + c[i] * ${HALF}. - p), b = normalize(n * ${FAR}. + c[(i + 1) % 4] * ${HALF}. - p); sum += normalize(cross(a, b)) * acos(clamp(dot(a, b), -1., 1.)); }
   return sum / 6.2831853; }
-void main() { mat3 m = pose[gl_InstanceID]; vec3 p = m * at.xyz; P = p; N = m * normal.xyz; own = abs(at.xyz); ownN = abs(normal.xyz); int c = int(at.w * 32767. + .5); bool strip = c > 2; colour = paint[gl_InstanceID * 3 + c % 3] * (strip ? .25 : 1.); L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]); L3 = light(p, lamp[3]);
+void main() { mat3 m = pose[gl_InstanceID]; vec3 p = m * at.xyz; P = p; N = m * normal.xyz; own = abs(at.xyz); ownN = normal.xyz * sign(at.xyz); ownEye = (eye * m) * sign(at.xyz); int c = int(at.w * 32767. + .5); bool strip = c > 2; colour = paint[gl_InstanceID * 3 + c % 3] * (strip ? .25 : 1.); L0 = light(p, lamp[0]); L1 = light(p, lamp[1]); L2 = light(p, lamp[2]); L3 = light(p, lamp[3]);
   vec3 q = cam * p; gl_Position = vec4(q.xy * view.xy + view.zw, -q.z * .2, 1.); if (strip && (together[gl_InstanceID] >> (c / 3 - 1) & 1) == 0) gl_Position = vec4(2., 2., 2., 1.); }`, `#version 300 es
 precision highp float; precision highp sampler2DShadow;
-in vec3 N, P, L0, L1, L2, L3, own, ownN; flat in vec3 colour; uniform vec3 eye, lamp[4]; uniform vec4 power; uniform float alpha, sky; uniform bool flatly; uniform mat3 from[${DIRS}]; uniform sampler2DShadow depth; out vec4 result;
+in vec3 N, P, L0, L1, L2, L3, own, ownN, ownEye; flat in vec3 colour; uniform vec3 eye, lamp[4]; uniform vec4 power; uniform float alpha, sky; uniform bool flatly; uniform mat3 from[${DIRS}]; uniform sampler2DShadow depth; out vec4 result;
 const int LAMP[${LAMP.length}] = int[](${LAMP});
 void main() {
-  if (flatly) { if (!gl_FrontFacing) discard; float far = max(own.x, max(own.y, own.z)); vec3 side = vec3(greaterThanEqual(own, vec3(far))); result = vec4(step(.1, colour.r) * step(.9, far) * step(.6, dot(side, normalize(ownN)))); return; }      // only its faces on the outside of the cube, not the walls of its gaps: one plain shape
+  if (flatly) { if (!gl_FrontFacing) discard; float far = max(own.x, max(own.y, own.z)); vec3 side = vec3(greaterThanEqual(own, vec3(far))); result = vec4(step(.1, colour.r) * step(.9, far) * step(.6, dot(side, normalize(ownN))) * step(.25, dot(side, ownEye))); return; }      // only its faces on the outside of the cube, not the walls of its gaps and no face seen almost from the side: one plain shape
   vec3 n = normalize(N); if (dot(n, eye) < 0.) n = normalize(n - eye * dot(n, eye) * 1.01);
   vec4 seen = vec4(0.), all = vec4(1e-4); float free = 0., most = 1e-4;
   for (int i = 0; i < ${DIRS}; i++) {
@@ -126,9 +126,9 @@ class Scene {
 }
 /** The one WebGL canvas; null while the phone has taken it away. */
 export function scene() { if (shared?.g.isContextLost()) shared = null; if (!shared) { shared = new Scene(); if (shared.g.isContextLost()) shared = null; } return shared; }
-/** Draws a Polaris into a 2D canvas. how: {scale, x, y: in points of the canvas, yaw, pitch, grey(piece), pale(piece): almost white, what a move leaves in its place}
+/** Draws a Polaris into a 2D canvas. how: {scale, x, y: in points of the canvas, yaw, pitch, grey(piece), pale(piece): almost white, what a move leaves in its place, paint(piece, side): another colour for this side, or none: grey}
  *  only(piece): the others are not there. mirror: 'L', 'B' ...: this side as if you saw it through the puzzle, moved to the side that faces us. mask(piece): no picture, only where the outer faces of these pieces are seen: white, all the rest is clear. keep: don't wipe the canvas before. */
-export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false, pale = () => false, only = null, mirror = null, mask = null, keep = false }) {
+export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false, paint = null, pale = () => false, only = null, mirror = null, mask = null, keep = false }) {
   const S = scene(); if (!S) return false;
   const { g, picture: p } = S, cam = camera(yaw, pitch), { width: w, height: h } = canvas;
   if (mirror) { const a = AXIS[mirror], m = [0, 4, 8].reduce((l, i, k) => { l[i] = a[k] ? -1 : 1; return l; }, Array(9).fill(0)); pose = Object.fromEntries(PIECES.map(q => [q, times(m, pose[q])])); }
@@ -136,7 +136,7 @@ export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false
   g.useProgram(p.p); g.uniformMatrix3fv(p.cam, true, cam); g.uniform4fv(p.view, S.view); g.uniform3fv(p.lamp, S.lamps.flat()); g.uniform3fv(p.eye, S.eye); g.uniform1f(p.alpha, 1);
   g.uniform4fv(p.power, GUIDE.light.watts.map((v, i) => (i === 3 && S.lamps.indexOf(AXIS.D) < 3 ? 0 : v)).map(v => v / (Math.PI * 4 * HALF * HALF))); g.uniform1f(p.sky, GUIDE.light.sky); g.uniformMatrix3fv(p.from, true, S.from.flat()); g.uniform1i(p.depth, 0); g.uniform1i(p.flatly, mask ? 1 : 0);
   if (!only) S.put(p, 'core', ONE.map(v => v * SHORT), (mask ? [0, 0, 0, 0, 0, 0, 0, 0, 0] : [LIN.dark, LIN.dark, LIN.dark].flat()), [0]);
-  const strips = S.strips(); for (const k of KINDS) if (S.of[k].length) S.put(p, k, S.placed[k], S.of[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => (mask ? (mask(q) ? [1, 1, 1] : [0, 0, 0]) : grey(q) ? LIN.grey : pale(q) ? PALE[c] : LIN[c]))), strips[k]);
+  const strips = S.strips(); for (const k of KINDS) if (S.of[k].length) S.put(p, k, S.placed[k], S.of[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => (mask ? (mask(q) ? [1, 1, 1] : [0, 0, 0]) : grey(q) ? LIN.grey : pale(q) ? PALE[c] : paint ? LIN[paint(q, c) || 'grey'] : LIN[c]))), strips[k]);
   const o = canvas.getContext('2d'); if (!keep) o.clearRect(0, 0, w, h); o.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
   return true;
 }

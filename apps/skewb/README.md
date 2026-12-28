@@ -7,6 +7,7 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `src/engine.js` | **the solution**: the guide's four steps and nothing else. It gets no Skewb that it can turn; it says one thing to do |
 | `src/page.js` | reads the 10 cases from the guide's page (its `data-case` marks, written by `tools/skewb/marks.py`) |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
+| `src/hand.js` | "By hand" (#188): the squares of each side, the turns between the sides, and the check after each tap. The page itself: `apps/shared/byhand.js` |
 | `src/cube.js`, `src/legal.js` | the Skewb: 30 squares, `U` a centre, `UURF` the U side of corner URF; the names of the colours |
 | `src/guide.js`, `src/way.js` | the steps for the reader, "Beginner" and "Advanced"; the change between them |
 | `src/say.js`, `src/he.js`, `src/words.js` | every sentence; its Hebrew; all other texts of the page |
@@ -57,6 +58,10 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `node test/voice_button.cjs [OUTDIR]` | the speaker at the top: every sentence, off and on, while loading, clips missing; with made-up clips |
 | `node test/one_voice.cjs` | never the phone's own voice; the list of clips never comes, or clips fail |
 | `node test/real_voice.cjs [Skewbs] [how fast]` | the recorded clips through whole Skewbs, both languages and ways |
+| `node test/hand.mjs [N]` | by hand: no false alarm on random Skewbs, every kind of fault is named, the same answer as the check of the photos, all in Hebrew |
+| `node test/hand.cjs [live]` | by hand as a reader does it: mistakes, undo, reloads, a square changed on "Is this your Skewb?", a browser that keeps nothing, small phones |
+| `node test/hand_look.cjs OUTDIR` | pictures of it, to look at |
+| `node test/picture_lost.cjs [live]` | every canvas emptied in the background: does each picture come back, point for point? (#196) |
 | `node test/legal.mjs` | can this Skewb be? |
 | `node test/real_look.cjs COMMIT OUT.png [dark]` | the drawing of an older commit above the one of now |
 | `node test/assemble.mjs` | six made-up photos -> the Skewb (`src/assemble.js`): any order, unclear colours, squares read wrong, Skewbs that can't be |

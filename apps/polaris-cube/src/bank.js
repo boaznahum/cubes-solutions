@@ -3,6 +3,6 @@ import { unpacked } from './pack.js';
 import { STAGES, script } from './script.js';
 export const ready = c => unpacked(c.cube);
 export function about(cube) {
-  const steps = script(cube, 'advanced').filter(s => STAGES[s.stage]), turns = steps.flatMap(s => s.turn).filter(m => m.kind === 'turn').length, n = STAGES[steps.find(s => s.turn.length).stage][0];
-  return `Step ${n} · ${turns} turn${turns === 1 ? '' : 's'}`;
+  const steps = script(cube, 'advanced').filter(s => STAGES[s.stage]), turns = steps.flatMap(s => s.turn).filter(m => m.kind === 'turn').length, l = [...new Set(steps.filter(s => s.turn.length).map(s => STAGES[s.stage][0]))];
+  return `Step${l.length > 1 ? `s ${l[0]} ${l.length > 2 ? 'to' : 'and'} ${l.at(-1)}` : ` ${l[0]}`} · ${turns} turn${turns === 1 ? '' : 's'}`;
 }

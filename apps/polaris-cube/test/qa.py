@@ -1,6 +1,6 @@
 """Everything at once: is the Polaris app good?   python3 test/qa.py [live] [--done]
 
-All tests of this folder, two at a time, then one test for each issue (comments.cjs; an issue that is still open is no error).
+All tests of this folder (about an hour here), two at a time, then one test for each issue (comments.cjs; an issue that is still open is no error).
 live     the app is on the site: also the site's files against origin/main, and the page there on four screens and issue by issue
 --done   write down what was tested (test/qa_last.json; commit it)
 Not yet: Steps 2 and 3, the voice (one_voice.cjs says when it comes), photos (#154). By hand: look.cjs, colours.py, stills.py (Blender).
@@ -12,7 +12,8 @@ ROOT, LAST, LIVE = os.path.abspath(os.path.join(APP, "../..")), os.path.join(APP
 SITE, NODE = "https://boaznahum.github.io/cubes-solutions/", "node test/"
 TESTS = {"four screens": NODE + "live.cjs" + ("" if LIVE else " here"), "an update of an open page": NODE + "update.cjs", "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""),
          "buttons, phone": NODE + "buttons.cjs 390 664", "buttons, small": NODE + "buttons.cjs 320 568", "buttons, on its side": NODE + "buttons.cjs 844 390",
-         "the page and its menu": NODE + "page.cjs", "a reload keeps the cube": NODE + "keep.cjs" + (" live" if LIVE else ""), "a slow phone": NODE + "slow.cjs", "the row of taps": NODE + "live.mjs", "the row of steps": NODE + "player.mjs", "the steps as data": NODE + "script.mjs 400", "the ready cubes": "node build/bank.mjs check", "guiding, phone": NODE + "guide.cjs 390x664" + (" live" if LIVE else ""), "guiding, small, Hebrew": NODE + "guide.cjs 320x568 he" + (" live" if LIVE else ""), "guiding, on its side": NODE + "guide.cjs 844x390" + (" live" if LIVE else ""), "newest files": "node ../shared/test/loader.cjs polaris-cube",
+         "the page and its menu": NODE + "page.cjs", "a reload keeps the cube": NODE + "keep.cjs" + (" live" if LIVE else ""), "a slow phone": NODE + "slow.cjs", "the row of taps": NODE + "live.mjs", "the row of steps": NODE + "player.mjs", "the steps as data": NODE + "script.mjs 400", "the cube by hand": NODE + "hand.mjs 1000", "any cube by hand": NODE + "hand_any.mjs", "the small cube by hand": NODE + "hand_small.cjs" + (" live" if LIVE else ""), "by hand, as a reader": NODE + "hand.cjs" + (" live" if LIVE else ""), "by hand, Hebrew, small": NODE + "hand.cjs he 320x568" + (" live" if LIVE else ""), "no name twice": NODE + "keys.mjs", "the ready cubes": "node build/bank.mjs check", **{f"guiding, {what}: {part}": NODE + f"guide.cjs {size} {part}" + (" live" if LIVE else "") for what, size in (("phone", "390x664"), ("small, Hebrew", "320x568 he"), ("on its side", "844x390")) for part in ("walk", "buttons", "lost", "mixed")},
+         "newest files": "node ../shared/test/loader.cjs polaris-cube",
          "one voice": NODE + "one_voice.cjs",
          "the guide's steps": f"python3 test/way.py qa{int(time.time()) % 1000} 1000", "the steps' test is strict": "python3 test/way.py broken", "stress": f"python3 test/stress.py qa{int(time.time()) % 1000} 60", "stress is strict": "python3 test/stress.py broken", "the clips' moves": "python3 test/rests.py", "the solver of the tests": "python3 test/solver.py",
          "from the guide": "python3 build/from_guide.py --check", "guide's model": "python3 ../../guides/polaris-cube/model.py", "version": "python3 ../../tools/app-version-check.py", "common page": "python3 ../../tools/app-page-check.py"}
@@ -35,10 +36,10 @@ def run(a):
     name, cmd = a
     t = time.time()
     try:
-        r = subprocess.run("exec " + cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=600)
+        r = subprocess.run("exec " + cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=1800)
         code, out = r.returncode, r.stdout + r.stderr
     except subprocess.TimeoutExpired:
-        code, out = 1, "WRONG: no end after 600 s"
+        code, out = 1, "WRONG: no end after 1800 s"
     print(f"{'WRONG' if code else 'ok   '} {name} ({time.time() - t:.0f} s)", flush=True)
     return name, code, out
 

@@ -14,6 +14,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/recipe.js` | the mark of the recipe's words; if they change, the check fails until someone has looked at `engine.js` |
 | `src/cube.js` | the cube on the screen: turns, blocked turns, where the long tiles lie |
 | `src/photos.js`, `src/assemble.js`, and [`apps/shared/`](../shared/README.md) | one photo -> one face (this cube's numbers for the shared reader); six faces, any order and any way round -> one cube. No light alone gives a real cube, because a lamp shines on some stickers (#139)? Then the nearest real cube, if the photos hardly need bending for it and no other cube is as near |
+| `src/hand.js`, `src/hehand.js`, and [`apps/shared/byhand.js`](../shared/README.md) | "By hand" (#188): the six sides, held yellow first; where the long tiles lie, **from the colours alone** (each begins at a piece with yellow and leads away from its yellow square), so a tile that is known already is one field, and one tap fills it; the check after each tap; its Hebrew. Pictures: `node test/hand_shots.cjs OUTDIR [he] [320x568]` |
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/render.js` | the realistic cube, drawn live with WebGL: measures and colours as in the realistic pictures of the guide; `draw.js` calls it (pictures: `node test/drawn_shots.cjs OUT.png`) |
@@ -85,6 +86,9 @@ NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [N ...]  # Boaz'
 NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [N ...]             # can those tests say FIXED? On copies of the app with a crude fix
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]                    # the speaker: off at once, the step goes on, the choice holds; the camera button on phones; who sees the language button
 NODE_PATH=$(npm root -g) node test/mend.cjs [OUTDIR]                     # "Is this your cube?": a wrong square is put right with a tap, also from step 4; all 150 squares on the smallest phone
+node test/hand.mjs [N] [show]             # entered by hand: no false alarm, the long tiles, every kind of mistake; show: every reason, in both languages
+NODE_PATH=$(npm root -g) node test/hand.cjs [live]                       # the same on the page, as a reader does it
+NODE_PATH=$(npm root -g) node test/picture_lost.cjs [live]               # the phone empties every canvas in the background: is each picture back, point for point (#196)?
 NODE_PATH=$(npm root -g) node test/which.cjs [OUT.png]                   # "Which one is your cube?": the right cube starts, also with a square read wrong and with two such faces
 NODE_PATH=$(npm root -g) node test/save_shots.cjs OUT.png                # pictures of "Save" on "Is this your cube?", English and Hebrew
 NODE_PATH=$(npm root -g) node test/heights.cjs                            # the cube never moves: every title and sentence, on eight screens, in both languages

@@ -27,7 +27,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 [The issues](https://github.com/boaznahum/cubes-solutions/issues), for every cube, guide, app and video. No list anywhere else.
 
 - **Topic:** the title starts with it, "3x3 app: ...", "3x3 guide: ...", and the issue has a label with the same name, with a hyphen: `3x3-app`. **Labels have no spaces and no colon** (Boaz, 2026-12-26: the GitHub app can't search for a name in quotes). If Boaz leaves one out, add it. A new topic gets a new label.
-- **Status:** every open issue has exactly one of the status labels of this table, always (Boaz, 2026-12-25: "#21 has no status"). A GitHub Action (`.github/workflows/issue-status.yml`) gives a new one `todo` and takes that off when it gets another status. Whoever makes an issue looks that it is there.
+- **Status:** every open issue has exactly one of the status labels of this table, always, only an "All apps" issue may have more (Boaz, 2026-12-25: "#21 has no status"). A GitHub Action (`.github/workflows/issue-status.yml`) gives a new one `todo` and takes that off when it gets another status. Whoever makes an issue looks that it is there.
 
 | On GitHub | Means |
 |---|---|
@@ -35,21 +35,25 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 | Open, `working` | A session works on it, not live |
 | Open, `blocked` | Ready or begun, but hidden from readers or waiting for an answer of Boaz; not live. The last comment says what it waits for |
 | Open, `live-check` | On the site, and **everyone sees it**; Boaz looks at it |
-| Closed, `copied-apps` | An issue for all apps: each app has its own copy, nothing more to do here |
-| Closed | Boaz checked it. **Only he closes,** or a session when he tells it to. The one exception is an "All apps" issue, see below |
+| Closed as duplicate, "Goes on in #38" | An old copy of an issue for all apps (until 2026-12-27); the work goes on there |
+| Closed | Boaz checked it. **Only he closes,** or a session when he tells it to |
 
 - **Everything that is done gets `live-check`** (Boaz, 2026-12-26: "always put a label"). Boaz goes over that list, tests, and then says which to close. Only a part of an issue is live? That part gets an issue of its own with `live-check`, and what to look at.
 - **Hidden is not live** (Boaz, 2026-12-25: "You hide feature you cannot label it is live, label it as blocked or something"). What only shows at a special address, on one phone or after a secret step is `blocked`, and Boaz gets a question with buttons at once, not a line in a comment. Before `live-check`: look at the live page as a new reader, on a phone that has never opened it, at the normal address, and without scrolling to find a button.
 - **`feature`** (Boaz, 2026-12-25): this label too, for something new that the reader gets, or a new way it works. Not for a fault, better words, or a tool of ours. Whoever makes an issue decides it.
-- **`need-confirmation`** (Boaz, 2026-12-26): a session opens an issue without asking him. Is it the session's own suggestion, and not his words or a plain bug? Then it gets this label and the status `blocked`, and its first line says so. Nobody starts before he says yes there; then both labels go away and `todo` comes. Does it fit all apps? Then as "All apps", below; the label goes on the copies.
-- **Every new bug and every new feature: does it touch the other cubes too?** (Boaz, 2026-12-27: the manager makes sure "all new bug is it relevant or not".) The QA that opens it writes the answer in the issue, "Other cubes: ...", and tells the manager. The manager asks the other QAs; each one tries it on its own app and answers "yes", with a new issue, or "no", with the reason. The table "The features" in `apps/HOW-TO-MAKE-AN-APP.md` has no empty place: yes, an issue number, or "no" with the reason.
-- **"cube infra: ..."** (Boaz, 2026-12-26): a bug or a wish in code that all apps share gets one issue, label `cube-infra`, and no copies: `apps/HOW-TO-MAKE-AN-APP.md`, "Shared code". What isn't shared goes on as below.
-- **"All apps: ..."** (Boaz, 2026-12-25): an issue for every app. **A new wish of Boaz for an app starts as one** (Boaz: "as a rule, you open an all application issue and duplicate to the others"): the session that hears it opens it and makes the copies. The first session that sees one, whatever its cube, does this:
-  1. Look if the copies are there already. An app that has it already, with an issue: link that one, make only the missing copies (#101, #107). If none is there, put on `all-apps` and the status `copied-apps`, at once, so that no other session does the same.
-  2. Make a copy for each app in the table "The apps" of [`apps/HOW-TO-MAKE-AN-APP.md`](apps/HOW-TO-MAKE-AN-APP.md): the same title with the app's topic ("3x3 app: ..."), its label, Boaz's words and priority, `feature` if it is one, and "for all apps (#33)". Link each copy to the first one as a **sub-issue** (Boaz, 2026-12-25), with the copy's `id`, not its number: `gh api -X POST repos/boaznahum/cubes-solutions/issues/33/sub_issues -F sub_issue_id=$(gh api repos/boaznahum/cubes-solutions/issues/34 --jq .id)`.
-  3. Write one comment under the first one with the numbers of the copies, take the labels of single apps and `todo` off it, and **close it at once, without asking** (Boaz: "once you duplicate an issue to all the other apps, you immediately close it, and put label on it duplicated"). Then tell the sessions of the other apps.
-  4. From then on all work, tests, comments and commits are in the copies. A new comment of Boaz under the first one, closed as it is, goes to every copy.
+- **`need-confirmation`** (Boaz, 2026-12-26): a session opens an issue without asking him. Is it the session's own suggestion, and not his words or a plain bug? Then it gets this label and the status `blocked`, and its first line says so. Nobody starts before he says yes there; then both labels go away and `todo` comes. Does it fit all apps? Then as "All apps", below.
+- **Every new bug and every new feature: does it touch the other cubes too?** (Boaz, 2026-12-27: the manager makes sure "all new bug is it relevant or not".) The QA that opens it writes the answer in the issue, "Other cubes: ...", and tells the manager. The manager asks the other QAs; each one tries it on its own app and answers "yes" or "no", with the reason. One "yes" or more: it is an "All apps" issue, with a line for each app. The table "The features" in `apps/HOW-TO-MAKE-AN-APP.md` has no empty place: yes, an issue number, or "no" with the reason.
+- **"cube infra: ..."** (Boaz, 2026-12-26): a bug or a wish in code that all apps share gets one issue, label `cube-infra`, : `apps/HOW-TO-MAKE-AN-APP.md`, "Shared code". What isn't shared goes on as below.
+- **"All apps: ..."** (Boaz, 2026-12-27: "Yes merge"; before, each app had a copy): **one issue for each wish, no copies.** A new wish of Boaz for an app starts as one; the session that hears it opens it and tells the manager.
+  1. At the top, under "Where it stands", one line for each app in the table "The apps" of [`apps/HOW-TO-MAKE-AN-APP.md`](apps/HOW-TO-MAKE-AN-APP.md) (a guide too, if it is touched), in this form, because `tools/app-page-check.py` reads it: `- [ ] 3x3 app: todo`, `- [ ] 3x3 app: working`, `- [ ] 3x3 app: live, Boaz looks. To check: ...`, `- [ ] 3x3 app: no: the reason`. Below it Boaz's words. Example: #188.
+  2. Labels: `all-apps`; the label of every app whose line isn't ticked (so a search for `3x3-app` finds it); `feature` and the priority; and the status. Here, and only here, more than one status may stand: `todo` and `live-check` when it is live in one app and not begun in another.
+  3. An app that has it live: change its line and the status labels, no comment needed. Comments begin with the app: "3x3 app: ...". Edit only your own line, and read the issue again just before.
+  4. **Only Boaz's word ticks a line.** "Good in the 3x3": tick it, take `3x3-app` off. All lines ticked, or "no": close it.
+  5. **A new app:** each open wish gets a line and its label. A closed one stays closed: the new app has it from its first version, and its QA tests it. Something is missing there: an issue of its own, for that app.
+  6. **Found again later in one app:** open the same issue again, only for that app: its label comes back, its line is unticked and names the version. The others stay ticked. The QA adds a test for it.
 - **Priority** (Boaz, 2026-12-25): the label `urgent` comes before everything else, no label is normal, `later` only when nothing else is left. The same priority: the lowest number first. Boaz sets it; suggest one, but don't change his. Look at the labels again before you start the next issue.
+- **GitHub's checks run only for `main`** (Boaz, 2026-12-27: "I get hundreds of messages, stop them"): each failed run mails Boaz. A workflow with `push` always has `branches: [main]`. On your own branch run the tests yourself, before the push to `main`.
+- **After every push to `main` the QA looks at GitHub's result** (Boaz, 2026-12-27: "yes add the rule for all QAs"): `bash tools/checks.sh`, about 5 minutes later, for the pushes of its whole team. Failed: the QA has it repaired at once, before anything new, and tells the manager only if it can't. Boaz doesn't read GitHub's mails. Before a QA is closed: the last result is good. No QA open for that cube: the manager looks.
 - **Commits:** write `#7` in the message, for each issue that the commit is about. Never "Fixes #7", "Closes #7" or "Resolves #7": on `main` they close the issue.
 - **When the fix is on the site:** look at the live page, take `working` off, put `live-check` on, and write one short comment: what changed, and where to look.
 - **"Sync issues"** (Boaz, to any session on any cube): read all issues of your topic, with their comments, and **analyze** each one: what he means, is it still so on the site, what causes it, what you suggest, how big it is, does it touch another issue. Add a topic, a status or a label that is missing. Answer with a short table, in the order of priority: number, what, status, live or not, your suggestion. Then ask what is not clear. To analyze is not yet to fix.
@@ -88,6 +92,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 | Skewb: QA, App, Guide, Video | `orange-green-798` as `qa`, `app`, `guide`, `video` | App `app-skewb`, Video `video-skewb` |
 | Polaris: QA, App, Guide ("Polaris Cube handoff guide"), Video | `orange-green-242` as `qa`, `app`, `guide`, `video` | App `app-polaris`, Video `video-polaris`, Guide `guide-polaris` |
 | 2x2 (the ordinary one): QA, App, Guide, Video | `blue-blue-773` as `qa`, `app`, `guide`, `video` | App `app-2x2`, Video `video-2x2` |
+| Five Axis 5x5: QA, Guide (no App, no Video) | `red-blue-297` as `qa`, `guide` | Guide `guide-five-axis-5x5` |
 | Hardware | | `hw` |
 | Cloud hardware (reserve) | | `cloud` |
 | Manager | | `manager`, only for "who goes first?" |
@@ -107,6 +112,30 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **The manager passes photos on and doesn't look at them** (Boaz, 2026-12-27: "I don't [want] you to spend time and token to look on photos, move them to session"). `python3 tools/manager/photos.py GUIDE PHOTO ...` takes the place data out and saves them in `tools/<guide>/photos/`; commit, one line to the QA, done. The Guide or App session looks at them, first of all whether anything but the puzzle and the table can be seen (then it cuts that off), and writes names and the README. The same for documents and videos from Boaz.
 - **Every question to Boaz starts with where it comes from** (Boaz, 2026-12-26: "Because there are a lot of sessions"): **[3x3 app]**, **[3x3 guide]**, **[Bandaged QA]**, **[Manager]**. In the text of a question with buttons too. Buttons only when Boaz is in the chat at that moment and no session waits for the manager; else as text. A QA writes it already in its message to the manager.
 - **The manager looks after them:** it knows which session of each cube is there, silent or missing, and tells Boaz.
+
+### To save the weekly limit (Boaz, 2026-12-28: "yes, save the rules")
+
+**Model and effort** (replaces "the manager should be high")
+
+1. Manager and QA: Sonnet, effort medium. Guide, App, Video and infra: Opus, effort medium.
+2. Every session checks itself when it takes its role, and again after a `/clear`: `get_session` without an id, `session_context.model` and `session_context.effort_level`.
+3. One of them wrong: no other work. Tell Boaz in one line which `/model` and `/effort` to type, and wait.
+4. Whoever opens a session with `create_session` passes `model` ("sonnet" or "opus") and `effort: "medium"`. A session found on another one: the manager calls Boaz (Boaz, 2026-12-28: "I want to get alert"; `tools/manager/watch.sh`).
+
+**Route, don't solve**
+
+5. Manager and QA pass on work, questions and answers. The QA still tests. Neither tries to solve a difficult question: it goes to the worker that knows the subject, or to Boaz.
+
+**In batches, up and down**
+
+6. A worker writes to its QA only when it is done or stuck. No "nothing to report".
+7. The QA collects its team's questions and sends the manager one numbered batch. The manager gives Boaz one numbered batch for all cubes (in place of one question at a time).
+8. Boaz answers in one message. The manager sends each QA one message with all its answers, the QA each worker one.
+9. A message that needs no answer gets none.
+
+**A fresh manager**
+
+10. Every few hours the manager brings `STATE.md` and `QUESTIONS.md` up to date, pushes them to main, saves its memory and tells Boaz that it is ready. Boaz types `/clear`, then "You are the manager".
 
 ### Two sessions that talk to each other (Boaz, 2026-12-25)
 
@@ -190,6 +219,7 @@ The words:
 - **Before → after:** starts from the problem, ends in order, the moves in the picture next to the arrow. The text may repeat them, but never only the text.
 - **Make it stand out:** a thick outline on the pieces that moved (not on those that only rode along with a layer), orange for the one piece or pair to follow.
 - **Arrows are a must where the movement is hard to see** (a piece crossing the puzzle, a cycle of look-alike pieces): from each piece to where it goes, on the before picture. Draw a cycle where it shows best, e.g. the top from above with its side rows folded out.
+- **Arrows and a highlight on the same cube have different colours** (Boaz, 2026-12-28), in every guide.
 - **Bring the moving piece to the front** first (`Dw`, `D2`), and use moves on faces the reader sees.
 - **Draw the puzzle as the reader holds it.** To look at the bottom, the reader tips the top away: left stays left, and on a prism the bottom's front corner points up. Say how to turn it. A hidden face drawn beside the puzzle has its front edge marked "front edge".
 - **Hidden faces: always draw shadow faces** (the hidden face floats beside the puzzle, seen through it, as in the bandaged 5x5) **where they matter for the move or sequence of the picture** (Boaz, 2026-12-26: "Don't ask. Always show the shadow faces if they are relevant to the current movement"). No second version, no question. Where nothing that matters is hidden, leave them out.

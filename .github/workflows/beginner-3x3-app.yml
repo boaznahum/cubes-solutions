@@ -3,6 +3,7 @@
 name: Beginner 3x3 app
 on:
   push:
+    branches: [main]      # only what goes on the site: a failed run on a session's branch mailed Boaz each time (2026-12-27)
     paths: ["guides/beginner-3x3/**", "apps/beginner-3x3/**", "apps/shared/**", "tools/beginner-3x3/marks.py", ".github/workflows/beginner-3x3-app.yml"]
   workflow_dispatch:
 jobs:

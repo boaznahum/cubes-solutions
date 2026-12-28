@@ -9,7 +9,7 @@ const SCREENS = { 'iPhone 13': devices['iPhone 13'], 'small, dark': { ...devices
     try {
       const p = await site.page('', look), wide = () => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), shot = k => out && p.screenshot({ path: path.join(out, `${name.replace(/\W+/g, '-')}-${k}.png`) }), state = () => p.evaluate(() => { const k = JSON.parse(localStorage.getItem('2x2')); return `${k.at} ${document.getElementById('title').textContent.trim()} ${location.hash}`; });
       ok(await p.locator('#photos').isVisible() && !(await wide()), 'the first screen, not wider than the screen'); await shot(1);
-      await ready(p, 3 + n); for (let k = 0; k < 3; k++) await next(p);
+      await ready(p, 5 + n); for (let k = 0; k < 3; k++) await next(p);
       const fit = await p.evaluate(() => { const c = document.getElementById('cube').getBoundingClientRect(), b = document.getElementById('bar').getBoundingClientRect(), s = document.getElementById('subtitle'); return { cube: Math.round(c.width), seen: b.bottom <= innerHeight + 1, cut: s.scrollHeight > s.clientHeight + 2 }; });
       ok(!(await wide()) && fit.cube > 120 && fit.seen && !fit.cut, `guiding: the cube ${fit.cube} px, the buttons on the screen: ${fit.seen}, the sentence whole: ${!fit.cut}`); await shot(2);
       await p.evaluate(async () => { for (let i = 0; i < 40; i++) { for (const x of ['next', 'pause', 'back', 'next', 'pause', 'next']) document.getElementById(x).click(); await new Promise(r => setTimeout(r, 15)); } }); await p.waitForTimeout(400); if (await p.locator('#next').isDisabled()) { await p.click('#first'); await p.waitForTimeout(300); }      // the taps can reach the solved cube

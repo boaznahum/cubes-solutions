@@ -2,6 +2,7 @@
                               python3 test/photos.py DIR shapes  (the same photos turned, smaller, from further away, blurred)
                               python3 test/photos.py DIR uneven  (each of the six photos in another light, three mixes)
                               python3 test/photos.py DIR mixed   (five photos of one cube and one of another: is that noticed?)
+                              python3 test/photos.py DIR order   (may the order of the photos matter? Every photo in every light and shape, by both ways of src/photos.js)
                               python3 test/photos.py sets        (real photos: every set in test/sets, all 24 colours and the one cube that fits; and single sides in tools/2x2/photos)
                               python3 test/photos.py six photos  (JPG, PNG or HEIC: prints what it read; look if it is right)
 right: the true cube is among those that the page shows. asked: the page says that something is wrong. WRONG: another cube, and the page doesn't notice."""
@@ -39,7 +40,7 @@ def opened(f):
     return im.resize((round(im.width * k), round(im.height * k)))
 
 
-def read(files, light=(1, 1, 1, 1), shape=lambda im: im):
+def read(files, light=(1, 1, 1, 1), shape=lambda im: im, program="read.mjs"):
     ims = [shape(opened(f)) for f in files]
     w, h = max(i.width for i in ims), max(i.height for i in ims)
     with tempfile.TemporaryDirectory() as d:
@@ -49,7 +50,7 @@ def read(files, light=(1, 1, 1, 1), shape=lambda im: im):
             one = light[n] if isinstance(light, list) else light
             a = 255 * np.clip(np.clip(a / 255 * one[:3], 0, 1) ** one[3], 0, 1)
             a.astype(np.uint8).tofile(f"{d}/{n}.raw")
-        out = subprocess.run(["node", os.path.join(HERE, "read.mjs"), str(w), str(h), *[f"{d}/{n}.raw" for n in range(len(ims))]], capture_output=True, text=True)
+        out = subprocess.run(["node", os.path.join(HERE, program), str(w), str(h), *[f"{d}/{n}.raw" for n in range(len(ims))]], capture_output=True, text=True)
     return json.loads(out.stdout) if out.returncode == 0 else {"error": out.stderr[-400:]}
 
 
@@ -64,6 +65,18 @@ def one(a):
     how = "right" if truth in (r.get("names") or []) else "asked" if r.get("error") or r.get("solvable") is False or not all(r["sure"]) else "WRONG"
     note = "" if how == "right" and all(r["sure"]) else json.dumps({k: r.get(k) for k in ("error", "photos", "sure", "fit", "seen", "solvable")})
     return how, r, f"{how}  cube {os.path.basename(there)} ({t['light']}), {name}: {len(r.get('names') or [])} fit, cost {r.get('cost')}, bend {r.get('bend')}, gap {r.get('gap')}, {len(r.get('unsure') or [])} hard to read{', with shine' if r.get('shine') else ''}, {r.get('ms')} ms {note}"
+
+
+def order(dirs):
+    """The order can only matter for a photo that both ways call sure and place elsewhere."""
+    jobs = [(d, n) for d in dirs for n in {**LIGHTS, **UNEVEN, **SHAPES}]
+    look = lambda j: read([f"{j[0]}/{k}.jpg" for k in range(1, 7)], {**LIGHTS, **UNEVEN}.get(j[1], LIGHTS["as it is"]), SHAPES.get(j[1], lambda im: im), "order.mjs")  # noqa: E731
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        got = [(os.path.basename(d), n, k + 1, p) for (d, n), r in zip(jobs, pool.map(look, jobs)) for k, p in enumerate(r)]
+    both = [g for g in got if g[3]["lines"] and g[3]["plain"]]
+    for d, n, k, p in sorted(both, key=lambda g: -g[3]["far"])[:12]:
+        print(f"both sure: cube {d}, photo {k}, {n}: {100 * p['far']:.1f} % of the photo apart")
+    print(f"{len(got)} photos; sure by black lines {sum(g[3]['lines'] for g in got)}, without them {sum(g[3]['plain'] for g in got)}, both {len(both)}")
 
 
 def mixed(a):
@@ -106,6 +119,8 @@ if __name__ == "__main__":
     if len(sys.argv) == 4:
         dirs = dirs[int(sys.argv[2]):int(sys.argv[3]) + 1]
     kind = sys.argv[2] if len(sys.argv) == 3 else ""
+    if kind == "order":
+        sys.exit(order(dirs))
     true = names([json.load(open(f"{d}/truth.json"))["squares"] for d in dirs])
     jobs = [(d, dirs[(i + 1) % len(dirs)], 1 + i % 6) for i, d in enumerate(dirs)] if kind == "mixed" else [(d, n, x) for d, n in zip(dirs, true) for x in {"shapes": SHAPES, "uneven": UNEVEN}.get(kind, LIGHTS)]
     with ThreadPoolExecutor(os.cpu_count()) as pool:

@@ -20,6 +20,6 @@ export function change(parts, from, at, hand, way) {
   const i = begins(left, steps, at), next = steps.findIndex((s, k) => k > at && s.round !== steps[at].round), now = steps[at].end || alike(hand, steps[i].cube);
   const cut = steps[at].end ? at : now ? i : next < 0 ? steps.length - 1 : next, s = steps[cut], before = left.filter((p, k) => !k || p.cut < cut);
   const part = s.stage === 'start' ? first(s.cube, way, cut) : { cube: packed(s.cube), way, open: { stage: s.stage, intro: !!s.intro, mine: s.mine || null }, cut };
-  if (s.over || s.end) Object.assign(part.open, { mine: { done: 4, turned: false }, end: !!s.end });
+  if (s.over || s.end) Object.assign(part.open, { mine: { done: 4, turned: false }, end: !!s.end });      // nothing is left to do in this step
   return { go: now ? cut : null, parts: cut === 0 ? [part] : [...before, part] };
 }

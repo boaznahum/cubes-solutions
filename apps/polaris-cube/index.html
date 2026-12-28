@@ -22,6 +22,9 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 #ways { display: flex; gap: .4rem; } #ways > * { flex: 1 1 0; min-width: 0; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: center; gap: .15rem; padding: .4rem .1rem; min-height: 60px; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
 #ways svg { width: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 @media (max-width: 359px) { #ways > * { font-size: .7rem; } }
+/* by hand: the fields aren't rectangles, so their edge is the same shape a little larger behind them */ #check .cube { height: clamp(90px, calc(50svh - 145px), 300px); } #check .row { position: sticky; bottom: 0; margin: 0; padding: .3rem 0; background: var(--bg); } #hand .face button { background: var(--muted); } #hand .face .has { background: #55524a; } #hand .face .wrong { background: repeating-linear-gradient(45deg, #111 0 4px, #ff8c1a 4px 9px); } #hand .face button i { inset: 0; border: 0; border-radius: 0; outline: 0; clip-path: inherit; transform: scale(.95); } #hand .face .wrong i { transform: scale(.72); } #hand .face button:focus-visible { background: var(--accent); } #hand .sides i { border-radius: 0; box-shadow: none; } #hand .sides i.wrong { outline: 0; background: repeating-linear-gradient(45deg, #111 0 2px, #ff8c1a 2px 4px) !important; } #hand .sides button:has(.wrong) { border-color: #ff8c1a; }
+/* the cube beside the side: square, and large enough to see how it turns */ #hand canvas { flex: none; width: 80px; height: 80px; }
+@media (orientation: portrait) { #hand .face { width: max(160px, min(100vw - 135px, 100svh - 387px, 320px)); } } @media (max-height: 480px) and (min-width: 560px) { #hand .face { width: min(24vw, 56svh); } }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
 .link { background: none; border: 0; padding: .3rem .4rem; min-height: 44px; color: var(--accent); text-decoration: underline; white-space: nowrap; }
 .crumb a { white-space: nowrap; } #tools { white-space: nowrap; } @media (max-width: 374px) { .guiding .crumb { font-size: .85rem; } .guiding .crumb .link { font-size: .85rem; padding: .3rem .25rem; } }
@@ -43,6 +46,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 #where, #part { margin: 0; color: var(--muted); font-size: .95rem; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #where { margin-top: .4rem; }
 /* every line keeps its height, also when it is empty: the cube must not change its size or place from step to step */
 #guide h2 { margin: 0; height: 2.8rem; line-height: 2.8rem; border: 0; padding: 0; white-space: nowrap; } #guide h2.big { text-align: center; } #part { text-align: center; }
+#title .seq { color: var(--muted); font-weight: 500; } #title .now { color: var(--fg); } #title.four { font-size: clamp(.8rem, 4vw, 1rem); white-space: nowrap; } html[lang=he] #title.four { font-size: clamp(.7rem, 3.8vw, 1rem); }
 #rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
 #rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
@@ -62,7 +66,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 @media (max-width: 374px) and (min-height: 561px) { #rolled { font-size: 1.02rem; } } @media (max-width: 350px) { #rolled { font-size: .95rem; } #guide h2 { font-size: 1.3rem; } }      /* three rows are enough for the longest sentence, and a title is whole (#178) */
 .cube { display: block; width: 100%; margin: 0 auto; }
 #stage > * { flex: none; } #stage > #cubebox { flex: 1 1 0; min-height: 0; } #guide #cube { position: absolute; inset: 0; width: 100%; height: 100%; }
-#library h2, #bank h2, #mix h2, #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p { margin: .3rem 0; line-height: 1.4; }
+#library h2, #bank h2, #mix h2, #check h2, #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #check p, #lost p { margin: .3rem 0; line-height: 1.4; }
 #mixMoves { margin: .3rem 0; padding-inline-start: 1.4rem; } #mixMoves li { line-height: 1.35; margin-bottom: .15rem; } #mixMoves span { display: block; color: var(--muted); font-size: .9rem; } #mixCube { height: clamp(110px, 21svh, 300px); } #mix .row { position: sticky; bottom: 0; margin: 0; padding: .5rem 0; background: var(--bg); } #mix .quiet { font-size: .88rem; margin: .2rem 0; line-height: 1.35; } #lostCube { height: clamp(180px, 46svh, 420px); }
 main button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* a phone on its side: the cube on the left, the rest on the right */
@@ -81,7 +85,6 @@ main button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2p
 .pair { display: grid; grid-template-columns: 48px 1fr 1fr; gap: .15rem .3rem; } .pair canvas { width: 48px; height: 48px; } .pair b { color: var(--fg); } .pair span { grid-column: 1 / 4; white-space: nowrap; text-align: center; font-size: .8rem; line-height: 1.3; color: var(--muted); } #buttons svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
 @media (orientation: landscape) and (max-height: 560px) { main:has(#play:not([hidden])) { max-width: 900px; } #play { grid-template-columns: 1fr 1fr; align-items: center; } #live { height: calc(100vh - 7rem); height: calc(100svh - 7rem); grid-row: 1 / 3; } #say { align-self: end; } #buttons { align-self: start; } }
 h1 { font-size: 1.35rem; margin: .4rem 0; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-.flag { display: inline-block; background: #c0261f; color: #fff; font-size: .8rem; font-weight: 700; border-radius: 6px; padding: .15rem .5rem; }
 </style>
 <script>
 // A tap before the app has started counts too (issue 79): it is remembered from the first moment, the button shows it, and it is done when the app is there. Also when the page opens itself again after an update.
@@ -92,13 +95,14 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 <body>
 <main>
   <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><button class="link" id="playBack" hidden>Back</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
-  <h1 id="name">Polaris Cube <span class="flag">Under construction</span></h1>
+  <h1 id="name">Polaris Cube</h1>
   <p class="notice" id="problem" hidden></p>
 
   <section id="begin">
-    <p class="lead">The app shows you each move of Step 1, the corners. The stars and the leaves come later.</p>
+    <p class="lead">The app shows you each move.</p>
     <div id="ways">
       <button id="scramble" aria-label="Scramble a cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.6 9.8c1-1.6 2.2-2.8 3.9-2.8H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Scramble</span></button>
+      <button id="byHand" aria-label="Enter your cube by hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5"/></svg><span>By hand</span></button>
       <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready one</span></button>
       <button id="free" aria-label="Turn a live cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v5h-5M19.5 9A8 8 0 1 0 20 13.5M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2L12 15.5l-1.2-2.3L8.5 12l2.3-1.2z"/></svg><span>Turn it</span></button>
     </div>
@@ -118,7 +122,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 
   <section id="bank" hidden>
     <h2>Choose a cube</h2>
-    <p>From one missing corner to a mixed cube.</p>
+    <p>From the last three leaves to a mixed cube.</p>
     <div id="list" class="list"></div>
     <div class="row"><button id="bankBack">Back</button></div>
   </section>
@@ -131,6 +135,17 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <canvas id="mixCube" class="cube" role="img" aria-label="The scrambled cube, from the front, the top and the right"></canvas>
     <p class="quiet">Now it looks like this. No cube in your hand? Just start and watch.</p>
     <div class="row"><button id="mixBack">Back</button><button id="mixNew">Another</button><button id="mixGo" class="go">Start</button></div>
+  </section>
+
+  <section id="hand" hidden></section>
+
+  <section id="check" hidden>
+    <h2>Is this your cube?</h2>
+    <p>As you hold it now: the front, the top and the right.</p>
+    <canvas id="checkCube" class="cube" role="img" aria-label="Your cube, from the front, the top and the right"></canvas>
+    <p>The other three sides: upside down, the left side in front.</p>
+    <canvas id="checkOther" class="cube" role="img" aria-label="Your cube upside down, the left side in front"></canvas>
+    <div class="row"><button id="checkNo">No, change it</button><button id="checkYes" class="go">Yes, start</button></div>
   </section>
 
   <section id="lost" hidden>

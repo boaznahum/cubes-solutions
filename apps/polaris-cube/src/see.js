@@ -2,7 +2,7 @@
 import { GUIDE } from './guide.js';
 import { AXIS, CORNERS, cap, nameOf, on, spin, times } from './cube.js';
 
-const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };      // the face of the solved cube -> orange, red, yellow, white, green, blue
+export const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };      // the face of the solved cube -> orange, red, yellow, white, green, blue
 const faceOf = v => Object.keys(AXIS).find(f => AXIS[f].every((x, i) => Math.abs(x - v[i]) < 1e-3));
 /** The next face of a corner, clockwise as you look straight at it: AFTER.URF.U = 'R'. */
 export const AFTER = Object.fromEntries(CORNERS.map(c => [nameOf(c), Object.fromEntries([...nameOf(c)].map(f => [f, faceOf(on(spin(c, -120), AXIS[f]))]))]));
@@ -21,3 +21,8 @@ export function look(cube) {
   }
   return see;
 }
+
+/** The place of a leaf: 'URF:U' is the gap of the upper star at that corner, as in look(). */
+export function leafPlace(cube, q) { const m = cube.pose[q], c = nameOf(cap(m, q)), home = times(back[c], m), at = [...GUIDE.pieces[q].colours].map(x => faceOf(on(home, AXIS[x]))); return `${c}:${[...c].find(f => at.includes(f) && at.includes(AFTER[c][f]))}`; }
+/** The places whose leaf is right: each of its colours beside the corner's face of the same colour. */
+export const rightLeaves = see => Object.keys(see).filter(k => k[3] === ':').filter(k => { const [c, f] = k.split(':'); return see[k] === see[`${c}.${f}`] + see[`${c}.${AFTER[c][f]}`]; });
