@@ -29,16 +29,16 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ('wait', '3x3 app 1.24 is live. Nothing in work.', 'session_01YRgLpYu7LSEYavN68BtMxB'),
+        ("wait", "3x3 app 1.24 is live. The guide has the new public address.", "session_01YRgLpYu7LSEYavN68BtMxB"),
         ('wait', 'Nothing in work.', 'session_01YRgLpZtKzSRJWMhC5i5J6i'),
         ('held', 'Blocked by infra: the next version waits for the shared drawing (#140).', 'session_01YRgLpazTrc6Bsb23fp3KLm'),
         ('wait', 'No order from the QA.', 'session_01YRgLpbLJDpMkN8d74MmKMv'),
     ],
     "2x2": [
         ("wait", "You said all four 2x2 films are good.", "session_01YRgLpcCqXdAukM7HyJ5MYi"),
-        ('wait', 'Nothing in work.', 'session_01YRgLpcH8jgRy95KwaaLjnm'),
+        ("held", "Blocked by the 2x2 app: Step 2e goes live with its next version.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
         ("work", "Fixing the photo page; a preview for you follows.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
-        ("work", "All four films are good; making the titles, small pictures and the full film.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
+        ("wait", "All four 2x2 films are good and ready in Drive. Nothing is on YouTube.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
     ],
     "Skewb": [
         ('archived', 'Shut down on your word. App 1.18 is live.', 'session_01YRgLpZB6mTfj5tTBQ2bAdR'),
@@ -69,10 +69,10 @@ ROWS = {
 OTHERS = [
     ('Manager', 'work', 'This is me. Brings your answers to the sessions, and their news to you.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
     ('SessionsWatcher', 'work', 'Restarts the manager and the QAs every two hours, and makes this page.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ("Home computer", "work", "The full 2x2 film is in Drive; now replacing the address in the 3x3 video texts.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ("Home computer", "wait", "The new address is in all the video texts in Drive. Nothing is on YouTube.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
     ("Shared code", "work", "The shared drawing (#140) waits for the tests, on your word.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
-    ("Temporary session", "work", "Putting the new public address on the pages.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
+    ("Temporary session", "held", "Blocked by infra: the apps list page waits for #140. It asks in its chat whether to push it before.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
@@ -181,18 +181,12 @@ OLD = [
 DO = {}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {"session_01YRgLpazTrc6Bsb23fp3KLm": "infra"}
+BY = {"session_01YRgLpYwEaUH1HV7FzXUJpT": "infra", "session_01YRgLpcH8jgRy95KwaaLjnm": "the 2x2 app", "session_01YRgLpazTrc6Bsb23fp3KLm": "infra"}
 
 # Questions with buttons that stand open in a session's own chat (get_session: external_metadata.open_ask; its words:
 # list_events, the last WrapUp or AskUserQuestion). Boaz, 2026-12-28: "infra wait for my question ... it is not
 # reflected in the map". Session id: (who, the question). Its sticker is "Blocked by you" whatever else it does.
-ASKS = {
-    "session_01YRgLpa3nkcvXXHL6YuQfDF": ("Infra", "If Polaris stays closed, may #140 go live on four green QAs and my own passing Polaris tests?"),
-    "session_01YRgLpZ64tuQ2SBZELDJugh": ("2x2 video", "What does “used in next ..” mean: the next step of the 2x2, or bigger cubes later?"),
-    "session_01YRgLpcCqXdAukM7HyJ5MYi": ("2x2 QA", "a question with buttons, asked at 21:16; open its chat to read it."),
-    "session_01YRgLpcH8jgRy95KwaaLjnm": ("2x2 guide", "a question with buttons, asked at 21:55; open its chat to read it."),
-    "session_01YRgLpYu7LSEYavN68BtMxB": ("3x3 QA", "a question with buttons, asked at 22:19; open its chat to read it."),
-}
+ASKS = {}
 for sid, (who, question) in ASKS.items():
     DO[sid] = (f"{who} asks you: {question}", "The buttons for your answer are in its chat.", [], "")
     ROWS = {c: [("blocked", f"Blocked by your answer: {question}", *cell[2:]) if cell[2] == sid else cell for cell in cells] for c, cells in ROWS.items()}
