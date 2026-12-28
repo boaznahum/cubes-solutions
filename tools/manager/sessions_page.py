@@ -29,9 +29,9 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "#204 is live (3x3 1.22); testing #202.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+        ("held", "Blocked by the 3x3 app's tests of #202 (1.23). #204 is live.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "#204 is live (1.22); #202 is being tested.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
+        ("work", "#202 (1.23): the last long tests are running.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
@@ -41,9 +41,9 @@ ROWS = {
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("work", "#204 is live (Skewb 1.16); #202 next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("archived", "Finished: app 1.17 is live, with #188 to #204. Opens again for your review.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("work", "#204 is live (1.16); then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
+        ("archived", "Finished: app 1.17 is live.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
@@ -130,7 +130,7 @@ DO = {"session_01YRgLpZfixFfH9oCMXrSeAr": ("2x2 videos: are the four films good 
       ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {}
+BY = {"session_01YRgLpZmDrKU6U6nFtu7dNd": "3x3 app"}
 
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json
