@@ -10,9 +10,12 @@ on Twilio's page on 2026-12-26 (a trial account has no number of its own in the 
 A trial account plays Twilio's own ready speech. Our own words didn't work on 2026-12-27: "Twiml" and "Timeout" are
 refused (400), and with the address of Twilio's demo or echo page the call only says that something is wrong with the URL.
 Rules of the trial: https://www.twilio.com/docs/usage/trials/try-out-voice (75 minutes in all, 30 days).
-Only for something Boaz waits for, and not at night.
+Only for something Boaz waits for, and when the last team has finished and only answers of Boaz are left.
+Between 23:00 and 8:00, Boaz's time, "ring" calls nobody (Boaz, 2026-12-28: "Yes").
 """
 import json, re, sys, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 API = "https://api.twilio.com/2010-04-01"
 SPEECH = "https://webhooks.twilio.com/v1/Voice/Template/voice_text_to_speech"
@@ -35,6 +38,8 @@ def ask(path, data=None):
 def main():
     if sys.argv[1:] not in (["check"], ["ring"]):
         sys.exit(__doc__)
+    if sys.argv[1] == "ring" and not 8 <= datetime.now(ZoneInfo("Asia/Jerusalem")).hour < 23:
+        sys.exit("Night for Boaz (23:00 to 8:00): no call")
     account = ask("/Accounts.json")["accounts"][0]
     base = "/Accounts/" + account["sid"]
     calls = ask(base + "/Calls.json?PageSize=1000")["calls"]
