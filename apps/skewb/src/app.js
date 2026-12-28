@@ -12,11 +12,11 @@ import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
-import { NONE, T, page as words, turnPage } from './words.js';
+import { FIELD, NONE, T, page as words, turnPage } from './words.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
-import { SIDES, TURNS, possible, upTo } from './hand.js';
+import { SIDES, TURNS, check as sound, skewbs, upTo } from './hand.js';
 import { ABOUT, NOTES } from './notes.js';
 import { VERSION } from './version.js';
 
@@ -102,13 +102,16 @@ async function look() {
   const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsures[0], null, only) : which(r.cubes, r.unsures)); onward();
 }
 /** The photos fit more than one Skewb: the reader chooses, the app never does (issue 58). Each is shown whole, the likeliest first. */
-const MOST = 6, fitting = none({ screen: name => screen(name), hold: () => T('the white centre at the bottom'), fresh: () => newPhotos(), words: NONE });
-function which(cubes, hard) {
+let byHandNow = false;
+const MOST = 8, fitting = none({ screen: name => screen(name), hold: () => T('the white centre at the bottom'), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return NONE[byHandNow ? 'enHand' : 'en']; }, get he() { return NONE[byHandNow ? 'heHand' : 'he']; } } });
+/** hand: the Skewb was entered by hand, its sides held any way round (#203): other words, and back to its page. */
+function which(cubes, hard, hand = false) {
   const all = cubes.slice(0, MOST).map((c, i) => ({ c: held(c), hard: hard[i], note: {}, own: c }));
   return function ask() {
-    screen('which'); $('whichHold').textContent = T('Hold your Skewb with the white centre at the bottom. Which one is yours?');
+    byHandNow = hand; document.documentElement.lang += ''; screen('which');      // the words of the question are written anew when the language is set (shared/none.js)
+    $('whichHold').textContent = T('Hold your Skewb with the white centre at the bottom. Which one is yours?');
     const box = $('cubes'), across = 2; box.style.setProperty('--n', across); box.style.setProperty('--rows', Math.ceil(all.length / across)); box.style.setProperty('--high', 1.02);
-    box.replaceChildren(...all.map((o, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = 'cube'; b.setAttribute('aria-label', T(`Skewb ${i + 1}`)); b.append(e); b.onclick = () => check(o.own, o.hard, ask, o.note); return b; })); $('whichBack').onclick = () => screen('photos');
+    box.replaceChildren(...all.map((o, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = 'cube'; b.setAttribute('aria-label', T(`Skewb ${i + 1}`)); b.append(e); b.onclick = () => check(o.own, o.hard, ask, o.note, hand ? '' : null); return b; })); $('whichBack').onclick = () => (hand ? enter() : screen('photos'));
     const draw = () => all.forEach((o, i) => new Drawing(box.children[i].firstChild).show(o.c)); draw(); if (fitting()) draw();
   };
 }
@@ -158,7 +161,7 @@ function held2(c) { const way = legal(c.colours).ok ? holding(c) : '', from = ne
 function checked() {
   const r = legal(cube.colours), marks = r.ok ? unsure : r.squares;
   view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
-  $('warn').textContent = [r.ok ? unsure.length && 'The fields with an orange frame were hard to read. Compare them well.' : r.why, fresh && !r.ok && entered === null && 'Are several fields different? The light may be the reason: take the photos again, all in the same light.'].filter(Boolean).map(T).join(' ');
+  $('warn').textContent = [r.ok ? unsure.length && 'The fields with a pink frame were hard to read. Compare them well.' : r.why, fresh && !r.ok && entered === null && 'Are several fields different? The light may be the reason: take the photos again, all in the same light.'].filter(Boolean).map(T).join(' ');
   $('yes').disabled = $('save').disabled = !r.ok;
   $('save').querySelector('svg').toggleAttribute('hidden', !saved); $('save').setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); $('save').title = saved ? T('Change the name') : '';
   $('palette').hidden = !picked;
@@ -183,13 +186,13 @@ $('save').onclick = () => {
 // ---- or entered by hand, colour by colour (#188). What is there is kept until the guiding starts with it; it is in the address too, for a browser that keeps nothing.
 const HAND = KEEP + '-hand', COLOURS = Object.fromEntries(Object.entries({ W: '#f0eee7', Y: '#f1e806', B: '#4fa3d2', G: '#74cc1c', R: '#cb1c34', O: '#f56c08' }).map(([k, v]) => [k, [v, NAMES[k]]]));
 const heldAs = (c, side) => new Cube(c).turn(upTo(side)), handView = new Map();
-const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 5, sides: SIDES, check: possible, T, leave: () => screen('photos'),
+const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 5, sides: SIDES, check: sound, T, words: FIELD, leave: () => screen('photos'),
   draw(el, c, side, wrong, turn) {      // small, without the hidden faces: each side is on the page anyway
     if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el), on = Object.fromEntries(CELLS.map(id => [id, c[id] || 'grey'])), at = heldAs(on, side), marks = heldAs(Object.fromEntries(CELLS.map(id => [id, wrong.includes(id)])), side).colours, ids = CELLS.filter(id => marks[id] && 'UFR'.includes(id[0])), m = ids.length ? [{ ids, colour: 'orange' }] : [];
     d.stop(); if (turn) d.play(heldAs(on, side - 1), TURNS[side][0], []).then(done => done && d.show(at, m)); else d.show(at, m);
   },
   keep: k => { write(HAND, { ...k, time: Date.now() }); address('hand=' + CELLS.map(id => k.c[id] || '-').join('') + k.side); },
-  done: c => check(new Cube(c), [], enter, null, '') });
+  done: c => { const all = skewbs(c); if (all.length === 1) check(all[0], [], enter, null, ''); else which(all, all.map(() => []), true)(); } });
 const enter = () => { screen('hand'); byhand.open(read(HAND)); };
 /** The page by hand gets what stands at "Is this your Skewb?", held as the reader entered it, and how it was turned from there (way); a square that was put right goes back with one tap. */
 function follow() {
@@ -404,6 +407,9 @@ function free() { paused = false; release(); }
 let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};                                                       // the menu is open: Pause, and it goes on after it, but not when the reader had pressed Pause before. left: they went to the guide, so it stays on Pause
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
+/** The outline that a sentence names flashes until the sentence is over: pink for a piece, cyan for its place (#202). The languages in which it does: Hebrew keeps its words for now, and stands still (Boaz, 2026-12-28). */
+const FLASHES = { en: true, he: false }, namedIn = t => (FLASHES[words.lang] && { pink: 'orange', cyan: 'cyan' }[/highlighted in (pink|cyan)/.exec(t)?.[1]]) || null;
+
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
@@ -411,6 +417,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
   const speak = async t => { while (true) { await gate; if (!on()) return false; if (rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } if (through) { if ($('subtitle').textContent !== T(t)) voice.onSentence(t); return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush && !through) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !rush && !through; t += 50 * tempo()) { await gate; if (!on()) return false; await pause(50); } await gate; return on(); };
+  const flashing = async (text, marks, saying) => { const colour = namedIn(text); if (!colour || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; saying.then(() => { over = true; }); return drawing.flash(cube, marks, colour, () => over || through || rush, () => paused); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
@@ -421,7 +428,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     const follows = () => !paused && !!acts[k + 1]?.move;      // the next turn comes at once: the hidden faces wait for the last one
     if (a.move && s.together) title(s, done);
     if (a.marks) {
-      const [said, there] = await Promise.all([speak(a.say), wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)))]);
+      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else if (a.show) {

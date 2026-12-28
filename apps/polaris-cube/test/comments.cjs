@@ -25,6 +25,26 @@ const TESTS = {
     for (const [lang, word] of [['English', /squares?/i], ['Hebrew', /משבצ/]]) { const p = await page(undefined, { at: '' }); errors.push(p.errors); if (lang === 'Hebrew') await p.click('#lang'); await p.click('#byHand'); let text = await p.textContent('#hand'); await p.click('[data-key=colourR]'); await p.click('.face button >> nth=0'); text += await p.textContent('#hand'); if (text.length < 40) throw new Error('no text on the page'); if (word.test(text)) said.push(lang); }
     return [!said.length, said.length ? `it still says it: ${said.join(', ')}` : 'in neither language', !errors.flat().length];
   } },
+  202: { says: 'the named outline flashes, and no sentence ends with its colour', test: async ({ page }) => {      // not begun in this app; its real test comes with it
+    const p = await page(undefined, { at: '' }), [say, draw] = await p.evaluate(() => Promise.all(['say.js', 'draw.js'].map(f => fetch('src/' + f).then(r => r.text())))), n = (say.match(/: (the )?(orange|pink|cyan)( outlines?)?\./g) || []).length, flash = /flash/i.test(draw);
+    return [!n && flash, `${n} sentences end with the colour; ${flash ? 'it' : 'nothing'} flashes`, !p.errors.length];
+  } },
+  203: { says: '"By hand" takes a side that is held any way round', test: async ({ page }) => {
+    const p = await page(undefined, { at: '' }), hash = await p.evaluate(async () => { const { FIELDS, SIDES, read } = await import('./src/hand.js'), { ready } = await import('./src/bank.js'), c = read(ready((await (await fetch('cubes.json')).json())[9]));
+      const l = SIDES[4].cells.map(([id, x, y, w, h, s]) => { const v = [...s.matchAll(/([\d.]+)% ([\d.]+)%/g)].map(m => [x + m[1] / 100 * w, y + m[2] / 100 * h]); return [id, ...[0, 1].map(k => v.reduce((a, q) => a + q[k], 0) / v.length - .5)]; }), was = { ...c }; for (const [id, x, y] of l) c[l.map(([to, a, b]) => [Math.hypot(a + y, b - x), to]).sort((a, b) => a[0] - b[0])[0][1]] = was[id]; return 'hand=' + FIELDS.map(id => c[id]).join('') + '5'; });      // side 5 a quarter turn round
+    await p.evaluate(h => { location.hash = h; }, hash); await p.reload(); await p.waitForFunction(() => globalThis.app && !document.getElementById('hand').hidden, null, { timeout: 60000 }); const why = await p.locator('.byhand .say.bad').allInnerTexts(), wrong = await p.locator('.face .wrong').count(); if (!why.length) await p.click('[data-do=on]');
+    const is = !why.length && !wrong && await p.locator('#check').isVisible(); return [is, is ? 'a right cube with side 5 turned: "Is this your cube?"' : `a right cube is refused: ${why}`, !p.errors.length];
+  } },
+  204: { says: '"My cubes": Back is at the top', test: async ({ page }) => {      // an empty list and one of 25 cubes, on two phones, the small one in Hebrew
+    const said = []; let good = true, clean = true;
+    for (const [width, height, he] of [[390, 664, false], [320, 568, true]]) for (const many of [0, 25]) {
+      const p = await page({ viewport: { width, height }, hasTouch: true }, { at: '' }); if (he) await p.click('#lang');
+      if (many) { await p.click('#scramble'); await p.click('#mixGo'); await p.waitForFunction(() => !document.getElementById('guide').hidden, null, { timeout: 60000 }); await p.evaluate(n => { const k = JSON.parse(localStorage.getItem('polaris-guided')), l = Array.from({ length: n }, (_, i) => ({ ...k, id: 'n' + i, name: 'Cube ' + i, time: i })); localStorage.setItem('polaris-guided-mine', JSON.stringify({ time: 1, list: l })); }, many); await p.click('#restart'); }
+      await p.click('#mine'); const r = await p.evaluate(() => { const b = document.getElementById('mineBack').getBoundingClientRect(), h = document.querySelector('#library h2').getBoundingClientRect(); return { top: b.bottom <= h.top + 1 && b.top >= 0, big: b.height >= 44, in: b.left >= 0 && b.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth, rows: document.querySelectorAll('#mineList .own').length, text: document.getElementById('mineBack').textContent, last: document.querySelector('#library').lastElementChild.id }; });
+      await p.click('#mineBack'); const back = await p.locator('#begin').isVisible() && !await p.locator('#mineBack').isVisible(), ok = r.top && r.big && r.in && back && r.rows >= many && (many > 0 || !r.rows) && r.last === 'mineList' && (he ? /[א-ת]/ : /Back/).test(r.text); good &&= ok; clean &&= !p.errors.length; said.push(`${width}, ${r.rows} cubes: ${ok ? 'at the top, and it goes back' : JSON.stringify({ ...r, back })}`);
+    }
+    return [good, said.join('; '), clean];
+  } },
 };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;

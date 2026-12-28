@@ -17,7 +17,8 @@ import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
-import { CENTRES, drawnTiles, heldAt, possible, SIDES, tilesOf, turnTo as turnOfSide, upTo } from './hand.js';
+import { HAND_WORDS } from './hehand.js';
+import { CENTRES, SIDES, check as sound, cubes as canBe, drawnTiles, heldAt, tilesOf, turnTo as turnOfSide, upTo } from './hand.js';
 import { FIRST } from './layers.js';
 import { lang, setLang, show, T } from './words.js';
 
@@ -119,25 +120,28 @@ async function look() {
 
 // ---- "Which one is your cube?": the photos can fit more than one, as after step 2, when the whole edge of the yellow face is yellow. Never choose for the reader (#53)
 let settled = null;                                                            // the faces that the reader has compared; null: this cube isn't from photos
-function ask(cube, done, key) {
+/** list: the cubes to choose from, when they don't come from photos but from squares entered by hand (#203) */
+function ask(cube, done, key, list = null) {
   const on = (c, f) => { const long = c.long(); return CELLS.filter(id => id[0] === f).map(id => c.colours[id] + (long[id] || '')).join(); };
-  const fit = fits(cube).filter(c => [...settled].every(f => on(c, f) === on(cube, f))), can = judge(cube).unsure ? [] : fit.filter(c => answer(c) !== false);      // what can't be solved isn't offered (#67)
+  const fit = (list || fits(cube)).filter(c => [...settled].every(f => on(c, f) === on(cube, f))), can = judge(cube).unsure ? [] : fit.filter(c => answer(c) !== false);      // what can't be solved isn't offered (#67)
   const all = can.length ? can : fit, f = [...'UDFBRL'].find(f => new Set(all.map(c => on(c, f))).size > 1);
   if (!f) { done(all[0] || cube, key); return; }
-  const seen = new Set(settled); onward(key, () => { settled = new Set(seen); question(cube, done, all, f, on); });
+  const seen = new Set(settled); onward(key, () => { settled = new Set(seen); question(cube, done, all, f, on, list); });
 }
-function question(cube, done, all, f, on) {
+function question(cube, done, all, f, on, list) {
+  if (byHandNow !== !!list) { byHandNow = !!list; document.documentElement.lang += ''; }      // the words of the page are written anew when the language is set (shared/none.js)
   // how to hold it: by the middle square, the colour of a face; the tiles next to it can have any colours. Where they are all of another colour, a layer is turned, and a warning says so (#64)
   const near = beside(f, 'bottom'), name = NAMES[cube.colours[f + '33']], middle = cube.colours[near[0][0] + '33'], tiles = new Set([0, 2, 4].map(k => cube.colours[near[k]]));
   asked = [name, NAMES[middle]]; put($('whichHow'), `Look straight at the ${name} face, and keep the face with the ${NAMES[middle]} middle square at the bottom. Tap the picture that looks the same.`);
   $('whichTurned').hidden = tiles.size > 1 || tiles.has(middle); put($('whichTurned'), `Careful: the layers at the ${name} face are turned. Go by the middle squares, not by the tiles.`);
   $('whichWrong').hidden = !judge(cube).unsure || !!read?.moved; screen('which');
   $('faces').replaceChildren(...all.filter((c, i) => all.findIndex(d => on(d, f) === on(c, f)) === i).map((c, i) => {
-    const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done, String(i)); };
+    const b = document.createElement('button'), e = document.createElement('canvas'); b.setAttribute('aria-label', show(`Picture ${i + 1}`)); b.append(e); b.onclick = () => { settled.add(f); ask(c, done, String(i), list); };
     requestAnimationFrame(() => flat(e, c, f)); return b;
   })); fitting();
 }
 $('whichBack').onclick = goBack;
+let byHandNow = false;                                                           // the question is about a cube that was entered by hand
 let asked = ['yellow', 'blue'];                                                  // the face to look at in the question that is asked now, and the middle square at the bottom
 
 // ---- "Is this your cube?": a square that was read wrong gets its right colour with a tap
@@ -164,13 +168,13 @@ function checked() {
   if (can === undefined) analyse([chosen()]).then(() => { if (mine === looking && !$('check').hidden) checked(); });
   const told = from1 && read.first && !later?.[1] ? [`In these photos the ${FIRST}, isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares.`]
     : read.moved && stop ? ["Some stickers seem to be in wrong places. Like this, the cube can't be solved.",      // (the photos were clear: the cube itself is wrong (#15). After the first colour that is put right: the other words)
-      read.odd.length ? "Orange frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it." : 'Is a sticker different on your cube? Tap it.']
+      read.odd.length ? "Pink frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it." : 'Is a sticker different on your cube? Tap it.']
     : can === false && !read.unsure ? reason(fits(read.cube))?.map(t => (entered ? t.replace('take new photos', 'enter it again') : t)) || ["This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.", 'Is every square right? Then a piece of your cube was twisted or put in wrongly.']
     : [open1 || can === false ? 'Some squares were hard to read. Tap the wrong ones, then we can start.' : from1 ? (read.unsure ? `The ${FIRST}, isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones.` : `The ${FIRST}, isn't done yet, so we begin with step 1.`)
       : !read.yellow ? `Some small squares were hard to read, also in the ${FIRST}. If yours is done and the long tiles match, go on.`
       : !read.unsure ? (mended ? 'Now all squares fit together.' : '') : up ? 'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.'
         : 'Some small squares were hard to read. Step 2 needs only the long tiles, but step 4 needs every square: compare, and tap the wrong ones.',
-    read.odd.length ? 'Orange frames: at least one of these squares is wrong.' : read.unsure && many.length ? `There must be 25 squares of each colour. Now: ${many.map(c => `${read.counts[c]} ${NAMES[c]}`).join(', ')}.` : ''];
+    read.odd.length ? 'Pink frames: at least one of these squares is wrong.' : read.unsure && many.length ? `There must be 25 squares of each colour. Now: ${many.map(c => `${read.counts[c]} ${NAMES[c]}`).join(', ')}.` : ''];
   $('warn').replaceChildren(...(can === undefined ? [ANALYSING] : told).filter(Boolean).map(t => { const p = document.createElement('span'); put(p, t); return p; }));
   $('warn').className = can === undefined ? 'clock' : read.unsure || stop || read.nearly ? '' : 'good';
   const front = read.cube.colours.F33, above = new Set(beside('U', 'bottom').map(id => read.cube.colours[id])), [over] = above;      // the whole yellow layer turned: what is in front is not clear
@@ -254,17 +258,17 @@ $('yes').onclick = () => { const cube = chosen(); if (was) mine.becomes(was, cub
 // ---- or entered by hand, colour by colour (#188). What is there is kept until the guiding starts with it; it is in the address too, for a browser that keeps nothing.
 const handView = new Map(), COLOURS = Object.fromEntries([...'YWBGRO'].map(c => [c, [HEX[c], NAMES[c]]]));
 const heldAs = (c, side) => new Cube(Object.fromEntries(CELLS.map(id => [id, c[id] || 'grey'])), drawnTiles(c)).turn(upTo(side));
-const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 25, sides: SIDES, given: CENTRES, check: possible, T, leave: () => { now = null; screen('photos'); },
+const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 25, sides: SIDES, given: CENTRES, check: sound, T, leave: () => { now = null; screen('photos'); },
   draw(el, c, side, wrong, turn) {      // small, without the hidden faces: each side is on the page anyway
     if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el), cube = heldAs(c, side), at = heldAt(side), long = cube.long(), marks = CELLS.filter(id => wrong.includes(at[id]) && !(long[id] < id)).map(id => ({ place: long[id] ? `${id} ${long[id]}` : id, colour: 'orange', only: true }));
     d.stop(); if (turn) d.play(heldAs(c, side - 1), [turnOfSide(side)]).then(done => done && d.show(cube, marks)); else d.show(cube, marks);
   },
   keep: k => { mine.setHand({ ...k, time: Date.now() }); address('hand=' + CELLS.map(id => k.c[id] || '-').join('') + k.side); },
-  done: c => { settled = null; now = handPage(); check(new Cube(c, tilesOf(c)), null, false, '', true); } });
+  done: c => { const all = canBe(c); settled = new Set(); now = handPage(); ask(all[0], (cube, key) => { settled = null; check(cube, null, false, key, true); follow(); }, '', all); } });
 /** The page by hand, as the one before "Is this your cube?": Back leads there. */
-const handPage = () => ({ from: null, next: {}, show: () => { follow(); enter(); } });
+const handPage = () => ({ from: null, next: {}, show: () => enter() });
 const enter = () => { screen('hand'); byhand.open(mine.hand()); };
-/** A square was put right at "Is this your cube?": the page by hand has it too, and one tap back takes it back (#189). */
+/** A square was put right at "Is this your cube?": the page by hand has it too, and one tap back takes it back (#189). The same for sides that were entered some other way round (#203): there they are as in the picture now. */
 function follow() {
   const k = mine.hand(), c = read.cube.colours, changed = Object.fromEntries(CELLS.filter(id => k.c && k.c[id] !== c[id]).map(id => [id, k.c[id] || null])), side = k.side ?? SIDES.length - 1;
   mine.setHand({ c: { ...c }, side, turned: false, past: [...(k.past || []), ...(Object.keys(changed).length ? [{ side, was: changed }] : [])], time: Date.now() });
@@ -452,7 +456,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   const rows = t => [...box.children].slice(t.row, t.row + t.rows);
   tries.forEach(t => rows(t).forEach(li => { li.hidden = true; }));     // the answers come when they are said
   box.scrollTop = 0; edges();
-  let tiles = (s.tiles || (s.tile ? [s.tile] : [])).map(t => s.turn.slice(0, done).reduce((l, m) => moved(l, m), t));      // the moves of a case: the orange outline stays on the tile
+  let tiles = (s.tiles || (s.tile ? [s.tile] : [])).map(t => s.turn.slice(0, done).reduce((l, m) => moved(l, m), t));      // the moves of a case: the pink outline stays on the tile
   const orange = () => tiles.map(place => ({ place, colour: 'orange' }));
   const going = done ? s.acts.filter(a => a.move)[done]?.along : null;
   let drawn = going || (s.before && !done) ? (going || s.before).map(({ still, ...m }) => m) : tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
@@ -565,7 +569,7 @@ for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w
 for (const e of document.querySelectorAll('[aria-label]')) fixed.push([t => e.setAttribute('aria-label', t), e.getAttribute('aria-label')]);
 fixed.push([t => { document.title = t; }, document.title]);
 menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => behindMenu(on, left) });
-const fitting = none({ screen: name => screen(name), hold: () => T(`the ${asked[0]} face towards you, the ${asked[1]} middle square at the bottom`), fresh: () => newPhotos() });
+const fitting = none({ screen: name => screen(name), hold: () => T(`the ${asked[0]} face towards you, the ${asked[1]} middle square at the bottom`), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return byHandNow ? HAND_WORDS.en : {}; }, get he() { return byHandNow ? HAND_WORDS.he : {}; } } });
 function language(l) {
   setLang(l);
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
@@ -591,5 +595,5 @@ const goOn = (k, still) => { way = k.way; voice.on = heard() ?? k.sound; return 
 voice.on = heard() ?? kept()?.sound !== false;
 screen('photos');
 if (given.startsWith('#cube=')) try { const t = decodeURIComponent(given.slice(6)), k = long(t); if (k) { address('cube=' + t); goOn(k, true).catch(() => screen('photos')); } } catch { /* not a cube */ }
-if (given.startsWith('#check=')) { const m = /^([WYBRGO]{150});((?:([FRBLUD])[1-5]{2}-\3[1-5]{2}(?:\.|$)){16})$/.exec(decodeURIComponent(given.slice(7))); if (m) { now = handPage(); check(ready({ colours: m[1], tiles: m[2].split('.').join(' ') }), null, false, '', true); } }
+if (given.startsWith('#check=')) { const m = /^([WYBRGO]{150});((?:([FRBLUD])[1-5]{2}-\3[1-5]{2}(?:\.|$)){16})$/.exec(decodeURIComponent(given.slice(7))); if (m) { now = handPage(); check(ready({ colours: m[1], tiles: m[2].split('.').join(' ') }), null, false, '', true); follow(); page.then(() => { if (!$('check').hidden) checked(); }); } }      // (before the guide is loaded nobody knows if step 1 can begin)
 if (given.startsWith('#hand=')) { const m = /^([WYBRGO-]{150})([0-5])$/.exec(given.slice(6)); if (m && !mine.hand().c) mine.setHand({ c: Object.fromEntries(CELLS.map((id, i) => [id, m[1][i]]).filter(([, k]) => k !== '-')), side: +m[2], turned: false }); if (m) enter(); }

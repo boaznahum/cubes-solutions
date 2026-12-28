@@ -18,8 +18,8 @@ export const SAY1 = {
   aim1: { cross: 'The goal: four yellow edges on top, and each also fits the centre below it.', corners: 'The goal: yellow on top, and both sides fit their centres.' },
   already1: { cross: 'The yellow cross is done already.', corners: 'The yellow corners are done already.' },
   some1: (n, what) => (n === 1 ? `One yellow ${what} is in its place already.` : `${NUMBER[n]} yellow ${what}s are in their places already.`),
-  edge1: c => `Now the yellow and ${c} edge: orange.`,
-  corner1: (a, b) => `Now the yellow, ${a} and ${b} corner: orange.`,
+  edge1: c => `Now the yellow and ${c} edge: pink.`,
+  corner1: (a, b) => `Now the yellow, ${a} and ${b} corner: pink.`,
   place1: { cross: 'Its place is on top, in front: cyan.', corners: 'Its place is on top, in front, on the right: cyan.' },
   topWrong: 'It is on top, but not in its place.',
   topTurned: 'It is in its place, but turned the wrong way.',
@@ -61,7 +61,7 @@ export function part1({ cube, step: add, next, slow, later, known }) {
   const why = (...l) => (slow() ? l.flat().filter(Boolean) : []), ride = (marks, moves) => marks.map(m => ({ ...m, place: after(m.place, moves) }));
   /** After a turn of the layers below, the place on top stays where it is. */
   const carry = (marks, moves) => marks.map(m => (m.colour === 'cyan' ? { ...m, place: after(m.place, moves.filter(x => 'Uy'.includes(x[0]))) } : { ...m, place: after(m.place, moves) }));
-  const legend = { text: 'Orange: the piece. Cyan: where it goes.' }, right = name => GOAL[name].filter(at => [...at].every(f => see(at, f) === see(f, f))).length;
+  const legend = { text: 'Pink: the piece. Cyan: where it goes.' }, right = name => GOAL[name].filter(at => [...at].every(f => see(at, f) === see(f, f))).length;
   let stage = null;
   const step = s => add({ part: 1, pale: stage ? stage + '1' : 'all', ...s, place: { part: 1, stage: stage && stage + '1', ...s.place } });
   const turns = (moves, marks) => moves.map(move => { const along = marks; marks = carry(marks, [move]); return { move, say: SAY_Y[move] || `${move}.`, along, ...(move[0] === 'y' && { arrows: [['turn', move]] }) }; });

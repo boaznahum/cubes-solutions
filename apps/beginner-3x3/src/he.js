@@ -6,7 +6,7 @@ const HE_F = { white: 'לְּבָנָה', yellow: 'צְּהוּבָּה', blue: 
 const HE_M = { white: 'לָבָן', yellow: 'צָהוֹב', blue: 'כָּחוֹל', red: 'אָדוֹם', green: 'יָרוֹק', orange: 'כָּתוֹם' };            // the colour, the centre: he
 const THE_M = { white: 'הַלָּבָן', yellow: 'הַצָּהוֹב',  blue: 'הַכָּחוֹל', red: 'הָאָדוֹם', green: 'הַיָּרוֹק', orange: 'הַכָּתוֹם' };
 const the = c => (c === 'red' ? 'הָ' : 'הַ') + HE_F[c], bare = c => ({ yellow: 'צְהוּבָּה', green: 'יְרוּקָּה', white: 'לְבָנָה' })[c] || HE_F[c], and = c => 'וְ' + HE_M[c].replace(/^(כ\u05b8)\u05bc/, '$1');
-const ORANGE = 'מְסוּמֶּנֶת בְּכָתוֹם', TOP = 'אֶת הַשִּׁכְבָה הָעֶלְיוֹנָה', HER = 'בַּמָּקוֹם שֶׁלָּהּ', THEIRS = 'בַּמְּקוֹמוֹת שֶׁלָּהֶן', GOAL = 'הַמַּטָּרָה: ', THESE = 'הַמַּהֲלָכִים הָאֵלֶּה', ALL = 'אֶת כָּל הַקּוּבִּיָּה';
+const PINK = 'מְסוּמֶּנֶת בְּוָורוֹד', TOP = 'אֶת הַשִּׁכְבָה הָעֶלְיוֹנָה', HER = 'בַּמָּקוֹם שֶׁלָּהּ', THEIRS = 'בַּמְּקוֹמוֹת שֶׁלָּהֶן', GOAL = 'הַמַּטָּרָה: ', THESE = 'הַמַּהֲלָכִים הָאֵלֶּה', ALL = 'אֶת כָּל הַקּוּבִּיָּה';
 
 // the names of the layers, as in guide.js: the role first, then the colour
 const FIRST = 'הַשִּׁכְבָה הָרִאשׁוֹנָה, הַלְּבָנָה', SECOND = 'שִּׁכְבָה הַשְּׁנִיָּה', LAST = 'הַשִּׁכְבָה הָאַחֲרוֹנָה, הַצְּהוּבָּה', TWO = 'שְׁתֵּי הַשְּׁכָבוֹת הָרִאשׁוֹנוֹת';
@@ -115,15 +115,15 @@ export const HE = {
   'These moves make the cross of the line.': THESE + ' הוֹפְכִים אֶת הַקַּו לִצְלָב.',
   'These moves make the cross.': THESE + ' יוֹצְרִים אֶת הַצְּלָב.',
   'Turn U until the right edge fits the right centre.': 'סוֹבְבוּ U עַד שֶׁהַצֶּלַע הַיְּמָנִית מַתְאִימָה לַמֶּרְכָּז הַיְּמָנִי.',
-  'The edge for the back is on the left: orange.': `הַצֶּלַע שֶׁל הַפֵּאָה הָאֲחוֹרִית נִמְצֵאת מִשְּׂמֹאל, ${ORANGE}.`,
-  'The edge for the back is in front: orange.': `הַצֶּלַע שֶׁל הַפֵּאָה הָאֲחוֹרִית נִמְצֵאת מִקָּדִימָה, ${ORANGE}.`,
+  'The edge for the back is on the left: pink.': `הַצֶּלַע שֶׁל הַפֵּאָה הָאֲחוֹרִית נִמְצֵאת מִשְּׂמֹאל, ${PINK}.`,
+  'The edge for the back is in front: pink.': `הַצֶּלַע שֶׁל הַפֵּאָה הָאֲחוֹרִית נִמְצֵאת מִקָּדִימָה, ${PINK}.`,
   'The right and the back fit. The left and the front must be swapped.': 'הַיְּמָנִית וְהָאֲחוֹרִית מַתְאִימוֹת. צָרִיךְ לְהַחְלִיף בֵּין הַשְּׂמָאלִית לַקִּדְמִית.',
   'This is the swap: the left and the front edge change places.': 'זֹאת הַהַחְלָפָה: הַצֶּלַע הַשְּׂמָאלִית וְהַצֶּלַע הַקִּדְמִית מִתְחַלְּפוֹת.',
   'It is the same swap: the left and the front edge change places.': 'זֹאת אוֹתָהּ הַחְלָפָה: הַצֶּלַע הַשְּׂמָאלִית וְהַצֶּלַע הַקִּדְמִית מִתְחַלְּפוֹת.',
   'We turn the top, so that the two edges are in front and on the left.': `מְסוֹבְבִים ${TOP}, כְּדֵי שֶׁשְּׁתֵּי הַצְּלָעוֹת יִהְיוּ מִקָּדִימָה וּמִשְּׂמֹאל.`,
   'Turn U back.': 'מַחְזִירִים אֶת U.',
   // step 5
-  'One corner is in its place, between the centres of its three colours: orange.': `פִּינָה אַחַת ${HER}, בֵּין הַמֶּרְכָּזִים שֶׁל שְׁלוֹשֶׁת הַצְּבָעִים שֶׁלָּהּ, ${ORANGE}.`,
+  'One corner is in its place, between the centres of its three colours: pink.': `פִּינָה אַחַת ${HER}, בֵּין הַמֶּרְכָּזִים שֶׁל שְׁלוֹשֶׁת הַצְּבָעִים שֶׁלָּהּ, ${PINK}.`,
   'No corner is in its place. We do the moves once, then one is.': `אַף פִּינָה לֹא ${HER}. עוֹשִׂים אֶת הַמַּהֲלָכִים פַּעַם אַחַת, וְאָז אַחַת תִּהְיֶה בַּמָּקוֹם.`,
   'It must be at the front, on the right. There it stays.': 'הִיא צְרִיכָה לִהְיוֹת מִקָּדִימָה, מִיָּמִין. שָׁם הִיא נִשְׁאֶרֶת.',
   'The moves take the other three corners one place further.': 'הַמַּהֲלָכִים מְקַדְּמִים אֶת שָׁלוֹשׁ הַפִּינוֹת הָאֲחֵרוֹת מָקוֹם אֶחָד.',
@@ -152,8 +152,8 @@ const bald = t => t.replace(/[\u0591-\u05c7]/g, ''), FORM = Object.fromEntries(O
 const other = (t, change) => t.replace(/[\u0591-\u05ea]+/g, w => { const b = bald(w), m = FORM[b] ? [b, '', b] : /^(ה|שה|וה|ל)?(.+)$/.exec(b), f = m && FORM[m[2]]; return f ? BEFORE[m[1] || ''] + (f[1] === HE_F ? bare(change[f[0]]) : f[1][change[f[0]]]) : w; });
 const LETTERS = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [v, k])), COL = '(white|yellow|blue|red|green|orange)';
 const LIKE = [
-  [`Now the ${COL} and ${COL} edge: orange.`, (a, b) => `עַכְשָׁיו הַצֶּלַע ${the(a)}-${bare(b)}, ${ORANGE}.`],
-  [`Now the ${COL}, ${COL} and ${COL} corner: orange.`, (a, b, c) => `עַכְשָׁיו הַפִּינָה שֶׁל ${HE_M[a]}, ${HE_M[b]} ${and(c)}, ${ORANGE}.`],
+  [`Now the ${COL} and ${COL} edge: pink.`, (a, b) => `עַכְשָׁיו הַצֶּלַע ${the(a)}-${bare(b)}, ${PINK}.`],
+  [`Now the ${COL}, ${COL} and ${COL} corner: pink.`, (a, b, c) => `עַכְשָׁיו הַפִּינָה שֶׁל ${HE_M[a]}, ${HE_M[b]} ${and(c)}, ${PINK}.`],
   [`The ${COL} face is on top, the ${COL} face is in front.`, (a, b) => `הַפֵּאָה ${the(a)} לְמַעְלָה, וְהַפֵּאָה ${the(b)} מִקָּדִימָה.`],
   [`Its side colour is ${COL}: the ${COL} centre must be in front.`, c => `צֶבַע הַצַּד שֶׁלָּהּ ${HE_M[c]}: הַמֶּרְכָּז ${THE_M[c]} צָרִיךְ לִהְיוֹת מִקָּדִימָה.`],
   [`From now on, don't turn the whole cube. The ${COL} face stays in front.`, c => `מֵעַכְשָׁיו לֹא מְסוֹבְבִים ${ALL}. הַפֵּאָה ${the(c)} נִשְׁאֶרֶת מִקָּדִימָה.`],

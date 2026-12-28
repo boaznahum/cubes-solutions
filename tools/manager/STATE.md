@@ -35,17 +35,21 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then `call.py until`, in the background: every half hour until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/watch.sh` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it.
 
-## Where things stand, 2026-12-28, 05:25 UTC
+## Where things stand, 2026-12-28, 07:58 UTC
 
-**Today, 28 December** (Boaz, 05:32 UTC): at least two cubes finished today: Skewb and bandaged 5x5. Built: all but infra's shared change (about an hour from 05:31). Then only Boaz's review is left: give it in parts.
+**Saved for a clear.** After it: `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background (stopped before the clear; its "couldn't find remote ref" lines are noise). The teams write to session_01YRgLpYDGDf9wvbULmxCJH7, the same chat.
 
-**Saved for a clear.** After it: `bash tools/role.sh take manager` (your model: Sonnet, medium); then look: `bash tools/role.sh list`, the sessions' states, `pgrep -af manager/watch.sh` (no watcher and teams open: start `bash tools/manager/watch.sh` in the background). Teams at work (below) write to session_01YRgLpYDGDf9wvbULmxCJH7, the same chat. Skewb app 1.13 and bandaged app 2.17 are live (#188, #196); infra tests the pink outline (#156) with #201 and #180, not on main yet. Open in Boaz's queue: the review of the 3x3 app, part 1 (pending), and what is in `QUESTIONS.md`; Boaz now gets one numbered list, on "next". Refresh on the page works, the comments arrive here. Polaris: live, nothing changed.
+- **Open:** 3x3, 2x2, Skewb, bandaged, Polaris (QA and app each), 2x2 video, infra, hw. The ids: `role.sh list` and `sessions_page.py`.
+- **#156** (pink outline), #201, #180, #162 are live in all five apps (28 December, 08:33 UTC: 2x2 1.11, 3x3 1.21, Skewb 1.15, bandaged 2.19, Polaris 1.2). The QAs push #204 (Back at the top of "My cubes"; 3x3 live as 1.22), then #202 (flashing outline). Infra is finished and archived (28 December, 08:39 UTC). Its tip: hold the app pushes before a long shared test, not during it.
+- **#203** (By hand refused a side held turned): fixed and live in all five apps.
+- **Boaz's review of the 3x3 app:** parts 1 and 2 good; part 3 (six photos) on "next". Then Skewb (about 15 issues) and bandaged (about 30), in parts. The goal today, 28 December: Skewb and bandaged finished.
+- **When both are finished:** purple arrows in all other guides (Boaz: "new ones now, the other guides after the two cubes").
+- **The page:** a "held" sticker says by whom, `BY` in `sessions_page.py`; keep it true when the holds end.
 
 The queue itself is in `QUESTIONS.md`.
 
 - **"All apps" issues: merged** (27 December, 23:05 UTC, Boaz: "Yes merge"): one issue for each wish with a line for each app, 19 open; the rules are in `HOW-TO-MAKE-A-GUIDE.md`, section 1, "All apps". The copies are closed, "Goes on in #38".
 - **#156 is decided:** outline 6, pink `#ff2bd6` with white edges; written in the issue and in `apps/HOW-TO-MAKE-AN-APP.md`, not built. Infra or the QAs build it when they are open; no session is opened for it without Boaz.
-- **Open since 28 December, 04:20 UTC** (Boaz, driving: "start cubes that can continue without my answer"): Skewb QA session_01YRgLpbyTN3P1tJMoMyefgU and Bandaged QA session_01YRgLpYkPUD5tJtjWhxBHFq (each opens its App: #188 by hand, #196), infra session_01YRgLpYLmA7DHmMTMGhkKq4 (#156, #201, #180, #162; it also pushes to the apps of the closed teams). They write when finished or blocked. The last one closed: ring Boaz.
 
 - **Tokens are short.** The week was 52% used at 16:09 UTC and begins anew on Friday, 1 January, 21:00 Boaz's time; at that pace it is full about Tuesday midday. Boaz said "Don't switch" to pausing a cube (16:01). The biggest user was the manager's own long chat (about a third), so Boaz starts a new one.
 - **3x3:** guide and app 1.18 live: Boaz's GAN, a cube entered by hand (#185, #186, #190, #196). All English videos with the GAN are ready (#110; "3x3 GAN 0" = the full one, 1 to 7, on the page and in the queue), the thumbnails too. The whole 3x3 is archived since 17:34 UTC, every role free, nothing off main. Open the QA again: after Boaz's word on the videos, or the review of the Hebrew ones (they still show the old cube).

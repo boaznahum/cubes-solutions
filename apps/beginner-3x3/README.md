@@ -121,7 +121,7 @@ NODE_PATH=$(npm root -g) node test/screens_look.cjs OUTDIR [live]  # pictures of
 NODE_PATH=$(npm root -g) node test/cube_look.cjs OUT.png [WIDTH]  # the cube alone: grey pieces, layers on their way, outlines, small, on white and in the dark
 NODE_PATH=$(npm root -g) node test/cube_zoom.cjs OUT.png          # a corner of it many times bigger: specks and cracks
 NODE_PATH=$(npm root -g) node test/look_beside.cjs SAMPLE.png OUT.png   # the app's cube beside the guide's sample (issue 186)
-NODE_PATH=$(npm root -g) node test/look_cases.cjs OUT.png          # white in an outline, orange in an orange outline, arrows over the round edge pieces, light and dark
+NODE_PATH=$(npm root -g) node test/look_cases.cjs OUT.png          # white in an outline, orange in a pink outline, arrows over the round edge pieces, light and dark
 NODE_PATH=$(npm root -g) node test/frame_time.cjs [live]          # how long one frame of a turn takes, here or on the site
 NODE_PATH=$(npm root -g) node test/version_look.cjs OUTDIR [three] [NUMBER]   # the version number in the first line: pictures, and the room between its words on four widths
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
@@ -154,6 +154,7 @@ It says which version is on the site and if it is new since the last QA (`test/q
 
 - **Moves of a case:** nothing to do, but `python3 tools/beginner-3x3/marks.py --check` must pass.
 - **Words of a step:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
+- **Entered by hand, a side may be held any way round** (Boaz, #203: "the same logic as taking from images"): while squares are missing the page only says when a colour is there too often. All there: `cubes()` in `src/hand.js` gives them to the reader of the photos (`assemble.js`), which finds how each side was held, and asks when more than one cube fits. No cube fits: `possible()` says what is wrong with them as entered.
 - **A sentence of the app:** it is in `SAY` in `src/guide.js`, and needs a new clip.
 
 ## The sets of photos
