@@ -7,7 +7,7 @@ import { readPage } from '../src/page.js';
 import { T, page } from '../src/words.js';
 const { cases } = readPage(fs.readFileSync(new URL('../../../guides/skewb/index.html', import.meta.url), 'utf8')), html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 const texts = new Set(sentences()); let seed = 5; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
-for (let n = 0; n < 200; n++) for (const way of ['beginner', 'advanced']) for (const s of script(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => ['R', "L'", 'y', 'side'][rnd(4)]).join(' ')), cases, way, { from: ['photos', 'bank', 'scramble'][n % 3] })) { if (!s.sequence) texts.add(s.title); [s.name, s.sum].filter(Boolean).forEach(t => texts.add(t)); }
+for (let n = 0; n < 200; n++) for (const way of ['beginner', 'advanced']) for (const s of script(new Cube(SOLVED).turn(Array.from({ length: 30 }, () => ['R', "L'", 'y', 'side'][rnd(4)]).join(' ')), cases, way, { from: ['photos', 'bank', 'scramble', 'hand'][n % 4] })) { if (!s.sequence) texts.add(s.title); [s.name, s.sum].filter(Boolean).forEach(t => texts.add(t)); }
 const body = html.slice(html.indexOf('<body>'), html.indexOf('<script type="module">')).replace(/<!--.*?-->/gs, '').replace(/<(\w+)[^>]* data-own[^>]*>.*?<\/\1>/gs, '');
 for (const [, t] of body.matchAll(/>([^<>]*[A-Za-z][^<>]*)</g)) texts.add(t.trim());
 for (const [, t] of body.matchAll(/aria-label="([^"]+)"/g)) texts.add(t);

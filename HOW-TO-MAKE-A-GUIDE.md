@@ -113,6 +113,30 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **Every question to Boaz starts with where it comes from** (Boaz, 2026-12-26: "Because there are a lot of sessions"): **[3x3 app]**, **[3x3 guide]**, **[Bandaged QA]**, **[Manager]**. In the text of a question with buttons too. Buttons only when Boaz is in the chat at that moment and no session waits for the manager; else as text. A QA writes it already in its message to the manager.
 - **The manager looks after them:** it knows which session of each cube is there, silent or missing, and tells Boaz.
 
+### To save the weekly limit (Boaz, 2026-12-28: "yes, save the rules")
+
+**Model and effort** (replaces "the manager should be high")
+
+1. Manager and QA: Sonnet, effort medium. Guide, App, Video and infra: Opus, effort medium.
+2. Every session checks itself when it takes its role, and again after a `/clear`: `get_session` without an id, `session_context.model` and `session_context.effort_level`.
+3. One of them wrong: no other work. Tell Boaz in one line which `/model` and `/effort` to type, and wait.
+4. Whoever opens a session with `create_session` passes `model` ("sonnet" or "opus") and `effort: "medium"`. A session found on another one: the manager calls Boaz (Boaz, 2026-12-28: "I want to get alert"; `tools/manager/watch.sh`).
+
+**Route, don't solve**
+
+5. Manager and QA pass on work, questions and answers. The QA still tests. Neither tries to solve a difficult question: it goes to the worker that knows the subject, or to Boaz.
+
+**In batches, up and down**
+
+6. A worker writes to its QA only when it is done or stuck. No "nothing to report".
+7. The QA collects its team's questions and sends the manager one numbered batch. The manager gives Boaz one numbered batch for all cubes (in place of one question at a time).
+8. Boaz answers in one message. The manager sends each QA one message with all its answers, the QA each worker one.
+9. A message that needs no answer gets none.
+
+**A fresh manager**
+
+10. Every few hours the manager brings `STATE.md` and `QUESTIONS.md` up to date, pushes them to main, saves its memory and tells Boaz that it is ready. Boaz types `/clear`, then "You are the manager".
+
 ### Two sessions that talk to each other (Boaz, 2026-12-25)
 
 When one session needs another one and can't message it, they talk through git with [`tools/talk.sh`](tools/talk.sh). Boaz passes one small prompt, once; after that they work without him.
@@ -195,6 +219,7 @@ The words:
 - **Before → after:** starts from the problem, ends in order, the moves in the picture next to the arrow. The text may repeat them, but never only the text.
 - **Make it stand out:** a thick outline on the pieces that moved (not on those that only rode along with a layer), orange for the one piece or pair to follow.
 - **Arrows are a must where the movement is hard to see** (a piece crossing the puzzle, a cycle of look-alike pieces): from each piece to where it goes, on the before picture. Draw a cycle where it shows best, e.g. the top from above with its side rows folded out.
+- **Arrows and a highlight on the same cube have different colours** (Boaz, 2026-12-28), in every guide.
 - **Bring the moving piece to the front** first (`Dw`, `D2`), and use moves on faces the reader sees.
 - **Draw the puzzle as the reader holds it.** To look at the bottom, the reader tips the top away: left stays left, and on a prism the bottom's front corner points up. Say how to turn it. A hidden face drawn beside the puzzle has its front edge marked "front edge".
 - **Hidden faces: always draw shadow faces** (the hidden face floats beside the puzzle, seen through it, as in the bandaged 5x5) **where they matter for the move or sequence of the picture** (Boaz, 2026-12-26: "Don't ask. Always show the shadow faces if they are relevant to the current movement"). No second version, no question. Where nothing that matters is hidden, leave them out.

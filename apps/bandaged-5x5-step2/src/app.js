@@ -16,14 +16,16 @@ import { VERSION } from './version.js';
 import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
+import { byHand } from '../../shared/byhand.js';
+import { CENTRES, drawnTiles, heldAt, possible, SIDES, tilesOf, turnTo as turnOfSide, upTo } from './hand.js';
 import { FIRST } from './layers.js';
 import { lang, setLang, show, T } from './words.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 /** A text on the page: written here in English, shown in the reader's language, and again when the language changes. */
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
-const SCREENS = ['photos', 'library', 'bank', 'mix', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
-const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || ['lost', 'which', 'none'].includes(name); $('name').hidden = full; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || ['lost', 'which', 'none'].includes(name); $('name').hidden = full || name === 'hand'; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 $('version').textContent = VERSION;
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
@@ -65,6 +67,13 @@ function thumbs() {
 }
 /** The line that stays at the bottom of the screen while photos are read, with an empty place for each photo that is still to come (#61). */
 let coming = 0;
+/** The phone may empty every canvas while the page is in the background, and the camera sends it there. Back in the page the photos are put back from what was read (#196); the drawn cubes: draw.js. */
+function photosBack() {
+  if (document.hidden) return;
+  photos.forEach((p, i) => { p.small.getContext('2d').putImageData(new ImageData(p.img.data, p.img.w, p.img.h), 0, 0); const c = $('thumbs').children[i]?.querySelector('canvas'); if (c) net(c, p); });
+  if (open && photos.includes(open)) net($('big'), open, true);
+}
+document.addEventListener('visibilitychange', photosBack); addEventListener('pageshow', photosBack);
 function busyWith(text, part = 0) { const e = $('problem'); put(e, text); e.classList.toggle('busy', !!text); e.style.setProperty('--part', `${Math.round(part * 100)}%`); }
 for (const id of ['files', 'shot']) if ('oncancel' in $(id)) {      // the phone may need some seconds before it gives the photos to the page
   $(id).addEventListener('click', () => busyWith('Waiting for your photos…')); $(id).addEventListener('cancel', () => { busyWith(''); if (!first) look(); });
@@ -133,16 +142,17 @@ let asked = ['yellow', 'blue'];                                                 
 
 // ---- "Is this your cube?": a square that was read wrong gets its right colour with a tap
 const view = new Drawing($('checkCube'));
-let picked = null, mended = false, was = null, own = false;                    // picked: the square that was tapped; mended: a colour was changed here; was: the kept cube that it is about, if it comes from the guiding or was saved here (own)
-function check(cube, about = null, moved = false, key) { opened({ read: { ...judge(cube), cube: cube.copy(), moved }, mended: false, was: about, own: false }, key); }
+let picked = null, mended = false, was = null, own = false, entered = false;                    // picked: the square that was tapped; mended: a colour was changed here; was: the kept cube that it is about, if it comes from the guiding or was saved here (own); entered: the cube was entered by hand (#188)
+function check(cube, about = null, moved = false, key, hand = false) { opened({ read: { ...judge(cube), cube: cube.copy(), moved }, mended: false, was: about, own: false, entered: hand }, key); }
 /** This page, on the way from the photos. It keeps what the reader changes on it. */
 function opened(state, key = '') {
   const seen = settled && new Set(settled);
-  onward(key, () => { ({ read, mended, was, own } = state); settled = seen && new Set(seen); picked = null; naming1(false); screen('check'); checked(); }); now.keep = () => { state = { read, mended, was, own }; };
+  onward(key, () => { ({ read, mended, was, own, entered } = state); settled = seen && new Set(seen); picked = null; naming1(false); screen('check'); checked(); }); now.keep = () => { state = { read, mended, was, own, entered }; };
 }
 /** The cube on this page is another one now: a colour put right, a face turned. */
 function change(cube) {
-  const here = now, go = (cube, key) => { read = judge(cube); picked = null; if (own) { mine.becomes(was, chosen()); was = chosen(); } if (now === here) checked(); else opened({ read, mended, was, own }, key); };
+  if (entered) cube = new Cube(cube.colours, tilesOf(cube.colours) || cube.tiles);      // where the long tiles lie is known only from the colours
+  const here = now, go = (cube, key) => { read = judge(cube); picked = null; if (entered) follow(); if (own) { mine.becomes(was, chosen()); was = chosen(); } if (now === here) checked(); else opened({ read, mended, was, own, entered }, key); };
   if (settled && !judge(cube).unsure) ask(cube, go, packed(cube)); else go(cube);
 }
 function checked() {
@@ -155,7 +165,7 @@ function checked() {
   const told = from1 && read.first && !later?.[1] ? [`In these photos the ${FIRST}, isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares.`]
     : read.moved && stop ? ["Some stickers seem to be in wrong places. Like this, the cube can't be solved.",      // (the photos were clear: the cube itself is wrong (#15). After the first colour that is put right: the other words)
       read.odd.length ? "Orange frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it." : 'Is a sticker different on your cube? Tap it.']
-    : can === false && !read.unsure ? reason(fits(read.cube)) || ["This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.", 'Is every square right? Then a piece of your cube was twisted or put in wrongly.']
+    : can === false && !read.unsure ? reason(fits(read.cube))?.map(t => (entered ? t.replace('take new photos', 'enter it again') : t)) || ["This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.", 'Is every square right? Then a piece of your cube was twisted or put in wrongly.']
     : [open1 || can === false ? 'Some squares were hard to read. Tap the wrong ones, then we can start.' : from1 ? (read.unsure ? `The ${FIRST}, isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones.` : `The ${FIRST}, isn't done yet, so we begin with step 1.`)
       : !read.yellow ? `Some small squares were hard to read, also in the ${FIRST}. If yours is done and the long tiles match, go on.`
       : !read.unsure ? (mended ? 'Now all squares fit together.' : '') : up ? 'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.'
@@ -167,7 +177,7 @@ function checked() {
   put($('hold'), above.size === 1 && over !== front ? `The yellow face on top. In front the ${NAMES[front]} middle square, with ${NAMES[over]} tiles above it.` : `The yellow face on top, the ${NAMES[front]} face in front.`);
   $('yes').hidden = $('save').hidden = can === undefined ? $('yes').hidden : stop; $('yes').disabled = $('save').disabled = stop;      // (while it is analysed the buttons stay in their places)
   const there = !stop && !!inList(); $('save').querySelector('svg').toggleAttribute('hidden', !there); $('save').setAttribute('aria-label', show(there ? 'Saved' : 'Save')); $('save').title = there ? show('Change the name') : '';
-  now?.keep?.();
+  now?.keep?.(); if (entered) address(`check=${packed(read.cube)};${read.cube.tiles.map(t => t.join('-')).join('.')}`);
   view.show(read.cube, picked ? [{ place: of(picked), colour: 'cyan', only: true }] : [...new Set(read.odd.map(of))].map(place => ({ place, colour: 'orange', only: true })));
   $('palette').hidden = !picked;
   $('palette').replaceChildren(...Object.keys(NAMES).map(c => {
@@ -195,7 +205,7 @@ function corners(p) {
 }
 $('cornersOk').onclick = () => { if (first && !open.moved) { turnTo(first); return; } if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } open.sure = true; open.moved = false; screen('photos'); look(); };
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
-$('no').onclick = () => { if (steps.length && !settled) screen('guide'); else goBack(); };      // ("Put the colours right" in the guiding: back there)
+$('no').onclick = () => { if (steps.length && !settled && !entered) screen('guide'); else goBack(); };      // ("Put the colours right" in the guiding: back there)
 /** The cube that "Yes, start" starts and "Save" keeps. */
 const chosen = () => (!read.nearly ? read.cube : yellowDone(read.cube));
 /** It in "My cubes", also before it is started (#52). */
@@ -205,7 +215,7 @@ $('save').onclick = () => {
   const k = inList(), plain = show(`Cube ${k ? k.n : mine.number()}`), back = () => { naming1(false); checked(); $('save').focus(); };
   naming1(nameForm(k?.name || plain, name => {
     const cube = chosen(); if (was) mine.becomes(was, cube); was = cube; own = true;
-    mine.call({ colours: cube.colours, tiles: cube.tiles, from: 'photos', way: wayNow(), at: 0, look: null, sound: voice.on }, name === plain ? undefined : name); back();
+    mine.call({ colours: cube.colours, tiles: cube.tiles, from: entered ? 'hand' : 'photos', way: wayNow(), at: 0, look: null, sound: voice.on }, name === plain ? undefined : name); back();
   }, back));
 };
 // a ready cube instead of photos: the list tells what each needs, solved now by the guide's cases
@@ -239,7 +249,27 @@ async function mix() {
 $('scramble').onclick = async () => { await page; if (!cases) return; if (!later?.[1]) { say('Step 1 could not be read from the guide. This page starts with step 2.'); return; } screen('mix'); mix(); };
 $('mixNew').onclick = mix;
 $('mixGo').onclick = () => begin(mixed, 'scramble');
-$('yes').onclick = () => { const cube = chosen(); if (was) mine.becomes(was, cube); begin(cube); };
+$('yes').onclick = () => { const cube = chosen(); if (was) mine.becomes(was, cube); if (entered) mine.setHand({}); begin(cube, entered ? 'hand' : 'photos'); };
+
+// ---- or entered by hand, colour by colour (#188). What is there is kept until the guiding starts with it; it is in the address too, for a browser that keeps nothing.
+const handView = new Map(), COLOURS = Object.fromEntries([...'YWBGRO'].map(c => [c, [HEX[c], NAMES[c]]]));
+const heldAs = (c, side) => new Cube(Object.fromEntries(CELLS.map(id => [id, c[id] || 'grey'])), drawnTiles(c)).turn(upTo(side));
+const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 25, sides: SIDES, given: CENTRES, check: possible, T, leave: () => { now = null; screen('photos'); },
+  draw(el, c, side, wrong, turn) {      // small, without the hidden faces: each side is on the page anyway
+    if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el), cube = heldAs(c, side), at = heldAt(side), long = cube.long(), marks = CELLS.filter(id => wrong.includes(at[id]) && !(long[id] < id)).map(id => ({ place: long[id] ? `${id} ${long[id]}` : id, colour: 'orange', only: true }));
+    d.stop(); if (turn) d.play(heldAs(c, side - 1), [turnOfSide(side)]).then(done => done && d.show(cube, marks)); else d.show(cube, marks);
+  },
+  keep: k => { mine.setHand({ ...k, time: Date.now() }); address('hand=' + CELLS.map(id => k.c[id] || '-').join('') + k.side); },
+  done: c => { settled = null; now = handPage(); check(new Cube(c, tilesOf(c)), null, false, '', true); } });
+/** The page by hand, as the one before "Is this your cube?": Back leads there. */
+const handPage = () => ({ from: null, next: {}, show: () => { follow(); enter(); } });
+const enter = () => { screen('hand'); byhand.open(mine.hand()); };
+/** A square was put right at "Is this your cube?": the page by hand has it too, and one tap back takes it back (#189). */
+function follow() {
+  const k = mine.hand(), c = read.cube.colours, changed = Object.fromEntries(CELLS.filter(id => k.c && k.c[id] !== c[id]).map(id => [id, k.c[id] || null])), side = k.side ?? SIDES.length - 1;
+  mine.setHand({ c: { ...c }, side, turned: false, past: [...(k.past || []), ...(Object.keys(changed).length ? [{ side, was: changed }] : [])], time: Date.now() });
+}
+$('byHand').onclick = enter;
 
 // ---- 2. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(line);
@@ -254,7 +284,7 @@ const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 
 const short = () => [from, way, at, sum(lookOf(steps[at])), voice.on ? 1 : 0, packed(start), start.tiles.map(t => t.join('-')).join('.')].join(';');
 function long(t) {
   const [source, way, at, look, sound, colours, tiles] = t.split(';'), l = (tiles || '').split('.');
-  if (!['photos', 'bank', 'scramble'].includes(source) || !isWay(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
+  if (!['photos', 'hand', 'bank', 'scramble'].includes(source) || !isWay(way) || !/^[WYBRGO]{150}$/.test(colours) || !l.every(t => /^([FRBLUD])[1-5]{2}-\1[1-5]{2}$/.test(t))) return null;
   const c = ready({ colours, tiles: l.join(' ') });
   return { colours: c.colours, tiles: c.tiles, from: source, way, at: +at, sum: look, sound: sound === '1' };
 }
@@ -561,3 +591,5 @@ const goOn = (k, still) => { way = k.way; voice.on = heard() ?? k.sound; return 
 voice.on = heard() ?? kept()?.sound !== false;
 screen('photos');
 if (given.startsWith('#cube=')) try { const t = decodeURIComponent(given.slice(6)), k = long(t); if (k) { address('cube=' + t); goOn(k, true).catch(() => screen('photos')); } } catch { /* not a cube */ }
+if (given.startsWith('#check=')) { const m = /^([WYBRGO]{150});((?:([FRBLUD])[1-5]{2}-\3[1-5]{2}(?:\.|$)){16})$/.exec(decodeURIComponent(given.slice(7))); if (m) { now = handPage(); check(ready({ colours: m[1], tiles: m[2].split('.').join(' ') }), null, false, '', true); } }
+if (given.startsWith('#hand=')) { const m = /^([WYBRGO-]{150})([0-5])$/.exec(given.slice(6)); if (m && !mine.hand().c) mine.setHand({ c: Object.fromEntries(CELLS.map((id, i) => [id, m[1][i]]).filter(([, k]) => k !== '-')), side: +m[2], turned: false }); if (m) enter(); }
