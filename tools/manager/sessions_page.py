@@ -2,7 +2,7 @@
 
     python3 tools/manager/sessions_page.py OUT.html
 
-Change ROWS, OTHERS, OLD and TODO, run it (the time is written by itself; tools/manager/page_timer.sh wakes you), publish OUT.html again on the same artifact (its address is in the
+Change ROWS, OTHERS, OLD and TODO, run it (the time is written by itself; it is the SessionsWatcher's job), publish OUT.html again on the same artifact (its address is in the
 manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, nothing is left to do); blocked (yellow, "Blocked by you"): work is left, but it can't go on without Boaz; held (blue, "Blocked by others", Boaz, 2026-12-28):
 it waits for another session. Both texts begin with "Blocked by ..." (Boaz, 2026-12-27: "don't say idle, say blocked");
 you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
