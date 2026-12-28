@@ -7,7 +7,7 @@ one() {
 import youtube as Y
 o, p = '$OUT', '$1'
 n, t, s = Y.timed(p); Y.subtitles(o, p, s, n); Y.turns_file(o, p, Y.turns(p))" > /dev/null
-  (cd ../../bandaged-5x5/video && timeout 600 python3 voice_he.py "$HERE/sound/$1.m4a" "$OUT/$1.he.srt" "$OUT/$1.m4a" --voice Umbriel --turns "$OUT/$1.turns.txt" --pause 0.3) > "$OUT/$1.log" 2>&1
+  (cd ../../bandaged-5x5/video && timeout 600 python3 voice_he.py "$HERE/sound/$1.m4a" "$OUT/$1.he.srt" "$OUT/$1.m4a" --voice Umbriel --words "$HERE/spoken_he.py" --turns "$OUT/$1.turns.txt" --pause 0.3) > "$OUT/$1.log" 2>&1
 }
 for p in "$@"; do one "$p" & done; wait
 for p in "$@"; do echo "== $p"; grep -E "into the turns|too short|too early|too long|Error|characters|m4a|speed 1\.[2-9]" "$OUT/$p.log"; done
