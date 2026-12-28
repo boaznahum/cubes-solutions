@@ -32,5 +32,5 @@ const paint = (cube, by) => new Cube(Object.fromEntries(Object.entries(cube.colo
 export const guided = (cube, base) => (base === 'W' ? cube.copy() : paint(cube, table(base).to));
 export const real = (cube, base) => (base === 'W' ? cube.copy() : paint(cube, table(base).back));
 const LETTER = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [v, k])), big = (t, like) => (like[0] < 'a' ? t[0].toUpperCase() + t.slice(1) : t);
-/** A text of the guide in the real colours. "..: orange" at the end is the outline on the picture, no colour of the cube. */
-export const back = (text, base) => (base === 'W' || !text ? text : text.replace(/(?<!: (?=orange))\b(white|yellow|blue|red|green|orange)\b/gi, w => big(NAMES[table(base).back[LETTER[w.toLowerCase()]]], w)));
+/** A text of the guide in the real colours. Pink is the outline on the picture, no colour of the cube. */
+export const back = (text, base) => (base === 'W' || !text ? text : text.replace(/\b(white|yellow|blue|red|green|orange)\b/gi, w => big(NAMES[table(base).back[LETTER[w.toLowerCase()]]], w)));

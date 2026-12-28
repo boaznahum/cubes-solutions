@@ -524,7 +524,7 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `the next page at once, with its cube: ${told.join('; ')}`];
   } },
-  190: { says: 'enter the cube by hand, colour by colour, without photos', test: async ({ page }) => {      // a whole scrambled cube, side by side, as the turns say; the guiding begins with this cube. All the rest: hand.mjs, hand.cjs
+  188: { says: 'enter the cube by hand, colour by colour, without photos', test: async ({ page }) => {      // a whole scrambled cube, side by side, as the turns say; the guiding begins with this cube. All the rest: hand.mjs, hand.cjs
     const p = await page(); if (!await p.locator('#byHand').count()) return [false, 'there is no button "By hand" on the first page']; await p.click('#byHand');
     const held = await p.evaluate(async () => { const { Cube, SOLVED } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(SOLVED).turn("z2 F R U2 B' L D2 R' F2 U L2 B D' R2 U' F"), out = []; for (const m of ['', 'y', 'y', 'y', "x'", "x' x'"]) { c.turn(m); out.push([1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[`F${r}${k}`]))); } return out; });
     const says = []; let first = '';
