@@ -279,7 +279,7 @@ def page(links, use=None):
     board = "".join(f"<h3>{e(c)}</h3><div class='four'>{''.join(sticker(r, c, *cell) for r, cell in zip(ROLES, cells))}</div>"
                     for c, cells in ROWS.items())
     # the manager above all (Boaz, 2026-12-27)
-    board = f"<h3>All cubes</h3><div class='four'>{sticker('Manager', 'All cubes', *OTHERS[0][1:])}</div>" + board
+    board = f"<h3>All cubes</h3><div class='four'>{sticker('Manager', 'All cubes', *OTHERS[0][1:])}{''.join(sticker('Infra', 'All cubes', *o[1:]) for o in OTHERS if o[0] == 'Shared code')}</div>" + board
     # the two machines that draw the videos (Boaz, 2026-12-27: "also the status of the two hardware")
     machines = {"Home computer": "Home", "Google (reserve)": "Google"}
     board += f"<h3>Hardware</h3><div class='four'>{''.join(sticker(machines[o[0]], 'Hardware', *o[1:]) for o in OTHERS if o[0] in machines)}</div>"
