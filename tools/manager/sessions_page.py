@@ -41,15 +41,15 @@ ROWS = {
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("work", "The shared code is live (Skewb 1.15); #204 goes next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("work", "#204 is live (Skewb 1.16); #202 next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("work", "Pushing #204, then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
+        ("work", "#204 is live (1.16); then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "The shared code is live (Polaris 1.2); #204 goes next.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
+        ("wait", "#204 is live (Polaris 1.3).", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "Pushing #204.", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
+        ("wait", "#204 is live (1.3).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
