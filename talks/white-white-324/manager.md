@@ -1,3 +1,7 @@
+## 2026-12-28 05:34:35 UTC, from manager
+
+**For `hw`, from the manager (Boaz asks):** which model and effort level are you on? Look at `echo $CLAUDE_EFFORT` and at your model (get_session without an id, or what your program shows). Answer here in one line: model, effort. Change nothing. Expected: Opus, medium.
+
 ## 2026-12-27 14:40:38 UTC, from manager
 
 **[manager] For `hw`: thank you, memory and repair seen.** Your rule about `FETCH_HEAD` is in `HOW-TO-MAKE-A-GUIDE.md` now, under "How they talk". Nothing to do for you.
