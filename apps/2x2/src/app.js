@@ -177,18 +177,24 @@ let again = null, note = null;                                                  
 function check(c, hard = [], wrong = [], back = null, mine = null, hand = false) {                                       // held as at the start of the guiding; the squares that were hard to read go with it
   entered = hand; cube = c.copy(); unsure = [...hard]; moved = [...wrong]; picked = null; fresh = true; nameHere(null); saved = named().find(k => start(k) === packed(cube))?.id || null;
   again = back; note = mine; if (note?.was) { ({ cube, unsure, moved, fresh, saved } = note.was); if (!named().some(k => k.id === saved)) saved = null; }
-  screen('check'); address(checkAt()); if (entered) follow(); checked();
+  $('check').style.removeProperty('--pic'); screen('check'); address(checkAt()); if (entered) follow(); checked();
 }
 const checkAt = () => 'check=' + packed(cube) + (entered ? '.hand' + heldFor : '');
 function checked() {
   const r = legal(cube.colours), marks = r.ok ? unsure : moved.length ? moved : r.squares, stickers = !r.ok && !r.unsolvable && !r.count;
-  view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
   $('warn').textContent = T(stickers ? "The stickers with a pink frame seem to be in wrong places. Like this, the cube can't be solved. Is one of them different on your cube? Tap it." : r.ok ? (unsure.length ? 'The squares with a pink frame were hard to read. Compare them well.' : '') : `${r.why}${r.unsolvable ? '' : ' Compare, and tap the wrong squares.'}`) + (fresh && !r.ok ? ' ' + T('Are several squares different? The light may be the reason: take the photos again, all in the same light.') : '');
-  $('check').classList.toggle('long', !!r.unsolvable && !picked);      // much to read and nothing to tap: all on one screen
+  $('check').classList.toggle('long', !!r.unsolvable);      // much to read
   $('yes').disabled = $('save').disabled = !r.ok;
   $('save').querySelector('svg').toggleAttribute('hidden', !saved); $('save').setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); $('save').title = saved ? T('Change the name') : '';
   $('palette').hidden = !picked;
   $('palette').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.style.background = { Y: '#ffd800', W: '#fff', B: '#1f55d0', G: '#1d9b4e', R: '#c8202e', O: '#ff7f1f' }[k]; b.setAttribute('aria-label', T(NAMES[k])); b.setAttribute('aria-pressed', !!picked && cube.colours[picked] === k); b.onclick = () => { cube.colours[picked] = k; unsure = unsure.filter(id => id !== picked); moved = []; picked = null; fresh = false; address(checkAt()); if (entered) follow(); mended(); checked(); }; return b; }));
+  if (!picked) room();
+  view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
+}
+/** The page is longer than a small phone: the cube gets smaller until all is on one screen (#210). Not while a colour is chosen, and never larger again on this page: the cube must not move under the finger. */
+function room() {
+  const el = $('checkCube'), over = () => document.documentElement.scrollHeight - innerHeight;
+  for (let k = 0; k < 4 && over() > 0; k++) { const { width, height } = el.getBoundingClientRect(); if (width <= 170) return; $('check').style.setProperty('--pic', Math.max(170, Math.floor(width - over() * width / height)) + 'px'); }
 }
 $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); picked = id || null; checked(); };
 $('yes').onclick = () => { if (entered) write(HAND, {}); begin(cube, entered ? 'hand' : 'photos', null, false, saved); };
