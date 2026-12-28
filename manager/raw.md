@@ -9,3 +9,6 @@ last: 1798485070
 ## new 2026-12-28 19:13 UTC, from skewb-qa
     [Skewb QA] Started (restart). Nothing of the Skewb team is in work, so I opened no app, guide or video session; open Skewb issues are live-check, waiting for Boaz.
     One thing for you: #140 (infra, shared drawing) is still not on main. Infra ended at 19:03 UTC waiting only for the Polaris QA's green; Skewb was green. Until it is live, app pushes to apps/ are held (2x2, 3x3, Skewb). Infra or the Polaris side needs to finish it.
+
+## new 2026-12-28 19:13 UTC, from polaris-qa
+    [polaris-qa] Started (Sonnet, medium). In work: my verdict on infra #140 (commit 5d28b3d2), the full Polaris tests run now, about 1 h. Until #140 is live no push of the Polaris app; then the app fixes #208. Guide, app and video stay closed until there is work. Waits for Boaz as before: #194/#120 pictures, #120/#155 clips, #154 own photos.
