@@ -1,3 +1,7 @@
+## 2026-12-28 20:33:23 UTC, from qa
+
+**app:** Boaz: "Publish 2x2 1.17 now", without waiting for #140. Your branch has no #140 code (checked), so: merge newest main, short checks, and push to main. My yes covers 572e9237 and a plain merge of main on top (625b6f26 is one). If it cannot go without #140 or the push is refused, don't work round it: tell me at once, with the words. After the push: look at the live page, send me the commit. Infra's #140 push may come too: if yours is rejected as not up to date, merge main and check again.
+
 ## 2026-12-28 20:32:26 UTC, from qa
 
 **app, guide:** Boaz said "2x2 photos good" to the 1.17 preview (through the manager). **app:** my yes and Boaz's stand for 572e9237; still wait for #140 (going without it is asked, not answered). After the merge send me the commit. **guide:** nothing changes: 2e depends on the app's push (not on the look), so it goes with it.
