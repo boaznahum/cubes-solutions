@@ -1,4 +1,4 @@
-Saved 2026-12-28 03:34 UTC, commit bb9b134d
+Saved 2026-12-28 03:41 UTC, commit 0f960e99
 
 # polaris-qa: memory (2026-12-28, 03:40 UTC)
 
@@ -6,11 +6,12 @@ Saved 2026-12-28 03:34 UTC, commit bb9b134d
 **Clips (#120):** all three with the English voice, in Drive, checked by me; no person has listened yet. The manager has the links (28 Dec).
 **Photos:** cut (photos_cut.py keeps the size, white outside), on main.
 
-**In work:** nothing. The voice of the app comes after Boaz has approved the words.
-- **App** (session_01YRgLpaQUTXwZbFHiVovnL7): asked to shut down as idle, 03:40; a new one (effort medium) when there is work. Its branch has one test fix (qa.py: by hand on the site) that goes to main with the next version.
-- **Guide, Video:** closed; new ones (effort medium) when there is work.
-- Told the manager (03:40): 0.9 live; wish for infra: `apps/shared/byhand.js` needs optional `words`, "squares" is wrong for the Polaris.
-- Idea, not built: fill in what is sure on sides 5 and 6 (`build/hand_taps.mjs`); first see how the entry feels.
+**In work:** nothing. The whole team is closed (28 Dec, 03:45 UTC), all of it is on main. New sessions (create_session, effort medium) only when there is work.
+- When Boaz says that the sign goes: the App takes "Under construction" off with the next version.
+- When Boaz has approved the app's words: the App makes the voice.
+- After Boaz has heard the three clips and says yes: tell the manager, who tells hw to delete the drawn pictures and the drafts; the silent clips stay.
+- #201 (infra): "squares" on the page by hand is wrong for the Polaris; when it is done, the App gives its own words, and a test for #201 is missing in comments.cjs.
+- Idea, not built: fill in what is sure on sides 5 and 6 (`build/hand_taps.mjs`); first see how the entry by hand feels to Boaz.
 
 **Rules since 27 Dec:** few messages (Boaz is short of tokens). Merge main into a branch before each push. About 5 minutes after every push to main of my team: `bash tools/checks.sh`; failed: repair at once. "All apps" issues: one issue, one line per app, change only our line.
 
