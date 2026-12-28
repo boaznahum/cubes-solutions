@@ -16,11 +16,11 @@ const FRONT = [['FULF', 0, 0, .5, .5, 'polygon(0 0, 100% 0, 0 100%)'], ['FURF', 
 /** For byhand.js: four triangles and the centre between them, on each side */
 export const SIDES = TURNS.map(([, how], n) => { const held = names.copy().turn(upTo(n)).colours; return { how, cells: FRONT.map(([id, ...where]) => [held[id], ...where]) }; });
 
-const AWAY = Object.fromEntries([...FACES].map(f => [SOLVED[f], SOLVED[{ F: 'B', B: 'F', U: 'D', D: 'U', L: 'R', R: 'L' }[f]]])), big = t => t[0].toUpperCase() + t.slice(1), FULL = ': no turns can solve that. Compare all squares. Or was a piece once put in wrong?';
+const AWAY = Object.fromEntries([...FACES].map(f => [SOLVED[f], SOLVED[{ F: 'B', B: 'F', U: 'D', D: 'U', L: 'R', R: 'L' }[f]]])), big = t => t[0].toUpperCase() + t.slice(1), FULL = ': no turns can solve that. Compare all fields. Or was a piece once put in wrong?';
 /** {wrong, why, corners}: the squares that can't be so when each side was held as in the picture, the first reason, and how many corners can't be. An empty square is no fault. */
 export function possible(colours) {
   const wrong = new Set(), why = [], bad = (ids, text) => { ids.forEach(id => wrong.add(id)); why.push(text); }, at = [], twist = []; let corners = 0;
-  for (const k of Object.keys(NAMES)) { const ids = CELLS.filter(id => colours[id] === k); if (ids.length > 5) bad(ids, `There are ${ids.length} ${NAMES[k]} squares. Each colour is there 5 times.`); }
+  for (const k of Object.keys(NAMES)) { const ids = CELLS.filter(id => colours[id] === k); if (ids.length > 5) bad(ids, `There are ${ids.length} ${NAMES[k]} fields. Each colour is there 5 times.`); }
   for (const k of Object.keys(NAMES)) { const ids = [...FACES].filter(id => colours[id] === k); if (ids.length > 1) bad(ids, `${ids.length} centres are ${NAMES[k]}. Each centre has its own colour.`); }
   for (const [i, spot] of SPOTS.entries()) {
     const there = spot.filter(id => colours[id]), cols = there.map(id => colours[id]), pair = there.flatMap((a, n) => there.slice(0, n).map(b => [b, a])).find(([a, b]) => colours[a] === colours[b] || AWAY[colours[a]] === colours[b]), say = cols.map(k => NAMES[k]).join('-');
@@ -56,5 +56,5 @@ export function check(colours) {
   const ids = k => CELLS.filter(id => colours[id] === k), any = KINDS.some(k => ids(k).length > 5 || ids(k).filter(id => id.length === 1).length > 1);
   if (!any && (CELLS.some(id => !colours[id]) || skewbs(colours).length)) return { wrong: [], why: '' };
   if (any) { const often = KINDS.filter(k => ids(k).length > 5).flatMap(ids), twice = KINDS.map(k => ids(k).filter(id => id.length === 1)).filter(l => l.length > 1).flat(); return { wrong: [...new Set([...often, ...twice])], why: possible(colours).why }; }
-  const r = possible(colours); return r.corners > 2 ? { wrong: [], why: 'No Skewb has these six sides. Compare all squares once more.' } : { wrong: r.wrong, why: r.why };
+  const r = possible(colours); return r.corners > 2 ? { wrong: [], why: 'No Skewb has these six sides. Compare all fields once more.' } : { wrong: r.wrong, why: r.why };
 }

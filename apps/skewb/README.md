@@ -28,6 +28,8 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 5. `node build/voice_list.mjs > voice/sentences.txt`, `node build/voice_list.mjs index`, `node ../../tools/skewb/voice/sentences_page.mjs`, and a new version.
 6. `node test/real_voice.cjs`: the clips themselves, through whole Skewbs.
 
+**The outline flashes while its sentence is said (#202):** a sentence with "highlighted in pink" or "highlighted in cyan" in its English words does it (`namedIn` in `src/app.js`, `flash()` in `src/draw.js`, the times in `src/pace.js`). Not in Hebrew for now: the switch is `FLASHES` in `src/app.js`.
+
 ## Tests
 
 | Command, in this folder | What it looks at |
@@ -62,6 +64,7 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `node test/hand.cjs [live]` | by hand as a reader does it: mistakes, sides held any way round, more than one Skewb fits, undo, reloads, a square changed on "Is this your Skewb?", a browser that keeps nothing, small phones |
 | `node test/hand_look.cjs OUTDIR` | pictures of it, to look at |
 | `node test/picture_lost.cjs [live]` | every canvas emptied in the background: does each picture come back, point for point? (#196) |
+| `node test/flash.cjs [live] [OUTDIR]` | the outline that a sentence names flashes until the sentence ends, and only that one; Pause, Hebrew, reduced motion (#202) |
 | `node test/legal.mjs` | can this Skewb be? |
 | `node test/real_look.cjs COMMIT OUT.png [dark]` | the drawing of an older commit above the one of now |
 | `node test/assemble.mjs` | six made-up photos -> the Skewb (`src/assemble.js`): any order, unclear colours, squares read wrong, Skewbs that can't be |
