@@ -4,7 +4,8 @@ Run:  python3 figures.py
 Each SVG carries its own light/dark colours, so it works as a plain <img>.
 Cube views are from the front, right and above (U, F and R). Pieces that moved
 get a thick outline; the piece the reader tracks gets an orange one. Grey
-pieces don't matter for that step.
+pieces don't matter for that step. Arrows on a cube are purple with a white
+edge, as in the apps (Boaz, 2026-12-28); the one between two cubes stays blue.
 """
 import json
 import math
@@ -214,6 +215,58 @@ def top(f, st, x, y, c=30, hot=(), track=(), show=None, yellow_only=False, centr
         f.text(x + 1.5 * c, y + 3 * c + g + 20, "front", 11, cls="muted")
 
 
+PURPLE, EDGE = "#8f35e6", "#ffffff"      # the arrows on a cube, as in the apps; orange is only for outlines
+
+
+def purple_arrow(f, a, b, w, bow=0.0, both=False):
+    """An arrow on the paper from a to b, w thick; bow: how far its middle is pulled to the left of a -> b. both: a head at each end."""
+    (x0, y0), (x1, y1) = a, b
+    d = math.hypot(x1 - x0, y1 - y0)
+    qx, qy = (x0 + x1) / 2 + (y1 - y0) / d * bow, (y0 + y1) / 2 - (x1 - x0) / d * bow
+    hl, heads, ends = 2.7 * w, [], [a, b]
+    for i in (0, 1) if both else (1,):
+        x, y = ends[i]
+        t = math.atan2(y - qy, x - qx)
+        heads.append("M" + " L".join(f"{x + k * math.cos(t + e):.1f},{y + k * math.sin(t + e):.1f}" for k, e in ((0, 0), (hl, 2.6), (hl, -2.6))) + " Z")
+        ends[i] = (x - .75 * hl * math.cos(t), y - .75 * hl * math.sin(t))
+    line = f'<path d="M{ends[0][0]:.1f},{ends[0][1]:.1f} Q{qx:.1f},{qy:.1f} {ends[1][0]:.1f},{ends[1][1]:.1f}" fill="none" stroke-linecap="round" '
+    e = max(3, .6 * w)                                  # the white edge, both sides together
+    f.p.append(line + f'stroke="{EDGE}" stroke-width="{w + e:.1f}"/>'
+               + "".join(f'<path d="{h}" fill="{EDGE}" stroke="{EDGE}" stroke-width="{e:.1f}" stroke-linejoin="round"/>' for h in heads)
+               + line + f'stroke="{PURPLE}" stroke-width="{w:.1f}"/>' + "".join(f'<path d="{h}" fill="{PURPLE}"/>' for h in heads))
+
+
+# How the arrow of a case goes: the face it starts on, the face it ends on, its bow in stickers (+ = to the left of its way).
+TRAVEL = {"cross-side-1": ("F", "F", -.75), "cross-side-2": ("F", "F", .75), "cross-front-1": ("F", "F", -.75), "cross-front-2": ("F", "F", .75),
+          "cross-back-1": ("R", "F", .9), "cross-back-2": ("R", "F", .9), "cross-bottom-1": ("F", "F", 1.0), "cross-bottom-2": ("F", "F", 1.0),
+          "cross-top-1": ("U", "R", 1.0), "corners-1": ("F", "F", -1.0), "corners-2": ("R", "R", 1.0), "corners-other-2": ("F", "F", 1.0),
+          "middle-1": ("F", "F", 1.0), "middle-2": ("F", "F", -1.0)}
+STAYS = {"cross-top-2", "corners-other-1", "twist-1", "twist-2"}       # the piece only turns in its place: no arrow
+
+
+def travel_arrow(f, name, a, b, ox, oy, s):
+    """On the before picture: from where the followed piece is (a) to where the moves take it (b), both read from the model."""
+    name = name.removeprefix("cheat-").removesuffix(".svg")
+    assert (a == b) == (name in STAYS), (name, a, b)
+    if a == b:
+        return
+    n, m, bow = TRAVEL[name]
+    ends = []
+    for p, face in ((a, M.NORMAL[n]), (b, M.NORMAL[m])):
+        assert face in M.normals(p) and face in VIEW, (name, p, face)
+        ends.append(proj([p[i] + .5 * face[i] for i in range(3)], ox, oy, s))
+    purple_arrow(f, *ends, .19 * s, bow * s)
+
+
+def swap_arrow(f, st0, st1, x, y, c):
+    """On a top view: the two edges that swap, an arrow with two heads between them, round the centre."""
+    a, b = (p for p in M.layer(1) if M.kind(p) == "edge" and st0[p][0] != st1[p][0])
+    assert st0[a][0] == st1[b][0] and st0[b][0] == st1[a][0]
+    pa, pb = ((x + (p[0] + 1.5) * c, y + (p[2] + 1.5) * c) for p in (a, b))
+    out = (pb[1] - pa[1]) * (x + 1.5 * c - pa[0]) - (pb[0] - pa[0]) * (y + 1.5 * c - pa[1])      # > 0: the centre is on the left
+    purple_arrow(f, pa, pb, .15 * c, math.copysign(.35 * c, -out), both=True)
+
+
 def changed(a, b, ps=None):
     return {p for p in (ps or M.PIECES) if a[p] != b[p] and M.kind(p) != "centre"}
 
@@ -292,6 +345,7 @@ def case_fig(name, label, cases, show, view="cube", w=560, h=285, s=28, track_fn
         hot = changed(st0, st1) - set(tr1)
         if view == "cube":
             cube(f, st0, x - col * 0.25, 170, s, track=tr0, show=show)
+            travel_arrow(f, name, tr0[0], tr1[0], x - col * 0.25, 170, s)
             cube(f, st1, x + col * 0.25, 170, s, hot={p for p in hot if show(st1, p)}, track=tr1, show=show)
             beside(f, x, 178, label)
             if front:
@@ -303,6 +357,8 @@ def case_fig(name, label, cases, show, view="cube", w=560, h=285, s=28, track_fn
             top(f, st1, x + col * 0.25 - 1.5 * s, 110, s,
                 hot=() if yo else {p for p in hot if p[1] == 1 and show(st1, p)},
                 track=tr1, show=show, yellow_only=yo, centres=ce)
+            if ce:
+                swap_arrow(f, st0, st1, x - col * 0.25 - 1.5 * s, 110, s)
             beside(f, x, 118 + 1.5 * s, label)
     f.save(name)
     if n == 1:
@@ -325,6 +381,7 @@ def shadow_fig(name, label, case, show, s, track_fn):
     f.text(w / 2, 50, sub, 13, cls="muted")
     tr1 = tfn(st1)
     cube(f, st0, x0, y, s, track=tfn(st0), show=show, shadows=sh0)
+    travel_arrow(f, name, tfn(st0)[0], tr1[0], x0, y, s)
     cube(f, st1, x1, y, s, hot={p for p in changed(st0, st1) - set(tr1) if show(st1, p)}, track=tr1, show=show, shadows=sh1)
     beside(f, mid, y + 8, seq)
     f.text(x0 - 1.5 * s * C30 - 27, y + 1.5 * s * 1.75, "front", 13, cls="muted")
@@ -353,6 +410,8 @@ def cheat_fig(name, label, case, show, view, track_fn):
         top(f, st0, 90 - 1.5 * c, y0, c, track=tr0, show=show, yellow_only=yo, centres=ce)
         top(f, st1, 270 - 1.5 * c, y0, c, hot=() if yo else {p for p in hot if p[1] == 1 and show(st1, p)},
             track=tr1, show=show, yellow_only=yo, centres=ce)
+        if ce:
+            swap_arrow(f, st0, st1, 90 - 1.5 * c, y0, c)
         f.arrow(166, y0 + 1.5 * c, 194)
     f.text(w / 2, 24, title, 22, True)
     f.text(w / 2, h - 8, moves, 23 if len(moves) < 24 else 19, True, mono=True)
@@ -381,6 +440,7 @@ def cheat_cubes(name, label, words, before, after, show):
     under = -1 if "bottom" in sh1 else 1
     names = {"left": (0.6, 2.25), "back": (-0.45, 2.45), "bottom": (1.95 * under, 1.5)}, 20
     cube(f, before[0], x0, mid, s, track=before[1], show=show, shadows=sh0, names=names)
+    travel_arrow(f, name, before[1][0], after[1][0], x0, mid, s)
     cube(f, after[0], x1, mid, s, hot=after[2], track=after[1], show=show, shadows=sh1, names=names)
     x, y = (x0 + x1) / 2, mid + (16 if {"left", "back"} & {*sh0, *sh1} else 0)
     f.arrow(round(x - 14), y, round(x + 14))
@@ -448,22 +508,14 @@ def fig_notation(cols, name):
                 # only draw on the middle sticker of each visible strip to keep it clean
                 if sum(1 for k in range(3) if k != nax and p[k] != 0) > (0 if n[ax] else 1):
                     continue
-                if len(layers) == 3 and (n[ax] or p[ax] != 0):
+                if len(layers) == 3 and M.kind(p) != "centre" or len(layers) == 3 and n[ax]:      # y: one arrow on each side
                     continue
                 L = math.sqrt(sum(a * a for a in v))
                 v = tuple(a / L * 0.55 for a in v)
                 a0 = tuple(c[i] - v[i] for i in range(3))
                 a1 = tuple(c[i] + v[i] for i in range(3))
                 (x0, y0), (x1, y1) = proj(a0, x, y, s), proj(a1, x, y, s)
-                ang = math.atan2(y1 - y0, x1 - x0)
-                line = f'M{x0:.1f},{y0:.1f} L{x1 - 6*math.cos(ang):.1f},{y1 - 6*math.sin(ang):.1f}'
-                head = (f'M{x1:.1f},{y1:.1f} L{x1 + 9*math.cos(ang+2.6):.1f},{y1 + 9*math.sin(ang+2.6):.1f} '
-                        f'L{x1 + 9*math.cos(ang-2.6):.1f},{y1 + 9*math.sin(ang-2.6):.1f} Z')
-                # a white edge under the black arrow, so it shows on the dark colours too
-                f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
-                           f'<path d="{head}" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
-                           f'<path d="{line}" stroke="#1f1f1c" stroke-width="3.2" stroke-linecap="round"/>'
-                           f'<path d="{head}" fill="#1f1f1c"/>')
+                purple_arrow(f, (x0, y0), (x1, y1), 3.6)
     f.save(name)
 
 
@@ -482,14 +534,7 @@ def turn_arrows(f, mv, x, y, s):
         k = next(i for i in range(3) if i != ax and not n[i])
         v = [math.copysign(1.05, v[i]) if i == k else 0 for i in range(3)]
         a, b = (proj([c[i] + q * v[i] for i in range(3)], x, y, s) for q in (-1, 1))
-        t = math.atan2(b[1] - a[1], b[0] - a[0])
-        u = s / 44
-        line = f"M{a[0]:.1f},{a[1]:.1f} L{b[0] - 12 * u * math.cos(t):.1f},{b[1] - 12 * u * math.sin(t):.1f}"
-        head = " L".join(f"{b[0] - r * u * math.cos(t + d):.1f},{b[1] - r * u * math.sin(t + d):.1f}"
-                         for r, d in ((0, 0), (22, .5), (22, -.5)))
-        f.p.append(f'<path d="{line}" stroke="#fff" stroke-width="{13*u:.1f}" stroke-linecap="round"/>'
-                   f'<path d="M{head} Z" fill="#fff" stroke="#fff" stroke-width="{7*u:.1f}" stroke-linejoin="round"/>'
-                   f'<path d="{line}" stroke="#1f62c8" stroke-width="{7*u:.1f}"/><path d="M{head} Z" fill="#1f62c8"/>')
+        purple_arrow(f, a, b, .17 * s)
 
 
 WB = frozenset({"white", "blue"})
@@ -689,30 +734,14 @@ def fig_cross_sides():
 
 # ---- step 5 and 6 ------------------------------------------------------------
 def corner_arrows(f, seq, x, y, c):
-    """Curved arrows on a top view: where each moving corner goes."""
+    """Arrows on a top view: where each moving corner goes."""
     st = M.run(seq)
     moves = {st[p][0]: p for p in M.layer(1) if M.kind(p) == "corner" and st[p][0] != p}
-    cx, cy = x + 1.5 * c, y + 1.5 * c
     for a, b in moves.items():
         ax, ay = x + (a[0] + 1) * c + c / 2, y + (a[2] + 1) * c + c / 2
         bx, by = x + (b[0] + 1) * c + c / 2, y + (b[2] + 1) * c + c / 2
-        qx, qy = (ax + bx) / 2, (ay + by) / 2      # straight arrows
-        # shorten both ends
-        def toward(px, py, tx, ty, d):
-            L = math.hypot(tx - px, ty - py)
-            return px + (tx - px) * d / L, py + (ty - py) * d / L
-        sx, sy = toward(ax, ay, bx, by, c * 0.3)
-        ex, ey = toward(bx, by, ax, ay, c * 0.3)
-        ang = math.atan2(ey - sy, ex - sx)
-        qx, qy = (sx + ex) / 2, (sy + ey) / 2
-        hx, hy = ex - 9 * math.cos(ang), ey - 9 * math.sin(ang)
-        f.p.append(f'<path d="M{sx:.1f},{sy:.1f} Q{qx:.1f},{qy:.1f} {hx:.1f},{hy:.1f}" stroke="#1f1f1c" '
-                   f'stroke-width="7" fill="none" stroke-linecap="round"/>'
-                   f'<path d="M{sx:.1f},{sy:.1f} Q{qx:.1f},{qy:.1f} {hx:.1f},{hy:.1f}" stroke="#f08a24" '
-                   f'stroke-width="4" fill="none" stroke-linecap="round"/>'
-                   f'<path d="M{ex:.1f},{ey:.1f} L{ex + 15*math.cos(ang+2.6):.1f},{ey + 15*math.sin(ang+2.6):.1f} '
-                   f'L{ex + 15*math.cos(ang-2.6):.1f},{ey + 15*math.sin(ang-2.6):.1f} Z" fill="#f08a24" '
-                   f'stroke="#1f1f1c" stroke-width="1.5"/>')
+        k = .22                                    # both ends a little off the middle of the corners
+        purple_arrow(f, (ax + (bx - ax) * k / 2, ay + (by - ay) * k / 2), (bx + (ax - bx) * k / 2, by + (ay - by) * k / 2), .13 * c)
 
 
 def fig_corner_cycle():

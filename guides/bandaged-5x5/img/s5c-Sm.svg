@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 279" role="img" aria-label="Part 2, the cube turned so the last two white edges are in front and behind; seen from the front and right. Before: the half for the front edge, left half is in the back edge, right half, white on top; the left half of the back edge is home. Orange arrow. l U l' L F' L' f' L F L' f l U' l'. After: it is home."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 279" role="img" aria-label="Part 2, the cube turned so the last two white edges are in front and behind; seen from the front and right. Before: the half for the front edge, left half is in the back edge, right half, white on top; the left half of the back edge is home. Purple arrow. l U l' L F' L' f' L F L' f l U' l'. After: it is home."><style>
 .thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .halo{stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -23,15 +23,18 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="342.4,137.4 354.6,144.4 354.6,130.3 342.4,123.3" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="355.0,115.5 367.2,122.6 355.0,129.6 342.8,122.6" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="342.4,137.4 354.6,144.4 354.6,130.3 342.4,123.3" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
-<path d="M103.5,129.0 Q140.1,122.9 159.1,99.8" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M103.5,129.0 Q140.1,122.9 159.1,99.8" class="hot" fill="none" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M163.7,94.2 L161.4,106.0 L152.5,98.7 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
-<path d="M55.3,118.5 Q53.8,155.8 79.3,139.7" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M55.3,118.5 Q53.8,155.8 79.3,139.7" class="hot" fill="none" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M85.4,135.9 L79.5,146.4 L73.4,136.6 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
-<path d="M160.1,85.7 Q109.7,81.4 72.5,100.1" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M160.1,85.7 Q109.7,81.4 72.5,100.1" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M64.5,104.1 L73.0,91.8 L79.5,104.7 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M103.5,129.0 Q140.1,122.9 159.1,99.8" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round"/>
+<path d="M163.7,94.2 L161.4,106.0 L152.5,98.7 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M103.5,129.0 Q140.1,122.9 159.1,99.8" fill="none" stroke="#8f35e6" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M163.7,94.2 L161.4,106.0 L152.5,98.7 Z" fill="#8f35e6"/>
+<path d="M55.3,118.5 Q53.8,155.8 79.3,139.7" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round"/>
+<path d="M85.4,135.9 L79.5,146.4 L73.4,136.6 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M55.3,118.5 Q53.8,155.8 79.3,139.7" fill="none" stroke="#8f35e6" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M85.4,135.9 L79.5,146.4 L73.4,136.6 Z" fill="#8f35e6"/>
+<path d="M160.1,85.7 Q109.7,81.4 72.5,100.1" fill="none" stroke="#ffffff" stroke-width="7.6" stroke-linecap="round"/>
+<path d="M64.5,104.1 L73.0,91.8 L79.5,104.7 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M160.1,85.7 Q109.7,81.4 72.5,100.1" fill="none" stroke="#8f35e6" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M64.5,104.1 L73.0,91.8 L79.5,104.7 Z" fill="#8f35e6"/>
 <text x="269" y="123" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">l U l'</text>
 <text x="269" y="143" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">L F' L' f'</text>
 <text x="269" y="163" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">L F L' f</text>
