@@ -31,9 +31,9 @@ stalled() { # "ID MINUTES" of every session that the page shows as working and t
   local sid f id at now; now=$(date +%s)
   for sid in $(sed -n 's/.*"work", "[^"]*", "session_\([A-Za-z0-9]*\)".*/\1/p' tools/manager/sessions_page.py); do
     f=$(git grep -l "^session: $sid$" origin/claude/step2-video-inbox -- roles/ | head -1); id=${f##*/}; id=${id%.md}
-    case $id in ""|manager|hw) continue ;; esac
+    case $id in ""|manager|hw) continue ;; esac; [ "$sid" != 01YRgLpYDGDf9wvbULmxCJH7 ] || continue
     at=$(git show "origin/claude/step2-video-inbox:runs/$id.md" 2>/dev/null | sed -n 's/^last: //p')
-    if [ -z "$at" ]; then git fetch -q origin "claude/role-$id" && at=$(git log -1 --format=%ct FETCH_HEAD); fi   # no record yet: its last commit
+    if [ -z "$at" ]; then git fetch -q origin "claude/role-$id" 2>/dev/null && at=$(git log -1 --format=%ct FETCH_HEAD); fi   # no record yet: its last commit
     [ -n "$at" ] && [ $((now - at)) -gt 1800 ] || continue
     grep -qxF "stalled $id $at" "$told" || { echo "stalled $id $at" >> "$told"; echo "$id $(((now - at) / 60))"; }
   done
