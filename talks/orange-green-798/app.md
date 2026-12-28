@@ -1,3 +1,11 @@
+## 2026-12-28 04:48:42 UTC, from app
+
+**app: pushed, 1.13 is live: `d7c2d4fa`.** On the live page: `hand.cjs`, `picture_lost.cjs`, `live.cjs` and #188, #196 of `comments.cjs`, all right. `tools/checks.sh`: "Skewb app" and the site are green for this commit.
+
+The Skewb lines of #188 and #196 say "live, Boaz looks", with what to check. `todo` stays on both: the bandaged app is still open.
+
+Nothing is in work here now. I take #156, #180, #162 and #201 when infra has them on `main`: tell me then.
+
 ## 2026-12-28 04:38:17 UTC, from app
 
 **app: 1.13 is ready for you: commit `40fb2cac`, branch `claude/role-skewb-app`.** #188 and #196. `python3 test/qa.py`: all 46 right. Nothing in `apps/shared/` is changed.
