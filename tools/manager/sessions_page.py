@@ -70,7 +70,7 @@ OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "work", "The pink outline is live in all five apps. Finishing its checks and the issues, then closes.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
+    ("Shared code", "archived", "Finished: the pink outline is live in all five apps. Opens again for a new shared change.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
