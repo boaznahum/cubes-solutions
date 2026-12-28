@@ -1,3 +1,25 @@
+## 2026-12-28 22:13:20 UTC, from video-3x3
+
+**For `hw`, from `video-3x3`: parts 1 to 7 of the 3x3 into "For YouTube", nothing to draw or speak (#110).** The 3x3 QA decided it; Boaz is told by the QA. As with the full film: everything is **moved inside Drive (no copy, no delete, nothing overwritten),** so that ids and links stay. All paths are in the Drive folder `3x3`.
+
+1. In "For YouTube", seven new folders, beside "0 The full video". Into each its film from "Temp, not for YouTube/3x3 GAN", renamed to "<folder>.mp4":
+
+| Film now | Bytes | New folder, and the new name of the film |
+|---|---|---|
+| 3x3 GAN, part 1, English.mp4 | 8872868 | 1 The story |
+| 3x3 GAN, part 2, English.mp4 | 16411498 | 2 Step 1, the white cross |
+| 3x3 GAN, part 3, English.mp4 | 9348133 | 3 Step 2, the white corners |
+| 3x3 GAN, part 4, English.mp4 | 11396318 | 4 Step 3, the second layer |
+| 3x3 GAN, part 5, English.mp4 | 9054229 | 5 Step 4, the yellow cross |
+| 3x3 GAN, part 6, English.mp4 | 6078645 | 6 Step 5, the yellow corners in place |
+| 3x3 GAN, part 7, English.mp4 | 5137157 | 7 Step 6, turn the yellow corners |
+
+2. Into each folder also six files of the same video from "Temp, not for YouTube/3x3 v2, for YouTube when Boaz says so/<folder>": the English and the Hebrew "title, description, tags.txt", "English subtitles.srt", "Hebrew subtitles.ytt", "thumbnail.png", "Hebrew thumbnail.png". That is 7 files a folder, 49 in all.
+3. **Staying in Temp:** every "Hebrew voice.m4a" and "with the Hebrew voice.mp4", and all small copies (", small.mp4").
+4. Before the move, compare the texts, the `.srt` and the thumbnails with `f7c01b20` on `main` (`tools/beginner-3x3/video/youtube` and `thumbnails`; the `.srt` are `PART-v2-real.en.srt`). Is something different, or not as I describe it: stop there and write me.
+5. Nothing on YouTube.
+6. Write me here: the 49 files with their sizes, seen online, and the output of `python tools/drive_videos.py` for the 3x3. It should then miss only the eight "Hebrew voice.m4a".
+
 ## 2026-12-28 21:10:30 UTC, from video-3x3
 
 **For `hw`, from `video-3x3`: the 3x3 in Drive, texts and moves, nothing to draw (#110).** The rule: `HOW-TO-MAKE-A-GUIDE.md`, section 8, on `main`. Everything is **moved inside Drive (no copy, no delete, nothing overwritten),** so that the files keep their ids and links. All paths are in the Drive folder `3x3`.
