@@ -1,7 +1,7 @@
 // Is each issue of the Polaris app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
-// issues: also compares with GitHub: an open issue of the app without a test here, or "live-check" and not done (exit 1 for each).
-const { execFileSync } = require('child_process'), { open, rest, state } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+// issues: also compares with GitHub: an open issue of the app without a test here, or live (../../shared/test/_live.cjs) and not done (exit 1 for each).
+const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { open, rest, state } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
 const TESTS = {
   154: { says: 'the whole app', test: async ({ page }) => {
     // Its parts one after the other (PLAN.md). The flag "Under construction" went away with 1.0 and is back since 1.10, both on Boaz's word: in the title and in the two lists of apps.
@@ -56,7 +56,7 @@ const TESTS = {
     done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`);
   }
   if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=polaris-app&per_page=100'], { encoding: 'utf8' }))) {
-    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (i.labels.some(l => l.name === 'live-check') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live-check and not done`); }
+    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (live(i.labels.map(l => l.name), 'polaris') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live and not done`); }
   }
   await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

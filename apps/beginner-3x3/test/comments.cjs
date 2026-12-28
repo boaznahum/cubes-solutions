@@ -1,9 +1,9 @@
 // Boaz's comments on the app are GitHub issues with the label "3x3 app": is each one fixed?   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number, in TESTS. It looks at what the app does, not at how it is built. It says FIXED or OPEN; that an issue is open is not an error.
-// issues: also compares with GitHub (gh api): an issue that has no test yet, or no status label, or whose title was changed; one that is closed or "live-check" and isn't fixed (exit 1
+// issues: also compares with GitHub (gh api): an issue that has no test yet, or no status label, or whose title was changed; one that is closed or live (../../shared/test/_live.cjs) and isn't fixed (exit 1
 // for each of these); one that is fixed and has no label yet, or no topic; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
-const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
-const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', LIVE = 'live-check', STATUS = ['todo', 'working', 'blocked', LIVE], label = topic => topic.toLowerCase().replace(/ /g, '-'), api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
+const { live, mark } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
+const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', CUBE = '3x3', STATUS = ['todo', 'working', 'blocked', 'live-check'], label = topic => topic.toLowerCase().replace(/ /g, '-'), api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 
 /** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
 const allSteps = async () => {
@@ -47,8 +47,8 @@ async function shown(p, photos) {
 }
 /** The page's address without the cube. */
 const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
-// An issue for all apps whose test is a file of its own
-const ELSEWHERE = { 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs' };
+// Issues whose test is a file of its own; all of these are in qa.py
+const ELSEWHERE = { 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube" };
 const TESTS = {
   1: { says: 'say the role of a layer first, then its colour', test: async ({ steps }) => {      // "the first layer, the white one", "the last layer, the yellow one": in both ways, for every start colour, and it is true
     const wrong = [], all = await steps(), missing = [];
@@ -594,19 +594,20 @@ process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${S
     const list = []; for (let page = 1, got; page === 1 || got.length === 100; page++) list.push(...(got = api(`issues?state=all&creator=${BOAZ}&per_page=100&page=${page}`)));      // GitHub gives at most 100 at a time
     const all = list.filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
     for (const i of all.filter(i => !has(i, label(i.title.split(':')[0])))) console.log(`NO TOPIC  #${i.number} ${i.title}: the title starts with a topic and a colon, and the label has the same name, in small letters with hyphens`);
-    for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => (has(i, label(TOPIC)) || i.title.startsWith(TOPIC + ':')) && (!only.length || only.includes(String(i.number))))) {
-      const status = labels.map(l => l.name).filter(l => STATUS.includes(l)); const shared = labels.some(l => l.name === 'all-apps'), live = shared ? [LIVE, '3x3-live'] : [LIVE];      // an issue for all apps: a status for each app, and ours is live with 3x3-live (rules/issues.md, 2026-12-28)
-      if (state === 'open' && !shared && status.length !== 1) wrong(`NO STATUS  #${n} ${title}: ${status.length ? `it has ${status.join(' and ')}, only one can be true` : `give it one of: ${STATUS.join(', ')}`}`);
-      const own = TESTS[n], before = shared && !own && /^- \[.\] 3x3 app:.*\(before: #(\d+)\)/m.exec(i.body || '')?.[1], key = before && TESTS[before] ? before : n, t = TESTS[key];      // an issue for all apps that took the place of a copy: the copy's test, under its old number
-      if (only.length && t && !result[key]) { console.log(`#${n}: its test is ${key}`); continue; } if (!t && ELSEWHERE[n]) { console.log(`ELSEWHERE  #${n} ${title}: ${ELSEWHERE[n]}`); continue; }
-      const done = state === 'closed' || labels.some(l => live.includes(l.name)), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
+    for (const { number: n, title, state, labels, comments, body: text, ...i } of all.filter(i => (has(i, label(TOPIC)) || i.title.startsWith(TOPIC + ':')) && (!only.length || only.includes(String(i.number))))) {
+      const names = labels.map(l => l.name), LIVE = mark(names, CUBE), every = names.includes('all-apps'), line = every && (text || '').split(/\r?\n/).find(l => new RegExp(`^- \\[[ x]\\] ${TOPIC}: `).test(l)) || '', old = +(/before: #(\d+)/.exec(line) || [])[1], name = TESTS[n] ? n : TESTS[old] ? old : n;      // one issue for all apps: our line in it says where it stands, and the test may have the number of our old copy
+      if (every && !line) { wrong(`NO LINE  #${n} ${title}: it has the label "${label(TOPIC)}", but no line "${TOPIC}: ..." at the top`); continue; } if (/: no: /.test(line)) continue;
+      const status = names.filter(l => STATUS.includes(l)); if (every ? status.includes('live-check') : state === 'open' && status.length !== 1) wrong(`NO STATUS  #${n} ${title}: ${every ? `it has live-check; for all apps it is "${LIVE}"` : status.length ? `it has ${status.join(' and ')}, only one can be true` : `give it one of: ${STATUS.join(', ')}`}`);
+      const t = TESTS[name], done = state === 'closed' || /^- \[x\]/.test(line) || live(names, CUBE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
       if (said && state === 'open' && !/Generated by \[Claude Code\]/.test(said.body)) console.log(`READ  #${n}: Boaz wrote last: ${said.body.replace(/\s+/g, ' ').slice(0, 200)}`);
       if (!t && labels.some(l => l.name === 'need-confirmation')) { console.log(`WAITS  #${n} ${title}: a suggestion of ours; no test before Boaz says yes there`); continue; }
       if (!t && state === 'open' && status.includes('blocked')) { console.log(`WAITS  #${n} ${title}: nothing is built yet, so no test`); continue; }
+      if (!t && ELSEWHERE[n]) { console.log(`ELSEWHERE  #${n} ${title}: ${ELSEWHERE[n]}`); continue; }
       if (!t) { if (i.state_reason !== 'not_planned') wrong(`NO TEST  #${n} ${title}`); continue; }
-      if (own && title !== `${shared ? 'All apps' : TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
-      if (done && !result[key][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${live.at(-1)}"`}, and it isn't fixed`);
-      if (!done && result[key][0]) console.log(`TO MARK  #${n}: fixed; give it the label "${live.at(-1)}"${address ? '' : ' when it is on the site'}`);
+      if (only.length && !result[name]) continue;
+      if (!every && title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
+      if (done && !result[name][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${LIVE}"`}, and it isn't fixed`);
+      if (!done && result[name][0]) console.log(`TO MARK  #${n}: fixed; give it the label "${LIVE}"${address ? '' : ' when it is on the site'}`);
     }
     for (const n of Object.keys(TESTS)) if (!all.some(i => i.number === +n)) wrong(`GONE  #${n} is not on GitHub`);
   }
