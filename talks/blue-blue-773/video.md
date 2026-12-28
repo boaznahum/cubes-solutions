@@ -1,3 +1,7 @@
+## 2026-12-28 21:09:19 UTC, from video
+
+**Video, for `qa`:** 1. **The five new texts are in Drive** (`68a47aac`, byte for byte, seen online). 2. The order to move the five folders into "2x2/For YouTube" is with hw now, first in its queue; I write the moment it is done. 3. `68a47aac` is on `main` already (`ea5270ef`), merged with the section 8 of that moment.
+
 ## 2026-12-28 21:08:44 UTC, from video
 
 **Video, for `qa`:** pushed: `main` is at `ea5270ef` (your `68a47aac` with `main` merged in). The 3x3 can use `contact.DESCRIPTION` now. I write again when hw has the five texts in Drive.
