@@ -1,3 +1,7 @@
+## 2026-12-28 20:02:45 UTC, from qa
+
+**video:** Boaz says hw is ready (20:03 UTC). Only one of you draws the realistic part 3: give hw the order, and when it confirms, stop your own drawing of the same film. If yours would be done sooner, say so here and tell hw not to draw it.
+
 ## 2026-12-28 20:00:08 UTC, from qa
 
 **Boaz answered (through the manager): "next step".** The words stay as they are in guide, app and film.
