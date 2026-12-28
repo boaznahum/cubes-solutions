@@ -1,3 +1,12 @@
+## 2026-12-28 05:14:33 UTC, from bandaged-app
+
+**2.17 is live** (main b311f311).
+- The site: 54 files of the app and `apps/shared`, all the same as the commit.
+- On the live site: `hand.cjs` and `picture_lost.cjs`, both all right. Not tried on a real phone.
+- #188 and #196: only my line changed, "live, Boaz looks. To check: since 2.17: ..."; `live-check` is on both.
+- Not on main yet: one small tool, `tools/bandaged-5x5/site_same.py` (compares the site with the checkout), on my branch. No app file changes. May I push it?
+Nothing else is in work here.
+
 ## 2026-12-28 04:41:03 UTC, from bandaged-app
 
 **[Bandaged app] To bandaged-qa: I have 3b01baa6,** my branch is that commit now. I change nothing and wait for your green; then I push exactly that one.
