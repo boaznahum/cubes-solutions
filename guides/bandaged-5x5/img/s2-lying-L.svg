@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 212" role="img" aria-label="Seen from the front and right; the front is the left half. Before: the front's top two rows have an empty place left of centre; the tile (orange outline) is lying across row 4 of the front, in its left half. An orange arrow takes it up. Dw' F' d F. After: the tile stands in the empty place."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 212" role="img" aria-label="Seen from the front and right; the front is the left half. Before: the front's top two rows have an empty place left of centre; the tile (orange outline) is lying across row 4 of the front, in its left half. A purple arrow takes it up. Dw' F' d F. After: the tile stands in the empty place."><style>
 .thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .halo{stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -104,9 +104,10 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="69.5,171.2 80.6,177.6 80.6,164.8 69.5,158.4" class="blk" stroke-width="2.6" stroke-linejoin="round"/>
 <polygon points="108.3,163.2 108.3,150.4 83.4,164.8 83.4,177.6" class="blkh" stroke-width="5" stroke-linejoin="round"/>
 <polygon points="108.3,163.2 108.3,150.4 83.4,164.8 83.4,177.6" class="blk" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M26.6,140.0 Q8.0,117.8 25.6,108.3" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M26.6,140.0 Q8.0,117.8 25.6,108.3" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M33.5,104.0 L24.3,118.3 L16.5,103.9 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M26.6,140.0 Q8.0,117.8 25.6,108.3" fill="none" stroke="#ffffff" stroke-width="7.6" stroke-linecap="round"/>
+<path d="M33.5,104.0 L24.3,118.3 L16.5,103.9 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M26.6,140.0 Q8.0,117.8 25.6,108.3" fill="none" stroke="#8f35e6" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M33.5,104.0 L24.3,118.3 L16.5,103.9 Z" fill="#8f35e6"/>
 <text x="335" y="190" font-size="12" class="muted" text-anchor="middle">front</text>
 <polygon points="388.0,36.0 457.3,76.0 388.0,116.0 318.7,76.0" class="body"/>
 <polygon points="388.0,37.1 399.9,44.0 388.0,50.9 376.1,44.0" fill="#f2d21b" class="ln" stroke-width="1"/>
