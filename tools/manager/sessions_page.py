@@ -29,33 +29,33 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "Your bug in By hand (#203): with its app session.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+        ("work", "#203 is live (1.19). Takes what you find in the review.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "Looking at your bug in By hand (#203).", "session_01YRgLpaRdAB5mb1PoZBSozS"),
+        ("wait", "#203 is live (1.19). The flashing outline (#202) waits for the shared code.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. The new part 3 is ready.", "session_01YRgLpZfixFfH9oCMXrSeAr"),
+        ("work", "Its app session fixes #203 in the 2x2. Your yes to the four films is still open in the queue.", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("archived", "Finished: 1.9 is live, with your simpler Step 2.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
+        ("work", "Just opened: #203, By hand with a side held turned.", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("held", "Blocked by the shared code, still being tested: app 1.13 is live and checked; the pink outline and small text changes come next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("work", "Checks #203 in the Skewb; the shared code is still being tested.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("held", "Blocked by the shared code, still being tested: 1.13 is live, with the Skewb entered by hand.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
+        ("work", "#203: By hand with a side held turned.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "1.0 is live, without the sign; the long tests still run.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
+        ("work", "Checks #203 in the Polaris.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("wait", "1.0 is live, without the sign.", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
+        ("work", "#203: By hand with a side held turned.", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("held", "Blocked by the shared code, still being tested: app 2.17 is live and checked; the pink outline and small text changes come next.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
+        ("work", "#203 is in the bandaged app too: being fixed as 2.18.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("held", "Blocked by the shared code, still being tested: 2.17 is live, with the cube entered by hand.", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
+        ("work", "#203: fixing By hand, as 2.18.", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
@@ -76,6 +76,7 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("2x2 app", "27 December, 22:47.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
     ("3x3 app", "27 December, 19:31.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
     ("3x3 QA", "27 December, 19:33.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
     ("2x2 video", "27 December, 19:48.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
