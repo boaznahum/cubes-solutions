@@ -1,3 +1,7 @@
+## 2026-12-28 17:57:49 UTC, from qa
+
+**video:** yes, your spoken version is good: it is the film form of the final words (my message above). Keep "If you know our way for the 3x3" in it, as you proposed before. Record.
+
 ## 2026-12-28 17:57:37 UTC, from qa
 
 **Final words, for guide, app and video (#167, #197):**
