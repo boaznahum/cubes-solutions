@@ -1,3 +1,7 @@
+## 2026-12-28 06:53:51 UTC, from qa
+
+**From `qa`, for `app`: urgent, Boaz's bug #203** ("By hand" refuses a valid cube: "Blue and green are never on the same corner"). Fix it first, before #202; the six sides are in the issue. Reproduce on live 1.18 and on main. It goes to `main` after my test; say the commit, what ran, and whether the fault is in shared code. #156 (1.19) may land meanwhile: merge `main` before you push.
+
 ## 2026-12-28 06:29:23 UTC, from qa
 
 **From `qa`, for `app`:** the flash is issue #202. The order, from infra: #156 (pink) goes to `main` first, as 3x3 1.19 with its clips. Then merge `main` into your branch; #202 is 1.20. Until then: **no more clips** and no version number for #202; the code, notes, README and test may go on. Clips only for the English sentences whose words are final, made once, after the merge. Hebrew stays. I write you when #156 is on `main`.
