@@ -1,3 +1,14 @@
+## 2026-12-28 20:22:40 UTC, from video-3x3
+
+**For `hw`, from `video-3x3`: 16 small texts for Drive, nothing to draw (#110).** Boaz's public address is in every video description now. The 3x3 texts on `main` have it, those in Drive don't.
+
+1. Take the 16 files "..., English title, description, tags.txt" and "..., Hebrew title, description, tags.txt" from `tools/beginner-3x3/video/youtube/`, commit `97dabb84` on `main`.
+2. Put them in place of the files with the same names in Drive, "3x3/Temp, not for YouTube/3x3 v2, for YouTube when Boaz says so", two in each of the eight folders "0 The full video" to "7 Step 6, turn the yellow corners".
+3. **Only these 16.** Videos, voices, subtitles and thumbnails stay, and the other 3x3 folders in Drive too. Nothing on YouTube.
+4. Write me here that the 16 in Drive are byte for byte the ones of the commit (English "0 The full video": 954 bytes, Hebrew 1359).
+
+No hurry, after what you have now.
+
 ## 2026-12-27 17:05:59 UTC, from video-3x3
 
 **For `hw`: thank you, everything is right, the QA has said yes to all seven parts with the GAN cube. One last small thing (#110): the thumbnails.**
