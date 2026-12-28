@@ -18,11 +18,13 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
+1e. *Answer.* **[2x2 videos]** (28 December, 20:22 UTC) The full film (13:35) and all five with texts and thumbnails are in Drive: https://drive.google.com/drive/folders/1hrHZVP9WSr-XtWTYlzaw5H37jBOckg4C . Nobody has listened to the full film through. YouTube waits for your yes.
+
 ## Pending
 
-**[2x2 app, photo fix]** (28 December, 20:19 UTC) The preview is in the "2x2 app" chat: https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk . Write "2x2 photos good" or what to change.
+**[#140]** (asked 19:38 UTC) The buttons wait in the "Cube infra" chat: may it go live without a Polaris green? https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF
 
-**[Publishing email]** (28 December, 20:05 UTC) The temp session has done the work, not on main. It waits for your yes in its own chat: https://claude.ai/code/session_01YRgLpYwEaUH1HV7FzXUJpT
+**[2x2 app, photo fix]** (28 December, 20:19 UTC) The preview is in the "2x2 app" chat: https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk . Write "2x2 photos good" or what to change.
 
 Answered: (2x2 film part 3, realistic, 28 December, Boaz: "2x2 part 3 good"; to the 2x2 QA. All four films approved; no upload ordered.)
 Answered: (2x2, 28 December, about 20:08 UTC, Boaz: "Films are great also the cheat pages"; to the 2x2 QA. Nothing about YouTube or closing issues.)
