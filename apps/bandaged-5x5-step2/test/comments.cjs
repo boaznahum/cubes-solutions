@@ -539,7 +539,7 @@ async function ways(page, right, what, cubes = [[19, 3], [20, 4]], from = null) 
 }
 
 /** A test that is a file of its own: right or not, and what it says at its end */
-const ran = (f, ...more) => new Promise((r, no) => require('child_process').execFile('node', [require('path').join(__dirname, f), ...more], { encoding: 'utf8', maxBuffer: 1e8 }, (e, out, err) => { const l = out.trim().split('\n').filter(Boolean); if (!l.length) return no(new Error(err.slice(0, 200))); r([!e, `${l.pop().trim()}${e && l.length ? `; ${l.slice(0, 6).map(x => x.trim()).join('; ')}` : ''}`]); }));
+const ran = (f, ...more) => new Promise((r, no) => require('child_process').execFile('node', [require('path').join(__dirname, f), ...more], { encoding: 'utf8', maxBuffer: 1e8 }, (e, out, err) => { const l = out.trim().split('\n').filter(Boolean); if (!l.length) return no(new Error(err.slice(0, 200))); r([!e, `${l.pop().trim()}${e && err.trim() ? `; ${err.trim().split('\n').find(x => /Error/.test(x)) || err.trim().split('\n')[0]}` : ''}${e && l.length ? `; ${l.slice(0, 6).map(x => x.trim()).join('; ')}` : ''}`]); }));
 
 (async () => {
   const site = await open(address), result = {}, mine = Object.entries(TESTS).filter(([n], i) => (!only.length || only.includes(n)) && (!part || i % 5 === part - 1)); let bad = 0; const page = async (...a) => { const p = await site.page(...a); p.start = site.url; return p; };

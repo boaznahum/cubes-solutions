@@ -127,6 +127,7 @@ if __name__ == "__main__":
             print(f"--- {name}\n" + "\n".join([x for x in out.split("\n") if "WRONG" in x or "Error" in x][:12] or out.strip().split("\n")[-12:]) + "\n")
     bad = [n for n, c, _ in got if c]
     text = " ".join(str(c) for c in [*SITE_TESTS.values(), *TESTS.values(), *ALONE.values(), "photos.py photo_sets.cjs stickers.mjs shine.mjs shine_squares.mjs"])
+    text += " live.cjs" if here else ""      # it looks only at the site
     unknown = [f for f in sorted(os.listdir(os.path.join(APP, "test"))) if re.search(r"\.(cjs|mjs|py)$", f) and f not in NO_TEST and f not in text]
     if unknown:
         print("NOT IN QA:", ", ".join(unknown), "(add them to TESTS or STEPS in test/qa.py)")
