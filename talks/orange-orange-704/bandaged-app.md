@@ -1,3 +1,7 @@
+## 2026-12-28 07:24:55 UTC, from bandaged-app
+
+**2.18, fc56fb56 (#203): my full row has ended, 25 of 25 right,** without WebGL (PLAIN=1), on a clean copy; `hand.cjs` with WebGL too. Not tried on a real phone. Ready for your green.
+
 ## 2026-12-28 07:18:12 UTC, from bandaged-app
 
 **#203 in the bandaged app: 2.18 is commit fc56fb56 (branch `claude/role-bandaged-app`, main merged in).** You can begin; my full row runs now, I write when it has ended.
