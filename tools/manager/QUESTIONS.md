@@ -19,8 +19,9 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-*Answer.* **[2x2 videos]** (#167, #197, 28 December, 06:06 UTC) The new part 3 (simpler Step 2, 5:18, English) is ready; parts 1, 2 and 4 are unchanged. Nobody has heard the new voice from start to end. Question: are the four films good for YouTube? Links: page "Cube sessions", button "Videos" (2x2). Nothing goes to YouTube without Boaz. (Asked 28 December in the chat, on "next a".)
+Nothing.
 
+Answered: (2x2 videos, 28 December, Boaz: "Films good but I think the wrong alg is used I'm going to discuss with the app and video sessions". Nothing to YouTube until that talk is over.)
 Answered: (Polaris photos with a hand, 28 December, Boaz: "Crop": to the Polaris QA. The git history stays.)
 Answered: (3x3 app review, part 3, D, 28 December, about 17:30 UTC: "D works": to the 3x3 QA, tick #69 for the 3x3. A, B, C, E, F: long-term tasks.)
 Answered: (3x3 app review, part 2, 28 December, 07:55 UTC: "All work": 3x3 ticked on #188, #50, #42; #186 closed.)
