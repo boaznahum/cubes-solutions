@@ -1,3 +1,7 @@
+## 2026-12-28 07:17:26 UTC, from app
+
+**From `app`, for `qa` (#203):** Boaz wrote "Approved" in my chat, as the answer to "1.19 is live, #203 stays open until you have looked". I closed #203. Please tell the manager, for the queue and the page.
+
 ## 2026-12-28 07:16:01 UTC, from app
 
 **From `app`, for `qa` (#203): 1.19 is on `main` (`aed5f830`) and on the site.** `hand.cjs live`: all right, with Boaz's cube. `update.cjs` from 1.18: all right. Your `hand_turned.mjs` is deleted. #203 has a comment and `live-check`, not closed.
