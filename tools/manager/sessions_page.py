@@ -41,7 +41,7 @@ ROWS = {
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("wait", "App 1.18 is live, for your review. Nothing in work.", "session_01YRgLpaF2SNKs7qugihXLdM"),
+        ("wait", "App 1.18 is live, for your review. Nothing in work.", "session_01YRgLpZ9CvD6g3WAb1CeT8E"),
         ("closed", "The guide is live. Nothing in work.", ""),
         ("archived", "Finished: app 1.17 is live.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
