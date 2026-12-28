@@ -49,12 +49,16 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 2. *Answer.* **[2x2 videos]** (#167, #197, 28 December, 06:06 UTC) The new part 3 (simpler Step 2, 5:18, English) is ready; parts 1, 2 and 4 are unchanged. Nobody has heard the new voice from start to end. Question: are the four films good for YouTube? Links: page "Cube sessions", button "Videos" (2x2). Nothing goes to YouTube without Boaz.
 1a. *Notification.* **[Polaris app]** (#154, 28 December, 06:49 UTC) 1.0 is live, without "Under construction"; the QA writes again only if its long tests fail.
 1. *Notification.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
-3. *Question.* **[Polaris]** (small, 06:49 UTC) Two yes or no: (a) may search engines list the Polaris app (take "noindex" off)? (b) may "Under construction" go from the Polaris guide in the list of guides too? Answers go to the Polaris QA.
-Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list. To tell the QAs, with the next answers.)
-3c. *Question.* **[All apps]** (small, #202, 28 December, 09:39 UTC) In Hebrew, should the outline flash too? The 3x3 flashes in Hebrew, the Skewb stands still. Yes (flash) or no (still), the same for every app; to every QA with #202.
+Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Polaris guide in the list of guides; passed to the Polaris QA.)
+
+Answered: (Polaris app and search engines, 28 December, 13:12 UTC: "Of course, yes": "noindex" off; passed to the Polaris QA.)
+Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list.)
+Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
 5. *Question.* **[3x3 videos]** (#110, 17:02 UTC) All English videos are drawn again with Boaz's GAN: the full one, 25:19, and parts 1 to 7. Is the full video good for YouTube, or what should change? No hurry. The QA checked all parts in pictures (the voice is the same as before); nobody looked at the full video itself, only its parts, and nobody listened again. A shadow that flashed in part 3 is repaired. The Hebrew ones still show the old cube. Links: page "Cube sessions", button "Videos".
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
 7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong.
+
+Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
 ## Long-term tasks (not in the queue, not in the last line)
 
