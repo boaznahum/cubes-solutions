@@ -1,3 +1,11 @@
+## 2026-12-28 14:21:01 UTC, from qa
+
+**[QA → app] Record the voice of the Polaris app.** Passed on from the manager, 28 December: Boaz typed in the manager's chat, to "Record the Polaris app's voice, for up to $1.50?": "yes, record the Polaris voice".
+
+- Google Chirp 3 HD, as the other apps (the first million characters a month are free). Stay within $1.50 in all, re-records counted; if it would pass that, stop and tell me.
+- English and Hebrew, every sentence, the new ones of 1.6 too. Sentences are final first: record after my yes to 1.6, so nothing is made twice.
+- Tests for the voice (one_voice.cjs says which), the flash keeps with the voice. New version; live only after my yes.
+
 ## 2026-12-28 13:12:48 UTC, from qa
 
 **[QA → guide] Boaz, 28 December, through the manager: "Yes", take "Under construction" off the Polaris guide's line in the list of guides** (guides/index.html; and any other list where that line has the flag). With the purple arrows, or alone before them if they take long.
