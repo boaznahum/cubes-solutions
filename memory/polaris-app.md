@@ -1,6 +1,8 @@
-Saved 2026-12-28 19:04 UTC, commit 6d01d902
+Saved 2026-12-28 19:33 UTC, commit 0d056dcf
 
-**State, 28 December 2026, 19:05 UTC:** 1.7 is live (main a263abd1; tests 1870d253, 8e622ddd). GitHub's check "Polaris app" is green. Nothing in work, all of the branch is on `main`. No scheduled tasks. Ended because the SessionsWatcher wrote: Boaz ordered that all sessions end, not restarted now.
+**State, 28 December 2026, 19:35 UTC:** 1.7 is live (main a263abd1; tests 1870d253, 8e622ddd). Nothing in work, all of the branch is on `main`. No scheduled tasks. The session of 19:14 to 19:35 UTC changed nothing: it only waited for #140, and ended because the QA wrote that Boaz ends the Polaris sessions.
+
+**Next:** #208, "My cubes" on the first screen is cut off on a sideways phone (844x390). Not begun; only after #140 is live. (#140 at 19:23 UTC: passed the bandaged QA's test, not on the site yet.)
 
 **HOLD: no push to `apps/` on `main` until the QA says that infra's #140 (shared drawing, all five apps) is live** (the QA, 28 December, 18:09 UTC).
 
