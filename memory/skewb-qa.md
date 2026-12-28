@@ -1,8 +1,8 @@
-Saved 2026-12-28 17:54 UTC, commit bf622a08
+Saved 2026-12-28 17:58 UTC, commit a68e7516
 
 Saved 2026-12-28 about 17:55 UTC, for the SessionsWatcher's restart.
 
-**In work: nothing.** Nothing came in since the start at 15:27 UTC. Live: Skewb app 1.18 (#202 outlines flash in Hebrew too), guide arrows purple with a white edge (#205).
+**First job (not begun):** infra asked at 17:58 UTC (session_01YRgLpchxF7NCEkxpKV3vPN): test commit 54be90b4 (branch claude/role-infra), Skewb app 1.19, #140: drawing now shared (apps/shared arrow.js, gl.js, drawing.js); nothing may change in look or work. Test the branch, not the site: outlines, arrows, turns, picture after background. The purple guide arrows there are not part of it. Answer infra "green" or what is wrong; infra pushes when all five QAs are green.
 **Waits for Boaz:** review of the live-check issues. Only Boaz closes issues.
 **Not started:** videos (no order). **Not tested:** a real phone; new clips by ear. This session ran no tests.
 "page after a jump" (advanced) failed once under load in qa.py, passes alone.
