@@ -1,0 +1,11 @@
+#!/bin/bash
+# Looks every half hour and ends, and so wakes the SessionsWatcher, only when a session is due. No tokens while it waits.
+#   bash tools/sessions-watcher/wait.sh [SKIP-ROLE ...]     in the background, timeout 7200000; one at a time
+# SKIP-ROLE: one that you put off on purpose (Boaz is writing there, a permission waits): it doesn't wake you this round.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+while :; do
+  sleep 1800
+  out=$(python3 tools/sessions-watcher/due.py)
+  for skip in "$@"; do out=$(grep -v " $skip " <<<"$out"); done
+  [ -z "$out" ] || { echo "$out"; exit 0; }
+done

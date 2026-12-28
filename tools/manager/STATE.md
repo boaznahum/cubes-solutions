@@ -79,6 +79,8 @@ After the clear: `bash tools/role.sh take manager`; `git fetch && git merge orig
 
 ## The page "Cube sessions"
 
+**Not mine any more** (Boaz, 2026-12-28): the SessionsWatcher builds and publishes it. I don't run `page_timer.sh` or `sessions_page.py`, nor publish; for something of Boaz's I edit `TODO`, `DO` or `VIDEOS` and push. It also restarts me every two hours (`HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit"). The rest of this part, and step 6 above, are for it.
+
 **The QAs write their rows themselves** (Boaz, 2026-12-28; `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit"): don't rebuild the page for a QA's news. The page shows their rows from the artifact's database (`rows`) over `ROWS`, when newer than the page; so before you build it, `db_list` `rows` and take the newest of each session into `ROWS`. **`git merge origin/main` before any `push_main.sh`,** or your older `sessions_page.py` takes this out again.
 
 `python3 tools/manager/sessions_page.py DIR/index.html`, then `publish_files` with the slug from the memory and the live version (`get_artifact`). A press on Refresh arrives as "[Artifact comment sent to Claude]": look at all sessions, correct the rows, make and publish the page, answer the comment, resolve it. It may still reach the old session: publish once from the new one and test it with Boaz.
