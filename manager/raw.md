@@ -1,5 +1,5 @@
-last: 1798487847
-## new 2026-12-28 19:57 UTC, from 2x2-qa, now
+last: 1798487897
+## taken 2026-12-28 19:57 UTC, from 2x2-qa, now
     [2x2 QA] "Finish today", 19:58 UTC.
     (1) DONE: guide page and sheets checked live; issues #164 #165 #169 #170 say how they stand. #167 updated.
     (2) TODAY: app tests 1.16 with #140's commit 24638dfb on a trial branch, result about 20:15 UTC. After #140 is on main: about 10 min to my yes, push, live look (2 min guide). #140 itself needs the Polaris QA's test: without it the 2x2 app can't go live. Video: draws realistic part 3 itself (hw silent), time not known yet, maybe hours; sends a DRAWN part 3 (4:36, final voice) to Drive first. Not today: Hebrew voice (waits for 3x3), YouTube.
