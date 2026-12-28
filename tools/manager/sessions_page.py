@@ -41,9 +41,9 @@ ROWS = {
         ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
-        ("work", "Leads the work on the app: the cube entered by hand, and pictures that come back.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("work", "App 1.13 is live: the cube entered by hand, and every picture comes back. Finishing its checks.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("archived", "App 1.12 is live. Nothing in work.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
+        ("wait", "1.13 is live and its checks pass: enter your own Skewb by hand.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
@@ -53,9 +53,9 @@ ROWS = {
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("work", "Leads the work on the app: the cube entered by hand, and pictures that come back.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
+        ("work", "App 2.17 is live: the cube entered by hand, and every picture comes back. Still checking it.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("archived", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
+        ("work", "2.17 is live: enter your own cube by hand, and every picture comes back.", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
@@ -70,12 +70,14 @@ OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "work", "The pink outline with white edges for all apps, and small corrections of words.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
+    ("Shared code", "work", "The pink outline with white edges for all apps, with new voice clips. Testing; not on the site yet.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("Skewb app", "27 December.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
+    ("Bandaged 5x5 app", "27 December.", "session_01YRgLpYUVFd5ExuJeF22k3a"),
     ("Skewb QA", "27 December.", "session_01YRgLpYZcpupFi5uwpVvawu"),
     ("Bandaged 5x5 QA", "27 December.", "session_01YRgLpbDZumUfWytRPKunMB"),
     ("Shared code", "27 December.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
@@ -132,14 +134,14 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
-    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.9, Polaris 0.9, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.9, Polaris 0.9, Skewb 1.13, bandaged 2.17.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: one notification, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one notification, four questions, one task, and two waiting for your answer", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
 # role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
-MODEL = {}                      # session id: another model than MODEL_ALL
+MODEL = {"session_01YRgLpYDGDf9wvbULmxCJH7": "Sonnet 5.6"}                      # session id: another model than MODEL_ALL
 MODEL_ALL = "Opus 5.6"
 EFFORT = {"session_01YRgLpbyTN3P1tJMoMyefgU": "medium", "session_01YRgLpYkPUD5tJtjWhxBHFq": "medium", "session_01YRgLpYLmA7DHmMTMGhkKq4": "medium", "session_01YRgLpZpJtbXUmsGHgaaX4J": "medium", "session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium", "session_01YRgLpYm78de65kZ4M4DSwV": "medium", "session_01YRgLpbRkszsPoFGJZN8u3C": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
 EFFORT_ALL = "high"             # what Boaz saw in all of them, 2026-12-27, 16:01 UTC
@@ -327,7 +329,7 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 .usage{{padding:32px 0 8px}}.usage p{{color:var(--soft);margin:0 0 14px;max-width:65ch}}.usage li{{display:grid;grid-template-columns:minmax(0,1fr) auto 3.5rem;gap:2px 12px;align-items:baseline;padding:10px 0}}.usage li span{{text-align:right}}.usage li i{{grid-column:1/-1;height:12px;border-radius:4px;background:#0046ad}}.usage li p{{grid-column:1/-1;margin:2px 0 0;font-size:14px}}
 </style></head><body>
 <header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks when you press Refresh, or when a session is finished.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
-<p class="wrap key">The last line of a sticker: model and effort level. New sessions start on {MODEL_ALL}, medium; only the manager is on high.</p>
+<p class="wrap key">The last line of a sticker: model and effort level. Manager and QA are on Sonnet, the others on Opus, all medium.</p>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
 <div class="videos" id="videos"><div class="wrap"><h2>All videos</h2><div class="films">{videos}</div><p class="gos"><a class="chip" href="{links["all videos"]}">The folder with everything, in Drive</a></p></div></div>

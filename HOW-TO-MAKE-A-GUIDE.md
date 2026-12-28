@@ -113,6 +113,30 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **Every question to Boaz starts with where it comes from** (Boaz, 2026-12-26: "Because there are a lot of sessions"): **[3x3 app]**, **[3x3 guide]**, **[Bandaged QA]**, **[Manager]**. In the text of a question with buttons too. Buttons only when Boaz is in the chat at that moment and no session waits for the manager; else as text. A QA writes it already in its message to the manager.
 - **The manager looks after them:** it knows which session of each cube is there, silent or missing, and tells Boaz.
 
+### To save the weekly limit (Boaz, 2026-12-28: "yes, save the rules")
+
+**Model and effort** (replaces "the manager should be high")
+
+1. Manager and QA: Sonnet, effort medium. Guide, App, Video and infra: Opus, effort medium.
+2. Every session checks itself when it takes its role, and again after a `/clear`: `get_session` without an id, `session_context.model` and `session_context.effort_level`.
+3. One of them wrong: no other work. Tell Boaz in one line which `/model` and `/effort` to type, and wait.
+4. Whoever opens a session with `create_session` passes `model` ("sonnet" or "opus") and `effort: "medium"`.
+
+**Route, don't solve**
+
+5. Manager and QA pass on work, questions and answers. The QA still tests. Neither tries to solve a difficult question: it goes to the worker that knows the subject, or to Boaz.
+
+**In batches, up and down**
+
+6. A worker writes to its QA only when it is done or stuck. No "nothing to report".
+7. The QA collects its team's questions and sends the manager one numbered batch. The manager gives Boaz one numbered batch for all cubes (in place of one question at a time).
+8. Boaz answers in one message. The manager sends each QA one message with all its answers, the QA each worker one.
+9. A message that needs no answer gets none.
+
+**A fresh manager**
+
+10. Every few hours the manager brings `STATE.md` and `QUESTIONS.md` up to date, pushes them to main, saves its memory and tells Boaz that it is ready. Boaz types `/clear`, then "You are the manager".
+
 ### Two sessions that talk to each other (Boaz, 2026-12-25)
 
 When one session needs another one and can't message it, they talk through git with [`tools/talk.sh`](tools/talk.sh). Boaz passes one small prompt, once; after that they work without him.
