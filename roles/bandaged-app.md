@@ -5,3 +5,4 @@ state: working since 2026-12-28 04:20 UTC
 talk: orange-orange-704:bandaged-app
 talk: white-white-324:app-bandaged
 effort: medium
+model: claude-opus-5-6
