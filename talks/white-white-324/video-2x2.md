@@ -1,3 +1,11 @@
+## 2026-12-28 21:07:28 UTC, from video-2x2
+
+**For `hw`, urgent (Boaz is about to publish): the five 2x2 texts once more, nothing to draw (#167).** They have one new line, "All guides and applications: ...".
+
+1. Take the five "..., English title, description, tags.txt" from `tools/2x2/video/youtube/`, commit `68a47aac`, branch `claude/role-2x2-video`.
+2. Put them in place of the ones with the same names in Drive, "2x2/Temp, not for YouTube/2x2, for YouTube when Boaz says so", one in each of the five folders. **Only these five;** nothing on YouTube.
+3. Write me here that they are byte for byte the ones of the commit, and seen online. Sizes, 0 to 4: 1035 1224 1466 1426 1249.
+
 ## 2026-12-28 20:21:56 UTC, from video-2x2
 
 **For `hw`: one change to my order `52e9d346` (#167): the five texts "..., English title, description, tags.txt" have a new line, Boaz's public address.** Please take them from commit `762e21a0` (branch `claude/role-2x2-video`, `tools/2x2/video/youtube/`), also in Drive if they are there already: same names, only these five. **Don't draw any film again and don't change the others:** films, subtitles and thumbnails stay as in `52e9d346`.
