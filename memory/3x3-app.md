@@ -1,4 +1,4 @@
-Saved 2026-12-28 09:38 UTC, commit dd58ae720
+Saved 2026-12-28 09:39 UTC, commit 2184ad890
 
 **State, 2026-12-28, midday:** 3x3 app 1.23 is on `main` and live. Nothing is in work, and nothing is missing on `main`. Today: 1.19 and 1.20 by hand (#203, Boaz: "Approved"), 1.21 the pink outline (#156, by infra), 1.22 Back at the top of "My cubes" (#204), 1.23 the outline flashes and "highlighted in pink" (#202).
 
