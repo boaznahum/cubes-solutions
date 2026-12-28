@@ -34,3 +34,10 @@ exports.quick = async (p, ...ids) => {
   await p.evaluate(() => { polaris.draw ||= polaris.show; polaris.show = () => {}; }); await exports.press(p, ...ids); await exports.rest(p);
   await p.evaluate(() => { polaris.show = polaris.draw; polaris.show(polaris.cube.pose); });
 };
+// A computer without a graphics card needs a second for a picture of the puzzle. With discs(p, url), before the page is opened, each piece is a disc; all the rest is the app's own.
+const DISCS = `import { corner, on } from './cube.js';
+export function scene() {}
+export function draw(canvas, pose, { scale, x, y, yaw, pitch, only = null, mask = null, keep = false }) {
+  const g = canvas.getContext('2d'), cam = camera(yaw, pitch), r = .12 * scale; if (!keep) g.clearRect(0, 0, canvas.width, canvas.height); g.fillStyle = mask ? '#fff' : '#777';
+  for (const [q, m] of Object.entries(pose)) if (!only || only(q)) { const c = q.split(':')[0].match(/[A-Z]+$/)?.[0] || 'U', p = on(cam, on(m, AXIS[c] || corner(c))); g.beginPath(); g.arc(x + p[0] * scale * .7, y - p[1] * scale * .7, r, 0, 7); g.fill(); } return true; }`;
+exports.discs = async (p, url) => { const lines = (await (await p.request.get(url + 'src/render.js')).text()).split('\n'), camera = lines.find(l => /^export (function|const) camera/.test(l)); await p.route('**/src/render.js*', r => r.fulfill({ contentType: 'text/javascript', body: `${lines.filter(l => l.startsWith('import ')).join('\n')}\n${camera}\n${DISCS}` })); };

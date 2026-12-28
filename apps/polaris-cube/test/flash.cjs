@@ -1,19 +1,13 @@
 // The outline that a sentence names flashes until the sentence is over, and only then (#202): pink the piece, cyan its place; in Hebrew too; not on a phone that is set to reduce motion; it waits on Pause, and Next ends it. With the voice too.
 //   NODE_PATH=$(npm root -g) node test/flash.cjs [live] [OUTDIR: with pictures, English at 390 and Hebrew at 320]
-const { open } = require('./site.cjs'), args = process.argv.slice(2), out = args.find(a => a !== 'live'); let bad = 0; const ok = (is, t) => { console.log(`${is ? 'ok   ' : 'WRONG'} ${t}`); if (!is) bad++; };
-// A computer without a graphics card needs a second for a picture of the puzzle. So without OUTDIR each piece is a disc; the outlines round it and all the rest are the app's own.
-const DISCS = `import { corner, on } from './cube.js';
-export function scene() {}
-export function draw(canvas, pose, { scale, x, y, yaw, pitch, only = null, mask = null, keep = false }) {
-  const g = canvas.getContext('2d'), cam = camera(yaw, pitch), r = .12 * scale; if (!keep) g.clearRect(0, 0, canvas.width, canvas.height); g.fillStyle = mask ? '#fff' : '#777';
-  for (const [q, m] of Object.entries(pose)) if (!only || only(q)) { const c = q.split(':')[0].match(/[A-Z]+$/)?.[0] || 'U', p = on(cam, on(m, AXIS[c] || corner(c))); g.beginPath(); g.arc(x + p[0] * scale * .7, y - p[1] * scale * .7, r, 0, 7); g.fill(); } return true; }`;
+const { discs, open } = require('./site.cjs'), args = process.argv.slice(2), out = args.find(a => a !== 'live'); let bad = 0; const ok = (is, t) => { console.log(`${is ? 'ok   ' : 'WRONG'} ${t}`); if (!is) bad++; };
 const NAMED = /highlighted in (pink|cyan)|מסגר(?:ת|ות) (ה?וורוד|בתכלת)/, colourOf = t => { const m = NAMED.exec(t); return m && (m[1] === 'pink' || m[2]?.includes('ורוד') ? 'orange' : 'cyan'); }, KINDS = 9;      // into, piece, now, star, home, corner, and the leaf at an opposite corner, at its own corner, the last three
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), seen = new Set();
   /** cube: which ready cube; until: the stage where it ends; the pages without such a sentence are tapped away. */
   const run = async (name, { cube, until = null, way = 'beginner', he = false, calm = false, hold = false, tap = false, voice = false, width = 390 }) => {
     const p = await site.page({ viewport: { width, height: width < 390 ? 568 : 780 }, deviceScaleFactor: out ? 2 : 1, isMobile: true, hasTouch: true, reducedMotion: calm ? 'reduce' : 'no-preference' }, { at: '', voice }); 
-    if (!out) { const lines = (await (await p.request.get(site.url + 'src/render.js')).text()).split('\n'), camera = lines.find(l => /^export (function|const) camera/.test(l)); await p.route('**/src/render.js*', r => r.fulfill({ contentType: 'text/javascript', body: `${lines.filter(l => l.startsWith('import ')).join('\n')}\n${camera}\n${DISCS}` })); await p.reload(); await p.waitForFunction(() => globalThis.app); }
+    if (!out) { await discs(p, site.url); await p.reload(); await p.waitForFunction(() => globalThis.app); }      // without OUTDIR each piece is a disc; the outlines round it and all the rest are the app's own
     if (he) await p.click('#lang');
     // what stands on the page after each picture: [the sentence, [colour, alpha] of the outlines, is something turning, how many points are pink or cyan]
     await p.evaluate(async small => { const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), P = Drawing.prototype, { show, mix } = P, sub = document.getElementById('subtitle'); let next = null; window.log = [];
@@ -24,10 +18,10 @@ const NAMED = /highlighted in (pink|cyan)|מסגר(?:ת|ות) (ה?וורוד|ב�
       if (small) for (const [k, v] of [['clientWidth', 100], ['clientHeight', 120]]) Object.defineProperty(app.drawing.el, k, { get: () => v }); else Object.assign(app.PACE, { sentence: 14000, longest: 20000, flash: 6000 });
       Object.assign(app.PACE, { turn: 100, wholeTurn: 100, openTurn: 100, afterTurn: 10, beforeMoves: 300 }); }, !out);
     await p.click('#choose'); await p.click(`#list button:nth-child(${cube})`); await p.waitForSelector('#guide:not([hidden])'); if (way === 'advanced') await p.click('[data-way=advanced]');
-    const now = () => p.evaluate(() => { const s = app.steps[app.at]; return { at: app.at, stage: s.stage, end: !!s.end, busy: app.busy, named: s.acts.some(a => /highlighted in/.test(a.say || a)), text: document.getElementById('subtitle').textContent }; }), last = () => p.evaluate(() => JSON.stringify(log.at(-1)[1])); let held = null, tapped = null, shots = new Set(); const till = Date.now() + 150000;
+    const now = () => p.evaluate(() => { const s = app.steps[app.at]; return { at: app.at, stage: s.stage, end: !!s.end, busy: app.busy, named: s.acts.some(a => /highlighted in/.test(a.say || a)), text: document.getElementById('subtitle').textContent }; }), last = () => p.evaluate(() => JSON.stringify(log.at(-1)[1])); let held = null, tapped = null, shots = new Set(); const till = Date.now() + (voice ? 600000 : 150000);
     while (Date.now() < till) {
       const s = await now(); if (s.end || s.stage === until || p.errors.length) break;
-      if (!s.named || !s.busy) await p.click('#next');
+      if (!s.named || !s.busy) await p.evaluate(() => document.getElementById('next').click());      // with the voice it is off while the app speaks: then nothing happens
       else if (out && NAMED.test(s.text) && !shots.has(s.text)) { shots.add(s.text); for (const [part, f] of [['pale', a => a < .3], ['strong', a => a > .9]]) { for (let k = 0; k < 100 && !f(await p.evaluate(() => (document.flashes ? log.at(-1)?.[1].find(m => m[0] === document.flashes)?.[1] ?? 1 : 1))) ; k++) await p.waitForTimeout(100); await p.screenshot({ path: `${out}/${name.replace(/\W+/g, '-')}-${s.at}-${shots.size}-${part}.png` }); } }
       else if (hold && held === null && NAMED.test(s.text)) { await p.waitForTimeout(1100); await p.click('#pause'); await p.waitForTimeout(300); const was = await last(); await p.waitForTimeout(900); held = was === await last(); await p.click('#pause'); }
       else if (tap && tapped === null && NAMED.test(s.text)) { await p.waitForTimeout(1100); await p.click('#next'); await p.waitForTimeout(400); const n = await now(); tapped = n.text !== s.text; }
