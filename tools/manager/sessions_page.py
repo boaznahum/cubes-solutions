@@ -29,7 +29,7 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("wait", "#204 and #202 are live (3x3 1.23).", "session_01YRgLpZj3disttP7DH5AkEB"),
+        ("wait", "#204 and #202 are live (3x3 1.23).", "session_01YRgLpbMJjM3gsep11STdRN"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("archived", "Finished: #204 and #202 are live (3x3 1.23).", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
@@ -77,6 +77,7 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("3x3 QA", "28 December, 16:53.", "session_01YRgLpZj3disttP7DH5AkEB"),
     ("2x2 QA", "28 December, 16:52.", "session_01YRgLpaZpnU4GseE6e4cB19"),
     ("Cube manager", "28 December, 14:53.", "session_01YRgLpbrF2cmjNzCe6BWLvL"),
     ("Polaris QA", "28 December, 14:51.", "session_01YRgLpZvv2BprbwWNFT9tiS"),
