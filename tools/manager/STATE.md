@@ -42,6 +42,8 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - **2x2, closed:** films published on YouTube by Boaz, app 1.20. Open for Boaz's word: #173, #175, #177, #187, and its lines of #188, #196. Left for its next QA: `voice_stops.cjs` into `qa.py` once #207 is on main.
 - **3x3, the order** (Boaz, through the SessionsWatcher, 22:09 UTC): "all 3x3 tasks must be finsihed, stop only on crirtcal questions, decide and keep to ask me". Passed to the 3x3 QA; its decisions and questions go in the queue.
 - **3x3:** app 1.28 on main; the full English GAN film is ready to publish (task in the queue); parts 1 to 7 wait for a word.
+- **For the next Skewb QA** (from the 3x3 QA): `tools/line-breaks.js skewb` fails at 320 px, a table of the guide page; it was so before 28 December. No issue yet.
+- **#211** (play mode, all apps): design only, by the 3x3 App through its QA.
 - **#140** is live. **When the bandaged video team opens again:** `youtube.py` makes no text for step 2 (`part3-step2` stops in `make.py`, "outlined") and hides the error.
 - **The queue:** `QUESTIONS.md`.
 
