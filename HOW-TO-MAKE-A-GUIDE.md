@@ -115,6 +115,17 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 
 ### To save the weekly limit (Boaz, 2026-12-28: "yes, save the rules")
 
+**The page "Cube sessions": each QA writes its team's rows itself** (Boaz, 2026-12-28: "let the QA sessions update the page")
+
+- When a session of your cube starts, finishes something or is blocked by another session, you (the QA) run `python3 tools/manager/row.py STATE "TEXT" --session ID` (your own row: without `--session`) and pass what it prints as `ops` to one `db_write` on the artifact "Cube sessions" (its slug: `list_artifacts`, query "Cube sessions"). Don't publish the page.
+- **No message to the manager for the page.** Message the manager only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
+- "Blocked by you", "archived", "closed", a new session and the queue stay with the manager.
+
+**Cleared every two hours: the manager and every QA** (Boaz, 2026-12-28: "manager and qa must be cleared each two hours")
+
+- `role.sh` says at each start when the next clear is due. From then on, at your next step (don't set a timer for it): save your memory (`tools/role.sh save < memory.md`; the manager: `tools/manager/STATE.md`, pushed), then ask Boaz to type `/clear` in your chat: the manager in the chat and as a task in the queue, a QA by one message to the manager, which puts it in the queue.
+- Only Boaz can type it. Not typed yet: go on working, and don't ask a second time in the same two hours.
+
 **Model and effort** (replaces "the manager should be high")
 
 1. Manager and QA: Sonnet, effort medium. Guide, App, Video and infra: Opus, effort medium.

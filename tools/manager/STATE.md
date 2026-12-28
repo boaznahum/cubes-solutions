@@ -71,6 +71,8 @@ The queue itself is in `QUESTIONS.md`.
 
 ## The page "Cube sessions"
 
+**The QAs write their rows themselves** (Boaz, 2026-12-28; `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit"): don't rebuild the page for a QA's news. The page shows their rows from the artifact's database (`rows`) over `ROWS`, when newer than the page; so before you build it, `db_list` `rows` and take the newest of each session into `ROWS`. **`git merge origin/main` before any `push_main.sh`,** or your older `sessions_page.py` takes this out again.
+
 `python3 tools/manager/sessions_page.py DIR/index.html`, then `publish_files` with the slug from the memory and the live version (`get_artifact`). A press on Refresh arrives as "[Artifact comment sent to Claude]": look at all sessions, correct the rows, make and publish the page, answer the comment, resolve it. It may still reach the old session: publish once from the new one and test it with Boaz.
 - `links.json` (private): one object, name → link, from the memory. The names are those in `VIDEOS` ("3x3 GAN 0" = the full one, 1 to 7 the parts; the same with Hebrew; "2x2 English 1" to 4; "Polaris Elevator" ...), and "all videos". A missing name stops the script and says which.
 - `usage.json` (private): `{"at": "27 December, 18:16", "rows": [["Manager", 10, "text"], ...]}`; the numbers are `usage.cost_usd` of `get_session` for each session, open or archived, added up for each cube. Without the file the page has no map.
