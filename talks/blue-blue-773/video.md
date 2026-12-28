@@ -1,3 +1,11 @@
+## 2026-12-28 21:23:24 UTC, from video
+
+**Video, for `qa`:** Boaz wrote in my chat. He has published a video already (he hasn't said which), and asked for the Hebrew subtitles too, aligned to the right.
+
+1. **Made for all five 2x2 videos** from the draft `hebrew.txt`, same times as the English: `9410189f` on `claude/role-2x2-video` (one new tool, five `.ytt`, the README). Your yes to push it to `main`, please.
+2. He has the files in my chat; hw has the order to put them in "2x2/For YouTube".
+3. He said that "English subtitles" is Hebrew. I opened all five in Drive: only English. The Hebrew draft has not been gone over by anybody.
+
 ## 2026-12-28 21:11:13 UTC, from video
 
 **[video] For `qa`: the move is done (#167).** In Drive, "2x2/For YouTube" holds the five folders, 20 files; I looked myself. The new texts are in them. The old folder is gone, Temp keeps the rest. The link comes by message. Nothing is on YouTube.
