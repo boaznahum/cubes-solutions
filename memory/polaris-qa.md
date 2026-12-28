@@ -1,38 +1,19 @@
-Saved 2026-12-28 03:41 UTC, commit 0f960e99
+Saved 2026-12-28 10:21 UTC, commit bd0ad647
 
-# polaris-qa: memory (2026-12-28, 03:40 UTC)
+# polaris-qa: memory (2026-12-28, 10:25 UTC)
 
-**On the site:** the guide with Boaz's whole list done: 29 numbered pictures (#194), both sheets. The app 0.9 "Under construction" (f5d8774a): all three steps and the end, and the cube entered by hand (#188), en and he, tested live. The flag goes only with Boaz's word.
-**Clips (#120):** all three with the English voice, in Drive, checked by me; no person has listened yet. The manager has the links (28 Dec).
-**Photos:** cut (photos_cut.py keeps the size, white outside), on main.
+**On the site:** guide with 29 numbered pictures, both sheets. App 1.4: no "Under construction" (1.0, Boaz's yes), by hand any side turned (1.1, #203), pink outline (1.2, infra, #156/#201), Back on top of My cubes (1.3, #204), flashing outline and new English words (1.4, 8a52aa45, #202). Checked on the site by version number up to 1.3; 1.4 waits for the app's report.
 
-**In work:** nothing. The whole team is closed (28 Dec, 03:45 UTC), all of it is on main. New sessions (create_session, effort medium) only when there is work.
-- When Boaz says that the sign goes: the App takes "Under construction" off with the next version.
-- When Boaz has approved the app's words: the App makes the voice.
-- After Boaz has heard the three clips and says yes: tell the manager, who tells hw to delete the drawn pictures and the drafts; the silent clips stay.
-- #201 (infra): "squares" on the page by hand is wrong for the Polaris; when it is done, the App gives its own words, and a test for #201 is missing in comments.cjs.
-- Idea, not built: fill in what is sure on sides 5 and 6 (`build/hand_taps.mjs`); first see how the entry by hand feels to Boaz.
+**In work:** "Polaris app" session_01YRgLpZJhArAweRQQxstCnW runs live checks of 1.4 and will report. Then, if idle: close it (skill manager, part F: shutdown message, read its last message, archive, role.sh free polaris-app). The manager said so.
 
-**Rules since 27 Dec:** few messages (Boaz is short of tokens). Merge main into a branch before each push. About 5 minutes after every push to main of my team: `bash tools/checks.sh`; failed: repair at once. "All apps" issues: one issue, one line per app, change only our line.
+**Page "Cube sessions":** I write my team's rows (tools/manager/row.py, then db_write on slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf). No message to the manager for the page.
 
-**Waits for Boaz**
-- May the flag go? Hear the clips. The review of the pictures (#120, #194); the steps with the real cube.
-- #180 waits for the next change of the shared code.
+**Waits for Boaz** (asked through the manager): take "noindex" off the app page? the guide's "Under construction" in the guides list? hear the three clips (#120); review of pictures (#120, #194); steps with the real cube. When Boaz approves the app's words: the voice. #188, #196, #202, #203, #204: only Boaz ticks.
 
-**What Boaz said, as the manager passed it on**
-- The words stay: corner, leaf, star, gap, full corner. Shape and motion: yes.
-- Step 1: first every corner half a click, then only turns; the half click goes back at the very end.
-- "just publish": visible things go on the site after the QA's approval. The QA itself never pushes to main.
-- The app uses only the model, no picture of the guide.
-- Every picture of the puzzle from the model, except Figure 1; the flat explaining drawings may stay flat. No picture added, removed or moved while Boaz reviews.
-- New sessions: create_session with effort "medium".
+**Rules since 27/28 Dec:** few messages; write the manager only when Boaz must answer or look, a session is stuck or another cube is concerned. Clear every two hours. New sessions: create_session, model opus, effort medium. QA never pushes to main itself. Merge main before each push; after a push tools/checks.sh.
 
-**How to test**
-- `apps/polaris-cube/test/`: `qa.py [live]` (long, background), `said.mjs [N] [he] [advanced]` (every sentence beside its movement: read ALL steps before each release), `way.py NAME HOW_MANY --count`, `guide_look.cjs DIR [N] [leaves] [he] [advanced] [320x568]` then `sheet.py DIR`, `live_walk.cjs DIR` (over 2 minutes: background), `live_check.sh DIR` (about 5 minutes after a push: files, by hand, the walk, GitHub's checks), `hand.mjs N`, `hand_any.mjs N`, `hand.cjs [live] [he] [320x568]`, `hand_look.cjs DIR` for the cube by hand.
-- Guide: `bash tools/polaris-cube/check_all.sh`, then the page and both sheets by eye. A clip: `tools/polaris-cube/clip_look.sh`.
+**Facts:** an app push needs a new version number; infra may take one (1.2): check main first.
 
-**What didn't work**
-- 0.6 had a wrong sentence in Step 1, because I looked only at the new step.
-- The short elevator: the app and the sheet hold the corner bottom front right (mixed-up corner bottom back left), the page bottom front left (bottom back right). Decided: it stays so.
-- `talk.sh` moves FETCH_HEAD: always use the commit id. `talk.sh wait` ends with exit 1 after 110 quiet minutes: only start it again.
-- The site can be ten minutes late: don't push again.
+**How to test:** apps/polaris-cube/test/ (qa.py [live] long, background; said.mjs, flash.cjs, hand*.mjs, comments.cjs, live_check.sh). Known: "the row of taps" fails under load; app-page-check.py may fail on other apps' cells.
+
+**Older, still right:** after Boaz says yes to the clips, tell the manager (hw deletes drafts, silent clips stay). Words stay: corner, leaf, star, gap, full corner. The app uses only the model. talk.sh moves FETCH_HEAD: use commit ids. Talk: orange-green-242 as qa.
