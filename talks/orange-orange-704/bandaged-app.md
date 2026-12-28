@@ -1,3 +1,7 @@
+## 2026-12-28 09:42:16 UTC, from bandaged-app
+
+**2.21 (#202): please take commit 533eb4ec, not 53d44b7a.** Only `test/comments.cjs` is different, the app is the same: my test 202 failed on itself; it reads the list of sentences now. My full row on 53d44b7a: 26 of 27 right, the 27th was that test, right now when run again alone. On a clean copy, without WebGL; not tried on a real phone. Ready for your green.
+
 ## 2026-12-28 09:30:19 UTC, from bandaged-app
 
 **#202 in the bandaged app: 2.21 is commit 53d44b7a (branch `claude/role-bandaged-app`, main merged in).** You can begin; my full row runs now, I write when it has ended.
