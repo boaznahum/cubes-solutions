@@ -168,13 +168,13 @@ function checked() {
   if (can === undefined) analyse([chosen()]).then(() => { if (mine === looking && !$('check').hidden) checked(); });
   const told = from1 && read.first && !later?.[1] ? [`In these photos the ${FIRST}, isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares.`]
     : read.moved && stop ? ["Some stickers seem to be in wrong places. Like this, the cube can't be solved.",      // (the photos were clear: the cube itself is wrong (#15). After the first colour that is put right: the other words)
-      read.odd.length ? "Orange frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it." : 'Is a sticker different on your cube? Tap it.']
+      read.odd.length ? "Pink frames: at least one of these stickers is in a wrong place. Is one of them different on your cube? Tap it." : 'Is a sticker different on your cube? Tap it.']
     : can === false && !read.unsure ? reason(fits(read.cube))?.map(t => (entered ? t.replace('take new photos', 'enter it again') : t)) || ["This cube can't be solved: at least one square is wrong. Compare, and tap the wrong ones.", 'Is every square right? Then a piece of your cube was twisted or put in wrongly.']
     : [open1 || can === false ? 'Some squares were hard to read. Tap the wrong ones, then we can start.' : from1 ? (read.unsure ? `The ${FIRST}, isn't done yet, so we begin with step 1. Some small squares were hard to read, and later they matter. Compare, and tap the wrong ones.` : `The ${FIRST}, isn't done yet, so we begin with step 1.`)
       : !read.yellow ? `Some small squares were hard to read, also in the ${FIRST}. If yours is done and the long tiles match, go on.`
       : !read.unsure ? (mended ? 'Now all squares fit together.' : '') : up ? 'Some small squares were hard to read, and from step 3 on they matter. Compare, and tap the wrong ones.'
         : 'Some small squares were hard to read. Step 2 needs only the long tiles, but step 4 needs every square: compare, and tap the wrong ones.',
-    read.odd.length ? 'Orange frames: at least one of these squares is wrong.' : read.unsure && many.length ? `There must be 25 squares of each colour. Now: ${many.map(c => `${read.counts[c]} ${NAMES[c]}`).join(', ')}.` : ''];
+    read.odd.length ? 'Pink frames: at least one of these squares is wrong.' : read.unsure && many.length ? `There must be 25 squares of each colour. Now: ${many.map(c => `${read.counts[c]} ${NAMES[c]}`).join(', ')}.` : ''];
   $('warn').replaceChildren(...(can === undefined ? [ANALYSING] : told).filter(Boolean).map(t => { const p = document.createElement('span'); put(p, t); return p; }));
   $('warn').className = can === undefined ? 'clock' : read.unsure || stop || read.nearly ? '' : 'good';
   const front = read.cube.colours.F33, above = new Set(beside('U', 'bottom').map(id => read.cube.colours[id])), [over] = above;      // the whole yellow layer turned: what is in front is not clear
@@ -442,6 +442,9 @@ function free() { paused = false; release(); }
 let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};                                                       // the menu is open: Pause, and it goes on after it, but not when the reader had pressed Pause before. left: they went to the guide, so it stays on Pause
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
+/** The outline that a sentence names: pink is a piece, cyan its place (#202). Hebrew keeps its words for now, and nothing flashes there (Boaz, 2026-12-28). */
+const namedIn = t => (lang === 'he' ? null : { pink: 'orange', cyan: 'cyan' }[/highlighted in (pink|cyan)|\bthe (cyan) (?:outline|place)/.exec(t)?.slice(1).find(Boolean)]) || null;
+
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. Then the cases, one by one:
  *  "Look at case 2" while its outlines fade in, time to look, the answer. A step with nothing to do goes on by itself. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
@@ -456,24 +459,26 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   const rows = t => [...box.children].slice(t.row, t.row + t.rows);
   tries.forEach(t => rows(t).forEach(li => { li.hidden = true; }));     // the answers come when they are said
   box.scrollTop = 0; edges();
-  let tiles = (s.tiles || (s.tile ? [s.tile] : [])).map(t => s.turn.slice(0, done).reduce((l, m) => moved(l, m), t));      // the moves of a case: the orange outline stays on the tile
+  let tiles = (s.tiles || (s.tile ? [s.tile] : [])).map(t => s.turn.slice(0, done).reduce((l, m) => moved(l, m), t));      // the moves of a case: the pink outline stays on the tile
   const orange = () => tiles.map(place => ({ place, colour: 'orange' }));
   const going = done ? s.acts.filter(a => a.move)[done]?.along : null;
   let drawn = going || (s.before && !done) ? (going || s.before).map(({ still, ...m }) => m) : tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
   drawing.show(cube, drawn);
-  // a sentence, and while it is said the outlines fade in
-  const point = async (text, marks) => { const [said, there] = await Promise.all([speak([text]), wait(PACE.firstWords).then(ok => ok && drawing.fade(cube, drawn, marks, PACE.outline))]); drawn = marks; return said && there; };
+  let grown = Promise.resolve();                                                              // the arrows have grown: only then may an outline flash, one drawing at a time
+  const glowing = async (text, marks, said) => { const colour = namedIn(text); if (!colour || skims() || !marks.some(m => m.colour === colour) || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; said.then(() => { over = true; }); await grown; return !on() || drawing.glow(cube, marks, colour, () => over || skims(), () => paused); };
+  // a sentence, and while it is said the outlines fade in; the one that it names flashes until it is over
+  const point = async (text, marks) => { const saying = speak([text]), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && await drawing.fade(cube, drawn, marks, namedIn(text) ? PACE.outlineNamed : PACE.outline) && glowing(text, marks, saying))]); drawn = marks; return said && there; };
   for (const a of acts) {
     if (a.move && s.together) title(s, (s.start || 0) + done);
     const arrows = a.arrows || a.move && !s.sequence && [['turn', a.move]];                // before a turn that isn't one of a row: which way it goes
-    if (arrows) drawing.grow(cube, drawn, arrows, a.move ? PACE.arrow / 2 : PACE.arrow);               // nobody waits for them; they stay until the first turn
+    if (arrows) grown = drawing.grow(cube, drawn, arrows, a.move ? PACE.arrow / 2 : PACE.arrow);               // nobody waits for them; they stay until the first turn
     if (a.lit) { drawing.pale = a.lit; drawing.show(cube, drawn); }                         // one part of the cube has its full colour while it is said (#80)
     if (a.flash && !skims()) {                                                                // the squares that the sentence speaks of (#93)
       const said = speak([a.say]), [ok, there] = await Promise.all([said, drawing.flash(cube, [...drawn, ...a.flash], 'cyan', said, () => paused)]);
       if (!ok || !there || !on()) return; drawing.show(cube, drawn);
     } else if (a.marks && a.say) { if (!(await point(a.say, a.marks))) return; }
     else if (a.marks) { if (!(await drawing.fade(cube, drawn, a.marks, PACE.soonOutline)) || !on()) return; drawn = a.marks; }
-    else if (!a.rest && !(await speak([a.say || a]))) return;
+    else if (!a.rest) { const text = a.say || a, saying = speak([text]), there = glowing(text, drawn, saying); if (!(await saying) || !(await there)) return; }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
     if (!a.move) continue;
     const along = a.along || orange(); drawing.arrows = []; await gate; if (!on()) return;

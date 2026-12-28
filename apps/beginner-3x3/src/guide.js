@@ -1,6 +1,6 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see. It is data: tests read it too.
 // acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say}: first the
-// sentence, then the turn. An orange outline goes with its piece when the cube turns, a cyan one is a place and stays; in step 1 it goes with the top, in steps 2 and 3 with the turn that takes its place away and with the one that brings it back.
+// sentence, then the turn. A pink outline goes with its piece when the cube turns, a cyan one is a place and stays; in step 1 it goes with the top, in steps 2 and 3 with the turn that takes its place away and with the one that brings it back.
 // Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
 import { STEPS, next } from './engine.js';
 import { carried, movedTo } from './draw.js';
@@ -33,8 +33,8 @@ export const SAY = {
   // turning the whole cube: said each time what it does
   turnTo: { y: 'Turn the whole cube, y: like U, so the right face comes to the front.', y2: 'Turn the whole cube twice, y2: the back face comes to the front.', "y'": "Turn the whole cube the other way, y': the left face comes to the front.", x2: 'Turn the whole cube over, x2: yellow comes to the top.' },
   // a piece
-  now: (piece, names) => `Now the ${list(names)} ${kind(piece)}: orange.`,
-  place: { cross: 'Its place is at the top, in front: cyan.', corners: 'Its place is at the top, in front, on the right: cyan.' },
+  now: (piece, names) => `Now the ${list(names)} ${kind(piece)}, highlighted in pink.`,
+  place: { cross: 'Its place, highlighted in cyan, is at the top, in front.', corners: 'Its place, highlighted in cyan, is at the top, in front, on the right.' },
   good: 'Good, it is in its place.',
   moves: 'Now do the moves.',
   same: 'You know these moves.',
@@ -81,15 +81,15 @@ export const SAY = {
   makesFirst: { dot: 'These moves make an L of the dot.', L: 'These moves make a line of the L.', line: 'These moves make the cross of the line.' },
   cross: 'These moves make the cross.',
   right4: 'Turn U until the right edge fits the right centre.',
-  backLeft: 'The edge for the back is on the left: orange.',
-  backFront: 'The edge for the back is in front: orange.',
+  backLeft: 'The edge for the back, highlighted in pink, is on the left.',
+  backFront: 'The edge for the back, highlighted in pink, is in front.',
   lastTwo: 'The right and the back fit. The left and the front must be swapped.',
   swap: 'This is the swap: the left and the front edge change places.',
   sameSwap: 'It is the same swap: the left and the front edge change places.',
   swapReady: 'We turn the top, so that the two edges are in front and on the left.',
   swapBack: 'Turn U back.',
   // step 5
-  one: 'One corner is in its place, between the centres of its three colours: orange.',
+  one: 'The corner highlighted in pink is already in its place, between the centres of its three colours.',
   none: 'No corner is in its place. We do the moves once, then one is.',
   stays: 'It must be at the front, on the right. There it stays.',
   round: 'The moves take the other three corners one place further.',

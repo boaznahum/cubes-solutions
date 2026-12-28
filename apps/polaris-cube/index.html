@@ -22,7 +22,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 #ways { display: flex; gap: .4rem; } #ways > * { flex: 1 1 0; min-width: 0; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: center; gap: .15rem; padding: .4rem .1rem; min-height: 60px; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
 #ways svg { width: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 @media (max-width: 359px) { #ways > * { font-size: .7rem; } }
-/* by hand: the fields aren't rectangles, so their edge is the same shape a little larger behind them */ #check .cube { height: clamp(90px, calc(50svh - 145px), 300px); } #check .row { position: sticky; bottom: 0; margin: 0; padding: .3rem 0; background: var(--bg); } #hand .face button { background: var(--muted); } #hand .face .has { background: #55524a; } #hand .face .wrong { background: repeating-linear-gradient(45deg, #111 0 4px, #ff8c1a 4px 9px); } #hand .face button i { inset: 0; border: 0; border-radius: 0; outline: 0; clip-path: inherit; transform: scale(.95); } #hand .face .wrong i { transform: scale(.72); } #hand .face button:focus-visible { background: var(--accent); } #hand .sides i { border-radius: 0; box-shadow: none; } #hand .sides i.wrong { outline: 0; background: repeating-linear-gradient(45deg, #111 0 2px, #ff8c1a 2px 4px) !important; } #hand .sides button:has(.wrong) { border-color: #ff8c1a; }
+/* by hand: the fields aren't rectangles, so their edge is the same shape a little larger behind them */ #check .cube { height: clamp(90px, calc(50svh - 145px), 300px); } #check .row { position: sticky; bottom: 0; margin: 0; padding: .3rem 0; background: var(--bg); } #hand .face button { background: var(--muted); } #hand .face .has { background: #55524a; } #hand .face .wrong { background: repeating-linear-gradient(45deg, #111 0 4px, #ff2bd6 4px 9px); } #hand .face button i { inset: 0; border: 0; border-radius: 0; outline: 0; clip-path: inherit; transform: scale(.95); } #hand .face .wrong i { transform: scale(.72); } #hand .face button:focus-visible { background: var(--accent); } #hand .sides i { border-radius: 0; box-shadow: none; } #hand .sides i.wrong { outline: 0; background: repeating-linear-gradient(45deg, #111 0 2px, #ff2bd6 2px 4px) !important; } #hand .sides button:has(.wrong) { border-color: #ff2bd6; }
 /* the cube beside the side: square, and large enough to see how it turns */ #hand canvas { flex: none; width: 80px; height: 80px; }
 @media (orientation: portrait) { #hand .face { width: max(160px, min(100vw - 135px, 100svh - 387px, 320px)); } } @media (max-height: 480px) and (min-width: 560px) { #hand .face { width: min(24vw, 56svh); } }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
@@ -94,7 +94,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><button class="link" id="playBack" hidden>Back</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
+  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><button class="link" id="playBack" hidden>Back</button><button class="link" id="mineBack" hidden>Back</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
   <h1 id="name">Polaris Cube</h1>
   <p class="notice" id="problem" hidden></p>
 
@@ -117,7 +117,6 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
     <p id="mineNone" hidden>No cubes yet. A cube that you start is kept here, and you can give it a name.</p>
     <div id="mineList" class="list"></div>
-    <div class="row"><button id="mineBack">Back</button></div>
   </section>
 
   <section id="bank" hidden>

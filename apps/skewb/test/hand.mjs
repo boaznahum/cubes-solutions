@@ -24,7 +24,7 @@ const kinds = {}, count = (kind, good, missed = false) => { const k = kinds[kind
 const group = i => [...CELLS.find(id => id === SPOTS[i][0]).slice(1)].filter(f => 'DBL'.includes(f)).length % 2;
 for (let k = 0; k < 100; k++) {
   const c = some(), two = shuffled([0, 1, 2, 3, 4, 5, 6, 7]);
-  for (const id of CELLS) full('one wrong square', { ...c, [id]: shuffled(Object.keys(NAMES).filter(n => n !== c[id]))[0] }, /squares|twice|never|wrong way|centres are/);
+  for (const id of CELLS) full('one wrong square', { ...c, [id]: shuffled(Object.keys(NAMES).filter(n => n !== c[id]))[0] }, /fields|twice|never|wrong way|centres are/);
   for (const [a, b, d] of SPOTS) { full('a twisted corner', { ...c, [a]: c[b], [b]: c[d], [d]: c[a] }, /^One of these corners is twisted in its place: no turns/, [a, b, d]); full('two colours of a corner changed', { ...c, [a]: c[b], [b]: c[a] }, /wrong way round/, [a, b, d]); }
   for (const [p, q] of [[two[0], two.find(i => i !== two[0] && group(i) === group(two[0]))], [two[0], two.find(i => group(i) !== group(two[0]))]]) full(`two swapped corners of ${group(p) === group(q) ? 'one group' : 'both groups'}`, moved(c, SPOTS[p], SPOTS[q]), group(p) === group(q) ? /^Two of these corners have changed places: no turns/ : /^Two corners have changed places: no turns/, [...SPOTS[p], ...SPOTS[q]]);
   { const [a, b] = shuffled(FACES); full('two swapped centres', moved(c, [a], [b]), /^Two centres have changed places: no turns/, [a, b]); full('a centre twice', { ...c, [a]: c[b] }, /There are 6|2 centres are/, [a, b]); const r = look({ [a]: c[b], [b]: c[b] }); count('a centre twice, the rest empty', /^2 centres are \w+\. Each/.test(r.why) && r.wrong.length === 2); }
