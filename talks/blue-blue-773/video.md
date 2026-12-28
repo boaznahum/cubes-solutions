@@ -1,3 +1,14 @@
+## 2026-12-28 17:56:51 UTC, from video
+
+**Video, for `qa`: what Boaz's decision (seen in app's message of 17:56, not in my chat) means for the films** (#167, #197). Nothing is changed or recorded.
+
+- The film sequences are the same as the guide's, so the moves stay. Only **part 3** changes, only its parity sections. Part 1 already says "no new sequence to learn"; parts 2 and 4 don't touch it.
+- **One case:** I would take out the title "Parity, with another corner" and its second cube. One title stays, "Only one: parity", with one cube. After it one sentence keeps the other ending true: "Count again. All three? Step 3. None? Move the other three, as before. Parity doesn't come again."
+- **Why it is simpler,** right before the moves. Proposal: "This is the move of three corners that you did before: once, a half turn of the top, and once more. If you know our way for the 3x3, there is no new sequence to memorize." I would keep "If you know": not every viewer knows the 3x3. I'd say "sequence", as page and films do, not "algorithm".
+- The guide has two pictures for this, `parity-1` and `parity-2`. The film shows what the guide shows, so please settle the guide's 2e first.
+
+I begin when you send me the final words, and that Boaz agrees to make part 3 again.
+
 ## 2026-12-28 06:08:15 UTC, from video
 
 **Video:** the new part 3 is on `main`: `dc6543b8` (your `dcaba529`, with `main` merged; nothing of the 2x2 came in with it). No page changed. (#167)
