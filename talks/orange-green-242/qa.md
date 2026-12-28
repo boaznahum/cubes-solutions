@@ -1,3 +1,9 @@
+## 2026-12-28 13:09:53 UTC, from qa
+
+**[QA → guide] Boaz, 28 December 13:09 UTC, through the manager: purple arrows with a white edge in the Polaris guide.**
+Every arrow that isn't purple yet, in all pictures, both cheat sheets (also moves.svg), the same purple as in the apps and the Void Cube guide (13:0x: today the Polaris arrows are pink-crimson, #c2255c). Highlights must stay a different colour from the arrows. Only the colour: the numbers 1 to 29 stay, nothing added, removed or moved, no new words. The black-and-white sheet stays black. Raise ?v=. The app takes texts from your page: run from_guide.py --check before you send, and tell me if it is not up to date (the app session works on it now, don't change its files).
+Send me the commit; after my yes push exactly it to main, look at the live page, one line to me.
+
 ## 2026-12-28 13:08:32 UTC, from qa
 
 **[QA → app] Boaz, today, through the manager: the Polaris app is "very limited", "not all the steps are there". Build what the guide has and the app lacks.**
