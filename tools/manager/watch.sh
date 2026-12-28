@@ -1,7 +1,7 @@
 #!/bin/bash
-# Watches the open teams without tokens: it ends, and so wakes the manager, only when something may be wrong (Boaz, 2026-12-28:
-# "if something is broke again, or all application are idle, make sure the manager call me").
-#   bash tools/manager/watch.sh [MINUTES]      in the background, timeout 7200000; one at a time; only while teams are open
+# Watches the open teams without tokens. It never wakes anybody: what may be wrong goes to the manager's raw queue
+# (wake.sh), so the manager hears it at its next wake (Boaz, 2026-12-28). wake.sh wait starts it and ends it.
+#   bash tools/manager/watch.sh [MINUTES]      only while teams are open
 # STALLED: a session that the page shows as working did no step for 30 minutes (Boaz, 2026-12-28: "make sure it don't happen
 #        again"): look at it (list_events) and get it going. So the states on the page must be true.
 # QUIET: no open team has pushed or written in its talk for MINUTES (45). Look with get_session and list_events: does one wait for a
@@ -40,24 +40,26 @@ stalled() { # "ID MINUTES" of every session that the page shows as working and t
     grep -qxF "stalled $id $at" "$told" || { echo "stalled $id $at" >> "$told"; echo "$id $(((now - at) / 60))"; }
   done
 }
+report() { bash tools/manager/wake.sh add watch <<<"$1" >/dev/null; }
 quiet=${1:-45}; last=""; since=$(date +%s); red=0; round=0
 while :; do
   bad=$(wrong)
-  [ -z "$bad" ] || { echo "$bad" >> "$told"; echo "WRONG model or effort:"; echo "$bad"; exit 0; }
+  [ -z "$bad" ] || { report "WRONG model or effort:"$'\n'"$bad" && echo "$bad" >> "$told"; }
   stuck=$(stalled)
-  [ -z "$stuck" ] || { echo "STALLED, shown as working, no step for (minutes):"; echo "$stuck"; exit 0; }
+  [ -z "$stuck" ] || report "STALLED, shown as working, no step for (minutes):"$'\n'"$stuck"
   roles=$(bash tools/role.sh list 2>/dev/null) || roles=""
   if [ -n "$roles" ]; then
     open=$(grep 'session_' <<<"$roles" | awk '{print $1}' | grep -vx -e manager -e hw)
-    [ -n "$open" ] || { echo "NOBODY: no team is open any more"; exit 0; }
+    if [ -n "$open" ]; then sed -i '/^nobody$/d' "$told"
+    else grep -qx nobody "$told" || { report "NOBODY: no team is open any more" && echo nobody >> "$told"; }; fi
     refs=(refs/heads/main refs/heads/claude/step2-video-inbox); for r in $open; do refs+=("refs/heads/claude/role-$r"); done
     now=$(git ls-remote origin "${refs[@]}" 2>/dev/null)
     if [ -n "$now" ] && [ "$now" != "$last" ]; then last=$now; since=$(date +%s); fi
-    [ $(( $(date +%s) - since )) -lt $(( quiet * 60 )) ] || { echo "QUIET: nothing new for $quiet minutes from:" $open; exit 0; }
+    [ -z "$open" ] || [ $(( $(date +%s) - since )) -lt $(( quiet * 60 )) ] || { report "QUIET: nothing new for $quiet minutes from: $(echo $open)"; since=$(date +%s); }
   fi
   if [ $((round % 2)) = 0 ]; then
     out=$(bash tools/checks.sh 2>/dev/null); [ $? = 1 ] && red=$((red + 1)) || red=0
-    [ $red -lt 3 ] || { echo "FAILED on main:"; grep -v -e success -e running <<<"$out"; exit 0; }
+    [ $red -lt 3 ] || { report "FAILED on main:"$'\n'"$(grep -v -e success -e running <<<"$out")"; red=0; }
   fi
   round=$((round + 1)); sleep 300
 done
