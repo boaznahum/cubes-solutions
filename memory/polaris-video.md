@@ -1,6 +1,8 @@
-Saved 2026-12-27 23:01 UTC, commit 658aed2a
+Saved 2026-12-28 19:33 UTC, commit 1de514ad
 
-**In work: nothing. Not on `main`: nothing.** The English voice of the three clips (#120) is finished; the QA's yes 2026-12-27 22:58 UTC. The clips are in Drive, "Polaris Cube/Temp, not for YouTube": "..., English voice.mp4" and ".srt" beside the silent ones. They wait for Boaz, through the QA and the manager. No person had listened to the voice when this was written.
+**In work: nothing. Not on `main`: nothing.** The session of 2026-12-28, 19:14 to 19:35 UTC, only took the role and waited; nothing was made or changed.
+
+**Waits for Boaz (#155):** listen to the English voice of the three clips (full corner turn 17 s, elevator 37 s, star algorithm 46 s). They are in Drive, "Polaris Cube/Temp, not for YouTube": "..., English voice.mp4" and ".srt" beside the silent ones. The QA said yes on 2026-12-27, 22:58 UTC.
 
 **How the voice is made:** `video/speak.py` (its first lines explain it). SAY holds the sentences and their seconds in the silent clip; a clip can only be held at a rest. `speak.py` alone checks. The sentences as wav: "polaris-voice-sentences.zip" in the same Drive folder; with them another computer needs no key. `listen.py CLIP.mp4`: sound back into text (pip install pocketsphinx; better models are blocked in the cloud).
 - The Drive tool here sends at most about 7.5 MB and fetches at most 10 MB: bigger clips are joined by `hw`, order in white-white-324.
@@ -17,3 +19,4 @@ Saved 2026-12-27 23:01 UTC, commit 658aed2a
 - A finished silent clip: `python3 check_clip.py CLIP FILE.mp4 STILLS_FOLDER SHEET.jpg`.
 - The mp4 files have no colour tag; the QA: leave it for these.
 - Listen with `role.sh listen`, not `listen me`. Links to files in Drive never go in a talk or in git.
+- "refusing to merge unrelated histories" at the start: the clone is only shallow. `git fetch --deepen=300 origin main`, then merge.
