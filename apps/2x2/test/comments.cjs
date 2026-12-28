@@ -105,9 +105,16 @@ const TESTS = {
   188: { says: 'enter the cube by hand', test: async ({ page }) => {
     // The cube of the six real photos, from the button to the guiding, with a fault on the way. All the rest: hand.mjs, hand.cjs
     const p = await page('', { quick: true }), real = require('./hand_cube.cjs').real(), { SIDES } = await import('../src/hand.js'), put = async (id, k = real[id]) => { await p.click(`#hand [data-key=colour${k}]`); await p.click(`#hand .face [data-key=${id}]`); };
-    await p.click('#byHand'); let fault = ''; for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); for (const [id] of s.cells) { if (id === SIDES[2].cells[0][0]) { await put(id, 'B'); fault = await p.textContent('#hand .say'); } await put(id); } if (n === 3) await p.reload(); }
-    await p.click('#hand [data-do=on]'); const right = await p.isEnabled('#yes'); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const good = right && /blue twice/.test(fault) && !p.errors.length;
+    await p.click('#byHand'); let fault = '', early = 1; for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); for (const [id] of s.cells) { if (id === SIDES[2].cells[0][0]) { await put(id, 'B'); early = await p.locator('#hand .say.bad').count(); } await put(id); } if (n === 3) await p.reload(); }
+    const L = SIDES[5].cells[0][0]; await put(L, 'WYBGRO'.split('').find(k => k !== real[L])); fault = await p.textContent('#hand .say'); await put(L);
+    await p.click('#hand [data-do=on]'); const right = await p.isEnabled('#yes'); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const good = right && !early && /^There are 5/.test(fault) && !p.errors.length;
     return [good, `the cube of the real photos goes through: ${right}; a wrong square is noticed at once: "${fault}" ${p.errors.join()}`];
+  } },
+  203: { says: 'by hand, a side may be held any way round', test: async ({ page }) => {
+    // The real cube, each side entered turned: no fault on the way, and the check lets it through. A wrong colour is still refused (#189, hand.cjs)
+    const p = await page('', { quick: true }), real = require('./hand_cube.cjs').real(), { SIDES } = await import('../src/hand.js'), faults = []; await p.click('#byHand');
+    for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); let f = s.cells.map(([id]) => real[id]); for (let k = 0; k <= n % 3; k++) f = [f[2], f[0], f[3], f[1]]; for (const [i, [id]] of s.cells.entries()) { await p.click(`#hand [data-key=colour${f[i]}]`); await p.click(`#hand .face [data-key=${id}]`); if (await p.locator('#hand .say.bad').count()) faults.push(await p.textContent('#hand .say')); } }
+    await p.click('#hand [data-do=on]'); const right = await p.isVisible('#check') && await p.isEnabled('#yes'); return [right && !faults.length && !p.errors.length, `each side turned: ${faults.length} false faults, goes on to "Is this your cube?": ${right} ${p.errors.join()}`];
   } },
 };
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };

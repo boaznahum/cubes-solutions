@@ -47,6 +47,7 @@ const UI = {
   'Advanced starts after these moves.': 'עוברים למתקדמים אחרי המהלכים האלה.', 'Beginner starts after these moves.': 'עוברים למתחילים אחרי המהלכים האלה.', 'Advanced starts after this corner.': 'עוברים למתקדמים אחרי הפינה הזאת.', 'Beginner starts after this corner.': 'עוברים למתחילים אחרי הפינה הזאת.',
   'Skip to the solved Skewb': 'לדלג לסקיוב הפתור', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם',
   'The guide has changed. This page may not follow it yet.': 'המדריך השתנה. ייתכן שהדף עוד לא מתאים לו.', 'The guide could not be read. Check your connection and open the page again.': 'אי אפשר לקרוא את המדריך. בדקו את החיבור ופתחו את הדף שוב.', 'The Skewbs could not be loaded. Check your connection and try again.': 'אי אפשר לטעון את הסקיובים. בדקו את החיבור ונסו שוב.',
+  'No Skewb has these six sides. Compare all squares once more.': 'אין סקיוב עם שש הפאות האלה. השוו שוב את כל המשבצות.',
   // for a screen reader
   'The scrambled Skewb, the hidden faces next to it': 'הסקיוב המעורבב, והפאות הנסתרות לידו', 'How to go': 'איך ללמוד',
   'How your Skewb should look, from the front and right, the hidden faces next to it': 'כך הסקיוב שלכם צריך להיראות, מקדימה ומימין, והפאות הנסתרות לידו', 'Your Skewb now, from the front and right, the hidden faces next to it': 'הסקיוב שלכם עכשיו, מקדימה ומימין, והפאות הנסתרות לידו',
@@ -54,15 +55,15 @@ const UI = {
   left: 'שמאל', back: 'אחור', front: 'קדימה', right: 'ימין', bottom: 'למטה', ...M,
 };
 const turns = n => (+n === 1 ? 'סיבוב אחד' : `${n} סיבובים`), SAID = { "R'": 'ימין למטה', R: 'ימין למעלה', L: 'שמאל למטה', "L'": 'שמאל למעלה' };
-const MANY = { white: 'לבנות', yellow: 'צהובות', blue: 'כחולות', red: 'אדומות', green: 'ירוקות', orange: 'כתומות' }, corner = l => `הפינה ${l.split('-').map(c => M[c]).join('-')}`, asHeld = more => (more ? ' האם החזקתם כל פאה כמו בתמונה?' : '');
+const MANY = { white: 'לבנות', yellow: 'צהובות', blue: 'כחולות', red: 'אדומות', green: 'ירוקות', orange: 'כתומות' }, corner = l => `הפינה ${l.split('-').map(c => M[c]).join('-')}`;
 const FULL = { 'Two corners have': 'שתי פינות התחלפו', 'Some of these corners have': 'כמה מהפינות האלה התחלפו', 'Two of these corners have': 'שתיים מהפינות האלה התחלפו', 'Two centres have': 'שני מרכזים התחלפו' };
 const LIKE = [
-  [/^There are (\d+) (\w+) squares\. Each colour is there 5 times\.(.*)$/, (_, n, x, more) => `יש ${n} משבצות ${MANY[x]}. כל צבע מופיע 5 פעמים.${asHeld(more)}`],
-  [/^(\d) centres are (\w+)\. Each centre has its own colour\.(.*)$/, (_, n, x, more) => `יש ${n} מרכזים בצבע ${M[x]}. לכל מרכז צבע משלו.${asHeld(more)}`],
-  [/^No corner has (\w+) twice\.(.*)$/, (_, x, more) => `אין פינה עם ${M[x]} פעמיים.${asHeld(more)}`],
-  [/^(\w+) and (\w+) are never on the same corner\.(.*)$/, (_, a, b, more) => `${M[a.toLowerCase()]} ו${M[b]} אף פעם לא נמצאים על אותה פינה.${asHeld(more)}`],
-  [/^The ([\w-]+) corner is the wrong way round: two of its colours have changed places\.(.*)$/, (_, l, more) => `${corner(l)} הפוכה: שניים מהצבעים שלה התחלפו.${asHeld(more)}`],
-  [/^The ([\w-]+) corner is there twice\.(.*)$/, (_, l, more) => `${corner(l)} מופיעה פעמיים.${asHeld(more)}`],
+  [/^There are (\d+) (\w+) squares\. Each colour is there 5 times\.$/, (_, n, x) => `יש ${n} משבצות ${MANY[x]}. כל צבע מופיע 5 פעמים.`],
+  [/^(\d) centres are (\w+)\. Each centre has its own colour\.$/, (_, n, x) => `יש ${n} מרכזים בצבע ${M[x]}. לכל מרכז צבע משלו.`],
+  [/^No corner has (\w+) twice\.$/, (_, x) => `אין פינה עם ${M[x]} פעמיים.`],
+  [/^(\w+) and (\w+) are never on the same corner\.$/, (_, a, b) => `${M[a.toLowerCase()]} ו${M[b]} אף פעם לא נמצאים על אותה פינה.`],
+  [/^The ([\w-]+) corner is the wrong way round: two of its colours have changed places\.$/, (_, l) => `${corner(l)} הפוכה: שניים מהצבעים שלה התחלפו.`],
+  [/^The ([\w-]+) corner is there twice\.$/, (_, l) => `${corner(l)} מופיעה פעמיים.`],
   [/^(?:(.* have) changed places|One of these corners is twisted in its place): no turns can solve that\..*$/, (_, who) => `${who ? FULL[who] : 'אחת מהפינות האלה מסובבת במקום שלה'}: אי אפשר לפתור את זה בסיבובים. השוו את כל המשבצות. ואולי חלק הורכב פעם לא נכון?`],
   [/^the (\w+) centre at the bottom and the (\w+) centre in front$/, (_, a, b) => `המרכז ה${M[a]} למטה והמרכז ה${M[b]} מקדימה`],
   [/^Hold it with (.*)\.$/, (_, hold) => `החזיקו אותו כש${T(hold)}.`],
@@ -100,3 +101,6 @@ export const NONE = {
   he: { more: 'יותר מסקיוב אחד מתאים להן.', title: 'אף אחד מהם לא הסקיוב שלכם?', none: 'אף אחד מהם',
     say: hold => [['החזיקו אותו כמו בתמונות שעל המסך', ` והסתכלו שוב: ${hold}.`], ['סובבתם משהו', ' בין התמונות, או אחריהן? צלמו שוב את כל השש.'], ['עדיין אף אחד?', ' אז יש חלק במקום לא נכון. אי אפשר לפתור את הסקיוב עד שמתקנים את זה.']] },
 };
+/** The same for a Skewb that was entered by hand: no word of photos (#203). */
+NONE.enHand = { ...NONE.en, read: 'Everything is filled in.', more: 'More than one Skewb fits.', fresh: 'Back to the sides', say: hold => [NONE.en.say(hold)[0], ['Is a colour wrong?', ' Go back and compare all six sides.'], NONE.en.say(hold)[2]] };
+NONE.heHand = { ...NONE.he, read: 'הכול מלא.', more: 'יותר מסקיוב אחד מתאים.', fresh: 'חזרה לפאות', say: hold => [NONE.he.say(hold)[0], ['יש צבע לא נכון?', ' חזרו והשוו את כל שש הפאות.'], NONE.he.say(hold)[2]] };

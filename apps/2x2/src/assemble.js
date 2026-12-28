@@ -97,7 +97,7 @@ export function holding(read) {
   for (const c of ['yes', 'half', 'no']) if (clear.includes(c)) return { photo: clear.indexOf(c), clear: c };
 }
 /** The cube held with the face of this photo in front, as it was taken. */
-const inFront = (c, read, p) => HOLDS.map(m => c.copy().turn(m)).find(t => RING.every((k, i) => t.colours['F' + k] === CS[read[p * 4 + PLACE[i]]]));
+export const inFront = (c, read, p) => HOLDS.map(m => c.copy().turn(m)).find(t => RING.every((k, i) => t.colours['F' + k] === CS[read[p * 4 + PLACE[i]]]));
 /** faces: six of readFace(). {cubes, front: the photo whose face is in front, see holding(), unsures: for each cube its squares that were hard to read, moved, solvable, cost, bend};
  *  or {error: 'twice', photos: these two show one face}, 'moved': the colours are plain, and yet no cube is like that, 'fit': the photos that are the least clear. */
 export function assemble(faces) {
@@ -113,6 +113,11 @@ export function assemble(faces) {
   // where each square of the cube is in the photos: by its reading, face by face
   const unsures = f.cubes.map(c => CELLS.filter(id => { const face = FACES.map(g => RING.map(k => CS.indexOf(c.colours[g + k]))), g = FACES.indexOf(id[0]), k = RING.indexOf(id.slice(1)); return faces.some((_, p) => TURNS.some(w => TURNS.every(n => f.read[p * 4 + PLACE[(n + w) % 4]] === face[g][n]) && hard[p * 4 + PLACE[(k + w) % 4]])); }));
   return { cubes: f.cubes, front, unsures, unsure: unsures[0], moved: [], shine, solvable: f.solvable, cost: f.cost, bend: f.bend, gap: f.gap, read: f.read.map(c => CS[c]).join('') };
+}
+/** The same without photos: six sides of four colours that are known, row by row, in any order and any way round (entered by hand, #203). {cubes, front, read}, as assemble(); twisted: every piece is there, but one corner is twisted, so no turns can solve it. */
+export function exactly(sides) {
+  const r = together(sides.flatMap(f => f.map(k => CS.map(c => (c === k ? 0 : 100)))), 1); if (!r) return { cubes: [], twisted: false }; if (!r.solvable) return { cubes: [], twisted: true };
+  const front = r.cubes.length > 1 ? holding(r.read) : { photo: 0, clear: 'yes' }; return { cubes: r.cubes.map(c => inFront(c, r.read, front.photo)), front, read: r.read, twisted: false };
 }
 /** What each photo shows by itself, row by row: for the tests. */
 export const seen = faces => { const { by } = readings(faces, 1)[0]; return faces.map((_, i) => by.slice(i * 4, i * 4 + 4).map(c => CS[c]).join('')); };

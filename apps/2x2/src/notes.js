@@ -1,6 +1,10 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+<<<<<<< HEAD
   ['1.10', 'The outline is pink, easy to see', 'המסגרת ורודה, קל לראות אותה'],
+=======
+  ['1.10', 'By hand: hold a side any way', 'בהזנה ביד: מחזיקים איך שנוח'],
+>>>>>>> 3df38f98
   ['1.9', 'Step 2: one sentence is clearer', 'שלב 2: משפט אחד ברור יותר'],
   ['1.8', 'Step 2 is simpler: one corner first', 'שלב 2 פשוט יותר: קודם פינה אחת'],
   ['1.7', 'Your photos are read much faster', 'התמונות נקראות הרבה יותר מהר'],
