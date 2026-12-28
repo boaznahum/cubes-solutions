@@ -3,6 +3,7 @@
     python3 voice_he.py list                                                   # the Hebrew voices
     python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Umbriel [--part 5-5,9-10] [--small] [--turns SECONDS.txt] [--pause 0.3]
 
+--words FILE.py: that file's spoken([texts]) says what the voice gets (the 3x3: ../../beginner-3x3/video/spoken_he.py), in place of the one here.
 OUT.m4a makes only the sound, as long as the video: for YouTube's Hebrew audio track.
 --small: a full video's sound in under 7 MB, which the Drive connection takes.
 
@@ -21,10 +22,12 @@ request on its way out: it is never in this script. On Boaz's computer it is in 
 paid for twice. 30 seconds are about 350 characters; about 1 million a month are free (cloud.google.com/text-to-speech/pricing).
 """
 import base64
+import functools
 import hashlib
 import json
 import os
 import re
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -50,6 +53,7 @@ FAST_FOR_TURNS = 1.2
 LATE = 1.0                    # a sentence may start this much late (s), when the one before it is long
 LONG = []
 SENT = []                     # characters sent to Google: what is billed
+WORDS = None                  # --words
 LETTER = {"U": "יוּ", "D": "דִי", "F": "אֶף", "B": "בִּי", "L": "אֶל", "R": "אָר", "M": "אֶם", "E": "אִי", "S": "אֶס", "T": "טִי", "X": "אֶקס", "y": "וואי"}
 SHORTER = [(r"הבא: שלב \d, ", "הבא: "), (r" במדריך הכתוב יש את כל התמונות\.", ""),       # subtitles with too little time to say
            (r"^שלב 2, לאט\. הצלב הלבן גמור\.$", "שלב 2, לאט."),
@@ -79,6 +83,8 @@ def spoken(text):
     text = re.sub("[\u200e\u200f\u202a-\u202e]", "", text).replace("\n", " ")
     for a, b in SHORTER:
         text = re.sub(a, b, text)
+    if WORDS:
+        return WORDS((text,))[0]
     text = re.sub(r" \([a-z]+\)", "", text)                   # an English word shown only for the eye
     text = re.sub(r"\b3x3\b", "שלוש על שלוש", text)
     text = re.sub(r"\b5x5\b", "חמש על חמש", text)
@@ -157,6 +163,8 @@ if __name__ == "__main__":
         sys.exit()
     video, srt, out = sys.argv[1:4]
     voice = sys.argv[sys.argv.index("--voice") + 1]
+    if "--words" in sys.argv:
+        WORDS = functools.cache(lambda t, f=runpy.run_path(sys.argv[sys.argv.index("--words") + 1])["spoken"]: f(list(t)))
     lines = list(cues(srt))
     TURNS = [float(x) for x in open(sys.argv[sys.argv.index("--turns") + 1])] if "--turns" in sys.argv else []
     PAUSE = float(sys.argv[sys.argv.index("--pause") + 1]) if "--pause" in sys.argv else 0
