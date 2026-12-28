@@ -1,14 +1,27 @@
-Saved 2026-12-28 17:58 UTC, commit 602bc004
+Saved 2026-12-28 19:03 UTC, commit 5d28b3d2
 
-**In work, on `claude/role-infra`, not live:**
-1. **Purple arrows of the five guides without a team** (commit 38648314; Boaz wants them): finished and checked. The push to `main` was refused by auto mode; it waits for Boaz's yes in the infra chat. When it comes: only `guides/` of these five and `tools/shengshou-five-axis-5x5/purple_arrows.py`, a normal push, nothing of #140. Then look at the pages and tell the manager "live".
-2. **#140, drawing the cube:** commit 54be90b4, given to the QAs of 2x2, 3x3, bandaged, Skewb and Polaris on 28 December, 18:05 UTC. All five green: make one commit on main with `apps/` and `tools/cube-infra/` only (the purple arrows of `guides/` only after Boaz's yes), push, look at the site, tell the manager and the QAs. Another app push first: merge, new version numbers. Pictures same as main (`tools/cube-infra/same_drawing.cjs`). My own tests: right, or red on main too (bandaged #75, second_tap, 3x3 fast).
-3. **#207:** `clip()` in `apps/shared/voice.js` has no time limit: a clip that hangs leaves Next off. After the drawing is live, with a test in `voice.mjs`.
-4. After that: "My cubes" and its buttons (#140).
+**State on 28 December, about 19:05 UTC:** all sessions ended on Boaz's order (told by the SessionsWatcher). Everything is committed on `claude/role-infra`; nothing unfinished is on `main`.
+
+**Done:** the purple arrows of the five guides without a team are live (f886d4fb), after Boaz's yes in the infra chat ("Push the purple arrows"). The live pages were looked at. The manager knows.
+
+**In work, finished on the branch, not live: #140, drawing the cube** (`apps/shared/arrow.js`, `gl.js`, `drawing.js`, used by all five apps).
+- The QAs tested commit 54be90b4: 2x2 1.15, 3x3 1.25, bandaged 2.23, Polaris 1.8, Skewb 1.19. GREEN: 2x2, 3x3, bandaged, Skewb. Polaris was still testing.
+- Next step: get the Polaris QA's green (look up its id: `role.sh list polaris`). Then merge `main`. Did an app change on `main` since 54be90b4 (three Polaris test files did, harmless)? Then new version numbers and test that app again. `python3 tools/app-version-check.py`. One commit on `main` with `tools/cube-infra/for_main.sh`, look at the five apps on the site, tell the QAs (2x2, 3x3 and Skewb hold their app pushes until then) and the manager, put the state in #140.
+- Boaz reviews Skewb and bandaged: nothing may change there in look or work. The pictures are the same as on main (`tools/cube-infra/same_drawing.cjs`; Polaris in light only). One change on purpose: Polaris keeps its last picture when WebGL can't come back at once; before there was an error.
+- My own tests: right, or red on `main` too (bandaged #75, second_tap, 3x3 fast.cjs, Polaris "844x390 steps" = #208, for the Polaris team). The last run of the two Polaris walks "390x664" and "844x390" was stopped by this shutdown; both were right on the commit before the voice came in, and only hit the 15-minute limit after it.
+- Not tested: a real phone, the private photo sets.
+
+**After that is live:**
+1. **#207:** `clip()` in `apps/shared/voice.js` has no time limit; a clip that hangs leaves Next off. Not begun. With a test in `apps/shared/test/voice.mjs`.
+2. **#140, "My cubes"** and its buttons. Not begun.
+
+**Seen, nobody told yet:** the bandaged app's stand-alone preview (`build/preview.py`) says "Step 6 could not be read from the guide", on `main` too; the app itself reaches step 6.
 
 **Good to know**
-- `apps/shared/marks.js` has the colours; the mark in the code is still called `orange`, on purpose.
-- `tools/cube-infra/for_main.sh DIR MESSAGE_FILE COMMIT` makes one commit for `main`.
+- Write to the manager only with `bash tools/manager/wake.sh add infra < message.md`. Before a message to another session, look up its id with `role.sh list`.
+- The mark in the code is still called `orange`, on purpose; the colours are in `apps/shared/marks.js`.
+- A push to `main` can be refused by auto mode: then ask Boaz in this chat, no other way round.
 
-**How to test:** `python3 apps/shared/test/all.py --only WORD`, in a worktree, in the background, in parts: a background command ends after 2 hours at most. Never two runs at once. A red one: alone, then on `main`. Red on such a computer on `main` too: bandaged `second_tap.cjs`, bandaged #75, 3x3 `fast.cjs`. Ask the manager to hold app pushes before the last run.
-- Write to the manager only with `bash tools/manager/wake.sh add infra < message.md`.
+**How to test:** `python3 apps/shared/test/all.py --only WORD`, in a worktree, in the background, in parts: a background command ends after 2 hours. Never two runs at once. A red one: alone, then on `main`. The long Polaris parts: `tools/cube-infra/guide_runs.sh`, without a time limit.
+
+**Running or planned by me:** nothing, except the listener. No scheduled tasks. No files that are only in the container.
