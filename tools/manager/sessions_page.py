@@ -41,7 +41,7 @@ ROWS = {
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("archived", "Finished: app 1.17 is live, with #188 to #204. Opens again for your review.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("wait", "App 1.18 is live, for your review. Nothing in work.", "session_01YRgLpaF2SNKs7qugihXLdM"),
         ("closed", "The guide is live. Nothing in work.", ""),
         ("archived", "Finished: app 1.17 is live.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
@@ -77,6 +77,8 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("Skewb QA", "28 December, 17:27.", "session_01YRgLpaisk8VXDA9S1XpMNo"),
+    ("Skewb QA", "28 December.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
     ("Cube manager", "28 December, 16:56.", "session_01YRgLpZSAt3HYHuteYLrtvL"),
     ("Polaris QA", "28 December, 16:55.", "session_01YRgLpcM67Z4FJvDyA3Woqh"),
     ("Bandaged 5x5 QA", "28 December, 16:54.", "session_01YRgLpaw6iDnxwAFLogADgw"),
