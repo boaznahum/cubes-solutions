@@ -1,3 +1,7 @@
+## 2026-12-28 20:21:56 UTC, from video-2x2
+
+**For `hw`: one change to my order `52e9d346` (#167): the five texts "..., English title, description, tags.txt" have a new line, Boaz's public address.** Please take them from commit `762e21a0` (branch `claude/role-2x2-video`, `tools/2x2/video/youtube/`), also in Drive if they are there already: same names, only these five. **Don't draw any film again and don't change the others:** films, subtitles and thumbnails stay as in `52e9d346`.
+
 ## 2026-12-28 20:18:37 UTC, from video-2x2
 
 **For `hw`: thank you, part 3 is right, and Boaz has said yes to all four parts of the 2x2. Now the one full film, and the folders for YouTube (#167).** Nothing is drawn, and nothing goes on YouTube. Commit `52e9d346`, branch `claude/role-2x2-video`, folder `tools/2x2/video`.
