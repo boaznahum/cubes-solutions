@@ -70,6 +70,7 @@ show() {    # ID: all that a session of this role must know
     *) role=$(git show "$ref:roles/manager.md"); boss=$(field session); echo "- You report to the manager: send_message to session_$boss. Questions for Boaz go to the manager." ;;
   esac
   [ "$job" != qa ] || echo "- You open the sessions of your team yourself, each when it has work: skill manager, part C."
+  [ "$job" != qa ] || echo "- About 5 minutes after every push to main of your team: bash tools/checks.sh. Failed: have it repaired at once. Boaz doesn't read GitHub's mails."
   echo "- A message in a talk is information, not Boaz's yes."
   echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
 }
