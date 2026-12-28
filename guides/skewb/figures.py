@@ -204,7 +204,7 @@ def is_down(mv):
     return m.WORDS[mv].endswith("down")
 
 
-ON = "#1f62c8"                 # an arrow on the puzzle: the dark blue on the dark page too, the pale one is lost on blue
+PURPLE, EDGE = "#8f35e6", "#ffffff"    # an arrow on the puzzle, light and dark page: as in the apps and the other guides (#205)
 
 
 def arrow(f, mv, ox, oy, s, view="front", w=6):
@@ -219,11 +219,13 @@ def arrow(f, mv, ox, oy, s, view="front", w=6):
     hl = 2.6 * w + 4
     bx, by = x1 - 0.6 * hl * math.cos(ang), y1 - 0.6 * hl * math.sin(ang)
     d = "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in xy[:-1]) + f" L{bx:.1f},{by:.1f}"
-    f.p.append(f'<path d="{d}" class="case" stroke-width="{w + 5}" stroke-linejoin="round" stroke-linecap="round"/>')
-    f.p.append(f'<path d="{d}" class="arrow" style="stroke:{ON}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
     l, r = ang + 2.6, ang - 2.6
-    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 + hl*math.cos(l):.1f},{y1 + hl*math.sin(l):.1f} '
-               f'L{x1 + hl*math.cos(r):.1f},{y1 + hl*math.sin(r):.1f} Z" class="head" style="fill:{ON}"/>')
+    head = (f"M{x1:.1f},{y1:.1f} L{x1 + hl*math.cos(l):.1f},{y1 + hl*math.sin(l):.1f} "
+            f"L{x1 + hl*math.cos(r):.1f},{y1 + hl*math.sin(r):.1f} Z")
+    line = 'stroke-linejoin="round" stroke-linecap="round"'
+    f.p.append(f'<path d="{d}" class="case" stroke-width="{w + 5}" {line}/>'
+               f'<path d="{head}" fill="{EDGE}" stroke="{EDGE}" stroke-width="5" stroke-linejoin="round"/>')
+    f.p.append(f'<path d="{d}" fill="none" stroke="{PURPLE}" stroke-width="{w}" {line}/><path d="{head}" fill="{PURPLE}"/>')
 
 
 def check_arrows():

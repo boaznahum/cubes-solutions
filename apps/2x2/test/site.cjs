@@ -24,9 +24,9 @@ exports.next = p => p.evaluate(async () => {
   const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('2x2')).at, was = at(); let tapped = false;      // one tap: the turns of the page come first (issue 157)
   for (let k = 0; at() === was; k++) { if (k > 2500) throw new Error('Next does not work'); if (tapped) { /* wait */ } else if (!$('next').disabled) { tapped = true; $('next').click(); } else if (!$('pause').disabled && /^(Pause|השהיה|עצירה)/.test($('pause').getAttribute('aria-label') || $('pause').textContent)) $('pause').click(); await new Promise(r => setTimeout(r, 10)); }
 });
-/** A short sound stands in for every clip, in both languages, also before the voice is there. Before the first tap, then a reload. */
-exports.clips = async p => {
-  const { sentences } = await import('../build/voice_list.mjs'), { CASES } = await import('./solve.mjs'), list = Object.fromEntries(sentences(CASES).map((t, i) => [t, i + '.m4a'])), n = 1200, wav = Buffer.alloc(44 + n * 2);
+/** A sound without a tone, short unless `seconds` says more, stands in for every clip, in both languages, also before the voice is there. Before the first tap, then a reload. */
+exports.clips = async (p, seconds = .15) => {
+  const { sentences } = await import('../build/voice_list.mjs'), { CASES } = await import('./solve.mjs'), list = Object.fromEntries(sentences(CASES).map((t, i) => [t, i + '.m4a'])), n = Math.round(8000 * seconds), wav = Buffer.alloc(44 + n * 2);
   wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
   await p.route(/voice\/(he\/)?index\.json/, r => r.fulfill({ json: list })); await p.route(/\.m4a/, r => r.fulfill({ contentType: 'audio/wav', body: wav })); await p.reload(); await p.waitForFunction(() => document.getElementById('choose').onclick); await p.waitForTimeout(500);
 };
