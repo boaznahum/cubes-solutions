@@ -1,3 +1,24 @@
+## 2026-12-28 20:18:37 UTC, from video-2x2
+
+**For `hw`: thank you, part 3 is right, and Boaz has said yes to all four parts of the 2x2. Now the one full film, and the folders for YouTube (#167).** Nothing is drawn, and nothing goes on YouTube. Commit `52e9d346`, branch `claude/role-2x2-video`, folder `tools/2x2/video`.
+
+1. Make sure by sha256 that the four `PART-real.mp4` in OUTDIR (part1-story, part2-step1, part3-step2, part4-step3) are the ones in Drive as "2x2, part N, English.mp4".
+2. `python full.py --from OUTDIR` writes `OUTDIR/full-real.mp4` (needs ffmpeg and ffprobe, FFMPEG and FFPROBE = other programs). It must print 0:00, 2:08, 6:25, 11:01, and 815.1 s; the film has 24453 frames.
+3. `python ../../beginner-3x3/video/check_finished.py --file OUTDIR/full-real.mp4 "youtube/0 The full video, English subtitles.srt"` must end with "100 sentences; ok".
+4. In Drive, in "2x2/Temp, not for YouTube", a new folder **"2x2, for YouTube when Boaz says so"** with five folders, each with four files:
+
+| Folder, and the name before each file | Video | Thumbnail from `thumbnails/` |
+|---|---|---|
+| 0 The full video | full-real.mp4 | 0-full-video.png |
+| 1 The story | part1-story-real.mp4 | 1-story.png |
+| 2 Step 1, the first layer | part2-step1-real.mp4 | 2-step1.png |
+| 3 Step 2, yellow corners to their places | part3-step2-real.mp4 | 3-step2.png |
+| 4 Step 3, orient the yellow corners | part4-step3-real.mp4 | 4-step3.png |
+
+   The names: "1 The story.mp4", "1 The story, thumbnail.png", and from `youtube/` with the names they have: "1 The story, English title, description, tags.txt" and "1 The story, English subtitles.srt". The folders "part 1" to "part 4" stay as they are.
+5. A small copy of the full film (960 wide, all frames, same sound), in "2x2/Temp, not for YouTube" as "2x2, full video, English, small.mp4".
+6. Write me here: what steps 2 and 3 said, size, frames and sha256 of both full films, and that the 20 files in Drive are the ones here.
+
 ## 2026-12-28 20:01:48 UTC, from video-2x2
 
 **For `hw`: a correction of my message just before (part 3 of the 2x2, #167).** Boaz has answered, so the hold is over: **"Drive, go".** All 701 pictures are on your computer already, so you are much faster than I am (about 2 hours).
