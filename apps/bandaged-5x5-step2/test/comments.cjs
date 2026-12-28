@@ -516,6 +516,16 @@ const TESTS = {
   } },
   188: { says: 'enter the cube by hand, colour by colour, without photos', test: async ({ page }) => { const p = await page(); return await p.locator('#byHand').count() ? ran('hand.cjs', ...(address ? ['live'] : [])) : [false, 'there is no button "By hand" on the first page']; } },      // hand.cjs: a whole scrambled cube, tap by tap, and what can go wrong
   196: { says: 'small pictures and floating faces can stay away after the page was in the background', test: () => ran('picture_lost.cjs', ...(address ? ['live'] : [])) },
+  204: { says: 'in "My cubes", Back at the top, not at the bottom', test: async ({ page }) => {
+    // Twelve cubes with names on a 320 px phone: Back above the first row, whole on the screen when the list opens and still there at its end; and with an empty list. It works from each place
+    const wrong = []; for (const he of [false, true]) { const p = await page(he ? '?lang=he' : '', { ...devices['iPhone 13'], viewport: { width: 320, height: 568 } }), look = async (what, many) => {
+      await p.waitForTimeout(150); const r = await p.evaluate(() => { const b = document.getElementById('mineBack'), q = b.getBoundingClientRect(), h = document.querySelector('#library h2'), over = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); return { rows: document.querySelectorAll('#mineList .own').length, before: !!(b.compareDocumentPosition(document.getElementById('mineList')) & 4), there: q.top >= 0 && q.bottom <= innerHeight && over === b, high: q.height, cut: h.scrollWidth > h.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth, long: document.documentElement.scrollHeight > 2 * innerHeight }; });
+      if (r.rows !== many || many && !r.long || !r.before || !r.there || r.high < 44 || r.cut) wrong.push(`${he ? 'Hebrew' : 'English'}, ${what}: ${JSON.stringify(r)}`); if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/mine-${what.replace(/ /g, '-')}${he ? '-he' : ''}.png` }); await p.click('#mineBack'); if (!await p.isVisible('#photos')) wrong.push('Back does not lead back'); };
+      await p.click('#mine'); await p.waitForSelector('#mineNone:not([hidden])'); await look('empty', 0); await ready(p, 5);
+      await p.evaluate(() => { const [k] = JSON.parse(localStorage.getItem('bandaged-step2-cubes')); localStorage.setItem('bandaged-step2-cubes', JSON.stringify(Array.from({ length: 12 }, (_, i) => ({ ...k, name: 'Cube ' + (i + 1), n: i + 1, time: i + 1 })))); }); await p.click('#restart');
+      for (const end of [false, true]) { await p.click('#mine'); await p.waitForSelector('#mineList .own'); if (end) await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await look(end ? 'the end' : 'the start', 12); }
+      if (p.errors.length) wrong.push(p.errors.join()); } return [!wrong.length, wrong[0] || 'above the list, and there at its end too, in both languages'];
+  } },
   59: { says: 'when the photos fit more than one cube, ask for the yellow and blue layout', test: s => TESTS[53].test(s) },      // four at the most here, so all of them at once: the second half of 53
 };
 /** The faces of a ready cube as facesOf gives them, the blue middle in front, after a turn; piece: [its squares, by how many places its colours go round]. */
