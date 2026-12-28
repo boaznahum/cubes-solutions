@@ -63,7 +63,7 @@ class Scene extends Canvas {
   start(w, h, s, ox, oy) { this.g.uniform4f(this.u.view, ...this.wipe(w, h, s, ox, oy)); }
 }
 const get = only(() => new Scene()); let none = false;
-/** One for the whole page (../../shared/gl.js). Null: this phone has none, or gives none at this moment (plain.js draws then). */
+/** One for the whole page (gl.js of all apps). Null: this phone has none, or gives none at this moment (plain.js draws then). */
 export function scene() { if (none) return null; try { return get(); } catch { none = true; return null; } }
 
 const PLACES = [...new Set(CELLS.map(id => PLACE[id].join()))].map(p => p.split(',').map(Number)), hidden = id => SPIN[id].some(v => v < 0);
