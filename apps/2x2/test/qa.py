@@ -18,6 +18,7 @@ TESTS = {"an update of an open page": NODE + "update.cjs", "issue by issue": NOD
          "Next before the turn": NODE + "skip.cjs", "Next, tapped twice": NODE + "next_twice.cjs", "faster": NODE + "fast.cjs", "voice off": NODE + "pace.cjs", "the picture is taken away": NODE + "picture_lost.cjs",
          "guiding, part 1": "PART=1 " + NODE + "browser.cjs -", "guiding, part 2": "PART=2 " + NODE + "browser.cjs -", "guiding, part 3": "PART=3 " + NODE + "browser.cjs -",
          "small phones, English": "ONLY=320,568,en " + NODE + "narrow.cjs", "small phones, Hebrew": "ONLY=320,568,he " + NODE + "narrow.cjs",
+         "photo page, small phone, English": "SIZE=320,568 " + NODE + "photo_page.cjs -", "photo page, small phone, Hebrew": "SIZE=375,547 " + NODE + "photo_page.cjs - he",
          "the look = look.json": "node build/look.mjs --check", "cube = model": "python3 test/cube_model.py", "guide's model": "python3 ../../guides/2x2/model.py", "version": "python3 ../../tools/app-version-check.py", "common page": "python3 ../../tools/app-page-check.py"}
 
 
