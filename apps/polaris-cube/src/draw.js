@@ -9,9 +9,10 @@ import { camera, draw } from './render.js';
 import { NAMES } from './say.js';
 import { carried, pieceAt } from './script.js';
 import { look } from './see.js';
+import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
 export const VIEW = { yaw: 32, pitch: 27 };      // the reader's hold: the front, the top and the right side are seen; so are all corners but the one at the bottom back left
-const INK = { orange: '#ff8a00', cyan: '#00c8ff' }, frame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
+const INK = { orange: PINK, cyan: '#00c8ff' }, frame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
 const SMALL = .625, NAME = { L: 'left', B: 'back', D: 'bottom' };      // the hidden faces float at the bottom, left and right of the cube
 const sheet = () => document.createElement('canvas'), ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));      // ends: 1 as a movement begins and ends, 0 in the middle
 const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };
@@ -63,7 +64,7 @@ export class Drawing {
   outline(pose, how, piece, ink, alpha, wide = 1) {
     if (!alpha || (piece.startsWith('star') && !how.mirror && dot(on(pose[piece], AXIS[piece.slice(5)]), this.cam.slice(6)) <= 0)) return; const { width: w, height: h } = this.el, { mask, ring } = this; for (const c of [mask, ring]) if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     draw(mask, pose, { ...how, keep: false, only: q => q === piece, mask: () => true }); const g = ring.getContext('2d');
-    for (const [colour, r] of [['#1a1a1a', .072], [ink, .056]]) {
+    for (const [colour, r] of ink === PINK ? [[RIM_WHITE, .088], [ink, .07], [RIM_WHITE, .018]] : [['#1a1a1a', .072], [ink, .056]]) {
       g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h); for (let i = 0; i < 20; i++) g.drawImage(mask, Math.cos(i * Math.PI / 10) * r * wide * this.s, Math.sin(i * Math.PI / 10) * r * wide * this.s);
       g.globalCompositeOperation = 'source-in'; g.fillStyle = colour; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-out'; g.drawImage(mask, 0, 0);
       this.g.save(); this.g.globalAlpha = alpha; this.g.drawImage(ring, 0, 0); this.g.restore();

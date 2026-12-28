@@ -1,5 +1,5 @@
 // The Hebrew of step 6 (guide6.js). Words as in he5.js; edge half = חצי (של צלע), small piece = חלק, store = מחסן.
-const FACE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה' }, HE = { blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום', white: 'לבן' }, ORANGE = 'במסגרת כתומה';
+const FACE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה' }, HE = { blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום', white: 'לבן' }, PINK = 'במסגרת ורודה';
 const HALVES = { One: 'חצי אחד', Two: 'שני חצאים', Three: 'שלושה חצאים', Four: 'ארבעה חצאים', Five: 'חמישה חצאים', Six: 'שישה חצאים', Seven: 'שבעה חצאים' };
 
 import { LAST_HE } from './layers.js';
@@ -24,14 +24,14 @@ export const EXACT6 = {
   'The store has no half for these two edges.': 'במחסן אין חצי לשתי הצלעות האלה.', 'These moves push a wrong half out to the store.': 'המהלכים האלה מוציאים חצי לא נכון אל המחסן.',
   'Only two edges are left: one in front, one at the back.': 'נשארו רק שתי צלעות: אחת מלפנים ואחת מאחור.', 'The last two edges': 'שתי הצלעות האחרונות', 'A half that is home must be at the back.': 'חצי שכבר במקום צריך להיות מאחור.',
   'First three moves to prepare.': 'קודם שלושה מהלכי הכנה.', 'Now the moves that bring it home.': 'עכשיו המהלכים שמביאים אותו למקום.', 'And three moves to put it back.': 'ושלושה מהלכים שמחזירים את ההכנה.', 'All four halves are wrong. We do the moves once, then some are home.': 'כל ארבעת החצאים לא במקום. עושים את המהלכים פעם אחת, ואז חלק מהם במקום.',
-  'Two halves are swapped: orange. This is called parity.': `שני חצאים התחלפו ביניהם, ${ORANGE}. זה נקרא זוגיות.`, "It isn't your mistake. It happens on about half of all cubes.": 'זאת לא טעות שלכם. זה קורה בערך בחצי מהקוביות.', 'Turn u: only the layer below the top, like U.': 'מסובבים u: רק השכבה שמתחת לעליונה, כמו U.', 'Two halves are swapped': 'שני חצאים התחלפו',
+  'Two halves are swapped: pink. This is called parity.': `שני חצאים התחלפו ביניהם, ${PINK}. זה נקרא זוגיות.`, "It isn't your mistake. It happens on about half of all cubes.": 'זאת לא טעות שלכם. זה קורה בערך בחצי מהקוביות.', 'Turn u: only the layer below the top, like U.': 'מסובבים u: רק השכבה שמתחת לעליונה, כמו U.', 'Two halves are swapped': 'שני חצאים התחלפו',
   'Turn U to bring it above its place.': 'מסובבים U כדי להביא אותו מעל המקום שלו.', "The top doesn't have to fit now.": 'החלק העליון לא חייב להתאים עכשיו.', 'There is one on another side face.': 'יש אחד בפאת צד אחרת.', 'These moves bring it to the top.': 'המהלכים האלה מעלים אותו למעלה.', 'None on top': 'אין אחד למעלה',
   'All side faces are done. Turn U until the top fits.': 'כל פאות הצד גמורות. מסובבים U עד שהחלק העליון מתאים.',
   'White on top, forwards': 'לבן למעלה, קדימה', 'White on the side, backwards': 'לבן בצד, אחורה', 'Good half at the back right; back edge, left half, white on top, forwards': 'חצי טוב מאחור מימין', 'Good half at the back right; front edge, left half, white on the side, backwards': 'חצי טוב מאחור מימין', 'Good half at the back left; back edge, right half, white on top, forwards': 'חצי טוב מאחור משמאל', 'Good half at the back left; front edge, right half, white on the side, backwards': 'חצי טוב מאחור משמאל',
 };
 const C = '(blue|red|green|orange)', PLACES = { 'One place is': 'מקום אחד עוד לא נכון', 'Two places are': 'שני מקומות עוד לא נכונים', 'Three places are': 'שלושה מקומות עוד לא נכונים', 'Four places are': 'ארבעה מקומות עוד לא נכונים', 'Five places are': 'חמישה מקומות עוד לא נכונים' };
 export const PATTERNS6 = [
-  [new RegExp(`^Now the (blue|red|green|orange|white) and ${C} half: orange\\.$`), (_, a, b) => `עכשיו החצי ה${HE[a]}-${HE[b]}, ${ORANGE}.`], [new RegExp(`^The (blue|red|green|orange|white)-${C} half$`), (_, a, b) => `החצי ה${HE[a]}-${HE[b]}`],
+  [new RegExp(`^Now the (blue|red|green|orange|white) and ${C} half: pink\\.$`), (_, a, b) => `עכשיו החצי ה${HE[a]}-${HE[b]}, ${PINK}.`], [new RegExp(`^The (blue|red|green|orange|white)-${C} half$`), (_, a, b) => `החצי ה${HE[a]}-${HE[b]}`],
   [new RegExp(`^Now the ${C} face\\.$`), (_, c) => `עכשיו הפאה ${FACE[c]}.`], [new RegExp(`^The ${C} face$`), (_, c) => `הפאה ${FACE[c]}`], [new RegExp(`^Back to the ${C} face\\.$`), (_, c) => `חוזרים לפאה ${FACE[c]}.`],
   [/^(One place is|\w+ places are) still wrong: cyan\.$/, (_, n) => `${PLACES[n]}, במסגרת תכלת.`],
   [new RegExp(`^This ${C} piece goes to the cyan place\\.$`), (_, c) => `החלק ה${HE[c]} הזה עובר למסגרת התכלת.`], [new RegExp(`^No ${C} piece of this kind is on top\\.$`), (_, c) => `אין למעלה חלק ${HE[c]} מהסוג הזה.`],

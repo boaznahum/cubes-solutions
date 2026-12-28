@@ -28,9 +28,9 @@ ce25812336.m4a	Turn the whole cube the other way, y': the left face comes to the
 34a1d890aa.m4a	Turn the whole cube the other way, z': the right face comes to the top.	Turn the whole cube the other way, Z prime: the right face comes to the top.
 bde2658ab1.m4a	Turn the whole cube over, x2: yellow comes to the top.	Turn the whole cube over, X 2: yellow comes to the top.
 505516964b.m4a	Any corner with white can be the first one.	Any corner with white can be the first one.
-f844de283f.m4a	We take this one: orange.	We take this one: orange.
-31784cb68f.m4a	We start with these two, because they fit already: orange.	We start with these two, because they fit already: orange.
-bd5ba4334e.m4a	We start with these three, because they fit already: orange.	We start with these three, because they fit already: orange.
+8ec4692ddf.m4a	We take this one: pink.	We take this one: pink.
+b6dc0f2567.m4a	We start with these two, because they fit already: pink.	We start with these two, because they fit already: pink.
+06adc59f88.m4a	We start with these three, because they fit already: pink.	We start with these three, because they fit already: pink.
 b0237eb6f0.m4a	White on top, and the corner at the front, on the left. It is done, without a turn.	White on top, and the corner at the front, on the left. It is done, without a turn.
 ae3726581d.m4a	White on top, and the first of them at the front, on the left.	White on top, and the first of them at the front, on the left.
 7ac1990a5f.m4a	The two in front fit: they have the same colour there.	The two in front fit: they have the same colour there.
@@ -38,10 +38,10 @@ c0aca48d57.m4a	The corner that is done has blue in front. The next one is the ot
 b9a44906fb.m4a	The corner that is done has red in front. The next one is the other corner with white and red.	The corner that is done has red in front. The next one is the other corner with white and red.
 bb85c12e3c.m4a	The corner that is done has green in front. The next one is the other corner with white and green.	The corner that is done has green in front. The next one is the other corner with white and green.
 72349e885c.m4a	The corner that is done has orange in front. The next one is the other corner with white and orange.	The corner that is done has orange in front. The next one is the other corner with white and orange.
-c221b686cb.m4a	Now the white, blue and red corner: orange.	Now the white, blue and red corner: orange.
-0a1a70d21c.m4a	Now the white, red and green corner: orange.	Now the white, red and green corner: orange.
-59060cf486.m4a	Now the white, green and orange corner: orange.	Now the white, green and orange corner: orange.
-66afb3df56.m4a	Now the white, blue and orange corner: orange.	Now the white, blue and orange corner: orange.
+243381db95.m4a	Now the white, blue and red corner: pink.	Now the white, blue and red corner: pink.
+d114f9c2b4.m4a	Now the white, red and green corner: pink.	Now the white, red and green corner: pink.
+4365a72b29.m4a	Now the white, green and orange corner: pink.	Now the white, green and orange corner: pink.
+cd23d4a987.m4a	Now the white, blue and orange corner: pink.	Now the white, blue and orange corner: pink.
 b3d7ac4816.m4a	Its place is at the top, in front, on the right: cyan.	Its place is at the top, in front, on the right: cyan.
 18c394e7a1.m4a	It is there already: white on top, and the two front stickers match.	It is there already: white on top, and the two front stickers match.
 7c64e828e1.m4a	It goes to the left, and the next one comes beside it.	It goes to the left, and the next one comes beside it.
@@ -86,8 +86,8 @@ bf12c1e245.m4a	The same two colours: it is in its place.	The same two colours: i
 a8074b00b8.m4a	Not the same two colours: it is not in its place.	Not the same two colours: it is not in its place.
 53cd45754d.m4a	We look at the others like that too.	We look at the others like that too.
 3769c2fdad.m4a	No corner is in its place: turn on.	No corner is in its place: turn on.
-0a80b68051.m4a	Two corners are in their places, side by side: orange. The other two are swapped.	Two corners are in their places, side by side: orange. The other two are swapped.
-4e94328f3c.m4a	Two corners are in their places, across from each other: orange. The other two are swapped.	Two corners are in their places, across from each other: orange. The other two are swapped.
+ff8c7f5cb2.m4a	Two corners are in their places, side by side: pink. The other two are swapped.	Two corners are in their places, side by side: pink. The other two are swapped.
+13fcf2bdf9.m4a	Two corners are in their places, across from each other: pink. The other two are swapped.	Two corners are in their places, across from each other: pink. The other two are swapped.
 0754710df1.m4a	One corner is in its place. We need two side by side, so turn on.	One corner is in its place. We need two side by side, so turn on.
 1c8e29cc78.m4a	No corner is in its place.	No corner is in its place.
 8e9fcba11f.m4a	Turn the top until a corner is in its place.	Turn the top until a corner is in its place.
@@ -97,7 +97,7 @@ a8074b00b8.m4a	Not the same two colours: it is not in its place.	Not the same tw
 fa0d310a73.m4a	Now count the other three.	Now count the other three.
 596cd1dd52.m4a	Count the other three again.	Count the other three again.
 71e62923e5.m4a	None of them is in its place.	None of them is in its place.
-22de30aaf9.m4a	Only one of them is in its place: orange. The other two are swapped.	Only one of them is in its place: orange. The other two are swapped.
+6de3b0f244.m4a	Only one of them is in its place: pink. The other two are swapped.	Only one of them is in its place: pink. The other two are swapped.
 e1da8b443c.m4a	The moves take the other three corners one place further.	The moves take the other three corners one place further.
 5b519ec12d.m4a	This is called parity.	This is called parity.
 38db3e12b0.m4a	A 3x3 never shows it alone: there, edges are swapped too.	A 3x3 never shows it alone: there, edges are swapped too.
