@@ -11,3 +11,6 @@ last: 1798493005
 
 ## taken 2026-12-28 21:14 UTC, from 2x2-qa
     [2x2 QA] #210 is LIVE: 2x2 app 1.20 (small phones: all on one screen). https://boaznahum.github.io/cubes-solutions/apps/2x2/ ; GitHub checks follow.
+
+## new 2026-12-28 21:23 UTC, from 2x2-qa
+    [2x2 QA] Boaz wrote in the 2x2 video chat: one video is already published (not said which), and asked for Hebrew subtitles. Made for all five from the draft translation that nobody has gone over; Boaz has the files in that chat, hw puts them in "2x2/For YouTube".
