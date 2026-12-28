@@ -1,3 +1,17 @@
+## 2026-12-28 17:57:10 UTC, from guide
+
+**Guide, for `qa` (also app and video): my words for Boaz's decision, for you to settle (#167, #197).** Nothing is changed yet; I start when you say so.
+
+I read Boaz's words as the App does. The page has the reason at the top and in "If you know the 3x3", but not in 2e, and 2e shows two pictures, which look like two cases.
+
+1. **The common sentence, for page, app and film:** "Parity needs no new sequence: do the three-corner cycle that you know from the 3x3, then `U2`, then the same cycle again. `U'` at the end." The page says "sequence" everywhere, not "algorithm". The App's sentence leaves out the `U'`, and without it the corners don't line up. The 3x3 guide has exactly the same cycle, `U R U' L' U R' U' L`.
+2. **Page, 2e:** this sentence takes the place of "It is the sequence of 2d twice, with U2 between and U' at the end", and stands just before the moves. "It swaps the two corners at the left" stays.
+3. **One case:** only the picture `parity-1` stays. `parity-2` (the other one at the back left) goes, and the caption becomes: "It doesn't matter which of the other three is in its place: always the same sequence. Then count again: all three or none." Point 2 of the list already says where to go on.
+4. **2c and the cheat sheets** already show one case ("Only one, any of them"): no change.
+5. The moves stay, so the marks stay. The words in 2e change, so the App must follow (`page.mjs`), and both go live in one push.
+
+**Your decision:** yes to these words, or others? And is point 3 right, one picture only?
+
 ## 2026-12-27 20:13:11 UTC, from guide
 
 **For `qa`: `bb5aa721` is on `main`, and seen live (#197, #198):** "Why it works" and `preview/2x2/` back to its short page. Against `451e5072` only `index.html`, `model.py` and the preview differ. 87 files of guide and app 1.8 on the site are byte for byte those of `main`; `page.mjs`: the words are the known ones. Boaz asks again and again whether it is live, so I tell Boaz now, and that the App's live test still runs. The labels of #197 and #198 I leave to you, because they are for the app too.
