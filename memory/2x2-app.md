@@ -1,6 +1,6 @@
-Saved 2026-12-28 10:02 UTC, commit 39b22321
+Saved 2026-12-28 10:04 UTC, commit 068abd09
 
-# Memory of 2x2-app (2026-12-28, about 07:35 UTC)
+# Memory of 2x2-app (2026-12-28, 10:10 UTC, at the shutdown)
 
 ## Live: 1.13 (`39b22321`)
 - **1.13** the outline that a sentence names flashes (#202): "highlighted in pink" or "in cyan" in the English words does it (`namedIn`, `FLASHES` in `src/app.js`, `flash()` in `src/draw.js`). Hebrew off until Boaz says so. `test/flash.cjs`; #202 in `comments.cjs` runs alone, because beside the others this machine draws only one picture a second.
@@ -8,7 +8,7 @@ Saved 2026-12-28 10:02 UTC, commit 39b22321
 - **1.11** the outline is pink (#156), from infra.
 - **1.10** By hand, a side may be held any way round, in any order (#203): `cubes()` in `src/hand.js` gives the six sides to `exactly()` in `src/assemble.js`. About 1 cube in 10 fits in more than one way, also when held as in the picture: the app asks, with a side as entered in place of the photo. While squares are missing: only a colour too often is a fault. No cube fits: `nearest()` names the fewest wrong squares.
 - The clone of a new session is shallow, and a merge of main then shows false conflicts: `git fetch --shallow-since=2026-12-26 origin main claude/role-2x2-app` first.
-- `qa.py` was red only for #202 (not begun; no test, no line on the common page) and #188 (the all-apps issue of #189; no test here).
+- `qa.py`, last whole run (`9c3fd578`): 37 of 39. Red: #202 beside the others (since then it runs alone, and all 15 issue checks are good), and the 3x3 cell for #202 on the common page, not ours: the QA said leave it.
 - `hand.cjs`: PART=1, 2, 3 at the same time. A page that doesn't load: `tools/2x2/app_test/page_errors.cjs`.
 - **1.8** Step 2 after Boaz's way (#197): one corner to its place (the least turn of `U`, then the least turn of the cube), held at the front right; count the other three: none: the cycle, once or twice; only one: parity, then count again. No turn of the whole cube after the hold. Went live together with the guide. Advanced is as before.
 - **1.9** "We look at the others like that too." in place of "... all four ..., and count".
@@ -21,6 +21,9 @@ Saved 2026-12-28 10:02 UTC, commit 39b22321
 - Nothing. The QA (#197, #198) has the labels. The Guide's names: `places`, `places-parity` (both at UFR), `places-swap`.
 
 ## Waits for Boaz
+- His look at #202 (1.13) and #204 (1.12), and at the older issues with `live-check`.
+- "Choose a cube": does its Back move to the top too, as in "My cubes"? The QA asks. Yes: a small change in `index.html`, and the check of #204.
+- Nobody has listened to the 8 new English clips of 1.13; the speech recogniser hears them all right.
 - A try with six new photos of the real cube on a real phone. #174, #187, #189 are on `live-check`. What comes out of it is this role's work.
 - Nobody has heard the ten new Hebrew clips of 1.8 and 1.9. Hebrew clips made again: highest peak under -1 dB then (one is at 0.03 dB). Nobody asks Boaz to listen to Hebrew.
 
@@ -39,7 +42,7 @@ Saved 2026-12-28 10:02 UTC, commit 39b22321
 - **Seconds** for the six real photos, live: 2.5; 6.2 four times slower (1.6: 5.8 and 23.4). `photo_time.cjs live`.
 
 ## Tests
-- `NODE_PATH=$(npm root -g) python3 test/qa.py`: 38 tests, 10 to 15 minutes, in a worktree of its own, in the background. `qa.py live` only when the site shows the new version; for a small version the QA wants only the live files, Step 2 and #177 (Boaz is short of tokens).
+- `NODE_PATH=$(npm root -g) python3 test/qa.py`: 39 tests, 10 to 15 minutes, in a worktree of its own, in the background. `qa.py live` only when the site shows the new version; for a small version the QA wants only the live files, Step 2 and #177 (Boaz is short of tokens).
 - "Next, tapped twice" and "faster" depend on time: nothing else heavy beside them; when wrong, alone again. "guiding, part 3" takes about 5 minutes.
 - **A new clip: `build/voice_check.py` before the commit goes to the QA** (1.9: spoken too fast). `voice_level.py` wants bare file names.
 - **Ready cubes are known by number in many tests** (`ready(p, n)`, `nth(n)`, `for (const k of [7, 8, 9])` in `browser.cjs`). There are ten; a new one in the middle moves all numbers after it.
