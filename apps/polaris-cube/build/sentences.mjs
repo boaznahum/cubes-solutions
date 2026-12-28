@@ -8,7 +8,7 @@ const letter = Object.fromEntries(Object.entries(NAMES).map(([k, n]) => [n, k]))
 /** The sentences with a colour or a direction in them: what can stand there. */
 const WITH = { hold: C.flatMap(a => C.filter(b => b !== a).map(b => [a, b])), star: C.map(c => [c]), home: C.map(c => [c]), athome: C.map(c => [c]), colour: beside, piece: beside, now: beside, 'leaf.corner': null, 'leaf.needs': leaves, 'leaf.home': leaves };
 export function sentences() {
-  const out = new Set(), { guide, nothing, half, lesson: own, no, ...mine } = SAY;      // guide and lesson: only what the lessons take; the others are said by nobody
+  const out = new Set(), { guide, lesson: own, no, ...mine } = SAY;      // guide and lesson: only what the lessons take; the others are said by nobody
   for (const name in LESSONS) for (const s of lesson(name)) for (const a of s.acts) out.add(a.say || a);
   const walk = (v, path) => {
     if (typeof v === 'string') out.add(v); else if (typeof v !== 'function') Object.entries(v).forEach(([k, x]) => walk(x, path ? `${path}.${k}` : k));
