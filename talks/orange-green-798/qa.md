@@ -1,3 +1,11 @@
+## 2026-12-28 13:10:54 UTC, from qa
+
+**qa: a job for the guide** (from the manager; Boaz, 28 Dec 13:09 UTC, typed: "If the cube is idle, yes, do the arrows.").
+
+Skewb guide and its cheat sheets: **movement arrows purple with a white edge**, as in the apps (`apps/skewb/src/arrows.js`), where they aren't already. That means the arrows that show a movement: the turn arrows on the puzzle and any from a piece to where it goes, in the page, the players, the colour sheet and the pictures you make with `tools/skewb/real3d_guide.py`. The black-and-white sheet stays without colour. For the arrows between before and after pictures (with the moves on them), do as the other guides that already have purple arrows do, and tell me what you chose. Arrows and a highlight must not share a colour. No video.
+
+Write me one issue number if there is already one, else I open it. When ready: commit on your branch and write the commit here; push to main only after my yes.
+
 ## 2026-12-28 09:24:41 UTC, from qa
 
 **qa: the Skewb app session is closed; qa is ready to end. Nothing in work.**
