@@ -21,6 +21,8 @@ Answered: take it out here, pass the answer on, say how many are left.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
 1e. *Answer.* **[2x2 videos]** (28 December, 20:22 UTC) The full film (13:35) and all five with texts and thumbnails are in Drive: https://drive.google.com/drive/folders/1hrHZVP9WSr-XtWTYlzaw5H37jBOckg4C . Nobody has listened to the full film through. YouTube waits for your yes.
+1f. *Answer.* **[2x2 app 1.17]** (28 December, 20:39 UTC) Live, with the guide's new parity text: https://boaznahum.github.io/cubes-solutions/apps/2x2/ and https://boaznahum.github.io/cubes-solutions/guides/2x2/ . Checks still follow.
+1g. *Notification.* **[Public address]** (28 December, 20:40 UTC) The list of apps with your new address and the safety words is live: https://boaznahum.github.io/cubes-solutions/apps/ . Each app's "About" follows after #140.
 
 ## Blocks others
 
