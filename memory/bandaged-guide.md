@@ -1,8 +1,8 @@
-Saved 2026-12-28 19:21 UTC, commit 82f09ab1
+Saved 2026-12-28 19:42 UTC, commit 8231228a
 
 **Bandaged 5x5 guide: state on 2026-12-28.** You make and change `guides/bandaged-5x5/` (page, pictures, both cheat sheets) and the guide's tools in `tools/bandaged-5x5/`. Work comes from `bandaged-qa` (send_message, or the talk); you report there, not to the app, the video, the hardware session or the manager. Boaz may also write in your own chat: that counts; tell the QA.
 
-**In work: nothing.** The session of 28 December, 19:13 to 19:25 UTC, only took the role and brought the branch up to main; no work came. The purple movement arrows are live (issue #206, live-check, only Boaz closes it): page and colour sheet, `figures.move_arrow`. The blue arrow from the cube before to the cube after stays blue (the QA agreed); the black-and-white sheet has no colours. #179 (the four additions of #109) was live-check on 27 December; #109 stays todo for the rest.
+**In work: nothing.** The two sessions of 28 December (from 19:13 and from 19:31 UTC) only took the role and brought the branch up to main; no work came. The purple movement arrows are live (issue #206, live-check, only Boaz closes it): page and colour sheet, `figures.move_arrow`. The blue arrow from the cube before to the cube after stays blue (the QA agreed); the black-and-white sheet has no colours. #179 (the four additions of #109) was live-check on 27 December; #109 stays todo for the rest.
 
 **Still open in #109:** the outline pink in place of orange, when a 5x5 video is made again (Video session, only after Boaz's word); Boaz's review of the 4-page colour sheet; what isn't tried on the real cube yet (Boaz).
 
