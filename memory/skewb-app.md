@@ -1,12 +1,12 @@
-Saved 2026-12-28 19:04 UTC, commit f886d4fb
+Saved 2026-12-28 19:43 UTC, commit 8231228a
 
 **State:** Skewb app 1.18 is live (`060f79d1`): the named outline flashes in Hebrew too (#202; Boaz: "Of course"). Before it 1.17 the flashing in English and "By hand" in the Skewb's words (#201), 1.16 Back at the top of "My Skewbs" (#204), 1.15 the pink outline (#156, by infra), 1.14 sides held any way round (#203). `qa.py live` was all right. Nothing is in work, nothing waits to be pushed, no scheduled tasks.
 
-**All sessions were ended on 2026-12-28, 19:03 UTC,** by the SessionsWatcher, on Boaz's order.
+**Ended again on 2026-12-28,** on Boaz's word (through the manager and the QA). In that session, begun 19:14 UTC, nothing was built, tested or running. #147, #148 and #152 got a new comment: live in 1.18, the flag "Under construction" is gone.
 
 **What waits:**
 - **Push nothing under `apps/` to `main` until #140 is live** (infra's shared drawing, `54be90b4`); the QA says when the way is free (its message of 18:09 UTC). #140 changes the drawing of all apps, so the Skewb may need a new test after it.
-- Boaz's review of #188, #196, #201, #202, #203, #204; only Boaz closes issues. #204, Back also in "Choose a cube": Boaz said no, nothing to build.
+- Boaz's review of #188, #196, #202, #204, and #146 to #152, #160, #163, #178, #183 (look at each issue: closed ones are done); only Boaz closes issues. #204, Back also in "Choose a cube": Boaz said no, nothing to build.
 
 **The flashing (#202):** `namedIn` in `src/app.js` reads the English sentence; the page translates it only when it is shown. So a Hebrew sentence must name the same colour (ורוד, תכלת): `test/hebrew.mjs` checks it. `test/flash.cjs [en] [he] [=WORD]`: 160 s for one language, `=reduce` runs one case alone in about 80 s. Never looked at with the voice on; the shortest Hebrew clip, 1.95 s, has room for one whole flash.
 
