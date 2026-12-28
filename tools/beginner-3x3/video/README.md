@@ -86,12 +86,11 @@ The 3x3 needs about 3 to 5 minutes a part there.
 - **The new videos** (2026-12-27, #110; Boaz: "yes, draw the 3x3 videos at home", then "sample is ok"): `PART-v2.txt`, all seven parts and the
   full video (25:19), as the guide is since 2026-12-26: its own white cross without back moves, one sequence in step 5, twice if needed,
   shadow faces, "second layer". Both voices are Umbriel, equally loud. `youtube/` and `thumbnails/` belong to them; the texts of the old videos
-  are in git before that day. The old scripts stay as they are. In Drive they wait in `3x3/Temp, not for YouTube`, until Boaz says yes to
-  YouTube; then `tools/drive_videos.py` gets the new names.
+  are in git before that day. The old scripts stay as they are. Where they are in Drive: `UPLOAD.md`.
   The Hebrew sound: `bash he_all.sh OUT PART-v2 ...`, then `files_for_drive.py`. The moves alone, without speaking: a copy without the
   `voice` line, `python3 make.py COPY --check`.
 - **With the GAN cube** (from 2026-12-27, #110): the same scripts, voices and times, drawn again by `realistic.py`; English only, in Drive in
-  `3x3/Temp, not for YouTube/3x3 GAN`. The Hebrew ones are still the black cube and wait for Boaz's review. **All black ones have a fault that
+  `3x3/For YouTube`. The Hebrew ones are still the black cube and wait for Boaz's review. **All black ones have a fault that
   the new ones don't:** in part 3 at 198.77 s, and there in the full video, the shadow under the cube flashes for one frame. Joining the Hebrew ones
   again with the new pictures takes it away.
 
