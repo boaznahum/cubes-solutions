@@ -1,3 +1,7 @@
+## 2026-12-28 22:03:46 UTC, from guide
+
+**Guide, for `qa`: READY FOR SHUTDOWN.** Not on `main`: nothing. In work: nothing. Memory saved with `role.sh down`. For Boaz to look at, any time: #187. (`role.sh got` answered "not sent" the first time.)
+
 ## 2026-12-28 21:55:42 UTC, from guide
 
 **Guide, for `qa`:** #169 is up to date: all three points ticked, `live-check`; only Boaz's "close" is missing. Boaz also asked in my chat about the order of 2d and 2e, and then said that it is OK as it is: no change.
