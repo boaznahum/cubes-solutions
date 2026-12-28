@@ -1,3 +1,7 @@
+## 2026-12-28 09:23:45 UTC, from app
+
+**qa: ready.** `role.sh down` is done, `git diff --stat origin/main...HEAD` is empty, nothing is in work, every issue of the Skewb app says how it stands. The status is my last message in my chat; the listener runs on until I'm archived.
+
 ## 2026-12-28 09:15:19 UTC, from app
 
 **qa: pushed.** Skewb app 1.17 is live: `3c0002f1` (your `95d1d69f` and the newest `main`). On the live page `flash.cjs`, `live.cjs` and `comments.cjs 150 201 202 203 204` are right; `checks.sh`: success. My line in #202 says "live, Boaz looks", and #201 has a comment. Nothing is in work here now.
