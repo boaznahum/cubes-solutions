@@ -17,20 +17,30 @@ const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k);
 /** The squares that the outline of a mark goes round, in pairs: the tile (or one square: a centre piece), and the other squares of its piece. only: not those. */
 const outlined = ({ place, colour, only }) => { const [a, b = a] = place.split(' '); return [[a, b], ...(colour !== 'red' && !only ? pieceOf(a).filter(x => x !== a).map(x => [x, x]) : [])]; };
 
+/** The cubes and faces of the page, the small ones too, also on a screen that is hidden now: the phone may empty every canvas while the page is in the background. Back in the page all are drawn again (#196), also the floating faces that are kept. */
+const drawings = new Map(), flats = new Map();
+function again() {
+  if (document.hidden) return;
+  for (const [el, d] of drawings) if (!el.isConnected) drawings.delete(el); else { d.behind = null; if (d.last) d.show(...d.last); }
+  for (const [el, { cube, f }] of flats) if (!el.isConnected) flats.delete(el); else flat(el, cube, f);
+}
+const listen = () => { document.addEventListener('picturelost', again); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); };      // with the first picture: guide.js is also used without a page
+
 /** One face, seen straight: row 1 at the top. Around it the colours of the four faces next to it: their middle squares. The tiles that touch it can have any colours (#64). */
 export function flat(canvas, cube, f) {
-  const w = canvas.clientWidth || 150, r = window.devicePixelRatio || 1, g = canvas.getContext('2d'), long = cube.long(), at = id => [+id[2], +id[1]]; canvas.width = canvas.height = Math.round(w * r);
+  const w = canvas.clientWidth || flats.get(canvas)?.w || 150, r = window.devicePixelRatio || 1, g = canvas.getContext('2d'), long = cube.long(), at = id => [+id[2], +id[1]]; canvas.width = canvas.height = Math.round(w * r); listen(); flats.set(canvas, { cube, f, w });
   const u = canvas.width / 7, box = (x, y, X, Y, colour) => { g.fillStyle = '#1f1f1c'; g.fillRect(x * u, y * u, (X - x) * u, (Y - y) * u); g.fillStyle = colour; const e = u * .05; g.fillRect(x * u + e, y * u + e, (X - x) * u - 2 * e, (Y - y) * u - 2 * e); };
   for (const id of CELLS) if (id[0] === f && !(long[id]?.[0] === f && long[id] < id)) { const [x, y] = at(id), [X, Y] = at(long[id]?.[0] === f ? long[id] : id); box(x, y, X + 1, Y + 1, HEX[cube.colours[id]]); }
   for (const [side, x, y, X, Y] of [['top', 1, .35, 6, .75], ['bottom', 1, 6.25, 6, 6.65], ['left', .35, 1, .75, 6], ['right', 6.25, 1, 6.65, 6]]) box(x, y, X, Y, HEX[cube.colours[beside(f, side)[0][0] + '33']]);
 }
 export class Drawing {
-  constructor(canvas) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.pale = null; this.arrows = []; }      // pale: guide5.js, guide6.js
+  /** small: only the cube, without the hidden faces */
+  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.small = small; this.run = 0; this.pale = null; this.arrows = []; listen(); drawings.set(canvas, this); }      // pale: guide5.js, guide6.js
 
   size() {
-    const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * 1.02;
+    const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
     if (this.el.width !== Math.round(w * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
-    this.s = this.el.width / 17.4; this.ox = this.el.width / 2; this.oy = this.el.height * .445;
+    this.s = this.el.width / (this.small ? 9.1 : 17.4); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
   }
   at([x, y, z]) { return [this.ox + (x - z) * C30 * this.s, this.oy + ((x + z) / 2 - y) * this.s]; }
   /** A flat rectangle: the squares a and b (or one square), a little inside the lines. */
@@ -53,17 +63,19 @@ export class Drawing {
   }
   /** marks: [{place: 'F14 F24', colour: 'orange'}]; turning: {axis, layers, angle} while a move goes on: the outlines turn with their layer (still: a place that its layer doesn't take along, #75) */
   show(cube, marks = [], turning) {
-    this.size();
+    this.last = [cube, marks, turning]; this.size();
     const g = this.g, { width: w, height: h } = this.el, S = scene(), long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale));
     const tiles = CELLS.filter(id => !(long[id] && long[id] < id)).map(id => [id, long[id] || id, cube.colours[id] + (isGrey(id) && (!long[id] || isGrey(long[id])) ? 'pale' : '')]), M = marks.map(m => ({ ...m, tiles: outlined(m) }));
     const start = () => S.start(w, h, this.s, this.ox, this.oy), put = (from, on = g) => { on.clearRect(0, 0, w, h); on.drawImage(from, 0, 0, w, h, 0, 0, w, h); };
     if (!S) { g.clearRect(0, 0, w, h); plain(this, tiles, M, turning); }
+    else if (this.small) { start(); solid(S, tiles, cube.tiles, M, turning); put(S.el); }
     else if (turning) {                                             // the floating faces wait until the turn is over: their picture is made once
       const key = JSON.stringify([w, tiles, M]), b = this.back = this.back || document.createElement('canvas');
       if (this.behind !== key) { this.behind = key; b.width = w; b.height = h; start(); floating(S, tiles, M); const on = b.getContext('2d'); on.globalAlpha = .3; put(S.el, on); }
       start(); solid(S, tiles, cube.tiles, M, turning); put(b); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
     } else { start(); floating(S, tiles, M); solid(S, tiles, cube.tiles, M); put(S.el); }
     if (!turning) for (const pts of this.arrows) arrow(g, pts.map(p => this.at(p)), 1.6 * this.s, pts);
+    if (this.small) return;
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.62 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
     for (const [t, p] of [['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]]) g.fillText(show(t), ...this.at(p));

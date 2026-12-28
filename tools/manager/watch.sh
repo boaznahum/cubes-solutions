@@ -6,9 +6,27 @@
 #        permission, or has it stopped? Get it going again; it can't without Boaz: queue, page, a message in the chat, call.py until.
 # FAILED: GitHub's checks on main have been red for two looks, 20 minutes. Ask the QA; nobody repairs it: the same.
 # NOBODY: no team is open any more: queue, page, a message in the chat, call.py until.
+# WRONG: a session is not on the model and effort of its role (Boaz, 2026-12-28: "I want to get alert ... call me"): check with
+# get_session, then a message in the chat and call.py until. Each one is told once. It reads what the sessions wrote in their
+# roles (role.sh), so it knows only what they recorded; the computer at home records nothing.
 cd "$(git rev-parse --show-toplevel)" || exit 1
+told="$(git rev-parse --absolute-git-dir)/watch-told"; touch "$told"
+wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wants and wasn't told yet
+  git fetch -q origin claude/step2-video-inbox || return 0
+  local f role id m e want
+  for f in $(git ls-tree --name-only origin/claude/step2-video-inbox roles/); do
+    role=$(git show "origin/claude/step2-video-inbox:$f"); id=$(basename "$f" .md)
+    grep -q '^session: .' <<<"$role" || continue
+    m=$(sed -n 's/^model: //p' <<<"$role"); e=$(sed -n 's/^effort: //p' <<<"$role")
+    case $id in manager|*-qa) want=sonnet ;; *) want=opus ;; esac
+    { [ -z "$m" ] || [[ $m == claude-$want-* ]]; } && { [ -z "$e" ] || [ "$e" = medium ]; } && continue
+    grep -qxF "$id $m $e" "$told" || echo "$id $m $e"
+  done
+}
 quiet=${1:-45}; last=""; since=$(date +%s); red=0; round=0
 while :; do
+  bad=$(wrong)
+  [ -z "$bad" ] || { echo "$bad" >> "$told"; echo "WRONG model or effort:"; echo "$bad"; exit 0; }
   roles=$(bash tools/role.sh list 2>/dev/null) || roles=""
   if [ -n "$roles" ]; then
     open=$(grep 'session_' <<<"$roles" | awk '{print $1}' | grep -vx -e manager -e hw)
