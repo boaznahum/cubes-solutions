@@ -1,8 +1,10 @@
-Saved 2026-12-28 07:31 UTC, commit 8bb9420d
+Saved 2026-12-28 08:36 UTC, commit b95a4427
 
 # Memory of 2x2-app (2026-12-28, about 07:35 UTC)
 
-## Live: 1.10 (`8bb9420d`)
+## Live: 1.12 (`b95a4427`)
+- **1.12** Back at the top of "My cubes", beside the heading (#204). "Choose a cube" keeps its Back below: the QA has asked whether it moves too.
+- **1.11** the outline is pink (#156), from infra.
 - **1.10** By hand, a side may be held any way round, in any order (#203): `cubes()` in `src/hand.js` gives the six sides to `exactly()` in `src/assemble.js`. About 1 cube in 10 fits in more than one way, also when held as in the picture: the app asks, with a side as entered in place of the photo. While squares are missing: only a colour too often is a fault. No cube fits: `nearest()` names the fewest wrong squares.
 - The clone of a new session is shallow, and a merge of main then shows false conflicts: `git fetch --shallow-since=2026-12-26 origin main claude/role-2x2-app` first.
 - `qa.py` was red only for #202 (not begun; no test, no line on the common page) and #188 (the all-apps issue of #189; no test here).
