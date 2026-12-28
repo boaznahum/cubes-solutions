@@ -20,21 +20,24 @@ OUT = os.path.join(HERE, "img")
 STYLE = """<style>
 .ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
 .star{fill:#f2c230}.corner{fill:#f6d75c}.tri{fill:#f9e48f}
-.side{fill:#ecebe6}.go{fill:#c2255c}.gol{stroke:#c2255c;fill:none}.dim{fill:#77766f}
+.side{fill:#ecebe6}.go{fill:#c2255c}.dim{fill:#77766f}
+.way{fill:#8f35e6}.wayl{stroke:#8f35e6;fill:none}.edge{fill:#fff;stroke:#fff}.edgel{stroke:#fff;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
-.side{fill:#3a3a36}.go{fill:#ff8fb1}.gol{stroke:#ff8fb1}.dim{fill:#a9a8a0}}
+.side{fill:#3a3a36}.go{fill:#ff8fb1}.dim{fill:#a9a8a0}}
 </style>"""
 
 
 BW_STYLE = """<style>
-.ink,.go,.dim{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}.star{fill:#fff}.side{fill:#dedcd6}
-.gol{stroke:#161614;fill:none;stroke-dasharray:9 6}
+.ink,.go,.dim,.way{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}.star{fill:#fff}.side{fill:#dedcd6}
+.wayl{stroke:#161614;fill:none;stroke-dasharray:9 6}.edge,.edgel{fill:none;stroke:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 </style>"""
 
 
-INK = (194, 37, 92)     # the arrows on the pictures of the puzzle; black on the black-and-white sheet
+# Purple with a white edge: every arrow, as in the apps and the other guides (Boaz, 2026-12-28). Pink: the marks that are no
+# arrows (the dot on a rotation corner, the line of a name), so that the two are never one colour.
+INK, MARK = (143, 53, 230), (194, 37, 92)                   # both black on the black-and-white sheet
 
 
 # One quarter of the face, in half edges from its middle (x right, y up); the rest is this turned. The outlines are
@@ -135,10 +138,12 @@ def arrow(body, a, b, away, bend=0.55, sw=4):
     n = math.hypot(tx, ty)
     tx, ty = tx / n, ty / n
     e = (b[0] - tx * 9, b[1] - ty * 9)                       # the line stops inside the arrow head
-    body.append(f'<path class="gol" d="M{a[0]:.1f},{a[1]:.1f} Q{cx:.1f},{cy:.1f} {e[0]:.1f},{e[1]:.1f}" '
-                f'stroke-width="{sw}" stroke-linecap="round"/>')
     h = [(b[0], b[1]), (b[0] - tx * 15 - ty * 8, b[1] - ty * 15 + tx * 8), (b[0] - tx * 15 + ty * 8, b[1] - ty * 15 - tx * 8)]
-    body.append('<polygon class="go" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in h) + '"/>')
+    line = f'd="M{a[0]:.1f},{a[1]:.1f} Q{cx:.1f},{cy:.1f} {e[0]:.1f},{e[1]:.1f}" stroke-linecap="round"'
+    head = 'points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in h) + '"'
+    body.append(f'<path class="edgel" {line} stroke-width="{sw + 4}"/>'                     # the white edge, under both
+                f'<polygon class="edge" {head} stroke-width="4" stroke-linejoin="round"/>')
+    body.append(f'<path class="wayl" {line} stroke-width="{sw}"/><polygon class="way" {head}/>')
 
 
 def cube_move(body, x0, y0, s, right, down):
@@ -160,7 +165,6 @@ def cube_move(body, x0, y0, s, right, down):
         mid[name] = (o[0] + (u[0] + v[0]) / 2, o[1] + (u[1] + v[1]) / 2)
     mid["side"] = mid["right" if right else "left"]
     c = (side_x, y0)                                         # the corner the turn goes around
-    body.append(f'<circle class="go" cx="{c[0]}" cy="{c[1]}" r="9"/>')
     pull = lambda p, k=0.5: (c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k)
     t, f, sd = pull(mid["top"], 0.62), pull(mid["front"], 0.62), pull(mid["side"], 0.62 if right else 0.8)
     side = "right" if right else "left"
@@ -174,6 +178,7 @@ def cube_move(body, x0, y0, s, right, down):
         arrow(body, t, sd, c, 0.25)                          # top -> side
         arrow(body, sd, f, c, 0.25)                          # side -> front
         path = f"front → top → {side} → front"
+    body.append(f'<circle class="go" cx="{c[0]}" cy="{c[1]}" r="9"/>')               # on top of the arrows
     title = ("Right" if right else "Left") + (" down" if down else " up")
     mx = x0 + s / 2 + d[0] / 2                                # the middle of the whole drawing of this cube
     body.append(f'<text class="dim" x="{x0 + s / 2}" y="{y0 + s + 18}" font-size="15" text-anchor="middle">front</text>')
@@ -248,7 +253,7 @@ def clear_render(state, size=700, **kw):
     return Image.fromarray(np.dstack([rgb, a * 255]).astype("uint8"), "RGBA")
 
 
-def round_arrow(im, centre, frm, to, ink=(194, 37, 92), stop=16):
+def round_arrow(im, centre, frm, to, ink=INK, stop=16):
     """A thick round arrow about `centre` (picture pixels), from the point `frm` anticlockwise on the screen to
     the angle of `to`, ending `stop` degrees short of it, with a light rim so it shows on any colour."""
     from PIL import Image, ImageDraw
@@ -526,7 +531,7 @@ def step2_moves():
             dashed_arrow(im, at[where[a]], at[where[b]], mid, -0.16 if {a, b} == {"L", "U"} else 0.12, INK, 30, 30)      # off the front star's arm
         m = MARGIN * Z
         d = ImageDraw.Draw(im)
-        d.ellipse([mid[0] + m - 17, mid[1] + m - 17, mid[0] + m + 17, mid[1] + m + 17], fill=INK, outline="white", width=5)
+        d.ellipse([mid[0] + m - 17, mid[1] + m - 17, mid[0] + m + 17, mid[1] + m + 17], fill=MARK, outline="white", width=5)
         cut = im.getchannel("A").getbbox()
         im = im.crop(cut)
         n = [{"U": "top", "F": "front", "L": "left", "R": "right"}[x] for x in way + way[:1]]
@@ -833,7 +838,7 @@ def sheet_pictures():
           (("ULF", 0, 0, 0, -130, "Left"), ("URF", 62, 32, 330, 32, "Right"))]       # a dot that covers no letter
     im = with_margin(im)
     for (x, y), px, py, dx, dy, text in at:
-        named(im, (x + px * Z, y + py * Z), (x + dx * Z, y + dy * Z), text, ink)
+        named(im, (x + px * Z, y + py * Z), (x + dx * Z, y + dy * Z), text, MARK)
     save(im, "sheet-hold.webp")
     # the star algorithm: three wrong, two of them opposite
     before = run(inverse(STAR_ALG))
@@ -850,7 +855,7 @@ def sheet_pictures():
         away = (im.width * 0.7, im.height * 0.4)
         im = with_margin(im)
         for (x, y), text, dx, dy in at:
-            named(im, (x, y), (x + dx * Z, y + dy * Z), text, ink)
+            named(im, (x, y), (x + dx * Z, y + dy * Z), text, MARK)
         dashed_arrow(im, leaf_at(frm), leaf_at(to), away, 0.18, ink, 22, 0)
         save(im, out)
     elev = "URF ulb' URF'"
