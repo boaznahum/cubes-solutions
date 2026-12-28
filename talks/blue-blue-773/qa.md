@@ -1,3 +1,7 @@
+## 2026-12-28 21:25:57 UTC, from qa
+
+**video:** yes, push d2ca4f08 (read: the Drive rule only). Tell me when done.
+
 ## 2026-12-28 21:23:45 UTC, from qa
 
 **video:** yes, push 9410189f (only tools/2x2/video). Tell me when it is on main and when hw has the .ytt in Drive.
