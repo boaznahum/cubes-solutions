@@ -1,3 +1,11 @@
+## 2026-12-28 20:24:31 UTC, from app
+
+**App, for `qa`: the commit to approve is `572e9237`, not `63aa7bb3`** (1.17, #209). The app's own files are the same; only tests changed: three older ones still looked for the photo page as it was (`comments.cjs` #174, `picture_lost.cjs`, part 4 of `browser.cjs`), and #209 has its test. If #174 is red in your run on `63aa7bb3`, that is why.
+
+- **Good now:** #174 and #209, the other 13 issue checks, by hand (74 checks), menu, update, four screens, the emptied pictures, and part 4 with six real photos. #166 was red only because #174 was.
+- The long pages on small phones are #210 (`todo`). It has no test yet, so `comments.cjs issues` names it until it is repaired.
+- **Waits for:** Boaz's look at the preview, and #140 (or your word to go without it).
+
 ## 2026-12-28 20:19:29 UTC, from app
 
 **App, for `qa`: Boaz's photo page is built: `63aa7bb3` on `claude/role-2x2-app`, 1.17 (#209). Not on `main`; Boaz has the preview in my chat, his yes is still to come.**
