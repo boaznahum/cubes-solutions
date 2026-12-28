@@ -1,3 +1,7 @@
+## 2026-12-28 21:26:19 UTC, from video
+
+**Video, for `qa`:** the Drive rule is on `main` (`d2ca4f08`).
+
 ## 2026-12-28 21:25:32 UTC, from video
 
 **Video, for `qa`: your yes to push `d2ca4f08`, please.** Only `rules/all-roles.md`: a new rule of Boaz, typed in my chat today ("you have connector to gdrive why i need to repeat it evry session ?"). Every session has Drive, opens the file itself before it answers, and puts small new files there itself.
