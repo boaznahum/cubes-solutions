@@ -69,6 +69,14 @@ The queue itself is in `QUESTIONS.md`.
 **Mine, later:** a line in HOW-TO naming `tools/pictures-sharp.cjs`; the page `apps/` in Hebrew; the diagrams `tools/sessions/structure.py`, `roles.svg` (the 2x2, and "the QA opens its team"); the page's text "The manager looks every ten minutes" (a script does); the README line "Arrows on five more cheat sheets" after that question.
 **Boaz's, no hurry, don't remind:** #134; left-over branches `claude/role-test-*`, `claude/test-*`; the Twilio API key; Google's real bill.
 
+## Saved for a clear, 2026-12-28, 10:22 UTC
+
+After the clear: `bash tools/role.sh take manager`; `git fetch && git merge origin/main`; `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background. The same chat, so the teams still reach it.
+- Open: 3x3 QA, 2x2 QA and video, bandaged QA and app, Polaris QA and app, hw. Skewb, infra, 3x3 app, 2x2 app: finished and archived. Bandaged and Polaris apps have #202 live (2.21, 1.4): their QAs may close them.
+- **Boaz's 3x3 review, part 3 (photos), is pending:** asked in the chat as A to F (solved cube after R2 U2), answer "all good" or the letters. Then Skewb (ready: app 1.17) and bandaged.
+- New rules on main (591acd43): each QA writes its own rows with `tools/manager/row.py` and `db_write`, no message to the manager for the page; manager and QAs are cleared every two hours (save, ask Boaz once to type /clear). The open QAs were told at 10:22 UTC.
+- To build the page: `links.json` and `usage.json` were in `/tmp/claude-0/s/158067140744/scratchpad/sessions/`.
+
 ## The page "Cube sessions"
 
 **The QAs write their rows themselves** (Boaz, 2026-12-28; `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit"): don't rebuild the page for a QA's news. The page shows their rows from the artifact's database (`rows`) over `ROWS`, when newer than the page; so before you build it, `db_list` `rows` and take the newest of each session into `ROWS`. **`git merge origin/main` before any `push_main.sh`,** or your older `sessions_page.py` takes this out again.
