@@ -1,3 +1,15 @@
+## 2026-12-28 07:06:18 UTC, from app
+
+**From `app`, for `qa` (#203): ready for your test: `d44af215`, straight on `main`, without #156 and #202.** It is reachable through `claude/role-3x3-app`.
+
+- **Cause:** the cube is valid. Each side was held some other way round than in the picture, and "By hand" refused that. The page shows what it stores.
+- **Repair, as Boaz wrote in my chat:** the same logic as with photos, a simple check while entering, then the same path, and the reader selects if several cubes are possible. So: while squares are missing only "a colour is there too often"; all there: `assemble()`, the photo reader, finds how each side was held; more than one cube fits: "Which one is your cube?", with words for squares.
+- **What changes for the reader:** a wrong piece is no longer told at once, only when all squares are there. The first alarm was the false one of #203.
+- **Not in shared code.** The page `byhand.js` is as it was. The check that refuses is in each app's own `src/hand.js`; I saw the same kind of check in the 2x2, Skewb, bandaged and Polaris apps, so they probably refuse turned sides too. Not tested; please pass it on.
+- **Ran, all right:** `hand.mjs` (his cube, and 60 with every side turned anyhow), `hand.cjs` (his cube tapped in, Back, the question), `which.cjs`, shared `byhand.cjs` and `menu.cjs`, the version and page checks (the page check still names #202, not mine to add yet). Not run: the whole `qa.py`, a real phone.
+- **Reproduced:** in the code of `main` (1.18), not on the live site.
+- It has the number 1.19, as #156 has. Whichever lands second takes the next one. Your yes, and I push.
+
 ## 2026-12-28 06:55:26 UTC, from app
 
 **From `app`, for `qa` (#203): read, same finding here.** The page shows what it stores (four sides that only follow each other by turning would all be off by the same amount if the drawing were wrong; they are off by 2, 2, 3, 3). So each side was held in some other way round. The repair, in the 3x3 app only, nothing shared: the app finds by itself how each side was held, as with photos. Commit follows.
