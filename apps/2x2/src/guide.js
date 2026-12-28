@@ -34,14 +34,14 @@ export const SAY = {
   yellowUp: 'Turn the whole cube over, x2: yellow comes to the top.',
   // step 1a: the first corner
   any: 'Any corner with white can be the first one.',
-  take: { 1: 'We take this one: pink.', 2: 'We start with these two, because they fit already: pink.', 3: 'We start with these three, because they fit already: pink.' },
+  take: { 1: 'We take this one, highlighted in pink.', 2: 'We start with these two, highlighted in pink, because they fit already.', 3: 'We start with these three, highlighted in pink, because they fit already.' },
   here: 'White on top, and the corner at the front, on the left. It is done, without a turn.',
   hereRow: 'White on top, and the first of them at the front, on the left.',
   fit: 'The two in front fit: they have the same colour there.',
   // step 1b: the next corner
   which: colour => `The corner that is done has ${colour} in front. The next one is the other corner with white and ${colour}.`,
-  now: (piece, names) => `Now the ${list(names)} corner: pink.`,
-  place: 'Its place is at the top, in front, on the right: cyan.',
+  now: (piece, names) => `Now the ${list(names)} corner, highlighted in pink.`,
+  place: 'Its place, highlighted in cyan, is at the top, in front, on the right.',
   fits: 'It is there already: white on top, and the two front stickers match.',
   pass: 'It goes to the left, and the next one comes beside it.',
   good: 'Good, it is in its place.',
@@ -64,14 +64,14 @@ export const SAY = {
   sameTwo: 'The same two colours: it is in its place.',
   notSame: 'Not the same two colours: it is not in its place.',
   others4: 'We look at the others like that too.',
-  count: { 0: 'No corner is in its place: turn on.', beside: 'Two corners are in their places, side by side: pink. The other two are swapped.', across: 'Two corners are in their places, across from each other: pink. The other two are swapped.' },
+  count: { 0: 'No corner is in its place: turn on.', beside: 'The two corners highlighted in pink are in their places, side by side, and the other two are swapped.', across: 'The two corners highlighted in pink are in their places, across from each other, and the other two are swapped.' },
   turnOn: 'One corner is in its place. We need two side by side, so turn on.',      // Advanced
   none1: 'No corner is in its place.', untilOne: 'Turn the top until a corner is in its place.',      // the beginner's way: one corner first (#197)
   one: 'We need only one corner in its place.',      // then `take`
   stays: 'It must be at the front, on the right. There it stays.',
   noTurnYet: "From now on, until Step 3, don't turn the whole cube.",
   others: 'Now count the other three.', othersAgain: 'Count the other three again.',
-  rest: { 0: 'None of them is in its place.', 1: 'Only one of them is in its place: pink. The other two are swapped.' },
+  rest: { 0: 'None of them is in its place.', 1: 'Only the one highlighted in pink is in its place, and the other two are swapped.' },
   round: 'The moves take the other three corners one place further.',
   parity: 'This is called parity.', parityWhy: 'A 3x3 never shows it alone: there, edges are swapped too.',      // (#187)
   atLeft: "It doesn't matter which corner is in its place: the moves swap the two on the left.",

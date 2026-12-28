@@ -37,7 +37,7 @@ ROWS = {
     "2x2": [
         ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("work", "#202, the flashing outline.", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
+        ("wait", "#202 is live (2x2 1.13).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
@@ -145,7 +145,7 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
-    ("Review the apps", "New versions: 3x3 1.23, 2x2 1.12, Polaris 1.3, Skewb 1.17, bandaged 2.20.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.23, 2x2 1.13, Polaris 1.3, Skewb 1.17, bandaged 2.20.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue: one notification, four questions, one task, and two waiting for your answer", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]

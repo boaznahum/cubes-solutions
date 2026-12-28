@@ -126,6 +126,17 @@ export class Drawing {
     return true;
   }
 
+  /** The outlines of this colour flash, softly, until over() says that the sentence is done; then they stand still again. While held() they wait (#202). */
+  async glow(cube, marks, colour, over, held) {
+    const run = ++this.run; let ms = 0, t = performance.now();
+    while (!over()) {
+      const now = performance.now(); if (!held()) ms += now - t; t = now;
+      const alpha = .58 + .42 * Math.cos(ms / PACE.flashNamed * 2 * Math.PI); this.show(cube, marks.map(m => (m.colour === colour ? { ...m, alpha } : m)));
+      await new Promise(r => setTimeout(r, 30)); if (run !== this.run) return false;
+    }
+    this.show(cube, marks); return true;
+  }
+
   /** Plays moves one after the other from `cube`; the marks go with their tiles. Resolves true when it reached the end. */
   async play(cube, moves, marks = []) {
     const run = ++this.run;
