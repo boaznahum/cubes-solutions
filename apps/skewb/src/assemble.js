@@ -55,11 +55,12 @@ export function together(d, centre, cap = 1e6) {
   // every order and way round, the first photo stays in front: how much its corners bend at least, whatever goes where. Too much already with some of the faces: the rest isn't tried
   const own = d.flatMap(p => p.map(q => Math.min(...CS.map(c => q[c])))), plain = own.reduce((s, v, i) => s + (i % 5 ? v : 0), 0), tries = [], put = [], used = [], order = [...'FURLDB'].map(f => FACES.indexOf(f));
   const look = ([f, k]) => { const [p, w] = put[f]; return p * 5 + 1 + (k + w) % 4; }, corners = () => spots.map(s => s.map(look)), ready = order.map((f, n) => spots.filter(s => s.some(x => x[0] === f) && s.every(x => order.indexOf(x[0]) <= n)));
+  const ways = d.map(p => TURNS.filter(w => !TURNS.slice(0, w).some(v => TURNS.every(k => CS.every(c => p[1 + (k + w) % 4][c] === p[1 + (k + v) % 4][c])))));      // a side that looks the same another way round, a finished one say, is tried once (squares entered by hand; in photos no two are quite the same)
   const go = (n, bend) => {
     if (n === 6) { tries.push([plain + bend, put.map(x => x.slice())]); return; }
     for (let p = n ? 1 : 0; p < (n ? 6 : 1); p++) if (!used[p]) {
       used[p] = true;
-      for (const w of n ? TURNS : [0]) { put[order[n]] = [p, w]; let b = bend; for (const s of ready[n]) { const a = s.map(look); b += cheapest(a) - own[a[0]] - own[a[1]] - own[a[2]]; } if (b <= cap + NEAR) go(n + 1, b); }
+      for (const w of n ? ways[p] : [0]) { put[order[n]] = [p, w]; let b = bend; for (const s of ready[n]) { const a = s.map(look); b += cheapest(a) - own[a[0]] - own[a[1]] - own[a[2]]; } if (b <= cap + NEAR) go(n + 1, b); }
       used[p] = false;
     }
   };
