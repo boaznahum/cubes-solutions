@@ -107,24 +107,27 @@ def draw(run):
 
 def main():
     command, *args = sys.argv[1:] or ["draw"]
+    load = lambda: json.loads(STORE.read_text()) if STORE.exists() else {}
+    runs = load()                                  # one for each tree in work, by its cube (or "all")
+    if "kind" in runs:                             # a file of the older form: one tree only
+        runs = {}
     if command in ("up", "down"):
-        members = members_of(command, args[0], roles())
-        run = {"kind": command, "members": members, "start": int(time.time()), "got": [], "note": {}}
-        STORE.write_text(json.dumps(run))
-    run = json.loads(STORE.read_text())
-    if command == "got":
-        run["got"] += args
-    if command == "note":
-        run["note"][args[0]] = " ".join(args[1:])
-    if command in ("got", "note"):
-        STORE.write_text(json.dumps(run))
-    tree = draw(run)
+        runs[args[0]] = {"kind": command, "members": members_of(command, args[0], roles()),
+                         "start": int(time.time()), "got": [], "note": {}}
+    for run in runs.values():
+        if command == "got":
+            run["got"] += args
+        if command == "note" and args[0] in run["members"]:
+            run["note"][args[0]] = " ".join(args[1:])
+    if command in ("up", "down", "got", "note"):
+        STORE.write_text(json.dumps(runs))
+    drawn = lambda rs: "\n\n".join(f"{'start' if r['kind'] == 'up' else 'shut-down'}: {w}\n{draw(r)}" for w, r in rs.items())
+    tree = drawn(runs)
     if command == "wait":
         first = tree
         while tree == first:
             time.sleep(60)
-            run = json.loads(STORE.read_text())
-            tree = draw(run)
+            tree = drawn(load())
     print(f"{datetime.now(timezone.utc):%H:%M} UTC\n{tree}")
 
 
