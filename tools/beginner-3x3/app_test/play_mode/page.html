@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play mode for the cube apps</title>
+<meta name="claude:search" content="A design suggestion for a play mode in the cube apps: one switch, Auto, and the whole solution plays by itself. It has a working trial of the phone screen, a diagram of the screen's states, the row of buttons in each state, and four choices to make. Light, with pictures of the drawn cube.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fcfbf7,#14150f);--fg:light-dark(#1d1d19,#f1f0ea);--soft:light-dark(#686861,#a9a89f);--line:light-dark(#dfddd3,#3a3b33);--card:light-dark(#fff,#20211b);--accent:light-dark(#2b6cd9,#79a9ff);--on:light-dark(#fff,#10131a);--grey:light-dark(#e4e1d8,#33342d);--band:light-dark(#e9f0fc,#19212f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:28px max(16px,calc((100vw - 1040px)/2))}
+.band{background:var(--band)}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.08;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.15;margin:0 0 10px}h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:66ch}ul{padding-inline-start:20px;margin:0 0 12px;max-width:66ch}li{margin:5px 0}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.try{display:grid;gap:22px;align-items:start}
+.phone{width:100%;max-width:390px;border:1px solid var(--line);border-radius:18px;background:light-dark(#fcfbf7,#fcfbf7);color:#1d1d19;color-scheme:light;padding:12px 14px 10px;--line:#dfddd3;--card:#fff;--fg:#1d1d19;--soft:#686861;--accent:#2b6cd9;--on:#fff;--grey:#e4e1d8;margin-inline:auto}
+.top{display:flex;gap:8px}.top b{flex:1;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-weight:400;height:42px}.top i{flex:1;display:grid;place-items:center;font-style:normal;font-size:15px;background:var(--card)}.top i:first-child{background:#1d1d19;color:#fff}
+#voice{width:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);display:grid;place-items:center;padding:0}
+#where{color:var(--soft);font-size:14px;margin:8px 0 0;height:21px;white-space:nowrap;overflow:hidden}#title{text-align:center;font-weight:700;font-size:26px;line-height:34px;height:34px;margin:0}#say{height:66px;overflow:hidden;font-size:16px;line-height:22px;margin:6px 0 0;display:flex;align-items:center}
+.box{position:relative}.box img{display:block;width:100%;aspect-ratio:716/646}
+.auto{position:absolute;inset-inline-end:0;bottom:0;width:64px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);display:grid;place-items:center;align-content:center;gap:3px;padding:0;font-size:13px;line-height:1.1;color:var(--fg)}
+.auto s{display:block;width:30px;height:16px;border-radius:8px;background:#85857d;position:relative}.auto s::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:2px;inset-inline-start:2px}
+.auto[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}.auto[aria-pressed=true] s{background:color-mix(in srgb,var(--on) 45%,transparent)}.auto[aria-pressed=true] s::after{inset-inline-start:16px}
+.auto:disabled{opacity:.4;cursor:default}
+.bar{display:flex;gap:5px;margin-top:6px}.bar button{height:50px;width:clamp(40px,12vw,46px);flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);padding:0;display:grid;place-items:center}.bar .n{flex:1;width:auto;font-weight:600}
+.bar svg,#voice svg{width:24px;fill:currentColor}.bar .l svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bar .main{background:var(--accent);border-color:var(--accent);color:var(--on)}.bar .quiet{border-color:var(--accent);color:var(--accent)}.bar .ff{border-color:var(--accent);color:var(--accent)}.bar .ff.on{background:var(--accent);color:var(--on)}
+.bar button:disabled{cursor:default}.bar button:disabled>*{opacity:.3}.bar .n:disabled{background:var(--grey);border-color:var(--grey)}.bar .n:disabled>*{opacity:.55}
+#now{font-weight:600;margin:10px auto 0;text-align:center;max-width:390px;min-height:24px}
+.strip{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:8px 28px}.strip p{margin:0}.strip .set{max-width:390px;width:100%;display:grid;gap:6px;pointer-events:none}.strip .set .auto{position:static;justify-self:end}
+.pics{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}.pics figure{margin:0;flex:none;width:220px}.pics img{width:100%;border:1px solid var(--line);border-radius:12px;display:block}figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+#map{display:block;width:100%;max-width:460px;margin:6px auto}#map rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}#map .a{stroke:var(--accent)}#map .now{fill:var(--accent);stroke:var(--accent)}#map .now+text{fill:var(--on)}#map text{fill:var(--fg);font:600 14px Inter,system-ui,sans-serif;text-anchor:middle}#map .t{font-weight:400;font-size:12.5px;fill:var(--soft)}#map .h{font-size:15px}#map path{fill:none;stroke:var(--soft);stroke-width:1.6;marker-end:url(#tip)}#map .both{marker-start:url(#tip)}
+dl{margin:0;max-width:820px}dt{font-weight:600;border-top:1px solid var(--line);padding-top:10px}dd{margin:0 0 10px}
+.q{border-top:1px solid var(--line);padding:16px 0}.q h3{margin:0 0 4px}.q p{margin:0 0 4px}
+.bars{display:grid;gap:8px;max-width:620px;margin:12px 0}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}.bars u{grid-column:1/-1;height:12px;background:var(--accent);border-radius:3px;text-decoration:none}
+@media(min-width:820px){.try{grid-template-columns:390px 1fr;gap:48px}.strip{grid-template-columns:1fr 390px;align-items:center}.split{display:grid;grid-template-columns:460px 1fr;gap:48px;align-items:center}}
+</style></head><body>
+<header class="band">
+<div class="try">
+<div><div class="phone" id="phone">
+<div class="top"><b><i>Beginner</i><i>Advanced</i></b><button id="voice" type="button" aria-label="Voice"></button></div>
+<p id="where"></p><p id="title"></p><p id="say"></p>
+<div class="box"><img id="cube" alt="The cube of this page"><button class="auto" id="auto" type="button" aria-label="Auto: go on without Next" aria-pressed="false"><s></s>Auto</button></div>
+<div class="bar" id="bar"></div></div>
+<p id="now" aria-live="polite"></p></div>
+<div><h1>One switch, and the solution plays by itself</h1>
+<p>A suggestion for all five cube apps. Nothing is built yet.</p>
+<p><b>Try it here:</b> tap <b>Auto</b>, below the cube on the right. The app then goes on without Next, to the solved cube. Tap Auto again and it is as today.</p>
+<ul><li>All buttons stay in their place; only the switch is new.</li><li>Pause holds it, and "Go on" plays on.</li><li>Next, &gt;&gt; and the others still work. The solution then plays on from there.</li></ul>
+<p>This trial has 7 pages of step 1, the start of step 2 and the solved cube. It has no sound; the speaker only shows how the buttons change.</p></div>
+</div></header>
+
+<section><h2>Why it helps</h2>
+<p>A whole solution in "Beginner" has about 111 pages that wait for Next: 111 taps. In "Advanced" about 30.</p>
+<p>In Auto such a page ends with a short break. Its length decides how long the film is (3x3, with the voice, the middle one of 30 scrambled cubes):</p>
+<div class="bars" id="bars"></div></section>
+
+<section class="band"><div class="split">
+<div><h2>The states of the screen</h2><svg id="map" viewBox="0 0 400 440" role="img" aria-label="Diagram: three regular states on the left, the same three with Auto on the right, and the end below"></svg></div>
+<div><p>Left is the app of today. Right is the same with Auto on. The blue box is where the trial above stands now.</p>
+<ul><li><b>"On" and "off"</b> are the switch. It works in every state, and the page isn't begun again.</li><li><b>Turned on while the page waits:</b> the next page comes at once. While it is paused: it goes on.</li><li><b>Turned off in the middle:</b> this page plays to its end, then it waits for Next.</li><li><b>In the break</b> Pause works too.</li></ul></div></div></section>
+
+<section><h2>The buttons in each state</h2><p>Grey: it can't be tapped.</p><div id="strips"></div>
+<h3>What each button does while Auto is on</h3>
+<dl><dt>Back, and to the start of the step</dt><dd>As today, then it plays on from there.</dd><dt>Pause</dt><dd>Holds everything, also the break. Then it says "Go on".</dd><dt>Next</dt><dd>Not needed, so it is only an outline and doesn't blink. A tap shows the turns that are left, without the talk, then the next page. In the break it goes on at once.</dd><dt>&gt;&gt;</dt><dd>Fast to the next part, then at normal speed again.</dd><dt>To the next step</dt><dd>"Your cube must look like this now." stays for 3 seconds, then it plays on.</dd></dl></section>
+
+<section class="band"><h2>What ends Auto, and what doesn't</h2>
+<ul><li><b>Ends it:</b> the switch, the solved cube, "I'm lost", "Start again", "New cube", and a reload.</li><li><b>Only holds it:</b> Pause, the open menu, and a phone that is locked or shows another app. After the menu it goes on by itself; after the lock only with a tap on "Go on".</li><li><b>Changes nothing:</b> the voice, the language, Beginner or Advanced, Slow or Fast.</li></ul>
+<p><b>The screen must stay on</b> while it plays, because nobody taps. Phones can do that for a page, but it has to be tried on a real iPhone.</p></section>
+
+<section><h2>Where the switch is</h2>
+<p>In the corner under the cube, across from Slow, Normal, Fast. I put it into all five apps for a test, on four screens and in Hebrew: it covers nothing, and the cube stays as big as it is.</p>
+<div class="pics" id="pics"></div>
+<h3>Two other places, not as good</h3>
+<ul><li><b>A seventh button in the row:</b> on a small phone all of them would be too narrow, about 38 points instead of 44.</li><li><b>At the top, beside the speaker:</b> on a small phone "Advanced" has no room then, and it is far from the thumb.</li></ul></section>
+
+<section class="band"><h2>Your choices, Boaz</h2>
+<div class="q"><h3>1. Do Next, &gt;&gt; and "next step" end Auto?</h3><p><b>Suggestion: no.</b> Only the switch does, as a music player plays on after you skip a song.</p><p>The other way: a tap on one of them goes back to the regular mode.</p></div>
+<div class="q"><h3>2. How long is the break?</h3><p><b>Suggestion: 1.5 seconds, and one more for each turn,</b> at most 6. So a reader with the cube in hand can nearly keep up, and has Pause.</p><p>The other way: always 1.5 seconds, only for watching. Try both: <button class="pick" type="button" id="gapA">longer</button> <button class="pick" type="button" id="gapB">short</button></p></div>
+<div class="q"><h3>3. Does Next work in Auto while the app talks?</h3><p><b>Suggestion: yes.</b> Today, with the voice on, it is grey while the app talks. In Auto it would go grey and back on every page.</p></div>
+<div class="q"><h3>4. Which word?</h3><p><b>Suggestion: "Auto", אוטומטי.</b> The other way: "Play all", נגן הכול. But beside Pause that looks like a second play button.</p></div>
+<p>An answer like "all as suggested" or "1 yes, the rest as suggested" is enough.</p></section>
+<style>.pick{border:1px solid var(--accent);background:var(--card);border-radius:10px;min-height:44px;padding:0 16px;margin:4px 2px}.pick[aria-pressed=true]{background:var(--accent);color:var(--on)}</style>
+<script>{
+const IMG=/*IMAGES*/{}, PLACES=/*PLACES*/[];
+const $=i=>document.getElementById(i), svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const D={first:'M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z',back:'M15 5l-7 7 7 7',Pause:'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z','Go on':'M7 4.5v15l12-7.5z',Repeat:'M12 5V1.8L7 6l5 4.2V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5z',fast:'M5 5l7 7-7 7M13 5l7 7-7 7',skip:'M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z'};
+const one='Step 1 of 6: White cross · 1 of 4 done',edge='White-blue edge';
+// part: a new part begins here (where >> stops); step: 1, 2, the end
+const P=[
+ {n:1,where:one,title:'White cross',say:['The goal: a white cross on top, and each white edge also fits the centre below it.',"Grey pieces don't matter yet.",'One white edge is in its place already.'],turns:0,part:1,step:1},
+ {n:2,where:one,title:edge,say:['Now the white and blue edge, highlighted in pink.','Its place, highlighted in cyan, is at the top, in front.'],turns:0,part:1,step:1},
+ {n:3,where:one,title:edge,say:["Turn the whole cube the other way, y': the left face comes to the front."],turns:1,step:1},
+ {n:4,where:one,title:'U2',say:['White faces the front.','We turn the top, so that its place comes to it.','U2.'],turns:1,step:1},
+ {n:5,where:one,title:"L'",say:['Now the edge goes up into its place.',"L'."],turns:1,step:1},
+ {n:6,where:one,title:'U2',say:['We turn the top back. The other white edge comes home.','U2.'],turns:1,step:1},
+ {n:7,where:one,title:edge,say:['Turn the whole cube, y: like U, so the right face comes to the front.'],turns:1,step:1},
+ {n:'step2',where:'Step 2 of 6: White corners · 0 of 4 done',title:'White corners',say:['Your cube must look like this now.','Step 2: the white corners.'],turns:0,part:1,step:2},
+ {n:'solved',where:'Solved!',title:'Solved!',say:['The cube is solved. Well done!'],turns:0,part:1,step:3,end:1}];
+let at=1,act=0,left=0,phase='run',auto=false,paused=false,voice=true,rush=false,leaving=false,longer=true,lastFirst=0;
+const p=()=>P[at],acts=()=>[...p().say.map(t=>({t})),...(p().turns?[{turn:1}]:[])],over=()=>phase==='over',shown=n=>act>=acts().length;
+const time=a=>a.turn?1300:Math.min(5000,900+a.t.length*45);
+function go(i,o={}){at=Math.max(0,Math.min(P.length-1,i));act=0;phase='run';paused=false;leaving=false;rush=!!o.rush;left=o.hold?3000:time(acts()[0]);draw()}
+function end(){phase='over';rush=leaving=false;if(p().end)auto=false;else if(auto)left=longer?Math.min(6000,1500+1000*p().turns):1500;draw()}
+function tick(){
+ if(paused||(over()&&!auto))return;left-=50*(rush?3:1);if(left>0)return;
+ if(over())return go(at+1);
+ act++;const l=acts();while((rush||leaving)&&act<l.length&&!l[act].turn)act++;
+ if(act<l.length){left=time(l[act]);return draw()}
+ if(rush&&!p().end)return go(at+1,{rush:!P[at+1].part});
+ if(leaving&&!p().end)return go(at+1);
+ end()}
+const state=()=>p().end&&over()?'end':(auto?'a':'r')+(paused?'Paused':over()?'Wait':'Run');
+const NAME={rRun:'Regular: talks and turns',rWait:'Regular: waits for Next',rPaused:'Regular: paused',aRun:'Auto: talks and turns',aWait:'Auto: short break, then the next page',aPaused:'Auto: paused',end:'The end'};
+/** The six buttons in a state: [disabled, class, symbol or word] */
+function bar(s,o={}){const a=s[0]==='a',e=s==='end',run=s==='rRun',mid=s.endsWith('Paused')?'Go on':s==='rWait'||e?'Repeat':'Pause',off=e||run&&(o.voice??true),b=(id,label,cls,dis,inner)=>`<button type="button" data-b="${id}" aria-label="${label}" class="${cls}" ${dis?'disabled':''}>${inner}</button>`;
+ return b('first','To the start of the step','',o.start,svg(D.first))+b('back','Back','l',o.start,svg(D.back))+b('pause',mid,'',false,svg(D[mid]))+b('next','Next','n '+(off?'':a?'quiet':'main'),off,'<span>Next</span>')+b('fast','Fast forward','l ff '+(o.rush?'on':''),e,svg(D.fast))+b('skip','To the next step','',e,svg(D.skip))}
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="',src=(n,b)=>IMG[n+(b?'b':'a')];
+let was='';
+function draw(){const s=state(),a=acts()[act],turned=over()||a?.turn&&left<700;
+ $('where').textContent=p().where;$('title').textContent=p().title;if(a?.t&&!rush&&!leaving)$('say').textContent=a.t;if(rush||leaving)$('say').textContent='';const pic=src(p().n,turned||p().n===1&&act>1);if($('cube').getAttribute('src')!==pic)$('cube').src=pic;
+ const key=[s,voice,rush,at===0].join();if(key!==was){was=key;const f=document.activeElement?.dataset?.b;$('bar').innerHTML=bar(s,{voice,rush,start:at===0});if(f)$('bar').querySelector(`[data-b=${f}]`)?.focus();$('now').textContent=rush?NAME[s]+', fast':NAME[s];
+  document.querySelectorAll('#map [data-s]').forEach(r=>r.classList.toggle('now',r.dataset.s===s))}
+ $('auto').setAttribute('aria-pressed',auto);$('auto').disabled=s==='end';$('voice').innerHTML=SPK+(voice?'M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2':'M15.8 9.4l5.2 5.2M21 9.4l-5.2 5.2')+'"/></svg>';$('voice').setAttribute('aria-pressed',voice);
+ $('gapA').setAttribute('aria-pressed',longer);$('gapB').setAttribute('aria-pressed',!longer)}
+const stepStart=i=>{while(i&&P[i-1].step===P[i].step)i--;return i},DO={
+ back(){go(at-1)},first(){const s=stepStart(at),t=Date.now();go(s===at&&act===0||t-lastFirst<2000?stepStart(Math.max(0,s-1)):s);lastFirst=t},
+ pause(){if(paused){paused=false;draw()}else if(over()&&!auto)go(at);else{paused=true;draw()}},
+ next(){if(p().end)return;if(over()||leaving||!acts().slice(act).some(a=>a.turn))return go(at+1);paused=false;leaving=true;if(!acts()[act].turn){act=acts().length-1;left=1300}draw()},
+ fast(){if(over())return go(at+1,{rush:!P[at+1].part});paused=false;rush=true;draw()},
+ skip(){const i=P.findIndex((x,k)=>k>at&&x.step>p().step);if(i>0)go(i,{hold:auto})}};
+$('bar').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)DO[b.dataset.b]()};
+$('auto').onclick=()=>{auto=!auto;if(auto){if(paused){paused=false}if(over())return go(at+1)}draw()};
+$('voice').onclick=()=>{voice=!voice;draw()};$('gapA').onclick=()=>{longer=true;draw()};$('gapB').onclick=()=>{longer=false;draw()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&!(over()&&!auto)){paused=true;draw()}});
+// the diagram
+const box=(s,x,y,l,l2,a)=>`<rect data-s="${s}" class="${a?'a':''}" x="${x}" y="${y}" width="150" height="56" rx="10"/><text x="${x+75}" y="${y+(l2?24:33)}">${l}${l2?`<tspan x="${x+75}" dy="18" >${l2}</tspan>`:''}</text>`,t=(x,y,w)=>`<text class="t" x="${x}" y="${y}">${w}</text>`,col=(x,k,a)=>box(k+'Paused',x,40,'Paused','',a)+box(k+'Run',x,160,'Talks and turns','',a)+box(k+'Wait',x,280,a?'Short break':'Waits for Next','',a)
+ +`<path d="M${x+45} 158V100"/><path d="M${x+105} 98V156"/><path d="M${x+45} 218V276"/><path d="M${x+105} 278V220"/>`+t(x+20,133,'Pause')+t(x+130,133,'Go on')+t(x+15,245,'page')+t(x+15,260,'over')+t(x+132,245,a?'by':'Next')+(a?t(x+132,260,'itself'):'');
+$('map').innerHTML='<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:var(--soft);stroke:none;marker:none"/></marker></defs>'+`<text class="h" x="83" y="24">Regular</text><text class="h" x="317" y="24">Auto</text>`+col(8,'r')+col(242,'a',1)+`<path class="both" d="M162 188H238"/><path d="M238 58H162"/><path d="M238 318H162"/><path d="M160 88L240 164"/><path d="M160 288L240 212"/>`+t(200,180,'on, off')+t(200,50,'off')+t(200,336,'off')+t(214,112,'on')+t(214,272,'on')+box('end',125,378,'The end','')+`<path d="M83 338V406H121"/><path d="M317 338V406H279"/>`+t(48,372,'last page')+t(352,372,'last page');
+$('strips').innerHTML=[['rRun','With the voice, Next is grey. Without the voice it can be tapped.'],['rWait','Next calls the reader.'],['rPaused','"Go on" in place of Pause.'],['aRun','The switch is blue. Next is only an outline.'],['aWait','Looks the same, so nothing flickers from page to page.'],['aPaused','"Go on" plays on in Auto.'],['end','Auto is off again.']].map(([s,w])=>`<div class="strip"><p><b>${NAME[s]}</b><br>${w}</p><div class="set" aria-hidden="true" inert><button class="auto" type="button" aria-pressed="${s[0]==='a'}" ${s==='end'?'disabled':''}><s></s>Auto</button><div class="bar">${bar(s)}</div></div></div>`).join('');
+$('bars').innerHTML=[['Beginner, longer break (suggested)',17.5],['Beginner, short break',15.1],['Advanced, longer break (suggested)',11.1],['Advanced, short break',9.8]].map(([w,m])=>`<div><span>${w}</span><b>${m} minutes</b><u style="width:${m/17.5*100}%"></u></div>`).join('');
+$('pics').innerHTML=PLACES.map(([w,s])=>`<figure><img src="${s}" alt="${w} app with the switch"><figcaption>${w}</figcaption></figure>`).join('');
+go(1);setInterval(tick,50);
+}</script></body></html>
