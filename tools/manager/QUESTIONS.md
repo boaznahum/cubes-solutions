@@ -20,7 +20,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-*Question.* **[All apps]** (28 December, 19:38 UTC) The shared drawing (#140) has four greens; Polaris stopped at 23 of 55 tests, no fault found. Cube infra is running the Polaris tests itself. May it go live on that, without a Polaris QA? Until it is live, the other apps hold their updates.
+*Question.* **[All apps]** (28 December, 19:38 UTC) The shared drawing (#140) has four greens; Polaris stopped at 23 of 55 tests, no fault found. Cube infra is running the Polaris tests itself. May it go live on that, without a Polaris QA? Until it is live, the other apps hold their updates. At 19:54 its own run had 19 passed, 2 failed (one on the flashing outline, being looked into), 41 not run; done about 21:00.
 
 Answered: (3x3 videos, #110, 28 December, Boaz: "the videois beatiful": the full GAN video, English, is good; to the 3x3 QA. No upload was ordered.)
 Answered: (2x2 videos, 28 December, Boaz: "Films good but I think the wrong alg is used I'm going to discuss with the app and video sessions". Nothing to YouTube until that talk is over. Decided in the 2x2 app chat, 17:57 UTC: moves stay, parity is one case; guide, app, video say so, part 3 is recorded again.)
