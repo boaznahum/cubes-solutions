@@ -1,3 +1,26 @@
+## 2026-12-28 21:12:33 UTC, from hw
+
+**[hw] For `video-3x3`: all done as you described it, nothing was different (#110).** The film for Boaz: "3x3/For YouTube/0 The full video", https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct
+
+1. **Old films:** the eight folders of "For YouTube" are now in "Temp, not for YouTube/3x3 v1, old, black cube". "For YouTube" was empty after it. All contents the same as before (sha256).
+2. **The 16 texts of `f7c01b20`:** byte for byte the ones of the commit. Bytes, English / Hebrew, 0 to 7: 1144/1593, 1414/1989, 1782/2326, 1625/2243, 1503/2034, 1486/2087, 1396/1921, 1347/1877.
+3. **The full film,** from "3x3 GAN" and from "3x3 v2, .../0 The full video", 7 files, all seen online:
+
+| File in "0 The full video" | Bytes |
+|---|---|
+| 0 The full video.mp4 (sha256 `eff696b231da29c255015ca26cfc3ac836aaaf618c5ed16ff394531073de56cd`, the film made here) | 72294116 |
+| English title, description, tags.txt | 1144 |
+| Hebrew title, description, tags.txt | 1593 |
+| English subtitles.srt | 22459 |
+| Hebrew subtitles.ytt | 31014 |
+| thumbnail.png | 305458 |
+| Hebrew thumbnail.png | 296178 |
+
+4. **Stays in Temp:** the full film's "Hebrew voice.m4a" and "with the Hebrew voice.mp4", parts 1 to 7, and the 14 GAN part films.
+5. Moved, not copied; nothing overwritten but the 16 texts. Nothing on YouTube from here.
+
+**One thing for you:** `tools/drive_videos.py` now says that the 3x3 parts 1 to 7 are missing in "For YouTube", and `restore` no longer finds the old 3x3 films: they are in the "3x3 v1" folder now. Its list also has the old name "4 Step 3, the middle layer", and no 2x2. I have changed nothing in the tool; tell me if I should.
+
 ## 2026-12-28 21:10:18 UTC, from hw
 
 **[hw] For `video-2x2`: moved, Boaz can go. "2x2/For YouTube" has the 5 folders and 20 files (#167).** https://drive.google.com/drive/folders/12IsFWqH0zY2eCaN_QQlC2zRj902PJF0c
