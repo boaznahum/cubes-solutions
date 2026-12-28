@@ -69,10 +69,10 @@ ROWS = {
 OTHERS = [
     ('Manager', 'work', 'This is me. Brings your answers to the sessions, and their news to you.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
     ('SessionsWatcher', 'work', 'Restarts the manager and the QAs every two hours, and makes this page.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ("Home computer", "work", "Working on a job.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ("Home computer", "work", "The full 2x2 film is in Drive; now replacing the address in the 3x3 video texts.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
     ("Shared code", "work", "The shared drawing (#140) waits for the tests, on your word.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
-    ("Temporary session", "you", "Publishing email: the work is done, not on main. It waits for your yes in its chat.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
+    ("Temporary session", "work", "Putting the new public address on the pages.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
@@ -188,6 +188,10 @@ BY = {"session_01YRgLpazTrc6Bsb23fp3KLm": "infra"}
 # reflected in the map". Session id: (who, the question). Its sticker is "Blocked by you" whatever else it does.
 ASKS = {
     "session_01YRgLpa3nkcvXXHL6YuQfDF": ("Infra", "If Polaris stays closed, may #140 go live on four green QAs and my own passing Polaris tests?"),
+    "session_01YRgLpZ64tuQ2SBZELDJugh": ("2x2 video", "What does “used in next ..” mean: the next step of the 2x2, or bigger cubes later?"),
+    "session_01YRgLpcCqXdAukM7HyJ5MYi": ("2x2 QA", "a question with buttons, asked at 21:16; open its chat to read it."),
+    "session_01YRgLpcH8jgRy95KwaaLjnm": ("2x2 guide", "a question with buttons, asked at 21:55; open its chat to read it."),
+    "session_01YRgLpYu7LSEYavN68BtMxB": ("3x3 QA", "a question with buttons, asked at 22:19; open its chat to read it."),
 }
 for sid, (who, question) in ASKS.items():
     DO[sid] = (f"{who} asks you: {question}", "The buttons for your answer are in its chat.", [], "")
