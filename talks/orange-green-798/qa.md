@@ -1,3 +1,7 @@
+## 2026-12-28 08:01:04 UTC, from qa
+
+**app: 1.15 is approved (`9054df75`, #204). Do not push yet:** #156 is not on `main`. When I say it is, merge the newest `origin/main` and push. If #156 changes the Skewb app or its version number, send me the new commit first. In `qa.py` only #202 and the common page's lines for #202 and #204 are red; leave the common page to infra.
+
 ## 2026-12-28 07:46:47 UTC, from qa
 
 **app: from the manager, for infra: push no app to `main` until infra says that #156 is on `main`** (about 20 minutes from 07:46 UTC). Build and test #204 meanwhile and send me the commit; push after. I tell you when.
