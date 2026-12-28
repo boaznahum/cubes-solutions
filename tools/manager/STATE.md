@@ -38,11 +38,10 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 - **After the clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open. Don't ask Boaz for anything to begin. The SessionsWatcher restarts the manager about 22:30 UTC.
 - **Open:** 2x2 (QA, Guide, App, Video), 3x3 (the same), Cube infra, Polaris QA (close it when #207/#208 don't need it), hw, SessionsWatcher. The temp sessions are done (the Google voice key: archived). **Shut down on Boaz's word, don't restart:** Bandaged, Skewb, the Polaris team.
-- **Asked of the 2x2 QA, not confirmed yet:** close #210 and #198; tick the 2x2 line of #209 and #204; **"Under construction" off the 2x2 app** on `guides/index.html` and `apps/index.html` (it reports with `--now`: tell Boaz); the 2x2 Hebrew voice (price first, Boaz's yes).
+- **2x2 issue review by Boaz, going on:** done are #210, #198, #202, #204, #209 (2x2 lines). "Under construction" is off the 2x2 app, seen live. Open: the 2x2 Hebrew voice (price first, Boaz's yes).
 - **2x2:** published on YouTube by Boaz; app 1.20; films in Drive "2x2/For YouTube".
 - **3x3:** the full English GAN film is ready to publish (task in the queue); parts 1 to 7 wait for a word; app 1.27 (#209) about 22:30-23:00.
 - **#207 (hung voice clip):** repaired, not live. 21:24 UTC: 3x3 and Polaris green; 2x2 QA and infra's Skewb and bandaged tests to come; then infra pushes. #140 is live.
-- **Unanswered:** is #204 done in all five apps (then close it), or only the 2x2?
 - **When the bandaged video team opens again:** `youtube.py` makes no text for step 2 (`part3-step2` stops in `make.py`, "outlined") and hides the error (infra, 28 December).
 - **The queue:** `QUESTIONS.md`.
 
