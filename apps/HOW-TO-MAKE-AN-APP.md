@@ -150,6 +150,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | yes | yes | yes | yes |
 | **The photos** | | | | | |
 | Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes | yes | yes | todo |
+| Each photo has a number, and beside it a trash icon that takes the photo away with one tap; every text names photos by number, "Photos 1 and 6", never "the red photos" (Boaz, 2026-12-28, #209) | #209 | #209 | #209 | yes | #209 |
 | "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes | yes | yes | todo |
 | Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes | yes | yes | todo |
 | Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Cubes that can't be solved are not offered; if the reader's own can't be, the page says so, and there is no "Yes, start". Also when there is no doubt about the photos (#65, #66, #67) | yes | yes | yes | yes | todo |
@@ -289,6 +290,10 @@ A line with a number happened to a reader or in a test; the others are to preven
 - [ ] A clip cut off, empty or too fast
 - [ ] The switch does nothing while the voice is still loading (#21)
 
+## The public address (Boaz, 2026-12-28)
+
+**The one in `tools/contact.py`,** and no other; it is typed there only, and `python3 tools/contact.py --write` copies it into the apps' menu. "About" in the menu asks for comments, fixes and ideas, with this address (`apps/shared/menu.js`, both languages); the page with all apps does too, says that the apps are safe, and "Is your cube not here? Write to me". All places: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+
 ## 1. What Boaz wants from an app
 
 - **No AI while it runs, and no server.** A plain web page on this site. Photos never leave the phone.
@@ -313,9 +318,9 @@ One job for each file, no build step, no library: plain ES modules that the brow
 | `photos.js` | one photo -> where the face is, its squares' colours: this cube's numbers for the shared reader (`apps/shared/net.js`) | the grid changes |
 | `assemble.js` | six faces, any order, any way round -> one cube, or a clear reason why not. The light and the colours: `apps/shared/light.js` | the pieces change |
 | `guide.js` | the solution -> steps. **Every sentence is in `SAY`** | new sentences, same shape |
-| `draw.js` | the drawn cube, the floating hidden faces, outlines that fade, flash and turn with their layer | the size changes |
+| `draw.js` | the drawn cube, the floating hidden faces, outlines that turn with their layer. How they fade and flash is shared: `apps/shared/drawing.js` | the size changes |
 | `voice.js` | how this cube's moves are spoken, for the list of clips. The voice itself is shared: `apps/shared/voice.js` | the moves |
-| `render.js`, `arrows.js` | the realistic cube (WebGL), the purple arrows | the size changes |
+| `render.js`, `arrows.js` | the shapes and the light of the realistic cube, and where the purple arrows lie. The canvas (WebGL) and how an arrow looks: `apps/shared/gl.js`, `arrow.js` | the size changes |
 | `words.js`, `he.js` | every text in the reader's language | new sentences |
 | `pace.js`, `version.js`, `notes.js` | all times (section 5), the version (section 8), what the menu says: the release notes and "about" | the same names |
 | `app.js` | the page: screens, buttons, the order of things in a step | much the same |
@@ -472,6 +477,8 @@ Every issue of every app is named on this page; the check says which one is miss
 | #202 | A sentence ended with the colour of the outline: "..., between the centres of its three colours: orange." Boaz: "very confusing. What is this orange?" | Say it plainly, "highlighted in pink", never a bare colour at the end. The outline that is named flashes until its sentence ends, then stands still; only that one, and not on a phone that is set to reduce motion. In the 3x3 app: `flashing` in `src/app.js`, `flash()` in `src/draw.js` |
 | #203 | "By hand" refused a right cube: each side was held some other way round than in the picture | Nobody has to hold a side as in the picture. Boaz: "the same logic as taking from images": while squares are missing only a simple check (a colour too often); then the squares go to the reader of the photos, which finds how each side was held and asks when more than one cube fits. Test with every side turned anyhow |
 | #204 | In "My cubes" Back was below all the cubes: with many of them the reader had to scroll to it | Back stands at the top, beside the heading, on every page with a list that can grow. A test with more cubes than the screen holds |
+| #209 | "The two red photos seem to show the same face": on a 2x2 Boaz looked for a red face. And to take a photo away the reader had to open it, where the iPhone began to drag the corners | Name a photo by its number, never by the colour of its frame. A photo keeps its number when another goes, and the photos don't change places. What the reader does often is one tap, on the thing itself |
+| #210 | On a phone 320 or 375 px wide "Is this your cube?" and "None of these" were a little longer than the screen | The pages before the guiding too belong in the test of the small screens, with real photos, in both languages |
 | #146 to #152, #160, #163 | The Skewb app: the whole, its stages, its real look, and its voice with its button | One issue for each stage; on the site since 1.4; the flag "Under construction" went away with 1.11, on Boaz's word (2026-12-27) |
 | #154 | The Polaris app: the whole | Part by part: the live cube first (0.1, 2026-12-27), "Under construction"; then the guide's steps, when Boaz has approved the guide; the flag went away with 1.0, on Boaz's word |
 | #166, #172 to #177 | The 2x2 app: the whole, and its six stages | A cube without centres: no photo says which face it is, and its light can't be found from the middles (`apps/2x2/PLAN.md`) |
