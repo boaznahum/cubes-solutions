@@ -1,15 +1,15 @@
-Saved 2026-12-28 19:05 UTC, commit f886d4fbf
+Saved 2026-12-28 19:42 UTC, commit 8231228a
 
-**In work: nothing.** No unfinished work, nothing missing on `main`.
+**In work: nothing.** No unfinished work, nothing missing on `main`. The session of 28 Dec, 19:14 UTC got no job: it only took the role and was shut down on Boaz's word.
 
-**Last job, done and live: #205** (28 Dec): the movement arrows of the Skewb guide are purple `#8f35e6` with a white edge `#ffffff`, as in the apps (Boaz, passed on by the manager and QA: "If the cube is idle, yes, do the arrows"). Changed: four `move-*.svg`, `sledge-steps.svg`, the three players (`anim.js`). The before→after arrows (`move_arrow`) stay blue. The cheat sheets didn't change. The QA said: add no new arrows. On main as 89173777 (own commit d946faa3). Looked at live at 390 px; not on a real phone.
+**Last job, done and live: #205** (28 Dec): the movement arrows of the Skewb guide are purple `#8f35e6` with a white edge `#ffffff`, as in the apps. Changed: four `move-*.svg`, `sledge-steps.svg`, the three players (`anim.js`). The before→after arrows (`move_arrow`) stay blue. The cheat sheets didn't change. The QA said: add no new arrows. On main as 89173777. Looked at live at 390 px; not on a real phone.
 
 **Waiting**
-- #205: Boaz's look (`live-check`). Only Boaz closes it.
+- Boaz's look (`live-check`): #205, #153, #133, #130. Only Boaz closes them.
 - The link to the app at the top of the guide (as in the other guides, #31): only when "Under construction" goes away, on the manager's word, through the QA. Boaz wants the link ("later we'll add a link to the application").
-- #113: small things as they come from the QA.
+- #113 (what is still missing) is closed; small things come from the QA. Nobody has solved a real Skewb from the page yet.
 
-**Next step:** none; wait for a job from skewb-qa. Look up its id first (`role.sh list skewb`): the QAs are restarted often.
+**Next step:** none; wait for a job from skewb-qa. Look up its id first (`role.sh list skewb`): the QAs are restarted often. The label of the issues is `skewb-guide`.
 
 **The pictures**
 - `guides/skewb/README.md`, "Realistic pictures". Run `tools/skewb/real3d_guide.py`, NOT `figures.py`: figures.py alone would put the old drawn pictures back.
