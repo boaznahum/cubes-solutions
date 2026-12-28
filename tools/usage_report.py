@@ -14,6 +14,7 @@ record on disk, so no number is typed again.
 
 Times without an offset are in --tz (default Asia/Jerusalem). "current" is the running 5-hour limit window.
 A session that began inside the window is counted by its own total; an older one, turn by turn.
+The turns of every session are read too: they are its wakes.
 """
 import argparse, contextlib, glob, html, io, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
@@ -150,7 +151,7 @@ def todo(state):
             continue
         if not s.get("asked"):
             out.append(f"get_session session_id={i}")
-        if k == "turns":
+        if not at_home(s):  # every session: its turns are the wakes
             page = next_page(pages.get(i, []), span[0])
             if page is not None:
                 extra = "".join(f" {a}={b}" for a, b in page.items())
@@ -185,6 +186,18 @@ def from_turns(pages, start, end):
                                    "cacheCreationInputTokens"), "costUSD"))
                 total = [total[0] + t, total[1] + c]
     return total
+
+
+def wakes(s, pages, start, end):
+    """(turns ended in the window, the same per hour of the session's time in it); None when not all was read."""
+    if next_page(pages, start) is not None:
+        return None
+    ids = {e["result"].get("uuid") or e["created_at"] for _, a in pages for e in a.get("data", [])
+           if "result" in e and start <= when(e["created_at"]) <= end}
+    ended = str(s.get("session_status", "")).endswith("ARCHIVED")
+    last = when(s["updated_at"]) if ended else datetime.now(timezone.utc)
+    hours = (min(end, last) - max(start, when(s["created_at"]))).total_seconds() / 3600
+    return len(ids), len(ids) / max(hours, 0.25)  # a session of a few minutes would give a wild rate
 
 
 def classify(title):
@@ -298,9 +311,9 @@ def page(path, window_text, as_of, total, groups, notes, every):
     for (name, v), pc in zip(ordered, shares([v[0] for _, v in ordered])):
         out.append(tr(name, v[2], m(v[0]), f"{pc}%", f"{v[1]:.2f}"))
     out.append(tr("Total", total[2], m(total[0]), "100%", f"{total[1]:.2f}", bold=True) + "</table>")
-    out.append("<h2>All sessions</h2>" + th("Session, started", "M tokens", "%", "Est. $"))
-    for name, started, tokens, pc, cost in every:
-        out.append(tr(f"{name}, {started}" if started else name, tokens, pc, cost))
+    out.append("<h2>All sessions</h2>" + th("Session, started", "M tokens", "%", "Est. $", "Wakes", "/h"))
+    for name, started, *cells in every:
+        out.append(tr(f"{name}, {started}" if started else name, *cells))
     out.append("</table>")
     out.append("".join(f'<p class="note">{e(n)}</p>' for n in notes) + "</main></body></html>\n")
     with open(path, "w", encoding="utf-8") as f:
@@ -392,7 +405,7 @@ def report(state, tz, html_path=None, quiet=False):
     missing = todo(state)
     if not span:
         sys.exit("no window yet: run todo")
-    table, unknown, empty, every = {}, [], [], []  # every: (name, started, [tokens, cost] or None) of each session
+    table, unknown, empty, every = {}, [], [], []  # every: (name, started, [tokens, cost], wakes) of each session
     for i, s in sessions.items():
         k = kind(s, *span)
         if k == "skip" or at_home(s):
@@ -400,7 +413,8 @@ def report(state, tz, html_path=None, quiet=False):
         used = from_total(s) if k == "total" else from_turns(pages.get(i, []), *span)
         started = when(s["created_at"]).astimezone(tz).strftime("%d %b %H:%M") if s.get("created_at") else ""
         old = " (old)" if str(s.get("session_status", "")).endswith("ARCHIVED") else ""  # replaced or ended; still counted
-        every.append(((s.get("title") or i).replace("|", "/") + old, started, used))
+        every.append(((s.get("title") or i).replace("|", "/") + old, started, used,
+                      wakes(s, pages.get(i, []), *span)))
         if used is None:
             unknown.append(s.get("title", i))
         elif used[0]:
@@ -418,11 +432,12 @@ def report(state, tz, html_path=None, quiet=False):
         table[("Video server", "")] = [home[0], 0.0, home[1]]
     total = [sum(r[n] for r in table.values()) for n in range(3)]
     if home and home[0]:
-        every.append(("Video server at home", "", [home[0], 0.0]))
+        every.append(("Video server at home", "", [home[0], 0.0], None))
     every.sort(key=lambda x: (-(x[2][0] if x[2] else -1), x[0]))  # most tokens first, unknown last
     parts = iter(shares([x[2][0] for x in every if x[2]]))
-    every = [(name, started, m(u[0]) if u else "?", f"{next(parts)}%" if u else "?", f"{u[1]:.2f}" if u else "?")
-             for name, started, u in every]
+    every = [(name, started, m(u[0]) if u else "?", f"{next(parts)}%" if u else "?", f"{u[1]:.2f}" if u else "?",
+              str(w[0]) if w else "?", f"{w[1]:.1f}" if w else "?")
+             for name, started, u, w in every]
     local = [x.astimezone(tz).strftime("%d %b %H:%M") for x in span]
     print(f"**{local[0]} to {local[1]}** ({tz.key})\n")
     print(f"**Total: {total[0] / 1e6:.1f} M tokens, est. ${total[1]:.2f}, {total[2]} sessions**\n")
@@ -447,10 +462,11 @@ def report(state, tz, html_path=None, quiet=False):
             print(f"| {cube}: {job(role)} | {v[2]} | {m(v[0])} | {a}% | {v[1]:.2f} |")
     print(f"| **Total** | **{total[2]}** | **{m(total[0])}** | **100%** | **{total[1]:.2f}** |")
     print("\n**All sessions**\n")
-    print("| Session | Started | M tokens | % | Est. $ |\n|---|---|---:|---:|---:|")
+    print("| Session | Started | M tokens | % | Est. $ | Wakes | Per hour |\n|---|---|---:|---:|---:|---:|---:|")
     for row in every:
         print("| " + " | ".join(row) + " |")
-    notes = []
+    notes = ["Wakes: the turns a session ended in the window. Per hour: of its own time in the window "
+             "(at least a quarter of an hour)."]
     if unknown:
         notes.append("No token count: " + ", ".join(sorted(unknown)))
     if empty:

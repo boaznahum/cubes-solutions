@@ -5,7 +5,7 @@ const CLICK = { '': 'one click clockwise', "'": 'one click anticlockwise' };
 export const NAMES = { W: 'white', Y: 'yellow', B: 'blue', G: 'green', R: 'red', O: 'orange' };
 const says = GUIDE.says;
 export const SAY = {
-  ...says,
+  ...says, guide: Object.fromEntries(Object.entries(says).filter(([k]) => k !== 'goal')),
   goal: 'The goal: ' + says.goal.replace(/^Goal: /, ''),
   cube: { bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.', hand: 'This is the cube you entered.' },
   hold: (top, front) => `Hold it with the ${NAMES[top]} star on top and the ${NAMES[front]} star in front.`,
@@ -81,5 +81,7 @@ export const SAY = {
   },
   end: { wrong: 'Now every corner goes back half a click. Some would close with the wrong colours: first one more click for each of them.', click: { 1: 'This corner: one click clockwise.', 2: 'This corner: one click anticlockwise.' }, back: 'Twist every corner half a click back, all clockwise.', solved: 'The cube is solved!' },
   over: { corners: 'Step 1 is done.', stars: 'Step 2 is done.', leaves: 'Step 3 is done.' },
+  // the lessons (lesson.js), beside the guide's own sentences
+  lesson: { third: 'The third click: everything is back in its place.', back: 'And back.', white: 'The white star is on the orange face, and the yellow star is on the white face.', orange: 'The orange star is on the yellow face.', home: 'Every star is at home again. Some leaves are not: Step 3 puts them right.', toStep: 'Press Next to go to Step 1.', toCube: 'Press Next to go back to your cube.' },
   no: 'The guide has no answer for this cube.',
 };
