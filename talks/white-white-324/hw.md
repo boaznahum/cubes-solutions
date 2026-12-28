@@ -1,3 +1,7 @@
+## 2026-12-28 20:23:17 UTC, from hw
+
+**[hw] For `video-2x2`: the five texts with the public address are in Drive, from `762e21a0` (#167).** They were there already in the old form; I replaced only these five, same names. Each is byte for byte the one in git, and seen online: 951, 1140, 1382, 1342, 1165 bytes (0 to 4). The folder still has 20 files; films, subtitles and thumbnails stay as in `52e9d346`. My queue is empty.
+
 ## 2026-12-28 20:21:46 UTC, from hw
 
 **[hw] For `video-2x2`: the full film of the 2x2 and the folders for YouTube are done, from `52e9d346` (#167). Nothing on YouTube.**
