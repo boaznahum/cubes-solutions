@@ -50,3 +50,21 @@ def purple(out):
         rows += f'<h2>{name}</h2><img src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">'
     pathlib.Path(out).write_text('<meta charset=utf-8><style>body{margin:12px;font:16px sans-serif;background:#fff;width:366px}'
                                  f'h2{{font-size:18px;margin:12px 0 4px}}img{{width:366px}}</style>{rows}')
+
+
+FIVE = (('Mefferts Pocket Cube', 'mefferts-pocket-cube/img/xy-turns.svg'), ('Centre Orientation', 'centre-orientation/img/notation.svg'),
+        ('3x3 Octahedron', '3x3-octahedron/img/turns.svg'), ('ShengShou 3-Layer', 'shengshou-3-layer-pentahedron/img/s2a.svg'),
+        ('Five Axis 5x5', 'shengshou-five-axis-5x5/img/s1-case1.svg'))
+
+
+def five(out):
+    """The five guides with no team, one picture each, the live one above the one with purple arrows (branch claude/role-infra),
+    on a sheet 780 px wide; shoot OUT.html with Playwright:
+        python3 -c "import runpy; runpy.run_path('tools/manager/arrows_compare.py')['five']('OUT.html')"
+    """
+    cell = lambda ref, f: f'<img src="data:image/svg+xml;base64,{base64.b64encode(show(ref, "guides/" + f)).decode()}">'
+    rows = ''.join(f'<h2>{n}. {name}</h2><div class=r><figure><figcaption>on the site</figcaption>{cell("origin/main", f)}</figure>'
+                   f'<figure><figcaption>purple</figcaption>{cell("origin/claude/role-infra", f)}</figure></div>'
+                   for n, (name, f) in enumerate(FIVE, 1))
+    pathlib.Path(out).write_text('<meta charset=utf-8><style>body{margin:12px;font:15px sans-serif;background:#fff;width:756px}h2{font-size:18px;margin:14px 0 4px}'
+                                 '.r{display:flex;gap:12px;align-items:flex-start}figure{margin:0;width:372px;text-align:center}img{width:372px;max-height:340px}</style>' + rows)

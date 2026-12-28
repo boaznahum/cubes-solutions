@@ -265,6 +265,18 @@ def with_shares(groups):
     return out
 
 
+def lived(s):
+    """How long the session has lived, over its whole life: to now, or to its end when it is archived."""
+    if not s.get("created_at"):
+        return ""
+    ended = str(s.get("session_status", "")).endswith("ARCHIVED")
+    last = when(s["updated_at"]) if ended else datetime.now(timezone.utc)
+    mins = max(0, int((last - when(s["created_at"])).total_seconds() // 60))
+    if mins >= 1440:
+        return f"{mins // 1440}d {mins % 1440 // 60}h"
+    return f"{mins // 60}h {mins % 60:02d}m" if mins >= 60 else f"{mins}m"
+
+
 def tr(*cells, bold=False):
     cells = [f"<b>{html.escape(str(c))}</b>" if bold and c != "" else html.escape(str(c)) for c in cells]
     return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
@@ -311,7 +323,7 @@ def page(path, window_text, as_of, total, groups, notes, every):
     for (name, v), pc in zip(ordered, shares([v[0] for _, v in ordered])):
         out.append(tr(name, v[2], m(v[0]), f"{pc}%", f"{v[1]:.2f}"))
     out.append(tr("Total", total[2], m(total[0]), "100%", f"{total[1]:.2f}", bold=True) + "</table>")
-    out.append("<h2>All sessions</h2>" + th("Session, started", "M tokens", "%", "Est. $", "Wakes", "/h"))
+    out.append("<h2>All sessions</h2>" + th("Session, started", "M tokens", "%", "Est. $", "Wakes", "/h", "Lived"))
     for name, started, *cells in every:
         out.append(tr(f"{name}, {started}" if started else name, *cells))
     out.append("</table>")
@@ -414,7 +426,7 @@ def report(state, tz, html_path=None, quiet=False):
         started = when(s["created_at"]).astimezone(tz).strftime("%d %b %H:%M") if s.get("created_at") else ""
         old = " (old)" if str(s.get("session_status", "")).endswith("ARCHIVED") else ""  # replaced or ended; still counted
         every.append(((s.get("title") or i).replace("|", "/") + old, started, used,
-                      wakes(s, pages.get(i, []), *span)))
+                      wakes(s, pages.get(i, []), *span), lived(s)))
         if used is None:
             unknown.append(s.get("title", i))
         elif used[0]:
@@ -432,12 +444,12 @@ def report(state, tz, html_path=None, quiet=False):
         table[("Video server", "")] = [home[0], 0.0, home[1]]
     total = [sum(r[n] for r in table.values()) for n in range(3)]
     if home and home[0]:
-        every.append(("Video server at home", "", [home[0], 0.0], None))
+        every.append(("Video server at home", "", [home[0], 0.0], None, ""))
     every.sort(key=lambda x: (-(x[2][0] if x[2] else -1), x[0]))  # most tokens first, unknown last
     parts = iter(shares([x[2][0] for x in every if x[2]]))
     every = [(name, started, m(u[0]) if u else "?", f"{next(parts)}%" if u else "?", f"{u[1]:.2f}" if u else "?",
-              str(w[0]) if w else "?", f"{w[1]:.1f}" if w else "?")
-             for name, started, u, w in every]
+              str(w[0]) if w else "?", f"{w[1]:.1f}" if w else "?", age)
+             for name, started, u, w, age in every]
     local = [x.astimezone(tz).strftime("%d %b %H:%M") for x in span]
     print(f"**{local[0]} to {local[1]}** ({tz.key})\n")
     print(f"**Total: {total[0] / 1e6:.1f} M tokens, est. ${total[1]:.2f}, {total[2]} sessions**\n")
@@ -462,11 +474,12 @@ def report(state, tz, html_path=None, quiet=False):
             print(f"| {cube}: {job(role)} | {v[2]} | {m(v[0])} | {a}% | {v[1]:.2f} |")
     print(f"| **Total** | **{total[2]}** | **{m(total[0])}** | **100%** | **{total[1]:.2f}** |")
     print("\n**All sessions**\n")
-    print("| Session | Started | M tokens | % | Est. $ | Wakes | Per hour |\n|---|---|---:|---:|---:|---:|---:|")
+    print("| Session | Started | M tokens | % | Est. $ | Wakes | Per hour | Lived |\n|---|---|---:|---:|---:|---:|---:|---:|")
     for row in every:
         print("| " + " | ".join(row) + " |")
     notes = ["Wakes: the turns a session ended in the window. Per hour: of its own time in the window "
-             "(at least a quarter of an hour)."]
+             "(at least a quarter of an hour). Lived: the whole life of the session, "
+             "from its start to now, or to its end when it is archived."]
     if unknown:
         notes.append("No token count: " + ", ".join(sorted(unknown)))
     if empty:

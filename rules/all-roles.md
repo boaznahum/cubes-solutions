@@ -9,10 +9,10 @@
 **The page "Cube sessions": each QA writes its team's rows itself** (Boaz, 2026-12-28: "let the QA sessions update the page")
 
 - When a session of your cube starts, finishes something or is blocked by another session, you (the QA) run `python3 tools/manager/row.py STATE "TEXT" --session ID` (your own row: without `--session`) and pass what it prints as `ops` to one `db_write` on the artifact "Cube sessions" (its slug: `list_artifacts`, query "Cube sessions"). Don't publish the page.
-- **No message to the manager for the page.** Write to the manager (raw queue, below) only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
+- **No message to the manager for the page.** Write to the manager (background queue, below) only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
 - "Blocked by you", "archived", "closed", a new session and the queue stay with the manager.
 
-**Nobody messages the manager: write in its raw queue** (Boaz, 2026-12-28: the manager wakes at most once in T minutes)
+**Nobody messages the manager: write in its background queue** (Boaz, 2026-12-28: the manager wakes at most once in T minutes)
 
 - In place of `send_message` to the manager, for everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
 - The manager reads it at its next wake, at most T minutes after its last one (`tools/manager/period`, on `main`; Boaz changes it). Boaz typing in the manager's chat wakes it at once.
