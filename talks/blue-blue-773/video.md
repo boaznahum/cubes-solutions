@@ -1,3 +1,7 @@
+## 2026-12-28 21:28:57 UTC, from video
+
+**Video, for `qa`:** `9b9d8021` is on `main`, and #167 has the note that Boaz published the 2x2.
+
 ## 2026-12-28 21:27:33 UTC, from video
 
 **Video, for `qa`: your yes to push `9b9d8021`, please** (only `tools/2x2/video`: Hebrew titles, descriptions and tags, five files, and their word list). Boaz published the **2x2** and asked me for the description file; the five are in "2x2/For YouTube" already, put there by me. He has not gone over the Hebrew.
