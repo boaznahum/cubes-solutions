@@ -29,16 +29,16 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("archived", "Finished: guide, app 1.18 and the English videos, all with your GAN. Opens again after your word on the videos.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+        ("held", "Blocked by the shared code, still being tested: the flashing outline (#202) waits for it. Meanwhile it takes what you find in the review.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("archived", "Finished: 1.18 is live and tested. You can enter a cube by hand, colour by colour, without photos.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
+        ("held", "Blocked by the shared code, still being tested: the flashing outline (#202) is built as a trial and goes live after it.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("archived", "Finished: your simpler Step 2 is live in guide and app, all 648 positions tried. Opens again after your word on the videos or the app.", "session_01YRgLpauPX3ran18DoU2AhC"),
+        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. The new part 3 is ready.", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
         ("archived", "Finished: 1.9 is live, with your simpler Step 2.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
-        ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+        ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
         ("held", "Blocked by the shared code, still being tested: app 1.13 is live and checked; the pink outline and small text changes come next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
@@ -47,9 +47,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("archived", "Finished: app 0.9, the guide and the three clips are checked. Opens again after your word on the app or the clips.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("held", "Waits for its app session, which is testing the version without the sign.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("archived", "Finished: 0.9 is live. It guides you through all three steps to the solved cube, and you can enter your cube by hand.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
+        ("work", "Just opened: takes the Under construction sign off the app.", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
@@ -70,12 +70,18 @@ OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "work", "The pink outline with white edges for all apps, with new voice clips. Testing, 151 of 275 at 08:31; not on the site yet. The Skewb and the bandaged 5x5 go first.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
+    ("Shared code", "work", "The pink outline with white edges for all apps, with new voice clips. Bandaged 5x5 almost tested; 3x3 and Polaris still running. Not on the site yet.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("3x3 app", "27 December, 19:31.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
+    ("3x3 QA", "27 December, 19:33.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
+    ("2x2 video", "27 December, 19:48.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
+    ("Polaris app", "28 December, 05:36.", "session_01YRgLpaQUTXwZbFHiVovnL7"),
+    ("2x2 QA", "27 December, 22:49.", "session_01YRgLpauPX3ran18DoU2AhC"),
+    ("Polaris QA", "28 December, 05:41.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
     ("Skewb app", "27 December.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
     ("Bandaged 5x5 app", "27 December.", "session_01YRgLpYUVFd5ExuJeF22k3a"),
     ("Skewb QA", "27 December.", "session_01YRgLpYZcpupFi5uwpVvawu"),
@@ -119,7 +125,8 @@ OLD = [
 
 # what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
 # "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
-DO = {}
+DO = {"session_01YRgLpZfixFfH9oCMXrSeAr": ("2x2 videos: are the four films good for YouTube?", "Watch part 3 (new, 5:18); parts 1, 2 and 4 are unchanged.",
+      ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json

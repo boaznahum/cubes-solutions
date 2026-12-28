@@ -19,9 +19,9 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-**[3x3 app] The review of 1.18, part by part** (Boaz, 28 December, 04:15 UTC: "let's start with the 3 on 3 application"). 36 issues with the label `3x3-app` wait for Boaz's look. One part at a time; "good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; something wrong goes to a new 3x3 QA. Never bring up #134.
-1. (asked) The first screen: #39 the row of ways to start, #90 the text that it is safe, #97 and #127 the version number, #135 the menu, #5 "My cubes".
-2. By hand with the real cube: #188, #186, #50, #42. 3. Six photos: #57, #60, #55, #62, #65, #69, #107, #7, #6. 4. Guided, with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79.
+**[3x3 app] The review of 1.18, part 2** (asked 28 December, 06:10 UTC): by hand with the real cube: #188, #186, #50, #42. Then: 3. Six photos: #57, #60, #55, #62, #65, #69, #107, #7, #6. 4. Guided, with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79. "good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134.
+
+Answered: (3x3 app review, part 1, the first screen, 28 December, 06:05 UTC: "Okay, cool. All.": #39, #90, #97, #127, #135 ticked for the 3x3, #5 closed.)
 
 Answered: (rules to save the weekly limit, 28 December, 05:21 UTC: "yes, save the rules"; in HOW-TO, "To save the weekly limit".)
 
@@ -35,14 +35,14 @@ Before: (3x3 videos, #110: ordered from the 3x3 QA, English first, with the GAN,
 
 Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten minutes stay, no cube is paused, no level is changed. Then: "you can create a script that does it": `page_timer.sh` looks now, the manager only when something changed. Not asked again, only if Boaz brings it up.)
 
-**Asked as one batch of three** (28 December, 05:40 UTC), waiting for Boaz's answer: items 2 (Polaris sign), 3 (arrows, with the picture) and 4 (2x2 part 3) below. Answers: pass Polaris and 2x2 to their QAs.
+**Batch of three, answered** (28 December, 05:43 UTC: "yes for all, but"): Polaris sign yes (to the Polaris QA), 2x2 part 3 yes (to the 2x2 QA); items 2 and 4 below are done.
+
+**[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Still to do, after the Skewb and bandaged 5x5 are finished:** the arrows of all other guides, purple.
 
 ## The queue: answers, notifications, questions, tasks
 
+2. *Answer.* **[2x2 videos]** (#167, #197, 28 December, 06:06 UTC) The new part 3 (simpler Step 2, 5:18, English) is ready; parts 1, 2 and 4 are unchanged. Nobody has heard the new voice from start to end. Question: are the four films good for YouTube? Links: page "Cube sessions", button "Videos" (2x2). Nothing goes to YouTube without Boaz.
 1. *Notification.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
-2. *Question.* **[Polaris app]** (28 December, 03:35 UTC) 0.9 is live: all three steps, from a mixed cube to the solved one, English and Hebrew; also the cube entered by hand, without photos (#188). Tested by App and QA, not with a real Polaris in the hand. May the sign "Under construction" go? yes / no. Link: apps/polaris-cube/. With it, no hurry: the app has no voice until Boaz says that its words are good.
-3. *Question.* **[Void Cube, Void Cube Pyraminx, Star Square-1 guides]** (#119, #114, #118) Arrows that show where each piece goes, drawn on 20 December: publish them? yes / no. *With a picture of each, before and after* (branch claude/wizardly-heisenberg-rv6qki against main: `img/problem.svg`, `img/cheat-alg1.svg`, `img/cheat-cyc1.svg`). They still fit the pages of today: a trial merge gave one small conflict, in the Void Cube cheat sheet. The same branch has arrows for the 3x3 and the Skewb: out of date, both have new pictures. The Five Axis session that made them may be deleted; the branch must stay until this is answered.
-4. *Question.* **[2x2 videos]** (#167, #197, 19:33 UTC) The four English videos are ready, but part 3 (yellow corners in place) shows the old Step 2; the simpler one is live in guide and app since 20:11 UTC. Make that part again? yes / no. Until the answer nothing goes to YouTube. Other wishes for the videos can come with it; the links are on the page "Cube sessions", button "Videos". The answer goes to the 2x2 QA, which opens the Video session.
 5. *Question.* **[3x3 videos]** (#110, 17:02 UTC) All English videos are drawn again with Boaz's GAN: the full one, 25:19, and parts 1 to 7. Is the full video good for YouTube, or what should change? No hurry. The QA checked all parts in pictures (the voice is the same as before); nobody looked at the full video itself, only its parts, and nobody listened again. A shadow that flashed in part 3 is repaired. The Hebrew ones still show the old cube. Links: page "Cube sessions", button "Videos".
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
 
