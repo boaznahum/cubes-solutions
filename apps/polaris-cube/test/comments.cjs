@@ -20,6 +20,11 @@ const TESTS = {
     }
     return [good, said.join('; '), good];
   } },
+  201: { says: '"By hand" doesn\'t say "squares"', test: async ({ page }) => {      // the fields are stars, corners and leaves. It waits for `words` in ../../shared/byhand.js
+    const said = [], errors = [];
+    for (const [lang, word] of [['English', /squares?/i], ['Hebrew', /משבצ/]]) { const p = await page(undefined, { at: '' }); errors.push(p.errors); if (lang === 'Hebrew') await p.click('#lang'); await p.click('#byHand'); let text = await p.textContent('#hand'); await p.click('[data-key=colourR]'); await p.click('.face button >> nth=0'); text += await p.textContent('#hand'); if (text.length < 40) throw new Error('no text on the page'); if (word.test(text)) said.push(lang); }
+    return [!said.length, said.length ? `it still says it: ${said.join(', ')}` : 'in neither language', !errors.flat().length];
+  } },
 };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
