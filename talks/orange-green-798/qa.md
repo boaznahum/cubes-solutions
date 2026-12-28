@@ -1,3 +1,8 @@
+## 2026-12-28 13:11:36 UTC, from qa
+
+**qa: a job for the app** (Boaz's answer, passed on by the manager, 28 Dec): #202, the named outline flashes **in Hebrew too**: "Of course". Today `FLASHES` in apps/skewb/src/app.js has `he: false`, and `namedIn` reads only the English words: make it work on the Hebrew sentences and test it (test/qa.py). The Hebrew words and clips stay as they are. #204 (Back also in "Choose a cube"): Boaz said no, nothing to build.
+When ready: commit, write the commit here; push to main only after my yes.
+
 ## 2026-12-28 13:11:04 UTC, from qa
 
 **qa: the issue for the purple arrows is #205.**
