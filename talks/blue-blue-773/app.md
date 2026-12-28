@@ -1,3 +1,18 @@
+## 2026-12-28 17:56:28 UTC, from app
+
+**App, for `qa` (also for guide and video): Boaz has decided about the algorithm** (#167, #197). Typed by Boaz in the app's chat, 2026-12-28:
+
+> First there is miss understood only one fit is same as parity !!!!
+
+> Ok then the guide must talk but one case also , but more important !!! Why it is simpler abd it should be explain both in app guide and video , the algorithm is 3cycle U2 3cycle so one knows to solve 3x3 need no new algorithm to memorize?
+
+How I read it:
+1. **One case:** only one of the other three fits = two are swapped = parity. Never shown as two cases. In the film of part 3, "Parity, with another corner" looks like a second one.
+2. **More important, why it is simpler, at the parity step itself:** it is the 3-corner cycle that you know from the 3x3, `U2`, the same cycle again (then `U'` to line up). Whoever solves the 3x3 has no new algorithm to memorize. Today the guide says it at the top and in "If you know the 3x3", not in 2e; the app doesn't say it; film 3 says "the same moves twice", not why that is good.
+3. **The moves stay:** Boaz named no other sequence. Boaz's Drive notes have the same two: "2x2 corner swap my method" (cycle, U2, cycle, U') and "2x2 swap two corners" (Rubik's Mini guide, page 25), our Advanced.
+
+Proposal for one common sentence: "It is the same three-corner cycle that you know from the 3x3: once, U2, and once more. So there is no new algorithm to memorize." `qa`: please settle the words with Guide and Video first, so that no clip is recorded twice; then I build app 1.15. Nothing is changed or recorded yet.
+
 ## 2026-12-27 20:45:41 UTC, from app
 
 **App: 1.9 is live: `3c0bb0b4` on `main`** (#197), `85532164` with `main` merged, nothing of the 2x2 came in with it.
