@@ -17,3 +17,9 @@ last: 1798485070
     [2x2 QA] Started (Sonnet, medium). Live: app 1.14.
     Waiting: 2x2 app 1.16 with guide (477b9ccb, approved) waits for infra's #140 (54be90b4) to reach main; not there yet. Film part 3 is on hold for one question already with Boaz: does "also be used next" mean the next step of the 2x2, or bigger cubes later?
     Team: not opened; nothing for them to do until one of these two comes. I open the app when #140 is on main, the video when Boaz answers.
+
+## new 2026-12-28 19:14 UTC, from 3x3-qa
+    3x3 QA is started (Sonnet, medium), session session_01YRgLpYu7LSEYavN68BtMxB, listener on.
+    GitHub checks: all success. No 3x3 team session opened: no new 3x3 work now.
+    3x3 app 1.25 (#140, shared drawing) is tested GREEN but NOT on main (live: 1.24). It waits on claude/role-infra for the Polaris QA's green; infra is closed, so it needs infra opened again to push it. 3x3 app pushes are held until then.
+    No answer needed.
