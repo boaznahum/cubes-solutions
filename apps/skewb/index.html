@@ -64,6 +64,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #safe { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: 1rem 0 0; }
 @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
 #mine { width: 100%; margin-top: .6rem; }
+.top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .8rem; padding: .4rem 0; background: var(--bg); } .top button { flex: none; min-height: 44px; padding: .4rem 1rem; } #library .top h2 { margin: 0; min-width: 0; }      /* Back above a long list, and it stays there while the list moves (issue 204) */
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 .pick canvas { width: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
 .own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; } .own svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -139,12 +140,11 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   </section>
 
   <section id="library" hidden>
-    <h2>My Skewbs</h2>
+    <div class="top"><button id="mineBack">Back</button><h2>My Skewbs</h2></div>
     <p id="mineHow">Tap a Skewb to go on with it. The last five stay here, and all those with a name.</p>
     <p class="notice" id="mineLost" hidden>This browser forgets your Skewbs when you close the page. Allow site data (cookies) for this site to keep them.</p>
     <p id="mineNone" hidden>No Skewbs yet. A Skewb that you start is kept here, and you can give it a name.</p>
     <div id="mineList" class="list"></div>
-    <div class="row"><button id="mineBack">Back</button></div>
   </section>
 
   <section id="bank" hidden>
