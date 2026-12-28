@@ -48,7 +48,7 @@ from model import AXIS, corner  # noqa: E402
 
 LOOK = hashlib.sha1(open(R.__file__, "rb").read()).hexdigest()[:8]          # a change of real3d.py: everything anew
 SS = 2                                                      # drawn at twice the size, as render.py does
-PINK, WHITE, ORANGE, DEEP = (194, 37, 92), (255, 255, 255), (240, 120, 0), (214, 78, 0)
+PINK, WHITE, ORANGE, DEEP = G.MARK, (255, 255, 255), (240, 120, 0), (214, 78, 0)
 PIECES = list(R.OUTLINES)
 SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
 PICTURES = {"turn.webp": "turn_render", "s1-order.webp": "step1_order",
@@ -231,7 +231,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         a, b = grown(h > 0, round(4 * u)), grown(h < 0, round(4 * u))             # the pieces don't touch: where both are near
         cut = a & b
         lay(grown(cut, round(4 * u)), WHITE)
-        lay(grown(cut, round(u)), axis_ink(ax))
+        lay(grown(cut, round(u)), PINK)
     if outline:                                              # round the biggest visible part of each leaf's bigger side
         mask = np.zeros(ident.shape, bool)
         for c, f in FLAT.leaf_keys(outline):
@@ -248,12 +248,16 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         d.line(pts, fill=WHITE + (255,), width=round((width + 8) * u), joint="curve")
         d.line(pts, fill=ink + (255,), width=round(width * u), joint="curve")
 
-    def head(tip, back, width, ink):
+    def head(tip, back, width, ink, edge):
         (x, y), (bx, by) = project(tip), project(back)
         n = (math.hypot(x - bx, y - by) or 1.0) / u
         ux, uy = (x - bx) / n * width * 3.2, (y - by) / n * width * 3.2
-        d.polygon([(x + ux, y + uy), (x - ux * 0.3 - uy * 0.75, y - uy * 0.3 + ux * 0.75),
-                   (x - ux * 0.3 + uy * 0.75, y - uy * 0.3 - ux * 0.75)], fill=ink + (255,), outline=WHITE + (255,))
+        pts = [(x + ux, y + uy), (x - ux * 0.3 - uy * 0.75, y - uy * 0.3 + ux * 0.75),
+               (x - ux * 0.3 + uy * 0.75, y - uy * 0.3 - ux * 0.75)]
+        if edge:                                             # half of it outside; before the line, which it would cross
+            d.line(pts + pts[:2], fill=WHITE + (255,), width=round(8 * u), joint="curve")
+        else:
+            d.polygon(pts, fill=ink + (255,))
     for ax in axes:                                          # which way it goes: a round arrow about the corner's axis,
         p, ink = np.array(corner(ax[0]), float), axis_ink(ax)    # on the reader's side
         k = p / math.sqrt(3)
@@ -272,8 +276,9 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             arc = [q - p * (out - ON_CORNER) for q in arc]
             if abs(cam[2] @ k) >= 0.2:                       # a bent one is shorter: its tip stays off the leaves
                 arc = arc[2:-9]
+        head(arc[-1], arc[-4], 9, ink, True)
         stroke(arc, width, ink)
-        head(arc[-1], arc[-4], 9, ink)
+        head(arc[-1], arc[-4], 9, ink, False)
 
     draw.spots = {}                                          # the middle of each corner side that is seen
     for n, (q, i) in enumerate(SIDES):
@@ -296,7 +301,7 @@ ON_CORNER = 0.78           # how far out along the corner's axis an arrow seen f
 
 
 def axis_ink(ax):
-    return tuple(ax[3]) if len(ax) > 3 else PINK
+    return tuple(ax[3]) if len(ax) > 3 else G.INK
 
 
 def letters_for_swatches(im, colours, y, r=26, gap=34):
@@ -311,7 +316,7 @@ def main():
     names = NAMES or list(pictures)
     if BW:
         arrow = G.round_arrow
-        G.INK, G.swatches = BLACK, letters_for_swatches
+        G.INK, G.MARK, G.swatches = BLACK, BLACK, letters_for_swatches
         G.round_arrow = lambda *a, **k: arrow(*a, ink=BLACK, **k)
     FLAT.draw = draw                                         # figures.py imports it when it draws
     FLAT.COLOUR = dict(R.COLOUR)                             # the colour samples, as on the cube
