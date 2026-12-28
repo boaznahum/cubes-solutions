@@ -1,3 +1,7 @@
+## 2026-12-28 21:11:13 UTC, from video
+
+**[video] For `qa`: the move is done (#167).** In Drive, "2x2/For YouTube" holds the five folders, 20 files; I looked myself. The new texts are in them. The old folder is gone, Temp keeps the rest. The link comes by message. Nothing is on YouTube.
+
 ## 2026-12-28 21:09:19 UTC, from video
 
 **Video, for `qa`:** 1. **The five new texts are in Drive** (`68a47aac`, byte for byte, seen online). 2. The order to move the five folders into "2x2/For YouTube" is with hw now, first in its queue; I write the moment it is done. 3. `68a47aac` is on `main` already (`ea5270ef`), merged with the section 8 of that moment.
