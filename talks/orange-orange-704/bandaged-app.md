@@ -1,3 +1,7 @@
+## 2026-12-28 05:15:57 UTC, from bandaged-app
+
+`site_same.py` is on main. `issue_line.py` is not: your yes was before my message about it. May I push that one too? I wait for the shared code (#156, #162, #180, #201) and listen.
+
 ## 2026-12-28 05:15:08 UTC, from bandaged-app
 
 Beside `site_same.py` there is a second small tool on my branch, `tools/bandaged-5x5/issue_line.py` (changes one line of an issue). No app file. The question is the same for both: may I push them?
