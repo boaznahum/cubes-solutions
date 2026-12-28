@@ -29,16 +29,16 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "Just opened: with you on the review of app 1.18.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+        ("work", "Your bug in By hand (#203): with its app session.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "Just opened: waits for what you find wrong in the review.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
+        ("work", "Looking at your bug in By hand (#203).", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
         ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. The new part 3 is ready.", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
         ("archived", "Finished: 1.9 is live, with your simpler Step 2.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
-        ("work", "Part 3 is ready; finishing up.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
+        ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
         ("held", "Blocked by the shared code, still being tested: app 1.13 is live and checked; the pink outline and small text changes come next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
@@ -47,9 +47,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "Its app session is taking the sign off.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
+        ("work", "1.0 is live, without the sign; the long tests still run.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "Just opened: takes the Under construction sign off the app.", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
+        ("wait", "1.0 is live, without the sign.", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
