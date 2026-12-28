@@ -6,8 +6,9 @@
 // Step 5 has the arrows of the 3x3 app (#81), on the big 3x3: ['swap', a, b]: two on the top change places; ['round', a, b, c]: each to the next, on the top; ['in', side]: the top front edge goes down to the right (1) or the left (-1);
 // ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', side, top]: this side comes up; ['drop', side, top]: the top goes down to this side. a, b, side, top: squares.
 import { PLACE, SPIN, spec } from './cube.js';
+import { row as points } from '../../shared/arrow.js';
 
-const LIFT = .12, row = f => Array.from({ length: 41 }, (_, i) => f(i / 40)), FLOOR = -4.6;      // FLOOR: so far down the bottom face floats (draw.js)
+const LIFT = .12, row = f => points(f, 40), FLOOR = -4.6;      // FLOOR: so far down the bottom face floats (draw.js)
 const out = id => PLACE[id].map((v, i) => v + SPIN[id][i] * (.5 + LIFT) + (id[0] === 'D' && i === 1 ? FLOOR : 0));
 /** How far a move turns about its axis, in the direction of [i, j] in cube.js. */
 const sweep = move => { const k = spec(move)[2]; return (k === 3 ? -1 : k) * Math.PI / 2; };
@@ -53,24 +54,3 @@ const KIND = { turn: (move, at) => (spec(move)[0] === 1 ? around(move, at) : whe
   roll: (side, top) => roll(side, top), drop: (side, top) => roll(side, top).reverse() };
 /** Each: its points; both: a head at each end; dash: in pieces. */
 export const drawn = list => list.flatMap(([kind, ...a]) => (kind === 'round' ? a.map((p, i) => bow(p, a[(i + 1) % a.length])) : [KIND[kind](...a)]));
-
-const PURPLE = ['#b05cff', '#7a1fd1'];
-/** Draws one: pts on the picture, s = the length of a cubie there. both: a head at each end, for two that change places. */
-export function arrow(g, pts, s, { both = false, dash = false } = {}) {
-  const [light, deep] = PURPLE, len = [0]; pts.forEach((p, i) => { if (i) len.push(len[i - 1] + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1])); });
-  const all = len[len.length - 1], head = Math.min(.5 * s, all * .42), at = l => { let i = 1; while (i < pts.length - 1 && len[i] < l) i++; const f = (l - len[i - 1]) / (len[i] - len[i - 1] || 1), a = pts[i - 1], b = pts[i], h = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, (b[0] - a[0]) / h, (b[1] - a[1]) / h]; };
-  /** The outline of the piece from l0 to l1, with a head at the end, at the start, or without. */
-  const shape = (l0, l1, tip, tail) => {
-    const left = [], right = [], K = 28, put = (l, w) => { const [x, y, dx, dy] = at(l); left.push([x - dy * w, y + dx * w]); right.push([x + dy * w, y - dx * w]); }, a = l0 + (tail ? head : 0), b = l1 - (tip ? head : 0);
-    if (tail) { left.push(at(l0).slice(0, 2)); put(a, .27 * s); }
-    for (let i = 0; i <= K; i++) { const l = a + (b - a) * i / K; put(l, s * (both || dash ? .115 : .05 + .075 * l / (all - head))); }
-    if (tip) put(b, .27 * s);
-    return [...left, ...(tip ? [pts[pts.length - 1]] : []), ...right.reverse()];
-  };
-  const shapes = []; if (dash) { const n = Math.max(1, Math.round((all - head) / (.62 * s))), one = (all - head) / n; for (let i = 0; i < n; i++) shapes.push(shape(i * one, (i + .56) * one)); shapes.push(shape(all - head, all, true)); } else shapes.push(shape(0, all, true, both));
-  const paint = g.createLinearGradient(...pts[0], ...pts[pts.length - 1]); paint.addColorStop(0, both ? deep : light); paint.addColorStop(1, deep);
-  const path = () => { g.beginPath(); for (const l of shapes) { l.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); } };
-  g.save(); g.lineJoin = g.lineCap = 'round';
-  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = .14 * s; g.shadowOffsetY = .05 * s; g.strokeStyle = '#fff'; g.lineWidth = .15 * s; path(); g.stroke(); g.shadowColor = 'transparent';
-  g.fillStyle = paint; g.fill(); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = .015 * s; g.stroke(); g.restore();
-}
