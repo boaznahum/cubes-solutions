@@ -10,7 +10,7 @@ const SIZES = [[320, 568], [375, 547], [390, 664]], cube = +process.argv[2] || 0
     await ready(p, cube); if (await p.locator('#sound[aria-pressed=true]').count()) await p.click('#sound');
     for (let was = -1; ;) {
       const at = (await kept(p)).at; if (at === was) break; was = at; pages++;
-      const x = await p.evaluate(() => { const box = document.getElementById('listbox'), b = box.getBoundingClientRect(), rows = [...document.querySelectorAll('#lines li')].filter(l => l.offsetHeight), last = rows.find(l => /^Pink:/.test(l.textContent)) || rows[rows.length - 1], end = last ? last.getBoundingClientRect().bottom : 0;      // the line that explains the colours, else the last one
+      const x = await p.evaluate(() => { const box = document.getElementById('listbox'), b = box.getBoundingClientRect(), rows = [...document.querySelectorAll('#lines li')].filter(l => l.offsetHeight), last = rows.find(l => /^Orange:/.test(l.textContent)) || rows[rows.length - 1], end = last ? last.getBoundingClientRect().bottom : 0;      // the line that explains the colours, else the last one
        
         return { over: Math.round(end - Math.min(b.bottom, document.getElementById('bar').getBoundingClientRect().top)), rows: rows.length, title: document.getElementById('title').textContent, last: last ? last.textContent : '', where: document.getElementById('where').textContent }; });
       if (x.over > 6) {      // less is only the empty space under the letters

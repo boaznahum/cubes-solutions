@@ -24,8 +24,8 @@ export const SAY = {
   // the next ones
   left: 'Turn the whole puzzle left: the right side comes to the front.',
   colour: c => `After white comes ${NAMES[c]}.`,
-  piece: c => `So the next corner has white and ${NAMES[c]}: the one with the pink outline.`,
-  now: c => `Now the corner with white and ${NAMES[c]}, with the pink outline.`,
+  piece: c => `So the next corner has white and ${NAMES[c]}: the one with the orange outline.`,
+  now: c => `Now the corner with white and ${NAMES[c]}, with the orange outline.`,
   there: 'It is in its place already.',
   come: { 'right-down': 'It is on top, at the front left. Right down brings it to its place.', 'right-up': 'It is on top, at the back right. Right up brings it to its place.' },
   move: { "URF'": 'Right down: one click anticlockwise.', URF: 'Right up: one click clockwise.' },
@@ -40,7 +40,7 @@ export const SAY = {
   wrong: { 3: 'Three stars are not at home.', 4: 'Four stars are not at home.', 5: 'Five stars are not at home.', 6: 'No star is at home.' },
   opposite: 'Two of them are on opposite faces. So one run brings all three home.',
   meet: 'Their faces meet at a corner. That takes two runs.',
-  star: c => `Take the ${NAMES[c]} star, with the pink outline.`,
+  star: c => `Take the ${NAMES[c]} star, with the orange outline.`,
   home: c => `All 4 corners here have ${NAMES[c]}: the cyan outline is its home.`,
   hidden: 'The small face beside the puzzle is a hidden one, as if you saw through the puzzle.',
   turnto: { 'beside-top': 'Turn the whole puzzle: its home on top, the star at the back.', 'at-a-corner': 'Turn the whole puzzle: its home on top, the star at the back.', 'beside-front': 'Turn the whole puzzle: its home in front, the star on top.', 'two-opposite': 'Turn the whole puzzle: its home in front, the star on top.', opposite: 'Turn the whole puzzle: the star in front, its home at the back.' },
@@ -56,7 +56,7 @@ export const SAY = {
     twin: 'Two leaves have these colours. Yours is at the corner itself, or at the opposite corner of one of its stars.', gap: 'A gap is the space between two arms of a star. The star takes the leaves in its gaps with it.',
     home: (a, b) => `The ${NAMES[a]}-${NAMES[b]} leaf is in its place.`, more: { 1: 'One more leaf came to its place too.', 2: 'Two more leaves came to their places too.' }, left: 'Another leaf had to leave its place. You fix it later.',
     elevator: {
-      there: 'It is at an opposite corner: the pink outline.', why: [],
+      there: 'It is at an opposite corner: the orange outline.', why: [],
       turnto: 'Turn the whole puzzle: the leaf at the top front left, its corner at the bottom front right.', held: 'You hold it right: the leaf at the top front left, its corner at the bottom front right.',
       twist: { source: way => `Twist the top front left corner, ${CLICK[way]}: the leaf must not sit in the gap of the top star.`, target: way => `Twist the bottom front right corner, ${CLICK[way]}: the place for the leaf goes into the gap of the right star.`, 'into the gap': way => `Twist the top front left corner, ${CLICK[way]}: the leaf goes into the gap of that star.` },
       short: { source: way => `Twist the top front left corner, ${CLICK[way]}.`, target: way => `Twist the bottom front right corner, ${CLICK[way]}.`, 'into the gap': way => `Twist the top front left corner, ${CLICK[way]}.` },
@@ -64,7 +64,7 @@ export const SAY = {
       Up: 'Up: turn the top back right corner, one click clockwise. The right star comes to the top.', Down: 'Down: turn it back. The star takes the leaf to its corner.',
     },
     short: {
-      there: 'It is at the corner itself, but in the wrong place: the pink outline.', why: ['The leaf goes up, the corner twists under it, and the leaf comes down into the right place.', 'This mixes up one other corner, the one at the bottom back left. So hold an unfinished corner there.'],
+      there: 'It is at the corner itself, but in the wrong place: the orange outline.', why: ['The leaf goes up, the corner twists under it, and the leaf comes down into the right place.', 'This mixes up one other corner, the one at the bottom back left. So hold an unfinished corner there.'],
       turnto: 'Turn the whole puzzle: the corner at the bottom front right.', held: 'You hold it right: the corner at the bottom front right.',
       twist: { 'the leaf into the gap': way => `Twist the bottom front right corner, ${CLICK[way]}: the leaf goes into the gap of the right star.`, 'its place into the gap': way => `Twist the bottom front right corner, ${CLICK[way]}: the right place goes into the gap of the right star.` },
       short: { 'the leaf into the gap': way => `Twist the bottom front right corner, ${CLICK[way]}.`, 'its place into the gap': way => `Twist the bottom front right corner, ${CLICK[way]}.` },
@@ -72,7 +72,7 @@ export const SAY = {
       Up: 'Up: turn the top back right corner, one click clockwise. The right star takes the leaf to the top.', Down: 'Down: turn it back. The leaf comes down into its right place.',
     },
     round: {
-      there: 'Its own three leaves are all here, but each one place round: the pink outlines.', why: ['No corner is left to carry them to. So all three go round here, at once.'],
+      there: 'Its own three leaves are all here, but each one place round: the orange outlines.', why: ['No corner is left to carry them to. So all three go round here, at once.'],
       turnto: 'Turn the whole puzzle: this corner at the top front left.', held: 'You hold it right: this corner at the top front left.',
       against: ['The leaves must go anticlockwise. The twists go the other way: always clockwise.', 'The leaves must go clockwise. The twists go the other way: always anticlockwise.'],
       twist: { twist: way => `Twist the top front left corner, ${CLICK[way]}.` }, short: { twist: way => `Twist the top front left corner, ${CLICK[way]}.` }, is: {},

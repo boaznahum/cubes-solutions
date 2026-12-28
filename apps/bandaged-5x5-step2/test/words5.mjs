@@ -32,7 +32,7 @@ function check(cube, way, name) {
         const mid = Object.entries(SIDE).filter(([k, [x, y]]) => col(x) === ctr(k[0]) && col(y) === ctr(k[1])).length, noWhite = 'FRBL'.split('').filter(f => !top(f).includes('W')).length, homes = Object.keys(CORNER).filter(home).length, fr = CORNER.FR.map(col);
         const S = SAY5, is = ok => { heard.add(say); sentences++; if (!ok) no(say, `${name}, ${way}`); };
         for (const [k, t] of Object.entries(NAMES)) if (say === S.centre(t)) known = k;
-        const m = say?.match(/^Now the (\w+) and (\w+) edge: pink\.$/); if (m) { is(marks.map(id => NAMES[col(id)]).sort().join() === [m[1], m[2]].sort().join()); }
+        const m = say?.match(/^Now the (\w+) and (\w+) edge: orange\.$/); if (m) { is(marks.map(id => NAMES[col(id)]).sort().join() === [m[1], m[2]].sort().join()); }
         // the opening (#80): what is done, what is left, and the places that are lit. Here the yellow face is on top
         const nine = [...'UDFRBL'].flatMap(f => ['11', '13', '15', '31', '33', '35', '51', '53', '55'].map(k => f + k)), lit = nine.filter(id => a.lit && !isPale(c, id, a.lit)), flat = id => id[0] === 'U' || id[0] === 'D', row = r => id => !flat(id) && id[1] === r, right = l => l.every(id => col(id) === ctr(id[0]));
         const at = (...l) => l.length === lit.length && l.every(id => lit.includes(id)), one = nine.filter(id => id[0] === 'U' || row('1')(id)), two = nine.filter(id => row('3')(id) && id[2] !== '3'), cross = nine.filter(id => id[0] === 'D' && id.includes('3') || row('5')(id) && id[2] === '3'), four = nine.filter(id => id[0] === 'D' && !id.includes('3') || row('5')(id) && id[2] !== '3');

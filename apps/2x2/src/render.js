@@ -3,11 +3,10 @@
 // One hidden canvas draws for every cube on the page: a phone allows only a few WebGL canvases.
 import { PLACE, PLACES, SPIN, squares } from './cube.js';
 import { LOOK } from './look.js';
-import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
 const { round: R, gap: GAP, outer_edge: EDGE, inner_edge: INNER, cap: CAP, screw: SCREW, colours: C } = LOOK;
 const PLASTIC = { Y: C.yellow, W: C.white, B: C.blue, G: C.green, R: C.red, O: C.orange, grey: C.grey, inside: LOOK.inside, screw: SCREW.colour, slot: '#4b4842', rim: LOOK.rim };
-const MARK = { orange: PINK, cyan: '#00c3f5', line: '#1b1b19', edge: RIM_WHITE };
+const MARK = { orange: '#ff8a10', cyan: '#00c3f5', line: '#1b1b19' };
 const THICK = .12, RIM = .009;                                                      // a floating face; the fine line round everything, so that white shows on a white page
 export const C30 = Math.cos(Math.PI / 6), HALF = 1, OUT = 2.75 * HALF / 1.5;              // half the cube; the hidden faces float this far out: as far as at the 3x3, seen from the size of the cube
 const linear = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
@@ -143,7 +142,7 @@ const mirrored = id => { const n = SPIN[id], k = n.findIndex(Boolean), m = Array
 const AXES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], near = p => PLACE[squares(p)[0]].reduce((a, b) => a + b);
 const WHERE = Object.fromEntries([...PLACES].sort((a, b) => near(b) - near(a)).map(p => [p, squares(p)]));      // the nearest first: what is behind it needs no light
 
-const outlined = (S, m, id, how) => { for (const [mesh, colour] of [['line', m.colour === 'orange' ? 'edge' : 'line'], ['frame', m.colour]]) S.put(mesh, LIN[colour], { ...how, alpha: m.alpha ?? 1, plain: true }); };
+const outlined = (S, m, id, how) => { for (const [mesh, colour] of [['line', 'line'], ['frame', m.colour]]) S.put(mesh, LIN[colour], { ...how, alpha: m.alpha ?? 1, plain: true }); };
 
 /** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the layer;
  *  t: {axis, layers, angle} while a layer turns; core: the place (UFR ...) of the corner that the middle is fixed to: the middle turns with it. */

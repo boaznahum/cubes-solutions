@@ -64,9 +64,3 @@ export function turnPage(lang, doc = document) {
   for (let n; (n = walk.nextNode());) { if (n.parentElement.closest('script, [data-own]')) continue; if (!first.has(n)) first.set(n, n.data); const t = first.get(n), key = t.trim(); if (UI[key]) n.data = t.replace(key, () => T(key)); }
   for (const e of doc.querySelectorAll('[aria-label]')) { if (!first.has(e)) first.set(e, e.getAttribute('aria-label')); e.setAttribute('aria-label', T(first.get(e))); }
 }
-
-/** "Enter your cube" in the words of the Polaris: apps/shared/byhand.js says "squares", here they are stars, leaves and corners (#201). */
-export const FIELD = {
-  en: { first: 'Tap a colour, then its fields.', more: n => (n === 1 ? '1 field to go.' : `${n} fields to go.`), good: 'All fields are there, and they fit.', square: (n, c) => `Field ${n}: ${c}` },
-  he: { first: 'לחצו על צבע, ואחר כך על השדות שלו.', more: n => (n === 1 ? 'נשאר שדה אחד.' : `נשארו ${n} שדות.`), good: 'כל השדות מלאים, והכול מתאים.', empty: 'ריק', square: (n, c) => `שדה ${n}: ${c}`, small: (n, k, all) => `פאה ${n}: ${k} מתוך ${all} מלאים` },
-};

@@ -1,6 +1,6 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see. It is data: tests read it too.
 // acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say, arrows}: first the
-// sentence, with an arrow, then the turn. A pink outline goes with its piece when the Skewb turns, a cyan one is a place and stays.
+// sentence, with an arrow, then the turn. An orange outline goes with its piece when the Skewb turns, a cyan one is a place and stays.
 // {say, show}: turns that only show something and end where they began; the reader doesn't do them, and they are not in `turn`.
 // Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
 import { whole } from './cube.js';

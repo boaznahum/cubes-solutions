@@ -35,10 +35,10 @@ export const SAY = {
   y: 'Then turn the whole cube, y: like U, so the right face comes to the front.',
   hold: name => `The ${name} face is in front now.`,
   empty: 'No tile to check in front.',
-  source: 'There is one tile to check in front: pink.',
+  source: 'There is one tile to check in front: orange.',
   emptyFor: colour => `No tile in front is one for the ${colour} cases.`,
   several: n => `There are ${NUMBER[n]} tiles to check in front. We take them one by one.`,
-  nth: n => (n === 1 ? 'The first tile: pink.' : `Now the ${NTH[n]} tile: pink.`),
+  nth: n => (n === 1 ? 'The first tile: orange.' : `Now the ${NTH[n]} tile: orange.`),
   look: n => `Look at case ${n}.`,
   no: n => `Case ${n} doesn't fit.`,
   cyanFull: 'A tile stands in the cyan slot.',
@@ -148,7 +148,7 @@ function all(start, cases, way, from = 'photos', later = null) {
       const look = [{ say: SAY.down(n), marks: orange, rest: true }, ...groups.map(([w, g]) => ({ say: SAY.at(w, g.length, n), marks: g, rest: true })), { marks: [] }, SAY.plan[slow() ? 'learn' : 'quick'], ...(slow() ? [SAY.skip] : [])];
       if (!round) opening([...look, SAY.start]); else step({ opens: 2, title: 'Step 2', place: { part: 2 }, acts: [SAY.part[2], ...SAY.goal[2], ...look] });
     }
-    else step({ title: n === 1 ? '1 tile not in place yet' : `${n} tiles not in place yet`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Pink: ' + groups.map(([w, g]) => `${g.length} at the ${w}`).join(', ') + '.' }] });
+    else step({ title: n === 1 ? '1 tile not in place yet' : `${n} tiles not in place yet`, acts: [SAY.again, SAY.down(n)], marks: orange, wait: false, lines: [{ text: 'Orange: ' + groups.map(([w, g]) => `${g.length} at the ${w}`).join(', ') + '.' }] });
     if (!fit) { step({ title: 'No case fits', acts: [SAY.none], lines: [{ text: 'Check the photos: is every long tile where it is on your cube?' }], end: true }); return steps; }
     if (slow()) stops.forEach((s, i) => {
       const acts = [], place = { colour: s.colour, side: s.side, dw: s.dw };

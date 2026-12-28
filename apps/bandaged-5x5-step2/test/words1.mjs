@@ -1,4 +1,4 @@
-// Is every sentence of step 1 true for the cube that the reader sees at that moment? Looks at the colours by itself, not at what the solution thinks. Also: the pink outline is on the piece, the cyan one on its place, also after every turn; and the yellow layer is done at the end.
+// Is every sentence of step 1 true for the cube that the reader sees at that moment? Looks at the colours by itself, not at what the solution thinks. Also: the orange outline is on the piece, the cyan one on its place, also after every turn; and the yellow layer is done at the end.
 //   python3 build/bank.py later SEED N 0 | node test/words1.mjs [broken] [-v]
 //   broken: is the check strict? Says one sentence in the place of another, or puts an outline on another piece: each must be found
 import fs from 'node:fs';
@@ -28,12 +28,12 @@ function check(cube, way, name) {
     const marked = (marks, when) => {                                   // orange: the piece; cyan: its place on top, wherever the top has been turned to, or where a side layer that isn't home yet has taken it (#75)
       const o = marks.filter(m => m.colour === 'orange').map(m => m.place), y = marks.filter(m => m.colour === 'cyan').map(m => m.place); if (!o.length && !y.length) return;
       const squares = ALL[where()], good = [...ALL[place], ...Object.entries(net).filter(([, n]) => n).flatMap(([f, n]) => ALL[place].map(id => Array(n).fill(f + 'w').reduce((p, m) => moved(p, m), id)))]; if (swap?.[0] === 'orange') o[0] = Object.values(ALL).flat().find(id => !squares.includes(id)); if (swap?.[0] === 'cyan') y[0] = 'U33'; if (swap?.[0] === 'after' && when === 'after') o[0] = 'F33';
-      sentences++; if (o.length !== 1 || !squares.includes(o[0])) no(`pink outline, ${when}`, `${name}, ${way}, ${s.title}`); if (y.length > 1 || y.length && !good.includes(y[0]) || !y.length && where() !== place && when === 'said') no(`cyan outline, ${when}`, `${name}, ${way}, ${s.title}`);
+      sentences++; if (o.length !== 1 || !squares.includes(o[0])) no(`orange outline, ${when}`, `${name}, ${way}, ${s.title}`); if (y.length > 1 || y.length && !good.includes(y[0]) || !y.length && where() !== place && when === 'said') no(`cyan outline, ${when}`, `${name}, ${way}, ${s.title}`);
     };
     let place = start;
     for (const a of s.acts) {
       const say = tell(typeof a === 'string' ? a : a.say), next = turns[k], is = ok => { heard.add(say); sentences++; if (!ok) no(say, `${name}, ${way}, ${s.title}`); };
-      const e = /^Now the yellow and (\w+) edge: pink\.$/.exec(say), v = /^Now the yellow, (\w+) and (\w+) corner: pink\.$/.exec(say);
+      const e = /^Now the yellow and (\w+) edge: orange\.$/.exec(say), v = /^Now the yellow, (\w+) and (\w+) corner: orange\.$/.exec(say);
       if (e || v) { mine = ['Y', ...(e || v).slice(1).map(w => NAMES[w])].sort().join(''); is(!!where() && where() !== undefined && !fit(where())); place = start = goal(); told = new Set(); net = {}; }
       if (a.marks) marked(a.marks, 'said'); if (a.move && a.along) marked(a.along, 'during a turn');
       if (say === SAY5.in3[1]) is(JSON.stringify((a.flash || []).map(m => m.place).sort()) === JSON.stringify([...'UDFRBL'].flatMap(f => ['11', '13', '15', '31', '33', '35', '51', '53', '55'].map(x => f + x)).sort()));

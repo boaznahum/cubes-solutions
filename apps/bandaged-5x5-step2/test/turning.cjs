@@ -1,4 +1,4 @@
-// The pink outline while a case's moves are turned: a sheet of pictures for the eye.
+// The orange outline while a case's moves are turned: a sheet of pictures for the eye.
 //   NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [number of a ready cube] [which case of it]
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const root = path.join(__dirname, '../../..'), TYPE = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.css': 'text/css' };

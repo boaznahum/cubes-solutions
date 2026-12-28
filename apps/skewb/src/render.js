@@ -2,10 +2,9 @@
 // It is held as in the guide's pictures: the front is the big face, the top and the right are seen too. The three hidden faces float beside it.
 // One hidden canvas draws for every Skewb on the page: a phone allows only a few WebGL canvases.
 import { AXIS, CELLS, CORNERS, FACES, PLACE, SPIN, inTurn, placeOf, spun } from './cube.js';
-import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
 const PLASTIC = { Y: '#f1e806', W: '#f0eee7', B: '#4fa3d2', G: '#74cc1c', R: '#cb1c34', O: '#f56c08', grey: '#a9a7a1', body: '#17171a', back: '#3b3b40' };
-const MARK = { orange: PINK, cyan: '#00c3f5', edge: RIM_WHITE };
+const MARK = { orange: '#ff8a10', cyan: '#00c3f5' };
 const SEAM = .003, TIP = .2, ACUTE = .075, EDGE = .042, LIP = .008, DEEP = .42;      // the Skewb goes from -1 to 1. Half a seam; the radius of a centre's four ends, of a corner's two sharp ends, of the Skewb's own edges, of an edge along a seam; where the coloured walls end
 const linear = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
 const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, ...MARK }).map(([k, v]) => [k, linear(v)]));
@@ -115,7 +114,7 @@ class Scene {
     g.linkProgram(p); g.useProgram(p);
     this.u = Object.fromEntries(['turn', 'spin', 'cam', 'place', 'view', 'shift', 'colour', 'plain', 'eye', 'cut', 'open'].map(n => [n, g.getUniformLocation(p, n)]));
     this.mesh = {};
-    for (const [n, v] of Object.entries({ corner: field('corner', true), centre: field('centre', true), cornerFlat: field('corner'), centreFlat: field('centre'), cornerFrame: frame(TRIANGLE, [EDGE, ACUTE, ACUTE]), centreFrame: frame(DIAMOND, Array(4).fill(TIP)), cornerLine: frame(TRIANGLE, [EDGE, ACUTE, ACUTE], .012), centreLine: frame(DIAMOND, Array(4).fill(TIP), .012), cornerEdge: frame(TRIANGLE, [EDGE, ACUTE, ACUTE], .03), centreEdge: frame(DIAMOND, Array(4).fill(TIP), .03), core: ball(.6), plate: plate() })) {
+    for (const [n, v] of Object.entries({ corner: field('corner', true), centre: field('centre', true), cornerFlat: field('corner'), centreFlat: field('centre'), cornerFrame: frame(TRIANGLE, [EDGE, ACUTE, ACUTE]), centreFrame: frame(DIAMOND, Array(4).fill(TIP)), cornerLine: frame(TRIANGLE, [EDGE, ACUTE, ACUTE], .012), centreLine: frame(DIAMOND, Array(4).fill(TIP), .012), core: ball(.6), plate: plate() })) {
       const a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(v), g.STATIC_DRAW);
       for (const [k, at, many] of [['at', 0, 3], ['normal', 12, 3], ['shade', 24, 1], ['far', 28, 1]]) { const l = g.getAttribLocation(p, k); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, many, g.FLOAT, false, 32, at); }
       this.mesh[n] = [a, v.length / 8];
@@ -127,8 +126,8 @@ class Scene {
     g.uniformMatrix3fv(u.turn, false, turn); g.uniformMatrix3fv(u.spin, false, spin); g.uniform3fv(u.place, place);
     g.uniform4f(u.colour, ...colour, alpha); g.uniform1f(u.plain, plain); g.bindVertexArray(a); g.drawArrays(g.TRIANGLES, 0, n);
   }
-  /** An outline: the piece's has a white line on both sides, a place's a thin dark one, so that it is seen on every colour. */
-  mark(id, m, how) { const o = { ...how, alpha: m.alpha ?? 1, plain: 1 }; if (m.colour === 'orange') this.put(kind(id) + 'Edge', LIN.edge, o); else if (o.alpha > .6 && !m.inner) this.put(kind(id) + 'Line', LIN.body, o); this.put(kind(id) + 'Frame', LIN[m.colour], o); }
+  /** An outline, with a thin dark line round it: it must be seen on a field of its own colour. */
+  mark(id, m, how) { const o = { ...how, alpha: m.alpha ?? 1, plain: 1 }; if (o.alpha > .6 && !m.inner) this.put(kind(id) + 'Line', LIN.body, o); this.put(kind(id) + 'Frame', LIN[m.colour], o); }
   /** While a half turns, light comes to the walls of its cut. */
   open(t) { const { g, u } = this, half = t && t.move.half; g.uniform3f(u.cut, ...(half ? t.move.axis : [0, 0, 0])); g.uniform1f(u.open, half ? Math.min(1, 6 * Math.min(t.f, 1 - t.f)) : 0); }
   /** Which way we look, and where its middle is on the picture. */

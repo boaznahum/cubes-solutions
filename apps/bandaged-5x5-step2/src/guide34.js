@@ -93,7 +93,7 @@ export function part(n, { cube, step, next, slow, later, known }) {
     // how much is left, all of it in orange
     const c0 = cube.colours, left = n === 3 ? sides.flatMap(f => ['2', '4'].filter(k => c0[`${f}1${k}`] !== c0[f + '33']).map(k => `${f}1${k} ${f}2${k}`)) : Object.keys(c0).filter(id => ['x', 't'].includes(kind(id)) && id[0] !== 'U' && c0[id] === c0.U33);
     step({ title: n === 3 ? `${left.length} tiles on the wrong face` : left.length === 1 ? '1 yellow piece not on top yet' : `${left.length} yellow pieces not on top yet`, place: place(), acts: [...(k ? [S.good] : []), n === 3 ? S.wrong(left.length) : S.below(left.length)], marks: out('orange', left), wait: false, part: n });
-    const orange = out('orange', hit.pairs.map(p => p[0])), legend = { text: 'Pink: the piece. Cyan: where it goes.' };
+    const orange = out('orange', hit.pairs.map(p => p[0])), legend = { text: 'Orange: the piece. Cyan: where it goes.' };
     const y = why => turns.flatMap(m => [why, { move: m, say: { y: SAY_Y.y, y2: SAY_Y.y2, "y'": SAY_Y["y'"] }[m], along: n === 3 ? marks(now) : out('orange', now.map(p => p[0])) }]);
     const acts = n === 3
       ? [{ say: now.length > 1 ? S.two : S.tile(NAMES[c0[now[0][0].split(' ')[0]]]), marks: marks(now) }, ...y(S.bring)]

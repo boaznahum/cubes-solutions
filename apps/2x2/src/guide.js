@@ -1,6 +1,6 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see. It is data: tests read it too.
 // acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say}: first the
-// sentence, then the turn. A pink outline goes with its piece when the cube turns, a cyan one is a place and stays; it goes with the turn that takes its place away and with the one that brings it back.
+// sentence, then the turn. An orange outline goes with its piece when the cube turns, a cyan one is a place and stays; it goes with the turn that takes its place away and with the one that brings it back.
 // Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
 import { STEPS, next } from './engine.js';
 import { PLACES, square } from './cube.js';
@@ -34,13 +34,13 @@ export const SAY = {
   yellowUp: 'Turn the whole cube over, x2: yellow comes to the top.',
   // step 1a: the first corner
   any: 'Any corner with white can be the first one.',
-  take: { 1: 'We take this one: pink.', 2: 'We start with these two, because they fit already: pink.', 3: 'We start with these three, because they fit already: pink.' },
+  take: { 1: 'We take this one: orange.', 2: 'We start with these two, because they fit already: orange.', 3: 'We start with these three, because they fit already: orange.' },
   here: 'White on top, and the corner at the front, on the left. It is done, without a turn.',
   hereRow: 'White on top, and the first of them at the front, on the left.',
   fit: 'The two in front fit: they have the same colour there.',
   // step 1b: the next corner
   which: colour => `The corner that is done has ${colour} in front. The next one is the other corner with white and ${colour}.`,
-  now: (piece, names) => `Now the ${list(names)} corner: pink.`,
+  now: (piece, names) => `Now the ${list(names)} corner: orange.`,
   place: 'Its place is at the top, in front, on the right: cyan.',
   fits: 'It is there already: white on top, and the two front stickers match.',
   pass: 'It goes to the left, and the next one comes beside it.',
@@ -64,14 +64,14 @@ export const SAY = {
   sameTwo: 'The same two colours: it is in its place.',
   notSame: 'Not the same two colours: it is not in its place.',
   others4: 'We look at the others like that too.',
-  count: { 0: 'No corner is in its place: turn on.', beside: 'Two corners are in their places, side by side: pink. The other two are swapped.', across: 'Two corners are in their places, across from each other: pink. The other two are swapped.' },
+  count: { 0: 'No corner is in its place: turn on.', beside: 'Two corners are in their places, side by side: orange. The other two are swapped.', across: 'Two corners are in their places, across from each other: orange. The other two are swapped.' },
   turnOn: 'One corner is in its place. We need two side by side, so turn on.',      // Advanced
   none1: 'No corner is in its place.', untilOne: 'Turn the top until a corner is in its place.',      // the beginner's way: one corner first (#197)
   one: 'We need only one corner in its place.',      // then `take`
   stays: 'It must be at the front, on the right. There it stays.',
   noTurnYet: "From now on, until Step 3, don't turn the whole cube.",
   others: 'Now count the other three.', othersAgain: 'Count the other three again.',
-  rest: { 0: 'None of them is in its place.', 1: 'Only one of them is in its place: pink. The other two are swapped.' },
+  rest: { 0: 'None of them is in its place.', 1: 'Only one of them is in its place: orange. The other two are swapped.' },
   round: 'The moves take the other three corners one place further.',
   parity: 'This is called parity.', parityWhy: 'A 3x3 never shows it alone: there, edges are swapped too.',      // (#187)
   atLeft: "It doesn't matter which corner is in its place: the moves swap the two on the left.",

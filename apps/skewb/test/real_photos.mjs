@@ -24,5 +24,5 @@ const mixed = a => a.map(x => [r(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1
     const x = assemble(mixed([...FACES]).map(f => { const w = n(4), ids = [f, ...[0, 1, 2, 3].map(k => S[f][(k + w) % 4])], of = ids.map((id, k) => real[c.colours[id]].squares[k]); return { ...real[c.colours[f]], squares: of }; }));
     if (x.error) again++; else if (new Set(x.cubes.map(held)).size < x.cubes.length) twice++; else if (x.cubes.some(y => held(y) === held(c))) { x.cubes.length > 1 ? among++ : alone++; if (x.unsures[0].length) frames++; } else if (x.unsures[0].length || x.cubes.length > 1) warned++; else silent++;
   }
-  console.log(silent || twice ? 'WRONG' : 'ok   ', `${N} scrambled ones from real fields: right ${alone}, among several ${among} (with pink frames ${frames}); new photos ${again}; wrong with a warning ${warned}, wrong without a word ${silent}, one Skewb offered twice ${twice}`); if (silent || twice) bad++; }
+  console.log(silent || twice ? 'WRONG' : 'ok   ', `${N} scrambled ones from real fields: right ${alone}, among several ${among} (with orange frames ${frames}); new photos ${again}; wrong with a warning ${warned}, wrong without a word ${silent}, one Skewb offered twice ${twice}`); if (silent || twice) bad++; }
 process.exit(bad ? 1 : 0);
