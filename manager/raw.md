@@ -37,3 +37,9 @@ last: 1798485070
     app https://claude.ai/code/session_01YRgLpcjta4KCDRYGvagtxQ
     video https://claude.ai/code/session_01YRgLpbXtUVKSBLpDTEqQFq
     #140 verdict still running (about 1 h).
+
+## new 2026-12-28 19:15 UTC, from bandaged-qa
+    Bandaged 5x5: all three of my team have their role (opus, medium), nothing in work:
+    Guide https://claude.ai/code/session_01YRgLpaKgUQoPivq2JWpf7N
+    App https://claude.ai/code/session_01YRgLpcMtFGd4R6J8vy4BnE
+    Video https://claude.ai/code/session_01YRgLpYSXBekb3igfgfLx6h
