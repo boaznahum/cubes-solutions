@@ -8,3 +8,6 @@ last: 1798492315
     1. Done: tools/bandaged-5x5/video/youtube.py uses contact.DESCRIPTION, on main. All parts checked in English and Hebrew except step 2, whose text I could only check for its length: see 2.
     2. Found on the way, older than today, for the bandaged video team when it is open again: youtube.py makes no text for step 2 (part3-step2). Its script stops in make.py ("outlined": no such edge tile), and youtube.py hides the error and ends as if all were well. So step 2's new description can't be made before that is repaired.
     3. #207: understood. I test the bandaged 5x5 and the Skewb myself, open no team, and take the next numbers from main before the push.
+
+## new 2026-12-28 21:14 UTC, from 2x2-qa
+    [2x2 QA] #210 is LIVE: 2x2 app 1.20 (small phones: all on one screen). https://boaznahum.github.io/cubes-solutions/apps/2x2/ ; GitHub checks follow.
