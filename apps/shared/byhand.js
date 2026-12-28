@@ -7,6 +7,7 @@
 //   check(colours) -> { wrong: [ids], why }: at once after each tap, with empty fields too; an empty one is no fault. wrong and why are empty when all is well so far
 //   draw(canvas, colours, side, wrong, turn): the picture of the cube, held for this side; turn: it is turned to here from the side before
 //   T(text): how, why and the names of the colours in the reader's language; keep(state): keep it for a reload, state is plain JSON; done(colours, side): all is there and fits; leave(): back to where the reader came from
+//   words, only where the fields aren't squares: { en: { first, more, ... }, he: { ... } }, what is other than in TEXT (#201)
 // It returns { open(state) }: shows it, with what was kept, or empty.
 const TEXT = {
   en: { title: 'Enter your cube', side: (n, all) => `Side ${n} of ${all}`, first: 'Tap a colour, then its squares.', more: n => (n === 1 ? '1 square to go.' : `${n} squares to go.`), good: 'All squares are there, and they fit.', pick: 'Tap a colour first.', as: 'Hold your cube as in the picture.', undo: 'Undo', back: 'Back', next: 'Next side', done: 'Done', clear: 'Empty all', left: n => `${n} to go`, over: n => `${n} too many`, empty: 'empty', square: (n, c) => `Square ${n}: ${c}`, small: (n, k, all) => `Side ${n}: ${k} of ${all} entered`, palette: 'The colours', picture: 'Your cube, held for this side', full: 'done' },
@@ -23,8 +24,8 @@ const LOOKS = `.byhand h2 { border: 0; margin: .2rem 0 0; padding: 0; display: f
 @media (max-height: 480px) and (min-width: 560px) { .byhand { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; } .byhand > * { grid-column: 2; } .byhand h2, .byhand .how, .byhand .now { grid-column: 1; } .byhand .now { grid-row: 3 / 7; } .byhand .face { width: min(26vw, 56svh); } .byhand .colours { grid-row: 1 / 3; } }`;
 const make = (name, more = {}, ...inside) => { const e = Object.assign(document.createElement(name), more); e.append(...inside); return e; };
 
-export function byHand({ section, colours, many, sides, given = {}, check, draw, T, keep, done, leave }) {
-  const root = document.documentElement, t = () => TEXT[root.lang === 'he' ? 'he' : 'en'], all = [...new Set(sides.flatMap(s => s.cells.map(c => c[0])))], count = Object.keys(colours).length;
+export function byHand({ section, colours, many, sides, given = {}, check, draw, T, keep, done, leave, words = {} }) {
+  const root = document.documentElement, t = () => { const l = root.lang === 'he' ? 'he' : 'en'; return { ...TEXT[l], ...words[l] }; }, all = [...new Set(sides.flatMap(s => s.cells.map(c => c[0])))], count = Object.keys(colours).length;
   document.head.append(make('style', { textContent: LOOKS })); section.classList.add('byhand');
   let c = {}, side = 0, past = [], picked = null, turned = true, asked = false;      // past: what each tap changed, {id: what was there}; turned: come here from the side before; asked: a square was tapped before a colour
   const title = make('span'), where = make('small'), how = make('p', { className: 'how' }), face = make('div', { className: 'face' }), picture = make('canvas'), palette = make('div', { className: 'colours' }), say = make('p', { className: 'say' }), small = make('div', { className: 'sides' });
