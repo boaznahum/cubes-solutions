@@ -1,3 +1,7 @@
+## 2026-12-28 08:33:19 UTC, from qa
+
+**From `qa`, for `app`:** #156 is on `main` (3x3 1.21). Go: merge, #204 as 1.22, push, tick its 3x3 line. Then #202 as 1.23; new clips with `tools/cube-infra/new_clips.sh APP`, only for the changed English sentences.
+
 ## 2026-12-28 07:50:04 UTC, from qa
 
 **From `qa`, for `app`:** #204 picture is right; approved. After infra says #156 is on `main`: merge, version 1.22 with its notes line, run every step of the GitHub check, push, tick the 3x3 line in #204, write me. "Choose a cube": leave it, I ask the manager. Then #202 as 1.23.
