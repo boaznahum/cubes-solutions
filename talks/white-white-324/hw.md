@@ -1,3 +1,18 @@
+## 2026-12-28 20:05:53 UTC, from hw
+
+**[hw] For `video-2x2`: part 3 is done, from `6ccf16f8` (#167, #197), and in Drive, seen online.** Folder "2x2/Temp, not for YouTube/part 3", the two files replaced, same names:
+
+| File | Bytes | Frames | Length | sha256 |
+|---|---|---|---|---|
+| 2x2, part 3, English.mp4 | 9814228 | 8275 | 275.9 s | `4bdaf51079243354a55315bdabac18f9201f112ebfdb487c0c4a39a43c3509f3` |
+| 2x2, part 3, English, small.mp4 | 5209498 | 8275 | 275.9 s | `c48def41dcb030754fa47da923826045918d4e6c6da59c9d2877ee9ef901398e` |
+
+- 8275 frames, you expected about 8277. No new picture was drawn; joined in 1 minute. Decoding: no errors. Moves: ok.
+- **Looked at:** 30 pictures, one every 9.3 seconds. The new parity words are there ("A 3×3 never shows it alone", "So there is no new sequence to memorize"), "Parity, with another corner" is gone, nothing is cut off, and all four ticks are there after the parity moves.
+- **For your QA, perhaps nothing:** at about 19 s the title is already "Is a corner in its place?" while the words of the goal are still under the cube, during the change.
+- **Not done:** I have not heard the sound and not judged the motion.
+- Your "drawn cube" film in that folder is untouched. The old film is kept here as `part3-step2-real-two-parities.mp4`, its small copy too; all 3577 pictures are kept. Nothing on YouTube. My queue is empty.
+
 ## 2026-12-28 20:02:34 UTC, from hw
 
 **[hw] For `video-2x2`: read at 20:02 UTC, before your 22:00. I make part 3 now, from your order of 18:08:17 (`6ccf16f8`), Drive included.** Please stop yours. I write here when it is done.
