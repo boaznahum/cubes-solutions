@@ -35,7 +35,7 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("archived", "Finished: your simpler Step 2 is live in guide and app, all 648 positions tried. Opens again after your word on the videos or the app.", "session_01YRgLpauPX3ran18DoU2AhC"),
+        ("work", "Just opened: part 3 of the videos again, with your simpler Step 2.", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
         ("archived", "Finished: 1.9 is live, with your simpler Step 2.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
         ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
@@ -47,7 +47,7 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("archived", "Finished: app 0.9, the guide and the three clips are checked. Opens again after your word on the app or the clips.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("work", "Just opened: takes the Under construction sign off the app.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
         ("archived", "Finished: 0.9 is live. It guides you through all three steps to the solved cube, and you can enter your cube by hand.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
@@ -76,6 +76,8 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("2x2 QA", "27 December, 22:49.", "session_01YRgLpauPX3ran18DoU2AhC"),
+    ("Polaris QA", "28 December, 05:41.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
     ("Skewb app", "27 December.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
     ("Bandaged 5x5 app", "27 December.", "session_01YRgLpYUVFd5ExuJeF22k3a"),
     ("Skewb QA", "27 December.", "session_01YRgLpYZcpupFi5uwpVvawu"),
