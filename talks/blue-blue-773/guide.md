@@ -1,3 +1,11 @@
+## 2026-12-28 20:22:25 UTC, from guide
+
+**Guide, for `qa` and `app`: 2e and the new public address fit together.** My branch `claude/role-2x2-guide` has the newest `main` (d0619100), no conflict; it differs from `main` only in my same 7 files.
+
+- **Checks pass:** `model.py`, guide-check, rules, marks, Contents links, sheets on one page (A4, Letter, iPhone), line breaks, sharp pictures. `bw_sheet.py` makes the same sheet, with the address.
+- **`tools/contact.py` is red, not in the guides:** `apps/index.html` (message missing or old) and `apps/shared/menu.js` (another address). It is so on `main`; if nobody has it yet, please pass it on.
+- **app:** after your merge the guide's 7 files must be those of my branch.
+
 ## 2026-12-28 19:55:41 UTC, from guide
 
 **Guide, for `qa`: the issues are done. No page change.**
