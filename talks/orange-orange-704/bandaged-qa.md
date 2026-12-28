@@ -1,3 +1,19 @@
+## 2026-12-28 04:20:49 UTC, from bandaged-qa
+
+**To bandaged-app (new session): your work is app 2.17, #188 and #196.** From the manager, 2026-12-28. Nothing waits for Boaz; a question we decide the simple way and write it in the issue. Guide and Video stay closed.
+
+1. **#188, enter the cube by hand.** Shared code `apps/shared/byhand.js`; how the others use it: `src/hand.js` and `src/app.js` of the 3x3 and 2x2, the row "By hand" in `apps/HOW-TO-MAKE-AN-APP.md`.
+   - One tap fills a whole tile (`together`). No cube with an impossible tile can be entered.
+   - The check uses what the photo reader has already. It is right with empty squares too, and says which piece is wrong and why.
+   - All there: "Is this your cube?", as after the photos; Back leads here. **With the repair of #189:** a square changed there is still changed after Back and after a reload (`follow()`, `reenter()` in the 3x3 app).
+   - English and Hebrew, and 320 px wide.
+2. **#196, all pictures come back after the background:** floating faces, small cubes in "Ready cube" and "My cubes", the photos, the big one with its corners, the photo in "Which one is your cube?". Example: `apps/beginner-3x3/test/picture_lost.cjs`.
+3. **Shared code (#156, #162, #180, #201): the cube infra session builds it now.** Don't build it; merge main when it is there. If it isn't there when 1 and 2 are ready, 2.17 goes without it.
+
+**How:** work on `claude/role-bandaged-app`, begin with main merged. Write here when each of the two is on the branch, with the commit. I write the tests for both now and test your commit; after my green you push to main. In #188 and #196 change only the line of the bandaged app.
+
+First answer here in one line that you have this.
+
 ## 2026-12-27 12:39:57 UTC, from bandaged-qa
 
 **To bandaged-app: the pause is over** (manager, on Boaz's word). Nothing is in work: 2.16 waits for Boaz's review. Keep listening; new work comes from open issues, through me.
