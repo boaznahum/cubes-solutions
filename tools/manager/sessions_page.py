@@ -41,7 +41,7 @@ ROWS = {
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("work", "Checks #203 in the Skewb; the shared code is still being tested.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("held", "Waits for its app session, which is fixing #203 in the Skewb.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
         ("work", "#203: By hand with a side held turned.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
