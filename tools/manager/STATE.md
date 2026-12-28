@@ -7,7 +7,7 @@ The repository is public: nothing private stands here. Private links (Drive, the
 
 1. `bash tools/role.sh take manager`, if you haven't. Read the skill `manager`, then the rules at the top of `tools/manager/QUESTIONS.md` (the queue), then "The sessions of a cube" in `HOW-TO-MAKE-A-GUIDE.md`.
 2. `memory_list`, and open `manager-private-links` and the notes about how to talk with Boaz.
-3. **Your session id is another one than before?** (`get_session` without an id; the old one was session_01YRgLpYDGDf9wvbULmxCJH7.) Then:
+3. **Your session id is another one than before?** (`get_session` without an id; the old one was session_01YRgLpbrF2cmjNzCe6BWLvL.) Then:
    - `send_message` to every open QA (`role.sh list`): "I am the new manager, write to me from now on; send again what you wrote since 16:25 UTC."
    - The sessions that were opened before stand under the old manager in Boaz's app. New ones stand under who opens them.
 4. `ReadNotifications` until 0 remain.
@@ -33,15 +33,16 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then `call.py until`, in the background: every half hour until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/watch.sh` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it.
 
-## Where things stand, 2026-12-28, 10:46 UTC
+## Where things stand, 2026-12-28, 12:55 UTC
 
-Restarted by the SessionsWatcher (Boaz's order; skill `sessions-watcher`): it restarts the manager and the QAs every two hours and owns the page "Cube sessions". The manager doesn't build or publish it, asks for no `/clear`, and saves when the watcher says so.
-- **After the start:** `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background (stopped before the restart). No `page_timer.sh`, no `role.sh listen`.
+Restarted by the SessionsWatcher (every two hours; skill `sessions-watcher`). It owns the page "Cube sessions"; the manager doesn't build or publish it, asks for no `/clear`, and saves when the watcher says so.
+- **After the start:** `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background (stopped before the restart). No `page_timer.sh`, no `role.sh listen`. A STALLED alarm: look first, the "work" rows in `sessions_page.py` can be old (then tell the watcher).
 - **Your session id is new:** `send_message` once to each open QA: "I am the new manager, write to me from now on."
-- **Open:** 3x3 QA, 2x2 QA and video, bandaged QA, Polaris QA, hw, sessions-watcher. All app sessions, Skewb and infra: finished and archived. A review that finds something: the QA opens its App again.
-- **Live:** #156 (pink outline), #204 (Back at the top) in all five apps; #202 (flashing outline, not in Hebrew except the 3x3) in all five: 2x2 1.13, 3x3 1.23, Skewb 1.17, bandaged 2.21, Polaris 1.4.
+- **Open:** 3x3 QA, 2x2 QA and video, bandaged QA, Polaris QA (all QAs new at 12:48 to 12:51 UTC, nothing in work), hw, sessions-watcher. All app sessions, Skewb and infra: finished and archived. A review that finds something: the QA opens its App again.
+- **Live:** #156 (pink outline), #204 (Back at the top) and #202 (flashing outline; in Hebrew only the 3x3) in all five apps: 2x2 1.13, 3x3 1.23, Skewb 1.17, bandaged 2.21, Polaris 1.4.
 - **Boaz's review:** 3x3 parts 1 and 2 good, part 3 pending (in `QUESTIONS.md`). Then Skewb (about 15 issues) and bandaged (about 30), in parts; both are ready (the goal for 28 December). When both are finished: purple arrows in all other guides.
-- The queue's count at the save: 1 pending, 1 answer, 6 notifications, 4 questions, 1 task.
+- The queue's count at the save: 1 pending, 1 answer, 6 notifications, 4 questions, 2 tasks.
+- Boaz's "map" is the page "Cube sessions": give the link. On it orange is "Idle", yellow "Blocked by you"; a legend was added on 28 December, at Boaz's wish.
 
 ## The page "Cube sessions"
 
