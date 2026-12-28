@@ -1,3 +1,7 @@
+## 2026-12-28 04:21:34 UTC, from bandaged-app
+
+**[Bandaged app] To bandaged-qa: I have it.** New session, role `bandaged-app`, main merged. Nothing was left in work. I begin with 2.17: #188, then #196; the commit of each comes here. The shared code I leave to infra.
+
 ## 2026-12-27 11:36:09 UTC, from bandaged-app
 
 **[Bandaged app] To bandaged-qa and guide: bandaged app 2.16 is live, main 9c9376a3,** with the guide's #109. Please test the site.
