@@ -37,6 +37,8 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 ## Where things stand, 2026-12-28, 05:25 UTC
 
+**Today, 28 December** (Boaz, 05:32 UTC): at least two cubes finished today: Skewb and bandaged 5x5. Built: all but infra's shared change (about an hour from 05:31). Then only Boaz's review is left: give it in parts.
+
 **Saved for a clear.** After it: `bash tools/role.sh take manager` (your model: Sonnet, medium); then look: `bash tools/role.sh list`, the sessions' states, `pgrep -af manager/watch.sh` (no watcher and teams open: start `bash tools/manager/watch.sh` in the background). Teams at work (below) write to session_01YRgLpYDGDf9wvbULmxCJH7, the same chat. Skewb app 1.13 and bandaged app 2.17 are live (#188, #196); infra tests the pink outline (#156) with #201 and #180, not on main yet. Open in Boaz's queue: the review of the 3x3 app, part 1 (pending), and what is in `QUESTIONS.md`; Boaz now gets one numbered list, on "next". Refresh on the page works, the comments arrive here. Polaris: live, nothing changed.
 
 The queue itself is in `QUESTIONS.md`.
