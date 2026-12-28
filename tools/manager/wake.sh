@@ -1,6 +1,6 @@
 #!/bin/bash
 # The manager is woken at most once in T minutes (Boaz, 2026-12-28). T: tools/manager/period on main.
-# Whatever is for it waits in one raw queue, manager/raw.md on the inbox branch: one writer at a time, because a push
+# Whatever is for it waits in one background queue, manager/raw.md on the inbox branch: one writer at a time, because a push
 # that lost the race is made again from the new file.
 #
 #     bash tools/manager/wake.sh add YOUR-ROLE < message.md   # every session and watcher, in place of send_message
@@ -8,7 +8,7 @@
 #                                          # something waits AND T has passed since the manager's last wake
 #     bash tools/manager/wake.sh take      # the manager, first at every wake, also when Boaz writes: prints all that waits
 #     bash tools/manager/wake.sh done      # the manager, after the round: removes what it took
-#     bash tools/manager/wake.sh show      # the raw queue as it is
+#     bash tools/manager/wake.sh show      # the background queue as it is
 #
 # Untaken or unfinished items stay: a manager that was restarted in the middle gets them again.
 here=$(cd "$(dirname "$0")" && pwd)
@@ -21,7 +21,7 @@ last() { local n; n=$(sed -n '1s/^last: //p' <<<"$1"); echo "${n:-0}"; }      # 
 body() { [ -z "$1" ] || sed '1{/^last: /d}' <<<"$1"; }
 save() {    # text of the commit, function that prints the new file from the old one ($old)
   local n; for n in 1 2 3; do put "$file" "$1" "$2" >/dev/null && return 0; sleep $((RANDOM % 5 + 2)); done
-  echo "the raw queue could not be written" >&2; return 1
+  echo "the background queue could not be written" >&2; return 1
 }
 now_is() { get; old=$(git show "$ref:$file" 2>/dev/null); }
 
@@ -33,11 +33,11 @@ add)
     echo "last: $(last "$old")"; [ -z "$(body "$old")" ] || printf '%s\n\n' "$(body "$old")"
     [[ "$old"$'\n\n' == *"from $from"$'\n'"$block"$'\n\n'* ]] || printf '## new %s, from %s\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$from" "$block"
   }
-  save "raw queue: from $from" added && echo "in the manager's raw queue; it reads it at its next wake (at most $(period) minutes)" ;;
+  save "background queue: from $from" added && echo "in the manager's background queue; it reads it at its next wake (at most $(period) minutes)" ;;
 take)
   now=$(date +%s)
   taken() { echo "last: $now"; body "$old" | sed 's/^## new /## taken /'; }
-  save "manager: took the raw queue" taken || exit 1
+  save "manager: took the background queue" taken || exit 1
   if grep -q '^## ' <<<"$old"; then body "$old" | sed 's/^## \(new\|taken\) /## /'; else echo "nothing waits"; fi ;;
 done)
   rest() { echo "last: $(last "$old")"; body "$old" | awk '/^## /{ skip = /^## taken / } !skip'; }
@@ -50,7 +50,7 @@ wait)
     new=$(grep '^## new ' <<<"$old")   # at night, Boaz's time, a phone call that still waits wakes nobody
     [ "$(TZ=Asia/Jerusalem date +%-H)" -ge 7 ] || new=$(grep -v ', from call$' <<<"$new")
     if [ -n "$new" ] && [ $(($(date +%s) - $(last "$old"))) -ge $(($(period) * 60)) ]; then
-      echo "WAKE: $(grep -c '^## new ' <<<"$old") new in the raw queue. Run: bash tools/manager/wake.sh take"; exit 0
+      echo "WAKE: $(grep -c '^## new ' <<<"$old") new in the background queue. Run: bash tools/manager/wake.sh take"; exit 0
     fi
     sleep 60
   done

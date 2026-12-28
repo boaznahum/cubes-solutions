@@ -24,7 +24,7 @@ def main():
     rep('cheat-sheet.html">', 'cheat-sheet-bw.html">')                       # the canonical link
     rep('<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>',
         '<a class="print-btn" href="cheat-sheet.html">In colour</a>')
-    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1220b", ".svg?v=1220bw2")   # bump with the pictures
+    c = c.replace('src="img/s', 'src="img/bw/s').replace(".svg?v=1220b", ".svg?v=1220bw2").replace(".svg?v=1228p", ".svg?v=1220bw2")   # bump with the pictures
     c = c.replace("outlined in orange", "outlined with a dashed line")
     c = c.replace('<body class="cheat">', '<body class="cheat phone-fit">')      # too long on an iPhone without it (style.css)
     rep("<h1>ShengShou Five Axis 3x3 cheat sheet</h1>",
