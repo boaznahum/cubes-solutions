@@ -409,10 +409,7 @@ def fig_step2():
     assert right(before(once)) == right(before(twice)) == {"UFR"} and right(before(swap)) == {"UFR", "UBR"}
     down("cycle-1.svg", "none: move the three", "here once is enough", before(once), once, [once], cheat="none: do it once")
     down("cycle-2.svg", "none: the other way round", "the same sequence twice", before(twice), twice, [f"({once}) ×2"], cheat="other way round: twice")
-    down("parity-1.svg", "parity, the other one at the back right", "now all four are in their places", before(swap), swap, [f"{once} U2", f"{once} U'"], cheat="only one: parity")
-    st = pick(lambda s: len(up(s)) == 4 and right(s) == {"UFR", "UBL"})
-    assert right(M.run(swap, st)) == {"UFR"}
-    down("parity-2.svg", "parity, the other one elsewhere", "now it is none of the three: 2d", st, swap, [f"{once} U2", f"{once} U'"], cheat=None, arrows=False)
+    down("parity-1.svg", "only one: parity", "here all four fit at once", before(swap), swap, [f"{once} U2", f"{once} U'"], cheat="only one: parity")
 
 
 BEHIND = ("left", "back")
