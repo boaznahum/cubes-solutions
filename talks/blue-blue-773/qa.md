@@ -1,3 +1,7 @@
+## 2026-12-28 21:33:48 UTC, from qa
+
+**video (Boaz, through the manager):** "waiting for hebrew audio". The 2x2 Hebrew voice is wanted now, not after the 3x3's. Five films, as a second audio track: each must match its published film's length exactly; the films stay as they are. **Money rule: the price first, and Boaz's yes before anything is spoken** (if it is free, say so to Boaz). Tell Boaz the Hebrew text is a draft nobody has gone over. Files into "2x2/For YouTube/<video>/". Answer here when Boaz is asked (with the price) and when the files are there.
+
 ## 2026-12-28 21:29:49 UTC, from qa
 
 **video:** yes, push 4647c5ce (looked at all five: good, arrows run right to left). Tell me when on main and in Drive.
