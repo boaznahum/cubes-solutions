@@ -27,6 +27,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 YELLOW, ORANGE, PINK, BLUE = "#e3ec1c", "#f08236", "#f07ac0", "#2f7fd0"
 PURPLE, WHITE, RED, GREEN = "#8b4fb8", "#f7f7f4", "#a8383c", "#6cc24a"
 GREY = "#cfcec8"
+MOVE, HALO = "#8f35e6", "#ffffff"   # movement arrows: purple with a white edge, as in the apps
 # Solved colours, read off the photos. Upper half, clockwise seen from above:
 # orange, yellow, pink, blue. Under orange is purple; lower half, clockwise seen
 # from below: purple, white, red, green.
@@ -190,7 +191,13 @@ class Octa:
         t0 = max(ts, key=lambda t: self.rot(circ(t))[2])     # the side nearest you
         pts = [self.pt(circ(t0 + 1.25 - 2.5 * k / 59)) for k in range(60)]  # clockwise
         d = "M" + " L".join("%.1f,%.1f" % p for p in pts)
-        self.f.add(f'<path d="{d}" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
+        (ax, ay), (bx, by) = pts[-6], pts[-1]
+        n = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / n, (by - ay) / n
+        tip = (bx + ux * 10, by + uy * 10)
+        head = "M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f Z" % (*tip, bx - ux * 8 - uy * 10, by - uy * 8 + ux * 10,
+                                                      bx - ux * 8 + uy * 10, by - uy * 8 - ux * 10)
+        move_arrow(self.f, d, head, 5)
 
     def dot(self, tip, label, dx, dy, anchor):
         x, y = self.pt(TIP[tip])
@@ -321,20 +328,23 @@ def fig_sides():
     f.save("sides.svg")
 
 
-def orange_arrow(f, x0, y0, x1, y1):
-    """The tracked piece's path: orange on a dark halo (house style), ending at (x1, y1)."""
+def move_arrow(f, d, head, w):
+    """Purple with a white edge. d: the path of the body, w wide; head: the path of its head."""
+    f.add(f'<path d="{d}" fill="none" stroke="{HALO}" stroke-width="{w + 5}" stroke-linecap="round"/>')
+    f.add(f'<path d="{head}" fill="{HALO}" stroke="{HALO}" stroke-width="5" stroke-linejoin="round"/>')
+    f.add(f'<path d="{d}" fill="none" stroke="{MOVE}" stroke-width="{w}" stroke-linecap="round"/>')
+    f.add(f'<path d="{head}" fill="{MOVE}"/>')
+
+
+def piece_arrow(f, x0, y0, x1, y1):
+    """The tracked piece's path, ending at (x1, y1)."""
     d = math.hypot(x1 - x0, y1 - y0)
     ux, uy = (x1 - x0) / d, (y1 - y0) / d
     x0, y0 = x0 + ux * 16, y0 + uy * 16              # start clear of the piece
     hl, hw = 18, 11                                  # head length and half width
     bx, by = x1 - ux * hl, y1 - uy * hl
     head = f"M{x1:.1f},{y1:.1f} L{bx - uy * hw:.1f},{by + ux * hw:.1f} L{bx + uy * hw:.1f},{by - ux * hw:.1f} Z"
-    f.add(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{bx:.1f}" y2="{by:.1f}" stroke="#26262a" '
-          'stroke-width="13" stroke-linecap="round"/>')
-    f.add(f'<path d="{head}" fill="#26262a" stroke="#26262a" stroke-width="5" stroke-linejoin="round"/>')
-    f.add(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{bx + ux * 2:.1f}" y2="{by + uy * 2:.1f}" stroke="#f08a24" '
-          'stroke-width="8" stroke-linecap="round"/>')
-    f.add(f'<path d="{head}" fill="#f08a24"/>')
+    move_arrow(f, f"M{x0:.1f},{y0:.1f} L{bx + ux * 2:.1f},{by + uy * 2:.1f}", head, 8)
 
 
 def fig_corner():
@@ -350,7 +360,7 @@ def fig_corner():
         o.body(st, show, [src] if j == 0 else [dst])
         if j == 0:                                       # arrow from its triangle to its place, from the model
             mid = lambda p: o.pt(mulk(1 / 3, p))          # centre of the face triangle at p
-            orange_arrow(f, *mid(src), *mid(dst))
+            piece_arrow(f, *mid(src), *mid(dst))
     f.add('<path d="M330,165 L382,165" class="arrow" stroke-width="5" marker-end="url(#ah)"/>')
     f.text(180, 28, "below its place", size=18, bold=True)
     f.text(540, 28, "after D′ R′ D R", size=18, bold=True)

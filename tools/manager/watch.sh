@@ -1,5 +1,5 @@
 #!/bin/bash
-# Watches the open teams without tokens. It never wakes anybody: what may be wrong goes to the manager's raw queue
+# Watches the open teams without tokens. It never wakes anybody: what may be wrong goes to the manager's background queue
 # (wake.sh), so the manager hears it at its next wake (Boaz, 2026-12-28). wake.sh wait starts it and ends it.
 #   bash tools/manager/watch.sh [MINUTES]      only while teams are open
 # STALLED: a session that the page shows as working did no step for 30 minutes (Boaz, 2026-12-28: "make sure it don't happen
