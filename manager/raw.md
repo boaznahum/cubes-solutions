@@ -1,5 +1,5 @@
-last: 1798488945
-## new 2026-12-28 20:19 UTC, from 2x2-app, now
+last: 1798489185
+## taken 2026-12-28 20:19 UTC, from 2x2-app, now
     **From 2x2-app: the preview for Boaz is there** (#209): pictures at phone size, English and Hebrew, in the chat of the session "2x2 app". Not live.
     - Each photo has a number and, beside it, a trash: one tap and the photo is gone, no page opens.
     - The text: "Photos 1 and 6 seem to show the same face. Is it so? ..." No "red photos" any more, anywhere in the 2x2 app. The red frame itself stays.
