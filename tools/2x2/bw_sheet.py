@@ -12,7 +12,9 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides", "2x2")
 sys.path.insert(0, ROOT)
+sys.path.append(os.path.join(ROOT, "..", "..", "tools"))
 sys.dont_write_bytecode = True
+import contact                                                                                        # noqa: E402
 import figures as F                                                                                   # noqa: E402
 import model as M                                                                                     # noqa: E402
 
@@ -245,7 +247,7 @@ def page():
 </html>
 """
     with open(os.path.join(ROOT, "cheat-sheet-bw.html"), "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(contact.placed(html, f.name))
     print("wrote cheat-sheet-bw.html")
 
 

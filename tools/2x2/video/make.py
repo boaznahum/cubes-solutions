@@ -26,6 +26,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SHARED = os.path.join(HERE, "..", "..", "beginner-3x3", "video")       # the voice and the letters are the 3x3's
 sys.path[:0] = [os.path.join(HERE, "..", "..", "..", "guides", "2x2"), HERE]
 sys.path.append(SHARED)
+sys.path.append(os.path.join(HERE, "..", ".."))
+import contact  # noqa: E402
 import figures as G  # noqa: E402
 import model as M  # noqa: E402
 
@@ -317,6 +319,7 @@ def render(sc, move, part):
             x += w + gap
     for i, ln in enumerate(sc["text"].split("|")):
         centred(653 + 36 * i, ln, font(29))
+    contact.on_video(d, W, H, SS, font)
     return im.resize((OW, OH), Image.LANCZOS).tobytes()
 
 

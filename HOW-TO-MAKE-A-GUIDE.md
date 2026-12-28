@@ -28,6 +28,19 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 - The sessions of a cube, and two sessions that talk: [`rules/sessions.md`](rules/sessions.md).
 - To save the weekly limit: [`rules/all-roles.md`](rules/all-roles.md).
 
+### The public address (Boaz, 2026-12-28)
+
+**Boaz's address for everything published is boaznahumcubes@gmail.com.** No other one of his goes on a page, a sheet, an app, a video or a description. The words and the address are in [`tools/contact.py`](tools/contact.py): `python3 tools/contact.py --write` puts them on the pages, `python3 tools/contact.py` says what is missing.
+
+The message asks for comments, fixes and suggestions for improvements. Where it is:
+
+- **Every page and sub-page:** right after its first lines (`<p class="lead">`), and the contact line at the end. Hebrew text gets the Hebrew sentence.
+- **Cheat sheets:** one short line at the end on the screen; on paper the address is in the bottom margin, beside "Page N of M", so it takes no room.
+- **The lists** of guides and of apps: "Is your puzzle not here? Write to me". The list of apps also says that they are safe, in the words of the apps' first screen.
+- **Each app's "About"** (`apps/shared/menu.js`).
+- **Every video description**, English and Hebrew.
+- **New videos:** the address small and pale in the bottom right corner (`contact.on_video`), under the subtitles. No finished video is drawn again for it.
+
 ## 2. The story
 
 Before any step in detail, write the story of the whole solution, and put it on the page:
@@ -52,7 +65,7 @@ From top to bottom:
 
 1. Crumb line, with the "Cheat sheet" and "B&W cheat" buttons.
 2. Title, and right under it the credit: every video, web page, book or person the guide is built on, by name (never "the PDF"), with a link. A Sources section at the end can add detail but doesn't replace it.
-3. A few lines: what this puzzle is. A photo with its background removed.
+3. A few lines: what this puzzle is, and under them the line that asks for comments ("The public address", section 1). A photo with its background removed.
 4. The contents box, with every section and sub-section.
 5. The cheat sheet section.
 6. The notation, then the story, then the steps.
@@ -83,7 +96,7 @@ The words:
 
 - Contents: `<nav class="toc-box" id="contents">` with `<h2 id="contents-title">Contents</h2>` and `<ol class="toc">`; sub-sections in a nested `<ol>`. Every `<h2>` and `<h3>` has an `id`. Update it with every section added, renamed or removed.
 - Back link: `<p class="back"><a href="#contents">↑ Contents</a></p>` at the end of every section and sub-section, and more inside long ones. `tools/contents-links.js` measures the 2 screens. Put an extra one at a natural break: before a heading, before "How:" or a sequence, or between rows of a picture grid (close the `<div class="grid2">`, open a new one, two pictures per row). Never between a picture and its player, nor within a third of a screen of another link. Only one item that is itself taller than 2 screens may leave a bigger gap.
-- Contact line, last in `<main>`, on the menu too: `<footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>`
+- Contact line, last in `<main>`, on the menu too: `<footer class="contact">Questions or corrections: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></footer>`
 - Plain HTML with `guides/assets/style.css`: no build step, no scripts from other sites. Our own are fine (`assets/player.js`, `assets/zoom.js`, and `anim.js`, which `figures.py` writes; never edit it by hand). The page must make sense without them: every animation has a still picture beside it, and players don't print. Print styles and "Page N of M" come from `style.css`.
 - In `<head>`: `<meta name="description">` and an absolute `<link rel="canonical">`. Every page, sub-pages and sheets too, is in `sitemap.xml`; change it when a page is renamed or removed. Never delete `googlec6abcc18119706a3.html` (Google's ownership check).
 
@@ -231,6 +244,7 @@ Checks before every push:
 cd guides/<puzzle> && python3 model.py
 python3 tools/guide-check.py
 python3 tools/guide-rules-check.py <puzzle>
+python3 tools/contact.py                         # the public address and its message, everywhere
 export NODE_PATH=$(npm root -g)
 node tools/contents-links.js
 node tools/cheat-sheet-fit.js
