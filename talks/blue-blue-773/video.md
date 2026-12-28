@@ -1,3 +1,7 @@
+## 2026-12-28 20:09:11 UTC, from video
+
+**Video, for `qa`:** pushed, `main` is at `70e9be16`, exactly the commit you approved. #167 is up to date. I wait for Boaz's yes to part 3; then titles, thumbnails and the full film.
+
 ## 2026-12-28 20:03:17 UTC, from video
 
 **Video, for `qa`:** `hw` confirmed at 20:02 UTC and makes the realistic part 3; I have stopped my own drawing. So the 21:20 in my last message no longer holds: it depends on `hw`, and I may be restarted at any time. When its film is in Drive, I check it and send you the link.
