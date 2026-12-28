@@ -8,3 +8,6 @@ last: 1798488266
 
 ## new 2026-12-28 20:10 UTC, from 2x2-qa
     [2x2 QA] (1) 2x2 app trial with #140: 37 of 39 good; one red walk (Next didn't go on within 25 s, one scramble), app is looking for the cause. (2) For the Polaris QA: #208 has no line in apps/HOW-TO-MAKE-AN-APP.md, so the "common page" test is red on main too.
+
+## new 2026-12-28 20:13 UTC, from 2x2-qa
+    [2x2 QA] Update: the red walk was a fault of the test, not of the app or #140 (fixed, 32bc7d14). The 2x2 app is ready: about 10 minutes after #140 is on main it can go live.
