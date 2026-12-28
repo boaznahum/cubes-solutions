@@ -421,7 +421,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   /** The outline that a sentence speaks of flashes until the sentence is over: the piece is pink, its place cyan. */
   const flashing = async (text, marks, said) => {
     const colour = { pink: 'orange', cyan: 'cyan' }[/highlighted in (pink|cyan)/.exec(text)?.[1]]; let over = false;
-    if (!colour || matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    if (!colour || rush || leaving || matchMedia('(prefers-reduced-motion: reduce)').matches) return true;      // on the run nothing is said
     said.then(() => { over = true; }); return drawing.flash(cube, marks, colour, () => over, () => paused);
   };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
