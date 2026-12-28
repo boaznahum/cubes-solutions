@@ -60,6 +60,11 @@ Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Heb
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
+8. *Task, stops a session.* **[Cube infra]** (28 December, 13:19 UTC) The purple arrows of the five guides with no team are ready, not live: its push to main was blocked. In the chat https://claude.ai/code/session_01YRgLpchxF7NCEkxpKV3vPN type:
+   ```
+   You may push your purple arrows work to main now.
+   ```
+
 ## Long-term tasks (not in the queue, not in the last line)
 
 - **[Five Axis 5x5 guide]** (#111, 20:07 UTC) With the puzzle in the hand: do 1a, step 2, step 4a, and in 4b A, B and B backwards work as the page says? (A backwards and the parity were tried on 18 December.) Link: guides/shengshou-five-axis-5x5/.
