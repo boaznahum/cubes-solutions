@@ -35,9 +35,9 @@ function colours(faces) {
   return { centre, read };
 }
 
-const RING = PIECES.map(ids => ({ ids, type: kind(ids[0]) }));
+export const RING = PIECES.map(ids => ({ ids, type: kind(ids[0]) }));
 /** A piece's name by its colours, the same whichever way it sits. An edge half also has a left and a right form. */
-function nameOf({ ids, type }, col) {
+export function nameOf({ ids, type }, col) {
   const t = ids.map(id => col[id]);
   if (type === 'corner') { const o = handed(ids) ? t : [t[0], t[2], t[1]]; return [0, 1, 2].map(i => o[i] + o[(i + 1) % 3] + o[(i + 2) % 3]).sort()[0]; }
   if (type === 'midge') return t.slice().sort().join('');
@@ -53,7 +53,9 @@ function halfForm(ids) {                                           // which way 
   const along = Math.abs(r) === 1 ? rowDir.map(v => v * r) : colDir.map(v => v * c);
   return det(n, m, along) > 0;
 }
-const SOLVED = Object.fromEntries(CELLS.map(id => [id, COLOUR_OF[id[0]]])), WANT = {};
+const SOLVED = Object.fromEntries(CELLS.map(id => [id, COLOUR_OF[id[0]]]));
+/** Every piece of this cube, by its name: how many there are */
+export const WANT = {};
 for (const p of RING) { const n = nameOf(p, SOLVED); WANT[n] = (WANT[n] || 0) + 1; }
 const NEIGHBOUR = new Set();                                       // two places that a long tile can join: one step apart
 for (const a of CELLS) for (const b of CELLS) if (a[0] === b[0] && Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 1) NEIGHBOUR.add(a + b);

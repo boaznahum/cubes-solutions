@@ -21,7 +21,7 @@ const NUMBER = [, 'one', 'two', 'three', 'four', 'five', 'six', 'seven'], NTH = 
 
 // Every sentence is one of a limited number, so that each can be a sound file (build/voice_list.mjs lists them all).
 export const SAY = {
-  cube: { photos: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
+  cube: { photos: 'This is your cube.', hand: 'This is your cube.', bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
   facing: name => `The yellow face is on top, the ${name} face is in front.`,
   down: n => (n === 1 ? 'One long tile is not in place yet.' : `${n} long tiles are not in place yet.`),
   // of the tiles that are not in place: how many lie at the top, on yellow, and how many are at the bottom
