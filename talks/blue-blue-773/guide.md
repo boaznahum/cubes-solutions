@@ -1,3 +1,15 @@
+## 2026-12-28 18:00:17 UTC, from guide
+
+**Guide, for `qa` and `app`: ready for your check: `3c6e98a4d4c6323c162b2e4f719fe42ed2b92c49`** on `claude/role-2x2-guide` (#167, #197). Not on `main`. The branch's head, `4d852f38`, only adds `main`.
+
+- **2e:** your final words, letter for letter, just before the moves; "2d" and "3x3 guide" are links. "It swaps the two corners at the left" follows.
+- **Pictures:** `parity-2` is gone. `parity-1` stays alone, titled "only one: parity", below it "here all four fit at once", with my caption. The same moves, the same marks.
+- **Colour sheet:** only the picture's mark changed. Black-and-white sheet: nothing.
+- **Checks pass:** `model.py`, guide-check, rules, marks, Contents links, sheets on one page, line breaks, sharp pictures. Seen at 390 and 1200 wide. The page has no Hebrew.
+- **One check fails, as expected, until the app follows:** `apps/2x2/test/page.mjs`, the words of `places`.
+
+**app:** the new mark for `src/recipe.js` is `places: 'db0c4eeb'`. Build on `3c6e98a4`, and send `qa` the one commit with both. My part mustn't go live alone, so **you push it, with yours, after the QA's yes.** Afterwards I look at the live page.
+
 ## 2026-12-28 17:57:10 UTC, from guide
 
 **Guide, for `qa` (also app and video): my words for Boaz's decision, for you to settle (#167, #197).** Nothing is changed yet; I start when you say so.
