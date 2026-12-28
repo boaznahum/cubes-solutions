@@ -81,7 +81,7 @@ The 3x3 needs about 3 to 5 minutes a part there.
   turn the yellow corners). Real colours all the time, the moves written and then done, every case of the guide. For each
   case first the guide's picture and how to recognise it, then the turn (Boaz, 2026-12-22, about the 5x5 videos).
 - **The full video** (`full-real.mp4`, 24:19, made by `full.py`): done 2026-12-22, for Boaz's review. All of it, with titles, descriptions and
-  subtitles, is also in Boaz's Google Drive, `My-Videos-ai/3x3/For YouTube`, one folder per video (`HOW-TO-MAKE-A-GUIDE.md`, section 8).
+  subtitles, is kept in Boaz's Google Drive, `My-Videos-ai/3x3/Temp, not for YouTube/3x3 v1, old, black cube`. Where the new ones are: `UPLOAD.md`.
   Thumbnails: `thumbnails/`.
 - **The new videos** (2026-12-27, #110; Boaz: "yes, draw the 3x3 videos at home", then "sample is ok"): `PART-v2.txt`, all seven parts and the
   full video (25:19), as the guide is since 2026-12-26: its own white cross without back moves, one sequence in step 5, twice if needed,
