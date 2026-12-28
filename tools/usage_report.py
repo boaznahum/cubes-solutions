@@ -265,7 +265,7 @@ def m(tokens):
     return f"{tokens / 1e6:.1f}"
 
 
-def page(path, window_text, as_of, total, groups, notes):
+def page(path, window_text, as_of, total, groups, notes, every):
     """groups: [(cube, [tokens, cost, sessions] of the cube, [(role, [tokens, cost, sessions])])]"""
     e = html.escape
     most = max((g[1][0] for g in groups), default=1)
@@ -298,6 +298,10 @@ def page(path, window_text, as_of, total, groups, notes):
     for (name, v), pc in zip(ordered, shares([v[0] for _, v in ordered])):
         out.append(tr(name, v[2], m(v[0]), f"{pc}%", f"{v[1]:.2f}"))
     out.append(tr("Total", total[2], m(total[0]), "100%", f"{total[1]:.2f}", bold=True) + "</table>")
+    out.append("<h2>All sessions</h2>" + th("Session, started", "M tokens", "%", "Est. $"))
+    for name, started, tokens, pc, cost in every:
+        out.append(tr(f"{name}, {started}" if started else name, tokens, pc, cost))
+    out.append("</table>")
     out.append("".join(f'<p class="note">{e(n)}</p>' for n in notes) + "</main></body></html>\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("".join(out))
@@ -381,12 +385,14 @@ def report(state, tz, html_path=None):
     missing = todo(state)
     if not span:
         sys.exit("no window yet: run todo")
-    table, unknown, empty = {}, [], []
+    table, unknown, empty, every = {}, [], [], []  # every: (name, started, [tokens, cost] or None) of each session
     for i, s in sessions.items():
         k = kind(s, *span)
         if k == "skip" or at_home(s):
             continue
         used = from_total(s) if k == "total" else from_turns(pages.get(i, []), *span)
+        started = when(s["created_at"]).astimezone(tz).strftime("%d %b %H:%M") if s.get("created_at") else ""
+        every.append(((s.get("title") or i).replace("|", "/"), started, used))
         if used is None:
             unknown.append(s.get("title", i))
         elif used[0]:
@@ -403,6 +409,12 @@ def report(state, tz, html_path=None):
     if home and home[0]:
         table[("Video server", "")] = [home[0], 0.0, home[1]]
     total = [sum(r[n] for r in table.values()) for n in range(3)]
+    if home and home[0]:
+        every.append(("Video server at home", "", [home[0], 0.0]))
+    every.sort(key=lambda x: (-(x[2][0] if x[2] else -1), x[0]))  # most tokens first, unknown last
+    parts = iter(shares([x[2][0] for x in every if x[2]]))
+    every = [(name, started, m(u[0]) if u else "?", f"{next(parts)}%" if u else "?", f"{u[1]:.2f}" if u else "?")
+             for name, started, u in every]
     local = [x.astimezone(tz).strftime("%d %b %H:%M") for x in span]
     print(f"**{local[0]} to {local[1]}** ({tz.key})\n")
     print(f"**Total: {total[0] / 1e6:.1f} M tokens, est. ${total[1]:.2f}, {total[2]} sessions**\n")
@@ -426,6 +438,10 @@ def report(state, tz, html_path=None):
         for role, v, _, a in rows:
             print(f"| {cube}: {job(role)} | {v[2]} | {m(v[0])} | {a}% | {v[1]:.2f} |")
     print(f"| **Total** | **{total[2]}** | **{m(total[0])}** | **100%** | **{total[1]:.2f}** |")
+    print("\n**All sessions**\n")
+    print("| Session | Started | M tokens | % | Est. $ |\n|---|---|---:|---:|---:|")
+    for row in every:
+        print("| " + " | ".join(row) + " |")
     notes = []
     if unknown:
         notes.append("No token count: " + ", ".join(sorted(unknown)))
@@ -443,7 +459,7 @@ def report(state, tz, html_path=None):
         print("\n" + note)
     if html_path:
         as_of = when(state["since"]).astimezone(tz).strftime("%d %b %H:%M")
-        page(html_path, f"{local[0]} to {local[1]} ({tz.key})", as_of, total, groups, notes)
+        page(html_path, f"{local[0]} to {local[1]} ({tz.key})", as_of, total, groups, notes, every)
 
 
 def main():
