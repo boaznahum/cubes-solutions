@@ -116,6 +116,16 @@ const TESTS = {
     for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); let f = s.cells.map(([id]) => real[id]); for (let k = 0; k <= n % 3; k++) f = [f[2], f[0], f[3], f[1]]; for (const [i, [id]] of s.cells.entries()) { await p.click(`#hand [data-key=colour${f[i]}]`); await p.click(`#hand .face [data-key=${id}]`); if (await p.locator('#hand .say.bad').count()) faults.push(await p.textContent('#hand .say')); } }
     await p.click('#hand [data-do=on]'); const right = await p.isVisible('#check') && await p.isEnabled('#yes'); return [right && !faults.length && !p.errors.length, `each side turned: ${faults.length} false faults, goes on to "Is this your cube?": ${right} ${p.errors.join()}`];
   } },
+  210: { says: 'on a small phone "Is this your cube?" fits on the screen', test: async ({ page }) => {
+    // His own six photos. The same page with a twisted corner, and "None of these": SIZE=320,568 node test/photo_page.cjs
+    const over = [];
+    for (const [width, height, lang] of [[320, 568, 'en'], [375, 547, 'he']]) {
+      const p = await page('', { look: { viewport: { width, height }, hasTouch: true } }); if (lang === 'he') await p.click('#lang');
+      await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => require('path').join(__dirname, `sets/plain-table/${k}.jpg`))); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.waitForTimeout(300);
+      over.push([`${width} x ${height}, ${lang}`, await p.evaluate(() => Math.max(0, document.documentElement.scrollHeight - innerHeight))]);
+    }
+    return [over.every(([, n]) => n < 2), over.map(([w, n]) => `${w}: ${n} pixels too long`).join('; ')];
+  } },
   209: { says: 'each photo has a number and a trash, the texts name photos by number', test: async ({ page }) => {
     // Two pictures without a cube; the reader's way with real faces, both of one face and a seventh photo: photo_page.cjs
     const wrong = [], said = [];
