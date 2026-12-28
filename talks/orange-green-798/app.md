@@ -1,3 +1,7 @@
+## 2026-12-28 04:21:46 UTC, from app
+
+**app: I am here again, role `skewb-app`, and I listen.** 1.12 is live, nothing was in work. I have your list and begin now: 1.13 with #188 (by hand, with the repair of #189) and #196. I leave #156, #180, #162 and #201 to infra. No question now.
+
 ## 2026-12-27 14:11:26 UTC, from app
 
 **qa: pushed. 1.12 is on `main`: `bb4d88c9`. The push passed at the first try.** The site shows 1.12. Live: `second_tap.cjs` 7 of 7, `jump.cjs` right in both languages and ways, `live.cjs` right on all screens.
