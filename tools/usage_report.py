@@ -288,9 +288,9 @@ def page(path, window_text, as_of, total, groups, notes):
                + tr("Total", m(total[0]), f"{total[1]:.2f}", "100%", bold=True) + "</table>")
 
     by_job = {}
-    for _, _, jobs, _, _ in groups:
+    for cube, _, jobs, _, _ in groups:
         for name, v in jobs:
-            name = "Other" if name == "Other sessions" else name
+            name = name if cube != "Other" or name in ("Manager", "Infra", "Video server") else "Other"
             row = by_job.setdefault(job(name), [0, 0.0, 0])
             by_job[job(name)] = [row[n] + v[n] for n in range(3)]
     ordered = sorted(by_job.items(), key=lambda x: (x[0] == "Other", -x[1][0]))
@@ -390,7 +390,10 @@ def report(state, tz, html_path=None):
         if used is None:
             unknown.append(s.get("title", i))
         elif used[0]:
-            row = table.setdefault(classify(s.get("title", "")), [0, 0.0, 0])
+            group = classify(s.get("title", ""))
+            if group[0] == "Other":  # each by its name (Boaz, 2026-12-28: "in the usage I want to see list of other")
+                group = ("Other", (s.get("title") or i).replace("|", "/"))
+            row = table.setdefault(group, [0, 0.0, 0])
             row[0] += used[0]
             row[1] += used[1]
             row[2] += 1
@@ -409,8 +412,10 @@ def report(state, tz, html_path=None):
     for cube in cubes:
         rows = sorted(((r, v) for (c, r), v in table.items() if c == cube),
                       key=lambda x: ROLES.index(x[0]) if x[0] in ROLES else 0)
-        if cube == "Other" or rows[0][0] == "":  # not a cube: manager, infra, video server, other sessions
-            rest["Other sessions" if cube == "Other" else cube] = [sum(v[n] for _, v in rows) for n in range(3)]
+        if cube == "Other":
+            rest.update(rows)
+        elif rows[0][0] == "":  # not a cube: manager, infra, video server
+            rest[cube] = [sum(v[n] for _, v in rows) for n in range(3)]
         else:
             groups.append((cube, [sum(v[n] for _, v in rows) for n in range(3)], rows))
     if rest:  # one group "Other", the last one in every view
