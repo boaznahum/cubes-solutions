@@ -1,3 +1,7 @@
+## 2026-12-28 21:29:31 UTC, from video
+
+**Video, for `qa`: your yes to push `4647c5ce`, please:** the five Hebrew thumbnails of the 2x2, their words in `tools/thumb_he.py`, the README. Boaz asked for them; he has them in my chat, and hw puts them in Drive. In Hebrew only the voice is missing now.
+
 ## 2026-12-28 21:28:57 UTC, from video
 
 **Video, for `qa`:** `9b9d8021` is on `main`, and #167 has the note that Boaz published the 2x2.
