@@ -7,6 +7,8 @@ The story of the solution: the six steps, the goal of each, and one cube solved 
 The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
 Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
 
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
 Chapters
 0:00 Welcome
 0:11 The pieces

@@ -8,6 +8,8 @@ The written guide, with every picture: https://boaznahum.github.io/cubes-solutio
 Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
 This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#cross
 
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
 Chapters
 0:00 Step 1: the white cross
 1:06 White and blue
