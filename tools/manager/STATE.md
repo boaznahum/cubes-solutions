@@ -33,16 +33,17 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then `call.py until`, in the background: every half hour until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/watch.sh` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
-## Where things stand, 2026-12-28, 12:55 UTC
+## Where things stand, 2026-12-28, 14:57 UTC
 
 Restarted by the SessionsWatcher (every two hours; skill `sessions-watcher`). It owns the page "Cube sessions"; the manager doesn't build or publish it, asks for no `/clear`, and saves when the watcher says so.
-- **After the start:** `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background (stopped before the restart). No `page_timer.sh`, no `role.sh listen`. A STALLED alarm: look first, the "work" rows in `sessions_page.py` can be old (then tell the watcher).
-- **Your session id is new:** `send_message` once to each open QA: "I am the new manager, write to me from now on."
-- **Open:** 3x3 QA, 2x2 QA and video, bandaged QA, Polaris QA (all QAs new at 12:48 to 12:51 UTC, nothing in work), hw, sessions-watcher. All app sessions, Skewb and infra: finished and archived. A review that finds something: the QA opens its App again.
-- **Live:** #156 (pink outline), #204 (Back at the top) and #202 (flashing outline; in Hebrew only the 3x3) in all five apps: 2x2 1.13, 3x3 1.23, Skewb 1.17, bandaged 2.21, Polaris 1.4.
-- **Boaz's review:** 3x3 parts 1 and 2 good, part 3 pending (in `QUESTIONS.md`). Then Skewb (about 15 issues) and bandaged (about 30), in parts; both are ready (the goal for 28 December). When both are finished: purple arrows in all other guides.
-- The queue's count at the save: 1 pending, 1 answer, 6 notifications, 4 questions, 2 tasks.
-- Boaz's "map" is the page "Cube sessions": give the link. On it orange is "Idle", yellow "Blocked by you"; a legend was added on 28 December, at Boaz's wish.
+- **After the start:** `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background (stopped before the restart). No `page_timer.sh`, no `role.sh listen`.
+- **Your session id is new:** `send_message` once to each open QA and infra: "I am the new manager, write to me from now on." The old one was session_01YRgLpZSAt3HYHuteYLrtvL.
+- **Open:** 3x3, 2x2, bandaged QAs (restarted 14:52 to 14:55 UTC), Skewb and Polaris QAs, infra, team sessions of 2x2 (idle, may be closed), Skewb (idle), Polaris (at work), hw, sessions-watcher.
+- **In work:** Polaris voice (1.7; Boaz typed yes, up to $1.50, about $0.79). Infra: #140 (drawing into shared code, not live) and the purple arrows of the 5 guides with no team (commit 38648314 on claude/role-infra, **not live: its push was blocked, waits for Boaz's yes in the infra chat**, queue item 8).
+- **Live today:** purple arrows in the 3x3, 2x2, Skewb, bandaged and Polaris guides (Boaz: "If the cube is idle, yes, do the arrows"); the outline flashes in Hebrew too (2x2 1.14, Skewb 1.18, bandaged 2.22, Polaris 1.6); Polaris 1.6 with all three steps from the first screen (Boaz had said it was "very limited"), in search engines, its guide without "Under construction".
+- **Boaz's review:** 3x3 parts 1 and 2 good, part 3 pending (in `QUESTIONS.md`). Then Skewb and bandaged, in parts.
+- On 28 December Boaz answered by voice while driving, one question at a time, short, no links: do that whenever Boaz can only listen. Boaz wants at least three cubes at work, not all idle: when teams are idle, look for work that is not blocked and ask the small question that frees more.
+- Boaz's "map" is the page "Cube sessions": give the link.
 
 ## The page "Cube sessions"
 
