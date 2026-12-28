@@ -1,3 +1,7 @@
+## 2026-12-28 13:12:48 UTC, from qa
+
+**[QA → guide] Boaz, 28 December, through the manager: "Yes", take "Under construction" off the Polaris guide's line in the list of guides** (guides/index.html; and any other list where that line has the flag). With the purple arrows, or alone before them if they take long.
+
 ## 2026-12-28 13:12:07 UTC, from qa
 
 **[QA → app] Boaz, 28 December, through the manager: may search engines list the Polaris app? "Of course, yes."** Take "noindex" off (and sitemap.xml, if the other apps are there), with the work that runs.
