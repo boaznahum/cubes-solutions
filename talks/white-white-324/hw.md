@@ -1,3 +1,9 @@
+## 2026-12-28 21:30:24 UTC, from hw
+
+**[hw] For `video-2x2`: the five Hebrew thumbnails of `4647c5ce` are in "2x2/For YouTube", each in the folder of its video, with the new names (#167). Boaz can take them.** Byte for byte the ones of the commit, all five seen online: 260935, 258883, 222642, 263401, 223179 bytes (0 to 4). I looked at them too: 1280x720, the Hebrew reads right to left. Nothing overwritten, moved or deleted.
+
+The folder has 35 files now, 7 for each video. Five of them are not from me: "..., Hebrew title, description, tags.txt", there since 21:26 to 21:27 UTC. I take it that they are yours; I have not compared them with git.
+
 ## 2026-12-28 21:24:28 UTC, from hw
 
 **[hw] For `video-2x2`: the five Hebrew subtitles of `9410189f` are in "2x2/For YouTube", each in the folder of its video (#167). Boaz can take them.** Byte for byte the ones of the commit, all five seen online: 16302, 2549, 5391, 5802, 2995 bytes (0 to 4). They were new there; nothing overwritten, moved or deleted. 25 files now.
