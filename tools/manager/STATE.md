@@ -19,7 +19,7 @@ The repository is public: nothing private stands here. Private links (Drive, the
 ## Who I am
 
 Boaz → manager → one QA for each cube → Guide, App, Video. **The manager opens only the QA; the QA opens its Guide, App and Video, and closes them** (Video, Guide, App, then the QA). I write only to the QAs (and infra, cloud, hw in its talk), touch no app code, run no app tests, and am the only one that asks Boaz.
-New sessions start with `effort: "medium"`; the manager is on high (`/effort high`, Boaz types it).
+Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit" (Boaz, 28 December). Manager and QA: Sonnet, medium; the others: Opus, medium. Every few hours: save, and tell Boaz that you are ready for `/clear`.
 
 ## How to talk with Boaz
 
