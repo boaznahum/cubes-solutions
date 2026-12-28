@@ -4,8 +4,8 @@
 import { GUIDE } from './guide.js';
 import { SHAPE } from './shape.js';
 import { AXIS, ONE, PIECES, dot, spin, times } from './cube.js';
+import { Canvas, linear, only as onlyOne } from '../../shared/gl.js';
 
-const linear = c => c.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
 const LIN = Object.fromEntries(Object.entries({ ...GUIDE.colours, dark: GUIDE.dark, grey: GUIDE.grey }).map(([k, v]) => [k, linear(v)]));
 const PALE = Object.fromEntries(Object.entries(GUIDE.colours).map(([k, c]) => [k, linear(c.map(v => .22 * v + .78 * 235))]));      // as paint() in real3d.py
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
@@ -68,20 +68,10 @@ function ball(r, m = 48, n = 24) {
 const lookFrom = d => { const z = unit(d), x = unit(cross(Math.abs(z[1]) < .9 ? [0, 1, 0] : [1, 0, 0], z)); return [...x, ...cross(z, x), ...z]; };
 
 const KINDS = ['star', 'corner', 'leaf'], OF = Object.fromEntries(KINDS.map(k => [k, PIECES.filter(q => q.startsWith(k + ':'))])), SHORT = 32767 / 32000, SIDES_OF = [0, 120, 240].map(d => spin([1, 1, 1], d));      // a stored 32000 is 1; SIDES_OF: the three leaves of a corner, from the stored one
-let shared = null;
-class Scene {
+class Scene extends Canvas {
   constructor() {
-    this.el = document.createElement('canvas');
-    this.el.addEventListener('webglcontextlost', () => document.dispatchEvent(new Event('picturelost')));
-    const g = this.g = this.el.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
-    if (!g) throw new Error("This browser can't draw the Polaris (no WebGL).");
-    const program = (texts, names) => {
-      const p = g.createProgram();
-      texts.forEach((s, i) => { const x = g.createShader(i ? g.FRAGMENT_SHADER : g.VERTEX_SHADER); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(x)); g.attachShader(p, x); });
-      g.bindAttribLocation(p, 0, 'at'); g.bindAttribLocation(p, 1, 'normal'); g.linkProgram(p);
-      return { p, ...Object.fromEntries(names.map(n => [n, g.getUniformLocation(p, n)])) };
-    };
-    this.shadow = program(SHADOW, ['pose', 'from']); this.picture = program(PICTURE, ['pose', 'cam', 'view', 'lamp', 'paint', 'together', 'eye', 'power', 'alpha', 'sky', 'flatly', 'from', 'depth']);
+    super('the Polaris'); const { g } = this, IN = ['at', 'normal'];
+    this.shadow = this.program(...SHADOW, ['pose', 'from'], IN); this.picture = this.program(...PICTURE, ['pose', 'cam', 'view', 'lamp', 'paint', 'together', 'eye', 'power', 'alpha', 'sky', 'flatly', 'from', 'depth'], IN);
     this.mesh = {};
     for (const [name, [points, index]] of Object.entries({ ...Object.fromEntries(Object.entries(SHAPE).filter(([, s]) => s.points).map(([k, s]) => [k, [bytes(s.points), new Uint16Array(bytes(s.triangles).buffer)]])), core: ball(SHAPE.inside) })) {
       const a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, points, g.STATIC_DRAW);
@@ -118,14 +108,9 @@ class Scene {
     g.colorMask(true, true, true, true); g.bindFramebuffer(g.FRAMEBUFFER, null);
   }
   /** A new picture of w x h points; scale: points for 1 (half an edge); x, y: where the middle of the cube is. */
-  start(w, h, scale, x, y) {
-    if (this.el.width < w) this.el.width = w; if (this.el.height < h) this.el.height = h;
-    const { g } = this; this.view = [2 * scale / w, 2 * scale / h, 2 * x / w - 1, 1 - 2 * y / h];
-    g.viewport(0, this.el.height - h, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-  }
+  start(w, h, scale, x, y) { this.view = this.wipe(w, h, scale, x, y); }
 }
-/** The one WebGL canvas; null while the phone has taken it away. */
-export function scene() { if (shared?.g.isContextLost()) shared = null; if (!shared) { shared = new Scene(); if (shared.g.isContextLost()) shared = null; } return shared; }
+export const scene = onlyOne(() => new Scene());
 /** Draws a Polaris into a 2D canvas. how: {scale, x, y: in points of the canvas, yaw, pitch, grey(piece), pale(piece): almost white, what a move leaves in its place, paint(piece, side): another colour for this side, or none: grey}
  *  only(piece): the others are not there. mirror: 'L', 'B' ...: this side as if you saw it through the puzzle, moved to the side that faces us. mask(piece): no picture, only where the outer faces of these pieces are seen: white, all the rest is clear. keep: don't wipe the canvas before. */
 export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false, paint = null, pale = () => false, only = null, mirror = null, mask = null, keep = false }) {
