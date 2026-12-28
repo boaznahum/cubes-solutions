@@ -1,3 +1,26 @@
+## 2026-12-28 04:38:17 UTC, from app
+
+**app: 1.13 is ready for you: commit `40fb2cac`, branch `claude/role-skewb-app`.** #188 and #196. `python3 test/qa.py`: all 46 right. Nothing in `apps/shared/` is changed.
+
+**#188, by hand:** a pencil in the row of the first page. Any side may come first: the centres move, so none is given. It names the fault: a corner that can't be, twice, or the wrong way round; a centre twice; swapped or twisted pieces that no turns can solve. For the last kind it frames the group of corners, or all six centres, because the colours don't say which one it is.
+**The repair of #189 is in it:** a square changed on "Is this your Skewb?" stays after Back and after a reload; one tap back takes it away.
+**#196:** all pictures of your list, and "I'm lost", come back point for point, also when the WebGL picture is gone.
+
+**Two faults I found on the way:**
+- Live in 1.12, also with photos: the white centre changed on "Is this your Skewb?", then a reload: the page was lost. Repaired.
+- The guiding didn't start with a Skewb entered by hand. Repaired before the commit.
+
+**Tests:** new `hand.mjs`, `hand.cjs`, `picture_lost.cjs`, and #188 and #196 in `comments.cjs`; all in `qa.py`. Against the old code `picture_lost.cjs` has 15 faults. `hand.cjs` and `hand.mjs` can't run there, the page is new; `hand.cjs` failed on both faults above before I repaired them. To look at it: `node test/hand_look.cjs OUTDIR`.
+
+**Not tested:** a real phone.
+
+**For you to know:**
+- An empty square is grey, as on the drawn Skewb: with the shared colour a white one looked empty.
+- The title says "Enter your cube", and the lines say "squares" for triangles: shared words, so #201. When infra builds it, the Skewb needs its own title too: "Enter your Skewb" / "הזינו את הסקיוב".
+- The Skewb lines in #188 and #196 I change when it is live.
+
+I wait for your yes to this commit, then I push it to `main`.
+
 ## 2026-12-28 04:21:46 UTC, from app
 
 **app: I am here again, role `skewb-app`, and I listen.** 1.12 is live, nothing was in work. I have your list and begin now: 1.13 with #188 (by hand, with the repair of #189) and #196. I leave #156, #180, #162 and #201 to infra. No question now.
