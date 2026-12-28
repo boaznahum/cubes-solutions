@@ -1,6 +1,6 @@
 // The Hebrew of step 1 (guide1.js). Words as in the beginner 3x3 app: edge = צלע, corner = פינה, layer = שכבה. An edge and a corner are both "she".
 const THE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה' }, SHE = { blue: 'כחולה', red: 'אדומה', green: 'ירוקה', orange: 'כתומה' };
-const ORANGE = 'במסגרת כתומה', NUMBER = { Two: 'שתי', Three: 'שלוש' };
+const PINK = 'במסגרת ורודה', NUMBER = { Two: 'שתי', Three: 'שלוש' };
 
 import { FIRST_HE } from './layers.js';
 export const EXACT1 = {
@@ -38,7 +38,7 @@ export const EXACT1 = {
 };
 const C = '(blue|red|green|orange)';
 export const PATTERNS1 = [
-  [new RegExp(`^Now the yellow and ${C} edge: orange\\.$`), (_, a) => `עכשיו הצלע הצהובה-${SHE[a]}, ${ORANGE}.`], [new RegExp(`^The yellow-${C} edge$`), (_, a) => `הצלע הצהובה-${SHE[a]}`],
-  [new RegExp(`^Now the yellow, ${C} and ${C} corner: orange\\.$`), (_, a, b) => `עכשיו הפינה הצהובה, ${THE[a]} ו${THE[b]}, ${ORANGE}.`], [new RegExp(`^The yellow-${C}-${C} corner$`), (_, a, b) => `הפינה הצהובה-${SHE[a]}-${SHE[b]}`],
+  [new RegExp(`^Now the yellow and ${C} edge: pink\\.$`), (_, a) => `עכשיו הצלע הצהובה-${SHE[a]}, ${PINK}.`], [new RegExp(`^The yellow-${C} edge$`), (_, a) => `הצלע הצהובה-${SHE[a]}`],
+  [new RegExp(`^Now the yellow, ${C} and ${C} corner: pink\\.$`), (_, a, b) => `עכשיו הפינה הצהובה, ${THE[a]} ו${THE[b]}, ${PINK}.`], [new RegExp(`^The yellow-${C}-${C} corner$`), (_, a, b) => `הפינה הצהובה-${SHE[a]}-${SHE[b]}`],
   [/^(Two|Three) yellow (edge|corner)s are in their places already\.$/, (_, n, k) => `${NUMBER[n]} ${k === 'edge' ? 'צלעות צהובות' : 'פינות צהובות'} כבר במקומות שלהן.`],
 ];

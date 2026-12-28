@@ -152,7 +152,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes | yes | yes | todo |
 | Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes | yes | yes | todo |
 | Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Cubes that can't be solved are not offered; if the reader's own can't be, the page says so, and there is no "Yes, start". Also when there is no doubt about the photos (#65, #66, #67) | yes | yes | yes | yes | todo |
-| Squares that were hard to read have an orange frame, and the page asks to compare them | yes | yes | yes | yes | todo |
+| Squares that were hard to read have a pink frame, and the page asks to compare them | yes | yes | yes | yes | todo |
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes | yes | yes | todo |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes | yes | yes | todo |
 | Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes | yes | yes | todo |
@@ -173,7 +173,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes | yes | yes | yes |
 | A menu at the top left, in place of "← The guide": the guide, all apps (the page `apps/`, #159), release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135, #136, #137); "About" begins with "Made by Boaz Nahum and Claude" (Boaz, 2026-12-26: "Give me credit", "Boaz and Claude", #161); shared code (#141): `apps/shared/menu.js`, and each app's texts in `src/notes.js` | yes | yes | yes | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes | yes | yes | yes |
-| Orange outline on the piece that moves, from the first turn to the last; every piece that changes places has one (#3). To become pink with white edges in every app (Boaz, 2026-12-27, #156) | yes | yes | yes | yes | yes |
+| Pink outline with white edges on the piece that moves, from the first turn to the last; every piece that changes places has one (#3). Pink since 2026-12-28 (Boaz, #156), before that orange; the colours: `apps/shared/marks.js`; in the code its mark is still called `orange` | yes | yes | yes | yes | yes |
 | Cyan outline on the place; it stays during the moves and goes with the turns that carry it (#9, #75) | yes | yes | yes | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes | yes | yes | yes |
 | A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | yes | no: it has no layers | yes | no: it has no layers |

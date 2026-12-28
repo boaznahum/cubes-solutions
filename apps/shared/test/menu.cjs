@@ -2,6 +2,7 @@
 // while guiding everything waits behind it, 15 seconds long, and goes on after it, but not when the reader had pressed Pause; the guide, or the page with all apps, and Back again: the same cube, the same step; the newest note is the version of the app; the button stands where the page itself puts it, also in a page from before the menu.
 //   NODE_PATH=$(npm root -g) node apps/shared/test/menu.cjs APP [OUTDIR for pictures]
 const [app, out] = process.argv.slice(2), { devices } = require('playwright'), fs = require('fs'), path = require('path'), { open, ready, next } = require(`../../${app}/test/site.cjs`), bad = [], KEY = { 'bandaged-5x5-step2': 'bandaged-step2' }[app] || app;
+if (!ready) { console.log(`NOT RUN: the site.cjs of ${app} can't go to a step; its own page.cjs looks at its menu`); process.exit(0); }
 const ok = (yes, what) => { if (!yes) bad.push(what); }, look = (width, height) => ({ ...devices['iPhone 13'], viewport: { width, height } });
 const at = p => p.evaluate(k => JSON.parse(localStorage.getItem(k)).at, KEY), shut = async p => !(await p.locator('#menu').count()), title = p => p.evaluate(() => `${document.getElementById('title').textContent} | ${document.getElementById('subtitle').textContent}`);
 const hebrew = async p => { await p.locator('.crumb').getByText('עברית').click(); await p.waitForTimeout(300); }, press = async (p, part) => { await p.click('#menuBtn'); if (part) await p.click(`#menu [data-part=${part}]`); };
