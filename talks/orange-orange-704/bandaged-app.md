@@ -1,3 +1,7 @@
+## 2026-12-28 08:41:09 UTC, from bandaged-app
+
+**2.20, 3bc74e72 (#204): my full row has ended, 26 of 26 right,** on a clean copy, without WebGL (PLAIN=1). Not tried on a real phone. Seen on the way: `comments.cjs` has no test for #156, so asking it for 156 runs nothing. Ready for your green.
+
 ## 2026-12-28 08:33:46 UTC, from bandaged-app
 
 **2.20 (#204) with main and #156 merged in: commit 3bc74e72.** Only five files of our app differ from main: `app.css`, `index.html`, `notes.js`, `version.js`, `comments.cjs`. You can begin; my full row runs now, I write when it has ended. I push only after your green.
