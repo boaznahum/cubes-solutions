@@ -139,20 +139,20 @@ TODO = [
     ("Your queue: one notification, four questions, one task, and two waiting for your answer", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
 
-# model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
-# role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
-# Manager and QA run on Sonnet, the others on Opus (HOW-TO, "To save the weekly limit"); another one seen with get_session goes in MODEL
-MODEL = {sid: "Sonnet 5.6" for sid in [OTHERS[0][3]] + [cells[0][2] for cells in ROWS.values()] if sid}
-MODEL_ALL = "Opus 5.6"
-EFFORT = {}                     # session id: level, where get_session shows another one than EFFORT_ALL
-EFFORT_ALL = "medium"           # the rule for every role, 2026-12-28
+# model and effort level of every open session (Boaz, 2026-12-27). Never assumed (Boaz, 2026-12-28: "It should check, not assuming"):
+# each session writes its own in its role on the inbox branch (role.sh). For one that hasn't yet, MODEL and EFFORT hold what the
+# manager read with get_session; neither: the page says "not checked".
+MODEL = {sid: "Sonnet 5.6" for sid in ("session_01YRgLpYDGDf9wvbULmxCJH7", "session_01YRgLpbyTN3P1tJMoMyefgU", "session_01YRgLpYkPUD5tJtjWhxBHFq")}
+MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "session_01YRgLpZYNCYjDJ754N94ixx", "session_01YRgLpYLmA7DHmMTMGhkKq4",
+                                      "session_01YRgLpYm78de65kZ4M4DSwV")}                              # read on 2026-12-28, 05:26 UTC
+EFFORT = {sid: "medium" for sid in MODEL if sid != "session_01YRgLpYm78de65kZ4M4DSwV"}                  # the same reading
 
 
 def levels():
     """session id: the level it wrote itself"""
     ref = "origin/claude/step2-video-inbox"
     subprocess.run(["git", "fetch", "-q", "origin", "claude/step2-video-inbox"], check=False)
-    roles = subprocess.run(["git", "grep", "-h", "-E", "^(title|session|effort): ", ref, "--", "roles/"], capture_output=True, text=True, check=True).stdout
+    roles = subprocess.run(["git", "grep", "-h", "-E", "^(title|session|effort|model): ", ref, "--", "roles/"], capture_output=True, text=True, check=True).stdout
     found, sid = {}, ""
     for line in roles.splitlines():
         key, _, value = line.partition(": ")
@@ -161,17 +161,25 @@ def levels():
         elif key == "session":
             sid = f"session_{value.strip()}"
         elif sid:
-            found[sid] = value.strip()
+            found.setdefault(sid, {})[key] = value.strip()
     return found
 
 
-LEVELS = levels()
+SELF = levels()
+
+
+def named(model):
+    """claude-sonnet-5-6 -> Sonnet 5.6"""
+    name, *version = model.removeprefix("claude-").split("-")
+    return f"{name.capitalize()} {'.'.join(version)}"
 
 
 def runs_on(state, sid):
     if not sid or state in ("archived", "closed"):
         return ""
-    return f"{MODEL.get(sid, MODEL_ALL)}, {LEVELS.get(sid) or EFFORT.get(sid, EFFORT_ALL)}"
+    own = SELF.get(sid, {})
+    model = named(own["model"]) if "model" in own else MODEL.get(sid, "model not checked")
+    return f"{model}, {own.get('effort') or EFFORT.get(sid, 'effort not checked')}"
 
 
 WORD = {"work": "Working", "wait": "Idle", "blocked": "Blocked", "you": "For you", "archived": "Archived", "closed": "Closed"}
@@ -330,7 +338,7 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 .usage{{padding:32px 0 8px}}.usage p{{color:var(--soft);margin:0 0 14px;max-width:65ch}}.usage li{{display:grid;grid-template-columns:minmax(0,1fr) auto 3.5rem;gap:2px 12px;align-items:baseline;padding:10px 0}}.usage li span{{text-align:right}}.usage li i{{grid-column:1/-1;height:12px;border-radius:4px;background:#0046ad}}.usage li p{{grid-column:1/-1;margin:2px 0 0;font-size:14px}}
 </style></head><body>
 <header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks when you press Refresh, or when a session is finished.</p><p><b>Blocked:</b> there is work left, but the session can't go on before something else is there, most often your yes; tap it and you see what to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
-<p class="wrap key">The last line of a sticker: model and effort level. Manager and QA are on Sonnet, the others on Opus, all medium.</p>
+<p class="wrap key">The last line of a sticker: model and effort level. It is read from each session, not assumed.</p>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
 <div class="videos" id="videos"><div class="wrap"><h2>All videos</h2><div class="films">{videos}</div><p class="gos"><a class="chip" href="{links["all videos"]}">The folder with everything, in Drive</a></p></div></div>
