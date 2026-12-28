@@ -183,6 +183,17 @@ DO = {}
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
 BY = {"session_01YRgLpazTrc6Bsb23fp3KLm": "infra"}
 
+# Questions with buttons that stand open in a session's own chat (get_session: external_metadata.open_ask; its words:
+# list_events, the last WrapUp or AskUserQuestion). Boaz, 2026-12-28: "infra wait for my question ... it is not
+# reflected in the map". Session id: (who, the question). Its sticker is "Blocked by you" whatever else it does.
+ASKS = {
+    "session_01YRgLpa3nkcvXXHL6YuQfDF": ("Infra", "If Polaris stays closed, may #140 go live on four green QAs and my own passing Polaris tests?"),
+}
+for sid, (who, question) in ASKS.items():
+    DO[sid] = (f"{who} asks you: {question}", "The buttons for your answer are in its chat.", [], "")
+    ROWS = {c: [("blocked", f"Blocked by your answer: {question}", *cell[2:]) if cell[2] == sid else cell for cell in cells] for c, cells in ROWS.items()}
+    OTHERS = [(o[0], "blocked", f"Blocked by your answer: {question}", *o[3:]) if o[3] == sid else o for o in OTHERS]
+
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json
 PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4 Second layer", "5 Yellow cross", "6 Yellow corners in place", "7 Turn the yellow corners")
@@ -330,6 +341,7 @@ db.collection('rows').orderBy('at', 'desc').limit(300).onSnapshot(snap => {
   for (const [sid, r] of newest) {
     const word = r.state === 'held' && r.by ? 'Blocked by ' + String(r.by) : words[r.state];
     for (const box of document.querySelectorAll('[data-sid="' + CSS.escape(sid) + '"]')) {
+      if ((box.classList.contains('s') ? box : box.querySelector('.tag'))?.classList.contains('blocked')) continue;
       if (box.classList.contains('s')) { box.className = 's ' + r.state; box.querySelector('span').textContent = word; box.removeAttribute('aria-label'); }
       else {
         const tag = box.querySelector('.tag'), p = box.querySelector('p');
@@ -353,6 +365,9 @@ def do_card(sid, links):
     title, how, names, say = DO[sid]
     missing = [n for n in names if n not in links]
     assert not missing, f"links.json lacks {missing}: they are in the manager's memory \"private links\""
+    if sid in ASKS:
+        return (f'<li class="do" id="do-{sid}"><h3>{e(title)}</h3><p>{e(how)}</p>'
+                f'<p class="gos"><a class="go" href="{CHAT}{sid}">Open the chat and answer</a></p></li>')
     watch = "".join(f'<a class="go" href="{e(links[n])}">{e(n)}</a>' for n in names)
     return (f'<li class="do" id="do-{sid}"><h3>{e(title)}</h3><p>{e(how)}</p><p class="gos">{watch}</p>'
             f'<p>Then write to the manager: {e(say)}</p><p class="gos"><a class="go" href="{CHAT}{OTHERS[0][3]}">Open the manager\'s chat</a></p></li>')
@@ -371,6 +386,7 @@ def usage_map(use):
 
 def page(links, use=None):
     blocked = [x[2] for r in ROWS.values() for x in r if x[0] == "blocked" and x[2] in DO]
+    blocked += [o[3] for o in OTHERS if o[1] == "blocked" and o[3] in DO]
     do = "".join(do_card(sid, links) for sid in blocked)
     every = [x[0] for r in ROWS.values() for x in r] + [o[1] for o in OTHERS]
     n = {s: every.count(s) for s in WORD}
