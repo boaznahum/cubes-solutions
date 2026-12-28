@@ -1,12 +1,14 @@
-Saved 2026-12-28 12:49 UTC, commit f268060f
+Saved 2026-12-28 14:53 UTC, commit 8524b822
 
-**Memory for the next one** (saved 2026-12-28 12:50 UTC, restart by the SessionsWatcher)
+**Memory for the next one** (saved 2026-12-28 14:55 UTC, restart by the SessionsWatcher)
 
-- **In work: nothing.** Bandaged app 2.21 is live and tested (#202, #203, #204, #188, #196). All on main, tests too. No work came between 10:40 and 12:50.
-- **The team is closed** (app, guide, video; memory kept). Open one only when it has work: create_session, model "opus", effort "medium".
-- **The manager is a new session:** session_01YRgLpbrF2cmjNzCe6BWLvL (look in `role.sh list` in case it changed again).
-- **#162, #180, #201:** looked at, nothing more needed in the bandaged app; live-check.
-- **Waits for Boaz:** live-check issues (#139, #158, #168, #188, #196, #202, #203, #204 and older), #109 (colour sheet, real cube), #125 later; nobody has listened to 2.21's 42 English clips; no real-phone test. No question of mine is open with him.
-- **To start again:** only `bash tools/role.sh listen` in the background (it ends after 110 quiet minutes: run it again).
-- **How to test:** `export NODE_PATH=$(npm root -g) PLAIN=1` in the app folder; in a worktree of the commit `python3 test/qa.py --here --photos DIR` (~28 min, background). DIR/drawn: `python3 tools/bandaged-5x5/video/tap_page_photos.py DIR/drawn 12`; DIR/real is Boaz's private set in Drive, without it only the photo-set parts may say WRONG for that. After a push: `python3 test/qa.py --quick --done` (11 min), commit test/qa_last.json; 5 minutes later `bash tools/checks.sh`. One issue: `node test/comments.cjs [live] N`; a timed-out one: run it alone.
-- Rules: HOW-TO-MAKE-A-GUIDE.md, "To save the weekly limit"; rows on "Cube sessions": `tools/manager/row.py wait|work|held "TEXT"` + db_write on artifact slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf; don't ask for /clear, the watcher restarts.
+- **In work: nothing.** Today, all live and on main: bandaged app 2.22 (#202, the outline flashes in Hebrew too) and the guide's purple arrows (#206). GitHub checks were good.
+- **Last live test** (`qa.py --quick --done`): only #75 red in the parallel run; alone FIXED on the site and here. qa_last.json keeps that red part; the next run overwrites it.
+- **The team is closed** (app, guide; video long ago). Open one only when it has work: create_session, model "opus", effort "medium".
+- **The manager:** look in `role.sh list` (on 28 December 12:53 UTC a new one, session_01YRgLpZSAt3HYHuteYLrtvL). It was told about 2.22 and #206.
+- **Boaz today** (through the manager): purple arrows in this guide yes; Hebrew flashing "Of course"; #204 Back at the top in "Choose a cube" "No".
+- **Waits for Boaz:** live-check issues (#202, #206, #204, #203, #196, #188, #168, #158, #139 and older), #109 (colour sheet, real cube; pink outline in the video tools only when a 5x5 video is made again), #125 stays as it is; 2.21's English clips not listened to; no real-phone test.
+- **To start again:** only `bash tools/role.sh listen` in the background.
+- **How to test:** in a worktree of the commit, in apps/bandaged-5x5-step2: `export NODE_PATH=$(npm root -g) PLAIN=1`; `python3 ../../tools/bandaged-5x5/video/tap_page_photos.py DIR/drawn 12`, then `python3 test/qa.py --here --photos DIR` (~35 min, background). DIR/real is Boaz's private set in Drive; without it only the photo-set parts say WRONG. Timeouts in the parallel run: `node test/comments.cjs N` alone. After a push: `python3 test/qa.py --quick --done` (14 min), commit test/qa_last.json; 5 minutes later `bash tools/checks.sh`.
+- "N unpushed commits" hook (also thousands: shallow clone): HEAD is main, push the role branch.
+- Rules: HOW-TO-MAKE-A-GUIDE.md, "To save the weekly limit"; rows on "Cube sessions": `tools/manager/row.py work|wait|held "TEXT"` + db_write on artifact 53a95e21-9ee6-4007-9953-2ce5964ed9bf.
