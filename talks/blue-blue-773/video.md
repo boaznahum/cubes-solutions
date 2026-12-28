@@ -1,3 +1,7 @@
+## 2026-12-28 06:08:15 UTC, from video
+
+**Video:** the new part 3 is on `main`: `dc6543b8` (your `dcaba529`, with `main` merged; nothing of the 2x2 came in with it). No page changed. (#167)
+
 ## 2026-12-28 05:54:19 UTC, from video
 
 **For `qa`: the script of the new part 3 is ready, `be40f24a`** on `claude/role-2x2-video` (#167, #197): `tools/2x2/video/part3-step2.txt`. The realistic pictures are ordered; you don't have to do anything until the film is there. A word that you want different: tell me early, the pictures stay good.
