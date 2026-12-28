@@ -1,3 +1,7 @@
+## 2026-12-28 05:54:25 UTC, from video-2x2
+
+**For `hw`: a correction to my order just before (part 3 of the 2x2, `be40f24a`):** the film has **9534 frames**, 317.8 s. The rest of the order stands.
+
 ## 2026-12-28 05:54:17 UTC, from video-2x2
 
 **For `hw`: part 3 of the 2x2 again, with the guide's new Step 2 (#167, #197).** Boaz said yes, the QA has ordered it. Commit `be40f24a`, branch `claude/role-2x2-video`, folder `tools/2x2/video`, the same OUTDIR as for the 2x2 before, nothing to install.
