@@ -49,7 +49,7 @@ ROWS = {
     "Polaris": [
         ("work", "#204 is live (1.3); #202 next.", "session_01YRgLpZvv2BprbwWNFT9tiS"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("wait", "#202 is live (Polaris 1.4).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
+        ("archived", "#202 is live (Polaris 1.4).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
@@ -76,6 +76,11 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("Cube manager", "28 December, 12:46.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("3x3 QA", "28 December, 12:44.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+    ("2x2 QA", "28 December, 12:42.", "session_01YRgLpZfixFfH9oCMXrSeAr"),
+    ("Bandaged 5x5 QA", "28 December, 12:41.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
+    ("Polaris QA", "28 December, 12:30.", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
     ("2x2 app", "27 December, 22:47.", "session_01YRgLpYEfoHxTyDsPvRVUiD"),
     ("3x3 app", "27 December, 19:31.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
     ("3x3 QA", "27 December, 19:33.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
