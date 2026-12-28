@@ -29,8 +29,8 @@ field() { sed -n "s/^$1: //p" <<< "$role"; }
 ids() { git grep -l '^state: ' "$ref" -- roles/ | sed -n 's/^.*:roles\/\([^/]*\)\.md$/\1/p'; }
 load() { role=$(git show "$ref:roles/$1.md" 2>/dev/null) && [ -n "$role" ]; }
 norm() { tr 'A-Z _' 'a-z--' <<< "$*" | sed 's/^the-//; s/^budget-\|^5x5-\|^bandaged-5x5-/bandaged-/; s/^hardware$/hw/; s/^cube-infra$/infra/; s/^cube-manager$/manager/'; }
-due() {     # ID: the manager and the QAs are cleared every two hours (Boaz, 2026-12-28); said at every start and after a clear
-  case $1 in manager|*-qa) echo "- Clear is due at $(date -u -d '+2 hours' '+%H:%M UTC'). From then on, at your next step: save your memory, and ask Boaz to type /clear in this chat (HOW-TO-MAKE-A-GUIDE.md, \"To save the weekly limit\")." ;; esac
+due() {     # ID: the manager and the QAs are restarted every two hours by the SessionsWatcher (Boaz, 2026-12-28)
+  case $1 in manager|*-qa) echo "- The SessionsWatcher restarts you about $(date -u -d '+2 hours' '+%H:%M UTC'): wait for its message, don't ask for /clear." ;; esac
 }
 mine() {    # my role: by the session; on the computer at home, where a session has no number, by the note in this work tree
   if [ -n "$session" ]; then local i; for i in $(ids); do load "$i" && [ "$(field session)" = "$session" ] && { echo "$i"; return; }; done; return 1; fi
@@ -85,12 +85,13 @@ show() {    # ID: all that a session of this role must know
   if git cat-file -e "$ref:memory/$1.md" 2>/dev/null; then echo; echo "--- Your memory (the issues are right where it is older)"; git show "$ref:memory/$1.md"; echo "--- End of the memory"; echo; fi
   [[ $(field state) == ready* ]] && echo "- You were ready to end. If you go on now: bash tools/role.sh take $1"
   echo "- Read \"The sessions of a cube\" in HOW-TO-MAKE-A-GUIDE.md."
-  case $job in qa|manager) m=Sonnet ;; *) m=Opus ;; esac
+  case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
   echo "- FIRST check your model and effort (get_session): $m, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } < message.md"; done
   echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
   case $job in
     manager) echo "- Tell Boaz in two lines that you are here and what waits for them." ;;
+    watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     *) role=$(git show "$ref:roles/manager.md"); boss=$(field session); echo "- You report to the manager: send_message to session_$boss. Questions for Boaz go to the manager." ;;
   esac

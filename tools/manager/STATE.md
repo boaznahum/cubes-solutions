@@ -69,6 +69,10 @@ The queue itself is in `QUESTIONS.md`.
 **Mine, later:** a line in HOW-TO naming `tools/pictures-sharp.cjs`; the page `apps/` in Hebrew; the diagrams `tools/sessions/structure.py`, `roles.svg` (the 2x2, and "the QA opens its team"); the page's text "The manager looks every ten minutes" (a script does); the README line "Arrows on five more cheat sheets" after that question.
 **Boaz's, no hurry, don't remind:** #134; left-over branches `claude/role-test-*`, `claude/test-*`; the Twilio API key; Google's real bill.
 
+## SessionsWatcher, 2026-12-28, 10:28 UTC (newer than the next part)
+
+Boaz's order: the session "SessionsWatcher" (skill `sessions-watcher`, on main) restarts the manager and the QAs every two hours and owns the page "Cube sessions". The manager neither builds nor publishes the page, runs no `page_timer.sh`, and asks Boaz for no `/clear`. On the watcher's message: save, `role.sh down`. The open QAs were told.
+
 ## Saved for a clear, 2026-12-28, 10:22 UTC
 
 After the clear: `bash tools/role.sh take manager`; `git fetch && git merge origin/main`; `ReadNotifications`; `bash tools/role.sh list`; `bash tools/manager/watch.sh` in the background. The same chat, so the teams still reach it.
@@ -78,6 +82,8 @@ After the clear: `bash tools/role.sh take manager`; `git fetch && git merge orig
 - To build the page: `links.json` and `usage.json` were in `/tmp/claude-0/s/158067140744/scratchpad/sessions/`.
 
 ## The page "Cube sessions"
+
+**Not mine any more** (Boaz, 2026-12-28): the SessionsWatcher builds and publishes it. I don't run `page_timer.sh` or `sessions_page.py`, nor publish; for something of Boaz's I edit `TODO`, `DO` or `VIDEOS` and push. It also restarts me every two hours (`HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit"). The rest of this part, and step 6 above, are for it.
 
 **The QAs write their rows themselves** (Boaz, 2026-12-28; `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit"): don't rebuild the page for a QA's news. The page shows their rows from the artifact's database (`rows`) over `ROWS`, when newer than the page; so before you build it, `db_list` `rows` and take the newest of each session into `ROWS`. **`git merge origin/main` before any `push_main.sh`,** or your older `sessions_page.py` takes this out again.
 
