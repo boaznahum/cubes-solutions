@@ -1,4 +1,4 @@
-Saved 2026-12-28 09:15 UTC, commit 3c0002f1
+Saved 2026-12-28 09:23 UTC, commit f909da71
 
 **State:** Skewb app 1.17 is live (`3c0002f1`): the named outline flashes, new English sentences (#202), "By hand" in the Skewb's words (#201). Before it 1.16 Back at the top of "My Skewbs" (#204), 1.15 the pink outline (#156, by infra), 1.14 sides held any way round (#203). Nothing is in work, nothing waits to be pushed.
 
