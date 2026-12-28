@@ -34,15 +34,16 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
-## Where things stand, 2026-12-28, 20:30 UTC (saved for a context clear, teams still open)
+## Where things stand, 2026-12-28, 21:40 UTC (saved for a context clear, teams still open)
 
-- **After the clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open. Don't ask Boaz for anything to begin.
-- **Open:** 2x2 (QA, Guide, App, Video), 3x3 (the same), Cube infra, Polaris QA (only for the #140 verdict: close it after), the temp session "publishing email", the temp session "Google voice key" (session_01YRgLpcGJP4ei8ypg5h9mKh, opened 20:38 on Boaz's word; archive when it is done), hw, SessionsWatcher. **Shut down on Boaz's word, don't restart:** Bandaged, Skewb, the Polaris team.
-- **#140 (shared drawing):** live since 20:55 UTC (113daaaf). Infra does #207 next (all five apps; each QA tests its own). The 2x2 is finished for today (1.19). Polaris QA: close it when nothing of #207/#208 needs it.
-- **2x2:** all films good ("2x2 part 3 good"); nothing to YouTube without a yes. App 1.17 (photo numbers and trash icon, #209 for the other apps) waits for Boaz's "2x2 photos good".
+- **After the clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open. Don't ask Boaz for anything to begin. The SessionsWatcher restarts the manager about 22:30 UTC.
+- **Open:** 2x2 (QA, Guide, App, Video), 3x3 (the same), Cube infra, Polaris QA (close it when #207/#208 don't need it), hw, SessionsWatcher. The temp sessions are done (the Google voice key: archived). **Shut down on Boaz's word, don't restart:** Bandaged, Skewb, the Polaris team.
+- **Asked of the 2x2 QA, not confirmed yet:** close #210 and #198; tick the 2x2 line of #209 and #204; **"Under construction" off the 2x2 app** on `guides/index.html` and `apps/index.html` (it reports with `--now`: tell Boaz); the 2x2 Hebrew voice (price first, Boaz's yes).
+- **2x2:** published on YouTube by Boaz; app 1.20; films in Drive "2x2/For YouTube".
+- **3x3:** the full English GAN film is ready to publish (task in the queue); parts 1 to 7 wait for a word; app 1.27 (#209) about 22:30-23:00.
+- **#207 (hung voice clip):** repaired, not live. 21:24 UTC: 3x3 and Polaris green; 2x2 QA and infra's Skewb and bandaged tests to come; then infra pushes. #140 is live.
+- **Unanswered:** is #204 done in all five apps (then close it), or only the 2x2?
 - **When the bandaged video team opens again:** `youtube.py` makes no text for step 2 (`part3-step2` stops in `make.py`, "outlined") and hides the error (infra, 28 December).
-- **3x3:** done but 1.25.
-- **Boaz's orders of this evening:** finish 2x2 and 3x3 today; what waits for Boaz is in the queue; "blocks others" stands apart from pending (`queue_line.py`), and only it is yellow on the map (`ASKS` in `sessions_page.py`, `sessions_page_test.py`).
 - **The queue:** `QUESTIONS.md`.
 
 ## The page "Cube sessions"
