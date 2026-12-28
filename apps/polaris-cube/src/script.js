@@ -45,7 +45,7 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
 
   if (!open) {
     const see = cube.open ? look(cube) : look(move(cube, OPEN).next);
-    step({ title: from === 'scramble' ? 'The scrambled cube' : 'The cube you chose', acts: [SAY.cube[from] || SAY.cube.bank, SAY.hold(see.U, see.F), ...why(SAY.plan), SAY.start] });
+    step({ title: { scramble: 'The scrambled cube', hand: 'The cube you entered' }[from] || 'The cube you chose', acts: [SAY.cube[from] || SAY.cube.bank, SAY.hold(see.U, see.F), ...why(SAY.plan), SAY.start] });
     if (!cube.open) { round++; step({ title: 'Half a click', acts: [...why(SAY.nothing), SAY.half, { say: SAY.way, move: OPEN }, ...why(SAY.can)] }); }
   }
   /** One stage of the guide, from here to its end: its first words, the answers of the engine as steps (tell), its last words. mine: what a new part has in mind. */

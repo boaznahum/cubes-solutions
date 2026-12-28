@@ -2,7 +2,7 @@
 import { GUIDE } from './guide.js';
 import { AXIS, CORNERS, cap, nameOf, on, spin, times } from './cube.js';
 
-const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };      // the face of the solved cube -> orange, red, yellow, white, green, blue
+export const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };      // the face of the solved cube -> orange, red, yellow, white, green, blue
 const faceOf = v => Object.keys(AXIS).find(f => AXIS[f].every((x, i) => Math.abs(x - v[i]) < 1e-3));
 /** The next face of a corner, clockwise as you look straight at it: AFTER.URF.U = 'R'. */
 export const AFTER = Object.fromEntries(CORNERS.map(c => [nameOf(c), Object.fromEntries([...nameOf(c)].map(f => [f, faceOf(on(spin(c, -120), AXIS[f]))]))]));

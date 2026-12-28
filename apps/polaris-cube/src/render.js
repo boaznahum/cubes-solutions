@@ -126,9 +126,9 @@ class Scene {
 }
 /** The one WebGL canvas; null while the phone has taken it away. */
 export function scene() { if (shared?.g.isContextLost()) shared = null; if (!shared) { shared = new Scene(); if (shared.g.isContextLost()) shared = null; } return shared; }
-/** Draws a Polaris into a 2D canvas. how: {scale, x, y: in points of the canvas, yaw, pitch, grey(piece), pale(piece): almost white, what a move leaves in its place}
+/** Draws a Polaris into a 2D canvas. how: {scale, x, y: in points of the canvas, yaw, pitch, grey(piece), pale(piece): almost white, what a move leaves in its place, paint(piece, side): another colour for this side, or none: grey}
  *  only(piece): the others are not there. mirror: 'L', 'B' ...: this side as if you saw it through the puzzle, moved to the side that faces us. mask(piece): no picture, only where the outer faces of these pieces are seen: white, all the rest is clear. keep: don't wipe the canvas before. */
-export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false, pale = () => false, only = null, mirror = null, mask = null, keep = false }) {
+export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false, paint = null, pale = () => false, only = null, mirror = null, mask = null, keep = false }) {
   const S = scene(); if (!S) return false;
   const { g, picture: p } = S, cam = camera(yaw, pitch), { width: w, height: h } = canvas;
   if (mirror) { const a = AXIS[mirror], m = [0, 4, 8].reduce((l, i, k) => { l[i] = a[k] ? -1 : 1; return l; }, Array(9).fill(0)); pose = Object.fromEntries(PIECES.map(q => [q, times(m, pose[q])])); }
@@ -136,7 +136,7 @@ export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false
   g.useProgram(p.p); g.uniformMatrix3fv(p.cam, true, cam); g.uniform4fv(p.view, S.view); g.uniform3fv(p.lamp, S.lamps.flat()); g.uniform3fv(p.eye, S.eye); g.uniform1f(p.alpha, 1);
   g.uniform4fv(p.power, GUIDE.light.watts.map((v, i) => (i === 3 && S.lamps.indexOf(AXIS.D) < 3 ? 0 : v)).map(v => v / (Math.PI * 4 * HALF * HALF))); g.uniform1f(p.sky, GUIDE.light.sky); g.uniformMatrix3fv(p.from, true, S.from.flat()); g.uniform1i(p.depth, 0); g.uniform1i(p.flatly, mask ? 1 : 0);
   if (!only) S.put(p, 'core', ONE.map(v => v * SHORT), (mask ? [0, 0, 0, 0, 0, 0, 0, 0, 0] : [LIN.dark, LIN.dark, LIN.dark].flat()), [0]);
-  const strips = S.strips(); for (const k of KINDS) if (S.of[k].length) S.put(p, k, S.placed[k], S.of[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => (mask ? (mask(q) ? [1, 1, 1] : [0, 0, 0]) : grey(q) ? LIN.grey : pale(q) ? PALE[c] : LIN[c]))), strips[k]);
+  const strips = S.strips(); for (const k of KINDS) if (S.of[k].length) S.put(p, k, S.placed[k], S.of[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => (mask ? (mask(q) ? [1, 1, 1] : [0, 0, 0]) : grey(q) ? LIN.grey : pale(q) ? PALE[c] : paint ? LIN[paint(q, c) || 'grey'] : LIN[c]))), strips[k]);
   const o = canvas.getContext('2d'); if (!keep) o.clearRect(0, 0, w, h); o.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
   return true;
 }

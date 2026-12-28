@@ -7,7 +7,7 @@ const says = GUIDE.says;
 export const SAY = {
   ...says,
   goal: 'The goal: ' + says.goal.replace(/^Goal: /, ''),
-  cube: { bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.' },
+  cube: { bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.', hand: 'This is the cube you entered.' },
   hold: (top, front) => `Hold it with the ${NAMES[top]} star on top and the ${NAMES[front]} star in front.`,
   plan: 'We solve it in three steps: first the corners, then the stars, then the leaves.',
   start: 'Press Next to start.',
