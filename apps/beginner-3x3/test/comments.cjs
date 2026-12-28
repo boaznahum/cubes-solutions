@@ -47,6 +47,8 @@ async function shown(p, photos) {
 }
 /** The page's address without the cube. */
 const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
+// An issue for all apps whose test is a file of its own
+const ELSEWHERE = { 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs' };
 const TESTS = {
   1: { says: 'say the role of a layer first, then its colour', test: async ({ steps }) => {      // "the first layer, the white one", "the last layer, the yellow one": in both ways, for every start colour, and it is true
     const wrong = [], all = await steps(), missing = [];
@@ -533,7 +535,18 @@ const TESTS = {
     const same = await p.evaluate(async want => { const { Cube } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(JSON.parse(localStorage.getItem('beginner-3x3')).parts[0].colours); return [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[`F${r}${k}`])).join('') === want; }, held[0].join(''));
     return [/^40 squares/.test(first) && /fit/.test(good) && !warn && start && same && says.slice(1).every(t => /middle square comes to the front/.test(t)) && !p.errors.length, `${says.length} sides entered, "${good}"; the guiding begins with ${same ? 'this cube' : 'ANOTHER cube'}`];
   } },
-  209: { says: 'each photo has a number and a trash, the texts name photos by number', test: async ({ page }) => {
+  204: { says: 'in "My cubes", Back at the top, not at the bottom', test: async ({ page }) => {      // with a long list, on a small phone: Back is beside the heading, above every cube, on the screen without scrolling; a tap leads to the first screen
+    const wrong = [];
+    await Promise.all([false, true].map(async he => {
+      const p = await page('', { viewport: { width: 320, height: 568 }, hasTouch: true }), how = he ? 'Hebrew' : 'English'; for (const n of [0, 1, 2, 3, 5]) { await ready(p, n); await p.click('#restart'); } if (he) { await p.click('#lang'); await p.waitForTimeout(300); }
+      await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); await p.waitForTimeout(200);
+      const r = await p.evaluate(() => { const box = e => e.getBoundingClientRect(), all = [...document.querySelectorAll('#library button')].filter(b => box(b).width && /^(back|חזרה|אחורה)$/i.test(b.textContent.trim())), rows = [...document.querySelectorAll('#mineList > *')].map(box), h = box(document.querySelector('#library h2')), b = all[0] && box(all[0]); return { backs: all.length, rows: rows.length, long: rows.at(-1)?.bottom > innerHeight, scrolled: scrollY, top: b?.top, bottom: b?.bottom, first: rows[0]?.top, middle: b && (b.top + b.bottom) / 2, h: [h.top, h.bottom] }; });
+      if (r.backs !== 1) wrong.push(`${how}: ${r.backs} buttons "Back"`); else if (r.bottom > r.first) wrong.push(`${how}: Back is not above the cubes`); else if (r.top < 0 || r.scrolled) wrong.push(`${how}: Back is not on the screen at once`); else if (r.middle < r.h[0] || r.middle > r.h[1]) wrong.push(`${how}: Back is not beside the heading`);
+      if (r.rows < 5 || !r.long) wrong.push(`${how}: the list is not long enough to test it: ${r.rows} cubes`); if (r.backs) { await p.click('#mineBack'); if (!await p.isVisible('#mine')) wrong.push(`${how}: Back doesn't lead to the first screen`); } wrong.push(...p.errors);
+    }));
+    return [!wrong.length, wrong.join('; ') || 'Back is at the top, beside the heading, above a list that is longer than the screen, in both languages'];
+  } },
+  209: { says: 'a number and a trash icon on each photo, and texts that name photos by number', test: async ({ page }) => {
     // Two pictures without a cube; the reader's way with real faces, both of one face and a seventh photo: photo_page.cjs
     const wrong = [], said = [];
     for (const lang of ['en', 'he']) {
@@ -584,14 +597,16 @@ process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${S
     for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => (has(i, label(TOPIC)) || i.title.startsWith(TOPIC + ':')) && (!only.length || only.includes(String(i.number))))) {
       const status = labels.map(l => l.name).filter(l => STATUS.includes(l)); const shared = labels.some(l => l.name === 'all-apps'), live = shared ? [LIVE, '3x3-live'] : [LIVE];      // an issue for all apps: a status for each app, and ours is live with 3x3-live (rules/issues.md, 2026-12-28)
       if (state === 'open' && !shared && status.length !== 1) wrong(`NO STATUS  #${n} ${title}: ${status.length ? `it has ${status.join(' and ')}, only one can be true` : `give it one of: ${STATUS.join(', ')}`}`);
-      const t = TESTS[n], done = state === 'closed' || labels.some(l => live.includes(l.name)), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
+      const own = TESTS[n], before = shared && !own && /^- \[.\] 3x3 app:.*\(before: #(\d+)\)/m.exec(i.body || '')?.[1], key = before && TESTS[before] ? before : n, t = TESTS[key];      // an issue for all apps that took the place of a copy: the copy's test, under its old number
+      if (only.length && t && !result[key]) { console.log(`#${n}: its test is ${key}`); continue; } if (!t && ELSEWHERE[n]) { console.log(`ELSEWHERE  #${n} ${title}: ${ELSEWHERE[n]}`); continue; }
+      const done = state === 'closed' || labels.some(l => live.includes(l.name)), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
       if (said && state === 'open' && !/Generated by \[Claude Code\]/.test(said.body)) console.log(`READ  #${n}: Boaz wrote last: ${said.body.replace(/\s+/g, ' ').slice(0, 200)}`);
       if (!t && labels.some(l => l.name === 'need-confirmation')) { console.log(`WAITS  #${n} ${title}: a suggestion of ours; no test before Boaz says yes there`); continue; }
       if (!t && state === 'open' && status.includes('blocked')) { console.log(`WAITS  #${n} ${title}: nothing is built yet, so no test`); continue; }
       if (!t) { if (i.state_reason !== 'not_planned') wrong(`NO TEST  #${n} ${title}`); continue; }
-      if (title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
-      if (done && !result[n][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${live.at(-1)}"`}, and it isn't fixed`);
-      if (!done && result[n][0]) console.log(`TO MARK  #${n}: fixed; give it the label "${live.at(-1)}"${address ? '' : ' when it is on the site'}`);
+      if (own && title !== `${shared ? 'All apps' : TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
+      if (done && !result[key][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${live.at(-1)}"`}, and it isn't fixed`);
+      if (!done && result[key][0]) console.log(`TO MARK  #${n}: fixed; give it the label "${live.at(-1)}"${address ? '' : ' when it is on the site'}`);
     }
     for (const n of Object.keys(TESTS)) if (!all.some(i => i.number === +n)) wrong(`GONE  #${n} is not on GitHub`);
   }
