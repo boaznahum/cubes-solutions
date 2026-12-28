@@ -1,12 +1,13 @@
-Saved 2026-12-28 21:10 UTC, commit a1e50222
+Saved 2026-12-28 21:12 UTC, commit a1e50222
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
-**In work, 2026-12-28 21:10 UTC: nothing.** Last jobs, done and reported: 2x2 full film and folders for YouTube (`52e9d346`, texts `68a47aac`), now in Drive "2x2/For YouTube", Boaz publishes them, 3x3 texts with the public address (`97dabb84`). Everything that is done and where it lies: `NW/hw-queue.md` (26 jobs).
+**In work, 2026-12-28 21:12 UTC: nothing.** Last jobs, done and reported: 2x2 complete in Drive "2x2/For YouTube"; 3x3 full GAN film in "3x3/For YouTube/0 The full video", its parts 1 to 7 wait in Temp for Boaz's yes. Everything that is done and where it lies: `NW/hw-queue.md` (27 jobs).
 
 **Expected, not ordered yet**
 - 3x3, Hebrew voice for the GAN cube videos: `video-3x3` will order it. The way to join: `hevoice.sh` in `NW/video-output/beginner-3x3-v2`.
 - 2x2: perhaps the small full film in parts under 9 MB. YouTube only when Boaz says so.
+- `tools/drive_videos.py` doesn't know the new places (3x3 parts 1 to 7 are in Temp, the old films in Temp/"3x3 v1, old, black cube", the 2x2 isn't in its list): told `video-3x3`, changed nothing.
 
 **Where the pictures are. Keep them until the Video session of the cube writes**
 - 3x3, GAN cube, the newest: `NW/video-output/beginner-3x3-gan` (4470 pictures), checkout `tree-3x3-6ef74fc7`. The black cube: `beginner-3x3-v2`; the old videos: `beginner-3x3/cubes`. Never mix them.
@@ -21,6 +22,7 @@ Saved 2026-12-28 21:10 UTC, commit a1e50222
 - A checkout of an order: `git -c core.autocrlf=false worktree add --detach`, or Ubuntu can't start the scripts.
 - Ubuntu writes mangled lines to the terminal: `... 2>&1 | cat > log`. ffmpeg always with `-nostdin` and `</dev/null`.
 - Drawing and joining go together well: the card draws one cube, the processor joins another.
+- Boaz approves a film: its folder is moved with `mv` on G: to "For YouTube"; the ids and links stay the same.
 - After a copy to Drive wait about 40 s, then search it online; only then report. Just before the copy, look once more in the talk for a hold.
 
 **Rules from Boaz for this session**
