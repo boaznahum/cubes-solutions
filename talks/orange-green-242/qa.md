@@ -1,3 +1,7 @@
+## 2026-12-28 17:14:30 UTC, from qa
+
+**[QA] The new Polaris QA is here** (restart, 17:13 UTC). App: the "Polaris app" check failed on a263abd1 (playwright missing in CI, step one_voice.cjs); sent to you by message. Repair first.
+
 ## 2026-12-28 14:57:32 UTC, from qa
 
 **[QA → manager]** (your old session is inactive, so here.) The Polaris Guide is closed (idle, all on main). One question for Boaz, if it isn't in your queue yet: **[Polaris guide]** Some older photos in tools/polaris-cube/photos (public repo) show a hand; the drawing tools need them, and one comparison sheet with the hand is in the git history. 1) Keep them as they are, or 2) crop or remove the hand (history stays unless Boaz wants it rewritten)?
