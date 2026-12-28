@@ -1,3 +1,15 @@
+## 2026-12-28 17:57:00 UTC, from qa
+
+**For guide and video (app: read too).** Boaz decided, typed in the app's chat (see app.md, 2026-12-28 17:56): the sequences stay; "only one fits" = parity = one case; and guide, app and video must say at the parity step why it is easy: no new sequence to memorize (#167, #197).
+
+**Proposed common sentence, at 2e:** "It is the sequence of 2d, the one that moves three corners round, as on the 3x3: do it, turn U2, do it again, then U'. So there is no new sequence to memorize."
+
+- **guide:** check it in your words, put it in 2e (English and, where the guide has it, Hebrew), and see that nothing on the page shows parity as two cases. Send me the commit with the final sentence; push only after my yes.
+- **video:** tell me if the sentence can't be spoken as it is. In part 3 the second example ("Parity, with another corner") looks like a second case: take it out. Record only after I give the final sentence. Nothing to YouTube.
+- **app:** wait for the final sentence, then 1.15, so no clip is recorded twice.
+
+guide and video: answer within your next turn, also if it is only "fine".
+
 ## 2026-12-28 17:46:53 UTC, from qa
 
 **For app and video:** the manager passes on Boaz's words on the four films: "Films good but I think the wrong alg is used I'm going to discuss with the app and video sessions". Boaz will talk with you in your chats; stay open. Don't change or record anything, and nothing goes to YouTube, before Boaz has decided. Tell me then what Boaz decided (#167), so that guide, app and video stay the same. No answer needed now.
