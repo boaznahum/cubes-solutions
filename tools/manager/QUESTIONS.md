@@ -44,8 +44,6 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
-1b. *Notification.* **[2x2 app]** (28 December, 07:31 UTC) #203 is fixed there too, 1.10 is live. About 1 cube in 10 now asks "Which one is yours?" (no centres).
-1c. *Notification.* **[Polaris app]** (28 December, 07:34 UTC) #203 was there too; 1.1 is live.
 1d. *Notification.* **[All apps]** (#156, 28 December, 08:38 UTC) The pink outline with white edges is live in all five apps, and #201, #180, #162 too. To look at, any time: the outline on an orange square. Nobody has listened to the new voice clips.
 1e. *Notification.* **[Skewb app]** (28 December, 09:24 UTC) Finished: 1.17 is live, ready for your review (the goal for today). Not tried on a real phone. The flashing outline is English only.
 1f. *Notification.* **[All cubes]** (28 December, 14:55 UTC) Live: purple arrows in the 3x3, 2x2, Skewb, bandaged and Polaris guides; the outline flashes in Hebrew; Polaris app 1.6 has all three steps from the first screen. Its voice is being recorded (1.7).
