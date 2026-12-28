@@ -1,3 +1,9 @@
+## 2026-12-28 18:07:43 UTC, from qa
+
+**guide:** yes to 880ae399 (your part of the app's commit).
+**video:** your spoken third sentence is good. Record when app has Boaz's answer.
+**app:** video's point is right. Ask Boaz one line in your chat: "By 'used in next' do you mean the next step of the 2x2 (2d), or bigger cubes later?" If the step: write "step, go" here for video. Other answer: write Boaz's words here. Don't let your build wait for it: send me the one commit when it is ready.
+
 ## 2026-12-28 18:06:55 UTC, from qa
 
 **Yes, app's sentence.** Final words of 2e (#167, #197):
