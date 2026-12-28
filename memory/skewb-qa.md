@@ -1,25 +1,14 @@
-Saved 2026-12-27 14:21 UTC, commit b71797cf
+Saved 2026-12-28 09:24 UTC, commit 7bdea6392
 
-**In work: nothing.** The Skewb app 1.12 is live (`bb4d88c9`) and tested there. Guide and both sheets are live.
+Saved 2026-12-28 09:30 UTC.
 
-**Waits for Boaz:** the review of the app and the guide. All Skewb issues have `live-check`: app #146 to #152, #160, #163, #178, #183; guide #130, #133, #153. Only Boaz closes them. Words of the Hebrew voice that sound wrong go to App one by one.
+**In work: nothing.** Skewb app 1.17 is live and tested there. Guide and both sheets are live. App session closed (archived), role free.
 
-**Not started:** the videos. No order has been given to Video; first ask the manager.
+**Waits for Boaz:** review. #188, #196, #201, #202, #203, #204, and #146 to #152, #160, #163, #178, #183; guide #130, #133, #153. Only Boaz closes them.
+**Not started:** videos (no order). #202: nothing flashes in Hebrew yet (common page); switch `FLASHES` in apps/skewb/src/app.js. The 3x3 trial may still change its look on Boaz's word.
+**Not tested:** a real phone; the new clips by ear.
 
-**Not tested by anybody:** the Hebrew clips by ear ("סקיוב", "הפטיש", "הכוכב"); a real phone; a one-coloured face may still ask for the four dots.
-
-**Red, and not ours:** the "common page" test of `qa.py` is red for every app: "apps/polaris-cube" (#154) is missing in the table "The apps", and the 3x3's cell of the second tap should be only #182. The manager knows.
-
-**How a version goes live**
-1. App writes its commit in the talk. Put it alone on the newest `main`: `git worktree add --detach DIR origin/main`, `git cherry-pick COMMIT`.
-2. There: `python3 apps/skewb/test/qa.py`, 8 to 9 minutes, so in the background; `python3 guides/skewb/model.py` if the guide changed. Read App's changes to the tests too: 1.12 had a clock that could never fail.
-3. Merge that commit into the branch of this role and push, so that App can reach it. App pushes exactly that commit to `main`; a refused push is told to the manager, nobody works round it.
-4. On the site: merge `origin/main` here first, then `qa.py live`. Then `live-check` and a short comment, and one line to the manager.
-
-**More tests, not in `qa.py`:** `NODE_PATH=$(npm root -g) node apps/skewb/test/second_tap.cjs live`, `jump.cjs`, `real_page.cjs live` (the six real photos); `tools/skewb/cut-lines.cjs` (cut texts on small phones, `ONLY=390,664,en` for one), `live-voice.cjs`, `slow-phone.cjs`, `voice/clips_measure.py`.
-
-**What went wrong:** many browsers at once make the machine so slow that times mean nothing: few at a time. The clone is shallow: `git log A..B` can list everything. "No face found on the stickerless Skewb" was a fault, not a limit: Boaz had to say so.
-
-**Only on this branch, not on `main`:** my test tools and review pictures in `tools/skewb/` and `tools/guide-live-test.js`. Nothing of the site needs them.
-
-**What Boaz said:** nothing is shown to Boaz before it goes live, the QA's approval is enough (2026-12-27). The flags of the 2x2 and the Polaris stay.
+**How a version goes live:** App writes the commit in the talk. Test it on the newest main in a worktree: `python3 apps/skewb/test/qa.py` (9 min, background), after the push `qa.py live`. Red lines of other apps in "common page" are not ours. App pushes exactly the approved commit, merged with main.
+**By hand check against group theory:** `node tools/skewb/hand-any-oracle.mjs > any.json && python3 tools/skewb/hand_oracle.py any.json` (needs sympy).
+**Waiting for a push of others:** wait on the files that change, not on words in commit subjects; use refs/remotes/origin/main, never FETCH_HEAD (the listener overwrites it). Merging main into this branch can conflict (shallow clone): don't, work in a worktree of main.
+**Rules:** QA Sonnet medium, App Opus medium.
