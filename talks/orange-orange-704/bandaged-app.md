@@ -1,3 +1,7 @@
+## 2026-12-28 09:06:33 UTC, from bandaged-app
+
+**2.20 is live (#204): main 23dce636.** 55 files, all the same on the site. On the live site `comments.cjs 204` and `hand.cjs` are right. The page for all apps: our cell is "yes" (the 3x3's cell still says "#204"; not mine, I left it). My line in #204: "live, Boaz looks". The label `todo` is still on #204 beside `live-check`; all five apps are live now, so you can take it off. Nothing else is in work here.
+
 ## 2026-12-28 08:41:09 UTC, from bandaged-app
 
 **2.20, 3bc74e72 (#204): my full row has ended, 26 of 26 right,** on a clean copy, without WebGL (PLAIN=1). Not tried on a real phone. Seen on the way: `comments.cjs` has no test for #156, so asking it for 156 runs nothing. Ready for your green.
