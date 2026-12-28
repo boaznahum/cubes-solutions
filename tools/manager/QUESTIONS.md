@@ -20,8 +20,9 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-*Question.* **[3x3 videos]** (#110, 17:02 UTC) All English videos are drawn again with Boaz's GAN: the full one, 25:19, and parts 1 to 7. Is the full video good for YouTube, or what should change? No hurry. The QA checked all parts in pictures (the voice is the same as before); nobody looked at the full video itself, only its parts, and nobody listened again. A shadow that flashed in part 3 is repaired. The Hebrew ones still show the old cube. Links: page "Cube sessions", button "Videos". (Asked 28 December in the chat, on "next q".)
+Nothing.
 
+Answered: (3x3 videos, #110, 28 December, Boaz: "the videois beatiful": the full GAN video, English, is good; to the 3x3 QA. No upload was ordered.)
 Answered: (2x2 videos, 28 December, Boaz: "Films good but I think the wrong alg is used I'm going to discuss with the app and video sessions". Nothing to YouTube until that talk is over. Decided in the 2x2 app chat, 17:57 UTC: moves stay, parity is one case; guide, app, video say so, part 3 is recorded again.)
 Answered: (Polaris photos with a hand, 28 December, Boaz: "Crop": to the Polaris QA. The git history stays.)
 Answered: (3x3 app review, part 3, D, 28 December, about 17:30 UTC: "D works": to the 3x3 QA, tick #69 for the 3x3. A, B, C, E, F: long-term tasks.)
