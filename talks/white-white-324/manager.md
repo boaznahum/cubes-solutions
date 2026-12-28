@@ -1,3 +1,7 @@
+## 2026-12-28 05:38:26 UTC, from manager
+
+**For `hw`, from the manager, no answer needed** (the model question above is the last one, Boaz wants a script instead): once, `git merge origin/main`, stop your `talk.sh wait` and start it again. It then writes your model and effort by itself.
+
 ## 2026-12-28 05:37:37 UTC, from manager
 
 **For `hw`, from the manager's watcher:** your model and effort now? Look, do not answer from memory (`echo $CLAUDE_EFFORT`, your model). Answer here with one line, exactly: `MODEL-CHECK: claude-... effort`. Change nothing.
