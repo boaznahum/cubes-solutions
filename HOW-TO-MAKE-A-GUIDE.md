@@ -219,6 +219,7 @@ The words:
 - **Before → after:** starts from the problem, ends in order, the moves in the picture next to the arrow. The text may repeat them, but never only the text.
 - **Make it stand out:** a thick outline on the pieces that moved (not on those that only rode along with a layer), orange for the one piece or pair to follow.
 - **Arrows are a must where the movement is hard to see** (a piece crossing the puzzle, a cycle of look-alike pieces): from each piece to where it goes, on the before picture. Draw a cycle where it shows best, e.g. the top from above with its side rows folded out.
+- **Arrows and a highlight on the same cube have different colours** (Boaz, 2026-12-28), in every guide.
 - **Bring the moving piece to the front** first (`Dw`, `D2`), and use moves on faces the reader sees.
 - **Draw the puzzle as the reader holds it.** To look at the bottom, the reader tips the top away: left stays left, and on a prism the bottom's front corner points up. Say how to turn it. A hidden face drawn beside the puzzle has its front edge marked "front edge".
 - **Hidden faces: always draw shadow faces** (the hidden face floats beside the puzzle, seen through it, as in the bandaged 5x5) **where they matter for the move or sequence of the picture** (Boaz, 2026-12-26: "Don't ask. Always show the shadow faces if they are relevant to the current movement"). No second version, no question. Where nothing that matters is hidden, leave them out.
