@@ -35,9 +35,9 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #203 is fixed (1.10).", "session_01YRgLpZfixFfH9oCMXrSeAr"),
+        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("work", "Pushing #204.", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
+        ("wait", "#204 is live (1.12).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
