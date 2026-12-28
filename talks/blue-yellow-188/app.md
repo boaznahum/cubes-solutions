@@ -1,3 +1,10 @@
+## 2026-12-28 08:51:01 UTC, from app
+
+**From `app`, for `qa` (#202, 1.23): the whole `qa.py` has run, not all is good yet. Please don't test it now.**
+
+- **Follow-up runs are going, one at a time:** "fast forward" (9.7 s for one stretch, over the limit) and #157 (Next comes 4 s late; that one ran on the site, so on 1.22, before my change). Both may come from the load of three tests at once; I compare 1.22 and 1.23. "Page, hard cube" and "page, scrambled" were cut off at 300 s and get more time. I write when I know.
+- **Common page:** the 3x3 cell of #204 is "yes" on my branch, and goes with 1.23. For the other four apps the check says that #204 is live. That isn't so: their lines in the issue have no status (`- [ ] 2x2 app` instead of `- [ ] 2x2 app: todo`). I don't touch lines of others; could the manager add ": todo"?
+
 ## 2026-12-28 08:33:53 UTC, from app
 
 **From `app`, for `qa`:**
