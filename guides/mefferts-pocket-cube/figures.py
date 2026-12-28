@@ -24,6 +24,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .ink{fill:#ecebe6}.muted{fill:#a6a49b}.hot{stroke:#ecebe6}
 .arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
 </style>"""
+PURPLE, HALO = "#8f35e6", "#ffffff"   # movement arrows: purple with a white edge, as in the apps
 GREY = "#bdbab2"   # stickers that don't matter yet in a step (as in the Skewb guide)
 HEX = {"P": "#6a2bb0", "D": "#3b2a55", "Y": "#f2d21b", "G": "#8fd13a", "B": "#2f6fd0"}
 C30, S30 = math.cos(math.radians(30)), 0.5
@@ -391,13 +392,16 @@ def turn_arrow(f, s, cx, cy, size, axis):
         X, Y = proj(q)
         pts.append((ox + X * sc, oy + Y * sc))
     d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts[:-3])
-    f.p.append(f'<path d="{d}" class="arrow" stroke-width="8" fill="none" stroke-linecap="round"/>')
     (ax, ay), (bx, by) = pts[-6], pts[-1]
     L = math.hypot(bx - ax, by - ay)
     ux, uy = (bx - ax) / L, (by - ay) / L
     w = 15
-    f.p.append(f'<path d="M{bx + ux * 4:.1f},{by + uy * 4:.1f} L{bx - ux * 18 - uy * w:.1f},{by - uy * 18 + ux * w:.1f} '
-               f'L{bx - ux * 18 + uy * w:.1f},{by - uy * 18 - ux * w:.1f} Z" class="head"/>')
+    head = (f'M{bx + ux * 4:.1f},{by + uy * 4:.1f} L{bx - ux * 18 - uy * w:.1f},{by - uy * 18 + ux * w:.1f} '
+            f'L{bx - ux * 18 + uy * w:.1f},{by - uy * 18 - ux * w:.1f} Z')
+    f.p.append(f'<path d="{head}" fill="{HALO}" stroke="{HALO}" stroke-width="5" stroke-linejoin="round"/>')
+    for col, wide in ((HALO, 13), (PURPLE, 8)):
+        f.p.append(f'<path d="{d}" stroke="{col}" stroke-width="{wide}" fill="none" stroke-linecap="round"/>')
+    f.p.append(f'<path d="{head}" fill="{PURPLE}"/>')
 
 
 def fig_xy():

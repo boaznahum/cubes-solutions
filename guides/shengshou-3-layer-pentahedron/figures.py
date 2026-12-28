@@ -27,6 +27,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .turn{stroke:#8fb6f0}.thead{fill:#8fb6f0}}
 </style>"""
 HEX = {"U": "#f2d21b", "D": "#f4f4f0", "L": "#2fa35f", "R": "#d8312c", "B": "#2f7fd0"}
+PURPLE, HALO = "#8f35e6", "#ffffff"   # movement arrows: purple with a white edge, as in the apps
 GREY = "#c9c7c0"
 # Black-and-white print version (img/bw/, for cheat-sheet-bw.html; Boaz prints in black and white,
 # 2026-12-19), as on the Five Axis 5x5: no colour at all. A piece that matters is white with its
@@ -348,13 +349,32 @@ def before_after(name, label, before, after, grey=lambda h: False, track=(), cap
 
 
 
+def tips(name, w, back=None):
+    """The arrow heads of a colour picture: name, and name + "w" under it, a little bigger, for the white edge. w: how big;
+    back: the name of the heads at the start of a two-headed arrow."""
+    one = ('<marker id="{}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="{}" markerHeight="{}" '
+           'markerUnits="userSpaceOnUse" overflow="visible" orient="{}"><path d="M0,0 L10,5 L0,10 z" {}/></marker>')
+    ink, edge = f'fill="{PURPLE}"', f'fill="{HALO}" stroke="{HALO}" stroke-width="2.4" stroke-linejoin="round"'
+    return "<defs>" + "".join(one.format(n, w, w, way, ink) + one.format(n + "w", w, w, way, edge)
+                              for n, way in ((name, "auto"), (back, "auto-start-reverse")) if n) + "</defs>"
+
+
+def two_lines(f, d, w, name, back=None, dash="", cap="round"):
+    """A purple arrow with a white edge along the path d."""
+    for col, wide, more, e in ((HALO, w + 4, ' stroke-linecap="round"', "w"), (PURPLE, w, f' stroke-linecap="{cap}"{dash}', "")):
+        f.p.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{wide}"{more} marker-end="url(#{name}{e})"'
+                   + (f' marker-start="url(#{back}{e})"' if back else "") + "/>")
+
+
 def flow_arrow(f, x0, y0, x1, y1, bend=0.0, both=False):
     """An arrow on the puzzle from (x0, y0) to (x1, y1): where a piece goes. bend > 0 curves it to the
-    left of its direction, < 0 to the right. Orange with a dark halo; black and dashed with a white
+    left of its direction, < 0 to the right. Purple with a white edge; black and dashed with a white
     halo in black and white. both: a head at each end (a swap: the two pieces change places)."""
-    head = "#000" if BW else "#f08a24"
+    head = "#000"
     start = ' marker-start="url(#fas)"' if both else ""
-    if not any('id="fah"' in q for q in f.p):
+    if not BW and not any('id="fah"' in q for q in f.p):
+        f.p.append(tips("fah", 16, "fas"))
+    elif not any('id="fah"' in q for q in f.p):
         f.p.append('<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" '
                    f'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{head}"/></marker>'
                    '<marker id="fas" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" '
@@ -372,9 +392,7 @@ def flow_arrow(f, x0, y0, x1, y1, bend=0.0, both=False):
         f.p.append(f'<path d="{path}" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="8 4" '
                    f'marker-end="url(#fah)"{start}/>')
     else:
-        f.p.append(f'<path d="{path}" fill="none" stroke="{BODY}" stroke-width="7.5" stroke-linecap="round"/>')
-        f.p.append(f'<path d="{path}" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" '
-                   f'marker-end="url(#fah)"{start}/>')
+        two_lines(f, path, 4, "fah", "fas" if both else None)
 
 
 def piece_xy(c, ox, oy, s, face=None):
@@ -586,7 +604,7 @@ def main():
     lift = at(pre, "U-R")                         # the wrong edge: kept in colour after it drops
     lifted = next(m.cell(p) for p in m.PLACES if m.cell(pre[p]) == lift)
     flow("s2a-lift.svg", "R D R (D') to lift an edge. The white edge on top of the green face, outlined in "
-         "orange, belongs elsewhere; the orange arrow takes it straight down to the bottom row of the green face. "
+         "orange, belongs elsewhere; the purple arrow takes it straight down to the bottom row of the green face. "
          "The last D' only brings it back into view.", pre, m.apply(pre, m.LIFT_EDGE), {lifted},
          moves="R D R (D')", grey=lambda h: g2a(h) and m.cell(h) != lift, track=[lift])
     views("goal2.svg", "Goal of step 2: the first layer done on top (white), and the side edges. The bottom "
@@ -602,7 +620,7 @@ def main():
     pre = m.apply(I, m.held(m.FIRST_CORNER, "B") + " " + m.held(m.FIRST_CORNER, "L"))
     liftc = at(pre, "U-R-L")                      # the wrong corner: kept in colour after it drops
     flow("s2b-lift.svg", "R D' R D R D R D' R D R (D) to lift a corner. The top front corner, outlined in orange, "
-         "belongs elsewhere on top; the orange arrow takes it straight down to the bottom front corner. The last D "
+         "belongs elsewhere on top; the purple arrow takes it straight down to the bottom front corner. The last D "
          "only brings it back into view.", pre, m.apply(pre, m.LIFT_CORNER),
          {next(m.cell(p) for p in m.PLACES if m.cell(pre[p]) == liftc)},
          moves="R D' R D R D R D' R D R (D)", grey=lambda h: g2(h) and m.cell(h) != liftc, track=[liftc])
