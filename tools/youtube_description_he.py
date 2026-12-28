@@ -39,6 +39,8 @@ def line_he(line, w):
         return line
     if line == contact.LINE:
         return contact.LINE_HE
+    if line == contact.ALL:
+        return contact.ALL_HE
     if m := re.match(r"(.+): (https://\S+)$", line):
         return f"{line_he(m[1], w)}: {m[2]}"
     if m := re.match(r"(\d+:\d\d) (.+)$", line):

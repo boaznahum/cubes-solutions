@@ -17,7 +17,7 @@ The full video, all four joined: 13:35.
 
 **Boaz said yes to all four parts on 2026-12-28.** Titles, descriptions, tags and English subtitles are in `youtube/`, the thumbnails in `thumbnails/`.
 
-Still to do: Hebrew: voice, texts, subtitles, thumbnails (`hebrew.txt` is a draft that nobody has gone over; the films leave room for it, `room hebrew`).
+Still to do: Hebrew: the voice (subtitles, descriptions and thumbnails are made: `subtitles_he.py`, `description-he.txt`, `tools/thumb_he.py`, because Boaz asked for them on 2026-12-28; `hebrew.txt` is still a draft that nobody has gone over; the films leave room for it, `room hebrew`).
 
 | Script | What it is |
 |---|---|
@@ -64,6 +64,8 @@ The commands of a script are the 3x3's. Different here:
 | `new_pictures.py` | how many new cube pictures a changed script needs |
 | `film_sheets.py` | a finished film: sheets with a picture of each sentence and of each turn, to look at; and it measures that no text fades into the next |
 | `hebrew.txt` | the Hebrew of each sentence, a draft |
+| `description-he.txt` | the Hebrew of the YouTube titles, descriptions and tags; `python3 ../../youtube_description_he.py ENGLISH.txt description-he.txt HEBREW.txt` for each video |
+| `subtitles_he.py` | the Hebrew subtitles for YouTube, aligned to the right (`.ytt`), from `youtube/`'s English ones and `hebrew.txt` |
 | `subtitles.py` | the subtitles in both languages, and the seconds of the turns |
 | `full.py` | joins the four finished parts into the full video, a chapter for each; it uses the 3x3's `full.py` |
 | `youtube.py`, `youtube/` | title, description, chapters, tags and English subtitles of the five videos: `python3 youtube.py youtube`, again after every change of a film |

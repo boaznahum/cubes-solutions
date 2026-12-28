@@ -38,7 +38,7 @@ The message asks for comments, fixes and suggestions for improvements. Where it 
 - **Cheat sheets:** one short line at the end on the screen; on paper the address is in the bottom margin, beside "Page N of M", so it takes no room.
 - **The lists** of guides and of apps: "Is your puzzle not here? Write to me". The list of apps also says that they are safe, in the words of the apps' first screen.
 - **Each app's "About"** (`apps/shared/menu.js`).
-- **Every video description**, English and Hebrew.
+- **Every video description**, English and Hebrew (what else is in it: section 8, "The description").
 - **New videos:** the address small and pale in the bottom right corner (`contact.on_video`), under the subtitles. No finished video is drawn again for it.
 
 ## 2. The story
@@ -204,6 +204,7 @@ Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12
 
 - A file's name starts with its video's: `1 The story.mp4`, `1 The story, English title, description, tags.txt`, `..., English subtitles.srt`, `..., Hebrew title, description, tags.txt`, `..., Hebrew subtitles.ytt`, `..., Hebrew voice.m4a`, `..., thumbnail.png`, `..., Hebrew thumbnail.png`.
 - One version of each file. A new one replaces the old one; no "(new)" or "(1)" in a name. Not final yet: it goes in Temp.
+- **Boaz approves a film: its files leave Temp the same day,** into `<cube>/For YouTube/<video>/`, moved, not copied, before Boaz is told that it is ready to publish (Boaz, 2026-12-28). A folder "..., for YouTube when Boaz says so" inside Temp is not the place. The Drive connection can't move these files: the session on Boaz's computer does. The QA checks where they are.
 - `python tools/drive_videos.py` (on Boaz's computer) says what is missing; with `restore` it brings the videos back to a new folder. Run it after every change in Drive. A new cube is added to its list.
 
 | File | How many |
@@ -217,7 +218,18 @@ Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12
 | Thumbnail, Hebrew (Boaz, 2026-12-24) | one per video |
 | Hebrew voice, `.m4a` | one per video |
 
-- Five parts = five text files. When they are joined into one video, their texts are joined into one file too.
+**The description** (Boaz, 2026-12-28: every one has the line to all guides and applications). Written by the cube's `youtube.py`, never by hand; the same in English and Hebrew, in this order:
+
+1. One or two sentences: what this video shows.
+2. The links of this cube: the written guide, the cheat sheet, the app if there is one, and for a step video its place in the guide.
+3. **"All guides and applications: "** and the address of the list of guides. In every description, of every cube. Typed in one place: `ALL` and `ALL_HE` in `tools/contact.py`.
+4. The line that asks for comments, with the public address: `LINE` and `LINE_HE` there. `contact.DESCRIPTION` holds 3 and 4 together.
+5. The chapters: the first at 0:00, at least three, each 10 seconds or longer.
+6. The other videos of the series, then the hashtags.
+
+At most 5000 characters, the title 100, and no `<` or `>`.
+
+- Five parts = five text files in each language, and one more for the full video, with the parts as its chapters.
 - Tags: commas between them, no `#`, at most 500 characters for both languages together.
 - The Drive connection takes files up to about 7 MB, so the videos are copied there on Boaz's Windows computer (by Boaz, or by the session that works there: `tools/local-machine-remote-control/STATE.md`).
 - When a step changes, the full video changes too: join it again, and make its subtitles and chapter times again, in both languages.
