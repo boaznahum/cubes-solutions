@@ -41,9 +41,9 @@ ROWS = {
         ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
-        ("work", "App 1.13 is live: the cube entered by hand, and every picture comes back. Finishing its checks.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("blocked", "Blocked by the shared code, still being tested: app 1.13 is live and checked; the pink outline and small text changes come next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("wait", "1.13 is live and its checks pass: enter your own Skewb by hand.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
+        ("blocked", "Blocked by the shared code, still being tested: 1.13 is live, with the Skewb entered by hand.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
@@ -53,9 +53,9 @@ ROWS = {
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("work", "App 2.17 is live: the cube entered by hand, and every picture comes back. Still checking it.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
+        ("blocked", "Blocked by the shared code, still being tested: app 2.17 is live and checked; the pink outline and small text changes come next.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("work", "2.17 is live: enter your own cube by hand, and every picture comes back.", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
+        ("blocked", "Blocked by the shared code, still being tested: 2.17 is live, with the cube entered by hand.", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
@@ -141,10 +141,11 @@ TODO = [
 
 # model and effort level of every open session (Boaz, 2026-12-27: "add to the page the model and effort level"). The level stands in the
 # role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
-MODEL = {"session_01YRgLpYDGDf9wvbULmxCJH7": "Sonnet 5.6"}                      # session id: another model than MODEL_ALL
+# Manager and QA run on Sonnet, the others on Opus (HOW-TO, "To save the weekly limit"); another one seen with get_session goes in MODEL
+MODEL = {sid: "Sonnet 5.6" for sid in [OTHERS[0][3]] + [cells[0][2] for cells in ROWS.values()] if sid}
 MODEL_ALL = "Opus 5.6"
-EFFORT = {"session_01YRgLpbyTN3P1tJMoMyefgU": "medium", "session_01YRgLpYkPUD5tJtjWhxBHFq": "medium", "session_01YRgLpYLmA7DHmMTMGhkKq4": "medium", "session_01YRgLpZpJtbXUmsGHgaaX4J": "medium", "session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium", "session_01YRgLpYm78de65kZ4M4DSwV": "medium", "session_01YRgLpbRkszsPoFGJZN8u3C": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
-EFFORT_ALL = "high"             # what Boaz saw in all of them, 2026-12-27, 16:01 UTC
+EFFORT = {}                     # session id: level, where get_session shows another one than EFFORT_ALL
+EFFORT_ALL = "medium"           # the rule for every role, 2026-12-28
 
 
 def levels():
