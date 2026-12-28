@@ -226,6 +226,10 @@ def job(role):
     return "QA" if role == "qa" else role
 
 
+def share(part, whole):
+    return f"{100 * part / whole:.0f}%" if whole else ""
+
+
 def page(path, window_text, as_of, total, groups, notes):
     """groups: [(cube, [sessions, tokens, cost] of the cube, [(role, [tokens, cost, sessions])])]"""
     e = html.escape
@@ -233,25 +237,25 @@ def page(path, window_text, as_of, total, groups, notes):
     out = [PAGE, f"<h1>Token use</h1><p>{e(window_text)}</p><p>Counted at {e(as_of)}</p>",
            f'<p class="hero">{total[0] / 1e6:.1f} M</p><p>tokens · est. ${total[1]:.2f} · {total[2]} sessions</p><h2>By cube</h2>']
     for cube, (tokens, cost, _), jobs in groups:
-        parts = " · ".join(f"{job(r)} {v[0] / 1e6:.1f}" for r, v in jobs)
-        out.append(f'<div class="row"><div class="label"><span>{e(cube)}</span><span>{tokens / 1e6:.1f} M · ${cost:.2f}</span></div>'
+        parts = " · ".join(f"{job(r)} {v[0] / 1e6:.1f} ({share(v[0], tokens)})" for r, v in jobs)
+        out.append(f'<div class="row"><div class="label"><span>{e(cube)}</span><span>{tokens / 1e6:.1f} M · {share(tokens, total[0])} · ${cost:.2f}</span></div>'
                    f'<div class="bar" style="width:{100 * tokens / most:.1f}%"></div><div class="jobs">{e(parts)}</div></div>')
     out.append("<h2>Per cube</h2>")
     for cube, (tokens, cost, _), jobs in groups:
         if not jobs:  # manager, infra, other: nothing to split
             continue
-        out.append(f"<h3>{e(cube)}</h3><table><tr><th>Job</th><th>M tokens</th><th>Est. $</th><th>Share</th></tr>")
+        out.append(f"<h3>{e(cube)}</h3><table><tr><th>Job</th><th>M tokens</th><th>Est. $</th><th>Of cube</th><th>Of all</th></tr>")
         for name, v in jobs:
-            out.append(f"<tr><td>{e(job(name))}</td><td>{v[0] / 1e6:.1f}</td><td>{v[1]:.2f}</td><td>{100 * v[0] / tokens:.0f}%</td></tr>")
-        out.append(f"<tr><td><b>Total</b></td><td><b>{tokens / 1e6:.1f}</b></td><td><b>{cost:.2f}</b></td><td></td></tr></table>")
-    out.append("<h2>By job</h2><table><tr><th>Job</th><th>Sessions</th><th>M tokens</th><th>Est. $</th></tr>")
+            out.append(f"<tr><td>{e(job(name))}</td><td>{v[0] / 1e6:.1f}</td><td>{v[1]:.2f}</td><td>{share(v[0], tokens)}</td><td>{share(v[0], total[0])}</td></tr>")
+        out.append(f"<tr><td><b>Total</b></td><td><b>{tokens / 1e6:.1f}</b></td><td><b>{cost:.2f}</b></td><td></td><td><b>{share(tokens, total[0])}</b></td></tr></table>")
+    out.append("<h2>By job</h2><table><tr><th>Job</th><th>Sessions</th><th>M tokens</th><th>%</th><th>Est. $</th></tr>")
     by_job = {}
     for cube, sub, jobs in groups:
         for name, v in jobs or [(cube, sub)]:
             row = by_job.setdefault(job(name), [0, 0.0, 0])
             by_job[job(name)] = [row[n] + v[n] for n in range(3)]
     for name, v in sorted(by_job.items(), key=lambda x: -x[1][0]):
-        out.append(f"<tr><td>{e(name)}</td><td>{v[2]}</td><td>{v[0] / 1e6:.1f}</td><td>{v[1]:.2f}</td></tr>")
+        out.append(f"<tr><td>{e(name)}</td><td>{v[2]}</td><td>{v[0] / 1e6:.1f}</td><td>{share(v[0], total[0])}</td><td>{v[1]:.2f}</td></tr>")
     out.append("</table>" + "".join(f'<p class="note">{e(n)}</p>' for n in notes) + "</main></body></html>\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("".join(out))
@@ -282,7 +286,7 @@ def report(state, tz, html_path=None):
     local = [x.astimezone(tz).strftime("%d %b %H:%M") for x in span]
     print(f"**{local[0]} to {local[1]}** ({tz.key})\n")
     print(f"**Total: {total[0] / 1e6:.1f} M tokens, est. ${total[1]:.2f}, {total[2]} sessions**\n")
-    print("| Cube, job | Sessions | M tokens | Est. $ |\n|---|---:|---:|---:|")
+    print("| Cube, job | Sessions | M tokens | % | Est. $ |\n|---|---:|---:|---:|---:|")
     cubes = sorted({c for c, _ in table}, key=lambda c: -sum(v[0] for k, v in table.items() if k[0] == c))
     groups = []
     for cube in cubes:
@@ -291,9 +295,9 @@ def report(state, tz, html_path=None):
         sub = [sum(v[n] for _, v in rows) for n in range(3)]
         jobs = [] if cube == "Other" or rows[0][0] == "" else rows  # manager, infra, video server: one line
         groups.append((cube, sub, jobs))
-        print(f"| **{cube}** | {sub[2]} | **{sub[0] / 1e6:.1f}** | **{sub[1]:.2f}** |")
+        print(f"| **{cube}** | {sub[2]} | **{sub[0] / 1e6:.1f}** | **{share(sub[0], total[0])}** | **{sub[1]:.2f}** |")
         for role, v in jobs:
-            print(f"| {cube} {job(role)} | {v[2]} | {v[0] / 1e6:.1f} | {v[1]:.2f} |")
+            print(f"| {cube} {job(role)} | {v[2]} | {v[0] / 1e6:.1f} | {share(v[0], total[0])} | {v[1]:.2f} |")
     notes = []
     if unknown:
         notes.append("No token count: " + ", ".join(sorted(unknown)))
