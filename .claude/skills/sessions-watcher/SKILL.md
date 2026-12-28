@@ -11,7 +11,7 @@ Boaz, 2026-12-28: a session of its own that every half hour looks who is due, as
 
 1. `bash tools/role.sh take sessions-watcher` and do what it prints (also after a restart of yourself; then archive the old watcher and delete its scheduled task).
 2. A backstop, once: `create_trigger` into this session, `cron_expression` "17 */2 * * *", prompt "SessionsWatcher: look (python3 tools/sessions-watcher/due.py) and see that wait.sh runs." Look with `list_triggers` first: never two.
-3. `bash tools/sessions-watcher/wait.sh` in the background (timeout 7200000). Ended with nothing due: start it again, say nothing.
+3. Look now (`due.py`) and do a round if somebody is due. Then, and after every round, `bash tools/sessions-watcher/wait.sh` in the background (timeout 7200000). Ended with nothing due: start it again, say nothing.
 
 ## A round
 
