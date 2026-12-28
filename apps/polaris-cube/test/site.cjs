@@ -1,7 +1,7 @@
 // For the tests that look at the app from outside, as a reader does: the page of this checkout, or the one on the site.
 //   const { open, rest, state } = require('./site.cjs');  const { url, page, close } = await open(address);      address: 'live', any https address, or nothing: this checkout
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../../..');
-const LIVE = 'https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/', TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
+const LIVE = 'https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/', TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json', m4a: 'audio/mp4' };
 exports.LIVE = LIVE;
 /** The files of a folder as a server gives them. from(): which folder now. keep: a browser may keep them for 10 minutes, as on the site. */
 exports.serve = async (from, keep = false) => {
@@ -15,9 +15,10 @@ exports.serve = async (from, keep = false) => {
 exports.open = async address => {
   let url = address === 'live' ? LIVE : address, server = null; if (!url) ({ server, url } = await exports.serve(() => root));
   const b = await chromium.launch();
-  /** A phone that has never seen the page. at: '#turn': the live cube's screen; '': the first screen. errors: what went wrong in it. quick: a movement takes 10 ms, because a computer without a graphics card draws slowly. */
-  const page = async (look = devices['iPhone 13'], { quick = true, at = '#turn' } = {}) => {
+  /** A phone that has never seen the page. at: '#turn': the live cube's screen; '': the first screen. errors: what went wrong in it. quick: a movement takes 10 ms, because a computer without a graphics card draws slowly. voice: the speaker is on, as for a new reader; the other tests read. before(p): before the page is opened. */
+  const page = async (look = devices['iPhone 13'], { quick = true, at = '#turn', voice = false, before = null } = {}) => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });
+    if (!voice) await p.addInitScript(() => { try { localStorage.getItem('polaris-guided-sound') || localStorage.setItem('polaris-guided-sound', '{"on":false}'); } catch { /* keeps nothing */ } }); if (before) await before(p);
     await p.goto(url + at); await p.waitForFunction(live => live ? globalThis.polaris : globalThis.app, at === '#turn', { timeout: 60000 }); if (quick && at === '#turn') await p.evaluate(() => { polaris.ms = () => 10; }); return p;
   };
   return { url, page, close: async () => { await b.close(); if (server) server.close(); } };

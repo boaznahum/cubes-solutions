@@ -1,0 +1,24 @@
+// The recorded clips themselves, through a whole cube and the three lessons: each sentence on the screen has its clip, which loads and plays to its end.   NODE_PATH=$(npm root -g) node test/real_voice.cjs [live] [en | he] [beginner | advanced]
+// Six times as fast, with quick movements. Without a language or a way: all four, two at a time.
+const fs = require('fs'), path = require('path'), { open } = require('./site.cjs'), args = process.argv.slice(2), only = l => l.filter(x => args.includes(x)).length ? l.filter(x => args.includes(x)) : l;
+(async () => {
+  const site = await open(args.includes('live') ? 'live' : ''), { he } = await import('../src/he.js'), all = {}; let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok   ' : 'WRONG'} ${what}`); if (!is) bad++; };
+  for (const [lang, f] of [['en', 'index.json'], ['he', 'he/index.json']]) all[lang] = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, '../voice', f)))).map(([t, clip]) => [lang === 'he' ? he(t) : t, clip]));
+  const jobs = only(['en', 'he']).flatMap(lang => only(['beginner', 'advanced']).map(way => async () => {
+    const wrong = new Set(), different = new Set(); let clips = 0, pages = 0;
+    const p = await site.page({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }, { at: '', voice: true, before: async p => {
+      await p.addInitScript(() => { window.log = []; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { const m = /voice\/(?:he\/)?(\w+\.m4a)$/.exec(this.src); if (m) { this.playbackRate = 6; const one = { clip: m[1], he: /\/he\//.test(this.src), text: document.getElementById('subtitle').textContent, ended: false }; window.log.push(one); this.addEventListener('ended', () => { one.ended = true; }, { once: true }); } return play.call(this); }; });
+      await p.route(/\/pace\.js/, async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/\b(turn|openTurn|wholeTurn|halfTurn|afterTurn|outline|outlineNamed|arrow|firstWords|beforeMoves): [\d.]+/g, '$1: 30') }); });
+    } });
+    if (lang === 'he') await p.click('#lang');
+    const through = async last => { for (let k = 0; k < 150; k++) { await p.waitForFunction(() => !document.getElementById('next').disabled || app.steps[app.at].end && !app.busy, null, { timeout: 90000 }); pages++; if (await p.evaluate(last => app.steps[app.at][last], last)) return; await p.click('#next'); } wrong.add('no end'); };
+    if (way === 'beginner') { await p.click('#puzzle'); await through('last'); await p.click('#lessonBack'); }
+    await p.click('#step1'); if (way === 'advanced') { await p.click('[data-way=advanced]'); await p.waitForTimeout(300); await p.evaluate(() => { window.log.length = 0; }); }
+    await through('end');
+    if (way === 'advanced') for (const name of ['solved', 'wrong']) { await p.click('#restart'); await p.click('#step2'); await p.click(`[data-lesson=${name}]`); await p.evaluate(() => { window.log.length = 0; }); await through('last'); await p.click('#lessonBack'); }
+    const log = await p.evaluate(() => window.log); clips = log.length; for (const x of log) { different.add(x.clip); if (x.he !== (lang === 'he') || all[lang][x.text] !== x.clip) wrong.add(`"${x.text}" with ${x.clip}`); }
+    log.forEach((x, i) => { if (!x.ended && i < log.length - 1) wrong.add(`not to its end: "${x.text}"`); }); if (p.errors.length) wrong.add(p.errors.join()); await p.context().close();
+    ok(!wrong.size && clips > 5, `${lang}, ${way}: ${pages} pages, ${clips} clips at the end, ${different.size} different ones, each with its own sentence and to its end ${[...wrong].slice(0, 4).join(' | ')}`);
+  }));
+  let next = 0; await Promise.all([0, 1].map(async () => { while (next < jobs.length) await jobs[next++](); })); await site.close(); process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });

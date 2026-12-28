@@ -1,4 +1,4 @@
-// The outline that a sentence names flashes until the sentence is over, and only then (#202): pink the piece, cyan its place; in Hebrew too; not on a phone that is set to reduce motion; it waits on Pause, and Next ends it.
+// The outline that a sentence names flashes until the sentence is over, and only then (#202): pink the piece, cyan its place; in Hebrew too; not on a phone that is set to reduce motion; it waits on Pause, and Next ends it. With the voice too.
 //   NODE_PATH=$(npm root -g) node test/flash.cjs [live] [OUTDIR: with pictures, English at 390 and Hebrew at 320]
 const { open } = require('./site.cjs'), args = process.argv.slice(2), out = args.find(a => a !== 'live'); let bad = 0; const ok = (is, t) => { console.log(`${is ? 'ok   ' : 'WRONG'} ${t}`); if (!is) bad++; };
 // A computer without a graphics card needs a second for a picture of the puzzle. So without OUTDIR each piece is a disc; the outlines round it and all the rest are the app's own.
@@ -11,8 +11,8 @@ const NAMED = /highlighted in (pink|cyan)|מסגר(?:ת|ות) (ה?וורוד|ב�
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), seen = new Set();
   /** cube: which ready cube; until: the stage where it ends; the pages without such a sentence are tapped away. */
-  const run = async (name, { cube, until = null, way = 'beginner', he = false, calm = false, hold = false, tap = false, width = 390 }) => {
-    const p = await site.page({ viewport: { width, height: width < 390 ? 568 : 780 }, deviceScaleFactor: out ? 2 : 1, isMobile: true, hasTouch: true, reducedMotion: calm ? 'reduce' : 'no-preference' }, { at: '' }); 
+  const run = async (name, { cube, until = null, way = 'beginner', he = false, calm = false, hold = false, tap = false, voice = false, width = 390 }) => {
+    const p = await site.page({ viewport: { width, height: width < 390 ? 568 : 780 }, deviceScaleFactor: out ? 2 : 1, isMobile: true, hasTouch: true, reducedMotion: calm ? 'reduce' : 'no-preference' }, { at: '', voice }); 
     if (!out) { const lines = (await (await p.request.get(site.url + 'src/render.js')).text()).split('\n'), camera = lines.find(l => /^export (function|const) camera/.test(l)); await p.route('**/src/render.js*', r => r.fulfill({ contentType: 'text/javascript', body: `${lines.filter(l => l.startsWith('import ')).join('\n')}\n${camera}\n${DISCS}` })); await p.reload(); await p.waitForFunction(() => globalThis.app); }
     if (he) await p.click('#lang');
     // what stands on the page after each picture: [the sentence, [colour, alpha] of the outlines, is something turning, how many points are pink or cyan]
@@ -42,10 +42,10 @@ const NAMED = /highlighted in (pink|cyan)|מסגר(?:ת|ות) (ה?וורוד|ב�
       if (want && !calm && !tap) { if (!he) seen.add(r.text.replace(/\b(white|yellow|green|blue|red|orange)\b/g, 'c')); if (n[want] < 1 + (n[other] > 0) || n[other] > 1 || !still) ok(false, `${name}: ${want} flashed ${n[want]} times, ${other} ${n[other]}, still at its end: ${still}: ${r.text}`);
         if (!out) { const k = want === 'orange' ? 0 : 1, at = l => r.points.filter(x => l(x[0].find(m => m[0] === want)?.[1])).map(x => x[1][k]), high = Math.max(...at(a => a === 1)), low = Math.min(...at(a => a < .3)); if (!(high > 20 && high - low > .4 * high)) ok(false, `${name}: on the picture: ${high} points of the colour, and ${low} when it is pale: ${r.text}`); } } else if (!tap && (n.orange > 1 || n.cyan > 1 || want && n[want])) ok(false, `${name}: it flashes in "${r.text}"`);
     }
-    ok(he ? rows.length > 4 && named > 1 && rows.every(r => !/[A-Za-z]/.test(r.text)) : named > 0, `${name}: ${rows.length} sentences, ${named} that name an outline`); if (hold) ok(held, `${name}: on Pause it stands`); if (tap) ok(tapped, `${name}: Next ends the sentence`); if (p.errors.length) ok(false, `${name}: ${p.errors.join()}`); await p.context().close();
+    ok(he ? rows.length > 4 && named > 1 && rows.every(r => !/[A-Za-z]/.test(r.text)) : named > 0, `${name}: ${rows.length} sentences, ${named} that name an outline`); if (voice) ok(await p.evaluate(() => performance.getEntriesByType('resource').filter(e => /voice\/\w+\.m4a/.test(e.name)).length > 3), `${name}: the clips were played`); if (hold) ok(held, `${name}: on Pause it stands`); if (tap) ok(tapped, `${name}: Next ends the sentence`); if (p.errors.length) ok(false, `${name}: ${p.errors.join()}`); await p.context().close();
   };
-  const jobs = [['the corners', { cube: 2, until: 'stars', hold: true }], ['the corners, Advanced', { cube: 2, until: 'stars', way: 'advanced' }], ['a star', { cube: 6, until: 'leaves' }], ['four leaves', { cube: 10 }], ['the last three leaves', { cube: 9 }], ['Next', { cube: 9, tap: true }], ['reduce motion', { cube: 9, calm: true }], ['Hebrew', { cube: 9, he: true, width: 320 }]];
-  if (out) jobs.splice(0, 8, ['a star', { cube: 6, until: 'leaves' }], ['the last three leaves', { cube: 9 }], ['Hebrew', { cube: 9, he: true, width: 320 }]);      // to look at
+  const jobs = [['the corners', { cube: 2, until: 'stars', hold: true }], ['the corners, Advanced', { cube: 2, until: 'stars', way: 'advanced' }], ['a star', { cube: 6, until: 'leaves' }], ['four leaves', { cube: 10 }], ['the last three leaves', { cube: 9 }], ['Next', { cube: 9, tap: true }], ['reduce motion', { cube: 9, calm: true }], ['Hebrew', { cube: 9, he: true, width: 320 }], ['with the voice', { cube: 9, voice: true }]];
+  if (out) jobs.splice(0, 9, ['a star', { cube: 6, until: 'leaves' }], ['the last three leaves', { cube: 9 }], ['Hebrew', { cube: 9, he: true, width: 320 }]);      // to look at
   await Promise.all(Array.from({ length: out ? 3 : 6 }).map(async () => { for (let j; (j = jobs.shift());) await run(...j); })); if (!out) ok(seen.size === KINDS, `${seen.size} of ${KINDS} kinds of sentences: ${[...seen].join(' | ')}`);
   console.log(bad ? `WRONG: ${bad}` : 'all right'); await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

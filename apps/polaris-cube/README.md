@@ -19,4 +19,16 @@ A live Polaris Cube on the phone. The plan: `PLAN.md`. The rules of all apps: `.
 | `test/site.cjs`, `test/live.cjs` | The page as a reader sees it, on four screens |
 | `test/update.cjs` | A new version comes while a browser still keeps the old files |
 | `test/stress.py` | Many mixed cubes against `model.py`; `broken`: does it find crude mistakes? |
-| `test/one_voice.cjs` | Says so when a voice comes in without its test |
+| `test/one_voice.cjs` | The speaker at the top: every sentence, off and on, while loading, clips missing; never the phone's own voice; with made-up clips |
+| `test/real_voice.cjs` | The recorded clips through a whole cube and the lessons, both languages and ways |
+
+## The voice (#154)
+
+One clip for every sentence, in `voice/` and `voice/he/`: Umbriel. `build/sentences.mjs` lists them. A sentence changed or new, in this folder:
+
+1. `node build/voice_list.mjs share`: takes what another app has already.
+2. `node build/voice_list.mjs en > LIST.txt`, then `python3 ../../tools/bandaged-5x5/video/voice_clips.py LIST.txt voice`. Only what is missing is made.
+3. `node build/voice_list.mjs he > LIST.txt`, then `python3 ../skewb/build/voice_he_clips.py LIST.txt voice/he`. Numbers become words, a few words get vowel points: `NUMBERS` and `ONLY` in `src/he.js`.
+4. `python3 build/voice_check.py`: names every missing, silent, cut off, clipped, too fast or too loud clip, and old clips without a sentence: delete them. `--again LETTERS` makes the wrong ones new.
+5. `python3 build/voice_listen.py`: a speech recogniser hears each English clip as its own sentence. Hebrew: only a person can say.
+6. `node build/voice_list.mjs index`, and a new version. `node test/real_voice.cjs`: the clips themselves, through a whole cube.

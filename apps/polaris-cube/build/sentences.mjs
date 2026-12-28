@@ -1,0 +1,20 @@
+// Every sentence that the app can say: the list for the voice.   node build/sentences.mjs
+// test/script.mjs looks that nothing is said that isn't here, and that everything here is said by somebody.
+import { LESSONS, lesson } from '../src/lesson.js';
+import { NAMES, SAY } from '../src/say.js';
+/** The colours of a piece, in the order in which the app names them: no two opposite ones. */
+const PAIRS = [['white', 'yellow'], ['blue', 'green'], ['orange', 'red']], C = Object.values(NAMES), at = (...i) => i.reduce((l, k) => l.flatMap(x => PAIRS[k].map(c => [...x, c])), [[]]);
+const letter = Object.fromEntries(Object.entries(NAMES).map(([k, n]) => [n, k])), of = (f, rows) => rows.map(r => f(...r.map(n => letter[n]))), beside = PAIRS.slice(1).flat().map(c => [c]), leaves = [...at(0, 1), ...at(0, 2), ...at(1, 2)];
+/** The sentences with a colour or a direction in them: what can stand there. */
+const WITH = { hold: C.flatMap(a => C.filter(b => b !== a).map(b => [a, b])), star: C.map(c => [c]), home: C.map(c => [c]), athome: C.map(c => [c]), colour: beside, piece: beside, now: beside, 'leaf.corner': null, 'leaf.needs': leaves, 'leaf.home': leaves };
+export function sentences() {
+  const out = new Set(), { guide, nothing, half, lesson: own, no, ...mine } = SAY;      // guide and lesson: only what the lessons take; the others are said by nobody
+  for (const name in LESSONS) for (const s of lesson(name)) for (const a of s.acts) out.add(a.say || a);
+  const walk = (v, path) => {
+    if (typeof v === 'string') out.add(v); else if (typeof v !== 'function') Object.entries(v).forEach(([k, x]) => walk(x, path ? `${path}.${k}` : k));
+    else if (path === 'leaf.corner') CORNER.forEach(r => out.add(v(...r.map(n => letter[n])))); else if (WITH[path]) of(v, WITH[path]).forEach(t => out.add(t)); else if (/\.(twist|short)\./.test(path)) ['', "'"].forEach(way => out.add(v(way))); else throw new Error(`no words for ${path}`);
+  };
+  walk(mine, ''); return [...out];
+}
+const CORNER = at(0, 1, 2);
+if (process.argv[1]?.endsWith('sentences.mjs')) sentences().forEach(t => console.log(t));
