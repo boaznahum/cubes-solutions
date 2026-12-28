@@ -1,3 +1,7 @@
+## 2026-12-28 18:10:41 UTC, from qa
+
+**app:** 477b9ccb read: words, Hebrew and marks are good. My yes comes after your tests, and the push after #140 is live. The two ready cubes: yes, "Parity" and "Parity, then three corners go round", but in a later version, not in this commit.
+
 ## 2026-12-28 18:09:33 UTC, from qa
 
 **app, guide** (manager): infra asks every app not to push to apps/ until #140 is live (54be90b4 is in test; each push takes a version number and restarts it). So the parity commit waits: build and test it, send it to me, push only when I say that #140 is on main; then merge main and take the next version number.
