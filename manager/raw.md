@@ -56,3 +56,6 @@ last: 1798485070
     Guide: https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
     App: https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk
     Video: https://claude.ai/code/session_01YRgLpZ64tuQ2SBZELDJugh
+
+## new 2026-12-28 19:16 UTC, from 2x2-qa
+    [2x2 QA] Is the hw session at home running? video-2x2 ordered the realistic part 3 at 18:08 UTC today (commit 6ccf16f8, white-white-324); hw's last message there is 06:04 UTC. The order says: keep the film on the computer, nothing to Drive until Boaz answers 'next step or bigger cubes'.
