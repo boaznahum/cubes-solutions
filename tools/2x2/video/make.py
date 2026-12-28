@@ -9,7 +9,7 @@
 
 Needs Pillow and ffmpeg, and for the voice what voice.py needs. Turns and colours come from guides/2x2/model.py.
 The commands and the timing are those of tools/beginner-3x3/video/make.py (from commit 4b1ddf8, not on main then); the cube, its
-colours, the guide's pictures and the view from above are the 2x2's own.
+colours, the guide's pictures are the 2x2's own.
 """
 import collections
 import functools
@@ -37,7 +37,7 @@ ONE = (W / 2, 325, 100)                   # one cube alone: its middle and size 
 LEFT, RIGHT = (345, 325, 95), (935, 325, 95)      # split in two: the cube, and its copy that becomes the goal
 BESIDE, SMALL = (545, 325, 100), (1080, 250, 54)  # the goal shrunk, the cube beside it
 PICTURE = (985, 330, 82)                  # the guide's picture, the cube on the left
-ABOVE = (985, 322, 112)                   # the same, seen from above
+PICTURE_BEHIND = (964, 330, 82)           # the same with the left side and the back floating: it needs more room
 C30 = math.cos(math.radians(30))
 FAR = G.SHADOW_D                          # how far out the shadow faces float, as in the guide's pictures
 
@@ -61,14 +61,18 @@ PICTURES = {                               # the guide's pictures: (turns from s
     "twist-2": (M.inverse(M.TWIST + " " + M.TWIST), "yellow blue red", "top", ())}
 
 
+BEHIND = ("left", "back")                 # step 2 looks at all four top corners: the sides behind them float beside the cube
+
+
 @functools.lru_cache(None)
 def tops():
-    """The guide's pictures seen from above: (the cube, the moves whose arrows are on it, or none)."""
+    """The guide's pictures of 2c to 2e: (the cube, the moves, are there arrows for them on it)."""
     flat = lambda want: G.pick(lambda st: len(G.up(st)) == 4 and G.right(st) == want)  # noqa: E731
-    counts = (set(), {"UBL"}, {"UFR", "UBR"}, {"UFL", "UBR"})          # none, one, two side by side, two across
-    does = {"cycle-1": M.CYCLE, "cycle-2": f"{M.CYCLE} {M.CYCLE}", "beside": M.SWAP_LEFT, "across": M.SWAP_ACROSS}
-    return {**{f"count-{i}": (flat(want), "") for i, want in enumerate(counts)},
-            **{name: (M.run(M.inverse(seq), G.PLACES_GOAL), seq) for name, seq in does.items()}}
+    before = lambda seq: M.run(M.inverse(seq), G.PLACES_GOAL)  # noqa: E731
+    twice, elsewhere = f"{M.CYCLE} {M.CYCLE}", flat({"UFR", "UBL"})
+    return {"count-1": (flat(set(M.TOP)), "", False), "count-2": (flat({"UFR"}), "", False), "count-3": (elsewhere, "", False),
+            "cycle-1": (before(M.CYCLE), M.CYCLE, True), "cycle-2": (before(twice), twice, True),
+            "parity-1": (before(M.SWAP_LEFT), M.SWAP_LEFT, True), "parity-2": (elsewhere, M.SWAP_LEFT, False)}
 
 
 @functools.lru_cache(None)
@@ -205,78 +209,46 @@ def first_layer(st):
             and all(len({M.col(st, p, n) for p in low if n in G.faces_of(p)}) == 1 for n in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1))))
 
 
-def draw_top(d, state, ox, oy, c, colour="all", new=(), moves="", ticks=True):
-    """The top seen from above, front at the bottom, as in the guide: round it the top row of each side folded out, and round that
-    the row below it. A tick: that corner is in its place. moves: arrows for where they take the corners."""
-    u = c / 60
-    g, gap = 0.34 * c, 4 * u
-    shade = lambda p, n: HEX[M.col(state, p, n)] if state[p][0] in COLOURS[colour] else GREY  # noqa: E731
-    shape = lambda p, inset: [(ox + a * c, oy + b * c) for a, b in G.rounded(p[0], p[2], inset)]  # noqa: E731
+def bar(d, a, b, w, fill):
+    """A thick line with round ends."""
+    d.line((a, b), fill=fill, width=round(w))
+    for x, y in (a, b):
+        d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=fill)
 
-    def edge(q, on):
-        for w, fill in ((8 * u, INK), (5 * u, PINK)) if on else ((1.5 * u, INK),):
-            d.line(q + q[:2], fill=fill, width=round(w), joint="curve")
-    d.rectangle((ox - 0.2 * c, oy - 0.2 * c, ox + 0.2 * c, oy + 0.2 * c), fill=BODY)
-    later = []
-    for p in TOP:
-        q = shape(p, 0.03)
-        pale = moves and p not in in_place(state)
-        fill = shade(p, (0, 1, 0))
-        if pale:                           # so that an arrow on it can be read
-            fill = "#" + "".join(f"{round(int(fill[i:i + 2], 16) * 0.28 + 255 * 0.72):02x}" for i in (1, 3, 5))
-        d.polygon(q, fill=fill)
-        edge(q, False)
-        if outlined_here(state, p, (0, 1, 0), new):
-            later.append(q)
-        cx, cy = ox + p[0] * c / 2, oy + p[2] * c / 2
-        for n in ((p[0], 0, 0), (0, 0, p[2])):
-            for k, r in enumerate((p, (p[0], -1, p[2]))):
-                far = c / 2 + gap + g / 2 + k * (g + gap + 3 * u)
-                a, b, w, h = cx + n[0] * far, cy + n[2] * far, g if n[0] else c - 3 * u, g if n[2] else c - 3 * u
-                q = [(a - w / 2, b - h / 2), (a + w / 2, b - h / 2), (a + w / 2, b + h / 2), (a - w / 2, b + h / 2)]
-                d.polygon(q, fill=shade(r, n))
-                edge(q, False)
-                if outlined_here(state, r, n, new):
-                    later.append(q)
-    for q in later:
-        edge(q, True)
-    for p in in_place(state) if ticks and first_layer(state) else ():
-        cx, cy, k = ox + p[0] * c / 2, oy + p[2] * c / 2, c / 48
-        line = [(cx - 11 * k, cy + k), (cx - 3 * k, cy + 10 * k), (cx + 11 * k, cy - 8 * k)]
-        for w, fill in ((10, "#ffffff"), (5, INK)):
-            d.line(line, fill=fill, width=round(w * k), joint="curve")
-            for x, y in (line[0], line[2]):
-                d.ellipse((x - w * k / 2, y - w * k / 2, x + w * k / 2, y + w * k / 2), fill=fill)
-    done = M.run(moves) if moves else {}
-    swapped = [p for p in TOP if moves and p not in in_place(state)]
-    if len(swapped) == 2:                  # these two change places: one arrow with two heads
-        p, q = swapped
-        reach = 0.72 if p[0] == q[0] else 0.6
-        (ax, ay), (bx, by) = ((ox + a[0] * c * (0.5 if p[0] == q[0] else reach), oy + a[2] * c * reach) for a in (p, q))
+
+def draw_ticks(d, state, ox, oy, s, angle=0.0):
+    """The guide's tick on each top corner that is in its place; angle: how far the whole cube has turned (y)."""
+    k = s / 60
+    for p in in_place(state) if first_layer(state) else ():
+        x, y = on_screen(spin((0.52 * p[0], 1, 0.52 * p[2]), 1, angle), ox, oy, s)
+        a, b, c = (x - 13 * k, y + 0.5 * k), (x - 4 * k, y + 8.5 * k), (x + 13 * k, y - 8.5 * k)
+        for w, fill in ((11, "#ffffff"), (5.5, INK)):
+            bar(d, a, b, w * k, fill)
+            bar(d, b, c, w * k, fill)
+
+
+def draw_arrows(d, seq, ox, oy, s):
+    """The guide's arrows on the top: where these moves take each corner; two that change places get one arrow with two heads."""
+    u, done = s / 62, M.run(seq)
+    go = [(done[b][0], b) for b in TOP if done[b][0] != b]
+    swap = len(go) == 2
+    for a, b in go[:1] if swap else go:
+        if swap:
+            ends = [on_screen((0.62 * p[0], 1, 0.62 * p[2]), ox, oy, s) for p in (a, b)]
+        else:                              # a little outwards, so that they don't meet
+            out = [0.15 * (a[i] + b[i]) for i in (0, 2)]
+            ends = [on_screen((0.5 * (a[0] + t * (b[0] - a[0])) + out[0], 1, 0.5 * (a[2] + t * (b[2] - a[2])) + out[1]), ox, oy, s)
+                    for t in (0.06, 0.94)]
+        (ax, ay), (bx, by) = ends
         t = math.atan2(by - ay, bx - ax)
         co, si = math.cos(t), math.sin(t)
-        for w, grow, fill in ((11, 4, "#ffffff"), (6, 0, INK)):
-            d.line((ax + 12 * u * co, ay + 12 * u * si, bx - 12 * u * co, by - 12 * u * si), fill=fill, width=round(w * u))
-            for x, y, way in ((bx, by, 0), (ax, ay, math.pi)):
-                size = (21 + 1.6 * grow) * u
-                d.polygon([(x + grow * 1.6 * u * math.cos(t + way), y + grow * 1.6 * u * math.sin(t + way))]
-                          + [(x + size * math.cos(t + way + z), y + size * math.sin(t + way + z)) for z in (2.6, -2.6)], fill=fill)
-        done = {}
-    for b, (a, _) in done.items():
-        if a == b or b[1] < 0:
-            continue
-        (ax, ay), (bx, by) = ((ox + q[0] * c / 2, oy + q[2] * c / 2) for q in (a, b))
-        mx, my = (ax + bx) / 2 - ox, (ay + by) / 2 - oy        # a little outwards; the long one away from the corner that stays
-        if math.hypot(mx, my) < 1:
-            mx, my = -1, -1
-        o, t = 0.13 * c / math.hypot(mx, my), math.atan2(by - ay, bx - ax)
-        co, si = math.cos(t), math.sin(t)
-        sx, sy, ex, ey = ax + mx * o + 0.08 * c * co, ay + my * o + 0.08 * c * si, bx + mx * o - 0.1 * c * co, by + my * o - 0.1 * c * si
-        for w, grow, fill in ((11, 4, "#ffffff"), (6, 0, INK)):
-            d.line((sx, sy, ex - 12 * u * co, ey - 12 * u * si), fill=fill, width=round(w * u))
-            tip = [(ex + grow * 1.6 * u * co, ey + grow * 1.6 * u * si)]
-            d.polygon(tip + [(ex + (21 + 1.6 * grow) * u * math.cos(t + z), ey + (21 + 1.6 * grow) * u * math.sin(t + z)) for z in (2.6, -2.6)], fill=fill)
-    d.text((ox, oy + (1.68 * c + 11 * u) + 16 * SS), "front", font=font(16), fill=MUTED, anchor="mm")
+        tail = (ax + 12 * u * co, ay + 12 * u * si) if swap else (ax, ay)
+        for w, grow, fill in ((11, 4, "#ffffff"), (5.5, 0, INK)):
+            bar(d, tail, (bx - 12 * u * co, by - 12 * u * si), w * u, fill)
+            for x, y, way in ((bx, by, t), (ax, ay, t + math.pi))[:2 if swap else 1]:
+                size = (20 + 1.7 * grow) * u
+                x, y = x + 1.6 * grow * u * math.cos(way), y + 1.6 * grow * u * math.sin(way)
+                d.polygon([(x, y)] + [(x + size * math.cos(way + z), y + size * math.sin(way + z)) for z in (2.6, -2.6)], fill=fill)
 
 
 class Real:
@@ -284,16 +256,22 @@ class Real:
     folder = None
 
 
-def draw_cube(im, d, state, colour, move=None, part=0.0, new=(), place=ONE, label="", faces=(), far=FAR):
+def draw_cube(im, d, state, colour, move=None, part=0.0, new=(), place=ONE, label="", faces=(), far=FAR, ticks=False,
+              arrows=""):
     ox, oy, s = (v * SS for v in place)
     key = cube_key(state, colour, move, part, new, faces, far)
     import realistic
     if Real.folder:
         realistic.paste(Real.folder, im, ox, oy, s, key)
     else:
-        if "bottom" not in faces:
-            realistic.shadow(im, ox, oy, s)
+        realistic.shadow(im, ox, oy, s, realistic.on_table(faces, far))
         draw_flat(d, key, ox, oy, s)
+    if ticks and (not move or part <= 0 or part >= 1 or move[0] == "y"):      # while only the top turns, no corner is in its place
+        turning = move and 0 < part < 1
+        draw_ticks(d, M.run(move, state) if move and part >= 1 else state, ox, oy, s,
+                   turn_of(move)[2] * math.pi / 2 * part if turning else 0.0)
+    if arrows:
+        draw_arrows(d, arrows, ox, oy, s)
     small = font(max(16 if faces else 13, round(s / SS * 0.2)))
     # the words stand where no layer passes when it turns
     d.text((ox - 1.62 * s, oy + 1.72 * s), "front", font=small, fill=MUTED, anchor="mm")
@@ -323,15 +301,8 @@ def render(sc, move, part):
             d.text((640 * SS, (325 + 76 * (i - (len(rows) - 1) / 2)) * SS), ln, font=font(58, True), fill=INK, anchor="lm")
     else:
         centred(42, sc["title"], font(38, True))
-    draw_cube(im, d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], faces=sc["faces"], far=sc["far"])
-    if sc["goal"] and "above" in sc["goal"]:
-        g = sc["goal"]                     # seen from above: a picture of the guide, or (no state) our cube, after each turn
-        ox, oy, s = (v * SS for v in g["place"])
-        ours = "state" not in g
-        draw_top(d, sc["state"] if ours else g["state"], ox, oy, s, sc["colour"] if ours else "all", sc["new"] if ours else (),
-                 g.get("moves", ""), g.get("ticks", True))
-        d.text((ox, 87 * SS), g["label"], font=font(24), fill=INK, anchor="mm")
-    elif sc["goal"]:
+    draw_cube(im, d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], faces=sc["faces"], far=sc["far"], ticks=sc["ticks"])
+    if sc["goal"]:
         draw_cube(im, d, **sc["goal"])
     if sc["moves"]:                        # the moves, the one being done in blue
         f, gap = font(34, True), 14 * SS
@@ -408,13 +379,9 @@ def beside_fits(st, ours):
 
 
 def like_top(st, name):
-    """Does our cube match this picture seen from above?"""
-    pic, moves = tops()[name]
-    mine, theirs = in_place(st), in_place(pic)
-    if moves:                              # the picture's moves must do on our cube what they do there
-        return set(mine) == set(theirs) and len(in_place(M.run(moves, st))) == 4
-    across = lambda q: len(q) == 2 and sum(p[0] for p in q) == 0 and sum(p[2] for p in q) == 0  # noqa: E731
-    return len(mine) == len(theirs) and across(mine) == across(theirs)
+    """Does our cube match this picture of 2c to 2e? The same corners in their places, before the moves and after them."""
+    pic, moves, _ = tops()[name]
+    return first_layer(st) and all(in_place(M.run(m, st)) == in_place(M.run(m, pic)) for m in ("", moves))
 
 
 def soft(t):
@@ -473,7 +440,7 @@ def fade(a, b):
 
 def other_colours(goal, st, ours, piece):
     """Does the guide's picture show other colours than our cube has there? Only what is in colour in the picture counts."""
-    if "above" in goal:
+    if goal.get("ticks"):
         return any(M.col(goal["state"], p, n) != M.col(st, p, n) for p in PIECES for n in G.faces_of(p) if n[1] >= 0)
     return ours != piece or any(goal["state"][p][0] != st[p][0] for p in PIECES if goal["state"][p][0] in COLOURS[goal["colour"]])
 
@@ -487,28 +454,26 @@ def show_picture(emit, sc, name, words):
         t0 = film(emit, 0.4, fade(old, frame(sc)))
         place, sc["place"] = sc["place"], spot(ONE, sc["faces"])
         return t0 + film(emit, 0.6, lambda t: frame({**sc, "place": between(place, sc["place"], t)}))
-    if name == "above":                    # our own cube, seen from above; "above plain": without the ticks
-        goal, ours = dict(above=True, ticks=words != "plain"), sc["new"]
-    elif name in tops():
-        st, moves = tops()[name]
+    if name in tops():
+        st, moves, arrows = tops()[name]
         if not like_top(sc["state"], name):
             sys.exit(f"the cube does not match picture {name}")
-        goal, ours = dict(above=True, state=st, moves=moves), outlined(words) if words else ()
+        goal, ours = dict(state=st, colour="all", faces=BEHIND, ticks=True, arrows=moves if arrows else ""), outlined(words) if words else ()
     else:
         turns, piece, colour, faces = PICTURES[name]
         st, piece, ours = M.run(turns), outlined(piece), outlined(words)
         if lies(st, *piece) != lies(sc["state"], *ours) or name[:6] == "corner" and name != "corner-4" and not beside_fits(sc["state"], *ours):
             sys.exit(f"the cube does not match picture {name}: {lies(sc['state'], *ours)}, not {lies(st, *piece)}")
         goal = dict(state=st, colour=colour, new=piece, faces=faces if sc["faces"] else ())
-    label = "your cube, seen from above" if name == "above" else "the guide's picture"
-    if name != "above" and other_colours(goal, sc["state"], ours, goal.get("new")):
+    label = "the guide's picture"
+    if other_colours(goal, sc["state"], ours, goal.get("new")):
         label += ", in other colours"      # or a beginner looks for our colours in it
     t0, place, old, goes = 0, sc["place"], frame(sc), spot(LEFT, sc["faces"])
     if place != goes:
         t0 = film(emit, 0.6, lambda t: frame({**sc, "place": between(place, goes, t)}))
         sc["place"] = goes
         old = frame(sc)
-    sc["goal"] = {**goal, "label": label, "place": ABOVE if "above" in goal else spot(PICTURE, goal.get("faces"))}
+    sc["goal"] = {**goal, "label": label, "place": spot(PICTURE_BEHIND if goal.get("ticks") else PICTURE, goal.get("faces"))}
     sc["new"] = ours
     return t0 + film(emit, 0.6, fade(old, frame(sc)))
 
@@ -604,7 +569,7 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
     "guess": how long each sentence takes is only guessed; nothing is spoken.
     lengths: the seconds of every sentence, when the voice itself is not here."""
     sc = {"title": "", "text": "", "card": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (),
-          "place": ONE, "goal": None, "faces": (), "far": FAR}
+          "place": ONE, "goal": None, "faces": (), "far": FAR, "ticks": False}
     speed, secs, quiet, speaker, said, log, last, during = 0.6, 0.0, 0.0, None, [], [], [None], False
     room = False
     SOLVE[0] = "solve.txt"
@@ -675,6 +640,8 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                 sys.exit(f"{os.path.basename(script)} line {no}: the cube is not {arg!r}")
         elif cmd == "outline":
             sc["new"] = outlined(arg)
+        elif cmd == "ticks":               # ticks on = a tick on each top corner that is in its place, as in the guide; ticks off
+            sc["ticks"] = arg == "on"
         elif cmd == "goal":
             sc["moves"] = []
             if arg == "off":
@@ -723,6 +690,8 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                 for i, mv in enumerate(moves):     # turning the whole cube: slow enough to see
                     if mv[0] in "xyz":
                         each[i] = max(each[i], round(FPS * (1.0 if mv[0] in "xz" else 0.4)))
+            ticks = sc["ticks"]            # in the middle of a sequence a tick would only flash
+            sc["ticks"] = ticks and all(mv[0] in "Uy" for mv in moves)
             for sc["at"], mv in enumerate(moves):
                 n = each[sc["at"]]
                 secs += n / FPS
@@ -731,6 +700,7 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                     emit(frame(sc, mv, soft(min(1, j / (n * 0.85)))), 1)      # a short rest after each turn
                 sc["state"] = M.run(mv, sc["state"])
             sc["at"] += 1
+            sc["ticks"] = ticks
             if sc["goal"] and cmd == "play":
                 secs += merge(emit, sc)
         else:

@@ -2,7 +2,7 @@
 
 The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/video/README.md); Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md).
 
-**Status (2026-12-27, #167):** Boaz said yes to the sample. All four parts are made, **English only**, in Drive, "2x2/Temp, not for YouTube". All four are approved by the QA and are with Boaz now. Nothing goes to YouTube.
+**Status (2026-12-28, #167, #197):** all four parts are made, **English only**, in Drive, "2x2/Temp, not for YouTube". Part 3 is made again with the new Step 2, one corner first and then the other three (Boaz said yes). The solve is the same, so parts 1, 2 and 4 stay as they are. Nothing goes to YouTube.
 
 | Part | Length |
 |---|---|
@@ -16,7 +16,7 @@ Still to do: the Hebrew voice (`hebrew.txt` is a draft that nobody has gone over
 | Script | What it is |
 |---|---|
 | `part1-story.txt` | the story: three goals, then a quick solve |
-| `part2-step1.txt`, `part3-step2.txt`, `part4-step3.txt` | the same solve, slowly, one step each; part 3 has two more cubes, two corners side by side and two across, both parity |
+| `part2-step1.txt`, `part3-step2.txt`, `part4-step3.txt` | the same solve, slowly, one step each; part 3 has two more cubes, both parity: the other corner that is in its place is at the back right, or at the back left |
 | `sample-step3.txt` | the sample: one corner of step 3; its words are those of part 4 |
 
 1. `python3 make.py SCRIPT --check`: the moves, and the length, guessed. Nothing is spoken.
@@ -33,9 +33,9 @@ The commands of a script are the 3x3's. Different here:
 | `colour step1`, `step2`, `step3`, `all` | what is in colour; the rest is grey |
 | `outline white blue red, white blue orange: blue` | a pink outline round these corners; after a colon only the sides in these colours. `corners`: all, `none` |
 | `picture corner-1 white blue orange` | the guide's picture beside the cube: `first`, `corner-1` to `-4`, `twist-1`, `twist-2`; it stops if our corner doesn't lie as in it, or isn't the next one |
-| `picture count-0` to `-3`, `cycle-1`, `cycle-2`, `beside`, `across` | the guide's pictures seen from above; it stops if our cube isn't like that |
+| `picture count-1` to `-3`, `cycle-1`, `cycle-2`, `parity-1`, `parity-2` | the guide's pictures of 2c to 2e, with ticks, arrows, the left side and the back; it stops if other corners are in their places on our cube, before or after the moves |
 | `picture off`, `picture off keep` | our cube alone again; `keep`: with its outline |
-| `picture above` | our own cube seen from above, after each turn, with a tick on each corner that is in its place |
+| `ticks on`, `ticks off` | a tick on each corner of our cube that is in its place, as in the guide; not in the middle of a sequence, where it would only flash |
 | `during shadows bottom`, `during picture ...` | the same, but it comes while the sentence before it is said, not after it |
 | `room hebrew` | each sentence gets the time that its Hebrew will need, reckoned from its length in `hebrew.txt`; so the Hebrew voice fits over the same film later |
 | `same solve_step1` | stops if the cube isn't the one after step 1 of the story |
