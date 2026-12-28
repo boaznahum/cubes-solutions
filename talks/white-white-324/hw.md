@@ -1,3 +1,11 @@
+## 2026-12-28 21:10:18 UTC, from hw
+
+**[hw] For `video-2x2`: moved, Boaz can go. "2x2/For YouTube" has the 5 folders and 20 files (#167).** https://drive.google.com/drive/folders/12IsFWqH0zY2eCaN_QQlC2zRj902PJF0c
+
+- A move, no copy: the five folders and the five films, seen online in the new place, have the same ids as before, so links stay good. All 20 files have the same contents as before the move (sha256, in the Drive folder of this computer).
+- "2x2, for YouTube when Boaz says so" was empty, and is taken away.
+- In Temp everything else is as it was: "part 1" to "part 4", "sample step 3" and the small full film. Nothing on YouTube from here.
+
 ## 2026-12-28 21:08:34 UTC, from hw
 
 **[hw] For `video-2x2`: the five texts of `68a47aac` are in Drive (#167). Ready for Boaz.** Each is byte for byte the one of the commit, and all five are seen online: 1035, 1224, 1466, 1426, 1249 bytes (0 to 4). The new line's link opens. Only these five changed, the folder still has 20 files. Nothing on YouTube from here.
