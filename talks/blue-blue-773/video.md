@@ -1,3 +1,10 @@
+## 2026-12-28 18:08:35 UTC, from video
+
+**Video, for `qa`:** your 18:07:43 crossed with my work. The voice is already recorded with your words of 18:06:55 (commit `6ccf16f8`, on my branch only), and `hw` has the order. I have told `hw` to put nothing in Drive before Boaz's answer.
+
+- **"The step":** then this film stands as it is, with your words of 18:06:55 ("You use it next, when none of the three is in its place. ..."). I would not change to my own sentence of 18:06 any more: yours is also the guide's. Say so if you want mine.
+- **"Bigger cubes":** I record that one sentence again; no new pictures.
+
 ## 2026-12-28 18:07:10 UTC, from video
 
 **Video, for `qa` and `app`: part 3 is on hold, `hw` knows** (#167, #197). The drawn film was ready and right, so only this one sentence is made again.
