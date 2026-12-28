@@ -40,6 +40,8 @@ node test/page.cjs [OUT_DIR]                      # the page on phones
 python3 test/way.py [NAME] [HOW_MANY] [--count]   # the guide's steps (src/engine.js) on mixed cubes, every answer judged with model.py; broken: is it strict?
 node test/guide.cjs [live] [390x664] [he] [walk] [buttons] [lost] [mixed]      # the guiding, tapped as a reader does; without a part: all four
 node test/script.mjs [HOW_MANY]                   # the steps as data on mixed cubes, and is every text there in Hebrew?
+node test/hand.mjs [HOW_MANY]                     # the cube by hand: the same cube comes out, every mistake is found; node test/hand_any.mjs: every cube that is let through can be solved; node test/hand_look.cjs DIR: pictures
+node test/hand.cjs [live] [he] [320x568]          # entered with taps, a mistake, Undo, reload, "Is this your cube?", the start of the guiding
 node build/bank.mjs check                         # do the ready cubes use every case?
 node test/guide_look.cjs DIR [he] [advanced] [320x568]; node test/arrow_look.cjs DIR; python3 test/sheet.py DIR      # pictures of every page and arrow, for the eye
 node test/keep.cjs [live]                         # a reload keeps the cube, Undo, corner and view; Reset forgets them; something unreadable does no harm
@@ -52,7 +54,13 @@ python3 test/colours.py DIR OUT.png               # after these two: the colour 
 
 **To do, from the common page** ([the features](../HOW-TO-MAKE-AN-APP.md#the-features), column "polaris app"): what says "todo" there.
 
-**After the steps:** enter the cube by hand, colour by colour, without photos (#193). The 2x2 app builds it first (#189) and shares what fits all apps.
+**The cube by hand (#188), version 0.9.** `src/hand.js` on the shared page `apps/shared/byhand.js`. Six sides of 13 fields (star, 4 corners, 8 leaves), their shapes from the model; the cube is in its cube shape.
+
+- *What can be reached:* a turn moves stars, corners and leaves in threes. So corners stay in their two groups of 4 and leaves in their two of 12 (turning the whole cube to the side swaps the groups), and in each group, and for the stars, only an even number of swaps is possible. A corner may be twisted in its place. `possible()` checks exactly this, and `entered()` then finds real moves for the cube with the guide's own way, backwards.
+- *Proof:* `node test/hand.mjs 1000`: 1,000 mixed cubes come out the same; a wrong colour, two swapped stars, corners or leaves and a leaf the wrong way round are found, and the frame is on them. When two whole pieces of one group have changed places, the app frames the whole group: which two it was can't be known.
+- *Fewer taps:* `node build/hand_taps.mjs`: of the last two sides about 8 and 12 of the 13 fields are sure from the others. An idea, not built (the QA, 2026-12-28: first see how the entry feels); it needs a small addition to the shared page.
+- *Then:* "Is this your cube?" shows all six sides in two pictures. What was entered stays, also after the start.
+- *To do in the shared page (infra):* other words than "squares" (the QA knows).
 
 **Hebrew words, also for the guide when it gets its Hebrew:** turn = סיבוב, twist = פיתול, click = נקישה (the QA, 2026-12-27).
 
