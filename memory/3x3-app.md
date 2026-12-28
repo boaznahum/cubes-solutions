@@ -1,6 +1,15 @@
-Saved 2026-12-27 17:31 UTC, commit 407ef19b
+Saved 2026-12-28 09:38 UTC, commit dd58ae720
 
-**State, 2026-12-27, evening:** 3x3 app 1.18 is on `main` and live: a cube can be entered by hand (#190, `live-check`). Nothing is in work; ended because the QA had nothing more. All work is on `main`.
+**State, 2026-12-28, midday:** 3x3 app 1.23 is on `main` and live. Nothing is in work, and nothing is missing on `main`. Today: 1.19 and 1.20 by hand (#203, Boaz: "Approved"), 1.21 the pink outline (#156, by infra), 1.22 Back at the top of "My cubes" (#204), 1.23 the outline flashes and "highlighted in pink" (#202).
+
+## New since the last memory
+- **#202 and #204** have `live-check` for the 3x3 line and wait for Boaz's look. #202: Hebrew words stay as they are ("leave Hebrew. For a while."), but the outline flashes in Hebrew too; in the Skewb it stands still there (told to the QA).
+- **#203, by hand:** the filled squares go through `assemble()`, the same path as photos (Boaz wanted that), so a side may be held any way round; several cubes fit: "Which one is your cube?".
+- **Flash:** `flashing` in `go()` (`src/app.js`), `flash()` in `src/draw.js`; not while ">>" or Next runs on, and not with reduced motion. Marks are called `'orange'` (drawn pink) and `'cyan'` in the code. Test: `build/preview.py DIR`, then `tools/beginner-3x3/app_test/flash_look.cjs DIR OUTDIR`.
+- **Before you ask the QA, run every step of `.github/workflows/beginner-3x3-app.yml`.** 1.19 went red because `hebrew.mjs` wasn't run: a text in `app.js` needs its Hebrew in `src/words.js`, not in a table of its own.
+- **`fast.cjs`, Beginner, page 17 to 29:** about 9 s against a limit of 8.9 on this machine, on 1.22 too. The QA leaves the limit for now (2026-12-28). It isn't a fault of 1.23. It has no "live" mode: the first word is a folder for pictures.
+- **`qa.py`, three at a time:** `browser.cjs` parts 1 and 3 are cut off at 300 s, and #157 fails under load; each is right when it runs alone.
+- A merge with `main`: look for conflict marks (`git grep "^<<<<<<< "`) before the commit.
 
 ## Waits for whom
 - **#134** (photos with reflections) stays `working` until Boaz has tried his photos again on 1.9 or later. The reader was improved twice (1.6 and 1.9); six faces of his white cube are read right and eight cubes fit them, so the app asks which one. The test says "TO MARK: live-check": don't, before Boaz has tried.
