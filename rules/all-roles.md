@@ -45,3 +45,9 @@
 9. A message that needs no answer gets none.
 
 **Stay with main** (Boaz, 2026-12-28): `tools/pull-main.sh` runs by itself at every start and before each message. It says so when rules changed, or when you must commit and merge yourself.
+
+**You have Google Drive: use it yourself, at once** (Boaz, 2026-12-28: "you have connector to gdrive why i need to repeat it every session?")
+
+- The tools `mcp__Google_Drive__*`; not in your list: load them with `ToolSearch`, query "Google Drive". Never say that you can't see Drive, and never ask Boaz what is in it.
+- **He says something about a file there: open that file and read what is inside,** before you answer. The name, git or what another session wrote is not enough.
+- You can search, read, download (at most 10 MB) and put new files there (up to about 7 MB). A file that the connection didn't make it can't change, move or delete: that, and big files, go to the hardware session.
