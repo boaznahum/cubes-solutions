@@ -52,5 +52,6 @@ The page's opening credit follows cubesolve's README "Credits": Ruwix (notation)
 ## Open items
 
 - Boaz's review (2026-12-14): pictures zoom on tap (shared `assets/zoom.js`), Step 5 picture redrawn with yellow-up corners and arrows, reverse 3-cycle added (and taken out again 2026-12-25). Colours stay as in cubesolve.
+- Arrows on a cube are purple with a white edge, as in the apps (#110, Boaz, 2026-12-28): on the before picture, from the followed piece to where the moves take it, both read from `model.py` (`travel_arrow` in `figures.py`). A piece that only turns in its place has none. The arrow between two cubes is blue. The black-and-white sheet has black ones. Only arrows or words changed: `real3d_guide.py --keep`, a few seconds.
 
 - The cubesolve solver in step 5 handles "no corner in place" with a set-up (`y'`, the cycle or its inverse, `y`); the page says "do the cycle once from any side", which the model checks gives a corner in place every time.

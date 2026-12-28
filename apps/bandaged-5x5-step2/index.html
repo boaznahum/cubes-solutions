@@ -7,7 +7,7 @@
 <meta name="description" content="Photograph your bandaged 5x5 and be guided from a full scramble to the solved cube, move by move, with voice and pictures.">
 <link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
-<link rel="stylesheet" href="app.css?v=232bc365">
+<link rel="stylesheet" href="app.css?v=2d4b9f05">
 <script>
 // Hebrew is known before anything is drawn. The button עברית / English changes it, and the choice is kept; ?lang=he opens the page in Hebrew
 { let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('bandaged-step2-lang'); } catch { /* private window */ } if (l === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } }
@@ -37,12 +37,11 @@
   </section>
 
   <section id="library" hidden>
-    <h2>My cubes</h2>
+    <div class="top"><button id="mineBack">Back</button><h2>My cubes</h2></div>
     <p id="mineHow">Tap a cube to go on with it. Of the ready cubes without a name, the last five stay here.</p>
     <p class="notice" id="mineLost" hidden>This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.</p>
     <p id="mineNone" hidden>No cubes yet. A cube that you start is kept here, on this phone, and you can give it a name.</p>
     <div id="mineList"></div>
-    <div class="row"><button id="mineBack">Back</button></div>
   </section>
   <section id="bank" hidden>
     <h2>Choose a cube</h2>

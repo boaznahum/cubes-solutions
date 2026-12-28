@@ -103,6 +103,9 @@ i.green { background: #1f7a43; } i.blue { background: #2362a8; } i.grey { backgr
 #mineList canvas { width: 84px; } @media (max-width: 359px) { #mineList canvas { width: 60px; } #mineList .pick { padding: .4rem; gap: .5rem; } }
 .own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; overflow-wrap: anywhere; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; }
 .own p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .own p b { display: block; text-align: match-parent; } .own p ~ button { flex: none; padding-inline: .7rem; }
+/* Back above a long list, and it stays there while the list moves (#204) */
+.top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .8rem; padding: .4rem 0; background: var(--bg); } .top button { flex: none; min-height: 44px; padding: .4rem 1rem; } #library .top h2 { margin: 0; min-width: 0; }
+body #menu li b { width: 2.4em; }      /* room for 2.20 and its like in the release notes; the rest of the menu: ../shared/menu.js */
  #library h2, #mix h2 { border: 0; margin: .3rem 0; padding: 0; }
 .naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }
 /* the moves of a scramble: in fours, read from the left, also in Hebrew */

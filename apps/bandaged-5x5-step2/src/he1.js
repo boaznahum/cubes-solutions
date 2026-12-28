@@ -1,6 +1,6 @@
 // The Hebrew of step 1 (guide1.js). Words as in the beginner 3x3 app: edge = צלע, corner = פינה, layer = שכבה. An edge and a corner are both "she".
 const THE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה' }, SHE = { blue: 'כחולה', red: 'אדומה', green: 'ירוקה', orange: 'כתומה' };
-const ORANGE = 'במסגרת כתומה', NUMBER = { Two: 'שתי', Three: 'שלוש' };
+const PINK = 'במסגרת ורודה', NUMBER = { Two: 'שתי', Three: 'שלוש' };
 
 import { FIRST_HE } from './layers.js';
 export const EXACT1 = {
@@ -15,7 +15,7 @@ export const EXACT1 = {
   'The goal: yellow on top, and both sides fit their centres.': 'המטרה: הצהוב למעלה, ושני הצדדים מתאימים למרכזים שלהם.',
   'The yellow cross is done already.': 'הצלב הצהוב כבר גמור.', 'The yellow corners are done already.': 'הפינות הצהובות כבר גמורות.',
   'One yellow edge is in its place already.': 'צלע צהובה אחת כבר במקום שלה.', 'One yellow corner is in its place already.': 'פינה צהובה אחת כבר במקום שלה.',
-  'Its place is on top, in front: cyan.': 'המקום שלה למעלה, מלפנים, במסגרת תכלת.', 'Its place is on top, in front, on the right: cyan.': 'המקום שלה למעלה, מלפנים, מימין, במסגרת תכלת.',
+  'Its place, highlighted in cyan, is on top, in front.': 'המקום שלה למעלה, מלפנים, במסגרת תכלת.', 'Its place, highlighted in cyan, is on top, in front, on the right.': 'המקום שלה למעלה, מלפנים, מימין, במסגרת תכלת.',
   'It is on top, but not in its place.': 'היא למעלה, אבל לא במקום שלה.', 'It is in its place, but turned the wrong way.': 'היא במקום שלה, אבל מסובבת לא נכון.',
   'First it must be in front, on the right.': 'קודם היא צריכה להיות מלפנים, מימין.', 'First it must be in front, on the left.': 'קודם היא צריכה להיות מלפנים, משמאל.',
   'We turn the top until it is on the right.': 'מסובבים את החלק העליון עד שהיא מימין.', 'Now it goes down: to the front, on the right.': 'עכשיו היא יורדת: לחזית, מימין.', 'We take it down and put it in again.': 'מורידים אותה ומכניסים אותה שוב.',
@@ -38,7 +38,7 @@ export const EXACT1 = {
 };
 const C = '(blue|red|green|orange)';
 export const PATTERNS1 = [
-  [new RegExp(`^Now the yellow and ${C} edge: orange\\.$`), (_, a) => `עכשיו הצלע הצהובה-${SHE[a]}, ${ORANGE}.`], [new RegExp(`^The yellow-${C} edge$`), (_, a) => `הצלע הצהובה-${SHE[a]}`],
-  [new RegExp(`^Now the yellow, ${C} and ${C} corner: orange\\.$`), (_, a, b) => `עכשיו הפינה הצהובה, ${THE[a]} ו${THE[b]}, ${ORANGE}.`], [new RegExp(`^The yellow-${C}-${C} corner$`), (_, a, b) => `הפינה הצהובה-${SHE[a]}-${SHE[b]}`],
+  [new RegExp(`^Now the yellow and ${C} edge, highlighted in pink\\.$`), (_, a) => `עכשיו הצלע הצהובה-${SHE[a]}, ${PINK}.`], [new RegExp(`^The yellow-${C} edge$`), (_, a) => `הצלע הצהובה-${SHE[a]}`],
+  [new RegExp(`^Now the yellow, ${C} and ${C} corner, highlighted in pink\\.$`), (_, a, b) => `עכשיו הפינה הצהובה, ${THE[a]} ו${THE[b]}, ${PINK}.`], [new RegExp(`^The yellow-${C}-${C} corner$`), (_, a, b) => `הפינה הצהובה-${SHE[a]}-${SHE[b]}`],
   [/^(Two|Three) yellow (edge|corner)s are in their places already\.$/, (_, n, k) => `${NUMBER[n]} ${k === 'edge' ? 'צלעות צהובות' : 'פינות צהובות'} כבר במקומות שלהן.`],
 ];

@@ -21,6 +21,8 @@ pictures no page shows flat, as figures.py does (about 30 minutes on 4 processor
 are drawn and nothing else in img/ changes. --cache keeps each drawn cube in DIR (outside the repository): a change
 to what lies on top (outlines, arrows, words) then takes seconds, and several runs can share the work (about 20 s a
 picture; three runs with 7 names each are done in about 5 minutes on 4 processors).
+--reuse needs no Blender and takes seconds: each cube is taken out of the picture that is in guides/.../img/ now. Only
+for a change to what lies on top; it stops if a cube has moved or changed size, but it can't see changed colours.
 """
 import base64
 import hashlib
@@ -35,7 +37,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GUIDE = os.path.join(ROOT, "guides", "bandaged-5x5")
 ARGS = sys.argv[1:]
-OUT, SAMPLES, NAMES, KEEP = None, "32", [], None
+OUT, SAMPLES, NAMES, KEEP, REUSE = None, "32", [], None, False
 while ARGS:
     a = ARGS.pop(0)
     if a == "--out":
@@ -45,6 +47,8 @@ while ARGS:
     elif a == "--cache":
         KEEP = os.path.abspath(ARGS.pop(0))
         os.makedirs(KEEP, exist_ok=True)
+    elif a == "--reuse":
+        REUSE = True
     else:
         NAMES.append(a)
 IMG = os.path.join(OUT, "img") if OUT else os.path.join(GUIDE, "img")
@@ -54,8 +58,9 @@ sys.path.insert(0, GUIDE)
 sys.argv = sys.argv[:1]
 import model as M  # noqa: E402
 import figures as G  # noqa: E402
-import bpy  # noqa: E402
-from PIL import Image  # noqa: E402
+if not REUSE:
+    import bpy  # noqa: E402
+    from PIL import Image  # noqa: E402
 
 
 class R:
@@ -141,6 +146,9 @@ def wanted():
 
 
 WANTED = set(NAMES) or wanted()
+if REUSE and not NAMES:                # a picture on no page keeps its realistic cube too, if it has one
+    WANTED |= {n for n in os.listdir(os.path.join(GUIDE, "img")) if n.endswith(".svg")
+               and "<image " in open(os.path.join(GUIDE, "img", n)).read()}
 DONE = set()
 
 
@@ -242,6 +250,32 @@ def draw():
 CACHE = {}
 
 
+def half(key):
+    """Half the width and height of a cube's picture, in drawing units (with its floating faces)."""
+    view, st, fills, plates, s = key
+    if view != "iso":
+        return None, None
+    pts = [(a, b, c) for a in (-2.6, 2.6) for b in (-2.6, 2.6) for c in (-2.6, 2.6)]
+    for n, d in plates:
+        ax = [i for i in range(3) if n[i]][0]
+        for a in (-2.6, 2.6):
+            for b in (-2.6, 2.6):
+                q = [a, b]
+                q.insert(ax, n[ax] * (2.5 + d + 0.15))
+                pts.append(tuple(q))
+    xy = [G.proj(p, 0, 0, s) for p in pts]
+    return max(abs(x) for x, _ in xy) + 2, max(abs(y) for _, y in xy) + 2
+
+
+def reused(name, n, key, x, y):
+    """The n-th cube of the picture name as it is in img/ now, checked to stand where figures.py puts it."""
+    tag = re.findall(r"<image [^>]*/>", open(os.path.join(GUIDE, "img", name)).read())[n]
+    rx, ry = half(key)
+    at = f'<image x="{x - rx:.1f}" y="{y - ry:.1f}" width="{2 * rx:.1f}" height="{2 * ry:.1f}" '
+    assert tag.startswith(at), f"{name}: cube {n + 1} has moved, draw it again without --reuse"
+    return tag
+
+
 def picture(key):
     """key -> (RGBA picture, x, y, w, h in drawing units, relative to where figures.py put the cube)."""
     if key in CACHE:
@@ -250,17 +284,8 @@ def picture(key):
     kept = KEEP and os.path.join(KEEP, hashlib.sha1(repr((SAMPLES, view, fills, plates, s, sorted(
         (c, n) for c, n, _ in R.tiles(st)))).encode()).hexdigest()[:16] + ".png")
     drawn = kept and os.path.exists(kept)
+    rx, ry = half(key)
     if view == "iso":
-        pts = [(a, b, c) for a in (-2.6, 2.6) for b in (-2.6, 2.6) for c in (-2.6, 2.6)]
-        for n, d in plates:
-            ax = [i for i in range(3) if n[i]][0]
-            for a in (-2.6, 2.6):
-                for b in (-2.6, 2.6):
-                    q = [a, b]
-                    q.insert(ax, n[ax] * (2.5 + d + 0.15))
-                    pts.append(tuple(q))
-        xy = [G.proj(p, 0, 0, s) for p in pts]
-        rx, ry = max(abs(x) for x, _ in xy) + 2, max(abs(y) for _, y in xy) + 2
         w, h = round(2 * rx * SS), round(2 * ry * SS)
         scale = 2 * max(rx, ry) / (s * K3)
         out = None
@@ -349,6 +374,9 @@ def save(self, name):
             parts.append(e)
             continue
         key, x, y = self.real[int(m.group(1))]
+        if REUSE:
+            parts.append(reused(name, int(m.group(1)), key, x, y))
+            continue
         img, dx, dy, w, h = picture(key)
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=88, method=6)

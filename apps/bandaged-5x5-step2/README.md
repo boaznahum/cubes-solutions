@@ -14,7 +14,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/recipe.js` | the mark of the recipe's words; if they change, the check fails until someone has looked at `engine.js` |
 | `src/cube.js` | the cube on the screen: turns, blocked turns, where the long tiles lie |
 | `src/photos.js`, `src/assemble.js`, and [`apps/shared/`](../shared/README.md) | one photo -> one face (this cube's numbers for the shared reader); six faces, any order and any way round -> one cube. No light alone gives a real cube, because a lamp shines on some stickers (#139)? Then the nearest real cube, if the photos hardly need bending for it and no other cube is as near |
-| `src/hand.js`, `src/hehand.js`, and [`apps/shared/byhand.js`](../shared/README.md) | "By hand" (#188): the six sides, held yellow first; where the long tiles lie, **from the colours alone** (each begins at a piece with yellow and leads away from its yellow square), so a tile that is known already is one field, and one tap fills it; the check after each tap; its Hebrew. Pictures: `node test/hand_shots.cjs OUTDIR [he] [320x568]` |
+| `src/hand.js`, `src/hehand.js`, and [`apps/shared/byhand.js`](../shared/README.md) | "By hand" (#188): the six sides, held yellow first; where the long tiles lie, **from the colours alone** (each begins at a piece with yellow and leads away from its yellow square); **a side may be held any way round** (#203, "the same logic as taking from images"): while squares are missing only a colour that is there too often is a fault; all there: `cubes()` finds how each side was held, and "Which one is your cube?" asks when more than one cube fits; none fits: `check()` turns the sides as they fit best and says what is still wrong. So nothing is sure of a long tile before the end, and each square gets its own tap; its Hebrew. Pictures: `node test/hand_shots.cjs OUTDIR [he] [320x568]` |
 | `src/guide.js` | the steps and every sentence, for "Step by step" and "Advanced" |
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/render.js` | the realistic cube, drawn live with WebGL: measures and colours as in the realistic pictures of the guide; `draw.js` calls it (pictures: `node test/drawn_shots.cjs OUT.png`) |
@@ -38,6 +38,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 - **All times are in `src/pace.js`** (#96), with the names of the common page. The voice off: the text rolls in `#rolled` (`line()`, `roll()` in app.js), Next works at any moment, the reader chooses slow, normal or fast. Test: `test/pace.cjs`; pictures: `test/pace_look.cjs OUTDIR`.
 - Steps 1 and 5 open with the 3x3 (#93): `open3()` in guide5.js; `flash` in a sentence: these outlines flash while it is said. Pictures: `node test/three_shots.cjs OUT.png`.
 - Step 6b has two parts, as in the guide (#86): `place.half` 1 or 2, seen in the line at the top. Pictures: `node test/parts6_shots.cjs OUT.png`.
+- **The outline that a sentence names flashes until the sentence is over** (#202): `namedIn()` in app.js finds it in the words ("highlighted in pink", "the cyan outline"), `glow()` in draw.js draws it. In Hebrew too: the app finds it in the English sentence, which it always has. Not with reduce motion, and it waits on Pause. No English sentence ends in a colour. Test: `test/named.cjs [live] [OUTDIR]`, about 7 minutes.
 - `>>` (`#fast`) is always there, beside Next (#84). A tap, at any moment, stops the voice and runs to the start of the next sub-step, over as many screens as it takes: the turns are seen at three times the speed, the rest is there at once. Pause stops it. Where a sub-step begins says `starts()` in `src/guide.js`: every round (one edge, one corner, one case) is one, and so are the opening of a step (`opens`) and its ending (`ends`). To read them: `node test/substeps.mjs show 6`; in the browser: `node test/fast.cjs`.
 - `test/buttons.cjs` makes pictures of them, of the first screen and of "My cubes".
 
@@ -86,6 +87,7 @@ NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [N ...]  # Boaz'
 NODE_PATH=$(npm root -g) python3 test/crude_fixes.py [N ...]             # can those tests say FIXED? On copies of the app with a crude fix
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]                    # the speaker: off at once, the step goes on, the choice holds; the camera button on phones; who sees the language button
 NODE_PATH=$(npm root -g) node test/mend.cjs [OUTDIR]                     # "Is this your cube?": a wrong square is put right with a tap, also from step 4; all 150 squares on the smallest phone
+node test/hand_turned.mjs [N]              # by hand, each side held any way round (#203): no right cube refused
 node test/hand.mjs [N] [show]             # entered by hand: no false alarm, the long tiles, every kind of mistake; show: every reason, in both languages
 NODE_PATH=$(npm root -g) node test/hand.cjs [live]                       # the same on the page, as a reader does it
 NODE_PATH=$(npm root -g) node test/picture_lost.cjs [live]               # the phone empties every canvas in the background: is each picture back, point for point (#196)?
@@ -96,7 +98,7 @@ NODE_PATH=$(npm root -g) node test/mine.cjs [OUTDIR]                     # "My c
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]                     # the button straight to the next step, five screens; the line it stands on is never cut
 NODE_PATH=$(npm root -g) node test/one_voice.cjs [OUTDIR]                # only the recorded voice: the list of clips late, slow, never there, or with holes
 NODE_PATH=$(npm root -g) node test/list.cjs [OUTDIR]                     # seven screen sizes: the newest case is always seen above the buttons
-NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [CUBE] [CASE]    # a sheet of pictures: the orange outline while a case is turned (both counted from 0)
+NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [CUBE] [CASE]    # a sheet of pictures: the pink outline while a case is turned (both counted from 0)
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 

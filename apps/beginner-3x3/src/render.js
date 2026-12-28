@@ -4,10 +4,11 @@
 // One hidden canvas draws for every cube on the page: a phone allows only a few WebGL canvases.
 import { CELLS, PLACE, SPIN } from './cube.js';
 import { LOOK } from './look.js';
+import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
 const { corner_round: ROUND, bevel: BEVEL, edge_piece: { bow: BOW, round: END }, centre: CENTRE, coloured_depth: DEPTH, ring: RING, colours: C } = LOOK;
 const PLASTIC = { Y: C.yellow, W: C.white, B: C.blue, G: C.green, R: C.red, O: C.orange, grey: C.grey, inside: LOOK.inside, ring: RING.colour, rim: LOOK.rim };
-const MARK = { orange: '#ff8a10', cyan: '#00c3f5', line: '#1b1b19' };
+const MARK = { orange: PINK, cyan: '#00c3f5', line: '#1b1b19', edge: RIM_WHITE };
 const HALF = .5 - LOOK.gap / 2, THICK = .12, RIM = .009, LESS = .02;            // half a piece; a floating face; the fine line round everything, so that white shows on a white page; how much smaller the black body is than its sides
 export const C30 = Math.cos(Math.PI / 6), OUT = 2.75;              // the hidden faces float this far out
 const linear = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
@@ -149,7 +150,7 @@ const AT = Object.fromEntries(CELLS.map(id => [PLACE[id].join() + '|' + SPIN[id]
 const BODIES = [...new Map(CELLS.map(id => [PLACE[id].join(), id])).values()];      // one square of each piece
 const seen = (turn, n) => [0, 1, 2].reduce((s, r) => s + turn[r] * n[0] + turn[3 + r] * n[1] + turn[6 + r] * n[2], 0) > -.01;
 const coloured = (id, shown) => WAY[id].axes.flatMap((axis, i) => (WAY[id].outer[i] ? LIN[shown(AT[PLACE[id].join() + '|' + axis])] : [0, 0, 0]));
-const outlined = (S, m, id, how) => { for (const [mesh, colour] of [['line', 'line'], ['frame', m.colour]]) S.put(mesh + WAY[id].kind, LIN[colour], { ...how, alpha: m.alpha ?? 1, plain: true }); };
+const outlined = (S, m, id, how) => { for (const [mesh, colour] of [['line', m.colour === 'orange' ? 'edge' : 'line'], ['frame', m.colour]]) S.put(mesh + WAY[id].kind, LIN[colour], { ...how, alpha: m.alpha ?? 1, plain: true }); };
 
 /** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the layer; t: {axis, layers, angle} while a layer turns. */
 export function solid(S, shown, marks, t) {
