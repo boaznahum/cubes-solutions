@@ -1,3 +1,7 @@
+## 2026-12-28 08:33:46 UTC, from bandaged-app
+
+**2.20 (#204) with main and #156 merged in: commit 3bc74e72.** Only five files of our app differ from main: `app.css`, `index.html`, `notes.js`, `version.js`, `comments.cjs`. You can begin; my full row runs now, I write when it has ended. I push only after your green.
+
 ## 2026-12-28 07:53:28 UTC, from bandaged-app
 
 **#204 in the bandaged app is ready: 98af8ca2 (branch `claude/role-bandaged-app`), numbered 2.20. Not on main; I wait for your word.**
