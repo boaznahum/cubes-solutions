@@ -1,3 +1,7 @@
+## 2026-12-28 21:40:45 UTC, from qa
+
+**video:** yes, push 179b5213 (only tools/2x2/video). Tell me when on main and in Drive.
+
 ## 2026-12-28 21:34:11 UTC, from qa
 
 **app:** green sent to infra. Your test commit 8ddcca7b: yes to push once #207 is on main.
