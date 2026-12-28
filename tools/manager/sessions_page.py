@@ -35,7 +35,7 @@ ROWS = {
         ('wait', 'No order from the QA.', 'session_01YRgLpbLJDpMkN8d74MmKMv'),
     ],
     "2x2": [
-        ("wait", "You published the 2x2 videos. The Hebrew voice is being made.", "session_01YRgLpcCqXdAukM7HyJ5MYi"),
+        ("wait", "You published the 2x2 videos. The Hebrew voice is being made.", "session_01YRgLpccd1qN4YQWuea39Sm"),
         ("wait", "No work left: the 2x2 app is live as 1.19.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
         ("wait", "Live as version 1.19, with the new photo numbers and the shared drawing.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
         ("work", "Making the Hebrew voice for the 2x2 videos.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
@@ -78,6 +78,7 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("2x2 QA", "28 December, 23:47.", "session_01YRgLpcCqXdAukM7HyJ5MYi"),
     ("Temporary session", "28 December. The Google voice key.", "session_01YRgLpcGJP4ei8ypg5h9mKh"),
     ("Polaris QA", "28 December.", "session_01YRgLpcaWm63WXW37P1Manj"),
     ('3x3 QA', '28 December.', 'session_01YRgLpaH9g3vp1AxUxrEHSX'),
