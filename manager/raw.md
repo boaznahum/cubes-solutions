@@ -10,3 +10,12 @@ last: 1798498187
     
     Team: guide done and live; video done (parts 1-7 in For YouTube); app: nothing unfinished in the 3x3 app, adding two missing tests.
     For the bandaged QA (none open): bandaged app 2.24, voice off, phone sideways 667x331: the last button ("next step") is cut off at the right.
+
+## new 2026-12-28 22:54 UTC, from infra
+    infra: the tools read the "<cube>-live" labels now, on main: the five apps' comments.cjs (one shared helper, apps/shared/test/_live.cjs), tools/app-page-check.py, tools/manager/all_apps.py. Checked with made-up results: a live one that isn't done is found in all five apps. An "All apps" issue with live-check is reported as wrong.
+    Found by them, for you or the teams:
+    - #202: live in all apps, but still has the labels todo and working. #211: no status label (it needs todo).
+    - #208 and #211 are not on the page HOW-TO-MAKE-AN-APP.md.
+    - No test yet: 3x3 app #190, #196, #202, #203, #204; bandaged and Skewb #209; Polaris #208, #209. #211 nowhere yet, nothing is built.
+    - Bandaged #75 ("live-check"): its test is red on main, and was red before the shared drawing (#140) too: at the end of a sequence the piece is not in the cyan place. A fault of the app or of the test, not known; for the bandaged team.
+    #207: the last bandaged tests run now, then I push it.
