@@ -38,6 +38,8 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 
 Run by the manager. Another session tells Boaz to say it to the manager, or does only step 2 for itself.
 
+**When the SessionsWatcher says "shut down"** (Boaz, 2026-12-28), its order holds, not the one below: skill `sessions-watcher`, "Shut down the tree" (workers together, then their QA, then the manager). The message of step 2 is the same.
+
 **The order: Video, Guide, App, and the QA last** (Boaz, 2026-12-27: "the order is video, guide, app, then the QA"), one after the other: the next is closed only when the one before is archived. **The QA ends its own team** (it opened it, part C): it sends each one the message of step 2, reads its last message, archives and frees it. Then it gets ready itself, tells the manager, and the manager ends the QA. A team that the manager opened itself (before 2026-12-27, 14:48 UTC), or a QA that is closed: the manager does it for each, in the same order. An archive is refused: nobody goes another way round it; the manager asks Boaz.
 
 **One session or a group: every one of them updates its status in its own chat, as its last message** (Boaz, 2026-12-27: "when I asked to shut down someone or a group they all should update the status, fix the skill"). Boaz opens the chat and reads that message; what the page or the manager says doesn't replace it.

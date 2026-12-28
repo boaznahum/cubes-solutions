@@ -21,6 +21,28 @@ Boaz, 2026-12-28: a session of its own that every half hour looks who is due, as
 2. A backstop, once: `create_trigger` into this session, `cron_expression` "17 */2 * * *", prompt "SessionsWatcher: look (python3 tools/sessions-watcher/due.py) and see that wait.sh runs." Look with `list_triggers` first: never two.
 3. Look now (`due.py`) and do a round if somebody is due. Then, and after every round, `bash tools/sessions-watcher/wait.sh` in the background (timeout 7200000). Ended with nothing due: start it again, say nothing.
 
+## Shut down the tree, or a sub-tree (Boaz, 2026-12-28)
+
+When Boaz says it, here: "shut down all the tree", "shut down the 3x3". A sub-tree: the node named and all under it. **The word goes down, the "ready" comes up, then each closes its own children, lowest first.** Nothing of that sub-tree is restarted meanwhile (`wait.sh ROLE ...`).
+
+1. **Down.** You tell the manager which sub-tree (also when the manager stays: it passes the word on and closes the QA). The manager tells each QA in it, each QA its Guide, App and Video. The message is the one of the skill `manager`, part B, step 2, with the sub-tree, your session id, and: "First send the SessionsWatcher one line: got it, ROLE". A sub-tree of one worker: its QA tells it and closes it.
+2. **Up.** Each worker saves all (`role.sh down`) and tells its QA "ready". The QA waits for all of its own, then gets ready itself and tells the manager; with the manager in the sub-tree, the manager waits for all its QAs and infra, then gets ready and tells you.
+3. **Close.** Each QA archives and frees its workers. Then the manager archives and frees that QA. Last, if the manager is in the sub-tree, you archive and free it. You stay.
+
+**Not ready, no answer, or an archive refused:** that node and those above it stay open; nobody works round it; say who and why.
+
+**The tree, drawn here in Boaz's chat,** at the start and then every 3 minutes (`sleep 180` in the background) until the end: the whole sub-tree, one line for each node, in a code block, the time on top. States: `open` · `got the message` (its line to you) · `waiting for its workers` · `ready` (`role.sh list`: ready to end) · `archived` (`list_sessions`) · `NOT READY: why` · `REFUSED: what`. Never a state that you haven't seen.
+
+```
+19:20 UTC
+manager                 waiting for its QAs
+├─ 3x3-qa               waiting for its workers
+│  ├─ 3x3-guide         ready
+│  ├─ 3x3-app           got the message
+│  └─ 3x3-video         archived
+└─ infra                open
+```
+
 ## A round
 
 `python3 tools/sessions-watcher/due.py`. **The very first round after this skill was made: restart one QA only,** check that its team sessions are still open, and only then the rest. One at a time, **the manager last**.
