@@ -31,14 +31,14 @@ ROWS = {
     "3x3": [
         ("wait", "The guide has the new public address, and the apps got new versions.", "session_01YRgLpYu7LSEYavN68BtMxB"),
         ('wait', 'Nothing in work.', 'session_01YRgLpZtKzSRJWMhC5i5J6i'),
-        ("work", "Building #209 for the 3x3 app.", "session_01YRgLpazTrc6Bsb23fp3KLm"),
+        ("work", "Running the tests of its change to the 3x3 app.", "session_01YRgLpazTrc6Bsb23fp3KLm"),
         ('wait', 'No order from the QA.', 'session_01YRgLpbLJDpMkN8d74MmKMv'),
     ],
     "2x2": [
-        ("wait", "2x2 is finished for today. YouTube waits for your yes.", "session_01YRgLpcCqXdAukM7HyJ5MYi"),
+        ("wait", "You published the 2x2 videos. The Hebrew voice is being made.", "session_01YRgLpcCqXdAukM7HyJ5MYi"),
         ("wait", "No work left: the 2x2 app is live as 1.19.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
         ("wait", "Live as version 1.19, with the new photo numbers and the shared drawing.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
-        ("wait", "All four 2x2 films are ready in Drive. Nothing is on YouTube.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
+        ("work", "Making the Hebrew voice for the 2x2 videos.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
     ],
     "Skewb": [
         ('archived', 'Shut down on your word. App 1.18 is live.', 'session_01YRgLpZB6mTfj5tTBQ2bAdR'),
@@ -47,7 +47,7 @@ ROWS = {
         ('archived', 'Shut down. No videos in work.', 'session_01YRgLpbneycAcbVbGgwa8XK'),
     ],
     "Polaris": [
-        ("wait", "The shared drawing (#140) is live. Polaris tests are still running.", "session_01YRgLpZPa7NpfJAZRyzACmX"),
+        ("wait", "Polaris passes #207. Goes live after infra pushes.", "session_01YRgLpZPa7NpfJAZRyzACmX"),
         ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpYYz8FBnYUb6cQfpvK', SITE + "guides/polaris-cube/"),
         ('archived', 'Shut down. App 1.7 is on main.', 'session_01YRgLpcjta4KCDRYGvagtxQ', SITE + "apps/polaris-cube/"),
         ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpbXtUVKSBLpDTEqQFq'),
@@ -69,16 +69,16 @@ ROWS = {
 OTHERS = [
     ('Manager', 'work', 'This is me. Brings your answers to the sessions, and their news to you.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
     ('SessionsWatcher', 'work', 'Restarts the manager and the QAs every two hours, and makes this page.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ("Home computer", "wait", "The new address is in all the video texts in Drive. Nothing is on YouTube.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ("Home computer", "wait", "Hebrew thumbnails for the five 2x2 videos are in Drive.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
     ("Shared code", "wait", "The shared drawing is live in all five apps. Polaris tests are still running.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
     ("Temporary session", "wait", "The new public address is live on the pages.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
-    ("Temporary session 2", "work", "Working on the Google voice key.", "session_01YRgLpcGJP4ei8ypg5h9mKh"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("Temporary session", "28 December. The Google voice key.", "session_01YRgLpcGJP4ei8ypg5h9mKh"),
     ("Polaris QA", "28 December.", "session_01YRgLpcaWm63WXW37P1Manj"),
     ('3x3 QA', '28 December.', 'session_01YRgLpaH9g3vp1AxUxrEHSX'),
     ('3x3 guide', '28 December.', 'session_01YRgLpZT2UrnBF4vGQwUu5m'),
@@ -207,7 +207,6 @@ VIDEOS = [
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
     ("Review the apps", "New versions of all five apps are live.", SITE + "apps/"),
-    ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpchH4D31L1PUdXnt6Z"),
 ]
 
