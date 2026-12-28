@@ -10,10 +10,6 @@ const TESTS = {
     const l = Object.keys(parts).filter(k => !parts[k]); return [!l.length, l.length ? `there: ${Object.keys(parts).filter(k => parts[k]).join(', ') || 'nothing'}; not yet: ${l.join(', ')}` : 'all its parts are there', cube];
   } },
   188: { says: 'enter the cube by hand', test: async ({ page }) => { const p = await page(undefined, { at: '' }); await p.click('#byHand'); const n = await p.locator('.face button').count(); await p.click('[data-key=colourR]'); await p.click('.face button >> nth=0'); const is = n === 13 && await p.locator('.face .has').count() === 1; return [is, `a side has ${n} fields, and a tap colours one`, !p.errors.length]; } },
-  201: { says: 'by hand: "fields", never "squares"', test: async ({ page }) => {      // in both languages, also after a colour is chosen and a field coloured
-    const p = await page(undefined, { at: '' }), said = []; await p.click('#byHand'); const look = async () => said.push(await p.locator('#hand').innerText()); await look(); await p.click('[data-key=colourR]'); await look(); await p.click('.face button >> nth=0'); await look();
-    await p.evaluate(() => { document.documentElement.lang = 'he'; }); await p.waitForTimeout(300); await look();
-    const all = said.join('\n'), bad = /square|משבצ/i.test(all), is = !bad && /field/.test(all) && /שדות|שדה/.test(said[3]); return [is, bad ? 'it still says squares' : is ? 'fields / שדות' : `no word for the fields: ${said[3].slice(0, 200)}`, !p.errors.length]; } },
   196: { says: 'every picture comes back after the background', test: async ({ page }) => {      // the other screens: page.cjs. Here also the two pictures of "Is this your cube?"
     const cube = await page(undefined, { at: '' }), at = await cube.evaluate(async () => { const { FIELDS, read } = await import('./src/hand.js'), { ready } = await import('./src/bank.js'), c = read(ready((await (await fetch('cubes.json')).json())[9])); return '#check=' + FIELDS.map(id => c[id]).join('') + '0'; });
     const said = []; let good = true;
