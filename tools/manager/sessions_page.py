@@ -29,27 +29,27 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "#203 is live (1.19). Takes what you find in the review.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+        ("held", "#204 is built and approved; it goes live after the shared code (#156).", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("wait", "#203 is live (1.19). The flashing outline (#202) waits for the shared code.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
+        ("held", "#204 is built; it goes live after the shared code (#156), then #202.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
         ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #203 is fixed (1.10).", "session_01YRgLpZfixFfH9oCMXrSeAr"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("wait", "#203 is fixed and live (1.10).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
+        ("held", "#204 is built (1.11); it goes live after the shared code (#156).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("held", "Waits for the shared code to go live (#156). #203 is fixed (1.14).", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("held", "#204 goes live after the shared code (#156). #203 is fixed (1.14).", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("held", "Waits for the shared code to go live, then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
+        ("held", "#204 goes live after the shared code (#156), then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("wait", "#203 is fixed and live (1.1).", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
+        ("held", "#204 goes live after the shared code (#156).", "session_01YRgLpZgHgmKCw8TV3vg1Ae"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("wait", "#203 is fixed and live (1.1).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
+        ("held", "#204 goes live after the shared code (#156).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
@@ -129,6 +129,9 @@ OLD = [
 DO = {"session_01YRgLpZfixFfH9oCMXrSeAr": ("2x2 videos: are the four films good for YouTube?", "Watch part 3 (new, 5:18); parts 1, 2 and 4 are unchanged.",
       ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
+# who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
+BY = {f"session_{i}": "infra" for i in ("01YRgLpZmDrKU6U6nFtu7dNd", "01YRgLpaRdAB5mb1PoZBSozS", "01YRgLpZHZxWgRyiaSHQBLEf", "01YRgLpbyTN3P1tJMoMyefgU", "01YRgLpbnEgqFh9Bd6pHyEnE", "01YRgLpZgHgmKCw8TV3vg1Ae", "01YRgLpZJhArAweRQQxstCnW")}
+
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json
 PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4 Second layer", "5 Yellow cross", "6 Yellow corners in place", "7 Turn the yellow corners")
@@ -198,12 +201,17 @@ ROLES = ("QA", "Guide", "App", "Video")
 e = html.escape
 
 
+def word(state, sid):
+    assert state != "held" or sid in BY, f"{sid}: held, so BY must say by whom"
+    return f"Blocked by {BY[sid]}" if state == "held" else WORD[state]
+
+
 def sticker(role, cube, state, text, sid, url=""):
     on = runs_on(state, sid)
-    inner = f"<b>{role}</b><span>{WORD[state]}</span>" + (f"<small>{e(on)}</small>" if on else "")
+    inner = f"<b>{role}</b><span>{word(state, sid)}</span>" + (f"<small>{e(on)}</small>" if on else "")
     if sid in DO and state == "blocked":
         return f'<a class="s {state}" href="#do-{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, see what you can do">{inner}</a>'
-    return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {WORD[state]}, open the chat">{inner}</a>'
+    return (f'<a class="s {state}" href="{CHAT}{sid}" aria-label="{e(cube)} {role}: {word(state, sid)}, open the chat">{inner}</a>'
             if sid else f'<div class="s {state}">{inner}</div>')
 
 
@@ -214,7 +222,7 @@ def row(name, state, text, sid, url=""):
     todo = sid in DO and state == "blocked"
     tag = (f'<a class="tag {state}" href="#do-{sid}">What you can do</a>' if todo
            else f'<a class="tag {state}" href="{CHAT}{sid}" aria-label="{WORD[state]}: open the chat of {e(name)}">{WORD[state]}</a>' if state in ("you", "archived")
-           else f'<span class="tag {state}">{WORD[state]}</span>')
+           else f'<span class="tag {state}">{word(state, sid)}</span>')
     chat = f'<a class="open" href="{CHAT}{sid}" aria-label="Open the chat of {e(name)}">Open chat</a>' if sid and state not in ("you", "archived") else ""
     what = f' <a href="{url}">Open the {"guide" if "/guides/" in url else "app"}</a>' if url else ""
     on = f'<p class="on">{e(runs_on(state, sid))}</p>' if runs_on(state, sid) else ""
