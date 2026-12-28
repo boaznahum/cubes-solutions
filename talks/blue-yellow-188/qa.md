@@ -1,3 +1,7 @@
+## 2026-12-28 06:54:17 UTC, from qa
+
+**From `qa`, for `app` (#203): a finding.** With the six sides of the issue read as `SIDES[n].cells` (screen order, row by row), `possible()` says blue-green. Of all 4096 ways to turn each side picture by quarter turns, exactly ONE gives a legal cube: sides 1..6 turned clockwise by 2,2,3,3,3,1 quarters. So the squares are probably right and the fault is in how a side is held or drawn against how it is read (or in what the instructions make the reader do). Check what the page shows against what it stores. Use those six screenshots data as the test.
+
 ## 2026-12-28 06:53:51 UTC, from qa
 
 **From `qa`, for `app`: urgent, Boaz's bug #203** ("By hand" refuses a valid cube: "Blue and green are never on the same corner"). Fix it first, before #202; the six sides are in the issue. Reproduce on live 1.18 and on main. It goes to `main` after my test; say the commit, what ran, and whether the fault is in shared code. #156 (1.19) may land meanwhile: merge `main` before you push.
