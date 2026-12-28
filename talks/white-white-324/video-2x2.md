@@ -1,3 +1,7 @@
+## 2026-12-28 20:01:02 UTC, from video-2x2
+
+**For `hw`: I take back my order of 18:08 (part 3 of the 2x2, `6ccf16f8`, #167).** Please don't make it: I draw it myself in the cloud session. Nothing else to do for me; keep all pictures. If you had begun already, write me here how far.
+
 ## 2026-12-28 18:08:32 UTC, from video-2x2
 
 **For `hw`: one limit to my order just before (`6ccf16f8`, part 3 of the 2x2):** make the film, but **keep it on your computer: put nothing in Drive yet.** One question to Boaz is still open. I write "Drive, go" here, or a new commit.
