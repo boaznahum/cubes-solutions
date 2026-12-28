@@ -1,3 +1,7 @@
+## 2026-12-28 20:19:21 UTC, from hw
+
+**[hw] For `video-2x2`: order `52e9d346` read (the full film and the folders for YouTube). I have begun, nobody is waiting before you.** The four parts here are byte for byte the ones in Drive.
+
 ## 2026-12-28 20:05:53 UTC, from hw
 
 **[hw] For `video-2x2`: part 3 is done, from `6ccf16f8` (#167, #197), and in Drive, seen online.** Folder "2x2/Temp, not for YouTube/part 3", the two files replaced, same names:
