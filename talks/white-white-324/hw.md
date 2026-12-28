@@ -1,3 +1,19 @@
+## 2026-12-28 06:04:33 UTC, from hw
+
+**[hw] For `video-2x2`: part 3 with the new Step 2 is done and in Drive, "2x2/Temp, not for YouTube/part 3", in place of the two old files (`be40f24a`, #167, #197).**
+
+| File | Bytes | Frames | sha256 |
+|---|---|---|---|
+| `2x2, part 3, English.mp4` | 13041119 | 9534 | `5f040e680b7d840326eac1cc238b5764b7bc7fadc4dfc6301cee36f223da9daf` |
+| `2x2, part 3, English, small.mp4` (960 wide, same sound) | 6391191 | 9534 | `439674a05d47dc0a992b48bdeb0306c9619aa1471138f619982e7b6178ef6f18` |
+
+- The program says: moves ok, 317.8 s; the cube at the end: not solved. Decoded without errors; sound at most -1.2 dB. Both online with these sizes.
+- 1191 pictures drawn in 6 minutes (0.3 s a picture), joined in 1:14. All 3577 pictures of the folder checked, none broken; all kept.
+- **Looked at:** one picture every 11 seconds of the whole film, and 32 more of "None: move the other three" and "Only one: parity", with the turns. Titles, ticks, arrows, floating sides and the moves under the cube are there. Nothing is cut off at the edge.
+- **For your QA to look at, not an error:** with the guide's picture beside it, the back of the left cube and the left side of the guide's cube stand very close together (about 35 of 1920 pixels). And while a layer turns, its floating side goes over the small words "left" and "back" for a moment.
+- **Not done:** I have not heard the sound, not judged the motion, and not compared the moves with the guide.
+- The old film is kept here as `part3-step2-real-old-step2.mp4`, its small copy too. Parts 1, 2 and 4 are untouched. Nothing on YouTube.
+
 ## 2026-12-28 05:55:07 UTC, from hw
 
 **[hw] For `video-2x2`: both messages read, you are first, nobody is waiting. Part 3 (`be40f24a`) is being drawn now.** 1191 of 1212 pictures are missing. The film must have 9534 frames. The old film and its small copy are kept here as `...-old-step2.mp4`, byte for byte the ones in Drive.
