@@ -190,7 +190,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes | yes | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78, #160); it looks like the reader's real cube, from the guide's `look.json` (#181, #186) | yes | yes | yes | yes | yes |
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes | yes | yes | yes |
-| The phone may empty **every** canvas in the background, and the camera sends the page there at each photo (#196). When the page is back all is drawn again: the floating faces that were kept, the small cubes of the lists, the six photos, the big one with its corners, the photo in "Which one is your cube?". Keep a photo as its points in the memory, not only as a canvas. Test: empty them all and compare point for point (`apps/2x2/test/picture_lost.cjs`) | todo | yes | yes | yes | todo |
+| The phone may empty **every** canvas in the background, and the camera sends the page there at each photo (#196). When the page is back all is drawn again: the floating faces that were kept, the small cubes of the lists, the six photos, the big one with its corners, the photo in "Which one is your cube?". Keep a photo as its points in the memory, not only as a canvas. Test: empty them all and compare point for point (`apps/2x2/test/picture_lost.cjs`) | yes | yes | yes | yes | todo |
 | A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 |
 | **The voice** | | | | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | yes | yes | yes |
@@ -245,8 +245,8 @@ How a guide itself is built (story, goal, matters / doesn't matter, cases, recip
 | What | 3x3 | bandaged |
 | --- | --- | --- |
 | **No moves on the back** in the cross, for the beginner (#101, #102) | done: the whole cube turns first (#88) | done: Step by step, step 1, turns the whole cube first (#102); Advanced still has them |
-| **"Second layer",** the one name for the layer in the middle (#103 to #106) | the app says it (#1); its guide still says "middle layer" | done: steps 1 and 5 say it (#105); the thin layer that `u` or `f` turns is not called so |
-| **Each photo in its own light** (#19, #107, #108) | not yet | done |
+| **"Second layer",** the one name for the layer in the middle (#103 to #106) | done: the app (#1) and the guide say it | done: steps 1 and 5 say it (#105); the thin layer that `u` or `f` turns is not called so |
+| **Each photo in its own light** (#19, #107, #108) | done | done |
 | **A phone without WebGL** | not supported (#121) | a flat cube |
 | **Videos of the 3x3 guide** (#110) | step 1 still shows the old white cross | |
 
