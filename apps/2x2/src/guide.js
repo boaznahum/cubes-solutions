@@ -76,7 +76,7 @@ export const SAY = {
   parity: 'This is called parity.', parityWhy: 'A 3x3 never shows it alone: there, edges are swapped too.',      // (#187)
   atLeft: "It doesn't matter which corner is in its place: the moves swap the two on the left.",
   hold: 'Hold them at the back. The two swapped ones are in front.',      // Advanced
-  twice: 'We do the same moves twice, with a half turn of the top between them.',
+  twice: "Parity needs no new sequence: do the three-corner cycle, then U2, then the same cycle again, and U' at the end.", nothingNew: 'If you know our 3x3 guide, you know this cycle already: there is nothing new to memorize.',      // why it is easy (Boaz, 2026-12-28, #197)
   between: 'Now the top.', lastTop: 'And the top once more.',
   swap: 'The moves swap the two in front, and nothing else.', swapAcross: 'We do the moves once, from any side, and then count again.',
   roundAgain: 'They are not in their places yet. The same moves once more.',
@@ -253,7 +253,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     step({ title: name, acts: [now.last === 'places-parity' ? SAY.othersAgain : SAY.others, { say: SAY.rest[others.length], marks, rest: true }, ...(others.length ? parity() : [])], marks });
     if (!others.length) return void play(name, hit.rule.parts, [[SAY.round]], orange(['UFL', 'UBR', 'UBL']), null, [[['round', 'UFL', 'UBR', 'UBL']]]);
     const parts = pieces(hit.rule.moves);                                 // the same moves twice, the top between them: a row for each
-    play(name, parts, parts.map((_, k) => (k === 0 ? [SAY.atLeft, SAY.twice] : k === 1 ? [SAY.between] : k === 3 ? [SAY.lastTop] : [])), orange(['UFL', 'UBL']), null, [[['swap', 'UFL', 'UBL']]]);
+    play(name, parts, parts.map((_, k) => (k === 0 ? [SAY.atLeft, SAY.twice, SAY.nothingNew] : k === 1 ? [SAY.between] : k === 3 ? [SAY.lastTop] : [])), orange(['UFL', 'UBL']), null, [[['swap', 'UFL', 'UBL']]]);
   }
   /** Advanced: two side by side, held at the back; a sequence of its own swaps the two in front. */
   function swapTwo(hit, now, name, hold) {
