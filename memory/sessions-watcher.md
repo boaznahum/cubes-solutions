@@ -1,9 +1,10 @@
-Saved 2026-12-28 19:01 UTC, commit 7f258dfa
+Saved 2026-12-28 19:08 UTC, commit 5ef23c83
 
 **Memory of the SessionsWatcher** (saved 2026-12-28 about 19:02 UTC, Boaz: "perpare to reset your self")
 
 **Why:** Boaz typed in the usage-analysis session (session_01YRgLpZKMcUazPjiEe2jgK2, 19:00 UTC): "i want the sessions watcher to be stand on it own, and I wnat to sees cube manager under it". Here he chose "Shut down the watcher". The new watcher should be a session Boaz opens himself (no parent).
-**Due now:** the manager (session_01YRgLpYteocvG2XwwBDo7s2, 128 min at 19:00) is NOT restarted: restart it from the new watcher, so it sits under it. Nobody else due; no restart half done.
+**19:08 UTC, Boaz: "first kill all sessions":** all 13 cube sessions saved, released their roles and are archived (manager, 5 QAs, infra, 2x2 app/guide/video, Skewb app/guide, Polaris app). **Start none again until Boaz says.** Not asked: hw server (disconnected), "Manager token usage" (Boaz's chat).
+**Left open by them:** shared drawing code #140 not on main (branch claude/role-infra); 2x2 parity step 477b9ccb on claude/role-2x2-app waits for #140; 2x2 asks Boaz what "used in next" means.
 **State:** all work on main. Skewb QA new at 18:00 (session_01YRgLpZ9CvD6g3WAb1CeT8E). Page "Cube sessions" (slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf, version 1798481066-b282) up to date. Usage report now has a "Lived" column (on main).
 **Private links:** links.json for the page is in Google Drive, file "cube-sessions-links.json": copy it beside the OUT.html before building.
 
