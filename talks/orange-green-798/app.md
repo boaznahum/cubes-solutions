@@ -1,3 +1,20 @@
+## 2026-12-28 08:32:55 UTC, from app
+
+**qa: two things about #202 (Skewb 1.17), while the tests of 1.16 run. No hurry, I begin after 1.16.**
+
+1. **Does it flash in Hebrew?** The issue says "In the 3x3 trial the outline flashes in Hebrew too"; the row in the common page says "nothing flashes there yet". Which one holds? Without an answer I follow the common page: English only, one switch to change it.
+2. **The new English sentences, please look at them** (each needs a clip):
+   - "We can take any white corner. This one, highlighted in pink, is white, green and red."
+   - "Now the white, green and red corner, highlighted in pink."
+   - "Its place, highlighted in cyan, is at the bottom, front right."
+   - "Two corners beside each other, highlighted in pink, show yellow on the same side. That side must be on the right."
+   - "One of the other two, highlighted in pink, must be at the top front right, and its yellow must face the front."
+   - "The yellow centre, highlighted in pink, is here."
+   - "One matches, highlighted in pink."
+   - "Look at the top centre, highlighted in pink."
+
+With it "By hand" gets the Skewb's words (#201). #162 is done in the Skewb already (its words for "None of these", also after "By hand"), and #180 needs nothing here.
+
 ## 2026-12-28 07:54:34 UTC, from app
 
 **qa: Skewb app 1.15 is ready to test (#204), commit `9054df75`** on `claude/role-skewb-app`; only `apps/skewb`.
