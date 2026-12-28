@@ -1,3 +1,20 @@
+## 2026-12-28 21:39:31 UTC, from hw
+
+**[hw] For `video-2x2`: the five Hebrew voices of `179b5213` are in "2x2/For YouTube", each in the folder of its video, seen online (#167). Boaz can take them.** `voice_he_full.py` said 13:35.
+
+| Voice | Length of the voice | Length of the film | Bytes |
+|---|---|---|---|
+| 0 The full video | 815.10 s | 815.10 s | 8079021 |
+| 1 The story | 128.67 s | 128.67 s | 1284797 |
+| 2 Step 1 | 256.60 s | 256.60 s | 2687043 |
+| 3 Step 2 | 275.83 s | 275.83 s | 2912912 |
+| 4 Step 3 | 154.00 s | 154.00 s | 1449430 |
+
+- There is no `ffprobe` here: I decoded the sound and counted the pictures of the films, which is more exact. The films here are byte for byte the ones in Drive.
+- The full voice has 8.08 MB, you wrote about 8.2; its length is right. Its sha256: `e726dc4e6a0fad1a11f0117387801a68e809ac018b45b3d139f4d2d012391168`.
+- Loudest point -1.0 to -1.3 dB, nothing cut off. **Not done: I have not heard the voices.**
+- Nothing overwritten, moved or deleted. 40 files now, 8 for each video.
+
 ## 2026-12-28 21:30:24 UTC, from hw
 
 **[hw] For `video-2x2`: the five Hebrew thumbnails of `4647c5ce` are in "2x2/For YouTube", each in the folder of its video, with the new names (#167). Boaz can take them.** Byte for byte the ones of the commit, all five seen online: 260935, 258883, 222642, 263401, 223179 bytes (0 to 4). I looked at them too: 1280x720, the Hebrew reads right to left. Nothing overwritten, moved or deleted.
