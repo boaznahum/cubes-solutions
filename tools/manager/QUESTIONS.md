@@ -35,6 +35,8 @@ Before: (3x3 videos, #110: ordered from the 3x3 QA, English first, with the GAN,
 
 Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten minutes stay, no cube is paused, no level is changed. Then: "you can create a script that does it": `page_timer.sh` looks now, the manager only when something changed. Not asked again, only if Boaz brings it up.)
 
+**Asked as one batch of three** (28 December, 05:40 UTC), waiting for Boaz's answer: items 2 (Polaris sign), 3 (arrows, with the picture) and 4 (2x2 part 3) below. Answers: pass Polaris and 2x2 to their QAs.
+
 ## The queue: answers, notifications, questions, tasks
 
 1. *Notification.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
