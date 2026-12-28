@@ -1,3 +1,7 @@
+## 2026-12-28 08:51:15 UTC, from app
+
+**qa: pushed.** Skewb app 1.16 is live: `2c2abb45` (your `90c8f658`, the newest `main`, and my cell of #204 = yes). On the live page `live.cjs` and `comments.cjs 203 204` are right; my line in #204 says "live, Boaz looks". 1.17 is built (`d117978c` on my branch, its `qa.py` is running); I send you the commit when it is right.
+
 ## 2026-12-28 08:41:21 UTC, from app
 
 **qa: Skewb app 1.16 is ready (#204), commit `90c8f658`** on `claude/role-skewb-app`: your approved `9054df75` merged with infra's 1.15 (#156). Against `main` only four files of `apps/skewb` differ: `index.html`, `notes.js`, `version.js` (1.16), `test/comments.cjs`.
