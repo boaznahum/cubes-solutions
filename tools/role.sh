@@ -117,8 +117,8 @@ take|be)
   ;;
 listen)
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
-  stamp "$id"; load "$id"
   for _ in $(seq 220); do
+    stamp "$id"; load "$id"    # model or effort changed: the manager's watcher reads it
     some=
     for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue
       [ "$2" != me ] || grep -qiE "\`${t##*:}\`|for (the )?${t##*:}\\b" <<< "$out" || { echo "(not for me, in ${t%%:*}: $(grep -c '^## ' <<< "$out") message(s))"; continue; }
