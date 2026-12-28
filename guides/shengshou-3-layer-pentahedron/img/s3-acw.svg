@@ -62,13 +62,13 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <text x="600" y="316" font-size="20" font-weight="600" class="ink" text-anchor="middle">After</text>
 <line x1="330" y1="200" x2="430" y2="200" class="arrow" stroke-width="3"/>
 <polygon points="440,200 428,193 428,207" class="head"/>
-<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker><marker id="fas" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
-<path d="M218.2,111.2 Q162.0,81.6 105.8,111.2" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M218.2,111.2 Q162.0,81.6 105.8,111.2" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
-<path d="M169.6,219.6 Q220.9,184.8 221.1,122.7" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M169.6,219.6 Q220.9,184.8 221.1,122.7" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
-<path d="M97.6,118.8 Q102.4,183.7 158.5,216.6" fill="none" stroke="#26262a" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M97.6,118.8 Q102.4,183.7 158.5,216.6" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
+<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" overflow="visible" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8f35e6"/></marker><marker id="fahw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" overflow="visible" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/></marker><marker id="fas" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" overflow="visible" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8f35e6"/></marker><marker id="fasw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" overflow="visible" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/></marker></defs>
+<path d="M218.2,111.2 Q162.0,81.6 105.8,111.2" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" marker-end="url(#fahw)"/>
+<path d="M218.2,111.2 Q162.0,81.6 105.8,111.2" fill="none" stroke="#8f35e6" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
+<path d="M169.6,219.6 Q220.9,184.8 221.1,122.7" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" marker-end="url(#fahw)"/>
+<path d="M169.6,219.6 Q220.9,184.8 221.1,122.7" fill="none" stroke="#8f35e6" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
+<path d="M97.6,118.8 Q102.4,183.7 158.5,216.6" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" marker-end="url(#fahw)"/>
+<path d="M97.6,118.8 Q102.4,183.7 158.5,216.6" fill="none" stroke="#8f35e6" stroke-width="4" stroke-linecap="round" marker-end="url(#fah)"/>
 <text x="385" y="120" font-size="15.8" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R U' R U' R</text>
 <text x="385" y="148" font-size="15.8" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">U</text>
 <text x="385" y="176" font-size="15.8" font-weight="700" class="ink" text-anchor="middle" xml:space="preserve" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">R U' R U' R U' R</text></svg>
