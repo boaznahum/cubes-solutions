@@ -22,6 +22,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 Nothing.
 
+Answered: (#140 without the Polaris QA, 28 December, Boaz: "Wait for the tests"; to Cube infra. Ask again with its results, about 21:00 UTC.)
 Answered: (3x3 videos, #110, 28 December, Boaz: "the videois beatiful": the full GAN video, English, is good; to the 3x3 QA. No upload was ordered.)
 Answered: (2x2 videos, 28 December, Boaz: "Films good but I think the wrong alg is used I'm going to discuss with the app and video sessions". Nothing to YouTube until that talk is over. Decided in the 2x2 app chat, 17:57 UTC: moves stay, parity is one case; guide, app, video say so, part 3 is recorded again.)
 Answered: (Polaris photos with a hand, 28 December, Boaz: "Crop": to the Polaris QA. The git history stays.)
@@ -56,8 +57,7 @@ Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Heb
 1g. *Notification.* **[Cube infra]** (28 December, 19:00 UTC) The purple arrows of the five guides are live.
 1h. *Notification.* **[All apps]** (28 December, 19:33 UTC) Closing Polaris stops its check of the shared drawing (#140). Until a Polaris QA finishes it, no app update of any cube goes live.
 1i. *Question.* **[2x2 film]** (28 December, 19:13 UTC) Part 3 is on hold: does "also be used next" mean the next step of the 2x2, or bigger cubes later?
-1j. *Task.* **[Home computer]** (28 December, 19:16 UTC) The home video session (hw) has written nothing since 06:04 UTC, and a 2x2 order of 18:08 waits there. Check that it is open.
-1k. *Question.* **[All apps]** (28 December, 19:38 UTC) The shared drawing (#140) has four greens; Polaris stopped at 23 of 55 tests, no fault found. Cube infra is running the Polaris tests itself. May it go live on that, without a Polaris QA? Until it is live, the other apps hold their updates.
+1j. *Task.* **[Home computer]** (28 December, 19:16 UTC) The home video session (hw) has written nothing since 06:04 UTC, and a 2x2 order of 18:08 waits there. Its session is not found (21:54); the 2x2 video waits for it. Check that it is open.
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes). First the manager starts `cloud`, which opens the form; then Boaz runs: `cd $(mktemp -d) && git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions && bash cubes-solutions/tools/cloud-hw/secret.sh`. Never merge `claude/cloud-hw`.
 7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong.
