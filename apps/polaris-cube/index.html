@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polaris Cube: the app</title>
-<meta name="description" content="Be guided through a Polaris Cube, move by move, with a live cube on your phone.">
+<meta name="description" content="Be guided through a Polaris Cube, move by move, with a voice and a live cube on your phone.">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="stylesheet" href="../../guides/assets/style.css">
 <style>
@@ -40,6 +40,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 /* guiding: everything on one screen, the cube takes the room that is left */
 .guiding .crumb { margin: 0; } 
 #head { display: flex; gap: .5rem; } #head .ways { flex: 1; } #sound, #lang2 { flex: none; width: 48px; min-height: 44px; padding: 0; display: grid; place-items: center; }
+#sound svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; } #sound .full { fill: currentColor; } #sound.muted .on, #sound:not(.muted) .off { display: none; } #sound.muted { color: var(--muted); }
 .ways { display: flex; } .ways button { flex: 1; border-radius: 0; padding: .35rem; min-height: 44px; } .ways button:first-child { border-start-start-radius: 10px; border-end-start-radius: 10px; } .ways button:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; }
 .ways [aria-pressed=true] { background: var(--fg); color: var(--bg); }
 #stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 25rem; }
@@ -163,7 +164,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   <section id="guide" hidden>
     <div id="stage">
     <div id="head"><b id="lesson" hidden></b><div class="ways" id="twoWays" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
-    <button id="lang2" data-own>עב</button></div>
+    <button id="lang2" data-own>עב</button><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="full" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.4l5.2 5.2M21 9.4l-5.2 5.2"/></svg></button></div>
     <p id="where"></p>
     <h2 id="title" aria-live="polite"></h2>
     <p id="part"></p>

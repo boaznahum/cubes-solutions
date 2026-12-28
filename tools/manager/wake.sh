@@ -47,7 +47,9 @@ wait)
   trap 'kill $watcher 2>/dev/null' EXIT
   for _ in $(seq 110); do
     git fetch -q origin main 2>/dev/null; now_is
-    if grep -q '^## new ' <<<"$old" && [ $(($(date +%s) - $(last "$old"))) -ge $(($(period) * 60)) ]; then
+    new=$(grep '^## new ' <<<"$old")   # at night, Boaz's time, a phone call that still waits wakes nobody
+    [ "$(TZ=Asia/Jerusalem date +%-H)" -ge 7 ] || new=$(grep -v ', from call$' <<<"$new")
+    if [ -n "$new" ] && [ $(($(date +%s) - $(last "$old"))) -ge $(($(period) * 60)) ]; then
       echo "WAKE: $(grep -c '^## new ' <<<"$old") new in the raw queue. Run: bash tools/manager/wake.sh take"; exit 0
     fi
     sleep 60

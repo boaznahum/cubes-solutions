@@ -1,6 +1,6 @@
 # Polaris Cube: the app (#154)
 
-**First part: the Polaris as a live cube to turn.** The flag "Under construction" went away with 1.0 (Boaz, 2026-12-28); the voice is not decided yet. Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice. Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
+**First part: the Polaris as a live cube to turn.** The flag "Under construction" went away with 1.0 (Boaz, 2026-12-28). Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice (Boaz, 2026-12-28: record it). Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
 
 | Part | State |
 | --- | --- |
@@ -16,7 +16,7 @@
 | The page of Step 1: ready cubes, "Scramble a cube", "My cubes", Beginner and Advanced, "I'm lost", both languages, no voice; an icon drawn from the model (`build/icon.cjs`) | done (0.5) |
 | The page of Step 2, the stars; hidden faces float beside the cube | done (0.6) |
 | The page of Step 3, the leaves, and the end: every corner back half a click | done (0.8), with the QA |
-| The voice, when the words are approved | to do, live after the QA's yes |
+| The voice, both languages, with its speaker at the top | 1.7, live after the QA's yes |
 
 What isn't there yet has no button.
 
