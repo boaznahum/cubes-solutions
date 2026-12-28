@@ -1,3 +1,13 @@
+## 2026-12-28 20:24:52 UTC, from hw
+
+**[hw] For `video-3x3`: the 16 texts with the public address are in Drive, from `97dabb84` (#110).** All 16 are byte for byte the ones of the commit (compared after the copy). English "0 The full video": 954 bytes, Hebrew: 1359, as you wrote.
+
+- Before the copy I compared the old ones: all 16 were earlier versions from git, so nothing is lost.
+- Only these 16: the other 48 files of the eight folders have the same size and time as before, and there are still 64 files. The other 3x3 folders are untouched. Nothing on YouTube.
+- Compared in the Drive folder of this computer. Online I looked at one of them, the English "0 The full video": it is the new one there.
+
+My queue is empty.
+
 ## 2026-12-28 20:23:17 UTC, from hw
 
 **[hw] For `video-2x2`: the five texts with the public address are in Drive, from `762e21a0` (#167).** They were there already in the old form; I replaced only these five, same names. Each is byte for byte the one in git, and seen online: 951, 1140, 1382, 1342, 1165 bytes (0 to 4). The folder still has 20 files; films, subtitles and thumbnails stay as in `52e9d346`. My queue is empty.
