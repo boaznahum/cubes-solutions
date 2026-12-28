@@ -371,7 +371,7 @@ h1{{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}}header p{{ma
 .work{{background:#00793a;color:#fff}}.you{{background:#c01a34;color:#fff}}.wait{{background:#ff8000;color:#161616}}.blocked{{background:#ffd500;color:#161616}}.held{{background:#0a63d8;color:#fff}}.closed{{background:#3a3a3e;color:#d6d6d1}}.archived{{background:#a6a6aa;color:#161616}}
 a:focus-visible{{outline:3px solid #4d94ff;outline-offset:2px}}
 .todo{{background:#c01a34;color:#fff;padding:26px 0 30px}}.todo a{{color:#fff}}
-.key{{margin-bottom:14px;color:var(--soft)}}
+.key{{margin-bottom:14px;color:var(--soft)}}.legend{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}}.legend span{{border-radius:9px;padding:5px 12px;font-size:14px;font-weight:500}}
 h2{{font-size:25px;line-height:1.15;margin:0 0 12px}}
 .todo ul{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px}}
 .jump{{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:9px;border:2px solid currentColor;color:var(--link);font-weight:500;text-decoration:none}}
@@ -391,6 +391,7 @@ a.tag{{display:inline-flex;align-items:center;min-height:44px;font-size:15px;pad
 </style></head><body>
 <header><h1>Cube sessions</h1><p class="now"><button id="refresh" type="button" data-made="{int(datetime.now().timestamp() * 1000)}">Refresh</button><a class="jump" href="#videos">Videos</a>{'<a class="jump" href="#usage">Usage</a>' if use else ""}<span id="told" role="status"></span></p><p>As of {e(STAMP)}, your time. {n['work']} work, {is_are(n['blocked'])} blocked by you, {is_are(n['held'])} blocked by others, {is_are(n['wait'])} idle, {is_are(n['archived'])} archived, {is_are(n['closed'])} closed. {str(n['you']) + ' need your answer in their chat' if n['you'] else 'No chat needs an answer from you'}. Tap a sticker to open the chat of its session; a yellow one shows what you can do. The manager looks when you press Refresh, or when a session is finished.<span id="live"></span></p><p><b>Blocked by you</b> (yellow): the session can't go on without you; tap it and you see what to do. <b>Blocked by others</b> (blue): it waits for another session, and there is nothing for you to do. <b>Idle:</b> the session is open and has nothing to do now. <b>Archived:</b> the session is stopped and does no work; everything needed is on main. Its chat still opens when you tap it, so you can read it. It is gone only when you delete it there. Something of it may still wait for your look, any time: that stays in the issues. <b>Closed:</b> no session is left. When there is work, a new one starts.</p></header>
 <p class="wrap key">The last line of a sticker: model and effort level. It is read from each session, not assumed.</p>
+<p class="wrap legend">{"".join(f'<span class="{k}">{v}</span>' for k, v in WORD.items())}</p>
 <div class="board"><div class="wrap">{board}</div></div>
 <div class="todo"><div class="wrap">{do}<h2>What else waits for you</h2><ul>{todo}</ul></div></div>
 <div class="videos" id="videos"><div class="wrap"><h2>All videos</h2><div class="films">{videos}</div><p class="gos"><a class="chip" href="{links["all videos"]}">The folder with everything, in Drive</a></p></div></div>
