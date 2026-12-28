@@ -1,4 +1,4 @@
-Saved 2026-12-28 21:42 UTC, commit 802489ddd
+Saved 2026-12-28 21:45 UTC, commit 802489ddd
 
 # Memory of 2x2-qa (2026-12-28, about 21:43 UTC; restarted by the SessionsWatcher)
 
@@ -9,3 +9,4 @@ Saved 2026-12-28 21:42 UTC, commit 802489ddd
 **Team:** 2x2-guide, 2x2-app, 2x2-video open and idle (Boaz "start all tree"). Talk blue-blue-773.
 **Background:** only `bash tools/role.sh listen`. To the manager only by tools/manager/wake.sh add 2x2-qa (--now only for shut-down or urgent).
 **Page "Cube sessions":** tools/manager/row.py + db_write, artifact slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf.
+**FIRST TO DO (came after the save, not done):** Boaz, 28 December, in the manager's chat: "2x2 done 202 198 197". #202 (2x2 line) and #198 (closed) are done. **Handle #197 as #198:** comment with those words, take live-check off, close; it is out of the close list below.
