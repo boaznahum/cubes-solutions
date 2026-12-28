@@ -35,10 +35,10 @@ ROWS = {
         ('wait', 'No order from the QA.', 'session_01YRgLpbLJDpMkN8d74MmKMv'),
     ],
     "2x2": [
-        ('wait', '2x2 app 1.14 is live. Part 3 of the films is on hold.', 'session_01YRgLpcCqXdAukM7HyJ5MYi'),
+        ("wait", "You said all four 2x2 films are good.", "session_01YRgLpcCqXdAukM7HyJ5MYi"),
         ('wait', 'Nothing in work.', 'session_01YRgLpcH8jgRy95KwaaLjnm'),
-        ('held', 'Blocked by infra: 1.16 waits for the shared drawing (#140).', 'session_01YRgLpbHZ1jxwqB1oN2cpSk'),
-        ("work", "The drawn film is ready and being checked; the home computer has the realistic one.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
+        ("work", "Fixing the photo page; a preview for you follows.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
+        ("work", "All four films are good; making the titles, small pictures and the full film.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
     ],
     "Skewb": [
         ('archived', 'Shut down on your word. App 1.18 is live.', 'session_01YRgLpZB6mTfj5tTBQ2bAdR'),
@@ -69,10 +69,10 @@ ROWS = {
 OTHERS = [
     ('Manager', 'work', 'This is me. Brings your answers to the sessions, and their news to you.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
     ('SessionsWatcher', 'work', 'Restarts the manager and the QAs every two hours, and makes this page.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ("Home computer", "work", "Back again: joining the realistic 2x2 film.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ("Home computer", "work", "Working on a job.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
     ("Shared code", "work", "The shared drawing (#140) waits for the tests, on your word.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
-    ('Temporary session', 'work', 'A short job that the manager opened.', 'session_01YRgLpYwEaUH1HV7FzXUJpT'),
+    ("Temporary session", "you", "Publishing email: the work is done, not on main. It waits for your yes in its chat.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
@@ -181,7 +181,7 @@ OLD = [
 DO = {}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {"session_01YRgLpazTrc6Bsb23fp3KLm": "infra", "session_01YRgLpbHZ1jxwqB1oN2cpSk": "infra"}
+BY = {"session_01YRgLpazTrc6Bsb23fp3KLm": "infra"}
 
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json

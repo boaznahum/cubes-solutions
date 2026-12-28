@@ -17,6 +17,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIDE = os.path.abspath(os.path.join(HERE, "..", "..", "guides", "beginner-3x3"))
 sys.path.insert(0, GUIDE)
+sys.path.append(os.path.join(HERE, ".."))
+import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
@@ -430,7 +432,7 @@ def main():
     for key, figs in (("S1A", s1[:2] + s1[4:5]), ("S1B", s1[2:4] + s1[5:]), ("S2", step2()), ("S3", step3()), ("S4A", step4a()), ("S4B", step4b()), ("S5", step5()), ("S6", step6())):
         page = page.replace(f"@{key}@", "\n".join(figs))
     with open(os.path.join(OUT, "cheat-sheet-bw.html"), "w") as f:
-        f.write(page)
+        f.write(contact.placed(page, f.name))
     print("wrote cheat-sheet-bw.html and", page.count("<img "), "pictures")
 
 
