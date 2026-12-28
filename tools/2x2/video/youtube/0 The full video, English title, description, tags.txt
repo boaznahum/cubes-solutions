@@ -8,6 +8,8 @@ The written guide, with every picture: https://boaznahum.github.io/cubes-solutio
 Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/2x2/cheat-sheet.html
 The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/2x2/
 
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
 Chapters
 0:00 The whole method in short
 2:08 Step 1: the first layer
