@@ -22,7 +22,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 1e. *Answer.* **[2x2 videos]** (28 December, 20:22 UTC) The full film (13:35) and all five with texts and thumbnails are in Drive: https://drive.google.com/drive/folders/1hrHZVP9WSr-XtWTYlzaw5H37jBOckg4C . Nobody has listened to the full film through. YouTube waits for your yes.
 1f. *Answer.* **[2x2 app 1.17]** (28 December, 20:39 UTC) Live, with the guide's new parity text: https://boaznahum.github.io/cubes-solutions/apps/2x2/ and https://boaznahum.github.io/cubes-solutions/guides/2x2/ . Checks still follow.
-1g. *Notification.* **[Public address]** (28 December, 20:40 UTC) The list of apps with your new address and the safety words is live: https://boaznahum.github.io/cubes-solutions/apps/ . Each app's "About" follows after #140.
+1g. *Notification.* **[Public address]** (28 December, 20:46 UTC) Live: the list of apps and each app's "About" have the new address (2x2 1.18, 3x3 1.25, Skewb 1.19, bandaged 2.23, Polaris 1.8): https://boaznahum.github.io/cubes-solutions/apps/ . Published YouTube descriptions are yours to change.
 
 ## Blocks others
 
