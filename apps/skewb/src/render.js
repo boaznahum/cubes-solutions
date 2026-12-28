@@ -2,13 +2,13 @@
 // It is held as in the guide's pictures: the front is the big face, the top and the right are seen too. The three hidden faces float beside it.
 // One hidden canvas draws for every Skewb on the page: a phone allows only a few WebGL canvases.
 import { AXIS, CELLS, CORNERS, FACES, PLACE, SPIN, inTurn, placeOf, spun } from './cube.js';
+import { Canvas, ONE, linear, only, rgb } from '../../shared/gl.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
 const PLASTIC = { Y: '#f1e806', W: '#f0eee7', B: '#4fa3d2', G: '#74cc1c', R: '#cb1c34', O: '#f56c08', grey: '#a9a7a1', body: '#17171a', back: '#3b3b40' };
 const MARK = { orange: PINK, cyan: '#00c3f5', edge: RIM_WHITE };
 const SEAM = .003, TIP = .2, ACUTE = .075, EDGE = .042, LIP = .008, DEEP = .42;      // the Skewb goes from -1 to 1. Half a seam; the radius of a centre's four ends, of a corner's two sharp ends, of the Skewb's own edges, of an edge along a seam; where the coloured walls end
-const linear = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
-const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, ...MARK }).map(([k, v]) => [k, linear(v)]));
+const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, ...MARK }).map(([k, v]) => [k, linear(rgb(v))]));
 const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
 
 /** Where we look from: the directions to the right, up, and to the eye. As in guides/skewb/figures.py. */
@@ -100,27 +100,16 @@ const POSE = Object.fromEntries(CELLS.map(id => {
   if (dot(cross(n, u), v) < 0) [u, v] = [v, u];
   return [id, [n, u, v]];
 }));
-const ONE = [1, 0, 0, 0, 1, 0, 0, 0, 1], matrix = id => POSE[id].flat(), smaller = (m, id) => m.map((v, i) => (AXIS[id[0]][i % 3] ? v : v * .82)), inside = id => [POSE[id][0].map(v => -v), ...POSE[id].slice(1)].flat();
+const matrix = id => POSE[id].flat(), smaller = (m, id) => m.map((v, i) => (AXIS[id[0]][i % 3] ? v : v * .82)), inside = id => [POSE[id][0].map(v => -v), ...POSE[id].slice(1)].flat();
 const HIDDEN = ['L', 'B', 'D'];
 
-let shared = null;
-class Scene {
+class Scene extends Canvas {
   constructor() {
-    this.el = document.createElement('canvas');
-    this.el.addEventListener('webglcontextlost', () => document.dispatchEvent(new Event('picturelost')));
-    const g = this.g = this.el.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
-    if (!g) throw new Error("This browser can't draw the Skewb (no WebGL).");
-    const p = g.createProgram();
-    for (const [t, s] of [[g.VERTEX_SHADER, VERTEX], [g.FRAGMENT_SHADER, PIXEL]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(x)); g.attachShader(p, x); }
-    g.linkProgram(p); g.useProgram(p);
-    this.u = Object.fromEntries(['turn', 'spin', 'cam', 'place', 'view', 'shift', 'colour', 'plain', 'eye', 'cut', 'open'].map(n => [n, g.getUniformLocation(p, n)]));
-    this.mesh = {};
-    for (const [n, v] of Object.entries({ corner: field('corner', true), centre: field('centre', true), cornerFlat: field('corner'), centreFlat: field('centre'), cornerFrame: frame(TRIANGLE, [EDGE, ACUTE, ACUTE]), centreFrame: frame(DIAMOND, Array(4).fill(TIP)), cornerLine: frame(TRIANGLE, [EDGE, ACUTE, ACUTE], .012), centreLine: frame(DIAMOND, Array(4).fill(TIP), .012), cornerEdge: frame(TRIANGLE, [EDGE, ACUTE, ACUTE], .03), centreEdge: frame(DIAMOND, Array(4).fill(TIP), .03), core: ball(.6), plate: plate() })) {
-      const a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(v), g.STATIC_DRAW);
-      for (const [k, at, many] of [['at', 0, 3], ['normal', 12, 3], ['shade', 24, 1], ['far', 28, 1]]) { const l = g.getAttribLocation(p, k); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, many, g.FLOAT, false, 32, at); }
-      this.mesh[n] = [a, v.length / 8];
-    }
-    g.enable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+    super('the Skewb');
+    this.u = this.program(VERTEX, PIXEL, ['turn', 'spin', 'cam', 'place', 'view', 'shift', 'colour', 'plain', 'eye', 'cut', 'open']); this.g.useProgram(this.u.p);
+    const nets = { corner: field('corner', true), centre: field('centre', true), cornerFlat: field('corner'), centreFlat: field('centre'), cornerFrame: frame(TRIANGLE, [EDGE, ACUTE, ACUTE]), centreFrame: frame(DIAMOND, Array(4).fill(TIP)), cornerLine: frame(TRIANGLE, [EDGE, ACUTE, ACUTE], .012), centreLine: frame(DIAMOND, Array(4).fill(TIP), .012), cornerEdge: frame(TRIANGLE, [EDGE, ACUTE, ACUTE], .03), centreEdge: frame(DIAMOND, Array(4).fill(TIP), .03), core: ball(.6), plate: plate() };
+    this.mesh = Object.fromEntries(Object.entries(nets).map(([n, v]) => [n, this.net(this.u.p, v, [['at', 3], ['normal', 3], ['shade', 1], ['far', 1]])]));
+    this.solid();
   }
   put(mesh, colour, { spin = ONE, turn = ONE, place = [0, 0, 0], alpha = 1, plain = 0 } = {}) {
     const { g, u } = this, [a, n] = this.mesh[mesh];
@@ -134,18 +123,9 @@ class Scene {
   /** Which way we look, and where its middle is on the picture. */
   look(c, at = [0, 0]) { const { g, u } = this; g.uniformMatrix3fv(u.cam, false, [...c.right, ...c.up, ...c.eye]); g.uniform3fv(u.eye, c.eye); g.uniform2f(u.shift, ...at); }
   /** s: pixels for one unit; [ox, oy]: where the middle of the Skewb is. */
-  start(w, h, s, ox, oy) {
-    const { g } = this;
-    if (this.el.width < w || this.el.height < h) { this.el.width = Math.max(w, this.el.width); this.el.height = Math.max(h, this.el.height); }
-    g.viewport(0, this.el.height - h, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-    g.uniform4f(this.u.view, 2 * s / w, 2 * s / h, 2 * ox / w - 1, 1 - 2 * oy / h);
-  }
+  start(w, h, s, ox, oy) { this.g.uniform4f(this.u.view, ...this.wipe(w, h, s, ox, oy)); }
 }
-/** One for the whole page. A phone may take it away while the page is in the background: then a new one (issue 100). Null: there is none now, ask again later. A browser that never had one: an error. */
-export function scene() {
-  if (shared && !shared.g.isContextLost()) return shared;
-  try { return shared = new Scene(); } catch (e) { if (!shared) throw e; return null; }
-}
+export const scene = only(() => new Scene());
 const kind = id => (id.length === 1 ? 'centre' : 'corner');
 /** The Skewb itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the turn; t: {move: spec(), f} while a move goes on. */
 export function solid(S, shown, marks, t) {
