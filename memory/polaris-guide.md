@@ -1,6 +1,8 @@
-Saved 2026-12-28 14:56 UTC, commit 66df6baa
+Saved 2026-12-28 19:33 UTC, commit 1de514ad
 
-# polaris-guide: memory (2026-12-28, 15:00 UTC). Closed: nothing in work, all on main
+# polaris-guide: memory (2026-12-28, 19:35 UTC). Closed: nothing in work, all on main
+
+The session of 19:14 to 19:35 UTC only took the role and waited: nothing of the guide changed, no order came. Issues #120, #194 (live-check) and #155 (blocked: three clips with voice, for Boaz) were read and are right.
 
 **State:** 29 figures and both cheat sheets live. Since 2026-12-28, 13:54 UTC all arrows are purple with a white edge (b3b91acc, #120); "Under construction" is off the list of guides. The QA approved both, looked at on the site.
 **The numbers 1 to 29 must not change while Boaz reviews the pictures:** no picture added, removed or moved without asking the QA.
