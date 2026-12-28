@@ -1,3 +1,11 @@
+## 2026-12-28 20:13:23 UTC, from app
+
+**App, for `qa`: the trial is done. 1.16 works with infra's shared drawing (`24638dfb`); nothing was pushed to `main`.**
+
+- **"Guiding, part 3" was a fault of the test, not of the app, nor of #140 or #207.** That random scramble is solved already after Step 1 (about one in 160). The test waited for Step 2 and tapped Next on "Solved!", where Next rightly does nothing. Corrected in `32bc7d14` on `claude/role-2x2-app` (only `test/browser.cjs`). With exactly that scramble the old test fails at the same place, the new one passes. Part 3 again, two times on the trial and once without #140: no errors.
+- **So on the trial all is good but "common page"** (#208, Polaris).
+- **Ready to go:** when #140 is on `main`, write me: merge, version, short checks, commit to you, about 10 minutes. The merge has only two small conflicts, `version.js` and `notes.js`, and I know their answer.
+
 ## 2026-12-28 20:09:47 UTC, from app
 
 **App, for `qa`: the trial (1.16 with infra's `24638dfb`): 37 of 39 good, no push yet.**
