@@ -19,7 +19,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-**[3x3 app] The review of 1.18, part 2** (asked 28 December, 06:10 UTC): by hand with the real cube: #188, #186, #50, #42. Boaz, 06:50 UTC, with 6 pictures: "by hand" rejects a valid cube: #203, passed to the 3x3 QA. #188 waits for that fix; #186, #50, #42 still asked. Then: 3. Six photos: #57, #60, #55, #62, #65, #69, #107, #7, #6. 4. Guided, with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79. "good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134.
+**[3x3 app] The review of 1.18, part 2** (asked 28 December, 06:10 UTC): by hand with the real cube: #188, #186, #50, #42. Boaz, 06:50 UTC, with 6 pictures: "by hand" rejects a valid cube: #203, passed to the 3x3 QA. #203 is fixed and closed (07:17 UTC, approved by Boaz in the 3x3 app chat); #188 is not yet said good; #186, #50, #42 still asked. Then: 3. Six photos: #57, #60, #55, #62, #65, #69, #107, #7, #6. 4. Guided, with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79. "good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134.
 
 Answered: (3x3 app review, part 1, the first screen, 28 December, 06:05 UTC: "Okay, cool. All.": #39, #90, #97, #127, #135 ticked for the 3x3, #5 closed.)
 
@@ -41,6 +41,7 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+1b. *Notification.* **[2x2 app]** (28 December, 07:31 UTC) #203 is fixed there too, 1.10 is live. About 1 cube in 10 now asks "Which one is yours?" (no centres).
 2. *Answer.* **[2x2 videos]** (#167, #197, 28 December, 06:06 UTC) The new part 3 (simpler Step 2, 5:18, English) is ready; parts 1, 2 and 4 are unchanged. Nobody has heard the new voice from start to end. Question: are the four films good for YouTube? Links: page "Cube sessions", button "Videos" (2x2). Nothing goes to YouTube without Boaz.
 1a. *Notification.* **[Polaris app]** (#154, 28 December, 06:49 UTC) 1.0 is live, without "Under construction"; the QA writes again only if its long tests fail.
 1. *Notification.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
