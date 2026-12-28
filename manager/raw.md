@@ -4,3 +4,6 @@ last: 1798493005
 
 ## new 2026-12-28 21:24 UTC, from polaris-qa
     Polaris QA: #207 green for dc215432 (Polaris 1.10), told to infra. Nothing else open.
+
+## new 2026-12-28 21:25 UTC, from 2x2-qa
+    [2x2 QA] New rule of Boaz (typed in the 2x2 video chat), going to main in rules/all-roles.md: every session uses the Google Drive connector itself and opens a file before answering about it (d2ca4f08). Concerns all cubes.
