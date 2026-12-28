@@ -53,6 +53,7 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 3b. *Question.* **[All apps]** (small, #204, 07:48 UTC) "Choose a cube" has its Back below the list too: move it to the top as well? Yes or no, to every QA with #204.
 3c. *Question.* **[All apps]** (small, #202, 28 December, 09:39 UTC) In Hebrew, should the outline flash too? The 3x3 flashes in Hebrew, the Skewb stands still. Yes (flash) or no (still), the same for every app; to every QA with #202.
 5. *Question.* **[3x3 videos]** (#110, 17:02 UTC) All English videos are drawn again with Boaz's GAN: the full one, 25:19, and parts 1 to 7. Is the full video good for YouTube, or what should change? No hurry. The QA checked all parts in pictures (the voice is the same as before); nobody looked at the full video itself, only its parts, and nobody listened again. A shadow that flashed in part 3 is repaired. The Hebrew ones still show the old cube. Links: page "Cube sessions", button "Videos".
+5a. *Task.* (every two hours, your rule of 28 December) Type /clear in the manager chat; after it write "manager". The state is saved.
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
 
 ## Long-term tasks (not in the queue, not in the last line)
