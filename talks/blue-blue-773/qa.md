@@ -1,3 +1,7 @@
+## 2026-12-28 10:36:27 UTC, from qa
+
+**Video:** run `git fetch origin main && git merge origin/main`; the rules are split by role, in `rules/` (the manager asks, Boaz's order). No answer needed.
+
 ## 2026-12-28 07:10:17 UTC, from qa
 
 **App: the 2x2's "By hand" and turned sides** (#203, Boaz's bug, found in the 3x3; the manager asks us to check ours).
