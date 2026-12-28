@@ -9,11 +9,13 @@ record on disk, so no number is typed again.
     python3 tools/usage_report.py todo                   # which tool calls are still missing; repeat until "nothing"
     python3 tools/usage_report.py report                 # the tables, in Markdown
     python3 tools/usage_report.py report --html FILE     # the same, and a page for the phone in FILE
+    python3 tools/usage_report.py ask                    # asks the video server at home through the git inbox, and waits
+    python  tools/usage_report.py local FROM TO ID       # on that computer: its own count, one line to send back
 
 Times without an offset are in --tz (default Asia/Jerusalem). "current" is the running 5-hour limit window.
 A session that began inside the window is counted by its own total; an older one, turn by turn.
 """
-import argparse, glob, html, json, os, re, sys
+import argparse, glob, html, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -21,6 +23,8 @@ HOME = os.path.expanduser("~")
 SID = os.environ.get("CLAUDE_CODE_SESSION_ID", "")
 STATE = os.path.join(os.environ.get("TMPDIR", "/tmp"), f"usage-report-{SID or 'x'}.json")
 ROLES = ["qa", "app", "guide", "video", "other"]
+TALK = "white-white-324"  # the talk of the video server (roles/hw.md on the inbox branch)
+INBOX = "claude/step2-video-inbox"
 
 
 def when(text):
@@ -299,6 +303,78 @@ def page(path, window_text, as_of, total, groups, notes):
         f.write("".join(out))
 
 
+def at_home(s):
+    return s.get("environment_kind") == "bridge"
+
+
+def count_local(start, end):
+    """Tokens in the window in the records of this computer, of the sessions that work in a cube folder."""
+    best, sessions = {}, set()
+    for path in glob.glob(f"{HOME}/.claude/projects/**/*.jsonl", recursive=True):
+        if "cube" not in os.path.relpath(path, f"{HOME}/.claude/projects").lower():
+            continue
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                    message, stamp = r["message"], when(r["timestamp"])
+                    usage, key = message["usage"], message["id"]
+                except (ValueError, KeyError, TypeError):
+                    continue
+                if not start <= stamp <= end:
+                    continue
+                n = [usage.get(k) or 0 for k in ("input_tokens", "output_tokens",
+                                                  "cache_read_input_tokens", "cache_creation_input_tokens")]
+                best[key] = [max(a, b) for a, b in zip(best.get(key, n), n)]  # one answer is written in several lines
+                sessions.add(r.get("sessionId"))
+    return sum(map(sum, best.values())), len(sessions)
+
+
+def inbox_reply(request):
+    ref = f"refs/remotes/origin/{INBOX}"
+    subprocess.run(["git", "fetch", "-q", "origin", f"+refs/heads/{INBOX}:{ref}"], check=False)
+    text = subprocess.run(["git", "show", f"{ref}:talks/{TALK}/hw.md"], capture_output=True, text=True).stdout
+    found = re.search(rf"USAGE-REPLY {request} tokens=(\d+) sessions=(\d+)", text)
+    return [int(found[1]), int(found[2])] if found else None
+
+
+def ask(state, minutes):
+    sessions, _, _, limit_end = collect(state)
+    span = window(state, limit_end)
+    if not span:
+        sys.exit("no window yet: run todo")
+    if not any(at_home(s) and kind(s, *span) != "skip" for s in sessions.values()):
+        print("the computer at home did no work in this window: nothing asked")
+        return
+    request = state.get("request")
+    if not request:
+        request = f"u{int(time.time())}"
+        a, b = (x.isoformat(timespec="seconds") for x in span)
+        text = (f"For hw: token count {request}, for the skill \"usage\" (Boaz asked for it). Only this, nothing else:\n\n"
+                f"    python tools/usage_report.py local {a} {b} {request}\n\n"
+                "Send back the one line that it prints. No `local` in your copy of the script: "
+                "git fetch origin, git merge --ff-only origin/main (only when nothing is unsaved), then again.")
+        env = dict(os.environ)
+        number = env.get("CLAUDE_CODE_REMOTE_SESSION_ID", "").split("_")[-1]
+        if number:
+            env["TALK_TRAILER"] = f"Claude-Session: https://claude.ai/code/session_{number}"
+        sent = subprocess.run(["bash", "tools/talk.sh", "send", TALK, "usage"], input=text, text=True, env=env,
+                              capture_output=True)
+        if sent.returncode:
+            sys.exit("not sent: " + (sent.stdout + sent.stderr).strip())
+        state["request"] = request
+        json.dump(state, open(STATE, "w"))
+    until = time.time() + 60 * minutes
+    while True:
+        if inbox_reply(request):
+            print("the video server answered")
+            return
+        if time.time() >= until:
+            print(f"no answer yet from the video server ({request}); the report says so")
+            return
+        time.sleep(30)
+
+
 def report(state, tz, html_path=None):
     sessions, pages, _, limit_end = collect(state)
     span = window(state, limit_end)
@@ -308,7 +384,7 @@ def report(state, tz, html_path=None):
     table, unknown, empty = {}, [], []
     for i, s in sessions.items():
         k = kind(s, *span)
-        if k == "skip":
+        if k == "skip" or at_home(s):
             continue
         used = from_total(s) if k == "total" else from_turns(pages.get(i, []), *span)
         if used is None:
@@ -320,6 +396,9 @@ def report(state, tz, html_path=None):
             row[2] += 1
         else:
             empty.append(s.get("title", i))
+    home = inbox_reply(state["request"]) if state.get("request") else None
+    if home and home[0]:
+        table[("Video server", "")] = [home[0], 0.0, home[1]]
     total = [sum(r[n] for r in table.values()) for n in range(3)]
     local = [x.astimezone(tz).strftime("%d %b %H:%M") for x in span]
     print(f"**{local[0]} to {local[1]}** ({tz.key})\n")
@@ -349,6 +428,11 @@ def report(state, tz, html_path=None):
         notes.append("Active in the window, but no tokens recorded: " + ", ".join(sorted(empty)))
     if missing:
         notes.append(f"Not complete: {len(missing)} tool calls are still missing (run todo).")
+    if home:
+        notes.append("The video server at home gives tokens only: its cost is not in the dollar numbers.")
+    elif any(at_home(s) and kind(s, *span) != "skip" for s in sessions.values()):
+        notes.append("Video server at home: " + ("asked, no answer" if state.get("request") else "not asked")
+                     + ", so it is not counted.")
     notes.append("Cost is the system's estimate, not a bill. A turn still running in an older session is not in yet.")
     for note in notes:
         print("\n" + note)
@@ -359,13 +443,19 @@ def report(state, tz, html_path=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("command", choices=["start", "todo", "report"])
-    p.add_argument("window", nargs="*", help="current | 5h | 2d | FROM TO")
+    p.add_argument("command", choices=["start", "todo", "ask", "report", "local"])
+    p.add_argument("window", nargs="*", help="current | 5h | 2d | FROM TO; local: FROM TO ID")
+    p.add_argument("--minutes", type=float, default=5, help="with ask: how long to wait for the answer")
     p.add_argument("--tz", default="Asia/Jerusalem")
     p.add_argument("--html", help="with report: also write a page to this file")
     a = p.parse_args()
-    tz = ZoneInfo(a.tz)
+    if a.command == "local":  # no time zone names here: Windows may not have them
+        start, end, request = a.window
+        tokens, sessions = count_local(when(start), when(end))
+        print(f"USAGE-REPLY {request} tokens={tokens} sessions={sessions}")
+        return
     if a.command == "start":
+        tz = ZoneInfo(a.tz)
         now = datetime.now(timezone.utc)
         w = a.window or ["current"]
         span = [None, None]
@@ -386,6 +476,8 @@ def main():
         print("\n".join(left[:20]) if left else "nothing")
         if len(left) > 20:
             print(f"... and {len(left) - 20} more")
+    elif a.command == "ask":
+        ask(state, a.minutes)
     else:
         report(state, ZoneInfo(state["tz"]), a.html)
 
