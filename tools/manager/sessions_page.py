@@ -41,9 +41,9 @@ ROWS = {
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("work", "#204 is live (Skewb 1.16); #202 next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("archived", "Finished: app 1.17 is live, with #188 to #204. Opens again for your review.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("work", "#204 is live (1.16); then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
+        ("archived", "Finished: app 1.17 is live.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
