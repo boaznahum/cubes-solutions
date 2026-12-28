@@ -46,7 +46,7 @@ b3ea8f9b75.m4a	The blue face is in front now.	The blue face is in front now.
 ef8b668807.m4a	The green face is in front now.	The green face is in front now.
 6b908f25d2.m4a	The orange face is in front now.	The orange face is in front now.
 e060a6ded9.m4a	No tile to check in front.	No tile to check in front.
-f49723fe06.m4a	There is one tile to check in front: pink.	There is one tile to check in front: pink.
+d4123a31e6.m4a	There is one tile to check in front, highlighted in pink.	There is one tile to check in front, highlighted in pink.
 57af10b5e8.m4a	No tile in front is one for the blue cases.	No tile in front is one for the blue cases.
 74fb77d1e7.m4a	No tile in front is one for the grey cases.	No tile in front is one for the grey cases.
 d4ec98086f.m4a	There are two tiles to check in front. We take them one by one.	There are two tiles to check in front. We take them one by one.
@@ -54,12 +54,12 @@ e2557cba35.m4a	There are three tiles to check in front. We take them one by one.
 e3f640b28b.m4a	There are four tiles to check in front. We take them one by one.	There are four tiles to check in front. We take them one by one.
 d7234d35da.m4a	There are five tiles to check in front. We take them one by one.	There are five tiles to check in front. We take them one by one.
 223f41c8fe.m4a	There are six tiles to check in front. We take them one by one.	There are six tiles to check in front. We take them one by one.
-49fea9ca2c.m4a	The first tile: pink.	The first tile: pink.
-fbd6a74488.m4a	Now the second tile: pink.	Now the second tile: pink.
-ebdf28a18e.m4a	Now the third tile: pink.	Now the third tile: pink.
-972cf10f96.m4a	Now the fourth tile: pink.	Now the fourth tile: pink.
-0c600dd58d.m4a	Now the fifth tile: pink.	Now the fifth tile: pink.
-b3c238246d.m4a	Now the sixth tile: pink.	Now the sixth tile: pink.
+5ad10546b9.m4a	The first tile, highlighted in pink.	The first tile, highlighted in pink.
+e3b3e232e2.m4a	Now the second tile, highlighted in pink.	Now the second tile, highlighted in pink.
+640e0df80c.m4a	Now the third tile, highlighted in pink.	Now the third tile, highlighted in pink.
+ba54cd941a.m4a	Now the fourth tile, highlighted in pink.	Now the fourth tile, highlighted in pink.
+26b08a46d1.m4a	Now the fifth tile, highlighted in pink.	Now the fifth tile, highlighted in pink.
+3571a0f3bf.m4a	Now the sixth tile, highlighted in pink.	Now the sixth tile, highlighted in pink.
 1f4752c793.m4a	Look at case 1.	Look at case 1.
 b62cc02079.m4a	Look at case 2.	Look at case 2.
 ad60e01cdf.m4a	Look at case 3.	Look at case 3.
@@ -278,10 +278,10 @@ f7f3189745.m4a	All four corners are in their places.	All four corners are in the
 a29b0d0b02.m4a	Two edges are in place already.	Two edges are in place already.
 087230145e.m4a	Three edges are in place already.	Three edges are in place already.
 f445f114b3.m4a	We look for an edge on top with no white.	We look for an edge on top with no white.
-b19e03b1bf.m4a	Now the blue and red edge: pink.	Now the blue and red edge: pink.
-364369becc.m4a	Now the blue and orange edge: pink.	Now the blue and orange edge: pink.
-6868de35c9.m4a	Now the red and green edge: pink.	Now the red and green edge: pink.
-3d3080d810.m4a	Now the green and orange edge: pink.	Now the green and orange edge: pink.
+b98edc8515.m4a	Now the blue and red edge, highlighted in pink.	Now the blue and red edge, highlighted in pink.
+8cc6da1013.m4a	Now the blue and orange edge, highlighted in pink.	Now the blue and orange edge, highlighted in pink.
+f1130c90a9.m4a	Now the red and green edge, highlighted in pink.	Now the red and green edge, highlighted in pink.
+74a6beb2a4.m4a	Now the green and orange edge, highlighted in pink.	Now the green and orange edge, highlighted in pink.
 3695cb9c98.m4a	Its side colour is blue: the blue centre must be in front.	Its side colour is blue: the blue centre must be in front.
 83abff0eb3.m4a	Its side colour is red: the red centre must be in front.	Its side colour is red: the red centre must be in front.
 4dd2362463.m4a	Its side colour is green: the green centre must be in front.	Its side colour is green: the green centre must be in front.
@@ -307,14 +307,14 @@ f1481754e5.m4a	These moves make an L of the dot.	These moves make an L of the do
 a8d1e87df9.m4a	These moves make the cross of the line.	These moves make the cross of the line.
 7966880fd2.m4a	These moves make the cross.	These moves make the cross.
 0e6dc96a44.m4a	Turn Uw until the right edge fits the right centre.	Turn U W until the right edge fits the right centre.
-c4a5399e91.m4a	The edge for the back is on the left: pink.	The edge for the back is on the left: pink.
-afd77eac8d.m4a	The edge for the back is in front: pink.	The edge for the back is in front: pink.
+ad3d3c48e9.m4a	The edge for the back, highlighted in pink, is on the left.	The edge for the back, highlighted in pink, is on the left.
+4f8a955cc8.m4a	The edge for the back, highlighted in pink, is in front.	The edge for the back, highlighted in pink, is in front.
 7f3e1284f6.m4a	The right and the back fit. The left and the front must be swapped.	The right and the back fit. The left and the front must be swapped.
 560c1adbbb.m4a	This is the swap: the left and the front edge change places.	This is the swap: the left and the front edge change places.
 ce94882f71.m4a	It is the same swap: the left and the front edge change places.	It is the same swap: the left and the front edge change places.
 735074ef25.m4a	We turn the top, so that the two edges are in front and on the left.	We turn the top, so that the two edges are in front and on the left.
 546e05624a.m4a	Turn Uw back.	Turn U W back.
-b8f4945ef2.m4a	One corner is in its place: pink.	One corner is in its place: pink.
+37726d17be.m4a	The corner highlighted in pink is already in its place.	The corner highlighted in pink is already in its place.
 dd69e07b12.m4a	No corner is in its place. We do the moves once, then one is.	No corner is in its place. We do the moves once, then one is.
 95ba2149ac.m4a	It must be at the front, on the right. There it stays.	It must be at the front, on the right. There it stays.
 e1da8b443c.m4a	The moves take the other three corners one place further.	The moves take the other three corners one place further.
@@ -350,18 +350,18 @@ e4c4d00ca9.m4a	A small letter turns only one layer: f is the one behind F.	A sma
 e5c5c43065.m4a	E is the middle layer that lies flat. It turns like D.	E is the middle layer that lies flat. It turns like D.
 4d96b02c01.m4a	S is the middle layer behind f. It turns like F.	S is the middle layer behind small F. It turns like F.
 cfcadcf20a.m4a	We look for a half on top with no white.	We look for a half on top with no white.
-2cc446106f.m4a	Now the blue and red half: pink.	Now the blue and red half: pink.
-2cc1f14c04.m4a	Now the red and blue half: pink.	Now the red and blue half: pink.
-2c8d4bc302.m4a	Now the red and green half: pink.	Now the red and green half: pink.
-c0bc0a04ff.m4a	Now the green and red half: pink.	Now the green and red half: pink.
-4aa4716b02.m4a	Now the green and orange half: pink.	Now the green and orange half: pink.
-004683ac45.m4a	Now the orange and green half: pink.	Now the orange and green half: pink.
-4bf1fcbd2b.m4a	Now the orange and blue half: pink.	Now the orange and blue half: pink.
-04dd4c358d.m4a	Now the blue and orange half: pink.	Now the blue and orange half: pink.
-c7499eb93d.m4a	Now the white and blue half: pink.	Now the white and blue half: pink.
-ac08dc78aa.m4a	Now the white and red half: pink.	Now the white and red half: pink.
-c32c1c8153.m4a	Now the white and green half: pink.	Now the white and green half: pink.
-7c61ad3378.m4a	Now the white and orange half: pink.	Now the white and orange half: pink.
+b1e251aecd.m4a	Now the blue and red half, highlighted in pink.	Now the blue and red half, highlighted in pink.
+b66d452807.m4a	Now the red and blue half, highlighted in pink.	Now the red and blue half, highlighted in pink.
+092765a32e.m4a	Now the red and green half, highlighted in pink.	Now the red and green half, highlighted in pink.
+d6807bca36.m4a	Now the green and red half, highlighted in pink.	Now the green and red half, highlighted in pink.
+46ebfbb79d.m4a	Now the green and orange half, highlighted in pink.	Now the green and orange half, highlighted in pink.
+e698183114.m4a	Now the orange and green half, highlighted in pink.	Now the orange and green half, highlighted in pink.
+65153bac0d.m4a	Now the orange and blue half, highlighted in pink.	Now the orange and blue half, highlighted in pink.
+e1709f992a.m4a	Now the blue and orange half, highlighted in pink.	Now the blue and orange half, highlighted in pink.
+9059e8469a.m4a	Now the white and blue half, highlighted in pink.	Now the white and blue half, highlighted in pink.
+343c814d4d.m4a	Now the white and red half, highlighted in pink.	Now the white and red half, highlighted in pink.
+ab1629858d.m4a	Now the white and green half, highlighted in pink.	Now the white and green half, highlighted in pink.
+9e5a50b6ce.m4a	Now the white and orange half, highlighted in pink.	Now the white and orange half, highlighted in pink.
 16d168ca28.m4a	Turn U until its side colour fits the centre below.	Turn U until its side colour fits the centre below.
 4bcdd1ea4c.m4a	That face must be in front.	That face must be in front.
 1226af7de7.m4a	Its top colour fits the right centre: it goes to the right.	Its top colour fits the right centre: it goes to the right.
@@ -388,18 +388,18 @@ c3493b94dd.m4a	Only two edges are left: one in front, one at the back.	Only two 
 ab6a770c54.m4a	Now the moves that bring it home.	Now the moves that bring it home.
 bbbe1f3d83.m4a	And three moves to put it back.	And three moves to put it back.
 1bd0372357.m4a	All four halves are wrong. We do the moves once, then some are home.	All four halves are wrong. We do the moves once, then some are home.
-42bc547df5.m4a	Two halves are swapped: pink. This is called parity.	Two halves are swapped: pink. This is called parity.
+24e5d81e1c.m4a	The two halves highlighted in pink are swapped. This is called parity.	The two halves highlighted in pink are swapped. This is called parity.
 70492697f5.m4a	It isn't your mistake. It happens on about half of all cubes.	It isn't your mistake. It happens on about half of all cubes.
 2d931e13d8.m4a	Turn u: only the layer below the top, like U.	Turn small U: only the layer below the top, like U.
 b5bdd2b468.m4a	Now the blue face.	Now the blue face.
 c67d551a3f.m4a	Now the red face.	Now the red face.
 a4215e71bd.m4a	Now the green face.	Now the green face.
 d9b6d9fe83.m4a	Now the orange face.	Now the orange face.
-d8c6e87ea1.m4a	One place is still wrong: cyan.	One place is still wrong: cyan.
-0cd637f698.m4a	Two places are still wrong: cyan.	Two places are still wrong: cyan.
-404d39b80b.m4a	Three places are still wrong: cyan.	Three places are still wrong: cyan.
-f51e1d425f.m4a	Four places are still wrong: cyan.	Four places are still wrong: cyan.
-9ba590d6bc.m4a	Five places are still wrong: cyan.	Five places are still wrong: cyan.
+09a018b82c.m4a	One place is still wrong, highlighted in cyan.	One place is still wrong, highlighted in cyan.
+a93ebc05ef.m4a	Two places are still wrong, highlighted in cyan.	Two places are still wrong, highlighted in cyan.
+aef7c60760.m4a	Three places are still wrong, highlighted in cyan.	Three places are still wrong, highlighted in cyan.
+1e7f2c88c8.m4a	Four places are still wrong, highlighted in cyan.	Four places are still wrong, highlighted in cyan.
+c582459e40.m4a	Five places are still wrong, highlighted in cyan.	Five places are still wrong, highlighted in cyan.
 6f4e14ed8a.m4a	This blue piece goes to the cyan place.	This blue piece goes to the cyan place.
 b6ff25f56b.m4a	This red piece goes to the cyan place.	This red piece goes to the cyan place.
 64248f50ed.m4a	This green piece goes to the cyan place.	This green piece goes to the cyan place.
@@ -433,16 +433,16 @@ a51284895e.m4a	The yellow cross is done already.	The yellow cross is done alread
 ad49bd7922.m4a	One yellow corner is in its place already.	One yellow corner is in its place already.
 2e715356a1.m4a	Two yellow corners are in their places already.	Two yellow corners are in their places already.
 dc4777f1b1.m4a	Three yellow corners are in their places already.	Three yellow corners are in their places already.
-b19164611f.m4a	Now the yellow and blue edge: pink.	Now the yellow and blue edge: pink.
-4b3c003d1d.m4a	Now the yellow and red edge: pink.	Now the yellow and red edge: pink.
-645d2fcc5f.m4a	Now the yellow and green edge: pink.	Now the yellow and green edge: pink.
-ed2267ad1a.m4a	Now the yellow and orange edge: pink.	Now the yellow and orange edge: pink.
-9f7341ffa2.m4a	Now the yellow, blue and red corner: pink.	Now the yellow, blue and red corner: pink.
-1a16570632.m4a	Now the yellow, red and green corner: pink.	Now the yellow, red and green corner: pink.
-53e3f31608.m4a	Now the yellow, green and orange corner: pink.	Now the yellow, green and orange corner: pink.
-a3ac9fc030.m4a	Now the yellow, blue and orange corner: pink.	Now the yellow, blue and orange corner: pink.
-ee41fe7146.m4a	Its place is on top, in front: cyan.	Its place is on top, in front: cyan.
-68a00945ad.m4a	Its place is on top, in front, on the right: cyan.	Its place is on top, in front, on the right: cyan.
+e70d4b43f6.m4a	Now the yellow and blue edge, highlighted in pink.	Now the yellow and blue edge, highlighted in pink.
+2019bed831.m4a	Now the yellow and red edge, highlighted in pink.	Now the yellow and red edge, highlighted in pink.
+927f11fc55.m4a	Now the yellow and green edge, highlighted in pink.	Now the yellow and green edge, highlighted in pink.
+ea17b5b58b.m4a	Now the yellow and orange edge, highlighted in pink.	Now the yellow and orange edge, highlighted in pink.
+8db7e8e4bc.m4a	Now the yellow, blue and red corner, highlighted in pink.	Now the yellow, blue and red corner, highlighted in pink.
+a60cf6626c.m4a	Now the yellow, red and green corner, highlighted in pink.	Now the yellow, red and green corner, highlighted in pink.
+44d4d37c09.m4a	Now the yellow, green and orange corner, highlighted in pink.	Now the yellow, green and orange corner, highlighted in pink.
+070e5b1704.m4a	Now the yellow, blue and orange corner, highlighted in pink.	Now the yellow, blue and orange corner, highlighted in pink.
+e8e3373c19.m4a	Its place, highlighted in cyan, is on top, in front.	Its place, highlighted in cyan, is on top, in front.
+fb76f67391.m4a	Its place, highlighted in cyan, is on top, in front, on the right.	Its place, highlighted in cyan, is on top, in front, on the right.
 d8c4fdafd2.m4a	It is on top, but not in its place.	It is on top, but not in its place.
 e54c71040e.m4a	It is in its place, but turned the wrong way.	It is in its place, but turned the wrong way.
 5dde097703.m4a	First it must be in front, on the right.	First it must be in front, on the right.

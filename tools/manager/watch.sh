@@ -21,7 +21,7 @@ wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wa
     role=$(git show "origin/claude/step2-video-inbox:$f"); id=$(basename "$f" .md)
     grep -q '^session: .' <<<"$role" || continue
     m=$(sed -n 's/^model: //p' <<<"$role"); e=$(sed -n 's/^effort: //p' <<<"$role")
-    case $id in manager|*-qa) want=sonnet ;; *) want=opus ;; esac
+    case $id in manager|*-qa|sessions-watcher) want=sonnet ;; *) want=opus ;; esac
     { [ -z "$m" ] || [[ $m == claude-$want-* ]]; } && { [ -z "$e" ] || [ "$e" = medium ]; } && continue
     grep -qxF "$id $m $e" "$told" || echo "$id $m $e"
   done
@@ -31,7 +31,7 @@ stalled() { # "ID MINUTES" of every session that the page shows as working and t
   local sid f id at since now; now=$(date +%s)
   for sid in $(sed -n 's/.*"work", "[^"]*", "session_\([A-Za-z0-9]*\)".*/\1/p' tools/manager/sessions_page.py); do
     f=$(git grep -l "^session: $sid$" origin/claude/step2-video-inbox -- roles/ | head -1); id=${f##*/}; id=${id%.md}
-    case $id in ""|manager|hw) continue ;; esac; [ "$sid" != 01YRgLpYDGDf9wvbULmxCJH7 ] || continue
+    case $id in ""|manager|hw|sessions-watcher) continue ;; esac; [ "$sid" != 01YRgLpYDGDf9wvbULmxCJH7 ] || continue
     at=$(git show "origin/claude/step2-video-inbox:runs/$id.md" 2>/dev/null | sed -n 's/^last: //p')
     if [ -z "$at" ]; then git fetch -q origin "claude/role-$id" 2>/dev/null && at=$(git log -1 --format=%ct FETCH_HEAD); fi   # no record yet: its last commit
     since=$(git show "origin/claude/step2-video-inbox:roles/$id.md" | sed -n 's/^state: working since //p')   # a session just opened did not stall

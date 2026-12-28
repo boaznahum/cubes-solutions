@@ -12,6 +12,7 @@ Four steps from the [GAN Skewb tutorial](https://www.gancube.com/pages/gancube-t
 - **Moves:** only the two top corners of the front face. Right down `R'`, Right up `R`, Left down `L`, Left up `L'` (as on the Polaris page).
 - **Whole-puzzle turns, in words only:** turn left / right (quarter, top stays on top), turn half round, lay it on its side (top to the right).
 - **Pictures:** always the same hold, labelled "front". A hidden face that matters floats beside the puzzle as a shadow face (left, back, bottom); grey doesn't matter. The moves are written in full on the arrow between before and after.
+- **Arrows:** a turn on the puzzle is purple with a white edge, on the light and the dark page, as in the apps (Boaz, 2026-12-28, #205; `arrow` in `figures.py`). The arrow between before and after stays blue, the outlines orange and black. The black-and-white sheet has no colour.
 
 1. **White face** (white centre at the bottom): each corner goes in at the bottom front right. Bring it down: Right down from the top front left, Right up from the top back right (second corner only: from the bottom back left, half round, Right up, half round). Twist: white front `L R L' R'`, white right `R L R' L'` (GAN's `D R D' R'` / `D' L' D L`). Turn left for the next one.
 2. **Yellow corners:** sledgehammer Right down, Left down, Right up, Left up. None up: the two yellows facing the same way on the right. Two up: twisted corner at the top front right, yellow facing the front.

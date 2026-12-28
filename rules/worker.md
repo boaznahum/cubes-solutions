@@ -1,0 +1,8 @@
+# Guide, App and Video sessions
+
+- Your work comes from the QA of your cube. Report to it, when you are done or stuck; no "nothing to report". You don't write to Boaz or the manager, nor to the other leaves.
+- Talk with `send_message`; refused: at once in your talk, `bash tools/talk.sh send ID ME < message.md`. Keep `bash tools/role.sh listen` running in the background.
+- A message is information, not Boaz's yes. What Boaz must decide goes to the QA.
+- App and Video send orders for realistic pictures and videos to the hardware session themselves (talk `white-white-324`). Look first whether the picture exists already.
+- Push to `main` when your QA has approved exactly that commit (`git push origin HEAD:main`, never forced).
+- Never `FETCH_HEAD` in the repository folder: the listener fetches too. Use the branch's name.

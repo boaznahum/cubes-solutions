@@ -425,6 +425,9 @@ function free() { paused = false; release(); }
 let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};                                                       // the menu is open: Pause, and it goes on after it, but not when the reader had pressed Pause before. left: they went to the guide, so it stays on Pause
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
+/** The outline that a sentence names flashes until the sentence is over: pink for a piece, cyan for its place (#202). t is the English sentence in Hebrew too: the words are translated only when they are shown or spoken. */
+const namedIn = t => ({ pink: 'orange', cyan: 'cyan' })[/highlighted in (pink|cyan)/.exec(t)?.[1]] || null;
+
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false, seen = true) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step; seen = false: the next turn begins at once, so the cube before it is not drawn, nobody would see it (the same while >> runs)
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
@@ -432,6 +435,7 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
   const speak = async t => { while (true) { await gate; if (!on()) return false; if (leaving) return true; if (rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } const h = holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === holds && !rush && !leaving) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !rush && !leaving; t += 50 * tempo()) { await gate; if (!on()) return false; await pause(50); } await gate; return on(); };
+  const flashing = async (text, marks, saying) => { const colour = namedIn(text); if (!colour || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; saying.then(() => { over = true; }); return drawing.flash(cube, marks, colour, () => over || leaving || rush, () => paused); };
   let cube = s.cube.copy().turn(s.turn.slice(0, done).join(' ')), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); pauseIs('Pause'); turnOf(false);
@@ -441,12 +445,13 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
-      const [said, there] = await Promise.all([speak(a.say), wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)))]);
+      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else if (typeof a === 'string' || a.say) {
-      if (a.arrows) drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow);      // nobody waits for them; they stay until the first turn
-      if (!(await speak(a.say || a))) return;
+      const t = a.say || a, grown = a.arrows && drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow), saying = speak(t);      // nobody waits for the arrows; they stay until the first turn
+      if (drawn.some(m => m.colour === namedIn(t))) { await grown; if (!on() || !(await flashing(t, drawn, saying))) return; }      // the outline that it names is there already
+      if (!(await saying)) return;
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
     if (!a.move) continue;

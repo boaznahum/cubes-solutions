@@ -1,9 +1,12 @@
 // The solve in parts: {cube, way, open, cut}. A new part begins where the reader changed the way; `cut` steps before it stay. Without a page: the tests use it too.
-import { step as move } from './cube.js';
+import { solved, step as move } from './cube.js';
 import { alike, packed, unpacked } from './pack.js';
+import { LESSONS, lesson } from './lesson.js';
 import { script } from './script.js';
 export const first = (cube, way, cut = 0) => ({ cube: packed(cube), way, open: null, cut });
-export const made = (parts, from) => parts.reduce((l, p) => [...l.slice(0, p.cut), ...script(unpacked(p.cube), p.way, { from, open: p.open })], []);
+export const made = (parts, from) => LESSONS[from] ? lesson(from) : parts.reduce((l, p) => [...l.slice(0, p.cut), ...script(unpacked(p.cube), p.way, { from, open: p.open })], []);
+/** The one part of a lesson (lesson.js): its name stands in the place of where a cube came from. */
+export const lessonPart = way => first(solved(), way);
 /** The first step of the corner or the case that step `at` belongs to. Rounds are counted in each part. */
 const begins = (parts, steps, at) => { const { cut } = parts.filter(p => p.cut <= at).pop(); let i = at; while (i > cut && steps[i - 1].round === steps[at].round) i--; return i; };
 /** Does a sub-step begin at step i? One corner, the opening or the ending of a step: its words, its turns of the whole puzzle, its moves and its last words (issue 83). */

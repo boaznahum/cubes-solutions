@@ -502,10 +502,9 @@ def notation_fig():
             a1[other] = 1.7 * d
             (x0, y0), (x1, y1) = proj(a0, ox, oy, s), proj(a1, ox, oy, s)
             ang = math.atan2(y1 - y0, x1 - x0)
-            f.p.append(f'<path d="M{x0:.1f},{y0:.1f} L{x1 - 6*math.cos(ang):.1f},{y1 - 6*math.sin(ang):.1f}" '
-                       f'stroke="#1f1f1c" stroke-width="3" stroke-linecap="round"/>'
-                       f'<path d="M{x1:.1f},{y1:.1f} L{x1 + 9*math.cos(ang+2.6):.1f},{y1 + 9*math.sin(ang+2.6):.1f} '
-                       f'L{x1 + 9*math.cos(ang-2.6):.1f},{y1 + 9*math.sin(ang-2.6):.1f} Z" fill="#1f1f1c"/>')
+            move_arrow(f, f"M{x0:.1f},{y0:.1f} L{x1 - 6*math.cos(ang):.1f},{y1 - 6*math.sin(ang):.1f}",
+                       [f"M{x1:.1f},{y1:.1f} L{x1 + 9*math.cos(ang+2.6):.1f},{y1 + 9*math.sin(ang+2.6):.1f} "
+                        f"L{x1 + 9*math.cos(ang-2.6):.1f},{y1 + 9*math.sin(ang-2.6):.1f} Z"], 3)
             break
     f.save("notation.svg")
 
@@ -743,6 +742,20 @@ def topfold(f, st, ox, oy, keep, hot=(), c=19, g=4):
     return centre
 
 
+PURPLE, EDGE = "#8f35e6", "#ffffff"   # every movement arrow, as in the apps; the outlines keep the other colours
+
+
+def move_arrow(f, d, heads, w=4.2):
+    """A movement arrow: purple with a white edge (Boaz, 2026-12-28). d: the path of its line, which ends inside the
+    head; heads: the paths of its heads. The arrow between a cube before and after is Fig.arrow, and stays blue."""
+    f.p.append(f'<path d="{d}" fill="none" stroke="{EDGE}" stroke-width="{w + 3.4:.1f}" stroke-linecap="round"/>')
+    for h in heads:
+        f.p.append(f'<path d="{h}" fill="{EDGE}" stroke="{EDGE}" stroke-width="3.4" stroke-linejoin="round"/>')
+    f.p.append(f'<path d="{d}" fill="none" stroke="{PURPLE}" stroke-width="{w}" stroke-linecap="round"/>')
+    for h in heads:
+        f.p.append(f'<path d="{h}" fill="{PURPLE}"/>')
+
+
 def swap_arrow(f, a, b, bend):
     """A two-headed arrow from point a to point b, bowed by `bend` (px, to the left of a->b)."""
     (x0, y0), (x1, y1) = a, b
@@ -750,13 +763,13 @@ def swap_arrow(f, a, b, bend):
     dx, dy = x1 - x0, y1 - y0
     ln = math.hypot(dx, dy)
     cx, cy = mx - dy / ln * bend, my + dx / ln * bend
-    f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {x1:.1f},{y1:.1f}" class="arrow" '
-               f'stroke-width="4.5" stroke-linecap="round"/>')
+    heads = []
     for (px, py), (qx, qy) in (((x0, y0), (cx, cy)), ((x1, y1), (cx, cy))):
         ang = math.atan2(py - qy, px - qx)
-        f.p.append(f'<path d="M{px + 4*math.cos(ang):.1f},{py + 4*math.sin(ang):.1f} '
-                   f'L{px + 14*math.cos(ang + 2.55):.1f},{py + 14*math.sin(ang + 2.55):.1f} '
-                   f'L{px + 14*math.cos(ang - 2.55):.1f},{py + 14*math.sin(ang - 2.55):.1f} Z" class="head"/>')
+        heads.append(f'M{px + 4*math.cos(ang):.1f},{py + 4*math.sin(ang):.1f} '
+                     f'L{px + 14*math.cos(ang + 2.55):.1f},{py + 14*math.sin(ang + 2.55):.1f} '
+                     f'L{px + 14*math.cos(ang - 2.55):.1f},{py + 14*math.sin(ang - 2.55):.1f} Z')
+    move_arrow(f, f"M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {x1:.1f},{y1:.1f}", heads, 4.5)
 
 
 STEP4_KEEP = FRAME | EDGE_TILE
@@ -937,21 +950,18 @@ def mirror_state(st):
     return tuple(out)
 
 
-def arrow3d(f, a, b, ox, oy, s, bend=0.0, dark=False):
-    """An orange arrow on the cube drawing from 3D point a to 3D point b (dark: a thinner dark one)."""
+def arrow3d(f, a, b, ox, oy, s, bend=0.0, thin=False):
+    """A purple arrow on the cube drawing from 3D point a to 3D point b (thin: a thinner one)."""
     (x0, y0), (x1, y1) = proj(a, ox, oy, s), proj(b, ox, oy, s)
     dx, dy = x1 - x0, y1 - y0
     ln = math.hypot(dx, dy)
     cx, cy = (x0 + x1) / 2 - dy / ln * bend, (y0 + y1) / 2 + dx / ln * bend
     ang = math.atan2(y1 - cy, x1 - cx)
     ex, ey = x1 - 9 * math.cos(ang), y1 - 9 * math.sin(ang)
-    hl, head = (14, "ink") if dark else (17, "thead")
-    for cls, wd in ((("halo", 5.5), ("hot", 2.6)) if dark else (("ln", 7.5), ("track", 4.2))):
-        f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {ex:.1f},{ey:.1f}" class="{cls}" fill="none" '
-                   f'stroke-width="{wd}" stroke-linecap="round"/>')
-    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - hl*math.cos(ang - 0.5):.1f},{y1 - hl*math.sin(ang - 0.5):.1f} '
-               f'L{x1 - hl*math.cos(ang + 0.5):.1f},{y1 - hl*math.sin(ang + 0.5):.1f} Z" class="{head}" '
-               f'stroke="#1f1f1c" stroke-width="1.2"/>')
+    hl = 14 if thin else 17
+    move_arrow(f, f"M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {ex:.1f},{ey:.1f}",
+               [f"M{x1:.1f},{y1:.1f} L{x1 - hl*math.cos(ang - 0.5):.1f},{y1 - hl*math.sin(ang - 0.5):.1f} "
+                f"L{x1 - hl*math.cos(ang + 0.5):.1f},{y1 - hl*math.sin(ang + 0.5):.1f} Z"], 2.6 if thin else 4.2)
 
 
 def face_pt(p, n):
@@ -1125,17 +1135,14 @@ STEP5A_TITLE = {"x-row4-R": "X-centre: front, row 4, right", "x-row4-L": "X-cent
                 "t-white": "T-centre: on white, front"}
 
 
-def curve_arrow(f, x0, y0, x1, y1, cx, cy, dark=False):
-    """The orange arrow of arrow3d, in picture coordinates, through control point (cx, cy)."""
+def curve_arrow(f, x0, y0, x1, y1, cx, cy, thin=False):
+    """The arrow of arrow3d, in picture coordinates, through control point (cx, cy)."""
     ang = math.atan2(y1 - cy, x1 - cx)
     ex, ey = x1 - 9 * math.cos(ang), y1 - 9 * math.sin(ang)
-    hl, head = (14, "ink") if dark else (17, "thead")
-    for cls, wd in ((("halo", 5.5), ("hot", 2.6)) if dark else (("ln", 7.5), ("track", 4.2))):
-        f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {ex:.1f},{ey:.1f}" class="{cls}" fill="none" '
-                   f'stroke-width="{wd}" stroke-linecap="round"/>')
-    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - hl*math.cos(ang - 0.5):.1f},{y1 - hl*math.sin(ang - 0.5):.1f} '
-               f'L{x1 - hl*math.cos(ang + 0.5):.1f},{y1 - hl*math.sin(ang + 0.5):.1f} Z" class="{head}" '
-               f'stroke="#1f1f1c" stroke-width="1.2"/>')
+    hl = 14 if thin else 17
+    move_arrow(f, f"M{x0:.1f},{y0:.1f} Q{cx:.1f},{cy:.1f} {ex:.1f},{ey:.1f}",
+               [f"M{x1:.1f},{y1:.1f} L{x1 - hl*math.cos(ang - 0.5):.1f},{y1 - hl*math.sin(ang - 0.5):.1f} "
+                f"L{x1 - hl*math.cos(ang + 0.5):.1f},{y1 - hl*math.sin(ang + 0.5):.1f} Z"], 2.6 if thin else 4.2)
 
 
 def s5a_fig(name, case, label, cheat=False):
@@ -1246,7 +1253,7 @@ S5C_TITLE = {"A": "Left edge, front half; white on top: forwards",
              "S'": "Back right; white on top: forwards", "S'2": "Front right; white on the side: backwards"}
 
 
-def flat_arrow(f, p0, p1, cen, face, s, dark=False):
+def flat_arrow(f, p0, p1, cen, face, s, thin=False):
     """An arrow between two stickers on the drawing, bent away from the circle's middle; a short one
     (neighbouring stickers at a corner) loops out past the corner. Ends stop short of the stickers."""
     (x0, y0), (x1, y1) = p0, p1
@@ -1265,14 +1272,11 @@ def flat_arrow(f, p0, p1, cen, face, s, dark=False):
     x0, y0 = towards(x0, y0, 0.45 * s)
     x1, y1 = towards(x1, y1, 0.45 * s)
     ang = math.atan2(y1 - qy, x1 - qx)
-    hl = 12 if dark else 15
+    hl = 12 if thin else 15
     ex, ey = x1 - 0.6 * hl * math.cos(ang), y1 - 0.6 * hl * math.sin(ang)
-    for cls, wd in ((("halo", 5.5), ("hot", 2.4)) if dark else (("ln", 7.5), ("track", 4.2))):
-        f.p.append(f'<path d="M{x0:.1f},{y0:.1f} Q{qx:.1f},{qy:.1f} {ex:.1f},{ey:.1f}" class="{cls}" fill="none" '
-                   f'stroke-width="{wd}" stroke-linecap="round"/>')
-    f.p.append(f'<path d="M{x1:.1f},{y1:.1f} L{x1 - hl*math.cos(ang - 0.5):.1f},{y1 - hl*math.sin(ang - 0.5):.1f} '
-               f'L{x1 - hl*math.cos(ang + 0.5):.1f},{y1 - hl*math.sin(ang + 0.5):.1f} Z" '
-               f'class="{"ink" if dark else "thead"}" stroke="#1f1f1c" stroke-width="1.2"/>')
+    move_arrow(f, f"M{x0:.1f},{y0:.1f} Q{qx:.1f},{qy:.1f} {ex:.1f},{ey:.1f}",
+               [f"M{x1:.1f},{y1:.1f} L{x1 - hl*math.cos(ang - 0.5):.1f},{y1 - hl*math.sin(ang - 0.5):.1f} "
+                f"L{x1 - hl*math.cos(ang + 0.5):.1f},{y1 - hl*math.sin(ang + 0.5):.1f} Z"], 2.4 if thin else 4.2)
 
 
 def s5c_lines(setup, seq, times):
@@ -1298,14 +1302,14 @@ def s5c_fig(fname, name, setup, seq, times, src, tgt, label, base):
     oy = top + 5.3 * s
     cube(f, before, lx, oy, s, hot=diff - {ps}, track=(ps,), show=show)
     cube(f, after, rx, oy, s2, hot=diff - {pt}, track=(pt,), show=show)
-    # the whole circle: the tracked half's arrow orange, the other two dark (Boaz: show the pattern)
+    # the whole circle: the tracked half's arrow thick, the other two thin (Boaz: show the pattern)
     cyc = M._slot_cycle(moves, M.run(M.invert(moves), base))
     pos = {k: proj(face_pt(M.SLOT5C[k], (0, 1, 0)), lx, oy, s) for k in cyc}
     cx = sum(v[0] for v in pos.values()) / 3
     cy = sum(v[1] for v in pos.values()) / 3
     fx, fy = proj((0, 2.5, 0), lx, oy, s)                 # the middle of the top face
     for a, b in sorted(cyc.items(), key=lambda kv: kv[0] == src):
-        flat_arrow(f, pos[a], pos[b], (cx, cy), (fx, fy), s, dark=(a != src))
+        flat_arrow(f, pos[a], pos[b], (cx, cy), (fx, fy), s, thin=(a != src))
     lines = s5c_lines(setup, seq, times)
     mx = (lx + 4.4 * s + rx - 4.4 * s2) / 2
     y = oy - 10 * (len(lines) - 1)
@@ -1337,7 +1341,7 @@ def s5c_parity_fig(fname, label):
     cube(f, before, xs[0], oy, s, track=(a, b), show=show)
     cube(f, mid, xs[1], oy, s, hot=side, show=show)
     cube(f, S5B, xs[2], oy, s, show=show)
-    arrow3d(f, (1.6, 1, 2.5), (-1.4, 1, 2.5), xs[1], oy, s, -1.2 * s, dark=True)   # the row goes left, as U
+    arrow3d(f, (1.6, 1, 2.5), (-1.4, 1, 2.5), xs[1], oy, s, -1.2 * s, thin=True)   # the row goes left, as U
     for x0, x1, lines in ((xs[0], xs[1], ["u"]), (xs[1], xs[2], ["6a again,", "then 6b"])):
         mx = (x0 + x1) / 2
         y = oy - 18 - 9 * (len(lines) - 1)
@@ -1367,7 +1371,7 @@ def s5d_fig(fname, case, label):
     oy = top + 5.3 * s
     cube(f, before, lx, oy, s, hot=diff - {ps}, track=(ps,))
     cube(f, after, rx, oy, s2, hot=diff - {pt}, track=(pt,))
-    # the circle: the dropped piece orange, the other two dark
+    # the circle: the dropped piece's arrow thick, the other two thin
     lb, ls = M.where(before), M.where(after)
     inv = {v: k for k, v in lb.items()}
     def norm(p):
@@ -1378,7 +1382,7 @@ def s5d_fig(fname, case, label):
     fx, fy = proj((0, 2.5, 0), lx, oy, s)
     for a in sorted(diff, key=lambda p: p == ps):
         b = ls[inv[a]]
-        flat_arrow(f, pos[a], pos[b], (cx, cy), (fx, fy), s, dark=(a != ps))
+        flat_arrow(f, pos[a], pos[b], (cx, cy), (fx, fy), s, thin=(a != ps))
     mv = seq.split()
     lines = [" ".join(mv[:4]), " ".join(mv[4:])]
     mx = (lx + 4.4 * s + rx - 4.4 * s2) / 2
@@ -1470,7 +1474,7 @@ def list_fig(num, cid, moves, make):
     faces = {r[0][0] for r in red} | {w[0] for w in front} | {src[0][0]} | {w[0] for w in back}
     only = tuple(n for n, c in (("left", "L"), ("back", "B"), ("bottom", "D")) if c in faces)
     f = Fig(0, 0, f"Case {num}{' mirror' if mirror else ''}. Orange outline: the tile. {'Cyan outline: the free slot. ' * bool(front)}"
-                  f"{'Purple outline: the slot that the moves empty, and where a tile from it would lie after. ' * bool(lost)}{'Red outlines: another long tile there blocks the moves. ' * bool(red)}{moves}. After.")
+                  f"{('Purple outline: the tile that comes down. ' if there else 'Purple outline: the slot that the moves empty, and where a tile from it would lie after. ') * bool(lost)}{'Red outlines: another long tile there blocks the moves. ' * bool(red)}{moves}. After.")
     f.whole_marks = True
     old, SHADOW_D = SHADOW_D, 4.6
     at = lambda st: [tuple(M.where(st)[x] for x in tile)]  # noqa: E731  one outline round the long tile (Boaz, 2026-12-23: "B is beautiful")
@@ -1504,28 +1508,28 @@ def list_fig(num, cid, moves, make):
 STEP2X_LABELS = {
     "s2-yellow": "Seen from the front and right; the front is the left half, marked front. Before: a tile (orange "
                  "outline) lies flat on yellow in the left-of-centre column, its end at the back edge; the place under "
-                 "it in front holds a tile (orange outline); the place behind is empty. An orange arrow takes the top "
+                 "it in front holds a tile (orange outline); the place behind is empty. A purple arrow takes the top "
                  "tile into the front place. l. After: it stands there; the front tile lies flat on white under it.",
     "s2-blk-flat": "Seen from the front and right. Before: the place left of centre in front is empty; a tile (orange "
-                   "outline) lies flat on white under it, its end at the front edge. An orange arrow takes it to the "
+                   "outline) lies flat on white under it, its end at the front edge. A purple arrow takes it to the "
                    "right face. l Dw' l'. After: it stands in the right face's bottom two rows.",
     "s2-blk-lying": "Seen from the front and right. Before: a tile (orange outline) lies across row 4 of the front at "
-                    "the left edge; the right face's place next to the front is empty. An orange arrow takes it there. "
+                    "the left edge; the right face's place next to the front is empty. A purple arrow takes it there. "
                     "Lw' f Lw. After: it stands on the right face, next to the front.",
     "s2-blk-turn": "Seen from the front and right. Before: a tile (in colour) lies across row 4 of the front at the "
                    "right edge and blocks r; the front-left place is empty; under it a tile (orange outline) lies flat "
-                   "on white, its end at the front edge. An orange arrow takes it up. Fw2 r Fw2. After: it stands in "
+                   "on white, its end at the front edge. A purple arrow takes it up. Fw2 r Fw2. After: it stands in "
                    "the back place behind the front-right one (its top edge shows on top); the lying tile has not moved.",
     "s2-blk-flip": "Seen from the front and right. Before: a tile (in colour) lies across row 4 of the front at the "
                    "right edge and blocks r; a tile (orange outline) lies flat on yellow in the right-of-centre "
-                   "column, its end at the back edge. An orange arrow takes it to the left-of-centre column, end at "
+                   "column, its end at the back edge. A purple arrow takes it to the left-of-centre column, end at "
                    "the front edge. Fw2 r2 Fw2. After: it is there; the lying tile has not moved.",
     "s2-blk-stand": "Seen from the front and right. Before: the place right of centre in front is empty; a tile "
                     "(in colour) stands in the front's bottom two rows right under it; a tile (orange outline) lies "
-                    "across row 4 of the right face at the back. An orange arrow takes it into the place. Fw d' Fw'. "
+                    "across row 4 of the right face at the back. A purple arrow takes it into the place. Fw d' Fw'. "
                     "After: it stands in the place; the standing tile has moved to the left face.",
     "s2-blk-wide": "Seen from the front and right. Before: a tile (orange outline) lies across row 4 of the front at "
-                   "the left edge; the right face's place next to the front is empty. An orange arrow takes it there. "
+                   "the left edge; the right face's place next to the front is empty. A purple arrow takes it there. "
                    "Rw' Fw l Fw' Rw. After: it stands on the right face, next to the front.",
 }
 
@@ -1586,13 +1590,13 @@ def main():
         sd = "right" if side == "R" else "left"
         title = f"Place {sd} of centre: {short[(kind, side)]}"
         lab = (f"Seen from the front and right; the front is the left half. Before: the front's top two rows have an "
-               f"empty place {sd} of centre; the tile (orange outline) is {where2[(kind, side)]}. An orange arrow "
+               f"empty place {sd} of centre; the tile (orange outline) is {where2[(kind, side)]}. A purple arrow "
                f"takes it up. {seq}. After: the tile stands in the empty place.")
         case_fig(nm + ".svg", kind, side, title, lab)
         case_fig("cheat-" + nm + ".svg", kind, side, title, lab, cheat=True)
     for kind in M.STEP2_FIG_MAKE:
         phase1_fig(f"s2p1-{kind}.svg", kind, f"Step 2 phase 1, {P1_TITLE[kind].lower()}: before, the tile (orange "
-                   f"outline) and an orange arrow to its place; {M.STEP2_FIG_MAKE[kind][1]}; after, the tile up. "
+                   f"outline) and a purple arrow to its place; {M.STEP2_FIG_MAKE[kind][1]}; after, the tile up. "
                    f"Only the yellow layer and the tile are in colour.")
     for nm, lab in STEP2X_LABELS.items():
         step2x_fig(nm, lab)
@@ -1600,7 +1604,7 @@ def main():
                  "Seen from the front and right, with the bottom (white) drawn below, top tipped away. Before: the "
                  "empty place is left of centre in the front's top two rows; one tile (orange outline) stands in the "
                  "front's bottom two rows, right of centre; another lies flat on white across the left edge, next to "
-                 "the front row; it blocks the l turns. An orange arrow takes the standing tile up. Dw2 l Dw l. "
+                 "the front row; it blocks the l turns. A purple arrow takes the standing tile up. Dw2 l Dw l. "
                  "After: that tile stands in the place; at most one tile is still down (orange outline).")
     for num, _, _, algs in M.STEP2_LIST:          # step 2's cases (Boaz 2026-12-22)
         for cid, moves, make in algs:
@@ -1617,7 +1621,7 @@ def main():
               "t-white": "a yellow T-centre on white, nearest the front (bottom square below); it goes to the top spot next to the front edge"}
     for case in M.STEP5A:
         lab = (f"Seen from the front and right; the front is the left half. Before: {where5[case[0]]}, which is not "
-               f"yellow (grey). Orange arrow. {case[4]}. After: that top spot is yellow.")
+               f"yellow (grey). Purple arrow. {case[4]}. After: that top spot is yellow.")
         s5a_fig(f"s5a-{case[0]}.svg", case, lab)
         if case[0] not in STEP5A_SETUP:     # the sheet gives the front turn in words
             s5a_fig(f"cheat-s5a-{case[0]}.svg", case, lab, cheat=True)
@@ -1632,7 +1636,7 @@ def main():
                  "left": "in the top edge in front, right half: blue on the front, the left face's colour on top; "
                          "it goes to the upper half of the front-left edge"}[case[0]]
         lab = (f"The cube turned over (yellow at the bottom, white on top), seen from the front and right; the "
-               f"front is the left half. Before: an edge half with no white {where} (orange arrow). {case[3]}. "
+               f"front is the left half. Before: an edge half with no white {where} (purple arrow). {case[3]}. "
                f"After: it is home.")
         s5b_fig(f"s5b-{case[0]}.svg", case, lab)
     goal_new("goal5c1.svg", S5B, STEP5B_SHOW | {p for p in WHITE_HALVES if abs(p[2]) == 2},
@@ -1645,12 +1649,12 @@ def main():
     for name, seq, times, src, tgt in M.STEP5C:
         lab = (f"The cube held as in 6a (white on top), seen from the front and right; the front is the left half. "
                f"Before: a half of the front edge in the {SIDE_NAME[src]}, white "
-               f"{'on top' if times == 1 else 'on the side'}; an orange arrow takes it to the {SIDE_NAME[tgt]}. "
+               f"{'on top' if times == 1 else 'on the side'}; a purple arrow takes it to the {SIDE_NAME[tgt]}. "
                f"{M.step5c_moves(seq, times)}. After: it is home.")
         s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, "", seq, times, src, tgt, lab, S5B)
     s5c_parity_fig("s5c-parity.svg", "The cube held as in 6b (white on top), three pictures. First: the 4 white edges "
                    "done except two halves of the front edge, swapped (orange outline). u turns only the layer next to "
-                   "U (dark arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b "
+                   "U (purple arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b "
                    "again, by their recipes: everything solved, nothing swapped.")
     S5C2 = M.run("y", S5B)
     goal_new("goal5c2.svg", S5C2, STEP5C_SHOW, "Goal of part 2 of step 6b, the cube turned with y: the last two white edges, "
@@ -1662,7 +1666,7 @@ def main():
         lab = (f"Part 2, the cube turned so the last two white edges are in front and behind; seen from the front "
                f"and right. Before: the half for the {SIDE_NAME[tgt]} is in the {SIDE_NAME[src]}, white "
                f"{'on top' if times == 1 else 'on the side'}; the {'right' if tgt == 'FR' else 'left'} half of the "
-               f"back edge is home. Orange arrow. {M.step5c_moves(seq, times, setup)}. After: it is home.")
+               f"back edge is home. Purple arrow. {M.step5c_moves(seq, times, setup)}. After: it is home.")
         s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, setup, seq, times, src, tgt, lab, S5C2)
     WHERE5D = {"F22": "row 2 of the front, left", "F24": "row 2 of the front, right", "F23": "row 2 of the front, middle",
                "F32": "row 3 of the front, left", "F34": "row 3 of the front, right",
@@ -1674,7 +1678,7 @@ def main():
         nm_, tgt, src, seq = case
         lab = (f"The cube held as in 6b (white on top), seen from the front and right; the front is the left half. "
                f"Before: a piece of the front's colour on top, in {WHERE5D[src]}; the spot in {WHERE5D[tgt]} has a wrong "
-               f"piece. Arrows: the top piece drops into the spot (orange), the wrong piece goes up to the top. {seq}. "
+               f"piece. Arrows: the top piece (orange outline) drops into the spot, the wrong piece goes up to the top. {seq}. "
                f"After: the spot has the front's colour.")
         s5d_fig(f"s5d-{nm_.replace(' ', '-')}.svg", case, lab)
     icon_fig()

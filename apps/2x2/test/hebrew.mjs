@@ -20,7 +20,7 @@ for (const t of all) {
   const points = /[\u05b0-\u05bc\u05c1\u05c2]/, said = spoken(h);
   if (/[A-Za-z0-9'"]/.test(said)) bad.add('spoken: ' + said);
   // the same colours in both languages; pink is the outline
-  const inEn = [...t.replace(/: pink\./, '').matchAll(/white|yellow|blue|red(?!s)|green|orange/gi)].map(m => m[0].toLowerCase()), HEB = { white: /לבנ|לבן/g, yellow: /צהוב/g, blue: /כחול/g, red: /אדומ|אדום/g, green: /ירוק/g, orange: /(?<!ב)כתומ|(?<!ב)כתום/g };
+  const inEn = [...t.matchAll(/white|yellow|blue|red(?!s)|green|orange/gi)].map(m => m[0].toLowerCase()), HEB = { white: /לבנ|לבן/g, yellow: /צהוב/g, blue: /כחול/g, red: /אדומ|אדום/g, green: /ירוק/g, orange: /(?<!ב)כתומ|(?<!ב)כתום/g };
   for (const [c, re] of Object.entries(HEB)) { const a = inEn.filter(x => x === c).length, b = (shown(h).match(re) || []).length; if (!!a !== !!b) bad.add(`other colours: ${t} -> ${shown(h)}`); }
   if (points.test(shown(h))) bad.add('the subtitle has points: ' + t);
   for (const w of h.match(/[\u0590-\u05ff]+/g) || []) if (w.length > 2 && !points.test(w)) bad.add(`no points: ${w} in ${t}`);

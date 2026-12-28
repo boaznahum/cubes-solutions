@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 208" role="img" aria-label="Seen from the front and right; the front is the left half. Before: a yellow T-centre in row 4 of the front, middle; it goes to the top spot next to the front edge, which is not yellow (grey). Orange arrow. D M' D' f D M D' f'. After: that top spot is yellow."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 208" role="img" aria-label="Seen from the front and right; the front is the left half. Before: a yellow T-centre in row 4 of the front, middle; it goes to the top spot next to the front edge, which is not yellow (grey). Purple arrow. D M' D' f D M D' f'. After: that top spot is yellow."><style>
 .thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .halo{stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -16,9 +16,10 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="349.2,154.4 357.5,159.2 357.5,149.6 349.2,144.8" class="hot" fill="none" stroke-width="2.6" stroke-linejoin="round"/>
 <polygon points="374.1,76.5 387.2,84.0 374.1,91.5 361.1,84.0" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="374.1,76.5 387.2,84.0 374.1,91.5 361.1,84.0" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
-<path d="M47.4,152.0 Q39.4,112.4 61.7,90.3" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M47.4,152.0 Q39.4,112.4 61.7,90.3" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M68.1,84.0 L63.3,100.3 L51.8,88.7 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M47.4,152.0 Q39.4,112.4 61.7,90.3" fill="none" stroke="#ffffff" stroke-width="7.6" stroke-linecap="round"/>
+<path d="M68.1,84.0 L63.3,100.3 L51.8,88.7 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M47.4,152.0 Q39.4,112.4 61.7,90.3" fill="none" stroke="#8f35e6" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M68.1,84.0 L63.3,100.3 L51.8,88.7 Z" fill="#8f35e6"/>
 <text x="235" y="94" font-size="16" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">D M' D' f</text>
 <text x="235" y="115" font-size="16" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">D M D' f'</text>
 <path d="M185.0,126 L273.0,126" class="arrow" stroke-width="5"/><path d="M285.0,126 L269.0,116 L269.0,136 Z" class="head"/></svg>

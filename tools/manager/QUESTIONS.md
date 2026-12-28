@@ -19,7 +19,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-**[3x3 app] The review, part 3** (next, when you say "next"): 3. Six photos: #57, #60, #55, #62, #65, #69, #107, #7, #6. 4. Guided, with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79. Boaz, 07:45 UTC, on "My cubes": Back belongs at the top, all apps: #204, sent to the QAs. "good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134.
+**[3x3 app] The review, part 3** (asked 28 December in the manager chat, after "Next pending"; no answer yet). App https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/ . Prepare: a solved cube, R2 U2; three sides photographed at the window, three under a lamp. A: "Add photos", all six: a line at the bottom "Reading photo 3 of 6…", then "Analyzing your cube…" (#62, #65). B: colors read right despite two lights (#107). C: "Which one is your cube?" (maybe the yellow and blue layout) shows yours, or goes straight to it (#60, #55, #57). D: "Back", then "Go on" (#69). E: "Is this your cube?", a wrong color on a small square: orange frame, "Yes, start" gone, back when put right (#6). F: Android, "Take a photo" opens the camera (#7). Boaz answers "all good" or the letters. "Good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134. Still after it: 4. Guided with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79.
 
 Answered: (3x3 app review, part 2, 28 December, 07:55 UTC: "All work": 3x3 ticked on #188, #50, #42; #186 closed.)
 Answered: (3x3 app review, part 1, the first screen, 28 December, 06:05 UTC: "Okay, cool. All.": #39, #90, #97, #127, #135 ticked for the 3x3, #5 closed.)
@@ -38,7 +38,7 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 **Batch of three, answered** (28 December, 05:43 UTC: "yes for all, but"): Polaris sign yes (to the Polaris QA), 2x2 part 3 yes (to the 2x2 QA); items 2 and 4 below are done.
 
-**[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Still to do, after the Skewb and bandaged 5x5 are finished:** the arrows of all other guides, purple.
+**[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
 
@@ -46,14 +46,29 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 1c. *Notification.* **[Polaris app]** (28 December, 07:34 UTC) #203 was there too; 1.1 is live.
 1d. *Notification.* **[All apps]** (#156, 28 December, 08:38 UTC) The pink outline with white edges is live in all five apps, and #201, #180, #162 too. To look at, any time: the outline on an orange square. Nobody has listened to the new voice clips.
 1e. *Notification.* **[Skewb app]** (28 December, 09:24 UTC) Finished: 1.17 is live, ready for your review (the goal for today). Not tried on a real phone. The flashing outline is English only.
+1f. *Notification.* **[All cubes]** (28 December, 14:55 UTC) Live: purple arrows in the 3x3, 2x2, Skewb, bandaged and Polaris guides; the outline flashes in Hebrew; Polaris app 1.6 has all three steps from the first screen. Its voice is being recorded (1.7).
 2. *Answer.* **[2x2 videos]** (#167, #197, 28 December, 06:06 UTC) The new part 3 (simpler Step 2, 5:18, English) is ready; parts 1, 2 and 4 are unchanged. Nobody has heard the new voice from start to end. Question: are the four films good for YouTube? Links: page "Cube sessions", button "Videos" (2x2). Nothing goes to YouTube without Boaz.
 1a. *Notification.* **[Polaris app]** (#154, 28 December, 06:49 UTC) 1.0 is live, without "Under construction"; the QA writes again only if its long tests fail.
 1. *Notification.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
-3. *Question.* **[Polaris]** (small, 06:49 UTC) Two yes or no: (a) may search engines list the Polaris app (take "noindex" off)? (b) may "Under construction" go from the Polaris guide in the list of guides too? Answers go to the Polaris QA.
-3b. *Question.* **[All apps]** (small, #204, 07:48 UTC) "Choose a cube" has its Back below the list too: move it to the top as well? Yes or no, to every QA with #204.
-3c. *Question.* **[All apps]** (small, #202, 28 December, 09:39 UTC) In Hebrew, should the outline flash too? The 3x3 flashes in Hebrew, the Skewb stands still. Yes (flash) or no (still), the same for every app; to every QA with #202.
+Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Polaris guide in the list of guides; passed to the Polaris QA.)
+
+Answered: (Polaris app and search engines, 28 December, 13:12 UTC: "Of course, yes": "noindex" off; passed to the Polaris QA.)
+Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list.)
+Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
 5. *Question.* **[3x3 videos]** (#110, 17:02 UTC) All English videos are drawn again with Boaz's GAN: the full one, 25:19, and parts 1 to 7. Is the full video good for YouTube, or what should change? No hurry. The QA checked all parts in pictures (the voice is the same as before); nobody looked at the full video itself, only its parts, and nobody listened again. A shadow that flashed in part 3 is repaired. The Hebrew ones still show the old cube. Links: page "Cube sessions", button "Videos".
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
+7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong.
+
+Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
+
+8. *Task, stops a session.* **[Cube infra]** (28 December, 13:19 UTC) The purple arrows of the five guides with no team are ready, not live: its push to main was blocked. In the chat https://claude.ai/code/session_01YRgLpchxF7NCEkxpKV3vPN type:
+   ```
+   You may push your purple arrows work to main now.
+   ```
+
+Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the Polaris voice", up to $1.50; passed to the Polaris QA.)
+
+9. *Question.* **[Polaris guide]** (28 December, 14:57 UTC) Some older photos in `tools/polaris-cube/photos` (public) show a hand, and the drawing tools need them; one comparison sheet with the hand is also in the git history. 1) Keep them as they are, or 2) crop or remove the hand (the history stays unless Boaz wants it rewritten)? Answer to the Polaris QA.
 
 ## Long-term tasks (not in the queue, not in the last line)
 
