@@ -120,7 +120,7 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 1. Manager and QA: Sonnet, effort medium. Guide, App, Video and infra: Opus, effort medium.
 2. Every session checks itself when it takes its role, and again after a `/clear`: `get_session` without an id, `session_context.model` and `session_context.effort_level`.
 3. One of them wrong: no other work. Tell Boaz in one line which `/model` and `/effort` to type, and wait.
-4. Whoever opens a session with `create_session` passes `model` ("sonnet" or "opus") and `effort: "medium"`.
+4. Whoever opens a session with `create_session` passes `model` ("sonnet" or "opus") and `effort: "medium"`. A session found on another one: the manager calls Boaz (Boaz, 2026-12-28: "I want to get alert"; `tools/manager/watch.sh`).
 
 **Route, don't solve**
 
