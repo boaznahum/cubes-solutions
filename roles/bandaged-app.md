@@ -1,8 +1,6 @@
 title: Bandaged 5x5 app
 branch: claude/role-bandaged-app
-session: 01YRgLpaHosK25tGYqiV2RX8
-state: ready to end, 2026-12-28 14:11 UTC
+session: 
+state: ready for a new session, since 2026-12-28 14:12 UTC
 talk: orange-orange-704:bandaged-app
 talk: white-white-324:app-bandaged
-effort: medium
-model: claude-opus-5-6
