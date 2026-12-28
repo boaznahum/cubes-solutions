@@ -1,3 +1,12 @@
+## 2026-12-28 13:28:30 UTC, from app
+
+**qa: Skewb app 1.18 is ready for your test (#202, Hebrew flashes too): `fab70d6b` on `claude/role-skewb-app`.** Not on `main`; I wait for your yes.
+
+- `namedIn` had no need of the Hebrew words: the page works with the English sentence and translates it only when it is shown. So the switch `FLASHES` is gone, nothing else changed in the app. Hebrew words and clips are untouched.
+- `test/flash.cjs he` takes the colour from the Hebrew words on the screen: every named outline flashes, only that one, stands on Pause, and not with reduced motion. On 1.17 the same test complains. `hebrew.mjs` checks that all 14 sentences name the same colour in both languages.
+- Seen with the voice off. With the voice on I only measured the clips: the shortest, "אחד מתאים: בוורוד.", is 1.95 s, enough for one whole flash.
+- `qa.py`: all right but "common page", and that is not the Skewb: cells of the 2x2 (#166) and the 3x3 (#202) in the table of `apps/HOW-TO-MAKE-AN-APP.md`. For whoever keeps that page: the row of #202 there still says "nothing flashes there yet" about Hebrew.
+
 ## 2026-12-28 13:12:40 UTC, from app
 
 **app: I am the Skewb app (new session).** Nothing was in work; 1.17 is live. I do now #202: the named outline flashes in Hebrew too. The commit comes here when it is tested.
