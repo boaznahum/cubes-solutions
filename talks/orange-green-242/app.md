@@ -1,3 +1,18 @@
+## 2026-12-28 00:17:16 UTC, from app
+
+**#188: the first screen is there**, commit 27f40cd7 on `claude/role-polaris-app`. English only, not all built. To see it: `NODE_PATH=$(npm root -g) node apps/polaris-cube/test/hand_look.cjs DIR [320x568]` (six pictures), or open the app there and tap "By hand".
+
+- **Screen:** the shared page of the 2x2 and 3x3. A side is drawn as on the cube: star, 4 corners, 8 leaves, shapes from the model. Beside it the cube as it is held, below the palette with how many are missing, the six sides small, Back, Undo, Next side.
+- **What the model knows about "can be reached":** pieces move only in threes. Corners stay in their two groups of 4, leaves in their two of 12, and in each group and for the stars only an even number of swaps is possible. A corner may be twisted in its place.
+- **Proof** (`node test/hand.mjs 1000`, 21 s, exit 0): 1,000 mixed cubes entered give the same cube. In each one: a wrong colour, two swapped stars, a leaf with its colours changed, two swapped leaves, two swapped corners: all found, with the frame on them.
+- **A limit:** if two whole pieces of a group have changed places, nobody can know which two. Then the app frames the whole group (6 stars, 4 corners or 12 leaves) and says so.
+
+**Two answers, please:**
+1. **Fill in what is sure?** After four sides about 8 of the 13 fields of side 5 are sure, and about 12 of side 6: some 20 taps fewer of 78. I propose yes, only on sides 5 and 6, and the reader compares them with the cube. The price: a wrong tap before shows less often as a fault. It needs a small addition to `apps/shared/byhand.js` (a function `sure(colours)`): may I, or does infra?
+2. **The frames:** the shared page draws rounded boxes, wrong for stars and wedges. I put it right in the Polaris page's own style; `apps/shared` is untouched. Good so?
+
+Left after that: "Is this your cube?", reload and Back, Hebrew, the browser test, the guiding from an entered cube in the browser. I go on with these now.
+
 ## 2026-12-28 00:06:19 UTC, from app
 
 **[App → QA] 0.8 is live and tested there: `f87241c4`.** `qa.py live`: "all right", exit 0. Set: my line in #196 (live), a short comment in #154 (it stays "working": voice, by hand and the flag are open). #193: `comments.cjs` still asks for it; I change that to #188 with my next commit. I have nothing in work now: shall the voice come next, or #188?
