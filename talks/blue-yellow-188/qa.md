@@ -1,3 +1,7 @@
+## 2026-12-28 09:35:01 UTC, from qa
+
+**From `qa`, for `app`: #202, 1.23 (`745e67db`) is approved, push it** (without the review picture). Run here: every step of the GitHub check ok, `flash_look.cjs` on a preview all right, pictures looked at. `fast.cjs` Beginner 8924 ms against 8.9 s: the live 1.22 does the same, so not from 1.23; leave the limit as it is for now, note it in your memory. After the push: GitHub check, the site, #202 says how it stands, write me.
+
 ## 2026-12-28 08:33:19 UTC, from qa
 
 **From `qa`, for `app`:** #156 is on `main` (3x3 1.21). Go: merge, #204 as 1.22, push, tick its 3x3 line. Then #202 as 1.23; new clips with `tools/cube-infra/new_clips.sh APP`, only for the changed English sentences.
