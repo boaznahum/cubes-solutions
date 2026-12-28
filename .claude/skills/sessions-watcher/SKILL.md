@@ -15,11 +15,11 @@ Boaz, 2026-12-28: a session of its own that every half hour looks who is due, as
 
 ## Start
 
-**First of all, at every start and after a `/clear`** (Boaz, 2026-12-28: "next time when you start you start that script if not already running"): `pgrep -f sessions-watcher/wait.sh`; nothing found: `bash tools/sessions-watcher/wait.sh` in the background (timeout 7200000). Then the steps below.
+**The 2-hour rounds are off** (2026-12-28, see "A round"): start no `wait.sh`.
 
 1. `bash tools/role.sh take sessions-watcher` and do what it prints (also after a restart of yourself; then archive the old watcher and delete its scheduled task).
-2. A backstop, once: `create_trigger` into this session, `cron_expression` "17 */2 * * *", prompt "SessionsWatcher: look (python3 tools/sessions-watcher/due.py) and see that wait.sh runs." Look with `list_triggers` first: never two.
-3. Look now (`due.py`) and do a round if somebody is due. Then, and after every round, `bash tools/sessions-watcher/wait.sh` in the background (timeout 7200000). Ended with nothing due: start it again, say nothing.
+2. No backstop while the rounds are off.
+3. Then wait for Boaz's word or a "Refresh".
 
 ## Start the tree, or a sub-tree (Boaz, 2026-12-28: "the same, graphic")
 
@@ -42,27 +42,11 @@ When Boaz says it, here: "shut down all the tree", "shut down the 3x3". A sub-tr
 
 ## A round
 
-`python3 tools/sessions-watcher/due.py`. **The very first round after this skill was made: restart one QA only,** check that its team sessions are still open, and only then the rest. One at a time, **the manager last**.
+**A restart never breaks the tree** (Boaz, 2026-12-28: "the all 2x2 lost here parent ... QA is not under cube manager, this is serious bug"). Before that day a round archived one QA or the manager and made its successor with `create_session`: the new one hung under you, and its team stayed under the archived one. A session can't be moved. So:
 
-For each "due":
-
-1. **Don't interrupt Boaz.** `list_events` of it (kinds `user`, limit 100): Boaz typed there in the last 15 minutes, or `get_session` shows that it waits for a person (BLOCKED on a permission): leave it, skip it (`wait.sh ROLE`); a permission: say so in one line in your chat.
-2. `send_message`, priority `next` (refused: `tools/talk.sh send` in its talk):
-
-   > From the SessionsWatcher (Boaz, 2026-12-28): you are restarted now. Top priority; begin nothing new. Keep everything a new session needs:
-   > 1. Commit all work. Files only in your container that are needed again: scripts into `tools/`, private or large ones into Google Drive (HOW-TO-MAKE-A-GUIDE.md, section 8). Nothing private in git.
-   > 2. In your memory: what is in work and how far, what waits for whom, what Boaz said, the background commands to start again, the Drive links' names, ids of pages you publish.
-   > 3. `bash tools/role.sh down < memory.md` (the manager: first STATE.md and QUESTIONS.md on main).
-   > Then stop. Don't answer.
-
-3. Wait for "ready" (`due.py`; look each 5 minutes with a background `sleep 300`). Not ready after 30 minutes: **don't end it**; say in one line who and why.
-4. `archive_session`. Refused: don't work round it; say so. Then `bash tools/role.sh free ID`.
-5. `create_session`: this repository, title = the role's title, `model: "sonnet"`, `effort: "medium"`, prompt only "You are the manager" or "You are the 3x3 QA". Refused for a limit: keep the role free and say so.
-6. In `tools/manager/sessions_page.py` put the new id where the old one stood (`sed -i`).
-
-A "ready" line that you did not ask for: the manager or Boaz is closing that one: leave it.
-
-Yourself due (6 hours): `create_session` "You are the SessionsWatcher" (sonnet, medium) and stop; the new one archives you.
+- **Never archive a QA or the manager alone, and never `create_session` one.** A QA is opened only by the manager, a team only by its QA; you open only the manager, and only as the start of the whole tree.
+- A restart is a whole sub-tree: "Shut down the tree" (to the bottom), then "Start the tree".
+- **The 2-hour rounds are off** until Boaz says whether they come back as whole sub-trees. Don't run `wait.sh`, also not at a start, after a `/clear` or when the backstop wakes you.
 
 ## The page "Cube sessions"
 
