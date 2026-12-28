@@ -14,6 +14,8 @@ guides/beginner-3x3/img/ (or DIR/img/), each cube inside as a WebP picture. With
 and nothing else in img/ changes. --count: draws nothing, says how many cubes there are to draw. --part 0/4: only a
 quarter of the pictures; run 0/4 to 3/4 side by side. --store: a folder that keeps every drawn cube, so that a second
 run, or a change of arrows and words only, doesn't draw it again (a change of the look or the samples does).
+--keep: only arrows, outlines or words changed: the cubes are taken from the pictures that are there (seconds, no Blender
+drawing). It stops if a cube has another place or size than there; it can't see that a cube has other colours.
 """
 import base64
 import hashlib
@@ -29,7 +31,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIDE = os.path.join(HERE, "..", "..", "guides", "beginner-3x3")
 ARGS = sys.argv[1:]
-OUT, SAMPLES, NAMES, COUNT, PART, STORE = None, 32, [], False, (0, 1), None
+OUT, SAMPLES, NAMES, COUNT, PART, STORE, KEEP = None, 32, [], False, (0, 1), None, False
 while ARGS:
     a = ARGS.pop(0)
     if a == "--out":
@@ -38,6 +40,8 @@ while ARGS:
         SAMPLES = int(ARGS.pop(0))
     elif a == "--count":
         COUNT = True
+    elif a == "--keep":
+        KEEP = True
     elif a == "--store":
         STORE = os.path.abspath(ARGS.pop(0))
         os.makedirs(STORE, exist_ok=True)
@@ -90,12 +94,12 @@ def picture(key, ss=SS):
             xy += [G.proj((a, b)[:ax] + (far,) + (a, b)[ax:], 0, 0, S0) for a in e for b in e]
         rx, ry = max(abs(x) for x, _ in xy) + 2, max(abs(y) for _, y in xy) + 2
         img = None
-        if not COUNT:
+        if not (COUNT or KEEP):
             t, frame = time.time(), (2 * max(rx, ry) / (S0 * math.sqrt(1.5)), round(2 * rx * ss), round(2 * ry * ss))
             path = STORE and kept((fills, plates), frame)
             if path and os.path.exists(path):
                 img = Image.open(path).convert("RGBA")
-        if not COUNT and not img:
+        if not (COUNT or KEEP) and not img:
             sides = {p: {n: "grey" for n in M.normals(p)} for p in C.PIECES}        # a side that isn't in fills doesn't show
             for p, n, c in fills:
                 sides[p][n] = c
@@ -144,6 +148,8 @@ def save(self, name):
     if TURN[0] % PART[1] != PART[0]:
         return
     parts = []
+    there = re.findall(r'<image [^>]*/>', open(os.path.join(GUIDE, "img", name)).read()) if KEEP and hasattr(self, "real") else []
+    assert not KEEP or len(there) == len(getattr(self, "real", ())), name
     for e in self.p:
         if 'data-flat="1"' in e:
             continue
@@ -155,11 +161,16 @@ def save(self, name):
         img, dx, dy, w, h = picture(key, FINER.get(name, SS))
         if COUNT:
             continue
+        place = f'<image x="{x + dx:.1f}" y="{y + dy:.1f}" width="{w:.1f}" height="{h:.1f}" '
+        if KEEP:
+            old = there[int(m.group(1))]
+            assert old.startswith(place), f"{name}: the cube is not where it was; draw it without --keep"
+            parts.append(old)
+            continue
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=92, method=6)
         data = base64.b64encode(buf.getvalue()).decode()
-        parts.append(f'<image x="{x + dx:.1f}" y="{y + dy:.1f}" width="{w:.1f}" height="{h:.1f}" '
-                     f'href="data:image/webp;base64,{data}"/>')
+        parts.append(place + f'href="data:image/webp;base64,{data}"/>')
     DONE.add(name)
     if COUNT:
         return
