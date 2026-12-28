@@ -1,0 +1,20 @@
+TITLE
+How to solve the 2x2 cube: the full solution, step by step
+
+DESCRIPTION
+The whole beginner solution of the 2x2 cube, in three steps: first the story in short, then every step slowly, with every case.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/2x2/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/2x2/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/2x2/
+
+Chapters
+0:00 The whole method in short
+2:08 Step 1: the first layer
+6:25 Step 2: yellow corners to their places
+11:01 Step 3: orient the yellow corners
+
+#cube #2x2cube #beginner
+
+TAGS
+2x2 cube, how to solve a 2x2 cube, how to solve a cube, cube solving, beginner method, layer by layer, cube tutorial, 2x2 parity, cube for beginners, puzzle tutorial
