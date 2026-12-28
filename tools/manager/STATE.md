@@ -44,6 +44,8 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - **3x3:** app 1.28 on main; the full English GAN film is ready to publish (task in the queue); parts 1 to 7 wait for a word.
 - **For the next Skewb QA** (from the 3x3 QA): `tools/line-breaks.js skewb` fails at 320 px, a table of the guide page; it was so before 28 December. No issue yet.
 - **#211** (play mode, all apps): design only, by the 3x3 App through its QA.
+- **For the next bandaged QA:** 2.24, voice off, phone sideways 667x331, the last button is cut off at the right; #75 test red (a fault of app or test, not known); no test for #209.
+- **#208, #211** are not on the page of HOW-TO-MAKE-AN-APP.md; no test for Polaris #208, #209, skewb #209.
 - **#140** is live. **When the bandaged video team opens again:** `youtube.py` makes no text for step 2 (`part3-step2` stops in `make.py`, "outlined") and hides the error.
 - **The queue:** `QUESTIONS.md`.
 
