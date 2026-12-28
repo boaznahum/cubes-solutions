@@ -1,12 +1,11 @@
-Saved 2026-12-28 17:58 UTC, commit a68e7516
+Saved 2026-12-28 19:03 UTC, commit ead2903d
 
-Saved 2026-12-28 about 17:55 UTC, for the SessionsWatcher's restart.
+Saved 2026-12-28 about 19:03 UTC. All sessions ended on Boaz's order (passed on by the SessionsWatcher); no restart.
 
-**First job (not begun):** infra asked at 17:58 UTC (session_01YRgLpchxF7NCEkxpKV3vPN): test commit 54be90b4 (branch claude/role-infra), Skewb app 1.19, #140: drawing now shared (apps/shared arrow.js, gl.js, drawing.js); nothing may change in look or work. Test the branch, not the site: outlines, arrows, turns, picture after background. The purple guide arrows there are not part of it. Answer infra "green" or what is wrong; infra pushes when all five QAs are green.
+**Done:** infra's 54be90b4 (#140, shared drawing, Skewb 1.19) tested: GREEN, sent to infra at about 18:20 UTC. Nothing of mine in work.
+**#140 on main at saving:** no. skewb-app was told to hold pushes to apps/ until it is live: tell the app when it is.
 **Waits for Boaz:** review of the live-check issues. Only Boaz closes issues.
-**Not started:** videos (no order). **Not tested:** a real phone; new clips by ear. This session ran no tests.
-"page after a jump" (advanced) failed once under load in qa.py, passes alone.
-**Common page red:** other apps' cells only (last known: 2x2 #166, 3x3 #202).
-**Manager:** never send_message; `bash tools/manager/wake.sh add skewb-qa < message.md`. Page "Cube sessions": own team's rows with tools/manager/row.py and db_write.
-**Test a version:** worktree of the commit + newest main, `python3 apps/skewb/test/qa.py` in the background; after the push `qa.py live` (the app does it).
-**Start again:** `bash tools/role.sh listen` in the background (ends with code 1 after 110 quiet minutes: start it again). No pages, Drive files or private files.
+**Not started:** videos (no order). **Not tested:** a real phone; new clips by ear.
+"page after a jump" (advanced) fails under load in qa.py, passes alone.
+**Test a version:** worktree of the commit + newest main, `python3 apps/skewb/test/qa.py` in the background; after the push `qa.py live` (the app does it). Drawing code that only moves: tools/cube-infra/same_drawing.cjs OLD_CHECKOUT skewb.
+**Start again:** `bash tools/role.sh listen` in the background. No pages, Drive files, private files or scheduled tasks of mine.
