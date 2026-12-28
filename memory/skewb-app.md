@@ -1,10 +1,12 @@
-Saved 2026-12-28 04:48 UTC, commit b51fe2f7
+Saved 2026-12-28 07:35 UTC, commit 7a9880dc
 
-**State:** Skewb app 1.13 is live (`d7c2d4fa`): by hand (#188), every picture comes back (#196). Nothing is in work, nothing waits to be pushed.
+**State:** Skewb app 1.14 is live (`7a9880dc`): by hand, a side may be held any way round and the sides come in any order (#203, commented there). Before it 1.13 (#188, #196). Nothing is in work, nothing waits to be pushed.
 
 **What waits:** Boaz's review, only Boaz closes issues. Infra builds #156, #180, #162, #201 in the shared code: take them when they are on `main` and the QA says so. With #201 the Skewb wants the title "Enter your Skewb" / "הזינו את הסקיוב" and no "squares".
 
 **By hand:** `src/hand.js`; the centres move, so any side comes first. The turns from there to "Is this your Skewb?" are kept as `way` in `skewb-hand`, so that a changed square finds its way back. A Skewb that can't be is not turned to another hold (`held2`): without a white centre `holding()` fails.
+
+**By hand, all squares there (#203):** `skewbs()` in `hand.js` gives them to `together()` of `assemble.js`. Rarely more than one fits, at most 8 seen (`R' L y side L R' side L y`): then "Which one is your Skewb?" in its own words (`NONE.enHand`, `heHand`). `qa.py` says WRONG twice only because #202 isn't built here (2026-12-28).
 
 **Not tested by anybody:** a real phone (camera, speed); how the Hebrew voice sounds: "סקיוב", "הפטיש", "הכוכב".
 
