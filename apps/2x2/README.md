@@ -40,7 +40,7 @@ A web page: six photos of a 2x2 (or one entered by hand, a scrambled or a ready 
 | `python3 test/photos.py DIR order`, `node test/plain_same.mjs LIST`, `node test/photo_time.cjs [live] [4]` | the order of the photos doesn't matter; a faster finder finds the same as before; how long six photos take, also in a browser made slower |
 | `node test/hold.mjs` | the photo in "Which one is your cube?" says how to hold the cube, or the page says that it does not |
 | `node test/hand.mjs`, `node test/hand.cjs` | entered by hand: the check after each square (no false alarm, every fault caught), sides held any way round; the page as a reader uses it, also narrow, on its side, in Hebrew (`PART=1`, `2`, `3` at the same time). `look_hand.cjs OUTDIR` takes pictures |
-| `node test/flash.cjs [live] [OUTDIR]` | the outline that a sentence names ("highlighted in pink", "in cyan") flashes until the sentence ends, and only that one; Pause, Hebrew, reduced motion (#202). The switch for each language: `FLASHES` in `src/app.js` |
+| `node test/flash.cjs [live] [OUTDIR]` | the outline that a sentence names ("highlighted in pink", "in cyan") flashes until the sentence ends, and only that one; in both languages, voice on and off; Pause, reduced motion (#202) |
 | `node test/photo_page.cjs - ` | the photos on the page: the check, the question with the reader's own photo, a doubled photo |
 | `node test/browser.cjs -` (`PART=1`, `2`, `3` at the same time) | the page on a phone: everything on one screen, Pause, reload, small and big screens |
 | `bash test/pages.sh DIR` | the buttons ">>" and next step, the pace and the rolling text, a picture that the phone takes away |

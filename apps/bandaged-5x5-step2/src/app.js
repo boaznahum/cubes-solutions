@@ -442,8 +442,8 @@ function free() { paused = false; release(); }
 let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};                                                       // the menu is open: Pause, and it goes on after it, but not when the reader had pressed Pause before. left: they went to the guide, so it stays on Pause
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
-/** The outline that a sentence names: pink is a piece, cyan its place (#202). Hebrew keeps its words for now, and nothing flashes there (Boaz, 2026-12-28). */
-const namedIn = t => (lang === 'he' ? null : { pink: 'orange', cyan: 'cyan' }[/highlighted in (pink|cyan)|\bthe (cyan) (?:outline|place)/.exec(t)?.slice(1).find(Boolean)]) || null;
+/** The outline that a sentence names: pink is a piece, cyan its place (#202). The text here is always the English one, also when the reader sees Hebrew. */
+const namedIn = t => ({ pink: 'orange', cyan: 'cyan' })[/highlighted in (pink|cyan)|\bthe (cyan) (?:outline|place)/.exec(t)?.slice(1).find(Boolean)] || null;
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. Then the cases, one by one:
  *  "Look at case 2" while its outlines fade in, time to look, the answer. A step with nothing to do goes on by itself. */

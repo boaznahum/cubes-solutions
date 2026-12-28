@@ -9,8 +9,11 @@ import { change, first, inside, made } from '../src/parts.js';
 import { SAY, called, history, pieceAt, script } from '../src/script.js';
 import { GUIDE } from '../src/guide.js';
 import { leafPlace, look, rightLeaves } from '../src/see.js';
+import { LESSONS, lesson } from '../src/lesson.js';
 import { CLOSE, OPEN } from '../src/way.js';
 import { T, page } from '../src/words.js';
+import { sentences } from '../build/sentences.mjs';
+import { he, spoken } from '../src/he.js';
 const N = +process.argv[2] || 300, bad = {}, wrong = t => { bad[t] = (bad[t] || 0) + 1; }, texts = new Set(['Left', 'Right']), said = new Set(); let seed = 11, kept = 0; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, pages = { beginner: 0, advanced: 0 };
 const home = c => { const at = Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [q.slice(7), nameOf(cap(c.pose[q], q))]), all = at.every(([, p]) => p); if (!all) return false; const sides = new Set(at.map(([q, p]) => [...'UDFBLR'].map(f => +q.includes(f)).join('') + p)); return sides.size === 8; };
 const together = c => { const at = Object.fromEntries(Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [nameOf(cap(c.pose[q], q)), q.slice(7)])); return [...'UDFBLR'].every(f => { const four = Object.keys(at).filter(p => p.includes(f)).map(p => at[p]); return [...'UDFBLR'].some(s => four.length === 4 && four.every(q => q.includes(s))); }); };      // around each face the four corners have one side in common
@@ -68,12 +71,16 @@ for (let n = 0; n < N; n++) {
   let parts = [first(cube, 'beginner')], at = 0, way = 'beginner';
   for (let k = 0; k < 3; k++) { const steps = made(parts, 'bank'); at += Math.floor(random() * (steps.length - at)); const s = steps[at], done = Math.floor(random() * (s.turn.length + 1)); way = way === 'beginner' ? 'advanced' : 'beginner'; const to = change(parts, 'bank', at, inside(s, done), way); parts = to.parts; const now = made(parts, 'bank'); at = to.go ?? at; if (!now[at]) wrong('change: the place is gone'); run(now, 'change'); }
 }
+for (const name in LESSONS) { texts.add(LESSONS[name][0]); for (const s of lesson(name)) { [s.title, `Page 2 of ${lesson(name).length}`].forEach(t => texts.add(t)); for (const a of s.acts) { texts.add(a.say || a); said.add(a.say || a); } } }      // is it true what they say: lesson.mjs
+const list = sentences(), clip = new Set(list), silent = [...said].filter(t => !clip.has(t)); if (silent.length) wrong(`not in the list for the voice: ${silent.join(' | ')}`);
+const badly = list.map(t => spoken(he(t) || '-')).filter(t => /[^א-ת\u05b0-\u05bc .,:!?()]/.test(t) || !t.trim()); if (badly.length) wrong(`the Hebrew voice can't say: ${badly.join(' | ')}`);
+if (N >= 300) { const idle = list.filter(t => !said.has(t) && t !== SAY.already.leaves && !/^Hold it with/.test(t)); if (idle.length) wrong(`in the list for the voice, but never said: ${idle.join(' | ')}`); }
 const flat = o => Object.values(o).flatMap(v => (typeof v === 'string' ? [v] : typeof v === 'object' ? flat(v) : [])), never = flat(SAY).filter(t => !said.has(t) && t !== SAY.no);
 JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8')).forEach(c => texts.add(c.name)); flat(SAY).forEach(t => texts.add(t));
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), body = html.slice(html.indexOf('<body>'), html.indexOf('<script type="module">')).replace(/<script>.*?<\/script>|<!--.*?-->/gs, '').replace(/<(\w+)[^>]* data-own[^>]*>.*?<\/\1>/gs, '');
 for (const [, t] of body.matchAll(/>([^<>]*[A-Za-z][^<>]*)</g)) texts.add(t.trim()); for (const [, t] of body.matchAll(/aria-label="([^"]+)"/g)) if (t !== 'Menu') texts.add(t);
 for (const f of ['app', 'draw', 'free']) for (const [, t] of fs.readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8').matchAll(/\bT\((?:[^()]*\? )?'((?:[^'\\]|\\.)+)'/g)) texts.add(t.replace(/\\n/g, '\n'));
-['Step 2 of 3: The stars · 3 of 6 done', 'Steps 1 and 2 · 19 turns', 'White star', 'Skip to Step 2', 'Skip to Step 3', 'Skip to the end', 'Steps 1 to 3 · 60 turns', 'Step 3 of 3: The leaves · 21 of 24 done', 'Yellow-orange leaf', 'Advanced starts after this leaf.', 'Beginner starts after this leaf.', '1 move back, just after Up.', '3 moves back, just after a twist.', 'Step 1 of 3: The corners · 2 of 4 done', 'Step 1 of 3: The corners', 'Step 2 in the guide', 'White-red corner', 'Step 1 · 2 turns', 'Step 1 · 1 turn', 'Now.', 'Now, just after Right down.', '1 move back, just after the turn to the left.', '9 moves back, the cube you started with.'].forEach(t => texts.add(t));
+['Step 2 of 3: The stars · 3 of 6 done', 'Steps 2 and 3: stars, leaves · 19 turns', 'White star', 'Skip to Step 2', 'Skip to Step 3', 'Skip to the end', 'Steps 1 to 3: corners, stars, leaves · 60 turns', 'Step 3 of 3: The leaves · 21 of 24 done', 'Yellow-orange leaf', 'Advanced starts after this leaf.', 'Beginner starts after this leaf.', '1 move back, just after Up.', '3 moves back, just after a twist.', 'Step 1 of 3: The corners · 2 of 4 done', 'Step 1 of 3: The corners', 'Step 2 in the guide', 'White-red corner', 'Step 3: leaves · 2 turns', 'Step 3: leaves · 1 turn', 'Now.', 'Now, just after Right down.', '1 move back, just after the turn to the left.', '9 moves back, the cube you started with.'].forEach(t => texts.add(t));
 texts.delete('&nbsp;'); texts.delete('star'); texts.delete(', the cube you started with');
 page.lang = 'he'; ['every corner was twisted half a click', 'every corner was twisted back half a click', 'the turn to the left', 'the whole puzzle was turned'].forEach(t => { texts.delete(t); texts.add(`2 moves back, just after ${t}.`); });
 const none = [...texts].filter(t => { const h = T(t); return !/[א-ת]/.test(h) || /[A-Za-z]{3,}/.test(h.replace('GitHub', '').replace('Cookie', '')); });

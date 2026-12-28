@@ -1,6 +1,6 @@
 # Polaris Cube: the app (#154)
 
-**First part: the Polaris as a live cube to turn.** The flag "Under construction" went away with 1.0 (Boaz, 2026-12-28); the voice is not decided yet. Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice. Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
+**First part: the Polaris as a live cube to turn.** The flag "Under construction" went away with 1.0 (Boaz, 2026-12-28). Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice (Boaz, 2026-12-28: record it). Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
 
 | Part | State |
 | --- | --- |
@@ -16,7 +16,7 @@
 | The page of Step 1: ready cubes, "Scramble a cube", "My cubes", Beginner and Advanced, "I'm lost", both languages, no voice; an icon drawn from the model (`build/icon.cjs`) | done (0.5) |
 | The page of Step 2, the stars; hidden faces float beside the cube | done (0.6) |
 | The page of Step 3, the leaves, and the end: every corner back half a click | done (0.8), with the QA |
-| The voice, when the words are approved | to do, live after the QA's yes |
+| The voice, both languages, with its speaker at the top | 1.7, live after the QA's yes |
 
 What isn't there yet has no button.
 
@@ -38,15 +38,16 @@ python3 test/states.py [HOW_MANY] [SEED]          # each position after each mov
 python3 test/rests.py                             # the two sequences, against the clips' moves.py
 node test/page.cjs [OUT_DIR]                      # the page on phones
 python3 test/way.py [NAME] [HOW_MANY] [--count]   # the guide's steps (src/engine.js) on mixed cubes, every answer judged with model.py; broken: is it strict?
-node test/guide.cjs [live] [390x664] [he] [walk] [buttons] [lost] [mixed]      # the guiding, tapped as a reader does; without a part: all four
+node test/guide.cjs [live] [390x664] [he] [steps] [walk] [buttons] [lost] [mixed]      # the guiding, tapped as a reader does; without a part: all five
 node test/script.mjs [HOW_MANY]                   # the steps as data on mixed cubes, and is every text there in Hebrew?
 node test/hand.mjs [HOW_MANY]                     # the cube by hand: the same cube comes out, every mistake is found; node test/hand_any.mjs: every cube that is let through can be solved; node test/hand_look.cjs DIR: pictures
 node test/hand.cjs [live] [he] [320x568]          # entered with taps, a mistake, Undo, reload, "Is this your cube?", the start of the guiding
 node build/bank.mjs check                         # do the ready cubes use every case?
 node test/guide_look.cjs DIR [he] [advanced] [320x568]; node test/arrow_look.cjs DIR; python3 test/sheet.py DIR      # pictures of every page and arrow, for the eye
+node test/lesson.mjs; node test/lesson_look.cjs DIR   # the lessons: is it true what they say; pictures of their pages
 node test/keep.cjs [live]                         # a reload keeps the cube, Undo, corner and view; Reset forgets them; something unreadable does no harm
 node test/slow.cjs                                # a slow phone gets coarser pictures while the cube moves, a quick one or a resting finger doesn't
-node test/flash.cjs [live] [OUTDIR]                # the outline that a sentence names flashes, only that one; not in Hebrew, not with reduce motion
+node test/flash.cjs [live] [OUTDIR]                # the outline that a sentence names flashes, only that one; in Hebrew too; not with reduce motion
 node test/buttons.cjs 390 664 [OUT_DIR]           # the buttons and the finger, for each screen: 320 568, 375 547, 844 390 (minutes: without a graphics card the cube is drawn slowly)
 python3 build/from_guide.py --check               # is what the app has made from the files of this checkout?
 python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube beside Blender's pictures (pip install bpy shapely==2.2.0)

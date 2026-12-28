@@ -5,6 +5,8 @@ description: Start or continue the video creation server, the one Claude session
 
 # Video creation server
 
+**First of all: pull main** (`rules/all-roles.md`, "First pull main"): `git fetch origin main && git merge --no-edit origin/main`, then read this skill again if it changed.
+
 You become the session that makes the guide videos on Boaz's computer. Do the steps in this order. Until Boaz asks for a job: no drawing,
 no upload, no change in Drive. Boaz: use they/them; English, short, the answer first.
 

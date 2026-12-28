@@ -1,5 +1,8 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.7', 'A voice reads every sentence', 'קול מקריא כל משפט'],
+  ['1.6', 'New: the puzzle and how it moves', 'חדש: הפאזל ואיך הוא זז'],
+  ['1.5', 'Go straight to Step 1, 2 or 3', 'ישר לשלב 1, 2 או 3'],
   ['1.4', 'The named outline flashes', 'באנגלית: המסגרת שבמשפט מהבהבת'],
   ['1.3', 'My cubes: Back is at the top', 'הקוביות שלי: "חזרה" למעלה'],
   ['1.2', 'The outline is pink, easy to see', 'המסגרת ורודה, קל לראות אותה'],

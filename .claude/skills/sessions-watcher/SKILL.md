@@ -5,9 +5,13 @@ description: The session "SessionsWatcher" ends and restarts the manager and QA 
 
 # SessionsWatcher
 
+**First of all: pull main** (`rules/all-roles.md`, "First pull main"): `git fetch origin main && git merge --no-edit origin/main`, then read this skill again if it changed.
+
 Boaz, 2026-12-28: a session of its own that every half hour looks who is due, asks them to get ready (keeping everything), ends them, starts them again in their role, and makes the session map. The manager does neither any more. Model: Sonnet, medium. **Keep your own turns tiny:** one look, the work, one line. Don't read the guides, the talks or other sessions' history beyond what is written here.
 
 ## Start
+
+**First of all, at every start and after a `/clear`** (Boaz, 2026-12-28: "next time when you start you start that script if not already running"): `pgrep -f sessions-watcher/wait.sh`; nothing found: `bash tools/sessions-watcher/wait.sh` in the background (timeout 7200000). Then the steps below.
 
 1. `bash tools/role.sh take sessions-watcher` and do what it prints (also after a restart of yourself; then archive the old watcher and delete its scheduled task).
 2. A backstop, once: `create_trigger` into this session, `cron_expression` "17 */2 * * *", prompt "SessionsWatcher: look (python3 tools/sessions-watcher/due.py) and see that wait.sh runs." Look with `list_triggers` first: never two.
