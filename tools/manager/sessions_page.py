@@ -2,7 +2,7 @@
 
     python3 tools/manager/sessions_page.py OUT.html
 
-Change ROWS, OTHERS, OLD and TODO, run it (the time is written by itself; tools/manager/page_timer.sh wakes you), publish OUT.html again on the same artifact (its address is in the
+Change ROWS, OTHERS, OLD and TODO, run it (the time is written by itself; it is the SessionsWatcher's job), publish OUT.html again on the same artifact (its address is in the
 manager's memory, never in git). States: work; wait, on the page "Idle" (its work is done, nothing is left to do); blocked (yellow, "Blocked by you"): work is left, but it can't go on without Boaz; held (blue, "Blocked by others", Boaz, 2026-12-28):
 it waits for another session. Both texts begin with "Blocked by ..." (Boaz, 2026-12-27: "don't say idle, say blocked");
 you: only when Boaz must answer IN that chat (Boaz opened a "For you" and found an idle session, 2026-12-27);
@@ -29,13 +29,13 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("wait", "#204 and #202 are live (3x3 1.23).", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+        ("wait", "#204 and #202 are live (3x3 1.23).", "session_01YRgLpbatK2foix2c86Zfpv"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("archived", "Finished: #204 and #202 are live (3x3 1.23).", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpZfixFfH9oCMXrSeAr"),
+        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpc2fqVYg3e7BMbPpjZ"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
         ("archived", "Finished: #204 and #202 are live (2x2 1.13).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
@@ -53,7 +53,7 @@ ROWS = {
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("work", "#204 is live (2.20); #202 next.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
+        ("work", "#204 is live (2.20); #202 next.", "session_01YRgLpc14cH5qQPRgSZ2Yky"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
         ("wait", "#202 is live (bandaged 2.21).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
@@ -67,7 +67,7 @@ ROWS = {
 }
 
 OTHERS = [
-    ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpbrF2cmjNzCe6BWLvL"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "Finished: the pink outline is live in all five apps. Opens again for a new shared change.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
@@ -126,7 +126,7 @@ OLD = [
 
 # what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
 # "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
-DO = {"session_01YRgLpZfixFfH9oCMXrSeAr": ("2x2 videos: are the four films good for YouTube?", "Watch part 3 (new, 5:18); parts 1, 2 and 4 are unchanged.",
+DO = {"session_01YRgLpc2fqVYg3e7BMbPpjZ": ("2x2 videos: are the four films good for YouTube?", "Watch part 3 (new, 5:18); parts 1, 2 and 4 are unchanged.",
       ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
@@ -147,13 +147,13 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
     ("Review the apps", "New versions: 3x3 1.23, 2x2 1.13, Polaris 1.4, Skewb 1.17, bandaged 2.21.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: one notification, four questions, one task, and two waiting for your answer", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
+    ("Your queue: one notification, four questions, one task, and two waiting for your answer", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpbrF2cmjNzCe6BWLvL"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27). Never assumed (Boaz, 2026-12-28: "It should check, not assuming"):
 # each session writes its own in its role on the inbox branch (role.sh). For one that hasn't yet, MODEL and EFFORT hold what the
 # manager read with get_session; neither: the page says "not checked".
-MODEL = {sid: "Sonnet 5.6" for sid in ("session_01YRgLpYDGDf9wvbULmxCJH7", "session_01YRgLpbyTN3P1tJMoMyefgU", "session_01YRgLpYkPUD5tJtjWhxBHFq")}
+MODEL = {sid: "Sonnet 5.6" for sid in ("session_01YRgLpbrF2cmjNzCe6BWLvL", "session_01YRgLpbyTN3P1tJMoMyefgU", "session_01YRgLpc14cH5qQPRgSZ2Yky")}
 MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "session_01YRgLpZYNCYjDJ754N94ixx", "session_01YRgLpYLmA7DHmMTMGhkKq4",
                                       "session_01YRgLpYm78de65kZ4M4DSwV")}                              # read on 2026-12-28, 05:26 UTC
 EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
