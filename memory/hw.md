@@ -1,16 +1,16 @@
-Saved 2026-12-28 20:06 UTC, commit a1e50222
+Saved 2026-12-28 20:21 UTC, commit a1e50222
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
-**In work, 2026-12-28 20:07 UTC: nothing.** Last job: 2x2 part 3 (`6ccf16f8`), done, in Drive, reported. Everything that is done and where it lies: `NW/hw-queue.md` (22 jobs).
+**In work, 2026-12-28 20:25 UTC: nothing.** Last job: 2x2 full film and folders for YouTube (`52e9d346`), done, in Drive, reported. Everything that is done and where it lies: `NW/hw-queue.md` (23 jobs).
 
 **Expected, not ordered yet**
 - 3x3, Hebrew voice for the GAN cube videos: `video-3x3` will order it. The way to join: `hevoice.sh` in `NW/video-output/beginner-3x3-v2`.
-- 2x2: a yes or a correction to part 3.
+- 2x2: perhaps the small full film in parts under 9 MB. YouTube only when Boaz says so.
 
 **Where the pictures are. Keep them until the Video session of the cube writes**
 - 3x3, GAN cube, the newest: `NW/video-output/beginner-3x3-gan` (4470 pictures), checkout `tree-3x3-6ef74fc7`. The black cube: `beginner-3x3-v2`; the old videos: `beginner-3x3/cubes`. Never mix them.
-- 2x2: `2x2-sample` (3577 pictures), checkout `tree-2x2-6ccf16f8`. Older part 3: `part3-step2-real-two-parities.mp4` and `...-old-step2.mp4`.
+- 2x2: `2x2-sample` (3577 pictures), checkout `tree-2x2-52e9d346`. The full film: `full-real.mp4`, made by `full.sh` there (join, check, small copy). Older part 3: `part3-step2-real-two-parities.mp4` and `...-old-step2.mp4`.
 - Polaris: `polaris`: `final-corner`, `final-elevator`, `final-stars`, `voice-out`, and the older folders.
 - The other `tree-*` folders are checkouts that may go (`git worktree remove`).
 
