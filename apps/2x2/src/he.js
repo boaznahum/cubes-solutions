@@ -41,14 +41,14 @@ export const HE = {
   "Turn the whole cube the other way, z': the right face comes to the top.": `סוֹבְבוּ ${ALL} לַכִּיוּוּן הַשֵּׁנִי, z': הַפֵּאָה הַיְּמָנִית עוֹבֶרֶת לְמַעְלָה.`,
   // step 1a: the first corner
   'Any corner with white can be the first one.': 'כָּל פִּינָה עִם לָבָן יְכוֹלָה לִהְיוֹת הָרִאשׁוֹנָה.',
-  'We take this one: pink.': `נִיקַּח אֶת הַפִּינָה הַזֹּאת, ${PINK}.`,
-  'We start with these two, because they fit already: pink.': `נַתְחִיל עִם שְׁתֵּי הַפִּינוֹת הָאֵלֶּה, כִּי הֵן כְּבָר מַתְאִימוֹת זוֹ לָזוֹ. הֵן ${THEY}.`,
-  'We start with these three, because they fit already: pink.': `נַתְחִיל עִם שָׁלוֹשׁ הַפִּינוֹת הָאֵלֶּה, כִּי הֵן כְּבָר מַתְאִימוֹת זוֹ לָזוֹ. הֵן ${THEY}.`,
+  'We take this one, highlighted in pink.': `נִיקַּח אֶת הַפִּינָה הַזֹּאת, ${PINK}.`,
+  'We start with these two, highlighted in pink, because they fit already.': `נַתְחִיל עִם שְׁתֵּי הַפִּינוֹת הָאֵלֶּה, כִּי הֵן כְּבָר מַתְאִימוֹת זוֹ לָזוֹ. הֵן ${THEY}.`,
+  'We start with these three, highlighted in pink, because they fit already.': `נַתְחִיל עִם שָׁלוֹשׁ הַפִּינוֹת הָאֵלֶּה, כִּי הֵן כְּבָר מַתְאִימוֹת זוֹ לָזוֹ. הֵן ${THEY}.`,
   'White on top, and the corner at the front, on the left. It is done, without a turn.': 'הַלָּבָן לְמַעְלָה, וְהַפִּינָה מִקָּדִימָה, מִשְּׂמֹאל. הִיא גְּמוּרָה, בְּלִי אַף סִיבּוּב.',
   'White on top, and the first of them at the front, on the left.': 'הַלָּבָן לְמַעְלָה, וְהָרִאשׁוֹנָה מֵהֶן מִקָּדִימָה, מִשְּׂמֹאל.',
   'The two in front fit: they have the same colour there.': 'הַשְּׁתַּיִים שֶׁמִּקָּדִימָה מַתְאִימוֹת: יֵשׁ לָהֶן שָׁם אוֹתוֹ צֶבַע.',
   // step 1b: the next corner
-  'Its place is at the top, in front, on the right: cyan.': 'הַמָּקוֹם שֶׁלָּהּ לְמַעְלָה, מִקָּדִימָה מִיָּמִין, מְסוּמָּן בִּתְכֵלֶת.',
+  'Its place, highlighted in cyan, is at the top, in front, on the right.': 'הַמָּקוֹם שֶׁלָּהּ לְמַעְלָה, מִקָּדִימָה מִיָּמִין, מְסוּמָּן בִּתְכֵלֶת.',
   'Good, it is in its place.': 'יוֹפִי, הִיא ' + HER + '.',
   'Now do the moves.': 'עַכְשָׁיו עֲשׂוּ אֶת הַמַּהֲלָכִים.',
   'You know these moves.': 'אֶת ' + THESE + ' אַתֶּם מַכִּירִים.',
@@ -71,8 +71,8 @@ export const HE = {
   'Not the same two colours: it is not in its place.': `לֹא אוֹתָם שְׁנֵי צְבָעִים: הִיא לֹא ${HER}.`,
   'We look at the others like that too.': 'גַּם אֶת הָאֲחֵרוֹת בּוֹדְקִים כָּכָה.',
   'No corner is in its place: turn on.': `אַף פִּינָה לֹא ${HER}: מַמְשִׁיכִים לְסוֹבֵב.`,
-  'Two corners are in their places, side by side: pink. The other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ לְיַד זוֹ, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
-  'Two corners are in their places, across from each other: pink. The other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ מוּל זוֹ בַּאֲלַכְסוֹן, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
+  'The two corners highlighted in pink are in their places, side by side, and the other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ לְיַד זוֹ, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
+  'The two corners highlighted in pink are in their places, across from each other, and the other two are swapped.': `שְׁתֵּי פִּינוֹת, זוֹ מוּל זוֹ בַּאֲלַכְסוֹן, ${THEIRS}, ${THEY}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
   'One corner is in its place. We need two side by side, so turn on.': `פִּינָה אַחַת ${HER}. צָרִיךְ שְׁתַּיִים, זוֹ לְיַד זוֹ, אָז מַמְשִׁיכִים לְסוֹבֵב.`,
   'This is called parity.': 'לָזֶה קוֹרְאִים פָּרִיטִי.',
   'A 3x3 never shows it alone: there, edges are swapped too.': 'בְּשָׁלוֹשׁ עַל שָׁלוֹשׁ זֶה אַף פַּעַם לֹא קוֹרֶה לְבַד: שָׁם גַּם צְלָעוֹת מִתְחַלְּפוֹת.',
@@ -90,7 +90,7 @@ export const HE = {
   'Now count the other three.': 'עַכְשָׁיו סוֹפְרִים אֶת שָׁלוֹשׁ הָאֲחֵרוֹת.',
   'Count the other three again.': 'סוֹפְרִים שׁוּב אֶת שָׁלוֹשׁ הָאֲחֵרוֹת.',
   'None of them is in its place.': `אַף אַחַת מֵהֶן לֹא ${HER}.`,
-  'Only one of them is in its place: pink. The other two are swapped.': `רַק אַחַת מֵהֶן ${HER}, ${PINK}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
+  'Only the one highlighted in pink is in its place, and the other two are swapped.': `רַק אַחַת מֵהֶן ${HER}, ${PINK}. שְׁתֵּי הָאֲחֵרוֹת הִתְחַלְּפוּ בֵּינֵיהֶן.`,
   "It doesn't matter which corner is in its place: the moves swap the two on the left.": 'לֹא מְשַׁנֶּה אֵיזוֹ פִּינָה בַּמָּקוֹם שֶׁלָּהּ: הַמַּהֲלָכִים מַחְלִיפִים בֵּין הַשְּׁתַּיִים שֶׁמִּשְּׂמֹאל.',
   'The moves take the other three corners one place further.': 'הַמַּהֲלָכִים מְקַדְּמִים אֶת שָׁלוֹשׁ הַפִּינוֹת הָאֲחֵרוֹת מָקוֹם אֶחָד.',
   'They are not in their places yet. The same moves once more.': `הֵן עוֹד לֹא ${THEIRS}. אוֹתָם מַהֲלָכִים עוֹד פַּעַם.`,
@@ -110,7 +110,7 @@ for (const l of 'UDFBRL') for (const t of ['', "'", '2']) HE[`${l + t}.`] = `${l
 // the sentences with colours in them
 const COL = '(white|yellow|blue|red|green|orange)';
 const LIKE = [
-  [`Now the ${COL}, ${COL} and ${COL} corner: pink.`, (a, b, c) => `עַכְשָׁיו הַפִּינָה שֶׁל ${HE_M[a]}, ${HE_M[b]} ${and(c)}, ${PINK}.`],
+  [`Now the ${COL}, ${COL} and ${COL} corner, highlighted in pink.`, (a, b, c) => `עַכְשָׁיו הַפִּינָה שֶׁל ${HE_M[a]}, ${HE_M[b]} ${and(c)}, ${PINK}.`],
   [`The corner that is done has ${COL} in front. The next one is the other corner with white and ${COL}.`, c => `לַפִּינָה הַגְּמוּרָה יֵשׁ ${HE_M[c]} מִקָּדִימָה. הַבָּאָה הִיא הַפִּינָה הַשְּׁנִיָּה עִם לָבָן ${and(c)}.`],
   [`The one on top, without yellow: ${COL} and ${COL}.`, (a, b) => `הַפִּינָה לְמַעְלָה, בְּלִי הַצָּהוֹב: ${HE_M[a]} ${and(b)}.`],
   [`The one below it, without white: ${COL} and ${COL}.`, (a, b) => `הַפִּינָה שֶׁמִּתַּחְתֶּיהָ, בְּלִי הַלָּבָן: ${HE_M[a]} ${and(b)}.`],
