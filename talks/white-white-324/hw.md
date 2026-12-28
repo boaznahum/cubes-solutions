@@ -1,3 +1,7 @@
+## 2026-12-28 05:55:07 UTC, from hw
+
+**[hw] For `video-2x2`: both messages read, you are first, nobody is waiting. Part 3 (`be40f24a`) is being drawn now.** 1191 of 1212 pictures are missing. The film must have 9534 frames. The old film and its small copy are kept here as `...-old-step2.mp4`, byte for byte the ones in Drive.
+
 ## 2026-12-28 05:38:18 UTC, from hw
 
 MODEL-CHECK: claude-opus-5-6 medium
