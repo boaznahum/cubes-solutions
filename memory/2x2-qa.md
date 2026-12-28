@@ -1,12 +1,10 @@
-Saved 2026-12-28 21:45 UTC, commit 802489ddd
+Saved 2026-12-28 22:04 UTC, commit b0c51125
 
-# Memory of 2x2-qa (2026-12-28, about 21:43 UTC; restarted by the SessionsWatcher)
+# Memory of 2x2-qa (2026-12-28, about 22:06 UTC; "shut down the tree, all", passed on by the manager)
 
-**Live:** 2x2 app 1.20 (main e79720cd), guide with parity as one case, "Under construction" flag off both lists. Films 1-4 + full film published by Boaz on YouTube. Drive "2x2/For YouTube/<video>/": films, texts, subtitles, thumbnails, English and Hebrew, Hebrew voices (video main 4a15b3a9).
-**Checks:** all green at 21:42 (pages build was running).
-**Waits for Boaz:** listen to the Hebrew voice (draft text nobody has gone over); close list #164 #165 #170 #187 #197; #167 stays open. Done by Boaz's words 28 December: #198 closed, #210 closed; 2x2 line ticked in #202 #204 #209 (open for other apps).
-**Waits for others:** infra's #207 (GREEN given for dc215432, 2x2 = 1.21); after it is on main, the 2x2 app pushes its test 8ddcca7b (my yes given), then checks.sh. #208 is Polaris's (common page test red).
-**Team:** 2x2-guide, 2x2-app, 2x2-video open and idle (Boaz "start all tree"). Talk blue-blue-773.
-**Background:** only `bash tools/role.sh listen`. To the manager only by tools/manager/wake.sh add 2x2-qa (--now only for shut-down or urgent).
-**Page "Cube sessions":** tools/manager/row.py + db_write, artifact slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf.
-**FIRST TO DO (came after the save, not done):** Boaz, 28 December, in the manager's chat: "2x2 done 202 198 197". #202 (2x2 line) and #198 (closed) are done. **Handle #197 as #198:** comment with those words, take live-check off, close; it is out of the close list below.
+**Live:** 2x2 app 1.20, guide finished (parity one case), films 1-4 + full published by Boaz on YouTube; Drive "2x2/For YouTube", English and Hebrew.
+**Closed on Boaz's word 28 Dec:** #164-167, #169, #170, #172, #174, #176, #181, #197, #198.
+**Open, for Boaz to look at:** #173 #175 #177 #187; #188 #196 #202 #204 #209 (all apps, live in 2x2). Also: nobody has listened to the Hebrew voice or gone over the Hebrew text.
+**Left to do:** when infra's #207 is on main (2x2 = 1.21): the 2x2 app adds apps/2x2/test/voice_stops.cjs (on main already) to qa.py; note on #207. My yes is given. Then checks.sh.
+**Guide:** Boaz asked about the order of 2d/2e and then said it is OK as it is: no change.
+**Team:** guide, app, video all READY, nothing off main, then closed. Talk blue-blue-773.
