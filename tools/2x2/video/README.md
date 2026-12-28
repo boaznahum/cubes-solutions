@@ -17,7 +17,7 @@ The full video, all four joined: 13:35.
 
 **Boaz said yes to all four parts on 2026-12-28.** Titles, descriptions, tags and English subtitles are in `youtube/`, the thumbnails in `thumbnails/`.
 
-Still to do: Hebrew: voice, texts, subtitles, thumbnails (`hebrew.txt` is a draft that nobody has gone over; the films leave room for it, `room hebrew`).
+Hebrew, because Boaz asked for it on 2026-12-28: subtitles (`subtitles_he.py`), descriptions (`description-he.txt`), thumbnails (`tools/thumb_he.py`) and the voice (`voice_he.py`, `voice_he_full.py`). Nobody has gone over `hebrew.txt` yet; after a change there, make the subtitles and the voice again.
 
 | Script | What it is |
 |---|---|
@@ -64,8 +64,11 @@ The commands of a script are the 3x3's. Different here:
 | `new_pictures.py` | how many new cube pictures a changed script needs |
 | `film_sheets.py` | a finished film: sheets with a picture of each sentence and of each turn, to look at; and it measures that no text fades into the next |
 | `hebrew.txt` | the Hebrew of each sentence, a draft |
+| `description-he.txt` | the Hebrew of the YouTube titles, descriptions and tags; `python3 ../../youtube_description_he.py ENGLISH.txt description-he.txt HEBREW.txt` for each video |
+| `subtitles_he.py` | the Hebrew subtitles for YouTube, aligned to the right (`.ytt`), from `youtube/`'s English ones and `hebrew.txt` |
 | `subtitles.py` | the subtitles in both languages, and the seconds of the turns |
 | `full.py` | joins the four finished parts into the full video, a chapter for each; it uses the 3x3's `full.py` |
 | `youtube.py`, `youtube/` | title, description, chapters, tags and English subtitles of the five videos: `python3 youtube.py youtube`, again after every change of a film |
 | `thumb.py`, `thumbnails/` | the YouTube thumbnails, before and after, in the look of the 3x3's |
 | `voice_he.py` | the Hebrew voice, into `sound/`; at normal speed, only long pauses are made short |
+| `voice_he_full.py` | the four Hebrew voices joined for the full video, and all five with their names for Drive |
