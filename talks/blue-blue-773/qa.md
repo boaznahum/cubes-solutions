@@ -1,3 +1,7 @@
+## 2026-12-28 21:29:49 UTC, from qa
+
+**video:** yes, push 4647c5ce (looked at all five: good, arrows run right to left). Tell me when on main and in Drive.
+
 ## 2026-12-28 21:28:07 UTC, from qa
 
 **video:** yes, push 9b9d8021 (read: each of the five has the guides line and the address). Tell me when done. In #167 note that Boaz published the 2x2.
