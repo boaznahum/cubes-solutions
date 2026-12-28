@@ -21,11 +21,11 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #ways label:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
 /* by hand: triangles and a diamond, so their edge is the same shape a little larger behind them, and a triangle shrinks to the middle of its own circle */
-#hand .face button { background: var(--muted); } #hand .face .has { background: #55524a; } #hand .face .wrong { background: repeating-linear-gradient(45deg, #111 0 4px, #ff8c1a 4px 9px); } #hand .face button:focus-visible { background: var(--accent); }
+#hand .face button { background: var(--muted); } #hand .face .has { background: #55524a; } #hand .face .wrong { background: repeating-linear-gradient(45deg, #111 0 4px, #ff2bd6 4px 9px); } #hand .face button:focus-visible { background: var(--accent); }
 #hand .face button i { inset: 0; border: 0; border-radius: 0; outline: 0; clip-path: inherit; transform: scale(.9); } #hand .face button:nth-child(3) i { transform: scale(.955); } #hand .face .wrong i { transform: scale(.7); } #hand .face .wrong:nth-child(3) i { transform: scale(.86); }
 #hand .face button:nth-child(1) i { transform-origin: 29.3% 29.3%; } #hand .face button:nth-child(2) i { transform-origin: 70.7% 29.3%; } #hand .face button:nth-child(4) i { transform-origin: 29.3% 70.7%; } #hand .face button:nth-child(5) i { transform-origin: 70.7% 70.7%; }
 #hand .face button:not(.has) i, #hand .sides i:not(.has) { background: #b4b1a9; } @media (prefers-color-scheme: dark) { #hand .face button:not(.has) i, #hand .sides i:not(.has) { background: #55534d; } }      /* an empty one is grey as on the drawn Skewb: a white one must not look empty */
-#hand .sides i { border-radius: 0; box-shadow: none; } #hand .sides i.wrong { outline: 0; background: repeating-linear-gradient(45deg, #111 0 2px, #ff8c1a 2px 4px) !important; } #hand .sides button:has(.wrong) { border-color: #ff8c1a; }
+#hand .sides i { border-radius: 0; box-shadow: none; } #hand .sides i.wrong { outline: 0; background: repeating-linear-gradient(45deg, #111 0 2px, #ff2bd6 2px 4px) !important; } #hand .sides button:has(.wrong) { border-color: #ff2bd6; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 /* the version, in the first line beside the link that every screen has (#128): no line and no height of its own */
 #menuBtn { width: 44px; height: 44px; margin: -.5rem 0; margin-inline-start: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: inline-grid; place-items: center; vertical-align: middle; }

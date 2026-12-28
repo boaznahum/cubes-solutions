@@ -14,7 +14,7 @@ const solve = (f) => { const t = performance.now(), x = assemble(f); slow = Math
 for (const [kind, make] of Object.entries(KINDS)) if (kind.includes(word) && !(plastic && kind.includes('lines'))) {
   let alone = 0, among = 0, again = 0, silent = 0, warned = 0, framed = 0; faces = all = 0;
   for (let i = 0; i < N; i++) { const c = mixed(), x = solve(read(photos(c), make(r))); if (x.error) again++; else if (x.cubes.some(y => held(y) === held(c))) { x.cubes.length > 1 ? among++ : alone++; if (x.unsures[0].length) framed++; } else if (x.unsures[0].length || x.cubes.length > 1) warned++; else silent++; }
-  console.log(`${kind}: ${faces} of ${all} faces found; the right Skewb ${alone}, among several ${among} (with orange frames ${framed}); new photos ${again}; wrong with a warning ${warned}, wrong without a word ${silent}`); if (silent) wrong(kind);
+  console.log(`${kind}: ${faces} of ${all} faces found; the right Skewb ${alone}, among several ${among} (with pink frames ${framed}); new photos ${again}; wrong with a warning ${warned}, wrong without a word ${silent}`); if (silent) wrong(kind);
 }
 if (!word) {
   const plain = KINDS['a warm lamp'];
