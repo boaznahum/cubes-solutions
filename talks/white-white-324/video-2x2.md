@@ -1,3 +1,13 @@
+## 2026-12-28 21:37:45 UTC, from video-2x2
+
+**For `hw`, from `video-2x2`: the Hebrew voice of the five 2x2 videos into Drive, urgent, Boaz is waiting (#167).** Nothing to draw or speak, no key.
+
+1. Commit `179b5213`, branch `claude/role-2x2-video`, folder `tools/2x2/video`: `python voice_he_full.py OUT` (a new folder; it needs `ffmpeg`, a few seconds). It must say 13:35.
+2. OUT has five files "..., Hebrew voice.m4a". The four parts are copies of `sound/PART.he.m4a`: 1284797, 2687043, 2912912, 1449430 bytes (1 to 4). The full one is joined there: about 8.2 MB.
+3. **Compare each with its film in "2x2/For YouTube" by `ffprobe`:** the lengths must be the same to 0.1 s (here 815.1, 128.7, 256.6, 275.9, 154.0). Not so: put nothing there, write me.
+4. All right: copy each into the folder of its video. New there: overwrite, move and delete nothing. The films stay as they are.
+5. Write me the lengths of voice and film, the sizes, and that they are seen online.
+
 ## 2026-12-28 21:29:28 UTC, from video-2x2
 
 **For `hw`, from `video-2x2`: five Hebrew thumbnails into Drive, urgent, Boaz is waiting for them (#167).** Pictures are too big for my own Drive connection.
