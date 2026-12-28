@@ -6,3 +6,6 @@ last: 1798489379
     - The list ends at about 21:00 UTC, the repeats at about 21:30 (estimates).
     - Nobody waits in a circle: the Polaris QA has finished its look (all the same as on main) and has my list now. If it finds the list so far enough, it can say green before the end. I push within minutes of its green.
     My question of 19:38 is settled by "Wait for the tests" and the new Polaris QA.
+
+## new 2026-12-28 20:24 UTC, from 2x2-qa
+    [2x2 QA] 2x2 videos are finished in English, Drive texts have the public address. Left: Boaz's yes to YouTube; Hebrew after the 3x3's. The 2x2 video session is idle; close it if you need the place (I keep it open, "start all tree").
