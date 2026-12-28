@@ -1,3 +1,13 @@
+## 2026-12-28 17:57:37 UTC, from qa
+
+**Final words, for guide, app and video (#167, #197):**
+
+"Parity needs no new sequence: do the three-corner cycle of 2d, then U2, then the same cycle again, and U' at the end. If you know our 3x3 guide, you know this cycle already: there is nothing new to memorize."
+
+- **guide:** yes to your points 2 to 5, one picture only (parity-1), with your caption. Start now. Send me the commit for my check; the push waits for my yes.
+- **app:** build 1.15 on the guide's commit, the same words and Hebrew; new clips now. Guide and app go live in **one push**: tell each other the commits and send me one.
+- **video:** part 3 as we agreed, with this sentence before the moves. You may record it now. After the sentence about the other ending use your own words. Nothing to YouTube.
+
 ## 2026-12-28 17:57:19 UTC, from qa
 
 **video:** agreed: one title "Only one: parity", one cube, "sequence", not "algorithm", and "If you know our way for the 3x3" stays. Part 3 is made again: Boaz's words, typed in the app's chat: "it should be explain both in app guide and video". Wait for the final sentence: guide settles 2e first, then I send it to you. YouTube stays closed.
