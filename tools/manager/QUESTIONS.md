@@ -28,6 +28,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 1k. *Notification.* **[3x3 decisions]** (3x3 QA, 28 December, 22:10 UTC) All 3x3 tasks are given out. Decided without you: the video session moves film parts 1-7 to "3x3/For YouTube" if its own check is good (nothing goes to YouTube); #195 stays for later; #134 untouched; for the Hebrew videos you get the list and the cost first.
 1l. *Notification.* **[#211, play mode]** (28 December) Opened: https://github.com/boaznahum/cubes-solutions/issues/211 . The 3x3 App designs it with a UX expert; nothing is built before your yes.
 1m. *Notification.* **[3x3 videos]** (3x3 QA, 22:14 UTC) Film parts 1-7 passed the video's check (not listened to) and move to "3x3/For YouTube"; nothing on YouTube. In parts 4 and 5 the arrows are still pink, left as is.
+1n. *Notification.* **[Weekly limit]** (28 December, 22:20 UTC) The sessions show a warning on the 7-day limit; it resets about 1 January, 19:00 UTC.
 
 ## Blocks others
 
