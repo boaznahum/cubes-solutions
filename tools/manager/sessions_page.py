@@ -29,9 +29,9 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("held", "Blocked by the shared code, still being tested: the flashing outline (#202) waits for it. Meanwhile it takes what you find in the review.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+        ("work", "Your bug in By hand (#203): with its app session.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("held", "Blocked by the shared code, still being tested: the flashing outline (#202) is built as a trial and goes live after it.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
+        ("work", "Looking at your bug in By hand (#203).", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [

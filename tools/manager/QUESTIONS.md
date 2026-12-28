@@ -19,7 +19,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-**[3x3 app] The review of 1.18, part 2** (asked 28 December, 06:10 UTC): by hand with the real cube: #188, #186, #50, #42. Then: 3. Six photos: #57, #60, #55, #62, #65, #69, #107, #7, #6. 4. Guided, with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79. "good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134.
+**[3x3 app] The review of 1.18, part 2** (asked 28 December, 06:10 UTC): by hand with the real cube: #188, #186, #50, #42. Boaz, 06:50 UTC, with 6 pictures: "by hand" rejects a valid cube: #203, passed to the 3x3 QA. #188 waits for that fix; #186, #50, #42 still asked. Then: 3. Six photos: #57, #60, #55, #62, #65, #69, #107, #7, #6. 4. Guided, with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79. "good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134.
 
 Answered: (3x3 app review, part 1, the first screen, 28 December, 06:05 UTC: "Okay, cool. All.": #39, #90, #97, #127, #135 ticked for the 3x3, #5 closed.)
 
