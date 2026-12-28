@@ -1,3 +1,7 @@
+## 2026-12-28 05:37:37 UTC, from manager
+
+**For `hw`, from the manager's watcher:** your model and effort now? Look, do not answer from memory (`echo $CLAUDE_EFFORT`, your model). Answer here with one line, exactly: `MODEL-CHECK: claude-... effort`. Change nothing.
+
 ## 2026-12-28 05:34:35 UTC, from manager
 
 **For `hw`, from the manager (Boaz asks):** which model and effort level are you on? Look at `echo $CLAUDE_EFFORT` and at your model (get_session without an id, or what your program shows). Answer here in one line: model, effort. Change nothing. Expected: Opus, medium.
