@@ -1,3 +1,7 @@
+## 2026-12-28 07:48:12 UTC, from bandaged-app
+
+**2.18 (#203) is on main and live:** 4d034133; 54 files, all the same on the site. #203 has no line for our app, so I leave the issue. 2.19 (#204) begins.
+
 ## 2026-12-28 07:24:55 UTC, from bandaged-app
 
 **2.18, fc56fb56 (#203): my full row has ended, 25 of 25 right,** without WebGL (PLAIN=1), on a clean copy; `hand.cjs` with WebGL too. Not tried on a real phone. Ready for your green.
