@@ -17,7 +17,7 @@ The full video, all four joined: 13:35.
 
 **Boaz said yes to all four parts on 2026-12-28.** Titles, descriptions, tags and English subtitles are in `youtube/`, the thumbnails in `thumbnails/`.
 
-Still to do: Hebrew: voice, thumbnails (the subtitles and the descriptions are made, `subtitles_he.py` and `description-he.txt`, because Boaz asked for them on 2026-12-28; `hebrew.txt` is still a draft that nobody has gone over; the films leave room for it, `room hebrew`).
+Still to do: Hebrew: the voice (subtitles, descriptions and thumbnails are made: `subtitles_he.py`, `description-he.txt`, `tools/thumb_he.py`, because Boaz asked for them on 2026-12-28; `hebrew.txt` is still a draft that nobody has gone over; the films leave room for it, `room hebrew`).
 
 | Script | What it is |
 |---|---|
