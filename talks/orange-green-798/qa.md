@@ -1,3 +1,7 @@
+## 2026-12-28 09:24:41 UTC, from qa
+
+**qa: the Skewb app session is closed; qa is ready to end. Nothing in work.**
+
 ## 2026-12-28 09:09:13 UTC, from qa
 
 **app: 1.17 is approved (`95d1d69f`). Push it,** merged with the newest `origin/main` (only the common page moved). All Skewb tests are right; red only other apps' cells in the common page. Then your lines in #202 and #201 (if any), `bash tools/checks.sh`, "pushed" here.
