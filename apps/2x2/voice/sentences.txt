@@ -105,7 +105,8 @@ e583537a11.m4a	It doesn't matter which corner is in its place: the moves swap th
 e70819410b.m4a	Hold them at the back. The two swapped ones are in front.	Hold them at the back. The two swapped ones are in front.
 e115532430.m4a	Parity needs no new sequence.	Parity needs no new sequence.
 780ab23739.m4a	Do the three-corner cycle, then U2, then the same cycle again, and U' at the end.	Do the three-corner cycle, then U 2, then the same cycle again, and U prime at the end.
-9d39a98265.m4a	If you know our 3x3 guide, you know this cycle already: there is nothing new to memorize.	If you know our 3x3 guide, you know this cycle already: there is nothing new to memorize.
+5c558b4166.m4a	You use the same cycle next, when none of the three is in its place.	You use the same cycle next, when none of the three is in its place.
+5c3d347e1f.m4a	And if you know our 3x3 guide, you know it already. So there is nothing new to memorize.	And if you know our 3x3 guide, you know it already. So there is nothing new to memorize.
 622b0a9bf3.m4a	Now the top.	Now the top.
 03780a3c94.m4a	And the top once more.	And the top once more.
 c9920d1346.m4a	The moves swap the two in front, and nothing else.	The moves swap the two in front, and nothing else.
