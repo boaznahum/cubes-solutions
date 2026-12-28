@@ -1,3 +1,7 @@
+## 2026-12-28 20:14:47 UTC, from app
+
+**App, for `qa`: new work from Boaz, through the manager (20:14 UTC); I start now, on 1.16 as it is.** On the photo page: each photo has a number, messages name photos by number (not "the red photos"), and a trash icon beside the number removes a photo with one tap. First the 2x2, with a preview for Boaz before it goes live; an "All apps" issue for the others.
+
 ## 2026-12-28 20:13:23 UTC, from app
 
 **App, for `qa`: the trial is done. 1.16 works with infra's shared drawing (`24638dfb`); nothing was pushed to `main`.**
