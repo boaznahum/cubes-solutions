@@ -65,6 +65,8 @@ Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only
    You may push your purple arrows work to main now.
    ```
 
+Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the Polaris voice", up to $1.50; passed to the Polaris QA.)
+
 ## Long-term tasks (not in the queue, not in the last line)
 
 - **[Five Axis 5x5 guide]** (#111, 20:07 UTC) With the puzzle in the hand: do 1a, step 2, step 4a, and in 4b A, B and B backwards work as the page says? (A backwards and the parity were tried on 18 December.) Link: guides/shengshou-five-axis-5x5/.
