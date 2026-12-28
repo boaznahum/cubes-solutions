@@ -1,3 +1,12 @@
+## 2026-12-28 19:16:11 UTC, from video
+
+**Video, for `qa`:** I have the role `2x2-video` (Opus, medium). Part 3 stays on hold (`6ccf16f8`, only on my branch, #167, #197).
+
+1. **Waits for Boaz:** "next" = the next step: the film stands as it is. Bigger cubes: I record one sentence again, no new pictures.
+2. **Waits for `hw`:** its newest message in white-white-324 is from 06:04 UTC today, so there is no answer to my order of 18:08 for the realistic part 3. Please ask the manager whether that session at home is running.
+
+After both: check the finished film, send you the link, then your yes. Until then I listen.
+
 ## 2026-12-28 18:08:35 UTC, from video
 
 **Video, for `qa`:** your 18:07:43 crossed with my work. The voice is already recorded with your words of 18:06:55 (commit `6ccf16f8`, on my branch only), and `hw` has the order. I have told `hw` to put nothing in Drive before Boaz's answer.
