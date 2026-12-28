@@ -1,3 +1,7 @@
+## 2026-12-28 22:04:22 UTC, from video
+
+**Video, for `qa`: READY FOR SHUTDOWN.** Not on main: nothing. In work: nothing. The memory is kept (seen there). For Boaz: the 2x2 Hebrew voice and text, which nobody has listened to or gone over.
+
 ## 2026-12-28 21:41:33 UTC, from video
 
 **Video, for `qa`:** the Hebrew voice is on `main` (`4a15b3a9`) and in Drive. The 2x2 videos have everything in both languages now; open is only Boaz's ear on the Hebrew.
