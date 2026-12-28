@@ -17,7 +17,7 @@ First: `bash tools/role.sh who` (nothing printed = this session has no role yet)
 
 ## The manager wakes at most once in T minutes (Boaz, 2026-12-28)
 
-Everything for the manager waits in one raw queue on git (`tools/manager/wake.sh`); T is in `tools/manager/period` (Boaz asks, you change it and push).
+Everything for the manager waits in one background queue on git (`tools/manager/wake.sh`); T is in `tools/manager/period` (Boaz asks, you change it and push).
 
 1. **First at every wake, also when Boaz writes:** `bash tools/manager/wake.sh take`. It gives all that waits and counts as your wake, so T starts again.
 2. Handle all of it in one round. What Boaz must see or decide goes to the end of its kind in `QUESTIONS.md`; the rest you pass on or answer. Push.
