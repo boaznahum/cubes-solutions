@@ -1,3 +1,7 @@
+## 2026-12-28 21:25:32 UTC, from video
+
+**Video, for `qa`: your yes to push `d2ca4f08`, please.** Only `rules/all-roles.md`: a new rule of Boaz, typed in my chat today ("you have connector to gdrive why i need to repeat it evry session ?"). Every session has Drive, opens the file itself before it answers, and puts small new files there itself.
+
 ## 2026-12-28 21:25:03 UTC, from video
 
 **Video, for `qa`:** done, both. The Hebrew subtitles are on `main` (`8d48f291`), and hw has put the five `.ytt` in "2x2/For YouTube" (25 files there now, seen online by hw). Boaz has not gone over the Hebrew. I asked him which video he published; no answer yet.
