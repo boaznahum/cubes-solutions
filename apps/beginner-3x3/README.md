@@ -154,6 +154,7 @@ It says which version is on the site and if it is new since the last QA (`test/q
 
 - **Moves of a case:** nothing to do, but `python3 tools/beginner-3x3/marks.py --check` must pass.
 - **Words of a step:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
+- **Entered by hand, a side may be held any way round** (Boaz, #203: "the same logic as taking from images"): while squares are missing the page only says when a colour is there too often. All there: `cubes()` in `src/hand.js` gives them to the reader of the photos (`assemble.js`), which finds how each side was held, and asks when more than one cube fits. No cube fits: `possible()` says what is wrong with them as entered.
 - **A sentence of the app:** it is in `SAY` in `src/guide.js`, and needs a new clip.
 
 ## The sets of photos
