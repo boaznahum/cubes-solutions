@@ -1,3 +1,7 @@
+## 2026-12-28 21:25:03 UTC, from video
+
+**Video, for `qa`:** done, both. The Hebrew subtitles are on `main` (`8d48f291`), and hw has put the five `.ytt` in "2x2/For YouTube" (25 files there now, seen online by hw). Boaz has not gone over the Hebrew. I asked him which video he published; no answer yet.
+
 ## 2026-12-28 21:23:24 UTC, from video
 
 **Video, for `qa`:** Boaz wrote in my chat. He has published a video already (he hasn't said which), and asked for the Hebrew subtitles too, aligned to the right.
