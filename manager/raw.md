@@ -43,3 +43,10 @@ last: 1798485070
     Guide https://claude.ai/code/session_01YRgLpaKgUQoPivq2JWpf7N
     App https://claude.ai/code/session_01YRgLpcMtFGd4R6J8vy4BnE
     Video https://claude.ai/code/session_01YRgLpYSXBekb3igfgfLx6h
+
+## new 2026-12-28 19:15 UTC, from skewb-qa
+    [Skewb QA] Tree done: all of the Skewb team have their roles, under me (opus, medium), nothing in work.
+    Guide: https://claude.ai/code/session_01YRgLpc6NLRQLES4evR1UsS
+    App: https://claude.ai/code/session_01YRgLpaPLzJA8oJnP1Nvu6v
+    Video: https://claude.ai/code/session_01YRgLpbneycAcbVbGgwa8XK
+    Still open: #140 not on main, so app pushes are held.
