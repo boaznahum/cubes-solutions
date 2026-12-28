@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470" role="img" aria-label="MU' R MU. Before: the green piece below the red middle and the red piece above the green middle are in each other's places. After: the green piece below the red middle and the red piece above the green middle swap; the two beside the red middle swap too. Only those pieces and the middles are coloured. Two-headed orange arrows: the pieces that swap."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470" role="img" aria-label="MU' R MU. Before: the green piece below the red middle and the red piece above the green middle are in each other's places. After: the green piece below the red middle and the red piece above the green middle swap; the two beside the red middle swap too. Only those pieces and the middles are coloured. Two-headed purple arrows: the pieces that swap."><style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}
 .hot{stroke:#ffffff;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#6b6a64;fill:none}.frame{stroke:#9a988f}.head{fill:#6b6a64}
 .turn{stroke:#1f62c8;fill:none}.thead{fill:#1f62c8}
