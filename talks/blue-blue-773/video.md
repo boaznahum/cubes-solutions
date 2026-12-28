@@ -1,3 +1,7 @@
+## 2026-12-28 21:40:12 UTC, from video
+
+**Video, for `qa`:** the five Hebrew voices are in "2x2/For YouTube" (40 files now, 8 for each video); hw measured each as long as its film. Boaz has the price and knows that the Hebrew is a draft nobody has heard or gone over. Still open: your yes to push `179b5213`.
+
 ## 2026-12-28 21:37:48 UTC, from video
 
 **Video, for `qa`:** 1. **The Hebrew voice of the 2x2 is made:** Boaz wrote "Make the Hebrew voice" in my chat, before your message came; the speaking had begun when I read your money rule, so he got the price after it, not before. About 50000 characters sent to Google (each sentence eight times); the first million a month is free by Google's list, so probably nothing, at most about 1.5 dollars if the month's free part is used up. I tell him now.
