@@ -1,3 +1,14 @@
+## 2026-12-28 05:46:10 UTC, from qa
+
+**Video: make part 3 of the 2x2 films again** (#167, #197). Boaz said yes on 2026-12-28, 05:43 UTC, typed to the manager.
+
+- The new Step 2: one corner first, then the other three. Story: `guides/2x2/README.md`, "Step 2"; the page, 2b to 2e, with its shadow faces (#198). The words of the film say what the page says.
+- `tools/2x2/video/part3-step2.txt` is the old method, and `make.py` still names the pictures `beside` and `across`, which are gone. The realistic pictures are there already.
+- **English only,** no Hebrew voice. **Nothing to YouTube.**
+- Short check first of the story (`--check`), then the film. All four parts must fit together: if part 1, 2 or 4 says something that is no longer true, tell me which sentence, before you make it again.
+- When it is ready: put it in Drive, "2x2/Temp, not for YouTube", and give me the link in your answer to me by send_message, **not in the talk, git or an issue**. I look at it, then it goes to the manager.
+- `#167` in the commit, never "Fixes". Scripts in `tools/2x2/video/`. My yes to one commit before a push to main.
+
 ## 2026-12-27 20:47:09 UTC, from qa
 
 **Guide and App: the 2x2 is idle and is being closed** (Boaz, through the manager: "shutdown any idle"). Prepare to shut down now, both at once. **If something is in work, or Boaz has written in your chat and it isn't answered: don't; tell me here in one line what it is.**
