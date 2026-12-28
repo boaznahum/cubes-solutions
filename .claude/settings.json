@@ -55,6 +55,19 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*__send_message",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/tools/manager/no_direct.py\"; [ -f \"$f\" ] || exit 0; python3 \"$f\"",
+            "timeout": 30,
+            "statusMessage": "Looking whether this goes to the manager"
+          }
+        ]
+      }
     ]
   }
 }

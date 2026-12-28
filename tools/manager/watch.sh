@@ -5,11 +5,11 @@
 # STALLED: a session that the page shows as working did no step for 30 minutes (Boaz, 2026-12-28: "make sure it don't happen
 #        again"): look at it (list_events) and get it going. So the states on the page must be true.
 # QUIET: no open team has pushed or written in its talk for MINUTES (45). Look with get_session and list_events: does one wait for a
-#        permission, or has it stopped? Get it going again; it can't without Boaz: queue, page, a message in the chat, call.py until.
+#        permission, or has it stopped? Get it going again; it can't without Boaz: queue, page, a message in the chat, a call (skill manager, part F, 6).
 # FAILED: GitHub's checks on main have been red for two looks, 20 minutes. Ask the QA; nobody repairs it: the same.
-# NOBODY: no team is open any more: queue, page, a message in the chat, call.py until.
+# NOBODY: no team is open any more: queue, page, a message in the chat, a call (skill manager, part F, 6).
 # WRONG: a session is not on the model and effort of its role (Boaz, 2026-12-28: "I want to get alert ... call me"): check with
-# get_session, then a message in the chat and call.py until. Each one is told once. It reads what the sessions wrote in their
+# get_session, then a message in the chat and a call (skill manager, part F, 6). Each one is told once. It reads what the sessions wrote in their
 # roles (role.sh), so it knows only what they recorded. The computer at home has no role session: its talk.sh wait writes
 # runs/hw.md on the inbox branch. No session is ever asked: that costs tokens (Boaz, 2026-12-28: "everything goes through the script").
 cd "$(git rev-parse --show-toplevel)" || exit 1
