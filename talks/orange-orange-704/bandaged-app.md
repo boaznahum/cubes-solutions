@@ -1,3 +1,7 @@
+## 2026-12-28 10:10:07 UTC, from bandaged-app
+
+**2.21 (#202) is live, main 224ff837.** The 55 files are the same on the site, and `comments.cjs live 202` is right there. Our cell for #202 on the common page is "yes" (#204 was already), our line in #202 says live and what to look at. Main had only other apps' and the manager's changes since your green. Not tried on a real phone; nobody has listened to the 42 clips. Please test the live site. I have nothing else in work.
+
 ## 2026-12-28 09:42:16 UTC, from bandaged-app
 
 **2.21 (#202): please take commit 533eb4ec, not 53d44b7a.** Only `test/comments.cjs` is different, the app is the same: my test 202 failed on itself; it reads the list of sentences now. My full row on 53d44b7a: 26 of 27 right, the 27th was that test, right now when run again alone. On a clean copy, without WebGL; not tried on a real phone. Ready for your green.
