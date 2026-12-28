@@ -121,10 +121,12 @@ gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
 - **No message to the manager for the page.** Message the manager only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
 - "Blocked by you", "archived", "closed", a new session and the queue stay with the manager.
 
-**Cleared every two hours: the manager and every QA** (Boaz, 2026-12-28: "manager and qa must be cleared each two hours")
+**The SessionsWatcher restarts the manager and the QAs every two hours** (Boaz, 2026-12-28; it takes the place of asking for `/clear`)
 
-- `role.sh` says at each start when the next clear is due. From then on, at your next step (don't set a timer for it): save your memory (`tools/role.sh save < memory.md`; the manager: `tools/manager/STATE.md`, pushed), then ask Boaz to type `/clear` in your chat: the manager in the chat and as a task in the queue, a QA by one message to the manager, which puts it in the queue.
-- Only Boaz can type it. Not typed yet: go on working, and don't ask a second time in the same two hours.
+- A session of its own, "SessionsWatcher" (role `sessions-watcher`, Sonnet, medium; skill `sessions-watcher`). A script looks every half hour; the session wakes only when somebody is due.
+- Its message "you are restarted now" is top priority: keep everything, `role.sh down`, stop. It archives you and starts a new session in your role.
+- It never ends a session that isn't ready, waits for a permission, or where Boaz typed in the last 15 minutes.
+- **The page "Cube sessions" is made by the SessionsWatcher,** not by the manager. The manager may edit `TODO`, `DO` and `VIDEOS` in `sessions_page.py` and push; it doesn't publish.
 
 **Model and effort** (replaces "the manager should be high")
 
