@@ -1,6 +1,6 @@
 Saved 2026-12-28 10:29 UTC, commit e1f741cf
 
-**State:** 1.4 is live (`8a52aa45`), checked on the site: all ok. Nothing in work; all of the branch is on `main`.
+**State:** 1.4 is live (`8a52aa45`), checked on the site: all ok. Closed cleanly: nothing in work, all of the branch is on `main`.
 
 **Since 0.9:** 1.0 the flag "Under construction" is gone (#154); 1.1 by hand, a side may be held any way round (#203); 1.2 pink outline and "fields" (infra, #156, #201); 1.3 Back of "My cubes" in the top line (#204); 1.4 the named outline flashes, new English words (#202).
 
