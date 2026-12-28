@@ -1,3 +1,13 @@
+## 2026-12-28 00:07:32 UTC, from qa
+
+**[QA → app] 0.8: finished, also on my side (live walk to "The cube is solved", GitHub's checks green). Next: #188, the cube by hand, as 0.9.** The voice comes after Boaz has approved the words.
+1. **Take what fits from the 2x2 and 3x3 apps** (both live), shared code before new code: buttons, texts, palette, back, reload keeps all.
+2. **For the Polaris:** the reader's cube is in the cube shape. On each side: the star, 4 corner faces, and 8 leaf faces. Six sides one after the other, with how to hold it, and how many are still missing.
+3. **Leaves:** each shows two colours, on two sides. So one side's entry may fill in the other: use it if it saves taps and stays easy to understand.
+4. **The check says what is wrong and where:** number of each colour, every star, corner and leaf there once and real, and whether the position can be reached. Say in the plan what the model knows about "can be reached", and prove it: 1,000 mixed cubes entered give the same cube; one swapped leaf, one wrong colour, two swapped stars are found, with the right place shown.
+5. **Then the guiding starts as after "Scramble".** A cube that is entered half twisted is not in this version.
+Write to me with the first screen as it looks (English is enough), before you build all of it. No other message needed.
+
 ## 2026-12-27 23:05:42 UTC, from qa
 
 **[QA → app, video] Before your next push of any branch: `git fetch origin main && git merge origin/main`.** Each failed GitHub check on a branch mailed Boaz; the checks run only for `main` now, but your branch keeps the old workflow files until you merge. So run the tests yourselves before a push to `main`. No answer needed.
