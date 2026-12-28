@@ -38,6 +38,17 @@ put() {     # FILE, the text of the commit, and the function that prints the new
   echo "not sent"; return 1
 }
 
+runs() {    # the computer at home only: its model and effort to runs/hw.md, when they change. Read by the manager's watcher and page,
+            # so no Claude is ever asked (Boaz, 2026-12-28). Nothing is assumed: what can't be read is left out.
+  local m="" f
+  for f in "$HOME"/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl; do [ -n "$CLAUDE_CODE_SESSION_ID" ] && [ -f "$f" ] &&
+    m=$(grep '"type":"assistant"' "$f" | grep -o '"model":"claude-[a-z0-9-]*"' | tail -1 | cut -d'"' -f4); done
+  [ -n "$m$CLAUDE_EFFORT" ] || return 0
+  new=$(echo "title: hw"; echo "session: 01YRgLpYm78de65kZ4M4DSwV"; [ -z "$CLAUDE_EFFORT" ] || echo "effort: $CLAUDE_EFFORT"; [ -z "$m" ] || echo "model: $m")
+  [ "$new" = "$(git show "$ref:runs/hw.md" 2>/dev/null)" ] && return 0
+  said() { printf '%s\n' "$new"; }; put runs/hw.md "hw: model and effort" said > /dev/null
+}
+
 news() {    # ID ME: prints what the others wrote since the last time; false if nothing
   local mark was now new; mark=$(git rev-parse --absolute-git-dir)/talk-$1-$2
   was=$(cat "$mark" 2>/dev/null); now=$(git rev-parse "$ref")        # commit by commit: the order in which the messages came
@@ -73,7 +84,7 @@ send)
 wait)
   [[ $2 =~ $word && $3 =~ $word ]] || { echo "bash talk.sh wait ID ME"; exit 2; }
   get; git cat-file -e "$ref:talks/$2" 2>/dev/null || { echo "no talk has the ID $2"; exit 1; }
-  for _ in $(seq 220); do news "$2" "$3" && exit 0; sleep 30; get; done
+  for _ in $(seq 220); do [ "$3" != hw ] || runs; news "$2" "$3" && exit 0; sleep 30; get; done
   echo "nothing new in 110 minutes: run it again"; exit 1
   ;;
 read)
