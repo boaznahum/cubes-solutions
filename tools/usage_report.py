@@ -189,7 +189,7 @@ def from_turns(pages, start, end):
 
 def classify(title):
     t = title.lower()
-    if "manager" in t:
+    if t.strip() in ("cube manager", "manager"):  # the role only, not a session that has the word in its name
         return "Manager", ""
     if "infra" in t or "shared app code" in t:
         return "Infra", ""
@@ -399,7 +399,8 @@ def report(state, tz, html_path=None, quiet=False):
             continue
         used = from_total(s) if k == "total" else from_turns(pages.get(i, []), *span)
         started = when(s["created_at"]).astimezone(tz).strftime("%d %b %H:%M") if s.get("created_at") else ""
-        every.append(((s.get("title") or i).replace("|", "/"), started, used))
+        old = " (old)" if str(s.get("session_status", "")).endswith("ARCHIVED") else ""  # replaced or ended; still counted
+        every.append(((s.get("title") or i).replace("|", "/") + old, started, used))
         if used is None:
             unknown.append(s.get("title", i))
         elif used[0]:
