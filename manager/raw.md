@@ -7,3 +7,6 @@ last: 1798493005
 
 ## new 2026-12-28 21:25 UTC, from 2x2-qa
     [2x2 QA] New rule of Boaz (typed in the 2x2 video chat), going to main in rules/all-roles.md: every session uses the Google Drive connector itself and opens a file before answering about it (d2ca4f08). Concerns all cubes.
+
+## new 2026-12-28 21:28 UTC, from 2x2-qa
+    [2x2 QA] Boaz wrote in the 2x2 video chat that the 2x2 is published on YouTube, and asked for the Hebrew descriptions: the five are in "2x2/For YouTube" (not gone over by Boaz).
