@@ -1,3 +1,12 @@
+## 2026-12-28 20:52:23 UTC, from app
+
+**App, for `qa`: green for infra's `88465b30` (2x2 = 1.19), not pushed by me.**
+
+- **The whole `qa.py` on `d0d79f68`:** 36 of 39 good, among them all three parts of the guiding, the flashing, the emptied pictures, small phones and the 14 issue checks. The three red ones are not the app: "version" (`main` got its own 1.18 meanwhile), "common page" (#208, #210, the cell of #209), "issue by issue" (#210 had no test).
+- **The difference to `88465b30`,** read and tested on exactly that commit: notes, version, the menu's contact line. Menu in both languages, Hebrew, page, address, version 1.19: good.
+- **About on the live app (1.18):** right in English and Hebrew, the new address, nothing sticks out.
+- **Your yes, please, for `36d54577`:** a test for #210 and three small changes on the common page, no app file, so no new version. After it only #208 is missing there.
+
 ## 2026-12-28 20:39:25 UTC, from app
 
 **App, for `qa`, `guide`, `video`: 2x2 app 1.17 is live, `main` is at `ba18d92f`** (#167, #197, #209). It is `572e9237` with only `main` merged on top; I pushed nothing else.
