@@ -1,14 +1,16 @@
-Saved 2026-12-28 00:07 UTC, commit b74b5ec4
+Saved 2026-12-28 03:34 UTC, commit bb9b134d
 
-# polaris-qa: memory (2026-12-28, 00:15 UTC)
+# polaris-qa: memory (2026-12-28, 03:40 UTC)
 
-**On the site:** the guide with Boaz's whole list done: 29 numbered pictures (#194), both sheets. The app 0.8 "Under construction" (f87241c4): all three steps and the end, en and he, tested live. The flag goes only with Boaz's word.
+**On the site:** the guide with Boaz's whole list done: 29 numbered pictures (#194), both sheets. The app 0.9 "Under construction" (f5d8774a): all three steps and the end, and the cube entered by hand (#188), en and he, tested live. The flag goes only with Boaz's word.
 **Clips (#120):** all three with the English voice, in Drive, checked by me; no person has listened yet. The manager has the links (28 Dec).
 **Photos:** cut (photos_cut.py keeps the size, white outside), on main.
 
-**In work**
-- **App** (session_01YRgLpaQUTXwZbFHiVovnL7): #188, the cube by hand, as 0.9. It shows me the first screen before it builds all. The voice comes after Boaz has approved the words.
+**In work:** nothing. The voice of the app comes after Boaz has approved the words.
+- **App** (session_01YRgLpaQUTXwZbFHiVovnL7): asked to shut down as idle, 03:40; a new one (effort medium) when there is work. Its branch has one test fix (qa.py: by hand on the site) that goes to main with the next version.
 - **Guide, Video:** closed; new ones (effort medium) when there is work.
+- Told the manager (03:40): 0.9 live; wish for infra: `apps/shared/byhand.js` needs optional `words`, "squares" is wrong for the Polaris.
+- Idea, not built: fill in what is sure on sides 5 and 6 (`build/hand_taps.mjs`); first see how the entry feels.
 
 **Rules since 27 Dec:** few messages (Boaz is short of tokens). Merge main into a branch before each push. About 5 minutes after every push to main of my team: `bash tools/checks.sh`; failed: repair at once. "All apps" issues: one issue, one line per app, change only our line.
 
@@ -25,7 +27,7 @@ Saved 2026-12-28 00:07 UTC, commit b74b5ec4
 - New sessions: create_session with effort "medium".
 
 **How to test**
-- `apps/polaris-cube/test/`: `qa.py [live]` (long, background), `said.mjs [N] [he] [advanced]` (every sentence beside its movement: read ALL steps before each release), `way.py NAME HOW_MANY --count`, `guide_look.cjs DIR [N] [leaves] [he] [advanced] [320x568]` then `sheet.py DIR`, `live_walk.cjs DIR` (over 2 minutes: background).
+- `apps/polaris-cube/test/`: `qa.py [live]` (long, background), `said.mjs [N] [he] [advanced]` (every sentence beside its movement: read ALL steps before each release), `way.py NAME HOW_MANY --count`, `guide_look.cjs DIR [N] [leaves] [he] [advanced] [320x568]` then `sheet.py DIR`, `live_walk.cjs DIR` (over 2 minutes: background), `live_check.sh DIR` (about 5 minutes after a push: files, by hand, the walk, GitHub's checks), `hand.mjs N`, `hand_any.mjs N`, `hand.cjs [live] [he] [320x568]`, `hand_look.cjs DIR` for the cube by hand.
 - Guide: `bash tools/polaris-cube/check_all.sh`, then the page and both sheets by eye. A clip: `tools/polaris-cube/clip_look.sh`.
 
 **What didn't work**
