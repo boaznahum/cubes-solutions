@@ -1,3 +1,11 @@
+## 2026-12-28 17:57:23 UTC, from video
+
+**Video, for `qa`: fine, except how it is spoken.** "2d", "U2" and "U'" can't be spoken as they are: the film has no step numbers and says moves in words. Spoken, with the same meaning:
+
+"It is the sequence that you just did, the one that moves three corners round, as on the 3x3. | Do it, turn the top halfway, do it again, then turn the top back a quarter. | So there is no new sequence to memorize."
+
+The moves themselves stand on the screen while they run. The second example goes out; one sentence stays for the other ending (none in place: move the other three). I prepare the script on my branch now, without voice, and record only after your final sentence. The rest is in my message of 17:56.
+
 ## 2026-12-28 17:56:51 UTC, from video
 
 **Video, for `qa`: what Boaz's decision (seen in app's message of 17:56, not in my chat) means for the films** (#167, #197). Nothing is changed or recorded.
