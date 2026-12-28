@@ -15,7 +15,7 @@ record on disk, so no number is typed again.
 Times without an offset are in --tz (default Asia/Jerusalem). "current" is the running 5-hour limit window.
 A session that began inside the window is counted by its own total; an older one, turn by turn.
 """
-import argparse, glob, html, json, os, re, subprocess, sys, time
+import argparse, contextlib, glob, html, io, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -379,7 +379,14 @@ def ask(state, minutes):
         time.sleep(30)
 
 
-def report(state, tz, html_path=None):
+def report(state, tz, html_path=None, quiet=False):
+    if quiet:  # the page only: print one line, so that no model has to carry or retype the tables
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            report(state, tz, html_path)
+        print(next(line for line in out.getvalue().splitlines() if line.startswith("**Total:")).strip("*"))
+        print(html_path)
+        return
     sessions, pages, _, limit_end = collect(state)
     span = window(state, limit_end)
     missing = todo(state)
@@ -469,6 +476,7 @@ def main():
     p.add_argument("--minutes", type=float, default=5, help="with ask: how long to wait for the answer")
     p.add_argument("--tz", default="Asia/Jerusalem")
     p.add_argument("--html", help="with report: also write a page to this file")
+    p.add_argument("--quiet", action="store_true", help="with report --html: print only the total and the path")
     a = p.parse_args()
     if a.command == "local":  # no time zone names here: Windows may not have them
         start, end, request = a.window
@@ -500,7 +508,7 @@ def main():
     elif a.command == "ask":
         ask(state, a.minutes)
     else:
-        report(state, ZoneInfo(state["tz"]), a.html)
+        report(state, ZoneInfo(state["tz"]), a.html, a.quiet and bool(a.html))
 
 
 if __name__ == "__main__":
