@@ -62,6 +62,8 @@ show() {    # ID: all that a session of this role must know
   if git cat-file -e "$ref:memory/$1.md" 2>/dev/null; then echo; echo "--- Your memory (the issues are right where it is older)"; git show "$ref:memory/$1.md"; echo "--- End of the memory"; echo; fi
   [[ $(field state) == ready* ]] && echo "- You were ready to end. If you go on now: bash tools/role.sh take $1"
   echo "- Read \"The sessions of a cube\" in HOW-TO-MAKE-A-GUIDE.md."
+  case $job in qa|manager) m=Sonnet ;; *) m=Opus ;; esac
+  echo "- FIRST check your model and effort (get_session): $m, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } < message.md"; done
   echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
   case $job in
