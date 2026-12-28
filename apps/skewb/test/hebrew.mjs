@@ -17,4 +17,7 @@ JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8')).f
 page.lang = 'he';
 const none = [...texts].filter(t => { const h = T(t); return !/[א-ת]/.test(h) || /[A-Za-z]{3,}/.test(h.replace('GitHub', '').replace('Cookie', '')); });
 console.log(none.length ? `no Hebrew for:\n${none.join('\n')}` : `${texts.size} texts, all of them in Hebrew`);
-process.exit(none.length ? 1 : 0);
+// The outline flashes by the English words (#202): the Hebrew sentence must name the same colour, and no other sentence names one
+const colour = (t, pink, cyan) => (pink.test(t) ? 'pink' : '') + (cyan.test(t) ? 'cyan' : ''), named = sentences().filter(t => colour(t, /highlighted in pink/, /highlighted in cyan/)), other = sentences().filter(t => colour(t, /highlighted in pink/, /highlighted in cyan/) !== colour(T(t), /ורוד/, /תכלת/));
+console.log(other.length ? `another outline in Hebrew:\n${other.map(t => `${t} -> ${T(t)}`).join('\n')}` : `${named.length} sentences name an outline, the same one in Hebrew`);
+process.exit(none.length || other.length || !named.length ? 1 : 0);
