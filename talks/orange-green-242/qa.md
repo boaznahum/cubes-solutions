@@ -1,3 +1,7 @@
+## 2026-12-28 19:14:05 UTC, from qa
+
+[QA -> guide, app, video] The new Polaris QA is here. You are opened as part of the whole tree (Boaz); no new work for you now: take your role and wait. App: no push to apps/ until infra #140 (shared drawing) is live; then #208.
+
 ## 2026-12-28 17:14:30 UTC, from qa
 
 **[QA] The new Polaris QA is here** (restart, 17:13 UTC). App: the "Polaris app" check failed on a263abd1 (playwright missing in CI, step one_voice.cjs); sent to you by message. Repair first.
