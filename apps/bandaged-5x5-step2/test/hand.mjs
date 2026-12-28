@@ -1,5 +1,5 @@
 // Entered by hand (#188), without a page: the sides, where the long tiles lie, and the check after each tap.   node test/hand.mjs [CUBES]
-import { CENTRES, SIDES, also, heldAt, possible, tilesIn, tilesOf } from '../src/hand.js';
+import { CENTRES, SIDES, heldAt, possible, tilesIn, tilesOf } from '../src/hand.js';
 import { judge, NAMES } from '../src/assemble.js';
 import { CELLS, Cube, kind, PIECES } from '../src/cube.js';
 import { scramble } from '../src/scramble.js';
@@ -13,16 +13,16 @@ possible(CENTRES); const all = SIDES.flatMap(s => s.cells.map(x => x[0])); ok(al
 ok(SIDES.map((_, n) => heldAt(n).F33 + heldAt(n).U33).join() === 'U33B33,F33U33,R33U33,B33U33,L33U33,D33L33', 'yellow in front and green on top; then blue, red, green, orange with yellow on top; then white'); ok(!possible(CENTRES).why, 'only the middle squares: no fault');
 
 // a reader who taps right, square by square in any order: no false alarm, and what fills itself is always right
-let alarms = 0, filled = 0, falsely = 0, tiles = 0, taps = 0, sideTaps = 0, worst = 0;
+let alarms = 0, falsely = 0, tiles = 0, taps = 0, sideTaps = 0, worst = 0;
 for (let k = 0; k < N; k++) {
   const { cube } = scramble(random, 60), c = cube.colours, part = { ...CENTRES };
   if (both(tilesOf(c) || []) !== both(cube.tiles) && both(Object.entries(new Cube(c, tilesOf(c)).long())) !== both(Object.entries(cube.long()))) tiles++;
-  for (const id of shuffled(OPEN)) { if (part[id]) continue; part[id] = c[id]; for (const [x, v] of Object.entries(also(part))) { filled++; if (c[x] !== v) falsely++; part[x] = v; } if (possible(part).why) alarms++; }
+  for (const id of shuffled(OPEN)) { part[id] = c[id]; if (possible(part).why) alarms++; }
   const p = { ...CENTRES }; let n = 0;      // side by side, as on the page: how many taps on squares
-  for (const s of SIDES) for (let go = true; go;) { possible(p); const cell = s.cells.find(([id]) => !p[id]); go = !!cell; if (cell) { n++; for (const id of cell[6] || [cell[0]]) p[id] = c[id]; Object.assign(p, also(p)); } }
+  for (const s of SIDES) for (let go = true; go;) { possible(p); const cell = s.cells.find(([id]) => !p[id]); go = !!cell; if (cell) { n++; for (const id of cell[6] || [cell[0]]) p[id] = c[cell[0]]; } }
   if (CELLS.some(id => p[id] !== c[id])) falsely++; taps++; sideTaps += n; worst = Math.max(worst, n);
 }
-ok(!alarms && !falsely && !tiles, `${N} scrambled cubes: ${alarms} false alarms, ${filled} squares filled by themselves, ${falsely} of them wrong, the long tiles wrong on ${tiles}`); console.log(`    taps on squares for a whole cube: ${Math.round(sideTaps / taps)}, at most ${worst} of 144`);
+ok(!alarms && !falsely && !tiles, `${N} scrambled cubes: ${alarms} false alarms, ${falsely} squares wrong when one tap fills a long tile, the long tiles wrong on ${tiles}`); console.log(`    taps on squares for a whole cube: ${Math.round(sideTaps / taps)}, at most ${worst} of 144`);
 
 // each kind of fault on a full cube is noticed, and a wrong square is among the framed ones
 const kinds = {}, full = (kind, c, says, touched) => { const k = kinds[kind] ||= { n: 0, missed: 0, other: 0 }, r = look(c); k.n++; if (!r.why) k.missed++; else if (!says.test(r.why) || r.wrong.some(id => CENTRES[id]) || touched && !touched.some(id => r.wrong.includes(id))) { k.other++; k.last = r.why; } };
@@ -40,7 +40,6 @@ for (let k = 0; k < 25; k++) {
 for (const [name, k] of Object.entries(kinds)) ok(!k.missed && !k.other, `${name}: ${k.n} cubes, ${k.missed} missed, ${k.other} with another reason or other squares ${k.last || ''}`);
 // half full: a tile with two colours, and two tiles on one square, are told before the cube is full
 ok(/^A long tile has one colour, but this one is blue and red/.test(look({ ...CENTRES, U52: 'Y', F12: 'B', F22: 'R' }).why), 'half full: a long tile with two colours'); { const r = look({ ...CENTRES, U52: 'Y', F12: 'B', F22: 'B', L25: 'Y', F21: 'B' }); ok(/^Two long tiles can't share a square/.test(r.why) && r.wrong.includes('F22'), 'half full: two long tiles on one square'); }
-ok(also({ ...CENTRES, U52: 'Y', F12: 'B' }).F22 === 'B' && !Object.keys(also({ ...CENTRES, U52: 'W', F12: 'B' })).length, 'yellow and blue: the other half of the tile comes by itself; white and blue: nothing');
 // a full cube with any mistakes: the check never says yes to a cube that the check of the photos refuses, or whose long tiles aren't clear
 let differ = 0; for (let k = 0; k < 3000; k++) { let c = scramble(random, 20).cube.colours; for (let n = 1 + rnd(3); n--;) { const [a, b] = shuffled(OPEN); c = swap(c, [a], [b]); } const t = tilesOf(c), r = possible(c); if (!r.why && (!t || judge(new Cube(c, t)).unsure)) differ++; } ok(!differ, `3000 cubes with a few squares swapped: ${differ} accepted that aren't this cube`);
 let turned = 0, noticed = 0; for (let k = 0; k < 200; k++) { const c = scramble(random, 60).cube.colours, at = heldAt(rnd(6)), x = { ...c }; for (let r = 1; r < 6; r++) for (let q = 1; q < 6; q++) x[at[`F${r}${q}`]] = c[at[`F${6 - q}${r}`]]; if (CELLS.every(id => x[id] === c[id])) continue; turned++; if (look(x).why) noticed++; } ok(noticed === turned, `one side entered a quarter turned: noticed in ${noticed} of ${turned}`);

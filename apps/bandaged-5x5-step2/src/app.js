@@ -17,7 +17,7 @@ import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
-import { also, CENTRES, drawnTiles, heldAt, possible, SIDES, tilesOf, turnTo as turnOfSide, upTo } from './hand.js';
+import { CENTRES, drawnTiles, heldAt, possible, SIDES, tilesOf, turnTo as turnOfSide, upTo } from './hand.js';
 import { FIRST } from './layers.js';
 import { lang, setLang, show, T } from './words.js';
 
@@ -254,7 +254,7 @@ $('yes').onclick = () => { const cube = chosen(); if (was) mine.becomes(was, cub
 // ---- or entered by hand, colour by colour (#188). What is there is kept until the guiding starts with it; it is in the address too, for a browser that keeps nothing.
 const handView = new Map(), COLOURS = Object.fromEntries([...'YWBGRO'].map(c => [c, [HEX[c], NAMES[c]]]));
 const heldAs = (c, side) => new Cube(Object.fromEntries(CELLS.map(id => [id, c[id] || 'grey'])), drawnTiles(c)).turn(upTo(side));
-const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 25, sides: SIDES, given: CENTRES, check: possible, also, T, leave: () => { now = null; screen('photos'); },
+const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 25, sides: SIDES, given: CENTRES, check: possible, T, leave: () => { now = null; screen('photos'); },
   draw(el, c, side, wrong, turn) {      // small, without the hidden faces: each side is on the page anyway
     if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el), cube = heldAs(c, side), at = heldAt(side), long = cube.long(), marks = CELLS.filter(id => wrong.includes(at[id]) && !(long[id] < id)).map(id => ({ place: long[id] ? `${id} ${long[id]}` : id, colour: 'orange', only: true }));
     d.stop(); if (turn) d.play(heldAs(c, side - 1), [turnOfSide(side)]).then(done => done && d.show(cube, marks)); else d.show(cube, marks);

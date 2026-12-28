@@ -24,21 +24,20 @@ export function tilesIn(c) {
 export function tilesOf(c) {
   const l = tilesIn(c), used = l.flatMap(t => t.shows.flat()); return l.length === 16 && new Set(used).size === used.length && l.every(t => t.shows.every(([a, b]) => c[a] === c[b])) ? l.map(t => t.tile) : null;
 }
-/** What follows from the squares that are there: the other half of a long tile */
-export const also = c => Object.fromEntries(tilesIn(c).flatMap(t => t.shows).filter(([a, b]) => !c[a] !== !c[b]).map(([a, b]) => (c[a] ? [b, c[a]] : [a, c[b]])));
 /** For the drawing: only the tiles that have one colour so far, on each face where they are seen */
 export const drawnTiles = c => tilesIn(c).filter(t => t.shows.every(([a, b]) => c[a] === c[b])).map(t => t.tile);
 
+const big = t => t[0].toUpperCase() + t.slice(1);
 let joined = {};                                                   // {square: the other half of its long tile}, as the colours were at the last check
-const half = c => Object.fromEntries(tilesIn(c).flatMap(t => t.shows).filter(([a, b]) => c[a] === c[b]).map(p => p));
-const face = k => COLOUR_OF[k], HOW = n => { const at = heldAt(n), front = NAMES[face(at.F33[0])], up = NAMES[face(at.U33[0])], says = `the ${front} middle square comes to the front.`; return n ? `${MOVES[n] === 'y' ? 'Turn the whole cube to the left' : 'Tilt the whole cube away from you'}: ${says}` : `Hold your cube with the ${front} middle square in front and the ${up} one on top. A long tile is two squares.`; };
+const half = c => Object.fromEntries(tilesIn(c).flatMap(t => t.shows).filter(([a, b]) => c[a] === c[b]));
+const face = k => COLOUR_OF[k], HOW = n => { const at = heldAt(n), front = NAMES[face(at.F33[0])], up = NAMES[face(at.U33[0])]; return n ? `${MOVES[n] === 'y' ? 'Turn the whole cube to the left' : 'Tilt the whole cube away from you'}: ${front} middle square in front.` : `${big(front)} middle square in front, ${up} on top. A long tile is two squares.`; };
 export const SIDES = MOVES.map((_, n) => {
   const at = heldAt(n), places = [1, 2, 3, 4, 5].flatMap(r => [1, 2, 3, 4, 5].map(k => [at[`F${r}${k}`], (k - 1) / 5, (r - 1) / 5])), where = Object.fromEntries(places.map(([id, x, y]) => [id, [x, y]]));
   /** A long tile is one field: its name is the square at the edge of the face, and one tap fills both. */
   return { how: HOW(n), get cells() { const second = new Set(Object.values(joined)); return places.filter(([id]) => !second.has(id)).map(([id, x, y]) => { const b = joined[id]; if (!b) return [id, x, y, .2, .2]; const [X, Y] = where[b]; return [id, Math.min(x, X), Math.min(y, Y), x === X ? .2 : .4, y === Y ? .2 : .4, '', [id, b]]; }); } };
 });
 
-const AWAY = Object.fromEntries(['FB', 'BF', 'UD', 'DU', 'LR', 'RL'].map(([a, b]) => [face(a), face(b)])), big = t => t[0].toUpperCase() + t.slice(1), PIECE = { corner: 'corner', midge: 'edge middle', wing: 'edge half' };
+const AWAY = Object.fromEntries(['FB', 'BF', 'UD', 'DU', 'LR', 'RL'].map(([a, b]) => [face(a), face(b)])), PIECE = { corner: 'corner', midge: 'edge middle', wing: 'edge half' };
 /** {wrong, why}: the squares that can't be so, and the first reason. An empty square is no fault. */
 export function possible(c) {
   joined = half(c);

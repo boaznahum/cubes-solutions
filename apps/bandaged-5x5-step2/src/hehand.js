@@ -4,8 +4,8 @@ const KIND = { corner: 'פינה', 'edge middle': 'אמצע צלע', 'edge half'
 const FAULT = { 'one corner is twisted': 'פינה אחת מסובבת במקום שלה', 'one edge middle is flipped': 'אמצע צלע אחד הפוך', 'two pieces are swapped': 'שני חלקים התחלפו' };
 export const EXACTHAND = { 'By hand': 'ביד', 'Enter your cube by hand': 'להזין את הקובייה ביד' };
 export const PATTERNSHAND = [
-  [/^Hold your cube with the (\w+) middle square in front and the (\w+) one on top\. A long tile is two squares\.$/, (_, a, b) => `החזיקו את הקובייה כשהמשבצת האמצעית ה${F[a]} מקדימה וה${F[b]} למעלה. אריח ארוך הוא שתי משבצות.`],
-  [/^(Turn the whole cube to the left|Tilt the whole cube away from you): the (\w+) middle square comes to the front\.$/, (_, how, c) => `${how[1] === 'u' ? 'סובבו את כל הקובייה שמאלה' : 'הטו את כל הקובייה מכם והלאה'}: המשבצת האמצעית ה${F[c]} עוברת קדימה.`],
+  [/^(\w+) middle square in front, (\w+) on top\. A long tile is two squares\.$/, (_, a, b) => `המשבצת האמצעית ה${F[a.toLowerCase()]} מקדימה, ה${F[b]} למעלה. אריח ארוך הוא שתי משבצות.`],
+  [/^(Turn the whole cube to the left|Tilt the whole cube away from you): (\w+) middle square in front\.$/, (_, how, c) => `${how[1] === 'u' ? 'סובבו את כל הקובייה שמאלה' : 'הטו את כל הקובייה מכם והלאה'}: המשבצת האמצעית ה${F[c]} עוברת קדימה.`],
   [new RegExp(`^There are (\\d+) (\\w+) squares\\. Each colour is there 25 times\\.${HELD}`), (_, n, c, more) => `יש ${n} משבצות ${MANY[c]}. כל צבע מופיע 25 פעמים.${held(more)}`],
   [new RegExp(`^There are (\\d+) (\\w+) ([XT])-centres\\. Each colour is there 4 times\\.${HELD}`), (_, n, c, t, more) => `יש ${n} מרכזי ${t} ${MEN[c]}. כל צבע מופיע 4 פעמים.${held(more)}`],
   [new RegExp(`^No ${K} has (\\w+) twice\\.${HELD}`), (_, k, c, more) => `אין ${KIND[k]} עם ${M[c]} פעמיים.${held(more)}`],
