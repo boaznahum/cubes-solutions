@@ -1,8 +1,8 @@
 # Part 3: step 2, slowly. Edit, then run:  python3 make.py part3-step2.txt
 # The guide's 2a to 2e: one corner in its place first, at the front right, then the other three.
-# ticks on = a tick on each corner that is in its place.  picture count-2, cycle-2, parity-1, parity-2 = the guide's pictures; it stops
-# if our cube isn't like that.  The same solve as the story's (solve.txt, line 2): none of the other three. Two more cubes: only one
-# of them, at the back right, and at the back left.  All commands: README.md
+# ticks on = a tick on each corner that is in its place.  picture count-2, cycle-2, parity-1 = the guide's pictures; it stops
+# if our cube isn't like that.  The same solve as the story's (solve.txt, line 2): none of the other three. One more cube: only one
+# of them, parity.  All commands: README.md
 
 voice Umbriel
 speed 1.1
@@ -91,28 +91,19 @@ wait 1
 picture parity-1
 text The guide's picture: the two at the left change places.|Don't turn the whole cube before the moves.
 wait 1
-text The moves are the same as before, twice,|with a half turn of the top between, and one more turn of the top at the end.
+text It is the sequence that you just did, the one that moves|three corners round, as on the 3x3.
+wait 0.5
+text Do it, turn the top halfway, do it again,|and then turn the top a quarter.
+wait 0.5
+text So there is no new sequence to memorize.
+wait 0.5
 do U R U' L' U R' U' L U2 U R U' L' U R' U' L U'
 picture off
 text Count the other three again.|All three are in their places, so this step is done.
+wait 0.5
+text If it is none, move the other three, as before.|Parity doesn't come again.
 wait 1.5
 same solved R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'
-
-title Parity, with another corner
-show solved R' D' R D R' D' R D R' D' R D R' D' R D U R' D' R D R' D' R D U' y2 L' U R U' L U R' U' L' U R U' L U R' U' U L' U R U' L U R' U' U2 L' U R U' L U R' U'
-text And one more cube. Again only one of the other three is in its place,|but now it is the one at the back left.
-wait 1.5
-picture parity-2
-text It doesn't matter which one it is.|This is parity too, and the moves are the same.
-do U R U' L' U R' U' L U2 U R U' L' U R' U' L U'
-picture off
-text Count the other three again: now it is none.|You know what to do then: move the other three.
-do U R U' L' U R' U' L
-text Not yet, so once more.
-do U R U' L' U R' U' L
-text Now all four are in their places.|Parity doesn't come again.
-wait 1.5
-same solved R' D' R D R' D' R D R' D' R D R' D' R D U R' D' R D R' D' R D U' y2
 
 title Step 2 is done
 show solve_step2

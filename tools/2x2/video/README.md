@@ -4,6 +4,8 @@ The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/
 
 **Status (2026-12-28, #167, #197):** all four parts are made, **English only**, in Drive, "2x2/Temp, not for YouTube". Part 3 is made again with the new Step 2, one corner first and then the other three (Boaz said yes). The solve is the same, so parts 1, 2 and 4 stay as they are. Nothing goes to YouTube.
 
+**In work:** part 3 again: parity is one case, and the film says why it needs no new sequence. The script is a draft until the guide's sentence is final; the voice and the film in Drive are still the old ones.
+
 | Part | Length |
 |---|---|
 | 1, the story | 2:09 |
@@ -16,7 +18,7 @@ Still to do: the Hebrew voice (`hebrew.txt` is a draft that nobody has gone over
 | Script | What it is |
 |---|---|
 | `part1-story.txt` | the story: three goals, then a quick solve |
-| `part2-step1.txt`, `part3-step2.txt`, `part4-step3.txt` | the same solve, slowly, one step each; part 3 has two more cubes, both parity: the other corner that is in its place is at the back right, or at the back left |
+| `part2-step1.txt`, `part3-step2.txt`, `part4-step3.txt` | the same solve, slowly, one step each; part 3 has one more cube, for parity |
 | `sample-step3.txt` | the sample: one corner of step 3; its words are those of part 4 |
 
 1. `python3 make.py SCRIPT --check`: the moves, and the length, guessed. Nothing is spoken.
