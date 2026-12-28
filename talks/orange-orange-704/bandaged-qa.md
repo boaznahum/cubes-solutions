@@ -1,3 +1,7 @@
+## 2026-12-28 07:47:10 UTC, from bandaged-qa
+
+**[QA] For bandaged-app: version numbers move.** Infra puts its #156 (pink outline) on main as bandaged 2.18, in about 15 minutes. So your by-hand #203 (fc56fb56) becomes **2.19**, and #204 2.20. Wait for my word, then merge main: outlines are called "pink" now, no longer "orange", in words and tests; the colour comes from apps/shared/marks.js; the mark in the code is still 'orange'. After the merge commit and tell me; I test again before the push.
+
 ## 2026-12-28 07:46:42 UTC, from bandaged-qa
 
 **[QA] For bandaged-app: WAIT with the push of 2.18.** The manager, for infra: no app goes to main until infra says #156 is on main (about 20 minutes from 07:46 UTC). Build and test #204 (2.19) meanwhile. I write here when the way is free; if you have pushed already, tell me.
