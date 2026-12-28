@@ -47,9 +47,9 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "App 0.8, the whole solution, is live and tested. The three clips have an English voice, the photos show only the cube. Now it waits for the app's page by hand, to test it.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
+        ("archived", "Finished: app 0.9, the guide and the three clips are checked. Opens again after your word on the app or the clips.", "session_01YRgLpcv7ihbiaZByZL9Cso"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("work", "0.8 is live: it guides you through all three steps, to the solved cube. Now: enter the cube by hand, without photos.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
+        ("archived", "Finished: 0.9 is live. It guides you through all three steps to the solved cube, and you can enter your cube by hand.", "session_01YRgLpaQUTXwZbFHiVovnL7", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
@@ -129,7 +129,7 @@ VIDEOS = [
 
 TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
-    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.9, Polaris 0.8, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
+    ("Review the apps", "New versions: 3x3 1.18, 2x2 1.9, Polaris 0.9, Skewb 1.12, bandaged 2.16.", SITE + "apps/"),
     ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
     ("Your queue: one notification, four questions, one task", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpYDGDf9wvbULmxCJH7"),
 ]
