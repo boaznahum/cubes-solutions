@@ -30,6 +30,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 1m. *Notification.* **[3x3 videos]** (3x3 QA, 22:14 UTC) Film parts 1-7 passed the video's check (not listened to) and move to "3x3/For YouTube"; nothing on YouTube. In parts 4 and 5 the arrows are still pink, left as is.
 1n. *Notification.* **[Weekly limit]** (28 December, 22:20 UTC) The sessions show a warning on the 7-day limit; it resets about 1 January, 19:00 UTC.
 1o. *Answer.* **[Polaris under construction]** (infra, 28 December, 22:49 UTC) Live and looked at: in the Polaris app (1.10, both languages), in the list of apps and on both Polaris lines of the list of guides. The guide's own page has no flag. https://boaznahum.github.io/cubes-solutions/guides/
+1p. *Notification.* **[3x3 all tasks done]** (3x3 QA, 28 December, 23:09 UTC) Guide, app and video have nothing in work, all on main. Left for you: #211's choices, the Hebrew voices yes, the film upload, the live issues, the #134 photos. The team is idle and can be closed.
 
 ## Blocks others
 
@@ -83,6 +84,7 @@ Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Heb
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
 2. *Question.* **[3x3 film parts]** (3x3 QA, 21:09 UTC) Parts 1 to 7 of the new GAN film are still in Temp. Good too? "the 3x3 parts are good". Links: page "Cube sessions", button "Videos".
 3. *Question.* **[3x3 Hebrew voices]** (3x3 QA, 22:14 UTC) Speak them again now, before your review? You had said to record nothing before it. Cost: probably 0, at most about $0.60 for one take or $5 for eight. The video session suggests yes. Needs your typed yes.
+4. *Question.* **[#211 play mode design]** (3x3 QA, 22:52 UTC) Look and tap: https://claude.ai/artifact/McAK5bfp7eFFfcJ4q7NfSi . One switch "Auto": the app goes on by itself, Pause holds it. Suggested: 1) only the switch ends Auto; 2) a break between pages of 1.5 s + 1 s for each further turn, at most 6; 3) Next still works while it talks; 4) the word "Auto". "all as suggested" is enough.
 9. *Task.* **[3x3 YouTube]** The full English GAN film is ready to publish (3x3 QA, 28 December, 21:12 UTC): https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After it: "published".
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
