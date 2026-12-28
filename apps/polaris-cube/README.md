@@ -1,6 +1,6 @@
 # Polaris Cube: the app
 
-A live Polaris Cube on the phone. Under construction: `PLAN.md`. The rules of all apps: `../HOW-TO-MAKE-AN-APP.md`.
+A live Polaris Cube on the phone. The plan: `PLAN.md`. The rules of all apps: `../HOW-TO-MAKE-AN-APP.md`.
 
 | File | What |
 | --- | --- |
