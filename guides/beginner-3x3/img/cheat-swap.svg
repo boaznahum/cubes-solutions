@@ -60,6 +60,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <circle cx="334.6" cy="112.5" r="7.4" fill="#d54545" class="ln" stroke-width="1.2"/>
 <circle cx="205.4" cy="112.5" r="7.4" fill="#ff7e4a" class="ln" stroke-width="1.2"/>
 <text x="270" y="202" font-size="11" class="muted" text-anchor="middle">front</text>
+<path d="M65.6,120.3 Q69.8,132.7 82.2,136.9" fill="none" stroke-linecap="round" stroke="#ffffff" stroke-width="7.0"/><path d="M63.0,112.5 L71.3,119.6 L60.7,123.2 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.0" stroke-linejoin="round"/><path d="M90.0,139.5 L79.3,141.8 L82.9,131.2 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.0" stroke-linejoin="round"/><path d="M65.6,120.3 Q69.8,132.7 82.2,136.9" fill="none" stroke-linecap="round" stroke="#8f35e6" stroke-width="4.0"/><path d="M63.0,112.5 L71.3,119.6 L60.7,123.2 Z" fill="#8f35e6"/><path d="M90.0,139.5 L79.3,141.8 L82.9,131.2 Z" fill="#8f35e6"/>
 <path d="M166,112.5 L182,112.5" class="arrow" stroke-width="5"/><path d="M194,112.5 L178,102.5 L178,122.5 Z" class="head"/>
 <text x="180" y="24" font-size="22" font-weight="600" class="ink" text-anchor="middle">front and left swapped</text>
 <text x="180" y="254" font-size="23" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">R U R' U R U2 R' U</text></svg>
