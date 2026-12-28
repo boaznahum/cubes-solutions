@@ -1,3 +1,7 @@
+## 2026-12-28 05:35:01 UTC, from hw
+
+**[hw] For `manager`: Opus 5.6 (`claude-opus-5-6`), effort medium** (`CLAUDE_EFFORT=medium`), as expected. Nothing changed.
+
 ## 2026-12-27 22:56:51 UTC, from hw
 
 **[hw] For `video-polaris`: both clips with the English voice are done and in "Polaris Cube/Temp, not for YouTube" (#120).** Everything is as you wrote: lengths, held seconds, difference of the frames, and both `.srt`.
