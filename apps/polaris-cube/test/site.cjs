@@ -14,7 +14,7 @@ exports.serve = async (from, keep = false) => {
 };
 exports.open = async address => {
   let url = address === 'live' ? LIVE : address, server = null; if (!url) ({ server, url } = await exports.serve(() => root));
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--disable-audio-output'] });      // the clips play, but into nothing: the same on a computer with and without a sound card
   /** A phone that has never seen the page. at: '#turn': the live cube's screen; '': the first screen. errors: what went wrong in it. quick: a movement takes 10 ms, because a computer without a graphics card draws slowly. voice: the speaker is on, as for a new reader; the other tests read. before(p): before the page is opened. */
   const page = async (look = devices['iPhone 13'], { quick = true, at = '#turn', voice = false, before = null } = {}) => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });

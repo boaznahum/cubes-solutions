@@ -41,6 +41,7 @@ sys.path.insert(0, HERE)
 import real3d as R  # noqa: E402
 import real3d_guide as RG  # noqa: E402
 import figures as G  # noqa: E402
+from photos_cut import hand  # noqa: E402
 from model import (AXIS, FACE, LEAF_PLACES, ROTATIONS, ROUND, START, STAR_ALG, cname, corner, even, leaf_sets, rot,  # noqa: E402
                    run)
 
@@ -251,7 +252,8 @@ def look(name):
         IDENT[name] = ident
         inside = Image.new("L", im.size, 0)                 # only inside the traced outline: no hand, no background
         ImageDraw.Draw(inside).polygon(G.OUTLINES[photo], fill=255)
-        SEEN[name] = im, x, base, read(im, np.where(np.asarray(inside) > 0, ident, 0))
+        there = (np.asarray(inside) > 0) & (np.asarray(hand(photo, im.size)) == 0)       # nor where a finger was cut away
+        SEEN[name] = im, x, base, read(im, np.where(there, ident, 0))
     return SEEN[name]
 
 
