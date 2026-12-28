@@ -112,7 +112,7 @@ if __name__ == "__main__":
                 sys.exit(f"{len(dirs)} made-up sets, not 14 (black 0 to 9, plain 0 to 3): README.md, the sets of photos")
             with ThreadPoolExecutor(os.cpu_count()) as pool:
                 got = list(pool.map(lambda a: (a, json.load(open(f"{a[0]}/truth.json")), read([f"{a[0]}/{k}.jpg" for k in range(1, 7)], LIGHTS[a[1]])), [(d, n) for d in dirs for n in LIGHTS]))
-            print("[" + ",\n".join(json.dumps({"set": os.path.relpath(a[0], sys.argv[1]), "light": a[1], "truth": t, "read": {"faces": [[[round(v) for v in q] for q in g] for g in r["faces"]], "seen": r["seen"]}}, separators=(",", ":")) for a, t, r in got) + "]")
+            print("[" + ",\n".join(json.dumps({"set": os.path.relpath(a[0], sys.argv[1]), "light": a[1], "truth": t, "read": {"faces": [[[round(v) for v in q] for q in g] for g in r["faces"]], "seen": r.get("seen")}}, separators=(",", ":")) for a, t, r in got) + "]")
             sys.exit(0)
         if len(sys.argv) == 4:
             dirs = dirs[int(sys.argv[2]):int(sys.argv[3]) + 1]
