@@ -6,7 +6,7 @@ Boaz's comments are the GitHub issues with the label "3x3 app": comments.cjs rea
 --photos  the sets of photos, as in the README (DIR/black, DIR/plain, DIR/real). Left out: said at the end, because they must always be read
 --quick   only what looks at the site       --done  write down that this version was tested (test/qa_last.json; commit it)
 Three tests at a time; about two and a half minutes. Exit 1: something is wrong. A comment that is still open is not an error."""
-import datetime, hashlib, json, os, subprocess, sys, time, urllib.request  # noqa: E401
+import datetime, hashlib, json, os, subprocess, sys, tempfile, time, urllib.request  # noqa: E401
 from concurrent.futures import ThreadPoolExecutor
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT, SITE, LAST = os.path.abspath(os.path.join(APP, "../..")), "https://boaznahum.github.io/cubes-solutions/", os.path.join(APP, "test/qa_last.json")
@@ -41,12 +41,14 @@ def version():
 
 
 REF, NODE = "../../tools/beginner-3x3/app_test/rules.py", "node test/"
+TMP = tempfile.mkdtemp()      # for what a test leaves behind
 SETS = f" sets={PHOTOS}" if PHOTOS else ""
 SITE_TESTS = {"the site on four screens": NODE + "live.cjs", "the comments, on the site": NODE + "comments.cjs live issues"}
 SITE_TESTS["the photo sets, on the site"] = f"{NODE}photo_sets.cjs {PHOTOS or '-'} live"
 TESTS = {"common page": "python3 ../../tools/app-page-check.py", "page, hard cube": "PART=1 " + NODE + "browser.cjs -", "start": NODE + "start.cjs", "the menu": "node ../shared/test/menu.cjs beginner-3x3", "arrows, one half": "PART=1 " + NODE + "arrows.cjs", "arrows, the other half": "PART=2 " + NODE + "arrows.cjs", "Hebrew page": NODE + "hebrew_page.cjs", "page, yellow layer": "PART=2 " + NODE + "browser.cjs -", "page, scrambled": "PART=3 " + NODE + "browser.cjs -",
          "one voice": NODE + "one_voice.cjs", "My cubes, reload": NODE + "last.cjs", "update": NODE + "update.cjs", "entered by hand, the check": NODE + "hand.mjs", "entered by hand, the page": NODE + "hand.cjs", "the shared page for it": "node ../shared/test/byhand.cjs", "the phone takes the pictures": NODE + "picture_lost.cjs", "speaker, language, camera": NODE + "sound.cjs", "to the next step": NODE + "skip.cjs", "to the start of the step": NODE + "first.cjs", "fast forward": NODE + "fast.cjs", "voice off, the pace": NODE + "pace.cjs", "photos, 390 px": NODE + f"photo_page.cjs{SETS}", "photos, 320 px": "SIZE=320,568 " + NODE + f"photo_page.cjs{SETS}", "photos, 375 px Hebrew": "SIZE=375,547 " + NODE + f"photo_page.cjs he{SETS}", "which one is your cube": NODE + "which.cjs", "change of way": NODE + "ways.mjs 150", "a tap too early": NODE + "early.cjs 6000", "reader's steps": NODE + "script.mjs 200", "stress": "python3 test/stress.py qa 300", "stress is strict": "python3 test/stress.py broken",
-         "guide's marks": "python3 ../../tools/beginner-3x3/marks.py --check", "photos that are not one cube": NODE + "wrong_photos.mjs", "guide's words": NODE + "page.mjs", "legal": NODE + "legal.mjs", "Hebrew": NODE + "hebrew.mjs", "ready cubes": "node build/bank.mjs check", "cube = model": "python3 test/cube_model.py",
+         "guide's marks": "python3 ../../tools/beginner-3x3/marks.py --check", "photos that are not one cube": NODE + "wrong_photos.mjs", "a lamp on some stickers": NODE + "shine.mjs test/faces.json", "each photo its own light": NODE + "uneven.mjs test/faces.json", "a layer turned between photos": NODE + "turned.mjs test/faces.json", "Boaz's sets in 13 lights": f"{NODE}colours_seen.cjs {TMP}/seen.json test/sets/* && {NODE}colours_seen.mjs {TMP}/seen.json", "room beside the version": f"{NODE}version_look.cjs {TMP}/look",
+         "guide's words": NODE + "page.mjs", "legal": NODE + "legal.mjs", "Hebrew": NODE + "hebrew.mjs", "ready cubes": "node build/bank.mjs check", "cube = model": "python3 test/cube_model.py",
          "referee, Boaz's cube": f"python3 {REF} ../..", "referee, cross": f"python3 {REF} ../.. cases", "referee, starts": f"python3 {REF} ../.. start", "referee, random": f"python3 {REF} ../.. random 200 {int(time.time()) % 1000}", "referee is strict": f"python3 {REF} broken"}
 
 if PHOTOS:
