@@ -23,7 +23,7 @@ New sessions start with `effort: "medium"`; the manager is on high (`/effort hig
 
 ## How to talk with Boaz
 
-- English, short, the answer first, **one thing at a time**. They/them. When Boaz is discussing: a short answer, no action.
+- English, short, the answer first, times as 07:00 and 23:00, **one thing at a time**. They/them. When Boaz is discussing: a short answer, no action.
 - **Everything goes in the queue** until Boaz says "next". What Boaz asks or orders in the chat is answered at once, and only that. The last lines of every message: `🔴 **3 notifications, 4 questions, 1 task**` (only the kinds that aren't empty), then the link to "Cube sessions".
 - Something woke me and Boaz wrote nothing: "Nothing to do now.", the queue line, the link. No news.
 - Whatever waits for Boaz comes with its link or picture and the words to write. Links clickable at the bottom, each time anew; no GitHub links; lines to paste in a code box. A question begins with "**[Skewb app]** ...".
@@ -33,7 +33,7 @@ New sessions start with `effort: "medium"`; the manager is on high (`/effort hig
 - "Just publish": the QA approves, the session pushes, Boaz reviews live. Money (Google, Twilio): the price first, a new yes for every single job, typed in the chat of `cloud`.
 - A push or an archive that is refused: nobody works round it. For pushes Boaz pastes in that chat: "You may push your X work to main now. You may always push to main after the QA has approved, without asking me."
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
-- The phone call (`tools/manager/call.py ring`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring once. Never between 23:00 and 8:00, Boaz's time; the script refuses it.
+- The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then `call.py until`, in the background: every half hour until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/watch.sh` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it.
 
 ## Where things stand, 2026-12-27, 16:25 UTC
 
@@ -41,7 +41,7 @@ The queue itself is in `QUESTIONS.md`.
 
 - **"All apps" issues: merged** (27 December, 23:05 UTC, Boaz: "Yes merge"): one issue for each wish with a line for each app, 19 open; the rules are in `HOW-TO-MAKE-A-GUIDE.md`, section 1, "All apps". The copies are closed, "Goes on in #38".
 - **#156 is decided:** outline 6, pink `#ff2bd6` with white edges; written in the issue and in `apps/HOW-TO-MAKE-AN-APP.md`, not built. Infra or the QAs build it when they are open; no session is opened for it without Boaz.
-- **Open sessions:** only me and hw. No other is needed before an answer of Boaz.
+- **Open since 28 December, 04:20 UTC** (Boaz, driving: "start cubes that can continue without my answer"): Skewb QA session_01YRgLpbyTN3P1tJMoMyefgU and Bandaged QA session_01YRgLpYkPUD5tJtjWhxBHFq (each opens its App: #188 by hand, #196), infra session_01YRgLpYLmA7DHmMTMGhkKq4 (#156, #201, #180, #162; it also pushes to the apps of the closed teams). They write when finished or blocked. The last one closed: ring Boaz.
 
 - **Tokens are short.** The week was 52% used at 16:09 UTC and begins anew on Friday, 1 January, 21:00 Boaz's time; at that pace it is full about Tuesday midday. Boaz said "Don't switch" to pausing a cube (16:01). The biggest user was the manager's own long chat (about a third), so Boaz starts a new one.
 - **3x3:** guide and app 1.18 live: Boaz's GAN, a cube entered by hand (#185, #186, #190, #196). All English videos with the GAN are ready (#110; "3x3 GAN 0" = the full one, 1 to 7, on the page and in the queue), the thumbnails too. The whole 3x3 is archived since 17:34 UTC, every role free, nothing off main. Open the QA again: after Boaz's word on the videos, or the review of the Hebrew ones (they still show the old cube).

@@ -12,8 +12,8 @@ const goes = (m, move) => m.colour === 'orange' || whole(move);
 /** The outlines after a move: orange goes with its piece; cyan is a place, and goes only with the whole Skewb. */
 export const carried = (marks, move) => marks.map(m => (goes(m, move) ? { ...m, at: movedTo(m.at, move) } : m));
 
-/** The big pictures of the page: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). */
-const big = new Map(), again = () => { if (!document.hidden) for (const [el, d] of big) if (!el.isConnected) big.delete(el); else if (d.last && el.clientWidth) d.show(...d.last); };
+/** The pictures of the page, the small ones too, also on a screen that is hidden now: drawn again when the phone took the picture away, and when the page comes back from the background: it may have emptied every canvas (issues 100, 196). */
+const drawings = new Map(), tidy = () => { for (const el of drawings.keys()) if (!el.isConnected) drawings.delete(el); }, again = () => { if (document.hidden) return; tidy(); for (const d of drawings.values()) if (d.last) d.show(...d.last); };
 const listen = () => { document.addEventListener('picturelost', again); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); };      // with the first one: guide.js is also used without a page
 const NAMED = [['left', [-2.13, 1.86]], ['back', [2.42, 2.3]], ['front', [-1.02, -1.62]], ['right', [1.3, -1.36]], ['bottom', [1.3, -3.2]]];
 
@@ -21,8 +21,9 @@ const NAMED = [['left', [-2.13, 1.86]], ['back', [2.42, 2.3]], ['front', [-1.02,
 const ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));
 export class Drawing {
   /** small: only the Skewb, without the hidden faces (the pictures in the list) */
-  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; if (!small) { listen(); big.set(canvas, this); } }
+  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; listen(); tidy(); drawings.set(canvas, this); }
   size() {
+    if (!this.el.clientWidth && this.s) return;      // on a hidden screen: as large as it was
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.06 : 1.02);
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
     this.s = this.el.width / (this.small ? 2.9 : 6.2); this.ox = this.el.width * (this.small ? .5 : .44); this.oy = this.el.height * (this.small ? .5 : .418);
