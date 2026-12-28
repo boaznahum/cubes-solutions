@@ -3,7 +3,7 @@
 # .claude/settings.json, at every start and before each message. Prints nothing when there is nothing to tell.
 #   bash tools/pull-main.sh
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
-git fetch -q origin main 2>/dev/null || exit 0
+git fetch -q origin main 2>/dev/null || { echo "Could not fetch main: what you read may be old. Run git fetch origin main && git merge origin/main before you go on."; exit 0; }
 [ "$(git rev-list --count HEAD..origin/main 2>/dev/null)" -gt 0 ] 2>/dev/null || exit 0
 before=$(git rev-parse HEAD)
 if git diff --quiet HEAD && git merge -q --no-edit origin/main >/dev/null 2>&1; then

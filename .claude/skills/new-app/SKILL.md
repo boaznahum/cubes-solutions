@@ -5,6 +5,8 @@ description: Start a new guided app for a puzzle of this repository, or its QA s
 
 # A new app
 
+**First of all: pull main** (`rules/all-roles.md`, "First pull main"): `git fetch origin main && git merge --no-edit origin/main`, then read this skill again if it changed.
+
 Boaz wants to say only the puzzle's name (2026-12-25). Everything else is written down: don't ask for what the common page answers.
 
 **A QA session?** Then follow [`QA-PROMPT.md`](QA-PROMPT.md) and not this file.

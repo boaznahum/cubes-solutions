@@ -5,6 +5,8 @@ description: Give this session its role, start a role again after a clear or in 
 
 # The roles of the sessions
 
+**First of all: pull main** (`rules/all-roles.md`, "First pull main"): `git fetch origin main && git merge --no-edit origin/main`, then read this skill again if it changed.
+
 Boaz, 2026-12-27: sessions are known by a **role id**, not by a branch, and Boaz remembers no ids: **you ask, with buttons.** The tool is `tools/role.sh` (its first lines explain it). Rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube".
 
 First: `bash tools/role.sh who` (nothing printed = this session has no role yet) and `bash tools/role.sh list`.
@@ -12,6 +14,15 @@ First: `bash tools/role.sh who` (nothing printed = this session has no role yet)
 **What does Boaz want?** If the words say it ("you are the 3x3 QA", "end the 3x3"), don't ask. Else ask once, with buttons:
 "What shall I do?" → **Take a role** · **End the sessions of a cube** (and start them again) · **Start the sessions of a cube** · **Close idle sessions** (part F)
 "Show all roles" and "prove it" Boaz types, or you do it by yourself when it helps.
+
+## The manager wakes at most once in T minutes (Boaz, 2026-12-28)
+
+Everything for the manager waits in one raw queue on git (`tools/manager/wake.sh`); T is in `tools/manager/period` (Boaz asks, you change it and push).
+
+1. **First at every wake, also when Boaz writes:** `bash tools/manager/wake.sh take`. It gives all that waits and counts as your wake, so T starts again.
+2. Handle all of it in one round. What Boaz must see or decide goes to the end of its kind in `QUESTIONS.md`; the rest you pass on or answer. Push.
+3. `bash tools/manager/wake.sh done`. Restarted before that: the next `take` gives the items again.
+4. `bash tools/manager/wake.sh wait` in the background (timeout 7200000), one only, unless it runs. It runs `watch.sh` itself; don't start that one.
 
 ## A. Take a role (a new session, or after a clear)
 
@@ -96,5 +107,5 @@ Seen on 2026-12-27: with about 20 cloud sessions open, a new one is made but not
 3. Stay open: you, `hw`, and the QA of each cube that is in work.
 4. **When work comes for a closed role, start it again** (part C, for that role alone) before anybody writes to it: a QA you, one of its team its QA. Tell the QA which of its team are closed.
 5. A session that was made but not started: don't make a second one. When there is a place, send it one message; it starts, with its first prompt.
-6. **The last team is closed, no cube is in work, and there are still things that wait for Boaz: ring Boaz's phone, every half hour until Boaz answers or writes:** `python3 tools/manager/call.py until`, in the background (Boaz, 2026-12-28: "Yes"). First the queue, the page and a message in the chat that says what waits. **Ring also when a team is stuck or something is broken, and we can't repair it without Boaz** (Boaz, 2026-12-28: "if something is broke again, or all application are idle, make sure the manager call me"). As long as teams are open, `bash tools/manager/watch.sh` runs in the background (timeout 7200000): it costs no tokens and wakes you only then; start it again after each end. Not between 00:00 and 07:00, Boaz's time.
+6. **The last team is closed, no cube is in work, and there are still things that wait for Boaz: ring Boaz's phone, every half hour until Boaz answers or writes:** `python3 tools/manager/call.py until`, in the background (Boaz, 2026-12-28: "Yes"). First the queue, the page and a message in the chat that says what waits. **Ring also when a team is stuck or something is broken, and we can't repair it without Boaz** (Boaz, 2026-12-28: "if something is broke again, or all application are idle, make sure the manager call me"). As long as teams are open, `bash tools/manager/wake.sh wait` runs in the background (timeout 7200000): it runs `watch.sh`, costs no tokens and wakes you at most once in T; start it again after each end. Not between 00:00 and 07:00, Boaz's time.
 7. Not enough places after that: ask Boaz which cubes to work on now (Boaz, 2026-12-27: "let's choose only two cubes to work on"), and close the teams of the others with part B.

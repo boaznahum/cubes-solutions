@@ -97,12 +97,14 @@ show() {    # ID: all that a session of this role must know
   case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
   echo "- FIRST check your model and effort (get_session): $m, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } < message.md"; done
-  echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
+  [ "$job" = manager ] || echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
   case $job in
-    manager) echo "- Tell Boaz in two lines that you are here and what waits for them." ;;
+    manager) echo "- Tell Boaz in two lines that you are here and what waits for them."
+             echo "- At every wake, also when Boaz writes: first bash tools/manager/wake.sh take; handle all in one round; what is for Boaz goes to the end of its kind in QUESTIONS.md; push; then wake.sh done."
+             echo "- In the background, one (timeout 7200000): bash tools/manager/wake.sh wait. It runs watch.sh itself." ;;
     watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
-    *) role=$(git show "$ref:roles/manager.md"); boss=$(field session); echo "- You report to the manager: send_message to session_$boss. Questions for Boaz go to the manager." ;;
+    *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (it reads it at its next wake). Questions for Boaz go the same way." ;;
   esac
   [ "$job" != qa ] || echo "- You open the sessions of your team yourself, each when it has work: skill manager, part C."
   [ "$job" != qa ] || echo "- About 5 minutes after every push to main of your team: bash tools/checks.sh. Failed: have it repaired at once. Boaz doesn't read GitHub's mails."
