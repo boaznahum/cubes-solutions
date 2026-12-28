@@ -41,7 +41,7 @@ The queue itself is in `QUESTIONS.md`.
 
 - **"All apps" issues: merged** (27 December, 23:05 UTC, Boaz: "Yes merge"): one issue for each wish with a line for each app, 19 open; the rules are in `HOW-TO-MAKE-A-GUIDE.md`, section 1, "All apps". The copies are closed, "Goes on in #38".
 - **#156 is decided:** outline 6, pink `#ff2bd6` with white edges; written in the issue and in `apps/HOW-TO-MAKE-AN-APP.md`, not built. Infra or the QAs build it when they are open; no session is opened for it without Boaz.
-- **Open sessions:** only me and hw. No other is needed before an answer of Boaz.
+- **Open since 28 December, 04:20 UTC** (Boaz, driving: "start cubes that can continue without my answer"): Skewb QA session_01YRgLpbyTN3P1tJMoMyefgU and Bandaged QA session_01YRgLpYkPUD5tJtjWhxBHFq (each opens its App: #188 by hand, #196), infra session_01YRgLpYLmA7DHmMTMGhkKq4 (#156, #201, #180, #162; it also pushes to the apps of the closed teams). They write when finished or blocked. The last one closed: ring Boaz.
 
 - **Tokens are short.** The week was 52% used at 16:09 UTC and begins anew on Friday, 1 January, 21:00 Boaz's time; at that pace it is full about Tuesday midday. Boaz said "Don't switch" to pausing a cube (16:01). The biggest user was the manager's own long chat (about a third), so Boaz starts a new one.
 - **3x3:** guide and app 1.18 live: Boaz's GAN, a cube entered by hand (#185, #186, #190, #196). All English videos with the GAN are ready (#110; "3x3 GAN 0" = the full one, 1 to 7, on the page and in the queue), the thumbnails too. The whole 3x3 is archived since 17:34 UTC, every role free, nothing off main. Open the QA again: after Boaz's word on the videos, or the review of the Hebrew ones (they still show the old cube).
