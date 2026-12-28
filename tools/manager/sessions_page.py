@@ -41,7 +41,7 @@ ROWS = {
         ("archived", "The four English videos are ready, under Videos below. Part 3 shows the old Step 2; the question is in your queue.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ],
     "Skewb": [
-        ("archived", "App 1.12 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpYZcpupFi5uwpVvawu"),
+        ("work", "Leads the work on the app: the cube entered by hand, and pictures that come back.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
         ("archived", "App 1.12 is live. Nothing in work.", "session_01YRgLpbgPhsMND2dTyuJ5kH"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
@@ -53,7 +53,7 @@ ROWS = {
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("archived", "App 2.16 and the guide are live and tested. Starts again when you have comments.", "session_01YRgLpbDZumUfWytRPKunMB"),
+        ("work", "Leads the work on the app: the cube entered by hand, and pictures that come back.", "session_01YRgLpYkPUD5tJtjWhxBHFq"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
         ("archived", "App 2.16 is live and finished. Starts again when you have comments: write them to the manager.", "session_01YRgLpYUVFd5ExuJeF22k3a", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
@@ -70,12 +70,15 @@ OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpYDGDf9wvbULmxCJH7"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "archived", "The code that all the apps use. Nothing in work.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
+    ("Shared code", "work", "The pink outline with white edges for all apps, and small corrections of words.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("Skewb QA", "27 December.", "session_01YRgLpYZcpupFi5uwpVvawu"),
+    ("Bandaged 5x5 QA", "27 December.", "session_01YRgLpbDZumUfWytRPKunMB"),
+    ("Shared code", "27 December.", "session_01YRgLpaL7n9fNo2UDYEXmrz"),
     ("Five Axis 3x3 QA", "27 December, 22:00. Opened by mistake.", "session_01YRgLpcAFkGe31RpmYMMguf"),
     ("Five Axis 3x3 guide", "27 December, 22:01. Opened by mistake.", "session_01YRgLpc9EjiEYaKdj7nb9Y3"),
     ("Polaris video", "27 December, 16:08. The pictures of the three clips.", "session_01YRgLpYPgXftdrJrR2X3yyb"),
@@ -138,7 +141,7 @@ TODO = [
 # role on the inbox branch, written by the session itself (role.sh); until it does, EFFORT says what is known. The model: get_session
 MODEL = {}                      # session id: another model than MODEL_ALL
 MODEL_ALL = "Opus 5.6"
-EFFORT = {"session_01YRgLpZpJtbXUmsGHgaaX4J": "medium", "session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium", "session_01YRgLpYm78de65kZ4M4DSwV": "medium", "session_01YRgLpbRkszsPoFGJZN8u3C": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
+EFFORT = {"session_01YRgLpbyTN3P1tJMoMyefgU": "medium", "session_01YRgLpYkPUD5tJtjWhxBHFq": "medium", "session_01YRgLpYLmA7DHmMTMGhkKq4": "medium", "session_01YRgLpZpJtbXUmsGHgaaX4J": "medium", "session_01YRgLpcvMc2ZnBwPukhRHoJ": "medium", "session_01YRgLpYm78de65kZ4M4DSwV": "medium", "session_01YRgLpbRkszsPoFGJZN8u3C": "medium"}                     # session id: level, where Boaz sees another one than EFFORT_ALL
 EFFORT_ALL = "high"             # what Boaz saw in all of them, 2026-12-27, 16:01 UTC
 
 
