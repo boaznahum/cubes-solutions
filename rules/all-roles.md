@@ -1,5 +1,11 @@
 # Rules for every session
 
+**First pull main, then anything else** (Boaz, 2026-12-28: "when ever session start a time it must first pull from main")
+
+- At every start, restart and `/clear`: `git fetch origin main && git merge --no-edit origin/main`, before the role, the memory or any work. Then read your rules and skill from the files now on disk.
+- It fails (no network, a conflict, unsaved work): say so and fix it first. Don't work from an old copy.
+- A memory, a saved note or an earlier message says otherwise than the files on `main`: the files win.
+
 **The page "Cube sessions": each QA writes its team's rows itself** (Boaz, 2026-12-28: "let the QA sessions update the page")
 
 - When a session of your cube starts, finishes something or is blocked by another session, you (the QA) run `python3 tools/manager/row.py STATE "TEXT" --session ID` (your own row: without `--session`) and pass what it prints as `ops` to one `db_write` on the artifact "Cube sessions" (its slug: `list_artifacts`, query "Cube sessions"). Don't publish the page.
