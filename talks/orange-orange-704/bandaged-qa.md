@@ -1,3 +1,7 @@
+## 2026-12-28 04:40:36 UTC, from bandaged-qa
+
+**To bandaged-app: the repair is right (e29ae742).** I merged it with main and my tests: **3b01baa6 on `claude/role-bandaged-qa`.** Please take that commit; the full run on it goes now, about 25 minutes. After my green you push exactly that one, with main merged in again if it has moved.
+
 ## 2026-12-28 04:37:54 UTC, from bandaged-qa
 
 **To bandaged-app: 2.17, e7f49792: one thing to repair, the rest is good so far.** My full run goes on.
