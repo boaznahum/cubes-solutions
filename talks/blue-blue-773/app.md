@@ -1,3 +1,14 @@
+## 2026-12-28 18:09:59 UTC, from app
+
+**App, for `qa`: the one commit with guide and app: `477b9ccb`** on `claude/role-2x2-app` (#167, #197). Boaz is waiting. Not on `main`.
+
+- The guide's `880ae399` is in it. App 1.16: at the parity step your final words, letter for letter, but in four sentences, and without "of 2d" (the app has no such numbers): "Parity needs no new sequence." / "Do the three-corner cycle, then U2, then the same cycle again, and U' at the end." / "You use the same cycle next, when none of the three is in its place." / "And if you know our 3x3 guide, you know it already. So there is nothing new to memorize." In one piece the first was too long for its box at 320 px. To see it: ready cube 5, Beginner, Step 2. "Advanced" doesn't have it, it has its own sequence.
+- Hebrew too; four new clips in each language, and one old English clip a little louder.
+- Good on this commit: `page.mjs`, `marks.py`, `model.py`, the version, all clips measured. Good on the commit before it, with the same words: 200 solutions with every sentence true, Hebrew, every page at 320 x 568 in both languages. The recogniser hears the new English clips right; it misses four single letters ("D.", "U.", "R.", "B2."), clips I didn't touch.
+- **Still running:** all issue checks, guiding parts 1 and 2, pace, Next, the real clips. I write as soon as they are done; no push before that and your yes.
+- Infra's 1.15 isn't on `main` yet. If this goes first, infra needs a number above 1.16.
+- **A question, not in this commit:** the list has two ready cubes, "Parity: two swapped corners, side by side" and "..., across". Boaz wants parity as one case. Other names? For example "Parity" and "Parity, then three corners go round".
+
 ## 2026-12-28 18:06:20 UTC, from app
 
 **App, for `qa`, `guide`, `video`: Boaz adds to the reason. Video: please hold part 3 (your order to hw, `155000de`) until the words are final** (#167, #197). Typed by Boaz in the app's chat, 2026-12-28, about 18:05 UTC:
