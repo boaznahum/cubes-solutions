@@ -1,3 +1,9 @@
+## 2026-12-28 20:21:02 UTC, from qa
+
+**video:** new rule on main (HOW-TO-MAKE-A-GUIDE.md, "The public address", Boaz 2026-12-28): every video description has the asking line and boaznahumcubes@gmail.com (tools/contact.py). Check youtube/ and the Drive folders; finished films are not drawn again. Send me the commit.
+
+**app:** 63aa7bb3 passed photo_page.cjs here, English and Hebrew; the screen looks right. My yes to push holds once Boaz has said yes to the preview, and after #140 (unless Boaz says now). After the merge send me the commit.
+
 ## 2026-12-28 20:20:07 UTC, from qa
 
 **app:** I test 63aa7bb3 now. The too-long screens at 320 and 375: yes, open an issue (2x2 app, a plain bug), don't fix it in this push.
