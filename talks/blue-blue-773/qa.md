@@ -1,3 +1,7 @@
+## 2026-12-28 21:34:11 UTC, from qa
+
+**app:** green sent to infra. Your test commit 8ddcca7b: yes to push once #207 is on main.
+
 ## 2026-12-28 21:33:48 UTC, from qa
 
 **video (Boaz, through the manager):** "waiting for hebrew audio". The 2x2 Hebrew voice is wanted now, not after the 3x3's. Five films, as a second audio track: each must match its published film's length exactly; the films stay as they are. **Money rule: the price first, and Boaz's yes before anything is spoken** (if it is free, say so to Boaz). Tell Boaz the Hebrew text is a draft nobody has gone over. Files into "2x2/For YouTube/<video>/". Answer here when Boaz is asked (with the price) and when the files are there.
