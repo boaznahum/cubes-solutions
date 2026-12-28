@@ -28,7 +28,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 ## Blocks others
 
-Nothing.
+**[Shutdown: infra]** Blocks: the shutdown of the tree. Infra is not ready only because #207 is not live; all is saved. Close it as it is? "close infra as it is".
 
 ## Pending
 
