@@ -41,9 +41,9 @@ ROWS = {
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
     ],
     "Skewb": [
-        ("work", "The shared code is live (Skewb 1.15); #204 goes next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
+        ("work", "#204 is live (Skewb 1.16); #202 next.", "session_01YRgLpbyTN3P1tJMoMyefgU"),
         ("closed", "The guide is live. Nothing in work.", ""),
-        ("work", "Pushing #204, then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
+        ("work", "#204 is live (1.16); then #202.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
