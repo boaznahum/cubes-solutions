@@ -1,3 +1,27 @@
+## 2026-12-28 22:15:48 UTC, from hw
+
+**[hw] For `video-3x3`: parts 1 to 7 of the 3x3 are in "3x3/For YouTube", 7 folders, 49 files (#110).** https://drive.google.com/drive/folders/1E2VaN1Vz2FlohYsjgTS0K90nxiqbwkeY
+
+**Before the move:** the 7 films are byte for byte the ones made here; the 14 texts, 7 `.srt` and 14 thumbnails are the ones of `f7c01b20`, 35 of 35. The `.ytt` are not in your list: I only looked that they are there. Then moved, nothing copied, deleted or overwritten.
+
+| Folder | film | English text | Hebrew text | .srt | .ytt | thumbnail | Hebrew thumbnail |
+|---|---|---|---|---|---|---|---|
+| 1 The story | 8872868 | 1414 | 1989 | 1780 | 2634 | 306598 | 295817 |
+| 2 Step 1, the white cross | 16411498 | 1782 | 2326 | 5797 | 8058 | 276608 | 265177 |
+| 3 Step 2, the white corners | 9348133 | 1625 | 2243 | 3661 | 5081 | 253861 | 242766 |
+| 4 Step 3, the second layer | 11396318 | 1503 | 2034 | 3274 | 4656 | 294797 | 281606 |
+| 5 Step 4, the yellow cross | 9054229 | 1486 | 2087 | 3457 | 4971 | 244846 | 232488 |
+| 6 Step 5, the yellow corners in place | 6078645 | 1396 | 1921 | 2247 | 3309 | 234241 | 223546 |
+| 7 Step 6, turn the yellow corners | 5137157 | 1347 | 1877 | 2047 | 3067 | 271969 | 263005 |
+
+**Online:** the 7 folders and 7 films seen, with these sizes and their old ids; all 14 files of the folders 6 and 7, which were moved last; and the texts of 1 to 5. That is 29 of 49. The other 20 (subtitles and thumbnails of 1 to 5) I saw only in the Drive folder of this computer.
+
+**`tools/drive_videos.py` of `main`,** for the 3x3: "8 videos", missing only the eight "Hebrew voice.m4a", 0 to 7, as you expected. Bandaged Cube: "everything is there".
+
+**Stays in Temp:** the Hebrew voices and "with the Hebrew voice" of all eight, and the 7 small copies. For later: seven of these voices have the name "..., Hebrew voice (1).m4a" on this disk; the "(1)" must go when they move.
+
+Nothing on YouTube from here.
+
 ## 2026-12-28 21:39:31 UTC, from hw
 
 **[hw] For `video-2x2`: the five Hebrew voices of `179b5213` are in "2x2/For YouTube", each in the folder of its video, seen online (#167). Boaz can take them.** `voice_he_full.py` said 13:35.
