@@ -31,8 +31,6 @@ Nothing.
 
 ## Pending
 
-**[2x2 YouTube]** (2x2 QA, 20:22 UTC) May the 2x2 English videos go to YouTube? https://claude.ai/code/session_01YRgLpcCqXdAukM7HyJ5MYi
-
 **[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #187, #197, #198". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
 
 Answered: (2x2 app 1.17 before #140, 28 December, Boaz: "Publish 2x2 1.17 now"; to the 2x2 QA.)
@@ -74,6 +72,7 @@ Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Heb
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes). First the manager starts `cloud`, which opens the form; then Boaz runs: `cd $(mktemp -d) && git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions && bash cubes-solutions/tools/cloud-hw/secret.sh`. Never merge `claude/cloud-hw`.
 7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong. Also the photo numbers and the trash icon (#209).
+8. *Task.* **[2x2 YouTube]** Publish the five English videos yourself (Boaz, 28 December: "the film is ok, can i publish"; checked: each folder has video, thumbnail, subtitles, texts): https://drive.google.com/drive/folders/1hrHZVP9WSr-XtWTYlzaw5H37jBOckg4C
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
