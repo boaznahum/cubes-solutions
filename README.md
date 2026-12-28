@@ -3,6 +3,8 @@
 Solutions for my twisty puzzles, published as a website:
 **https://boaznahum.github.io/cubes-solutions/guides/**
 
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
 Everything for the website lives in `guides/`, so other things can sit next to it later. Each puzzle gets its own folder there with a page of step-by-step instructions, pictures, and a small computer model. The model checks every move sequence on the page, so nothing is published untested.
 
 ## Puzzles
