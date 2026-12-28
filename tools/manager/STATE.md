@@ -9,12 +9,10 @@ The repository is public: nothing private stands here. Private links (Drive, the
 2. `memory_list`, and open `manager-private-links` and the notes about how to talk with Boaz.
 3. **Your session id is another one than before?** (`get_session` without an id; the old one was session_01YRgLpYDGDf9wvbULmxCJH7.) Then:
    - `send_message` to every open QA (`role.sh list`): "I am the new manager, write to me from now on; send again what you wrote since 16:25 UTC."
-   - the page: the new id in `OTHERS` (first row) and in `TODO` (last row) of `sessions_page.py`.
    - The sessions that were opened before stand under the old manager in Boaz's app. New ones stand under who opens them.
 4. `ReadNotifications` until 0 remain.
-5. **STOPPED by Boaz, 27 December 2026, 20:15 UTC ("stop it now wait for my request, I'm out of tokens"): start neither `page_timer.sh` nor `role.sh listen me`, also not after a clear, until Boaz asks for it. Every wake reads the whole chat again.** Before that: in the background, one of each, never two (look first whether they still run): `bash tools/role.sh listen me` and `bash tools/manager/page_timer.sh` (both with timeout 7200000).
-6. The page "Cube sessions" (skill, part E): `links.json` and `usage.json` must lie beside the file that you make; missing: "The page" below.
-7. Tell Boaz in two lines that you are here, then the queue line. No long list.
+5. **STOPPED by Boaz, 27 December 2026, 20:15 UTC ("stop it now wait for my request, I'm out of tokens"): don't start `role.sh listen me`, also not after a clear, until Boaz asks for it. Every wake reads the whole chat again.** Before that: in the background, one of each, never two (look first whether they still run): `bash tools/role.sh listen me` (timeout 7200000).
+6. Tell Boaz in two lines that you are here, then the queue line. No long list.
 
 ## Who I am
 
@@ -83,14 +81,7 @@ After the clear: `bash tools/role.sh take manager`; `git fetch && git merge orig
 
 ## The page "Cube sessions"
 
-**Not mine any more** (Boaz, 2026-12-28): the SessionsWatcher builds and publishes it. I don't run `page_timer.sh` or `sessions_page.py`, nor publish; for something of Boaz's I edit `TODO`, `DO` or `VIDEOS` and push. It also restarts me every two hours (`HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit"). The rest of this part, and step 6 above, are for it.
-
-**The QAs write their rows themselves** (Boaz, 2026-12-28; `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit"): don't rebuild the page for a QA's news. The page shows their rows from the artifact's database (`rows`) over `ROWS`, when newer than the page; so before you build it, `db_list` `rows` and take the newest of each session into `ROWS`. **`git merge origin/main` before any `push_main.sh`,** or your older `sessions_page.py` takes this out again.
-
-`python3 tools/manager/sessions_page.py DIR/index.html`, then `publish_files` with the slug from the memory and the live version (`get_artifact`). A press on Refresh arrives as "[Artifact comment sent to Claude]": look at all sessions, correct the rows, make and publish the page, answer the comment, resolve it. It may still reach the old session: publish once from the new one and test it with Boaz.
-- `links.json` (private): one object, name → link, from the memory. The names are those in `VIDEOS` ("3x3 GAN 0" = the full one, 1 to 7 the parts; the same with Hebrew; "2x2 English 1" to 4; "Polaris Elevator" ...), and "all videos". A missing name stops the script and says which.
-- `usage.json` (private): `{"at": "27 December, 18:16", "rows": [["Manager", 10, "text"], ...]}`; the numbers are `usage.cost_usd` of `get_session` for each session, open or archived, added up for each cube. Without the file the page has no map.
-- Look at it: `NODE_PATH=$(npm root -g) node tools/manager/sessions_shot.cjs PAGE OUTDIR`. Session ended or deleted: `sessions_gone.py`. To main: `push_main.sh`.
+**Not mine** (Boaz, 2026-12-28): the SessionsWatcher builds and publishes it. I don't run a page timer or `sessions_page.py`, nor publish, nor renew it when asked: I give the link. For something of Boaz's I edit `TODO`, `DO` or `VIDEOS` and push.
 
 ## Keep it true
 

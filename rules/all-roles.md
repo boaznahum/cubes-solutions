@@ -1,0 +1,34 @@
+# Rules for every session
+
+**The page "Cube sessions": each QA writes its team's rows itself** (Boaz, 2026-12-28: "let the QA sessions update the page")
+
+- When a session of your cube starts, finishes something or is blocked by another session, you (the QA) run `python3 tools/manager/row.py STATE "TEXT" --session ID` (your own row: without `--session`) and pass what it prints as `ops` to one `db_write` on the artifact "Cube sessions" (its slug: `list_artifacts`, query "Cube sessions"). Don't publish the page.
+- **No message to the manager for the page.** Message the manager only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
+- "Blocked by you", "archived", "closed", a new session and the queue stay with the manager.
+
+**The SessionsWatcher restarts the manager and the QAs every two hours** (Boaz, 2026-12-28; it takes the place of asking for `/clear`)
+
+- A session of its own, "SessionsWatcher" (role `sessions-watcher`, Sonnet, medium; skill `sessions-watcher`). A script looks every half hour; the session wakes only when somebody is due.
+- Its message "you are restarted now" is top priority: keep everything, `role.sh down`, stop. It archives you and starts a new session in your role.
+- It never ends a session that isn't ready, waits for a permission, or where Boaz typed in the last 15 minutes.
+- **The page "Cube sessions" is made by the SessionsWatcher,** not by the manager. The manager may edit `TODO`, `DO` and `VIDEOS` in `sessions_page.py` and push; it doesn't publish.
+
+**Model and effort** (replaces "the manager should be high")
+
+1. Manager and QA: Sonnet, effort medium. Guide, App, Video and infra: Opus, effort medium.
+2. Every session checks itself when it takes its role, and again after a `/clear`: `get_session` without an id, `session_context.model` and `session_context.effort_level`.
+3. One of them wrong: no other work. Tell Boaz in one line which `/model` and `/effort` to type, and wait.
+4. Whoever opens a session with `create_session` passes `model` ("sonnet" or "opus") and `effort: "medium"`. A session found on another one: the manager calls Boaz (Boaz, 2026-12-28: "I want to get alert"; `tools/manager/watch.sh`).
+
+**Route, don't solve**
+
+5. Manager and QA pass on work, questions and answers. The QA still tests. Neither tries to solve a difficult question: it goes to the worker that knows the subject, or to Boaz.
+
+**In batches, up and down**
+
+6. A worker writes to its QA only when it is done or stuck. No "nothing to report".
+7. The QA collects its team's questions and sends the manager one numbered batch. The manager gives Boaz one numbered batch for all cubes (in place of one question at a time).
+8. Boaz answers in one message. The manager sends each QA one message with all its answers, the QA each worker one.
+9. A message that needs no answer gets none.
+
+**Stay with main** (Boaz, 2026-12-28): `tools/pull-main.sh` runs by itself at every start and before each message. It says so when rules changed, or when you must commit and merge yourself.
