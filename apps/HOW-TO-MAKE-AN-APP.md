@@ -313,9 +313,9 @@ One job for each file, no build step, no library: plain ES modules that the brow
 | `photos.js` | one photo -> where the face is, its squares' colours: this cube's numbers for the shared reader (`apps/shared/net.js`) | the grid changes |
 | `assemble.js` | six faces, any order, any way round -> one cube, or a clear reason why not. The light and the colours: `apps/shared/light.js` | the pieces change |
 | `guide.js` | the solution -> steps. **Every sentence is in `SAY`** | new sentences, same shape |
-| `draw.js` | the drawn cube, the floating hidden faces, outlines that fade, flash and turn with their layer | the size changes |
+| `draw.js` | the drawn cube, the floating hidden faces, outlines that turn with their layer. How they fade and flash is shared: `apps/shared/drawing.js` | the size changes |
 | `voice.js` | how this cube's moves are spoken, for the list of clips. The voice itself is shared: `apps/shared/voice.js` | the moves |
-| `render.js`, `arrows.js` | the realistic cube (WebGL), the purple arrows | the size changes |
+| `render.js`, `arrows.js` | the shapes and the light of the realistic cube, and where the purple arrows lie. The canvas (WebGL) and how an arrow looks: `apps/shared/gl.js`, `arrow.js` | the size changes |
 | `words.js`, `he.js` | every text in the reader's language | new sentences |
 | `pace.js`, `version.js`, `notes.js` | all times (section 5), the version (section 8), what the menu says: the release notes and "about" | the same names |
 | `app.js` | the page: screens, buttons, the order of things in a step | much the same |
