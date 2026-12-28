@@ -35,7 +35,7 @@ ROWS = {
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpc2fqVYg3e7BMbPpjZ"),
+        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpaZpnU4GseE6e4cB19"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
         ("archived", "Finished: #204 and #202 are live (2x2 1.13).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
@@ -132,7 +132,7 @@ OLD = [
 
 # what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
 # "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
-DO = {"session_01YRgLpc2fqVYg3e7BMbPpjZ": ("2x2 videos: are the four films good for YouTube?", "Watch part 3 (new, 5:18); parts 1, 2 and 4 are unchanged.",
+DO = {"session_01YRgLpaZpnU4GseE6e4cB19": ("2x2 videos: are the four films good for YouTube?", "Watch part 3 (new, 5:18); parts 1, 2 and 4 are unchanged.",
       ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
