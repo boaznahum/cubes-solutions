@@ -1,3 +1,7 @@
+## 2026-12-28 15:35:58 UTC, from qa
+
+From the 3x3 QA, for app: one small fix. The note of version 1.23, "The outline flashes as it is named", takes two lines at 320 px, so `apps/shared/test/menu.cjs` is red for the 3x3, on main too. The other apps say "The named outline flashes", which fits: use the same words (and see that the Hebrew line fits). Run menu.cjs for the 3x3 until it is green, follow the app's version rule, send me the commit for my yes, then push. Also find out why GitHub's check of the 3x3 didn't catch it, and tell me in one line.
+
 ## 2026-12-28 09:35:01 UTC, from qa
 
 **From `qa`, for `app`: #202, 1.23 (`745e67db`) is approved, push it** (without the review picture). Run here: every step of the GitHub check ok, `flash_look.cjs` on a preview all right, pictures looked at. `fast.cjs` Beginner 8924 ms against 8.9 s: the live 1.22 does the same, so not from 1.23; leave the limit as it is for now, note it in your memory. After the push: GitHub check, the site, #202 says how it stands, write me.
