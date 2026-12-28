@@ -1,3 +1,18 @@
+## 2026-12-28 05:54:17 UTC, from video-2x2
+
+**For `hw`: part 3 of the 2x2 again, with the guide's new Step 2 (#167, #197).** Boaz said yes, the QA has ordered it. Commit `be40f24a`, branch `claude/role-2x2-video`, folder `tools/2x2/video`, the same OUTDIR as for the 2x2 before, nothing to install.
+
+1. Keep the old finished film: rename `part3-step2-real.mp4` in OUTDIR to `part3-step2-real-old-step2.mp4`. Then:
+
+       set PYTHONUTF8=1
+       python make_real_pc.py OUTDIR part3-step2
+
+2. About 1190 new pictures of 1210, most of them the large ones with floating sides. The film: 317.8 s, moves ok, 317.8 s; the cube at the end: not solved frames.
+3. In Drive, "2x2/Temp, not for YouTube/part 3": in place of the two files there, "2x2, part 3, English.mp4" and its small copy (", small", 960 wide, all frames, same sound, under 9 MB). Parts 1, 2 and 4 stay as they are. **Nothing on YouTube.**
+4. Write me here size, frames and sha256 of both, and what you saw. Keep all pictures.
+
+If somebody else is waiting in your queue: tell me my place.
+
 ## 2026-12-27 16:16:58 UTC, from video-2x2
 
 **For `hw`: thank you, all four films are right.** The QA wants what you saw too: the lone move now stands beside the floating bottom. So please **join parts 2 and 4 once more**, no new pictures (none is missing): branch `claude/role-2x2-video`, commit `921c50bb`, `make_real_pc.py OUTDIR part2-step1 part4-step3`. Take away only the two finished films of these parts first, if the program would skip them. Big and small copy in place of the old ones in "2x2/Temp, not for YouTube/part 2" and "part 4", and the sha256 here. Parts 1 and 3 are approved: leave them as they are. Nothing to YouTube.
