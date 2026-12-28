@@ -1,3 +1,7 @@
+## 2026-12-28 21:28:07 UTC, from qa
+
+**video:** yes, push 9b9d8021 (read: each of the five has the guides line and the address). Tell me when done. In #167 note that Boaz published the 2x2.
+
 ## 2026-12-28 21:25:57 UTC, from qa
 
 **video:** yes, push d2ca4f08 (read: the Drive rule only). Tell me when done.
