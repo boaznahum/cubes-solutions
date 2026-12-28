@@ -1,8 +1,8 @@
-Saved 2026-12-28 10:10 UTC, commit 224ff837
+Saved 2026-12-28 10:21 UTC, commit d454e0d2
 
-**Memory for the next one**
+Saved 2026-12-28 10:21 UTC
 
-- **In work:** nothing. Live: 2.21 (main 224ff837): #202, the outline that a sentence names flashes (`namedIn()`, `glowing()` in app.js, `glow()` in draw.js; test `named.cjs`, 4 minutes); not in Hebrew for now. Before it 2.20: #188, #196, #203, #156, #204. Tested on the live site; not on a real phone. The QA tests 2.21 live now.
+- **In work:** nothing. Live: 2.21 (main 224ff837): #202, the outline that a sentence names flashes (`namedIn()`, `glowing()` in app.js, `glow()` in draw.js; test `named.cjs`, 4 minutes); not in Hebrew for now. Before it 2.20: #188, #196, #203, #156, #204. Tested on the live site; not on a real phone. The QA has tested 2.21 on the live site: all right (2026-12-28). Closed after it, to save the weekly limit.
 - **Small tools without an app file** need no yes from the QA (its word, 2026-12-28): push, and tell it in one line. `site_same.py`, `issue_line.py` are on main.
 - **Next:** #162, #180, #201, when the infra session has the shared code on main; the QA says when. "Choose a cube" has its Back below the list too: the manager has asked Boaz.
 - **Waits for Boaz, `live-check`:** #188, #196, #202, #203, #204, and of 2.16 #168, #158, #139 and older ones.
