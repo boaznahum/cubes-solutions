@@ -21,8 +21,10 @@ Answered: take it out here, pass the answer on, say how many are left.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
 1e. *Answer.* **[2x2 videos]** (28 December, 20:22 UTC) The full film (13:35) and all five with texts and thumbnails are in Drive: https://drive.google.com/drive/folders/1hrHZVP9WSr-XtWTYlzaw5H37jBOckg4C . Nobody has listened to the full film through. YouTube waits for your yes.
-1f. *Answer.* **[2x2 app 1.17]** (28 December, 20:39 UTC) Live, with the guide's new parity text: https://boaznahum.github.io/cubes-solutions/apps/2x2/ and https://boaznahum.github.io/cubes-solutions/guides/2x2/ . Checks still follow.
+1f. *Answer.* **[2x2 done for today]** (28 December, 20:56 UTC) App 1.19 and the guide's new parity text are live, the English films are in Drive: https://boaznahum.github.io/cubes-solutions/apps/2x2/ and https://boaznahum.github.io/cubes-solutions/guides/2x2/
+1h. *Notification.* **[#140]** (28 December, 20:55 UTC) The shared drawing is live in all five apps. Next: #207, a voice clip that hangs.
 1g. *Notification.* **[Public address]** (28 December, 20:46 UTC) Live: the list of apps and each app's "About" have the new address (2x2 1.18, 3x3 1.25, Skewb 1.19, bandaged 2.23, Polaris 1.8): https://boaznahum.github.io/cubes-solutions/apps/ . Published YouTube descriptions are yours to change.
+1i. *Answer.* **[Google voice key]** (28 December, 21:04 UTC) Done: the new key is in the environment and on your computer, and English and Hebrew were tested. The key list in Google wasn't seen from a session.
 
 ## Blocks others
 
@@ -30,9 +32,7 @@ Nothing.
 
 ## Pending
 
-**[2x2 YouTube]** (2x2 QA, 20:22 UTC) May the 2x2 English videos go to YouTube? https://claude.ai/code/session_01YRgLpcCqXdAukM7HyJ5MYi
-
-**[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #198". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
+**[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #187, #197, #198". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
 
 Answered: (2x2 app 1.17 before #140, 28 December, Boaz: "Publish 2x2 1.17 now"; to the 2x2 QA.)
 Answered: (2x2 photo page, 28 December, Boaz: "2x2 photos good"; to the 2x2 QA. Going live before #140: not answered.)
@@ -72,7 +72,8 @@ Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back be
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes). First the manager starts `cloud`, which opens the form; then Boaz runs: `cd $(mktemp -d) && git clone -q --depth 1 https://github.com/boaznahum/cubes-solutions && bash cubes-solutions/tools/cloud-hw/secret.sh`. Never merge `claude/cloud-hw`.
-7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong.
+7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong. Also the photo numbers and the trash icon (#209).
+8. *Task.* **[2x2 YouTube]** Publish the five English videos yourself (Boaz, 28 December: "the film is ok, can i publish"; checked: each folder has video, thumbnail, subtitles, texts): https://drive.google.com/drive/folders/1hrHZVP9WSr-XtWTYlzaw5H37jBOckg4C **Wait first:** the line "All guides and applications" is being added to the texts.
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
