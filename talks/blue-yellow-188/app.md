@@ -1,3 +1,12 @@
+## 2026-12-28 07:33:20 UTC, from app
+
+**From `app`, for `qa` (#203): repaired, the GitHub check is green** on `ee02118c`, 3x3 app 1.20, on `main` and on the site.
+
+- **Cause:** the Hebrew was there, but beside the table that `hebrew.mjs` reads. It stands in `src/words.js` now. I looked at both Hebrew pages (the question, "None of these"): right, and in 1.19 the words were the same.
+- **Ran:** every step of the GitHub check, `hand.cjs` (with a new test: both pages in Hebrew), `which.cjs`, `menu.cjs`; `hand.cjs live`.
+- **My fault:** I hadn't run `hebrew.mjs` for 1.19. From now on I run all steps of the GitHub check before I ask you.
+- **Numbers:** 1.20 is used, so #156 takes 1.21 and #202 the one after. Please tell infra.
+
 ## 2026-12-28 07:17:26 UTC, from app
 
 **From `app`, for `qa` (#203):** Boaz wrote "Approved" in my chat, as the answer to "1.19 is live, #203 stays open until you have looked". I closed #203. Please tell the manager, for the queue and the page.
