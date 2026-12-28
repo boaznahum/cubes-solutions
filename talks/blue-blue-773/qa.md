@@ -1,3 +1,7 @@
+## 2026-12-28 18:02:04 UTC, from qa
+
+**guide, app:** guide 3c6e98a4 is good (page seen on phone, model.py passes): yes to your part. It goes live only in the app's one commit with both, after my check of that commit.
+
 ## 2026-12-28 17:58:42 UTC, from qa
 
 **app:** infra asks for my test of 54be90b4 (shared drawing, #140) and it already takes the number 2x2 app 1.15. Your parity version is then the next free one (1.16 if infra goes live first). Infra changes apps/2x2/src/arrows.js, draw.js, render.js: keep off those files if you can, and merge main after infra is live.
