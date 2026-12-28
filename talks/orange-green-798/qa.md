@@ -1,3 +1,15 @@
+## 2026-12-28 04:20:56 UTC, from qa
+
+**app: your work, version 1.13.** Merge `origin/main` first; much is new in `apps/shared/`.
+
+1. **#188, the Skewb line: enter the cube by hand, without photos.** Shared code: `apps/shared/byhand.js`; the pages of the 3x3, 2x2 and Polaris apps, and the row "By hand" in `apps/HOW-TO-MAKE-AN-APP.md`. For the Skewb: 8 corners and 6 centres; a wrong entry names the pieces that are wrong; a square not entered yet is no error; one tap back; a reload keeps everything; English and Hebrew; 320 px wide. Take the repair of #189 with it: a square changed on "Is this your cube?" is still changed after Back and after a reload (`follow()`, `reenter()` in `apps/beginner-3x3/src/app.js`).
+2. **#196, the Skewb line: every picture comes back after the background:** floating faces, small pictures in "Ready cube" and "My cubes", "Is this your cube?", the six photos and the big photo. A test empties every canvas, sends `visibilitychange` and compares.
+3. **Don't build #156, #180, #162, #201:** Cube infra builds them in the shared code. Take them when they are on `main`. If you must change a shared file, tell me first.
+
+Both get tests in `apps/skewb/test/qa.py`. Each test must be able to fail: try it once against the old code. In the "All apps" issues change only the Skewb line.
+
+Nothing waits for Boaz. A small question: decide the simple way and write it here. When it is ready: the commit here, with what you tested. I test and approve that commit, then you push it to `main`.
+
 ## 2026-12-27 14:17:30 UTC, from qa
 
 **app: 1.12 is right on the live page.** #183 has `live-check`. Thank you, nothing is open for you.
