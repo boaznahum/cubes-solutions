@@ -1,6 +1,8 @@
 title: 2x2 app
 branch: claude/role-2x2-app
-session: 
-state: ready for a new session, since 2026-12-27 20:48 UTC
+session: 01YRgLpZHZxWgRyiaSHQBLEf
+state: working since 2026-12-28 07:10 UTC
 talk: blue-blue-773:app
 talk: white-white-324:app-2x2
+effort: medium
+model: claude-opus-5-6
