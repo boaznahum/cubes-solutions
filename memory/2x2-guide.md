@@ -1,10 +1,8 @@
-Saved 2026-12-28 20:40 UTC, commit 3b078783
+Saved 2026-12-28 22:03 UTC, commit d6ee86f8
 
-**Nothing in work. Nothing of the guide is outside `main`.** Step 2e (parity is one case, no new sequence; #167, #197) went live with the app's 1.17, `ba18d92f`, 2026-12-28, about 20:39 UTC; looked at on the live page, right at 390 and 1200 wide.
+**Nothing in work. The 2x2 guide is finished; nothing of it is outside `main`.** Boaz: "2x2 done", 2026-12-28. Closed: #164, #165, #167, #169, #170, #181, #197, #198. Open, for Boaz to look at: #187 (parity is named; live in guide and app).
 
-**Waits for Boaz only:** a look at the page, then closing #164, #165, #170, #198 (#187, #197 with the app). #169 stays `working` until the videos (#167: English finished, in Drive, no yes to YouTube yet).
-
-**What Boaz said (2026-12-28, passed on by the QA):** "next" in 2e means the next step. "Films are great also the cheat pages".
+**What Boaz said in this chat (2026-12-28), about the order of 2c, 2d, 2e:** he first proposed parity before "none", so that the reader never goes back up. Then: "at end you explain how to roate so it is ok". So it stays as it is; don't bring it up again. If he ever wants it: parity becomes 2d, the cycle 2e; the cycle must then be explained inside parity; both cheat sheets and the app's mark change with it (one push with the App); the published films show the order of now.
 
 **New rule:** the public address boaznahumcubes@gmail.com (`tools/contact.py`, HOW-TO-MAKE-A-GUIDE.md, section 1). It is on the page and both sheets.
 
