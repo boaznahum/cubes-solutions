@@ -30,7 +30,7 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 
 ### The public address (Boaz, 2026-12-28)
 
-**Boaz's address for everything published is boaznahumcubes@gmail.com.** No other one of his goes on a page, a sheet, an app, a video or a description. The words and the address are in [`tools/contact.py`](tools/contact.py): `python3 tools/contact.py --write` puts them on the pages, `python3 tools/contact.py` says what is missing.
+**Boaz's public address is written by hand in one place only: `EMAIL` in [`tools/contact.py`](tools/contact.py).** No other address of his goes on a page, a sheet, an app, a video or a description, and no document types it. To change it, or the words: edit that file, then `python3 tools/contact.py --write`, which rewrites every copy (the pages, the style of a printed page, the apps' menu, the README, the stored video descriptions). `python3 tools/contact.py` says what is wrong. The video tools read it from the file. An app whose menu changed gets a new version, and published YouTube descriptions are Boaz's to change.
 
 The message asks for comments, fixes and suggestions for improvements. Where it is:
 
@@ -96,7 +96,7 @@ The words:
 
 - Contents: `<nav class="toc-box" id="contents">` with `<h2 id="contents-title">Contents</h2>` and `<ol class="toc">`; sub-sections in a nested `<ol>`. Every `<h2>` and `<h3>` has an `id`. Update it with every section added, renamed or removed.
 - Back link: `<p class="back"><a href="#contents">↑ Contents</a></p>` at the end of every section and sub-section, and more inside long ones. `tools/contents-links.js` measures the 2 screens. Put an extra one at a natural break: before a heading, before "How:" or a sequence, or between rows of a picture grid (close the `<div class="grid2">`, open a new one, two pictures per row). Never between a picture and its player, nor within a third of a screen of another link. Only one item that is itself taller than 2 screens may leave a bigger gap.
-- Contact line, last in `<main>`, on the menu too: `<footer class="contact">Questions or corrections: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></footer>`
+- Contact line, last in `<main>`, on the menu too: `<footer class="contact">Questions or corrections: <a href="mailto:EMAIL">EMAIL</a></footer>` (`python3 tools/contact.py --write` puts it there, with the address)
 - Plain HTML with `guides/assets/style.css`: no build step, no scripts from other sites. Our own are fine (`assets/player.js`, `assets/zoom.js`, and `anim.js`, which `figures.py` writes; never edit it by hand). The page must make sense without them: every animation has a still picture beside it, and players don't print. Print styles and "Page N of M" come from `style.css`.
 - In `<head>`: `<meta name="description">` and an absolute `<link rel="canonical">`. Every page, sub-pages and sheets too, is in `sitemap.xml`; change it when a page is renamed or removed. Never delete `googlec6abcc18119706a3.html` (Google's ownership check).
 
