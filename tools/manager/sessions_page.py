@@ -55,7 +55,7 @@ ROWS = {
     "Bandaged 5x5": [
         ("wait", "#202 is live (bandaged 2.21).", "session_01YRgLpc14cH5qQPRgSZ2Yky"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("wait", "#202 is live (bandaged 2.21).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
+        ("archived", "#202 is live (bandaged 2.21).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
@@ -68,6 +68,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpbrF2cmjNzCe6BWLvL"),
+    ("SessionsWatcher", "work", "Restarts the manager and the QAs every two hours, and makes this page.", "session_01YRgLpZzjTiwQ5iiEzJzz8u"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "Finished: the pink outline is live in all five apps. Opens again for a new shared change.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
