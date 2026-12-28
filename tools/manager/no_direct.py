@@ -40,7 +40,7 @@ def main():
     direct = direct or (to == "@parent" and (mine.endswith("-qa") or mine == "infra"))
     if not direct:
         return 0
-    print("Refused: nobody messages the manager (rules/all-roles.md). Write it in the raw queue instead: "
+    print("Refused: nobody messages the manager (rules/all-roles.md). Write it in the background queue instead: "
           f"bash tools/manager/wake.sh add {mine or 'YOUR-ROLE'} < message.md", file=sys.stderr)
     return 2
 

@@ -19,7 +19,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-Nothing.
+*Question.* **[3x3 videos]** (#110, 17:02 UTC) All English videos are drawn again with Boaz's GAN: the full one, 25:19, and parts 1 to 7. Is the full video good for YouTube, or what should change? No hurry. The QA checked all parts in pictures (the voice is the same as before); nobody looked at the full video itself, only its parts, and nobody listened again. A shadow that flashed in part 3 is repaired. The Hebrew ones still show the old cube. Links: page "Cube sessions", button "Videos". (Asked 28 December in the chat, on "next q".)
 
 Answered: (2x2 videos, 28 December, Boaz: "Films good but I think the wrong alg is used I'm going to discuss with the app and video sessions". Nothing to YouTube until that talk is over. Decided in the 2x2 app chat, 17:57 UTC: moves stay, parity is one case; guide, app, video say so, part 3 is recorded again.)
 Answered: (Polaris photos with a hand, 28 December, Boaz: "Crop": to the Polaris QA. The git history stays.)
@@ -50,7 +50,6 @@ Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Pol
 Answered: (Polaris app and search engines, 28 December, 13:12 UTC: "Of course, yes": "noindex" off; passed to the Polaris QA.)
 Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list.)
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
-5. *Question.* **[3x3 videos]** (#110, 17:02 UTC) All English videos are drawn again with Boaz's GAN: the full one, 25:19, and parts 1 to 7. Is the full video good for YouTube, or what should change? No hurry. The QA checked all parts in pictures (the voice is the same as before); nobody looked at the full video itself, only its parts, and nobody listened again. A shadow that flashed in part 3 is repaired. The Hebrew ones still show the old cube. Links: page "Cube sessions", button "Videos".
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
 6. *Task.* Google: a new secret for the gate (free, at a computer, 2 minutes; the line is in STATE.md, tell `cloud` first).
 7. *Task.* **[2x2 app]** (#174, 28 December, 12:49 UTC) Six new phone photos of the real scrambled 2x2 in the app ("Is this your cube?"): nobody has tried photo reading on a phone yet. App: https://boaznahum.github.io/cubes-solutions/apps/2x2/ . Say if it shows your cube, or what went wrong.
