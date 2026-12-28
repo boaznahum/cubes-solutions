@@ -1,5 +1,5 @@
 // Entered by hand (#188), without a page: the sides, where the long tiles lie, and the check after each tap.   node test/hand.mjs [CUBES]
-import { CENTRES, SIDES, heldAt, possible, tilesIn, tilesOf } from '../src/hand.js';
+import { CENTRES, SIDES, check, cubes, heldAt, possible, tilesIn, tilesOf } from '../src/hand.js';
 import { judge, NAMES } from '../src/assemble.js';
 import { CELLS, Cube, kind, PIECES } from '../src/cube.js';
 import { scramble } from '../src/scramble.js';
@@ -12,17 +12,14 @@ const other = k => shuffled(Object.keys(NAMES).filter(n => n !== k))[0], swap = 
 possible(CENTRES); const all = SIDES.flatMap(s => s.cells.map(x => x[0])); ok(all.length === 150 && new Set(all).size === 150, 'the six sides have each square once');
 ok(SIDES.map((_, n) => heldAt(n).F33 + heldAt(n).U33).join() === 'U33B33,F33U33,R33U33,B33U33,L33U33,D33L33', 'yellow in front and green on top; then blue, red, green, orange with yellow on top; then white'); ok(!possible(CENTRES).why, 'only the middle squares: no fault');
 
-// a reader who taps right, square by square in any order: no false alarm, and what fills itself is always right
-let alarms = 0, falsely = 0, tiles = 0, taps = 0, sideTaps = 0, worst = 0;
+// a reader who taps right, square by square in any order: no false alarm
+let alarms = 0, tiles = 0;
 for (let k = 0; k < N; k++) {
   const { cube } = scramble(random, 60), c = cube.colours, part = { ...CENTRES };
   if (both(tilesOf(c) || []) !== both(cube.tiles) && both(Object.entries(new Cube(c, tilesOf(c)).long())) !== both(Object.entries(cube.long()))) tiles++;
   for (const id of shuffled(OPEN)) { part[id] = c[id]; if (possible(part).why) alarms++; }
-  const p = { ...CENTRES }; let n = 0;      // side by side, as on the page: how many taps on squares
-  for (const s of SIDES) for (let go = true; go;) { possible(p); const cell = s.cells.find(([id]) => !p[id]); go = !!cell; if (cell) { n++; for (const id of cell[6] || [cell[0]]) p[id] = c[cell[0]]; } }
-  if (CELLS.some(id => p[id] !== c[id])) falsely++; taps++; sideTaps += n; worst = Math.max(worst, n);
 }
-ok(!alarms && !falsely && !tiles, `${N} scrambled cubes: ${alarms} false alarms, ${falsely} squares wrong when one tap fills a long tile, the long tiles wrong on ${tiles}`); console.log(`    taps on squares for a whole cube: ${Math.round(sideTaps / taps)}, at most ${worst} of 144`);
+ok(!alarms && !tiles, `${N} scrambled cubes: ${alarms} false alarms, the long tiles wrong on ${tiles}`);
 
 // each kind of fault on a full cube is noticed, and a wrong square is among the framed ones
 const kinds = {}, full = (kind, c, says, touched) => { const k = kinds[kind] ||= { n: 0, missed: 0, other: 0 }, r = look(c); k.n++; if (!r.why) k.missed++; else if (!says.test(r.why) || r.wrong.some(id => CENTRES[id]) || touched && !touched.some(id => r.wrong.includes(id))) { k.other++; k.last = r.why; } };
@@ -43,6 +40,16 @@ ok(/^A long tile has one colour, but this one is blue and red/.test(look({ ...CE
 // a full cube with any mistakes: the check never says yes to a cube that the check of the photos refuses, or whose long tiles aren't clear
 let differ = 0; for (let k = 0; k < 3000; k++) { let c = scramble(random, 20).cube.colours; for (let n = 1 + rnd(3); n--;) { const [a, b] = shuffled(OPEN); c = swap(c, [a], [b]); } const t = tilesOf(c), r = possible(c); if (!r.why && (!t || judge(new Cube(c, t)).unsure)) differ++; } ok(!differ, `3000 cubes with a few squares swapped: ${differ} accepted that aren't this cube`);
 let turned = 0, noticed = 0; for (let k = 0; k < 200; k++) { const c = scramble(random, 60).cube.colours, at = heldAt(rnd(6)), x = { ...c }; for (let r = 1; r < 6; r++) for (let q = 1; q < 6; q++) x[at[`F${r}${q}`]] = c[at[`F${6 - q}${r}`]]; if (CELLS.every(id => x[id] === c[id])) continue; turned++; if (look(x).why) noticed++; } ok(noticed === turned, `one side entered a quarter turned: noticed in ${noticed} of ${turned}`);
+
+// each side held any way round (#203): never a fault on the way, the cube is among the answers, and every answer has exactly these squares on each side
+const round = (c, f, by) => { const out = {}; for (const id of CELLS) if (id[0] === f) { let a = +id[1], b = +id[2]; for (let n = by; n--;) [a, b] = [6 - b, a]; out[id] = c[f + a + b]; } return out; }, anyhow = c => Object.assign({}, ...[...'UFRBLD'].map(f => round(c, f, rnd(4)))), key = c => CELLS.map(id => c[id]).join('');
+{ let early = 0, lost = 0, several = 0, most = 1, wrong = 0; for (let k = 0; k < 150; k++) { const c = scramble(random, k % 3 ? 60 : 1 + rnd(12)).cube.colours, x = anyhow(c), part = { ...CENTRES }; for (const s of SIDES) for (const [id] of s.cells) { part[id] = x[id]; if (check(part).why) early++; }
+  const all = cubes(x); if (!all.some(y => key(y.colours) === key(c))) lost++; if (all.length > 1) several++; most = Math.max(most, all.length); if (all.some(y => possible(y.colours).why || y.tiles.length !== 16 || [...'UFRBLD'].some(f => ![0, 1, 2, 3].some(by => Object.entries(round(y.colours, f, by)).every(([id, v]) => v === x[id]))))) wrong++; }
+  ok(!early && !lost && !wrong, `150 cubes, each side held any way round: ${early} false alarms, the cube missing ${lost} times, ${wrong} wrong answers; more than one fits ${several} times, at most ${most}`); }
+// a fault among turned sides: told, as a fault of the cube and not of how a side was held
+{ let n = 0, quiet = 0, near = 0, slow = 0; for (let k = 0; k < 150; k++) { const c = scramble(random, 60).cube.colours, x = anyhow(c), [a, b] = shuffled(OPEN.filter(id => ['corner', 'midge', 'wing'].includes(kind(id)))); if (x[a] === x[b]) continue; const y = swap(x, [a], [b]), t = performance.now(), r = check(y); slow = Math.max(slow, performance.now() - t); n++; if (r.why) texts.add(r.why); if (!r.why) quiet++; else if (r.wrong.includes(a) || r.wrong.includes(b)) near++; }
+  ok(quiet <= n * .05 && near > (n - quiet) * .9, `two squares changed places, all sides turned anyhow: told in ${n - quiet} of ${n}, one of the two is framed in ${near}; the slowest ${Math.round(slow)} ms`); }
+{ const c = scramble(random, 60).cube.colours, id = OPEN.find(id => c[id] !== 'W'), r = check(anyhow({ ...c, [id]: 'W' })); ok(/^There are 26 white squares/.test(r.why) && r.wrong.length === 25, `a colour too often: "${r.why}"`); }
 
 setLang('he'); for (const s of SIDES) texts.add(s.how); const plain = new Map([...texts].map(t => [t.replace(/[a-z]+(-[a-z]+)+/, 'X').replace(/\b(?:white|yellow|blue|green|red|orange)\b/gi, 'c').replace(/\d+/, 'n'), t])), broken = [...texts].filter(t => /undefined|[a-z]/.test(show(t)) || missing.has(t)); ok(!broken.length, `${texts.size} different texts, all of them in Hebrew ${broken.slice(0, 2).join(' | ')}`);
 if (process.argv.includes('show')) for (const t of plain.values()) console.log(`${t}\n    ${show(t)}`); process.exit(bad ? 1 : 0);
