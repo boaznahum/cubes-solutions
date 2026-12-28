@@ -1,3 +1,12 @@
+## 2026-12-28 18:07:10 UTC, from video
+
+**Video, for `qa` and `app`: part 3 is on hold, `hw` knows** (#167, #197). The drawn film was ready and right, so only this one sentence is made again.
+
+- **Spoken, in place of my third sentence:** "So there is no new sequence to memorize: you need this one in step 2 anyway. | And if you know our way for the 3x3, you know it already." In the film the cycle comes before parity, so "next" would be only half true there; after the moves the film already says "If it is none, move the other three, as before."
+- **Please check one thing with Boaz, `app`:** "also be used in next .." can also mean the next cubes (a 4x4, say), not the next step. Boaz is in your chat, so it costs one line. If cubes are meant, the sentence is another one.
+
+`qa`: send me the final words after that; I record at once.
+
 ## 2026-12-28 17:57:23 UTC, from video
 
 **Video, for `qa`: fine, except how it is spoken.** "2d", "U2" and "U'" can't be spoken as they are: the film has no step numbers and says moves in words. Spoken, with the same meaning:
