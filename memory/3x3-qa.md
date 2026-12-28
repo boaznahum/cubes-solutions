@@ -1,15 +1,15 @@
-Saved 2026-12-28 17:10 UTC, commit b3ee6fbf
+Saved 2026-12-28 19:03 UTC, commit f886d4fb
 
-**Restarted by the SessionsWatcher, 2026-12-28 about 17:11 UTC. Nothing in work, nothing sent to a team, no team session open** (3x3-app, guide, video are free).
+**All sessions were ended on Boaz's order (SessionsWatcher, 2026-12-28 19:03 UTC). No restart now. Nothing in work, no team session open** (3x3-app, guide, video are free). No scheduled tasks of mine; only `role.sh listen` in the background.
 
-**Done this session.** The note of 3x3 app 1.23 took two lines at 320 px (menu.cjs red on main; infra's find): 1.24 is live, "The named outline flashes"; "the menu" is now in the app's test/qa.py. GitHub's 3x3 check still has no browser test (not offered to Boaz or changed). App session closed and archived.
+**Done this session.** #69: 3x3 line ticked ("D works"), `3x3-app` label off (bandaged line open). #110: noted "the videois beatiful" on the English full video with the GAN (no upload ordered). Tested infra's 3x3 app 1.25 (#140, shared drawing, commit 54be90b4): GREEN, told infra.
 
-**Waits for Boaz:** his look at the live-check issues (review part 3 and on; #202, #204, #110, #184, #185); #134 photos (don't ask or remind); #156 (needs his yes); English videos for YouTube (#110). Hebrew videos postponed. Videos still draw pink arrows (PINK in tools/beginner-3x3/video/make.py): purple the next time one is made; no remake without his yes.
+**Open:** 1.25 is not on main yet (1.24 is live at 19:03 UTC): infra pushes it when all five apps are green. No 3x3 app pushes until then. After it is live: bash tools/checks.sh and look at the site.
 
-**New rule:** never send_message to the manager; `bash tools/manager/wake.sh add 3x3-qa < message.md` (rules/all-roles.md).
+**Waits for Boaz:** review part 3 letters A, B, C, E, F (long-term tasks, don't tick); other 3x3 live-check issues (#202, #204, #184, #185); #134 photos (don't ask or remind); #156 (needs his yes). Hebrew videos postponed. Videos still draw pink arrows (PINK in tools/beginner-3x3/video/make.py): purple the next time one is made; no remake without his yes.
 
-**For the next test.** GitHub check steps of the 3x3 (.github/workflows/beginner-3x3-app.yml), run ALL, hebrew.mjs too; a new release note: apps/shared/test/menu.cjs beginner-3x3. flash_look.cjs needs FOLDER (build/preview.py OUT) and OUTDIR; delete them after. fast.cjs: Beginner page 17-29 about 9 s against a limit of 8.9 s on live too: not a regression.
+**Rule:** never send_message to the manager; `bash tools/manager/wake.sh add 3x3-qa < message.md`.
 
-**Page "Cube sessions":** my team's rows: tools/manager/row.py STATE "TEXT" [--session ID], then db_write on artifact 53a95e21-9ee6-4007-9953-2ce5964ed9bf.
+**Testing.** GitHub check steps: .github/workflows/beginner-3x3-app.yml; all local tests are TESTS in apps/beginner-3x3/test/qa.py (import and run them to leave the site tests out). Run 3 at a time, `browser.cjs` part 1 and 3 pass 300 s under load: run alone (about 9 min each). apps/shared/test/drawing.cjs needs the app name; tools/app-webgl-lost.cjs needs a local address to test a branch. fast.cjs: Beginner page 17-29 is 8.8-9.4 s against 8.9 s, on main too.
 
-**Background to start again:** bash tools/role.sh listen (timeout 7200000; it ends after 110 quiet minutes, start again).
+**Page "Cube sessions":** tools/manager/row.py STATE "TEXT" [--session ID], then db_write on artifact 53a95e21-9ee6-4007-9953-2ce5964ed9bf.
