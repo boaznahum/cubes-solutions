@@ -31,7 +31,7 @@ ROWS = {
     "3x3": [
         ("work", "Just opened: with you on the review of app 1.18.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("archived", "Finished: 1.18 is live and tested. You can enter a cube by hand, colour by colour, without photos.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
+        ("work", "Just opened: waits for what you find wrong in the review.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
@@ -76,6 +76,7 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("3x3 app", "27 December, 19:31.", "session_01YRgLpZpJtbXUmsGHgaaX4J"),
     ("3x3 QA", "27 December, 19:33.", "session_01YRgLpbh2ePmjaH8UeBr5mY"),
     ("2x2 video", "27 December, 19:48.", "session_01YRgLpavZiEwDeyjpSEXBTu"),
     ("Polaris app", "28 December, 05:36.", "session_01YRgLpaQUTXwZbFHiVovnL7"),
