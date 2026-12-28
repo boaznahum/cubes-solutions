@@ -20,7 +20,7 @@ export const SAY6 = {
   slice: { E: 'E is the middle layer that lies flat. It turns like D.', S: 'S is the middle layer behind f. It turns like F.' },
   // 6a
   seekHalf: 'We look for a half on top with no white.',
-  half: (a, b) => `Now the ${a} and ${b} half: orange.`,
+  half: (a, b) => `Now the ${a} and ${b} half: pink.`,
   above6: 'Turn U until its side colour fits the centre below.',
   front6: 'That face must be in front.',
   goes6: { F25: 'Its top colour fits the right centre: it goes to the right.', F21: 'Its top colour fits the left centre: it goes to the left.' },
@@ -39,7 +39,7 @@ export const SAY6 = {
   goodBack: 'A half that is home must be at the back.',
   setup: 'First three moves to prepare.', known6: 'Now the moves that bring it home.', undo6: 'And three moves to put it back.',
   four: 'All four halves are wrong. We do the moves once, then some are home.',
-  parity: 'Two halves are swapped: orange. This is called parity.',
+  parity: 'Two halves are swapped: pink. This is called parity.',
   fault: "It isn't your mistake. It happens on about half of all cubes.",
   turn_u: 'Turn u: only the layer below the top, like U.',
   // 6c
@@ -82,7 +82,7 @@ export function pale6(cube, id, pale, tiles) {
 export function part6({ cube, step: add, next, slow, later, known }) {
   const S = SAY6, rules = later[6], colour = id => cube.colours[id], centre = f => cube.colours[f + '33'];
   const orange = ids => ids.map(place => ({ place, colour: 'orange' })), cyan = ids => ids.map(place => ({ place, colour: 'cyan' })), ride = (marks, moves) => marks.map(m => ({ ...m, place: after(m.place, moves) }));
-  const why = (...l) => (slow() ? l.flat().filter(Boolean) : []), once = t => { if (!t || known.has(t)) return []; known.add(t); return why(t); }, legend = { text: 'Orange: the piece. Cyan: where it goes.' };
+  const why = (...l) => (slow() ? l.flat().filter(Boolean) : []), once = t => { if (!t || known.has(t)) return []; known.add(t); return why(t); }, legend = { text: 'Pink: the piece. Cyan: where it goes.' };
   const back = (id, side) => after(id, TURN('y', (4 - (side || 0)) % 4)), road = (at, to) => [...(to ? cyan([to]) : []), ...orange([at])];
   let part = null, pale = 'side', rounds = 0, half = 0;      // half: which part of 6b
   const step = s => add({ part: 6, pale, ...s, place: { part: 6, stage: part, ...(part === 'white' && half ? { half } : {}), ...s.place } });

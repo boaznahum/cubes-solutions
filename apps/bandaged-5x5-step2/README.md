@@ -97,7 +97,7 @@ NODE_PATH=$(npm root -g) node test/mine.cjs [OUTDIR]                     # "My c
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]                     # the button straight to the next step, five screens; the line it stands on is never cut
 NODE_PATH=$(npm root -g) node test/one_voice.cjs [OUTDIR]                # only the recorded voice: the list of clips late, slow, never there, or with holes
 NODE_PATH=$(npm root -g) node test/list.cjs [OUTDIR]                     # seven screen sizes: the newest case is always seen above the buttons
-NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [CUBE] [CASE]    # a sheet of pictures: the orange outline while a case is turned (both counted from 0)
+NODE_PATH=$(npm root -g) node test/turning.cjs SHEET.png [CUBE] [CASE]    # a sheet of pictures: the pink outline while a case is turned (both counted from 0)
 node test/light.mjs [six photos, raw]      # the same photos in other light: warm, cold, dark, bright
 ```
 

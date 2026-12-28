@@ -32,10 +32,10 @@ const UI = {
   'All squares are there.': 'כל המשבצות מלאות.', 'Back to the squares': 'חזרה למשבצות', 'Hold it as in the pictures': 'החזיקו אותה כמו בתמונות שעל המסך', 'and look once more': 'והסתכלו שוב', 'Is a square wrong?': 'יש משבצת לא נכונה?', 'Go back and compare all six sides.': 'חזרו והשוו את כל שש הפאות.',
   'Still none?': 'עדיין אף אחת?', "Then a sticker or a piece is in a wrong place. The cube can't be solved until that is put right.": 'אז יש מדבקה או חלק במקום לא נכון. אי אפשר לפתור את הקובייה עד שמתקנים את זה.',
   'Is this your cube?': 'זאת הקובייה שלכם?', 'Hold it with': 'החזיקו אותה כש', ', and compare. Is a square wrong? Tap it.': ', והשוו. יש משבצת לא נכונה? לחצו עליה.', 'Yes, start': 'כן, להתחיל',
-  'The squares with an orange frame were hard to read. Compare them well.': 'היה קשה לקרוא את המשבצות עם המסגרת הכתומה. השוו אותן היטב.',
+  'The squares with a pink frame were hard to read. Compare them well.': 'היה קשה לקרוא את המשבצות עם המסגרת הוורודה. השוו אותן היטב.',
   "Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.": 'כנראה יש מדבקות שלא במקום שלהן. ככה אי אפשר לפתור את הקובייה עד שמחזירים אותן למקום. או שאולי סובבתם שכבה בין התמונות, או שהאור היה שונה מאוד? אז צלמו שוב את כל השש, באותו אור.',
   'Are several squares different? The light may be the reason: take the photos again, all in the same light.': 'כמה משבצות שונות? אולי האור הוא הסיבה: צלמו שוב את כל התמונות, באותו אור.',
-  "The stickers with an orange frame seem to be in wrong places. Like this, the cube can't be solved. Is one of them different on your cube? Tap it.": 'המדבקות עם המסגרת הכתומה כנראה לא במקום שלהן. ככה אי אפשר לפתור את הקובייה. אחת מהן נראית אחרת בקובייה שלכם? לחצו עליה.',
+  "The stickers with a pink frame seem to be in wrong places. Like this, the cube can't be solved. Is one of them different on your cube? Tap it.": 'המדבקות עם המסגרת הוורודה כנראה לא במקום שלהן. ככה אי אפשר לפתור את הקובייה. אחת מהן נראית אחרת בקובייה שלכם? לחצו עליה.',
   // lost
   'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your cube, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו בקובייה, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם שוב',
   // the guiding

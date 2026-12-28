@@ -2,9 +2,10 @@
 // (tools/bandaged-5x5/real3d_guide.py; only the tiles stand out less, so that a white one keeps its black edge on a white page), drawn live with WebGL, so that turns look the same. (After apps/beginner-3x3/src/render.js.)
 // One hidden canvas draws for every cube on the page: a phone allows only a few WebGL canvases.
 import { CELLS, PLACE, SPIN } from './cube.js';
+import { PINK } from '../../shared/marks.js';
 
 const PLASTIC = { Y: '#ece22e', W: '#f1f1ee', B: '#4d9fe0', G: '#22a045', R: '#c01f35', O: '#f97a14' }, BODY = '#0a0a0b', GREY = [150, 149, 143];
-const MARK = { white: '#ffffff', red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
+const MARK = { white: '#ffffff', red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: PINK };
 export const C30 = Math.cos(Math.PI / 6), OUT = 4.6;               // the hidden faces float this far out
 const linear = c => { const v = c / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, body: BODY }).map(([k, h]) => [k, rgb(h).map(linear)])), FLAT = Object.fromEntries(Object.entries(MARK).map(([k, h]) => [k, rgb(h).map(c => c / 255)]));      // FLAT: without light
