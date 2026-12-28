@@ -83,6 +83,8 @@ After every start of a cube, or when Boaz asks (Boaz, 2026-12-27: "the skill nee
 
 ## E. Show all roles
 
+**The page is the SessionsWatcher's** (Boaz, 2026-12-28; skill `sessions-watcher`): the manager builds and publishes it no more. Asked for the session list: give the page's link. The rest of this part (the page, the ten-minute look, "Refresh") is the watcher's.
+
 `role.sh list` as a small table for Boaz: role, working or ready or nobody. No ids of sessions, no branches.
 
 **"Session list", "session status", "which sessions are there", "what is everybody doing"** (Boaz, 2026-12-27: "when asked session list update the artifact"): the manager brings the page **"Cube sessions"** up to date and gives its link, no table in the chat.

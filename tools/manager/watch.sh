@@ -21,7 +21,7 @@ wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wa
     role=$(git show "origin/claude/step2-video-inbox:$f"); id=$(basename "$f" .md)
     grep -q '^session: .' <<<"$role" || continue
     m=$(sed -n 's/^model: //p' <<<"$role"); e=$(sed -n 's/^effort: //p' <<<"$role")
-    case $id in manager|*-qa) want=sonnet ;; *) want=opus ;; esac
+    case $id in manager|*-qa|sessions-watcher) want=sonnet ;; *) want=opus ;; esac
     { [ -z "$m" ] || [[ $m == claude-$want-* ]]; } && { [ -z "$e" ] || [ "$e" = medium ]; } && continue
     grep -qxF "$id $m $e" "$told" || echo "$id $m $e"
   done
