@@ -5,6 +5,7 @@
 //     how: what to do with the whole cube to come here from the side before, one sentence.
 //   given: { id: colour }, fields that nobody has to enter (the centres of a 3x3)
 //   check(colours) -> { wrong: [ids], why }: at once after each tap, with empty fields too; an empty one is no fault. wrong and why are empty when all is well so far
+//   also(colours) -> { id: colour }: optional: empty fields that follow from what is there (the other half of a long tile). They come with the tap, and go with one tap back
 //   draw(canvas, colours, side, wrong, turn): the picture of the cube, held for this side; turn: it is turned to here from the side before
 //   T(text): how, why and the names of the colours in the reader's language; keep(state): keep it for a reload, state is plain JSON; done(colours, side): all is there and fits; leave(): back to where the reader came from
 // It returns { open(state) }: shows it, with what was kept, or empty.
@@ -23,7 +24,7 @@ const LOOKS = `.byhand h2 { border: 0; margin: .2rem 0 0; padding: 0; display: f
 @media (max-height: 480px) and (min-width: 560px) { .byhand { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; } .byhand > * { grid-column: 2; } .byhand h2, .byhand .how, .byhand .now { grid-column: 1; } .byhand .now { grid-row: 3 / 7; } .byhand .face { width: min(26vw, 56svh); } .byhand .colours { grid-row: 1 / 3; } }`;
 const make = (name, more = {}, ...inside) => { const e = Object.assign(document.createElement(name), more); e.append(...inside); return e; };
 
-export function byHand({ section, colours, many, sides, given = {}, check, draw, T, keep, done, leave }) {
+export function byHand({ section, colours, many, sides, given = {}, check, also = () => ({}), draw, T, keep, done, leave }) {
   const root = document.documentElement, t = () => TEXT[root.lang === 'he' ? 'he' : 'en'], all = [...new Set(sides.flatMap(s => s.cells.map(c => c[0])))], count = Object.keys(colours).length;
   document.head.append(make('style', { textContent: LOOKS })); section.classList.add('byhand');
   let c = {}, side = 0, past = [], picked = null, turned = true, asked = false;      // past: what each tap changed, {id: what was there}; turned: come here from the side before; asked: a square was tapped before a colour
@@ -43,7 +44,7 @@ export function byHand({ section, colours, many, sides, given = {}, check, draw,
   function tap(id, together) {
     if (given[id]) return;
     if (!picked) { asked = true; return now(); }
-    const ids = together || [id], off = c[id] === picked; put(Object.fromEntries(ids.map(i => [i, off ? null : picked]))); now(true);
+    const ids = together || [id], off = c[id] === picked, change = Object.fromEntries(ids.map(i => [i, off ? null : picked])); put(off ? change : { ...change, ...also({ ...c, ...change }) }); now(true);
   }
   function now(paint = false, turn = false) {
     const w = t(), { wrong, why } = check(c), s = sides[side], held = document.activeElement?.closest?.('.byhand [data-key]')?.dataset.key, left = missing().length, full = ready();

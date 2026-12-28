@@ -2,7 +2,7 @@
 import { PLACE, SPIN } from './cube.js';
 
 const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' }, MARK = { red: '#e8112d', purple: '#a020f0', cyan: '#00b8e6', orange: '#f5871f' };
-const PALE = Object.fromEntries(Object.entries(HEX).map(([k, h]) => [k + 'pale', '#' + [1, 3, 5].map((i, n) => Math.round(parseInt(h.slice(i, i + 2), 16) * .3 + [150, 149, 143][n] * .7).toString(16).padStart(2, '0')).join('')])), COLOUR = { ...HEX, ...PALE };
+const PALE = Object.fromEntries(Object.entries(HEX).map(([k, h]) => [k + 'pale', '#' + [1, 3, 5].map((i, n) => Math.round(parseInt(h.slice(i, i + 2), 16) * .3 + [150, 149, 143][n] * .7).toString(16).padStart(2, '0')).join('')])), COLOUR = { ...HEX, ...PALE, grey: '#96958f' };
 const OUT = 4.6, FLOAT = { L: [-OUT, 0, 0], B: [0, 0, -OUT], D: [0, -OUT, 0] }, AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], ORDER = ['red', 'purple', 'cyan', 'orange'];
 /** d: the drawing (its 2D canvas g, the size s of a square, at(): where a point is, quad(): the corners of a tile). tiles, marks, t: as in render.js. */
 export function plain(d, tiles, marks, t) {
