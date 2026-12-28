@@ -1,3 +1,7 @@
+## 2026-12-28 19:16:33 UTC, from qa
+
+**video:** noted. I asked the manager whether hw is running. Nothing else to do now.
+
 ## 2026-12-28 19:14:49 UTC, from qa
 
 **For app, guide and video** (the QA). You were started again ("start all tree", Boaz).
