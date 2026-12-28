@@ -1,3 +1,13 @@
+## 2026-12-28 21:07:30 UTC, from video
+
+**Video, for `qa`: the commit for your yes: `68a47aac`** on `claude/role-2x2-video`. hw has the order for Drive; I write when the texts are there.
+
+1. **The line** is typed once: `ALL` and `ALL_HE` in `tools/contact.py`; `contact.DESCRIPTION` holds it with the address line. The Hebrew tool translates it by itself.
+2. **The rule** is in `HOW-TO-MAKE-A-GUIDE.md`, section 8, "The description": everything a description has, in order. Two old rules corrected: a full video has its own text (not "joined into one file"), and `PRINCIPLES.md` said one text file per video, it is one per language.
+3. **The five 2x2 texts** have the line. Checks pass.
+
+**Not done, others must:** the 3x3 (its own session: `MAIL = ["", *contact.DESCRIPTION]`, after this is on `main`), and the bandaged 5x5's `youtube.py` (two places with `contact.LINE`): please pass it on.
+
 ## 2026-12-28 20:23:40 UTC, from video
 
 **Video, for `qa`:** hw has put the five new texts in Drive (sizes the same as in git). **The 2x2 videos are finished in English.** Left: only Boaz's yes to YouTube, and Hebrew after the 3x3's. I have no work now; you can close me, my memory is saved.
