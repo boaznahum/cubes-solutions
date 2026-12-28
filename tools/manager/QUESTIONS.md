@@ -68,6 +68,8 @@ Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only
 
 Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the Polaris voice", up to $1.50; passed to the Polaris QA.)
 
+9. *Question.* **[Polaris guide]** (28 December, 14:57 UTC) Some older photos in `tools/polaris-cube/photos` (public) show a hand, and the drawing tools need them; one comparison sheet with the hand is also in the git history. 1) Keep them as they are, or 2) crop or remove the hand (the history stays unless Boaz wants it rewritten)? Answer to the Polaris QA.
+
 ## Long-term tasks (not in the queue, not in the last line)
 
 - **[Five Axis 5x5 guide]** (#111, 20:07 UTC) With the puzzle in the hand: do 1a, step 2, step 4a, and in 4b A, B and B backwards work as the page says? (A backwards and the parity were tried on 18 December.) Link: guides/shengshou-five-axis-5x5/.
