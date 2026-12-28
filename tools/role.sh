@@ -29,8 +29,8 @@ field() { sed -n "s/^$1: //p" <<< "$role"; }
 ids() { git grep -l '^state: ' "$ref" -- roles/ | sed -n 's/^.*:roles\/\([^/]*\)\.md$/\1/p'; }
 load() { role=$(git show "$ref:roles/$1.md" 2>/dev/null) && [ -n "$role" ]; }
 norm() { tr 'A-Z _' 'a-z--' <<< "$*" | sed 's/^the-//; s/^budget-\|^5x5-\|^bandaged-5x5-/bandaged-/; s/^hardware$/hw/; s/^cube-infra$/infra/; s/^cube-manager$/manager/'; }
-due() {     # ID: the manager and the QAs are restarted every two hours by the SessionsWatcher (Boaz, 2026-12-28)
-  case $1 in manager|*-qa) echo "- The SessionsWatcher restarts you about $(date -u -d '+2 hours' '+%H:%M UTC'): wait for its message, don't ask for /clear." ;; esac
+due() {     # ID: no restarts by the SessionsWatcher since 2026-12-28: they broke the tree
+  :
 }
 mine() {    # my role: by the session; on the computer at home, where a session has no number, by the note in this work tree
   if [ -n "$session" ]; then local i; for i in $(ids); do load "$i" && [ "$(field session)" = "$session" ] && { echo "$i"; return; }; done; return 1; fi

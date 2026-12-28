@@ -1,5 +1,5 @@
 # Every open issue of Boaz always shows its status (HOW-TO-MAKE-A-GUIDE.md, section 1): "todo", "working", "blocked" or "live-check".
-# One that has none gets "todo"; as soon as it has another one, "todo" goes away; not with the label "all-apps": there one app can be live and another not begun. Closed: only the owner closes, nothing to do.
+# One that has none gets "todo"; as soon as it has another one, "todo" goes away; not with the label "all-apps": there one app can be live and another not begun, and a "<cube>-live" label stands in place of "live-check" (rules/issues.md). Closed: only the owner closes, nothing to do.
 name: Issue status
 on:
   issues:
@@ -19,7 +19,7 @@ jobs:
     steps:
       - run: |
           for n in ${NUMBER:-$(gh api --paginate "$REPO?state=open&creator=$OWNER&per_page=100" --jq '.[] | select(.pull_request | not) | .number')}; do
-            has=$(gh api "$REPO/$n" --jq "select(.state == \"open\" and .user.login == \"$OWNER\") | [.labels[].name] | {new: any(. == \"todo\"), other: any(IN(\"working\", \"blocked\", \"live-check\")), all: any(. == \"all-apps\")} | \"\(.new) \(.other) \(.all)\"")
+            has=$(gh api "$REPO/$n" --jq "select(.state == \"open\" and .user.login == \"$OWNER\") | [.labels[].name] | {new: any(. == \"todo\"), other: any(IN(\"working\", \"blocked\", \"live-check\") or endswith(\"-live\")), all: any(. == \"all-apps\")} | \"\(.new) \(.other) \(.all)\"")
             case "$has" in
               "false false "*) echo "#$n: todo"; gh api -X POST "$REPO/$n/labels" -f 'labels[]=todo' --silent ;;
               "true true false") echo "#$n: started"; gh api -X DELETE "$REPO/$n/labels/todo" --silent ;;
