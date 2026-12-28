@@ -8,6 +8,8 @@ DESCRIPTION
 דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
 השלב הזה במדריך: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#twist
 
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
 פרקים
 0:00 שלב 6, מסובבים את הפינות הצהובות
 0:21 כלל אחד

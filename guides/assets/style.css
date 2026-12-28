@@ -113,7 +113,8 @@ a.print-btn { text-decoration: none; }
 @media print {
   :root { color-scheme: light; --bg: #fff; --fg: #000; --muted: #444; --line: #bbb; --card: #fff; --code: #f1efe9; }
   @page { margin: 15mm 15mm 18mm;
-          @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 9pt system-ui, sans-serif; color: #555; } }
+          @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 9pt system-ui, sans-serif; color: #555; }
+          @bottom-right { content: "boaznahumcubes@gmail.com"; font: 8pt system-ui, sans-serif; color: #555; } }
   body { font-size: 11pt; }
   main { max-width: none; padding: 0; }
   .crumb, .print-btn, .player { display: none; }
@@ -152,8 +153,11 @@ main a img { cursor: pointer; }
 @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
 @media print { .pair img { max-height: 6cm; } }
 
-/* Contact line at the end of every guide page */
+/* The line that asks for comments, after the first lines of a page, and the contact line at its end; on a sheet only that (tools/contact.py) */
+.ask { margin: 0 0 20px; font-size: .9rem; color: var(--muted); }
+.ask a, .contact a { white-space: nowrap; }
 .contact { margin: 2rem 0 1rem; padding-top: .6rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+@media print { body.cheat .contact { display: none; } }      /* on paper the address is in the bottom margin (@page above): it takes no room there */
 
 /* Each sequence's id (data-alg="case:hash", the alg database's id) after it, so a reader can
    name a sequence (Boaz, 2026-12-21). alg-ids.js makes it a button that copies the id; without

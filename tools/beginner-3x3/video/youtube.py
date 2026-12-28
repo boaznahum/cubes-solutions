@@ -15,6 +15,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import contact  # noqa: E402
 import youtube_description_he as he_text  # noqa: E402
 import make as K
 from full import PARTS
@@ -42,6 +43,7 @@ ABOUT = [                                  # title, the step in the guide, what 
      "and one short sequence."),
 ]
 GUIDE = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print: {URL}cheat-sheet.html"]
+MAIL = ["", contact.LINE]                    # in every description, before the chapters (Boaz, 2026-12-28)
 
 
 def clock(t):
@@ -119,11 +121,11 @@ def main(out):
     total = sum(x[0] for x in times)
     entry(out, LABELS[0], "How to solve the 3x3 cube: the full solution, step by step", [
         "The whole beginner solution of the 3x3 cube, layer by layer: first the story in short, then every step slowly, "
-        "with every case.", "", *GUIDE, "", "Chapters", *[f"{clock(t)} {name}" for t, (_, name) in zip(starts, PARTS)], "", TAGS])
+        "with every case.", "", *GUIDE, *MAIL, "", "Chapters", *[f"{clock(t)} {name}" for t, (_, name) in zip(starts, PARTS)], "", TAGS])
     for i, ((part, _), (title, anchor, about), (length, titles, said)) in enumerate(zip(PARTS, ABOUT, times), 1):
         subtitles(out, part + "-real", said, length)
         turns_file(out, part + "-real", turns(part))
-        lines = [about, "", *GUIDE, *([f"This step in the guide: {URL}#{anchor}"] if anchor else []), *chapters(titles, length),
+        lines = [about, "", *GUIDE, *([f"This step in the guide: {URL}#{anchor}"] if anchor else []), *MAIL, *chapters(titles, length),
                  "", "The other videos in this series",
                  *[f"Video {j}: {a[0]}" for j, a in enumerate(ABOUT, 1) if j != i], "", TAGS]
         entry(out, LABELS[i], f"How to solve the 3x3 cube: {title}", lines)
