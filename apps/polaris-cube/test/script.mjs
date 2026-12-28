@@ -9,6 +9,7 @@ import { change, first, inside, made } from '../src/parts.js';
 import { SAY, called, history, pieceAt, script } from '../src/script.js';
 import { GUIDE } from '../src/guide.js';
 import { leafPlace, look, rightLeaves } from '../src/see.js';
+import { LESSONS, lesson } from '../src/lesson.js';
 import { CLOSE, OPEN } from '../src/way.js';
 import { T, page } from '../src/words.js';
 const N = +process.argv[2] || 300, bad = {}, wrong = t => { bad[t] = (bad[t] || 0) + 1; }, texts = new Set(['Left', 'Right']), said = new Set(); let seed = 11, kept = 0; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, pages = { beginner: 0, advanced: 0 };
@@ -68,6 +69,7 @@ for (let n = 0; n < N; n++) {
   let parts = [first(cube, 'beginner')], at = 0, way = 'beginner';
   for (let k = 0; k < 3; k++) { const steps = made(parts, 'bank'); at += Math.floor(random() * (steps.length - at)); const s = steps[at], done = Math.floor(random() * (s.turn.length + 1)); way = way === 'beginner' ? 'advanced' : 'beginner'; const to = change(parts, 'bank', at, inside(s, done), way); parts = to.parts; const now = made(parts, 'bank'); at = to.go ?? at; if (!now[at]) wrong('change: the place is gone'); run(now, 'change'); }
 }
+for (const name in LESSONS) { texts.add(LESSONS[name][0]); for (const s of lesson(name)) { [s.title, `Page 2 of ${lesson(name).length}`].forEach(t => texts.add(t)); for (const a of s.acts) { texts.add(a.say || a); said.add(a.say || a); } } }      // is it true what they say: lesson.mjs
 const flat = o => Object.values(o).flatMap(v => (typeof v === 'string' ? [v] : typeof v === 'object' ? flat(v) : [])), never = flat(SAY).filter(t => !said.has(t) && t !== SAY.no);
 JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8')).forEach(c => texts.add(c.name)); flat(SAY).forEach(t => texts.add(t));
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), body = html.slice(html.indexOf('<body>'), html.indexOf('<script type="module">')).replace(/<script>.*?<\/script>|<!--.*?-->/gs, '').replace(/<(\w+)[^>]* data-own[^>]*>.*?<\/\1>/gs, '');

@@ -30,7 +30,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 @media (max-width: 350px) { .guiding .crumb, .guiding .crumb .link { font-size: .8rem; } .guiding .crumb .link { padding-inline: .2rem; } }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
 #safe { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: 1rem 0 0; }
-#mine { width: 100%; margin-top: .6rem; }
+#mine, #puzzle { width: 100%; margin-top: .6rem; } #lesson { flex: 1; align-self: center; font-size: 1.05rem; line-height: 1.25; }
 #three { margin: .8rem 0 .3rem; } #steps { display: flex; gap: .4rem; } #steps button { flex: 1 1 0; min-width: 0; padding: .4rem .1rem; line-height: 1.3; } #steps button > * { display: block; pointer-events: none; } #steps span { font-size: .85rem; white-space: nowrap; }
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 .pick canvas { width: 84px; height: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
@@ -52,6 +52,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 #rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
 /* slow, normal, fast: in the free corner at the top left, because the corner "straight on" has the one below it, so that nothing moves when they come */
 #cubebox { position: relative; } #pace { position: absolute; top: 0; left: 0; display: grid; width: 62px; } #pace button { padding: 0; min-height: 34px; font-size: .8rem; border-radius: 0; } #pace button + button { border-top: 0; } #pace button:first-child { border-radius: 10px 10px 0 0; } #pace button:last-child { border-radius: 0 0 10px 10px; } #pace [aria-pressed=true] { background: var(--fg); color: var(--bg); }
+/* Step 2: the two lessons, in the free corner at the top right */ #tips { position: absolute; top: 0; right: 0; display: grid; gap: .3rem; width: 66px; } #tips button { padding: .1rem; min-height: 44px; font-size: .78rem; line-height: 1.2; color: var(--accent); }
 #bar button:disabled { cursor: default; }
 .go:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; }
 #next.calls { animation: calls 1.4s ease-in-out 3; } @keyframes calls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent); } }
@@ -94,7 +95,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><button class="link" id="playBack" hidden>Back</button><button class="link" id="mineBack" hidden>Back</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
+  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><button class="link" id="playBack" hidden>Back</button><button class="link" id="mineBack" hidden>Back</button><button class="link" id="lessonBack" hidden>Back</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
   <h1 id="name">Polaris Cube</h1>
   <p class="notice" id="problem" hidden></p>
 
@@ -106,6 +107,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
       <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready one</span></button>
       <button id="free" aria-label="Turn a live cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v5h-5M19.5 9A8 8 0 1 0 20 13.5M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2L12 15.5l-1.2-2.3L8.5 12l2.3-1.2z"/></svg><span>Turn it</span></button>
     </div>
+    <button id="puzzle">The puzzle and how it moves</button>
     <p id="three">The three steps. Tap one to see it:</p>
     <div id="steps"><button id="step1"><b>Step 1</b><span>The corners</span></button><button id="step2"><b>Step 2</b><span>The stars</span></button><button id="step3"><b>Step 3</b><span>The leaves</span></button></div>
     <button id="mine">My cubes</button>
@@ -160,13 +162,13 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 
   <section id="guide" hidden>
     <div id="stage">
-    <div id="head"><div class="ways" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
+    <div id="head"><b id="lesson" hidden></b><div class="ways" id="twoWays" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
     <button id="lang2" data-own>עב</button></div>
     <p id="where"></p>
     <h2 id="title" aria-live="polite"></h2>
     <p id="part"></p>
     <div id="rolled"><p id="subtitle"></p></div>
-    <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front, the top and the right"></canvas><div id="pace" role="group" aria-label="How fast"><button data-pace="slow">Slow</button><button data-pace="normal">Normal</button><button data-pace="fast">Fast</button></div></div>
+    <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front, the top and the right"></canvas><div id="pace" role="group" aria-label="How fast"><button data-pace="slow">Slow</button><button data-pace="normal">Normal</button><button data-pace="fast">Fast</button></div><div id="tips" hidden><button data-lesson="solved" aria-label="See it on a solved cube">Solved cube</button><button data-lesson="wrong" aria-label="If you turn the wrong corner">Wrong corner?</button></div></div>
     <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>
     <p class="quiet" id="more"></p>
