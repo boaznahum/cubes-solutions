@@ -24,7 +24,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 ## Blocks others
 
-**[2x2 photo page]** Blocks: 2x2 app 1.17 and the guide's Step 2e. (2x2 app and QA, 20:20 UTC) Look at the preview, then "2x2 photos good" or what to change. And may 1.17 go live without waiting for #140? https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk
+Nothing.
 
 ## Pending
 
@@ -32,6 +32,8 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 **[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #198". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
 
+Answered: (2x2 app 1.17 before #140, 28 December, Boaz: "Publish 2x2 1.17 now"; to the 2x2 QA.)
+Answered: (2x2 photo page, 28 December, Boaz: "2x2 photos good"; to the 2x2 QA. Going live before #140: not answered.)
 Answered: (2x2 film part 3, realistic, 28 December, Boaz: "2x2 part 3 good"; to the 2x2 QA. All four films approved; no upload ordered.)
 Answered: (2x2, 28 December, about 20:08 UTC, Boaz: "Films are great also the cheat pages"; to the 2x2 QA. Nothing about YouTube or closing issues.)
 Answered: (2x2 film, "used in next", 28 December, Boaz: "yes the next step the 3 corenr cycles so it is sad noe you can continue": the next step, the text stays; to the 2x2 QA.)
