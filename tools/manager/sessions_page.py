@@ -69,10 +69,10 @@ ROWS = {
 OTHERS = [
     ('Manager', 'work', 'This is me. Brings your answers to the sessions, and their news to you.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
     ('SessionsWatcher', 'work', 'Restarts the manager and the QAs every two hours, and makes this page.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ("Home computer", "work", "The full 2x2 film is in Drive; now replacing the address in the 3x3 video texts.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ("Home computer", "wait", "The new address is in all the video texts in Drive. Nothing is on YouTube.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
     ("Shared code", "work", "The shared drawing (#140) waits for the tests, on your word.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
-    ("Temporary session", "work", "Putting the new public address on the pages.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
+    ("Temporary session", "held", "Blocked by infra: the apps list page waits for #140. It asks in its chat whether to push it before.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
@@ -181,15 +181,12 @@ OLD = [
 DO = {}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {"session_01YRgLpcH8jgRy95KwaaLjnm": "the 2x2 app", "session_01YRgLpazTrc6Bsb23fp3KLm": "infra"}
+BY = {"session_01YRgLpYwEaUH1HV7FzXUJpT": "infra", "session_01YRgLpcH8jgRy95KwaaLjnm": "the 2x2 app", "session_01YRgLpazTrc6Bsb23fp3KLm": "infra"}
 
 # Questions with buttons that stand open in a session's own chat (get_session: external_metadata.open_ask; its words:
 # list_events, the last WrapUp or AskUserQuestion). Boaz, 2026-12-28: "infra wait for my question ... it is not
 # reflected in the map". Session id: (who, the question). Its sticker is "Blocked by you" whatever else it does.
-ASKS = {
-    "session_01YRgLpa3nkcvXXHL6YuQfDF": ("Infra", "May #140 go live without a Polaris green?"),
-    "session_01YRgLpbHZ1jxwqB1oN2cpSk": ("2x2 app", "Is the new photo page good (preview in its chat)?"),
-}
+ASKS = {}
 for sid, (who, question) in ASKS.items():
     DO[sid] = (f"{who} asks you: {question}", "The buttons for your answer are in its chat.", [], "")
     ROWS = {c: [("blocked", f"Blocked by your answer: {question}", *cell[2:]) if cell[2] == sid else cell for cell in cells] for c, cells in ROWS.items()}
