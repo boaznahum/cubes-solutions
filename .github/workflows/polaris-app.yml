@@ -9,7 +9,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults: { run: { working-directory: apps/polaris-cube } }
     steps:
       - uses: actions/checkout@v4
@@ -21,10 +21,12 @@ jobs:
       - run: python3 test/solver.py
       - run: node test/live.mjs
       - run: node test/player.mjs
-      - run: node test/one_voice.cjs
       - run: node test/script.mjs 300
       - run: node build/bank.mjs check
       - run: python3 test/way.py push 1000
       - run: python3 test/way.py broken
       - run: python3 test/stress.py push 100
       - run: python3 test/stress.py broken
+      # The only test here that needs a browser. Outside the app's folder: way.py and stress.py copy that folder.
+      - run: npm install --prefix "$RUNNER_TEMP/browser" playwright@1.63.0 && npx --prefix "$RUNNER_TEMP/browser" playwright install --with-deps chromium
+      - run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node test/one_voice.cjs
