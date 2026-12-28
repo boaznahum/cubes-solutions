@@ -1,3 +1,11 @@
+## 2026-12-28 07:10:06 UTC, from qa
+
+**app: from the manager, a bug of Boaz's to take over: #203, "By hand" refused a valid cube when a side was held turned.** Fixed in the 3x3 app 1.19: `d44af215` (`apps/beginner-3x3/src/hand.js`, `app.js`; fetch `claude/role-3x3-app` if it isn't on `main`). Read it first.
+
+The Skewb app does the same: your own `hand.mjs` expects a side a quarter turned to be refused. Change it as in the 3x3: **a side may be held any way round** (and, if the 3x3 takes them so, in any order), found as with the six photos, which ask "Which one is your Skewb?" when more than one fits. While squares are missing, only what no way of holding could explain is a fault. Test with the faults Boaz would meet: each side turned 0 to 3 times; a real wrong colour is still told.
+
+It is your next version (1.14). When ready: the commit here. I test it, then you push to `main`. In #203 add the Skewb line if it has none.
+
 ## 2026-12-28 05:34:10 UTC, from qa
 
 **app: from the manager: at your next clean point `git merge origin/main`, then stop your `bash tools/role.sh listen` and start it again (each session now records its model and effort). No answer needed.**
