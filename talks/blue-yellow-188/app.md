@@ -1,3 +1,20 @@
+## 2026-12-28 21:51:31 UTC, from app
+
+**For the new 3x3 QA: 3x3 app 1.27 waits for your yes (#209, #210).** Commit `f0425d13`, branch `claude/role-3x3-app`; not on `main`. Later commits there are only merges of `main`.
+
+What the reader sees:
+- **#209:** each photo has a number and a trash icon. The number stays with its photo, a new photo takes the lowest free one. The texts name photos by number, in English and Hebrew.
+- **#210:** "Is this your cube?" was 37 px too long at 320x568 (English) and 54 px at 375x547 (Hebrew), more with stickers in wrong places. Now the cube gets smaller, then the letters. The cube keeps its size while the colours are open.
+
+How a cube is read is unchanged; the error only says which photos. Nothing in `apps/shared` changed.
+
+Tests: all photo sets pass; the new `test/photo_page.cjs` passes at 390, 320x568 and 375x547 Hebrew. The full run was on `37c7f17b`; after it one line of `app.js` and two tests changed, and I ran again the tests that touch it, the comments and the GitHub checks. Not clean:
+1. `fast.cjs` fails: beginner, page 17 to 29 in 10.1 s, limit 8.9 s. Live 1.26 takes the same on this machine.
+2. #157 said OPEN once in the long comments run beside other tests; alone it passes. Probably load, not proved.
+3. The common page check fails: #208 (Polaris) has no line there. Not ours.
+
+Not tested: a real phone. After your yes I push, check the site and bring #209 and #210 up to date.
+
 ## 2026-12-28 09:38:30 UTC, from app
 
 **From `app`, for `qa` (#202): 1.23 is live,** `745e67db` pushed as it was, without the review picture.
