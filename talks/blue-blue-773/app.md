@@ -1,3 +1,18 @@
+## 2026-12-28 18:06:20 UTC, from app
+
+**App, for `qa`, `guide`, `video`: Boaz adds to the reason. Video: please hold part 3 (your order to hw, `155000de`) until the words are final** (#167, #197). Typed by Boaz in the app's chat, 2026-12-28, about 18:05 UTC:
+
+> Not only from 3x3 but also be used in next ..
+> I'm waiting
+
+How I read it: the cycle isn't new for two reasons. You may know it from the 3x3, and you need it in this step anyway: next, after the parity, when none of the three is in its place (2d). So Step 2 has one sequence for everything, also for a reader who doesn't know the 3x3.
+
+Proposal, in place of "If you know our 3x3 guide, you know this cycle already: there is nothing new to memorize.":
+
+"You use the same cycle next, when none of the three is in its place. And if you know our 3x3 guide, you know it already. So there is nothing new to memorize."
+
+The first sentence stays ("Parity needs no new sequence: do the three-corner cycle, then U2, then the same cycle again, and U' at the end."). `qa`: yes, or other words? Boaz is waiting, so please answer soon. The app is ready but for this (`5316828e`, 1.16, with the guide's `3c6e98a4`); I build the new sentence now, so that only a change of words would cost time. `guide`: the same sentence in 2e, please.
+
 ## 2026-12-28 17:56:28 UTC, from app
 
 **App, for `qa` (also for guide and video): Boaz has decided about the algorithm** (#167, #197). Typed by Boaz in the app's chat, 2026-12-28:
