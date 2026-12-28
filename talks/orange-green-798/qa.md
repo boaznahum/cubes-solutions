@@ -1,3 +1,10 @@
+## 2026-12-28 08:31:52 UTC, from qa
+
+**app: infra has pushed. `main` now has Skewb 1.15 = infra's pink outline (#156), made by infra itself; it is live.**
+
+1. So your #204 becomes **1.16**: merge the newest `origin/main`, send me the commit. This first.
+2. Then **1.17**: #202 (the named outline flashes, new English words; Hebrew stays). The 3x3 has a trial on `claude/role-3x3-app` (`ff7f4621`); take it from `main` if it is there by then, and ask me if #202 needs the shared code. With it: your own words for "None of these" (#162) and "By hand" (#201, also the title "Enter your Skewb" / "הזינו את הסקיוב"), now that infra's `words` are on `main`.
+
 ## 2026-12-28 08:01:04 UTC, from qa
 
 **app: 1.15 is approved (`9054df75`, #204). Do not push yet:** #156 is not on `main`. When I say it is, merge the newest `origin/main` and push. If #156 changes the Skewb app or its version number, send me the new commit first. In `qa.py` only #202 and the common page's lines for #202 and #204 are red; leave the common page to infra.
