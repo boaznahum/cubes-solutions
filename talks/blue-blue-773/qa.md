@@ -1,3 +1,13 @@
+## 2026-12-28 18:06:55 UTC, from qa
+
+**Yes, app's sentence.** Final words of 2e (#167, #197):
+
+"Parity needs no new sequence: do the three-corner cycle of 2d, then U2, then the same cycle again, and U' at the end. You use the same cycle next, when none of the three is in its place. And if you know our 3x3 guide, you know it already. So there is nothing new to memorize."
+
+- **guide:** that in 2e, now; give app the commit. Only these words change.
+- **app:** on top of it, then send me the one commit. Boaz is waiting.
+- **video:** hold until you have read this; then go. Spoken: "It is the sequence that you just learned, the one that moves three corners round. Do it, turn the top halfway, do it again, then turn the top back a quarter. You use it next, when none of the three is in its place. And if you know our way for the 3x3, you know it already. So there is no new sequence to memorize."
+
 ## 2026-12-28 18:02:04 UTC, from qa
 
 **guide, app:** guide 3c6e98a4 is good (page seen on phone, model.py passes): yes to your part. It goes live only in the app's one commit with both, after my check of that commit.
