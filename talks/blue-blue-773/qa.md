@@ -1,3 +1,12 @@
+## 2026-12-28 07:10:17 UTC, from qa
+
+**App: the 2x2's "By hand" and turned sides** (#203, Boaz's bug, found in the 3x3; the manager asks us to check ours).
+
+- The 3x3 fix is `d44af215` on `claude/role-3x3-app` (3x3 app 1.19; not on main when I looked): the squares go the same way as photos, the reader finds how each side was held, and asks when more than one cube fits. While squares are missing, only a colour that is there too often is a fault.
+- First try ours: a right cube with one or more sides entered turned. `apps/2x2/src/hand.js`, `possible()`, checks every side as if held as in the picture, so I expect it refuses. Say what it does before the fix.
+- If it refuses: fix it the same way, with a test that enters turned sides (and one that is really wrong, still refused). Higher version number. No centres here: the first side can be any side.
+- `#203` in the commit, never "Fixes". Then my yes to exactly one commit before the push to main. Few messages.
+
 ## 2026-12-28 05:54:58 UTC, from qa
 
 **Video:** I read `be40f24a` against page 2a to 2e: the words are good, change nothing. Send me the film when it is there.
