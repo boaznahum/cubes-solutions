@@ -45,7 +45,7 @@ export const SAY = {
   // step 2
   many: 'Look at the four top corners. How many show yellow on top?',
   up: { 0: 'None shows yellow on top.', 2: 'Two show yellow on top.' },
-  pair: 'Two corners beside each other, highlighted in pink, show yellow on the same side. That side must be on the right.',
+  pair: 'The two corners highlighted in pink show yellow on the same side. That side must be on the right.',
   twisted: 'One of the other two, highlighted in pink, must be at the top front right, and its yellow must face the front.',
   sledge: { first: 'These four moves are called the sledgehammer.', again: 'Do the sledgehammer.' },
   none: 'Now none shows yellow on top. That is the next case.',

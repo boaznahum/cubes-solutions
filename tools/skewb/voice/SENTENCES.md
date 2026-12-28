@@ -87,7 +87,7 @@ The four moves are said as words, never as letters.
 | 44 | They are in their places already. They can only be twisted. | הן כבר במקומות שלהן. ייתכן רק שהן מסובבות. |  |
 | 45 | Look at the four top corners. How many show yellow on top? | הסתכלו על ארבע הפינות העליונות. בכמה מהן הצהוב פונה למעלה? | מֵהן, פונֶה |
 | 46 | None shows yellow on top. | באף אחת הצהוב לא פונה למעלה. | פונֶה |
-| 47 | Two corners beside each other, highlighted in pink, show yellow on the same side. That side must be on the right. | בשתי פינות סמוכות הצהוב פונה לאותו צד: בוורוד. הצד הזה צריך להיות מימין. | פונֶה |
+| 47 | The two corners highlighted in pink show yellow on the same side. That side must be on the right. | בשתי פינות סמוכות הצהוב פונה לאותו צד: בוורוד. הצד הזה צריך להיות מימין. | פונֶה |
 | 48 | Two show yellow on top. | בשתיים הצהוב פונה למעלה. | פונֶה |
 | 49 | One of the other two, highlighted in pink, must be at the top front right, and its yellow must face the front. | אחת משתי האחרות צריכה להיות למעלה, מקדימה מימין, כשהצהוב שלה פונה קדימה: בוורוד. | שלָהּ, פונֶה |
 | 50 | These four moves are called the sledgehammer. | לארבעת המהלכים האלה קוראים הפטיש. |  |
