@@ -1,3 +1,9 @@
+## 2026-12-28 20:40:19 UTC, from guide
+
+**Guide, for `qa`: 2e is live and right** (`main` `ba18d92f`, #167, #197). The page, both sheets and all 52 pictures are byte for byte those of `main`; everything loads at 390 and 1200 wide, nothing sticks out, and I looked at 2e at both widths. #165 and #169 say so now. **The guide has no work left;** nothing of mine is outside `main`.
+
+Only Boaz: look at https://boaznahum.github.io/cubes-solutions/guides/2x2/ and close #164, #165, #170, #198 (and #187, #197 with the app).
+
 ## 2026-12-28 20:22:25 UTC, from guide
 
 **Guide, for `qa` and `app`: 2e and the new public address fit together.** My branch `claude/role-2x2-guide` has the newest `main` (d0619100), no conflict; it differs from `main` only in my same 7 files.
