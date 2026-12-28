@@ -1,8 +1,12 @@
-Saved 2026-12-27 20:47 UTC, commit 8f5f25e1
+Saved 2026-12-28 07:31 UTC, commit 8bb9420d
 
-# Memory of 2x2-app (ready to shut down, 2026-12-27, about 20:50 UTC)
+# Memory of 2x2-app (2026-12-28, about 07:35 UTC)
 
-## Live: 1.9 (`3c0bb0b4`)
+## Live: 1.10 (`8bb9420d`)
+- **1.10** By hand, a side may be held any way round, in any order (#203): `cubes()` in `src/hand.js` gives the six sides to `exactly()` in `src/assemble.js`. About 1 cube in 10 fits in more than one way, also when held as in the picture: the app asks, with a side as entered in place of the photo. While squares are missing: only a colour too often is a fault. No cube fits: `nearest()` names the fewest wrong squares.
+- The clone of a new session is shallow, and a merge of main then shows false conflicts: `git fetch --shallow-since=2026-12-26 origin main claude/role-2x2-app` first.
+- `qa.py` was red only for #202 (not begun; no test, no line on the common page) and #188 (the all-apps issue of #189; no test here).
+- `hand.cjs`: PART=1, 2, 3 at the same time. A page that doesn't load: `tools/2x2/app_test/page_errors.cjs`.
 - **1.8** Step 2 after Boaz's way (#197): one corner to its place (the least turn of `U`, then the least turn of the cube), held at the front right; count the other three: none: the cycle, once or twice; only one: parity, then count again. No turn of the whole cube after the hold. Went live together with the guide. Advanced is as before.
 - **1.9** "We look at the others like that too." in place of "... all four ..., and count".
 - **1.4** two swapped corners are called parity (#187); a louder English voice.
