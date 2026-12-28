@@ -3,9 +3,9 @@
 # "if something is broke again, or all application are idle, make sure the manager call me").
 #   bash tools/manager/watch.sh [MINUTES]      in the background, timeout 7200000; one at a time; only while teams are open
 # QUIET: no open team has pushed or written in its talk for MINUTES (45). Look with get_session and list_events: does one wait for a
-#        permission, or has it stopped? Get it going again; it can't without Boaz: queue, page, a message in the chat, call.py ring.
+#        permission, or has it stopped? Get it going again; it can't without Boaz: queue, page, a message in the chat, call.py until.
 # FAILED: GitHub's checks on main have been red for two looks, 20 minutes. Ask the QA; nobody repairs it: the same.
-# NOBODY: no team is open any more: queue, page, a message in the chat, call.py ring.
+# NOBODY: no team is open any more: queue, page, a message in the chat, call.py until.
 cd "$(git rev-parse --show-toplevel)" || exit 1
 quiet=${1:-45}; last=""; since=$(date +%s); red=0; round=0
 while :; do
