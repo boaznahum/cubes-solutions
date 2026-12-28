@@ -50,6 +50,7 @@ What is different from the 3x3:
 - **Matters:** where each yellow corner is. The white layer stays. **Doesn't matter:** which way the yellow corners face.
 - **Can leave behind:** yellow on the sides; Step 3 orients the corners.
 - **Parity:** two corners in their places means that the other two are swapped. The page calls it parity (#187). On a 3x3 an odd exchange of corners always comes with an odd one of edges, not always just two of them, so the page doesn't say "two edges".
+- **Parity is one case** (Boaz, 2026-12-28: "only one fit is same as parity", #167, #197): "only one of the other three", whichever it is; one picture, never two. Guide, app and film say at this step why it is easy: the three-corner sequence known from the 3x3, `U2`, the same again, then `U'`; no new sequence to memorize.
 
 **In its place: compare the corner with the one right below it.** Leave out the yellow on the top one and the white on the bottom one. **The same two colours are left on both? Then the top corner is in its place,** also when it is turned and the colours don't meet. For example: yellow, red and blue belongs above white, red and blue.
 
