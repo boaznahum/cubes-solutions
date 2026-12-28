@@ -85,6 +85,7 @@ node test/texts_fit.cjs [live]            # every sentence and title, both langu
 node test/lines_cut.cjs [live] [PICTURES]  # small phones, page by page: text below the edge, covered buttons (20 minutes, in the background)
 python3 test/photos.py DIR [mixed|shapes] # the photo reader on one set, in six kinds of light; mixed cubes; turned, small, far, blurred
 python3 test/photos.py DIR/black uneven   # each of the six photos in another strong light: no wrong cube may be accepted. 2026-12-25: stickerless and the GAN all right; of the black ones the two bright cubes ask for new photos, and two good cubes are blamed (0 and 6)
+python3 test/photos.py DIR faces made-up > test/faces.json   # only when the made-up sets or the reading of a square (src/photos.js) change: the colours read there, for shine, uneven and turned.mjs in test/qa.py
 python3 test/photos.py DIR/black uneven faces > test/uneven.json   # only when the made-up sets change: the colours read there, for issue 108 in test/comments.cjs
 node test/wrong_photos.mjs [ASSEMBLE.js]    # one face twice, a face of another cube, in uneven light: does the page always say something? and how long a reading takes; 15 seconds
 NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole page, phone size (PART=1..4: a part; "-" for DIR: no photos)
@@ -98,10 +99,10 @@ NODE_PATH=$(npm root -g) node test/arrows.cjs [OUTDIR]            # the arrows c
 NODE_PATH=$(npm root -g) node build/arrows.cjs OUTDIR [NAME]      # pictures of all the arrows, as the app draws them
 NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...]      # Boaz's comments (the GitHub issues): FIXED or OPEN, one test for each issue
 python3 test/photos.py DIR faces > FACES.json && node test/stickers.mjs FACES.json      # stickers in wrong places are announced, and no good cube is blamed; half a minute (FACES.json: about ten)
-node test/uneven.mjs FACES.json      # each photo in another strong light: at least 90 of 100 cubes are read right, and how often another cube is shown without a word (issue 108); a minute
-node test/turned.mjs FACES.json      # a layer turned between the photos, a face of another cube, moved stickers in uneven light: is a cube that nobody holds ever shown? two minutes
-node test/shine.mjs FACES.json       # a lamp shines on 1 to 12 stickers, or on a centre: how often is the cube read right, and is a wrong one ever shown without a word (issue 134)? A second file, ASSEMBLE.js, compares another version; a minute
-node test/colours_seen.cjs OUT.json DIR..   # reads sets of photos in the browser in 13 lights; then  node test/colours_seen.mjs OUT.json : is each cube right, are all that fit offered, and is a wrong one ever shown (issue 134)? A second file, ASSEMBLE.js, compares another version; two minutes
+node test/uneven.mjs test/faces.json      # each photo in another strong light: at least 90 of 100 cubes are read right, and how often another cube is shown without a word (issue 108); a minute
+node test/turned.mjs test/faces.json      # a layer turned between the photos, a face of another cube, moved stickers in uneven light: is a cube that nobody holds ever shown? two minutes
+node test/shine.mjs test/faces.json       # a lamp shines on 1 to 12 stickers, or on a centre: how often is the cube read right, and is a wrong one ever shown without a word (issue 134)? A second file, ASSEMBLE.js, compares another version; a minute
+node test/colours_seen.cjs OUT.json DIR..   # reads sets of photos in the browser in 13 lights; then  node test/colours_seen.mjs OUT.json : is each cube right, are all that fit offered, and is a wrong one ever shown (issue 134)? A second file, ASSEMBLE.js, compares another version; two minutes. In test/qa.py: the sets in test/sets
 NODE_PATH=$(npm root -g) [SIZE=320,568] node test/photo_page.cjs [OUTDIR] [he] [sets=DIR]   # the photos' numbers and trash, the texts name photos by number (issue 209); every page up to "Yes, start" fits a small phone (issue 210); half a minute
 NODE_PATH=$(npm root -g) node test/which.cjs [OUTDIR]     # photos that fit more than one cube: who taps the picture that is the same comes to their own cube; pictures of each question
 NODE_PATH=$(npm root -g) node test/early.cjs [ADDRESS] [KBIT PER SECOND]   # a tap before the app has started, on a slow connection, is done when it is there
@@ -125,7 +126,7 @@ NODE_PATH=$(npm root -g) node test/cube_zoom.cjs OUT.png          # a corner of 
 NODE_PATH=$(npm root -g) node test/look_beside.cjs SAMPLE.png OUT.png   # the app's cube beside the guide's sample (issue 186)
 NODE_PATH=$(npm root -g) node test/look_cases.cjs OUT.png          # white in an outline, orange in a pink outline, arrows over the round edge pieces, light and dark
 NODE_PATH=$(npm root -g) node test/frame_time.cjs [live]          # how long one frame of a turn takes, here or on the site
-NODE_PATH=$(npm root -g) node test/version_look.cjs OUTDIR [three] [NUMBER]   # the version number in the first line: pictures, and the room between its words on four widths
+NODE_PATH=$(npm root -g) node test/version_look.cjs OUTDIR [three] [NUMBER]   # the version number in the first line: pictures, and the room between its words on four widths; WRONG when two texts touch
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
 node test/photo_fit.mjs truth.json ...    # can the photos of a set be one real cube? If not: was a layer turned between two photos?
