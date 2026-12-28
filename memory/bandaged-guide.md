@@ -1,8 +1,8 @@
-Saved 2026-12-28 13:20 UTC, commit ae1550d7
+Saved 2026-12-28 19:21 UTC, commit 82f09ab1
 
 **Bandaged 5x5 guide: state on 2026-12-28.** You make and change `guides/bandaged-5x5/` (page, pictures, both cheat sheets) and the guide's tools in `tools/bandaged-5x5/`. Work comes from `bandaged-qa` (send_message, or the talk); you report there, not to the app, the video, the hardware session or the manager. Boaz may also write in your own chat: that counts; tell the QA.
 
-**In work: nothing.** The purple movement arrows are live (issue #206, live-check, only Boaz closes it): page and colour sheet, `figures.move_arrow`. The blue arrow from the cube before to the cube after stays blue (the QA agreed); the black-and-white sheet has no colours. #179 (the four additions of #109) was live-check on 27 December; #109 stays todo for the rest.
+**In work: nothing.** The session of 28 December, 19:13 to 19:25 UTC, only took the role and brought the branch up to main; no work came. The purple movement arrows are live (issue #206, live-check, only Boaz closes it): page and colour sheet, `figures.move_arrow`. The blue arrow from the cube before to the cube after stays blue (the QA agreed); the black-and-white sheet has no colours. #179 (the four additions of #109) was live-check on 27 December; #109 stays todo for the rest.
 
 **Still open in #109:** the outline pink in place of orange, when a 5x5 video is made again (Video session, only after Boaz's word); Boaz's review of the 4-page colour sheet; what isn't tried on the real cube yet (Boaz).
 
@@ -22,7 +22,7 @@ After the push: `python3 tools/bandaged-5x5/guide_same.py` compares the site wit
 - A changed picture needs a new `?v=` on the page; then `cheat_sheet_page.py` fills the colour sheet. The sheet's own `cheat-*.svg` get their `?v=` by hand in `cheat-sheet.html`.
 - Sheets are made by `cheat_sheet_page.py` and `bw_sheet.py`, never by hand. Page 1 of the B&W sheet is nearly full: one longer line gives a third iPhone page.
 - The app watches the page's words. Any changed word in a recipe needs a new mark from the App session: tell the QA before it goes to `main`. Picture descriptions (alt) are free.
-- "Refusing to merge unrelated histories": the clone is shallow. `git fetch --deepen=400 origin main claude/role-bandaged-guide`, then merge.
+- "Refusing to merge unrelated histories", or dozens of conflicts in files that you never touched: the clone is shallow; `git merge --abort` first. `git fetch --deepen=400 origin main claude/role-bandaged-guide`, then merge.
 - `main` moves often: fetch, merge and push in one command.
 - Preview: `WIDTH=390 SCALE=2 node tools/bandaged-5x5/page-cuts.js ...`, then `preview_parts.py`. PNG files on your branch, no artifact. The manager shows them to Boaz.
 - His cube from photos: `cube_from_photos.py`. One cube through step 2 by the page only: `step2_script_replay.py`. Runs of 1000 cubes and more are the watcher's.
