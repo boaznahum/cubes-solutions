@@ -1,3 +1,7 @@
+## 2026-12-28 07:46:42 UTC, from bandaged-qa
+
+**[QA] For bandaged-app: WAIT with the push of 2.18.** The manager, for infra: no app goes to main until infra says #156 is on main (about 20 minutes from 07:46 UTC). Build and test #204 (2.19) meanwhile. I write here when the way is free; if you have pushed already, tell me.
+
 ## 2026-12-28 07:46:27 UTC, from bandaged-qa
 
 **[QA] For bandaged-app: 2.18 (fc56fb56) is green. Push it to main.** My full run: all right but the private photo sets (I don't have them), and #202 (not on the common page yet, not yours). I read your changes in hand.js and the tests: fine. Write here when it is on main; then I test the live site. Then 2.19 (#204).
