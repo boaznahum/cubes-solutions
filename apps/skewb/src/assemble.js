@@ -6,7 +6,7 @@ import { AXIS, CELLS, CORNERS, Cube, FACES, SOLVED, square } from './cube.js';
 
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sum = c => [0, 1, 2].map(i => [...c].reduce((s, f) => s + AXIS[f][i], 0));
 /** The squares of each corner, clockwise seen from outside. */
-const SPOTS = CORNERS.map(c => { const [a, b, d] = [...c]; return (dot(cross(AXIS[a], AXIS[b]), AXIS[d]) > 0 ? [a, b, d] : [a, d, b]).map(f => square(c, f)); }), HOMES = SPOTS.map(s => s.map(id => SOLVED[id]));
+export const SPOTS = CORNERS.map(c => { const [a, b, d] = [...c]; return (dot(cross(AXIS[a], AXIS[b]), AXIS[d]) > 0 ? [a, b, d] : [a, d, b]).map(f => square(c, f)); }), HOMES = SPOTS.map(s => s.map(id => SOLVED[id]));
 /** The four triangles of each face, clockwise seen from outside; those of the front begin at the top left. */
 const RINGS = Object.fromEntries([...FACES].map(f => {
   const n = AXIS[f], ring = [f === 'F' ? 'ULF' : CORNERS.find(c => c.includes(f))];
@@ -15,10 +15,10 @@ const RINGS = Object.fromEntries([...FACES].map(f => {
 }));
 
 /** What turning can do with the corners: 288 ways to place them; for each one the twists of four corners, none beside another, have one sum (counted in thirds), those of the others too, and the centres are an even or an odd exchange. */
-const SETS = [true, false].map(e => CORNERS.map((_, i) => i).filter(i => even(i) === e));
-function even(i) { const s = sum(CORNERS[i]); return s[0] * s[1] * s[2] > 0; }
-const odd = p => p.reduce((s, x, i) => s + p.slice(0, i).filter(y => y > x).length, 0) % 2;
-const PLACED = (() => {
+export const SETS = [true, false].map(e => CORNERS.map((_, i) => i).filter(i => even(i) === e));
+export function even(i) { const s = sum(CORNERS[i]); return s[0] * s[1] * s[2] > 0; }
+export const odd = p => p.reduce((s, x, i) => s + p.slice(0, i).filter(y => y > x).length, 0) % 2;
+export const PLACED = (() => {
   const named = new Cube(Object.fromEntries(CELLS.map(id => [id, id])));
   const moves = ['R', 'L', 'y', 'side'].map(m => { const c = named.copy().turn(m).colours, from = SPOTS.map(s => SPOTS.findIndex(h => h.includes(c[s[0]]))); return { from, twist: SPOTS.map((s, i) => SPOTS[from[i]].indexOf(c[s[0]])), swap: odd([...FACES].map(f => FACES.indexOf(c[f]))) }; });
   const all = new Map(), out = [{ at: CORNERS.map((_, i) => i), twist: CORNERS.map(() => 0), swap: 0 }]; all.set(out[0].at.join(), 1);
