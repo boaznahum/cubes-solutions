@@ -28,6 +28,9 @@ const UI = {
   'Tap: show the corners': 'לחצו: סמנו את הפינות', 'Take it again': 'צלמו שוב', 'Found': 'נמצאה',
   'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
   'Which one is your cube?': 'איזו מהן הקובייה שלכם?', 
+  // the question about a cube entered by hand
+  'All squares are there.': 'כל המשבצות מלאות.', 'Back to the squares': 'חזרה למשבצות', 'Hold it as in the pictures': 'החזיקו אותה כמו בתמונות שעל המסך', 'and look once more': 'והסתכלו שוב', 'Is a square wrong?': 'יש משבצת לא נכונה?', 'Go back and compare all six sides.': 'חזרו והשוו את כל שש הפאות.',
+  'Still none?': 'עדיין אף אחת?', "Then a sticker or a piece is in a wrong place. The cube can't be solved until that is put right.": 'אז יש מדבקה או חלק במקום לא נכון. אי אפשר לפתור את הקובייה עד שמתקנים את זה.',
   'Is this your cube?': 'זאת הקובייה שלכם?', 'Hold it with': 'החזיקו אותה כש', ', and compare. Is a square wrong? Tap it.': ', והשוו. יש משבצת לא נכונה? לחצו עליה.', 'Yes, start': 'כן, להתחיל',
   'The squares with an orange frame were hard to read. Compare them well.': 'היה קשה לקרוא את המשבצות עם המסגרת הכתומה. השוו אותן היטב.',
   "Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.": 'כנראה יש מדבקות שלא במקום שלהן. ככה אי אפשר לפתור את הקובייה עד שמחזירים אותן למקום. או שאולי סובבתם שכבה בין התמונות, או שהאור היה שונה מאוד? אז צלמו שוב את כל השש, באותו אור.',
