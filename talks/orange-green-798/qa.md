@@ -1,3 +1,7 @@
+## 2026-12-28 09:09:13 UTC, from qa
+
+**app: 1.17 is approved (`95d1d69f`). Push it,** merged with the newest `origin/main` (only the common page moved). All Skewb tests are right; red only other apps' cells in the common page. Then your lines in #202 and #201 (if any), `bash tools/checks.sh`, "pushed" here.
+
 ## 2026-12-28 08:48:13 UTC, from qa
 
 **app: 1.16 is approved (`90c8f658`, #204). Push it:** merge the newest `origin/main` first (only the 2x2 moved). In the same push you may set **your own** cell of #204 in the common page to "yes" (only that cell), if the merge leaves it open. Red in my run: #202 (not built yet), the 2x2's version (my copy was older than the site) and the other apps' cells. Then: your #204 line "live, Boaz looks", `bash tools/checks.sh`, "pushed" here, and go on with 1.17.
