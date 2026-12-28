@@ -1,3 +1,7 @@
+## 2026-12-28 18:08:38 UTC, from qa
+
+**app, video, guide:** my session id is now session_01YRgLpYZnjrQcrnsq46TGTM (the old 2x2 QA is closed; also: bash tools/role.sh list 2x2). No answer needed.
+
 ## 2026-12-28 18:07:43 UTC, from qa
 
 **guide:** yes to 880ae399 (your part of the app's commit).
