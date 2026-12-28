@@ -4,10 +4,10 @@
 const fs = require('fs'), path = require('path'), { open } = require('./site.cjs'), [out, ...dirs] = process.argv.slice(2);
 const LIGHTS = { 'as it is': [1, 1, 1, 1], warm: [1.12, 1, .78, 1], 'very warm': [1.2, .95, .6, 1], cold: [.86, 1, 1.12, 1], 'very cold': [.75, .95, 1.25, 1], dark: [.55, .55, .55, 1], 'dark and warm': [.62, .55, .43, 1], 'very dark': [.4, .4, .4, 1], bright: [1.3, 1.3, 1.3, 1], 'bright and warm': [1.4, 1.25, 1, 1], flat: [1, 1, 1, .75], steep: [1, 1, 1, 1.4], greenish: [.9, 1.08, .9, 1] };
 (async () => {
-  const site = await open(), jobs = dirs.filter(d => fs.existsSync(path.join(d, 'truth.json'))), all = [];
-  await Promise.all([0, 1, 2, 3].map(async () => { for (let d; (d = jobs.shift());) {
-    const p = await site.page(); await p.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.id = 'seen'; document.body.append(i); }); await p.setInputFiles('#seen', [1, 2, 3, 4, 5, 6].map(k => path.join(d, k + '.jpg')));
-    for (const [light, m] of Object.entries(LIGHTS)) {
+  const site = await open(), all = [], jobs = dirs.filter(d => fs.existsSync(path.join(d, 'truth.json'))).flatMap(d => [0, 1, 2, 3].map(n => [d, Object.entries(LIGHTS).filter((_, i) => i % 4 === n)]));      // a quarter of the lights at a time, on four pages
+  await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) {
+    const [d, lights] = j, p = await site.page(); await p.evaluate(() => { const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.id = 'seen'; document.body.append(i); }); await p.setInputFiles('#seen', [1, 2, 3, 4, 5, 6].map(k => path.join(d, k + '.jpg')));
+    for (const [light, m] of lights) {
       const r = await p.evaluate(async m => {
         const { findFace, readFace } = await import('./src/photos.js'), got = [];
         for (const f of document.getElementById('seen').files) {
@@ -21,5 +21,5 @@ const LIGHTS = { 'as it is': [1, 1, 1, 1], warm: [1.12, 1, .78, 1], 'very warm':
     }
     await p.close();
   } }));
-  await site.close(); fs.writeFileSync(out, '[' + all.map(x => JSON.stringify(x)).join(',\n') + ']\n'); console.log(`${all.length} readings; a face not found in ${all.filter(x => x.sure.includes(false)).length}: ${all.filter(x => x.sure.includes(false)).map(x => `${x.name}, ${x.light}: photo ${x.sure.map((s, i) => (s ? '' : i + 1)).filter(Boolean)}`).join('; ')}`);
+  await site.close(); if (!all.length) throw Error('no set of photos in ' + dirs); fs.writeFileSync(out, '[' + all.map(x => JSON.stringify(x)).join(',\n') + ']\n'); console.log(`${all.length} readings; a face not found in ${all.filter(x => x.sure.includes(false)).length}: ${all.filter(x => x.sure.includes(false)).map(x => `${x.name}, ${x.light}: photo ${x.sure.map((s, i) => (s ? '' : i + 1)).filter(Boolean)}`).join('; ')}`);
 })().catch(e => { console.error(e); process.exit(1); });
