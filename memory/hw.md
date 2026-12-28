@@ -1,8 +1,8 @@
-Saved 2026-12-28 20:21 UTC, commit a1e50222
+Saved 2026-12-28 20:23 UTC, commit a1e50222
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
-**In work, 2026-12-28 20:25 UTC: nothing.** Last job: 2x2 full film and folders for YouTube (`52e9d346`), done, in Drive, reported. Everything that is done and where it lies: `NW/hw-queue.md` (23 jobs).
+**In work, 2026-12-28 20:23 UTC: nothing.** Last job: 2x2 full film and folders for YouTube (`52e9d346`, the five texts `762e21a0`), done, in Drive, reported. Everything that is done and where it lies: `NW/hw-queue.md` (23 jobs).
 
 **Expected, not ordered yet**
 - 3x3, Hebrew voice for the GAN cube videos: `video-3x3` will order it. The way to join: `hevoice.sh` in `NW/video-output/beginner-3x3-v2`.
