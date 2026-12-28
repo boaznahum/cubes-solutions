@@ -92,9 +92,9 @@ const server = http.createServer((q, r) => {
     await p.click(`#palette [aria-label=${other}]`); await p.waitForTimeout(100); await shot('5-wrong'); ok(await p.locator('#yes').isDisabled() && (await p.textContent('#warn')).length > 20, 'a wrong colour: ' + await p.textContent('#warn'));
     await p.mouse.click(box.x + box.width * .5, box.y + box.height * .36); await p.click(`#palette [aria-label=${was}]`); ok(await p.locator('#yes').isEnabled(), 'and put right again');
     // corners by hand, and one face twice
-    await p.click('#no'); await p.locator('#thumbs button').first().click(); await shot('6-corners'); await p.click('#cornersOk'); await p.waitForSelector('#check:not([hidden])');
-    await p.click('#no'); await p.locator('#thumbs button').first().click(); await p.click('#remove'); await p.setInputFiles('#files', photos.slice(1, 2)); await p.waitForFunction(() => /Two photos/.test(document.querySelector('#problem').textContent), null, { timeout: 60000 }); ok(true, await p.textContent('#problem')); await shot('7-twice');
-    await p.locator('#thumbs button').last().click(); await p.click('#remove'); await p.setInputFiles('#files', photos.slice(0, 1)); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
+    await p.click('#no'); await p.locator('#thumbs > div > button').first().click(); await shot('6-corners'); await p.click('#cornersOk'); await p.waitForSelector('#check:not([hidden])');
+    await p.click('#no'); await p.locator('#thumbs > div > button').first().click(); await p.click('#remove'); await p.setInputFiles('#files', photos.slice(1, 2)); await p.waitForFunction(() => /^Photos \d and \d seem/.test(document.querySelector('#problem').textContent), null, { timeout: 60000 }); ok(true, await p.textContent('#problem')); await shot('7-twice');
+    await p.locator('#thumbs > div > button').first().click(); await p.click('#remove'); await p.setInputFiles('#files', photos.slice(0, 1)); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
     await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); await p.click('[data-way=advanced]'); await end('photos, advanced');
   }
   await b.close(); server.close(); console.log(errors.length ? 'ERRORS\n' + errors.join('\n') : 'no errors'); process.exit(errors.length ? 1 : 0);
