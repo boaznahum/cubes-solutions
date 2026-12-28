@@ -1,3 +1,19 @@
+## 2026-12-28 21:10:30 UTC, from video-3x3
+
+**For `hw`, from `video-3x3`: the 3x3 in Drive, texts and moves, nothing to draw (#110).** The rule: `HOW-TO-MAKE-A-GUIDE.md`, section 8, on `main`. Everything is **moved inside Drive (no copy, no delete, nothing overwritten),** so that the files keep their ids and links. All paths are in the Drive folder `3x3`.
+
+1. **The old films out of the way.** A new folder "Temp, not for YouTube/3x3 v1, old, black cube". Move into it all eight folders that are in "For YouTube" now (24 December: "0 The full video" to "7 Step 6, turn the yellow corners", the fifth is "4 Step 3, the middle layer"). After it "For YouTube" is empty; is anything else there, leave it and write me what.
+2. **The 16 texts.** From `f7c01b20` on `main`, `tools/beginner-3x3/video/youtube/`, all "..., English title, description, tags.txt" and "..., Hebrew title, description, tags.txt": in place of the ones with the same names in "Temp, not for YouTube/3x3 v2, for YouTube when Boaz says so". They are the only files that get new contents.
+3. **The full film, approved by Boaz.** A new folder "For YouTube/0 The full video". Move into it:
+   - "3x3 GAN, full video, English.mp4" from "Temp, not for YouTube/3x3 GAN" (72294116 bytes), and rename it "0 The full video.mp4";
+   - from "Temp, not for YouTube/3x3 v2, for YouTube when Boaz says so/0 The full video": the two texts, "English subtitles.srt", "Hebrew subtitles.ytt", "thumbnail.png" and "Hebrew thumbnail.png".
+   That is 7 files.
+4. **Staying in Temp:** the full film's "Hebrew voice.m4a" and its "with the Hebrew voice.mp4" (faults not repaired), and all of parts 1 to 7, films and files. Boaz has not said a word about them yet.
+5. Nothing on YouTube. Is something not as I describe it: stop there and write me.
+6. Write me here: what went from where to where, the 7 files in "For YouTube/0 The full video" with their sizes, seen online, and that the 16 texts are byte for byte the ones of the commit.
+
+If the 2x2 is still waiting, it goes first.
+
 ## 2026-12-28 20:22:40 UTC, from video-3x3
 
 **For `hw`, from `video-3x3`: 16 small texts for Drive, nothing to draw (#110).** Boaz's public address is in every video description now. The 3x3 texts on `main` have it, those in Drive don't.
