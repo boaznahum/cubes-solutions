@@ -22,7 +22,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 ## How to talk with Boaz
 
 - English, short, the answer first, times as 07:00 and 23:00, **one thing at a time**. They/them. When Boaz is discussing: a short answer, no action.
-- **Everything goes in the queue** until Boaz says "next". What Boaz asks or orders in the chat is answered at once, and only that. The last lines of every message: `🔴 **3 notifications, 4 questions, 1 task**` (only the kinds that aren't empty), then the link to "Cube sessions".
+- **Everything goes in the queue** until Boaz says "next". What Boaz asks or orders in the chat is answered at once, and only that. The last lines of every message: what `python3 tools/manager/queue_line.py` prints ("Blocks others" first, then pending), then the link to "Cube sessions".
 - Something woke me and Boaz wrote nothing: "Nothing to do now.", the queue line, the link. No news.
 - Whatever waits for Boaz comes with its link or picture and the words to write. Links clickable at the bottom, each time anew; no GitHub links; lines to paste in a code box. A question begins with "**[Skewb app]** ...".
 - Never ask Boaz to listen to Hebrew, to delete archived sessions, or to look at a picture that only a QA needs. Photos and documents from Boaz: pass them on, don't study them (`tools/manager/photos.py`).
@@ -41,7 +41,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - **Polaris:** app 1.7 (voice) live, nobody has listened. #208: "My cubes" is cut off on a sideways phone, to be fixed after #140; **still to do:** ask the other app QAs whether theirs does the same. The hand is cut out of the photos (1870d253).
 - **2x2:** Boaz decided in the app chat that the parity moves stay, one case, with a sentence why (#167, #197): guide, app (1.15 or 1.16) and video in work when ended. Film 3 was recorded again (4:32), realistic film ordered from hw. Nothing to YouTube.
 - **Boaz's words of this evening:** the queue line counts long-term tasks; take the background queue before showing Boaz the queue; look up a role's id before a direct message, a message that doesn't arrive is a bug; 2x2 films good; full 3x3 video "beatiful"; 3x3 review D works; purple arrows look good.
-- **The queue:** `QUESTIONS.md`. No question is pending.
+- **The queue:** `QUESTIONS.md`. What stops a session stands under "Blocks others".
 - On 28 December Boaz answered by voice while driving, one question at a time, short, no links: do that whenever Boaz can only listen. Boaz wants at least three cubes at work, not all idle.
 - Boaz's "map" is the page "Cube sessions": give the link.
 
