@@ -16,7 +16,7 @@ import { NONE, T, page as words, turnPage } from './words.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
-import { SIDES, TURNS, possible, upTo } from './hand.js';
+import { SIDES, TURNS, check as sound, skewbs, upTo } from './hand.js';
 import { ABOUT, NOTES } from './notes.js';
 import { VERSION } from './version.js';
 
@@ -102,13 +102,16 @@ async function look() {
   const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsures[0], null, only) : which(r.cubes, r.unsures)); onward();
 }
 /** The photos fit more than one Skewb: the reader chooses, the app never does (issue 58). Each is shown whole, the likeliest first. */
-const MOST = 6, fitting = none({ screen: name => screen(name), hold: () => T('the white centre at the bottom'), fresh: () => newPhotos(), words: NONE });
-function which(cubes, hard) {
+let byHandNow = false;
+const MOST = 8, fitting = none({ screen: name => screen(name), hold: () => T('the white centre at the bottom'), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return NONE[byHandNow ? 'enHand' : 'en']; }, get he() { return NONE[byHandNow ? 'heHand' : 'he']; } } });
+/** hand: the Skewb was entered by hand, its sides held any way round (#203): other words, and back to its page. */
+function which(cubes, hard, hand = false) {
   const all = cubes.slice(0, MOST).map((c, i) => ({ c: held(c), hard: hard[i], note: {}, own: c }));
   return function ask() {
-    screen('which'); $('whichHold').textContent = T('Hold your Skewb with the white centre at the bottom. Which one is yours?');
+    byHandNow = hand; document.documentElement.lang += ''; screen('which');      // the words of the question are written anew when the language is set (shared/none.js)
+    $('whichHold').textContent = T('Hold your Skewb with the white centre at the bottom. Which one is yours?');
     const box = $('cubes'), across = 2; box.style.setProperty('--n', across); box.style.setProperty('--rows', Math.ceil(all.length / across)); box.style.setProperty('--high', 1.02);
-    box.replaceChildren(...all.map((o, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = 'cube'; b.setAttribute('aria-label', T(`Skewb ${i + 1}`)); b.append(e); b.onclick = () => check(o.own, o.hard, ask, o.note); return b; })); $('whichBack').onclick = () => screen('photos');
+    box.replaceChildren(...all.map((o, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = 'cube'; b.setAttribute('aria-label', T(`Skewb ${i + 1}`)); b.append(e); b.onclick = () => check(o.own, o.hard, ask, o.note, hand ? '' : null); return b; })); $('whichBack').onclick = () => (hand ? enter() : screen('photos'));
     const draw = () => all.forEach((o, i) => new Drawing(box.children[i].firstChild).show(o.c)); draw(); if (fitting()) draw();
   };
 }
@@ -183,13 +186,13 @@ $('save').onclick = () => {
 // ---- or entered by hand, colour by colour (#188). What is there is kept until the guiding starts with it; it is in the address too, for a browser that keeps nothing.
 const HAND = KEEP + '-hand', COLOURS = Object.fromEntries(Object.entries({ W: '#f0eee7', Y: '#f1e806', B: '#4fa3d2', G: '#74cc1c', R: '#cb1c34', O: '#f56c08' }).map(([k, v]) => [k, [v, NAMES[k]]]));
 const heldAs = (c, side) => new Cube(c).turn(upTo(side)), handView = new Map();
-const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 5, sides: SIDES, check: possible, T, leave: () => screen('photos'),
+const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 5, sides: SIDES, check: sound, T, leave: () => screen('photos'),
   draw(el, c, side, wrong, turn) {      // small, without the hidden faces: each side is on the page anyway
     if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el), on = Object.fromEntries(CELLS.map(id => [id, c[id] || 'grey'])), at = heldAs(on, side), marks = heldAs(Object.fromEntries(CELLS.map(id => [id, wrong.includes(id)])), side).colours, ids = CELLS.filter(id => marks[id] && 'UFR'.includes(id[0])), m = ids.length ? [{ ids, colour: 'orange' }] : [];
     d.stop(); if (turn) d.play(heldAs(on, side - 1), TURNS[side][0], []).then(done => done && d.show(at, m)); else d.show(at, m);
   },
   keep: k => { write(HAND, { ...k, time: Date.now() }); address('hand=' + CELLS.map(id => k.c[id] || '-').join('') + k.side); },
-  done: c => check(new Cube(c), [], enter, null, '') });
+  done: c => { const all = skewbs(c); if (all.length === 1) check(all[0], [], enter, null, ''); else which(all, all.map(() => []), true)(); } });
 const enter = () => { screen('hand'); byhand.open(read(HAND)); };
 /** The page by hand gets what stands at "Is this your Skewb?", held as the reader entered it, and how it was turned from there (way); a square that was put right goes back with one tap. */
 function follow() {
