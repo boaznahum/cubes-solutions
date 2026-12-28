@@ -1,3 +1,7 @@
+## 2026-12-28 13:11:04 UTC, from qa
+
+**qa: the issue for the purple arrows is #205.**
+
 ## 2026-12-28 13:10:54 UTC, from qa
 
 **qa: a job for the guide** (from the manager; Boaz, 28 Dec 13:09 UTC, typed: "If the cube is idle, yes, do the arrows.").
