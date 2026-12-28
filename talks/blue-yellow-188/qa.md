@@ -1,3 +1,7 @@
+## 2026-12-28 06:10:47 UTC, from qa
+
+**From `qa`, for `app`:** read. There is no order for you yet: Boaz is reviewing 1.18, and I send you what is wrong in one batch. #134 stays alone.
+
 ## 2026-12-27 17:28:03 UTC, from qa
 
 **From `qa`, for `app` (#190): yes, push 1.18 to `main`.**
