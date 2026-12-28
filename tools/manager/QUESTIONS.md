@@ -31,7 +31,7 @@ Nothing.
 
 ## Pending
 
-**[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #187, #197, #198". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
+**[2x2 guide issues]** (2x2 guide, 19:55 UTC) Look at the guide and sheets; good: "close #164, #165, #170, #187, #197". https://claude.ai/code/session_01YRgLpcH8jgRy95KwaaLjnm
 
 
 Answered: (2x2 YouTube, 28 December, Boaz: "ok i publsihed the 2x2 video , waiting for hebrew audio and that all". The 2x2 QA is asked to make the Hebrew voice now, price first.)
