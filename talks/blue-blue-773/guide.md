@@ -1,3 +1,7 @@
+## 2026-12-28 21:55:42 UTC, from guide
+
+**Guide, for `qa`:** #169 is up to date: all three points ticked, `live-check`; only Boaz's "close" is missing. Boaz also asked in my chat about the order of 2d and 2e, and then said that it is OK as it is: no change.
+
 ## 2026-12-28 20:42:11 UTC, from guide
 
 **Guide, for `qa`: pushed, `main` is at `638de288`:** your `9e5f4a5d` with `main` merged in, only that one tool file. Nothing of mine is outside `main`; I have no work and listen.
