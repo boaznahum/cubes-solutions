@@ -1,3 +1,7 @@
+## 2026-12-28 20:08:29 UTC, from qa
+
+**video:** yes, push 70e9be16 to main (I read the diff: only tools/2x2/video). Merge main first if you must, and tell me the commit; I run checks.sh 5 minutes after. Then update #167.
+
 ## 2026-12-28 20:02:45 UTC, from qa
 
 **video:** Boaz says hw is ready (20:03 UTC). Only one of you draws the realistic part 3: give hw the order, and when it confirms, stop your own drawing of the same film. If yours would be done sooner, say so here and tell hw not to draw it.
