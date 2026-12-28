@@ -1,0 +1,129 @@
+# Part 2: step 1, slowly. Edit, then run:  python3 make.py part2-step1.txt
+# do = these moves, written under the cube.  picture corner-1 white blue orange = the guide's picture beside the cube; it stops
+# if our corner doesn't lie as in the picture.  outline white blue red: blue = only the blue side of that corner.
+# same solve_step1 = stops if the cube isn't the one after step 1 of the story.  The same solve as the story's (solve.txt, line 1).
+# All commands: README.md
+
+voice Umbriel
+room hebrew
+speed 1.1
+
+title Step 1: the first layer
+show solve
+text Step 1, slowly: the first layer, the white one.
+wait 1
+text Goal: four whites on top,|and the top row of each side in one colour.
+goal 1 step1 5
+text On the right is the goal. The four corners with a pink outline|are the white ones. The grey corners don't matter yet.
+wait 1
+goal off
+text White stays on top, all through this step.
+wait 0.5
+
+title The first corner
+text Take any corner with white. Hold the cube so that its white is on top,|and the corner is at the top front left.
+outline white blue red
+wait 1
+picture first white blue red
+text It is done, without a turn.|The other three follow it.
+wait 1
+picture off
+
+title Which corner is next?
+text Look at the front colour of the corner that is done.|Here it is blue.
+outline white blue red: blue
+wait 1
+text The next one is the other corner with white and blue.|There is only one.
+outline white blue red: blue, white blue orange
+wait 1
+shadows left bottom
+text The left side and the bottom, which we can't see, float beside the cube.|Here is our corner: white is on the left, and blue is on the bottom.
+outline white blue orange
+wait 1.5
+text Its place is beside the first one, at the top front right.|Turn the bottom, until it is right below its place.
+outline white blue orange
+do D
+shadows off
+
+title Below its place, white in front
+picture corner-1 white blue orange
+text The corner is at the bottom front right.|Its white side faces the front.
+wait 1
+text This is the first picture. These four moves put it in.
+do D' R' D R
+picture off
+text White is on top, and the two front sides have one colour: blue.|So two corners are done.
+outline white blue red: blue, white blue orange: blue
+wait 1.5
+
+title The next one
+text Turn the whole cube, so that the right side comes to the front.|The corner that we just finished is now at the top front left.
+outline white blue orange
+do y
+text Its front colour is orange. So the next corner|is the other one with white and orange.
+outline white blue orange: orange, white orange green
+wait 1
+
+title On top, but wrong
+text This corner is on top already, but not in its place.|First we take it down.
+outline white orange green
+wait 1
+text Turn the whole cube, until it is at the top front right.
+outline white orange green
+do y
+picture corner-4 white orange green
+text These three moves take it down.
+do R' D' R
+picture off
+text Do the same when a corner is in its own place,|but turned the wrong way.
+outline white orange green
+wait 1
+text Now turn the whole cube back, until a corner that is done|is at the front left, and the one beside it isn't done.
+outline white orange green
+do y'
+
+title Below its place, white facing down
+shadows bottom
+picture corner-3 white orange green
+text The corner is right below its place.|But white faces down: we see it on the bottom, which floats below.
+wait 1
+text First we turn the corner,|so that white comes to a side.
+do R' D2 R D
+
+title Below its place, white on the right
+picture corner-2 white orange green
+text It is still below its place,|and now its white side faces right.
+wait 1
+text This is the second picture. Now the front turns too.
+do D F D' F'
+picture off
+shadows off
+text White is on top, and the two front sides are orange.|Three corners are done.
+outline white blue orange: orange, white orange green: orange
+wait 1.5
+
+title The last one
+text Again, turn the whole cube: the right side comes to the front.
+outline white orange green
+do y
+text The front colour is green. The last corner is the one|with white, green and red.
+outline white orange green: green, white green red
+wait 1
+text It is at the bottom front left.|Turn the bottom, until it is below its place.
+outline white green red
+do D
+picture corner-1 white green red
+text White is in front. You know the moves.
+do D' R' D R
+picture off
+text If a corner is in its place already, with white on top|and the front sides matching, there is nothing to do: go on.
+wait 1
+
+title The first layer is done
+text The first layer is done.|Check each side: turn the whole cube.
+do y y y y
+same solve_step1
+text Four whites on top, and the top row of each side has one colour.
+wait 1
+text Next, step 2: the yellow corners.
+wait 5

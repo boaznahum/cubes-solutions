@@ -516,6 +516,175 @@ def check_star_face(n=2000, seed=2):
     return same
 
 
+# ---- Step 1, the corners (2026-12-26, the QA's rule) -------------------------------------------------------------
+# Like Step 1 of the Skewb page, but nothing is twisted by hand: a corner's three colours always come in the same
+# order round it, however it is twisted. Hold a white corner at the bottom front right. Then three times: turn the
+# puzzle left; look straight at the corner you just did (now at the bottom front left), start at white and go round
+# anticlockwise: the next colour is the one you need; the corner with white and that colour goes in at the bottom
+# front right (Right down / Right up), unless it is there already. Right down = URF', Right up = URF. White is the B
+# colour of Boaz's puzzle. Written apart from the QA's step1_no_twist.py, so that two programs agree.
+WHITE = "B"
+
+
+def turn_left(s):
+    """Turn the whole puzzle a quarter, top stays on top: the right face comes to the front."""
+    return whole(s, lambda v: (-v[2], v[1], v[0]))                     # R -> F, F -> L
+
+
+def whole(s, rot_fn):
+    """Turn the whole puzzle so that corner place rot_fn(p) gets what was at p (any rotation of vectors)."""
+    return {(k[0], rot_fn(k[1]), rot_fn(k[2])) if k[0] == "leaf" else (rot_fn(k[0]), rot_fn(k[1])): v
+            for k, v in s.items()}
+
+
+def piece_at(s, p):
+    return s[(p, faces_of(p)[0])].split()[1].split(".")[0]           # e.g. "URF": the corner's home name
+
+
+def shows(s, p, f):
+    return s[(p, f)].split(".")[1]                                      # the colour of corner p at face f's place
+
+
+def round_anticlockwise(s, p):
+    """The colours of the corner at p, in order round it anticlockwise, as you look straight at it."""
+    fs = list(faces_of(p))
+    a = fs[0]
+    order = [a]
+    while len(order) < 3:                                               # next face: anticlockwise seen from outside
+        order.append(next(f for f in fs if f not in order and dot(p, cross(order[-1], f)) > 0))
+    return [shows(s, p, f) for f in order]
+
+
+def next_colour(s, p):
+    """Start at white on the corner at p and go round anticlockwise: the next colour."""
+    c = round_anticlockwise(s, p)
+    return c[(c.index(WHITE) + 1) % 3]
+
+
+DRF, DLF, ULF, URB, DLB = (corner(n) for n in ("DRF", "DLF", "ULF", "URB", "DLB"))
+DOWN, FRONT = AXIS["D"], AXIS["F"]
+
+
+def step1(s, log):
+    for a in ROTATIONS:                                                 # any white corner at the bottom front right
+        t = whole(s, a)
+        if WHITE in piece_at(t, DRF):
+            s = t
+            break
+    for k in range(3):
+        s = turn_left(s)
+        log.append("turn left")
+        want = {WHITE, next_colour(s, DLF)}
+        where = [p for p in CORNERS if want <= set(piece_at(s, p)) and p != DLF]
+        assert len(where) == 1
+        p = where[0]
+        if p == DLB:                                                    # second corner only: it is behind
+            assert k == 0
+            s = whole(run("URF", whole(s, HALF_ROUND)), HALF_ROUND)
+            log += ["half round", "Right up", "half round"]
+            p = [q for q in CORNERS if want <= set(piece_at(s, q)) and q != DLF][0]
+        if p == ULF:
+            s = run("URF'", s)
+            log.append("Right down")
+        elif p == URB:
+            s = run("URF", s)
+            log.append("Right up")
+        else:
+            assert p == DRF, cname(p)                                   # there already: skip
+    return s
+
+
+HALF_ROUND = lambda v: (-v[0], v[1], -v[2])                             # noqa: E731
+
+
+def _rotations():
+    out, seen = [], set()
+    gens = [lambda v: (-v[2], v[1], v[0]), lambda v: (v[0], -v[2], v[1])]
+    frontier = [lambda v: v]
+    while frontier:
+        f = frontier.pop()
+        key = tuple(f(c) for c in CORNERS)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(f)
+        frontier += [(lambda f, g: (lambda v: g(f(v))))(f, g) for g in gens]
+    assert len(out) == 24
+    return out
+
+
+ROTATIONS = _rotations()
+
+
+def corners_placed(s):
+    """All 8 corners in their places relative to each other (each may be turned where it sits)."""
+    return any(all(piece_at(whole(s, a), p) == cname(p) for p in CORNERS) for a in ROTATIONS)
+
+
+def faces_agree(s):
+    """What the reader looks at before Step 1: every face has one colour that all 4 of its corners have."""
+    for f in AXIS.values():
+        have = [set(piece_at(s, c)) for c in CORNERS if dot(c, f) > 0]
+        if not set.intersection(*have):
+            return False
+    return True
+
+
+def check_step1_look_first(n=3000, seed=5):
+    """The sentence before Step 1: when every face has one colour all its 4 corners have, all 8 corners are in place
+    (and the other way round). Returns how many of n scrambles had them in place already."""
+    import random
+    rng = random.Random(seed)
+    placed = 0
+    for _ in range(n):
+        s = START
+        for _ in range(40):
+            s = run(cname(rng.choice(CORNERS)) + rng.choice(("", "'")), s)
+            if rng.random() < 0.3:
+                s = run(cname(rng.choice(CORNERS)).lower() + rng.choice(("", "'")), s)
+        s = whole(s, rng.choice(ROTATIONS))
+        assert faces_agree(s) == corners_placed(s)
+        placed += corners_placed(s)
+    assert placed > 0
+    return placed
+
+
+def check_step1(n=2000, seed=3, clockwise=False):
+    """Step 1 on n scrambles (turns and twists, any hold): all 8 corners in place. Returns the most Right turns.
+    clockwise=True reads the corner the wrong way round, which must fail (the page must say anticlockwise)."""
+    import random
+    global next_colour
+    rng = random.Random(seed)
+    lens, keep = [], next_colour
+    if clockwise:
+        next_colour = lambda s, p: round_anticlockwise(s, p)[(round_anticlockwise(s, p).index(WHITE) - 1) % 3]  # noqa
+    try:
+        for _ in range(n):
+            s = START
+            for _ in range(40):
+                s = run(cname(rng.choice(CORNERS)) + rng.choice(("", "'")), s)
+                if rng.random() < 0.3:
+                    s = run(cname(rng.choice(CORNERS)).lower() + rng.choice(("", "'")), s)
+            s = whole(s, rng.choice(ROTATIONS))
+            log = []
+            try:
+                s = step1(s, log)
+            except AssertionError:
+                if clockwise:
+                    lens.append(None)
+                    continue
+                raise
+            ok = corners_placed(s)
+            if clockwise:
+                lens.append(ok or None)
+                continue
+            assert ok
+            lens.append(sum(m.startswith("Right") for m in log))
+    finally:
+        next_colour = keep
+    return max(x for x in lens if x) if not clockwise else sum(1 for x in lens if x)
+
+
 def main():
     assert len(START) == 8 * 3 + 6 + 24
     names = [cname(p) for p in CORNERS]
@@ -570,6 +739,16 @@ def main():
     same = check_star_face()
     print(f"ok  a star's face: the 4 corners around a face have exactly one colour in common, that face's, however")
     print(f"    they are turned where they sit (2000 random twists of the corners; all 4 showed it on {same} of 12000 faces)")
+    most = check_step1()
+    look = check_step1_look_first()
+    print(f"ok  before Step 1: every face has one colour all its 4 corners have <=> all 8 corners in place")
+    print(f"    ({look} of 3000 scrambles had them in place already)")
+    wrong = check_step1(500, 4, clockwise=True)
+    assert wrong == 0, wrong
+    print(f"ok  Step 1: a white corner at the bottom front right; then 3 times: turn left, start at white on the corner")
+    print(f"    you just did and go round anticlockwise: the corner with white and the next colour comes down (Right")
+    print(f"    down / Right up), nothing twisted by hand. All 8 corners in place on 2000 scrambles with twists, at most")
+    print(f"    {most} Right turns; read clockwise it places them on none of 500")
     print("ok  corners: Step 1 of the Skewb page (white star at the bottom) puts all 8 corners in place, 2000 scrambles with twists")
 
 

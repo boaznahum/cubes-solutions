@@ -1,7 +1,16 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.23', 'The outline flashes as it is named', 'המסגרת מהבהבת כשמדברים עליה'],
+  ['1.22', 'My cubes: Back is at the top', 'הקוביות שלי: "חזרה" למעלה'],
+  ['1.21', 'The outline is pink, easy to see', 'המסגרת ורודה, קל לראות אותה'],
+  ['1.20', 'Small repairs', 'תיקונים קטנים'],
+  ['1.19', 'By hand: hold a side any way', 'בהזנה ביד: מחזיקים איך שנוח'],
+  ['1.18', 'Enter your cube by hand', 'אפשר להזין את הקובייה ביד'],
+  ['1.17', 'Pictures come back every time', 'התמונות תמיד חוזרות'],
+  ['1.16', 'The cube looks like a real one', 'הקובייה נראית כמו אמיתית'],
+  ['1.15', 'Next twice skips the turn', '"הבא" פעמיים מדלג על המהלך'],
   ['1.14', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
-  ['1.13', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.13', 'On a bad net it goes on silently', 'ברשת חלשה ממשיכה בלי קול'],
   ['1.12', '"About" names the makers', 'מי יצר את האפליקציה'],
   ['1.11', 'Menu: a link to all apps', 'בתפריט: כל האפליקציות'],
   ['1.10', 'Next shows the turn first', '"הבא" מראה קודם את המהלך'],

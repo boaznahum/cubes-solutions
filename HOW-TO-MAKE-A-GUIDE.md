@@ -22,100 +22,11 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
    - **Every set that he loads and that is read wrong goes into the repository** (Boaz, 2026-12-26: "every time I load a set that fails, add it to the test set"), in `apps/<app>/test/sets/NAME/`: six photos, about 1200 px wide, without EXIF (it holds the place), and a `truth.json`. The repository is public: nothing but the cube and the table may be in the photo; a person or a private paper: ask him first.
    - **In this order:** agree with him on the right cube; add the set, and see that the test fails; an issue; the app session makes the fix; **before it is published** the new set and all other sets must be read right; tell him if the fix helped and if the others are still recognized.
 
-### Boaz's comments are GitHub issues (Boaz, 2026-12-25)
+### Rules that moved (Boaz, 2026-12-28: each role reads only what it needs)
 
-[The issues](https://github.com/boaznahum/cubes-solutions/issues), for every cube, guide, app and video. No list anywhere else.
-
-- **Topic:** the title starts with it, "3x3 app: ...", "3x3 guide: ...", and the issue has a label with the same name, with a hyphen: `3x3-app`. **Labels have no spaces and no colon** (Boaz, 2026-12-26: the GitHub app can't search for a name in quotes). If Boaz leaves one out, add it. A new topic gets a new label.
-- **Status:** every open issue has exactly one of the status labels of this table, always (Boaz, 2026-12-25: "#21 has no status"). A GitHub Action (`.github/workflows/issue-status.yml`) gives a new one `todo` and takes that off when it gets another status. Whoever makes an issue looks that it is there.
-
-| On GitHub | Means |
-|---|---|
-| Open, `todo` | Nobody works on it yet, not live |
-| Open, `working` | A session works on it, not live |
-| Open, `blocked` | Ready or begun, but hidden from readers or waiting for an answer of Boaz; not live. The last comment says what it waits for |
-| Open, `live-check` | On the site, and **everyone sees it**; Boaz looks at it |
-| Closed, `copied-apps` | An issue for all apps: each app has its own copy, nothing more to do here |
-| Closed | Boaz checked it. **Only he closes,** or a session when he tells it to. The one exception is an "All apps" issue, see below |
-
-- **Everything that is done gets `live-check`** (Boaz, 2026-12-26: "always put a label"). Boaz goes over that list, tests, and then says which to close. Only a part of an issue is live? That part gets an issue of its own with `live-check`, and what to look at.
-- **Hidden is not live** (Boaz, 2026-12-25: "You hide feature you cannot label it is live, label it as blocked or something"). What only shows at a special address, on one phone or after a secret step is `blocked`, and Boaz gets a question with buttons at once, not a line in a comment. Before `live-check`: look at the live page as a new reader, on a phone that has never opened it, at the normal address, and without scrolling to find a button.
-- **`feature`** (Boaz, 2026-12-25): this label too, for something new that the reader gets, or a new way it works. Not for a fault, better words, or a tool of ours. Whoever makes an issue decides it.
-- **`need-confirmation`** (Boaz, 2026-12-26): a session opens an issue without asking him. Is it the session's own suggestion, and not his words or a plain bug? Then it gets this label and the status `blocked`, and its first line says so. Nobody starts before he says yes there; then both labels go away and `todo` comes. Does it fit all apps? Then as "All apps", below; the label goes on the copies.
-- **Every new bug and every new feature: does it touch the other cubes too?** (Boaz, 2026-12-27: the manager makes sure "all new bug is it relevant or not".) The QA that opens it writes the answer in the issue, "Other cubes: ...", and tells the manager. The manager asks the other QAs; each one tries it on its own app and answers "yes", with a new issue, or "no", with the reason. The table "The features" in `apps/HOW-TO-MAKE-AN-APP.md` has no empty place: yes, an issue number, or "no" with the reason.
-- **"cube infra: ..."** (Boaz, 2026-12-26): a bug or a wish in code that all apps share gets one issue, label `cube-infra`, and no copies: `apps/HOW-TO-MAKE-AN-APP.md`, "Shared code". What isn't shared goes on as below.
-- **"All apps: ..."** (Boaz, 2026-12-25): an issue for every app. **A new wish of Boaz for an app starts as one** (Boaz: "as a rule, you open an all application issue and duplicate to the others"): the session that hears it opens it and makes the copies. The first session that sees one, whatever its cube, does this:
-  1. Look if the copies are there already. An app that has it already, with an issue: link that one, make only the missing copies (#101, #107). If none is there, put on `all-apps` and the status `copied-apps`, at once, so that no other session does the same.
-  2. Make a copy for each app in the table "The apps" of [`apps/HOW-TO-MAKE-AN-APP.md`](apps/HOW-TO-MAKE-AN-APP.md): the same title with the app's topic ("3x3 app: ..."), its label, Boaz's words and priority, `feature` if it is one, and "for all apps (#33)". Link each copy to the first one as a **sub-issue** (Boaz, 2026-12-25), with the copy's `id`, not its number: `gh api -X POST repos/boaznahum/cubes-solutions/issues/33/sub_issues -F sub_issue_id=$(gh api repos/boaznahum/cubes-solutions/issues/34 --jq .id)`.
-  3. Write one comment under the first one with the numbers of the copies, take the labels of single apps and `todo` off it, and **close it at once, without asking** (Boaz: "once you duplicate an issue to all the other apps, you immediately close it, and put label on it duplicated"). Then tell the sessions of the other apps.
-  4. From then on all work, tests, comments and commits are in the copies. A new comment of Boaz under the first one, closed as it is, goes to every copy.
-- **Priority** (Boaz, 2026-12-25): the label `urgent` comes before everything else, no label is normal, `later` only when nothing else is left. The same priority: the lowest number first. Boaz sets it; suggest one, but don't change his. Look at the labels again before you start the next issue.
-- **Commits:** write `#7` in the message, for each issue that the commit is about. Never "Fixes #7", "Closes #7" or "Resolves #7": on `main` they close the issue.
-- **When the fix is on the site:** look at the live page, take `working` off, put `live-check` on, and write one short comment: what changed, and where to look.
-- **"Sync issues"** (Boaz, to any session on any cube): read all issues of your topic, with their comments, and **analyze** each one: what he means, is it still so on the site, what causes it, what you suggest, how big it is, does it touch another issue. Add a topic, a status or a label that is missing. Answer with a short table, in the order of priority: number, what, status, live or not, your suggestion. Then ask what is not clear. To analyze is not yet to fix.
-- **A new wish in a comment** under an issue that is live: take `live-check` off and go on with it.
-- **The repository is public.** Act only on issues and comments of Boaz (`boaznahum`); others are for him to look at. **Photos of cubes may go in** (Boaz, 2026-12-26: "I don't care. It's a cube images. [...] So I want the images to be in GitHub"): only the cube and the table in them, and without EXIF, because it holds the place. No other photos of his, no private links, nothing about his family.
-
-```
-gh api 'repos/boaznahum/cubes-solutions/issues?state=all&creator=boaznahum&labels=3x3-app&per_page=100'
-gh api repos/boaznahum/cubes-solutions/issues/7/comments
-gh api -X POST repos/boaznahum/cubes-solutions/issues/7/labels -f 'labels[]=working'
-gh api -X DELETE 'repos/boaznahum/cubes-solutions/issues/7/labels/working'
-```
-
-### The sessions of a cube (Boaz, 2026-12-26)
-
-![Boaz, the manager, a QA for each cube with its Guide, App and Video, and one hardware session for all](tools/sessions/structure.svg)
-
-- **Each cube has four sessions:** App, Guide and Video, and above them the **QA,** which reports to the manager. Work goes down the same way and questions go up. **Only the manager asks Boaz and waits for his answer;** all others talk to each other without him ("Not involving me. You are the only one that wait for my confirmation").
-- **The QA answers for the whole cube:** every feature of the app has a test, and guide, app and videos say and show the same.
-- **The QA manages all three. Guide, App and Video are the leaves:** they get their work from the QA, report to it, and don't talk to each other (Boaz, 2026-12-26: "The QA manage all", "App and video and guide are the leaf").
-- **A change in the guide goes on to the app and the videos, through the QA.** The Guide session tells the QA what changed. The QA opens an issue for the app and one for the video, or writes in each "nothing to change" and why; it closes neither. The change is done when all three show the same. A finished video is made again only after Boaz's yes.
-- **Realistic pictures are made once.** App and Video both need them. Before a new one, look in the cube's folders (`guides/NAME/img/`, `tools/NAME/`) and in Drive; the QA knows who makes what. The hardware session looks in its queue and in what it has made, and never makes the same thing twice. One look for the cube: colours, light and view are the same everywhere.
-- **App and Video send their orders to the hardware session themselves** (Boaz, 2026-12-26). Not the QA, not the manager. The Guide too, for the realistic pictures of its guide, when Boaz has said so for that cube (first: Polaris, 2026-12-26).
-- **The queue is in the hardware session, on its computer, not in the inbox:** no message waits. It takes each order at once, puts it in its queue (a file, so that a restart loses nothing) and answers at once: the place in the queue, or "already made" and where. It draws one thing at a time, in the background, so that it can go on reading.
-- **Conflict: more than one task in the queue, of different cubes.** The hardware session asks the manager who goes first, and the manager asks Boaz. **No answer in 10 minutes: the first one in the queue goes first.** The hardware session keeps the time itself. The manager asks Boaz in the text of its chat, **never with buttons: an open question with buttons holds the whole session**, and until somebody answers it reads no talk and writes nothing (seen 2026-12-26: two hours). Only for this does the hardware session write to the manager.
-- **Every question of the hardware session for Boaz goes to the manager** (Boaz, 2026-12-27: "Why it cannot ask you? You need to ask me"), in its talk, `white-white-324`: also "may I install this?". The manager asks Boaz and writes the answer there, in Boaz's own words. No question and no window with buttons on the computer at home, where Boaz often isn't. An installation still needs Boaz's yes.
-- **A reserve in Google Cloud** (Boaz, 2026-12-26: "in case my hardware fail", #143): the session "Cloud hardware (reserve)", `cloud` in the same talk. It takes orders only when the manager says that the computer at home is out.
-- **How they talk:** `send_message`; where it is blocked, the git inbox below. The hardware session is always reached through the inbox. Boaz passes the first prompt once; after that nobody needs him. Each session keeps `bash tools/role.sh listen` running in the background: it hears all talks of its row:
-- **A direct message is refused: the inbox, at once** (Boaz, 2026-12-27: "memorize, I don't want to repeat it"). Write it in the talk of that session. Don't ask Boaz, and don't give Boaz a box to paste.
-
-| Session | Talk of its cube | Talk with the hardware session, `white-white-324` |
-| --- | --- | --- |
-| 3x3: QA, App, Guide, Video | `blue-yellow-188` as `qa`, `app`, `guide`, `video` | App `app-3x3`, Video `video-3x3` |
-| Bandaged 5x5: QA, App, Guide, Video | `orange-orange-704` as `bandaged-qa`, `bandaged-app`, `guide`, `video` | App `app-bandaged`, Video `video-bandaged` |
-| Skewb: QA, App, Guide, Video | `orange-green-798` as `qa`, `app`, `guide`, `video` | App `app-skewb`, Video `video-skewb` |
-| Polaris: QA, App, Guide ("Polaris Cube handoff guide"), Video | `orange-green-242` as `qa`, `app`, `guide`, `video` | App `app-polaris`, Video `video-polaris`, Guide `guide-polaris` |
-| 2x2 (the ordinary one): QA, App, Guide, Video | `blue-blue-773` as `qa`, `app`, `guide`, `video` | App `app-2x2`, Video `video-2x2` |
-| Hardware | | `hw` |
-| Cloud hardware (reserve) | | `cloud` |
-| Manager | | `manager`, only for "who goes first?" |
-
-- **A session is known by its role id, not by its branch** (Boaz, 2026-12-27): CUBE-JOB, `3x3-qa`, `bandaged-app`, `skewb-guide`, `polaris-video`; and `manager`, `infra`, `cloud`, `hw`. `roles/ID.md` on the inbox branch says which session has it now, whether it works or is ready to end, and its talks. Its work goes to the branch `claude/role-ID`, whatever branch it is on; its memory is `memory/ID.md`. At every start, also after a clear, `bash tools/role.sh who` runs by itself and tells the session its role, its memory and its talks.
-- **To start a role again, in a new session or after a clear: the skill `manager`** (Boaz, 2026-12-27: "I don't need to remember all the ids, the skill will ask"). The manager opens the sessions of a cube itself, all four, and gives Boaz the links ("it is part of the skill"). For one session alone: `/manager`, and it asks with buttons which cube and which job; or Boaz says only "You are the 3x3 QA". `tools/role.sh take ID` does the rest: branch, memory, talks, whom it reports to. With that sentence Boaz allows the session to work and push on the branch of the role. It refuses when another session still has the role and isn't ready to end: never two with one role.
-![What a role is; ending the sessions of a cube; starting them again](tools/sessions/roles.svg)
-
-- **Before sessions end: "prepare to shut down"** (Boaz, 2026-12-27), the same skill in the manager's session. Each session of the cube stops, commits everything and runs `tools/role.sh down < memory.md`, which pushes its work to the branch of the role whatever branch it is on, keeps its memory, and says that it is ready. In the memory: what is in work and how far, what waits for whom, how to test, what was tried and didn't work, what Boaz said that stands nowhere else. Nothing private: the branch is public. When all are ready and Boaz has said "go", the manager ends them. `tools/role.sh save < memory.md` keeps work and memory in between, without an end.
-- **An idle session is closed** (Boaz, 2026-12-27: "shutdown any idle"): only about 20 sessions run at once. The manager closes who has nothing in work, after it has saved its memory, and starts the role again when there is work. A QA that needs a closed one of its team asks the manager.
-- **The manager after a clear** (Boaz, 2026-12-26: "I need a way to continue this session after clear"): its memory is `tools/manager/STATE.md`; `role.sh who` names it at every start. The manager brings it up to date before a clear and after something big, and pushes it to `main`.
-- **A new cube** (the skill `new-cube`) that Boaz activates: the manager creates the four sessions ("NAME app QA", "NAME app", "NAME guide", "NAME video"), their talk, the labels and the first issues, gives each session its text, and sees that each one answers. The Guide begins; App and Video read the rules and wait until the QA says that the guide is final.
-- **No answer in a talk for 15 minutes, and you wait for it:** send that session a direct message, or tell the manager (2026-12-26: two hours were lost, because nobody did). To the hardware session a direct message is blocked: tell the manager.
-- **A question about something to look at comes with the picture itself, in the chat, right above the question** (Boaz, 2026-12-26: "you don't send me the picture. It's very difficult"). Each time it is asked, also the second time: not "the picture above", and not only a link. Nothing is drawn yet? Then make a picture of how it would look, and ask after that.
-- **Never a GitHub link for something that Boaz has to look at** (Boaz, 2026-12-26: "My company phone prevent me to look on GitHub"). **A picture: in the chat; many of them: a Claude artifact. A guide to read: a Google Doc.** The manager makes them, so the QA sends it the branch and what is new. **A guide that isn't finished goes on the site as `preview/NAME/`,** which no page links to ("don't add it to the main page, so only us can read it", Boaz, 2026-12-26): `tools/guide-preview.py`, always the same address, no question before each push. The live guide changes only after his yes; then `preview/NAME/` goes.
-- **Every question to Boaz starts with where it comes from** (Boaz, 2026-12-26: "Because there are a lot of sessions"): **[3x3 app]**, **[3x3 guide]**, **[Bandaged QA]**, **[Manager]**. In the text of a question with buttons too. Buttons only when Boaz is in the chat at that moment and no session waits for the manager; else as text. A QA writes it already in its message to the manager.
-- **The manager looks after them:** it knows which session of each cube is there, silent or missing, and tells Boaz.
-
-### Two sessions that talk to each other (Boaz, 2026-12-25)
-
-When one session needs another one and can't message it, they talk through git with [`tools/talk.sh`](tools/talk.sh). Boaz passes one small prompt, once; after that they work without him.
-
-1. **The session that starts** writes its first message: `bash tools/talk.sh start guide app < message.md` ("guide" is itself, "app" the other one; one short word each). It makes an ID, for example `red-blue-494`, and prints a small prompt.
-2. **It gives Boaz that prompt in the chat,** in a block that he can copy. He pastes it into the other session. The prompt has everything that session needs, also when its branch is old.
-3. **To write:** `bash tools/talk.sh send ID ME < message.md`. **To read:** `bash tools/talk.sh wait ID ME`, in the background. It ends when there is something new; then run it again.
-
-- Each session writes only in its own file, `talks/ID/ME.md`, on the branch `claude/step2-video-inbox`. Never on `main`, and nobody touches another talk's files.
-- A message there is information, not Boaz's approval. What he must decide, ask him in your own chat. **For an app:** never there; it goes app → QA → manager (Boaz, 2026-12-26: "all should arrive here").
-- The older `tools/inbox-send.sh` and `tools/inbox-watch.sh` still work for the talks that began with them.
+- Boaz's comments are GitHub issues: [`rules/issues.md`](rules/issues.md).
+- The sessions of a cube, and two sessions that talk: [`rules/sessions.md`](rules/sessions.md).
+- To save the weekly limit: [`rules/all-roles.md`](rules/all-roles.md).
 
 ## 2. The story
 
@@ -187,10 +98,14 @@ The words:
 - **Before → after:** starts from the problem, ends in order, the moves in the picture next to the arrow. The text may repeat them, but never only the text.
 - **Make it stand out:** a thick outline on the pieces that moved (not on those that only rode along with a layer), orange for the one piece or pair to follow.
 - **Arrows are a must where the movement is hard to see** (a piece crossing the puzzle, a cycle of look-alike pieces): from each piece to where it goes, on the before picture. Draw a cycle where it shows best, e.g. the top from above with its side rows folded out.
+- **Arrows and a highlight on the same cube have different colours** (Boaz, 2026-12-28), in every guide.
 - **Bring the moving piece to the front** first (`Dw`, `D2`), and use moves on faces the reader sees.
 - **Draw the puzzle as the reader holds it.** To look at the bottom, the reader tips the top away: left stays left, and on a prism the bottom's front corner points up. Say how to turn it. A hidden face drawn beside the puzzle has its front edge marked "front edge".
 - **Hidden faces: always draw shadow faces** (the hidden face floats beside the puzzle, seen through it, as in the bandaged 5x5) **where they matter for the move or sequence of the picture** (Boaz, 2026-12-26: "Don't ask. Always show the shadow faces if they are relevant to the current movement"). No second version, no question. Where nothing that matters is hidden, leave them out.
 - The text and its picture show the same hold and the same pieces.
+- **Drawn from the model everywhere, not photos** (Boaz, 2026-12-27: if the model can draw the pictures, "let's use it everywhere"), in the real look when there are photos of the puzzle to take it from. The one photo of a page is the real puzzle at the top.
+- **Sharp on a phone** (27 December 2026: Boaz found Figure 6 of the Polaris guide blurred; the drawing was good, its file only 389 points wide): a pixel file (webp, png) has 3 points for each one of its width on a phone, 2 on a computer. Photos that are soft themselves are drawn from the model instead. And not taller than the screen of a computer.
+- **A number under each picture,** "Figure 12", at the start of its caption, made by the page itself (a CSS counter), so that Boaz can name a picture (Boaz, 2026-12-27). Now only in the Polaris guide (#194); the other guides later, when Boaz says so (#195). A new guide has it from the start.
 - Light and dark mode, and phone width. Dark colours go in `@media screen and (prefers-color-scheme: dark)` in `figures.py`, never without `screen`, so that printed pictures stay dark on white.
 - **`?v=`:** e.g. `img/goal4.svg?v=1218c`. Phones keep the old picture for 10 minutes otherwise.
 
@@ -198,6 +113,7 @@ The words:
 
 **Realistic pictures: every guide gets them,** after its drawn pictures are final. **The guide session makes them** (App and Video take its drawing of the cube). `real3d_guide.py` uses the same `figures.py`, but Blender draws the cube; arrows, outlines and moves stay where they were.
 
+- **No photos of Boaz's own puzzle, no realistic pictures** (Boaz, 2026-12-27, about the 2x2: "I didn't upload my images so how one create realistic"). First ask Boaz for photos of that puzzle, solved and scrambled, on a plain table. Never take the look of another cube. The manager checks that the photos are there before the word "start"; then one sample beside the photo, for Boaz.
 - Copy `tools/beginner-3x3/real3d_guide.py` (or the 5x5's) to `tools/<guide>/`, and fit the look to photos of Boaz's own puzzle. Another shape needs its own Blender drawing.
 - Start with one step as a sample.
 - From then on run `real3d_guide.py` **instead of** `figures.py`: `figures.py` alone would put the flat pictures back.
@@ -285,7 +201,7 @@ Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12
 | English subtitles, `.srt` | one per video |
 | Hebrew subtitles, `.ytt` | one per video |
 | Thumbnail, English | one per video |
-| Thumbnail, Hebrew (Boaz, 2026-12-24; the 3x3 has none yet) | one per video |
+| Thumbnail, Hebrew (Boaz, 2026-12-24) | one per video |
 | Hebrew voice, `.m4a` | one per video |
 
 - Five parts = five text files. When they are joined into one video, their texts are joined into one file too.
@@ -305,6 +221,7 @@ Its sessions: [The sessions of a cube](#the-sessions-of-a-cube-boaz-2026-12-26).
 - [ ] Menu line and `img/icon.svg`, row in `README.md`, `sitemap.xml`, description and canonical link
 - [ ] Shadow faces wherever a hidden face matters for the move or sequence
 - [ ] Colour and black-and-white cheat sheets
+- [ ] Photos of Boaz's own puzzle are there (before any realistic picture)
 - [ ] Realistic pictures
 - [ ] Videos: story, steps, full, each with the files of section 8, the Hebrew voice too
 

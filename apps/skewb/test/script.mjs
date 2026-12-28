@@ -25,7 +25,7 @@ function look(steps, way) {
       if (t) { used.add(t); if (!all.has(t)) wrong('no known sentence: ' + t); if (t === last && !a.move) wrong('twice in a row: ' + t); last = t; here.push(t); }
       const orange = marks.filter(m => m.colour === 'orange').map(m => m.at), cyan = marks.filter(m => m.colour === 'cyan').map(m => m.at), is = x => t === x;
       // what the sentence says, on the Skewb as it is then
-      const named = /(?:This one: |Now the )(.*?)(?:\. It has an orange outline\.| corner, with the orange outline\.)$/.exec(t || ''); if (/orange outline/.test(t || '') && !named) wrong('a sentence about the outline that this test does not know'); if (named && !same(names(c.piece(orange[0])).sort(), named[1].split(/, | and /).sort())) wrong('the outline is on another corner');
+      const named = /(?:This one, highlighted in pink, is (?=.*\.$)|Now the (?=.* corner, highlighted in pink\.$))(.*?)(?: corner, highlighted in pink)?\.$/.exec(t || ''); if (/: (pink|cyan)\.|pink outline/.test(t || '')) wrong('a colour after a pause (#202): ' + t); if (/highlighted in pink/.test(t || '') && !orange.length || /highlighted in cyan/.test(t || '') && !cyan.length) wrong('an outline is named that is not there: ' + t); if (named && !same(names(c.piece(orange[0])).sort(), named[1].split(/, | and /).sort())) wrong('the outline is on another corner');
       if (is(SAY.place) && (cyan[0] !== 'DRF' || orange.length !== 1)) wrong('the place is not outlined');
       for (const [k, f] of [['F', 'F'], ['R', 'R']]) if (is(SAY.white[k]) && c.see('DRF', f) !== 'W') wrong('white faces another way');
       if (is(SAY.good) && c.see('DRF', 'D') !== 'W') wrong('white is not down');
@@ -74,7 +74,7 @@ for (let n = 0; n < N; n++) {
   let cube = mixed(); if (n % 3 === 1) { const s = script(cube, cases, 'beginner'), k = rnd(s.length); cube = s[k].cube; }
   const rules = { beginner: cases, advanced: cases };
   for (const way of ['beginner', 'advanced']) {
-    const steps = script(cube, cases, way, { from: ['photos', 'bank', 'scramble'][n % 3] }); look(steps, way);
+    const steps = script(cube, cases, way, { from: ['photos', 'bank', 'scramble', 'hand'][n % 4] }); look(steps, way);
     if (!steps[steps.length - 1].after.solved()) wrong(`${way}: not solved`);
     total[way].push([steps.length, steps.filter(s => s.wait).length, steps.flatMap(s => s.turn).filter(m => !whole(m)).length]);
     // the other way in the middle: it never goes back to an older Skewb, and it is solved at the end

@@ -1,0 +1,3 @@
+// Screenshots of the page "Cube sessions", on a phone (light) and wide (dark), and whether it scrolls sideways.
+//   node tools/manager/sessions_shot.cjs PAGE.html OUTDIR
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const [w,s] of [[390,'light'],[1000,'dark']]){const p=await b.newPage({viewport:{width:w,height:900},colorScheme:s});await p.goto('file://'+require('path').resolve(process.argv[2]));await p.waitForTimeout(600);console.log(w,await p.evaluate(()=>document.documentElement.scrollWidth));await p.screenshot({path:`${process.argv[3]}/${w}.png`,fullPage:true})}await b.close()})()

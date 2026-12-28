@@ -15,7 +15,7 @@ const PARTS = [
   ['The beginning, when something is done already', 'Each only if it is so.', [S.from.white, S.from.yellow, S.from.top, S.ready]],
   ['The moves and the turns, in every step', 'The four moves are said as words, never as letters.', [S.moves, S.same, S.move["R'"], S.move.R, S.move.L, S.move["L'"], S.turnTo.y, S.turnTo["y'"], S.turnTo.y2, S.turnTo.side]],
   ['Step 1: the white face', '', [S.step.white, S.goal.white, S.grey, many(S.some(2), /white corners? (is|are) done already/, 'one, two or three corners'),
-    many(S.any(['white', 'green', 'red']), /^We can take any white corner/, 'the corner, one of the four white ones'), many(S.finds('red'), /^The corner that goes there has/, 'the other colour: ' + COLOURS), many(S.now(['white', 'green', 'red']), /^Now the .* corner, with/, 'the corner, one of the four white ones'),
+    many(S.any(['white', 'green', 'red']), /^We can take any white corner/, 'the corner, one of the four white ones'), many(S.finds('red'), /^The corner that goes there has/, 'the other colour: ' + COLOURS), many(S.now(['white', 'green', 'red']), /^Now the .* corner, highlighted/, 'the corner, one of the four white ones'),
     S.place, S.back, S.bring.ULF, S.bring.URB, S.there, S.white.F, S.white.R, S.twist, S.good, S.too, S.left, S.over.white, S.already.white]],
   ['Step 2: the yellow corners', '', [S.step.yellow, S.goal.yellow, S.inPlace, S.many, S.up[0], S.pair, S.up[2], S.twisted, S.sledge.first, S.sledge.again, S.none, S.all, S.over.yellow, S.already.yellow]],
   ['Step 3: the yellow centre', '', [S.step.top, S.goal.top, S.here, S.toBack, S.star, S.three, S.starAgain, S.half, S.second, S.onTop, S.already.top]],

@@ -1,4 +1,5 @@
-"""The realistic cube for the 3x3 videos: the Blender cube of the guide's pictures (../real3d_guide.py), layers turning.
+"""The realistic cube for the 3x3 videos: Boaz's GAN as in the guide's pictures (../cube3d.py, guides/beginner-3x3/look.json), layers
+turning. (Until 2026-12-27 the black cube, ../black_cube.py.)
 
     python3 realistic.py part1-story.txt CUBES_DIR --count     # how many pictures it needs, and how many are missing
     python3 realistic.py part1-story.txt CUBES_DIR 0/4         # draws a quarter of the missing ones; run 0/4 to 3/4 together
@@ -6,7 +7,7 @@
 
 CUBE_GPU=1 draws with an NVIDIA card. Then make.py part1-story.txt --real CUBES_DIR. A stopped run goes on where it was. Each picture is one cube on a clear
 background, named after what it shows, so the same cube is drawn once for all places and all videos. Same look, light and
-camera as the guide's pictures (pip install bpy pillow).
+camera as the guide's pictures. Needs bpy, pillow, numpy (not scikit-image: the shapes are in nets.npz).
 """
 import functools
 import hashlib
@@ -16,14 +17,20 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 SIZE, SAMPLES = 700, 12                   # pixels and quality of one cube picture
 VIEW = 5.4                                # how many cubies wide that picture is (room for a turning corner)
-LOOK = 1                                  # raise it when the cube's look changes: all pictures are drawn again
+VIEW_FACES, SIZE_FACES = 10.6, 1374       # the same with shadow faces round the cube
+LOOK = 2                                  # raise it when the cube's look changes: all pictures are drawn again
+
+
+def view(key):
+    """How many cubies wide the picture of this cube is, and its pixels."""
+    return (VIEW_FACES, SIZE_FACES) if len(key) > 3 else (VIEW, SIZE)
 
 
 def file_of(folder, key):
-    look = (LOOK, "pink") if any(s[3] for s in key[0]) else LOOK         # the outlined cubes were orange before
-    return os.path.join(folder, hashlib.sha1(repr((key, SIZE, SAMPLES, look)).encode()).hexdigest()[:16] + ".png")
+    return os.path.join(folder, hashlib.sha1(repr((key, view(key)[1], SAMPLES, LOOK)).encode()).hexdigest()[:16] + ".png")
 
 
 @functools.lru_cache(48)
@@ -47,15 +54,25 @@ def shade(px):
     return m.filter(ImageFilter.GaussianBlur(px * 0.03))
 
 
-def shadow(im, ox, oy, s):
+def on_table(faces=(), far=0.0):
+    """How dark the shadow under the cube is, 0 to 1: it fades away while the bottom face comes out, for that face floats where the
+    table would be. (Until 2026-12-27 it went at once, and flashed for one frame between two sets of floating faces.)"""
+    return round(max(0.0, 1 - far / 1.6), 3) if "bottom" in faces else 1.0
+
+
+def shadow(im, ox, oy, s, dark=1.0):
+    if not dark:
+        return
     px = round(VIEW * math.sqrt(1.5) * s)
     m = shade(px)
+    if dark < 1:
+        m = m.point(lambda a: round(a * dark))
     im.paste((70, 68, 64), (round(ox - px / 2), round(oy + 0.42 * px - m.height / 2)), m)
 
 
 def paste(folder, im, ox, oy, s, key):
-    shadow(im, ox, oy, s)
-    px = round(VIEW * math.sqrt(1.5) * s)
+    shadow(im, ox, oy, s, on_table(*key[3]) if len(key) > 3 else 1.0)
+    px = round(view(key)[0] * math.sqrt(1.5) * s)
     c = loaded(file_of(folder, key), px)
     im.paste(c, (round(ox - px / 2), round(oy - px / 2)), c)
 
@@ -67,59 +84,155 @@ def cubes(pic, K):
             yield from cubes(p, K)
         return
     sc, move, part = pic.args
-    yield K.cube_key(sc["state"], sc["colour"], move, part, sc["new"])
+    yield K.cube_key(sc["state"], sc["colour"], move, part, sc["new"], sc["faces"], sc["far"])
     if sc["goal"] and "shows" not in sc["goal"]:
-        yield K.cube_key(sc["goal"]["state"], sc["goal"]["colour"], new=sc["goal"].get("new", ()))
+        yield K.cube_key(sc["goal"]["state"], sc["goal"]["colour"], new=sc["goal"].get("new", ()),
+                         faces=sc["goal"].get("faces", ()), far=K.FAR)
 
 
-def scene(R, K, stickers, move):
-    """The cube in Blender; returns set_part(how far the turn is)."""
-    import bpy
-    bpy.context.preferences.edit.use_global_undo = False
-    R.setup(VIEW, SIZE, SIZE)
-    r = bpy.context.scene.render
-    r.threads_mode, r.threads, r.use_persistent_data = "FIXED", 1, True
-    c = bpy.context.scene.cycles           # half the time of Blender's own settings, and no difference to see
-    c.samples, c.max_bounces, c.diffuse_bounces, c.glossy_bounces = SAMPLES, 2, 2, 2
-    c.denoising_quality, c.denoising_prefilter = "FAST", "FAST"
-    ax, layers, quarters = K.turn_of(move) if move else (0, (), 0)
-    if os.environ.get("CUBE_GPU") == "1":
-        c.device = graphics_card()
-    turning = bpy.data.objects.new("turning", None)
-    bpy.context.collection.objects.link(turning)
-    body = R.material("body", R.BODY, 0.3, 0.15)
-    paint = {c: R.material(c, h, 0.35 if c != "grey" else 0.5, 0.2) for c, h in R.PLASTIC.items()}
-    ring = R.material("ring", K.PINK, 0.5)
-    b = next(n for n in ring.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = R.linear(K.PINK), 0.5
-    for c in (-1, 0, 1):                   # a core for each layer, touching: no light shows through between them
-        lo, hi = [-1.4] * 3, [1.4] * 3
-        lo[ax], hi[ax] = max(c - 0.5, -1.4), min(c + 0.5, 1.4)
-        o = R.rounded(lo, hi, body, 0.001)
-        if c in layers:
-            o.parent = turning
-    for p in R.M.PIECES:
-        o = R.rounded([c - R.CUBIE for c in p], [c + R.CUBIE for c in p], body, 0.08)
-        if p[ax] in layers:
-            o.parent = turning
-    for p, n, colour, outlined in stickers:
-        made = [R.sticker(p, n, paint[colour or "grey"])]
-        if outlined:                       # a pink frame round the sticker, standing out a little
-            i = next(k for k in range(3) if n[k])
-            for half, top, mat in ((0.475, 0.500, ring), (0.402, 0.5005, body)):
-                lo, hi = [c - half for c in p], [c + half for c in p]
-                lo[i], hi[i] = sorted((p[i] + 0.44 * n[i], p[i] + top * n[i]))
-                if mat is ring:
-                    made.append(R.rounded(lo, hi, mat, 0.02))
-            made[0].location = R.turned([0.012 * k for k in n])
-        for o in made:
-            if p[ax] in layers:
-                o.parent = turning
-    axis = [0, 2, 1][ax]                   # Blender's name for the model's axis; its third one points the other way
+def strength(far, whole):
+    """How much of a floating piece shows, 0 to 1: it fades in on its way out. Right beside the cube it looked like a coloured bar
+    stuck to it (the 3x3 QA, 2026-12-27)."""
+    t = min(1.0, max(0.0, (far / whole - 0.15) / 0.35))
+    return round(t * t * (3 - 2 * t), 3)
 
-    def set_part(part):
-        turning.rotation_euler[axis] = quarters * math.pi / 2 * part * (-1 if ax == 2 else 1)
-    return set_part
+
+class Stage:
+    """The cube in Blender, made once: show(key) paints its pieces, turns its layer and puts the floating sides and the outlines
+    in their places. After tools/2x2/video/realistic.py."""
+
+    def __init__(self, K):
+        import bpy
+        sys.path.insert(0, os.path.join(HERE, ".."))
+        import cube3d as C
+        import nets
+        nets.load(C)
+        self.K, self.C, self.B, self.bpy = K, C, C.B, bpy
+        self.sc = C.B.scene(SAMPLES)
+        C.B.guide_view(self.sc, VIEW, SIZE, SIZE)
+        bpy.context.preferences.edit.use_global_undo = False
+        r, c = self.sc.render, self.sc.cycles
+        r.threads_mode, r.threads, r.use_persistent_data = "FIXED", int(os.environ.get("CUBE_THREADS", "1")), True
+        c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 4, 3, 2
+        c.denoising_quality, c.denoising_prefilter = "FAST", "FAST"
+        if os.environ.get("CUBE_GPU") == "1":
+            c.device = graphics_card()
+            c.denoising_use_gpu = True     # the noise removal on the card too: much faster, the look stays (Polaris, 2026-12-26)
+        self.ring, self.ink = self.plain("outline", K.PINK, 0.5), self.plain("ink", K.INK, 0)
+        self.turn4 = C.B.TURN.to_4x4()
+        self.pieces, self.plates, self.rings = {}, {}, {}
+        for p in C.PIECES:
+            self.pieces[p] = self.made(lambda: C.piece(p, {n: "grey" for n in K.M.normals(p)}))        # with its clear rings
+            for n in K.M.normals(p):
+                self.plates[p, n] = self.made(lambda: self.plate(p, n))
+                for out in (False, True):
+                    self.rings[p, n, out] = self.made(lambda: self.outline(p, n, out))
+        from mathutils import Matrix
+        self.core = self.made(lambda: C.B.solid("uv_sphere", "inside", Matrix.Identity(4), radius=C.LOOK["core"], segments=96, ring_count=48))
+
+    def plain(self, name, colour, glow):
+        m = self.bpy.data.materials.new(name)
+        m.use_nodes = True
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = self.B.linear(colour), 0.6
+        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = self.B.linear(colour), glow
+        return m
+
+    def made(self, make):
+        """The objects that this makes, each with its place."""
+        before = set(self.bpy.data.objects)
+        make()
+        self.bpy.context.view_layer.update()
+        return [(o, o.matrix_world.copy()) for o in self.bpy.data.objects if o not in before]
+
+    def plate(self, p, n):
+        """One of the nine parts of a floating side, close to the cube (cube3d.plate, with its dark back cut to this part)."""
+        from mathutils import Matrix
+        self.C.plate(n, {p: "grey"}, 1.5)
+        dark, i = self.bpy.context.object, self.B.axis_of(n)
+        lo, hi = [max(-1.45, k - 0.5) for k in p], [min(1.45, k + 0.5) for k in p]
+        at, size = [(a + b) / 2 for a, b in zip(lo, hi)], [b - a for a, b in zip(lo, hi)]
+        at[i], size[i] = n[i] * 1.63, 0.02
+        dark.matrix_world = self.turn4 @ Matrix.Translation(at) @ Matrix.Diagonal((*size, 1))
+
+    def outline(self, p, n, out):
+        """A pink frame along the edge of one side of a piece, standing out a little, with a thin dark line inside; the frames of
+        two sides meet at the edge. out: on the floating side, towards the cube."""
+        i, up = self.B.axis_of(n), -1 if out else 1
+        for a, b, high, mat in ((0.06, 0.115, 0.008, self.ink), (0.002, 0.1, 0.014, self.ring)):
+            loops = [[list(q) for q in self.K.G.tile(p, n, 0, inset)] for inset in (a, a, b, b)]
+            for loop, h in zip(loops, (-0.03, high, high, -0.03)):
+                for q in loop:
+                    q[i] = n[i] * (1.494 + up * h)
+            k = len(loops[0])
+            faces = [(r * k + j, r * k + (j + 1) % k, (r + 1) * k + (j + 1) % k, (r + 1) * k + j) for r in range(3) for j in range(k)]
+            me = self.bpy.data.meshes.new("outline")
+            me.from_pydata([self.B.turned(q) for loop in loops for q in loop], [], faces)
+            me.materials.append(mat)
+            self.bpy.context.collection.objects.link(self.bpy.data.objects.new("outline", me))
+
+    def show(self, key):
+        from mathutils import Matrix
+        K, B = self.K, self.B
+        stickers, move, part = key[:3]
+        faces = key[3] if len(key) > 3 else ((), 0)
+        ax, layers, quarters = K.turn_of(move) if move else (0, (), 0)
+        angle = quarters * math.pi / 2 * part
+        still = Matrix.Identity(4)
+        on_way = self.turn4 @ Matrix.Rotation(angle, 4, [int(k == ax) for k in range(3)]) @ self.turn4.inverted()
+        self.front, self.behind = {o for o, _ in self.core}, {}         # behind: the floating pieces by (how far out, how strong)
+        for p, things in self.pieces.items():
+            for o, at in things:
+                o.matrix_world = (on_way if p[ax] in layers else still) @ at
+                self.front.add(o)
+        for p, n, colour, outlined in stickers:
+            turn = on_way if p[ax] in layers else still
+            paint = self.C.material(colour or "grey")
+            body = next(o for o, _ in self.pieces[p] if o.name.startswith("piece"))
+            body.data.materials[self.slot(p, n)] = paint
+            m = K.spin(n, ax, angle if p[ax] in layers else 0)
+            far = K.float_out(m, *faces)
+            away = Matrix.Translation(B.turned([far * k for k in m]))
+            next(o for o, _ in self.plates[p, n] if o.name.startswith("plate")).data.materials[0] = paint
+            for o, at in self.rings[p, n, False] if outlined else ():
+                o.matrix_world = turn @ at
+                self.front.add(o)
+            strong = strength(far, K.FAR)
+            for o, at in self.plates[p, n] + (self.rings[p, n, True] if outlined else []) if strong else ():
+                o.matrix_world = away @ turn @ at
+                self.behind.setdefault((round(far, 3) if strong < 1 else K.FAR, strong), set()).add(o)
+        wide, px = view(key)
+        self.sc.camera.data.ortho_scale, self.sc.render.resolution_x, self.sc.render.resolution_y = wide, px, px
+
+    @functools.lru_cache(None)
+    def slot(self, p, n):
+        """Which of the piece's colours is on its side n (the order of cube3d.piece)."""
+        base, _ = self.C.KINDS[sum(map(abs, p))]
+        m = self.C.spin(base, p)
+        return next(k for k, i in enumerate(i for i in range(3) if base[i]) if tuple(int(x) for x in m[:, i]) == tuple(n))
+
+    def picture(self, shown, path):
+        for o in self.bpy.data.objects:
+            if o.type == "MESH":
+                o.hide_render = o not in shown
+        self.sc.render.filepath = path
+        self.bpy.ops.render.render(write_still=True)
+        with Image.open(path) as im:
+            return im.convert("RGBA")
+
+    def draw(self, key, path):
+        """The floating sides are drawn without the cube, and the cube over them, as in the guide: else they lie in its shadow."""
+        self.show(key)
+        part = path[:-4] + f".{os.getpid()}.part.png"
+        im, back = self.picture(self.front, part), None
+        for (_, strong), some in sorted(self.behind.items(), key=lambda x: x[0], reverse=True):       # the farthest first
+            one = self.picture(some, part)
+            if strong < 1:
+                one.putalpha(one.getchannel("A").point(lambda a: round(a * strong)))
+            back = Image.alpha_composite(back, one) if back else one
+        im = Image.alpha_composite(back, im) if back else im
+        im.save(part)
+        os.replace(part, path)
 
 
 def graphics_card():
@@ -140,34 +253,11 @@ def graphics_card():
     sys.exit("no NVIDIA card that Blender can use")
 
 
-def draw(path):
-    import bpy
-    r = bpy.context.scene.render
-    r.filepath = path[:-4] + f".{os.getpid()}.part.png"
-    bpy.ops.render.render(write_still=True)
-    os.replace(r.filepath, path)
-
-
-def blender():
-    """The guide's Blender cube (it reads the command line when imported)."""
-    keep, sys.argv = sys.argv, ["real3d_guide.py"]
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    import real3d_guide as R
-    sys.argv = keep
-    return R
-
-
 def draw_all(folder, keys, K):
-    R, groups, done = blender(), {}, 0
-    for key in keys:
-        groups.setdefault(key[:2], []).append(key)
-    for (stickers, move), some in groups.items():
-        set_part = scene(R, K, stickers, move)
-        for key in some:
-            set_part(key[2])
-            draw(file_of(folder, key))
-            done += 1
-            print(f"cube {done} of {len(keys)}", flush=True)
+    stage = Stage(K)
+    for done, key in enumerate(sorted(keys, key=repr), 1):
+        stage.draw(key, file_of(folder, key))
+        print(f"cube {done} of {len(keys)}", flush=True)
 
 
 def main():

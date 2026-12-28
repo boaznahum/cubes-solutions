@@ -48,8 +48,10 @@ apps/                       web pages that do something with a guide
   HOW-TO-MAKE-AN-APP.md     the common page for all apps: sessions, features, rules, what the issues taught (tools/app-page-check.py: is it complete?)
   PROMPT-beginner-3x3-app.md  how the 3x3 app began (history; a new app: the skill new-app)
   PROMPT-beginner-3x3-simple-rules.md  for the same session: the simple rules (2026-12-25)
+  2x2/                      reads a 2x2 from six photos and guides to the solved cube (see its README)
   beginner-3x3/             reads a 3x3 from six photos and guides to the solved cube (see its README)
   bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through all steps, from a full scramble (see its README)
+  skewb/                    reads a Skewb from six photos and guides to the solved one (see its README)
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)
@@ -88,7 +90,7 @@ To check that everything still holds:
 cd guides/star-square-1 && python3 model.py && python3 figures.py
 cd guides/3x3-octahedron && python3 model.py && python3 figures.py
 cd guides/centre-orientation && python3 model.py && python3 figures.py
-cd guides/polaris-cube && python3 model.py && python3 figures.py
+cd guides/polaris-cube && python3 model.py && python3 figures.py     # flat drawings and photos; the others: tools/polaris-cube/real3d_guide.py
 cd guides/void-cube && python3 model.py && python3 figures.py
 cd guides/beginner-3x3 && python3 model.py && python3 figures.py
 cd guides/2x2 && python3 model.py && python3 ../../tools/2x2/real3d_guide.py   # not figures.py: it puts the drawn cubes back
@@ -111,7 +113,7 @@ cd guides/mefferts-pocket-cube && python3 model.py && python3 figures.py   # mod
   - Void Cube: the parity case (two corners swapped) and the middle-layer re-solve.
   - Void Cube Pyraminx: each step 1 case and both step 2 sequences.
   To publish: show Boaz one guide at a time, then copy only that guide's folder from the branch onto `main` (the branch also holds work already on `main`). The 5x5 rules from its review (one big before picture with the moves above it on a sheet, swaps between faces round the outside, every 3-cycle arrow bowed outward, a swap as one two-headed arrow) may apply here too.
-- **Polaris Cube:** the stars and leaves steps are on the page and Boaz is reviewing them; the corners step is not written. The full state is in [`guides/polaris-cube/README.md`](guides/polaris-cube/README.md), section "Where we are". Read it before continuing.
+- **Polaris Cube:** all three steps are on the page, with realistic pictures and both cheat sheets. The full state is in [`guides/polaris-cube/README.md`](guides/polaris-cube/README.md), section "Where we are". Read it before continuing.
 
 ## Sources
 

@@ -16,10 +16,10 @@ sys.dont_write_bytecode = True
 import figures as F                                                                                   # noqa: E402
 import model as M                                                                                     # noqa: E402
 
-V = "1227b"
+V = "1227h"
 OUT = os.path.join(ROOT, "img", "bw")
 pos, proj = F.pos, F.proj
-TINT = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e9e9e9", (1, 0, 0): "#dcdcdc", (-1, 0, 0): "#eee", (0, -1, 0): "#eee"}
+TINT = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e9e9e9", (1, 0, 0): "#dcdcdc", (-1, 0, 0): "#eee", (0, 0, -1): "#eee", (0, -1, 0): "#eee"}
 S = 50                                                  # half the cube's edge
 widths = {}
 
@@ -65,72 +65,53 @@ def letter(st, p, n):
     return M.col(st, p, n)[0].upper()
 
 
-def cube(name, label, st, show, thick, to=None, shadows=(), arrow=None):
-    """show: corners with their letters. thick: corners with a thick outline. to: the corner's place, an empty thick box."""
+def cube(name, label, st, show, thick, to=None, shadows=(), arrow=None, good=(), seq=None):
+    """show: corners with their letters. thick: corners with a thick outline. to: the corner's place, an empty thick box.
+    good: corners in their places, a tick on top. seq: arrows on top for where it takes the corners; two that change places get one arrow."""
     f = Pic()
     faces = [(F.HIDDEN[k], F.SHADOW_D, k) for k in shadows] + [(n, 0, None) for n in F.VIEW]
     mid = lambda p, n, d: tuple(.5 * p[i] + (.5 + d) * n[i] for i in range(3))
+    hole = lambda n, d: [tuple((1 + d) * n[i] + .16 * (a * u[i] + b * v[i]) for i in range(3)) for u, v in [F.axes(n)] for a, b in ((-1, 0), (0, -1), (1, 0), (0, 1))]
     at = lambda q: [proj(v, 0, 0, S) for v in q]
     for n, d, word in faces:
+        f.poly(at(hole(n, d)), "#555", "none", 0)
         for p in F.CORNERS:
             if F.on(p, n):
-                f.poly(at(F.quad(mid(p, n, d), *F.axes(n), .5)), "#fff" if p in show or p == to else TINT[n])
+                f.poly(at(F.tile(p, n, d)), "#fff" if p in show or p == to else TINT[n])
         f.poly(at(F.quad(tuple((1 + d) * k for k in n), *F.axes(n), 1)), "none", "#000", 2)
         if word:
             x, y = proj(tuple((1 + d) * k for k in n), 0, 0, S)
-            dx, dy = {"left": (.45, 1.45), "bottom": (1.15, .85)}[word]
+            dx, dy = {"left": (.45, 1.45), "back": (-.45, 1.45), "bottom": (1.15, .85)}[word]
             f.text(x + dx * S, y + dy * S, word, 15, False)
             f.see((x + dx * S, y + dy * S + 9))
     for n, d, _ in faces:
         for p in F.CORNERS:
             if F.on(p, n):
                 if p in thick or p == to:
-                    f.poly(at(F.quad(mid(p, n, d), *F.axes(n), .47)), "none", "#000", 5.5)
-                if p in show:
+                    f.poly(at(F.tile(p, n, d, .03)), "none", "#000", 5.5)
+                if p in show and not (n == (0, 1, 0) and (p in good or seq)):       # there the tick or the arrow is
                     f.text(*proj(mid(p, n, d), 0, 0, S), letter(st, p, n), 27)
+    for p in good:
+        x, y = proj((.5 * p[0], 1, .5 * p[2]), 0, 0, S)
+        f.p.append(f'<path d="M{x - 13:.1f},{y:.1f} l9,8 l17,-17" fill="none" stroke="#000" stroke-width="6"/>')
+    if seq:
+        end = M.run(seq)
+        go = [(end[b][0], b) for b in map(pos, M.TOP) if end[b][0] != b]
+        up = lambda x, z: proj((x, 1, z), 0, 0, S)
+        if len(go) == 2:                                    # one arrow with two heads: two halves from the middle
+            for a, b in go:
+                f.arrow(up(.28 * (a[0] + b[0]), .28 * (a[2] + b[2])), up(*((.56 if a[i] == b[i] else .78) * b[i] for i in (0, 2))), 0)
+        else:
+            for a, b in go:
+                mx, mz = .28 * (a[0] + b[0]) / 2, .28 * (a[2] + b[2]) / 2          # the short ones a little outwards
+                k = lambda t: up((a[0] + t * (b[0] - a[0])) / 2 + mx, (a[2] + t * (b[2] - a[2])) / 2 + mz)
+                f.arrow(k(-.1), k(1.1), 0)
     x, y = -S * F.C30 - 12, 1.75 * S
     f.text(x, y, "front", 15, False)
     f.see((x - 20, y + 8))
     if arrow:
         a, b, bow = arrow
         f.arrow(proj(a, 0, 0, S), proj(b, 0, 0, S), bow)
-    f.save(name, label)
-
-
-def top(name, label, st, good, seq=None):
-    """From above, with the two rows of the sides folded out. seq: draw where it takes the corners."""
-    f, c, g = Pic(), 56, 26
-    for p in [q for q in F.CORNERS if q[1] == 1]:
-        x, y = p[0] * c / 2, p[2] * c / 2
-        rect = lambda a, b, w, h, fill, line="#888", k=1.2: f.poly(
-            [(a - w / 2, b - h / 2), (a + w / 2, b - h / 2), (a + w / 2, b + h / 2), (a - w / 2, b + h / 2)], fill, line, k)
-        rect(x, y, c, c, "#fff" if p in good else TINT[(0, 1, 0)])
-        for n in ((p[0], 0, 0), (0, 0, p[2])):
-            for k, q in enumerate((p, (p[0], -1, p[2]))):
-                r = c / 2 + g / 2 + k * g
-                a, b = x + n[0] * r, y + n[2] * r
-                rect(a, b, g if n[0] else c, g if n[2] else c, "#fff")
-                f.text(a, b, letter(st, q, n), 18, k == 0)
-        if p in good:
-            f.p.append(f'<path d="M{x - 13},{y + 1} l9,10 l17,-21" fill="none" stroke="#000" stroke-width="6"/>')
-        elif not seq:
-            f.text(x, y, letter(st, p, (0, 1, 0)), 22)
-    f.poly([(-c, -c), (c, -c), (c, c), (-c, c)], "none", "#000", 4)
-    if seq:
-        end = M.run(seq)
-        for b in [pos(k) for k in M.TOP]:
-            a = end[b][0]
-            if a != b:
-                (x0, y0), (x1, y1) = ((q[0] * c * .5, q[2] * c * .5) for q in (a, b))
-                long = a[0] != b[0] and a[2] != b[2]
-                k = 0 if long else .16 * c              # the short ones a little outwards
-                ox, oy = (0, k * a[2]) if a[2] == b[2] else (k * a[0], 0)
-                t = math.atan2(y1 - y0, x1 - x0)
-                i, o = -7 * math.cos(t), -7 * math.sin(t)
-                side = (x1 - x0) * (-28 - (y0 + y1) / 2) - (y1 - y0) * (-28 - (x0 + x1) / 2)      # the long one bows away from the corner that stays
-                f.arrow((x0 + ox + i, y0 + oy + o), (x1 + ox - i, y1 + oy - o), (.16 if side < 0 else -.16) if long else 0)
-    f.text(0, c + 2 * g + 14, "front", 15, False)
-    f.see((0, c + 2 * g + 21))
     f.save(name, label)
 
 
@@ -159,9 +140,13 @@ def pictures():
     for name, seq in (("cycle-once", once), ("cycle-twice", twice)):
         st = M.run(M.inverse(seq), F.PLACES_GOAL)
         assert F.right(st) == {"UFR"} and len(F.right(M.run(seq, st))) == 4
-        top(name, "From above: the front right corner is in its place; arrows show where the other three go", st, [place], seq)
-    flat = F.pick(lambda s: len(F.up(s)) == 4 and F.right(s) == {"UFR", "UBL"})
-    top("across", "From above: two corners in their places, across from each other", flat, [place, pos("UBL")])
+        cube(name, "The front right corner is in its place; arrows show where the other three go", st, set(F.CORNERS), (), shadows=F.BEHIND, good=[place], seq=seq)
+    for name, seq, start, words, shadows in (("parity", M.SWAP_LEFT, F.PLACES_GOAL, "the two at the right are in their places; the two at the left", F.BEHIND),
+                                             ("swap", M.SWAP_FRONT, M.SOLVED, "the two at the back are in their places; the two in front", F.BEHIND)):
+        st = M.run(M.inverse(seq), start)
+        good = [pos(k) for k in M.TOP if k in F.right(st)]
+        assert len(good) == 2 and len(F.right(M.run(seq, st))) == 4
+        cube(name, words[0].upper() + words[1:] + " change places", st, set(F.CORNERS), (), shadows=shadows, good=good, seq=seq)
     for name, n, seq in (("twist-right", (1, 0, 0), M.TWIST), ("twist-front", (0, 0, 1), f"{M.TWIST} {M.TWIST}")):
         st = M.run(M.inverse(seq))
         assert F.mark(st, place, "yellow")[1] == n
@@ -181,10 +166,14 @@ STYLE = """<style>
   .bw figure .mv code { font-weight: 700; font-size: .95rem; }
   .bw img { display: block; width: calc(var(--w) * var(--u)); max-width: 100%; height: auto; margin: 4px auto 0; background: #fff; }
   .bw .key { display: inline-block; box-sizing: border-box; width: .8em; height: .8em; border: 2px solid currentColor; vertical-align: -.05em; }
+  @media (min-width: 700px), print { .bw .duo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 5mm; } }
   @media (max-width: 500px) { .bw .row { display: grid; grid-template-columns: 1fr 1fr; } .bw { --u: .85px; } }
+  @media (max-width: 350px) { .bw figure .mv code { white-space: normal; } }
   @media print {
     .bw { color: #000; --u: .185mm; }
-    .bw .row { display: flex; } .bw .row.five { --u: .15mm; gap: 1mm; flex-wrap: nowrap; }
+    .bw .duo { --u: .15mm; }
+    .bw .row { display: flex; } .bw .row.five { --u: .126mm; gap: .5mm; flex-wrap: nowrap; justify-content: space-between; }
+    .bw .row.five figure p { font-size: 7.6pt; } .bw .row.five .mv code { font-size: 8.4pt; }
     body.cheat .bw h1 { font-size: 12.5pt; margin: 0 0 1mm; }
     .bw > p, .bw .say { font-size: 8.8pt; line-height: 1.28; } .bw > p { margin: 0 0 1mm; }
     .bw section { margin-top: 1.8mm; padding-top: .6mm; border-top-width: 1pt; }
@@ -232,18 +221,24 @@ def page():
 {fig("corner-stuck", "On top, wrong: take it down", M.TAKE_DOWN, "On top, wrong: take it down. " + M.TAKE_DOWN)}</div>
   </section>
   <section>
-    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> Turn <code>U</code> until exactly one is in its place, then <code>y</code> until it is at the top front right. Never exactly one: the sequence once from any side, and turn <code>U</code> again. All four: step 3.</p>
+    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> <code>U</code> until one is in its place, <code>y</code> until it is at the top front right; from here don't turn the whole cube. <strong>Count the other three.</strong> All: step 3. None: once or twice. Only one, any of them (parity): that sequence, then count the three again: all or none.</p>
     <div class="row five">{fig("in-place", "In its place:<br>R B, R B", "", "In its place, although turned: red and blue on both corners")}
 {fig("not-in-place", "Not in its place:<br>R G, R B", "", "Not in its place: red and green above red and blue")}
-{fig("cycle-once", "Exactly one:<br>this way round, once", two, "One corner in its place, the others go anticlockwise. " + c)}
-{fig("cycle-twice", "The other way round:<br>twice", f"({two}) ×2", "The others go clockwise: the same sequence twice")}
-{fig("across", "Two across: once,<br>then exactly one comes", two, "Two in their places, across from each other. " + c)}</div>
+{fig("cycle-once", "None, this way<br>round: once", two, "None of the other three: they go anticlockwise. " + c)}
+{fig("cycle-twice", "None, the other way<br>round: twice", f"({two}) ×2", "The others go clockwise: the same sequence twice")}
+{fig("parity", "Only one: parity.<br>Then count again", f"{two} U2<br>{two} U'", "Only one of the other three is in its place: parity. The two at the left are swapped. " + M.SWAP_LEFT)}</div>
   </section>
+  <div class="duo">
   <section>
     <h2>3. Orient the yellow corners</h2><p class="say">Don't turn the whole cube. <code>U'</code> until a corner with yellow not on top is at the top front right. After it <code>U'</code> to the next one. The first layer looks broken until the last corner. At the end <code>U</code> until the sides match.</p>
     <div class="row">{fig("twist-right", "Yellow on the right: once", "(R' D' R D) ×2", "Yellow on the right. (R' D' R D) x2")}
 {fig("twist-front", "Yellow in front: twice", "(R' D' R D) ×2, twice", "Yellow in front. (R' D' R D) x2, twice")}</div>
   </section>
+  <section>
+    <h2>Advanced: swap two corners</h2><p class="say">If you like, in place of the sequences in step 2: <code>U</code> until two side by side are in their places, and hold them at the back. Never two side by side or all four: once, then <code>U</code> again.</p>
+    <div class="row" style="display:flex">{fig("swap", "The two in front change places", M.SWAP_FRONT, "Two in their places at the back, the two in front change places. " + M.SWAP_FRONT)}</div>
+  </section>
+  </div>
 </main>
 <script src="../assets/zoom.js" defer></script>
 </body>

@@ -4,7 +4,8 @@ will never leave scripts behind").
 
 Lists the script files (.py .js .mjs .cjs .ts .sh) in Claude's scratch folders (any `scratchpad`
 folder under /tmp/claude-* or the system temp folder's claude-*) that have no identical copy
-committed in this repository. Every script written for the work belongs in `tools/<guide>/`
+committed in this repository, on this branch or on any pushed one (a QA has the App's branch checked
+out in its scratch folder). Every script written for the work belongs in `tools/<guide>/`
 (shared ones in `tools/`), committed and pushed; see HOW-TO-MAKE-A-GUIDE.md.
 
 By hand:   python3 tools/scratch-scripts-check.py      (exit 1 and the list if any is left)
@@ -21,7 +22,7 @@ import sys
 import tempfile
 
 EXTS = (".py", ".js", ".mjs", ".cjs", ".ts", ".sh")
-SKIP_DIRS = {"__pycache__", "node_modules", ".git"}
+SKIP_DIRS = {"__pycache__", "node_modules", "site-packages", ".git"}
 
 
 def repo_root():
@@ -33,10 +34,17 @@ def repo_root():
         return None
 
 
-def committed_blobs(root):
-    out = subprocess.run(["git", "-C", root, "ls-tree", "-r", "HEAD"],
+def committed_blobs(root, ref="HEAD"):
+    out = subprocess.run(["git", "-C", root, "ls-tree", "-r", ref],
                          capture_output=True, text=True, check=True).stdout
     return {line.split()[2] for line in out.splitlines() if line.split()[1] == "blob"}
+
+
+def pushed_blobs(root, wanted):
+    """Those of the wanted blobs that are in some commit of a pushed branch, as far as it is fetched here."""
+    out = subprocess.run(["git", "-C", root, "rev-list", "--objects", "--remotes=origin"],
+                         capture_output=True, text=True, check=True, timeout=20).stdout
+    return wanted & {line.split(" ", 1)[0] for line in out.splitlines()}
 
 
 def blob_sha(path):
@@ -74,6 +82,12 @@ def main():
     except Exception:
         return 0
     left = [p for p in scratch_scripts() if blob_sha(p) not in blobs]
+    if left:
+        try:
+            pushed = pushed_blobs(root, {blob_sha(p) for p in left})
+        except Exception:
+            pushed = set()
+        left = [p for p in left if blob_sha(p) not in pushed]
     if not left:
         if not as_hook:
             print("ok: no script left in the scratch folders")

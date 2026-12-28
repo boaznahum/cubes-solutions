@@ -1,0 +1,29 @@
+TITLE
+How to solve the 3x3 cube: step 6, turn the yellow corners
+
+DESCRIPTION
+The last step: turn the yellow corners until the cube is solved. One rule, and one short sequence.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#twist
+
+Chapters
+0:00 Step 6: turn the yellow corners
+0:21 One rule
+0:42 Yellow in front
+1:25 The next corner
+1:50 The last turn
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white cross
+Video 3: step 2, the white corners
+Video 4: step 3, the second layer
+Video 5: step 4, the yellow cross
+Video 6: step 5, the yellow corners in place
+
+#cube #3x3cube #beginner
+
+TAGS
+3x3 cube, how to solve a cube, cube solving, beginner method, layer by layer, cube tutorial, white cross, yellow cross, cube for beginners, puzzle tutorial

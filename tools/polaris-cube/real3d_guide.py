@@ -1,0 +1,333 @@
+"""The Polaris guide's drawings with the realistic cube (real3d.py), #120.
+
+guides/polaris-cube/figures.py composes every picture; this only swaps render.draw, which draws one cube: the same
+state, view and size, but by Blender. The arrows, labels, floating faces and colour samples stay where figures.py puts
+them. Grey surfaces, the pale half and the orange outline are made as render.py makes them.
+
+    pip install bpy shapely pillow numpy scipy                    # Blender as a Python package
+    python3 -B tools/polaris-cube/real3d_guide.py                 # all, into guides/polaris-cube/img/
+    python3 -B tools/polaris-cube/real3d_guide.py --out DIR [name.webp ...]    # into DIR, only these pictures
+    python3 -B tools/polaris-cube/real3d_guide.py --count [name.webp ...]      # how many single drawings; draws nothing
+    python3 -B tools/polaris-cube/real3d_guide.py --bw            # the black-and-white sheet's, into img/bw/: seconds each
+    --samples N (32); --store DIR: finished single drawings, nothing in it is drawn twice; --share 1/2: draws only half
+    of them into the store, to run two programs together, then once without it.
+"""
+import hashlib
+import math
+import os
+import shutil
+import sys
+import tempfile
+import time
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+from scipy.ndimage import binary_dilation, distance_transform_edt, label
+
+ARGS = sys.argv[1:]
+
+
+def option(name, default=None):
+    if name not in ARGS:
+        return default
+    i = ARGS.index(name)
+    ARGS.pop(i)
+    return ARGS.pop(i)
+
+
+OUT, SAMPLES, SHARE = option("--out"), int(option("--samples", 32)), option("--share")
+STORE = option("--store", os.path.join(tempfile.gettempdir(), "polaris-real"))
+COUNT, BW = "--count" in ARGS, "--bw" in ARGS
+NAMES = [a for a in ARGS if a not in ("--count", "--bw")]
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import real3d as R  # noqa: E402  (it puts guides/polaris-cube on the path)
+import figures as G  # noqa: E402
+import render as FLAT  # noqa: E402
+from model import AXIS, corner  # noqa: E402
+
+LOOK = hashlib.sha1(open(R.__file__, "rb").read()).hexdigest()[:8]          # a change of real3d.py: everything anew
+SS = 2                                                      # drawn at twice the size, as render.py does
+PINK, WHITE, ORANGE, DEEP = (194, 37, 92), (255, 255, 255), (240, 120, 0), (214, 78, 0)
+PIECES = list(R.OUTLINES)
+SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
+PICTURES = {"turn.webp": "turn_render", "s1-order.webp": "step1_order",
+            "s1-ready.webp": "step1_ready", "s1-turn.webp": "turn_and_twist", "s1-twist.webp": "turn_and_twist", "s2-goal.webp": "step2_pictures",
+            "s2-three.webp": "step2_pictures", "s2-corner-1.webp": "step2_pictures", "s2-corner-2.webp": "step2_pictures",
+            "s2-moves.webp": "step2_moves", "s2-cycle.webp": "step2_moves",
+            "s3-elevator.webp": "step3_pictures", "s3-round.webp": "step3_round", "s1-goal.webp": "step1_goal", "s3-goal.webp": "step3_goal",
+            **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "short", "round")}}
+BW_PICTURES = {n: PICTURES[n] for n in PICTURES if n.startswith("sheet-")} | {"s1-order.webp": "step1_order"}
+BLACK, LIGHT, INSIDE = (22, 22, 20), (222, 220, 214), (170, 168, 162)
+LETTER = {rgb: n for rgb, n in zip((R.COLOUR[f] for f in "UDFBRL"), "ORYWGB")}
+
+
+def grey_pieces(only):
+    """The pieces that render.draw(only=...) shows grey."""
+    if only is None:
+        return ()
+    stars = [AXIS[c[5:]] for c in only if isinstance(c, str) and c.startswith("star ")]      # "star F": that one alone
+    only = [c for c in only if not (isinstance(c, str) and c.startswith("star "))]
+    keep = FLAT.leaf_keys(only)
+    names = [corner(c) for c in only if isinstance(c, str) and c not in ("stars", "corners")]
+    return tuple(q for q in PIECES if not (q[0] == "star" and ("stars" in only or q[1] in stars)
+                                           or q[0] == "corner" and ("corners" in only or q[1] in names)
+                                           or q[0] == "leaf" and q[1:] in keep))
+
+
+def numbers(path, **view):
+    """Draws every side of every piece in a flat colour of its own; -> an array of side numbers (0: nothing, 255: the
+    skirts, plates and the dark inside)."""
+    import bpy
+    scene, old = bpy.context.scene, []
+
+    def flat(n):
+        m = bpy.data.materials.get(f"number {n}")
+        if not m:
+            m = bpy.data.materials.new(f"number {n}")
+            m.use_nodes = True
+            t = m.node_tree
+            t.nodes.clear()
+            e, o = t.nodes.new("ShaderNodeEmission"), t.nodes.new("ShaderNodeOutputMaterial")
+            e.inputs["Color"].default_value = (n / 255, n / 255, n / 255, 1)
+            t.links.new(e.outputs[0], o.inputs["Surface"])
+        return m
+    for o in scene.objects:
+        if o.type == "MESH":
+            q = next((q for q in PIECES if R.build.pieces[q] == o), None)
+            for i in range(len(o.data.materials)):
+                old.append((o, i, o.data.materials[i]))
+                o.data.materials[i] = flat(SIDES.index((q, i)) + 1 if q else 255)
+    try:
+        R.render(path, raw=True, **view)
+    finally:
+        for o, i, m in old:
+            o.data.materials[i] = m
+    a = np.array(Image.open(path).convert("RGBA"))
+    return np.where(a[..., 3] > 127, a[..., 0], 0)
+
+
+def shot(state, turning, grey, pale, view, px, scale):
+    """One Blender picture and its side numbers, from the store or drawn now."""
+    key = repr((sorted(map(repr, state.items())), turning, grey, pale, sorted(view.items()), px, scale, SAMPLES, LOOK))
+    path = os.path.join(STORE, hashlib.sha1(key.encode()).hexdigest()[:16])
+    shot.asked[path] = None
+    if COUNT:
+        return Image.new("RGBA", (px, px), (128, 128, 128, 255)), None
+    if not os.path.exists(path + ".npy"):
+        if SHARE:
+            i, n = map(int, SHARE.split("/"))
+            if (len(shot.asked) - 1) % n != i - 1:
+                return Image.new("RGBA", (px, px), (128, 128, 128, 255)), None
+        t0 = time.time()
+        os.makedirs(STORE, exist_ok=True)
+        if not hasattr(R.build, "pieces"):
+            R.build()
+            print(f"cube built in {time.time() - t0:.0f} s", flush=True)
+            t0 = time.time()
+        R.paint(state, grey, pale)
+        R.pose(view["twist"], (turning[0], -turning[1]) if turning else None)
+        where = {k: v for k, v in view.items() if k != "twist"}
+        R.render(path + ".png", px=px, samples=SAMPLES, scale=scale, **where)
+        np.save(path + ".part.npy", numbers(path + ".id.png", px=px, scale=scale, **where))
+        os.replace(path + ".part.npy", path + ".npy")
+        print(f"drawn in {time.time() - t0:.0f} s", flush=True)
+    return Image.open(path + ".png").convert("RGBA"), np.load(path + ".npy").astype(int)
+
+
+shot.asked = {}
+
+
+def lined(state, turning, grey, view, px, scale, mirrored):
+    """The black-and-white picture, from the side numbers alone: a black line round every side, white with its colour's
+    letter for a piece that matters, light grey for one that doesn't. mirrored: the letters are written the other way
+    round, for a floating face, which figures.py mirrors."""
+    path = os.path.join(STORE, "bw" + hashlib.sha1(repr((turning, sorted(view.items()), px, scale, LOOK)).encode()).hexdigest()[:16])
+    if not os.path.exists(path + ".npy"):
+        os.makedirs(STORE, exist_ok=True)
+        if not hasattr(R.build, "pieces"):
+            R.build()
+        R.paint(state)
+        R.pose(view["twist"], (turning[0], -turning[1]) if turning else None)
+        ident = numbers(path + ".id.png", px=px, scale=scale, **{k: v for k, v in view.items() if k != "twist"})
+        np.save(path + ".npy", ident)
+    ident = np.load(path + ".npy").astype(int)
+    paint = np.zeros((256, 4), "uint8")
+    paint[255] = INSIDE + (255,)
+    for n, (q, _) in enumerate(SIDES):
+        paint[n + 1] = (LIGHT if q in grey else WHITE) + (255,)
+    a = paint[ident]
+    edge = np.zeros(ident.shape, bool)
+    edge[1:] |= ident[1:] != ident[:-1]
+    edge[:, 1:] |= ident[:, 1:] != ident[:, :-1]
+    a[grown(edge, 2)] = BLACK + (255,)
+    im = Image.fromarray(a, "RGBA")
+    for n, (q, i) in enumerate(SIDES):
+        mask = ident == n + 1
+        if q in grey or not mask.any():
+            continue
+        room = distance_transform_edt(np.pad(mask, 1))[1:-1, 1:-1]
+        y, x = np.unravel_index(int(room.argmax()), room.shape)
+        r = room[y, x]
+        if r < 13:                                           # no room for a letter
+            continue
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(min(64, r * 1.45)))
+        tile = Image.new("L", (160, 160))
+        ImageDraw.Draw(tile).text((80, 80), LETTER[tuple(R.piece_colours(state, q)[i])], fill=255, font=font, anchor="mm")
+        if mirrored:
+            tile = ImageOps.mirror(tile)
+        im.paste(Image.new("RGBA", tile.size, BLACK + (255,)), (int(x) - 80, int(y) - 80), tile)
+    return im, ident
+
+
+def grown(mask, r):
+    y, x = np.mgrid[-r:r + 1, -r:r + 1]
+    return binary_dilation(mask, x * x + y * y <= r * r)
+
+
+def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None, cube=False, size=640, axes=(),
+         turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), strong=False):
+    """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
+    axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", or "half" for the half click into the
+    turning position. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
+    state = state or R.START
+    yaw = (0.0 if at else -28.0) if yaw is None else yaw
+    pitch = (0.0 if at else 24.0) if pitch is None else pitch
+    zoom = zoom or (0.155 if axes else 0.27)
+    S = size * SS
+    u = max(1, S / 1400)                                     # lines grow with the picture
+    pale = tuple(q for q in PIECES if R.side(q, fade) < 0) if fade else ()
+    if twisting:
+        pale = tuple(q for q in PIECES if q[0] == "star" or q[1] != corner(twisting[0]))
+        view_twist = {R.cname(c): 60 + (twisting[1] if R.cname(c) == twisting[0] else 0) for c in R.CORNERS}
+    else:
+        view_twist = 0 if cube else 60
+    view = dict(front=front, top=top, yaw=yaw, pitch=pitch, at=at, twist=view_twist)
+    if BW and not COUNT:
+        im, ident = lined(state, turning, grey_pieces(only), view, S, 1 / zoom, cube and yaw == 0 and pitch == 0)
+    else:
+        im, ident = shot(state, turning, grey_pieces(only), pale, view, S, 1 / zoom)
+    cam = FLAT.camera(front, top, yaw, pitch, 0, at)
+
+    def project(v):
+        c = cam @ np.asarray(v, float)
+        return S / 2 + c[0] * S * zoom, S / 2 - c[1] * S * zoom
+    blank = ident is None                                    # --count, or another program's share
+    im, ident = im.copy(), np.zeros((S, S), int) if blank else ident
+
+    def lay(mask, ink):                                      # a line on the picture, with a soft edge
+        soft = Image.fromarray((mask * 255).astype("uint8"))
+        im.paste(Image.new("RGBA", im.size, ink + (255,)), (0, 0), soft)
+
+    turn = (turning[0], -turning[1]) if turning else None
+    place = R.matrices(view_twist, turn)
+    for ax in axes:                                          # the cut between the two halves
+        if not ax[1] or cube or twisting or bool(fade) == bool(turning):      # pale and caught in a turn: no line
+            continue
+        half = np.zeros(256, int)
+        for n, (q, _) in enumerate(SIDES):
+            half[n + 1] = 1 if R.side(q, ax[0]) > 0 else -1
+        h = half[ident]
+        a, b = grown(h > 0, round(4 * u)), grown(h < 0, round(4 * u))             # the pieces don't touch: where both are near
+        cut = a & b
+        lay(grown(cut, round(4 * u)), WHITE)
+        lay(grown(cut, round(u)), axis_ink(ax))
+    if outline:                                              # round the biggest visible part of each leaf's bigger side
+        mask = np.zeros(ident.shape, bool)
+        for c, f in FLAT.leaf_keys(outline):
+            n = max((i + 1 for i, (q, _) in enumerate(SIDES) if q == ("leaf", c, f)), key=lambda i: int((ident == i).sum()))
+            parts, k = label(ident == n)
+            if k:
+                mask |= parts == 1 + int(np.argmax(np.bincount(parts.ravel())[1:]))
+        lay(grown(mask, round((14 if strong else 9) * u)) & ~mask, WHITE)      # strong: seen also on a leaf, star and corner of one colour
+        lay(grown(mask, round((10 if strong else 6) * u)) & ~mask, BLACK if BW else DEEP if strong else ORANGE)
+    d = ImageDraw.Draw(im)
+
+    def stroke(pts, width, ink):
+        pts = [project(q) for q in pts]
+        d.line(pts, fill=WHITE + (255,), width=round((width + 8) * u), joint="curve")
+        d.line(pts, fill=ink + (255,), width=round(width * u), joint="curve")
+
+    def head(tip, back, width, ink):
+        (x, y), (bx, by) = project(tip), project(back)
+        n = (math.hypot(x - bx, y - by) or 1.0) / u
+        ux, uy = (x - bx) / n * width * 3.2, (y - by) / n * width * 3.2
+        d.polygon([(x + ux, y + uy), (x - ux * 0.3 - uy * 0.75, y - uy * 0.3 + ux * 0.75),
+                   (x - ux * 0.3 + uy * 0.75, y - uy * 0.3 - ux * 0.75)], fill=ink + (255,), outline=WHITE + (255,))
+    for ax in axes:                                          # which way it goes: a round arrow about the corner's axis,
+        p, ink = np.array(corner(ax[0]), float), axis_ink(ax)    # on the reader's side
+        k = p / math.sqrt(3)
+        to_eye = cam[2] - (cam[2] @ k) * k
+        to_eye /= np.linalg.norm(to_eye)
+        sign = -1 if ax[1] == "cw" else 1
+        if fade or turning or twisting:                      # what is going round now: nearly the whole way round
+            way, out, width = math.radians(250), 1.2, 12
+        else:                                                # a click that is done: as long as the way it went
+            way, out, width = math.radians(60 if ax[1] == "half" else 120), 1.02, 11
+        arc = [p * out + 0.5 * (math.cos(t) * to_eye + sign * math.sin(t) * np.cross(k, to_eye))
+               for t in np.linspace(-way / 2, way / 2 - 0.15, 40)]
+        if abs(cam[2] @ k) < 0.2:                            # seen from the side it is a line: only its near half
+            arc = [q for q in arc if (q - p * out) @ to_eye > 0.05]
+        if abs(cam[2] @ k) < 0.42:                           # and it lies across the corner, not in the air beside it
+            arc = [q - p * (out - ON_CORNER) for q in arc]
+            if abs(cam[2] @ k) >= 0.2:                       # a bent one is shorter: its tip stays off the leaves
+                arc = arc[2:-9]
+        stroke(arc, width, ink)
+        head(arc[-1], arc[-4], 9, ink)
+
+    draw.spots = {}                                          # the middle of each corner side that is seen
+    for n, (q, i) in enumerate(SIDES):
+        if q[0] == "corner" and (blank or (ident == n + 1).any()):
+            letter, pts = R.OUTLINES[q][i]
+            x, y = project(place[q] @ np.mean(pts, axis=0))
+            draw.spots[("corner", q[1], AXIS[letter])] = (x / SS, y / SS)
+        elif q[0] == "leaf":                                 # the middle of a leaf's bigger side
+            count = int((ident == n + 1).sum())
+            if count > draw.spots.get(q, (0, 0, -1))[2]:
+                x, y = project(place[q] @ np.mean(R.OUTLINES[q][i][1], axis=0))
+                draw.spots[q] = (x / SS, y / SS, count)
+    im = im.resize((size, size), Image.LANCZOS)
+    back = Image.new("RGBA", im.size, tuple(bg) + (255,))
+    back.alpha_composite(im)
+    return back.convert("RGB")
+
+
+ON_CORNER = 0.78           # how far out along the corner's axis an arrow seen from the side lies; 1 is the corner's tip
+
+
+def axis_ink(ax):
+    return tuple(ax[3]) if len(ax) > 3 else PINK
+
+
+def letters_for_swatches(im, colours, y, r=26, gap=34):
+    """figures.swatches in black and white: the two letters with a plus."""
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 52)
+    ImageDraw.Draw(im).text((im.width / 2, y), " + ".join(LETTER[tuple(c)] for c in colours), fill=BLACK + (255,), font=font, anchor="mm")
+    return im
+
+
+def main():
+    pictures = BW_PICTURES if BW else PICTURES
+    names = NAMES or list(pictures)
+    if BW:
+        arrow = G.round_arrow
+        G.INK, G.swatches = BLACK, letters_for_swatches
+        G.round_arrow = lambda *a, **k: arrow(*a, ink=BLACK, **k)
+    FLAT.draw = draw                                         # figures.py imports it when it draws
+    FLAT.COLOUR = dict(R.COLOUR)                             # the colour samples, as on the cube
+    G.OUT = tempfile.mkdtemp()                               # figures.py never writes into the guide itself
+    t0 = time.time()
+    for fn in dict.fromkeys(pictures[n] for n in names):
+        getattr(G, fn)()
+    print(f"{len(names)} pictures, {len(shot.asked)} single drawings, {time.time() - t0:.0f} s", flush=True)
+    to = OUT or os.path.join(G.HERE, "img", *(["bw"] if BW else []))
+    if not COUNT and not SHARE:
+        os.makedirs(to, exist_ok=True)
+        for n in names:
+            shutil.copy(os.path.join(G.OUT, n), os.path.join(to, n))
+            print("wrote", os.path.join(to, n))
+    shutil.rmtree(G.OUT)
+
+
+if __name__ == "__main__":
+    main()

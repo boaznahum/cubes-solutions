@@ -1,0 +1,7 @@
+// 2x2 app, entered by hand: is a square that was changed at "Is this your cube?" still changed after "Back" (#189)? Exit 1: it is lost, as in version 1.6.
+//   NODE_PATH=$(npm root -g) node tools/2x2/app_hand_back.cjs [live]
+const APP = require('path').join(__dirname, '../../apps/2x2');
+const { open } = require(APP + '/test/site.cjs');
+(async () => { const s = await open(process.argv[2] === 'live' ? 'live' : ''), { SIDES } = await import(APP + '/src/hand.js'), real = require(APP + '/test/hand_cube.cjs').real(), p = await s.page('', { viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true });
+  await p.click('#byHand'); for (const [n, x] of SIDES.entries()) { for (const [id] of x.cells) { await p.click(`#hand [data-key=colour${real[id]}]`); await p.click(`#hand .face [data-key=${id}]`); } if (n < 5) await p.click('#hand [data-do=on]'); } await p.click('#hand [data-do=on]');
+  const box = await p.locator('#checkCube').boundingBox(); await p.mouse.click(box.x + box.width * .5, box.y + box.height * .31); await p.waitForSelector('#palette:not([hidden])'); const h = await p.evaluate(() => location.hash); await p.locator('#palette [aria-pressed=false]').first().click(); const h2 = await p.evaluate(() => location.hash); await p.click('#no'); const say = await p.textContent('#hand .say'), good = h !== h2 && !/they fit/.test(say); console.log(`${good ? 'ok' : 'WRONG'}: changed ${h !== h2}, after Back: "${say}"`); await s.close(); process.exit(good ? 0 : 1); })();

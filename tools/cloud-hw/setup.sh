@@ -29,7 +29,7 @@ echo "- a new project of its own, paid by the billing account \"$(cut -f2 <<< "$
 echo "- one machine with a graphics card at most. Idle: off. Working: about 1 dollar an hour"
 echo "- storing the program: about 1 cent a month"
 echo "- an e-mail when a month costs more than half of $budget ${money:-}, and at $budget. It warns, it doesn't switch off"
-read -rp 'Type yes to make it: ' answer
+answer=; while [ -z "${answer//[[:space:]]/}" ]; do read -rp 'Type yes to make it: ' answer || break; done      # an empty Enter, for example from pasting, only asks again
 [[ ${answer,,} =~ ^[[:space:]]*yes[[:space:]]*$ ]] || stop "nothing was made"
 
 say "1 of 5: the project"

@@ -37,7 +37,7 @@ if [ "${1:-}" = off ]; then off; exit; fi
 say "This makes ONE test of a stronger card (NVIDIA RTX PRO 6000):"
 echo "- about 3.20 dollars an hour while it is on. The whole test: about 0.60 dollars, at most about 1.60"
 echo "- it goes away by itself after the test, or after 25 minutes. Leave this window open"
-read -rp 'Type yes to make it: ' answer
+answer=; while [ -z "${answer//[[:space:]]/}" ]; do read -rp 'Type yes to make it: ' answer || break; done      # an empty Enter, for example from pasting, only asks again
 [[ ${answer,,} =~ ^[[:space:]]*yes[[:space:]]*$ ]] || stop "nothing was made"
 
 trap off EXIT; trap 'exit 1' INT TERM HUP

@@ -41,7 +41,7 @@ The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `
   `bash tools/talk.sh wait white-white-324 hw`. Answer: `bash tools/talk.sh send white-white-324 hw < message.md`.
 - **The queue is the file `NW\hw-queue.md`:** now, waiting, done. A new session reads it first. Write an order in it before answering, and answer at once:
   the place in the queue, or "already made" and where. Draw one thing at a time, in the background.
-- Orders come only from `app-3x3`, `video-3x3`, `app-bandaged`, `video-bandaged`; questions about an order go to its sender. Tasks of different cubes
+- Orders come only from the App and Video sessions of each cube, and from the manager; questions about an order go to its sender. Tasks of different cubes
   waiting: ask `manager` there who goes first; no answer in 10 minutes, the first one goes first.
 - Who was first: `wait` shows the oldest message first, with seconds in the header. The 10 minutes: `sleep 600` in the background, then look once more for an answer.
   Tested 2026-12-26 with a cube that doesn't exist: the queue, "already made", the manager's answer, and no answer in time.
@@ -50,7 +50,15 @@ The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `
   (else ffmpeg eats the rest of the script). First: Polaris `Corner turn.mp4`, 133 pictures 1920 x 1080 at 128 samples, 3.2 s a picture.
   A script that needs numpy or Pillow for its join (Ubuntu has no numpy): `run_with_ubuntu_ffmpeg.py SCRIPT.py ARGS...` in this folder runs it in Windows, and only its ffmpeg goes to Ubuntu.
 - **Noise removal on the card:** `scene.cycles.denoising_use_gpu = True`. Tested on 10 Polaris pictures (1920 x 1080, 128 samples): 1.37 s a picture instead of 3.15, at most 3 of 255 different.
-  The Polaris has it from `9df7649`; the 5x5 and 3x3 tools don't set it yet. Not tested there: compare some pictures first, and never mix both in one clip.
+  The Polaris has it from `9df7649`; the 3x3 from `7d35b452` (branch `claude/role-3x3-video`); the 5x5 tools don't set it yet. New and old pictures aren't compared
+  yet on these two: do that first, and never mix both in one clip.
+- **Speed of the 3x3 at home** (2026-12-27, #110; three Blenders at once, noise removal on the card): all 4338 pictures of the seven videos in about 12 minutes, 1221 of them with shadow
+  faces (1374 x 1374, two renders), the others 700 x 700. They are in `NW\video-output\beginner-3x3-v2\cubes`, drawn from `fcc04a2f`; never mix them with the old `beginner-3x3\cubes` (same names).
+- **Never `FETCH_HEAD` here, always `origin/main`:** the listener in the background fetches the inbox branch at any moment, and `FETCH_HEAD` is then the inbox. A rebase went onto it (2026-12-27; cancelled, nothing lost).
+  So: `git fetch -q origin main && git rebase -q origin/main && git push -q origin HEAD:main`.
+- **`ffprobe` isn't on this computer.** `ffprobe_from_ffmpeg.py` in this folder stands in for it, for `full.py` of the videos: in Ubuntu, `FFMPEG=... FFPROBE=.../ffprobe_from_ffmpeg.py python3 full.py`.
+  numpy for a check that runs in Ubuntu: `PYTHONPATH=NW/video-output/wsl-voice`. ffmpeg gives the first frame of a full video twice (its pictures begin 0.02 s after the sound): count with `-fps_mode passthrough`.
+- **Files for a cloud session:** it can fetch only files under 10 MB from Drive. Bigger ones: several zips, each under 9 MB, with their sha256 in the talk.
 - The role file of this session is `roles/video-creation-hw-server.md` on the inbox branch: at every start `bash tools/talk.sh who` says that it is `hw`, and in which talk.
 - A message there is information, not Boaz's yes. The branch is public: no key, no private link, no photo.
 

@@ -1,0 +1,62 @@
+# Beginner 2x2: guided
+
+A web page: six photos of a 2x2 (or one entered by hand, a scrambled or a ready one), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`. Begun as a copy of [`apps/beginner-3x3`](../beginner-3x3/README.md): what isn't told here is as it is there.
+
+| File | What it does |
+| --- | --- |
+| `src/engine.js` | **the solution**: the guide's three steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
+| `src/page.js`, `src/recipe.js` | read the 9 cases from the guide's page (its `data-case` marks: `tools/2x2/marks.py`); a check fails when the words of a step change |
+| `src/cube.js`, `src/legal.js` | the cube of 24 squares; can this cube be, and if not, why |
+| `src/guide.js`, `src/way.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced"; the change from one to the other |
+| `src/arrows.js` | the arrows before the first turn: what it will do |
+| `src/render.js`, `src/draw.js` | the cube as the real one looks (WebGL): coloured plastic, no black border; its hidden faces and outlines |
+| `src/look.js` | the numbers of that look, a copy of `guides/2x2/look.json`: `node build/look.mjs` writes it, `--check` compares |
+| `src/app.js`, `src/voice.js`, `src/pace.js`, `src/lasting.js` | the page, the voice, all times of the guiding, the last cube on the private Claude page |
+| `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
+| `src/version.js`, `src/notes.js` | the version x.y, and its line in the menu |
+| `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`), together with all 9 cases |
+| `src/photos.js` | one photo -> one face: this cube's numbers for the shared reader (`apps/shared/net.js`) |
+| `src/assemble.js` | six faces, any order and any way round -> the cube, or a clear reason why not. No middle square says which face it is or in which light: the light is the one in which there are six colours, four squares each; the corners decide the places |
+| `src/hand.js` | entered by hand (#189): the sides, how the cube is turned to each, and whether what is there so far can be a 2x2. The page itself: `apps/shared/byhand.js` |
+| `voice/` | the 120 sentences, one clip each in English and in `voice/he/` in Hebrew (Umbriel, #175, #177). 56 of each are the 3x3 app's: same sentence, same file |
+
+**Other than in the 3x3 app:** there is no middle square, so no face has a name of its own and the app never says "the red face". The two ways have the same moves but for Step 2: Beginner brings one corner to its place, holds it at the front right and counts the other three (none: they go round; only one: parity, the same moves twice, then count again); Advanced swaps two corners with one sequence of its own (`way` in `engine.js`; Boaz, 2026-12-27, #197). It always starts from white; Advanced goes on from a white layer that is done. How the cube is held at the start doesn't matter: the first step turns it, and shows and says that.
+
+## The tests
+
+| Command, in this folder | What it checks |
+| --- | --- |
+| `node test/page.mjs` | the guide has the 9 cases and the words that the app follows |
+| `node test/places.mjs` | Step 2 for all arrangements of the corners, both ways |
+| `python3 test/cube_model.py` | the cube turns like the guide's model |
+| `python3 test/stress.py NAME 900`, and `broken` | the solution finishes random cubes in both ways, a referee looks after every case; spoiled pages are all caught |
+| `python3 ../../tools/2x2/qa/all_positions.py` | the solution finishes every possible 2x2 |
+| `node test/script.mjs 300` | the steps for the reader: every sentence true at its moment, outlines, arrows, change of way, "I'm lost" |
+| `node test/hebrew.mjs`, `node build/bank.mjs check` | nothing is left in English; the ready cubes |
+| `node test/assemble.mjs 300` | six faces with plain colours: the true cube is found, and as many as fit; a twisted corner, one face twice, a layer turned |
+| `python3 test/make_photos.py DIR 0 14`, then `python3 test/photos.py DIR` (`uneven`, `shapes`, `mixed`) | realistic made-up photos (Blender: `pip install bpy`), read in other light, turned, small, blurred. After every change of the reader |
+| `python3 test/photos.py sets` | the real photos: every set in `test/sets` (six photos and their answer), single sides, and half-turned layers, which must be refused |
+| `python3 test/plain_numbers.py`, `python3 test/look_plain.py OUT.png PHOTO...` | the finder for a cube without black edges (`src/plain.js`): how far apart true and false sides are, in many sizes, turns and lights; where it sees the side in a photo |
+| `python3 test/photos.py DIR order`, `node test/plain_same.mjs LIST`, `node test/photo_time.cjs [live] [4]` | the order of the photos doesn't matter; a faster finder finds the same as before; how long six photos take, also in a browser made slower |
+| `node test/hold.mjs` | the photo in "Which one is your cube?" says how to hold the cube, or the page says that it does not |
+| `node test/hand.mjs`, `node test/hand.cjs` | entered by hand: the check after each square (no false alarm, every fault caught), sides held any way round; the page as a reader uses it, also narrow, on its side, in Hebrew (`PART=1`, `2`, `3` at the same time). `look_hand.cjs OUTDIR` takes pictures |
+| `node test/flash.cjs [live] [OUTDIR]` | the outline that a sentence names ("highlighted in pink", "in cyan") flashes until the sentence ends, and only that one; Pause, Hebrew, reduced motion (#202). The switch for each language: `FLASHES` in `src/app.js` |
+| `node test/photo_page.cjs - ` | the photos on the page: the check, the question with the reader's own photo, a doubled photo |
+| `node test/browser.cjs -` (`PART=1`, `2`, `3` at the same time) | the page on a phone: everything on one screen, Pause, reload, small and big screens |
+| `bash test/pages.sh DIR` | the buttons ">>" and next step, the pace and the rolling text, a picture that the phone takes away |
+| `node test/cube_look.cjs OUT.png [WIDTH]` | the cube alone: grey pieces, half turns, outlines, small, on white and in the dark; to compare it with the photos |
+| `node test/look_step2.cjs DIR beginner\|advanced [he]` | pictures of every page of Step 2, to look at |
+| `node test/look.cjs DIR [he]`, then `python3 test/sheet.py DIR OUT.png` | pictures of every kind of page, to look at |
+
+The browser tests need `NODE_PATH=$(npm root -g)`.
+
+**Everything at once:** `python3 test/qa.py [live] [--done]`: all tests, and one check for each issue (`test/comments.cjs`).
+
+**A sentence of the voice changed or new,** in this folder:
+
+1. `node build/voice_list.mjs > voice/sentences.txt`. A clip that the 3x3 app has: copy it. Then `python3 ../../tools/bandaged-5x5/video/voice_clips.py voice/sentences.txt voice` makes only what is missing. **They come out too quiet:** `python3 build/voice_level.py FILE.m4a ...` with the new ones brings them to the loudness of the Hebrew.
+2. `python3 build/voice_check.py [--again]`: silent, cut off, too fast, too loud, another pitch; `--again` makes the wrong ones new. `python3 build/voice_listen.py` (needs `pip install pocketsphinx`): a speech recogniser hears each clip as its own sentence, but for "D." and "U.".
+3. Hebrew: `node build/voice_list.mjs he > LIST.txt`, then `python3 build/voice_he_clips.py LIST.txt voice/he`. A few words get vowel points: `ONLY` in `src/he.js`. No recogniser hears them: only a person can say.
+4. `node build/voice_list.mjs index`, then `node test/real_voice.cjs`: the clips through whole cubes.
+
+**One cube to read:** `node test/solve.mjs 7` prints JSON: the start, what the engine answers, and for `beginner` and `advanced` every page with its sentences, outlines and moves. `node test/show.mjs beginner 7` is the same as short text. All sentences: `node build/voice_list.mjs | cut -f2`.

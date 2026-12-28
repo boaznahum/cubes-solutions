@@ -1,0 +1,98 @@
+1
+00:00:00,000 --> 00:00:06,617
+Step 6, the last one. Every piece is in its place.
+Two corners are still turned the wrong way.
+
+2
+00:00:06,667 --> 00:00:15,617
+Goal: the whole cube solved.
+
+3
+00:00:15,667 --> 00:00:21,117
+The two corners with a pink outline must turn,
+until yellow is on top.
+
+4
+00:00:21,167 --> 00:00:30,083
+From now on, don't turn the whole cube.
+Keep the same face in front until the end. Here, green.
+
+5
+00:00:30,133 --> 00:00:34,083
+Only the top turns, to bring the next corner
+to the front right.
+
+6
+00:00:34,133 --> 00:00:42,350
+Look at the front right corner. Yellow is on top already.
+So it is good, and we go on to the next one.
+
+7
+00:00:42,400 --> 00:00:48,950
+Turn the top, until a corner without yellow on top
+is at the front right.
+
+8
+00:00:49,000 --> 00:00:52,417
+Here it is. Its yellow side is in front.
+
+9
+00:00:52,467 --> 00:01:03,217
+These are the moves: four moves, two times.
+They turn the corner by one third.
+
+10
+00:01:03,267 --> 00:01:07,783
+Now yellow is on the right. Not on top yet.
+
+11
+00:01:07,833 --> 00:01:14,883
+So the same moves once more.
+
+12
+00:01:14,933 --> 00:01:16,750
+Yellow is on top.
+
+13
+00:01:16,800 --> 00:01:25,750
+The lower layers look broken now. That is fine.
+They come back after the last corner. Don't turn the whole cube.
+
+14
+00:01:25,800 --> 00:01:30,417
+Turn only the top. This corner is good already.
+
+15
+00:01:30,467 --> 00:01:34,517
+Again the top.
+
+16
+00:01:34,567 --> 00:01:38,083
+This one is not good: its yellow side is on the right.
+
+17
+00:01:38,133 --> 00:01:46,050
+Yellow on the right: do the moves once.
+
+18
+00:01:46,100 --> 00:01:50,683
+Yellow is on top, and the lower layers are back.
+
+19
+00:01:50,733 --> 00:01:54,583
+Now turn the top, until the sides match.
+
+20
+00:01:54,633 --> 00:01:59,017
+The cube is solved!
+
+21
+00:01:59,067 --> 00:02:07,150
+Remember: yellow on the right, once. Yellow in front, twice.
+And only the top turns in between.
+
+22
+00:02:07,200 --> 00:02:12,817
+Now mix your cube, and try it yourself.
+The written guide has every picture. Have fun!
+

@@ -1,11 +1,9 @@
-"""The 2x2 guide's pictures with realistic cubes (Boaz, 2026-12-27, #170), in the look of the realistic 3x3.
+"""The 2x2 guide's pictures with Boaz's real cube (#170, #181): shape and colours from guides/2x2/look.json, drawn by cube3d.py.
 
-The guide's own figures.py draws every picture; this only swaps how a cube is drawn, as tools/beginner-3x3/real3d_guide.py
-does it, and takes the plastic, stickers, colours, lights and camera from there: both guides look alike. Everything that
-figures.py draws on top (arrows, outlines, "front", moves) stays where it was. The views from above stay flat, in the
-colours of the rendered cubes. The black-and-white sheet and the icon don't change.
+The guide's own figures.py draws every picture; this only swaps how a cube is drawn. Everything that figures.py draws on
+top (arrows, outlines, "front", moves) stays where it was. The black-and-white sheet and the icon are not made here.
 
-    pip install bpy pillow             # Blender as a Python package (Python 3.13)
+    pip install bpy pillow numpy scikit-image      # Blender as a Python package (Python 3.13)
     python3 -B tools/2x2/real3d_guide.py [--out DIR] [--samples N] [--count] [name.svg ...]
 
 Run it after every change to figures.py, in place of figures.py: it writes each picture into guides/2x2/img/ (or
@@ -14,6 +12,7 @@ DIR/img/), each cube inside as a WebP picture. With names, only those are drawn,
 """
 import base64
 import io
+import math
 import os
 import re
 import shutil
@@ -37,52 +36,29 @@ while ARGS:
         NAMES.append(a)
 IMG = os.path.join(OUT, "img") if OUT else os.path.join(GUIDE, "img")
 
-# The 3x3's drawing first, with its own model.py and figures.py; then those two of the 2x2, which have the same names.
-sys.path.insert(0, os.path.join(ROOT, "tools", "beginner-3x3"))
-sys.argv = [sys.argv[0], "--samples", SAMPLES, "--out", tempfile.mkdtemp()]        # it makes an img/ folder: not in the guide
-import real3d_guide as R  # noqa: E402
-shutil.rmtree(R.OUT)
-for name in ("model", "figures"):
-    del sys.modules[name]
-sys.path.insert(0, GUIDE)
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), GUIDE]
+import cube3d as R  # noqa: E402
 import figures as G  # noqa: E402
 from PIL import Image  # noqa: E402
 
-ICON_HEX = dict(G.HEX)
-G.HEX.update(R.G.HEX)                   # the colours that the rendered cubes come out in
+G.HEX.update({"yellow": "#fbe949", "white": "#f0f2f1", "blue": "#4073c3", "green": "#5fc55a", "red": "#d54145", "orange": "#ff8d46",
+              "grey": "#b0afac"})         # the colours that the rendered cubes come out in, on the top
 FACE_BY_HEX = {v: k for k, v in G.HEX.items()}
-SS = R.SS
+SS = 3                                  # picture pixels per drawing unit (sharp when zoomed or on a phone)
 S0 = 50                                 # the size the cubes are drawn at (the case pictures); other sizes are scaled
-HALF = 1                                # half the cube's edge; a corner's edge is 1, as a piece's in the 3x3
-
-
-def paint():
-    mm = {c: R.material(c, h, 0.35 if c != "grey" else 0.5, 0.2) for c, h in R.PLASTIC.items()}
-    return R.material("body", R.BODY, 0.3, 0.15), mm
+HALF = 1                                # half the cube's edge
 
 
 def build(fills):
-    body, mm = paint()
-    R.rounded([-HALF + 0.05] * 3, [HALF - 0.05] * 3, body, 0.1)     # the core, so no light shows through the gaps
-    for p in G.CORNERS:
-        R.rounded([c / 2 - R.CUBIE for c in p], [c / 2 + R.CUBIE for c in p], body, 0.08)
-    for p, n, c in fills:
-        R.sticker([k / 2 for k in p], n, mm[c])
+    """fills: ((corner, outward direction, colour name), ...). A side that isn't named doesn't show: grey."""
+    known = {(tuple(p), tuple(n)): c for p, n, c in fills}
+    R.cube({p: {n: known.get((p, n), "grey") for n in G.faces_of(p)} for p in G.CORNERS})
 
 
 def build_plates(fills, plates):
-    """The shadow faces: a black plate each, its stickers on the side that faces the cube; drawn without the cube."""
-    body, mm = paint()
+    """The shadow faces, with the colours on the side that faces the cube; drawn without the cube."""
     for n in plates:
-        ax, out = G.axis(n), HALF + G.SHADOW_D
-        lo, hi = [-HALF + 0.015] * 3, [HALF - 0.015] * 3
-        lo[ax], hi[ax] = sorted((n[ax] * out, n[ax] * (out + 0.12)))
-        R.rounded(lo, hi, body, 0.05)
-        for p, m, c in fills:
-            if m == n:
-                q = [k / 2 for k in p]
-                q[ax] = n[ax] * (out + 0.48)
-                R.sticker(q, tuple(-k for k in n), mm[c])
+        R.plate(n, {p: c for p, m, c in fills if m == n}, HALF + G.SHADOW_D)
 
 
 CACHE = {}
@@ -92,7 +68,7 @@ def picture(key):
     """key -> (RGBA picture, x, y, w, h in drawing units, relative to where figures.py put the cube)."""
     fills, size, plates = key
     if (fills, plates) not in CACHE:            # the cheat sheet's copy is the same cube at another size: drawn once
-        e = (-HALF - 0.1, HALF + 0.1)
+        e = (-HALF - 0.05, HALF + 0.05)
         xy = [G.proj((a, b, c), 0, 0, S0) for a in e for b in e for c in e]
         for n in plates:
             ax = G.axis(n)
@@ -101,14 +77,16 @@ def picture(key):
         rx, ry = max(abs(x) for x, _ in xy) + 2, max(abs(y) for _, y in xy) + 2
         img = None
         if not COUNT:
-            t, frame = time.time(), (2 * max(rx, ry) / (S0 * R.K3), round(2 * rx * SS), round(2 * ry * SS))
-            R.setup(*frame)
+            t, frame = time.time(), (2 * max(rx, ry) / (S0 * math.sqrt(1.5)), round(2 * rx * SS), round(2 * ry * SS))
+            sc = R.scene(int(SAMPLES))
             build(fills)
-            img = R.draw()
+            R.guide_view(sc, *frame)
+            img = R.rim(R.render(sc))
             if plates:
-                R.setup(*frame)
+                sc = R.scene(int(SAMPLES))
                 build_plates(fills, plates)
-                img = Image.alpha_composite(R.draw(), img)
+                R.guide_view(sc, *frame)
+                img = Image.alpha_composite(R.rim(R.render(sc)), img)
             print(f"  drawn: {img.size}, {time.time() - t:.0f} s", flush=True)
         CACHE[fills, plates] = (img, -rx, -ry, 2 * rx, 2 * ry)
     img, *box = CACHE[fills, plates]
@@ -149,7 +127,7 @@ def save(self, name):
         if COUNT:
             continue
         buf = io.BytesIO()
-        img.save(buf, "WEBP", quality=88, method=6)
+        img.save(buf, "WEBP", quality=94, method=6)
         parts.append(f'<image x="{x + dx:.1f}" y="{y + dy:.1f}" width="{w:.1f}" height="{h:.1f}" '
                      f'href="data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()}"/>')
     DONE.add(name)
@@ -163,9 +141,9 @@ def save(self, name):
 
 if __name__ == "__main__":
     G.cube, G.Fig.save = cube, save
-    R.G.OUT = G.OUT = tempfile.mkdtemp()                            # draw elsewhere, then copy
+    G.OUT = tempfile.mkdtemp()                            # draw elsewhere, then copy
     for fn in (lambda: G.fig_notation(2, "notation.svg"), lambda: G.fig_notation(4, "notation-wide.svg"), G.fig_goals,
-               G.fig_step1, G.fig_step2, G.fig_step3):
+               G.fig_step1, G.fig_step2, G.fig_step3, G.fig_swap):
         fn()
     if COUNT:
         print(f"{len(DONE)} pictures, {len(CACHE)} different cubes to draw, {sum(bool(p) for _, p in CACHE)} of them with shadow faces")

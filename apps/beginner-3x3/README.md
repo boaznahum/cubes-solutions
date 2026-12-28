@@ -1,18 +1,20 @@
 # Beginner 3x3: guided
 
-A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`.
+A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a ready cube), then it guides to the solved cube with a realistic drawn cube, voice and subtitles. All of it runs in the browser: no server, no AI, the photos never leave the phone. How and why: `PLAN.md`.
 
 | File | What it does |
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's six steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
 | `src/page.js` | reads the 32 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
 | `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
+| `src/look.js` | how the real cube looks, a copy of `guides/beginner-3x3/look.json`: `node build/look.mjs` writes it, `--check` compares |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
+| `src/hand.js` | entered by hand (#190): the sides, how the cube is turned to each, and whether what is there so far can be a 3x3. The page itself: `apps/shared/byhand.js` |
 | `src/cube.js`, `src/legal.js` | the cube on the screen; can this cube be, and if not, why |
 | `src/photos.js`, `src/tiles.js`, `src/assemble.js`, and [`apps/shared/`](../shared/README.md) | one photo -> one face (`photos.js`: this cube's numbers for the shared reader, a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again; first in one light for all six, and if that gives no clean cube, each photo in a light of its own (issue 108) |
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
-| `src/render.js`, `src/draw.js` | the realistic cube (WebGL), its hidden faces and outlines |
+| `src/render.js`, `src/draw.js` | the real GAN cube (WebGL): coloured plastic, no black border; its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
 | `src/pace.js` | **all times of the guiding** (Boaz, issue 95): change a number there and it is changed for every reader |
 | `src/version.js` | **the version**, x.y, shown at the top (Boaz, issue 98). Every push that changes the app needs a higher one: `python3 tools/app-version-check.py` |
@@ -29,7 +31,7 @@ A web page: six photos of a 3x3 in (or a scrambled or a ready cube), then it gui
 - **"Save"** at "Is this your cube?" (issue 51) puts the cube in My cubes with a name, also when it is never started; ✅ on the button. A colour that is put right after that is still the same cube.
 - **A reload goes on with the cube.** The address carries it after `#` (`cube=` while guiding, `check=` at "Is this your cube?"), so it works also where the browser keeps nothing. That part of an address is not sent to the server.
 - **After a push** a browser may still hold old files (GitHub Pages: 10 minutes), and old and new ones together don't start: no button, so the cube looked forgotten. `index.html` first asks for the newest of each file, then starts the app. A new file in `src/` must be imported as `from './name.js'`, or the loader doesn't see it.
-- Kept in the browser: `beginner-3x3` (the last cube), `beginner-3x3-recent` (those without a name), `beginner-3x3-mine` (those with a name), `beginner-3x3-photos` (only read: the version before issue 46), `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-pace` (slow, normal, fast), `beginner-3x3-lang`. A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
+- Kept in the browser: `beginner-3x3` (the last cube), `beginner-3x3-recent` (those without a name), `beginner-3x3-mine` (those with a name), `beginner-3x3-photos` (only read: the version before issue 46), `beginner-3x3-sound` (the voice on or off, for every cube), `beginner-3x3-pace` (slow, normal, fast), `beginner-3x3-lang`, `beginner-3x3-hand` (what is entered by hand, until the guiding starts with it). A change of what is stored must still open the cubes of the version before: `test/last.cjs` has one.
 
 ## Hebrew
 
@@ -69,6 +71,9 @@ node test/page.mjs                        # does the app still follow the guide?
 node test/script.mjs [N]                  # the reader's steps, both ways: solved, by the simple rules, outlines where the words say, "I'm lost", changing the way
 node test/script.mjs 1 beginner           # prints all steps of one cube: read them after a change of the words
 node test/hebrew.mjs                      # every text has its Hebrew
+node test/hand.mjs                        # entered by hand: no false alarm on 500 cubes, every kind of fault is caught and said, also in Hebrew
+NODE_PATH=$(npm root -g) node test/hand.cjs                       # the page "Enter your cube" as a reader uses it: undo, a reload, Back, narrow, on its side, both languages
+NODE_PATH=$(npm root -g) node test/look_hand.cjs OUTDIR           # pictures of it, a sheet for each phone
 node test/legal.mjs                       # real cubes pass, impossible ones are found
 node build/bank.mjs check                 # the ready cubes need every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
@@ -76,6 +81,8 @@ python3 test/stress.py SEED N             # the solution on N random cubes, both
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/photos.py DIR sets           # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read? (the sets: below)
 python3 test/make_photos.py DIR [A B] [stickerless]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
+node test/texts_fit.cjs [live]            # every sentence and title, both languages, four phones: does it fit its box with the voice on? (a minute)
+node test/lines_cut.cjs [live] [PICTURES]  # small phones, page by page: text below the edge, covered buttons (20 minutes, in the background)
 python3 test/photos.py DIR [mixed|shapes] # the photo reader on one set, in six kinds of light; mixed cubes; turned, small, far, blurred
 python3 test/photos.py DIR/black uneven   # each of the six photos in another strong light: no wrong cube may be accepted. 2026-12-25: stickerless and the GAN all right; of the black ones the two bright cubes ask for new photos, and two good cubes are blamed (0 and 6)
 python3 test/photos.py DIR/black uneven faces > test/uneven.json   # only when the made-up sets change: the colours read there, for issue 108 in test/comments.cjs
@@ -102,15 +109,21 @@ NODE_PATH=$(npm root -g) node test/look_check.cjs DIR/black/0 OUTDIR [he]   # pi
 NODE_PATH=$(npm root -g) node test/light.cjs DIR/black [OUTDIR]   # photos in very different light: a good cube that is blamed hears that the light may be the reason
 node test/ways.mjs [TRIES] [SEED]                                  # changes between Beginner and Advanced (src/way.js): the page goes on from the cube in the hand; and where the steps begin anew (cubes for first.cjs)
 NODE_PATH=$(npm root -g) node test/ways_look.cjs OUTDIR [he]       # pictures of such a change in the middle of a row of moves
-NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the four ways to a cube
+NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the five ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
 NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: silent and three times as fast to the start of the next sub-step
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
 NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is off: the text rolls, Next at any moment, scrolling back, the three speeds; the voice off and on in the middle
+NODE_PATH=$(npm root -g) node ../../tools/beginner-3x3/app_test/flash_look.cjs DIR OUTDIR   # the outline flashes until its sentence ends, and only the one that is named (DIR: from build/preview.py); a minute
 NODE_PATH=$(npm root -g) node test/picture_lost.cjs               # the phone takes the drawn picture away (page in the background): the cube is still there, the same, also in the middle of a turn (issue 100)
 NODE_PATH=$(npm root -g) node test/pace_look.cjs OUTDIR           # pictures of it on six screens
 NODE_PATH=$(npm root -g) node test/screens_look.cjs OUTDIR [live]  # pictures of the first screen and the guiding, 390 px English and 320 px Hebrew
+NODE_PATH=$(npm root -g) node test/cube_look.cjs OUT.png [WIDTH]  # the cube alone: grey pieces, layers on their way, outlines, small, on white and in the dark
+NODE_PATH=$(npm root -g) node test/cube_zoom.cjs OUT.png          # a corner of it many times bigger: specks and cracks
+NODE_PATH=$(npm root -g) node test/look_beside.cjs SAMPLE.png OUT.png   # the app's cube beside the guide's sample (issue 186)
+NODE_PATH=$(npm root -g) node test/look_cases.cjs OUT.png          # white in an outline, orange in a pink outline, arrows over the round edge pieces, light and dark
+NODE_PATH=$(npm root -g) node test/frame_time.cjs [live]          # how long one frame of a turn takes, here or on the site
 NODE_PATH=$(npm root -g) node test/version_look.cjs OUTDIR [three] [NUMBER]   # the version number in the first line: pictures, and the room between its words on four widths
 NODE_PATH=$(npm root -g) node test/photo_sets.cjs DIR [live]      # the sets of photos through the whole page: the right cube, or no false one
 NODE_PATH=$(npm root -g) node test/live.cjs [here] [OUTDIR]       # the page on the site, on four screens: opens, fits, survives quick taps and a reload
@@ -129,6 +142,8 @@ Boaz, 2026-12-25: test the app whenever he asks, see if there is a new version o
 python3 test/qa.py --photos DIR [--quick] [--done]
 ```
 
+Before a push, on a copy that later work does not disturb: `test/run_one.sh` (its first lines say how).
+
 It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
 
 - **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3-app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
@@ -140,7 +155,9 @@ It says which version is on the site and if it is new since the last QA (`test/q
 
 - **Moves of a case:** nothing to do, but `python3 tools/beginner-3x3/marks.py --check` must pass.
 - **Words of a step:** `test/page.mjs` fails and prints them. Change `src/engine.js` if needed, then `src/recipe.js`.
+- **Entered by hand, a side may be held any way round** (Boaz, #203: "the same logic as taking from images"): while squares are missing the page only says when a colour is there too often. All there: `cubes()` in `src/hand.js` gives them to the reader of the photos (`assemble.js`), which finds how each side was held, and asks when more than one cube fits. No cube fits: `possible()` says what is wrong with them as entered.
 - **A sentence of the app:** it is in `SAY` in `src/guide.js`, and needs a new clip.
+- **The outline flashes while its sentence is said** (Boaz, #202): a sentence with "highlighted in pink" or "highlighted in cyan" in its English words makes that outline flash until it ends, in Hebrew too (`flashing` in `src/app.js`, `flash()` in `src/draw.js`, the times in `src/pace.js`). Not on a phone that is set to reduce motion.
 
 ## The sets of photos
 

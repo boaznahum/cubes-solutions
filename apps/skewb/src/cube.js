@@ -11,14 +11,14 @@ export const placeOf = id => (id.length === 1 ? id : id.slice(1)), PLACE = Objec
 export const square = (at, face) => (at.length === 1 ? at : face + at), squares = at => (at.length === 1 ? [at] : [...at].map(f => f + at));
 const CELL_AT = Object.fromEntries(CELLS.map(id => [key(PLACE[id]) + '|' + key(SPIN[id]), id]));
 
-/** What a move is. R, L: the half round that top front corner turns by a third. y: the whole Skewb a quarter to the left, side: laid on its side, the top goes to the right.
+/** What a move is. R, L: the half round that top front corner turns by a third. y: the whole Skewb a quarter to the left, side: laid on its side, the top goes to the right, x: tilted back, the front goes to the top (only by hand.js; no guide has it).
  *  {axis, by: the angle (seen from the end of the axis, against the clock), half: only the pieces on that side} */
 export function spec(move) {
-  const m = /^(R|L|y|side)(['2]?)$/.exec(move);
+  const m = /^(R|L|x|y|side)(['2]?)$/.exec(move);
   if (!m || m[2] === '2' && 'RL'.includes(m[1])) throw new Error('unknown move ' + move);
   const times = { '': 1, "'": -1, 2: 2 }[m[2]];
   if ('RL'.includes(m[1])) return { axis: m[1] === 'R' ? [1, 1, 1] : [-1, 1, 1], by: -times * 2 * Math.PI / 3, half: true };
-  return { axis: m[1] === 'y' ? [0, 1, 0] : [0, 0, 1], by: -times * Math.PI / 2, half: false };
+  return { axis: { x: [1, 0, 0], y: [0, 1, 0], side: [0, 0, 1] }[m[1]], by: -times * Math.PI / 2, half: false };
 }
 export const whole = move => !spec(move).half;
 /** A point after a part of a move: f from 0 to 1. */

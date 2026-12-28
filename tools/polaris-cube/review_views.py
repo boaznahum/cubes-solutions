@@ -4,8 +4,10 @@ out/10- to 15-*.jpg: the pictures sent to Boaz on 2026-12-17 (one leaf, one
 corner, the star, a turn in stages, the proposed turn picture, Right down).
 
 Run:  python3 review_views.py
+      python3 review_views.py 2026-12-26     # only out/16-white-down.jpg (Step 1: right, and one click off)
 """
 import json
+import math
 import os
 import sys
 
@@ -61,7 +63,58 @@ def review_2026_12_17():
           j("15-right-down.jpg"), 3, ["Before", "Part way", "After Right down"], top=60)
 
 
+def review_2026_12_26():
+    """Step 1: what "white down" looks like in the turning position. The corner at the bottom front right, seen
+    from below: right (its white part lies against the bottom star), and the same corner one click off."""
+    from model import whole
+    j = lambda name: os.path.join(OUT, name)                # noqa: E731
+    white_down = whole(START, lambda v: (v[0], v[2], -v[1]))  # white (B) to the bottom, yellow on top
+    below = dict(front="D", top="F", yaw=-20, pitch=18, zoom=0.24)        # the bottom turned to you, front on top
+    strip([draw(white_down, None, size=650, marks=[(("corner", "DRF"), "")], **below),
+           draw(run("drf", white_down), None, size=650, marks=[(("corner", "DRF"), "")], **below)],
+          j("16-white-down.jpg"), 2, ["Right: white on the bottom star", "One click off"], top=60)
+
+
+
+def round_arrow(im, ink=(194, 37, 92), r=0.30, start=110, sweep=250):
+    """A round arrow about the middle of the picture, anticlockwise on the screen."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(im)
+    w, h = im.size
+    cx, cy, R = w / 2, h / 2, r * w
+    pts = [(cx + R * math.cos(math.radians(start + t)), cy - R * math.sin(math.radians(start + t)))
+           for t in range(0, sweep + 1, 3)]
+    d.line(pts, fill=ink, width=max(4, w // 110), joint="curve")
+    a = math.radians(start + sweep)
+    tip = pts[-1]
+    tx, ty = -math.sin(a), -math.cos(a)                             # direction of travel on the screen
+    nx, ny = -ty, tx
+    s = w / 30
+    d.polygon([(tip[0] + tx * s, tip[1] + ty * s), (tip[0] - nx * s * 0.6, tip[1] - ny * s * 0.6),
+               (tip[0] + nx * s * 0.6, tip[1] + ny * s * 0.6)], fill=ink)
+    return im
+
+
+def review_2026_12_26_order():
+    """Step 1 by colour order: the corner you just did, looked at straight, with an arrow anticlockwise; and the same
+    corner twisted one click: the order round it is the same."""
+    from model import whole
+    j = lambda name: os.path.join(OUT, name)                # noqa: E731
+    white_down = whole(START, lambda v: (v[0], v[2], -v[1]))  # white (B) to the bottom, yellow on top
+    look = dict(at="DLF", top="U", zoom=0.25)
+    # from white to the next colour, anticlockwise: white is at the lower right in the first, at the lower left in
+    # the second (read off the pictures); the next colour is red in both
+    strip([round_arrow(draw(white_down, None, size=650, **look), r=0.12, start=-25, sweep=105),
+           round_arrow(draw(run("dlf", white_down), None, size=650, **look), r=0.12, start=215, sweep=105)],
+          j("17-colour-order.jpg"), 2, ["From white, anticlockwise: red", "Twisted one click: still red"], top=60)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["2026-12-26"]:
+        os.makedirs(OUT, exist_ok=True)
+        review_2026_12_26()
+        review_2026_12_26_order()
+        sys.exit()
     os.makedirs(OUT, exist_ok=True)
     draw(START, os.path.join(OUT, "review-front.png"), size=1100, labels=True, key=KEY, axes=RIGHT, **FRONT)
     draw(START, os.path.join(OUT, "review-front-star-lifted.png"), size=1100, labels=True, key=KEY,

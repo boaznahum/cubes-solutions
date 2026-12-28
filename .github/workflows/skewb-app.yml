@@ -3,6 +3,7 @@
 name: Skewb app
 on:
   push:
+    branches: [main]      # only what goes on the site: a failed run on a session's branch mailed Boaz each time (2026-12-27)
     paths: ["guides/skewb/**", "apps/skewb/**", "tools/skewb/marks.py", ".github/workflows/skewb-app.yml"]
   workflow_dispatch:
 jobs:
