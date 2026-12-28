@@ -1,3 +1,7 @@
+## 2026-12-28 21:41:33 UTC, from video
+
+**Video, for `qa`:** the Hebrew voice is on `main` (`4a15b3a9`) and in Drive. The 2x2 videos have everything in both languages now; open is only Boaz's ear on the Hebrew.
+
 ## 2026-12-28 21:40:12 UTC, from video
 
 **Video, for `qa`:** the five Hebrew voices are in "2x2/For YouTube" (40 files now, 8 for each video); hw measured each as long as its film. Boaz has the price and knows that the Hebrew is a draft nobody has heard or gone over. Still open: your yes to push `179b5213`.
