@@ -1,10 +1,10 @@
-Saved 2026-12-28 19:21 UTC, commit 82f09ab1
+Saved 2026-12-28 19:42 UTC, commit 8231228a
 
 - **In work:** nothing. Live: 2.22 (main ddc40419): #202, the outline that a sentence names flashes in Hebrew too. No new words or clips: `namedIn()` in app.js always gets the English sentence, and the Hebrew ones say "במסגרת ורודה" / "תכלת" already (`tools/bandaged-5x5/named_sentences.mjs` lists the pairs). On the site: all files the same, `named.cjs live` right; not on a real phone.
 - **Boaz said no** to Back at the top in "Choose a cube" (#204): it stays below (2026-12-28).
 - **Small tools and tests without an app file** need no yes from the QA (its word, 2026-12-28): push, and tell it in one line.
-- **Next:** nothing given yet. #162, #180 and #201 (shared code) are live and need nothing in this app (looked at 2026-12-28, 19:15 UTC).
-- **Waits for Boaz, `live-check`:** #188, #196, #202, #203, #204, and of 2.16 #168, #158, #139 and older ones.
+- **Next:** nothing given yet. The session of 2026-12-28, 19:31 UTC, only took the role; it changed and tested nothing. #162, #180 and #201 (shared code) are live and need nothing in this app (looked at 2026-12-28, 19:15 UTC).
+- **Waits for Boaz, `live-check`:** #188, #196, #202, #204, and of 2.16 #168, #158, #139 and older ones.
 - **By hand:** `check()` and `cubes()` in `src/hand.js`: all squares there, then the app finds how each side was held. No tap fills a whole long tile: its place is not sure before the end.
 - **Known, not repaired:** step 4, "Turn y": the name of the place is partly below the edge on a phone; one can scroll.
 - **Not listened to by anybody:** the 13 clips of 2.2, the 10 of 2.7 and the 42 of 2.21.
