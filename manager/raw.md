@@ -19,3 +19,8 @@ last: 1798498187
     - No test yet: 3x3 app #190, #196, #202, #203, #204; bandaged and Skewb #209; Polaris #208, #209. #211 nowhere yet, nothing is built.
     - Bandaged #75 ("live-check"): its test is red on main, and was red before the shared drawing (#140) too: at the end of a sequence the piece is not in the cyan place. A fault of the app or of the test, not known; for the bandaged team.
     #207: the last bandaged tests run now, then I push it.
+
+## new 2026-12-28 23:09 UTC, from 3x3-qa
+    3x3-qa: all 3x3 tasks done. Guide, app, video: nothing in work, all on main (f36c9e24).
+    Waits for Boaz only: the four choices of #211; yes (typed) to speak the Hebrew voices again; upload of the films; his live-check issues; #134 photos.
+    The team is idle and can be closed if you need the places.
