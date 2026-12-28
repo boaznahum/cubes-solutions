@@ -3,7 +3,7 @@
 const { open } = require('./site.cjs'), args = process.argv.slice(2), size = args.find(a => /^\d+x\d+$/.test(a)) || '390x664', [width, height] = size.split('x').map(Number), he = args.includes('he'), PARTS = ['walk', 'buttons', 'lost', 'mixed'], mine = PARTS.filter(x => args.includes(x)), part = x => !mine.length || mine.includes(x);
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), p = await site.page({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: true, isMobile: true }, { at: '' }); let bad = 0; const ok = (is, what) => { if (!is) bad++; console.log(`${is ? 'ok   ' : 'WRONG'} ${size}: ${what}`); };
-  const quick = () => p.evaluate(() => { Object.assign(app.PACE, { sentence: 1, letter: 0, shortest: 1, longest: 1, beforeMoves: 1, outline: 1, arrow: 1, turn: 1, wholeTurn: 1, openTurn: 1, afterTurn: 1, firstWords: 1, roll: 1, nextPage: 600000 }); });
+  const quick = () => p.evaluate(() => { Object.assign(app.PACE, { sentence: 1, letter: 0, shortest: 1, longest: 1, beforeMoves: 1, outline: 1, outlineNamed: 1, arrow: 1, turn: 1, wholeTurn: 1, openTurn: 1, afterTurn: 1, firstWords: 1, roll: 1, nextPage: 600000 }); });
   const rest = () => p.waitForFunction(() => !app.busy, null, { timeout: 90000 }), at = () => p.evaluate(() => app.at), title = () => p.textContent('#title'), wrong = [];
   /** What the reader sees now against the step. */
   const look = async () => { const l = await p.evaluate(() => {
