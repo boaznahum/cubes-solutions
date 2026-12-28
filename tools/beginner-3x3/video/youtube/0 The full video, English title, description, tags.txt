@@ -7,6 +7,8 @@ The whole beginner solution of the 3x3 cube, layer by layer: first the story in 
 The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
 Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
 
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
 Chapters
 0:00 The whole method in short
 2:25 Step 1: the white cross
