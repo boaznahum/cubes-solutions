@@ -1,0 +1,89 @@
+1
+00:00:00,000 --> 00:00:06,417
+Step 3, the last one. Every corner is in its place.
+Two of them are still turned the wrong way.
+
+2
+00:00:06,467 --> 00:00:15,417
+Goal: the whole cube solved.
+
+3
+00:00:15,467 --> 00:00:22,183
+The two corners with a pink outline must turn,
+until yellow is on top.
+
+4
+00:00:22,233 --> 00:00:30,017
+From now on, don't turn the whole cube. Keep yellow on top,
+and the same side in front until the end.
+
+5
+00:00:30,067 --> 00:00:38,183
+Only the top turns, to bring the next corner
+to the top front right.
+
+6
+00:00:38,233 --> 00:00:45,583
+Below the cube floats its bottom:
+the first layer, the white one, is done.
+
+7
+00:00:45,633 --> 00:00:57,583
+Yellow is on the right side of this corner.
+So we do these moves once.
+
+8
+00:01:00,833 --> 00:01:09,117
+Yellow is on top. The first layer looks broken now.
+That is expected: it comes back after the last corner.
+
+9
+00:01:09,167 --> 00:01:17,083
+Turn only the top, until a corner without yellow on top
+is at the front right.
+
+10
+00:01:17,133 --> 00:01:23,450
+Yellow is on top here. This corner is good, so turn on.
+
+11
+00:01:23,500 --> 00:01:27,683
+This one is good too.
+
+12
+00:01:27,733 --> 00:01:33,550
+This corner has its yellow side in front.
+So we do the same moves twice.
+
+13
+00:01:33,600 --> 00:01:43,850
+Once.
+
+14
+00:01:43,900 --> 00:01:55,850
+Now yellow is on the right, and not on top yet.
+So once more.
+
+15
+00:01:57,733 --> 00:02:02,617
+Yellow is on top, and the first layer is back.
+
+16
+00:02:02,667 --> 00:02:11,250
+Yellow is on top of all four corners.
+Now turn the top, until the sides match.
+
+17
+00:02:11,300 --> 00:02:17,450
+The cube is solved!
+
+18
+00:02:17,500 --> 00:02:25,950
+Remember: yellow on the right, once. Yellow in front, twice.
+And between two corners only the top turns.
+
+19
+00:02:26,000 --> 00:02:33,950
+Now mix your cube, and try it yourself.
+The written guide has every picture. Have fun!
+
