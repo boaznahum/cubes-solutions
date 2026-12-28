@@ -6,6 +6,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Everything goes in the queue, until Boaz says "next q", no matter what** (Boaz, 2026-12-27, 14:29 UTC: "everything goes to queue from now, till i ask next q, no matter what"). Questions, answers and results of other sessions, "it is live", "it is broken", links, pictures: each one is an item here, and none is told by itself. It replaces the older rule that a notification goes before a question. When the program wants an answer and Boaz wrote nothing: "Nothing to do now." and the queue line, no news in it. What Boaz asks or orders in the chat is still answered at once, but only that.
 - **The order (Boaz, 2026-12-27, 14:45 UTC: "answers first priority, then notifications, then questions, above all the pending"):** the pending one, then answers, then notifications, then questions, then tasks. Among the questions: first what stops a session, then small ones, then what needs a picture or a review. News of the same thing becomes one item; what is no longer true goes out.
 - **A message to Boaz ends with one short line: only the kinds that aren't empty, in the order of the priority, in bold on its own line, nothing more: "🔴 **5 questions, 2 tasks**", "🔴 **1 pending, 1 answer, 4 questions**"; nothing at all: "🔴 **Queue empty**".** (Boaz, 2026-12-27, 15:23 UTC: "we have too many categories, there is no space on the line"; before: all five, also with 0, and the sum.) An answer is what Boaz asked for, from me or from another session; a notification is news, also with something to look at; a question needs an answer of Boaz; **a task is something that only Boaz can do** (Boaz, 2026-12-27: "add to q my pending task, seems it is a new category"), like taking photos. A task comes last, because Boaz does it at a time of their own; it stays until it is done. Every item below says which it is. No question in it, no open question again.
+- **"Blocks others" comes above "pending"** (Boaz, 2026-12-28: "make it blocks others, distinguish from other pending"). What stops the work of a session until Boaz answers stands under "Blocks others" and says whom ("Blocks: ..."). "Pending" waits for Boaz but stops nobody. The line: "🔴 **2 block others, 2 pending, 1 task**", counted by `queue_line.py`, never by hand. The map "Cube sessions" shows "Blocked by you" only for what is under "Blocks others".
 - **A question that was asked and has no answer yet is "pending"** (Boaz, 2026-12-27: "dont pop from queue", say that a question is pending). As long as one is pending, no other question is taken from the queue. The last line begins with it: "🔴 **1 pending, 1 notification, 2 questions**". The pending one stands below under "Pending", not in the numbered list.
 - **One numbered batch** (Boaz, 2026-12-28): the manager gives Boaz all questions of all cubes in one numbered list, Boaz answers them in one message, and each QA gets one message with its answers. It replaces "one question at a time" below; what is said there about "pending", "next" and tasks stays.
 - **"Next task" only shows a task; it never takes it out** (Boaz, 2026-12-27: "when I say next task, you don't remove it from queue"). It goes out only when Boaz has fulfilled it: Boaz says so, or the result is there (the photos came, the review is given). Until then it counts in the last line, and it is not "pending", so questions go on. "Next task" again: the one after it, and after the last the first again.
@@ -20,11 +21,13 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 1e. *Answer.* **[2x2 videos]** (28 December, 20:22 UTC) The full film (13:35) and all five with texts and thumbnails are in Drive: https://drive.google.com/drive/folders/1hrHZVP9WSr-XtWTYlzaw5H37jBOckg4C . Nobody has listened to the full film through. YouTube waits for your yes.
 
+## Blocks others
+
+**[#140]** Blocks: the 2x2, 3x3 and Skewb apps, and the new address in the apps. (Cube infra, 19:38 UTC) May the shared drawing go live without a Polaris green? https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF
+
+**[2x2 photo page]** Blocks: 2x2 app 1.17 and the guide's Step 2e. (2x2 app and QA, 20:20 UTC) Look at the preview, then "2x2 photos good" or what to change. And may 1.17 go live without waiting for #140? https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk
+
 ## Pending
-
-**[#140]** (Cube infra, 19:38 UTC) May the shared drawing go live without a Polaris green? https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF
-
-**[2x2 photo page]** (2x2 app and QA, 20:20 UTC) Look at the preview, then "2x2 photos good" or what to change. And may 1.17 go live without waiting for #140? https://claude.ai/code/session_01YRgLpbHZ1jxwqB1oN2cpSk
 
 **[2x2 YouTube]** (2x2 QA, 20:22 UTC) May the 2x2 English videos go to YouTube? https://claude.ai/code/session_01YRgLpcCqXdAukM7HyJ5MYi
 
