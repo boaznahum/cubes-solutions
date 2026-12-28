@@ -29,9 +29,9 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "#204 is live (3x3 1.22); testing #202.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
+        ("held", "Blocked by the 3x3 app's tests of #202 (1.23). #204 is live.", "session_01YRgLpZmDrKU6U6nFtu7dNd"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("work", "#204 is live (1.22); #202 is being tested.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
+        ("work", "#202 (1.23): the last long tests are running.", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
@@ -130,7 +130,7 @@ DO = {"session_01YRgLpZfixFfH9oCMXrSeAr": ("2x2 videos: are the four films good 
       ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {}
+BY = {"session_01YRgLpZmDrKU6U6nFtu7dNd": "3x3 app"}
 
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json
