@@ -35,7 +35,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 ## Where things stand, 2026-12-28, 19:05 UTC
 
-**Teams opened again,** 19:12 UTC, on Boaz's word ("start all tree", typed in the SessionsWatcher chat): the QAs of 2x2, 3x3, bandaged, Skewb, Polaris and infra under the manager; each QA opens its Guide, App and Video, also without work. Five Axis, cloud: not now. **Bandaged shut down** 19:26 UTC on Boaz's "shutdown bandaged": don't restart.
+**Teams opened again,** 19:12 UTC, on Boaz's word ("start all tree", typed in the SessionsWatcher chat): the QAs of 2x2, 3x3, bandaged, Skewb, Polaris and infra under the manager; each QA opens its Guide, App and Video, also without work. Five Axis, cloud: not now. **Bandaged** shut down 19:26 UTC and reopened 19:31 UTC on Boaz's word, to try the start process.
 - **First pull main**, then `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/manager/wake.sh take`; only then, with teams open, `wake.sh wait` in the background. No `page_timer.sh`, no `role.sh listen`. Look at `bash tools/role.sh list` for who is open.
 - **Infra:** purple arrows of the five guides are live (f886d4fb). #140 (shared drawing, commit 54be90b4 on claude/role-infra): 2x2, 3x3, bandaged and Skewb QAs green, **only Polaris is missing**; app teams don't push to `apps/` until it is live. Then #207 (a voice clip that hangs), then "My cubes" (#140).
 - **Polaris:** app 1.7 (voice) live, nobody has listened. #208: "My cubes" is cut off on a sideways phone, to be fixed after #140; **still to do:** ask the other app QAs whether theirs does the same. The hand is cut out of the photos (1870d253).
