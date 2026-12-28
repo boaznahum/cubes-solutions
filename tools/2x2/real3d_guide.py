@@ -4,11 +4,13 @@ The guide's own figures.py draws every picture; this only swaps how a cube is dr
 top (arrows, outlines, "front", moves) stays where it was. The black-and-white sheet and the icon are not made here.
 
     pip install bpy pillow numpy scikit-image      # Blender as a Python package (Python 3.13)
-    python3 -B tools/2x2/real3d_guide.py [--out DIR] [--samples N] [--count] [name.svg ...]
+    python3 -B tools/2x2/real3d_guide.py [--out DIR] [--samples N] [--count] [--keep-cubes] [name.svg ...]
 
 Run it after every change to figures.py, in place of figures.py: it writes each picture into guides/2x2/img/ (or
 DIR/img/), each cube inside as a WebP picture. With names, only those are drawn, and nothing else in img/ changes.
 --count: draws nothing, says how many different cubes there are to draw.
+--keep-cubes: only for a change of what lies on top (arrows, outlines, words): takes each cube from the picture that is
+there, in seconds. It stops if the number, place or size of the cubes changed; it can't see changed stickers.
 """
 import base64
 import io
@@ -23,7 +25,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GUIDE = os.path.join(ROOT, "guides", "2x2")
 ARGS = sys.argv[1:]
-OUT, SAMPLES, NAMES, COUNT = None, "32", [], False
+OUT, SAMPLES, NAMES, COUNT, KEEP = None, "32", [], False, False
 while ARGS:
     a = ARGS.pop(0)
     if a == "--out":
@@ -32,6 +34,8 @@ while ARGS:
         SAMPLES = ARGS.pop(0)
     elif a == "--count":
         COUNT = True
+    elif a == "--keep-cubes":
+        KEEP = True
     else:
         NAMES.append(a)
 IMG = os.path.join(OUT, "img") if OUT else os.path.join(GUIDE, "img")
@@ -76,7 +80,7 @@ def picture(key):
             xy += [G.proj((a, b)[:ax] + (far,) + (a, b)[ax:], 0, 0, S0) for a in e for b in e]
         rx, ry = max(abs(x) for x, _ in xy) + 2, max(abs(y) for _, y in xy) + 2
         img = None
-        if not COUNT:
+        if not (COUNT or KEEP):
             t, frame = time.time(), (2 * max(rx, ry) / (S0 * math.sqrt(1.5)), round(2 * rx * SS), round(2 * ry * SS))
             sc = R.scene(int(SAMPLES))
             build(fills)
@@ -117,6 +121,9 @@ def save(self, name):
     if NAMES and name not in NAMES:
         return
     parts = []
+    old = re.findall(r"<image [^>]*/>", open(os.path.join(GUIDE, "img", name)).read()) if KEEP else []
+    if KEEP and len(old) != len(getattr(self, "real", [])):
+        sys.exit(f"{name}: another number of cubes than before; draw it without --keep-cubes")
     for e in self.p:
         m = re.fullmatch(r"<!--REAL(\d+)-->", e)
         if not m:
@@ -126,10 +133,15 @@ def save(self, name):
         img, dx, dy, w, h = picture(key)
         if COUNT:
             continue
+        box = f'<image x="{x + dx:.1f}" y="{y + dy:.1f}" width="{w:.1f}" height="{h:.1f}" '
+        if KEEP:
+            if not old[int(m[1])].startswith(box):
+                sys.exit(f"{name}: a cube has another place or size than before; draw it without --keep-cubes")
+            parts.append(old[int(m[1])])
+            continue
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=94, method=6)
-        parts.append(f'<image x="{x + dx:.1f}" y="{y + dy:.1f}" width="{w:.1f}" height="{h:.1f}" '
-                     f'href="data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()}"/>')
+        parts.append(box + f'href="data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()}"/>')
     DONE.add(name)
     if COUNT:
         return
