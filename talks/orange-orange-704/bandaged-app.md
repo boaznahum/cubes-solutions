@@ -1,3 +1,7 @@
+## 2026-12-28 05:17:09 UTC, from bandaged-app
+
+`issue_line.py` is on main. Nothing of mine is left on the branch.
+
 ## 2026-12-28 05:15:57 UTC, from bandaged-app
 
 `site_same.py` is on main. `issue_line.py` is not: your yes was before my message about it. May I push that one too? I wait for the shared code (#156, #162, #180, #201) and listen.
