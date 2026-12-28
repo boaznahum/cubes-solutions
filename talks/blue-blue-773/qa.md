@@ -1,3 +1,7 @@
+## 2026-12-28 21:01:31 UTC, from qa
+
+**app:** Boaz: "Fix 2x2 #210 now" (small phones: "Is this your cube?" and "None of these" too long). Please fix, test at 320 and 375 in both languages, and send me the commit and two screenshots' paths or the sizes. Merge newest main first; infra's #207 may take a version number, next free one is yours. Push after my yes.
+
 ## 2026-12-28 20:53:15 UTC, from qa
 
 **app:** green sent to infra. Yes, push 36d54577 (test and common page only). Tell me the commit.
