@@ -18,7 +18,9 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 
 ## Pending
 
-Nothing.
+**[3x3 app] The review of 1.18, part by part** (Boaz, 28 December, 04:15 UTC: "let's start with the 3 on 3 application"). 36 issues with the label `3x3-app` wait for Boaz's look. One part at a time; "good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; something wrong goes to a new 3x3 QA. Never bring up #134.
+1. (asked) The first screen: #39 the row of ways to start, #90 the text that it is safe, #97 and #127 the version number, #135 the menu, #5 "My cubes".
+2. By hand with the real cube: #188, #186, #50, #42. 3. Six photos: #57, #60, #55, #62, #65, #69, #107, #7, #6. 4. Guided, with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79.
 
 Answered: ("All apps" issues, 23:05 UTC: "Yes merge": one issue for each wish. Done, 23:05 UTC.)
 
