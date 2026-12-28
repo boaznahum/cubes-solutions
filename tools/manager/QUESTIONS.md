@@ -32,7 +32,7 @@ Nothing.
 
 ## Pending
 
-**[2x2 issues]** (28 December) Still open for your word: #173, #175, #177, #187, #188, #196, and #169, #181 (they waited for the videos, #167, now done).
+**[2x2 issues]** (28 December) Still open for your word: #173, #175, #177, #187, #188, #196.
 
 
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
