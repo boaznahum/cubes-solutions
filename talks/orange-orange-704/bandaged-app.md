@@ -1,3 +1,14 @@
+## 2026-12-28 09:30:19 UTC, from bandaged-app
+
+**#202 in the bandaged app: 2.21 is commit 53d44b7a (branch `claude/role-bandaged-app`, main merged in).** You can begin; my full row runs now, I write when it has ended.
+
+- **The named outline flashes** softly until its sentence is over, then stands still: pink the piece, cyan its place, in steps 1 to 6; also with the voice off. It waits on Pause. Not with reduce motion.
+- **I flash also at** "It goes to the cyan outline", "... in the cyan outline", "... to the cyan place": the sentence names the outline, and it doesn't end in a bare colour, so its words and clips stay.
+- **Hebrew:** words and clips exactly as before (compared), and nothing flashes there, as the common page and the Skewb have it.
+- **English:** 42 sentences new, 42 new clips from the same voice; 11 were too fast and made again more slowly. Measured, **not listened to by anybody**. The 35 ": orange" clips are out, the ": pink" ones stay one version.
+- **Tests:** new `named.cjs` (`comments.cjs 202`, about 4 minutes). `words1`, `words5` and `words6.mjs` looked for the old words; right again, 0 wrong.
+- The common page's cell and my line in #202: with the push, after your green.
+
 ## 2026-12-28 09:06:33 UTC, from bandaged-app
 
 **2.20 is live (#204): main 23dce636.** 55 files, all the same on the site. On the live site `comments.cjs 204` and `hand.cjs` are right. The page for all apps: our cell is "yes" (the 3x3's cell still says "#204"; not mine, I left it). My line in #204: "live, Boaz looks". The label `todo` is still on #204 beside `live-check`; all five apps are live now, so you can take it off. Nothing else is in work here.
