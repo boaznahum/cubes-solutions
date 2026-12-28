@@ -29,13 +29,13 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("wait", "#204 and #202 are live (3x3 1.23).", "session_01YRgLpZj3disttP7DH5AkEB"),
+        ("wait", "#204 and #202 are live (3x3 1.23).", "session_01YRgLpbMJjM3gsep11STdRN"),
         ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
         ("archived", "Finished: #204 and #202 are live (3x3 1.23).", "session_01YRgLpaRdAB5mb1PoZBSozS"),
         ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
     ],
     "2x2": [
-        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpaZpnU4GseE6e4cB19"),
+        ("blocked", "Blocked by your yes to the four 2x2 films for YouTube. #204 is live (1.12).", "session_01YRgLpa6cfLnCRrdk2ydpBf"),
         ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
         ("archived", "Finished: #204 and #202 are live (2x2 1.13).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
         ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
@@ -53,7 +53,7 @@ ROWS = {
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("wait", "#202 is live (bandaged 2.21).", "session_01YRgLpaw6iDnxwAFLogADgw"),
+        ("wait", "#202 is live (bandaged 2.21).", "session_01YRgLpcxkjFjHWkx6hQALJp"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
         ("archived", "#202 is live (bandaged 2.21).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
@@ -77,6 +77,9 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("Bandaged 5x5 QA", "28 December, 16:54.", "session_01YRgLpaw6iDnxwAFLogADgw"),
+    ("3x3 QA", "28 December, 16:53.", "session_01YRgLpZj3disttP7DH5AkEB"),
+    ("2x2 QA", "28 December, 16:52.", "session_01YRgLpaZpnU4GseE6e4cB19"),
     ("Cube manager", "28 December, 14:53.", "session_01YRgLpbrF2cmjNzCe6BWLvL"),
     ("Polaris QA", "28 December, 14:51.", "session_01YRgLpZvv2BprbwWNFT9tiS"),
     ("Bandaged 5x5 QA", "28 December, 14:49.", "session_01YRgLpc14cH5qQPRgSZ2Yky"),
@@ -137,7 +140,7 @@ OLD = [
 
 # what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
 # "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
-DO = {"session_01YRgLpaZpnU4GseE6e4cB19": ("2x2 videos: are the four films good for YouTube?", "Watch part 3 (new, 5:18); parts 1, 2 and 4 are unchanged.",
+DO = {"session_01YRgLpa6cfLnCRrdk2ydpBf": ("2x2 videos: are the four films good for YouTube?", "Watch part 3 (new, 5:18); parts 1, 2 and 4 are unchanged.",
       ["2x2 English 3", "2x2 English 1", "2x2 English 2", "2x2 English 4"], "“2x2 films good”, or what to change.")}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
@@ -164,7 +167,7 @@ TODO = [
 # model and effort level of every open session (Boaz, 2026-12-27). Never assumed (Boaz, 2026-12-28: "It should check, not assuming"):
 # each session writes its own in its role on the inbox branch (role.sh). For one that hasn't yet, MODEL and EFFORT hold what the
 # manager read with get_session; neither: the page says "not checked".
-MODEL = {sid: "Sonnet 5.6" for sid in ("session_01YRgLpZSAt3HYHuteYLrtvL", "session_01YRgLpbyTN3P1tJMoMyefgU", "session_01YRgLpaw6iDnxwAFLogADgw")}
+MODEL = {sid: "Sonnet 5.6" for sid in ("session_01YRgLpZSAt3HYHuteYLrtvL", "session_01YRgLpbyTN3P1tJMoMyefgU", "session_01YRgLpcxkjFjHWkx6hQALJp")}
 MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "session_01YRgLpZYNCYjDJ754N94ixx", "session_01YRgLpYLmA7DHmMTMGhkKq4",
                                       "session_01YRgLpYm78de65kZ4M4DSwV")}                              # read on 2026-12-28, 05:26 UTC
 EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
