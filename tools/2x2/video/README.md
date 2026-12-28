@@ -17,7 +17,7 @@ The full video, all four joined: 13:35.
 
 **Boaz said yes to all four parts on 2026-12-28.** Titles, descriptions, tags and English subtitles are in `youtube/`, the thumbnails in `thumbnails/`.
 
-Still to do: Hebrew: the voice (subtitles, descriptions and thumbnails are made: `subtitles_he.py`, `description-he.txt`, `tools/thumb_he.py`, because Boaz asked for them on 2026-12-28; `hebrew.txt` is still a draft that nobody has gone over; the films leave room for it, `room hebrew`).
+Hebrew, because Boaz asked for it on 2026-12-28: subtitles (`subtitles_he.py`), descriptions (`description-he.txt`), thumbnails (`tools/thumb_he.py`) and the voice (`voice_he.py`, `voice_he_full.py`). Nobody has gone over `hebrew.txt` yet; after a change there, make the subtitles and the voice again.
 
 | Script | What it is |
 |---|---|
@@ -71,3 +71,4 @@ The commands of a script are the 3x3's. Different here:
 | `youtube.py`, `youtube/` | title, description, chapters, tags and English subtitles of the five videos: `python3 youtube.py youtube`, again after every change of a film |
 | `thumb.py`, `thumbnails/` | the YouTube thumbnails, before and after, in the look of the 3x3's |
 | `voice_he.py` | the Hebrew voice, into `sound/`; at normal speed, only long pauses are made short |
+| `voice_he_full.py` | the four Hebrew voices joined for the full video, and all five with their names for Drive |
