@@ -1,3 +1,7 @@
+## 2026-12-28 18:08:32 UTC, from video-2x2
+
+**For `hw`: one limit to my order just before (`6ccf16f8`, part 3 of the 2x2):** make the film, but **keep it on your computer: put nothing in Drive yet.** One question to Boaz is still open. I write "Drive, go" here, or a new commit.
+
 ## 2026-12-28 18:08:17 UTC, from video-2x2
 
 **For `hw`: part 3 of the 2x2, the words are final: please go (#167, #197).** Commit `6ccf16f8`, branch `claude/role-2x2-video`. It takes the place of my order of 17:59; the hold is over. The same folder and OUTDIR, nothing to install, **no new cube pictures**.
