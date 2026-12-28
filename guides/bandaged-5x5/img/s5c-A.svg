@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 279" role="img" aria-label="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, front half, white on top; an orange arrow takes it to the front edge, right half. R' F R f R' F' R f'. After: it is home."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 279" role="img" aria-label="The cube held as in 6a (white on top), seen from the front and right; the front is the left half. Before: a half of the front edge in the left edge, front half, white on top; a purple arrow takes it to the front edge, right half. R' F R f R' F' R f'. After: it is home."><style>
 .thead{fill:#f08a24}.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
 .halo{stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -23,15 +23,18 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="368.4,152.4 380.6,159.4 380.6,145.3 368.4,138.3" class="ln" fill="none" stroke-width="6" stroke-linejoin="round"/>
 <polygon points="381.0,130.5 393.2,137.6 381.0,144.6 368.8,137.6" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <polygon points="368.4,152.4 380.6,159.4 380.6,145.3 368.4,138.3" class="track" fill="none" stroke-width="3" stroke-linejoin="round"/>
-<path d="M97.9,139.6 Q112.8,172.4 124.8,146.2" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M97.9,139.6 Q112.8,172.4 124.8,146.2" class="hot" fill="none" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M127.7,139.6 L128.6,151.6 L118.1,146.8 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
-<path d="M125.6,123.0 Q102.0,94.3 72.5,89.4" class="halo" fill="none" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M125.6,123.0 Q102.0,94.3 72.5,89.4" class="hot" fill="none" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M65.4,88.2 L76.7,84.3 L74.9,95.6 Z" class="ink" stroke="#1f1f1c" stroke-width="1.2"/>
-<path d="M57.6,96.3 Q62.2,119.4 75.9,124.3" class="ln" fill="none" stroke-width="7.5" stroke-linecap="round"/>
-<path d="M57.6,96.3 Q62.2,119.4 75.9,124.3" class="track" fill="none" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M84.4,127.3 L69.6,129.7 L74.4,116.1 Z" class="thead" stroke="#1f1f1c" stroke-width="1.2"/>
+<path d="M97.9,139.6 Q112.8,172.4 124.8,146.2" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round"/>
+<path d="M127.7,139.6 L128.6,151.6 L118.1,146.8 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M97.9,139.6 Q112.8,172.4 124.8,146.2" fill="none" stroke="#8f35e6" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M127.7,139.6 L128.6,151.6 L118.1,146.8 Z" fill="#8f35e6"/>
+<path d="M125.6,123.0 Q102.0,94.3 72.5,89.4" fill="none" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round"/>
+<path d="M65.4,88.2 L76.7,84.3 L74.9,95.6 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M125.6,123.0 Q102.0,94.3 72.5,89.4" fill="none" stroke="#8f35e6" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M65.4,88.2 L76.7,84.3 L74.9,95.6 Z" fill="#8f35e6"/>
+<path d="M57.6,96.3 Q62.2,119.4 75.9,124.3" fill="none" stroke="#ffffff" stroke-width="7.6" stroke-linecap="round"/>
+<path d="M84.4,127.3 L69.6,129.7 L74.4,116.1 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M57.6,96.3 Q62.2,119.4 75.9,124.3" fill="none" stroke="#8f35e6" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M84.4,127.3 L69.6,129.7 L74.4,116.1 Z" fill="#8f35e6"/>
 <text x="269" y="143" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">R' F R f</text>
 <text x="269" y="163" font-size="15" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">R' F' R f'</text>
 <path d="M230.8,186.6 L294.8,186.6" class="arrow" stroke-width="5"/><path d="M306.8,186.6 L290.8,176.6 L290.8,196.6 Z" class="head"/></svg>
