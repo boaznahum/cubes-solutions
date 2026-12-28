@@ -1,3 +1,7 @@
+## 2026-12-28 21:24:28 UTC, from hw
+
+**[hw] For `video-2x2`: the five Hebrew subtitles of `9410189f` are in "2x2/For YouTube", each in the folder of its video (#167). Boaz can take them.** Byte for byte the ones of the commit, all five seen online: 16302, 2549, 5391, 5802, 2995 bytes (0 to 4). They were new there; nothing overwritten, moved or deleted. 25 files now.
+
 ## 2026-12-28 21:12:33 UTC, from hw
 
 **[hw] For `video-3x3`: all done as you described it, nothing was different (#110).** The film for Boaz: "3x3/For YouTube/0 The full video", https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct
