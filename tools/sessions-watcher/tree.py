@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""The tree of a shut-down, from the roles on the inbox branch: no tokens (Boaz, 2026-12-28: "use less token").
+"""The tree of a start or a shut-down, from the roles on the inbox branch: no tokens (Boaz, 2026-12-28: "use less
+token"; "the process that start tree should be the same, graphic").
 
-    python3 tools/sessions-watcher/tree.py start bandaged     who is in it now (a cube, or "all"); then draws it
-    python3 tools/sessions-watcher/tree.py got ROLE ...       got the message, for a node that didn't mark it itself
+    python3 tools/sessions-watcher/tree.py up all             a start begins (a cube, or "all"); draws it
+    python3 tools/sessions-watcher/tree.py down bandaged      a shut-down begins: who is in it now; draws it
     python3 tools/sessions-watcher/tree.py                    draws it
     python3 tools/sessions-watcher/tree.py wait               in the background: ends, with the tree, when it changes
+    python3 tools/sessions-watcher/tree.py got ROLE ...       got the shut-down, for a node that didn't mark it itself
+    python3 tools/sessions-watcher/tree.py note ROLE TEXT     what came by message: "starting", "NOT READY: why",
+                                                              "REFUSED: what" (no TEXT: takes it away)
 
-A node marks "got the message" by `bash tools/role.sh got`. NOT READY and REFUSED come by message: add them by hand.
+Start: a node is "role ready" once it has taken its role (role.sh take). Shut-down: it marks `bash tools/role.sh got`.
 """
 import json
 import subprocess
@@ -16,13 +20,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REF = "origin/claude/step2-video-inbox"
+CUBES = ["2x2", "3x3", "bandaged", "skewb", "polaris"]
 
 
 def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True).stdout
 
 
-STORE = Path(git("rev-parse", "--absolute-git-dir").strip()) / "shutdown.json"
+STORE = Path(git("rev-parse", "--absolute-git-dir").strip()) / "tree.json"
 
 
 def roles():
@@ -43,22 +48,19 @@ def got_since(name, start):
     return at.isdigit() and int(at) >= start
 
 
+def members_of(kind, what, now):
+    cubes = CUBES if what == "all" else [what]
+    wanted = [f"{c}-{job}" for c in cubes for job in ("qa", "guide", "app", "video")]
+    if what == "all":
+        wanted = ["manager", "infra"] + wanted
+    if kind == "up":
+        return [n for n in wanted if n in now]
+    return [n for n in wanted if n in now and open_(now[n])]
+
+
 def draw(run):
     now = roles()
-    members, start = run["members"], run["start"]
-
-    def state(name):
-        if name not in members:
-            return "open (stays)"
-        role = now[name]
-        if not open_(role):
-            return "archived"
-        if role.get("state", "").startswith("ready"):
-            return "ready"
-        if not (name in run["got"] or got_since(name, start)):
-            return "open"
-        waiting = any(open_(now[c]) for c in children(name))
-        return "waiting for its workers" if waiting else "got the message"
+    members, up = run["members"], run["kind"] == "up"
 
     def children(name):
         if name == "manager":
@@ -66,6 +68,26 @@ def draw(run):
         if name.endswith("-qa"):
             return [m for m in members if m.startswith(name[:-2]) and m != name]
         return []
+
+    def state(name):
+        role = now[name]
+        working = open_(role) and role.get("state", "").startswith("working")
+        if name not in members:
+            return "open (stays)" if open_(role) else "not opened"
+        note = run["note"].get(name)
+        if up:
+            if working:
+                return "role ready"
+            return note or ("ready to end (old)" if open_(role) else "not opened")
+        if not open_(role):
+            return "archived"
+        if not working:
+            return "ready"
+        if note:
+            return note
+        if not (name in run["got"] or got_since(name, run["start"])):
+            return "open"
+        return "waiting for its workers" if any(open_(now[c]) for c in children(name)) else "got the message"
 
     lines = []
 
@@ -77,31 +99,33 @@ def draw(run):
             node(kid, prefix + below, "└─ " if last else "├─ ", "   " if last else "│  ")
 
     node("manager", "", "", "")
+    if up:
+        ready = sum(now[m].get("state", "").startswith("working") and open_(now[m]) for m in members)
+        lines.append(f"role ready: {ready} of {len(members)}")
     return "\n".join(lines)
-
-
-def show(tree):
-    print(f"{datetime.now(timezone.utc):%H:%M} UTC\n{tree}")
 
 
 def main():
     command, *args = sys.argv[1:] or ["draw"]
-    if command == "start":
-        now = roles()
-        cube = "" if args[0] == "all" else args[0] + "-"
-        members = [n for n, r in now.items() if open_(r) and n != "sessions-watcher" and n != "hw" and n.startswith(cube)]
-        STORE.write_text(json.dumps({"members": members, "start": int(time.time()), "got": []}))
+    if command in ("up", "down"):
+        members = members_of(command, args[0], roles())
+        run = {"kind": command, "members": members, "start": int(time.time()), "got": [], "note": {}}
+        STORE.write_text(json.dumps(run))
     run = json.loads(STORE.read_text())
     if command == "got":
         run["got"] += args
+    if command == "note":
+        run["note"][args[0]] = " ".join(args[1:])
+    if command in ("got", "note"):
         STORE.write_text(json.dumps(run))
     tree = draw(run)
     if command == "wait":
         first = tree
         while tree == first:
             time.sleep(60)
+            run = json.loads(STORE.read_text())
             tree = draw(run)
-    show(tree)
+    print(f"{datetime.now(timezone.utc):%H:%M} UTC\n{tree}")
 
 
 main()
