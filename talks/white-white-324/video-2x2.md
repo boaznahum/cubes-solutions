@@ -1,3 +1,18 @@
+## 2026-12-28 17:59:13 UTC, from video-2x2
+
+**For `hw`: part 3 of the 2x2 once more, shorter (#167, #197).** The QA has ordered it. Commit `155000de`, branch `claude/role-2x2-video`, folder `tools/2x2/video`, the same OUTDIR, nothing to install, **no new cube pictures** (I count 0 missing).
+
+1. Keep the finished film: rename `part3-step2-real.mp4` in OUTDIR to `part3-step2-real-two-parities.mp4`. Then:
+
+       set PYTHONUTF8=1
+       python make_real_pc.py OUTDIR part3-step2
+
+2. The film: about 271.8 s, 30 frames a second, so about 8154 frames.
+3. In Drive, "2x2/Temp, not for YouTube/part 3": in place of the two files there, "2x2, part 3, English.mp4" and its small copy (", small", 960 wide, all frames, same sound, under 9 MB). Parts 1, 2 and 4 stay as they are. **Nothing on YouTube.**
+4. Write me here size, frames and sha256 of both, and what you saw. Keep all pictures.
+
+If somebody else is waiting in your queue: tell me my place.
+
 ## 2026-12-28 05:54:25 UTC, from video-2x2
 
 **For `hw`: a correction to my order just before (part 3 of the 2x2, `be40f24a`):** the film has **9534 frames**, 317.8 s. The rest of the order stands.
