@@ -1,0 +1,479 @@
+1
+00:00:00,000 --> 00:00:06,750
+Hello, and welcome!
+This is the 2x2 cube, and here we learn to solve it.
+
+2
+00:00:06,800 --> 00:00:12,283
+Mixed up, it looks like this.
+We solve it in three steps.
+
+3
+00:00:12,333 --> 00:00:18,483
+The cube has eight corners, and nothing else:
+no edges, and no centres.
+
+4
+00:00:18,533 --> 00:00:26,717
+On a 3x3, the centre tells you the colour of a face.
+Here there is none, so we compare corners with each other.
+
+5
+00:00:26,767 --> 00:00:33,517
+If you know our way for the 3x3,
+there is no new sequence to learn.
+
+6
+00:00:33,567 --> 00:00:43,350
+We begin with the first layer, the white one. Then the yellow corners
+to their places. And last, we orient the yellow corners.
+
+7
+00:00:43,400 --> 00:00:49,150
+First we go quickly over the main steps.
+Then we go slowly through each one.
+
+8
+00:00:49,200 --> 00:00:56,550
+We start from a scramble. We hold it
+with one white corner at the top front left.
+
+9
+00:00:56,600 --> 00:01:08,550
+Goal: the first layer, the white one, on top. The top row of each side
+has one colour. Grey pieces don't matter yet.
+
+10
+00:01:17,000 --> 00:01:22,817
+We turn the cube over: yellow comes on top,
+and the first layer goes to the bottom.
+
+11
+00:01:22,867 --> 00:01:34,817
+Goal: every yellow corner in its place.
+It may still be turned the wrong way.
+
+12
+00:01:42,267 --> 00:01:50,217
+Goal: the whole cube solved.
+We turn each corner in its place, until yellow is on top.
+
+13
+00:01:50,267 --> 00:02:02,217
+On the way the first layer looks broken.
+That is expected: it comes back after the last corner.
+
+14
+00:02:02,667 --> 00:02:08,617
+That is the whole story.
+Now we go slowly, step by step.
+
+15
+00:02:08,667 --> 00:02:12,483
+Step 1, slowly: the first layer, the white one.
+
+16
+00:02:12,533 --> 00:02:21,483
+Goal: four whites on top,
+and the top row of each side in one colour.
+
+17
+00:02:21,533 --> 00:02:30,117
+On the right is the goal. The four corners with a pink outline
+are the white ones. The grey corners don't matter yet.
+
+18
+00:02:30,167 --> 00:02:34,017
+White stays on top, all through this step.
+
+19
+00:02:34,067 --> 00:02:44,150
+Take any corner with white. Hold the cube so that its white is on top,
+and the corner is at the top front left.
+
+20
+00:02:44,200 --> 00:02:50,250
+It is done, without a turn.
+The other three follow it.
+
+21
+00:02:50,300 --> 00:02:55,617
+Look at the front colour of the corner that is done.
+Here it is blue.
+
+22
+00:02:55,667 --> 00:03:02,483
+The next one is the other corner with white and blue.
+There is only one.
+
+23
+00:03:02,533 --> 00:03:12,517
+The left side and the bottom, which we can't see, float beside the cube.
+Here is our corner: white is on the left, and blue is on the bottom.
+
+24
+00:03:12,567 --> 00:03:24,517
+Its place is beside the first one, at the top front right.
+Turn the bottom, until it is right below its place.
+
+25
+00:03:25,133 --> 00:03:30,517
+The corner is at the bottom front right.
+Its white side faces the front.
+
+26
+00:03:30,567 --> 00:03:41,350
+This is the first picture. These four moves put it in.
+
+27
+00:03:41,400 --> 00:03:48,317
+White is on top, and the two front sides have one colour: blue.
+So two corners are done.
+
+28
+00:03:48,367 --> 00:03:58,850
+Turn the whole cube, so that the right side comes to the front.
+The corner that we just finished is now at the top front left.
+
+29
+00:03:58,900 --> 00:04:04,883
+Its front colour is orange. So the next corner
+is the other one with white and orange.
+
+30
+00:04:04,933 --> 00:04:11,250
+This corner is on top already, but not in its place.
+First we take it down.
+
+31
+00:04:11,300 --> 00:04:18,717
+Turn the whole cube, until it is at the top front right.
+
+32
+00:04:18,767 --> 00:04:26,750
+These three moves take it down.
+
+33
+00:04:26,800 --> 00:04:32,683
+Do the same when a corner is in its own place,
+but turned the wrong way.
+
+34
+00:04:32,733 --> 00:04:44,683
+Now turn the whole cube back, until a corner that is done
+is at the front left, and the one beside it isn't done.
+
+35
+00:04:45,233 --> 00:04:53,417
+The corner is right below its place.
+But white faces down: we see it on the bottom, which floats below.
+
+36
+00:04:53,467 --> 00:05:02,917
+First we turn the corner,
+so that white comes to a side.
+
+37
+00:05:02,967 --> 00:05:08,783
+It is still below its place,
+and now its white side faces right.
+
+38
+00:05:08,833 --> 00:05:20,283
+This is the second picture. Now the front turns too.
+
+39
+00:05:20,333 --> 00:05:26,150
+White is on top, and the two front sides are orange.
+Three corners are done.
+
+40
+00:05:26,200 --> 00:05:32,350
+Again, turn the whole cube: the right side comes to the front.
+
+41
+00:05:32,400 --> 00:05:38,283
+The front colour is green. The last corner is the one
+with white, green and red.
+
+42
+00:05:38,333 --> 00:05:47,650
+It is at the bottom front left.
+Turn the bottom, until it is below its place.
+
+43
+00:05:47,700 --> 00:05:57,050
+White is in front. You know the moves.
+
+44
+00:05:57,100 --> 00:06:04,850
+If a corner is in its place already, with white on top
+and the front sides matching, there is nothing to do: go on.
+
+45
+00:06:04,900 --> 00:06:14,783
+The first layer is done.
+Check each side: turn the whole cube.
+
+46
+00:06:14,833 --> 00:06:20,217
+Four whites on top, and the top row of each side has one colour.
+
+47
+00:06:20,267 --> 00:06:25,217
+Next, step 2: the yellow corners.
+
+48
+00:06:25,267 --> 00:06:29,783
+Step 2, slowly. The first layer, the white one, is done.
+
+49
+00:06:29,833 --> 00:06:37,850
+Turn the whole cube over.
+The first layer goes to the bottom, and the yellow corners come up.
+
+50
+00:06:37,900 --> 00:06:49,050
+Goal: every yellow corner in its place.
+It may still be turned the wrong way. Step 3 orients it.
+
+51
+00:06:49,100 --> 00:06:55,250
+Look at the corner at the top front right,
+and at the corner right below it.
+
+52
+00:06:55,300 --> 00:07:02,250
+Leave out yellow on the top one, and white on the bottom one.
+Each has two colours left.
+
+53
+00:07:02,300 --> 00:07:12,183
+On top blue and orange, below it blue and red.
+They are not the same two, so this corner is not in its place.
+
+54
+00:07:12,233 --> 00:07:20,750
+First we need one corner in its place, at the top front right.
+Any one will do, and it may be turned.
+
+55
+00:07:20,800 --> 00:07:26,017
+The left side and the back, which we can't see,
+float beside the cube.
+
+56
+00:07:26,067 --> 00:07:35,017
+Now no corner is in its place.
+So turn the top, until there is one. There always is one.
+
+57
+00:07:35,067 --> 00:07:38,583
+A tick: this corner is in its place.
+
+58
+00:07:38,633 --> 00:07:45,450
+Turn the whole cube,
+until this corner is at the top front right.
+
+59
+00:07:45,500 --> 00:07:54,217
+Compare again: blue and orange, above blue and orange.
+It is in its place, although it is turned and the colours don't meet.
+
+60
+00:07:54,267 --> 00:07:58,817
+From now on, until step 3,
+we don't turn the whole cube.
+
+61
+00:07:58,867 --> 00:08:04,083
+Now count the other three.
+How many of them are in their places?
+
+62
+00:08:04,133 --> 00:08:10,017
+All three? Then this step is done.
+Only one? That is parity, and we see it later.
+
+63
+00:08:10,067 --> 00:08:15,650
+Two can't be:
+then the third is in its place too.
+
+64
+00:08:15,700 --> 00:08:22,550
+Here it is none, as in the guide's picture.
+So we move the other three.
+
+65
+00:08:22,600 --> 00:08:29,517
+The front right corner stays. The arrows show
+where each of the other three must go.
+
+66
+00:08:29,567 --> 00:08:41,517
+These moves take the three round, one place on.
+Is it enough once? We do them, and look again.
+
+67
+00:08:47,433 --> 00:08:59,383
+Look again: the other three are still not in their places.
+So we do the same moves once more.
+
+68
+00:09:03,967 --> 00:09:07,317
+Now all four are in their places.
+
+69
+00:09:07,367 --> 00:09:11,983
+Some yellow sides are not on top yet. That is step 3.
+
+70
+00:09:12,033 --> 00:09:18,183
+Here is another cube.
+Again one corner is in its place, at the top front right.
+
+71
+00:09:18,233 --> 00:09:26,583
+Count the other three: only one is in its place.
+So the other two are swapped. This is called parity.
+
+72
+00:09:26,633 --> 00:09:38,250
+A 3x3 never shows it alone: there, edges are swapped too.
+A 2x2 has no edges, so you see only the corners.
+
+73
+00:09:38,300 --> 00:09:45,650
+The guide's picture: the two at the left change places.
+Don't turn the whole cube before the moves.
+
+74
+00:09:45,700 --> 00:09:50,817
+It is the sequence that you just learned,
+the one that moves three corners round.
+
+75
+00:09:50,867 --> 00:10:00,583
+Do it, turn the top halfway, do it again,
+then turn the top back a quarter.
+
+76
+00:10:00,633 --> 00:10:06,283
+You use it next,
+when none of the three is in its place.
+
+77
+00:10:06,333 --> 00:10:18,283
+And if you know our way for the 3x3, you know it already.
+So there is no new sequence to memorize.
+
+78
+00:10:35,467 --> 00:10:41,783
+Count the other three again.
+All three are in their places, so this step is done.
+
+79
+00:10:41,833 --> 00:10:48,250
+If it is none, move the other three, as before.
+Parity doesn't come again.
+
+80
+00:10:48,300 --> 00:10:56,050
+This is our cube again.
+Every corner is in its place, and the first layer is still done.
+
+81
+00:10:56,100 --> 00:11:01,050
+Next, step 3: we orient the yellow corners.
+
+82
+00:11:01,100 --> 00:11:07,517
+Step 3, the last one. Every corner is in its place.
+Two of them are still turned the wrong way.
+
+83
+00:11:07,567 --> 00:11:16,517
+Goal: the whole cube solved.
+
+84
+00:11:16,567 --> 00:11:23,283
+The two corners with a pink outline must turn,
+until yellow is on top.
+
+85
+00:11:23,333 --> 00:11:31,117
+From now on, don't turn the whole cube. Keep yellow on top,
+and the same side in front until the end.
+
+86
+00:11:31,167 --> 00:11:39,283
+Only the top turns, to bring the next corner
+to the top front right.
+
+87
+00:11:39,333 --> 00:11:46,683
+Below the cube floats its bottom:
+the first layer, the white one, is done.
+
+88
+00:11:46,733 --> 00:11:58,683
+Yellow is on the right side of this corner.
+So we do these moves once.
+
+89
+00:12:01,933 --> 00:12:10,217
+Yellow is on top. The first layer looks broken now.
+That is expected: it comes back after the last corner.
+
+90
+00:12:10,267 --> 00:12:18,183
+Turn only the top, until a corner without yellow on top
+is at the front right.
+
+91
+00:12:18,233 --> 00:12:24,550
+Yellow is on top here. This corner is good, so turn on.
+
+92
+00:12:24,600 --> 00:12:28,783
+This one is good too.
+
+93
+00:12:28,833 --> 00:12:34,650
+This corner has its yellow side in front.
+So we do the same moves twice.
+
+94
+00:12:34,700 --> 00:12:44,950
+Once.
+
+95
+00:12:45,000 --> 00:12:56,950
+Now yellow is on the right, and not on top yet.
+So once more.
+
+96
+00:12:58,833 --> 00:13:03,717
+Yellow is on top, and the first layer is back.
+
+97
+00:13:03,767 --> 00:13:12,350
+Yellow is on top of all four corners.
+Now turn the top, until the sides match.
+
+98
+00:13:12,400 --> 00:13:18,550
+The cube is solved!
+
+99
+00:13:18,600 --> 00:13:27,050
+Remember: yellow on the right, once. Yellow in front, twice.
+And between two corners only the top turns.
+
+100
+00:13:27,100 --> 00:13:35,050
+Now mix your cube, and try it yourself.
+The written guide has every picture. Have fun!
+
