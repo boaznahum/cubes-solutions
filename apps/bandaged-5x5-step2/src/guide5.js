@@ -30,7 +30,7 @@ export const SAY5 = {
   some: n => `${NUMBER[n]} in place already.`,
   // the middle layer
   seek: 'We look for an edge on top with no white.',
-  edge: (a, b) => `Now the ${a} and ${b} edge: orange.`,
+  edge: (a, b) => `Now the ${a} and ${b} edge: pink.`,
   centre: colour => `Its side colour is ${colour}: the ${colour} centre must be in front.`,
   above: 'Turn Uw until it is above that centre.',
   goes: { FR: 'Its top colour fits the right centre: it goes down to the right.', FL: 'Its top colour fits the left centre: it goes down to the left.' },
@@ -46,15 +46,15 @@ export const SAY5 = {
   makesFirst: { dot: 'These moves make an L of the dot.', L: 'These moves make a line of the L.', line: 'These moves make the cross of the line.' },
   cross: 'These moves make the cross.',
   right4: 'Turn Uw until the right edge fits the right centre.',
-  backLeft: 'The edge for the back is on the left: orange.',
-  backFront: 'The edge for the back is in front: orange.',
+  backLeft: 'The edge for the back is on the left: pink.',
+  backFront: 'The edge for the back is in front: pink.',
   lastTwo: 'The right and the back fit. The left and the front must be swapped.',
   swap: 'This is the swap: the left and the front edge change places.',
   sameSwap: 'It is the same swap: the left and the front edge change places.',
   swapReady: 'We turn the top, so that the two edges are in front and on the left.',
   swapBack: 'Turn Uw back.',
   // the corners
-  one: 'One corner is in its place: orange.',
+  one: 'One corner is in its place: pink.',
   none5: 'No corner is in its place. We do the moves once, then one is.',
   stay5: 'It must be at the front, on the right. There it stays.',
   round: 'The moves take the other three corners one place further.',
@@ -100,7 +100,7 @@ export function part5({ cube, step: add, next, slow, later, known }) {
   const square = at => spot(at, at[0]), orange = ats => ats.map(at => ({ place: square(at), colour: 'orange' })), cyan = at => ({ place: square(at), colour: 'cyan' }), stays = marks => marks.map(m => (m.colour === 'cyan' ? { ...m, stays: true } : m)), road = (at, to) => [...(to && to !== at ? [cyan(to)] : []), ...orange([at])];
   const why = (...l) => (slow() ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };
   const carry = (marks, moves) => marks.map(m => (m.colour === 'cyan' ? m : { ...m, place: after(m.place, moves) }));      // a cyan place: slot.js says where it goes
-  const ride = (marks, moves) => marks.map(m => ({ ...m, place: after(m.place, moves) })), legend = { text: 'Orange: the piece. Cyan: where it goes.' };
+  const ride = (marks, moves) => marks.map(m => ({ ...m, place: after(m.place, moves) })), legend = { text: 'Pink: the piece. Cyan: where it goes.' };
   let stage = 'all', pale = 'all';
   const step = s => add({ part: 5, pale, ...s, place: { part: 5, stage: stage === 'all' ? null : stage, ...s.place } });
   /** Turns of the whole cube: the outlines go with it. */
