@@ -1,0 +1,15 @@
+{
+  "about": "How the real 3x3 looks, measured on the photos in tools/beginner-3x3/photos/ (look_measure.py there). Lengths: a piece is 1 wide, the cube is 3. rim: the fine line round the whole cube, so that white shows on a white page (not on the real one). Read by figures.py and tools/beginner-3x3/cube3d.py; the app and the videos can read it too.",
+  "gap": 0.012,
+  "corner_round": 0.055,
+  "bevel": 0.042,
+  "edge_piece": {"about": "Its end towards the centre: a flat bow (part of a big circle), and a round at each side of it.", "bow": 0.943, "round": 0.286},
+  "centre": {"about": "A square with its corners cut by a circle. Its top is flat up to flat_top from the middle, then it slopes down.", "circle": 0.576, "flat_top": 0.47, "slope": 0.7},
+  "coloured_depth": {"about": "How far down from the outside a piece has its colour; below it is black.", "piece": 0.06, "centre": 0.2},
+  "ring": {"about": "The clear ring on the inner sides of a corner piece; out: how far from their middle, towards the corner of the cube.", "radius": 0.11, "thick": 0.012, "out": 0.1, "colour": "#5e5854"},
+  "core": 1.2,
+  "inside": "#141416",
+  "rim": "#8d8a83",
+  "roughness": 0.38,
+  "colours": {"white": "#e8e6e1", "yellow": "#e3df1a", "blue": "#0f50b0", "green": "#35ab2c", "red": "#c8140f", "orange": "#fb6a16", "grey": "#a3a19c"}
+}

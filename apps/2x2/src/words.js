@@ -10,7 +10,12 @@ const UI = {
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פשוט הקשיבו לקול.',
   'Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read': 'בחינם, בלי התקנה ובלי הרשמה. התמונות נשארות בטלפון שלכם. זה דף אינטרנט פשוט ב-GitHub, וכל אחד יכול לקרוא', 'its code': 'את הקוד שלו',
   "Hold the phone straight above each face, and don't turn any layer between the photos.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו שום שכבה בין התמונות.',
-  "A cube without black edges: photos don't work well yet. Mark the corners by hand, or use Scramble or a ready cube.": 'קובייה בלי קצוות שחורים: התמונות עוד לא עובדות טוב. סמנו את הפינות ביד, או בחרו בערבוב או בקובייה מוכנה.',
+  // by hand; the words of the page itself are in ../../shared/byhand.js
+  'By hand': 'ביד', 'Enter your cube by hand': 'להזין את הקובייה ביד', 'The cube you entered': 'הקובייה שהזנתם',
+  'Hold your cube any way you like. This is the side in front.': 'החזיקו את הקובייה איך שנוח לכם. זאת הפאה שמקדימה.',
+  'Turn the whole cube to the left: the side on the right comes to the front.': 'סובבו את כל הקובייה שמאלה: הפאה שמימין עוברת קדימה.',
+  'Tilt the whole cube towards you: the top comes to the front.': 'הטו את כל הקובייה אליכם: הפאה העליונה עוברת קדימה.',
+  'Tilt it towards you twice more: the back comes to the front.': 'הטו אותה אליכם עוד פעמיים: הפאה שמאחור עוברת קדימה.',
   'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'My cubes': 'הקוביות שלי',
   'Tap a cube to go on with it. The last five stay here, and all those with a name.': 'לחצו על קובייה כדי להמשיך איתה. חמש האחרונות נשמרות כאן, וגם כל אלה שיש להן שם.', 'No cubes yet. A cube that you start is kept here, and you can give it a name.': 'אין עדיין קוביות. קובייה שמתחילים לפתור נשמרת כאן, ואפשר לתת לה שם.', 'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
   'Last cube': 'הקובייה האחרונה', 'The cube from your photos': 'הקובייה מהתמונות', 'Name it': 'לתת שם', 'Edit': 'עריכה', 'A name for this cube': 'שם לקובייה', 'Save': 'שמירה', 'Saved': 'נשמרה', 'OK': 'אישור', 'Change the name': 'שינוי השם', 'Waiting for your photos…': 'מחכים לתמונות שלכם…', 'Analyzing your cube…': 'בודקים את הקובייה שלכם…', 'Cancel': 'ביטול', 'Delete': 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', 'No': 'לא', 'Solved. Tap to start again.': 'פתורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה',
@@ -19,8 +24,8 @@ const UI = {
   'Choose a cube': 'בחרו קובייה', 'From the last step alone to a whole cube.': 'מהשלב האחרון בלבד ועד קובייה שלמה.', 'Back': 'חזרה', 'Another': 'ערבוב אחר', 'Start': 'התחלה',
   'With a solved cube in your hand: white on top, blue in front. Do these moves:': 'עם קובייה פתורה ביד: לבן למעלה, כחול מקדימה. עשו את המהלכים האלה:',
   'Now it looks like this. No cube in your hand? Just start and watch.': 'עכשיו היא נראית כך. אין לכם קובייה ביד? פשוט התחילו וצפו.',
-  'Turn the last corners': 'סיבוב הפינות האחרונות', 'The last layer': 'השכבה האחרונה', 
-  'Turn all four corners': 'סיבוב כל ארבע הפינות', 'The last layer, the long way': 'השכבה האחרונה, הדרך הארוכה', 'Three corners fit already': 'שלוש פינות כבר מתאימות', 'A whole cube': 'קובייה שלמה', 'A hard cube': 'קובייה קשה', 'The hardest cube': 'הקובייה הקשה ביותר',
+  'Turn the last corners': 'סיבוב הפינות האחרונות', 'Three corners go round, once': 'שלוש פינות עוברות מקום, פעם אחת', 'Three corners go round, twice': 'שלוש פינות עוברות מקום, פעמיים', 'Parity: two swapped corners, side by side': 'פריטי: שתי פינות שהתחלפו, זו ליד זו', 
+  'Turn all four corners': 'סיבוב כל ארבע הפינות', 'Parity: two swapped corners, across': 'פריטי: שתי פינות שהתחלפו, זו מול זו באלכסון', 'Three corners fit already': 'שלוש פינות כבר מתאימות', 'A whole cube': 'קובייה שלמה', 'A hard cube': 'קובייה קשה', 'The hardest cube': 'הקובייה הקשה ביותר',
   // the photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'להסיר את התמונה', 'Done': 'סיימתי',
   'Tap: show the corners': 'לחצו: סמנו את הפינות', 'Take it again': 'צלמו שוב', 'Found': 'נמצאה',
@@ -69,9 +74,14 @@ const LIKE = [
   [/^The six photos don't fit together\.( The red ones.*?again\.)? Look.*$/, (_, red) => `שש התמונות לא מתאימות זו לזו.${red ? ' האדומות מתאימות הכי פחות: לחצו עליהן, הסירו אותן וצלמו שוב.' : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם שום שכבה בין התמונות.`],
   [/^There (?:is|are) (\d+) (\w+) squares and only (\d+) (\w+) ones\. Each colour must be there 4 times\.(.*)$/, (_, a, x, b, y, more) => `יש ${a} משבצות ${MANY[x]} ורק ${b} ${MANY[y]}. כל צבע צריך להופיע 4 פעמים.${compare(more)}`],
   [new RegExp(`^No cube has a ${PIECE}\\.(.*)$`), (_, cols, more) => `אין בשום קובייה ${piece(cols)}.${compare(more)}`],
-  [new RegExp(`^The ${PIECE} is there twice\\.(.*)$`), (_, cols, more) => `יש פעמיים ${piece(cols)}.${compare(more)}`],
+  [new RegExp(`^The ${PIECE} is there twice\\.(.*)$`), (_, cols, more) => `יש פעמיים ${piece(cols)}.${/held/.test(more) ? asHeld(more) : compare(more)}`],
+  [/^There are (\d+) (\w+) squares\. Each colour is there 4 times\.(.*)$/, (_, n, x, more) => `יש ${n} משבצות ${MANY[x]}. כל צבע מופיע 4 פעמים.${asHeld(more)}`],
+  [/^No corner has (\w+) twice\.(.*)$/, (_, x, more) => `אין פינה עם ${M[x]} פעמיים.${asHeld(more)}`],
+  [/^(\w+) and (\w+) are never on the same corner\.(.*)$/, (_, a, b, more) => `${M[a.toLowerCase()]} ו${M[b]} אף פעם לא נמצאים על אותה פינה.${asHeld(more)}`],
+  [new RegExp(`^The ${PIECE} is the wrong way round: two of its colours have changed places\\.(.*)$`), (_, cols, more) => `${piece(cols)} הפוכה: שניים מהצבעים שלה התחלפו.${asHeld(more)}`],
   [/^Every piece is there, but this cube can't be solved by turning: one corner.*$/, () => 'כל החלקים נמצאים, אבל אי אפשר לפתור את הקובייה הזאת בסיבובים: פינה אחת מסובבת במקום שלה. אם כל המשבצות כמו בקובייה שלכם, פעם סובבו פינה בכוח או הרכיבו אותה לא נכון: סובבו אותה בחזרה במקום שלה.'],
 ];
+const asHeld = more => (more ? ' האם החזקתם כל פאה כמו בתמונה?' : '');
 const compare = more => (more ? ' השוו, ולחצו על המשבצות הלא נכונות.' : '');
 /** A text of the page in its language. A text without a Hebrew one stays English: test/hebrew.* finds it. */
 export function T(t) {

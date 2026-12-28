@@ -1,10 +1,12 @@
 """Realistic made-up photos of scrambled 2x2 cubes, to test the photo reader: six for each cube, in any order, turned any way, tilted a little,
 on a table, in different light. Blender draws the cube of the guide's pictures (tools/2x2/real3d_guide.py). They are not kept in git.
     pip install bpy pillow
-    python3 test/make_photos.py OUTDIR [FIRST LAST]     # cubes FIRST to LAST, 0 to 3 if left out. OUTDIR/N/1.jpg ... 6.jpg and truth.json"""
+    python3 test/make_photos.py OUTDIR [FIRST LAST [white]]     # cubes FIRST to LAST, 0 to 3 if left out. OUTDIR/N/1.jpg ... 6.jpg and truth.json
+    white: a white table, the hardest for a cube without black edges: its white squares are nearly the same (#174)"""
 import importlib.util, json, math, os, random, sys, tempfile  # noqa: E401
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, SPAN = os.path.abspath(sys.argv[1]), [int(a) for a in sys.argv[2:4]] or [0, 3]
+WHITE = sys.argv[4:5] == ["white"]
 sys.path.insert(0, HERE)
 sys.argv = [sys.argv[0], "--out", tempfile.mkdtemp()]
 _spec = importlib.util.spec_from_file_location("drawing_2x2", os.path.join(HERE, "..", "..", "..", "tools", "2x2", "real3d_guide.py"))      # under a name of its own: it imports the 3x3's file of the same name
@@ -29,6 +31,8 @@ def table(rng):
     n, r = t.nodes.new("ShaderNodeTexNoise"), t.nodes.new("ShaderNodeValToRGB")
     n.inputs["Scale"].default_value = rng.choice([1.5, 4, 12])
     a = rng.choice([(.45, .27, .14), (.75, .73, .7), (.16, .17, .2), (.3, .36, .3), (.6, .5, .38)])
+    if WHITE:
+        a = rng.choice([(.8, .8, .8), (.85, .83, .78), (.72, .73, .75)])
     r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = (*[c * .7 for c in a], 1), (*[min(1, c * 1.25) for c in a], 1)
     t.links.new(n.outputs[0], r.inputs[0])
     t.links.new(r.outputs[0], b.inputs["Base Color"])

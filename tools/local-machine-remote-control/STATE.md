@@ -54,6 +54,8 @@ The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `
   yet on these two: do that first, and never mix both in one clip.
 - **Speed of the 3x3 at home** (2026-12-27, #110; three Blenders at once, noise removal on the card): all 4338 pictures of the seven videos in about 12 minutes, 1221 of them with shadow
   faces (1374 x 1374, two renders), the others 700 x 700. They are in `NW\video-output\beginner-3x3-v2\cubes`, drawn from `fcc04a2f`; never mix them with the old `beginner-3x3\cubes` (same names).
+- **Never `FETCH_HEAD` here, always `origin/main`:** the listener in the background fetches the inbox branch at any moment, and `FETCH_HEAD` is then the inbox. A rebase went onto it (2026-12-27; cancelled, nothing lost).
+  So: `git fetch -q origin main && git rebase -q origin/main && git push -q origin HEAD:main`.
 - **`ffprobe` isn't on this computer.** `ffprobe_from_ffmpeg.py` in this folder stands in for it, for `full.py` of the videos: in Ubuntu, `FFMPEG=... FFPROBE=.../ffprobe_from_ffmpeg.py python3 full.py`.
   numpy for a check that runs in Ubuntu: `PYTHONPATH=NW/video-output/wsl-voice`. ffmpeg gives the first frame of a full video twice (its pictures begin 0.02 s after the sound): count with `-fps_mode passthrough`.
 - **Files for a cloud session:** it can fetch only files under 10 MB from Drive. Bigger ones: several zips, each under 9 MB, with their sha256 in the talk.

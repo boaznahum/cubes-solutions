@@ -1,0 +1,82 @@
+// The steps as data (src/script.js), on many mixed cubes in both ways: at the end all corners are home; the count never goes back; every sentence and title has its Hebrew one, and every sentence is said by somebody;
+// a change of the way in the middle still solves it; the address of a cube gives the same cube back; "I'm lost" shows each look once.     node test/script.mjs [HOW_MANY]
+import fs from 'node:fs';
+import { arrows } from '../src/arrows.js';
+import { AXIS, CORNERS, dot, on, step, solved, nameOf, cap } from '../src/cube.js';
+import { mix } from '../src/live.js';
+import { alike, packed, unpacked } from '../src/pack.js';
+import { change, first, inside, made } from '../src/parts.js';
+import { SAY, called, history, pieceAt, script } from '../src/script.js';
+import { GUIDE } from '../src/guide.js';
+import { leafPlace, look, rightLeaves } from '../src/see.js';
+import { CLOSE, OPEN } from '../src/way.js';
+import { T, page } from '../src/words.js';
+const N = +process.argv[2] || 300, bad = {}, wrong = t => { bad[t] = (bad[t] || 0) + 1; }, texts = new Set(['Left', 'Right']), said = new Set(); let seed = 11, kept = 0; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, pages = { beginner: 0, advanced: 0 };
+const home = c => { const at = Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [q.slice(7), nameOf(cap(c.pose[q], q))]), all = at.every(([, p]) => p); if (!all) return false; const sides = new Set(at.map(([q, p]) => [...'UDFBLR'].map(f => +q.includes(f)).join('') + p)); return sides.size === 8; };
+const together = c => { const at = Object.fromEntries(Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [nameOf(cap(c.pose[q], q)), q.slice(7)])); return [...'UDFBLR'].every(f => { const four = Object.keys(at).filter(p => p.includes(f)).map(p => at[p]); return [...'UDFBLR'].some(s => four.length === 4 && four.every(q => q.includes(s))); }); };      // around each face the four corners have one side in common
+/** The colour that all four corners of this face have: the home of its star. */
+const common = (see, f) => [...'WYBGRO'].find(c => CORNERS.map(nameOf).filter(p => p.includes(f)).every(p => [...p].some(x => see[`${p}.${x}`] === c)));
+// the arrow of a turn goes with a star: from where it is to where it comes
+for (const what of ['URF', "URF'", 'ULF', "ULF'", 'URB', "URB'"]) {
+  const pts = arrows({ kind: 'turn', what }, [0, 0, 1])[0], near = p => [...'UDFBLR'].reduce((a, b) => (dot(AXIS[b], p) > dot(AXIS[a], p) ? b : a)), c = step(solved(), OPEN).next, d = step(c, { kind: 'turn', what }).next, from = near(pts[0]), to = near(pts.at(-1));
+  if (from === to || pieceAt(d, to) !== pieceAt(c, from) || [from, to].some(f => 'LBD'.includes(f) && what.slice(0, 3) !== 'ULF')) wrong(`the arrow of ${what} goes from ${from} to ${to}`);
+}
+/** The words of a page against its movements: which way, which corner, the whole puzzle or not. */
+const PLACE = { ULF: 'top front left', ULB: 'top back left', URF: 'top front right', URB: 'top back right', DLF: 'bottom front left', DRF: 'bottom front right', DLB: 'bottom back left', DRB: 'bottom back right' };
+const says = (s, what) => {
+  const page = s.acts.map(a => a.say || a).join(' ');
+  for (const { move: m, say } of s.acts.filter(a => a.move)) {
+    const no = why => wrong(`${what}: "${say}" is said and the movement is ${m.kind} ${m.what}: ${why}`), t = m.kind === 'all' ? page : say, ways = t.match(/(anti)?clockwise/g) || [], way = m.kind === 'all' ? m.what > 0 ? 'anticlockwise' : 'clockwise' : m.what.endsWith("'") ? 'anticlockwise' : 'clockwise', where = Object.entries(PLACE).filter(([, p]) => say.includes(p) && !say.includes(`goes to the ${p}`));
+    if (m.kind === 'hold') { if (!say.startsWith('Turn the whole puzzle')) no('the whole puzzle'); continue; }
+    if (say.startsWith('Turn the whole') || ways.some(w => w !== way)) no('another way'); if (m.kind === 'all' && !(/every corner/i.test(page) && ways.length)) no('every corner'); if (m.kind === 'twist' && !(/^(Twist|This corner)/.test(say) && ways.length)) no('a twist');
+    if (m.kind === 'turn' && !(/^(Right|Left) (up|down)|^(Up|Down)[:.]/.test(say))) no('a turn'); if (where.some(([c]) => c !== m.what.replace("'", '').toUpperCase())) no('another corner');
+    const go = say.match(/^(Right|Left) (up|down)/)?.[0]; if (go && called(m) !== go) no('another turn'); if (/^(Up|Down):/.test(say) && called(m) !== say.split(':')[0]) no('Up and Down');
+  }
+};
+/** Every face of the closed cube has one colour: read from the 38 matrices, not with look(). */
+const oneColour = c => !c.open && [...'UDFBLR'].every(x => new Set(Object.keys(c.pose).filter(q => GUIDE.pieces[q].colours.includes(x)).map(q => on(c.pose[q], AXIS[x]).map(Math.round).join())).size === 1), runs = {};
+const run = (steps, what) => {
+  let count = 0, stage = '', cube = steps[0].cube;
+  for (const s of steps) {
+    if (!alike(cube, s.cube)) wrong(`${what}: a step doesn't begin where the last one ended`); cube = s.turn.reduce((c, m) => step(c, m).next, s.cube); if (!alike(cube, s.after)) wrong(`${what}: after`);
+    if (s.stage !== stage) { stage = s.stage; count = 0; }
+    if (s.stage === 'stars' && s.part && s.title !== 'Half way round' && s.turn.length && steps[steps.indexOf(s) + 1]?.title !== 'Half way round') { const after = steps.slice(steps.indexOf(s) + 1).find(x => x.stage === 'stars' && x.count !== null), says = s.acts.includes(SAY.leftHome), later = steps.slice(steps.indexOf(s) + 1).find(x => x.over && x.stage === 'stars'), runs = new Set(steps.slice(steps.indexOf(s) + 1, steps.indexOf(later)).map(x => x.round)).size; kept += says; if (says !== (after.count === s.count) || says && runs !== 1) wrong(`${what}: "Another star had to leave" is ${says ? '' : 'not '}said and the count goes from ${s.count} to ${after.count}`); }
+    if (s.stage === 'leaves' && s.count !== null && !s.over) {
+      const see = look(s.after), all = rightLeaves(see), says = k => s.acts.some(a => Object.values(SAY.leaf.more)[k] === a), here = s.cube, orange = l => l.filter(m => m.colour === 'orange').map(m => m.piece), cyan = (l, c) => l.filter(m => m.colour === 'cyan').map(m => m.piece || pieceAt(c, m.place));
+      if (s.title === 'Which leaf?' && orange(s.marks).some(q => rightLeaves(look(here)).includes(leafPlace(here, q)))) wrong(`${what}: the leaf in question is right already`);
+      for (const f of orange(s.marks).map(q => leafPlace(s.after, q))) { if (s.sequence && !all.includes(f)) wrong(`${what}: the leaf didn't come to its place`); if (!s.sequence && s.title !== 'Get ready' && !f.startsWith('U') && !f.startsWith('DRF')) wrong(`${what}: after the hold the leaf is at ${f}`); }
+      if (s.sequence) { const up = all.length - rightLeaves(look(s.cube)).length, round = s.part === 'The last three leaves'; runs[round ? 'round' : s.acts.some(a => a.say === SAY.leaf.short.Up) ? 'short' : 'elevator'] = 1 + (runs[round ? 'round' : s.acts.some(a => a.say === SAY.leaf.short.Up) ? 'short' : 'elevator'] || 0); if (!round && (says(0) !== (up === 2) || says(1) !== (up === 3) || s.acts.includes(SAY.leaf.left) !== (up < 1))) wrong(`${what}: ${up} leaves more, and the sentence says something else`); if (round && up !== 3) wrong(`${what}: round brings ${up}`);
+        if (!round && cyan(s.marks, s.after)[0] !== orange(s.marks)[0]) wrong(`${what}: the leaf is not in the outlined place at the end`); if (s.acts.filter(a => a.move).length !== s.sequence.length) wrong(`${what}: the title has other moves`); }
+      for (const [c, faces, when] of [[s.cube, s.faces || [], 'before'], [s.after, s.then || s.faces || [], 'after']]) for (const q of orange(s.marks)) { const f = leafPlace(c, q).split(':')[1]; if ('LBD'.includes(f) && !faces.includes(f)) wrong(`${what}: "${s.title}", ${when}: a leaf is on a hidden face and nobody sees it`); }
+      const shown = q => s.colour3(q); if ([...orange(s.marks), ...cyan(s.before, s.cube)].some(q => !shown(q))) wrong(`${what}: "${s.title}": an outlined piece is grey`);
+    }
+    if (s.count !== null) { if (s.count < count) wrong(`${what}: the count goes back`); count = s.count; }
+    says(s, what);
+    texts.add(s.title); for (const a of s.acts) { const t = a.say || a; if (typeof t !== 'string') wrong(`${what}: no sentence in "${s.title}"`); texts.add(t); said.add(t); }
+    for (const m of [...s.marks, ...s.before, ...s.acts.flatMap(a => a.marks || [])]) if (!m.piece && !m.place) wrong(`${what}: an outline of nothing in "${s.title}"`);
+    for (const [k, a] of s.acts.entries()) for (const [word, colour] of [['cyan outline', 'cyan'], ['orange outline', 'orange']]) if ((a.say || a).includes(word)) { const now = (a.marks || s.acts.slice(0, k).findLast(x => x.marks)?.marks || s.before), m = now.find(x => x.colour === colour), then = s.acts.slice(0, k + 1).filter(x => x.move && !a.marks).reduce((c, x) => step(c, x.move).next, s.cube); if (!m || colour === 'cyan' && now.some(x => x.piece === pieceAt(then, m.place))) wrong(`${what}: "${word}" is said and not to be seen`); }
+    s.turn.forEach(m => texts.add(called(m)));
+    if (s.stage === 'stars') for (const [when, marks, c] of [['before', s.before, s.cube], ['at the end', s.marks, s.after], ['while it is said', s.acts.find(a => a.say?.startsWith('All 4 corners'))?.marks || [], s.cube]]) { const to = marks.find(m => m.place?.length === 1), star = marks.find(m => m.piece?.startsWith('star')); if (!to) continue; const see = look(c), f = [...'UDFBLR'].find(x => pieceAt(c, x) === star.piece); if (common(see, to.place) !== see[f]) wrong(`${what}: "${s.title}", ${when}: the outlined home is not the one of the star`); }
+  }
+  if (steps.some(s => s.none)) wrong(`${what}: no answer`); if (!steps.at(-1).solved || !steps.at(-1).end || !oneColour(cube)) wrong(`${what}: the cube is not solved`);
+};
+run(script(unpacked("URB'_ulb_drb_DLB'_urf_ulb_ULF'_ulb'_DLB'_DRB'_DRF_ULB'_drb_URF_urb'_dlf_urf'_URB_DRF'_URB'_DRB'_DLB'_URB'_DRB_ulb'_URF'_DRB_urf_ULF'_DRF'~UF~1"), 'beginner'), 'beginner');      // a rare one: the corner of a wrong leaf is held right already
+for (let n = 0; n < N; n++) {
+  let cube = n ? [OPEN, ...mix(3 + n % 30, random)].reduce((c, m) => step(c, m).next, solved()) : solved(); if (n % 2 && n > 1) cube = step(cube, CLOSE).next;
+  if (!alike(cube, unpacked(packed(cube)))) wrong('packed');
+  for (const way of ['beginner', 'advanced']) { const steps = script(cube, way, { from: ['bank', 'scramble', 'hand'][n % 3] }); pages[way] += steps.length; run(steps, way); const looks = history(steps, steps.length - 1).map(h => packed(h.cube)); if (looks.some((l, i) => l === looks[i - 1])) wrong('lost: the same look twice'); for (const h of history(steps, steps.length - 1)) { const s = steps[h.on.step], c = s.turn.slice(0, h.on.done).reduce((c, m) => step(c, m).next, s.cube), next = steps[h.on.step + 1]; if (!alike(c, h.cube) || h.on.done === s.turn.length && next && !next.turn.length) wrong('lost: goes on from another look, or from an earlier page than needed'); } if (looks.at(-1) !== packed(cube)) wrong("lost: it doesn't end with the cube of the start"); }
+  let parts = [first(cube, 'beginner')], at = 0, way = 'beginner';
+  for (let k = 0; k < 3; k++) { const steps = made(parts, 'bank'); at += Math.floor(random() * (steps.length - at)); const s = steps[at], done = Math.floor(random() * (s.turn.length + 1)); way = way === 'beginner' ? 'advanced' : 'beginner'; const to = change(parts, 'bank', at, inside(s, done), way); parts = to.parts; const now = made(parts, 'bank'); at = to.go ?? at; if (!now[at]) wrong('change: the place is gone'); run(now, 'change'); }
+}
+const flat = o => Object.values(o).flatMap(v => (typeof v === 'string' ? [v] : typeof v === 'object' ? flat(v) : [])), never = flat(SAY).filter(t => !said.has(t) && t !== SAY.no);
+JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8')).forEach(c => texts.add(c.name)); flat(SAY).forEach(t => texts.add(t));
+const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), body = html.slice(html.indexOf('<body>'), html.indexOf('<script type="module">')).replace(/<script>.*?<\/script>|<!--.*?-->/gs, '').replace(/<(\w+)[^>]* data-own[^>]*>.*?<\/\1>/gs, '');
+for (const [, t] of body.matchAll(/>([^<>]*[A-Za-z][^<>]*)</g)) texts.add(t.trim()); for (const [, t] of body.matchAll(/aria-label="([^"]+)"/g)) if (t !== 'Menu') texts.add(t);
+for (const f of ['app', 'draw', 'free']) for (const [, t] of fs.readFileSync(new URL(`../src/${f}.js`, import.meta.url), 'utf8').matchAll(/\bT\((?:[^()]*\? )?'((?:[^'\\]|\\.)+)'/g)) texts.add(t.replace(/\\n/g, '\n'));
+['Step 2 of 3: The stars · 3 of 6 done', 'Steps 1 and 2 · 19 turns', 'White star', 'Skip to Step 2', 'Skip to Step 3', 'Skip to the end', 'Steps 1 to 3 · 60 turns', 'Step 3 of 3: The leaves · 21 of 24 done', 'Yellow-orange leaf', 'Advanced starts after this leaf.', 'Beginner starts after this leaf.', '1 move back, just after Up.', '3 moves back, just after a twist.', 'Step 1 of 3: The corners · 2 of 4 done', 'Step 1 of 3: The corners', 'Step 2 in the guide', 'White-red corner', 'Step 1 · 2 turns', 'Step 1 · 1 turn', 'Now.', 'Now, just after Right down.', '1 move back, just after the turn to the left.', '9 moves back, the cube you started with.'].forEach(t => texts.add(t));
+texts.delete('&nbsp;'); texts.delete('star'); texts.delete(', the cube you started with');
+page.lang = 'he'; ['every corner was twisted half a click', 'every corner was twisted back half a click', 'the turn to the left', 'the whole puzzle was turned'].forEach(t => { texts.delete(t); texts.add(`2 moves back, just after ${t}.`); });
+const none = [...texts].filter(t => { const h = T(t); return !/[א-ת]/.test(h) || /[A-Za-z]{3,}/.test(h.replace('GitHub', '').replace('Cookie', '')); });
+console.log(`${N} cubes: pages ${Math.round(pages.beginner / N)} beginner, ${Math.round(pages.advanced / N)} advanced; ${texts.size} texts; ${kept} times a star had to leave its home; leaves: ${JSON.stringify(runs)}`);
+if (none.length) wrong(`no Hebrew for: ${none.join(' | ')}`); if (N >= 100 && never.length) wrong(`never said: ${never.join(' | ')}`);
+for (const [t, n] of Object.entries(bad)) console.log(`WRONG ${n} times: ${t}`); process.exit(Object.keys(bad).length ? 1 : 0);

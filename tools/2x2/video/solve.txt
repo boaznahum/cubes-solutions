@@ -1,0 +1,5 @@
+start R' B' R U L' U L' F2 U B' F2 x y'
+1 R' D R y2 R' D' R y' R' D2 R D2 F D' F' y R' D R
+over x2
+2 U y' U R U' L' U R' U' L U R U' L' U R' U' L
+3 R' D' R D R' D' R D U R' D' R D R' D' R D R' D' R D R' D' R D U'

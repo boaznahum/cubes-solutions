@@ -44,7 +44,7 @@ const TESTS = {
   } },
   175: { says: 'the voice', test: async ({ page }) => {
     // The clips themselves: voice_check.py, real_voice.cjs; the speaker: voice_button.cjs. Here: does every sentence have its clip, and does the reader have the speaker?
-    const fs = require('fs'), path = require('path'), { all } = await import('../build/voice_list.mjs'), index = JSON.parse(fs.readFileSync(path.join(__dirname, '../voice/index.json'), 'utf8')), got = all.filter(t => index[t] && fs.existsSync(path.join(__dirname, '../voice', index[t]))).length, p = await page(); await ready(p, 4);
+    const fs = require('fs'), path = require('path'), { all } = await import('../build/voice_list.mjs'), index = JSON.parse(fs.readFileSync(path.join(__dirname, '../voice/index.json'), 'utf8')), got = all.filter(t => index[t] && fs.existsSync(path.join(__dirname, '../voice', index[t]))).length, p = await page(); await ready(p, 6);
     const there = await p.isVisible('#sound'); return [got === all.length && there, `${got} of ${all.length} sentences have an English clip; the speaker is there: ${there}`];
   } },
   176: { says: 'on the site, with links', test: async () => {
@@ -68,10 +68,46 @@ const TESTS = {
   177: { says: 'Hebrew', test: async ({ page }) => {
     const p = await page('', { quick: true }), left = [], english = () => p.evaluate(() => { const l = [], w = document.createTreeWalker(document.body, 4); for (let n; (n = w.nextNode());) { const e = n.parentElement; if (e.closest('script, style, [data-own], [dir=ltr]') || !e.checkVisibility()) continue; const t = n.data.replace(/GitHub|\b[UDFBRLxyz][2']?(?![a-z])/g, ''); if (/[A-Za-z]{2}/.test(t)) l.push(n.data.trim()); } return l; });
     await p.click('#lang'); await p.waitForTimeout(200); left.push(...await english()); const rtl = await p.evaluate(() => document.documentElement.dir); await p.click('#scramble'); await p.waitForTimeout(200); left.push(...await english()); await p.click('#mixBack');
-    await ready(p, 3); const pages = await walk(p, async () => left.push(...await english()));
-    const q = await page(); await ready(q, 4); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
+    await ready(p, 5); const pages = await walk(p, async () => left.push(...await english()));
+    const q = await page(); await ready(q, 6); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
     const { all } = await import('../build/voice_list.mjs'), clips = Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../voice/he/index.json'), 'utf8'))).length; if (clips < all.length) left.push(`${clips} of ${all.length} Hebrew clips`);
-    return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `not yet: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}`];
+    return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `not yet: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}${[...p.errors, ...q.errors].length ? '; ERRORS on the page: ' + few([...p.errors, ...q.errors]) : ''}`];
+  } },
+  196: { says: 'pictures come back after the background', test: async ({ page }) => {
+    // Every canvas emptied, as a phone may do it; all screens, point for point: picture_lost.cjs. Here: a photo, and the cubes of the list
+    const p = await page(), blank = sel => p.evaluate(async sel => { const full = () => [...document.querySelectorAll(sel)].filter(c => c.width && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v)).length, was = full(); for (const c of document.querySelectorAll(sel)) c.getContext('2d').clearRect(0, 0, c.width, c.height); const gone = full(); document.dispatchEvent(new Event('visibilitychange')); await new Promise(r => setTimeout(r, 600)); return [was, gone, full()]; }, sel);
+    await p.setInputFiles('#files', require('path').join(__dirname, 'sets/plain-table/1.jpg')); await p.waitForFunction(() => document.querySelectorAll('#thumbs canvas').length === 1 && !document.getElementById('problem').classList.contains('busy'), null, { timeout: 60000 });
+    const photo = await blank('#thumbs canvas'); await p.click('#choose'); await p.waitForSelector('#list canvas'); await p.waitForTimeout(800); const list = await blank('#list canvas'), good = ([was, gone, now]) => was > 0 && gone === 0 && now === was;
+    return [good(photo) && good(list), `emptied and drawn again: the photo ${good(photo)}, the ${list[0]} cubes of the list ${good(list)}`]; } },
+  187: { says: 'two swapped corners are called parity', test: async ({ page }) => {
+    // What the reader sees on the way through the two ready cubes with that name; that it is said once and at the right moment: script.mjs
+    const wrong = [], names = await (await page()).evaluate(async () => (await (await fetch('cubes.json')).json()).map(c => c.name)), two = names.flatMap((n, i) => (/^Parity: two swapped corners/.test(n) ? [i] : [])); if (two.length !== 2) wrong.push(`${two.length} ready cubes with the name`);
+    await Promise.all(two.flatMap(i => ['beginner', 'advanced'].flatMap(way => ['en', 'he'].map(async lang => {
+      const p = await page('', { quick: true }); let seen = ''; if (lang === 'he') await p.click('#lang'); await ready(p, i); await p.click('#sound'); await p.click(`[data-way=${way}]`);
+      for (let k = 0; k < (way === 'advanced' ? 3 : 6); k++) { if (k > (way === 'advanced' ? 0 : 4)) await p.waitForFunction(() => /Repeat|שוב/.test(document.getElementById('pause').getAttribute('aria-label')), null, { timeout: 60000 }); /* a page says its sentences one after the other */ seen += ' ' + await p.textContent('#rolled'); await next(p); await p.waitForTimeout(150); } const word = lang === 'he' ? /קוראים פריטי/ : /called parity/, why = lang === 'he' ? /צלעות מתחלפות/ : /edges are swapped too/;
+      if (!word.test(seen)) wrong.push(`${lang}, ${way}, cube ${i + 1}: the word isn't seen`); if (why.test(seen) !== (way === 'beginner')) wrong.push(`${lang}, ${way}, cube ${i + 1}: the sentence about the 3x3`); wrong.push(...p.errors);
+    }))));
+    const guide = await (await page()).evaluate(async () => (await (await fetch('../../guides/2x2/index.html')).text()).includes('called parity')); if (!guide) wrong.push('the word is not in the guide');
+    return [!wrong.length, wrong.length ? few(wrong) : 'both ready cubes, both ways, English and Hebrew; the guide has it too'];
+  } },
+  197: { says: 'Step 2: one corner first, then count the other three', test: async ({ page }) => {
+    // The four ready cubes of Step 2: which cases come, and no turn of the whole cube once the other three are counted; then the words as a reader sees them, in both languages
+    const wrong = [], want = { 2: 'places', 3: 'places places', 4: 'places-parity', 5: 'places-parity places places' }, p = await page(), got = await p.evaluate(async () => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { SAY, script } = await load('guide.js'), { ready } = await load('bank.js'), { readPage } = await load('page.js'), { cases } = readPage(await (await fetch('../../guides/2x2/index.html')).text());
+      return (await (await fetch('cubes.json')).json()).map(c => { const s = script(ready(c), cases, 'beginner').filter(x => x.stage === 'places'), says = x => x.acts.map(a => a.say || a), k = s.findIndex(x => says(x).includes(SAY.others));
+        return [s.filter(x => x.rule && !(x.at > 0) && !/^[2-9] of/.test(x.sum || '')).map(x => x.rule.case).join(' '), k > 0 && !s.slice(k).some(x => x.turn.some(m => /[xyz]/.test(m)))]; });
+    });
+    for (const [n, cases] of Object.entries(want)) if (got[n][0] !== cases || !got[n][1]) wrong.push(`cube ${+n + 1}: ${got[n]}`);
+    await Promise.all(['en', 'he'].map(async lang => { const q = await page('', { quick: true }); if (lang === 'he') await q.click('#lang'); await ready(q, 5); await q.click('#sound'); await q.click('[data-way=beginner]'); let seen = '';
+      for (let k = 0; k < 5; k++) { seen += ' ' + await q.textContent('#rolled'); await next(q); await q.waitForTimeout(150); } seen += ' ' + await q.textContent('#rolled'); if (!(lang === 'he' ? /סופרים את שלוש האחרות/ : /Now count the other three/).test(seen)) wrong.push(`${lang}: the counting isn't seen`); wrong.push(...q.errors); }));
+    return [!wrong.length, wrong.length ? few(wrong) : 'none (once, twice) and parity (then done, then the moves twice); no turn of the whole cube after the counting; English and Hebrew'];
+  } },
+  189: { says: 'enter the cube by hand', test: async ({ page }) => {
+    // The cube of the six real photos, from the button to the guiding, with a fault on the way. All the rest: hand.mjs, hand.cjs
+    const p = await page('', { quick: true }), real = require('./hand_cube.cjs').real(), { SIDES } = await import('../src/hand.js'), put = async (id, k = real[id]) => { await p.click(`#hand [data-key=colour${k}]`); await p.click(`#hand .face [data-key=${id}]`); };
+    await p.click('#byHand'); let fault = ''; for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); for (const [id] of s.cells) { if (id === SIDES[2].cells[0][0]) { await put(id, 'B'); fault = await p.textContent('#hand .say'); } await put(id); } if (n === 3) await p.reload(); }
+    await p.click('#hand [data-do=on]'); const right = await p.isEnabled('#yes'); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const good = right && /blue twice/.test(fault) && !p.errors.length;
+    return [good, `the cube of the real photos goes through: ${right}; a wrong square is noticed at once: "${fault}" ${p.errors.join()}`];
   } },
 };
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };

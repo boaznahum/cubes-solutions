@@ -19,12 +19,18 @@ function holds(t, c, marks, s, coming) {
   if (m) { if (m[0] === 'which') return m[1] === m[2] && c.see('UFL', 'F') === LETTER[m[1]] && fitsUp('UFL'); return list(m.slice(1)) === c.piece(m[0] === 'above' ? 'UFR' : 'DFR').replace(m[0] === 'above' ? 'Y' : 'W', ''); }
   const now = /^Now the (\w+), (\w+) and (\w+) corner: orange\.$/.exec(t); if (now) return orange.length === 1 && c.piece(at) === list(now.slice(1)) && c.piece(at).includes('W') && c.piece(at).includes(c.see('UFL', 'F'));
   const white = Object.entries(SAY.white).find(([, x]) => x === t); if (white) return at === 'DFR' && c.see(at, white[0]) === 'W';
-  const row = Object.entries(SAY.take).find(([, x]) => x === t); if (row) return orange.length === +row[0] && orange.every(p => c.piece(p).includes('W'));
-  const count = Object.entries(SAY.count).find(([, x]) => x === t); if (count) return TOP.filter(p => home(c, p)).length === +count[0] && orange.length === +count[0] && orange.every(p => home(c, p));
+  const row = Object.entries(SAY.take).find(([, x]) => x === t); if (row && s.stage === 'places') return orange.length === 1 && home(c, at); if (row) return orange.length === +row[0] && orange.every(p => c.piece(p).includes('W'));
+  const rights = TOP.filter(p => home(c, p)), others = TOP.filter(p => !home(c, p)).sort().join(), across = ['UBL,UFR', 'UBR,UFL'].includes([...rights].sort().join()), after = m => c.copy().turn(m), all = x => TOP.every(p => home(x, p));
+  const count = Object.entries(SAY.count).find(([, x]) => x === t); if (count) { const n = +count[0] ? +count[0] : count[0] === '0' ? 0 : 2; return rights.length === n && orange.length === n && orange.every(p => home(c, p)) && (n !== 2 || across === (count[0] === 'across')); }
+  const three = Object.entries(SAY.rest).find(([, x]) => x === t); if (three) return home(c, 'UFR') && rights.length === 1 + +three[0] && orange.length === +three[0] && orange.every(p => p !== 'UFR' && home(c, p));
   const T = { [SAY.here]: () => at === 'UFL' && fitsUp(at), [SAY.hereRow]: () => orange.includes('UFL') && orange.every(fitsUp), [SAY.fit]: () => fitsUp('UFL') && fitsUp('UFR') && c.see('UFL', 'F') === c.see('UFR', 'F'), [SAY.place]: () => cyan.length === 1 && cyan[0] === 'UFR' && !(fitsUp('UFR') && c.see('UFR', 'F') === c.see('UFL', 'F')),
     [SAY.fits]: () => at === 'UFR' && fitsUp(at) && c.see(at, 'F') === c.see('UFL', 'F'), [SAY.pass]: () => at === 'UFR' && coming === 'y', [SAY.good]: () => at === 'UFR' && fitsUp(at) && c.see(at, 'F') === c.see('UFL', 'F'), [SAY.topWrong]: () => at[0] === 'U' && at !== cyan[0] && cyan.length === 1, [SAY.topTurned]: () => at === 'UFR' && !cyan.length && !(fitsUp(at) && c.see(at, 'F') === c.see('UFL', 'F')),
-    [SAY.atBottom]: () => at[0] === 'D', [SAY.under]: () => at[0] === 'D' && s.after.piece('DFR') === c.piece(at), [SAY.takeOut]: () => at === 'UFR', [SAY.roll]: () => c.see('DFR', 'D') === 'W', [SAY.sameTwo]: () => home(c, 'UFR'), [SAY.notSame]: () => !home(c, 'UFR'), [SAY.never]: () => TOP.filter(p => home(c, p)).length !== 1,
-    [SAY.stays]: () => orange.length === 1 && home(c, at), [SAY.round]: () => home(c, 'UFR') && !orange.includes('UFR'), [SAY.roundAgain]: () => home(c, 'UFR') && TOP.filter(p => home(c, p)).length === 1, [SAY.over.next]: () => TOP.every(fitsUp) && down(c) === 'x2', [SAY.over.places]: () => TOP.every(p => home(c, p)), [SAY.already.first]: () => down(c) !== null, [SAY.from]: () => down(c) !== null, [SAY.already.places]: () => TOP.every(p => home(c, p)) && down(c) === '',
+    [SAY.atBottom]: () => at[0] === 'D', [SAY.under]: () => at[0] === 'D' && s.after.piece('DFR') === c.piece(at), [SAY.takeOut]: () => at === 'UFR', [SAY.roll]: () => c.see('DFR', 'D') === 'W', [SAY.sameTwo]: () => home(c, 'UFR'), [SAY.notSame]: () => !home(c, 'UFR'),
+    [SAY.stays]: () => orange.length === 1 && home(c, at), [SAY.round]: () => home(c, 'UFR') && !orange.includes('UFR'), [SAY.roundAgain]: () => home(c, 'UFR') && TOP.filter(p => home(c, p)).length === 1, 
+    [SAY.turnOn]: () => rights.length === 1, [SAY.none1]: () => !rights.length, [SAY.untilOne]: () => !rights.length && s.turn.length === 1 && /^U['2]?$/.test(s.turn[0]) && TOP.some(p => home(s.after, p)), [SAY.one]: () => rights.length >= 1, [SAY.noTurnYet]: () => home(c, 'UFR') && orange.join() === 'UFR', [SAY.others]: () => home(c, 'UFR'), [SAY.othersAgain]: () => home(c, 'UFR') && rights.length === 1, [SAY.atLeft]: () => home(c, 'UFR') && rights.length === 2, [SAY.hold]: () => rights.length === 2 && !across && ['UFL', 'UFR'].every(p => !home(s.after, p) || all(s.after)),
+    [SAY.parity]: () => rights.length === 2, [SAY.parityWhy]: () => rights.length === 2,
+    [SAY.twice]: () => home(c, 'UFR') && rights.length === 2, [SAY.swap]: () => others === 'UFL,UFR' && all(after("R' F R' B2 R F' R' B2 R2 U'")), [SAY.swapAcross]: () => across,
+    [SAY.over.next]: () => TOP.every(fitsUp) && down(c) === 'x2', [SAY.over.places]: () => TOP.every(p => home(c, p)), [SAY.already.first]: () => down(c) !== null, [SAY.from]: () => down(c) !== null, [SAY.already.places]: () => TOP.every(p => home(c, p)) && down(c) === '',
     [SAY.already.twist]: () => c.solved(), [SAY.yellowUp]: () => down(c) === 'x2', [SAY.find]: () => TOP.some(p => c.see(p, 'U') !== 'Y') && c.see('UFR', 'U') === 'Y', [SAY.following]: () => c.see('UFR', 'U') === 'Y', [SAY.times[2]]: () => c.see('UFR', 'R') === 'Y', [SAY.times[4]]: () => c.see('UFR', 'F') === 'Y', [SAY.sides]: () => TOP.every(p => c.see(p, 'U') === 'Y') && s.after.solved(), [SAY.solved]: () => c.solved(), [SAY.ready]: () => c.solved() }[t];
   return T ? T() : true;
 }
@@ -37,12 +43,18 @@ function arrowTrue([kind, a, ...b], act, next, s, c, k) {
     const [, face, to] = /(?:the (right|back|left|front|bottom) face|yellow) comes to the (front|top)/.exec(act.say) || [], F = { right: 'R', back: 'B', left: 'L', front: 'F', bottom: 'D' }, t = { front: 'F', top: 'U' }[to], after = c.copy().turn(a), all = (x, f) => PLACES.filter(p => p.includes(f)).map(p => x.see(p, f)).sort().join();
     return !!t && centre(end) === t && all(after, t) === all(c, face ? F[face] : 'D') && (face || !all(after, 'U').includes('W'));
   }
+  if (kind === 'swap') {                                               // the whole case, and for two across the top after it: these two have changed places, the others not
+    const end = c.copy().turn(s.rule.moves.join(' '));
+    return ['', 'U', 'U2', "U'"].some(m => { const x = end.copy().turn(m); return x.piece(a) === c.piece(b[0]) && x.piece(b[0]) === c.piece(a) && TOP.every(p => p === a || p === b[0] || x.piece(p) === c.piece(p)); });
+  }
   const now = c.copy(); for (let n = 0; n < (kind === 'roll' ? s.rule.parts.length : 1); n++) now.turn(s.sequence.join(' '));
   if (kind === 'round') return !(s.at > 0) && [a, ...b].every((x, i, l) => c.piece(x) === now.piece(l[(i + 1) % l.length])) && c.piece('UFR') === now.piece('UFR');
   return kind === 'roll' && c.see(a, b[0]) === 'Y' && now.see(a, 'U') === 'Y' && now.piece(a) === c.piece(a);
 }
 const total = { beginner: [0, 0, 0], advanced: [0, 0, 0] }, kinds = {};
 function check(steps, way, start) {
+  const told = steps.flatMap(s => s.acts.map(text)), swapped = told.findIndex(t => /The other two are swapped\.$/.test(t || ''));                       // two swapped corners: the name, right after it, once (#187)
+  if (way in total && (told.filter(t => t === SAY.parity).length !== (swapped < 0 ? 0 : 1) || swapped >= 0 && told[swapped + 1] !== SAY.parity)) wrong(`${way}: parity is not said once, right after the two swapped corners`);
   const end = steps[steps.length - 1];
   if (!end.after.solved() || !end.end) wrong(`${way}: not solved at the end`);
   steps.forEach((s, i) => {

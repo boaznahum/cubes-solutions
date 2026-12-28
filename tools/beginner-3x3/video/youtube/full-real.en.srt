@@ -1,989 +1,1081 @@
 1
-00:00:00,000 --> 00:00:06,250
+00:00:00,000 --> 00:00:05,083
 Hello, and welcome!
 This is the 3x3 cube, and here we learn to solve it.
 
 2
-00:00:06,300 --> 00:00:11,483
+00:00:05,133 --> 00:00:11,050
 Mixed up, it looks like this.
 We bring it back one layer at a time.
 
 3
-00:00:11,533 --> 00:00:16,317
+00:00:11,100 --> 00:00:15,083
 Each face has a centre. It tells you
 the colour of that face.
 
 4
-00:00:16,367 --> 00:00:19,183
+00:00:15,133 --> 00:00:18,050
 Edges have two colours.
 
 5
-00:00:19,233 --> 00:00:21,750
+00:00:18,100 --> 00:00:20,550
 Corners have three.
 
 6
-00:00:21,800 --> 00:00:26,917
-First the white layer, then the middle layer,
-and last the yellow layer.
+00:00:20,600 --> 00:00:27,950
+We solve one layer after the other: the first layer, the white one,
+then the second layer, and the last layer, the yellow one.
 
 7
-00:00:26,967 --> 00:00:32,850
+00:00:28,000 --> 00:00:33,350
 First we go quickly over the main steps.
 Then we go slowly through each one.
 
 8
-00:00:32,900 --> 00:00:37,217
+00:00:33,400 --> 00:00:37,417
 We start from a scramble,
 with the white centre on top.
 
 9
-00:00:37,267 --> 00:00:49,217
+00:00:37,467 --> 00:00:49,417
 Goal: a white cross on top. The side of each edge
 matches its centre. Grey pieces don't matter yet.
 
 10
-00:00:53,967 --> 00:01:05,917
+00:00:53,867 --> 00:01:05,817
 Goal: the four white corners in place.
-Then the whole white layer is done.
+Then the first layer, the white one, is done.
 
 11
-00:01:10,867 --> 00:01:16,250
+00:01:10,767 --> 00:01:15,450
 We turn the cube over: yellow on top.
 It stays that way to the end.
 
 12
-00:01:16,300 --> 00:01:28,250
-Goal: the four edges of the middle layer.
-The white layer stays solved.
+00:01:15,500 --> 00:01:27,450
+Goal: the four edges of the second layer.
+The first layer, the white one, stays solved.
 
 13
-00:01:33,200 --> 00:01:45,150
+00:01:32,400 --> 00:01:44,350
 Goal: a yellow cross on top.
 The side of each edge matches its centre.
 
 14
-00:01:47,600 --> 00:01:59,550
+00:01:46,800 --> 00:01:58,750
 Goal: each yellow corner in its own place.
 It may still be turned the wrong way.
 
 15
-00:02:03,000 --> 00:02:10,950
+00:02:02,200 --> 00:02:10,150
 Goal: the whole cube solved.
 We turn each corner until yellow is on top.
 
 16
-00:02:11,000 --> 00:02:21,350
+00:02:10,200 --> 00:02:20,550
 On the way the lower layers look broken.
 That's fine: they come back at the end.
 
 17
-00:02:21,400 --> 00:02:26,350
+00:02:20,600 --> 00:02:25,550
 That is the whole story.
 Now we go slowly, step by step.
 
 18
-00:02:26,400 --> 00:02:30,783
+00:02:25,600 --> 00:02:29,550
 Step 1, slowly. We start from the same scramble.
 
 19
-00:02:30,833 --> 00:02:39,617
+00:02:29,600 --> 00:02:39,850
 F is the front face. F turns it clockwise.
 With a mark, it turns the other way.
 
 20
-00:02:39,667 --> 00:02:45,283
+00:02:39,900 --> 00:02:45,350
 With a 2, it makes half a turn.
 
 21
-00:02:45,333 --> 00:02:56,750
-R is the right face, U is up, and D is down.
+00:02:45,400 --> 00:02:57,350
+R is the right face, L is the left one,
+U is up, and D is down.
 
 22
-00:02:56,800 --> 00:03:03,483
-E is the middle layer. Its front goes to the right.
-
-23
-00:03:03,533 --> 00:03:10,650
+00:03:00,433 --> 00:03:08,850
 y turns the whole cube.
 The right face comes to the front.
 
-24
-00:03:10,700 --> 00:03:13,283
+23
+00:03:08,900 --> 00:03:10,717
 White centre on top.
 
-25
-00:03:13,333 --> 00:03:22,283
+24
+00:03:10,767 --> 00:03:19,717
 Goal: a white cross on top.
 The side of each white edge matches its centre.
 
-26
-00:03:22,333 --> 00:03:31,517
+25
+00:03:19,767 --> 00:03:28,550
 On the right, grey doesn't matter yet.
 On the left is the real cube. The four white edges have a pink outline.
 
-27
-00:03:31,567 --> 00:03:36,217
+26
+00:03:28,600 --> 00:03:31,917
 We bring the four white edges to the top, one at a time.
 
-28
-00:03:36,267 --> 00:03:43,683
+27
+00:03:31,967 --> 00:03:39,150
 First the white and blue edge.
 Turn the whole cube, until the blue centre is in front.
 
-29
-00:03:43,733 --> 00:03:49,417
-Here it is, already in place:
-white on top, and blue next to the blue centre.
-
-30
-00:03:49,467 --> 00:03:56,583
-Next, white and red. Red in front.
+28
+00:03:39,200 --> 00:03:42,217
 Its place is at the top, in front.
 
+29
+00:03:42,267 --> 00:03:49,217
+Here is the edge: in the second layer, in front, on the right.
+
+30
+00:03:49,267 --> 00:03:53,350
+White is on the right side,
+and blue already matches the front.
+
 31
-00:03:56,633 --> 00:04:01,883
-Where is the edge? Not here, so look at the back.
+00:03:53,400 --> 00:03:56,750
+So one turn brings it up.
 
 32
-00:04:01,933 --> 00:04:04,883
-Here it is, in the middle layer.
+00:03:56,800 --> 00:03:59,917
+White and blue is in place.
 
 33
-00:04:04,933 --> 00:04:10,350
-Red in front again. The edge is at the back now.
+00:03:59,967 --> 00:04:07,083
+Next, white and red. Turn the whole cube:
+red in front.
 
 34
-00:04:10,400 --> 00:04:17,283
-Turn the middle layer, until the edge is on the front face.
+00:04:07,133 --> 00:04:13,483
+The edge is on the right again.
+But now white is in front.
 
 35
-00:04:17,333 --> 00:04:23,450
-This is the picture: the edge is in the middle layer,
-on the left of the front face.
+00:04:13,533 --> 00:04:20,517
+Now one turn is not enough.
+First turn the top, so that the place comes to the edge.
 
 36
-00:04:23,500 --> 00:04:28,083
-Its white side is on the left face, so we don't see it here.
+00:04:20,567 --> 00:04:23,283
+Put the edge in.
 
 37
-00:04:28,133 --> 00:04:35,783
-Turn the front face, so that the edge goes down.
-From the left, that is the turn with the mark.
+00:04:23,333 --> 00:04:26,450
+And turn the top back.
 
 38
-00:04:35,833 --> 00:04:43,583
-Now turn the middle layer back.
-Always do this, so that the centres are home again.
+00:04:26,500 --> 00:04:30,250
+White and red is in place,
+and white and blue is home again.
 
 39
-00:04:43,633 --> 00:04:50,317
-Now the edge is right under its place,
-and its white side faces down, where we don't see it.
+00:04:30,300 --> 00:04:37,983
+This is the idea of the whole step:
+the place comes to the edge, the edge goes in, the top goes back.
 
 40
-00:04:50,367 --> 00:04:54,483
-Then half a turn brings it up.
-
-41
-00:04:54,533 --> 00:04:58,417
-White and red is in place.
-
-42
-00:04:58,467 --> 00:05:03,517
+00:04:38,033 --> 00:04:43,383
 Next, white and green. Green in front.
 
+41
+00:04:43,433 --> 00:04:49,683
+The edge is in the second layer, on the right face, at the back.
+
+42
+00:04:49,733 --> 00:04:56,317
+The face that floats beside the cube is its back,
+as if we could look through the cube.
+
 43
-00:05:03,567 --> 00:05:08,250
-The edge is in the middle layer, on the right face, at the back.
+00:04:56,367 --> 00:04:59,983
+Green is on the right face,
+and white is at the back.
 
 44
-00:05:08,300 --> 00:05:13,350
-Bring it to the front face.
+00:05:00,033 --> 00:05:10,883
+The same idea: the top to the edge, the edge in, the top back.
+Only the right face turns the other way.
 
 45
-00:05:13,400 --> 00:05:17,850
-The same picture again: in the middle layer, on the left.
-
-46
-00:05:17,900 --> 00:05:23,950
-Down, and the middle layer back.
-
-47
-00:05:24,000 --> 00:05:29,950
-Under its place, white facing down. So, half a turn.
-
-48
-00:05:30,000 --> 00:05:33,817
+00:05:10,933 --> 00:05:14,950
 Three edges are in place.
 
-49
-00:05:33,867 --> 00:05:39,550
+46
+00:05:15,000 --> 00:05:20,383
 The last one: white and orange. Orange in front.
 
+47
+00:05:20,433 --> 00:05:28,350
+It is at the bottom, on the left.
+Now the bottom face floats under the cube.
+
+48
+00:05:28,400 --> 00:05:34,850
+Turn the bottom, until the edge is under its place.
+
+49
+00:05:34,900 --> 00:05:37,950
+Orange is in front, and white faces down.
+
 50
-00:05:39,600 --> 00:05:47,950
-It is at the bottom, at the back. Turn the bottom,
-until the edge is under its place.
+00:05:38,000 --> 00:05:41,117
+Half a turn brings it up.
 
 51
-00:05:48,000 --> 00:05:51,617
-Now white faces the front, not down.
+00:05:41,167 --> 00:05:45,283
+All four are in place.
 
 52
-00:05:51,667 --> 00:06:03,617
-Half a turn would bring it up the wrong way round.
-So here we need these five moves.
-
-53
-00:06:03,767 --> 00:06:11,983
-The edge goes to the side, down, back under its place,
-and up. The other white edges stay in place.
-
-54
-00:06:12,033 --> 00:06:21,717
+00:05:45,333 --> 00:05:54,283
 The white cross is done.
 Check each side: turn the whole cube.
 
-55
-00:06:21,767 --> 00:06:24,783
+53
+00:05:54,333 --> 00:05:56,650
 Each edge matches its centre.
 
+54
+00:05:56,700 --> 00:06:05,417
+Your cube will also show you other cases.
+We look at them one by one, on this cube.
+
+55
+00:06:05,467 --> 00:06:09,083
+The edge is under its place,
+but white is in front.
+
 56
-00:06:24,833 --> 00:06:29,817
-Two more cases, that we didn't meet on the way.
+00:06:09,133 --> 00:06:16,583
+Half a turn would bring it up the wrong way round.
+So first turn the front: the edge goes to the right.
 
 57
-00:06:29,867 --> 00:06:34,817
-Here the edge is in the middle layer,
-on the right of the front face.
+00:06:16,633 --> 00:06:19,617
+White is in front. We know this case.
 
 58
-00:06:34,867 --> 00:06:45,317
-From the right, turn the front face clockwise.
-Then it is under its place, and half a turn brings it up.
+00:06:19,667 --> 00:06:30,883
+The top to the edge, the edge in, the top back.
 
 59
-00:06:45,367 --> 00:06:51,017
-This edge is on top, but turned the wrong way round:
-white is on the side.
+00:06:30,933 --> 00:06:34,717
+At the back again, but now white is on the right face.
 
 60
-00:06:51,067 --> 00:07:00,983
-Or it may be on top in the wrong place. Do the same for both:
-turn its face once. That takes it down to the middle layer.
+00:06:34,767 --> 00:06:40,683
+Turn the whole cube, so that the edge comes to the front.
 
 61
-00:07:01,033 --> 00:07:11,050
-Now it is in the middle layer, on the right.
-White faces the front this time, but the turn is the same.
+00:06:40,733 --> 00:06:50,717
+Its place is on the other side now.
+So the top makes half a turn, there and back.
 
 62
-00:07:11,100 --> 00:07:23,050
-Under its place, white facing the front.
-We know this picture: five moves.
+00:06:50,767 --> 00:06:54,483
+And turn the cube back.
 
 63
-00:07:24,000 --> 00:07:29,150
+00:06:54,533 --> 00:06:59,117
+In place.
+
+64
+00:06:59,167 --> 00:07:02,383
+On the left everything is the same, in the mirror.
+
+65
+00:07:02,433 --> 00:07:12,417
+Here white is on the left side, and orange matches the front.
+One turn, clockwise.
+
+66
+00:07:12,467 --> 00:07:15,483
+On the left, with white in front.
+
+67
+00:07:15,533 --> 00:07:23,350
+The top to the edge, the edge in, the top back.
+
+68
+00:07:23,400 --> 00:07:31,283
+Not in front, not on the right, not at the bottom?
+Then the edge is on the left, at the back.
+
+69
+00:07:31,333 --> 00:07:33,650
+Here white is at the back.
+
+70
+00:07:33,700 --> 00:07:40,517
+The top to the edge, the edge in, the top back.
+
+71
+00:07:40,567 --> 00:07:43,517
+And here white is on the left side.
+
+72
+00:07:43,567 --> 00:07:49,550
+Turn the whole cube, so that the left face comes to the front.
+
+73
+00:07:49,600 --> 00:07:57,317
+Then half a turn of the top, there and back.
+
+74
+00:07:57,367 --> 00:08:03,283
+And turn the cube back.
+
+75
+00:08:03,333 --> 00:08:07,983
+This edge is on top, but at the back. That is not its place.
+
+76
+00:08:08,033 --> 00:08:14,517
+Take it down first. Turn the top, until the edge is on the right.
+
+77
+00:08:14,567 --> 00:08:20,517
+The right face takes it down, and the top goes back.
+
+78
+00:08:20,567 --> 00:08:30,917
+Now it is at the front right, with white in front.
+You know the moves.
+
+79
+00:08:30,967 --> 00:08:34,250
+This one is in its place, but white is in front.
+
+80
+00:08:34,300 --> 00:08:41,950
+The same: the edge to the right, down, and the top back.
+
+81
+00:08:42,000 --> 00:08:46,750
+Now white is on the side. One turn.
+
+82
+00:08:46,800 --> 00:08:49,183
+In place.
+
+83
+00:08:49,233 --> 00:08:53,950
 The white cross is done.
 Next, step 2: the white corners.
 
-64
-00:07:29,200 --> 00:07:33,150
+84
+00:08:54,000 --> 00:08:58,250
 Step 2, slowly. The white cross is done.
 
-65
-00:07:33,200 --> 00:07:35,817
+85
+00:08:58,300 --> 00:09:00,217
 White stays on top.
 
-66
-00:07:35,867 --> 00:07:44,817
+86
+00:09:00,267 --> 00:09:09,217
 Goal: the four white corners in place.
 Then the top row of each side is one colour.
 
-67
-00:07:44,867 --> 00:07:53,717
+87
+00:09:09,267 --> 00:09:17,917
 On the right, grey doesn't matter yet.
 On the left is the real cube. The white corners have a pink outline.
 
-68
-00:07:53,767 --> 00:07:57,950
+88
+00:09:17,967 --> 00:09:21,483
 We put in the four white corners, one at a time.
 
-69
-00:07:58,000 --> 00:08:05,283
+89
+00:09:21,533 --> 00:09:29,550
 First the corner with white, blue and red.
 Its place is between the red centre and the blue centre.
 
-70
-00:08:05,333 --> 00:08:11,117
+90
+00:09:29,600 --> 00:09:36,117
 Turn the whole cube, until that place
 is at the top, at the front right.
 
-71
-00:08:11,167 --> 00:08:15,717
+91
+00:09:36,167 --> 00:09:40,350
 Red in front, and blue on the right.
 
-72
-00:08:15,767 --> 00:08:22,150
+92
+00:09:40,400 --> 00:09:47,183
 The corner is at the bottom, right under its place.
 Its white side faces the front.
 
-73
-00:08:22,200 --> 00:08:28,950
+93
+00:09:47,233 --> 00:09:53,017
 This is the first picture. These four moves put it in.
 
-74
-00:08:29,000 --> 00:08:36,950
+94
+00:09:53,067 --> 00:09:59,783
 What did they do? The corner went aside, the right side came down,
 the corner came back, and the right side took it up.
 
-75
-00:08:37,000 --> 00:08:40,883
+95
+00:09:59,833 --> 00:10:02,850
 The white cross is still there.
 
-76
-00:08:40,933 --> 00:08:48,783
+96
+00:10:02,900 --> 00:10:11,483
 Next, the corner with white, red and green.
 Green in front, and red on the right.
 
-77
-00:08:48,833 --> 00:08:53,217
+97
+00:10:11,533 --> 00:10:15,850
 Under its place, white in front. The same picture.
 
-78
-00:08:53,267 --> 00:08:58,550
+98
+00:10:15,900 --> 00:10:20,217
 So, the same four moves.
 
-79
-00:08:58,600 --> 00:09:02,383
+99
+00:10:20,267 --> 00:10:23,050
 Two corners are in place.
 
-80
-00:09:02,433 --> 00:09:08,783
+100
+00:10:23,100 --> 00:10:30,883
 Next, white, green and orange.
 Orange in front, and green on the right.
 
-81
-00:09:08,833 --> 00:09:12,917
+101
+00:10:30,933 --> 00:10:36,450
 The corner is at the bottom, but at the front left.
 
-82
-00:09:12,967 --> 00:09:19,050
+102
+00:10:36,500 --> 00:10:43,183
 Turn the bottom, until the corner is under its place.
 
-83
-00:09:19,100 --> 00:09:22,683
+103
+00:10:43,233 --> 00:10:46,050
 Now look at it: white in front again.
 
-84
-00:09:22,733 --> 00:09:27,717
+104
+00:10:46,100 --> 00:10:50,417
 The same four moves.
 
-85
-00:09:27,767 --> 00:09:31,583
+105
+00:10:50,467 --> 00:10:53,450
 Three corners are in place.
 
-86
-00:09:31,633 --> 00:09:38,317
+106
+00:10:53,500 --> 00:10:59,983
 The last one: white, orange and blue.
 Blue in front, and orange on the right.
 
-87
-00:09:38,367 --> 00:09:43,317
+107
+00:11:00,033 --> 00:11:04,983
 Again, turn the bottom first.
 
-88
-00:09:43,367 --> 00:09:50,117
+108
+00:11:05,033 --> 00:11:11,250
 White in front. You know the moves.
 
-89
-00:09:50,167 --> 00:09:57,517
-The white layer is done.
+109
+00:11:11,300 --> 00:11:19,850
+The first layer, the white one, is done.
 Check each side: turn the whole cube.
 
-90
-00:09:57,567 --> 00:10:02,617
+110
+00:11:19,900 --> 00:11:24,883
 The top row of each side is one colour,
 the same as its centre.
 
-91
-00:10:02,667 --> 00:10:10,517
+111
+00:11:24,933 --> 00:11:32,050
 On this cube, white was always in front.
 Your cube will also show you the other cases.
 
-92
-00:10:10,567 --> 00:10:15,917
+112
+00:11:32,100 --> 00:11:36,850
 Here the corner is under its place,
 but its white side faces right.
 
-93
-00:10:15,967 --> 00:10:22,683
+113
+00:11:36,900 --> 00:11:43,517
 Now the front face does the work, with these four moves.
 
-94
-00:10:22,733 --> 00:10:27,183
+114
+00:11:43,567 --> 00:11:47,150
 In place.
 
-95
-00:10:27,233 --> 00:10:33,050
+115
+00:11:47,200 --> 00:11:51,617
 This corner is on top already, but turned the wrong way:
 white is on the side.
 
-96
-00:10:33,100 --> 00:10:38,550
+116
+00:11:51,667 --> 00:11:57,650
 First take it down, with these three moves.
 
-97
-00:10:38,600 --> 00:10:48,083
+117
+00:11:57,700 --> 00:12:07,450
 Or it may be on top in the wrong place. Do the same:
 turn the whole cube, until it is at the front right, and take it down.
 
-98
-00:10:48,133 --> 00:10:54,283
+118
+00:12:07,500 --> 00:12:15,150
 Then turn the bottom, until it is under its own place.
 
-99
-00:10:54,333 --> 00:11:00,617
-Now white faces down, so we don't see it.
-On the side are only blue and orange.
+119
+00:12:15,200 --> 00:12:19,983
+Now white faces down.
+On the sides are only blue and orange.
 
-100
-00:11:00,667 --> 00:11:08,183
+120
+00:12:20,033 --> 00:12:28,417
 First we turn the corner,
 so that white comes to a side.
 
-101
-00:11:08,233 --> 00:11:18,083
+121
+00:12:28,467 --> 00:12:37,117
 The corner is under its place again.
 Now white is on the right, and we know this picture.
 
-102
-00:11:18,133 --> 00:11:23,183
-The white layer is done.
-Next, step 3: the middle layer.
+122
+00:12:37,167 --> 00:12:43,217
+The first layer, the white one, is done.
+Next, step 3: the second layer.
 
-103
-00:11:23,233 --> 00:11:27,283
-Step 3, slowly. The white layer is done.
+123
+00:12:43,267 --> 00:12:48,250
+Step 3, slowly. The first layer, the white one, is done.
 
-104
-00:11:27,333 --> 00:11:34,417
+124
+00:12:48,300 --> 00:12:56,017
 First we turn the whole cube over.
 White goes down, and yellow comes up.
 
-105
-00:11:34,467 --> 00:11:38,083
+125
+00:12:56,067 --> 00:12:59,017
 Yellow stays on top, until the end.
 
-106
-00:11:38,133 --> 00:11:47,083
-Goal: the four edges of the middle layer.
+126
+00:12:59,067 --> 00:13:08,017
+Goal: the four edges of the second layer.
 Then the two lower layers are done.
 
-107
-00:11:47,133 --> 00:11:54,917
-On the right, grey doesn't matter yet.
-On the left, the four middle edges have a pink outline.
+127
+00:13:08,067 --> 00:13:17,617
+On the right, grey doesn't matter yet. On the left,
+the four edges of the second layer have a pink outline.
 
-108
-00:11:54,967 --> 00:12:00,717
-The middle edges are the edges without yellow.
+128
+00:13:17,667 --> 00:13:23,050
+The edges of the second layer are the ones without yellow.
 Look for them in the top layer.
 
-109
-00:12:00,767 --> 00:12:06,050
+129
+00:13:23,100 --> 00:13:28,050
 Here is one: orange on the side, and green on top.
 No yellow.
 
-110
-00:12:06,100 --> 00:12:14,217
+130
+00:13:28,100 --> 00:13:37,217
 Look at the colour on the side: orange.
 Turn the whole cube, until the orange centre is in front.
 
-111
-00:12:14,267 --> 00:12:21,917
+131
+00:13:37,267 --> 00:13:44,850
 The edge is on the left now. Turn the top,
 until the edge is above the orange centre.
 
-112
-00:12:21,967 --> 00:12:27,617
+132
+00:13:44,900 --> 00:13:49,883
 Orange above orange: the edge and the centre match.
 
-113
-00:12:27,667 --> 00:12:35,117
+133
+00:13:49,933 --> 00:13:57,950
 Now look at the colour on top: green.
 The green centre is on the left, so the edge goes to the left.
 
-114
-00:12:35,167 --> 00:12:47,117
+134
+00:13:58,000 --> 00:14:09,950
 These eight moves bring it there.
 
-115
-00:12:47,700 --> 00:12:54,317
+135
+00:14:10,267 --> 00:14:15,850
 The edge first moves away. A white corner comes up to meet it,
 and they go down together.
 
-116
-00:12:54,367 --> 00:12:58,383
-The white layer is whole again.
+136
+00:14:15,900 --> 00:14:20,917
+The first layer, the white one, is whole again.
 
-117
-00:12:58,433 --> 00:13:02,683
+137
+00:14:20,967 --> 00:14:24,850
 The next edge: blue on the side, orange on top.
 
-118
-00:13:02,733 --> 00:13:09,683
+138
+00:14:24,900 --> 00:14:31,017
 Blue in front. The edge is above its centre at once.
 
-119
-00:13:09,733 --> 00:13:15,683
+139
+00:14:31,067 --> 00:14:37,250
 On top is orange, and the orange centre is on the left.
 The same picture.
 
-120
-00:13:15,733 --> 00:13:27,683
+140
+00:14:37,300 --> 00:14:49,250
 The same eight moves.
 
-121
-00:13:28,967 --> 00:13:32,717
+141
+00:14:50,300 --> 00:14:53,517
 One more: red on the side, blue on top.
 
-122
-00:13:32,767 --> 00:13:36,317
+142
+00:14:53,567 --> 00:14:57,383
 Red in front.
 
-123
-00:13:36,367 --> 00:13:42,317
+143
+00:14:57,433 --> 00:15:03,983
 Turn the top, until red is above red.
 
-124
-00:13:42,367 --> 00:13:54,317
+144
+00:15:04,033 --> 00:15:15,983
 Blue is on the left. To the left again.
 
-125
-00:13:56,567 --> 00:14:01,050
+145
+00:15:17,900 --> 00:15:21,517
 The fourth edge, red and green, was already in place.
 
-126
-00:14:01,100 --> 00:14:11,150
+146
+00:15:21,567 --> 00:15:30,783
 The two lower layers are done.
 Check each side: turn the whole cube.
 
-127
-00:14:11,200 --> 00:14:18,017
+147
+00:15:30,833 --> 00:15:38,850
 On this cube, every edge went to the left.
 It can also go to the right.
 
-128
-00:14:18,067 --> 00:14:24,083
+148
+00:15:38,900 --> 00:15:44,083
 Red is above red. On top is green,
 and the green centre is on the right.
 
-129
-00:14:24,133 --> 00:14:36,083
+149
+00:15:44,133 --> 00:15:56,083
 So the edge goes to the right: the mirror moves.
 
-130
-00:14:37,733 --> 00:14:40,983
+150
+00:15:57,100 --> 00:15:59,483
 In place.
 
-131
-00:14:41,033 --> 00:14:46,717
+151
+00:15:59,533 --> 00:16:04,850
 Sometimes every edge on top has yellow,
-but the middle layer is not done.
+but the second layer is not done.
 
-132
-00:14:46,767 --> 00:14:53,617
-Then a middle edge is stuck: in the wrong place,
+152
+00:16:04,900 --> 00:16:12,650
+Then an edge of the second layer is stuck: in the wrong place,
 or in its own place, turned the wrong way, as here.
 
-133
-00:14:53,667 --> 00:15:05,617
+153
+00:16:12,700 --> 00:16:24,650
 Turn the whole cube, so that it is at the front right.
 Then the moves to the right bring it up to the top.
 
-134
-00:15:10,067 --> 00:15:17,483
+154
+00:16:30,467 --> 00:16:39,050
 Now it is on top, and we go on as before:
 red above red.
 
-135
-00:15:17,533 --> 00:15:29,483
+155
+00:16:39,100 --> 00:16:51,050
 Green is on the right. So, to the right.
 
-136
-00:15:31,933 --> 00:15:37,283
+156
+00:16:52,967 --> 00:16:58,283
 The two lower layers are done.
 Next, step 4: the yellow cross.
 
-137
-00:15:37,333 --> 00:15:41,683
+157
+00:16:58,333 --> 00:17:02,683
 Step 4, slowly. The two lower layers are done.
 
-138
-00:15:41,733 --> 00:15:44,417
+158
+00:17:02,733 --> 00:17:04,850
 Yellow stays on top.
 
-139
-00:15:44,467 --> 00:15:53,417
+159
+00:17:04,900 --> 00:17:13,850
 Goal: a yellow cross on top.
 The side of each edge matches its centre.
 
-140
-00:15:53,467 --> 00:15:58,850
+160
+00:17:13,900 --> 00:17:18,817
 The four yellow corners don't matter yet: they are grey.
 
-141
-00:15:58,900 --> 00:16:06,583
+161
+00:17:18,867 --> 00:17:25,783
 We do it in two parts. First, yellow up on the edges.
 Then, the side colours.
 
-142
-00:16:06,633 --> 00:16:13,617
+162
+00:17:25,833 --> 00:17:33,550
 Here is the same cube, seen from above.
 We look only at the edges: where is yellow on top?
 
-143
-00:16:13,667 --> 00:16:20,750
+163
+00:17:33,600 --> 00:17:40,783
 You see a line, an L, or only a dot.
 Or the cross is there already. Then skip this part.
 
-144
-00:16:20,800 --> 00:16:24,917
+164
+00:17:40,833 --> 00:17:45,283
 On our cube it is a line, from the front to the back.
 
-145
-00:16:24,967 --> 00:16:31,783
+165
+00:17:45,333 --> 00:17:52,683
 For the moves, the line must go from left to right.
 So turn the top once.
 
-146
-00:16:31,833 --> 00:16:36,517
+166
+00:17:52,733 --> 00:17:56,550
 This is the picture in the guide:
 a line from left to right.
 
-147
-00:16:36,567 --> 00:16:43,450
+167
+00:17:56,600 --> 00:18:02,750
 Now these six moves.
 
-148
-00:16:43,500 --> 00:16:46,850
+168
+00:18:02,800 --> 00:18:05,417
 The yellow cross is there.
 
-149
-00:16:46,900 --> 00:16:54,817
+169
+00:18:05,467 --> 00:18:12,817
 Now the sides of the four edges. The round dots are the centres.
 Each edge must match the dot next to it.
 
-150
-00:16:54,867 --> 00:17:00,250
+170
+00:18:12,867 --> 00:18:17,550
 Turn the top, until the edge on the right matches its centre.
 
-151
-00:17:00,300 --> 00:17:05,117
+171
+00:18:17,600 --> 00:18:21,817
 Here, the other three match too. We are lucky.
 
-152
-00:17:05,167 --> 00:17:12,683
+172
+00:18:21,867 --> 00:18:28,783
 The yellow cross is done.
 Check each side: turn the whole cube.
 
-153
-00:17:12,733 --> 00:17:16,783
+173
+00:18:28,833 --> 00:18:32,183
 Your cube may look different.
 
-154
-00:17:16,833 --> 00:17:21,817
+174
+00:18:32,233 --> 00:18:36,450
 This is an L: two yellow edges, next to each other.
 
-155
-00:17:21,867 --> 00:17:28,050
+175
+00:18:36,500 --> 00:18:43,317
 Turn the top, until the L is on the left and at the back.
 Here it is there already.
 
-156
-00:17:28,100 --> 00:17:37,617
+176
+00:18:43,367 --> 00:18:53,183
 Then these six moves. Look carefully:
 here U comes before R.
 
-157
-00:17:37,667 --> 00:17:42,017
+177
+00:18:53,233 --> 00:18:57,417
 The cross.
 
-158
-00:17:42,067 --> 00:17:46,917
+178
+00:18:57,467 --> 00:19:01,717
 Only the centre is yellow. No edge shows yellow on top.
 
-159
-00:17:46,967 --> 00:17:53,783
+179
+00:19:01,767 --> 00:19:07,850
 Do the moves for the L.
 
-160
-00:17:53,833 --> 00:17:59,917
+180
+00:19:07,900 --> 00:19:13,683
 Now there is a line. Turn the top once,
 to make it go from left to right.
 
-161
-00:17:59,967 --> 00:18:06,217
+181
+00:19:13,733 --> 00:19:19,117
 And the moves for the line.
 
-162
-00:18:06,267 --> 00:18:11,183
+182
+00:19:19,167 --> 00:19:23,717
 From the dot to the cross.
 
-163
-00:18:11,233 --> 00:18:20,783
+183
+00:19:23,767 --> 00:19:34,350
 Now the side colours. Here the right edge and the back edge match.
 But the front edge and the left edge must change places.
 
-164
-00:18:20,833 --> 00:18:23,850
+184
+00:19:34,400 --> 00:19:36,383
 This is the picture in the guide.
 
-165
-00:18:23,900 --> 00:18:34,617
+185
+00:19:36,433 --> 00:19:46,983
 These eight moves swap the front and the left edge.
 We call them the swap.
 
-166
-00:18:34,667 --> 00:18:36,983
+186
+00:19:47,033 --> 00:19:48,650
 All four match.
 
-167
-00:18:37,033 --> 00:18:42,317
+187
+00:19:48,700 --> 00:19:53,417
 First, turn the top until the right edge matches.
 Then look at the back.
 
-168
-00:18:42,367 --> 00:18:54,317
+188
+00:19:53,467 --> 00:20:05,417
 The edge for the back is on the left.
 So turn the top once, do the swap, and turn the top back.
 
-169
-00:18:55,267 --> 00:18:57,583
+189
+00:20:06,667 --> 00:20:08,283
 All four match.
 
-170
-00:18:57,633 --> 00:19:02,950
+190
+00:20:08,333 --> 00:20:13,850
 Again the right edge matches.
 Now the edge for the back is in front.
 
-171
-00:19:03,000 --> 00:19:12,050
+191
+00:20:13,900 --> 00:20:22,417
 First one swap: it brings that edge to the left.
 
-172
-00:19:12,100 --> 00:19:21,517
+192
+00:20:22,467 --> 00:20:30,983
 And now it is the case we just saw.
 
-173
-00:19:21,567 --> 00:19:29,217
+193
+00:20:31,033 --> 00:20:37,050
 All four match. If the front and the left are still wrong at the end,
 do the swap once more.
 
-174
-00:19:29,267 --> 00:19:35,683
+194
+00:20:37,100 --> 00:20:43,350
 The yellow cross is done.
 Next, step 5: the yellow corners to their places.
 
-175
-00:19:35,733 --> 00:19:39,950
+195
+00:20:43,400 --> 00:20:47,350
 Step 5, slowly. The yellow cross is done.
 
-176
-00:19:40,000 --> 00:19:42,717
+196
+00:20:47,400 --> 00:20:49,150
 Four corners are left.
 
-177
-00:19:42,767 --> 00:19:51,717
+197
+00:20:49,200 --> 00:20:58,150
 Goal: each yellow corner in its own place.
 It may still be turned the wrong way.
 
-178
-00:19:51,767 --> 00:19:56,450
+198
+00:20:58,200 --> 00:21:02,183
 Turning them comes later, in step 6.
 
-179
-00:19:56,500 --> 00:20:03,550
+199
+00:21:02,233 --> 00:21:09,417
 A corner is in its place, when its colours
 are the colours of the centres around it.
 
-180
-00:20:03,600 --> 00:20:08,617
+200
+00:21:09,467 --> 00:21:14,283
 Look at this corner, at the back right:
 yellow, green and orange.
 
-181
-00:20:08,667 --> 00:20:15,783
+201
+00:21:14,333 --> 00:21:20,583
 The centres next to it are green and orange.
 So it is in its place. The other three are not.
 
-182
-00:20:15,833 --> 00:20:21,550
+202
+00:21:20,633 --> 00:21:25,650
 Turn the whole cube,
 until this corner is at the front right.
 
-183
-00:20:21,600 --> 00:20:27,617
+203
+00:21:25,700 --> 00:21:31,583
 The front right corner stays.
 The other three must go round, as the arrows show.
 
-184
-00:20:27,667 --> 00:20:37,283
+204
+00:21:31,633 --> 00:21:40,817
 This way, anticlockwise, these eight moves do it.
 
-185
-00:20:37,333 --> 00:20:45,517
+205
+00:21:40,867 --> 00:21:48,150
 Now every corner is in its place.
 Some are turned the wrong way. That is fine.
 
-186
-00:20:45,567 --> 00:20:51,350
+206
+00:21:48,200 --> 00:21:53,583
 On another cube, the three corners
 must go the other way: clockwise.
 
-187
-00:20:51,400 --> 00:20:56,483
+207
+00:21:53,633 --> 00:21:59,017
 Again, the corner at the front right is in its place, and it stays.
 
-188
-00:20:56,533 --> 00:21:06,450
-Then these eight moves. They are the same moves, backwards.
+208
+00:21:59,067 --> 00:22:07,683
+We need no other moves. We do the same eight.
 
-189
-00:21:06,500 --> 00:21:09,517
-Every corner is in its place.
+209
+00:22:07,733 --> 00:22:11,517
+Look again: the other three
+are not in their places yet.
 
-190
-00:21:09,567 --> 00:21:18,517
-Not sure which way? Do the first moves.
-If the corners are not in place yet, do them once more.
+210
+00:22:11,567 --> 00:22:18,583
+So, the same eight moves once more.
 
-191
-00:21:18,567 --> 00:21:21,950
+211
+00:22:18,633 --> 00:22:21,017
+Now every corner is in its place.
+
+212
+00:22:21,067 --> 00:22:28,083
+One way round: do it once.
+The other way round: do it twice.
+
+213
+00:22:28,133 --> 00:22:30,850
 Sometimes no corner is in its place.
 
-192
-00:21:22,000 --> 00:21:30,517
-Then do the first moves once, from any side.
+214
+00:22:30,900 --> 00:22:38,683
+Then do the eight moves once, from any side.
 
-193
-00:21:30,567 --> 00:21:35,317
+215
+00:22:38,733 --> 00:22:43,417
 Now one corner is in its place: here, at the back right.
 
-194
-00:21:35,367 --> 00:21:42,117
+216
+00:22:43,467 --> 00:22:50,783
 Turn the whole cube, to bring it to the front right.
 And go on as before.
 
-195
-00:21:42,167 --> 00:21:50,017
-Anticlockwise.
+217
+00:22:50,833 --> 00:22:58,283
+The same eight moves again.
 
-196
-00:21:50,067 --> 00:21:54,083
+218
+00:22:58,333 --> 00:23:01,317
 Every corner is in its place.
 
-197
-00:21:54,133 --> 00:21:59,117
+219
+00:23:01,367 --> 00:23:06,317
 The corners are in their places.
 Next, the last step: turn them.
 
-198
-00:21:59,167 --> 00:22:06,217
+220
+00:23:06,367 --> 00:23:12,983
 Step 6, the last one. Every piece is in its place.
 Two corners are still turned the wrong way.
 
-199
-00:22:06,267 --> 00:22:15,217
+221
+00:23:13,033 --> 00:23:21,983
 Goal: the whole cube solved.
 
-200
-00:22:15,267 --> 00:22:22,083
+222
+00:23:22,033 --> 00:23:27,483
 The two corners with a pink outline must turn,
 until yellow is on top.
 
-201
-00:22:22,133 --> 00:22:29,283
+223
+00:23:27,533 --> 00:23:36,450
 From now on, don't turn the whole cube.
 Keep the same face in front until the end. Here, green.
 
-202
-00:22:29,333 --> 00:22:34,217
+224
+00:23:36,500 --> 00:23:40,450
 Only the top turns, to bring the next corner
 to the front right.
 
-203
-00:22:34,267 --> 00:22:41,883
+225
+00:23:40,500 --> 00:23:48,717
 Look at the front right corner. Yellow is on top already.
 So it is good, and we go on to the next one.
 
-204
-00:22:41,933 --> 00:22:49,317
+226
+00:23:48,767 --> 00:23:55,317
 Turn the top, until a corner without yellow on top
 is at the front right.
 
-205
-00:22:49,367 --> 00:22:53,183
+227
+00:23:55,367 --> 00:23:58,783
 Here it is. Its yellow side is in front.
 
-206
-00:22:53,233 --> 00:23:03,983
+228
+00:23:58,833 --> 00:24:09,583
 These are the moves: four moves, two times.
 They turn the corner by one third.
 
-207
-00:23:04,033 --> 00:23:08,717
+229
+00:24:09,633 --> 00:24:14,150
 Now yellow is on the right. Not on top yet.
 
-208
-00:23:08,767 --> 00:23:16,450
+230
+00:24:14,200 --> 00:24:21,250
 So the same moves once more.
 
-209
-00:23:16,500 --> 00:23:19,083
+231
+00:24:21,300 --> 00:24:23,117
 Yellow is on top.
 
-210
-00:23:19,133 --> 00:23:28,117
+232
+00:24:23,167 --> 00:24:32,117
 The lower layers look broken now. That is fine.
 They come back after the last corner. Don't turn the whole cube.
 
-211
-00:23:28,167 --> 00:23:33,117
+233
+00:24:32,167 --> 00:24:36,783
 Turn only the top. This corner is good already.
 
-212
-00:23:33,167 --> 00:23:37,350
+234
+00:24:36,833 --> 00:24:40,883
 Again the top.
 
-213
-00:23:37,400 --> 00:23:42,083
+235
+00:24:40,933 --> 00:24:44,450
 This one is not good: its yellow side is on the right.
 
-214
-00:23:42,133 --> 00:23:50,517
+236
+00:24:44,500 --> 00:24:52,417
 Yellow on the right: do the moves once.
 
-215
-00:23:50,567 --> 00:23:55,750
+237
+00:24:52,467 --> 00:24:57,050
 Yellow is on top, and the lower layers are back.
 
-216
-00:23:55,800 --> 00:24:00,150
+238
+00:24:57,100 --> 00:25:00,950
 Now turn the top, until the sides match.
 
-217
-00:24:00,200 --> 00:24:05,017
+239
+00:25:01,000 --> 00:25:05,383
 The cube is solved!
 
-218
-00:24:05,067 --> 00:24:12,450
+240
+00:25:05,433 --> 00:25:13,517
 Remember: yellow on the right, once. Yellow in front, twice.
 And only the top turns in between.
 
-219
-00:24:12,500 --> 00:24:19,250
+241
+00:25:13,567 --> 00:25:19,183
 Now mix your cube, and try it yourself.
 The written guide has every picture. Have fun!
 

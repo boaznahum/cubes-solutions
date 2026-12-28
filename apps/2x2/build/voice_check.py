@@ -37,9 +37,15 @@ def faults(m, usual, text):
     return out
 
 
+def sound(clip): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', clip, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
+
+
 def same(clip):
-    """The very clip of the 3x3 app: it is on the site there, and one voice says a sentence in one way."""
-    other = APP.parent / 'beginner-3x3' / clip.relative_to(APP); return other.exists() and other.read_bytes() == clip.read_bytes()
+    """The very take of the 3x3 app, louder perhaps (voice_level.py): it is on the site there, and one voice says a sentence in one way."""
+    other = APP.parent / 'beginner-3x3' / clip.relative_to(APP)
+    if not other.exists() or other.read_bytes() == clip.read_bytes(): return other.exists()
+    a, b = sound(clip), sound(other); n = 2 ** (len(a) + len(b)).bit_length()
+    return float(np.fft.irfft(np.fft.rfft(a, n) * np.conj(np.fft.rfft(b, n)), n).max() / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-9)) > .97      # the same waves, wherever the one begins
 
 
 def known(clip, m): return ['silent or clipped'] if m['length'] < .12 or not .05 < m['peak'] <= .985 else []

@@ -4,7 +4,7 @@ import { STAGES, script } from './guide.js';
 const SORTED = [...CELLS].sort();                                  // the order of the colours in the file: B11, B12, ... U22
 export const ready = c => new Cube(Object.fromEntries(SORTED.map((id, i) => [id, c.colours[i]])));
 export const packed = cube => SORTED.map(id => cube.colours[id]).join('');
-export function about(cube, rules) {
-  const steps = script(cube, rules, 'advanced'), first = steps.find(s => s.turn.length && STAGES[s.stage]), n = STAGES[first.stage][0];
+export function about(cube, rules, way) {
+  const steps = script(cube, rules, way), first = steps.find(s => s.turn.length && STAGES[s.stage]), n = STAGES[first.stage][0];
   return `${['', 'All three steps', 'Steps 2 and 3', 'Only step 3'][n]} · ${steps.flatMap(s => s.turn).filter(m => !'xyz'.includes(m[0])).length} turns`;
 }

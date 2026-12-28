@@ -5,6 +5,8 @@ White is opposite yellow, blue opposite green, red opposite orange. White on top
 
 - `solved-*`: the solved cube, one photo of each of the six sides.
 - `turning-1`, `turning-2`: a layer on its way, seen a little from the side, with the gaps and the inside.
+- `new-2026-12-27-1531-1` to `-3`: the solved cube from a corner (#169). `-2` is the sharp one, at the top of the guide.
+- `scrambled-corner`: another scramble, from a corner: the sides U, F and L of the set in `apps/2x2/test/sets/plain-table`, the six photos of a cube without black edges that the app must read (#174).
 - `scrambled-face-1`, `scrambled-face-2`: the same side of the scrambled cube, twice. The other five sides aren't here, so they don't test the photos of the app.
 
 What they show, for the drawn cube:

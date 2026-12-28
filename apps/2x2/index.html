@@ -14,10 +14,10 @@ main { max-width: 640px; padding-top: .3rem; }      /* no empty strip above the 
 button, :where(#ways) label { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
 .go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .go { color: #14181f; } }
-/* the four ways to a cube: one row, one look, a symbol and a small word */
+/* the five ways to a cube: one row, one look, a symbol and a small word */
 #ways { display: flex; gap: .4rem; } #ways > * { flex: 1 1 0; min-width: 0; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: center; gap: .15rem; padding: .4rem .1rem; min-height: 60px; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
 #ways svg { width: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-@media (max-width: 359px) { #ways > * { font-size: .7rem; } }
+@media (max-width: 400px) { #ways { gap: .3rem; } #ways > * { white-space: normal; text-align: center; padding-inline: 0; font-size: .75rem; align-content: start; padding-top: .5rem; } } @media (max-width: 340px) { #ways { gap: .2rem; } #ways > * { font-size: .7rem; } }
 #ways label:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .row { display: flex; gap: .6rem; margin: .8rem 0; } .row button { flex: 1; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
@@ -76,6 +76,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #where, #part { margin: 0; color: var(--muted); font-size: .95rem; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #where { margin-top: .4rem; }
 /* every line keeps its height, also when it is empty: the cube must not change its size or place from step to step */
 #guide h2 { margin: 0; height: 2.8rem; line-height: 2.8rem; border: 0; padding: 0; white-space: nowrap; } #guide h2.big { text-align: center; } #part { text-align: center; }
+@media (max-width: 345px) { #guide h2:not(.big) { font-size: 1.25rem; } }      /* "White-green-orange corner" on one line */
 h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 #rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
@@ -116,12 +117,12 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   <section id="photos">
     <p class="lead">Take six photos, one of each face, in any order and any way round. Then follow the voice.</p>
     <p>Hold the phone straight above each face, and don't turn any layer between the photos.</p>
-    <p>A cube without black edges: photos don't work well yet. Mark the corners by hand, or use Scramble or a ready cube.</p>
     <div id="ways">
       <label id="camera"><input type="file" id="shot" accept="image/*" capture="environment" aria-label="Take a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5a2 2 0 0 1 2-2h2.6L9 4h6l1.4 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 9a3.7 3.7 0 1 1 0 7.4A3.7 3.7 0 0 1 12 9"/></svg><span>Camera</span></label>
       <label><input type="file" id="files" accept="image/*" multiple aria-label="Add photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3.5 17.5l5-5.5 4 4 3-2.8 5 4.6M15.5 7.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6"/></svg><span>Gallery</span></label>
       <button id="scramble" aria-label="Scramble a cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.6 9.8c1-1.6 2.2-2.8 3.9-2.8H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Scramble</span></button>
       <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready cube</span></button>
+      <button id="byHand" aria-label="Enter your cube by hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5"/></svg><span>By hand</span></button>
     </div>
     <button id="mine">My cubes</button>
     <div id="thumbs"></div>
@@ -155,6 +156,8 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <p class="quiet">Now it looks like this. No cube in your hand? Just start and watch.</p>
     <div class="row"><button id="mixBack">Back</button><button id="mixNew">Another</button><button id="mixGo" class="go">Start</button></div>
   </section>
+
+  <section id="hand" hidden></section>
 
   <section id="corners" hidden>
     <h2>Put the four dots on the corners of the face</h2>
