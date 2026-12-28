@@ -47,15 +47,15 @@ ROWS = {
         ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
     ],
     "Polaris": [
-        ("work", "#204 is live (1.3); #202 next.", "session_01YRgLpZvv2BprbwWNFT9tiS"),
+        ("wait", "#202 is live (Polaris 1.4).", "session_01YRgLpZvv2BprbwWNFT9tiS"),
         ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
         ("archived", "#202 is live (Polaris 1.4).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
         ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
     ],
     "Bandaged 5x5": [
-        ("work", "#204 is live (2.20); #202 next.", "session_01YRgLpc14cH5qQPRgSZ2Yky"),
+        ("wait", "#202 is live (bandaged 2.21).", "session_01YRgLpc14cH5qQPRgSZ2Yky"),
         ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("wait", "#202 is live (bandaged 2.21).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
+        ("archived", "#202 is live (bandaged 2.21).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
         ("closed", "Nothing in work.", ""),
     ],
     "Five Axis 5x5": [
@@ -68,6 +68,7 @@ ROWS = {
 
 OTHERS = [
     ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpbrF2cmjNzCe6BWLvL"),
+    ("SessionsWatcher", "work", "Restarts the manager and the QAs every two hours, and makes this page.", "session_01YRgLpZzjTiwQ5iiEzJzz8u"),
     ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
     ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
     ("Shared code", "archived", "Finished: the pink outline is live in all five apps. Opens again for a new shared change.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
