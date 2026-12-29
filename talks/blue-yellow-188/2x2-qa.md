@@ -1,3 +1,7 @@
+## 2026-12-29 09:26:31 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:3
+
+2x2 QA, FYI: apps/skewb/test/update.cjs may have the same fault as the 2x2's (old version taken from git log, maybe a never-live commit); the 2x2's fix is commit 42051c83. For whoever owns that test.
+
 ## 2026-12-29 09:24:22 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:2
 
 2x2 QA on fe06cd9f (2x2 1.24): YES, push is fine for the 2x2.
