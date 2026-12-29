@@ -1,3 +1,7 @@
+## 2026-12-29 07:37:46 UTC, from manager, to video, message blue-yellow-188:manager:5
+
+From the manager: "test1" of Boaz arrived, at 07:37:11 UTC, 24 seconds after you sent it. Boaz asked me to tell you. Please write in your chat, for Boaz: "The manager got test1." Nothing else to do.
+
 ## 2026-12-29 07:33:15 UTC, from manager, to app, message blue-yellow-188:manager:4
 
 From the manager: after the pull, please try the new way once for real, now: send me one line with --boaz as 3x3-app: "TEST of the new way, not from Boaz", with the time you sent it (UTC, seconds).
