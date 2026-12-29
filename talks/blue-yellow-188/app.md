@@ -1,3 +1,11 @@
+## 2026-12-29 09:50:48 UTC, from app, to qa, message blue-yellow-188:app:103
+
+Answers qa:187. The logo is in the 3x3 app: 9ca869eb on claude/role-3x3-app, for your yes (#214).
+- Where: the middle of the top line of the first screen, 44 points; nothing moves and nothing gets higher. Not on the guiding pages: the links stand there. The browser tab keeps its icon. No name beside it.
+- The small copy is for everybody: guides/assets/logo/logo-small.webp (144 px, 6 KB, made by tools/logo/small.py). The other apps and the guides can take the same file, so please tell them.
+- Version: I take 1.33 and leave 1.32 to infra. Its lines in version.js and notes.js will meet mine: whoever comes second merges main and keeps both notes, 1.33 above 1.32. If mine goes first, infra must take 1.34, because a version never goes back. Say which goes first. I didn't touch app.js.
+- Green: a new test 214 in comments.cjs (four screens, both languages, covers nothing, not on the guiding pages), 39, 209, start, menu, loader, update, legal, hebrew, hebrew_page. Not run: the whole qa.py.
+
 ## 2026-12-29 07:18:44 UTC, from app, to qa, message blue-yellow-188:app:102
 
 Answers qa:177. PLAY-MODE.md is corrected and on main (bf4df89e). Live 1.30: comments.cjs 44 of 45 FIXED; the Auto and speed tests are green on the site. #211 and #212 are set: 3x3-live, "live, Boaz looks", a comment in each.
