@@ -5,6 +5,7 @@ times with a rest after each, the corners twist back. In the trial look of ../lo
 
     python3 turn_cycle.py OUT.mp4 FRAMES_DIR 1280 32 [YAW PITCH]      # picture width (the height is 9/16), samples
     python3 turn_cycle.py x FRAMES_DIR 480 8 28 24 --stills           # only 5 single pictures
+    python3 turn_cycle.py OUT.mp4 FRAMES_DIR 1280 32 -25 22 --corner=ULF   # another corner turns: ULF is the Left corner
     CUBE_GPU=1 python3 turn_cycle.py ...                              # with the NVIDIA card
 
 YAW and PITCH: the point of view, 28 24 if not given. The camera stands still. A frame that is in FRAMES_DIR already
@@ -55,6 +56,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     out, frames, width, samples = args[0], args[1], int(args[2]), int(args[3])
     yaw, pitch = (float(args[4]), float(args[5])) if len(args) > 5 else (28.0, 24.0)
+    turning = next((a.split("=")[1] for a in sys.argv if a.startswith("--corner=")), "URF")
     os.makedirs(frames, exist_ok=True)
     v = dict(L.NEW)
     R = L.setup(v)
@@ -64,7 +66,7 @@ def main():
     corners = [R.cname(c) for c in R.CORNERS]
 
     def draw(path, twist, turn):
-        R.pose(twist={c: twist for c in corners}, turn=("URF", -turn % 360 if turn % 360 else 0))
+        R.pose(twist={c: twist for c in corners}, turn=(turning, -turn % 360 if turn % 360 else 0))
         L.lips(R, dict(v, LIP=0))                              # pose() shows the dark plates again
         bpy.context.scene.render.filepath = os.path.abspath(path)
         bpy.ops.render.render(write_still=True)
