@@ -41,6 +41,22 @@ The message asks for comments, fixes and suggestions for improvements. Where it 
 - **Every video description**, English and Hebrew (what else is in it: section 8, "The description").
 - **New videos:** the address small and pale in the bottom right corner (`contact.on_video`), under the subtitles. No finished video is drawn again for it.
 
+### The logo (Boaz, 2026-12-29, #214)
+
+One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/README.md)).
+
+| Where | File |
+|---|---|
+| Profile picture (Gmail, YouTube channel; Boaz sets it) | `logo-gmail.png` |
+| Guide pages, apps | `logo-small.webp` (256 px, 15 KB) |
+| Documents, cheat sheets on paper, videos, thumbnails | `logo-documents.png` |
+| With the name "Cube Solutions": light, dark background | `logo-wide.png`, `logo-wide-white.png`: **not before Boaz confirms the name** |
+| Browser tab | stays `guides/assets/favicon.svg` (the photos blur so small) |
+
+- On a page or in an app, never the 1024 px file (it is 1.2 MB).
+- **On a page and a cheat sheet: left of the title,** in place of the bare `<h1>`: `<div class="title"><img class="logo" src="../assets/logo/logo-small.webp" width="56" height="56" alt=""><h1>...</h1></div>`. `style.css` does the rest, 7 mm on paper (the small copy is sharp there). On a black-and-white sheet it is gray: `tools/2x2/bw_sheet.py`, `.logo`.
+- A finished video is made again only after Boaz's yes.
+
 ## 2. The story
 
 Before any step in detail, write the story of the whole solution, and put it on the page:
