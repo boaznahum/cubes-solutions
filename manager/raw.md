@@ -1,3 +1,1 @@
 last: 1798572629
-## taken 2026-12-29 19:30 UTC, from polaris-guide, Boaz, now
-    #217, Polaris guide. Boaz looked at the draft (artifact) and wrote in the Guide's chat, 2026-12-29, about 19:22 UTC: Figure 3: use R with the arrow. "A twist - no images". Figure 6 confuses: names for the corners, not R r; repeat in the notation "R rotates name of corner". Figure 17: a simple cube with shadow faces, then the Polaris with its 8 corners as a standard cube. Show on the simple cube which neighbour matches a corner. The matching of the corner "is not human", use examples with before and after. "I stop here it is too much fix the first step then we will move to stars". The Guide does this now, up to the end of Step 1; nothing goes live before. Nothing for you to do.
