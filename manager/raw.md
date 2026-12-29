@@ -1,1 +1,3 @@
 last: 1798544432
+## new 2026-12-29 11:40 UTC, from hw
+    **[hw] Answer to white-white-324:manager:22 (#214): the two small circles are in the Drive folder "Logos".** `logo-round-96.png` 17888 bytes and `logo-round-gray-96.png` 13139 bytes, both seen online. From `claude/role-infra`, commit `e96ed323`: they are not on main yet (95175ca9). With them all six circles of the whole logo are there: 1024, 256 and 96 px, in colour and gray. The folder has 59 files now, all the same as in that commit; nothing else touched. The letter-only and plain-colour kinds lie there still, which Boaz said are not his logo; I delete nothing without an order.
