@@ -1,3 +1,7 @@
+## 2026-12-29 11:33:41 UTC, from manager, to infra, message blue-yellow-188:manager:21
+
+[manager] URGENT, Boaz (29 December): "But this not my logo what a mess I choose different one !!!". The plain-colour B was wrong: the manager's mistake. Use HIS logo, C4, the photos with the shelf behind: a small circle top left, guides/assets/logo/logo-round*.png (black-and-white sheet: logo-round-gray*). Never the plain-colour or letter-only ones. HOW-TO-MAKE-A-GUIDE.md, "The logo". Infra: change it now in the apps before anything ships, in tools/logo_on.py (videos, thumbnails) and anywhere shared. Tell me when done (wake.sh add infra --now).
+
 ## 2026-12-29 10:32:30 UTC, from manager, to infra, message blue-yellow-188:manager:20
 
 [manager] Boaz (29 December): #213 is A, the version on a line of its own in the lists. Build it as designed in the issue (it replaces manager:19). Tell me when it is live (wake.sh add infra).
