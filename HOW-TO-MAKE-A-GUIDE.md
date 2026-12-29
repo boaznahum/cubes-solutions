@@ -48,6 +48,7 @@ One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/R
 - **On a guide page** it is first in the top line, before "← All puzzles": `<div class="crumb"><img class="logo" src="../assets/logo/letter-colours-round.svg" width="28" height="28" alt=""><a href="../">...`. **On both cheat sheets** beside the title, because the top line isn't printed: `<div class="title"><img class="logo" src="../assets/logo/letter-colours-round.svg" width="30" height="30" alt=""><h1>...</h1></div>`. `style.css` does the rest (6 mm on paper). On the black-and-white sheet it is gray: `tools/2x2/bw_sheet.py`, `.logo`. Look at it: `tools/logo/look.cjs`.
 - Profile picture (Boaz sets it): `google-profile-*.png`.
 - The name "Cube Solutions" beside the logo: **not before Boaz confirms it**.
+- **New videos and thumbnails** get it by themselves (`tools/logo_on.py`: size and place for every guide; the 2x2, 3x3 and bandaged 5x5 use it, a new guide's `make.py` and `thumb.py` too). `tools/thumb_he.py` gives the Hebrew thumbnail the logo only if the English one has it.
 - The browser tab keeps `guides/assets/favicon.svg`.
 - A finished video is made again only after Boaz's yes.
 

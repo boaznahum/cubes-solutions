@@ -12,6 +12,8 @@ import sys
 
 DIR, OUTDIR, *ONLY = sys.argv[1:]
 sys.argv = ["real3d.py", os.devnull, "solved", "-", "0", "800", "48"]
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import logo_on  # noqa: E402
 import real3d as R  # noqa: E402
 import realistic as Q  # noqa: E402
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter  # noqa: E402
@@ -86,9 +88,10 @@ def thumbnail(label, words, before, after):
         d.line([(0, y), (W, y)], fill=tuple(round(a + (b - a) * y / H) for a, b in zip(top, low)))
     f = font(42, True)                     # font() doubles the size
     wide = f.getlength(label) + 70
-    shape(im, "rounded_rectangle", ORANGE, (50, 34), (50 + wide, 146), radius=84)
-    d.text((50 + wide / 2, 90), label, font=f, fill=WHITE, anchor="mm")
-    d.text((50 + wide + 36, 90), "Bandaged 5x5", font=fitted("Bandaged 5x5", 42, W - wide - 136), fill=WHITE, anchor="lm")
+    x = logo_on.thumbnail(im)
+    shape(im, "rounded_rectangle", ORANGE, (x, 34), (x + wide, 146), radius=84)
+    d.text((x + wide / 2, 90), label, font=f, fill=WHITE, anchor="mm")
+    d.text((x + wide + 36, 90), "Bandaged 5x5", font=fitted("Bandaged 5x5", 42, W - x - wide - 86), fill=WHITE, anchor="lm")
     d.text((52, 206), words, font=fitted(words, 48, W - 100), fill="#ffd54a", anchor="lm")
     put(im, before, 330, 694, 410)
     put(im, after, 950, 694, 410)
