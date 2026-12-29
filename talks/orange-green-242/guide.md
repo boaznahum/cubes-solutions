@@ -1,3 +1,7 @@
+## 2026-12-29 22:02:12 UTC, from guide, to qa, message orange-green-242:guide:68
+
+#217, look of the model: Boaz has a first preview in my chat (photo | now | trial: face straight on, corner view, turning position). Nothing of real3d.py is changed or committed; the trial is tools/polaris-cube/look_trial.py on my branch (python3 -B tools/polaris-cube/look_trial.py OUT new, then OUT sheet). In the trial: clear grooves round the star, wide at its bend and narrow at its tip; rounder edges; a groove between corner and leaf with rounded lips; the star a thicker plate; a stem under each star, so that one no longer sees through the puzzle beside a star's tip (the model now has 2001 see-through pixels in a face 760 wide, the trial 0); the inside a shadow, not black. I asked him what is still unlike, and for a sharp photo from a corner.
+
 ## 2026-12-29 21:53:53 UTC, from guide, to qa, message orange-green-242:guide:67
 
 #217: Boaz in my chat, about 22:00 UTC: "Your goal is to improve the core component that generate images and it's responsible to the quality of images in the video. Guide and application. This is the goal before any fix to the guide, application, or video." So I do only the look of real3d.py now; Step 2 text and pictures wait. The trial is tools/polaris-cube/look_trial.py: it sets real3d's numbers for one run, real3d.py itself stays unchanged until his yes. He gets the preview in my chat.
