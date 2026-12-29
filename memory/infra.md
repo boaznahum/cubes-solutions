@@ -1,12 +1,12 @@
-Saved 2026-12-29 06:09 UTC, commit c8e12d49
+Saved 2026-12-29 09:07 UTC, commit fe06cd9f
 
-**State on 29 December 2026, 06:12 UTC.** #140 "My cubes" LIVE in all five apps (572c732d), apps/shared/cubes.js. **Waiting, don't begin before the manager writes:** the order is: the 3x3 play mode (#211, apps/PLAY-MODE.md) goes live; Boaz reviews it on the live 3x3; the manager tells infra; then move its common file apps/beginner-3x3/src/auto.js into apps/shared/ and share the row of buttons under the drawing with it (the rest of #140); the 2x2 takes it from there and writes no own code. Nothing in work, nothing off main.
+**State on 29 December 2026, about 09:15 UTC.** #140: "My cubes" (cubes.js) and Auto + speed (auto.js) are LIVE. **In work: the row of buttons, apps/shared/bar.js, in all five apps; commit fe06cd9f on claude/role-infra; nothing of it live.** New versions: 3x3 1.32, 2x2 1.24, bandaged 2.27, Polaris 1.13, Skewb 1.23.
+Done: same_buttons.cjs (old beside new, random readers) the same in all five; shared test bar.cjs right in all five.
+Waits: the yes of the 3x3 QA (asked: blue-yellow-188:infra:25) and the 2x2 QA (blue-blue-773:infra:3; it answers in blue-yellow-188). My run of all.py for skewb, polaris-cube, bandaged is going on; its result is only in my container: start again if lost, one app per background command, never `all.py --help` (it starts everything).
+Then: one app wrong = live in none. All right: for_main.sh, look at the site, comment in #140 with label live-check, tell the manager (wake.sh) and both QAs.
 
 **Good to know**
-- "My cubes" changed: apps/shared/test/cubes.cjs APP [live], tools/cube-infra/same_cubes.cjs OLD_CHECKOUT. The bandaged app keeps its own store, src/mine.js. Never change the keys in the browser.
-- app.css of the bandaged app changed: python3 build/stamp.py in it.
-- All tests of the four other apps need more than 2 hours: one app per background command. Red tests again: red_again.py (branch and main side by side; compare the REASONS), comments_parts.sh, guide_runs.sh for the long Polaris walks. Nothing else beside them.
-- Red on main too: bandaged #75, menu.cjs, Hebrew page (cube 4), second_tap.cjs; Polaris "844x390 steps" (#208); Skewb jump.cjs; common page (#208); issue by issue (#209, #211 have no test).
+- Red on main too: bandaged #75, menu.cjs, Hebrew page (cube 4), second_tap.cjs; Polaris "844x390 steps" (#208); Skewb jump.cjs; common page (#208); issue by issue (#209, #211). Red tests again: red_again.py, compare the REASONS; comments_parts.sh, guide_runs.sh for the long walks.
+- app.css of the bandaged app changed: python3 build/stamp.py in it. The bandaged app keeps its own store, src/mine.js. Never change the keys in the browser.
 - for_main.sh, then look that it is one commit and that origin/main has it, before "on main".
-- To see a version on the site look for "VERSION = 'x.y'".
-- The mark in the code is still called `orange`, on purpose. To the manager only with wake.sh.
+- To the manager only with wake.sh; messages to QAs with talk.sh.
