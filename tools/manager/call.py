@@ -8,17 +8,19 @@
                                         I answer"); in the background, timeout 7200000: it ends after 110 minutes, then start it
                                         again. At night it waits. Boaz writes in the chat: stop it. A voicemail counts as an answer
 
-Runs only in the cloud environment "cubes-solutions": the proxy adds the key to api.twilio.com, so it is in no file here.
+In the cloud environment "cubes-solutions" the proxy adds the key to api.twilio.com. On Boaz's home computer (the hardware
+session, 29 December 2026) it is the same key, in two environment variables that Boaz sets there himself: TWILIO_ACCOUNT_SID
+and TWILIO_AUTH_TOKEN. It is in no file here.
 The numbers are not here either, they are read from the account (upgraded 29 December 2026): the number to ring is Boaz's,
 under "Verified Caller IDs"; the number it comes from is the one bought under "Active numbers", and with none bought,
 Boaz's own. Without a sentence, the speech is Twilio's ready one.
 Only for something Boaz waits for, and when the last team has finished and only answers of Boaz are left.
 Between 00:00 and 07:00, Boaz's time, "ring" calls nobody (Boaz, 2026-12-28: "Yes").
 """
-import json, re, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 from xml.sax.saxutils import escape
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 API = "https://api.twilio.com/2010-04-01"
 SPEECH = "https://webhooks.twilio.com/v1/Voice/Template/voice_text_to_speech"
@@ -27,8 +29,12 @@ ENDED = ("completed", "no-answer", "busy", "failed", "canceled")
 
 def ask(path, data=None):
     body = urllib.parse.urlencode(data).encode() if data else None
+    request = urllib.request.Request(API + path, body)
+    if os.environ.get("TWILIO_AUTH_TOKEN"):
+        key = "%s:%s" % (os.environ.get("TWILIO_ACCOUNT_SID", ""), os.environ["TWILIO_AUTH_TOKEN"])
+        request.add_header("Authorization", "Basic " + base64.b64encode(key.encode()).decode())
     try:
-        with urllib.request.urlopen(urllib.request.Request(API + path, body), timeout=20) as r:
+        with urllib.request.urlopen(request, timeout=20) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         try:
@@ -44,14 +50,13 @@ def main():
         sys.exit(__doc__)
     if sys.argv[1] == "ring" and night():
         sys.exit("Night for Boaz (00:00 to 07:00): no call")
-    account = ask("/Accounts.json")["accounts"][0]
-    base = "/Accounts/" + account["sid"]
+    base = "/Accounts/" + ask("/Accounts.json")["accounts"][0]["sid"]
     mine = ask(base + "/OutgoingCallerIds.json")["outgoing_caller_ids"]
     if not mine:
         sys.exit("No number to ring: Boaz adds it in Twilio, Phone Numbers, Verified Caller IDs")
     bought = ask(base + "/IncomingPhoneNumbers.json")["incoming_phone_numbers"]
     numbers = {"To": mine[0]["phone_number"], "From": (bought or mine)[0]["phone_number"]}
-    print("Account %s, %s. From %s." % (account["status"], account["type"], "a bought number" if bought else "Boaz's own number"))
+    print("From %s." % ("a bought number" if bought else "Boaz's own number"))
     if sys.argv[1] == "check":
         return
     end = time.time() + 110 * 60
@@ -65,7 +70,10 @@ def main():
 
 
 def night():
-    return datetime.now(ZoneInfo("Asia/Jerusalem")).hour < 7
+    try:
+        return datetime.now(ZoneInfo("Asia/Jerusalem")).hour < 7
+    except ZoneInfoNotFoundError:  # Windows without tzdata: the computer's own clock, it stands in Israel
+        return datetime.now().hour < 7
 
 
 def ring(base, numbers, text=None):
