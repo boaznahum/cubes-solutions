@@ -1,12 +1,11 @@
-Saved 2026-12-29 09:07 UTC, commit fe06cd9f
+Saved 2026-12-29 11:01 UTC, commit f94eb86a
 
-**State on 29 December 2026, about 09:15 UTC.** #140: "My cubes" (cubes.js) and Auto + speed (auto.js) are LIVE. **In work: the row of buttons, apps/shared/bar.js, in all five apps; commit fe06cd9f on claude/role-infra; nothing of it live.** New versions: 3x3 1.32, 2x2 1.24, bandaged 2.27, Polaris 1.13, Skewb 1.23.
-Done: same_buttons.cjs (old beside new, random readers) the same in all five; shared test bar.cjs right in all five.
-Waits: the yes of the 3x3 QA (asked: blue-yellow-188:infra:25) and the 2x2 QA (blue-blue-773:infra:3; it answers in blue-yellow-188). My run of all.py for skewb, polaris-cube, bandaged is going on; its result is only in my container: start again if lost, one app per background command, never `all.py --help` (it starts everything).
-Then: one app wrong = live in none. All right: for_main.sh, look at the site, comment in #140 with label live-check, tell the manager (wake.sh) and both QAs.
+**State on 29 December 2026, 11:05 UTC.** Live: #213 (version in the lists, choice A), #216 the helper for new videos and thumbnails (tools/logo_on.py; no finished one is remade). In work, on claude/role-infra, nothing of it live:
+1. **#140, the row of buttons, commit fe06cd9f, goes live first.** Yes of 3x3 QA and 2x2 QA. Skewb all right (jump.cjs is red on the old version too, same reason). Bandaged: all.py running. Polaris: only the six long walks (guide_runs.sh) and update.cjs still to run; update.cjs needs a free computer. One app wrong = live in none. Then `tools/cube-infra/for_main.sh DIR MESSAGE_FILE fe06cd9f` (one commit? really on origin/main?), look at the site, comment in #140, tell the manager and both QAs. Versions 1.32, 1.24, 2.27, 1.13, 1.23.
+2. **#214, the logo in the apps, commit 3ea84788 and the test commits after it.** Boaz approved the picture ("Beautiful please apply"). Yes of the 2x2 QA; the 3x3 QA is asked (blue-yellow-188:infra:29). Bandaged, Polaris, Skewb I test myself. Then live, comment #214, tell the manager when each is live, tell the 2x2 QA the version. Versions 1.33, 1.25, 2.28, 1.14, 1.24.
 
 **Good to know**
-- Red on main too: bandaged #75, menu.cjs, Hebrew page (cube 4), second_tap.cjs; Polaris "844x390 steps" (#208); Skewb jump.cjs; common page (#208); issue by issue (#209, #211). Red tests again: red_again.py, compare the REASONS; comments_parts.sh, guide_runs.sh for the long walks.
-- app.css of the bandaged app changed: python3 build/stamp.py in it. The bandaged app keeps its own store, src/mine.js. Never change the keys in the browser.
-- for_main.sh, then look that it is one commit and that origin/main has it, before "on main".
-- To the manager only with wake.sh; messages to QAs with talk.sh.
+- "All apps" issues get the labels <cube>-live, never live-check; tools/app-page-check.py says so.
+- Red on main too: bandaged #75, menu.cjs, Hebrew page (cube 4), second_tap.cjs; Polaris "844x390 steps" (#208); issue by issue (#209, #211, #212 not in every app). Red tests again: red_again.py, compare the REASONS.
+- app.css of the bandaged app changed: python3 build/stamp.py in it. Never change the keys in the browser.
+- To the manager only with wake.sh; messages to QAs with talk.sh. Never `all.py --help` (it starts everything).
