@@ -21,6 +21,7 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 
 1. **First at every wake, also when Boaz writes:** `bash tools/manager/wake.sh take`. It gives all that waits and counts as your wake, so T starts again.
 2. Handle all of it in one round. What Boaz must see or decide goes to the end of its kind in `QUESTIONS.md`; the rest you pass on or answer. Push.
+   **"from ROLE, Boaz, now":** Boaz typed it in that session's chat. Handle it first. What he ordered goes on at once; for money, uploads and deleting he must still say yes in the manager's own chat.
 3. `bash tools/manager/wake.sh done`. Restarted before that: the next `take` gives the items again.
 4. `bash tools/manager/wake.sh wait` in the background (timeout 7200000), one only, unless it runs. It runs `watch.sh` itself; don't start that one.
 
