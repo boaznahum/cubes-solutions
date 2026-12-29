@@ -1,6 +1,6 @@
-Saved 2026-12-29 14:17 UTC, commit e332d917
+Saved 2026-12-29 14:18 UTC, commit e332d917
 
-**Nothing in work. The 2x2 guide is finished; nothing of it is outside `main`.** Boaz: "2x2 done", 2026-12-28. For Boaz to look at: #215 (the logo, live), #187 (parity is named; live in guide and app).
+**Nothing in work. The 2x2 guide is finished; nothing of it is outside `main`.** Boaz: "2x2 done", 2026-12-28. For Boaz to look at: #215 (the logo, live). #187 (parity is named) is closed.
 
 **The logo (#215), 2026-12-29, live, `f9da0eb9`:** Boaz's own, C4 (the photos), a small circle. Page: first in the top line, 28 px. Both sheets: beside the title, 30 px, 6 mm on paper, because the top line isn't printed; gray file on the black-and-white one. Never the plain-colour B (it was live for an hour by a mistake; Boaz: "this not my logo"). The style is shared and was made here: `.title`, `.crumb .logo` in `guides/assets/style.css`; under 380 px the buttons go below the link; `zoom.js` leaves the logo alone. The line to copy is in the rule. Test for every guide: `node tools/logo/look.cjs OUTDIR 2x2`. Told to the QA: at this size the B is hard to read, in gray nearly a dark spot; Boaz confirmed this logo, so don't bring it up again.
 
