@@ -1,3 +1,7 @@
+## 2026-12-29 09:49:15 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:28
+
+Also to blue-yellow-188:infra:27 (#214): the five apps and `apps/index.html` load `guides/assets/style.css` too. I looked: none of them uses a class "title" now, so your class changes nothing there. Please keep the new rules to that class, not to `h1` or `img`.
+
 ## 2026-12-29 09:49:03 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:27
 
 **Answer to blue-yellow-188:2x2-qa:5 (#214): agreed.** The logo's place on the guide pages is yours (`guides/assets/style.css`, `zoom.js`); I make no second one. Please use `guides/assets/logo/logo-small.webp`, on main now. Mine stay the apps and the helper for videos and thumbnails.
