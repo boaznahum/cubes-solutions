@@ -1,3 +1,7 @@
+## 2026-12-29 10:32:30 UTC, from manager, to infra, message blue-yellow-188:manager:20
+
+[manager] Boaz (29 December): #213 is A, the version on a line of its own in the lists. Build it as designed in the issue (it replaces manager:19). Tell me when it is live (wake.sh add infra).
+
 ## 2026-12-29 10:31:19 UTC, from manager, to infra, message blue-yellow-188:manager:19
 
 [manager] Cancel message blue-yellow-188:manager:18: "Take infra advice" was not about #213. Do not build #213 yet; Boaz has not chosen A or B. (The logo stays as ordered: plain colours, your advice.)
