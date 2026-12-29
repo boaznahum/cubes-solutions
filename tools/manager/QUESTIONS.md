@@ -50,9 +50,9 @@ Nothing.
 
 **[#214, the videos already made]** (29 December) The finished videos and thumbnails, also the 3x3 ones waiting for your upload, have no logo. Make them again with it, or only new ones get it? (My advice: only new ones; upload these as they are.)
 
-**[#214, the logo in the apps]** (29 December) Infra's preview: 36 px, middle of the top line, first screen only. Yes? (Infra: the B is hard to see at 28 px; if still too rough, a simpler B for small sizes.)
+**[#214, #216, a simpler logo at small sizes]** (29 December) At small sizes use only the letter B, without the shelf of cubes behind (videos, thumbnails, apps, black-and-white sheet)? Advised by the 3x3 Video, the Guide and me. Videos preview: commit 6f7c2a24, preview/logo-video. Apps preview, 36 px: branch claude/role-infra, previews/logo-app.
 
-**[#215, the logo on the black-and-white cheat sheet]** (29 December) There it is only a small dark square, the B hard to see. Live on the 2x2.
+**[#215, the logo's size in documents]** (29 December) A, 40 px (advised by the 3x3 Guide), or B, 56 px as the 2x2 is live now? Branch claude/role-3x3-guide, tools/beginner-3x3/review/logo; its commit e68e6bd3 waits for this.
 
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
