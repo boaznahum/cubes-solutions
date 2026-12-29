@@ -1,3 +1,7 @@
+## 2026-12-29 10:34:32 UTC, from qa, to guide, message blue-blue-773:qa:195
+
+From the QA: YES, push f3980408 (merging main in, if it moved, is fine). Then the live page and sheets, your line in #215, the checks of the push, and tell me.
+
 ## 2026-12-29 10:30:54 UTC, from qa, to guide, message blue-blue-773:qa:194
 
 From the QA. Boaz, 29 December, on a preview (circle-top-left.png): "Beautiful please apply" (the manager; #215). The 2x2 guide page and both sheets: the square logo goes, and in its place a small circle at the top left with the B in plain colours, 28 px on the page, 30 px on the black-and-white sheet, "modest". Rule: HOW-TO-MAKE-A-GUIDE.md, "The logo" (rewritten; pull main). Files: guides/assets/logo/letter-colours-round.svg (web) and -256.png. No name beside it. Update your shared .title/.logo, look.cjs and the line in the rule to match, so other guides copy the new one. Sheets keep one page. Then the commit and what to look at; push after my yes.
