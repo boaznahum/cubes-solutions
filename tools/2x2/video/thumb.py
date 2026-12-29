@@ -13,6 +13,7 @@ import sys
 from PIL import Image, ImageDraw
 
 import make as K                           # first, so that the 3x3's file takes the 2x2's make and realistic
+import logo_on
 import realistic as Q
 
 spec = importlib.util.spec_from_file_location("thumb_3x3", os.path.join(K.SHARED, "thumb.py"))
@@ -34,9 +35,10 @@ def thumbnail(folder, label, words, before, after):
         d.line([(0, y), (T.W, y)], fill=tuple(round(a + (b - a) * y / T.H) for a, b in zip(T.TOP, T.LOW)))
     f = T.font(42, True)
     wide = f.getlength(label) + 70
-    T.shape(im, "rounded_rectangle", T.ORANGE, (50, 34), (50 + wide, 146), radius=168)
-    d.text((50 + wide / 2, 90), label, font=f, fill=T.WHITE, anchor="mm")
-    d.text((50 + wide + 36, 90), "2x2 cube", font=T.fitted("2x2 cube", 42, T.W - wide - 136), fill=T.WHITE, anchor="lm")
+    x = logo_on.thumbnail(im)
+    T.shape(im, "rounded_rectangle", T.ORANGE, (x, 34), (x + wide, 146), radius=168)
+    d.text((x + wide / 2, 90), label, font=f, fill=T.WHITE, anchor="mm")
+    d.text((x + wide + 36, 90), "2x2 cube", font=T.fitted("2x2 cube", 42, T.W - x - wide - 86), fill=T.WHITE, anchor="lm")
     d.text((52, 206), words, font=T.fitted(words, 48, T.W - 100), fill="#ffd54a", anchor="lm")
     T.put(im, folder, before, 330, 694, 410)
     T.put(im, folder, after, 950, 694, 410)

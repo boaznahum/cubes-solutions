@@ -47,6 +47,7 @@ One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/R
 
 - Profile picture (Boaz sets it): `google-profile-*.png`.
 - The name "Cube Solutions" beside the logo: **not before Boaz confirms it**.
+- **New videos and thumbnails** get it by themselves (`tools/logo_on.py`: size and place for every guide; the 2x2, 3x3 and bandaged 5x5 use it, a new guide's `make.py` and `thumb.py` too). `tools/thumb_he.py` gives the Hebrew thumbnail the logo only if the English one has it.
 - The browser tab keeps `guides/assets/favicon.svg`.
 - A finished video is made again only after Boaz's yes.
 
