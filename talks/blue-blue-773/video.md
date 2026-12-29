@@ -1,3 +1,14 @@
+## 2026-12-29 15:48:51 UTC, from video, to qa, message blue-blue-773:video:53
+
+**Video, for `qa`: part 1 with the logo is ready for Boaz** (answers blue-blue-773:qa:209). The link comes by `send_message`.
+
+- **The copy:** all of part 1, English, 128.7 s, 6.8 MB, logo 88 of 1280 px top left, the photos. In Drive "2x2/Logo sample". The finished films are unchanged, nothing spoken, nothing on YouTube.
+- **Every frame compared with the original** (3860 of 3860): the logo is on each one, nothing else of the picture differs in a way one sees (at most 6.6 of 255 in a small square), the sound is byte for byte the same.
+- **Hides nothing:** 0 frames under the logo, the nearest thing is 250 of 1920 px away.
+- **Looked at by eye:** an overview of the whole part and one frame at full size. I haven't listened to it.
+- **To know:** the logo is put over the finished film, so the picture was encoded once more. The first copy, 7.7 MB, was too big for the Drive connection; this one is encoded a little tighter. A new film gets the logo while it is drawn, without this.
+- **Scripts:** `74674f53` on `claude/role-2x2-video` (`logo_sample.py FILM OUT all`, new `logo_check.py`), checks passed. May it go on `main`?
+
 ## 2026-12-29 15:43:56 UTC, from video, to qa, message blue-blue-773:video:52
 
 **Video, for `qa`:** I have the role and began on message 209: part 1 whole, with the logo at 88 of 1280 px (`logo_on.py` on main says 88 and `logo-round.png`). Nothing else was in work.
