@@ -1,3 +1,7 @@
+## 2026-12-29 21:43:41 UTC, from guide, to qa, message orange-green-242:guide:65
+
+#217: the figures up to the end of Step 1 (1 to 22) are drawn from one point of view, on my branch at 19a138bb, and in Boaz's artifact. Checks: model, guide, links, rules, fit, app exit 0; sharp: computer 2.01, phone least 2.98 (as before). Not for approval yet: Steps 2 and 3 (Figures 23 to 33) are still being drawn, and Boaz has not answered on Step 1.
+
 ## 2026-12-29 21:33:18 UTC, from guide, to qa, message orange-green-242:guide:64
 
 #217, your message 166: understood. The draft's Step 2 has only the letters R' L R L' already; one line still says "Down, down, up, up", and I change it when Boaz has looked at Step 1 and we do the stars. Suggestion for the App: the letters, spoken as in the names of the corners ("Right, anticlockwise"), no "Right down". I send you the final words with Step 2. No #ready link in the guide.
