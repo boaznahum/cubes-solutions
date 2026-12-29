@@ -37,8 +37,6 @@ def tiles(kind, key):
 
 def alone(kind, key):
     """Only the letter, nothing behind it. A dark line round the tiles, so that a white tile is seen on white paper too; not when it has one colour."""
-    for name in ("logo-round", "logo-round-gray"):                 # for the web, 28 or 30 px on the page: apps, guide pages, sheets
-        Image.open(out / f"{name}.png").convert("RGBA").resize((96, 96), Image.LANCZOS).save(out / f"{name}-96.png", optimize=True)
     x0, y0, x1, y1 = c_tiles()[0][0], c_tiles()[0][1], c_tiles()[4][0] + c_tiles()[4][2], c_tiles()[0][1] + c_tiles()[0][3]
     line = "" if kind.startswith("#") else "".join(
         f'<path d="{tile_d(x, y, w, h, r)}" fill="{INK}" stroke="{INK}" stroke-width="{2 * EDGE}" stroke-linejoin="round"/>' for x, y, w, h, r, _, _ in c_tiles())
