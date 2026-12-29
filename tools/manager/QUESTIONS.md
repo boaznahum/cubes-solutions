@@ -117,6 +117,8 @@ Answered: (the logo in the apps, 29 December: "Give me live application , in doc
 
 1q. *Question.* **[Drive "Logos"]** (29 December) The letter-only and plain-colour logos, not yours, are still in the folder. Delete them?
 
+Answered: (the video logo at 200%, 29 December: "Perfect זה SRS או"; the size is good. The rest of the message was not understood: asked.)
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": 8 videos, no Hebrew voice yet; you approved the full English film, no yes of yours is recorded for parts 1 to 7. 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
