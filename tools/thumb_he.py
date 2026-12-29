@@ -12,6 +12,8 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
+import logo_on
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, WHITE, ORANGE, YELLOW = 1280, 720, "#ffffff", "#ff8a00", "#ffd54a"
 CUBE_TOP, HALF, LEFT, RIGHT = 262, 238, 330, 950        # where thumb.py puts the two cubes: from this line down, this far around x
@@ -76,7 +78,8 @@ def thumbnail(english, puzzle, label, words):
     wide = f.getlength(label, direction="rtl") + 70
     shape(im, "rounded_rectangle", (W - 50 - wide, 34), (W - 50, 146), radius=84)
     d.text((W - 50 - wide / 2, 90), label, font=f, fill=WHITE, anchor="mm", direction="rtl")
-    d.text((W - 86 - wide, 90), puzzle, font=fitted(puzzle, 88, W - wide - 136), fill=WHITE, anchor="rm", direction="rtl")
+    left = logo_on.thumbnail(im) if logo_on.there(old) else 50                   # as in the English one: a finished one stays without the logo
+    d.text((W - 86 - wide, 90), puzzle, font=fitted(puzzle, 88, W - wide - 86 - left), fill=WHITE, anchor="rm", direction="rtl")
     d.text((W - 52, 206), words, font=fitted(words, 100, W - 104), fill=YELLOW, anchor="rm", direction="rtl")
     shape(im, "polygon", (709, 472), (639, 472), (639, 434), (571, 492), (639, 550), (639, 512), (709, 512))
     return im

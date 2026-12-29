@@ -43,18 +43,13 @@ The message asks for comments, fixes and suggestions for improvements. Where it 
 
 ### The logo (Boaz, 2026-12-29, #214)
 
-One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/README.md)).
+One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/README.md)). In apps, documents, videos and thumbnails it is **a small, modest circle at the top left** (Boaz: "צנוע place top left and make it circle"), **the B in plain colours** (on the web `letter-colours-round.svg`, 1 KB; in a video or thumbnail `letter-colours-round.png`): at that size the photos can't be read. Sizes as in the preview he approved: app and guide page 28 px, black-and-white sheet 30 px, video 44 of 1280 px, thumbnail 76 of 1280 px.
 
-| Where | File |
-|---|---|
-| Profile picture (Gmail, YouTube channel; Boaz sets it) | `logo-gmail.png` |
-| Guide pages, apps | `logo-small.webp` (256 px, 15 KB) |
-| Documents, cheat sheets on paper, videos, thumbnails | `logo-documents.png` |
-| With the name "Cube Solutions": light, dark background | `logo-wide.png`, `logo-wide-white.png`: **not before Boaz confirms the name** |
-| Browser tab | stays `guides/assets/favicon.svg` (the photos blur so small) |
-
-- On a page or in an app, never the 1024 px file (it is 1.2 MB).
-- **On a page and a cheat sheet: left of the title,** in place of the bare `<h1>`: `<div class="title"><img class="logo" src="../assets/logo/logo-small.webp" width="56" height="56" alt=""><h1>...</h1></div>`. `style.css` does the rest, 7 mm on paper (the small copy is sharp there). On a black-and-white sheet it is gray: `tools/2x2/bw_sheet.py`, `.logo`.
+- **On a guide page** it is first in the top line, before "← All puzzles": `<div class="crumb"><img class="logo" src="../assets/logo/letter-colours-round.svg" width="28" height="28" alt=""><a href="../">...`. **On both cheat sheets** beside the title, because the top line isn't printed: `<div class="title"><img class="logo" src="../assets/logo/letter-colours-round.svg" width="30" height="30" alt=""><h1>...</h1></div>`. `style.css` does the rest (6 mm on paper). On the black-and-white sheet it is gray: `tools/2x2/bw_sheet.py`, `.logo`. Look at it: `tools/logo/look.cjs`.
+- Profile picture (Boaz sets it): `google-profile-*.png`.
+- The name "Cube Solutions" beside the logo: **not before Boaz confirms it**.
+- **New videos and thumbnails** get it by themselves (`tools/logo_on.py`: size and place for every guide; the 2x2, 3x3 and bandaged 5x5 use it, a new guide's `make.py` and `thumb.py` too). `tools/thumb_he.py` gives the Hebrew thumbnail the logo only if the English one has it.
+- The browser tab keeps `guides/assets/favicon.svg`.
 - A finished video is made again only after Boaz's yes.
 
 ## 2. The story
@@ -278,6 +273,7 @@ node tools/contents-links.js
 node tools/cheat-sheet-fit.js
 node apps/bandaged-5x5-step2/test/page.mjs      # after a change of the bandaged 5x5's or the beginner 3x3's page: its app reads both
 python3 tools/app-version-check.py              # an app that changed has a higher version number (git fetch origin main first)
+node tools/app-versions-test.cjs                # after a change of a list of apps or of the box "open the app": it shows the app's version
 ```
 
 Then ask: preview or push? (Not for a fix: push it.) For an app say its version in the question, "Push 3x3 app 1.4?", and give each push a new one (Boaz, 2026-12-26; `apps/HOW-TO-MAKE-AN-APP.md`, section 8). After a push, look at the live page.

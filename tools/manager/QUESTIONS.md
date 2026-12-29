@@ -44,13 +44,11 @@ Nothing.
 
 ## Pending
 
-**[#213, app version on the pages]** (29 December) In the two lists, the version: A, a line of its own (advised), or B, beside the title, where the page jumps on some screens? Picture sent in the chat. After the answer infra builds it: https://github.com/boaznahum/cubes-solutions/issues/213
-
 **[#214, the logo's text]** (29 December) Is the name beside the logo "Cube Solutions"? Until you say, the logo is used without a name.
 
 **[#214, the videos already made]** (29 December) The finished videos and thumbnails, also the 3x3 ones waiting for your upload, have no logo. Make them again with it, or only new ones get it? (My advice: only new ones; upload these as they are.)
 
-**[#214, the circle logo]** (29 December) Top left, a small circle: 1, the photos, or 2, plain colours? (Sheet shown in the chat; infra advises 2.)
+**[3x3 and 2x2 guides, the logo in dark mode]** (29 December) On a dark page the black circle nearly disappears, only the B shows. Add a thin light edge? (#215)
 
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
@@ -106,6 +104,10 @@ Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the 
 Answered: (3x3 Hebrew voices, 29 December: "so please prepare a hebrew voice, put it on the you tube folder"; to the 3x3 QA, one take. Then, Boaz: "let me know when i can upload the video to youtube": tell at once when the files are there. Told on 29 December, 08:02 UTC: all 8 voices are in "3x3/For YouTube".)
 
 Answered: (the logo's place, 29 December: "No I want it in all three at a  צנוע place top left and make it circle not a rectangle". To infra, preview with photos and plain colours; which of the two is still open.)
+
+Answered: (the circle logo, 29 December: "Beautiful please apply"; taken as 2, plain colours, the advised one, and Boaz told. To infra and the 2x2 and 3x3 QAs. Finished videos: not remade.)
+
+Answered: (#213, 29 December: "A". To infra to build; tell Boaz when live.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
