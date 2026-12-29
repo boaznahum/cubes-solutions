@@ -7,6 +7,7 @@ idea big, in a circle (the Gmail crop), small, and next to the name.
     python3 tools/logo/make_logo.py OUT_DIR [ROUND]
 
 ROUND 1: the three first ideas. ROUND 2: idea C with photos inside.
+ROUND 3: the photo tiles in front of the shelf photo.
 The photos are small cuts of his own photos, in tools/logo/photos/.
 
 Writes OUT_DIR/logo-<id>.svg and OUT_DIR/sheet.html.
@@ -157,17 +158,28 @@ def idea_c_shelf(key="c2"):
     return svg(photo_in(shapes, "shelf", (x0, y0, x1 - x0, y1 - y0), key))
 
 
-def idea_c_on_shelf(key="c3"):
-    """The plain B in front of a dimmed photo of his shelf of cubes."""
+def shelf_back(dim):
+    """His shelf of cubes, dimmed, and a dark plate round every tile."""
     back = (f'<image href="{photo("shelf")}" width="{S}" height="{S}" '
             f'preserveAspectRatio="xMidYMid slice"/>'
-            f'<rect width="{S}" height="{S}" fill="{INK}" opacity=".62"/>')
-    plate = "".join(
-        f'<path d="{tile_d(x, y, w, h, r)}" fill="none" stroke="{INK}" '
+            f'<rect width="{S}" height="{S}" fill="{INK}" opacity="{dim}"/>')
+    return back + "".join(
+        f'<path d="{tile_d(x, y, w, h, r)}" fill="{INK}" stroke="{INK}" '
         f'stroke-width="14" stroke-linejoin="round"/>'
         for x, y, w, h, r, _, _ in c_tiles())
-    return svg(back + plate + "".join(
+
+
+def idea_c_on_shelf(key="c3"):
+    """The plain B in front of a dimmed photo of his shelf of cubes."""
+    return svg(shelf_back(.62) + "".join(
         tile(x, y, w, h, c, r) for x, y, w, h, r, c, _ in c_tiles()))
+
+
+def idea_c_cubes_on_shelf(key="c4"):
+    """A cube in every tile (C1), in front of the dimmed shelf (C3)."""
+    return svg(shelf_back(.72) + "".join(
+        photo_in([tile_d(x, y, w, h, r)], name, (x, y, w, h), f"{key}{i}")
+        for i, (x, y, w, h, r, _, name) in enumerate(c_tiles())))
 
 
 ROUND_1 = [
@@ -189,8 +201,16 @@ ROUND_2 = [
     ("c3", "B in front of the shelf", "The plain B, and your shelf of cubes "
      "dimmed behind it.", idea_c_on_shelf, INK, "#f6f5f0"),
 ]
+ROUND_3 = [
+    ("c4", "Cubes in the tiles, shelf behind", "C1 and C3 together: a cube "
+     "in every tile, and your shelf dimmed behind the B.",
+     idea_c_cubes_on_shelf, INK, "#f6f5f0"),
+    ROUND_2[3],
+    ROUND_2[1],
+]
 ROUNDS = {"1": (ROUND_1, "Three directions."),
-          "2": (ROUND_2, "Idea C with photos of your cubes inside.")}
+          "2": (ROUND_2, "Idea C with photos of your cubes inside."),
+          "3": (ROUND_3, "C1 on the background of C3, next to both.")}
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -257,7 +277,8 @@ def main():
             card = card.replace(key, val)
         # the picture is used five times: a photo's ids must differ each time
         for n in range(card.count("__SVG__")):
-            keyed = draw in (idea_c_cubes, idea_c_shelf)
+            keyed = draw in (idea_c_cubes, idea_c_shelf,
+                             idea_c_cubes_on_shelf)
             card = card.replace("__SVG__",
                                 draw(f"{id_}n{n}") if keyed else art, 1)
         cards += card
