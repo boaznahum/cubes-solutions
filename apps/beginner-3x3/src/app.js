@@ -12,6 +12,7 @@ import { anew, change, first, made, pending, starts } from './way.js';
 import { back as inColour, startOf } from './colours.js';
 import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
+import { Auto } from './auto.js';
 import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
@@ -353,7 +354,7 @@ const DRAWN = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', 'Go on': 'M7 4.5v15l
 function pauseIs(word) { const b = $('pause'); b.className = word === 'Go on' ? 'on' : ''; b.title = T(word); b.setAttribute('aria-label', b.title); b.querySelector('path').setAttribute('d', DRAWN[word]); }
 /** With the voice Next is on only when the page waits for the reader: the step is over, or they pressed Pause. Without the voice it is on at any moment (Boaz, issue 95). >> is on always, but at the very end. */
 let waits = false;                                                    // does the page wait for the reader?
-function turnOf(reader) { waits = reader; const n = $('next'), f = $('fast'), end = steps[at].end; n.disabled = !!end || voice.on && !reader; n.classList.toggle('calls', reader && !end && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
+function turnOf(reader) { waits = reader; const n = $('next'), f = $('fast'), end = steps[at].end; n.disabled = !!end || voice.on && !reader && !auto.on; n.classList.toggle('calls', reader && !end && !paused && !auto.on); n.classList.toggle('unasked', auto.on); auto.show(!!end && !busy, busy && !paused); f.disabled = !busy && !!end; f.className = rush ? 'on' : ''; f.setAttribute('aria-pressed', rush); }
 // Next while the page still runs: the turns that are still to come are played, without the sentences, then the next page begins (issue 157). Next once more meanwhile: the next page at once, also in the middle of a turn (Boaz, issue 182).
 let leaving = false;
 // Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
@@ -364,6 +365,9 @@ const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
 $('fast').onclick = () => { tapped = 0; if (!busy) { runOn(); return; } if (rush && !paused) return; hurry(true); voice.stop(); if (paused) { pauseIs('Pause'); free(); } turnOf(false); };
 function hold() { paused = true; holds++; gate = new Promise(r => { release = r; }); voice.stop(); pauseIs('Go on'); turnOf(true); }
 function free() { paused = false; release(); }
+// Auto (#211): on, it goes on without Next. Turned on while the page waits: the next page at once; on Pause: it goes on. Turned off: this page plays to its end, then it waits for Next
+const auto = new Auto({ box: $('cubebox'), PACE, hold: () => { if (busy && !paused) hold(); }, turned: on => { if (on && paused) $('pause').click(); else if (on && !busy) go(at + 1); else turnOf(waits); } });
+let shown = -1;                                                       // the page that the button to the next step has opened in Auto: the reader looks first whether the cube is the same
 let menuHolds = false, menuShut = Promise.resolve(), shutIt = () => {};                                                       // the menu is open: Pause, and it goes on after it, but not when the reader had pressed Pause before. left: they went to the guide, so it stays on Pause
 function behindMenu(on, left) { if (on) menuShut = new Promise(r => { shutIt = r; }); else shutIt(!left || menuHolds); if (on) { menuHolds = !$('guide').hidden && busy && !paused; if (menuHolds) hold(); } else if (menuHolds) { menuHolds = false; if (!left && busy && paused) $('pause').click(); } }
 
@@ -386,6 +390,8 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = !done && i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.turn.slice(0, done).reduce(carried, s.before);       // the outlines that are on the cube now
   drawing.show(cube, drawn);
+  const look = shown === i; shown = -1;
+  if (look) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
@@ -411,11 +417,17 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (rush && !s.end) { await gate; if (on()) runOn(); return; }
   if (leaving) { await gate; if (on()) go(i + 1); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
+  if (s.end) auto.end();
+  if (auto.on) {
+    await auto.rest(s.wait ? auto.after(s.turn.length) : PACE.nextPage, tempo, () => gate, () => !on() || rush || leaving); if (!on()) return;
+    if (rush) return runOn();
+    if (leaving || auto.on) return go(at + 1);
+  }
   busy = false; pauseIs('Repeat'); turnOf(s.wait);
   if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (await menuShut === false) { menuShut = Promise.resolve(); if (on() && !busy) turnOf(true); return; } if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-function halt() { go.run++; busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
+function halt() { go.run++; auto.end(); busy = moving = false; hurry(false); free(); voice.stop(); drawing.stop(); const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.show(s.after, s.marks); pauseIs('Repeat'); turnOf(true); }
 $('next').onclick = () => {
   tapped = 0; if (at >= steps.length - 1) return;
   if (!busy || leaving || turned >= steps[at].turn.length) return go(at + 1);
@@ -425,7 +437,7 @@ $('back').onclick = () => { tapped = 0; if (at) go(at - 1); };
 /** The start of the next of the six steps, or the solved cube (Boaz, issue 29): {i, s}. Step 4 has two parts; it goes past both. */
 const number = i => (steps[i].done ? 7 : (STAGES[steps[i].stage] || [0])[0]);
 function ahead() { const n = number(at), i = steps.findIndex((s, k) => k > at && number(k) > n && !s.none); return i < 0 ? null : { i, s: steps[i] }; }
-$('skip').onclick = () => { const to = ahead(); tapped = 0; if (to) { jumped = to.i; go(to.i); } };
+$('skip').onclick = () => { const to = ahead(); tapped = 0; if (to) { jumped = to.i; shown = auto.on && !to.s.done ? to.i : -1; go(to.i); } };
 let tapped = 0;                                                       // when the button back was tapped last
 /** Back as in a music player (Boaz, issue 36): to the start of this step; again within 2 seconds, or at the start already, to the start of the one before. Found by going back from here: after a change between Beginner and Advanced the steps begin anew. */
 const startAt = i => { while (i && number(i - 1) === number(i)) i--; return i; };

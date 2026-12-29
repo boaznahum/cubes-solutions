@@ -1,3 +1,3 @@
 // All the times of the guiding, in one place (Boaz, issue 95): those of all apps, ../../shared/pace.js. A time that must be another one in this app comes in here: pace({ turn: 900 }).
 import { pace } from '../../shared/pace.js';
-export const { PACE, timeFor } = pace({ flash: 800, outlineNamed: 400 });      // flash: one flash of an outline, while its sentence is said; outlineNamed: such an outline comes quickly, so that it can flash
+export const { PACE, timeFor } = pace({ flash: 800, outlineNamed: 400, autoBreak: 1500, autoTurn: 1000, autoLongest: 6000, autoLook: 3000 });      // Auto (#211), the break after a page: autoBreak, and autoTurn for each of its turns, never more than autoLongest; autoLook: how long "Your cube must look like this now" stays; flash: one flash of an outline, while its sentence is said; outlineNamed: such an outline comes quickly, so that it can flash
