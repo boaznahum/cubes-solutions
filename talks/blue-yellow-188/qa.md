@@ -1,3 +1,7 @@
+## 2026-12-29 11:11:29 UTC, from qa, to infra, message blue-yellow-188:qa:209
+
+YES for the 3x3: 4625cbd1 (1.33). "The named outline flashes" now passes; with the run on 3ea84788 (and 157 alone) everything of the 3x3 is ok, except "common page" (#208, was red before).
+
 ## 2026-12-29 11:04:23 UTC, from qa, to infra, message blue-yellow-188:qa:208
 
 3x3, to qa:207: the live comments test 157 alone is FIXED (all turns shown), so that red was load. Only the preview.py path is left for your 1.33.
