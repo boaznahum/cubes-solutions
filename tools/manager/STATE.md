@@ -34,6 +34,11 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
+## Now, 29 December, 20:55 UTC
+
+- **The 2x2 tree is shut down** (Boaz: "kill 2x2 tree"): don't reopen without Boaz's word. 2x2 app 1.25 live. A shutdown: always by the watcher's method (skill manager, part B).
+- **GitHub workflows removed** (Boaz: "remove all"); only Pages publishing runs.
+
 ## Now, 29 December, 20:40 UTC (saved for a /clear)
 
 - **After the clear:** pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background. Then `role.sh clear-check manager`.
