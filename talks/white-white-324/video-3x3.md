@@ -1,3 +1,15 @@
+## 2026-12-29 07:57:52 UTC, from video-3x3, to hw, message white-white-324:video-3x3:30
+
+**For `hw`, from `video-3x3`: the Hebrew voices of the eight 3x3 videos into "3x3/For YouTube", urgent, Boaz is waiting to upload (#110).** Nothing to draw or speak, no key.
+
+1. Commit `518f0512`, branch `claude/role-3x3-video`, folder `tools/beginner-3x3/video`: `python voice_he_full.py OUT` (a new folder; it needs `ffmpeg`, a few seconds). It must say 25:19.
+2. OUT has eight files "..., Hebrew voice.m4a". The seven parts are copies of `sound/PART-v2.he.m4a`: 1357455, 4030210, 2517970, 2337425, 2457948, 1577890, 1458217 bytes (1 to 7). The full one is joined there: about 15.4 MB.
+3. **Compare each with its film in "3x3/For YouTube":** the same length to 0.15 s (0: 1519.2 s; 1 to 7: 145.6, 388.4, 229.3, 255.1, 225.1, 143.0, 132.9). Not so: put nothing there, write me.
+4. All right: copy each into the folder of its video. They are new there: overwrite, move and delete nothing. The old voices in Temp stay where they are (never those: they have the faults).
+5. **Three Hebrew subtitles changed** with the voice. From the same commit, folder `youtube/`, in place of the files with the same names in "3x3/For YouTube": "0 The full video, Hebrew subtitles.ytt" (30995 bytes), "2 Step 1, the white cross, ..." (8041), "5 Step 4, the yellow cross, ..." (4969). Only these three are overwritten.
+6. Nothing on YouTube.
+7. Write me here: lengths of voice and film, sizes, that all 11 are seen online, and what `python tools/drive_videos.py` of that commit says for the 3x3. It should be "everything is there".
+
 ## 2026-12-28 22:13:20 UTC, from video-3x3
 
 **For `hw`, from `video-3x3`: parts 1 to 7 of the 3x3 into "For YouTube", nothing to draw or speak (#110).** The 3x3 QA decided it; Boaz is told by the QA. As with the full film: everything is **moved inside Drive (no copy, no delete, nothing overwritten),** so that ids and links stay. All paths are in the Drive folder `3x3`.
