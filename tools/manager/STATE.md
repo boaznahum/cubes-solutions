@@ -34,15 +34,14 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
-## Now, 29 December, 07:40 UTC (newer than the part below)
+## Now, 29 December, 16:00 UTC (newer than the part below)
 
-- **Play mode #211 and speed with the voice on #212:** live and good in the 3x3 (1.30, both ticked). Boaz: "good now tell the manager to impelent on 2x2". Infra moves `auto.js` to `apps/shared/`, then tells the 2x2 QA (opened 07:30, it opened its App; Guide and Video closed). **When the 2x2 reports it live: give Boaz the link at once.** Other cubes: not ordered.
-- **2x2:** #173, #175, #177, #187 closed by Boaz's word, 2x2 ticked on #188 and #196.
-- **New way:** Boaz typed something to any session that concerns me: it comes with `wake.sh add ROLE --boaz` and wakes me at once (tried for real, 25 s). Handle it first. Test: `tools/manager/wake_test.sh`.
-- **Boaz wanted to "change queue logic"** and named only that point, as "1". A second one may come.
-- Boaz set this session to Opus on 29 December: his choice, so a WRONG model report about the manager is no fault.
-- Messages to QAs, infra and hw go through the inbox: `tools/talk.sh send TALK manager TO`.
-- #140: "My cubes" is live in all five; left is the button row, after #211.
+- **The logo #214-#216 is done:** Boaz's photo logo "C4" (never a plain one), name **"Boaz Cubes"**; live in all five apps and on the 2x2 and 3x3 guides and sheets, a tap in a guide shows it big. New videos only, 88 px of 1280 (approved). Other guides have no logo yet.
+- **Play mode #211, #212:** live in 3x3 and 2x2. Boaz: "Yes" for Skewb, bandaged, Polaris: infra is building (Skewb first; their QAs are closed, infra runs the tests). **Give Boaz each live link at once.** The logo stays in every app that is changed.
+- **hw:** asked to remove the drawn pictures and old drafts of the three Polaris clips (voices approved, #155); answer expected (white-white-324:manager:25).
+- **Queue rule (Boaz):** "pop" means taking an item out of the queue, not a box on the screen. Only for Boaz's eyes (answers, notifications): popped once shown. Needs an answer or a task: stays, and I keep reminding.
+- **Ask when a choice can be read two ways;** show a picture before anything of Boaz's look is applied.
+- Open: 2x2 QA (its Video is ready to end), the 3x3 team, infra. Messages to them: `tools/talk.sh send TALK manager TO`.
 
 ## Where things stand, 2026-12-28, 22:10 UTC
 
