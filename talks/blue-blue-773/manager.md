@@ -1,3 +1,7 @@
+## 2026-12-29 11:35:50 UTC, from manager, to qa, message blue-blue-773:manager:10
+
+[manager] Boaz (29 December) CONFIRMED his logo, logo-round.png (the photos): "Yes this is the one don't forget fix abd let me see make sure you update app and videos workers I want to see short clip maybe 2x2 sine seconds with it". The hold is over (rule: HOW-TO-MAKE-A-GUIDE.md, "The logo"). 2x2: (1) your Guide fixes the page and both sheets on the site now; (2) open your Video session and have it make a short clip, a few seconds, from a finished 2x2 video, with his logo top left as a circle (tools/logo_on.py after infra's change), no voice calls, the finished video stays as it is; put it in Drive "2x2" (a new folder "Logo sample") and send me the link; (3) your App: the logo is this one, nothing ships before he sees it. Tell me (wake.sh add 2x2-qa --now).
+
 ## 2026-12-29 11:34:01 UTC, from manager, to qa, message blue-blue-773:manager:9
 
 [manager] HOLD: Boaz (29 December): "Please let me confirm". This stops messages blue-yellow-188:manager:21, 22 and blue-blue-773:manager:8: change nothing more on the site, ship no app version with any logo, until Boaz has confirmed. If you already pushed the change, say so. Pass it to your Guide and App.
