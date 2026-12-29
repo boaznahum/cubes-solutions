@@ -24,6 +24,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 1p. *Notification.* **[3x3 all tasks done]** (3x3 QA, 28 December, 23:09 UTC) Guide, app and video have nothing in work, all on main. Left for you: #211's choices, the Hebrew voices yes, the film upload, the live issues, the #134 photos. The team is idle and can be closed.
 1q. *Notification.* **[#207, hung voice clip]** (infra, 29 December, 00:34 UTC) Live in all five apps. Infra goes on with #140 ("My cubes" shared by the apps).
 1s. *Notification.* **[#140, shared buttons]** (29 December, 13:46 UTC) The shared row of buttons is live in all five apps, with no visible change. Infra is free for new work.
+1t. *Notification.* **[#215, tap the logo]** (29 December, 15:40 UTC) Live on the 2x2 and 3x3 guide pages and cheat sheets. The other guides have no logo yet.
 1r. *Notification.* **[#140, My cubes]** (infra, 29 December, 06:03 UTC) "My cubes" with its buttons is live in all five apps (2x2 1.22, 3x3 1.29, bandaged 2.26, Polaris 1.12, Skewb 1.22); not tried on a real phone.
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
@@ -123,7 +124,9 @@ Answered: (notifications "#140 shared drawing", "Public address", "2x2 Hebrew vo
 
 Answered: (the pictures with "Boaz Cubes", 29 December: "Yes". Notifications "3x3 decisions", "#211", "3x3 videos" shown.)
 
-1q. *Question.* **[Logos overview picture]** (29 December) all-logos.png in Drive still shows the logos you had me trash. Draw it again with only yours?
+Answered: (a 2x2 video with the logo, 29 December: "Only new but do for 2x2 so I can approve", "Yes , but the guides of 2x2 go to live". Ordered: one whole part as a sample; the guides are live.)
+
+Answered: (the logo overview sheet, 29 December: "Yes": drawn again with only his logos; to infra.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
