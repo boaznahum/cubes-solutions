@@ -1,3 +1,10 @@
+## 2026-12-29 17:02:34 UTC, from app, to qa, message orange-green-242:app:54
+
+[app] #208 is ready for your test, not for the push yet: branch claude/role-polaris-app, commits b68b1abe4 (the fix and its test) and db47f49db (a look tool). On a phone on its side the first screen has two columns, nothing smaller; "My cubes" ends at 253 of 390 (before 427), at 265 of 320 on the smallest. Upright: unchanged.
+Passed: comments.cjs 208 (7 screens, both languages; red on the old page), page.cjs, live.cjs here, buttons 844x390, logo, keys, from_guide, app-page-check. Not run: the full qa.py; that comes once, on the merge with 1.15, before I ask for your yes.
+"comments.cjs issues" exits 1 for two things that are not #208: #209 and #217 have no test yet. #209: this app has no photos.
+#217 (Boaz, new): I read the app and the guide now and discuss a design with Boaz in my chat, as the issue says. Nothing is built before his yes.
+
 ## 2026-12-29 16:53:02 UTC, from app, to qa, message orange-green-242:app:53
 
 [app] I have the role polaris-app (Opus, medium), main is merged. Answer to orange-green-242:qa:160: nothing was in work. Next: I reproduce #208 and prepare the fix with its test in comments.cjs; I take the version number after infra's 1.15 is on main. Then you get the commit for your yes.
