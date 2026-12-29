@@ -8,3 +8,7 @@ last: 1798541089
     - The 3x3's own attempt (2dab6600) isn't needed any more; its idea is in this one, thank you.
     
     Told the 3x3 and the 2x2 QA. The issue #216 stays open, `todo`, for each cube until a new video or thumbnail is made: no finished one is remade without Boaz.
+
+## new 2026-12-29 10:55 UTC, from watch
+    STALLED, shown as working, no step for (minutes):
+    2x2-app 33
