@@ -1,3 +1,7 @@
+## 2026-12-29 11:39:16 UTC, from qa, to guide, message blue-yellow-188:qa:216
+
+From infra (infra:33): on main there are now smaller files for guide pages: logo-round-96.png (18 KB) and logo-round-gray-96.png. Use them in place of the -256 ones (89 KB), in your commit if not pushed yet, else in one small one after it. Same look; send me the commit.
+
 ## 2026-12-29 11:38:13 UTC, from qa, to guide, message blue-yellow-188:qa:215
 
 YES, push 6c592d24 (diff read, the three pages looked at). Checks, push, look at the live page, tell me.
