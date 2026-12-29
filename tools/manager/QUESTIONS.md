@@ -136,7 +136,7 @@ Answered: ("But if you fix app then also add the logo", 29 December: all five li
 
 Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2 sample approved; the three Polaris voices approved, hw told the drafts may go.)
 
-- *Question.* **[Polaris app]** (29 December, 21:32 UTC) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
+1w. *Question.* **[Polaris app]** (29 December, 21:32 UTC) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
