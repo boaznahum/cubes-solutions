@@ -12,7 +12,7 @@ const { devices } = require('playwright'), path = require('path'), fs = require(
     await p.click('#cornersOk'); await p.waitForTimeout(200); }
   await p.waitForSelector('#check:not([hidden])', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(700); await snap('3-check'); if (!await p.isVisible('#check')) { ok(false, `no "Is this your Skewb?": ${await p.textContent('#problem')}`); process.exit(1); }
   const got = [...await p.evaluate(() => decodeURIComponent(location.hash).split('=')[1])], cube = new Cube(Object.fromEntries(CELLS.map((id, i) => [id, got[i]]))); ok(fits(cube), `"Is this your Skewb?" shows the real one: ${got.join('')}`);
-  await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); await p.click('[data-pace=fast]').catch(() => {}); await snap('4-guiding');
+  await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); await p.click('#speed'); await snap('4-guiding');
   let n = 0; for (; n < 400 && !/solved!|You did it|Solved/i.test(await p.evaluate(() => document.getElementById('title').textContent + document.getElementById('subtitle').textContent)); n++) await next(p); await p.waitForTimeout(500); await snap('5-end'); ok(n < 400, `guided to the end with ${n} times Next: "${await p.textContent('#title')}"`); ok(!p.errors.length, 'no error ' + p.errors);
   await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e.message.slice(0, 900)); process.exit(2); });

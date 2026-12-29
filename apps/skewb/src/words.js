@@ -38,7 +38,6 @@ const UI = {
   // lost
   'Does your Skewb look like this?': 'הסקיוב שלכם נראה כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your Skewb, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו בסקיוב, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם שוב',
   // the guiding
-  'Slow': 'לאט', 'Normal': 'רגיל', 'Fast': 'מהר', 'How fast': 'כמה מהר',
   'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'Pause': 'עצירה', 'Go on': 'להמשיך', 'Repeat': 'שוב', 'Next': 'הבא', 'Fast forward': 'קדימה מהר', 'Turn the voice off': 'לכבות את הקול', 'Turn the voice on': 'להפעיל את הקול',
   'White face': 'הפאה הלבנה', 'Yellow corners': 'הפינות הצהובות', 'Yellow centre': 'המרכז הצהוב', 'Last centres': 'המרכזים האחרונים',
   'Your Skewb': 'הסקיוב שלכם', 'The Skewb you chose': 'הסקיוב שבחרתם', 'The scrambled Skewb': 'הסקיוב המעורבב', 'The next corner': 'הפינה הבאה', 'Two with yellow on top': 'שתיים עם צהוב למעלה', 'No yellow on top': 'אין צהוב למעלה', 'The yellow centre': 'המרכז הצהוב', 'One matches': 'אחד מתאים', 'None matches': 'אף אחד לא מתאים',

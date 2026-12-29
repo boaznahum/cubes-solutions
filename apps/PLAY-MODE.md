@@ -90,6 +90,6 @@ The example is the 3x3's `src/app.js`.
 
 ## Tests
 
-`apps/beginner-3x3/test/auto.cjs`: every state with its buttons, every button in Auto, the break at three speeds, the speed of the voice and of the turns, a change in the middle of a sentence, what ends and what holds it, a whole solution with one tap, small and sideways screens, Hebrew. Copy it; most of it needs only your app's name.
+`apps/beginner-3x3/test/auto.cjs`: every state with its buttons, every button in Auto, the break at three speeds, the speed of the voice and of the turns, a change in the middle of a sentence, what ends and what holds it, a whole solution with one tap, small and sideways screens, Hebrew. **Every other app: `apps/shared/test/_auto.cjs APP`,** the same test for all; a new app gets one line in its table `APPS` and four lines in its `qa.py` (as the Skewb's).
 
 The trial page that Boaz saw, with its pictures, is made by the tools in `tools/beginner-3x3/app_test/play_mode/`; `places.cjs` there tries the switch in all five apps.
