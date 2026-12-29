@@ -49,6 +49,7 @@ const TESTS = {
     return [good, said.join('; '), clean];
   } },
 };
+Object.assign(TESTS, require('../../shared/test/_common.cjs')('polaris-cube'));
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
   for (const n of Object.keys(TESTS).filter(n => !only.length || only.includes(n))) {
