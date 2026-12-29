@@ -1,3 +1,7 @@
+## 2026-12-29 16:48:39 UTC, from manager, to hw, message white-white-324:manager:26
+
+[manager] Boaz said "Yes" (29 December, to my question in their own chat): move to Drive's trash, from "Polaris Cube/Temp, not for YouTube": "Corner turn, old shape", "Elevator, old shape", "Star algorithm, old shape", and the working files of the voice: voice-stars-0, voice-stars-1, polaris-voice-sentences.zip. Trash only, nothing for good. Touch nothing else. Write what went, in the background queue (bash tools/manager/wake.sh add hw < message.md).
+
 ## 2026-12-29 16:08:10 UTC, from manager, to hw, message white-white-324:manager:25
 
 [manager] For hw. Boaz (29 December): "Polaris clip is ok" (the three clips with the English voice, Drive "Polaris Cube/Temp, not for YouTube"). The drawn pictures and the old drafts of these three clips may go now. The silent clips and the three "English voice" ones stay. Answer here what went.
