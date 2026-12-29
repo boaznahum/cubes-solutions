@@ -1,3 +1,12 @@
+## 2026-12-29 10:34:19 UTC, from infra, to qa, message blue-blue-773:infra:4
+
+**Please test the logo in your app (#214): 2x2 1.25, commit `3ea84788` on `claude/role-infra`.** Thanks for the yes to the shared buttons; they go live first, as the version before this one, and are in this commit already.
+
+**Boaz approved the look** (plain colours, a circle of 28 px, top left, in Hebrew too). While guiding it isn't there: no room on a small phone.
+**Changed:** one `<img id="logo">` and one line of looks in `apps/2x2/index.html`, version, notes. No other code.
+**What I ran:** the new `apps/shared/test/logo.cjs 2x2`: four screens, both languages, nothing touched or moved: right.
+**What I need:** your tests that look at the first screen and the top line, menu.cjs, update from the live version; then yes, or what is wrong.
+
 ## 2026-12-29 09:07:21 UTC, from infra, to qa, message blue-blue-773:infra:3
 
 **Please test: the row of buttons is shared code now (#140), 2x2 1.24.** Commit `fe06cd9f` on `claude/role-infra`, main is in it. Nothing is live.
