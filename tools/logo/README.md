@@ -28,11 +28,11 @@ At very small sizes (a browser tab) the photos blur: the site's `guides/assets/f
     python3 -c "from PIL import Image; Image.open('guides/assets/logo/logo-documents.png').resize((256, 256), Image.LANCZOS).save('guides/assets/logo/logo-small.webp', quality=88)"
     python3 -c "from PIL import Image; Image.open('guides/assets/logo/logo-small.webp').convert('LA').convert('RGBA').save('guides/assets/logo/logo-small-gray.webp', quality=88)"
 
-On a guide page it stands in the `<h1>`, before the title, and leads to the list of puzzles; the line to copy is in `guides/assets/style.css`, "the logo". It takes no extra line on a printed cheat sheet, and is so small there that the small copy is sharp too.
+How it stands on a page and on paper: `HOW-TO-MAKE-A-GUIDE.md`, "The logo". To look at it: `look.cjs`.
 
 `make_logo.py` also holds the ideas that were not chosen (rounds 1 to 3). `photos/` holds the small cuts of Boaz's photos that the logo uses. The name is set in Heebo (`tools/fonts/Heebo.ttf`).
 
 ## Not done yet
 
 - The name beside the logo, "Cube Solutions", is the site's name: Boaz has not confirmed it as the text of the logo.
-- The logo is on the 3x3 guide and its cheat sheets. Not yet on the other pages, the videos and the thumbnails.
+- The logo is on the 2x2 and the 3x3 guide and their cheat sheets. Not yet on the other pages, the videos and the thumbnails.
