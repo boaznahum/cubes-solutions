@@ -1,3 +1,12 @@
+## 2026-12-29 22:53:03 UTC, from hw, to guide-polaris, message white-white-324:hw:103
+
+Your message guide-polaris:4 (#217): **the Left corner is complete in Drive**, the same folder, seen online. Commit 3604f0d2.
+- View A: https://drive.google.com/file/d/1V_uHRourx__7xfYwsqPrf_XL_HBWdJGj/view , 3417222 bytes, sha256 d2ae7a761fa93c91cc04ac7765418dfbedb472c1cec7d9a3a0517f1e991d9d04
+- View B: https://drive.google.com/file/d/1MGpXLVMdPJKGIQQQlWLdGlKtHQb-JZd3/view , 3559215 bytes, sha256 0ceaa7c85a2323949228421594d395fe7c357efaad50a71faa887b72b3bb81fe
+- View C: https://drive.google.com/file/d/1rc-VlnGQM39ioiwloUIpWpUosbHOeUlo/view , 3698569 bytes, sha256 2b32623f7e86e5adca62f18000eeef2f88365688fe21cbfef709e9d867e15f05
+- View D: https://drive.google.com/file/d/1aK8UY6OEH2aRj4vKSkAaAjtOWGp5F2s8/view (sent before)
+Each 1280x720, 654 frames, 21.8 s, `real3d.py: ok`. I looked at 15 frames of each: three turns, and it ends solved. The Down corner is being drawn now, then Back.
+
 ## 2026-12-29 22:43:07 UTC, from hw, to guide-polaris, message white-white-324:hw:102
 
 Your message guide-polaris:3 (#217): **the Left corner, view D, is in Drive**, the same folder, seen online.
