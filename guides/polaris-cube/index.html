@@ -34,7 +34,7 @@
     <li><a href="#moves">How we write the moves</a>
       <ol>
         <li><a href="#moves-front">Which side is the front</a></li>
-        <li><a href="#moves-corners">The corners that have a letter</a></li>
+        <li><a href="#moves-corners">Four corners have a name</a></li>
         <li><a href="#moves-ways">Clockwise, and the stroke '</a></li>
         <li><a href="#moves-big-small">Capital or small letter</a></li>
         <li><a href="#moves-all">All the moves</a></li>
@@ -43,7 +43,8 @@
     <li><a href="#story">The story: three steps</a></li>
     <li><a href="#corners">Step 1: the corners</a>
       <ol>
-        <li><a href="#corners-order">Why there is an order</a></li>
+        <li><a href="#corners-simple">Think of a simple cube</a></li>
+        <li><a href="#corners-order">Which corner comes next?</a></li>
         <li><a href="#corners-first">The first corner</a></li>
         <li><a href="#corners-next">The next three corners</a></li>
       </ol>
@@ -116,8 +117,8 @@
   <h3 id="turns-a-turn-and-what">A turn, and what it cuts</h3>
   <p>A <strong>turn</strong> goes around one corner, the rotation corner. One click is a third of a circle, and 3 clicks bring it back. The cut goes through the middle of the puzzle and splits it in two halves.</p>
   <figure>
-    <img src="img/turn.webp?v=6" style="max-width:640px;margin:0 auto" alt="Two 3D drawings of the puzzle in the turning position, the yellow star in front, seen along the cut of the top back right corner. A purple arrow across that corner shows which way it goes. Left: before the turn. The half that turns is in full colour, the half that stays is pale, and a pink line between them is the cut. Right: the same turn part of the way round; the half that turns has moved and the other half has not">
-    <figcaption>One turn around the top back right corner, seen along the cut, so the cut (pink line) is straight. Left: before the turn. Full colour turns, pale stays. Right: part of the way through the turn.</figcaption>
+    <img src="img/turn.webp?v=7" style="max-width:640px;margin:0 auto" alt="Two drawings of the puzzle in the turning position, the yellow star in front. A straight purple arrow stands on the top front right corner, and a round one goes round it clockwise. Before: the half that turns is in full colour, the half that stays is pale, and a pink line between them is the cut. Half way: the coloured half has gone part of the way round, the pale half has not moved">
+    <figcaption>A turn around the top front right corner. The straight arrow stands on that corner, the round arrow shows the way. Full colour turns, pale stays, and the pink line is the cut between them.</figcaption>
   </figure>
   <ul>
     <li><strong>Turns</strong> (the full corner): the rotation corner, the 3 stars that touch it, each with the 4 leaves in its gaps, and the 3 corners next to it.</li>
@@ -129,13 +130,17 @@
 
   <h3 id="turns-a-twist">A twist</h3>
   <p>In the turning position a corner also goes round on its own, with its 3 leaves. That is a <strong>twist</strong>. The cut is only around the corner, and nothing else moves. Each leaf goes to the gap of the next star. 3 clicks bring it back.</p>
+  <figure>
+    <img src="img/twist.webp?v=1" style="max-width:640px;margin:0 auto" alt="The same corner, the top front right one, with a smaller round arrow. Only this corner and its 3 leaves are in full colour, all the rest is pale. Before: the corner with the arrow. Half way: the corner and its leaves have gone part of the way round, nothing else has moved">
+    <figcaption>A twist of the same corner. Only the corner and its 3 leaves go round.</figcaption>
+  </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="moves">How we write the moves</h2>
-  <p>Every move has a short name: one letter, sometimes with a stroke. A letter is a <strong>corner</strong>, and it is the place, not the piece. Whatever piece sits there now, that is the one you turn.</p>
+  <p>Every move goes round one corner. So first the corners get names, then each move gets one letter.</p>
 
   <h3 id="moves-front">Which side is the front</h3>
-  <p>The letters only work if you know which side is the front. <strong>The front is the side that faces you.</strong> Each step says which side to take. Keep it in front until the page tells you to turn the whole puzzle.</p>
+  <p>The names only work if you know which side is the front. <strong>The front is the side that faces you.</strong> Each step says which side to take. Keep it in front until the page tells you to turn the whole puzzle.</p>
   <figure class="one">
     <img src="img/n-front.webp?v=1" alt="The solved puzzle as a cube with its sides named: front, top and right on the cube, and the three hidden faces floating beside it: back at the upper left, left at the left, bottom below">
     <figcaption>The six sides. You see the front, the top and the right. The three hidden sides float beside the puzzle, as if you saw through it: back, left and bottom. All pictures of moves are seen like this.</figcaption>
@@ -148,41 +153,42 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="moves-corners">The corners that have a letter</h3>
+  <h3 id="moves-corners">Four corners have a name</h3>
   <p>The whole solve uses only four corners:</p>
   <ul>
-    <li><strong>R:</strong> top front <strong>right</strong>.</li>
-    <li><strong>L</strong> and <strong>l:</strong> top front <strong>left</strong>.</li>
-    <li><strong>B:</strong> top <strong>back</strong> right.</li>
-    <li><strong>d:</strong> bottom front right, the one <strong>down</strong> below R.</li>
+    <li><strong>Right:</strong> top front right.</li>
+    <li><strong>Left:</strong> top front left.</li>
+    <li><strong>Back:</strong> top back right.</li>
+    <li><strong>Down:</strong> bottom front right, below Right.</li>
   </ul>
   <figure class="one">
-    <img src="img/n-corners.webp?v=1" alt="The puzzle in the turning position, four corners in colour, each with its letter: L and l at the top front left, R at the top front right, B at the top back right, d at the bottom front right">
-    <figcaption>The four corners and their letters. R and L are the two corners between the upper arms of the front star.</figcaption>
+    <img src="img/n-corners.webp?v=2" alt="The puzzle in the turning position, four corners in colour, each with its name: Left at the top front left, Right at the top front right, Back at the top back right, Down at the bottom front right">
+    <figcaption>The four corners. Right and Left are the two between the upper arms of the front star.</figcaption>
   </figure>
+  <p>A name is a <strong>place</strong>, not a piece: whatever piece sits there now, that is the Right corner.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="moves-ways">Clockwise, and the stroke '</h3>
-  <p>Every move is one click, a third of a circle. Look <strong>straight at the corner</strong>, from outside:</p>
+  <p>The letter of a move is the first letter of its corner: <code>R</code> goes round the <strong>Right</strong> corner. Every move is one click, a third of a circle. Look <strong>straight at the corner</strong>, from outside:</p>
   <ul>
     <li><strong>The letter alone</strong> is one click <strong>clockwise</strong>: <code>R</code>.</li>
     <li><strong>With a stroke</strong> it is one click <strong>anticlockwise</strong>: <code>R'</code>. Say "R prime".</li>
   </ul>
   <figure>
     <img src="img/n-ways.webp?v=1" style="max-width:560px;margin:0 auto" alt="The top front right corner seen straight on, twice. Left, under the name R, an arrow goes round it clockwise. Right, under the name R', an arrow goes round it anticlockwise">
-    <figcaption>The corner R, looked at straight. The arrows show only the way round. The move itself is one click.</figcaption>
+    <figcaption>The Right corner, looked at straight. The arrows show only the way round. The move itself is one click.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="moves-big-small">Capital or small letter</h3>
   <p>From here on each picture of a move has two arrows. The <strong>straight</strong> one stands on the corner: it is the axis, what the move goes round. The <strong>ring</strong> round it shows the way. To look straight at the corner, put your eye at the tip of the axis.</p>
   <ul>
-    <li><strong>Capital letter = turn.</strong> The full corner goes round: half the puzzle.</li>
-    <li><strong>Small letter = twist.</strong> Only that corner goes round, with its 3 leaves.</li>
+    <li><strong>Capital letter = turn.</strong> The full corner goes round: half the puzzle. <code>R</code>, <code>L</code> and <code>B</code> turn round the Right, the Left and the Back corner.</li>
+    <li><strong>Small letter = twist.</strong> Only that corner goes round, with its 3 leaves. <code>l</code> and <code>d</code> twist the Left and the Down corner.</li>
   </ul>
   <figure>
-    <img src="img/n-L-l.webp?v=1" style="max-width:640px;margin:0 auto" alt="The same hold twice. Left, L: half the puzzle, around the top front left corner, is in full colour, the rest is pale, and an arrow goes round that corner clockwise. Right, l: only that corner and its 3 leaves are in full colour, with the same arrow">
-    <figcaption>The same corner, the same way round. Full colour moves, pale stays. <code>L</code> takes half the puzzle along, <code>l</code> only the corner.</figcaption>
+    <img src="img/n-L-l.webp?v=1" style="max-width:640px;margin:0 auto" alt="The same hold twice. Left, L: half the puzzle, around the top front left corner, is in full colour, the rest is pale, and an arrow goes round that corner clockwise. Right, l: only that corner and its 3 leaves are in full colour, with the same arrow. The left side floats beside it">
+    <figcaption>The Left corner twice, the same way round. Full colour moves, pale stays. <code>L</code> takes half the puzzle along, <code>l</code> only the corner.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -191,26 +197,26 @@
   <p><strong>The turns.</strong> Easier to remember by what the stars do:</p>
   <figure>
     <img src="img/n-R.webp?v=1" style="max-width:640px;margin:0 auto" alt="R and R': the half around the top front right corner in full colour, the arrow clockwise for R and anticlockwise for R'">
-    <figcaption><code>R</code>: the front star goes up to the top. <code>R'</code>: the top star comes down to the front.</figcaption>
+    <figcaption>Round the <strong>Right</strong> corner. <code>R</code>: the front star goes up to the top. <code>R'</code>: the top star comes down to the front.</figcaption>
   </figure>
   <figure>
-    <img src="img/n-L.webp?v=1" style="max-width:640px;margin:0 auto" alt="L and L': the half around the top front left corner in full colour, the arrow clockwise for L and anticlockwise for L'">
-    <figcaption><code>L</code>: the top star comes down to the front. <code>L'</code>: the front star goes up to the top.</figcaption>
+    <img src="img/n-L.webp?v=1" style="max-width:640px;margin:0 auto" alt="L and L': the half around the top front left corner in full colour, the arrow clockwise for L and anticlockwise for L'. The left side floats beside it">
+    <figcaption>Round the <strong>Left</strong> corner. <code>L</code>: the top star comes down to the front. <code>L'</code>: the front star goes up to the top.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/n-B.webp?v=1" style="max-width:640px;margin:0 auto" alt="B and B': the half around the top back right corner in full colour, the front star pale. The arrow lies across that corner: upwards for B, downwards for B'">
-    <figcaption><code>B</code>: the right star goes up to the top. <code>B'</code>: the top star comes down to the right. The front star stays.</figcaption>
+    <img src="img/n-B.webp?v=1" style="max-width:640px;margin:0 auto" alt="B and B': the half around the top back right corner in full colour, the front star pale. The arrow lies across that corner: upwards for B, downwards for B'. The back floats beside it">
+    <figcaption>Round the <strong>Back</strong> corner. <code>B</code>: the right star goes up to the top. <code>B'</code>: the top star comes down to the right. The front star stays.</figcaption>
   </figure>
   <p><strong>The twists.</strong> Only one corner moves:</p>
   <figure>
-    <img src="img/n-l-small.webp?v=1" style="max-width:640px;margin:0 auto" alt="l and l': only the top front left corner with its 3 leaves in full colour, the arrow clockwise for l and anticlockwise for l'">
-    <figcaption><code>l</code> and <code>l'</code>: the top front left corner.</figcaption>
+    <img src="img/n-l-small.webp?v=1" style="max-width:640px;margin:0 auto" alt="l and l': only the top front left corner with its 3 leaves in full colour, the arrow clockwise for l and anticlockwise for l'. The left side floats beside it">
+    <figcaption><code>l</code> and <code>l'</code>: twist the <strong>Left</strong> corner.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/n-d.webp?v=1" style="max-width:640px;margin:0 auto" alt="d and d': only the bottom front right corner with its 3 leaves in full colour, the arrow clockwise for d and anticlockwise for d'">
-    <figcaption><code>d</code> and <code>d'</code>: the bottom front right corner.</figcaption>
+    <img src="img/n-d.webp?v=1" style="max-width:640px;margin:0 auto" alt="d and d': only the bottom front right corner with its 3 leaves in full colour, the arrow clockwise for d and anticlockwise for d'. The bottom floats beside it">
+    <figcaption><code>d</code> and <code>d'</code>: twist the <strong>Down</strong> corner.</figcaption>
   </figure>
   <p>Two things have no letter: the half click of all corners at the start and at the end, and turning the whole puzzle. The page says them in words.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -220,7 +226,7 @@
   <pre>R' L R L'</pre>
   <p>Try it on a solved puzzle in the turning position:</p>
   <figure class="several">
-    <img src="img/n-read.webp?v=1" alt="Five drawings of the puzzle in the turning position, only the stars in colour, yellow in front and orange on top. 1: an arrow for R'. 2: an arrow for L. 3: an arrow for R. 4: an arrow for L'. After: orange is in front and yellow on top">
+    <img src="img/n-read.webp?v=1" alt="Five drawings of the puzzle in the turning position, only the stars in colour, yellow in front and orange on top. 1: an arrow for R'. 2: an arrow for L. 3: an arrow for R. 4: an arrow for L'. After: orange is in front and yellow on top. The left side floats beside each">
     <figcaption>Each drawing shows the puzzle before the move, and the arrow is the move to do now. After the four, the front star (yellow) and the top star (orange) have changed places.</figcaption>
   </figure>
   <p>To undo a sequence, read it backwards and change every way round: the undo of <code>R' L R L'</code> is <code>L R' L' R</code>.</p>
@@ -252,58 +258,81 @@
   </figure>
   <p>From here on, turns alone bring the corners to their places. No more twists are needed, and the only moves are <code>R</code> and <code>R'</code>. The half click goes back at the very end, after Step 3.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>Goal:</strong> all 8 corners in their places. A corner may still be twisted any way where it sits: around each face, the 4 corners have one colour in common.</p>
+  <h3 id="corners-simple">Think of a simple cube</h3>
+  <p>Here is an ordinary small cube, a 2x2. It has only corners, 8 of them. Hold it with <strong>white at the bottom</strong> and red in front:</p>
+  <figure class="one">
+    <img src="img/s1-simple.webp?v=1" alt="An ordinary solved 2x2 cube, yellow on top, red in front, green on the right. The three hidden sides float beside it: orange back, blue left, white bottom">
+    <figcaption>A simple cube, white at the bottom. The hidden sides float beside it: back, left and bottom.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>The Polaris has the same 8 corners. Forget the stars and the leaves, and look only at the big corner pieces:</p>
+  <figure>
+    <img src="img/s1-eight.webp?v=1" alt="Left: the Polaris as a cube, only its 8 corner pieces in colour, the stars and leaves grey. Right: the simple cube. Every corner has the same three colours in both. The hidden sides float beside each">
+    <figcaption>Left: the Polaris, its stars and leaves grey. Right: the simple cube. The same 8 corners, in the same places.</figcaption>
+  </figure>
+  <p><strong>Goal of this step:</strong> all 8 corners sit as on the simple cube.</p>
   <ul>
     <li><strong>Matters:</strong> where each corner is.</li>
     <li><strong>Doesn't matter:</strong> how a corner is twisted, the stars, the leaves.</li>
   </ul>
-  <figure class="one">
-    <img src="img/s1-goal.webp?v=3" alt="The goal of Step 1, drawn as a cube with white at the bottom: the 4 corners of each face show one colour, yellow on top, red in front, green on the right. The stars and leaves are grey. The hidden faces float beside it: orange back, blue left, white bottom">
-    <figcaption>The goal, with white at the bottom: every corner in its place. Drawn as a cube, with no corner twisted; the stars and leaves are grey. The three hidden faces float beside the puzzle.</figcaption>
-  </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Look first:</strong> does every face have one colour that all its 4 corners have? Then the corners are in place already: go to <a href="#stars">Step 2</a>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="corners-order">Why there is an order</h3>
-  <p>Every corner has only one right place: beside the corners that share two of its colours. So choose one side to begin with, here <strong>white, held at the bottom</strong>, and ask what comes round it.</p>
-  <p>Look from above, with white at the bottom. The four side colours always come in the same order, anticlockwise: <strong>blue, red, green, orange</strong>, and blue again.</p>
+  <h3 id="corners-order">Which corner comes next?</h3>
+  <p>The simple cube is your map. Say you have the corner with <strong>white, blue and red</strong>. Find it on the map: it is number 1. Its neighbour on the right is number 2, with <strong>white, red and green</strong>. That is the corner to look for on the Polaris.</p>
   <figure class="one">
-    <img src="img/ring.svg?v=1" alt="A plan seen from above: the white side at the bottom, and round it the four side colours, red in front, green on the right, orange at the back, blue on the left. Purple arrows go round anticlockwise">
-    <figcaption>White at the bottom, seen from above. Going round anticlockwise: blue, red, green, orange.</figcaption>
+    <img src="img/s1-next.webp?v=1" alt="The simple cube with only two corners in colour. 1, at the bottom front left: white, blue and red. 2, beside it at the bottom front right: white, red and green. The hidden sides show the blue of 1 and the white of both">
+    <figcaption>Next to corner 1 (white, blue, red) sits corner 2 (white, red, green). They share white and red.</figcaption>
   </figure>
-  <p>Each white corner sits between two neighbours of this ring. So the four white corners also have an order:</p>
-  <p><strong>white-blue-red → white-red-green → white-green-orange → white-orange-blue.</strong></p>
-  <p>That is all of Step 1: put these four next to each other, one after the other. You can start with any of them.</p>
-  <p class="note">This is the usual colour scheme of cubes, called <strong>BOY</strong>: white is opposite yellow, blue opposite green, red opposite orange, and at the corner with <strong>b</strong>lue, <strong>o</strong>range and <strong>y</strong>ellow the colours come in that order, clockwise. You don't need to know it by heart. Each corner you put in shows you the next colour, also on a puzzle with other colours.</p>
+  <p>Go on round the white side in the same way:</p>
+  <table class="tight">
+    <tr><th>You have</th><th>Next comes</th></tr>
+    <tr><td>white, blue, red</td><td>white, <strong>red, green</strong></td></tr>
+    <tr><td>white, red, green</td><td>white, <strong>green, orange</strong></td></tr>
+    <tr><td>white, green, orange</td><td>white, <strong>orange, blue</strong></td></tr>
+    <tr><td>white, orange, blue</td><td>white, <strong>blue, red</strong></td></tr>
+  </table>
+  <p class="note">Nearly all cubes have these colours in this order. Yours is different? Look straight at the corner you have, start at its white and go round anticlockwise: the next colour is the one that the next corner has too.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="corners-first">The first corner</h3>
-  <p>Take any corner with white. Hold the puzzle so that it is at the <strong>bottom front right</strong> (the place of the letter <code>d</code>), whichever way its white faces. Every white corner goes in there.</p>
-  <p class="note">Quicker: take one whose next corner (see below) is at its right already. There is always one.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Take any corner with white. Hold the puzzle so that it is at the <strong>bottom front right</strong>, in the place Down. It doesn't matter which way its white looks.</p>
 
   <h3 id="corners-next">The next three corners</h3>
+  <p>Three times the same:</p>
   <ol>
-    <li><strong>Turn left:</strong> turn the whole puzzle a quarter, the top stays on top. The corner you just did goes to the bottom front left.</li>
-    <li><strong>Which corner goes next?</strong> Look straight at the corner you just did. Start at its white and go round <strong>anticlockwise</strong>: the next colour is the one you need. The next corner has white and that colour.</li>
-    <li><strong>Bring it down</strong> to the bottom front right, unless it is there already. On top it can only be at the front left (<code>R'</code>) or at the back right (<code>R</code>).</li>
+    <li><strong>Turn the whole puzzle</strong> a quarter to the left, the top stays on top. The corner you just did is now at the bottom front <strong>left</strong>. The place beside it, Down, waits for the next one.</li>
+    <li><strong>Look at the map:</strong> which corner comes next?</li>
+    <li><strong>Find it</strong> on the puzzle, and bring it down:
+      <ul>
+        <li>It is at the Left corner: <code>R'</code>.</li>
+        <li>It is at the Back corner: <code>R</code>.</li>
+        <li>It is at Down already: do nothing.</li>
+      </ul></li>
   </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Here is a whole example. The first corner is in: white, blue, red.</p>
+  <p><strong>Corner 2.</strong> The map says white, red, green. It is at the Left corner, so <code>R'</code>:</p>
   <figure>
-    <img src="img/s1-order.webp?v=7" style="max-width:640px;margin:0 auto" alt="Three drawings, only the corners that matter in colour. First: the corner just done, at the bottom front left, seen straight on, with white, blue and red; a round arrow starts on white and goes anticlockwise to red. Second: the same corner twisted one click; the arrow from white again ends on red. Third: a white disc plus a red disc, and below them the corner with white and red, in its place at the bottom front right">
-    <figcaption>Left: the corner you just did, straight on. From white, go anticlockwise: the next colour is red. Middle: the same corner twisted one click. Its colours keep their order, so it is red again. In the ring red comes after blue. Right: so the next corner has white and red. It goes in at the bottom front right.</figcaption>
+    <img src="img/s1-ex-2.webp?v=1" style="max-width:600px;margin:0 auto" alt="Above: the simple cube, corner 1 at the bottom front left and corner 2 beside it at the bottom front right. Below, before: on the Polaris corner 1 is at the bottom front left, corner 2 at the top front left, and an arrow goes anticlockwise round the Right corner. After R': corner 2 is at the bottom front right, beside corner 1. The left side and the bottom float beside each">
+    <figcaption>Above: the map. Below: the Polaris before and after <code>R'</code>. Only the corners that matter are in colour. After it, 1 and 2 sit side by side as on the map.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>Corner 3.</strong> Turn the whole puzzle to the left. Now 2 is at the bottom front left, and green is in front on the map. The map says white, green, orange. It is at the Back corner, so <code>R</code>:</p>
   <figure>
-    <img src="img/s1-in-left.webp?v=1" style="max-width:600px;margin:0 auto" alt="Before: the corner just done, at the bottom front left, and the next corner at the top front left. An arrow goes anticlockwise round the top front right corner. After R': the next corner is at the bottom front right, beside the first">
-    <figcaption>The next corner is at the top front left: <code>R'</code>. Only the two corners that matter are in colour.</figcaption>
-  </figure>
-  <figure>
-    <img src="img/s1-in-back.webp?v=1" style="max-width:600px;margin:0 auto" alt="Before: the corner just done, at the bottom front left, and the next corner at the top back right. An arrow goes clockwise round the top front right corner. After R: the next corner is at the bottom front right, beside the first">
-    <figcaption>The next corner is at the top back right: <code>R</code>.</figcaption>
+    <img src="img/s1-ex-3.webp?v=1" style="max-width:600px;margin:0 auto" alt="Above: the simple cube a quarter further, corner 2 at the bottom front left and corner 3 beside it at the bottom front right. Below, before: corner 3 is at the top back right, and an arrow goes clockwise round the Right corner. After R: corner 3 is at the bottom front right, beside corner 2. The left side and the bottom float beside each">
+    <figcaption>Corner 3 comes down from the back with <code>R</code>. 1 and 2 stay where they are; the floating bottom shows it.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>Second corner only:</strong> it can also be at the bottom back left. Turn the whole puzzle half way round, do <code>R</code>, turn the whole puzzle half way round again. Now it is on top: bring it down as above.</p>
-  <p>When the 4 white corners are in, the other 4 are in their places too.</p>
+  <p><strong>Corner 4.</strong> Turn the whole puzzle to the left again. The map says white, orange, blue. It is at the Left corner, so <code>R'</code>:</p>
+  <figure>
+    <img src="img/s1-ex-4.webp?v=1" style="max-width:600px;margin:0 auto" alt="Above: the simple cube another quarter further, corner 3 at the bottom front left and corner 4 beside it. Below, before: corner 4 is at the top front left, and an arrow goes anticlockwise round the Right corner. After R': corner 4 is at the bottom front right, and all four white corners are at the bottom. The left side and the bottom float beside each">
+    <figcaption>Corner 4 comes down with <code>R'</code>. Now all four white corners are at the bottom.</figcaption>
+  </figure>
+  <p><strong>Done.</strong> The other 4 corners are in their places too, without any work.</p>
+  <p>In the example the white of every corner looks down. On your puzzle a corner may come in twisted, with its white to the side. Leave it so: it is in its place.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p class="note"><strong>Can't find corner 2 at Left, Back or Down?</strong> Then it is at the bottom back left. This happens only with corner 2. Turn the whole puzzle half way round, do <code>R</code>, turn the whole puzzle half way round again. Now it is on top: bring it down as above.</p>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="stars">Step 2: the stars</h2>
@@ -477,7 +506,7 @@
   </ol>
   <p>Letter by letter: <code>B</code> brings the right star up to the source, with the place for the leaf in its gap. The twist puts the leaf into that gap. <code>B'</code> takes the star home, and the leaf rides down to the target.</p>
   <figure class="several">
-    <img src="img/s3-elevator.webp?v=8" alt="Four drawings, the yellow star in front, the leaf outlined in orange. 1: the leaf waits at the source, in the gap of the front star; an arrow for B. 2: the right star has come up to the top; an arrow for l'. 3: the leaf is in that star's gap; an arrow for B'. Last: the leaf is at the target, at the bottom front right">
+    <img src="img/s3-elevator.webp?v=8" alt="Four drawings, the yellow star in front, the leaf outlined in orange. 1: the leaf waits at the source, in the gap of the front star; an arrow for B. 2: the right star has come up to the top; an arrow for l'. 3: the leaf is in that star's gap; an arrow for B'. Last: the leaf is at the target, at the bottom front right. The back and the left side float beside each">
     <figcaption>The elevator <code>B l' B'</code>. The leaf is outlined in orange. Each drawing shows the puzzle before the move, and the arrow is the move to do now.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -506,7 +535,7 @@
       </ul></li>
   </ol>
   <figure class="several">
-    <img src="img/s3-short.webp?v=1" alt="Four drawings, the yellow star in front, one corner at the bottom front right with its leaf outlined in orange. 1: the leaf is in the gap of the right star, but between the wrong faces of its corner; an arrow for B. 2: the star has taken the leaf up; an arrow for d. 3: the corner is twisted; an arrow for B'. Last: the leaf is back at the corner, in its right place">
+    <img src="img/s3-short.webp?v=1" alt="Four drawings, the yellow star in front, one corner at the bottom front right with its leaf outlined in orange. 1: the leaf is in the gap of the right star, but between the wrong faces of its corner; an arrow for B. 2: the star has taken the leaf up; an arrow for d. 3: the corner is twisted; an arrow for B'. Last: the leaf is back at the corner, in its right place. The back and the bottom float beside each">
     <figcaption>The short elevator <code>B d B'</code>. The leaf is outlined in orange. It goes up, the corner twists, and it comes down between the faces with its own colours.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>

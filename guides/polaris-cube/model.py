@@ -713,6 +713,47 @@ def spelled(letters):
     return " ".join(LETTERS[m.rstrip("'")] + ("'" if m.endswith("'") else "") for m in letters.split())
 
 
+def white_down():
+    """The solved puzzle with white at the bottom, red in front, green on the right: as Step 1 holds it."""
+    return whole(START, lambda v: (v[0], v[2], -v[1]))
+
+
+STEP1_EXAMPLE = (("R'", "ULF"), ("R", "URB"), ("R'", "ULF"))      # the second, third and fourth white corner: its move, and where it is before
+
+
+def step1_example():
+    """The page's example of Step 1, [(before, after, move, place)] for the second, third and fourth corner. Before each the
+    corner just done is at the bottom front left. Made backwards from the solved corners, so all come in with white down."""
+    left = lambda v: (-v[2], v[1], v[0])                     # the whole puzzle a quarter: bottom front right -> front left  # noqa
+    back = lambda v: (v[2], v[1], -v[0])                     # noqa
+    after, out = whole(whole(white_down(), left), left), []
+    for m, place in STEP1_EXAMPLE[::-1]:
+        before = run(spelled(m[0] if m.endswith("'") else m + "'"), after)
+        out.insert(0, (before, after, m, place))
+        after = whole(before, back)
+    return out
+
+
+def check_step1_example():
+    """Forwards, as the reader does it: turn the whole puzzle left, the simple cube says which corner comes next (the
+    neighbour at the right of the corner just done), it is where the page says, and the move brings it beside the last one."""
+    left = lambda v: (-v[2], v[1], v[0])                     # noqa
+    names = ("DRF", "DRB", "DLB", "DLF")                     # round the bottom, anticlockwise from above
+    done = white_down()
+    order = [piece_at(done, corner(n)) for n in ("DLF",) + names[:3]]                                     # the first is white-blue-red
+    ex = step1_example()
+    s = ex[0][0]
+    for k, (before, after, m, place) in enumerate(ex):
+        assert s == before
+        assert [piece_at(s, corner(n)) for n in ("DLF", "DLB", "DRB")[:k + 1]] == order[k::-1]              # those done, the last one in front
+        assert piece_at(s, corner(place)) == order[k + 1]
+        s = run(spelled(m), s)
+        assert s == after and piece_at(s, DRF) == order[k + 1]
+        assert all(s[(corner(n), DOWN)].split(".")[1] == WHITE for n in ("DLF", "DLB", "DRB")[:k + 1] + ("DRF",))
+        s = whole(s, left)
+    assert corners_placed(s)
+
+
 def check_letters():
     for m, way in LETTER_STARS.items():
         a, b, c = way.split()
@@ -801,6 +842,8 @@ def main():
     print("ok  the letters R L B l d: where each turn sends the stars, and every sequence of the page written with them")
     check_ring()
     print("ok  Step 1's introduction: round white the side colours always come in one order, and a white corner names the next")
+    check_step1_example()
+    print("ok  Step 1's example: three corners, one after the other, each found and brought in as the page shows it")
     check_corners_from_skewb()
     same = check_star_face()
     print(f"ok  a star's face: the 4 corners around a face have exactly one colour in common, that face's, however")
