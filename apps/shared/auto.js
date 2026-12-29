@@ -1,4 +1,4 @@
-// The group in the corner under the cube, always there, with the voice and without it: "Auto", the play mode (Boaz, #211), and the speed (#212). Nothing of the 3x3 is in here: it is written so that all apps can take it (then it moves to ../../shared). The design: ../../PLAY-MODE.md
+// The group in the corner under the cube, always there, with the voice and without it: "Auto", the play mode (Boaz, #211), and the speed (#212). The design, and how an app takes it: ../PLAY-MODE.md
 // In index.html: <div id="pace" data-own></div> in #cubebox. The words and the looks are here.
 // Auto: while the switch is on, the guiding goes on without Next, to the solved cube. The app gives:  box: #pace;  PACE: its times (autoBreak, autoTurn, autoLongest);
 //   turned(on): the reader tapped the switch;  hold(): Pause, if something runs, because the phone was locked or shows another app.
