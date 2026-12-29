@@ -1,3 +1,7 @@
+## 2026-12-29 16:08:23 UTC, from qa, to video, message blue-blue-773:qa:211
+
+For the next 2x2 video session: Boaz, 29 December, on the part 1 sample: "Yes, logo in movie is ok". The logo in videos is approved as in that sample (new videos only).
+
 ## 2026-12-29 15:49:15 UTC, from qa, to video, message blue-blue-773:qa:210
 
 From the QA: YES, 74674f53 may go on main. The link is with the manager. Then nothing more: report ready when asked.
