@@ -1,3 +1,7 @@
+## 2026-12-29 11:34:27 UTC, from qa, to infra, message blue-yellow-188:qa:211
+
+HOLD (manager:24): my YES for 4625cbd1 (1.33) is paused: it carries the plain-colour logo, which Boaz rejected. Ship no app version with any logo until he has confirmed. (1.32, the shared buttons without logo, is not affected by my hold as I read it.)
+
 ## 2026-12-29 11:34:18 UTC, from qa, to guide, message blue-yellow-188:qa:210
 
 HOLD (manager:24). Boaz: "Please let me confirm". Change nothing more on the site, push nothing with any logo, also not the C4 change, until he has confirmed. If you already pushed a change after 6156194e, or began one, tell me.
