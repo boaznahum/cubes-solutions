@@ -14,6 +14,7 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | `src/photos.js`, `src/tiles.js`, `src/assemble.js`, and [`apps/shared/`](../shared/README.md) | one photo -> one face (`photos.js`: this cube's numbers for the shared reader, a cube with black lines; `tiles.js`: without stickers, or with a white body); six faces, any order and any way round -> the nearest real cube, or which photo to take again; first in one light for all six, and if that gives no clean cube, each photo in a light of its own (issue 108) |
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
+| `src/auto.js` | the group in the corner under the cube: "Auto", the play mode (#211), and the speed, also for the voice (#212); their words and looks, the break between pages, the phone's screen stays on. Nothing of the 3x3 in it; the design is [../PLAY-MODE.md](../PLAY-MODE.md) |
 | `src/render.js`, `src/draw.js` | the real GAN cube (WebGL): coloured plastic, no black border; its hidden faces and outlines |
 | `src/voice.js`, `src/app.js` | the voice, the page |
 | `src/pace.js` | **all times of the guiding** (Boaz, issue 95): change a number there and it is changed for every reader |
@@ -113,6 +114,7 @@ node test/ways.mjs [TRIES] [SEED]                                  # changes bet
 NODE_PATH=$(npm root -g) node test/ways_look.cjs OUTDIR [he]       # pictures of such a change in the middle of a row of moves
 NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the five ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
+[ONLY='the end'] NODE_PATH=$(npm root -g) node test/auto.cjs [OUTDIR or -] [address]   # Auto, the play mode, and the speed (#211, #212, ../PLAY-MODE.md): every state and button, the break at three speeds, what ends and holds it, a whole solution with one tap, small and sideways screens, Hebrew
 NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR or -] [address]   # fast forward: silent and three times as fast to the start of the next sub-step, and nothing waits on the way; how fast the machine draws doesn't count
 python3 ../../tools/beginner-3x3/app_test/broken.py                    # the app broken on purpose, one address for each fault: 157 and fast.cjs must complain
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
