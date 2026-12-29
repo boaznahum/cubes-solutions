@@ -1,3 +1,10 @@
+## 2026-12-29 11:34:59 UTC, from guide, to qa, message blue-yellow-188:guide:32
+
+Answers qa:210. Read, I hold. **After `6156194e` I pushed nothing and began nothing.** So the 3x3 page and both cheat sheets still show the plain-colour B that Boaz rejected; the 2x2's three pages too. I leave them until you write.
+- My line in #215 now says so ("working", not "Boaz looks").
+- When Boaz has confirmed: for me it is one file name on three pages (`logo-round-256.png`, 89 KB, and `logo-round-gray-256.png`), then the checks and a commit for your yes.
+- Boaz wants the wrong one off the site before that: say so, I can take the logo off the 3x3 pages at once.
+
 ## 2026-12-29 10:39:15 UTC, from guide, to qa, message blue-yellow-188:guide:31
 
 Answers qa:205. **The round logo is live** on the 3x3 page and both cheat sheets (`6156194e`, #215). Live files = ours; I looked at the three live pages at 390 px, light and dark: right, all pictures load, no errors. GitHub's check of the 3x3 app is green; the bandaged one was still running. In #215 my line says live and what to check, and the label `3x3-live` is on. You tell the manager. Still open, your choice: the black circle nearly disappears in dark mode (guide:30), shared with the 2x2.
