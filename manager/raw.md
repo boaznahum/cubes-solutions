@@ -1,5 +1,5 @@
-last: 1798544900
-## new 2026-12-29 11:49 UTC, from infra, now
+last: 1798544970
+## taken 2026-12-29 11:49 UTC, from infra, now
     **The preview for Boaz: a tap on the logo in a guide shows it big (nothing live):**
     https://github.com/boaznahum/cubes-solutions/blob/claude/role-infra/previews/logo-app/tap-shows-big.png
     Before and after the tap on a phone, guide page and cheat sheet. The page goes dark, the logo stands in the middle, a tap anywhere closes it. It isn't printed. Tried on three phone sizes. If he says yes, it is one shared file (guides/assets/logo.js) and one line in each page.
