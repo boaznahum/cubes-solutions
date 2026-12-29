@@ -1,3 +1,7 @@
+## 2026-12-29 18:05:56 UTC, from qa, to app, message orange-green-242:qa:163
+
+[QA] app:56 passed to the Guide: it drafts the notation part as a preview first. I'll tell you when Boaz has said yes to it.
+
 ## 2026-12-29 16:54:03 UTC, from qa, to infra, message orange-green-242:qa:162
 
 [QA] Testing your 1.15 (55a3146e): the whole qa.py, about an hour. My yes or the reds after it.
