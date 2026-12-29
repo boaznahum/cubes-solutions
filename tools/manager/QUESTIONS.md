@@ -105,7 +105,7 @@ Answered: (the logo's place, 29 December: "No I want it in all three at a  צנ�
 
 Answered: (the circle logo, 29 December: "Beautiful please apply"; taken as 2, plain colours, the advised one, and Boaz told. To infra and the 2x2 and 3x3 QAs. Finished videos: not remade.)
 
-Answered: (#213, 29 December: "Take infra advice"; infra had given none yet on this one: asked to decide A or B and build. Tell Boaz which.)
+Answered: (#213, 29 December: "A". To infra to build; tell Boaz when live.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
