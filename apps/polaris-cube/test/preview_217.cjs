@@ -5,6 +5,7 @@ const PATCH = [
   ['yaw: 32, pitch: 27', 'yaw: 25, pitch: 27'], ['const SMALL = .625', 'const SMALL = .5'],
   ["px = Math.min(w / 2 / this.s - .88, 2.3) * (f === 'L' || (f === 'D' && faces.includes('B')) ? -1 : 1), py = -Math.min(1.72, (h - this.y) / this.s - .98) + (f === 'D' ? .12 : 0)", 'px = 1.72 * { L: -1, D: 0, B: 1 }[f], py = -((h - this.y) / this.s - .98)'],
   ["(f === 'D' ? 1.02 : .9) * this.s", '.86 * this.s'],
+  ['g.font = `600 ${size}px system-ui, sans-serif`; g.textAlign', 'g.font = `700 ${size * 1.15}px ui-monospace, "DejaVu Sans Mono", monospace`; g.textAlign'],      // a small l with a tail
   ['    if (this.small) return;\n', "    if (this.small) return; if (!turning) { const g = this.g, z = .2 * this.s, p = this.at([-.55, -1.02, 1]); g.save(); g.font = `600 ${z}px system-ui, sans-serif`; g.textAlign = 'center'; g.fillStyle = '#1b1b1b'; const [x, y] = [p[0], p[1] + 1.5 * z]; g.beginPath(); g.roundRect(x - 1.75 * z, y - .95 * z, 3.5 * z, 1.4 * z, .4 * z); g.fill(); g.fillStyle = '#fff'; g.fillText('Front', x, y + .1 * z); g.restore(); }\n"]];
 (async () => {
   const site = await open(''), start = async patched => {
@@ -26,10 +27,10 @@ const PATCH = [
     return { left: L, front: F, right: R };
   }, o);
   const p = await start(true), shot = async (name, o) => { const r = await stage(p, o); await p.waitForTimeout(300); await p.screenshot({ path: `${out}/${name}.png` }); console.log(name, JSON.stringify(r)); }, ALL = ['L', 'D', 'B'], label = (place, l) => ({ place, colour: 'cyan', label: l });
-  await shot('names', { which: 'corners done', all: true, title: 'The names of the moves', where: 'Before Step 1', text: "A capital letter turns half the puzzle, a small one twists one corner. ' is anticlockwise.", marks: [label('URF', 'R'), label('ULF', 'L l'), label('URB', 'B'), label('DRF', 'd')] });
+  await shot('names', { which: 'corners done', all: true, title: 'The names of the moves', where: 'Before Step 1', text: "R, L, B turn half the puzzle. l and d twist only that corner. With ' : anticlockwise.", marks: [label('URF', 'R'), label('ULF', 'L  l'), label('URB', 'B'), label('DRF', 'd')] });
   await shot('intro', { which: 'corners done', faces: ALL, ring: 'all', title: 'The corners: the goal', where: 'Step 1 of 3: The corners', text: 'White at the bottom. Round it the sides always go blue, red, green, orange.' });
   const r = await stage(p, { which: 'next', faces: ALL, ring: 'next', title: 'Which corner is next?', where: 'Step 1 of 3: The corners', text: '' });
   await shot('next', { which: 'next', faces: ALL, ring: 'next', title: 'Which corner is next?', where: 'Step 1 of 3: The corners', text: `The front is ${r.front}. After ${r.front} comes ${r.right}. So the next corner is white, ${r.front} and ${r.right}.` });
-  await shot('star', { which: 'star', faces: ALL, arrow: true, title: "<b>R'</b> <span style=\"opacity:.45\">L &nbsp;R &nbsp;L'</span>", where: 'Step 2 of 3: The stars', text: "R', Right down: the top star goes to the front." });
+  await shot('star', { which: 'star', faces: ALL, arrow: true, title: "<span style=\"font-family:ui-monospace,monospace\"><b>R'</b> <span style=\"opacity:.45\">L R L'</span></span>", where: 'Step 2 of 3: The stars', text: "R', Right down: the top star goes to the front." });
   await p.context().close(); await site.close();
 })().catch(e => { console.error(e); process.exit(1); });
