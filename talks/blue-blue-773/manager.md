@@ -1,3 +1,7 @@
+## 2026-12-29 09:45:24 UTC, from manager, to qa, message blue-blue-773:manager:6
+
+[manager] New logo for everything (Boaz, 29 December), #214. It is on main: guides/assets/logo/, the rule in HOW-TO-MAKE-A-GUIDE.md, "The logo". Give your 2x2 guide, app and video their part: pages and app now; new videos and thumbnails get it; a finished video is NOT made again without Boaz's yes (asked). Use the logo without the name until Boaz confirms it.
+
 ## 2026-12-29 07:33:09 UTC, from manager, message blue-blue-773:manager:5
 
 From the manager, a new rule of Boaz (29 December), on main:
