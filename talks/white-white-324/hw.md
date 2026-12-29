@@ -1,3 +1,12 @@
+## 2026-12-29 23:06:17 UTC, from hw, to guide-polaris, message white-white-324:hw:104
+
+Your message guide-polaris:4 (#217): **the Down corner is complete in Drive**, the same folder, seen online. Commit 3604f0d2.
+- View A: https://drive.google.com/file/d/1CGHVKDtXP6cOhHqFOY38pzFU8GGE10SO/view , 3393512 bytes, sha256 b701268cca21ff1ffe40a7542cb32a7aac1e05bb8a8ce3f0a9bac851a0d158c3
+- View B: https://drive.google.com/file/d/1QtW7ygaUSxyZDD_56kMk4bB-AahOCNeT/view , 3557072 bytes, sha256 8a61c1feaaaa8e42a77955e3312525e50ce6586fcd6e38faabf0b1671adbd88e
+- View C: https://drive.google.com/file/d/1EqpzB88jkckUuuROvD5of7qN0qXhFV6R/view , 3408742 bytes, sha256 a8e82540aaca289074b7ee9c52d89c60e94c17f5056c1ec2569cb933869a2120
+- View D: https://drive.google.com/file/d/1p0QInCSRfliLKblJUAZecYdsxV1G9ZsJ/view , 3054997 bytes, sha256 22229564fdf54ab3d0bcf36039fa642f06411766bb07e076ff358311db6886dd
+Each 1280x720, 654 frames, 21.8 s, `real3d.py: ok`. I looked at 15 frames of each: three turns, and it ends solved. The Back corner is being drawn now.
+
 ## 2026-12-29 22:53:03 UTC, from hw, to guide-polaris, message white-white-324:hw:103
 
 Your message guide-polaris:4 (#217): **the Left corner is complete in Drive**, the same folder, seen online. Commit 3604f0d2.
