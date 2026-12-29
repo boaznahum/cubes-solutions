@@ -1,5 +1,5 @@
 // "My cubes" in one app, as a reader (#140, #20, #43, #46): cubes come into the list, five without a name stay, a name, the trash, a reload, a browser that keeps nothing, broken data; and the store by itself.
-//   NODE_PATH=$(npm root -g) node apps/shared/test/cubes.cjs APP
+//   NODE_PATH=$(npm root -g) node apps/shared/test/cubes.cjs APP [live: the app on the site]
 // Does the page look and keep exactly as before a change? tools/cube-infra/same_cubes.cjs, with the same walk.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml' };
@@ -61,7 +61,7 @@ async function alone(b, at) {
 }
 module.exports = { serve, walk };
 if (require.main === module) (async () => {
-  const app = process.argv[2]; if (!app) { console.error('APP is missing'); process.exit(2); }
-  const s = await serve(path.join(__dirname, '../../..')), at = `http://localhost:${s.address().port}/`, b = await chromium.launch(), wrong = [...await alone(b, at), ...await walk(b, `${at}apps/${app}/`, app)];
+  const app = process.argv[2], live = process.argv[3] === 'live', SITE = 'https://boaznahum.github.io/cubes-solutions/'; if (!app) { console.error('APP is missing'); process.exit(2); }
+  const s = await serve(path.join(__dirname, '../../..')), at = `http://localhost:${s.address().port}/`, b = await chromium.launch(live && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}), wrong = [...live ? [] : await alone(b, at), ...await walk(b, `${live ? SITE : at}apps/${app}/`, app)];
   await b.close(); s.close(); process.exit(wrong.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
