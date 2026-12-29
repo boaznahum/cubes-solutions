@@ -1,0 +1,16 @@
+// Pictures for Boaz of the logo in an app, before it is built in (#214): the first screen of the 3x3 app on phones, the logo in the middle of the top line. The app itself isn't changed: the picture is put in here.
+//   NODE_PATH=$(npm root -g) node tools/cube-infra/logo_preview.cjs OUT
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), { serve } = require('../../apps/shared/test/cubes.cjs'), out = path.resolve(process.argv[2] || 'previews/logo-app'); fs.mkdirSync(out, { recursive: true });
+(async () => {
+  const s = await serve(path.join(__dirname, '../..')), at = `http://localhost:${s.address().port}`, b = await chromium.launch(), shots = {};
+  for (const [name, w, h, size, he, dark] of [['phone-390', 390, 664, 36], ['phone-320', 320, 568, 36], ['phone-390-hebrew', 390, 664, 36, true], ['phone-390-dark', 390, 664, 36, false, true], ['size-28', 390, 664, 28], ['size-44', 390, 664, 44]]) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 3, colorScheme: dark ? 'dark' : 'light' }), p = await c.newPage(); await p.goto(`${at}/apps/beginner-3x3/`); await p.waitForLoadState('networkidle'); if (he) { await p.click('#lang'); await p.waitForTimeout(500); }
+    const before = await p.evaluate(() => document.getElementById('photos').getBoundingClientRect().top);
+    await p.evaluate(async size => { const i = new Image(size, size); i.id = 'logo'; i.alt = ''; i.src = '../../guides/assets/logo/logo-small.webp'; await i.decode(); i.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)'; const l = document.querySelector('.crumb'); l.style.position = 'relative'; l.append(i); }, size);
+    const r = await p.evaluate(() => { const q = document.getElementById('logo').getBoundingClientRect(), hit = [...document.querySelectorAll('#menuBtn, #version, #lang, #name')].filter(e => { const o = e.getBoundingClientRect(); return o.width && o.left < q.right && o.right > q.left && o.top < q.bottom && o.bottom > q.top; }).map(e => e.id); return { hit, top: document.getElementById('photos').getBoundingClientRect().top }; });
+    console.log(`${name}: ${size} px, ${r.hit.length ? 'over ' + r.hit : 'free all round'}, the page ${r.top === before ? "doesn't move" : 'MOVES'}`); shots[name] = await p.screenshot({ path: path.join(out, name + '.png') }); await c.close();
+  }
+  const c = await b.newContext({ viewport: { width: 1260, height: 330 }, deviceScaleFactor: 2 }), p = await c.newPage(), pic = n => `data:image/png;base64,${shots[n].toString('base64')}`;
+  await p.setContent(`<body style="margin:0;padding:14px;background:#ddd;font:600 20px sans-serif;display:flex;gap:18px">${[['size-28', '28 px'], ['phone-390', '36 px (my choice)'], ['size-44', '44 px']].map(([n, t]) => `<div><div style="margin-bottom:8px">${t}</div><div style="width:390px;height:260px;overflow:hidden;border-radius:10px"><img src="${pic(n)}" width="390"></div></div>`).join('')}</body>`);
+  await p.screenshot({ path: path.join(out, 'three-sizes.png') }); for (const n of ['size-28', 'size-44']) fs.unlinkSync(path.join(out, n + '.png')); await b.close(); s.close();
+})().catch(e => { console.error(e); process.exit(1); });
