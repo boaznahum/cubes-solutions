@@ -11,7 +11,7 @@ os.makedirs(os.path.join(OUT, "shared"), exist_ok=True)      # the code of all a
 for f in glob.glob(os.path.join(APP, "../shared/*.js")):
     shutil.copy(f, os.path.join(OUT, "shared"))
 shutil.copy(os.path.join(GUIDES, "assets/style.css"), os.path.join(OUT, "style.css"))
-shutil.copy(os.path.join(GUIDES, "assets/logo/letter-colours-round.svg"), os.path.join(OUT, "logo.svg"))
+shutil.copy(os.path.join(GUIDES, "assets/logo/logo-round-96.png"), os.path.join(OUT, "logo.png"))
 
 
 def change(name, pairs):
@@ -24,7 +24,7 @@ def change(name, pairs):
 
 shutil.copy(os.path.join(GUIDES, "skewb/index.html"), os.path.join(OUT, "guide.txt"))
 change("index.html", [('<link rel="icon" href="../../guides/skewb/img/icon.svg" type="image/svg+xml">\n', '<meta name="claude:search" content="A phone page that scrambles a Skewb, or takes a ready one, and guides to the solved puzzle move by move, with a realistic drawn Skewb and subtitles, in English and Hebrew.">\n'),
-                      ("../../guides/assets/style.css", "style.css"), ("../../guides/assets/logo/letter-colours-round.svg", "logo.svg")])
+                      ("../../guides/assets/style.css", "style.css"), ("../../guides/assets/logo/logo-round-96.png", "logo.png")])
 # the private page is served whole, one version at a time: no loader that asks for the newest files
 page = os.path.join(OUT, "index.html"); text = open(page, encoding="utf-8").read(); i = text.index('<script type="module">'); j = text.index("</script>", i)
 open(page, "w", encoding="utf-8").write(text[:i] + '<script type="module" src="src/app.js">' + text[j:])

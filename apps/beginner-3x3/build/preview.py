@@ -15,7 +15,7 @@ menu = os.path.join(OUT, "shared/menu.js"); s = open(menu, encoding="utf-8").rea
 open(menu, "w", encoding="utf-8").write(s.replace("APPS, '../'", "APPS, '" + SITE.replace("/guides/", "/apps/") + "'"))
 shutil.copy(os.path.join(APP, "cubes.json"), OUT)
 shutil.copy(os.path.join(GUIDES, "assets/style.css"), os.path.join(OUT, "style.css"))
-shutil.copy(os.path.join(GUIDES, "assets/logo/letter-colours-round.svg"), os.path.join(OUT, "logo.svg"))
+shutil.copy(os.path.join(GUIDES, "assets/logo/logo-round-96.png"), os.path.join(OUT, "logo.png"))
 
 
 def change(name, pairs):
@@ -30,7 +30,7 @@ html = open(os.path.join(GUIDES, "beginner-3x3/index.html"), encoding="utf-8").r
 end = html.index("<h2 ", html.index('<h2 id="twist">') + 5)
 open(os.path.join(OUT, "guide.txt"), "w", encoding="utf-8").write(html[html.index('<h2 id="cross">'):end] + "<h2 >")
 change("index.html", [('<link rel="icon" href="../../guides/beginner-3x3/img/icon.svg" type="image/svg+xml">\n', '<meta name="claude:search" content="A phone page that reads a 3x3 cube from six photos, or scrambles one, and guides to the solved cube move by move, with a realistic drawn cube, a voice and subtitles.">\n'),
-                      ("../../guides/assets/style.css", "style.css"), ("../../guides/assets/logo/letter-colours-round.svg", "logo.svg")])
+                      ("../../guides/assets/style.css", "style.css"), ("../../guides/assets/logo/logo-round-96.png", "logo.png")])
 # the private page is served whole, one version at a time: no loader that asks for the newest files
 page = os.path.join(OUT, "index.html"); text = open(page, encoding="utf-8").read(); i = text.index('<script type="module">'); j = text.index("</script>", i)
 open(page, "w", encoding="utf-8").write(text[:i] + '<script type="module" src="src/app.js">' + text[j:])

@@ -43,7 +43,7 @@ The message asks for comments, fixes and suggestions for improvements. Where it 
 
 ### The logo (Boaz, 2026-12-29, #214)
 
-One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/README.md)): **the one Boaz chose, "C4": the B of photos of his cubes, with his shelf of cubes behind it** (`logo-*.png`). In apps, documents, videos and thumbnails it is a small, modest circle at the top left (Boaz: "צנוע place top left and make it circle"): `logo-round*.png`. **Never the B in plain colours or the letter alone** (Boaz, 2026-12-29: "this not my logo"), even where it is small. Sizes: app and guide page 28 px, black-and-white sheet 30 px (`logo-round-gray*.png`), video 44 of 1280 px, thumbnail 76 of 1280 px.
+One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/README.md)): **the one Boaz chose, "C4": the B of photos of his cubes, with his shelf of cubes behind it** (`logo-*.png`). In apps, documents, videos and thumbnails it is a small, modest circle at the top left (Boaz: "צנוע place top left and make it circle"): `logo-round*.png`. **Never the B in plain colours or the letter alone** (Boaz, 2026-12-29: "this not my logo"), even where it is small. Sizes: app and guide page 28 px (`logo-round-96.png`, small and sharp), black-and-white sheet 30 px (`logo-round-gray-96.png`), video 44 of 1280 px, thumbnail 76 of 1280 px.
 
 - Profile picture (Boaz sets it): `google-profile-logo.png`.
 - The name "Cube Solutions" beside the logo: **not before Boaz confirms it**.
