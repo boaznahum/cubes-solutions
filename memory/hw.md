@@ -1,4 +1,4 @@
-Saved 2026-12-29 16:50 UTC, commit 0da384fc
+Saved 2026-12-29 20:30 UTC, commit a19b1ede
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
@@ -36,3 +36,5 @@ Saved 2026-12-29 16:50 UTC, commit 0da384fc
 **Logos (#214, 2026-12-29):** Drive folder "Logos" `1ceUa1hCs0KZuECmRY4V2GnrCwBpeELxS` in My-Videos-ai: 20 files and "Circles" `18UeManrdSjGqFNwcEXfuKene_X3EW9p9` (six round ones). 39 letter-only and plain-colour ones went to the trash after Boaz's yes. All the same as main 00710b30, name "Boaz Cubes". Infra gets its answers in talk blue-yellow-188. `rm` on G: puts a file in Drive's trash (checked online). The Drive search gives few files a page: ask by narrow `createdTime` ranges to see all.
 
 **Speaker timer (Boaz, 2026-12-29):** `NW/speaker-wake`: a soft tone every 10 minutes, volume 10, so that the speakers stay awake. `start.cmd MINUTES VOLUME`, `stop.cmd`, `log.txt`. Doesn't start by itself after a restart of the computer; Boaz was asked, no answer yet.
+
+**Phone (Boaz, 2026-12-29: "I want that home HW can also call me at phone"; manager:27, 28):** `tools/manager/call.py check`, then `ring "a short English sentence"`. Needs TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN, set by Boaz in Windows (user variables); never print them. Not set at 20:30 UTC. First one test call, only when Boaz says so. Later: only when something of mine is stopped until Boaz comes, one short call, never 00:00 to 07:00; the question goes to the manager.
