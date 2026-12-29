@@ -137,6 +137,8 @@ Answered: ("But if you fix app then also add the logo", 29 December: all five li
 
 Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2 sample approved; the three Polaris voices approved, hw told the drafts may go.)
 
+- *Task.* **[GitHub failure mails]** (29 December, 20:50 UTC) On GitHub, disable each of our 7 workflows (the ⋯ menu, "Disable workflow"); GitHub refused it to the manager (403). Not "Disable Actions" for the whole repository, and not pages-build-deployment: the site needs it. https://github.com/boaznahum/cubes-solutions/actions
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": 8 videos, no Hebrew voice yet; you approved the full English film, no yes of yours is recorded for parts 1 to 7. 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
