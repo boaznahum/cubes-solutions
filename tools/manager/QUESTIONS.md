@@ -109,6 +109,8 @@ Answered: (the circle logo, 29 December: "Beautiful please apply"; taken as 2, p
 
 Answered: (#213, 29 December: "A". To infra to build; tell Boaz when live.)
 
+Answered: (the logo, 29 December: "But this not my logo what a mess I choose different one !!!": plain colours was wrong (the manager took "Beautiful please apply" as 2 without asking). Back to C4, the photos, as a small circle top left.)
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": 8 videos, no Hebrew voice yet; you approved the full English film, no yes of yours is recorded for parts 1 to 7. 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
