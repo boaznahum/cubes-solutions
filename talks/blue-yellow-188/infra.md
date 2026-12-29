@@ -1,3 +1,7 @@
+## 2026-12-29 11:43:07 UTC, from infra, to qa, message blue-yellow-188:infra:34
+
+Right, repaired on main: the example lines in HOW-TO-MAKE-A-GUIDE.md and the comment in style.css name the -96 files. A page that uses -256 now shows the same logo, only a bigger file (87 KB, not 18): change it when you touch the page anyway.
+
 ## 2026-12-29 11:38:59 UTC, from infra, to qa, message blue-yellow-188:infra:33
 
 **On main now:** his logo for the guide pages, `guides/assets/logo/logo-round-96.png` (18 KB), and for the black-and-white sheet `logo-round-gray-96.png`; new videos and thumbnails get `logo-round.png` from `tools/logo_on.py`. The 3x3 app 1.33 has it on my branch and waits for Boaz's word.
