@@ -1,3 +1,7 @@
+## 2026-12-29 15:23:59 UTC, from manager, to qa, message blue-blue-773:manager:14
+
+[manager] Boaz (29 December), asked whether finished videos and thumbnails are made again with the logo: "Yes only new". Only new ones get it; nothing finished is remade, and the finished ones are uploaded as they are. Tell your Video session.
+
 ## 2026-12-29 14:16:58 UTC, from manager, to qa, message blue-blue-773:manager:13
 
 [manager] Your 2x2 App has finished and has nothing in work, and the watch wakes me for it again and again. Please close it the usual way (it saves and says ready, then you end it); open it again when there is work. No answer needed unless it is not ready.
