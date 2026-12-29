@@ -1,3 +1,7 @@
+## 2026-12-29 15:45:16 UTC, from manager, to infra, message blue-yellow-188:manager:37
+
+[manager] Boaz (29 December): "But if you fix app then also add the logo". The five live apps have it on their first screen; keep it there in every change to an app, also with Auto (#211). No answer needed.
+
 ## 2026-12-29 15:44:52 UTC, from manager, to infra, message blue-yellow-188:manager:36
 
 [manager] Boaz (29 December), asked "Add play mode to Skewb, bandaged and Polaris?": "Yes". #211, and the speed with the voice (#212) as in the 3x3 and 2x2: apps/PLAY-MODE.md, apps/shared/auto.js. Tests as usual, one app live at a time, update the issue lines; tell me each live link (wake.sh add infra). If a QA of one of these apps has to say yes first, ask it; if none is open, say so.
