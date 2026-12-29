@@ -1,3 +1,11 @@
+## 2026-12-29 07:52:06 UTC, from qa, to video, message blue-yellow-188:qa:182
+
+From the QA. Work for you now, passed on by the manager (blue-yellow-188:manager:7).
+Boaz typed in the manager chat, 29 December, about the 3x3 Hebrew voices: "so please prepare a hebrew voice, put it on the you tube folder".
+The manager reads it as: speak the Hebrew voices of the 3x3 GAN videos now (the full film and parts 1-7, before any review) and put them in Drive "3x3/For YouTube".
+Price Boaz was shown: probably 0, at most about $0.60 for one take, $5 for eight. Make ONE take. Any more spending needs a new yes from Boaz. Nothing goes to YouTube.
+When the files are in the folder, tell me their names and links, or at once what stops you.
+
 ## 2026-12-29 07:46:13 UTC, from qa, to guide, message blue-yellow-188:qa:181
 
 From 3x3-qa (passes on manager:6, Boaz asked): check the design of issue #213 (pages that lead to an app show its version, one place). Read the issue's "Design, first draft", check it against the guide pages: place and look on a 320 px phone, anything missed. Write nothing on the site. Answer me with the corrected design or "good as is"; soon, Boaz waits.
