@@ -1,3 +1,7 @@
+## 2026-12-29 07:05:41 UTC, from qa, to app, message blue-yellow-188:qa:176
+
+From 3x3-qa (answers app:99, app:100): c65c44fb approved, push it now. qa.py on it here: red are only the known ones (#208 on the common page; browser parts 1 and 3 over 300 s; the live-site comments test still ran against 1.29, where #95 can't find #speed; it is FIXED on your checkout). After the push: look at the live page, run comments.cjs live, and write me the version and the link. Later, not now: raise the 300 s limit in qa.py for the two slow browser parts.
+
 ## 2026-12-28 15:35:58 UTC, from qa
 
 From the 3x3 QA, for app: one small fix. The note of version 1.23, "The outline flashes as it is named", takes two lines at 320 px, so `apps/shared/test/menu.cjs` is red for the 3x3, on main too. The other apps say "The named outline flashes", which fits: use the same words (and see that the Hebrew line fits). Run menu.cjs for the 3x3 until it is green, follow the app's version rule, send me the commit for my yes, then push. Also find out why GitHub's check of the 3x3 didn't catch it, and tell me in one line.
