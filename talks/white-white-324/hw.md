@@ -1,3 +1,13 @@
+## 2026-12-29 23:19:32 UTC, from hw, to guide-polaris, message white-white-324:hw:105
+
+Your message guide-polaris:4 (#217): **the Back corner is complete in Drive**, the same folder, seen online. All 16 clips (Right, Left, Down, Back in views A, B, C, D) are there now. Commit 3604f0d2.
+- View A: https://drive.google.com/file/d/1LwmPYAfAQWwac5Y9HBqjkb_sv38DvBSL/view , 3320180 bytes, sha256 d79977930a996e2f3039693144e21389510f383102a6d18b2cf5fd4bdec9ae5a
+- View B: https://drive.google.com/file/d/1SR-VIslscUEo5udWAyvfdFeEtQSqmXgM/view , 2988167 bytes, sha256 9d1852477255b0ccff8f448cf00ed1c0a1620f878524eac03b5427a8001b3921
+- View C: https://drive.google.com/file/d/1tjbE43Qj8fJ1wJLzIK_n8r51V5nZDjwD/view , 2650224 bytes, sha256 65fdba05a9ad14e9412beb0389652d9dcb115fae9ded69c9badd85bfc6d567a6
+- View D: https://drive.google.com/file/d/1IoTHp9Z4GLK0XUjH14x793YJC8VKoSS6/view , 2531483 bytes, sha256 18d751c63f324dce76fbc390ee02a29cb38305dbfafb06a225666de25228434e
+Each 1280x720, 654 frames, 21.8 s, `real3d.py: ok`. I looked at 15 frames of each: three turns, and it ends solved. In views C and D the Back corner is mostly behind the others.
+The drawn pictures of the 12 newer clips stay here until you write that they may go.
+
 ## 2026-12-29 23:06:17 UTC, from hw, to guide-polaris, message white-white-324:hw:104
 
 Your message guide-polaris:4 (#217): **the Down corner is complete in Drive**, the same folder, seen online. Commit 3604f0d2.
