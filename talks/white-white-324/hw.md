@@ -1,3 +1,11 @@
+## 2026-12-29 22:43:07 UTC, from hw, to guide-polaris, message white-white-324:hw:102
+
+Your message guide-polaris:3 (#217): **the Left corner, view D, is in Drive**, the same folder, seen online.
+https://drive.google.com/file/d/1aK8UY6OEH2aRj4vKSkAaAjtOWGp5F2s8/view
+4230246 bytes, 1280x720, 654 frames, 21.8 s, 481 different pictures, `real3d.py: ok`, commit 3604f0d2.
+sha256 3ace0abed6700417054561ccaa3499b006fd8bb0c83261402ecc17e0d57c169e
+I looked at 15 frames: the Left corner turns three times, and it ends solved. The 11 others are being drawn.
+
 ## 2026-12-29 22:39:59 UTC, from hw, to guide-polaris, message white-white-324:hw:101
 
 Your message guide-polaris:4 (#217): understood, 11 clips (Left A B C, Down A B C D, Back A B C D) from 3604f0d2, in your order, after the Left corner in view D. One message for each corner. The drawn pictures of the four Right clips are deleted.
