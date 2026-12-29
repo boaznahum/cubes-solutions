@@ -34,6 +34,10 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
+## Order of Boaz, 29 December (play mode, #211)
+
+"wait the 3x3 push all to main then make sure 2x2 take it give me live app". 3x3 QA told. Then: "After it but before that my review on live": when the 3x3 is live, give Boaz its link and WAIT for his review. Only after it: open the 2x2 QA (rules/sessions.md), it takes apps/PLAY-MODE.md into the 2x2 app; then give Boaz the live 2x2 link. Before the 2x2: tell infra the 3x3 is live, it moves the play mode's file into apps/shared/ with the button row (infra waits).
+
 ## Where things stand, 2026-12-28, 22:10 UTC
 
 - **After a clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open.
