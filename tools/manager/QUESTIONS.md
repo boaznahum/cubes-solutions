@@ -48,7 +48,7 @@ Nothing.
 
 **[#214, the videos already made]** (29 December) The finished videos and thumbnails, also the 3x3 ones waiting for your upload, have no logo. Make them again with it, or only new ones get it? (My advice: only new ones; upload these as they are.)
 
-**[3x3 and 2x2 guides, the logo in dark mode]** (29 December) On a dark page the black circle nearly disappears, only the B shows. Add a thin light edge? (#215)
+**[#215, tap the logo to see it big]** (29 December) In guides and cheat sheets, as on the sheet shown: the page goes dark, the logo in the middle, a tap closes it. Put it live?
 
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
@@ -108,6 +108,14 @@ Answered: (the logo's place, 29 December: "No I want it in all three at a  צנ�
 Answered: (the circle logo, 29 December: "Beautiful please apply"; taken as 2, plain colours, the advised one, and Boaz told. To infra and the 2x2 and 3x3 QAs. Finished videos: not remade.)
 
 Answered: (#213, 29 December: "A". To infra to build; tell Boaz when live.)
+
+Answered: (the logo, 29 December: "But this not my logo what a mess I choose different one !!!": plain colours was wrong (the manager took "Beautiful please apply" as 2 without asking). Back to C4, the photos, as a small circle top left.)
+
+Answered: (the logo confirmed, 29 December: "Yes this is the one don't forget fix abd let me see make sure you update app and videos workers I want to see short clip maybe 2x2 sine seconds with it". Guides fixed live; app: picture first; a 2x2 clip of a few seconds. Show each when it comes, at once.)
+
+Answered: (the logo in the apps, 29 December: "Give me live application , in doc can it be tappable shiran the bug logo , give me preview". Apps ship, links when live; in documents a preview of tap-to-enlarge.)
+
+1q. *Question.* **[Drive "Logos"]** (29 December) The letter-only and plain-colour logos, not yours, are still in the folder. Delete them?
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
