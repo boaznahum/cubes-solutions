@@ -4,10 +4,14 @@
 Draws the logo ideas as SVG files and one preview page that shows each
 idea big, in a circle (the Gmail crop), small, and next to the name.
 
-    python3 tools/logo/make_logo.py OUT_DIR
+    python3 tools/logo/make_logo.py OUT_DIR [ROUND]
+
+ROUND 1: the three first ideas. ROUND 2: idea C with photos inside.
+The photos are small cuts of his own photos, in tools/logo/photos/.
 
 Writes OUT_DIR/logo-<id>.svg and OUT_DIR/sheet.html.
 """
+import base64
 import math
 import sys
 from pathlib import Path
@@ -24,15 +28,35 @@ def svg(body, bg=INK):
             f'<rect width="{S}" height="{S}" fill="{bg}"/>{body}</svg>')
 
 
-def tile(x, y, w, h, fill, r=(16, 16, 16, 16)):
-    """Rectangle with its own radius per corner: top-left, top-right,
-    bottom-right, bottom-left."""
+def tile_d(x, y, w, h, r=(16, 16, 16, 16)):
+    """Outline of a rectangle with its own radius per corner: top-left,
+    top-right, bottom-right, bottom-left."""
     tl, tr, br, bl = r
-    return (f'<path fill="{fill}" d="M{x + tl},{y} H{x + w - tr} '
+    return (f'M{x + tl},{y} H{x + w - tr} '
             f'A{tr},{tr} 0 0 1 {x + w},{y + tr} V{y + h - br} '
             f'A{br},{br} 0 0 1 {x + w - br},{y + h} H{x + bl} '
             f'A{bl},{bl} 0 0 1 {x},{y + h - bl} V{y + tl} '
-            f'A{tl},{tl} 0 0 1 {x + tl},{y} Z"/>')
+            f'A{tl},{tl} 0 0 1 {x + tl},{y} Z')
+
+
+def tile(x, y, w, h, fill, r=(16, 16, 16, 16)):
+    return f'<path fill="{fill}" d="{tile_d(x, y, w, h, r)}"/>'
+
+
+def photo(name):
+    data = (Path(__file__).parent / "photos" / f"{name}.jpg").read_bytes()
+    return "data:image/jpeg;base64," + base64.b64encode(data).decode()
+
+
+def photo_in(shapes, name, box, key):
+    """One photo, seen only through the tiles in shapes. box = x, y, w, h
+    that the photo fills."""
+    x, y, w, h = box
+    cuts = "".join(f'<path d="{d}"/>' for d in shapes)
+    return (f'<clipPath id="{key}">{cuts}</clipPath>'
+            f'<image href="{photo(name)}" x="{x}" y="{y}" width="{w}" '
+            f'height="{h}" preserveAspectRatio="xMidYMid slice" '
+            f'clip-path="url(#{key})"/>')
 
 
 def idea_a():
@@ -93,23 +117,60 @@ def idea_b():
     return svg(body, "#f6f5f0")
 
 
-def idea_c():
-    """The letter B made of bandaged tiles, like his bandaged 5x5."""
-    u, g = 62, 11
+def c_tiles():
+    """The six tiles of the B: x, y, w, h, corner radii, colour, photo."""
+    u, g, r = 62, 11, 15
     x0, y0 = S / 2 - (4 * u + 3 * g) / 2 + 8, S / 2 - (5 * u + 4 * g) / 2
     p = lambda i: i * (u + g)
     span = lambda n: n * u + (n - 1) * g
-    r = 15
-    body = tile(x0, y0, u, span(5), BLUE, (r, r, r, r))
-    for row, colour in ((0, RED), (2, YELLOW), (4, GREEN)):
-        body += tile(x0 + p(1), y0 + p(row), span(2), u, colour, (r, r, r, r))
     half = (span(5) - g) / 2  # two tall tiles close the bowls of the B
-    body += tile(x0 + p(3), y0, u, half, ORANGE, (r, 56, 56, r))
-    body += tile(x0 + p(3), y0 + half + g, u, half, WHITE, (r, 56, 56, r))
-    return svg(body)
+    rr, d = (r, r, r, r), (r, 56, 56, r)
+    return [
+        (x0, y0, u, span(5), rr, BLUE, "tower"),
+        (x0 + p(1), y0, span(2), u, rr, RED, "bandaged"),
+        (x0 + p(1), y0 + p(2), span(2), u, rr, YELLOW, "skewb"),
+        (x0 + p(1), y0 + p(4), span(2), u, rr, GREEN, "pillow"),
+        (x0 + p(3), y0, u, half, d, ORANGE, "two"),
+        (x0 + p(3), y0 + half + g, u, half, d, WHITE, "star"),
+    ]
 
 
-IDEAS = [
+def idea_c():
+    """The letter B made of bandaged tiles, like his bandaged 5x5."""
+    return svg("".join(tile(x, y, w, h, c, r)
+                       for x, y, w, h, r, c, _ in c_tiles()))
+
+
+def idea_c_cubes(key="c1"):
+    """The B, and in every tile a photo of another cube of his."""
+    return svg("".join(
+        photo_in([tile_d(x, y, w, h, r)], name, (x, y, w, h), f"{key}{i}")
+        for i, (x, y, w, h, r, _, name) in enumerate(c_tiles())))
+
+
+def idea_c_shelf(key="c2"):
+    """The B as a window on one photo of his shelf of cubes."""
+    t = c_tiles()
+    x0, y0 = t[0][0], t[0][1]
+    x1, y1 = t[4][0] + t[4][2], y0 + t[0][3]
+    shapes = [tile_d(x, y, w, h, r) for x, y, w, h, r, _, _ in t]
+    return svg(photo_in(shapes, "shelf", (x0, y0, x1 - x0, y1 - y0), key))
+
+
+def idea_c_on_shelf(key="c3"):
+    """The plain B in front of a dimmed photo of his shelf of cubes."""
+    back = (f'<image href="{photo("shelf")}" width="{S}" height="{S}" '
+            f'preserveAspectRatio="xMidYMid slice"/>'
+            f'<rect width="{S}" height="{S}" fill="{INK}" opacity=".62"/>')
+    plate = "".join(
+        f'<path d="{tile_d(x, y, w, h, r)}" fill="none" stroke="{INK}" '
+        f'stroke-width="14" stroke-linejoin="round"/>'
+        for x, y, w, h, r, _, _ in c_tiles())
+    return svg(back + plate + "".join(
+        tile(x, y, w, h, c, r) for x, y, w, h, r, c, _ in c_tiles()))
+
+
+ROUND_1 = [
     ("a", "Your 2x2", "The top of your own 2x2, with its round corners and "
      "the screw in the middle.", idea_a, INK, "#f6f5f0"),
     ("b", "Three puzzles", "One cube with a 2x2 on top, a 3x3 in front and "
@@ -117,6 +178,19 @@ IDEAS = [
     ("c", "Bandaged B", "The letter B built from joined tiles, like your "
      "bandaged 5x5.", idea_c, INK, "#f6f5f0"),
 ]
+
+ROUND_2 = [
+    ("c", "Bandaged B", "As before: plain colours.", idea_c, INK, "#f6f5f0"),
+    ("c1", "A cube in every tile", "Each tile shows another cube of yours: "
+     "the tall stack, the bandaged 5x5, the skewb, the pillowed 5x5, the "
+     "2x2 and the star.", idea_c_cubes, INK, "#f6f5f0"),
+    ("c2", "One shelf photo", "The whole B is a window on your shelf of "
+     "cubes.", idea_c_shelf, INK, "#f6f5f0"),
+    ("c3", "B in front of the shelf", "The plain B, and your shelf of cubes "
+     "dimmed behind it.", idea_c_on_shelf, INK, "#f6f5f0"),
+]
+ROUNDS = {"1": (ROUND_1, "Three directions."),
+          "2": (ROUND_2, "Idea C with photos of your cubes inside.")}
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -155,7 +229,7 @@ svg{display:block}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap">
 </head><body><main>
 <header><h1>Logo ideas</h1>
-<p class="lead">Three directions. The circles show how Gmail will crop it.</p></header>
+<p class="lead">__LEAD__ The circles show how Gmail will crop it.</p></header>
 __CARDS__
 </main></body></html>
 """
@@ -172,17 +246,23 @@ CARD = """<section class="card"><div><h2><span>__ID__</span>__NAME__</h2><p>__TE
 def main():
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
+    ideas, lead = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "1"]
     cards = ""
-    for id_, name, text, draw, bg, fg in IDEAS:
+    for id_, name, text, draw, bg, fg in ideas:
         art = draw()
         (out / f"logo-{id_}.svg").write_text(art)
         card = CARD
         for key, val in (("__ID__", id_.upper()), ("__NAME__", name),
-                         ("__TEXT__", text), ("__SVG__", art),
-                         ("__BG__", bg), ("__FG__", fg)):
+                         ("__TEXT__", text), ("__BG__", bg), ("__FG__", fg)):
             card = card.replace(key, val)
+        # the picture is used five times: a photo's ids must differ each time
+        for n in range(card.count("__SVG__")):
+            keyed = draw in (idea_c_cubes, idea_c_shelf)
+            card = card.replace("__SVG__",
+                                draw(f"{id_}n{n}") if keyed else art, 1)
         cards += card
-    (out / "sheet.html").write_text(PAGE.replace("__CARDS__", cards))
+    (out / "sheet.html").write_text(
+        PAGE.replace("__CARDS__", cards).replace("__LEAD__", lead))
 
 
 if __name__ == "__main__":
