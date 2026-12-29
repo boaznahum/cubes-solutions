@@ -2,16 +2,15 @@
 // turn with their piece. marks: [{at: 'UFR', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
 import { PACE } from './pace.js';
 import { T } from './words.js';
-import { arrow, drawn } from './arrows.js';
-/** The first n points of an arrow that grows; with two heads it grows from its middle to both sides. */
-const part = (a, n) => { const from = a.both ? Math.floor((a.pts.length - n) / 2) : 0; return a.pts.slice(from, from + n); };
+import { drawn } from './arrows.js';
 import { CELLS, PLACE, PLACES, SPIN, carry, quarters, spec, square, squares } from './cube.js';
 import { C30, HALF, OUT, floating, outlines, scene, solid } from './render.js';
 import { LOOK } from './look.js';
 const CORE = LOOK.middle.corner.map(c => c[0].toUpperCase()).sort().join('');                  // the piece that the middle is fixed to, by name
 const K = HALF / 1.5;                                              // the numbers below are those of the 3x3 app, so that both cubes are as big on the screen
+import { arrow } from '../../shared/arrow.js';
+import { Moving, inside } from '../../shared/drawing.js';
 
-const frameTime = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 100); });      // (a hidden page gets no frames)
 const PLACE_OF = Object.fromEntries(PLACES.flatMap(p => squares(p).map(id => [id, p])));
 /** The piece that a square is on. */
 export const placeOf = id => PLACE_OF[id];
@@ -28,13 +27,10 @@ export const carried = (marks, move) => marks.map(m => {
   return m.away ? { ...m, at: m.home, home: null, away: null } : { ...m, at, home: m.at, away: move[0] };
 });
 
-/** The cubes of the page, the small ones of the lists too: drawn again when the phone took the picture away, and when the page comes back from the background (issue 100). The phone may have emptied every canvas, so what was kept for the floating faces is forgotten. */
-const shownOn = new Map(), again = () => { if (!document.hidden) for (const [el, d] of shownOn) if (!el.isConnected) shownOn.delete(el); else if (d.last && el.clientWidth) { d.kept = null; d.show(...d.last); } };
-const listen = () => { document.addEventListener('picturelost', again); document.addEventListener('visibilitychange', again); addEventListener('pageshow', again); };      // with the first cube: guide.js is also used without a page
-
-export class Drawing {
+export class Drawing extends Moving {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
-  constructor(canvas, small = false) { this.el = canvas; this.g = canvas.getContext('2d'); this.run = 0; this.small = small; this.matters = null; this.arrows = []; listen(); shownOn.set(canvas, this); }
+  constructor(canvas, small = false) { super(canvas, small, PACE.flash); this.matters = null; }
+  again() { if (this.el.clientWidth) { this.kept = null; super.again(); } }
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
@@ -50,8 +46,7 @@ export class Drawing {
       if (back !== float || float && this.small) continue;
       const mid = PLACE[id].map((v, i) => (n[i] ? n[i] * (float ? HALF + OUT : HALF) : v)), [i, j] = [0, 1, 2].filter(a => !n[a]);
       const q = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(([a, b]) => { const c = [...mid]; c[i] += a; c[j] += b; return this.at(c); });
-      const side = q.map((a, m) => { const b = q[(m + 1) % 4]; return (b[0] - a[0]) * (P[1] - a[1]) - (b[1] - a[1]) * (P[0] - a[0]) > 0; });
-      if (side.every(v => v === side[0])) return id;
+      if (inside(q, P)) return id;
     }
     return null;
   }
@@ -76,50 +71,12 @@ export class Drawing {
     }
     layer(() => solid(S, shown, M, turning, turning && PLACES.find(p => cube.piece(p) === CORE)));
     if (this.small) return;
-    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s, a);
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    g.fillStyle = dark ? '#b9b7ae' : '#6b6a64'; g.font = `${.37 * K * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
-    for (const [t, p] of [['left', [-4.25, 1.86, -.36]], ['back', [-.36, 1.86, -4.25]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -4.25, .55]]]) g.fillText(T(t), ...this.at(p.map(v => v * K)));
+    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s, { ...a, most: a.both ? .33 : .42 });
+    this.names([['left', [-4.25, 1.86, -.36]], ['back', [-.36, 1.86, -4.25]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -4.25, .55]]].map(([t, p]) => [T(t), p.map(v => v * K)]), .37 * K * this.s);
   }
-  stop() { this.run++; }
-  rate = 1;                                                           // 3: everything that moves goes three times as fast, also what has begun (pace.js)
-  /** How much of ms is over, 0 to 1. */
-  clock(ms) { let f = 0, t = performance.now(); return () => { const now = performance.now(); f = Math.min(1, f + (now - t) * this.rate / ms); t = now; return f; }; }
 
   /** Arrows that say what the algorithm will do (the kinds in arrows.js) grow on the cube; they stay until this.arrows is emptied. */
-  async grow(cube, marks, list, ms) {
-    const run = ++this.run, over = this.clock(ms), all = drawn(list);
-    for (let f = 0; f < 1;) {
-      f = over(); const e = 1 - (1 - f) ** 3;
-      this.arrows = all.map(a => ({ ...a, pts: part(a, Math.max(6, Math.round(a.pts.length * e))) }));
-      this.show(cube, marks); await frameTime(); if (run !== this.run) return false;
-    }
-    return true;
-  }
-
-  /** From the outlines `old` to the outlines `now`: slowly, what is in both stays. Resolves true at the end. */
-  async fade(cube, old, now, ms) {
-    const run = ++this.run, over = this.clock(ms), not = l => { const key = m => (m.at || m.ids) + m.colour, has = new Set(l.map(key)); return m => !has.has(key(m)); };
-    const go = old.filter(not(now)), stay = old.filter(m => !go.includes(m)), come = now.filter(not(old));
-    for (let f = 0; f < 1;) {
-      f = over();
-      this.show(cube, [...stay, ...go.map(m => ({ ...m, alpha: 1 - f })), ...come.map(m => ({ ...m, alpha: f }))]);
-      await frameTime();
-      if (run !== this.run) return false;
-    }
-    return true;
-  }
-
-  /** The outlines of this colour flash, softly, until over() says that the sentence is done; then they stand still again. While held() they wait (#202). */
-  async flash(cube, marks, colour, over, held) {
-    const run = ++this.run; let ms = 0, t = performance.now();
-    while (!over()) {
-      const now = performance.now(); if (!held()) ms += now - t; t = now;
-      const alpha = .58 + .42 * Math.cos(ms / PACE.flash * 2 * Math.PI); this.show(cube, marks.map(m => (m.colour === colour ? { ...m, alpha } : m)));
-      await frameTime(); if (run !== this.run) return false;
-    }
-    this.show(cube, marks); return true;
-  }
+  grow(cube, marks, list, ms) { return this.growing(cube, marks, drawn(list), ms); }
 
   /** Plays moves one after the other from `cube`; the outlines go as in carried(); one that stays stands still while its layer turns. Resolves true when it reached the end. */
   async play(cube, moves, marks = [], speed = 1) {
@@ -132,7 +89,7 @@ export class Drawing {
         if (run !== this.run) return false;
         this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true })), { axis, layers, angle: angle * (f * f * (3 - 2 * f)) });
         if (f === 1) break;
-        await frameTime();
+        await this.next();
       }
       c = c.copy().turn(m); marks = carried(marks, m);
       this.show(c, marks);

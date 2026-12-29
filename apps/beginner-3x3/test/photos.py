@@ -4,6 +4,7 @@
                               python3 test/photos.py DIR uneven (each of the six photos in another light, three mixes; DIR: a folder of sets, as DIR/real)
                               python3 test/photos.py DIR shapes (the same photos turned, smaller, from further away, blurred)
                               python3 test/photos.py DIR faces > FACES.json   (the colours of all squares of all sets, in all lights: for test/stickers.mjs)
+                              python3 test/photos.py DIR faces made-up > test/faces.json   (only the made-up sets, short: test/qa.py gives it to shine, uneven and turned.mjs)
                               python3 test/photos.py DIR/black uneven faces > test/uneven.json   (the colours read in uneven light, made-up cubes only: for issue 108 in test/comments.cjs)
                               python3 test/photos.py six photos  (JPG, PNG or HEIC: prints what it read; look if it is right)
 Every set of Boaz's that was once read wrong is in test/sets/NAME (Boaz, 2026-12-26), and `sets` always reads those too. The first real photos are in Drive, "Photos of the cubes" (My-Videos-ai/3x3), a folder for each set, with its truth.json: "seen": what each
@@ -103,6 +104,15 @@ if __name__ == "__main__":
             with ThreadPoolExecutor(os.cpu_count()) as pool:
                 got = list(pool.map(lambda a: (json.load(open(f"{a[0]}/truth.json")), a, read([f"{a[0]}/{k}.jpg" for k in range(1, 7)], UNEVEN[a[1]])), [(d, n) for d in dirs for n in UNEVEN]))
             print("[" + ",\n".join(json.dumps({"cube": int(os.path.basename(a[0])), "room": t["light"], "light": a[1], "truth": "".join(t["squares"][f"{f}{i}{j}"] for f in "UDFBRL" for i in (1, 2, 3) for j in (1, 2, 3)), "faces": [[[round(v) for v in q] for q in g] for g in r["faces"]]}, separators=(",", ":")) for t, a, r in got) + "]")
+            sys.exit(0)
+        if sys.argv[2:] == ["faces", "made-up"]:                       # never the real ones: the file is in git
+            os.environ["FACES"] = "1"
+            dirs = sorted(os.path.dirname(f) for k in ("black", "plain") for f in glob.glob(os.path.join(sys.argv[1], k, "*", "truth.json")))
+            if len(dirs) != 14:
+                sys.exit(f"{len(dirs)} made-up sets, not 14 (black 0 to 9, plain 0 to 3): README.md, the sets of photos")
+            with ThreadPoolExecutor(os.cpu_count()) as pool:
+                got = list(pool.map(lambda a: (a, json.load(open(f"{a[0]}/truth.json")), read([f"{a[0]}/{k}.jpg" for k in range(1, 7)], LIGHTS[a[1]])), [(d, n) for d in dirs for n in LIGHTS]))
+            print("[" + ",\n".join(json.dumps({"set": os.path.relpath(a[0], sys.argv[1]), "light": a[1], "truth": t, "read": {"faces": [[[round(v) for v in q] for q in g] for g in r["faces"]], "seen": r.get("seen")}}, separators=(",", ":")) for a, t, r in got) + "]")
             sys.exit(0)
         if len(sys.argv) == 4:
             dirs = dirs[int(sys.argv[2]):int(sys.argv[3]) + 1]

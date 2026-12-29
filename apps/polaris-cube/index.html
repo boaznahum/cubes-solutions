@@ -14,6 +14,8 @@ main { max-width: 640px; padding-top: .3rem; }      /* no empty strip above the 
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 #menuBtn { width: 44px; height: 44px; margin: -.5rem 0; margin-inline-start: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: inline-grid; place-items: center; vertical-align: middle; }
 .home { white-space: nowrap; display: inline-flex; align-items: center; position: relative; } #version { margin-inline-start: 0; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
+/* the logo (#214): at the top left, also in Hebrew; not where "I'm lost" stands: no room on a small phone. Tested by ../shared/test/logo.cjs */
+#logo { flex: none; width: 28px; height: 28px; margin-right: 12px; } .crumb > .home { margin-inline-end: auto; } [dir=rtl] #logo { order: 9; margin-right: 4px; } .crumb:has(> #tools:not([hidden])) > #logo { display: none; }
 .early { animation: early 1s ease-in-out infinite alternate; } @keyframes early { to { opacity: .4; } }
 .notice { color: #c0261f; font-weight: 600; } @media (prefers-color-scheme: dark) { .notice { color: #ff8b85; } }
 main button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: .75rem 1rem; min-height: 48px; cursor: pointer; }
@@ -87,6 +89,7 @@ main button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2p
 .pair { display: grid; grid-template-columns: 48px 1fr 1fr; gap: .15rem .3rem; } .pair canvas { width: 48px; height: 48px; } .pair b { color: var(--fg); } .pair span { grid-column: 1 / 4; white-space: nowrap; text-align: center; font-size: .8rem; line-height: 1.3; color: var(--muted); } #buttons svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
 @media (orientation: landscape) and (max-height: 560px) { main:has(#play:not([hidden])) { max-width: 900px; } #play { grid-template-columns: 1fr 1fr; align-items: center; } #live { height: calc(100vh - 7rem); height: calc(100svh - 7rem); grid-row: 1 / 3; } #say { align-self: end; } #buttons { align-self: start; } }
 h1 { font-size: 1.35rem; margin: .4rem 0; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.flag { display: inline-block; background: #c0261f; color: #fff; font-size: .8rem; font-weight: 700; border-radius: 6px; padding: .15rem .5rem; }
 </style>
 <script>
 // A tap before the app has started counts too (issue 79): it is remembered from the first moment, the button shows it, and it is done when the app is there. Also when the page opens itself again after an update.
@@ -96,8 +99,8 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><button class="link" id="playBack" hidden>Back</button><button class="link" id="mineBack" hidden>Back</button><button class="link" id="lessonBack" hidden>Back</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
-  <h1 id="name">Polaris Cube</h1>
+  <div class="crumb"><img id="logo" src="../../guides/assets/logo/logo-round-96.png" width="28" height="28" alt=""><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><button class="link" id="playBack" hidden>Back</button><button class="link" id="mineBack" hidden>Back</button><button class="link" id="lessonBack" hidden>Back</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
+  <h1 id="name">Polaris Cube <span class="flag">Under construction</span></h1>
   <p class="notice" id="problem" hidden></p>
 
   <section id="begin">

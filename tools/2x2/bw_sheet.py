@@ -12,7 +12,9 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides", "2x2")
 sys.path.insert(0, ROOT)
+sys.path.append(os.path.join(ROOT, "..", "..", "tools"))
 sys.dont_write_bytecode = True
+import contact                                                                                        # noqa: E402
 import figures as F                                                                                   # noqa: E402
 import model as M                                                                                     # noqa: E402
 
@@ -155,6 +157,7 @@ def pictures():
 
 STYLE = """<style>
   .bw { --u: 1px; }
+  .bw .title .logo { margin: 4px 0 0; background: none; }
   .bw h1 small { font-size: .6em; font-weight: 600; }
   .bw section { border-top: 2px solid currentColor; margin-top: 12px; padding-top: 5px; line-height: 1.45; }
   .bw h2 { display: inline; margin: 0 5px 0 0; padding: 0; border: 0; font-size: 1.05rem; }
@@ -174,7 +177,7 @@ STYLE = """<style>
     .bw .duo { --u: .15mm; }
     .bw .row { display: flex; } .bw .row.five { --u: .126mm; gap: .5mm; flex-wrap: nowrap; justify-content: space-between; }
     .bw .row.five figure p { font-size: 7.6pt; } .bw .row.five .mv code { font-size: 8.4pt; }
-    body.cheat .bw h1 { font-size: 12.5pt; margin: 0 0 1mm; }
+    body.cheat .bw h1 { font-size: 12.5pt; } body.cheat .bw .title { margin: 0 0 1mm; } body.cheat .bw .title .logo { margin: 0; }
     .bw > p, .bw .say { font-size: 8.8pt; line-height: 1.28; } .bw > p { margin: 0 0 1mm; }
     .bw section { margin-top: 1.8mm; padding-top: .6mm; border-top-width: 1pt; }
     .bw h2 { font-size: 10pt; }
@@ -211,7 +214,7 @@ def page():
 <body class="cheat phone-fit">
 <main class="bw">
   <div class="crumb"><a href="./">← 2x2 beginner's method guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
-  <h1>2x2 beginner's method <small>Letters are colours. Grey doesn't matter. <span class="key"></span> it goes here.</small></h1>
+  <div class="title"><img class="logo" src="../assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>2x2 beginner's method <small>Letters are colours. Grey doesn't matter. <span class="key"></span> it goes here.</small></h1></div>
   <p><code>U D R L F B</code>: that face a quarter turn clockwise, looking straight at it. <code>'</code>: the other way. <code>2</code>: half a turn. <code>y</code>: the whole cube like <code>U</code> (right face to the front). <code>x2</code>: turn the cube over.</p>
   <section>
     <h2>1. The first layer, the white one</h2><p class="say">White on top. Any white corner at the top front left is the first. <strong>Next: the other corner with white and its front colour</strong> (here blue). It goes beside it. <code>D</code> until it is below its place. On top, wrong: <code>y</code> until it is at the top front right, take it down, turn the cube back. After each corner <code>y</code>.</p>
@@ -241,11 +244,12 @@ def page():
   </div>
 </main>
 <script src="../assets/zoom.js" defer></script>
+<script src="../assets/logo.js" defer></script>
 </body>
 </html>
 """
     with open(os.path.join(ROOT, "cheat-sheet-bw.html"), "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(contact.placed(html, f.name))
     print("wrote cheat-sheet-bw.html")
 
 

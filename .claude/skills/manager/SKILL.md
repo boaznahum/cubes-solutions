@@ -21,8 +21,13 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 
 1. **First at every wake, also when Boaz writes:** `bash tools/manager/wake.sh take`. It gives all that waits and counts as your wake, so T starts again.
 2. Handle all of it in one round. What Boaz must see or decide goes to the end of its kind in `QUESTIONS.md`; the rest you pass on or answer. Push.
+   **"from ROLE, Boaz, now":** Boaz typed it in that session's chat. Handle it first. What he ordered goes on at once; for money, uploads and deleting he must still say yes in the manager's own chat.
 3. `bash tools/manager/wake.sh done`. Restarted before that: the next `take` gives the items again.
 4. `bash tools/manager/wake.sh wait` in the background (timeout 7200000), one only, unless it runs. It runs `watch.sh` itself; don't start that one.
+
+## Clear requests (Boaz, 2026-12-29)
+
+A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background queue, with the line for Boaz: put that line under "Clear requests" in `QUESTIONS.md` and push. **Then tell Boaz at once** (Boaz, 2026-12-29: "how do I know I need to clear it?"): `PushNotification` (load it with `ToolSearch`), one line: "Clear needed: 2x2 QA". One for each request, never a second one for the same. "CLEARED: ROLE": take its line out. Boaz says "next c" or "done": the rule "Next c" in `QUESTIONS.md` (`role.sh clear-check ID`). One about yourself ("Clear request for manager"): finish the round, bring `STATE.md` and `QUESTIONS.md` up to date, `bash tools/role.sh clear-ready < memory.md`, then handle that wake and stop.
 
 ## A. Take a role (a new session, or after a clear)
 
@@ -37,6 +42,8 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 ## B. End the sessions of a cube
 
 Run by the manager. Another session tells Boaz to say it to the manager, or does only step 2 for itself.
+
+**A shut-down order interrupts** (Boaz, 2026-12-28): pass it on with `send_message`, `priority: "now"`, with the words "Stop what you are doing now, also a running test or a wait for one; note how far it got; begin nothing."
 
 **When the SessionsWatcher says "shut down"** (Boaz, 2026-12-28), its order holds, not the one below: skill `sessions-watcher`, "Shut down the tree" (workers together, then their QA, then the manager). The message of step 2 is the same.
 

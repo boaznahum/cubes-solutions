@@ -1,0 +1,118 @@
+#!/bin/bash
+# The whole flow of the git inbox (rules/all-roles.md, "One inbox"), with a repository of its own in a temporary folder:
+# no network, nothing of this repository is touched. A QA, an App and a Guide session, each in its own clone.
+#
+#     bash tools/talk_test.sh
+here=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d); trap 'kill $(jobs -p) 2>/dev/null; rm -rf "$tmp"' EXIT
+export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+export LISTEN_STEP=1 LISTEN_SECONDS=20
+unset CLAUDE_CODE_SESSION_ID CLAUDE_EFFORT CLAUDE_CODE_REMOTE_SESSION_ID CLAUDE_PROJECT_DIR TALK_TRAILER
+
+fails=0
+ok() { echo "ok    $1"; }
+bad() { echo "FAIL  $1"; fails=$((fails + 1)); }
+has() { if grep -qF -- "$2" <<< "$3"; then ok "$1"; else bad "$1: no \"$2\" in: $3"; fi; }
+hasnt() { if grep -qF -- "$2" <<< "$3"; then bad "$1: \"$2\" in: $3"; else ok "$1"; fi; }
+
+# the origin: main, and the inbox branch with a talk and a role for each
+git init -q --bare -b main "$tmp/origin.git"
+git clone -q "$tmp/origin.git" "$tmp/seed" 2>/dev/null
+cd "$tmp/seed" || exit 1
+git commit -q --allow-empty -m main && git push -q origin HEAD:main
+git switch -q --orphan claude/step2-video-inbox
+mkdir -p roles talks/t-1
+for r in qa app guide; do
+  printf 'title: x %s\nbranch: claude/role-x-%s\nsession: %s\nstate: working since now\ntalk: t-1:%s\n' $r $r "S$r" $r > roles/x-$r.md
+  : > talks/t-1/$r.md
+done
+git add -A && git commit -q -m inbox && git push -q origin HEAD:claude/step2-video-inbox
+for r in qa app guide; do git clone -q "$tmp/origin.git" "$tmp/$r"; done
+
+as() {      # ROLE COMMAND ...: in that session
+  local r=$1; shift
+  (cd "$tmp/$r" && CLAUDE_CODE_REMOTE_SESSION_ID="session_S$r" CLAUDE_PROJECT_DIR="$tmp/$r" "$@")
+}
+send() { local from=$1 to=$2; echo "$3" | as "$from" bash "$here/talk.sh" send t-1 "$from" $to; }
+listen() { as "$1" timeout 60 bash "$here/role.sh" listen; }
+
+# 1. a message wakes the one it is for, and nobody else
+listen app > "$tmp/app.out" & app=$!
+LISTEN_SECONDS=8 listen guide > "$tmp/guide.out" & guide=$!
+sleep 2
+out=$(send qa app "do the menu")
+has "the sender gets the number of the message" "message t-1:qa:1" "$out"
+wait $app; code=$?
+[ $code = 0 ] && ok "the listener of the one it is for ends" || bad "app's listener ended with $code"
+has "it prints the message" "do the menu" "$(cat "$tmp/app.out")"
+has "and its number" "message t-1:qa:1" "$(cat "$tmp/app.out")"
+wait $guide; code=$?
+[ $code = 1 ] && ok "another one of the talk is not woken" || bad "guide's listener ended with $code: $(cat "$tmp/guide.out")"
+hasnt "and doesn't see the message" "do the menu" "$(cat "$tmp/guide.out")"
+
+# 2. nothing twice: the next listener finds nothing, and ends by its own time
+out=$(LISTEN_SECONDS=3 listen app); code=$?
+[ $code = 1 ] && ok "with nothing new it ends after its time" || bad "second listen ended with $code"
+hasnt "the same message is not handled twice" "do the menu" "$out"
+
+# 3. nobody listens (busy): the messages wait, and come together, oldest first
+send qa app "first" > /dev/null; send qa app "second" > /dev/null
+out=$(listen app)
+has "a waiting message is delivered" "message t-1:qa:2" "$out"
+[ "$(grep -o 'first\|second' <<< "$out" | tr '\n' ' ')" = "first second " ] && ok "oldest first" || bad "order: $out"
+
+# 4. without a receiver: all of the talk
+send qa "" "for all" > /dev/null
+has "app gets it" "for all" "$(listen app)"
+has "guide gets it, and not what was for app" "for all" "$(out=$(listen guide); echo "$out")"
+
+# 5. an answer comes back, and the number it answers with it
+listen qa > "$tmp/qa.out" & qa=$!
+send app qa "done, answers t-1:qa:1" > /dev/null
+wait $qa
+has "the QA is woken by the answer" "answers t-1:qa:1" "$(cat "$tmp/qa.out")"
+
+# 6. talk.sh wait (the computer at home) filters the same way
+send qa guide "only guide" > /dev/null; send qa app "only app" > /dev/null
+out=$(as guide bash "$here/talk.sh" wait t-1 guide)
+has "wait: my message" "only guide" "$out"
+hasnt "wait: not the other's" "only app" "$out"
+
+# 7. a session whose last step is old is named: its listener is gone
+cd "$tmp/seed" && git fetch -q origin claude/step2-video-inbox && git reset -q --hard origin/claude/step2-video-inbox
+mkdir -p runs; echo "last: $(($(date +%s) - 6000))" > runs/x-app.md; echo "last: $(date +%s)" > runs/x-qa.md
+printf 'title: manager\nsession: Sm\nstate: working since now\n' > roles/manager.md; echo "last: 1" > runs/manager.md
+git add -A && git commit -q -m runs && git push -q origin HEAD:claude/step2-video-inbox
+out=$(as qa bash "$here/role.sh" silent)
+has "silent: the one with no step" "x-app: no step for 100 minutes" "$out"
+hasnt "silent: not a living one" "x-qa" "$out"
+hasnt "silent: not the manager, it has no listener of this kind" "manager" "$out"
+
+# 9. clear requests: asked, ready (to the manager's queue), cleared (out of the queue), and when due again
+mkdir -p "$tmp/seed/tools"; inbox() { git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; git -C "$tmp/seed" show "FETCH_HEAD:$1" 2>/dev/null; }
+listen qa >/dev/null 2>&1; as app bash "$here/role.sh" clear-ask x-qa >/dev/null
+has "clear: the asked session is woken" "Clear request for x-qa" "$(listen qa)"
+has "clear: noted as asked" "state: asked" "$(inbox clear/x-qa.md)"
+echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
+has "clear: the manager is told" "CLEAR REQUEST: x-qa is ready" "$(inbox manager/raw.md)"
+has "clear: with the line for Boaz" "type /clear" "$(inbox manager/raw.md)"
+echo '{"source":"compact"}' | as qa bash "$here/role.sh" who >/dev/null
+has "clear: a compaction is not a clear" "state: ready" "$(inbox clear/x-qa.md)"
+echo '{"source":"clear"}' | as qa bash "$here/role.sh" who >/dev/null
+has "clear: the clear is noted" "state: cleared" "$(inbox clear/x-qa.md)"
+has "clear: the manager takes it out" "CLEARED: x-qa" "$(inbox manager/raw.md)"
+has "clear: checked after done" "YES: x-qa was cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
+echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
+has "clear: not cleared yet is said" "NO: x-qa is not cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
+due=$(cd "$here/sessions-watcher" && python3 -c '
+import due
+s = "working since 2026-01-01 00:00 UTC"; t = 1767225600      # that moment in seconds
+print(due.due(s, {}, t + 7200), due.due(s, {}, t + 7000), due.due(s, {"state": "cleared", "at": t + 3600}, t + 7200),
+      due.due(s, {"state": "ready", "at": t + 60}, t + 90000), due.due(s, {"state": "asked", "at": t + 7200}, t + 9000))')
+has "clear: due after 120 minutes, not while one is open" "120 None None None None" "$due"
+
+# 8. the default is under the hour of the cache
+grep -q 'LISTEN_SECONDS:-3300' "$here/talk.sh" && ok "a listener lasts 55 minutes" || bad "the default is not 55 minutes"
+
+[ $fails = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

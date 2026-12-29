@@ -42,7 +42,7 @@ Boaz's principles, worked out on the bandaged 5x5 (2026-12-21). Look at `part1-s
 
 ## The files for YouTube (Boaz, 2026-12-23)
 
-- For each video, one text file in Google Drive with the title, the description **and the tags** that fit that cube. Its name ends in `.txt`.
+- For each video, two text files in Google Drive, English and Hebrew, each with the title, the description **and the tags** that fit that cube. Their names, and what is in every description: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
 - The tags go in YouTube's Tags box: words with commas between them, no `#`, at most 500 characters together.
 - Beside it: the subtitles in English (`.srt`) and Hebrew (`.ytt`), and the thumbnail.
 - **Hebrew: always all five: voice (`.m4a`, `voice_he.py`), subtitles, title, description and tags.** The description is the whole one (links, chapters, moves), not only the opening line. `tools/youtube_description_he.py` makes it from the English file and a word list (`description-he.txt`).

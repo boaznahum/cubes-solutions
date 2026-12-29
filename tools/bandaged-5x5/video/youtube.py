@@ -23,6 +23,7 @@ REAL = "-real" if "--real" in sys.argv else ""
 OUT, ONLY = sys.argv[1], [a for a in sys.argv[2:] if a not in ("--real", "--old-sound")]
 sys.argv = ["make.py", os.devnull, "--check"]
 import make as K  # noqa: E402
+import contact  # noqa: E402  (make.py knows the way to tools/)
 
 K.OLD_SOUND = OLD
 
@@ -126,6 +127,7 @@ def one(part):
     if anchor:
         lines.insert(3, f"This step in the guide: {URL}#{anchor}")
     lines += [f"{a}: {b}" for a, b in MORE.get(anchor, [])]
+    lines += ["", *contact.DESCRIPTION]     # in every description (Boaz, 2026-12-28)
     if anchor == "step2":
         lines += step2_words()
     if len(chapters) >= 3:
@@ -160,7 +162,7 @@ def full(logs):
     lines = ["The whole solution of the bandaged 5x5 cube: first the story in 3 minutes, then every step slowly.", "",
              *GUIDE, *[f"{p[1].split(' ', 1)[1]}: {URL}#{p[3]}" for p in PARTS if p[3]],
              *[f"{a}: {b}" for m in MORE.values() for a, b in m],
-             "", "Chapters", *[f"{clock(t)} {w}" for t, w in chapters], "", TAGS]
+             "", *contact.DESCRIPTION, "", "Chapters", *[f"{clock(t)} {w}" for t, w in chapters], "", TAGS]
     write(label, "Bandaged 5x5 cube: the full solution, step by step", "\n".join(lines), said, text, start)
     films_txt = os.path.join(OUT, "films.lst")
     with open(films_txt, "w", encoding="utf-8") as f:

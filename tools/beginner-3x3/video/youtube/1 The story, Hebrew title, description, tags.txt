@@ -6,6 +6,11 @@ DESCRIPTION
 
 המדריך הכתוב (באנגלית), עם כל התמונות: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
 דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet.html
+האפליקציה, לקובייה שלכם, שלב אחרי שלב: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+כל המדריכים והאפליקציות: https://boaznahum.github.io/cubes-solutions/guides/
+
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
 
 פרקים
 0:00 ברוכים הבאים

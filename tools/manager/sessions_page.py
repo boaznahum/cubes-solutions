@@ -29,34 +29,34 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("wait", "#204 and #202 are live (3x3 1.23).", "session_01YRgLpaH9g3vp1AxUxrEHSX"),
-        ("archived", "Finished: the guide with your GAN is live and tested, all pictures sharp on a phone.", "session_01YRgLpZT2UrnBF4vGQwUu5m"),
-        ("archived", "Finished: #204 and #202 are live (3x3 1.23).", "session_01YRgLpaRdAB5mb1PoZBSozS"),
-        ("archived", "Finished: the English videos and the small pictures for YouTube, all with your GAN. Opens again after your review of the Hebrew.", "session_01YRgLpcvMc2ZnBwPukhRHoJ"),
+        ("wait", "The tap on the logo is live in the 3x3 guide and cheat sheets. Waits for your review.", "session_01YRgLpaRTVnYXaxeZYJJTSN"),
+        ("wait", "Done, all on main.", "session_01YRgLpakjsH54qFHYiQzAkR"),
+        ("wait", "Auto (the play mode) is live.", "session_01YRgLpZtB4rHHy4MhQmRa1z"),
+        ("wait", "The finished videos can be uploaded from For YouTube. New ones get the logo.", "session_01YRgLpcSxqqT53kBRfWFyoS"),
     ],
     "2x2": [
-        ("wait", "You said the films are good. Part 3 is recorded again before YouTube. #204 is live (1.12).", "session_01YRgLpYZnjrQcrnsq46TGTM"),
-        ("archived", "Finished and live: the simpler Step 2, Why it works, and shadow faces.", "session_01YRgLpaJou6McS2v9sMu1aD"),
-        ("archived", "Finished: #204 and #202 are live (2x2 1.13).", "session_01YRgLpZHZxWgRyiaSHQBLEf"),
-        ("wait", "Part 3 is ready.", "session_01YRgLpb7ZFx6AFHKFJbWVbv"),
+        ("wait", "You approved the logo in videos; only new videos get it.", "session_01YRgLpYL41LUCwm6tWg2kxS"),
+        ("archived", "Shut down. Nothing left off main.", "session_01YRgLpa9RLeJRpWogfQu63H"),
+        ("archived", "Shut down. App 1.25 is on main.", "session_01YRgLpYtNSNvyXTKt8f8o77"),
+        ("archived", "Shut down. The sample with the logo is made.", "session_01YRgLpb599fu6dsJbY1e8KT"),
     ],
     "Skewb": [
-        ("wait", "App 1.18 is live, for your review. Nothing in work.", "session_01YRgLpZ9CvD6g3WAb1CeT8E"),
-        ("closed", "The guide is live. Nothing in work.", ""),
-        ("archived", "Finished: app 1.17 is live.", "session_01YRgLpbnEgqFh9Bd6pHyEnE"),
-        ("archived", "No videos ordered yet.", "session_01YRgLpbXzRTWkqpMs2xYCZJ"),
+        ('archived', 'Shut down on your word. App 1.18 is live.', 'session_01YRgLpZB6mTfj5tTBQ2bAdR'),
+        ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpc6NLRQLES4evR1UsS'),
+        ('archived', 'Shut down. App 1.18 is live.', 'session_01YRgLpaPLzJA8oJnP1Nvu6v'),
+        ('archived', 'Shut down. No videos in work.', 'session_01YRgLpbneycAcbVbGgwa8XK'),
     ],
     "Polaris": [
-        ("wait", "#202 is live (Polaris 1.4).", "session_01YRgLpbJDDBeMnoNuHuqByo"),
-        ("archived", "Finished: your whole list of pictures is live, all drawn from the model; only the photo at the top stays. Figures 11, 12 and 21 are new too.", "session_01YRgLpcbtcFoS2jrk8Yjw8S", SITE + "guides/polaris-cube/"),
-        ("archived", "#202 is live (Polaris 1.4).", "session_01YRgLpZJhArAweRQQxstCnW", SITE + "apps/polaris-cube/"),
-        ("archived", "Finished: the three clips have an English voice, under Videos below. Opens again after you have listened.", "session_01YRgLpYX6XHwgNSZ9yLrKWf"),
+        ("archived", "Shut down. Nothing lost.", "session_01YRgLpZPa7NpfJAZRyzACmX"),
+        ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpYYz8FBnYUb6cQfpvK', SITE + "guides/polaris-cube/"),
+        ('archived', 'Shut down. App 1.7 is on main.', 'session_01YRgLpcjta4KCDRYGvagtxQ', SITE + "apps/polaris-cube/"),
+        ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpbXtUVKSBLpDTEqQFq'),
     ],
     "Bandaged 5x5": [
-        ("wait", "#202 is live (bandaged 2.21).", "session_01YRgLpZAnvAZuDv6nRs6hPr"),
-        ("archived", "The guide is live, with new parts for your review.", "session_01YRgLpZXKSLdtdiTm8LkeK8"),
-        ("archived", "#202 is live (bandaged 2.21).", "session_01YRgLpZYNCYjDJ754N94ixx", SITE + "apps/bandaged-5x5-step2/"),
-        ("closed", "Nothing in work.", ""),
+        ('archived', 'Shut down on your word. Nothing left off main.', 'session_01YRgLpbXHWcAQXVXRT1PA99'),
+        ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpczf5U72b8C7H5sMVn'),
+        ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpbjtHfPqDRygzhw31E', SITE + "apps/bandaged-5x5-step2/"),
+        ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpbe53QYohBF73eZrw3'),
     ],
     "Five Axis 5x5": [
         ("archived", "Finished: the whole guide is checked and live. Opens again after your try on the puzzle or your comments.", "session_01YRgLpYD3p1cuXv9QkuZpsX"),
@@ -67,16 +67,61 @@ ROWS = {
 }
 
 OTHERS = [
-    ("Manager", "work", "This is me. Brings your answers to the sessions, and their news to you.", "session_01YRgLpchH4D31L1PUdXnt6Z"),
-    ("SessionsWatcher", "work", "Restarts the manager and the QAs every two hours, and makes this page.", "session_01YRgLpZzjTiwQ5iiEzJzz8u"),
-    ("Home computer", "wait", "All 3x3 videos with your GAN are drawn, and the three Polaris clips have their voice. No order is waiting.", "session_01YRgLpYm78de65kZ4M4DSwV"),
-    ("Google (reserve)", "archived", "Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.", "session_01YRgLpaVqup5FTN9TLM6KXj"),
-    ("Shared code", "archived", "Finished: the pink outline is live in all five apps. Opens again for a new shared change.", "session_01YRgLpYLmA7DHmMTMGhkKq4"),
+    ('Manager', 'work', 'The manager. Restarted on a clear context. Write "next" in its chat for your queue.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
+    ('SessionsWatcher', 'wait', 'Makes this page. The two-hour restarts are off.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
+    ("Home computer", "wait", "Listening, its queue is empty. Done today: the logos in Drive (#214) and the Polaris cleanup (#120).", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
+    ("Shared code", "work", "Putting Auto (the play mode) into the other apps; publishing the Skewb app.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
+    ("Logo design", "wait", "The logo is on main; the shared code took it over.", "session_01YRgLpaikJQ89hTT9hrQvpy"),
+    ("Google Photos", "wait", "No Google Photos connector was found.", "session_01YRgLpYme8ednsZw5xwpSL8"),
+    ("Cache question", "archived", "Explained the cache in a file for you.", "session_01YRgLpbPRUkxCvQMaz6io7w"),
+    ("Usage report", "wait", "Made your usage report again.", "session_01YRgLpcXzT3zpL81sp6bzAr"),
+    ("Temporary session", "archived", "Shut down. The new public address is live.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("2x2 video", "29 December, 16:18.", "session_01YRgLpa4XATNxBpGPkfXERd"),
+    ("2x2 guide", "29 December.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
+    ("2x2 video", "29 December.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
+    ("2x2 QA", "29 December.", "session_01YRgLpccd1qN4YQWuea39Sm"),
+    ("2x2 app", "29 December.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
+    ("3x3 QA", "28 December.", "session_01YRgLpaLZ5JY2vf36JYYwTV"),
+    ("3x3 guide", "28 December.", "session_01YRgLpZtKzSRJWMhC5i5J6i"),
+    ("3x3 app", "28 December.", "session_01YRgLpazTrc6Bsb23fp3KLm"),
+    ("3x3 video", "28 December.", "session_01YRgLpbLJDpMkN8d74MmKMv"),
+    ("3x3 QA", "28 December, 23:53.", "session_01YRgLpYu7LSEYavN68BtMxB"),
+    ("2x2 QA", "28 December, 23:47.", "session_01YRgLpcCqXdAukM7HyJ5MYi"),
+    ("Temporary session", "28 December. The Google voice key.", "session_01YRgLpcGJP4ei8ypg5h9mKh"),
+    ("Polaris QA", "28 December.", "session_01YRgLpcaWm63WXW37P1Manj"),
+    ('3x3 QA', '28 December.', 'session_01YRgLpaH9g3vp1AxUxrEHSX'),
+    ('3x3 guide', '28 December.', 'session_01YRgLpZT2UrnBF4vGQwUu5m'),
+    ('3x3 app', '28 December.', 'session_01YRgLpaRdAB5mb1PoZBSozS'),
+    ('3x3 video', '28 December.', 'session_01YRgLpcvMc2ZnBwPukhRHoJ'),
+    ('2x2 QA', '28 December.', 'session_01YRgLpYZnjrQcrnsq46TGTM'),
+    ('2x2 guide', '28 December.', 'session_01YRgLpaJou6McS2v9sMu1aD'),
+    ('2x2 app', '28 December.', 'session_01YRgLpZHZxWgRyiaSHQBLEf'),
+    ('2x2 video', '28 December.', 'session_01YRgLpb7ZFx6AFHKFJbWVbv'),
+    ('Skewb QA', '28 December.', 'session_01YRgLpZ9CvD6g3WAb1CeT8E'),
+    ('Skewb app', '28 December.', 'session_01YRgLpbnEgqFh9Bd6pHyEnE'),
+    ('Skewb video', '28 December.', 'session_01YRgLpbXzRTWkqpMs2xYCZJ'),
+    ('Polaris QA', '28 December.', 'session_01YRgLpbJDDBeMnoNuHuqByo'),
+    ('Polaris guide', '28 December.', 'session_01YRgLpcbtcFoS2jrk8Yjw8S'),
+    ('Polaris app', '28 December.', 'session_01YRgLpZJhArAweRQQxstCnW'),
+    ('Polaris video', '28 December.', 'session_01YRgLpYX6XHwgNSZ9yLrKWf'),
+    ('Bandaged 5x5 QA', '28 December.', 'session_01YRgLpZAnvAZuDv6nRs6hPr'),
+    ('Bandaged 5x5 guide', '28 December.', 'session_01YRgLpZXKSLdtdiTm8LkeK8'),
+    ('Bandaged 5x5 app', '28 December.', 'session_01YRgLpZYNCYjDJ754N94ixx'),
+    ('SessionsWatcher', '28 December.', 'session_01YRgLpZzjTiwQ5iiEzJzz8u'),
+    ('Shared code', '28 December.', 'session_01YRgLpYLmA7DHmMTMGhkKq4'),
+    ('3x3 app', '28 December.', 'session_01YRgLpZRkpWCqRm7AmAK53W'),
+    ('Skewb QA', '28 December.', 'session_01YRgLpaF2SNKs7qugihXLdM'),
+    ('Cube manager', '28 December.', 'session_01YRgLpYteocvG2XwwBDo7s2'),
+    ('Bandaged 5x5 QA', '28 December.', 'session_01YRgLpZCtRarTLj4E2hFWV8'),
+    ('Bandaged 5x5 video', '28 December.', 'session_01YRgLpYSXBekb3igfgfLx6h'),
+    ('Bandaged 5x5 guide', '28 December.', 'session_01YRgLpaKgUQoPivq2JWpf7N'),
+    ('Bandaged 5x5 app', '28 December.', 'session_01YRgLpcMtFGd4R6J8vy4BnE'),
     ("Polaris QA", "28 December, 19:13.", "session_01YRgLpaYcrH1976jXCkcKZM"),
     ("Bandaged 5x5 QA", "28 December, 19:12.", "session_01YRgLpcxkjFjHWkx6hQALJp"),
     ("3x3 QA", "28 December, 19:11.", "session_01YRgLpbMJjM3gsep11STdRN"),
@@ -154,10 +199,20 @@ DO = {}
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
 BY = {}
 
+# Questions with buttons that stand open in a session's own chat (get_session: external_metadata.open_ask; its words:
+# list_events, the last WrapUp or AskUserQuestion). Boaz, 2026-12-28: "infra wait for my question ... it is not
+# reflected in the map". Session id: (who, the question). Its sticker is "Blocked by you" whatever else it does.
+ASKS = {}
+for sid, (who, question) in ASKS.items():
+    DO[sid] = (f"{who} asks you: {question}", "The buttons for your answer are in its chat.", [], "")
+    ROWS = {c: [("blocked", f"Blocked by your answer: {question}", *cell[2:]) if cell[2] == sid else cell for cell in cells] for c, cells in ROWS.items()}
+    OTHERS = [(o[0], "blocked", f"Blocked by your answer: {question}", *o[3:]) if o[3] == sid else o for o in OTHERS]
+
 # the newest version of every video (Boaz, 2026-12-27: "How I get a quick access to all videos?"): (cube, [(what, [(button, link)])]).
 # A link is https://... when it is public, else its name in links.json
 PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4 Second layer", "5 Yellow cross", "6 Yellow corners in place", "7 Turn the yellow corners")
 VIDEOS = [
+    ("For YouTube", [("The new videos", [("2x2 folder", "2x2 YouTube folder"), ("3x3 folder", "3x3 YouTube folder")])]),
     ("3x3", [("English, with your GAN", [(t, f"3x3 GAN {n}") for n, t in enumerate(PARTS)]),
              ("Old cube, Hebrew voice, to be corrected", [(t, f"3x3 Hebrew {n}") for n, t in enumerate(PARTS)])]),
     ("2x2", [("English", [(t, f"2x2 English {n}") for n, t in enumerate(("1 The story", "2 First layer", "3 Yellow corners in place", "4 Turn the yellow corners"), 1)])]),
@@ -166,10 +221,11 @@ VIDEOS = [
 ]
 
 TODO = [
+    ("Review and publish the new videos", "2x2: five videos with the Hebrew voice. 3x3: eight videos in English. The folders are under All videos.", ""),
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
-    ("Review the apps", "New versions: 3x3 1.23, 2x2 1.13, Polaris 1.4, Skewb 1.17, bandaged 2.21.", SITE + "apps/"),
-    ("Make a new Google secret", "At a computer, two minutes, free. Ask me for the line.", ""),
-    ("Your queue: one notification, four questions, one task, and two waiting for your answer", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpchH4D31L1PUdXnt6Z"),
+    ("Try Auto in the apps", "The new switch that plays the solution by itself, and the speed button.", SITE + "apps/"),
+    ("Review the apps", "New versions of all five apps are live.", SITE + "apps/"),
+    ("Your queue", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpchH4D31L1PUdXnt6Z"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27). Never assumed (Boaz, 2026-12-28: "It should check, not assuming"):
@@ -178,10 +234,15 @@ TODO = [
 MODEL = {sid: "Sonnet 5.6" for sid in ("session_01YRgLpchH4D31L1PUdXnt6Z", "session_01YRgLpbyTN3P1tJMoMyefgU", "session_01YRgLpZAnvAZuDv6nRs6hPr")}
 MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "session_01YRgLpZYNCYjDJ754N94ixx", "session_01YRgLpYLmA7DHmMTMGhkKq4",
                                       "session_01YRgLpYm78de65kZ4M4DSwV")}                              # read on 2026-12-28, 05:26 UTC
+MODEL["session_01YRgLpcNrnYz4zqYj4cdmkz"] = "Opus 5.6"                                # read on 2026-12-28, 20:03 UTC
 EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
 
+MODEL["session_01YRgLpcXzT3zpL81sp6bzAr"] = "Sonnet 5.6"                                 # read on 2026-12-29, 05:35 UTC
+MODEL["session_01YRgLpbPRUkxCvQMaz6io7w"] = "Sonnet 5.6"                                 # read on 2026-12-29, 07:42 UTC
+MODEL["session_01YRgLpaikJQ89hTT9hrQvpy"] = "Fable 5.2"                                  # read on 2026-12-29, 16:13 UTC
+MODEL["session_01YRgLpYme8ednsZw5xwpSL8"] = "Sonnet 5.6"                                 # read on 2026-12-29, 16:13 UTC
 READ = "07:26"                                            # when MODEL and EFFORT were read, Boaz's time
-READ_AT = {"session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
+READ_AT = {"session_01YRgLpaikJQ89hTT9hrQvpy": "18:13", "session_01YRgLpYme8ednsZw5xwpSL8": "18:13", "session_01YRgLpbPRUkxCvQMaz6io7w": "09:42", "session_01YRgLpcNrnYz4zqYj4cdmkz": "22:03", "session_01YRgLpcXzT3zpL81sp6bzAr": "07:35", "session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
 
 def levels():
     """session id: the level it wrote itself"""
@@ -300,6 +361,7 @@ db.collection('rows').orderBy('at', 'desc').limit(300).onSnapshot(snap => {
   for (const [sid, r] of newest) {
     const word = r.state === 'held' && r.by ? 'Blocked by ' + String(r.by) : words[r.state];
     for (const box of document.querySelectorAll('[data-sid="' + CSS.escape(sid) + '"]')) {
+      if ((box.classList.contains('s') ? box : box.querySelector('.tag'))?.classList.contains('blocked')) continue;
       if (box.classList.contains('s')) { box.className = 's ' + r.state; box.querySelector('span').textContent = word; box.removeAttribute('aria-label'); }
       else {
         const tag = box.querySelector('.tag'), p = box.querySelector('p');
@@ -323,6 +385,9 @@ def do_card(sid, links):
     title, how, names, say = DO[sid]
     missing = [n for n in names if n not in links]
     assert not missing, f"links.json lacks {missing}: they are in the manager's memory \"private links\""
+    if sid in ASKS:
+        return (f'<li class="do" id="do-{sid}"><h3>{e(title)}</h3><p>{e(how)}</p>'
+                f'<p class="gos"><a class="go" href="{CHAT}{sid}">Open the chat and answer</a></p></li>')
     watch = "".join(f'<a class="go" href="{e(links[n])}">{e(n)}</a>' for n in names)
     return (f'<li class="do" id="do-{sid}"><h3>{e(title)}</h3><p>{e(how)}</p><p class="gos">{watch}</p>'
             f'<p>Then write to the manager: {e(say)}</p><p class="gos"><a class="go" href="{CHAT}{OTHERS[0][3]}">Open the manager\'s chat</a></p></li>')
@@ -341,6 +406,7 @@ def usage_map(use):
 
 def page(links, use=None):
     blocked = [x[2] for r in ROWS.values() for x in r if x[0] == "blocked" and x[2] in DO]
+    blocked += [o[3] for o in OTHERS if o[1] == "blocked" and o[3] in DO]
     do = "".join(do_card(sid, links) for sid in blocked)
     every = [x[0] for r in ROWS.values() for x in r] + [o[1] for o in OTHERS]
     n = {s: every.count(s) for s in WORD}

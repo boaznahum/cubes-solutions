@@ -1,7 +1,7 @@
 // Is each issue of the cube app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
-// issues: also compares with GitHub: an open issue of the app without a test here, or "live-check" and not done (exit 1 for each).
-const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+// issues: also compares with GitHub: an open issue of the app without a test here, or live (../../shared/test/_live.cjs) and not done (exit 1 for each).
+const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
 const GUIDE = '**/guides/2x2/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
 const few = l => [...new Set(l)].slice(0, 4).join(' | ');
 /** Next, until the last page; look(p) on each. How many pages there were. */
@@ -39,7 +39,7 @@ const TESTS = {
   174: { says: 'photos', test: async ({ page }) => {
     // The reader's way, with drawn photos, all cases and Hebrew: photo_page.cjs. Realistic ones: photos.py. Here: the buttons are there, and a picture without a cube is not taken for one
     const p = await page(), there = await p.isVisible('#camera') && await p.locator('#files').count() === 1, one = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 400; const g = c.getContext('2d'); g.fillStyle = '#999'; g.fillRect(0, 0, 300, 400); return c.toDataURL().split(',')[1]; });
-    await p.setInputFiles('#files', [{ name: 'a.png', mimeType: 'image/png', buffer: Buffer.from(one, 'base64') }]); await p.waitForSelector('#thumbs button.bad', { timeout: 60000 }); await p.waitForTimeout(500);
+    await p.setInputFiles('#files', [{ name: 'a.png', mimeType: 'image/png', buffer: Buffer.from(one, 'base64') }]); await p.waitForSelector('#thumbs .bad', { timeout: 60000 }); await p.waitForTimeout(500);
     return [there && /corners/.test(await p.textContent('#problem')) && !p.errors.length, `the buttons are there: ${there}; a picture without a cube: "${await p.textContent('#problem')}"`];
   } },
   175: { says: 'the voice', test: async ({ page }) => {
@@ -84,8 +84,8 @@ const TESTS = {
     const wrong = [], names = await (await page()).evaluate(async () => (await (await fetch('cubes.json')).json()).map(c => c.name)), two = names.flatMap((n, i) => (/^Parity: two swapped corners/.test(n) ? [i] : [])); if (two.length !== 2) wrong.push(`${two.length} ready cubes with the name`);
     await Promise.all(two.flatMap(i => ['beginner', 'advanced'].flatMap(way => ['en', 'he'].map(async lang => {
       const p = await page('', { quick: true }); let seen = ''; if (lang === 'he') await p.click('#lang'); await ready(p, i); await p.click('#sound'); await p.click(`[data-way=${way}]`);
-      for (let k = 0; k < (way === 'advanced' ? 3 : 6); k++) { if (k > (way === 'advanced' ? 0 : 4)) await p.waitForFunction(() => /Repeat|שוב/.test(document.getElementById('pause').getAttribute('aria-label')), null, { timeout: 60000 }); /* a page says its sentences one after the other */ seen += ' ' + await p.textContent('#rolled'); await next(p); await p.waitForTimeout(150); } const word = lang === 'he' ? /קוראים פריטי/ : /called parity/, why = lang === 'he' ? /צלעות מתחלפות/ : /edges are swapped too/;
-      if (!word.test(seen)) wrong.push(`${lang}, ${way}, cube ${i + 1}: the word isn't seen`); if (why.test(seen) !== (way === 'beginner')) wrong.push(`${lang}, ${way}, cube ${i + 1}: the sentence about the 3x3`); wrong.push(...p.errors);
+      for (let k = 0; k < (way === 'advanced' ? 3 : 7); k++) { if (k > (way === 'advanced' ? 0 : 4)) await p.waitForFunction(() => /Repeat|שוב/.test(document.getElementById('pause').getAttribute('aria-label')), null, { timeout: 60000 }); /* a page says its sentences one after the other */ seen += ' ' + await p.textContent('#rolled'); await next(p); await p.waitForTimeout(150); } const word = lang === 'he' ? /קוראים פריטי/ : /called parity/, why = lang === 'he' ? /צלעות מתחלפות/ : /edges are swapped too/;
+      if (!word.test(seen)) wrong.push(`${lang}, ${way}, cube ${i + 1}: the word isn't seen`); if (why.test(seen) !== (way === 'beginner')) wrong.push(`${lang}, ${way}, cube ${i + 1}: the sentence about the 3x3`); const easy = lang === 'he' ? /לא צריך רצף חדש[^]*משתמשים גם בהמשך[^]*אין שום דבר חדש לזכור/ : /needs no new sequence[^]*same cycle next[^]*nothing new to memorize/; if (easy.test(seen) !== (way === 'beginner')) wrong.push(`${lang}, ${way}, cube ${i + 1}: why it is easy (#197)`); wrong.push(...p.errors);
     }))));
     const guide = await (await page()).evaluate(async () => (await (await fetch('../../guides/2x2/index.html')).text()).includes('called parity')); if (!guide) wrong.push('the word is not in the guide');
     return [!wrong.length, wrong.length ? few(wrong) : 'both ready cubes, both ways, English and Hebrew; the guide has it too'];
@@ -116,6 +116,44 @@ const TESTS = {
     for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); let f = s.cells.map(([id]) => real[id]); for (let k = 0; k <= n % 3; k++) f = [f[2], f[0], f[3], f[1]]; for (const [i, [id]] of s.cells.entries()) { await p.click(`#hand [data-key=colour${f[i]}]`); await p.click(`#hand .face [data-key=${id}]`); if (await p.locator('#hand .say.bad').count()) faults.push(await p.textContent('#hand .say')); } }
     await p.click('#hand [data-do=on]'); const right = await p.isVisible('#check') && await p.isEnabled('#yes'); return [right && !faults.length && !p.errors.length, `each side turned: ${faults.length} false faults, goes on to "Is this your cube?": ${right} ${p.errors.join()}`];
   } },
+  210: { says: 'on a small phone "Is this your cube?" fits on the screen', test: async ({ page }) => {
+    // His own six photos. The same page with a twisted corner, and "None of these": SIZE=320,568 node test/photo_page.cjs
+    const over = [];
+    for (const [width, height, lang] of [[320, 568, 'en'], [375, 547, 'he']]) {
+      const p = await page('', { look: { viewport: { width, height }, hasTouch: true } }); if (lang === 'he') await p.click('#lang');
+      await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => require('path').join(__dirname, `sets/plain-table/${k}.jpg`))); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.waitForTimeout(300);
+      over.push([`${width} x ${height}, ${lang}`, await p.evaluate(() => Math.max(0, document.documentElement.scrollHeight - innerHeight))]);
+    }
+    return [over.every(([, n]) => n < 2), over.map(([w, n]) => `${w}: ${n} pixels too long`).join('; ')];
+  } },
+  209: { says: 'each photo has a number and a trash, the texts name photos by number', test: async ({ page }) => {
+    // Two pictures without a cube; the reader's way with real faces, both of one face and a seventh photo: photo_page.cjs
+    const wrong = [], said = [];
+    for (const lang of ['en', 'he']) {
+      const p = await page('', { look: { viewport: { width: 320, height: 568 }, hasTouch: true } }); if (lang === 'he') await p.click('#lang');
+      const one = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 400; const g = c.getContext('2d'); g.fillStyle = '#999'; g.fillRect(0, 0, 300, 400); return c.toDataURL().split(',')[1]; }), file = name => ({ name, mimeType: 'image/png', buffer: Buffer.from(one, 'base64') });
+      const see = async (numbers, text) => { await p.waitForFunction(n => [...document.querySelectorAll('#thumbs b')].map(b => b.textContent).join('') === n && !document.getElementById('problem').classList.contains('busy'), numbers, { timeout: 60000 }); const t = await p.textContent('#problem'); said.push(t); if (!text.test(t) || /\bred\b|אדומ/.test(t)) wrong.push(`photos ${numbers}: "${t}"`); };
+      await p.setInputFiles('#files', [file('a.png'), file('b.png')]); await see('12', /photos 1 and 2 |תמונות 1 ו-2 /);
+      if (await p.locator('#thumbs .link').evaluateAll(l => l.length !== 2 || l.some(b => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }))) wrong.push('a trash is missing or too small');
+      await p.locator('#thumbs .link').first().click(); if (!await p.isVisible('#photos')) wrong.push('the trash opens a page'); await see('2', /photo 2 |תמונה 2 /);
+      await p.setInputFiles('#files', [file('c.png')]); await see('12', /1 (and|ו-)/); wrong.push(...p.errors);
+    }
+    return [!wrong.length, wrong.length ? few(wrong) : few(said)];
+  } },
+  211: { says: 'Auto plays the solution to the end', test: async ({ page }) => {
+    // One tap, and it runs to the solved cube without Next; Pause holds it, a second tap goes back to Next. All the rest: auto.cjs
+    const p = await page('', { quick: true }), at = async () => (await state(p)).at, on = () => p.getAttribute('#auto', 'aria-pressed'); await ready(p, 5); await p.click('#sound'); await p.evaluate(async () => { const { PACE } = await import(new URL('src/pace.js', location.href.split(/[?#]/)[0]).href); Object.assign(PACE, { sentence: 60, letter: 0, shortest: 60, nextPage: 60, autoBreak: 200, autoTurn: 50 }); });
+    const seen = await p.locator('#auto').isVisible(); await p.click('#auto'); await p.waitForFunction(() => JSON.parse(localStorage.getItem('2x2')).at > 3, null, { timeout: 60000 }); await p.click('#pause'); const a = await at(); await p.waitForTimeout(1500); const held = await at() === a && await on() === 'true'; await p.click('#pause');
+    await p.waitForFunction(n => JSON.parse(localStorage.getItem('2x2')).at > n, a, { timeout: 60000 }); await p.click('#auto'); await p.waitForFunction(() => /Repeat/.test(document.getElementById('pause').getAttribute('aria-label')), null, { timeout: 60000 }); await p.waitForTimeout(800); const b = await at(); await p.waitForTimeout(1200); const waits = await at() === b && await on() === 'false';
+    await p.click('#auto'); const end = await p.waitForFunction(() => document.getElementById('title').textContent === 'Solved!' && document.getElementById('auto').disabled, null, { timeout: 200000 }).then(() => true, () => false);
+    return [seen && held && waits && end && !p.errors.length, `the switch is there: ${seen}; Pause holds it: ${held}; off: it waits for Next: ${waits}; to the solved cube: ${end} ${p.errors.join()}`];
+  } },
+  212: { says: 'the speed, also with the voice', test: async ({ page }) => {
+    // One button, there with the voice and without it, and the recorded voice follows. All the rest: auto.cjs
+    const p = await page(); await ready(p, 5); const now = () => p.getAttribute('#speed', 'data-now'), l = [await p.locator('#speed').isVisible() && await now()]; for (let k = 0; k < 3; k++) { await p.click('#speed'); l.push(await now()); }
+    await p.evaluate(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.media = this; return play.call(this); }; }); await p.click('#speed'); await p.click('#pause'); await p.click('#pause'); await p.waitForFunction(() => window.media, null, { timeout: 30000 }); await p.waitForTimeout(300); const rate = await p.evaluate(() => window.media.playbackRate);
+    await p.click('#sound'); l.push(await now()); return [l.join() === 'normal,fast,slow,normal,fast' && rate === 1.25, `with the voice, tap by tap, then without it: ${l.join(', ')}; the voice at Fast: ${rate} times`];
+  } },
   204: { says: '"My cubes": Back at the top', test: async ({ page }) => {
     // Twelve cubes with a name, so the list is longer than the screen; the smallest phone too, both languages, and the empty list
     const wrong = [];
@@ -140,6 +178,7 @@ const TESTS = {
     const [en, he] = await Promise.all([seen(false), seen(true)]), good = !old.length && en[0] > 1 && en[1] === 1 && he[0] > 1 && he[1] === 1 && !en[2] && !he[2]; return [good, `English: ${en[0]} flashes, then it stands: ${en[1] === 1}; Hebrew: ${he[0]}, ${he[1] === 1}; sentences that end in the colour: ${old.length}`];
   } },
 };
+Object.assign(TESTS, require('../../shared/test/_common.cjs')('2x2'));
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
@@ -148,7 +187,7 @@ TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Obje
   const numbers = Object.keys(TESTS).filter(n => !only.length || only.includes(n)).sort((a, b) => (a === '166') - (b === '166') || a - b), run = async n => { let r; try { r = await TESTS[n].test({ page, site, done }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); };
   await Promise.all(numbers.filter(n => n !== '166' && n !== '202').map(run)); if (numbers.includes('202')) await run('202');      /* #202 alone: beside all the others there is a picture only every second or so, too few to see a flash */ if (numbers.includes('166')) { if (only.length) console.log('#166 needs all the others'); else await run('166'); }
   if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=2x2-app&per_page=100'], { encoding: 'utf8' }))) {
-    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (i.labels.some(l => l.name === 'live-check') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live-check and not done`); }
+    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (live(i.labels.map(l => l.name), '2x2') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live and not done`); }
   }
   await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

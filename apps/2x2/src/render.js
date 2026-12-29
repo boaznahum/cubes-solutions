@@ -3,6 +3,7 @@
 // One hidden canvas draws for every cube on the page: a phone allows only a few WebGL canvases.
 import { PLACE, PLACES, SPIN, squares } from './cube.js';
 import { LOOK } from './look.js';
+import { Canvas, ONE, linear, only, rgb, rotation } from '../../shared/gl.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
 const { round: R, gap: GAP, outer_edge: EDGE, inner_edge: INNER, cap: CAP, screw: SCREW, colours: C } = LOOK;
@@ -10,8 +11,7 @@ const PLASTIC = { Y: C.yellow, W: C.white, B: C.blue, G: C.green, R: C.red, O: C
 const MARK = { orange: PINK, cyan: '#00c3f5', line: '#1b1b19', edge: RIM_WHITE };
 const THICK = .12, RIM = .009;                                                      // a floating face; the fine line round everything, so that white shows on a white page
 export const C30 = Math.cos(Math.PI / 6), HALF = 1, OUT = 2.75 * HALF / 1.5;              // half the cube; the hidden faces float this far out: as far as at the 3x3, seen from the size of the cube
-const linear = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
-const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, ...MARK }).map(([k, v]) => [k, linear(v)]));
+const LIN = Object.fromEntries(Object.entries({ ...PLASTIC, ...MARK }).map(([k, v]) => [k, linear(rgb(v))]));
 
 const VERTEX = `#version 300 es
 in vec3 at, normal; uniform mat3 turn, spin; uniform vec3 place; uniform float grow; uniform vec4 view; out vec3 N, P, L, M;
@@ -89,28 +89,14 @@ const TOP = 1 - SCREW.depth, MESH = {
 };
 /** The matrix (column by column) that turns z to this direction. */
 const facing = n => { const u = n[1] ? [1, 0, 0] : [0, 1, 0], v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]]; return [...u, ...v, ...n]; };
-const ONE = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-function rotation(axis, angle) { const m = [...ONE], i = (axis + 1) % 3, j = (axis + 2) % 3, c = Math.cos(angle), s = Math.sin(angle); m[i * 3 + i] = c; m[i * 3 + j] = s; m[j * 3 + i] = -s; m[j * 3 + j] = c; return m; }
 
-let shared = null;
 const NET = {}, BLACK = Array(9).fill(0);                                           // the nets stay when the phone takes the picture away
-class Scene {
+class Scene extends Canvas {
   constructor() {
-    this.el = document.createElement('canvas');
-    this.el.addEventListener('webglcontextlost', () => document.dispatchEvent(new Event('picturelost')));
-    const g = this.g = this.el.getContext('webgl2', { antialias: true, alpha: true, preserveDrawingBuffer: true });
-    if (!g) throw new Error("This browser can't draw the cube (no WebGL).");
-    const p = g.createProgram();
-    for (const [t, s] of [[g.VERTEX_SHADER, VERTEX], [g.FRAGMENT_SHADER, PIXEL]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(x)); g.attachShader(p, x); }
-    g.linkProgram(p); g.useProgram(p);
-    this.u = Object.fromEntries(['turn', 'spin', 'place', 'grow', 'view', 'sides', 'colour', 'kind'].map(n => [n, g.getUniformLocation(p, n)]));
-    this.mesh = {};
-    for (const [n, make] of Object.entries(MESH)) {
-      const v = NET[n] ??= new Float32Array(make()), a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, v, g.STATIC_DRAW);
-      for (const [k, at] of [['at', 0], ['normal', 12]]) { const l = g.getAttribLocation(p, k); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 3, g.FLOAT, false, 24, at); }
-      this.mesh[n] = [a, v.length / 6];
-    }
-    g.enable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+    super('the cube');
+    this.u = this.program(VERTEX, PIXEL, ['turn', 'spin', 'place', 'grow', 'view', 'sides', 'colour', 'kind']); this.g.useProgram(this.u.p);
+    this.mesh = Object.fromEntries(Object.entries(MESH).map(([n, make]) => [n, this.net(this.u.p, NET[n] ??= new Float32Array(make()))]));
+    this.solid();
   }
   /** sides: the colours of the three sides of a piece; plain: a colour without light. While `rim` is on, everything is drawn a little bigger in the colour of the rim, behind all that follows. */
   put(mesh, colour, { place = [0, 0, 0], spin = ONE, turn = ONE, sides = null, gaps = false, alpha = 1, plain = false } = {}) {
@@ -126,17 +112,11 @@ class Scene {
   }
   /** s: pixels for one unit; [ox, oy]: where the middle of the cube is. */
   start(w, h, s, ox, oy) {
-    const { g } = this; this.s = s; this.rim = 0;
-    if (this.el.width < w || this.el.height < h) { this.el.width = Math.max(w, this.el.width); this.el.height = Math.max(h, this.el.height); }
-    g.viewport(0, this.el.height - h, w, h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-    g.uniform4f(this.u.view, 2 * s / w, 2 * s / h, 2 * ox / w - 1, 1 - 2 * oy / h);
+    const { g } = this, view = this.wipe(w, h, s, ox, oy); this.s = s; this.rim = 0;
+    g.uniform4f(this.u.view, ...view);
   }
 }
-/** One for the whole page. A phone may take it away while the page is in the background: then a new one (Boaz, issue 100). Null: there is none now, ask again later. A browser that never had one: an error. */
-export function scene() {
-  if (shared && !shared.g.isContextLost()) return shared;
-  try { return shared = new Scene(); } catch (e) { if (!shared) throw e; return null; }
-}
+export const scene = only(() => new Scene());
 
 /** The piece from 0 to 1 is mirrored to its place; for a square, z of the net is the way that it looks. */
 const mirrored = id => { const n = SPIN[id], k = n.findIndex(Boolean), m = Array(9).fill(0); [(k + 1) % 3, (k + 2) % 3, k].forEach((axis, i) => { m[i * 3 + axis] = Math.sign(PLACE[id][axis]); }); return m; };

@@ -12,18 +12,31 @@
 - **No message to the manager for the page.** Write to the manager (background queue, below) only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
 - "Blocked by you", "archived", "closed", a new session and the queue stay with the manager.
 
+**One inbox for all sessions** (Boaz, 2026-12-29: "a generic protocol between all sessions"). It replaces "`send_message`; refused: the inbox" everywhere.
+
+1. **Every message goes through the git inbox:** `bash tools/talk.sh send ID ME TO < message.md`. `TO` is the name in the talk (`qa`, `app`, `guide`, `video`): only that one is woken. Without `TO`, all of the talk.
+2. It prints the message's number, `message ID:ME:N`. A reply names the number it answers. A number you have handled already: nothing to do.
+3. **Listen always,** in the background: `bash tools/role.sh listen`. It ends with a message, or after 55 minutes (the cache lasts an hour, so that wake is cheap). Woken: **first start it again, then handle what came.**
+4. **`send_message` only for something urgent** (a shut-down, with `priority: "now"`, because it interrupts a running turn). First write to the inbox, then send one line: `inbox: message ID:ME:N`. Refused: nothing more to do, the inbox delivers.
+5. No step for 75 minutes: the listener is gone. `bash tools/role.sh silent` names such sessions; the QA looks at its team, the manager at all.
+6. The manager is not part of this: it has its background queue, below.
+
 **Nobody messages the manager: write in its background queue** (Boaz, 2026-12-28: the manager wakes at most once in T minutes)
 
 - In place of `send_message` to the manager, for everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
 - The manager reads it at its next wake, at most T minutes after its last one (`tools/manager/period`, on `main`; Boaz changes it). Boaz typing in the manager's chat wakes it at once.
 - **Handle at once** (Boaz, 2026-12-28): `bash tools/manager/wake.sh add YOUR-ROLE --now < message.md` wakes the manager within a minute. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent; all else waits for the period.
-- Never `send_message` to the manager, also not for something urgent (that is `--now`). Only the SessionsWatcher's restart message goes to it directly. A hook refuses it (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
+- **Boaz typed it in your chat: tell the manager at once, yourself** (Boaz, 2026-12-29), Guide, App and Video too, not through the QA: `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`. It wakes the manager within a minute.
+  - When: the manager has something to do or to know because of it: "tell the manager", work for another cube or session, a "good" or a decision, a changed order. Not for work that is only yours.
+  - What: his words exactly, in quotes, then one line: what you do, and what the manager should do. A worker also tells its QA in the inbox.
+  - Only for words he typed to you. Your own news about it later ("done", "live") goes without `--boaz`.
+- Never `send_message` to the manager, also not for something urgent (that is `--now`). The SessionsWatcher too: its clear request goes to the background queue. A hook refuses it (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
 
-**The SessionsWatcher restarts the manager and the QAs every two hours** (Boaz, 2026-12-28; it takes the place of asking for `/clear`)
+## A clear request (Boaz, 2026-12-29: no restarts any more; a session gets ready and Boaz types `/clear`)
 
-- A session of its own, "SessionsWatcher" (role `sessions-watcher`, Sonnet, medium; skill `sessions-watcher`). A script looks every half hour; the session wakes only when somebody is due.
-- Its message "you are restarted now" is top priority: keep everything, `role.sh down`, stop. It archives you and starts a new session in your role.
-- It never ends a session that isn't ready, waits for a permission, or where Boaz typed in the last 15 minutes.
+- A talk message "Clear request for ROLE" (the manager gets it in its background queue): finish or note the step you are in, commit, then `bash tools/role.sh clear-ready < memory.md` and stop. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
+- `clear-ready` saves and tells the manager. The manager puts its line under "Clear requests" in `QUESTIONS.md`; Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. The line goes out when the queue says "CLEARED".
+- The SessionsWatcher asks the manager and the QAs when 120 minutes have passed since their last clear. Boaz may ask it for any session.
 - **The page "Cube sessions" is made by the SessionsWatcher,** not by the manager. The manager may edit `TODO`, `DO` and `VIDEOS` in `sessions_page.py` and push; it doesn't publish.
 
 **Model and effort** (replaces "the manager should be high")
@@ -45,3 +58,9 @@
 9. A message that needs no answer gets none.
 
 **Stay with main** (Boaz, 2026-12-28): `tools/pull-main.sh` runs by itself at every start and before each message. It says so when rules changed, or when you must commit and merge yourself.
+
+**You have Google Drive: use it yourself, at once** (Boaz, 2026-12-28: "you have connector to gdrive why i need to repeat it every session?")
+
+- The tools `mcp__Google_Drive__*`; not in your list: load them with `ToolSearch`, query "Google Drive". Never say that you can't see Drive, and never ask Boaz what is in it.
+- **He says something about a file there: open that file and read what is inside,** before you answer. The name, git or what another session wrote is not enough.
+- You can search, read, download (at most 10 MB) and put new files there (up to about 7 MB). A file that the connection didn't make it can't change, move or delete: that, and big files, go to the hardware session.

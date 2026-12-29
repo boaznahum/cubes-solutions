@@ -1,5 +1,14 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.33', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.32', 'The new logo', 'הלוגו החדש'],
+  ['1.31', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.30', 'Auto, and speed for the voice', 'אוטומטי, ומהירות גם לקול'],
+  ['1.29', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.28', 'If the voice hangs, Next works', 'הקול נתקע? אפשר להמשיך'],
+  ['1.27', 'Photos: a number and a trash', 'לכל תמונה מספר ופח'],
+  ['1.26', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.25', 'New email: write to me', 'מייל חדש: כתבו לי'],
   ['1.24', 'Small repairs', 'תיקונים קטנים'],
   ['1.23', 'The named outline flashes', 'המסגרת מהבהבת כשמדברים עליה'],
   ['1.22', 'My cubes: Back is at the top', 'הקוביות שלי: "חזרה" למעלה'],

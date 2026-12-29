@@ -28,6 +28,31 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 - The sessions of a cube, and two sessions that talk: [`rules/sessions.md`](rules/sessions.md).
 - To save the weekly limit: [`rules/all-roles.md`](rules/all-roles.md).
 
+### The public address (Boaz, 2026-12-28)
+
+**Boaz's public address is written by hand in one place only: `EMAIL` in [`tools/contact.py`](tools/contact.py).** No other address of his goes on a page, a sheet, an app, a video or a description, and no document types it. To change it, or the words: edit that file, then `python3 tools/contact.py --write`, which rewrites every copy (the pages, the style of a printed page, the apps' menu, the README, the stored video descriptions). `python3 tools/contact.py` says what is wrong. The video tools read it from the file. An app whose menu changed gets a new version, and published YouTube descriptions are Boaz's to change.
+
+The message asks for comments, fixes and suggestions for improvements. Where it is:
+
+- **Every page and sub-page:** right after its first lines (`<p class="lead">`), and the contact line at the end. Hebrew text gets the Hebrew sentence.
+- **Cheat sheets:** one short line at the end on the screen; on paper the address is in the bottom margin, beside "Page N of M", so it takes no room.
+- **The lists** of guides and of apps: "Is your puzzle not here? Write to me". The list of apps also says that they are safe, in the words of the apps' first screen.
+- **Each app's "About"** (`apps/shared/menu.js`).
+- **Every video description**, English and Hebrew (what else is in it: section 8, "The description").
+- **New videos:** the address small and pale in the bottom right corner (`contact.on_video`), under the subtitles. No finished video is drawn again for it.
+
+### The logo (Boaz, 2026-12-29, #214)
+
+One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/README.md)): **the one Boaz chose, "C4": the B of photos of his cubes, with his shelf of cubes behind it** (`logo-*.png`). In apps, documents, videos and thumbnails it is a small, modest circle at the top left (Boaz: "צנוע place top left and make it circle"): `logo-round*.png`. **Never the B in plain colours or the letter alone** (Boaz, 2026-12-29: "this not my logo"), even where it is small. Sizes: app and guide page 28 px (`logo-round-96.png`, small and sharp), black-and-white sheet 30 px (`logo-round-gray-96.png`), video 88 of 1280 px (Boaz, 29 December: twice the first size; it must hide nothing), thumbnail 76 of 1280 px.
+
+- **On a guide page** it is first in the top line, before "← All puzzles": `<div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">...`. **On both cheat sheets** beside the title, because the top line isn't printed: `<div class="title"><img class="logo" src="../assets/logo/logo-round-96.png" width="30" height="30" alt=""><h1>...</h1></div>`, on the black-and-white one `logo-round-gray-96.png`. `style.css` does the rest (6 mm on paper). Look at it: `tools/logo/look.cjs`.
+- **A tap on it shows it big** (Boaz, 2026-12-29: "in doc can it be tappable", then "Yes"): every page with the logo has `<script src="../assets/logo.js" defer></script>` after `zoom.js`, the black-and-white sheet too (in its generator). Test: `tools/cube-infra/logo_tap.cjs`, where a new guide gets its line.
+- Profile picture (Boaz sets it): `google-profile-logo.png`.
+- The name beside the logo is **"Boaz Cubes"** (Boaz, 29 December), not "Cube Solutions". The pictures `*-wide*.png` have it (Boaz saw them: "Yes").
+- **New videos and thumbnails** get it by themselves (`tools/logo_on.py`: size and place for every guide; the 2x2, 3x3 and bandaged 5x5 use it, a new guide's `make.py` and `thumb.py` too). `tools/thumb_he.py` gives the Hebrew thumbnail the logo only if the English one has it.
+- The browser tab keeps `guides/assets/favicon.svg`.
+- A finished video is made again only after Boaz's yes.
+
 ## 2. The story
 
 Before any step in detail, write the story of the whole solution, and put it on the page:
@@ -52,7 +77,7 @@ From top to bottom:
 
 1. Crumb line, with the "Cheat sheet" and "B&W cheat" buttons.
 2. Title, and right under it the credit: every video, web page, book or person the guide is built on, by name (never "the PDF"), with a link. A Sources section at the end can add detail but doesn't replace it.
-3. A few lines: what this puzzle is. A photo with its background removed.
+3. A few lines: what this puzzle is, and under them the line that asks for comments ("The public address", section 1). A photo with its background removed.
 4. The contents box, with every section and sub-section.
 5. The cheat sheet section.
 6. The notation, then the story, then the steps.
@@ -83,7 +108,7 @@ The words:
 
 - Contents: `<nav class="toc-box" id="contents">` with `<h2 id="contents-title">Contents</h2>` and `<ol class="toc">`; sub-sections in a nested `<ol>`. Every `<h2>` and `<h3>` has an `id`. Update it with every section added, renamed or removed.
 - Back link: `<p class="back"><a href="#contents">↑ Contents</a></p>` at the end of every section and sub-section, and more inside long ones. `tools/contents-links.js` measures the 2 screens. Put an extra one at a natural break: before a heading, before "How:" or a sequence, or between rows of a picture grid (close the `<div class="grid2">`, open a new one, two pictures per row). Never between a picture and its player, nor within a third of a screen of another link. Only one item that is itself taller than 2 screens may leave a bigger gap.
-- Contact line, last in `<main>`, on the menu too: `<footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>`
+- Contact line, last in `<main>`, on the menu too: `<footer class="contact">Questions or corrections: <a href="mailto:EMAIL">EMAIL</a></footer>` (`python3 tools/contact.py --write` puts it there, with the address)
 - Plain HTML with `guides/assets/style.css`: no build step, no scripts from other sites. Our own are fine (`assets/player.js`, `assets/zoom.js`, and `anim.js`, which `figures.py` writes; never edit it by hand). The page must make sense without them: every animation has a still picture beside it, and players don't print. Print styles and "Page N of M" come from `style.css`.
 - In `<head>`: `<meta name="description">` and an absolute `<link rel="canonical">`. Every page, sub-pages and sheets too, is in `sitemap.xml`; change it when a page is renamed or removed. Never delete `googlec6abcc18119706a3.html` (Google's ownership check).
 
@@ -191,6 +216,7 @@ Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12
 
 - A file's name starts with its video's: `1 The story.mp4`, `1 The story, English title, description, tags.txt`, `..., English subtitles.srt`, `..., Hebrew title, description, tags.txt`, `..., Hebrew subtitles.ytt`, `..., Hebrew voice.m4a`, `..., thumbnail.png`, `..., Hebrew thumbnail.png`.
 - One version of each file. A new one replaces the old one; no "(new)" or "(1)" in a name. Not final yet: it goes in Temp.
+- **Boaz approves a film: its files leave Temp the same day,** into `<cube>/For YouTube/<video>/`, moved, not copied, before Boaz is told that it is ready to publish (Boaz, 2026-12-28). A folder "..., for YouTube when Boaz says so" inside Temp is not the place. The Drive connection can't move these files: the session on Boaz's computer does. The QA checks where they are.
 - `python tools/drive_videos.py` (on Boaz's computer) says what is missing; with `restore` it brings the videos back to a new folder. Run it after every change in Drive. A new cube is added to its list.
 
 | File | How many |
@@ -204,7 +230,18 @@ Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12
 | Thumbnail, Hebrew (Boaz, 2026-12-24) | one per video |
 | Hebrew voice, `.m4a` | one per video |
 
-- Five parts = five text files. When they are joined into one video, their texts are joined into one file too.
+**The description** (Boaz, 2026-12-28: every one has the line to all guides and applications). Written by the cube's `youtube.py`, never by hand; the same in English and Hebrew, in this order:
+
+1. One or two sentences: what this video shows.
+2. The links of this cube: the written guide, the cheat sheet, the app if there is one, and for a step video its place in the guide.
+3. **"All guides and applications: "** and the address of the list of guides. In every description, of every cube. Typed in one place: `ALL` and `ALL_HE` in `tools/contact.py`.
+4. The line that asks for comments, with the public address: `LINE` and `LINE_HE` there. `contact.DESCRIPTION` holds 3 and 4 together.
+5. The chapters: the first at 0:00, at least three, each 10 seconds or longer.
+6. The other videos of the series, then the hashtags.
+
+At most 5000 characters, the title 100, and no `<` or `>`.
+
+- Five parts = five text files in each language, and one more for the full video, with the parts as its chapters.
 - Tags: commas between them, no `#`, at most 500 characters for both languages together.
 - The Drive connection takes files up to about 7 MB, so the videos are copied there on Boaz's Windows computer (by Boaz, or by the session that works there: `tools/local-machine-remote-control/STATE.md`).
 - When a step changes, the full video changes too: join it again, and make its subtitles and chapter times again, in both languages.
@@ -231,11 +268,13 @@ Checks before every push:
 cd guides/<puzzle> && python3 model.py
 python3 tools/guide-check.py
 python3 tools/guide-rules-check.py <puzzle>
+python3 tools/contact.py                         # the public address and its message, everywhere
 export NODE_PATH=$(npm root -g)
 node tools/contents-links.js
 node tools/cheat-sheet-fit.js
 node apps/bandaged-5x5-step2/test/page.mjs      # after a change of the bandaged 5x5's or the beginner 3x3's page: its app reads both
 python3 tools/app-version-check.py              # an app that changed has a higher version number (git fetch origin main first)
+node tools/app-versions-test.cjs                # after a change of a list of apps or of the box "open the app": it shows the app's version
 ```
 
 Then ask: preview or push? (Not for a fix: push it.) For an app say its version in the question, "Push 3x3 app 1.4?", and give each push a new one (Boaz, 2026-12-26; `apps/HOW-TO-MAKE-AN-APP.md`, section 8). After a push, look at the live page.

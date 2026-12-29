@@ -7,20 +7,22 @@
 <meta name="description" content="Solve a 3x3 Rubik's-type cube layer by layer, in six steps, with pictures for every case. The method of the cubesolve beginner solver.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=1229d">
+<script defer src="../../apps/shared/app-versions.js"></script>
 </head>
 <body>
 <main class="whole-moves">
-  <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
+  <div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>3x3 Cube: Beginner's Method (Layer by Layer)</h1>
   <p class="credit"><strong>Sources.</strong> The method is the one in the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a> (its beginner layer-by-layer solver), with simpler moves for the white cross. Notation as in cubesolve's credits: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</p>
   <p class="lead">Six steps, layer by layer. The first two build the white layer with white on top. Then you turn the cube over and do the rest with yellow on top. Each case has a picture: before on the left, after on the right.</p>
+  <p class="ask">Comments, fixes or ideas to make this better? Write to me: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/steps-wide.svg?v=1227a"><img src="img/steps.svg?v=1227a" alt="Five cubes, one per goal: 1 a white cross on top; 2 the whole white layer; 3 the cube turned over, the bottom two layers done; 4 a yellow cross on top; 5 and 6 the yellow corners: solved"></picture>
     <figcaption>The goals. Grey pieces don't matter yet.</figcaption>
   </figure>
 
-  <p id="app" class="note"><strong><a href="../../apps/beginner-3x3/">Your own cube, step by step: open the app</a></strong><br>Add six photos of your cube, or choose a ready one. The app follows the six steps below, one move at a time, with voice and pictures. The photos stay on your phone.</p>
+  <p id="app" class="note"><strong><a href="../../apps/beginner-3x3/">Your own cube, step by step: open the app</a></strong> <small class="app-version" data-app="beginner-3x3"></small><br>Add six photos of your cube, or choose a ready one. The app follows the six steps below, one move at a time, with voice and pictures. The photos stay on your phone.</p>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
@@ -136,7 +138,7 @@
       <img src="img/cross-top-1.svg?v=1228a" alt="The white-blue edge on top at the back, white up. After U R' U' it is at the front right with white in front">
       <img src="img/cross-top-2.svg?v=1227a" alt="The white-blue edge on top at the front, in its place but flipped: blue on top, white in front. After U' R' U F' it is right">
     </div>
-    <figcaption>Left: from the back to the front right, then <code>U' R U</code>. Right: in its place but flipped.</figcaption>
+    <figcaption>Wrong place: from the back to the front right, then <code>U' R U</code>. In place but flipped: down, and in again.</figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -311,21 +313,22 @@
     <figcaption><code>(R' D' R D) ×2</code> means <code>R' D' R D R' D' R D</code>. It turns only the front right corner of the top layer.</figcaption>
   </figure>
   <figure>
-    <img src="img/twist-mess.svg?v=1227b" alt="A cube after one (R' D' R D) x2: the top layer is fine but some pieces in the second and bottom layers are out of place, outlined">
+    <img src="img/twist-mess.svg?v=1228a" alt="Between two corners: the front right corner shows yellow on top, the front left one still has yellow in front, and some pieces in the second and bottom layers are out of place, outlined">
     <figcaption>Between corners, the bottom two layers look broken. That's expected: keep going. They come back after the last corner.</figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sources">Sources</h2>
   <ul>
-    <li>The method, step by step and case by case, is the cubesolve beginner solver: <a href="https://github.com/boaznahum/cubesolve">github.com/boaznahum/cubesolve</a>, files <code>src/<wbr>cube/<wbr>domain/<wbr>solver/<wbr>_3x3/<wbr>shared/<wbr>L1Cross.py</code> and <code>src/<wbr>cube/<wbr>domain/<wbr>solver/<wbr>_3x3/<wbr>beginner/<wbr></code>.</li>
+    <li>The method, step by step and case by case, is the cubesolve beginner solver: <a href="https://github.com/boaznahum/cubesolve">github.com/<wbr>boaznahum/<wbr>cubesolve</a>, files <code>src/<wbr>cube/<wbr>domain/<wbr>solver/<wbr>_3x3/<wbr>shared/<wbr>L1Cross.py</code> and <code>src/<wbr>cube/<wbr>domain/<wbr>solver/<wbr>_3x3/<wbr>beginner/<wbr></code>.</li>
     <li>Notation, as credited in cubesolve's README: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</li>
     <li>Colours as in cubesolve: yellow opposite white, blue opposite green, red opposite orange.</li>
     <li>For a cube with no centres, see the <a href="../void-cube/">Void Cube</a> page: same method, plus one parity fix.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>
+  <footer class="contact">Questions or corrections: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></footer>
 </main>
-<script src="../assets/zoom.js" defer></script>
+<script src="../assets/zoom.js?v=1229" defer></script>
+<script src="../assets/logo.js" defer></script>
 </body>
 </html>

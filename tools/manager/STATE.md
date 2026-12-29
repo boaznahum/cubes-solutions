@@ -22,7 +22,8 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 ## How to talk with Boaz
 
 - English, short, the answer first, times as 07:00 and 23:00, **one thing at a time**. They/them. When Boaz is discussing: a short answer, no action.
-- **Everything goes in the queue** until Boaz says "next". What Boaz asks or orders in the chat is answered at once, and only that. The last lines of every message: `🔴 **3 notifications, 4 questions, 1 task**` (only the kinds that aren't empty), then the link to "Cube sessions".
+- **Everything goes in the queue** until Boaz says "next". What Boaz asks or orders in the chat is answered at once, and only that. The last lines of every message: what `python3 tools/manager/queue_line.py` prints ("Blocks others" first, then pending), then the link to "Cube sessions".
+- **A team says it is finished or is idle: look at the open issues of its cube first.** What doesn't wait for Boaz goes to its QA at once (Boaz, 2026-12-28, after the 2x2 sat idle with #210 open: "but why i need to remind you ?").
 - Something woke me and Boaz wrote nothing: "Nothing to do now.", the queue line, the link. No news.
 - Whatever waits for Boaz comes with its link or picture and the words to write. Links clickable at the bottom, each time anew; no GitHub links; lines to paste in a code box. A question begins with "**[Skewb app]** ...".
 - Never ask Boaz to listen to Hebrew, to delete archived sessions, or to look at a picture that only a QA needs. Photos and documents from Boaz: pass them on, don't study them (`tools/manager/photos.py`).
@@ -33,21 +34,40 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
-## Where things stand, 2026-12-28, 19:05 UTC
+## Now, 29 December, 16:45 UTC (newest)
 
-**Teams opened again,** 19:12 UTC, on Boaz's word ("start all tree", typed in the SessionsWatcher chat): the QAs of 2x2, 3x3, bandaged, Skewb, Polaris and infra under the manager; each QA opens its Guide, App and Video, also without work. Five Axis, cloud: not now. **Bandaged** shut down 19:26 UTC and reopened 19:31 UTC on Boaz's word, to try the start process; its three starts were refused for a limit, start them when Polaris is closed. **Polaris** tree shut down 19:33 UTC on "kill polaris tree": don't restart.
-- **First pull main**, then `bash tools/role.sh take manager` (Sonnet, medium); `ReadNotifications`; `bash tools/manager/wake.sh take`; only then, with teams open, `wake.sh wait` in the background. No `page_timer.sh`, no `role.sh listen`. Look at `bash tools/role.sh list` for who is open.
-- **Infra:** purple arrows of the five guides are live (f886d4fb). #140 (shared drawing, commit 54be90b4 on claude/role-infra): 2x2, 3x3, bandaged and Skewb QAs green, **only Polaris is missing**; app teams don't push to `apps/` until it is live. Then #207 (a voice clip that hangs), then "My cubes" (#140).
-- **Polaris:** app 1.7 (voice) live, nobody has listened. #208: "My cubes" is cut off on a sideways phone, to be fixed after #140; **still to do:** ask the other app QAs whether theirs does the same. The hand is cut out of the photos (1870d253).
-- **2x2:** Boaz decided in the app chat that the parity moves stay, one case, with a sentence why (#167, #197): guide, app (1.15 or 1.16) and video in work when ended. Film 3 was recorded again (4:32), realistic film ordered from hw. Nothing to YouTube.
-- **Boaz's words of this evening:** the queue line counts long-term tasks; take the background queue before showing Boaz the queue; look up a role's id before a direct message, a message that doesn't arrive is a bug; 2x2 films good; full 3x3 video "beatiful"; 3x3 review D works; purple arrows look good.
-- **The queue:** `QUESTIONS.md`. No question is pending.
-- On 28 December Boaz answered by voice while driving, one question at a time, short, no links: do that whenever Boaz can only listen. Boaz wants at least three cubes at work, not all idle.
-- Boaz's "map" is the page "Cube sessions": give the link.
+- **The 3x3 tree is shut down** (Boaz: "kill 3x3 tree"): QA, Guide, App, Video archived and freed, nothing off main. Don't reopen without Boaz's word. 3x3 app 1.33 live. For the next 2x2 QA: `tools/logo/look.cjs` times out on guides with the logo.
+- Clear requests work: queue line, `PushNotification`, "next c", `role.sh clear-check`.
+- Open: 2x2 QA (cleared), infra, SessionsWatcher, hw, and the Polaris tree (Boaz, 16:48: "Start the Polaris tree"; its QA opens Guide, App, Video).
+
+## Now, 29 December, 16:00 UTC (newer than the part below)
+
+- **The logo #214-#216 is done:** Boaz's photo logo "C4" (never a plain one), name **"Boaz Cubes"**; live in all five apps and on the 2x2 and 3x3 guides and sheets, a tap in a guide shows it big. New videos only, 88 px of 1280 (approved). Other guides have no logo yet.
+- **Play mode #211, #212:** live in 3x3 and 2x2. Boaz: "Yes" for Skewb, bandaged, Polaris: infra is building (Skewb first; their QAs are closed, infra runs the tests). **Give Boaz each live link at once.** The logo stays in every app that is changed.
+- **hw:** asked to remove the drawn pictures and old drafts of the three Polaris clips (voices approved, #155); answer expected (white-white-324:manager:25).
+- **Queue rule (Boaz):** "pop" means taking an item out of the queue, not a box on the screen. Only for Boaz's eyes (answers, notifications): popped once shown. Needs an answer or a task: stays, and I keep reminding.
+- **Ask when a choice can be read two ways;** show a picture before anything of Boaz's look is applied.
+- Open: 2x2 QA (its Video is ready to end), the 3x3 team, infra. Messages to them: `tools/talk.sh send TALK manager TO`.
+
+## Where things stand, 2026-12-28, 22:10 UTC
+
+- **After a clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open.
+- **The tree was shut down and begun again** (Boaz, in the SessionsWatcher's chat, 22:00 UTC: "kill all", later "Keep infra open", "now start only 3x3"). Open: SessionsWatcher, manager, Cube infra, the 3x3 (QA, Guide, App, Video, all new), hw. **Don't open 2x2, Polaris or another cube until Boaz says.**
+- **Infra:** #207 is live in all five apps (29 December); it goes on with #140.
+- **2x2, closed:** films published on YouTube by Boaz, app 1.20. Open for Boaz's word: #173, #175, #177, #187, and its lines of #188, #196. Left for its next QA: `voice_stops.cjs` into `qa.py` once #207 is on main.
+- **3x3, the order** (Boaz, through the SessionsWatcher, 22:09 UTC): "all 3x3 tasks must be finsihed, stop only on crirtcal questions, decide and keep to ask me". Passed to the 3x3 QA; its decisions and questions go in the queue.
+- **3x3:** app 1.28 on main; the full English GAN film is ready to publish (task in the queue); parts 1 to 7 wait for a word.
+- **For the next Skewb QA** (from the 3x3 QA): `tools/line-breaks.js skewb` fails at 320 px, a table of the guide page; it was so before 28 December. No issue yet.
+- **#211** (play mode, all apps): design only, by the 3x3 App through its QA.
+- **For the next bandaged QA** also: red on main (not from #207): menu.cjs ("to page 4"), the Hebrew page (cube 4), second_tap.cjs (250 ms limit, too tight here).
+- **For the next bandaged QA:** 2.24, voice off, phone sideways 667x331, the last button is cut off at the right; #75 test red (a fault of app or test, not known); no test for #209.
+- **#208, #211** are not on the page of HOW-TO-MAKE-AN-APP.md; no test for Polaris #208, #209, skewb #209.
+- **#140** is live. **When the bandaged video team opens again:** `youtube.py` makes no text for step 2 (`part3-step2` stops in `make.py`, "outlined") and hides the error.
+- **The queue:** `QUESTIONS.md`.
 
 ## The page "Cube sessions"
 
-**Not mine** (Boaz, 2026-12-28): the SessionsWatcher builds and publishes it. I don't run a page timer or `sessions_page.py`, nor publish, nor renew it when asked: I give the link. For something of Boaz's I edit `TODO`, `DO` or `VIDEOS` and push.
+**Not mine** (Boaz, 2026-12-28): the SessionsWatcher builds and publishes it. I don't run a page timer or `sessions_page.py`, nor publish, nor renew it when asked: I give the link. For something of Boaz's I edit `TODO`, `DO`, `VIDEOS` or `ASKS` and push. Its Refresh comment reaches the SessionsWatcher by itself: don't forward it. `open_ask` of `get_session` stays after a question is answered: read the message it names.
 
 ## Keep it true
 

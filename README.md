@@ -3,6 +3,8 @@
 Solutions for my twisty puzzles, published as a website:
 **https://boaznahum.github.io/cubes-solutions/guides/**
 
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
 Everything for the website lives in `guides/`, so other things can sit next to it later. Each puzzle gets its own folder there with a page of step-by-step instructions, pictures, and a small computer model. The model checks every move sequence on the page, so nothing is published untested.
 
 ## Puzzles
@@ -14,7 +16,7 @@ Everything for the website lives in `guides/`, so other things can sit next to i
 | 3x3 Octahedron | [`guides/3x3-octahedron/`](guides/3x3-octahedron/) | [page](https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/) |
 | Bandaged 5x5 | [`guides/bandaged-5x5/`](guides/bandaged-5x5/) | [page](https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/) |
 | Meffert's Pocket Cube | [`guides/mefferts-pocket-cube/`](guides/mefferts-pocket-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/mefferts-pocket-cube/) |
-| Polaris Cube | [`guides/polaris-cube/`](guides/polaris-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/) |
+| Polaris Cube | [`guides/polaris-cube/`](guides/polaris-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/) (in progress) |
 | ShengShou Five Axis 3x3 (3-Layer Pentahedron) | [`guides/shengshou-3-layer-pentahedron/`](guides/shengshou-3-layer-pentahedron/) | [page](https://boaznahum.github.io/cubes-solutions/guides/shengshou-3-layer-pentahedron/) |
 | ShengShou Five Axis 5x5 (5-Layer Pentahedron) | [`guides/shengshou-five-axis-5x5/`](guides/shengshou-five-axis-5x5/) | [page](https://boaznahum.github.io/cubes-solutions/guides/shengshou-five-axis-5x5/) (in progress) |
 | Skewb | [`guides/skewb/`](guides/skewb/) | [page](https://boaznahum.github.io/cubes-solutions/guides/skewb/) |
@@ -92,7 +94,7 @@ cd guides/3x3-octahedron && python3 model.py && python3 figures.py
 cd guides/centre-orientation && python3 model.py && python3 figures.py
 cd guides/polaris-cube && python3 model.py && python3 figures.py     # flat drawings and photos; the others: tools/polaris-cube/real3d_guide.py
 cd guides/void-cube && python3 model.py && python3 figures.py
-cd guides/beginner-3x3 && python3 model.py && python3 figures.py
+cd guides/beginner-3x3 && python3 model.py && python3 ../../tools/beginner-3x3/real3d_guide.py   # not figures.py: it puts the flat cubes back
 cd guides/2x2 && python3 model.py && python3 ../../tools/2x2/real3d_guide.py   # not figures.py: it puts the drawn cubes back
 cd guides/void-cube-pyraminx && python3 model.py && python3 figures.py
 cd guides/skewb && python3 model.py && python3 figures.py
@@ -106,8 +108,8 @@ cd guides/mefferts-pocket-cube && python3 model.py && python3 figures.py   # mod
 - **How to make a guide, from the story to the videos:** [`HOW-TO-MAKE-A-GUIDE.md`](HOW-TO-MAKE-A-GUIDE.md).
 - **To-do list per guide:** [`TODO.md`](TODO.md): one GitHub issue for each guide says where it doesn't follow the general rules yet.
 - **Cheat sheets:** done for every guide (rule in `HOW-TO-MAKE-A-GUIDE.md`, Boaz 2026-12-18: every guide has a one-page printable `cheat-sheet.html`, linked from its crumb line, a section after the contents box and the first contents line). When a guide gets a new step or sequence, add it to the sheet too. The Polaris Cube sheet covers only the steps written so far. The Five Axis 5x5 sheet covers steps 1 to 4, and has a black-and-white twin, `cheat-sheet-bw.html` (letters for colours, for black-and-white printers; Boaz 2026-12-19); so does the Five Axis 3x3 sheet. Check that every sheet (every `cheat-sheet*.html`) prints on one page with `NODE_PATH=$(npm root -g) node tools/cheat-sheet-fit.js` (A4 and Letter, 15 mm margins). On 2026-12-19 eight sheets lost their sources box to pass it (Boaz: only where a sheet doesn't fit).
-- **Arrows on five more cheat sheets: waiting for Boaz's review (2026-12-20; the 3x3 Octahedron one is on `main` since 2026-12-23).** Done on branch `claude/wizardly-heisenberg-rv6qki` only, not on `main`, as on the Five Axis sheets: arrows from each piece to where it goes, where the movement is hard to see. Models, `tools/guide-check.py` and the fit check pass. Per guide:
-  - Beginner 3x3: arrows on the step 1, 2 and 3 cases, the 4b swap and the step 5 corner cycles, on the sheet and on the guide's before pictures. Also a fix: step 2 "stuck in the top" showed a bottom corner going up into place while the text says to take the top corner down; it now starts with the corner turned at the top, arrow down (`R' D' R`).
+- **Arrows on four more cheat sheets: waiting for Boaz's review (2026-12-20; the 3x3 Octahedron one is on `main` since 2026-12-23).** Done on branch `claude/wizardly-heisenberg-rv6qki` only, not on `main`, as on the Five Axis sheets: arrows from each piece to where it goes, where the movement is hard to see. Models, `tools/guide-check.py` and the fit check pass. Per guide:
+  - Beginner 3x3: done on `main` since 2026-12-28, in its own way (#110); take nothing from the branch.
   - Skewb: the step 1 corners and the centre swaps of steps 3 and 4.
   - Star Square-1: step 2 (green and blue changing layers) and the swaps and 3-cycles of steps 3 and 4. Open: the guide's own step 3 pictures still have no arrows; the sheet fits Letter with little room to spare.
   - Void Cube: the parity case (two corners swapped) and the middle-layer re-solve.

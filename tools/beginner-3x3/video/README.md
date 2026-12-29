@@ -52,6 +52,8 @@ Needs `pip install pillow numpy onnxruntime bpy` (and `scikit-image` for `nets.p
 | `speed.py` | how long Blender needs for one picture |
 | `make_real_pc.py` | the realistic videos on Boaz's Windows computer with its NVIDIA card |
 | `he_all.sh` | the Hebrew voice of the parts, and which sentences are too long |
+| `voice_he_full.py` | the Hebrew voice of the full video from those of the parts (`sound/PART.he.m4a`), all eight with their names for Drive |
+| `spoken_he.py` | what the Hebrew voice gets: numbers and moves as words, a few pointed words; alone it shows every sentence, and speaks nothing |
 | `files_for_drive.py` | one folder per video for Drive: texts, subtitles, thumbnails, and the video with the Hebrew voice |
 | `sound/`, `fonts/` | the voice of each finished script, with the seconds of every sentence (written by `make.py`); the letters |
 
@@ -81,17 +83,16 @@ The 3x3 needs about 3 to 5 minutes a part there.
   turn the yellow corners). Real colours all the time, the moves written and then done, every case of the guide. For each
   case first the guide's picture and how to recognise it, then the turn (Boaz, 2026-12-22, about the 5x5 videos).
 - **The full video** (`full-real.mp4`, 24:19, made by `full.py`): done 2026-12-22, for Boaz's review. All of it, with titles, descriptions and
-  subtitles, is also in Boaz's Google Drive, `My-Videos-ai/3x3/For YouTube`, one folder per video (`HOW-TO-MAKE-A-GUIDE.md`, section 8).
+  subtitles, is kept in Boaz's Google Drive, `My-Videos-ai/3x3/Temp, not for YouTube/3x3 v1, old, black cube`. Where the new ones are: `UPLOAD.md`.
   Thumbnails: `thumbnails/`.
 - **The new videos** (2026-12-27, #110; Boaz: "yes, draw the 3x3 videos at home", then "sample is ok"): `PART-v2.txt`, all seven parts and the
   full video (25:19), as the guide is since 2026-12-26: its own white cross without back moves, one sequence in step 5, twice if needed,
   shadow faces, "second layer". Both voices are Umbriel, equally loud. `youtube/` and `thumbnails/` belong to them; the texts of the old videos
-  are in git before that day. The old scripts stay as they are. In Drive they wait in `3x3/Temp, not for YouTube`, until Boaz says yes to
-  YouTube; then `tools/drive_videos.py` gets the new names.
+  are in git before that day. The old scripts stay as they are. Where they are in Drive: `UPLOAD.md`.
   The Hebrew sound: `bash he_all.sh OUT PART-v2 ...`, then `files_for_drive.py`. The moves alone, without speaking: a copy without the
   `voice` line, `python3 make.py COPY --check`.
 - **With the GAN cube** (from 2026-12-27, #110): the same scripts, voices and times, drawn again by `realistic.py`; English only, in Drive in
-  `3x3/Temp, not for YouTube/3x3 GAN`. The Hebrew ones are still the black cube and wait for Boaz's review. **All black ones have a fault that
+  `3x3/For YouTube`. The Hebrew voices were spoken again on 2026-12-29 (`sound/PART-v2.he.m4a`), a sound file for each film. The films "with the Hebrew voice" in Temp are still the black cube, with the old voices. **All black ones have a fault that
   the new ones don't:** in part 3 at 198.77 s, and there in the full video, the shadow under the cube flashes for one frame. Joining the Hebrew ones
   again with the new pictures takes it away.
 

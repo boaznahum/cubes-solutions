@@ -26,7 +26,7 @@ const UI = {
   // the photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'להסיר את התמונה', 'Done': 'סיימתי',
   'Tap: show the corners': 'לחצו: סמנו את הפינות', 'Take it again': 'צלמו שוב', 'Found': 'נמצאה',
-  'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
+  'The same face?': 'אותה פאה?', 'There are more than six photos. Remove the extra ones with the trash icon.': 'יש יותר משש תמונות. הסירו את המיותרות עם סמל הפח.',
   'Which one is your cube?': 'איזו מהן הקובייה שלכם?', 
   // the question about a cube entered by hand
   'All squares are there.': 'כל המשבצות מלאות.', 'Back to the squares': 'חזרה למשבצות', 'Hold it as in the pictures': 'החזיקו אותה כמו בתמונות שעל המסך', 'and look once more': 'והסתכלו שוב', 'Is a square wrong?': 'יש משבצת לא נכונה?', 'Go back and compare all six sides.': 'חזרו והשוו את כל שש הפאות.',
@@ -39,7 +39,6 @@ const UI = {
   // lost
   'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your cube, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו בקובייה, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם שוב',
   // the guiding
-  'Slow': 'לאט', 'Normal': 'רגיל', 'Fast': 'מהר', 'How fast': 'כמה מהר',
   'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'Pause': 'עצירה', 'Go on': 'להמשיך', 'Repeat': 'שוב', 'Next': 'הבא', 'Turn the voice off': 'לכבות את הקול', 'Turn the voice on': 'להפעיל את הקול',
   'White cross': 'הצלב הלבן', 'White corners': 'הפינות הלבנות', 'Second layer': 'השכבה השנייה', 'Yellow cross': 'הצלב הצהוב', 'Corners to their places': 'הפינות למקומות שלהן', 'Turn the corners': 'סיבוב הפינות',
   'Your cube': 'הקובייה שלכם', 'The cube you chose': 'הקובייה שבחרתם', 'The scrambled cube': 'הקובייה המעורבבת', 'A dot': 'נקודה', 'An L': 'צורת L', 'A line': 'קו', 'The side colours': 'צבעי הצדדים', 'The last turn': 'הסיבוב האחרון', 'The next corner': 'הפינה הבאה', 'Turn the corner': 'סיבוב הפינה', 'Solved!': 'פתורה!', 'No answer': 'אין תשובה',
@@ -55,7 +54,10 @@ const UI = {
 const turns = n => (+n === 1 ? 'סיבוב אחד' : `${n} סיבובים`), kind = { corner: 'פינה', edge: 'צלע' };
 /** White-blue edge -> צלע לבנה-כחולה; a corner has three colours, so they are colours of their own: פינה לבן-כחול-אדום */
 const piece = (cols, k) => `${kind[k]} ${cols.toLowerCase().split('-').map(c => (k === 'edge' ? F : M)[c]).join('-')}`;
-const and = l => l.split(' and ').map(c => 'ה' + F[c]).join(' וה').replace(/והה/g, 'וה');
+/** "2 and 5" -> the photos with these numbers */
+const numbered = l => (/and/.test(l) ? `תמונות ${l.replace(' and ', ' ו-')}` : `תמונה ${l}`);
+/** "red", "red, blue and white" -> the faces of these colours */
+const faces = l => { const c = l.split(/, | and /).map(x => F[x]); return c.length === 1 ? `הפאה ה${c[0]}` : `הפאות ה${c.slice(0, -1).join(', ה')} וה${c[c.length - 1]}`; };
 const PIECE = '([A-Za-z]+(?:-[a-z]+){1,2}) (corner|edge)';
 const LIKE = [
   [/^(\w+) cross$/, (_, c) => `הצלב ה${M[c.toLowerCase()]}`], [/^(\w+) corners$/, (_, c) => `הפינות ה${MANY[c.toLowerCase()]}`],
@@ -73,10 +75,11 @@ const LIKE = [
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+?)|(, the cube you started with))?\.$/, (_, n, move, first) => `${n ? `${turns(n)} אחורה` : 'עכשיו'}${move ? `, מיד אחרי ${ltr(move)}` : first ? ', הקובייה שהתחלתם איתה' : ''}.`],
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'נשארה עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
-  [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Cube (\d+)$/, (_, n) => `קובייה ${n}`],
+  [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Remove photo (\d+)$/, (_, n) => `להסיר את תמונה ${n}`],
+  [/^Tap photos? ([\d, and]+) and show me the corners\.$/, (_, l) => `לחצו על ${numbered(l)} וסמנו את הפינות.`], [/^Cube (\d+)$/, (_, n) => `קובייה ${n}`],
   [/^(.*): this browser can't open the photo\. Use a JPG or PNG\.$/, (_, name) => `${ltr(name)}: הדפדפן לא יכול לפתוח את התמונה. השתמשו ב-JPG או PNG.`],
-  [/^Two photos show the (.*) face, and the (.*) face is missing\..*$/, (_, twice, miss) => `שתי תמונות מראות את הפאה ${and(twice)}, וחסרה הפאה ${and(miss)}. המשבצת האמצעית קובעת איזו פאה זאת. הסירו אחת והוסיפו את החסרה.`],
-  [/^The six photos don't fit together\.( The red ones.*?again\.)? Look.*$/, (_, red) => `שש התמונות לא מתאימות זו לזו.${red ? ' האדומות מתאימות הכי פחות: לחצו עליהן, הסירו אותן וצלמו שוב.' : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם שום שכבה בין התמונות.`],
+  [/^Photos ([\d, and]+) show the (.*) faces?, and the (.*) (face is|faces are) missing\..*$/, (_, l, twice, miss, one) => `${numbered(l)} מראות את ${faces(twice)}, ${/is/.test(one) ? 'וחסרה' : 'וחסרות'} ${faces(miss)}. המשבצת האמצעית קובעת איזו פאה זאת. ${/is/.test(one) ? 'הסירו אחת והוסיפו את החסרה' : 'הסירו את המיותרות והוסיפו את החסרות'}.`],
+  [/^The six photos don't fit together\.(?: Photos? ([\d, and]+) fits? least.*?again\.)? Look.*$/, (_, l) => `שש התמונות לא מתאימות זו לזו.${l ? ` ${numbered(l)} ${/and/.test(l) ? 'מתאימות הכי פחות: הסירו אותן וצלמו אותן שוב' : 'מתאימה הכי פחות: הסירו אותה וצלמו אותה שוב'}.` : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם שום שכבה בין התמונות.`],
   [/^There (?:is|are) (\d+) (\w+) squares and only (\d+) (\w+) ones\. Each colour must be there 9 times\.(.*)$/, (_, a, x, b, y, more) => `יש ${a} משבצות ${MANY[x]} ורק ${b} ${MANY[y]}. כל צבע צריך להופיע 9 פעמים.${compare(more)}`],
   [new RegExp(`^No cube has a ${PIECE}\\.(.*)$`), (_, cols, k, more) => `אין בשום קובייה ${piece(cols, k)}.${compare(more)}`],
   [new RegExp(`^The ${PIECE} is there twice\\.(.*)$`), (_, cols, k, more) => `יש פעמיים ${piece(cols, k)}.${/held/.test(more) ? asHeld(more) : compare(more)}`],
