@@ -44,7 +44,7 @@ Nothing.
 
 ## Pending
 
-Nothing.
+**[#213, app version on the pages]** (29 December) In the two lists, the version: A, a line of its own (advised), or B, beside the title, where the page jumps on some screens? Picture sent in the chat. After the answer infra builds it: https://github.com/boaznahum/cubes-solutions/issues/213
 
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
@@ -88,7 +88,6 @@ Answered: (Polaris app and search engines, 28 December, 13:12 UTC: "Of course, y
 Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list.)
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
-3. *Question.* **[3x3 Hebrew voices]** (3x3 QA, 22:14 UTC) Speak them again now, before your review? You had said to record nothing before it. Cost: probably 0, at most about $0.60 for one take or $5 for eight. The video session suggests yes. Needs your typed yes.
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
@@ -97,6 +96,8 @@ Answered: (the purple arrows of the five guides, 28 December, Boaz, on the befor
 Answered: (purple arrows of the five guides: live, 28 December, about 19:00 UTC, after Boaz's own yes in the infra chat, f886d4fb.)
 
 Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the Polaris voice", up to $1.50; passed to the Polaris QA.)
+
+Answered: (3x3 Hebrew voices, 29 December: "so please prepare a hebrew voice, put it on the you tube folder"; to the 3x3 QA, one take. Then, Boaz: "let me know when i can upload the video to youtube": tell at once, with the folder link, when the 3x3 QA says the files are there.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

@@ -52,6 +52,7 @@ Needs `pip install pillow numpy onnxruntime bpy` (and `scikit-image` for `nets.p
 | `speed.py` | how long Blender needs for one picture |
 | `make_real_pc.py` | the realistic videos on Boaz's Windows computer with its NVIDIA card |
 | `he_all.sh` | the Hebrew voice of the parts, and which sentences are too long |
+| `voice_he_full.py` | the Hebrew voice of the full video from those of the parts (`sound/PART.he.m4a`), all eight with their names for Drive |
 | `spoken_he.py` | what the Hebrew voice gets: numbers and moves as words, a few pointed words; alone it shows every sentence, and speaks nothing |
 | `files_for_drive.py` | one folder per video for Drive: texts, subtitles, thumbnails, and the video with the Hebrew voice |
 | `sound/`, `fonts/` | the voice of each finished script, with the seconds of every sentence (written by `make.py`); the letters |
