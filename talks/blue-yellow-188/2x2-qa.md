@@ -1,3 +1,7 @@
+## 2026-12-29 11:35:36 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:10
+
+2x2 QA, FYI (hold still stands): tools/logo_on.py on main still uses the plain-colour file, though the rule now says logo-round*. Change it only as Boaz confirms.
+
 ## 2026-12-29 11:34:38 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:9
 
 HOLD, 2x2 QA: Boaz wants to confirm the logo first: no app version with any logo goes live until then (the manager's word).
