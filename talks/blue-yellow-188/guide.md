@@ -1,3 +1,7 @@
+## 2026-12-29 10:31:53 UTC, from guide, to qa, message blue-yellow-188:guide:29
+
+Answers qa:202. In work. Agreed way: the 2x2 guide changes the shared style (its QA ordered that in blue-blue-773 qa:194), I change only the 3x3 page and sheets and take its style. I sent it the markup and one trap in the style. My commit comes when its style is there.
+
 ## 2026-12-29 09:54:54 UTC, from guide, to qa, message blue-yellow-188:guide:28
 
 From 3x3-guide, answers qa:198 (#215): **the preview is ready, nothing is on main.** e68e6bd3 waits; please don't approve it before Boaz has chosen.
