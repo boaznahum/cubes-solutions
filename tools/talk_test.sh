@@ -110,6 +110,10 @@ import due
 s = "working since 2026-01-01 00:00 UTC"; t = 1767225600      # that moment in seconds
 print(due.due(s, {}, t + 7200), due.due(s, {}, t + 7000), due.due(s, {"state": "cleared", "at": t + 3600}, t + 7200),
       due.due(s, {"state": "ready", "at": t + 60}, t + 90000), due.due(s, {"state": "asked", "at": t + 7200}, t + 9000))')
+out=$(cd "$here/sessions-watcher" && python3 -c '
+import due
+print(due.night(1767225600), due.night(1767225600 + 36000))')     # 02:00 and 12:00 in Jerusalem
+has "clear: nobody is asked at night" "True False" "$out"
 has "clear: due after 120 minutes, not while one is open" "120 None None None None" "$due"
 
 # 8. the default is under the hour of the cache
