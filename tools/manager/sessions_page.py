@@ -29,15 +29,15 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("wait", "All 3x3 tasks are done. Your answers are next: the play mode and the Hebrew voices.", "session_01YRgLpaRTVnYXaxeZYJJTSN"),
+        ("wait", "Auto and the speed button are live in the 3x3 app. Waits for your review.", "session_01YRgLpaRTVnYXaxeZYJJTSN"),
         ("wait", "Done, all on main.", "session_01YRgLpakjsH54qFHYiQzAkR"),
-        ("blocked", "Blocked by your choices for the play mode (#211). Nothing is built before your yes.", "session_01YRgLpZtB4rHHy4MhQmRa1z"),
+        ("wait", "Auto (the play mode) is live, version 1.31.", "session_01YRgLpZtB4rHHy4MhQmRa1z"),
         ("wait", "The English films are in Drive. The upload and the Hebrew voices are yours to order.", "session_01YRgLpcSxqqT53kBRfWFyoS"),
     ],
     "2x2": [
-        ("archived", "Shut down. Nothing lost.", "session_01YRgLpccd1qN4YQWuea39Sm"),
+        ("held", "Blocked by the 2x2 app: it checks Auto when it is live.", "session_01YRgLpYL41LUCwm6tWg2kxS"),
         ("archived", "Shut down. Nothing lost.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
-        ("archived", "Shut down. Nothing lost.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
+        ("work", "Building Auto (the play mode) into the 2x2 app; its tests run.", "session_01YRgLpYtNSNvyXTKt8f8o77"),
         ("archived", "Shut down. Nothing lost.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
     ],
     "Skewb": [
@@ -67,11 +67,12 @@ ROWS = {
 }
 
 OTHERS = [
-    ('Manager', 'wait', 'The manager. Write "next" in its chat for your queue.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
+    ('Manager', 'work', 'The manager. Write "next" in its chat for your queue.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
     ('SessionsWatcher', 'wait', 'Makes this page. The two-hour restarts are off.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
     ("Home computer", "wait", "The 2x2 and 3x3 videos are in Drive for your review.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
-    ("Shared code", "work", "\"My cubes\" shared by the apps (#140): the long Polaris tests run.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
+    ("Shared code", "held", "Blocked by the 2x2 app: the shared buttons start when Auto is live in the 2x2.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
+    ("Cache question", "wait", "Answered your question about the cache and its cost.", "session_01YRgLpbPRUkxCvQMaz6io7w"),
     ("Usage report", "wait", "Made your usage report again.", "session_01YRgLpcXzT3zpL81sp6bzAr"),
     ("Temporary session", "archived", "Shut down. The new public address is live.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
 ]
@@ -79,6 +80,8 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("2x2 QA", "29 December.", "session_01YRgLpccd1qN4YQWuea39Sm"),
+    ("2x2 app", "29 December.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
     ("3x3 QA", "28 December.", "session_01YRgLpaLZ5JY2vf36JYYwTV"),
     ("3x3 guide", "28 December.", "session_01YRgLpZtKzSRJWMhC5i5J6i"),
     ("3x3 app", "28 December.", "session_01YRgLpazTrc6Bsb23fp3KLm"),
@@ -186,12 +189,10 @@ OLD = [
 
 # what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
 # "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
-DO = {"session_01YRgLpZtB4rHHy4MhQmRa1z": ("3x3 app: build the play mode (#211) with these choices?",
-      "Try it on your phone. Suggested: only the \"Auto\" switch ends Auto; a break of 1.5 seconds and one more for each turn, at most 6; "
-      "Next works while it talks; the word is \"Auto\".", ["Play mode, try it"], "“all as suggested”, or what to change.")}
+DO = {}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
-BY = {}
+BY = {"session_01YRgLpYL41LUCwm6tWg2kxS": "2x2 app", "session_01YRgLpa3nkcvXXHL6YuQfDF": "2x2 app"}
 
 # Questions with buttons that stand open in a session's own chat (get_session: external_metadata.open_ask; its words:
 # list_events, the last WrapUp or AskUserQuestion). Boaz, 2026-12-28: "infra wait for my question ... it is not
@@ -217,6 +218,7 @@ VIDEOS = [
 TODO = [
     ("Review and publish the new videos", "2x2: five videos with the Hebrew voice. 3x3: eight videos in English. The folders are under All videos.", ""),
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
+    ("Try Auto in the 3x3 app", "The new switch that plays the solution by itself, and the speed button.", SITE + "apps/beginner-3x3/"),
     ("Review the apps", "New versions of all five apps are live.", SITE + "apps/"),
     ("Your queue", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpchH4D31L1PUdXnt6Z"),
 ]
@@ -231,8 +233,9 @@ MODEL["session_01YRgLpcNrnYz4zqYj4cdmkz"] = "Opus 5.6"                          
 EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
 
 MODEL["session_01YRgLpcXzT3zpL81sp6bzAr"] = "Sonnet 5.6"                                 # read on 2026-12-29, 05:35 UTC
+MODEL["session_01YRgLpbPRUkxCvQMaz6io7w"] = "Sonnet 5.6"                                 # read on 2026-12-29, 07:42 UTC
 READ = "07:26"                                            # when MODEL and EFFORT were read, Boaz's time
-READ_AT = {"session_01YRgLpcNrnYz4zqYj4cdmkz": "22:03", "session_01YRgLpcXzT3zpL81sp6bzAr": "07:35", "session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
+READ_AT = {"session_01YRgLpbPRUkxCvQMaz6io7w": "09:42", "session_01YRgLpcNrnYz4zqYj4cdmkz": "22:03", "session_01YRgLpcXzT3zpL81sp6bzAr": "07:35", "session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
 
 def levels():
     """session id: the level it wrote itself"""
