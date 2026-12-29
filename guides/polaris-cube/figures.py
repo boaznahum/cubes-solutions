@@ -13,6 +13,7 @@ tools/polaris-cube/photo_drawn.py. Pillow is needed; without it the photo is ski
 """
 import math
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "img")
@@ -40,12 +41,23 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 INK, MARK = (143, 53, 230), (194, 37, 92)                   # both black on the black-and-white sheet
 
 
-# One quarter of the face, in half edges from its middle (x right, y up); the rest is this turned. The outlines are
-# those of the realistic cube (tools/polaris-cube/real3d.py), measured on the straight photos of the solved faces. The
-# face is mirror symmetric: the two leaves at a corner are mirror images. (point, how far from it its rounding starts)
-STAR = [((0.98, 0), 0.14), ((0.25, 0.25), 0.13)]
-CORNER = [((1, 1), 0), ((1, 0.4), 0), ((0.25, 0.25), 0.12), ((0.4, 1), 0)]
-LEAF = [((1, 0.4), 0), ((0.43, 0.286), 0.045), ((0.43, 0.195), 0.045), ((1, 0.01), 0)]      # on the right edge
+# One quarter of the face, in half edges from its middle (x right, y up); the rest is this turned. The face is mirror
+# symmetric: the two leaves at a corner are mirror images. (point, how far from it its rounding starts)
+# The outlines and the colours of the flat faces are read from the realistic cube itself (tools/polaris-cube/real3d.py),
+# so a flat face beside a drawing of the cube can never be another shape or colour (Boaz, 2026-12-29: "Why not the same
+# component? ... It might be mismatch, no?"). Only the grooves are not taken over: on a flat face they are a line.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "polaris-cube"))
+import real3d as REAL  # noqa: E402  (numbers and outlines only: Blender is not needed for them)
+
+
+def _round(kind, x, y):
+    return float(REAL.ROUND[kind](REAL.np.array([x, y, 1.0])))
+
+
+STAR = [((REAL.TIP[0], 0), _round("star", REAL.TIP[0], 0)), (REAL.INNER_CORNER, _round("star", *REAL.INNER_CORNER))]
+CORNER = [((1, 1), 0), ((1, 0.4), 0), ((0.25, 0.25), _round("corner", 0.25, 0.25)), ((0.4, 1), 0)]
+LEAF = [((1, 0.4), 0), ((REAL.LEAF_END, 0.2 * (1 + REAL.LEAF_END)), _round("leaf", REAL.LEAF_END, 0.3)),
+        ((REAL.LEAF_END, REAL.LEAF_BLUNT), _round("leaf", REAL.LEAF_END, REAL.LEAF_BLUNT)), ((1, REAL.LEAF_FOOT), 0)]   # on the right edge
 
 
 def rounded(pts):
@@ -387,6 +399,7 @@ def flat_face(d, at, state, n, far=1.0, unit=300, plain=False, only=None, fade=N
     at: point of the puzzle -> pixels. plain: an ordinary 2x2. The rest means what it does in the realistic drawing."""
     from model import AXIS, CORNERS, corner, cross, faces_of, shows
     from render import COLOUR, leaf_keys, polygons
+    real = {tuple(c): REAL.COLOUR[k] for k, c in COLOUR.items()}                  # the colour of the realistic cube for each of render.py's
     out = [(far - 1) * v for v in n]
     slid = lambda p: at([a + b for a, b in zip(p, out)])                                      # noqa: E731
     a = next(v for v in AXIS.values() if sum(x * y for x, y in zip(v, n)) == 0)
@@ -400,6 +413,7 @@ def flat_face(d, at, state, n, far=1.0, unit=300, plain=False, only=None, fade=N
 
     def ink(kind, q, colour):
         """The colour of a piece: q is its corner, its leaf key (corner, face) or its star's side."""
+        colour = real.get(tuple(colour), colour)
         if only is not None and not (kind == "star" and ("stars" in only or q in stars) or kind == "corner" and ("corners" in only or q in names)
                                      or kind == "leaf" and q in keep):
             return PLAIN
