@@ -58,6 +58,10 @@ figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
 .menu small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.35; }
 .menu .soon { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; }
 .flag { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 4px; background: #c62828; color: #fff; font-size: .8rem; font-weight: 600; }
+/* The version of an app, on the pages that lead to it (#213): apps/shared/app-versions.js fills it in. Its room is kept from the start, so that nothing jumps. */
+.app-version { display: inline-block; min-width: 5.6em; color: var(--muted); font-size: .85rem; font-weight: 400; } .app-version::after { content: '\200b'; }
+.menu .app-version { display: block; font-size: .78rem; }
+@media print { .app-version, .menu .app-version { display: none; } }
 .empty { color: var(--muted); }
 .toc-box { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 8px 14px; margin: 0 0 20px; }
 .toc-box h2 { margin: 0; padding: 0; border: 0; font-size: 1rem; }
