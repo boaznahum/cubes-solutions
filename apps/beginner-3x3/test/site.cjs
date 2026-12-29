@@ -9,7 +9,7 @@ exports.open = async address => {
     server = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
     await new Promise(r => server.listen(0, r)); url = `http://localhost:${server.address().port}/apps/beginner-3x3/`;
   }
-  const b = await chromium.launch(server || !process.env.HTTPS_PROXY ? {} : { proxy: { server: process.env.HTTPS_PROXY } });
+  const b = await chromium.launch(/^http:\/\/localhost/.test(url) || !process.env.HTTPS_PROXY ? {} : { proxy: { server: process.env.HTTPS_PROXY } });
   /** A phone that has never seen the page. errors: what went wrong in it. */
   const page = async (query = '', look = devices['iPhone 13']) => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });
