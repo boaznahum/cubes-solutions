@@ -14,8 +14,8 @@ export function chart(box, cube, words, eye) {
   const all = NAMED.filter(m => !m.what.endsWith("'"));      // each letter once: with ' only the ring goes the other way
   box.replaceChildren(...all.map(m => { const e = document.createElement('figure'), c = document.createElement('canvas'), t = document.createElement('figcaption'); t.textContent = short(m); t.dir = 'ltr'; e.append(t, c); return e; }),
     ...[Object.assign(document.createElement('p'), { textContent: words })]);
-  box.querySelectorAll('canvas').forEach((c, i) => { const d = new Drawing(c, true), goes = new Set(move(cube, all[i]).moving), back = all[i].what.startsWith('URB');      // the axis at the back: from a little higher, or its ring is only a line
-    if (back) d.view = { yaw: 36, pitch: 40 }; d.stays = q => !goes.has(q); d.arrows = arrows(all[i], back ? camera(36, 40).slice(6) : eye).map(pts => ({ pts, axis: pts.axis })); d.show(cube); });
+  box.querySelectorAll('canvas').forEach((c, i) => { const d = new Drawing(c, true), goes = new Set(move(cube, all[i]).moving), from = { URB: [36, 40], URF: [8, 13] }[all[i].what];      // seen a little otherwise, or the ring at the back is only a line, and the axis of R points at us
+    if (from) d.view = { yaw: from[0], pitch: from[1] }; d.stays = q => !goes.has(q); d.arrows = arrows(all[i], from ? camera(...from).slice(6) : eye).map(pts => ({ pts, axis: pts.axis, far: pts.far })); d.show(cube); });
 }
 
 const ORDER = 'BRGO', INK = { B: '#1f55a5', R: '#e8323c', G: '#5fd05a', O: '#f07030' };

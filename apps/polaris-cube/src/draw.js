@@ -2,7 +2,7 @@
 // The marks: script.js. The names of the methods are those of the other apps.
 import { PACE } from './pace.js';
 import { T } from './words.js';
-import { arrows, FAR, RING } from './arrows.js';
+import { arrows } from './arrows.js';
 import { AXIS, CORNERS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
@@ -32,7 +32,7 @@ export class Drawing extends Moving {
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */
   show(cube, marks = [], turning = null) {
     this.last = [cube, marks, turning]; this.moving = !!turning; this.size(); const view = this.view || VIEW; this.cam = camera(view.yaw, view.pitch); const pose = turning ? turning.pose : cube.pose, how = { ...view, scale: this.s, x: this.x, y: this.y }, grey = this.matters ? q => !this.matters(q) : undefined;
-    if (!draw(this.el, pose, { ...how, grey, pale: this.stays, paint: this.paint })) return;                      // no picture to be had now: what was drawn last stays
+    if (!draw(this.el, pose, { ...how, grey, pale: this.stays, paint: this.paint, solids: turning ? [] : this.arrows.filter(a => a.axis) })) return;                      // no picture to be had now: what was drawn last stays
     const over = marks.map(m => m.piece).filter(Boolean), all = [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange'));
     if (!this.small) this.float(cube, turning, how, grey, all, over);
     for (const m of all) {      // orange last: a place that is reached shows its piece
@@ -43,20 +43,12 @@ export class Drawing extends Moving {
       const g = this.g, size = .23 * this.s, [x, y] = this.at(corner(m.place).map(v => v * .66)); g.save(); g.globalAlpha = m.alpha ?? 1; g.font = `700 ${size * 1.15}px ui-monospace, Menlo, 'DejaVu Sans Mono', monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; const wide = g.measureText(T(m.label)).width + .7 * size;
       g.fillStyle = '#fffffff0'; g.strokeStyle = '#1b1b1b'; g.lineWidth = .02 * this.s; g.beginPath(); g.roundRect(x - wide / 2, y - .75 * size, wide, 1.5 * size, .4 * size); g.fill(); g.stroke(); g.fillStyle = '#1b1b1b'; g.fillText(T(m.label), x, y + .04 * size); g.restore();
     }
-    if (this.small) { if (!turning) for (const a of this.arrows) a.axis ? this.axis(a) : arrow(this.g, a.pts.map(p => this.at(p)), this.s * .75); return; }
+    if (this.small) { if (!turning) for (const a of this.arrows) if (!a.axis) arrow(this.g, a.pts.map(p => this.at(p)), this.s * .75); return; }
     if (!turning?.whole) this.front();
     if (this.close && !turning) this.straight(cube);
     if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1;      // a little smaller where there is little height: it stays clear of the cube
       const k = this.s / this.side.s * Math.max(.86, Math.min(1, .86 + .3 * (this.el.height / this.s - 4.5))); g.drawImage(this.side, 0, this.el.height - this.side.height * k, this.side.width * k, this.side.height * k); g.restore(); }
-    if (!turning) for (const a of this.arrows) a.axis ? this.axis(a) : arrow(this.g, a.pts.map(p => this.at(p)), this.s * .62);
-  }
-  /** A corner's axis straight out of it, and the ring round it that shows the way: behind the axis first, then the axis, then what is in front (#217).  */
-  axis({ pts, axis: c }) {
-    const g = this.g, s = this.s * (this.small ? 1.1 : 1), S = this.s, PURPLE = '#7a2fdc', to = p => { const [x, y, z] = on(this.cam, p); return [this.x + x * S, this.y - y * S, z]; }, middle = to(c.map(v => v * RING))[2], q = pts.map(to), wide = .075 * s;
-    const line = (l, w) => { if (l.length < 2) return; for (const [ink, more] of [['#fff', .06 * s], [PURPLE, 0]]) { g.strokeStyle = ink; g.lineWidth = w + more; g.beginPath(); l.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.stroke(); } };
-    const head = ([X, Y], [x, y], h) => { const l = Math.hypot(X - x, Y - y) || 1, u = (X - x) / l * h, v = (Y - y) / l * h; g.beginPath(); g.moveTo(X + u * .75, Y + v * .75); g.lineTo(X - u * .35 - v * .55, Y - v * .35 + u * .55); g.lineTo(X - u * .35 + v * .55, Y - v * .35 - u * .55); g.closePath(); g.strokeStyle = '#fff'; g.lineWidth = .06 * s; g.stroke(); g.fillStyle = PURPLE; g.fill(); };
-    const parts = [[], []]; q.forEach((p, i) => { const k = +(p[2] >= middle), l = parts[k]; if (!i || +(q[i - 1][2] >= middle) !== k) l.push(i ? [q[i - 1]] : []); l[l.length - 1].push(p); });
-    g.save(); g.lineJoin = g.lineCap = 'round'; parts[0].forEach(l => line(l, wide)); const [a, b] = [c.map(v => v * .97), c.map(v => v * FAR)].map(to); line([a, b], wide * 1.25); head(b, a, .27 * s); parts[1].forEach(l => line(l, wide)); head(q[q.length - 1], q[q.length - 3], .25 * s); g.restore();
+    if (!turning) for (const a of this.arrows) if (!a.axis) arrow(this.g, a.pts.map(p => this.at(p)), this.s * .62);
   }
   /** The word "Front" below the front side: two sides look alike, and every name of a move counts from this one (#217). */
   front() {
@@ -99,7 +91,7 @@ export class Drawing extends Moving {
   }
   rest() {}
   /** The arrows of a movement grow; they stay until this.arrows is emptied. */
-  grow(cube, marks, m, ms) { return this.growing(cube, marks, arrows(m, camera(VIEW.yaw, VIEW.pitch).slice(6)).map(pts => ({ pts, axis: pts.axis })), ms); }
+  grow(cube, marks, m, ms) { return this.growing(cube, marks, arrows(m, camera(VIEW.yaw, VIEW.pitch).slice(6)).map(pts => ({ pts, axis: pts.axis, far: pts.far })), ms); }
   /** The outlines of this colour flash, softly, until over() says that the sentence is done; then they stand still again. While held() they wait (#202).
    *  The cube is drawn only twice, without these outlines and with them; each frame mixes the two pictures, so that a phone has little to do. */
   async flash(cube, marks, colour, over, held) {

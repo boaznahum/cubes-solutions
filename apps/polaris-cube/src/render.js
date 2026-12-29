@@ -4,6 +4,7 @@
 import { GUIDE } from './guide.js';
 import { SHAPE } from './shape.js';
 import { AXIS, ONE, PIECES, dot, spin, times } from './cube.js';
+import { solid, WIDE } from './solid.js';
 import { Canvas, linear, only as onlyOne } from '../../shared/gl.js';
 
 const LIN = Object.fromEntries(Object.entries({ ...GUIDE.colours, dark: GUIDE.dark, grey: GUIDE.grey }).map(([k, v]) => [k, linear(v)]));
@@ -40,7 +41,7 @@ void main() {
   for (int i = 0; i < ${DIRS}; i++) {
     float w = dot(n, vec3(from[i][0].z, from[i][1].z, from[i][2].z)); if (w <= 0.) continue;
     vec3 q = from[i] * (P + n * .022) / ${REACH}; vec2 tile = vec2(float(i % ${ACROSS}), float(i / ${ACROSS}));
-    float v = texture(depth, vec3((tile + q.xy * .5 + .5) / ${ACROSS}., .5 - q.z * .5 - .003));
+    float v = texture(depth, vec3((tile + q.xy * .5 + .5) / ${ACROSS}., .5 - q.z * .5 - .003)); if (max(abs(q.x), abs(q.y)) > .99) v = 1.;      // outside the small picture: an arrow far from the cube, nothing is before it
     if (i < ${LAMP.length}) { int k = LAMP[i]; seen[k] += w * v; all[k] += w; } else { free += w * v; most += w; }
   }
   vec4 part = seen / all; float open = (free + dot(seen, vec4(1.))) / (most + dot(all, vec4(1.)));
@@ -68,6 +69,7 @@ function ball(r, m = 48, n = 24) {
 const lookFrom = d => { const z = unit(d), x = unit(cross(Math.abs(z[1]) < .9 ? [0, 1, 0] : [1, 0, 0], z)); return [...x, ...cross(z, x), ...z]; };
 
 const KINDS = ['star', 'corner', 'leaf'], OF = Object.fromEntries(KINDS.map(k => [k, PIECES.filter(q => q.startsWith(k + ':'))])), SHORT = 32767 / 32000, SIDES_OF = [0, 120, 240].map(d => spin([1, 1, 1], d));      // a stored 32000 is 1; SIDES_OF: the three leaves of a corner, from the stored one
+const BODY = ONE.map(v => v * SHORT * WIDE), PURPLE = linear([128, 40, 235]), WHITE = linear([255, 255, 255]);
 class Scene extends Canvas {
   constructor() {
     super('the Polaris'); const { g } = this, IN = ['at', 'normal'];
@@ -96,6 +98,16 @@ class Scene extends Canvas {
     g.uniformMatrix3fv(p.pose, true, poses); if (colours) g.uniform3fv(p.paint, colours); if (together) g.uniform1iv(p.together, together);
     g.bindVertexArray(a); g.drawElementsInstanced(g.TRIANGLES, n, g.UNSIGNED_SHORT, 0, poses.length / 9);
   }
+  /** The solid arrows of this picture, and the same a little thicker, for their white edge. */
+  bodies(list) {
+    const { g } = this; this.arrows = list.length;
+    [['arrow', 0], ['edge', .022]].forEach(([name, more]) => {
+      if (!list.length) return; const nets = list.map(a => solid(a, more)), at = nets.flatMap(n => n.at), normal = nets.flatMap(n => n.normal), n = at.length / 4, points = new Uint8Array(n * 12), A = new Uint8Array(new Int16Array(at).buffer), B = new Uint8Array(new Int8Array(normal).buffer); let from = 0;
+      const index = nets.flatMap(m => { const l = m.index.map(i => i + from); from += m.at.length / 4; return l; }); for (let k = 0; k < n; k++) { points.set(A.subarray(k * 8, k * 8 + 8), k * 12); points.set(B.subarray(k * 4, k * 4 + 4), k * 12 + 8); }
+      const old = this.mesh[name], a = old ? old[0] : g.createVertexArray(), [v, w] = old ? old.slice(2) : [g.createBuffer(), g.createBuffer()]; g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, v); g.bufferData(g.ARRAY_BUFFER, points, g.DYNAMIC_DRAW); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, w); g.bufferData(g.ELEMENT_ARRAY_BUFFER, new Uint16Array(index), g.DYNAMIC_DRAW);
+      g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 4, g.SHORT, true, 12, 0); g.enableVertexAttribArray(1); g.vertexAttribPointer(1, 4, g.BYTE, true, 12, 8); this.mesh[name] = [a, index.length, v, w];
+    });
+  }
   /** Lamps before the three faces of the hold that this camera sees; then all their small pictures. pose: {piece: matrix}. */
   light(pose, cam, only = () => true, shade = true) {
     const { g } = this, eye = cam.slice(6), lamps = Object.values(AXIS).map(a => [a, dot(a, eye)]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(a => a[0]).concat([AXIS.D]);      // the fourth: below
@@ -104,7 +116,7 @@ class Scene extends Canvas {
     this.from = [...lamps.flatMap((l, n) => { const [u, w] = Object.values(AXIS).filter(a => !dot(a, l) && a.some(x => x > 0)); return spread[n].flatMap(a => spread[n].map(b => l.map((x, k) => x * FAR + (a * .966 + b * .259) * u[k] + (b * .966 - a * .259) * w[k]))); }), ...SKY].map(lookFrom);
     if (!shade) return;
     g.useProgram(this.shadow.p); g.bindFramebuffer(g.FRAMEBUFFER, this.small); g.disable(g.BLEND); g.viewport(0, 0, TILE * ACROSS, TILE * ACROSS); g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false);
-    this.from.forEach((m, i) => { g.viewport(i % ACROSS * TILE, Math.floor(i / ACROSS) * TILE, TILE, TILE); g.uniformMatrix3fv(this.shadow.from, true, m); for (const k of KINDS) this.put(this.shadow, k, this.placed[k]); });
+    this.from.forEach((m, i) => { g.viewport(i % ACROSS * TILE, Math.floor(i / ACROSS) * TILE, TILE, TILE); g.uniformMatrix3fv(this.shadow.from, true, m); for (const k of KINDS) this.put(this.shadow, k, this.placed[k]); if (this.arrows) this.put(this.shadow, 'arrow', BODY); });
     g.colorMask(true, true, true, true); g.bindFramebuffer(g.FRAMEBUFFER, null);
   }
   /** A new picture of w x h points; scale: points for 1 (half an edge); x, y: where the middle of the cube is. */
@@ -112,16 +124,17 @@ class Scene extends Canvas {
 }
 export const scene = onlyOne(() => new Scene());
 /** Draws a Polaris into a 2D canvas. how: {scale, x, y: in points of the canvas, yaw, pitch, grey(piece), pale(piece): almost white, what a move leaves in its place, paint(piece, side): another colour for this side, or none: grey}
- *  only(piece): the others are not there. mirror: 'L', 'B' ...: this side as if you saw it through the puzzle, moved to the side that faces us. mask(piece): no picture, only where the outer faces of these pieces are seen: white, all the rest is clear. keep: don't wipe the canvas before. */
-export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false, paint = null, pale = () => false, only = null, mirror = null, mask = null, keep = false }) {
+ *  only(piece): the others are not there. mirror: 'L', 'B' ...: this side as if you saw it through the puzzle, moved to the side that faces us. mask(piece): no picture, only where the outer faces of these pieces are seen: white, all the rest is clear. keep: don't wipe the canvas before. solids: arrows with an axis (arrows.js), as things in the light. */
+export function draw(canvas, pose, { scale, x, y, yaw, pitch, grey = () => false, paint = null, pale = () => false, only = null, mirror = null, mask = null, keep = false, solids = [] }) {
   const S = scene(); if (!S) return false;
   const { g, picture: p } = S, cam = camera(yaw, pitch), { width: w, height: h } = canvas;
   if (mirror) { const a = AXIS[mirror], m = [0, 4, 8].reduce((l, i, k) => { l[i] = a[k] ? -1 : 1; return l; }, Array(9).fill(0)); pose = Object.fromEntries(PIECES.map(q => [q, times(m, pose[q])])); }
-  S.light(pose, cam, only || undefined, !mask); S.start(w, h, scale, x, y); g.frontFace(mirror ? g.CW : g.CCW);
+  S.bodies(solids); S.light(pose, cam, only || undefined, !mask); S.start(w, h, scale, x, y); g.frontFace(mirror ? g.CW : g.CCW);
   g.useProgram(p.p); g.uniformMatrix3fv(p.cam, true, cam); g.uniform4fv(p.view, S.view); g.uniform3fv(p.lamp, S.lamps.flat()); g.uniform3fv(p.eye, S.eye); g.uniform1f(p.alpha, 1);
   g.uniform4fv(p.power, GUIDE.light.watts.map((v, i) => (i === 3 && S.lamps.indexOf(AXIS.D) < 3 ? 0 : v)).map(v => v / (Math.PI * 4 * HALF * HALF))); g.uniform1f(p.sky, GUIDE.light.sky); g.uniformMatrix3fv(p.from, true, S.from.flat()); g.uniform1i(p.depth, 0); g.uniform1i(p.flatly, mask ? 1 : 0);
   if (!only) S.put(p, 'core', ONE.map(v => v * SHORT), (mask ? [0, 0, 0, 0, 0, 0, 0, 0, 0] : [LIN.dark, LIN.dark, LIN.dark].flat()), [0]);
   const strips = S.strips(); for (const k of KINDS) if (S.of[k].length) S.put(p, k, S.placed[k], S.of[k].flatMap(q => [...GUIDE.pieces[q].colours.padEnd(3, GUIDE.pieces[q].colours[0])].flatMap(c => (mask ? (mask(q) ? [1, 1, 1] : [0, 0, 0]) : grey(q) ? LIN.grey : pale(q) ? PALE[c] : paint ? LIN[paint(q, c) || 'grey'] : LIN[c]))), strips[k]);
+  if (S.arrows) { S.put(p, 'arrow', BODY, [PURPLE, PURPLE, PURPLE].flat(), [0]); g.enable(g.CULL_FACE); g.cullFace(g.FRONT); S.put(p, 'edge', BODY, [WHITE, WHITE, WHITE].flat(), [0]); g.disable(g.CULL_FACE); }      // of the edge only its far side: it looks out round the arrow
   const o = canvas.getContext('2d'); if (!keep) o.clearRect(0, 0, w, h); o.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
   return true;
 }
