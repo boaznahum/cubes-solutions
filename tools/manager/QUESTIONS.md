@@ -47,10 +47,6 @@ Nothing.
 
 **[#214, the logo's text]** (29 December) Is the name beside the logo "Cube Solutions"? Until you say, the logo is used without a name.
 
-**[#214, the videos already made]** (29 December) The finished videos and thumbnails, also the 3x3 ones waiting for your upload, have no logo. Make them again with it, or only new ones get it? (My advice: only new ones; upload these as they are.)
-
-**[#215, tap the logo to see it big]** (29 December) In guides and cheat sheets, as on the sheet shown: the page goes dark, the logo in the middle, a tap closes it. Put it live?
-
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
 Answered: (infra in the shutdown, 28 December, in the SessionsWatcher's chat: "Keep infra open"; infra goes on with #207.)
@@ -119,6 +115,10 @@ Answered: (the logo in the apps, 29 December: "Give me live application , in doc
 Answered: (the video logo at 200%, 29 December: "Perfect זה SRS או"; the size is good. The rest of the message was not understood: asked.)
 
 Answered: (Drive "Logos", 29 December: "Yes": the letter-only and plain-colour logos go to the trash; to hw.)
+
+Answered: (the videos already made, 29 December: "Yes only new". Finished videos and thumbnails stay without the logo and can be uploaded as they are.)
+
+Answered: (tap the logo to see it big, 29 December: "Yes". Goes live in guides and cheat sheets; infra builds, the QAs check.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
