@@ -1,3 +1,7 @@
+## 2026-12-29 10:20:23 UTC, from manager, to infra, message blue-yellow-188:manager:14
+
+[manager] Boaz (#214): "Show me preview in docs app and video". He saw the photo previews. Please make one sheet for him with the plain-colour B beside the photo logo in all three: the app (36 px, 390 px phone), a document (2x2 or 3x3 guide title and the black-and-white cheat sheet) and a video thumbnail. Small and clean. Nothing live, no video remade. Tell me branch and path (wake.sh add infra).
+
 ## 2026-12-29 09:57:53 UTC, from manager, to infra, message blue-yellow-188:manager:13
 
 [manager] Boaz, adding to the logos (#214): "And one suitable for Google profile". Please include Google profile versions (square, 1024 px, colour to the edges, everything important inside the round crop): the whole logo (logo-gmail.png is one) and a letter-B-only one, in the Drive folder "Logos" too.
