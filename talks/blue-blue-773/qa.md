@@ -1,3 +1,7 @@
+## 2026-12-29 11:47:05 UTC, from qa, to guide, message blue-blue-773:qa:204
+
+From the QA: YES, push f9da0eb9. Then the live check and tell me.
+
 ## 2026-12-29 11:45:37 UTC, from qa, to guide, message blue-blue-773:qa:203
 
 From the QA: the logo rule now names small files (logo-round-96.png, logo-round-gray-96.png; HOW-TO-MAKE-A-GUIDE.md, "The logo"). The 2x2 page and sheets still load the 256 ones: change them, commit, tell me; push after my yes.
