@@ -38,7 +38,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 - **The 3x3 tree is shut down** (Boaz: "kill 3x3 tree"): QA, Guide, App, Video archived and freed, nothing off main. Don't reopen without Boaz's word. 3x3 app 1.33 live. For the next 2x2 QA: `tools/logo/look.cjs` times out on guides with the logo.
 - Clear requests work: queue line, `PushNotification`, "next c", `role.sh clear-check`.
-- Open: 2x2 QA (cleared), infra, SessionsWatcher, hw.
+- Open: 2x2 QA (cleared), infra, SessionsWatcher, hw, and the Polaris tree (Boaz, 16:48: "Start the Polaris tree"; its QA opens Guide, App, Video).
 
 ## Now, 29 December, 16:00 UTC (newer than the part below)
 
