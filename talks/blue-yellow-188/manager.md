@@ -1,3 +1,7 @@
+## 2026-12-29 11:45:02 UTC, from manager, to infra, message blue-yellow-188:manager:28
+
+[manager] Boaz (29 December): "Give me live application , in doc can it be tappable shiran the bug logo , give me preview". Read as: (1) yes, put his logo into the apps and give him the live links: ship it with the usual tests and the QAs' yes, the 2x2 and 3x3 first; (2) in the documents (guide pages, cheat sheets), tapping the small circle should show the big logo: a preview only, pictures of before and after the tap on a phone, nothing live. Tell me (wake.sh add infra --now) each as it is ready.
+
 ## 2026-12-29 11:36:59 UTC, from manager, to infra, message blue-yellow-188:manager:27
 
 [manager] To your 11:36 message: Boaz has confirmed the logo (see manager:25): push the logo_on.py change to main now, and put logo-round-96*.png on main for the guides. #140 may go live without any logo. Your sheet goes to him now; the apps wait for his word on it.
