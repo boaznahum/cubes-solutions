@@ -1,3 +1,7 @@
+## 2026-12-29 15:34:02 UTC, from manager, to infra, message blue-yellow-188:manager:34
+
+[manager] Boaz (29 December), asked "Are the Boaz Cubes pictures right?": "Yes". Put them and all-logos.png on main, then tell hw (or me) so that Drive "Logos" gets the new files in place of the old.
+
 ## 2026-12-29 15:27:09 UTC, from manager, to infra, message blue-yellow-188:manager:33
 
 [manager] Boaz (29 December): the name beside the logo is "Boaz Cubes", not "Cube Solutions". Draw again with it every logo picture that carries the name (wide ones, gmail, documents, all-logos.png; tools/logo/). Only the name beside the logo changes: the site keeps its own name. Show me one picture for him before anything uses it; after that hw replaces the files in Drive "Logos". After the tap-to-see-big (manager:32).
