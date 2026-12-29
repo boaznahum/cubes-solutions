@@ -1,3 +1,7 @@
+## 2026-12-29 11:48:13 UTC, from manager, to qa, message blue-blue-773:manager:12
+
+[manager] Boaz (29 December): "the logo in video is to small about 150% 200 is is ok adj the video to test it doesn't hide the video give me clip". 2x2 Video: after infra's push (88 of 1280 px), a new short clip in Drive "2x2/Logo sample". Look through the whole clip that the logo hides nothing (also in the busiest part of the film, not only the start). No voice calls, the finished film unchanged. Send me the link (wake.sh add 2x2-qa --now).
+
 ## 2026-12-29 11:45:08 UTC, from manager, to qa, message blue-blue-773:manager:11
 
 [manager] Boaz said yes to the logo in the apps: "Give me live application". Infra ships it; test and give your yes for your app, then tell me the link when live.
