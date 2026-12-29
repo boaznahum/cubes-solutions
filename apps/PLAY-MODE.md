@@ -2,7 +2,7 @@
 
 Boaz's wish, 2026-12-28: a mode that plays the solution by itself to the end, or until the reader goes back to the regular mode; Pause works in it. **He said yes to this design on 2026-12-29.** It is the same in every app: change nothing here for one app without his word.
 
-**The code:** the 3x3 app builds it first, on the branch `claude/role-3x3-app`; it is not tested yet and not on `main`. The common part is one file with nothing of the 3x3 in it, `apps/beginner-3x3/src/auto.js`; "Cube infra" can move it to `apps/shared/`. Look there before you write your own. The end of this page says how an app uses it.
+**The code:** live in the 3x3 app since version 1.30 (2026-12-29), tested, on `main`. The common part is one file with nothing of the 3x3 in it, `apps/beginner-3x3/src/auto.js`; "Cube infra" can move it to `apps/shared/`. Look there before you write your own. The end of this page says how an app uses it.
 
 ## In short
 
@@ -88,6 +88,6 @@ The file makes the group with both buttons, their words and their looks, the len
 
 ## Tests
 
-`apps/beginner-3x3/test/auto.cjs`, on the same branch: every state with its buttons, every button in Auto, the break at three speeds, the speed of the voice and of the turns, a change in the middle of a sentence, what ends and what holds it, a whole solution with one tap, small and sideways screens, Hebrew. Copy it; most of it needs only your app's name.
+`apps/beginner-3x3/test/auto.cjs`: every state with its buttons, every button in Auto, the break at three speeds, the speed of the voice and of the turns, a change in the middle of a sentence, what ends and what holds it, a whole solution with one tap, small and sideways screens, Hebrew. Copy it; most of it needs only your app's name.
 
 The trial page that Boaz saw, with its pictures, is made by the tools in `tools/beginner-3x3/app_test/play_mode/`; `places.cjs` there tries the switch in all five apps.
