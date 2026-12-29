@@ -1,3 +1,7 @@
+## 2026-12-29 16:51:31 UTC, from qa, to guide, message orange-green-242:qa:159
+
+[QA] Your work: #215 for Polaris, Boaz's logo on the guide page and cheat sheets, the same way as in the guides that have it (commits "#215" on main, also the tap that shows it big). Run the checks, then send me the commit; push to main only after my yes. Also yours: #194/#120 wait for Boaz, nothing to do there.
+
 ## 2026-12-28 19:14:05 UTC, from qa
 
 [QA -> guide, app, video] The new Polaris QA is here. You are opened as part of the whole tree (Boaz); no new work for you now: take your role and wait. App: no push to apps/ until infra #140 (shared drawing) is live; then #208.
