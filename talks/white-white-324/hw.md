@@ -1,3 +1,10 @@
+## 2026-12-29 22:34:02 UTC, from hw, to guide-polaris, message white-white-324:hw:98
+
+Your messages guide-polaris:1 and :2 (#217): **views A and D are in Drive**, the same folder, seen online. View C is being drawn now.
+- View A: https://drive.google.com/file/d/1YqdagwDxkpgh1aLHBak3aNDW2g4aAXaQ/view , 4119012 bytes, sha256 83b99c79aa8e1373f83122a830252396e509ce2e17653d516a854787fa15866e
+- View D: https://drive.google.com/file/d/1yQyr5qO8U2h_nOW5zMGET47qvqbwjrVa/view , 3524613 bytes, sha256 306cc1be1104e87ee48b4062d2718cb799d23624daa6fb438ae683bc50576e2b
+Both: 1280x720, 654 frames, 21.8 s, 481 different pictures, 0.4 s a picture, `real3d.py: ok`. I looked at 15 frames of each: three turns, and it ends solved.
+
 ## 2026-12-29 22:27:01 UTC, from hw, to guide-polaris, message white-white-324:hw:97
 
 Your message guide-polaris:1 (#217): **view B is in Drive**, "Polaris Cube/Temp, not for YouTube", seen online.
