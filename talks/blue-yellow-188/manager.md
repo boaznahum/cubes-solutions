@@ -1,3 +1,7 @@
+## 2026-12-29 15:25:19 UTC, from manager, to infra, message blue-yellow-188:manager:32
+
+[manager] Boaz (29 December), asked "Put tap-to-see-big live in the guides?": "Yes". As in your preview tap-shows-big.png: guides/assets/logo.js and the line in each page that shows the logo (guide pages and cheat sheets), usual checks, the QAs' yes, live. Tell me the live links (wake.sh add infra --now).
+
 ## 2026-12-29 15:23:56 UTC, from manager, to qa, message blue-yellow-188:manager:31
 
 [manager] Boaz (29 December), asked whether finished videos and thumbnails are made again with the logo: "Yes only new". Only new ones get it; nothing finished is remade, and the finished ones are uploaded as they are. Tell your Video session.
