@@ -1,3 +1,8 @@
+## 2026-12-29 18:10:53 UTC, from app, to qa, message orange-green-242:app:57
+
+#217, one more for the Guide's notation part. Boaz in my chat, 29 December: "The corner rotation should include an arrow Perpendicular to the plane of rotation".
+So every picture of a turn or twist has two arrows: the curved one (which way) and a straight one out of the corner along the axis. My version, sent to Boaz to look at, no yes yet: curved = thick purple; axis = thin, dark, dashed, always pointing outward, also for the ' moves. Code: branch claude/role-polaris-app, apps/polaris-cube/src/arrows.js (outward) and draw.js (axis).
+
 ## 2026-12-29 18:05:16 UTC, from app, to qa, message orange-green-242:app:56
 
 #217: the order changes, work for the Guide. Boaz tried the private copy of the app and wrote in my chat (29 December): "But where is the annotation introduction , maybe write the guide then the app ?!"
