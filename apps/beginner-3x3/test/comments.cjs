@@ -553,6 +553,11 @@ const TESTS = {
     }));
     return [!wrong.length, wrong.join('; ') || 'Back is at the top, beside the heading, above a list that is longer than the screen, in both languages'];
   } },
+  214: { says: 'the logo', test: async ({ page }) => {      // on the first screen, in the top line: a small file, over nothing; not on the guiding pages, where the links stand there
+    const wrong = [], see = p => p.evaluate(() => { const e = document.getElementById('logo'); if (!e || !e.checkVisibility()) return null; const r = e.getBoundingClientRect(), hit = [...document.querySelectorAll('.crumb button, #version, #name')].filter(x => x.checkVisibility()).some(x => { const range = document.createRange(); range.selectNodeContents(x); return [...range.getClientRects(), ...(x.matches('button') ? [x.getBoundingClientRect()] : [])].some(q => q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top); }); return { ok: e.complete && e.naturalWidth >= r.width * 3, hit, on: r.top >= 0 && r.left >= 0 && r.right <= innerWidth, middle: Math.abs((r.left + r.right) / 2 - document.documentElement.clientWidth / 2) < 2, kb: Math.round((performance.getEntriesByName(e.src)[0]?.decodedBodySize || 0) / 1024) }; });
+    await Promise.all([[390, 664], [320, 568], [667, 331], [1200, 800]].map(async ([w, h]) => { const p = await page('', { ...devices['iPhone 13'], viewport: { width: w, height: h }, deviceScaleFactor: 1 }); for (const he of ['', ' Hebrew']) { if (he) { await p.click('#lang'); await p.waitForTimeout(400); } const x = await see(p); if (!x || !x.ok || x.hit || !x.on || !x.middle || x.kb > 40) wrong.push(`${w}x${h}${he}: ${JSON.stringify(x)}`); } await ready(p, 5); if (await see(p)) wrong.push(`${w}x${h}: it is on the guiding pages`); wrong.push(...p.errors); }));
+    return [!wrong.length, wrong.slice(0, 4).join('; ') || 'on the first screen, in the middle of the top line, on four screens in both languages; covers nothing'];
+  } },
   209: { says: 'a number and a trash icon on each photo, and texts that name photos by number', test: async ({ page }) => {
     // Two pictures without a cube; the reader's way with real faces, both of one face and a seventh photo: photo_page.cjs
     const wrong = [], said = [];

@@ -54,6 +54,8 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #palette [aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
 #cubes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: .4rem; margin: .7rem 0; } #cubes button { padding: .15rem; min-width: 0; } #cubes canvas { display: block; width: 100%; max-width: min(var(--pic, 999px), calc(((100svh - 19rem) / var(--rows, 1) - .8rem) / var(--high, 1))); margin: 0 auto; } #which .row { margin-bottom: 0; } main:has(#which:not([hidden])) { padding-bottom: 0; }
 .link { background: none; border: 0; padding: .3rem .4rem; min-height: 44px; color: var(--accent); text-decoration: underline; white-space: nowrap; }
+/* the logo (#214): in the middle of the top line, only where the link of the language is: on the guiding pages there is no room */
+.crumb { position: relative; } #logo { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); } #lang:not([hidden]) ~ #logo { display: block; }
 .crumb a { white-space: nowrap; } #tools { white-space: nowrap; } @media (max-width: 374px) { .guiding .crumb { font-size: .85rem; } .guiding .crumb .link { font-size: .85rem; padding: .3rem .25rem; } }
 @media (max-width: 350px) { .guiding .crumb, .guiding .crumb .link { font-size: .8rem; } .guiding .crumb .link { padding-inline: .2rem; } }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
@@ -109,7 +111,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
+  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><img id="logo" src="../../guides/assets/logo/logo-small.webp" width="44" height="44" alt=""><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
   <h1 id="name">Beginner 3x3: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
