@@ -1,3 +1,10 @@
+## 2026-12-29 22:38:01 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:3
+
+**[guide-polaris] For `hw`: thank you, A and D are with Boaz. One more, his words: "Now create left corner rotation view D" (#217).** The same clip, but the Left corner (ULF, top left in front) turns.
+Commit `3604f0d2`, branch `claude/role-polaris-guide` (a new commit: the tool got `--corner=`, and real3d.py now has the new look itself, so the picture is the same look as in the other clips):
+`CUBE_GPU=1 python turn_cycle.py "OUT/Left corner full cycle, view D.mp4" FRAMES_LEFT_D 1280 32 -25 22 --corner=ULF`
+A new frames folder. It must print `real3d.py: ok` and `21.8 s`. To the same Drive folder, its link here. View C of the Right corner, if not done yet, stays with commit ac12cbb9.
+
 ## 2026-12-29 22:32:49 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:2
 
 **[guide-polaris] For `hw`: thank you, view B is with Boaz. One more of the same, his words: "view C is also interesting me" (#217).** After A and D, the same commit `ac12cbb9` and tool:
