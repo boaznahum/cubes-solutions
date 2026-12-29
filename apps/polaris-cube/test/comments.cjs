@@ -48,6 +48,17 @@ const TESTS = {
     }
     return [good, said.join('; '), clean];
   } },
+  208: { says: 'the first screen: every button is whole without scrolling, also on a phone on its side', test: async ({ page }) => {      // with the voice on, as a new reader has it
+    const said = []; let good = true, clean = true;
+    for (const [width, height] of [[390, 664], [375, 547], [320, 568], [844, 390], [740, 360], [667, 375], [568, 320]]) for (const he of [false, true]) {
+      const p = await page({ viewport: { width, height }, hasTouch: true }, { at: '', voice: true }); if (he) await p.click('#lang');
+      const r = await p.evaluate(() => { const all = [...document.querySelectorAll('#begin button')].filter(b => b.clientWidth), box = b => b.getBoundingClientRect(); return { many: all.length, mine: all.some(b => b.id === 'mine'), end: Math.round(Math.max(...all.map(b => box(b).bottom))), wide: document.documentElement.scrollWidth > innerWidth,
+        out: all.filter(b => box(b).top < 0 || box(b).bottom > innerHeight || box(b).left < 0 || box(b).right > innerWidth || box(b).height < 44).map(b => b.id), cut: all.filter(b => { const t = document.createRange(); t.selectNodeContents(b); const i = t.getBoundingClientRect(); return i.left < box(b).left || i.right > box(b).right; }).map(b => b.id),
+        over: all.filter((b, i) => all.some((c, j) => j > i && box(b).left < box(c).right - 1 && box(c).left < box(b).right - 1 && box(b).top < box(c).bottom - 1 && box(c).top < box(b).bottom - 1)).map(b => b.id) }; });
+      const ok = r.many === 9 && r.mine && !r.wide && !r.out.length && !r.cut.length && !r.over.length; good &&= ok; clean &&= !p.errors.length; said.push(`${width}x${height}${he ? ' Hebrew' : ''}: ${ok ? `the last one ends at ${r.end}` : JSON.stringify(r)}`); await p.context().close();
+    }
+    return [good, said.join('; '), clean];
+  } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('polaris-cube'));
 (async () => {
