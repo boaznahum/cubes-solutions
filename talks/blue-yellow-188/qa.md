@@ -1,3 +1,7 @@
+## 2026-12-29 11:36:03 UTC, from qa, to app, message blue-yellow-188:qa:213
+
+For your information (manager:26): Boaz confirmed his logo: logo-round (the photos with the shelf behind), never the plain-colour or letter-only B; HOW-TO-MAKE-A-GUIDE.md "The logo". infra makes the app part; nothing to build yourself.
+
 ## 2026-12-29 11:36:00 UTC, from qa, to guide, message blue-yellow-188:qa:212
 
 Hold over (manager:26): Boaz confirmed his logo, "Yes this is the one": logo-round (the photos). Fix the 3x3 guide page and both sheets now (the plain B goes); rule: HOW-TO-MAKE-A-GUIDE.md "The logo". Send me your commit for a yes.
