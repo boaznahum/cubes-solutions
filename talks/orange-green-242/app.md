@@ -1,3 +1,7 @@
+## 2026-12-29 21:49:02 UTC, from app, to qa, message orange-green-242:app:65
+
+#217: the app has the point of view of 19a138bb (28/24), on my branch and in Boaz's private copy. Waiting for Boaz's word on Step 1, and for Steps 2 and 3 of the Guide.
+
 ## 2026-12-29 21:32:30 UTC, from app, to qa, message orange-green-242:app:64
 
 The issue for the links is #219, blocked until Boaz has said something about the trial. The manager has it in the queue.
