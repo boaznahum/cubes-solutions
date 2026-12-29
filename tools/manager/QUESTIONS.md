@@ -27,6 +27,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 1s. *Notification.* **[#140, shared buttons]** (29 December, 13:46 UTC) The shared row of buttons is live in all five apps, with no visible change. Infra is free for new work.
 1t. *Notification.* **[#215, tap the logo]** (29 December, 15:40 UTC) Live on the 2x2 and 3x3 guide pages and cheat sheets. The other guides have no logo yet.
 1r. *Notification.* **[#140, My cubes]** (infra, 29 December, 06:03 UTC) "My cubes" with its buttons is live in all five apps (2x2 1.22, 3x3 1.29, bandaged 2.26, Polaris 1.12, Skewb 1.22); not tried on a real phone.
+1u. *Question.* **[Polaris clips]** (hw, 29 December, 16:11 UTC) The drafts and drawn pictures are gone. Three finished silent clips of the old shape are still in Drive ("Corner turn", "Elevator", "Star algorithm, old shape"), with the working files of the voice (voice-stars-0/-1, polaris-voice-sentences.zip). Move these to the trash too? yes / no
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
@@ -37,8 +38,6 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 Nothing.
 
 ## Pending
-
-**[#216, 2x2 part 1 with the logo]** (29 December) Do you approve the video? https://drive.google.com/file/d/1B4LBFPaJ5HgIB4cOc7i2iE1XVsBcbqO5/view
 
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
@@ -81,8 +80,6 @@ Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Pol
 Answered: (Polaris app and search engines, 28 December, 13:12 UTC: "Of course, yes": "noindex" off; passed to the Polaris QA.)
 Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list.)
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
-1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
-
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
 Answered: (the purple arrows of the five guides, 28 December, Boaz, on the before and after sheet: "Purple arrows look good". The push still needs Boaz's own line, task 8.)
@@ -132,6 +129,8 @@ Answered: (the logo overview sheet, 29 December: "Yes": drawn again with only hi
 Answered: (play mode in the other apps, 29 December: "Yes". Skewb, bandaged, Polaris; to infra.)
 
 Answered: ("But if you fix app then also add the logo", 29 December: all five live apps have it on the first screen, not while guiding; told him, and infra keeps it.)
+
+Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2 sample approved; the three Polaris voices approved, hw told the drafts may go.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
