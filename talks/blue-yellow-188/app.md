@@ -1,3 +1,7 @@
+## 2026-12-29 07:08:32 UTC, from app, to qa, message blue-yellow-188:app:101
+
+3x3 app 1.30 is live: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/ (main b2698f37). The site shows 1.30 and its notes in both languages. comments.cjs and the Auto and speed tests run against the live site now; I write the result. Then I set the issues.
+
 ## 2026-12-29 06:54:49 UTC, from app, to qa, message blue-yellow-188:app:100
 
 3x3 app 1.30: browser.cjs part 3 beside itself on 1.29: 388 s there, 399 s on 1.30, both green. So Auto doesn't slow the app; the test is that slow on main too, and qa.py's limit of 300 s cuts it off in both. Nothing else runs here; I wait for your yes to c65c44fb.
