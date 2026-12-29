@@ -34,6 +34,15 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
+## Now, 29 December, 20:40 UTC (saved for a /clear)
+
+- **After the clear:** pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background. Then `role.sh clear-check manager`.
+- **Open:** Polaris tree (QA 01YRgLpcfe64aYHWc8fkQtoy; Guide 01YRgLpZQvTyx2c8ZDbo1DTr, on #217 up to the end of Step 1, nothing live yet, Boaz answers in its chat), 2x2 QA, infra, SessionsWatcher, hw.
+- **Twilio is upgraded** (29 December): a bought US number, Boaz's mobile as Verified Caller ID; `call.py ring` and `ring "sentence"` tested. The hw session may call too: Boaz set the two variables on the home computer; its test call is not yet reported.
+- **GitHub Actions are off** (Boaz: "Stop all GitHub actions for this repo"); only Pages publishing runs.
+- **All five apps** have Auto and the speed with the voice (#211, #212); bandaged 2.29, Polaris 1.15. #218: Polaris arrows, later.
+- **Queue:** `QUESTIONS.md`.
+
 ## Effort
 
 Polaris guide on high: Boaz, 29 December, "Yes for limited time". When Step 1 (#217) is live (the guide says so), tell Boaz to type `/effort medium` in its chat.
