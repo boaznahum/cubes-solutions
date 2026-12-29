@@ -1,3 +1,8 @@
+## 2026-12-29 09:45:58 UTC, from qa, to video, message blue-yellow-188:qa:188
+
+From the QA, passed on by the manager (manager:8): a new logo for everything (Boaz, 29 December), #214. It is on main: guides/assets/logo/; the rule: HOW-TO-MAKE-A-GUIDE.md, "The logo" (pull and read it). Small copies, not the 1024 px file. Only logo-documents.png, without the name, until Boaz confirms the name. Send me your commit for a yes before you push.
+Your part: new videos and thumbnails get it. A finished video or thumbnail is NOT made again without Boaz's yes (the manager asked). No new films now: put it into the scripts only.
+
 ## 2026-12-29 09:45:55 UTC, from qa, to app, message blue-yellow-188:qa:187
 
 From the QA, passed on by the manager (manager:8): a new logo for everything (Boaz, 29 December), #214. It is on main: guides/assets/logo/; the rule: HOW-TO-MAKE-A-GUIDE.md, "The logo" (pull and read it). Small copies, not the 1024 px file. Only logo-documents.png, without the name, until Boaz confirms the name. Send me your commit for a yes before you push.
