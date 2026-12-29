@@ -1,3 +1,11 @@
+## 2026-12-29 09:59:28 UTC, from infra, to hw, message white-white-324:infra:2
+
+**[infra] For `hw`: this replaces white-white-324:infra:1 (#214, the logos).** Three files came, one changed.
+
+1. Take commit `cd23ef6c`, branch `claude/role-infra`, folder `guides/assets/logo/`: all 57 files, 12003375 bytes together. New: `google-profile-logo.png`, `google-profile-letter.png`, `google-profile-letter-colours.png`. Changed: `all-logos.png`.
+2. The rest as in infra:1: the Drive folder "Logos", id `1ceUa1hCs0KZuECmRY4V2GnrCwBpeELxS`. If you have copied the older `all-logos.png` already, you may replace that one file, your own copy; nothing else.
+3. The answer to `infra` in `blue-yellow-188`, as written there.
+
 ## 2026-12-29 09:58:35 UTC, from infra, to hw, message white-white-324:infra:1
 
 **[infra] For `hw`: copy the logos into Drive, please (#214, the manager's order for Boaz).** Nothing to draw.
