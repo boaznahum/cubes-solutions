@@ -1,3 +1,7 @@
+## 2026-12-29 11:33:59 UTC, from manager, to qa, message blue-yellow-188:manager:24
+
+[manager] HOLD: Boaz (29 December): "Please let me confirm". This stops messages blue-yellow-188:manager:21, 22 and blue-blue-773:manager:8: change nothing more on the site, ship no app version with any logo, until Boaz has confirmed. If you already pushed the change, say so. Pass it to your Guide.
+
 ## 2026-12-29 11:33:57 UTC, from manager, to infra, message blue-yellow-188:manager:23
 
 [manager] HOLD: Boaz (29 December): "Please let me confirm". This stops messages blue-yellow-188:manager:21, 22 and blue-blue-773:manager:8: change nothing more on the site, ship no app version with any logo, until Boaz has confirmed. If you already pushed the change, say so. Infra: make one preview sheet with HIS logo (logo-round, the photos) as a small circle top left in the app, guide page, black-and-white sheet, video and thumbnail; nothing live. Branch and path: wake.sh add infra --now.
