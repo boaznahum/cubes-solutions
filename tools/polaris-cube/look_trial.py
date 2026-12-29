@@ -4,6 +4,9 @@ not changed: this sets its numbers anew for one run, so no picture of the guide 
 
     python3 -B tools/polaris-cube/look_trial.py OUT_DIR old|new [name=value ...]     # two stills: face.png, corner.png
     python3 -B tools/polaris-cube/look_trial.py OUT_DIR sheet                        # photo | old | new, from the stills
+    python3 -B tools/polaris-cube/look_trial.py OUT_DIR old-moves|new-moves          # a turn and a twist, on the way
+    python3 -B tools/polaris-cube/look_trial.py OUT_DIR moves                        # old | new, from those
+    python3 -B tools/polaris-cube/look_trial.py OUT_DIR views                        # the new look from two points of view
 
 The numbers of NEW are the trial; a name=value on the command line changes one for that run."""
 import os
@@ -12,8 +15,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-NEW = dict(GAP=0.006,              # half the groove between a corner and its leaf (real3d: 0.003, a hairline)
-           TIP=0.97,               # the star's tips, from the middle of the face (0.98)
+NEW = dict(GAP=0.008,              # half the groove between a corner and its leaf (real3d: 0.003, a hairline)
+           TIP=0.985,              # the star's tips, from the middle of the face (0.98)
+           TIP_ROUND=0.05,         # how far from a tip its rounding starts (0.14): pointed, as on the corner photos
+           BEND_ROUND=0.06,        # and from an inner bend (0.13): a tight bend
            BEND=0.25,              # its inner bends (0.25)
            LEAF_BLUNT=0.222,       # the leaf's side along the star: farther from the star at its blunt end (0.195), so the
            #                         groove is wide at the star's bend and narrow at its tip, as on the photos
@@ -22,10 +27,12 @@ NEW = dict(GAP=0.006,              # half the groove between a corner and its le
            SKIRT_TOP=0.84,         # and the floor of the grooves lies deeper (0.86)
            WIDTH=0.085,            # the rounding of the edges (0.05)
            TOP=0.55,               # of that, round the top of a piece (0.4)
-           LIP=0.012,              # the rounding of the lips of a groove, cut after the rest (none)
-           FINS=0,                 # the plates that close a hairline: 0 = not drawn
+           LIP=0.02,               # the rounding of the lips of a groove, cut after the rest (none)
+           FINS=1,                 # the plates in a groove, in the colours of its two pieces: its floor. 0 = not drawn, and
+           #                         the groove is a black line; their dark bands at the cube's edges are never drawn
            FLOOR=0.34,             # the floor of the groove round a star: the corners' skirts reach out to a star with this bend
            STEM=0.30,              # under its middle a star has a stem, so wide for each 1 of depth: no view through the puzzle
+           ROUGH=0.32, COAT=0.25,  # the plastic: a soft shine, so that the rounded edges catch the light (0.5, 0)
            DARK=(72, 68, 64))      # the inside (20, 20, 22): a shadow, not a black hole
 
 
@@ -33,7 +40,8 @@ def setup(v):
     import real3d as R
     R.GAP, R.TIP, R.INNER_CORNER = v["GAP"], (v["TIP"], 0.0), (v["BEND"], v["BEND"])
     R.LEAF_BLUNT, R.LEAF_FOOT, R.STAR_DEPTH, R.DARK = v["LEAF_BLUNT"], v["LEAF_FOOT"], v["STAR_DEPTH"], tuple(v["DARK"])
-    R.SKIRT_TOP = v["SKIRT_TOP"]
+    R.SKIRT_TOP, R.ROUGH, R.COAT = v["SKIRT_TOP"], v["ROUGH"], v["COAT"]
+    R.ROUND["star"] = lambda p: v["TIP_ROUND"] if R.np.sum(R.np.abs(p) > 0.8) > 1 else v["BEND_ROUND"]
     R.OUTLINES, R.TOUCH = R.outlines(R.GAP), R.outlines(0)
     R.MIDDLE = {q: R.np.mean([p for _, pts in faces for p in pts], axis=0) for q, faces in R.OUTLINES.items()}
     old = R.solid
@@ -66,7 +74,7 @@ def lips(R, v):
     import math
     for q, o in R.build.pieces.items():
         for ch in o.children:
-            if ch.name.startswith("fin") and not v["FINS"]:
+            if ch.name.startswith("fin") and (ch.get("dark") or not v["FINS"]):
                 ch.hide_render = True
         if q[0] != "star" and v["LIP"]:
             b = o.modifiers.new("lip", "BEVEL")
@@ -116,7 +124,7 @@ def stills(out, which, more):
         R.pose = (lambda pose: lambda *a, **k: (pose(*a, **k), lips(R, dict(v, LIP=0))))(R.pose)   # pose() shows the dark plates again
     R.pose(0)
     R.render(os.path.join(out, f"{which}-face.png"), front="B", top="U", yaw=0, pitch=0, px=760, samples=24, scale=2.25)
-    R.render(os.path.join(out, f"{which}-corner.png"), front="B", top="D", yaw=28, pitch=24, px=760, samples=24, scale=3.8)
+    R.render(os.path.join(out, f"{which}-corner.png"), front="L", top="D", yaw=42, pitch=36, px=1520, samples=24, scale=3.7)   # as corner-solved-red-blue-white-5.jpg
     R.pose(60)
     R.render(os.path.join(out, f"{which}-turning.png"), front="F", top="U", yaw=28, pitch=24, px=760, samples=24, scale=4.6)
     if "TURN" in more:                                         # half way into a turn: do the pieces pass each other?
@@ -124,33 +132,123 @@ def stills(out, which, more):
         R.render(os.path.join(out, f"{which}-midturn.png"), front="F", top="U", yaw=28, pitch=24, px=760, samples=24, scale=4.6)
 
 
-def sheet(out):
-    from PIL import Image, ImageDraw, ImageFont, ImageOps
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
-    photo = lambda n, box: ImageOps.exif_transpose(Image.open(os.path.join(HERE, "photos", n))).crop(box)   # noqa: E731
-    rows = [("face", photo("face-solved-white-straight.jpg", (20, 230, 860, 1070))),
-            ("corner", photo("start-cube-white-red-green.jpg", (0, 110, 600, 710))),
-            ("turning", photo("start-turning-yellow.jpg", (0, 100, 600, 700)))]
-    side = 760
-    im = Image.new("RGB", (3 * side + 40, len(rows) * side + 70), (251, 250, 247))
+MOVES = [("turning", "The turning position", dict(twist=60)),
+         ("turn-40", "A turn of the Right corner, a third of the way", dict(twist=60, turn=("URF", -40))),
+         ("turn-80", "The same turn, two thirds of the way", dict(twist=60, turn=("URF", -80))),
+         ("twist-40", "A twist of the Right corner, a third of the way", dict(twist=dict(ALL60 := {}, URF=20))),
+         ("twist-80", "The same twist, two thirds of the way", dict(twist=dict(ALL60, URF=-20)))]
+
+
+def moves(out, which, more):
+    """The stills of a turn and of a twist on their way, clockwise, in the point of view of the guide."""
+    import real3d as R
+    v = dict(NEW, **more)
+    if which == "new":
+        R = setup(v)
+    R.build(R.START)
+    if which == "new":
+        lips(R, v)
+        if v["STEM"]:
+            stems(R, v)
+        R.pose = (lambda pose: lambda *a, **k: (pose(*a, **k), lips(R, dict(v, LIP=0))))(R.pose)
+    for name, _, p in MOVES:
+        if os.path.exists(os.path.join(out, f"{which}-{name}.png")) and "AGAIN" not in more:
+            continue
+        if isinstance(p["twist"], dict):
+            p = dict(p, twist=dict({R.cname(c): 60 for c in R.CORNERS}, **p["twist"]))
+        R.pose(**p)
+        R.render(os.path.join(out, f"{which}-{name}.png"), front="F", top="U", yaw=28, pitch=24, px=900, samples=24, scale=4.5)
+
+
+VIEWS = [("A", "A: as the 3x3 guide", dict(yaw=45, pitch=35.26)), ("B", "B: as chosen today", dict(yaw=28, pitch=24))]
+
+
+def views(out, more):
+    """The new look from the two points of view: cube shape, turning position, and a turn on its way."""
+    from PIL import Image, ImageDraw, ImageFont
+    v = dict(NEW, **more)
+    R = setup(v)
+    R.build(R.START)
+    lips(R, v)
+    stems(R, v)
+    R.pose = (lambda pose: lambda *a, **k: (pose(*a, **k), lips(R, dict(v, LIP=0))))(R.pose)
+    poses = [("cube", dict(twist=0), 3.9), ("turning", dict(twist=60), 4.5), ("turn", dict(twist=60, turn=("URF", -60)), 4.6)]
+    side = 800
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 40)
+    im = Image.new("RGB", (2 * side + 20, len(poses) * side + 80), (251, 250, 247))
     d = ImageDraw.Draw(im)
-    for i, t in enumerate(("Your photo", "Now", "Trial")):
-        d.text((i * (side + 20) + side / 2, 34), t, fill=(60, 60, 60), font=font, anchor="mm")
-    for j, (name, ph) in enumerate(rows):
-        im.paste(ph.resize((side, side)), (0, 70 + j * side))
+    for j, (name, p, scale) in enumerate(poses):
+        R.pose(**p)
+        for i, (key, title, view) in enumerate(VIEWS):
+            f = os.path.join(out, f"view-{key}-{name}.png")
+            R.render(f, front="F", top="U", px=side, samples=24, scale=scale, **view)
+            x = Image.open(f)
+            im.paste(x, (i * (side + 20), 80 + j * side), x)
+            d.text((i * (side + 20) + side / 2, 40), title, fill=(60, 60, 60), font=font, anchor="mm")
+    im.save(os.path.join(out, "look-views.png"))
+    print("wrote", os.path.join(out, "look-views.png"))
+
+
+def moves_sheet(out):
+    from PIL import Image, ImageDraw, ImageFont
+    font = lambda n: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", n)   # noqa: E731
+    side = 900
+    im = Image.new("RGB", (2 * side + 20, len(MOVES) * (side + 70) + 70), (251, 250, 247))
+    d = ImageDraw.Draw(im)
+    for i, t in enumerate(("Now", "New look")):
+        d.text((i * (side + 20) + side / 2, 36), t, fill=(60, 60, 60), font=font(40), anchor="mm")
+    for j, (name, title, _) in enumerate(MOVES):
+        y = 70 + j * (side + 70)
+        d.text((side + 10, y + 30), title, fill=(110, 108, 104), font=font(34), anchor="mm")
         for i, which in enumerate(("old", "new")):
             p = os.path.join(out, f"{which}-{name}.png")
             if os.path.exists(p):
                 x = Image.open(p)
-                im.paste(x, ((i + 1) * (side + 20), 70 + j * side), x)
+                im.paste(x, (i * (side + 20), y + 60), x)
+    im.save(os.path.join(out, "look-moves.png"))
+    print("wrote", os.path.join(out, "look-moves.png"))
+
+
+def sheet(out):
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+    photo = lambda n, box: ImageOps.exif_transpose(Image.open(os.path.join(HERE, "photos", n))).crop(box)   # noqa: E731
+    five = "corner-solved-red-blue-white-5.jpg"                 # 1600 x 1200
+    rows = [("corner", photo(five, (225, 0, 1375, 1150)), None),
+            ("corner", photo(five, (520, 250, 1100, 830)), CLOSE),
+            ("face", photo("face-solved-white-straight.jpg", (20, 230, 860, 1070)), None),
+            ("turning", photo("start-turning-yellow.jpg", (0, 100, 600, 700)), None)]
+    side = 760
+    im = Image.new("RGB", (3 * side + 40, len(rows) * (side + 20) + 70), (251, 250, 247))
+    d = ImageDraw.Draw(im)
+    for i, t in enumerate(("Your photo", "Now", "Trial")):
+        d.text((i * (side + 20) + side / 2, 34), t, fill=(60, 60, 60), font=font, anchor="mm")
+    for j, (name, ph, box) in enumerate(rows):
+        im.paste(ph.resize((side, side), Image.LANCZOS), (0, 70 + j * (side + 20)))
+        for i, which in enumerate(("old", "new")):
+            p = os.path.join(out, f"{which}-{name}.png")
+            if os.path.exists(p):
+                x = Image.open(p)
+                x = (x.crop(box) if box else x).resize((side, side), Image.LANCZOS)
+                im.paste(x, ((i + 1) * (side + 20), 70 + j * (side + 20)), x)
     im.save(os.path.join(out, "look-trial.png"))
     print("wrote", os.path.join(out, "look-trial.png"))
+
+
+CLOSE = (420, 330, 1100, 1010)       # of the corner still: round the corner nearest to the eye
 
 
 if __name__ == "__main__":
     out, which = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
+    more = {a.split("=")[0]: eval(a.split("=")[1]) for a in sys.argv[3:]}
     if which == "sheet":
         sheet(out)
+    elif which == "views":
+        views(out, more)
+    elif which == "moves":
+        moves_sheet(out)
+    elif which.endswith("-moves"):
+        moves(out, which.split("-")[0], more)
     else:
-        stills(out, which, {a.split("=")[0]: eval(a.split("=")[1]) for a in sys.argv[3:]})
+        stills(out, which, more)
