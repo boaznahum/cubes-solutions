@@ -1,3 +1,7 @@
+## 2026-12-29 11:36:42 UTC, from qa, to app, message blue-blue-773:qa:200
+
+From the QA: the hold is over. The logo is Boaz's C4 circle (logo-round*.png). The app's logo is infra's work; nothing of the app ships before Boaz has seen it. Nothing for you now.
+
 ## 2026-12-29 11:36:40 UTC, from qa, to guide, message blue-blue-773:qa:199
 
 From the QA: Boaz confirmed his logo (the manager, and the rule on main). YES, push 575d6384 now (main merged in). Then the live page and both sheets, your line in #215, checks, and tell me.
