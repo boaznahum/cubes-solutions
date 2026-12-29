@@ -1,4 +1,4 @@
-Saved 2026-12-29 20:58 UTC, commit 7386104e4
+Saved 2026-12-29 21:07 UTC, commit 7386104e4
 
 Saved 2026-12-29 20:09 UTC, commit de8a01fab
 
@@ -15,3 +15,5 @@ Saved 2026-12-29 20:09 UTC, commit de8a01fab
 19:30 Guide: Boaz read its draft (artifact, in the Guide's chat) and asked for a new round on Step 1 ("fix the first step then we will move to stars"); no commit for my yes until after it. Live guide waits.
 
 **Boaz, 29 Dec, in my chat:** "when the guide is ready ask the app to start working on the app". So: once the Guide's #217 is approved and on main, tell the App (talk, `app`) to start it; don't wait for Boaz to say it again. (Read as "ready" = Boaz liked it, my yes, live.)
+
+**Changes the note above** (Boaz, 29 Dec): "No need live a local artifact is ok also when step one is done app can start it". Step 1 done in the Guide's artifact: tell the App to start at once. Asked the Guide to send link + commit when done. App's version stays off main until the guide's Step 1 is live (my choice, told Boaz).
