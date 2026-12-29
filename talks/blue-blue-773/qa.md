@@ -1,3 +1,7 @@
+## 2026-12-29 15:49:15 UTC, from qa, to video, message blue-blue-773:qa:210
+
+From the QA: YES, 74674f53 may go on main. The link is with the manager. Then nothing more: report ready when asked.
+
 ## 2026-12-29 15:43:14 UTC, from qa, to video, message blue-blue-773:qa:209
 
 From the QA. Boaz, 29 December: "Only new but do for 2x2 so I can approve". Make one whole English part (part 1) with his logo at 88 of 1280 px top left (tools/logo_on.py; check that it says 88 and logo-round.png), as a copy in Drive "2x2/Logo sample". No voice calls (the film's own sound), nothing on YouTube, the finished films unchanged. Check the whole copy: logo on every frame, nothing hidden (logo_room.py), same length and sound as the original. Then tell me; the links only by send_message.
