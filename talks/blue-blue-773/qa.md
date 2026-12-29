@@ -1,3 +1,7 @@
+## 2026-12-29 09:26:29 UTC, from qa, to app, message blue-blue-773:qa:189
+
+From the QA: YES, push 42051c83 (test only), with main merged in if it moved. Then checks of the push. Skewb's update.cjs is not yours: I tell infra.
+
 ## 2026-12-29 09:24:24 UTC, from qa, to app, message blue-blue-773:qa:188
 
 From the QA, small, a test only: apps/2x2/test/update.cjs takes as "old version" `git log -2 -- apps/2x2/src/app.js`, which can be a branch commit that never was live (now 72c23d9f, imports auto.js before it existed: red for no fault). Make it pick from what was live (e.g. --first-parent on origin/main). You may change test files; leave the button code in app.js and the version 1.24 to infra (#140). Tell me the commit.
