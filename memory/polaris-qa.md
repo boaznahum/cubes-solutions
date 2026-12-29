@@ -1,4 +1,4 @@
-Saved 2026-12-29 21:51 UTC, commit 85bf925f1
+Saved 2026-12-29 21:55 UTC, commit 85bf925f1
 
 Saved 2026-12-29 20:09 UTC, commit de8a01fab
 
@@ -21,3 +21,4 @@ Saved 2026-12-29 20:09 UTC, commit de8a01fab
 21:52 Boaz: images much worse than 3x3/2x2, not like his Polaris; "Yes, I want to try to improve it". Guide asked (talk) for a trial of real3d.py next to his photo (and a corner photo from him); app, video, main unchanged until his yes. Script tools/polaris-cube/compare_looks.cjs on my branch.
 21:52 Boaz: "And let me see a preview before committing." No commit of the model change until he has seen the preview (told Guide).
 21:51 Guide (66): trial model first; Step 2 drawing stopped until Boaz likes the look, text goes on; Step 2 gets a simpler rule (tell App with the Step 2 commit). Boaz on Step 1 draft, 21:48 in Guide chat: "Almost let's continue" (not a yes for main).
+#208 approved 0e90221d9 (after push: bash tools/checks.sh in 5 min). Boaz (guide:67): the look of real3d.py before any fix to guide/app/video; App told to start no new fix; video is idle.
