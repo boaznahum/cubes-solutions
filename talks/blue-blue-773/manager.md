@@ -1,3 +1,7 @@
+## 2026-12-29 16:08:06 UTC, from manager, to qa, message blue-blue-773:manager:16
+
+[manager] Boaz (29 December): "Yes, logo in movie is ok". Approved as in the 2x2 part 1 sample. Tell your Video session. No answer needed.
+
 ## 2026-12-29 15:42:38 UTC, from manager, to qa, message blue-blue-773:manager:15
 
 [manager] Boaz (29 December): "Only new but do for 2x2 so I can approve", then "Yes , but the guides of 2x2 go to live". Read as: only new videos get the logo, and he wants a 2x2 one to approve. Video session: one whole English part (part 1) with the logo at 88 of 1280 px, as a copy in Drive "2x2/Logo sample". No voice calls, nothing on YouTube, the finished films unchanged. Send me the link (wake.sh add 2x2-qa --now). The guides are live already: nothing to do there.
