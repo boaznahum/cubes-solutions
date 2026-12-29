@@ -36,6 +36,8 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
+Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the manager to impelent on 2x2": 3x3 ticked on #211, #212; 2x2 QA opened.)
+
 ## Blocks others
 
 Nothing.

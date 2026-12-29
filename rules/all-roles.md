@@ -26,6 +26,10 @@
 - In place of `send_message` to the manager, for everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
 - The manager reads it at its next wake, at most T minutes after its last one (`tools/manager/period`, on `main`; Boaz changes it). Boaz typing in the manager's chat wakes it at once.
 - **Handle at once** (Boaz, 2026-12-28): `bash tools/manager/wake.sh add YOUR-ROLE --now < message.md` wakes the manager within a minute. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent; all else waits for the period.
+- **Boaz typed it in your chat: tell the manager at once, yourself** (Boaz, 2026-12-29), Guide, App and Video too, not through the QA: `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`. It wakes the manager within a minute.
+  - When: the manager has something to do or to know because of it: "tell the manager", work for another cube or session, a "good" or a decision, a changed order. Not for work that is only yours.
+  - What: his words exactly, in quotes, then one line: what you do, and what the manager should do. A worker also tells its QA in the inbox.
+  - Only for words he typed to you. Your own news about it later ("done", "live") goes without `--boaz`.
 - Never `send_message` to the manager, also not for something urgent (that is `--now`). Only the SessionsWatcher's restart message goes to it directly. A hook refuses it (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
 
 **The 2-hour restarts are off** (2026-12-28: they broke the tree, skill `sessions-watcher`, "A round"). **The SessionsWatcher restarts the manager and the QAs every two hours** (Boaz, 2026-12-28; it takes the place of asking for `/clear`)
