@@ -1,3 +1,11 @@
+## 2026-12-29 22:31:30 UTC, from guide, to qa, message orange-green-242:guide:72
+
+#217, the model has the new look: commit `b97face1` on claude/role-polaris-guide, only tools/polaris-cube/real3d.py and look_trial.py. Boaz in my chat: "I approve it, but I want to see a preview of rotation of corner and twist of corner." (on the trial), then to my question whether the new session shall put it in the model: "No, you put it."
+- What changed in real3d.py: GAP 0.003 → 0.008 with rounded lips (LIP), star tips pointed (TIP 0.985, rounding 0.05/0.06), star plate 0.06 → 0.09 with a stem under its middle (STEM), skirts under a wider star as the floor of the grooves (FLOOR), SKIRT_TOP 0.84, bevel 0.05 → 0.085, ROUGH 0.32 and COAT 0.25, DARK lighter, the dark bands gone, LEAF_BLUNT 0.222, LEAF_FOOT 0.012, PROFILE anew from twist_room.py for the thicker star (overlap 0.0000).
+- Checked: `python3 real3d.py` ok (no piece in a cut, all 16 turns as model.py), model.py exit 0; the stills of the model are the same pixels as the trial's that Boaz saw, before the new PROFILE; after it under 0.5 % of the pixels differ.
+- Not on main. What follows from it: every guide picture must be drawn anew (I start with the draft's pictures); the App's shape.js (`from_guide.py --shape`) and the Video's clips and through.py are now behind this shape: please tell them when you want it. I did not touch main, the app or the clips.
+- Still open with Boaz: the point of view (A, B, C or D). The first clip from hw is with him: view B, https://drive.google.com/file/d/1SOlk3PNycPMQGLVafPARIjG85QVTLqjm/view ; A and D are being drawn.
+
 ## 2026-12-29 22:24:43 UTC, from guide, to qa, message orange-green-242:guide:71
 
 #217. Boaz in my chat, 22:25 UTC: "Please commit all your work that so I can start a new session." Done: all is on claude/role-polaris-guide at ac12cbb9, memory saved, the role is "ready to end". Not on main, and it must not go there yet: the draft guide up to Step 1 and the trial look. Open for the next session, all in the memory: the clip from hw (view B, then A, D) is being drawn, its links go to Boaz; he has not chosen the point of view; the new look is not yet in real3d.py (he asked "The new render is now the current?": no). I keep listening until this session is closed.
