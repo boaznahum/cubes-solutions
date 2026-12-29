@@ -134,6 +134,7 @@ const TESTS = {
     return [r.black < .02 && r.dark > .005 && r.yellow > .03, `black ${(r.black * 100).toFixed(1)} %, seams and black ${(r.dark * 100).toFixed(1)} %, the guide's yellow ${(r.yellow * 100).toFixed(1)} %`];
   } },
 };
+Object.assign(TESTS, require('../../shared/test/_common.cjs')('skewb'));
 TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 146), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : '', false), done = {}; let bad = 0;

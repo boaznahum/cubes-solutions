@@ -587,6 +587,7 @@ const TESTS = {
     return [!bad.length, bad.slice(0, 4).join('; ') || `no black border on six sides, light and dark (at most ${Math.max(...lines)} of 100 points are dark), and dark holes round each centre`];
   } },
 };
+Object.assign(TESTS, require('../../shared/test/_common.cjs')('beginner-3x3'));
 
 process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${String(e.message).split('\n')[0]})`));      // one test that fails must not stop all the others: the test itself says it too
 
