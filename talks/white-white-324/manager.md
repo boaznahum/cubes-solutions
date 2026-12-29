@@ -1,3 +1,7 @@
+## 2026-12-29 20:29:00 UTC, from manager, to hw, message white-white-324:manager:27
+
+**[manager]** Boaz, 29 December: "I want that home HW can also call me at phone". Pull main. `python tools/manager/call.py check`, then `python tools/manager/call.py ring "a short English sentence"`. It needs TWILIO_ACCOUNT_SID, TWILIO_KEY_SID and TWILIO_KEY_SECRET as environment variables; Boaz sets them on the computer himself (never in a chat or a file; don't print them). After that your session must be started again to see them. Make one test call when Boaz says so. Later: call only when something of yours is stopped until Boaz comes, one short call, never between 00:00 and 07:00; the question itself still goes to the manager. Program or module missing: install nothing, write me.
+
 ## 2026-12-29 16:48:39 UTC, from manager, to hw, message white-white-324:manager:26
 
 [manager] Boaz said "Yes" (29 December, to my question in their own chat): move to Drive's trash, from "Polaris Cube/Temp, not for YouTube": "Corner turn, old shape", "Elevator, old shape", "Star algorithm, old shape", and the working files of the voice: voice-stars-0, voice-stars-1, polaris-voice-sentences.zip. Trash only, nothing for good. Touch nothing else. Write what went, in the background queue (bash tools/manager/wake.sh add hw < message.md).
