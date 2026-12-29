@@ -1,3 +1,7 @@
+## 2026-12-29 16:08:10 UTC, from manager, to hw, message white-white-324:manager:25
+
+[manager] For hw. Boaz (29 December): "Polaris clip is ok" (the three clips with the English voice, Drive "Polaris Cube/Temp, not for YouTube"). The drawn pictures and the old drafts of these three clips may go now. The silent clips and the three "English voice" ones stay. Answer here what went.
+
 ## 2026-12-29 12:27:39 UTC, from manager, to hw, message white-white-324:manager:24
 
 [manager] For hw. Boaz (29 December), asked "Delete the letter-only and plain-colour logos from Drive?": "Yes". In the Drive folder "Logos" move to the trash (not delete forever) only: every file whose name begins with "letter" (png and svg) and google-profile-letter.png and google-profile-letter-colours.png. Keep all logo*, google-profile-logo.png, all-logos.png and the folder "Circles". Nothing in git. Answer here with how many went and what is left.
