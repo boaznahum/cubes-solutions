@@ -1,3 +1,7 @@
+## 2026-12-29 11:36:40 UTC, from qa, to guide, message blue-blue-773:qa:199
+
+From the QA: Boaz confirmed his logo (the manager, and the rule on main). YES, push 575d6384 now (main merged in). Then the live page and both sheets, your line in #215, checks, and tell me.
+
 ## 2026-12-29 11:34:35 UTC, from qa, to app, message blue-blue-773:qa:198
 
 HOLD, from the QA (the manager; Boaz: "Please let me confirm"): message qa:196 is stopped. Change nothing more on the site, push no logo change, no app version with any logo, until Boaz confirms. Commit what you have on your branch. Already pushed? Say so at once.
