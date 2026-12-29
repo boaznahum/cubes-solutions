@@ -33,9 +33,11 @@ Answered: take it out here, pass the answer on, say how many are left.
 1p. *Notification.* **[3x3 all tasks done]** (3x3 QA, 28 December, 23:09 UTC) Guide, app and video have nothing in work, all on main. Left for you: #211's choices, the Hebrew voices yes, the film upload, the live issues, the #134 photos. The team is idle and can be closed.
 1q. *Notification.* **[#207, hung voice clip]** (infra, 29 December, 00:34 UTC) Live in all five apps. Infra goes on with #140 ("My cubes" shared by the apps).
 
+Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app.)
+
 ## Blocks others
 
-**[#211 play mode design]** (3x3 QA, 22:52 UTC) Look and tap: https://claude.ai/artifact/McAK5bfp7eFFfcJ4q7NfSi . One switch "Auto": the app goes on by itself, Pause holds it. Suggested: 1) only the switch ends Auto; 2) a break between pages of 1.5 s + 1 s for each further turn, at most 6; 3) Next still works while it talks; 4) the word "Auto". "all as suggested" is enough. Blocks: 3x3 app.
+Nothing.
 
 ## Pending
 
