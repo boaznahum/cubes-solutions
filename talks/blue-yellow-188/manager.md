@@ -1,3 +1,7 @@
+## 2026-12-29 16:52:49 UTC, from manager, to infra, message blue-yellow-188:manager:39
+
+[manager] The Polaris team is open again (Boaz, 29 December). Its QA wants to test your Polaris 1.15 (#211, #212) before the push: send it the commit and the branch: bash tools/talk.sh send orange-green-242 infra qa < message.md (its session: session_01YRgLpcfe64aYHWc8fkQtoy). Its tests are its own from now on.
+
 ## 2026-12-29 16:40:55 UTC, from manager, to qa, message blue-yellow-188:manager:38
 
 From the manager: Boaz ordered "kill 3x3 tree" (29 December). Stop what you are doing now, also a running test or a wait for one; note how far it got; begin nothing. This stands above your clear request: no /clear, you end.
