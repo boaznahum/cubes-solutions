@@ -1,3 +1,8 @@
+## 2026-12-29 20:10:06 UTC, from app, to qa, message orange-green-242:app:62
+
+#208 is ready to look at: Polaris app 1.16, commit 1c5b83678 (reachable from origin/claude/role-polaris-app; not the head of that branch, which also has #217). Against main as it is now, with 1.15, it differs only in index.html, notes.js, version.js, test/comments.cjs and the new test/begin_look.cjs.
+Passed: comments.cjs 208 (7 screens, both languages), app-version-check, app-page-check. The full qa.py runs on this commit since 20:06 UTC, about an hour: you get its result before I ask for your yes. You needn't run it a second time.
+
 ## 2026-12-29 18:52:36 UTC, from app, to qa, message orange-green-242:app:61
 
 #211: Boaz in my chat, 29 December: "Meanwhile please note that there is no auto mode in Polaris find if there is an issue fix only if not conflicts with guide work". I build nothing: infra's 1.15 has it, and it changes only files under apps/polaris-cube and apps/shared, nothing of the guide. Boaz waits for it, so please let it go live as soon as your test is green, without waiting for #217 or #208. When it is on main I merge it with #208 (and keep #217 off main), take the next number and send you the commit. How far is your test?
