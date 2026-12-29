@@ -1,3 +1,7 @@
+## 2026-12-29 09:45:21 UTC, from manager, to qa, message blue-yellow-188:manager:8
+
+[manager] New logo for everything (Boaz, 29 December), #214. It is on main: guides/assets/logo/, the rule in HOW-TO-MAKE-A-GUIDE.md, "The logo". Give your 3x3 guide, app and video their part: pages and app now; new videos and thumbnails get it; a finished video is NOT made again without Boaz's yes (asked). Use the logo without the name until Boaz confirms it.
+
 ## 2026-12-29 07:50:53 UTC, from manager, to qa, message blue-yellow-188:manager:7
 
 [manager] Boaz typed in the manager chat (29 December), answering the question about the 3x3 Hebrew voices: "so please prepare a hebrew voice, put it on the you tube folder"
