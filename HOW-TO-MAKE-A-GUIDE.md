@@ -45,6 +45,7 @@ The message asks for comments, fixes and suggestions for improvements. Where it 
 
 One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/README.md)). In apps, documents, videos and thumbnails it is **a small, modest circle at the top left** (Boaz: "צנוע place top left and make it circle"), **the B in plain colours** (on the web `letter-colours-round.svg`, 1 KB; in a video or thumbnail `letter-colours-round.png`): at that size the photos can't be read. Sizes as in the preview he approved: app and guide page 28 px, black-and-white sheet 30 px, video 44 of 1280 px, thumbnail 76 of 1280 px.
 
+- **On a guide page** it is first in the top line, before "← All puzzles": `<div class="crumb"><img class="logo" src="../assets/logo/letter-colours-round.svg" width="28" height="28" alt=""><a href="../">...`. **On both cheat sheets** beside the title, because the top line isn't printed: `<div class="title"><img class="logo" src="../assets/logo/letter-colours-round.svg" width="30" height="30" alt=""><h1>...</h1></div>`. `style.css` does the rest (6 mm on paper). On the black-and-white sheet it is gray: `tools/2x2/bw_sheet.py`, `.logo`. Look at it: `tools/logo/look.cjs`.
 - Profile picture (Boaz sets it): `google-profile-*.png`.
 - The name "Cube Solutions" beside the logo: **not before Boaz confirms it**.
 - The browser tab keeps `guides/assets/favicon.svg`.
