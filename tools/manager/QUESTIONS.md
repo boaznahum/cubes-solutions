@@ -27,6 +27,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 Answered: (notifications 1n, 1p, 1q, 1r, 1s, 1t shown to Boaz with "Queue", 29 December.)
 
 Answered: (Polaris old clips and voice files, 29 December: "Yes": to Drive's trash; to hw.)
+1v. *Notification.* **[Polaris clips]** (hw, 29 December, 16:50 UTC) All six files are in Drive's trash (restorable); the three silent and three voiced clips stay.
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
