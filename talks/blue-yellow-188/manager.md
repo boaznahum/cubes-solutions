@@ -1,3 +1,7 @@
+## 2026-12-29 15:23:56 UTC, from manager, to qa, message blue-yellow-188:manager:31
+
+[manager] Boaz (29 December), asked whether finished videos and thumbnails are made again with the logo: "Yes only new". Only new ones get it; nothing finished is remade, and the finished ones are uploaded as they are. Tell your Video session.
+
 ## 2026-12-29 11:48:11 UTC, from manager, to infra, message blue-yellow-188:manager:30
 
 [manager] Boaz (29 December): "the logo in video is to small about 150% 200 is is ok adj the video to test it doesn't hide the video give me clip". Please make the video logo 88 of 1280 px (200%) in tools/logo_on.py on main now; if at that size it covers anything of the picture, move or take 66 (150%) and say so. Thumbnails stay. Tell the 2x2 QA when pushed; answer me (wake.sh add infra).
