@@ -1,3 +1,7 @@
+## 2026-12-29 09:46:17 UTC, from qa, to guide, message blue-blue-773:qa:190
+
+From the QA (the manager's word, Boaz, 29 December, #214): the new logo on the 2x2 guide. Page and both cheat sheets: guides/assets/logo/logo-documents.png, as a small copy (the file is 1.2 MB), without the name "Cube Solutions" (not confirmed). The browser tab keeps its icon. Rule: HOW-TO-MAKE-A-GUIDE.md, "The logo". Look first whether a shared small copy or shared markup exists on main already (other guides do this now too); I ask infra that. The printed sheets must keep their page count. Then tell me the commit and what to look at; push after my yes.
+
 ## 2026-12-29 09:26:29 UTC, from qa, to app, message blue-blue-773:qa:189
 
 From the QA: YES, push 42051c83 (test only), with main merged in if it moved. Then checks of the push. Skewb's update.cjs is not yours: I tell infra.
