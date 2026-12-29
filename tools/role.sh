@@ -8,6 +8,8 @@
 #     bash tools/role.sh listen me                    # the same, but only a message that names me ends it (for the manager: hw's talk is full of others)
 #     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
 #     bash tools/role.sh silent                       # working sessions with no step for 75 minutes: their listener may be gone
+#     bash tools/role.sh clear-ask ID ...             # ask sessions to get ready for Boaz's /clear (the SessionsWatcher)
+#     bash tools/role.sh clear-ready < memory.md      # I am ready: saved, and the manager tells Boaz to type /clear
 #     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
 #     bash tools/role.sh free ID                      # for the manager, when that session is closed: the role waits for a new one
@@ -20,7 +22,7 @@
 gitdir=$(cd "${CLAUDE_PROJECT_DIR:-.}" && git rev-parse --absolute-git-dir) || exit 0
 here=$(cd "$(dirname "$0")" && pwd)
 if [ ! "$here" -ef "$gitdir/role-tools" ]; then       # from a copy: take changes the branch, and with it these files
-  mkdir -p "$gitdir/role-tools" && cp "$here/talk.sh" "$here/role.sh" "$gitdir/role-tools/" && exec bash "$gitdir/role-tools/role.sh" "$@"
+  mkdir -p "$gitdir/role-tools" && cp "$here/talk.sh" "$here/role.sh" "$gitdir/role-tools/" && mkdir -p "$gitdir/role-tools/manager" && cp "$here/manager/wake.sh" "$here/manager/watch.sh" "$here/manager/period" "$gitdir/role-tools/manager/" && exec bash "$gitdir/role-tools/role.sh" "$@"
 fi
 . "$here/talk.sh"
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
@@ -68,6 +70,16 @@ list() {
   local i; for i in $(ids); do
     [[ -z $1 || $i == "$1"* ]] && load "$i" && printf '%-16s %-34s %s\n' "$i" "$(field session | sed 's/^./session_&/')" "$(field state)"
   done; return 0
+}
+clear_mark() {   # ID STATE (asked, ready, cleared), to clear/ID.md: due.py reads it
+  local state=$2
+  marked() { printf 'state: %s\nat: %s\n' "$state" "$(date +%s)"; }
+  put "clear/$1.md" "$1: clear $state" marked > /dev/null
+}
+cleared() {      # Boaz has typed /clear here: note when, and take the request out of his queue
+  local was; was=$(git show "$ref:clear/$1.md" 2>/dev/null | sed -n 's/^state: //p')
+  clear_mark "$1" cleared
+  [ "$was" != ready ] || echo "CLEARED: $1. Take its line out of \"Clear requests\" in QUESTIONS.md." | bash "$here/manager/wake.sh" add "$1" > /dev/null
 }
 keep() {    # the work to the branch of the role, and the memory
   text=$(cat); [ -n "$text" ] || { echo "no memory: what is in work, what waits for whom, how to test, what didn't work, what Boaz said"; exit 1; }
@@ -122,9 +134,24 @@ silent)      # a listener wakes its session at least every 55 minutes, so an old
     at=$(git show "$ref:runs/$i.md" 2>/dev/null | sed -n 's/^last: //p'); [ -n "$at" ] || continue
     age=$((($(date +%s) - at) / 60)); [ "$age" -lt 75 ] || echo "$i: no step for $age minutes (session_$(field session))"
   done; exit 0 ;;
+clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz types /clear
+  for i in "${@:2}"; do
+    i=$(norm "$i")
+    load "$i" && [ "$i" != hw ] && [ -n "$(field session)" ] && [[ $(field state) == working* ]] || { echo "$i: no session to ask"; continue; }
+    t=$(field talk | head -1)
+    asked() { echo "Clear request for $i (rules/all-roles.md, \"A clear request\"): finish or note the step you are in, commit, then run bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear."; }
+    if [ "$i" = manager ]; then asked | bash "$here/manager/wake.sh" add sessions-watcher --now
+    else asked | bash "$here/talk.sh" send "${t%%:*}" watcher "${t##*:}"; fi && clear_mark "$i" asked
+  done ;;
+clear-ready)
+  id=$(mine) && [ -n "$id" ] || { echo "this session has no role"; exit 1; }
+  keep "$id"; load "$id"; clear_mark "$id" ready
+  printf 'CLEAR REQUEST: %s is ready. Add this line under "Clear requests" in QUESTIONS.md:\n- **[Clear %s]** (%s) Ready. Open https://claude.ai/code/session_%s and type /clear.\n' "$id" "$(field title)" "$(date -u '+%d %B, %H:%M UTC')" "$(field session)" |
+    bash "$here/manager/wake.sh" add "$id" --now && echo "Saved and told the manager. Begin nothing new: Boaz types /clear here." ;;
 got) id=$(mine) && [ -n "$id" ] || exit 1      # a shut-down: "I got the message", without waking the watcher
   line() { echo "at: $(date +%s)"; }; put "got/$id.md" "$id: got the shut-down" line; exit ;;
-who) id=$(mine) && [ -n "$id" ] && load "$id" && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; due "$id"; }; exit 0 ;;
+who) source=; [ -t 0 ] || source=$(timeout 2 cat 2>/dev/null | jq -r '.source // empty' 2>/dev/null)    # the SessionStart hook's input
+  id=$(mine) && [ -n "$id" ] && load "$id" && { [ "$source" != clear ] || cleared "$id"; load "$id"; } && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; due "$id"; }; exit 0 ;;
 take|be)
   shift; anyway=; [ "${*: -1}" = --anyway ] && { anyway=1; set -- "${@:1:$#-1}"; }
   id=$(norm "$*"); load "$id" || { echo "There is no role \"$id\". All roles:"; list; exit 1; }

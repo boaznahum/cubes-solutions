@@ -30,13 +30,13 @@
   - When: the manager has something to do or to know because of it: "tell the manager", work for another cube or session, a "good" or a decision, a changed order. Not for work that is only yours.
   - What: his words exactly, in quotes, then one line: what you do, and what the manager should do. A worker also tells its QA in the inbox.
   - Only for words he typed to you. Your own news about it later ("done", "live") goes without `--boaz`.
-- Never `send_message` to the manager, also not for something urgent (that is `--now`). Only the SessionsWatcher's restart message goes to it directly. A hook refuses it (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
+- Never `send_message` to the manager, also not for something urgent (that is `--now`). The SessionsWatcher too: its clear request goes to the background queue. A hook refuses it (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
 
-**The 2-hour restarts are off** (2026-12-28: they broke the tree, skill `sessions-watcher`, "A round"). **The SessionsWatcher restarts the manager and the QAs every two hours** (Boaz, 2026-12-28; it takes the place of asking for `/clear`)
+## A clear request (Boaz, 2026-12-29: no restarts any more; a session gets ready and Boaz types `/clear`)
 
-- A session of its own, "SessionsWatcher" (role `sessions-watcher`, Sonnet, medium; skill `sessions-watcher`). A script looks every half hour; the session wakes only when somebody is due.
-- Its message "you are restarted now" is top priority: keep everything, `role.sh down`, stop. It archives you and starts a new session in your role.
-- It never ends a session that isn't ready, waits for a permission, or where Boaz typed in the last 15 minutes.
+- A talk message "Clear request for ROLE" (the manager gets it in its background queue): finish or note the step you are in, commit, then `bash tools/role.sh clear-ready < memory.md` and stop. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
+- `clear-ready` saves and tells the manager. The manager puts its line under "Clear requests" in `QUESTIONS.md`; Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. The line goes out when the queue says "CLEARED".
+- The SessionsWatcher asks the manager and the QAs when 120 minutes have passed since their last clear. Boaz may ask it for any session.
 - **The page "Cube sessions" is made by the SessionsWatcher,** not by the manager. The manager may edit `TODO`, `DO` and `VIDEOS` in `sessions_page.py` and push; it doesn't publish.
 
 **Model and effort** (replaces "the manager should be high")
