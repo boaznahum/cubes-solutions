@@ -1,6 +1,7 @@
 """A trial of a look nearer to Boaz's real Polaris (2026-12-29, #217; Boaz: "It's not similar to my real Polaris cube"):
-clear grooves between thick rounded pieces, a thicker and a little smaller star, no black inside. real3d.py itself is
-not changed: this sets its numbers anew for one run, so no picture of the guide changes.
+clear grooves between thick rounded pieces, a thicker and a little smaller star, no black inside. Boaz approved it,
+and since 2026-12-29 real3d.py has this look itself: "old" and "new" now draw the same, and this tool is kept for
+its sheets (the model beside the photos, a turn and a twist, the points of view).
 
     python3 -B tools/polaris-cube/look_trial.py OUT_DIR old|new [name=value ...]     # two stills: face.png, corner.png
     python3 -B tools/polaris-cube/look_trial.py OUT_DIR sheet                        # photo | old | new, from the stills
@@ -38,6 +39,9 @@ NEW = dict(GAP=0.008,              # half the groove between a corner and its le
 
 def setup(v):
     import real3d as R
+    if hasattr(R, "STEM"):                 # since 2026-12-29 real3d.py has this look itself: nothing to change
+        R.check()
+        return R
     R.GAP, R.TIP, R.INNER_CORNER = v["GAP"], (v["TIP"], 0.0), (v["BEND"], v["BEND"])
     R.LEAF_BLUNT, R.LEAF_FOOT, R.STAR_DEPTH, R.DARK = v["LEAF_BLUNT"], v["LEAF_FOOT"], v["STAR_DEPTH"], tuple(v["DARK"])
     R.SKIRT_TOP, R.ROUGH, R.COAT = v["SKIRT_TOP"], v["ROUGH"], v["COAT"]
@@ -72,6 +76,8 @@ def setup(v):
 def lips(R, v):
     """Round the lips of the grooves, and take the plates out of them."""
     import math
+    if hasattr(R, "STEM"):
+        return
     for q, o in R.build.pieces.items():
         for ch in o.children:
             if ch.name.startswith("fin") and (ch.get("dark") or not v["FINS"]):
@@ -89,6 +95,8 @@ def stems(R, v):
     import bpy
     import bmesh
     import math
+    if hasattr(R, "STEM"):
+        return
     for q, star in list(R.build.pieces.items()):
         if q[0] != "star":
             continue
