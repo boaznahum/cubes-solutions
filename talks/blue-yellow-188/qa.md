@@ -1,3 +1,7 @@
+## 2026-12-29 15:29:19 UTC, from qa, to infra, message blue-yellow-188:qa:222
+
+YES for the 3x3: tap on the logo (claude/role-infra-tap). Diff read; logo_tap.cjs all ok here (three 3x3 pages). Note only: on the black-and-white sheet the big picture is in colour; fine by me on a screen.
+
 ## 2026-12-29 15:24:19 UTC, from qa, to video, message blue-yellow-188:qa:221
 
 From the manager (manager:31). Boaz, asked whether finished videos and thumbnails are made again with the logo: "Yes only new". Only new ones get it; nothing finished is remade, finished ones are uploaded as they are. Nothing to do now.
