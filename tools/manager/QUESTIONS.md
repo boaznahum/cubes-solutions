@@ -50,6 +50,8 @@ Nothing.
 
 **[#214, the videos already made]** (29 December) The finished videos and thumbnails, also the 3x3 ones waiting for your upload, have no logo. Make them again with it, or only new ones get it? (My advice: only new ones; upload these as they are.)
 
+**[#214, the circle logo]** (29 December) Top left, a small circle: 1, the photos, or 2, plain colours? (Sheet shown in the chat; infra advises 2.)
+
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
 Answered: (infra in the shutdown, 28 December, in the SessionsWatcher's chat: "Keep infra open"; infra goes on with #207.)
