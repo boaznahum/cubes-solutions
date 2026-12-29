@@ -48,7 +48,7 @@ import render as FLAT  # noqa: E402
 from model import AXIS, corner  # noqa: E402
 
 LOOK = hashlib.sha1(open(R.__file__, "rb").read()).hexdigest()[:8]          # a change of real3d.py: everything anew
-ARROWS = hashlib.sha1(open(A.__file__, "rb").read()).hexdigest()[:8]        # of arrows3d.py: only what has such an arrow
+ARROWS = A.VERSION                                        # of arrows3d.py: only what has such an arrow
 BODY, EDGE = 253, 254                                        # an arrow in the picture of numbers
 SS = 2                                                      # drawn at twice the size, as render.py does
 PINK, WHITE, ORANGE, DEEP = G.MARK, (255, 255, 255), (240, 120, 0), (214, 78, 0)
@@ -124,9 +124,16 @@ def solid_arrows(arrows, view):
         A.put(corner(c), way, wide, eye, ink)
 
 
+def arrow_key(arrows, view):
+    """What the arrows add to the name of a finished drawing."""
+    eye = FLAT.camera(view["front"], view["top"], view["yaw"], view["pitch"], 0, view["at"])[2]
+    leans = (("leans", A.TILT),) if any(A.edge_on(corner(a[0]), eye) for a in arrows) else ()
+    return (arrows, ARROWS) + leans if arrows else ()
+
+
 def shot(state, turning, grey, pale, view, px, scale, arrows=()):
     """One Blender picture, its side numbers and those with the arrows, from the store or drawn now."""
-    key = repr((sorted(map(repr, state.items())), turning, grey, pale, sorted(view.items()), px, scale, SAMPLES, LOOK) + ((arrows, ARROWS) if arrows else ()))
+    key = repr((sorted(map(repr, state.items())), turning, grey, pale, sorted(view.items()), px, scale, SAMPLES, LOOK) + arrow_key(arrows, view))
     path = os.path.join(STORE, hashlib.sha1(key.encode()).hexdigest()[:16])
     shot.asked[path] = None
     if COUNT:
@@ -164,7 +171,7 @@ def lined(state, turning, grey, view, px, scale, mirrored, arrows=()):
     """The black-and-white picture, from the side numbers alone: a black line round every side, white with its colour's
     letter for a piece that matters, light grey for one that doesn't. mirrored: the letters are written the other way
     round, for a floating face, which figures.py mirrors."""
-    path = os.path.join(STORE, "bw" + hashlib.sha1(repr((turning, sorted(view.items()), px, scale, LOOK) + ((arrows, ARROWS) if arrows else ())).encode()).hexdigest()[:16])
+    path = os.path.join(STORE, "bw" + hashlib.sha1(repr((turning, sorted(view.items()), px, scale, LOOK) + arrow_key(arrows, view)).encode()).hexdigest()[:16])
     if not os.path.exists(path + ".npy"):
         os.makedirs(STORE, exist_ok=True)
         if not hasattr(R.build, "pieces"):

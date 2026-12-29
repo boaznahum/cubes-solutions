@@ -377,7 +377,7 @@ def side_arrow(w=90, h=60, ink=(140, 139, 134, 255)):
 
 
 EYE = dict(yaw=28, pitch=24)          # the one point of view of the page: the front star looks at the reader (Boaz, 2026-12-29: "Always B")
-FAR = {"back": 4.9, "left": 3.3, "bottom": 3.2}                         # the middle of a shadow face from the middle of the cube, in half edges
+FAR = {"back": 4.9, "left": 2.7, "bottom": 2.95}                         # the middle of a shadow face from the middle of the cube, in half edges
 SHADOW = {"back": ("B", (0.3, -1.24), "mm"), "left": ("L", (-0.3, -1.24), "mm"), "bottom": ("D", (-0.75, -0.45), "rm")}      # the side, and where the top of its name is from its middle
 PLAIN, BODY = (184, 182, 176), (34, 34, 34)                             # a surface that doesn't matter, and the lines between the pieces
 
@@ -923,7 +923,7 @@ AWAY = {"L": "left", "l": "left", "B": "back", "b": "back", "D": "bottom", "d": 
 
 def far_for(letters):
     """Shadow faces further out where an arrow stands between them and the puzzle."""
-    return {AWAY[m[0]]: {"left": 3.7, "back": 6.3, "bottom": 3.7}[AWAY[m[0]]] for m in letters if m[0] in AWAY}
+    return {AWAY[m[0]]: {"left": 3.35, "back": 6.3, "bottom": 3.45}[AWAY[m[0]]] for m in letters if m[0] in AWAY}
 
 
 HIDDEN_OF = {"R": (), "L": ("back", "left"), "l": ("left",), "B": ("back",), "d": ("bottom",)}

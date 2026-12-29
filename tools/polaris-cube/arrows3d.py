@@ -10,6 +10,8 @@ import numpy as np
 EDGE = 0.022                # how much thicker the white body is
 TURN, TWIST = 0.66, 0.42    # the ring of half the puzzle, and of one corner
 RING = 1.24                 # where the ring is, in corners from the middle
+TILT = 0.36                 # a ring seen from its edge is only a line: it leans so much towards the reader
+VERSION = "1de0109c"        # part of the name of a finished drawing: change it when an arrow looks different
 
 
 def unit(v):
@@ -43,12 +45,19 @@ def rod(net, line, r, long, wide, more):
     sweep(net, [(back, d, W * 0.001), (back, d, W * 0.93), (back + d * 0.012, d, W), (tip - d * 0.03, d, W * 0.06), (tip, d, W * 0.001)])
 
 
+def edge_on(c, eye):
+    return bool(abs(unit(np.asarray(eye, float)) @ unit(np.asarray(c, float))) < 0.2)
+
+
 def lines(c, way, wide, eye):
     """The two lines of an arrow: the axis and the ring. eye: the direction to the reader's eye."""
     c, eye = np.asarray(c, float), unit(np.asarray(eye, float))
     k = unit(c)
     out = eye - (eye @ k) * k
     far = 0.97 + max(0.53, min(1.05, 0.35 / np.linalg.norm(out)))              # longer if it points at us
+    if edge_on(c, eye):
+        k = unit(k + TILT * eye)
+        out = eye - (eye @ k) * k
     u = unit(out)
     sign = 1 if way == "ccw" else -1
     ring = [c * RING + wide * (np.cos(t) * u + np.sin(t) * np.cross(k, u)) for t in np.radians(np.linspace(-245, 40, 90)) * sign]
