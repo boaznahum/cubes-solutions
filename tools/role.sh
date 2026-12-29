@@ -10,6 +10,7 @@
 #     bash tools/role.sh silent                       # working sessions with no step for 75 minutes: their listener may be gone
 #     bash tools/role.sh clear-ask ID ...             # ask sessions to get ready for Boaz's /clear (the SessionsWatcher)
 #     bash tools/role.sh clear-ready < memory.md      # I am ready: saved, and the manager tells Boaz to type /clear
+#     bash tools/role.sh clear-check ID               # for the manager, when Boaz says "done": cleared after its request?
 #     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
 #     bash tools/role.sh free ID                      # for the manager, when that session is closed: the role waits for a new one
@@ -72,8 +73,8 @@ list() {
   done; return 0
 }
 clear_mark() {   # ID STATE (asked, ready, cleared), to clear/ID.md: due.py reads it
-  local state=$2
-  marked() { printf 'state: %s\nat: %s\n' "$state" "$(date +%s)"; }
+  local state=$2 ready=; [ "$state" != cleared ] || ready=$(git show "$ref:clear/$1.md" 2>/dev/null | sed -n '/^state: ready/{n;s/^at: //p};s/^ready: //p')
+  marked() { printf 'state: %s\nat: %s\n' "$state" "$(date +%s)"; [ -z "$ready" ] || echo "ready: $ready"; }   # ready: when it asked for the clear
   put "clear/$1.md" "$1: clear $state" marked > /dev/null
 }
 cleared() {      # Boaz has typed /clear here: note when, and take the request out of his queue
@@ -148,6 +149,14 @@ clear-ready)
   keep "$id"; load "$id"; clear_mark "$id" ready
   printf 'CLEAR REQUEST: %s is ready. Add this line under "Clear requests" in QUESTIONS.md:\n- **[Clear %s]** (%s) Ready. Open https://claude.ai/code/session_%s and type /clear.\n' "$id" "$(field title)" "$(date -u '+%d %B, %H:%M UTC')" "$(field session)" |
     bash "$here/manager/wake.sh" add "$id" --now && echo "Saved and told the manager. Begin nothing new: Boaz types /clear here." ;;
+clear-check)    # Boaz said "done": was it cleared after its request? (Boaz, 2026-12-29)
+  i=$(norm "$2"); c=$(git show "$ref:clear/$i.md" 2>/dev/null)
+  state=$(sed -n 's/^state: //p' <<< "$c"); at=$(sed -n 's/^at: //p' <<< "$c"); req=$(sed -n 's/^ready: //p' <<< "$c")
+  hm() { date -u -d "@$1" '+%d %B, %H:%M:%S UTC'; }
+  if [ "$state" = cleared ] && [ -n "$req" ] && [ "$at" -ge "$req" ]; then
+    echo "YES: $i was cleared at $(hm "$at"), after its request of $(hm "$req"). Its 120 minutes count from the clear."
+  elif [ "$state" = cleared ]; then echo "UNSURE: $i was cleared at $(hm "$at"), but no time of a request is noted. Compare with its line in QUESTIONS.md."; exit 2
+  else echo "NO: $i is not cleared since its request (state: ${state:-none}${at:+, $(hm "$at")})."; exit 1; fi; exit 0 ;;
 got) id=$(mine) && [ -n "$id" ] || exit 1      # a shut-down: "I got the message", without waking the watcher
   line() { echo "at: $(date +%s)"; }; put "got/$id.md" "$id: got the shut-down" line; exit ;;
 who) source=; [ -t 0 ] || source=$(timeout 2 cat 2>/dev/null | jq -r '.source // empty' 2>/dev/null)    # the SessionStart hook's input
