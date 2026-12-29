@@ -124,9 +124,9 @@ Answered: (notifications "#140 shared drawing", "Public address", "2x2 Hebrew vo
 
 Answered: (the pictures with "Boaz Cubes", 29 December: "Yes". Notifications "3x3 decisions", "#211", "3x3 videos" shown.)
 
-1q. *Question.* **[Logos overview picture]** (29 December) all-logos.png in Drive still shows the logos you had me trash. Draw it again with only yours?
-
 Answered: (a 2x2 video with the logo, 29 December: "Only new but do for 2x2 so I can approve", "Yes , but the guides of 2x2 go to live". Ordered: one whole part as a sample; the guides are live.)
+
+Answered: (the logo overview sheet, 29 December: "Yes": drawn again with only his logos; to infra.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
