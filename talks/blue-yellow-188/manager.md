@@ -1,3 +1,7 @@
+## 2026-12-29 15:27:09 UTC, from manager, to infra, message blue-yellow-188:manager:33
+
+[manager] Boaz (29 December): the name beside the logo is "Boaz Cubes", not "Cube Solutions". Draw again with it every logo picture that carries the name (wide ones, gmail, documents, all-logos.png; tools/logo/). Only the name beside the logo changes: the site keeps its own name. Show me one picture for him before anything uses it; after that hw replaces the files in Drive "Logos". After the tap-to-see-big (manager:32).
+
 ## 2026-12-29 15:25:19 UTC, from manager, to infra, message blue-yellow-188:manager:32
 
 [manager] Boaz (29 December), asked "Put tap-to-see-big live in the guides?": "Yes". As in your preview tap-shows-big.png: guides/assets/logo.js and the line in each page that shows the logo (guide pages and cheat sheets), usual checks, the QAs' yes, live. Tell me the live links (wake.sh add infra --now).
