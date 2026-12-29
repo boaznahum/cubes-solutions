@@ -26,7 +26,7 @@ export class Drawing extends Moving {
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
-    this.s = Math.min(W / (this.small ? 3.6 : 5.2), H / (this.small ? 3.6 : 4.7)); this.x = W / 2; this.y = this.small ? H / 2 : Math.max(1.62 * this.s, (H - 1.5 * this.s) / 2);      // the hidden faces have their places, always: nothing moves when they come
+    this.s = Math.min(W / (this.small ? 3.6 : 5.2), H / (this.small ? 4.4 : 4.7)); this.x = W / 2; this.y = this.small ? H / 2 : Math.max(1.62 * this.s, (H - 1.5 * this.s) / 2);      // the hidden faces have their places, always: nothing moves when they come
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */
@@ -43,12 +43,18 @@ export class Drawing extends Moving {
       const g = this.g, size = .23 * this.s, [x, y] = this.at(corner(m.place).map(v => v * .66)); g.save(); g.globalAlpha = m.alpha ?? 1; g.font = `700 ${size * 1.15}px ui-monospace, Menlo, 'DejaVu Sans Mono', monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; const wide = g.measureText(T(m.label)).width + .7 * size;
       g.fillStyle = '#fffffff0'; g.strokeStyle = '#1b1b1b'; g.lineWidth = .02 * this.s; g.beginPath(); g.roundRect(x - wide / 2, y - .75 * size, wide, 1.5 * size, .4 * size); g.fill(); g.stroke(); g.fillStyle = '#1b1b1b'; g.fillText(T(m.label), x, y + .04 * size); g.restore();
     }
-    if (this.small) { if (!turning) for (const a of this.arrows) arrow(this.g, a.pts.map(p => this.at(p)), this.s * .75); return; }
+    if (this.small) { if (!turning) for (const a of this.arrows) a.axis ? this.axis(a.pts) : arrow(this.g, a.pts.map(p => this.at(p)), this.s * .75); return; }
     if (!turning?.whole) this.front();
     if (this.close && !turning) this.straight(cube);
     if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1;      // a little smaller where there is little height: it stays clear of the cube
       const k = this.s / this.side.s * Math.max(.86, Math.min(1, .86 + .3 * (this.el.height / this.s - 4.5))); g.drawImage(this.side, 0, this.el.height - this.side.height * k, this.side.width * k, this.side.height * k); g.restore(); }
-    if (!turning) for (const a of this.arrows) arrow(this.g, a.pts.map(p => this.at(p)), this.s * .62);
+    if (!turning) for (const a of this.arrows) a.axis ? this.axis(a.pts) : arrow(this.g, a.pts.map(p => this.at(p)), this.s * .62);
+  }
+  /** What a corner goes round: a thin dark line out of it, broken, with a head (#217). */
+  axis(pts) {
+    const g = this.g, [[x, y], [X, Y]] = pts.map(p => this.at(p)), l = Math.hypot(X - x, Y - y) || 1, u = (X - x) / l, v = (Y - y) / l, h = .2 * this.s, w = .1 * this.s, bx = X - u * h, by = Y - v * h; g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const [ink, more] of [['#fff', .07 * this.s], ['#1b1b1b', 0]]) { g.strokeStyle = g.fillStyle = ink; g.lineWidth = .05 * this.s + more; g.setLineDash(more ? [] : [.09 * this.s, .09 * this.s]); g.beginPath(); g.moveTo(x, y); g.lineTo(bx, by); g.stroke(); g.setLineDash([]); g.lineWidth = more || 1; g.beginPath(); g.moveTo(X, Y); g.lineTo(bx - v * w, by + u * w); g.lineTo(bx + v * w, by - u * w); g.closePath(); g.fill(); g.stroke(); }
+    g.restore();
   }
   /** The word "Front" below the front side: two sides look alike, and every name of a move counts from this one (#217). */
   front() {
@@ -91,7 +97,7 @@ export class Drawing extends Moving {
   }
   rest() {}
   /** The arrows of a movement grow; they stay until this.arrows is emptied. */
-  grow(cube, marks, m, ms) { return this.growing(cube, marks, arrows(m, camera(VIEW.yaw, VIEW.pitch).slice(6)).map(pts => ({ pts })), ms); }
+  grow(cube, marks, m, ms) { return this.growing(cube, marks, arrows(m, camera(VIEW.yaw, VIEW.pitch).slice(6)).map(pts => ({ pts, axis: pts.axis })), ms); }
   /** The outlines of this colour flash, softly, until over() says that the sentence is done; then they stand still again. While held() they wait (#202).
    *  The cube is drawn only twice, without these outlines and with them; each frame mixes the two pictures, so that a phone has little to do. */
   async flash(cube, marks, colour, over, held) {

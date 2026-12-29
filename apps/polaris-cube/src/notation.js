@@ -12,7 +12,7 @@ export const NAMED = ['URF', "URF'", 'ULF', "ULF'", 'URB', "URB'", 'ulf', "ulf'"
 export function chart(box, cube, words, eye) {
   box.replaceChildren(...NAMED.map(m => { const e = document.createElement('figure'), c = document.createElement('canvas'), t = document.createElement('figcaption'); t.textContent = short(m); t.dir = 'ltr'; e.append(t, c); return e; }),
     ...[Object.assign(document.createElement('p'), { textContent: words })]);
-  box.querySelectorAll('canvas').forEach((c, i) => { const d = new Drawing(c, true), goes = new Set(move(cube, NAMED[i]).moving); d.matters = q => goes.has(q); d.arrows = arrows(NAMED[i], eye).map(pts => ({ pts })); d.show(cube); });
+  box.querySelectorAll('canvas').forEach((c, i) => { const d = new Drawing(c, true), goes = new Set(move(cube, NAMED[i]).moving); d.matters = q => goes.has(q); d.arrows = arrows(NAMED[i], eye).map(pts => ({ pts, axis: pts.axis })); d.show(cube); });
 }
 
 const ORDER = 'BRGO', INK = { B: '#1f55a5', R: '#e8323c', G: '#5fd05a', O: '#f07030' };
