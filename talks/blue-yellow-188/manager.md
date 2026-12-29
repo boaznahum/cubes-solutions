@@ -1,3 +1,7 @@
+## 2026-12-29 10:30:25 UTC, from manager, to infra, message blue-yellow-188:manager:18
+
+[manager] Boaz (29 December), asked "#213: the app version in the two lists, A a line of its own, or B beside the title?": "Take infra advice". The 3x3 Guide advises A (design in the issue #213). Please decide, A or B, build #213, and tell me which and when it is live (wake.sh add infra).
+
 ## 2026-12-29 10:29:39 UTC, from manager, to qa, message blue-yellow-188:manager:17
 
 [manager] Boaz (29 December), seeing circle-top-left.png: "Beautiful please apply". Taken as 2, plain colours (advised; he is told). The rule: HOW-TO-MAKE-A-GUIDE.md, "The logo". No finished video or thumbnail is remade; no name beside the logo. Your Guide: apply it to the 3x3 guide page and both cheat sheets (#215); infra does the app; new videos get it with infra's helper (#216). Tell me when live (wake.sh add 3x3-qa).
