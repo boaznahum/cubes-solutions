@@ -429,7 +429,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 | the whole page in a phone-sized browser, both ways, to the end; voice and turn never together; missing clips | most faults were in the order of things |
 | many screen sizes: the newest line is seen, no button covers it | an iPhone in Safari has less room than you think |
 
-- Split browser tests into parts that run at the same time. A GitHub workflow runs the quick ones after every change of the guide or the app.
+- Split browser tests into parts that run at the same time. No GitHub Action runs them (Boaz, 2026-12-29): run them yourself before the push.
 - Big runs (1000 cubes and more) are the job of the session "Bandaged cube tester and watcher".
 - Look at pictures of every changed screen yourself before you say it is done.
 

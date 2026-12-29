@@ -206,7 +206,11 @@ async function go(i, done = 0, fast = false) {
   drawing.stop(); drawing.away = false; paint(s); bar.says('Pause'); bar.show(false);
   drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; extras(s); drawing.faces = facesOf(s);
   let drawn = done ? s.turn.slice(0, done).reduce(carried, s.marks) : i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.before;       // the outlines that are on the cube now
+<<<<<<< HEAD
   drawing.show(s.picture || cube, drawn);
+=======
+  drawing.show(cube, drawn);
+>>>>>>> origin/main
   if (bar.looks(i) && !s.end) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const a of acts) {
     if (a.shown !== undefined) { drawing.matters = a.shown; drawing.show(cube, drawn); }
@@ -238,7 +242,11 @@ async function go(i, done = 0, fast = false) {
 }
 go.run = 0;
 const hurryUp = () => { if (through) drawing.rate = PACE.fast; };
+<<<<<<< HEAD
 function halt() { go.run++; auto.end(); busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; extras(s); drawing.faces = facesOf(s); drawing.show(s.picture || s.after, s.marks); bar.says('Repeat'); bar.show(true); }
+=======
+function halt() { go.run++; auto.end(); busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; drawing.close = beside(s); drawing.faces = s.then || s.faces || []; drawing.show(s.after, s.marks); bar.says('Repeat'); bar.show(true); }
+>>>>>>> origin/main
 /** Next, before the movements of this page are over: the talk ends at once, they are all played, and then the next page comes. A second tap, also while the puzzle turns, goes straight to the next page (Boaz, #183). So with one tap for each page every movement is seen. */
 let through = false;
 function next() {

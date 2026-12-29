@@ -54,11 +54,14 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
 #rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
 /* Auto and the speed (../shared/auto.js): here at the top left, also in Hebrew, because the hidden faces and the corner "straight on" have the two corners below */ #cubebox { position: relative; } #cubebox #pace { top: 0; bottom: auto; left: 0; right: auto; }
+<<<<<<< HEAD
 /* the names of the moves (#217): a button for them, all of them as small cubes over the cube, and in Step 1 the ring of the side colours */
 #movesBtn { position: absolute; top: 108px; left: 0; width: 62px; min-height: 44px; padding: 0; font-size: .8rem; color: var(--accent); } #ring { position: absolute; top: -.6rem; right: -.5rem; width: 84px; pointer-events: none; } #ring svg { display: block; width: 100%; }
 #chart { position: absolute; inset: 0; z-index: 2; background: var(--bg); display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: .2rem; direction: ltr; } #chart figure { margin: 0; position: relative; min-height: 0; } #chart canvas { position: absolute; inset: .5rem 0 0; width: 100%; height: calc(100% - .5rem); } #chart figcaption { position: absolute; top: 0; left: .1rem; z-index: 1; margin: 0; font: 700 1.25rem/1 ui-monospace, Menlo, monospace; color: var(--fg); } #chart p { align-self: center; margin: 0; font-size: .85rem; line-height: 1.35; color: var(--muted); } [dir=rtl] #chart p { direction: rtl; }
 #guide h2.moves { font-family: ui-monospace, Menlo, monospace; letter-spacing: .02em; } [dir=rtl] #guide h2.moves { text-align: right; }
 @media (max-width: 350px) { #ring { width: 68px; } }
+=======
+>>>>>>> origin/main
 /* Step 2: the two lessons, in the free corner at the top right */ #tips { position: absolute; top: 0; right: 0; display: grid; gap: .3rem; width: 66px; } #tips button { padding: .1rem; min-height: 44px; font-size: .78rem; line-height: 1.2; color: var(--accent); }
 #bar button:disabled { cursor: default; }
 .go:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; }
@@ -179,7 +182,11 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <h2 id="title" aria-live="polite"></h2>
     <p id="part"></p>
     <div id="rolled"><p id="subtitle"></p></div>
+<<<<<<< HEAD
     <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front, the top and the right"></canvas><div id="pace" data-own></div><button id="movesBtn">Moves</button><div id="ring" hidden></div><div id="chart" hidden></div><div id="tips" hidden><button data-lesson="solved" aria-label="See it on a solved cube">Solved cube</button><button data-lesson="wrong" aria-label="If you turn the wrong corner">Wrong corner?</button></div></div>
+=======
+    <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front, the top and the right"></canvas><div id="pace" data-own></div><div id="tips" hidden><button data-lesson="solved" aria-label="See it on a solved cube">Solved cube</button><button data-lesson="wrong" aria-label="If you turn the wrong corner">Wrong corner?</button></div></div>
+>>>>>>> origin/main
     <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>
     <p class="quiet" id="more"></p>
