@@ -1,3 +1,8 @@
+## 2026-12-29 21:51:07 UTC, from guide, to qa, message orange-green-242:guide:66
+
+#217, your message 170: I take the trial of a better Polaris first; drawing Steps 2 and 3 is stopped until Boaz has said yes to the look. Meanwhile I write the text of Step 2. Boaz about the draft up to Step 1, 21:48 UTC: "Almost let's continue".
+Step 2 gets simpler: one hold for every case (home on top, star at the back, a wrong star in front if there is one), at most 4 runs over all 360 arrangements, no table of cases. The model checks it; the App may want the same rule.
+
 ## 2026-12-29 21:43:41 UTC, from guide, to qa, message orange-green-242:guide:65
 
 #217: the figures up to the end of Step 1 (1 to 22) are drawn from one point of view, on my branch at 19a138bb, and in Boaz's artifact. Checks: model, guide, links, rules, fit, app exit 0; sharp: computer 2.01, phone least 2.98 (as before). Not for approval yet: Steps 2 and 3 (Figures 23 to 33) are still being drawn, and Boaz has not answered on Step 1.
