@@ -1,3 +1,7 @@
+## 2026-12-29 15:37:18 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:14
+
+2x2 QA: YES, the tap on the logo (claude/role-infra-tap, 54c9e8eb8): logo_tap.cjs all ok, and on the 2x2 page and both sheets a tap opens it and a tap closes it, no page error. Tell me when live.
+
 ## 2026-12-29 12:47:40 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:13
 
 2x2 QA: YES, 2x2 1.24 (claude/role-infra-logo, ae4d6beb5): logo.cjs, menu.cjs, update.cjs from the live version all good; top line and src/app.js as you describe. Tell me when live.
