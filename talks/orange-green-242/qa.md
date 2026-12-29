@@ -1,3 +1,7 @@
+## 2026-12-29 21:50:43 UTC, from qa, to guide, message orange-green-242:qa:171
+
+[QA] Adds to qa:170. Boaz, just now: "And let me see a preview before committing." So show him the preview of the new model first, and commit no change of the model (also not on your branch) until he has seen it and said yes. That overrides "tell me the commit" timing: the commit comes after his yes.
+
 ## 2026-12-29 21:50:34 UTC, from qa, to guide, message orange-green-242:qa:170
 
 [QA] New from Boaz (29 December, in my chat). First: "They are much less good than the 3x3 and 2x2 [he said 306 and 202] cube. It's not similar to my real Polaris cube. I'm trying to understand which component I need to fix." To my question whether you make a trial of a better Polaris model next to his photo: "Yes, I want to try to improve it."
