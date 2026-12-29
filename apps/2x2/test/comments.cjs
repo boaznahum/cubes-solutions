@@ -178,6 +178,7 @@ const TESTS = {
     const [en, he] = await Promise.all([seen(false), seen(true)]), good = !old.length && en[0] > 1 && en[1] === 1 && he[0] > 1 && he[1] === 1 && !en[2] && !he[2]; return [good, `English: ${en[0]} flashes, then it stands: ${en[1] === 1}; Hebrew: ${he[0]}, ${he[1] === 1}; sentences that end in the colour: ${old.length}`];
   } },
 };
+Object.assign(TESTS, require('../../shared/test/_common.cjs')('2x2'));
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
