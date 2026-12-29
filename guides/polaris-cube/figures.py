@@ -404,12 +404,12 @@ def shadow_name(d, name, xy, unit, words):
     d.text((xy[0] + dx * unit, xy[1] + dy * unit + (words / 2 if dy > 0 else 0)), name.split()[0], fill=(140, 139, 134, 255), font=bold(words), anchor=anchor)
 
 
-def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), **kw):
+def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), numbers=(), **kw):
     """The hidden faces of `faces` (SHADOW_AT) beside a drawing of clear_render, seen through the puzzle. im: not cropped yet. words: how
-    large their names are. kw: as for the drawing itself (only, outline, fade, twisting). Returns a larger picture;
-    shadows.at: the middle of each face in it, shadows.pad: how far the drawing was moved."""
+    large their names are. kw: as for the drawing itself (only, outline, fade, twisting). numbers: [(corner place, text)], a disc on
+    that corner of each shadow face. Returns a larger picture; shadows.at: the middle of each face in it, shadows.pad: how far the drawing was moved."""
     from PIL import Image, ImageDraw
-    from model import AXIS, cross
+    from model import AXIS, corner, cross
     size, zoom = im.width, view["zoom"]
     unit, pad = size * zoom, round(size * zoom * 4.6 - size / 2)
     out = Image.new("RGBA", (size + 2 * pad, size + 2 * pad), (0, 0, 0, 0))
@@ -436,6 +436,13 @@ def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), **kw):
         warped.putalpha(warped.getchannel("A").point(lambda v: int(v * 0.88)))
         out.alpha_composite(warped)
         shadows.at[name] = (cx, cy)
+        for q, text in numbers:
+            q, axis = corner(q), {"back": 2, "left": 0}.get(name, 1)
+            if q[axis] == -1:
+                x, y = put([0.72 * v for v in q])
+                x, y, rad, d = mid + x * unit, mid - y * unit, 0.2 * unit, ImageDraw.Draw(out)
+                d.ellipse([x - rad, y - rad, x + rad, y + rad], fill="white", outline=MARK, width=max(4, round(rad / 8)))
+                d.text((x, y), text, fill=(22, 22, 20, 255), font=bold(rad * 1.3), anchor="mm")
     out.alpha_composite(im, (pad, pad))
     if words:
         for name, xy in shadows.at.items():
@@ -756,10 +763,10 @@ def step3_round():
     ours = [START[k] for k in START if k[0] == "leaf" and cname(k[1]) == "ULB"]
     after = run(ROUND)
     assert sorted(after[k] for k in after if k[0] == "leaf" and cname(k[1]) == "ULB") == sorted(ours)
-    look = dict(size=720, only=("stars", "ULB") + tuple(places), outline=places, **view)
+    look = dict(size=760, only=("stars", "ULB") + tuple(places), outline=places, **view)
     before = round_arrows(clear_render(START, **look), view)
     row([round_cut(before, 0.21), round_cut(with_margin(clear_render(after, **look)), 0.21)], "s3-round.webp",
-        ("B l B' l", "B l B'"), words=54)
+        ("B l B' l", "B l B'"), words=57)
 
 
 def step3_goal():
@@ -809,7 +816,7 @@ def notation_hold():
     """img/n-hold.webp: the front in the turning position, only the front star in colour; img/n-corners.webp: the four
     corners of the moves with their names."""
     from model import START
-    im = under_front(clear_render(START, size=1400, only=("star F",), **VIEW), words=52, **VIEW)
+    im = under_front(clear_render(START, size=1480, only=("star F",), **VIEW), words=55, **VIEW)
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "n-hold.webp"), quality=88)
     im = under_front(clear_render(START, size=1400, only=("ULF", "URF", "URB", "DRF"), **VIEW), words=52, **VIEW)
     for c, text in (("ULF", "Left"), ("URF", "Right"), ("URB", "Back"), ("DRF", "Down")):
@@ -823,7 +830,7 @@ def notation_ways():
     from PIL import Image, ImageDraw
     from model import START, corner
     from render import draw
-    look = dict(at="URF", top="U", zoom=0.25, size=960, only=("URF",))
+    look = dict(at="URF", top="U", zoom=0.25, size=1200, only=("URF",))
     cells = []
     for name, sign in (("R", -1), ("R'", 1)):
         im = clear_render(START, **look)
@@ -837,11 +844,11 @@ def notation_ways():
             clean.alpha_composite(layer.transpose(Image.FLIP_LEFT_RIGHT))
             im = clean
         im = round_cut(im, 0.21)
-        cell = Image.new("RGBA", (im.width, im.height + 190), (0, 0, 0, 0))
-        cell.alpha_composite(im, (0, 120))
+        cell = Image.new("RGBA", (im.width, im.height + 230), (0, 0, 0, 0))
+        cell.alpha_composite(im, (0, 140))
         d = ImageDraw.Draw(cell)
-        d.text((im.width / 2, 55), name, fill=(140, 139, 134, 255), font=bold(100), anchor="mm")
-        d.text((im.width / 2, im.height + 158), "clockwise" if sign < 0 else "anticlockwise", fill=(140, 139, 134, 255), font=bold(46), anchor="mm")
+        d.text((im.width / 2, 65), name, fill=(140, 139, 134, 255), font=bold(120), anchor="mm")
+        d.text((im.width / 2, im.height + 188), "clockwise" if sign < 0 else "anticlockwise", fill=(140, 139, 134, 255), font=bold(57), anchor="mm")
         cells.append(cell)
     assert corner("URF") == (1, 1, 1)
     side_by_side(cells, "n-ways.webp", 60)
@@ -1027,10 +1034,10 @@ def step1_example_pictures():
         cells = []
         for s, c, axes, title in ((before, place, [("URF", "ccw" if m.endswith("'") else "cw", "")], f"before: {m}"), (after, "DRF", (), "after")):
             only = tuple(x for x, _ in done) + (c,)
-            im = under_front(clear_render(s, size=1080, only=only, axes=axes, **MOVE_VIEW), words=66, **MOVE_VIEW)
+            im = under_front(clear_render(s, size=1080, only=only, axes=axes, **MOVE_VIEW), words=80, **MOVE_VIEW)
             for x, t in [(done[0][0], done[0][1]), (c, new)]:
                 on_corner(im, x, t, 46, out=0.98, view=MOVE_VIEW)
-            im = shadows(im, s, ("back", "left", "bottom"), MOVE_VIEW, 66, only=only)
+            im = shadows(im, s, ("back", "left", "bottom"), MOVE_VIEW, 80, only=only, numbers=done + [(c, new)])
             cells.append((im, title))
         box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im, _ in cells)))]
         cells = [titled(im.crop(box), t, 72) for im, t in cells]
