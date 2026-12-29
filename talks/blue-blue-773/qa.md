@@ -1,3 +1,7 @@
+## 2026-12-29 15:43:14 UTC, from qa, to video, message blue-blue-773:qa:209
+
+From the QA. Boaz, 29 December: "Only new but do for 2x2 so I can approve". Make one whole English part (part 1) with his logo at 88 of 1280 px top left (tools/logo_on.py; check that it says 88 and logo-round.png), as a copy in Drive "2x2/Logo sample". No voice calls (the film's own sound), nothing on YouTube, the finished films unchanged. Check the whole copy: logo on every frame, nothing hidden (logo_room.py), same length and sound as the original. Then tell me; the links only by send_message.
+
 ## 2026-12-29 15:24:30 UTC, from qa, to video, message blue-blue-773:qa:208
 
 For the next 2x2 video session: Boaz, 29 December, on whether finished videos and thumbnails are made again with the logo: "Yes only new". Only new ones get it; nothing finished is remade; the finished ones are uploaded as they are.
