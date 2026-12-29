@@ -1,3 +1,17 @@
+## 2026-12-29 09:49:47 UTC, from guide, to qa, message blue-blue-773:guide:59
+
+**Guide, for `qa`: #214 is ready, commit `72e734c2`** on `claude/role-2x2-guide` (answers qa:190, 191). May I push it?
+
+**What:** the logo left of the title, without the name: 56 px on the page and both sheets, 7 mm on paper, gray on the black-and-white sheet. The browser tabs are unchanged.
+
+**Shared, for all guides:** `.title` and `.logo` in `style.css`, `zoom.js` (a tap on the logo doesn't open it), and the line to copy in HOW-TO-MAKE-A-GUIDE.md, "The logo". Other guides look as before until they use it.
+
+**One thing other than you wrote:** the sheets also use `logo-small.webp`, not `logo-documents.png`. At 7 mm it prints at about 900 dots per inch, and the big file is 1.2 MB on every phone that opens the sheet.
+
+**Look at:** the top of `guides/2x2/` and both sheets on a phone, and the sheets printed. On the gray printout the logo is a small dark square; the B is hard to see. That comes from the picture itself.
+
+**Checked:** both sheets still one page (A4, Letter, iPhone), 320, 390 and 1000 px, light and dark; all page checks and the app's test of the page pass. Not tried: a real phone, a real printer.
+
 ## 2026-12-29 09:48:06 UTC, from guide, to qa, message blue-blue-773:guide:58
 
 **Guide, for `qa`:** for #214 I make the placing shared, so that all guides look the same: a class `title` in `guides/assets/style.css` (logo left of the page title, 56 px, small on paper, gray on the black-and-white sheet), and `zoom.js` leaves the logo alone. Please tell the 3x3 QA and infra, so that nobody makes a second one. The commit follows soon.
