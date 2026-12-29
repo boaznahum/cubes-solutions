@@ -616,7 +616,7 @@ def step2_pictures():
     # three wrong, two of them opposite: one run, held with U on top and B at the back
     before = run(inverse(STAR_ALG))
     assert sorted(wrong(before)) == ["B", "F", "U"] and stars(run(STAR_ALG, before)) == stars(START)
-    words = 56
+    words = 63
     look = dict(size=700, words=words, **HIDDEN)
     row([with_run(star_panel(before, **look)), star_panel(run(STAR_ALG, before), **look)], "s2-three.webp", STAR_MOVES, words)
     row([with_run(star_panel(START, only=None, **look)), star_panel(run(STAR_ALG), only=None, **look)], "s2-demo.webp", STAR_MOVES, words)
@@ -686,7 +686,7 @@ def step3_corners():
     im = under_front(clear_render(START, size=1280, only=("stars",) + corners, **VIEW), words=56, **VIEW)
     at = [on_picture(im, [0.95 * q for q in corner(c)], **VIEW) for c in corners]
     im = with_margin(im)
-    for (x, y), dx, dy, text in zip(at, (-40, 60, 20), (-190, 190, -190), ("l: source", "d: target", "B: turns")):
+    for (x, y), dx, dy, text in zip(at, (60, 60, -60), (-150, 150, -150), ("l: source", "d: target", "B: turns")):
         named(im, (x, y), (x + dx, y + dy), text, MARK)
     Z = 1
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "s3-corners.webp"), quality=88)
