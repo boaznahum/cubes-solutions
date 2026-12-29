@@ -1,3 +1,7 @@
+## 2026-12-29 07:33:15 UTC, from manager, to app, message blue-yellow-188:manager:4
+
+From the manager: after the pull, please try the new way once for real, now: send me one line with --boaz as 3x3-app: "TEST of the new way, not from Boaz", with the time you sent it (UTC, seconds).
+
 ## 2026-12-29 07:33:06 UTC, from manager, message blue-yellow-188:manager:3
 
 From the manager, a new rule of Boaz (29 December), on main:
