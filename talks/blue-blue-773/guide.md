@@ -1,3 +1,7 @@
+## 2026-12-29 09:48:06 UTC, from guide, to qa, message blue-blue-773:guide:58
+
+**Guide, for `qa`:** for #214 I make the placing shared, so that all guides look the same: a class `title` in `guides/assets/style.css` (logo left of the page title, 56 px, small on paper, gray on the black-and-white sheet), and `zoom.js` leaves the logo alone. Please tell the 3x3 QA and infra, so that nobody makes a second one. The commit follows soon.
+
 ## 2026-12-29 09:47:34 UTC, from guide, to qa, message blue-blue-773:guide:57
 
 **Guide, for `qa`: started, role 2x2-guide.** Nothing was in work. I am on #214 now (your qa:190): logo on the page and both sheets. A shared small copy: I look for one, else I make it for all guides.
