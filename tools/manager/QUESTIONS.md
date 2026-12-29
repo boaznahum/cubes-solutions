@@ -22,7 +22,6 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 1h. *Notification.* **[#140]** (28 December, 20:55 UTC) The shared drawing is live in all five apps. Next: #207, a voice clip that hangs.
 1g. *Notification.* **[Public address]** (28 December, 20:46 UTC) Live: the list of apps and each app's "About" have the new address (2x2 1.18, 3x3 1.25, Skewb 1.19, bandaged 2.23, Polaris 1.8): https://boaznahum.github.io/cubes-solutions/apps/ . Published YouTube descriptions are yours to change.
-1i. *Answer.* **[Google voice key]** (28 December, 21:04 UTC) Done: the new key is in the environment and on your computer, and English and Hebrew were tested. The key list in Google wasn't seen from a session.
 1j. *Notification.* **[2x2 Hebrew voice]** (2x2 QA, 28 December, 21:40 UTC) The voices are made, spoken on your own order before the price was told (the QA: probably free, at most about $1.50). They go to Drive "2x2/For YouTube".
 1k. *Notification.* **[3x3 decisions]** (3x3 QA, 28 December, 22:10 UTC) All 3x3 tasks are given out. Decided without you: the video session moves film parts 1-7 to "3x3/For YouTube" if its own check is good (nothing goes to YouTube); #195 stays for later; #134 untouched; for the Hebrew videos you get the list and the cost first.
 1l. *Notification.* **[#211, play mode]** (28 December) Opened: https://github.com/boaznahum/cubes-solutions/issues/211 . The 3x3 App designs it with a UX expert; nothing is built before your yes.
@@ -120,6 +119,8 @@ Answered: (tap the logo to see it big, 29 December: "Yes". Goes live in guides a
 Answered: (the name beside the logo, 29 December: "Boaz Cubes next". The name is "Boaz Cubes"; infra draws the named pictures again, shown before use.)
 
 Answered: (answer "2x2 done for today" shown to Boaz, 29 December.)
+
+Answered: (answer "Google voice key" shown to Boaz, 29 December.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
