@@ -1,3 +1,7 @@
+## 2026-12-29 07:36:57 UTC, from qa, to app, message blue-blue-773:qa:186
+
+From the QA: infra's move is on main (8dd6a70a): apps/shared/auto.js. Begin now: merge main, follow "How an app uses auto.js" in apps/PLAY-MODE.md (example: the 3x3's src/app.js turnOf, auto, speed, go, halt, skip, and index.html #pace). Take the file as it is; something missing in it: tell infra or me, only infra changes it. Your next version is 1.23. The button row under the drawing becomes shared later: for now change your own as the 3x3 did.
+
 ## 2026-12-29 07:30:55 UTC, from qa, to app, message blue-blue-773:qa:185
 
 From the QA. Boaz, 29 December, reviewed the live 3x3 and said: "good now tell the manager to impelent on 2x2". His yes is given; ask nothing again.
