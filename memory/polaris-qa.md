@@ -1,4 +1,4 @@
-Saved 2026-12-29 19:26 UTC, commit df389eea0
+Saved 2026-12-29 19:30 UTC, commit df389eea0
 
 # polaris-qa: memory (2026-12-29, ready for /clear)
 
@@ -10,3 +10,4 @@ Saved 2026-12-29 19:26 UTC, commit df389eea0
 **#218** arrow improvements, after #217. **#215** logo: live. **#155** clips approved by Boaz.
 
 **Tests:** no GitHub Actions any more (Boaz 29 Dec): run here; checks.sh only looks at publishing. New issues: give `todo` yourself. Full qa.py takes over 2 h: split it, run in background.
+19:30 Guide: Boaz read its draft (artifact, in the Guide's chat) and asked for a new round on Step 1 ("fix the first step then we will move to stars"); no commit for my yes until after it. Live guide waits.
