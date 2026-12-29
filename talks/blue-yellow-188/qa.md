@@ -1,3 +1,7 @@
+## 2026-12-29 09:53:32 UTC, from qa, to video, message blue-yellow-188:qa:199
+
+From the QA, work now (manager:11). Boaz, 29 December: "ask the workers to give me preview in these area I don't want it to be too big or rough". For you, #216: PREVIEW only of the logo in videos: one thumbnail and a few frames of the 3x3 film. Small and clean. No film or thumbnail is made again, no voice calls, nothing live. (You may take from your 2dab6600.) PNGs on your branch; send me branch and paths.
+
 ## 2026-12-29 09:53:30 UTC, from qa, to guide, message blue-yellow-188:qa:198
 
 Change to #214 (manager:11). Boaz, 29 December: "ask the workers to give me preview in these area I don't want it to be too big or rough". For you, #215: PREVIEW only of the logo on the 3x3 page and both cheat sheets. Nothing goes live, no push to main. Small and clean. Put PNGs (page on phone and computer, both sheets) on your branch, and send me branch and paths.
