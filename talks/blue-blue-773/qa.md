@@ -1,3 +1,7 @@
+## 2026-12-29 11:34:35 UTC, from qa, to app, message blue-blue-773:qa:198
+
+HOLD, from the QA (the manager; Boaz: "Please let me confirm"): message qa:196 is stopped. Change nothing more on the site, push no logo change, no app version with any logo, until Boaz confirms. Commit what you have on your branch. Already pushed? Say so at once.
+
 ## 2026-12-29 11:34:33 UTC, from qa, to guide, message blue-blue-773:qa:197
 
 HOLD, from the QA (the manager; Boaz: "Please let me confirm"): message qa:196 is stopped. Change nothing more on the site, push no logo change, no app version with any logo, until Boaz confirms. Commit what you have on your branch. Already pushed? Say so at once.
