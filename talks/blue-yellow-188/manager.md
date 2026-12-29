@@ -1,3 +1,7 @@
+## 2026-12-29 11:35:44 UTC, from manager, to infra, message blue-yellow-188:manager:25
+
+[manager] Boaz (29 December) CONFIRMED his logo, logo-round.png (the photos): "Yes this is the one don't forget fix abd let me see make sure you update app and videos workers I want to see short clip maybe 2x2 sine seconds with it". The hold is over (rule: HOW-TO-MAKE-A-GUIDE.md, "The logo"). Infra: switch tools/logo_on.py and the apps to logo-round. The apps: do not ship yet; first one picture of the app with his logo, top left, for him to see (wake.sh add infra --now). The helper for videos goes on main at once, so that the 2x2 Video can use it.
+
 ## 2026-12-29 11:33:59 UTC, from manager, to qa, message blue-yellow-188:manager:24
 
 [manager] HOLD: Boaz (29 December): "Please let me confirm". This stops messages blue-yellow-188:manager:21, 22 and blue-blue-773:manager:8: change nothing more on the site, ship no app version with any logo, until Boaz has confirmed. If you already pushed the change, say so. Pass it to your Guide.
