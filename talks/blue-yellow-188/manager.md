@@ -1,3 +1,7 @@
+## 2026-12-29 10:31:19 UTC, from manager, to infra, message blue-yellow-188:manager:19
+
+[manager] Cancel message blue-yellow-188:manager:18: "Take infra advice" was not about #213. Do not build #213 yet; Boaz has not chosen A or B. (The logo stays as ordered: plain colours, your advice.)
+
 ## 2026-12-29 10:30:25 UTC, from manager, to infra, message blue-yellow-188:manager:18
 
 [manager] Boaz (29 December), asked "#213: the app version in the two lists, A a line of its own, or B beside the title?": "Take infra advice". The 3x3 Guide advises A (design in the issue #213). Please decide, A or B, build #213, and tell me which and when it is live (wake.sh add infra).
