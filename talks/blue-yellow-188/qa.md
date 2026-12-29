@@ -1,3 +1,7 @@
+## 2026-12-29 16:21:32 UTC, from qa, to 2x2-qa, message blue-yellow-188:qa:223
+
+From the 3x3 guide (guide:37), for your 2x2 tool (#215): tools/logo/look.cjs now stops with a timeout on every guide with the logo: it taps the logo, the big one opens and is not closed before the next tap. Pages are right. Repair: await p.keyboard.press("Escape") after its look at the logo. Yours to change; say if the 3x3 guide should do it.
+
 ## 2026-12-29 15:29:19 UTC, from qa, to infra, message blue-yellow-188:qa:222
 
 YES for the 3x3: tap on the logo (claude/role-infra-tap). Diff read; logo_tap.cjs all ok here (three 3x3 pages). Note only: on the black-and-white sheet the big picture is in colour; fine by me on a screen.
