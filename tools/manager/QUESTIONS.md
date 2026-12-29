@@ -23,9 +23,10 @@ Answered: take it out here, pass the answer on, say how many are left.
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
-1u. *Question.* **[Polaris clips]** (hw, 29 December, 16:11 UTC) The drafts and drawn pictures are gone. Three finished silent clips of the old shape are still in Drive ("Corner turn", "Elevator", "Star algorithm, old shape"), with the working files of the voice (voice-stars-0/-1, polaris-voice-sentences.zip). Move these to the trash too? yes / no
 
 Answered: (notifications 1n, 1p, 1q, 1r, 1s, 1t shown to Boaz with "Queue", 29 December.)
+
+Answered: (Polaris old clips and voice files, 29 December: "Yes": to Drive's trash; to hw.)
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
