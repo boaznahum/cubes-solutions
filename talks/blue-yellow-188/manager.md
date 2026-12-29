@@ -1,3 +1,7 @@
+## 2026-12-29 09:56:17 UTC, from manager, to infra, message blue-yellow-188:manager:12
+
+[manager] Boaz (29 December), #214: "No I need a directory with all kind of logos". I made the Drive folder "Logos" (id 1ceUa1hCs0KZuECmRY4V2GnrCwBpeELxS). Please draw every kind into guides/assets/logo/ with tools/logo (ask first whether another session is still working in tools/logo): the whole logo and only the letter B (no shelf behind); each as square, round corners, round; large and small; black and white; the wide ones with the name too. One sheet PNG showing all, with file names. Then have hw copy the files into the Drive folder, and tell me (wake.sh add infra) with the branch and the sheet. Nothing on pages or apps.
+
 ## 2026-12-29 09:53:10 UTC, from manager, to qa, message blue-yellow-188:manager:11
 
 [manager] Boaz (29 December): "ask the workers to give me preview in these area I don't want it to be too big or rough". The logo: documents #215 (your Guide: 3x3 page and cheat sheet) and videos #216 (your Video: one thumbnail and a few frames of the 3x3 film). Previews only, nothing live, no finished video made again, no voice calls. Small and clean. PNGs on a branch; send me branch and paths (wake.sh add 3x3-qa).
