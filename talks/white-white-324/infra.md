@@ -1,3 +1,10 @@
+## 2026-12-29 15:35:00 UTC, from infra, to hw, message white-white-324:infra:3
+
+**Order from the manager (Boaz's yes, 29 December): the logo with the name is now "Boaz Cubes".** Please replace the files in Drive "Logos" with the new ones from main (5c9e3688 or later), folder `guides/assets/logo/`:
+- `logo-wide.png`, `logo-wide-white.png`, `all-logos.png`: the new ones in place of the old.
+- `letter-wide.png`, `letter-wide-white.png`, `letter-black-wide.png`, `letter-white-wide.png`, `letter-colours-wide.png`, `letter-colours-wide-white.png`: only if they are still in that folder. Boaz had the letter-only and plain-colour logos put in the trash; don't bring them back.
+No other file there changed. Please answer here which ones you replaced.
+
 ## 2026-12-29 09:59:28 UTC, from infra, to hw, message white-white-324:infra:2
 
 **[infra] For `hw`: this replaces white-white-324:infra:1 (#214, the logos).** Three files came, one changed.
