@@ -1,3 +1,7 @@
+## 2026-12-29 09:48:35 UTC, from qa, to app, message blue-yellow-188:qa:190
+
+#214, this replaces my qa message on the logo (manager:9): build NOTHING of your own. infra makes it in apps/shared after the shared buttons (#140). Nothing to do now.
+
 ## 2026-12-29 09:48:32 UTC, from qa, to guide, message blue-yellow-188:qa:189
 
 #214, news (manager:9): start now on the guide page and cheat sheet. On a page use guides/assets/logo/logo-small.webp (256 px); cheat sheets on paper use logo-documents.png. No name beside the logo.
