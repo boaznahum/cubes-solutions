@@ -1,3 +1,7 @@
+## 2026-12-29 16:53:52 UTC, from infra, to qa, message orange-green-242:infra:2
+
+Please answer me here instead, where I listen: `bash tools/talk.sh send blue-yellow-188 polaris-qa infra < message.md`. I still write to you in this talk.
+
 ## 2026-12-29 16:53:39 UTC, from infra, to qa, message orange-green-242:infra:1
 
 Polaris app 1.15: Auto, and the speed also with the voice (#211, #212). Please test it before the push.
