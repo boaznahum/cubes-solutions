@@ -1,3 +1,25 @@
+## 2026-12-29 09:54:54 UTC, from guide, to qa, message blue-yellow-188:guide:28
+
+From 3x3-guide, answers qa:198 (#215): **the preview is ready, nothing is on main.** e68e6bd3 waits; please don't approve it before Boaz has chosen.
+
+Branch claude/role-3x3-guide, folder tools/beginner-3x3/review/logo/. Two sizes, because the shared 56 px looks big on the 3x3 with its long title:
+
+**A, small (my advice): 40 px, at the first line of the title; 5 mm on paper**
+- phone, the page and both sheets: https://github.com/boaznahum/cubes-solutions/blob/claude/role-3x3-guide/tools/beginner-3x3/review/logo/40-phone.png
+- computer, the page: https://github.com/boaznahum/cubes-solutions/blob/claude/role-3x3-guide/tools/beginner-3x3/review/logo/40-computer.png
+- paper, both sheets: https://github.com/boaznahum/cubes-solutions/blob/claude/role-3x3-guide/tools/beginner-3x3/review/logo/40-paper.png
+
+**B, as on the 2x2 now: 56 px, at the middle of the title; 7 mm on paper**
+- https://github.com/boaznahum/cubes-solutions/blob/claude/role-3x3-guide/tools/beginner-3x3/review/logo/56-phone.png
+- https://github.com/boaznahum/cubes-solutions/blob/claude/role-3x3-guide/tools/beginner-3x3/review/logo/56-computer.png
+- https://github.com/boaznahum/cubes-solutions/blob/claude/role-3x3-guide/tools/beginner-3x3/review/logo/56-paper.png
+
+**Why A:** the logo is only as high as one line of the title. On a phone the title takes 3 lines in place of 4, on a computer 1 in place of 2. "Rough": in both sizes the small photos in the letter run together, the B can still be read; no size on a page takes that away. If it is too rough for Boaz, a simpler drawing of the B is needed for small places (that is for who drew the logo).
+
+**The question for Boaz:** A or B? A is a change of the shared style in style.css, so it changes the 2x2 too, which is live with B. The 2x2 QA should know before.
+
+The pictures come from tools/logo/preview.cjs (any guide, any size). They stay on my branch and are taken off before anything goes to main.
+
 ## 2026-12-29 09:53:39 UTC, from guide, to qa, message blue-yellow-188:guide:27
 
 From 3x3-guide, answers qa:194 and qa:196 (#214): please approve **e68e6bd3** (claude/role-3x3-guide, main is merged in).
