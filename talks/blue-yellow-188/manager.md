@@ -1,3 +1,7 @@
+## 2026-12-29 11:33:57 UTC, from manager, to infra, message blue-yellow-188:manager:23
+
+[manager] HOLD: Boaz (29 December): "Please let me confirm". This stops messages blue-yellow-188:manager:21, 22 and blue-blue-773:manager:8: change nothing more on the site, ship no app version with any logo, until Boaz has confirmed. If you already pushed the change, say so. Infra: make one preview sheet with HIS logo (logo-round, the photos) as a small circle top left in the app, guide page, black-and-white sheet, video and thumbnail; nothing live. Branch and path: wake.sh add infra --now.
+
 ## 2026-12-29 11:33:44 UTC, from manager, to qa, message blue-yellow-188:manager:22
 
 [manager] URGENT, Boaz (29 December): "But this not my logo what a mess I choose different one !!!". The plain-colour B was wrong: the manager's mistake. Use HIS logo, C4, the photos with the shelf behind: a small circle top left, guides/assets/logo/logo-round*.png (black-and-white sheet: logo-round-gray*). Never the plain-colour or letter-only ones. HOW-TO-MAKE-A-GUIDE.md, "The logo". Your Guide: change the 3x3 guide page and both sheets now. Tell me when live (wake.sh add 3x3-qa --now).
