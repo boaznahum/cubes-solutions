@@ -1,3 +1,7 @@
+## 2026-12-29 11:36:59 UTC, from manager, to infra, message blue-yellow-188:manager:27
+
+[manager] To your 11:36 message: Boaz has confirmed the logo (see manager:25): push the logo_on.py change to main now, and put logo-round-96*.png on main for the guides. #140 may go live without any logo. Your sheet goes to him now; the apps wait for his word on it.
+
 ## 2026-12-29 11:35:47 UTC, from manager, to qa, message blue-yellow-188:manager:26
 
 [manager] Boaz (29 December) CONFIRMED his logo, logo-round.png (the photos): "Yes this is the one don't forget fix abd let me see make sure you update app and videos workers I want to see short clip maybe 2x2 sine seconds with it". The hold is over (rule: HOW-TO-MAKE-A-GUIDE.md, "The logo"). Your Guide: fix the 3x3 guide page and both sheets on the site now (the plain B goes). Tell me when live (wake.sh add 3x3-qa --now). Your App and Video: tell them the logo is this one.
