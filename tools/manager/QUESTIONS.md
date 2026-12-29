@@ -35,7 +35,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 ## Blocks others
 
-Nothing.
+**[#211 play mode design]** (3x3 QA, 22:52 UTC) Look and tap: https://claude.ai/artifact/McAK5bfp7eFFfcJ4q7NfSi . One switch "Auto": the app goes on by itself, Pause holds it. Suggested: 1) only the switch ends Auto; 2) a break between pages of 1.5 s + 1 s for each further turn, at most 6; 3) Next still works while it talks; 4) the word "Auto". "all as suggested" is enough. Blocks: 3x3 app.
 
 ## Pending
 
@@ -84,7 +84,6 @@ Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back be
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
 3. *Question.* **[3x3 Hebrew voices]** (3x3 QA, 22:14 UTC) Speak them again now, before your review? You had said to record nothing before it. Cost: probably 0, at most about $0.60 for one take or $5 for eight. The video session suggests yes. Needs your typed yes.
-4. *Question.* **[#211 play mode design]** (3x3 QA, 22:52 UTC) Look and tap: https://claude.ai/artifact/McAK5bfp7eFFfcJ4q7NfSi . One switch "Auto": the app goes on by itself, Pause holds it. Suggested: 1) only the switch ends Auto; 2) a break between pages of 1.5 s + 1 s for each further turn, at most 6; 3) Next still works while it talks; 4) the word "Auto". "all as suggested" is enough.
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
