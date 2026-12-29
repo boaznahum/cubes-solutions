@@ -1,3 +1,10 @@
+## 2026-12-29 07:33:12 UTC, from manager, to hw, message white-white-324:manager:20
+
+From the manager, a new rule of Boaz (29 December), on main:
+1. Pull now: git fetch origin main && git merge --no-edit origin/main
+2. Read in rules/all-roles.md: "Boaz typed it in your chat: tell the manager at once, yourself". The command: bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md, with Boaz's exact words.
+No answer needed.
+
 ## 2026-12-28 05:38:26 UTC, from manager
 
 **For `hw`, from the manager, no answer needed** (the model question above is the last one, Boaz wants a script instead): once, `git merge origin/main`, stop your `talk.sh wait` and start it again. It then writes your model and effort by itself.
