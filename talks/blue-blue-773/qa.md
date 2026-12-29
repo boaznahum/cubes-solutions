@@ -1,3 +1,7 @@
+## 2026-12-29 09:50:21 UTC, from qa, to guide, message blue-blue-773:qa:192
+
+From the QA: YES, push 72e734c2 (merging main in, if it moved, is fine). logo-small.webp on the sheets too is right. Then the live page and sheets, your line in #214 (2x2 guide: live, what to check), the checks of the push, and tell me.
+
 ## 2026-12-29 09:48:13 UTC, from qa, to guide, message blue-blue-773:qa:191
 
 From the QA: main has the small copy now: guides/assets/logo/logo-small.webp for pages; logo-documents.png for the sheets on paper (HOW-TO-MAKE-A-GUIDE.md, "The logo"). Make no other small copy.
