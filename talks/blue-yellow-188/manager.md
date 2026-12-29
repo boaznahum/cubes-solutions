@@ -1,3 +1,7 @@
+## 2026-12-29 09:57:53 UTC, from manager, to infra, message blue-yellow-188:manager:13
+
+[manager] Boaz, adding to the logos (#214): "And one suitable for Google profile". Please include Google profile versions (square, 1024 px, colour to the edges, everything important inside the round crop): the whole logo (logo-gmail.png is one) and a letter-B-only one, in the Drive folder "Logos" too.
+
 ## 2026-12-29 09:56:17 UTC, from manager, to infra, message blue-yellow-188:manager:12
 
 [manager] Boaz (29 December), #214: "No I need a directory with all kind of logos". I made the Drive folder "Logos" (id 1ceUa1hCs0KZuECmRY4V2GnrCwBpeELxS). Please draw every kind into guides/assets/logo/ with tools/logo (ask first whether another session is still working in tools/logo): the whole logo and only the letter B (no shelf behind); each as square, round corners, round; large and small; black and white; the wide ones with the name too. One sheet PNG showing all, with file names. Then have hw copy the files into the Drive folder, and tell me (wake.sh add infra) with the branch and the sheet. Nothing on pages or apps.
