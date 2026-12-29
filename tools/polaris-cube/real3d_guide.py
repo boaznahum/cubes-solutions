@@ -55,7 +55,10 @@ PICTURES = {"turn.webp": "turn_render", "s1-order.webp": "step1_order",
             "s1-ready.webp": "step1_ready", "s1-turn.webp": "turn_and_twist", "s1-twist.webp": "turn_and_twist", "s2-goal.webp": "step2_pictures",
             "s2-three.webp": "step2_pictures", "s2-corner-1.webp": "step2_pictures", "s2-corner-2.webp": "step2_pictures",
             "s2-moves.webp": "step2_moves", "s2-cycle.webp": "step2_moves",
-            "s3-elevator.webp": "step3_pictures", "s3-round.webp": "step3_round", "s1-goal.webp": "step1_goal", "s3-goal.webp": "step3_goal",
+            "s2-demo.webp": "step2_pictures", "s3-corners.webp": "step3_pictures", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures", "s3-round.webp": "step3_round", "s1-goal.webp": "step1_goal", "s3-goal.webp": "step3_goal",
+            "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-ways.webp": "notation_ways",
+            **{f"n-{n}.webp": "notation_moves" for n in ("L-l", "R", "L", "B", "l-small", "d")}, "n-read.webp": "notation_read",
+            "s1-in-left.webp": "step1_moves", "s1-in-back.webp": "step1_moves",
             **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "short", "round")}}
 BW_PICTURES = {n: PICTURES[n] for n in PICTURES if n.startswith("sheet-")} | {"s1-order.webp": "step1_order"}
 BLACK, LIGHT, INSIDE = (22, 22, 20), (222, 220, 214), (170, 168, 162)
