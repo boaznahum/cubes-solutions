@@ -25,6 +25,10 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 3. `bash tools/manager/wake.sh done`. Restarted before that: the next `take` gives the items again.
 4. `bash tools/manager/wake.sh wait` in the background (timeout 7200000), one only, unless it runs. It runs `watch.sh` itself; don't start that one.
 
+## Clear requests (Boaz, 2026-12-29)
+
+A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background queue, with the line for Boaz: put that line under "Clear requests" in `QUESTIONS.md` and push. "CLEARED: ROLE": take its line out. One about yourself ("Clear request for manager"): finish the round, bring `STATE.md` and `QUESTIONS.md` up to date, `bash tools/role.sh clear-ready < memory.md`, then handle that wake and stop.
+
 ## A. Take a role (a new session, or after a clear)
 
 **First, your model and effort** (Boaz, 2026-12-28): `get_session` without an id. Manager and QA: Sonnet, medium; Guide, App, Video and infra: Opus, medium. Wrong: do nothing else, tell Boaz in one line which `/model` and `/effort` to type, and wait. All these rules: `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit".
