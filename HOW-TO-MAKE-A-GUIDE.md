@@ -48,11 +48,12 @@ One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/R
 | Where | File |
 |---|---|
 | Profile picture (Gmail, YouTube channel; Boaz sets it) | `logo-gmail.png` |
-| Guide pages, documents, cheat sheets, videos, thumbnails, apps | `logo-documents.png` |
+| Guide pages, apps | `logo-small.webp` (256 px, 15 KB) |
+| Documents, cheat sheets on paper, videos, thumbnails | `logo-documents.png` |
 | With the name "Cube Solutions": light, dark background | `logo-wide.png`, `logo-wide-white.png`: **not before Boaz confirms the name** |
 | Browser tab | stays `guides/assets/favicon.svg` (the photos blur so small) |
 
-- On a page or in an app, use a small copy, not the 1024 px file (it is 1.2 MB).
+- On a page or in an app, never the 1024 px file (it is 1.2 MB).
 - A finished video is made again only after Boaz's yes.
 
 ## 2. The story

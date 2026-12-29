@@ -296,7 +296,7 @@ A line with a number happened to a reader or in a test; the others are to preven
 
 ## The logo (Boaz, 2026-12-29, #214)
 
-An app shows the logo of `guides/assets/logo/logo-documents.png`, as a small copy (the file is 1.2 MB); the browser tab keeps its icon. Which file goes where: `HOW-TO-MAKE-A-GUIDE.md`, "The logo".
+An app shows `guides/assets/logo/logo-small.webp`; the browser tab keeps its icon. The code for it is shared (`apps/shared/`, from infra). Which file goes where: `HOW-TO-MAKE-A-GUIDE.md`, "The logo".
 
 ## The public address (Boaz, 2026-12-28)
 
