@@ -702,10 +702,10 @@ def step3_pictures():
     marks = [("ULF", "l"), ("URB", "B"), ("DRF", "d")]
     before = run(spelled("B l B'"))                                    # so the leaf waits in the front star's gap
     assert before[("leaf", corner("ULF"), AXIS["F"])] == leaf
-    assert letter_story(before, "B l' B'", "s3-elevator.webp", "the leaf is home", ("stars",) + corners, [leaf], marks, view=CELL_VIEW["B"]) == START
+    assert letter_story(before, "B l' B'", "s3-elevator.webp", "the leaf is home", ("stars",) + corners, [leaf], marks, view=CELL_VIEW["B"], hidden=("back", "left")) == START
     before = run(spelled("B d' B'"))
     assert before[("leaf", DRF, AXIS["R"])] == START[("leaf", DRF, AXIS["R"])]
-    assert letter_story(before, "B d B'", "s3-short.webp", "the leaf is right", ("stars", "DRF", "URB"), [leaf], marks[1:], view=CELL_VIEW["B"]) == START
+    assert letter_story(before, "B d B'", "s3-short.webp", "the leaf is right", ("stars", "DRF", "URB"), [leaf], marks[1:], view=CELL_VIEW["B"], hidden=("back", "bottom")) == START
 
 
 def step3_round():
@@ -828,6 +828,27 @@ def side_by_side(cells, out, gap=50):
 CELL_VIEW = {"R": dict(MOVE_VIEW, yaw=8, pitch=13), "B": dict(MOVE_VIEW, yaw=36, pitch=40)}      # else R's axis points at us, and B's ring is a line
 
 
+FLOAT_AT = {"back": (0.17, 0.0), "left": (0.0, 0.5), "bottom": (0.75, 0.75)}      # clear of the axes and rings of L, l, B and d
+
+
+def with_hidden(im, state, faces, wide=0.19, **kw):
+    """The hidden faces that a move touches, floating beside the drawing of a move, in the places of star_panel: "back", "left",
+    "bottom". Seen through the puzzle, half as large. kw: as for the drawing itself (only, outline, fade, twisting)."""
+    from PIL import Image, ImageOps
+    size = im.width
+    for name in faces:
+        f, top = {"back": ("B", "U"), "left": ("L", "U"), "bottom": ("D", "F")}[name]
+        a = clear_render(state, size=size // 2, front=f, top=top, yaw=0, pitch=0, zoom=0.27, **kw)
+        a = (ImageOps.flip if name == "bottom" else ImageOps.mirror)(a.crop(a.getchannel("A").getbbox()))
+        a = a.resize((round(wide * size), round(wide * size * a.height / a.width)))
+        a.putalpha(a.getchannel("A").point(lambda v: int(v * 0.85)))
+        im.alpha_composite(a, tuple(round(v * size) for v in FLOAT_AT[name]))
+    return im
+
+
+HIDDEN_OF = {"R": (), "L": ("left",), "l": ("left",), "B": ("back",), "d": ("bottom",)}
+
+
 def move_cells(letters, size=1100):
     """One drawing for each letter: what the move takes along in full colour, the rest pale, and an arrow for the way."""
     from PIL import Image, ImageDraw
@@ -838,6 +859,7 @@ def move_cells(letters, size=1100):
         kw = dict(fade=c.upper()) if m[0].isupper() else dict(twisting=(c.upper(), 0))
         view = CELL_VIEW.get(m[0], MOVE_VIEW)
         ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **view, **kw), words=50, **view))
+        with_hidden(ims[-1], START, HIDDEN_OF[m[0]], **kw)
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im in ims)))]
     cells = []
     for m, im in zip(letters, ims):
@@ -857,7 +879,7 @@ def notation_moves():
         side_by_side(move_cells(letters), out)
 
 
-def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080, view=MOVE_VIEW):
+def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080, view=MOVE_VIEW, hidden=()):
     """The puzzle before each move of `letters`, with the arrow of that move, and once after the last. leaves: these pieces
     in colour with an outline; marks: [(corner, text)] on the first drawing."""
     from PIL import Image, ImageDraw
@@ -868,6 +890,7 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, s
         axes = [(LETTERS[m[0]].upper(), "ccw" if m.endswith("'") else "cw", "twist" if m[0].islower() else "")] if m else ()
         im = clear_render(s, size=size, only=tuple(only) + tuple(places), outline=places, strong=True, axes=axes, **view)
         under_front(im, words=53, **view)
+        with_hidden(im, s, hidden, only=tuple(only) + tuple(places), outline=places, strong=True)
         if s is start:
             for c, text in marks:
                 on_corner(im, c, text, 34, view=view)
@@ -890,7 +913,7 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, s
 def notation_read():
     """img/n-read.webp: R' L R L' letter by letter on the solved puzzle, only the stars in colour."""
     from model import START, star_moves, STARS_IN_LETTERS
-    s = letter_story(START, STARS_IN_LETTERS, "n-read.webp", "after", ("stars",))
+    s = letter_story(START, STARS_IN_LETTERS, "n-read.webp", "after", ("stars",), hidden=("left",))
     assert star_moves(s) == {"F": "U", "U": "F", "L": "R", "R": "L"}
 
 
@@ -903,7 +926,8 @@ def step1_moves():
     for m, back, frm, out in (("R'", "R", "ULF", "s1-in-left.webp"), ("R", "R'", "URB", "s1-in-back.webp")):
         before = run(spelled(back), done)
         assert piece_at(before, corner(frm)) == home and run(spelled(m), before) == done
-        ims = [under_front(clear_render(s, size=900, only=("DLF", c), axes=axes, **MOVE_VIEW), words=56, **MOVE_VIEW)
+        ims = [with_hidden(under_front(clear_render(s, size=900, only=("DLF", c), axes=axes, **MOVE_VIEW), words=56, **MOVE_VIEW),
+                           s, ("bottom",), only=("DLF", c))
                for s, c, axes in ((before, frm, [("URF", "ccw" if m.endswith("'") else "cw", "")]), (done, "DRF", ()))]
         row([im.crop(im.getchannel("A").getbbox()) for im in ims], out, (m,), words=80)
 
