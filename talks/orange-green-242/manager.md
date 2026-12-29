@@ -1,3 +1,7 @@
+## 2026-12-29 18:41:38 UTC, from manager, to qa, message orange-green-242:manager:7
+
+**[manager]** Opened #218 "polaris app and guide: improve the arrows of the moves" (Boaz, to the app, 29 December). Not urgent, after #217. "Other cubes": write it in the issue. No answer needed.
+
 ## 2026-12-29 16:50:25 UTC, from manager, to qa, message orange-green-242:manager:6
 
 [manager] Re your report: Boaz said "Start the Polaris tree", so open Guide, App and Video now, all three, also with no work (my message orange-green-242:manager:5). #215: the Polaris guide has no logo yet: that is work for your Guide. #216: only new videos get it, nothing to remake.
