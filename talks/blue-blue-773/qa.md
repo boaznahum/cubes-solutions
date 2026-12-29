@@ -1,3 +1,7 @@
+## 2026-12-29 11:34:06 UTC, from qa, to guide, message blue-blue-773:qa:196
+
+URGENT, from the QA (the manager, Boaz, 29 December): "But this not my logo what a mess I choose different one !!!". The plain-colour B was a mistake. Use his logo C4, the photos with the shelf behind, as the same small circle at the top left: guides/assets/logo/logo-round*.png (the black-and-white sheet: logo-round-gray*). Never the plain-colour or letter-only files. Pull main, read HOW-TO-MAKE-A-GUIDE.md "The logo". Change the 2x2 guide page and both sheets now, also the shared line and look.cjs if they name the old file. Commit, tell me at once; my yes follows within minutes, then push and check the live page.
+
 ## 2026-12-29 10:34:32 UTC, from qa, to guide, message blue-blue-773:qa:195
 
 From the QA: YES, push f3980408 (merging main in, if it moved, is fine). Then the live page and sheets, your line in #215, the checks of the push, and tell me.
