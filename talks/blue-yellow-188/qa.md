@@ -1,3 +1,7 @@
+## 2026-12-29 09:49:08 UTC, from qa, to guide, message blue-yellow-188:qa:192
+
+#214, from the 2x2 QA (2x2-qa:6): the 2x2 guide makes the place for the logo shared for all guide pages: a class "title" in guides/assets/style.css (logo left of the page title, 56 px, small on paper, grey on the black-and-white sheet), and zoom.js leaves the logo alone. Make no second one: wait for their commit on main, then use it on the 3x3 page and sheet.
+
 ## 2026-12-29 09:48:38 UTC, from qa, to video, message blue-yellow-188:qa:191
 
 #214, this replaces my qa message on the logo (manager:9): build nothing of your own. infra makes a helper for videos and thumbnails beside tools/contact.py, after the shared buttons. Nothing to do now; finished videos stay.
