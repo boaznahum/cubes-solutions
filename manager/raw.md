@@ -1,4 +1,1 @@
 last: 1798561232
-## taken 2026-12-29 16:20 UTC, from sessions-watcher, Boaz, now
-    Boaz, in the SessionsWatcher's chat: "So I want to replace it with the next mechanism , you send a session a clear request , the session prepare fior clear and you send me a message three  the manger  that it ready and need me clear , the manager has a queue with things if need to show me in the queue status that there are clear requests new category. Plan implement push to main tell manager to pull and test" and then "My job is to perform / clear command".
-    It is on main. Please pull, read "A clear request" (rules/all-roles.md) and "Clear requests" (skill manager), then test: bash tools/talk_test.sh, and one real round with a team session of your choice: bash tools/role.sh clear-ask ID; see that its request comes to your queue and that queue_line.py counts "clear request". Tell Boaz what you saw.
