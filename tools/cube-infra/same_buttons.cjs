@@ -26,7 +26,7 @@ async function read(b, url, app, seed) {
     const $ = id => document.getElementById(id), b = e => e && [e.id, e.disabled ? 'off' : 'on', e.hidden ? 'hidden' : '', [...e.classList].sort().join('.'), e.title, e.ariaLabel, e.getAttribute('aria-pressed'), e.querySelector('path')?.getAttribute('d')?.length, e.textContent.trim()].join(',');
     return [location.hash.replace(/^(#cube=[^;]*;)[^;]*/, '$1'), $('title')?.textContent, $('part')?.textContent, $('where')?.textContent, $('subtitle')?.textContent, ['guide', 'lost', 'photos', 'begin'].filter(i => $(i) && !$(i).hidden).join(), ...['first', 'back', 'pause', 'next', 'fast', 'skip', 'auto', 'speed', 'sound'].map(i => b($(i)))].join(' | ');
   });
-  await p.goto(url); await p.waitForLoadState('networkidle'); await run(500);
+  await p.goto(url); await p.waitForLoadState('networkidle'); await p.clock.pauseAt(1.7e12 + 36e5); await run(500);      // from here on it stands still; before that it goes on by itself
   await p.evaluate(() => document.getElementById('choose').click()); for (let i = 0; i < 40 && !await p.locator('#list button').count(); i++) await run(100);
   await p.evaluate(n => { const l = document.querySelectorAll('#list button'); l[n % l.length].click(); }, seed); await run(300); if (seed % 2) await p.evaluate(() => document.getElementById('sound').click());
   for (let i = 0; i < TAPS; i++) {
