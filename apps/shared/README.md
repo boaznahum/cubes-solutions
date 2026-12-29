@@ -17,6 +17,7 @@ One copy of what every app needs. Only the session "Cube infra" changes it. The 
 | `voice.js` | the recorded voice: one sentence after the other, on or off in the middle, and the time to read it where there is no clip | what to do with each sentence, `voice.time`, `voice.speed`, `voice.held`, and `voice.key` if the clips are listed by other words |
 | `cubes.js` | "My cubes" (#20, #43, #46): what the browser keeps of the cubes that were begun (the last one, five without a name, those with a name), and the page with the list, the pencil, the trash and the question | the page `#library` and its looks, how a cube looked at the start, where each stands, how it is drawn and opened. The bandaged 5x5 takes only the page: it keeps every cube from photos, `src/mine.js` |
 | `auto.js` | "Auto", the play mode, and the speed button (#211, #212): the group in the corner under the cube, its words and looks, the break between pages, the phone's screen stays on | its times in `src/pace.js`, what a tap does, when it calls `show`, `rest` and `end`: `apps/PLAY-MODE.md`, the last part |
+| `bar.js` | the six buttons under the drawing (#140): how each looks at every moment, Pause, Back, >>, the jumps to a step, the open menu; with `auto: { box, PACE }` also Auto and what it does with the other buttons | the pages, `go(i)`, and what Next does in the middle of a page; the buttons themselves and their looks are in `index.html` |
 | `pace.js` | all times of the guiding | only the times that are other in this app: `pace({ outline: 2000 })` in its `src/pace.js` |
 | `assign.js` | every piece has one place: the cheapest way | the costs |
 
@@ -43,7 +44,7 @@ export const { findFace, readFace } = reader({ n: 4, around: 9, spot: .23, edge:
 - **The voice:** `import { LOADING, Voice } from '../../shared/voice.js'` in `src/app.js`, and `src/pace.js` like the 3x3's. How the moves of a cube are spoken stays in the app: `src/voice.js`, for `build/voice_list.mjs`.
 - **The drawing:** `src/draw.js`, `src/render.js` and `src/arrows.js` like the 3x3's: the shape of the puzzle, its light, its turns and the kinds of its arrows are its own, the rest comes from `drawing.js`, `gl.js` and `arrow.js`.
 - **"My cubes":** `store({ key, start, copy })` and `myCubes({ T, show, list, draw, open, call, remove, lasts })` like the 3x3's `src/app.js`, and in `index.html` its section `#library` with the looks of `.own`, `.pick` and `.naming`. Never change `key`: the readers' cubes are under it.
-- **Not shared yet:** the rolling text, the buttons under the drawing and those for the pace. Until then copy them from the 3x3 app, with the same file names and ids.
+- **Not shared yet:** the rolling text and the page itself (`go`). Until then copy them from the 3x3 app, with the same file names and ids.
 
 **What stays in the app:** putting the pieces together (`src/assemble.js`), because each cube has its own pieces, and what the reader is told.
 
@@ -56,6 +57,6 @@ python3 apps/shared/test/all.py --only shared         # the shared tests alone, 
 python3 apps/shared/test/all.py --root DIR            # another checkout, for example origin/main: was a test wrong before the change too?
 ```
 
-**Code is only moved, or a reader is changed?** `tools/cube-infra/same_reader.py OLD APP FOLDER...` compares two versions number by number. `tools/cube-infra/same_cubes.cjs OLD_CHECKOUT [APP]` does it for "My cubes". `tools/cube-infra/same_drawing.cjs OLD_CHECKOUT [APP]` compares the drawing of two versions picture by picture: outlines, arrows, turns, taps, the canvas taken away. `tools/cube-infra/shine_faces.py` and `shine_try.mjs` measure photos with a reflection (#139) in a minute. `tools/cube-infra/voice_hangs.cjs` tries the voice in a browser with a clip that hangs (#207).
+**Code is only moved, or a reader is changed?** `tools/cube-infra/same_reader.py OLD APP FOLDER...` compares two versions number by number. `tools/cube-infra/same_cubes.cjs OLD_CHECKOUT [APP]` does it for "My cubes". `tools/cube-infra/same_buttons.cjs OLD_CHECKOUT [APP]`: a reader who taps at random, at every moment, for the buttons under the drawing. `tools/cube-infra/same_drawing.cjs OLD_CHECKOUT [APP]` compares the drawing of two versions picture by picture: outlines, arrows, turns, taps, the canvas taken away. `tools/cube-infra/shine_faces.py` and `shine_try.mjs` measure photos with a reflection (#139) in a minute. `tools/cube-infra/voice_hangs.cjs` tries the voice in a browser with a clip that hangs (#207).
 
 It takes the list of tests from each app's own `test/qa.py`, so a new test there is run here too. A shared test is a file in `test/`; it gets the app's folder name and runs once for each app. `NODE_PATH` is set by `all.py`; by hand: `NODE_PATH=$(npm root -g) node apps/shared/test/loader.cjs beginner-3x3`.
