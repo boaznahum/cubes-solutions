@@ -34,7 +34,13 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
-## Now, 29 December, 16:45 UTC (newest)
+## Now, 29 December, 18:20 UTC (saved for a /clear)
+
+- **After the clear:** pull main, `role.sh take manager` (the hook may have done it), `wake.sh take`, one `wake.sh wait` in the background. Then take my own line out of "Clear requests" (`role.sh clear-check manager`).
+- Open: Polaris tree (QA 01YRgLpcfe64aYHWc8fkQtoy, Guide #215 logo, App #208 and #217, Video idle), 2x2 QA, infra (Polaris 1.15 not on main; the Polaris QA tests it), SessionsWatcher, hw.
+- Queue: one notification (hw trashed the old Polaris clips) and the long-term tasks. A "STALLED infra" warning can be a long test run: look with `get_session` first.
+
+## Older: 29 December, 16:45 UTC
 
 - **The 3x3 tree is shut down** (Boaz: "kill 3x3 tree"): QA, Guide, App, Video archived and freed, nothing off main. Don't reopen without Boaz's word. 3x3 app 1.33 live. For the next 2x2 QA: `tools/logo/look.cjs` times out on guides with the logo.
 - Clear requests work: queue line, `PushNotification`, "next c", `role.sh clear-check`.
