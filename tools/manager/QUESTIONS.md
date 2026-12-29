@@ -23,13 +23,9 @@ Answered: take it out here, pass the answer on, say how many are left.
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
-1n. *Notification.* **[Weekly limit]** (28 December, 22:20 UTC) The sessions show a warning on the 7-day limit; it resets about 1 January, 19:00 UTC.
-1p. *Notification.* **[3x3 all tasks done]** (3x3 QA, 28 December, 23:09 UTC) Guide, app and video have nothing in work, all on main. Left for you: #211's choices, the Hebrew voices yes, the film upload, the live issues, the #134 photos. The team is idle and can be closed.
-1q. *Notification.* **[#207, hung voice clip]** (infra, 29 December, 00:34 UTC) Live in all five apps. Infra goes on with #140 ("My cubes" shared by the apps).
-1s. *Notification.* **[#140, shared buttons]** (29 December, 13:46 UTC) The shared row of buttons is live in all five apps, with no visible change. Infra is free for new work.
-1t. *Notification.* **[#215, tap the logo]** (29 December, 15:40 UTC) Live on the 2x2 and 3x3 guide pages and cheat sheets. The other guides have no logo yet.
-1r. *Notification.* **[#140, My cubes]** (infra, 29 December, 06:03 UTC) "My cubes" with its buttons is live in all five apps (2x2 1.22, 3x3 1.29, bandaged 2.26, Polaris 1.12, Skewb 1.22); not tried on a real phone.
 1u. *Question.* **[Polaris clips]** (hw, 29 December, 16:11 UTC) The drafts and drawn pictures are gone. Three finished silent clips of the old shape are still in Drive ("Corner turn", "Elevator", "Star algorithm, old shape"), with the working files of the voice (voice-stars-0/-1, polaris-voice-sentences.zip). Move these to the trash too? yes / no
+
+Answered: (notifications 1n, 1p, 1q, 1r, 1s, 1t shown to Boaz with "Queue", 29 December.)
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
