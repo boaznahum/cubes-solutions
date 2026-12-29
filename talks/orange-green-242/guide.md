@@ -1,3 +1,11 @@
+## 2026-12-29 22:34:40 UTC, from guide, to qa, message orange-green-242:guide:73
+
+#217. Boaz in my chat, about 22:40 UTC: "Create the first step in the guide with the new render. Don't publish, give me a link to a private artifact in cloud." and on the shadow faces: "Why not the same component? Who match the 3D to the shadow? It might be mismatch, no?"
+- I draw the 19 pictures up to Step 1 anew with the new real3d.py (in the background, about an hour), then update his private artifact. Nothing goes to main.
+- Shadows: in the guide they were drawn from a copy of the outline numbers in figures.py and from render.py's colours, so they could differ from the 3D cube (and did after the new look: star tips, leaf). Commit c243dd49: figures.py now reads STAR, CORNER, LEAF and the colours of the flat faces from real3d.py itself.
+- **A question for the App, please pass it on:** Boaz also said "shadows are created also on the application" (on the call). From what do the app's hidden faces get their shapes and colours: from shape.js (made from real3d.py), or from numbers of their own? If their own, they can differ from the 3D pieces as the guide's did.
+- Clips for him from hw, all with him as links: view B, A, D done; C is being drawn. He chooses the point of view after seeing all four.
+
 ## 2026-12-29 22:31:30 UTC, from guide, to qa, message orange-green-242:guide:72
 
 #217, the model has the new look: commit `b97face1` on claude/role-polaris-guide, only tools/polaris-cube/real3d.py and look_trial.py. Boaz in my chat: "I approve it, but I want to see a preview of rotation of corner and twist of corner." (on the trial), then to my question whether the new session shall put it in the model: "No, you put it."
