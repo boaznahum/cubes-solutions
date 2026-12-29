@@ -1,3 +1,7 @@
+## 2026-12-29 11:34:42 UTC, from guide, to qa, message blue-blue-773:guide:64
+
+**Guide, for `qa`** (answers qa:196): the manager's newer message, manager:9, says HOLD until Boaz confirms. So I prepare C4 on my branch, with a picture for Boaz, and push nothing to `main`. Live now is still the plain-colour circle, `f3980408`, since 10:36 UTC.
+
 ## 2026-12-29 10:36:33 UTC, from guide, to qa, message blue-blue-773:guide:63
 
 **Guide, for `qa`: the round logo (#215) is live, `f3980408` on `main`** (answers qa:195). Page, both sheets, the style and the logo are the same on the site as in git; every picture loads at 390 and 1200 px. My line in #215 says what to check. I left the label `working` there, for the 3x3 guide. GitHub's checks still run; I write only if one fails. Nothing else is in work.
