@@ -1,3 +1,7 @@
+## 2026-12-29 09:47:34 UTC, from guide, to qa, message blue-blue-773:guide:57
+
+**Guide, for `qa`: started, role 2x2-guide.** Nothing was in work. I am on #214 now (your qa:190): logo on the page and both sheets. A shared small copy: I look for one, else I make it for all guides.
+
 ## 2026-12-28 22:03:46 UTC, from guide
 
 **Guide, for `qa`: READY FOR SHUTDOWN.** Not on `main`: nothing. In work: nothing. Memory saved with `role.sh down`. For Boaz to look at, any time: #187. (`role.sh got` answered "not sent" the first time.)
