@@ -71,7 +71,7 @@ OTHERS = [
     ('SessionsWatcher', 'wait', 'Makes this page. The two-hour restarts are off.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
     ("Home computer", "wait", "Listening, its queue is empty. Done today: the logos in Drive (#214) and the Polaris cleanup (#120).", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
-    ("Shared code", "work", "Putting Auto (the play mode) into the other apps; publishing the Skewb app.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
+    ("Shared code", "wait", "Nothing in work: Auto and the speed are live in all five apps.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
     ("Logo design", "wait", "The logo is on main; the shared code took it over.", "session_01YRgLpaikJQ89hTT9hrQvpy"),
     ("Google Photos", "wait", "No Google Photos connector was found.", "session_01YRgLpYme8ednsZw5xwpSL8"),
     ("Cache question", "archived", "Explained the cache in a file for you.", "session_01YRgLpbPRUkxCvQMaz6io7w"),
