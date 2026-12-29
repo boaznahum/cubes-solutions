@@ -38,7 +38,7 @@ Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 firs
 
 ## Blocks others
 
-Nothing.
+**[Review the live 3x3, play mode]** (29 December, 07:09 UTC) 3x3 app 1.30 is live, with "Auto" and one speed button (also with the voice on) under the cube (#211, #212): https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/ . Not tried: a real iPhone, and the voice at the slow and fast speeds by ear. "good", or what is wrong. Blocks: 2x2 app (it takes the play mode after your review).
 
 ## Pending
 
