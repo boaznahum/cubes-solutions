@@ -12,3 +12,9 @@ last: 1798503617
 ## new 2026-12-29 00:35 UTC, from watch
     STALLED, shown as working, no step for (minutes):
     3x3-guide 33
+
+## new 2026-12-29 00:45 UTC, from watch
+    STALLED, shown as working, no step for (minutes):
+    3x3-qa 34
+    3x3-app 32
+    3x3-video 34
