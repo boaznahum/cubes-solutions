@@ -18,6 +18,8 @@ Boaz chose it on 2026-12-29: the letter B made of joined tiles, a photo of one o
 | `logo-wide-white.png` | The same with white letters: dark pages and videos |
 | `logo.svg` | The source picture, square, for any other size |
 
+**The one that is used everywhere** (Boaz, 2026-12-29): the B in plain colours in a circle. On the web `letter-colours-round.svg` (1 KB, sharp at every size), in a video or thumbnail `letter-colours-round.png`.
+
 **Every kind, on one picture: `all-logos.png`** (Boaz, 2026-12-29: "a directory with all kind of logos"). The names are made of:
 
 | Part | Means |
@@ -45,4 +47,3 @@ At very small sizes (a browser tab) the photos blur: the site's `guides/assets/f
 ## Not done yet
 
 - The name beside the logo, "Cube Solutions", is the site's name: Boaz has not confirmed it as the text of the logo.
-- The logo is not yet on any page, document, video or thumbnail.

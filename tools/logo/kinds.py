@@ -91,6 +91,7 @@ def draw(out):
     shoot(f'<!DOCTYPE html><meta charset="utf-8"><style>{CSS}</style>{body}', out)
     for name in ("letter", "letter-colours", "letter-black"):
         (out / f"{name}.svg").write_text(kinds()[name][0] + "\n")
+    (out / "letter-colours-round.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}"><circle cx="{S // 2}" cy="{S // 2}" r="{S // 2}" fill="{INK}"/>{tiles("colours", "")}</svg>\n')      # for the web: the apps and the guide pages
     small = [n for n, k in kinds().items() if not k[3]] + ["logo-gmail", "logo-documents"]
     for name in small:
         im = Image.open((out if name in kinds() else HOME) / f"{name}.png").convert("RGBA")
