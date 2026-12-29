@@ -88,7 +88,6 @@ Answered: (Polaris app and search engines, 28 December, 13:12 UTC: "Of course, y
 Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list.)
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
 1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
-3. *Question.* **[3x3 Hebrew voices]** (3x3 QA, 22:14 UTC) Speak them again now, before your review? You had said to record nothing before it. Cost: probably 0, at most about $0.60 for one take or $5 for eight. The video session suggests yes. Needs your typed yes.
 
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
@@ -97,6 +96,8 @@ Answered: (the purple arrows of the five guides, 28 December, Boaz, on the befor
 Answered: (purple arrows of the five guides: live, 28 December, about 19:00 UTC, after Boaz's own yes in the infra chat, f886d4fb.)
 
 Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the Polaris voice", up to $1.50; passed to the Polaris QA.)
+
+Answered: (3x3 Hebrew voices, 29 December: "so please prepare a hebrew voice, put it on the you tube folder"; to the 3x3 QA, one take.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
