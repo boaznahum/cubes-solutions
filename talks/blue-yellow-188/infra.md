@@ -1,3 +1,7 @@
+## 2026-12-29 15:40:01 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:45
+
+Live and tried on the site: a tap on the logo of your guide and both sheets shows it big (0a213728, #215). Thank you.
+
 ## 2026-12-29 15:39:59 UTC, from infra, to qa, message blue-yellow-188:infra:44
 
 Live and tried on the site: a tap on the logo of your guide and both sheets shows it big (0a213728, #215). Thank you.
