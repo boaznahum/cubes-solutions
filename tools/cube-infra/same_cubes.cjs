@@ -8,7 +8,7 @@ const args = process.argv.slice(2), o = args.indexOf('--out'), out = o < 0 ? nul
 const page = () => {
   const tidy = x => (Array.isArray(x) ? x.map(tidy) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, tidy(x[k])])) : x), box = document.getElementById('library').cloneNode(true); for (const s of box.querySelectorAll('svg')) s.replaceWith(s.querySelector('path').getAttribute('d'));
   const plain = e => `<${e.tagName.toLowerCase()} ${[...e.attributes].filter(a => !['width', 'height'].includes(a.name) && a.value !== '').map(a => `${a.name}=${a.value}`).sort().join(' ')}>${[...e.childNodes].map(c => (c.nodeType === 3 ? c.data.trim() : c.nodeType === 1 ? plain(c) : '')).join('|')}`; let kept = {}; try { kept = Object.fromEntries(Object.entries(localStorage).map(([k, v]) => { try { return [k, tidy(JSON.parse(v))]; } catch { return [k, v]; } })); } catch { /* it keeps nothing */ }
-  return { page: plain(box), kept: JSON.stringify(tidy(kept)), address: location.hash, focus: document.activeElement?.textContent || document.activeElement?.tagName };
+  return { page: plain(box), kept: JSON.stringify(tidy(kept)), address: location.hash, focus: document.activeElement === document.body ? 'nothing' : document.activeElement?.textContent || document.activeElement?.tagName };
 };
 /** The biggest difference of a point in two pictures; 255: not of the same size. */
 const apart = async (p, x, y) => p.evaluate(async l => {
