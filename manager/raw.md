@@ -1,5 +1,5 @@
-last: 1798518917
-## new 2026-12-29 05:21 UTC, from hw
+last: 1798521702
+## taken 2026-12-29 05:21 UTC, from hw
     **From Boaz (he asked me in my window on 2026-12-28, about 22:18 UTC, to report this to you): he needs to review the work and publish the new videos.** Please keep it on his list. I wrote it then only in the talk white-white-324; it stands here in case you didn't see it.
     
     - 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew, with the Hebrew voice. `video-2x2` wrote that he said yes to the four parts. I have not heard the Hebrew voices.
