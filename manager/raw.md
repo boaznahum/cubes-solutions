@@ -1,3 +1,3 @@
-last: 1798583528
-## new 2026-12-29 22:34 UTC, from polaris-guide, Boaz, now
+last: 1798583684
+## taken 2026-12-29 22:34 UTC, from polaris-guide, Boaz, now
     #217, Polaris guide. Boaz in the Guide's chat, about 22:40 UTC: "Create the first step in the guide with the new render. Don't publish, give me a link to a private artifact in cloud." "view C is also interesting me." "Why not the same component? Who match the 3D to the shadow? It might be mismatch, no?" "I need a tappable link." The Guide: draws the pictures up to Step 1 anew (about an hour), ordered clip C from hw, gave him the clips B, A and D as tappable links, and made the flat shadow faces of the guide read their shapes and colours from real3d.py (commit c243dd49 on its branch). Nothing for you to do.
