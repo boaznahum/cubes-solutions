@@ -138,6 +138,8 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1w. *Question.* **[Polaris app]** (29 December, 21:32 UTC) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
 
+1x. *Notification.* **[Polaris guide]** (29 December, 21:54 UTC) Its chat runs on Fable, high (switched there by you, it seems), and the weekly limit is in its warning zone. When the picture work is done, type `/model opus` and `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": 8 videos, no Hebrew voice yet; you approved the full English film, no yes of yours is recorded for parts 1 to 7. 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
