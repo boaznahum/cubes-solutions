@@ -2,6 +2,7 @@
 """Every kind of the logo, and one sheet that shows them all with their file names (Boaz, 2026-12-29, #214: "a directory with all kind of logos").
 
     python3 tools/logo/kinds.py [OUT]          OUT: guides/assets/logo if left out
+    python3 tools/logo/kinds.py OUT names FILE.png      only one picture of those with the name, to show
 
 The drawing itself is make_logo.py's. The files that were there before (logo-gmail, logo-documents, logo-wide, logo-wide-white, logo.svg, logo-small.webp) are not
 made again here, only shown on the sheet. 256 in a name: the small one, 256 px. Without it: 1024 px. Needs node with playwright (NODE_PATH) and Pillow.
@@ -24,7 +25,7 @@ HOME = HERE.parent.parent / "guides/assets/logo"
 FONT = (HERE.parent / "fonts" / "Heebo.ttf").resolve()
 EDGE = 12                                            # of the B that stands alone: the dark line round its tiles needs room
 SHAPES = {"square": "0", "rounded": "190px", "round": "50%"}
-NAME = "Cube Solutions"
+NAME = "Boaz Cubes"                                  # Boaz, 2026-12-29; the site keeps its own name
 PROFILE = {"google-profile-logo": "logo-gmail", "google-profile-letter": "letter-square", "google-profile-letter-colours": "letter-colours-square"}      # the same pictures, under a name that says what they are for
 
 
@@ -115,9 +116,16 @@ GROUPS = (
     ("Only the letter B, gray", ["letter-square-gray", "letter-rounded-gray", "letter-round-gray", "letter-gray"], ""),
     ("The letter B in plain colours", ["letter-colours-square", "letter-colours-rounded", "letter-colours-round", "letter-colours"], "not in use"),
     ("Black, white", ["letter-black", "letter-white"], "one colour, nothing behind it"),
-    ("With the name, for a light page", ["logo-wide", "letter-wide", "letter-colours-wide", "letter-black-wide"], "the name isn't confirmed yet"),
-    ("With the name, for a dark page", ["logo-wide-white", "letter-wide-white", "letter-colours-wide-white", "letter-white-wide"], "the name isn't confirmed yet"),
+    ("With the name, for a light page", ["logo-wide", "letter-wide", "letter-colours-wide", "letter-black-wide"], ""),
+    ("With the name, for a dark page", ["logo-wide-white", "letter-wide-white", "letter-colours-wide-white", "letter-white-wide"], ""),
 )
+
+
+def names(out, file):
+    """Only the ones with the name, big, one under the other: a picture for a phone."""
+    row = "".join(f'<div class="{"dark" if "white" in n else ""}"><img src="file://{(out / (n + ".png")).resolve()}"></div>' for title, ns, _ in GROUPS if title.startswith("With the name") for n in ns)
+    shoot(f"""<!DOCTYPE html><meta charset="utf-8"><style>body{{margin:0}} #s{{width:540px;background:#ececea;padding:14px;display:grid;gap:12px}} #s div{{background:#fff;border-radius:12px;padding:16px}} #s .dark{{background:#24252b}} img{{display:block;height:92px}}</style>
+<div id="s" data-file="{file.name}">{row}</div>""", file.parent, 2)
 
 
 def sheet(out):
@@ -142,5 +150,8 @@ body{{margin:0;font:400 15px/1.3 Heebo,sans-serif;color:#222}} #s{{width:1180px;
 if __name__ == "__main__":
     folder = Path(sys.argv[1] if len(sys.argv) > 1 else HOME).resolve()
     folder.mkdir(parents=True, exist_ok=True)
-    draw(folder)
-    sheet(folder)
+    if sys.argv[2:3] == ["names"]:
+        names(folder, Path(sys.argv[3]).resolve())
+    else:
+        draw(folder)
+        sheet(folder)
