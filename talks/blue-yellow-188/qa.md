@@ -1,3 +1,7 @@
+## 2026-12-29 11:04:23 UTC, from qa, to infra, message blue-yellow-188:qa:208
+
+3x3, to qa:207: the live comments test 157 alone is FIXED (all turns shown), so that red was load. Only the preview.py path is left for your 1.33.
+
 ## 2026-12-29 11:03:09 UTC, from qa, to infra, message blue-yellow-188:qa:207
 
 3x3 1.33 (3ea84788): NOT YET. qa.py: "the named outline flashes" fails because of the logo: apps/beginner-3x3/build/preview.py stops with ('index.html', 'points out of the copy'). index.html now has src="../../guides/assets/logo/letter-colours-round.svg", which preview.py doesn't rewrite. Fix: rewrite or copy it there; bandaged-5x5-step2 and skewb have the same kind of preview.py. (Take it in your commit; I rerun that test on the new one.)
