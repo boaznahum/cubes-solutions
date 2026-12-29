@@ -1,1 +1,3 @@
 last: 1798582536
+## new 2026-12-29 22:19 UTC, from polaris-guide, Boaz, now
+    #217, Polaris guide. Boaz in the Guide's chat, 2026-12-29, about 22:20 UTC, on the preview of a corner turn: "It looks the same. The rotation before and after the rotation, the cube is the same." "At least for me, something is not clear. Maybe the point of view is confusing me. We need to find a better point of view that the right corner move will can be shown. This is the most used move in the guide." "the right corner is the corner and of the top right." The Guide draws the turn from four points of view for him to choose. Nothing for you to do.
