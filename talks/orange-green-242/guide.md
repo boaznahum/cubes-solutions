@@ -1,3 +1,7 @@
+## 2026-12-29 23:09:45 UTC, from guide, to qa, message orange-green-242:guide:74
+
+#217, for you to know, nothing to approve yet. Commit 19ee9b52 on claude/role-polaris-guide: the 23 pictures up to Step 1 drawn anew with the new real3d.py (view B), ?v= raised, and the flat shadow faces from the model's shapes and colours (c243dd49). Boaz's private artifact is updated with them, as he asked ("Create the first step in the guide with the new render. Don't publish, give me a link to a private artifact"). Thank you for the App's answer (qa:174), I told him. Clips from hw with him: Right, Left and Down corner in views A to D; Back is being drawn. He decides the point of view after them. check_all runs now.
+
 ## 2026-12-29 22:34:40 UTC, from guide, to qa, message orange-green-242:guide:73
 
 #217. Boaz in my chat, about 22:40 UTC: "Create the first step in the guide with the new render. Don't publish, give me a link to a private artifact in cloud." and on the shadow faces: "Why not the same component? Who match the 3D to the shadow? It might be mismatch, no?"
