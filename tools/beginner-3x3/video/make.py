@@ -24,7 +24,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "beginner-3x3"))
 sys.path.append(os.path.join(HERE, "..", ".."))
 import contact  # noqa: E402
-import logo_on  # noqa: E402
 import figures as G  # noqa: E402
 import model as M  # noqa: E402
 
@@ -335,7 +334,6 @@ def render(sc, move, part):
     for i, ln in enumerate(sc["text"].split("|")):
         centred(653 + 36 * i, ln, font(29))
     contact.on_video(d, W, H, SS, font)
-    logo_on.video(im, SS)
     return im.resize((OW, OH), Image.LANCZOS).tobytes()
 
 

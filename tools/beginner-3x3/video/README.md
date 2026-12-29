@@ -48,7 +48,7 @@ Needs `pip install pillow numpy onnxruntime bpy` (and `scikit-image` for `nets.p
 | `drawn_already.py` | how many realistic cubes the new scripts need that the finished videos don't have: look before ordering the drawing |
 | `full.py` | joins the seven finished parts into the full video, with a chapter for each |
 | `youtube.py`, `hebrew.txt` | the title, description, chapters and tags of every video, one text file each in English and Hebrew, named as in Drive, and its subtitles: `python3 youtube.py youtube` writes `youtube/` |
-| `thumb.py`, `thumbnails/` | the YouTube thumbnails, before → after, in the look of the 5x5 ones. New ones get the logo (`tools/logo_on.py`, also for new videos); the finished ones have none |
+| `thumb.py`, `thumbnails/` | the YouTube thumbnails, before → after, in the look of the 5x5 ones |
 | `speed.py` | how long Blender needs for one picture |
 | `make_real_pc.py` | the realistic videos on Boaz's Windows computer with its NVIDIA card |
 | `he_all.sh` | the Hebrew voice of the parts, and which sentences are too long |

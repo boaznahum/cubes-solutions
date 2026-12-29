@@ -53,8 +53,7 @@ One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/R
 | Browser tab | stays `guides/assets/favicon.svg` (the photos blur so small) |
 
 - On a page or in an app, use a small copy, not the 1024 px file (it is 1.2 MB).
-- New videos and thumbnails: `tools/logo_on.py` puts it in its place (video: small, top left; thumbnail: under the arrow).
-- A finished video or thumbnail is made again only after Boaz's yes.
+- A finished video is made again only after Boaz's yes.
 
 ## 2. The story
 

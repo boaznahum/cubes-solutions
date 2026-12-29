@@ -11,8 +11,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
-import make as K                           # first: it finds tools/ for logo_on
-import logo_on
+import make as K
 import realistic as Q
 
 # file, label, words under it, before, after (a cube as for make.py's "show" @ which pieces are in colour)
@@ -73,7 +72,6 @@ def thumbnail(folder, label, words, before, after):
     put(im, folder, before, 330, 694, 410)
     put(im, folder, after, 950, 694, 410)
     shape(im, "polygon", ORANGE, (571, 472), (641, 472), (641, 434), (709, 492), (641, 550), (641, 512), (571, 512))
-    logo_on.thumbnail(im)
     return im
 
 
