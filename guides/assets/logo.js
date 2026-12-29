@@ -1,4 +1,4 @@
-// A tap on the small logo of a guide page or a cheat sheet shows it big; a tap anywhere, or Esc, closes it (#215). Not on paper. In the head of a page: <script defer src="../assets/logo.js"></script>
+// A tap on the small logo of a guide page or a cheat sheet shows it big; a tap anywhere, or Esc, closes it (#215). Not on paper. In a page, after zoom.js: <script src="../assets/logo.js" defer></script>
 {
   const he = document.documentElement.lang === 'he', big = new URL('logo/logo-round-big.webp', document.currentScript.src).href;
   const start = () => { for (const small of document.querySelectorAll('img.logo')) {
