@@ -1,8 +1,8 @@
-Saved 2026-12-28 22:15 UTC, commit a1e50222
+Saved 2026-12-29 05:21 UTC, commit 3f00cca9
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
-**In work, 2026-12-28 22:15 UTC: nothing.** Last jobs, done and reported: 2x2 complete, English and Hebrew, in Drive "2x2/For YouTube"; 3x3 GAN, full film and parts 1 to 7, in "3x3/For YouTube", without the Hebrew voices (faults, in Temp, some with "(1)" in the name). Everything that is done and where it lies: `NW/hw-queue.md` (31 jobs).
+**In work, 2026-12-29 05:23 UTC: nothing.** Last jobs, done and reported: 2x2 complete, English and Hebrew, in Drive "2x2/For YouTube"; 3x3 GAN, full film and parts 1 to 7, in "3x3/For YouTube", without the Hebrew voices (faults, in Temp, some with "(1)" in the name). Everything that is done and where it lies: `NW/hw-queue.md` (31 jobs).
 
 **Expected, not ordered yet**
 - 3x3, Hebrew voice for the GAN cube videos: `video-3x3` will order it. The way to join: `hevoice.sh` in `NW/video-output/beginner-3x3-v2`.
@@ -23,10 +23,12 @@ Saved 2026-12-28 22:15 UTC, commit a1e50222
 - Ubuntu writes mangled lines to the terminal: `... 2>&1 | cat > log`. ffmpeg always with `-nostdin` and `</dev/null`.
 - Drawing and joining go together well: the card draws one cube, the processor joins another.
 - Boaz approves a film: its folder is moved with `mv` on G: to "For YouTube"; the ids and links stay the same.
+- `role.sh listen` ends by itself after 110 quiet minutes ("run it again"): start it again.
+- From `usage` comes "token count": run `tools/usage_report.py local ...` and send its one line back in the talk.
 - After a copy to Drive wait about 40 s, then search it online; only then report. Just before the copy, look once more in the talk for a hold.
 
 **Rules from Boaz for this session**
-- Questions for Boaz go to the manager in the talk; no question window on this computer. An installation needs Boaz's yes.
+- Everything for the manager goes in its queue: `bash tools/manager/wake.sh add hw < message.md`, not in the talk and not with send_message (`rules/all-roles.md`). Questions for Boaz go there too; no question window on this computer. An installation needs Boaz's yes.
 - Jobs of other sessions: Boaz isn't called aloud, a short note in the window is enough. Decide small things, tell Boaz after.
 - Nothing on YouTube, no finished video deleted, before Boaz says so.
 
