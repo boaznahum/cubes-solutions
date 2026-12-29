@@ -91,12 +91,14 @@ def draw(out):
     shoot(f'<!DOCTYPE html><meta charset="utf-8"><style>{CSS}</style>{body}', out)
     for name in ("letter", "letter-colours", "letter-black"):
         (out / f"{name}.svg").write_text(kinds()[name][0] + "\n")
-    (out / "letter-colours-round.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}"><circle cx="{S // 2}" cy="{S // 2}" r="{S // 2}" fill="{INK}"/>{tiles("colours", "")}</svg>\n')      # for the web: the apps and the guide pages
+    (out / "letter-colours-round.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}"><circle cx="{S // 2}" cy="{S // 2}" r="{S // 2}" fill="{INK}"/>{tiles("colours", "")}</svg>\n')
     small = [n for n, k in kinds().items() if not k[3]] + ["logo-gmail", "logo-documents"]
     for name in small:
         im = Image.open((out if name in kinds() else HOME) / f"{name}.png").convert("RGBA")
         im.thumbnail((256, 256), Image.LANCZOS)
         im.save(out / f"{name}-256.png", optimize=True)
+    for name in ("logo-round", "logo-round-gray"):                 # for the web, 28 or 30 px on the page: apps, guide pages, sheets
+        Image.open(out / f"{name}.png").convert("RGBA").resize((96, 96), Image.LANCZOS).save(out / f"{name}-96.png", optimize=True)
     x0, y0, x1, y1 = c_tiles()[0][0], c_tiles()[0][1], c_tiles()[4][0] + c_tiles()[4][2], c_tiles()[0][1] + c_tiles()[0][3]
     assert max(((x - S / 2) ** 2 + (y - S / 2) ** 2) ** .5 for x in (x0, x1) for y in (y0, y1)) < S / 2 - 20, "the B isn't inside the round crop"
     for name in kinds():
@@ -111,7 +113,7 @@ GROUPS = (
     ("The whole logo, gray", ["logo-square-gray", "logo-rounded-gray", "logo-round-gray"], "for black-and-white printing"),
     ("Only the letter B", ["letter-square", "letter-rounded", "letter-round", "letter"], "the last one has nothing behind it"),
     ("Only the letter B, gray", ["letter-square-gray", "letter-rounded-gray", "letter-round-gray", "letter-gray"], ""),
-    ("The letter B in plain colours", ["letter-colours-square", "letter-colours-rounded", "letter-colours-round", "letter-colours"], "the clearest one when it is very small"),
+    ("The letter B in plain colours", ["letter-colours-square", "letter-colours-rounded", "letter-colours-round", "letter-colours"], "not in use"),
     ("Black, white", ["letter-black", "letter-white"], "one colour, nothing behind it"),
     ("With the name, for a light page", ["logo-wide", "letter-wide", "letter-colours-wide", "letter-black-wide"], "the name isn't confirmed yet"),
     ("With the name, for a dark page", ["logo-wide-white", "letter-wide-white", "letter-colours-wide-white", "letter-white-wide"], "the name isn't confirmed yet"),
