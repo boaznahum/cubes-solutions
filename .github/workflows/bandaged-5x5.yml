@@ -2,15 +2,8 @@
 # cubes are solved from start to finish with only the page's cases (solve_test.py).
 # A failed run means a real problem: GitHub emails it. Step 2 gaps are counted, not failures.
 name: Bandaged 5x5 check
+# Automatic runs are off (Boaz, 2026-12-29: "Stop all GitHub actions for this repo"): by hand only.
 on:
-  push:
-    branches: [main]      # only what goes on the site: a failed run on a session's branch mailed Boaz each time (2026-12-27)
-    paths:
-      - "guides/bandaged-5x5/**"
-      - "guides/beginner-3x3/model.py"
-      - ".github/workflows/bandaged-5x5.yml"
-  schedule:
-    - cron: "17 2 * * *"      # every night: 1000 and 5000 mixes
   workflow_dispatch:
     inputs:
       sizes:

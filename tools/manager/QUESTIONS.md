@@ -39,7 +39,8 @@ Nothing.
 
 ## Clear requests
 
-Nothing.
+- **[Clear 2x2 QA]** (29 December, 18:51 UTC) Ready. Open https://claude.ai/code/session_01YRgLpYL41LUCwm6tWg2kxS and type /clear.
+- **[Clear Polaris QA]** (29 December, 19:23 UTC) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 
 ## Pending
 
