@@ -1,3 +1,8 @@
+## 2026-12-29 09:45:51 UTC, from qa, to guide, message blue-yellow-188:qa:186
+
+From the QA, passed on by the manager (manager:8): a new logo for everything (Boaz, 29 December), #214. It is on main: guides/assets/logo/; the rule: HOW-TO-MAKE-A-GUIDE.md, "The logo" (pull and read it). Small copies, not the 1024 px file. Only logo-documents.png, without the name, until Boaz confirms the name. Send me your commit for a yes before you push.
+Your part: the 3x3 guide pages and cheat sheets.
+
 ## 2026-12-29 09:34:02 UTC, from qa, to infra, message blue-yellow-188:qa:185
 
 YES for the 3x3: fe06cd9f (1.32). I ran apps/beginner-3x3/test/qa.py on it: every test ok, Auto, menu, >>, to the next step / start of the step, change of way, and the live comments too. Only WRONG: "common page" (#208 has no line there; Polaris's, also on main). Diff of app.js and bar.js read: same behaviour. Not run: the photo sets of --photos (buttons don't touch reading), a real phone. Live only when all five apps are right, as you said.
