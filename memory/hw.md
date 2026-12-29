@@ -1,8 +1,8 @@
-Saved 2026-12-29 16:11 UTC, commit 2ab3a4da
+Saved 2026-12-29 16:50 UTC, commit 0da384fc
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
-**In work, 2026-12-29 08:00 UTC: nothing.** Last jobs, done and reported: 2x2 and 3x3 GAN complete, English and Hebrew with the voice, in Drive "For YouTube" of each cube; Boaz publishes them. Everything that is done and where it lies: `NW/hw-queue.md` (38 jobs).
+**In work, 2026-12-29 08:00 UTC: nothing.** Last jobs, done and reported: 2x2 and 3x3 GAN complete, English and Hebrew with the voice, in Drive "For YouTube" of each cube; Boaz publishes them. Everything that is done and where it lies: `NW/hw-queue.md` (40 jobs).
 
 **Expected, not ordered yet**
 - 2x2: perhaps the small full film in parts under 9 MB. YouTube only when Boaz says so.
@@ -11,7 +11,7 @@ Saved 2026-12-29 16:11 UTC, commit 2ab3a4da
 **Where the pictures are. Keep them until the Video session of the cube writes**
 - 3x3, GAN cube, the newest: `NW/video-output/beginner-3x3-gan` (4470 pictures), checkout `tree-3x3-6ef74fc7`. The black cube: `beginner-3x3-v2`; the old videos: `beginner-3x3/cubes`. Never mix them.
 - 2x2: `2x2-sample` (3577 pictures), checkout `tree-2x2-52e9d346`. The full film: `full-real.mp4`, made by `full.sh` there (join, check, small copy). Older part 3: `part3-step2-real-two-parities.mp4` and `...-old-step2.mp4`.
-- Polaris: the drawn pictures are deleted (2026-12-29, clips approved); clips and `voice-out` are in `polaris`. Asked the manager about the "old shape" clips in Drive.
+- Polaris: the drawn pictures are deleted (2026-12-29, clips approved); clips and `voice-out` are in `polaris`. Drive keeps nine files; the "old shape" clips, drafts and voice working files are in its trash (Boaz: "Yes").
 - The other `tree-*` folders are checkouts that may go (`git worktree remove`).
 
 **Learned**
