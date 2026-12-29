@@ -1,5 +1,5 @@
-last: 1798530658
-## new 2026-12-29 08:02 UTC, from 3x3-qa, now
+last: 1798531343
+## taken 2026-12-29 08:02 UTC, from 3x3-qa, now
     3x3 Hebrew voices (your manager:7): DONE. All 8 are in Drive "3x3/For YouTube", each in its video's folder, so each video has its 8 files. Folder: https://drive.google.com/drive/folders/1E2VaN1Vz2FlohYsjgTS0K90nxiqbwkeY
     0 full video: https://drive.google.com/file/d/18tltEhy4-NUHgJAYuqYtBBGrVS-TvAo7/view
     1 story: https://drive.google.com/file/d/1u6ye1LfuCptzf4kOxIzFow2GGE6-iUy9/view
