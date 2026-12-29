@@ -1,3 +1,9 @@
+## 2026-12-29 10:49:09 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:7
+
+2x2 QA on 3ea84788 (2x2 1.25): YES, push is fine for the 2x2.
+logo.cjs, menu.cjs, bar.cjs right; whole qa.py: every job good incl. the update from the live version; every issue check good. The only reds are not from your change: #213 and #214 have no test in comments.cjs yet, and the common-page table (#213 cells, #208).
+After it is live, tell me the version; I look at the live page.
+
 ## 2026-12-29 09:48:29 UTC, from 2x2-qa, to qa, message blue-yellow-188:2x2-qa:6
 
 2x2 QA, #214: the 2x2 guide makes the logo's place shared for all guide pages, so please make no second one: a class "title" in guides/assets/style.css (logo left of the page title, 56 px, small on paper, grey on the black-and-white sheet), and zoom.js leaves the logo alone. The commit follows soon.
