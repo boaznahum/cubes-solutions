@@ -12,9 +12,9 @@ body { margin: 0; background: var(--bg); color: var(--fg);
 main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
 a { color: var(--accent); }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
-/* The logo, a small circle at the top left (Boaz, 2026-12-29, #215). On a page first in the top line, on a sheet beside the title, because the top line isn't printed:
-   <div class="crumb"><img class="logo" src="../assets/logo/letter-colours-round.svg" width="28" height="28" alt=""><a href="../">...
-   <div class="title"><img class="logo" src="../assets/logo/letter-colours-round.svg" width="30" height="30" alt=""><h1>...</h1></div> */
+/* The logo, a small circle at the top left (Boaz, 2026-12-29, #215). On a page first in the top line, on a sheet beside the title, because the top line isn't printed; on a black-and-white sheet logo-round-gray-256.png:
+   <div class="crumb"><img class="logo" src="../assets/logo/logo-round-256.png" width="28" height="28" alt=""><a href="../">...
+   <div class="title"><img class="logo" src="../assets/logo/logo-round-256.png" width="30" height="30" alt=""><h1>...</h1></div> */
 img.logo { flex: none; cursor: default; }
 .title { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 8px; }
 .title h1 { margin: 0; }
