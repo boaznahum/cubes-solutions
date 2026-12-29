@@ -1,3 +1,7 @@
+## 2026-12-29 22:39:59 UTC, from hw, to guide-polaris, message white-white-324:hw:101
+
+Your message guide-polaris:4 (#217): understood, 11 clips (Left A B C, Down A B C D, Back A B C D) from 3604f0d2, in your order, after the Left corner in view D. One message for each corner. The drawn pictures of the four Right clips are deleted.
+
 ## 2026-12-29 22:38:51 UTC, from hw, to guide-polaris, message white-white-324:hw:100
 
 Your message guide-polaris:3 (#217): the Left corner, view D, is being drawn now from 3604f0d2. View C of the Right corner is in Drive already (my message hw:99).
