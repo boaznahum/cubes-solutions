@@ -9,7 +9,7 @@ function arc(axis, to, high, wide, degrees) {
 }
 /** A turn or a twist: a ring round the axis of the corner, open at the front, where its head is; draw.js puts the axis through it (#217). Wide for half the puzzle, narrow for the corner alone. */
 function round(c, eye, back, wide) {
-  const a = unit(c), k = dot(a, eye), u = unit(eye.map((v, i) => v - k * a[i])).map(v => v * wide), way = back ? 1 : -1;
+  const a = unit(c), k = dot(a, eye), u = unit((k > .97 ? [-1, -1, 1] : eye).map((v, i) => v - (k > .97 ? dot(a, [-1, -1, 1]) : k) * a[i])).map(v => v * wide), way = back ? 1 : -1;
   return Object.assign(row(f => on(spin(a, way * (-245 + 285 * f)), u).map((v, i) => v + c[i] * RING), 60), { axis: c, far: .97 + Math.max(.53, Math.min(1.05, .35 / Math.sqrt(1 - k * k))) });      // far: the end of the axis; longer if it points at us
 }
 const RING = 1.24;      // where the ring is, in corners from the middle

@@ -22,7 +22,9 @@ if (process.argv[2] !== 'check') {
   // the first of the list: all three steps, Right down and Right up, two runs for the stars, and every way to bring a leaf home
   for (;;) { let c = [OPEN, ...mix(30, random)].reduce((c, s) => step(c, s).next, solved()); c = step(c, CLOSE).next; const l = cases(c); if (['first 2', 'right-down', 'right-up', 'two-opposite', 'elevator', 'short', 'round'].every(x => l.includes(x)) && runs(l) === 2) { list.push({ name: ALL, cube: packed(c) }); break; } }
   const turns = l => +about(ready(l)).match(/(\d+) turn/)[1], from = l => +about(ready(l)).match(/\d/)[0]; list.sort((a, b) => (b.name === ALL) - (a.name === ALL) || from(a) - from(b) || turns(a) - turns(b));
-  fs.writeFileSync(FILE, JSON.stringify(list, null, 1) + '\n');
+  // links have the ids (src/link.js): the same cube keeps its id, another cube gets a new one, never an old one (test/link.mjs)
+  const old = JSON.parse(fs.readFileSync(FILE, 'utf8')); let last = Math.max(0, ...old.map(c => +c.id.slice(1)));
+  fs.writeFileSync(FILE, JSON.stringify(list.map(c => ({ id: old.find(o => o.cube === c.cube)?.id || `p${String(++last).padStart(2, '0')}`, ...c })), null, 1) + '\n');
 }
 for (const c of JSON.parse(fs.readFileSync(FILE, 'utf8'))) cases(ready(c)).forEach(x => seen.add(x));
 const miss = WANTED.filter(c => !seen.has(c)); console.log(`${WANTED.length - miss.length} of ${WANTED.length} cases used${miss.length ? ', not: ' + miss : ''}`); process.exit(miss.length ? 1 : 0);

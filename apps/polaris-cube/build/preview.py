@@ -20,6 +20,9 @@ shutil.copy(os.path.join(GUIDES, "assets/logo/logo-round-96.png"), os.path.join(
 s = open(os.path.join(APP, "index.html"), encoding="utf-8").read()
 for a, b in [('<link rel="icon" href="icon.png" type="image/png">\n', '<meta name="claude:search" content="A phone page that guides through a Polaris Cube, move by move, with a drawn cube, a voice and subtitles, in English and Hebrew. A copy to try before it is on the site.">\n'), ("../../guides/assets/style.css", "style.css"), ("../../guides/assets/logo/logo-round-96.png", "logo.png")]:
     assert a in s, a; s = s.replace(a, b)
+TRY = [("Which side is the front", "#ready=p01&step=front"), ("Step 1, begin", "#ready=p01&step=1"), ("Step 1, corner 3: from the back", "#ready=p01&step=1.3"), ("Step 1, corner 4: from the left", "#ready=p01&step=1.4"), ("Step 1, corner 3, Advanced", "#ready=p01&step=1.3&way=advanced"), ("Step 2, star run 2", "#ready=p01&step=2.2"), ("Step 3, leaf 4", "#ready=p01&step=3.4")]      # as if from the guide (src/link.js); test/link_open.cjs taps them
+box = '<div id="tryLinks" class="note" lang="en" dir="ltr"><b>Try: links as from the guide</b>' + "".join('<br><a style="display:inline-block;padding:.5rem 0" href="%s">%s</a> <small dir="ltr">%s</small>' % (h.replace("&", "&amp;"), t, h.replace("&", "&amp;")) for t, h in TRY) + "</div>"
+at = '<section id="begin"'; assert at in s, at; k = s.index("</section>", s.index(at)); s = s[:k] + box + s[k:]
 i = s.index('<script type="module">'); j = s.index("</script>", i)      # served whole, one version at a time: no loader that asks for the newest files
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(s[:i] + '<script type="module" src="src/app.js">' + s[j:])
 

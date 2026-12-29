@@ -51,7 +51,14 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
     step({ title: { scramble: 'The scrambled cube', hand: 'The cube you entered' }[from] || 'The cube you chose', acts: [SAY.cube[from] || SAY.cube.bank, SAY.hold(see.U, see.F), ...why(SAY.front, SAY.small, SAY.plan), SAY.start] }); known.add(SAY.hidden);
     if (!cube.open) { round++; step({ title: 'Half a click', acts: [...why(SAY.nothing), SAY.half, { say: SAY.way, move: OPEN }, ...why(SAY.can)] }); }
     const N = SAY.names, named = (title, l, first = []) => step({ title, sequence: l.map(short), arrows: true, part: title, acts: [...first, ...l.map(m => ({ move: m, say: N.move[m.what] }))], wait: true });
-    round++; step({ title: 'The names of the moves', acts: [N.all, N.prime, N.size], chart: true });
+    round++;
+    if (slow) {
+      const label = (place, l) => ({ place, label: l }), four = [label('URF', 'Right'), label('ULF', 'Left'), label('URB', 'Back'), label('DRF', 'Down')], star = { piece: pieceAt(cube, 'F'), colour: 'orange' };
+      step({ title: 'Which side is the front?', acts: [SAY.star1, { say: SAY.star2, marks: [star], rest: true }], marks: [star] });
+      step({ title: 'Four corners have a name', acts: [N.four, ...'RLBD'.split('').map((k, i) => ({ say: N.where[k], marks: four.slice(0, i + 1) })), N.place], marks: four });
+      step({ title: 'The names of the moves', acts: [N.letter, N.clock, N.prime], chart: ['URF', "URF'"] });
+      step({ title: 'Capital or small letter', acts: [N.arrow, N.capital, N.small, N.pale], chart: ['ULF', 'ulf'] });
+    } else step({ title: 'The names of the moves', acts: [N.letter, N.clock, N.prime, N.capital, N.small], chart: true });
     if (slow) { named('Half the puzzle turns', NAMED.slice(0, 6), [N.try]); named('One corner twists', NAMED.slice(6)); }
   }
   /** One stage of the guide, from here to its end: its first words, the answers of the engine as steps (tell), its last words. mine: what a new part has in mind. */
@@ -61,9 +68,9 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
     if (hit.do === 'done' && !here) { step({ title: STAGES[name][1], acts: [SAY.step[name], SAY.already[name]], intro: true, wait: false }); return true; }
     if ((!here || here.intro) && name === 'corners') {      // a solved cube, white below: only a picture, the reader's cube stays as it is
       const turnedSo = move(move(solved(), OPEN).next, { kind: 'hold', what: 'FD' }).next;
-      step({ title: 'The goal of Step 1', acts: [SAY.boy.goal, SAY.boy.order, ...why(SAY.boy.same)], intro: true, picture: move(turnedSo, CLOSE).next, ring: [pairAt(turnedSo, 'DRF')[0], []] });
-    }
-    if (!here || here.intro) step({ title: STAGES[name][1], acts: [SAY.step[name], ...why(words)], intro: true });
+      const M = SAY.map; if (slow) { step({ title: 'A simple cube', acts: [SAY.step.corners, M.two, M.hold], intro: true, simple: { cube: turnedSo, numbers: null } }); step({ title: 'The goal of Step 1', acts: [M.same, M.goal, M.twist], intro: true, picture: turnedSo, map: { front: 'R', numbers: null } }); }
+      step({ title: 'Which corner comes next?', acts: [...(slow ? [] : [SAY.step.corners]), M.one, M.next, ...why(M.all, M.other, M.other2)], intro: true, simple: { cube: turnedSo, numbers: { DLF: '1', DRF: '2' } } });
+    } else if (!here || here.intro) step({ title: STAGES[name][1], acts: [SAY.step[name], ...why(words)], intro: true });
     for (let n = 0; hit.do !== 'done'; n++) {
       if (hit.do === 'none' || n > 60) { round++; step({ title: 'No answer', acts: [SAY.no], end: true, none: true }); return false; }
       tell(hit); mine = hit.mine || null; hit = mine?.done === 4 ? { do: 'done' } : next(name, look(cube), mine);
@@ -78,21 +85,23 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
   return steps;
 
   // ---- Step 1: one answer of the engine -> steps for the reader
+  /** The numbers of the n corners that are done; the last one is at `last`. */
+  function sofar(n, last) { const round3 = ['DRF', 'DLF', 'DLB', 'DRB']; return Object.fromEntries(Array.from({ length: n }, (_, i) => [pieceAt(cube, round3[round3.indexOf(last) + i]), `${n - i}`]).filter(([q]) => q)); }
   function corners(hit) {
     if (hit.case === 'first') {
-      round++; count = 0; const mark = orange(hit.corner), hold = hit.acts.map(act), row = hit.ready + 1, pair = pairAt(cube, hit.corner);
-      step({ title: 'The first corner', acts: [...why(SAY.any), { say: SAY.take[row], marks: [mark], rest: true }, ...(hold.length ? hold.map(m => ({ move: m, say: SAY.bring })) : [SAY.here]), { say: SAY.into, marks: [PLACE] }], ring: [pair[0], pair], marks: [PLACE], mine: null, wait: slow });
+      round++; count = 0; const mark = orange(hit.corner), hold = hit.acts.map(act), row = hit.ready + 1, numbers = { [mark.piece]: '1' }, pair = pairAt(cube, hit.corner);
+      step({ title: 'The first corner', acts: [...why(SAY.any), { say: SAY.take[row], marks: [mark], rest: true }, ...(hold.length ? hold.map(m => ({ move: m, say: SAY.bring })) : [SAY.here]), ...why(SAY.any2)], map: { front: pair[0], numbers: { DRF: '1' } }, numbers, marks: [mark], mine: null, wait: slow });
       return;
     }
     if (hit.case === 'left') {
-      round++; count = steps.at(-1)?.mine?.done ?? hit.mine.done; const m = act(hit.acts[0]), done = orange('DRF'), pair = pairAt(cube, 'DRF');
-      step({ title: 'Turn left', acts: [{ move: m, say: SAY.left }, ...once(SAY.goes)], before: slow ? [done] : [], marks: slow ? [done] : [], ring: [pair[1], []], mine: { done: hit.mine.done, turned: false }, wait: slow }); return;
+      round++; count = hit.mine.done; const m = act(hit.acts[0]), n = hit.mine.done, pair = pairAt(cube, 'DRF');
+      step({ title: 'Turn left', acts: [{ move: m, say: SAY.left }, ...once(SAY.goes)], map: { front: pair[1], numbers: { DLF: `${n}` } }, numbers: sofar(n, 'DRF'), mine: { done: hit.mine.done, turned: false }, wait: slow }); return;
     }
-    const c = hit.colour, mark = orange(hit.corner), marks = [PLACE, mark], there = hit.case === 'there', title = `White-${NAMES[c]} corner`, now = { done: hit.mine.done - 1, turned: true }, did = pairAt(cube, 'DLF'), pair = pairAt(cube, hit.corner), ring = [pair[0], pair];
-    if (slow) step({ title: 'Which corner is next?', acts: [SAY.colour(...did), { say: SAY.piece(...pair), marks, rest: true }, ...(there ? [SAY.there] : [])], ring, marks, mine: now });
-    if (there) { if (!slow) step({ title, acts: [{ say: SAY.now(c), marks }, SAY.there], ring, marks, mine: now, wait: false }); return; }
+    const c = hit.colour, mark = orange(hit.corner), marks = [PLACE, mark], there = hit.case === 'there', title = `White-${NAMES[c]} corner`, now = { done: hit.mine.done - 1, turned: true }, did = pairAt(cube, 'DLF'), pair = pairAt(cube, hit.corner), n = hit.mine.done, map = { front: pair[0], numbers: { DLF: `${n - 1}`, DRF: `${n}` } }, numbers = { ...sofar(n - 1, 'DLF'), [mark.piece]: `${n}` };
+    if (slow) step({ title: 'Which corner is next?', acts: [SAY.colour(...did), { say: SAY.piece(...pair), marks, rest: true }, there ? SAY.there : SAY.come[hit.case]], map, numbers, marks, mine: now });
+    if (there) { if (!slow) step({ title, acts: [{ say: SAY.now(c), marks }, SAY.there], map, numbers, marks, mine: now, wait: false }); return; }
     const m = act(hit.acts[0]);
-    step({ title: short(m), big: true, colour: c, acts: [...(slow ? [SAY.come[hit.case], ...once(SAY.right)] : [{ say: SAY.now(c), marks }]), { move: m, say: SAY.move[m.what] }, ...once(SAY.twisted)], ring, before: slow ? marks : [], marks, mine: now });
+    step({ title: short(m), big: true, colour: c, acts: [...(slow ? [] : [{ say: SAY.now(c), marks }, SAY.come[hit.case]]), { move: m, say: SAY.move[m.what] }, ...once(SAY.twisted)], map, numbers, before: slow ? marks : [], marks, mine: now });
   }
   // ---- Step 2: one run of the algorithm
   function stars(hit) {

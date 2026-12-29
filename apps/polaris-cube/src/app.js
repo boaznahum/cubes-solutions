@@ -12,7 +12,8 @@ import { Drawing, VIEW } from './draw.js';
 import { again as freeAgain, openFree } from './free.js';
 import { LESSONS } from './lesson.js';
 import { ABOUT, NOTES } from './notes.js';
-import { chart, ring } from './notation.js';
+import { asked as linkOf, pageOf } from './link.js';
+import { chart, map } from './notation.js';
 import { PACE, timeFor } from './pace.js';
 import { packed, unpacked } from './pack.js';
 import { change, first, inside, lessonPart, made, pending, starts } from './parts.js';
@@ -184,11 +185,11 @@ const runOn = () => go(at + 1, 0, !!steps[at + 1] && !starts(parts, steps, at + 
 
 /** The hidden faces float below the cube on every page (#217). */
 const facesOf = () => ['L', 'D', 'B'];
-/** What a page shows beside the cube: the ring of the side colours (Step 1), or all moves as small cubes. */
-function extras(s) { drawing.close = null; $('ring').hidden = !s.ring; if (s.ring) $('ring').innerHTML = ring(...s.ring, T('front')); moves(!!s.chart); }
+/** What a page shows beside the cube or in its stead: the simple cube, large or as a small map (Step 1), the numbers of the corners, or moves as small cubes. */
+function extras(s) { drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); $('map').hidden = !s.map; if (s.map) map($('map'), s.map.front, s.map.numbers); moves(!!s.chart, s.chart); }
 /** The names of the moves over the cube: on their own page, and at any time with the button "Moves"; a tap closes them again. */
-function moves(on) { const box = $('chart'); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, `${T(SAY.names.chart)} ${T(SAY.names.prime)}`, camera(VIEW.yaw, VIEW.pitch).slice(6)); } else { box.hidden = true; box.replaceChildren(); } }
-let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart); };
+function moves(on, which = null) { const box = $('chart'); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, Array.isArray(which) ? '' : `${T(SAY.names.chart)} ${T(SAY.names.stroke)}`, camera(VIEW.yaw, VIEW.pitch).slice(6), Array.isArray(which) ? which : null); } else { box.hidden = true; box.replaceChildren(); } }
+let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };
 $('movesBtn').onclick = () => ask(!asked); $('chart').onclick = () => { if (asked) ask(false); };
 /** The outline that a sentence names flashes until the sentence is over: pink the piece, cyan its place (#202). In Hebrew too (Boaz, 2026-12-28); t is always the English sentence. */
 const namedIn = t => ({ pink: 'orange', cyan: 'cyan' })[/highlighted in (pink|cyan)/.exec(t)?.[1]] || null;
@@ -281,6 +282,13 @@ language(spoken);
 
 // Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that one, where it was.
 const blind = !document.createElement('canvas').getContext('webgl2'); if (blind) { say("This browser can't draw the cube."); $('ways').hidden = $('mine').hidden = true; }
+/** A link from the guide (link.js). The reader's own cube stays in "My cubes". No such cube: the list; no such step: its first page. Here again with another link: that one. */
+async function linked() {
+  const a = linkOf(location.hash); if (!a) return false; if (at >= 0 && !$('guide').hidden) halt(); if (!await loaded()) { screen('begin'); return true; }
+  const c = bank.find(c => c.id === a.ready); if (!c) { screen('begin'); $('choose').click(); return true; }
+  outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = own.idFor({ parts }); build(); at = bar.jumped = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
+}
+addEventListener('hashchange', linked);
 const hash = decodeURIComponent(location.hash.slice(1)), given = hash.startsWith('cube=') ? long(hash.slice(5)) : null;
-if (blind) screen('begin'); else if (given) begin(null, given.from, given, true); else if (hash.startsWith('check=') && whole(unhand(hash.slice(6)))) { const k = unhand(hash.slice(6)), was = read(BYHAND), all = was && FIELDS.every(id => was.c[id]) ? fitting(was.c, k.side) : [], n = all.findIndex(c => FIELDS.every(id => c[id] === k.c[id])); n < 0 ? mineIs([k.c], k.side) : mineIs(all, k.side, n); } else if (/^(hand|check)=/.test(hash)) byHandAgain(read(BYHAND) || unhand(hash.split('=')[1])); else if (hash.startsWith('lesson=') && LESSONS[hash.slice(7).split(';')[0]]) { const [name, page, back] = hash.slice(7).split(';'); teach(name, +page || 0, +back ? kept() : null, true); } else if (hash === 'turn') play(); else screen('begin');
+if (blind) screen('begin'); else if (linkOf(location.hash)) linked(); else if (given) begin(null, given.from, given, true); else if (hash.startsWith('check=') && whole(unhand(hash.slice(6)))) { const k = unhand(hash.slice(6)), was = read(BYHAND), all = was && FIELDS.every(id => was.c[id]) ? fitting(was.c, k.side) : [], n = all.findIndex(c => FIELDS.every(id => c[id] === k.c[id])); n < 0 ? mineIs([k.c], k.side) : mineIs(all, k.side, n); } else if (/^(hand|check)=/.test(hash)) byHandAgain(read(BYHAND) || unhand(hash.split('=')[1])); else if (hash.startsWith('lesson=') && LESSONS[hash.slice(7).split(';')[0]]) { const [name, page, back] = hash.slice(7).split(';'); teach(name, +page || 0, +back ? kept() : null, true); } else if (hash === 'turn') play(); else screen('begin');
 globalThis.app = { get at() { return at; }, get steps() { return steps; }, get busy() { return busy; }, drawing, PACE };      // for the tests

@@ -1,45 +1,56 @@
 [
  {
+  "id": "p01",
   "name": "All three steps",
   "cube": "urf_DRF_urb'_DRB'_ulb_dlb'_URB_ULB_drb_urf'_drb_URB'_dlb'_URB'_ULF_URB_dlb'_DRB_ULB'_dlb_urb_DLB'_ULF_URF'_ULB'_DRB_drf'_DLB'_URB_DLF'~UF~0"
  },
  {
+  "id": "p02",
   "name": "One corner is missing",
   "cube": "ULB_urf'_DRF_DLF_URB'_ULB_drf'_URB_ulf_DRF_ULF_DRB'_urb'_DRB_ulb'_urb'_ulb'_DRB'_URF'_ulf'_ulb_DRF_ULB_URF_DLB_ULF'_urf_DLB_URB_DLF~UF~0"
  },
  {
+  "id": "p03",
   "name": "One corner, the other way",
   "cube": "drf'_DLF'_URF'_ULF_dlb_DRB'_ULF'_dlb'_urf_dlf_ulb'_ULF'_ulb'_ULF_URF_DRB'_DLB'_DLF'_DRB'_ULF_DLF_ULF'_ulb'_DLB_ULF_dlf'_DLB_URB'_ULB'_dlb'~UF~0"
  },
  {
+  "id": "p04",
   "name": "Two corners are missing",
   "cube": "DLF_ulb_urb_URF'_ulf_URF'_dlb_DRB_urb_DRF'_urb_dlf_drb'_DLF'_URB'_DLF_DRB_DLB'_DRF_ULB_drb_DLB_URF'_URB'_ULB_DLF_DLB_ULF'_DRF'_ulb~UF~0"
  },
  {
+  "id": "p05",
   "name": "Another mixed cube",
   "cube": "ulb_dlb'_URB_dlb'_DRB_DLB_URB'_dlb'_urb'_ulf'_ULB_DRB'_DLB'_URB'_dlb'_urb_dlb'_ULF'_URF'_dlb_URB'_DRB_ULB_drf'_DRB'_ulf_DLF_ulf'_ulb'_DRB~UF~0"
  },
  {
+  "id": "p06",
   "name": "Three stars, one run",
   "cube": "ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'~LB~0"
  },
  {
+  "id": "p07",
   "name": "Three stars, two runs",
   "cube": "ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_ULB'_ULF_ULB_ULF'_DLF'_DLB_DLF_DLB'_DLB'_DRB_DLB_DRB'_URB'_ULB_URB_ULB'~BU~0"
  },
  {
+  "id": "p08",
   "name": "Many stars",
   "cube": "DRF'_URF_DRF_URF'_URB'_DRB_URB_DRB'_DRB'_DLB_DRB_DLB'_DLF'_DRF_DLF_DRF'_ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_DRB'_URB_DRB_URB'_ULB'_DLB_ULB_DLB'_URB'_ULB_URB_ULB'_DLB'_DRB_DLB_DRB'~BD~0"
  },
  {
+  "id": "p09",
   "name": "The last three leaves",
   "cube": "URF_DRF_DLF_ulf_dlb_DRF_DRB'_DLF_urb'_ULF_ULB_DLF'_ULB_DLB_dlf_dlb_ULB_dlf_dlb_URF'_DLF_DRF'_ulb'_drf_urf_DRF_ulb'_urb'_DLB'_URB'_URB'_URF_URF'_URB_URF_URB'_DRB'_DRF_DRB_DRF'_DRF'_DLF_DRF_DLF'_ULF'_URF_ULF_URF'_ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_ULB'_URB_ULB_URB'_URF'_ULF_URF_ULF'_ulf'_DLB_drf_DLB'_drf_ulf_DLB_drf'_DLB'_DLF_drb_DLF'_drb'_urf_DLF_drb_DLF'_dlb'_ULF_dlb'_ULF'_drf'_ULF_dlb'_ULF'_drf_DLB_urb'_DLB'_drb_ULB_drb_ULB'_drb'_dlf'_ULB_drb_ULB'_ulb'_URF_drb_URF'_DLF_ulb'_DLF'_URF_drb_URF'_urb_DRF_dlb'_DRF'_urb_DRF_dlb_DRF'~DB~0"
  },
  {
+  "id": "p10",
   "name": "The last few leaves",
   "cube": "dlb'_ULF'_drb'_dlf_DRF'_dlf_DRF_URB_ulb_urb'_ULB'_DLF_URF_DLB_DRF_DRB_drf_URF_dlf'_urf_ULF_DLB_URB_dlb_DRB'_URB'_DLF'_drf'_urf_DLB_DRB_URB'_URB'_DRB_URB_DRB'_DRF'_URF_DRF_URF'_URF'_URB_URF_URB'_DRB'_DRF_DRB_DRF'_DRF'_DRB_DRF_DRB'_DLB'_DLF_DLB_DLF'_ULB_drb'_ULB'_drb'_dlf'_ULB_drb'_ULB'_dlf_DRB_urf_DRB'_DRF_ulf_DRF'_urb_ULF_urb'_ULF'_dlb_ULF_urb_ULF'_ulb'_DLF_urf'_DLF'_ulb_DLF_urf_DLF'_ulb_DLF_urf'_DLF'_urb'_ulf_DRF_urb_DRF'_ulf_DRF_urb_DRF'~RU~0"
  },
  {
+  "id": "p11",
   "name": "Only the leaves",
   "cube": "URF'_DLF'_ulb_URF_DLF_DRB'_URF'_ulb_DRF'_drb_DLB'_ulf_DRF_ULB_drb_urf'_DLF'_URF'_ULF'_drf_DRB'_ulf_URF_drb'_ulb'_DLB_drb'_dlb'_DRB'_DLB'_ULB'_ULF_ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_ULB'_ULF_ULB_ULF'_DLF'_DLB_DLF_DLB'_URB'_ULB_URB_ULB'_DLB'_DRB_DLB_DRB'_dlb_ULF_urb'_ULF'_drf_URB_drf_URB'~RD~0"
  }

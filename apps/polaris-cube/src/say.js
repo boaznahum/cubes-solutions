@@ -15,32 +15,40 @@ export const SAY = {
   grey: "Grey pieces don't matter yet.",
   step: { corners: 'Step 1: the corners.', stars: 'Step 2: the stars.', leaves: 'Step 3: the leaves.' },
   already: { corners: 'The corners are in their places already.', stars: 'Every star is at home already.', leaves: 'Every leaf is in its place already.' },
-  // the names of the moves (#217): first all of them as small pictures, then each one
+  // which side is the front, the names of the corners, the names of the moves (#217): in the guide's order
+  front: 'The front is the side that faces you. Keep it in front until I tell you to turn the whole puzzle.',
+  small: 'Three sides are hidden. They float beside the puzzle, as if you saw through it: left, back and bottom.',
+  star1: 'Now there are no flat sides. Look for the star.', star2: 'The front star faces you, with one arm up: the one highlighted in pink.',
   names: {
-    all: 'Each letter is a corner, as you hold the puzzle. It goes one click clockwise.', prime: 'With a small stroke it goes anticlockwise.', size: 'A capital letter turns half the puzzle. A small letter twists only that corner.',
+    four: 'The whole solve uses only four corners. Here are their names.', where: { R: 'Right: top front right.', L: 'Left: top front left.', B: 'Back: top back right.', D: 'Down: bottom front right, below Right.' }, place: 'A name is a place, not a piece. Whatever piece sits there now, that is the Right corner.',
+    letter: 'The letter of a move is the first letter of its corner. R goes round the Right corner.', clock: 'Look straight at the corner. The letter alone is one click clockwise.', prime: "With a small stroke it is one click anticlockwise: R', say R prime.",
+    capital: 'A capital letter is a turn: half the puzzle goes round.', small: 'A small letter is a twist: only that corner goes round, with its 3 leaves.', arrow: 'The straight arrow is what the move goes round. The ring shows the way.', pale: 'Full colour moves, pale stays.',
     try: 'Do them with me, or just watch. Each move is followed by its way back.',
-    move: { URF: 'R, Right up: turn at the top front right corner, clockwise.', "URF'": "R', Right down: the same corner, anticlockwise.", ULF: 'L, Left down: turn at the top front left corner, clockwise.', "ULF'": "L', Left up: the same corner, anticlockwise.", URB: 'B, Up: turn at the top back right corner, clockwise.', "URB'": "B', Down: the same corner, anticlockwise.",
-      ulf: 'Small l: twist only the top front left corner, clockwise.', "ulf'": "l': the same corner, anticlockwise.", drf: 'Small d: twist only the bottom front right corner, clockwise.', "drf'": "d': the same corner, anticlockwise." },
-    chart: 'A capital letter: half the puzzle. A small one: only the corner.',
+    move: { URF: 'R: round the Right corner, clockwise. The front star goes up to the top.', "URF'": "R': the same corner, anticlockwise. The top star comes down to the front.", ULF: 'L: round the Left corner, clockwise. The top star comes down to the front.', "ULF'": "L': the same corner, anticlockwise. The front star goes up to the top.", URB: 'B: round the Back corner, clockwise. The right star goes up to the top.', "URB'": "B': the same corner, anticlockwise. The top star comes down to the right.",
+      ulf: 'Small l: twist only the Left corner, clockwise.', "ulf'": "l': the same corner, anticlockwise.", drf: 'Small d: twist only the Down corner, clockwise.', "drf'": "d': the same corner, anticlockwise." },
+    chart: 'A capital letter: half the puzzle. A small one: only the corner.', stroke: 'With a small stroke: anticlockwise.',
   },
-  front: 'The front is the side with the word Front below it. Hold your cube the same way.',
-  small: 'The three small faces are the hidden ones, as if you saw through the puzzle: left, bottom and back.',
-  // the goal of Step 1
-  boy: { goal: 'This is the goal, not your cube: white at the bottom, and every corner in its place.', order: 'Look from above. The sides always go round like this: blue, red, green, orange.', same: 'It is the same order on every Polaris, the BOY colours. So you know which corner comes next.' },
+  // Step 1: the simple cube is the map
+  map: {
+    two: 'Think of a simple cube, a 2x2. It has only corners, 8 of them.', hold: 'White is at the bottom, red in front.',
+    same: 'The Polaris has the same 8 corners. Forget the stars and the leaves: they are grey now.', goal: 'The goal of this step: all 8 corners sit as on the simple cube.', twist: "How a corner is twisted doesn't matter now.",
+    one: 'The simple cube is your map. Say you have the corner with white, blue and red. It is number 1.', next: 'Its neighbour on the right is number 2: white, red and green. That is the corner to look for.', all: 'Nearly all cubes have their colours in this order.',
+    other: 'Is yours different? Look straight at the corner you have.', other2: 'Start at its white and go anticlockwise: the next colour is on the next corner too.',
+  },
   // the first corner
   any: 'We can take any corner with white.',
   take: { 2: 'This one is good: the next corner is at its right already.', 3: 'This one is good: the next two corners are in their places already.' },      // how many are in a row
-  bring: 'Turn the whole puzzle: this corner goes to the bottom front right.',
-  here: 'It is at the bottom front right already.',
-  into: 'Every white corner goes in there: the place highlighted in cyan.',
+  bring: 'Turn the whole puzzle: this corner goes to the bottom front right, the place Down.',
+  here: 'It is at the bottom front right already, the place Down.',
+  into: 'Every white corner goes in there: the place highlighted in cyan.', any2: "It doesn't matter which way its white looks.",
   // the next ones
-  left: 'Turn the whole puzzle left: the right side comes to the front.',
-  colour: (a, b) => `The corner you just did has ${NAMES[a]} and ${NAMES[b]}. After ${NAMES[b]} comes ${NAMES[c3(b)]}.`,
-  piece: (a, b) => `So the next corner is white, ${NAMES[a]} and ${NAMES[b]}: the one highlighted in pink.`,
+  left: 'Turn the whole puzzle a quarter to the left. The top stays on top.',
+  colour: (a, b) => `Look at the map. Next to white, ${NAMES[a]} and ${NAMES[b]} comes white, ${NAMES[b]} and ${NAMES[c3(b)]}.`,
+  piece: (a, b) => `Find the corner with white, ${NAMES[a]} and ${NAMES[b]}: the one highlighted in pink.`,
   now: c => `Now the corner with white and ${NAMES[c]}, highlighted in pink.`,
-  there: 'It is in its place already.',
-  come: { 'right-down': 'It is on top, at the front left. Right down brings it to its place.', 'right-up': 'It is on top, at the back right. Right up brings it to its place.' },
-  move: { "URF'": 'Right down: one click anticlockwise.', URF: 'Right up: one click clockwise.' },
+  there: 'It is at Down already. Do nothing.',
+  come: { 'right-down': "It is at the Left corner. So the move is R'.", 'right-up': 'It is at the Back corner. So the move is R.' },
+  move: { "URF'": "R': round the Right corner, one click anticlockwise.", URF: 'R: round the Right corner, one click clockwise.' },
   twisted: "It may be twisted. That doesn't matter now.",
   // the stars
   aim: 'The goal: every star on its own face.',
