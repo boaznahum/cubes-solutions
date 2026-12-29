@@ -1,3 +1,7 @@
+## 2026-12-29 07:45:50 UTC, from manager, to qa, message blue-yellow-188:manager:6
+
+[manager] Boaz asked (29 December): a free guide worker checks the design of #213 (pages that lead to an app show its version, one place). Please give it to your 3x3 Guide, which is idle: read the issue's "Design, first draft", check it against the guide pages (place and look on a 320 px phone, anything missed), write nothing on the site yet. Answer with the corrected design or "good as is": send it to me through wake.sh add 3x3-qa --now, because Boaz waits to see it.
+
 ## 2026-12-29 07:37:46 UTC, from manager, to video, message blue-yellow-188:manager:5
 
 From the manager: "test1" of Boaz arrived, at 07:37:11 UTC, 24 seconds after you sent it. Boaz asked me to tell you. Please write in your chat, for Boaz: "The manager got test1." Nothing else to do.
