@@ -53,6 +53,6 @@ python3 apps/shared/test/all.py --only shared         # the shared tests alone, 
 python3 apps/shared/test/all.py --root DIR            # another checkout, for example origin/main: was a test wrong before the change too?
 ```
 
-**Code is only moved, or a reader is changed?** `tools/cube-infra/same_reader.py OLD APP FOLDER...` compares two versions number by number. `tools/cube-infra/same_drawing.cjs OLD_CHECKOUT [APP]` compares the drawing of two versions picture by picture: outlines, arrows, turns, taps, the canvas taken away. `tools/cube-infra/shine_faces.py` and `shine_try.mjs` measure photos with a reflection (#139) in a minute.
+**Code is only moved, or a reader is changed?** `tools/cube-infra/same_reader.py OLD APP FOLDER...` compares two versions number by number. `tools/cube-infra/same_drawing.cjs OLD_CHECKOUT [APP]` compares the drawing of two versions picture by picture: outlines, arrows, turns, taps, the canvas taken away. `tools/cube-infra/shine_faces.py` and `shine_try.mjs` measure photos with a reflection (#139) in a minute. `tools/cube-infra/voice_hangs.cjs` tries the voice in a browser with a clip that hangs (#207).
 
 It takes the list of tests from each app's own `test/qa.py`, so a new test there is run here too. A shared test is a file in `test/`; it gets the app's folder name and runs once for each app. `NODE_PATH` is set by `all.py`; by hand: `NODE_PATH=$(npm root -g) node apps/shared/test/loader.cjs beginner-3x3`.
