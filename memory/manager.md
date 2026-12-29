@@ -1,4 +1,4 @@
-Saved 2026-12-28 21:38 UTC, commit 0e34134f2
+Saved 2026-12-29 07:38 UTC, commit 58ac1ab6c
 
-Saved for a context clear, teams still open.
-First pull main, then tools/manager/STATE.md "Where things stand, 2026-12-28, 21:40 UTC" and QUESTIONS.md. Nothing half done; no scheduled tasks. The background wait is stopped: start one (wake.sh wait, timeout 7200000) after wake.sh take. Manager: Sonnet, medium.
+Saved for a context clear, teams open.
+First pull main, then tools/manager/STATE.md "Now, 29 December, 07:40 UTC" and QUESTIONS.md. Nothing half done; no scheduled tasks. After wake.sh take, start one background wait (wake.sh wait, timeout 7200000), unless one still runs. Boaz set this session to Opus himself on 29 December: don't stop for the model check.
