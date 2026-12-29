@@ -219,7 +219,7 @@ def turn_render():
     except ImportError:
         print("skipped turn.webp (needs numpy and Pillow)")
         return
-    view = dict(front="F", top="U", yaw=30.1, pitch=20, dist=6, zoom=0.23, axes=[("URB", "cw", "")])
+    view = dict(front="F", top="U", yaw=30.1, pitch=20, dist=6, zoom=0.23, axes=[("URB", "bow", "")])
 
     def clear(**kw):
         w = np.asarray(draw(START, None, size=1000, bg=(255, 255, 255), **view, **kw).convert("RGB"), float)
@@ -702,10 +702,10 @@ def step3_pictures():
     marks = [("ULF", "l"), ("URB", "B"), ("DRF", "d")]
     before = run(spelled("B l B'"))                                    # so the leaf waits in the front star's gap
     assert before[("leaf", corner("ULF"), AXIS["F"])] == leaf
-    assert letter_story(before, "B l' B'", "s3-elevator.webp", "the leaf is home", ("stars",) + corners, [leaf], marks) == START
+    assert letter_story(before, "B l' B'", "s3-elevator.webp", "the leaf is home", ("stars",) + corners, [leaf], marks, view=CELL_VIEW["B"]) == START
     before = run(spelled("B d' B'"))
     assert before[("leaf", DRF, AXIS["R"])] == START[("leaf", DRF, AXIS["R"])]
-    assert letter_story(before, "B d B'", "s3-short.webp", "the leaf is right", ("stars", "DRF", "URB"), [leaf], marks[1:]) == START
+    assert letter_story(before, "B d B'", "s3-short.webp", "the leaf is right", ("stars", "DRF", "URB"), [leaf], marks[1:], view=CELL_VIEW["B"]) == START
 
 
 def step3_round():
@@ -857,7 +857,7 @@ def notation_moves():
         side_by_side(move_cells(letters), out)
 
 
-def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080):
+def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080, view=MOVE_VIEW):
     """The puzzle before each move of `letters`, with the arrow of that move, and once after the last. leaves: these pieces
     in colour with an outline; marks: [(corner, text)] on the first drawing."""
     from PIL import Image, ImageDraw
@@ -866,11 +866,11 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, s
     for m in moves + [None]:
         places = [("leaf", cname(k[1]), FACE[k[2]]) for k, v in s.items() if k[0] == "leaf" and v in leaves]
         axes = [(LETTERS[m[0]].upper(), "ccw" if m.endswith("'") else "cw", "twist" if m[0].islower() else "")] if m else ()
-        im = clear_render(s, size=size, only=tuple(only) + tuple(places), outline=places, strong=True, axes=axes, **MOVE_VIEW)
-        under_front(im, words=53, **MOVE_VIEW)
+        im = clear_render(s, size=size, only=tuple(only) + tuple(places), outline=places, strong=True, axes=axes, **view)
+        under_front(im, words=53, **view)
         if s is start:
             for c, text in marks:
-                on_corner(im, c, text, 34, view=MOVE_VIEW)
+                on_corner(im, c, text, 34, view=view)
         cells.append((f"{len(cells) + 1}: {m}" if m else last, im))
         s = run(spelled(m), s) if m else s
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for _, im in cells)))]

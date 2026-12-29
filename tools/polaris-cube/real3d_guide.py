@@ -218,7 +218,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
          turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), strong=False):
     """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
     axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", or "half" for the half click into the
-    turning position; "cw" and "ccw" stand in the scene as solid things, the axis with a ring round it (arrows3d.py); the third is "twist" for one corner alone. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
+    turning position; "cw" and "ccw" stand in the scene as solid things, the axis with a ring round it (arrows3d.py); "bow": clockwise, a flat arrow across the corner, for turn.webp, where a ring would be only a line. the third is "twist" for one corner alone. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
     state = state or R.START
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -295,10 +295,11 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         k = p / math.sqrt(3)
         to_eye = cam[2] - (cam[2] @ k) * k
         to_eye /= np.linalg.norm(to_eye)
-        if ax[1] != "half":                                  # a turn or a twist: solid, in the scene already
+        if ax[1] in ("cw", "ccw"):                           # a turn or a twist: solid, in the scene already
             continue
-        way, out, width = math.radians(60), 1.02, 11         # half a click: as long as the way it goes
-        arc = [p * out + 0.5 * (math.cos(t) * to_eye + math.sin(t) * np.cross(k, to_eye))
+        sign = -1 if ax[1] == "bow" else 1
+        way, out, width = (math.radians(250), 1.2, 12) if ax[1] == "bow" else (math.radians(60), 1.02, 11)      # half a click: as long as the way it goes
+        arc = [p * out + 0.5 * (math.cos(t) * to_eye + sign * math.sin(t) * np.cross(k, to_eye))
                for t in np.linspace(-way / 2, way / 2 - 0.15, 40)]
         if abs(cam[2] @ k) < 0.2:                            # seen from the side it is a line: only its near half
             arc = [q for q in arc if (q - p * out) @ to_eye > 0.05]
