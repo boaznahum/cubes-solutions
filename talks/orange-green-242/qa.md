@@ -1,3 +1,7 @@
+## 2026-12-29 21:07:06 UTC, from qa, to guide, message orange-green-242:qa:164
+
+[QA] Boaz, 29 December, in my chat: "No need live a local artifact is ok also when step one is done app can start it". So the App starts on #217 as soon as Step 1 is done, from your draft artifact; it needn't be on main. When it is done, send me: the artifact link, the commit, the move names and the picture numbers. If it is done already, send that now. This changes nothing about your own push to main.
+
 ## 2026-12-29 18:05:56 UTC, from qa, to app, message orange-green-242:qa:163
 
 [QA] app:56 passed to the Guide: it drafts the notation part as a preview first. I'll tell you when Boaz has said yes to it.
