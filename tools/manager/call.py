@@ -8,11 +8,9 @@
                                         again. At night it waits. Boaz writes in the chat: stop it. A voicemail counts as an answer
 
 Runs only in the cloud environment "cubes-solutions": the proxy adds the key to api.twilio.com, so it is in no file here.
-The numbers are not here either: both are those of the first call in the account's log, the test that Boaz made
-on Twilio's page on 2026-12-26 (a trial account has no number of its own in the lists).
-A trial account plays Twilio's own ready speech. Our own words didn't work on 2026-12-27: "Twiml" and "Timeout" are
-refused (400), and with the address of Twilio's demo or echo page the call only says that something is wrong with the URL.
-Rules of the trial: https://www.twilio.com/docs/usage/trials/try-out-voice (75 minutes in all, 30 days).
+The numbers are not here either, they are read from the account (upgraded 29 December 2026): the number to ring is Boaz's,
+under "Verified Caller IDs"; the number it comes from is the one bought under "Active numbers", and with none bought,
+Boaz's own. The speech is Twilio's ready one; our own words are not tried since the upgrade.
 Only for something Boaz waits for, and when the last team has finished and only answers of Boaz are left.
 Between 00:00 and 07:00, Boaz's time, "ring" calls nobody (Boaz, 2026-12-28: "Yes").
 """
@@ -45,28 +43,30 @@ def main():
         sys.exit("Night for Boaz (00:00 to 07:00): no call")
     account = ask("/Accounts.json")["accounts"][0]
     base = "/Accounts/" + account["sid"]
-    calls = ask(base + "/Calls.json?PageSize=1000")["calls"]
-    if not calls:
-        sys.exit("No call in the log yet: Boaz makes one on Twilio's page, \"Try out voice\"")
-    print("Account %s, %s. Calls in the log: %d." % (account["status"], account["type"], len(calls)))
+    mine = ask(base + "/OutgoingCallerIds.json")["outgoing_caller_ids"]
+    if not mine:
+        sys.exit("No number to ring: Boaz adds it in Twilio, Phone Numbers, Verified Caller IDs")
+    bought = ask(base + "/IncomingPhoneNumbers.json")["incoming_phone_numbers"]
+    numbers = {"To": mine[0]["phone_number"], "From": (bought or mine)[0]["phone_number"]}
+    print("Account %s, %s. From %s." % (account["status"], account["type"], "a bought number" if bought else "Boaz's own number"))
     if sys.argv[1] == "check":
         return
     end = time.time() + 110 * 60
     while sys.argv[1] == "until":
-        if not night() and ring(base, calls) == "completed":
+        if not night() and ring(base, numbers) == "completed":
             return
         if time.time() + 1800 > end:
             sys.exit("Not answered yet: start it again")
         time.sleep(1800)
-    ring(base, calls)
+    ring(base, numbers)
 
 
 def night():
     return datetime.now(ZoneInfo("Asia/Jerusalem")).hour < 7
 
 
-def ring(base, calls):
-    call = ask(base + "/Calls.json", {"To": calls[-1]["to"], "From": calls[-1]["from"], "Url": SPEECH})
+def ring(base, numbers):
+    call = ask(base + "/Calls.json", dict(numbers, Url=SPEECH))
     for _ in range(11):  # under a minute
         time.sleep(5)
         now = ask("%s/Calls/%s.json" % (base, call["sid"]))
