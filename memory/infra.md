@@ -1,11 +1,12 @@
-Saved 2026-12-29 00:35 UTC, commit 4c16429c
+Saved 2026-12-29 06:03 UTC, commit 453b342f
 
-**State on 29 December 2026, 00:45 UTC.** #207 LIVE in all five apps (f314417f), live-check. #140 LIVE; left in it: "My cubes" and its buttons, not begun, the manager is asked. The Polaris flag "Under construction" is live (1.10). The tools read "<cube>-live" (2f4cab7d). Nothing in work, nothing off main.
+**State on 29 December 2026, 06:20 UTC.** #140 "My cubes" LIVE in all five apps (572c732d), apps/shared/cubes.js. Left in #140: the row of buttons under the drawing; the manager is asked: wait for the play mode (#211) or begin. Nothing in work, nothing off main.
 
 **Good to know**
-- Red tests again: `tools/cube-infra/red_again.py` (branch and main side by side), `comments_parts.sh` for the bandaged comments. all.py overloads this computer: a red one counts only after a run alone.
-- Red on main too: bandaged #75, menu.cjs, Hebrew page (cube 4), second_tap.cjs (250 ms); Polaris comments 202, flash.cjs; Skewb jump.cjs, voice_button.cjs.
-- menu.cjs doesn't run for Polaris: its own page.cjs. Long Polaris walks: guide_runs.sh, 3 at a time at most.
-- Look at main's version numbers right before a push. To see a version on the site look for "VERSION = 'x.y'", not only the number: the comment above has 1.10 in it.
-- tools/bandaged-5x5/video/youtube.py can't make part3-step2 (StopIteration in make.py), the manager knows.
-- The mark in the code is still called `orange`, on purpose; colours in apps/shared/marks.js. To the manager only with wake.sh.
+- "My cubes" changed: apps/shared/test/cubes.cjs APP [live], tools/cube-infra/same_cubes.cjs OLD_CHECKOUT. The bandaged app keeps its own store, src/mine.js. Never change the keys in the browser.
+- app.css of the bandaged app changed: python3 build/stamp.py in it.
+- All tests of the four other apps need more than 2 hours: one app per background command. Red tests again: red_again.py (branch and main side by side; compare the REASONS), comments_parts.sh, guide_runs.sh for the long Polaris walks. Nothing else beside them.
+- Red on main too: bandaged #75, menu.cjs, Hebrew page (cube 4), second_tap.cjs; Polaris "844x390 steps" (#208); Skewb jump.cjs; common page (#208); issue by issue (#209, #211 have no test).
+- for_main.sh, then look that it is one commit and that origin/main has it, before "on main".
+- To see a version on the site look for "VERSION = 'x.y'".
+- The mark in the code is still called `orange`, on purpose. To the manager only with wake.sh.
