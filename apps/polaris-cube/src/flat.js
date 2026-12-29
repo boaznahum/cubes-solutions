@@ -5,7 +5,7 @@ import { GUIDE } from './guide.js';
 import { AFTER, leafPlace, look } from './see.js';
 import { OPEN } from './way.js';
 
-export const FAR = 3.17;      // the middle of a floating face from the middle of the cube, in half edges
+export const FAR = { L: 2.7, B: 4.9, D: 2.95 };      // the middle of a floating face from the middle of the cube, in half edges, as in the guide
 const HOME = { O: 'U', R: 'D', Y: 'F', W: 'B', G: 'R', B: 'L' }, PLAIN = '#b8b6b0', BODY = '#222', RIM = '#c2255c';
 const ink = c => `rgb(${GUIDE.colours[HOME[c]].join()})`, faceOf = v => Object.keys(AXIS).find(f => AXIS[f].every((x, i) => Math.abs(x - v[i]) < 1e-3));
 
@@ -29,7 +29,7 @@ const path = (g, pts) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(..
 const soft = (g, pts, r) => { const n = pts.length, to = (a, b) => a.map((v, i) => v + (b[i] - v) * r); g.beginPath(); pts.forEach((p, i) => { const a = to(p, pts[(i + n - 1) % n]), b = to(p, pts[(i + 1) % n]); if (i) g.lineTo(...a); else g.moveTo(...a); g.quadraticCurveTo(...p, ...b); }); g.closePath(); };
 const slid = (at, f, far) => p => at(p.map((v, i) => v + (far - 1) * AXIS[f][i]));
 /** One face of the puzzle. at: a point of the puzzle -> pixels; s: half an edge in pixels; grey(piece); marks: [[place, colour, alpha]] get an outline. */
-export function face(g, at, lay, f, { s, far = FAR, grey = () => false, marks = [] }) {
+export function face(g, at, lay, f, { s, far = FAR[f], grey = () => false, marks = [] }) {
   const to = slid(at, f, far), a = Object.keys(AXIS).filter(x => AXIS[x].every((v, i) => !v || !AXIS[f][i])), u = AXIS[a[0]], v = AXIS[a.find(x => AXIS[x].every((n, i) => !n || !u[i]))], corner = (x, y) => to(AXIS[f].map((n, i) => n + x * u[i] + y * v[i]));
   g.save(); g.lineJoin = 'round'; g.fillStyle = g.strokeStyle = BODY; g.lineWidth = .035 * s; path(g, [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)]); g.fill(); g.stroke();
   for (const p of SHAPES[f]) { path(g, p.pts.map(to)); g.fillStyle = grey(lay.at[p.place]) ? PLAIN : ink(p.colour(lay.see)); g.fill(); g.stroke(); }
@@ -37,7 +37,7 @@ export function face(g, at, lay, f, { s, far = FAR, grey = () => false, marks = 
   g.restore();
 }
 /** One face of a simple 2x2 cube with the same corners. only: these places have their colour. */
-export function plain(g, at, lay, f, { s, far = 1, only = null }) {
+export function plain(g, at, lay, f, { far = 1, only = null }) {
   const to = slid(at, f, far), l = CORNERS.map(nameOf).filter(c => c.includes(f)), axes = [0, 1, 2].filter(i => !AXIS[f][i]);
   const box = (x, y, lo, hi) => [[lo, lo], [hi, lo], [hi, hi], [lo, hi]].map(([a, b]) => { const p = [...AXIS[f]]; p[axes[0]] = x * a; p[axes[1]] = y * b; return to(p); });
   g.save(); g.fillStyle = BODY; path(g, box(1, 1, -1, 1)); g.fill();
@@ -49,7 +49,7 @@ export function disc(g, [x, y], text, r) {
   g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = RIM; g.lineWidth = r / 6; g.stroke(); g.fillStyle = '#161614'; g.font = `700 ${1.35 * r}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y + .07 * r); g.restore();
 }
 /** The place of a number on a floating face, over the corner c. */
-export const onFace = (c, f, far, wide) => c.map((v, i) => (AXIS[f][i] ? AXIS[f][i] * far : v * wide));
-const NAME = { L: ['left', -.3, -1.24, 'center'], B: ['back', .3, -1.24, 'center'], D: ['bottom', -.75, -.45, 'right'] };
+export const onFace = (c, f, wide) => c.map((v, i) => (AXIS[f][i] ? AXIS[f][i] * FAR[f] : v * wide));
+const NAME = { L: ['left', -.2, 1.14, 'center'], B: ['back', .3, -1.24, 'center'], D: ['bottom', -.75, -.42, 'right'] };
 /** The name of a floating face, beside it. */
-export function called(g, at, f, words, { s, far = FAR, colour, size }) { const [name, x, y, align] = NAME[f], [a, b] = at(AXIS[f].map(v => v * far)); g.save(); g.fillStyle = colour; g.font = `600 ${size}px system-ui, sans-serif`; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(words(name), a + x * s, b - y * s + .3 * size); g.restore(); }
+export function called(g, at, f, words, { s, colour, size }) { const [name, x, y, align] = NAME[f], [a, b] = at(AXIS[f].map(v => v * FAR[f])); g.save(); g.fillStyle = colour; g.font = `600 ${size}px system-ui, sans-serif`; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(words(name), a + x * s, b - y * s + .3 * size); g.restore(); }

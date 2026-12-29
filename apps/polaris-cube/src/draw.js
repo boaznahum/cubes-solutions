@@ -13,7 +13,8 @@ import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
-export const VIEW = { yaw: 45, pitch: 35.26 };      // the reader's hold: the cube stands on its corner, as in the guide (#217); the front, the top and the right side are seen, and all corners but the one at the bottom back left
+export const VIEW = { yaw: 28, pitch: 24 };      // the reader's hold, the one point of view of the guide (#217): the front looks at the reader; the top and the right side are seen too, and all corners but the one at the bottom back left
+const WIDE = 6.14, HIGH = 6.36, TOP = 2.91;      // the cube with its hidden faces, in half edges, and how much of it is above the middle
 const INK = { orange: PINK, cyan: '#00c8ff' };
 const sheet = () => document.createElement('canvas'), ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));      // ends: 1 as a movement begins and ends, 0 in the middle
 const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };
@@ -26,7 +27,7 @@ export class Drawing extends Moving {
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
-    this.s = this.small ? Math.min(W / 4.6, H / 4.4) : Math.min(W / 6, H / 6.05); this.x = W / 2; this.y = this.small ? H / 2 : 2.56 * this.s + (H - 6.05 * this.s) / 2;      // the hidden faces have their places round the cube, always: nothing moves when they come
+    this.s = this.small ? Math.min(W / 4.6, H / 4.4) : Math.min(W / WIDE, H / HIGH); this.x = W / 2 - (this.small ? 0 : .16 * this.s); this.y = this.small ? H / 2 : TOP * this.s + (H - HIGH * this.s) / 2;      // the hidden faces have their places round the cube, always: nothing moves when they come
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */
@@ -53,7 +54,7 @@ export class Drawing extends Moving {
   /** How large the small words are: always to be read, also on a small phone. */
   get words() { return Math.max(.24 * this.s, 11.5 * this.el.width / (this.el.clientWidth || this.el.width)); }
   /** The word "front" below the front side: every name of a move counts from this one (#217). */
-  front() { const g = this.g, [x, y] = this.at([-.35, -1, 1]), size = this.words * 1.1; g.save(); g.font = `700 ${size}px system-ui, sans-serif`; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = quiet(); g.fillText(T('front'), x, y + .75 * size); g.restore(); }
+  front() { const g = this.g, [x, y] = this.at([-.1, -1, 1]), size = this.words * 1.1; g.save(); g.font = `700 ${size}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = quiet(); g.fillText(T('front'), x, y + .85 * size); g.restore(); }
   /** The numbers of the corners in Step 1: they go with their pieces. this.numbers: {piece: number}. */
   numbered(pose) {
     for (const [q, n] of Object.entries(this.numbers || {})) { const v = on(pose[q], GUIDE.pieces[q].middle), l = Math.hypot(...v), out = v.map(x => x / l * 1.7); if (dot(out, this.cam.slice(6)) > -1) disc(this.g, this.at(out), n, Math.max(.19 * this.s, .72 * this.words)); }
@@ -64,18 +65,18 @@ export class Drawing extends Moving {
     const g = this.g, s = this.s, at = p => this.at(p), lay = layout(come ? turning.next : cube), c = this.apart ||= sheet(), G = c.getContext('2d'), l = marks.filter(m => m.colour).map(m => [m.piece ? lay.of[m.piece] : m.place, INK[m.colour], m.alpha, m.place && over.includes(lay.at[m.place])]).filter(m => !m[3]); this.floats = [];
     if (c.width !== this.el.width || c.height !== this.el.height) { c.width = this.el.width; c.height = this.el.height; } else G.clearRect(0, 0, c.width, c.height);
     for (const f of faces) {
-      face(G, at, lay, f, { s, grey, marks: l }); called(G, at, f, T, { s, colour: quiet(), size: this.words }); const [x, y] = at(AXIS[f].map(v => v * FAR)); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] });
-      for (const [q, n] of Object.entries(this.numbers || {})) if (lay.of[q].includes(f)) disc(G, at(onFace(corner(lay.of[q]), f, FAR, .64)), n, Math.max(.17 * s, .66 * this.words));
+      face(G, at, lay, f, { s, grey, marks: l }); called(G, at, f, T, { s, colour: quiet(), size: this.words }); const [x, y] = at(AXIS[f].map(v => v * FAR[f])); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] });
+      for (const [q, n] of Object.entries(this.numbers || {})) if (lay.of[q].includes(f)) disc(G, at(onFace(corner(lay.of[q]), f, .64)), n, Math.max(.17 * s, .66 * this.words));
     }
     g.save(); g.globalAlpha = alpha; g.drawImage(c, 0, 0); g.restore();
   }
   /** The simple 2x2 cube of Step 1 instead of the puzzle: this.simple = {cube, numbers: {place: number} or null: all in colour}. */
   map() {
-    const g = this.g, s = this.small ? (this.s = Math.min(this.el.width / 6, this.el.height / 6.05)) : this.s, { cube, numbers } = this.simple, at = p => this.at(p), lay = layout(cube), only = numbers && Object.keys(numbers); if (this.small) this.y = 2.56 * s + (this.el.height - 6.05 * s) / 2;
-    g.clearRect(0, 0, this.el.width, this.el.height); for (const f of 'UFR') plain(g, at, lay, f, { s, only });
-    for (const f of 'LBD') { plain(g, at, lay, f, { s, far: FAR, only }); if (!this.small) called(g, at, f, T, { s, colour: quiet(), size: this.words }); }
+    const g = this.g, s = this.small ? (this.s = Math.min(this.el.width / WIDE, this.el.height / HIGH)) : this.s, { cube, numbers } = this.simple, at = p => this.at(p), lay = layout(cube), only = numbers && Object.keys(numbers); if (this.small) { this.x = this.el.width / 2 - .16 * s; this.y = TOP * s + (this.el.height - HIGH * s) / 2; }
+    g.clearRect(0, 0, this.el.width, this.el.height); for (const f of 'UFR') plain(g, at, lay, f, { only });
+    for (const f of 'LBD') { plain(g, at, lay, f, { far: FAR[f], only }); if (!this.small) called(g, at, f, T, { s, colour: quiet(), size: this.words }); }
     if (!this.small) this.front(); const r = this.small ? .36 * s : Math.max(.2 * s, .72 * this.words);
-    for (const [c, n] of Object.entries(numbers || {})) { const v = corner(c); if (c !== 'DLB') disc(g, at(v), n, r); if (!this.small) for (const f of 'LBD') if (c.includes(f)) disc(g, at(onFace(v, f, FAR, .5)), n, r); }
+    for (const [c, n] of Object.entries(numbers || {})) { const v = corner(c); if (c !== 'DLB') disc(g, at(v), n, r); if (!this.small) for (const f of 'LBD') if (c.includes(f)) disc(g, at(onFace(v, f, .5)), n, r); }
   }
   /** Round the outer faces of a piece that look our way; the piece alone, so that no tip of a star before it makes a dent. */
   outline(pose, how, piece, ink, alpha, wide = 1) {

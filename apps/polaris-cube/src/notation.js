@@ -3,7 +3,6 @@
 import { solved, step as move } from './cube.js';
 import { Drawing } from './draw.js';
 import { arrows } from './arrows.js';
-import { camera } from './render.js';
 import { look } from './see.js';
 import { OPEN } from './way.js';
 import { kept } from '../../shared/drawing.js';
@@ -16,8 +15,8 @@ export const NAMED = ['URF', "URF'", 'ULF', "ULF'", 'URB', "URB'", 'ulf', "ulf'"
 export function chart(box, cube, words, eye, which = null) {
   const all = which ? which.map(what => NAMED.find(m => m.what === what)) : NAMED.filter(m => !m.what.endsWith("'")), two = !!which; box.classList.toggle('two', two);      // with ' only the ring goes the other way
   box.replaceChildren(...all.map(m => { const e = document.createElement('figure'), c = document.createElement('canvas'), t = document.createElement('figcaption'); t.textContent = short(m); t.dir = 'ltr'; e.append(t, c); return e; }), ...(words ? [Object.assign(document.createElement('p'), { textContent: words })] : []));
-  box.querySelectorAll('canvas').forEach((c, i) => { const d = new Drawing(c, true), goes = new Set(move(cube, all[i]).moving), from = two && all[i].what.startsWith('URF') ? [45, 35.26] : { URB: [36, 40], URF: [8, 13] }[all[i].what];      // the ring at the back would be only a line, and the axis of R points at us; alone R is looked at straight
-    if (from) d.view = { yaw: from[0], pitch: from[1] }; d.stays = q => !goes.has(q); d.arrows = arrows(all[i], from ? camera(...from).slice(6) : eye).map(pts => ({ pts, axis: pts.axis, far: pts.far })); d.show(cube); });
+  box.querySelectorAll('canvas').forEach((c, i) => { const d = new Drawing(c, true), goes = new Set(move(cube, all[i]).moving);
+    d.stays = q => !goes.has(q); d.arrows = arrows(all[i], eye).map(pts => ({ pts, axis: pts.axis, far: pts.far })); d.show(cube); });
 }
 
 const ORDER = 'BRGO';
