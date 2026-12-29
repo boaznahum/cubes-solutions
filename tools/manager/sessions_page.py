@@ -29,10 +29,10 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "Started again. All 3x3 tasks are to be finished.", "session_01YRgLpaRTVnYXaxeZYJJTSN"),
-        ("work", "Started again, finishing the 3x3 tasks.", "session_01YRgLpakjsH54qFHYiQzAkR"),
-        ("work", "Started again, finishing the 3x3 tasks.", "session_01YRgLpZtB4rHHy4MhQmRa1z"),
-        ("work", "Started again, finishing the 3x3 tasks.", "session_01YRgLpcSxqqT53kBRfWFyoS"),
+        ("wait", "All 3x3 tasks are done. Your answers are next: the play mode and the Hebrew voices.", "session_01YRgLpaRTVnYXaxeZYJJTSN"),
+        ("wait", "Done, all on main.", "session_01YRgLpakjsH54qFHYiQzAkR"),
+        ("blocked", "Blocked by your choices for the play mode (#211). Nothing is built before your yes.", "session_01YRgLpZtB4rHHy4MhQmRa1z"),
+        ("wait", "The English films are in Drive. The upload and the Hebrew voices are yours to order.", "session_01YRgLpcSxqqT53kBRfWFyoS"),
     ],
     "2x2": [
         ("archived", "Shut down. Nothing lost.", "session_01YRgLpccd1qN4YQWuea39Sm"),
@@ -67,12 +67,13 @@ ROWS = {
 }
 
 OTHERS = [
-    ('Manager', 'work', 'This is me. Brings your answers to the sessions, and their news to you.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
-    ('SessionsWatcher', 'work', 'Restarts the manager and the QAs every two hours, and makes this page.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ("Home computer", "wait", "Hebrew voice tracks for the five 2x2 videos are in Drive.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ('Manager', 'wait', 'The manager. Write "next" in its chat for your queue.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
+    ('SessionsWatcher', 'wait', 'Makes this page. The two-hour restarts are off.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
+    ("Home computer", "wait", "The 2x2 and 3x3 videos are in Drive for your review.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
-    ("Shared code", "work", "Finishing #207, the hung voice clip.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
-    ("Temporary session", "wait", "The new public address is live on the pages.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
+    ("Shared code", "work", "\"My cubes\" shared by the apps (#140): the long Polaris tests run.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
+    ("Usage report", "wait", "Made your usage report again.", "session_01YRgLpcXzT3zpL81sp6bzAr"),
+    ("Temporary session", "archived", "Shut down. The new public address is live.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
@@ -185,7 +186,9 @@ OLD = [
 
 # what Boaz can do for a blocked session: session id: (question, how, names of the links in links.json, what to write), e.g.
 # "session_...": ("2x2 video: is the sample right?", "Watch it, 26 seconds.", ["2x2 sample, English"], "“2x2 sample yes”, or what to change.")
-DO = {}
+DO = {"session_01YRgLpZtB4rHHy4MhQmRa1z": ("3x3 app: build the play mode (#211) with these choices?",
+      "Try it on your phone. Suggested: only the \"Auto\" switch ends Auto; a break of 1.5 seconds and one more for each turn, at most 6; "
+      "Next works while it talks; the word is \"Auto\".", ["Play mode, try it"], "“all as suggested”, or what to change.")}
 
 # who blocks each "held" session (Boaz, 2026-12-28: "say by whom blocked"): every held one needs its name here
 BY = {}
@@ -203,6 +206,7 @@ for sid, (who, question) in ASKS.items():
 # A link is https://... when it is public, else its name in links.json
 PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4 Second layer", "5 Yellow cross", "6 Yellow corners in place", "7 Turn the yellow corners")
 VIDEOS = [
+    ("For YouTube", [("The new videos", [("2x2 folder", "2x2 YouTube folder"), ("3x3 folder", "3x3 YouTube folder")])]),
     ("3x3", [("English, with your GAN", [(t, f"3x3 GAN {n}") for n, t in enumerate(PARTS)]),
              ("Old cube, Hebrew voice, to be corrected", [(t, f"3x3 Hebrew {n}") for n, t in enumerate(PARTS)])]),
     ("2x2", [("English", [(t, f"2x2 English {n}") for n, t in enumerate(("1 The story", "2 First layer", "3 Yellow corners in place", "4 Turn the yellow corners"), 1)])]),
@@ -211,6 +215,7 @@ VIDEOS = [
 ]
 
 TODO = [
+    ("Review and publish the new videos", "2x2: five videos with the Hebrew voice. 3x3: eight videos in English. The folders are under All videos.", ""),
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
     ("Review the apps", "New versions of all five apps are live.", SITE + "apps/"),
     ("Your queue", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpchH4D31L1PUdXnt6Z"),
@@ -225,8 +230,9 @@ MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "sessi
 MODEL["session_01YRgLpcNrnYz4zqYj4cdmkz"] = "Opus 5.6"                                # read on 2026-12-28, 20:03 UTC
 EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
 
+MODEL["session_01YRgLpcXzT3zpL81sp6bzAr"] = "Sonnet 5.6"                                 # read on 2026-12-29, 05:35 UTC
 READ = "07:26"                                            # when MODEL and EFFORT were read, Boaz's time
-READ_AT = {"session_01YRgLpcNrnYz4zqYj4cdmkz": "22:03", "session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
+READ_AT = {"session_01YRgLpcNrnYz4zqYj4cdmkz": "22:03", "session_01YRgLpcXzT3zpL81sp6bzAr": "07:35", "session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
 
 def levels():
     """session id: the level it wrote itself"""
