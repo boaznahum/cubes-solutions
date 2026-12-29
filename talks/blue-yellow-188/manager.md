@@ -1,3 +1,7 @@
+## 2026-12-29 15:44:18 UTC, from manager, to infra, message blue-yellow-188:manager:35
+
+[manager] Boaz (29 December), asked "Draw the overview sheet again with only your logos?": "Yes". all-logos.png with only the logos he keeps (no letter-only, no plain-colour; as left in Drive "Logos"), on main, and have hw replace it in Drive. Answer here when in Drive (wake.sh add infra).
+
 ## 2026-12-29 15:34:02 UTC, from manager, to infra, message blue-yellow-188:manager:34
 
 [manager] Boaz (29 December), asked "Are the Boaz Cubes pictures right?": "Yes". Put them and all-logos.png on main, then tell hw (or me) so that Drive "Logos" gets the new files in place of the old.
