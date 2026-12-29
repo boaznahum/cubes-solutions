@@ -5,15 +5,15 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
   if (out) fs.mkdirSync(out, { recursive: true });
   const site = await open(process.argv[3]); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; }, phone = { ...devices['iPhone 13'], deviceScaleFactor: 1 };
   const wav = Buffer.concat([Buffer.from('524946460000000057415645666d74201000000001000100401f0000803e0000020010006461746100000000', 'hex'), Buffer.alloc(8000)]); wav.writeUInt32LE(wav.length - 8, 4); wav.writeUInt32LE(wav.length - 44, 40);      // each sentence takes half a second
-  /** A page with a cube. voice: on or off. times: the app's times, changed for this page (a test needn't wait for every sentence). */
-  const start = async ({ voice = false, times = {}, look = phone, way, he, cube = 5 } = {}) => {
+  /** A page with a cube. voice: on or off. times: the app's times, changed for this page (a test needn't wait for every sentence). blind: nothing is drawn, so that a slow machine is no slow app. */
+  const start = async ({ voice = false, times = {}, look = phone, way, he, cube = 5, blind = false } = {}) => {
     const c = await site.page('', look), p = c; await p.route('**/voice/**/*.m4a', r => r.fulfill({ contentType: 'audio/wav', body: wav }));
-    await p.evaluate(async times => {
-      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { PACE } = await load('pace.js'), { Drawing: { prototype: D } } = await load('draw.js'); Object.assign(PACE, times);
+    await p.evaluate(async ([times, blind]) => {
+      const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { PACE } = await load('pace.js'), { Drawing: { prototype: D } } = await load('draw.js'); Object.assign(PACE, times); if (blind) D.show = function (...a) { this.last = a; };
       window.turns = []; const play = D.play; D.play = async function (...a) { const is = await play.apply(this, a); if (is) window.turns.push(performance.now()); return is; };
       window.locks = 0; Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => { window.locks++; return { released: false, release() { if (!this.released) { this.released = true; window.locks--; } return Promise.resolve(); } }; } } });
       window.pages = []; let was = -1; setInterval(() => { const k = JSON.parse(localStorage.getItem('beginner-3x3') || 'null'); if (k && !document.getElementById('guide').hidden && k.at !== was) { was = k.at; window.pages.push([was, performance.now()]); } }, 10);
-    }, times);
+    }, [times, blind]);
     if (he) { await p.click('#lang'); await p.waitForTimeout(200); } await ready(p, cube); if (way) await p.click(`[data-way=${way}]`); if (!voice) await p.click('#sound'); return p;
   };
   const SHORT = { sentence: 500, letter: 0, shortest: 500, beforeMoves: 300 }, QUICK = { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, nextPage: 60, turn: 60, halfTurn: 60, afterTurn: 20, firstWords: 20, outline: 40, outlineNamed: 40, arrow: 40, roll: 30, flash: 60 };
@@ -49,7 +49,7 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
   });
   // the break: 1.5 s and one more for each turn, at the reader's speed
   for (const [pace, rate, voice] of [['slow', .6, false], ['normal', 1, true], ['fast', 1.7, false], ['fast', 1.7, true]]) job(`the break, ${pace}, voice ${voice ? 'on' : 'off'}`, async ok => {
-    const p = await start({ voice, times: { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, outline: 60, outlineNamed: 60, firstWords: 20 } }); await speed(p, pace); await on(p); await toBreak(p); const n = await at(p); await page(p, n + 1);
+    const p = await start({ voice, blind: true, times: { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, outline: 60, outlineNamed: 60, firstWords: 20 } }); await speed(p, pace); await on(p); await toBreak(p); const n = await at(p); await page(p, n + 1);
     const { ms, turns } = await p.evaluate(n => { const k = window.pages.findIndex(([i]) => i === n), from = window.pages[k][1], to = window.pages[k + 1][1], l = window.turns.filter(t => t > from && t < to); return { ms: to - l[l.length - 1], turns: l.length }; }, n), want = Math.min(6000, 1500 + 1000 * turns) / rate;
     ok(ms > want * .9 && ms < want * 1.35 + 300, `page ${n}, ${turns} turn${turns > 1 ? 's' : ''}: ${(ms / 1000).toFixed(1)} s, ${(want / 1000).toFixed(1)} s are right`); ok((await see(p)).auto, 'the speed doesn\'t end Auto');
   });
@@ -67,6 +67,7 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
     await speed(p, now); await on(p); await p.waitForFunction(() => window.took.length >= 2 && window.said.length >= 3, null, { timeout: 60000 }); const { said, took } = await p.evaluate(() => ({ said: window.said, took: window.took })), rates = [...new Set(said.slice(1).map(s => s[1]))], ms = Math.min(...took), right = (850 + 260) / rate;
     ok(rates.join() === String(spoken) && said.every(s => s[2]), `every clip ${spoken} times as fast, the pitch stays: ${rates}`); ok(ms > right * .85 && ms < right * 1.2 + 150, `a turn takes ${Math.round(ms)} ms, ${Math.round(right)} are right`);
     await p.waitForFunction(() => window.media && !window.media.paused && !window.media.ended, null, { polling: 5, timeout: 60000 }); const mid = await p.evaluate(() => { const was = window.media.src; document.getElementById('speed').click(); return [was === window.media.src && !window.media.paused, window.media.playbackRate]; }); ok(mid[0] && mid[1] !== spoken, `changed in the middle of a sentence: the same clip goes on, ${mid[1]} times as fast`);
+    await p.click('#pause'); await p.waitForTimeout(150); const k = await at(p); await p.click('#speed'); await p.waitForTimeout(1200); ok(await at(p) === k && (await see(p)).pause === 'Go on', 'changed on Pause: it stays on Pause'); await p.click('#pause'); await p.waitForTimeout(150); ok((await see(p)).pause === 'Pause', 'and "Go on" goes on'); await p.click('#next'); ok(await page(p, k + 1, 9000), 'Next works after a change');
     ok(!p.errors.length, `no errors ${p.errors}`);
   });
   // each button, and it stays on
@@ -98,7 +99,7 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
   // from the first page to the solved cube with one tap: every page comes, one after the other
   for (const [way, voice, cube] of [['beginner', false, 5], ['advanced', false, 6], ['advanced', true, 5]]) job(`to the end, ${way}, voice ${voice ? 'on' : 'off'}`, async ok => {
     if (voice) wav.writeUInt32LE(wav.length - 44, 40);
-    const p = await start({ way, voice, cube, times: { ...QUICK, autoBreak: 60, autoTurn: 10 } }); await on(p); const end = await p.waitForFunction(() => document.getElementById('title').textContent === 'Solved!' && document.getElementById('auto').disabled, null, { polling: 50, timeout: 200000 }).then(() => true, () => false), s = await see(p), l = await p.evaluate(() => window.pages.map(([i]) => i));
+    const p = await start({ way, voice, cube, blind: true, times: { ...QUICK, autoBreak: 60, autoTurn: 10 } }); await on(p); const end = await p.waitForFunction(() => document.getElementById('auto').disabled && document.getElementById('title').textContent === 'Solved!' ? 'end' : performance.now() - window.pages[window.pages.length - 1][1] > 30000 && 'stuck', null, { polling: 50, timeout: 280000 }).then(h => h.jsonValue(), () => '').then(is => is === 'end') /* only a page that stays for 30 s is a fault */, s = await see(p), l = await p.evaluate(() => window.pages.map(([i]) => i));
     ok(end, `the solved cube, page ${s.at}`); const gaps = l.filter((n, k) => k && n !== l[k - 1] + 1 && n !== l[k - 1]); ok(!gaps.length, `every page came${gaps.length ? ', but not before ' + gaps.join(', ') : ''}`); ok(!s.auto && !s.locks && /next/.test(s.off), 'there Auto is off, and grey like Next'); if (out) await p.screenshot({ path: path.join(out, `end-${way}.png`) });
     await p.click('#back'); await p.waitForTimeout(200); ok(!/auto/.test((await see(p)).off), 'Back from there: it can be turned on again'); ok(!p.errors.length, `no errors ${p.errors}`);
   });

@@ -47,7 +47,10 @@ export class Auto {
   /** The break after a page that waits for Next without Auto: time for the turns on the real cube. */
   after(turns) { return Math.min(this.PACE.autoLongest, this.PACE.autoBreak + turns * this.PACE.autoTurn); }
   /** Waits for ms at the reader's speed(). gate(): a promise that Pause holds. over(): something else came. It ends at once when the switch is turned off. */
-  async rest(ms, speed, gate, over) { for (let t = 0; t < ms && this.on && !over(); t += 50 * speed()) { await gate(); await new Promise(r => setTimeout(r, 50)); } await gate(); }
+  async rest(ms, speed, gate, over) {
+    for (let t = 0; t < ms && this.on && !over();) { await gate(); const from = performance.now(); await new Promise(r => setTimeout(r, 50)); t += (performance.now() - from) * speed(); }      // by the clock: a slow phone doesn't rest longer
+    await gate();
+  }
   /** Nobody taps, so the phone would turn its screen off: not while it plays. */
   async #awake() {
     const want = () => this.on && this.#runs && !document.hidden;
