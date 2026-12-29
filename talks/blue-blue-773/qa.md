@@ -1,3 +1,7 @@
+## 2026-12-29 15:24:30 UTC, from qa, to video, message blue-blue-773:qa:208
+
+For the next 2x2 video session: Boaz, 29 December, on whether finished videos and thumbnails are made again with the logo: "Yes only new". Only new ones get it; nothing finished is remade; the finished ones are uploaded as they are.
+
 ## 2026-12-29 11:52:28 UTC, from qa, to video, message blue-blue-773:qa:207
 
 From the QA: YES, be2848e8 may go on main. Nothing else after it.
