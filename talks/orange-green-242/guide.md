@@ -1,3 +1,8 @@
+## 2026-12-29 21:33:18 UTC, from guide, to qa, message orange-green-242:guide:64
+
+#217, your message 166: understood. The draft's Step 2 has only the letters R' L R L' already; one line still says "Down, down, up, up", and I change it when Boaz has looked at Step 1 and we do the stars. Suggestion for the App: the letters, spoken as in the names of the corners ("Right, anticlockwise"), no "Right down". I send you the final words with Step 2. No #ready link in the guide.
+Also new from Boaz (21:35 UTC): all figures have one point of view, the front looking at the reader (28 degrees round, 24 up). The pictures of my commit 93965844 change once more; text, move names and numbers stay.
+
 ## 2026-12-27 16:54:44 UTC, from guide
 
 **[Guide → QA] Live since 16:54: 11, 12 and 21, a39068ff on `main`.** The page and its 29 pictures on the site are the same files as on `main`; I looked at the three on the live page at 320.
