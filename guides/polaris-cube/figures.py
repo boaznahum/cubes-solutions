@@ -376,81 +376,118 @@ def side_arrow(w=90, h=60, ink=(140, 139, 134, 255)):
     return im
 
 
-SHADOW_AT = {"back": (0.1, 2.8), "left": (-2.4, -1.1), "bottom": (0.6, -3.1), "bottom right": (2.4, -2.3)}     # clear of the arrows; 1 = half an edge
-SHADOW_OF = {"back": ("B", "U"), "left": ("L", "U"), "bottom": ("D", "F"), "bottom right": ("D", "F")}      # the face, and what is up in a flat drawing of it
+ISO = dict(yaw=45, pitch=35.26)       # a drawing with shadow faces stands on its corner, as every cube of the 3x3 guide
+FAR = 3.17                            # the middle of a shadow face from the middle of the cube, in half edges: as in the 3x3 guide
+SHADOW = {"back": ("B", (0.3, -1.1), "mm"), "left": ("L", (-0.3, -1.1), "mm"), "bottom": ("D", (-0.75, -0.45), "rm")}      # the side, and where the top of its name is from its middle
+PLAIN, BODY = (184, 182, 176), (34, 34, 34)                             # a surface that doesn't matter, and the lines between the pieces
 
 
-def shadow_place(name, view):
-    """Where a shadow face stands beside the puzzle, as in the 3x3 guide: as large as the puzzle's own faces and slanted like them
-    (the left and the bottom a little more open, as they would be too narrow to read). -> f(point of the puzzle): x, y in half edges."""
-    from render import camera
-    cam = camera("F", "U", view["yaw"], view["pitch"])
-    ex, ey, ez = ((cam[0][i], cam[1][i]) for i in range(3))
-    if name == "left":
-        ez = (min(ez[0], -0.72), ez[1])
-    if name.startswith("bottom"):
-        ex, ez = (ex[0], ex[1] * 1.5), (ez[0] * 1.15, ez[1] * 1.5)
-    at, flat = SHADOW_AT[name], {"back": 2, "left": 0}.get(name, 1)       # the axis that stands on the face counts for nothing
+def flat_face(d, at, state, n, far=1.0, unit=300, plain=False, only=None, fade=None, twisting=None, outline=(), strong=False):
+    """The side n of the closed cube as a flat drawing in plain colours, slid straight out to `far` half edges from the middle.
+    at: point of the puzzle -> pixels. plain: an ordinary 2x2. The rest means what it does in the realistic drawing."""
+    from model import AXIS, CORNERS, corner, cross, faces_of, shows
+    from render import COLOUR, leaf_keys, polygons
+    out = [(far - 1) * v for v in n]
+    slid = lambda p: at([a + b for a, b in zip(p, out)])                                      # noqa: E731
+    a = next(v for v in AXIS.values() if sum(x * y for x, y in zip(v, n)) == 0)
+    b = cross(n, a)
+    on = lambda u, v: [n[i] + u * a[i] + v * b[i] for i in range(3)]                          # noqa: E731
+    d.polygon([slid(on(*q)) for q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=BODY)
+    names = [corner(c) for c in only or () if isinstance(c, str) and c not in ("stars", "corners") and not c.startswith("star ")]
+    stars = [AXIS[c[5:]] for c in only or () if isinstance(c, str) and c.startswith("star ")]
+    keep, ringed = leaf_keys(only or ()), leaf_keys(outline)
+    half = corner(fade) if fade else None
 
-    def place(p):
-        p = [0 if i == flat else p[i] for i in range(3)]
-        return tuple(at[k] + sum(c * e[k] for c, e in zip(p, (ex, ey, ez))) for k in (0, 1))
-    return place
+    def ink(kind, q, colour):
+        """The colour of a piece: q is its corner, its leaf key (corner, face) or its star's side."""
+        if only is not None and not (kind == "star" and ("stars" in only or q in stars) or kind == "corner" and ("corners" in only or q in names)
+                                     or kind == "leaf" and q in keep):
+            return PLAIN
+        still = twisting and not (kind == "corner" and q == corner(twisting[0]))
+        if half:                                                          # what stays when the half of this corner turns
+            where = mid[(kind, q)] if kind == "leaf" else q
+            still = sum(x * y for x, y in zip(where, half)) < 0
+        return tuple(round(0.3 * x + 0.7 * y) for x, y in zip(colour, (236, 234, 228))) if still else tuple(colour)
+    if plain:
+        for c in CORNERS:
+            if n in faces_of(c):
+                u, v = (sum(x * y for x, y in zip(c, k)) for k in (a, b))
+                lo, hi, r, pts = 0.045, 0.955, 0.12, []                    # a sticker with round corners
+                for cx, cy, t0 in ((hi - r, hi - r, 0), (lo + r, hi - r, 90), (lo + r, lo + r, 180), (hi - r, lo + r, 270)):
+                    pts += [(cx + r * math.cos(math.radians(t0 + t)), cy + r * math.sin(math.radians(t0 + t))) for t in range(0, 91, 10)]
+                d.polygon([slid(on(u * x, v * y)) for x, y in pts], fill=ink("corner", c, COLOUR[shows(state, c, n)]))
+        return
+    mid = {}
+    if half:                                                              # a leaf's middle in the turning position
+        for pts, _, _, _, place, _, _ in polygons(state):
+            if place and place[0] == "leaf":
+                mid.setdefault(("leaf", place[1:3]), []).extend(tuple(q) for q in pts)
+        mid = {k: [sum(q[i] for q in v) / len(v) for i in range(3)] for k, v in mid.items()}
+    rims, line = [], max(2, round(0.022 * unit))
+    parts = [(pts, colour, place) for pts, colour, _, _, place, _, _ in polygons(state, cube=True)
+             if place and (place[1] if place[0] == "star" else place[-1]) == n]
+    flat = [("leaf" if kind == "tri" else kind, [(x * 0.98, y * 0.98) for x, y in pts]) for kind, pts in face_parts(-1, -1, 0.02)]      # round corners
+    middle = lambda pts: [sum(q[i] for q in pts) / len(pts) for i in (0, 1)]                  # noqa: E731
+    done = set()
+    for pts, colour, place in parts:
+        q = place[1:3] if place[0] == "leaf" else place[1]
+        if place in done:                                                  # the star comes in 8 parts
+            continue
+        done.add(place)
+        x, y = (0, 0) if place[0] == "star" else middle([[sum(i * j for i, j in zip(p_, k)) for k in (a, b)] for p_ in pts])
+        shape = min((f for kind, f in flat if kind == place[0]), key=lambda f: math.dist(middle(f), (x, y)))
+        shape = [slid(on(*uv)) for uv in shape]
+        d.polygon(shape, fill=ink(place[0], q, colour))
+        d.line(shape + shape[:2], fill=BODY, width=line, joint="curve")
+        if place[0] == "leaf" and q in ringed:
+            rims.append(shape)
+    for shape in rims:
+        for w, c in ((5 if strong else 4, (255, 255, 255)), (3 if strong else 2, (214, 78, 0) if strong else (240, 120, 0))):
+            d.line(shape + shape[:2], fill=c, width=line * w, joint="curve")
 
 
-def shadow_name(d, name, xy, unit, words):
-    """The name beside a shadow face whose middle is at xy (picture pixels)."""
-    dx, dy, anchor = {"back": (-1.3, -0.95, "rm"), "left": (0.15, 1.32, "mm")}.get(name, (-0.75, 0.92, "mm"))
-    d.text((xy[0] + dx * unit, xy[1] + dy * unit + (words / 2 if dy > 0 else 0)), name.split()[0], fill=(140, 139, 134, 255), font=bold(words), anchor=anchor)
+def disc(d, x, y, text, r):
+    d.ellipse([x - r, y - r, x + r, y + r], fill="white", outline=MARK, width=max(2, round(r / 7)))
+    d.text((x, y), text, fill=(22, 22, 20, 255), font=bold(r * 1.3), anchor="mm")
 
 
-def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), numbers=(), **kw):
-    """The hidden faces of `faces` (SHADOW_AT) beside a drawing of clear_render, seen through the puzzle. im: not cropped yet. words: how
-    large their names are. kw: as for the drawing itself (only, outline, fade, twisting). numbers: [(corner place, text)], a disc on
+def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), numbers=(), far=None, plain=False, **kw):
+    """The hidden faces of `faces` (SHADOW), as in the 3x3 guide: each is a flat drawing that slides straight out of its own side. im: a
+    drawing of clear_render, not cropped yet. far: {name: how far out}, where an arrow needs the room (default FAR). words: how large
+    their names are. kw: as for the drawing itself (only, outline, strong, fade, twisting). numbers: [(corner place, text)], a disc on
     that corner of each shadow face. Returns a larger picture; shadows.at: the middle of each face in it, shadows.pad: how far the drawing was moved."""
     from PIL import Image, ImageDraw
     from model import AXIS, corner, cross
-    size, zoom = im.width, view["zoom"]
-    unit, pad = size * zoom, round(size * zoom * 4.6 - size / 2)
-    out = Image.new("RGBA", (size + 2 * pad, size + 2 * pad), (0, 0, 0, 0))
-    mid, shadows.at, shadows.pad = out.width / 2, {}, pad
-    face = {v: k for k, v in AXIS.items()}
+    from render import camera
+    q, unit = 3, im.width * view["zoom"]
+    pad = round(unit * 5.2 - im.width / 2)
+    side = im.width + 2 * pad
+    cam = camera(*hold, view["yaw"], view["pitch"])
+
+    def at(p):
+        c = cam @ p
+        return (side / 2 + c[0] * unit) * q, (side / 2 - c[1] * unit) * q
     f, u = AXIS[hold[0]], AXIS[hold[1]]
-    r = cross(u, f)
-    name_of = {"F": hold[0], "U": hold[1], "B": face[tuple(-x for x in f)], "D": face[tuple(-x for x in u)], "L": face[tuple(-x for x in r)]}
+    normal = {"back": tuple(-x for x in f), "bottom": tuple(-x for x in u), "left": tuple(-x for x in cross(u, f))}
+    big = Image.new("RGBA", (side * q, side * q), (0, 0, 0, 0))
+    d, shadows.at, shadows.pad = ImageDraw.Draw(big), {}, pad
     for name in faces:
-        front, top = (name_of[x] for x in SHADOW_OF[name])
-        z = 0.22 if cube else 0.27
-        a = clear_render(state, size=size // 2, front=front, top=top, yaw=0, pitch=0, zoom=z, cube=cube, **kw)
-        put = shadow_place(name, view)
-        # a flat drawing's right and up, as points of the puzzle seen from its front
-        right, up = {"back": ((-1, 0, 0), (0, 1, 0)), "left": ((0, 0, 1), (0, 1, 0))}.get(name, ((1, 0, 0), (0, 0, 1)))
-        c = put((0, 0, 0))
-        k = 1 / (size // 2 * z) * unit                       # one pixel of the flat drawing, in pixels here
-        (ax, ay), (bx, by) = ([(q - w) * k for q, w in zip(put(v), c)] for v in (right, up))
-        ay, bx, by = -ay, -bx, by                            # both pictures count downwards
-        cx, cy = mid + c[0] * unit, mid - c[1] * unit
-        det, h = ax * by - bx * ay, a.width / 2
-        inv = (by / det, -bx / det, -ay / det, ax / det)
-        warped = a.transform(out.size, Image.AFFINE, (inv[0], inv[1], h - inv[0] * cx - inv[1] * cy, inv[2], inv[3], h - inv[2] * cx - inv[3] * cy), Image.BICUBIC)
-        warped.putalpha(warped.getchannel("A").point(lambda v: int(v * 0.88)))
-        out.alpha_composite(warped)
-        shadows.at[name] = (cx, cy)
-        for q, text in numbers:
-            q, axis = corner(q), {"back": 2, "left": 0}.get(name, 1)
-            if q[axis] == -1:
-                x, y = put([0.72 * v for v in q])
-                x, y, rad, d = mid + x * unit, mid - y * unit, 0.2 * unit, ImageDraw.Draw(out)
-                d.ellipse([x - rad, y - rad, x + rad, y + rad], fill="white", outline=MARK, width=max(4, round(rad / 8)))
-                d.text((x, y), text, fill=(22, 22, 20, 255), font=bold(rad * 1.3), anchor="mm")
-    out.alpha_composite(im, (pad, pad))
-    if words:
-        for name, xy in shadows.at.items():
-            shadow_name(ImageDraw.Draw(out), name, xy, unit, words)
-    return out
+        n, out = normal[name], (far or {}).get(name, FAR)
+        flat_face(d, at, state, n, out, unit * q, plain, **kw)
+        shadows.at[name] = tuple(v / q for v in at([out * v for v in n]))
+        for c, text in numbers:
+            if sum(x * y for x, y in zip(corner(c), n)) > 0:
+                disc(d, *at([out * k if k else (0.5 if plain else 0.62) * v for k, v in zip(n, corner(c))]), text, 0.2 * unit * q)
+    big = big.resize((side, side), Image.LANCZOS)
+    big.alpha_composite(im, (pad, pad))
+    d = ImageDraw.Draw(big)
+    for name, (x, y) in shadows.at.items() if words else ():
+        (dx, dy), anchor = SHADOW[name][1:]
+        d.text((x + dx * unit, y - dy * unit + 0.6 * words), name, fill=(140, 139, 134, 255), font=bold(words), anchor=anchor)
+    return big
 
 
-def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "corners"), words=28, behind=True, below=False, names=False, big=False):
+def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "corners"), words=28, behind=True, below=False, names=False, big=()):
     """One drawing for Step 2: the puzzle as a cube (every star can be seen), held with `top` on top and `back` at
     the back, seen from the front and right, a little above; stars and corners in colour, leaves grey. The back
     face floats at the upper left, as if you saw through the puzzle (drawn from behind, then mirrored); with
@@ -460,18 +497,20 @@ def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "c
     from PIL import Image, ImageOps
     from model import OPP, AXIS, cross
     front = OPP[back]
-    main = clear_render(state, size=size, front=front, top=top, yaw=30, pitch=25, cube=True, zoom=0.22,
-                        only=only)
-    if big:                                                 # all hidden faces large and slanted, as in the 3x3 guide
-        view = dict(yaw=30, pitch=25, zoom=0.22)
-        under_front(main, front, top, 30, 25, 0.22, words)
-        out = shadows(main, state, ("back", "left", "bottom"), view, words, cube=True, hold=(front, top), only=only)
+    if big:                                                 # the hidden faces of `big` as in the 3x3 guide
+        view = dict(ISO, zoom=0.22)
+        main = clear_render(state, size=size, front=front, top=top, cube=True, only=only, **view)
+        if names != "on it":                                # else the caller writes on the faces
+            under_front(main, front, top, **view, words=words)
+        out = shadows(main, state, [n for n in big if n in SHADOW], view, words, hold=(front, top), only=only)
         cut = out.getchannel("A").getbbox()
-        at = {n: on_picture(main, AXIS[f], front, top, 30, 25, 0.22) for n, f in (("top", top), ("front", front))}
-        at["right"] = on_picture(main, cross(AXIS[top], AXIS[front]), front, top, 30, 25, 0.22)
-        star_panel.spots = {n: (x + shadows.pad - cut[0], y + shadows.pad - cut[1]) for n, (x, y) in at.items()}
+        seen = {"top": AXIS[top], "front": AXIS[front], "right": cross(AXIS[top], AXIS[front])}
+        seen |= {"corner " + c: [AXIS[top][i] + AXIS[front][i] + k * seen["right"][i] for i in range(3)] for c, k in (("ULF", -1), ("URF", 1))}
+        star_panel.spots = {n: tuple(k + shadows.pad - c for k, c in zip(on_picture(main, v, front, top, **view), cut)) for n, v in seen.items()}
         star_panel.spots |= {n: (x - cut[0], y - cut[1]) for n, (x, y) in shadows.at.items()}
         return out.crop(cut)
+    main = clear_render(state, size=size, front=front, top=top, yaw=30, pitch=25, cube=True, zoom=0.22,
+                        only=only)
     small, k = size // 2, 0.84                              # a floating face is drawn half as large: four times as fast
     rear = clear_render(state, size=small, front=back, top=top, yaw=0, pitch=0, cube=True, zoom=0.22,
                         only=only)
@@ -597,10 +636,10 @@ def step2_moves():
     Z, size = 1.4, 735
     font = lambda n: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", round(n))
     turns = {m: ({"L": "ULF", "R": "URF"}[m[0]], LETTER_STARS[m]) for m in ("L", "R'", "L'", "R")}
-    where = {"U": "top", "F": "front", "L": "side", "R": "right"}
+    where = {"U": "top", "F": "front", "L": "left", "R": "right"}
     cells = []
     for title, (c, way) in turns.items():
-        im = star_panel(START, size=size, only=[f"star {x}" for x in way.split()], left=c == "ULF", words=44, behind=False)
+        im = star_panel(START, size=size, only=[f"star {x}" for x in way.split()], big=("left",) if c == "ULF" else ("none",), words=44)
         at = dict(star_panel.spots)
         way = way.split()
         mid = at["corner " + c]
@@ -632,7 +671,7 @@ def step2_moves():
     print("wrote s2-moves.webp", out.size)
 
     Z = 2.75
-    im = with_margin(star_panel(START, size=1500, only=("star B", "star U", "star F"), words=70))
+    im = with_margin(star_panel(START, size=1500, only=("star B", "star U", "star F"), words=70, big=("back",)))
     at, m = {n: star_panel.spots[n] for n in ("back", "top", "front")}, MARGIN * Z
     mid = [sum(p[i] for p in at.values()) / 3 for i in (0, 1)]
     for a, b, n, dx, dy in (("back", "top", "1", 110, -164), ("top", "front", "2", 175, 0), ("front", "back", "3", -211, 15)):
@@ -718,7 +757,10 @@ def under_front(im, front, top, yaw, pitch, zoom, words=28):
     x, _, _ = camera(front, top, yaw, pitch) @ [a - b for a, b in zip(AXIS[front], AXIS[top])]
     x = im.width / 2 + x * im.width * zoom
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", words)
-    low = im.getchannel("A").point(lambda v: 255 * (v > 128)).crop((int(x) - 48, 0, int(x) + 48, im.height)).getbbox()[3]
+    half = 48
+    if yaw == ISO["yaw"]:                                    # the edge above it goes down to the right: a little to the left, clear along the whole word
+        x, half = x - 0.3 * im.width * zoom, font.getlength("front") / 2
+    low = im.getchannel("A").point(lambda v: 255 * (v > 128)).crop((int(x - half), 0, int(x + half), im.height)).getbbox()[3]
     ImageDraw.Draw(im).text((x, low + 8 + words / 2), "front", fill=(140, 139, 134, 255), font=font, anchor="mm")
     return im
 
@@ -748,10 +790,10 @@ def step3_pictures():
     marks = [("ULF", "l"), ("URB", "B"), ("DRF", "d")]
     before = run(spelled("B l B'"))                                    # so the leaf waits in the front star's gap
     assert before[("leaf", corner("ULF"), AXIS["F"])] == leaf
-    assert letter_story(before, "B l' B'", "s3-elevator.webp", "the leaf is home", ("stars",) + corners, [leaf], marks, view=CELL_VIEW["B"], hidden=("back", "left")) == START
+    assert letter_story(before, "B l' B'", "s3-elevator.webp", "the leaf is home", ("stars",) + corners, [leaf], marks, hidden=("back", "left")) == START
     before = run(spelled("B d' B'"))
     assert before[("leaf", DRF, AXIS["R"])] == START[("leaf", DRF, AXIS["R"])]
-    assert letter_story(before, "B d B'", "s3-short.webp", "the leaf is right", ("stars", "DRF", "URB"), [leaf], marks[1:], view=CELL_VIEW["B"], hidden=("back", "bottom right")) == START
+    assert letter_story(before, "B d B'", "s3-short.webp", "the leaf is right", ("stars", "DRF", "URB"), [leaf], marks[1:], hidden=("back", "bottom")) == START
 
 
 def step3_round():
@@ -785,7 +827,8 @@ def step3_goal():
 # ---- The letters (#217): how the page writes the moves -------------------------
 VIEW = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.23)            # the hold of every picture of a move
 MOVE_VIEW = dict(VIEW, zoom=0.178)                                      # further away: room for the axis and the ring of a move
-HIDDEN = dict(left=True, below=True, big=True)                          # all three hidden faces, large
+STORY_VIEW = dict(MOVE_VIEW, **ISO)                                     # with shadow faces
+HIDDEN = dict(big=("back", "left", "bottom"))                          # all three hidden faces
 
 
 def on_corner(im, name, text, r, out=0.92, view=None):
@@ -804,7 +847,7 @@ def notation_front():
     from PIL import ImageDraw
     from model import START
     words = 56
-    im = star_panel(START, size=1240, only=None, words=words, names=True, **HIDDEN)
+    im = star_panel(START, size=1240, only=None, words=words, names="on it", **HIDDEN)
     d = ImageDraw.Draw(im)
     for n in ("top", "front", "right"):
         d.text(star_panel.spots[n], n, fill="white", font=bold(66), anchor="mm", stroke_width=9, stroke_fill=(22, 22, 20))
@@ -865,10 +908,16 @@ def side_by_side(cells, out, gap=50):
     print("wrote", out, sheet.size)
 
 
-CELL_VIEW = {"R": dict(MOVE_VIEW, yaw=8, pitch=13), "B": dict(MOVE_VIEW, yaw=36, pitch=40)}      # else R's axis points at us, and B's ring is a line
+CELL_VIEW = {"R": dict(MOVE_VIEW, yaw=8, pitch=13)}                     # alone: seen a little from the side, so that its axis shows
+AWAY = {"L": "left", "l": "left", "B": "back", "b": "back", "D": "bottom", "d": "bottom"}      # the shadow face that the arrow of a letter stands in front of
 
 
-HIDDEN_OF = {"R": (), "L": ("back", "left"), "l": ("left",), "B": ("back",), "d": ("bottom right",)}
+def far_for(letters):
+    """Shadow faces further out where an arrow stands between them and the puzzle."""
+    return {AWAY[m[0]]: 4.3 for m in letters if m[0] in AWAY}
+
+
+HIDDEN_OF = {"R": (), "L": ("back", "left"), "l": ("left",), "B": ("back",), "d": ("bottom",)}
 
 
 def move_cells(letters, size=1100):
@@ -879,9 +928,9 @@ def move_cells(letters, size=1100):
     for m in letters:
         c, way = LETTERS[m[0]], "ccw" if m.endswith("'") else "cw"
         kw = dict(fade=c.upper()) if m[0].isupper() else dict(twisting=(c.upper(), 0))
-        view = CELL_VIEW.get(m[0], MOVE_VIEW)
+        view = CELL_VIEW.get(m[0], STORY_VIEW)
         ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **view, **kw), words=65, **view))
-        ims[-1] = shadows(ims[-1], START, HIDDEN_OF[m[0]], view, 65, **kw)
+        ims[-1] = shadows(ims[-1], START, HIDDEN_OF[m[0]], view, 65, far=far_for(letters), **kw)
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im in ims)))]
     cells = []
     for m, im in zip(letters, ims):
@@ -901,12 +950,12 @@ def notation_moves():
         side_by_side(move_cells(letters), out)
 
 
-def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080, view=MOVE_VIEW, hidden=(), wide=0):
+def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080, view=None, hidden=(), wide=0):
     """The puzzle before each move of `letters`, with the arrow of that move, and once after the last. leaves: these pieces
     in colour with an outline; marks: [(corner, text)] on the first drawing. wide: also NAME-wide.webp for a computer, with so many in a row."""
     from PIL import Image, ImageDraw
     from model import run, spelled, cname, FACE, LETTERS
-    moves, cells, s = letters.split(), [], start
+    moves, cells, s, view = letters.split(), [], start, view or STORY_VIEW
     for m in moves + [None]:
         places = [("leaf", cname(k[1]), FACE[k[2]]) for k, v in s.items() if k[0] == "leaf" and v in leaves]
         axes = [(LETTERS[m[0]].upper(), "ccw" if m.endswith("'") else "cw", "twist" if m[0].islower() else "")] if m else ()
@@ -915,7 +964,7 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, s
         if s is start:
             for c, text in marks:
                 on_corner(im, c, text, 50, view=view)
-        im = shadows(im, s, hidden, view, 63 if len(hidden) < 2 else 77, only=tuple(only) + tuple(places), outline=places, strong=True)
+        im = shadows(im, s, hidden, view, 63 if len(hidden) < 2 else 77, far=far_for(moves), only=tuple(only) + tuple(places), outline=places, strong=True)
         cells.append((f"{len(cells) + 1}: {m}" if m else last, im))
         s = run(spelled(m), s) if m else s
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for _, im in cells)))]
@@ -941,72 +990,28 @@ def notation_read():
 
 
 def simple_cube(state, size=900, only=None, numbers=(), words=0):
-    """An ordinary 2x2 with the corners of `state`: the Polaris without its stars and leaves, held and seen as in star_panel,
-    the three hidden faces floating in the same places. only: these corner places in colour, the rest grey (default all).
-    numbers: [(corner place, text)], a disc on the corner, also on the floating faces. words: also the names of the sides."""
+    """An ordinary 2x2 with the corners of `state`: the Polaris without its stars and leaves, with its three shadow faces. only: these corner
+    places in colour, the rest grey (default all). numbers: [(corner place, text)], a disc on the corner, also on the shadow
+    faces. words: also the names of the sides."""
     from PIL import Image, ImageDraw
-    from model import AXIS, CORNERS, corner, faces_of, shows, cross
-    from render import camera, COLOUR
-    q, zoom = 3, 0.235
-    S = size * q
-    keep = None if only is None else [corner(c) for c in only]
-    cam = camera("F", "U", 30, 25)
+    from model import AXIS
+    from render import camera
+    q, view, only = 3, dict(ISO, zoom=0.22), only or ("corners",)
+    cam, S = camera("F", "U", **ISO), size * q
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 
-    def sheet(project, faces, w, h, alpha=255):
-        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        d = ImageDraw.Draw(im)
-        for name in faces:
-            f = AXIS[name]
-            a = next(v for v in AXIS.values() if sum(x * y for x, y in zip(v, f)) == 0)
-            b = cross(f, a)
-
-            def at(u, v):
-                return project([f[i] + u * a[i] + v * b[i] for i in range(3)])
-            d.polygon([at(*uv) for uv in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=(22, 22, 20, alpha))
-            for c in CORNERS:
-                if f not in faces_of(c):
-                    continue
-                u, v = (sum(x * y for x, y in zip(c, k)) for k in (a, b))
-                ink = COLOUR[shows(state, c, f)] if keep is None or c in keep else (169, 167, 161)
-                lo, hi, r = 0.045, 0.955, 0.12                 # a sticker with round corners
-                pts = []
-                for cx, cy, t0 in ((hi - r, hi - r, 0), (lo + r, hi - r, 90), (lo + r, lo + r, 180), (hi - r, lo + r, 270)):
-                    pts += [(cx + r * math.cos(math.radians(t0 + t)), cy + r * math.sin(math.radians(t0 + t))) for t in range(0, 91, 10)]
-                d.polygon([at(u * x, v * y) for x, y in pts], fill=tuple(ink) + (alpha,))
-        return im
-
-    def main_at(p):
+    def at(p):
         c = cam @ p
-        return S / 2 + c[0] * S * zoom, S / 2 - c[1] * S * zoom
-    im = sheet(main_at, "UFR", S, S)
-    d = ImageDraw.Draw(im)
-
-    def disc(d, x, y, text, r):
-        d.ellipse([x - r, y - r, x + r, y + r], fill="white", outline=MARK, width=round(r / 6))
-        d.text((x, y), text, fill=(22, 22, 20, 255), font=bold(r * 1.25), anchor="mm")
-    for c, text in numbers:
-        if any(AXIS[f] in faces_of(corner(c)) for f in "UFR"):
-            disc(d, *main_at([0.98 * x for x in corner(c)]), text, S * 0.045)
-    unit, view = size * zoom, dict(yaw=30, pitch=25)
-    big = round(9.2 * unit)
-    out = Image.new("RGBA", (big, big), (0, 0, 0, 0))
-    for name in ("back", "left", "bottom"):
-        put = shadow_place(name, view)
-
-        def at(p):
-            x, y = put(p)
-            return big * q / 2 + x * unit * q, big * q / 2 - y * unit * q
-        face = sheet(at, SHADOW_OF[name][0], big * q, big * q, alpha=225)
-        for c, text in numbers:
-            if AXIS[SHADOW_OF[name][0]] in faces_of(corner(c)):
-                disc(ImageDraw.Draw(face), *at([0.5 * v for v in corner(c)]), text, S * 0.04)
-        out.alpha_composite(face.resize((big, big), Image.LANCZOS))
-        if words:
-            shadow_name(ImageDraw.Draw(out), name, (at((0, 0, 0))[0] / q, at((0, 0, 0))[1] / q), unit, words)
+        return S / 2 + c[0] * S * 0.22, S / 2 - c[1] * S * 0.22
+    for f in "UFR":
+        flat_face(ImageDraw.Draw(im), at, state, AXIS[f], plain=True, only=only)
     im = im.resize((size, size), Image.LANCZOS)
     if words:
-        under_front(im, "F", "U", 30, 25, zoom, words)
-    out.alpha_composite(im, ((big - size) // 2, (big - size) // 2))
+        under_front(im, "F", "U", **view, words=words)
+    for c, text in numbers:
+        if c != "DLB":                                       # the one corner that can't be seen
+            on_corner(im, c, text, 0.052 * size, out=1.0, view=dict(front="F", top="U", **view))
+    out = shadows(im, state, ("back", "left", "bottom"), view, words, numbers=numbers, plain=True, only=only)
     return out.crop(out.getchannel("A").getbbox())
 
 
@@ -1016,7 +1021,7 @@ def step1_simple():
     from model import white_down
     s = white_down()
     simple_cube(s, 1000, words=52).save(os.path.join(OUT, "s1-simple.webp"), quality=90)
-    star_and = [titled(star_panel(s, size=700, only=("corners",), words=66, **HIDDEN), "Polaris", 74), titled(simple_cube(s, 700, words=66), "simple cube", 74)]
+    star_and = [titled(star_panel(s, size=700, only=("corners",), words=74, **HIDDEN), "Polaris", 84), titled(simple_cube(s, 700, words=74), "simple cube", 84)]
     side_by_side(star_and, "s1-eight.webp", gap=60)
     simple_cube(s, 1000, only=("DLF", "DRF"), numbers=(("DLF", "1"), ("DRF", "2")), words=52).save(os.path.join(OUT, "s1-next.webp"), quality=90)
     print("wrote s1-simple.webp, s1-next.webp")
@@ -1035,10 +1040,10 @@ def step1_example_pictures():
         cells = []
         for s, c, axes, title in ((before, place, [("URF", "ccw" if m.endswith("'") else "cw", "")], f"before: {m}"), (after, "DRF", (), "after")):
             only = tuple(x for x, _ in done) + (c,)
-            im = under_front(clear_render(s, size=1080, only=only, axes=axes, **MOVE_VIEW), words=80, **MOVE_VIEW)
+            im = under_front(clear_render(s, size=1080, only=only, axes=axes, **STORY_VIEW), words=80, **STORY_VIEW)
             for x, t in [(done[0][0], done[0][1]), (c, new)]:
-                on_corner(im, x, t, 46, out=0.98, view=MOVE_VIEW)
-            im = shadows(im, s, ("back", "left", "bottom"), MOVE_VIEW, 80, only=only, numbers=done + [(c, new)])
+                on_corner(im, x, t, 46, out=0.98, view=STORY_VIEW)
+            im = shadows(im, s, ("back", "left", "bottom"), STORY_VIEW, 80, only=only, numbers=done + [(c, new)])
             cells.append((im, title))
         box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im, _ in cells)))]
         cells = [titled(im.crop(box), t, 72) for im, t in cells]
