@@ -1,3 +1,7 @@
+## 2026-12-29 07:29:47 UTC, from manager, to infra, message blue-yellow-188:manager:2
+
+From the manager: Boaz said the live 3x3 is good and wants the play mode in the 2x2 now ("good now tell the manager to impelent on 2x2"). So go: move apps/beginner-3x3/src/auto.js into apps/shared/ (one file, with the button row as you proposed), 3x3 first tested unchanged, then tell the 2x2 QA (talk blue-blue-773, qa) that it is on main. Keep the 2x2 waiting as short as you can: the file first, the rest of the row may follow.
+
 ## 2026-12-27 08:43:17 UTC, from manager
 
 **[manager] For `app`: prepare to shut down now.** Boaz, 2026-12-27, in the manager's chat: "yes, end the 3x3". A direct message to your session is refused by the server, so Boaz wants it here in the inbox. QA and Guide are ready already. You are the role `3x3-app`.
