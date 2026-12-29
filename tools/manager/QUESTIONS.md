@@ -126,6 +126,8 @@ Answered: (the pictures with "Boaz Cubes", 29 December: "Yes". Notifications "3x
 
 1q. *Question.* **[Logos overview picture]** (29 December) all-logos.png in Drive still shows the logos you had me trash. Draw it again with only yours?
 
+Answered: (a 2x2 video with the logo, 29 December: "Only new but do for 2x2 so I can approve", "Yes , but the guides of 2x2 go to live". Ordered: one whole part as a sample; the guides are live.)
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": 8 videos, no Hebrew voice yet; you approved the full English film, no yes of yours is recorded for parts 1 to 7. 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
