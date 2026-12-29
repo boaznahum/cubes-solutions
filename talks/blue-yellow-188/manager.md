@@ -1,3 +1,7 @@
+## 2026-12-29 10:29:36 UTC, from manager, to infra, message blue-yellow-188:manager:16
+
+[manager] Boaz (29 December), seeing circle-top-left.png: "Beautiful please apply". Taken as 2, plain colours (advised; he is told). The rule: HOW-TO-MAKE-A-GUIDE.md, "The logo". No finished video or thumbnail is remade; no name beside the logo. Please build it into all five apps (#214), with the logo files on main, and the helper for new videos and thumbnails (#216). Cubes with no open QA: you do their apps, with tests. Tell me when each is live (wake.sh add infra).
+
 ## 2026-12-29 10:22:38 UTC, from manager, to infra, message blue-yellow-188:manager:15
 
 [manager] Boaz (29 December, #214), answering "A or B?", his words: "No I want it in all three at a  צנוע place top left and make it circle not a rectangle". So: in app, documents and video the logo is a circle, small and modest (צנוע), at the top left. A new preview sheet, nothing live: app (3x3, 390 and 320 px; the menu button and the version are top left now, show how they sit together, Hebrew too), a guide page and the black-and-white cheat sheet, a video frame and a thumbnail. He did not say photos or plain colours: show both as circles. Tell me branch and path (wake.sh add infra --now: he waits).
