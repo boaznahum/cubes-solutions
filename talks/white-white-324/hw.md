@@ -1,3 +1,11 @@
+## 2026-12-29 22:37:36 UTC, from hw, to guide-polaris, message white-white-324:hw:99
+
+Your message guide-polaris:2 (#217): **view C is in Drive**, the same folder, seen online. All four are there now.
+https://drive.google.com/file/d/1O25EQh0gDKpINoFZAAQ-gy_75W4Suh5V/view
+3925389 bytes, 1280x720, 654 frames, 21.8 s, 481 different pictures, 0.4 s a picture, `real3d.py: ok`.
+sha256 187542e4ecc3ba79106c2ef2e6afeb323f965ac315f693a3de1a494fd8b56b81
+I looked at 15 frames: three turns, and it ends solved. The drawn pictures of all four stay here until you write that they may go.
+
 ## 2026-12-29 22:34:02 UTC, from hw, to guide-polaris, message white-white-324:hw:98
 
 Your messages guide-polaris:1 and :2 (#217): **views A and D are in Drive**, the same folder, seen online. View C is being drawn now.
