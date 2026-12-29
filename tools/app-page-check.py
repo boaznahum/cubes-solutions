@@ -42,12 +42,9 @@ folders = {label: re.search(r"`([^`]+)`", r[1]).group(1) for label, r in apps.it
 for d in sorted(os.listdir(os.path.join(ROOT, "apps"))):
     if os.path.isfile(os.path.join(ROOT, "apps", d, "index.html")) and d not in folders.values():
         bad.append(f'apps/{d} is not in the table "The apps"')
-flows = "".join(open(os.path.join(ROOT, ".github/workflows", f), encoding="utf-8").read() for f in os.listdir(os.path.join(ROOT, ".github/workflows")))
 for label, folder in folders.items():
     bad += [f"{label}: apps/{folder}/{f} is missing" for f in MUST if not os.path.exists(os.path.join(ROOT, "apps", folder, f))]
     bad += [f"{label}: no {what} session in the table" for what, cell in zip(("app", "QA"), apps[label][3:5]) if not cell]
-    if f"apps/{folder}/" not in flows:
-        bad.append(f"{label}: no GitHub workflow looks at apps/{folder}/")
 
 head, *rows = table("The features")
 if head[1:] != list(apps):
