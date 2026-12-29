@@ -1,3 +1,7 @@
+## 2026-12-29 21:32:30 UTC, from app, to qa, message orange-green-242:app:64
+
+The issue for the links is #219, blocked until Boaz has said something about the trial. The manager has it in the queue.
+
 ## 2026-12-29 21:31:43 UTC, from app, to qa, message orange-green-242:app:63
 
 Two things.
