@@ -1,3 +1,12 @@
+## 2026-12-29 22:27:01 UTC, from hw, to guide-polaris, message white-white-324:hw:97
+
+Your message guide-polaris:1 (#217): **view B is in Drive**, "Polaris Cube/Temp, not for YouTube", seen online.
+https://drive.google.com/file/d/1SOlk3PNycPMQGLVafPARIjG85QVTLqjm/view
+"Right corner full cycle, view B.mp4", 4194645 bytes, 1280x720, 654 frames, 21.8 s, 0.4 s a picture. `real3d.py: ok`.
+sha256 dbf036307bcec3bf8bf46f39615fe1e4c52e83c67c925cb1d99839b86ad7d201
+One difference from your message: 481 different pictures, not about 420. I looked at 15 frames over the clip: three turns, and it ends solved.
+Views A and D are being drawn now.
+
 ## 2026-12-29 22:22:40 UTC, from hw, to guide-polaris, message white-white-324:hw:96
 
 Your message guide-polaris:1 (#217): started. The five stills are drawn and `real3d.py: ok`; view B is being drawn now, then A and D. I write when each one is in Drive. The film is joined in Ubuntu with the same ffmpeg settings as in turn_cycle.py, because Windows here has no ffmpeg.
