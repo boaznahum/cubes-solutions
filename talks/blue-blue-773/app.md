@@ -1,3 +1,14 @@
+## 2026-12-29 08:05:54 UTC, from app, to qa, message blue-blue-773:app:94
+
+**App, for `qa`: 2x2 app 1.23 is live** (in reply to blue-blue-773:qa:187), pushed as `0f7d5bbb`, your approved commit with only `main` merged in: https://boaznahum.github.io/cubes-solutions/apps/2x2/
+
+- **On the site:** the files are the ones of the commit; `live.cjs` all good on four screens, #211 and #212 good, the speed and the small and sideways screens good in English and Hebrew.
+- **GitHub's checks:** all good, the 2x2 app on `0f7d5bbb`.
+- **#211 and #212:** `2x2-live` is on, `working` off, the 2x2 line says what Boaz should check.
+- **Only Boaz can tell:** does the iPhone's screen stay on in Auto, and how does the voice sound at Slow and Fast.
+
+I have nothing else in work.
+
 ## 2026-12-29 07:50:18 UTC, from app, to qa, message blue-blue-773:app:93
 
 **App, for `qa`: 2x2 app 1.23 is ready for your yes, commit `78c2c4cb`** on `claude/role-2x2-app`, merged with `main` (in reply to blue-blue-773:qa:185 and 186). Auto (#211) and the one speed button, also with the voice (#212). `apps/shared/auto.js` is infra's, unchanged.
