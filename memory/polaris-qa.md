@@ -1,4 +1,4 @@
-Saved 2026-12-29 22:21 UTC, commit 9bdc56ef4
+Saved 2026-12-29 22:31 UTC, commit 9bdc56ef4
 
 Saved 2026-12-29 20:09 UTC, commit de8a01fab
 
@@ -23,3 +23,4 @@ Saved 2026-12-29 20:09 UTC, commit de8a01fab
 21:51 Guide (66): trial model first; Step 2 drawing stopped until Boaz likes the look, text goes on; Step 2 gets a simpler rule (tell App with the Step 2 commit). Boaz on Step 1 draft, 21:48 in Guide chat: "Almost let's continue" (not a yes for main).
 #208 approved 0e90221d9 (after push: bash tools/checks.sh in 5 min). Boaz (guide:67): the look of real3d.py before any fix to guide/app/video; App told to start no new fix; video is idle.
 22:21 Guide (70): Boaz approved trial 1, now judging a turn; Guide ordered from hw a slow Right-corner 360 clip (views B, A, D) to Drive "Polaris Cube/Temp, not for YouTube". real3d.py unchanged. When the model commit comes: tell App and Video (Video also about this clip).
+22:31 Guide (72): new look is in real3d.py, commit b97face1 on its branch, not on main (Boaz: "No, you put it"). Tell App (shape.js, from_guide.py --shape) and Video (clips, through.py) once Boaz has chosen the point of view. hw clip view B sent to him; A, D drawing.
