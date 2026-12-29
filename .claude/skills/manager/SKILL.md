@@ -27,7 +27,7 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 
 ## Clear requests (Boaz, 2026-12-29)
 
-A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background queue, with the line for Boaz: put that line under "Clear requests" in `QUESTIONS.md` and push. "CLEARED: ROLE": take its line out. One about yourself ("Clear request for manager"): finish the round, bring `STATE.md` and `QUESTIONS.md` up to date, `bash tools/role.sh clear-ready < memory.md`, then handle that wake and stop.
+A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background queue, with the line for Boaz: put that line under "Clear requests" in `QUESTIONS.md` and push. "CLEARED: ROLE": take its line out. Boaz says "next c" or "done": the rule "Next c" in `QUESTIONS.md` (`role.sh clear-check ID`). One about yourself ("Clear request for manager"): finish the round, bring `STATE.md` and `QUESTIONS.md` up to date, `bash tools/role.sh clear-ready < memory.md`, then handle that wake and stop.
 
 ## A. Take a role (a new session, or after a clear)
 

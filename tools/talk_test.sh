@@ -102,6 +102,9 @@ has "clear: a compaction is not a clear" "state: ready" "$(inbox clear/x-qa.md)"
 echo '{"source":"clear"}' | as qa bash "$here/role.sh" who >/dev/null
 has "clear: the clear is noted" "state: cleared" "$(inbox clear/x-qa.md)"
 has "clear: the manager takes it out" "CLEARED: x-qa" "$(inbox manager/raw.md)"
+has "clear: checked after done" "YES: x-qa was cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
+echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
+has "clear: not cleared yet is said" "NO: x-qa is not cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
 due=$(cd "$here/sessions-watcher" && python3 -c '
 import due
 s = "working since 2026-01-01 00:00 UTC"; t = 1767225600      # that moment in seconds
