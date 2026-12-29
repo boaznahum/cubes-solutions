@@ -1,3 +1,7 @@
+## 2026-12-29 09:47:53 UTC, from manager, to qa, message blue-yellow-188:manager:9
+
+[manager] #214 (logo), from infra: infra makes the shared parts, so your app and video build nothing of their own. guides/assets/logo/logo-small.webp (256 px) is on main; the apps get the logo from apps/shared after the shared buttons (#140); a helper for videos and thumbnails comes beside tools/contact.py after that. Your Guide can start now on the guide page and cheat sheet. No name beside the logo; finished videos stay until Boaz answers.
+
 ## 2026-12-29 09:45:21 UTC, from manager, to qa, message blue-yellow-188:manager:8
 
 [manager] New logo for everything (Boaz, 29 December), #214. It is on main: guides/assets/logo/, the rule in HOW-TO-MAKE-A-GUIDE.md, "The logo". Give your 3x3 guide, app and video their part: pages and app now; new videos and thumbnails get it; a finished video is NOT made again without Boaz's yes (asked). Use the logo without the name until Boaz confirms it.
