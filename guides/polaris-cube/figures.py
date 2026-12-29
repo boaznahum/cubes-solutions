@@ -407,6 +407,8 @@ def flat_face(d, at, state, n, far=1.0, unit=300, plain=False, only=None, fade=N
         if half:                                                          # what stays when the half of this corner turns
             where = mid[(kind, q)] if kind == "leaf" else q
             still = sum(x * y for x, y in zip(where, half)) < 0
+        if still and min(colour) > 200:                                   # pale white would look like white
+            return 206, 205, 200
         return tuple(round(0.3 * x + 0.7 * y) for x, y in zip(colour, (236, 234, 228))) if still else tuple(colour)
     if plain:
         for c in CORNERS:
@@ -701,7 +703,7 @@ def step2_pictures():
     # three wrong, two of them opposite: one run, held with U on top and B at the back
     before = run(inverse(STAR_ALG))
     assert sorted(wrong(before)) == ["B", "F", "U"] and stars(run(STAR_ALG, before)) == stars(START)
-    words = 63
+    words = 95
     look = dict(size=700, words=words, **HIDDEN)
     row([with_run(star_panel(before, **look)), star_panel(run(STAR_ALG, before), **look)], "s2-three.webp", STAR_MOVES, words)
     row([with_run(star_panel(START, only=None, **look)), star_panel(run(STAR_ALG), only=None, **look)], "s2-demo.webp", STAR_MOVES, words)
@@ -757,10 +759,11 @@ def under_front(im, front, top, yaw, pitch, zoom, words=28):
     x, _, _ = camera(front, top, yaw, pitch) @ [a - b for a, b in zip(AXIS[front], AXIS[top])]
     x = im.width / 2 + x * im.width * zoom
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", words)
-    half = 48
-    if yaw == ISO["yaw"]:                                    # the edge above it goes down to the right: a little to the left, clear along the whole word
-        x, half = x - 0.3 * im.width * zoom, font.getlength("front") / 2
-    low = im.getchannel("A").point(lambda v: 255 * (v > 128)).crop((int(x - half), 0, int(x + half), im.height)).getbbox()[3]
+    if yaw == ISO["yaw"]:                                    # on its corner: left of the lowest corner, clear of an arrow below it
+        unit = im.width * zoom
+        ImageDraw.Draw(im).text((im.width / 2 - 0.45 * unit, im.height / 2 + 1.5 * unit + 0.6 * words), "front", fill=(140, 139, 134, 255), font=font, anchor="rm")
+        return im
+    low = im.getchannel("A").point(lambda v: 255 * (v > 128)).crop((int(x) - 48, 0, int(x) + 48, im.height)).getbbox()[3]
     ImageDraw.Draw(im).text((x, low + 8 + words / 2), "front", fill=(140, 139, 134, 255), font=font, anchor="mm")
     return im
 
@@ -897,6 +900,17 @@ def notation_ways():
     side_by_side(cells, "n-ways.webp", 60)
 
 
+def below(cells, out, gap=70):
+    from PIL import Image
+    sheet = Image.new("RGBA", (max(c.width for c in cells), sum(c.height for c in cells) + gap * (len(cells) - 1)), (0, 0, 0, 0))
+    y = 0
+    for c in cells:
+        sheet.alpha_composite(c, ((sheet.width - c.width) // 2, y))
+        y += c.height + gap
+    sheet.save(os.path.join(OUT, out), quality=88)
+    print("wrote", out, sheet.size)
+
+
 def side_by_side(cells, out, gap=50):
     from PIL import Image
     sheet = Image.new("RGBA", (sum(c.width for c in cells) + gap * (len(cells) - 1), max(c.height for c in cells)), (0, 0, 0, 0))
@@ -920,7 +934,7 @@ def far_for(letters):
 HIDDEN_OF = {"R": (), "L": ("back", "left"), "l": ("left",), "B": ("back",), "d": ("bottom",)}
 
 
-def move_cells(letters, size=1100):
+def move_cells(letters, size=1100, words=65):
     """One drawing for each letter: what the move takes along in full colour, the rest pale, and an arrow for the way."""
     from PIL import Image, ImageDraw
     from model import START, LETTERS
@@ -929,8 +943,8 @@ def move_cells(letters, size=1100):
         c, way = LETTERS[m[0]], "ccw" if m.endswith("'") else "cw"
         kw = dict(fade=c.upper()) if m[0].isupper() else dict(twisting=(c.upper(), 0))
         view = CELL_VIEW.get(m[0], STORY_VIEW)
-        ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **view, **kw), words=65, **view))
-        ims[-1] = shadows(ims[-1], START, HIDDEN_OF[m[0]], view, 65, far=far_for(letters), **kw)
+        ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **view, **kw), words=words, **view))
+        ims[-1] = shadows(ims[-1], START, HIDDEN_OF[m[0]], view, words, far=far_for(letters), **kw)
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im in ims)))]
     cells = []
     for m, im in zip(letters, ims):
@@ -947,10 +961,15 @@ def notation_moves():
     n-d.webp: every move that the page uses, with its arrow."""
     for letters, out in ((("L", "l"), "n-L-l.webp"), (("R", "R'"), "n-R.webp"), (("L", "L'"), "n-L.webp"), (("B", "B'"), "n-B.webp"),
                          (("l", "l'"), "n-l-small.webp"), (("d", "d'"), "n-d.webp")):
-        side_by_side(move_cells(letters), out)
+        if letters[0] == "L":                                               # two shadow faces: too wide for a phone, there one below the other
+            cells = move_cells(letters)
+            side_by_side(cells, out.replace(".webp", "-wide.webp"))
+            below(cells, out)
+        else:
+            side_by_side(move_cells(letters, words=82 if letters[0] in "Bl" else 65), out)
 
 
-def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080, view=None, hidden=(), wide=0):
+def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=1, size=1080, view=None, hidden=(), wide=2):
     """The puzzle before each move of `letters`, with the arrow of that move, and once after the last. leaves: these pieces
     in colour with an outline; marks: [(corner, text)] on the first drawing. wide: also NAME-wide.webp for a computer, with so many in a row."""
     from PIL import Image, ImageDraw
@@ -960,15 +979,15 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, s
         places = [("leaf", cname(k[1]), FACE[k[2]]) for k, v in s.items() if k[0] == "leaf" and v in leaves]
         axes = [(LETTERS[m[0]].upper(), "ccw" if m.endswith("'") else "cw", "twist" if m[0].islower() else "")] if m else ()
         im = clear_render(s, size=size, only=tuple(only) + tuple(places), outline=places, strong=True, axes=axes, **view)
-        under_front(im, words=63 if len(hidden) < 2 else 77, **view)
+        under_front(im, words=63, **view)
         if s is start:
             for c, text in marks:
                 on_corner(im, c, text, 50, view=view)
-        im = shadows(im, s, hidden, view, 63 if len(hidden) < 2 else 77, far=far_for(moves), only=tuple(only) + tuple(places), outline=places, strong=True)
+        im = shadows(im, s, hidden, view, 63, far=far_for(moves), only=tuple(only) + tuple(places), outline=places, strong=True)
         cells.append((f"{len(cells) + 1}: {m}" if m else last, im))
         s = run(spelled(m), s) if m else s
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for _, im in cells)))]
-    top, gap, w, h = 120, 34, box[2] - box[0], box[3] - box[1]
+    top, gap, w, h = 120, 60, box[2] - box[0], box[3] - box[1]
     for out, cols in [(out, cols)] + ([(out.replace(".webp", "-wide.webp"), wide)] if wide else []):
         rows = (len(cells) + cols - 1) // cols
         sheet = Image.new("RGBA", (cols * w + (cols - 1) * gap, rows * (h + top) + (rows - 1) * gap), (0, 0, 0, 0))
@@ -1036,17 +1055,17 @@ def step1_example_pictures():
     for k, (before, after, m, place) in enumerate(step1_example()):
         done = [(c, str(k + 1 - i)) for i, c in enumerate(("DLF", "DLB", "DRB")[:k + 1])]
         new = str(k + 2)
-        plan = titled(simple_cube(held, 760, words=66, only=[c for c, _ in done] + ["DRF"], numbers=done + [("DRF", new)]), f"next to {k + 1} comes {new}", 72)
+        plan = titled(simple_cube(held, 900, words=92, only=[c for c, _ in done] + ["DRF"], numbers=done + [("DRF", new)]), f"next to {k + 1} comes {new}", 100)
         cells = []
         for s, c, axes, title in ((before, place, [("URF", "ccw" if m.endswith("'") else "cw", "")], f"before: {m}"), (after, "DRF", (), "after")):
             only = tuple(x for x, _ in done) + (c,)
-            im = under_front(clear_render(s, size=1080, only=only, axes=axes, **STORY_VIEW), words=80, **STORY_VIEW)
+            im = under_front(clear_render(s, size=1080, only=only, axes=axes, **STORY_VIEW), words=92, **STORY_VIEW)
             for x, t in [(done[0][0], done[0][1]), (c, new)]:
                 on_corner(im, x, t, 46, out=0.98, view=STORY_VIEW)
-            im = shadows(im, s, ("back", "left", "bottom"), STORY_VIEW, 80, only=only, numbers=done + [(c, new)])
+            im = shadows(im, s, ("back", "left", "bottom"), STORY_VIEW, 92, only=only, numbers=done + [(c, new)])
             cells.append((im, title))
         box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im, _ in cells)))]
-        cells = [titled(im.crop(box), t, 72) for im, t in cells]
+        cells = [titled(im.crop(box), t, 100) for im, t in cells]
         w = 2 * cells[0].width + 50
         sheet = Image.new("RGBA", (w, plan.height + 40 + cells[0].height), (0, 0, 0, 0))
         sheet.alpha_composite(plan, ((w - plan.width) // 2, 0))
