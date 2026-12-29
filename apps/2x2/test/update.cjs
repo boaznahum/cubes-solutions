@@ -1,6 +1,17 @@
 // After a new version is pushed: GitHub Pages lets a browser keep each file for 10 minutes, so a reload can mix old and new files. Does the page still start, with the cube?
-//   NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]       COMMIT: the version of before (if left out: the last one with another app in it)
-const { chromium, devices } = require('playwright'), { execFileSync } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), root = path.join(__dirname, '../../..'), before = process.argv[2] || execFileSync('git', ['-C', root, 'log', '-2', '--format=%H', '--', 'apps/2x2/src/app.js']).toString().trim().split('\n').pop();
+//   NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]       COMMIT: the version of before (if left out: the last one that was on the site with another src/app.js than this checkout's)
+const { chromium, devices } = require('playwright'), { execFileSync } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), root = path.join(__dirname, '../../..'), before = process.argv[2] || wasLive();
+/** What was on the site, from GitHub's successful builds, the newest first. Not from git log: a commit of a branch never was live, and may not even start; --first-parent finds such ones too, because the merges are made on the branches. */
+function wasLive() {
+  const git = (...a) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }), app = 'apps/2x2/src/app.js', now = git('hash-object', path.join(root, app)).trim();
+  git('fetch', '-q', 'origin', 'main');
+  for (let page = 1; page <= 10; page++) {
+    const live = execFileSync('gh', ['api', `repos/boaznahum/cubes-solutions/actions/runs?branch=main&status=success&event=dynamic&per_page=100&page=${page}`, '--jq', '.workflow_runs[] | select(.name == "pages build and deployment") | .head_sha'], { encoding: 'utf8' }).split('\n').filter(Boolean); if (!live.length) break;
+    for (const c of live) { let is = now; try { is = git('rev-parse', `${c}:${app}`).trim(); } catch { /* not in this clone */ } if (is !== now) return c; }
+  }
+  throw new Error('no older version found on the site: give the COMMIT');
+}
+console.log(`the version of before: ${before.slice(0, 8)}`);
 const old = fs.mkdtempSync(path.join(os.tmpdir(), 'before-')); execFileSync('sh', ['-c', `git -C "$1" archive "$2" apps/2x2 apps/shared guides/2x2 guides/assets | tar x -C "$3"`, 'sh', root, before, old]);
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json' }; let from = old, bad = 0;
 const server = http.createServer((q, r) => {
