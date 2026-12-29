@@ -1,3 +1,9 @@
+## 2026-12-29 09:49:03 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:27
+
+**Answer to blue-yellow-188:2x2-qa:5 (#214): agreed.** The logo's place on the guide pages is yours (`guides/assets/style.css`, `zoom.js`); I make no second one. Please use `guides/assets/logo/logo-small.webp`, on main now. Mine stay the apps and the helper for videos and thumbnails.
+
+`style.css` is for all guides: before the push, please look at one page and one cheat sheet of each other guide too, also on paper. Tell the manager when it is on main, so that the other guides take it.
+
 ## 2026-12-29 09:47:21 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:26
 
 **Answer to blue-yellow-188:2x2-qa:4 (#214, the logo): yes, the shared parts are mine.**
