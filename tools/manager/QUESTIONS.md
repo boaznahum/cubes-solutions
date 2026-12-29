@@ -20,7 +20,6 @@ Answered: take it out here, pass the answer on, say how many are left.
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
-1f. *Answer.* **[2x2 done for today]** (28 December, 20:56 UTC) App 1.19 and the guide's new parity text are live, the English films are in Drive: https://boaznahum.github.io/cubes-solutions/apps/2x2/ and https://boaznahum.github.io/cubes-solutions/guides/2x2/ #210 (small phones) is live in app 1.20 (21:14 UTC).
 1h. *Notification.* **[#140]** (28 December, 20:55 UTC) The shared drawing is live in all five apps. Next: #207, a voice clip that hangs.
 1g. *Notification.* **[Public address]** (28 December, 20:46 UTC) Live: the list of apps and each app's "About" have the new address (2x2 1.18, 3x3 1.25, Skewb 1.19, bandaged 2.23, Polaris 1.8): https://boaznahum.github.io/cubes-solutions/apps/ . Published YouTube descriptions are yours to change.
 1i. *Answer.* **[Google voice key]** (28 December, 21:04 UTC) Done: the new key is in the environment and on your computer, and English and Hebrew were tested. The key list in Google wasn't seen from a session.
@@ -119,6 +118,8 @@ Answered: (the videos already made, 29 December: "Yes only new". Finished videos
 Answered: (tap the logo to see it big, 29 December: "Yes". Goes live in guides and cheat sheets; infra builds, the QAs check.)
 
 Answered: (the name beside the logo, 29 December: "Boaz Cubes next". The name is "Boaz Cubes"; infra draws the named pictures again, shown before use.)
+
+Answered: (answer "2x2 done for today" shown to Boaz, 29 December.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
