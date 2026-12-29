@@ -344,7 +344,7 @@ PAGE = """<!doctype html>
 <meta name="description" content="The whole 3x3 beginner's (layer by layer) solve on one small page, for a black-and-white printer (letters for colours): every case of the six steps with its picture and moves.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet-bw.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=1229">
 <!-- Made by tools/beginner-3x3/bw_sheet.py: change that, not this page. -->
 <style>
   .bw { --u: 17px; }
@@ -382,7 +382,7 @@ PAGE = """<!doctype html>
 <body class="cheat phone-fit">
 <main class="bw">
   <div class="crumb"><a href="./">← 3x3 beginner's method guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
-  <h1>3x3 beginner's method <small>Letters are colours. Grey doesn't matter. <span class="key"></span> it goes here.</small></h1>
+  <h1><a class="logo" href="../"><img src="../assets/logo/logo-192-gray.webp" alt="All puzzles" width="64" height="64"></a>3x3 beginner's method <small>Letters are colours. Grey doesn't matter. <span class="key"></span> it goes here.</small></h1>
   <p><code>U D R L F B</code>: that face a quarter turn clockwise, looking straight at it. <code>'</code>: the other way. <code>2</code>: half a turn. <code>y</code>: the whole cube like <code>U</code> (right face to the front). <code>x2</code>: turn the cube over.</p>
   <section>
     <h2>1. White cross</h2><p class="say">White on top. One edge at a time: <code>y</code> until its side colour's centre is in front (here blue). On the bottom: <code>D</code> until it is under its place. On top, wrong place: <code>U</code> until it is on the right, <code>R'</code>, top back.</p>
