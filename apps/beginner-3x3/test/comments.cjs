@@ -451,15 +451,16 @@ const TESTS = {
         const work = []; for (const name of ['play', 'fade', 'growing']) { const f = D[name]; D[name] = async function (...a) { const w = [performance.now(), Infinity]; work.push(w); try { return await f.apply(this, a); } finally { w[1] = performance.now(); } }; }
         const idle = (from, to) => { let sum = 0, t = from; for (const [a, b] of work) { if (b <= t) continue; if (a >= to) break; sum += Math.max(0, a - t); t = Math.max(t, b); } return sum + Math.max(0, to - t); };      // the time in which nothing moves on the cube: a sentence that is still there
         $('again').click(); let taps = 0, late = 0; const pause = how.includes('Pause');
-        for (const t0 = performance.now(); performance.now() - t0 < 50000 && at() < Math.min(14, steps.length - 1);) {
+        for (const t0 = performance.now(); performance.now() - t0 < 50000 && late < 3500 && at() < Math.min(14, steps.length - 1);) {
           const page = at(); await sleep(after || 40); if (at() !== page) continue; if (pause && $('pause').getAttribute('aria-label') === 'Pause') { $('pause').click(); await sleep(60); }
           if ($('next').disabled) { await sleep(60); continue; } $('next').click(); taps++; const t = performance.now(); while (at() === page && performance.now() - t < 25000) await sleep(20); late = Math.max(late, idle(t, performance.now()));
         }
         const upTo = at(), bad = []; for (let i = 0; i < upTo; i++) { const got = made.filter(m => m.page === i).map(m => m.move).join(' '), want = steps[i].turn.join(' '); if (got !== want) bad.push(`page ${i}: the turns are ${want}, shown were ${got || 'none'}`); }
-        const hasty = made.filter(m => m.ms < 200 || !m.moved).length; if (hasty) bad.push(`${hasty} turns can't be seen: nothing new on the cube in the middle of them`); if (upTo < 6) bad.push(`only at page ${upTo} after ${taps} taps`); if (late > 3500) bad.push(`the next page comes ${Math.round(late / 1000)} s late: the sentences are still there`);
-        return { bad, upTo, turns: made.length, late: Math.round(late) };
-      }, [how, after]); if (process.env.SAY) console.log(how, JSON.stringify(r)); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.upTo} pages, ${r.turns} turns`;
+        const hasty = made.filter(m => m.ms < 200 || !m.moved).length; if (hasty) bad.push(`${hasty} turns can't be seen: nothing new on the cube in the middle of them`); if (upTo < 6 && late < 3500) bad.push(`only at page ${upTo} after ${taps} taps`); if (late >= 3500) bad.push(`the next page comes ${Math.round(late / 1000)} s late: the sentences are still there`);
+        return { bad, upTo, turns: made.length, late: Math.round(late / 100) / 10 };
+      }, [how, after]); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.upTo} pages, ${r.turns} turns, at most ${r.late} s with nothing moving`;
     }));
+    if (wrong.length) return [false, wrong.slice(0, 4).join('; ')];
     // Pause, and the menu, while Next plays the turns: nothing moves until the reader goes on; then the next page comes, and no turn is lost
     for (const [how, stop, on] of [['Pause, then "Go on"', '#pause', '#pause'], ['Pause, then Next', '#pause', '#next'], ['the menu', '#menuBtn', 'Escape']]) {
       const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); await p.click('#sound');
