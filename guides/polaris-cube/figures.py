@@ -338,7 +338,7 @@ def step1_ready():
     """img/s1-ready.webp, the first picture of Step 1: the cube shape, where nothing turns, and the turning position,
     with an arrow of half a click on the corners. Only with the realistic cube, as turn_and_twist."""
     from model import START
-    view = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.23)
+    view = VIEW
     half = [(c, "half", "") for c in ("ULF", "URF", "DLF", "DRF", "URB")]          # the corners you see well
     panels = [under_front(clear_render(START, size=860, cube=cube, axes=half if cube else (), **view), words=52, **view)
               for cube in (True, False)]
@@ -349,10 +349,10 @@ def turn_and_twist():
     """img/turn.webp and twist.webp: the same corner, top front right: before, with the arrow, and half way. In the turn half the
     puzzle goes along, in the twist only the corner and its 3 leaves; what stays is pale."""
     from model import START
-    view = dict(MOVE_VIEW, yaw=8, pitch=13)
+    view = MOVE_VIEW
     for out, way, cells in (("turn.webp", "", (dict(fade="URF"), dict(fade="URF", turning=("URF", 45)))),
                             ("twist.webp", "twist", (dict(twisting=("URF", 0)), dict(twisting=("URF", -45))))):
-        ims = [clear_render(START, size=1100, axes=[("URF", "cw", way)], **view, **kw) for kw in cells]
+        ims = [under_front(clear_render(START, size=1100, axes=[("URF", "cw", way)], **view, **kw), words=58, **view) for kw in cells]
         box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im in ims)))]
         side_by_side([titled(im.crop(box), t) for im, t in zip(ims, ("before", "half way"))], out)
 
@@ -828,9 +828,8 @@ def step3_goal():
 
 
 # ---- The letters (#217): how the page writes the moves -------------------------
-VIEW = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.23)            # the hold of every picture of a move
+VIEW = dict(front="F", top="U", zoom=0.23, **ISO)                       # one point of view for the whole page (Boaz, 2026-12-29)
 MOVE_VIEW = dict(VIEW, zoom=0.178)                                      # further away: room for the axis and the ring of a move
-STORY_VIEW = dict(MOVE_VIEW, **ISO)                                     # with shadow faces
 HIDDEN = dict(big=("back", "left", "bottom"))                          # all three hidden faces
 
 
@@ -922,7 +921,6 @@ def side_by_side(cells, out, gap=50):
     print("wrote", out, sheet.size)
 
 
-CELL_VIEW = {"R": dict(MOVE_VIEW, yaw=8, pitch=13)}                     # alone: seen a little from the side, so that its axis shows
 AWAY = {"L": "left", "l": "left", "B": "back", "b": "back", "D": "bottom", "d": "bottom"}      # the shadow face that the arrow of a letter stands in front of
 
 
@@ -942,7 +940,7 @@ def move_cells(letters, size=1100, words=65):
     for m in letters:
         c, way = LETTERS[m[0]], "ccw" if m.endswith("'") else "cw"
         kw = dict(fade=c.upper()) if m[0].isupper() else dict(twisting=(c.upper(), 0))
-        view = CELL_VIEW.get(m[0], STORY_VIEW)
+        view = MOVE_VIEW
         ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **view, **kw), words=words, **view))
         ims[-1] = shadows(ims[-1], START, HIDDEN_OF[m[0]], view, words, far=far_for(letters), **kw)
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im in ims)))]
@@ -974,7 +972,7 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=1, s
     in colour with an outline; marks: [(corner, text)] on the first drawing. wide: also NAME-wide.webp for a computer, with so many in a row."""
     from PIL import Image, ImageDraw
     from model import run, spelled, cname, FACE, LETTERS
-    moves, cells, s, view = letters.split(), [], start, view or STORY_VIEW
+    moves, cells, s, view = letters.split(), [], start, view or MOVE_VIEW
     for m in moves + [None]:
         places = [("leaf", cname(k[1]), FACE[k[2]]) for k, v in s.items() if k[0] == "leaf" and v in leaves]
         axes = [(LETTERS[m[0]].upper(), "ccw" if m.endswith("'") else "cw", "twist" if m[0].islower() else "")] if m else ()
@@ -1059,10 +1057,10 @@ def step1_example_pictures():
         cells = []
         for s, c, axes, title in ((before, place, [("URF", "ccw" if m.endswith("'") else "cw", "")], f"before: {m}"), (after, "DRF", (), "after")):
             only = tuple(x for x, _ in done) + (c,)
-            im = under_front(clear_render(s, size=1080, only=only, axes=axes, **STORY_VIEW), words=92, **STORY_VIEW)
+            im = under_front(clear_render(s, size=1080, only=only, axes=axes, **MOVE_VIEW), words=92, **MOVE_VIEW)
             for x, t in [(done[0][0], done[0][1]), (c, new)]:
-                on_corner(im, x, t, 46, out=0.98, view=STORY_VIEW)
-            im = shadows(im, s, ("back", "left", "bottom"), STORY_VIEW, 92, only=only, numbers=done + [(c, new)])
+                on_corner(im, x, t, 46, out=0.98, view=MOVE_VIEW)
+            im = shadows(im, s, ("back", "left", "bottom"), MOVE_VIEW, 92, only=only, numbers=done + [(c, new)])
             cells.append((im, title))
         box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im, _ in cells)))]
         cells = [titled(im.crop(box), t, 100) for im, t in cells]
