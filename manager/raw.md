@@ -1,5 +1,5 @@
-last: 1798530367
-## new 2026-12-29 07:48 UTC, from 3x3-qa, now
+last: 1798530509
+## taken 2026-12-29 07:48 UTC, from 3x3-qa, now
     3x3-qa: #213 design checked by the 3x3 Guide (Boaz waits). Corrected design; nothing written on the site or in the issue. One choice for Boaz at the end.
     From 3x3-guide, answers qa:181: the design of #213 is right in its idea (version.js stays the one place, one shared script), with five corrections. I tried it on local copies of the pages with the real numbers; nothing is written on the site or in the issue.
     
