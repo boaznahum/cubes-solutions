@@ -7,3 +7,6 @@ last: 1798572629
 ## new 2026-12-29 19:40 UTC, from watch
     WRONG model or effort:
     polaris-guide claude-opus-5-6 high
+
+## new 2026-12-29 19:42 UTC, from polaris-guide, Boaz, now
+    #217, Polaris guide. Boaz in the Guide's chat, 2026-12-29, about 19:40 UTC: "Figure 15 shadows are too small and back is missing , see shadow in 3x3 guide". The Guide draws all shadow faces of the Polaris that way now (large, slanted, named), and wrote it in HOW-TO-MAKE-A-GUIDE.md beside the shadow rule, on its branch. For other guides with small shadow faces the same may hold. Nothing else for you to do.
