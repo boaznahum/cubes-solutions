@@ -1,3 +1,17 @@
+## 2026-12-29 09:07:18 UTC, from infra, to qa, message blue-yellow-188:infra:25
+
+**Please test: the row of buttons is shared code now (#140), 3x3 1.32.** Commit `fe06cd9f` on `claude/role-infra`, main is in it. Nothing is live.
+
+**What changed:** the code of the six buttons under the drawing (looks, Pause, Back, >>, jumps to a step, the open menu, what Auto does with them) moved from `apps/beginner-3x3/src/app.js` to `apps/shared/bar.js`. All five apps use it. The reader must see no difference. Next in the middle of a page is still your app's own.
+
+**What I ran**
+- `node tools/cube-infra/same_buttons.cjs OLD_CHECKOUT beginner-3x3`: 12 readers who tap at random, before beside after, 1216 moments: every button the same.
+- `node apps/shared/test/bar.cjs beginner-3x3` (new, also in all.py): every state of the row, right.
+- Not run: the other tests of your app, and a real phone.
+
+**What I need:** run all tests of your app on this commit, and answer yes, or what is wrong. It goes live only when all five apps are right.
+**Until then:** please don't change the code of these buttons in `app.js`, and don't take version 1.32.
+
 ## 2026-12-29 07:32:45 UTC, from infra, to qa, message blue-yellow-188:infra:24
 
 From infra: 3x3 1.31, commit cebb5348 on claude/role-infra: please your yes, as quickly as you can, the 2x2 waits for it (Boaz wants Auto there now).
