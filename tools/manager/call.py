@@ -9,8 +9,8 @@
                                         again. At night it waits. Boaz writes in the chat: stop it. A voicemail counts as an answer
 
 In the cloud environment "cubes-solutions" the proxy adds the key to api.twilio.com. On Boaz's home computer (the hardware
-session, 29 December 2026) the key comes from three environment variables that Boaz sets there himself: TWILIO_ACCOUNT_SID,
-TWILIO_KEY_SID and TWILIO_KEY_SECRET (an API key of its own). The key is in no file here.
+session, 29 December 2026) it is the same key, in two environment variables that Boaz sets there himself: TWILIO_ACCOUNT_SID
+and TWILIO_AUTH_TOKEN. It is in no file here.
 The numbers are not here either, they are read from the account (upgraded 29 December 2026): the number to ring is Boaz's,
 under "Verified Caller IDs"; the number it comes from is the one bought under "Active numbers", and with none bought,
 Boaz's own. Without a sentence, the speech is Twilio's ready one.
@@ -30,8 +30,8 @@ ENDED = ("completed", "no-answer", "busy", "failed", "canceled")
 def ask(path, data=None):
     body = urllib.parse.urlencode(data).encode() if data else None
     request = urllib.request.Request(API + path, body)
-    if os.environ.get("TWILIO_KEY_SID"):
-        key = "%s:%s" % (os.environ["TWILIO_KEY_SID"], os.environ.get("TWILIO_KEY_SECRET", ""))
+    if os.environ.get("TWILIO_AUTH_TOKEN"):
+        key = "%s:%s" % (os.environ.get("TWILIO_ACCOUNT_SID", ""), os.environ["TWILIO_AUTH_TOKEN"])
         request.add_header("Authorization", "Basic " + base64.b64encode(key.encode()).decode())
     try:
         with urllib.request.urlopen(request, timeout=20) as r:
@@ -50,8 +50,7 @@ def main():
         sys.exit(__doc__)
     if sys.argv[1] == "ring" and night():
         sys.exit("Night for Boaz (00:00 to 07:00): no call")
-    sid = os.environ.get("TWILIO_ACCOUNT_SID")  # an API key may not list the accounts, only read its own
-    base = "/Accounts/" + (sid or ask("/Accounts.json")["accounts"][0]["sid"])
+    base = "/Accounts/" + ask("/Accounts.json")["accounts"][0]["sid"]
     mine = ask(base + "/OutgoingCallerIds.json")["outgoing_caller_ids"]
     if not mine:
         sys.exit("No number to ring: Boaz adds it in Twilio, Phone Numbers, Verified Caller IDs")
