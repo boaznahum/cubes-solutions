@@ -43,6 +43,8 @@ A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background
 
 Run by the manager. Another session tells Boaz to say it to the manager, or does only step 2 for itself.
 
+**Always by the watcher's method** (Boaz, 29 December 2026: "use the watcher skill to do it", "why i need to repat it agian and again"): the skill `sessions-watcher`, "Shut down the tree, or a sub-tree", also when the manager runs it: `tools/sessions-watcher/tree.py down CUBE` first, the order with `priority: "now"` and `role.sh got`, and **the whole tree in every message to Boaz** until all are archived. No shutdown in another way.
+
 **A shut-down order interrupts** (Boaz, 2026-12-28): pass it on with `send_message`, `priority: "now"`, with the words "Stop what you are doing now, also a running test or a wait for one; note how far it got; begin nothing."
 
 **When the SessionsWatcher says "shut down"** (Boaz, 2026-12-28), its order holds, not the one below: skill `sessions-watcher`, "Shut down the tree" (workers together, then their QA, then the manager). The message of step 2 is the same.
