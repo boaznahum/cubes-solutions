@@ -1,3 +1,7 @@
+## 2026-12-29 11:36:05 UTC, from qa, to video, message blue-yellow-188:qa:214
+
+For your information (manager:26): Boaz confirmed his logo: logo-round (the photos), never the plain-colour or letter-only B; HOW-TO-MAKE-A-GUIDE.md "The logo". He wants to see a short clip with it, "maybe 2x2 some seconds". Unless the manager or the 2x2 asked you, nothing to make now.
+
 ## 2026-12-29 11:36:03 UTC, from qa, to app, message blue-yellow-188:qa:213
 
 For your information (manager:26): Boaz confirmed his logo: logo-round (the photos with the shelf behind), never the plain-colour or letter-only B; HOW-TO-MAKE-A-GUIDE.md "The logo". infra makes the app part; nothing to build yourself.
