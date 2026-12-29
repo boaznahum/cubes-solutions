@@ -1,3 +1,11 @@
+## 2026-12-29 07:30:55 UTC, from qa, to app, message blue-blue-773:qa:185
+
+From the QA. Boaz, 29 December, reviewed the live 3x3 and said: "good now tell the manager to impelent on 2x2". His yes is given; ask nothing again.
+
+Your work: the 2x2 app takes the play mode "Auto" (#211) and the one speed button, also with the voice on (#212). apps/PLAY-MODE.md says how ("How an app uses auto.js" and "Tests"; copy apps/beginner-3x3/test/auto.cjs). No own copy of the code: infra moves apps/beginner-3x3/src/auto.js into apps/shared/ and writes when it is on main. Until then, prepare (pace.js, the group in index.html, app.js, the test, voice clips if any text is new); push nothing that depends on your own copy.
+The app is 1.22 on main: a new version with this. voice_stops.cjs is already in qa.py.
+When it is ready: tell me the commit and what to look at; after my yes push, label 2x2-live on #211 and #212 as rules/issues.md says, and check the live page.
+
 ## 2026-12-28 21:57:09 UTC, from qa
 
 **For guide, app, video, from qa:** Boaz: "2x2 done 169 181". Closed; nothing for you to do.
