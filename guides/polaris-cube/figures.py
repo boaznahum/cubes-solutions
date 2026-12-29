@@ -376,8 +376,8 @@ def side_arrow(w=90, h=60, ink=(140, 139, 134, 255)):
     return im
 
 
-ISO = dict(yaw=45, pitch=35.26)       # a drawing with shadow faces stands on its corner, as every cube of the 3x3 guide
-FAR = 3.17                            # the middle of a shadow face from the middle of the cube, in half edges: as in the 3x3 guide
+EYE = dict(yaw=28, pitch=24)          # the one point of view of the page: the front star looks at the reader (Boaz, 2026-12-29: "Always B")
+FAR = {"back": 4.9, "left": 3.3, "bottom": 3.2}                         # the middle of a shadow face from the middle of the cube, in half edges
 SHADOW = {"back": ("B", (0.3, -1.24), "mm"), "left": ("L", (-0.3, -1.24), "mm"), "bottom": ("D", (-0.75, -0.45), "rm")}      # the side, and where the top of its name is from its middle
 PLAIN, BODY = (184, 182, 176), (34, 34, 34)                             # a surface that doesn't matter, and the lines between the pieces
 
@@ -474,7 +474,7 @@ def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), number
     big = Image.new("RGBA", (side * q, side * q), (0, 0, 0, 0))
     d, shadows.at, shadows.pad = ImageDraw.Draw(big), {}, pad
     for name in faces:
-        n, out = normal[name], (far or {}).get(name, FAR)
+        n, out = normal[name], (far or FAR).get(name, FAR[name])
         flat_face(d, at, state, n, out, unit * q, plain, **kw)
         shadows.at[name] = tuple(v / q for v in at([out * v for v in n]))
         for c, text in numbers:
@@ -500,7 +500,7 @@ def star_panel(state, top="U", back="B", size=620, left=False, only=("stars", "c
     from model import OPP, AXIS, cross
     front = OPP[back]
     if big:                                                 # the hidden faces of `big` as in the 3x3 guide
-        view = dict(ISO, zoom=0.22)
+        view = dict(EYE, zoom=0.22)
         main = clear_render(state, size=size, front=front, top=top, cube=True, only=only, **view)
         if names != "on it":                                # else the caller writes on the faces
             under_front(main, front, top, **view, words=words)
@@ -759,10 +759,7 @@ def under_front(im, front, top, yaw, pitch, zoom, words=28):
     x, _, _ = camera(front, top, yaw, pitch) @ [a - b for a, b in zip(AXIS[front], AXIS[top])]
     x = im.width / 2 + x * im.width * zoom
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", words)
-    if yaw == ISO["yaw"]:                                    # on its corner: left of the lowest corner, clear of an arrow below it
-        unit = im.width * zoom
-        ImageDraw.Draw(im).text((im.width / 2 - 0.45 * unit, im.height / 2 + 1.5 * unit + 0.6 * words), "front", fill=(140, 139, 134, 255), font=font, anchor="rm")
-        return im
+    x -= 0.2 * im.width * zoom                               # clear of a number on the corner Down
     low = im.getchannel("A").point(lambda v: 255 * (v > 128)).crop((int(x) - 48, 0, int(x) + 48, im.height)).getbbox()[3]
     ImageDraw.Draw(im).text((x, low + 8 + words / 2), "front", fill=(140, 139, 134, 255), font=font, anchor="mm")
     return im
@@ -828,7 +825,7 @@ def step3_goal():
 
 
 # ---- The letters (#217): how the page writes the moves -------------------------
-VIEW = dict(front="F", top="U", zoom=0.23, **ISO)                       # one point of view for the whole page (Boaz, 2026-12-29)
+VIEW = dict(front="F", top="U", zoom=0.23, **EYE)                       # one point of view for the whole page (Boaz, 2026-12-29)
 MOVE_VIEW = dict(VIEW, zoom=0.178)                                      # further away: room for the axis and the ring of a move
 HIDDEN = dict(big=("back", "left", "bottom"))                          # all three hidden faces
 
@@ -926,7 +923,7 @@ AWAY = {"L": "left", "l": "left", "B": "back", "b": "back", "D": "bottom", "d": 
 
 def far_for(letters):
     """Shadow faces further out where an arrow stands between them and the puzzle."""
-    return {AWAY[m[0]]: 4.3 for m in letters if m[0] in AWAY}
+    return {AWAY[m[0]]: {"left": 3.7, "back": 6.3, "bottom": 3.7}[AWAY[m[0]]] for m in letters if m[0] in AWAY}
 
 
 HIDDEN_OF = {"R": (), "L": ("back", "left"), "l": ("left",), "B": ("back",), "d": ("bottom",)}
@@ -1013,8 +1010,8 @@ def simple_cube(state, size=900, only=None, numbers=(), words=0):
     from PIL import Image, ImageDraw
     from model import AXIS
     from render import camera
-    q, view, only = 3, dict(ISO, zoom=0.22), only or ("corners",)
-    cam, S = camera("F", "U", **ISO), size * q
+    q, view, only = 3, dict(EYE, zoom=0.22), only or ("corners",)
+    cam, S = camera("F", "U", **EYE), size * q
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 
     def at(p):
