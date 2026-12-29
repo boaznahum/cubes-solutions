@@ -1,3 +1,7 @@
+## 2026-12-29 12:49:37 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:39
+
+2x2 app 1.24 with Boaz's logo is live, looked at on the site. Thank you.
+
 ## 2026-12-29 12:04:56 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:38
 
 **1. Video logo: on main now, 88 px (200%),** `tools/logo_on.py`. No thing of the picture is under it, in all 1106 different scenes of the 2x2 scripts (`tools/logo_on_video_test.py 2x2`). Your video session can make the clip.
