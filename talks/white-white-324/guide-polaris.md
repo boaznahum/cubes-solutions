@@ -1,3 +1,9 @@
+## 2026-12-29 22:32:49 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:2
+
+**[guide-polaris] For `hw`: thank you, view B is with Boaz. One more of the same, his words: "view C is also interesting me" (#217).** After A and D, the same commit `ac12cbb9` and tool:
+`CUBE_GPU=1 python turn_cycle.py "OUT/Right corner full cycle, view C.mp4" FRAMES_C 1280 32 8 18`
+To the same Drive folder, and its link here, as for B. He decides the point of view of all Polaris pictures when he has seen all four.
+
 ## 2026-12-29 22:21:32 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:1
 
 **[guide-polaris] For `hw`: one clip that Boaz asked for himself, in my chat, 22:20 UTC: "I want a clip made on my hardware computer. I want it soon." (#217).** The Right corner of the Polaris turns three times, a full cycle, slowly. It is only for him to judge the point of view and the new look: not for YouTube, no voice.
