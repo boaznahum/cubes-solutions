@@ -400,7 +400,7 @@ def shadow_place(name, view):
 
 def shadow_name(d, name, xy, unit, words):
     """The name beside a shadow face whose middle is at xy (picture pixels)."""
-    dx, dy, anchor = {"back": (-1.3, -0.95, "rm"), "left": (0.15, 1.32, "mm")}.get(name, (-0.75, 0.72, "mm"))
+    dx, dy, anchor = {"back": (-1.3, -0.95, "rm"), "left": (0.15, 1.32, "mm")}.get(name, (-0.75, 0.92, "mm"))
     d.text((xy[0] + dx * unit, xy[1] + dy * unit + (words / 2 if dy > 0 else 0)), name.split()[0], fill=(140, 139, 134, 255), font=bold(words), anchor=anchor)
 
 
