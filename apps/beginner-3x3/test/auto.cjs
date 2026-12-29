@@ -1,10 +1,10 @@
 // "Auto", the play mode (#211): the switch in the corner under the cube; on, the guiding goes on without Next to the solved cube. Each state with its buttons, each button in Auto, what ends it and what only holds it, the break, small and sideways screens, Hebrew.
-//   NODE_PATH=$(npm root -g) node test/auto.cjs [OUTDIR or -] [address]      OUTDIR: for pictures
+//   NODE_PATH=$(npm root -g) [ONLY='the end'] node test/auto.cjs [OUTDIR or -] [address]      OUTDIR: for pictures. ONLY: the jobs with these words (a pattern)
 const path = require('path'), fs = require('fs'), { devices } = require('playwright'), { open, ready } = require('./site.cjs'), out = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : '';
 (async () => {
   if (out) fs.mkdirSync(out, { recursive: true });
   const site = await open(process.argv[3]); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; }, phone = { ...devices['iPhone 13'], deviceScaleFactor: 1 };
-  const wav = Buffer.concat([Buffer.from('524946460000000057415645666d74201000000001000100401f0000803e0000020010006461746100000000', 'hex'), Buffer.alloc(16000)]); wav.writeUInt32LE(wav.length - 8, 4); wav.writeUInt32LE(wav.length - 44, 40);      // each sentence takes one second
+  const wav = Buffer.concat([Buffer.from('524946460000000057415645666d74201000000001000100401f0000803e0000020010006461746100000000', 'hex'), Buffer.alloc(8000)]); wav.writeUInt32LE(wav.length - 8, 4); wav.writeUInt32LE(wav.length - 44, 40);      // each sentence takes half a second
   /** A page with a cube. voice: on or off. times: the app's times, changed for this page (a test needn't wait for every sentence). */
   const start = async ({ voice = false, times = {}, look = phone, way, he, cube = 5 } = {}) => {
     const c = await site.page('', look), p = c; await p.route('**/voice/**/*.m4a', r => r.fulfill({ contentType: 'audio/wav', body: wav }));
@@ -16,32 +16,32 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
     }, times);
     if (he) { await p.click('#lang'); await p.waitForTimeout(200); } await ready(p, cube); if (way) await p.click(`[data-way=${way}]`); if (!voice) await p.click('#sound'); return p;
   };
-  const QUICK = { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, nextPage: 60, turn: 60, halfTurn: 60, afterTurn: 20, firstWords: 20, outline: 40, outlineNamed: 40, arrow: 40, roll: 30, flash: 60 };
+  const SHORT = { sentence: 500, letter: 0, shortest: 500, beforeMoves: 300 }, QUICK = { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, nextPage: 60, turn: 60, halfTurn: 60, afterTurn: 20, firstWords: 20, outline: 40, outlineNamed: 40, arrow: 40, roll: 30, flash: 60 };
   const see = p => p.evaluate(() => { const $ = id => document.getElementById(id); return { at: JSON.parse(localStorage.getItem('beginner-3x3')).at, auto: $('auto').getAttribute('aria-pressed') === 'true', off: ['first', 'back', 'pause', 'next', 'fast', 'skip', 'auto'].filter(b => $(b).disabled).join(' '), pause: $('pause').getAttribute('aria-label'), next: $('next').classList.contains('unasked') ? 'outline' : 'filled', blinks: $('next').classList.contains('calls'), fast: $('fast').className === 'on', text: $('subtitle').textContent, part: $('part').textContent, where: $('where').textContent, locks: window.locks }; });
   const on = p => p.click('#auto'), at = async p => (await see(p)).at, page = (p, n, timeout = 40000) => p.waitForFunction(n => JSON.parse(localStorage.getItem('beginner-3x3')).at >= n, n, { polling: 20, timeout }).then(() => true, () => false);
   const waits = p => p.waitForFunction(() => document.getElementById('pause').getAttribute('aria-label') === 'Repeat' && !document.getElementById('next').disabled, null, { polling: 20, timeout: 60000 });
   /** To the break of a page that waits without Auto and has a turn: the turn is over, the app rests. */
   const toBreak = async p => { for (let k = 0; k < 40; k++) { const n = await at(p), turned = await p.evaluate(() => window.turns.length); await page(p, n + 1); if (await p.evaluate(t => window.turns.length > t, turned)) break; } const from = await p.evaluate(() => window.turns.length); await p.waitForFunction(n => window.turns.length > n, from, { polling: 10, timeout: 60000 }); await p.waitForTimeout(120); };
   const jobs = [];
-  const job = (name, f) => jobs.push(async () => { try { await f((is, what) => ok(is, `${name}: ${what}`)); } catch (e) { ok(false, `${name}: ${e.message.split('\n')[0]}`); } });
+  const job = (name, f) => new RegExp(process.env.ONLY || '').test(name) && jobs.push(async () => { try { await f((is, what) => ok(is, `${name}: ${what}`)); } catch (e) { ok(false, `${name}: ${e.message.split('\n')[0]}`); } });
 
   // the states, and the buttons in each of them
   for (const voice of [true, false]) job(`the states, voice ${voice ? 'on' : 'off'}`, async ok => {
-    const p = await start({ voice, times: { autoBreak: 4000, autoTurn: 0 } }), is = async (name, want) => { const s = await see(p), wrong = Object.entries(want).filter(([k, v]) => s[k] !== v).map(([k, v]) => `${k} is "${s[k]}", not "${v}"`); ok(!wrong.length, `${name}${wrong.length ? ': ' + wrong.join(', ') : ''}`); if (out) await p.screenshot({ path: path.join(out, `state-${voice ? 'voice' : 'silent'}-${name.replace(/\W+/g, '-')}.png`) }); };
+    const p = await start({ voice, times: { ...SHORT, sentence: 1000, autoBreak: 2500, autoTurn: 0 } }), is = async (name, want) => { const s = await see(p), wrong = Object.entries(want).filter(([k, v]) => s[k] !== v).map(([k, v]) => `${k} is "${s[k]}", not "${v}"`); ok(!wrong.length, `${name}${wrong.length ? ': ' + wrong.join(', ') : ''}`); if (out) await p.screenshot({ path: path.join(out, `state-${voice ? 'voice' : 'silent'}-${name.replace(/\W+/g, '-')}.png`) }); };
     await p.click('#next', { force: true }).catch(() => {}); await p.waitForTimeout(400);
     if (voice) { await waits(p); await p.click('#next'); await p.waitForTimeout(300); }
     await is('regular, it talks', { auto: false, off: voice ? 'next' : '', pause: 'Pause', next: 'filled', locks: 0 });
     await p.click('#pause'); await is('regular, on Pause', { auto: false, off: '', pause: 'Go on', next: 'filled' }); await p.click('#pause');
-    await waits(p); await is('regular, it waits', { auto: false, off: '', pause: 'Repeat', next: 'filled', blinks: true }); const n = await at(p); await p.waitForTimeout(5000); ok(await at(p) === n, 'regular: it waits for Next, as before');
+    await waits(p); await is('regular, it waits', { auto: false, off: '', pause: 'Repeat', next: 'filled', blinks: true }); const n = await at(p); await p.waitForTimeout(3200); ok(await at(p) === n, 'regular: it waits for Next, as before');
     await on(p); ok(await page(p, n + 1, 1000), 'turned on while the page waits: the next page at once'); await p.waitForTimeout(250); await is('Auto, it talks', { auto: true, off: '', pause: 'Pause', next: 'outline', blinks: false, locks: 1 });
     await p.click('#pause'); await p.waitForTimeout(100); await is('Auto, on Pause', { auto: true, off: '', pause: 'Go on', next: 'outline', blinks: false, locks: 0 }); const held = await at(p); await p.waitForTimeout(2500); ok(await at(p) === held, 'Pause holds it'); await p.click('#pause'); await p.waitForTimeout(100); ok((await see(p)).locks === 1, '"Go on": the screen stays on again');
     await toBreak(p); await is('Auto, the break', { auto: true, off: '', pause: 'Pause', next: 'outline', blinks: false, locks: 1 });
-    const b = await at(p); await p.click('#pause'); await p.waitForTimeout(5000); ok(await at(p) === b && (await see(p)).pause === 'Go on', 'Pause holds the break too'); await p.click('#pause'); ok(await page(p, b + 1, 6000), 'and "Go on" goes on');
+    const b = await at(p); await p.click('#pause'); await p.waitForTimeout(3200); ok(await at(p) === b && (await see(p)).pause === 'Go on', 'Pause holds the break too'); await p.click('#pause'); ok(await page(p, b + 1, 6000), 'and "Go on" goes on');
     ok(!p.errors.length, `no errors ${p.errors}`);
   });
   // on and off at other moments
   job('on and off', async ok => {
-    const p = await start({ times: { autoBreak: 5000, autoTurn: 0 } }); await p.click('#pause'); await on(p); await p.waitForTimeout(100); let s = await see(p); ok(s.auto && s.pause === 'Pause' && s.at === 0, 'turned on while it is paused: it goes on, the same page');
+    const p = await start({ times: { ...SHORT, autoBreak: 5000, autoTurn: 0 } }); await p.click('#pause'); await on(p); await p.waitForTimeout(100); let s = await see(p); ok(s.auto && s.pause === 'Pause' && s.at === 0, 'turned on while it is paused: it goes on, the same page');
     await toBreak(p); const n = await at(p); await on(p); await p.waitForTimeout(400); s = await see(p); ok(!s.auto && s.at === n && s.pause === 'Repeat' && s.blinks && !s.locks, 'turned off in the break: it waits for Next, at once');
     await p.click('#next'); await p.waitForTimeout(200); await on(p); await p.waitForTimeout(200); await on(p); const m = await at(p); await waits(p); await p.waitForTimeout(1500); ok(await at(p) >= m && (await see(p)).pause === 'Repeat', 'turned off in the middle: the page plays to its end, then it waits');
     ok(!p.errors.length, `no errors ${p.errors}`);
@@ -54,7 +54,7 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
   });
   // each button, and it stays on
   for (const voice of [true, false]) job(`the buttons in Auto, voice ${voice ? 'on' : 'off'}`, async ok => {
-    const p = await start({ voice, times: { autoBreak: 1500, autoTurn: 0 } }), still = async what => { const s = await see(p); ok(s.auto && s.pause === 'Pause', what); }; await on(p); await page(p, 3);
+    const p = await start({ voice, times: { ...SHORT, autoBreak: 1500, autoTurn: 0 } }), still = async what => { const s = await see(p); ok(s.auto && s.pause === 'Pause', what); }; await on(p); await page(p, 3);
     let n = await at(p); await p.waitForTimeout(200); const before = await p.evaluate(() => window.turns.length); await p.click('#next'); ok(await page(p, n + 1, 8000), 'Next while it talks: the next page'); await still(`Next: Auto stays on, ${await p.evaluate(b => window.turns.length - b, before)} turns were shown`);
     n = await at(p); await p.click('#back'); await p.waitForTimeout(80); ok(await at(p) === n - 1, 'Back: one page back'); await still('Back: Auto stays on'); ok(await page(p, n + 1), 'and it plays on from there');
     await toBreak(p); n = await at(p); await p.click('#next'); ok(await page(p, n + 1, 700), 'Next in the break: the next page at once'); await still('and Auto stays on');

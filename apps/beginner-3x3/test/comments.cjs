@@ -48,7 +48,7 @@ async function shown(p, photos) {
 /** The page's address without the cube. */
 const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
 // Issues whose test is a file of its own; all of these are in qa.py
-const ELSEWHERE = { 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube" };
+const ELSEWHERE = { 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube", 211: 'test/auto.cjs' };
 const TESTS = {
   1: { says: 'say the role of a layer first, then its colour', test: async ({ steps }) => {      // "the first layer, the white one", "the last layer, the yellow one": in both ways, for every start colour, and it is true
     const wrong = [], all = await steps(), missing = [];
