@@ -244,6 +244,7 @@ def page():
   </div>
 </main>
 <script src="../assets/zoom.js" defer></script>
+<script src="../assets/logo.js" defer></script>
 </body>
 </html>
 """
