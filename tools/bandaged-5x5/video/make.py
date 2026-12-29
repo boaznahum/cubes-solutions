@@ -34,6 +34,7 @@ SAID = []                                 # (when, wav file) of every text read 
 sys.argv = sys.argv[:1]
 sys.path.append(os.path.join(HERE, "..", ".."))
 import contact  # noqa: E402
+import logo_on  # noqa: E402
 import figures as G  # noqa: E402  (the guide's own lists of what is grey in each step)
 import model as M  # noqa: E402
 
@@ -447,6 +448,7 @@ def render(sc, move, part):
     for i, ln in enumerate(sc["text"].split("|")):
         centred(d, 653 + 36 * i, ln, F_TEXT)
     contact.on_video(d, W, H, SS, font)
+    logo_on.video(im, SS)
     return im.resize((OW, OH), Image.LANCZOS).tobytes()
 
 
