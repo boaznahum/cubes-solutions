@@ -38,6 +38,8 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 "wait the 3x3 push all to main then make sure 2x2 take it give me live app". 3x3 QA told. Then: "After it but before that my review on live": when the 3x3 is live, give Boaz its link and WAIT for his review. Only after it: open the 2x2 QA (rules/sessions.md), it takes apps/PLAY-MODE.md into the 2x2 app; then give Boaz the live 2x2 link. #212 (speed only with voice off, now All apps): the 3x3 designs it first with a UX expert, with Auto near the speed control; the 2x2 QA takes it with the play mode. Before the 2x2: tell infra the 3x3 is live, it moves the play mode's file into apps/shared/ with the button row (infra waits).
 
+**29 December, 07:30 UTC:** Boaz: the live 3x3 is good. 2x2 QA opened (session_01YRgLpYL41LUCwm6tWg2kxS), infra moves auto.js to shared. When the 2x2 is live: give Boaz its link.
+
 ## Where things stand, 2026-12-28, 22:10 UTC
 
 - **After a clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open.
