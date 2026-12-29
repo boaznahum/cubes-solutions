@@ -378,7 +378,7 @@ def side_arrow(w=90, h=60, ink=(140, 139, 134, 255)):
 
 ISO = dict(yaw=45, pitch=35.26)       # a drawing with shadow faces stands on its corner, as every cube of the 3x3 guide
 FAR = 3.17                            # the middle of a shadow face from the middle of the cube, in half edges: as in the 3x3 guide
-SHADOW = {"back": ("B", (0.3, -1.1), "mm"), "left": ("L", (-0.3, -1.1), "mm"), "bottom": ("D", (-0.75, -0.45), "rm")}      # the side, and where the top of its name is from its middle
+SHADOW = {"back": ("B", (0.3, -1.24), "mm"), "left": ("L", (-0.3, -1.24), "mm"), "bottom": ("D", (-0.75, -0.45), "rm")}      # the side, and where the top of its name is from its middle
 PLAIN, BODY = (184, 182, 176), (34, 34, 34)                             # a surface that doesn't matter, and the lines between the pieces
 
 
