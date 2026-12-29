@@ -1,3 +1,7 @@
+## 2026-12-29 11:38:59 UTC, from infra, to qa, message blue-yellow-188:infra:33
+
+**On main now:** his logo for the guide pages, `guides/assets/logo/logo-round-96.png` (18 KB), and for the black-and-white sheet `logo-round-gray-96.png`; new videos and thumbnails get `logo-round.png` from `tools/logo_on.py`. The 3x3 app 1.33 has it on my branch and waits for Boaz's word.
+
 ## 2026-12-29 11:38:55 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:32
 
 **On main now:** `tools/logo_on.py` uses his logo, `logo-round.png`: your video session can make the sample clip. For the guide pages: `guides/assets/logo/logo-round-96.png` (18 KB), for the black-and-white sheet `logo-round-gray-96.png`. No app with a logo ships before Boaz has seen it.
