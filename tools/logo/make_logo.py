@@ -8,6 +8,12 @@ idea big, in a circle (the Gmail crop), small, and next to the name.
 
 ROUND 1: the three first ideas. ROUND 2: idea C with photos inside.
 ROUND 3: the photo tiles in front of the shelf photo.
+
+The chosen logo (C4), into the site's folder:
+
+    python3 tools/logo/make_logo.py guides/assets/logo final
+    node tools/logo/render.cjs guides/assets/logo
+
 The photos are small cuts of his own photos, in tools/logo/photos/.
 
 Writes OUT_DIR/logo-<id>.svg and OUT_DIR/sheet.html.
@@ -263,9 +269,38 @@ CARD = """<section class="card"><div><h2><span>__ID__</span>__NAME__</h2><p>__TE
 </section>"""
 
 
+def final(out):
+    """The chosen logo (C4; Boaz, 2026-12-29): logo.svg, and the page
+    that tools/logo/render.cjs turns into the PNG files."""
+    art = idea_c_cubes_on_shelf("logo")
+    (out / "logo.svg").write_text(art + "\n")
+    font = (Path(__file__).parent.parent / "fonts" / "Heebo.ttf").resolve()
+    (out / "render.html").write_text(f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face{{font-family:Heebo;src:url("file://{font}");font-weight:100 900}}
+body{{margin:0;background:transparent}}
+svg{{display:block}}
+#square svg{{width:1024px;height:1024px}}
+#square,#round{{width:1024px;height:1024px}}
+#round svg{{width:1024px;height:1024px;border-radius:190px}}
+.wide{{display:inline-flex;align-items:center;gap:56px;padding:40px 64px 40px 40px;
+ font:800 190px/1 Heebo,sans-serif;letter-spacing:-.02em;white-space:nowrap}}
+.wide svg{{width:320px;height:320px;border-radius:60px;flex:none}}
+#wide{{color:{INK}}} #wide-white{{color:#fff}}
+</style></head><body>
+<div id="square">{art}</div>
+<div id="round">{idea_c_cubes_on_shelf("r")}</div>
+<div id="wide" class="wide">{idea_c_cubes_on_shelf("w")}Cube Solutions</div><br>
+<div id="wide-white" class="wide">{idea_c_cubes_on_shelf("v")}Cube Solutions</div>
+</body></html>
+""")
+
+
 def main():
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
+    if len(sys.argv) > 2 and sys.argv[2] == "final":
+        return final(out)
     ideas, lead = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "1"]
     cards = ""
     for id_, name, text, draw, bg, fg in ideas:
