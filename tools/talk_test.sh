@@ -89,6 +89,29 @@ has "silent: the one with no step" "x-app: no step for 100 minutes" "$out"
 hasnt "silent: not a living one" "x-qa" "$out"
 hasnt "silent: not the manager, it has no listener of this kind" "manager" "$out"
 
+# 9. clear requests: asked, ready (to the manager's queue), cleared (out of the queue), and when due again
+mkdir -p "$tmp/seed/tools"; inbox() { git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; git -C "$tmp/seed" show "FETCH_HEAD:$1" 2>/dev/null; }
+listen qa >/dev/null 2>&1; as app bash "$here/role.sh" clear-ask x-qa >/dev/null
+has "clear: the asked session is woken" "Clear request for x-qa" "$(listen qa)"
+has "clear: noted as asked" "state: asked" "$(inbox clear/x-qa.md)"
+echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
+has "clear: the manager is told" "CLEAR REQUEST: x-qa is ready" "$(inbox manager/raw.md)"
+has "clear: with the line for Boaz" "type /clear" "$(inbox manager/raw.md)"
+echo '{"source":"compact"}' | as qa bash "$here/role.sh" who >/dev/null
+has "clear: a compaction is not a clear" "state: ready" "$(inbox clear/x-qa.md)"
+echo '{"source":"clear"}' | as qa bash "$here/role.sh" who >/dev/null
+has "clear: the clear is noted" "state: cleared" "$(inbox clear/x-qa.md)"
+has "clear: the manager takes it out" "CLEARED: x-qa" "$(inbox manager/raw.md)"
+has "clear: checked after done" "YES: x-qa was cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
+echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
+has "clear: not cleared yet is said" "NO: x-qa is not cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
+due=$(cd "$here/sessions-watcher" && python3 -c '
+import due
+s = "working since 2026-01-01 00:00 UTC"; t = 1767225600      # that moment in seconds
+print(due.due(s, {}, t + 7200), due.due(s, {}, t + 7000), due.due(s, {"state": "cleared", "at": t + 3600}, t + 7200),
+      due.due(s, {"state": "ready", "at": t + 60}, t + 90000), due.due(s, {"state": "asked", "at": t + 7200}, t + 9000))')
+has "clear: due after 120 minutes, not while one is open" "120 None None None None" "$due"
+
 # 8. the default is under the hour of the cache
 grep -q 'LISTEN_SECONDS:-3300' "$here/talk.sh" && ok "a listener lasts 55 minutes" || bad "the default is not 55 minutes"
 
