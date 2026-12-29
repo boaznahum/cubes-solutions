@@ -4,13 +4,13 @@ Only after Boaz's yes. Nothing is uploaded by a session. No link to a 3x3 video 
 
 ## Where the files are in Drive
 
-**Everything for YouTube is in `3x3/For YouTube`,** one folder per video, "0 The full video" to "7 Step 6, turn the yellow corners". Each has 7 files: the film, and for English and Hebrew the title, description and tags, the subtitles and the thumbnail.
+**Everything for YouTube is in `3x3/For YouTube`,** one folder per video, "0 The full video" to "7 Step 6, turn the yellow corners". Each has 8 files: the film, the Hebrew voice, and for English and Hebrew the title, description and tags, the subtitles and the thumbnail.
 
 Boaz approved the full video (2026-12-28). Parts 1 to 7 are the same films that the full one is joined from; Boaz has not looked at them one by one.
 
-**Not for YouTube:** all of `3x3/Temp, not for YouTube`. There are the old films with the black cube, the small copies, and the Hebrew voices.
+**Not for YouTube:** all of `3x3/Temp, not for YouTube`. There are the old films with the black cube, the small copies, and the old Hebrew voices with their faults.
 
-**No Hebrew voice yet.** Boaz listened to part 2 and found many faults (2026-12-27). The Hebrew voices go up only when his review is done and the faults are repaired. The English videos don't wait for that: the Hebrew audio is added later to the same video. The Hebrew texts and subtitles can go up now.
+**The Hebrew voices are new** (2026-12-29, by Boaz's order, one take). Boaz has not heard them yet. The first ones had many faults: "שלב אחת" is repaired, the letter F may still sound like "אף". A voice can be replaced later on the same video.
 
 ## The files
 
@@ -37,8 +37,8 @@ Not for YouTube: `..., with the Hebrew voice.mp4`. It is only to listen to, and 
 6. **Languages, add Hebrew:**
    - title and description from `..., Hebrew title, description, tags.txt`. Its tags go to the same field as the English ones: both together fit.
    - subtitles: `..., Hebrew subtitles.ytt`, "With timing". Not an `.srt`: it comes out on the left.
-   - audio: `..., Hebrew voice.m4a`. **Not yet,** see above. It stays in Temp until then
-   - thumbnail: `..., Hebrew thumbnail.png`, after the audio, so later too. Not every channel has this.
+   - audio: `..., Hebrew voice.m4a`
+   - thumbnail: `..., Hebrew thumbnail.png`, after the audio. Not every channel has this.
 7. Look at it on the normal YouTube page, in both languages. The preview in Studio doesn't show the side of the Hebrew subtitles.
 8. **Public**, when all is right.
 
