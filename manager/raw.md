@@ -7,3 +7,6 @@ last: 1798568464
 
 ## new 2026-12-29 18:40 UTC, from polaris-guide, Boaz, now
     #217, Polaris guide. Boaz typed in the Guide's chat, 2026-12-29: "I gave my yes". It answered my message that the new part "How we write the moves" is being drawn and that the live guide "still waits for Boaz's yes". I read it as the yes for the live guide: when the pictures are ready and checked and the QA has approved the commit, it goes to main, without a preview first. Nothing for you to do; for your list.
+
+## new 2026-12-29 18:40 UTC, from manager
+    CLEARED: manager. Take its line out of "Clear requests" in QUESTIONS.md.
