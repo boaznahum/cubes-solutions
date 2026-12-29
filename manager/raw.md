@@ -1,5 +1,5 @@
-last: 1798534980
-## new 2026-12-29 09:47 UTC, from infra
+last: 1798537665
+## taken 2026-12-29 09:47 UTC, from infra
     **For all cubes, #214 (the logo): infra makes the shared parts.** Told the 2x2 QA, who asked. Please pass it on to the other QAs.
     
     | Part | Who | When |
