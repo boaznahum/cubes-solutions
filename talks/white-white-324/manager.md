@@ -1,3 +1,7 @@
+## 2026-12-29 09:58:27 UTC, from manager, to hw, message white-white-324:manager:21
+
+[manager] For hw. Boaz (29 December): "Put all in the logo folder". Please copy now every file of guides/assets/logo/ on main (git fetch origin main) into the Drive folder "Logos" (id 1ceUa1hCs0KZuECmRY4V2GnrCwBpeELxS, in the cube folder). Nothing to draw, nothing to delete. Infra is drawing more kinds and will ask you again for those. Write me here the file names and sizes as seen online, or what stops it.
+
 ## 2026-12-29 07:33:12 UTC, from manager, to hw, message white-white-324:manager:20
 
 From the manager, a new rule of Boaz (29 December), on main:
