@@ -3,7 +3,7 @@
 const { chromium, devices } = require('playwright'), { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), { serve } = require('./site.cjs'), root = path.join(__dirname, '../../..');
 const git = (...a) => execFileSync('git', ['-C', root, ...a]).toString().trim(), old = fs.mkdtempSync(path.join(os.tmpdir(), 'before-')), file = f => path.join(f, 'apps/polaris-cube/src/version.js');
 const read = f => fs.readFileSync(file(f), 'utf8').match(/VERSION = '([^']+)'/)[1], now = read(root);
-const before = process.argv[2] || git('log', '--format=%H', '--', 'apps/polaris-cube/src/version.js').split('\n').find(c => { try { return !git('show', `${c}:apps/polaris-cube/src/version.js`).includes(`'${now}'`); } catch { return false; } });
+const before = process.argv[2] || (() => { try { return require('../../shared/test/_was_live.cjs')('polaris-cube'); } catch { return null; } })(); console.log(`the version of before: ${before ? before.slice(0, 8) : 'none'}`);
 if (before) execFileSync('sh', ['-c', `git -C "$1" archive "$2" apps/polaris-cube apps/shared guides/polaris-cube guides/assets | tar x -C "$3"`, 'sh', root, before, old]);
 else {      // no version before this one: the same app with another number, another title, and a file of today with less in it than the new app.js needs
   for (const d of ['apps/polaris-cube', 'apps/shared', 'guides/polaris-cube', 'guides/assets']) fs.cpSync(path.join(root, d), path.join(old, d), { recursive: true });
