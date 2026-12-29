@@ -1,4 +1,4 @@
-# "Auto", the play mode: the design for all apps (#211)
+# "Auto", the play mode, and the speed: the design for all apps (#211, #212)
 
 Boaz's wish, 2026-12-28: a mode that plays the solution by itself to the end, or until the reader goes back to the regular mode; Pause works in it. **He said yes to this design on 2026-12-29.** It is the same in every app: change nothing here for one app without his word.
 
@@ -6,9 +6,28 @@ Boaz's wish, 2026-12-28: a mode that plays the solution by itself to the end, or
 
 ## In short
 
-- One new switch, **"Auto"**, in Hebrew **"אוטומטי"**, in the bottom corner of the cube's box, across from Slow, Normal, Fast (right in English, left in Hebrew). 64 x 48 points. It covers nothing in any of the five apps, also not on 320 x 568 and 667 x 331.
+- **One small group in the bottom corner of the cube's box** (left in English, right in Hebrew), 64 x 92 points, always there, with the voice and without it. On top the new switch **"Auto"**, in Hebrew **"אוטומטי"**; below it **one speed button**.
+- The group covers nothing, and the cube stays as big as it was. Don't make it higher: on 320 x 568 and 667 x 331 there is room for these two and no more.
 - On: the app goes on without Next, to the solved cube. Off: it is as before.
 - All other buttons stay in their places.
+
+## The speed (#212)
+
+Boaz, 2026-12-29: "speed mode is only when voice is off I think it is a bug", and Auto "belongs near" it. Designed with a UX expert.
+
+- **One button in place of three:** it shows the speed that is chosen, three bars and the word. Each tap is the next one: Slow, Normal, Fast, and Slow again. Hebrew: לאט, רגיל, מהר.
+- **It works with the voice too.** One choice for both, kept for the next visit under the same name as before (`<app>-pace`).
+
+| | Slow | Normal | Fast |
+| --- | --- | --- | --- |
+| The voice (`spoken`) | 0.75 | 1 | 1.25 |
+| Turns, pauses, arrows, the break of Auto, the time to read (`reader`) | 0.6 | 1 | 1.7 |
+
+- The voice changes less than the rest, or it isn't clear any more. Its pitch stays.
+- **A tap in the middle of a sentence** changes it at once; the sentence isn't said again.
+- Never grey, also not at the solved cube, because Repeat works there.
+- For a screen reader: "Speed: Normal"; the group is called "Playing".
+- **Tried and left out:** Auto on top of three speed buttons (covers the cube on small phones); a strip between the cube and the buttons (the cube gets 48 points smaller).
 
 ## The states of the screen
 
@@ -47,7 +66,7 @@ On the very first page "To the start of the step" and "Back" are grey, as before
 
 - After a page that waits for Next without Auto: **1.5 seconds and one more for each turn of the page, at most 6.** So a reader with the cube in hand can nearly keep up.
 - After a page that goes on by itself anyway: its short pause, as before (`nextPage`).
-- **Slow, Normal, Fast changes the break too** (Boaz asked, 2026-12-29), like the reading time, the pauses and the turns. As before, that choice is there only while the voice is off; with the voice the break is as in "Normal".
+- **Slow, Normal, Fast changes the break too** (Boaz asked, 2026-12-29), like the reading time, the pauses and the turns, with the voice and without it.
 
 ## What ends Auto, and what doesn't
 
@@ -58,16 +77,17 @@ On the very first page "To the start of the step" and "Back" are grey, as before
 
 ## How an app uses `auto.js`
 
-The file makes the switch, its words and its looks, the length of the break, and keeps the screen on.
+The file makes the group with both buttons, their words and their looks, the length of the break, and keeps the screen on. **An app takes the whole file and changes nothing in it.**
 
-1. `src/pace.js`: `autoBreak: 1500, autoTurn: 1000, autoLongest: 6000, autoLook: 3000`.
-2. `src/app.js`: `const auto = new Auto({ box, PACE, turned, hold })`. `turned(on)` is the row "the switch is tapped" above; `hold()` is Pause, if something runs.
+1. `src/pace.js`: `autoBreak: 1500, autoTurn: 1000, autoLongest: 6000, autoLook: 3000, spoken: { slow: .75, normal: 1, fast: 1.25 }`. `index.html`: the group is `<div id="pace" data-own></div>` in `#cubebox`; the three old buttons and the looks of `#pace` go away (Polaris has it at the top left: it comes to the corner too).
+2. `src/app.js`: `const auto = new Auto({ box: $('pace'), PACE, turned, hold })`, and after it `const speed = new Speed({ box: $('pace'), turned: to => { keep the choice; quiet(); } })`. `turned(on)` is the row "the switch is tapped" above; `hold()` is Pause, if something runs.
 3. Where the app sets its buttons (`turnOf` in the 3x3): Next isn't grey and doesn't blink in Auto, it gets the class `unasked`; then `auto.show(end, runs)`.
 4. At the end of a page (`go`): `await auto.rest(auto.after(turns), tempo, () => gate, over)`. The page stays "busy" in the break, so Pause, the menu and >> work there as they do while it talks.
-5. `auto.end()` on the last page and where the guiding is stopped (`halt`).
+5. The speed: `tempo()` is `PACE.reader[pace]`, with the voice too; `quiet()` calls `speed.show(pace)` and `Speed.spoken(voice.audio, PACE.spoken[pace])`, and hides nothing any more.
+6. `auto.end()` on the last page and where the guiding is stopped (`halt`).
 
 ## Tests
 
-`apps/beginner-3x3/test/auto.cjs`, on the same branch: every state with its buttons, every button in Auto, the break at three speeds, what ends and what holds it, a whole solution with one tap, small and sideways screens, Hebrew. Copy it; most of it needs only your app's name.
+`apps/beginner-3x3/test/auto.cjs`, on the same branch: every state with its buttons, every button in Auto, the break at three speeds, the speed of the voice and of the turns, a change in the middle of a sentence, what ends and what holds it, a whole solution with one tap, small and sideways screens, Hebrew. Copy it; most of it needs only your app's name.
 
 The trial page that Boaz saw, with its pictures, is made by the tools in `tools/beginner-3x3/app_test/play_mode/`; `places.cjs` there tries the switch in all five apps.
