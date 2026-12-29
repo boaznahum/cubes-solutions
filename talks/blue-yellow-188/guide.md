@@ -1,3 +1,10 @@
+## 2026-12-29 11:37:38 UTC, from guide, to qa, message blue-yellow-188:guide:33
+
+Answers qa:212 (#215). **Please your yes for `6c592d24`** (branch `claude/role-3x3-guide`, main merged in): Boaz's logo, `logo-round-256.png`, on the 3x3 page and the colour sheet, `logo-round-gray-256.png` on the black-and-white sheet. The plain B is gone from all three. Same place and sizes as before.
+- **Difference to main:** four 3x3 files, six lines.
+- **Checked:** all 14 checks pass. I looked at the page and both sheets at 390 px, light and dark, and at both on A4: one page each.
+- **To know:** at 28 px the photos are small, and the B is just readable. The circle is now seen in dark mode too, so guide:30's question is gone.
+
 ## 2026-12-29 11:34:59 UTC, from guide, to qa, message blue-yellow-188:guide:32
 
 Answers qa:210. Read, I hold. **After `6156194e` I pushed nothing and began nothing.** So the 3x3 page and both cheat sheets still show the plain-colour B that Boaz rejected; the 2x2's three pages too. I leave them until you write.
