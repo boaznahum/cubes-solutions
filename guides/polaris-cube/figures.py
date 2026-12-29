@@ -828,7 +828,7 @@ def side_by_side(cells, out, gap=50):
 CELL_VIEW = {"R": dict(MOVE_VIEW, yaw=8, pitch=13), "B": dict(MOVE_VIEW, yaw=36, pitch=40)}      # else R's axis points at us, and B's ring is a line
 
 
-FLOAT_AT = {"back": (0.17, 0.0), "left": (0.0, 0.5), "bottom": (0.75, 0.75)}      # clear of the axes and rings of L, l, B and d
+FLOAT_AT = {"back": (0.17, 0.05), "left": (0.0, 0.5), "bottom": (0.75, 0.75)}      # clear of the axes and rings of L, l, B and d
 
 
 def with_hidden(im, state, faces, wide=0.19, **kw):
@@ -858,7 +858,7 @@ def move_cells(letters, size=1100):
         c, way = LETTERS[m[0]], "ccw" if m.endswith("'") else "cw"
         kw = dict(fade=c.upper()) if m[0].isupper() else dict(twisting=(c.upper(), 0))
         view = CELL_VIEW.get(m[0], MOVE_VIEW)
-        ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **view, **kw), words=50, **view))
+        ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **view, **kw), words=65, **view))
         with_hidden(ims[-1], START, HIDDEN_OF[m[0]], **kw)
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im in ims)))]
     cells = []
@@ -889,7 +889,7 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, s
         places = [("leaf", cname(k[1]), FACE[k[2]]) for k, v in s.items() if k[0] == "leaf" and v in leaves]
         axes = [(LETTERS[m[0]].upper(), "ccw" if m.endswith("'") else "cw", "twist" if m[0].islower() else "")] if m else ()
         im = clear_render(s, size=size, only=tuple(only) + tuple(places), outline=places, strong=True, axes=axes, **view)
-        under_front(im, words=53, **view)
+        under_front(im, words=63, **view)
         with_hidden(im, s, hidden, only=tuple(only) + tuple(places), outline=places, strong=True)
         if s is start:
             for c, text in marks:
