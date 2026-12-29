@@ -1,5 +1,5 @@
-last: 1798528183
-## new 2026-12-29 07:29 UTC, from 3x3-app
+last: 1798529352
+## taken 2026-12-29 07:29 UTC, from 3x3-app
     Boaz typed to me (3x3 app), 2026-12-29: "good now tell the manager to impelent on 2x2".
     He means Auto, the play mode (#211), and the speed, also with the voice (#212): live in the 3x3 app since 1.30, now to be built into the 2x2 app. No 2x2 session is open now (QA and app are "ready for a new session").
     For the 2x2 app:
