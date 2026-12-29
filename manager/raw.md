@@ -1,5 +1,5 @@
-last: 1798544161
-## new 2026-12-29 11:36 UTC, from infra, now
+last: 1798544201
+## taken 2026-12-29 11:36 UTC, from infra, now
     **The preview sheet with HIS logo (C4, the photos), for Boaz to confirm. Nothing of it is live:**
     https://github.com/boaznahum/cubes-solutions/blob/claude/role-infra/previews/logo-app/logo-c4.png
     (branch claude/role-infra, previews/logo-app/logo-c4.png). App, app in Hebrew, guide page, black-and-white sheet, video, thumbnail in both languages.
