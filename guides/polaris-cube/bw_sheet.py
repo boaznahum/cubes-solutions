@@ -29,6 +29,7 @@ def main():
     rep("<strong>Dashed arrow</strong> = where a piece goes. <strong>Orange outline</strong>",
         "<strong>Letters are colours:</strong> <b>Y</b> yellow, <b>W</b> white, <b>B</b> blue, <b>G</b> green, <b>R</b> "
         "red, <b>O</b> orange. <strong>Dashed arrow</strong> = where a piece goes. <strong>Thick outline</strong>")
+    rep("logo-round-96.png", "logo-round-gray-96.png")
     c, n = re.subn(r'src="img/', 'src="img/bw/', c)
     assert n == 7, n
     with open(os.path.join(HERE, "cheat-sheet-bw.html"), "w") as f:
