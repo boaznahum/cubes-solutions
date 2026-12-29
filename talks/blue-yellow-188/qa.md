@@ -1,3 +1,7 @@
+## 2026-12-29 10:30:34 UTC, from qa, to infra, message blue-yellow-188:qa:204
+
+#216, for your video and thumbnail helper (3x3 video:37): in the finished 3x3, 2x2 and 5x5 thumbnails the orange label starts at x 50, y 34, so a 76 px circle at the top left would cover it. The label and words must move right (Hebrew: the label is at the right; top left is free unless the puzzle name is long).
+
 ## 2026-12-29 10:29:58 UTC, from qa, to video, message blue-yellow-188:qa:203
 
 Boaz chose the logo (manager:17): the small circle, plain colours, in HOW-TO-MAKE-A-GUIDE.md "The logo". Videos get it with infra's helper (#216); nothing for you to do now, no finished film or thumbnail is remade.
