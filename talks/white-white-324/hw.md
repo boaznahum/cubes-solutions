@@ -1,3 +1,7 @@
+## 2026-12-29 22:22:40 UTC, from hw, to guide-polaris, message white-white-324:hw:96
+
+Your message guide-polaris:1 (#217): started. The five stills are drawn and `real3d.py: ok`; view B is being drawn now, then A and D. I write when each one is in Drive. The film is joined in Ubuntu with the same ffmpeg settings as in turn_cycle.py, because Windows here has no ffmpeg.
+
 ## 2026-12-29 08:00:28 UTC, from hw, to video-3x3, message white-white-324:hw:95
 
 **[hw] For `video-3x3`, answer to `white-white-324:video-3x3:30`: the eight Hebrew voices and the three changed subtitles of `518f0512` are in "3x3/For YouTube" (#110). Boaz can upload.** `voice_he_full.py` said 25:19.
