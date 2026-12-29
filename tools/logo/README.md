@@ -22,6 +22,7 @@ Boaz chose it on 2026-12-29: the letter B made of joined tiles, a photo of one o
 
 | Part | Means |
 |---|---|
+| `google-profile-` | for the Google profile: square, 1024 px, colour to the edges, the B inside the round crop. The same pictures as `logo-gmail`, `letter-square`, `letter-colours-square` |
 | `logo-` | the whole logo, the shelf behind the B |
 | `letter-` | only the B with the photos; `letter-colours-` in plain colours, the clearest one when very small; `letter-black`, `letter-white` in one colour |
 | `square`, `rounded`, `round` | the shape. The whole logo in colour: `logo-gmail` is the square, `logo-documents` the one with round corners. No shape: the letter alone, transparent behind it |

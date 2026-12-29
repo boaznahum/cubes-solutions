@@ -25,6 +25,7 @@ FONT = (HERE.parent / "fonts" / "Heebo.ttf").resolve()
 EDGE = 12                                            # of the B that stands alone: the dark line round its tiles needs room
 SHAPES = {"square": "0", "rounded": "190px", "round": "50%"}
 NAME = "Cube Solutions"
+PROFILE = {"google-profile-logo": "logo-gmail", "google-profile-letter": "letter-square", "google-profile-letter-colours": "letter-colours-square"}      # the same pictures, under a name that says what they are for
 
 
 def tiles(kind, key):
@@ -95,11 +96,16 @@ def draw(out):
         im = Image.open((out if name in kinds() else HOME) / f"{name}.png").convert("RGBA")
         im.thumbnail((256, 256), Image.LANCZOS)
         im.save(out / f"{name}-256.png", optimize=True)
+    x0, y0, x1, y1 = c_tiles()[0][0], c_tiles()[0][1], c_tiles()[4][0] + c_tiles()[4][2], c_tiles()[0][1] + c_tiles()[0][3]
+    assert max(((x - S / 2) ** 2 + (y - S / 2) ** 2) ** .5 for x in (x0, x1) for y in (y0, y1)) < S / 2 - 20, "the B isn't inside the round crop"
     for name in kinds():
         Image.open(out / f"{name}.png").save(out / f"{name}.png", optimize=True)
+    for name, same in PROFILE.items():
+        (out / f"{name}.png").write_bytes((out if same in kinds() else HOME).joinpath(f"{same}.png").read_bytes())
 
 
 GROUPS = (
+    ("For the Google profile", list(PROFILE), "square, 1024 px, to the edges; beside it as Google shows it, round"),
     ("The whole logo", ["logo-gmail", "logo-documents", "logo-round"], "square · round corners · round"),
     ("The whole logo, gray", ["logo-square-gray", "logo-rounded-gray", "logo-round-gray"], "for black-and-white printing"),
     ("Only the letter B", ["letter-square", "letter-rounded", "letter-round", "letter"], "the last one has nothing behind it"),
@@ -113,21 +119,21 @@ GROUPS = (
 
 def sheet(out):
     """All of them on one picture; the small one beside each is shown as small as on a phone, 36 px."""
-    def pic(name, h, small=False):
+    def pic(name, h, more=""):
         im = Image.open((out if (out / f"{name}.png").exists() else HOME) / f"{name}.png").convert("RGBA")
         im.thumbnail((2 * h * 6, 2 * h), Image.LANCZOS)
         f = io.BytesIO()
         im.save(f, "PNG")
-        return f'<img src="data:image/png;base64,{base64.b64encode(f.getvalue()).decode()}" style="height:{h}px">'
+        return f'<img src="data:image/png;base64,{base64.b64encode(f.getvalue()).decode()}" style="height:{h}px{more}">'
     body = ""
     for title, names, note in GROUPS:
         wide = "wide" in names[0]
-        cards = "".join(f'<div class="card{" dark" if "white" in n else ""}{" w" if wide else ""}"><div class="pics">{pic(n, 62 if wide else 150)}{"" if wide else pic(n, 36)}</div><p>{n}.png</p></div>' for n in names)
+        cards = "".join(f'<div class="card{" dark" if "white" in n else ""}{" w" if wide else ""}"><div class="pics">{pic(n, 62 if wide else 150)}{"" if wide else pic(n, 72, ";border-radius:50%") if n in PROFILE else pic(n, 36)}</div><p>{n}.png</p></div>' for n in names)
         body += f'<h2>{title} <small>{note}</small></h2><div class="row">{cards}</div>'
     shoot(f"""<!DOCTYPE html><meta charset="utf-8"><style>@font-face{{font-family:Heebo;src:url("file://{FONT}");font-weight:100 900}}
 body{{margin:0;font:400 15px/1.3 Heebo,sans-serif;color:#222}} #s{{width:1180px;padding:26px;background:#ececea}} h1{{margin:0 0 4px;font-size:30px}} h2{{margin:22px 0 8px;font-size:20px}} small{{font-weight:400;color:#666;font-size:15px}}
 .row{{display:flex;flex-wrap:wrap;gap:12px}} .card{{background:#fff;border-radius:10px;padding:14px 14px 8px;width:250px}} .card.w{{width:538px}} .dark{{background:#24252b;color:#eee}} .pics{{display:flex;align-items:flex-end;gap:14px;height:150px}} .w .pics{{height:62px}} p{{margin:8px 0 0;overflow-wrap:anywhere}}</style>
-<div id="s" data-file="all-logos.png"><h1>All logos</h1>Big, and beside it as small as in an app on a phone. Every one but those with the name is there twice: 1024 px, and "-256" at the end of its name for 256 px.{body}</div>""", out, 2)
+<div id="s" data-file="all-logos.png"><h1>All logos</h1>Big, and beside it as small as in an app on a phone. All but the profile ones and those with the name are there twice: 1024 px, and "-256" at the end of its name for 256 px.{body}</div>""", out, 2)
 
 
 if __name__ == "__main__":
