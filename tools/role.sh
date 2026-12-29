@@ -118,7 +118,7 @@ case $1 in
 list) list "$2" ;;
 silent)      # a listener wakes its session at least every 55 minutes, so an older last step means that nobody listens
   for i in $(ids); do
-    load "$i"; [[ $(field state) == working* ]] || continue
+    load "$i"; [[ $(field state) == working* && $i != manager ]] || continue      # the manager has no role listener (wake.sh)
     at=$(git show "$ref:runs/$i.md" 2>/dev/null | sed -n 's/^last: //p'); [ -n "$at" ] || continue
     age=$((($(date +%s) - at) / 60)); [ "$age" -lt 75 ] || echo "$i: no step for $age minutes (session_$(field session))"
   done; exit 0 ;;

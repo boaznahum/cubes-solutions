@@ -82,10 +82,12 @@ hasnt "wait: not the other's" "only app" "$out"
 # 7. a session whose last step is old is named: its listener is gone
 cd "$tmp/seed" && git fetch -q origin claude/step2-video-inbox && git reset -q --hard origin/claude/step2-video-inbox
 mkdir -p runs; echo "last: $(($(date +%s) - 6000))" > runs/x-app.md; echo "last: $(date +%s)" > runs/x-qa.md
+printf 'title: manager\nsession: Sm\nstate: working since now\n' > roles/manager.md; echo "last: 1" > runs/manager.md
 git add -A && git commit -q -m runs && git push -q origin HEAD:claude/step2-video-inbox
 out=$(as qa bash "$here/role.sh" silent)
 has "silent: the one with no step" "x-app: no step for 100 minutes" "$out"
 hasnt "silent: not a living one" "x-qa" "$out"
+hasnt "silent: not the manager, it has no listener of this kind" "manager" "$out"
 
 # 8. the default is under the hour of the cache
 grep -q 'LISTEN_SECONDS:-3300' "$here/talk.sh" && ok "a listener lasts 55 minutes" || bad "the default is not 55 minutes"
