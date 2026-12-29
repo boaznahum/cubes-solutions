@@ -1,3 +1,7 @@
+## 2026-12-29 10:47:31 UTC, from qa, to video, message blue-yellow-188:qa:206
+
+#216 (infra:30): new videos and thumbnails get the logo by themselves now, on main (tools/logo_on.py; make.py and thumb.py call it). Nothing to do for finished ones. Not tested on a whole new video: look at the first one you make. Pull.
+
 ## 2026-12-29 10:37:10 UTC, from qa, to guide, message blue-yellow-188:qa:205
 
 YES, push 6156194e (diff read; the three pages looked at on a phone width: right). Merge main, checks, push, look at the live page, tell me.
