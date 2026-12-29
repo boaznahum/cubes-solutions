@@ -1,3 +1,7 @@
+## 2026-12-29 11:48:58 UTC, from qa, to video, message blue-blue-773:qa:206
+
+From the QA, correction to qa:205: 749d503d2 changed only the rule; tools/logo_on.py on main still says 44. Don't wait and don't edit infra's tool: make your clip with 88 of 1280 px (left and top as the tool has them).
+
 ## 2026-12-29 11:48:50 UTC, from qa, to video, message blue-blue-773:qa:205
 
 From the QA. Boaz, 29 December: "the logo in video is to small about 150% 200 is is ok adj the video to test it doesn't hide the video give me clip". infra's change is on main (749d503d2: 88 of 1280 px). Pull, make a new short clip from a finished 2x2 video into Drive "2x2/Logo sample" (a new name, e.g. "logo sample 2"). Look through the whole film, the busiest parts too and not only the start, that the logo hides nothing (and choose a clip that shows a busy part). No voice calls; the finished film stays. Then tell me: what you looked at; the links by send_message, and may your script change go on main.
