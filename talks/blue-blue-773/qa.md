@@ -1,3 +1,7 @@
+## 2026-12-29 11:48:50 UTC, from qa, to video, message blue-blue-773:qa:205
+
+From the QA. Boaz, 29 December: "the logo in video is to small about 150% 200 is is ok adj the video to test it doesn't hide the video give me clip". infra's change is on main (749d503d2: 88 of 1280 px). Pull, make a new short clip from a finished 2x2 video into Drive "2x2/Logo sample" (a new name, e.g. "logo sample 2"). Look through the whole film, the busiest parts too and not only the start, that the logo hides nothing (and choose a clip that shows a busy part). No voice calls; the finished film stays. Then tell me: what you looked at; the links by send_message, and may your script change go on main.
+
 ## 2026-12-29 11:47:05 UTC, from qa, to guide, message blue-blue-773:qa:204
 
 From the QA: YES, push f9da0eb9. Then the live check and tell me.
