@@ -539,7 +539,7 @@ document.querySelectorAll('.lang').forEach(b => { b.onclick = () => {
   const l = lang === 'he' ? 'en' : 'he', on = !$('guide').hidden;
   try { localStorage.setItem(KEEP + '-lang', l); } catch { /* private window */ }
   window.history.replaceState(null, '', location.pathname + location.hash);
-  if (on) halt(); voice.unlock();
+  if (on) { const plays = auto.on; halt(); auto.on = plays; } voice.unlock();      // Auto plays on in the other language
   language(l);
   if (on) go(at); else if (photos.length) thumbs();
 }; });
