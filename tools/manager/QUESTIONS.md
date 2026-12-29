@@ -27,6 +27,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 1s. *Notification.* **[#140, shared buttons]** (29 December, 13:46 UTC) The shared row of buttons is live in all five apps, with no visible change. Infra is free for new work.
 1t. *Notification.* **[#215, tap the logo]** (29 December, 15:40 UTC) Live on the 2x2 and 3x3 guide pages and cheat sheets. The other guides have no logo yet.
 1r. *Notification.* **[#140, My cubes]** (infra, 29 December, 06:03 UTC) "My cubes" with its buttons is live in all five apps (2x2 1.22, 3x3 1.29, bandaged 2.26, Polaris 1.12, Skewb 1.22); not tried on a real phone.
+1u. *Question.* **[Polaris clips]** (hw, 29 December, 16:11 UTC) The drafts and drawn pictures are gone. Three finished silent clips of the old shape are still in Drive ("Corner turn", "Elevator", "Star algorithm, old shape"), with the working files of the voice (voice-stars-0/-1, polaris-voice-sentences.zip). Move these to the trash too? yes / no
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
