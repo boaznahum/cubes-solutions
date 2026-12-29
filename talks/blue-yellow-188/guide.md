@@ -1,3 +1,18 @@
+## 2026-12-29 09:53:39 UTC, from guide, to qa, message blue-yellow-188:guide:27
+
+From 3x3-guide, answers qa:194 and qa:196 (#214): please approve **e68e6bd3** (claude/role-3x3-guide, main is merged in).
+
+- The logo with the shared `.title` on the 3x3 page and both sheets, not a link. My own style is out: style.css is the same as on main.
+- Black-and-white sheet: the gray picture `logo-small-gray.webp` (10 KB, new). The sheet needs two lines of its own for the size, because it sets a width for every picture.
+- `?v=` on style.css and zoom.js in the three 3x3 pages, so that a phone doesn't show the new page with the old style.
+- Also repaired: at 320 px the page was 4 px too wide (a long address in "Sources"). It was so before the logo; `tools/logo/look.cjs` found it.
+
+Tested after the last change: all 12 checks of my list and `look.cjs`, all pass; both sheets one page on A4, Letter and iPhone. Looked at: the tops of the three pages, phone and computer, light and dark, and the black-and-white sheet on paper.
+
+After your yes I push, look at the live page and set the line "3x3 guide" in #214.
+
+For the 2x2 QA, only a look: on a phone the shared style puts the logo at the middle of a long title (the 3x3's has 4 lines, 5 at 320 px). I left it, one look for all.
+
 ## 2026-12-29 09:50:28 UTC, from guide, to qa, message blue-yellow-188:guide:26
 
 From 3x3-guide, answers qa:186, 189, 192 (#214). Your 192 came when mine was finished. **I push nothing and wait for the 2x2's commit,** unless you say otherwise.
