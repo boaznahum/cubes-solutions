@@ -3,7 +3,7 @@
 [The issues](https://github.com/boaznahum/cubes-solutions/issues), for every cube, guide, app and video. No list anywhere else.
 
 - **Topic:** the title starts with it, "3x3 app: ...", "3x3 guide: ...", and the issue has a label with the same name, with a hyphen: `3x3-app`. **Labels have no spaces and no colon** (Boaz, 2026-12-26: the GitHub app can't search for a name in quotes). If Boaz leaves one out, add it. A new topic gets a new label.
-- **Status:** every open issue has exactly one of the status labels of this table, always, only an "All apps" issue may have more (Boaz, 2026-12-25: "#21 has no status"). A GitHub Action (`.github/workflows/issue-status.yml`) gives a new one `todo` and takes that off when it gets another status. Whoever makes an issue looks that it is there.
+- **Status:** every open issue has exactly one of the status labels of this table, always, only an "All apps" issue may have more (Boaz, 2026-12-25: "#21 has no status"). Whoever makes an issue gives it `todo`, and takes that off when it gets another status (no GitHub Action does it any more).
 
 | On GitHub | Means |
 |---|---|
@@ -29,8 +29,8 @@
   5. **A new app:** each open wish gets a line and its label. A closed one stays closed: the new app has it from its first version, and its QA tests it. Something is missing there: an issue of its own, for that app.
   6. **Found again later in one app:** open the same issue again, only for that app: its label comes back, its line is unticked and names the version. The others stay ticked. The QA adds a test for it.
 - **Priority** (Boaz, 2026-12-25): the label `urgent` comes before everything else, no label is normal, `later` only when nothing else is left. The same priority: the lowest number first. Boaz sets it; suggest one, but don't change his. Look at the labels again before you start the next issue.
-- **GitHub's checks run only for `main`** (Boaz, 2026-12-27: "I get hundreds of messages, stop them"): each failed run mails Boaz. A workflow with `push` always has `branches: [main]`. On your own branch run the tests yourself, before the push to `main`.
-- **After every push to `main` the QA looks at GitHub's result** (Boaz, 2026-12-27: "yes add the rule for all QAs"): `bash tools/checks.sh`, about 5 minutes later, for the pushes of its whole team. Failed: the QA has it repaired at once, before anything new, and tells the manager only if it can't. Boaz doesn't read GitHub's mails. Before a QA is closed: the last result is good. No QA open for that cube: the manager looks.
+- **No GitHub Actions** (Boaz, 2026-12-29: "Stop all GitHub actions for this repo"): the workflows in `.github/workflows/` start by hand only; don't add `push`, `schedule` or `issues` to one. Run the tests yourself before the push to `main`. Only the publishing of the site (GitHub Pages) still runs.
+- **After every push to `main` the QA looks that the site was published:** `bash tools/checks.sh`, about 5 minutes later.
 - **Commits:** write `#7` in the message, for each issue that the commit is about. Never "Fixes #7", "Closes #7" or "Resolves #7": on `main` they close the issue.
 - **When the fix is on the site:** look at the live page, take `working` off, put `live-check` on, and write one short comment: what changed, and where to look.
 - **"Sync issues"** (Boaz, to any session on any cube): read all issues of your topic, with their comments, and **analyze** each one: what he means, is it still so on the site, what causes it, what you suggest, how big it is, does it touch another issue. Add a topic, a status or a label that is missing. Answer with a short table, in the order of priority: number, what, status, live or not, your suggestion. Then ask what is not clear. To analyze is not yet to fix.
