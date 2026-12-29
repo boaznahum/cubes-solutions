@@ -34,11 +34,15 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
-## Order of Boaz, 29 December (play mode, #211)
+## Now, 29 December, 07:40 UTC (newer than the part below)
 
-"wait the 3x3 push all to main then make sure 2x2 take it give me live app". 3x3 QA told. Then: "After it but before that my review on live": when the 3x3 is live, give Boaz its link and WAIT for his review. Only after it: open the 2x2 QA (rules/sessions.md), it takes apps/PLAY-MODE.md into the 2x2 app; then give Boaz the live 2x2 link. #212 (speed only with voice off, now All apps): the 3x3 designs it first with a UX expert, with Auto near the speed control; the 2x2 QA takes it with the play mode. Before the 2x2: tell infra the 3x3 is live, it moves the play mode's file into apps/shared/ with the button row (infra waits).
-
-**29 December, 07:30 UTC:** Boaz: the live 3x3 is good. 2x2 QA opened (session_01YRgLpYL41LUCwm6tWg2kxS), infra moves auto.js to shared. When the 2x2 is live: give Boaz its link.
+- **Play mode #211 and speed with the voice on #212:** live and good in the 3x3 (1.30, both ticked). Boaz: "good now tell the manager to impelent on 2x2". Infra moves `auto.js` to `apps/shared/`, then tells the 2x2 QA (opened 07:30, it opened its App; Guide and Video closed). **When the 2x2 reports it live: give Boaz the link at once.** Other cubes: not ordered.
+- **2x2:** #173, #175, #177, #187 closed by Boaz's word, 2x2 ticked on #188 and #196.
+- **New way:** Boaz typed something to any session that concerns me: it comes with `wake.sh add ROLE --boaz` and wakes me at once (tried for real, 25 s). Handle it first. Test: `tools/manager/wake_test.sh`.
+- **Boaz wanted to "change queue logic"** and named only that point, as "1". A second one may come.
+- Boaz set this session to Opus on 29 December: his choice, so a WRONG model report about the manager is no fault.
+- Messages to QAs, infra and hw go through the inbox: `tools/talk.sh send TALK manager TO`.
+- #140: "My cubes" is live in all five; left is the button row, after #211.
 
 ## Where things stand, 2026-12-28, 22:10 UTC
 
