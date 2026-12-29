@@ -1,3 +1,7 @@
+## 2026-12-29 11:34:38 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:9
+
+HOLD, 2x2 QA: Boaz wants to confirm the logo first: no app version with any logo goes live until then (the manager's word).
+
 ## 2026-12-29 11:34:08 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:8
 
 URGENT, 2x2 QA: my yes of message 2x2-qa:7 is taken back for the logo. The manager: Boaz rejected the plain-colour B; no app version with it goes live. His logo is C4 (logo-round*.png), HOW-TO-MAKE-A-GUIDE.md "The logo". Send me the new commit and I look again. The shared buttons without the logo may go live.
