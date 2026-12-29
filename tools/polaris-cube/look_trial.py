@@ -189,6 +189,42 @@ def views(out, more):
     print("wrote", os.path.join(out, "look-views.png"))
 
 
+TURN_VIEWS = [("B", "B: as chosen today", dict(yaw=28, pitch=24)),
+              ("A", "A: as the 3x3 guide", dict(yaw=45, pitch=35.26)),
+              ("C", "C: straight at the front", dict(yaw=8, pitch=18)),
+              ("D", "D: a little from the left", dict(yaw=-25, pitch=22))]
+TURN_STEPS = [("Before", 0), ("A third", -40), ("Two thirds", -80), ("After", -120)]
+
+
+def turn_views(out, more):
+    """The turn of the Right corner, from its start to its end, in several points of view: which one shows it?"""
+    from PIL import Image, ImageDraw, ImageFont
+    v = dict(NEW, **more)
+    R = setup(v)
+    R.build(R.START)
+    lips(R, v)
+    stems(R, v)
+    R.pose = (lambda pose: lambda *a, **k: (pose(*a, **k), lips(R, dict(v, LIP=0))))(R.pose)
+    side, head = 560, 70
+    font = lambda n: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", n)   # noqa: E731
+    im = Image.new("RGB", (len(TURN_STEPS) * side, len(TURN_VIEWS) * (side + head) + 60), (251, 250, 247))
+    d = ImageDraw.Draw(im)
+    for i, (step, _) in enumerate(TURN_STEPS):
+        d.text((i * side + side / 2, 30), step, fill=(110, 108, 104), font=font(32), anchor="mm")
+    for i, (step, angle) in enumerate(TURN_STEPS):
+        R.pose(twist=60, turn=("URF", angle))
+        for j, (key, title, view) in enumerate(TURN_VIEWS):
+            y = 60 + j * (side + head)
+            f = os.path.join(out, f"tv-{key}-{i}.png")
+            if not os.path.exists(f) or "AGAIN" in more:
+                R.render(f, front="F", top="U", px=side, samples=16, scale=4.7, **view)
+            x = Image.open(f)
+            im.paste(x, (i * side, y + head - 10), x)
+            d.text((20, y + 34), title, fill=(60, 60, 60), font=font(36), anchor="lm")
+        im.save(os.path.join(out, "look-turn-views.png"))
+    print("wrote", os.path.join(out, "look-turn-views.png"))
+
+
 def moves_sheet(out):
     from PIL import Image, ImageDraw, ImageFont
     font = lambda n: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", n)   # noqa: E731
@@ -246,6 +282,8 @@ if __name__ == "__main__":
         sheet(out)
     elif which == "views":
         views(out, more)
+    elif which == "turn-views":
+        turn_views(out, more)
     elif which == "moves":
         moves_sheet(out)
     elif which.endswith("-moves"):
