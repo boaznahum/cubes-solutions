@@ -3,15 +3,13 @@
 # makes an ID, he passes a small prompt to the other one, and each writes only in its own file. Never on main.
 #
 #     bash tools/talk.sh start ME OTHER < message.md     # makes the ID, sends the first message, prints the prompt for Boaz to pass on
-#     bash tools/talk.sh send ID ME [TO] < message.md    # writes in your file; TO: only that one is woken, without it all of the talk
+#     bash tools/talk.sh send ID ME < message.md         # writes in your file
 #     bash tools/talk.sh wait ID ME                      # prints what the others wrote since you last read; if nothing, it waits
 #     bash tools/talk.sh read ID ME                      # the last two messages of each one, for a session that forgot the talk
 # Who a session is (its role, talks and memory): tools/role.sh.
 #
 # ME and OTHER: one short word each, "guide", "app". Run wait in the background: it looks every 30 seconds, ends when there is
-# something new for you, the oldest message first (then run it again), and gives up after 55 minutes (exit 1): the cache of a session lasts
-# an hour, so a wake before that is cheap (Boaz, 2026-12-29). It remembers by itself what you have read.
-# Every message has a number, "message ID:ME:N": a reply names it, and the same one is never handled twice.
+# something new, the oldest message first (then run it again), and gives up after 110 minutes (exit 1). It remembers by itself what you have read.
 # The files: talks/ID/ME.md on the branch below, the newest message on top. A copy of this script is there too, so that a session
 # on any branch can take it. TALK_TRAILER (optional): lines for the end of the commit message.
 branch=claude/step2-video-inbox ref=refs/remotes/origin/$branch
@@ -21,15 +19,8 @@ get() {     # two wait lines of one session fetch at the same moment, and one of
   git fetch -q origin "+refs/heads/$branch:$ref"
 }
 
-number() { echo $(($(grep -c '^## 20' <<< "$old") + 1)); }    # of the next message in the file $old; the file only grows
-message() { printf '## %s, from %s%s, message %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" "$me" "${to:+, to $to}" "$talk:$me:$(number)" "$text"; [ -n "$old" ] && printf '\n%s\n' "$old"; }
-send() {    # ID ME [TO], the message in $text
-  talk=$1 me=$2 to=$3
-  put "talks/$1/$2.md" "Talk $1: message from $2" message && echo "message $talk:$me:$(number)"
-}
-
-listening() { [ $((SECONDS - ${started:=$SECONDS})) -lt "${LISTEN_SECONDS:-3300}" ]; }    # 55 minutes; a test sets less
-pause() { sleep "${LISTEN_STEP:-30}"; }
+message() { printf '## %s, from %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" "$me" "$text"; [ -n "$old" ] && printf '\n%s\n' "$old"; }
+send() { me=$2; put "talks/$1/$2.md" "Talk $1: message from $2" message; }    # ID ME, the message in $text
 
 put() {     # FILE, the text of the commit, and the function that prints the new file (the old one is in $old)
   local file=$1 blob script commit
@@ -62,11 +53,7 @@ news() {    # ID ME: prints what the others wrote since the last time; false if 
   local mark was now new; mark=$(git rev-parse --absolute-git-dir)/talk-$1-$2
   was=$(cat "$mark" 2>/dev/null); now=$(git rev-parse "$ref")        # commit by commit: the order in which the messages came
   new=$(git log --reverse --format= -p --no-color -U0 "${was:+$was..}$now" -- "talks/$1" ":(exclude)talks/$1/$2.md" | sed -n '/^+++ /d; s/^+//p')
-  [ -n "$new" ] || return 1
-  echo "$now" > "$mark"
-  new=$(awk -v me="$2" 'BEGIN { keep = 1 }        # a message "to" another one is not for me
-    /^## 20[0-9-]+ [0-9:]+ UTC, from / { keep = 1; if (match($0, /, to [a-z0-9-]+/)) keep = (substr($0, RSTART + 5, RLENGTH - 5) == me) } keep' <<< "$new")
-  [ -n "$new" ] && printf '%s\n' "$new"
+  [ -n "$new" ] && { printf '%s\n' "$new"; echo "$now" > "$mark"; }
 }
 
 [ "${BASH_SOURCE[0]}" = "$0" ] || return 0           # role.sh takes the functions above
@@ -89,16 +76,16 @@ Then run the wait line again in the background, each time, until the work is don
 P
   ;;
 send)
-  [[ $2 =~ $word && $3 =~ $word && ${4:-x} =~ $word ]] || { echo "bash talk.sh send ID ME [TO] < message.md"; exit 2; }
+  [[ $2 =~ $word && $3 =~ $word ]] || { echo "bash talk.sh send ID ME < message.md"; exit 2; }
   text=$(cat); [ -n "$text" ] || { echo "no message"; exit 1; }
   get; git cat-file -e "$ref:talks/$2" 2>/dev/null || { echo "no talk has the ID $2"; exit 1; }
-  send "$2" "$3" "$4"
+  send "$2" "$3"
   ;;
 wait)
   [[ $2 =~ $word && $3 =~ $word ]] || { echo "bash talk.sh wait ID ME"; exit 2; }
   get; git cat-file -e "$ref:talks/$2" 2>/dev/null || { echo "no talk has the ID $2"; exit 1; }
-  while listening; do [ "$3" != hw ] || runs; news "$2" "$3" && exit 0; pause; get; done
-  echo "nothing new: run it again"; exit 1
+  for _ in $(seq 220); do [ "$3" != hw ] || runs; news "$2" "$3" && exit 0; sleep 30; get; done
+  echo "nothing new in 110 minutes: run it again"; exit 1
   ;;
 read)
   [[ $2 =~ $word && ${3:-x} =~ $word ]] || { echo "bash talk.sh read ID ME"; exit 2; }
