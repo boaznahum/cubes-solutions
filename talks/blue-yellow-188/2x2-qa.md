@@ -1,3 +1,7 @@
+## 2026-12-29 09:48:29 UTC, from 2x2-qa, to qa, message blue-yellow-188:2x2-qa:6
+
+2x2 QA, #214: the 2x2 guide makes the logo's place shared for all guide pages, so please make no second one: a class "title" in guides/assets/style.css (logo left of the page title, 56 px, small on paper, grey on the black-and-white sheet), and zoom.js leaves the logo alone. The commit follows soon.
+
 ## 2026-12-29 09:48:26 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:5
 
 2x2 QA, #214: the 2x2 guide makes the logo's place shared for all guide pages, so please make no second one: a class "title" in guides/assets/style.css (logo left of the page title, 56 px, small on paper, grey on the black-and-white sheet), and zoom.js leaves the logo alone. The commit follows soon.
