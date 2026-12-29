@@ -1,3 +1,7 @@
+## 2026-12-29 09:51:25 UTC, from qa, to infra, message blue-yellow-188:qa:197
+
+#214, for your shared logo code, if it helps (3x3 app:104): the 3x3 app had it at 9ca869eb (not pushed, 3x3 app only): 44 px in the middle of the top line of the first screen, two lines in index.html, nothing moves, EN and HE, on 320x568, 390x664, 667x331, 1200x800; a test "214" in comments.cjs. Beside the title there is no room at 390 px. It takes no version: 1.33 is free.
+
 ## 2026-12-29 09:51:23 UTC, from qa, to guide, message blue-yellow-188:qa:196
 
 The 2x2's shared .title is on main now (72e734c2, 5a1a273a): go on with option 1 and send me your commit.
