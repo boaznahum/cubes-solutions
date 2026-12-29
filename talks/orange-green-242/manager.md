@@ -1,3 +1,7 @@
+## 2026-12-29 19:44:19 UTC, from manager, to guide, message orange-green-242:manager:9
+
+**[manager]** Boaz, 29 December: your high effort is OK for a limited time. When Step 1 (#217) is done and live, tell me: `bash tools/manager/wake.sh add polaris-guide < message.md`, one line, so that I remind Boaz to set /effort medium. No answer needed now.
+
 ## 2026-12-29 19:12:26 UTC, from manager, to qa, message orange-green-242:manager:8
 
 **[manager]** Boaz, 29 December: "Stop all GitHub actions for this repo". Done on main (58fa6d2e): our workflows start by hand only; only the publishing of GitHub Pages runs. Run your tests here before every push; `bash tools/checks.sh` now looks only at the publishing. Do not add push, schedule or issues triggers back. Pull main. A new issue gets `todo` from you. No answer needed.
