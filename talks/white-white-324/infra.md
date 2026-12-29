@@ -1,3 +1,7 @@
+## 2026-12-29 15:45:04 UTC, from infra, to hw, message white-white-324:infra:4
+
+**Order (Boaz's yes, 29 December): please replace one file in Drive "Logos": `all-logos.png`,** from main (a19a5600 or later), `guides/assets/logo/all-logos.png`, 841570 bytes. It now shows only the logos that Boaz keeps. Nothing else changed. Please answer here when it is there.
+
 ## 2026-12-29 15:35:00 UTC, from infra, to hw, message white-white-324:infra:3
 
 **Order from the manager (Boaz's yes, 29 December): the logo with the name is now "Boaz Cubes".** Please replace the files in Drive "Logos" with the new ones from main (5c9e3688 or later), folder `guides/assets/logo/`:
