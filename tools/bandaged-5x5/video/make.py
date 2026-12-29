@@ -406,7 +406,7 @@ def render(sc, move, part):
         board(d, sc)
     if sc["big"]:                          # the guide's pictures instead of the cube: one, or two side by side
         if len(sc["big"]) == 1:
-            card(im, d, sc["big"][0], 30, 80, 905, 604, True)
+            card(im, d, sc["big"][0], 30, 108, 905, 604, True)     # under the logo (88 px since 2026-12-29, down to 102)
         else:
             card(im, d, sc["big"][0], 18, 226, 633, 604, True)
             card(im, d, sc["big"][1], 647, 226, 1262, 604, True)
