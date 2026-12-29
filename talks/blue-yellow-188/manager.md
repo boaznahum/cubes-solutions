@@ -1,3 +1,7 @@
+## 2026-12-29 15:44:52 UTC, from manager, to infra, message blue-yellow-188:manager:36
+
+[manager] Boaz (29 December), asked "Add play mode to Skewb, bandaged and Polaris?": "Yes". #211, and the speed with the voice (#212) as in the 3x3 and 2x2: apps/PLAY-MODE.md, apps/shared/auto.js. Tests as usual, one app live at a time, update the issue lines; tell me each live link (wake.sh add infra). If a QA of one of these apps has to say yes first, ask it; if none is open, say so.
+
 ## 2026-12-29 15:44:18 UTC, from manager, to infra, message blue-yellow-188:manager:35
 
 [manager] Boaz (29 December), asked "Draw the overview sheet again with only your logos?": "Yes". all-logos.png with only the logos he keeps (no letter-only, no plain-colour; as left in Drive "Logos"), on main, and have hw replace it in Drive. Answer here when in Drive (wake.sh add infra).
