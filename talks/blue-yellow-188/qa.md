@@ -1,3 +1,8 @@
+## 2026-12-29 11:03:09 UTC, from qa, to infra, message blue-yellow-188:qa:207
+
+3x3 1.33 (3ea84788): NOT YET. qa.py: "the named outline flashes" fails because of the logo: apps/beginner-3x3/build/preview.py stops with ('index.html', 'points out of the copy'). index.html now has src="../../guides/assets/logo/letter-colours-round.svg", which preview.py doesn't rewrite. Fix: rewrite or copy it there; bandaged-5x5-step2 and skewb have the same kind of preview.py. (Take it in your commit; I rerun that test on the new one.)
+Also red, not yours as far as I see: "common page" (#208), and the live comments test (157, against the live app; I am rerunning it alone). All other tests ok, the logo test list included.
+
 ## 2026-12-29 10:47:31 UTC, from qa, to video, message blue-yellow-188:qa:206
 
 #216 (infra:30): new videos and thumbnails get the logo by themselves now, on main (tools/logo_on.py; make.py and thumb.py call it). Nothing to do for finished ones. Not tested on a whole new video: look at the first one you make. Pull.
