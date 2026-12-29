@@ -4,6 +4,7 @@ import { menu } from '../../shared/menu.js';
 import { Voice } from '../../shared/voice.js';
 import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
 import { Bar } from '../../shared/bar.js';
+import { Speed } from '../../shared/auto.js';
 import { about, ready } from './bank.js';
 import { PIECES, solved, step as move } from './cube.js';
 import { Drawing } from './draw.js';
@@ -166,16 +167,16 @@ function roll() {
 roll.run = 0;
 const hand = on => { if (voice.on) return; clearTimeout(letGo); inHand = true; roll.run++; if (!on) letGo = setTimeout(() => { inHand = false; if (busy && !bar.paused) roll(); }, PACE.letGo); };
 for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false], ['wheel', false]]) $('rolled').addEventListener(event, () => hand(on), { passive: true });
-// How fast it goes: the reader's choice, one dial for the text, the pauses and the movements. It is kept for the next visit.
-const tempo = () => (voice.on ? 1 : PACE.reader[pace]);
-voice.speed = () => PACE.reader[pace]; voice.held = () => inHand; voice.time = t => timeFor(T(t));
-document.querySelectorAll('[data-pace]').forEach(b => { b.onclick = () => { pace = b.dataset.pace; write(SPEED, { time: Date.now(), pace }); quiet(); }; });
-function quiet() { drawing.rate = bar.rush ? PACE.fast : tempo(); $('rolled').classList.toggle('off', !voice.on); $('pace').hidden = voice.on; document.querySelectorAll('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pace === pace)); }
+// How fast it goes, with the voice and without it (#212): the reader's choice, one button for the voice, the text, the pauses and the movements. It is kept for the next visit.
+const tempo = () => PACE.reader[pace];
+voice.speed = tempo; voice.held = () => inHand; voice.time = t => timeFor(T(t));
+function quiet() { drawing.rate = bar.rush ? PACE.fast : tempo(); $('rolled').classList.toggle('off', !voice.on); speed.show(pace); Speed.spoken(voice.audio, PACE.spoken[pace]); }
 /** The speaker at the top: off at once, also in the middle of a sentence or while the voice is loading (#8, #21); the step goes on with the text. */
 function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.title = T(voice.on ? 'Turn the voice off' : 'Turn the voice on'); b.setAttribute('aria-label', b.title); quiet(); }
 $('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); bar.show(bar.waits); if (voice.on && !busy) go(at); else roll(); };
 // The buttons under the drawing, Pause and >> too: ../../shared/bar.js
-const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number: i => number(i), go: i => go(i), next, runOn: () => runOn(), hurried: quiet, rushes: () => { through = false; }, goal: i => number(at) || number(i) < 9 }); bar.waits = true;
+const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number: i => number(i), go: i => go(i), next, runOn: () => runOn(), hurried: quiet, rushes: () => { through = false; }, goal: i => number(at) || number(i) < 9, auto: { box: $('pace'), PACE } }), { auto } = bar; bar.waits = true;
+const speed = new Speed({ box: $('pace'), turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); if (through && !bar.rush) drawing.rate = PACE.fast; } });      // below Auto
 // Fast forward: a tap on >>, at any moment, stops the talk and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (parts.js). There the page begins as always (issue 83).
 const runOn = () => go(at + 1, 0, !!steps[at + 1] && !starts(parts, steps, at + 1));
 
@@ -198,6 +199,7 @@ async function go(i, done = 0, fast = false) {
   drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; drawing.close = beside(s); drawing.faces = (done ? s.then : null) || s.faces || [];
   let drawn = done ? s.turn.slice(0, done).reduce(carried, s.marks) : i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.before;       // the outlines that are on the cube now
   drawing.show(cube, drawn);
+  if (bar.looks(i) && !s.end) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const a of acts) {
     if (a.shown !== undefined) { drawing.matters = a.shown; drawing.show(cube, drawn); }
     if (a.marks) {
@@ -217,12 +219,18 @@ async function go(i, done = 0, fast = false) {
   }
   drawing.arrows = []; drawing.faces = s.then || s.faces || []; drawing.show(cube, s.marks); if (s.sequence) heading(s);
   if (bar.rush && !s.end && !s.last) { await bar.gate; if (on()) runOn(); return; }
+  if (s.end || s.last) auto.end();
+  if (auto.on) {
+    await auto.rest(s.wait ? auto.after(s.turn.length) : PACE.nextPage, tempo, () => bar.gate, () => !on() || bar.rush); if (!on()) return;
+    if (bar.rush) return runOn();
+    if (auto.on) return go(at + 1);
+  }
   if (bar.rush) bar.hurry(false); busy = false; bar.says('Repeat'); bar.show(s.wait);
   if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (await bar.left()) { if (on() && !busy) bar.show(true); return; } if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 const hurryUp = () => { if (through) drawing.rate = PACE.fast; };
-function halt() { go.run++; busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; drawing.close = beside(s); drawing.faces = s.then || s.faces || []; drawing.show(s.after, s.marks); bar.says('Repeat'); bar.show(true); }
+function halt() { go.run++; auto.end(); busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; drawing.close = beside(s); drawing.faces = s.then || s.faces || []; drawing.show(s.after, s.marks); bar.says('Repeat'); bar.show(true); }
 /** Next, before the movements of this page are over: the talk ends at once, they are all played, and then the next page comes. A second tap, also while the puzzle turns, goes straight to the next page (Boaz, #183). So with one tap for each page every movement is seen. */
 let through = false;
 function next() {

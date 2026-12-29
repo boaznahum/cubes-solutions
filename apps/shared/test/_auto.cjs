@@ -7,7 +7,7 @@ const APPS = {
   'beginner-3x3': { keep: 'beginner-3x3', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 223, 360: 294, 390: 317, 667: 274, 844: 332, 1200: 450 } },
   'bandaged-5x5-step2': { keep: 'bandaged-step2', cubes: [16, 18], ways: ['learn', 'quick'], one: m => !/[2xyz]/.test(m), size: { 320: 220, 360: 251, 390: 275, 667: 271, 844: 329, 1200: 408 } },
   // its page() is other, and so are its moves; a computer without a graphics card needs a second for a picture, so nothing is drawn where nobody looks
-  'polaris-cube': { keep: 'polaris-guided', cubes: [2, 3], one: m => m.kind === 'turn', page: (site, look) => site.page(look, { at: '', voice: true }), blind: true, size: {} },
+  'polaris-cube': { keep: 'polaris-guided', cubes: [2, 3], one: m => m.kind === 'turn', page: async (site, look) => { const p = await site.page(look, { at: '', voice: true }); p.setDefaultTimeout(150000); return p; }, blind: true, size: { 320: 288, 360: 328, 390: 358, 667: 281, 844: 362, 1200: 608 }, many: 2 },
   skewb: { keep: 'skewb', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 233, 360: 299, 390: 317, 667: 274, 844: 332, 1200: 450 } },
 }, A = { ways: ['beginner', 'advanced'], page: (site, look) => site.page('', look), ...APPS[app] }; if (!A.keep) { console.error(`APP is missing: ${Object.keys(APPS).join(', ')}`); process.exit(2); }
 const { open, ready = async (p, n) => { await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(n).click(); await p.waitForSelector('#guide:not([hidden])'); } } = require(`../../${app}/test/site.cjs`);
@@ -38,7 +38,7 @@ const { open, ready = async (p, n) => { await p.click('#choose'); await p.waitFo
 
   // the states, and the buttons in each of them
   for (const voice of [true, false]) job(`the states, voice ${voice ? 'on' : 'off'}`, async ok => {
-    const p = await start({ voice, times: { ...SHORT, sentence: 1000, autoBreak: 2500, autoTurn: 0 } }), is = async (name, want) => { const s = await see(p), wrong = Object.entries(want).filter(([k, v]) => s[k] !== v).map(([k, v]) => `${k} is "${s[k]}", not "${v}"`); ok(!wrong.length, `${name}${wrong.length ? ': ' + wrong.join(', ') : ''}`); if (out) await p.screenshot({ path: path.join(out, `state-${voice ? 'voice' : 'silent'}-${name.replace(/\W+/g, '-')}.png`) }); };
+    const p = await start({ voice, times: { ...SHORT, sentence: 1000, autoBreak: 2500, autoTurn: 0, nextPage: 2500 }      /* a page that goes on by itself has the same break here: Pause comes in time on a slow computer too */ }), is = async (name, want) => { const s = await see(p), wrong = Object.entries(want).filter(([k, v]) => s[k] !== v).map(([k, v]) => `${k} is "${s[k]}", not "${v}"`); ok(!wrong.length, `${name}${wrong.length ? ': ' + wrong.join(', ') : ''}`); if (out) await p.screenshot({ path: path.join(out, `state-${voice ? 'voice' : 'silent'}-${name.replace(/\W+/g, '-')}.png`) }); };
     await p.click('#next', { force: true }).catch(() => {}); await p.waitForTimeout(400);
     if (voice) { await waits(p); await p.click('#next'); await p.waitForTimeout(300); }
     await is('regular, it talks', { auto: false, off: voice ? 'next' : '', pause: 'Pause', next: 'filled', locks: 0 });
@@ -122,6 +122,6 @@ const { open, ready = async (p, n) => { await p.click('#choose'); await p.waitFo
       return { under, hits, inside: a.l >= 0 && a.r <= innerWidth && a.t >= 0 && a.b <= innerHeight, size: [a.r - a.l, a.b - a.t], cut: [e, f].some(b => b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight), word: e.textContent, each: [e, f].every(b => b.getBoundingClientRect().height >= 44), cube: Math.round(v.width), tap: !!top?.closest('#pace'), wide: document.documentElement.scrollWidth > innerWidth }; });
     ok(!r.under && !r.hits.length && r.inside && r.tap && !r.wide && !r.cut && r.each && r.cube === A.size[width] && r.word === (he ? 'אוטומטי' : 'Auto'), `the group covers nothing, is on the screen, and the cube is as large as before, ${r.cube}${r.under || r.hits.length || !r.inside || !r.tap || r.wide || r.cut ? ': ' + JSON.stringify(r) : ''}`);
   });
-  await Promise.all([1, 2, 3, 4].map(async () => { for (let j; (j = jobs.shift());) await j(); }));
+  await Promise.all([1, 2, 3, 4].slice(0, A.many).map(async () => { for (let j; (j = jobs.shift());) await j(); }));
   await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
