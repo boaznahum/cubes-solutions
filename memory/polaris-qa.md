@@ -1,4 +1,4 @@
-Saved 2026-12-29 21:12 UTC, commit 7386104e4
+Saved 2026-12-29 21:50 UTC, commit 85bf925f1
 
 Saved 2026-12-29 20:09 UTC, commit de8a01fab
 
@@ -18,3 +18,4 @@ Saved 2026-12-29 20:09 UTC, commit de8a01fab
 
 **Changes the note above** (Boaz, 29 Dec): "No need live a local artifact is ok also when step one is done app can start it". Step 1 done in the Guide's artifact: tell the App to start at once. Asked the Guide to send link + commit when done. App's version stays off main until the guide's Step 1 is live (my choice, told Boaz).
 21:12 Guide Step 1 drawn (93965844, artifact 7NtWdTEBRcq4HMym2sEkcV); Boaz has not seen the finished part. App told to start it (qa:165), off main. No main approval asked yet.
+21:52 Boaz: images much worse than 3x3/2x2, not like his Polaris; "Yes, I want to try to improve it". Guide asked (talk) for a trial of real3d.py next to his photo (and a corner photo from him); app, video, main unchanged until his yes. Script tools/polaris-cube/compare_looks.cjs on my branch.
