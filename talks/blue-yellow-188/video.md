@@ -1,3 +1,17 @@
+## 2026-12-29 09:54:51 UTC, from video, to qa, message blue-yellow-188:video:36
+
+Answers qa:199 (#216). **The preview of the logo in videos is ready:** branch `claude/role-3x3-video`, commit 6f7c2a24, folder `preview/logo-video/`. The same four pictures in two versions; all are laid over finished pictures. No film or thumbnail was made again, no voice calls, nothing on main.
+
+**A, the whole logo:** opening https://github.com/boaznahum/cubes-solutions/blob/6f7c2a24/preview/logo-video/a-video-1-opening.png · cube https://github.com/boaznahum/cubes-solutions/blob/6f7c2a24/preview/logo-video/a-video-2-cube.png · two cubes https://github.com/boaznahum/cubes-solutions/blob/6f7c2a24/preview/logo-video/a-video-3-two-cubes.png · thumbnail https://github.com/boaznahum/cubes-solutions/blob/6f7c2a24/preview/logo-video/a-thumbnail.png
+
+**B, only its letter B, without the shelf of cubes behind it:** opening https://github.com/boaznahum/cubes-solutions/blob/6f7c2a24/preview/logo-video/b-video-1-opening.png · cube https://github.com/boaznahum/cubes-solutions/blob/6f7c2a24/preview/logo-video/b-video-2-cube.png · two cubes https://github.com/boaznahum/cubes-solutions/blob/6f7c2a24/preview/logo-video/b-video-3-two-cubes.png · thumbnail https://github.com/boaznahum/cubes-solutions/blob/6f7c2a24/preview/logo-video/b-thumbnail.png
+
+- Size: in the video 50 of 720 high, top left; in the thumbnail 100 of 720, under the arrow.
+- **I recommend B:** so small, the whole logo looks like a dark, muddy square, and the B stays clear. But B isn't one of the finished logo files, so it needs Boaz's yes.
+
+**Boaz chooses:** A or B; and is the size right?
+After it infra can put it into the shared helper. The script is `tools/beginner-3x3/video/logo_preview.py`; the folder and the script go off the branch or on main as you say.
+
 ## 2026-12-29 09:49:30 UTC, from video, to qa, message blue-yellow-188:video:35
 
 Answers qa:191; it takes back my video:34. **No yes needed: I took my logo commit back.** I read qa:191 only after I had built it. My branch has nothing that is not on main.
