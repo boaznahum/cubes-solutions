@@ -825,6 +825,9 @@ def side_by_side(cells, out, gap=50):
     print("wrote", out, sheet.size)
 
 
+CELL_VIEW = {"R": dict(MOVE_VIEW, yaw=8, pitch=13), "B": dict(MOVE_VIEW, yaw=36, pitch=40)}      # else R's axis points at us, and B's ring is a line
+
+
 def move_cells(letters, size=1100):
     """One drawing for each letter: what the move takes along in full colour, the rest pale, and an arrow for the way."""
     from PIL import Image, ImageDraw
@@ -833,7 +836,8 @@ def move_cells(letters, size=1100):
     for m in letters:
         c, way = LETTERS[m[0]], "ccw" if m.endswith("'") else "cw"
         kw = dict(fade=c.upper()) if m[0].isupper() else dict(twisting=(c.upper(), 0))
-        ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **MOVE_VIEW, **kw), words=50, **MOVE_VIEW))
+        view = CELL_VIEW.get(m[0], MOVE_VIEW)
+        ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **view, **kw), words=50, **view))
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im in ims)))]
     cells = []
     for m, im in zip(letters, ims):
