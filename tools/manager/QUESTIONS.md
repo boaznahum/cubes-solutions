@@ -44,8 +44,6 @@ Nothing.
 
 ## Pending
 
-**[#213, app version on the pages]** (29 December) In the two lists, the version: A, a line of its own (advised), or B, beside the title, where the page jumps on some screens? Picture sent in the chat. After the answer infra builds it: https://github.com/boaznahum/cubes-solutions/issues/213
-
 **[#214, the logo's text]** (29 December) Is the name beside the logo "Cube Solutions"? Until you say, the logo is used without a name.
 
 **[#214, the videos already made]** (29 December) The finished videos and thumbnails, also the 3x3 ones waiting for your upload, have no logo. Make them again with it, or only new ones get it? (My advice: only new ones; upload these as they are.)
@@ -106,6 +104,8 @@ Answered: (3x3 Hebrew voices, 29 December: "so please prepare a hebrew voice, pu
 Answered: (the logo's place, 29 December: "No I want it in all three at a  צנוע place top left and make it circle not a rectangle". To infra, preview with photos and plain colours; which of the two is still open.)
 
 Answered: (the circle logo, 29 December: "Beautiful please apply"; taken as 2, plain colours, the advised one, and Boaz told. To infra and the 2x2 and 3x3 QAs. Finished videos: not remade.)
+
+Answered: (#213, 29 December: "A". To infra to build; tell Boaz when live.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
