@@ -1,11 +1,10 @@
-Saved 2026-12-28 22:07 UTC, commit c3114cfe
+Saved 2026-12-29 16:39 UTC, commit 6b717039d
 
-**Shut down by the order "shut down the tree", 2026-12-28 about 22:07 UTC.** Team (app, guide, video) reported READY, was archived and freed. Open them again only when there is work (skill manager, part C). Background at start: `bash tools/role.sh listen` only. No scheduled tasks.
+**Ready for /clear, 2026-12-29 about 16:40 UTC.** Team open and stays (app, guide, video). Background: `bash tools/role.sh listen` only. No scheduled tasks. Nothing of mine is uncommitted or missing on main.
 
-**Done:** 3x3 app 1.27 (#209 number and trash on photos, #210) live, main 301933d5; GitHub "Beginner 3x3 app" green. My review did not finish `apps/beginner-3x3/test/comments.cjs` (stopped by the order; the app's own run had passed).
+**Live:** 3x3 app 1.33 (Boaz's photo logo top left, shared button row in apps/shared/bar.js; its faults and wishes go to infra). Guide page and both cheat sheets: the logo, a tap shows it big (0a213728). GitHub checks all green at 16:40.
+**Hebrew voices** of all 8 videos are in Drive "3x3/For YouTube" (one take, nobody has listened; F may sound like "אף"). Upload is Boaz's.
+**Logo:** only `logo-round*` (the photos), never the plain-colour or letter-only B (Boaz rejected it). Finished videos and thumbnails are NOT remade (Boaz: "Yes only new").
 
-**Next, in no hurry:** run comments.cjs once on main; `tools/app-live-look.cjs` not run by me for 1.27 (app saw version and note in English and Hebrew); no real phone test.
-
-**#207** (hung voice clip, infra): I gave GREEN for dc215432; infra pushes after 1.27 and takes the next version number.
-
-**Waits for Boaz:** publish the full film ("3x3/For YouTube/0 The full video"); parts 1-7 good?; Hebrew voices (no hurry); #209, #134 and the guide's live-check issues. Nothing on YouTube. #134: never bring it up.
+**Open, not mine to push:** guide:37, `tools/logo/look.cjs` times out on guides with the logo (the 2x2's tool; passed to 2x2-qa, qa:223).
+**Waits for Boaz:** YouTube upload; live-check issues (3x3-live); #134 (don't bring it up). Not tried: a real iPhone (Auto, screen stays on, slow/fast voice).
