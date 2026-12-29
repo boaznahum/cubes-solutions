@@ -7,6 +7,7 @@
 #     bash tools/role.sh listen                       # waits for a message in any of my talks: in the background, again and again
 #     bash tools/role.sh listen me                    # the same, but only a message that names me ends it (for the manager: hw's talk is full of others)
 #     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
+#     bash tools/role.sh silent                       # working sessions with no step for 75 minutes: their listener may be gone
 #     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
 #     bash tools/role.sh free ID                      # for the manager, when that session is closed: the role waits for a new one
@@ -96,7 +97,7 @@ show() {    # ID: all that a session of this role must know
   echo "- Read these rules, and no others unless your work needs them: $read."
   case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
   echo "- FIRST check your model and effort (get_session): $m, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
-  for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } < message.md"; done
+  for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
   [ "$job" = manager ] || echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
   case $job in
     manager) echo "- Tell Boaz in two lines that you are here and what waits for them."
@@ -115,6 +116,12 @@ show() {    # ID: all that a session of this role must know
 get 2>/dev/null
 case $1 in
 list) list "$2" ;;
+silent)      # a listener wakes its session at least every 55 minutes, so an older last step means that nobody listens
+  for i in $(ids); do
+    load "$i"; [[ $(field state) == working* ]] || continue
+    at=$(git show "$ref:runs/$i.md" 2>/dev/null | sed -n 's/^last: //p'); [ -n "$at" ] || continue
+    age=$((($(date +%s) - at) / 60)); [ "$age" -lt 75 ] || echo "$i: no step for $age minutes (session_$(field session))"
+  done; exit 0 ;;
 got) id=$(mine) && [ -n "$id" ] || exit 1      # a shut-down: "I got the message", without waking the watcher
   line() { echo "at: $(date +%s)"; }; put "got/$id.md" "$id: got the shut-down" line; exit ;;
 who) id=$(mine) && [ -n "$id" ] && load "$id" && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; due "$id"; }; exit 0 ;;
@@ -145,16 +152,16 @@ take|be)
   ;;
 listen)
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
-  for _ in $(seq 220); do
+  while listening; do
     stamp "$id"; beat "$id"; load "$id"    # model, effort and last step: the manager's watcher reads them
     some=
     for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue
       [ "$2" != me ] || grep -qiE "\`${t##*:}\`|for (the )?${t##*:}\\b" <<< "$out" || { echo "(not for me, in ${t%%:*}: $(grep -c '^## ' <<< "$out") message(s))"; continue; }
       printf '%s\n' "$out"; some=1; done
     [ -n "$some" ] && exit 0
-    sleep 30; get
+    pause; get
   done
-  echo "nothing new in 110 minutes: run it again"; exit 1 ;;
+  echo "nothing new: run it again"; exit 1 ;;
 save|down)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
   keep "$id"; stamp "$id"; load "$id"
