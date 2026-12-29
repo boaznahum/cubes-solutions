@@ -54,6 +54,7 @@ One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/R
 | Browser tab | stays `guides/assets/favicon.svg` (the photos blur so small) |
 
 - On a page or in an app, never the 1024 px file (it is 1.2 MB).
+- **On a page and a cheat sheet: left of the title,** in place of the bare `<h1>`: `<div class="title"><img class="logo" src="../assets/logo/logo-small.webp" width="56" height="56" alt=""><h1>...</h1></div>`. `style.css` does the rest, 7 mm on paper (the small copy is sharp there). On a black-and-white sheet it is gray: `tools/2x2/bw_sheet.py`, `.logo`.
 - A finished video is made again only after Boaz's yes.
 
 ## 2. The story
