@@ -20,12 +20,6 @@ Answered: take it out here, pass the answer on, say how many are left.
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
-1h. *Notification.* **[#140]** (28 December, 20:55 UTC) The shared drawing is live in all five apps. Next: #207, a voice clip that hangs.
-1g. *Notification.* **[Public address]** (28 December, 20:46 UTC) Live: the list of apps and each app's "About" have the new address (2x2 1.18, 3x3 1.25, Skewb 1.19, bandaged 2.23, Polaris 1.8): https://boaznahum.github.io/cubes-solutions/apps/ . Published YouTube descriptions are yours to change.
-1j. *Notification.* **[2x2 Hebrew voice]** (2x2 QA, 28 December, 21:40 UTC) The voices are made, spoken on your own order before the price was told (the QA: probably free, at most about $1.50). They go to Drive "2x2/For YouTube".
-1k. *Notification.* **[3x3 decisions]** (3x3 QA, 28 December, 22:10 UTC) All 3x3 tasks are given out. Decided without you: the video session moves film parts 1-7 to "3x3/For YouTube" if its own check is good (nothing goes to YouTube); #195 stays for later; #134 untouched; for the Hebrew videos you get the list and the cost first.
-1l. *Notification.* **[#211, play mode]** (28 December) Opened: https://github.com/boaznahum/cubes-solutions/issues/211 . The 3x3 App designs it with a UX expert; nothing is built before your yes.
-1m. *Notification.* **[3x3 videos]** (3x3 QA, 22:14 UTC) Film parts 1-7 passed the video's check (not listened to) and move to "3x3/For YouTube"; nothing on YouTube. In parts 4 and 5 the arrows are still pink, left as is.
 1n. *Notification.* **[Weekly limit]** (28 December, 22:20 UTC) The sessions show a warning on the 7-day limit; it resets about 1 January, 19:00 UTC.
 1p. *Notification.* **[3x3 all tasks done]** (3x3 QA, 28 December, 23:09 UTC) Guide, app and video have nothing in work, all on main. Left for you: #211's choices, the Hebrew voices yes, the film upload, the live issues, the #134 photos. The team is idle and can be closed.
 1q. *Notification.* **[#207, hung voice clip]** (infra, 29 December, 00:34 UTC) Live in all five apps. Infra goes on with #140 ("My cubes" shared by the apps).
@@ -122,6 +116,10 @@ Answered: (answer "2x2 done for today" shown to Boaz, 29 December.)
 Answered: (answer "Google voice key" shown to Boaz, 29 December.)
 
 Answered: (answer "Polaris under construction" shown to Boaz, 29 December.)
+
+Answered: (notifications "#140 shared drawing", "Public address", "2x2 Hebrew voice" shown to Boaz, 29 December.)
+
+Answered: (the pictures with "Boaz Cubes", 29 December: "Yes". Notifications "3x3 decisions", "#211", "3x3 videos" shown.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
