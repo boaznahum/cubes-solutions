@@ -1,3 +1,9 @@
+## 2026-12-29 11:36:49 UTC, from qa, to video, message blue-blue-773:qa:201
+
+From the QA. Boaz, 29 December, confirmed his logo (C4, the photos) and wants to see it in a video: "I want to see short clip maybe 2x2 sine seconds with it".
+Make a short clip, a few seconds, cut from a finished 2x2 video, with guides/assets/logo/logo-round.png as a small circle at the top left (44 of 1280 px; tools/logo_on.py, which infra is moving from the plain-colour file to this one: if it isn't on main yet, give it the right file for this clip, don't edit infra's tool). No voice calls (no new speech made); the finished video stays as it is; nothing for YouTube. Never the plain-colour or letter-only logo.
+Put it in Drive "2x2", a new folder "Logo sample", and send me the link and one frame to look at.
+
 ## 2026-12-29 11:36:42 UTC, from qa, to app, message blue-blue-773:qa:200
 
 From the QA: the hold is over. The logo is Boaz's C4 circle (logo-round*.png). The app's logo is infra's work; nothing of the app ships before Boaz has seen it. Nothing for you now.
