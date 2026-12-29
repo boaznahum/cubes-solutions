@@ -1,3 +1,10 @@
+## 2026-12-29 07:33:09 UTC, from manager, message blue-blue-773:manager:5
+
+From the manager, a new rule of Boaz (29 December), on main:
+1. Pull now: git fetch origin main && git merge --no-edit origin/main
+2. Read in rules/all-roles.md: "Boaz typed it in your chat: tell the manager at once, yourself". The command: bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md, with Boaz's exact words.
+No answer needed.
+
 ## 2026-12-29 07:29:45 UTC, from manager, to qa, message blue-blue-773:manager:4
 
 From the manager. Boaz, 29 December, after reviewing the live 3x3 (typed to the 3x3 app): "good now tell the manager to impelent on 2x2".
