@@ -5,8 +5,9 @@
 #
 #     bash tools/manager/wake.sh add YOUR-ROLE < message.md   # every session and watcher, in place of send_message
 #     bash tools/manager/wake.sh add YOUR-ROLE --now < message.md   # handle at once, T doesn't count (a shut-down's steps)
+#     bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md  # Boaz typed it in your chat, his words in it: at once too
 #     bash tools/manager/wake.sh wait      # the manager, in the background (timeout 7200000): runs watch.sh; ends when
-#                                          # something waits AND T has passed since the manager's last wake, or for --now
+#                                          # something waits AND T has passed since the manager's last wake, or for --now, --boaz
 #     bash tools/manager/wake.sh take      # the manager, first at every wake, also when Boaz writes: prints all that waits
 #     bash tools/manager/wake.sh done      # the manager, after the round: removes what it took
 #     bash tools/manager/wake.sh show      # the background queue as it is
@@ -29,13 +30,14 @@ now_is() { get; old=$(git show "$ref:$file" 2>/dev/null); }
 case $1 in
 add)
   from=$2; [[ $from =~ ^[a-z0-9-]+$ ]] || { echo "bash tools/manager/wake.sh add YOUR-ROLE < message.md"; exit 2; }
-  [ "$3" = --now ] && from="$from, now"
+  at="at its next wake (at most $(period) minutes)"
+  case $3 in "") ;; --now) from="$from, now" at="within a minute" ;; --boaz) from="$from, Boaz, now" at="within a minute" ;; *) echo "unknown: $3 (--now or --boaz)" >&2; exit 2 ;; esac
   block=$(sed 's/^/    /'); [ -n "${block// /}" ] || { echo "no message"; exit 1; }
   added() {
     echo "last: $(last "$old")"; [ -z "$(body "$old")" ] || printf '%s\n\n' "$(body "$old")"
     [[ "$old"$'\n\n' == *"from $from"$'\n'"$block"$'\n\n'* ]] || printf '## new %s, from %s\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$from" "$block"
   }
-  save "background queue: from $from" added && echo "in the manager's background queue; it reads it at its next wake (at most $(period) minutes)" ;;
+  save "background queue: from $from" added && echo "in the manager's background queue; it reads it $at" ;;
 take)
   now=$(date +%s)
   taken() { echo "last: $now"; body "$old" | sed 's/^## new /## taken /'; }
@@ -58,5 +60,5 @@ wait)
   done
   echo "nothing to wake you for: run bash tools/manager/wake.sh wait again"; exit 1 ;;
 show) now_is; echo "T: $(period) minutes"; echo "${old:-empty}" ;;
-*) sed -n '2,14p' "$0"; exit 2 ;;
+*) sed -n '2,15p' "$0"; exit 2 ;;
 esac

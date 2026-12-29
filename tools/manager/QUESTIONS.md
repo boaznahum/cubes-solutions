@@ -36,9 +36,11 @@ Answered: take it out here, pass the answer on, say how many are left.
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
+Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the manager to impelent on 2x2": 3x3 ticked on #211, #212; 2x2 QA opened.)
+
 ## Blocks others
 
-**[Review the live 3x3, play mode]** (29 December, 07:09 UTC) 3x3 app 1.30 is live, with "Auto" and one speed button (also with the voice on) under the cube (#211, #212): https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/ . Not tried: a real iPhone, and the voice at the slow and fast speeds by ear. "good", or what is wrong. Blocks: 2x2 app (it takes the play mode after your review).
+Nothing.
 
 ## Pending
 
