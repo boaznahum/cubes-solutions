@@ -192,7 +192,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
          turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), strong=False):
     """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
     axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", or "half" for the half click into the
-    turning position. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
+    turning position; "cw" and "ccw" also have a thin dashed arrow straight out of the corner, the axis. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
     state = state or R.START
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -261,6 +261,22 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             d.line(pts + pts[:2], fill=WHITE + (255,), width=round(8 * u), joint="curve")
         else:
             d.polygon(pts, fill=ink + (255,))
+    def axis_line(p, seen):                                  # straight out of the corner, at right angles to the way round
+        k = p / math.sqrt(3)                                 # (Boaz, 2026-12-29, #217): thin, dark, dashed; outward also for '
+        (x, y), (tx, ty) = project(k * 1.72), project(k * (1.72 + min(1.3, 0.5 / seen)))
+        n = math.hypot(tx - x, ty - y)
+        ux, uy = (tx - x) / n, (ty - y) / n
+        h, w, line = 30 * u, 13 * u, 7 * u
+        ex, ey = tx - ux * h, ty - uy * h
+        tri = [(tx, ty), (ex - uy * w, ey + ux * w), (ex + uy * w, ey - ux * w)]
+        d.line([(x, y), (ex, ey)], fill=WHITE + (255,), width=round(line + 8 * u))
+        d.line(tri + tri[:2], fill=WHITE + (255,), width=round(8 * u), joint="curve")
+        count = max(1, round((n - h) / (24 * u)))
+        for i in range(count):
+            a, b = (n - h) * i / count, (n - h) * (i + 0.6) / count
+            d.line([(x + ux * a, y + uy * a), (x + ux * b, y + uy * b)], fill=BLACK + (255,), width=round(line))
+        d.polygon(tri, fill=BLACK + (255,))
+
     for ax in axes:                                          # which way it goes: a round arrow about the corner's axis,
         p, ink = np.array(corner(ax[0]), float), axis_ink(ax)    # on the reader's side
         k = p / math.sqrt(3)
@@ -279,6 +295,8 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             arc = [q - p * (out - ON_CORNER) for q in arc]
             if abs(cam[2] @ k) >= 0.2:                       # a bent one is shorter: its tip stays off the leaves
                 arc = arc[2:-9]
+        if ax[1] != "half":
+            axis_line(p, max(0.05, math.sqrt(max(0, 1 - (cam[2] @ k) ** 2))))
         head(arc[-1], arc[-4], 9, ink, True)
         stroke(arc, width, ink)
         head(arc[-1], arc[-4], 9, ink, False)
