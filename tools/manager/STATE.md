@@ -38,12 +38,13 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 - **After a clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open.
 - **The tree was shut down and begun again** (Boaz, in the SessionsWatcher's chat, 22:00 UTC: "kill all", later "Keep infra open", "now start only 3x3"). Open: SessionsWatcher, manager, Cube infra, the 3x3 (QA, Guide, App, Video, all new), hw. **Don't open 2x2, Polaris or another cube until Boaz says.**
-- **Infra:** #207 (hung voice clip) not live: bandaged 5x5 tests again, then the push of all five apps; it reports through the queue.
+- **Infra:** #207 is live in all five apps (29 December); it goes on with #140.
 - **2x2, closed:** films published on YouTube by Boaz, app 1.20. Open for Boaz's word: #173, #175, #177, #187, and its lines of #188, #196. Left for its next QA: `voice_stops.cjs` into `qa.py` once #207 is on main.
 - **3x3, the order** (Boaz, through the SessionsWatcher, 22:09 UTC): "all 3x3 tasks must be finsihed, stop only on crirtcal questions, decide and keep to ask me". Passed to the 3x3 QA; its decisions and questions go in the queue.
 - **3x3:** app 1.28 on main; the full English GAN film is ready to publish (task in the queue); parts 1 to 7 wait for a word.
 - **For the next Skewb QA** (from the 3x3 QA): `tools/line-breaks.js skewb` fails at 320 px, a table of the guide page; it was so before 28 December. No issue yet.
 - **#211** (play mode, all apps): design only, by the 3x3 App through its QA.
+- **For the next bandaged QA** also: red on main (not from #207): menu.cjs ("to page 4"), the Hebrew page (cube 4), second_tap.cjs (250 ms limit, too tight here).
 - **For the next bandaged QA:** 2.24, voice off, phone sideways 667x331, the last button is cut off at the right; #75 test red (a fault of app or test, not known); no test for #209.
 - **#208, #211** are not on the page of HOW-TO-MAKE-AN-APP.md; no test for Polaris #208, #209, skewb #209.
 - **#140** is live. **When the bandaged video team opens again:** `youtube.py` makes no text for step 2 (`part3-step2` stops in `make.py`, "outlined") and hides the error.
