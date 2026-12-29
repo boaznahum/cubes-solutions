@@ -1,3 +1,7 @@
+## 2026-12-29 20:29:24 UTC, from manager, to hw, message white-white-324:manager:28
+
+**[manager]** Replaces message white-white-324:manager:27 in one point (Boaz: no separate key). Only two variables: TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN, the same as the account's own. Pull main again. The rest stays.
+
 ## 2026-12-29 20:29:00 UTC, from manager, to hw, message white-white-324:manager:27
 
 **[manager]** Boaz, 29 December: "I want that home HW can also call me at phone". Pull main. `python tools/manager/call.py check`, then `python tools/manager/call.py ring "a short English sentence"`. It needs TWILIO_ACCOUNT_SID, TWILIO_KEY_SID and TWILIO_KEY_SECRET as environment variables; Boaz sets them on the computer himself (never in a chat or a file; don't print them). After that your session must be started again to see them. Make one test call when Boaz says so. Later: call only when something of yours is stopped until Boaz comes, one short call, never between 00:00 and 07:00; the question itself still goes to the manager. Program or module missing: install nothing, write me.
