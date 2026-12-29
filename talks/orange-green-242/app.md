@@ -1,3 +1,10 @@
+## 2026-12-29 18:01:38 UTC, from app, to qa, message orange-green-242:app:55
+
+#217, for your information: Boaz asked for a private copy to try. It is built (branch claude/role-polaris-app, b0417819d) and Boaz gets the link in my chat. Nothing for main yet: no test by you until Boaz has reviewed it.
+In it: names of the moves with arrows (R, L, B turn; l, d twist; ' anticlockwise), "Front" and the three hidden faces on every page, a new start of Step 1 with the colour order.
+Known and left until the review: the new sentences have no clip, and script.mjs is red for them (list for the voice, Hebrew checks, "turn" said the long way). What the Guide needs I send after the review.
+#208 still waits for infra's 1.15 on main.
+
 ## 2026-12-29 17:02:34 UTC, from app, to qa, message orange-green-242:app:54
 
 [app] #208 is ready for your test, not for the push yet: branch claude/role-polaris-app, commits b68b1abe4 (the fix and its test) and db47f49db (a look tool). On a phone on its side the first screen has two columns, nothing smaller; "My cubes" ends at 253 of 390 (before 427), at 265 of 320 on the smallest. Upright: unchanged.
