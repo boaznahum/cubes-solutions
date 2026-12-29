@@ -677,10 +677,9 @@ def under_front(im, front, top, yaw, pitch, zoom, words=28):
     return im
 
 
-def step3_pictures():
-    """img/s3-corners.webp, s3-elevator.webp and s3-short.webp, all in one hold: source corner l, target corner d, the front
-    star between them, turning corner B. From the model's own LETTER_LEAVES."""
-    from model import START, run, spelled, corner, AXIS, DRF
+def step3_corners():
+    """img/s3-corners.webp: the hold of Step 3 and its three corners."""
+    from model import START, corner
     global Z
     corners = ("ULF", "DRF", "URB")
     Z = 2
@@ -692,6 +691,13 @@ def step3_pictures():
     Z = 1
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "s3-corners.webp"), quality=88)
     print("wrote s3-corners.webp")
+
+
+def step3_pictures():
+    """img/s3-elevator.webp and s3-short.webp, all in one hold: source corner l, target corner d, the front
+    star between them, turning corner B. From the model's own LETTER_LEAVES."""
+    from model import START, run, spelled, corner, AXIS, DRF
+    corners = ("ULF", "DRF", "URB")
     leaf = START[("leaf", DRF, AXIS["R"])]
     marks = [("ULF", "l"), ("URB", "B"), ("DRF", "d")]
     before = run(spelled("B l B'"))                                    # so the leaf waits in the front star's gap
@@ -732,6 +738,7 @@ def step3_goal():
 
 # ---- The letters (#217): how the page writes the moves -------------------------
 VIEW = dict(front="F", top="U", yaw=28, pitch=24, zoom=0.23)            # the hold of every picture of a move
+MOVE_VIEW = dict(VIEW, zoom=0.178)                                      # further away: room for the axis and the ring of a move
 HIDDEN = dict(left=True, below=True)                                    # all three hidden faces float
 
 
@@ -769,11 +776,11 @@ def notation_hold():
     """img/n-hold.webp: the front in the turning position, only the front star in colour; img/n-corners.webp: the four
     corners that have a letter."""
     from model import START
-    im = under_front(clear_render(START, size=1650, only=("star F",), **VIEW), words=64, **VIEW)
+    im = under_front(clear_render(START, size=1400, only=("star F",), **VIEW), words=52, **VIEW)
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "n-hold.webp"), quality=88)
-    im = under_front(clear_render(START, size=1650, only=("ULF", "URF", "URB", "DRF"), **VIEW), words=64, **VIEW)
+    im = under_front(clear_render(START, size=1400, only=("ULF", "URF", "URB", "DRF"), **VIEW), words=52, **VIEW)
     for c, text in (("ULF", "L l"), ("URF", "R"), ("URB", "B"), ("DRF", "d")):
-        on_corner(im, c, text, 62)
+        on_corner(im, c, text, 53)
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "n-corners.webp"), quality=88)
     print("wrote n-hold.webp, n-corners.webp")
 
@@ -818,7 +825,7 @@ def side_by_side(cells, out, gap=50):
     print("wrote", out, sheet.size)
 
 
-def move_cells(letters, size=860):
+def move_cells(letters, size=1100):
     """One drawing for each letter: what the move takes along in full colour, the rest pale, and an arrow for the way."""
     from PIL import Image, ImageDraw
     from model import START, LETTERS
@@ -826,7 +833,7 @@ def move_cells(letters, size=860):
     for m in letters:
         c, way = LETTERS[m[0]], "ccw" if m.endswith("'") else "cw"
         kw = dict(fade=c.upper()) if m[0].isupper() else dict(twisting=(c.upper(), 0))
-        ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **VIEW, **kw), words=50, **VIEW))
+        ims.append(under_front(clear_render(START, size=size, axes=[(c.upper(), way, "")], **MOVE_VIEW, **kw), words=50, **MOVE_VIEW))
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for im in ims)))]
     cells = []
     for m, im in zip(letters, ims):
@@ -846,7 +853,7 @@ def notation_moves():
         side_by_side(move_cells(letters), out)
 
 
-def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=840):
+def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080):
     """The puzzle before each move of `letters`, with the arrow of that move, and once after the last. leaves: these pieces
     in colour with an outline; marks: [(corner, text)] on the first drawing."""
     from PIL import Image, ImageDraw
@@ -854,12 +861,12 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, s
     moves, cells, s = letters.split(), [], start
     for m in moves + [None]:
         places = [("leaf", cname(k[1]), FACE[k[2]]) for k, v in s.items() if k[0] == "leaf" and v in leaves]
-        axes = [(LETTERS[m[0]].upper(), "ccw" if m.endswith("'") else "cw", "")] if m else ()
-        im = clear_render(s, size=size, only=tuple(only) + tuple(places), outline=places, strong=True, axes=axes, **VIEW)
-        under_front(im, words=53, **VIEW)
+        axes = [(LETTERS[m[0]].upper(), "ccw" if m.endswith("'") else "cw", "twist" if m[0].islower() else "")] if m else ()
+        im = clear_render(s, size=size, only=tuple(only) + tuple(places), outline=places, strong=True, axes=axes, **MOVE_VIEW)
+        under_front(im, words=53, **MOVE_VIEW)
         if s is start:
             for c, text in marks:
-                on_corner(im, c, text, 34)
+                on_corner(im, c, text, 34, view=MOVE_VIEW)
         cells.append((f"{len(cells) + 1}: {m}" if m else last, im))
         s = run(spelled(m), s) if m else s
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for _, im in cells)))]
@@ -892,7 +899,7 @@ def step1_moves():
     for m, back, frm, out in (("R'", "R", "ULF", "s1-in-left.webp"), ("R", "R'", "URB", "s1-in-back.webp")):
         before = run(spelled(back), done)
         assert piece_at(before, corner(frm)) == home and run(spelled(m), before) == done
-        ims = [under_front(clear_render(s, size=700, only=("DLF", c), axes=axes, **VIEW), words=56, **VIEW)
+        ims = [under_front(clear_render(s, size=900, only=("DLF", c), axes=axes, **MOVE_VIEW), words=56, **MOVE_VIEW)
                for s, c, axes in ((before, frm, [("URF", "ccw" if m.endswith("'") else "cw", "")]), (done, "DRF", ()))]
         row([im.crop(im.getchannel("A").getbbox()) for im in ims], out, (m,), words=80)
 

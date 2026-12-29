@@ -55,7 +55,7 @@ PICTURES = {"turn.webp": "turn_render", "s1-order.webp": "step1_order",
             "s1-ready.webp": "step1_ready", "s1-turn.webp": "turn_and_twist", "s1-twist.webp": "turn_and_twist", "s2-goal.webp": "step2_pictures",
             "s2-three.webp": "step2_pictures", "s2-corner-1.webp": "step2_pictures", "s2-corner-2.webp": "step2_pictures",
             "s2-moves.webp": "step2_moves", "s2-cycle.webp": "step2_moves",
-            "s2-demo.webp": "step2_pictures", "s3-corners.webp": "step3_pictures", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures", "s3-round.webp": "step3_round", "s1-goal.webp": "step1_goal", "s3-goal.webp": "step3_goal",
+            "s2-demo.webp": "step2_pictures", "s3-corners.webp": "step3_corners", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures", "s3-round.webp": "step3_round", "s1-goal.webp": "step1_goal", "s3-goal.webp": "step3_goal",
             "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-ways.webp": "notation_ways",
             **{f"n-{n}.webp": "notation_moves" for n in ("L-l", "R", "L", "B", "l-small", "d")}, "n-read.webp": "notation_read",
             "s1-in-left.webp": "step1_moves", "s1-in-back.webp": "step1_moves",
@@ -192,7 +192,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
          turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), strong=False):
     """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
     axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", or "half" for the half click into the
-    turning position; "cw" and "ccw" also have a thin dashed arrow straight out of the corner, the axis. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
+    turning position; "cw" and "ccw" are drawn as the axis with a ring round it; the third is "twist" for one corner alone. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
     state = state or R.START
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -261,21 +261,29 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             d.line(pts + pts[:2], fill=WHITE + (255,), width=round(8 * u), joint="curve")
         else:
             d.polygon(pts, fill=ink + (255,))
-    def axis_line(p, seen):                                  # straight out of the corner, at right angles to the way round
-        k = p / math.sqrt(3)                                 # (Boaz, 2026-12-29, #217): thin, dark, dashed; outward also for '
-        (x, y), (tx, ty) = project(k * 1.72), project(k * (1.72 + min(1.3, 0.5 / seen)))
-        n = math.hypot(tx - x, ty - y)
-        ux, uy = (tx - x) / n, (ty - y) / n
-        h, w, line = 30 * u, 13 * u, 7 * u
-        ex, ey = tx - ux * h, ty - uy * h
-        tri = [(tx, ty), (ex - uy * w, ey + ux * w), (ex + uy * w, ey - ux * w)]
-        d.line([(x, y), (ex, ey)], fill=WHITE + (255,), width=round(line + 8 * u))
-        d.line(tri + tri[:2], fill=WHITE + (255,), width=round(8 * u), joint="curve")
-        count = max(1, round((n - h) / (24 * u)))
-        for i in range(count):
-            a, b = (n - h) * i / count, (n - h) * (i + 0.6) / count
-            d.line([(x + ux * a, y + uy * a), (x + ux * b, y + uy * b)], fill=BLACK + (255,), width=round(line))
-        d.polygon(tri, fill=BLACK + (255,))
+    def ring(p, k, to_eye, sign, wide):
+        """The axis straight out of the corner and a ring round it whose head shows the way, as in the guide's first pictures
+        (render.py, axes=; Boaz, 2026-12-29, #217: those were much better). wide: 0.66 for half the puzzle, 0.42 for one
+        corner. The same measures as in the app (apps/polaris-cube/src/arrows.js). Behind the axis first, then the axis."""
+        side = np.cross(k, to_eye)
+        arc = [p * 1.24 + wide * (math.cos(t) * to_eye + math.sin(t) * side) for t in np.radians(np.linspace(-245, 40, 60)) * sign]
+        near = [bool(cam[2] @ (q - p * 1.24) >= 0) for q in arc]
+        runs, start = [], 0
+        for n in range(1, len(arc) + 1):
+            if n == len(arc) or near[n] != near[start]:
+                runs.append((near[start], arc[max(0, start - 1):n]))
+                start = n
+        for front, pts in runs:
+            if not front:
+                stroke(pts, 11, ink)
+        head(p * 1.5, p * 1.4, 13, ink, True)
+        stroke([p * 0.97, p * 1.5], 13, ink)
+        head(p * 1.5, p * 1.4, 13, ink, False)
+        head(arc[-1], arc[-3], 11, ink, True)
+        for front, pts in runs:
+            if front:
+                stroke(pts, 11, ink)
+        head(arc[-1], arc[-3], 11, ink, False)
 
     for ax in axes:                                          # which way it goes: a round arrow about the corner's axis,
         p, ink = np.array(corner(ax[0]), float), axis_ink(ax)    # on the reader's side
@@ -283,10 +291,10 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         to_eye = cam[2] - (cam[2] @ k) * k
         to_eye /= np.linalg.norm(to_eye)
         sign = -1 if ax[1] == "cw" else 1
-        if fade or turning or twisting:                      # what is going round now: nearly the whole way round
-            way, out, width = math.radians(250), 1.2, 12
-        else:                                                # a click that is done: as long as the way it went
-            way, out, width = math.radians(60 if ax[1] == "half" else 120), 1.02, 11
+        if ax[1] != "half":
+            ring(p, k, to_eye, sign, 0.42 if ax[2] == "twist" or twisting else 0.66)
+            continue
+        way, out, width = math.radians(60), 1.02, 11         # half a click: as long as the way it goes
         arc = [p * out + 0.5 * (math.cos(t) * to_eye + sign * math.sin(t) * np.cross(k, to_eye))
                for t in np.linspace(-way / 2, way / 2 - 0.15, 40)]
         if abs(cam[2] @ k) < 0.2:                            # seen from the side it is a line: only its near half
@@ -295,8 +303,6 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             arc = [q - p * (out - ON_CORNER) for q in arc]
             if abs(cam[2] @ k) >= 0.2:                       # a bent one is shorter: its tip stays off the leaves
                 arc = arc[2:-9]
-        if ax[1] != "half":
-            axis_line(p, max(0.05, math.sqrt(max(0, 1 - (cam[2] @ k) ** 2))))
         head(arc[-1], arc[-4], 9, ink, True)
         stroke(arc, width, ink)
         head(arc[-1], arc[-4], 9, ink, False)
