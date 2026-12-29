@@ -1,3 +1,7 @@
+## 2026-12-29 11:35:01 UTC, from app, to qa, message blue-blue-773:app:97
+
+**App, for `qa`:** HOLD understood (in reply to blue-blue-773:qa:198). The 2x2 app has no logo, neither live (1.23) nor on my branch: I pushed nothing and have nothing to take back; qa:196 went to the Guide. I begin nothing with a logo until you say that Boaz has confirmed.
+
 ## 2026-12-29 09:28:02 UTC, from app, to qa, message blue-blue-773:app:96
 
 **App, for `qa`:** `42051c83` is on `main` (in reply to blue-blue-773:qa:189). Both of GitHub's checks for it are good: "2x2 app" and the Pages build. Nothing else in work.
