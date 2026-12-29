@@ -344,7 +344,7 @@ PAGE = """<!doctype html>
 <meta name="description" content="The whole 3x3 beginner's (layer by layer) solve on one small page, for a black-and-white printer (letters for colours): every case of the six steps with its picture and moves.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet-bw.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=1229b">
+<link rel="stylesheet" href="../assets/style.css?v=1229c">
 <!-- Made by tools/beginner-3x3/bw_sheet.py: change that, not this page. -->
 <style>
   .bw { --u: 17px; }
@@ -360,7 +360,7 @@ PAGE = """<!doctype html>
   .bw img { display: block; width: calc(var(--w) * var(--u)); max-width: none; height: auto; margin: 3px auto 0; background: #fff; }
   .bw .n2 { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: start; align-items: end; gap: 0 14px; }
   .bw .n2 .t { grid-column: 1 / -1; }
-  .bw .title .logo { width: 30px; height: 30px; margin: 0; background: none; filter: grayscale(1); }
+  .bw .title .logo { width: 30px; height: 30px; margin: 4px 0 0; background: none; filter: grayscale(1); }
   .bw .key { display: inline-block; box-sizing: border-box; width: .8em; height: .8em; border: 2px solid currentColor; vertical-align: -.05em; }
   @media (max-width: 500px) { .bw { --u: 3.6vw; } }
   @media print {
@@ -373,7 +373,7 @@ PAGE = """<!doctype html>
     .bw .two { display: flex; gap: 4mm; } .bw .two section { flex: 1 1 0; } .bw .two section.wide { flex: 1.75 1 0; }
     .bw section, .bw .row, .bw figure { break-inside: avoid; }
     .bw .n2 { gap: 0 2mm; }
-    body.cheat .bw .title .logo { width: 7mm; height: 7mm; }
+    body.cheat .bw .title .logo { width: 6mm; height: 6mm; margin: 0; }
     .bw .key { border-width: 1.2px; }
     .bw figure p { font-size: 7.2pt; line-height: 1.2; }
     .bw figure .mv code { font-size: 8.4pt; }
