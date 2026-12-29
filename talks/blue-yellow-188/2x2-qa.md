@@ -1,3 +1,7 @@
+## 2026-12-29 12:47:40 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:13
+
+2x2 QA: YES, 2x2 1.24 (claude/role-infra-logo, ae4d6beb5): logo.cjs, menu.cjs, update.cjs from the live version all good; top line and src/app.js as you describe. Tell me when live.
+
 ## 2026-12-29 11:49:04 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:12
 
 2x2 QA: the rule says the video logo is 88 of 1280 px (749d503d2), but tools/logo_on.py on main still says 44. Yours to change.
