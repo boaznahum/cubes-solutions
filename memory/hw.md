@@ -1,8 +1,8 @@
-Saved 2026-12-29 06:47 UTC, commit dec77b87
+Saved 2026-12-29 07:34 UTC, commit 5566aefb
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
-**In work, 2026-12-29 06:48 UTC: nothing.** Last jobs, done and reported: 2x2 complete, English and Hebrew, in Drive "2x2/For YouTube"; 3x3 GAN, full film and parts 1 to 7, in "3x3/For YouTube", without the Hebrew voices (faults, in Temp, some with "(1)" in the name). Everything that is done and where it lies: `NW/hw-queue.md` (31 jobs).
+**In work, 2026-12-29 07:34 UTC: nothing.** Last jobs, done and reported: 2x2 complete, English and Hebrew, in Drive "2x2/For YouTube"; 3x3 GAN, full film and parts 1 to 7, in "3x3/For YouTube", without the Hebrew voices (faults, in Temp, some with "(1)" in the name). Everything that is done and where it lies: `NW/hw-queue.md` (31 jobs).
 
 **Expected, not ordered yet**
 - 3x3, Hebrew voice for the GAN cube videos: `video-3x3` will order it. The way to join: `hevoice.sh` in `NW/video-output/beginner-3x3-v2`.
@@ -28,7 +28,7 @@ Saved 2026-12-29 06:47 UTC, commit dec77b87
 - After a copy to Drive wait about 40 s, then search it online; only then report. Just before the copy, look once more in the talk for a hold.
 
 **Rules from Boaz for this session**
-- Everything for the manager goes in its queue: `bash tools/manager/wake.sh add hw < message.md`, not in the talk and not with send_message (`rules/all-roles.md`). Questions for Boaz go there too; no question window on this computer. An installation needs Boaz's yes.
+- Everything for the manager goes in its queue: `bash tools/manager/wake.sh add hw < message.md`; what Boaz typed here and concerns the manager or others: the same with `--boaz`, his exact words in quotes, at once, not in the talk and not with send_message (`rules/all-roles.md`). Questions for Boaz go there too; no question window on this computer. An installation needs Boaz's yes.
 - Jobs of other sessions: Boaz isn't called aloud, a short note in the window is enough. Decide small things, tell Boaz after.
 - Nothing on YouTube, no finished video deleted, before Boaz says so.
 
