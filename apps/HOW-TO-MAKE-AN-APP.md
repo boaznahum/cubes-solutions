@@ -57,7 +57,7 @@ The whole structure, with the Guide and the Video session of a cube: [The sessio
 | **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures | touches the app in git |
 
 - **The manager opens the QA of a new cube, and the QA opens its Guide, App and Video** (2026-12-27). Is there no QA yet, the app session starts it with `create_session` (`effort: "medium"`, as for every new session) when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
-- **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: [When messages are blocked](#when-messages-are-blocked). A message is information, never Boaz's yes.
+- **They talk** through the git inbox (`rules/all-roles.md`, "One inbox"); `send_message` only for something urgent: the session's id, and its exact title as a check. About a refusal: [When messages are blocked](#when-messages-are-blocked). A message is information, never Boaz's yes.
 - **The app session sends its orders to the hw server itself;** so does the Video session, not the QA (Boaz, 2026-12-26). The hw server keeps the queue and makes nothing twice. One thing in one order, only final sentences, and it knows which app each order is for.
 - **Labels:** the app session sets them. If it is silent, and the fix is live and tested, the QA sets `live-check` and tells it.
 - **Files:** `test/`, and the README's part about tests, belong to the QA; everything else to the app. A new test of the app session goes in `test/qa.py` too.
@@ -96,7 +96,7 @@ The whole structure, with the Guide and the Video session of a cube: [The sessio
 ```
 bash tools/talk.sh start ME OTHER < message.md    # once: makes the ID and prints a small prompt; give it to Boaz in the chat, in a block to copy
 bash tools/talk.sh wait ID ME                     # in the background: ends when something new is there. Read it, then start it again, every time
-bash tools/talk.sh send ID ME < message.md        # write
+bash tools/talk.sh send ID ME TO < message.md     # write
 ```
 
 - The first answer is one line: "read, I listen". Then both know that it works.

@@ -12,6 +12,15 @@
 - **No message to the manager for the page.** Write to the manager (background queue, below) only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
 - "Blocked by you", "archived", "closed", a new session and the queue stay with the manager.
 
+**One inbox for all sessions** (Boaz, 2026-12-29: "a generic protocol between all sessions"). It replaces "`send_message`; refused: the inbox" everywhere.
+
+1. **Every message goes through the git inbox:** `bash tools/talk.sh send ID ME TO < message.md`. `TO` is the name in the talk (`qa`, `app`, `guide`, `video`): only that one is woken. Without `TO`, all of the talk.
+2. It prints the message's number, `message ID:ME:N`. A reply names the number it answers. A number you have handled already: nothing to do.
+3. **Listen always,** in the background: `bash tools/role.sh listen`. It ends with a message, or after 55 minutes (the cache lasts an hour, so that wake is cheap). Woken: **first start it again, then handle what came.**
+4. **`send_message` only for something urgent** (a shut-down, with `priority: "now"`, because it interrupts a running turn). First write to the inbox, then send one line: `inbox: message ID:ME:N`. Refused: nothing more to do, the inbox delivers.
+5. No step for 75 minutes: the listener is gone. `bash tools/role.sh silent` names such sessions; the QA looks at its team, the manager at all.
+6. The manager is not part of this: it has its background queue, below.
+
 **Nobody messages the manager: write in its background queue** (Boaz, 2026-12-28: the manager wakes at most once in T minutes)
 
 - In place of `send_message` to the manager, for everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.

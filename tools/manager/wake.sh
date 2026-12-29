@@ -47,14 +47,14 @@ done)
 wait)
   bash "$here/watch.sh" >/dev/null 2>&1 & watcher=$!
   trap 'kill $watcher 2>/dev/null' EXIT
-  for _ in $(seq 330); do
+  while listening; do                 # 55 minutes, as every listener (talk.sh)
     git fetch -q origin main 2>/dev/null; now_is
     new=$(grep '^## new ' <<<"$old")   # at night, Boaz's time, a phone call that still waits wakes nobody
     [ "$(TZ=Asia/Jerusalem date +%-H)" -ge 7 ] || new=$(grep -v ', from call$' <<<"$new")
     if grep -q ', now$' <<<"$new" || { [ -n "$new" ] && [ $(($(date +%s) - $(last "$old"))) -ge $(($(period) * 60)) ]; }; then
       echo "WAKE: $(grep -c '^## new ' <<<"$old") new in the background queue. Run: bash tools/manager/wake.sh take"; exit 0
     fi
-    sleep 20
+    sleep "${LISTEN_STEP:-20}"
   done
   echo "nothing to wake you for: run bash tools/manager/wake.sh wait again"; exit 1 ;;
 show) now_is; echo "T: $(period) minutes"; echo "${old:-empty}" ;;
