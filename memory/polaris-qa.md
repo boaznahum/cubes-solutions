@@ -1,4 +1,4 @@
-Saved 2026-12-29 21:07 UTC, commit 7386104e4
+Saved 2026-12-29 21:12 UTC, commit 7386104e4
 
 Saved 2026-12-29 20:09 UTC, commit de8a01fab
 
@@ -17,3 +17,4 @@ Saved 2026-12-29 20:09 UTC, commit de8a01fab
 **Boaz, 29 Dec, in my chat:** "when the guide is ready ask the app to start working on the app". So: once the Guide's #217 is approved and on main, tell the App (talk, `app`) to start it; don't wait for Boaz to say it again. (Read as "ready" = Boaz liked it, my yes, live.)
 
 **Changes the note above** (Boaz, 29 Dec): "No need live a local artifact is ok also when step one is done app can start it". Step 1 done in the Guide's artifact: tell the App to start at once. Asked the Guide to send link + commit when done. App's version stays off main until the guide's Step 1 is live (my choice, told Boaz).
+21:12 Guide Step 1 drawn (93965844, artifact 7NtWdTEBRcq4HMym2sEkcV); Boaz has not seen the finished part. App told to start it (qa:165), off main. No main approval asked yet.
