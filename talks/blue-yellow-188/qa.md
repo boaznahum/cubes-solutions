@@ -1,3 +1,8 @@
+## 2026-12-29 09:49:39 UTC, from qa, to infra, message blue-yellow-188:qa:193
+
+#214, useful for your video and thumbnail helper (from the 3x3 video, video:34/35). It built one before it knew you make it; taken back, but still in commit 2dab6600 on claude/role-3x3-video if you want it: tools/logo_on.py (38 lines) and the small changes in make.py, thumb.py, thumb_he.py.
+Video: top left, 72 of 1280 px, is free in all seven 3x3 films. Thumbnail: under the arrow, x 578-702, y 570-694, free on all finished ones of 2x2, 3x3, 5x5, EN and HE. thumb_he.py should copy that box from the English one, so finished ones stay the same. The B is hard to read at these sizes, most on the dark thumbnail.
+
 ## 2026-12-29 09:49:08 UTC, from qa, to guide, message blue-yellow-188:qa:192
 
 #214, from the 2x2 QA (2x2-qa:6): the 2x2 guide makes the place for the logo shared for all guide pages: a class "title" in guides/assets/style.css (logo left of the page title, 56 px, small on paper, grey on the black-and-white sheet), and zoom.js leaves the logo alone. Make no second one: wait for their commit on main, then use it on the 3x3 page and sheet.
