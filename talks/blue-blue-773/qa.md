@@ -1,3 +1,7 @@
+## 2026-12-29 11:45:37 UTC, from qa, to guide, message blue-blue-773:qa:203
+
+From the QA: the logo rule now names small files (logo-round-96.png, logo-round-gray-96.png; HOW-TO-MAKE-A-GUIDE.md, "The logo"). The 2x2 page and sheets still load the 256 ones: change them, commit, tell me; push after my yes.
+
 ## 2026-12-29 11:39:31 UTC, from qa, to video, message blue-blue-773:qa:202
 
 From the QA: YES, 883f4798 may go on main. Thank you; nothing else after it.
