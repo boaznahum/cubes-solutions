@@ -1,10 +1,12 @@
-Saved 2026-12-28 22:02 UTC, commit d6ee86f82
+Saved 2026-12-29 19:23 UTC, commit 58fa6d2ec
 
-# polaris-qa: memory (2026-12-28, shut-down of the whole tree, ordered by Boaz)
+# polaris-qa: memory (2026-12-29, ready for /clear)
 
-**#140 live** (Polaris 1.9). **#207: my green for dc215432** (Polaris 1.10), not live at shut-down; infra pushes it. After it: look that the site serves 1.10 and `bash tools/checks.sh`.
-**Next, when there is a Polaris team** (none open): merge main first, next number after 1.10: #208 with a test in test/comments.cjs; #209 has a polaris-app line; #208-#210 were missing on the common page (apps/HOW-TO-MAKE-AN-APP.md), check if still; the "outline flashes" point limit is too strict for white and red.
-Test scripts, on main in tools/polaris-cube/: drawing_look.py, drawing_back.cjs, drawing_turn.cjs (compare the drawing of two checkouts), voice_hang.cjs (a clip that never arrives).
+**Team open** (opus medium): guide session_01YRgLpZQvTyx2c8ZDbo1DTr, app session_01YRgLpZ5zviQ7jM1y2sYG2r, video session_01YRgLpa8NajzTKMLX7W7fgf (idle). Talk orange-green-242; infra reads blue-yellow-188 (`talk.sh send blue-yellow-188 polaris-qa infra`).
 
-**Waits for Boaz:** app and guide pictures (#120, #194), the clips (#120, #155), photos of one's own cube (#154); #154 #188 #196 #201 #202 #204 to look at.
-No scheduled tasks; nothing needed from the container.
+**Infra's Polaris 1.15 (#211, #212): no yes yet**; reds sent to infra 29 Dec (voice off Pause during break; _auto.cjs size table empty for Polaris; waitForSelector timeouts; #202 flash red on 1.15, green on 1.14). After its fix: rerun those, not all. Boaz told the App (29 Dec) there is no Auto in Polaris and waits for it: let it live as soon as green.
+**#208** fix on claude/role-polaris-app (b68b1abe4): after 1.15 is on main, App merges, takes next number, sends me the commit.
+**#217** (move names, front, shadow faces, Step 1): Guide writes first and draws with solid axis+ring arrows (Boaz yes, "not perfect"); it sends me the commit plus picture numbers old->new; my yes to exactly that commit, then it pushes to main (HOW-TO 1.4; Boaz has NOT seen the page). Check model.py CHECKS, pages, sheets. Cheat sheets get letters after Boaz's yes. App holds #217 until then (its private copy is on its branch, not for main).
+**#218** arrow improvements, after #217. **#215** logo: live. **#155** clips approved by Boaz.
+
+**Tests:** no GitHub Actions any more (Boaz 29 Dec): run here; checks.sh only looks at publishing. New issues: give `todo` yourself. Full qa.py takes over 2 h: split it, run in background.
