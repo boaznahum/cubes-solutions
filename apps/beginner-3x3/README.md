@@ -113,7 +113,8 @@ node test/ways.mjs [TRIES] [SEED]                                  # changes bet
 NODE_PATH=$(npm root -g) node test/ways_look.cjs OUTDIR [he]       # pictures of such a change in the middle of a row of moves
 NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the five ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
-NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR]              # fast forward: silent and three times as fast to the start of the next sub-step
+NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR or -] [address]   # fast forward: silent and three times as fast to the start of the next sub-step, and nothing waits on the way; how fast the machine draws doesn't count
+python3 ../../tools/beginner-3x3/app_test/broken.py                    # the app broken on purpose, one address for each fault: 157 and fast.cjs must complain
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
 NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is off: the text rolls, Next at any moment, scrolling back, the three speeds; the voice off and on in the middle
