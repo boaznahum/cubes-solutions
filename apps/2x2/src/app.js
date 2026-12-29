@@ -18,6 +18,7 @@ import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
+import { address, myCubes, row, store, sum, trash } from '../../shared/cubes.js';
 import { SIDES, TURNS, check as sound, cubes as canBe, heldNow, WORDS as HAND_WORDS, upTo } from './hand.js';
 
 const $ = id => document.getElementById(id), KEEP = '2x2', SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
@@ -36,7 +37,6 @@ const page = fetch('../../guides/2x2/index.html', { cache: 'no-cache' }).then(r 
 }).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 
 // ---- 1. photos
-const TRASH = 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5';
 let photos = [], open = null;                                      // photo: {n, img, small, q, sure}. n: its number on the page; it keeps it, and a new photo takes the lowest one that is free
 async function add(file) {
   const im = new Image(), url = URL.createObjectURL(file);
@@ -57,7 +57,7 @@ function thumbs() {
     c.width = 240; c.height = Math.round(240 * p.img.h / p.img.w);
     net(c, p); const state = !p.sure ? 'Tap: show the corners' : p.again || 'Found'; s.textContent = T(state);
     tile.className = p.sure && !p.again ? '' : 'bad'; b.setAttribute('aria-label', T(`Photo ${p.n}: ${state}`)); b.append(c, s); b.onclick = () => corners(p);
-    n.textContent = p.n; foot.append(n, symbol(TRASH, T(`Remove photo ${p.n}`), () => away(p))); tile.append(b, foot);
+    n.textContent = p.n; foot.append(n, trash(T(`Remove photo ${p.n}`), () => away(p))); tile.append(b, foot);
     return tile;
   }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
 }
@@ -206,8 +206,7 @@ function nameHere(form) { const row = $('no').parentNode; if (row.nextElementSib
 $('save').onclick = () => {
   const old = named().find(k => k.id === saved), n = 1 + Math.max(0, ...named().map(k => +(/^(?:Cube|קובייה) (\d+)$/.exec(k.name) || [])[1] || 0)), back = () => { nameHere(null); checked(); $('save').focus(); };
   nameHere(nameForm(old ? old.name : T(`Cube ${n}`), name => {
-    if (old) setNamed(named().map(k => (k.id === saved ? { ...k, name } : k)));
-    else { const same = recent().find(k => start(k) === packed(cube)), k = same || { ...asKept(), id: Date.now().toString(36) }; saved = k.id; setNamed([...named(), { ...k, name }]); setRecent(recent()); }
+    const k = old || recent().find(k => start(k) === packed(cube)) || { ...asKept(), id: Date.now().toString(36) }; saved = k.id; own.call(k, name);
     back();
   }, back));
 };
@@ -248,12 +247,6 @@ $('scramble').onclick = () => { screen('mix'); mix(); };
 $('mixNew').onclick = mix;
 $('mixGo').onclick = () => begin(mixed, 'scramble');
 $('mixBack').onclick = $('bankBack').onclick = $('mineBack').onclick = () => screen('photos');
-/** One cube in a list: its picture, its name, a line about it. */
-function row(title, line, onclick) {
-  const b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span');
-  b.className = 'pick'; name.textContent = title; name.dir = 'auto'; info.textContent = line; pic.setAttribute('aria-hidden', 'true'); text.append(name, info); b.append(pic, text); b.onclick = onclick;
-  return b;
-}
 const pictures = (list, cubes) => [...list.querySelectorAll('canvas')].forEach((e, i) => new Drawing(e, true).show(cubes[i]));
 let bank = null;
 $('choose').onclick = async () => {
@@ -275,28 +268,12 @@ const build = () => { steps = made(parts, rules, from); jumped = -1; };
 const lookOf = s => `${s.title} ${packed(s.after)}`;
 // What is kept: the last cube, the last five without a name (another cube must not wipe one out: Boaz, issue 46), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
 // Some browsers keep nothing for a page: then at least until it is closed.
-const RECENT = KEEP + '-recent', MINE = KEEP + '-mine',
-  SOUND = KEEP + '-sound', SPEED = KEEP + '-pace', memory = {};
-let mine = null, lasts = true;                                      // the id of the cube that is being solved; does this browser keep anything?
-const read = key => { let t = memory[key]; try { t = localStorage.getItem(key) || t; } catch { lasts = false; } try { return JSON.parse(t) || null; } catch { return null; } };
-const write = (key, k) => { const t = JSON.stringify(k); keepLasting(key, t); memory[key] = t; try { localStorage.setItem(key, t); } catch { lasts = false; } };
-const kept = (key = KEEP) => { const k = read(key); return k && k.parts ? k : null; }, named = () => read(MINE)?.list || [], setNamed = list => write(MINE, { time: Date.now(), list });
+const SOUND = KEEP + '-sound', SPEED = KEEP + '-pace';
+let mine = null;                                                    // the id of the cube that is being solved
+const start = k => packed(new Cube(k.parts[0].colours)), own = store({ key: KEEP, start, copy: keepLasting }), { read, write, last: kept, named, setNamed, recent, way: lastWay } = own;
 let pace = read(SPEED)?.pace; if (!PACE.reader[pace]) pace = 'normal';
 voice.on = (read(SOUND) || { on: true }).on;
-const start = k => packed(new Cube(k.parts[0].colours)), idOf = k => k.id || 'k' + sum(start(k));
-/** The cubes without a name, the newest first, each once. */
-const recent = () => { const names = new Set(named().map(x => x.id)), seen = new Set(); return [...(read(RECENT)?.list || []), kept()].filter(Boolean).map(k => ({ ...k, id: idOf(k) })).sort((a, b) => (b.time || 0) - (a.time || 0)).filter(k => !names.has(k.id) && !seen.has(start(k)) && seen.add(start(k))); };
-/** Five, and the newest one from photos also when five others came after it. */
-const setRecent = list => { const own = list.find(k => ['photos', 'hand'].includes(k.from)); write(RECENT, { time: Date.now(), list: list.filter((k, i) => i < 5 || k === own) }); };
-const keep = () => {
-  const k = { parts, from, at, look: lookOf(steps[at]), sound: voice.on, time: Date.now(), id: mine }, list = named();
-  if (list.some(x => x.id === mine)) { setRecent(recent()); setNamed(list.map(x => (x.id === mine ? { ...k, name: x.name } : x))); } else setRecent([k, ...recent().filter(x => x.id !== mine && start(x) !== start(k))]);
-  write(KEEP, k);
-  address('cube=' + short(k));
-};
-// The page's address carries the cube too (after #: it is never sent anywhere), so that a reload goes on with it, also where the browser keeps nothing.
-const address = t => { try { window.history.replaceState(null, '', location.pathname + location.search + (t && '#' + t)); } catch { /* not allowed here */ } };
-const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 0; return (h >>> 0).toString(36); };
+const keep = () => { const k = { parts, from, at, look: lookOf(steps[at]), sound: voice.on, id: mine }; own.save(k); address('cube=' + short(k)); };
 const short = k => [k.from, k.id || '', k.at, sum(k.look), ...k.parts.map(p => [packed(new Cube(p.colours)), p.way, p.open ? p.open.stage + (p.open.intro ? '.' : '') + (p.open.done || '') : '', p.cut].join())].join(';');
 const colours = t => { if (!/^[WYBRGO]{24}$/.test(t)) throw new Error('no cube'); return ready({ colours: t }).colours; };
 function long(t) {
@@ -307,64 +284,19 @@ function long(t) {
 }
 /** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. A solved one begins again. */
 const stepOf = (steps, k) => { const all = steps.map(lookOf), look = k.look, same = t => (look ? t === look : sum(t) === k.sum), i = all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); return steps[i].end ? 0 : i; };
-const lastWay = () => { const k = read(KEEP); return k?.parts ? k.parts[k.parts.length - 1].way : k?.way || 'beginner'; };      // a deleted cube leaves only its way
 
 // ---- my cubes: the last five without a name, and those with a name, each where the reader left it
-function cubes() {
-  const last = kept() && idOf(kept()), name = k => T(k.id === last ? 'Last cube' : { photos: 'The cube from your photos', hand: 'The cube you entered', scramble: 'The scrambled cube' }[k.from] || 'The cube you chose');
-  return [...recent().map(k => ({ k, name: name(k) })), ...named().sort((a, b) => b.time - a.time).map(k => ({ k, name: k.name, saved: true }))];
-}
-async function library() {
-  await page;
-  if (!rules) return;
-  const all = cubes().map(c => { const steps = made(c.k.parts, rules, c.k.from), i = stepOf(steps, c.k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 3: ${n[1]}` : steps[c.k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; });
-  screen('library'); $('mineNone').hidden = !!all.length; $('mineHow').hidden = !all.length; $('mineLost').hidden = lasts || !!window.claude;
-  $('mineList').replaceChildren(...all.map(c => {
-    const box = document.createElement('div'); box.className = 'own';
-    box.append(row(c.name, T(c.line), () => begin(null, c.k.from, c.k)), symbol('M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5', `${T(c.saved ? 'Edit' : 'Name it')}: ${c.name}`, () => naming(box, c)), symbol(TRASH, `${T('Delete')}: ${c.name}`, () => deleting(box, c))); return box;
-  }));
-  pictures($('mineList'), all.map(c => c.cube));
-}
-/** A button of the row, only a symbol: a pencil, a trash. */
-function symbol(path, name, onclick) { const b = document.createElement('button'); b.className = 'link'; b.title = name; b.setAttribute('aria-label', name); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`; b.onclick = onclick; return b; }
-/** The row asks once; then this cube is gone, and no other one (Boaz, issue 43). */
-function deleting(box, { k, name, saved }) {
-  const ask = document.createElement('p'), title = document.createElement('b'), yes = document.createElement('button'), no = document.createElement('button');
-  box.style.minHeight = `${box.offsetHeight}px`; box.setAttribute('role', 'group'); title.textContent = name; title.dir = 'auto'; ask.append(T('Delete this cube?'), ' ', title); yes.textContent = T('Yes, delete'); no.textContent = T('No'); no.onclick = library;
-  yes.onclick = () => {
-    const rest = recent().filter(x => x.id !== k.id), last = kept();
-    if (last && idOf(last) === k.id) write(KEEP, { time: Date.now(), way: lastWay() });
-    if (saved) setNamed(named().filter(x => x.id !== k.id));
-    setRecent(rest);
-    library();
-  };
-  box.replaceChildren(ask, yes, no); no.focus();
-}
-/** The row turns into a field for the name. */
-function naming(box, { k, name, saved }) {
-  const form = nameForm(saved ? name : '', now => {
-    if (saved) setNamed(named().map(x => (x.id === k.id ? { ...x, name: now } : x)));
-    else { setNamed([...named(), { ...k, name: now }]); setRecent(recent()); }      // the same id: from now on it is a named one
-    library();
-  }, library);
-  box.replaceChildren(form); form.ready();
-}
-/** The field for a cube's name, with OK and Cancel. ready(): it is on the page now. */
-function nameForm(value, done, cancel) {
-  const form = document.createElement('form'), field = document.createElement('input'), [ok, no] = ['OK', 'Cancel'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = T(t); return b; });
-  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = value; field.placeholder = T('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
-  ok.className = 'go'; ok.type = 'submit'; no.onclick = cancel;
-  form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (now) done(now); else field.focus(); };
-  form.append(field, ok, no); form.ready = () => { field.focus(); field.select(); form.scrollIntoView({ block: 'nearest' }); }; return form;
-}
-$('mine').onclick = library;
+const nameOf = (k, last) => T(last ? 'Last cube' : { photos: 'The cube from your photos', hand: 'The cube you entered', scramble: 'The scrambled cube' }[k.from] || 'The cube you chose');
+const { library, nameForm } = myCubes({ T, show: () => screen('library'), lasts: () => own.lasts || !!window.claude, ready: async () => { await page; return !!rules; },
+  list: () => own.list(nameOf).map(c => { const { k } = c, steps = made(k.parts, rules, k.from), i = stepOf(steps, k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 3: ${n[1]}` : steps[k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; }),
+  draw: (l, cubes) => l.forEach((e, i) => new Drawing(e, true).show(cubes[i])), open: c => begin(null, c.k.from, c.k), call: (c, name) => own.call(c.k, name), remove: c => own.remove(c.k) });
 
 /** last: a kept cube, to go on with. still: after a reload; the page may not play a sound before a tap. id: the cube has a name already. */
 async function begin(cube, source, last = null, still = false, id = null) {
   if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
   await page;
   if (!rules) return;
-  from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; mine = last?.id || id || recent().find(k => start(k) === start({ parts }))?.id || Date.now().toString(36); build();      // the same cube again is not a second row
+  from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; mine = last?.id || id || own.idFor({ parts }); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : 0;
   screen('guide');
   if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
@@ -550,7 +482,7 @@ language(spoken);
 // Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that cube, where it was.
 const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
-openLasting([KEEP, RECENT, MINE, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; memory[key] = t; try { localStorage.setItem(key, t); } catch { /* not allowed here */ } if (key === SOUND) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
+openLasting([...own.keys, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; own.put(key, t); if (key === SOUND) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
 if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });
 if (what === 'check') try { const at = /\.hand([0-5]?)$/.exec(given), hand = !!at; if (hand) heldFor = +(at[1] || read(HAND)?.side || 0); check(new Cube(colours(given.slice(0, 24))), [], [], hand ? enter : null, null, hand); } catch { /* not a cube */ }
 if (what === 'hand') { const m = /^([WYBRGO-]{24})([0-5])$/.exec(given || ''); if (m && !read(HAND)?.c) write(HAND, { c: Object.fromEntries(CELLS.map((id, i) => [id, m[1][i]]).filter(([, k]) => k !== '-')), side: +m[2], turned: false }); enter(); }

@@ -17,6 +17,7 @@ import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
+import { address, myCubes, sum } from '../../shared/cubes.js';
 import { HAND_WORDS } from './hehand.js';
 import { CENTRES, SIDES, check as sound, cubes as canBe, drawnTiles, heldAt, tilesOf, turnTo as turnOfSide, upTo } from './hand.js';
 import { FIRST } from './layers.js';
@@ -282,9 +283,6 @@ const lookOf = s => `${s.title} ${packed(s.after)}`;
 /** A cube that was kept before 2026-12-25 has all squares by name. */
 const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} ${packed({ colours: c })}`; } catch { return t; } };
 const kept = mine.last, keep = () => { mine.save({ colours: start.colours, tiles: start.tiles, from, way, at, look: lookOf(steps[at]), sound: voice.on }); address('cube=' + short()); };
-// The page's address carries the cube too (after #: it is never sent anywhere), so that a reload goes on with it, also where the browser keeps nothing.
-const address = t => { try { window.history.replaceState(null, '', location.pathname + location.search + (t && '#' + t)); } catch { /* not allowed here */ } };
-const sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 0; return (h >>> 0).toString(36); };
 const short = () => [from, way, at, sum(lookOf(steps[at])), voice.on ? 1 : 0, packed(start), start.tiles.map(t => t.join('-')).join('.')].join(';');
 function long(t) {
   const [source, way, at, look, sound, colours, tiles] = t.split(';'), l = (tiles || '').split('.');
@@ -308,43 +306,10 @@ async function begin(cube, source = 'photos', last = null, still = false) {
   screen('guide');
   if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
 }
-// ---- my cubes: each goes on where the reader left it
-async function library() {
-  await page;
-  if (!cases) return;
-  const all = mine.list().map(k => ({ k, name: k.name || `Cube ${k.n}`, own: k.name }));
-  const rows = all.flatMap(c => { try { const l = script(new Cube(c.k.colours, c.k.tiles), cases, c.k.way, c.k.from, later), i = stepOf(c.k, l), s = l[i], over = s.end && s.done; return { ...c, over, cube: (over ? l[0] : s).cube, line: over ? 'Done. Tap to start again.' : i ? PARTS[s.place?.part || s.part || 2] : 'From the start' }; } catch { return []; } });      // (a damaged one doesn't block the others)
-  screen('library'); $('mineNone').hidden = !!rows.length; $('mineHow').hidden = !rows.length; $('mineLost').hidden = mine.lasts;
-  $('mineList').replaceChildren(...rows.map(c => {
-    const box = document.createElement('div'), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span');
-    box.className = 'own'; pic.setAttribute('aria-hidden', 'true'); name.dir = 'auto'; name.textContent = c.own || show(c.name); info.textContent = show(c.line); text.append(name, info); b.append(pic, text); b.className = 'pick';
-    b.onclick = () => goOn(c.over ? { ...c.k, at: 0, look: null } : c.k);
-    box.append(b, symbol('M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5', `${show('Edit')}: ${name.textContent}`, () => naming(box, c)), symbol('M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10.2 11v5.5M13.8 11v5.5', `${show('Delete')}: ${name.textContent}`, () => deleting(box, c.k, name))); return box;
-  }));
-  [...$('mineList').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e).show(rows[i].cube));
-}
-/** A button of the row, only a symbol: a pencil, a trash. */
-function symbol(path, name, onclick) { const b = document.createElement('button'); b.className = 'link'; b.title = name; b.setAttribute('aria-label', name); b.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`; b.onclick = onclick; return b; }
-/** The row asks once; then this cube is gone, and no other one (#44). */
-function deleting(box, k, name) {
-  const ask = document.createElement('p'), [yes, no] = ['Yes, delete', 'No'].map(t => { const b = document.createElement('button'); b.textContent = show(t); return b; });
-  box.style.minHeight = `${box.offsetHeight}px`; box.setAttribute('role', 'group'); ask.append(show('Delete this cube?'), ' ', name); no.onclick = library; yes.onclick = () => { mine.remove(k); library(); };
-  box.replaceChildren(ask, yes, no); no.focus();
-}
-/** The row turns into a field for the name. */
-function naming(box, { k, name, own }) {
-  const form = nameForm(own || show(name), now => { if (own || now !== show(name)) mine.call(k, now); library(); }, library);
-  box.replaceChildren(form); form.ready();
-}
-/** The field for a cube's name, with OK and Cancel. ready(): it is on the page now. */
-function nameForm(value, done, cancel) {
-  const form = document.createElement('form'), field = document.createElement('input'), [ok, no] = ['OK', 'Cancel'].map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = show(t); return b; });
-  form.className = 'naming'; field.maxLength = 30; field.dir = 'auto'; field.value = value; field.placeholder = show('A name for this cube'); field.setAttribute('aria-label', field.placeholder); field.enterKeyHint = 'done';
-  ok.className = 'go'; ok.type = 'submit'; no.onclick = cancel;
-  form.onsubmit = e => { e.preventDefault(); const now = field.value.trim(); if (now) done(now); else field.focus(); };
-  form.append(field, ok, no); form.ready = () => { field.focus(); field.select(); }; return form;
-}
-$('mine').onclick = library;
+// ---- my cubes: each goes on where the reader left it. What is kept, and how long: mine.js
+const { library, nameForm } = myCubes({ T: show, show: () => screen('library'), lasts: () => mine.lasts, ready: async () => { await page; return !!cases; },
+  list: () => mine.list().flatMap(k => { try { const l = script(new Cube(k.colours, k.tiles), cases, k.way, k.from, later), i = stepOf(k, l), s = l[i], over = s.end && s.done, name = k.name || show(`Cube ${k.n}`); return { k, name, value: name, saved: true, over, cube: (over ? l[0] : s).cube, line: over ? 'Done. Tap to start again.' : i ? PARTS[s.place?.part || s.part || 2] : 'From the start' }; } catch { return []; } }),      // (a damaged one doesn't block the others)
+  draw: (l, cubes) => l.forEach((e, i) => new Drawing(e).show(cubes[i])), open: ({ k, over }) => goOn(over ? { ...k, at: 0, look: null } : k), call: ({ k, name }, now) => { if (k.name || now !== name) mine.call(k, now); }, remove: ({ k }) => mine.remove(k) });
 $('mineBack').onclick = () => screen('photos');
 
 const PARTS = { 1: SAY.part[1].slice(0, -1), 2: 'Step 2: the long tiles up', 3: SAY.part[3].slice(0, -1), 4: SAY.part[4].slice(0, -1), 5: SAY.part[5].slice(0, -1), 6: SAY.part[6].slice(0, -1) }, STAGE = { cross1: 'Step 1: the yellow cross', corners1: 'Step 1: the yellow corners', middle: 'Step 5, 3x3: the second layer', up: 'Step 5, 3x3: the white cross', sides: 'Step 5, 3x3: the side colours', places: 'Step 5, 3x3: corner places', twist: 'Step 5, 3x3: turn the corners', side: 'Step 6a: the side edges', white: 'Step 6b: the white edges', centres: 'Step 6c: the last centres' }, SUB = { side: '6a', white: '6b', centres: '6c' };
