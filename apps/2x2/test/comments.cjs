@@ -140,6 +140,20 @@ const TESTS = {
     }
     return [!wrong.length, wrong.length ? few(wrong) : few(said)];
   } },
+  211: { says: 'Auto plays the solution to the end', test: async ({ page }) => {
+    // One tap, and it runs to the solved cube without Next; Pause holds it, a second tap goes back to Next. All the rest: auto.cjs
+    const p = await page('', { quick: true }), at = async () => (await state(p)).at, on = () => p.getAttribute('#auto', 'aria-pressed'); await ready(p, 5); await p.click('#sound'); await p.evaluate(async () => { const { PACE } = await import(new URL('src/pace.js', location.href.split(/[?#]/)[0]).href); Object.assign(PACE, { sentence: 60, letter: 0, shortest: 60, nextPage: 60, autoBreak: 200, autoTurn: 50 }); });
+    const seen = await p.locator('#auto').isVisible(); await p.click('#auto'); await p.waitForFunction(() => JSON.parse(localStorage.getItem('2x2')).at > 3, null, { timeout: 60000 }); await p.click('#pause'); const a = await at(); await p.waitForTimeout(1500); const held = await at() === a && await on() === 'true'; await p.click('#pause');
+    await p.waitForFunction(n => JSON.parse(localStorage.getItem('2x2')).at > n, a, { timeout: 60000 }); await p.click('#auto'); await p.waitForFunction(() => /Repeat/.test(document.getElementById('pause').getAttribute('aria-label')), null, { timeout: 60000 }); await p.waitForTimeout(800); const b = await at(); await p.waitForTimeout(1200); const waits = await at() === b && await on() === 'false';
+    await p.click('#auto'); const end = await p.waitForFunction(() => document.getElementById('title').textContent === 'Solved!' && document.getElementById('auto').disabled, null, { timeout: 200000 }).then(() => true, () => false);
+    return [seen && held && waits && end && !p.errors.length, `the switch is there: ${seen}; Pause holds it: ${held}; off: it waits for Next: ${waits}; to the solved cube: ${end} ${p.errors.join()}`];
+  } },
+  212: { says: 'the speed, also with the voice', test: async ({ page }) => {
+    // One button, there with the voice and without it, and the recorded voice follows. All the rest: auto.cjs
+    const p = await page(); await ready(p, 5); const now = () => p.getAttribute('#speed', 'data-now'), l = [await p.locator('#speed').isVisible() && await now()]; for (let k = 0; k < 3; k++) { await p.click('#speed'); l.push(await now()); }
+    await p.evaluate(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.media = this; return play.call(this); }; }); await p.click('#speed'); await p.click('#pause'); await p.click('#pause'); await p.waitForFunction(() => window.media, null, { timeout: 30000 }); await p.waitForTimeout(300); const rate = await p.evaluate(() => window.media.playbackRate);
+    await p.click('#sound'); l.push(await now()); return [l.join() === 'normal,fast,slow,normal,fast' && rate === 1.25, `with the voice, tap by tap, then without it: ${l.join(', ')}; the voice at Fast: ${rate} times`];
+  } },
   204: { says: '"My cubes": Back at the top', test: async ({ page }) => {
     // Twelve cubes with a name, so the list is longer than the screen; the smallest phone too, both languages, and the empty list
     const wrong = [];
