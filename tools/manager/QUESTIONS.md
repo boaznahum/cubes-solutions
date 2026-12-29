@@ -39,7 +39,7 @@ Nothing.
 
 ## Clear requests
 
-Nothing.
+- **[Clear Cube manager]** (29 December, 18:21 UTC) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
 
 ## Pending
 
