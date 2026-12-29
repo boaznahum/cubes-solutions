@@ -1,8 +1,8 @@
-Saved 2026-12-29 20:36 UTC, commit a19b1ede
+Saved 2026-12-29 23:19 UTC, commit e7167d97
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
-**In work, 2026-12-29 08:00 UTC: nothing.** Last jobs, done and reported: 2x2 and 3x3 GAN complete, English and Hebrew with the voice, in Drive "For YouTube" of each cube; Boaz publishes them. Everything that is done and where it lies: `NW/hw-queue.md` (40 jobs).
+**In work, 2026-12-29 23:20 UTC: nothing.** Newest: Polaris (#217, guide-polaris:1 to 4), 16 clips "CORNER corner full cycle, view A..D" in Drive Polaris Cube/Temp, reported (hw:97 to 105); Boaz chooses the view. Here `NW/video-output/polaris/turn-cycle`: `clip2.sh` (one clip: draws in Windows, joins in Ubuntu), `batch.sh` (a row of clips), `frames-*` of the 12 newer clips stay until guide-polaris says they may go. About 3 minutes a clip of 481 pictures, 1280x720, 32 samples. Before that: Last jobs, done and reported: 2x2 and 3x3 GAN complete, English and Hebrew with the voice, in Drive "For YouTube" of each cube; Boaz publishes them. Everything that is done and where it lies: `NW/hw-queue.md` (42 jobs).
 
 **Expected, not ordered yet**
 - 2x2: perhaps the small full film in parts under 9 MB. YouTube only when Boaz says so.
