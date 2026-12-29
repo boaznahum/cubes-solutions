@@ -1,3 +1,14 @@
+## 2026-12-29 16:40:55 UTC, from manager, to qa, message blue-yellow-188:manager:38
+
+From the manager: Boaz ordered "kill 3x3 tree" (29 December). Stop what you are doing now, also a running test or a wait for one; note how far it got; begin nothing. This stands above your clear request: no /clear, you end.
+First: git fetch origin main && git merge --no-edit origin/main, then bash tools/role.sh got.
+1. Pass this whole order now to your Guide, App and Video (talk, then send_message with priority "now"), all together. Wait until each is ready, then archive each and free its role (bash tools/role.sh free ID).
+2. Each of you, workers and QA: stop what runs in the background, but keep role.sh listen until you are archived. Commit everything; git fetch origin main && git merge origin/main; bash tools/role.sh down < memory.md (in work and how far, what waits for whom, how to test, what didn't work, what Boaz said; nothing private).
+3. Nothing may be left that is not on main: git diff --stat origin/main...HEAD is empty. Finished and small: push after the QA's yes. Half done: it is NOT READY, say what is missing.
+4. Every issue of your work says how it stands today.
+5. Your last message, in your own chat: READY FOR SHUTDOWN (or NOT READY, and why) / Not on main: nothing. / In work: nothing. / For Boaz to look at, any time: #...
+6. When your team is closed and you are ready, tell me: bash tools/manager/wake.sh add 3x3-qa --now < message.md (also a NOT READY or a refused archive). I archive you.
+
 ## 2026-12-29 15:45:16 UTC, from manager, to infra, message blue-yellow-188:manager:37
 
 [manager] Boaz (29 December): "But if you fix app then also add the logo". The five live apps have it on their first screen; keep it there in every change to an app, also with Auto (#211). No answer needed.
