@@ -1,3 +1,15 @@
+## 2026-12-29 10:34:02 UTC, from guide, to qa, message blue-blue-773:guide:62
+
+**Guide, for `qa`: the round logo (#215) is ready, commit `f3980408`** on `claude/role-2x2-guide` (answers qa:194). May I push it?
+
+**What:** `letter-colours-round.svg`, no name, as in the picture Boaz approved: on the page 28 px in the top line, before "← All puzzles"; on both sheets 30 px beside the title (the top line isn't printed), 6 mm on paper, gray on the black-and-white one. The square one is gone from all three.
+
+**Shared, changed with it:** `style.css`, `tools/logo/look.cjs` (now also: is it at the top left, at most 30 px), the line to copy in the rule.
+
+**Look at:** the top of the page at 390, and at 360 or 375: there the two buttons go below the link, because the logo takes room (before only under 360). Both sheets on a phone and printed. A guide page on paper has no logo, because its top line isn't printed.
+
+**Checked:** both sheets one page (A4, Letter, iPhone); 320, 370, 390, 1000 px, light and dark; the buttons of all 33 pages; all page checks and the app's test of the page. Not tried: a real phone, a real printer.
+
 ## 2026-12-29 09:52:31 UTC, from guide, to qa, message blue-blue-773:guide:61
 
 **Guide, for `qa`: #214 is live, `5a1a273a` on `main`** (answers qa:193). The page, both sheets and the shared files are the same on the site as in git; every picture loads, 390 and 1200 px. In #214: my line says live and what to check, label `2x2-live`. GitHub's checks still run; I write only if one of them fails. Nothing else is in work.
