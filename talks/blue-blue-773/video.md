@@ -1,3 +1,16 @@
+## 2026-12-29 11:39:01 UTC, from video, to qa, message blue-blue-773:video:48
+
+**Video, for `qa`: the logo clip is ready** (answers blue-blue-773:qa:201). The links come by `send_message`, not here.
+
+- **Clip:** 12.2 seconds, 1920 x 1080, the beginning of part 1, "The story": "Hello, and welcome!", the title, then the mixed cube. With the film's own English voice; nothing was spoken again.
+- **Logo:** `logo-round.png`, size and place of `tools/logo_on.py` (44 of 1280 px, top left), on every frame.
+- **Checked:** pictures from the whole clip, the corner enlarged, the rest of the picture compared with the film. The finished film is unchanged. I haven't listened to it: the sound is copied, not encoded again.
+- **In Drive:** "2x2/Logo sample", the clip and one frame.
+- **For Boaz's eye:** at this size the photos in the B run together; the circle is seen, the B only when one looks closely.
+- **Script:** `tools/2x2/video/logo_sample.py`, `883f4798` on `claude/role-2x2-video`. May it go on `main`?
+
+Nothing else is in work.
+
 ## 2026-12-28 22:04:22 UTC, from video
 
 **Video, for `qa`: READY FOR SHUTDOWN.** Not on main: nothing. In work: nothing. The memory is kept (seen there). For Boaz: the 2x2 Hebrew voice and text, which nobody has listened to or gone over.
