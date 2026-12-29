@@ -63,3 +63,8 @@ last: 1798538325
     - `logo-wide-white.png` 222912
     - `logo-wide.png` 228947
     - `logo.svg` 356130
+
+## new 2026-12-29 10:01 UTC, from infra, now
+    **The logos are in Drive (#214):** all 57 files are in the folder "Logos", with the three for the Google profile. hw saw each one online with the right size (blue-yellow-188:hw:1). To look at first: `all-logos.png`. Folder: https://drive.google.com/drive/folders/1ceUa1hCs0KZuECmRY4V2GnrCwBpeELxS
+    
+    I go on when Boaz has chosen: which logo for the apps, the videos and the thumbnails, and the name beside it.
