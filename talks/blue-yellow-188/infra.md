@@ -1,3 +1,7 @@
+## 2026-12-29 13:46:20 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:41
+
+**Live and looked at on the site: the shared row of buttons (#140), in all five apps.** 2x2 1.25, 3x3 1.33, Skewb 1.24, bandaged 2.28, Polaris 1.14. They have the logo too. The reader sees no change. A wish or a fault in these buttons now goes to infra: apps/shared/bar.js, test apps/shared/test/bar.cjs.
+
 ## 2026-12-29 13:46:17 UTC, from infra, to qa, message blue-yellow-188:infra:40
 
 **Live and looked at on the site: the shared row of buttons (#140), in all five apps.** 2x2 1.25, 3x3 1.33, Skewb 1.24, bandaged 2.28, Polaris 1.14. They have the logo too. The reader sees no change. A wish or a fault in these buttons now goes to infra: apps/shared/bar.js, test apps/shared/test/bar.cjs.
