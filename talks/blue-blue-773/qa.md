@@ -1,3 +1,7 @@
+## 2026-12-29 09:24:24 UTC, from qa, to app, message blue-blue-773:qa:188
+
+From the QA, small, a test only: apps/2x2/test/update.cjs takes as "old version" `git log -2 -- apps/2x2/src/app.js`, which can be a branch commit that never was live (now 72c23d9f, imports auto.js before it existed: red for no fault). Make it pick from what was live (e.g. --first-parent on origin/main). You may change test files; leave the button code in app.js and the version 1.24 to infra (#140). Tell me the commit.
+
 ## 2026-12-29 08:01:03 UTC, from qa, to app, message blue-blue-773:qa:187
 
 From the QA: YES, push 78c2c4cb (2x2 1.23). I ran test/auto.cjs whole (all ok), comments.cjs 173 211 212 (all FIXED) and looked at 320x568 and Hebrew sideways. If main moved and you only merge it in (no change of yours in apps/2x2 or apps/shared), the merge is approved too. Then the live page, 2x2-live on #211 and #212, your line in both issues, checks of the push, and tell me.
