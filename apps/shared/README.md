@@ -16,6 +16,7 @@ One copy of what every app needs. Only the session "Cube infra" changes it. The 
 | `arrow.js` | how an arrow looks and grows | where the arrows lie: `src/arrows.js` |
 | `voice.js` | the recorded voice: one sentence after the other, on or off in the middle, and the time to read it where there is no clip | what to do with each sentence, `voice.time`, `voice.speed`, `voice.held`, and `voice.key` if the clips are listed by other words |
 | `cubes.js` | "My cubes" (#20, #43, #46): what the browser keeps of the cubes that were begun (the last one, five without a name, those with a name), and the page with the list, the pencil, the trash and the question | the page `#library` and its looks, how a cube looked at the start, where each stands, how it is drawn and opened. The bandaged 5x5 takes only the page: it keeps every cube from photos, `src/mine.js` |
+| `auto.js` | "Auto", the play mode, and the speed button (#211, #212): the group in the corner under the cube, its words and looks, the break between pages, the phone's screen stays on | its times in `src/pace.js`, what a tap does, when it calls `show`, `rest` and `end`: `apps/PLAY-MODE.md`, the last part |
 | `pace.js` | all times of the guiding | only the times that are other in this app: `pace({ outline: 2000 })` in its `src/pace.js` |
 | `assign.js` | every piece has one place: the cheapest way | the costs |
 
