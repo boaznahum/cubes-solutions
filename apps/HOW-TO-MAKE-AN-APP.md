@@ -296,7 +296,7 @@ A line with a number happened to a reader or in a test; the others are to preven
 
 ## The logo (Boaz, 2026-12-29, #214)
 
-An app shows `guides/assets/logo/logo-small.webp`; the browser tab keeps its icon. The code for it is shared (`apps/shared/`, from infra). Which file goes where: `HOW-TO-MAKE-A-GUIDE.md`, "The logo".
+An app shows it as a circle of 28 px at the top left, in Hebrew too: `#logo` in `index.html`, first in the top line, with the line of looks beside `.home`. It stands in the page, not in the code, so that nothing jumps at the start. While guiding it isn't there: a small phone has no room. The same in every app; `apps/shared/test/logo.cjs` checks it. The browser tab keeps its icon. Which file goes where: `HOW-TO-MAKE-A-GUIDE.md`, "The logo".
 
 ## The public address (Boaz, 2026-12-28)
 

@@ -37,7 +37,7 @@ def tests_of(app):
     return getattr(qa, "ALONE", {}), {n.replace(", on the site", "").replace(" on the site", ""): here(c) for n, c in {**getattr(qa, "SITE_TESTS", {}), **qa.TESTS}.items() if isinstance(c, str)}
 
 
-NEEDS = {"menu.cjs": "menu.js", "about.cjs": "menu.js", "own_words.cjs": "none.js", "byhand.cjs": "byhand.js", "drawing.cjs": "drawing.js", "voice.mjs": "voice.js", "cubes.cjs": "cubes.js", "bar.cjs": "bar.js", "reader.mjs": "net.js", "fields.mjs": "net.js", "frame.mjs": ""}      # the shared file that a shared test is about: an app without it (not changed over yet) can't be tested with it
+NEEDS = {"menu.cjs": "menu.js", "about.cjs": "menu.js", "own_words.cjs": "none.js", "byhand.cjs": "byhand.js", "drawing.cjs": "drawing.js", "voice.mjs": "voice.js", "cubes.cjs": "cubes.js", "bar.cjs": "bar.js", "reader.mjs": "net.js", "fields.mjs": "net.js", "frame.mjs": "", "logo.cjs": ""}      # the shared file that a shared test is about: an app without it (not changed over yet) can't be tested with it
 
 
 def uses(app, name):
