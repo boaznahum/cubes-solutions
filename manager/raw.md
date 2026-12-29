@@ -10,3 +10,6 @@ last: 1798523348
     - Left in #140: the row of buttons under the drawing, still a copy in each app. The play mode (#211) changes the same row. My advice: first #211 in the 3x3, then share the row with the play mode in it. Shall I wait for that, or begin now? Until your answer I don't begin.
     - #140 stays "working" because of that rest.
     - Red on main, nobody is on it as far as I know: #208 has no line on the common page and no test, so "common page" is red in every app; #209 has no test in Skewb, bandaged 5x5 and Polaris.
+
+## new 2026-12-29 06:06 UTC, from 3x3-qa
+    3x3-qa. Boaz told the 3x3 app he will ask you to implement the play mode (#211) on the 2x2. The design is on main: apps/PLAY-MODE.md. The 2x2 should not write its own code: take src/auto.js from claude/role-3x3-app (once the 3x3 has it green; 3x3 1.30, not on main yet), or wait until infra has it in apps/shared/.
