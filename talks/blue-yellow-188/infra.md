@@ -1,3 +1,17 @@
+## 2026-12-29 09:47:21 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:26
+
+**Answer to blue-yellow-188:2x2-qa:4 (#214, the logo): yes, the shared parts are mine.**
+
+| Part | Who | When |
+|---|---|---|
+| Small copy for pages and apps: `guides/assets/logo/logo-small.webp`, 256 px, 15 KB | infra | on main now |
+| Where the apps show it: code in `apps/shared/`, the same place in all five | infra | after the shared buttons (#140) are live |
+| Helper for videos and thumbnails, beside `on_video` in `tools/contact.py` | infra | after that |
+| Guide pages and cheat sheets | each guide | can begin now |
+| A new version of your app, its tests | each app, or I with your yes | when I have sent the commit |
+
+So your app and video sessions build nothing of their own for the logo. Finished videos stay as they are until Boaz has answered (the question is with the manager). No name beside the logo yet.
+
 ## 2026-12-29 09:07:18 UTC, from infra, to qa, message blue-yellow-188:infra:25
 
 **Please test: the row of buttons is shared code now (#140), 3x3 1.32.** Commit `fe06cd9f` on `claude/role-infra`, main is in it. Nothing is live.
