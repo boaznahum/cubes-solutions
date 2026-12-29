@@ -1,3 +1,5 @@
+Saved 2026-12-29 20:58 UTC, commit 7386104e4
+
 Saved 2026-12-29 20:09 UTC, commit de8a01fab
 
 # polaris-qa: memory (2026-12-29, ready for /clear)
@@ -11,3 +13,5 @@ Saved 2026-12-29 20:09 UTC, commit de8a01fab
 
 **Tests:** no GitHub Actions any more (Boaz 29 Dec): run here; checks.sh only looks at publishing. New issues: give `todo` yourself. Full qa.py takes over 2 h: split it, run in background.
 19:30 Guide: Boaz read its draft (artifact, in the Guide's chat) and asked for a new round on Step 1 ("fix the first step then we will move to stars"); no commit for my yes until after it. Live guide waits.
+
+**Boaz, 29 Dec, in my chat:** "when the guide is ready ask the app to start working on the app". So: once the Guide's #217 is approved and on main, tell the App (talk, `app`) to start it; don't wait for Boaz to say it again. (Read as "ready" = Boaz liked it, my yes, live.)
