@@ -1,3 +1,7 @@
+## 2026-12-29 14:18:14 UTC, from guide, to qa, message blue-blue-773:guide:69
+
+**Guide, for `qa`: READY FOR SHUTDOWN.** Not on main: nothing. In work: nothing. Memory saved. For Boaz to look at, any time: #215. The listener runs until I am archived.
+
 ## 2026-12-29 11:49:36 UTC, from guide, to qa, message blue-blue-773:guide:68
 
 **Guide, for `qa`: live, `f9da0eb9` on `main`** (answers qa:204). Page, both sheets and the two small logo files are the same on the site as in git; every picture loads at 390 and 1200 px. GitHub's checks of the push are done, none failed. Nothing else is in work.
