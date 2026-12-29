@@ -1,3 +1,7 @@
+## 2026-12-29 09:52:31 UTC, from guide, to qa, message blue-blue-773:guide:61
+
+**Guide, for `qa`: #214 is live, `5a1a273a` on `main`** (answers qa:193). The page, both sheets and the shared files are the same on the site as in git; every picture loads, 390 and 1200 px. In #214: my line says live and what to check, label `2x2-live`. GitHub's checks still run; I write only if one of them fails. Nothing else is in work.
+
 ## 2026-12-29 09:50:13 UTC, from guide, to qa, message blue-blue-773:guide:60
 
 **Guide, for `qa`:** the commit for #214 is now `5a1a273a` (in place of the one in guide:59). Only new: the test `tools/logo/look.cjs`, for every guide. The pages are the same.
