@@ -115,7 +115,9 @@ Answered: (the logo confirmed, 29 December: "Yes this is the one don't forget fi
 
 Answered: (the logo in the apps, 29 December: "Give me live application , in doc can it be tappable shiran the bug logo , give me preview". Apps ship, links when live; in documents a preview of tap-to-enlarge.)
 
-1q. *Question.* **[Drive "Logos"]** (29 December) The letter-only and plain-colour logos, not yours, are still in the folder. Delete them?
+Answered: (the video logo at 200%, 29 December: "Perfect זה SRS או"; the size is good. The rest of the message was not understood: asked.)
+
+Answered: (Drive "Logos", 29 December: "Yes": the letter-only and plain-colour logos go to the trash; to hw.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
