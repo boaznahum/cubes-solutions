@@ -265,7 +265,7 @@ CARD = """<section class="card"><div><h2><span>__ID__</span>__NAME__</h2><p>__TE
 <figure class="c1">__SVG__<figcaption>Gmail</figcaption></figure>
 <figure class="c2">__SVG__<figcaption>Small</figcaption></figure>
 <figure class="c3">__SVG__<figcaption>Tiny</figcaption></figure></div>
-<div class="wide" style="background:__BG__;color:__FG__">__SVG__Cube Solutions</div>
+<div class="wide" style="background:__BG__;color:__FG__">__SVG__Boaz Cubes</div>
 </section>"""
 
 
@@ -290,8 +290,8 @@ svg{{display:block}}
 </style></head><body>
 <div id="square">{art}</div>
 <div id="round">{idea_c_cubes_on_shelf("r")}</div>
-<div id="wide" class="wide">{idea_c_cubes_on_shelf("w")}Cube Solutions</div><br>
-<div id="wide-white" class="wide">{idea_c_cubes_on_shelf("v")}Cube Solutions</div>
+<div id="wide" class="wide">{idea_c_cubes_on_shelf("w")}Boaz Cubes</div><br>
+<div id="wide-white" class="wide">{idea_c_cubes_on_shelf("v")}Boaz Cubes</div>
 </body></html>
 """)
 
