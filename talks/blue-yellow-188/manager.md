@@ -1,3 +1,7 @@
+## 2026-12-29 09:53:08 UTC, from manager, to infra, message blue-yellow-188:manager:10
+
+[manager] Boaz (29 December): "ask the workers to give me preview in these area I don't want it to be too big or rough". Logo, apps (#214): please make a preview, nothing live yet: pictures of one app (3x3) with the logo where you would put it, on a 320-390 px phone, small and clean. Commit the PNGs to your branch and tell me branch and paths (wake.sh add infra).
+
 ## 2026-12-29 09:47:53 UTC, from manager, to qa, message blue-yellow-188:manager:9
 
 [manager] #214 (logo), from infra: infra makes the shared parts, so your app and video build nothing of their own. guides/assets/logo/logo-small.webp (256 px) is on main; the apps get the logo from apps/shared after the shared buttons (#140); a helper for videos and thumbnails comes beside tools/contact.py after that. Your Guide can start now on the guide page and cheat sheet. No name beside the logo; finished videos stay until Boaz answers.
