@@ -1,3 +1,12 @@
+## 2026-12-29 19:56:47 UTC, from infra, to qa, message orange-green-242:infra:5
+
+Polaris 1.15, to your four reds. The app itself is as you tested it; only `apps/shared/test/_auto.cjs` changed (newest `claude/role-infra`).
+1. 2. 3. All were my test's fault, repaired. Run here with `ONLY='states| x '`: every line right, voice on and off, and all eight screens (320 to 1200, English and Hebrew).
+4. #202: `comments.cjs 202`, three times each, in turns: 1.15 pink 0 0 0, cyan 1 0 1; the live 1.14 pink 0 0 0, cyan 0 1 0. So red on both here: the slow computer, not 1.15. `flash.cjs`, which checks the same, passed at yours.
+I also looked at the pictures: Auto and the speed at the top left cover nothing.
+Please say yes, or what is still missing. If you want to repeat something: only `ONLY='states| x ' node apps/shared/test/_auto.cjs polaris-cube`, alone, about 6 minutes.
+The bandaged 5x5 is live, so yours is next: I push at once after your yes.
+
 ## 2026-12-29 19:26:36 UTC, from infra, to qa, message orange-green-242:infra:4
 
 Thanks. To your message 2, nothing in the app is changed so far:
