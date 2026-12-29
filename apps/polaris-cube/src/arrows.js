@@ -7,11 +7,15 @@ function arc(axis, to, high, wide, degrees) {
   const a = unit(axis), k = dot(a, to), u = unit(to.map((v, i) => v - k * a[i])), start = u.map(v => v * wide);
   return row(f => on(spin(a, degrees * (f - .5)), start).map((v, i) => v + a[i] * high));
 }
-/** What it goes round: straight out of the corner, at right angles to the circle (#217). */
-const outward = (c, eye) => { const a = unit(c), long = Math.min(1.5, .62 / Math.sqrt(1 - dot(a, eye) ** 2)); return Object.assign([1.6, 1.6 + long].map(k => a.map(v => v * k)), { axis: true }); };
-/** The arrows of a movement (a step of cube.js), seen from `eye`. A corner behind has its arrow on the side towards us: a clockwise turn would look the other way on its far side. A twist has it on the outer side of the corner, so that the leaves in front stay free. */
+/** A turn or a twist: a ring round the axis of the corner, open at the front, where its head is; draw.js puts the axis through it (#217). Wide for half the puzzle, narrow for the corner alone. */
+function round(c, eye, back, wide) {
+  const a = unit(c), k = dot(a, eye), u = unit(eye.map((v, i) => v - k * a[i])).map(v => v * wide), way = back ? 1 : -1;
+  return Object.assign(row(f => on(spin(a, way * (-245 + 285 * f)), u).map((v, i) => v + c[i] * RING), 60), { axis: c });
+}
+export const RING = 1.24, FAR = 1.5;      // where the ring and the end of the axis are, in corners from the middle
+/** The arrows of a movement (a step of cube.js), seen from `eye`. */
 export function arrows({ kind, what }, eye) {
-  if (kind === 'turn' || kind === 'twist') { const back = what.endsWith("'"), c = corner(what.replace("'", '')), out = ['L', 'B', 'D'].filter(f => dot(AXIS[f], c) > 0); return [arc(c, c.map((v, i) => (kind === 'twist' && out.length === 1 ? (AXIS[out[0]][i]) : i === (c[2] < 0 ? 2 : 0) ? 0 : v)), kind === 'turn' ? 1.02 : 1.35, kind === 'turn' ? 1.08 : .62, (back ? 1 : -1) * (kind === 'turn' ? 120 : 200)), outward(c, eye)]; }
+  if (kind === 'turn' || kind === 'twist') { return [round(corner(what.replace("'", '')), eye, what.endsWith("'"), kind === 'turn' ? .66 : .42)]; }
   if (kind === 'all') return ['URF', 'ULF', 'URB', 'DRF'].map(corner).map(c => arc(c, eye.map((v, i) => v + AXIS.U[i]), 1.5, .5, Math.sign(what) * 230));
   const [axis, degrees] = kind === 'cube' ? [AXIS.U, what] : held(what); if (!degrees) return [];
   const near = dot(unit(axis), eye), to = Math.abs(near) > .9 ? AXIS.U : eye.map((v, i) => v - near * unit(axis)[i]);      // round the side that we see

@@ -2,7 +2,7 @@
 // The marks: script.js. The names of the methods are those of the other apps.
 import { PACE } from './pace.js';
 import { T } from './words.js';
-import { arrows } from './arrows.js';
+import { arrows, FAR, RING } from './arrows.js';
 import { AXIS, CORNERS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
@@ -26,13 +26,13 @@ export class Drawing extends Moving {
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
-    this.s = Math.min(W / (this.small ? 3.6 : 5.2), H / (this.small ? 4.4 : 4.7)); this.x = W / 2; this.y = this.small ? H / 2 : Math.max(1.62 * this.s, (H - 1.5 * this.s) / 2);      // the hidden faces have their places, always: nothing moves when they come
+    this.s = Math.min(W / (this.small ? 4.6 : 5.2), H / (this.small ? 4.4 : 4.7)); this.x = W / 2; this.y = this.small ? H / 2 : Math.max(1.62 * this.s, (H - 1.5 * this.s) / 2);      // the hidden faces have their places, always: nothing moves when they come
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */
   show(cube, marks = [], turning = null) {
-    this.last = [cube, marks, turning]; this.moving = !!turning; this.size(); this.cam = camera(VIEW.yaw, VIEW.pitch); const pose = turning ? turning.pose : cube.pose, how = { ...VIEW, scale: this.s, x: this.x, y: this.y }, grey = this.matters ? q => !this.matters(q) : undefined;
-    if (!draw(this.el, pose, { ...how, grey, paint: this.paint })) return;                      // no picture to be had now: what was drawn last stays
+    this.last = [cube, marks, turning]; this.moving = !!turning; this.size(); const view = this.view || VIEW; this.cam = camera(view.yaw, view.pitch); const pose = turning ? turning.pose : cube.pose, how = { ...view, scale: this.s, x: this.x, y: this.y }, grey = this.matters ? q => !this.matters(q) : undefined;
+    if (!draw(this.el, pose, { ...how, grey, pale: this.stays, paint: this.paint })) return;                      // no picture to be had now: what was drawn last stays
     const over = marks.map(m => m.piece).filter(Boolean), all = [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange'));
     if (!this.small) this.float(cube, turning, how, grey, all, over);
     for (const m of all) {      // orange last: a place that is reached shows its piece
@@ -43,18 +43,20 @@ export class Drawing extends Moving {
       const g = this.g, size = .23 * this.s, [x, y] = this.at(corner(m.place).map(v => v * .66)); g.save(); g.globalAlpha = m.alpha ?? 1; g.font = `700 ${size * 1.15}px ui-monospace, Menlo, 'DejaVu Sans Mono', monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; const wide = g.measureText(T(m.label)).width + .7 * size;
       g.fillStyle = '#fffffff0'; g.strokeStyle = '#1b1b1b'; g.lineWidth = .02 * this.s; g.beginPath(); g.roundRect(x - wide / 2, y - .75 * size, wide, 1.5 * size, .4 * size); g.fill(); g.stroke(); g.fillStyle = '#1b1b1b'; g.fillText(T(m.label), x, y + .04 * size); g.restore();
     }
-    if (this.small) { if (!turning) for (const a of this.arrows) a.axis ? this.axis(a.pts) : arrow(this.g, a.pts.map(p => this.at(p)), this.s * .75); return; }
+    if (this.small) { if (!turning) for (const a of this.arrows) a.axis ? this.axis(a) : arrow(this.g, a.pts.map(p => this.at(p)), this.s * .75); return; }
     if (!turning?.whole) this.front();
     if (this.close && !turning) this.straight(cube);
     if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1;      // a little smaller where there is little height: it stays clear of the cube
       const k = this.s / this.side.s * Math.max(.86, Math.min(1, .86 + .3 * (this.el.height / this.s - 4.5))); g.drawImage(this.side, 0, this.el.height - this.side.height * k, this.side.width * k, this.side.height * k); g.restore(); }
-    if (!turning) for (const a of this.arrows) a.axis ? this.axis(a.pts) : arrow(this.g, a.pts.map(p => this.at(p)), this.s * .62);
+    if (!turning) for (const a of this.arrows) a.axis ? this.axis(a) : arrow(this.g, a.pts.map(p => this.at(p)), this.s * .62);
   }
-  /** What a corner goes round: a thin dark line out of it, broken, with a head (#217). */
-  axis(pts) {
-    const g = this.g, [[x, y], [X, Y]] = pts.map(p => this.at(p)), l = Math.hypot(X - x, Y - y) || 1, u = (X - x) / l, v = (Y - y) / l, h = .2 * this.s, w = .1 * this.s, bx = X - u * h, by = Y - v * h; g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
-    for (const [ink, more] of [['#fff', .07 * this.s], ['#1b1b1b', 0]]) { g.strokeStyle = g.fillStyle = ink; g.lineWidth = .05 * this.s + more; g.setLineDash(more ? [] : [.09 * this.s, .09 * this.s]); g.beginPath(); g.moveTo(x, y); g.lineTo(bx, by); g.stroke(); g.setLineDash([]); g.lineWidth = more || 1; g.beginPath(); g.moveTo(X, Y); g.lineTo(bx - v * w, by + u * w); g.lineTo(bx + v * w, by - u * w); g.closePath(); g.fill(); g.stroke(); }
-    g.restore();
+  /** A corner's axis straight out of it, and the ring round it that shows the way: behind the axis first, then the axis, then what is in front (#217).  */
+  axis({ pts, axis: c }) {
+    const g = this.g, s = this.s * (this.small ? 1.1 : 1), S = this.s, PURPLE = '#7a2fdc', to = p => { const [x, y, z] = on(this.cam, p); return [this.x + x * S, this.y - y * S, z]; }, middle = to(c.map(v => v * RING))[2], q = pts.map(to), wide = .075 * s;
+    const line = (l, w) => { if (l.length < 2) return; for (const [ink, more] of [['#fff', .06 * s], [PURPLE, 0]]) { g.strokeStyle = ink; g.lineWidth = w + more; g.beginPath(); l.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.stroke(); } };
+    const head = ([X, Y], [x, y], h) => { const l = Math.hypot(X - x, Y - y) || 1, u = (X - x) / l * h, v = (Y - y) / l * h; g.beginPath(); g.moveTo(X + u * .75, Y + v * .75); g.lineTo(X - u * .35 - v * .55, Y - v * .35 + u * .55); g.lineTo(X - u * .35 + v * .55, Y - v * .35 - u * .55); g.closePath(); g.strokeStyle = '#fff'; g.lineWidth = .06 * s; g.stroke(); g.fillStyle = PURPLE; g.fill(); };
+    const parts = [[], []]; q.forEach((p, i) => { const k = +(p[2] >= middle), l = parts[k]; if (!i || +(q[i - 1][2] >= middle) !== k) l.push(i ? [q[i - 1]] : []); l[l.length - 1].push(p); });
+    g.save(); g.lineJoin = g.lineCap = 'round'; parts[0].forEach(l => line(l, wide)); const [a, b] = [c.map(v => v * .97), c.map(v => v * FAR)].map(to); line([a, b], wide * 1.25); head(b, a, .27 * s); parts[1].forEach(l => line(l, wide)); head(q[q.length - 1], q[q.length - 3], .25 * s); g.restore();
   }
   /** The word "Front" below the front side: two sides look alike, and every name of a move counts from this one (#217). */
   front() {

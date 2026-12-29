@@ -186,7 +186,7 @@ const facesOf = () => ['L', 'D', 'B'];
 /** What a page shows beside the cube: the ring of the side colours (Step 1), or all moves as small cubes. */
 function extras(s) { drawing.close = null; $('ring').hidden = !s.ring; if (s.ring) $('ring').innerHTML = ring(...s.ring, T('front')); moves(!!s.chart); }
 /** The names of the moves over the cube: on their own page, and at any time with the button "Moves"; a tap closes them again. */
-function moves(on) { const box = $('chart'); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, T(SAY.names.chart), camera(VIEW.yaw, VIEW.pitch).slice(6)); } else { box.hidden = true; box.replaceChildren(); } }
+function moves(on) { const box = $('chart'); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, `${T(SAY.names.chart)} ${T(SAY.names.prime)}`, camera(VIEW.yaw, VIEW.pitch).slice(6)); } else { box.hidden = true; box.replaceChildren(); } }
 let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart); };
 $('movesBtn').onclick = () => ask(!asked); $('chart').onclick = () => { if (asked) ask(false); };
 /** The outline that a sentence names flashes until the sentence is over: pink the piece, cyan its place (#202). In Hebrew too (Boaz, 2026-12-28); t is always the English sentence. */
