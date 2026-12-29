@@ -163,8 +163,8 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes | yes | yes | yes |
 | Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes | yes | yes | yes |
 | **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. The two older ideas, only the sequence (#33, #34, #35) and only the talking (#72, #73, #74), are part of it (#82, #83, #84) | yes | yes | yes | yes | yes |
-| **A play mode:** one tap, and the solution plays by itself to the end, or until the reader goes back to the regular mode; Pause works in it (Boaz, 2026-12-28). **The design, with his yes of 2026-12-29: [PLAY-MODE.md](PLAY-MODE.md)**, the states of the screen, the buttons in each, the break, and how to build it. Live in the 3x3 app first, since 1.30 (#211) | yes | yes | yes | yes | #211 |
-| **The speed also with the voice,** in one button beside Auto (Boaz, 2026-12-29): [PLAY-MODE.md](PLAY-MODE.md), "The speed" (#212) | yes | yes | yes | yes | #212 |
+| **A play mode:** one tap, and the solution plays by itself to the end, or until the reader goes back to the regular mode; Pause works in it (Boaz, 2026-12-28). **The design, with his yes of 2026-12-29: [PLAY-MODE.md](PLAY-MODE.md)**, the states of the screen, the buttons in each, the break, and how to build it. Live in the 3x3 app first, since 1.30 (#211) | yes | yes | yes | yes | yes |
+| **The speed also with the voice,** in one button beside Auto (Boaz, 2026-12-29): [PLAY-MODE.md](PLAY-MODE.md), "The speed" (#212) | yes | yes | yes | yes | yes |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes | yes | yes | yes |
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes | yes | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes | yes | yes | todo |
@@ -397,7 +397,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 | `spoken` | the same for the voice (#212, [PLAY-MODE.md](PLAY-MODE.md)) | 0.75, 1, 1.25 |
 | `autoBreak`, `autoTurn`, `autoLongest`, `autoLook` | Auto (#211): the break after a page, more for each turn, never more than; the look at the cube after the button to the next step | 1500, 1000, 6000, 3000 |
 
-- On the page: `#rolled` holds the older sentences (`.old`) and `#subtitle`, the newest alone. `#pace` has three buttons, `data-pace`, seen only without the voice, in the free corner beside the cube, so that nothing moves. Kept as `<app>-pace`. **New since #212 (3x3 first):** one speed button, also with the voice, and Auto above it: [PLAY-MODE.md](PLAY-MODE.md).
+- On the page: `#rolled` holds the older sentences (`.old`) and `#subtitle`, the newest alone. `#pace` has Auto and the speed (`apps/shared/auto.js`, #211, #212), also with the voice, in the free corner beside the cube, so that nothing moves. Kept as `<app>-pace`. **New since #212 (3x3 first):** one speed button, also with the voice, and Auto above it: [PLAY-MODE.md](PLAY-MODE.md).
 
 ## 6. The clips are made in the cloud session
 
@@ -429,7 +429,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 | the whole page in a phone-sized browser, both ways, to the end; voice and turn never together; missing clips | most faults were in the order of things |
 | many screen sizes: the newest line is seen, no button covers it | an iPhone in Safari has less room than you think |
 
-- Split browser tests into parts that run at the same time. A GitHub workflow runs the quick ones after every change of the guide or the app.
+- Split browser tests into parts that run at the same time. No GitHub Action runs them (Boaz, 2026-12-29): run them yourself before the push.
 - Big runs (1000 cubes and more) are the job of the session "Bandaged cube tester and watcher".
 - Look at pictures of every changed screen yourself before you say it is done.
 

@@ -79,7 +79,7 @@ On the very first page "To the start of the step" and "Back" are grey, as before
 
 The file makes the group with both buttons, their words and their looks, the length of the break, and keeps the screen on. **An app takes the whole file and changes nothing in it.**
 
-1. `src/pace.js`: `autoBreak: 1500, autoTurn: 1000, autoLongest: 6000, autoLook: 3000, spoken: { slow: .75, normal: 1, fast: 1.25 }`. `index.html`: the group is `<div id="pace" data-own></div>` in `#cubebox`; the three old buttons and the looks of `#pace` go away (Polaris has it at the top left: it comes to the corner too).
+1. `src/pace.js`: `autoBreak: 1500, autoTurn: 1000, autoLongest: 6000, autoLook: 3000, spoken: { slow: .75, normal: 1, fast: 1.25 }`. `index.html`: the group is `<div id="pace" data-own></div>` in `#cubebox`; the three old buttons and the looks of `#pace` go away (in the Polaris it stays at the top left, also in Hebrew: the hidden faces and the corner "straight on" have the two corners below; one line of CSS).
 2. `src/app.js`: every app has the row of buttons from `apps/shared/bar.js` already. Give it `auto: { box: $('pace'), PACE }`, and take `const { auto } = bar;`. With that the switch, Pause, Next, the menu and "to the next step" do in Auto what the tables above say.
 3. After it: `import { Speed } from '../../shared/auto.js'`, `const speed = new Speed({ box: $('pace'), turned: to => { keep the choice; quiet(); } })`.
 4. At the end of a page (`go`): `await auto.rest(auto.after(turns), tempo, () => bar.gate, over)`. The page stays "busy" in the break, so Pause, the menu and >> work there as they do while it talks. At its beginning: `if (bar.looks(i))` the look at the cube, `PACE.autoLook`, without talk.

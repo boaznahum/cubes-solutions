@@ -19,6 +19,8 @@ A live Polaris Cube on the phone. Under construction. The plan: `PLAN.md`. The r
 | `test/site.cjs`, `test/live.cjs` | The page as a reader sees it, on four screens |
 | `test/update.cjs` | A new version comes while a browser still keeps the old files |
 | `test/stress.py` | Many mixed cubes against `model.py`; `broken`: does it find crude mistakes? |
+| `../shared/test/_auto.cjs polaris-cube` | Auto and the speed (#211, #212), in the app itself |
+| `test/corner_look.cjs` | Pictures of each kind of page, and does the group with Auto cover something of the drawing? |
 | `test/one_voice.cjs` | The speaker at the top: every sentence, off and on, while loading, clips missing; never the phone's own voice; with made-up clips |
 | `test/real_voice.cjs` | The recorded clips through a whole cube and the lessons, both languages and ways |
 
