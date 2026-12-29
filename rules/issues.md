@@ -29,7 +29,7 @@
   5. **A new app:** each open wish gets a line and its label. A closed one stays closed: the new app has it from its first version, and its QA tests it. Something is missing there: an issue of its own, for that app.
   6. **Found again later in one app:** open the same issue again, only for that app: its label comes back, its line is unticked and names the version. The others stay ticked. The QA adds a test for it.
 - **Priority** (Boaz, 2026-12-25): the label `urgent` comes before everything else, no label is normal, `later` only when nothing else is left. The same priority: the lowest number first. Boaz sets it; suggest one, but don't change his. Look at the labels again before you start the next issue.
-- **No GitHub Actions** (Boaz, 2026-12-29: "Stop all GitHub actions for this repo"): the workflows in `.github/workflows/` start by hand only; don't add `push`, `schedule` or `issues` to one. Run the tests yourself before the push to `main`. Only the publishing of the site (GitHub Pages) still runs.
+- **No GitHub Actions** (Boaz, 2026-12-29: "Stop all GitHub actions for this repo", then "remove all"): the repository has no workflows; don't add one. Run the tests yourself before the push to `main`. Only the publishing of the site (GitHub Pages) still runs.
 - **After every push to `main` the QA looks that the site was published:** `bash tools/checks.sh`, about 5 minutes later.
 - **Commits:** write `#7` in the message, for each issue that the commit is about. Never "Fixes #7", "Closes #7" or "Resolves #7": on `main` they close the issue.
 - **When the fix is on the site:** look at the live page, take `working` off, put `live-check` on, and write one short comment: what changed, and where to look.
