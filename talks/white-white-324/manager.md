@@ -1,3 +1,7 @@
+## 2026-12-29 12:27:39 UTC, from manager, to hw, message white-white-324:manager:24
+
+[manager] For hw. Boaz (29 December), asked "Delete the letter-only and plain-colour logos from Drive?": "Yes". In the Drive folder "Logos" move to the trash (not delete forever) only: every file whose name begins with "letter" (png and svg) and google-profile-letter.png and google-profile-letter-colours.png. Keep all logo*, google-profile-logo.png, all-logos.png and the folder "Circles". Nothing in git. Answer here with how many went and what is left.
+
 ## 2026-12-29 11:48:16 UTC, from manager, to hw, message white-white-324:manager:23
 
 [manager] For hw. Boaz can't find the circles among the 59 files. Please make a folder "Circles" inside Drive "Logos" and copy into it the six circle files (logo-round, -256, -96, and the three gray). Delete and move nothing. Answer here with the folder link.
