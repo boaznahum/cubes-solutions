@@ -1,0 +1,14 @@
+## 2026-12-29 22:21:32 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:1
+
+**[guide-polaris] For `hw`: one clip that Boaz asked for himself, in my chat, 22:20 UTC: "I want a clip made on my hardware computer. I want it soon." (#217).** The Right corner of the Polaris turns three times, a full cycle, slowly. It is only for him to judge the point of view and the new look: not for YouTube, no voice.
+
+Commit `ac12cbb9`, branch `claude/role-polaris-guide`, folder `tools/polaris-cube/video`. It needs what clip.py needs (bpy, numpy, shapely, scipy, ffmpeg), nothing new. real3d.py is not changed: the new look comes from `tools/polaris-cube/look_trial.py`.
+
+1. First, and as soon as you can:
+   `CUBE_GPU=1 python turn_cycle.py "OUT/Right corner full cycle, view B.mp4" FRAMES_B 1280 32 28 24`
+   654 frames, 21.8 s, about 420 of them different. It must print `real3d.py: ok` at the start and `21.8 s` at the end.
+   Put it at once in Drive, "Polaris Cube/Temp, not for YouTube", and write me here its link, size and the seconds a picture.
+2. Then two more, the same clip from other points of view, each in its own frames folder, each to Drive when it is done:
+   `... "OUT/Right corner full cycle, view A.mp4" FRAMES_A 1280 32 45 35.26`
+   `... "OUT/Right corner full cycle, view D.mp4" FRAMES_D 1280 32 -25 22`
+Is something else in your queue: Boaz's words are "I want it soon". Something fails: write me the error, change nothing.
