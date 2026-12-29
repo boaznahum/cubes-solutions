@@ -16,6 +16,8 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 /* the menu button, closed; the rest of the menu is in ../shared/menu.js (#141) */
 #menuBtn { width: 44px; height: 44px; margin: -.5rem 0; margin-inline-start: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: inline-grid; place-items: center; vertical-align: middle; }
 .home { white-space: nowrap; display: inline-flex; align-items: center; position: relative; } #version { margin-inline-start: 0; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
+/* the logo (#214): at the top left, also in Hebrew; not where "I'm lost" stands: no room on a small phone. Tested by ../shared/test/logo.cjs */
+#logo { flex: none; width: 28px; height: 28px; margin-right: 12px; } .crumb > .home { margin-inline-end: auto; } [dir=rtl] #logo { order: 9; margin-right: 4px; } .crumb:has(> #tools:not([hidden])) > #logo { display: none; }
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
 #thumbs button { padding: 0; overflow: hidden; border-width: 3px; aspect-ratio: 3/4; position: relative; }

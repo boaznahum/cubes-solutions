@@ -531,6 +531,7 @@ const TESTS = {
   } },
   59: { says: 'when the photos fit more than one cube, ask for the yellow and blue layout', test: s => TESTS[53].test(s) },      // four at the most here, so all of them at once: the second half of 53
 };
+Object.assign(TESTS, require('../../shared/test/_common.cjs')('bandaged-5x5-step2'));
 /** The faces of a ready cube as facesOf gives them, the blue middle in front, after a turn; piece: [its squares, by how many places its colours go round]. */
 const turned = (p, name, turn, piece = []) => p.evaluate(async ([name, turn, piece]) => {
   const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { ready } = await load('bank.js'), { pieceOf } = await load('cube.js'), c = ready((await (await fetch('cubes.json')).json()).find(x => x.name === name)); if (turn) c.turn(turn); while (c.colours.F33 !== 'B') c.turn('y');

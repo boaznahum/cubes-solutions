@@ -30,6 +30,8 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 /* the version, in the first line beside the link that every screen has (#128): no line and no height of its own */
 #menuBtn { width: 44px; height: 44px; margin: -.5rem 0; margin-inline-start: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: inline-grid; place-items: center; vertical-align: middle; }
 .home { white-space: nowrap; display: inline-flex; align-items: center; position: relative; } #version { margin-inline-start: 0; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
+/* the logo (#214): at the top left, also in Hebrew; not where "I'm lost" stands: no room on a small phone. Tested by ../shared/test/logo.cjs */
+#logo { flex: none; width: 28px; height: 28px; margin-right: 12px; } .crumb > .home { margin-inline-end: auto; } [dir=rtl] #logo { order: 9; margin-right: 4px; } .crumb:has(> #tools:not([hidden])) > #logo { display: none; }
 .notice { color: #c0261f; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .notice { color: #ff8b85; } }
 .early { animation: early 1s ease-in-out infinite alternate; } @keyframes early { to { opacity: .4; } }
@@ -117,7 +119,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New Skewb</button></span></div>
+  <div class="crumb"><img id="logo" src="../../guides/assets/logo/logo-round-96.png" width="28" height="28" alt=""><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New Skewb</button></span></div>
   <h1 id="name">Skewb: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
