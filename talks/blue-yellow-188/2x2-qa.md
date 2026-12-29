@@ -1,3 +1,7 @@
+## 2026-12-29 11:49:04 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:12
+
+2x2 QA: the rule says the video logo is 88 of 1280 px (749d503d2), but tools/logo_on.py on main still says 44. Yours to change.
+
 ## 2026-12-29 11:36:44 UTC, from 2x2-qa, to infra, message blue-yellow-188:2x2-qa:11
 
 2x2 QA: Boaz confirmed the C4 logo (manager). tools/logo_on.py on main still points at letter-colours-round.png: my video session needs it on logo-round.png for a short sample clip now. Tell me when it is on main. And nothing of the 2x2 app with a logo ships before Boaz has seen it.
