@@ -18,7 +18,7 @@ Boaz chose it on 2026-12-29: the letter B made of joined tiles, a photo of one o
 | `logo-wide-white.png` | The same with white letters: dark pages and videos |
 | `logo.svg` | The source picture, square, for any other size |
 
-**The one that is used everywhere** (Boaz, 2026-12-29): the B in plain colours in a circle. On the web `letter-colours-round.svg` (1 KB, sharp at every size), in a video or thumbnail `letter-colours-round.png`.
+**The one that is used everywhere: Boaz's own, "C4"** (2026-12-29), the B of photos of his cubes with the shelf behind it, in a circle. On a page `logo-round-96.png` (18 KB), on a black-and-white sheet `logo-round-gray-96.png`, in a video or thumbnail `logo-round.png`. **Never the plain-colour B or the letter alone:** "this not my logo".
 
 **Every kind, on one picture: `all-logos.png`** (Boaz, 2026-12-29: "a directory with all kind of logos"). The names are made of:
 
@@ -26,11 +26,11 @@ Boaz chose it on 2026-12-29: the letter B made of joined tiles, a photo of one o
 |---|---|
 | `google-profile-` | for the Google profile: square, 1024 px, colour to the edges, the B inside the round crop. The same pictures as `logo-gmail`, `letter-square`, `letter-colours-square` |
 | `logo-` | the whole logo, the shelf behind the B |
-| `letter-` | only the B with the photos; `letter-colours-` in plain colours, the clearest one when very small; `letter-black`, `letter-white` in one colour |
+| `letter-` | only the B with the photos; `letter-colours-` in plain colours; `letter-black`, `letter-white` in one colour |
 | `square`, `rounded`, `round` | the shape. The whole logo in colour: `logo-gmail` is the square, `logo-documents` the one with round corners. No shape: the letter alone, transparent behind it |
 | `gray` | for black-and-white printing |
 | `wide` | with the name beside it, `-white` for a dark page |
-| `-256` | 256 px. Without it 1024 px |
+| `-256`, `-96` | 256 px, 96 px (for 28 or 30 px on a page). Without it 1024 px |
 
 At very small sizes (a browser tab) the photos blur: the site's `guides/assets/favicon.svg` stays for that.
 
