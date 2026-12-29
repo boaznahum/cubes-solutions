@@ -176,7 +176,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes | yes | yes | yes |
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes | yes | yes | yes |
 | **The pages that lead to an app show its version** (the list of apps, the list of guides, the guide), read from `src/version.js`, so a new version changes no page (Boaz, 2026-12-29) | yes | yes | yes | yes | yes |
-| **The logo,** one for everything (Boaz, 2026-12-29) | yes | yes | yes | #214 | yes |
+| **The logo,** one for everything (Boaz, 2026-12-29) | yes | yes | yes | yes | yes |
 | A menu at the top left, in place of "← The guide": the guide, all apps (the page `apps/`, #159), release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135, #136, #137); "About" begins with "Made by Boaz Nahum and Claude" (Boaz, 2026-12-26: "Give me credit", "Boaz and Claude", #161); shared code (#141): `apps/shared/menu.js`, and each app's texts in `src/notes.js` | yes | yes | yes | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes | yes | yes | yes |
 | Pink outline with white edges on the piece that moves, from the first turn to the last; every piece that changes places has one (#3). Pink since 2026-12-28 (Boaz, #156), before that orange; the colours: `apps/shared/marks.js`; in the code its mark is still called `orange` | yes | yes | yes | yes | yes |
