@@ -13,6 +13,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Long or simple?** (Boaz, 27 December, 22:40 UTC: "if tasks are long then call them long-term tasks simple tasks are tasks"): only a simple thing of a few minutes is a task; a try of several steps on a real puzzle is long-term.
 - **Long-term tasks are not popped from the queue** (Boaz, 2026-12-27: "it's a long-term task. I don't want to add it to the queue"). A *task* is something Boaz does in a few minutes. A *long-term task* takes longer or has no hurry (review a guide, listen to videos): it stands in its own list below and never comes with "next". **It is counted in the last line, after the tasks** (Boaz, 2026-12-28: "I need to see them just that I need explicitly ask to pop next"): "🔴 **3 tasks, 7 long-term**". Only "next long task" shows the first of them, "long tasks" the list; it stays until it is done.
 - **"Next a", "next n", "next q", "next t"** (Boaz, 2026-12-27: "next n"): the first answer, notification, question or task. "Next", "next item", "next item from queue": the first item of all, by the priority (pending, answers, notifications, questions, tasks), at once and alone: no question back which kind, no list, nothing before it (Boaz, 2026-12-27: "When I say next item from queue, just bring me the next item. According to the priority").
+- **A popup only for what needs Boaz's feedback** (Boaz, 2026-12-29: "Not any next !!! Only things that need my feedback"), not for every "next" item. Which categories get one: Boaz is choosing; until then: blocks others, pending, questions, tasks yes; answers, notifications, long-term no.
 - **"Next q" ("next", "ask me"):** give the first one alone, a question or news, with its picture or link, short, with its prefix. Answered: (#140, 28 December, about 20:30 UTC, Boaz: "wait, refresh": wait for the Polaris tests and green; to Cube infra.)
 Answered: take it out here, pass the answer on, say how many are left.
 - **Every new question goes in here, also one that comes with an answer Boaz asked for** (Boaz, 2026-12-27: "why the message above didn't enter the queue?"): the result and its question are one item. A new question goes in here, small ones on top; among those, what stops a session comes first.
@@ -36,6 +37,8 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 Nothing.
 
 ## Pending
+
+**[#216, 2x2 part 1 with the logo]** (29 December) Do you approve the video? https://drive.google.com/file/d/1B4LBFPaJ5HgIB4cOc7i2iE1XVsBcbqO5/view
 
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
