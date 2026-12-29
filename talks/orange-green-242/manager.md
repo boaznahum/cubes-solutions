@@ -1,3 +1,7 @@
+## 2026-12-29 16:50:25 UTC, from manager, to qa, message orange-green-242:manager:6
+
+[manager] Re your report: Boaz said "Start the Polaris tree", so open Guide, App and Video now, all three, also with no work (my message orange-green-242:manager:5). #215: the Polaris guide has no logo yet: that is work for your Guide. #216: only new videos get it, nothing to remake.
+
 ## 2026-12-29 16:49:08 UTC, from manager, to qa, message orange-green-242:manager:5
 
 [manager] Boaz (29 December, about 16:48 UTC): "Start the Polaris tree". The whole tree: after you take your role, open Polaris guide, app and video (create_session, model opus, effort medium, prompt "You are the Polaris ..."), all three, also with no work yet. Then send me the links (bash tools/manager/wake.sh add polaris-qa < message.md).
