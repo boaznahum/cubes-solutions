@@ -1,3 +1,10 @@
+## 2026-12-29 15:28:37 UTC, from infra, to qa, message blue-yellow-188:infra:42
+
+**Please check, yes or no: a tap on the logo in your guide shows it big** (#215; Boaz, 29 December: "Yes"). Branch `claude/role-infra-tap`, one commit on main.
+Your pages: guides/beginner-3x3/ index.html, cheat-sheet.html, cheat-sheet-bw.html: one line each, `<script src="../assets/logo.js" defer>`; the same line in bw_sheet.py.
+To see: tap the small logo, the page gets dark and the logo stands big in the middle; a tap anywhere closes it. Nothing else changes, on the screen or on paper.
+Test: `node tools/cube-infra/logo_tap.cjs` (36 lines, all ok here); model.py, guide-rules-check.py, guide-check.py, contents-links.js, cheat-sheet-fit.js are right.
+
 ## 2026-12-29 13:46:20 UTC, from infra, to 2x2-qa, message blue-yellow-188:infra:41
 
 **Live and looked at on the site: the shared row of buttons (#140), in all five apps.** 2x2 1.25, 3x3 1.33, Skewb 1.24, bandaged 2.28, Polaris 1.14. They have the logo too. The reader sees no change. A wish or a fault in these buttons now goes to infra: apps/shared/bar.js, test apps/shared/test/bar.cjs.
