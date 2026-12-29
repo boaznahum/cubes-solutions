@@ -45,8 +45,6 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .35; }
 #rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
 #rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
-/* slow, normal, fast: in the free corner beside the cube, so that nothing moves when they come */
-#cubebox { position: relative; } #pace { position: absolute; bottom: 0; inset-inline-start: 0; display: grid; width: 62px; } #pace[hidden] { display: none; } #pace button { padding: 0; min-height: 34px; font-size: .8rem; border-radius: 0; } #pace button + button { border-top: 0; } #pace button:first-child { border-radius: 10px 10px 0 0; } #pace button:last-child { border-radius: 0 0 10px 10px; } #pace [aria-pressed=true] { background: var(--fg); color: var(--bg); }
 #lines { list-style: none; padding: 0; margin: 0; } #lines li { padding-block: .15rem; padding-inline: 1.7rem 0; position: relative; } #lines li.small { margin-inline-start: 1.7rem; }
 #lines li[data-ok]::before { position: absolute; inset-inline-start: .1rem; font-weight: 700; } #lines li[data-ok=true]::before { content: "✓"; color: #1f8a4c; } #lines li[data-ok=false]::before { content: "✗"; color: #d8312c; }
 #back:disabled { opacity: .4; cursor: default; }
@@ -93,6 +91,7 @@ i.green { background: #1f7a43; } i.blue { background: #2362a8; } i.grey { backgr
   main.guiding { max-width: 900px; }
   #stage { display: grid; min-height: 0; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; }
   #stage > * { grid-column: 2; } #rolled { height: 4.05em; } #guide #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; align-self: start; } #guide #cube { max-width: calc((100svh - 3.4rem) / 1.02); }
+  #bar :is(#first, #back, #pause, #fast, #skip) { width: clamp(2.5rem, 6.4vw, 3.5rem); }      /* the row has half of the screen */
 }
 #palette { margin-top: .5rem; display: flex; gap: .4rem; justify-content: center; } #palette[hidden] { display: none; } #palette button { width: 46px; height: 46px; min-height: 0; padding: 0; border: 2px solid var(--line); }
 #palette [aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }

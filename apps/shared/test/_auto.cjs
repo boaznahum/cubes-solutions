@@ -5,8 +5,9 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
 const APPS = {
   '2x2': { keep: '2x2', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 229, 360: 294, 390: 317, 667: 274, 844: 332, 1200: 450 } },
   'beginner-3x3': { keep: 'beginner-3x3', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 223, 360: 294, 390: 317, 667: 274, 844: 332, 1200: 450 } },
+  'bandaged-5x5-step2': { keep: 'bandaged-step2', cubes: [16, 18], ways: ['learn', 'quick'], one: m => !/[2xyz]/.test(m), size: { 320: 220, 360: 251, 390: 275, 667: 271, 844: 329, 1200: 408 } },
   skewb: { keep: 'skewb', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 233, 360: 299, 390: 317, 667: 274, 844: 332, 1200: 450 } },
-}, A = APPS[app]; if (!A) { console.error(`APP is missing: ${Object.keys(APPS).join(', ')}`); process.exit(2); }
+}, A = { ways: ['beginner', 'advanced'], ...APPS[app] }; if (!A.keep) { console.error(`APP is missing: ${Object.keys(APPS).join(', ')}`); process.exit(2); }
 const { open, ready } = require(`../../${app}/test/site.cjs`);
 (async () => {
   if (out) fs.mkdirSync(out, { recursive: true });
@@ -21,13 +22,13 @@ const { open, ready } = require(`../../${app}/test/site.cjs`);
       window.locks = 0; Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => { window.locks++; return { released: false, release() { if (!this.released) { this.released = true; window.locks--; } return Promise.resolve(); } }; } } });
       window.pages = []; let was = -1; setInterval(() => { const k = JSON.parse(localStorage.getItem(keep) || 'null'); if (k && !document.getElementById('guide').hidden && k.at !== was) { was = k.at; window.pages.push([was, performance.now()]); } }, 10);
     }, [times, blind, A.keep]);
-    if (he) { await p.click('#lang'); await p.waitForTimeout(200); } await ready(p, cube); if (way) await p.click(`[data-way=${way}]`); if (!voice) await p.click('#sound'); return p;
+    if (he) { await p.click('.crumb #lang, .crumb .lang'); await p.waitForTimeout(200); } await ready(p, cube); if (way) await p.click(`[data-way=${way}]`); if (!voice) await p.click('#sound'); return p;
   };
   const SHORT = { sentence: 500, letter: 0, shortest: 500, beforeMoves: 300 }, QUICK = { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, nextPage: 60, turn: 60, halfTurn: 60, afterTurn: 20, firstWords: 20, outline: 40, outlineNamed: 40, arrow: 40, roll: 30, flash: 60 };
-  const see = p => p.evaluate(keep => { const $ = id => document.getElementById(id); return { at: JSON.parse(localStorage.getItem(keep)).at, auto: $('auto').getAttribute('aria-pressed') === 'true', off: ['first', 'back', 'pause', 'next', 'fast', 'skip', 'auto'].filter(b => $(b).disabled).join(' '), pause: $('pause').getAttribute('aria-label'), next: $('next').classList.contains('unasked') ? 'outline' : 'filled', blinks: $('next').classList.contains('calls'), fast: $('fast').className === 'on', text: $('subtitle').textContent, part: $('part').textContent, where: $('where').textContent, locks: window.locks }; }, A.keep);
+  const see = p => p.evaluate(keep => { const $ = id => document.getElementById(id); return { at: JSON.parse(localStorage.getItem(keep)).at, auto: $('auto').getAttribute('aria-pressed') === 'true', off: ['first', 'back', 'pause', 'next', 'fast', 'skip', 'auto'].filter(b => $(b).disabled).join(' '), pause: $('pause').getAttribute('aria-label') || $('pause').textContent.trim(), next: $('next').classList.contains('unasked') ? 'outline' : 'filled', blinks: $('next').classList.contains('calls'), fast: $('fast').className === 'on', text: $('subtitle').textContent, part: ($('part') || $('lines')).textContent, where: $('where').textContent, locks: window.locks }; }, A.keep);
   const speed = async (p, to) => { for (let k = 0; k < 3 && await p.getAttribute('#speed', 'data-now') !== to; k++) await p.click('#speed'); };
   const on = p => p.click('#auto'), at = async p => (await see(p)).at, page = (p, n, timeout = 40000) => p.waitForFunction(([n, keep]) => JSON.parse(localStorage.getItem(keep)).at >= n, [n, A.keep], { polling: 20, timeout }).then(() => true, () => false);
-  const waits = p => p.waitForFunction(() => document.getElementById('pause').getAttribute('aria-label') === 'Repeat' && document.getElementById('next').classList.contains('calls')      /* not a page that goes on by itself: without the voice Next is on there too */, null, { polling: 20, timeout: 60000 });
+  const waits = p => p.waitForFunction(() => (document.getElementById('pause').getAttribute('aria-label') || document.getElementById('pause').textContent.trim()) === 'Repeat' && document.getElementById('next').classList.contains('calls')      /* not a page that goes on by itself: without the voice Next is on there too */, null, { polling: 20, timeout: 60000 });
   /** To the break of a page that waits without Auto and has a turn: the turn is over, the app rests. */
   const toBreak = async p => { for (let k = 0; k < 40; k++) { const n = await at(p), turned = await p.evaluate(() => window.turns.length); await page(p, n + 1); if (await p.evaluate(t => window.turns.length > t, turned)) break; } const from = await p.evaluate(() => window.turns.length); await p.waitForFunction(n => window.turns.length > n, from, { polling: 10, timeout: 60000 }); await p.waitForTimeout(120); };
   const jobs = [];
@@ -88,7 +89,7 @@ const { open, ready } = require(`../../${app}/test/site.cjs`);
     const step = s => +/\d+/.exec(s.where)[0], where = step(await see(p)); await p.click('#skip'); await p.waitForTimeout(150); let s = await see(p); n = s.at; ok(step(s) > where && /must look like this now/.test(s.part) && !s.text, `to the next step: "${s.part}"`); await p.waitForTimeout(2000); s = await see(p); ok(s.at === n && !s.text, 'it stays quiet for a look at the cube'); await p.waitForTimeout(2200); s = await see(p); ok(s.auto && (s.text || s.at > n), 'after 3 seconds it plays on');
     await p.click('#first'); await p.waitForTimeout(150); await still('to the start of the step: Auto stays on');
     for (const id of ['lang2', 'lang2', 'sound', 'sound']) { await p.click('#' + id); await p.waitForTimeout(200); ok((await see(p)).auto, `${id === 'sound' ? 'the voice' : 'the language'}: Auto stays on`); }
-    await p.click('[data-way=advanced]'); await p.waitForTimeout(200); ok((await see(p)).auto, 'Advanced: Auto stays on'); n = await at(p); ok(await page(p, n + 1), 'and it plays on');
+    await p.click(`[data-way=${A.ways[1]}]`); await p.waitForTimeout(200); ok((await see(p)).auto, 'Advanced: Auto stays on'); n = await at(p); ok(await page(p, n + 1), 'and it plays on');
     // the menu and the locked phone only hold it
     n = await at(p); await p.click('#menuBtn'); await p.waitForTimeout(300); ok((await see(p)).locks === 0, 'the menu holds it'); await p.keyboard.press('Escape'); await p.waitForTimeout(400); await still('the menu is closed: it goes on by itself');
     const hide = is => p.evaluate(is => { Object.defineProperty(document, 'hidden', { configurable: true, value: is }); Object.defineProperty(document, 'visibilityState', { configurable: true, value: is ? 'hidden' : 'visible' }); document.dispatchEvent(new Event('visibilitychange')); }, is);
@@ -104,7 +105,7 @@ const { open, ready } = require(`../../${app}/test/site.cjs`);
     ok(!p.errors.length, `no errors ${p.errors}`);
   });
   // from the first page to the solved cube with one tap: every page comes, one after the other
-  for (const [way, voice, cube] of [['beginner', false, A.cubes[0]], ['advanced', false, A.cubes[1]], ['advanced', true, A.cubes[0]]]) job(`to the end, ${way}, voice ${voice ? 'on' : 'off'}`, async ok => {
+  for (const [way, voice, cube] of [[A.ways[0], false, A.cubes[0]], [A.ways[1], false, A.cubes[1]], [A.ways[1], true, A.cubes[0]]]) job(`to the end, ${way}, voice ${voice ? 'on' : 'off'}`, async ok => {
     if (voice) wav.writeUInt32LE(wav.length - 44, 40);
     const p = await start({ way, voice, cube, blind: true, times: { ...QUICK, autoBreak: 60, autoTurn: 10 } }); await on(p); const end = await p.waitForFunction(() => document.getElementById('auto').disabled && document.getElementById('title').textContent === 'Solved!' ? 'end' : performance.now() - window.pages[window.pages.length - 1][1] > 30000 && 'stuck', null, { polling: 50, timeout: 280000 }).then(h => h.jsonValue(), () => '').then(is => is === 'end') /* only a page that stays for 30 s is a fault */, s = await see(p), l = await p.evaluate(() => window.pages.map(([i]) => i));
     ok(end, `the solved cube, page ${s.at}`); const gaps = l.filter((n, k) => k && n !== l[k - 1] + 1 && n !== l[k - 1]); ok(!gaps.length, `every page came${gaps.length ? ', but not before ' + gaps.join(', ') : ''}`); ok(!s.auto && !s.locks && /next/.test(s.off), 'there Auto is off, and grey like Next'); if (out) await p.screenshot({ path: path.join(out, `end-${way}.png`) });
