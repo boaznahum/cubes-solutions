@@ -1,39 +1,41 @@
-Saved 2026-12-28 19:33 UTC, commit 1de514ad
+Saved 2026-12-29 22:24 UTC, commit ac12cbb9
 
-# polaris-guide: memory (2026-12-28, 19:35 UTC). Closed: nothing in work, all on main
+# polaris-guide: memory (2026-12-29, 22:30 UTC). In work: the look of the drawing model, then the new guide (#217)
 
-The session of 19:14 to 19:35 UTC only took the role and waited: nothing of the guide changed, no order came. Issues #120, #194 (live-check) and #155 (blocked: three clips with voice, for Boaz) were read and are right.
+Boaz asked this session to save all so that he can start a new one. Nothing is uncommitted. **The branch is NOT on main and must not go there yet:** it holds the draft of the new guide up to Step 1 and the trial of the look.
 
-**State:** 29 figures and both cheat sheets live. Since 2026-12-28, 13:54 UTC all arrows are purple with a white edge (b3b91acc, #120); "Under construction" is off the list of guides. The QA approved both, looked at on the site.
-**The numbers 1 to 29 must not change while Boaz reviews the pictures:** no picture added, removed or moved without asking the QA.
+## Boaz's order of work (his words, in my chat, 2026-12-29)
+"Your goal is to improve the core component that generate images and it's responsible to the quality of images in the video. Guide and application. This is the goal before any fix to the guide, application, or video." And through the QA: "let me see a preview before committing."
+So: first the look of `tools/polaris-cube/real3d.py`, then the guide. Boaz writes in the Guide's chat himself: each thing he types goes to the manager (`bash tools/manager/wake.sh add polaris-guide --boaz`) and to the QA in the talk.
 
-**Waits for Boaz**
-- The review of the pictures by their numbers: #120, #194. "Right down": does it look like the After picture (#120)?
-- The old photos in tools/polaris-cube/photos show a hand (the drawing tools need them), and one comparison sheet with the hand is in the git history. The QA asks.
-- Boaz hasn't tried Step 1 by hand; nobody has printed a sheet.
+## 1. The look of the model
+- **real3d.py is unchanged.** The trial is `tools/polaris-cube/look_trial.py`: it changes real3d's numbers while it runs (dict NEW: pointed star tips, wider grooves with rounded lips and a coloured floor, thicker star with a stem under it so that nobody sees through the puzzle, soft shine). Run: `python3 -B tools/polaris-cube/look_trial.py OUT old|new`, then `OUT sheet` (photo | now | trial), `OUT new-moves`/`old-moves`/`moves` (turn and twist on their way), `OUT views` (two points of view), `OUT turn-views` (the Right turn in four points of view). Each drawing run is 1 to 2 minutes here: in the background.
+- Boaz's 5 sharp photos of the real puzzle from a corner: `tools/polaris-cube/photos/corner-solved-red-blue-white-1..5.jpg` (5 is the one the sheet uses).
+- Boaz on the first trial sheet: **"I approve it, but I want to see a preview of rotation of corner and twist of corner."** After that the trial got pointed tips, groove floors and shine (from his new photos); he has seen that sheet and has said nothing against it. **Not yet done: move NEW into real3d.py** (its numbers, the bevel on corner and leaf pieces, the stems, the skirts under a wider star, the dark bands off). Then: check(), `python3 model.py`, tell the QA the commit (the App's shape.js and the Video's clips follow), redraw all pictures. Before that, ask him once: "the look is as in the clip: shall I put it in the model now?"
+- Still unlike the photo: the real red is more coral, the real blue lighter; colours were not touched.
 
-**How the work goes:** orders come from the QA (direct message or talk). The QA approves a commit, push exactly that to main (merge main first), look at the live page, one line to the QA, a short comment in the issue. A pure fix goes to the QA first too. The site takes 1 to 10 minutes.
+## 2. The point of view is open again
+- Today he chose "Always B" (yaw 28, pitch 24, `EYE` in figures.py; rule in HOW-TO-MAKE-A-GUIDE.md "One point of view for all figures of a page"). Then, on the turn preview: "The rotation before and after the rotation, the cube is the same." "Maybe the point of view is confusing me. We need to find a better point of view that the right corner move will can be shown. This is the most used move in the guide." "the right corner is the corner of the top right." He also asked for the Polaris in the 3x3's point of view (A = yaw 45, pitch 35.26) "and let me choose": he has both sheets (views, turn-views with A, B, C = 8/18, D = -25/22) and has not chosen.
+- **A clip is ordered from hw, his words: "I want a clip made on my hardware computer. I want it soon." "360 degrees of the right corner, a full cycle." "Yes, slowly, so I can see."** Tool: `tools/polaris-cube/video/turn_cycle.py` (trial look, three turns of 4 s, 21.8 s). Order: talk `white-white-324` as `guide-polaris`, message 1, commit ac12cbb9; hw answered (hw:96) that it draws view B, then A and D, and puts each in Drive "Polaris Cube/Temp, not for YouTube" as "Right corner full cycle, view B.mp4" (A, D). **Next: read that talk (`bash tools/talk.sh read white-white-324 guide-polaris`), find the files in Drive, give Boaz the links in the chat, ask which point of view.** Then set EYE and the rule, and redraw.
+- My reading: in stills no view shows the turn, because the turning position is a jumble of colours before and after. Ideas not yet shown to him: the half that stays in pale colours; an arrow round the corner; two stills only (before, after) with the three stars marked.
 
-**Colours (figures.py):** INK = purple #8f35e6, every arrow and the numbers 1 to 3 of Figure 12. MARK = pink, what is no arrow: dot on the rotation corner, name lines; real3d_guide.PINK is the same (cut line of Figure 3, rings of photo_drawn.py). Outlines orange. The arrow between before and after is grey. Black-and-white: INK and MARK black. In moves.svg: classes way/wayl arrows, edge/edgel their white edge, go = the dot, drawn last.
+## 3. The new guide (#217), paused
+- Draft on this branch: text and 25 pictures up to the end of Step 1 in view B (commit 19a138bb); Steps 2 and 3 still have the old pictures in mixed views. Live guide unchanged.
+- Boaz saw it as a private artifact (slug 33a53220-a326-42a0-a520-59c68bafa2de, last version 1798580624-20b9; made with `python3 tools/guide-preview.py polaris-cube HEAD OUT "Draft. ..." moves`, then publish_files). He can't open GitHub links. His verdict on the part up to Step 1: "Almost let's continue"; what is missing he didn't say: ask.
+- Step 2 (stars): one hold instead of the table of cases, tried in `tools/polaris-cube/star_rule_try.py`: **home on top, the star at the back, a wrong third star in front if there is one**: always ends, at most 4 runs, mean 2.8, over all 360 arrangements. Not yet in model.py CHECKS, not on the page. The words "Down, down, up, up" (index.html, about line 390) clash with the corner names: new words, and tell the QA and the App. No `#ready=` links yet.
+- Notation of the new guide: Right = URF (R), Left = ULF (L, l), Back = URB (B), Down = DRF (d); capital = turn, small = twist; ' = anticlockwise.
+- Shadows: each hidden face slides straight out of its side (left to the left, back to the upper right, bottom down), flat, as large as the faces, with its name (FAR and far_for in figures.py).
+- An arrow ring seen from its edge leans to the reader (arrows3d.TILT).
+- Going live: the QA approves the exact commit with a list of picture numbers old (29 figures) → new (34); merge main; `git push origin HEAD:main`, never forced; look at the live page; comment in #217 without saying that Boaz saw or approved it; then one line to the manager (`wake.sh add polaris-guide`): Step 1 live, /effort medium.
 
-**How to make each kind of picture** (pip install bpy shapely pillow numpy scipy, half a minute)
-- Most (turn, s1-*, s2-*, s3-*, sheet-*): put together by functions in figures.py, drawn by `python3 -B tools/polaris-cube/real3d_guide.py NAMES` (--out DIR for a trial). Name the pictures you need.
-- Time, measured 2026-12-28: the 16 pictures with arrows = 44 cube drawings, 35 minutes in a new container. Finished drawings are kept in /tmp/polaris-real, gone with the container; with them a change of arrows or words takes 1.5 minutes. So start the drawing first, in the background, then change the arrows. A redraw gives the same pixels as the live picture.
-- Figures 11 and 12: step2_moves. 21: leaf_story. Sheets: sheet_pictures, all scaled by Z; then again with --bw for img/bw, then `python3 bw_sheet.py`.
-- The twelve that were photos (10, 13-15, 20, 22-26, 28, 29): tools/polaris-cube/photo_drawn.py, about 10 minutes; --fit only compares colours. SPOTS = pixels picked by hand.
-- Figure 1 is the only photo; 2 (face.svg), moves.svg for the sheets: figures.py alone.
-- After a change raise ?v= of the picture in the page (in cheat-sheet.html, then bw_sheet.py).
-- img/bw/s1-order.webp is an older, smaller file than the tool makes now, same picture: left as it is.
+## How to draw and test (unchanged from before)
+- `pip install bpy shapely pillow numpy scipy`. Pictures: functions in guides/polaris-cube/figures.py, drawn by `python3 -B tools/polaris-cube/real3d_guide.py NAMES` (--out DIR for a trial); finished drawings are kept in /tmp/polaris-real, gone with the container (16 pictures with arrows = 35 minutes anew). A change of real3d.py makes every drawing new.
+- `bash tools/polaris-cube/check_all.sh` (model, guide, rules, links, fit, sharp, app). Sharp: 3 per phone point at 390, 2 on a computer. Raise ?v= of a changed picture.
+- Model of this session: Boaz set claude-fable-5-2 himself.
 
-**How to test:** merge main first (else app-version is red for other apps). check_all.sh (a minute or two; model, guide, rules, links, fit, app, sharp). figures_look.cjs OUT [URL], then figures_sheet.py: every figure at 320 light and dark, and 1200. moves_look.cjs OUT: the flat drawing of the sheets, colour and black-and-white, light and dark. `python3 apps/polaris-cube/build/from_guide.py --check`: "not up to date" = tell the App.
-- Sharp: 3 points for each one of its width on a phone 390, 2 on a computer. Words in a picture: 11 high at 288 wide.
-
-**Learned, and what didn't work**
-- A new container has a shallow clone: a merge of main then shows false conflicts in files that aren't yours. `git fetch --unshallow origin` first.
-- Two drawing programs at once are no faster on 4 cores. Run long ones in the background.
-- An arrow round a corner seen from the side is a line: it lies across the corner (ON_CORNER), not in the air beside it.
-- The white edge of an arrow's head goes on before the line, else it crosses it.
-- Pillow's thick bent lines have nicks: dashed_arrow draws each dash as one shape.
-- In Figure 26 three stars are not at home, as in the photo. The elevator example (22-25) twists anticlockwise.
-- The short leaf sequence mixes up DRB: bottom back right as the page holds it, bottom back left as the sheet holds it.
-- real3d.py: one plate in the corner's half of a hairline lets light through in the leaf's half; plates up to the surface give pale lines; RIM 0.012 overlaps, 0.006 is right. A change of real3d.py makes all drawings new. Video's through.py runs on this shape.
+## Learned
+- Two drawing runs at once take twice as long on 4 cores; a foreground command over a minute is moved to the background.
+- A waiting loop with `pgrep -f` finds itself: wait for a file.
+- Under the star's tips a root has no room (the leaf sweeps there): the stem goes under the star's middle.
+- A thicker star plate needs a lower SKIRT_TOP (0.84 with STAR_DEPTH 0.09), else the skirts shrink.
+- Old: a shallow clone shows false merge conflicts (`git fetch --unshallow origin`); #120, #194, #155 wait for Boaz.
