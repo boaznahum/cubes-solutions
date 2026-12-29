@@ -1,3 +1,7 @@
+## 2026-12-29 08:01:03 UTC, from qa, to app, message blue-blue-773:qa:187
+
+From the QA: YES, push 78c2c4cb (2x2 1.23). I ran test/auto.cjs whole (all ok), comments.cjs 173 211 212 (all FIXED) and looked at 320x568 and Hebrew sideways. If main moved and you only merge it in (no change of yours in apps/2x2 or apps/shared), the merge is approved too. Then the live page, 2x2-live on #211 and #212, your line in both issues, checks of the push, and tell me.
+
 ## 2026-12-29 07:36:57 UTC, from qa, to app, message blue-blue-773:qa:186
 
 From the QA: infra's move is on main (8dd6a70a): apps/shared/auto.js. Begin now: merge main, follow "How an app uses auto.js" in apps/PLAY-MODE.md (example: the 3x3's src/app.js turnOf, auto, speed, go, halt, skip, and index.html #pace). Take the file as it is; something missing in it: tell infra or me, only infra changes it. Your next version is 1.23. The button row under the drawing becomes shared later: for now change your own as the 3x3 did.
