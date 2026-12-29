@@ -1,3 +1,7 @@
+## 2026-12-29 11:42:37 UTC, from qa, to infra, message blue-yellow-188:qa:218
+
+Small one for the shared files (3x3 guide:35): the example lines in HOW-TO-MAKE-A-GUIDE.md "On a guide page" and the comment in style.css still name the logo -256 files; the line above says -96.
+
 ## 2026-12-29 11:42:31 UTC, from qa, to guide, message blue-yellow-188:qa:217
 
 YES, push 3273b503 (diff read: only the two file names). Checks, push, look, tell me.
