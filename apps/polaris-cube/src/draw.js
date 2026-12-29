@@ -8,14 +8,13 @@ import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
 import { NAMES } from './say.js';
 import { carried, pieceAt } from './script.js';
-import { look } from './see.js';
 import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
-export const VIEW = { yaw: 32, pitch: 27 };      // the reader's hold: the front, the top and the right side are seen; so are all corners but the one at the bottom back left
+export const VIEW = { yaw: 25, pitch: 27 };      // the reader's hold: the front, the top and the right side are seen, the front largest (#217); so are all corners but the one at the bottom back left
 const INK = { orange: PINK, cyan: '#00c8ff' };
-const SMALL = .625, NAME = { L: 'left', B: 'back', D: 'bottom' };      // the hidden faces float at the bottom, left and right of the cube
+const SMALL = .5, NAME = { L: 'left', B: 'back', D: 'bottom' };      // the hidden faces float in a row below the cube: left, bottom, back (#217)
 const sheet = () => document.createElement('canvas'), ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));      // ends: 1 as a movement begins and ends, 0 in the middle
 const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };
 
@@ -27,7 +26,7 @@ export class Drawing extends Moving {
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
-    this.s = Math.min(W / (this.small ? 3.6 : 5.2), H / 3.6); this.x = W / 2; this.y = this.small ? H / 2 : Math.max(1.72 * this.s, H / 2 - .55 * this.s);      // the corner and the hidden faces beside it have their places, always: nothing moves when they come
+    this.s = Math.min(W / (this.small ? 3.6 : 5.2), H / (this.small ? 3.6 : 4.7)); this.x = W / 2; this.y = this.small ? H / 2 : Math.max(1.62 * this.s, (H - 1.5 * this.s) / 2);      // the hidden faces have their places, always: nothing moves when they come
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */
@@ -41,24 +40,30 @@ export class Drawing extends Moving {
       this.outline(pose, how, q, INK[m.colour], (m.alpha ?? 1) * (gone ? ends(turning.f) : 1));      // a place that is empty for a moment has no outline
     }
     for (const m of all) if (m.label && !turning) {      // the name of a place, on its corner
-      const g = this.g, size = .23 * this.s, [x, y] = this.at(corner(m.place).map(v => v * .66)); g.save(); g.globalAlpha = m.alpha ?? 1; g.font = `600 ${size}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const wide = g.measureText(T(m.label)).width + .7 * size;
+      const g = this.g, size = .23 * this.s, [x, y] = this.at(corner(m.place).map(v => v * .66)); g.save(); g.globalAlpha = m.alpha ?? 1; g.font = `700 ${size * 1.15}px ui-monospace, Menlo, 'DejaVu Sans Mono', monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; const wide = g.measureText(T(m.label)).width + .7 * size;
       g.fillStyle = '#fffffff0'; g.strokeStyle = '#1b1b1b'; g.lineWidth = .02 * this.s; g.beginPath(); g.roundRect(x - wide / 2, y - .75 * size, wide, 1.5 * size, .4 * size); g.fill(); g.stroke(); g.fillStyle = '#1b1b1b'; g.fillText(T(m.label), x, y + .04 * size); g.restore();
     }
-    if (this.small) return;
+    if (this.small) { if (!turning) for (const a of this.arrows) arrow(this.g, a.pts.map(p => this.at(p)), this.s * .75); return; }
+    if (!turning?.whole) this.front();
     if (this.close && !turning) this.straight(cube);
     if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1;      // a little smaller where there is little height: it stays clear of the cube
       const k = this.s / this.side.s * Math.max(.86, Math.min(1, .86 + .3 * (this.el.height / this.s - 4.5))); g.drawImage(this.side, 0, this.el.height - this.side.height * k, this.side.width * k, this.side.height * k); g.restore(); }
     if (!turning) for (const a of this.arrows) arrow(this.g, a.pts.map(p => this.at(p)), this.s * .62);
+  }
+  /** The word "Front" below the front side: two sides look alike, and every name of a move counts from this one (#217). */
+  front() {
+    const g = this.g, size = .21 * this.s, [x, y] = this.at([-.5, -1.02, 1]), word = T('Front'); g.save(); g.font = `600 ${size}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const wide = g.measureText(word).width + .8 * size, mid = y + 1.05 * size;
+    g.fillStyle = '#1b1b1b'; g.strokeStyle = '#fff'; g.lineWidth = .02 * this.s; g.beginPath(); g.roundRect(x - wide / 2, mid - .7 * size, wide, 1.4 * size, .4 * size); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.fillText(word, x, mid + .05 * size); g.restore();
   }
   /** The hidden faces in question, small, beside the cube, as if you saw them through the puzzle: the star and its four corners. They go as a movement begins and come with their new colours as it ends; in a row of moves only after the last one. */
   float(cube, turning, how, grey, marks, over) {
     const come = turning?.f > .5, faces = come ? turning.faces || this.faces : this.faces, alpha = turning ? (come ? !turning.more : !this.away) * ends(turning.f) : +!this.away; if (!faces.length || !alpha) return;
     this.floats = []; const from = come ? turning.next : cube, s = this.s * SMALL, { width: w, height: h } = this.el, c = this.apart ||= sheet(); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } this.g.save(); this.g.globalAlpha = alpha;
     for (const f of faces) {
-      const mid = on(this.cam, AXIS[f].map(v => -v)), px = Math.min(w / 2 / this.s - .88, 2.3) * (f === 'L' || (f === 'D' && faces.includes('B')) ? -1 : 1), py = -Math.min(1.72, (h - this.y) / this.s - .98) + (f === 'D' ? .12 : 0), x = this.x + px * this.s - mid[0] * s, y = this.y - py * this.s + mid[1] * s, mine = new Set([pieceAt(from, f), ...CORNERS.map(nameOf).filter(n => n.includes(f)).map(n => pieceAt(from, n)), ...(this.leaves ? CORNERS.map(nameOf).filter(n => n.includes(f)).map(n => pieceAt(from, `${n}:${f}`)) : [])]), view = { ...how, scale: s, x, y, mirror: f, only: q => mine.has(q) };
-      if (!draw(c, from.pose, { ...view, grey })) break; this.g.drawImage(c, 0, 0); this.floats.push({ f, x: this.x + px * this.s, y: this.y - py * this.s, star: NAMES[look(from)[f]] });
-      for (const m of marks) { const q = m.piece || pieceAt(from, m.place); if ((q === pieceAt(from, f) || (mine.has(q) && this.leaves)) && !(m.place && over.includes(q))) this.outline(from.pose, view, q, INK[m.colour], alpha * (m.alpha ?? 1), .8); }
-      this.g.fillStyle = quiet(); this.g.font = `${.2 * this.s}px system-ui, sans-serif`; this.g.textAlign = 'center'; this.g.fillText(T(NAME[f]), this.x + px * this.s, this.y - py * this.s + (f === 'D' ? 1.02 : .9) * this.s);
+      const mid = on(this.cam, AXIS[f].map(v => -v)), px = 1.72 * { L: -1, D: 0, B: 1 }[f], py = -((h - this.y) / this.s - .98), x = this.x + px * this.s - mid[0] * s, y = this.y - py * this.s + mid[1] * s, mine = new Set([pieceAt(from, f), ...CORNERS.map(nameOf).filter(n => n.includes(f)).map(n => pieceAt(from, n)), ...(this.leaves ? CORNERS.map(nameOf).filter(n => n.includes(f)).map(n => pieceAt(from, `${n}:${f}`)) : [])]), view = { ...how, scale: s, x, y, mirror: f, only: q => mine.has(q) };
+      if (!draw(c, from.pose, { ...view, grey })) break; this.g.drawImage(c, 0, 0); this.floats.push({ f, x: this.x + px * this.s, y: this.y - py * this.s, star: NAMES[COLOUR[pieceAt(from, f).slice(5)]] });
+      for (const m of marks) { const q = m.piece || pieceAt(from, m.place); if ((q === pieceAt(from, f) || (mine.has(q) && (this.leaves || (q.startsWith('corner') && nameOf(cap(from.pose[q], q)) === 'DLB')))) && !(m.place && over.includes(q))) this.outline(from.pose, view, q, INK[m.colour], alpha * (m.alpha ?? 1), .8); }
+      this.g.fillStyle = quiet(); this.g.font = `${.2 * this.s}px system-ui, sans-serif`; this.g.textAlign = 'center'; this.g.fillText(T(NAME[f]), this.x + px * this.s, this.y - py * this.s + 0.86 * this.s);
     }
     this.g.restore();
   }

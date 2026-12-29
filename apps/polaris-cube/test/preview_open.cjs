@@ -1,0 +1,10 @@
+// Does the private copy (build/preview.py) open and run by itself, from its own folder?     NODE_PATH=$(npm root -g) node test/preview_open.cjs DIR
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.resolve(process.argv[2]), TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', png: 'image/png' };
+(async () => {
+  const s = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); }).listen(0), b = await chromium.launch({ args: ['--disable-audio-output'] }), p = await b.newPage({ viewport: { width: 390, height: 664 } }), bad = [];
+  p.on('pageerror', e => bad.push(e.message)); p.on('response', r => r.status() > 399 && bad.push(`${r.status()} ${r.url()}`)); p.on('request', r => /^https?:/.test(r.url()) && !r.url().includes('localhost') && bad.push('asks another site: ' + r.url()));
+  await p.goto(`http://localhost:${s.address().port}/`); await p.waitForFunction(() => globalThis.app, null, { timeout: 20000 }); const version = await p.textContent('#version'); await p.click('#choose'); await p.click('#list button:nth-child(1)');
+  await p.waitForFunction(() => /Hold it/.test(document.getElementById('subtitle').textContent), null, { timeout: 40000 }).catch(() => bad.push('the voice or the text does not go on'));
+  await p.click('#skip'); await p.waitForFunction(() => !document.getElementById('ring').hidden || app.steps[app.at].stage !== 'start', null, { timeout: 20000 }).catch(() => bad.push('Step 1 does not come')); await p.click('#movesBtn'); if (await p.locator('#chart canvas').count() !== 10) bad.push('the chart of the moves is not there');
+  console.log(`version ${version}: ${bad.join('; ') || 'ok'}`); await b.close(); s.close(); process.exitCode = +!!bad.length;
+})().catch(e => { console.error(e.message.split('\n')[0]); process.exit(1); });

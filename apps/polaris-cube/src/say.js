@@ -3,7 +3,7 @@
 import { GUIDE } from './guide.js';
 const CLICK = { '': 'one click clockwise', "'": 'one click anticlockwise' };
 export const NAMES = { W: 'white', Y: 'yellow', B: 'blue', G: 'green', R: 'red', O: 'orange' };
-const says = GUIDE.says;
+const says = GUIDE.says, c3 = c => 'BRGO'['BRGO'.indexOf(c) + 1] || 'B';      // the next side colour round the white side
 export const SAY = {
   ...says, guide: Object.fromEntries(Object.entries(says).filter(([k]) => k !== 'goal')),
   goal: 'The goal: ' + says.goal.replace(/^Goal: /, ''),
@@ -15,6 +15,18 @@ export const SAY = {
   grey: "Grey pieces don't matter yet.",
   step: { corners: 'Step 1: the corners.', stars: 'Step 2: the stars.', leaves: 'Step 3: the leaves.' },
   already: { corners: 'The corners are in their places already.', stars: 'Every star is at home already.', leaves: 'Every leaf is in its place already.' },
+  // the names of the moves (#217): first all of them as small pictures, then each one
+  names: {
+    all: 'Each letter is a corner, as you hold the puzzle. It goes one click clockwise.', prime: 'With a small stroke it goes anticlockwise.', size: 'A capital letter turns half the puzzle. A small letter twists only that corner.',
+    try: 'Do them with me, or just watch. Each move is followed by its way back.',
+    move: { URF: 'R, Right up: turn at the top front right corner, clockwise.', "URF'": "R', Right down: the same corner, anticlockwise.", ULF: 'L, Left down: turn at the top front left corner, clockwise.', "ULF'": "L', Left up: the same corner, anticlockwise.", URB: 'B, Up: turn at the top back right corner, clockwise.', "URB'": "B', Down: the same corner, anticlockwise.",
+      ulf: 'Small l: twist only the top front left corner, clockwise.', "ulf'": "l': the same corner, anticlockwise.", drf: 'Small d: twist only the bottom front right corner, clockwise.', "drf'": "d': the same corner, anticlockwise." },
+    chart: 'A capital letter: half the puzzle. A small one: only the corner.',
+  },
+  front: 'The front is the side with the word Front below it. Hold your cube the same way.',
+  small: 'The three small faces are the hidden ones, as if you saw through the puzzle: left, bottom and back.',
+  // the goal of Step 1
+  boy: { goal: 'This is the goal, not your cube: white at the bottom, and every corner in its place.', order: 'Look from above. The sides always go round like this: blue, red, green, orange.', same: 'It is the same order on every Polaris, the BOY colours. So you know which corner comes next.' },
   // the first corner
   any: 'We can take any corner with white.',
   take: { 2: 'This one is good: the next corner is at its right already.', 3: 'This one is good: the next two corners are in their places already.' },      // how many are in a row
@@ -23,8 +35,8 @@ export const SAY = {
   into: 'Every white corner goes in there: the place highlighted in cyan.',
   // the next ones
   left: 'Turn the whole puzzle left: the right side comes to the front.',
-  colour: c => `After white comes ${NAMES[c]}.`,
-  piece: c => `So the next corner has white and ${NAMES[c]}: the one highlighted in pink.`,
+  colour: (a, b) => `The corner you just did has ${NAMES[a]} and ${NAMES[b]}. After ${NAMES[b]} comes ${NAMES[c3(b)]}.`,
+  piece: (a, b) => `So the next corner is white, ${NAMES[a]} and ${NAMES[b]}: the one highlighted in pink.`,
   now: c => `Now the corner with white and ${NAMES[c]}, highlighted in pink.`,
   there: 'It is in its place already.',
   come: { 'right-down': 'It is on top, at the front left. Right down brings it to its place.', 'right-up': 'It is on top, at the back right. Right up brings it to its place.' },

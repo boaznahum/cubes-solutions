@@ -6,10 +6,12 @@ import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
 import { Bar } from '../../shared/bar.js';
 import { about, ready } from './bank.js';
 import { PIECES, solved, step as move } from './cube.js';
-import { Drawing } from './draw.js';
+import { camera } from './render.js';
+import { Drawing, VIEW } from './draw.js';
 import { again as freeAgain, openFree } from './free.js';
 import { LESSONS } from './lesson.js';
 import { ABOUT, NOTES } from './notes.js';
+import { chart, ring } from './notation.js';
 import { PACE, timeFor } from './pace.js';
 import { packed, unpacked } from './pack.js';
 import { change, first, inside, lessonPart, made, pending, starts } from './parts.js';
@@ -136,8 +138,8 @@ function ways() {
 }
 /** The title; the moves of a sequence stand there one after the other, the one that comes now is dark. */
 function heading(s, now = -1) {
-  const h = $('title'); h.className = s.big ? 'big' : s.sequence?.length > 3 ? 'four' : ''; if (!s.sequence) { h.textContent = T(s.title); return; }
-  h.replaceChildren(...s.sequence.flatMap((m, i) => { const e = document.createElement('span'); e.className = i === now || now < 0 ? 'now' : 'seq'; e.textContent = T(m); return i ? [m === 'twist' ? ' ' : ', ', e] : [e]; }));
+  const h = $('title'); h.className = s.big ? 'big moves' : s.sequence ? 'moves' : ''; h.dir = s.big || s.sequence ? 'ltr' : 'auto'; if (!s.sequence) { h.textContent = T(s.title); return; }
+  h.replaceChildren(...s.sequence.flatMap((m, i) => { const e = document.createElement('span'); e.className = i === now || now < 0 ? 'now' : 'seq'; e.textContent = T(m); return i ? [' ', e] : [e]; }));
 }
 function paint(s) {
   const [n, name, anchor] = STAGES[s.stage] || [];
@@ -179,15 +181,21 @@ const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number
 // Fast forward: a tap on >>, at any moment, stops the talk and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (parts.js). There the page begins as always (issue 83).
 const runOn = () => go(at + 1, 0, !!steps[at + 1] && !starts(parts, steps, at + 1));
 
-/** What the page shows beside the cube: the corner in question, straight on. */
-const beside = s => (s.close ? { piece: pieceAt(s.cube, s.close.place), round: !!s.close.round } : null);
+/** The hidden faces float below the cube on every page (#217). */
+const facesOf = () => ['L', 'D', 'B'];
+/** What a page shows beside the cube: the ring of the side colours (Step 1), or all moves as small cubes. */
+function extras(s) { drawing.close = null; $('ring').hidden = !s.ring; if (s.ring) $('ring').innerHTML = ring(...s.ring, T('front')); moves(!!s.chart); }
+/** The names of the moves over the cube: on their own page, and at any time with the button "Moves"; a tap closes them again. */
+function moves(on) { const box = $('chart'); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, T(SAY.names.chart), camera(VIEW.yaw, VIEW.pitch).slice(6)); } else { box.hidden = true; box.replaceChildren(); } }
+let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart); };
+$('movesBtn').onclick = () => ask(!asked); $('chart').onclick = () => { if (asked) ask(false); };
 /** The outline that a sentence names flashes until the sentence is over: pink the piece, cyan its place (#202). In Hebrew too (Boaz, 2026-12-28); t is always the English sentence. */
 const namedIn = t => ({ pink: 'orange', cyan: 'cyan' })[/highlighted in (pink|cyan)/.exec(t)?.[1]] || null;
 /** Shows step i. One thing after the other: a sentence, then the movement it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {
   if (i >= steps.length) { leave(true); return; }               // the last page of a lesson.    done: movements of this step that the reader has made already; fast: it runs to the next sub-step
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
-  inHand = through = false; bar.free(); at = i; busy = true; moving = false; turned = done; bar.hurry(fast); keep();
+  inHand = through = asked = false; bar.free(); at = i; busy = true; moving = false; turned = done; bar.hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
   const speak = async t => { while (true) { await bar.gate; if (!on()) return false; if (bar.rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } if (through) { if ($('subtitle').textContent !== T(t)) voice.onSentence(t); return true; } const h = bar.holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === bar.holds && !bar.rush && !through) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !bar.rush && !through; t += 50 * tempo()) { await bar.gate; if (!on()) return false; await pause(50); } await bar.gate; return on(); };
@@ -195,9 +203,9 @@ async function go(i, done = 0, fast = false) {
   let cube = inside(s, done), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); drawing.away = false; paint(s); bar.says('Pause'); bar.show(false);
-  drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; drawing.close = beside(s); drawing.faces = (done ? s.then : null) || s.faces || [];
+  drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; extras(s); drawing.faces = facesOf(s);
   let drawn = done ? s.turn.slice(0, done).reduce(carried, s.marks) : i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.before;       // the outlines that are on the cube now
-  drawing.show(cube, drawn);
+  drawing.show(s.picture || cube, drawn);
   for (const a of acts) {
     if (a.shown !== undefined) { drawing.matters = a.shown; drawing.show(cube, drawn); }
     if (a.marks) {
@@ -211,18 +219,18 @@ async function go(i, done = 0, fast = false) {
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
     if (!a.move) continue;
     drawing.arrows = []; await bar.gate; if (!on()) return;
-    if (s.sequence) heading(s, done); quiet(); hurryUp(); moving = true; const last = done === s.turn.length - 1, played = await drawing.play(cube, a.move, drawn, last ? s.then || s.faces || [] : drawing.faces, !last && !!s.sequence); if (!on()) return; moving = false; if (!played) return;
+    if (s.sequence) heading(s, done); quiet(); hurryUp(); moving = true; const last = done === s.turn.length - 1, played = await drawing.play(cube, a.move, drawn, facesOf(s), !last && !!s.sequence); if (!on()) return; moving = false; if (!played) return;
     cube = move(cube, a.move).next; drawn = carried(drawn, a.move); turned = ++done;
     if (through) { await bar.gate; if (!on()) return; if (done === s.turn.length) { go(at + 1); return; } }
   }
-  drawing.arrows = []; drawing.faces = s.then || s.faces || []; drawing.show(cube, s.marks); if (s.sequence) heading(s);
+  drawing.arrows = []; drawing.faces = facesOf(s); drawing.show(s.picture || cube, s.marks); if (s.sequence) heading(s);
   if (bar.rush && !s.end && !s.last) { await bar.gate; if (on()) runOn(); return; }
   if (bar.rush) bar.hurry(false); busy = false; bar.says('Repeat'); bar.show(s.wait);
   if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (await bar.left()) { if (on() && !busy) bar.show(true); return; } if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 const hurryUp = () => { if (through) drawing.rate = PACE.fast; };
-function halt() { go.run++; busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; drawing.close = beside(s); drawing.faces = s.then || s.faces || []; drawing.show(s.after, s.marks); bar.says('Repeat'); bar.show(true); }
+function halt() { go.run++; busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; extras(s); drawing.faces = facesOf(s); drawing.show(s.picture || s.after, s.marks); bar.says('Repeat'); bar.show(true); }
 /** Next, before the movements of this page are over: the talk ends at once, they are all played, and then the next page comes. A second tap, also while the puzzle turns, goes straight to the next page (Boaz, #183). So with one tap for each page every movement is seen. */
 let through = false;
 function next() {

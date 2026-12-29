@@ -3,7 +3,8 @@
 import { cap, nameOf, solved, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { SAY } from './say.js';
-import { called, pieceAt } from './script.js';
+import { short } from './notation.js';
+import { pieceAt } from './script.js';
 import { leafPlace } from './see.js';
 import { CLOSE, OPEN, act } from './way.js';
 /** name: [its title, where Next goes from its last page] */
@@ -18,7 +19,7 @@ export function lesson(name) {
   };
   const only = l => q => l.includes(q), all = kind => Object.keys(cube.pose).filter(q => q.startsWith(kind)), front = kind => only(all(kind).filter(q => GUIDE.pieces[q].colours.includes('F')));      // front: the pieces that show on the front of the solved cube
   /** The four moves of the algorithm, one after the other on one page. */
-  const four = (first = [], last = [], more = {}) => page(called(FOUR[0]), [...first, ...FOUR.map(m => ({ move: m, say: SAY.go[m.what] })), ...last], { sequence: FOUR.map(called), faces: ['B'], ...more });
+  const four = (first = [], last = [], more = {}) => page(short(FOUR[0]), [...first, ...FOUR.map(m => ({ move: m, say: SAY.go[m.what] })), ...last], { sequence: FOUR.map(short), faces: ['B'], ...more });
   ({ puzzle, solved: demo, wrong })[name](); steps.at(-1).last = true; return steps;
 
   function puzzle() {
@@ -41,7 +42,7 @@ export function lesson(name) {
     page('The stars are home', [{ move: CLOSE, say: G.demoClose }, L.home, L.toCube]);
   }
   function wrong() {
-    const two = [['URF', 'Right'], ['ULF', 'Left']].map(([place, label]) => ({ place, label, colour: 'cyan' })), star = f => ({ piece: pieceAt(cube, f), colour: 'orange' });
+    const two = [['URF', 'R'], ['ULF', 'L']].map(([place, label]) => ({ place, label, colour: 'cyan' })), star = f => ({ piece: pieceAt(cube, f), colour: 'orange' });
     page('Right and Left', [{ say: G.placesNot, marks: two }, G.placesAre, { move: FOUR[0], say: G.placesLook }, { move: FOUR[2], say: L.back }]);
     four([G.ddUu], [G.firstUp], { faces: [] });
     page('After the four moves', [{ say: G.after4, marks: [star('F'), star('U')] }, { say: G.after4sides, marks: [star('R'), star('L')] }, { say: G.after4corners, marks: [] }, G.after4top], { faces: ['L'] });
