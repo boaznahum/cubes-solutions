@@ -1,8 +1,8 @@
-Saved 2026-12-29 08:00 UTC, commit 084602e4
+Saved 2026-12-29 12:30 UTC, commit e8fdb056
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
-**In work, 2026-12-29 08:00 UTC: nothing.** Last jobs, done and reported: 2x2 and 3x3 GAN complete, English and Hebrew with the voice, in Drive "For YouTube" of each cube; Boaz publishes them. Everything that is done and where it lies: `NW/hw-queue.md` (32 jobs).
+**In work, 2026-12-29 08:00 UTC: nothing.** Last jobs, done and reported: 2x2 and 3x3 GAN complete, English and Hebrew with the voice, in Drive "For YouTube" of each cube; Boaz publishes them. Everything that is done and where it lies: `NW/hw-queue.md` (36 jobs).
 
 **Expected, not ordered yet**
 - 2x2: perhaps the small full film in parts under 9 MB. YouTube only when Boaz says so.
@@ -32,3 +32,5 @@ Saved 2026-12-29 08:00 UTC, commit 084602e4
 - Nothing on YouTube, no finished video deleted, before Boaz says so.
 
 **Not ordered, only offered:** the full Hebrew clips for the app of the bandaged cube (Boaz has to hear the sample first); the old videos' Hebrew sound with the new voice ("not now").
+
+**Logos (#214, 2026-12-29):** Drive folder "Logos" `1ceUa1hCs0KZuECmRY4V2GnrCwBpeELxS` in My-Videos-ai: 20 files and "Circles" `18UeManrdSjGqFNwcEXfuKene_X3EW9p9` (six round ones). 39 letter-only and plain-colour ones went to the trash after Boaz's yes. `all-logos.png` still shows them: replace it if infra draws a new one. `rm` on G: puts a file in Drive's trash (checked online). The Drive search gives few files a page: ask by narrow `createdTime` ranges to see all.
