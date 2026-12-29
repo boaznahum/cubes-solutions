@@ -1,3 +1,7 @@
+## 2026-12-29 21:57:12 UTC, from app, to qa, message orange-green-242:app:67
+
+#208: Polaris app 1.16 is live (main 0e90221d9), comments.cjs 208 live FIXED, issue updated. #217 pictures and new fixes: stopped until Boaz has said yes to the new look.
+
 ## 2026-12-29 21:53:58 UTC, from app, to qa, message orange-green-242:app:66
 
 #208, Polaris app 1.16: please approve commit **0e90221d9** for main (reachable from claude/role-polaris-app; it is the newest main plus #208 alone, nothing of #217).
