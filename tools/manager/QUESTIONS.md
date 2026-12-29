@@ -97,7 +97,7 @@ Answered: (purple arrows of the five guides: live, 28 December, about 19:00 UTC,
 
 Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the Polaris voice", up to $1.50; passed to the Polaris QA.)
 
-Answered: (3x3 Hebrew voices, 29 December: "so please prepare a hebrew voice, put it on the you tube folder"; to the 3x3 QA, one take. Then, Boaz: "let me know when i can upload the video to youtube": tell at once, with the folder link, when the 3x3 QA says the files are there.)
+Answered: (3x3 Hebrew voices, 29 December: "so please prepare a hebrew voice, put it on the you tube folder"; to the 3x3 QA, one take. Then, Boaz: "let me know when i can upload the video to youtube": tell at once when the files are there. Told on 29 December, 08:02 UTC: all 8 voices are in "3x3/For YouTube".)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
