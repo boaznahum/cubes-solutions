@@ -1,6 +1,6 @@
-Saved 2026-12-29 06:07 UTC, commit 520bff10
+Saved 2026-12-29 06:09 UTC, commit c8e12d49
 
-**State on 29 December 2026, 06:10 UTC.** #140 "My cubes" LIVE in all five apps (572c732d), apps/shared/cubes.js. **Waiting, don't begin before the manager writes:** when the 3x3 play mode (#211, apps/PLAY-MODE.md) is live, move its common file into apps/shared/ and share the row of buttons under the drawing with it (the rest of #140); the 2x2 takes it from there and writes no own code. Nothing in work, nothing off main.
+**State on 29 December 2026, 06:12 UTC.** #140 "My cubes" LIVE in all five apps (572c732d), apps/shared/cubes.js. **Waiting, don't begin before the manager writes:** the order is: the 3x3 play mode (#211, apps/PLAY-MODE.md) goes live; Boaz reviews it on the live 3x3; the manager tells infra; then move its common file apps/beginner-3x3/src/auto.js into apps/shared/ and share the row of buttons under the drawing with it (the rest of #140); the 2x2 takes it from there and writes no own code. Nothing in work, nothing off main.
 
 **Good to know**
 - "My cubes" changed: apps/shared/test/cubes.cjs APP [live], tools/cube-infra/same_cubes.cjs OLD_CHECKOUT. The bandaged app keeps its own store, src/mine.js. Never change the keys in the browser.
