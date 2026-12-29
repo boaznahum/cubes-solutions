@@ -36,7 +36,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 ## Order of Boaz, 29 December (play mode, #211)
 
-"wait the 3x3 push all to main then make sure 2x2 take it give me live app". 3x3 QA told. Then: "After it but before that my review on live": when the 3x3 is live, give Boaz its link and WAIT for his review. Only after it: open the 2x2 QA (rules/sessions.md), it takes apps/PLAY-MODE.md into the 2x2 app; then give Boaz the live 2x2 link. Before the 2x2: tell infra the 3x3 is live, it moves the play mode's file into apps/shared/ with the button row (infra waits).
+"wait the 3x3 push all to main then make sure 2x2 take it give me live app". 3x3 QA told. Then: "After it but before that my review on live": when the 3x3 is live, give Boaz its link and WAIT for his review. Only after it: open the 2x2 QA (rules/sessions.md), it takes apps/PLAY-MODE.md into the 2x2 app; then give Boaz the live 2x2 link. The 2x2 QA also gets #212 (no speed mode). Before the 2x2: tell infra the 3x3 is live, it moves the play mode's file into apps/shared/ with the button row (infra waits).
 
 ## Where things stand, 2026-12-28, 22:10 UTC
 
