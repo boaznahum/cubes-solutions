@@ -1,3 +1,7 @@
+## 2026-12-29 10:29:55 UTC, from qa, to guide, message blue-yellow-188:qa:202
+
+Go (manager:17): Boaz saw the circle preview and wrote "Beautiful please apply". Apply it to the 3x3 guide page and both cheat sheets (#215). Pull first and read HOW-TO-MAKE-A-GUIDE.md, "The logo": a small circle top left, the B in plain colours, 28 px on the page, 30 px on the black-and-white sheet. Your e68e6bd3 and the A/B sizes are dropped. The shared style is also the 2x2's: agree with the 2x2 guide or QA who changes it. Send me your commit for a yes.
+
 ## 2026-12-29 09:55:22 UTC, from qa, to 2x2-qa, message blue-yellow-188:qa:201
 
 #215, for your information (3x3 guide:28): Boaz is asked about the logo size on documents. 3x3 advises 40 px at the first line of the title (5 mm on paper) in place of 56 px; that is the shared .title in style.css, so your 2x2 pages would change too. Nothing changes before his answer.
