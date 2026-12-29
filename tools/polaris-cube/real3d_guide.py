@@ -361,6 +361,9 @@ def main():
         os.makedirs(to, exist_ok=True)
         for n in names:
             shutil.copy(os.path.join(G.OUT, n), os.path.join(to, n))
+            w = n.replace(".webp", "-wide.webp")                      # its layout for a computer, if it has one
+            if os.path.exists(os.path.join(G.OUT, w)):
+                shutil.copy(os.path.join(G.OUT, w), os.path.join(to, w))
             print("wrote", os.path.join(to, n))
     shutil.rmtree(G.OUT)
 

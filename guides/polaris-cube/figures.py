@@ -901,9 +901,9 @@ def notation_moves():
         side_by_side(move_cells(letters), out)
 
 
-def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080, view=MOVE_VIEW, hidden=()):
+def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, size=1080, view=MOVE_VIEW, hidden=(), wide=0):
     """The puzzle before each move of `letters`, with the arrow of that move, and once after the last. leaves: these pieces
-    in colour with an outline; marks: [(corner, text)] on the first drawing."""
+    in colour with an outline; marks: [(corner, text)] on the first drawing. wide: also NAME-wide.webp for a computer, with so many in a row."""
     from PIL import Image, ImageDraw
     from model import run, spelled, cname, FACE, LETTERS
     moves, cells, s = letters.split(), [], start
@@ -920,22 +920,23 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, s
         s = run(spelled(m), s) if m else s
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for _, im in cells)))]
     top, gap, w, h = 120, 34, box[2] - box[0], box[3] - box[1]
-    rows = (len(cells) + cols - 1) // cols
-    sheet = Image.new("RGBA", (cols * w + (cols - 1) * gap, rows * (h + top) + (rows - 1) * gap), (0, 0, 0, 0))
-    for i, (label, im) in enumerate(cells):
-        alone = i == len(cells) - 1 and i % cols == 0                               # the last one alone stands in the middle
-        x, y = (sheet.width - w) // 2 if alone else (i % cols) * (w + gap), (i // cols) * (h + top + gap)
-        sheet.alpha_composite(im.crop(box), (x, y + top))
-        ImageDraw.Draw(sheet).text((x + w / 2, y + top / 2), label, fill=(140, 139, 134, 255), font=bold(88), anchor="mm")
-    sheet.save(os.path.join(OUT, out), quality=88)
-    print("wrote", out, sheet.size)
+    for out, cols in [(out, cols)] + ([(out.replace(".webp", "-wide.webp"), wide)] if wide else []):
+        rows = (len(cells) + cols - 1) // cols
+        sheet = Image.new("RGBA", (cols * w + (cols - 1) * gap, rows * (h + top) + (rows - 1) * gap), (0, 0, 0, 0))
+        for i, (label, im) in enumerate(cells):
+            free = rows * cols - len(cells) if i // cols == rows - 1 else 0             # a last row that isn't full stands in the middle
+            x, y = (i % cols) * (w + gap) + free * (w + gap) // 2, (i // cols) * (h + top + gap)
+            sheet.alpha_composite(im.crop(box), (x, y + top))
+            ImageDraw.Draw(sheet).text((x + w / 2, y + top / 2), label, fill=(140, 139, 134, 255), font=bold(88), anchor="mm")
+        sheet.save(os.path.join(OUT, out), quality=88)
+        print("wrote", out, sheet.size)
     return s
 
 
 def notation_read():
     """img/n-read.webp: R' L R L' letter by letter on the solved puzzle, only the stars in colour."""
     from model import START, star_moves, STARS_IN_LETTERS
-    s = letter_story(START, STARS_IN_LETTERS, "n-read.webp", "after", ("stars",), hidden=("back", "left"))
+    s = letter_story(START, STARS_IN_LETTERS, "n-read.webp", "after", ("stars",), hidden=("back", "left"), wide=3)
     assert star_moves(s) == {"F": "U", "U": "F", "L": "R", "R": "L"}
 
 
@@ -1048,6 +1049,13 @@ def step1_example_pictures():
             sheet.alpha_composite(cell, (i * (cell.width + 50), plan.height + 40))
         sheet.save(os.path.join(OUT, f"s1-ex-{k + 2}.webp"), quality=88)
         print("wrote", f"s1-ex-{k + 2}.webp", sheet.size)
+        three = [plan] + cells                                   # for a computer: all three in a row
+        sheet = Image.new("RGBA", (sum(c.width for c in three) + 160, max(c.height for c in three)), (0, 0, 0, 0))
+        x = 0
+        for cell in three:
+            sheet.alpha_composite(cell, (x, 0))
+            x += cell.width + 80
+        sheet.save(os.path.join(OUT, f"s1-ex-{k + 2}-wide.webp"), quality=88)
         held = whole(held, left)
 
 
