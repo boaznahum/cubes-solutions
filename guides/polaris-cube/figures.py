@@ -376,7 +376,7 @@ def side_arrow(w=90, h=60, ink=(140, 139, 134, 255)):
     return im
 
 
-SHADOW_AT = {"back": (0.1, 2.8), "left": (-2.4, -0.8), "bottom": (0.6, -3.1), "bottom right": (2.4, -2.3)}     # clear of the arrows; 1 = half an edge
+SHADOW_AT = {"back": (0.1, 2.8), "left": (-2.4, -1.1), "bottom": (0.6, -3.1), "bottom right": (2.4, -2.3)}     # clear of the arrows; 1 = half an edge
 SHADOW_OF = {"back": ("B", "U"), "left": ("L", "U"), "bottom": ("D", "F"), "bottom right": ("D", "F")}      # the face, and what is up in a flat drawing of it
 
 
@@ -400,7 +400,7 @@ def shadow_place(name, view):
 
 def shadow_name(d, name, xy, unit, words):
     """The name beside a shadow face whose middle is at xy (picture pixels)."""
-    dx, dy, anchor = {"back": (-1.05, -0.75, "rm"), "left": (0.15, 1.32, "mm")}.get(name, (-0.75, 0.72, "mm"))
+    dx, dy, anchor = {"back": (-1.3, -0.95, "rm"), "left": (0.15, 1.32, "mm")}.get(name, (-0.75, 0.72, "mm"))
     d.text((xy[0] + dx * unit, xy[1] + dy * unit + (words / 2 if dy > 0 else 0)), name.split()[0], fill=(140, 139, 134, 255), font=bold(words), anchor=anchor)
 
 
@@ -912,14 +912,14 @@ def letter_story(start, letters, out, last, only, leaves=(), marks=(), cols=2, s
         cells.append((f"{len(cells) + 1}: {m}" if m else last, im))
         s = run(spelled(m), s) if m else s
     box = [min(v) if i < 2 else max(v) for i, v in enumerate(zip(*(im.getchannel("A").getbbox() for _, im in cells)))]
-    top, gap, w, h = 84, 34, box[2] - box[0], box[3] - box[1]
+    top, gap, w, h = 120, 34, box[2] - box[0], box[3] - box[1]
     rows = (len(cells) + cols - 1) // cols
     sheet = Image.new("RGBA", (cols * w + (cols - 1) * gap, rows * (h + top) + (rows - 1) * gap), (0, 0, 0, 0))
     for i, (label, im) in enumerate(cells):
         alone = i == len(cells) - 1 and i % cols == 0                               # the last one alone stands in the middle
         x, y = (sheet.width - w) // 2 if alone else (i % cols) * (w + gap), (i // cols) * (h + top + gap)
         sheet.alpha_composite(im.crop(box), (x, y + top))
-        ImageDraw.Draw(sheet).text((x + w / 2, y + top / 2), label, fill=(140, 139, 134, 255), font=bold(64), anchor="mm")
+        ImageDraw.Draw(sheet).text((x + w / 2, y + top / 2), label, fill=(140, 139, 134, 255), font=bold(88), anchor="mm")
     sheet.save(os.path.join(OUT, out), quality=88)
     print("wrote", out, sheet.size)
     return s
