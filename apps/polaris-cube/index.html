@@ -22,7 +22,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 .go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 #ways { display: flex; gap: .4rem; } #ways > * { flex: 1 1 0; min-width: 0; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: center; gap: .15rem; padding: .4rem .1rem; min-height: 60px; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
 #ways svg { width: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-@media (max-width: 359px) { #ways > * { font-size: .7rem; } }
+@media (max-width: 359px) { #ways > * { font-size: .7rem; } } @media (max-height: 480px) and (min-width: 560px) and (max-width: 700px) { #ways > * { font-size: .7rem; white-space: normal; } }
 /* by hand: the fields aren't rectangles, so their edge is the same shape a little larger behind them */ #check .cube { height: clamp(90px, calc(50svh - 145px), 300px); } #check .row { position: sticky; bottom: 0; margin: 0; padding: .3rem 0; background: var(--bg); } #hand .face button { background: var(--muted); } #hand .face .has { background: #55524a; } #hand .face .wrong { background: repeating-linear-gradient(45deg, #111 0 4px, #ff2bd6 4px 9px); } #hand .face button i { inset: 0; border: 0; border-radius: 0; outline: 0; clip-path: inherit; transform: scale(.95); } #hand .face .wrong i { transform: scale(.72); } #hand .face button:focus-visible { background: var(--accent); } #hand .sides i { border-radius: 0; box-shadow: none; } #hand .sides i.wrong { outline: 0; background: repeating-linear-gradient(45deg, #111 0 2px, #ff2bd6 2px 4px) !important; } #hand .sides button:has(.wrong) { border-color: #ff2bd6; }
 /* the cube beside the side: square, and large enough to see how it turns */ #hand canvas { flex: none; width: 80px; height: 80px; }
 @media (orientation: portrait) { #hand .face { width: max(160px, min(100vw - 135px, 100svh - 387px, 320px)); } } @media (max-height: 480px) and (min-width: 560px) { #hand .face { width: min(24vw, 56svh); } }
@@ -75,6 +75,9 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 main button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) {
+  /* the first screen: the ways on the left, the three steps and "My cubes" on the right, so that no button is below the edge (#208) */
+  main:has(> #begin:not([hidden])) { max-width: 900px; } #begin:not([hidden]) { display: grid; grid-template: auto auto auto auto / minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: column; column-gap: 1rem; }
+  #begin > :is(.lead, #three) { margin: 0 0 .5rem; align-self: end; } #begin > #safe { grid-column: 1 / -1; grid-row: 4; margin-top: .6rem; }
   main.guiding { max-width: 900px; }
   #stage { display: grid; min-height: 0; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; }
   #stage > * { grid-column: 2; } #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; } #stage > #bar { grid-row: 6; } #stage > #bar :is(#first, #back, #pause, #fast, #skip) { width: clamp(2.75rem, 6vw, 3.5rem); }
