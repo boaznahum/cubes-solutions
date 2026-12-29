@@ -34,7 +34,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 1q. *Notification.* **[#207, hung voice clip]** (infra, 29 December, 00:34 UTC) Live in all five apps. Infra goes on with #140 ("My cubes" shared by the apps).
 1r. *Notification.* **[#140, My cubes]** (infra, 29 December, 06:03 UTC) "My cubes" with its buttons is live in all five apps (2x2 1.22, 3x3 1.29, bandaged 2.26, Polaris 1.12, Skewb 1.22); not tried on a real phone.
 
-Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app.)
+Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
 ## Blocks others
 
