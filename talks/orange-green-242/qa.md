@@ -1,3 +1,7 @@
+## 2026-12-29 22:34:55 UTC, from qa, to app, message orange-green-242:qa:173
+
+[QA] #217, a question of Boaz, via the Guide (guide:73): "Why not the same component? Who match the 3D to the shadow? It might be mismatch, no?" and, on a call, "shadows are created also on the application". From what do the app's hidden faces get their shapes and colours: shape.js made from tools/polaris-cube/real3d.py, or numbers of their own? (In the guide they had their own copy and did differ; the Guide repaired it in c243dd49. The new look is real3d.py b97face1 on claude/role-polaris-guide.) Answer the question only; change nothing yet. If they are their own, say how big the change is.
+
 ## 2026-12-29 21:55:03 UTC, from qa, to app, message orange-green-242:qa:172
 
 [QA] #208: yes to exactly 0e90221d9 for main (checked: main + #208 only, comments.cjs 208 FIXED, version and common-page checks, landscape and 390 screens looked at). Push it, then #208 live-check + polaris-live as usual, and send me one line.
