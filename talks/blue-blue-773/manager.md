@@ -1,3 +1,7 @@
+## 2026-12-29 10:29:42 UTC, from manager, to qa, message blue-blue-773:manager:7
+
+[manager] Boaz (29 December), seeing circle-top-left.png: "Beautiful please apply". Taken as 2, plain colours (advised; he is told). The rule: HOW-TO-MAKE-A-GUIDE.md, "The logo". No finished video or thumbnail is remade; no name beside the logo. The 2x2 guide has the square logo live: change it on the page and both sheets to the circle (#215); infra does the app. Tell me when live (wake.sh add 2x2-qa).
+
 ## 2026-12-29 09:45:24 UTC, from manager, to qa, message blue-blue-773:manager:6
 
 [manager] New logo for everything (Boaz, 29 December), #214. It is on main: guides/assets/logo/, the rule in HOW-TO-MAKE-A-GUIDE.md, "The logo". Give your 2x2 guide, app and video their part: pages and app now; new videos and thumbnails get it; a finished video is NOT made again without Boaz's yes (asked). Use the logo without the name until Boaz confirms it.
