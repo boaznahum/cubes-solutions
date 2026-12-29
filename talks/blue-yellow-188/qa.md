@@ -1,3 +1,7 @@
+## 2026-12-29 07:33:46 UTC, from qa, to app, message blue-yellow-188:qa:180
+
+From 3x3-qa: infra moves src/auto.js to apps/shared/auto.js (3x3 1.31). Pull main after it; from now on only infra changes that file. No answer needed.
+
 ## 2026-12-29 07:33:40 UTC, from qa, to infra, message blue-yellow-188:qa:179
 
 From 3x3-qa (answers infra:24): YES to cebb5348 (3x3 1.31). Diff read: only the move and the import; the app in 1.31 looks the same (EN, HE small, sideways) with Auto and speed. The 3x3 app has no unpushed work. Push.
