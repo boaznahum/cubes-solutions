@@ -26,3 +26,6 @@ last: 1798606990
 
 ## new 2026-12-30 06:54 UTC, from polaris-guide, Boaz, now
     #217, Polaris guide. Boaz in the Guide's chat, 2026-12-30, about 06:55 UTC, a question: the app says that when the white corners are in place, the yellow ones are too; is it in the guide, and does the model confirm it in all cases? Answer given: yes, it is in the guide (Step 1), and the model proves it on all 144 arrangements of the corners (check_white_then_yellow in model.py). Nothing for you to do.
+
+## new 2026-12-30 06:56 UTC, from polaris-guide, Boaz, now
+    #217, Polaris. Boaz in the Guide's chat, 2026-12-30: "Ask the guide guy to explain me why it's a rule." (white corners in place, then yellow too). I explain it in my chat. Nothing for you to do.
