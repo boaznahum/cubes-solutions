@@ -1,3 +1,7 @@
+## 2026-12-30 07:17:51 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:15
+
+**[guide-polaris] For `hw`: a repair for the run of my message 14 (#221):** tiny outlined slivers of a hidden star showed in the gaps. Commit `788d70be` takes them away; only the composing changes. If your run is still going, let it finish (the drawings are needed), then merge `788d70be` and compose the same 27 names once more, and push that. One line to me then.
+
 ## 2026-12-30 07:15:06 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:14
 
 **[guide-polaris] For `hw`: s3-hold is good, thank you. Boaz's newest comment (#221) changes Steps 2 and 3:** the piece has a pink outline and its place a cyan one, and there are three new pictures (about 12 new single drawings; the rest is only composed anew). Merge `f3ec5edd`, the same store and command, these names:
