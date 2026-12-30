@@ -49,7 +49,7 @@ const run = (steps, what) => {
     if (!alike(cube, s.cube)) wrong(`${what}: a step doesn't begin where the last one ended`); cube = s.turn.reduce((c, m) => step(c, m).next, s.cube); if (!alike(cube, s.after)) wrong(`${what}: after`);
     if (s.stage !== stage) { stage = s.stage; count = 0; }
     if (s.sequence?.length === 9) {      // what the arrows say before the nine moves is what the stars do; the reader's star has the first arrow and ends at home; a star with a broken arrow is not one that the text calls home
-      const trips = s.acts.find(x => x.flies?.length === 3)?.flies || [], end = f => ({ F: 'B', B: 'F', L: 'R', R: 'L' }[f] || f), pink = orange(s.marks)[0], at = c => [...'UDFBLR'].find(f => pieceAt(c, f) === pink), cyan = s.marks.find(m => m.place).place;
+      const trips = s.acts.find(x => x.flies?.length === 3)?.flies || [], end = f => ({ F: 'B', B: 'F', L: 'R', R: 'L' }[f] || f), pink = s.marks.find(m => m.colour === 'orange').piece, at = c => [...'UDFBLR'].find(f => pieceAt(c, f) === pink), cyan = s.marks.find(m => m.place).place;
       if (trips.length !== 3 || trips.some(([a, b]) => pieceAt(s.after, end(b)) !== pieceAt(s.cube, a)) || trips[0][0] !== at(s.cube) || trips[0][2] || at(s.after) !== cyan || [...'UDFBLR'].filter(f => pieceAt(s.after, end(f)) !== pieceAt(s.cube, f)).length !== 3) wrong(`${what}: the arrows of the stars don't say what the moves do`);
       if (s.acts.includes(SAY.all3) !== !trips.some(x => x[2])) wrong(`${what}: "all three" and broken arrows`);
     }
