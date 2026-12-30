@@ -1,4 +1,4 @@
-Saved 2026-12-30 15:40 UTC, commit 8969e18d5
+Saved 2026-12-30 15:49 UTC, commit 1e617c29c
 
 Saved 30 December 2026, 17:40 Israel time, commit 8969e18d5.
 
@@ -10,6 +10,8 @@ Saved 30 December 2026, 17:40 Israel time, commit 8969e18d5.
 - Half an edge in px, 1.16 -> now: 390 50.9 -> 59.8, 320 37.3 -> 42.7 (Step 2 38.6, Step 1 with the small map 34.9), on its side 53.3 -> 62.4.
 - Green on 1.17 with C: script 10 cubes, lesson, link, flash (its test has its own size of the cube now), guide.cjs steps, intro, lessons on three screens, buttons on 390 and 320, lost on 390, page, comments, corner_look. Not run since C: Auto, walk, mixed, buttons on its side.
 - New tools: `test/place_look.cjs` (pictures of pages that links open, with `arrow`, `he`, sizes, "ready=p01&step=3 d'"), `test/titles.mjs`, `test/room.mjs`. shadow_try.cjs is gone.
+
+**FIRST THING TO DO: #223** (message orange-green-242:qa:209, from Boaz; not begun). The phone drops the page in the background; after the reload the step begins again. keep() in src/app.js saves the page (`at`), not how many of its movements are done (`turned`); begin() then goes to the page's start. Fix: keep the count with the saved cube and in the address, go on with go(at, done); "Press Next to go on." stays; old kept cubes without the count must still open. Test: a few moves into a step, reload, the same move; also the introduction, the lessons and free play after a reload. Part of 1.17. Only the Polaris line in #223 is mine. Then a new private copy, and tell the QA.
 
 **Waiting for Boaz, one question at a time ("Let's go by one"):** his fixes to 1.17; he said many will come. After each round a new private copy. He asked on 30 December what is published and what he can check: answered (5 apps, versions, the private copy, the issues with polaris-live).
 
