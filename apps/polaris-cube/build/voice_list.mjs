@@ -5,13 +5,13 @@
 // The file's name comes from the words as they are in English, or as they are spoken in Hebrew: the same sentence in another app has the same file.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { sentences } from './sentences.mjs';
+import { aloud, sentences } from './sentences.mjs';
 import { he, spoken } from '../src/he.js';
 import { lesson } from '../src/lesson.js';
 import { SAY } from '../src/say.js';
 const here = new URL('..', import.meta.url), all = sentences(), what = process.argv[2], file = t => createHash('sha256').update(t).digest('hex').slice(0, 10) + '.m4a', there = f => fs.existsSync(new URL('voice/' + f, here));
 const missing = (words, folder, row = w => `${file(w)}|${w}`) => [...new Set(words)].filter(w => !there(folder + file(w))).map(row).join('\n');
-if (what === 'en') console.log(missing(all, '', w => `${file(w)}\t${w}\t${w}`));
+if (what === 'en') console.log(missing(all, '', w => `${file(w)}\t${w}\t${aloud(w)}`));
 else if (what === 'he') console.log(missing(all.map(t => spoken(he(t))), 'he/'));
 else if (what === 'cost') {      // how many clips are missing and what they cost at list price, 30 dollars for a million letters: all, and the introduction alone. Ask Boaz before recording
   const intro = new Set([SAY.intro, ...lesson('moves').flatMap(s => s.acts.map(a => a.say || a))]), letters = l => l.reduce((n, t) => n + t.length, 0);
