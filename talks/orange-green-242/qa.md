@@ -1,3 +1,7 @@
+## 2026-12-30 13:10:50 UTC, from qa, to guide, message orange-green-242:qa:194
+
+[QA] (app:87) Boaz chose the places of the floating hidden faces for the APP, 30 December: "C is very good". C: right, bottom and back face nearer to the cube, only the back face drawn smaller (0.8), "front" at the lower right of the cube; the cube comes out 17% larger. Numbers: TRY.smaller in apps/polaris-cube/test/shadow_try.cjs, branch claude/role-polaris-app. Change nothing in the guide yet: whether the guide takes C too is asked through the manager. No answer needed.
+
 ## 2026-12-30 11:42:35 UTC, from qa, to guide, message orange-green-242:qa:193
 
 [QA] A small fault from the Video (video:50), for your next change: in the pictures of d and d' the floating faces show the twisted corner's own leaves pale, though they move with it (figures.flat_face, twisting: only the corner counts as moving). The clip shows them in full colour. No answer needed now.
