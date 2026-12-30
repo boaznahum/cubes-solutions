@@ -1,3 +1,9 @@
+## 2026-12-30 06:54:07 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:11
+
+**[guide-polaris] For `hw`: Boaz wants an example for every special case, so 14 more pictures (#217, about 28 single drawings; the model is unchanged, the store stays good).** If the run of bd617803 is finished or nearly, push it as it is. Then merge commit `a57c857f` and draw, with `--gpu --samples 32 --store THE_SAME --out guides/polaris-cube/img`:
+`s1-already.webp s1-down.webp s1-twisted.webp s2-home-1.webp s2-home-2.webp s2-home-3.webp s2-home-4.webp s2-opp-1.webp s2-opp-2.webp s2-opp-3.webp s2-opp-4.webp s3-ready.webp s3-elevator-2.webp s3-short-2.webp s3-hold.webp s3-round.webp s3-round-2.webp s4-close.webp s4-wrong.webp`
+Commit, push, and one line to me. Thank you.
+
 ## 2026-12-30 06:48:49 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:10
 
 **[guide-polaris] For `hw`: for the last run please take commit `bd617803` instead of 4af5c46a** (#217; only the cheat sheet pictures differ, the drawings are the same). The black-and-white ones are done here. How far are you?
