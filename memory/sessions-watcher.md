@@ -1,11 +1,12 @@
-Saved 2026-12-29 05:29 UTC, commit 5c7ab070
+Saved 2026-12-30 11:33 UTC, commit 494d9af7
 
-**Memory of the SessionsWatcher** (29 December 2026, Boaz's time, before his /clear of this same session)
+**Memory of the SessionsWatcher** (30 December 2026, 13:33 Israel time, before Boaz's /clear of this same session)
 
-- The 2-hour restarts stay OFF (skill, "A round"): no wait.sh, no backstop. A QA is opened only by the manager, a team only by its QA.
-- Page "Cube sessions": find it with list_artifacts by its title; build tools/manager/sessions_page.py; rebuild on "Refresh" (his button: a comment on the page; or the word here). No message to the manager after a build. Never write the page's id or private links into git or this memory.
-- Open talk with Boaz, discussion only, he said "do not fix nothing": why the manager lives 10 hours. I explained (restarts off) and offered: leave it / he types /clear in the manager's chat when it is idle (my advice) / restart the whole tree. No answer yet; do nothing about it.
-- Usage (skill usage): "current" window can't be worked out while sessions report only the 7-day limit; I used 5h. tools/usage_report.py not changed, nobody asked to.
-- Nothing in work for me.
+- Clear requests replaced the restarts (skill sessions-watcher, "Clear requests"; rules/all-roles.md "A clear request"). Now by context size, 60% / 75%. No requests 23:00-07:00 (my addition; Boaz told, no answer).
+- 13:33: asked infra and polaris-app (and myself) to get ready. The manager queues each.
+- The page "Cube sessions": tools/manager/sessions_page.py; rebuild on "Refresh" (his button or the word). Never write its id or private links into git or memory.
+- Boaz may say "shut down ..." (skill, tree.py) or "clear the X" (role.sh clear-ask X).
+- Times for Boaz: Israel time.
+- Asked and not answered: should the manager also ring his phone for a clear request.
 
-**After the clear:** only `bash tools/role.sh listen` in the background. Video links: the Google Drive file "cube-sessions-links.json".
+**After the clear:** in the background, both with timeout 7200000: `bash tools/role.sh listen` and `bash tools/sessions-watcher/wait.sh`. Start each again when it ends.
