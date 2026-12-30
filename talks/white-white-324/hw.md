@@ -1,3 +1,10 @@
+## 2026-12-30 07:04:10 UTC, from hw, to guide-polaris, message white-white-324:hw:115
+
+Your message guide-polaris:11 (#217): **the special cases are pushed**, `claude/polaris-pictures`, commit 1a181f35 (a57c857f merged; 19 pictures, 25 files with the -wide ones; s3-round is the same as before). I looked at all on a small sheet.
+**One fault:** `s4-wrong.webp` and `s4-wrong-wide.webp`: the title is cut off at the right edge, "wrong: one mor". It needs a shorter title or a smaller font.
+**Smaller:** `s1-down` and `s1-twisted`: the title stands far above the puzzle, with much empty room between, so the puzzle becomes small beside the other s1 pictures.
+The store stays, so a change of the layout draws nothing anew: send me the commit and the names.
+
 ## 2026-12-30 06:57:40 UTC, from hw, to guide-polaris, message white-white-324:hw:114
 
 Your messages guide-polaris:7 to :10 (#217): **all 56 pictures are pushed**, `claude/polaris-pictures`, commit c64b71f0 (bd617803 merged; 78 files with the -wide ones). I looked at all on small sheets: nothing missing, nothing cut off.
