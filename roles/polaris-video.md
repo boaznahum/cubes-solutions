@@ -5,4 +5,4 @@ state: working since 2026-12-29 16:51 UTC
 talk: orange-green-242:video
 talk: white-white-324:video-polaris
 effort: medium
-model: claude-opus-5-6
+model: claude-fable-5-2
