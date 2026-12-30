@@ -37,11 +37,11 @@ const called3 = a => short(a.m);
 const pairAt = (cube, place) => { const see = look(cube); return pairOf([...place].map(f => see[`${place}.${f}`])); };
 export const Big = t => t[0].toUpperCase() + t.slice(1);
 
-/** The two steps before the reader's cube. page: [its page, of how many, 1 the pieces or 2 the moves]; the lesson's own last words, "go to Step 1", are not said here; done: no look at the reader's cube, it has none yet (bar.js). */
-export const introduction = () => ['puzzle', 'moves'].flatMap((name, k) => lesson(name).map((s, i, l) => ({ ...s, stage: 'intro', done: true, last: false, page: [i + 1, l.length, k + 1], acts: [...(i ? [] : [SAY.intro[name]]), ...s.acts.filter(a => a !== SAY.lesson.toStep)] })));
+/** The introduction before the reader's cube: the lesson "puzzle" (lesson.js). page: [its page, of how many]; the lesson's own last words, "go to Step 1", are not said here; done: no look at the reader's cube, it has none yet (bar.js). */
+export const introduction = () => lesson('puzzle').map((s, i, l) => ({ ...s, stage: 'intro', done: true, last: false, page: [i + 1, l.length], acts: [...(i ? [] : [SAY.intro]), ...s.acts.filter(a => a !== SAY.lesson.toStep)] }));
 
 /** All steps from this cube to the end. Each: {stage, round, count, cube (before the movement), after, turn: [movements], title, acts, before, marks (the outlines at its start and its end), close, wait, ...}
- *  intro: a beginner's solve starts with the introduction on a solved puzzle, in two steps, each of its own: the pieces, then the moves and their names (lesson.js). >>| goes past each one (Boaz, #217; 2026-12-30: "Two separated steps").
+ *  intro: a beginner's solve starts with the introduction on a solved puzzle: the pieces and the moves together, with a button to skip it (Boaz, 2026-12-31).
  *  open: {stage, intro}: begin in this stage, with or without its first words (the reader changed the way); mine: what they had in mind then (engine.js). */
 export function script(start, way, { from = 'bank', open = null, intro = false } = {}) {
   const steps = [], slow = way === 'beginner', known = new Set(), runs = {}; let cube = start, stage = open ? open.stage : 'start', round = 0, count = null;

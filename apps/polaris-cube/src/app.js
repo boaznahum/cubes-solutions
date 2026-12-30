@@ -29,7 +29,6 @@ import { FIELD, T, page as words, turnPage } from './words.js';
 if (window.history.state?.again) window.history.replaceState(null, '');
 const $ = id => document.getElementById(id), KEEP = 'polaris-guided', SCREENS = ['begin', 'tutorial', 'library', 'bank', 'mix', 'hand', 'check', 'lost', 'guide', 'play'];      // begin: the first screen. ('polaris-cube' is the live cube of free.js)
 $('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => bar.menu(on, left) });
-const INTRO = ['', '1 of 2: The pieces', '2 of 2: The moves'];
 const inLesson = () => !!LESSONS[from];
 const screen = name => { if (['begin', 'tutorial', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide' || inLesson(); $('lessonBack').hidden = $('lesson').hidden = !(name === 'guide' && inLesson()); $('twoWays').hidden = inLesson(); $('lang').hidden = name !== 'begin'; $('playBack').hidden = name !== 'play'; $('mineBack').hidden = !['library', 'tutorial'].includes(name); $('name').hidden = !['begin', 'play'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 const say = t => { say.now = t; $('problem').textContent = T(t); $('problem').hidden = !t; }, pause = ms => new Promise(r => setTimeout(r, ms));
@@ -54,7 +53,7 @@ const pictures = (list, cubes) => [...list.querySelectorAll('canvas')].forEach((
 let bank = null;
 const loaded = async () => { try { bank ||= await (await fetch('cubes.json', { cache: 'no-cache' })).json(); say(''); return true; } catch { say('The cubes could not be loaded. Check your connection and try again.'); return false; } };
 /** Straight to one of the three steps: the first ready cube, at the page where this step begins. */
-Object.keys(STAGES).forEach(stage => { $('step' + STAGES[stage][0]).onclick = async () => { if (await loaded()) begin(ready(bank[0]), 'bank', null, false, stage); }; });
+Object.keys(STAGES).forEach(stage => { $('step' + STAGES[stage][0]).onclick = async () => { if (await loaded()) begin(ready(bank[0]), 'bank', null, false, stage, true); }; });
 $('choose').onclick = async () => {
   if (!await loaded()) return;
   screen('bank'); const cubes = bank.map(ready);
@@ -126,9 +125,11 @@ const { library } = myCubes({ T, show: () => screen('library'), lasts: () => own
 function unlock(still) { if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock(); }
 /** Back, at the top: the screen from which this cube was opened, also after a reload of the page. */
 const SOURCE = 'polaris-back', source = () => { try { return sessionStorage.getItem(SOURCE); } catch { return null; } }, camefrom = () => { const s = SCREENS.find(s => !$(s).hidden); if (['guide', 'lost'].includes(s)) return; try { sessionStorage.setItem(SOURCE, s); } catch { /* not allowed here */ } };
+/** All cubes of the page "Tutorial" are one row of "My cubes", so that they don't push out the reader's own; one with a name stays. */
+const idOf = taught => (taught && !own.named().some(k => k.id === 'tutorial') ? 'tutorial' : own.idFor({ parts }));
 /** last: a kept cube, to go on with. still: after a reload. stage: straight to this step. */
-function begin(cube, kind, last = null, still = false, stage = null) {
-  unlock(still); if (!still) camefrom(); from = kind; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || own.idFor({ parts }); build();      // the same cube again is not a second row
+function begin(cube, kind, last = null, still = false, stage = null, taught = false) {
+  unlock(still); if (!still) camefrom(); from = kind; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || idOf(taught); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : stage ? bar.jumped = steps.findIndex(s => s.stage === stage) : 0; screen('guide'); const done = last && doneOf(at, last.turned);
   if (still) again(done); else go(at, done || 0);
 }
@@ -139,7 +140,7 @@ let outer = null;
 function teach(name, page = 0, back = null, still = false, done = null) { unlock(still); outer = back; from = name; parts = [lessonPart(lastWay())]; build(); at = Math.min(page, steps.length - 1); $('lesson').textContent = T(LESSONS[name][0]); screen('guide'); if (still) again(doneOf(at, done)); else go(at); }
 /** done: the reader has seen the last page. */
 function leave(done = false) { const back = outer, step = done && LESSONS[from][1] === 'step'; halt(); outer = null; if (back) begin(null, back.from, back, true); else if (step) $('step1').click(); else { from = 'bank'; screen('tutorial'); } }
-$('puzzle').onclick = () => { say(''); teach('puzzle'); }; $('learnMoves').onclick = () => { say(''); teach('moves'); };
+$('puzzle').onclick = () => { say(''); teach('puzzle'); }; $('skipIntro').onclick = () => { bar.jumped = steps.findIndex(s => s.stage !== 'intro'); go(bar.jumped); };
 $('lessonBack').onclick = () => leave();
 for (const b of document.querySelectorAll('[data-lesson]')) b.onclick = () => { keep(); halt(); teach(b.dataset.lesson, 0, kept()); };
 /** The two ways, and the small line under the heading. */
@@ -155,8 +156,8 @@ function heading(s, now = -1) {
 function paint(s) {
   const [n, name, anchor] = STAGES[s.stage] || [];
   $('tips').hidden = s.stage !== 'stars'; $('lesson').textContent = inLesson() ? T(LESSONS[from][0]) : '';
-  $('where').textContent = inLesson() ? T(`Page ${at + 1} of ${steps.length}`) : s.page ? T(`Introduction ${INTRO[s.page[2]]} · ${s.page[0]} of ${s.page[1]}`) : n ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of ${ALL[s.stage]} done`}`) : ''; ways();
-  const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = to ? T(to.s.end ? 'Skip to the end' : number(to.i) < .5 ? 'Skip to the moves' : number(to.i) < 1 ? 'Skip to your cube' : `Skip to Step ${number(to.i)}`) : ''; heading(s);
+  $('where').textContent = inLesson() ? T(`Page ${at + 1} of ${steps.length}`) : s.page ? T(`Introduction · ${s.page[0]} of ${s.page[1]}`) : n ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of ${ALL[s.stage]} done`}`) : ''; ways();
+  const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = to ? T(to.s.end ? 'Skip to the end' : number(to.i) < 1 ? 'Skip to your cube' : `Skip to Step ${number(to.i)}`) : ''; heading(s);
   const m = $('more'); m.replaceChildren(); if (n && !s.solved) { const a = document.createElement('a'); a.href = `../../guides/polaris-cube/#${anchor}`; a.target = '_blank'; a.textContent = T(`Step ${n} in the guide`); m.append(a); }
   $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T('Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title);
 }
@@ -202,11 +203,14 @@ const facesOf = s => s.shows || HIDDEN;      // shows: only these hidden faces; 
 /** The buttons over the drawing on this kind of page: the cube keeps clear of them. Also of "Moves" where it is hidden: the cube keeps its size and its place. */
 drawing.boxes = () => { const at = $('cube').getBoundingClientRect(); return ['pace', 'movesBtn', drawing.page.split(' ')[1]].filter(Boolean).map(id => { const e = $(id), was = e.hidden; e.hidden = false; const r = e.getBoundingClientRect(); e.hidden = was; return [r.left - at.left, r.top - at.top, r.right - at.left, r.bottom - at.top]; }); };
 /** What a page shows beside the cube or in its stead: the simple cube, large or as a small map (Step 1), the numbers of the corners, or moves as small cubes. */
-function extras(s) { drawing.view = s.stage === 'leaves' ? VIEW3 : null; drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.inSight = !!s.inSight; drawing.only = s.shows || null; drawing.out = s.out || ''; drawing.page = `${words.lang} ${s.stage === 'stars' ? 'tips' : s.map || s.was ? 'map' : ''}`; $('movesBtn').hidden = $('lostBtn').hidden = inLesson() || s.stage === 'intro'; $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
+function extras(s) { drawing.view = s.stage === 'leaves' ? VIEW3 : null; drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.inSight = !!s.inSight; drawing.only = s.shows || null; drawing.out = s.out || ''; drawing.page = `${words.lang} ${s.stage === 'stars' ? 'tips' : s.map || s.was ? 'map' : ''}`; $('movesBtn').hidden = $('lostBtn').hidden = inLesson() || s.stage === 'intro'; $('skipIntro').hidden = inLesson() || s.stage !== 'intro'; $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
 /** The names of the moves over the cube: on their own page, and at any time with the button "Moves". Then the button says "Close"; the button back and a tap on the list close it too. */
 function moves(on, which = null) { const box = $('chart'); $('cubebox').classList.toggle('asked', asked); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, Array.isArray(which) ? '' : `${T(SAY.names.chart)} ${T(SAY.names.stroke)}`, camera(VIEW.yaw, VIEW.pitch).slice(6), Array.isArray(which) ? which : null); } else { box.hidden = true; box.replaceChildren(); } }
-let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };
-$('movesBtn').onclick = () => ask(!asked); $('chart').onclick = () => { if (asked) ask(false); }; $('back').addEventListener('click', e => { if (asked) { e.stopImmediatePropagation(); ask(false); } }, true);
+let asked = false, ours = false;      // ours: a line in the phone's history, so that its own Back only closes the list
+const shut = () => { if (ours) { ours = false; window.history.back(); } }, ask = (on, gone = false) => { if (asked === on) return; asked = on; if (on) { try { window.history.pushState({ moves: true }, ''); ours = true; } catch { ours = false; } } else if (gone) ours = false; else shut(); bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };
+/** While the list is open every way back closes it, and the step is as it was (Boaz, 2026-12-31: "pressing moves no way back to the step I was"): one large button in place of the row, Back at the top, the phone's own. */
+addEventListener('popstate', () => { if (asked) ask(false, true); if (!$('guide').hidden && steps.length) keep(); }); $('movesDone').onclick = () => ask(false);
+$('movesBtn').onclick = () => ask(!asked); $('chart').onclick = () => { if (asked) ask(false); }; for (const b of ['back', 'out']) $(b).addEventListener('click', e => { if (asked) { e.stopImmediatePropagation(); ask(false); } }, true);
 /** The outline that a sentence names flashes until the sentence is over: pink the piece, cyan its place (#202). In Hebrew too (Boaz, 2026-12-28); t is always the English sentence. */
 const namedIn = t => ({ pink: 'orange', cyan: 'cyan' })[/highlighted in (pink|cyan)/.exec(t)?.[1]] || null;
 /** The outlines on page i when so many of its movements are done. */
@@ -215,7 +219,7 @@ const marksAt = (i, done) => { const s = steps[i]; return done ? s.turn.slice(0,
 async function go(i, done = 0, fast = false) {
   if (i >= steps.length) { leave(true); return; }               // the last page of a lesson.    done: movements of this step that the reader has made already; fast: it runs to the next sub-step
   if (i !== at + 1 || done || fast) newText = true;                       // another place: the old sentences don't belong to it
-  inHand = through = asked = false; bar.free(); at = i; busy = true; moving = false; turned = done; waits = null; bar.hurry(fast); keep();
+  if (asked) shut(); inHand = through = asked = false; bar.free(); at = i; busy = true; moving = false; turned = done; waits = null; bar.hurry(fast); keep();
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
   const speak = async t => { while (true) { await bar.gate; if (!on()) return false; if (bar.rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } if (through) { if ($('subtitle').textContent !== T(t)) voice.onSentence(t); return true; } const h = bar.holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === bar.holds && !bar.rush && !through) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !bar.rush && !through; t += 50 * tempo()) { await bar.gate; if (!on()) return false; await pause(50); } await bar.gate; return on(); };
@@ -224,7 +228,7 @@ async function go(i, done = 0, fast = false) {
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); drawing.away = false; paint(s); bar.says('Pause'); bar.show(false);
   drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; extras(s); drawing.faces = facesOf(s);
-  let drawn = marksAt(i, done);       // the outlines that are on the cube now
+  let drawn = marksAt(i, done), aimed = null;       // the outlines that are on the cube now; the move whose arrow is there already
   drawing.show(s.picture || cube, drawn);
   if (bar.looks(i) && !s.end) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const a of acts) {
@@ -234,7 +238,8 @@ async function go(i, done = 0, fast = false) {
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else {
-      if (a.move) { if (s.sequence) heading(s, done); hurryUp(); if (!s.sequence || s.arrows || !done || a.move.kind === 'hold') drawing.grow(cube, drawn, a.move, PACE.arrow); }      // nobody waits for the arrow; it stays until the movement; in a sequence only the first move has one (#2, #3)
+      if (a.aim) drawing.grow(cube, drawn, aimed = a.aim, PACE.arrow);      // its arrow, while the page still speaks about it
+      if (a.move) { if (s.sequence) heading(s, done); hurryUp(); if (aimed !== a.move && (!s.sequence || s.arrows || !done || a.move.kind === 'hold')) drawing.grow(cube, drawn, a.move, PACE.arrow); aimed = null; }      // nobody waits for the arrow; it stays until the movement; in a sequence only the first move has one (#2, #3)
       if (a.flies) drawing.fly(cube, drawn, a.flies, PACE.arrow);
       if (!(await speak(a.say || a))) return;
     }
@@ -269,7 +274,7 @@ function next() {
   through = true; bar.hurry(false); if (!moving) hurryUp(); voice.stop(); bar.goOn();
 }
 /** The buttons at the two ends: to the next step, and back as in a music player (issue 36): to the start of this step; again within 2 seconds, or at the start already, to the start of the one before. */
-const number = i => (steps[i].end ? 9 : steps[i].stage === 'start' ? .5 : steps[i].page?.[2] === 2 ? .25 : (STAGES[steps[i].stage] || [0])[0]);      // 0: the introduction, the pieces, .25: the moves, .5: the reader's cube, before Step 1
+const number = i => (steps[i].end ? 9 : steps[i].stage === 'start' ? .5 : (STAGES[steps[i].stage] || [0])[0]);      // 0: the introduction, .5: the reader's cube, before Step 1
 // the other way: at once, or after the corner that is played now (parts.js)
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
   if (b.dataset.way === wayNow()) return;
@@ -291,8 +296,8 @@ $('lostYes').onclick = () => {
   if (done < steps[step].turn.length) go(step, done); else { at = step; again(null); }      // the rest of its movements
 };
 $('again').onclick = () => { halt(); parts = [{ ...parts[0], way: wayNow() }]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press Home.'); };
-$('out').onclick = () => { keep(); halt(); ({ bank: () => $('choose').click(), library: () => $('mine').click(), tutorial: () => $('tutorialLink').click(), mix: () => (mixed ? screen('mix') : screen('begin')), check: () => (checked ? screen('check') : byHandAgain()) }[source()] || (() => screen('begin')))(); };
-$('restart').onclick = () => { if (!inLesson()) keep(); halt(); screen('begin'); };
+$('out').onclick = () => { if (asked) return; keep(); halt(); ({ bank: () => $('choose').click(), library: () => $('mine').click(), tutorial: () => $('tutorialLink').click(), mix: () => (mixed ? screen('mix') : screen('begin')), check: () => (checked ? screen('check') : byHandAgain()) }[source()] || (() => screen('begin')))(); };
+$('restart').onclick = () => { if (asked) ask(false); if (!inLesson()) keep(); halt(); screen('begin'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 new ResizeObserver(() => { if (!$('guide').hidden && drawing.last && !drawing.moving) drawing.show(...drawing.last); }).observe($('cubebox'));
 
@@ -305,10 +310,10 @@ language(spoken);
 // Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that one, where it was.
 const blind = !document.createElement('canvas').getContext('webgl2'); if (blind) { say("This browser can't draw the cube."); $('ways').hidden = $('mine').hidden = true; }
 /** A link from the guide (link.js). The reader's own cube stays in "My cubes". No such cube: the list; no such step: its first page. Here again with another link: that one. */
-async function linked() {
-  const a = linkOf(location.hash); if (!a) return false; if (at >= 0 && !$('guide').hidden) halt(); if (a.learn) { say(''); if (!LESSONS[a.learn]) screen('begin'); else teach(a.learn, Math.max(0, lesson(a.learn).findIndex(s => s.id === a.step))); return true; } if (!await loaded()) { screen('begin'); return true; }
+async function linked() {      // learn: a page of the introduction or of one move
+  const a = linkOf(location.hash); if (!a) return false; if (at >= 0 && !$('guide').hidden) halt(); if (a.learn) { say(''); if (!LESSONS[a.learn]) screen('begin'); else { const page = name => lesson(name).findIndex(s => s.id === a.step), name = page(a.learn) < 0 && page('puzzle') >= 0 ? 'puzzle' : a.learn; teach(name, Math.max(0, page(name))); } return true; } if (!await loaded()) { screen('begin'); return true; }
   const c = bank.find(c => c.id === a.ready); if (!c) { screen('begin'); $('choose').click(); return true; }
-  outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = own.idFor({ parts }); build(); at = bar.jumped = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
+  const taught = !$('tutorial').hidden; camefrom(); outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = idOf(taught); build(); at = bar.jumped = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
 }
 addEventListener('hashchange', linked);
 const hash = decodeURIComponent(location.hash.slice(1)), given = hash.startsWith('cube=') ? long(hash.slice(5)) : null;

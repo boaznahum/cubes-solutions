@@ -22,11 +22,11 @@ if (process.argv[2] === 'ids') { console.log(bank.map(c => `  ${c.id}: '${sum(c.
 for (const [id, s] of Object.entries(FIXED)) { const c = bank.find(c => c.id === id); if (!c) bad.push(`${id} is gone`); else if (sum(c.cube) !== s) bad.push(`${id} is another cube now`); }
 for (const c of bank) if (!FIXED[c.id]) bad.push(`"${c.name}" (${c.id || 'no id'}) is not in FIXED`);
 if (new Set(bank.map(c => c.id)).size !== bank.length) bad.push('an id is there twice');
-const open = hash => { const a = asked(hash), c = a && bank.find(c => c.id === a.ready); if (!c) return null; const steps = script(ready(c), a.way), i = pageOf(steps, a.step); return i < 0 ? null : { i, steps, s: steps[i] }; };
+const open = hash => { const a = asked(hash), c = a && bank.find(c => c.id === a.ready); if (!c) return null; const steps = script(ready(c), a.way, { intro: true }), i = pageOf(steps, a.step); return i < 0 ? null : { i, steps, s: steps[i] }; };
 const is = (hash, what, good) => { const r = open(hash); if (!(r && good(r))) bad.push(`${hash}: not ${what}`); };
 is('#ready=p01', 'the first page', r => r.i === 0); is('#ready=p01&step=1', 'Step 1', r => r.s.stage === 'corners' && r.s.intro);
 is('#ready=p01&step=1.1', 'the first corner', r => r.s.title === 'The first corner'); is('#ready=p01&step=1.3', 'the third corner', r => r.s.part === 'Turn left' && r.s.count === 2); is('#ready=p01&step=1.3&way=advanced', 'the third corner', r => r.s.count === 2);
-is('#ready=p01&step=2.2', 'the second part of the stars', r => r.s.title === 'The opposite star'); is('#ready=p01&step=3.1', 'the first part of the leaves', r => r.s.title === 'The target and the source' && r.steps[r.i + 1].title === 'Which leaf?'); for (const w of Object.keys(WORDS)) is(`#ready=p01&step=${w}`, WORDS[w], r => r.s.title === WORDS[w]);
+is('#ready=p01&step=2.2', 'the second part of the stars', r => r.s.title === 'The opposite star'); is('#ready=p01&step=3.1', 'the first part of the leaves', r => r.s.title === 'The target and the source' && r.steps[r.i + 1].title === 'Which leaf?'); for (const w of Object.keys(WORDS)) is(`#ready=p01&step=${w}`, WORDS[w], r => r.s.id === WORDS[w] && r.s.stage === 'intro');
 for (const no of ['#ready=nothing', '#ready=p01&step=1.9', '#ready=p01&step=4', '#cube=x']) if (open(no)) bad.push(`${no} opens a page`);
 // every link of the guide opens a page
 const guide = fs.readFileSync(new URL('../../../guides/polaris-cube/index.html', import.meta.url), 'utf8'); let links = 0; for (const [, h] of guide.matchAll(/apps\/polaris-cube\/(#ready=[^"]*)/g)) { links++; if (!open(h.replaceAll('&amp;', '&'))) bad.push(`the guide has ${h}: no such page`); }
