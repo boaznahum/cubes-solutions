@@ -8,7 +8,7 @@ import { STAGES } from './script.js';
 /** The words of the pages before Step 1. */
 export const WORDS = { front: 'Which side is the front?', corners: 'Four corners have a name', moves: 'The names of the moves', letters: 'Capital or small letter' };
 /** '#ready=...' -> {ready, step, way}, or null: it is no such link. */
-export function asked(hash) { const q = new URLSearchParams(hash.replace(/^#/, '')); if (q.has('learn')) return { learn: q.get('learn'), step: q.get('step') || '' }; return q.has('ready') ? { ready: q.get('ready'), step: q.get('step') || '', way: q.get('way') === 'advanced' ? 'advanced' : 'beginner' } : null; }
+export function asked(hash) { const q = new URLSearchParams(hash.replace(/^#/, '')); globalThis.LAST23 = q.get('last') === '23'; if (q.has('learn')) return { learn: q.get('learn'), step: q.get('step') || '' }; return q.has('ready') ? { ready: q.get('ready'), step: q.get('step') || '', way: q.get('way') === 'advanced' ? 'advanced' : 'beginner' } : null; }
 /** The page of this step; -1: there is none. */
 export function pageOf(steps, step) {
   if (!step) return 0;

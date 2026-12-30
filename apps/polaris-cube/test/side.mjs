@@ -1,6 +1,6 @@
 // The side version of Step 3: every mixed cube comes to its end, target 3, source 2, only round 5; and what one answer says it does is what happens.   node test/side.mjs [CUBES]
 import { CORNERS, nameOf, solved, step } from '../src/cube.js'; import { next } from '../src/engine.js'; import { mix } from '../src/live.js'; import { leafPlace, look, rightLeaves } from '../src/see.js'; import { CLOSE, OPEN, act } from '../src/way.js'; import { pieceAt } from '../src/script.js';
-const n = { store: 0, away: 0, round: 0, holds: 0, twists: 0, turns: 0, rows: 0 }, used = {}; let bad = 0, broke = 0; const cubes = +process.argv[2] || 60;
+const n = { store: 0, away: 0, round: 0, holds: 0, twists: 0, turns: 0, rows: 0 }, used = {}; let bad = 0, broke = 0; globalThis.LAST23 = process.argv[3] === '23'; const cubes = +process.argv[2] || 60;
 for (let i = 0; i < cubes; i++) {
   let c = [OPEN, ...mix(40), CLOSE].reduce((c, m) => step(c, m).next, solved()), mine = null, k = 0; c = step(c, OPEN).next; for (const s of ['corners', 'stars', 'leaves']) for (mine = null, k = 0; k < 99; k++) {
     const see = look(c), hit = next(s, see, mine); if (hit.do === 'done') break; if (hit.do !== 'case') { bad++; console.log('no answer', s, k); break; }
