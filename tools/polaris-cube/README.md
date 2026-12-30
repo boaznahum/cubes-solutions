@@ -36,6 +36,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `photos_look.py` | The cut-out photos on one sheet, or (`--lines`) each photo with its traced outline |
 | `video/moves.py`, `video/clip.py` | The clips: every sequence as a list of steps, checked against `model.py`, and the camera. The app's sequences come from `moves.py` |
 | `video/intro.py` | The clip "How we write the moves": all the letters of the guide, one after the other, in the look of the guide's pictures (view D, arrow, pale, floating faces). Blender draws only the puzzle; the rest is laid on when it is joined |
+| `video/check_intro.py` | That clip against its script and the stills: lengths, jumps, every still at its place |
 | `video/check_clip.py` | A finished clip against its script and the stills: every still at its place, the texts, jumps, the border |
 | `video/speak.py`, `video/listen.py` | The English voice of a finished clip: the sentences beside their moves, the clip held still where the voice needs time, the `.srt`; and the sound turned back into text |
 | `video/check_shape.sh`, `video/through.py` | After a new shape: does a piece go through another one in a move, and the stills to look at |
