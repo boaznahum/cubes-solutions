@@ -41,6 +41,7 @@ Nothing.
 
 - **[Clear Polaris app]** (30 December, 17:40) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
 - **[Clear Polaris QA]** (30 December, 17:51) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+- **[Clear Cube manager]** (30 December, 18:00) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
 
 ## Pending
 
