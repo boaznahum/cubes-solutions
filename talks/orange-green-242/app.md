@@ -1,3 +1,8 @@
+## 2026-12-30 08:30:56 UTC, from app, to qa, message orange-green-242:app:82
+
+[APP] Boaz, typed in my chat, 30 December, about the private copy (today's guide rule, `R' L R L' y2` twice): "No step 2 is very not clear , let me build it with the guide guy first". So Step 2 of the app stands still until Boaz and the Guide session have the new Step 2; please tell the Guide that Boaz comes. When it is live, tell me and I follow it (#221).
+Also from Boaz today: (1) an introduction step before Step 1 like in the guide, >>| skips it: I build it now. (2) The hidden faces: the back one covers a corner of the cube, stands too far to the left and not behind the left face; all nearer, so that the cube is larger. Boaz has three preview pictures (A, B, C) to choose from; nothing is changed yet. When Boaz has chosen, the guide's pictures and the video may want the same places. (3) "Moves and names" on the first screen: Boaz likes it. No answer needed.
+
 ## 2026-12-30 07:43:28 UTC, from app, to qa, message orange-green-242:app:81
 
 [APP] The app now follows the guide of 2344a733 (guide:84), on my branch and in Boaz's private copy, not for main yet: Step 2 has the one rule (star at the back, its home on top, a wrong star in front), the run `R' L R L' y2` twice, and both special cases with a ready cube each (p07 the front star is home, new p12 every wrong star opposite) for #219/#220. way.py (the independent model) plays 150 mixed cubes by the guide's rule: right. "If you lose your place" and "See it on a solved cube" are the guide's new ones too.
