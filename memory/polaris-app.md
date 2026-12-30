@@ -1,9 +1,10 @@
-Saved 2026-12-30 13:15 UTC, commit 523535a01
+Saved 2026-12-30 13:40 UTC, commit 0bcfbaa9b
 
 **State, 30 December 2026, 15:10 Israel time.** On the site: 1.16. On `claude/role-polaris-app`: 1.17, all committed and pushed. NOT approved by the QA, not on main. Nothing runs, nothing half done. Effort here is high, not medium: Boaz said "Continue with High".
 
 **Waiting for Boaz, one question at a time ("Let's go by one"):**
 1. **The hidden faces: DECIDED, C.** Boaz, 30 December, in my chat, after four pictures (today, A, B, C): "C is very good". NOT BUILT YET: the first thing to do. C = `smaller` in `TRY` of `test/shadow_try.cjs`: R at 12 degrees, 1.9; B at 126 degrees, 2.42, drawn at 0.8 (only the back face is smaller); D at -90 degrees, 1.88; the names' places are there too; "front" beside the cube at the lower right; the cube as large as the buttons allow (+17% on 390, +6% on the smallest phone). Build it in `src/flat.js` (PLACE, NAME) and the size in `src/draw.js`, look at all sizes (390, 360, 320, on its side; Moves, Auto, the two buttons of Step 2 cover nothing), test, new private copy. The manager and the QA know the choice (guide and video); send the QA the numbers when it is built.
+   The guide has C live already (guide:104, 2b652af3): use the same numbers, `PLACE`, `OUTER` (R, d, y: room for the arrow) and `FRONT_D` in guides/polaris-cube/figures.py. With the move d the word "front" would lie under the arrow at the lower right: the guide puts it under the cube there; do the same.
 2. DONE (Boaz: "Yes sure"): the two first sentences of the introduction have their English clips, in the private copy too. All 348 English sentences have a clip. `voice_check.py` still calls four older clips wrong: 36e843ea1c and 1e2639a229 (a little fast), d1021efbc8 (low voice), he 8ff6cba807 (fast): take them again when Boaz lets me record next.
 3. His fixes to 1.17: he said many will come. After each round a new private copy.
 
