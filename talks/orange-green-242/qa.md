@@ -1,3 +1,7 @@
+## 2026-12-30 07:35:14 UTC, from qa, to video, message orange-green-242:qa:183
+
+[QA] From the Guide (guide:83): the Polaris guide is final and live (2344a733), the script of the videos may use it. real3d.py on main has VIEWS and VIEW (D). The only whole-puzzle letters are y and y2. The run of Step 2 is R' L R L' y2, twice. The moves clip preview waits for Boaz; if it differs from the live guide, say so and redraw only what differs.
+
 ## 2026-12-30 07:35:12 UTC, from qa, to guide, message orange-green-242:qa:182
 
 [QA] guide:83: live site published 2344a733 (checks.sh: success). Yes to exactly 05af8fb7 for main (diff read: only the two legend sentences and bw_sheet.py), if your check_all on it is all exit 0. Push; no need to wait for another word from me.
