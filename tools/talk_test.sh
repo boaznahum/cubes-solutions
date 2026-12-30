@@ -108,13 +108,16 @@ has "clear: not cleared yet is said" "NO: x-qa is not cleared" "$(as qa bash "$h
 due=$(cd "$here/sessions-watcher" && python3 -c '
 import due
 s = "working since 2026-01-01 00:00 UTC"; t = 1767225600      # that moment in seconds
-print(due.due(s, {}, t + 7200), due.due(s, {}, t + 7000), due.due(s, {"state": "cleared", "at": t + 3600}, t + 7200),
-      due.due(s, {"state": "ready", "at": t + 60}, t + 90000), due.due(s, {"state": "asked", "at": t + 7200}, t + 9000))')
+full = {"last": t + 100, "context": 240000}
+print(due.due(s, {}, full, t + 200), due.due(s, {}, {"last": t + 100, "context": 239999}, t + 200),
+      due.due(s, {"state": "cleared", "at": t + 150}, full, t + 200),
+      due.due(s, {"state": "ready", "at": t + 60}, full, t + 90000), due.due(s, {"state": "asked", "at": t + 100, "used": 240000}, full, t + 200),
+      due.due(s, {"state": "asked", "at": t + 100, "used": 240000}, {"last": t + 150, "context": 300000}, t + 200))')
 out=$(cd "$here/sessions-watcher" && python3 -c '
 import due
 print(due.night(1767225600), due.night(1767225600 + 36000))')     # 02:00 and 12:00 in Jerusalem
 has "clear: nobody is asked at night" "True False" "$out"
-has "clear: due after 120 minutes, not while one is open" "120 None None None None" "$due"
+has "clear: due at 60% of the context, again at 75%, not while one is open" "240000 None None None None 300000" "$due"
 
 # 8. the default is under the hour of the cache
 grep -q 'LISTEN_SECONDS:-3300' "$here/talk.sh" && ok "a listener lasts 55 minutes" || bad "the default is not 55 minutes"
