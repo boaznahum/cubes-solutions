@@ -41,6 +41,7 @@ Nothing.
 
 - **[Clear Polaris app]** (30 December, 17:40) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
 - **[Clear Polaris QA]** (30 December, 17:51) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+- **[Clear Polaris video]** (30 December, 21:51) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 
 ## Pending
 
@@ -158,6 +159,8 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
 
 2d. *Question.* **[All apps]** (30 December, 20:07) #225, the fourth speed is ready, no app shows it yet. Its name "Quick" (Hebrew "זריז"), turns 1.3 and voice 1.12 times normal: good? Yes or your words.
+
+2e. *Question.* **[Polaris video]** (30 December, 22:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
