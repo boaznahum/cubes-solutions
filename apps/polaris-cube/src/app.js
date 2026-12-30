@@ -141,7 +141,7 @@ function ways() {
 }
 /** The title; the moves of a sequence stand there one after the other, the one that comes now is dark. */
 function heading(s, now = -1) {
-  const h = $('title'); h.className = s.big ? 'big moves' : s.sequence ? 'moves' : ''; h.dir = s.big || s.sequence ? 'ltr' : 'auto'; if (!s.sequence) { h.textContent = T(s.title); return; }
+  const h = $('title'); h.className = s.big ? 'big moves' : s.sequence ? s.sequence.length > 7 ? 'moves long' : 'moves' : ''; h.dir = s.big || s.sequence ? 'ltr' : 'auto'; if (!s.sequence) { h.textContent = T(s.title); return; }
   h.replaceChildren(...s.sequence.flatMap((m, i) => { const e = document.createElement('span'); e.className = i === now || now < 0 ? 'now' : 'seq'; e.textContent = T(m); return i ? [' ', e] : [e]; }));
 }
 function paint(s) {
