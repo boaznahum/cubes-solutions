@@ -62,11 +62,11 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
     round++;
     if (taught) ;      // the introduction said it
     else if (slow) {
-      const label = (place, l) => ({ place, label: l }), four = [label('URF', 'Right'), label('ULF', 'Left'), label('DLF', 'Front'), label('ULB', 'Back')], star = { piece: pieceAt(cube, 'F'), colour: 'orange' };
+      const label = (place, l) => ({ place, label: l }), four = [label('URF', 'Right'), label('ULF', 'Left'), label('ULB', 'Back'), label('URB', 'Top'), label('DLB', 'Under')], star = { piece: pieceAt(cube, 'F'), colour: 'orange' };
       step({ title: 'Which side is the front?', acts: [SAY.star1, { say: SAY.star2, marks: [star], rest: true }], marks: [star] });
-      step({ title: 'Four corners have a name', acts: [N.four, ...'RLFB'.split('').map((k, i) => ({ say: N.where[k], marks: four.slice(0, i + 1) })), N.place], marks: four });
+      step({ title: 'Five corners have a name', acts: [N.four, ...'RLBTU'.split('').map((k, i) => ({ say: N.where[k], marks: four.slice(0, i + 1) })), N.place], marks: four });
       step({ title: 'The names of the moves', acts: [N.letter, N.clock, N.prime], chart: ['URF', "URF'"] });
-      step({ title: 'Capital or small letter', acts: [N.arrow, N.capital, N.small, N.pale], chart: ['URF', 'urf'] });
+      step({ title: 'Capital or small letter', acts: [N.arrow, N.capital, N.small, N.pale], chart: ['ULF', 'ulf'] });
     } else step({ title: 'The names of the moves', acts: [N.letter, N.clock, N.prime, N.capital, N.small], chart: true });
   }
   /** One stage of the guide, from here to its end: its first words, the answers of the engine as steps (tell), its last words. mine: what a new part has in mind. */
@@ -140,7 +140,7 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
   }
   // ---- Step 3: one answer of the engine: a leaf from an opposite corner, a leaf at its own corner in the wrong place, or the last three leaves of a corner
   function leaves(hit) {
-    // SIDE VERSION: the working corner is at Front, the store is Right; the engine's answers: store, fill, away, round
+    // SIDE VERSION: the target is Left, the store is Top; the engine's answers: store, fill, away, round
     const A = SAY.leaf, L = { store: A.store3, fill: A.fill, away: A.away, round: A.round }[hit.case], see = look(cube), was = rightLeaves(see).length, moves = hit.acts.map(a => ({ ...a, m: act(a) })), hold = moves.find(a => a.hold)?.m, turns = moves.filter(a => !a.hold), round3 = hit.case === 'round', away = hit.case === 'away', fill = hit.case === 'fill';
     const by = l => [...l].sort((a, b) => 'WYBGRO'.indexOf(a) - 'WYBGRO'.indexOf(b)), at = (place, colour) => ({ piece: pieceAt(cube, place), colour }), target = { place: hit.corner, colour: 'cyan' }, spot = place => ({ place, colour: 'cyan' });
     const [off, to] = round3 ? [] : away ? [`${hit.corner}:${hit.place}`, `${hit.source}:${hit.leaf}`] : [`${hit.source}:${hit.leaf}`, fill ? `${hit.store}:${hit.to}` : `${hit.corner}:${hit.place}`], mine = round3 ? [...hit.corner].map(f => at(`${hit.corner}:${f}`, 'orange')) : [at(off, 'orange')], room = round3 ? [] : [at(to, 'cyan')], seen = [...room, ...mine];
@@ -148,7 +148,7 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
     const all = (c, l) => l.reduce((o, m) => move(o, m).next, c), start = hold ? all(cube, [hold]) : cube, after = all(start, turns.map(a => a.m)), flies = round3 ? mine.map(m => [m.piece, pieceAt(start, leafPlace(after, m.piece))]) : [[mine[0].piece, room[0].piece]];
     const corners3 = [hit.source, hit.corner, hit.store], where = q => (q.startsWith('leaf') ? leafPlace(cube, q).split(':')[0] : nameOf(cap(cube.pose[q], q))), good = rightLeaves(see), finished = CORNERS.map(nameOf).filter(c => [...c].every(f => good.includes(`${c}:${f}`)));      // what is finished keeps its colours in all that comes after (Boaz, 2026-12-30)
     const near = new Set(Object.keys(cube.pose).filter(q => !q.startsWith('leaf') || corners3.includes(where(q)) || finished.includes(where(q)))), colour3 = q => near.has(q), title = round3 ? 'The last three leaves' : `${Big(NAMES[two[0]])}-${NAMES[two[1]]} leaf`;
-    if (slow && !known.has(A.shape)) { const l = [{ place: 'DLF', label: 'Front' }, { place: 'URF', label: 'Right' }]; known.add(A.shape); step({ title: 'Front works, Right is the store', acts: [{ say: A.work, marks: [l[0]] }, { say: A.store, marks: l }, A.shape], marks: l, colour3 }); }
+    if (slow && !known.has(A.shape)) { const l = [{ place: 'ULF', label: 'Left' }, { place: 'URB', label: 'Top' }]; known.add(A.shape); step({ title: 'Left is the target, Top the store', acts: [{ say: A.work, marks: [l[0]] }, { say: A.store, marks: l }, A.shape], marks: l, colour3 }); }
     const order = hit.first ? once(A.first4) : runs.last4 || hold?.what === undefined ? [] : once(A.last4), holds = round3 ? [A.round3.hold, A.round3.held] : [A.hold, A.held], first3 = hold ? [{ move: hold, say: holds[0] }] : known.has(hit.corner + hit.mine.corner) ? [] : [holds[1]]; known.add(hit.corner + hit.mine.corner);
     step({ title: round3 ? title : 'Which leaf?', acts: [...order, { say: A.corner(...names), marks: [target] }, ...first3, ...(round3 || away ? [] : [A.needs(...two)]), { say: away && !hit.own ? L.other : L.there, marks: seen }, { say: L.goal, flies, rest: true }, ...once(SAY.hidden)], marks: seen, flies, colour3, wait: true });
     const way = m => (m.what.endsWith("'") ? "'" : ''), said = a => { if (round3) { const w = A.round3[a.say === 'twist' ? 'in' : a.say]; return typeof w === 'function' ? w(way(a.m)) : w; } const w = L[['fill', 'out'].includes(a.say) ? 'in' : a.say]; return typeof w === 'function' ? w(short(a.m)) : w; };

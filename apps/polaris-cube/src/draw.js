@@ -7,12 +7,13 @@ import { AXIS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
 import { NAMES } from './say.js';
-import { FRONT, FRONT_D, HIDDEN, UNSEEN, badge, called, disc, face, layout, onFace, placed, places, plain, room, word } from './flat.js';
+import { FRONT, FRONT_D, HIDDEN, UNSEEN, badge, called, disc, face, layout, onFace, placed, places, plain, room, word, lookFrom } from './flat.js';
 import { carried, pieceAt } from './script.js';
 import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
+export const VIEW3 = { ...GUIDE.view, pitch: 34 };      // side version, Step 3: from a little higher, so that the store at the top back right is seen twice as well (tools/polaris-cube/step3_seen.cjs)
 export const VIEW = GUIDE.view;      // the reader's hold, the one point of view of the guide, the videos and the app (view D, #217): the front looks at the reader; the top and the left side are seen too, and all corners but the one at the bottom back right
 const wordOf = s => Math.max(.24 * s, 11.5);      // how large the small words are when half an edge is s: always to be read, also on a small phone
 const SEEN = new Set('DRF:F URF:F DLF:F ULF:F DLF:L URF:U ULB:L ULB:U DLB:L URB:U ULF:L ULF:U DRF:D DRF:R'.split(' '));      // the leaf places that we see well enough on the cube, measured with test/leaf_seen.cjs; an arrow goes there, for the others to the floating face
@@ -29,9 +30,9 @@ export class Drawing extends Moving {
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
-    this.stand = places(this.out);
+    const from = this.view || VIEW; lookFrom(from); this.stand = places(this.out);
     if (this.small && !this.simple) { Object.assign(this, { s: this.closed ? Math.min(W, H) / 3.8 : Math.min(W / 4.6, H / 4.4), x: W / 2, y: H / 2 }); return; }
-    const faces = this.only || HIDDEN, key = [w, h, faces, this.out, this.page].join(); if (this.fitted !== key) { this.fitted = key; this.fit = room(w, h, faces, this.stand, this.small ? { pad: 1 } : { boxes: this.boxes(), size: wordOf, front: this.forward }); }
+    const faces = this.only || HIDDEN, key = [w, h, faces, this.out, this.page, from.pitch].join(); if (this.fitted !== key) { this.fitted = key; this.fit = room(w, h, faces, this.stand, this.small ? { pad: 1 } : { boxes: this.boxes(), size: wordOf, front: this.forward }); }
     for (const i of 'sxy') this[i] = this.fit[i] * W / w;
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
@@ -111,14 +112,16 @@ export class Drawing extends Moving {
   rest() {}
   /** The arrows from star to star or from leaf to leaf: what the moves will do (arrows.js, flights). A leaf is named by its piece: the arrow goes to the one that is in its place now. */
   flown(list, cube) {
-    if (!list) return []; const cam = camera(VIEW.yaw, VIEW.pitch), at = p => {
+    if (!list) return []; const cam = this.eye(), at = p => {
       if (p.length === 1) return HIDDEN.includes(p) ? this.stand[p].at : AXIS[p].map(v => v * 1.1);
       const place = layout(cube).of[p]; return SEEN.has(place) ? on(cube.pose[p], GUIDE.pieces[p].middle).map(x => x * 1.06) : placed(place, this.stand); };
     return flights(list.map(([a, b, along]) => [at(a), at(b), along]), cam, list[0]?.[0].length > 1 ? .13 : undefined).map((a, i) => ({ ...a, small: list[i][0].length > 1 }));
   }
   fly(cube, marks, list, ms) { return this.growing(cube, marks, this.flown(list, cube), ms); }
   /** The arrows of a movement grow; they stay until this.arrows is emptied. */
-  grow(cube, marks, m, ms) { return this.growing(cube, marks, arrows(m, camera(VIEW.yaw, VIEW.pitch).slice(6)).map(pts => ({ pts, axis: pts.axis, far: pts.far })), ms); }
+  /** From where we look now: this.view, or the one of all pages. */
+  eye() { const v = this.view || VIEW; return camera(v.yaw, v.pitch); }
+  grow(cube, marks, m, ms) { return this.growing(cube, marks, arrows(m, this.eye().slice(6)).map(pts => ({ pts, axis: pts.axis, far: pts.far })), ms); }
   /** The outlines of this colour flash, softly, until over() says that the sentence is done; then they stand still again. While held() they wait (#202).
    *  The cube is drawn only twice, without these outlines and with them; each frame mixes the two pictures, so that a phone has little to do. */
   async flash(cube, marks, colour, over, held) {

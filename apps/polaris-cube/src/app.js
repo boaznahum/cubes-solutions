@@ -8,7 +8,7 @@ import { Speed } from '../../shared/auto.js';
 import { about, ready } from './bank.js';
 import { PIECES, solved, step as move } from './cube.js';
 import { camera } from './render.js';
-import { Drawing, VIEW } from './draw.js';
+import { Drawing, VIEW, VIEW3 } from './draw.js';
 import { HIDDEN } from './flat.js';
 import { again as freeAgain, openFree } from './free.js';
 import { LESSONS, lesson } from './lesson.js';
@@ -201,7 +201,7 @@ const facesOf = s => s.shows || HIDDEN;      // shows: only these hidden faces; 
 /** The buttons over the drawing on this kind of page: the cube keeps clear of them. Also of "Moves" where it is hidden: the cube keeps its size and its place. */
 drawing.boxes = () => { const at = $('cube').getBoundingClientRect(); return ['pace', 'movesBtn', drawing.page.split(' ')[1]].filter(Boolean).map(id => { const e = $(id), was = e.hidden; e.hidden = false; const r = e.getBoundingClientRect(); e.hidden = was; return [r.left - at.left, r.top - at.top, r.right - at.left, r.bottom - at.top]; }); };
 /** What a page shows beside the cube or in its stead: the simple cube, large or as a small map (Step 1), the numbers of the corners, or moves as small cubes. */
-function extras(s) { drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.inSight = !!s.inSight; drawing.only = s.shows || null; drawing.out = s.out || ''; drawing.page = `${words.lang} ${s.stage === 'stars' ? 'tips' : s.map || s.was ? 'map' : ''}`; $('movesBtn').hidden = $('lostBtn').hidden = inLesson() || s.stage === 'intro'; $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
+function extras(s) { drawing.view = s.stage === 'leaves' ? VIEW3 : null; drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.inSight = !!s.inSight; drawing.only = s.shows || null; drawing.out = s.out || ''; drawing.page = `${words.lang} ${s.stage === 'stars' ? 'tips' : s.map || s.was ? 'map' : ''}`; $('movesBtn').hidden = $('lostBtn').hidden = inLesson() || s.stage === 'intro'; $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
 /** The names of the moves over the cube: on their own page, and at any time with the button "Moves"; a tap closes them again. */
 function moves(on, which = null) { const box = $('chart'); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, Array.isArray(which) ? '' : `${T(SAY.names.chart)} ${T(SAY.names.stroke)}`, camera(VIEW.yaw, VIEW.pitch).slice(6), Array.isArray(which) ? which : null); } else { box.hidden = true; box.replaceChildren(); } }
 let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };

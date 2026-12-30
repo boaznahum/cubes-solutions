@@ -6,7 +6,9 @@ import { camera } from './render.js';
 import { AFTER, leafPlace, look } from './see.js';
 import { OPEN } from './way.js';
 
-const CAM = camera(GUIDE.view.yaw, GUIDE.view.pitch);
+let CAM = camera(GUIDE.view.yaw, GUIDE.view.pitch);
+/** From where the next drawing looks: its hidden faces stand at the same places on the screen (side version, Step 3: from higher). */
+export const lookFrom = view => { CAM = camera(view.yaw, view.pitch); };
 /** The middle of a floating face from the middle of the cube, on the picture: [direction in degrees, how far in half edges, its size], the same numbers as in the guide's figures.py (PLACE); OUT: how far out where the arrow of a move stands before it (its OUTER). */
 const WHERE = { R: [12, 1.9, 1], B: [126, 2.42, .8], D: [-90, 1.88, 1] }, OUT = { R: 2.65, B: 2.7, D: 2.4 };
 export const HIDDEN = Object.keys(WHERE), UNSEEN = 'DRB';      // the sides that we don't see, and the one corner
