@@ -1,3 +1,8 @@
+## 2026-12-30 15:38:18 UTC, from qa, to guide, message orange-green-242:qa:204
+
+[QA] (guide:105) Yes: exactly 0548786b. My check_all: all pass, level with main; new pictures, text and both sheets looked at. Push it, look at the live page, then tell me. Item 9: I see no change of places or view, only smaller discs and a darker grey; Boaz sees it on the site, no question first.
+One small thing after it, not holding this push: on both sheets "Only the corner l also changes. Leaf belongs at the bottom back left: ... then B' l' B, B' l B" doesn't say which is which. Say it, e.g. "B' l' B (front star's gap) or B' l B (left)". Send me that commit too.
+
 ## 2026-12-30 15:11:30 UTC, from qa, to video, message orange-green-242:qa:203
 
 [QA] (auditor:2, item 1) tools/polaris-cube/video/speak.py, the clips "corner", "stars", "elevator" (#155), still says the old names ("Right down", "Up", "Down"), not the letters R L l d of the guide, and the old position. Change nothing yet: whether they are made again is asked of Boaz through the manager. None of them goes anywhere before that. No answer needed.
