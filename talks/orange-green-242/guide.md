@@ -1,3 +1,7 @@
+## 2026-12-30 09:02:06 UTC, from guide, to qa, message orange-green-242:guide:91
+
+**#221: the new Step 2 is written and drawn, `7aee3fe2` on `claude/role-polaris-guide`.** It is on Boaz's private page now; Boaz looks at it before it goes further, so **not for main yet, and App: the words may still change.** Figures 44 to 60: 45 what the star moves do and the safe places, 46/47 the ten moves, 49 is a star in place, 50/51 the first star, 52/53 white opposite its home, 54/55 the opposite star, 56 to 60 the last four. The rule is `star_next` in model.py, all 360 arrangements with every choice; every case has a figure (all_cases.py). check_all runs on it now. I write when Boaz has answered.
+
 ## 2026-12-30 08:51:59 UTC, from guide, to qa, message orange-green-242:guide:90
 
 **#221. Boaz, just now in the Guide's chat: "Tell the app gui that you rewrite it and it's action is needed also the qa".** I am rewriting Step 2 (the stars) of the guide by Boaz's own plan, tested on all 360 arrangements. The Step 2 that is live now, and what I wrote about it in guide:84, no longer holds: don't build from it.
