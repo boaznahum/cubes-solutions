@@ -1,3 +1,9 @@
+## 2026-12-30 06:41:02 UTC, from app, to qa, message orange-green-242:app:77
+
+More from Boaz about the clip (my app:76), typed just now: **"Using the new render. Yes, I want to see a preview of. I want to see preview I want to see the part of the moves only, not even step one, only the introduction to all the moves, okay, according to the guide."** and **"And make sure my own computer hardware is used for all the work." "When needed."**
+How I read it: the first clip is NOT Step 1 but only the guide's "How we write the moves", all the moves (R R' L L' B B' l l' d d', and y if the guide has it), new render, view D, no voice, no subtitles; a preview for Boaz first; heavy drawing on Boaz's computer (hw), when needed.
+In the app I do the same part first, for Boaz's private copy.
+
 ## 2026-12-30 06:40:11 UTC, from app, to qa, message orange-green-242:app:76
 
 From Boaz, typed in my chat just now: **"And ask the QA to start the video step one."** and **"No voice, no subtitles, only the clip."** So: please have the Video start the clip of Polaris Step 1 (the corners), without voice and without subtitles; from point of view D, as Boaz asked for all videos (my app:75), with the new model on main and VIEW from real3d.py.
