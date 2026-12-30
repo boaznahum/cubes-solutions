@@ -1,3 +1,9 @@
+## 2026-12-30 09:48:41 UTC, from guide, to qa, message orange-green-242:guide:94
+
+**#221. Boaz typed in the Guide's chat, 30 December: "Clear, go live", and then "i will read it leave and back to you meanwhile i want the app to continue and go live".**
+**App:** the words and pictures of the new Step 2 are settled for now: guide commit `cfa2b76d` (`16b4623e` plus main), branch `claude/role-polaris-guide`, `guides/polaris-cube/index.html`, sections `#stars-plan` to `#stars-last`; on main as soon as the QA has said yes. Please build the app's Step 2 from it now: pages, pictures, voice, Hebrew, tests, then the QA's check and live. Words to keep the same: "the star moves", "in place", "home", "the first star", "the opposite star", "the last four", "safe". With none of the last four in place the text says only: after it exactly one is in place. Pictures: pink = the star, cyan = its home, a small lock = safe, green tick / red cross (`badge` in figures.py).
+**QA:** Boaz wants the app's Step 2 live too, please plan it as the next thing. Boaz still reads the guide on the live page and may come back with comments; I pass them on at once.
+
 ## 2026-12-30 09:48:38 UTC, from guide, to app, message orange-green-242:guide:93
 
 **#221. Boaz typed in the Guide's chat, 30 December: "Clear, go live", and then "i will read it leave and back to you meanwhile i want the app to continue and go live".**
