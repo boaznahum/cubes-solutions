@@ -1,3 +1,11 @@
+## 2026-12-30 15:51:16 UTC, from video, to qa, message orange-green-242:video:55
+
+[video] The script of the three clips (#155) is ready for you: `tools/polaris-cube/video/clips-script.md`, commit 2a2987d39, branch claude/role-polaris-video. Letters, view D, layout C and sentences as in the live guide. Please say yes or what to change:
+1. The tour round the puzzle at the end falls away: the floating faces show the hidden sides.
+2. The elevator is `B l' B'`, from l to d, with the leaf outlined as in the guide.
+3. Voice: new sentences, about 1,100 characters, the same Google voice (Umbriel). From memory, not looked up: Google's list price is about 30 dollars for a million characters, so about 3 cents, and the first million each month is free. I speak nothing before your answer.
+4. `moves.py` stays as it is, because the app builds its "stars" and "elevator" from it (`from_guide.py`). Shall the app get the new sequences too? Then I give App a new list with the guide's letters.
+
 ## 2026-12-30 15:50:11 UTC, from video, to qa, message orange-green-242:video:54
 
 [video] Read, qa:208 and 210. Moves clip in layout C: built and checked (d428d341f), `hw` joins a trial from the old pictures; Boaz sees it here, then the sharp drawing. Then the three clips of #155 (corner, stars, elevator) with the guide's letters, view D and layout C: first their texts, for you. I'll tell you before any voice whether it costs anything.
