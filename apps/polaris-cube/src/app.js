@@ -228,7 +228,7 @@ async function go(i, done = 0, fast = false) {
     cube = move(cube, a.move).next; drawn = carried(drawn, a.move); turned = ++done;
     if (through) { await bar.gate; if (!on()) return; if (done === s.turn.length) { go(at + 1); return; } }
   }
-  drawing.arrows = drawing.flown(s.flies); drawing.faces = facesOf(s); drawing.show(s.picture || cube, s.marks); if (s.sequence) heading(s);
+  drawing.arrows = drawing.flown(s.flies, cube); drawing.faces = facesOf(s); drawing.show(s.picture || cube, s.marks); if (s.sequence) heading(s);
   if (bar.rush && !s.end && !s.last) { await bar.gate; if (on()) runOn(); return; }
   if (s.end || s.last) auto.end();
   if (auto.on) {
@@ -241,7 +241,7 @@ async function go(i, done = 0, fast = false) {
 }
 go.run = 0;
 const hurryUp = () => { if (through) drawing.rate = PACE.fast; };
-function halt() { go.run++; auto.end(); busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = drawing.flown(s.flies); extras(s); drawing.faces = facesOf(s); drawing.show(s.picture || s.after, s.marks); bar.says('Repeat'); bar.show(true); }
+function halt() { go.run++; auto.end(); busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = drawing.flown(s.flies, s.after); extras(s); drawing.faces = facesOf(s); drawing.show(s.picture || s.after, s.marks); bar.says('Repeat'); bar.show(true); }
 /** Next, before the movements of this page are over: the talk ends at once, they are all played, and then the next page comes. A second tap, also while the puzzle turns, goes straight to the next page (Boaz, #183). So with one tap for each page every movement is seen. */
 let through = false;
 function next() {

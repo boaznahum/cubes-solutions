@@ -7,7 +7,7 @@ import { AXIS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
 import { NAMES } from './say.js';
-import { FAR, HIDDEN, UNSEEN, called, disc, face, layout, onFace, plain } from './flat.js';
+import { FAR, HIDDEN, UNSEEN, placed, called, disc, face, layout, onFace, plain } from './flat.js';
 import { carried, pieceAt } from './script.js';
 import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
@@ -16,6 +16,7 @@ import { PINK, RIM_WHITE } from '../../shared/marks.js';
 export const VIEW = GUIDE.view;      // the reader's hold, the one point of view of the guide, the videos and the app (view D, #217): the front looks at the reader; the top and the left side are seen too, and all corners but the one at the bottom back right
 const WIDE = 6.14, HIGH = 6.36, TOP = 2.91;      // the cube with its hidden faces, in half edges, and how much of it is above the middle
 const NEAR = [4.57, 3.6];      // the same without the back and the bottom: the cube is larger (roomy)
+const SEEN = new Set('DRF:F URF:F DLF:F ULF:F DLF:L URF:U ULB:L ULB:U DLB:L URB:U ULF:L ULF:U DRF:D DRF:R'.split(' '));      // the leaf places that we see well enough on the cube, measured with test/leaf_seen.cjs; an arrow goes there, for the others to the floating face
 const INK = { orange: PINK, cyan: '#00c8ff' };
 const sheet = () => document.createElement('canvas'), ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));      // ends: 1 as a movement begins and ends, 0 in the middle
 const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };
@@ -50,7 +51,7 @@ export class Drawing extends Moving {
     if (this.close && !turning) this.straight(cube);
     if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1;      // a little smaller where there is little height: it stays clear of the cube
       const k = this.s / this.side.s * Math.max(.86, Math.min(1, .86 + .3 * (this.el.height / this.s - 4.5))); g.drawImage(this.side, 0, this.el.height - this.side.height * k, this.side.width * k, this.side.height * k); g.restore(); }
-    if (!turning) for (const a of this.arrows) if (!a.axis) arrow(this.g, a.pts.map(p => this.at(p)), this.s * .62, a);
+    if (!turning) for (const a of this.arrows) if (!a.axis) arrow(this.g, a.pts.map(p => this.at(p)), this.s * (a.small ? .42 : .62), a);
   }
   /** How large the small words are: always to be read, also on a small phone. */
   get words() { return Math.max(.24 * this.s, 11.5 * this.el.width / (this.el.clientWidth || this.el.width)); }
@@ -62,7 +63,7 @@ export class Drawing extends Moving {
   }
   /** The hidden faces, flat, each straight out of its own side, as in the guide. They go as a movement begins and come with their new colours as it ends; in a row of moves only after the last one. */
   float(cube, turning, grey, marks, over) {
-    const come = turning?.f > .5, faces = come ? turning.faces || this.faces : this.faces, alpha = this.inSight ? (turning ? Math.max(.4, ends(turning.f)) : 1) : turning ? (come ? !turning.more : !this.away) * ends(turning.f) : +!this.away;      // inSight: they stay during a sequence, only paler, because the piece in question is on one of them if (!faces.length || !alpha) return;
+    const come = turning?.f > .5, faces = come ? turning.faces || this.faces : this.faces, alpha = this.inSight ? (turning ? Math.max(.4, ends(turning.f)) : 1) : turning ? (come ? !turning.more : !this.away) * ends(turning.f) : +!this.away; if (!faces.length || !alpha) return;      // inSight: they stay during a sequence, only paler, because the piece in question is on one of them
     const g = this.g, s = this.s, at = p => this.at(p), lay = layout(come ? turning.next : cube), c = this.apart ||= sheet(), G = c.getContext('2d'), l = marks.filter(m => m.colour).map(m => [m.piece ? lay.of[m.piece] : m.place, INK[m.colour], m.alpha, m.place && over.includes(lay.at[m.place])]).filter(m => !m[3]); this.floats = [];
     if (c.width !== this.el.width || c.height !== this.el.height) { c.width = this.el.width; c.height = this.el.height; } else G.clearRect(0, 0, c.width, c.height);
     for (const f of faces) {
@@ -102,9 +103,14 @@ export class Drawing extends Moving {
     g.fillStyle = quiet(); g.font = `${.2 * s}px system-ui, sans-serif`; g.textAlign = 'center'; g.fillText(T('straight on'), x, 2 * r + .29 * s);
   }
   rest() {}
-  /** The arrows from star to star: what the moves will do (arrows.js, flights). */
-  flown(list) { return flights(list || [], camera(VIEW.yaw, VIEW.pitch)); }
-  fly(cube, marks, list, ms) { return this.growing(cube, marks, this.flown(list), ms); }
+  /** The arrows from star to star or from leaf to leaf: what the moves will do (arrows.js, flights). A leaf is named by its piece: the arrow goes to the one that is in its place now. */
+  flown(list, cube) {
+    if (!list) return []; const cam = camera(VIEW.yaw, VIEW.pitch), at = p => {
+      if (p.length === 1) return AXIS[p].map(v => v * (HIDDEN.includes(p) ? FAR[p] : 1.1));
+      const place = layout(cube).of[p]; return SEEN.has(place) ? on(cube.pose[p], GUIDE.pieces[p].middle).map(x => x * 1.06) : placed(place); };
+    return flights(list.map(([a, b, along]) => [at(a), at(b), along]), cam, list[0]?.[0].length > 1 ? .13 : undefined).map((a, i) => ({ ...a, small: list[i][0].length > 1 }));
+  }
+  fly(cube, marks, list, ms) { return this.growing(cube, marks, this.flown(list, cube), ms); }
   /** The arrows of a movement grow; they stay until this.arrows is emptied. */
   grow(cube, marks, m, ms) { return this.growing(cube, marks, arrows(m, camera(VIEW.yaw, VIEW.pitch).slice(6)).map(pts => ({ pts, axis: pts.axis, far: pts.far })), ms); }
   /** The outlines of this colour flash, softly, until over() says that the sentence is done; then they stand still again. While held() they wait (#202).

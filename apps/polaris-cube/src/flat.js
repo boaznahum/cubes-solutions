@@ -36,6 +36,8 @@ export function face(g, at, lay, f, { s, far = FAR[f], grey = () => false, pale 
   for (const [place, colour, alpha = 1] of marks) for (const p of SHAPES[f]) if (p.place === place) { g.globalAlpha = alpha; for (const [c, w] of [['#fff', .1], [colour, .06]]) { g.strokeStyle = c; g.lineWidth = w * s; path(g, p.pts.map(to)); g.stroke(); } }
   g.restore();
 }
+/** The middle of a place on its floating face, a point in space: where an arrow ends. */
+export function placed(place) { const f = HIDDEN.find(x => SHAPES[x].some(p => p.place === place)), pts = SHAPES[f].find(p => p.place === place).pts; return AXIS[f].map((n, i) => pts.reduce((o, p) => o + p[i], 0) / pts.length + (FAR[f] - 1) * n); }
 /** One face of a simple 2x2 cube with the same corners. only: these places have their colour. */
 export function plain(g, at, lay, f, { far = 1, only = null }) {
   const to = slid(at, f, far), l = CORNERS.map(nameOf).filter(c => c.includes(f)), axes = [0, 1, 2].filter(i => !AXIS[f][i]);

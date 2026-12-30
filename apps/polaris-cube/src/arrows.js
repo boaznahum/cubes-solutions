@@ -1,7 +1,6 @@
 // The arrows on the puzzle, before a movement: which way it goes. An arrow is a row of points in space; draw.js puts them on the picture.
 import { AXIS, corner, dot, held, on, spin } from './cube.js';
 import { row } from '../../shared/arrow.js';
-import { FAR, HIDDEN } from './flat.js';
 const unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
 /** Part of a circle round an axis, `high` above the middle: its middle lies towards `to`, it goes `degrees` far, anticlockwise if they are more than 0. */
 function arc(axis, to, high, wide, degrees) {
@@ -13,12 +12,12 @@ function round(c, eye, back, wide) {
   const lean = Math.abs(dot(unit(c), unit(eye))) < .2 ? .36 : 0, a = unit(unit(c).map((v, i) => v + lean * unit(eye)[i])), k = dot(a, eye), u = unit((k > .97 ? [-1, -1, 1] : eye).map((v, i) => v - (k > .97 ? dot(a, [-1, -1, 1]) : k) * a[i])).map(v => v * wide), way = back ? 1 : -1;
   return Object.assign(row(f => on(spin(a, way * (-245 + 285 * f)), u).map((v, i) => v + c[i] * RING), 60), { axis: c, far: .97 + Math.max(.53, Math.min(1.05, .35 / Math.sqrt(1 - k * k))) });      // far: the end of the axis; longer if it points at us
 }
-/** What a run of moves does with the stars, before it begins: from each star to the face where it comes, as in the guide (#217). list: [from, to, along]; along: a star that only moves along has a broken arrow. A hidden face: from or to its floating picture. */
-export function flights(list, cam) {
-  const at = f => AXIS[f].map(v => v * (HIDDEN.includes(f) ? FAR[f] : 1.1)), [right, up] = [cam.slice(0, 3), cam.slice(3, 6)];
-  return list.map(([from, to, along]) => {
-    const p = at(from), q = at(to), d = q.map((v, i) => v - p[i]), x = dot(d, right), y = dot(d, up), pull = p.map((v, i) => (v + q[i]) / 2 + .34 * (x * up[i] - y * right[i]));      // bowed to the left of its way: the three of a run make a loop, open in the middle
-    return { pts: row(f => { const t = .12 + .76 * f; return p.map((v, i) => v * (1 - t) ** 2 + 2 * pull[i] * t * (1 - t) + q[i] * t * t); }), dash: !!along };
+/** What a run of moves does with the stars, before it begins: from each star to the face where it comes, as in the guide (#217). list: [from, to, along], two points in space (draw.js, flown); along: what only moves along has a broken arrow. */
+export function flights(list, cam, near = 9) {      // near: at most so far from the middle of each end
+  const [right, up] = [cam.slice(0, 3), cam.slice(3, 6)], middle = [0, 1, 2].map(i => list.reduce((s, [p]) => s + p[i], 0) / list.length);
+  return list.map(([p, q, along]) => {
+    const d = q.map((v, i) => v - p[i]), x = dot(d, right), y = dot(d, up), gap = Math.min(.12, near / Math.hypot(x, y)), side = up.map((v, i) => x * v - y * right[i]), out = list.length > 2 && dot(side, p.map((v, i) => (v + q[i]) / 2 - middle[i])) < 0 ? -1 : 1, pull = p.map((v, i) => (v + q[i]) / 2 + .34 * out * side[i]);      // bowed to the left of its way; the three of a run outwards: a loop, open in the middle
+    return { pts: row(f => { const t = gap + (1 - 2 * gap) * f; return p.map((v, i) => v * (1 - t) ** 2 + 2 * pull[i] * t * (1 - t) + q[i] * t * t); }), dash: !!along };
   });
 }
 const RING = 1.24;      // where the ring is, in corners from the middle
