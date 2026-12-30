@@ -33,8 +33,7 @@ one takes over from the other; they never draw side by side.
 - If it names another session, ask Boaz before you take over.
 - When you stop: bring this file up to date, set the line back to "nobody", commit and push.
 - Other sessions that need pictures or a video drawn ask the serving session; they don't start a drawing themselves.
-- A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Before each turn of such a job ends, make the quiet file
-  (`~/.claude/hooks/quiet-SESSION_ID`, see `call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
+- A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Since 2026-12-30 a finished answer is always silent (`call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
 
 ## Orders and the queue (Boaz, 2026-12-26)
 
@@ -120,14 +119,15 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 - It has no pip and no ffmpeg of its own: python packages go into a folder with Windows' pip, as `make_real_pc.py --setup` does. Ask Boaz before
   installing anything in the system. Keep nothing important only on its disk.
 
-**The computer calls Boaz** (Boaz, 2026-12-24): every local session, in every project, speaks on the speakers, with the session's name and the reason:
+**The computer calls Boaz** (Boaz, 2026-12-30: "You need my help or decision for any reason. You put the question on chat. Wait 3 minutes. No response call the speakers. 3 no response call the phone"):
 
-- "Boaz, Claude needs your help. Session NAME. ..." when it asks for permission, asks a question with buttons, or shows a plan;
-- "Boaz, session NAME is finished, and waits for you." when it has waited about a minute after its answer. Boaz wants both.
+- Permission, a question with buttons, a plan: by itself, in every local session.
+- **A question written in the chat has no hook: the session starts the clock itself,** just before it writes the question. Only when the work stops until Boaz answers; not for an offer:
+  `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:/Users/boazn/.claude/hooks/call-boaz.ps1" -Ask "May I delete the old films?"`
+- A hidden script waits, without tokens; anything Boaz writes, here, in the app or on the phone, stops it. No phone from 00:00 to 07:00: then at 07:00. A finished answer is silent.
 
 Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for `AskUserQuestion` and `ExitPlanMode`) run `~/.claude/hooks/call-boaz.ps1`; hooks never ask
 for permission. The script's copy in git is [`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`.
-"Don't call me" for one task: make the empty file `~/.claude/hooks/quiet-SESSION_ID`; it skips one "is finished" call.
 The name is the one of `/rename` or `--name`, so give sessions clear names, and a question's button box a clear header: it is read aloud.
 
 ## How to make a video here
