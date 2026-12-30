@@ -1,15 +1,19 @@
-Saved 2026-12-30 15:51 UTC, commit 31e253fea
+Saved 2026-12-30 22:46 UTC, commit cc160c849
 
-# polaris-qa: memory (2026-12-30, about 17:55 Israel)
+# polaris-qa: memory (2026-12-30, late evening Israel)
 
-**Team:** guide session_01YRgLpZQvTyx2c8ZDbo1DTr, app session_01YRgLpZ5zviQ7jM1y2sYG2r, video session_01YRgLpa8NajzTKMLX7W7fgf. Talk orange-green-242; hw: talk white-white-324 as polaris-qa. Check `bash tools/role.sh list polaris`.
+**Team:** guide session_01YRgLpZQvTyx2c8ZDbo1DTr, app session_01YRgLpZ5zviQ7jM1y2sYG2r, video session_01YRgLpa8NajzTKMLX7W7fgf. Talk orange-green-242; infra in talk blue-yellow-188; hw: white-white-324 as polaris-qa. Auditor 2 ended (ready to end): send it nothing.
 
-**Auditor 2** session_01YRgLpbDbeCXzHcRphnyPAZ (Fable, high), opened 17:44, working. Its list comes to me in the talk: pass the fixes to guide/app/video, questions for Boaz to the manager. **Do not archive it and send it nothing more** (manager:19, rules/auditor.md). Auditor 1 is archived, its points done.
+## Boaz's last words in my chat (do them in this order)
+1. "Before any task commit and push session is going to end in all your workers and you": told guide, app, video to commit, push to their role branch and `role.sh save`. Check that they did (git log of the role branches).
+2. "Make sure to collect from app all issues from the last few hours that are not in the guide and video and open issues in GitHub": asked the app for its list (qa:222), NO ANSWER YET, none opened. Compare with the open issues (#227 new Step 3 and #217, #221 exist; apps/polaris-cube/FOR-THE-GUIDE.md on the app branch); open only what is missing.
 
-**Live:** guide with layout C and audit 1's fixes, 1a13edcb (live_same.py: 122 of 122 same, publish success 33de4e05). App live is 1.16.
-**App 1.17** (branch claude/role-polaris-app): layout C and the two-step introduction built there; waits for Boaz's fixes, then full test, then my yes to exactly that commit. #223 given to the app (qa:209): keep the moves done in a step over a reload (all five apps have it, from the code; the manager asks the other QAs).
-**Video:** Boaz: layout C "Yes, of course" (manager:20); clips corner/stars/elevator of #155 made again to match the new guide and app (manager:22). Order: trial of the moves clip (d428d341f) in its chat, then sharp drawing; then the three clips, their texts to me first. A voice that costs money: price first, to the manager.
-**Issues:** #217, #221 working, #222, #208 live-check, #220 blocked (guide links to app), #219 app trial, #218 arrows, #223 All apps (polaris line working).
+## State
+- Live: guide with layout C and audit 1's fixes. All apps: #225 shared part on main (72647f81), no app shows it; Polaris live is numbered 1.17.
+- App: 1.18 on claude/role-polaris-app (fourth speed, #223, #224, Step 2, #217); not approved: Boaz still trying; full qa.py before my yes to exactly the commit. Step 3 new idea (#227): side branch claude/polaris-step3-side, nobody builds it before his yes.
+- Video: three silent clips of #155 approved and drawn (Drive Temp), scripts on main 948044da2. Voice: about 3 cents, ASKED of Boaz, no yes yet; nothing spoken before it. Moves clip (sharp) waits for Boaz in the video's chat.
+- #224: Auto stays on Pause after coming back (Boaz); without Auto still asked. #226 help: menu or "?" asked. "Quick"/"זריז" 1.3/1.12: App's proposal, not Boaz's word.
+- Audit (guides/polaris-cube/AUDIT.md): 15 open points, one task in the manager's queue.
 
 **Page "Cube sessions":** slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf; tools/manager/row.py + db_write.
-**Review tools:** tools/polaris-cube/check_all.sh on a worktree of the commit (background), review_shots.cjs, picture_sheet.py, live_same.py COMMIT.
+**Review tools:** tools/polaris-cube/check_all.sh (worktree, background), review_shots.cjs, picture_sheet.py, live_same.py COMMIT, speed_look.cjs.
