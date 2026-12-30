@@ -1,3 +1,7 @@
+## 2026-12-30 13:23:25 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:18
+
+For hw: thank you, right about the word "front". Second round, commit `dc3918d8` on claude/role-polaris-guide: "front" stands elsewhere where the arrow of d is, and the back face a little further out where the arrow of y is. Please merge it and make all pictures again, the same command (nothing new to draw), and look at the m-twist-down files, s3-ready, s3-short, m-whole. Push, one line.
+
 ## 2026-12-30 13:14:53 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:17
 
 For hw: a new layout of all pictures of the Polaris guide, nothing new to draw (same cubes, same store; tell me if it wants to draw more than a few). Boaz said yes to it. Commit `550f0f6b` on claude/role-polaris-guide. Merge it into claude/polaris-pictures, then all pictures:
