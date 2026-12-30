@@ -13,7 +13,8 @@ import { GUIDE } from '../src/guide.js';
 import { NAMES } from '../src/say.js';
 import { leafPlace, look, rightLeaves } from '../src/see.js';
 import { LESSONS, lesson } from '../src/lesson.js';
-import { CLOSE, OPEN } from '../src/way.js';
+import { CLOSE, OPEN, act, way } from '../src/way.js';
+import { ready } from '../src/bank.js';
 import { T, page } from '../src/words.js';
 import { sentences } from '../build/sentences.mjs';
 import { he, spoken } from '../src/he.js';
@@ -94,6 +95,8 @@ const run = (steps, what) => {
 for (const rare of ["URB'_ulb_drb_DLB'_urf_ulb_ULF'_ulb'_DLB'_DRB'_DRF_ULB'_drb_URF_urb'_dlf_urf'_URB_DRF'_URB'_DRB'_DLB'_URB'_DRB_ulb'_URF'_DRB_urf_ULF'_DRF'~UF~1",      // the corner of a wrong leaf is held right already
   "ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_URB'_URF_URB_URF'_ULF'_ULB_ULF_ULB'_DLF'_DLB_DLF_DLB'_ULB'_ULF_ULB_ULF'~LU~1",      // every wrong star opposite its own face, and held right already
   "drf_URB_ULF'_DLB_ulf'_drf_DRB'_DRF'_urf_dlf'_ULB'_URF_ULF'_DRF_ULB_DLF'_DRB'_URF_ULF_DRF_ULB'_dlf'_DRB'_URB'_ulf~UF~1"]) run(script(unpacked(rare), 'beginner'), 'beginner');      // a leaf at its own corner, held right already
+// the ready cubes, held at the first star moves as they have to be: then nothing is turned, and the page says "You hold it right"
+for (const c of JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8'))) { const x = way(ready(c)).find(x => x.step === 'stars'); if (x) run(script(x.answer.acts.length === 11 ? step(x.before, act(x.answer.acts[0])).next : x.before, 'beginner'), 'held right'); }
 for (let n = 0; n < N; n++) {
   let cube = n ? [OPEN, ...mix(3 + n % 30, random)].reduce((c, m) => step(c, m).next, solved()) : solved(); if (n % 2 && n > 1) cube = step(cube, CLOSE).next;
   if (!alike(cube, unpacked(packed(cube)))) wrong('packed');
@@ -104,7 +107,7 @@ for (let n = 0; n < N; n++) {
 for (const name in LESSONS) { texts.add(LESSONS[name][0]); for (const s of lesson(name)) { [s.title, `Page 2 of ${lesson(name).length}`].forEach(t => texts.add(t)); for (const a of s.acts) { texts.add(a.say || a); said.add(a.say || a); } } }      // is it true what they say: lesson.mjs
 const list = sentences(), clip = new Set(list), silent = [...said].filter(t => !clip.has(t)); if (silent.length) wrong(`not in the list for the voice: ${silent.join(' | ')}`);
 const badly = list.map(t => spoken(he(t) || '-')).filter(t => /[^א-ת\u05b0-\u05bc .,:!?()]/.test(t) || !t.trim()); if (badly.length) wrong(`the Hebrew voice can't say: ${badly.join(' | ')}`);
-if (N >= 300) { const idle = list.filter(t => !said.has(t) && t !== SAY.already.leaves && !/^Hold it with/.test(t)); if (idle.length) wrong(`in the list for the voice, but never said: ${idle.join(' | ')}`); }
+if (N >= 300) { const idle = list.filter(t => !said.has(t) && ![SAY.already.leaves, SAY.names.chart, SAY.names.stroke].includes(t) && !/^Hold it with/.test(t)); if (idle.length) wrong(`in the list for the voice, but never said: ${idle.join(' | ')}`); }
 const flat = o => Object.values(o).flatMap(v => (typeof v === 'string' ? [v] : typeof v === 'object' ? flat(v) : [])), never = flat(SAY).filter(t => !said.has(t) && ![SAY.no, SAY.names.chart, SAY.names.stroke].includes(t));      // chart, stroke: under the pictures of the button Moves
 JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8')).forEach(c => texts.add(c.name)); flat(SAY).forEach(t => texts.add(t));
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), body = html.slice(html.indexOf('<body>'), html.indexOf('<script type="module">')).replace(/<script>.*?<\/script>|<!--.*?-->/gs, '').replace(/<(\w+)[^>]* data-own[^>]*>.*?<\/\1>/gs, '');
