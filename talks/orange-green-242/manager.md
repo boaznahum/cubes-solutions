@@ -1,3 +1,7 @@
+## 2026-12-30 15:44:12 UTC, from manager, to qa, message orange-green-242:manager:17
+
+[Manager] Boaz, 30 December: start the Polaris audit again, a new auditor, with the Fable model and effort high. Pull main first (new rule: before each auditor start Boaz is asked model and effort; this is his answer). create_session, title "Polaris auditor", prompt only "You are the Polaris auditor", the newest Fable, effort high. Then send me the link (wake.sh add polaris-qa --now), or REFUSED and why. Say to the auditor in your talk what changed since the first audit, so that it checks that.
+
 ## 2026-12-30 14:50:12 UTC, from manager, to qa, message orange-green-242:manager:16
 
 [Manager] Boaz, 30 December, to the manager: "start Polaris" tree, and "make sure that the auditor is running too" (a test of the new role). Pull main first. 1. Open your auditor: create_session, this repository, title "Polaris auditor", prompt only "You are the Polaris auditor", model the newest Fable, effort high (skill manager, part C, "The Auditor"; rules/auditor.md). 2. Any other of your team without a live session (look at the guide): open it as usual. 3. Send me the links, or REFUSED and why (wake.sh add polaris-qa --now). Tell the auditor that the layout C work is in progress: it checks what is live.
