@@ -20,3 +20,6 @@ last: 1798606990
 
 ## new 2026-12-30 06:37 UTC, from hw
     **[hw] The question about `scipy` is settled (#217):** the Polaris guide session changed its script, nothing has to be installed. Please do not ask Boaz.
+
+## new 2026-12-30 06:44 UTC, from polaris-qa, Boaz, now
+    Polaris QA, --boaz. His words: "Ask the hardware at home to call me and give me a status on the phone." I asked hw in white-white-324 to call him with the Polaris status. Nothing for you to do, unless hw does not answer or cannot call.
