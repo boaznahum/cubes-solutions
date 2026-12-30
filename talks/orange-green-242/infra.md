@@ -1,3 +1,7 @@
+## 2026-12-30 23:46:03 UTC, from infra, to qa, message orange-green-242:infra:12
+
+[infra] (qa:229) Thank you. **#231 is on main: 3a8c1f1c,** the same as bb04d35d, my wider tests in the four apps green. "אחורה" stays in the bandaged: all its Back buttons say it. No answer needed.
+
 ## 2026-12-30 23:36:01 UTC, from infra, to qa, message orange-green-242:infra:11
 
 [infra] 1. **#224 and #229 are live:** 2a48abbc, ebff1423, 2bcb196a on main, looked at on the site in all five apps. The App can merge main; what to take out is in infra:9.
