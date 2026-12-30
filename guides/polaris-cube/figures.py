@@ -692,12 +692,15 @@ def step3_more():
 def leaf_ring():
     """img/s3-ring.webp: the three leaves that one elevator moves, with numbered arrows; here all three go home, so it fixes both corners."""
     from PIL import ImageDraw
-    from model import START, play, LETTER_LEAVES
+    from model import START, play, corner, AXIS
     global Z
     letters, state = "B l' B'", play("B l B'")
     assert play(letters, state) == START
     ring = [("ULF.F", "DRF.R"), ("DRF.R", "ULF.U"), ("ULF.U", "ULF.F")]     # as in the text: the sent leaf, the one from the target, the one in the gap
-    assert {to: frm for frm, to in ring} == LETTER_LEAVES[letters]
+    # places by the corner's own faces: the source corner is twisted once in `state`, so its leaves are right where play("l") has them
+    key, own = (lambda a: ("leaf", corner(a[:3]), AXIS[a[4]])), play("l")
+    assert {k for k in state if k[0] == "leaf" and state[k] != own[k]} == {key(a) for a, _ in ring}
+    assert all(state[key(a)] == own[key(b)] for a, b in ring)
     places = [("leaf", *a.split(".")) for a, _ in ring]
     im = under_front(clear_render(state, size=1300, only=("stars", "ULF", "DRF", "URB", *places), outline=places, strong=True, **VIEW), words=62, **VIEW)
     spots = {a: leaf_at(a) for a, _ in ring}
