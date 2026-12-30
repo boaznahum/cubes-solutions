@@ -51,7 +51,7 @@ if (process.argv[2] === 'row') for (const row of process.argv.slice(3)) {
 // ---- whole cubes:   node ... solve 300 [both, right, left, all]      which bottom front corner is worked on; right, left: only this one, and both top corners across are stores. Step 3 with the front corners alone, beside the way the app does now, on the same mixed cubes.
 // First the 4 bottom corners, each brought to the bottom front by turning the whole puzzle; their leaves come from the top front corner across: R' d R (or R' d' R), or as in a mirror L f L'.
 // Then the puzzle is tipped, so that the 4 corners that are left are the front ones, and the same again. A corner whose 3 leaves are its own, one place round: R' d R l R' d R.
-const hp = Object.fromEntries(['UF', 'UR', 'UB', 'UL', 'FD', 'FU', 'FR', 'FL'].map(w => [w, perm({ kind: 'hold', what: w })])), sideOf = Object.fromEntries(NAMES.map((c, i) => [c, i]));
+const hp = Object.fromEntries(['UF', 'UR', 'UB', 'UL', 'BU', 'FU', 'RU', 'LU'].map(w => [w, perm({ kind: 'hold', what: w })])), sideOf = Object.fromEntries(NAMES.map((c, i) => [c, i]));
 const ok = (s, c, j) => s[30 + 3 * c + j] - 30 === s[6 + 3 * c + j] - 6, good = (s, c) => ok(s, c, 0) + ok(s, c, 1) + ok(s, c, 2), who = (s, c) => (s[6 + 3 * c] - 6) / 3 | 0, SIDES = { right: ['DRF', 'ULF', 'd', 'l', ["R'", 'R']], left: ['DLF', 'URF', 'f', 'r', ['L', "L'"]], right2: ['DRF', 'URB', 'd', 'b', ['R', "R'"]], left2: ['DLF', 'ULB', 'f', 'k', ["L'", 'L']] }, USED = { both: ['right', 'left'], right: ['right', 'right2'], left: ['left', 'left2'], all: ['right', 'left', 'right2', 'left2'] }[process.argv[2] === 'solve' && process.argv[4] || 'both'].map(k => SIDES[k]);
 const total = s => NAMES.reduce((n, _, c) => n + good(s, c), 0), twist = (l, n) => ['', l, l + "'"][n];
 /** All that can be done now. holds: allowed ways to hold it; may(s, c): may this corner be worked on? */
@@ -66,7 +66,7 @@ export function solveFront(s, tell = null) {
     const mine = x => (phase === 1) === bottom.has(x), left = () => NAMES.map((_, i) => i).filter(i => mine(who(s, i)) && good(s, i) < 3); let now = null, first = phase === 2;
     while (left().length) {
       if (c.rows > 80) throw new Error('no end');
-      if (now !== null && !left().some(i => who(s, i) === now)) now = null; const holds = phase === 1 ? ['UF', 'UR', 'UB', 'UL'] : first ? ['FD', 'FU', 'FR', 'FL'].filter(h => NAMES.filter(n => n.includes('F')).every(n => mine(who(apply(s, hp[h]), sideOf[n])))) : ['UF', ...ROLL];
+      if (now !== null && !left().some(i => who(s, i) === now)) now = null; const holds = phase === 1 ? ['UF', 'UR', 'UB', 'UL'] : first ? ['BU', 'FU', 'RU', 'LU'].filter(h => NAMES.filter(n => n.includes('F')).every(n => mine(who(apply(s, hp[h]), sideOf[n])))) : ['UF', ...ROLL];
       const may = (a, T) => mine(who(a, T)) && (now === null || who(a, T) === now), safe = x => !x.broke || phase === 1 && !mine(who(x.z, x.S));
       const one = best([...choices(s, holds, may)].filter(x => x.gain > 0 && safe(x)).map(x => ({ ...x, score: 10 * x.gain + 3 * x.store * (phase === 2) - x.cost })));
       if (one) { now = one.id; does(one); first = false; continue; }
@@ -89,7 +89,7 @@ if (process.argv[2] === 'solve') {
     const steps = made([begin([OPEN, ...mix(40), CLOSE].reduce((c, m) => step(c, m).next, solved()), 'advanced')]).filter(x => x.stage === 'leaves' && !x.end), kinds = steps.flatMap(x => x.turn.map(t => t.kind)), n = k => kinds.filter(x => x === k).length;
     const at = where(steps[0].cube), did = [], s = Int8Array.from(PLACES.map(p => AT[byPiece[at[p]]])), r = solveFront(s, x => did.push(x)); let real = steps[0].cube; for (const x of did) { if (x.h !== 'UF') real = step(real, { kind: 'hold', what: x.h }).next; for (const m of x.row) { const c = Object.keys(LETTER).find(c => LETTER[c] === m[0].toUpperCase()), big = /[A-Z]/.test(m); real = step(real, { kind: big ? 'turn' : 'twist', what: (big ? c : c.toLowerCase()) + (m[1] || '') }).next; } }
     if (!r.stuck && (rightLeaves(look(real)).length !== 24 || next('leaves', look(real)).do !== 'done')) { console.log('the real cube is not solved'); r.stuck = true; }      // played again on the app's cube, and its own engine says: done
-    if (r.stuck || r.right !== 24) { wrong++; if (wrong < 4) console.log('stuck', JSON.stringify({ ...r, s: undefined })); continue; }
+    if (r.stuck || r.right !== 24) { wrong++; if (wrong < 4) console.log('stuck', JSON.stringify({ rows: r.rows, holds: r.holds }), r.s && NAMES.map((c, i) => `${c} ${good(r.s, i)} right${good(r.s, i) < 3 ? `: ${[0, 1, 2].map(j => { const v = r.s[30 + 3 * i + j] - 30; return NAMES.findIndex((_, k) => who(r.s, k) === (v / 3 | 0)); }).map(k => NAMES[k]).join(',')}` : ''}`).join(' | ')); continue; }
     add('now', { turns: n('turn'), twists: n('twist'), holds: n('hold') }); add('front', r);
   }
   const mean = l => (l.length ? (l.reduce((a, b) => a + b, 0) / l.length).toFixed(1) : '-'), top = l => (l.length ? Math.max(...l) : '-'); console.log(`${cubes} cubes, ${wrong} not solved`); for (const [k, v] of Object.entries(sum)) console.log(`${k}: now ${mean(v.now)} (most ${top(v.now)}), front ${mean(v.front)} (most ${top(v.front)})`);
