@@ -28,7 +28,7 @@ const TESTS = {
   202: { says: 'the outline that a sentence names flashes, and no sentence ends in a colour', test: async ({ page }) => {
     // The last corner, the ready cube "The last three leaves": its place in cyan, then its three leaves in pink. How strong the outlines are on the way; every kind of sentence, Pause, Next, Hebrew, reduced motion: flash.cjs. Longer sentences, because a computer without a graphics card draws slowly
     const p = await page(undefined, { at: '' }); await p.evaluate(async () => { const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), P = Drawing.prototype, { mix } = P, sub = document.getElementById('subtitle'); window.log = []; if (mix) P.mix = function (a, b, f) { log.push([sub.textContent, f]); return mix.call(this, a, b, f); }; Object.assign(app.PACE, { sentence: 7000, longest: 12000 }); });
-    await p.click('#choose'); await p.click('#list button:nth-child(9)'); const seen = () => p.evaluate(() => ['pink', 'cyan'].map(w => { const a = log.filter(l => l[0].includes('highlighted in ' + w)).map(l => l[1]); let n = 0; for (let j = 2; j < a.length; j++) if (a[j - 1] < a[j - 2] && a[j - 1] <= a[j] && a[j - 1] < .5) n++; return n; })); let r = [0, 0];
+    await p.click('#choose'); await p.click('#list [data-cube=p09]'); const seen = () => p.evaluate(() => ['pink', 'cyan'].map(w => { const a = log.filter(l => l[0].includes('highlighted in ' + w)).map(l => l[1]); let n = 0; for (let j = 2; j < a.length; j++) if (a[j - 1] < a[j - 2] && a[j - 1] <= a[j] && a[j - 1] < .5) n++; return n; })); let r = [0, 0];
     for (const end = Date.now() + 90000; Date.now() < end && !(r[0] && r[1]);) { await p.waitForTimeout(400); r = await seen(); await p.evaluate(() => { const s = app.steps[app.at]; if (!s.acts.some(a => /highlighted in/.test(a.say || a))) document.getElementById('next').click(); }); }
     const ends = await p.evaluate(async () => (await (await fetch('src/say.js')).text()).match(/: (the )?(orange|pink|cyan)( outlines?)?\./g)?.length || 0); return [r[0] > 0 && r[1] > 0 && !ends, `pink flashed ${r[0]} times, cyan ${r[1]}; sentences that end in a colour: ${ends}`, !p.errors.length];
   } },
@@ -58,6 +58,23 @@ const TESTS = {
       const ok = r.many === 10 && r.mine && !r.wide && !r.out.length && !r.cut.length && !r.over.length; good &&= ok; clean &&= !p.errors.length; said.push(`${width}x${height}${he ? ' Hebrew' : ''}: ${ok ? `the last one ends at ${r.end}` : JSON.stringify(r)}`); await p.context().close();
     }
     return [good, said.join('; '), clean];
+  } },
+  217: { says: 'the moves and their names, before Step 1', test: async ({ page }) => {      // which side is the front, the four corners, then every move on a page of its own; is it true what they show: lesson.mjs
+    const p = await page(undefined, { at: '' }); await p.click('#learnMoves'); await p.waitForSelector('#guide:not([hidden])'); const r = await p.evaluate(() => ({ first: app.steps[0].title, ids: app.steps.map(s => s.id), alone: app.steps.filter(s => s.sequence && s.id !== 'read').every(s => s.turn.length === 1 && s.arrows) })), missing = ['R', 'Rp', 'L', 'Lp', 'B', 'Bp', 'l', 'lp', 'd', 'dp', 'y', 'y2', 'read'].filter(x => !r.ids.includes(x));
+    return [/front/i.test(r.first) && !missing.length && r.alone, `${r.ids.length} pages, the first: "${r.first}"${missing.length ? `, missing: ${missing}` : ''}${r.alone ? '' : ', a page has more than its own move'}`, !p.errors.length];
+  } },
+  219: { says: 'a link opens a ready cube at a step', test: async ({ page }) => {      // all ids and all kinds of links: link.mjs, link_open.cjs
+    const p = await page(undefined, { at: '#ready=p07&step=2.1' }); await p.waitForSelector('#guide:not([hidden])'); const r = await p.evaluate(() => [app.steps[app.at].stage, app.steps[app.at].title]); return [r.join() === 'stars,Which star?', `#ready=p07&step=2.1 opens "${r[1]}" in ${r[0]}`, !p.errors.length];
+  } },
+  221: { says: 'Step 2 says and shows what the moves will do before they turn', test: async ({ page }) => {      // every run of three ready cubes: the star in pink, its home in cyan, the arrows, and only then the ten moves on one page; do the arrows and the cube agree: script.mjs
+    const runs = [], errors = []; let drawn = true;
+    for (const id of ['p05', 'p07', 'p12']) {
+      const p = await page(undefined, { at: `#ready=${id}&step=2.1` }); await p.waitForSelector('#guide:not([hidden])'); errors.push(...p.errors);
+      runs.push(...await p.evaluate(id => { const l = app.steps.filter(s => s.stage === 'stars' && (s.turn.length || s.title === 'Which star?' || s.title === 'What the moves do')), out = []; l.forEach((s, i) => { if (s.turn.filter(m => m.kind === 'turn').length) { const [a, b] = l.slice(i - 2, i), flies = x => x?.acts.some(y => y.flies?.length), two = x => new Set(x?.marks.map(m => m.colour)).size === 2; out.push([id, i % 3 === 2 && a.title === 'Which star?' && b.title === 'What the moves do' && flies(a) && flies(b) && two(a) && two(b) && s.sequence.length === 10]); } }); return out; }, id));
+      if (id === 'p07') { await p.evaluate(() => { Object.assign(app.PACE, { sentence: 50, longest: 80, flash: 0, wholeTurn: 50 }); document.getElementById('next').click(); }); await p.waitForFunction(() => !app.busy && app.steps[app.at].title === 'What the moves do', null, { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(500);
+        drawn = await p.evaluate(() => { const c = app.drawing.el, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, n = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) { const [r, g, b] = [d[i], d[i + 1], d[i + 2]]; if (r > 230 && g < 80 && b > 170) n[0]++; if (r < 40 && g > 180 && b > 225) n[1]++; if (r > 90 && r < 150 && g < 80 && b > 170) n[2]++; } return n; }); }
+    }
+    const wrong = runs.filter(r => !r[1]).map(r => r[0]), seen = drawn.every(n => n > 60); return [runs.length > 4 && !wrong.length && seen, `${runs.length} runs, each shown before it turns${wrong.length ? `, not in ${wrong}` : ''}; on the picture pink, cyan, arrows: ${drawn} points`, !errors.length];
   } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('polaris-cube'));

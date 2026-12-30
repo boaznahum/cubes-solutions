@@ -57,7 +57,7 @@ Object.keys(STAGES).forEach(stage => { $('step' + STAGES[stage][0]).onclick = as
 $('choose').onclick = async () => {
   if (!await loaded()) return;
   screen('bank'); const cubes = bank.map(ready);
-  $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i])), () => begin(cubes[i], 'bank')))); pictures($('list'), cubes);
+  $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i])), () => begin(cubes[i], 'bank')))); [...$('list').children].forEach((b, i) => { b.dataset.cube = bank[i].id; }); pictures($('list'), cubes);
 };
 
 // ---- guiding
@@ -92,7 +92,7 @@ const spelled = (c, side) => FIELDS.map(id => c[id] || '-').join('') + side;    
 const BYHAND = KEEP + '-hand', COLOURS = Object.fromEntries(Object.entries({ W: '#f4f4f2', Y: '#fbd62f', O: '#f0692b', R: '#d8303a', G: '#5bc95a', B: '#2c5aa8' }).map(([k, v]) => [k, [v, NAMES[k]]])), handView = new Map();
 const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 13, sides: SIDES, check: sound, T, words: FIELD, leave: () => screen('begin'),
   draw(el, c, side, wrong, turn) {      // small, as it is held for this side; turn: first the turn that the reader makes
-    if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el), cube = n => ({ ...solved(), pose: Object.fromEntries(PIECES.map(q => [q, heldFor(n)])) }), marks = [...new Set(wrong.map(id => id.split('|')[0]))].map(piece => ({ piece, colour: 'orange' }));
+    if (!handView.has(el)) handView.set(el, new Drawing(el, true)); const d = handView.get(el); d.closed = true; const cube = n => ({ ...solved(), pose: Object.fromEntries(PIECES.map(q => [q, heldFor(n)])) }), marks = [...new Set(wrong.map(id => id.split('|')[0]))].map(piece => ({ piece, colour: 'orange' }));
     d.paint = painted(c); d.stop(); if (!turn) { d.show(cube(side), marks); return; }
     d.show(cube(side - 1)); d.play(cube(side - 1), act({ hold: TURNS[side][2] }), []).then(done => done && d.show(cube(side), marks));
   },

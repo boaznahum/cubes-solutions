@@ -17,7 +17,7 @@ const NAMED = /highlighted in (pink|cyan)|מסגר(?:ת|ות) (ה?וורוד|ב�
       const flash = P.flash; if (flash) P.flash = function (c, m, colour, ...l) { document.flashes = colour; return flash.call(this, c, m, colour, ...l); };
       if (small) for (const [k, v] of [['clientWidth', 100], ['clientHeight', 120]]) Object.defineProperty(app.drawing.el, k, { get: () => v }); else Object.assign(app.PACE, { sentence: 14000, longest: 20000, flash: 6000 });
       Object.assign(app.PACE, { turn: 100, wholeTurn: 100, openTurn: 100, afterTurn: 10, beforeMoves: 300 }); }, !out);
-    await p.click('#choose'); await p.click(`#list button:nth-child(${cube})`); await p.waitForSelector('#guide:not([hidden])'); if (way === 'advanced') await p.click('[data-way=advanced]');
+    await p.click('#choose'); await p.click(`#list [data-cube=${cube}]`); await p.waitForSelector('#guide:not([hidden])'); if (way === 'advanced') await p.click('[data-way=advanced]');
     const now = () => p.evaluate(() => { const s = app.steps[app.at]; return { at: app.at, stage: s.stage, end: !!s.end, busy: app.busy, named: s.acts.some(a => /highlighted in/.test(a.say || a)), text: document.getElementById('subtitle').textContent }; }), last = () => p.evaluate(() => JSON.stringify(log.at(-1)[1])); let held = null, tapped = null, shots = new Set(); const till = Date.now() + (voice ? 600000 : 150000);
     while (Date.now() < till) {
       const s = await now(); if (s.end || s.stage === until || p.errors.length) break;
@@ -38,8 +38,8 @@ const NAMED = /highlighted in (pink|cyan)|מסגר(?:ת|ות) (ה?וורוד|ב�
     }
     ok(he ? rows.length > 4 && named > 1 && rows.every(r => !/[A-Za-z]/.test(r.text)) : named > 0, `${name}: ${rows.length} sentences, ${named} that name an outline`); if (voice) ok(await p.evaluate(() => performance.getEntriesByType('resource').filter(e => /voice\/\w+\.m4a/.test(e.name)).length > 3), `${name}: the clips were played`); if (hold) ok(held, `${name}: on Pause it stands`); if (tap) ok(tapped, `${name}: Next ends the sentence`); if (p.errors.length) ok(false, `${name}: ${p.errors.join()}`); await p.context().close();
   };
-  const jobs = [['the corners', { cube: 2, until: 'stars', hold: true }], ['the corners, Advanced', { cube: 2, until: 'stars', way: 'advanced' }], ['a star', { cube: 6, until: 'leaves' }], ['four leaves', { cube: 10 }], ['the last three leaves', { cube: 9 }], ['Next', { cube: 9, tap: true }], ['reduce motion', { cube: 9, calm: true }], ['Hebrew', { cube: 9, he: true, width: 320 }], ['with the voice', { cube: 9, voice: true }]];
-  if (out) jobs.splice(0, 9, ['a star', { cube: 6, until: 'leaves' }], ['the last three leaves', { cube: 9 }], ['Hebrew', { cube: 9, he: true, width: 320 }]);      // to look at
+  const jobs = [['the corners', { cube: 'p02', until: 'stars', hold: true }], ['the corners, Advanced', { cube: 'p02', until: 'stars', way: 'advanced' }], ['a star', { cube: 'p06', until: 'leaves' }], ['four leaves', { cube: 'p10' }], ['the last three leaves', { cube: 'p09' }], ['Next', { cube: 'p09', tap: true }], ['reduce motion', { cube: 'p09', calm: true }], ['Hebrew', { cube: 'p09', he: true, width: 320 }], ['with the voice', { cube: 'p09', voice: true }]];
+  if (out) jobs.splice(0, 9, ['a star', { cube: 'p06', until: 'leaves' }], ['the last three leaves', { cube: 'p09' }], ['Hebrew', { cube: 'p09', he: true, width: 320 }]);      // to look at
   await Promise.all(Array.from({ length: out ? 3 : 6 }).map(async () => { for (let j; (j = jobs.shift());) await run(...j); })); if (!out) ok(seen.size === KINDS, `${seen.size} of ${KINDS} kinds of sentences: ${[...seen].join(' | ')}`);
   console.log(bad ? `WRONG: ${bad}` : 'all right'); await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

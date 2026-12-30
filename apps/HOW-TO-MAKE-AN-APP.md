@@ -343,6 +343,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 
 - **The voice first, then the turn.** Never both at once.
 - **Slowly.** At the start only the cube, then how to hold it, then what is not done yet, then "Press Next to start".
+- **First say and show what the moves will do** (Boaz, 2026-12-30, about the stars of the Polaris app, #221): "This star will come to here": the piece in pink, its place in cyan, an arrow for every piece that moves; the pieces that only move along have broken arrows. Then the whole algorithm on one page, not cut in pieces, and no page that turns something before it was said why.
 - **Introduce, wait, answer.** "Look at case 2" while its outlines fade in (2 seconds), 2 seconds to find them, then the answer. The answer isn't on the screen before it is said.
 - **With the voice, Next is off while the app speaks or turns,** and lights up when the app waits for the reader. Pause turns Next on, and "Go on" says the last sentence again. **Without the voice, Next works at any moment** (#94); before the turns of the page are seen it skips the sentences, shows the turns, and then goes on; Next once more goes to the next page at once (#157, #158, #182).
 - **Say why.** When a case doesn't fit, say the reason and flash the outline that is meant (three times at least).

@@ -48,7 +48,7 @@ const { open } = require('./site.cjs'), args = process.argv.slice(2), size = arg
     await p.click(`[data-lesson=wrong]`); await p.click('#fast'); await p.waitForFunction(() => app.at === 1 && !app.busy, null, { timeout: 60000 }); for (let k = 0; k < 2; k++) { await p.click('#fast'); await p.waitForFunction(a => app.at === a && !app.busy, k + 2, { timeout: 60000 }); } ok(await p.evaluate(() => app.steps[app.at].last), '>> stops on the last page'); await p.click('#lessonBack'); await p.waitForTimeout(200); await p.click('#restart'); ok(!wrong.length, `every page is right ${[...new Set(wrong)].slice(0, 12).join('; ')}`); wrong.length = 0;
   }
   if (part('walk')) {      // every page of a ready cube, from Step 1 to the solved cube
-    await p.click('#choose'); await p.waitForSelector('#list button'); ok(await p.locator('#list button').count() === 11 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'eleven ready cubes'); await p.click('#list button:nth-child(2)'); await through();
+    await p.click('#choose'); await p.waitForSelector('#list button'); ok(await p.locator('#list button').count() === 12 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'twelve ready cubes'); await p.click('#list button:nth-child(2)'); await through();
     ok(!wrong.length, `${await p.evaluate(() => app.steps.length)} pages, all of them right ${[...new Set(wrong)].slice(0, 12).join('; ')}`); ok(await p.isDisabled('#next') && await p.isDisabled('#skip') && await p.evaluate(() => app.steps[app.at].solved), 'the end: solved, Next and >>| are off'); await p.click('#restart');
   }
   if (part('buttons')) {      // >>|, Back, |<<, >>, the other way, a reload, the language, Pause, My cubes

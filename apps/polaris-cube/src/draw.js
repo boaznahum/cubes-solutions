@@ -22,14 +22,14 @@ const sheet = () => document.createElement('canvas'), ends = f => Math.max(0, Ma
 const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };
 
 export class Drawing extends Moving {
-  /** small: only the puzzle, for the lists */
+  /** small: only the puzzle, for the lists. closed (a property): it is always in the cube shape, which needs less room */
   constructor(canvas, small = false) { super(canvas, small, PACE.flash); Object.assign(this, { matters: null, close: null, faces: [], fine: 3, mask: sheet(), ring: sheet(), side: sheet() }); }
   patience = 500;                                                     // the phone took the picture away: so long until it is drawn anew
   again() { if (this.el.clientWidth) super.again(); }
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
-    const near = !this.small && this.roomy; this.s = this.small ? Math.min(W / 4.6, H / 4.4) : near ? Math.min(W / NEAR[0], H / NEAR[1]) : Math.min(W / WIDE, H / HIGH); this.x = near ? W / 2 - .66 * this.s : W / 2 + (this.small ? 0 : .16 * this.s); this.y = this.small ? H / 2 : near ? Math.min(H / 2 + .06 * this.s, 1.74 * this.s) : TOP * this.s + (H - HIGH * this.s) / 2;      // the hidden faces have their places round the cube, always: nothing moves when they come
+    const near = !this.small && this.roomy; this.s = this.small ? (this.closed ? Math.min(W, H) / 3.8 : Math.min(W / 4.6, H / 4.4)) : near ? Math.min(W / NEAR[0], H / NEAR[1]) : Math.min(W / WIDE, H / HIGH); this.x = near ? W / 2 - .66 * this.s : W / 2 + (this.small ? 0 : .16 * this.s); this.y = this.small ? H / 2 : near ? Math.min(H / 2 + .06 * this.s, 1.74 * this.s) : TOP * this.s + (H - HIGH * this.s) / 2;      // the hidden faces have their places round the cube, always: nothing moves when they come
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */

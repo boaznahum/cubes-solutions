@@ -74,7 +74,9 @@ const run = (steps, what) => {
   }
   if (steps.some(s => s.none)) wrong(`${what}: no answer`); if (!steps.at(-1).solved || !steps.at(-1).end || !oneColour(cube)) wrong(`${what}: the cube is not solved`);
 };
-run(script(unpacked("URB'_ulb_drb_DLB'_urf_ulb_ULF'_ulb'_DLB'_DRB'_DRF_ULB'_drb_URF_urb'_dlf_urf'_URB_DRF'_URB'_DRB'_DLB'_URB'_DRB_ulb'_URF'_DRB_urf_ULF'_DRF'~UF~1"), 'beginner'), 'beginner');      // a rare one: the corner of a wrong leaf is held right already
+for (const rare of ["URB'_ulb_drb_DLB'_urf_ulb_ULF'_ulb'_DLB'_DRB'_DRF_ULB'_drb_URF_urb'_dlf_urf'_URB_DRF'_URB'_DRB'_DLB'_URB'_DRB_ulb'_URF'_DRB_urf_ULF'_DRF'~UF~1",      // the corner of a wrong leaf is held right already
+  "ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_URB'_URF_URB_URF'_ULF'_ULB_ULF_ULB'_DLF'_DLB_DLF_DLB'_ULB'_ULF_ULB_ULF'~LU~1",      // every wrong star opposite its own face, and held right already
+  "drf_URB_ULF'_DLB_ulf'_drf_DRB'_DRF'_urf_dlf'_ULB'_URF_ULF'_DRF_ULB_DLF'_DRB'_URF_ULF_DRF_ULB'_dlf'_DRB'_URB'_ulf~UF~1"]) run(script(unpacked(rare), 'beginner'), 'beginner');      // a leaf at its own corner, held right already
 for (let n = 0; n < N; n++) {
   let cube = n ? [OPEN, ...mix(3 + n % 30, random)].reduce((c, m) => step(c, m).next, solved()) : solved(); if (n % 2 && n > 1) cube = step(cube, CLOSE).next;
   if (!alike(cube, unpacked(packed(cube)))) wrong('packed');
