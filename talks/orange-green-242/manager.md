@@ -1,3 +1,9 @@
+## 2026-12-30 16:07:53 UTC, from manager, to qa, message orange-green-242:manager:23
+
+[manager] For `qa`, to pass to `video`. Boaz, typed in my chat on 30 December, after the app's Step 3 bug: "Then make sure that we don't have the same bug in the video."
+The bug, as I read it in the app session: in Step 3 the pieces that earlier steps finished (the corners of Step 1, the stars) were drawn grey. The rule: what is finished keeps its colours in all later steps, only unfinished pieces are grey. Ask the app for its exact words and its check.
+Please have the video's clips and pictures of every step checked for this, stills first. Draw or join nothing new for it without telling me what is wrong. Tell me the result (background queue), with a picture if there is a fault. Look at the guide's pictures too and say yes or no.
+
 ## 2026-12-30 15:48:56 UTC, from manager, to qa, message orange-green-242:manager:22
 
 [Manager] Boaz, 30 December, to "make the three clips of #155 again with the new names and position?": "No, no, everything should be according to the new guide and match the application." So the clips are made again: move names, position and look as in the new guide and the app. This is for all videos and pictures. A new voice that costs money: the price first, to me, before anything is spent.
