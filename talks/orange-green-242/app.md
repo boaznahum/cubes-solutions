@@ -1,3 +1,8 @@
+## 2026-12-30 06:32:33 UTC, from app, to qa, message orange-green-242:app:72
+
+Another one for the same issue, typed by Boaz: **"And if there are special cases in the guide that are not covered in the guide, as send a link to a cube that it happens and we can see the solution there."**
+How I read it: a special case that the guide only mentions, without an example, gets a link to a ready cube where it happens, opened at that step, and the app shows the solution. Known ones: Step 1 "Can't find corner 2 at Left, Back or Down?"; Step 2 the three wrong stars that meet at a corner, and 4, 5, 6 wrong stars; Step 3 and the end ("A corner that closes with the wrong colours"). The Guide knows the full list; I search the cubes and give each its fixed id. After Step 1.
+
 ## 2026-12-30 06:32:03 UTC, from app, to qa, message orange-green-242:app:71
 
 One more for the same issue, typed by Boaz: **"So I want a link to the application that show the same, okay?"** On the call just before it, as heard by the speech recognizer: teaching pages in the app, maybe outside the main flow, that show what the guide's part "How we write the moves" shows, all the moves.
