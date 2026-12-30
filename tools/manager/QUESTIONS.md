@@ -139,6 +139,10 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1w. *Question.* **[Polaris app]** (29 December, 23:32) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
 
+2a. *Question.* **[Polaris app]** (30 December, 12:40) May it record all the missing sentences now, English and Hebrew, for about $0.54? Answer in https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r
+
+2b. *Question.* **[Polaris video]** (30 December, 12:40) Is the clip of the moves good as it is? The clip and the answer: https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf
+
 1x. *Notification.* **[Polaris guide]** (30 December, 09:36) The whole new guide is live (#222): https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
 1y. *Notification.* **[Polaris guide]** (30 December, 09:38) The picture work is done, and its chat is still on high effort. Type `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr

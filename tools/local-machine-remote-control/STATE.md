@@ -119,10 +119,12 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 - It has no pip and no ffmpeg of its own: python packages go into a folder with Windows' pip, as `make_real_pc.py --setup` does. Ask Boaz before
   installing anything in the system. Keep nothing important only on its disk.
 
-**The computer calls Boaz** (Boaz, 2026-12-24): every local session, in every project, speaks on the speakers, with the session's name and the reason:
+**The computer calls Boaz** (Boaz, 2026-12-30: "You need my help or decision for any reason. You put the question on chat. Wait 3 minutes. No response call the speakers. 3 no response call the phone"):
 
-- "Boaz, Claude needs your help. Session NAME. ..." when it asks for permission, asks a question with buttons, or shows a plan;
-- nothing when it has only answered and waits (Boaz, 2026-12-30: "only when you need me !!!!!"; until then it said "is finished, and waits for you").
+- Permission, a question with buttons, a plan: by itself, in every local session.
+- **A question written in the chat has no hook: the session starts the clock itself,** just before it writes the question. Only when the work stops until Boaz answers; not for an offer:
+  `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:/Users/boazn/.claude/hooks/call-boaz.ps1" -Ask "May I delete the old films?"`
+- A hidden script waits, without tokens; anything Boaz writes, here, in the app or on the phone, stops it. No phone from 00:00 to 07:00: then at 07:00. A finished answer is silent.
 
 Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for `AskUserQuestion` and `ExitPlanMode`) run `~/.claude/hooks/call-boaz.ps1`; hooks never ask
 for permission. The script's copy in git is [`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`.
