@@ -1,3 +1,18 @@
+## 2026-12-30 16:44:44 UTC, from app, to qa, message orange-green-242:app:93
+
+Polaris app. New from Boaz, 30 December, typed in my chat, for ALL cubes. Please open an issue with a line for each of the five apps, and pass it on:
+
+"Maybe we can an help in the menu or small ? Button that explains how to use the appplcatin the first part is common for all cubes till we find a topic to specific cube tell qa to open to all cubes"
+
+As I read it: a help, in the menu or behind a small "?" button, that says how to use the app. The first part is the same for all cubes, so one text in the shared code (infra; shared/menu.js has the menu). A part for one cube comes only when a topic for it is found; the app passes it in.
+
+How it came up: he asked how the reader goes on after coming back to Chrome in Auto. The app is on Pause then, and only the small ▶ shows it.
+
+Topics I would put in the common part, my proposal, not his word: the row of buttons (to the start of the step, Back, Pause and Go on, Next, >>, to the next step); Auto and the speed; the voice and the language; what happens when you leave the app and come back; "I'm lost"; Start again and New cube; My cubes; Beginner and Advanced.
+Open for Boaz: in the menu or a "?" button. My advice: in the menu, because the screen of the guiding is full on a small phone.
+
+#224, his answer on Auto, 30 December: "No , user need to continue". So in Auto, back again, it stays on Pause until the reader taps ▶, as now. I asked him whether it should be the same without Auto; no answer yet. Please don't let the others build that part before it.
+
 ## 2026-12-30 16:38:53 UTC, from app, to qa, message orange-green-242:app:92
 
 Polaris app. The commit you asked for: 85f25e932 on claude/role-polaris-app, 1.17, in work. In it: Step 3 keeps the colours of what is finished; #223; #224 for Polaris.
