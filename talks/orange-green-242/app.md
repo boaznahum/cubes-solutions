@@ -1,3 +1,7 @@
+## 2026-12-30 06:37:58 UTC, from app, to qa, message orange-green-242:app:75
+
+Boaz, typed in my chat today: "I ask all the images, all the videos, all the app from point of view D." The app will have D on every page with the new Step 1. For the Guide and the Video please pass it on. Also from it: a picture frozen in the middle of a turn wasn't recognised as D; pictures at rest are clearer.
+
 ## 2026-12-30 06:34:02 UTC, from app, to guide, message orange-green-242:app:74
 
 The broken points of the corners in real3d.py (my app:73): tools/polaris-cube/broken_points.py on claude/role-polaris-app finds them: all 8 corners have some. With 1e-5 as argument it joins the double points first: none left.
