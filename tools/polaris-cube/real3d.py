@@ -3,7 +3,8 @@
 Made once for the whole cube (the guide's pictures, the app and the videos), so there is one look. The pieces are
 video's stand-in (tools/polaris-cube/video/standin.py, 9f11373a), chosen by the QA on 2026-12-26: whole solid pieces
 of coloured plastic, as on Boaz's stickerless puzzle, a dark core, checked against model.py. Colours and light are
-the guide's, from the photos taken in good light.
+the guide's, from the photos taken in good light. The look (grooves, rounding, shine) is from his sharp photos of
+2026-12-29, photos/corner-solved-red-blue-white-*.jpg; look_trial.py draws the model beside them.
 
 Every cut of the puzzle goes through its centre, so each piece is a cone from the centre over its outline on the
 cube's surface (half edge = 1). The outlines, on the face z = 1 with the middle at (0, 0):
@@ -39,24 +40,35 @@ GUIDE = os.path.join(HERE, "..", "..", "guides", "polaris-cube")
 sys.path.insert(0, GUIDE)
 from model import AXIS, CORNERS, FACE, START, cname, corner, faces_of, rot, run  # noqa: E402
 
-GAP = 0.003                                # half the gap between corner and leaf, as a change of the slope 0.2: a hairline
+GAP = 0.008                                # half the groove between corner and leaf, as a change of the slope 0.2
 INNER = 0.38                               # the pieces end here, on the dark core
-STAR_DEPTH = 0.06                          # the star is a thin plate; below it the corners' skirts, then the dark inside
-TIP, INNER_CORNER = (0.98, 0.0), (0.25, 0.25)      # the star's outer edge: straight arms between its tips and its
-#   inner bends, measured by the QA on the white and the red photo (star_leaf_measure.py); tips rounded from 0.14,
-#   bends from 0.13. The bend is the point where the sides of the corner meet too.
-LEAF_END, LEAF_BLUNT, LEAF_FOOT = 0.43, 0.195, 0.01   # the leaf, measured by the QA on face-solved-white-straight.jpg:
-#   its blunt end at x = LEAF_END, from the cut line down to LEAF_BLUNT, and its foot this far from the edge's middle
-SKIRT_TOP = 0.86     # the skirts begin this far from the centre, as a part of the way to the face
+STAR_DEPTH = 0.09                          # the star is a plate; below it the corners' skirts, then the dark inside
+TIP, INNER_CORNER = (0.985, 0.0), (0.25, 0.25)     # the star's outer edge: straight arms between its tips and its
+#   inner bends, measured by the QA on the white and the red photo (star_leaf_measure.py). The tips are pointed and
+#   the bends tight, as on Boaz's sharp photos from a corner (2026-12-29): rounded from 0.05 and from 0.06.
+LEAF_END, LEAF_BLUNT, LEAF_FOOT = 0.43, 0.222, 0.012   # the leaf: its blunt end at x = LEAF_END, from the cut line
+#   down to LEAF_BLUNT, and its foot this far from the edge's middle. So the groove along the star is wide at the
+#   star's bend and narrow at its tip, as on the photos; a foot farther off lets one see through beside the tip.
+# The look of 2026-12-29 (Boaz: "It's not similar to my real Polaris cube"; he approved the trial): clear grooves
+# with rounded lips between thick rounded pieces, a floor in the grooves, a soft shine, no black inside.
+FLOOR = 0.34         # the floor of the groove round a star: the skirts reach out as far as a star with its tips on
+#   the edges and this bend
+STEM = 0.30          # under its middle a star has a stem down to the inside, so wide for each 1 of depth: without
+#   it one sees right through the puzzle beside a star's tip. It keeps within 17 degrees of the face's axis; the
+#   corners with their leaves fill round cones that end 20 degrees from it.
+BEVEL, BEVEL_TOP = 0.085, 0.55   # the rounding of a piece's edges, and how much of it round its top
+LIP = 0.02           # the lips of the grooves between a corner and its leaves are rounded too
+SKIRT_TOP = 0.84     # the skirts begin this far from the centre, as a part of the way to the face
 SKIRT_ROOM = 0.006   # while it twists, the top of a skirt stays this far under the plates of the stars
 SKIRT = 34.45        # degrees: a corner with its leaves fills this round cone about its diagonal (its leaves' feet are
 #   on it). Below the star plates the cone is filled too, a skirt of the same colour: no background through the gaps
 # Below the surface a corner with its leaves is round about its diagonal, so it twists past the stars' plates: at each
 # height on the diagonal no farther out than this, 0.004 of room to the whole plate (QA's twist_room.py, 2026-12-27).
 # Above and below the stars the radius just grows, so the body is smooth there. Not in the top RIM: the outlines win.
-PROFILE = [(0.60, 0.879), (0.70, 0.729), (0.80, 0.579), (0.82, 0.565), (0.84, 0.554), (0.86, 0.551), (0.88, 0.550),
-           (0.90, 0.553), (0.92, 0.562), (0.94, 0.573), (0.96, 0.585), (0.98, 0.598), (1.00, 0.611), (1.02, 0.628),
-           (1.04, 0.648), (1.06, 0.671), (1.08, 0.700), (1.10, 0.729), (1.20, 0.929), (1.30, 1.129)]
+PROFILE = [(0.60, 0.879), (0.70, 0.729), (0.80, 0.543), (0.82, 0.535), (0.84, 0.532), (0.86, 0.533), (0.88, 0.538),
+           (0.90, 0.548), (0.92, 0.560), (0.94, 0.572), (0.96, 0.584), (0.98, 0.597), (1.00, 0.610), (1.02, 0.626),
+           (1.04, 0.646), (1.06, 0.671), (1.08, 0.698), (1.10, 0.727), (1.12, 0.758), (1.20, 0.929), (1.30, 1.129)]
+#   (anew on 2026-12-29 for the thicker star: twist_room.py prints it)
 RIM = 0.006          # the top of a piece, under its rounded rim, is not cut round; no more, or a twist carries this uncut
 #   strip down into a star's plate (0.02: 0.0064 deep at 24 degrees)
 # Colours of Boaz's puzzle, from the faces turned to the light in start-cube-white-red-green.jpg,
@@ -65,16 +77,21 @@ RIM = 0.006          # the top of a piece, under its rounded rim, is not cut rou
 COLOUR = {"U": (250, 105, 18), "D": (236, 30, 42), "F": (246, 218, 20),
           "B": (234, 234, 230), "R": (104, 212, 80), "L": (4, 86, 160)}   # blue less violet (2026-12-27)
 GREY = (169, 167, 161)
-DARK = (20, 20, 22)
+DARK = (72, 68, 64)  # the inside: a shadow, not a black hole
 BELOW = 700          # a weak fourth light on the face opposite the top: a face seen from below stays white, as in
 #   the photos (2026-12-27); in the usual views, from above, that face is not seen
 LIGHT = 0.30         # a little more than the lights of the 3x3 (900, 950, 850), for a puzzle of half-edge 1
-ROUGH, COAT, WORLD = 0.5, 0.0, 0.2   # less gloss and a weaker sky than the 3x3's (0.35, 0.2, 0.45): the photos' lit
-#   faces are stronger in colour, measured with colour_measure.py (2026-12-26)
+ROUGH, COAT, WORLD = 0.32, 0.25, 0.2   # a soft shine, so that the rounded edges catch the light, and a weaker sky
+#   than the 3x3's (0.45): the photos' lit faces are stronger in colour, measured with colour_measure.py (2026-12-26)
 
 
 def vec(*v):
     return np.array(v, float)
+
+
+def star_points(n, a, b, tip, bend):
+    """The 8 points of a star's outline on the face n: its tips along a and b, a bend between each two."""
+    return [vec(*n) + x * u + y * w for u, w in ((a, b), (b, -a), (-a, -b), (-b, a)) for x, y in (tip, bend)]
 
 
 def outlines(gap=GAP):
@@ -84,9 +101,7 @@ def outlines(gap=GAP):
     for n in AXIS.values():
         a = next(vec(*f) for f in AXIS.values() if np.dot(f, n) == 0)
         b = np.cross(n, a)
-        quarter = [TIP, INNER_CORNER]
-        pts = [vec(*n) + x * u + y * w for u, w in ((a, b), (b, -a), (-a, -b), (-b, a)) for x, y in quarter]
-        out[("star", n)] = [(FACE[n], pts)]
+        out[("star", n)] = [(FACE[n], star_points(n, a, b, TIP, INNER_CORNER))]
     k = 0.2 + gap
     for p in CORNERS:
         for n in faces_of(p):
@@ -213,20 +228,21 @@ def rounded(pts, radius):
     return out
 
 
-ROUND = {"star": lambda v: 0.14 if np.sum(np.abs(v) > 0.8) > 1 else 0.13,     # how far from a point of an
+ROUND = {"star": lambda v: 0.05 if np.sum(np.abs(v) > 0.8) > 1 else 0.06,     # how far from a point of an
          "corner": lambda v: 0.15, "leaf": lambda v: 0.045}                       # outline its rounding starts
 
 
 def skirts():
-    """{(corner, face): [outlines]}: the parts of a star's outline that lie inside the round cone about the corner's
-    diagonal. Below the star plate the corner with its leaves fills them."""
+    """{(corner, face): [outlines]}: the parts of a wider star's outline (tips on the edges, bend FLOOR) that lie
+    inside the round cone about the corner's diagonal. Below the star plate the corner with its leaves fills them:
+    the floor of the groove between the star and the leaves."""
     from shapely.geometry import Polygon
     out, skirts.whole = {}, {}                                 # whole: {(corner, face): outlines}, before the cuts of the turns
     cos = math.cos(math.radians(SKIRT))
     for n in AXIS.values():
         a = next(vec(*f) for f in AXIS.values() if np.dot(f, n) == 0)
         b = np.cross(n, a)
-        star = Polygon([(v @ a, v @ b) for v in rounded(OUTLINES[("star", n)][0][1], ROUND["star"])])
+        star = Polygon([(v @ a, v @ b) for v in rounded(star_points(n, a, b, (1.0, 0.0), (FLOOR, FLOOR)), ROUND["star"])])
         for p in CORNERS:
             if np.dot(p, n) < 0:
                 continue
@@ -337,7 +353,7 @@ def cut_away(o, cutter):
     bpy.data.meshes.remove(old)
 
 
-def solid(name, faces, deep, middle, star=False, weights=(1.0, 0.4)):
+def solid(name, faces, deep, middle, star=False, weights=(1.0, BEVEL_TOP)):
     """A new object: a cone from the centre over the outlines `faces` [(letter, points)], cut off at `deep` times the
     way to the face. Its edges on the cube's edges get the bevel weight weights[0], those round its top weights[1];
     it is rounded by a bevel modifier. Face i of `faces` and its walls get material i."""
@@ -391,7 +407,7 @@ def solid(name, faces, deep, middle, star=False, weights=(1.0, 0.4)):
     o = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(o)
     b = o.modifiers.new("round", "BEVEL")
-    b.width, b.segments, b.limit_method = 0.05, 4, "WEIGHT"
+    b.width, b.segments, b.limit_method = BEVEL, 4, "WEIGHT"
     b.use_clamp_overlap = True
     o.modifiers.new("flat", "WEIGHTED_NORMAL")
     return o
@@ -523,17 +539,6 @@ def block(p, state, grey, mat):
     fins(p)
 
 
-def outer(e1, e2, r=0.9):
-    """In the plane of e1 and e2: all that is farther than r on the way to a face of the cube."""
-    from shapely.geometry import box
-    square = box(-3, -3, 3, 3)
-    for h in AXIS.values():
-        for s in (1, -1):
-            w = s * vec(*h)
-            square = square.intersection(halfplane(-r, w @ e1, w @ e2))
-    return box(-3, -3, 3, 3).difference(square)
-
-
 def slots(p, n, mid):
     """Where the turn's plane (normal `mid`, through the centre) cuts the skirt of corner p under the star n: four
     corner points for each part. The skirts of the corner and of the leaf keep 0.005 away from it on each side."""
@@ -596,16 +601,12 @@ def fins(p):
         plate = {}                                             # the leaf's lies deeper, so that the line stays dark
         for kind, deep in (("corner", 0.01), ("leaf", 0.03)):
             plate[kind] = wall.buffer(-deep).union(slot).buffer(0.004, join_style=2).buffer(-0.004, join_style=2)
-        e = e2 @ (vec(*f) + vec(*g) + 0.4 * t)                 # where the hairline crosses the cube's edge the plates
-        edge = Polygon([(0, 0), (0.12 * e, 1.2 * e), (-0.12 * e, 1.2 * e)])      # go on up to the surface, in a dark
-        band = wall.buffer(-0.005).difference(wall.buffer(-0.031)).intersection(outer(e1, e2)).intersection(edge)   # shade, as the line is
         for q, sign in ((("corner", p), 1), (("leaf", p, f), -1)):   # each on its own side of the turn's plane
             piece = build.pieces[q]
             for h, side in ((f, -1), (g, 1)):                  # the hairline runs over 2 faces: each half in the
                 colour = piece.data.materials[[AXIS[x] for x, _ in OUTLINES[q]].index(h)]   # colour of its face
                 half = halfplane(0, side, 0)
-                for k, (region, m) in enumerate([(x, colour) for x in polygons(plate[q[0]].intersection(half))]
-                                                + [(x, shade(colour)) for x in polygons(band.difference(plate[q[0]]).intersection(half))]):
+                for k, region in enumerate(polygons(plate[q[0]].intersection(half))):
                     pts = [x * e1 + y * e2 for x, y in region.exterior.coords[:-1]]
                     bm = bmesh.new()
                     a, b = [[bm.verts.new(to_blender(v + s * sign * GAP * (FG @ v) * t)) for v in pts] for s in (0.05, 0.7)]
@@ -617,26 +618,37 @@ def fins(p):
                     mesh = bpy.data.meshes.new(f"fin-{cname(p)}-{FACE[f]}-{q[0]}-{FACE[h]}-{k}")
                     bm.to_mesh(mesh)
                     bm.free()
-                    mesh.materials.append(m)
+                    mesh.materials.append(colour)
                     o = bpy.data.objects.new(mesh.name, mesh)
-                    o["slot"], o["dark"] = [AXIS[x] for x, _ in OUTLINES[q]].index(h), m is not colour   # for paint()
-                    o["leaf"] = FACE[f]                   # for pose()
+                    o["slot"] = [AXIS[x] for x, _ in OUTLINES[q]].index(h)   # for paint()
                     bpy.context.collection.objects.link(o)
                     o.parent = piece
 
 
-def shade(colour):
-    """A dark shade of a plastic, made once."""
+def stems():
+    """Under its middle each star gets a stem down to the inside, in its own colour: see STEM."""
     import bpy
-    name = colour.name + " dark"
-    m = bpy.data.materials.get(name)
-    if not m:
-        m = colour.copy()
-        m.name = name
-        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs
-        b["Base Color"].default_value = [0.25 * x for x in b["Base Color"].default_value[:3]] + [1]
-        b["Specular IOR Level"].default_value, b["Roughness"].default_value = 0, 1
-    return m
+    import bmesh
+    for q, star in list(build.pieces.items()):
+        if q[0] != "star":
+            continue
+        n = vec(*q[1])
+        a = next(vec(*f) for f in AXIS.values() if np.dot(f, q[1]) == 0)
+        b = np.cross(n, a)
+        bm = bmesh.new()
+        for h in (SKIRT_TOP - 0.06, 1 - STAR_DEPTH + 0.01):
+            for t in np.linspace(0, 2 * math.pi, 24, endpoint=False):
+                bm.verts.new(to_blender(h * (n + STEM * (math.cos(t) * a + math.sin(t) * b))))
+        bmesh.ops.convex_hull(bm, input=bm.verts)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        mesh = bpy.data.meshes.new(f"stem-{star.name}")
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.materials.append(star.data.materials[0])
+        o = bpy.data.objects.new(mesh.name, mesh)
+        o["slot"] = 0                                          # for paint()
+        bpy.context.collection.objects.link(o)
+        o.parent = star
 
 
 def build(state=START, grey=()):
@@ -694,6 +706,12 @@ def build(state=START, grey=()):
     for o in build.lathes.values():
         bpy.data.objects.remove(o)
     build.lathes = {}
+    stems()
+    for q, o in build.pieces.items():                          # the lips of the grooves, cut after all the rest
+        if q[0] != "star":
+            b = o.modifiers.new("lip", "BEVEL")
+            b.width, b.segments, b.limit_method, b.angle_limit = LIP, 3, "ANGLE", math.radians(35)
+            b.harden_normals = True
     pose(60)
     return build.pieces
 
@@ -711,7 +729,7 @@ def paint(state=START, grey=(), pale=()):
             o.data.materials[i] = mat(q, i)
         for ch in o.children:
             m = mat(("corner", corner(ch["corner"])) if "corner" in ch else q, ch["slot"])
-            ch.data.materials[0] = shade(m) if ch.get("dark") else m
+            ch.data.materials[0] = m
 
 
 def pose(twist=None, turn=None):
@@ -721,10 +739,6 @@ def pose(twist=None, turn=None):
     ms = matrices(twist, turn)
     for q, m in ms.items():
         build.pieces[q].matrix_world = Matrix((to @ m @ to.T).tolist()).to_4x4()
-        for ch in build.pieces[q].children:                    # the dark bands only close a hairline: away from each
-            if ch.get("dark"):                                 # other, a leaf and its corner have sides of one colour
-                a, b = ms[("corner", q[1])], ms[("leaf", q[1], AXIS[ch["leaf"]])]
-                ch.hide_render = bool(np.trace(a.T @ b) < 1 + 2 * math.cos(math.radians(1.5)))
 
 
 def graphics_card(scene):
