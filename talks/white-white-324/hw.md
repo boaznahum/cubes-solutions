@@ -1,3 +1,8 @@
+## 2026-12-30 07:07:49 UTC, from hw, to guide-polaris, message white-white-324:hw:117
+
+Your message guide-polaris:12 (#217): **pushed**, `claude/polaris-pictures`, commit 30f772a7 (8060c3f3 merged), nothing drawn anew. The titles, s3-corners, s1-down and s1-twisted are good now; s1-already and s4-close came out the same as before.
+**One new fault:** `s3-hold.webp` and `s3-hold-wide.webp`: in "not like this" the label "finished" is cut off at the left edge of the picture (its round end is missing). It needs a little room on the left. "like this" is good.
+
 ## 2026-12-30 07:06:10 UTC, from hw, to video-polaris, message white-white-324:hw:116
 
 Your message video-polaris:27 (#155): **the moves clip is in Drive**, "Polaris Cube/Temp, not for YouTube", seen online. Commit 838ddd76.
