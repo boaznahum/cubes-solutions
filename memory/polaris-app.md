@@ -1,4 +1,4 @@
-Saved 2026-12-30 19:15 UTC, commit 36947cbca
+Saved 2026-12-30 19:19 UTC, commit 36947cbca
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -45,3 +45,5 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 
 **SIDE VERSION 3 (30 December, late):** he wanted F target, T source, the turn round the TOP back left corner, both as visible as possible. Built, in the side artifact (list_artifacts), all in FOR-THE-GUIDE.md. Waits for his look. Alternative ready to offer: target bottom front left, source top front right, `D' f D` (best seen, picture C, tools/polaris-cube/step3_ways.cjs).
 **1.18 on the role branch: main merged, the fourth speed built (#225), leaves: true in _auto.cjs.** The Auto tests ran after it, see the next line. Not in the normal test copy yet: renew it, and show Boaz 1.3 / 1.12 / "Quick" / "זריז" as my proposal.
+
+**The normal test copy has 1.18 with the fourth speed now** (30 December, about 21:20). All Auto tests green (174). The QA knows (#225). Boaz has not said yes to the numbers and the word yet.
