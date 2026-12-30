@@ -147,7 +147,7 @@ clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz
 clear-ready)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role"; exit 1; }
   keep "$id"; load "$id"; clear_mark "$id" ready
-  printf 'CLEAR REQUEST: %s is ready. Add this line under "Clear requests" in QUESTIONS.md:\n- **[Clear %s]** (%s) Ready. Open https://claude.ai/code/session_%s and type /clear.\n' "$id" "$(field title)" "$(date -u '+%d %B, %H:%M UTC')" "$(field session)" |
+  printf 'CLEAR REQUEST: %s is ready. Add this line under "Clear requests" in QUESTIONS.md:\n- **[Clear %s]** (%s) Ready. Open https://claude.ai/code/session_%s and type /clear.\n' "$id" "$(field title)" "$(TZ=Asia/Jerusalem date '+%d %B, %H:%M')" "$(field session)" |
     bash "$here/manager/wake.sh" add "$id" --now && echo "Saved and told the manager. Begin nothing new: Boaz types /clear here." ;;
 clear-check)    # Boaz said "done": was it cleared after its request? (Boaz, 2026-12-29)
   i=$(norm "$2"); c=$(git show "$ref:clear/$i.md" 2>/dev/null)
