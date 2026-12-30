@@ -48,11 +48,16 @@ if (process.argv[2] === 'row') for (const row of process.argv.slice(3)) {
   console.log(`${row}: ${kept(s) ? 'corners and stars stay' : 'NOT kept'}; twisted: ${NAMES.filter((_, c) => s[6 + 3 * c] !== 6 + 3 * c).join(' ') || '-'}; leaves (beside which side of their corner): ${out.join(', ') || 'none'}`);
 }
 
-// ---- whole cubes:   node ... solve 300 [both, right, left, all]      which bottom front corner is worked on; right, left: only this one, and both top corners across are stores. Step 3 with the front corners alone, beside the way the app does now, on the same mixed cubes.
+// ---- whole cubes:   node ... solve 300 L:DLF      only L, and the working corner at the bottom front left; RLDF:DLF,DRF,ULF,URF: all that is in front. Step 3 with the front corners alone, beside the way the app does now, on the same mixed cubes.
 // First the 4 bottom corners, each brought to the bottom front by turning the whole puzzle; their leaves come from the top front corner across: R' d R (or R' d' R), or as in a mirror L f L'.
 // Then the puzzle is tipped, so that the 4 corners that are left are the front ones, and the same again. A corner whose 3 leaves are its own, one place round: R' d R l R' d R.
 const hp = Object.fromEntries(['UF', 'UR', 'UB', 'UL', 'BU', 'FU', 'RU', 'LU'].map(w => [w, perm({ kind: 'hold', what: w })])), sideOf = Object.fromEntries(NAMES.map((c, i) => [c, i]));
-const ok = (s, c, j) => s[30 + 3 * c + j] - 30 === s[6 + 3 * c + j] - 6, good = (s, c) => ok(s, c, 0) + ok(s, c, 1) + ok(s, c, 2), who = (s, c) => (s[6 + 3 * c] - 6) / 3 | 0, SIDES = { right: ['DRF', 'ULF', 'd', 'l', ["R'", 'R']], left: ['DLF', 'URF', 'f', 'r', ['L', "L'"]], right2: ['DRF', 'URB', 'd', 'b', ['R', "R'"]], left2: ['DLF', 'ULB', 'f', 'k', ["L'", 'L']] }, USED = { both: ['right', 'left'], right: ['right', 'right2'], left: ['left', 'left2'], all: ['right', 'left', 'right2', 'left2'] }[process.argv[2] === 'solve' && process.argv[4] || 'both'].map(k => SIDES[k]);
+const ok = (s, c, j) => s[30 + 3 * c + j] - 30 === s[6 + 3 * c + j] - 6, good = (s, c) => ok(s, c, 0) + ok(s, c, 1) + ok(s, c, 2), who = (s, c) => (s[6 + 3 * c] - 6) / 3 | 0, USED = [];
+/** What is allowed: which turns, and which corners may be the working corner ("LD:DLF": the turns L and D, the working corner at the bottom front left). Always  turn, twist of the working corner, turn back:  the turn goes round a corner beside the working one and carries the corner with the leaf to it. */
+const allow = what => { const [turns, targets] = what.split(':'), axis = l => Object.keys(LETTER).find(c => LETTER[c] === l), out = [];
+  for (const t of targets.split(',')) for (const l of turns) if ([...axis(l)].filter(f => t.includes(f)).length === 2) for (const up of [l, l + "'"]) { const from = NAMES[(play(START, up)[6 + 3 * sideOf[t]] - 6) / 3 | 0]; out.push([t, from, LETTER[t].toLowerCase(), LETTER[from].toLowerCase(), [up, up === l ? l + "'" : l]]); }
+  return out; };
+
 const total = s => NAMES.reduce((n, _, c) => n + good(s, c), 0), twist = (l, n) => ['', l, l + "'"][n];
 /** All that can be done now. holds: allowed ways to hold it; may(s, c): may this corner be worked on? */
 function* choices(s, holds, may) {
@@ -84,6 +89,7 @@ export function solveFront(s, tell = null) {
 }
 const ROLL = ['RF', 'LF', 'DF']; ROLL.forEach(w => { hp[w] = perm({ kind: 'hold', what: w }); });
 if (process.argv[2] === 'solve') {
+  USED.push(...allow(process.argv[4] || 'L:DLF')); console.log(USED.map(([t, from, tl, , [u, d]]) => `${u} ${tl} ${d}: ${from} -> ${t}`).join(' | '));
   const [{ first: begin, made }, { mix }, { CLOSE, OPEN }] = await Promise.all(['parts', 'live', 'way'].map(f => import(`../../apps/polaris-cube/src/${f}.js`))), sum = {}, add = (k, o) => { for (const [n, v] of Object.entries(o)) { (sum[n] ||= { now: [], front: [] })[k].push(v); } }; let wrong = 0, cubes = +process.argv[3] || 50;
   for (let i = 0; i < cubes; i++) {
     const steps = made([begin([OPEN, ...mix(40), CLOSE].reduce((c, m) => step(c, m).next, solved()), 'advanced')]).filter(x => x.stage === 'leaves' && !x.end), kinds = steps.flatMap(x => x.turn.map(t => t.kind)), n = k => kinds.filter(x => x === k).length;
