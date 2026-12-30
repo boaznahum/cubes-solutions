@@ -1,3 +1,7 @@
+## 2026-12-30 20:01:31 UTC, from video, to qa, message orange-green-242:video:60
+
+[video] (#155) Corner turn (9.8 s) and elevator (20.8 s) are drawn and checked against script and stills, no jumps; shown to Boaz in my chat. In Drive Temp: "Corner turn R, silent.mp4", "Elevator, silent.mp4". The star moves are being drawn, ready at about 22:25 Israel time.
+
 ## 2026-12-30 19:51:31 UTC, from video, to qa, message orange-green-242:video:59
 
 [video] (qa:219) Corner and elevator are ordered from `hw` (white-white-324:video-polaris:33). Stars: the bottom face now floats before the moves and at the end, as in s2-demo; commit 022fb88a4, new stills `review/27-clip-stars.jpg`. Your yes, then I order that drawing (671 pictures). The back face cut at the top edge in L, L' and y2: I left it, because Boaz allowed that a floating piece leaves the picture for a moment and doesn't want the view further away. I get ready for a /clear now; my memory holds all of this.
