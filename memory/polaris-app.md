@@ -1,4 +1,4 @@
-Saved 2026-12-30 20:14 UTC, commit c49bf6387
+Saved 2026-12-30 20:57 UTC, commit 039c44549
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -55,3 +55,6 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **guide.js renewed from the guide (sentence downUp).** It has no English clip: one clip to record, needs his yes. Answered qa:217.
 
 **Boaz, 30 December late: "now check if can rotate only 5": YES.** T' r T (T = the half round 5, ULB) does exactly what D' f D did; own three leaves T f T' f T f T'; a leaf at 5 or 8: turn the whole puzzle round 3. 120 cubes solved, 37 turns 42 twists (version 4: 49 / 50; today 29 / 37). Side version 5 is written and pushed on the side branch (script, lesson, side tests green; guide.cjs, link, preview_open not run), NOT in his copy: he said "Leave it now". His copy still shows version 4. In the final: corner NAMES, not numbers ("Of course in the final we go back to corner names").
+
+**SIDE VERSION 5 is in his copy now** (30 December, about 23:00): only 5 turns; the wrong-order case at the very end, two links to compare (7 moves with f only, the default; 15 moves with 2 and 3, `&last=23`). He said "it's okay, I will get used to it", "the move is the same move always". All tests there green. Waits for his look.
+**His rule: commit after every small step, even every minute** (his tokens may end). Push too when a piece is done.
