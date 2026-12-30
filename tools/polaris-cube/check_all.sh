@@ -16,4 +16,6 @@ run sharp node tools/pictures-sharp.cjs polaris-cube &
 run app python3 tools/app-version-check.py &
 wait
 for f in "$T"/*; do echo "== $(basename "$f")"; grep -i polaris "$f"; tail -n 2 "$f"; done
+bad=$(grep -L "^exit code 0$" "$T"/* | xargs -rn1 basename | tr "\n" " ")
 rm -r "$T"
+[ -z "$bad" ] && echo "all checks pass" || { echo "FAILED: $bad"; exit 1; }
