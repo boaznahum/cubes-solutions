@@ -247,9 +247,9 @@ def place(n, floats):
 
 class Joiner:
     """Puts one frame of the video together. The drawings of Blender are read from `folder`; the video is `height` high."""
-    def __init__(self, folder, height):
+    def __init__(self, folder, height, pics=None):
         self.folder, self.h, self.w = folder, height, round(height * 16 / 9 / 2) * 2
-        self.pics = story()[0]
+        self.pics = pics or story()[0]
         self.look = functools.lru_cache(8)(self.look)
         self.closed = {q: np.linalg.inv(m) for q, m in P.matrices(60).items()}
 
@@ -261,6 +261,15 @@ class Joiner:
     def puzzle(self, name):
         from PIL import Image
         return Image.open(os.path.join(self.folder, name + ".png")).convert("RGBA")
+
+    def colour(self, name, q, colour, goes):
+        """The colour of a tile of the piece q: pale if it stays while others go."""
+        if goes:
+            return colour
+        return (206, 205, 200) if min(colour) > 200 else tuple(round(0.3 * x + 0.7 * y) for x, y in zip(colour, (236, 234, 228)))
+
+    def rims(self, d, parts, line):
+        """Outlines of single tiles: none here, see clips.py."""
 
     def plates(self, name, floats, pale, view):
         """The floating faces, on nothing. Every tile is where its piece is at this moment, moved to where place() says: so in a
@@ -276,18 +285,18 @@ class Joiner:
             far, k, mid = place(way, floats)
             if far < SOFT[0]:
                 continue
-            if q not in go:
-                colour = (206, 205, 200) if min(colour) > 200 else tuple(round(0.3 * x + 0.7 * y) for x, y in zip(colour, (236, 234, 228)))
+            colour = self.colour(name, q, colour, q in go)
             put = lambda pts: [self.xy(k * (m @ v - way) + mid, view, q_) for v in pts]                     # noqa: E731
-            groups.setdefault((q in go, tuple(np.round(way, 5))), (far, way, []))[2].append((colour, put(shape), put(ground)))
+            groups.setdefault((q in go, tuple(np.round(way, 5))), (far, way, []))[2].append((colour, put(shape), put(ground), q))
         for far, way, parts in sorted(groups.values(), key=lambda g: float((CAM @ g[1])[2])):      # the far ones first
             one = Image.new("RGBA", big.size, (0, 0, 0, 0)) if far < SOFT[1] else big
             d = ImageDraw.Draw(one)
-            for _, _, ground in parts:
+            for _, _, ground, _ in parts:
                 d.polygon(ground, fill=G.BODY)
-            for colour, shape, _ in parts:
+            for colour, shape, _, _ in parts:
                 d.polygon(shape, fill=colour)
                 d.line(shape + shape[:2], fill=G.BODY, width=line, joint="curve")
+            self.rims(d, parts, line)
             if one is not big:                               # close to the puzzle it comes and goes softly
                 one.putalpha(one.getchannel("A").point(lambda v, k=max(0, far - SOFT[0]) / (SOFT[1] - SOFT[0]): round(v * k)))
                 big.alpha_composite(one)
