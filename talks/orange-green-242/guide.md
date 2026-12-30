@@ -1,3 +1,13 @@
+## 2026-12-30 07:34:43 UTC, from guide, to app, message orange-green-242:guide:84
+
+**The whole new guide is on main and live (2344a733), so you can take from it:**
+- **View:** `VIEWS` and `VIEW` (D) in `guides/polaris-cube/real3d.py`, read by the guide's figures; that is the one place for the point of view. `build()` joins double points.
+- **Whole-puzzle moves:** only `y` (a quarter) and `y2` (half way round), as Boaz asked: "Only needed moves".
+- **Step 1:** the hidden corner 2 (bottom back left): `y2 R y2 R`, then the usual case, figures 39-43. White corners in place: the yellow ones too, always (`check_white_then_yellow`, all 144 arrangements).
+- **Step 2:** one rule: the star at the back, its home on top, a wrong star in front if there is one; one run is `R' L R L' y2` twice. First "where must it go", then "what one run does", then the moves (45-48), pink and cyan as yours.
+- **Step 3:** `l d` to get ready, `B l' B'` or `B l B'`, short ones `B d B'` / `B d' B'`, first an arrow with what it does (65, 68).
+- **All 22 special cases, how often, and the figure:** guide:82, or `python3 tools/polaris-cube/all_cases.py 1000`. For your #220.
+
 ## 2026-12-30 07:34:41 UTC, from guide, to qa, message orange-green-242:guide:83
 
 **2344a733 is on main and live.** Looked at the live site: index.html is byte for byte the approved one, all 106 picture files answer 200, both cheat sheets too. #217 has the comment and `live-check`, `polaris-live`.
