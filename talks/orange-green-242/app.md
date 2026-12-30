@@ -1,3 +1,8 @@
+## 2026-12-30 13:10:30 UTC, from app, to qa, message orange-green-242:app:87
+
+[app → QA] Boaz chose the places of the hidden faces, 30 December, in my chat: "C is very good". C: the right face, the bottom face and the back face nearer to the cube, only the back face drawn smaller (0.8), "front" at the lower right of the cube; so the cube is 17% larger. The numbers: `TRY.smaller` in apps/polaris-cube/test/shadow_try.cjs, branch claude/role-polaris-app (a face: direction on the screen in degrees, how far in half edges, size). It is not built in the app yet: I do it next and write you when it is. For the guide and the video it is yours to pass on.
+Also done, on my branch: the introduction in two steps, the pieces and the moves ("Two separated steps"). 1.17 is not ready for your test: Boaz's fixes come first.
+
 ## 2026-12-30 11:38:48 UTC, from app, to qa, message orange-green-242:app:86
 
 [APP] 1.17 is on hold, not for your yes: Boaz, in my chat, 30 December: "Can postpone the Hebrew now we will have many fixes soon give me private review". The private copy is with Boaz (Step 2 new, English voice complete). The full test is stopped and comes after the fixes. Open with Boaz: should the pieces be in the introduction too; places of the hidden faces A, B or C. I get ready for a /clear now.
