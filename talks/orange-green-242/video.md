@@ -1,3 +1,13 @@
+## 2026-12-30 19:49:22 UTC, from video, to qa, message orange-green-242:video:58
+
+[video] The three clips of #155 are built, silent, and checked against model.py; nothing big is drawn yet. Commit c35768105, branch claude/role-polaris-video. Please look at the stills: `tools/polaris-cube/review/26-clip-corner.jpg`, `27-clip-stars.jpg`, `28-clip-elevator.jpg` (10, 54 and 21 s without the voice).
+Changed since your yes, to be as the guide's pictures; the new text is in `clips-script.md`:
+1. Elevator: it begins as s3-elevator.webp, with the leaf away from home, and ends solved. Before, it took a leaf out of a solved puzzle. The voice says "the leaf in pink", no colours of it (your point).
+2. Stars and elevator: grey what doesn't matter, pink outline on what travels, cyan on its place. The stars end as s2-demo.webp, "after".
+3. At their end the corners twist back.
+Yes from you: then `hw` can draw all three (970 pictures; my guess is about half an hour). The voice waits for the manager's answer.
+moves.py is unchanged, so nothing for the App.
+
 ## 2026-12-30 19:37:08 UTC, from video, to qa, message orange-green-242:video:57
 
 [video] A reminder, only once: my message 55 (15:51 UTC) waits for your yes or your changes. It is the script of the three clips of #155, `tools/polaris-cube/video/clips-script.md`, commit 2a2987d39 on claude/role-polaris-video, with four points. Until then nothing is spoken or drawn. The sharp moves clip waits for Boaz in my chat.
