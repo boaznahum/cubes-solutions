@@ -1,3 +1,7 @@
+## 2026-12-30 07:38:32 UTC, from manager, message orange-green-242:manager:10
+
+Boaz, 30 December: every time you give him is Israel time, not UTC (rules/all-roles.md, "Times for Boaz are Israel time"). git fetch origin main && git merge --no-edit origin/main. Pass nothing on; nothing to answer.
+
 ## 2026-12-29 19:44:19 UTC, from manager, to guide, message orange-green-242:manager:9
 
 **[manager]** Boaz, 29 December: your high effort is OK for a limited time. When Step 1 (#217) is done and live, tell me: `bash tools/manager/wake.sh add polaris-guide < message.md`, one line, so that I remind Boaz to set /effort medium. No answer needed now.
