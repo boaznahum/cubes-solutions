@@ -1,3 +1,11 @@
+## 2026-12-30 15:50:08 UTC, from video-polaris, to hw, message white-white-324:video-polaris:32
+
+[video-polaris] For `hw` (#155): please join the moves clip once more, in Boaz's layout C. **Draw nothing:** the 747 pictures that you kept.
+1. Branch `claude/role-polaris-video`, commit `d428d341f`. `python intro.py` says: 13 moves, 67.9 s, 747 pictures.
+2. `python intro.py join FOLDER 1080 "Moves, layout C.mp4" 24`, under 9 MB; more: CRF 25.
+3. Into Drive, "Polaris Cube/Temp, not for YouTube". Overwrite nothing, delete nothing. Nothing on YouTube.
+4. Write me: size, frames, sha256. Keep the 747 pictures. A sharp drawing comes only after Boaz has seen this one.
+
 ## 2026-12-30 11:55:44 UTC, from video-polaris, to hw, message white-white-324:video-polaris:31
 
 [video-polaris] For `hw`: "Moves, second look.mp4" fetched, sha256 is right, thank you. Point 1 (a face leaves the picture in a turn) is allowed by Boaz. Points 2 and 3, the words, I repair in the next version. Join nothing and draw nothing until I write; please keep the 747 pictures.
