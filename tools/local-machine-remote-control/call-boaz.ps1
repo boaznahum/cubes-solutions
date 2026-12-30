@@ -1,20 +1,18 @@
 # Calls Boaz on the computer's speakers when a local Claude session needs input: which session, and why.
 #
 #     "Boaz, Claude needs your help. Session video creation server. A question: Sound test"
-#     "Boaz, session video creation server is finished, and waits for you."
+# Only then: a session that has answered and waits says nothing (Boaz, 2026-12-30: "only when you need me").
 #
 # Claude Code runs it by itself, as a hook, so it never asks for permission. The hooks are in ~/.claude/settings.json
 # (all local sessions, every project); they run the copy of this file in ~/.claude/hooks/. After a change here, copy it there:
 #     Copy-Item call-boaz.ps1 $env:USERPROFILE\.claude\hooks\
 # Test (-Quiet: only writes the words, says nothing):
-#     '{"session_id":"test","hook_event_name":"Notification","notification_type":"idle_prompt","cwd":"D:\\x\\my-folder"}' |
+#     '{"session_id":"test","hook_event_name":"Notification","notification_type":"permission_prompt","cwd":"D:\\x\\my-folder"}' |
 #         powershell.exe -NoProfile -ExecutionPolicy Bypass -File call-boaz.ps1 -Quiet
 #
 # A question sends two events: the second one within 30 seconds is skipped. Two sessions never speak at the same time.
 # The last calls are in ~/.claude/hooks/call-boaz.log.
 #
-# Boaz said "don't call me" for one task: make an empty file ~/.claude/hooks/quiet-SESSION_ID. The next "is finished" call of that session is
-# skipped and the file is deleted; questions and permissions still call.
 param([switch]$Quiet)
 
 $home_ = Join-Path $env:USERPROFILE '.claude'
@@ -22,6 +20,7 @@ $log = Join-Path $home_ 'hooks\call-boaz.log'
 
 try { $in = [Console]::In.ReadToEnd() | ConvertFrom-Json } catch { $in = $null }
 $id = if ($in.session_id) { $in.session_id } else { 'unknown' }
+if ($in.notification_type -eq 'idle_prompt') { exit 0 }          # finished and waiting: not a reason to call
 
 # The session's name, as in /rename; without one (or not in Latin letters, which the voice can't read), its folder.
 $name = ''
@@ -34,7 +33,6 @@ $name = ($name -replace '[-_]+', ' ') -replace '\bhw\b', 'hardware'
 
 $help = "Boaz, Claude needs your help. Session $name."
 $words = switch ("$($in.notification_type)$($in.tool_name)") {
-    'idle_prompt'     { "Boaz, session $name is finished, and waits for you." }
     'AskUserQuestion' { "$help A question: $(@($in.tool_input.questions)[0].header)" }
     'ExitPlanMode'    { "$help A plan to approve." }
     'permission_prompt' {
@@ -44,9 +42,6 @@ $words = switch ("$($in.notification_type)$($in.tool_name)") {
     default           { $help }
 }
 if ($Quiet) { $words; exit 0 }
-
-$once = Join-Path $home_ "hooks\quiet-$id"
-if ($in.notification_type -eq 'idle_prompt' -and (Test-Path -LiteralPath $once)) { Remove-Item -LiteralPath $once; exit 0 }
 
 $one = New-Object System.Threading.Mutex($false, 'Local\call-boaz')
 try { $mine = $one.WaitOne(30000) } catch [System.Threading.AbandonedMutexException] { $mine = $true }
