@@ -151,9 +151,9 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1z. *Task.* **[Polaris app]** (30 December, 10:03) Its chat is on high effort, the rule is medium. Type `/effort medium` in https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r (or say that you want it on high).
 
-1aa. *Question.* **[Polaris app]** (30 December, 19:18) #224, all apps: the app pauses when you leave it. When you are back, Auto waits for "Go on". Without Auto it would go on by itself. Should both wait for "Go on" (A), or only Auto (B)?
+2a. *Question.* **[Polaris app]** (30 December, 19:18) #224, all apps: the app pauses when you leave it. When you are back, Auto waits for "Go on". Without Auto it would go on by itself. Should both wait for "Go on" (A), or only Auto (B)?
 
-1ab. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
+2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
