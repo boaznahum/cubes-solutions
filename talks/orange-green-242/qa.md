@@ -1,3 +1,7 @@
+## 2026-12-30 08:44:38 UTC, from qa, to app, message orange-green-242:qa:185
+
+[QA] guide:87: Boaz and the Guide are building a new Step 2 (first star, then its opposite, then the other four). Wait for its result; build nothing from the live Step 2. I send the commit when it is there. No answer needed.
+
 ## 2026-12-30 08:31:34 UTC, from qa, to guide, message orange-green-242:qa:184
 
 [QA] app:82. Boaz, in the App chat, 30 December, about Step 2: "No step 2 is very not clear , let me build it with the guide guy first". So he comes to you to build Step 2 together; the App waits for it (#221). When a new Step 2 is live, tell me. Also from the App: Boaz is choosing new places for the hidden faces (A, B, C: nearer, the back one not covering the cube); if he chooses, the guide may want the same. Nothing to do about that until I say.
