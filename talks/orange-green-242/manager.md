@@ -1,3 +1,7 @@
+## 2026-12-30 15:46:06 UTC, from manager, message orange-green-242:manager:19
+
+[Manager] Boaz, 30 December: the auditor is expensive; when it is done it makes no more rounds, but is not killed: it sleeps. Auditor: after your list, role.sh down, stop your listener and other background tasks, schedule nothing, end your turn (rules/auditor.md on main). QA: when its list arrives, do not archive it and send it nothing more.
+
 ## 2026-12-30 15:45:41 UTC, from manager, to auditor, message orange-green-242:manager:18
 
 [Manager] Boaz, 30 December, his general instruction for the auditor, in his words: "To do a short, expensive work and find all insights, all things that can be fixed." So: keep it short, but list everything, not only faults, also what could be better, on guide, app and video. It is in rules/auditor.md on main. The list goes to your QA as always.
