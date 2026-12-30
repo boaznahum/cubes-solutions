@@ -1,4 +1,4 @@
-Saved 2026-12-30 20:57 UTC, commit 039c44549
+Saved 2026-12-30 20:58 UTC, commit 039c44549
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -58,3 +58,5 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 
 **SIDE VERSION 5 is in his copy now** (30 December, about 23:00): only 5 turns; the wrong-order case at the very end, two links to compare (7 moves with f only, the default; 15 moves with 2 and 3, `&last=23`). He said "it's okay, I will get used to it", "the move is the same move always". All tests there green. Waits for his look.
 **His rule: commit after every small step, even every minute** (his tokens may end). Push too when a piece is done.
+
+**Saving, his last word:** commit AND push often, to the role branch and the side branch, never to main.
