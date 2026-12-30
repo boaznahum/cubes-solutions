@@ -588,12 +588,12 @@ def on_picture(im, v, front, top, yaw, pitch, zoom):
     return im.width / 2 + x * im.width * zoom, im.height / 2 - y * im.width * zoom
 
 
-def under_front(im, front, top, yaw, pitch, zoom, words=28):
-    """Writes "front" beside the cube, below its front side (FRONT), in mid grey. words: the height of the letters. On a phone 320
+def under_front(im, front, top, yaw, pitch, zoom, words=28, at=None):
+    """Writes "front" beside the cube, below its front side (FRONT, or `at`), in mid grey. words: the height of the letters. On a phone 320
     wide a picture is 288 wide, and its words must be 11 there: words = 11 / 288 of the whole picture's width."""
     from PIL import ImageDraw
     unit = im.width * zoom
-    ImageDraw.Draw(im).text((im.width / 2 + FRONT[0] * unit, im.height / 2 - FRONT[1] * unit), "front", fill=(140, 139, 134, 255), font=bold(words), anchor="mm")
+    ImageDraw.Draw(im).text((im.width / 2 + (at or FRONT)[0] * unit, im.height / 2 - (at or FRONT)[1] * unit), "front", fill=(140, 139, 134, 255), font=bold(words), anchor="mm")
     return im
 
 
@@ -805,9 +805,10 @@ def side_by_side(cells, out, gap=50):
     print("wrote", out, sheet.size)
 
 
-OUTER = {"right": 2.65, "bottom": 2.4}                   # a shadow face further out: the arrow of a move stands before it
+OUTER = {"right": 2.65, "back": 2.7, "bottom": 2.4}                   # a shadow face further out: the arrow of a move stands before it
 HIDDEN_OF = {"R": ("right",), "L": (), "l": (), "B": ("back", "right"), "d": ("right", "bottom"), "y": ("back", "right")}
-BEFORE = {"R": ("right",), "d": ("right", "bottom")}      # ... and which ones
+BEFORE = {"R": ("right",), "d": ("right", "bottom"), "y": ("back",)}      # ... and which ones
+FRONT_D = (0.5, -1.58)                                                # the word "front" where the arrow of d stands at its place
 
 
 def far_for(letters):
@@ -823,11 +824,12 @@ def arrow_of(m):
 def now(state, m=None, hidden=(), numbers=(), marks=(), words=62, far=None, **kw):
     """The puzzle as the reader holds it now, with the arrow of the next move `m`; not cropped. numbers: [(corner place, text)], also on
     the shadow faces; marks: only on the puzzle, [(corner place, text)] or with how far out from the middle it stands (0.98)."""
-    im = under_front(clear_render(state, size=SIZE, axes=[arrow_of(m)] if m else (), **MOVE_VIEW, **kw), words=words, **MOVE_VIEW)
+    far = far or (far_for([m]) if m else {})
+    im = under_front(clear_render(state, size=SIZE, axes=[arrow_of(m)] if m else (), **MOVE_VIEW, **kw), words=words, at=FRONT_D if "bottom" in far else None, **MOVE_VIEW)
     for c, text, *out in (*numbers, *marks):
         if c != "DRB":                                                     # the one corner that can't be seen
             on_corner(im, c, text, 74 if len(text) < 3 else 48, out=(out or [0.98])[0], view=MOVE_VIEW)
-    return shadows(im, state, hidden, MOVE_VIEW, words, numbers=numbers, far=far or (far_for([m]) if m else None), **kw)
+    return shadows(im, state, hidden, MOVE_VIEW, words, numbers=numbers, far=far, **kw)
 
 
 def cut(ims):
