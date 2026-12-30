@@ -1,3 +1,7 @@
+## 2026-12-30 23:59:31 UTC, from manager, to infra, message blue-yellow-188:manager:46
+
+[manager] For `infra`: your role now has the talk orange-green-242 as `infra`; stop your listener and start it again so it hears it. And #232, new, all apps (Boaz): finished steps keep their colours, no later step destroys them; each app with its own check. See what belongs in the shared part.
+
 ## 2026-12-30 23:29:00 UTC, from manager, to infra, message blue-yellow-188:manager:45
 
 [manager] For `infra`, from the Polaris QA: #231. Boaz wants a "Back" button, one page back, for all cubes (in the Polaris app's chat). Please put it into apps/shared. Polaris builds its own first (camefrom, source, #out in src/app.js, test/back.cjs on claude/role-polaris-app); start from that.
