@@ -116,8 +116,9 @@ show() {    # ID: all that a session of this role must know
     auditor) read="$read rules/auditor.md" ;;
   esac
   echo "- Read these rules, and no others unless your work needs them: $read."
-  local e=medium; case $job in qa|manager|watcher) m=Sonnet ;; auditor) m=Fable e=high ;; *) m=Opus ;; esac
-  echo "- FIRST check your model and effort (get_session): $m, $e. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
+  local e=medium; case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
+  if [ "$job" = auditor ]; then echo "- Your model and effort are what Boaz chose for this start: change nothing."
+  else echo "- FIRST check your model and effort (get_session): $m, $e. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."; fi
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
   [ "$job" = manager ] || echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
   case $job in
