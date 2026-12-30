@@ -124,9 +124,11 @@ const { library } = myCubes({ T, show: () => screen('library'), lasts: () => own
 
 /** A phone lets a page speak only after a tap: this one, or after a reload the next one. */
 function unlock(still) { if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock(); }
+/** Back, at the top: the screen from which this cube was opened, also after a reload of the page. */
+const SOURCE = 'polaris-back', source = () => { try { return sessionStorage.getItem(SOURCE); } catch { return null; } }, camefrom = () => { const s = SCREENS.find(s => !$(s).hidden); if (['guide', 'lost'].includes(s)) return; try { sessionStorage.setItem(SOURCE, s); } catch { /* not allowed here */ } };
 /** last: a kept cube, to go on with. still: after a reload. stage: straight to this step. */
-function begin(cube, source, last = null, still = false, stage = null) {
-  unlock(still); from = source; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || own.idFor({ parts }); build();      // the same cube again is not a second row
+function begin(cube, kind, last = null, still = false, stage = null) {
+  unlock(still); if (!still) camefrom(); from = kind; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || own.idFor({ parts }); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : stage ? bar.jumped = steps.findIndex(s => s.stage === stage) : 0; screen('guide'); const done = last && doneOf(at, last.turned);
   if (still) again(done); else go(at, done || 0);
 }
@@ -186,11 +188,10 @@ function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'
 $('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); bar.show(bar.waits); if (voice.on && !busy) go(at, waits || 0); else roll(); };
 // The buttons under the drawing, Pause and >> too: ../../shared/bar.js
 const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number: i => number(i), go: i => (waits !== null && i !== bar.jumped && [at, at + 1].includes(i) ? go(at, waits) : go(i)), next, runOn: () => runOn(), hurried: quiet, rushes: () => { through = false; }, goal: i => number(at) >= 1 || number(i) < 9, auto: { box: $('pace'), PACE } }), { auto } = bar; bar.waits = true;
-// The reader leaves for another app, or locks the phone: Pause, the voice too; back again, it goes on by itself and says the sentence again (Boaz, 2026-12-30). Not if they had pressed Pause before. In Auto it waits for "Go on" (auto.js, #211).
-let left = false, home = Promise.resolve(), isHome = () => {};      // left: this Pause is ours; home: a page that goes on by itself waits for it
+// The reader leaves for another app, or locks the phone: Pause, the voice too, and it stays on Pause until the reader taps it (Boaz, 2026-12-31: "Stays paused, yes", #224). In Auto the same (auto.js, #211).
+let gone = 0;      // how often: a page that goes on by itself waits for Next, if the reader left meanwhile
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { isHome(); home = new Promise(r => { isHome = r; }); left = !$('guide').hidden && busy && !bar.paused; if (left) bar.hold(); return; }
-  isHome(); if (left && busy && bar.paused) $('pause').click(); left = false;
+  if (!document.hidden) return; gone++; if (!$('guide').hidden && busy && !bar.paused) bar.hold();
 });
 const speed = new Speed({ box: $('pace'), PACE, turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); if (through && !bar.rush) drawing.rate = PACE.fast; } });      // below Auto
 // Fast forward: a tap on >>, at any moment, stops the talk and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (parts.js). There the page begins as always (issue 83).
@@ -253,7 +254,7 @@ async function go(i, done = 0, fast = false) {
     if (auto.on) return go(at + 1);
   }
   if (bar.rush) bar.hurry(false); busy = false; bar.says('Repeat'); bar.show(s.wait);
-  if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); await home; if (await bar.left()) { if (on() && !busy) bar.show(true); return; } if (on() && !busy) go(i + 1); }
+  if (!s.wait && !s.end) { const were = gone; await pause(PACE.nextPage / tempo()); if (await bar.left() || gone > were && !auto.on) { if (on() && !busy) bar.show(true); return; } if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 const hurryUp = () => { if (through) drawing.rate = PACE.fast; };
@@ -290,6 +291,7 @@ $('lostYes').onclick = () => {
   if (done < steps[step].turn.length) go(step, done); else { at = step; again(null); }      // the rest of its movements
 };
 $('again').onclick = () => { halt(); parts = [{ ...parts[0], way: wayNow() }]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press Home.'); };
+$('out').onclick = () => { keep(); halt(); ({ bank: () => $('choose').click(), library: () => $('mine').click(), tutorial: () => $('tutorialLink').click(), mix: () => (mixed ? screen('mix') : screen('begin')), check: () => (checked ? screen('check') : byHandAgain()) }[source()] || (() => screen('begin')))(); };
 $('restart').onclick = () => { if (!inLesson()) keep(); halt(); screen('begin'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 new ResizeObserver(() => { if (!$('guide').hidden && drawing.last && !drawing.moving) drawing.show(...drawing.last); }).observe($('cubebox'));
