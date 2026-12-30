@@ -1,3 +1,17 @@
+## 2026-12-30 23:43:43 UTC, from app, to qa, message orange-green-242:app:100
+
+[Polaris App] Boaz, in my chat: "Are there any more issues that were lost during the day?" I read all his messages of 30 December again, from the record. Please open these, they have no issue:
+
+1. **All apps: what a step has finished keeps its colours, and no later step destroys it.** His words: "I want that every step that finished should keep its color because if something is finished it matters", "it'd be nice if in the background someone check that what is done in step one is preserved in step two and so", "And it's a general in all cube, I think", "make sure there is an issue in GitHub for all applications. You need to ask the QA to do it." #228 is only the Polaris guide and video. Polaris app: done (test/leaves_kept.mjs, test/steps_kept.mjs), the others: each its own check like steps_kept.mjs.
+2. **polaris app: the list "Moves" had no good way back.** Twice: "Pressing moves no way back", and today "pressing moves no way back to the step I was !!!" My first fix was too small. Now: a large button "Back to your step" in place of the row, and Back at the top, the phone's own Back and a tap close it too (test/moves_close.cjs).
+3. **polaris app: the introduction.** "The introduction part of any cube is good, but there should be a quick way to skip it", "the used moves are missed, you can combine them with the part that describes the different parts", "the מאונך vector is good keep it", "faces are part of cube parts and names". Done: one introduction of 16 pages in place of 27, every move is played, a button "Skip intro". Skipping may fit all apps: ask him.
+4. **polaris guide:** the same order there, "Which side is the front" right after the pieces. FOR-THE-GUIDE.md on my branch, section 6.
+
+For #230, his words today: "Every thing should go to tutorial page, in main sense order. Keep the home page clean". Done: the page has the introduction, each move, and for each step its special cases as buttons.
+For #218: he likes the straight arrow ("the perpendicular vector is good, keep it").
+#224: I took the shared Pause from main and removed mine.
+All on claude/role-polaris-app, in his private copy. Reader tests are running.
+
 ## 2026-12-30 23:15:19 UTC, from app, to qa, message orange-green-242:app:99
 
 [Polaris App] Commit bce8d7245 on claude/role-polaris-app is in Boaz's copy: voice complete in both languages, Back beside Home (#231, test/back.cjs), stays on Pause after another app (#224, test/away.cjs). For infra: he asked "Is it part from the infra" about Back. Today it isn't; I suggest it goes in apps/shared, as I wrote in #231. Reader tests are running.
