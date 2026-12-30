@@ -49,10 +49,11 @@ void main() {
   vec4 falls = max(vec4(dot(L0, n), dot(L1, n), dot(L2, n), dot(L3, n)), 0.);
   vec3 come = vec3(dot(falls * part, power)) + SKY * open;
   if (!gl_FrontFacing) { part = vec4(1.); open = 1.; }      // the inside of a piece is only seen through the finest crack between its triangles: no dark dots
-  vec3 back = reflect(-eye, n), shine = SKY * open; float lobe = 0.; float edge = .04 + .2 * pow(1. - max(dot(n, eye), 0.), 5.);      // half rough plastic: a weak, wide gloss
-  for (int k = 0; k < 3; k++) { vec3 l = lamp[k]; float d = dot(back, l), t = (${FAR}. - dot(P, l)) / max(d, 1e-3); vec3 hit = abs(P + back * t - l * ${FAR}.); float o = max(hit.x, max(hit.y, hit.z)); float c = step(1e-3, d) / (1. + pow(o / 5.4, 1.23)); shine += c * power[k] * part[k]; lobe += c; }
+  float nv = max(dot(n, eye), 0.), low = pow(1. - nv, 5.), edge = .04 + /*edge*/0.504 * low;
+  vec3 back = reflect(-eye, n), shine = SKY * open, clear = SKY * open; float lobe = 0.;      // two glosses, as in the guide's model: a soft one of the plastic, and a thin clear coat that mirrors the lamps
+  for (int k = 0; k < 4; k++) { vec3 l = lamp[k]; float d = dot(back, l), t = (${FAR}. - dot(P, l)) / max(d, 1e-3); vec3 hit = abs(P + back * t - l * ${FAR}.); float o = max(hit.x, max(hit.y, hit.z)); float c = step(1e-3, d) / (1. + pow(o / /*wide*/3.4, /*fall*/2.96)); shine += c * power[k] * part[k]; lobe += c; clear += step(1e-3, d) * (1. - smoothstep(3.4, 4.6, o)) * power[k] * part[k]; }
   shine /= max(1., lobe * 1.6);
-  vec3 c = colour * (.98 + .11 * max(dot(n, eye), 0.)) * (come + colour * dot(falls, power) * (1. - open) * .35) + shine * edge;      // how much falls back for each way of looking, and the gloss: fitted to Blender's pictures (test/look.cjs). The last part: light that comes from the coloured walls beside it
+  vec3 c = colour * (/*far*/0.93 + /*near*/0.102 * nv) * (come + colour * dot(falls, power) * (1. - open) * /*fill*/0.423) + shine * edge + clear * /*coat*/0.405 * (.04 + .96 * low);      // how much falls back for each way of looking, and the glosses: fitted to Blender's pictures (test/shine_fit.cjs). The last part of the first: light that comes from the coloured walls beside it
   c = clamp(c, 0., 1.);
   result = vec4(mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)), 1.) * alpha; }`];
 

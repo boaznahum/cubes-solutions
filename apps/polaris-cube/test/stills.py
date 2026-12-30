@@ -7,7 +7,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "build"))
 import from_guide as G  # noqa: E402
 
-SHOTS = {"solved": (0, None, {}), "open": (60, None, {}), "turn": (60, ("URF", 60), {}), "left": (0, None, {"yaw": 28, "pitch": 24}),
+D = {"yaw": -25, "pitch": 22}                                    # the app's view
+SHOTS = {"solved": (0, None, D), "open": (60, None, D), "turn": (60, ("URF", 60), D), "left": (0, None, {"yaw": 28, "pitch": 24}),
          "below": (0, None, {"yaw": -28, "pitch": -24})}      # twist of all corners, a half turned (corner, degrees), the camera
 
 if __name__ == "__main__":

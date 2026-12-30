@@ -27,9 +27,8 @@ SEQUENCES = {"stars": "Star algorithm", "elevator": "Elevator"}      # the clips
 # The sentences that the app says in the guide's own words: name: (part of the page, how the sentence begins). A sentence that isn't there any more is an error.
 SENTENCES = {
     "nothing": ("corners", "In the cube shape nothing"), "half": ("corners", "First twist every corner"), "can": ("corners", "Now the puzzle can turn"),
-    "goal": ("corners", "Goal: all 8 corners"), "common": ("corners", "A corner may still be twisted"),
-    "right": ("corners", "Right is the top"), "goes": ("corners", "The corner you just did goes"),
-    "look": ("corners", "Look straight at the corner"), "round": ("corners", "Start at its white"), "four": ("corners", "When the 4 white corners"),
+    "goal": ("corners", "Goal of this step: all 8 corners"), "goes": ("corners", "The corner you just did is now"),
+    "beside": ("corners", "The place beside it, Down"), "four": ("corners", "The other 4 corners are in"),
     # the lessons (src/lesson.js): the puzzle and how it moves
     "face": ("check", "Look at one face while"), "parts": ("check", "It should have 13 parts: 1 star"), "parts4": ("check", "4 corner pieces"), "parts8": ("check", "8 leaves, the small"),
     "corner": ("turns", "Corner: one of"), "corner3": ("turns", "It shows three"), "star": ("turns", "Star: the piece"), "star6": ("turns", "There are 6"), "leafIs": ("turns", "Leaf: one of"), "leaf3": ("turns", "Each corner has 3 leaves"), "leaf2": ("turns", "A leaf shows two"),
@@ -39,8 +38,8 @@ SENTENCES = {
     "twist": ("turns", "In the turning position a corner also"), "twistIs": ("turns", "That is a twist"), "twistCut": ("turns", "The cut is only"), "nextGap": ("turns", "Each leaf goes to the gap of the next star. 3 clicks"), "story": ("story", "First the corners, then"),
     # Step 2: on a solved cube, and the wrong corner
     "demoHold": ("stars", "Hold the solved cube with"), "demoOpen": ("stars", "Twist all 8 corners"), "demoClose": ("stars", "Twist the corners back"), "demoThree": ("stars", "Three stars moved round"), "demoLeaves": ("stars", "Some leaves changed place"), "demoBack": ("stars", "To put the stars back"),
-    "placesNot": ("stars", "Left and Right are places"), "placesAre": ("stars", "They are always the two corners"), "placesLook": ("stars", "The piece sitting there"), "ddUu": ("stars", "Down, down, up, up. Each corner"), "firstUp": ("stars", "The one that went down first"),
-    "after4": ("stars", "Check after each four moves. The front"), "after4sides": ("stars", "So have the left"), "after4corners": ("stars", "All 8 corners are back"), "after4top": ("stars", "The four top ones"), "slips": ("stars", "Two slips do no"), "slipLeft": ("stars", "Starting with Left"), "slipUndo": ("stars", "Undoing in the wrong"),
+    "placesNot": ("stars", "L and R are places"), "placesAre": ("stars", "They are always the two corners"), "placesLook": ("stars", "The piece sitting there"), "ddUu": ("stars", "Down, down, up, up. R' and L bring"), "firstUp": ("stars", "The corner that you turned first"),
+    "after4": ("stars", "Check after each four moves. The front"), "after4sides": ("stars", "So have the left"), "after4corners": ("stars", "All 8 corners are back"), "after4top": ("stars", "The four top ones"), "slips": ("stars", "Two slips do no"), "slipLeft": ("stars", "Starting with L ("), "slipUndo": ("stars", "Undoing in the wrong"),
 }
 STEPS = {"check": "turns", "turns": "story", "story": "corners", "corners": "stars", "stars": "leaves", "leaves": "sources"}      # the parts of the guide, and the one after each
 
@@ -136,8 +135,15 @@ def stamp():
 def shape():
     """One star, one corner and one leaf as real3d.py builds them, with their round edges and all that goes with them (their
     children: the skirts below the stars, the thin plates in the hairlines), and how big the dark ball inside is."""
-    import bpy
+    import bpy  # noqa: I001   (first: bmesh comes with it)
+    import bmesh
     made = P.build()
+    for o in [made[q] for q in FIRST.values()]:                 # points that lie on each other: the rounding of the lips breaks on them (points that are no numbers)
+        b = bmesh.new()
+        b.from_mesh(o.data)
+        bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)
+        b.to_mesh(o.data)
+        b.free()
     graph = bpy.context.evaluated_depsgraph_get()
     ball = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.parent and o not in made.values()]
     assert len(ball) == 1, ball                                 # nothing else in the picture that the app doesn't know
