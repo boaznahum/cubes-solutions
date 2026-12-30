@@ -1,3 +1,7 @@
+## 2026-12-30 15:47:59 UTC, from manager, to qa, message orange-green-242:manager:21
+
+[Manager] New bug from Boaz, #223 (polaris app: after switching from Chrome to another app and back, the page sometimes reloads, and the step in the middle is lost). Boaz is not sure it is only Polaris. You: check it on the Polaris app, give the app the fix, and say in the issue "Other cubes: ..." (look at the other apps' code too, it may be shared). More than one app: rename it "All apps: ..." with a line for each (rules/issues.md) and tell me.
+
 ## 2026-12-30 15:47:21 UTC, from manager, to qa, message orange-green-242:manager:20
 
 [Manager] Boaz, 30 December, to "Should the Polaris video use layout C too?": "Yes, of course". So the video takes C. The video session may go on (its trial first, as it said, then the sharp drawing). Still open with Boaz: whether the three clips of #155 are made again with the new move names and position.
