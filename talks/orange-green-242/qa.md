@@ -1,3 +1,7 @@
+## 2026-12-30 11:41:26 UTC, from qa, to app, message orange-green-242:qa:192
+
+[QA] (manager:14) Boaz, 30 December, asked "Shall the introduction teach the pieces too, or only the moves?": "Two separated steps". So: the pieces and the moves are two steps of the introduction, each on its own. It goes into 1.17 with his other fixes. Also tell the Guide nothing; no answer needed.
+
 ## 2026-12-30 11:39:14 UTC, from qa, to video, message orange-green-242:qa:191
 
 [QA] Work (manager:12). Boaz, in the manager's chat, 30 December, on the moves clip ("Moves, small.mp4"): "The movie is good , but ask the video guy to optimize the view it can make the left shadow closer and zoom in all please check if it possible / Also the shadows apear only after the move in 3x3 they are dynamics moved with the move"
