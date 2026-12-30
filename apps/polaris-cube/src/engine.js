@@ -23,6 +23,23 @@ const until = (c, from, to) => [0, 1, 2].find(n => after(c, from, n) === to);
 const diagonal = (a, b) => [...a].filter(f => b.includes(f)).length === 1;
 const FOUR = [{ turn: "URF'", say: 'Right down' }, { turn: 'ULF', say: 'Left down' }, { turn: 'URF', say: 'Right up' }, { turn: "ULF'", say: 'Left up' }];      // Step 2, "The algorithm"
 
+/** Step 2 as Boaz planned it (30 December 2026, #221): the first star, its opposite, then the other four. NOT USED YET: the pages follow when the guide has its words; then next('stars') is this. The guide's pattern: tools/polaris-cube/step2_story_try.py; the test: test/stars.mjs.
+ *  "The star moves once": R' L R L' y2, twice: back -> top -> front -> back; left, right and bottom are the three safe places.
+ *  home: {the face where a star is now: the face where it belongs}. mine: {first: the face of the first star}, or nothing: then a star in place is taken. The answer: case, star (the one that goes home, if the reader can see it), home, first, safe (the stars that must stay), acts. */
+export function starsStep(home, mine = null) {
+  const right = f => home[f] === f, at = f => FACES.find(x => home[x] === f), once = [...FOUR, { hold: 'UB', say: 'half round' }]; if (FACES.every(right)) return { do: 'done' };
+  const go = (name, want, more, ok = () => true) => { const h = HOLDS.find(h => Object.entries(want).every(([to, now]) => h.to[now] === to) && ok(f => FACES.find(x => h.to[x] === f))); return h && { do: 'case', case: name, far: h.far, acts: [...hold(h), ...once, ...once], ...more }; }, nearest = l => l.filter(Boolean).reduce((a, b) => (b.far < a.far ? b : a));
+  // the first star: "one that is in place"; the best is one whose opposite is in place too
+  const first = mine && right(mine.first) ? mine.first : FACES.find(f => right(f) && right(OPP[f])) || FACES.find(right), white = mine?.white;
+  if (!first) { const star = at(white), about = { star, home: white, first: null, safe: [] }; return star === OPP[white] ? go('first-opposite', { F: star, B: white }, about) : go('first', { B: star, U: white }, about); }      // none: "bring white home"
+  const other = OPP[first], about = { first, mine: { first } };
+  if (!right(other)) return go('second', { D: first, B: at(other) }, { ...about, star: at(other), home: other, safe: [first] });      // "hold the first one at the bottom, the opposite star at the back; its home is then on top"
+  const four = FACES.filter(f => f !== first && f !== other), there = four.filter(right), sides = now => [now('L'), now('R')].every(f => f === first || f === other);
+  if (there.length === 1) return go('last', { D: there[0] }, { ...about, safe: [first, other, there[0]] }, now => sides(now) && home[now('B')] === now('U'));      // "one: hold it at the bottom; the star at the back must belong on top, else turn half way round"
+  if (!there.length) return nearest(four.map(f => go('none', { B: f }, { ...about, safe: [first, other] }, sides)));      // "none: the star moves once in any such hold, then exactly one is in place"
+  return { do: 'none', ...about };      // "never two or three"
+}
+
 export function next(step, see, mine = null) {
   const piece = c => set([...c].map(f => see[`${c}.${f}`])), none = more => ({ do: 'none', ...more }), play = (name, acts, more) => ({ do: 'case', case: name, acts, ...more });
   /** The one colour that all 4 corners of a face have: "A star's face is the one whose 4 corners all have its colour". */
