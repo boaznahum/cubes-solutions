@@ -7,10 +7,10 @@ import { look } from './see.js';
 import { OPEN } from './way.js';
 import { kept, quiet } from '../../shared/drawing.js';
 import { T } from './words.js';
-const LETTER = { URF: 'R', ULF: 'L', ULB: 'T', URB: 'B', dlf: 'f', urf: 'r', ulf: 'l' };
+const LETTER = { URF: 'R', ULF: 'L', ULB: 'T', dlf: 'f', urf: 'r' };
 /** The letter of a movement: "R'"; null: it has none (the whole puzzle, or a corner that the method doesn't use). */
 export const short = m => { const c = String(m.what).replace("'", ''); return LETTER[c] ? LETTER[c] + (String(m.what).endsWith("'") ? "'" : '') : null; };
-export const NAMED = ['URF', "URF'", 'ULF', "ULF'", 'ULB', "ULB'", 'dlf', "dlf'", 'urf', "urf'", 'URB', "URB'", 'ulf', "ulf'"].map(what => ({ kind: what[0] === what[0].toUpperCase() ? 'turn' : 'twist', what }));
+export const NAMED = ['URF', "URF'", 'ULF', "ULF'", 'ULB', "ULB'", 'dlf', "dlf'", 'urf', "urf'"].map(what => ({ kind: what[0] === what[0].toUpperCase() ? 'turn' : 'twist', what }));
 
 /** Moves as small cubes: what goes round has its colours, the rest is pale, and an arrow shows the way. cube: with its corners twisted half a click. which: these moves; none: each letter once. */
 export function chart(box, cube, words, eye, which = null) {

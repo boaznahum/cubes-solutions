@@ -62,9 +62,9 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
     round++;
     if (taught) ;      // the introduction said it
     else if (slow) {
-      const label = (place, l) => ({ place, label: l }), four = [label('ULF', '1 Left'), label('URF', '2 Right'), label('DLF', '3 Front'), label('ULB', '5 Top'), label('URB', '6 Back')], star = { piece: pieceAt(cube, 'F'), colour: 'orange' };
+      const label = (place, l) => ({ place, label: l }), four = [label('ULF', '1 Left'), label('URF', '2 Right'), label('DLF', '3 Front'), label('ULB', '5 Top')], star = { piece: pieceAt(cube, 'F'), colour: 'orange' };
       step({ title: 'Which side is the front?', acts: [SAY.star1, { say: SAY.star2, marks: [star], rest: true }], marks: [star] });
-      step({ title: 'Five corners have a name', acts: [N.four, ...'LRFTB'.split('').map((k, i) => ({ say: N.where[k], marks: four.slice(0, i + 1) })), N.place], marks: four });
+      step({ title: 'Four corners have a name', acts: [N.four, ...'LRFT'.split('').map((k, i) => ({ say: N.where[k], marks: four.slice(0, i + 1) })), N.place], marks: four });
       step({ title: 'The names of the moves', acts: [N.letter, N.clock, N.prime], chart: ['URF', "URF'"] });
       step({ title: 'Capital or small letter', acts: [N.arrow, N.capital, N.small, N.pale], chart: ['URF', 'urf'] });
     } else step({ title: 'The names of the moves', acts: [N.letter, N.clock, N.prime, N.capital, N.small], chart: true });
@@ -141,7 +141,7 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
   // ---- Step 3: one answer of the engine: a leaf from an opposite corner, a leaf at its own corner in the wrong place, or the last three leaves of a corner
   function leaves(hit) {
     // SIDE VERSION: the target is Front, the source is Right, only the half round Top turns; the engine's answers: store, away, round
-    const A = SAY.leaf, L = { store: A.store3, fill: A.fill, away: A.away, round: A.round }[hit.case], see = look(cube), was = rightLeaves(see).length, moves = hit.acts.map(a => ({ ...a, m: act(a) })), hold = moves.find(a => a.hold)?.m, turns = moves.filter(a => !a.hold), round3 = hit.case === 'round', R3 = A.round3[hit.at2 ? 2 : 1], away = hit.case === 'away', fill = hit.case === 'fill';
+    const A = SAY.leaf, L = { store: A.store3, fill: A.fill, away: A.away, round: A.round }[hit.case], see = look(cube), was = rightLeaves(see).length, moves = hit.acts.map(a => ({ ...a, m: act(a) })), hold = moves.find(a => a.hold)?.m, turns = moves.filter(a => !a.hold), round3 = hit.case === 'round', R3 = A.round3, away = hit.case === 'away', fill = hit.case === 'fill';
     const by = l => [...l].sort((a, b) => 'WYBGRO'.indexOf(a) - 'WYBGRO'.indexOf(b)), at = (place, colour) => ({ piece: pieceAt(cube, place), colour }), target = { place: hit.corner, colour: 'cyan' }, spot = place => ({ place, colour: 'cyan' });
     const [off, to] = round3 ? [] : away ? [`${hit.corner}:${hit.place}`, `${hit.source}:${hit.leaf}`] : [`${hit.source}:${hit.leaf}`, fill ? `${hit.store}:${hit.to}` : `${hit.corner}:${hit.place}`], mine = round3 ? [...hit.corner].map(f => at(`${hit.corner}:${f}`, 'orange')) : [at(off, 'orange')], room = round3 ? [] : [at(to, 'cyan')], seen = [...room, ...mine];
     const names = by([...hit.corner].map(f => see[`${hit.corner}.${f}`])), two = round3 ? null : by([...see[off]]); round++; count = was; const nth = (runs[hit.case] = (runs[hit.case] || 0) + 1), long = slow && nth === 1;      // the reasons: only for the beginner's first one of each kind
