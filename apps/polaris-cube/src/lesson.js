@@ -42,14 +42,14 @@ export function lesson(name) {
   }
   /** Every move of the guide, on the solved cube, each on a page of its own: before and after (#217). id: the name of the page in a link (link.js); fresh: this page begins with the solved cube again. */
   function moves() {
-    const SHOWS = { R: ['R'], L: [], B: ['B'], l: [], t: ['B', 'R'], u: ['B', 'D'], y: ['B', 'R'] };      // the hidden faces that matter for a move, as in the guide's figures.py (HIDDEN_OF)
-    const OUT = { R: 'R' };      // those that stand further out: the arrow is before them
-    const N = SAY.names, label = (place, l) => ({ place, label: l }), four4 = [label('URF', 'Right'), label('ULF', 'Left'), label('ULB', 'Back'), label('URB', 'Top'), label('DLB', 'Under')], open = move(cube, OPEN).next;
+    const SHOWS = { R: ['R'], L: [], D: ['R', 'D'], B: ['B', 'R'], r: ['R'], f: ['D'], t: ['B'], y: ['B', 'R'] };      // the hidden faces that matter for a move, as in the guide's figures.py (HIDDEN_OF)
+    const OUT = { R: 'R', r: 'R' };      // those that stand further out: the arrow is before them
+    const N = SAY.names, label = (place, l) => ({ place, label: l }), four4 = [label('ULF', '1 Left'), label('URF', '2 Right'), label('DLF', '3 Front'), label('DRF', '4 Down'), label('ULB', '5 Top'), label('URB', '6 Back')], open = move(cube, OPEN).next;
     page('Which side is the front?', [SAY.front, SAY.small], { id: 'front' });
     const star = { piece: 'star:F', colour: 'orange' }; page('The turning position', [{ move: OPEN, say: N.half }, SAY.star1, { say: SAY.star2, marks: [star], rest: true }], { id: 'star' });
-    page('Five corners have a name', [N.four, ...'RLBTU'.split('').map((k, i) => ({ say: N.where[k], marks: four4.slice(0, i + 1) })), N.place], { id: 'corners', shows: [] });
+    page('Six corners have a name', [N.four, ...'LRFDTB'.split('').map((k, i) => ({ say: N.where[k], marks: four4.slice(0, i + 1) })), N.place], { id: 'corners', shows: [] });
     page('The names of the moves', [N.letter, N.clock, N.prime], { id: 'clock', chart: ['URF', "URF'"] });
-    page('Capital or small letter', [N.arrow, N.capital, N.small, N.pale], { id: 'letters', chart: ['ULF', 'ulf'] });
+    page('Capital or small letter', [N.arrow, N.capital, N.small, N.pale], { id: 'letters', chart: ['URF', 'urf'] });
     const one = (title, m, part, say) => { cube = open; const goes = new Set(move(open, m).moving); page(title, [{ move: m, say }], { id: title.replace("'", 'p'), sequence: [title], arrows: true, part, fresh: true, was: { cube: open, move: m }, shows: SHOWS[title[0]], out: OUT[title[0]], stays: m.kind === 'hold' ? undefined : q => !goes.has(q) }); };
     for (const m of NAMED) one(short(m), m, m.kind === 'turn' ? 'A turn: half the puzzle' : 'A twist: one corner', N.move[m.what]);
     one('y', act({ hold: 'UR' }), 'The whole puzzle', SAY.left); one('y2', HALF, 'The whole puzzle', N.y2);
