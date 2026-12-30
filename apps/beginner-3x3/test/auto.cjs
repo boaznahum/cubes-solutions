@@ -93,7 +93,8 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
     await hide(true); await p.waitForTimeout(200); const was = await see(p); ok(was.pause === 'Go on' && was.text, 'it is on Pause'); await hide(false); await p.waitForTimeout(4000); const s = await see(p); ok(s.pause === 'Go on' && s.at === was.at && s.text === was.text, 'the phone is open again: it waits for "Go on"'); await p.click('#pause'); await p.waitForTimeout(150); ok((await see(p)).pause === 'Pause', '"Go on": it goes on');
     // between two pages, where a page goes on by itself
     const q = await start({ times: { ...QUICK, nextPage: 2000 } }), hideq = is => q.evaluate(is => { Object.defineProperty(document, 'hidden', { configurable: true, value: is }); document.dispatchEvent(new Event('visibilitychange')); }, is), state = () => see(q); let n = -1;
-    for (let k = 0; k < 400 && n < 0; k++) { const s = await state(); if (s.pause === 'Repeat' && !s.blinks) n = s.at; else { if (s.blinks) await q.click('#next'); await q.waitForTimeout(50); } } if (n < 0) return ok(false, 'no page that goes on by itself');
+    for (const from = performance.now(); performance.now() - from < 150000 && n < 0;) {      // in the Polaris it is page 22
+       const s = await state(); if (s.pause === 'Repeat' && !s.blinks) n = s.at; else { if (s.blinks) await q.click('#next'); await q.waitForTimeout(50); } } if (n < 0) return ok(false, 'no page that goes on by itself');
     await hideq(true); await q.waitForTimeout(3000); await hideq(false); await q.waitForTimeout(500); const e = await state(); ok(e.at === n && e.blinks, `left between two pages: page ${n} stays, and Next is asked for`); await q.click('#next'); ok(await page(q, n + 1, 3000), 'Next goes on'); ok(!p.errors.length && !q.errors.length, `no errors ${p.errors}${q.errors}`);
   });
   // what ends it
