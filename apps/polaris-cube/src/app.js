@@ -192,7 +192,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { isHome(); home = new Promise(r => { isHome = r; }); left = !$('guide').hidden && busy && !bar.paused; if (left) bar.hold(); return; }
   isHome(); if (left && busy && bar.paused) $('pause').click(); left = false;
 });
-const speed = new Speed({ box: $('pace'), turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); if (through && !bar.rush) drawing.rate = PACE.fast; } });      // below Auto
+const speed = new Speed({ box: $('pace'), PACE, turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); if (through && !bar.rush) drawing.rate = PACE.fast; } });      // below Auto
 // Fast forward: a tap on >>, at any moment, stops the talk and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (parts.js). There the page begins as always (issue 83).
 const runOn = () => waits !== null ? go(at, waits, true) : go(at + 1, 0, !!steps[at + 1] && !starts(parts, steps, at + 1));
 

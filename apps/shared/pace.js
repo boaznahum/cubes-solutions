@@ -20,8 +20,8 @@ const TIMES = {
   roll: 400,              // a new sentence pushes the others up
   letGo: 1500,            // the reader scrolled back and let go: then it goes on
   oldLines: 40,           // so many sentences can be scrolled back to
-  // the reader's choice, only without the voice: so many times as fast
-  reader: { slow: .6, normal: 1, fast: 1.7 },
+  // the reader's choice, also with the voice (#212): so many times as fast. quick (#225): only in an app whose `spoken` has it too
+  reader: { slow: .6, normal: 1, quick: 1.3, fast: 1.7 },
 };
 /** {PACE: all times, with the app's own ones in place of these; timeFor(text): how long a sentence waits without the voice} */
 export function pace(own = {}) {
