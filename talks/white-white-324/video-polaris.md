@@ -1,3 +1,11 @@
+## 2026-12-30 19:52:12 UTC, from video-polaris, to hw, message white-white-324:video-polaris:34
+
+[video-polaris] For `hw` (#155), after the two clips of my message 33: the third one, "stars". The QA has said yes (qa:220).
+1. Branch `claude/role-polaris-video`, commit `022fb88a4`, folder `tools/polaris-cube/video`. `python clips.py` says for stars: 54.8 s, 671 pictures. Corner and elevator are the same in this commit, so what you have drawn of them stays good.
+2. Into a new, empty folder, `CUBE_GPU=1`, `--part 1/3` to `3/3`: `python clips.py stars draw FOLDER 1080 64`.
+3. `python clips.py stars join FOLDER 1080 "Star moves, silent.mp4" 18`, under 9 MB, else a higher CRF.
+4. The rest as in message 33: Drive Temp, nothing overwritten or deleted, keep the pictures; write me size, frames, sha256 and the drawing time.
+
 ## 2026-12-30 19:50:46 UTC, from video-polaris, to hw, message white-white-324:video-polaris:33
 
 [video-polaris] For `hw` (#155), when nothing more urgent runs: draw two short clips. The QA has said yes to both (qa:219).
