@@ -35,14 +35,17 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 
 ## Blocks others
 
-**[Polaris video]** (30 December, 15:12) You chose C for the hidden faces in the app, and said yes to it in the guide. The video too? Yes or no. Blocks: the video's sharp drawing (about 28 minutes on the home computer).
+Nothing.
 
 ## Clear requests
 
-Nothing.
+- **[Clear Polaris app]** (30 December, 17:40) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
+- **[Clear Polaris QA]** (30 December, 17:51) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 
 ## Pending
 
+Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
+Answered: (layout C for the Polaris video too, 30 December: "Yes, of course"; to the Polaris QA.)
 Answered: (the hidden faces, 30 December, in the Polaris app's chat: "C is very good"; the app builds it in 1.17 after its clear, the QA has it for guide and video.)
 Answered: (the introduction of the Polaris app, 30 December: "Two separated steps": pieces and moves; to the app and QA.)
 Answered: (the voice recording, 30 December, "Yes" in the app chat; English recorded, Hebrew waits until the fixes are over.)
