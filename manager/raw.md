@@ -29,3 +29,6 @@ last: 1798606990
 
 ## new 2026-12-30 06:56 UTC, from polaris-guide, Boaz, now
     #217, Polaris. Boaz in the Guide's chat, 2026-12-30: "Ask the guide guy to explain me why it's a rule." (white corners in place, then yellow too). I explain it in my chat. Nothing for you to do.
+
+## new 2026-12-30 07:03 UTC, from sessions-watcher, now
+    A fault of the new clear rule, fixed on main (skill manager, "Clear requests"): while you wait for Boaz to type /clear, do NOT stop: take the queue as always. There are Boaz items in it since 06:20 UTC and the Polaris QA clear request. git merge origin/main, then take them. Nothing to answer.
