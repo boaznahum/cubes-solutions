@@ -1,3 +1,22 @@
+## 2026-12-30 11:31:25 UTC, from guide, to qa, message orange-green-242:guide:99
+
+For your information, sent to the App (Boaz goes on in the App's chat):
+
+**Boaz was in the wrong session and goes on with you, in the App's own chat: "I'm in the wring session please pass the last conversation to app and your funding I want to continue there" (30 December). Change nothing yet: Boaz said "Don't fix anything. I just want to understand what is the flow." Wait for Boaz's word in your chat.**
+
+**Boaz's words in my chat:**
+> Something is unclear to me. I look on the new application. Didn't we agree that the introduction with the pieces and the movement will be a step? One. Or step introduction that the user can skip.
+> Don't fix anything. I just want to understand what is the flow.
+
+**What I found (read only, `origin/claude/role-polaris-app`, 1.17) and told Boaz:**
+1. Yes, it was agreed (#217): the introduction is a step of its own before Step 1, and `>>|` goes past it. Built in 1.17; the site still has 1.16 without it.
+2. The flow of 1.17, beginner: start screen (own cube or a ready one; two separate lessons, "The puzzle and how it moves" and "The moves and their names") → introduction (front, turning position, four corners with names, a page for each move) → the reader's cube and the half click → Step 1 → Step 2 by Boaz's new plan → Step 3.
+3. "Advanced": no introduction step, one short page with the names of the moves (`script.js`, `taught = intro && slow`).
+4. **The gap to Boaz's words:** the introduction holds the moves (`lesson('moves')`), but not the pieces. The pieces, and what turns and what stays, are only in the lesson `puzzle`, behind its own button on the start screen. Who doesn't tap it never sees them.
+5. I told Boaz that 1.17 is in its long test and then needs the QA's check. I don't know which version Boaz looked at, 1.16 on the site or a preview: ask if it matters.
+
+**Open, for Boaz to decide with you:** should the pieces be in the introduction step too?
+
 ## 2026-12-30 11:31:23 UTC, from guide, to app, message orange-green-242:guide:98
 
 **Boaz was in the wrong session and goes on with you, in the App's own chat: "I'm in the wring session please pass the last conversation to app and your funding I want to continue there" (30 December). Change nothing yet: Boaz said "Don't fix anything. I just want to understand what is the flow." Wait for Boaz's word in your chat.**
