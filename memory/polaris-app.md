@@ -1,4 +1,4 @@
-Saved 2026-12-30 22:53 UTC, commit d9955551c
+Saved 2026-12-30 23:15 UTC, commit bce8d7245
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -83,3 +83,5 @@ Boaz on Step 1: "Step 1 is ok" (31 December): I took it as: it stays as it is (R
 - "Before any task commit and push, session is going to end."
 
 **01:55: 1.19 is in his normal copy; the list for guide, video and all apps is with the QA (commit d9955551c).** To do: voice (ask), browser tests, full qa.py.
+
+**31 December, 01:20: his copy is 1798672503-4997 = commit bce8d7245.** Voice recorded (his "Sure"), all 356 in both languages, checked; about 0.31 + 0.08 dollars with the takes made again. New: Back at the top beside Home (#231, for all apps, he asked for the issue; suggested to infra), stays on Pause after another app (#224). Running: guide.cjs parts, page, title_fit, real_voice, way.py broken (r-*.txt in the scratch folder). Open: #218 arrows, #226 help (menu or "?"), full qa.py by the QA after he has tried it.
