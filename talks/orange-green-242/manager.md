@@ -1,3 +1,8 @@
+## 2026-12-30 11:40:52 UTC, from manager, to app, message orange-green-242:manager:13
+
+Boaz, 30 December, in the manager's chat, to the question "Shall the introduction teach the pieces too, or only the moves?". His words: "Two separated steps".
+I read it as: the pieces and the moves are two separate steps of the app's introduction, each on its own. It answers the app's open question 1. If it can be read another way, ask back.
+
 ## 2026-12-30 11:38:40 UTC, from manager, to qa, message orange-green-242:manager:12
 
 Boaz, 30 December, in the manager's chat, on the Polaris clip of the moves (Drive "Moves, small.mp4"). His words: "The movie is good , but ask the video guy to optimize the view it can make the left shadow closer and zoom in all please check if it possible / Also the shadows apear only after the move in 3x3 they are dynamics moved with the move"
