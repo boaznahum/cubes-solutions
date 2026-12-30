@@ -11,6 +11,7 @@ import { Drawing, flat, HEX } from './draw.js';
 import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { Speed } from '../../shared/auto.js';
+import { wayBack } from '../../shared/back.js';
 import { about, packed, ready } from './bank.js';
 import * as mine from './mine.js';
 import { VERSION } from './version.js';
@@ -305,7 +306,7 @@ async function begin(cube, source = 'photos', last = null, still = false) {
   if (!cases) return;
   if (!last) way = wayNow();
   start = cube; from = source; steps = script(start, cases, way, from, later); bar.jumped = -1; at = last ? stepOf(last) : 0;
-  screen('guide');
+  if (!still) opener.opened(); screen('guide');
   if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
 }
 // ---- my cubes: each goes on where the reader left it. What is kept, and how long: mine.js
@@ -510,6 +511,7 @@ $('again').onclick = () => {
   put($('where'), 'Your cube must look like this, or press Home.');
 };
 $('restart').onclick = () => { halt(); newPhotos(); };
+const opener = wayBack({ key: KEEP, screens: SCREENS, screen, halt, opens: { bank: () => $('choose').click(), library, mix: () => (mixed ? screen('mix') : false), check: () => { if (!now || !read) return false; now.show(); if (entered) follow(); } } });      // "Back", beside it
 function newPhotos() { photos = []; look(); screen('photos'); }
 // the other way: from the start of the case that the reader is in; if it has been turned already, from the next one, and this screen goes on as it was
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === wayNow()) return; const r = steps[at].round, later1 = inside(), one = wayAt(way, r) === b.dataset.way; way = changed(way, r + later1, b.dataset.way); steps = script(start, cases, way, from, later);
