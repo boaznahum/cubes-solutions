@@ -38,7 +38,14 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 - Cleared at 09:37. Polaris guide: whole new guide live (#222). Polaris QA waits for Boaz's /clear (queue). Times for Boaz are Israel time now; told the open sessions.
 
-## Saved for a /clear, 30 December, 11:45 Israel time
+## Saved for a /clear, 30 December, 13:49 Israel time (newest)
+
+- After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background.
+- Clear rule now by context: 60% at a natural break, 75% at once (on main; rules/all-roles.md).
+- Passed on, waiting: Polaris video (closer, bigger view and moving shadows: stills first); Polaris app (pieces and moves as two steps).
+- Queue: `QUESTIONS.md`. Polaris guide has no link to its app (#31): told Boaz, "don't fix"; change nothing without their word.
+
+## Older: 30 December, 11:45 Israel time
 
 - After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background.
 - Polaris guide: Boaz works on Step 2 in its chat; App and QA have it (guide:89, :90). Nothing for the manager.
