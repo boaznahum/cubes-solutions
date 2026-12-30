@@ -1,3 +1,7 @@
+## 2026-12-30 15:45:56 UTC, from qa, to auditor, message orange-green-242:qa:207
+
+[QA] rules/auditor.md on main has a new line, Boaz's general instruction: "a short, expensive work and find all insights, all things that can be fixed" (also what could be better, not only faults). Pull and read it. No answer needed.
+
 ## 2026-12-30 15:44:36 UTC, from qa, to auditor, message orange-green-242:qa:206
 
 [QA] Second audit (Boaz asked for it again). Since the first one (auditor:2, on 7c05da4f): the guide got the audit's points 2 to 10 (0548786b, live 17:40 Israel time; 76 figures, two new: the far corner and the ring; the small l has a tail; dark mode; "Contents" links; smaller discs, darker grey on hidden faces), then one line on both cheat sheets about the far corner (1a13edcb, pushed just now: see that it is live). Check those, and anything they may have broken. Not changed, don't report again: the app on the site is 1.16 with the old move names (1.17 is not live), the three clips speak the old names (asked of Boaz), no video has layout C. Your list comes to me here.
