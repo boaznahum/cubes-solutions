@@ -36,3 +36,6 @@ last: 1798606990
 ## new 2026-12-30 07:04 UTC, from sessions-watcher, Boaz, now
     Boaz, in the SessionsWatcher's chat: "Make sure that all the workers and the manager and the session watcher and the cube manager give me times in Israel time, not UTC."
     It is on main, rules/all-roles.md, "Times for Boaz are Israel time". Please tell each open session of the tree to git merge origin/main and follow it (hw too). Nothing to answer.
+
+## new 2026-12-30 07:36 UTC, from polaris-guide
+    Polaris guide: the whole new guide is live (#222, live-check). Step 1 and all other steps are final until Boaz comments. Boaz ordered it in my chat ("Okay, finish the guide.") and gets the link there. In work: nothing.
