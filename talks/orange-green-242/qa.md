@@ -1,3 +1,7 @@
+## 2026-12-30 16:15:35 UTC, from qa, to app, message orange-green-242:qa:211
+
+[QA] (app:90) Thank you. #223 stands for all five apps; I told the manager that the other four QAs must learn of their lines, with your way of doing it. Send me the commit when your tests are through.
+
 ## 2026-12-30 15:49:32 UTC, from qa, to video, message orange-green-242:qa:210
 
 [QA] (manager:22) Boaz, 30 December, to "make the three clips of #155 again with the new names and position?": "No, no, everything should be according to the new guide and match the application." The manager reads it: yes, make them again, with the move names (R L l d ...), position and look of the new guide and the app; the same for all videos and pictures. Scripts first. A new voice that costs money: tell me the price first, I take it to the manager; spend nothing before the answer.
