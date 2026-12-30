@@ -66,21 +66,21 @@ export function badge(g, [x, y], kind, r, alpha = 1) {
 }
 /** The place of a number on a floating face, over the corner c. */
 export const onFace = (c, f, wide, place) => moved(c.map((v, i) => (AXIS[f][i] ? AXIS[f][i] : v * wide)), f, place);
-/** The name of a floating face: [the word, where its middle is, from the middle of the face]; the word "front" from the middle of the cube, beside it; FRONT_D: where the bottom face stands further out, because the arrow is there. */
-const NAME = { R: ['right', .34, 1.3], B: ['back', -.35, -1.04], D: ['bottom', .95, -.45] };
+/** The name of a floating face: [the word, where it begins (or "back" ends, so that it never comes near the cube), from the middle of the face, where it goes from there]; the word "front" from the middle of the cube, beside it; FRONT_D: where the bottom face stands further out, because the arrow is there. */
+const NAME = { R: ['right', .07, 1.3, 1], B: ['back', -.1, -1.04, -1], D: ['bottom', .53, -.45, 1] };
 export const FRONT = [1.38, -1.46], FRONT_D = [.5, -1.58];
-export function called(g, at, f, words, { place, s, colour, size }) { const [name, x, y] = NAME[f], [a, b] = at(place.at); word(g, words(name), a + x * s, b - y * s, { colour, size }); }
-export function word(g, text, x, y, { colour, size, bold = 600 }) { g.save(); g.fillStyle = colour; g.font = `${bold} ${size}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y); g.restore(); }
+export function called(g, at, f, words, { place, s, colour, size }) { const [name, x, y, way] = NAME[f], [a, b] = at(place.at); word(g, words(name), a + x * s, b - y * s, { colour, size, align: way > 0 ? 'left' : 'right' }); }
+export function word(g, text, x, y, { colour, size, bold = 600, align = 'center' }) { g.save(); g.fillStyle = colour; g.font = `${bold} ${size}px system-ui, sans-serif`; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(text, x, y); g.restore(); }
 
 /** How large the cube can be and where its middle is, so that the cube, the floating faces, their names and the word "front" are inside the drawing and clear of the buttons: {s, x, y}. w, h: the drawing; faces: those that are shown; stand: places(); boxes: the buttons, [left, top, right, bottom]; size(s): how large a word is then; without it no words. */
 export function room(w, h, faces, stand, { boxes = [], size = null, front = FRONT, pad = 3 } = {}) {
   const pts = [], turn = [...Array(36).keys()].map(i => i / 18 * Math.PI), names = []; for (const a of turn) pts.push([ROUND * Math.cos(a), ROUND * Math.sin(a)]);
   for (const f of faces) {
-    const [x, y] = stand[f].on, k = stand[f].size, [u, v] = [0, 1, 2].filter(i => !AXIS[f][i]).map(i => [CAM[i] * k, CAM[3 + i] * k]); names.push([x + NAME[f][1], y + NAME[f][2]]);
+    const [x, y] = stand[f].on, k = stand[f].size, [u, v] = [0, 1, 2].filter(i => !AXIS[f][i]).map(i => [CAM[i] * k, CAM[3 + i] * k]); names.push([x + NAME[f][1], y + NAME[f][2], 1.75 * NAME[f][3]]);
     for (let a = -1; a <= 1; a += .25) for (let b = -1; b <= 1; b += .25) if (Math.max(Math.abs(a), Math.abs(b)) === 1) pts.push([x + a * u[0] + b * v[0], y + a * u[1] + b * v[1]]);
   }
-  if (size) names.push(front); if (front === FRONT_D) pts.push([2.1, -1], [2.1, -1.75]);      // the arrow at the lower right
-  const all = [...pts.map(([x, y]) => [x, y, 0, 0]), ...(size ? names.flatMap(([x, y]) => [-1.75, -.9, 0, .9, 1.75].flatMap(i => [-.6, .6].map(j => [x, y, i, j]))) : [])];      // the last two: in parts of a word's size
+  if (size) names.push([...front, 0]); if (front === FRONT_D) pts.push([2.1, -1], [2.1, -1.75]);      // the arrow at the lower right
+  const all = [...pts.map(([x, y]) => [x, y, 0, 0]), ...(size ? names.flatMap(([x, y, m]) => [-1.75, -.9, 0, .9, 1.75].flatMap(i => [-.6, .6].map(j => [x, y, m + i, j]))) : [])];      // the last two: in parts of a word's size
   for (let s = Math.max(w, h); s > 8; s *= .99) {
     const z = size?.(s) || 0, px = all.map(([x, , i]) => x * s + i * z), py = all.map(([, y, , j]) => j * z - y * s), x0 = pad - Math.min(...px), x1 = w - pad - Math.max(...px), y0 = pad - Math.min(...py), y1 = h - pad - Math.max(...py); if (x0 > x1 || y0 > y1) continue;
     for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) {      // from the middle outwards
