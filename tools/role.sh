@@ -49,7 +49,7 @@ stamp() {   # ID: model or effort changed since the role was written? Write it a
   local m; m=$(model)
   { [ -z "$m" ] || [ "$m" = "$(field model)" ]; } && { [ -z "$CLAUDE_EFFORT" ] || [ "$CLAUDE_EFFORT" = "$(field effort)" ]; } || write "$1" "$(field state)" "$session"
 }
-context() { # the tokens in this session's context, from its record (Boaz, 2026-12-30: ask for a /clear at 90% of the window)
+context() { # the tokens in this session's context, from its record (Boaz, 2026-12-30: ask for a /clear at 60% and 75% of the window)
   local f; for f in "$HOME"/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl; do [ -n "$CLAUDE_CODE_SESSION_ID" ] && [ -f "$f" ] &&
     jq -r 'select(.type=="assistant" and (.isSidechain|not)) | .message.usage // empty | (.input_tokens//0)+(.cache_read_input_tokens//0)+(.cache_creation_input_tokens//0)+(.output_tokens//0)' "$f" 2>/dev/null | grep -v '^0$' | tail -1; done
 }
@@ -62,7 +62,7 @@ beat() {    # ID: when this session last did a step, to runs/ID.md, at most each
   old=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p')
   local used was; used=$(context); was=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^context: //p')
   # sooner than 10 minutes only when the context has just passed the limit of a clear request (due.py)
-  [ $((at - ${old:-0})) -ge 600 ] || { [ "${used:-0}" -ge 360000 ] && [ "${was:-0}" -lt 360000 ]; } || return 0
+  [ $((at - ${old:-0})) -ge 600 ] || { [ "${used:-0}" -ge 240000 ] && [ "${was:-0}" -lt 240000 ]; } || { [ "${used:-0}" -ge 300000 ] && [ "${was:-0}" -lt 300000 ]; } || return 0
   said() { printf 'title: %s\nsession: %s\nlast: %s\ncontext: %s\n' "$1" "$session" "$at" "${used:-0}"; }
   local who=$1; line() { said "$who"; }; put "runs/$1.md" "$1: last step" line > /dev/null
 }
@@ -80,7 +80,8 @@ list() {
 }
 clear_mark() {   # ID STATE (asked, ready, cleared), to clear/ID.md: due.py reads it
   local state=$2 ready=; [ "$state" != cleared ] || ready=$(git show "$ref:clear/$1.md" 2>/dev/null | sed -n '/^state: ready/{n;s/^at: //p};s/^ready: //p')
-  marked() { printf 'state: %s\nat: %s\n' "$state" "$(date +%s)"; [ -z "$ready" ] || echo "ready: $ready"; }   # ready: when it asked for the clear
+  local used=; [ "$state" != asked ] || used=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^context: //p')   # due.py: ask again at 75%
+  marked() { printf 'state: %s\nat: %s\n' "$state" "$(date +%s)"; [ -z "$ready" ] || echo "ready: $ready"; [ -z "$used" ] || echo "used: $used"; }   # ready: when it asked for the clear
   put "clear/$1.md" "$1: clear $state" marked > /dev/null
 }
 cleared() {      # Boaz has typed /clear here: note when, and take the request out of his queue
@@ -147,7 +148,10 @@ clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz
     i=$(norm "$i")
     load "$i" && [ "$i" != hw ] && [ -n "$(field session)" ] && [[ $(field state) == working* ]] || { echo "$i: no session to ask"; continue; }
     t=$(field talk | head -1)
-    asked() { echo "Clear request for $i (rules/all-roles.md, \"A clear request\"): finish or note the step you are in, commit, then run bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear."; }
+    used=$(git show "$ref:runs/$i.md" 2>/dev/null | sed -n 's/^context: //p'); when="finish or note the step you are in"
+    [ "${used:-0}" -lt 240000 ] || when="at your next natural break (the task done, all committed)"
+    [ "${used:-0}" -lt 300000 ] || when="now, also in the middle of a task: note where you are"
+    asked() { echo "Clear request for $i (rules/all-roles.md, \"A clear request\"): $when, commit, then run bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear."; }
     if [ "$i" = manager ]; then asked | bash "$here/manager/wake.sh" add sessions-watcher --now
     else asked | bash "$here/talk.sh" send "${t%%:*}" watcher "${t##*:}"; fi && clear_mark "$i" asked
   done ;;

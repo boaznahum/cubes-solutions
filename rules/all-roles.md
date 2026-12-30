@@ -38,7 +38,10 @@
 
 - A talk message "Clear request for ROLE" (the manager gets it in its background queue): finish or note the step you are in, commit, then `bash tools/role.sh clear-ready < memory.md` and stop. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
 - `clear-ready` saves and tells the manager. The manager puts its line under "Clear requests" in `QUESTIONS.md`; Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. The line goes out when the queue says "CLEARED".
-- The SessionsWatcher asks any session, not `hw`, when its context holds 90% of 400,000 tokens, 360,000 (Boaz, 2026-12-30: "change when we reach 90%"; it replaces the 120 minutes). Boaz may ask it for any session.
+- **When to clear** (Boaz, 2026-12-30; it replaces the 120 minutes): by the context, of 400,000 tokens. The SessionsWatcher asks any session, not `hw`:
+  - at 60% (240,000): get ready at your next natural break, the task done and all committed;
+  - at 75% (300,000): get ready now, also in the middle of a task, and note where you are.
+  Compaction, by itself at about 367,000, is only the safety net. Boaz may ask it for any session.
 - **The page "Cube sessions" is made by the SessionsWatcher,** not by the manager. The manager may edit `TODO`, `DO` and `VIDEOS` in `sessions_page.py` and push; it doesn't publish.
 
 **Model and effort** (replaces "the manager should be high")
