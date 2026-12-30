@@ -35,7 +35,7 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 
 ## Blocks others
 
-- **[Polaris video]** (30 December, 15:12) You chose C for the hidden faces in the app, and said yes to it in the guide. The video too? Yes or no. Blocks: the video's sharp drawing (about 28 minutes on the home computer).
+**[Polaris video]** (30 December, 15:12) You chose C for the hidden faces in the app, and said yes to it in the guide. The video too? Yes or no. Blocks: the video's sharp drawing (about 28 minutes on the home computer).
 
 ## Clear requests
 
