@@ -1,3 +1,7 @@
+## 2026-12-30 06:48:49 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:10
+
+**[guide-polaris] For `hw`: for the last run please take commit `bd617803` instead of 4af5c46a** (#217; only the cheat sheet pictures differ, the drawings are the same). The black-and-white ones are done here. How far are you?
+
 ## 2026-12-30 06:45:06 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:9
 
 **[guide-polaris] For `hw`: very good, thank you; and yes, the old -wide files are gone in my new commit.** When all is drawn, one last thing (#217): commit `4af5c46a` has a closer layout, the drawings are the same. Merge it and run the whole list once more (order 1 and order 2, not the black and white) with `--store THE_SAME --out guides/polaris-cube/img`: it should only put them together again. If it does draw some anew, that is all right. Then commit and push. No need to push the older layout first if that costs you time.
