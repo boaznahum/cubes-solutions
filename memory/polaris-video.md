@@ -1,14 +1,13 @@
-Saved 2026-12-30 20:01 UTC, commit 948044da2
+Saved 2026-12-30 22:46 UTC, commit 948044da2
 
-**In work (#155), all on the branch claude/role-polaris-video, commit 022fb88a4 or later; NOT on main yet:** `video/intro.py`, `check_intro.py`, `clips.py`, `clips-script.md`, `tools/fonts/DejaVuSansMono-Bold.ttf`, README lines, `review/25..28-*.jpg`. They go to main only after the QA's yes to exactly that commit.
+**All work is on main (948044da2, QA yes qa:221): `video/intro.py`, `check_intro.py`, `clips.py`, `clips-script.md`, stills `review/25..28-*.jpg`. Nothing is half done, nothing is being drawn.** (#155)
 
 **1. The clip of all moves** (`intro.py`, 13 moves, 67.9 s, silent, no subtitles: Boaz's order). Layout C as in the guide ("Yes, of course", Boaz, 30 December). The trial from the old, softer pictures is "Moves, layout C.mp4" in Drive, "Polaris Cube/Temp, not for YouTube"; checked and shown to Boaz in this chat on 30 December.
 - **Waits for Boaz's yes in this chat: the sharp drawing** (Boaz: "No new full drawing until he has seen them"). Then order from `hw`: a new empty folder, `CUBE_GPU=1 python intro.py draw FOLDER 1080 64 --part k/3`, then `join FOLDER 1080 OUT.mp4 18` (under 9 MB, else a higher CRF). At most about 28 minutes, calculated from 745 s.
 - After it: `check_intro.py CLIP.mp4 STILLS SHEET.jpg` (stills: `intro.py draw STILLS 540 12 --stills`), show Boaz, one line to the QA.
 
 **2. The three older clips made again as in the new guide** (Boaz, 30 December: "everything should be according to the new guide and match the application"): `clips.py`, text in `clips-script.md`. Silent so far.
-- corner (`R`) and elevator (`B l' B'`): drawn (hw:130), checked, shown to Boaz on 30 December. "Corner turn R, silent.mp4", "Elevator, silent.mp4" in Drive Temp. Nothing more to do but the voice.
-- stars (`R' L R L' y2` twice): QA yes (qa:220), ordered from `hw` in message 34, commit 022fb88a4. Waits for hw's answer, as the other two.
+- **All three are drawn, checked and shown to Boaz here on 30 December**, silent, in Drive Temp: "Corner turn R, silent.mp4", "Elevator, silent.mp4", "Star moves, silent.mp4". Nothing to do again. No word from Boaz about them yet.
 - **Voice: speak nothing** until the QA writes that Boaz has said yes to the price (about 1,100 characters, at most 3 cents; from memory, not looked up). Same Google voice, Umbriel. `speak.py` works with the old `moves.py`; for `clips.py` its `make()` needs the line and cues of `clips.story()` (cues: sentence -> frame; every cue comes after a rest, so the picture can be held there).
 - `moves.py` stays as it is: the app builds its clips from it (App needs no new list, qa:218). A change there: tell the App and the QA.
 - The old three clips with voice in Drive are out of date (old names and view); they go nowhere.
