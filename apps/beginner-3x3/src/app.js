@@ -13,6 +13,7 @@ import { back as inColour, startOf } from './colours.js';
 import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { Speed } from '../../shared/auto.js';
+import { wayBack } from '../../shared/back.js';
 import { Bar } from '../../shared/bar.js';
 import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
@@ -294,7 +295,7 @@ async function begin(cube, source, last = null, still = false, id = null) {
   from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; mine = last?.id || id || own.idFor({ parts }); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : 0;
   const p = last && wayNow() === 'advanced' && !steps[at].turn.length && steps[at].round !== steps[at - 1]?.round && anew(parts, steps, at); if (p) { parts = p; build(); }      // never in the middle of a case
-  screen('guide');
+  if (!still) opener.opened(); screen('guide');
   if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
 }
 /** The two ways, and the small line under the heading. */
@@ -451,6 +452,7 @@ $('lostYes').onclick = () => {
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press Home.'); };
 $('restart').onclick = () => { halt(); newPhotos(); };
+const opener = wayBack({ key: KEEP, screens: SCREENS, screen, halt, opens: { bank: () => $('choose').click(), library, mix: () => (mixed ? screen('mix') : false), check: () => { if (!cube) return false; screen('check'); address(checkAt()); if (entered) follow(); checked(); } } });      // "Back", beside it
 function newPhotos() { photos = []; look(); screen('photos'); }
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) drawing.show(steps[at].after, steps[at].marks); });
