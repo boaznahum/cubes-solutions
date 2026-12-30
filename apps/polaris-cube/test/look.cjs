@@ -2,7 +2,7 @@
 //   node look.cjs STILLS_DIR OUT.png [APP_DIR]      APP_DIR: also each picture of the app alone, for beside.py
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '../../..'), TYPE = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
-const SHOTS = [['solved', 0, 0], ['open', 1, 0], ['turn', 1, .5], ['left', 0, 0, 28], ['below', 0, 0, -28, -24]].filter(s => fs.existsSync(path.join(process.argv[2], s[0] + '.png')));
+const SHOTS = [['solved', 0, 0], ['open', 1, 0], ['turn', 1, 60], ['begun', 1, 22], ['after', 1, 120], ['left', 0, 0, 28], ['below', 0, 0, -28, -24]].filter(s => fs.existsSync(path.join(process.argv[2], s[0] + '.png')));
 (async () => {
   const [stills, out, apart] = process.argv.slice(2), server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (q.url === '/') { r.setHeader('content-type', 'text/html'); r.end('<body style="margin:0;background:#F4F3F0">'); return; } fs.readFile(f, (e, d) => { if (e) { r.statusCode = 404; r.end(); return; } r.setHeader('content-type', TYPE[path.extname(f)] || 'text/plain'); r.end(d); }); }).listen(0);
   const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 5 * 400, height: 800 } });
@@ -12,7 +12,7 @@ const SHOTS = [['solved', 0, 0], ['open', 1, 0], ['turn', 1, .5], ['left', 0, 0,
     const still = 'data:image/png;base64,' + fs.readFileSync(path.join(stills, name + '.png')).toString('base64');
     const r = await page.evaluate(async ([still, open, turn, yaw, pitch]) => {
       const { solved, step } = await import('/apps/polaris-cube/src/cube.js'), { draw } = await import('/apps/polaris-cube/src/render.js');
-      let cube = solved(), pose = cube.pose; if (open) { cube = step(cube, { kind: 'all', what: 60 }).next; pose = cube.pose; } if (turn) pose = step(cube, { kind: 'turn', what: "URF'" }).at(turn);      // half of the time is half of the way
+      let cube = solved(), pose = cube.pose; if (open) { cube = step(cube, { kind: 'all', what: 60 }).next; pose = cube.pose; } if (turn) { const m = step(cube, { kind: 'turn', what: "URF'" }), far = f => { const a = m.at(f)['star:F'], b = m.at(0)['star:F']; return Math.acos(Math.max(-1, Math.min(1, (a.reduce((s, v, i) => s + v * b[i], 0) - 1) / 2))) * 180 / Math.PI; }; let lo = 0, hi = 1; for (let i = 0; i < 20; i++) { const f = (lo + hi) / 2; if (far(f) < turn) lo = f; else hi = f; } pose = m.at(turn === 120 ? 1 : lo); }      // turn: degrees
       const img = new Image(); img.src = still; await img.decode(); const w = img.width, h = img.height, scale = w / 4.2, mine = Object.assign(document.createElement('canvas'), { width: w, height: h }), its = Object.assign(document.createElement('canvas'), { width: w, height: h });
       const t = performance.now(); draw(mine, pose, { scale, x: w / 2, y: h / 2, yaw, pitch }); mine.getContext('2d').getImageData(0, 0, 1, 1); const ms = performance.now() - t;
       const g = its.getContext('2d'); g.drawImage(img, 0, 0); const [a, b] = [mine, its].map(c => c.getContext('2d').getImageData(0, 0, w, h).data);
