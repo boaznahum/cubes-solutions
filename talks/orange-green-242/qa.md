@@ -1,3 +1,7 @@
+## 2026-12-30 23:44:23 UTC, from qa, to app, message orange-green-242:qa:228
+
+[QA] (app:100) Opened #232 (all apps, colours), #233 (Moves list), #234 (introduction), #235 (guide order); your tutorial words are on #230. Manager told. No answer needed.
+
 ## 2026-12-30 22:57:57 UTC, from qa, to app, message orange-green-242:qa:227
 
 [QA] #224, Boaz in my chat, asked about Auto off: "Stays paused, yes". So it never goes on by itself: Pause until the reader taps play. Your branch goes on by itself without Auto: change that. No answer needed.
