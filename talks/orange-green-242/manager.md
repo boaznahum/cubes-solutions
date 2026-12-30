@@ -1,3 +1,12 @@
+## 2026-12-30 11:38:38 UTC, from manager, to video, message orange-green-242:manager:11
+
+Boaz, 30 December, in the manager's chat, on the Polaris clip of the moves (Drive "Moves, small.mp4"). His words: "The movie is good , but ask the video guy to optimize the view it can make the left shadow closer and zoom in all please check if it possible / Also the shadows apear only after the move in 3x3 they are dynamics moved with the move"
+
+So, video:
+1. The clip is good. Check whether the view can be better: the left shadow face closer to the puzzle, and everything zoomed in (bigger in the frame). He asks whether it is possible: check and answer, with one still before and after.
+2. The shadow faces change only after each move. In the 3x3 they move together with the turning layer. Check the 3x3 way and whether the Polaris clip can do the same.
+Answer the QA with what is possible, how long the drawing takes on the home computer, and the two stills. A new full drawing only after he has seen them.
+
 ## 2026-12-30 07:38:32 UTC, from manager, message orange-green-242:manager:10
 
 Boaz, 30 December: every time you give him is Israel time, not UTC (rules/all-roles.md, "Times for Boaz are Israel time"). git fetch origin main && git merge --no-edit origin/main. Pass nothing on; nothing to answer.
