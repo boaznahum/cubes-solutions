@@ -59,9 +59,14 @@ const TESTS = {
     }
     return [good, said.join('; '), clean];
   } },
+  209: { says: 'photos: a number and a trash icon on each one', test: async ({ page }) => { const p = await page(undefined, { at: '' }), n = await p.locator('#files').count(); return [false, n ? 'there are photos now: this test must look at them' : 'the app has no photos yet', !n && !p.errors.length]; } },
   217: { says: 'the moves and their names, before Step 1', test: async ({ page }) => {      // which side is the front, the four corners, then every move on a page of its own; is it true what they show: lesson.mjs
     const p = await page(undefined, { at: '' }); await p.click('#learnMoves'); await p.waitForSelector('#guide:not([hidden])'); const r = await p.evaluate(() => ({ first: app.steps[0].title, ids: app.steps.map(s => s.id), alone: app.steps.filter(s => s.sequence && s.id !== 'read').every(s => s.turn.length === 1 && s.arrows) })), missing = ['R', 'Rp', 'L', 'Lp', 'B', 'Bp', 'l', 'lp', 'd', 'dp', 'y', 'y2', 'read'].filter(x => !r.ids.includes(x));
     return [/front/i.test(r.first) && !missing.length && r.alone, `${r.ids.length} pages, the first: "${r.first}"${missing.length ? `, missing: ${missing}` : ''}${r.alone ? '' : ', a page has more than its own move'}`, !p.errors.length];
+  } },
+  218: { says: 'the arrows of the moves are better', test: async ({ page }) => {      // still to do. What can be measured: the arrow for turning the whole puzzle is still the old flat one, without an axis
+    const p = await page(), solid = await p.evaluate(async () => { const { arrows } = await import('./src/arrows.js'), { act } = await import('./src/way.js'), { camera } = await import('./src/render.js'), { VIEW } = await import('./src/draw.js'); return [{ turn: 'URF' }, { hold: 'UR' }].map(m => arrows(act(m), camera(VIEW.yaw, VIEW.pitch).slice(6)).some(a => a.axis)); });
+    return [solid.every(Boolean), `an axis: a turn ${solid[0] ? 'yes' : 'no'}, the whole puzzle ${solid[1] ? 'yes' : 'no'}`, solid[0] && !p.errors.length];
   } },
   219: { says: 'a link opens a ready cube at a step', test: async ({ page }) => {      // all ids and all kinds of links: link.mjs, link_open.cjs
     const p = await page(undefined, { at: '#ready=p07&step=2.1' }); await p.waitForSelector('#guide:not([hidden])'); const r = await p.evaluate(() => [app.steps[app.at].stage, app.steps[app.at].title]); return [r.join() === 'stars,Which star?', `#ready=p07&step=2.1 opens "${r[1]}" in ${r[0]}`, !p.errors.length];
