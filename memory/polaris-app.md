@@ -1,4 +1,4 @@
-Saved 2026-12-30 19:19 UTC, commit 36947cbca
+Saved 2026-12-30 19:33 UTC, commit 1cd3486de
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -47,3 +47,5 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **1.18 on the role branch: main merged, the fourth speed built (#225), leaves: true in _auto.cjs.** The Auto tests ran after it, see the next line. Not in the normal test copy yet: renew it, and show Boaz 1.3 / 1.12 / "Quick" / "זריז" as my proposal.
 
 **The normal test copy has 1.18 with the fourth speed now** (30 December, about 21:20). All Auto tests green (174). The QA knows (#225). Boaz has not said yes to the numbers and the word yet.
+
+**Corner numbers for the talk with Boaz (tools/polaris-cube/corner_names.cjs):** 1 ULF, 2 URF, 3 DLF, 4 DRF, 5 ULB, 6 URB, 7 DLB, 8 DRB. Side version 3 = target 1, source 6, turn round 5. Front pair = target 3, source 2, turn round 4. He is asked for his three numbers.
