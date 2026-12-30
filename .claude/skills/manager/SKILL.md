@@ -31,9 +31,9 @@ A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background
 
 ## A. Take a role (a new session, or after a clear)
 
-**First, your model and effort** (Boaz, 2026-12-28): `get_session` without an id. Manager and QA: Sonnet, medium; Guide, App, Video and infra: Opus, medium. Wrong: do nothing else, tell Boaz in one line which `/model` and `/effort` to type, and wait. All these rules: `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit".
+**First, your model and effort** (Boaz, 2026-12-28): `get_session` without an id. Manager and QA: Sonnet, medium; Guide, App, Video and infra: Opus, medium; Auditor: Fable, high. Wrong: do nothing else, tell Boaz in one line which `/model` and `/effort` to type, and wait. All these rules: `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit".
 
-1. **Which role?** Said already: go on. This session has a role already (after a clear): that one, no question. Else two questions in one window: the cube (3x3 · Bandaged 5x5 · Skewb · Polaris) and the job (QA · App · Guide · Video). For manager, infra and cloud Boaz types it under "Other".
+1. **Which role?** Said already: go on. This session has a role already (after a clear): that one, no question. Else two questions in one window: the cube (3x3 · Bandaged 5x5 · Skewb · Polaris) and the job (QA · App · Guide · Video; the Auditor under "Other"). For manager, infra and cloud Boaz types it under "Other".
 2. `bash tools/role.sh take 3x3-qa`, and do everything that it prints.
 3. "Not taken": tell Boaz why in one line. If a session still has the role, ask with buttons: "Did you end the old one?" → **Yes, take it** (`--anyway`) · **No**. Never `--anyway` without that yes.
 4. Tell Boaz in two lines: who you are, and what you go on with. Then work as the role says.
@@ -91,6 +91,8 @@ After part B, or when Boaz says "start the 3x3". Boaz opens no session (2026-12-
 3. **The QA:** when it has its role, `create_session` for each of its team that has work, also with `model: "opus"` and `effort: "medium"`: this repository, the title of the role ("3x3 app"), as prompt only "You are the 3x3 app" (guide, video). Then it sends the manager the links in one message. A start is refused: it tells the manager, who makes a place (part F). The manager doesn't open them in its stead.
    Then the manager gives Boaz the links to all of them, tappable, each on its own line.
 4. Look at `role.sh list CUBE` until every role is "working" with its new session, and until each has reported: the QA to you, the others to the QA in the talk. Then the proof, part D.
+
+**The Auditor** (Boaz, 2026-12-30): never part of a tree start. Boaz says "audit the 3x3": the manager tells that cube's QA (opens the QA first, if closed). The QA does `create_session` with the newest Fable as `model` and `effort: "high"`, title "3x3 auditor", prompt "You are the 3x3 auditor". Model refused: without it, and Boaz types `/model` there. When the list has arrived and the auditor is ready to end, the QA archives and frees it, without asking.
 
 ## D. The proof that they reach each other
 
