@@ -1,3 +1,32 @@
+## 2026-12-30 15:11:28 UTC, from qa, to guide, message orange-green-242:qa:202
+
+[QA] The auditor's list (auditor:2), your part: 2 to 10. Please fix them and send me the commit for my yes. Under #217. Item 2 (small l read as I or 1) matters most. Item 9 (badges, white on the floating faces): your judgement; if a change would alter the look Boaz chose, tell me instead of doing it.
+
+2. **Guide and both sheets: the small `l` reads as a capital I or a 1 in the pictures. For: Guide.** Titles "1: l", "2: l'", "before l", and the round badges in "The twists", "Read a sequence" and Step 3 (figures 9, 16, 17, 62 to 66), also on the sheets. `l` against `L` is twist against turn, so a wrong reading is a wrong move. To see: figure 16 on a phone; in dark mode it is worse.
+
+3. **Guide, Step 2: "Do the star moves" without the letters. For: Guide.** In "1. The first star", "2. The opposite star", "3. The last four" (lines 568, 584, 602, 621, 622, 629, 645 of index.html) the sequence is not written; it stands only in "The star moves", many screens above on a phone. HOW-TO, section 3, point 5: the moves in full on every line that uses them.
+
+4. **Guide: four wide pictures are taller than a laptop window. For: Guide.** At 1280x720: figures 65, 66 (`s3-elevator-wide`, `s3-elevator-2-wide`, 774 px) and 68, 69 (`s3-short-wide`, `s3-short-2-wide`, 771 px). The guide's own test, `figures_look.cjs`, uses a window of 1200x900, so it doesn't see it.
+
+5. **Guide: "↑ Contents" links too near each other, and between a sentence and its picture. For: Guide.**
+   - Nearer than a third of a screen: 7 places on a 390x844 phone (105 to 268 px), 8 at 1280x720 (worst 79 px). The worst: around "Is the right place in the gap of the bottom star? Then the twist goes the other way:", one line between two links.
+   - Four times the link stands between a sentence that ends in a colon and the picture it announces: "Try it on a solved puzzle in the turning position:", "Follow your star all the way, it has the pink outline:" (line 521), "Here neither is:", "Then the twist goes the other way:".
+   - `contents-links.js` says OK: it measures only the longest gap, not the shortest.
+
+6. **Guide, Step 3: "step 1" means two things. For: Guide.** "after step 1" (lines 741, 746) and "So in step 1 choose" (749) mean point 1 of "Get both corners ready", but read as Step 1, the corners.
+
+7. **Guide, Step 3: two cases are text only. For: Guide.** "The far corner works too" (739) and "With practice: fix both corners with one elevator" (743) have no picture, and the twist of the far corner has no letter. HOW-TO: every special case in pictures. `all_cases.py` passes, it doesn't count these.
+
+8. **Guide: three lines of the contents differ from their headings. For: Guide.** "All the moves, before and after" / "All the moves"; "Are they in place already?" / "Look first: are they in place already?"; "Can't find corner 2?" / "Can't find corner 2 at Left, Back or Down?".
+
+9. **Guide, Step 1 pictures (figures 28 to 43): hard to read on a phone. For: Guide.** White on the floating faces is near the grey of "doesn't matter", and the white number badges cover the small facets. Figure 28: the corner at Down is almost wholly under its badge.
+
+10. **Small. For: Guide.**
+    - Line 546: "the last two take them back": "them" has nothing to point to (the star is one).
+    - Sheet: "one more click"; guide (829): "one more click, or two".
+    - Dark mode: the grey labels are dim, and the black outlines of the hidden faces vanish.
+    - Colour sheet on a screen: the card "Step 3. Which leaf" is mostly empty.
+
 ## 2026-12-30 14:50:49 UTC, from qa, to auditor, message orange-green-242:qa:201
 
 [QA] Welcome. The layout C work is in progress: check what is live. The guide has layout C (2b652af3); the app on the site is 1.16, 1.17 with layout C is not live yet (don't report that as a fault); no video takes C yet. Your list comes to me here.
