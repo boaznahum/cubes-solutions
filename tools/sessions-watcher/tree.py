@@ -112,7 +112,8 @@ def main():
     if "kind" in runs:                             # a file of the older form: one tree only
         runs = {}
     if command in ("up", "down"):
-        runs[args[0]] = {"kind": command, "members": members_of(command, args[0], roles()),
+        extra = [f"{args[0]}-{job}" for job in args[1:]]      # "up polaris auditor": only when Boaz asks for it
+        runs[args[0]] = {"kind": command, "members": members_of(command, args[0], roles()) + extra,
                          "start": int(time.time()), "got": [], "note": {}}
     for run in runs.values():
         if command == "got":

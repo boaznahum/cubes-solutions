@@ -96,7 +96,7 @@ After part B, or when Boaz says "start the 3x3". **First `tools/sessions-watcher
    Then the manager gives Boaz the links to all of them, tappable, each on its own line.
 4. Look at `role.sh list CUBE` until every role is "working" with its new session, and until each has reported: the QA to you, the others to the QA in the talk. Then the proof, part D.
 
-**The Auditor** (Boaz, 2026-12-30): never part of a tree start. Boaz says "audit the 3x3": the manager tells that cube's QA (opens the QA first, if closed). The QA does `create_session` with the newest Fable as `model` and `effort: "high"`, title "3x3 auditor", prompt "You are the 3x3 auditor". Model refused: without it, and Boaz types `/model` there. When the list has arrived and the auditor is ready to end, the QA archives and frees it, without asking.
+**The Auditor** (Boaz, 2026-12-30): not part of a tree start, unless Boaz asks for it with the start (`tree.py up CUBE auditor`). Boaz says "audit the 3x3": the manager tells that cube's QA (opens the QA first, if closed). The QA does `create_session` with the newest Fable as `model` and `effort: "high"`, title "3x3 auditor", prompt "You are the 3x3 auditor". Model refused: without it, and Boaz types `/model` there. When the list has arrived and the auditor is ready to end, the QA archives and frees it, without asking.
 
 ## D. The proof that they reach each other
 
