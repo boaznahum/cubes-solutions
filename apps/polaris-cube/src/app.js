@@ -137,7 +137,7 @@ for (const b of document.querySelectorAll('[data-lesson]')) b.onclick = () => { 
 /** The two ways, and the small line under the heading. */
 function ways() {
   const s = steps[at], then = pending(parts, steps, at); document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
-  $('part').textContent = then ? T(`${then === 'advanced' ? 'Advanced' : 'Beginner'} starts after this ${{ stars: 'star', leaves: 'leaf' }[s.stage] || 'corner'}.`) : at === bar.jumped ? T('Your cube must look like this now.') : s.big ? T(`White-${NAMES[s.colour]} corner`) : s.part ? T(s.part) : '';
+  $('part').textContent = then ? T(`${then === 'advanced' ? 'Advanced' : 'Beginner'} starts after this ${{ stars: 'star', leaves: 'leaf' }[s.stage] || 'corner'}.`) : at === bar.jumped && s.stage !== 'intro' ? T('Your cube must look like this now.') : s.big ? T(`White-${NAMES[s.colour]} corner`) : s.part ? T(s.part) : '';
 }
 /** The title; the moves of a sequence stand there one after the other, the one that comes now is dark. */
 function heading(s, now = -1) {
@@ -147,8 +147,8 @@ function heading(s, now = -1) {
 function paint(s) {
   const [n, name, anchor] = STAGES[s.stage] || [];
   $('tips').hidden = s.stage !== 'stars'; $('lesson').textContent = inLesson() ? T(LESSONS[from][0]) : '';
-  $('where').textContent = inLesson() ? T(`Page ${at + 1} of ${steps.length}`) : s.page ? T(`Introduction: page ${s.page[0]} of ${s.page[1]}`) : n ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of ${ALL[s.stage]} done`}`) : ''; ways();
-  const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = to ? T(to.s.end ? 'Skip to the end' : number(to.i) < 1 ? 'Skip to your cube' : `Skip to Step ${number(to.i)}`) : ''; heading(s);
+  $('where').textContent = inLesson() ? T(`Page ${at + 1} of ${steps.length}`) : s.page ? T(`Introduction ${s.page[2]} of 2: ${s.page[2] === 1 ? 'The pieces' : 'The moves'} · ${s.page[0]} of ${s.page[1]}`) : n ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of ${ALL[s.stage]} done`}`) : ''; ways();
+  const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = to ? T(to.s.end ? 'Skip to the end' : number(to.i) < .5 ? 'Skip to the moves' : number(to.i) < 1 ? 'Skip to your cube' : `Skip to Step ${number(to.i)}`) : ''; heading(s);
   const m = $('more'); m.replaceChildren(); if (n && !s.solved) { const a = document.createElement('a'); a.href = `../../guides/polaris-cube/#${anchor}`; a.target = '_blank'; a.textContent = T(`Step ${n} in the guide`); m.append(a); }
   $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T('Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title);
 }
@@ -250,7 +250,7 @@ function next() {
   through = true; bar.hurry(false); if (!moving) hurryUp(); voice.stop(); bar.goOn();
 }
 /** The buttons at the two ends: to the next step, and back as in a music player (issue 36): to the start of this step; again within 2 seconds, or at the start already, to the start of the one before. */
-const number = i => (steps[i].end ? 9 : steps[i].stage === 'start' ? .5 : (STAGES[steps[i].stage] || [0])[0]);      // 0: the introduction, .5: the reader's cube, before Step 1
+const number = i => (steps[i].end ? 9 : steps[i].stage === 'start' ? .5 : steps[i].page?.[2] === 2 ? .25 : (STAGES[steps[i].stage] || [0])[0]);      // 0: the introduction, the pieces, .25: the moves, .5: the reader's cube, before Step 1
 // the other way: at once, or after the corner that is played now (parts.js)
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
   if (b.dataset.way === wayNow()) return;

@@ -37,8 +37,11 @@ const called3 = a => short(a.m);
 const pairAt = (cube, place) => { const see = look(cube); return pairOf([...place].map(f => see[`${place}.${f}`])); };
 export const Big = t => t[0].toUpperCase() + t.slice(1);
 
+/** The two steps before the reader's cube. page: [its page, of how many, 1 the pieces or 2 the moves]; the lesson's own last words, "go to Step 1", are not said here; done: no look at the reader's cube, it has none yet (bar.js). */
+export const introduction = () => ['puzzle', 'moves'].flatMap((name, k) => lesson(name).map((s, i, l) => ({ ...s, stage: 'intro', done: true, last: false, page: [i + 1, l.length, k + 1], acts: [...(i ? [] : [SAY.intro[name]]), ...s.acts.filter(a => a !== SAY.lesson.toStep)] })));
+
 /** All steps from this cube to the end. Each: {stage, round, count, cube (before the movement), after, turn: [movements], title, acts, before, marks (the outlines at its start and its end), close, wait, ...}
- *  intro: a beginner's solve starts with the introduction, the moves and their names (lesson.js), on a solved puzzle: a step of its own, and >>| goes past it (Boaz, #217).
+ *  intro: a beginner's solve starts with the introduction on a solved puzzle, in two steps, each of its own: the pieces, then the moves and their names (lesson.js). >>| goes past each one (Boaz, #217; 2026-12-30: "Two separated steps").
  *  open: {stage, intro}: begin in this stage, with or without its first words (the reader changed the way); mine: what they had in mind then (engine.js). */
 export function script(start, way, { from = 'bank', open = null, intro = false } = {}) {
   const steps = [], slow = way === 'beginner', known = new Set(), runs = {}; let cube = start, stage = open ? open.stage : 'start', round = 0, count = null;
@@ -51,7 +54,7 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
   const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };      // only the beginner hears these; once: only the first time
 
   if (!open) {
-    const taught = intro && slow; if (taught) lesson('moves').forEach((s, i, l) => steps.push({ ...s, stage: 'intro', last: false, page: [i + 1, l.length], ...(i ? {} : { acts: [SAY.intro, ...s.acts] }) }));
+    const taught = intro && slow; if (taught) for (const s of introduction()) steps.push(s);
     const see = cube.open ? look(cube) : look(move(cube, OPEN).next);
     step({ title: { scramble: 'The scrambled cube', hand: 'The cube you entered' }[from] || 'The cube you chose', acts: [SAY.cube[from] || SAY.cube.bank, SAY.hold(see.U, see.F), ...(taught ? [] : why(SAY.front, SAY.small)), ...why(SAY.plan), SAY.start] }); known.add(SAY.hidden);
     if (!cube.open) { round++; step({ title: 'Half a click', acts: [...why(SAY.nothing), SAY.half, { say: SAY.way, move: OPEN }, ...why(SAY.can)] }); }
