@@ -34,7 +34,11 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
-## Now, 30 December, 05:05 UTC (saved for a /clear)
+## Now, 30 December, 09:40 Israel time (after the clear)
+
+- Cleared at 09:37. Polaris guide: whole new guide live (#222). Polaris QA waits for Boaz's /clear (queue). Times for Boaz are Israel time now; told the open sessions.
+
+## Older: 30 December, 05:05 UTC
 
 - **After the clear:** pull main, `role.sh take manager`, `wake.sh take`, then `wake.sh done`, one `wake.sh wait` in the background. It ends with exit 1 after 55 quiet minutes: start it again.
 - **Open:** the Polaris tree (QA, Guide, App, Video), infra (idle), SessionsWatcher, hw. The 2x2 and 3x3 trees are shut down.
