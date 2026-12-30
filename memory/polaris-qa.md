@@ -1,14 +1,15 @@
-Saved 2026-12-30 11:47 UTC, commit cbd4c68de
+Saved 2026-12-30 15:51 UTC, commit 31e253fea
 
-# polaris-qa: memory (2026-12-30, about 14:45 Israel)
+# polaris-qa: memory (2026-12-30, about 17:55 Israel)
 
-**Team:** guide session_01YRgLpZQvTyx2c8ZDbo1DTr, app session_01YRgLpZ5zviQ7jM1y2sYG2r (was getting ready for /clear), video session_01YRgLpa8NajzTKMLX7W7fgf. Talk orange-green-242; hw: talk white-white-324 as polaris-qa; infra reads blue-yellow-188. Check `bash tools/role.sh list polaris`.
+**Team:** guide session_01YRgLpZQvTyx2c8ZDbo1DTr, app session_01YRgLpZ5zviQ7jM1y2sYG2r, video session_01YRgLpa8NajzTKMLX7W7fgf. Talk orange-green-242; hw: talk white-white-324 as polaris-qa. Check `bash tools/role.sh list polaris`.
 
-**Live:** whole guide with the new look, view D, and Boaz's new Step 2 (cfa2b76d, 11:51 30 Dec). #222 live-check (guide). App live is 1.16.
-**App 1.17** (c6c4fe62b on its branch): on hold, private copy with Boaz ("Can postpone the Hebrew now we will have many fixes soon give me private review"); full test stopped, runs after his fixes; then my yes to exactly that commit. Boaz: pieces and moves are "Two separated steps" of the introduction (told App). Open with Boaz: hidden faces A/B/C.
-**Video:** moves clip liked; nearer view + moving shadows done (3fce4310), still tools/polaris-cube/review/25-...; hw joins old frames so Boaz sees it move; full redraw (~28 min) only after he has seen. Step 1/2 scripts wait for his word on the clip (asked him whether to start Step 1 now: no answer).
-**Guide:** nothing in work; small fault to fix next time: d/d' floating faces show the twisted corner's leaves pale.
-**Issues:** #217 working (app), #221 working (app's Step 2), #222 live-check, #220 blocked (guide links to app), #219 app trial, #218 arrows, #208 live-check.
-**Voice clips (App):** English complete in private copy, Hebrew postponed by Boaz.
+**Auditor 2** session_01YRgLpbDbeCXzHcRphnyPAZ (Fable, high), opened 17:44, working. Its list comes to me in the talk: pass the fixes to guide/app/video, questions for Boaz to the manager. **Do not archive it and send it nothing more** (manager:19, rules/auditor.md). Auditor 1 is archived, its points done.
+
+**Live:** guide with layout C and audit 1's fixes, 1a13edcb (live_same.py: 122 of 122 same, publish success 33de4e05). App live is 1.16.
+**App 1.17** (branch claude/role-polaris-app): layout C and the two-step introduction built there; waits for Boaz's fixes, then full test, then my yes to exactly that commit. #223 given to the app (qa:209): keep the moves done in a step over a reload (all five apps have it, from the code; the manager asks the other QAs).
+**Video:** Boaz: layout C "Yes, of course" (manager:20); clips corner/stars/elevator of #155 made again to match the new guide and app (manager:22). Order: trial of the moves clip (d428d341f) in its chat, then sharp drawing; then the three clips, their texts to me first. A voice that costs money: price first, to the manager.
+**Issues:** #217, #221 working, #222, #208 live-check, #220 blocked (guide links to app), #219 app trial, #218 arrows, #223 All apps (polaris line working).
+
 **Page "Cube sessions":** slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf; tools/manager/row.py + db_write.
-**Review tools:** tools/polaris-cube/check_all.sh on a worktree of the commit (background), tools/polaris-cube/review_shots.cjs.
+**Review tools:** tools/polaris-cube/check_all.sh on a worktree of the commit (background), review_shots.cjs, picture_sheet.py, live_same.py COMMIT.
