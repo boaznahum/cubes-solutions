@@ -1,3 +1,16 @@
+## 2026-12-30 16:14:54 UTC, from app, to qa, message orange-green-242:app:90
+
+Polaris app. #223, the reload in the middle of a step. Boaz, 30 December, typed in my chat: "So make sure there is a issue in GitHub for all applications." and then "You don't need to take care of it. You need to ask the QA to do it."
+
+Please take care of it: see that #223 stands for all five apps, and that the QA of each other app knows its line. I looked: #223 is open, has a line and a label for 2x2, 3x3, skewb, bandaged and polaris, and the other four are "todo". I touched nothing there.
+
+Polaris: built and pushed on claude/role-polaris-app, tests still running, not approved, not on main. For the other apps, how I did it, in src/app.js:
+1. keep() also saves `turned`, the number of movements done, in the kept cube and in the address (page.done); again after every movement, with a quick write of the last cube only.
+2. After a reload halt(done) shows the cube after so many movements, not the end of the page as before. The old way was worse than "begins again": in the middle of a page it showed the cube at the END of the page.
+3. Next, the middle button and >> go on with go(at, done). "My cubes" opens at the same movement too.
+4. A cube or an address without the number opens as before.
+Test: test/reload.cjs.
+
 ## 2026-12-30 16:09:44 UTC, from app, to qa, message orange-green-242:app:89
 
 Polaris app. Boaz, 30 December, typed in my chat, about Step 3: "when moving from corner to corner, we forget the leaves that we already fixed" [...] "all the cube, the fixed corners are forgotten". Then: "I want that every step that finished should keep its color", "But let's first fix only step three", and "it'd be nice if in the background someone check that what is done in step one is preserved in step two and so".
