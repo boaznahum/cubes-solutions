@@ -528,11 +528,10 @@ def under_front(im, front, top, yaw, pitch, zoom, words=28):
 def step3_corners():
     """img/s3-corners.webp: the hold of Step 3 and its three corners."""
     from model import START
-    tags = (("ULF", "l: source"), ("DRF", "d: target"), ("URB", "B: turns"))
+    tags = (("ULF", "l"), ("DRF", "d"), ("URB", "B"))
     im = under_front(clear_render(START, size=1400, only=("stars",) + tuple(c for c, _ in tags), **VIEW), words=62, **VIEW)
-    width, im = im.width, with_margin(im)                                            # room for the names
     for c, text in tags:
-        on_corner(im, c, text, 48, view=dict(VIEW, zoom=VIEW["zoom"] * width / im.width))
+        on_corner(im, c, text, 62, out=0.98)
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "s3-corners.webp"), quality=88)
     print("wrote s3-corners.webp")
 
@@ -576,7 +575,7 @@ def step3_more():
     assert play(GET_READY, before) == ready
     where = next(k for k, v in before.items() if v == leaf)
     assert where[1:] == (corner("ULF"), AXIS["U"])                                   # in the top star's gap: not ready
-    letter_story(before, GET_READY, "s3-ready.webp", "ready", ("stars",) + corners, [leaf], marks, hidden=("right", "bottom"), wide=3)
+    letter_story(before, GET_READY, "s3-ready.webp", "ready", ("stars",) + corners, [leaf], marks[2:], hidden=("right", "bottom"), wide=3)
     before = play("B l' B'")
     assert before[("leaf", corner("ULF"), AXIS["L"])] == leaf
     assert letter_story(before, "B l B'", "s3-elevator-2.webp", "the leaf is home", ("stars",) + corners, [leaf], marks, hidden=("back", "right")) == START
@@ -587,9 +586,9 @@ def step3_more():
     other = play("B d' B'")                                  # the corner at the bottom back left is unfinished, the one at Back finished
     state = whole(other, next(r for r in ROTATIONS if r(DRF) == DRF and r(corner("URB")) == corner("DLB")))
     cells = []
-    for s, c, title in ((state, "DLB", "not like this"), (other, "URB", "like this")):
+    for s, c, away, title in ((state, "DLB", 1.5, "not like this"), (other, "URB", 1.5, "like this")):      # the name stands beside its corner
         own = tuple(("leaf", c, f) for f in c)
-        cells.append((title, now(s, None, ("right", "bottom"), marks=((c, "finished"), ("DRF", "d")), only=("stars", "DRF", c) + own)))
+        cells.append((title, now(s, None, ("right", "bottom"), marks=((c, "finished", away), ("DRF", "d")), only=("stars", "DRF", c) + own)))
     names, ims = zip(*cells)
     pair([titled(im, t, 88) for t, im in zip(names, cut(ims))], "s3-hold.webp")
 
@@ -603,7 +602,7 @@ def the_end():
     pair([titled(im, t, 88) for im, t in zip(cut(ims), ("before", "after: solved"))], "s4-close.webp")
     ims = [under_front(clear_render(s, size=SIZE, cube=True, axes=axes, **MOVE_VIEW), words=62, **MOVE_VIEW)
            for s, axes in ((play("l'"), [("ULF", "cw", "twist")]), (START, ()))]
-    pair([titled(im, t, 88) for im, t in zip(cut(ims), ("closed wrong: one more click", "after: solved"))], "s4-wrong.webp")
+    pair([titled(im, t, 88) for im, t in zip(cut(ims), ("before", "after: solved"))], "s4-wrong.webp")
 
 
 def step3_round():
@@ -744,11 +743,11 @@ def arrow_of(m):
 
 def now(state, m=None, hidden=(), numbers=(), marks=(), words=62, far=None, **kw):
     """The puzzle as the reader holds it now, with the arrow of the next move `m`; not cropped. numbers: [(corner place, text)], also on
-    the shadow faces; marks: only on the puzzle."""
+    the shadow faces; marks: only on the puzzle, [(corner place, text)] or with how far out from the middle it stands (0.98)."""
     im = under_front(clear_render(state, size=SIZE, axes=[arrow_of(m)] if m else (), **MOVE_VIEW, **kw), words=words, **MOVE_VIEW)
-    for c, text in (*numbers, *marks):
+    for c, text, *out in (*numbers, *marks):
         if c != "DRB":                                                     # the one corner that can't be seen
-            on_corner(im, c, text, 74, out=0.98, view=MOVE_VIEW)
+            on_corner(im, c, text, 74, out=(out or [0.98])[0], view=MOVE_VIEW)
     return shadows(im, state, hidden, MOVE_VIEW, words, numbers=numbers, far=far or (far_for([m]) if m else None), **kw)
 
 
@@ -870,16 +869,17 @@ def step1_case_pictures():
     s = play("y2 l' y2", s)
     assert home_or_none(s)
 
-    def save(im, name):
+    def save(im, name, title=None):
         im = im.crop(im.getchannel("A").getbbox())
+        im = titled(im, title, 88) if title else im
         im.save(os.path.join(OUT, name), quality=88)
         print("wrote", name, im.size)
     save(now(s, None, HIDDEN["big"], only=("corners",)), "s1-already.webp")
     chain = step1_chain()
     at = [("DLF", "2"), ("DRF", "3"), ("DLB", "1")]
-    save(titled(now(chain[4][0], "y", HIDDEN["big"], numbers=at, only=tuple(c for c, _ in at)), "3 is at Down already. next: y", 88), "s1-down.webp")
+    save(now(chain[4][0], "y", HIDDEN["big"], numbers=at, only=tuple(c for c, _ in at)), "s1-down.webp", "next: y")
     at = [("DLF", "1"), ("DRF", "2")]
-    save(titled(now(play("d'", chain[2][0]), None, ("right", "bottom"), numbers=at, only=tuple(c for c, _ in at)), "2 is twisted: leave it", 88), "s1-twisted.webp")
+    save(now(play("d'", chain[2][0]), None, ("right", "bottom"), numbers=at, only=tuple(c for c, _ in at)), "s1-twisted.webp")
 
 
 def corner_sides(place):
