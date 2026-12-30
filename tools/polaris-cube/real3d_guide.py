@@ -57,7 +57,10 @@ PICTURES = {"turn.webp": "turn_and_twist", "twist.webp": "turn_and_twist",
             "s1-order.webp": "step1_order", "s1-ready.webp": "step1_ready",
             **{f"s1-{n}.webp": "step1_simple" for n in ("simple", "eight", "next", "map-3", "map-4")},
             **{f"s1-ex-{n}.webp": "step1_example_pictures" for n in range(1, 8)}, **{f"s1-hid-{n}.webp": "step1_example_pictures" for n in range(1, 6)},
-            **{f"s2-{n}.webp": "step2_pictures" for n in ("goal", "cycle", "demo", "ex-1", "ex-2", "ex-3", "ex-4")},
+            **{f"s2-{n}.webp": "step2_pictures" for n in ("goal", "cycle", "demo", *(f"{k}-{i}" for k in ("ex", "home", "opp") for i in (1, 2, 3, 4)))},
+            **{f"s1-{n}.webp": "step1_case_pictures" for n in ("already", "down", "twisted")},
+            **{f"s3-{n}.webp": "step3_more" for n in ("ready", "elevator-2", "short-2", "hold")}, "s3-round-2.webp": "step3_round",
+            "s4-close.webp": "the_end", "s4-wrong.webp": "the_end",
             "s3-corners.webp": "step3_corners", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures",
             "s3-round.webp": "step3_round", "s3-goal.webp": "step3_goal",
             "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-ways.webp": "notation_ways",
@@ -279,8 +282,8 @@ def biggest_part(mask):
 def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None, cube=False, size=640, axes=(),
          turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), strong=False):
     """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
-    axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", or "half" for the half click into the
-    turning position; "cw" and "ccw" stand in the scene as solid things, the axis with a ring round it (arrows3d.py); "bow": clockwise, a flat arrow across the corner, for turn.webp, where a ring would be only a line. the third is "twist" for one corner alone. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
+    axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", "half" for the half click into the
+    turning position, "halfback" for the one back; "cw" and "ccw" stand in the scene as solid things, the axis with a ring round it (arrows3d.py); "bow": clockwise, a flat arrow across the corner, for turn.webp, where a ring would be only a line. the third is "twist" for one corner alone. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
     state = state or R.START
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -359,7 +362,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         to_eye /= np.linalg.norm(to_eye)
         if ax[1] in ("cw", "ccw"):                           # a turn or a twist: solid, in the scene already
             continue
-        sign = -1 if ax[1] == "bow" else 1
+        sign = -1 if ax[1] in ("bow", "halfback") else 1
         way, out, width = (math.radians(250), 1.2, 12) if ax[1] == "bow" else (math.radians(60), 1.02, 11)      # half a click: as long as the way it goes
         arc = [p * out + 0.5 * (math.cos(t) * to_eye + sign * math.sin(t) * np.cross(k, to_eye))
                for t in np.linspace(-way / 2, way / 2 - 0.15, 40)]
