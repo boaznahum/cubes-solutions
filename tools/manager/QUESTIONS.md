@@ -160,7 +160,7 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 2d. *Question.* **[All apps]** (30 December, 20:07) #225, the fourth speed is ready, no app shows it yet. Its name "Quick" (Hebrew "זריז"), turns 1.3 and voice 1.12 times normal: good? Yes or your words.
 
-2e. *Question.* **[Polaris video]** (30 December, 22:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no.
+2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
