@@ -123,7 +123,6 @@
     <li><strong>Rotation corner:</strong> the corner a turn goes around.</li>
     <li><strong>Full corner:</strong> a corner together with everything that goes round with it in a turn. It is half the puzzle.</li>
   </ul>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="turns-the-turning-position">The turning position</h3>
   <p>The solved cube doesn't turn. Twist every corner half a click first. Now the puzzle can turn. At the end, twist every corner back half a click.</p>
@@ -274,13 +273,12 @@
     <figcaption><code>y2</code>: the same twice, so half way round. The back is the new front.</figcaption>
   </figure>
   <p>One thing has no letter: the half click of all corners at the start and at the end. The page says it in words.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="moves-read">Read a sequence</h3>
   <p>Read from left to right, one move after the other. This is the first sequence you will need:</p>
   <pre>R' L R L'</pre>
-  <p>Try it on a solved puzzle in the turning position:</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Try it on a solved puzzle in the turning position:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/n-read-wide.webp?v=1230h"><img src="img/n-read.webp?v=1230h" alt="Five drawings of the puzzle in the turning position, only the stars in colour, yellow in front and orange on top. 1: an arrow for R'. 2: an arrow for L. 3: an arrow for R. 4: an arrow for L'. After: orange is in front and yellow on top. The back and the right side float beside each"></picture>
     <figcaption>Each drawing shows the puzzle before the move, and the arrow is the move to do now. After the four, the front star (yellow) and the top star (orange) have changed places.</figcaption>
@@ -361,7 +359,6 @@
 
   <h3 id="corners-first">The first corner</h3>
   <p>Take any corner with white. Hold the puzzle so that it is at the <strong>bottom front right</strong>, in the place Down. It doesn't matter which way its white looks.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="corners-next">The next three corners</h3>
   <p>Three times the same:</p>
@@ -515,14 +512,14 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Three safe places: left, right and bottom.</strong> A star there ends where it was. (On the way the left and right stars change places, and each <code>y2</code> brings them back.) So a star that is in place already goes to a safe place first. All 8 corners end where they were, too.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="stars-the-algorithm">The star moves</h3>
   <p>Hold your star at the back and its home on top. Then do the same line twice:</p>
   <pre>R' L R L' y2
 R' L R L' y2</pre>
-  <p>You know the four turns from <a href="#moves-read">Read a sequence</a>. <code>y2</code> turns the whole puzzle half way round. Follow your star all the way, it has the pink outline:</p>
+  <p>You know the four turns from <a href="#moves-read">Read a sequence</a>. <code>y2</code> turns the whole puzzle half way round.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Follow your star all the way, it has the pink outline:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s2-run-1-wide.webp?v=1230h"><img src="img/s2-run-1.webp?v=1230h" alt="Five drawings in the turning position, only the stars in colour. The orange star, outlined in pink, is at the back in all five, on the floating back face; its home on top is outlined in cyan. Arrows for R', L, R, L' and y2"></picture>
     <figcaption>The first line. The four turns never touch your star: it waits at the back. Then <code>y2</code> brings it to the front.</figcaption>
@@ -560,7 +557,6 @@ R' L R L' y2</pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>A corner doesn't show the colour? It may be twisted. Look at all three colours of the corner: it only has to <strong>have</strong> the colour.</p>
   <p class="note"><strong>A quick way:</strong> look at two corners across the star from each other. They have exactly one colour in common. That is the colour of the star that belongs there.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="stars-first">1. The first star</h3>
   <p>Look at all six stars. <strong>Is one in place?</strong> That is your first star, go on with <a href="#stars-second">the opposite star</a>. It is so on about 2 of 3 puzzles.</p>
@@ -699,15 +695,14 @@ R' L R L' y2</pre>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>The main point: the turn <code>B</code> cuts past the source and the target. Both corners stay where they are. But the <strong>top star</strong> touches the source, and the <strong>right star</strong> touches the target, and both stars turn. A leaf rides between the two corners in their gaps.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="leaves-ready">Get both corners ready</h3>
   <ol>
     <li><strong>The source:</strong> twist it (<code>l</code>) until the leaf is <em>not</em> in the gap of the top star. The leaf must stay behind in the first turn.</li>
     <li><strong>The target:</strong> twist it (<code>d</code>) until the place for the leaf <em>is</em> in the gap of the right star. That place must move in the first turn. The place is between the two corner faces that have the leaf's colours.</li>
   </ol>
-  <p>Often one of them is ready already, or both. Here neither is:</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Often one of them is ready already, or both. Here neither is:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s3-ready-wide.webp?v=1230h"><img src="img/s3-ready.webp?v=1230h" alt="Three drawings, the yellow star in front, the leaf outlined in pink. 1: the leaf is at the source, in the gap of the top star; an arrow for l. 2: the leaf is now in the gap of the front star; an arrow for d. Ready: the target is twisted, the place for the leaf is in the gap of the right star"></picture>
     <figcaption>1: the leaf (pink) is in the top star's gap, so <code>l</code>. 2: now it is in the front star's gap. Its place (cyan), between green and red, must come to the right star's gap, so <code>d</code>. Then both corners are ready.</figcaption>
@@ -720,7 +715,6 @@ R' L R L' y2</pre>
     <img src="img/sheet-elevator.webp?v=1230h" style="--phone:270px;max-width:400px;margin:0 auto" alt="The puzzle in the turning position, the yellow star in front. The leaf, outlined in pink, is at the corner l, at the top front left. Its place, outlined in cyan, is at the corner d, at the bottom front right. A dashed arrow goes from the leaf to its place">
     <figcaption>The leaf (pink) goes to its place (cyan). Corner <code>B</code> does the work: it turns the star that carries the leaf.</figcaption>
   </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Where does the leaf wait at the source?</p>
   <ul>
     <li>In the gap of the <strong>front</strong> star: <code>B l' B'</code></li>
@@ -741,7 +735,6 @@ R' L R L' y2</pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>What else changes: only the source corner. It gets the wrong leaf from the target, and one of its other leaves changes place. The target corner keeps its other two leaves. Nothing else moves.</p>
   <p class="note">The leaf that changes place is the one in the top star's gap at the source corner when the elevator begins. If the source corner already has a leaf that is right, keep that leaf out of the gap too. If both are right, one of them goes away. You fix it later.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="leaves-far">The far corner works too</h3>
   <p>The turn leaves three corners where they are: the source, the target, and a third one at the bottom back left. Does your leaf belong at that far corner? Then turn the other way:</p>
@@ -774,7 +767,6 @@ R' L R L' y2</pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>These places go by the corner's own faces, as in <a href="#leaves-where-a-leaf-belongs">Where a leaf belongs</a>: the source corner is twisted on the way, and its places turn with it.</p>
   <p>The third leaf of the source corner stays, and so does everything else. So when you twist the source (<code>l</code>) to get it ready, choose which of its places goes into the top star's gap. Does the leaf that comes from the target belong there? Then one elevator puts a leaf right at both corners.</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="leaves-a-leaf-at-its">A leaf at its own corner, in the wrong place</h3>
   <p>Use a short elevator: the leaf goes up, the corner twists under it, and the leaf comes down into the right place.</p>
@@ -782,7 +774,6 @@ R' L R L' y2</pre>
     <img src="img/sheet-short.webp?v=1230h" style="--phone:270px;max-width:400px;margin:0 auto" alt="One corner at the bottom front right, marked d. Its leaf, outlined in pink, is on its right side. The right place, outlined in cyan, is at the front. A dashed arrow goes from the leaf to that place">
     <figcaption>The leaf (pink) is at its own corner, but it belongs in the place outlined in cyan.</figcaption>
   </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <ol>
     <li>Hold the corner at the bottom front right, the place of <code>d</code>.</li>
     <li>Twist it until the leaf <em>is</em> in the gap of the right star.</li>
@@ -799,7 +790,6 @@ R' L R L' y2</pre>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Is the right place in the gap of the <strong>bottom</strong> star? Then the twist goes the other way:</p>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s3-short-2-wide.webp?v=1230h"><img style="max-width:590px;margin:0 auto" src="img/s3-short-2.webp?v=1230h" alt="Four drawings, one corner at the bottom front right with its leaf outlined in pink. 1: the leaf is in the gap of the right star, its right place in the gap of the bottom star; an arrow for B. 2: the star has taken the leaf up; an arrow for d'. 3: the corner is twisted; an arrow for B'. Last: the leaf is in its right place"></picture>
     <figcaption>The short elevator <code>B d' B'</code>.</figcaption>
