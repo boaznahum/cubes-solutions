@@ -1,3 +1,3 @@
-state: cleared
-at: 1798641404
-ready: 1798636160
+state: asked
+at: 1798645172
+used: 282047
