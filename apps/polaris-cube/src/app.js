@@ -3,6 +3,7 @@ import { byHand } from '../../shared/byhand.js';
 import { menu } from '../../shared/menu.js';
 import { Voice } from '../../shared/voice.js';
 import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
+import { wayBack } from '../../shared/back.js';
 import { Bar } from '../../shared/bar.js';
 import { Speed } from '../../shared/auto.js';
 import { about, ready } from './bank.js';
@@ -104,8 +105,8 @@ const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 13, sides: S
 /** The cubes that have the sides that were entered, each side held any way round (#203), as the reader holds the cube now. */
 const fitting = (c, side) => canBe(c).map(k => asHeld(k, side));
 /** Is this your cube? All six sides, in two pictures. What was entered stays, also when the guiding has begun: it is 78 taps, and a field can still be put right. */
-let checked = null, others = null;      // others: "No" shows the next cube that fits, if there is one
-function mineIs(all, side, n = 0) { const c = all[n]; others = n + 1 < all.length ? () => mineIs(all, side, n + 1) : null; $('checkNo').textContent = T(others ? 'No, another one' : 'No, change it'); checked = entered(c, side); screen('check'); address('check=' + spelled(c, side)); new Drawing($('checkCube'), true).show(checked); new Drawing($('checkOther'), true).show(move(checked, act({ hold: 'DL' })).next); }
+let checked = null, checkAt = '', others = null;      // others: "No" shows the next cube that fits, if there is one
+function mineIs(all, side, n = 0) { const c = all[n]; others = n + 1 < all.length ? () => mineIs(all, side, n + 1) : null; $('checkNo').textContent = T(others ? 'No, another one' : 'No, change it'); checked = entered(c, side); screen('check'); address(checkAt = 'check=' + spelled(c, side)); new Drawing($('checkCube'), true).show(checked); new Drawing($('checkOther'), true).show(move(checked, act({ hold: 'DL' })).next); }
 $('checkYes').onclick = () => begin(checked, 'hand');
 $('checkNo').onclick = () => (others || byHandAgain)();
 $('hand').addEventListener('click', e => {      // between two fields: the nearer one
@@ -123,13 +124,11 @@ const { library } = myCubes({ T, show: () => screen('library'), lasts: () => own
 
 /** A phone lets a page speak only after a tap: this one, or after a reload the next one. */
 function unlock(still) { if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock(); }
-/** Back, at the top: the screen from which this cube was opened, also after a reload of the page. */
-const SOURCE = 'polaris-back', source = () => { try { return sessionStorage.getItem(SOURCE); } catch { return null; } }, camefrom = () => { const s = SCREENS.find(s => !$(s).hidden); if (['guide', 'lost'].includes(s)) return; try { sessionStorage.setItem(SOURCE, s); } catch { /* not allowed here */ } };
 /** All cubes of the page "Tutorial" are one row of "My cubes", so that they don't push out the reader's own; one with a name stays. */
 const idOf = taught => (taught && !own.named().some(k => k.id === 'tutorial') ? 'tutorial' : own.idFor({ parts }));
 /** last: a kept cube, to go on with. still: after a reload. stage: straight to this step. */
 function begin(cube, kind, last = null, still = false, stage = null, taught = false) {
-  unlock(still); if (!still) camefrom(); from = kind; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || idOf(taught); build();      // the same cube again is not a second row
+  unlock(still); if (!still) opener.opened(); from = kind; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || idOf(taught); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : stage ? bar.jumped = steps.findIndex(s => s.stage === stage) : 0; screen('guide'); const done = last && doneOf(at, last.turned);
   if (still) again(done); else go(at, done || 0);
 }
@@ -291,7 +290,7 @@ $('lostYes').onclick = () => {
   if (done < steps[step].turn.length) go(step, done); else { at = step; again(null); }      // the rest of its movements
 };
 $('again').onclick = () => { halt(); parts = [{ ...parts[0], way: wayNow() }]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press Home.'); };
-$('out').onclick = () => { if (asked) return; keep(); halt(); ({ bank: () => $('choose').click(), library: () => $('mine').click(), tutorial: () => $('tutorialLink').click(), mix: () => (mixed ? screen('mix') : screen('begin')), check: () => (checked ? screen('check') : byHandAgain()) }[source()] || (() => screen('begin')))(); };
+const opener = wayBack({ key: KEEP, screens: SCREENS, screen, halt: () => { keep(); halt(); }, opens: { bank: () => $('choose').click(), library, tutorial: () => $('tutorialLink').click(), mix: () => (mixed ? screen('mix') : false), check: () => { if (!checked) return false; screen('check'); address(checkAt); } } });      // "Back", beside "Home"
 $('restart').onclick = () => { if (asked) ask(false); if (!inLesson()) keep(); halt(); screen('begin'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 new ResizeObserver(() => { if (!$('guide').hidden && drawing.last && !drawing.moving) drawing.show(...drawing.last); }).observe($('cubebox'));
@@ -308,7 +307,7 @@ const blind = !document.createElement('canvas').getContext('webgl2'); if (blind)
 async function linked() {      // learn: a page of the introduction or of one move
   const a = linkOf(location.hash); if (!a) return false; if (at >= 0 && !$('guide').hidden) halt(); if (a.learn) { say(''); if (!LESSONS[a.learn]) screen('begin'); else { const page = name => lesson(name).findIndex(s => s.id === a.step), name = page(a.learn) < 0 && page('puzzle') >= 0 ? 'puzzle' : a.learn; teach(name, Math.max(0, page(name))); } return true; } if (!await loaded()) { screen('begin'); return true; }
   const c = bank.find(c => c.id === a.ready); if (!c) { screen('begin'); $('choose').click(); return true; }
-  const taught = !$('tutorial').hidden; camefrom(); outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = idOf(taught); build(); at = bar.jumped = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
+  const taught = !$('tutorial').hidden; opener.opened(); outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = idOf(taught); build(); at = bar.jumped = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
 }
 addEventListener('hashchange', linked);
 const hash = decodeURIComponent(location.hash.slice(1)), given = hash.startsWith('cube=') ? long(hash.slice(5)) : null;
