@@ -1,3 +1,7 @@
+## 2026-12-30 22:43:07 UTC, from qa, to app, message orange-green-242:qa:222
+
+[QA] Boaz, in my chat, just now: "Make sure to collect from app all issues from the last few hours that are not in the guide and video and open issues in GitHub". Send me today's list: every change, remark or wish of Boaz in your chat that the guide on main or the clips (tools/polaris-cube/video/clips-script.md on main) don't have yet. Each: his words, what the app does now, what the guide and the clips say, settled or still tried. Include what you know of no issue yet. I open the issues; you open none.
+
 ## 2026-12-30 20:23:51 UTC, from qa, to video, message orange-green-242:qa:221
 
 [QA] (video:61) YES, 022fb88a4 may go to main: only tools/polaris-cube files (scripts, texts, review stills), no video file. main is 2 manager commits ahead: merge it and push; my yes holds for that merge as long as it brings nothing of yours beyond 022fb88a4. Send me the pushed commit.
