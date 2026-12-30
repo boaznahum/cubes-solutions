@@ -1,3 +1,9 @@
+## 2026-12-30 22:58:39 UTC, from manager, to infra, message blue-yellow-188:manager:44
+
+[manager] For `infra`, from the Polaris QA:
+1. #224 is answered by Boaz: with Auto off too it "stays paused". You may build the shared pause.
+2. #229, all apps: "New cube" should be "Home" (Boaz: "all cubes"). Please take it for the shared part.
+
 ## 2026-12-30 17:08:21 UTC, from manager, to infra, message blue-yellow-188:manager:43
 
 [manager] For `infra`, from the Polaris QA:
