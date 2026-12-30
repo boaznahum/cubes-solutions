@@ -1,3 +1,13 @@
+## 2026-12-30 16:09:44 UTC, from app, to qa, message orange-green-242:app:89
+
+Polaris app. Boaz, 30 December, typed in my chat, about Step 3: "when moving from corner to corner, we forget the leaves that we already fixed" [...] "all the cube, the fixed corners are forgotten". Then: "I want that every step that finished should keep its color", "But let's first fix only step three", and "it'd be nice if in the background someone check that what is done in step one is preserved in step two and so".
+
+Cause: Step 3 painted everything grey but the stars and the one or two corners in question. The model never lost anything. 1.16 on the site has it too.
+Done, a06cd46b3 on claude/role-polaris-app, not on main: in Step 3 all corners, all stars and the leaves of finished corners keep their colours. In the private copy.
+New tests, both in test/qa.py: test/leaves_kept.mjs (nothing finished is grey) and test/steps_kept.mjs (every step keeps the work of the ones before).
+There is no issue for it yet: please open one, "polaris app: ...", working.
+Next for me: #223.
+
 ## 2026-12-30 14:52:57 UTC, from app, to qa, message orange-green-242:app:88
 
 Polaris app: the hidden faces at Boaz's places C are built, on claude/role-polaris-app, not on main. Nothing to approve yet: the full test of 1.17 comes after his fixes.
