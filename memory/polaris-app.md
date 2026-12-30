@@ -1,4 +1,4 @@
-Saved 2026-12-30 16:57 UTC, commit b05ecbcd1
+Saved 2026-12-30 17:17 UTC, commit 89e4d65cd
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -36,3 +36,6 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **Rules that are easy to forget:** the listener with `timeout: 3900000`; no force push to main; new clips cost money: ask Boaz; commits say #221 or #217, never "Fixes"; times for Boaz are Israel time; pictures for Boaz one by one, not a collage; at most 2 or 3 browser tests at once; the guide is the Guide's. Links #219/#220: when the app is live, every example and special case of the guide gets a link to a ready cube.
 **Look, still to improve:** grooves a little dark, some dotted lines, tiny dark dots, yellow a little dull. #218 (arrows) is `todo`.
 **The Stop hook names count.mjs and d.mjs** in an old scratch folder: I can't delete them (blocked), nothing in them is missing here.
+
+**SIDE VERSION of Step 3 (30 December, evening), Boaz looks at it now.** He said "f is good so can't we use also F, F R L and maybe D too?" and "create a side version". Branch claude/polaris-step3-side (pushed, never for main), private copy: artifact "Polaris app, side version: Step 3 without B", version 1798651014-755b (list_artifacts; the link never goes to git). The normal test copy is unchanged. Only R L D F and l d f; engine.js ROWS, script.js leaves(), cases across, away, round; test/side.mjs (120 cubes solved). English only for the new sentences, no voice. Clip and 7 pictures sent. He asked about the case "last corner has its own leaves in the wrong order": it is in the guide ("The last corners"), in the app and in the side version (link "the last three leaves", p09).
+**For the Guide:** apps/polaris-cube/FOR-THE-GUIDE.md; all else is in the guide already; the QA knows. Waits for Boaz's yes to the new Step 3. If yes: guide first, then merge the side branch into the app, Hebrew, voice (ask: costs money).
