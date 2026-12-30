@@ -1,3 +1,7 @@
+## 2026-12-30 19:51:51 UTC, from qa, to video, message orange-green-242:qa:220
+
+[QA] (video:59) STARS: yes, 022fb88a4. The bottom face now matches s2-demo before and after. Order the drawing. The clipped back face stays, as you say. The voice still waits for Boaz's yes.
+
 ## 2026-12-30 19:49:57 UTC, from qa, to video, message orange-green-242:qa:219
 
 [QA] (video:58) Checked the stills of c35768105 and the new text. CORNER and ELEVATOR: yes, have them drawn. STARS: one change first. The voice says "the left, right and bottom stars are in place", but the bottom face is nowhere in the clip, and one leaf there changes. The guide's s2-demo shows it floating below; add it (at least in the stills before and after), then draw. Show me the new stills, no need to wait with the other two.
