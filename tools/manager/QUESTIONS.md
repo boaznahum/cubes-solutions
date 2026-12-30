@@ -150,7 +150,7 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1y. *Notification.* **[Polaris guide]** (30 December, 09:38) The picture work is done, and its chat is still on high effort. Type `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
 
-1z. *Task.* **[Polaris app]** (31 December, 00:48) Its chat is on Fable 5.2, high; the rule is Opus, medium. If you didn't choose that, type `/model opus` and `/effort medium` in https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r . The Polaris guide is on Fable too (you set it); it has saved everything and has nothing in work.
+1z. *Task.* **[Polaris app and video]** (31 December, 00:53) Both chats are on Fable 5.2 (app high, video medium); the rule is Opus, medium. If you didn't choose that, type `/model opus` and `/effort medium` in each: app https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r , video https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf . The Polaris guide is back on Opus.
 
 2a. *Question.* **[Polaris app]** (30 December, 19:45) #224, all apps: you said that Auto stays on Pause when you come back. Without Auto: should it wait for "Go on" too (A), or go on by itself (B)?
 
