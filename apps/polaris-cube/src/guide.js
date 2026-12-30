@@ -103,10 +103,10 @@ export const GUIDE = {
     "placesAre": "They are always the two corners between the upper arms of the star that faces you.",
     "placesLook": "The piece there changes during the four moves, so look at the place and not at the colours.",
     "turns2": "The two corners take turns: right, left, right, left.",
-    "downUp": "The first two moves bring the top star down to the front, the last two take them back.",
+    "downUp": "The first two moves bring the top star down to the front, the last two bring the corners back to their places.",
     "after4": "Check after each four moves. The front and top stars have changed places.",
     "after4sides": "So have the left and right stars.",
     "after4corners": "All 8 corners are back in their places."
   },
-  "words": {"check": "0205a9ff116f", "turns": "77c346978020", "story": "b46025631144", "corners": "814d11299449", "stars": "ffc969647282", "leaves": "3cd8d4a9b68c"}
+  "words": {"check": "0205a9ff116f", "turns": "77c346978020", "story": "b46025631144", "corners": "814d11299449", "stars": "42351dcef67b", "leaves": "f19dc54687d6"}
 };
