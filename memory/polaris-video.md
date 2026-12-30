@@ -1,4 +1,4 @@
-Saved 2026-12-30 19:52 UTC, commit 022fb88a4
+Saved 2026-12-30 20:01 UTC, commit 948044da2
 
 **In work (#155), all on the branch claude/role-polaris-video, commit 022fb88a4 or later; NOT on main yet:** `video/intro.py`, `check_intro.py`, `clips.py`, `clips-script.md`, `tools/fonts/DejaVuSansMono-Bold.ttf`, README lines, `review/25..28-*.jpg`. They go to main only after the QA's yes to exactly that commit.
 
@@ -7,7 +7,7 @@ Saved 2026-12-30 19:52 UTC, commit 022fb88a4
 - After it: `check_intro.py CLIP.mp4 STILLS SHEET.jpg` (stills: `intro.py draw STILLS 540 12 --stills`), show Boaz, one line to the QA.
 
 **2. The three older clips made again as in the new guide** (Boaz, 30 December: "everything should be according to the new guide and match the application"): `clips.py`, text in `clips-script.md`. Silent so far.
-- corner (`R`) and elevator (`B l' B'`): QA yes (qa:219); ordered from `hw` in white-white-324, my message 33. Waits for hw's answer: fetch from Drive (search_files, download_file_content, at most 10 MB), check the sha256, look at stills, show Boaz, one line to the QA.
+- corner (`R`) and elevator (`B l' B'`): drawn (hw:130), checked, shown to Boaz on 30 December. "Corner turn R, silent.mp4", "Elevator, silent.mp4" in Drive Temp. Nothing more to do but the voice.
 - stars (`R' L R L' y2` twice): QA yes (qa:220), ordered from `hw` in message 34, commit 022fb88a4. Waits for hw's answer, as the other two.
 - **Voice: speak nothing** until the QA writes that Boaz has said yes to the price (about 1,100 characters, at most 3 cents; from memory, not looked up). Same Google voice, Umbriel. `speak.py` works with the old `moves.py`; for `clips.py` its `make()` needs the line and cues of `clips.story()` (cues: sentence -> frame; every cue comes after a rest, so the picture can be held there).
 - `moves.py` stays as it is: the app builds its clips from it (App needs no new list, qa:218). A change there: tell the App and the QA.
