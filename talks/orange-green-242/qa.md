@@ -1,3 +1,7 @@
+## 2026-12-30 15:11:30 UTC, from qa, to video, message orange-green-242:qa:203
+
+[QA] (auditor:2, item 1) tools/polaris-cube/video/speak.py, the clips "corner", "stars", "elevator" (#155), still says the old names ("Right down", "Up", "Down"), not the letters R L l d of the guide, and the old position. Change nothing yet: whether they are made again is asked of Boaz through the manager. None of them goes anywhere before that. No answer needed.
+
 ## 2026-12-30 15:11:28 UTC, from qa, to guide, message orange-green-242:qa:202
 
 [QA] The auditor's list (auditor:2), your part: 2 to 10. Please fix them and send me the commit for my yes. Under #217. Item 2 (small l read as I or 1) matters most. Item 9 (badges, white on the floating faces): your judgement; if a change would alter the look Boaz chose, tell me instead of doing it.
