@@ -88,11 +88,18 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
     await hide(true); await p.waitForTimeout(100); n = await at(p); await p.waitForTimeout(2500); s = await see(p); ok(s.at === n && s.pause === 'Go on' && s.auto && !s.locks, 'the phone is locked: it is on Pause'); await hide(false); await p.waitForTimeout(1500); s = await see(p); ok(s.pause === 'Go on' && s.at === n, 'the phone is open again: it waits for "Go on"'); await p.click('#pause'); ok(await page(p, n + 1), '"Go on": it plays on');
     ok(!p.errors.length, `no errors ${p.errors}`);
   });
-  job('the phone is locked, without Auto', async ok => { const p = await start(); await p.waitForTimeout(300); await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(200); ok((await see(p)).pause === 'Pause', 'nothing changes, as before'); });
+  job('the phone is locked, without Auto', async ok => {
+    const p = await start({ times: { ...SHORT, sentence: 3000, shortest: 3000 } }), hide = is => p.evaluate(is => { Object.defineProperty(document, 'hidden', { configurable: true, value: is }); document.dispatchEvent(new Event('visibilitychange')); }, is); await p.waitForTimeout(300);
+    await hide(true); await p.waitForTimeout(200); const was = await see(p); ok(was.pause === 'Go on' && was.text, 'it is on Pause'); await hide(false); await p.waitForTimeout(4000); const s = await see(p); ok(s.pause === 'Go on' && s.at === was.at && s.text === was.text, 'the phone is open again: it waits for "Go on"'); await p.click('#pause'); await p.waitForTimeout(150); ok((await see(p)).pause === 'Pause', '"Go on": it goes on');
+    // between two pages, where a page goes on by itself
+    const q = await start({ times: { ...QUICK, nextPage: 2000 } }), hideq = is => q.evaluate(is => { Object.defineProperty(document, 'hidden', { configurable: true, value: is }); document.dispatchEvent(new Event('visibilitychange')); }, is), state = () => see(q); let n = -1;
+    for (let k = 0; k < 400 && n < 0; k++) { const s = await state(); if (s.pause === 'Repeat' && !s.blinks) n = s.at; else { if (s.blinks) await q.click('#next'); await q.waitForTimeout(50); } } if (n < 0) return ok(false, 'no page that goes on by itself');
+    await hideq(true); await q.waitForTimeout(3000); await hideq(false); await q.waitForTimeout(500); const e = await state(); ok(e.at === n && e.blinks, `left between two pages: page ${n} stays, and Next is asked for`); await q.click('#next'); ok(await page(q, n + 1, 3000), 'Next goes on'); ok(!p.errors.length && !q.errors.length, `no errors ${p.errors}${q.errors}`);
+  });
   // what ends it
   job('what ends it', async ok => {
     const p = await start({ times: QUICK }); const begun = async () => { if (!(await see(p)).auto) await on(p); await p.waitForTimeout(500); if (!(await see(p)).auto) throw new Error('Auto does not start'); }, ended = async what => { await p.waitForTimeout(300); const s = await see(p); ok(!s.auto && !s.locks, what); };
-    await begun(); await p.click('#lostBtn'); await ended('"I\'m lost"'); await p.click('#lostYes'); await ended('and after it'); await begun(); await p.click('#again'); await ended('"Start again"'); await begun(); await p.click('#restart'); await ended('"New cube"'); await ready(p, 6); await ended('and with that cube');
+    await begun(); await p.click('#lostBtn'); await ended('"I\'m lost"'); await p.click('#lostYes'); await ended('and after it'); await begun(); await p.click('#again'); await ended('"Start again"'); await begun(); await p.click('#restart'); await ended('"Home"'); await ready(p, 6); await ended('and with that cube');
     await begun(); const n = await at(p); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(1500); ok(await p.getAttribute('#auto', 'aria-pressed') === 'false' && await at(p) <= n + 1, 'a reload');
     ok(!p.errors.length, `no errors ${p.errors}`);
   });

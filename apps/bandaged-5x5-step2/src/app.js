@@ -507,7 +507,7 @@ $('lostYes').onclick = () => {
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => {
   halt(); go(0);
-  put($('where'), 'Your cube must look like this, or press New cube.');
+  put($('where'), 'Your cube must look like this, or press Home.');
 };
 $('restart').onclick = () => { halt(); newPhotos(); };
 function newPhotos() { photos = []; look(); screen('photos'); }

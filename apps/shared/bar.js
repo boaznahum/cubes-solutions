@@ -18,11 +18,13 @@ export class Bar {
   rush = false;                                                        // >>: three times the speed, over as many pages as it takes, to the start of the next sub-step
   waits = false;                                                       // the page waits for the reader
   jumped = -1; tapped = 0;                                             // jumped: where a button to the start of a step went last; tapped: when the button back to it was tapped last
-  auto = null; #look = -1; #app; #release = () => {}; #menuHolds = false; #menuShut = Promise.resolve(); #shutIt = () => {};
+  auto = null; #gone = false; #look = -1; #app; #release = () => {}; #menuHolds = false; #menuShut = Promise.resolve(); #shutIt = () => {};
   constructor({ auto = null, ...app }) {
     const none = () => {}, a = this.#app = { hurried: none, rushes: none, held: none, shown: none, goal: () => true, named: (b, word) => b.setAttribute('aria-label', app.T(word)), ...app };
     // Auto: on, it goes on without Next. Turned on while the page waits: the next page at once; on Pause: it goes on. Turned off: this page plays to its end, then it waits for Next
-    if (auto) this.auto = new Auto({ ...auto, hold: () => { if (a.now().busy && !this.paused) this.hold(); }, turned: on => { const { busy, at } = a.now(); if (on && this.paused) $('pause').click(); else if (on && !busy) a.go(at + 1); else this.show(this.waits); } });
+    if (auto) this.auto = new Auto({ ...auto, turned: on => { const { busy, at } = a.now(); if (on && this.paused) $('pause').click(); else if (on && !busy) a.go(at + 1); else this.show(this.waits); } });
+    // The reader leaves for another app, or locks the phone: Pause, the voice too, and it stays so until they tap "Go on", with Auto and without (Boaz, #224). gone: they left between two pages
+    document.addEventListener('visibilitychange', () => { if (!document.hidden || $('guide').hidden) return; if (!a.now().busy) this.#gone = true; else if (!this.paused) this.hold(); });
     $('next').onclick = () => { this.tapped = 0; a.next(); };
     $('back').onclick = () => { const { at } = a.now(); this.tapped = 0; if (at) a.go(at - 1); };
     // At any moment: it stops the voice and runs. There the page begins as always. Next and >> are two buttons, each always in its own place
@@ -42,7 +44,7 @@ export class Bar {
   ahead() { const { steps, at } = this.#app.now(), { number, goal } = this.#app, n = number(at), i = steps.findIndex((s, k) => k > at && number(k) > n && !s.none && goal(k)); return i < 0 ? null : { i, s: steps[i] }; }
   /** All buttons as they must be now. reader: the page waits for them. With the voice Next is on only then; without it, and in Auto, at any moment. >> is on always, but at the very end. */
   show(reader) {
-    this.waits = reader; const { steps, at, busy } = this.#app.now(), n = $('next'), f = $('fast'), end = !!steps[at].end, plays = !!this.auto?.on;
+    this.waits = reader; if (this.#app.now().busy) this.#gone = false; const { steps, at, busy } = this.#app.now(), n = $('next'), f = $('fast'), end = !!steps[at].end, plays = !!this.auto?.on;
     n.disabled = end || this.#app.voice.on && !reader && !plays; n.classList.toggle('calls', reader && !end && !this.paused && !plays); if (this.auto) n.classList.toggle('unasked', plays);
     this.auto?.show(end && !busy, busy && !this.paused); f.disabled = !busy && end; f.className = this.rush ? 'on' : ''; f.setAttribute('aria-pressed', this.rush); this.#app.shown();
   }
@@ -61,6 +63,6 @@ export class Bar {
     if (on) this.#menuShut = new Promise(r => { this.#shutIt = r; }); else this.#shutIt(!left || this.#menuHolds); const { busy } = this.#app.now();
     if (on) { this.#menuHolds = !$('guide').hidden && busy && !this.paused; if (this.#menuHolds) this.hold(); } else if (this.#menuHolds) { this.#menuHolds = false; if (!left && busy && this.paused) $('pause').click(); }
   }
-  /** A page that goes on by itself waits until the menu is shut. true: they went to the guide meanwhile, so it stays. */
-  async left() { if (await this.#menuShut !== false) return false; this.#menuShut = Promise.resolve(); return true; }
+  /** A page that goes on by itself waits until the menu is shut. true: they went to the guide or to another app meanwhile, so it stays. */
+  async left() { if (await this.#menuShut !== false) return this.#gone; this.#menuShut = Promise.resolve(); return true; }
 }
