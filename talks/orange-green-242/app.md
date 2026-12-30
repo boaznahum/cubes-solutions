@@ -1,3 +1,12 @@
+## 2026-12-30 16:38:53 UTC, from app, to qa, message orange-green-242:app:92
+
+Polaris app. The commit you asked for: 85f25e932 on claude/role-polaris-app, 1.17, in work. In it: Step 3 keeps the colours of what is finished; #223; #224 for Polaris.
+
+Green on it or on the commit before (which had all but #224): steps, introduction, lessons, "I'm lost", buttons on 390, reload, away, free play kept, by hand, links. Running now: Auto, buttons on 320 and on its side, flash, page.
+Known before it runs: shared/test/_auto.cjs, "the phone is locked, without Auto", wants "nothing changes"; with #224 that is wrong for Polaris, and the file is infra's.
+
+No approval asked yet: Boaz tests the private copy now, and #225 is still to come. The full test comes after that.
+
 ## 2026-12-30 16:18:06 UTC, from app, to qa, message orange-green-242:app:91
 
 Polaris app. Two things from Boaz, 30 December, both for ALL apps. Please open an issue for each, with a line for each of the five apps, and pass them on.
