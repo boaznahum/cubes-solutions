@@ -1,23 +1,28 @@
-Saved 2026-12-30 15:11 UTC, commit 7c05da4f
+Saved 2026-12-30 15:55 UTC, commit 60060732
 
-# Polaris auditor: memory (30 December 2026)
+# Polaris auditor: memory (30 December 2026, second audit)
 
-**Done.** One audit of the live Polaris guide, both cheat sheets, the live app 1.16 and the clips' texts. The list is in the talk: message orange-green-242:auditor:2, to the QA. Nothing was changed, nothing is on this branch. No second round unless the QA or Boaz asks.
+**Done, and asleep.** Two audits. The second list is in the talk: message orange-green-242:auditor:4, to the QA (the first: auditor:2). Nothing was changed, nothing is on this branch. No more rounds: I wake only when Boaz writes in my chat (rules/auditor.md).
 
-**What the list says, worst first**
-1. Guide, App and Video don't use the same names and position (guide: letters and the turning position; app 1.16 and `tools/polaris-cube/video/speak.py`: "Right down", "Up, Twist, Down", old views). Question for Boaz: are the three clips made again?
-2. The small `l` reads as I or 1 in the pictures.
-3. Step 2 says "Do the star moves" without the letters.
-4. Figures 65, 66, 68, 69 are taller than a 1280x720 window.
-5. "↑ Contents" links too near each other, four between a sentence and its picture.
-6. Step 3: "step 1" means two things. 7. Two Step 3 cases are text only. 8. Three contents lines differ from their headings. 9. Step 1 pictures hard to read on a phone. 10. Small wording and dark mode.
+**The second list, worst first** (checked on 1a13edcb, the same as the site)
+1. Dark mode: Figure 2 (`img/face.svg`) lost its labels: the page's new light card under the svg's own dark rule.
+2. Figure 68 (the ring) shows places on the corner; on the puzzle the leaf from `d` lands in the left gap and the top leaf stays.
+3. "The turn leaves three corners where they are": it leaves four.
+4. Step 1 pictures change size (figures 32, 35, 40, 42 small on a phone; 39 is 686 px high on a laptop).
+5. The five 2x2 pictures of Step 3 are 684 to 691 px: too tall for a 1366x768 laptop.
+6 to 10. Guide, could be better: the story table on a phone and its words; the way of the half click in words; the far corner's twist "by hand"; the sheet's Step 1 rule and picture against the guide's map; 13 sub-sections don't end with the link.
+11 to 13. Sheets: room on A4, B and R mean a colour and a move in black and white, the new line is very short.
+14. Video, for the new clips: nothing marks the leaf or the corners, small text, 9 still seconds, 7 silent ones, blue in front, one `y2` missing in the stars text.
+15. App 1.16: "opposite corner" against the guide's "diagonal", the wrong corner's click before or after closing, a small puzzle in the lessons.
 
-**Found right:** every check program passes; all 74 figures followed by hand against the text; no overflow at 320 to 1920; a whole solve in the app, 53 pages, without an error.
+**Found right:** the first audit's points 2 to 10; `check_all.sh` passes; `B' l' B`, `B' l B` and the ring against the model; no overflow from 320 to 1920; both sheets one page.
 
-**Not checked:** the clips themselves (Drive, too big to bring), the voices by ear, Hebrew beyond two screens, the app lessons "The puzzle", Step 2, Step 3, the app's 1.17, print, a real phone.
+**Not checked:** "Star algorithm, English voice" (15.9 MB), voices by ear, trial clips, the app's Hebrew and 1.17, print, a real phone.
 
 **How to repeat**
-- Guide as a phone reader: `tools/polaris-cube/phone_page.py`, look at every sheet.
-- The checks: `python3 model.py` (in the background, it takes over a minute), `tools/guide-check.py`, `tools/guide-rules-check.py polaris-cube`, `tools/contact.py`, `node tools/contents-links.js`, `node tools/cheat-sheet-fit.js`, `tools/polaris-cube/all_cases.py`.
-- Measures that no program makes yet: picture height against the window at 1280x720, and the shortest distance between two "↑ Contents" links (Playwright, a few lines).
-- App: walk it with Playwright on "iPhone 13", one page after another in one process (several WebGL pages at once time out), voice off, speed Fast; a whole solve takes about 25 minutes, so in the background.
+- All checks at once: `bash tools/polaris-cube/check_all.sh`, in the background (over a minute). Is the site the commit: `python3 tools/polaris-cube/live_same.py COMMIT`.
+- The guide as a phone reader: `python3 tools/polaris-cube/phone_page.py OUTDIR`, look at every sheet. Dark mode: Playwright with `colorScheme: 'dark'`.
+- Measures no program makes: picture height against the window (1280x720, and 650 high for a real laptop), the shortest distance between two "↑ Contents" links, a link between a sentence with a colon and its picture, a heading whose section doesn't end with the link. A few lines of Playwright on `file://.../guides/polaris-cube/index.html`.
+- The sheets as paper: Playwright `page.pdf({format: 'A4'})`, then `pdftoppm`.
+- **The clips can be fetched** when they are under 10 MB: Drive folder "Polaris Cube", `download_file_content` saves the file on the disk; then `ffmpeg` for a sheet of stills (`fps=1/3,scale=640:-1,tile=4x3`) and `silencedetect` for the pauses.
+- The app's words without walking it: import `src/lesson.js` and `src/script.js` in node and print each step's `acts` (as `tools/polaris-cube/app_steps_walk.mjs` does). Its pictures: `NODE_PATH=$(npm root -g) node test/lesson_look.cjs DIR 390x664` in `apps/polaris-cube`, in the background.
