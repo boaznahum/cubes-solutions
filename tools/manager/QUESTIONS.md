@@ -39,10 +39,11 @@ Nothing.
 
 ## Clear requests
 
-Nothing.
+- **[Clear Polaris app]** (30 December, 15:09) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
 
 ## Pending
 
+Answered: (the hidden faces, 30 December, in the Polaris app's chat: "C is very good"; the app builds it in 1.17 after its clear, the QA has it for guide and video.)
 Answered: (the introduction of the Polaris app, 30 December: "Two separated steps": pieces and moves; to the app and QA.)
 Answered: (the voice recording, 30 December, "Yes" in the app chat; English recorded, Hebrew waits until the fixes are over.)
 Answered: (the Polaris clip of the moves, 30 December: "The movie is good", with a closer and bigger view and moving shadows to check; to the Polaris video and QA.)
@@ -140,8 +141,6 @@ Answered: ("But if you fix app then also add the logo", 29 December: all five li
 Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2 sample approved; the three Polaris voices approved, hw told the drafts may go.)
 
 1w. *Question.* **[Polaris app]** (29 December, 23:32) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
-
-2c. *Question.* **[Polaris app]** (30 December, 13:42) The hidden faces: choose A (nearer, cube 10% bigger), B (back face behind the cube, 6%) or C (behind and smaller, 17%, the app recommends it). Its four pictures are in https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r
 
 1x. *Notification.* **[Polaris guide]** (30 December, 09:36) The whole new guide is live (#222): https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
