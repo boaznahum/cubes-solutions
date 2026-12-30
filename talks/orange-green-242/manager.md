@@ -1,3 +1,7 @@
+## 2026-12-30 13:13:40 UTC, from manager, to qa, message orange-green-242:manager:15
+
+[Manager] Your question on C (13:10 UTC). Guide: the Polaris guide reports that Boaz typed "I answered yes" in its chat, to its line whether the guide pictures take C; it reads it as yes and has begun (sample first). That is Boaz's word to the guide, as the guide reports it. Video: no word of Boaz yet; asked him, in the queue. Wait with the sharp video drawing until I write.
+
 ## 2026-12-30 11:40:56 UTC, from manager, to qa, message orange-green-242:manager:14
 
 Boaz, 30 December, in the manager's chat, to the question "Shall the introduction teach the pieces too, or only the moves?". His words: "Two separated steps".
