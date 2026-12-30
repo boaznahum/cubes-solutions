@@ -331,9 +331,11 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         lay(grown(cut, round(u)), PINK)
     for names, rim, ink in ((() if BW else home, G.RIM_DARK, G.CYAN), (outline, WHITE, BLACK if BW else G.PINK)):
         mask = np.zeros(ident.shape, bool)
-        for key in G.ring_keys(names):                       # the whole star, or the biggest visible part of the leaf's bigger side
+        for key in G.ring_keys(names):                       # the star, or the biggest visible part of the leaf's bigger side
             sides = [i + 1 for i, (q, _) in enumerate(SIDES) if q == key]
-            mask |= np.isin(ident, sides) if key[0] == "star" else biggest_part(ident == max(sides, key=lambda i: int((ident == i).sum())))
+            seen_part = biggest_part(np.isin(ident, sides) if key[0] == "star" else ident == max(sides, key=lambda i: int((ident == i).sum())))
+            if key[0] == "leaf" or seen_part.sum() > 0.004 * S * S:       # not the slivers of a star on a hidden side, seen through a gap
+                mask |= seen_part
         if mask.any():
             lay(grown(mask, round((14 if strong else 9) * u)) & ~mask, rim)      # strong: seen also on a leaf, star and corner of one colour
             lay(grown(mask, round((10 if strong else 6) * u)) & ~mask, ink)
