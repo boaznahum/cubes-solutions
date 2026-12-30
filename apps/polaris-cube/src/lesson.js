@@ -29,8 +29,10 @@ export function lesson(name) {
     page('The pieces', [{ say: G.corner, shown: only(['corner:URF']) }, G.corner3, { say: G.star, shown: only(['star:F']) }, G.star6, { say: G.leafIs, shown: only([all('leaf:URF').find(q => GUIDE.pieces[q].colours.includes('U') && GUIDE.pieces[q].colours.includes('F'))]) }, G.leaf2, { say: G.leaf3, shown: only(['corner:URF', ...all('leaf:URF')]) }]);
     page('Which side is the front?', [SAY.front, SAY.small], { id: 'front' });
     page('The turning position', [G.solvedStill, { move: OPEN, say: G.halfFirst }, SAY.way, SAY.can, SAY.star1, { say: SAY.star2, marks: [{ piece: 'star:F', colour: 'orange' }], rest: true }], { id: 'star' });
+    const open = cube, inFront = Object.keys(open.pose).filter(q => q === 'star:F' || q.startsWith('leaf') && leafPlace(open, q).endsWith(':F'));
+    page('The gaps of a star', [{ say: G.gap, shown: only(inFront) }, G.inGap]);
     page('Four corners have a name', [N.four, ...'LRFB'.split('').map((k, i) => ({ say: N.where[k], marks: four4.slice(0, i + 1) })), N.place], { id: 'corners', shows: [] });
-    const open = cube, inFront = Object.keys(open.pose).filter(q => q === 'star:F' || q.startsWith('leaf') && leafPlace(open, q).endsWith(':F')), goes = x => new Set(move(open, x).moving), half = [...goes(m.R)];
+    const goes = x => new Set(move(open, x).moving), half = [...goes(m.R)];
     /** Two moves, there and back: before and after the first one what it needs. */
     const two = (a, b, part, first = [], between = [], last = [], more = {}) => { cube = open; const g = goes(m[a]); page(`${a} ${b}`, [...first, { move: m[a], say: N.move[m[a].what] }, ...between, { move: m[b], say: N.move[m[b].what] }, ...last], { id: a, sequence: [a, b], arrows: true, part, shows: SHOWS[a], out: OUT[a], stays: q => !g.has(q), ...more }); };
     const HALF2 = 'A turn: half the puzzle', ONE = 'A twist: one corner';
@@ -38,13 +40,12 @@ export function lesson(name) {
     page('What turns, what stays', [{ say: G.rotation, shown: only([pieceAt(cube, 'URF')]) }, { say: G.full, shown: only(half) }, G.turns, { say: G.stays, shown: q => !half.includes(q) }, { say: G.cut, shown: null, marks: [{ piece: pieceAt(cube, 'DLF'), colour: 'cyan' }, { piece: pieceAt(cube, 'DLF:F'), colour: 'orange' }] }, { move: m.R, say: G.leafGoes }, G.built, { move: m["R'"], say: L.back }]);
     two('L', "L'", HALF2); two('B', "B'", HALF2); two('F', "F'", HALF2, [], [], [N.never]);
     two('r', "r'", ONE, [{ say: N.small, aim: m.r }, G.twistCut], [G.nextGap]);
-    page('The gaps of a star', [{ say: G.gap, shown: only(inFront) }, G.inGap]);
     two('f', "f'", ONE);
     cube = open; page('y y2', [{ move: act({ hold: 'UR' }), say: SAY.left }, { move: HALF, say: N.y2 }], { id: 'y', sequence: ['y', 'y2'], arrows: true, part: 'The whole puzzle', shows: SHOWS.y });
     read(open);
     cube = open; page('Three steps', [G.story, { move: CLOSE, say: G.halfBack }, L.toStep], { fresh: true });
   }
-  function read(open) { cube = open; page(short(FOUR[0]), [SAY.names.read, ...FOUR.map(m => ({ move: m, say: SAY.names.move[m.what] })), SAY.names.swapped, SAY.names.undo], { id: 'read', out: 'R', fresh: true, sequence: FOUR.map(short), arrows: true, part: 'Read a sequence' }); }
+  function read(open) { cube = open; page(short(FOUR[0]), [SAY.names.read, ...FOUR.map(m => ({ move: m, say: SAY.go[m.what] })), SAY.names.swapped, SAY.names.undo], { id: 'read', out: 'R', fresh: true, sequence: FOUR.map(short), arrows: true, part: 'Read a sequence' }); }
   function demo() {
     const ten = [...FOUR, HALF, ...FOUR, HALF], trips = [['B', 'U'], ['U', 'F'], ['F', 'B']], run = (first, last) => page(short(FOUR[0]), [...first, ...ten.map(m => ({ move: m, say: m === HALF ? SAY.names.y2 : SAY.go[m.what] })), ...last], { sequence: ten.map(m => (m === HALF ? 'y2' : short(m))), inSight: true });
     page(part, [G.demoHold, { move: OPEN, say: SAY.names.half }]);
