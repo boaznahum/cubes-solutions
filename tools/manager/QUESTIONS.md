@@ -39,7 +39,7 @@ Nothing.
 
 ## Clear requests
 
-Nothing.
+- **[Clear Polaris app]** (30 December, 15:09) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
 
 ## Pending
 
