@@ -586,7 +586,7 @@ def step3_more():
     other = play("B d' B'")                                  # the corner at the bottom back left is unfinished, the one at Back finished
     state = whole(other, next(r for r in ROTATIONS if r(DRF) == DRF and r(corner("URB")) == corner("DLB")))
     cells = []
-    for s, c, away, title in ((state, "DLB", 1.5, "not like this"), (other, "URB", 1.5, "like this")):      # the name stands beside its corner
+    for s, c, away, title in ((state, "DLB", 1.2, "not like this"), (other, "URB", 1.35, "like this")):      # the name stands beside its corner
         own = tuple(("leaf", c, f) for f in c)
         cells.append((title, now(s, None, ("right", "bottom"), marks=((c, "finished", away), ("DRF", "d")), only=("stars", "DRF", c) + own)))
     names, ims = zip(*cells)
@@ -645,6 +645,7 @@ def on_corner(im, name, text, r, out=0.92, view=None):
     x, y = on_picture(im, [out * q for q in corner(name)], **(view or VIEW))
     d = ImageDraw.Draw(im)
     half = r + (0.55 * r * (len(text) - 1) if len(text) > 1 else 0)
+    assert half < x < im.width - half and r < y < im.height - r, f"{text} is cut off at the edge"
     d.rounded_rectangle([x - half, y - r, x + half, y + r], r, fill="white", outline=MARK, width=max(4, round(r / 8)))
     d.text((x, y), text, fill=(22, 22, 20, 255), font=bold(r * 1.25), anchor="mm")
 
@@ -747,7 +748,7 @@ def now(state, m=None, hidden=(), numbers=(), marks=(), words=62, far=None, **kw
     im = under_front(clear_render(state, size=SIZE, axes=[arrow_of(m)] if m else (), **MOVE_VIEW, **kw), words=words, **MOVE_VIEW)
     for c, text, *out in (*numbers, *marks):
         if c != "DRB":                                                     # the one corner that can't be seen
-            on_corner(im, c, text, 74, out=(out or [0.98])[0], view=MOVE_VIEW)
+            on_corner(im, c, text, 74 if len(text) < 3 else 48, out=(out or [0.98])[0], view=MOVE_VIEW)
     return shadows(im, state, hidden, MOVE_VIEW, words, numbers=numbers, far=far or (far_for([m]) if m else None), **kw)
 
 
