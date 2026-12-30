@@ -13,6 +13,7 @@ import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
+/** The view before it, everywhere else still so: GUIDE.view (yaw -25, pitch 22). To go back to it in Step 3: `drawing.view = null` in app.js extras(). Boaz, 31 December: the new one is good, "but remember also the previous view". */
 export const VIEW3 = { ...GUIDE.view, yaw: -10 };      // Step 3: from a little more to the right, so that all three leaves at Right are seen on the puzzle, and the left star still is (measured: tools/polaris-cube/step3_view.cjs, #227)
 export const VIEW = GUIDE.view;      // the reader's hold, the one point of view of the guide, the videos and the app (view D, #217): the front looks at the reader; the top and the left side are seen too, and all corners but the one at the bottom back right
 const wordOf = s => Math.max(.24 * s, 11.5);      // how large the small words are when half an edge is s: always to be read, also on a small phone

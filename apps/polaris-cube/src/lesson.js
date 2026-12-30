@@ -44,7 +44,7 @@ export function lesson(name) {
   function moves() {
     const SHOWS = { R: ['R'], L: [], T: ['B'], r: ['R'], f: ['D'], y: ['B', 'R'] };      // the hidden faces that matter for a move, as in the guide's figures.py (HIDDEN_OF)
     const OUT = { R: 'R', r: 'R' };      // those that stand further out: the arrow is before them
-    const N = SAY.names, label = (place, l) => ({ place, label: l }), four4 = [label('ULF', '1 Left'), label('URF', '2 Right'), label('DLF', '3 Front'), label('ULB', '5 Top')], open = move(cube, OPEN).next;
+    const N = SAY.names, label = (place, l) => ({ place, label: l }), four4 = [label('ULF', 'Left'), label('URF', 'Right'), label('DLF', 'Front'), label('ULB', 'Top')], open = move(cube, OPEN).next;
     page('Which side is the front?', [SAY.front, SAY.small], { id: 'front' });
     const star = { piece: 'star:F', colour: 'orange' }; page('The turning position', [{ move: OPEN, say: N.half }, SAY.star1, { say: SAY.star2, marks: [star], rest: true }], { id: 'star' });
     page('Four corners have a name', [N.four, ...'LRFT'.split('').map((k, i) => ({ say: N.where[k], marks: four4.slice(0, i + 1) })), N.place], { id: 'corners', shows: [] });

@@ -21,7 +21,7 @@ export const SAY = {
   small: 'Three sides are hidden. They float beside the puzzle, as if you saw through it: right, back and bottom.',
   star1: 'Now there are no flat sides. Look for the star.', star2: 'The front star faces you, with one arm up: the one highlighted in pink.',
   names: {
-    four: 'The whole solve uses only four corners. Here are their names.', where: { L: 'One, Left: top front left.', R: 'Two, Right: top front right.', F: 'Three, Front: bottom front left.', T: 'Five, Top: top back left.' }, place: 'A name is a place, not a piece. Whatever piece sits there now, that is the Right corner.',
+    four: 'The whole solve uses only four corners. Here are their names.', where: { L: 'Left: top front left.', R: 'Right: top front right.', F: 'Front: bottom front left.', T: 'Top: top back left.' }, place: 'A name is a place, not a piece. Whatever piece sits there now, that is the Right corner.',
     letter: 'The letter of a move is the first letter of its corner. R goes round the Right corner.', clock: 'Look straight at the corner. The letter alone is one click clockwise.', prime: "With a small stroke it is one click anticlockwise: R', say R prime.",
     capital: 'A capital letter is a turn: half the puzzle goes round.', small: 'A small letter is a twist: only that corner goes round, with its 3 leaves.', arrow: 'The straight arrow is what the move goes round. The ring shows the way.', pale: 'Full colour moves, pale stays.',
     half: 'Twist every corner half a click: now the puzzle can turn.', y2: 'y2: turn the whole puzzle half way round. The top stays on top.',
@@ -93,8 +93,8 @@ export const SAY = {
       twist: { 'the leaf into the gap': way => `d${way}: the leaf goes into the gap of the right star.`, 'its place into the gap': way => `d${way}: the right place goes into the gap of the right star.` },
       Up: 'B: the right star takes the leaf to the top.', Down: "B': the leaf comes down into its right place.",
     },
-    // side version 5: Front (3) is the target, Right (2) the source, only the half round Top (5) turns; what each move does is from the model
-    work: 'Three, Front, is the target. Each corner comes here and gets its 3 leaves.', store: 'Two, Right, is the source. The corner with the leaf that you need comes there.', shape: "The leaf goes from 2 to 3 always in the same way: T', r, T. Two and three stay where they are.", first4: 'First the four corners at the bottom.', last4: 'The first four corners are finished. They go to the back: now the last four, in front.',
+    // side version 5: Front (3 in corner_names.cjs) is the target, Right (2) the source, only the half round Top (5) turns; what each move does is from the model
+    work: 'Front is the target. Each corner comes here and gets its 3 leaves.', store: 'Right is the source. The corner with the leaf that you need comes there.', shape: "The leaf goes from Right to Front always in the same way: T', r, T. These two corners stay where they are.", first4: 'First the four corners at the bottom.', last4: 'The first four corners are finished. They go to the back: now the last four, in front.',
     hold: 'Turn the whole puzzle: this corner comes to Front.', both: 'Turn the whole puzzle: this corner comes to Front, and the corner with its leaf to Right.', tilt: 'Turn the whole puzzle round Front, until the corner with the next leaf is at Right.', held: 'This corner is at Front already.', five: 'First get ready, then the same three moves.', same: 'The same three moves again.',
     store3: {
       there: 'This leaf, highlighted in pink, is at the source.', goal: 'We want this leaf to go to the target, along the arrow.', why: ["The left star is an elevator. T' brings it up to the source.", 'There r puts the leaf into it, and T takes it down to the target.'],
