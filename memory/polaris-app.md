@@ -1,4 +1,4 @@
-Saved 2026-12-30 17:17 UTC, commit 89e4d65cd
+Saved 2026-12-30 18:12 UTC, commit 78c5b4a5a
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -39,3 +39,6 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 
 **SIDE VERSION of Step 3 (30 December, evening), Boaz looks at it now.** He said "f is good so can't we use also F, F R L and maybe D too?" and "create a side version". Branch claude/polaris-step3-side (pushed, never for main), private copy: artifact "Polaris app, side version: Step 3 without B", version 1798651014-755b (list_artifacts; the link never goes to git). The normal test copy is unchanged. Only R L D F and l d f; engine.js ROWS, script.js leaves(), cases across, away, round; test/side.mjs (120 cubes solved). English only for the new sentences, no voice. Clip and 7 pictures sent. He asked about the case "last corner has its own leaves in the wrong order": it is in the guide ("The last corners"), in the app and in the side version (link "the last three leaves", p09).
 **For the Guide:** apps/polaris-cube/FOR-THE-GUIDE.md; all else is in the guide already; the QA knows. Waits for Boaz's yes to the new Step 3. If yes: guide first, then merge the side branch into the app, Hebrew, voice (ask: costs money).
+
+**SIDE VERSION 2 (30 December, 20:30 Israel time):** he said of the first one "Still not intuitive, even less. In step 3 I want F the working area and R the store". Built: one shape L (twist) L', see FOR-THE-GUIDE.md. Same side artifact, new content. Waits for his look. If he doesn't like the number of moves: L f' L' takes the store's front gap and saves an r.
+**QA message qa:215:** #225 is on main; Polaris is 1.17 on main (infra's number): merge main, take 1.18. src/pace.js spoken: { slow: .75, normal: 1, quick: 1.12, fast: 1.25 }; app.js new Speed({ box: $('pace'), PACE, turned: ... }); #224: leaves: true in Polaris's line of APPS in apps/shared/test/_auto.cjs. 1.3, 1.12, "Quick", "זריז" are my proposal: show them to Boaz as that. TO DO.
