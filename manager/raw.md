@@ -32,3 +32,7 @@ last: 1798606990
 
 ## new 2026-12-30 07:03 UTC, from sessions-watcher, now
     A fault of the new clear rule, fixed on main (skill manager, "Clear requests"): while you wait for Boaz to type /clear, do NOT stop: take the queue as always. There are Boaz items in it since 06:20 UTC and the Polaris QA clear request. git merge origin/main, then take them. Nothing to answer.
+
+## new 2026-12-30 07:04 UTC, from sessions-watcher, Boaz, now
+    Boaz, in the SessionsWatcher's chat: "Make sure that all the workers and the manager and the session watcher and the cube manager give me times in Israel time, not UTC."
+    It is on main, rules/all-roles.md, "Times for Boaz are Israel time". Please tell each open session of the tree to git merge origin/main and follow it (hw too). Nothing to answer.
