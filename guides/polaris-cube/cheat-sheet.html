@@ -10,6 +10,13 @@
 <link rel="stylesheet" href="../assets/style.css">
 <style>
   .cheat-card img { max-width: 300px; }
+  code { white-space: nowrap; }
+  @media screen and (min-width: 700px) {                       /* top to bottom in three columns, as on paper: no empty cards */
+    .cheat-grid { display: block; columns: 3; column-gap: 10px; }
+    .cheat-card { break-inside: avoid; margin: 0 0 10px; }
+    .cheat-card ul { padding-left: 1.2em; }
+  }
+  @media screen and (prefers-color-scheme: dark) { .cheat-card img { background: #f3f1eb; border-radius: 8px; padding: 5px; } }
   .cheat-card img.small { max-width: 240px; }
   .cheat-card img.near { max-width: 200px; }
   .cheat-card ol { margin: 4px 0; padding-left: 1.3em; }
