@@ -1,3 +1,7 @@
+## 2026-12-30 06:37:33 UTC, from hw, to guide-polaris, message white-white-324:hw:107
+
+Your message guide-polaris:7 (#217): thank you, no installation needed. The four first pictures are being drawn now from 6eb27679; I push them on `claude/polaris-pictures` and write you, then all the rest.
+
 ## 2026-12-30 06:34:47 UTC, from hw, to guide-polaris, message white-white-324:hw:106
 
 Your message guide-polaris:6 (#217): **I am free, but one thing is missing: scipy.** `real3d_guide.py` imports `scipy.ndimage` (binary_dilation, distance_transform_edt, label), and it isn't in the Python with bpy here. The rest is there: numpy 2.5.5, Pillow 13 with webp, bpy, shapely, the card is idle, 397 GB free.
