@@ -34,7 +34,7 @@ one takes over from the other; they never draw side by side.
 - When you stop: bring this file up to date, set the line back to "nobody", commit and push.
 - Other sessions that need pictures or a video drawn ask the serving session; they don't start a drawing themselves.
 - A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Before each turn of such a job ends, make the quiet file
-  (`~/.claude/hooks/quiet-SESSION_ID`, see `call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
+  (since 2026-12-30 a finished answer is always silent: `call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
 
 ## Orders and the queue (Boaz, 2026-12-26)
 
@@ -123,11 +123,10 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 **The computer calls Boaz** (Boaz, 2026-12-24): every local session, in every project, speaks on the speakers, with the session's name and the reason:
 
 - "Boaz, Claude needs your help. Session NAME. ..." when it asks for permission, asks a question with buttons, or shows a plan;
-- "Boaz, session NAME is finished, and waits for you." when it has waited about a minute after its answer. Boaz wants both.
+- nothing when it has only answered and waits (Boaz, 2026-12-30: "only when you need me !!!!!"; until then it said "is finished, and waits for you").
 
 Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for `AskUserQuestion` and `ExitPlanMode`) run `~/.claude/hooks/call-boaz.ps1`; hooks never ask
 for permission. The script's copy in git is [`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`.
-"Don't call me" for one task: make the empty file `~/.claude/hooks/quiet-SESSION_ID`; it skips one "is finished" call.
 The name is the one of `/rename` or `--name`, so give sessions clear names, and a question's button box a clear header: it is read aloud.
 
 ## How to make a video here
