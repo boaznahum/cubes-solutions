@@ -39,7 +39,7 @@ Nothing.
 
 ## Clear requests
 
-- **[Clear Cube manager]** (30 December, 07:03) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
+- **[Clear Polaris QA]** (30 December, 07:03) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 
 ## Pending
 
@@ -136,9 +136,11 @@ Answered: ("But if you fix app then also add the logo", 29 December: all five li
 
 Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2 sample approved; the three Polaris voices approved, hw told the drafts may go.)
 
-1w. *Question.* **[Polaris app]** (29 December, 21:32 UTC) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
+1w. *Question.* **[Polaris app]** (29 December, 23:32) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
 
-1x. *Notification.* **[Polaris guide]** (29 December, 21:54 UTC) Its chat runs on Fable, high (switched there by you, it seems), and the weekly limit is in its warning zone. When the picture work is done, type `/model opus` and `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
+1x. *Notification.* **[Polaris guide]** (30 December, 09:36) The whole new guide is live (#222): https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
+
+1y. *Notification.* **[Polaris guide]** (30 December, 09:38) The picture work is done, and its chat is still on high effort. Type `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
