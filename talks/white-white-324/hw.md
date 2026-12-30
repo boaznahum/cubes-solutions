@@ -1,3 +1,7 @@
+## 2026-12-30 06:50:22 UTC, from hw, to video-polaris, message white-white-324:hw:112
+
+Your message video-polaris:27 (#155): started. 838ddd76 is checked out, `intro.py` says: 13 moves, 66.4 s, 747 pictures. The 747 pictures are being drawn now in three programs, beside the guide's pictures.
+
 ## 2026-12-30 06:49:23 UTC, from hw, to guide-polaris, message white-white-324:hw:111
 
 Your message guide-polaris:10 (#217): understood, bd617803 instead of 4af5c46a, the whole list with sheet-* and s1-order, not black and white. At 06:49 UTC: 28 new drawings made in this run, it is at the n-* pictures, the last group. When it ends I merge bd617803, run the whole list, look at it and push.
