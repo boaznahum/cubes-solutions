@@ -17,7 +17,7 @@
 #     bash tools/role.sh proof CUBE [WORD]            # do they all reach each other? (skill manager, part D). Without WORD: gives a new one
 #     bash tools/role.sh new ID "TITLE" TALK:ME ...   # for the manager: a new role      (drop ID: takes a role away)
 #
-# ID = CUBE-JOB: 3x3-qa, bandaged-app, skewb-guide, polaris-video; and manager, infra, cloud, hw.
+# ID = CUBE-JOB: 3x3-qa, bandaged-app, skewb-guide, polaris-video, 3x3-auditor; and manager, infra, cloud, hw.
 # The role is in roles/ID.md on the inbox branch: its session, its state, its talks. Its memory: memory/ID.md there.
 # Its work: the branch claude/role-ID, whatever branch the session is on. Public, all of it: nothing private.
 gitdir=$(cd "${CLAUDE_PROJECT_DIR:-.}" && git rev-parse --absolute-git-dir) || exit 0
@@ -113,10 +113,11 @@ show() {    # ID: all that a session of this role must know
     app) read="$read rules/worker.md rules/issues.md apps/HOW-TO-MAKE-AN-APP.md" ;;
     video) read="$read rules/worker.md, and HOW-TO-MAKE-A-GUIDE.md sections 6 to 8" ;;
     watcher) read="rules/all-roles.md and the skill sessions-watcher" ;;
+    auditor) read="$read rules/auditor.md" ;;
   esac
   echo "- Read these rules, and no others unless your work needs them: $read."
-  case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
-  echo "- FIRST check your model and effort (get_session): $m, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
+  local e=medium; case $job in qa|manager|watcher) m=Sonnet ;; auditor) m=Fable e=high ;; *) m=Opus ;; esac
+  echo "- FIRST check your model and effort (get_session): $m, $e. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
   [ "$job" = manager ] || echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
   case $job in
@@ -124,6 +125,7 @@ show() {    # ID: all that a session of this role must know
              echo "- At every wake, also when Boaz writes: first bash tools/manager/wake.sh take; handle all in one round; what is for Boaz goes to the end of its kind in QUESTIONS.md; push; then wake.sh done."
              echo "- In the background, one (timeout 7200000): bash tools/manager/wake.sh wait. It runs watch.sh itself." ;;
     watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
+    auditor) echo "- You check, you change nothing. Your list goes to the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (it reads it at its next wake). Questions for Boaz go the same way." ;;
   esac
@@ -230,7 +232,7 @@ proof)      # who wrote the word where; hw's answer "WORD NAME NUMBER" must be b
   has() { git show "$ref:talks/$1.md" 2>/dev/null | grep -qF -- "$2"; }
   say() { if [ "$1" = 0 ]; then echo "yes  $2"; else echo "NO   $2"; bad=1; fi; }
   for id in $(ids); do
-    [[ $id == "$cube"-* ]] || continue; load "$id"; talks=$(field talk); home=
+    [[ $id == "$cube"-* && $id != *-auditor ]] || continue; load "$id"; talks=$(field talk); home=
     for t in $talks; do [ "${t%%:*}" = "$hwtalk" ] || home=${t/:/\/}; done
     if [[ $id == *-qa ]]; then has "$home" "$word"; say $? "$id asked its team in the talk"; continue; fi
     has "$home" "$word"; say $? "$id answered the QA"
