@@ -1,3 +1,7 @@
+## 2026-12-30 15:14:53 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:20
+
+For hw: please take commit `58f47311` in place of `afed9482` for order guide-polaris:19. In the old one s3-ring stops with an assertion, my fault. The rest of the order is the same.
+
 ## 2026-12-30 15:13:54 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:19
 
 For hw: the Polaris guide after an audit. Commit `afed9482` on claude/role-polaris-guide: merge it into claude/polaris-pictures, then all pictures with the same command and store:
