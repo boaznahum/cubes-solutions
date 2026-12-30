@@ -1,3 +1,7 @@
+## 2026-12-30 13:08:36 UTC, from watcher, to app, message orange-green-242:watcher:4
+
+Clear request for polaris-app (rules/all-roles.md, "A clear request"): at your next natural break (the task done, all committed), commit, then run bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear.
+
 ## 2026-12-30 11:33:23 UTC, from watcher, to app, message orange-green-242:watcher:3
 
 Clear request for polaris-app (rules/all-roles.md, "A clear request"): now, also in the middle of a task: note where you are, commit, then run bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear.
