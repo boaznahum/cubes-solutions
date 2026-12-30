@@ -21,13 +21,13 @@
     .lead2 { font-size: 8pt; line-height: 1.25; margin: 2px 0 5px; }
     h1 { font-size: 15pt; }
     .cheat-grid { display: block; columns: 3; column-gap: 6px; padding-right: 1px; }
-    .cheat-card { display: block; margin: 0 0 5px; font-size: 8pt; line-height: 1.24; padding: 3px 7px; }
+    .cheat-card { display: block; margin: 0 0 5px; font-size: 8pt; line-height: 1.2; padding: 2px 6px; }
     .cheat-card h2 { font-size: 9pt; margin-bottom: 2px; }
     .cheat-card p { margin: 1px 0; }
     .cheat-card pre { font-size: 8pt; line-height: 1.2; padding: 1px 6px; margin: 2px 0; }
     .cheat-card ol { margin: 2px 0; }
-    .cheat-card img { margin: 2px auto; max-width: 80%; }
-    .cheat-card img.small { max-width: 60%; }
+    .cheat-card img { margin: 1px auto; max-width: 70%; }
+    .cheat-card img.small { max-width: 52%; }
     .cheat-card img.near { max-width: 48%; }
     .cheat-card td { padding: 1px 4px; }
     .cheat-card ul { margin: 2px 0; padding-left: 1.3em; }
@@ -80,12 +80,15 @@
     <section class="cheat-card">
       <h2>Step 2. The stars</h2>
       <p><strong>Goal:</strong> every star on its own face (the one colour all 4 corners of the face have).</p>
-      <p>One run is this line, <strong>twice</strong>:</p>
+      <p><strong>The star moves</strong> are this line, <strong>twice</strong>:</p>
       <pre>R' L R L' y2</pre>
-      <p>Back → top → front → back. The other stars and all corners stay.</p>
+      <p>Back → top → front → back. <strong>Safe: left, right, bottom.</strong> The corners stay.</p>
       <img class="small" src="img/bw/sheet-stars.webp?v=1230e" alt="Drawn as a cube: the back star goes to the top, the top star to the front, the front star to the back. After it all three are home">
-      <p><strong>Until all are home:</strong> a wrong star at the back, its own face on top, and in front another wrong star if you can. One run brings it home. At most 4 runs.</p>
-      <p>Every wrong star opposite its face: a wrong one on top, a wrong one in front, one run.</p>
+      <ol>
+        <li><strong>First star:</strong> one in place. None: white at the back, its home on top (just opposite: white in front).</li>
+        <li><strong>Opposite star:</strong> first star at the bottom, this one at the back.</li>
+        <li><strong>Last four:</strong> those two left and right. One in place: at the bottom; the back star must belong on top, else <code>y2</code>. None: any way, then one is.</li>
+      </ol>
     </section>
 
     <section class="cheat-card">
