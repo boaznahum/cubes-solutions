@@ -409,7 +409,7 @@ def main():
     names = NAMES or list(pictures)
     if BW:
         arrow = G.round_arrow
-        G.INK, G.MARK, G.swatches = BLACK, BLACK, letters_for_swatches
+        G.INK, G.MARK, G.swatches, G.BW = BLACK, BLACK, letters_for_swatches, True
         G.round_arrow = lambda *a, **k: arrow(*a, ink=BLACK, **k)
     FLAT.draw = draw                                         # figures.py imports it when it draws
     FLAT.COLOUR = dict(R.COLOUR)                             # the colour samples, as on the cube
