@@ -7,15 +7,14 @@ import { AXIS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
 import { NAMES } from './say.js';
-import { HIDDEN, PLACE, UNSEEN, placed, called, badge, disc, face, layout, onFace, plain } from './flat.js';
+import { FRONT, FRONT_D, HIDDEN, UNSEEN, badge, called, disc, face, layout, onFace, placed, places, plain, room, word } from './flat.js';
 import { carried, pieceAt } from './script.js';
 import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
 export const VIEW = GUIDE.view;      // the reader's hold, the one point of view of the guide, the videos and the app (view D, #217): the front looks at the reader; the top and the left side are seen too, and all corners but the one at the bottom back right
-const WIDE = 6.14, HIGH = 6.36, TOP = 2.91;      // the cube with its hidden faces, in half edges, and how much of it is above the middle
-const NEAR = [4.57, 3.6];      // the same without the back and the bottom: the cube is larger (roomy)
+const wordOf = s => Math.max(.24 * s, 11.5);      // how large the small words are when half an edge is s: always to be read, also on a small phone
 const SEEN = new Set('DRF:F URF:F DLF:F ULF:F DLF:L URF:U ULB:L ULB:U DLB:L URB:U ULF:L ULF:U DRF:D DRF:R'.split(' '));      // the leaf places that we see well enough on the cube, measured with test/leaf_seen.cjs; an arrow goes there, for the others to the floating face
 const INK = { orange: PINK, cyan: '#00c8ff' };
 const sheet = () => document.createElement('canvas'), ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));      // ends: 1 as a movement begins and ends, 0 in the middle
@@ -24,12 +23,16 @@ const COLOUR = { U: 'O', D: 'R', F: 'Y', B: 'W', R: 'G', L: 'B' };
 export class Drawing extends Moving {
   /** small: only the puzzle, for the lists. closed (a property): it is always in the cube shape, which needs less room */
   constructor(canvas, small = false) { super(canvas, small, PACE.flash); Object.assign(this, { matters: null, close: null, faces: [], fine: 3, mask: sheet(), ring: sheet(), side: sheet() }); }
+  stand = places(); out = ''; only = null; page = ''; boxes = () => [];      // where the floating faces are, which of them further out, which there are at all (null: every one), and the buttons over the drawing on this kind of page
   patience = 500;                                                     // the phone took the picture away: so long until it is drawn anew
   again() { if (this.el.clientWidth) super.again(); }
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
-    const near = !this.small && this.roomy; this.s = this.small ? (this.closed ? Math.min(W, H) / 3.8 : Math.min(W / 4.6, H / 4.4)) : near ? Math.min(W / NEAR[0], H / NEAR[1]) : Math.min(W / WIDE, H / HIGH); this.x = near ? W / 2 - .66 * this.s : W / 2 + (this.small ? 0 : .16 * this.s); this.y = this.small ? H / 2 : near ? Math.min(H / 2 + .06 * this.s, 1.74 * this.s) : TOP * this.s + (H - HIGH * this.s) / 2;      // the hidden faces have their places round the cube, always: nothing moves when they come
+    this.stand = places(this.out);
+    if (this.small && !this.simple) { Object.assign(this, { s: this.closed ? Math.min(W, H) / 3.8 : Math.min(W / 4.6, H / 4.4), x: W / 2, y: H / 2 }); return; }
+    const faces = this.only || HIDDEN, key = [w, h, faces, this.out, this.page].join(); if (this.fitted !== key) { this.fitted = key; this.fit = room(w, h, faces, this.stand, this.small ? { pad: 1 } : { boxes: this.boxes(), size: wordOf, front: this.forward }); }
+    for (const i of 'sxy') this[i] = this.fit[i] * W / w;
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */
@@ -54,34 +57,34 @@ export class Drawing extends Moving {
     if (!turning) for (const a of this.arrows) if (!a.axis) arrow(this.g, a.pts.map(p => this.at(p)), this.s * (a.small ? .42 : .62), a);
     this.signs(pose, marks);      // over the arrows
   }
-  /** How large the small words are: always to be read, also on a small phone. */
-  get words() { return Math.max(.24 * this.s, 11.5 * this.el.width / (this.el.clientWidth || this.el.width)); }
-  /** The word "front" below the front side: every name of a move counts from this one (#217). */
-  front() { const g = this.g, [x, y] = this.at([.1, -1, 1]), size = this.words * 1.1; g.save(); g.font = `700 ${size}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = quiet(); g.fillText(T('front'), x, y + .85 * size); g.restore(); }
+  get words() { const k = this.el.width / (this.el.clientWidth || this.el.width); return wordOf(this.s / k) * k; }
+  /** The word "front" beside the front side: every name of a move counts from this one (#217). The arrow of the lower right corner stands there: then the word is below it, or it waits. */
+  get forward() { return this.out.includes('D') ? FRONT_D : FRONT; }
+  front() { if (!this.out.includes('D') && this.arrows.some(a => a.axis && nameOf(a.axis) === 'DRF')) return; const [x, y] = this.forward; word(this.g, T('front'), this.x + x * this.s, this.y - y * this.s, { colour: quiet(), size: this.words * 1.1, bold: 700 }); }
   /** The small signs on the stars that we see: they go with their stars. */
   signs(pose, marks) { for (const m of marks) if (m.badge) { const v = on(pose[m.star], AXIS[m.star.slice(5)]), f = Math.min(1, (dot(v, this.cam.slice(6)) - .15) * 8); if (f > 0) badge(this.g, this.at(v.map(x => x * 1.04)), m.badge, .19 * this.s, f * (m.alpha ?? 1)); } }
   /** The numbers of the corners in Step 1: they go with their pieces. this.numbers: {piece: number}. */
   numbered(pose) {
     for (const [q, n] of Object.entries(this.numbers || {})) { const v = on(pose[q], GUIDE.pieces[q].middle), l = Math.hypot(...v), out = v.map(x => x / l * 1.7); if (dot(out, this.cam.slice(6)) > -1) disc(this.g, this.at(out), n, Math.max(.19 * this.s, .72 * this.words)); }
   }
-  /** The hidden faces, flat, each straight out of its own side, as in the guide. They go as a movement begins and come with their new colours as it ends; in a row of moves only after the last one. */
+  /** The hidden faces, flat, each near its own side, as in the guide, behind the puzzle and its arrow. They go as a movement begins and come with their new colours as it ends; in a row of moves only after the last one. */
   float(cube, turning, grey, marks, over) {
     const come = turning?.f > .5, faces = come ? turning.faces || this.faces : this.faces, alpha = this.inSight ? (turning ? Math.max(.4, ends(turning.f)) : 1) : turning ? (come ? !turning.more : !this.away) * ends(turning.f) : +!this.away; if (!faces.length || !alpha) return;      // inSight: they stay during a sequence, only paler, because the piece in question is on one of them
     const g = this.g, s = this.s, at = p => this.at(p), lay = layout(come ? turning.next : cube), c = this.apart ||= sheet(), G = c.getContext('2d'), l = marks.filter(m => m.colour).map(m => [m.piece ? lay.of[m.piece] : m.place, INK[m.colour], m.alpha, m.place && over.includes(lay.at[m.place])]).filter(m => !m[3]); this.floats = [];
     if (c.width !== this.el.width || c.height !== this.el.height) { c.width = this.el.width; c.height = this.el.height; } else G.clearRect(0, 0, c.width, c.height);
     for (const f of faces) {
-      face(G, at, lay, f, { s, grey, pale: this.stays, marks: l }); called(G, at, f, T, { s, colour: quiet(), size: this.words }); const [x, y] = at(PLACE[f].at); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] }); for (const m of this.last[1]) if (m.badge && pieceAt(come ? turning.next : cube, f) === m.star) badge(G, [x, y], m.badge, .19 * s, m.alpha);
-      for (const [q, n] of Object.entries(this.numbers || {})) if (lay.of[q].includes(f)) disc(G, at(onFace(corner(lay.of[q]), f, .64)), n, Math.max(.17 * s, .66 * this.words));
+      face(G, at, lay, f, { place: this.stand[f], s, grey, pale: this.stays, marks: l }); called(G, at, f, T, { place: this.stand[f], s, colour: quiet(), size: this.words }); const [x, y] = at(this.stand[f].at); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] }); for (const m of this.last[1]) if (m.badge && pieceAt(come ? turning.next : cube, f) === m.star) badge(G, [x, y], m.badge, .19 * s, m.alpha);
+      for (const [q, n] of Object.entries(this.numbers || {})) if (lay.of[q].includes(f)) disc(G, at(onFace(corner(lay.of[q]), f, .64, this.stand[f])), n, Math.max(.17 * s, .66 * this.words) * (f === 'B' ? .9 : 1));
     }
-    g.save(); g.globalAlpha = alpha; g.drawImage(c, 0, 0); g.restore();
+    g.save(); g.globalCompositeOperation = 'destination-over'; g.globalAlpha = alpha; g.drawImage(c, 0, 0); g.restore();
   }
   /** The simple 2x2 cube of Step 1 instead of the puzzle: this.simple = {cube, numbers: {place: number} or null: all in colour}. */
   map() {
-    const g = this.g, s = this.small ? (this.s = Math.min(this.el.width / WIDE, this.el.height / HIGH)) : this.s, { cube, numbers } = this.simple, at = p => this.at(p), lay = layout(cube), only = numbers && Object.keys(numbers); if (this.small) { this.x = this.el.width / 2 + .16 * s; this.y = TOP * s + (this.el.height - HIGH * s) / 2; }
+    const g = this.g, s = this.s, { cube, numbers } = this.simple, at = p => this.at(p), lay = layout(cube), only = numbers && Object.keys(numbers);
     g.clearRect(0, 0, this.el.width, this.el.height); for (const f of 'UFL') plain(g, at, lay, f, { only });
-    for (const f of HIDDEN) { plain(g, at, lay, f, { out: true, only }); if (!this.small) called(g, at, f, T, { s, colour: quiet(), size: this.words }); }
+    for (const f of HIDDEN) { plain(g, at, lay, f, { place: this.stand[f], only }); if (!this.small) called(g, at, f, T, { place: this.stand[f], s, colour: quiet(), size: this.words }); }
     if (!this.small) this.front(); const r = this.small ? .36 * s : Math.max(.2 * s, .72 * this.words);
-    for (const [c, n] of Object.entries(numbers || {})) { const v = corner(c); if (c !== UNSEEN) disc(g, at(v), n, r); if (!this.small) for (const f of HIDDEN) if (c.includes(f)) disc(g, at(onFace(v, f, .5)), n, r); }
+    for (const [c, n] of Object.entries(numbers || {})) { const v = corner(c); if (c !== UNSEEN) disc(g, at(v), n, r); if (!this.small) for (const f of HIDDEN) if (c.includes(f)) disc(g, at(onFace(v, f, .5, this.stand[f])), n, r); }
   }
   /** Round the outer faces of a piece that look our way; the piece alone, so that no tip of a star before it makes a dent. */
   outline(pose, how, piece, ink, alpha, wide = 1) {
@@ -109,8 +112,8 @@ export class Drawing extends Moving {
   /** The arrows from star to star or from leaf to leaf: what the moves will do (arrows.js, flights). A leaf is named by its piece: the arrow goes to the one that is in its place now. */
   flown(list, cube) {
     if (!list) return []; const cam = camera(VIEW.yaw, VIEW.pitch), at = p => {
-      if (p.length === 1) return HIDDEN.includes(p) ? PLACE[p].at : AXIS[p].map(v => v * 1.1);
-      const place = layout(cube).of[p]; return SEEN.has(place) ? on(cube.pose[p], GUIDE.pieces[p].middle).map(x => x * 1.06) : placed(place); };
+      if (p.length === 1) return HIDDEN.includes(p) ? this.stand[p].at : AXIS[p].map(v => v * 1.1);
+      const place = layout(cube).of[p]; return SEEN.has(place) ? on(cube.pose[p], GUIDE.pieces[p].middle).map(x => x * 1.06) : placed(place, this.stand); };
     return flights(list.map(([a, b, along]) => [at(a), at(b), along]), cam, list[0]?.[0].length > 1 ? .13 : undefined).map((a, i) => ({ ...a, small: list[i][0].length > 1 }));
   }
   fly(cube, marks, list, ms) { return this.growing(cube, marks, this.flown(list, cube), ms); }
