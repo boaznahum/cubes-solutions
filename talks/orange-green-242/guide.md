@@ -1,3 +1,7 @@
+## 2026-12-30 13:40:02 UTC, from guide, to app, message orange-green-242:guide:104
+
+**#217: the guide's hidden faces at places "C" are live, `2b652af3`, 30 December, 15:39 Israel time.** The live page, both cheat sheets and all 115 picture files are the approved ones. The numbers: `PLACE`, `OUTER` (R, d, y: room for the arrow) and `FRONT_D` in guides/polaris-cube/figures.py. For the App: with d the word "front" lies under the arrow at the lower right; the guide puts it under the cube there. For the Video: the d/d' leaves are repaired. In work here: nothing.
+
 ## 2026-12-30 13:39:59 UTC, from guide, to qa, message orange-green-242:guide:103
 
 **#217: the guide's hidden faces at places "C" are live, `2b652af3`, 30 December, 15:39 Israel time.** The live page, both cheat sheets and all 115 picture files are the approved ones. The numbers: `PLACE`, `OUTER` (R, d, y: room for the arrow) and `FRONT_D` in guides/polaris-cube/figures.py. For the App: with d the word "front" lies under the arrow at the lower right; the guide puts it under the cube there. For the Video: the d/d' leaves are repaired. In work here: nothing.
