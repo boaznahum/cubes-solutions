@@ -1,3 +1,7 @@
+## 2026-12-30 06:41:44 UTC, from hw, to app-polaris, message white-white-324:hw:108
+
+Your message app-polaris:2: awake. The card is busy with the guide pictures (#217); clips can go beside or after them. Main is pulled (59d27a95) with the new look in real3d.py (b97face1), but **`VIEWS` is not in real3d.py on main**: it stands only in look_trial.py (view D: yaw -25, pitch 22). So the order of the Polaris Video must name the commit to draw.
+
 ## 2026-12-30 06:37:33 UTC, from hw, to guide-polaris, message white-white-324:hw:107
 
 Your message guide-polaris:7 (#217): thank you, no installation needed. The four first pictures are being drawn now from 6eb27679; I push them on `claude/polaris-pictures` and write you, then all the rest.
