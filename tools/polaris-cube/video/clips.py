@@ -20,9 +20,10 @@ import real3d_guide as GUIDE  # noqa: E402
 
 GREY = (158, 156, 150)
 OPEN_REST, REST, LAST = 0.6, 0.6, 1.6     # seconds that it stands still: after the corners' half twist, after a move, at the end
+ALL = (0.1, 5.6, *G.FRONT)                # the view with all three hidden faces
 CLIPS = {                                  # before: moves that lead to the first picture, from the solved puzzle. own: the piece with the
     "corner": dict(moves="R", view=NEAR),                      # pink outline. cube: how it ends
-    "stars": dict(moves="R' L R L' y2 R' L R L' y2", view=WIDE, own=("star", (0, 0, -1)), goal=("star", (0, 1, 0)), cube=True),
+    "stars": dict(moves="R' L R L' y2 R' L R L' y2", view=WIDE, own=("star", (0, 0, -1)), goal=("star", (0, 1, 0)), cube=True, ends=ALL),
     "elevator": dict(before="B l B'", moves="B l' B'", view=WIDE, own=("leaf", (1, -1, 1), (1, 0, 0)), goal="B l' B'", cube=True),
 }
 
@@ -55,6 +56,9 @@ def story(clip):
     names = {f for m in moves for f in G.HIDDEN_OF[m[0]]}
     floats = tuple((f, far.get(f, G.PLACE[f][1]), 1.0) for f in I.NORMAL if f in names)
     pics, line, cues = {}, [], {}
+    wide, turning = view, floats
+    if "ends" in c:                                          # the first and last pictures show all three hidden faces
+        view, floats = c["ends"], tuple((f, G.PLACE[f][1], 1.0) for f in I.NORMAL)
 
     def hold(look, seconds):
         line.extend([(look, look, 0, view)] * round(seconds * FPS))
@@ -62,6 +66,15 @@ def story(clip):
     def fade(a, b, seconds):
         n = round(seconds * FPS)
         line.extend((a, b, round(smooth(i / n), 4), view) for i in range(1, n + 1))
+
+    def glide(a, b, to):
+        """From look a to look b, while the view and the floating faces go where they must be."""
+        n = round(0.8 * FPS)
+        for i in range(1, n + 1):
+            t = smooth(i / n)
+            f = I.between(a[2], b[2], t)
+            line.append((a[:2] + (f,) + a[3:], b[:2] + (f,) + b[3:], round(t, 4), tuple(x + (y - x) * t for x, y in zip(view, to))))
+        return b, to
     half = P.matrices(60)
     pose = after(half, c.get("before", ""))
     own = c.get("own")
@@ -83,7 +96,8 @@ def story(clip):
         pics["00-after"] = pose, None, True
         first = ("00-after", "", floats, None, marks)
         if "before" not in c:
-            fade(now, first, 0.5)
+            now, view = glide(now, first[:2] + (turning,) + first[3:], wide)
+            first, floats = now, turning
         now = first
         hold(now, 0.6)
     if clip == "elevator":
@@ -129,7 +143,11 @@ def story(clip):
         for i in range(n + 1):
             pics[f"close-{i:03d}"] = {q: P.spin(axis[q], -60 * smooth(i / n)) @ m if q in axis else m for q, m in pose.items()}, None, False
         cues["close"] = len(line)
-        fade(now, ("close-000", "", floats, None, marks), 0.5)
+        if "ends" in c:
+            floats = tuple((f, G.PLACE[f][1], 1.0) for f in I.NORMAL)
+            now, view = glide(now, ("close-000", "", floats, None, marks), c["ends"])
+        else:
+            fade(now, ("close-000", "", floats, None, marks), 0.5)
         hold(("close-000", "", floats, None, marks), 0.3)
         for i in range(1, n + 1):
             hold((f"close-{i:03d}", "", floats, None, marks), 1 / FPS)

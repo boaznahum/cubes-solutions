@@ -23,7 +23,7 @@ It ends there, in the turning position, as the guide's picture "after R".
 
 | Seen | Voice |
 |---|---|
-| The solved cube | The star moves, on a solved puzzle. |
+| The solved cube, all three hidden faces beside it; the bottom one goes away before the first move and comes back at the end | The star moves, on a solved puzzle. |
 | All corners twist half a click | Twist every corner half a click. |
 | `R'` | R prime. |
 | `L` | L. |
