@@ -21,13 +21,12 @@ export const SAY = {
   small: 'Three sides are hidden. They float beside the puzzle, as if you saw through it: right, back and bottom.',
   star1: 'Now there are no flat sides. Look for the star.', star2: 'The front star faces you, with one arm up: the one highlighted in pink.',
   names: {
-    four: 'The whole solve uses only four corners. Here are their names.', where: { R: 'Right: top front right.', L: 'Left: top front left.', D: 'Down: bottom front right, below Right.', F: 'Front: bottom front left, below Left.' }, place: 'A name is a place, not a piece. Whatever piece sits there now, that is the Right corner.',
+    four: 'The whole solve uses only four corners. Here are their names.', where: { R: 'Right: top front right.', L: 'Left: top front left.', F: 'Front: bottom front left, below Left.', B: 'Back: top back left, behind Left.' }, place: 'A name is a place, not a piece. Whatever piece sits there now, that is the Right corner.',
     letter: 'The letter of a move is the first letter of its corner. R goes round the Right corner.', clock: 'Look straight at the corner. The letter alone is one click clockwise.', prime: "With a small stroke it is one click anticlockwise: R', say R prime.",
     capital: 'A capital letter is a turn: half the puzzle goes round.', small: 'A small letter is a twist: only that corner goes round, with its 3 leaves.', arrow: 'The straight arrow is what the move goes round. The ring shows the way.', pale: 'Full colour moves, pale stays.',
     half: 'Twist every corner half a click: now the puzzle can turn.', y2: 'y2: turn the whole puzzle half way round. The top stays on top.',
     read: 'Read from left to right, one move after the other.', swapped: 'After the four, the front star and the top star have changed places.', undo: 'To undo it, read it backwards and change every way round.',
-    move: { URF: 'R: round the Right corner, clockwise. The front star goes up to the top.', "URF'": "R': the same corner, anticlockwise. The top star comes down to the front.", ULF: 'L: round the Left corner, clockwise. The top star comes down to the front.', "ULF'": "L': the same corner, anticlockwise. The front star goes up to the top.", DRF: 'D: round the Down corner, clockwise. The front star goes to the right.', "DRF'": "D': the same corner, anticlockwise. The right star comes to the front.", DLF: 'F: round the Front corner, clockwise. The left star comes to the front.', "DLF'": "F': the same corner, anticlockwise. The front star goes to the left.",
-      ulf: 'Small l: twist only the Left corner, clockwise.', "ulf'": "l': the same corner, anticlockwise.", drf: 'Small d: twist only the Down corner, clockwise.', "drf'": "d': the same corner, anticlockwise.", dlf: 'Small f: twist only the Front corner, clockwise.', "dlf'": "f': the same corner, anticlockwise." },
+    move: { URF: 'R: round the Right corner, clockwise. The front star goes up to the top.', "URF'": "R': the same corner, anticlockwise. The top star comes down to the front.", ULF: 'L: round the Left corner, clockwise. The top star comes down to the front.', "ULF'": "L': the same corner, anticlockwise. The front star goes up to the top.", urf: 'Small r: twist only the Right corner, clockwise.', "urf'": "r': the same corner, anticlockwise.", dlf: 'Small f: twist only the Front corner, clockwise.', "dlf'": "f': the same corner, anticlockwise.", ulb: 'Small b: twist only the Back corner, clockwise.', "ulb'": "b': the same corner, anticlockwise." },
     chart: 'A capital letter: half the puzzle. A small one: only the corner.', stroke: 'With a small stroke: anticlockwise.',
   },
   // Step 1: the simple cube is the map
@@ -94,19 +93,22 @@ export const SAY = {
       twist: { 'the leaf into the gap': way => `d${way}: the leaf goes into the gap of the right star.`, 'its place into the gap': way => `d${way}: the right place goes into the gap of the right star.` },
       Up: 'B: the right star takes the leaf to the top.', Down: "B': the leaf comes down into its right place.",
     },
-    // side version: across, away and the new round
-    first4: 'First the four corners at the bottom. The bottom face beside the puzzle shows how they fill up.', last4: 'The first four corners are finished. Hold them at the back: now the other four, in front.',
-    across: {
-      there: 'This leaf, highlighted in pink, is at an opposite corner.', goal: 'We want this leaf to go there, along the arrow.', why: ['The corner with the leaf comes to the place of yours, leaves the leaf in the gap there, and goes back.'],
-      turnto: (corner, leaf) => `Turn the whole puzzle: the corner at the ${corner}, its leaf at the ${leaf}.`, held: (corner, leaf) => `You hold it right: the corner at the ${corner}, its leaf at the ${leaf}.`,
-      target: (x, side) => `${x}: the place for the leaf goes to the ${side}.`, Down: x => `${x}: the corner with the leaf comes to the place of yours.`, twist: (x, side) => `${x}: the leaf goes into the gap of the ${side} star.`, Up: x => `${x}: that corner goes back, and the leaf stays here.`,
+    // side version: F works, R is the store, one shape
+    work: 'Front is where you work, at the bottom front left. Each corner comes here and gets its 3 leaves.', store: 'Right is the store. The leaf that you need waits there.', shape: "There is only one way to move a leaf: L, a small twist, L'.", first4: 'First the four corners at the bottom. The bottom face beside the puzzle shows how they fill up.', last4: 'The bottom is finished. It goes to the back: now the last four corners, in front.',
+    hold: 'Turn the whole puzzle: this corner comes to Front.', held: 'This corner is at Front already.', five: 'First get ready, then the same three moves.', same: 'The same three moves again.',
+    fill: {
+      there: 'This leaf, highlighted in pink, is at Back.', goal: 'First we bring it to the store, along the arrow.', why: ['L brings the Back corner to the store. There r takes the leaf over.'],
+      pick: x => `${x}: the leaf comes to the left side.`, Down: 'L: the Back corner comes to the store.', in: 'r: the leaf goes into the store.', Up: "L': the Back corner goes home.", home: 'The leaf is in the store.',
+    },
+    store3: {
+      there: 'This leaf, highlighted in pink, is in the store.', goal: 'We want this leaf to go to Front, along the arrow.', why: ['L brings the store down to Front. There f takes the leaf over.'],
+      pick: x => `${x}: the leaf comes to the top of the store.`, open: x => `${x}: the place for it comes to the bottom.`, Down: 'L: the store comes down to Front.', in: 'f: the leaf goes in at the bottom.', Up: "L': the store goes home.",
     },
     away: {
-      there: 'This leaf, highlighted in pink, is at the corner itself, but in the wrong place.', goal: 'First it goes to another corner, along the arrow. Then it comes back to its right place.', why: ['The other corner comes to the place of yours, takes the leaf with it, and goes back.'],
-      turnto: (corner, leaf) => `Turn the whole puzzle: the corner at the ${corner}, the other one at the ${leaf}.`, held: (corner, leaf) => `You hold it right: the corner at the ${corner}, the other one at the ${leaf}.`,
-      target: (x, side) => `${x}: this leaf goes to the ${side}.`, Down: x => `${x}: the other corner comes to the place of yours.`, twist: (x, side) => `${x}: the leaf goes out of the gap of the ${side} star.`, Up: x => `${x}: the other corner goes back and takes the leaf with it.`, home: 'The leaf is at the other corner now. Next it comes back.',
+      there: 'This leaf, highlighted in pink, is at Front, but in the wrong place.', other: 'This leaf, highlighted in pink, is at Front, but it belongs to another corner.', goal: 'First it goes up to the store, along the arrow.', why: ['The same three moves also take a leaf up to the store.'],
+      pick: x => `${x}: the leaf comes to the top of the store.`, open: x => `${x}: this leaf comes to the bottom.`, Down: 'L: the store comes down to Front.', in: 'f: the store takes the leaf.', Up: "L': the store goes home, with the leaf.", home: 'The leaf is in the store.',
     },
-    round3: { low: way => `d${way}: twist only the Down corner, ${way ? 'anticlockwise' : 'clockwise'}.`, Down: "R': this corner comes down to the Down corner.", Up: 'R: this corner goes back up.' },
+    round3: { hold: 'Turn the whole puzzle: this corner comes to Right.', held: 'This corner is at Right already.', why: 'The same three moves, twice, with one small r between them.', Down: 'L: this corner comes down to Front.', in: way => `f${way}: twist only the Front corner, ${way ? 'anticlockwise' : 'clockwise'}.`, Up: "L': this corner goes home.", between: way => `r${way}: twist only the Right corner, ${way ? 'anticlockwise' : 'clockwise'}.` },
     round: {
       there: 'Its own three leaves, highlighted in pink, are all here, but each one place round.', goal: 'We want all three to go one place round, along the arrows.', why: ['No corner is left to carry them to. So all three go round here, at once.'],
       turnto: 'Turn the whole puzzle: this corner at the top front left.', held: 'You hold it right: this corner at the top front left.',

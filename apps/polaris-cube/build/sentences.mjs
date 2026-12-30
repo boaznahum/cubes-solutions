@@ -12,7 +12,7 @@ export function sentences() {
   for (const name in LESSONS) for (const s of lesson(name)) for (const a of s.acts) out.add(a.say || a);
   const walk = (v, path) => {
     if (typeof v === 'string') out.add(v); else if (typeof v !== 'function') Object.entries(v).forEach(([k, x]) => walk(x, path ? `${path}.${k}` : k));
-    else if (path === 'leaf.corner') CORNER.forEach(r => out.add(v(...r.map(n => letter[n])))); else if (WITH[path]) of(v, WITH[path]).forEach(t => out.add(t)); else if (/\.(twist|short)\./.test(path)) ['', "'"].forEach(way => out.add(v(way))); else if (/^leaf\.(across|away|round3)/.test(path)) ;      // side version: no clips yet
+    else if (path === 'leaf.corner') CORNER.forEach(r => out.add(v(...r.map(n => letter[n])))); else if (WITH[path]) of(v, WITH[path]).forEach(t => out.add(t)); else if (/\.(twist|short)\./.test(path)) ['', "'"].forEach(way => out.add(v(way))); else if (/^leaf\.(fill|store3|away|round3)/.test(path)) ;      // side version: no clips yet
     else throw new Error(`no words for ${path}`);
   };
   walk(mine, ''); return [...out];

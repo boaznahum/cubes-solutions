@@ -30,7 +30,7 @@ export const pieceAt = (cube, place) => (place.includes(':') ? Object.keys(cube.
 const gone = (place, m) => { if (m.kind !== 'hold' && m.kind !== 'cube') return place; const [axis, degrees] = m.kind === 'cube' ? [[0, 1, 0], m.what] : turned(m.what); const m3 = spin(axis, degrees), face = f => faceOf(on(m3, AXIS[f])); if (place.includes(':')) { const [c, f] = place.split(':'); return `${nameOf(on(m3, corner(c)))}:${face(f)}`; } return place.length === 1 ? faceOf(on(m3, AXIS[place])) : nameOf(on(m3, corner(place))); };
 export const carried = (marks, m) => marks.map(x => (x.place ? { ...x, place: gone(x.place, m) } : x));
 /** A movement in words, for "I'm lost". */
-export const called = m => (m.kind === 'all' ? `every corner was twisted ${m.what < 0 ? 'back ' : ''}half a click` : m.kind === 'hold' ? (m.what === 'UR' ? 'the turn to the left' : 'the whole puzzle was turned') : { "URF'": 'Right down', URF: 'Right up', ULF: 'Left down', "ULF'": 'Left up', DRF: 'the turn D', "DRF'": "the turn D'", DLF: 'the turn F', "DLF'": "the turn F'" }[m.what] || 'a twist');
+export const called = m => (m.kind === 'all' ? `every corner was twisted ${m.what < 0 ? 'back ' : ''}half a click` : m.kind === 'hold' ? (m.what === 'UR' ? 'the turn to the left' : 'the whole puzzle was turned') : { "URF'": 'Right down', URF: 'Right up', ULF: 'Left down', "ULF'": 'Left up', }[m.what] || 'a twist');
 /** A movement of Step 3 in the title. */
 const called3 = a => short(a.m);
 /** The side colours of the white corner at a place, in the order of the ring. */
@@ -62,11 +62,11 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
     round++;
     if (taught) ;      // the introduction said it
     else if (slow) {
-      const label = (place, l) => ({ place, label: l }), four = [label('URF', 'Right'), label('ULF', 'Left'), label('DRF', 'Down'), label('DLF', 'Front')], star = { piece: pieceAt(cube, 'F'), colour: 'orange' };
+      const label = (place, l) => ({ place, label: l }), four = [label('URF', 'Right'), label('ULF', 'Left'), label('DLF', 'Front'), label('ULB', 'Back')], star = { piece: pieceAt(cube, 'F'), colour: 'orange' };
       step({ title: 'Which side is the front?', acts: [SAY.star1, { say: SAY.star2, marks: [star], rest: true }], marks: [star] });
-      step({ title: 'Four corners have a name', acts: [N.four, ...'RLDF'.split('').map((k, i) => ({ say: N.where[k], marks: four.slice(0, i + 1) })), N.place], marks: four });
+      step({ title: 'Four corners have a name', acts: [N.four, ...'RLFB'.split('').map((k, i) => ({ say: N.where[k], marks: four.slice(0, i + 1) })), N.place], marks: four });
       step({ title: 'The names of the moves', acts: [N.letter, N.clock, N.prime], chart: ['URF', "URF'"] });
-      step({ title: 'Capital or small letter', acts: [N.arrow, N.capital, N.small, N.pale], chart: ['ULF', 'ulf'] });
+      step({ title: 'Capital or small letter', acts: [N.arrow, N.capital, N.small, N.pale], chart: ['URF', 'urf'] });
     } else step({ title: 'The names of the moves', acts: [N.letter, N.clock, N.prime, N.capital, N.small], chart: true });
   }
   /** One stage of the guide, from here to its end: its first words, the answers of the engine as steps (tell), its last words. mine: what a new part has in mind. */
@@ -140,23 +140,21 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
   }
   // ---- Step 3: one answer of the engine: a leaf from an opposite corner, a leaf at its own corner in the wrong place, or the last three leaves of a corner
   function leaves(hit) {
-    // SIDE VERSION: no B; the engine's answers are across, away and round
-    const L = SAY.leaf[hit.case], A = SAY.leaf, see = look(cube), was = rightLeaves(see).length, moves = hit.acts.map(a => ({ ...a, m: act(a) })), hold = moves.find(a => a.hold)?.m, turns = moves.filter(a => !a.hold), round3 = hit.case === 'round', away = hit.case === 'away';
-    const by = l => [...l].sort((a, b) => 'WYBGRO'.indexOf(a) - 'WYBGRO'.indexOf(b)), at = (place, colour) => ({ piece: pieceAt(cube, place), colour }), home = `${hit.corner}:${hit.place}`, off = `${hit.source}:${away ? hit.over : hit.leaf}`;
-    const names = by([...hit.corner].map(f => see[`${hit.corner}.${f}`])), two = round3 ? null : by([...see[away ? home : off]]);
-    round++; count = was; const nth = (runs[hit.case] = (runs[hit.case] || 0) + 1), long = slow && nth <= (hit.case === 'across' ? 3 : 1);      // the reasons: only for the beginner's first ones of each kind
-    const mine = round3 ? [...hit.corner].map(f => at(`${hit.corner}:${f}`, 'orange')) : [at(away ? home : off, 'orange')], room = round3 ? [] : [at(away ? off : home, 'cyan')], target = { place: hit.corner, colour: 'cyan' }, spot = place => ({ place, colour: 'cyan' }), held = round3 ? 'ULF' : hit.held;
-    const PLACES = { URF: 'top front right', ULF: 'top front left', DRF: 'bottom front right', DLF: 'bottom front left', DRB: 'bottom back right', DLB: 'bottom back left' }, SIDE = { D: 'bottom', L: 'left', R: 'right' };
-    const corners3 = [hit.source, hit.corner], where = q => (q.startsWith('leaf') ? leafPlace(cube, q).split(':')[0] : nameOf(cap(cube.pose[q], q))), good = rightLeaves(see), finished = CORNERS.map(nameOf).filter(c => [...c].every(f => good.includes(`${c}:${f}`)));      // what is finished keeps its colours in all that comes after (Boaz, 2026-12-30)
-    const near = new Set(Object.keys(cube.pose).filter(q => !q.startsWith('leaf') || corners3.includes(where(q)) || finished.includes(where(q)))), colour3 = q => near.has(q), seen = [...room, ...mine], title = round3 ? 'The last three leaves' : `${Big(NAMES[two[0]])}-${NAMES[two[1]]} leaf`;
-    const all = (c, l) => l.reduce((o, m) => move(o, m).next, c), start = hold ? all(cube, [hold]) : cube, ends = round3 && all(start, turns.map(a => a.m)), flies = round3 ? mine.map(m => [m.piece, pieceAt(start, leafPlace(ends, m.piece))]) : [[mine[0].piece, room[0].piece]];
-    const words = f => (round3 ? f : f(PLACES[hit.held], PLACES[hit.from])), order = hit.first ? once(A.first4) : open?.stage === 'leaves' && !steps.length ? [] : once(A.last4);
-    step({ title: round3 ? title : 'Which leaf?', acts: [...order, { say: A.corner(...names), marks: [target] }, ...(round3 || away ? [] : [A.needs(...two)]), ...(hit.case === 'across' ? once(A.twin) : []), { say: L.there, marks: seen }, { say: L.goal, flies, rest: true }, ...once(SAY.hidden), hold ? { move: hold, say: words(L.turnto) } : words(L.held)], marks: seen, flies, colour3, wait: true });
-    const way = m => (m.what.endsWith("'") ? "'" : ''), side = round3 ? '' : SIDE[hit.spot.split(':')[1]], said = a => (round3 ? (a.say === 'low' ? A.round3.low(way(a.m)) : a.say === 'twist' ? L.twist.twist(way(a.m)) : A.round3[a.say]) : L[a.say](short(a.m), side));
-    if (long) step({ title: 'What the moves do', part: title, acts: [...L.why.map(say => ({ say, flies })), ...(round3 ? [L.against[hit.clockwise ? 1 : 0]] : once(A.gap))], before: seen, marks: seen, flies, colour3 });
-    const goal = round3 ? [] : [spot(away ? hit.gone : hit.spot)], end = rightLeaves(look(all(start, turns.map(a => a.m)))).length - was;
-    const marksOf = a => (round3 ? mine : a.say === 'Up' ? [...goal, ...mine] : a.say === 'twist' && !away ? [...goal, ...mine] : seen);
-    step({ title: called3(turns[0]), sequence: turns.map(called3), arrows: true, part: title, acts: [{ say: A.all[turns.length], flies, rest: true }, ...turns.map(a => ({ move: a.m, say: said(a), marks: marksOf(a) })), round3 ? L.home : away ? L.home : A.home(...two), ...(!round3 && !away && end > 1 ? [A.more[end - 1]] : end < (away ? 0 : 1) ? [A.left] : [])], before: seen, marks: round3 ? mine : [...goal, ...mine], colour3, inSight: true, wait: slow });
+    // SIDE VERSION: the working corner is at Front, the store is Right; the engine's answers: store, fill, away, round
+    const A = SAY.leaf, L = { store: A.store3, fill: A.fill, away: A.away, round: A.round }[hit.case], see = look(cube), was = rightLeaves(see).length, moves = hit.acts.map(a => ({ ...a, m: act(a) })), hold = moves.find(a => a.hold)?.m, turns = moves.filter(a => !a.hold), round3 = hit.case === 'round', away = hit.case === 'away', fill = hit.case === 'fill';
+    const by = l => [...l].sort((a, b) => 'WYBGRO'.indexOf(a) - 'WYBGRO'.indexOf(b)), at = (place, colour) => ({ piece: pieceAt(cube, place), colour }), target = { place: hit.corner, colour: 'cyan' }, spot = place => ({ place, colour: 'cyan' });
+    const [off, to] = round3 ? [] : away ? [`${hit.corner}:${hit.place}`, `${hit.source}:${hit.leaf}`] : [`${hit.source}:${hit.leaf}`, fill ? `${hit.store}:${hit.to}` : `${hit.corner}:${hit.place}`], mine = round3 ? [...hit.corner].map(f => at(`${hit.corner}:${f}`, 'orange')) : [at(off, 'orange')], room = round3 ? [] : [at(to, 'cyan')], seen = [...room, ...mine];
+    const names = by([...hit.corner].map(f => see[`${hit.corner}.${f}`])), two = round3 ? null : by([...see[off]]); round++; count = was; const nth = (runs[hit.case] = (runs[hit.case] || 0) + 1), long = slow && nth === 1;      // the reasons: only for the beginner's first one of each kind
+    const all = (c, l) => l.reduce((o, m) => move(o, m).next, c), start = hold ? all(cube, [hold]) : cube, after = all(start, turns.map(a => a.m)), flies = round3 ? mine.map(m => [m.piece, pieceAt(start, leafPlace(after, m.piece))]) : [[mine[0].piece, room[0].piece]];
+    const corners3 = [hit.source, hit.corner, hit.store], where = q => (q.startsWith('leaf') ? leafPlace(cube, q).split(':')[0] : nameOf(cap(cube.pose[q], q))), good = rightLeaves(see), finished = CORNERS.map(nameOf).filter(c => [...c].every(f => good.includes(`${c}:${f}`)));      // what is finished keeps its colours in all that comes after (Boaz, 2026-12-30)
+    const near = new Set(Object.keys(cube.pose).filter(q => !q.startsWith('leaf') || corners3.includes(where(q)) || finished.includes(where(q)))), colour3 = q => near.has(q), title = round3 ? 'The last three leaves' : `${Big(NAMES[two[0]])}-${NAMES[two[1]]} leaf`;
+    if (slow && !known.has(A.shape)) { const l = [{ place: 'DLF', label: 'Front' }, { place: 'URF', label: 'Right' }]; known.add(A.shape); step({ title: 'Front works, Right is the store', acts: [{ say: A.work, marks: [l[0]] }, { say: A.store, marks: l }, A.shape], marks: l, colour3 }); }
+    const order = hit.first ? once(A.first4) : runs.last4 || hold?.what === undefined ? [] : once(A.last4), holds = round3 ? [A.round3.hold, A.round3.held] : [A.hold, A.held], first3 = hold ? [{ move: hold, say: holds[0] }] : known.has(hit.corner + hit.mine.corner) ? [] : [holds[1]]; known.add(hit.corner + hit.mine.corner);
+    step({ title: round3 ? title : 'Which leaf?', acts: [...order, { say: A.corner(...names), marks: [target] }, ...first3, ...(round3 || away ? [] : [A.needs(...two)]), { say: away && !hit.own ? L.other : L.there, marks: seen }, { say: L.goal, flies, rest: true }, ...once(SAY.hidden)], marks: seen, flies, colour3, wait: true });
+    const way = m => (m.what.endsWith("'") ? "'" : ''), said = a => { if (round3) { const w = A.round3[a.say === 'twist' ? 'in' : a.say]; return typeof w === 'function' ? w(way(a.m)) : w; } const w = L[['fill', 'out'].includes(a.say) ? 'in' : a.say]; return typeof w === 'function' ? w(short(a.m)) : w; };
+    if (long) step({ title: 'What the moves do', part: title, acts: [...(round3 ? [A.round3.why, L.against[hit.clockwise ? 1 : 0]] : L.why).map(say => ({ say, flies }))], before: seen, marks: seen, flies, colour3 });
+    const goal = round3 ? [] : [spot(leafPlace(after, mine[0].piece))], end = rightLeaves(look(after)).length - was, marksOf = a => (round3 ? mine : ['in', 'out', 'fill', 'Up'].includes(a.say) ? [...(a.say === 'Up' ? goal : []), ...mine] : seen);
+    step({ title: called3(turns[0]), sequence: turns.map(called3), arrows: true, part: title, acts: [{ say: round3 ? A.all[7] : turns.length > 3 ? A.five : A.same, flies, rest: true }, ...turns.map(a => ({ move: a.m, say: said(a), marks: marksOf(a) })), round3 ? L.home : away || fill ? L.home : A.home(...two), ...(!round3 && !away && !fill && end > 1 ? [A.more[end - 1]] : end < (away || fill ? 0 : 1) ? [A.left] : [])], before: seen, marks: round3 ? mine : [...goal, ...mine], colour3, inSight: true, wait: slow });
   }
   // ---- The end: every corner back half a click; before it one more click for those that would close with the wrong colours
   function close() {
