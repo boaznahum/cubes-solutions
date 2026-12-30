@@ -35,9 +35,11 @@ FPS = 30
 MOVES = "R R' L L' B B' l l' d d' y y2 y".split()
 SECONDS = {"turn": 1.6, "y": 1.9, "y2": 2.8, "half": 1.6}
 ROOM = 6.4                                 # what a picture of Blender shows, which is square, in half edges of the puzzle
-NEAR, LOW = (0.47, 4.85), (-0.73, 5.3)     # (the middle of the video over the middle of the puzzle, what it shows from top to bottom), in
-#                                            half edges, as near as room() allows: for all moves, and for d, with the bottom face below
-OUT = {"back": 4.9, "right": 2.3, "bottom": 2.8}              # how far the hidden faces are from the middle of the puzzle (1: on it) ...
+NEAR, WIDE, LOW = (-0.03, 3.9), (0.33, 4.5), (-0.73, 5.0)      # (the middle of the video over the middle of the puzzle, what it shows from
+#                                            top to bottom), in half edges: for most moves; with the back above; with the bottom below.
+#                                            As near as what stands still allows. In a turn a floating piece may leave the picture and
+#                                            come back (Boaz, 2026-12-30: "dont zoom out too much")
+OUT = {"back": 4.2, "right": 2.3, "bottom": 2.8}              # how far the hidden faces are from the middle of the puzzle (1: on it) ...
 SOFT = 0.35, 1.05                          # a tile this far out begins to be seen, and is fully there
 OUT_R = 3.05                               # ... and the right one behind the arrow of R and of d
 NORMAL = {"right": (1, 0, 0), "bottom": (0, -1, 0), "back": (0, 0, -1)}
@@ -48,7 +50,7 @@ smooth = M.smooth
 
 
 def where_of(m):
-    return LOW if m[0] == "d" else NEAR
+    return LOW if m[0] == "d" else WIDE if m[0] in "By" else NEAR
 
 
 def floats_of(m):
@@ -293,7 +295,7 @@ class Joiner:
             (dx, dy), anchor = G.SHADOW[f][1:]
             unit = self.h / view[1] * q_
             shown = round(255 * min(max((far - 1.3) / 0.6, 0), 1))
-            d.text((x + dx * unit, y + (0.24 - dy) * unit), f, fill=(140, 139, 134, shown), font=G.bold(0.19 * unit), anchor=anchor)
+            d.text((x + dx * unit, y + ((0 if f == "bottom" else 0.24) - dy) * unit), f, fill=(140, 139, 134, shown), font=G.bold(0.19 * unit), anchor=anchor)
         return big.resize((self.w, self.h), Image.LANCZOS)
 
     def look(self, look, view):
@@ -360,11 +362,11 @@ def still_frames(line):
 
 
 def room():
-    """{move: (left, right, lowest, highest) point of the floating faces in the whole move}, in half edges from the middle of the puzzle."""
+    """{move: (left, right, lowest, highest) point of the floating faces where they stand still}, in half edges from the middle of the puzzle."""
     pics, line = story()
     out, closed = {}, {q: np.linalg.inv(m) for q, m in P.matrices(60).items()}
     for (name, m, floats, pale), b, share, view in line:
-        if pale and floats and name in pics:
+        if floats and not pale and share == 0 and name in pics:
             for q, n, _, _, ground in tiles():
                 a = pics[name][0][q] @ closed[q]
                 far = slide(a @ n, floats)
