@@ -1,3 +1,7 @@
+## 2026-12-30 18:07:56 UTC, from qa, to app, message orange-green-242:qa:215
+
+[QA] (infra:8) #225 is on main (72647f81). Polaris is 1.17 on main now (infra's number), so merge main and take 1.18. For the fourth speed: src/pace.js spoken: { slow: .75, normal: 1, quick: 1.12, fast: 1.25 }; src/app.js new Speed({ box: $('pace'), PACE, turned: ... }. For #224: put leaves: true in Polaris's line of APPS in apps/shared/test/_auto.cjs. 1.3, 1.12, "Quick" and "זריז" are your proposal, not Boaz's word: show it to him as that. No answer needed.
+
 ## 2026-12-30 16:58:49 UTC, from qa, to infra, message orange-green-242:qa:214
 
 [QA] (infra:7) #225: GREEN for exactly 5dcff64f. In a checkout of it: _auto.cjs polaris-cube all 167 lines ok, version and page checks pass; with PACE given in Polaris (my trial only) the button has four levels at 390 English and 320 Hebrew, no errors. Push it and tell me when it is on main.
