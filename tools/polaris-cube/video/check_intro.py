@@ -1,6 +1,7 @@
 """Checks a finished clip of intro.py against its script and the small stills (intro.py draw STILLS 540 12 --stills).
 
     python3 check_intro.py CLIP.mp4 STILLS SHEET.jpg
+    python3 check_intro.py CLIP.mp4 STILLS SHEET.jpg 1314 1990      # and these frames of the video beside their stills: SHEET-beside.jpg
 
 Prints the number of frames, the largest change where the picture should stand still, the largest step anywhere (a jump), and how
 far the stills are from the video at their places (mean, of 255). SHEET.jpg: 20 frames over the whole clip, to look at.
@@ -29,3 +30,13 @@ print('stills against the video, worst',sorted(w)[-4:],len(w))
 o=Image.new('RGB',(W*4,H*5))
 for k,t in enumerate(np.linspace(0,len(v)-1,20).astype(int)): o.paste(Image.fromarray(v[t].astype('uint8')),(k%4*W,k//4*H))
 o.save(sys.argv[3],quality=88)
+if sys.argv[4:]:
+    o = Image.new('RGB', (1920, 540 * len(sys.argv[4:])))
+    for k, i in enumerate(map(int, sys.argv[4:])):
+        one = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(i / 30), '-i', f, '-frames:v', '1', '-vf', 'scale=960:540:flags=area',
+                              '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+        a, b = Image.frombytes('RGB', (960, 540), one), j.frame(line[i])
+        o.paste(a, (0, k * 540))
+        o.paste(b, (960, k * 540))
+        print(i, 'mean difference of red, green, blue', np.abs(np.asarray(a, int) - np.asarray(b, int)).mean((0, 1)).round(1))
+    o.save(sys.argv[3].replace('.jpg', '-beside.jpg'), quality=90)
