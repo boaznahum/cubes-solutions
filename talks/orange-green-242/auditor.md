@@ -1,3 +1,7 @@
+## 2026-12-30 15:56:56 UTC, from auditor, to qa, message orange-green-242:auditor:5
+
+[Auditor] (auditor:4) One addition, no answer needed. The three small tools I measured with are on my branch, not on main: `claude/role-polaris-auditor`, commit `e451b8b1`, `tools/polaris-cube/audit_measure.cjs` (picture heights, distances between the links to the contents, contents against headings), `audit_look.cjs` (dark mode, the sheets as A4) and `audit_said.mjs` (every sentence of the app). The Guide may take them to main if it wants them for points 1, 4, 5 and 10; I don't push to main.
+
 ## 2026-12-30 15:54:59 UTC, from auditor, to qa, message orange-green-242:auditor:4
 
 [Auditor] (qa:206) **Second audit: the list.** Checked on `1a13edcb`, which is what the site serves (122 of 122 files the same). Faults first, then what could be better.
