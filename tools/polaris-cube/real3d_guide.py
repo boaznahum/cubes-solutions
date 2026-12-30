@@ -42,20 +42,26 @@ NAMES = [a for a in ARGS if a not in ("--count", "--bw")]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import real3d as R  # noqa: E402  (it puts guides/polaris-cube on the path)
+import arrows3d as A  # noqa: E402
 import figures as G  # noqa: E402
 import render as FLAT  # noqa: E402
 from model import AXIS, corner  # noqa: E402
 
 LOOK = hashlib.sha1(open(R.__file__, "rb").read()).hexdigest()[:8]          # a change of real3d.py: everything anew
+ARROWS = A.VERSION                                        # of arrows3d.py: only what has such an arrow
+BODY, EDGE = 253, 254                                        # an arrow in the picture of numbers
 SS = 2                                                      # drawn at twice the size, as render.py does
 PINK, WHITE, ORANGE, DEEP = G.MARK, (255, 255, 255), (240, 120, 0), (214, 78, 0)
 PIECES = list(R.OUTLINES)
 SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
-PICTURES = {"turn.webp": "turn_render", "s1-order.webp": "step1_order",
-            "s1-ready.webp": "step1_ready", "s1-turn.webp": "turn_and_twist", "s1-twist.webp": "turn_and_twist", "s2-goal.webp": "step2_pictures",
+PICTURES = {"turn.webp": "turn_and_twist", "twist.webp": "turn_and_twist",
+            "s1-order.webp": "step1_order", "s1-ready.webp": "step1_ready", "s1-simple.webp": "step1_simple", "s1-eight.webp": "step1_simple", "s1-next.webp": "step1_simple", "s2-goal.webp": "step2_pictures",
             "s2-three.webp": "step2_pictures", "s2-corner-1.webp": "step2_pictures", "s2-corner-2.webp": "step2_pictures",
             "s2-moves.webp": "step2_moves", "s2-cycle.webp": "step2_moves",
-            "s3-elevator.webp": "step3_pictures", "s3-round.webp": "step3_round", "s1-goal.webp": "step1_goal", "s3-goal.webp": "step3_goal",
+            "s2-demo.webp": "step2_pictures", "s3-corners.webp": "step3_corners", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures", "s3-round.webp": "step3_round", "s3-goal.webp": "step3_goal",
+            "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-ways.webp": "notation_ways",
+            **{f"n-{n}.webp": "notation_moves" for n in ("L-l", "R", "L", "B", "l-small", "d")}, "n-read.webp": "notation_read",
+            **{f"s1-ex-{n}.webp": "step1_example_pictures" for n in (2, 3, 4)},
             **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "short", "round")}}
 BW_PICTURES = {n: PICTURES[n] for n in PICTURES if n.startswith("sheet-")} | {"s1-order.webp": "step1_order"}
 BLACK, LIGHT, INSIDE = (22, 22, 20), (222, 220, 214), (170, 168, 162)
@@ -77,7 +83,7 @@ def grey_pieces(only):
 
 def numbers(path, **view):
     """Draws every side of every piece in a flat colour of its own; -> an array of side numbers (0: nothing, 255: the
-    skirts, plates and the dark inside)."""
+    skirts, plates and the dark inside; BODY and EDGE: an arrow of arrows3d.py)."""
     import bpy
     scene, old = bpy.context.scene, []
 
@@ -93,7 +99,10 @@ def numbers(path, **view):
             t.links.new(e.outputs[0], o.inputs["Surface"])
         return m
     for o in scene.objects:
-        if o.type == "MESH":
+        if o.type == "MESH" and "arrow" in o:
+            old.append((o, 0, o.data.materials[0]))
+            o.data.materials[0] = A.material("number", (), edge=o["arrow"] == EDGE, flat=o["arrow"])
+        elif o.type == "MESH":
             q = next((q for q in PIECES if R.build.pieces[q] == o), None)
             for i in range(len(o.data.materials)):
                 old.append((o, i, o.data.materials[i]))
@@ -107,18 +116,33 @@ def numbers(path, **view):
     return np.where(a[..., 3] > 127, a[..., 0], 0)
 
 
-def shot(state, turning, grey, pale, view, px, scale):
-    """One Blender picture and its side numbers, from the store or drawn now."""
-    key = repr((sorted(map(repr, state.items())), turning, grey, pale, sorted(view.items()), px, scale, SAMPLES, LOOK))
+def solid_arrows(arrows, view):
+    """Puts the arrows (corner, way, wide, ink) into the scene, in place of the old ones."""
+    A.clear()
+    eye = FLAT.camera(view["front"], view["top"], view["yaw"], view["pitch"], 0, view["at"])[2]
+    for c, way, wide, ink in arrows:
+        A.put(corner(c), way, wide, eye, ink)
+
+
+def arrow_key(arrows, view):
+    """What the arrows add to the name of a finished drawing."""
+    eye = FLAT.camera(view["front"], view["top"], view["yaw"], view["pitch"], 0, view["at"])[2]
+    leans = (("leans", A.TILT),) if any(A.edge_on(corner(a[0]), eye) for a in arrows) else ()
+    return (arrows, ARROWS) + leans if arrows else ()
+
+
+def shot(state, turning, grey, pale, view, px, scale, arrows=()):
+    """One Blender picture, its side numbers and those with the arrows, from the store or drawn now."""
+    key = repr((sorted(map(repr, state.items())), turning, grey, pale, sorted(view.items()), px, scale, SAMPLES, LOOK) + arrow_key(arrows, view))
     path = os.path.join(STORE, hashlib.sha1(key.encode()).hexdigest()[:16])
     shot.asked[path] = None
     if COUNT:
-        return Image.new("RGBA", (px, px), (128, 128, 128, 255)), None
+        return Image.new("RGBA", (px, px), (128, 128, 128, 255)), None, None
     if not os.path.exists(path + ".npy"):
         if SHARE:
             i, n = map(int, SHARE.split("/"))
             if (len(shot.asked) - 1) % n != i - 1:
-                return Image.new("RGBA", (px, px), (128, 128, 128, 255)), None
+                return Image.new("RGBA", (px, px), (128, 128, 128, 255)), None, None
         t0 = time.time()
         os.makedirs(STORE, exist_ok=True)
         if not hasattr(R.build, "pieces"):
@@ -128,29 +152,38 @@ def shot(state, turning, grey, pale, view, px, scale):
         R.paint(state, grey, pale)
         R.pose(view["twist"], (turning[0], -turning[1]) if turning else None)
         where = {k: v for k, v in view.items() if k != "twist"}
+        solid_arrows(arrows, view)
         R.render(path + ".png", px=px, samples=SAMPLES, scale=scale, **where)
+        if arrows:
+            np.save(path + ".arrow.npy", numbers(path + ".id.png", px=px, scale=scale, **where))
+            A.clear()
         np.save(path + ".part.npy", numbers(path + ".id.png", px=px, scale=scale, **where))
         os.replace(path + ".part.npy", path + ".npy")
         print(f"drawn in {time.time() - t0:.0f} s", flush=True)
-    return Image.open(path + ".png").convert("RGBA"), np.load(path + ".npy").astype(int)
+    ident = np.load(path + ".npy").astype(int)
+    return Image.open(path + ".png").convert("RGBA"), ident, np.load(path + ".arrow.npy").astype(int) if arrows else ident
 
 
 shot.asked = {}
 
 
-def lined(state, turning, grey, view, px, scale, mirrored):
+def lined(state, turning, grey, view, px, scale, mirrored, arrows=()):
     """The black-and-white picture, from the side numbers alone: a black line round every side, white with its colour's
     letter for a piece that matters, light grey for one that doesn't. mirrored: the letters are written the other way
     round, for a floating face, which figures.py mirrors."""
-    path = os.path.join(STORE, "bw" + hashlib.sha1(repr((turning, sorted(view.items()), px, scale, LOOK)).encode()).hexdigest()[:16])
+    path = os.path.join(STORE, "bw" + hashlib.sha1(repr((turning, sorted(view.items()), px, scale, LOOK) + arrow_key(arrows, view)).encode()).hexdigest()[:16])
     if not os.path.exists(path + ".npy"):
         os.makedirs(STORE, exist_ok=True)
         if not hasattr(R.build, "pieces"):
             R.build()
         R.paint(state)
         R.pose(view["twist"], (turning[0], -turning[1]) if turning else None)
-        ident = numbers(path + ".id.png", px=px, scale=scale, **{k: v for k, v in view.items() if k != "twist"})
-        np.save(path + ".npy", ident)
+        where = {k: v for k, v in view.items() if k != "twist"}
+        solid_arrows(arrows, view)
+        if arrows:
+            np.save(path + ".arrow.npy", numbers(path + ".id.png", px=px, scale=scale, **where))
+            A.clear()
+        np.save(path + ".npy", numbers(path + ".id.png", px=px, scale=scale, **where))
     ident = np.load(path + ".npy").astype(int)
     paint = np.zeros((256, 4), "uint8")
     paint[255] = INSIDE + (255,)
@@ -177,7 +210,10 @@ def lined(state, turning, grey, view, px, scale, mirrored):
         if mirrored:
             tile = ImageOps.mirror(tile)
         im.paste(Image.new("RGBA", tile.size, BLACK + (255,)), (int(x) - 80, int(y) - 80), tile)
-    return im, ident
+    seen = np.load(path + ".arrow.npy").astype(int) if arrows else ident
+    a = np.array(im)
+    a[seen == EDGE], a[seen == BODY] = WHITE + (255,), BLACK + (255,)
+    return Image.fromarray(a, "RGBA"), ident, seen
 
 
 def grown(mask, r):
@@ -189,7 +225,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
          turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), strong=False):
     """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
     axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", or "half" for the half click into the
-    turning position. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
+    turning position; "cw" and "ccw" stand in the scene as solid things, the axis with a ring round it (arrows3d.py); "bow": clockwise, a flat arrow across the corner, for turn.webp, where a ring would be only a line. the third is "twist" for one corner alone. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
     state = state or R.START
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -203,10 +239,11 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
     else:
         view_twist = 0 if cube else 60
     view = dict(front=front, top=top, yaw=yaw, pitch=pitch, at=at, twist=view_twist)
+    solid = tuple((ax[0], ax[1], A.TWIST if ax[2] == "twist" or twisting else A.TURN, axis_ink(ax)) for ax in axes if ax[1] in ("cw", "ccw"))
     if BW and not COUNT:
-        im, ident = lined(state, turning, grey_pieces(only), view, S, 1 / zoom, cube and yaw == 0 and pitch == 0)
+        im, ident, seen = lined(state, turning, grey_pieces(only), view, S, 1 / zoom, cube and yaw == 0 and pitch == 0, solid)
     else:
-        im, ident = shot(state, turning, grey_pieces(only), pale, view, S, 1 / zoom)
+        im, ident, seen = shot(state, turning, grey_pieces(only), pale, view, S, 1 / zoom, solid)
     cam = FLAT.camera(front, top, yaw, pitch, 0, at)
 
     def project(v):
@@ -214,9 +251,10 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         return S / 2 + c[0] * S * zoom, S / 2 - c[1] * S * zoom
     blank = ident is None                                    # --count, or another program's share
     im, ident = im.copy(), np.zeros((S, S), int) if blank else ident
+    clear_of = np.ones((S, S), bool) if blank else (seen != BODY) & (seen != EDGE)      # no line crosses a solid arrow
 
     def lay(mask, ink):                                      # a line on the picture, with a soft edge
-        soft = Image.fromarray((mask * 255).astype("uint8"))
+        soft = Image.fromarray(((mask & clear_of) * 255).astype("uint8"))
         im.paste(Image.new("RGBA", im.size, ink + (255,)), (0, 0), soft)
 
     turn = (turning[0], -turning[1]) if turning else None
@@ -258,16 +296,16 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             d.line(pts + pts[:2], fill=WHITE + (255,), width=round(8 * u), joint="curve")
         else:
             d.polygon(pts, fill=ink + (255,))
+
     for ax in axes:                                          # which way it goes: a round arrow about the corner's axis,
         p, ink = np.array(corner(ax[0]), float), axis_ink(ax)    # on the reader's side
         k = p / math.sqrt(3)
         to_eye = cam[2] - (cam[2] @ k) * k
         to_eye /= np.linalg.norm(to_eye)
-        sign = -1 if ax[1] == "cw" else 1
-        if fade or turning or twisting:                      # what is going round now: nearly the whole way round
-            way, out, width = math.radians(250), 1.2, 12
-        else:                                                # a click that is done: as long as the way it went
-            way, out, width = math.radians(60 if ax[1] == "half" else 120), 1.02, 11
+        if ax[1] in ("cw", "ccw"):                           # a turn or a twist: solid, in the scene already
+            continue
+        sign = -1 if ax[1] == "bow" else 1
+        way, out, width = (math.radians(250), 1.2, 12) if ax[1] == "bow" else (math.radians(60), 1.02, 11)      # half a click: as long as the way it goes
         arc = [p * out + 0.5 * (math.cos(t) * to_eye + sign * math.sin(t) * np.cross(k, to_eye))
                for t in np.linspace(-way / 2, way / 2 - 0.15, 40)]
         if abs(cam[2] @ k) < 0.2:                            # seen from the side it is a line: only its near half
@@ -330,6 +368,9 @@ def main():
         os.makedirs(to, exist_ok=True)
         for n in names:
             shutil.copy(os.path.join(G.OUT, n), os.path.join(to, n))
+            w = n.replace(".webp", "-wide.webp")                      # its layout for a computer, if it has one
+            if os.path.exists(os.path.join(G.OUT, w)):
+                shutil.copy(os.path.join(G.OUT, w), os.path.join(to, w))
             print("wrote", os.path.join(to, n))
     shutil.rmtree(G.OUT)
 

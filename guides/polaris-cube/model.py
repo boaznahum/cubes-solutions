@@ -685,6 +685,109 @@ def check_step1(n=2000, seed=3, clockwise=False):
     return max(x for x in lens if x) if not clockwise else sum(1 for x in lens if x)
 
 
+# ---- The letters (2026-12-29, #217): how the page writes the moves -----------------------------------------------
+# A letter is a corner place, as the reader holds the puzzle (front star facing you, one arm up). A capital is a turn, a
+# small letter a twist; plain is one click clockwise as you look straight at that corner, ' one click anticlockwise.
+LETTERS = {"R": "URF", "L": "ULF", "B": "URB", "l": "ulf", "d": "drf"}
+# Where each turn sends the stars, in the words of the page's table: {place: place}.
+LETTER_STARS = {"R": "F U R", "R'": "U F R", "L": "U F L", "L'": "F U L", "B": "R U B", "B'": "U R B"}
+STARS_IN_LETTERS = "R' L R L'"                             # then the whole puzzle half way round, then the same four again
+# Step 3 in letters, all in one hold: source corner l (top front left), target corner d (bottom front right), the front
+# star between them, turning corner B (top back right). {leaf place after: the place that leaf came from}.
+LETTER_LEAVES = {
+    "B l' B'": {"DRF.R": "ULF.F", "ULF.F": "ULF.L", "ULF.L": "DRF.R"},        # the leaf waits in the front star's gap
+    "B l B'": {"DRF.R": "ULF.L", "ULF.L": "ULF.F", "ULF.F": "DRF.R"},         # the leaf waits in the left star's gap
+    "B' l' B": {"DLB.B": "ULF.F", "ULF.F": "ULF.L", "ULF.L": "DLB.B"},        # the far corner, bottom back left
+    "B' l B": {"DLB.B": "ULF.L", "ULF.L": "ULF.F", "ULF.F": "DLB.B"},
+    "B d B'": {"DRF.F": "DRF.D", "DRF.D": "DLB.B", "DLB.B": "DRF.F"},         # a leaf at its own corner, in the wrong place
+    "B d' B'": {"DRF.F": "DLB.B", "DRF.D": "DRF.F", "DLB.B": "DRF.D"},
+    "B l B' l B l B'": {"ULF.F": "ULF.L", "ULF.L": "ULF.U", "ULF.U": "ULF.F"},      # one corner's three leaves, one place round
+    "B l' B' l' B l' B'": {"ULF.F": "ULF.U", "ULF.U": "ULF.L", "ULF.L": "ULF.F"},
+}
+# The side colours round white, seen from above with white at the bottom, going round anticlockwise (Step 1).
+RING = ("L", "D", "R", "U")                                 # blue, red, green, orange on Boaz's puzzle
+
+
+def spelled(letters):
+    """A sequence of the page in the model's names: "R' L" -> "URF' ULF"."""
+    return " ".join(LETTERS[m.rstrip("'")] + ("'" if m.endswith("'") else "") for m in letters.split())
+
+
+def white_down():
+    """The solved puzzle with white at the bottom, red in front, green on the right: as Step 1 holds it."""
+    return whole(START, lambda v: (v[0], v[2], -v[1]))
+
+
+STEP1_EXAMPLE = (("R'", "ULF"), ("R", "URB"), ("R'", "ULF"))      # the second, third and fourth white corner: its move, and where it is before
+
+
+def step1_example():
+    """The page's example of Step 1, [(before, after, move, place)] for the second, third and fourth corner. Before each the
+    corner just done is at the bottom front left. Made backwards from the solved corners, so all come in with white down."""
+    left = lambda v: (-v[2], v[1], v[0])                     # the whole puzzle a quarter: bottom front right -> front left  # noqa
+    back = lambda v: (v[2], v[1], -v[0])                     # noqa
+    after, out = whole(whole(white_down(), left), left), []
+    for m, place in STEP1_EXAMPLE[::-1]:
+        before = run(spelled(m[0] if m.endswith("'") else m + "'"), after)
+        out.insert(0, (before, after, m, place))
+        after = whole(before, back)
+    return out
+
+
+def check_step1_example():
+    """Forwards, as the reader does it: turn the whole puzzle left, the simple cube says which corner comes next (the
+    neighbour at the right of the corner just done), it is where the page says, and the move brings it beside the last one."""
+    left = lambda v: (-v[2], v[1], v[0])                     # noqa
+    names = ("DRF", "DRB", "DLB", "DLF")                     # round the bottom, anticlockwise from above
+    done = white_down()
+    order = [piece_at(done, corner(n)) for n in ("DLF",) + names[:3]]                                     # the first is white-blue-red
+    ex = step1_example()
+    s = ex[0][0]
+    for k, (before, after, m, place) in enumerate(ex):
+        assert s == before
+        assert [piece_at(s, corner(n)) for n in ("DLF", "DLB", "DRB")[:k + 1]] == order[k::-1]              # those done, the last one in front
+        assert piece_at(s, corner(place)) == order[k + 1]
+        s = run(spelled(m), s)
+        assert s == after and piece_at(s, DRF) == order[k + 1]
+        assert all(s[(corner(n), DOWN)].split(".")[1] == WHITE for n in ("DLF", "DLB", "DRB")[:k + 1] + ("DRF",))
+        s = whole(s, left)
+    assert corners_placed(s)
+
+
+def check_letters():
+    for m, way in LETTER_STARS.items():
+        a, b, c = way.split()
+        assert star_moves(run(spelled(m))) == {a: b, b: c, c: a}, m
+    four, y2 = spelled(STARS_IN_LETTERS), HALF_ROUND
+    assert whole(run(four, whole(run(four), y2)), y2) == run(STAR_ALG)              # half way round between the two fours
+    assert star_moves(run(four)) == {"F": "U", "U": "F", "L": "R", "R": "L"}
+    for seq, want in LETTER_LEAVES.items():
+        s = run(spelled(seq))
+        assert leaf_moves(s) == want, (seq, leaf_moves(s))
+        assert all(p[0] == corner(LETTERS["l" if "l" in seq else "d"]) for p in moved(s) if p[0] != "leaf"), seq
+    # The short elevator, as the page says it: the leaf waits in the right star's gap; its right place is in the front star's
+    # gap (B d B') or in the bottom star's (B d' B').
+    for seq, f in (("B d B'", "F"), ("B d' B'", "D")):
+        s = run(spelled(seq))
+        assert s[(DRF, AXIS["R"])] == START[(DRF, AXIS[f])] and s[("leaf", DRF, AXIS["R"])] == START[("leaf", DRF, AXIS["R"])]
+
+
+def check_ring():
+    """Step 1's introduction: with white at the bottom the side colours always come in the order RING, anticlockwise seen
+    from above, and each white corner, however it is twisted, has white and, anticlockwise from white as you look at the
+    corner, the later of its two ring colours: so the next corner is the one with white and that colour."""
+    held = whole(START, lambda v: (v[0], v[2], -v[1]))
+    assert held[(DOWN, DOWN)] == "star " + WHITE
+    sides = [held[(AXIS[f], AXIS[f])].split()[1] for f in "FRBL"]                       # anticlockwise from above
+    k = sides.index(RING[0])
+    assert tuple(sides[k:] + sides[:k]) == RING
+    for i, name in enumerate(("DRF", "DRB", "DLB", "DLF")):
+        for clicks in range(3):
+            s = run(" ".join([name.lower()] * clicks), held)
+            assert set(piece_at(s, corner(name))) == {WHITE, sides[i], sides[(i + 1) % 4]}
+            assert next_colour(s, corner(name)) == sides[(i + 1) % 4]
+
+
 def main():
     assert len(START) == 8 * 3 + 6 + 24
     names = [cname(p) for p in CORNERS]
@@ -735,6 +838,12 @@ def main():
     check_leaves()
     check_elevator_ring()
     print("ok  one elevator moves three leaves in a ring: sent leaf -> target, target's wrong leaf -> the gap leaf's place, gap leaf -> the sent leaf's place")
+    check_letters()
+    print("ok  the letters R L B l d: where each turn sends the stars, and every sequence of the page written with them")
+    check_ring()
+    print("ok  Step 1's introduction: round white the side colours always come in one order, and a white corner names the next")
+    check_step1_example()
+    print("ok  Step 1's example: three corners, one after the other, each found and brought in as the page shows it")
     check_corners_from_skewb()
     same = check_star_face()
     print(f"ok  a star's face: the 4 corners around a face have exactly one colour in common, that face's, however")
