@@ -46,8 +46,7 @@ Nothing.
 
 ## Pending
 
-**[Polaris app]** (30 December, asked at 13:42) Shall the introduction teach the pieces too, or only the moves as now? Answer: pieces too / moves only.
-
+Answered: (the introduction of the Polaris app, 30 December: "Two separated steps": pieces and moves; to the app and QA.)
 Answered: (the voice recording, 30 December, "Yes" in the app chat; English recorded, Hebrew waits until the fixes are over.)
 Answered: (the Polaris clip of the moves, 30 December: "The movie is good", with a closer and bigger view and moving shadows to check; to the Polaris video and QA.)
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
