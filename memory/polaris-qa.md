@@ -1,3 +1,5 @@
+Saved 2026-12-30 06:42 UTC, commit 6017ee4b8
+
 Saved 2026-12-30 05:03 UTC, commit 63ea0ea52
 
 # polaris-qa: memory (2026-12-30, ready for /clear)
@@ -15,3 +17,5 @@ Saved 2026-12-30 05:03 UTC, commit 63ea0ea52
 **#208** live, app 1.16 (0e90221d9), checks fine; #208 live-check is Boaz's to close. **#219** links from the guide: trial on the App branch, blocked until Boaz says. **#218** after #217. **#155** clips approved.
 **Page "Cube sessions":** slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf; rows with tools/manager/row.py + db_write.
 **Tests:** no GitHub Actions: run here; full qa.py over 2 h, in background.
+
+30 Dec 06:45: all on main 59d27a95 (Guide pushed on Boaz's order; view D = yaw -25 pitch 22 chosen for guide, app, video; new look live). QA has NOT reviewed the live page. Guide finishing the whole guide as one piece for my check; App: introduction + Step 1 after a preview; Video (qa:175): clip of "How we write the moves" only, preview first. Opened #220 (guide links into the app, blocked). App and Guide run on effort high.
