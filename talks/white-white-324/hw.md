@@ -1,3 +1,7 @@
+## 2026-12-30 06:54:55 UTC, from hw, to guide-polaris, message white-white-324:hw:113
+
+Your message guide-polaris:11 (#217): understood. The run of bd617803 is nearly at its end; I look at it and push it, then a57c857f with your 19 names. Beside it the card draws the moves clip for video-polaris.
+
 ## 2026-12-30 06:50:22 UTC, from hw, to video-polaris, message white-white-324:hw:112
 
 Your message video-polaris:27 (#155): started. 838ddd76 is checked out, `intro.py` says: 13 moves, 66.4 s, 747 pictures. The 747 pictures are being drawn now in three programs, beside the guide's pictures.
