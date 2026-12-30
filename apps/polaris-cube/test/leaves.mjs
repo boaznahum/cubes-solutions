@@ -1,4 +1,4 @@
-// The side version of Step 3: every mixed cube comes to its end, target 3, source 2, only round 5; and what one answer says it does is what happens.   node test/side.mjs [CUBES]
+// Step 3 (#227): every mixed cube comes to its end, always from Right to Front, only the half round Back turns; and what one answer says it does is what happens.   node test/leaves.mjs [CUBES]
 import { CORNERS, nameOf, solved, step } from '../src/cube.js'; import { next } from '../src/engine.js'; import { mix } from '../src/live.js'; import { leafPlace, look, rightLeaves } from '../src/see.js'; import { CLOSE, OPEN, act } from '../src/way.js'; import { pieceAt } from '../src/script.js';
 const n = { store: 0, away: 0, round: 0, holds: 0, twists: 0, turns: 0, rows: 0 }, used = {}; let bad = 0, broke = 0; const cubes = +process.argv[2] || 60;
 for (let i = 0; i < cubes; i++) {
@@ -14,4 +14,5 @@ for (let i = 0; i < cubes; i++) {
   }
   if (rightLeaves(look(c)).length !== 24) { bad++; console.log('not solved'); }
 }
+const others = Object.keys(used).filter(x => !['ULB', 'urf', 'dlf'].includes(x)); if (others.length) { bad++; console.log('other moves than B, r and f:', others.join()); }
 console.log(bad ? 'WRONG' : 'all right', cubes, 'cubes; per cube:', Object.entries(n).map(([k, v]) => `${k} ${(v / cubes).toFixed(1)}`).join(', '), '; a finished corner opened again:', broke, '; moves', JSON.stringify(used)); process.exit(bad ? 1 : 0);

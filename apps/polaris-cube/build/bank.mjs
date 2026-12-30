@@ -5,7 +5,7 @@ import { mix } from '../src/live.js';
 import { packed } from '../src/pack.js';
 import { about, ready } from '../src/bank.js';
 import { CLOSE, OPEN, way } from '../src/way.js';
-const FILE = new URL('../cubes.json', import.meta.url), WANTED = ['first 2', 'first 3', 'left', 'there', 'right-down', 'right-up', 'star first', 'star first-opposite', 'star second', 'star none', 'star last', 'elevator', 'short', 'round'];      // first: how many corners are in a row from the start
+const FILE = new URL('../cubes.json', import.meta.url), WANTED = ['first 2', 'first 3', 'left', 'there', 'right-down', 'right-up', 'star first', 'star first-opposite', 'star second', 'star none', 'star last', 'store', 'away', 'round'];      // first: how many corners are in a row from the start
 const ALL = 'All three steps'; let seed = 7; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const STARS = ['star first', 'star first-opposite', 'star second', 'star none', 'star last'], runs = c => c.filter(x => STARS.includes(x)).length;      // runs: how many for the stars
 const cases = cube => way(cube).filter(x => x.step !== 'start' && x.step !== 'end').map(x => (x.step === 'stars' ? 'star ' : '') + x.answer.case + (x.step === 'corners' && x.answer.case === 'first' ? ` ${x.answer.ready + 1}` : '')), seen = new Set();
@@ -20,9 +20,9 @@ if (process.argv[2] !== 'check') {
   LIST.forEach(l => list.push(star(l)));
   // only leaves: a mixed cube solved by the guide's steps up to the last few answers of Step 3
   const rest = (n, good) => { for (;;) { const l = way([OPEN, ...mix(30, random)].reduce((c, s) => step(c, s).next, solved())).filter(x => x.step === 'leaves'), last = l.slice(-n); if (l.length > n && good(last.map(x => x.answer.case))) return packed(step(last[0].before, CLOSE).next); } };
-  list.push({ name: 'The last three leaves', cube: rest(1, c => c.join() === 'round') }, { name: 'The last few leaves', cube: rest(3, c => c[0] === 'short' && !c.includes('round')) }, { name: 'Only the leaves', cube: rest(8, c => c.every(x => x === 'elevator')) });
+  list.push({ name: 'The last three leaves', cube: rest(1, c => c.join() === 'round') }, { name: 'The last few leaves', cube: rest(3, c => c.includes('away') && !c.includes('round')) }, { name: 'Only the leaves', cube: rest(8, c => c.every(x => x === 'store')) });
   // the first of the list: all three steps, Right down and Right up, two runs for the stars, and every way to bring a leaf home
-  for (;;) { let c = [OPEN, ...mix(30, random)].reduce((c, s) => step(c, s).next, solved()); c = step(c, CLOSE).next; const l = cases(c); if (['first 2', 'right-down', 'right-up', 'star last', 'elevator', 'short', 'round'].every(x => l.includes(x)) && runs(l) === 2) { list.push({ name: ALL, cube: packed(c) }); break; } }
+  for (;;) { let c = [OPEN, ...mix(30, random)].reduce((c, s) => step(c, s).next, solved()); c = step(c, CLOSE).next; const l = cases(c); if (['first 2', 'right-down', 'right-up', 'star last', 'store', 'away', 'round'].every(x => l.includes(x)) && runs(l) === 2) { list.push({ name: ALL, cube: packed(c) }); break; } }
   const turns = l => +about(ready(l)).match(/(\d+) turn/)[1], from = l => +about(ready(l)).match(/\d/)[0]; list.sort((a, b) => (b.name === ALL) - (a.name === ALL) || from(a) - from(b) || turns(a) - turns(b));
   // links have the ids (src/link.js): the same cube keeps its id, another cube gets a new one, never an old one (test/link.mjs)
   const old = JSON.parse(fs.readFileSync(FILE, 'utf8')); let last = Math.max(0, ...old.map(c => +c.id.slice(1)));
