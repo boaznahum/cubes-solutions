@@ -187,7 +187,7 @@ const runOn = () => go(at + 1, 0, !!steps[at + 1] && !starts(parts, steps, at + 
 /** The hidden faces float below the cube on every page (#217). */
 const facesOf = s => s.shows || HIDDEN;      // shows: only these hidden faces; without the back and the bottom the cube is larger
 /** What a page shows beside the cube or in its stead: the simple cube, large or as a small map (Step 1), the numbers of the corners, or moves as small cubes. */
-function extras(s) { drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.roomy = !!s.shows && !s.shows.some(f => f !== 'R'); $('movesBtn').hidden = inLesson(); $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
+function extras(s) { drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.inSight = !!s.inSight; drawing.roomy = !!s.shows && !s.shows.some(f => f !== 'R'); $('movesBtn').hidden = inLesson(); $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
 /** The names of the moves over the cube: on their own page, and at any time with the button "Moves"; a tap closes them again. */
 function moves(on, which = null) { const box = $('chart'); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, Array.isArray(which) ? '' : `${T(SAY.names.chart)} ${T(SAY.names.stroke)}`, camera(VIEW.yaw, VIEW.pitch).slice(6), Array.isArray(which) ? which : null); } else { box.hidden = true; box.replaceChildren(); } }
 let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };
@@ -217,7 +217,8 @@ async function go(i, done = 0, fast = false) {
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else {
-      if (a.move) { if (s.sequence) heading(s, done); hurryUp(); if (!s.sequence || s.arrows || !done) drawing.grow(cube, drawn, a.move, PACE.arrow); }      // nobody waits for the arrow; it stays until the movement; in a sequence only the first move has one (#2, #3)
+      if (a.move) { if (s.sequence) heading(s, done); hurryUp(); if (!s.sequence || s.arrows || !done || a.move.kind === 'hold') drawing.grow(cube, drawn, a.move, PACE.arrow); }      // nobody waits for the arrow; it stays until the movement; in a sequence only the first move has one (#2, #3)
+      if (a.flies) drawing.fly(cube, drawn, a.flies, PACE.arrow);
       if (!(await speak(a.say || a))) return;
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
@@ -227,7 +228,7 @@ async function go(i, done = 0, fast = false) {
     cube = move(cube, a.move).next; drawn = carried(drawn, a.move); turned = ++done;
     if (through) { await bar.gate; if (!on()) return; if (done === s.turn.length) { go(at + 1); return; } }
   }
-  drawing.arrows = []; drawing.faces = facesOf(s); drawing.show(s.picture || cube, s.marks); if (s.sequence) heading(s);
+  drawing.arrows = drawing.flown(s.flies); drawing.faces = facesOf(s); drawing.show(s.picture || cube, s.marks); if (s.sequence) heading(s);
   if (bar.rush && !s.end && !s.last) { await bar.gate; if (on()) runOn(); return; }
   if (s.end || s.last) auto.end();
   if (auto.on) {
@@ -240,7 +241,7 @@ async function go(i, done = 0, fast = false) {
 }
 go.run = 0;
 const hurryUp = () => { if (through) drawing.rate = PACE.fast; };
-function halt() { go.run++; auto.end(); busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; extras(s); drawing.faces = facesOf(s); drawing.show(s.picture || s.after, s.marks); bar.says('Repeat'); bar.show(true); }
+function halt() { go.run++; auto.end(); busy = moving = through = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.away = false; const s = steps[at]; turned = s.turn.length; paint(s); drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = drawing.flown(s.flies); extras(s); drawing.faces = facesOf(s); drawing.show(s.picture || s.after, s.marks); bar.says('Repeat'); bar.show(true); }
 /** Next, before the movements of this page are over: the talk ends at once, they are all played, and then the next page comes. A second tap, also while the puzzle turns, goes straight to the next page (Boaz, #183). So with one tap for each page every movement is seen. */
 let through = false;
 function next() {

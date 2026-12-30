@@ -41,7 +41,7 @@ export const SAY = {
   take: { 2: 'This one is good: the next corner is at its right already.', 3: 'This one is good: the next two corners are in their places already.' },      // how many are in a row
   bring: 'Turn the whole puzzle: this corner goes to the bottom front right, the place Down.',
   here: 'It is at the bottom front right already, the place Down.',
-  into: 'Every white corner goes in there: the place highlighted in cyan.', any2: "It doesn't matter which way its white looks.",
+  any2: "It doesn't matter which way its white looks.",
   // the next ones
   left: 'y: turn the whole puzzle a quarter to the left. The top stays on top.',
   colour: (a, b) => `Look at the map. Next to white, ${NAMES[a]} and ${NAMES[b]} comes white, ${NAMES[b]} and ${NAMES[c3(b)]}.`,
@@ -54,10 +54,11 @@ export const SAY = {
   // the stars
   aim: 'The goal: every star on its own face.',
   face: 'The face of a star is the one whose 4 corners all have its colour.',
-  four1: 'One run of moves brings a star home. It uses only two corners.',
-  two: 'Right and Left: always the two top corners in front.',
-  places: 'They are places, not pieces. Other corners come there while you turn.',
-  down: 'Down: the top star goes to the front. Up: the front star goes to the top.',
+  goal2: 'We want this star to go there, along the arrow.',
+  three: 'One run of nine moves takes three stars one place further.',
+  trip: { B: 'Your star goes home: from the back to the top.', U: 'Your star goes home: from the top to the front.', F: 'Your star goes home: from the front to the back.' },
+  along: { on: 'The other two only move along: the broken arrows.', home: 'The other two come home too.' }, stay: 'All 8 corners stay in their places.',
+  nine: 'Now the nine moves. Four, half way round, and the same four again.',
   wrong: { 3: 'Three stars are not at home.', 4: 'Four stars are not at home.', 5: 'Five stars are not at home.', 6: 'No star is at home.' },
   opposite: 'Two of them are on opposite faces. So one run brings all three home.',
   meet: 'Their faces meet at a corner. That takes two runs.',
@@ -66,7 +67,7 @@ export const SAY = {
   hidden: 'The small face beside the puzzle is a hidden one, as if you saw through the puzzle.',
   turnto: { 'beside-top': 'Turn the whole puzzle: its home on top, the star at the back.', 'at-a-corner': 'Turn the whole puzzle: its home on top, the star at the back.', 'beside-front': 'Turn the whole puzzle: its home in front, the star on top.', 'two-opposite': 'Turn the whole puzzle: its home in front, the star on top.', opposite: 'Turn the whole puzzle: the star in front, its home at the back.' },
   held: { 'beside-top': 'You hold it right: its home on top, the star at the back.', 'at-a-corner': 'You hold it right: its home on top, the star at the back.', 'beside-front': 'You hold it right: its home in front, the star on top.', 'two-opposite': 'You hold it right: its home in front, the star on top.', opposite: 'You hold it right: the star in front, its home at the back.' },
-  go: { "URF'": 'Right down.', ULF: 'Left down.', URF: 'Right up.', "ULF'": 'Left up.' },
+  go: { "URF'": "R': the top star comes to the front.", ULF: 'L: the top star comes to the front.', URF: 'R: the front star goes to the top.', "ULF'": "L': the front star goes to the top." },
   halfround: 'Turn the whole puzzle half way round. The top stays on top.',
   again: 'Now the same four moves again.',
   athome: c => `The ${NAMES[c]} star is at home.`, all3: 'All three are at home.', leftHome: 'Another star had to leave its home. The next run brings it back too.',

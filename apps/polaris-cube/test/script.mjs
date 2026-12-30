@@ -37,7 +37,7 @@ const says = (s, what) => {
     const no = why => wrong(`${what}: "${say}" is said and the movement is ${m.kind} ${m.what}: ${why}`), t = m.kind === 'all' ? page : say, ways = t.match(/(anti)?clockwise/g) || [], way = m.kind === 'all' ? m.what > 0 ? 'anticlockwise' : 'clockwise' : m.what.endsWith("'") ? 'anticlockwise' : 'clockwise', where = Object.entries(PLACE).filter(([, p]) => say.includes(p) && !say.includes(`goes to the ${p}`));
     if (m.kind === 'hold') { if (!/^(y2?: t|T)urn the whole puzzle/.test(say) || /^y/.test(say) && say.split(':')[0] !== { UR: 'y', UB: 'y2' }[m.what]) no('the whole puzzle'); continue; }
     if (say.startsWith('Turn the whole') || ways.some(w => w !== way)) no('another way'); if (m.kind === 'all' && !(/every corner/i.test(page) && ways.length)) no('every corner'); if (m.kind === 'twist' && !(/^(Twist|This corner)/.test(say) && ways.length)) no('a twist');
-    const letter = say.match(/^([RLBDld]'?):/)?.[1]; if (letter && letter !== short(m)) no('another letter'); if (m.kind === 'turn' && !letter && !(/^(Right|Left) (up|down)|^(Up|Down)[:.]/.test(say))) no('a turn'); if (where.some(([c]) => c !== m.what.replace("'", '').toUpperCase())) no('another corner');
+    const letter = say.match(/^([RLBDld]'?):/)?.[1]; if (letter && letter !== short(m)) no('another letter'); if (m.kind === 'turn' && !letter && !(/^(Up|Down)[:.]/.test(say))) no('a turn'); if (where.some(([c]) => c !== m.what.replace("'", '').toUpperCase())) no('another corner');
     const go = say.match(/^(Right|Left) (up|down)/)?.[0]; if (go && called(m) !== go) no('another turn'); if (/^(Up|Down):/.test(say) && called(m) !== say.split(':')[0]) no('Up and Down');
   }
 };
@@ -48,6 +48,11 @@ const run = (steps, what) => {
   for (const s of steps) {
     if (!alike(cube, s.cube)) wrong(`${what}: a step doesn't begin where the last one ended`); cube = s.turn.reduce((c, m) => step(c, m).next, s.cube); if (!alike(cube, s.after)) wrong(`${what}: after`);
     if (s.stage !== stage) { stage = s.stage; count = 0; }
+    if (s.sequence?.length === 9) {      // what the arrows say before the nine moves is what the stars do; the reader's star has the first arrow and ends at home; a star with a broken arrow is not one that the text calls home
+      const trips = s.acts.find(x => x.flies?.length === 3)?.flies || [], end = f => ({ F: 'B', B: 'F', L: 'R', R: 'L' }[f] || f), pink = orange(s.marks)[0], at = c => [...'UDFBLR'].find(f => pieceAt(c, f) === pink), cyan = s.marks.find(m => m.place).place;
+      if (trips.length !== 3 || trips.some(([a, b]) => pieceAt(s.after, end(b)) !== pieceAt(s.cube, a)) || trips[0][0] !== at(s.cube) || trips[0][2] || at(s.after) !== cyan || [...'UDFBLR'].filter(f => pieceAt(s.after, end(f)) !== pieceAt(s.cube, f)).length !== 3) wrong(`${what}: the arrows of the stars don't say what the moves do`);
+      if (s.acts.includes(SAY.all3) !== !trips.some(x => x[2])) wrong(`${what}: "all three" and broken arrows`);
+    }
     if (s.stage === 'stars' && s.part && s.title !== 'Half way round' && s.turn.length && steps[steps.indexOf(s) + 1]?.title !== 'Half way round') { const after = steps.slice(steps.indexOf(s) + 1).find(x => x.stage === 'stars' && x.count !== null), says = s.acts.includes(SAY.leftHome), later = steps.slice(steps.indexOf(s) + 1).find(x => x.over && x.stage === 'stars'), runs = new Set(steps.slice(steps.indexOf(s) + 1, steps.indexOf(later)).map(x => x.round)).size; kept += says; if (says !== (after.count === s.count) || says && runs !== 1) wrong(`${what}: "Another star had to leave" is ${says ? '' : 'not '}said and the count goes from ${s.count} to ${after.count}`); }
     if (s.stage === 'leaves' && s.count !== null && !s.over) {
       const see = look(s.after), all = rightLeaves(see), says = k => s.acts.some(a => Object.values(SAY.leaf.more)[k] === a), here = s.cube, orange = l => l.filter(m => m.colour === 'orange').map(m => m.piece), cyan = (l, c) => l.filter(m => m.colour === 'cyan').map(m => m.piece || pieceAt(c, m.place));
@@ -80,7 +85,7 @@ for (const name in LESSONS) { texts.add(LESSONS[name][0]); for (const s of lesso
 const list = sentences(), clip = new Set(list), silent = [...said].filter(t => !clip.has(t)); if (silent.length) wrong(`not in the list for the voice: ${silent.join(' | ')}`);
 const badly = list.map(t => spoken(he(t) || '-')).filter(t => /[^א-ת\u05b0-\u05bc .,:!?()]/.test(t) || !t.trim()); if (badly.length) wrong(`the Hebrew voice can't say: ${badly.join(' | ')}`);
 if (N >= 300) { const idle = list.filter(t => !said.has(t) && t !== SAY.already.leaves && !/^Hold it with/.test(t)); if (idle.length) wrong(`in the list for the voice, but never said: ${idle.join(' | ')}`); }
-const flat = o => Object.values(o).flatMap(v => (typeof v === 'string' ? [v] : typeof v === 'object' ? flat(v) : [])), never = flat(SAY).filter(t => !said.has(t) && t !== SAY.no);
+const flat = o => Object.values(o).flatMap(v => (typeof v === 'string' ? [v] : typeof v === 'object' ? flat(v) : [])), never = flat(SAY).filter(t => !said.has(t) && ![SAY.no, SAY.names.chart, SAY.names.stroke].includes(t));      // chart, stroke: under the pictures of the button Moves
 JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8')).forEach(c => texts.add(c.name)); flat(SAY).forEach(t => texts.add(t));
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), body = html.slice(html.indexOf('<body>'), html.indexOf('<script type="module">')).replace(/<script>.*?<\/script>|<!--.*?-->/gs, '').replace(/<(\w+)[^>]* data-own[^>]*>.*?<\/\1>/gs, '');
 for (const [, t] of body.matchAll(/>([^<>]*[A-Za-z][^<>]*)</g)) texts.add(t.trim()); for (const [, t] of body.matchAll(/aria-label="([^"]+)"/g)) if (t !== 'Menu') texts.add(t);
