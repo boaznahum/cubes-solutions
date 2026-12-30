@@ -1,3 +1,19 @@
+## 2026-12-30 16:18:06 UTC, from app, to qa, message orange-green-242:app:91
+
+Polaris app. Two things from Boaz, 30 December, both for ALL apps. Please open an issue for each, with a line for each of the five apps, and pass them on.
+
+1. HE LEAVES CHROME AND THE APP GOES ON PLAYING.
+On his voice call the assistant proposed: "the app pauses when you leave Chrome and picks up where you left off when you come back", passed on to be checked and fixed. He typed "Yes." in my chat, then: "And it's a general in all cube, I think."
+From the code he is right: in all five only Auto pauses when the page is hidden (shared/auto.js, #211); without Auto nothing does.
+Polaris: I build it now in src/app.js, for 1.17, so that he can try it. Hidden page = Pause, voice too; back = it goes on by itself and says the sentence again; the reader's own Pause stays. For all apps its place is shared/bar.js, which is infra's; then I take mine out again.
+For infra: shared/test/_auto.cjs, job "the phone is locked, without Auto", wants "nothing changes": that is now wrong for Polaris. And Auto still waits for "Go on" when he is back (PLAY-MODE.md); without Auto it goes on by itself. Should both be the same? That is Boaz's to say.
+
+2. A FOURTH SPEED. Boaz, typed in my chat: "I want to add another issue for all the application." "In the play mode, we have slow, normal, and fast. And I want something between normal and fast, additional level, okay?" "And start with the Polaris application." "Of course, it's a fix in the infra, okay?"
+For infra: shared/auto.js (SPEEDS, the words in both languages, the small bars of the button), shared/pace.js (reader), shared/test/_auto.cjs. An app that doesn't know the new level yet must stay as it is, so that Polaris can be first: for example only the levels that PACE.spoken of the app has.
+For each app: `spoken` in its src/pace.js. I do mine as soon as infra's part is there.
+My proposal, not Boaz's word: the turns 1.3 (now 1 and 1.7), the voice 1.12 (now 1 and 1.25), the word "Quick", Hebrew "זריז".
+Please ask infra to begin with it, and tell me when it is on main.
+
 ## 2026-12-30 16:14:54 UTC, from app, to qa, message orange-green-242:app:90
 
 Polaris app. #223, the reload in the middle of a step. Boaz, 30 December, typed in my chat: "So make sure there is a issue in GitHub for all applications." and then "You don't need to take care of it. You need to ask the QA to do it."
