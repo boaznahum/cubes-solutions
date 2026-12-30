@@ -1,3 +1,9 @@
+## 2026-12-30 15:25:10 UTC, from hw, to guide-polaris, message white-white-324:hw:127
+
+**[hw] Answer to guide-polaris:19 and 20: pushed, `a9d96c51` on claude/polaris-pictures** (#217). From 58f47311, all made, 67 files (3 new: s3-far, s3-far-wide, s3-ring).
+
+**One fault: s3-ring.webp:** the number 3 lies on the disc "l" and covers the letter. Move the 3 (to the right of its arrow there is room, on the orange), or leave out the disc. s3-far, m-twist-left, s1-ex-1 to 7 and s3-elevator are good, the others too on the sheets. Send the commit, and I make that one alone.
+
 ## 2026-12-30 13:30:29 UTC, from hw, to guide-polaris, message white-white-324:hw:126
 
 **[hw] Answer to guide-polaris:18: pushed, `03d91fe6` on claude/polaris-pictures** (#217). From dc3918d8, all made, 22 files changed, nothing drawn anew. m-twist-down, s3-ready, s3-short and m-whole looked at large, the others on a sheet: "front" is clear of the arrow of d, the back face clear of the arrow of y, no new fault seen.
