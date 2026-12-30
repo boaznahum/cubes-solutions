@@ -81,7 +81,7 @@ export function next(step, see, mine = null) {
     if (!FACES.every(f => colour(f) && colour(f) === see[f])) return none();
     // SIDE VERSION 5 (Boaz, 30 December 2026, with the numbers of tools/polaris-cube/corner_names.cjs: "3 target 2 source", then "check if can rotate only 5"; not the guide's way yet). The target is always Front (3, bottom front left), the source is Right (2, top front right), and only the half round Top (5, top back left) ever turns: 2 and 3 stay where they are.
     //   T' r T   the leaf in the front gap of the source goes into the left gap of the target, and the one that was there goes to the source: just what D' f D did
-    //   T' f T f T' f T   the target's own three leaves go one place round (no shorter way: tools/polaris-cube/leaves_round.mjs)
+    //   B l B' l B l B'   at the very end: a corner's own three leaves go one place round. At Left (1, top front left): only there all three leaves are seen on the puzzle (Boaz: "on the upper corner when it is more visible"; measured with tools/polaris-cube/step3_seen.cjs). To compare, #...&last=2: at Right, T' r T r T' r T
     // A leaf that waits at another corner (5 or 8): tilt the whole puzzle round the target, until its corner is at Right. Nothing else can bring it: with turns round 5 alone a leaf of 5 stays at 5.
     // First the 4 bottom corners, each comes to Front in turn; then the bottom goes to the back, and the last 4 are in front. Each row from the model: tools/polaris-cube/leaves_rl_try.mjs row "K' r K" (K there is T here)
     const base = mine?.base || colour('D'), down = FACES.find(f => colour(f) === base), left = CORNERS.filter(c => !finished(c)); if (!left.length) return { do: 'done' };
@@ -99,10 +99,10 @@ export function next(step, see, mine = null) {
     if (kept) { const l = can(kept, 3).filter(x => x.own); if (l.length) return best(l); }
     for (const go of [1, 3]) { const l = now.flatMap(c => can(c, go)); if (l.length) return best(l); }
     // "when a corner holds its own three leaves, each one place round, and no diagonal corner is left unfinished"
-    if (now.length) return none(); const last = left.reduce((a, b) => { const far = c => HOLDS.find(h => where(h, c) === 'DLF').far; return far(b) < far(a) ? b : a; });
-    const [f] = last, onward = [...last].find(g => is(leaf(last, g), last, f)) === after(last, f, 2), t = onward ? "'" : '', h = HOLDS.find(h => where(h, last) === 'DLF'), part = (twist, say) => [{ turn: "ULB'", say: 'Down' }, { twist, say }, { turn: 'ULB', say: 'Up' }], f1 = { twist: 'dlf' + t, say: 'between' }, row = part('dlf' + t, 'twist'), r = part('urf', 'r'), r1 = part("urf'", 'r');
-    if (globalThis.LAST23) return play('round', [...hold(h), ...r, f1, ...r1, f1, ...r, f1, ...r1], { corner: last, first, mine: { base, corner: piece(last) }, clockwise: onward, long: true });      // the other way, to compare: only the move that is known, 15 moves; #...&last=23
-    return play('round', [...hold(h), ...row, f1, ...row], { corner: last, first, mine: { base, corner: piece(last) }, clockwise: onward });
+    if (now.length) return none(); const last = left.reduce((a, b) => { const far = c => HOLDS.find(h => where(h, c) === (globalThis.LAST === '2' ? 'URF' : 'ULF')).far; return far(b) < far(a) ? b : a; });
+    const at2 = globalThis.LAST === '2', at = at2 ? 'URF' : 'ULF', [f] = last, onward = [...last].find(g => is(leaf(last, g), last, f)) === after(last, f, 2), t = onward ? "'" : '', h = HOLDS.find(h => where(h, last) === at), l = at.toLowerCase() + t;
+    const row = at2 ? [{ turn: "ULB'", say: 'Down' }, { twist: l, say: 'twist' }, { turn: 'ULB', say: 'Up' }] : [{ turn: 'URB', say: 'Down' }, { twist: l, say: 'twist' }, { turn: "URB'", say: 'Up' }], f1 = { twist: l, say: 'between' };
+    return play('round', [...hold(h), ...row, f1, ...row], { corner: last, first, mine: { base, corner: piece(last) }, clockwise: onward, at2 });
   }
 
   // --- The end: "Every corner twisted back half a click: solved. A corner that closes with the wrong colours gets one more click"
