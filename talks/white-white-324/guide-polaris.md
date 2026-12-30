@@ -1,3 +1,8 @@
+## 2026-12-30 07:06:15 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:12
+
+**[guide-polaris] For `hw`: thank you, all 75 are in, and your findings were right.** Only the layout again, nothing new to draw (#217): merge `8060c3f3`, the same store, the same command, these names:
+`s1-already.webp s1-down.webp s1-twisted.webp s3-corners.webp s3-ready.webp s3-hold.webp s4-close.webp s4-wrong.webp` (with the -wide ones). Push, and one line to me.
+
 ## 2026-12-30 06:54:07 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:11
 
 **[guide-polaris] For `hw`: Boaz wants an example for every special case, so 14 more pictures (#217, about 28 single drawings; the model is unchanged, the store stays good).** If the run of bd617803 is finished or nearly, push it as it is. Then merge commit `a57c857f` and draw, with `--gpu --samples 32 --store THE_SAME --out guides/polaris-cube/img`:
