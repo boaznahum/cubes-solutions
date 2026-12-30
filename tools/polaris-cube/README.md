@@ -21,6 +21,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `corners_question.py` | The picture for the question to Boaz about the corners: mixed, and all 8 in place (`review/21-corners-question.png`) |
 | `photo_match.py` | Two photos of the real puzzle (at rest, and in the middle of a turn) beside the drawing of `real3d.py` from the same side; the camera is fitted to points on the photo (`review/22-real-and-ours.jpg`). It needs `real3d.py` of the branch of the guide. |
 | `twist_room.py` | How much room does a full corner need while it twists? Shows that the outlines on the faces never touch the star, only the parts below the surface do, and prints the round profile that the inside must stay within. Needs numpy, shapely and `real3d.py` of the branch of the guide. |
+| `broken_points.py` | Are there points in the pieces of `real3d.py` that are no numbers? With a distance (`1e-5`): the same after joining points that lie on each other. Needs bpy, shapely, numpy. |
 | `red_side_flat.py` | The red side of that picture flattened to a square, photo and drawing side by side, to compare the star |
 | `leaf_on_photo.py` | The leaf laid over the straight photo of the white face: the old one, too small, and the measured one (`review/23-leaf-on-photo.jpg`) |
 | `star_leaf_measure.py` | The whole face measured on that photo: star, corner and leaf with their round tips and the pocket between them (`review/24-face-measured.jpg`). These are the numbers to draw from |
