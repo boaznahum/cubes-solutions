@@ -1,8 +1,8 @@
-Saved 2026-12-30 15:49 UTC, commit 1e617c29c
+Saved 2026-12-30 16:38 UTC, commit 85f25e932
 
-Saved 30 December 2026, 17:40 Israel time, commit 8969e18d5.
+Saved 30 December 2026, 18:25 Israel time, commit 85f25e932.
 
-**State.** On the site: 1.16. On `claude/role-polaris-app`: 1.17, all committed and pushed. NOT approved by the QA, not on main. Nothing runs, nothing half done. Effort here is high, not medium: Boaz said "Continue with High".
+**State.** On the site: 1.16. On `claude/role-polaris-app`: 1.17, all committed and pushed. NOT approved by the QA, not on main. Effort here is high, not medium: Boaz said "Continue with High".
 
 **DONE today: the hidden faces, Boaz's choice C** (#217), built, tested, in the private copy (version 1798642254-8b27). The QA has the numbers (message orange-green-242:app:88).
 - `src/flat.js`: WHERE (R 12 degrees 1.9; B 126, 2.42, 0.8; D -90, 1.88), OUT (R 2.65, B 2.7, D 2.4), `places(out)`, `room()` (the largest cube clear of buttons and words), NAME, FRONT, FRONT_D. `src/draw.js` size(): `only` (the faces that a page shows), `out`, `page`, `boxes` (app.js gives the buttons; also "Moves" where it is hidden). The faces are drawn behind the puzzle and its solid arrow.
@@ -11,7 +11,14 @@ Saved 30 December 2026, 17:40 Israel time, commit 8969e18d5.
 - Green on 1.17 with C: script 10 cubes, lesson, link, flash (its test has its own size of the cube now), guide.cjs steps, intro, lessons on three screens, buttons on 390 and 320, lost on 390, page, comments, corner_look. Not run since C: Auto, walk, mixed, buttons on its side.
 - New tools: `test/place_look.cjs` (pictures of pages that links open, with `arrow`, `he`, sizes, "ready=p01&step=3 d'"), `test/titles.mjs`, `test/room.mjs`. shadow_try.cjs is gone.
 
-**FIRST THING TO DO: #223** (message orange-green-242:qa:209, from Boaz; not begun). The phone drops the page in the background; after the reload the step begins again. keep() in src/app.js saves the page (`at`), not how many of its movements are done (`turned`); begin() then goes to the page's start. Fix: keep the count with the saved cube and in the address, go on with go(at, done); "Press Next to go on." stays; old kept cubes without the count must still open. Test: a few moves into a step, reload, the same move; also the introduction, the lessons and free play after a reload. Part of 1.17. Only the Polaris line in #223 is mine. Then a new private copy, and tell the QA.
+**DONE today, his new words, all in the private copy (version 1798647544-488e), he tests it now:**
+- Step 3: what is finished keeps its colours (all corners, stars, the leaves of finished corners); script.js leaves(), `near`. Tests: `test/leaves_kept.mjs`, `test/steps_kept.mjs` (each step keeps the work before it; 313 cubes right), `test/faces_true.cjs`, `test/walk_look.cjs`. He wants Step 3 only; Steps 1 and 2 untouched. Told him: on 19 of 313 cubes "Is a star in place?" ticks a star that is right by chance and moves on later; no answer.
+- #223 (reload): `turned` in the kept cube and the address (`page.done`), `waits`, `halt(done)`, `again(done)`, `doneOf`. Test: `test/reload.cjs`.
+- #224 (he leaves Chrome: Pause; back: goes on by itself): app.js, visibilitychange before Speed. Test: `test/away.cjs`. For all apps its place is shared/bar.js: infra's; then take mine out. The line "nothing changes, as before" (without Auto) in shared/test/_auto.cjs is now wrong for Polaris: infra's file, the QA knows (app:91).
+- Green after all of it: steps, intro, lessons, lost, buttons 390, reload, keep, hand, link.mjs.
+
+**WAITS FOR INFRA: #225,** a fourth speed between Normal and Fast, Polaris first; the QA tells me when it is on main. Then: `spoken` (and what infra asks) in src/pace.js. My proposal: turns 1.3, voice 1.12, "Quick", Hebrew "זריז".
+**Open question to Boaz:** in Auto, back in Chrome, it waits for "Go on". Should it go on by itself too?
 
 **Waiting for Boaz, one question at a time ("Let's go by one"):** his fixes to 1.17; he said many will come. After each round a new private copy. He asked on 30 December what is published and what he can check: answered (5 apps, versions, the private copy, the issues with polaris-live).
 
