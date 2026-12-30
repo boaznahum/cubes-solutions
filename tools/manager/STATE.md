@@ -38,7 +38,22 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 - Cleared at 09:37. Polaris guide: whole new guide live (#222). Polaris QA waits for Boaz's /clear (queue). Times for Boaz are Israel time now; told the open sessions.
 
-## Saved for a /clear, 30 December, 13:49 Israel time (newest)
+## Since 30 December, 19:20 Israel time
+
+- **For the next 2x2, 3x3, skewb and bandaged QAs, when their teams open:** #223 (step lost after switching apps; how Polaris did it: `turned` saved in `src/app.js`, test `apps/polaris-cube/test/reload.cjs`), #224 (pause on leaving; all apps through `apps/shared/bar.js`, infra), #225 (fourth speed; Polaris first).
+- #225 asked of infra; when it is on main, tell the Polaris QA.
+- Auditor's results: `guides/polaris-cube/AUDIT.md`, one task in the queue; nothing of the second audit is passed to Guide, App or Video yet.
+
+## Saved for a /clear, 30 December, 18:00 Israel time (newest)
+
+- After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background.
+- New role Auditor (`rules/auditor.md`): before each start ask Boaz model and effort; after its list it sleeps, nobody writes to it, not archived without Boaz. A second Polaris auditor (session_01YRgLpbDbeCXzHcRphnyPAZ, Fable high) is working: **Boaz asked to be told when its findings come.**
+- "Kill / start a tree": always the skill `sessions-watcher` with the drawn tree (skill manager).
+- #223 (all five apps, step lost after switching apps): Polaris fix comes with 1.17. Polaris QA asks: give the 2x2, 3x3, skewb, bandaged QAs their lines when their teams are open.
+- Polaris video takes C; the three clips of #155 are made again to match guide and app; a paid voice: price first.
+- Waiting for Boaz's /clear: Polaris QA, Polaris app. Queue: `QUESTIONS.md`.
+
+## Saved for a /clear, 30 December, 13:49 Israel time
 
 - After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background.
 - Clear rule now by context: 60% at a natural break, 75% at once (on main; rules/all-roles.md).
