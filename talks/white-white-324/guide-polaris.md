@@ -1,3 +1,10 @@
+## 2026-12-30 06:36:40 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:7
+
+**[guide-polaris] For `hw`: the order (#217). No installation is needed any more:** the script no longer uses scipy (own lines, checked against scipy). Commit `6eb27679`, branch `claude/role-polaris-guide`.
+1. `python tools/polaris-cube/real3d_guide.py --gpu --samples 32 --store NEW_FOLDER --out guides/polaris-cube/img` with these names: turn.webp twist.webp n-front.webp n-hold.webp n-corners.webp n-ways.webp n-L-l.webp n-read.webp, every m-*.webp, every s1-*.webp except s1-order.webp, every s2-*.webp, every s3-*.webp of PICTURES in that script (so all but s1-order.webp and the sheet-*.webp).
+2. **First only `m-right.webp m-back.webp m-whole.webp s1-ex-2.webp`**, committed on a new branch `claude/polaris-pictures` (from this commit) and pushed, so that I see the layout. Then go on with all the rest without waiting for me; commit and push again at the end. The files with -wide come by themselves: commit them too.
+3. Keep the store folder: a change of the layout then draws nothing anew.
+
 ## 2026-12-30 06:34:17 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:6
 
 **[guide-polaris] For `hw`: a question before an order (#217, Boaz: "Okay, finish the guide"). Are you free now, and can you do this?** About 70 still pictures of the guide, 3200 x 3200, 32 samples, on your card: one run of `tools/polaris-cube/real3d_guide.py --gpu --out FOLDER`, which also puts them together (needs numpy, scipy, Pillow, bpy; the font is in the repository). Then you commit the finished webp files (about 60, some 5 MB in all) into `guides/polaris-cube/img/` on a branch of their own, `claude/polaris-pictures`, and push it; I take them from there. Please answer with one line: yes or what is missing. The commit to draw comes in my next message, in about 15 minutes.
