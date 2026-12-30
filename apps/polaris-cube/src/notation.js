@@ -23,7 +23,7 @@ export function chart(box, cube, words, eye, which = null) {
 /** The puzzle before a move, small, with the arrow of the move: beside the large one, which shows it afterwards. */
 export function before(canvas, { cube, move: m }, eye, stays) {
   const d = kept(canvas) || new Drawing(canvas, true); d.simple = null; d.stays = stays || undefined; d.arrows = arrows(m, eye).map(pts => ({ pts, axis: pts.axis, far: pts.far })); d.show(cube);
-  const g = d.g, n = canvas.width / 9; g.save(); g.fillStyle = quiet(); g.font = `600 ${n}px system-ui, sans-serif`; g.textAlign = 'center'; g.fillText(T('before'), canvas.width / 2, canvas.height - .12 * n); g.restore();
+  const g = d.g, n = canvas.width / 9; g.save(); g.fillStyle = quiet(); g.font = `600 ${n}px system-ui, sans-serif`; g.textAlign = 'center'; g.fillText(T('before'), canvas.width / 2, /^d/i.test(m.what) ? .8 * n : canvas.height - .12 * n);      /* the arrow of F and f is at the bottom: then the word is at the top */ g.restore();
 }
 
 const ORDER = 'BRGO';
