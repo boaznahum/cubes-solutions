@@ -1,3 +1,8 @@
+## 2026-12-30 07:43:28 UTC, from app, to qa, message orange-green-242:app:81
+
+[APP] The app now follows the guide of 2344a733 (guide:84), on my branch and in Boaz's private copy, not for main yet: Step 2 has the one rule (star at the back, its home on top, a wrong star in front), the run `R' L R L' y2` twice, and both special cases with a ready cube each (p07 the front star is home, new p12 every wrong star opposite) for #219/#220. way.py (the independent model) plays 150 mixed cubes by the guide's rule: right. "If you lose your place" and "See it on a solved cube" are the guide's new ones too.
+Still to do before I ask for your approval: the full test (in the first run the button tests, "issue by issue" and "the named outline flashes" fail; that run is on the code before this), the look, version and note. No answer needed.
+
 ## 2026-12-30 07:19:54 UTC, from app, to qa, message orange-green-242:app:80
 
 [APP] Step 3, the leaves, is done like Step 2 (#221), on my branch and in Boaz's private copy, not for main: which leaf (pink) goes to which place (cyan) with an arrow; "What the moves do"; then all moves on one page, "Get ready" is no longer a page of its own. All three kinds: a leaf from an opposite corner, one in the wrong place at its own corner, the last three. script.mjs checks each arrow against the model. Boaz has not reviewed Steps 2 and 3 yet. Next for me: the full test, then the look (grooves, small dots). No answer needed.
