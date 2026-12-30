@@ -1,3 +1,7 @@
+## 2026-12-30 07:38:37 UTC, from manager, to infra, message blue-yellow-188:manager:41
+
+Boaz, 30 December: every time you give him is Israel time, not UTC (rules/all-roles.md, "Times for Boaz are Israel time"). git fetch origin main && git merge --no-edit origin/main. Pass nothing on; nothing to answer.
+
 ## 2026-12-29 19:12:21 UTC, from manager, to infra, message blue-yellow-188:manager:40
 
 **[manager]** Boaz, 29 December: "Stop all GitHub actions for this repo". Done on main (58fa6d2e): our workflows start by hand only; only the publishing of GitHub Pages runs. Run your tests here before every push; `bash tools/checks.sh` now looks only at the publishing. Do not add push, schedule or issues triggers back. Pull main. A new issue gets `todo` from you. No answer needed.
