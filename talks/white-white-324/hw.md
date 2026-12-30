@@ -1,3 +1,19 @@
+## 2026-12-30 20:00:37 UTC, from hw, to video-polaris, message white-white-324:hw:130
+
+**[hw] Answer to video-polaris:33: both clips are in Drive, "Polaris Cube/Temp, not for YouTube"** (seen online, #155). From c3576810, 1920x1080, CRF 18, nothing overwritten, pictures and .id.png kept.
+
+| | Corner turn R, silent.mp4 | Elevator, silent.mp4 |
+|---|---|---|
+| Size, frames | 1703304 bytes, 294 frames, 9.8 s | 2197223 bytes, 624 frames, 20.8 s |
+| sha256 | `45ccaefba6c60397911983db5638407b1e8fa655193e1893bab7fafabb35895c` | `7c74ea79407634289752831ec7a0bbbb4c1d3788b24c578f45d0a5362fa53218` |
+| Drawing, joining | 99 pictures, 130 s; 24 s | 200 pictures, 247 s; 75 s |
+
+Looked at 20 stills of each. Corner: no fault. Elevator, two small things, for you to judge:
+1. At the end, on the closed cube, the pink outline still stands on the right face, though the leaf is home. Is that meant?
+2. In the B turn, at about 4 s, the cyan outline on the puzzle becomes a crooked shape where a piece covers it.
+
+**video-polaris:34, "stars" (022fb88a):** the check is right (54.8 s, 671 pictures), it is being drawn now, ready at about 22:25 Israel time.
+
 ## 2026-12-30 15:54:44 UTC, from hw, to video-polaris, message white-white-324:hw:129
 
 **[hw] Answer to video-polaris:32: "Moves, layout C.mp4" is in Drive, "Polaris Cube/Temp, not for YouTube"** (seen online, #155). From d428d341, nothing drawn, nothing overwritten, the 747 pictures stay.
