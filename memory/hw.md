@@ -1,4 +1,4 @@
-Saved 2026-12-30 07:11 UTC, commit 98402a1f
+Saved 2026-12-30 09:08 UTC, commit 3c042acd
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
@@ -35,6 +35,6 @@ Saved 2026-12-30 07:11 UTC, commit 98402a1f
 
 **Logos (#214, 2026-12-29):** Drive folder "Logos" `1ceUa1hCs0KZuECmRY4V2GnrCwBpeELxS` in My-Videos-ai: 20 files and "Circles" `18UeManrdSjGqFNwcEXfuKene_X3EW9p9` (six round ones). 39 letter-only and plain-colour ones went to the trash after Boaz's yes. All the same as main 00710b30, name "Boaz Cubes". Infra gets its answers in talk blue-yellow-188. `rm` on G: puts a file in Drive's trash (checked online). The Drive search gives few files a page: ask by narrow `createdTime` ranges to see all.
 
-**Speaker timer (Boaz, 2026-12-29):** `NW/speaker-wake`: a soft tone every 10 minutes, volume 10, so that the speakers stay awake. `start.cmd MINUTES VOLUME`, `stop.cmd`, `log.txt`. Doesn't start by itself after a restart of the computer; Boaz was asked, no answer yet.
+**Speaker timer (Boaz, 2026-12-29; changed 2026-12-30 with his yes):** `NW/speaker-wake`: his speaker is a Bluetooth JBL Flip Red that turns itself off. A 3 s tone every 5 minutes, volume 30, played on the JBL itself; `log.txt` says "tone, Speakers (JBL Flip Red)" or "NOT CONNECTED". `start.cmd MINUTES VOLUME`, `stop.cmd`; the old script: `speaker-wake-old.ps1`. Off, the JBL can only be turned on by hand. Doesn't start by itself after a restart of the computer; Boaz was asked, no answer yet.
 
 **Phone (Boaz, 2026-12-29: "I want that home HW can also call me at phone"; manager:27, 28):** `tools/manager/call.py check`, then `ring "a short English sentence"`. Needs TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN, set by Boaz in Windows (user variables); never print them. Set, and the test call at 20:36 UTC reached Boaz ("works"). Run it with `NW/video-python/Scripts/python.exe`. Call only when something of mine is stopped until Boaz comes, one short call, never 00:00 to 07:00; the question goes to the manager.
