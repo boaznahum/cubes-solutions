@@ -72,8 +72,8 @@ On the very first page "To the start of the step" and "Back" are grey, as before
 
 ## What ends Auto, and what doesn't
 
-- **Ends it:** the switch, the solved cube, "I'm lost", "Start again", "New cube", a reload. It is not kept for the next visit.
-- **Only holds it:** Pause; the open menu (closed: it goes on by itself); a locked phone or another app in front (back again: it waits for "Go on").
+- **Ends it:** the switch, the solved cube, "I'm lost", "Start again", "Home", a reload. It is not kept for the next visit.
+- **Only holds it:** Pause; the open menu (closed: it goes on by itself); a locked phone or another app in front (back again: it waits for "Go on"; without Auto too, #224, in `bar.js`).
 - **Changes nothing:** the voice, the language, the way (Beginner, Advanced), Slow, Normal, Fast.
 - **The screen of the phone stays on** while it plays, because nobody taps (`navigator.wakeLock`); not on Pause. Not tried on a real iPhone yet.
 

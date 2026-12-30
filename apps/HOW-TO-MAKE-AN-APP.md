@@ -167,9 +167,11 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A link from the guide opens a ready cube at a step: the cube has an ID that never changes, and the step counts parts (a corner, a leaf), not pages (Boaz, 2026-12-29, #219; a trial in the Polaris app first, not on the site) | #219 | #219 | #219 | #219 | #219 |
 | **The speed also with the voice,** in one button beside Auto (Boaz, 2026-12-29): [PLAY-MODE.md](PLAY-MODE.md), "The speed" (#212) | yes | yes | yes | yes | yes |
 | **A fourth speed, "Quick", between Normal and Fast** (#225; Boaz, 2026-12-30: "start with the Polaris application"): the shared part is there, the app takes it with two small changes, [PLAY-MODE.md](PLAY-MODE.md) | #225 | #225 | #225 | #225 | #225 |
-| **The app pauses when the reader leaves it** (another app, a locked phone). In Auto it stays on Pause until the reader taps "Go on" (Boaz, 2026-12-30: "No, user need to continue"); without Auto: asked of Boaz (#224) | #224 | #224 | #224 | #224 | #224 |
+| **The app pauses when the reader leaves it** (another app, a locked phone), the voice too, and stays on Pause until they tap "Go on", with Auto and without (Boaz, 2026-12-30: "No, user need to continue"; 2026-12-31: "Stays paused, yes"). In `apps/shared/bar.js`, nothing to do in an app (#224) | yes | yes | yes | yes | yes |
 | **After a reload in the middle of a page it goes on after the same movement,** not at the beginning of the step (#223) | #223 | #223 | #223 | #223 | #223 |
 | **A help that says how to use the app,** the common part once in the shared code; in the menu or behind a "?": asked of Boaz (#226) | #226 | #226 | #226 | #226 | #226 |
+| **"Back" at the top, beside "Home":** one screen back, to where this cube was opened, also after a reload (Boaz, 2026-12-31: "For all cubes open issue"). In the Polaris first, in its own code; then once in `apps/shared/` (#231) | #231 | #231 | #231 | #231 | #231 |
+| **The first screen has one link "Tutorial"** in place of the list of steps, with a way back (Boaz, 2026-12-31: "too heavy"). For the other apps: asked of Boaz (#230) | todo | todo | todo | todo | #230 |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes | yes | yes | yes |
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes | yes | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes | yes | yes | todo |
@@ -177,7 +179,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | yes | yes | no: it has no such part | todo |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet | yes | yes | yes |
 | Grey: what doesn't matter yet | yes | yes | yes | yes | yes |
-| "I'm lost", "Start again", "New cube" at the top | yes | yes | yes | yes | yes |
+| "I'm lost", "Start again", "Home" at the top; "Home" was "New cube" (Boaz, 2026-12-31: "home is better, all cubes", #229) | yes | yes | yes | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes | yes | yes | yes |
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes | yes | yes | yes |
 | **The pages that lead to an app show its version** (the list of apps, the list of guides, the guide), read from `src/version.js`, so a new version changes no page (Boaz, 2026-12-29) | yes | yes | yes | yes | yes |
@@ -315,7 +317,7 @@ An app shows it as a circle of 28 px at the top left, in Hebrew too: `#logo` in 
 - **The app and the stress test use the same solution code.** No second copy of the method.
 - **Two ways:** "Step by step" explains the search and why a case doesn't fit; "Advanced" goes straight to what to do.
 - **The cube looks realistic,** like the guide's realistic pictures, not drawn flat as in the first app (Boaz, 2026-12-24).
-- **The reader sets the pace:** Next, Back, Pause, Start again, New cube, "I'm lost".
+- **The reader sets the pace:** Next, Back, Pause, Start again, Home, "I'm lost".
 - **He reviews on his iPhone.** English first, then Hebrew.
 
 ## 2. The parts

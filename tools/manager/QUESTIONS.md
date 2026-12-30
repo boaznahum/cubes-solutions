@@ -164,7 +164,7 @@ Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays pau
 
 2f. *Question.* **[All apps]** (31 December, 00:54) #230, the Polaris first screen now has one link "Tutorial" instead of the list of steps (1.19, not on the site). The same in the other apps? Yes or no.
 
-2g. *Question.* **[All apps]** (31 December, 00:54) #231, going back one screen: the Polaris app proposes no new button, the phone's own Back goes one screen back (today it leaves the app). Yes or no.
+Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all cubes; to infra.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
