@@ -7,7 +7,7 @@ import { AXIS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
 import { NAMES } from './say.js';
-import { FAR, HIDDEN, UNSEEN, placed, called, disc, face, layout, onFace, plain } from './flat.js';
+import { HIDDEN, PLACE, UNSEEN, placed, called, disc, face, layout, onFace, plain } from './flat.js';
 import { carried, pieceAt } from './script.js';
 import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
@@ -67,7 +67,7 @@ export class Drawing extends Moving {
     const g = this.g, s = this.s, at = p => this.at(p), lay = layout(come ? turning.next : cube), c = this.apart ||= sheet(), G = c.getContext('2d'), l = marks.filter(m => m.colour).map(m => [m.piece ? lay.of[m.piece] : m.place, INK[m.colour], m.alpha, m.place && over.includes(lay.at[m.place])]).filter(m => !m[3]); this.floats = [];
     if (c.width !== this.el.width || c.height !== this.el.height) { c.width = this.el.width; c.height = this.el.height; } else G.clearRect(0, 0, c.width, c.height);
     for (const f of faces) {
-      face(G, at, lay, f, { s, grey, pale: this.stays, marks: l }); called(G, at, f, T, { s, colour: quiet(), size: this.words }); const [x, y] = at(AXIS[f].map(v => v * FAR[f])); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] });
+      face(G, at, lay, f, { s, grey, pale: this.stays, marks: l }); called(G, at, f, T, { s, colour: quiet(), size: this.words }); const [x, y] = at(PLACE[f].at); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] });
       for (const [q, n] of Object.entries(this.numbers || {})) if (lay.of[q].includes(f)) disc(G, at(onFace(corner(lay.of[q]), f, .64)), n, Math.max(.17 * s, .66 * this.words));
     }
     g.save(); g.globalAlpha = alpha; g.drawImage(c, 0, 0); g.restore();
@@ -76,7 +76,7 @@ export class Drawing extends Moving {
   map() {
     const g = this.g, s = this.small ? (this.s = Math.min(this.el.width / WIDE, this.el.height / HIGH)) : this.s, { cube, numbers } = this.simple, at = p => this.at(p), lay = layout(cube), only = numbers && Object.keys(numbers); if (this.small) { this.x = this.el.width / 2 + .16 * s; this.y = TOP * s + (this.el.height - HIGH * s) / 2; }
     g.clearRect(0, 0, this.el.width, this.el.height); for (const f of 'UFL') plain(g, at, lay, f, { only });
-    for (const f of HIDDEN) { plain(g, at, lay, f, { far: FAR[f], only }); if (!this.small) called(g, at, f, T, { s, colour: quiet(), size: this.words }); }
+    for (const f of HIDDEN) { plain(g, at, lay, f, { out: true, only }); if (!this.small) called(g, at, f, T, { s, colour: quiet(), size: this.words }); }
     if (!this.small) this.front(); const r = this.small ? .36 * s : Math.max(.2 * s, .72 * this.words);
     for (const [c, n] of Object.entries(numbers || {})) { const v = corner(c); if (c !== UNSEEN) disc(g, at(v), n, r); if (!this.small) for (const f of HIDDEN) if (c.includes(f)) disc(g, at(onFace(v, f, .5)), n, r); }
   }
@@ -106,7 +106,7 @@ export class Drawing extends Moving {
   /** The arrows from star to star or from leaf to leaf: what the moves will do (arrows.js, flights). A leaf is named by its piece: the arrow goes to the one that is in its place now. */
   flown(list, cube) {
     if (!list) return []; const cam = camera(VIEW.yaw, VIEW.pitch), at = p => {
-      if (p.length === 1) return AXIS[p].map(v => v * (HIDDEN.includes(p) ? FAR[p] : 1.1));
+      if (p.length === 1) return HIDDEN.includes(p) ? PLACE[p].at : AXIS[p].map(v => v * 1.1);
       const place = layout(cube).of[p]; return SEEN.has(place) ? on(cube.pose[p], GUIDE.pieces[p].middle).map(x => x * 1.06) : placed(place); };
     return flights(list.map(([a, b, along]) => [at(a), at(b), along]), cam, list[0]?.[0].length > 1 ? .13 : undefined).map((a, i) => ({ ...a, small: list[i][0].length > 1 }));
   }

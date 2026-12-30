@@ -6,6 +6,7 @@
 // Two ways. "beginner": with the reasons; "advanced": what to do.
 import { AXIS, cap, held as turned, nameOf, on, corner, solved, spin, step as move } from './cube.js';
 import { next } from './engine.js';
+import { lesson } from './lesson.js';
 import { AFTER, leafPlace, look, rightLeaves } from './see.js';
 import { CLOSE, OPEN, act } from './way.js';
 import { NAMES, SAY } from './say.js';
@@ -35,8 +36,9 @@ const pairAt = (cube, place) => { const see = look(cube); return pairOf([...plac
 export const Big = t => t[0].toUpperCase() + t.slice(1);
 
 /** All steps from this cube to the end. Each: {stage, round, count, cube (before the movement), after, turn: [movements], title, acts, before, marks (the outlines at its start and its end), close, wait, ...}
+ *  intro: a beginner's solve starts with the introduction, the moves and their names (lesson.js), on a solved puzzle: a step of its own, and >>| goes past it (Boaz, #217).
  *  open: {stage, intro}: begin in this stage, with or without its first words (the reader changed the way); mine: what they had in mind then (engine.js). */
-export function script(start, way, { from = 'bank', open = null } = {}) {
+export function script(start, way, { from = 'bank', open = null, intro = false } = {}) {
   const steps = [], slow = way === 'beginner', known = new Set(), runs = {}; let cube = start, stage = open ? open.stage : 'start', round = 0, count = null;
   const step = s => {
     const before = cube, turn = s.acts.filter(a => a.move).map(a => a.move);
@@ -47,12 +49,14 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
   const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };      // only the beginner hears these; once: only the first time
 
   if (!open) {
+    const taught = intro && slow; if (taught) lesson('moves').forEach((s, i, l) => steps.push({ ...s, stage: 'intro', last: false, page: [i + 1, l.length], ...(i ? {} : { acts: [SAY.intro, ...s.acts] }) }));
     const see = cube.open ? look(cube) : look(move(cube, OPEN).next);
-    step({ title: { scramble: 'The scrambled cube', hand: 'The cube you entered' }[from] || 'The cube you chose', acts: [SAY.cube[from] || SAY.cube.bank, SAY.hold(see.U, see.F), ...why(SAY.front, SAY.small, SAY.plan), SAY.start] }); known.add(SAY.hidden);
+    step({ title: { scramble: 'The scrambled cube', hand: 'The cube you entered' }[from] || 'The cube you chose', acts: [SAY.cube[from] || SAY.cube.bank, SAY.hold(see.U, see.F), ...(taught ? [] : why(SAY.front, SAY.small)), ...why(SAY.plan), SAY.start] }); known.add(SAY.hidden);
     if (!cube.open) { round++; step({ title: 'Half a click', acts: [...why(SAY.nothing), SAY.half, { say: SAY.way, move: OPEN }, ...why(SAY.can)] }); }
     const N = SAY.names;
     round++;
-    if (slow) {
+    if (taught) ;      // the introduction said it
+    else if (slow) {
       const label = (place, l) => ({ place, label: l }), four = [label('URF', 'Right'), label('ULF', 'Left'), label('URB', 'Back'), label('DRF', 'Down')], star = { piece: pieceAt(cube, 'F'), colour: 'orange' };
       step({ title: 'Which side is the front?', acts: [SAY.star1, { say: SAY.star2, marks: [star], rest: true }], marks: [star] });
       step({ title: 'Four corners have a name', acts: [N.four, ...'RLBD'.split('').map((k, i) => ({ say: N.where[k], marks: four.slice(0, i + 1) })), N.place], marks: four });
@@ -145,7 +149,7 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
 /** The way back for "I'm lost": every look that the cube had, the newest first: {step, done (movements of that step), cube, on: where to go on, the last page that ends with this look}. */
 export function history(steps, at) {
   const out = [];
-  for (let i = at; i >= 0; i--) for (let done = steps[i].turn.length; done >= 0; done--) {
+  for (let i = at; i >= 0 && steps[i].stage !== 'intro'; i--) for (let done = steps[i].turn.length; done >= 0; done--) {
     let on = { step: i, done };
     const cube = steps[i].turn.slice(0, done).reduce((c, m) => move(c, m).next, steps[i].cube), last = out[out.length - 1];
     if (last && last.cube.moves.length === cube.moves.length && last.cube.open === cube.open && last.cube.whole.every((v, k) => v === cube.whole[k])) { out.pop(); if (last.on.done === steps[last.on.step].turn.length) on = last.on; }      // the same look: the earlier step has the movement that led to it, but nobody reads the pages between again

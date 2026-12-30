@@ -16,6 +16,7 @@ export const SAY = {
   step: { corners: 'Step 1: the corners.', stars: 'Step 2: the stars.', leaves: 'Step 3: the leaves.' },
   already: { corners: 'The corners are in their places already.', stars: 'Every star is at home already.', leaves: 'Every leaf is in its place already.' },
   // which side is the front, the names of the corners, the names of the moves (#217): in the guide's order
+  intro: 'First the moves and their names. You know them already? The button at the bottom right goes straight to your cube.',
   front: 'The front is the side that faces you. Keep it in front until I tell you to turn the whole puzzle.',
   small: 'Three sides are hidden. They float beside the puzzle, as if you saw through it: right, back and bottom.',
   star1: 'Now there are no flat sides. Look for the star.', star2: 'The front star faces you, with one arm up: the one highlighted in pink.',

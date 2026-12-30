@@ -147,8 +147,8 @@ function heading(s, now = -1) {
 function paint(s) {
   const [n, name, anchor] = STAGES[s.stage] || [];
   $('tips').hidden = s.stage !== 'stars'; $('lesson').textContent = inLesson() ? T(LESSONS[from][0]) : '';
-  $('where').textContent = inLesson() ? T(`Page ${at + 1} of ${steps.length}`) : n ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of ${ALL[s.stage]} done`}`) : ''; ways();
-  const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = to ? T(to.s.end ? 'Skip to the end' : `Skip to Step ${number(to.i)}`) : ''; heading(s);
+  $('where').textContent = inLesson() ? T(`Page ${at + 1} of ${steps.length}`) : s.page ? T(`Introduction: page ${s.page[0]} of ${s.page[1]}`) : n ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of ${ALL[s.stage]} done`}`) : ''; ways();
+  const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = to ? T(to.s.end ? 'Skip to the end' : number(to.i) < 1 ? 'Skip to your cube' : `Skip to Step ${number(to.i)}`) : ''; heading(s);
   const m = $('more'); m.replaceChildren(); if (n && !s.solved) { const a = document.createElement('a'); a.href = `../../guides/polaris-cube/#${anchor}`; a.target = '_blank'; a.textContent = T(`Step ${n} in the guide`); m.append(a); }
   $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T('Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title);
 }
@@ -179,7 +179,7 @@ function quiet() { drawing.rate = bar.rush ? PACE.fast : tempo(); $('rolled').cl
 function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.title = T(voice.on ? 'Turn the voice off' : 'Turn the voice on'); b.setAttribute('aria-label', b.title); quiet(); }
 $('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); bar.show(bar.waits); if (voice.on && !busy) go(at); else roll(); };
 // The buttons under the drawing, Pause and >> too: ../../shared/bar.js
-const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number: i => number(i), go: i => go(i), next, runOn: () => runOn(), hurried: quiet, rushes: () => { through = false; }, goal: i => number(at) || number(i) < 9, auto: { box: $('pace'), PACE } }), { auto } = bar; bar.waits = true;
+const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number: i => number(i), go: i => go(i), next, runOn: () => runOn(), hurried: quiet, rushes: () => { through = false; }, goal: i => number(at) >= 1 || number(i) < 9, auto: { box: $('pace'), PACE } }), { auto } = bar; bar.waits = true;
 const speed = new Speed({ box: $('pace'), turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); if (through && !bar.rush) drawing.rate = PACE.fast; } });      // below Auto
 // Fast forward: a tap on >>, at any moment, stops the talk and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (parts.js). There the page begins as always (issue 83).
 const runOn = () => go(at + 1, 0, !!steps[at + 1] && !starts(parts, steps, at + 1));
@@ -187,7 +187,7 @@ const runOn = () => go(at + 1, 0, !!steps[at + 1] && !starts(parts, steps, at + 
 /** The hidden faces float below the cube on every page (#217). */
 const facesOf = s => s.shows || HIDDEN;      // shows: only these hidden faces; without the back and the bottom the cube is larger
 /** What a page shows beside the cube or in its stead: the simple cube, large or as a small map (Step 1), the numbers of the corners, or moves as small cubes. */
-function extras(s) { drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.inSight = !!s.inSight; drawing.roomy = !!s.shows && !s.shows.some(f => f !== 'R'); $('movesBtn').hidden = inLesson(); $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
+function extras(s) { drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.inSight = !!s.inSight; drawing.roomy = !!s.shows && !s.shows.some(f => f !== 'R'); $('movesBtn').hidden = $('lostBtn').hidden = inLesson() || s.stage === 'intro'; $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
 /** The names of the moves over the cube: on their own page, and at any time with the button "Moves"; a tap closes them again. */
 function moves(on, which = null) { const box = $('chart'); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, Array.isArray(which) ? '' : `${T(SAY.names.chart)} ${T(SAY.names.stroke)}`, camera(VIEW.yaw, VIEW.pitch).slice(6), Array.isArray(which) ? which : null); } else { box.hidden = true; box.replaceChildren(); } }
 let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };
@@ -250,7 +250,7 @@ function next() {
   through = true; bar.hurry(false); if (!moving) hurryUp(); voice.stop(); bar.goOn();
 }
 /** The buttons at the two ends: to the next step, and back as in a music player (issue 36): to the start of this step; again within 2 seconds, or at the start already, to the start of the one before. */
-const number = i => (steps[i].end ? 9 : (STAGES[steps[i].stage] || [0])[0]);
+const number = i => (steps[i].end ? 9 : steps[i].stage === 'start' ? .5 : (STAGES[steps[i].stage] || [0])[0]);      // 0: the introduction, .5: the reader's cube, before Step 1
 // the other way: at once, or after the corner that is played now (parts.js)
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
   if (b.dataset.way === wayNow()) return;

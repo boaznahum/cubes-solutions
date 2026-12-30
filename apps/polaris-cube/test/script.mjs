@@ -44,6 +44,7 @@ const says = (s, what) => {
 /** Every face of the closed cube has one colour: read from the 38 matrices, not with look(). */
 const oneColour = c => !c.open && [...'UDFBLR'].every(x => new Set(Object.keys(c.pose).filter(q => GUIDE.pieces[q].colours.includes(x)).map(q => on(c.pose[q], AXIS[x]).map(Math.round).join())).size === 1), runs = {};
 const run = (steps, what) => {
+  for (const s of steps.filter(s => s.stage === 'intro')) { texts.add(s.title); for (const x of s.acts) { texts.add(x.say || x); said.add(x.say || x); } } steps = steps.filter(s => s.stage !== 'intro');      // the introduction has a solved puzzle of its own: is it true what it says: lesson.mjs
   let count = 0, stage = '', cube = steps[0].cube;
   for (const s of steps) {
     if (!alike(cube, s.cube)) wrong(`${what}: a step doesn't begin where the last one ended`); cube = s.turn.reduce((c, m) => step(c, m).next, s.cube); if (!alike(cube, s.after)) wrong(`${what}: after`);
