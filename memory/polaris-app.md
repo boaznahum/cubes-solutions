@@ -1,4 +1,4 @@
-Saved 2026-12-30 22:45 UTC, commit 2c39ae69e
+Saved 2026-12-30 22:53 UTC, commit d9955551c
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -81,3 +81,5 @@ Boaz on Step 1: "Step 1 is ok" (31 December): I took it as: it stays as it is (R
 - To do: preview_open + browser tests, update his normal copy (slug 973f705a, base 1798667644-9f2f), list to the QA (its message qa:222: words, app now, guide/clips now, settled or tried; the QA opens the issues, I open none), FOR-THE-GUIDE.md with the final letters, voice for the new sentences (ASK him, price from tools/polaris-cube/voice_missing.mjs), full qa.py.
 - He asked "Do we need a general back button near Home?" I answered no: make the phone's own Back go one screen back (today it leaves the app); waiting for his word.
 - "Before any task commit and push, session is going to end."
+
+**01:55: 1.19 is in his normal copy; the list for guide, video and all apps is with the QA (commit d9955551c).** To do: voice (ask), browser tests, full qa.py.
