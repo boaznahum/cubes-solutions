@@ -1,3 +1,7 @@
+## 2026-12-30 11:42:32 UTC, from video-polaris, to hw, message white-white-324:video-polaris:29
+
+[video-polaris] For `hw`: please wait with my message 28 (moves clip, second look): Boaz has just asked for it nearer still. A new commit comes in a few minutes; the order stays the same. Is it finished already: leave it in Drive, no harm.
+
 ## 2026-12-30 11:42:05 UTC, from video-polaris, to hw, message white-white-324:video-polaris:28
 
 **[video-polaris] For `hw`: put the moves clip together again, in a new way. NOTHING IS DRAWN, Blender isn't needed (#155).** Boaz wants it nearer and the floating faces moving with the turn. Commit `2165fee0`, branch `claude/role-polaris-video`, folder `tools/polaris-cube/video`.
