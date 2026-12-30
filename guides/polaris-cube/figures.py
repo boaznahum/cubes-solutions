@@ -354,7 +354,7 @@ def flat_face(d, at, state, n, far=1.0, unit=300, plain=False, only=None, fade=N
              if place and (place[1] if place[0] == "star" else place[-1]) == n]
     flat = [("leaf" if kind == "tri" else kind, [(x * 0.98, y * 0.98) for x, y in pts]) for kind, pts in face_parts(-1, -1, 0.02)]      # round corners
     middle = lambda pts: [sum(q[i] for q in pts) / len(pts) for i in (0, 1)]                  # noqa: E731
-    done = set()
+    done, letters = set(), []
     for pts, colour, place in parts:
         q = place[1:3] if place[0] == "leaf" else place[1]
         if place in done:                                                  # the star comes in 8 parts
@@ -368,15 +368,17 @@ def flat_face(d, at, state, n, far=1.0, unit=300, plain=False, only=None, fade=N
             grey = paint == PLAIN
             letter = {tuple(REAL.COLOUR[f_]): t for f_, t in zip("UDFBRL", "ORYWGB")}.get(tuple(paint), "")
             d.polygon(shape, fill=(222, 220, 214) if grey else (255, 255, 255))
-            if not grey and place[0] != "leaf":
-                d.text(middle(shape), letter, fill=(22, 22, 20), font=bold(0.3 * unit), anchor="mm")
+            if not grey and place[0] != "leaf":                              # a corner's letter near its tip
+                letters.append((slid(on(*(0.74 * math.copysign(1, v) if place[0] == "corner" else 0 for v in (x, y)))), letter))
         else:
             d.polygon(shape, fill=paint)
         d.line(shape + shape[:2], fill=BODY, width=line, joint="curve")
         if place[0] == "leaf" and q in ringed:
             rims.append(shape)
+    for xy, letter in letters:
+        d.text(xy, letter, fill=(22, 22, 20), font=bold(0.26 * unit), anchor="mm")
     for shape in rims:
-        for w, c in ((5 if strong else 4, (255, 255, 255)), (3 if strong else 2, (214, 78, 0) if strong else (240, 120, 0))):
+        for w, c in ((5 if strong else 4, (255, 255, 255)), (3 if strong else 2, (22, 22, 20) if BW else (214, 78, 0) if strong else (240, 120, 0))):
             d.line(shape + shape[:2], fill=c, width=line * w, joint="curve")
 
 
@@ -946,9 +948,9 @@ def sheet_pictures():
     # the star algorithm: three wrong, two of them opposite, all home after it
     before = run(inverse(STAR_ALG))
     assert run(STAR_ALG, before) == START
-    save(star_arrows(star_panel(before, size=1240, words=62, **HIDDEN)), "sheet-stars.webp")
+    save(star_arrows(star_panel(before, size=1240, words=62, big=("back",))), "sheet-stars.webp")
 
-    def leaf_picture(letters, undo, frm, to, marks, hidden, out):
+    def leaf_picture(letters, undo, frm, to, marks, out):
         """Before `letters`, a leaf at `frm` that belongs at `to`; undo: the sequence that makes this state from the solved puzzle."""
         global Z
         state, place = play(undo), ("leaf",) + tuple(frm.split("."))
@@ -959,14 +961,12 @@ def sheet_pictures():
         a, b = leaf_at(frm), leaf_at(to)
         for c, text in marks.items():
             on_corner(im, c, text, 50)
-        im = shadows(im, state, hidden, VIEW, 62, **look)
-        a, b = ((x + shadows.pad, y + shadows.pad) for x, y in (a, b))
         Z = 2.2
         im = dashed_arrow(with_margin(im), a, b, (im.width * 0.75, im.height * 0.25), 0.25, INK, 24, 6)
         Z = 1
         save(im, out)
-    leaf_picture("B l' B'", "B l B'", "ULF.F", "DRF.R", {"ULF": "l", "DRF": "d", "URB": "B"}, ("right",), "sheet-elevator.webp")
-    leaf_picture("B d B'", "B d' B'", "DRF.R", "DRF.F", {"DRF": "d", "URB": "B"}, ("right",), "sheet-short.webp")
+    leaf_picture("B l' B'", "B l B'", "ULF.F", "DRF.R", {"ULF": "l", "DRF": "d", "URB": "B"}, "sheet-elevator.webp")
+    leaf_picture("B d B'", "B d' B'", "DRF.R", "DRF.F", {"DRF": "d", "URB": "B"}, "sheet-short.webp")
     save(round_cut(round_before(1300)[0], 0.21), "sheet-round.webp")          # only the corner and its leaves, close by
 
 
