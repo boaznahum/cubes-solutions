@@ -28,7 +28,7 @@ const { open } = require('./site.cjs'), args = process.argv.slice(2), size = arg
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT }); ok((await now())[0] === 'intro' && many === 16 && new RegExp(`1.*${many}`).test(await where()) && !await p.isVisible('#lostBtn') && !await p.isVisible('#movesBtn') && await p.isVisible('#skipIntro'), `the introduction: "${await where()}", with "${await p.textContent('#skipIntro')}", without "I'm lost"`); ok(played === "DLF,DLF',ULB,ULB',ULF,ULF',URF,URF',dlf,dlf',urf,urf'", `every move is played: ${played}`);
     for (let k = 0; k < 7; k++) { await p.click('#next'); await rest(); await look(); }
     await p.click('#skipIntro'); await rest(); await look(); ok((await now()).join() === 'start,The cube you chose' && await at() === many && await p.isVisible('#lostBtn') && !await p.isVisible('#skipIntro'), '"Skip intro": the cube of the reader'); ok(await back(0), '|<<: the introduction again');
-    await p.click('#skip'); await rest(); ok(await at() === many, '>>|: the cube of the reader too');
+    await p.click('#skip'); await rest(); ok(await at() === many, '>>|: the cube of the reader too'); ok(await back(0), 'and back in the introduction');
     await p.click('[data-way=advanced]'); await rest(); ok((await now()).join() === 'start,The cube you chose' && await at() === 0, 'Advanced: no introduction'); await p.click('[data-way=beginner]'); await rest(); ok((await now())[0] === 'intro', 'Beginner: with it'); await p.click('#restart'); ok(!wrong.length, `every page is right ${wrong.join('; ')}`); wrong.length = 0;
   }
   if (part('steps')) {      // straight to each of the three steps, from the first screen, and the list says which steps a cube goes through
