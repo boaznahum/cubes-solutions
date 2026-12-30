@@ -22,7 +22,6 @@ import time
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from scipy.ndimage import binary_dilation, distance_transform_edt, label
 
 ARGS = sys.argv[1:]
 
@@ -37,8 +36,8 @@ def option(name, default=None):
 
 OUT, SAMPLES, SHARE = option("--out"), int(option("--samples", 32)), option("--share")
 STORE = option("--store", os.path.join(tempfile.gettempdir(), "polaris-real"))
-COUNT, BW = "--count" in ARGS, "--bw" in ARGS
-NAMES = [a for a in ARGS if a not in ("--count", "--bw")]
+COUNT, BW, GPU = "--count" in ARGS, "--bw" in ARGS, "--gpu" in ARGS
+NAMES = [a for a in ARGS if a not in ("--count", "--bw", "--gpu")]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import real3d as R  # noqa: E402  (it puts guides/polaris-cube on the path)
@@ -55,13 +54,14 @@ PINK, WHITE, ORANGE, DEEP = G.MARK, (255, 255, 255), (240, 120, 0), (214, 78, 0)
 PIECES = list(R.OUTLINES)
 SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
 PICTURES = {"turn.webp": "turn_and_twist", "twist.webp": "turn_and_twist",
-            "s1-order.webp": "step1_order", "s1-ready.webp": "step1_ready", "s1-simple.webp": "step1_simple", "s1-eight.webp": "step1_simple", "s1-next.webp": "step1_simple", "s2-goal.webp": "step2_pictures",
-            "s2-three.webp": "step2_pictures", "s2-corner-1.webp": "step2_pictures", "s2-corner-2.webp": "step2_pictures",
-            "s2-moves.webp": "step2_moves", "s2-cycle.webp": "step2_moves",
-            "s2-demo.webp": "step2_pictures", "s3-corners.webp": "step3_corners", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures", "s3-round.webp": "step3_round", "s3-goal.webp": "step3_goal",
+            "s1-order.webp": "step1_order", "s1-ready.webp": "step1_ready",
+            **{f"s1-{n}.webp": "step1_simple" for n in ("simple", "eight", "next", "map-3", "map-4")},
+            **{f"s1-ex-{n}.webp": "step1_example_pictures" for n in range(1, 8)}, **{f"s1-hid-{n}.webp": "step1_example_pictures" for n in range(1, 6)},
+            **{f"s2-{n}.webp": "step2_pictures" for n in ("goal", "cycle", "demo", "ex-1", "ex-2", "ex-3", "ex-4")},
+            "s3-corners.webp": "step3_corners", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures",
+            "s3-round.webp": "step3_round", "s3-goal.webp": "step3_goal",
             "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-ways.webp": "notation_ways",
-            **{f"n-{n}.webp": "notation_moves" for n in ("L-l", "R", "L", "B", "l-small", "d")}, "n-read.webp": "notation_read",
-            **{f"s1-ex-{n}.webp": "step1_example_pictures" for n in (2, 3, 4)},
+            **{f"m-{n}.webp": "move_pictures" for n in G.MOVES.values()}, "n-L-l.webp": "move_pictures", "n-read.webp": "notation_read",
             **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "short", "round")}}
 BW_PICTURES = {n: PICTURES[n] for n in PICTURES if n.startswith("sheet-")} | {"s1-order.webp": "step1_order"}
 BLACK, LIGHT, INSIDE = (22, 22, 20), (222, 220, 214), (170, 168, 162)
@@ -108,7 +108,7 @@ def numbers(path, **view):
                 old.append((o, i, o.data.materials[i]))
                 o.data.materials[i] = flat(SIDES.index((q, i)) + 1 if q else 255)
     try:
-        R.render(path, raw=True, **view)
+        R.render(path, raw=True, gpu=GPU, **view)
     finally:
         for o, i, m in old:
             o.data.materials[i] = m
@@ -116,18 +116,23 @@ def numbers(path, **view):
     return np.where(a[..., 3] > 127, a[..., 0], 0)
 
 
+def axis_end(name):
+    """Where the arrow of a move stands: at its corner, or over the top star for a turn of the whole puzzle ("y")."""
+    return (0, 1.3, 0) if name == "y" else corner(name)
+
+
 def solid_arrows(arrows, view):
     """Puts the arrows (corner, way, wide, ink) into the scene, in place of the old ones."""
     A.clear()
     eye = FLAT.camera(view["front"], view["top"], view["yaw"], view["pitch"], 0, view["at"])[2]
     for c, way, wide, ink in arrows:
-        A.put(corner(c), way, wide, eye, ink)
+        A.put(axis_end(c), way, wide, eye, ink)
 
 
 def arrow_key(arrows, view):
     """What the arrows add to the name of a finished drawing."""
     eye = FLAT.camera(view["front"], view["top"], view["yaw"], view["pitch"], 0, view["at"])[2]
-    leans = (("leans", A.TILT),) if any(A.edge_on(corner(a[0]), eye) for a in arrows) else ()
+    leans = (("leans", A.TILT),) if any(A.edge_on(axis_end(a[0]), eye) for a in arrows) else ()
     return (arrows, ARROWS) + leans if arrows else ()
 
 
@@ -153,7 +158,7 @@ def shot(state, turning, grey, pale, view, px, scale, arrows=()):
         R.pose(view["twist"], (turning[0], -turning[1]) if turning else None)
         where = {k: v for k, v in view.items() if k != "twist"}
         solid_arrows(arrows, view)
-        R.render(path + ".png", px=px, samples=SAMPLES, scale=scale, **where)
+        R.render(path + ".png", px=px, samples=SAMPLES, scale=scale, gpu=GPU, **where)
         if arrows:
             np.save(path + ".arrow.npy", numbers(path + ".id.png", px=px, scale=scale, **where))
             A.clear()
@@ -199,12 +204,13 @@ def lined(state, turning, grey, view, px, scale, mirrored, arrows=()):
         mask = ident == n + 1
         if q in grey or not mask.any():
             continue
+        from scipy.ndimage import distance_transform_edt     # only for black and white
         room = distance_transform_edt(np.pad(mask, 1))[1:-1, 1:-1]
         y, x = np.unravel_index(int(room.argmax()), room.shape)
         r = room[y, x]
         if r < 13:                                           # no room for a letter
             continue
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(min(64, r * 1.45)))
+        font = ImageFont.truetype(G.FONT, int(min(64, r * 1.45)))
         tile = Image.new("L", (160, 160))
         ImageDraw.Draw(tile).text((80, 80), LETTER[tuple(R.piece_colours(state, q)[i])], fill=255, font=font, anchor="mm")
         if mirrored:
@@ -217,8 +223,57 @@ def lined(state, turning, grey, view, px, scale, mirrored, arrows=()):
 
 
 def grown(mask, r):
-    y, x = np.mgrid[-r:r + 1, -r:r + 1]
-    return binary_dilation(mask, x * x + y * y <= r * r)
+    """The mask and all within r pixels of it: row by row of the disc, only where the mask is."""
+    ys, xs = np.nonzero(mask)
+    out = np.zeros_like(mask)
+    if not len(ys):
+        return out
+    H, W = mask.shape
+    y0, y1, x0, x1 = max(ys.min() - r, 0), min(ys.max() + r + 1, H), max(xs.min() - r, 0), min(xs.max() + r + 1, W)
+    m = np.pad(mask[y0:y1, x0:x1], r)
+    h, w = m.shape
+    far = np.zeros((h, w), bool)
+    count = np.pad(np.cumsum(m, axis=1, dtype=np.int32), ((0, 0), (1, 0)))
+    for dy in range(-r, r + 1):
+        k = int(math.sqrt(r * r - dy * dy))
+        hit = np.zeros((h, w), bool)
+        hit[:, k:w - k] = count[:, 2 * k + 1:] - count[:, :w - 2 * k] > 0
+        far[r:h - r] |= hit[r + dy:h - r + dy]
+    out[y0:y1, x0:x1] = far[r:h - r, r:w - r]
+    return out
+
+
+def biggest_part(mask):
+    """The biggest connected part of a mask (joined along the sides of the pixels)."""
+    runs, parent, before = [], [], []
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for y in np.nonzero(mask.any(axis=1))[0]:
+        edge = np.flatnonzero(np.diff(np.pad(mask[y].astype(np.int8), 1)))
+        here = []
+        for a, b in zip(edge[::2], edge[1::2]):              # a run a..b-1, joined with those that touch it in the row above
+            i = len(runs)
+            runs.append((y, a, b))
+            parent.append(i)
+            here.append(i)
+            for j in before:
+                if runs[j][0] == y - 1 and runs[j][1] < b and a < runs[j][2]:
+                    parent[root(i)] = root(j)
+        before = here
+    size = {}
+    for i, (_, a, b) in enumerate(runs):
+        size[root(i)] = size.get(root(i), 0) + b - a
+    out = np.zeros_like(mask)
+    if size:
+        best = max(size, key=size.get)
+        for i, (y, a, b) in enumerate(runs):
+            if root(i) == best:
+                out[y, a:b] = True
+    return out
 
 
 def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None, cube=False, size=640, axes=(),
@@ -239,7 +294,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
     else:
         view_twist = 0 if cube else 60
     view = dict(front=front, top=top, yaw=yaw, pitch=pitch, at=at, twist=view_twist)
-    solid = tuple((ax[0], ax[1], A.TWIST if ax[2] == "twist" or twisting else A.TURN, axis_ink(ax)) for ax in axes if ax[1] in ("cw", "ccw"))
+    solid = tuple((ax[0], ax[1], A.TWIST if ax[2] == "twist" or twisting else A.WHOLE if ax[0] == "y" else A.TURN, axis_ink(ax)) for ax in axes if ax[1] in ("cw", "ccw"))
     if BW and not COUNT:
         im, ident, seen = lined(state, turning, grey_pieces(only), view, S, 1 / zoom, cube and yaw == 0 and pitch == 0, solid)
     else:
@@ -274,9 +329,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         mask = np.zeros(ident.shape, bool)
         for c, f in FLAT.leaf_keys(outline):
             n = max((i + 1 for i, (q, _) in enumerate(SIDES) if q == ("leaf", c, f)), key=lambda i: int((ident == i).sum()))
-            parts, k = label(ident == n)
-            if k:
-                mask |= parts == 1 + int(np.argmax(np.bincount(parts.ravel())[1:]))
+            mask |= biggest_part(ident == n)
         lay(grown(mask, round((14 if strong else 9) * u)) & ~mask, WHITE)      # strong: seen also on a leaf, star and corner of one colour
         lay(grown(mask, round((10 if strong else 6) * u)) & ~mask, BLACK if BW else DEEP if strong else ORANGE)
     d = ImageDraw.Draw(im)
@@ -298,6 +351,8 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             d.polygon(pts, fill=ink + (255,))
 
     for ax in axes:                                          # which way it goes: a round arrow about the corner's axis,
+        if ax[0] == "y":
+            continue
         p, ink = np.array(corner(ax[0]), float), axis_ink(ax)    # on the reader's side
         k = p / math.sqrt(3)
         to_eye = cam[2] - (cam[2] @ k) * k
@@ -344,7 +399,7 @@ def axis_ink(ax):
 
 def letters_for_swatches(im, colours, y, r=26, gap=34):
     """figures.swatches in black and white: the two letters with a plus."""
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 52)
+    font = ImageFont.truetype(G.FONT, 52)
     ImageDraw.Draw(im).text((im.width / 2, y), " + ".join(LETTER[tuple(c)] for c in colours), fill=BLACK + (255,), font=font, anchor="mm")
     return im
 
