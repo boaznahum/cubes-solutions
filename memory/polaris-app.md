@@ -1,4 +1,4 @@
-Saved 2026-12-30 19:41 UTC, commit 823739956
+Saved 2026-12-30 20:14 UTC, commit c49bf6387
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -53,3 +53,5 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **SIDE VERSION 4 (30 December, 21:40): Boaz chose "3 target 2 source"** (he first said source 6: impossible). I turn round 4 (`D' f D`). Built, 120 cubes solved, in the side artifact, side branch pushed, FOR-THE-GUIDE.md has it. He said "later we improve the view": the higher view (VIEW3 in draw.js) is off, a line in app.js turns it on. Waits for his look.
 
 **guide.js renewed from the guide (sentence downUp).** It has no English clip: one clip to record, needs his yes. Answered qa:217.
+
+**Boaz, 30 December late: "now check if can rotate only 5": YES.** T' r T (T = the half round 5, ULB) does exactly what D' f D did; own three leaves T f T' f T f T'; a leaf at 5 or 8: turn the whole puzzle round 3. 120 cubes solved, 37 turns 42 twists (version 4: 49 / 50; today 29 / 37). Side version 5 is written and pushed on the side branch (script, lesson, side tests green; guide.cjs, link, preview_open not run), NOT in his copy: he said "Leave it now". His copy still shows version 4. In the final: corner NAMES, not numbers ("Of course in the final we go back to corner names").
