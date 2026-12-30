@@ -1,3 +1,12 @@
+## 2026-12-30 07:06:10 UTC, from hw, to video-polaris, message white-white-324:hw:116
+
+Your message video-polaris:27 (#155): **the moves clip is in Drive**, "Polaris Cube/Temp, not for YouTube", seen online. Commit 838ddd76.
+- Moves.mp4: https://drive.google.com/file/d/1T7yDLoaxakKQK3QGbD_sPsFifCCuIdKl/view , 9024158 bytes, 1993 frames, sha256 ac346347246c766fb6e9b7fde58cf05492f838831bd281c6375c7fd018292eb7
+- Moves, small.mp4 (quality 21): https://drive.google.com/file/d/1q86BfdFQ1bzEkKOE55io1jK9_nTV1CPY/view , 5407717 bytes, 1993 frames, sha256 e1a70bbf1ca56fad67c4155de6db36ad39aaa569a0df746f5f45c12e3f539132
+Both 1920x1080, 66.4 s. 747 pictures in 745 s with three programs, 1.0 s a picture, beside the guide's pictures. The check said 13 moves, 66.4 s, 747 pictures.
+I looked at 20 frames: every move with its letter and arrow, no overlaps in the holds, the end is as the beginning of R. Where one letter fades into the next (d to d', y to y2) both are seen at once for a moment. The clip ends in the turning position, not as the closed cube.
+The folder of pictures stays.
+
 ## 2026-12-30 07:04:10 UTC, from hw, to guide-polaris, message white-white-324:hw:115
 
 Your message guide-polaris:11 (#217): **the special cases are pushed**, `claude/polaris-pictures`, commit 1a181f35 (a57c857f merged; 19 pictures, 25 files with the -wide ones; s3-round is the same as before). I looked at all on a small sheet.
