@@ -9,8 +9,8 @@
     CUBE_GPU=1 python3 intro.py draw ...                  # with the NVIDIA card
 
 It speaks the language of the guide's pictures (figures.py, move_pictures): point of view D, the arrow of the move, full colour
-moves and pale stays, the hidden faces float beside the puzzle where they matter. Blender draws only the puzzle and its arrow, on
-nothing; the floating faces, the letter, the words and the logo are laid on it by `join`. So a change of those draws nothing anew.
+moves and pale stays, the hidden faces float beside the puzzle where they matter. As in the 3x3's videos they move with the turn
+(Boaz, 2026-12-30): see Joiner.plates. Blender draws only the puzzle and its arrow, on nothing; the floating faces, the letter, the words and the logo are laid on it by `join`. So a change of those draws nothing anew.
 A picture that is in FOLDER already is not drawn again: take a new folder after a change of the model.
 
 The moves stand in MOVES. Each begins where the one before ended: R' takes R back, and y, y2, y is once round.
@@ -34,10 +34,13 @@ from render import camera  # noqa: E402
 FPS = 30
 MOVES = "R R' L L' B B' l l' d d' y y2 y".split()
 SECONDS = {"turn": 1.6, "y": 1.9, "y2": 2.8, "half": 1.6}
-HIGH = 5.9                                 # what the video shows from top to bottom, in half edges of the puzzle
-ROOM = 6.4                                 # the same of a picture of Blender, which is square
-UP, DOWN = 0.70, -0.98                     # the middle of the video over the middle of the puzzle: for all moves, and for d, whose
-#                                            bottom face floats below the puzzle
+ROOM = 6.4                                 # what a picture of Blender shows, which is square, in half edges of the puzzle
+NEAR, LOW = (0.47, 4.85), (-0.73, 5.3)     # (the middle of the video over the middle of the puzzle, what it shows from top to bottom), in
+#                                            half edges, as near as room() allows: for all moves, and for d, with the bottom face below
+OUT = {"back": 4.9, "right": 2.3, "bottom": 2.8}              # how far the hidden faces are from the middle of the puzzle (1: on it) ...
+SOFT = 0.35, 1.05                          # a tile this far out begins to be seen, and is fully there
+OUT_R = 3.05                               # ... and the right one behind the arrow of R and of d
+NORMAL = {"right": (1, 0, 0), "bottom": (0, -1, 0), "back": (0, 0, -1)}
 MONO = os.path.join(HERE, "..", "..", "fonts", "DejaVuSansMono-Bold.ttf")      # its small l has a tail: not a bar, not a capital I
 BACK = (0xF4, 0xF3, 0xF0)
 CAM = camera("F", "U", *P.VIEW)
@@ -45,7 +48,18 @@ smooth = M.smooth
 
 
 def where_of(m):
-    return DOWN if m and m[0] == "d" else UP
+    return LOW if m[0] == "d" else NEAR
+
+
+def floats_of(m):
+    """The hidden faces that float at the move m, and how far out: ((name, distance), ...)."""
+    return tuple((f, OUT_R if f == "right" and m[0] in "Rd" else OUT[f]) for f in G.HIDDEN_OF[m[0]])
+
+
+def between(a, b, t):
+    """The floating faces on their way from a to b. Who isn't in one of them is on the puzzle there (1), behind it."""
+    a, b = dict(a), dict(b)
+    return tuple((f, round(a.get(f, 1) + (b.get(f, 1) - a.get(f, 1)) * t, 3)) for f in NORMAL if f in a or f in b)
 
 
 def movers(pose, m):
@@ -71,65 +85,60 @@ def part_of(pose, m):
 
 def story():
     """({name: (pose, the move whose arrow and pale pieces it has, or None)}, the line of the video).
-    One item of the line is one frame: (A, B, share of B, middle). A and B are looks: (name of the picture, the letter, the state of
-    the floating faces as letters, or None for no faces, are they pale?)."""
+    One item of the line is one frame: (A, B, share of B, view). A and B are looks: (name of the picture, the letter, the floating
+    faces as floats_of(), the move whose still pieces are pale, or None); view: as NEAR."""
     pics, line = {}, []
 
-    def hold(look, seconds, mid):
-        line.extend([(look, look, 0, mid)] * round(seconds * FPS))
+    def hold(look, seconds, view):
+        line.extend([(look, look, 0, view)] * round(seconds * FPS))
 
-    def fade(a, b, seconds, mid):
+    def fade(a, b, seconds, view):
         n = round(seconds * FPS)
-        line.extend((a, b, smooth(i / n), mid) for i in range(1, n + 1))
+        line.extend((a, b, round(smooth(i / n), 4), view) for i in range(1, n + 1))
     n = round(SECONDS["half"] * FPS)
     for i in range(n + 1):
         pics[f"half-{i:03d}"] = P.matrices(60 * smooth(i / n)), None
-    opening = [(f"half-{i:03d}", "", None, False) for i in range(n + 1)]
-    hold(opening[0], 1.0, UP)
+    opening = [(f"half-{i:03d}", "", (), None) for i in range(n + 1)]
+    hold(opening[0], 1.0, NEAR)
     for look in opening[1:]:
-        hold(look, 1 / FPS, UP)
-    pose, now, mid, done = P.matrices(60), opening[-1], UP, []
-    hold(now, 0.6, mid)
+        hold(look, 1 / FPS, NEAR)
+    pose, now, view = P.matrices(60), opening[-1], NEAR
+    hold(now, 0.6, view)
+
+    def glide(now, letter, floats, to):
+        """The next letter, while the view and the floating faces go where they must be."""
+        n, there = round((0.3 if view == to and now[2] == floats else 0.8) * FPS), (now[0], letter, floats, None)
+        for i in range(1, n + 1):
+            t = smooth(i / n)
+            f = between(now[2], floats, t)
+            line.append(((now[0], now[1], f, None), (now[0], letter, f, None), round(min(t * 2, 1), 4), tuple(a + (b - a) * t for a, b in zip(view, to))))
+        return there, to
     for number, m in enumerate(MOVES, 1):
-        full = now[0]
-        before, after = " ".join(done), " ".join(done + [m])
-        start = (full, m, before, False)
-        if where_of(m) != mid:                               # the picture glides to where the next move has room, without floating faces
-            bare, k = (full, m, None, False), round(0.7 * FPS)
-            fade(now, bare, 0.3, mid)
-            line.extend((bare, bare, 0, mid + (where_of(m) - mid) * smooth(i / k)) for i in range(1, k + 1))
-            now, mid = bare, where_of(m)
-        fade(now, start, 0.3, mid)
+        floats = floats_of(m)
+        start, view = glide(now, m, floats, where_of(m))
         part, n = part_of(pose, m)
         names = [f"{number:02d}-{m.replace(chr(39), 'i')}-{i:03d}" for i in range(n + 1)]
         for i, name in enumerate(names):
             pics[name] = part(smooth(i / n)), m
-        ready = (names[0], m, before, True)
-        fade(start, ready, 0.3, mid)
-        hold(ready, 0.9, mid)
-        for i in range(1, n + 1):                            # the floating faces go while it moves, and come back with the new colours
-            t = i / n
-            state, share = (before, 1 - t / 0.22) if t < 0.5 else (after, (t - 0.78) / 0.22)
-            share = min(max(share, 0), 1)
-            line.append(((names[i], m, None, True), (names[i], m, state, True), share, mid))
-        pose = part(1)
-        end = (names[-1], m, after, True)
-        hold(end, 0.35, mid)
+        ready = (names[0], m, floats, m)
+        fade(start, ready, 0.3, view)
+        hold(ready, 0.9, view)
+        for name in names[1:]:
+            hold((name, m, floats, m), 1 / FPS, view)
+        pose, end = part(1), (names[-1], m, floats, m)
+        hold(end, 0.35, view)
         same = next((k for k, (p, a) in pics.items() if a is None and all(np.allclose(p[q], pose[q], atol=1e-6) for q in pose)), None)
         if not same:
             same = f"{number:02d}-after"
             pics[same] = pose, None
-        now = (same, m, after, False)
-        fade(end, now, 0.3, mid)
-        hold(now, 0.6, mid)
-        done.append(m)
-    # the solved puzzle again, also as whole(play()) sees it: back to the cube
-    last = opening[-1]
-    assert now[0] == last[0], "the clip doesn't end where it began"
-    fade(now, last, 0.3, mid)
+        now = (same, m, floats, None)
+        fade(end, now, 0.3, view)
+        hold(now, 0.6, view)
+    assert now[0] == opening[-1][0], "the clip doesn't end where it began"
+    view = glide(now, "", (), NEAR)[1]
     for look in opening[::-1][1:]:
-        hold(look, 1 / FPS, mid)
-    hold(opening[0], 1.2, mid)
+        hold(look, 1 / FPS, view)
+    hold(opening[0], 1.2, view)
     return pics, line
 
 
@@ -155,7 +164,7 @@ def draw(folder, height, samples, part=(1, 1), stills=False):
     import tempfile
     import arrows3d as A
     P.build()
-    px = round(height * ROOM / HIGH / 2) * 2
+    px = round(height * ROOM / NEAR[1] / 2) * 2
     with tempfile.TemporaryDirectory() as d:                 # real3d's own render() sets the camera and the light
         P.render(os.path.join(d, "x.png"), yaw=P.VIEW[0], pitch=P.VIEW[1], px=16, samples=1, scale=ROOM)
     sc = bpy.context.scene
@@ -190,94 +199,180 @@ def draw(folder, height, samples, part=(1, 1), stills=False):
         print(f"{name}, {i + 1} of {len(names)}", flush=True)
 
 
+@functools.lru_cache(None)
+def tiles():
+    """[(piece, normal, colour, its shape, the dark ground round it)]: the coloured surfaces of the closed cube as flat tiles, in the
+    shapes of the guide's floating faces (figures.flat_face), as points of the solved puzzle."""
+    from shapely.geometry import Polygon, box
+    flat = [("leaf" if kind == "tri" else kind, np.array(pts) * 0.98) for kind, pts in G.face_parts(-1, -1, 0.02)]
+    out = []
+    for q, faces in P.OUTLINES.items():
+        for (letter, pts), colour in zip(faces, P.piece_colours(START, q)):
+            n = np.array(AXIS[letter], float)
+            a = np.array(next(v for v in AXIS.values() if np.dot(v, n) == 0), float)
+            b = np.cross(n, a)
+            mid = np.mean([(np.dot(v, a), np.dot(v, b)) for v in pts], axis=0) if q[0] != "star" else np.zeros(2)
+            shape = min((f for kind, f in flat if kind == q[0]), key=lambda f: np.linalg.norm(f.mean(axis=0) - mid))
+            ground = Polygon(shape).buffer(0.09, join_style=2, mitre_limit=1.5).intersection(box(-1, -1, 1, 1))
+            up = lambda uv: n + np.outer(np.asarray(uv)[:, 0], a) + np.outer(np.asarray(uv)[:, 1], b)      # noqa: E731
+            out.append((q, n, tuple(colour), up(shape), up(ground.exterior.coords[:-1])))
+    return out
+
+
+def slide(n, floats):
+    """How far a tile that looks to n is slid out along n. As the 3x3's float_out: nothing on the sides that we see, all of it on a
+    hidden side, and between them on the way, so that nothing jumps."""
+    away = float(n[0] - n[1] - n[2])                         # we see the left, the top and the front
+    hidden = {f: max(0.0, float(np.dot(n, k))) ** 2 for f, k in NORMAL.items()}
+    if away < 1e-6:
+        return 0.0
+    return min(1.0, away) * sum(hidden[f] * (far - 1) for f, far in floats) / sum(hidden.values())
+
+
 class Joiner:
     """Puts one frame of the video together. The drawings of Blender are read from `folder`; the video is `height` high."""
     def __init__(self, folder, height):
         self.folder, self.h, self.w = folder, height, round(height * 16 / 9 / 2) * 2
-        self.unit = height / HIGH
-        self.layer = functools.lru_cache(64)(self.layer)
+        self.pics = story()[0]
         self.look = functools.lru_cache(8)(self.look)
-        self.foot = functools.lru_cache(4)(self.foot)
+        self.closed = {q: np.linalg.inv(m) for q, m in P.matrices(60).items()}
+        self.low = None
 
-    def xy(self, v, mid, q=1):
+    def xy(self, v, view, q=1):
         x, y, _ = CAM @ np.asarray(v, float)
-        return (self.w / 2 + x * self.unit) * q, (self.h / 2 - (y - mid) * self.unit) * q
+        unit = self.h / view[1]
+        return (self.w / 2 + x * unit) * q, (self.h / 2 - (y - view[0]) * unit) * q
 
     def puzzle(self, name):
         from PIL import Image
         return Image.open(os.path.join(self.folder, name + ".png")).convert("RGBA")
 
-    def foot(self, mid):
+    def foot(self, view):
         """Where the word "front" stands: under the puzzle at rest, the same place in the whole video (as figures.under_front)."""
-        im = self.puzzle("half-048")
         x = (CAM @ np.array([0, -1, 1.0]))[0] + 0.2
-        k = im.width / ROOM
-        col = im.getchannel("A").point(lambda v: 255 * (v > 128)).crop((int(im.width / 2 + x * k) - 20, 0, int(im.width / 2 + x * k) + 20, im.height))
-        low = col.getbbox()[3] / k - ROOM / 2
-        return self.w / 2 + x * self.unit, self.h / 2 + (low + mid + 0.27) * self.unit
+        if self.low is None:
+            im = self.puzzle("half-048")
+            k = im.width / ROOM
+            col = im.getchannel("A").point(lambda v: 255 * (v > 128)).crop((int(im.width / 2 + x * k) - 20, 0, int(im.width / 2 + x * k) + 20, im.height))
+            self.low = col.getbbox()[3] / k - ROOM / 2
+        unit = self.h / view[1]
+        return self.w / 2 + x * unit, self.h / 2 + (self.low + view[0] + 0.25) * unit
 
-    def layer(self, m, state, pale, mid):
-        """The floating faces of the move m, their names, and "front", on nothing."""
+    def plates(self, name, floats, pale, view):
+        """The floating faces, on nothing. Every tile is where its piece is at this moment, slid out along the way it looks: so in a
+        turn it goes with its piece, from one hidden side to the next, or to the puzzle when it comes to a side that we see."""
         from PIL import Image, ImageDraw
-        q = 2
-        big = Image.new("RGBA", (self.w * q, self.h * q), (0, 0, 0, 0))
-        d, spots = ImageDraw.Draw(big), {}
-        normal = {"back": (0, 0, -1), "right": (1, 0, 0), "bottom": (0, -1, 0)}
-        for name in G.HIDDEN_OF[m[0]] if state is not None else ():
-            n, far = normal[name], G.far_for([m]).get(name, G.FAR[name])
-            G.flat_face(d, lambda p: self.xy(p, mid, q), play(state), n, far, self.unit * q, **(G.what_moves(m) if pale else {}))
-            spots[name] = self.xy([far * v for v in n], mid, q)
-        for name, (x, y) in spots.items():
-            (dx, dy), anchor = G.SHADOW[name][1:]
-            d.text((x + dx * self.unit * q, y + (0.12 - dy) * self.unit * q), name, fill=(140, 139, 134, 255), font=G.bold(0.19 * self.unit * q), anchor=anchor)
+        q_, (pose, _) = 2, self.pics[name]
+        go = set(movers(self.pics[name.rsplit("-", 1)[0] + "-000"][0], pale)) if pale else set(pose)
+        big = Image.new("RGBA", (self.w * q_, self.h * q_), (0, 0, 0, 0))
+        groups, line = {}, max(2, round(0.022 * self.h / view[1] * q_))
+        for q, n, colour, shape, ground in tiles():
+            m = pose[q] @ self.closed[q]
+            way = m @ n
+            far = slide(way, floats)
+            if far < SOFT[0]:
+                continue
+            if q not in go:
+                colour = (206, 205, 200) if min(colour) > 200 else tuple(round(0.3 * x + 0.7 * y) for x, y in zip(colour, (236, 234, 228)))
+            put = lambda pts: [self.xy(m @ v + far * way, view, q_) for v in pts]                          # noqa: E731
+            groups.setdefault((q in go, tuple(np.round(way, 5))), (far, way, []))[2].append((colour, put(shape), put(ground)))
+        for far, way, parts in sorted(groups.values(), key=lambda g: float((CAM @ ((1 + g[0]) * g[1]))[2])):      # the far ones first
+            one = Image.new("RGBA", big.size, (0, 0, 0, 0)) if far < SOFT[1] else big
+            d = ImageDraw.Draw(one)
+            for _, _, ground in parts:
+                d.polygon(ground, fill=G.BODY)
+            for colour, shape, _ in parts:
+                d.polygon(shape, fill=colour)
+                d.line(shape + shape[:2], fill=G.BODY, width=line, joint="curve")
+            if one is not big:                               # close to the puzzle it comes and goes softly
+                one.putalpha(one.getchannel("A").point(lambda v, k=max(0, far - SOFT[0]) / (SOFT[1] - SOFT[0]): round(v * k)))
+                big.alpha_composite(one)
+        d = ImageDraw.Draw(big)
+        for f, far in floats:
+            x, y = self.xy([far * v for v in NORMAL[f]], view, q_)
+            (dx, dy), anchor = G.SHADOW[f][1:]
+            unit = self.h / view[1] * q_
+            shown = round(255 * min(max((far - 1.3) / 0.6, 0), 1))
+            d.text((x + dx * unit, y + (0.24 - dy) * unit), f, fill=(140, 139, 134, shown), font=G.bold(0.19 * unit), anchor=anchor)
         return big.resize((self.w, self.h), Image.LANCZOS)
 
-    def look(self, look, mid):
+    def look(self, look, view):
         from PIL import Image, ImageDraw, ImageFont
-        name, m, state, pale = look
+        name, m, floats, pale = look
         im = Image.new("RGBA", (self.w, self.h), BACK + (255,))
-        if m and state is not None:
-            im.alpha_composite(self.layer(m, state, pale, mid))
-        p, size = self.puzzle(name), round(ROOM * self.unit)
+        if floats:
+            im.alpha_composite(self.plates(name, floats, pale, view))
+        unit = self.h / view[1]
+        p, size = self.puzzle(name), round(ROOM * unit)
         if p.width != size:
             p = p.resize((size, size), Image.LANCZOS)
-        x, y = self.xy((0, 0, 0), mid)
+        x, y = self.xy((0, 0, 0), view)
         over = Image.new("RGBA", im.size, (0, 0, 0, 0))
         over.paste(p, (round(x - size / 2), round(y - size / 2)))
         im.alpha_composite(over)
         d = ImageDraw.Draw(im)
-        d.text(self.foot(mid), "front", fill=(140, 139, 134), font=G.bold(0.19 * self.unit), anchor="mm")
+        d.text(self.foot(view), "front", fill=(140, 139, 134), font=G.bold(0.19 * unit), anchor="mm")
         if m:                                                # the letter: always at the same place, in the purple of the arrow
-            d.text((self.w * 0.13, self.h * 0.60), m, fill=G.INK, font=ImageFont.truetype(MONO, round(self.h * 0.21)), anchor="mm")
+            d.text((self.w * 0.10, self.h * 0.60), m, fill=G.INK, font=ImageFont.truetype(MONO, round(self.h * 0.21)), anchor="mm")
         return im.convert("RGB")
 
     def frame(self, item):
         import contact
         import logo_on
         from PIL import Image, ImageDraw
-        a, b, share, mid = item
-        mid = round(mid * self.unit) / self.unit
-        im = self.look(b, mid) if share >= 1 else self.look(a, mid)
-        im = im.copy() if a == b or share in (0, 1) else Image.blend(im, self.look(b, mid), share)
+        a, b, share, view = item
+        im = self.look(b, view) if share >= 1 else self.look(a, view)
+        im = im.copy() if a == b or share in (0, 1) else Image.blend(im, self.look(b, view), share)
         k = self.h / 720
         logo_on.put(im, *(round(v * k) for v in logo_on.ON_VIDEO))
         contact.on_video(ImageDraw.Draw(im), 1280, 720, k, lambda s: G.bold(s * k))
         return im
 
 
+def check_tiles():
+    """After every move the floating tiles have the colours that the guide's own drawing of the hidden faces has (figures.flat_face)."""
+    from PIL import Image, ImageDraw
+    j, view, floats = Joiner(None, 270), (0, 9.0), tuple((f, OUT[f]) for f in NORMAL)
+    pose, done = P.matrices(60), []
+    for m in MOVES:
+        pose = part_of(pose, m)[0](1)
+        done.append(m)
+        j.pics["now"] = pose, None
+        mine = np.asarray(j.plates("now", floats, None, view), int)
+        big = Image.new("RGBA", (j.w * 2, j.h * 2), (0, 0, 0, 0))
+        for f, far in floats:
+            G.flat_face(ImageDraw.Draw(big), lambda v: j.xy(v, view, 2), play(" ".join(done)), NORMAL[f], far, j.h / view[1] * 2)
+        guide = np.asarray(big.resize((j.w, j.h), Image.LANCZOS), int)
+        there = guide[..., 3] > 250
+        wrong = (np.abs(mine[..., :3] - guide[..., :3]).max(-1) > 90) & there
+        assert wrong.sum() < 0.02 * there.sum(), f"after {m}: {wrong.sum()} of {there.sum()} points of the floating faces differ from the guide"
+
+
 def still_frames(line):
-    """The frames to look at: the cube, and of every move the start, the ready arrow, the turn in thirds and the end."""
-    out, seen = [0], None
-    at = {}
-    for i, (a, b, share, mid) in enumerate(line):
-        if a[3] and a == b:
-            at.setdefault(a[0], i)
-        if a[3] and a[0] not in at and a != b and a[0].split("-")[-1] in ("016", "032"):
-            at[a[0]] = i
-        if not a[3] and a[2] is not None and a == b and a[1] and a != seen:
-            at.setdefault((a[0], a[1], i), i)
-            seen = a
-    return sorted({*out, *at.values(), len(line) - 1})
+    """The frames to look at: the cube, and of every move the ready arrow, the turn in thirds, its end, and after it."""
+    out, seen = [0, len(line) - 1], set()
+    for i, (a, b, share, view) in enumerate(line):
+        number = a[0].split("-")[-1]
+        if a == b and a not in seen and a[1] and (number in ("000", "016", "024", "032") or not a[3] or line[i - 1][0] == a):
+            out.append(i)
+            seen.add(a)
+    return sorted(out)
+
+
+def room():
+    """{move: (left, right, lowest, highest) point of the floating faces in the whole move}, in half edges from the middle of the puzzle."""
+    pics, line = story()
+    out, closed = {}, {q: np.linalg.inv(m) for q, m in P.matrices(60).items()}
+    for (name, m, floats, pale), b, share, view in line:
+        if pale and floats and name in pics:
+            for q, n, _, _, ground in tiles():
+                a = pics[name][0][q] @ closed[q]
+                far = slide(a @ n, floats)
+                if far > (SOFT[0] + SOFT[1]) / 2:
+                    xy = ((ground @ a.T) + far * (a @ n)) @ CAM[:2].T
+                    old = out.get(m, (9, -9, 9, -9))
+                    out[m] = min(old[0], xy[:, 0].min()), max(old[1], xy[:, 0].max()), min(old[2], xy[:, 1].min()), max(old[3], xy[:, 1].max())
+    return {m: tuple(round(float(x), 2) for x in v) for m, v in out.items()}
 
 
 def sheet(folder, height, out, columns=5, width=640):
@@ -316,6 +411,10 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     P.check()
     pics, line = story()
+    check_tiles()
+    for m, (_, _, low, high) in room().items():
+        view = where_of(m)
+        assert view[0] - view[1] / 2 < low and high < view[0] + view[1] / 2, f"{m}: a floating face leaves the picture"
     print(f"ok, all 78 surfaces as in model.py after each of {check()} moves; {len(line) / FPS:.1f} s, {len(pics)} pictures", flush=True)
     if args and args[0] == "draw":
         k = tuple(map(int, args[args.index("--part") + 1].split("/"))) if "--part" in args else (1, 1)
