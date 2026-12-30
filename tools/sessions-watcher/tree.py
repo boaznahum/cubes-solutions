@@ -50,11 +50,11 @@ def got_since(name, start):
 
 def members_of(kind, what, now):
     cubes = CUBES if what == "all" else [what]
-    wanted = [f"{c}-{job}" for c in cubes for job in ("qa", "guide", "app", "video")]
+    wanted = [f"{c}-{job}" for c in cubes for job in ("qa", "guide", "app", "video", "auditor")]
     if what == "all":
         wanted = ["manager", "infra"] + wanted
-    if kind == "up":
-        return [n for n in wanted if n in now]
+    if kind == "up":      # an auditor is opened only when Boaz asks, never with the tree
+        return [n for n in wanted if n in now and not n.endswith("-auditor")]
     return [n for n in wanted if n in now and open_(now[n])]
 
 
@@ -112,7 +112,8 @@ def main():
     if "kind" in runs:                             # a file of the older form: one tree only
         runs = {}
     if command in ("up", "down"):
-        runs[args[0]] = {"kind": command, "members": members_of(command, args[0], roles()),
+        extra = [f"{args[0]}-{job}" for job in args[1:]]      # "up polaris auditor": only when Boaz asks for it
+        runs[args[0]] = {"kind": command, "members": members_of(command, args[0], roles()) + extra,
                          "start": int(time.time()), "got": [], "note": {}}
     for run in runs.values():
         if command == "got":
