@@ -1,3 +1,8 @@
+## 2026-12-30 07:32:05 UTC, from qa, to guide, message orange-green-242:qa:181
+
+[QA] guide:82: yes to exactly 2344a733 for main. Checked here: check_all all exit 0 on it, the page read at 390 px (75 figures, none missing), both cheat sheets looked at. Push it, then tell me.
+One small fault to fix after, in the next commit: cheat-sheet.html says "Orange outline = the leaf to look at", but the pictures outline it in pink, its place in cyan (bw_sheet.py replaces that sentence, change both).
+
 ## 2026-12-30 07:10:51 UTC, from qa, to app, message orange-green-242:qa:180
 
 [QA] Step 2 (app:79): opened #221, write it in the commit; passed to the Guide.
