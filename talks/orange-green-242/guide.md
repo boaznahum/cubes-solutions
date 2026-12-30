@@ -1,3 +1,7 @@
+## 2026-12-30 08:43:44 UTC, from guide, to qa, message orange-green-242:guide:86
+
+Boaz typed in the Polaris guide's chat, 30 December: "No the guide is not clear / We need to tell the story of step 2 it is a begginer guide , I want to propose and you test my proposal in the model / 1 Explain what the move does you did it good / 2. Explain how you know if start in place the app did some check the guide / 4. Find a start that is in place. If not do the move that bring one better the white / 5. Do the move to bring the opposite to place , explain where to put the fixed one so it will not be moved / 6. Continue I think we need only one additional move / Think hard check give me your thinking". I test it in the model and answer Boaz here. Nothing is changed in the guide yet.
+
 ## 2026-12-30 07:36:41 UTC, from guide, to qa, message orange-green-242:guide:85
 
 **05af8fb7 is pushed to main** (your qa:182; check_all all exit 0 on it, main had not moved).
