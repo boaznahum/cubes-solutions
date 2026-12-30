@@ -1,37 +1,16 @@
-Saved 2026-12-30 06:26 UTC, commit 59d27a95
+Saved 2026-12-30 07:37 UTC, commit 05af8fb7
 
-# polaris-guide: memory (2026-12-30, about 06:40 UTC). Boaz starts a new session; next: the guide in view D, on his comments (#217)
+# polaris-guide: memory (2026-12-30, 09:40 Israel time)
 
-**All is on main** (59d27a95): the new look of real3d.py, the new guide up to Step 1 (pictures in view B, new look), Steps 2 and 3 old, the tools. Boaz ordered that push himself ("Before you start anything push all to main"); the QA was told before and after (talk guide:75, :77) and has not answered yet.
-Boaz writes in the Guide's chat himself. Each thing he types: to the manager (`bash tools/manager/wake.sh add polaris-guide --boaz`) and to the QA in the talk. Links for him must be markdown links (tappable); he can't open GitHub. He was also on a voice call; that record is background only.
+**The whole new guide is live:** 2344a733 and 05af8fb7 on main, with the QA's yes to exactly these. Issue #222 (live-check). In work: nothing. Waits: Boaz reads it (private page: slug 33a53220-a326-42a0-a520-59c68bafa2de, version 1798615712-5ab1, the same text as live).
+Boaz writes in this chat himself; often on a voice call too, that record is background only. Each thing Boaz types: to the manager (`wake.sh add polaris-guide --boaz`) and the QA. Times in Israel time, links as markdown.
 
-## What Boaz decided and asked, 2026-12-30 (his words)
-1. "From now I want D for all app guide and video , but remember the other options when asked Polaris other view options". **D = real3d's yaw -25, pitch 22, front F, top U: front, left and top are seen; hidden are right, back, bottom.** A = 45 / 35.26 (as the 3x3), B = 28 / 24, C = 8 / 18. The rule is in HOW-TO-MAKE-A-GUIDE.md ("One point of view"). He chose after 16 clips (4 corners × 4 views) in Drive "Polaris Cube/Temp, not for YouTube", "Right|Left|Down|Back corner full cycle, view A|B|C|D.mp4", made by hw with `tools/polaris-cube/video/turn_cycle.py`.
-2. On the guide:
-   - "The moves introduction and list of moves show the reference , reader need to know before and after , a lot of images but that what is required": every move of the list with a before and an after picture.
-   - "Step 1, are you starting from given state or your sequence is right for all I dint think so , if yes then let's discuss if no then give the initial state and after each move": the examples of Step 1 start from one given state, so show that start state and the state after each move.
-   - "Step 1 figures are too small in iPhone breake before after to two": one picture each, not before and after side by side.
-   - "When you show the moves of step 1 there's is no need to before after fir each the after of move 1 is the before of move 2 but say we are now in ... as described in above figure".
-   - "add and use moves for all cube if you need them such as y x z because sometimes you say turn all the cube ... tell the app too", then "Only needed moves": only the whole-cube moves a step really uses, in the list of moves; tell the App which.
-3. "How we make sure video app has the same wauility ?" My answer so far: one model (real3d.py) and one view for all three; the app's shape.js is made from real3d.py (`from_guide.py --shape`, `--check`); I asked the App how it compares its picture with the model's still (talk guide:76). **Not yet done, promised to the App and the QA: put the four views in real3d.py as `VIEWS` and `VIEW = VIEWS["D"]`, read by figures.py (EYE), the app's build and the Video's clip.py, and tell them when it is on main.**
-4. "explain app worker there is new render new view new quality, ask it to do step 1": done, talk guide:76. The App waits for: the view constant, the settled text of Step 1, the whole-cube moves. The Video was told through the QA (view D, new real3d.py).
+## How the guide is made
+- Text: guides/polaris-cube/index.html, 75 figures. README there says what the tools do (all_cases.py, phone_page.py, outlines pink/cyan).
+- Pictures: hw draws them (talk white-white-324, me = guide-polaris): merge my commit, `python3 -B tools/polaris-cube/real3d_guide.py --gpu --samples 32 --store SAME --out guides/polaris-cube/img NAMES`, push to claude/polaris-pictures; I merge that. A new layout costs seconds, a new drawing about 9 s. Raise ?v= (now 1230e) for a changed picture.
+- Black and white sheet: `real3d_guide.py --bw --store DIR --out DIR` here, about 2 minutes, in the background, copy to img/bw, then `python3 bw_sheet.py`.
+- `bash tools/polaris-cube/check_all.sh`: 1 to 4 minutes, in the background, all exit 0 before a push.
 
-## Next, in this order
-1. `VIEWS`/`VIEW` in real3d.py; `EYE` in guides/polaris-cube/figures.py reads it. **In view D the hidden faces are right, back and bottom, not left:** the shadows (SHADOW, FAR, far_for, `shadows()`, under_front in figures.py) and the rule's words "left to the left" must change to the right side. Check where the arrows and letters sit (ON_CORNER, the ring of B leans: arrows3d.TILT for an edge-on ring).
-2. The guide's text on his comments above: list of moves with before and after for each move (R, R', L, L', B, B', d, d', the twists, and the needed whole-cube moves); Step 1 as a chain of single pictures from a start state.
-3. Draw all pictures anew in view D, new look: `python3 -B tools/polaris-cube/real3d_guide.py NAMES`, about 65 s a single drawing here, 4 cores, in the background (the 23 pictures up to Step 1 took 50 minutes). hw draws 0.4 s a picture: the Polaris guide may order realistic pictures from hw (talk `white-white-324` as `guide-polaris`, rules/sessions.md), worth it for a full redraw if a way back for the files is agreed (so far only clips to Drive).
-4. Step 2 (stars) with the single hold: **home on top, the star at the back, a wrong third star in front if there is one**: at most 4 runs, mean 2.8, over all 360 arrangements (`tools/polaris-cube/star_rule_try.py`); into model.py CHECKS; new words instead of "Down, down, up, up" (index.html) and tell QA and App. Then Step 3 and its pictures. He said of the part up to Step 1: "Almost let's continue".
-5. Each stage: check_all, his private artifact (slug 33a53220-a326-42a0-a520-59c68bafa2de, https://claude.ai/artifact/7NtWdTEBRcq4HMym2sEkcV, last version 1798585765-b7e8; `python3 tools/guide-preview.py polaris-cube HEAD OUT "note" moves`, list_files, then publish_files with index.html and the changed img files), the QA's yes to the exact commit with the list of picture numbers, then `git push origin HEAD:main` (never forced), look at the live page, #217 comment without "Boaz saw or approved". When Step 1 is final and live: one line to the manager (`wake.sh add polaris-guide`): /effort medium.
-
-## The model (done)
-real3d.py has the new look since b97face1 (Boaz: "I approve it", "No, you put it"): grooves with rounded lips and a floor (GAP, LIP, FLOOR), pointed star tips, thicker star with a stem (STEM), rounder edges (BEVEL), soft shine, lighter inside, no dark bands, PROFILE for the thicker star (twist_room.py prints it; overlap 0.0000). `python3 real3d.py` and model.py pass. look_trial.py only draws sheets now: `OUT old`, `OUT sheet` (model beside his 5 photos, tools/polaris-cube/photos/corner-solved-red-blue-white-1..5.jpg), `OUT old-moves`, `OUT views`, `OUT turn-views`. The flat shadow faces read STAR, CORNER, LEAF and colours from real3d.py (figures.py imports it as REAL; Boaz: "Why not the same component? ... It might be mismatch, no?"). face.svg, icon.svg, moves.svg come from the same numbers and are not made anew yet. Real red is more coral and real blue lighter than the model's: colours not touched. A change of real3d.py makes every drawing new (LOOK hash in real3d_guide.py); the App's shape.js and the Video's clips and through.py follow through the QA.
-
-## The guide as it is on main
-- New text and pictures up to the end of Step 1: figures 1 photo, 2 face, 3 turn, 4 twist, 5 n-front, 6 n-hold, 7 n-corners, 8 n-ways, 9 n-L-l, 10 n-R, 11 n-L, 12 n-B, 13 n-l-small, 14 n-d, 15 n-read, 16 s1-ready, 17 s1-simple, 18 s1-eight, 19 s1-next, 20-22 s1-ex-2/3/4, then the old 23 s2-goal ... 34 s3-round. Notation: Right = URF (R), Left = ULF (L, l), Back = URB (B), Down = DRF (d); capital = turn, small = twist; ' = anticlockwise.
-- Pictures: functions in figures.py; EYE (now B: yaw 28, pitch 24), VIEW, MOVE_VIEW, FAR, far_for. Arrows purple with a white edge, marks pink. Sharp: 3 per phone point at 390, 2 on a computer; ?v= raised for a changed picture.
-- `bash tools/polaris-cube/check_all.sh` takes 2 to 3 minutes: in the background.
-
-## Learned
-- Two drawing runs at once take twice as long; a foreground command over a minute is moved to the background. A waiting loop with `pgrep -f` finds itself: wait for a file.
-- The listener (`bash tools/role.sh listen`) ends after about an hour with "nothing new: run it again": start it again. For hw's answers: `bash tools/talk.sh wait white-white-324 guide-polaris` in the background.
-- A shallow clone shows false merge conflicts (`git fetch --unshallow origin`). #120, #194, #155 wait for Boaz.
+## Open
+- Boaz's question "How we make sure video app has the same wauility ?": answered with one model and one view for all; the App measured 5.7 to 7.8 of 255 difference between its picture and the model's (app:73).
+- #217 and #221: the app's part, for the App. The Video starts its script from the live guide (told through the QA). #218 (arrows), #120, #194, #155 wait for Boaz or the QA.
