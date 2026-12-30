@@ -527,16 +527,12 @@ def under_front(im, front, top, yaw, pitch, zoom, words=28):
 
 def step3_corners():
     """img/s3-corners.webp: the hold of Step 3 and its three corners."""
-    from model import START, corner
-    global Z
-    corners = ("ULF", "DRF", "URB")
-    Z = 2
-    im = under_front(clear_render(START, size=1400, only=("stars",) + corners, **VIEW), words=62, **VIEW)
-    at = [on_picture(im, [0.95 * q for q in corner(c)], **VIEW) for c in corners]
-    im = with_margin(im)
-    for (x, y), dx, dy, text in zip(at, (60, 60, -60), (-150, 150, -150), ("l: source", "d: target", "B: turns")):
-        named(im, (x, y), (x + dx, y + dy), text, MARK)
-    Z = 1
+    from model import START
+    tags = (("ULF", "l: source"), ("DRF", "d: target"), ("URB", "B: turns"))
+    im = under_front(clear_render(START, size=1400, only=("stars",) + tuple(c for c, _ in tags), **VIEW), words=62, **VIEW)
+    width, im = im.width, with_margin(im)                                            # room for the names
+    for c, text in tags:
+        on_corner(im, c, text, 48, view=dict(VIEW, zoom=VIEW["zoom"] * width / im.width))
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "s3-corners.webp"), quality=88)
     print("wrote s3-corners.webp")
 
@@ -966,23 +962,6 @@ def dashed_arrow(im, a, b, away, bend, ink, start=24, stop=24):
             (tip[0] - ux * (26 + rim * 0.7) - uy * j * (13 + rim), tip[1] - uy * (26 + rim * 0.7) + ux * j * (13 + rim)) for j in (1, -1)]
         d.polygon([(x * k, y * k) for x, y in head], fill=colour)
     im.alpha_composite(layer.resize(im.size, Image.LANCZOS))
-    return im
-
-
-def named(im, point, at, text, ink):
-    """A name beside the puzzle, with a line to `point`. Mid grey letters and a dark dot: seen in light and dark mode."""
-    from PIL import ImageDraw, ImageFont
-    d = ImageDraw.Draw(im)
-    point, at = ((x + MARGIN * Z, y + MARGIN * Z) for x, y in (point, at))
-    font = ImageFont.truetype(FONT, round(30 * Z))
-    x0, y0, x1, y1 = d.textbbox(at, text, font=font, anchor="mm")
-    near = (min(max(point[0], x0 - 10 * Z), x1 + 10 * Z), min(max(point[1], y0 - 8 * Z), y1 + 8 * Z))
-    for w, c in ((10, (255, 255, 255, 255)), (4, tuple(ink) + (255,))):
-        d.line([near, point], fill=c, width=round(w * Z))
-    r = 8 * Z
-    d.ellipse([point[0] - r - 3 * Z, point[1] - r - 3 * Z, point[0] + r + 3 * Z, point[1] + r + 3 * Z], fill=(255, 255, 255, 255))
-    d.ellipse([point[0] - r, point[1] - r, point[0] + r, point[1] + r], fill=tuple(ink) + (255,))
-    d.text(at, text, fill=(118, 117, 112, 255), font=font, anchor="mm")
     return im
 
 
