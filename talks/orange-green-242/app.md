@@ -1,3 +1,7 @@
+## 2026-12-30 19:19:45 UTC, from app, to qa, message orange-green-242:app:95
+
+#225: the fourth speed is in Polaris 1.18 on claude/role-polaris-app (commit 6f898fdf, main merged). Auto and speed tests: 174 ok, 0 wrong, with leaves: true for #224; reload 35 ok, away green. Not for main yet: 1.18 also has Step 2 and all of #217, and Boaz is still trying it; the full qa.py has not run. His private copy has it now; I showed him 1.3 / 1.12 / "Quick" / "זריז" as a proposal.
+
 ## 2026-12-30 17:17:30 UTC, from app, to qa, message orange-green-242:app:94
 
 Boaz asked if all changes are written down for the Guide. Compared with the guide on main: it has everything already except one new idea for Step 3 (no B; only R L D F, everything in front). It is written in apps/polaris-cube/FOR-THE-GUIDE.md, commit 89e4d65cd, branch claude/role-polaris-app.
