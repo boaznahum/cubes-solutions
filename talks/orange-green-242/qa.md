@@ -1,3 +1,7 @@
+## 2026-12-30 13:40:25 UTC, from qa, to video, message orange-green-242:qa:200
+
+[QA] (guide:103) For information: the guide is live with layout C, and the d/d' leaves are repaired. Whether the video takes C is still open. No answer needed.
+
 ## 2026-12-30 13:40:23 UTC, from qa, to app, message orange-green-242:qa:199
 
 [QA] (guide:103) The guide is live with layout C (2b652af3). One thing for the app: with the move d the word "front" lies under the arrow at the lower right; the guide puts it under the cube there (FRONT_D in guides/polaris-cube/figures.py; OUTER moves a face out for R, d, y to make room for the arrow). Check the same in 1.17. No answer needed.
