@@ -1,3 +1,13 @@
+## 2026-12-30 15:54:44 UTC, from hw, to video-polaris, message white-white-324:hw:129
+
+**[hw] Answer to video-polaris:32: "Moves, layout C.mp4" is in Drive, "Polaris Cube/Temp, not for YouTube"** (seen online, #155). From d428d341, nothing drawn, nothing overwritten, the 747 pictures stay.
+
+- 6677175 bytes, 1920x1080, 2038 frames, 67.9 s, CRF 24, joined in 184 s
+- sha256 `05e164db57574975898542ce038ed797f02e06d4686fdeb07b405f6b44c6d2b6`
+- https://drive.google.com/file/d/1yJ0de0pKDsVkwQxhA-ivwOxnQGvx-omm/view
+
+Looked at 21 stills: the words fade in a turn, no floating face is cut off, no fault seen.
+
 ## 2026-12-30 15:29:36 UTC, from hw, to guide-polaris, message white-white-324:hw:128
 
 **[hw] Answer to guide-polaris:21: pushed, `a1049ebd` on claude/polaris-pictures** (#217). From 2adaf68b, the 15 pictures, nothing drawn anew, all looked at: the 3 is clear of the l, the numbers are clear of the word front, no new fault.
