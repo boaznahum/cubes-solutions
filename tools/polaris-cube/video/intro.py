@@ -42,6 +42,7 @@ NEAR, WIDE, LOW = (-0.03, 3.9), (0.33, 4.5), (-0.73, 5.0)      # (the middle of 
 OUT = {"back": 4.2, "right": 2.3, "bottom": 2.8}              # how far the hidden faces are from the middle of the puzzle (1: on it) ...
 SOFT = 0.35, 1.05                          # a tile this far out begins to be seen, and is fully there
 OUT_R = 3.05                               # ... and the right one behind the arrow of R and of d
+WORD = {"back": ((-0.3, -1.24), "mm"), "right": ((0.3, -1.24), "mm"), "bottom": ((0.75, -0.45), "lm")}    # where the top of its name is from its middle
 NORMAL = {"right": (1, 0, 0), "bottom": (0, -1, 0), "back": (0, 0, -1)}
 MONO = os.path.join(HERE, "..", "..", "fonts", "DejaVuSansMono-Bold.ttf")      # its small l has a tail: not a bar, not a capital I
 BACK = (0xF4, 0xF3, 0xF0)
@@ -292,7 +293,7 @@ class Joiner:
         d = ImageDraw.Draw(big)
         for f, far in floats:
             x, y = self.xy([far * v for v in NORMAL[f]], view, q_)
-            (dx, dy), anchor = G.SHADOW[f][1:]
+            (dx, dy), anchor = WORD[f]
             unit = self.h / view[1] * q_
             shown = round(255 * min(max((far - 1.3) / 0.6, 0), 1))
             d.text((x + dx * unit, y + ((0 if f == "bottom" else 0.24) - dy) * unit), f, fill=(140, 139, 134, shown), font=G.bold(0.19 * unit), anchor=anchor)
@@ -343,7 +344,7 @@ def check_tiles():
         mine = np.asarray(j.plates("now", floats, None, view), int)
         big = Image.new("RGBA", (j.w * 2, j.h * 2), (0, 0, 0, 0))
         for f, far in floats:
-            G.flat_face(ImageDraw.Draw(big), lambda v: j.xy(v, view, 2), play(" ".join(done)), NORMAL[f], far, j.h / view[1] * 2)
+            G.flat_face(ImageDraw.Draw(big), lambda v: j.xy(v, view, 2), play(" ".join(done)), NORMAL[f], lambda p, n=NORMAL[f], far=far: [a + (far - 1) * b for a, b in zip(p, n)], j.h / view[1] * 2)
         guide = np.asarray(big.resize((j.w, j.h), Image.LANCZOS), int)
         there = guide[..., 3] > 250
         wrong = (np.abs(mine[..., :3] - guide[..., :3]).max(-1) > 90) & there
