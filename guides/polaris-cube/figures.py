@@ -431,11 +431,13 @@ def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), number
     return big
 
 
-def star_panel(state, top="U", back="B", size=620, only=("stars", "corners"), words=28, names=True, big=(), piece=None, place=None):
+def star_panel(state, top="U", back="B", size=620, only=("stars", "corners"), words=28, names=True, big=(), piece=None, place=None, badges={}):
     """The puzzle as a cube (every star can be seen), held with `top` on top and `back` at the back, in the page's point of view, with the
     hidden faces of `big` beside it; stars and corners in colour, leaves grey. names="on it": the caller writes on the faces.
     piece: the face whose star is outlined in pink; place: the face whose star's place is outlined in cyan.
+    badges: {"left": "safe", "top": "yes" ...}, a badge on the star at that side.
     star_panel.spots: where the sides and the upper front corners are in the drawing."""
+    from PIL import ImageDraw
     from model import OPP, AXIS, cross
     front, view = OPP[back], dict(EYE, zoom=0.22)
     rings = dict(outline=[("star", piece)] if piece else (), home=[("star", place)] if place else (), strong=True)
@@ -448,7 +450,10 @@ def star_panel(state, top="U", back="B", size=620, only=("stars", "corners"), wo
     seen["left"] = [-x for x in seen["right"]]
     star_panel.spots = {n: tuple(k + shadows.pad - c for k, c in zip(on_picture(main, v, front, top, **view), cut_)) for n, v in seen.items()}
     star_panel.spots |= {n: (x - cut_[0], y - cut_[1]) for n, (x, y) in shadows.at.items()}
-    return out.crop(cut_)
+    out = out.crop(cut_)
+    for n, kind in badges.items():
+        badge(ImageDraw.Draw(out), *star_panel.spots[n], kind)
+    return out
 
 
 def bold(n):
@@ -483,12 +488,28 @@ def star_arrows(panel, numbers=False, first=False):
     return im.crop(im.getchannel("A").getbbox())
 
 
+def badge(d, x, y, kind, r=50):
+    """On a star: "safe" a small lock (it doesn't move), "yes" a green tick (in place), "no" a red cross."""
+    ink = {"safe": "#1a1a1a", "yes": "#14833b", "no": "#c4161c"}[kind]
+    d.ellipse((x - r - 7, y - r - 7, x + r + 7, y + r + 7), fill="white")
+    d.ellipse((x - r, y - r, x + r, y + r), fill="white" if kind == "safe" else ink, outline=ink, width=7)
+    if kind == "safe":
+        d.arc((x - 0.3 * r, y - 0.62 * r, x + 0.3 * r, y + 0.06 * r), 180, 360, fill=ink, width=9)
+        for k in (-1, 1):
+            d.line((x + k * (0.3 * r - 4), y - 0.3 * r, x + k * (0.3 * r - 4), y), fill=ink, width=9)
+        d.rounded_rectangle((x - 0.47 * r, y - 0.1 * r, x + 0.47 * r, y + 0.56 * r), 6, fill=ink)
+    else:
+        lines = [((-0.45, 0.02), (-0.12, 0.36), (0.46, -0.34))] if kind == "yes" else [((-0.36, -0.36), (0.36, 0.36)), ((-0.36, 0.36), (0.36, -0.36))]
+        for line in lines:
+            d.line([(x + a * r, y + b * r) for a, b in line], fill="white", width=15, joint="curve")
+
+
 def step2_pictures():
-    """img/s2-goal.webp: the goal of Step 2; s2-star.webp: a star and its home; s2-cycle.webp: where one run of the
-    algorithm sends three stars; s2-run-1.webp, s2-run-2.webp: its ten moves, the star outlined; s2-demo.webp: one run on the
-    solved puzzle; s2-ex-*, s2-home-*, s2-opp-*: the example of model.py and its two special cases (star_story). All as a cube, so that every
-    star is seen."""
-    from model import START, run, STAR_ALG, STAR_EXAMPLE, STAR_FRONT_HOME, STAR_OPPOSITE, STAR_RUN, star_example, star_places
+    """img/s2-goal.webp: the goal of Step 2; s2-cycle.webp: where the star moves send three stars, and the three safe places;
+    s2-run-1.webp, s2-run-2.webp: the ten moves, the star outlined; s2-demo.webp: the star moves on the solved puzzle; s2-check.webp:
+    a star in place and one that isn't; s2-st-*: the example of model.py from start to end; s2-white-*: white opposite its own face.
+    All as a cube, so that every star is seen."""
+    from model import START, run, STAR_ALG, STAR_DEMO, STAR_RUN, STAR_STORY, star_example, star_places
 
     def save(im, name):
         im.save(os.path.join(OUT, name), quality=88)
@@ -496,10 +517,9 @@ def step2_pictures():
     look = dict(size=1240, words=62, **HIDDEN)
     save(star_panel(START, **look), "s2-goal.webp")
 
-    s0, s1, top, back = star_example()[0]
+    s0, s1, top, back = star_example(STAR_DEMO)[0]
     assert (top, back) == ("U", "B") and star_places(s0)["B"] == "U"
-    ours = dict(look, piece="B", place="U")
-    save(star_arrows(star_panel(s0, only=("star B", "corners"), **ours), first=True), "s2-star.webp")
+    ours = dict(look, piece="B", place="U", badges=dict(left="safe", right="safe", bottom="safe"))
     save(star_arrows(star_panel(s0, only=("star B", "star U", "star F"), **ours), True), "s2-cycle.webp")
     half = STAR_RUN[:len(STAR_RUN) // 2].strip()                          # the ten moves, the star outlined all the way
     assert STAR_RUN == f"{half} {half}"
@@ -507,24 +527,53 @@ def step2_pictures():
     middle = letter_story(s0, half, "s2-run-1.webp", **line)
     assert letter_story(middle, half, "s2-run-2.webp", first=6, **line) == s1
     pair([titled(star_arrows(star_panel(START, only=None, **look)), "before", 88), titled(star_panel(run(STAR_ALG), only=None, **look), "after", 88)], "s2-demo.webp")
-    for name, holds in (("ex", STAR_EXAMPLE), ("home", STAR_FRONT_HOME), ("opp", STAR_OPPOSITE)):
-        star_story(name, holds)
+
+    _, state, top, back = star_example(STAR_STORY)[0]                     # white is in place on top, the star in front isn't
+    st = star_places(state)
+    assert st[top] == top and st[OPP_OF[back]] != OPP_OF[back]
+    save(star_panel(state, top, back, size=1240, words=62, badges=dict(top="yes", front="no")), "s2-check.webp")
+    star_story()
 
 
-def star_story(name, holds):
-    """img/s2-NAME-1.webp ... -4.webp: two runs, one picture for each moment: before the first, after it, held anew, after the second."""
-    from model import star_example, star_places, OPP
-    look = dict(size=1240, words=62, **HIDDEN)
-    (s0, s1, *hold1), (_, s2, *hold2) = star_example(holds)
-    for i, (state, hold, runs, title) in enumerate(((s0, hold1, True, "next: run 1"), (s1, hold1, False, "after run 1"),
-                                                    (s1, hold2, True, "next: run 2"), (s2, hold2, False, "after run 2"))):
-        top, back = hold                                                   # outlined: the star that this run brings home
-        at, st = dict(back=back, top=top, front=OPP[back]), star_places(state if runs else (s0, s1)[i // 2])
-        a, b = next((at[a], at[b]) for a, b in (("back", "top"), ("front", "back"), ("top", "front")) if st[at[a]] == at[b])
-        im = star_panel(state, top, back, piece=a if runs else b, place=b if runs else None, **look)
-        im = titled(star_arrows(im) if runs else im, title, 88)
-        im.save(os.path.join(OUT, f"s2-{name}-{i + 1}.webp"), quality=88)
-        print("wrote", f"s2-{name}-{i + 1}.webp", im.size)
+OPP_OF = dict(zip("UDFBLR", "DUBFRL"))
+
+
+def star_story():
+    """img/s2-st-1.webp ... -9.webp: Step 2 from start to end, one picture for each moment: before the star moves, after them, held anew;
+    s2-white-1.webp, -2.webp: white just opposite its own face. The locks are on the stars that the text calls safe."""
+    from model import FACE, AXIS, STAR_STORY, STAR_WHITE, cross, star_example, star_places
+
+    def one(name, state, top, back, title, safe=(), arrows=False, tick=None):
+        """safe: the faces with a lock; tick: a face with a tick. The star that comes home is pink and its place cyan (arrows), or it has come (tick)."""
+        front = OPP_OF[back]
+        right = FACE[cross(AXIS[top], AXIS[front])]
+        side = {"top": top, "front": front, "back": back, "right": right, "left": OPP_OF[right], "bottom": OPP_OF[top]}
+        at, st = {f: n for n, f in side.items()}, star_places(state)
+        assert all(st[f] == f for f in safe) and (tick is None or st[tick] == tick)
+        rings = {}
+        if arrows:
+            a, b = next((side[a], side[b]) for a, b in (("back", "top"), ("front", "back")) if st[side[a]] == side[b])
+            rings = dict(piece=a, place=b)
+        im = star_panel(state, top, back, size=1240, words=62, badges={at[f]: "safe" for f in safe} | ({at[tick]: "yes"} if tick else {}), **rings, **HIDDEN)
+        im = titled(star_arrows(im) if arrows else im, title, 88)
+        im.save(os.path.join(OUT, f"s2-{name}.webp"), quality=88)
+        print("wrote", f"s2-{name}.webp", im.size)
+
+    go = "next: the star moves"
+    ((s0, s1, *h1), (_, s2, *h2), (_, s3, *h3), (_, s4, *h4)), w, y = star_example(STAR_STORY), "B", "F"
+    fixed = OPP_OF[h4[0]]                                                 # the one of the last four that is in place after the third time
+    one("st-1", s0, *h1, go, arrows=True)
+    one("st-2", s1, *h1, "after", tick=w)
+    one("st-3", s1, *h2, go, safe=(w,), arrows=True)
+    one("st-4", s2, *h2, "after", safe=(w,), tick=y)
+    one("st-5", s2, *h3, go, safe=(w, y), arrows=True)
+    one("st-6", s3, *h3, "after", safe=(w, y), tick=fixed)
+    one("st-7", s3, h4[0], OPP_OF[h4[1]], "next: y2", safe=(w, y, fixed))
+    one("st-8", s3, *h4, go, safe=(w, y, fixed), arrows=True)
+    one("st-9", s4, *h4, "all in place")
+    before, after, *hold = star_example(STAR_WHITE)[0]
+    one("white-1", before, *hold, go, arrows=True)
+    one("white-2", after, *hold, "after", tick=w)
 
 
 def on_picture(im, v, front, top, yaw, pitch, zoom):

@@ -14,6 +14,8 @@ The page and the cheat sheets write every move with a letter: `R L B` turn round
 
 **Every special case (Boaz, 30 December):** `python3 tools/polaris-cube/all_cases.py` solves mixed puzzles by the page's own rules, counts each case and fails when one has no section or no picture on the page. Its table `PAGE` is the list of cases. A new rule in a step: change the solver there too.
 
+**Step 2 is Boaz's own plan (30 December):** what the star moves do, how to see that a star is in place, a first star (none in place: white), its opposite star, the last four. The rule is `star_next` in `model.py`, `check_star_rule` tries it on all 360 arrangements with every choice: at most 4 times the star moves, mean 2.6 (`tools/polaris-cube/step2_story_try.py`). The sequence is called "the star moves", not "a run". Three safe places: left, right, bottom, with a lock in the pictures (`badge` in `figures.py`).
+
 **Colours of the outlines:** pink = the piece that moves, cyan = its place, as in the apps (`outline`, `home` in `figures.py` and `real3d_guide.py`). Steps 2 and 3 first show with an arrow what the moves will do, then the moves.
 
 **White corners in place, then the yellow ones too:** a rule without exception, `check_white_then_yellow` in `model.py` (all 144 arrangements). Why: the corners are two families of 4 that never mix (2 white and 2 yellow in each), and a turn only sends three corners of one family round, so two alone can't change places.

@@ -29,10 +29,15 @@ PAGE = {
     "1 Down": ("Step 1: the next corner is at Down already", "corners-down", ["s1-down"]),
     "1 hidden": ("Step 1: corner 2 is at the bottom back left", "corners-hidden", [f"s1-hid-{n}" for n in range(1, 6)]),
     "1 twisted": ("Step 1: a corner comes in twisted, its white not at the bottom", "corners-twisted", ["s1-twisted"]),
-    "2 all home": ("Step 2: all stars are home already", "stars", ["s2-goal"]),
-    "2 usual": ("Step 2: a wrong star at the back, its home on top, a wrong star in front", "stars-example", [f"s2-ex-{n}" for n in range(1, 5)]),
-    "2 front home": ("Step 2: whichever star you take, the star in front is home", "stars-front-home", [f"s2-home-{n}" for n in range(1, 5)]),
-    "2 opposite": ("Step 2: every wrong star is opposite its own face", "stars-opposite", [f"s2-opp-{n}" for n in range(1, 5)]),
+    "2 all home": ("Step 2: all stars are in place already", "stars", ["s2-goal"]),
+    "2 in place": ("Step 2: a star is in place, it is the first star", "stars-where", ["s2-check"]),
+    "2 white": ("Step 2: no star is in place, white comes home", "stars-first", ["s2-st-1", "s2-st-2"]),
+    "2 white opposite": ("Step 2: no star is in place, and white is just opposite its home", "stars-white-opposite", ["s2-white-1", "s2-white-2"]),
+    "2 opposite star": ("Step 2: the opposite star comes home", "stars-second", ["s2-st-3", "s2-st-4"]),
+    "2 opposite there": ("Step 2: the opposite star is in place already", "stars-second", ["s2-st-4"]),
+    "2 none of four": ("Step 2: none of the last four is in place", "stars-last", ["s2-st-5", "s2-st-6"]),
+    "2 one of four": ("Step 2: one of the last four is in place, and the star at the back belongs on top", "stars-last", ["s2-st-8", "s2-st-9"]),
+    "2 half round": ("Step 2: the same, but the star at the back doesn't belong on top: half way round first", "stars-last", ["s2-st-7"]),
     "3 all right": ("Step 3: a corner has its three leaves already", "leaves", ["s3-goal"]),
     "3 front gap": ("Step 3: the leaf waits at a diagonal corner, in the front star's gap", "leaves-the-elevator", ["s3-elevator"]),
     "3 left gap": ("Step 3: the leaf waits at a diagonal corner, in the left star's gap", "leaves-the-elevator", ["s3-elevator-2"]),
@@ -80,16 +85,26 @@ def step1(s, seen):
 
 
 def step2(s, seen):
-    runs = 0
-    while any(a != b for a, b in M.star_places(s).items()):
+    times, st = 0, M.star_places(s)
+    placed = [f for f in st if st[f] == f]
+    first = random.choice(placed) if placed else None        # any star in place may be the first
+    seen.add("2 all home" if len(placed) == 6 else "2 in place" if placed else "2 none")
+    while True:
         st = M.star_places(s)
-        wrong = {f for f in st if st[f] != f}
-        top, back = random.choice(M.star_holds(st))
-        seen.add("2 opposite" if st[back] != top else "2 usual" if OPP[back] in wrong else "2 front home")
-        s, runs = run(M.in_hold(M.STAR_ALG, top, back), s), runs + 1
-        assert runs <= 4
-    if not runs:
-        seen.add("2 all home")
+        case, holds, safe = M.star_next(st, first)
+        if len(safe) > 1 or case == "done":
+            if times == (0 if placed else 1) and len(placed) < 6:
+                seen.add("2 opposite there")
+        if case == "done":
+            break
+        seen.add("2 " + case)
+        top, back = random.choice(holds)
+        if case == "one of four" and random.random() < 0.5:   # the reader holds the finished one at the bottom, the other way round
+            seen.add("2 half round")
+            assert st[OPP[back]] != top
+        s, times, first = run(M.in_hold(M.STAR_ALG, top, back), s), times + 1, first or M.FIRST_STAR
+        assert times <= 4
+    seen.discard("2 none")
     return s
 
 
@@ -189,19 +204,11 @@ def solve_all(n, seed):
 
 
 def stars_exactly():
-    """How many of the 360 arrangements of the stars are of each kind, before the first run."""
-    from itertools import permutations
+    """How many of the 360 arrangements of the stars are of each kind, before anything is done."""
     kind = Counter()
-    for p in permutations(range(6)):
-        if sum(p[i] > p[j] for i in range(6) for j in range(i + 1, 6)) % 2:
-            continue
-        st = {a: "UDFBLR"[k] for a, k in zip("UDFBLR", p)}
-        wrong = {f for f in st if st[f] != f}
-        if not wrong:
-            kind["2 all home"] += 1
-            continue
-        top, back = M.star_holds(st)[0]
-        kind["2 opposite" if st[back] != top else "2 usual" if OPP[back] in wrong else "2 front home"] += 1
+    for st in M.star_arrangements().values():
+        placed = [f for f in st if st[f] == f]
+        kind["2 all home" if len(placed) == 6 else "2 in place" if placed else "2 " + M.star_next(st)[0]] += 1
     return kind
 
 

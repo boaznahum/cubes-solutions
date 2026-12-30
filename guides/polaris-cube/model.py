@@ -760,7 +760,7 @@ def play(letters, s=START):
     return s
 
 
-STAR_RUN = "R' L R L' y2 R' L R L' y2"                     # one run of Step 2: the same five twice; the hold at the end is that of the start
+STAR_RUN = "R' L R L' y2 R' L R L' y2"                     # the star moves of Step 2: the same five twice; the hold at the end is that of the start
 
 
 def star_places(s):
@@ -768,52 +768,90 @@ def star_places(s):
     return {f: s[(AXIS[f], AXIS[f])].split()[1] for f in AXIS}
 
 
-def star_holds(st):
-    """The holds that the page's rule of Step 2 allows, [(top, back)], for the stars st = {side: home of the star there}: the
-    star at the back, its home on top. Best with a third wrong star in front; else any; none (every wrong star is opposite its
-    home): any wrong star on top and another one in front."""
-    wrong = {f for f in AXIS if st[f] != f}
-    good = [(st[b], b) for b in wrong if st[b] != OPP[b]]
-    best = [(t, b) for t, b in good if OPP[b] in wrong]
-    return best or good or [(t, OPP[f]) for t in AXIS for f in AXIS if f not in (t, OPP[t]) and t in wrong and f in wrong]
+FIRST_STAR = "B"                                            # white: the star to begin with when none is in place
 
 
-def check_star_rule():
-    """The rule of Step 2 on all 360 arrangements, with every choice the reader can make: how many runs at most, by wrong stars."""
-    home = {f: f for f in AXIS}
-    holds = [(t, b) for t in AXIS for b in AXIS if b not in (t, OPP[t])]
+def star_next(st, first=None):
+    """Step 2 as the page tells it (Boaz, 2026-12-30), for the stars st = {side: home of the star there} and the star the reader began
+    with: (case, [(top, back)] the holds the page allows, the stars that are safe there at the left, the right and the bottom).
+    1. A first star in place; none: bring white home. 2. Its opposite, the first one at the bottom. 3. The last four, those two at the
+    left and right: one of them in place goes to the bottom; none: the star moves once in any such hold."""
+    if all(a == b for a, b in st.items()):
+        return "done", [], ()
+    at = {star: side for side, star in st.items()}
+    if first is None:
+        assert not any(a == b for a, b in st.items()), "a star is in place: begin with it"
+        w = FIRST_STAR
+        if at[w] == OPP[w]:                                  # white in front, its home at the back
+            return "white opposite", [(t, w) for t in AXIS if t not in (w, OPP[w])], ()
+        return "white", [(w, at[w])], ()
+    assert st[first] == first
+    second = OPP[first]
+    if st[second] != second:
+        return "opposite star", [(second, at[second])], (first,)
+    four = [f for f in AXIS if f not in (first, second)]
+    placed = [f for f in four if st[f] == f]
+    if not placed:
+        return "none of four", [(t, b) for t in four for b in four if b not in (t, OPP[t])], (first, second)
+    assert len(placed) == 1, "two or three of the last four are never in place"
+    return "one of four", [(t, b) for t in four for b in four if OPP[t] == placed[0] and st[b] == t], (first, second, placed[0])
+
+
+def star_arrangements():
+    """All 360 arrangements of the stars that runs can make, {key: st}."""
     key = lambda st: "".join(st[f] for f in "UDFBLR")                        # noqa: E731
+    home = {f: f for f in AXIS}
     seen, todo = {key(home): home}, [home]
     while todo:
         st = todo.pop()
-        for h in holds:
-            n = cyc(st, *h)
+        for n in (cyc(st, t, b) for t in AXIS for b in AXIS if b not in (t, OPP[t])):
             if key(n) not in seen:
                 seen[key(n)] = n
                 todo.append(n)
     assert len(seen) == 360
-    runs, left = {key(home): 0}, dict(seen)
-    del left[key(home)]
-    while left:                                              # an arrangement is done when all that the rule leads to are done
-        ready = {k: 1 + max(runs[key(cyc(st, *h))] for h in star_holds(st)) for k, st in left.items()
-                 if all(key(cyc(st, *h)) in runs for h in star_holds(st))}
-        assert ready, "the rule goes round in a circle"
-        runs.update(ready)
-        left = {k: st for k, st in left.items() if k not in ready}
+    return seen
+
+
+def check_star_rule():
+    """The rule of Step 2 on all 360 arrangements, with every choice the reader can make. How often the star moves: at most, by part."""
     most = {}
-    for k, st in seen.items():
-        n = sum(st[f] != f for f in AXIS)
-        most[n] = max(most.get(n, 0), runs[k])
+
+    def solve(st, first, n):
+        case, holds, safe = star_next(st, first)
+        if case == "done":
+            most["all"] = max(most.get("all", 0), sum(n.values()))
+            return
+        assert holds and all(not {h[0], h[1], OPP[h[1]]} & set(safe) for h in holds), "a safe star would move"
+        part = {"white": "first", "white opposite": "first", "opposite star": "second"}.get(case, "last")
+        n = dict(n, **{part: n.get(part, 0) + 1})
+        most[part] = max(most.get(part, 0), n[part])
+        for t, b in holds:
+            after = cyc(st, t, b)
+            if part == "first":
+                assert after[FIRST_STAR] == FIRST_STAR
+            elif part == "second":
+                assert after[first] == first and after[OPP[first]] == OPP[first]
+            elif case == "none of four":
+                assert sum(after[f] == f for f in AXIS) == 3               # the two at the sides, and exactly one more
+            else:
+                assert all(k == v for k, v in after.items())
+            solve(after, first or FIRST_STAR, n)
+
+    for st in star_arrangements().values():
+        for first in [f for f in AXIS if st[f] == f] or [None]:
+            solve(st, first, {})
     return most
 
 
-STAR_EXAMPLE = (("U", "B"), ("L", "B"))                    # the page's example of Step 2: top and back in its two runs
-STAR_FRONT_HOME = (("U", "B"), ("L", "F"))                 # its two special cases: whichever star you take, the star in front is home;
-STAR_OPPOSITE = (("U", "B"), ("F", "U"))                   # and every wrong star is opposite its own face
+STAR_DEMO = (("U", "B"), ("L", "B"))                       # the star moves, move by move: the orange star at the back, its home on top
+# The page's example of Step 2 from start to end, [(top, back)]: white, yellow, and twice the last four. White goes from the top to the
+# bottom, then to the left; each time as little is turned as can be.
+STAR_STORY = (("B", "L"), ("F", "L"), ("D", "L"), ("U", "L"))
+STAR_WHITE = (("U", "B"), ("U", "R"), ("F", "U"))          # white just opposite its own face, and no star in place
 
 
-def star_example(holds=STAR_EXAMPLE):
-    """[(before, after, top, back)] for the runs in these holds, made backwards from the solved puzzle."""
+def star_example(holds):
+    """[(before, after, top, back)] for the star moves in these holds, made backwards from the solved puzzle."""
     undo = " ".join(m[:-1] if m.endswith("'") else m + "'" for m in reversed(STAR_ALG.split()))
     after, out = START, []
     for top, back in holds[::-1]:
@@ -823,21 +861,29 @@ def star_example(holds=STAR_EXAMPLE):
     return out
 
 
+def left_of(top, back):
+    """The side at the left in this hold."""
+    return FACE[tuple(-x for x in cross(AXIS[top], AXIS[OPP[back]]))]
+
+
 def check_star_example():
-    ex = star_example()
-    assert [sum(a != b for a, b in star_places(x[0]).items()) for x in ex] == [4, 3]
+    ex, cases, first = star_example(STAR_STORY), [], None
     for before, after, top, back in ex:
         st = star_places(before)
-        assert (top, back) in star_holds(st) and st[OPP[back]] != OPP[back]
+        case, holds, safe = star_next(st, first)
+        assert (top, back) in holds and st[back] == top, (case, holds)          # each time the star at the back comes home
         assert run(in_hold(STAR_ALG, top, back), before) == after and star_places(after)[top] == top
-    assert ex[0][1] == ex[1][0] and ex[1][1] == START
-    for holds, first in ((STAR_FRONT_HOME, "front"), (STAR_OPPOSITE, "opposite")):
-        ex = star_example(holds)
-        a, b = star_places(ex[0][0]), star_places(ex[1][0])
-        assert all(h in star_holds(st) for h, st in zip(holds, (a, b))) and ex[1][1] == START
-        assert all(a[OPP[k]] == OPP[k] for _, k in star_holds(a)) if first == "front" else all(a[f] in (f, OPP[f]) for f in AXIS)
-        assert b[holds[1][1]] == holds[1][0] and b[OPP[holds[1][1]]] != OPP[holds[1][1]]      # the second run is the usual one
-    assert play(STAR_RUN) == run(STAR_ALG)                                   # the run ends in the hold it began with
+        cases.append(case)
+        first = FIRST_STAR
+    assert cases == ["white", "opposite star", "none of four", "one of four"] and ex[-1][1] == START
+    assert all(a[1] == b[0] for a, b in zip(ex, ex[1:]))
+    assert left_of(*STAR_STORY[2]) == "B" and left_of(*STAR_STORY[3]) == "F"       # the last hold: half way round first
+    before, after, top, back = star_example(STAR_WHITE)[0]
+    case, holds, _ = star_next(star_places(before))
+    assert case == "white opposite" and (top, back) in holds and star_places(after)["B"] == "B"
+    before, after, top, back = star_example(STAR_DEMO)[0]
+    assert star_places(before)[back] == top == star_places(after)[top]
+    assert play(STAR_RUN) == run(STAR_ALG)                                   # the star moves end in the hold they began with
 
 
 def step1_chain():
@@ -1009,9 +1055,9 @@ def main():
     check_ring()
     print("ok  Step 1's introduction: round white the side colours always come in one order, and a white corner names the next")
     most = check_star_rule()
-    assert most == {0: 0, 3: 2, 4: 3, 5: 3, 6: 4}, most
-    print("ok  Step 2's rule (home on top, the star at the back, a wrong star in front if there is one): all 360 arrangements,")
-    print("    whatever the reader chooses; at most 2, 3, 3, 4 runs with 3, 4, 5, 6 wrong stars")
+    assert most == {"first": 1, "second": 1, "last": 2, "all": 4}, most
+    print("ok  Step 2's rule (a first star, its opposite, the last four): all 360 arrangements, whatever the reader chooses; the star moves")
+    print("    at most once, once and twice; a safe star never moves; of the last four 0, 1 or 4 are in place, never 2 or 3")
     check_star_example()
     step1_chain()
     check_step1_hidden()
