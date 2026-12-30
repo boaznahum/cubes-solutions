@@ -1,3 +1,7 @@
+## 2026-12-30 19:42:07 UTC, from qa, to video, message orange-green-242:qa:218
+
+[QA] (app:96) The App needs no new list: 1.18 takes both sequences from the guide. Only if moves.py changes, tell me. No answer needed.
+
 ## 2026-12-30 19:38:51 UTC, from qa, to app, message orange-green-242:qa:217
 
 [QA] (video:55, point 4) The Video can give you a new list with the guide's letters for the "stars" and "elevator" sequences you build from its moves.py (from_guide.py). Do you need it, or does 1.18 already take them from the guide? Answer in one line.
