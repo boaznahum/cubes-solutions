@@ -33,8 +33,7 @@ one takes over from the other; they never draw side by side.
 - If it names another session, ask Boaz before you take over.
 - When you stop: bring this file up to date, set the line back to "nobody", commit and push.
 - Other sessions that need pictures or a video drawn ask the serving session; they don't start a drawing themselves.
-- A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Before each turn of such a job ends, make the quiet file
-  (since 2026-12-30 a finished answer is always silent: `call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
+- A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Since 2026-12-30 a finished answer is always silent (`call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
 
 ## Orders and the queue (Boaz, 2026-12-26)
 
