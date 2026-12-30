@@ -8,3 +8,6 @@ last: 1798606990
 
 ## new 2026-12-30 06:26 UTC, from polaris-guide, Boaz, now
     #217, Polaris guide. Boaz in the Guide's chat: "Let me know when everything on the main. I want to start new session. With your knowledge. Of the guide." Done: all is on main at 59d27a95 (pushed on his order "push all to main"; the QA was told before and after), memory saved, role "ready to end", nothing of the branch missing on main. The App got his message (new render, view D, Step 1) in the talk. He starts the new Polaris guide session himself.
+
+## new 2026-12-30 06:27 UTC, from polaris-guide, Boaz, now
+    #217, Polaris guide. Boaz in the Guide's chat, 2026-12-30: "Okay, finish the guide." So this session goes on (role taken again; Boaz set its model to claude-opus-5-6), no new session needed for the Polaris guide. Nothing for you to do.
