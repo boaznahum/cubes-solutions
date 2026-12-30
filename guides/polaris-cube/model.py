@@ -616,6 +616,41 @@ def _rotations():
 ROTATIONS = _rotations()
 
 
+def home_or_none(s):
+    """The puzzle held so that every corner is at the place of its name; None when they aren't all in place."""
+    return next((t for t in (whole(s, r) for r in ROTATIONS) if all(piece_at(t, c) == cname(c) for c in CORNERS)), None)
+
+
+def check_white_then_yellow():
+    """Step 1's rule on every arrangement that the turns can make of the 8 corners (twists move no corner to another place): when the
+    four corners of one side, white or any other, sit round one side of the puzzle as they should, the other four are in place too.
+    -> (how many arrangements, how many of them, held in any way, have the four white corners right)."""
+    at = {c: i for i, c in enumerate(CORNERS)}
+    turns = [[at[rot(a, c)] if dot(c, a) > 0 else at[c] for c in CORNERS] for a in CORNERS]       # where each place goes
+    start = tuple(range(8))
+    seen, todo = {start}, [start]
+    while todo:
+        p = todo.pop()
+        for t in turns:
+            q = [0] * 8
+            for i, k in enumerate(p):
+                q[t[i]] = k
+            q = tuple(q)
+            if q not in seen:
+                seen.add(q)
+                todo.append(q)
+    holds = [[at[r(c)] for c in CORNERS] for r in ROTATIONS]
+    white = 0
+    for p in seen:
+        for side in AXIS.values():
+            four = [at[c] for c in CORNERS if dot(c, side) > 0]
+            for h in holds:                                                  # the puzzle held so: piece k is right when it is at h[k]
+                if all(p[h[k]] == k for k in four):
+                    assert all(p[h[k]] == k for k in range(8)), "four corners of a side are right, the other four are not"
+                    white += FACE[side] == WHITE
+    return len(seen), white
+
+
 def corners_placed(s):
     """All 8 corners in their places relative to each other (each may be turned where it sits)."""
     return any(all(piece_at(whole(s, a), p) == cname(p) for p in CORNERS) for a in ROTATIONS)
@@ -694,6 +729,7 @@ LETTER_STARS = {"R": "F U R", "R'": "U F R", "L": "U F L", "L'": "F U L", "B": "
 STARS_IN_LETTERS = "R' L R L'"                             # then the whole puzzle half way round, then the same four again
 # Step 3 in letters, all in one hold: source corner l (top front left), target corner d (bottom front right), the front
 # star between them, turning corner B (top back right). {leaf place after: the place that leaf came from}.
+GET_READY = "l d"                                          # Step 3's example of points 1 and 2, before B l' B'
 LETTER_LEAVES = {
     "B l' B'": {"DRF.R": "ULF.F", "ULF.F": "ULF.L", "ULF.L": "DRF.R"},        # the leaf waits in the front star's gap
     "B l B'": {"DRF.R": "ULF.L", "ULF.L": "ULF.F", "ULF.F": "DRF.R"},         # the leaf waits in the left star's gap
@@ -772,14 +808,15 @@ def check_star_rule():
 
 
 STAR_EXAMPLE = (("U", "B"), ("L", "B"))                    # the page's example of Step 2: top and back in its two runs
+STAR_FRONT_HOME = (("U", "B"), ("L", "F"))                 # its two special cases: whichever star you take, the star in front is home;
+STAR_OPPOSITE = (("U", "B"), ("F", "U"))                   # and every wrong star is opposite its own face
 
 
-def star_example():
-    """[(before, after, top, back)] for the two runs of the example, made backwards from the solved puzzle. 4 stars are wrong at the
-    start; each hold is one that the rule calls best."""
+def star_example(holds=STAR_EXAMPLE):
+    """[(before, after, top, back)] for the runs in these holds, made backwards from the solved puzzle."""
     undo = " ".join(m[:-1] if m.endswith("'") else m + "'" for m in reversed(STAR_ALG.split()))
     after, out = START, []
-    for top, back in STAR_EXAMPLE[::-1]:
+    for top, back in holds[::-1]:
         before = run(in_hold(undo, top, back), after)
         out.insert(0, (before, after, top, back))
         after = before
@@ -794,6 +831,12 @@ def check_star_example():
         assert (top, back) in star_holds(st) and st[OPP[back]] != OPP[back]
         assert run(in_hold(STAR_ALG, top, back), before) == after and star_places(after)[top] == top
     assert ex[0][1] == ex[1][0] and ex[1][1] == START
+    for holds, first in ((STAR_FRONT_HOME, "front"), (STAR_OPPOSITE, "opposite")):
+        ex = star_example(holds)
+        a, b = star_places(ex[0][0]), star_places(ex[1][0])
+        assert all(h in star_holds(st) for h, st in zip(holds, (a, b))) and ex[1][1] == START
+        assert all(a[OPP[k]] == OPP[k] for _, k in star_holds(a)) if first == "front" else all(a[f] in (f, OPP[f]) for f in AXIS)
+        assert b[holds[1][1]] == holds[1][0] and b[OPP[holds[1][1]]] != OPP[holds[1][1]]      # the second run is the usual one
     assert play(STAR_RUN) == run(STAR_ALG)                                   # the run ends in the hold it began with
 
 
@@ -975,6 +1018,9 @@ def main():
     print("ok  Step 2's example, Step 1's hidden corner 2 (y2 R y2 R), and Step 1's as one chain of moves with y")
     check_step1_example()
     print("ok  Step 1's example: three corners, one after the other, each found and brought in as the page shows it")
+    n, white = check_white_then_yellow()
+    print(f"ok  Step 1: whenever the four corners of one side are right, the other four are too: true for all {n} arrangements the")
+    print(f"    turns can make of the corners ({white} of them have the four white corners right)")
     check_corners_from_skewb()
     same = check_star_face()
     print(f"ok  a star's face: the 4 corners around a face have exactly one colour in common, that face's, however")

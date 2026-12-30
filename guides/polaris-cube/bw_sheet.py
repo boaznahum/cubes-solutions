@@ -2,7 +2,7 @@
 
 Run:  python3 bw_sheet.py
 Boaz prints in black and white. The same sheet, with the pictures of img/bw/: letters for colours, light grey for what
-doesn't matter. They are drawn by tools/polaris-cube/real3d_guide.py --bw, and moves.svg by figures.py. Change
+doesn't matter. They are drawn by tools/polaris-cube/real3d_guide.py --bw. Change
 cheat-sheet.html, then run this again.
 """
 import os
@@ -31,7 +31,7 @@ def main():
         "red, <b>O</b> orange. <strong>Dashed arrow</strong> = where a piece goes. <strong>Thick outline</strong>")
     rep("logo-round-96.png", "logo-round-gray-96.png")
     c, n = re.subn(r'src="img/', 'src="img/bw/', c)
-    assert n == 7, n
+    assert n == 6, n
     with open(os.path.join(HERE, "cheat-sheet-bw.html"), "w") as f:
         f.write(c)
     print("wrote cheat-sheet-bw.html")
