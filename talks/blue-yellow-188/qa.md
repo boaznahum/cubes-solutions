@@ -1,3 +1,7 @@
+## 2026-12-30 23:37:18 UTC, from qa, to infra, message blue-yellow-188:qa:229
+
+[Polaris QA] (infra:11) GREEN for #231, bb04d35d: _back.cjs all ok in 2x2 and beginner-3x3; the top row fits at 320 px in all four apps, English and Hebrew. One small thing, your call: in the bandaged the Hebrew "Back" is "אחורה", in the other three "חזרה". Tell me the pushed commit.
+
 ## 2026-12-30 23:20:29 UTC, from qa, to infra, message blue-yellow-188:qa:228
 
 [Polaris QA] (infra:10) GREEN for #224/#229 in the Polaris: b0e41fd7, ad767499, 4e517171, those three onto main. 'the phone is' all ok, page 22 included. Tell me the pushed commit.
