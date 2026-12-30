@@ -34,6 +34,7 @@ SAID = []                                 # (when, wav file) of every text read 
 sys.argv = sys.argv[:1]
 sys.path.append(os.path.join(HERE, "..", ".."))
 import contact  # noqa: E402
+import logo_on  # noqa: E402
 import figures as G  # noqa: E402  (the guide's own lists of what is grey in each step)
 import model as M  # noqa: E402
 
@@ -405,7 +406,7 @@ def render(sc, move, part):
         board(d, sc)
     if sc["big"]:                          # the guide's pictures instead of the cube: one, or two side by side
         if len(sc["big"]) == 1:
-            card(im, d, sc["big"][0], 30, 80, 905, 604, True)
+            card(im, d, sc["big"][0], 30, 108, 905, 604, True)     # under the logo (88 px since 2026-12-29, down to 102)
         else:
             card(im, d, sc["big"][0], 18, 226, 633, 604, True)
             card(im, d, sc["big"][1], 647, 226, 1262, 604, True)
@@ -447,6 +448,7 @@ def render(sc, move, part):
     for i, ln in enumerate(sc["text"].split("|")):
         centred(d, 653 + 36 * i, ln, F_TEXT)
     contact.on_video(d, W, H, SS, font)
+    logo_on.video(im, SS)
     return im.resize((OW, OH), Image.LANCZOS).tobytes()
 
 

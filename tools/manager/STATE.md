@@ -34,6 +34,86 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 - Only Boaz closes issues. A new bug: does it touch the other cubes? Then one "All apps" issue with tick lines, no copies.
 - The phone call (`tools/manager/call.py until`) for something Boaz waits for, **and each time the last team finishes and only answers of Boaz are left** (Boaz, 28 December, 04:18 UTC: "Yes"): archive it, bring queue and page up to date, write in the chat what waits, then ring at your wakes (`call.py ring` at the end of a round, never `call.py until`; skill manager, part F, 6) until Boaz answers or writes. Also when a team is stuck or something is broken that we can't repair without Boaz. `tools/manager/wake.sh wait` runs in the background while teams are open; it is not one of the two that Boaz stopped. Never between 00:00 and 07:00, Boaz's time; the script refuses it. Also (Boaz, 28 December, 13:12 UTC): after Boaz hangs up the voice call, "once you need me, use the Twilio to call me": `call.py ring` when an answer of Boaz is needed.
 
+## Now, 30 December, 09:40 Israel time (after the clear)
+
+- Cleared at 09:37. Polaris guide: whole new guide live (#222). Polaris QA waits for Boaz's /clear (queue). Times for Boaz are Israel time now; told the open sessions.
+
+## Since 30 December, 19:20 Israel time
+
+- **For the next 2x2, 3x3, skewb and bandaged QAs, when their teams open:** #223 (step lost after switching apps; how Polaris did it: `turned` saved in `src/app.js`, test `apps/polaris-cube/test/reload.cjs`), #224 (pause on leaving; all apps through `apps/shared/bar.js`, infra), #225 (fourth speed; Polaris first).
+- #225 shared part on main, Polaris QA told. #224 (also without Auto: stays paused), #228, #229 ("New cube" becomes "Home", all apps) and #230, #231 (asked of Boaz): for the next QAs too.
+- Auditor's results: `guides/polaris-cube/AUDIT.md`, one task in the queue; nothing of the second audit is passed to Guide, App or Video yet.
+
+## Saved for a /clear, 30 December, 18:00 Israel time (newest)
+
+- After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background.
+- New role Auditor (`rules/auditor.md`): before each start ask Boaz model and effort; after its list it sleeps, nobody writes to it, not archived without Boaz. A second Polaris auditor (session_01YRgLpbDbeCXzHcRphnyPAZ, Fable high) is working: **Boaz asked to be told when its findings come.**
+- "Kill / start a tree": always the skill `sessions-watcher` with the drawn tree (skill manager).
+- #223 (all five apps, step lost after switching apps): Polaris fix comes with 1.17. Polaris QA asks: give the 2x2, 3x3, skewb, bandaged QAs their lines when their teams are open.
+- Polaris video takes C; the three clips of #155 are made again to match guide and app; a paid voice: price first.
+- Waiting for Boaz's /clear: Polaris QA, Polaris app. Queue: `QUESTIONS.md`.
+
+## Saved for a /clear, 30 December, 13:49 Israel time
+
+- After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background.
+- Clear rule now by context: 60% at a natural break, 75% at once (on main; rules/all-roles.md).
+- Passed on, waiting: Polaris video (closer, bigger view and moving shadows: stills first); Polaris app (pieces and moves as two steps).
+- Queue: `QUESTIONS.md`. Polaris guide has no link to its app (#31): told Boaz, "don't fix"; change nothing without their word.
+
+## Older: 30 December, 11:45 Israel time
+
+- After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background.
+- Polaris guide: Boaz works on Step 2 in its chat; App and QA have it (guide:89, :90). Nothing for the manager.
+- Polaris app was on high effort: called Boaz once at 10:09, task in the queue.
+- Queue: `QUESTIONS.md`. Nothing half done.
+
+## Older: 30 December, 05:05 UTC
+
+- **After the clear:** pull main, `role.sh take manager`, `wake.sh take`, then `wake.sh done`, one `wake.sh wait` in the background. It ends with exit 1 after 55 quiet minutes: start it again.
+- **Open:** the Polaris tree (QA, Guide, App, Video), infra (idle), SessionsWatcher, hw. The 2x2 and 3x3 trees are shut down.
+- **Polaris guide:** Boaz switched it to Fable, high, for the picture work (#217: new real3d look on its branch, not on main; private preview of Step 1; corner clips from hw). Note 1x in the queue.
+- **Queue:** `QUESTIONS.md` (#219 waits for Boaz's word in the Polaris app's chat).
+- **Infra** shows "working" while it only listens: a STALLED warning about it was false three times.
+
+## Now, 29 December, 20:55 UTC
+
+- **The 2x2 tree is shut down** (Boaz: "kill 2x2 tree"): don't reopen without Boaz's word. 2x2 app 1.25 live. A shutdown: always by the watcher's method (skill manager, part B).
+- **GitHub workflows removed** (Boaz: "remove all"); only Pages publishing runs.
+
+## Now, 29 December, 20:40 UTC (saved for a /clear)
+
+- **After the clear:** pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background. Then `role.sh clear-check manager`.
+- **Open:** Polaris tree (QA 01YRgLpcfe64aYHWc8fkQtoy; Guide 01YRgLpZQvTyx2c8ZDbo1DTr, on #217 up to the end of Step 1, nothing live yet, Boaz answers in its chat), 2x2 QA, infra, SessionsWatcher, hw.
+- **Twilio is upgraded** (29 December): a bought US number, Boaz's mobile as Verified Caller ID; `call.py ring` and `ring "sentence"` tested. The hw session may call too: Boaz set the two variables on the home computer; its test call is not yet reported.
+- **GitHub Actions are off** (Boaz: "Stop all GitHub actions for this repo"); only Pages publishing runs.
+- **All five apps** have Auto and the speed with the voice (#211, #212); bandaged 2.29, Polaris 1.15. #218: Polaris arrows, later.
+- **Queue:** `QUESTIONS.md`.
+
+## Effort
+
+Polaris guide on high: Boaz, 29 December, "Yes for limited time". When Step 1 (#217) is live (the guide says so), tell Boaz to type `/effort medium` in its chat.
+
+## Now, 29 December, 18:20 UTC (saved for a /clear)
+
+- **After the clear:** pull main, `role.sh take manager` (the hook may have done it), `wake.sh take`, one `wake.sh wait` in the background. Then take my own line out of "Clear requests" (`role.sh clear-check manager`).
+- Open: Polaris tree (QA 01YRgLpcfe64aYHWc8fkQtoy, Guide #215 logo, App #208 and #217, Video idle), 2x2 QA, infra (Polaris 1.15 not on main; the Polaris QA tests it), SessionsWatcher, hw.
+- Queue: one notification (hw trashed the old Polaris clips) and the long-term tasks. A "STALLED infra" warning can be a long test run: look with `get_session` first.
+
+## Older: 29 December, 16:45 UTC
+
+- **The 3x3 tree is shut down** (Boaz: "kill 3x3 tree"): QA, Guide, App, Video archived and freed, nothing off main. Don't reopen without Boaz's word. 3x3 app 1.33 live. For the next 2x2 QA: `tools/logo/look.cjs` times out on guides with the logo.
+- Clear requests work: queue line, `PushNotification`, "next c", `role.sh clear-check`.
+- Open: 2x2 QA (cleared), infra, SessionsWatcher, hw, and the Polaris tree (Boaz, 16:48: "Start the Polaris tree"; its QA opens Guide, App, Video).
+
+## Now, 29 December, 16:00 UTC (newer than the part below)
+
+- **The logo #214-#216 is done:** Boaz's photo logo "C4" (never a plain one), name **"Boaz Cubes"**; live in all five apps and on the 2x2 and 3x3 guides and sheets, a tap in a guide shows it big. New videos only, 88 px of 1280 (approved). Other guides have no logo yet.
+- **Play mode #211, #212:** live in 3x3 and 2x2. Boaz: "Yes" for Skewb, bandaged, Polaris: infra is building (Skewb first; their QAs are closed, infra runs the tests). **Give Boaz each live link at once.** The logo stays in every app that is changed.
+- **hw:** asked to remove the drawn pictures and old drafts of the three Polaris clips (voices approved, #155); answer expected (white-white-324:manager:25).
+- **Queue rule (Boaz):** "pop" means taking an item out of the queue, not a box on the screen. Only for Boaz's eyes (answers, notifications): popped once shown. Needs an answer or a task: stays, and I keep reminding.
+- **Ask when a choice can be read two ways;** show a picture before anything of Boaz's look is applied.
+- Open: 2x2 QA (its Video is ready to end), the 3x3 team, infra. Messages to them: `tools/talk.sh send TALK manager TO`.
+
 ## Where things stand, 2026-12-28, 22:10 UTC
 
 - **After a clear:** pull main, `bash tools/role.sh take manager` (Sonnet, medium), `ReadNotifications`, `bash tools/manager/wake.sh take`, then one `wake.sh wait` in the background. `bash tools/role.sh list` says who is open.

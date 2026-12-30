@@ -16,13 +16,14 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 told="$(git rev-parse --absolute-git-dir)/watch-told"; touch "$told"
 wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wants and wasn't told yet
   git fetch -q origin claude/step2-video-inbox || return 0
-  local f role id m e want
+  local f role id m e want level
   for f in $(git ls-tree --name-only origin/claude/step2-video-inbox roles/ runs/); do
     role=$(git show "origin/claude/step2-video-inbox:$f"); id=$(basename "$f" .md)
     grep -q '^session: .' <<<"$role" || continue
+    [[ $id != *-auditor ]] || continue      # Boaz chooses its model and effort at each start
     m=$(sed -n 's/^model: //p' <<<"$role"); e=$(sed -n 's/^effort: //p' <<<"$role")
-    case $id in manager|*-qa|sessions-watcher) want=sonnet ;; *) want=opus ;; esac
-    { [ -z "$m" ] || [[ $m == claude-$want-* ]]; } && { [ -z "$e" ] || [ "$e" = medium ]; } && continue
+    level=medium; case $id in manager|*-qa|sessions-watcher) want=sonnet ;; *) want=opus ;; esac
+    { [ -z "$m" ] || [[ $m == claude-$want-* ]]; } && { [ -z "$e" ] || [ "$e" = "$level" ]; } && continue
     grep -qxF "$id $m $e" "$told" || echo "$id $m $e"
   done
 }

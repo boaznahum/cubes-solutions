@@ -67,7 +67,7 @@ def calls(since):
         for block in content:
             if block.get("type") == "tool_use":
                 name = block["name"].rsplit("__", 1)[-1]
-                if name in ("list_sessions", "get_session", "list_events"):
+                if name in ("list_sessions", "get_session", "list_events", "get_event"):
                     asked[block["id"]] = (name, block.get("input") or {})
             elif block.get("type") == "tool_result" and block.get("tool_use_id") in asked:
                 c = block.get("content")
@@ -91,6 +91,9 @@ def collect(state):
             info = (answer.get("external_metadata") or {}).get("rate_limit_info") or {}
             if info.get("rateLimitType") == "five_hour":
                 limit_end = max(limit_end, info.get("resetsAt", 0))
+        elif name == "get_event":
+            events = sessions.setdefault(arg["session_id"], {}).setdefault("events", {})
+            events[arg["event_uuid"]] = next(iter(answer.get("data", [])), answer)
         else:
             pages.setdefault(arg["session_id"], []).append((arg, answer))
     return sessions, pages, listing, limit_end
@@ -155,7 +158,9 @@ def todo(state):
             page = next_page(pages.get(i, []), span[0])
             if page is not None:
                 extra = "".join(f" {a}={b}" for a, b in page.items())
-                out.append(f'list_events session_id={i} kinds=["user","assistant","result"] limit=100{extra}')
+                out.append(f'list_events session_id={i} kinds=["user","assistant","result","other"] limit=100{extra}')
+            elif (mark := unread_boundary(s, pages.get(i, []))):  # was it a /clear, and when
+                out.append(f"get_event session_id={i} event_uuid={mark}")
     return out
 
 
@@ -265,16 +270,53 @@ def with_shares(groups):
     return out
 
 
-def lived(s):
-    """How long the session has lived, over its whole life: to now, or to its end when it is archived."""
+def body_of(e):
+    for key in ("internal_anthropic_catchall", "system", "user", "assistant", "result"):
+        if isinstance(e.get(key), dict):
+            return e[key]
+    return e
+
+
+def events_of(s, pages):
+    return [e for _, a in pages for e in a.get("data", [])] + list(s.get("events", {}).values())
+
+
+def boundary(s):
+    """The id of the last place where the session's context began anew (a /clear or a compaction)."""
+    return ((s.get("external_metadata") or {}).get("context_usage") or {}).get("after_boundary")
+
+
+def resets(s, pages):
+    return [when(e["created_at"]) for e in events_of(s, pages) if body_of(e).get("type") == "conversation_reset"]
+
+
+def unread_boundary(s, pages):
+    mark = boundary(s)
+    read = {body_of(e).get("uuid") for e in events_of(s, pages)} | set(s.get("events", {}))
+    return None if not mark or mark in read or resets(s, pages) else mark
+
+
+def since_clear(s, pages, start):
+    """How long since the last /clear: to now, or to the session's end when it is archived.
+    Never cleared: its whole life. "over X": compacted since, and no /clear in the X that was read."""
     if not s.get("created_at"):
         return ""
     ended = str(s.get("session_status", "")).endswith("ARCHIVED")
     last = when(s["updated_at"]) if ended else datetime.now(timezone.utc)
-    mins = max(0, int((last - when(s["created_at"])).total_seconds() // 60))
+    cleared, over = resets(s, pages), ""
+    if cleared:
+        begun = max(cleared)
+    elif not boundary(s):
+        begun = when(s["created_at"])
+    elif unread_boundary(s, pages) or next_page(pages, start) is not None:
+        return "?"
+    else:
+        begun = max(start, when(s["created_at"]))
+        over = "over " if begun > when(s["created_at"]) else ""
+    mins = max(0, int((last - begun).total_seconds() // 60))
     if mins >= 1440:
-        return f"{mins // 1440}d {mins % 1440 // 60}h"
-    return f"{mins // 60}h {mins % 60:02d}m" if mins >= 60 else f"{mins}m"
+        return f"{over}{mins // 1440}d {mins % 1440 // 60}h"
+    return over + (f"{mins // 60}h {mins % 60:02d}m" if mins >= 60 else f"{mins}m")
 
 
 def tr(*cells, bold=False):
@@ -323,7 +365,7 @@ def page(path, window_text, as_of, total, groups, notes, every):
     for (name, v), pc in zip(ordered, shares([v[0] for _, v in ordered])):
         out.append(tr(name, v[2], m(v[0]), f"{pc}%", f"{v[1]:.2f}"))
     out.append(tr("Total", total[2], m(total[0]), "100%", f"{total[1]:.2f}", bold=True) + "</table>")
-    out.append("<h2>All sessions</h2>" + th("Session, started", "M tokens", "%", "Est. $", "Wakes", "/h", "Lived"))
+    out.append("<h2>All sessions</h2>" + th("Session, started", "M tokens", "%", "Est. $", "Wakes", "/h", "Since clear"))
     for name, started, *cells in every:
         out.append(tr(f"{name}, {started}" if started else name, *cells))
     out.append("</table>")
@@ -426,7 +468,7 @@ def report(state, tz, html_path=None, quiet=False):
         started = when(s["created_at"]).astimezone(tz).strftime("%d %b %H:%M") if s.get("created_at") else ""
         old = " (old)" if str(s.get("session_status", "")).endswith("ARCHIVED") else ""  # replaced or ended; still counted
         every.append(((s.get("title") or i).replace("|", "/") + old, started, used,
-                      wakes(s, pages.get(i, []), *span), lived(s)))
+                      wakes(s, pages.get(i, []), *span), since_clear(s, pages.get(i, []), span[0])))
         if used is None:
             unknown.append(s.get("title", i))
         elif used[0]:
@@ -474,12 +516,13 @@ def report(state, tz, html_path=None, quiet=False):
             print(f"| {cube}: {job(role)} | {v[2]} | {m(v[0])} | {a}% | {v[1]:.2f} |")
     print(f"| **Total** | **{total[2]}** | **{m(total[0])}** | **100%** | **{total[1]:.2f}** |")
     print("\n**All sessions**\n")
-    print("| Session | Started | M tokens | % | Est. $ | Wakes | Per hour | Lived |\n|---|---|---:|---:|---:|---:|---:|---:|")
+    print("| Session | Started | M tokens | % | Est. $ | Wakes | Per hour | Since clear |\n|---|---|---:|---:|---:|---:|---:|---:|")
     for row in every:
         print("| " + " | ".join(row) + " |")
     notes = ["Wakes: the turns a session ended in the window. Per hour: of its own time in the window "
-             "(at least a quarter of an hour). Lived: the whole life of the session, "
-             "from its start to now, or to its end when it is archived."]
+             "(at least a quarter of an hour). Since clear: the time since its last /clear, to now or to its end "
+             "when it is archived; never cleared: its whole life. \"over\": it was compacted since, and no /clear "
+             "in that time."]
     if unknown:
         notes.append("No token count: " + ", ".join(sorted(unknown)))
     if empty:

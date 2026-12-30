@@ -8,7 +8,7 @@ const { devices } = require('playwright'), path = require('path'), { open, ready
   await shot('first'); await p.click('#scramble'); await p.waitForTimeout(300); await shot('scramble'); await p.click('#mixBack'); await p.click('#choose'); await p.waitForSelector('#list button'); await p.waitForTimeout(300); await shot('list'); await p.click('#bankBack');
   // the cubes at the same time, each on a page of its own; a kind of page that one has shown, the others leave out
   const seen = new Set(), pages = await Promise.all([0, 5, 6, 9].map(async n => {
-    const p = await site.page('', look); if (he) await p.click('#lang'); await ready(p, n); await p.click('#sound'); await p.click('[data-pace=fast]');
+    const p = await site.page('', look); if (he) await p.click('#lang'); await ready(p, n); await p.click('#sound'); await p.click('#speed');
     for (let i = 0; i < 90; i++) {
       const kind = await p.evaluate(() => { const t = id => document.getElementById(id).textContent.trim(); return `${/\d/.exec(t('where')) || 0} ${document.getElementById('title').className === 'big' ? t('title').split(/\s+/).length > 1 ? 'row' : 'turn' : t('title').replace(/^\S+-\S+/, 'the')}`; });
       if (!seen.has(kind)) { seen.add(kind); await p.waitForFunction(() => /Repeat|שוב/.test(document.getElementById('pause').getAttribute('aria-label')) && (!document.getElementById('next').disabled || document.getElementById('title').textContent.endsWith('!')), null, { timeout: 60000 }); await p.screenshot({ path: path.join(out, `${10 + seen.size}-${n}-${kind.replace(/[^\wא-ת]+/g, '-')}.png`) }); }

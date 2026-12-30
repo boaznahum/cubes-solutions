@@ -37,7 +37,7 @@ Tell Boaz both names as you found them, each right or wrong. If one is wrong or 
     cd THE FOLDER YOU ARE IN
     claude --name video-creation-hw-server --remote-control video-creation-hw-server
 
-Then they say "video server" there. No `--resume`: that opens an old session. After a fix, look at the session name again, and ask Boaz which name the
+Then they say "video server" there. Typed by hand, no `--resume`: that opens an old session. Only the start after a restart of the computer resumes (`tools/local-machine-remote-control/start-at-logon.ps1`, Boaz, 2026-12-30). After a fix, look at the session name again, and ask Boaz which name the
 app shows. Wait for their choice: fix it, or go on as it is.
 
 ## 3. Read what is known

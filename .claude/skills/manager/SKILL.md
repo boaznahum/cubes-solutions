@@ -1,6 +1,6 @@
 ---
 name: manager
-description: Give this session its role, start a role again after a clear or in a new session, or end the sessions of a cube cleanly and begin them again. Use it whenever Boaz says "manager", "role", "roll", "you are the 3x3 QA" (or app, guide, video, of any cube), "you are the manager", "restart the session", "prepare to shut down", "end the sessions of the 3x3", "go on" in a session that was cleared, "who are you", "which sessions are there", "session list", "session status", or anything like it.
+description: Give this session its role, start a role again after a clear or in a new session, or end the sessions of a cube cleanly and begin them again. Use it whenever Boaz says "manager", "role", "roll", "you are the 3x3 QA" (or app, guide, video, of any cube), "you are the manager", "restart the session", "prepare to shut down", "end the sessions of the 3x3", "kill the 3x3 tree", "start the Polaris tree", "go on" in a session that was cleared, "who are you", "which sessions are there", "session list", "session status", or anything like it.
 ---
 
 # The roles of the sessions
@@ -21,14 +21,23 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 
 1. **First at every wake, also when Boaz writes:** `bash tools/manager/wake.sh take`. It gives all that waits and counts as your wake, so T starts again.
 2. Handle all of it in one round. What Boaz must see or decide goes to the end of its kind in `QUESTIONS.md`; the rest you pass on or answer. Push.
+   **"from ROLE, Boaz, now":** Boaz typed it in that session's chat. Handle it first. What he ordered goes on at once; for money, uploads and deleting he must still say yes in the manager's own chat.
 3. `bash tools/manager/wake.sh done`. Restarted before that: the next `take` gives the items again.
 4. `bash tools/manager/wake.sh wait` in the background (timeout 7200000), one only, unless it runs. It runs `watch.sh` itself; don't start that one.
 
+## Clear requests (Boaz, 2026-12-29)
+
+A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background queue, with the line for Boaz: put that line under "Clear requests" in `QUESTIONS.md` and push. **Then tell Boaz at once** (Boaz, 2026-12-29: "how do I know I need to clear it?"): `PushNotification` (load it with `ToolSearch`), one line: "Clear needed: 2x2 QA". One for each request, never a second one for the same. "CLEARED: ROLE": take its line out. Boaz says "next c" or "done": the rule "Next c" in `QUESTIONS.md` (`role.sh clear-check ID`). One about yourself ("Clear request for manager"): finish the round, bring `STATE.md` and `QUESTIONS.md` up to date, `bash tools/role.sh clear-ready < memory.md`. **Don't stop working** (30 December: a manager that stopped left Boaz's own messages waiting): until Boaz types `/clear`, take the queue as always, and after a round keep `STATE.md` and `QUESTIONS.md` up to date.
+
+## "Kill a tree", "start a tree" (Boaz, 2026-12-30: "I don't want every time to say use the session watcher skill")
+
+**Always the skill `sessions-watcher`,** without Boaz saying it, whichever session hears it: load it with `Skill`. Kill (shut down, end): its "Shut down the tree, or a sub-tree". Start: its "Start the tree, or a sub-tree". Both **with the drawn tree and its progress** (`tools/sessions-watcher/tree.py down CUBE` or `up CUBE`, then `tree.py wait` in the background): the tree stands in every message to Boaz about it, until all are "role ready" or archived. Who opens and closes whom stays as in parts B and C.
+
 ## A. Take a role (a new session, or after a clear)
 
-**First, your model and effort** (Boaz, 2026-12-28): `get_session` without an id. Manager and QA: Sonnet, medium; Guide, App, Video and infra: Opus, medium. Wrong: do nothing else, tell Boaz in one line which `/model` and `/effort` to type, and wait. All these rules: `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit".
+**First, your model and effort** (Boaz, 2026-12-28): `get_session` without an id. Manager and QA: Sonnet, medium; Guide, App, Video and infra: Opus, medium; Auditor: what Boaz chose for that start. Wrong: do nothing else, tell Boaz in one line which `/model` and `/effort` to type, and wait. All these rules: `HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit".
 
-1. **Which role?** Said already: go on. This session has a role already (after a clear): that one, no question. Else two questions in one window: the cube (3x3 · Bandaged 5x5 · Skewb · Polaris) and the job (QA · App · Guide · Video). For manager, infra and cloud Boaz types it under "Other".
+1. **Which role?** Said already: go on. This session has a role already (after a clear): that one, no question. Else two questions in one window: the cube (3x3 · Bandaged 5x5 · Skewb · Polaris) and the job (QA · App · Guide · Video; the Auditor under "Other"). For manager, infra and cloud Boaz types it under "Other".
 2. `bash tools/role.sh take 3x3-qa`, and do everything that it prints.
 3. "Not taken": tell Boaz why in one line. If a session still has the role, ask with buttons: "Did you end the old one?" → **Yes, take it** (`--anyway`) · **No**. Never `--anyway` without that yes.
 4. Tell Boaz in two lines: who you are, and what you go on with. Then work as the role says.
@@ -37,6 +46,8 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 ## B. End the sessions of a cube
 
 Run by the manager. Another session tells Boaz to say it to the manager, or does only step 2 for itself.
+
+**Always by the watcher's method** (Boaz, 29 December 2026: "use the watcher skill to do it", "why i need to repat it agian and again"): the skill `sessions-watcher`, "Shut down the tree, or a sub-tree", also when the manager runs it: `tools/sessions-watcher/tree.py down CUBE` first, the order with `priority: "now"` and `role.sh got`, and **the whole tree in every message to Boaz** until all are archived. No shutdown in another way.
 
 **A shut-down order interrupts** (Boaz, 2026-12-28): pass it on with `send_message`, `priority: "now"`, with the words "Stop what you are doing now, also a running test or a wait for one; note how far it got; begin nothing."
 
@@ -75,7 +86,7 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
 
 ## C. Start the sessions of a cube
 
-After part B, or when Boaz says "start the 3x3". Boaz opens no session (2026-12-27: "it is part of the skill"). **The manager opens only the QA; the QA opens its Guide, App and Video** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"). So each session stands under the one that leads it, also in the list of the Claude app: a session belongs for good to the one that made it.
+After part B, or when Boaz says "start the 3x3". **First `tools/sessions-watcher/tree.py up CUBE`** and show its tree (above). Boaz opens no session (2026-12-27: "it is part of the skill"). **The manager opens only the QA; the QA opens its Guide, App and Video** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"). So each session stands under the one that leads it, also in the list of the Claude app: a session belongs for good to the one that made it.
 
 **"Start all tree"** (Boaz, 2026-12-28: "I want to see cube manage runder you, QA under it and workers under QA"; "you" is the SessionsWatcher): the SessionsWatcher opens the manager, the manager every QA and infra, each QA its Guide, App and Video, **all of them, also with no work yet** (this stands above point 1).
 
@@ -84,6 +95,8 @@ After part B, or when Boaz says "start the 3x3". Boaz opens no session (2026-12-
 3. **The QA:** when it has its role, `create_session` for each of its team that has work, also with `model: "opus"` and `effort: "medium"`: this repository, the title of the role ("3x3 app"), as prompt only "You are the 3x3 app" (guide, video). Then it sends the manager the links in one message. A start is refused: it tells the manager, who makes a place (part F). The manager doesn't open them in its stead.
    Then the manager gives Boaz the links to all of them, tappable, each on its own line.
 4. Look at `role.sh list CUBE` until every role is "working" with its new session, and until each has reported: the QA to you, the others to the QA in the talk. Then the proof, part D.
+
+**The Auditor** (Boaz, 2026-12-30): not part of a tree start, unless Boaz asks for it with the start (`tree.py up CUBE auditor`). Boaz says "audit the 3x3": the manager tells that cube's QA (opens the QA first, if closed). **Before anything is opened, the manager asks Boaz which model and which effort** (Boaz, 2026-12-30), also when the auditor comes with a tree start, and tells the QA his answer; a QA that hears the ask first sends it to the manager for that question. The QA does `create_session` with exactly that `model` and `effort`, title "3x3 auditor", prompt "You are the 3x3 auditor". Model refused: without it, and Boaz types `/model` there. When the list has arrived, **the auditor is not archived: it stays open and asleep** (Boaz, 2026-12-30). Nobody sends it anything, not the QA, not the SessionsWatcher: each wake costs much. It is archived and freed when Boaz says so, or before a new auditor is opened for that cube.
 
 ## D. The proof that they reach each other
 

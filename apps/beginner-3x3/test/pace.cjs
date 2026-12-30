@@ -1,4 +1,4 @@
-// The voice is off: the text rolls, and the pace can be set (Boaz, issue 95): node test/pace.cjs
+// The voice is off: the text rolls, and the pace can be set (Boaz, issue 95; with the voice: auto.cjs, #212): node test/pace.cjs
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright'), root = path.join(__dirname, '../../..'), own = path.join(__dirname, '..');
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml' };
 // every clip is a silent sound of 1.5 seconds; one sentence has none
@@ -17,7 +17,7 @@ const NONE = 'We solve it in six steps, layer by layer.';
     await p.locator('#list button').nth(6).click(); await p.waitForSelector('#guide:not([hidden])'); return p;
   };
   const said = (p, k) => p.waitForFunction(x => window.said.length >= x, k, { timeout: 30000 }).then(() => p.evaluate(() => window.said)), at = p => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at), near = (a, b) => Math.abs(a - b) < 260;
-  const state = p => p.evaluate(() => { const b = document.getElementById('rolled'), s = document.getElementById('subtitle').getBoundingClientRect(), r = b.getBoundingClientRect(); return { old: [...b.querySelectorAll('.old')].map(e => e.textContent), text: document.getElementById('subtitle').textContent, low: Math.round(r.bottom - s.bottom), next: !document.getElementById('next').disabled, choice: document.getElementById('pace').checkVisibility(), pressed: document.querySelector('[data-pace][aria-pressed=true]')?.dataset.pace }; });
+  const state = p => p.evaluate(() => { const b = document.getElementById('rolled'), s = document.getElementById('subtitle').getBoundingClientRect(), r = b.getBoundingClientRect(); return { old: [...b.querySelectorAll('.old')].map(e => e.textContent), text: document.getElementById('subtitle').textContent, low: Math.round(r.bottom - s.bottom), next: !document.getElementById('next').disabled, choice: document.getElementById('speed').checkVisibility(), pressed: document.getElementById('speed').dataset.now }; });
   await Promise.all([
     async () => {                                                      // how long each sentence waits, at three speeds
       await Promise.all(['slow', 'normal', 'fast'].map(async pace => {
@@ -41,12 +41,12 @@ const NONE = 'We solve it in six steps, layer by layer.';
       await p.click('#fast'); await p.waitForFunction(() => !document.querySelector('#fast.on'), null, { timeout: 20000 }); ok(await at(p) >= i, '">>" works too'); await p.close();
     },
     async () => {                                                      // the voice off and on in the middle
-      const p = await open(true); await said(p, 1); await p.waitForTimeout(300); const a = await state(p); await p.click('#sound'); await p.waitForTimeout(200); const b = await state(p); ok(!a.next && !a.choice && b.next && b.choice && b.text === a.text, 'turned off in the middle: the same sentence, now Next and the choice are there');
-      const l = await said(p, 2); await p.waitForTimeout(200); await p.click('#sound'); await p.waitForTimeout(150); const c = await state(p), plays = await p.evaluate(() => window.said.length); ok(c.text === l[1][1] && !c.next && !c.choice && plays === 2, 'turned on in the middle: the same sentence, not the page from its start');
+      const p = await open(true); await said(p, 1); await p.waitForTimeout(300); const a = await state(p); await p.click('#sound'); await p.waitForTimeout(200); const b = await state(p); ok(!a.next && a.choice && b.next && b.choice && b.text === a.text, 'turned off in the middle: the same sentence, now Next is on; the speed is there before and after (#212)');
+      const l = await said(p, 2); await p.waitForTimeout(200); await p.click('#sound'); await p.waitForTimeout(150); const c = await state(p), plays = await p.evaluate(() => window.said.length); ok(c.text === l[1][1] && !c.next && c.choice && plays === 2, 'turned on in the middle: the same sentence, not the page from its start');
       const m = await said(p, 4), k = m.findIndex(x => x[1] === NONE); ok(k > 0, 'the sentence without a clip comes'); const g = await said(p, k + 2); ok(near(g[k + 1][0] - g[k][0], timeFor(NONE)) || g[k + 1][0] - g[k][0] > timeFor(NONE), `a sentence without a clip waits as without the voice: ${Math.round(g[k + 1][0] - g[k][0])} ms, ${timeFor(NONE)}`); await p.close();
     },
     async () => {                                                      // the choice is kept
-      const p = await open(false); await p.click('[data-pace=fast]'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(300); ok((await state(p)).pressed === 'fast', 'the choice is kept after a reload'); await p.close();
+      const p = await open(false); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(300); ok((await state(p)).pressed === 'fast', 'the choice is kept after a reload'); await p.close();
     },
   ].map(f => f().catch(e => ok(false, 'stopped: ' + e.message.split('\n')[0]))));
   // no other file has a time of its own

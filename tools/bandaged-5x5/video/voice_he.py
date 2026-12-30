@@ -4,6 +4,8 @@
     python3 voice_he.py VIDEO.mp4 HEBREW.srt OUT.mp4 --voice Umbriel [--part 5-5,9-10] [--small] [--turns SECONDS.txt] [--pause 0.3]
 
 --words FILE.py: that file's spoken([texts]) says what the voice gets (the 3x3: ../../beginner-3x3/video/spoken_he.py), in place of the one here.
+--one-take: each sentence is sent to Google once; one that must be faster is made faster here (ffmpeg, same pitch), not spoken again.
+  Its pauses are cut to 0.25 s, and it ends 0.3 s before the next subtitle where 1.2 times as fast is enough.
 OUT.m4a makes only the sound, as long as the video: for YouTube's Hebrew audio track.
 --small: a full video's sound in under 7 MB, which the Drive connection takes.
 
@@ -54,6 +56,7 @@ LATE = 1.0                    # a sentence may start this much late (s), when th
 LONG = []
 SENT = []                     # characters sent to Google: what is billed
 WORDS = None                  # --words
+ONE_TAKE = False              # --one-take
 LETTER = {"U": "יוּ", "D": "דִי", "F": "אֶף", "B": "בִּי", "L": "אֶל", "R": "אָר", "M": "אֶם", "E": "אִי", "S": "אֶס", "T": "טִי", "X": "אֶקס", "y": "וואי"}
 SHORTER = [(r"הבא: שלב \d, ", "הבא: "), (r" במדריך הכתוב יש את כל התמונות\.", ""),       # subtitles with too little time to say
            (r"^שלב 2, לאט\. הצלב הלבן גמור\.$", "שלב 2, לאט."),
@@ -129,9 +132,48 @@ def speak(text, voice, speed=1.0):
         return path, f.getnframes() / RATE
 
 
+def shorter(path, pause=0.25):
+    """The take without silence at its ends, and no pause longer than this."""
+    out = path[:-4] + f"-p{pause}.wav"
+    with wave.open(path) as f:
+        data = f.readframes(f.getnframes())
+    total = len(data) / 2 / RATE
+    log = subprocess.run([FFMPEG, "-i", path, "-af", "silencedetect=-40dB:d=0.1", "-f", "null", "-"], capture_output=True, text=True).stderr
+    starts = [max(0.0, float(x)) for x in re.findall(r"silence_start: (-?[\d.]+)", log)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)] + [total]
+    keep, at = [], 0.0
+    for a, b in zip(starts, ends):
+        first, last = a < 0.02, b > total - 0.02
+        room = 0.06 if first or last else pause
+        if b - a > room:
+            keep.append((at, a + (0 if first else room if last else room / 2)))
+            at = b - (0 if last else room if first else room / 2)
+    keep.append((at, total))
+    with wave.open(out, "wb") as f:
+        f.setparams((1, 2, RATE, 0, "NONE", ""))
+        for a, b in keep:
+            f.writeframes(data[2 * round(a * RATE):2 * round(b * RATE)])
+        return out, f.getnframes() / RATE
+
+
+def faster_here(path, speed):
+    out = path[:-4] + f"-x{speed:.3f}.wav"
+    if not os.path.exists(out):
+        subprocess.run([FFMPEG, "-y", "-v", "error", "-i", path, "-af", f"atempo={speed:.3f}", "-ar", str(RATE), "-ac", "1", "-c:a", "pcm_s16le", out], check=True)
+    with wave.open(out) as f:
+        return out, f.getnframes() / RATE
+
+
 def fitted(text, voice, room):
     speed = 1.0
     path, length = speak(text, voice)
+    if ONE_TAKE:
+        path, length = shorter(path)
+    if ONE_TAKE and length > room:
+        speed = length / room + 0.005
+        if speed > FASTEST:
+            LONG.append(f"too long ({length:.1f} s for {room:.1f} s), shorten it: {text}")
+        return *faster_here(path, min(speed, FASTEST)), min(speed, FASTEST)
     while length > room:
         speed = max(speed + 0.03, speed * length / room)
         if speed > FASTEST:
@@ -163,6 +205,7 @@ if __name__ == "__main__":
         sys.exit()
     video, srt, out = sys.argv[1:4]
     voice = sys.argv[sys.argv.index("--voice") + 1]
+    ONE_TAKE = "--one-take" in sys.argv
     if "--words" in sys.argv:
         WORDS = functools.cache(lambda t, f=runpy.run_path(sys.argv[sys.argv.index("--words") + 1])["spoken"]: f(list(t)))
     lines = list(cues(srt))
@@ -183,6 +226,9 @@ if __name__ == "__main__":
             until = lines[n][0] / 1000 + LATE if n < last else end
             words, turn = spoken(lines[n - 1][2]), next((t for t in TURNS if lines[n - 1][0] / 1000 < t < until), None)
             path, length, speed = fitted(words, voice, until - a - 0.15)
+            quiet = lines[n][0] / 1000 - 0.3 if n < last else end
+            if ONE_TAKE and a + length > quiet and speed < FAST_FOR_TURNS:
+                path, length, speed = fitted(words, voice, max(quiet - a, length * speed / FAST_FOR_TURNS))
             if turn and a + length > turn and speed < FAST_FOR_TURNS:       # said before the turns, if that is not too fast
                 path, length, speed = fitted(words, voice, max(turn - a, length * speed / FAST_FOR_TURNS))
             if turn and a + length > turn + 0.05:

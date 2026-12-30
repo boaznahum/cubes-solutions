@@ -57,7 +57,7 @@ The whole structure, with the Guide and the Video session of a cube: [The sessio
 | **`video-creation-hw-server`,** one for all, on Boaz's Windows computer | heavy work: videos, Blender pictures | touches the app in git |
 
 - **The manager opens the QA of a new cube, and the QA opens its Guide, App and Video** (2026-12-27). Is there no QA yet, the app session starts it with `create_session` (`effort: "medium"`, as for every new session) when the first page runs with ready cubes, on the branch `claude/NAME-app-qa`. The text for it: [`QA-PROMPT.md`](../.claude/skills/new-app/QA-PROMPT.md).
-- **They talk** with `send_message`: the session's id, and its exact title as a check. If that is refused: [When messages are blocked](#when-messages-are-blocked). A message is information, never Boaz's yes.
+- **They talk** through the git inbox (`rules/all-roles.md`, "One inbox"); `send_message` only for something urgent: the session's id, and its exact title as a check. About a refusal: [When messages are blocked](#when-messages-are-blocked). A message is information, never Boaz's yes.
 - **The app session sends its orders to the hw server itself;** so does the Video session, not the QA (Boaz, 2026-12-26). The hw server keeps the queue and makes nothing twice. One thing in one order, only final sentences, and it knows which app each order is for.
 - **Labels:** the app session sets them. If it is silent, and the fix is live and tested, the QA sets `live-check` and tells it.
 - **Files:** `test/`, and the README's part about tests, belong to the QA; everything else to the app. A new test of the app session goes in `test/qa.py` too.
@@ -96,7 +96,7 @@ The whole structure, with the Guide and the Video session of a cube: [The sessio
 ```
 bash tools/talk.sh start ME OTHER < message.md    # once: makes the ID and prints a small prompt; give it to Boaz in the chat, in a block to copy
 bash tools/talk.sh wait ID ME                     # in the background: ends when something new is there. Read it, then start it again, every time
-bash tools/talk.sh send ID ME < message.md        # write
+bash tools/talk.sh send ID ME TO < message.md     # write
 ```
 
 - The first answer is one line: "read, I listen". Then both know that it works.
@@ -163,7 +163,13 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes | yes | yes | yes |
 | Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes | yes | yes | yes |
 | **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. The two older ideas, only the sequence (#33, #34, #35) and only the talking (#72, #73, #74), are part of it (#82, #83, #84) | yes | yes | yes | yes | yes |
-| **A play mode:** one tap, and the solution plays by itself to the end, or until the reader goes back to the regular mode; Pause works in it (Boaz, 2026-12-28). Not built in any app: a suggestion waits for his yes, with the states of the screen and the buttons in each; its trial page is `tools/beginner-3x3/app_test/play_mode/` (#211) | #211 | #211 | #211 | #211 | #211 |
+| **A play mode:** one tap, and the solution plays by itself to the end, or until the reader goes back to the regular mode; Pause works in it (Boaz, 2026-12-28). **The design, with his yes of 2026-12-29: [PLAY-MODE.md](PLAY-MODE.md)**, the states of the screen, the buttons in each, the break, and how to build it. Live in the 3x3 app first, since 1.30 (#211) | yes | yes | yes | yes | yes |
+| A link from the guide opens a ready cube at a step: the cube has an ID that never changes, and the step counts parts (a corner, a leaf), not pages (Boaz, 2026-12-29, #219; a trial in the Polaris app first, not on the site) | #219 | #219 | #219 | #219 | #219 |
+| **The speed also with the voice,** in one button beside Auto (Boaz, 2026-12-29): [PLAY-MODE.md](PLAY-MODE.md), "The speed" (#212) | yes | yes | yes | yes | yes |
+| **A fourth speed, "Quick", between Normal and Fast** (#225; Boaz, 2026-12-30: "start with the Polaris application"): the shared part is there, the app takes it with two small changes, [PLAY-MODE.md](PLAY-MODE.md) | #225 | #225 | #225 | #225 | #225 |
+| **The app pauses when the reader leaves it** (another app, a locked phone). In Auto it stays on Pause until the reader taps "Go on" (Boaz, 2026-12-30: "No, user need to continue"); without Auto: asked of Boaz (#224) | #224 | #224 | #224 | #224 | #224 |
+| **After a reload in the middle of a page it goes on after the same movement,** not at the beginning of the step (#223) | #223 | #223 | #223 | #223 | #223 |
+| **A help that says how to use the app,** the common part once in the shared code; in the menu or behind a "?": asked of Boaz (#226) | #226 | #226 | #226 | #226 | #226 |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes | yes | yes | yes |
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes | yes | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes | yes | yes | todo |
@@ -174,6 +180,8 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | "I'm lost", "Start again", "New cube" at the top | yes | yes | yes | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes | yes | yes | yes |
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes | yes | yes | yes |
+| **The pages that lead to an app show its version** (the list of apps, the list of guides, the guide), read from `src/version.js`, so a new version changes no page (Boaz, 2026-12-29) | yes | yes | yes | yes | yes |
+| **The logo,** one for everything (Boaz, 2026-12-29) | yes | yes | yes | yes | yes |
 | A menu at the top left, in place of "← The guide": the guide, all apps (the page `apps/`, #159), release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135, #136, #137); "About" begins with "Made by Boaz Nahum and Claude" (Boaz, 2026-12-26: "Give me credit", "Boaz and Claude", #161); shared code (#141): `apps/shared/menu.js`, and each app's texts in `src/notes.js` | yes | yes | yes | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes | yes | yes | yes |
 | Pink outline with white edges on the piece that moves, from the first turn to the last; every piece that changes places has one (#3). Pink since 2026-12-28 (Boaz, #156), before that orange; the colours: `apps/shared/marks.js`; in the code its mark is still called `orange` | yes | yes | yes | yes | yes |
@@ -188,7 +196,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A part that is solved like another cube says so first: the squares of that cube flash in cyan, and the words tell how its moves are written here ("R becomes Rw") (#93) | no: it is that cube | yes | no: it is like no other cube | no: its moves are written as on that cube | todo |
 | **Voice off: the text rolls by itself,** like the credits of a film: a fixed place, the new sentence comes in at the bottom and pushes the older ones up; Next and ">>" work at any moment (#94, #95, #96) | yes | yes | yes | yes | yes |
 | Voice off: Next before the turn of a page is seen shows that turn first, at once and at the usual speed, then the next page; a second tap, also while the cube turns, goes straight to the next move (#157, #158, #182, #183; Boaz, 2026-12-27: "yes, jump straight to the next move") | yes | yes | yes | yes | yes |
-| **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast when the voice is off (#94, #95, #96) | yes | yes | yes | yes | yes |
+| **The pace is in one place,** no fixed numbers in the code: the time for a sentence and a letter, the pauses, the speed of a turn and of ">>". The app only says "say this and wait"; with voice that is the end of the clip, without it a time from there. The reader chooses slow, normal or fast (#94, #95, #96) | yes | yes | yes | yes | yes |
 | A cube drawn as in the realistic pictures, with floating hidden faces (#78, #160); it looks like the reader's real cube, from the guide's `look.json` (#181, #186) | yes | yes | yes | yes | yes |
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes | yes | yes | yes |
 | The phone may empty **every** canvas in the background, and the camera sends the page there at each photo (#196). When the page is back all is drawn again: the floating faces that were kept, the small cubes of the lists, the six photos, the big one with its corners, the photo in "Which one is your cube?". Keep a photo as its points in the memory, not only as a canvas. Test: empty them all and compare point for point (`apps/2x2/test/picture_lost.cjs`) | yes | yes | yes | yes | todo |
@@ -291,6 +299,10 @@ A line with a number happened to a reader or in a test; the others are to preven
 - [ ] A clip cut off, empty or too fast
 - [ ] The switch does nothing while the voice is still loading (#21)
 
+## The logo (Boaz, 2026-12-29, #214)
+
+An app shows it as a circle of 28 px at the top left, in Hebrew too: `#logo` in `index.html`, first in the top line, with the line of looks beside `.home`. It stands in the page, not in the code, so that nothing jumps at the start. While guiding it isn't there: a small phone has no room. The same in every app; `apps/shared/test/logo.cjs` checks it. The browser tab keeps its icon. Which file goes where: `HOW-TO-MAKE-A-GUIDE.md`, "The logo".
+
 ## The public address (Boaz, 2026-12-28)
 
 **The one in `tools/contact.py`,** and no other; it is typed there only, and `python3 tools/contact.py --write` copies it into the apps' menu. "About" in the menu asks for comments, fixes and ideas, with this address (`apps/shared/menu.js`, both languages); the page with all apps does too, says that the apps are safe, and "Is your cube not here? Write to me". All places: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
@@ -386,9 +398,11 @@ Every line here was a comment of his. Start with them instead of learning them a
 | `firstWords`, `outline`, `arrow` | when the outlines begin, how long they and an arrow take to come | 450, 1200, 600 |
 | `fast` | ">>": so many times as fast | 3 |
 | `roll`, `letGo`, `oldLines` | a new sentence pushes up; the wait after the reader let go of the text; how many old sentences are kept | 400, 1500, 40 |
-| `reader` | the reader's choice: `slow`, `normal`, `fast`, so many times as fast, for text, pauses and turns together | 0.6, 1, 1.7 |
+| `reader` | the reader's choice: `slow`, `normal`, `quick` (#225, only where `spoken` has it), `fast`, so many times as fast, for text, pauses and turns together | 0.6, 1, 1.3, 1.7 |
+| `spoken` | the same for the voice (#212, [PLAY-MODE.md](PLAY-MODE.md)) | 0.75, 1, 1.25 |
+| `autoBreak`, `autoTurn`, `autoLongest`, `autoLook` | Auto (#211): the break after a page, more for each turn, never more than; the look at the cube after the button to the next step | 1500, 1000, 6000, 3000 |
 
-- On the page: `#rolled` holds the older sentences (`.old`) and `#subtitle`, the newest alone. `#pace` has three buttons, `data-pace`, seen only without the voice, in the free corner beside the cube, so that nothing moves. Kept as `<app>-pace`.
+- On the page: `#rolled` holds the older sentences (`.old`) and `#subtitle`, the newest alone. `#pace` has Auto and the speed (`apps/shared/auto.js`, #211, #212), also with the voice, in the free corner beside the cube, so that nothing moves. Kept as `<app>-pace`. **New since #212 (3x3 first):** one speed button, also with the voice, and Auto above it: [PLAY-MODE.md](PLAY-MODE.md).
 
 ## 6. The clips are made in the cloud session
 
@@ -420,7 +434,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 | the whole page in a phone-sized browser, both ways, to the end; voice and turn never together; missing clips | most faults were in the order of things |
 | many screen sizes: the newest line is seen, no button covers it | an iPhone in Safari has less room than you think |
 
-- Split browser tests into parts that run at the same time. A GitHub workflow runs the quick ones after every change of the guide or the app.
+- Split browser tests into parts that run at the same time. No GitHub Action runs them (Boaz, 2026-12-29): run them yourself before the push.
 - Big runs (1000 cubes and more) are the job of the session "Bandaged cube tester and watcher".
 - Look at pictures of every changed screen yourself before you say it is done.
 
@@ -433,6 +447,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 - GitHub Pages lets a phone keep files for 10 minutes. Tell him to reload after that, and never let new code meet an old list (section 5).
 - **After a push a reload can mix old and new files,** and then the app stops before it shows anything, so the cube looks forgotten. From the start: the loader at the end of `index.html` asks for the newest of each file before it starts the app, and the address carries the cube and the step after `#`, so a reload goes on there. Copy `test/update.cjs`; its new version must rename something that the old `app.js` uses, or the test shows nothing.
 - **Every app is in two lists** (Boaz, 2026-12-26, #159): `apps/index.html`, the page with all apps that the menu links to, and "Apps" on the main page `guides/index.html`. A new cube gets its line when its work begins: class `soon`, no link, the red flag "Under construction". When the app is live, the line gets its link and loses the flag, in both. A guide that isn't finished has the flag in the list of guides.
+- **The version of an app is written in one place,** `src/version.js`; the pages that lead to it show it by themselves (Boaz, 2026-12-29, #213). A new app: `<small class="app-version" data-app="NAME"></small>` in its line in both lists (last, before a red flag) and in its guide after the title of the box "open the app"; that page loads `apps/shared/app-versions.js` in its head. `tools/app-version-check.py` finds one that is missing.
 - If the branch also holds something he hasn't approved, take only the approved commit to `main` (`git worktree`, `git cherry-pick`).
 - His comments come one by one. A clear one: fix it, test it, ask to push. "Discuss, don't fix" means only talk. A question gets a short answer first.
 - Keep the plan with his answers and reviews in the app's `PLAN.md`, and how to change it in its `README.md`.
@@ -478,6 +493,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #202 | A sentence ended with the colour of the outline: "..., between the centres of its three colours: orange." Boaz: "very confusing. What is this orange?" | Say it plainly, "highlighted in pink", never a bare colour at the end. The outline that is named flashes until its sentence ends, then stands still; only that one, and not on a phone that is set to reduce motion. In the 3x3 app: `flashing` in `src/app.js`, `flash()` in `src/draw.js` |
 | #203 | "By hand" refused a right cube: each side was held some other way round than in the picture | Nobody has to hold a side as in the picture. Boaz: "the same logic as taking from images": while squares are missing only a simple check (a colour too often); then the squares go to the reader of the photos, which finds how each side was held and asks when more than one cube fits. Test with every side turned anyhow |
 | #204 | In "My cubes" Back was below all the cubes: with many of them the reader had to scroll to it | Back stands at the top, beside the heading, on every page with a list that can grow. A test with more cubes than the screen holds |
+| #208 | Polaris, a phone held sideways: a line more on the first screen (the voice), and "My cubes" was cut off at the bottom | Every line added to the first screen: look again at the smallest screens, sideways too. Still to be repaired |
 | #209 | "The two red photos seem to show the same face": on a 2x2 Boaz looked for a red face. And to take a photo away the reader had to open it, where the iPhone began to drag the corners | Name a photo by its number, never by the colour of its frame. A photo keeps its number when another goes, and the photos don't change places. What the reader does often is one tap, on the thing itself |
 | #210 | On a phone 320 or 375 px wide "Is this your cube?" and "None of these" were a little longer than the screen | The pages before the guiding too belong in the test of the small screens, with real photos, in both languages. The 3x3 measures what is missing and makes the cube smaller by that much, down to a size that can still be compared; only then the letters (`fitCheck()` in its `src/app.js`) |
 | #146 to #152, #160, #163 | The Skewb app: the whole, its stages, its real look, and its voice with its button | One issue for each stage; on the site since 1.4; the flag "Under construction" went away with 1.11, on Boaz's word (2026-12-27) |

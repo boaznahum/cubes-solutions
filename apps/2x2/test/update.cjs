@@ -1,6 +1,7 @@
 // After a new version is pushed: GitHub Pages lets a browser keep each file for 10 minutes, so a reload can mix old and new files. Does the page still start, with the cube?
-//   NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]       COMMIT: the version of before (if left out: the last one with another app in it)
-const { chromium, devices } = require('playwright'), { execFileSync } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), root = path.join(__dirname, '../../..'), before = process.argv[2] || execFileSync('git', ['-C', root, 'log', '-2', '--format=%H', '--', 'apps/2x2/src/app.js']).toString().trim().split('\n').pop();
+//   NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]       COMMIT: the version of before (if left out: the last one that was on the site with another src/app.js than this checkout's)
+const { chromium, devices } = require('playwright'), { execFileSync } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), root = path.join(__dirname, '../../..'), before = process.argv[2] || require('../../shared/test/_was_live.cjs')('2x2');
+console.log(`the version of before: ${before.slice(0, 8)}`);
 const old = fs.mkdtempSync(path.join(os.tmpdir(), 'before-')); execFileSync('sh', ['-c', `git -C "$1" archive "$2" apps/2x2 apps/shared guides/2x2 guides/assets | tar x -C "$3"`, 'sh', root, before, old]);
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json' }; let from = old, bad = 0;
 const server = http.createServer((q, r) => {

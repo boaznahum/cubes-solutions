@@ -37,6 +37,7 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `python3 test/qa.py [live] [--done]` | **everything at once,** about 80 seconds; `live` when the app is on the site |
 | `node test/comments.cjs [live] [issues] [148]` | one test for each issue, in a browser: FIXED or OPEN. Needs `NODE_PATH=$(npm root -g)`, as all `.cjs` |
 | `node test/features.cjs [live] [WORD]` | the features of the common list that no other test looks at: My Skewbs, the way changed anywhere, small phones, `>>`, the pace, outlines |
+| `node ../shared/test/_auto.cjs skewb [OUTDIR or -] [live]` (`ONLY='the end'`: the parts with these words) | Auto and the speed, also with the voice (#211, #212, [../PLAY-MODE.md](../PLAY-MODE.md)): every state and button, the break, whole solutions with one tap, all screens, Hebrew |
 | `node test/update.cjs`, `node test/early.cjs` | an update while the page is open; a tap before the app is ready, on a slow connection |
 | `node test/live.cjs [here]` | four screens, 240 quick taps, a reload |
 | `python3 ../../tools/skewb/marks.py --check`, `node test/page.mjs`, `node test/links.mjs` | the marks, the guide's words, the links into the guide |

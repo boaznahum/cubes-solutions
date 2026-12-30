@@ -6,29 +6,47 @@
 - It fails (no network, a conflict, unsaved work): say so and fix it first. Don't work from an old copy.
 - A memory, a saved note or an earlier message says otherwise than the files on `main`: the files win.
 
+**Times for Boaz are Israel time** (Boaz, 2026-12-30: "give me times in Israel time, not UTC"). Every session: in the chat, the queue, the pages, a notification, a comment on an issue. Say the time only, no "UTC": `TZ=Asia/Jerusalem date "+%d %B, %H:%M"`. What tools and records give in UTC: turn it into Israel time before you tell him.
+
 **The page "Cube sessions": each QA writes its team's rows itself** (Boaz, 2026-12-28: "let the QA sessions update the page")
 
 - When a session of your cube starts, finishes something or is blocked by another session, you (the QA) run `python3 tools/manager/row.py STATE "TEXT" --session ID` (your own row: without `--session`) and pass what it prints as `ops` to one `db_write` on the artifact "Cube sessions" (its slug: `list_artifacts`, query "Cube sessions"). Don't publish the page.
 - **No message to the manager for the page.** Write to the manager (background queue, below) only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
 - "Blocked by you", "archived", "closed", a new session and the queue stay with the manager.
 
+**One inbox for all sessions** (Boaz, 2026-12-29: "a generic protocol between all sessions"). It replaces "`send_message`; refused: the inbox" everywhere.
+
+1. **Every message goes through the git inbox:** `bash tools/talk.sh send ID ME TO < message.md`. `TO` is the name in the talk (`qa`, `app`, `guide`, `video`): only that one is woken. Without `TO`, all of the talk.
+2. It prints the message's number, `message ID:ME:N`. A reply names the number it answers. A number you have handled already: nothing to do.
+3. **Listen always,** in the background: `bash tools/role.sh listen`. It ends with a message, or after 55 minutes (the cache lasts an hour, so that wake is cheap). Woken: **first start it again, then handle what came.**
+4. **`send_message` only for something urgent** (a shut-down, with `priority: "now"`, because it interrupts a running turn). First write to the inbox, then send one line: `inbox: message ID:ME:N`. Refused: nothing more to do, the inbox delivers.
+5. No step for 75 minutes: the listener is gone. `bash tools/role.sh silent` names such sessions; the QA looks at its team, the manager at all.
+6. The manager is not part of this: it has its background queue, below.
+
 **Nobody messages the manager: write in its background queue** (Boaz, 2026-12-28: the manager wakes at most once in T minutes)
 
 - In place of `send_message` to the manager, for everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
 - The manager reads it at its next wake, at most T minutes after its last one (`tools/manager/period`, on `main`; Boaz changes it). Boaz typing in the manager's chat wakes it at once.
 - **Handle at once** (Boaz, 2026-12-28): `bash tools/manager/wake.sh add YOUR-ROLE --now < message.md` wakes the manager within a minute. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent; all else waits for the period.
-- Never `send_message` to the manager, also not for something urgent (that is `--now`). Only the SessionsWatcher's restart message goes to it directly. A hook refuses it (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
+- **Boaz typed it in your chat: tell the manager at once, yourself** (Boaz, 2026-12-29), Guide, App and Video too, not through the QA: `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`. It wakes the manager within a minute.
+  - When: the manager has something to do or to know because of it: "tell the manager", work for another cube or session, a "good" or a decision, a changed order. Not for work that is only yours.
+  - What: his words exactly, in quotes, then one line: what you do, and what the manager should do. A worker also tells its QA in the inbox.
+  - Only for words he typed to you. Your own news about it later ("done", "live") goes without `--boaz`.
+- Never `send_message` to the manager, also not for something urgent (that is `--now`). The SessionsWatcher too: its clear request goes to the background queue. A hook refuses it (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
 
-**The 2-hour restarts are off** (2026-12-28: they broke the tree, skill `sessions-watcher`, "A round"). **The SessionsWatcher restarts the manager and the QAs every two hours** (Boaz, 2026-12-28; it takes the place of asking for `/clear`)
+## A clear request (Boaz, 2026-12-29: no restarts any more; a session gets ready and Boaz types `/clear`)
 
-- A session of its own, "SessionsWatcher" (role `sessions-watcher`, Sonnet, medium; skill `sessions-watcher`). A script looks every half hour; the session wakes only when somebody is due.
-- Its message "you are restarted now" is top priority: keep everything, `role.sh down`, stop. It archives you and starts a new session in your role.
-- It never ends a session that isn't ready, waits for a permission, or where Boaz typed in the last 15 minutes.
+- A talk message "Clear request for ROLE" (the manager gets it in its background queue): finish or note the step you are in, commit, then `bash tools/role.sh clear-ready < memory.md` and stop. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
+- `clear-ready` saves and tells the manager. The manager puts its line under "Clear requests" in `QUESTIONS.md`; Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. The line goes out when the queue says "CLEARED".
+- **When to clear** (Boaz, 2026-12-30; it replaces the 120 minutes): by the context, of 400,000 tokens. The SessionsWatcher asks any session, not `hw`:
+  - at 60% (240,000): get ready at your next natural break, the task done and all committed;
+  - at 75% (300,000): get ready now, also in the middle of a task, and note where you are.
+  Compaction, by itself at about 367,000, is only the safety net. Boaz may ask it for any session.
 - **The page "Cube sessions" is made by the SessionsWatcher,** not by the manager. The manager may edit `TODO`, `DO` and `VIDEOS` in `sessions_page.py` and push; it doesn't publish.
 
 **Model and effort** (replaces "the manager should be high")
 
-1. Manager and QA: Sonnet, effort medium. Guide, App, Video and infra: Opus, effort medium.
+1. Manager and QA: Sonnet, effort medium. Guide, App, Video and infra: Opus, effort medium. Auditor: what Boaz chose for that start; ask him each time, before it is opened (2026-12-30).
 2. Every session checks itself when it takes its role, and again after a `/clear`: `get_session` without an id, `session_context.model` and `session_context.effort_level`.
 3. One of them wrong: no other work. Tell Boaz in one line which `/model` and `/effort` to type, and wait.
 4. Whoever opens a session with `create_session` passes `model` ("sonnet" or "opus") and `effort: "medium"`. A session found on another one: the manager calls Boaz (Boaz, 2026-12-28: "I want to get alert"; `tools/manager/watch.sh`).

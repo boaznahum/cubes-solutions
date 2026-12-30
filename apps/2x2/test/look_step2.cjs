@@ -4,7 +4,7 @@ const { devices } = require('playwright'), path = require('path'), { open, ready
   const site = await open(''); let count = 0;
   const pages = await Promise.all([2, 3, 4, 5].filter(n => !only || n === +only).map(async n => {
     const p = await site.page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }), text = id => p.evaluate(i => document.getElementById(i).textContent.trim(), id); if (he) await p.click('#lang');
-    await ready(p, n); await p.click('#sound'); await p.click('[data-pace=normal]'); await p.click(`[data-way=${way}]`);
+    await ready(p, n); await p.click('#sound'); await p.click(`[data-way=${way}]`);
     for (let i = 0, k = 0; i < 90; i++) {
       const where = await text('where'), step = +(/\d/.exec(where) || [0])[0]; if (step > 2) break;
       if (step === 2) { await p.waitForTimeout(1800); await p.screenshot({ path: path.join(out, `${way}-${n}-${String(++k).padStart(2, '0')}.png`) }); count++; }

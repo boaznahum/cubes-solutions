@@ -29,16 +29,16 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
     "3x3": [
-        ("work", "Started again. All 3x3 tasks are to be finished.", "session_01YRgLpaRTVnYXaxeZYJJTSN"),
-        ("work", "Started again, finishing the 3x3 tasks.", "session_01YRgLpakjsH54qFHYiQzAkR"),
-        ("work", "Started again, finishing the 3x3 tasks.", "session_01YRgLpZtB4rHHy4MhQmRa1z"),
-        ("work", "Started again, finishing the 3x3 tasks.", "session_01YRgLpcSxqqT53kBRfWFyoS"),
+        ("wait", "The tap on the logo is live in the 3x3 guide and cheat sheets. Waits for your review.", "session_01YRgLpaRTVnYXaxeZYJJTSN"),
+        ("wait", "Done, all on main.", "session_01YRgLpakjsH54qFHYiQzAkR"),
+        ("wait", "Auto (the play mode) is live.", "session_01YRgLpZtB4rHHy4MhQmRa1z"),
+        ("wait", "The finished videos can be uploaded from For YouTube. New ones get the logo.", "session_01YRgLpcSxqqT53kBRfWFyoS"),
     ],
     "2x2": [
-        ("archived", "Shut down. Nothing lost.", "session_01YRgLpccd1qN4YQWuea39Sm"),
-        ("archived", "Shut down. Nothing lost.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
-        ("archived", "Shut down. Nothing lost.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
-        ("archived", "Shut down. Nothing lost.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
+        ("wait", "You approved the logo in videos; only new videos get it.", "session_01YRgLpYL41LUCwm6tWg2kxS"),
+        ("archived", "Shut down. Nothing left off main.", "session_01YRgLpa9RLeJRpWogfQu63H"),
+        ("archived", "Shut down. App 1.25 is on main.", "session_01YRgLpYtNSNvyXTKt8f8o77"),
+        ("archived", "Shut down. The sample with the logo is made.", "session_01YRgLpb599fu6dsJbY1e8KT"),
     ],
     "Skewb": [
         ('archived', 'Shut down on your word. App 1.18 is live.', 'session_01YRgLpZB6mTfj5tTBQ2bAdR'),
@@ -67,17 +67,26 @@ ROWS = {
 }
 
 OTHERS = [
-    ('Manager', 'work', 'This is me. Brings your answers to the sessions, and their news to you.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
-    ('SessionsWatcher', 'work', 'Restarts the manager and the QAs every two hours, and makes this page.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ("Home computer", "wait", "Hebrew voice tracks for the five 2x2 videos are in Drive.", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ('Manager', 'work', 'The manager. Restarted on a clear context. Write "next" in its chat for your queue.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
+    ('SessionsWatcher', 'wait', 'Makes this page. The two-hour restarts are off.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
+    ("Home computer", "wait", "Listening, its queue is empty. Done today: the logos in Drive (#214) and the Polaris cleanup (#120).", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
-    ("Shared code", "work", "Finishing #207, the hung voice clip.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
-    ("Temporary session", "wait", "The new public address is live on the pages.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
+    ("Shared code", "wait", "Nothing in work: Auto and the speed are live in all five apps.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
+    ("Logo design", "wait", "The logo is on main; the shared code took it over.", "session_01YRgLpaikJQ89hTT9hrQvpy"),
+    ("Google Photos", "wait", "No Google Photos connector was found.", "session_01YRgLpYme8ednsZw5xwpSL8"),
+    ("Cache question", "archived", "Explained the cache in a file for you.", "session_01YRgLpbPRUkxCvQMaz6io7w"),
+    ("Usage report", "wait", "Made your usage report again.", "session_01YRgLpcXzT3zpL81sp6bzAr"),
+    ("Temporary session", "archived", "Shut down. The new public address is live.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ("2x2 video", "29 December, 16:18.", "session_01YRgLpa4XATNxBpGPkfXERd"),
+    ("2x2 guide", "29 December.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
+    ("2x2 video", "29 December.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
+    ("2x2 QA", "29 December.", "session_01YRgLpccd1qN4YQWuea39Sm"),
+    ("2x2 app", "29 December.", "session_01YRgLpbHZ1jxwqB1oN2cpSk"),
     ("3x3 QA", "28 December.", "session_01YRgLpaLZ5JY2vf36JYYwTV"),
     ("3x3 guide", "28 December.", "session_01YRgLpZtKzSRJWMhC5i5J6i"),
     ("3x3 app", "28 December.", "session_01YRgLpazTrc6Bsb23fp3KLm"),
@@ -203,6 +212,7 @@ for sid, (who, question) in ASKS.items():
 # A link is https://... when it is public, else its name in links.json
 PARTS = ("The full video", "1 The story", "2 White cross", "3 White corners", "4 Second layer", "5 Yellow cross", "6 Yellow corners in place", "7 Turn the yellow corners")
 VIDEOS = [
+    ("For YouTube", [("The new videos", [("2x2 folder", "2x2 YouTube folder"), ("3x3 folder", "3x3 YouTube folder")])]),
     ("3x3", [("English, with your GAN", [(t, f"3x3 GAN {n}") for n, t in enumerate(PARTS)]),
              ("Old cube, Hebrew voice, to be corrected", [(t, f"3x3 Hebrew {n}") for n, t in enumerate(PARTS)])]),
     ("2x2", [("English", [(t, f"2x2 English {n}") for n, t in enumerate(("1 The story", "2 First layer", "3 Yellow corners in place", "4 Turn the yellow corners"), 1)])]),
@@ -211,7 +221,9 @@ VIDEOS = [
 ]
 
 TODO = [
+    ("Review and publish the new videos", "2x2: five videos with the Hebrew voice. 3x3: eight videos in English. The folders are under All videos.", ""),
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
+    ("Try Auto in the apps", "The new switch that plays the solution by itself, and the speed button.", SITE + "apps/"),
     ("Review the apps", "New versions of all five apps are live.", SITE + "apps/"),
     ("Your queue", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpchH4D31L1PUdXnt6Z"),
 ]
@@ -225,8 +237,12 @@ MODEL |= {sid: "Opus 5.6" for sid in ("session_01YRgLpbnEgqFh9Bd6pHyEnE", "sessi
 MODEL["session_01YRgLpcNrnYz4zqYj4cdmkz"] = "Opus 5.6"                                # read on 2026-12-28, 20:03 UTC
 EFFORT = {sid: "medium" for sid in MODEL}                  # the home computer said it itself, in its talk, 05:35 UTC
 
+MODEL["session_01YRgLpcXzT3zpL81sp6bzAr"] = "Sonnet 5.6"                                 # read on 2026-12-29, 05:35 UTC
+MODEL["session_01YRgLpbPRUkxCvQMaz6io7w"] = "Sonnet 5.6"                                 # read on 2026-12-29, 07:42 UTC
+MODEL["session_01YRgLpaikJQ89hTT9hrQvpy"] = "Fable 5.2"                                  # read on 2026-12-29, 16:13 UTC
+MODEL["session_01YRgLpYme8ednsZw5xwpSL8"] = "Sonnet 5.6"                                 # read on 2026-12-29, 16:13 UTC
 READ = "07:26"                                            # when MODEL and EFFORT were read, Boaz's time
-READ_AT = {"session_01YRgLpcNrnYz4zqYj4cdmkz": "22:03", "session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
+READ_AT = {"session_01YRgLpaikJQ89hTT9hrQvpy": "18:13", "session_01YRgLpYme8ednsZw5xwpSL8": "18:13", "session_01YRgLpbPRUkxCvQMaz6io7w": "09:42", "session_01YRgLpcNrnYz4zqYj4cdmkz": "22:03", "session_01YRgLpcXzT3zpL81sp6bzAr": "07:35", "session_01YRgLpYm78de65kZ4M4DSwV": "07:35"}
 
 def levels():
     """session id: the level it wrote itself"""

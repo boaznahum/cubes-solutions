@@ -16,7 +16,8 @@ GUIDE = os.path.join(ROOT, "guides", "beginner-3x3")
 LIVE = "https://boaznahum.github.io/cubes-solutions/guides/"
 out = os.path.abspath(sys.argv[1])
 os.makedirs(os.path.join(out, "assets"), exist_ok=True)
-for a in ("style.css", "zoom.js"):
+os.makedirs(os.path.join(out, "assets", "logo"), exist_ok=True)
+for a in ("style.css", "zoom.js", "logo.js", "logo/logo-round-96.png", "logo/logo-round-big.webp"):
     shutil.copy(os.path.join(ROOT, "guides", "assets", a), os.path.join(out, "assets", a))
 for page in ("index.html", "cheat-sheet.html"):
     s = open(os.path.join(GUIDE, page)).read()

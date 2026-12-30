@@ -18,6 +18,7 @@ def section(title):
 one = lambda head: len(re.findall(r"^\*\*\[", section(head), re.M))
 kind = lambda k: len(re.findall(rf"^\d+[a-z]?\. \*{k}\.\*", s, re.M))
 counts = [(one("Blocks others"), "blocks others", "block others"), (one("Pending"), "pending", "pending"),
+          (len(re.findall(r"^- ", section("Clear requests"), re.M)), "clear request", "clear requests"),
           (kind("Answer"), "answer", "answers"), (kind("Notification"), "notification", "notifications"),
           (kind("Question"), "question", "questions"), (kind("Task"), "task", "tasks"),
           (len(re.findall(r"^- ", section("Long-term tasks"), re.M)), "long-term", "long-term")]

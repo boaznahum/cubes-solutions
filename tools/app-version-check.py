@@ -2,6 +2,7 @@
 Compares the files here with origin/main (run `git fetch origin main` first). Tests, build scripts and documents don't count.
 The newest line of src/notes.js, the release notes in the menu, is for this version (#135).
 A file of apps/shared counts for every app that uses it, also through another shared file (#140).
+A page that leads to an app has a place for its version (#213): both lists, and the box of a guide at the top.
     python3 tools/app-version-check.py"""
 import re, subprocess, sys
 from pathlib import Path
@@ -34,4 +35,16 @@ for file in sorted(ROOT.glob('apps/*/src/version.js')):
     elif (notes := file.parent / 'notes.js').exists() and (line := re.search(r"^ *\['([\d.]+)'", notes.read_text(encoding='utf-8'), re.M).group(1)) != show:
         wrong += 1; print(f'WRONG: {app} is {show}, but the newest line of its release notes, src/notes.js, is for {line}')
     else: print(f'ok: {app} {show}' + ('' if changed else ', nothing changed'))
+apps, pages = {f.parent.parent.name for f in ROOT.glob('apps/*/src/version.js')}, 0
+for page in [ROOT / 'apps/index.html', ROOT / 'guides/index.html', *sorted(ROOT.glob('guides/*/index.html'))]:
+    name = page.relative_to(ROOT).as_posix()
+    text = re.sub(r'<!--.*?-->', '', page.read_text(encoding='utf-8'), flags=re.S)
+    places, box = re.findall(r'class="app-version" data-app="([^"]*)"', text), re.search(r'<ul class="menu" id="apps">.*?</ul>|<p id="app" .*?</p>', text, re.S)
+    links, pages = re.findall(r'<a href="(?:[./]*/apps/)?([\w-]+)/">', box.group()) if box else [], pages + bool(places)
+    for n in links:
+        if n not in places: wrong += 1; print(f'WRONG: {name} leads to the app {n} and has no place for its version: <small class="app-version" data-app="{n}"></small>')
+    for n in places:
+        if n not in apps: wrong += 1; print(f'WRONG: {name} has a place for the version of {n}, and there is no such app')
+    if places and 'apps/shared/app-versions.js"' not in text: wrong += 1; print(f"WRONG: {name} has a place for a version, and doesn't load apps/shared/app-versions.js")
+print(f'{pages} pages show the version of an app')
 sys.exit(1 if wrong else 0)

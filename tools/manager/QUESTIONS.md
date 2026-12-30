@@ -6,6 +6,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Everything goes in the queue, until Boaz says "next q", no matter what** (Boaz, 2026-12-27, 14:29 UTC: "everything goes to queue from now, till i ask next q, no matter what"). Questions, answers and results of other sessions, "it is live", "it is broken", links, pictures: each one is an item here, and none is told by itself. It replaces the older rule that a notification goes before a question. When the program wants an answer and Boaz wrote nothing: "Nothing to do now." and the queue line, no news in it. What Boaz asks or orders in the chat is still answered at once, but only that.
 - **The order (Boaz, 2026-12-27, 14:45 UTC: "answers first priority, then notifications, then questions, above all the pending"):** the pending one, then answers, then notifications, then questions, then tasks. Among the questions: first what stops a session, then small ones, then what needs a picture or a review. News of the same thing becomes one item; what is no longer true goes out.
 - **A message to Boaz ends with one short line: only the kinds that aren't empty, in the order of the priority, in bold on its own line, nothing more: "🔴 **5 questions, 2 tasks**", "🔴 **1 pending, 1 answer, 4 questions**"; nothing at all: "🔴 **Queue empty**".** (Boaz, 2026-12-27, 15:23 UTC: "we have too many categories, there is no space on the line"; before: all five, also with 0, and the sum.) An answer is what Boaz asked for, from me or from another session; a notification is news, also with something to look at; a question needs an answer of Boaz; **a task is something that only Boaz can do** (Boaz, 2026-12-27: "add to q my pending task, seems it is a new category"), like taking photos. A task comes last, because Boaz does it at a time of their own; it stays until it is done. Every item below says which it is. No question in it, no open question again.
+- **"Clear requests"** (Boaz, 2026-12-29): a session is ready and waits for his `/clear`; one line each under that heading, with the link to its chat. Counted in the last line after "pending"; "next" gives it after the pending one. It is a task: it stays until the session says "CLEARED".
 - **"Blocks others" comes above "pending"** (Boaz, 2026-12-28: "make it blocks others, distinguish from other pending"). What stops the work of a session until Boaz answers stands under "Blocks others" and says whom ("Blocks: ..."). "Pending" waits for Boaz but stops nobody. The line: "🔴 **2 block others, 2 pending, 1 task**", counted by `queue_line.py`, never by hand. The map "Cube sessions" shows "Blocked by you" only for what is under "Blocks others".
 - **A question that was asked and has no answer yet is "pending"** (Boaz, 2026-12-27: "dont pop from queue", say that a question is pending). As long as one is pending, no other question is taken from the queue. The last line begins with it: "🔴 **1 pending, 1 notification, 2 questions**". The pending one stands below under "Pending", not in the numbered list.
 - **One numbered batch** (Boaz, 2026-12-28): the manager gives Boaz all questions of all cubes in one numbered list, Boaz answers them in one message, and each QA gets one message with its answers. It replaces "one question at a time" below; what is said there about "pending", "next" and tasks stays.
@@ -13,6 +14,8 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Long or simple?** (Boaz, 27 December, 22:40 UTC: "if tasks are long then call them long-term tasks simple tasks are tasks"): only a simple thing of a few minutes is a task; a try of several steps on a real puzzle is long-term.
 - **Long-term tasks are not popped from the queue** (Boaz, 2026-12-27: "it's a long-term task. I don't want to add it to the queue"). A *task* is something Boaz does in a few minutes. A *long-term task* takes longer or has no hurry (review a guide, listen to videos): it stands in its own list below and never comes with "next". **It is counted in the last line, after the tasks** (Boaz, 2026-12-28: "I need to see them just that I need explicitly ask to pop next"): "🔴 **3 tasks, 7 long-term**". Only "next long task" shows the first of them, "long tasks" the list; it stays until it is done.
 - **"Next a", "next n", "next q", "next t"** (Boaz, 2026-12-27: "next n"): the first answer, notification, question or task. "Next", "next item", "next item from queue": the first item of all, by the priority (pending, answers, notifications, questions, tasks), at once and alone: no question back which kind, no list, nothing before it (Boaz, 2026-12-27: "When I say next item from queue, just bring me the next item. According to the priority").
+- **"Next c"** (Boaz, 2026-12-29: "When I say next 2 c your show me from queue"): show the first line under "Clear requests" (its link, type `/clear`); "next 2 c": the first two. It stays until checked. **Boaz says "done":** run `bash tools/role.sh clear-check ID` for each one shown (also when its line went out already with "CLEARED"). YES: take the line out, say the clear time and the request time. NO or UNSURE: keep the line and say what was found. Never take Boaz's "done" alone.
+- **What is popped and what stays** (Boaz, 2026-12-29: "if only my eyes are needed then pop. If I need to answer or do a task then you don't pop and continue to nag me"). "Pop" is taking an item out of the queue, not a box on the screen. Only to be seen (answers, notifications): popped once shown. Needs an answer or a task (blocks others, pending, questions, tasks, long-term): stays, and I keep reminding Boaz until it is answered or done.
 - **"Next q" ("next", "ask me"):** give the first one alone, a question or news, with its picture or link, short, with its prefix. Answered: (#140, 28 December, about 20:30 UTC, Boaz: "wait, refresh": wait for the Polaris tests and green; to Cube infra.)
 Answered: take it out here, pass the answer on, say how many are left.
 - **Every new question goes in here, also one that comes with an answer Boaz asked for** (Boaz, 2026-12-27: "why the message above didn't enter the queue?"): the result and its question are one item. A new question goes in here, small ones on top; among those, what stops a session comes first.
@@ -20,28 +23,35 @@ Answered: take it out here, pass the answer on, say how many are left.
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
-1f. *Answer.* **[2x2 done for today]** (28 December, 20:56 UTC) App 1.19 and the guide's new parity text are live, the English films are in Drive: https://boaznahum.github.io/cubes-solutions/apps/2x2/ and https://boaznahum.github.io/cubes-solutions/guides/2x2/ #210 (small phones) is live in app 1.20 (21:14 UTC).
-1h. *Notification.* **[#140]** (28 December, 20:55 UTC) The shared drawing is live in all five apps. Next: #207, a voice clip that hangs.
-1g. *Notification.* **[Public address]** (28 December, 20:46 UTC) Live: the list of apps and each app's "About" have the new address (2x2 1.18, 3x3 1.25, Skewb 1.19, bandaged 2.23, Polaris 1.8): https://boaznahum.github.io/cubes-solutions/apps/ . Published YouTube descriptions are yours to change.
-1i. *Answer.* **[Google voice key]** (28 December, 21:04 UTC) Done: the new key is in the environment and on your computer, and English and Hebrew were tested. The key list in Google wasn't seen from a session.
-1j. *Notification.* **[2x2 Hebrew voice]** (2x2 QA, 28 December, 21:40 UTC) The voices are made, spoken on your own order before the price was told (the QA: probably free, at most about $1.50). They go to Drive "2x2/For YouTube".
-1k. *Notification.* **[3x3 decisions]** (3x3 QA, 28 December, 22:10 UTC) All 3x3 tasks are given out. Decided without you: the video session moves film parts 1-7 to "3x3/For YouTube" if its own check is good (nothing goes to YouTube); #195 stays for later; #134 untouched; for the Hebrew videos you get the list and the cost first.
-1l. *Notification.* **[#211, play mode]** (28 December) Opened: https://github.com/boaznahum/cubes-solutions/issues/211 . The 3x3 App designs it with a UX expert; nothing is built before your yes.
-1m. *Notification.* **[3x3 videos]** (3x3 QA, 22:14 UTC) Film parts 1-7 passed the video's check (not listened to) and move to "3x3/For YouTube"; nothing on YouTube. In parts 4 and 5 the arrows are still pink, left as is.
-1n. *Notification.* **[Weekly limit]** (28 December, 22:20 UTC) The sessions show a warning on the 7-day limit; it resets about 1 January, 19:00 UTC.
-1o. *Answer.* **[Polaris under construction]** (infra, 28 December, 22:49 UTC) Live and looked at: in the Polaris app (1.10, both languages), in the list of apps and on both Polaris lines of the list of guides. The guide's own page has no flag. https://boaznahum.github.io/cubes-solutions/guides/
-1p. *Notification.* **[3x3 all tasks done]** (3x3 QA, 28 December, 23:09 UTC) Guide, app and video have nothing in work, all on main. Left for you: #211's choices, the Hebrew voices yes, the film upload, the live issues, the #134 photos. The team is idle and can be closed.
-1q. *Notification.* **[#207, hung voice clip]** (infra, 29 December, 00:34 UTC) Live in all five apps. Infra goes on with #140 ("My cubes" shared by the apps).
+
+Answered: (notifications 1n, 1p, 1q, 1r, 1s, 1t shown to Boaz with "Queue", 29 December.)
+
+Answered: (Polaris old clips and voice files, 29 December: "Yes": to Drive's trash; to hw.)
+1v. *Notification.* **[Polaris clips]** (hw, 29 December, 16:50 UTC) All six files are in Drive's trash (restorable); the three silent and three voiced clips stay.
+
+Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
+
+Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the manager to impelent on 2x2": 3x3 ticked on #211, #212; 2x2 QA opened.)
 
 ## Blocks others
 
 Nothing.
 
+## Clear requests
+
+- **[Clear Polaris app]** (30 December, 17:40) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
+- **[Clear Polaris QA]** (30 December, 17:51) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+- **[Clear Polaris video]** (30 December, 21:51) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
+
 ## Pending
 
-**[2x2 issues]** (28 December) Still open for your word: #173, #175, #177, #187, #188, #196.
-
-
+Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
+Answered: (layout C for the Polaris video too, 30 December: "Yes, of course"; to the Polaris QA.)
+Answered: (the hidden faces, 30 December, in the Polaris app's chat: "C is very good"; the app builds it in 1.17 after its clear, the QA has it for guide and video.)
+Answered: (the introduction of the Polaris app, 30 December: "Two separated steps": pieces and moves; to the app and QA.)
+Answered: (the voice recording, 30 December, "Yes" in the app chat; English recorded, Hebrew waits until the fixes are over.)
+Answered: (the Polaris clip of the moves, 30 December: "The movie is good", with a closer and bigger view and moving shadows to check; to the Polaris video and QA.)
+Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
 Answered: (infra in the shutdown, 28 December, in the SessionsWatcher's chat: "Keep infra open"; infra goes on with #207.)
 Answered: (2x2 YouTube, 28 December, Boaz: "ok i publsihed the 2x2 video , waiting for hebrew audio and that all". The 2x2 QA is asked to make the Hebrew voice now, price first.)
@@ -82,10 +92,6 @@ Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Pol
 Answered: (Polaris app and search engines, 28 December, 13:12 UTC: "Of course, yes": "noindex" off; passed to the Polaris QA.)
 Answered: (#204, 28 December, 13:10 UTC: "No": "Choose a cube" keeps its Back below the list.)
 Answered: (#202, 28 December, 13:11 UTC: "Of course": the outline flashes in Hebrew too, in every app. Passed to all five QAs, with #204 "No".)
-1. *Task.* **[Polaris clips]** (#120, #155, 28 December, 00:07 UTC) The three clips have an English voice (17 s, 37 s, 46 s), the approved pictures. Links: page "Cube sessions", button "Videos". Boaz's ear is the last check: a program compared the words, nobody has listened; the QA watched the first two, the third was only compared by hw. After "good": tell hw (its talk) that the drawn pictures and old drafts of the clips may go; the silent clips stay. Not before.
-3. *Question.* **[3x3 Hebrew voices]** (3x3 QA, 22:14 UTC) Speak them again now, before your review? You had said to record nothing before it. Cost: probably 0, at most about $0.60 for one take or $5 for eight. The video session suggests yes. Needs your typed yes.
-4. *Question.* **[#211 play mode design]** (3x3 QA, 22:52 UTC) Look and tap: https://claude.ai/artifact/McAK5bfp7eFFfcJ4q7NfSi . One switch "Auto": the app goes on by itself, Pause holds it. Suggested: 1) only the switch ends Auto; 2) a break between pages of 1.5 s + 1 s for each further turn, at most 6; 3) Next still works while it talks; 4) the word "Auto". "all as suggested" is enough.
-
 Answered: (Polaris voice, 28 December, 13:13 UTC, "Yes": find out the price only; asked of the Polaris QA. Nothing spent without a new yes.)
 
 Answered: (the purple arrows of the five guides, 28 December, Boaz, on the before and after sheet: "Purple arrows look good". The push still needs Boaz's own line, task 8.)
@@ -93,6 +99,72 @@ Answered: (the purple arrows of the five guides, 28 December, Boaz, on the befor
 Answered: (purple arrows of the five guides: live, 28 December, about 19:00 UTC, after Boaz's own yes in the infra chat, f886d4fb.)
 
 Answered: (Polaris voice, 28 December, about 14:20 UTC, typed: "yes, record the Polaris voice", up to $1.50; passed to the Polaris QA.)
+
+Answered: (3x3 Hebrew voices, 29 December: "so please prepare a hebrew voice, put it on the you tube folder"; to the 3x3 QA, one take. Then, Boaz: "let me know when i can upload the video to youtube": tell at once when the files are there. Told on 29 December, 08:02 UTC: all 8 voices are in "3x3/For YouTube".)
+
+Answered: (the logo's place, 29 December: "No I want it in all three at a  צנוע place top left and make it circle not a rectangle". To infra, preview with photos and plain colours; which of the two is still open.)
+
+Answered: (the circle logo, 29 December: "Beautiful please apply"; taken as 2, plain colours, the advised one, and Boaz told. To infra and the 2x2 and 3x3 QAs. Finished videos: not remade.)
+
+Answered: (#213, 29 December: "A". To infra to build; tell Boaz when live.)
+
+Answered: (the logo, 29 December: "But this not my logo what a mess I choose different one !!!": plain colours was wrong (the manager took "Beautiful please apply" as 2 without asking). Back to C4, the photos, as a small circle top left.)
+
+Answered: (the logo confirmed, 29 December: "Yes this is the one don't forget fix abd let me see make sure you update app and videos workers I want to see short clip maybe 2x2 sine seconds with it". Guides fixed live; app: picture first; a 2x2 clip of a few seconds. Show each when it comes, at once.)
+
+Answered: (the logo in the apps, 29 December: "Give me live application , in doc can it be tappable shiran the bug logo , give me preview". Apps ship, links when live; in documents a preview of tap-to-enlarge.)
+
+Answered: (the video logo at 200%, 29 December: "Perfect זה SRS או"; the size is good. The rest of the message was not understood: asked.)
+
+Answered: (Drive "Logos", 29 December: "Yes": the letter-only and plain-colour logos go to the trash; to hw.)
+
+Answered: (the videos already made, 29 December: "Yes only new". Finished videos and thumbnails stay without the logo and can be uploaded as they are.)
+
+Answered: (tap the logo to see it big, 29 December: "Yes". Goes live in guides and cheat sheets; infra builds, the QAs check.)
+
+Answered: (the name beside the logo, 29 December: "Boaz Cubes next". The name is "Boaz Cubes"; infra draws the named pictures again, shown before use.)
+
+Answered: (answer "2x2 done for today" shown to Boaz, 29 December.)
+
+Answered: (answer "Google voice key" shown to Boaz, 29 December.)
+
+Answered: (answer "Polaris under construction" shown to Boaz, 29 December.)
+
+Answered: (notifications "#140 shared drawing", "Public address", "2x2 Hebrew voice" shown to Boaz, 29 December.)
+
+Answered: (the pictures with "Boaz Cubes", 29 December: "Yes". Notifications "3x3 decisions", "#211", "3x3 videos" shown.)
+
+Answered: (a 2x2 video with the logo, 29 December: "Only new but do for 2x2 so I can approve", "Yes , but the guides of 2x2 go to live". Ordered: one whole part as a sample; the guides are live.)
+
+Answered: (the logo overview sheet, 29 December: "Yes": drawn again with only his logos; to infra.)
+
+Answered: (play mode in the other apps, 29 December: "Yes". Skewb, bandaged, Polaris; to infra.)
+
+Answered: ("But if you fix app then also add the logo", 29 December: all five live apps have it on the first screen, not while guiding; told him, and infra keeps it.)
+
+Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2 sample approved; the three Polaris voices approved, hw told the drafts may go.)
+
+1w. *Question.* **[Polaris app]** (29 December, 23:32) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
+
+1x. *Notification.* **[Polaris guide]** (30 December, 09:36) The whole new guide is live (#222): https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
+
+1y. *Notification.* **[Polaris guide]** (30 December, 09:38) The picture work is done, and its chat is still on high effort. Type `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
+
+1z. *Task.* **[Polaris app and video]** (31 December, 00:53) Both chats are on Fable 5.2 (app high, video medium); the rule is Opus, medium. If you didn't choose that, type `/model opus` and `/effort medium` in each: app https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r , video https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf . The Polaris guide is back on Opus.
+
+Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays paused; to infra.)
+
+2c. *Question.* **[All apps]** (30 December, 19:45) #226, a help on how to use the app: in the menu (A, advised) or a "?" button (B)?
+
+2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
+
+2d. *Question.* **[All apps]** (30 December, 20:07) #225, the fourth speed is ready, no app shows it yet. Its name "Quick" (Hebrew "זריז"), turns 1.3 and voice 1.12 times normal: good? Yes or your words.
+
+2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no.
+
+2f. *Question.* **[All apps]** (31 December, 00:54) #230, the Polaris first screen now has one link "Tutorial" instead of the list of steps (1.19, not on the site). The same in the other apps? Yes or no.
+
+2g. *Question.* **[All apps]** (31 December, 00:54) #231, going back one screen: the Polaris app proposes no new button, the phone's own Back goes one screen back (today it leaves the app). Yes or no.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

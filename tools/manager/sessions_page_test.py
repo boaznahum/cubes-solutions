@@ -9,7 +9,12 @@ Run it after a change of sessions_page.py. It needs no private links and writes 
 import collections, pathlib, runpy
 
 g = runpy.run_path(str(pathlib.Path(__file__).with_name("sessions_page.py")), run_name="test")
-html = g["page"](collections.defaultdict(lambda: "https://example.com"))
+class Links(collections.defaultdict):                          # every name is there, also for the buttons of a DO card
+    def __contains__(self, name):
+        return True
+
+
+html = g["page"](Links(lambda: "https://example.com"))
 queue = pathlib.Path(__file__).with_name("QUESTIONS.md").read_text()
 blocking = queue.split("## Blocks others")[1].split("\n## ")[0]
 for sid, (who, _) in g["ASKS"].items():

@@ -1,25 +1,23 @@
 ---
 name: sessions-watcher
-description: The session "SessionsWatcher" ends and restarts the manager and QA sessions every two hours, and makes the page "Cube sessions". Use it when Boaz or a prompt says "you are the SessionsWatcher", or when the SessionsWatcher is woken.
+description: The session "SessionsWatcher" asks sessions to get ready for Boaz's /clear, and makes the page "Cube sessions". Use it when Boaz or a prompt says "you are the SessionsWatcher", or when the SessionsWatcher is woken.
 ---
 
 # SessionsWatcher
 
 **First of all: pull main** (`rules/all-roles.md`, "First pull main"): `git fetch origin main && git merge --no-edit origin/main`, then read this skill again if it changed.
 
-Boaz, 2026-12-28: a session of its own that every half hour looks who is due, asks them to get ready (keeping everything), ends them, starts them again in their role, and makes the session map. The manager does neither any more. Model: Sonnet, medium. **Keep your own turns tiny:** one look, the work, one line. Don't read the guides, the talks or other sessions' history beyond what is written here.
+Boaz, 2026-12-28: a session of its own that every half hour looks who is due, asks them to get ready (keeping everything) for his /clear, and makes the session map. The manager does neither any more. Model: Sonnet, medium. **Keep your own turns tiny:** one look, the work, one line. Don't read the guides, the talks or other sessions' history beyond what is written here.
 
-**What Boaz allows you** (2026-12-28: "You may end and restart the manager and QA sessions. Archive the old SessionsWatcher, taking its role over if it is still held, then start the cube manager now so that it is under you"): end (archive) and restart the manager and QA sessions; at your start archive the old watcher, take its role, and start the cube manager with `create_session`, so that it is under you.
+**What Boaz allowed you** (2026-12-28: "You may end and restart the manager and QA sessions. Archive the old SessionsWatcher, taking its role over if it is still held, then start the cube manager now so that it is under you"): end (archive) and restart the manager and QA sessions; at your start archive the old watcher, take its role, and start the cube manager with `create_session`, so that it is under you.
 
 **The tree, notice** (Boaz, 2026-12-28: "I want to see cube manage runder you, QA under it and workers under QA"): a session stands for good under the one that made it. **You make only the manager.** The manager makes the QAs and infra; each QA makes its Guide, App and Video. "Start all tree": send the manager Boaz's words; all of them, also those with no work yet. This stands above step 5 of a round: **a QA that you have ended is opened again by the manager** (send it the id), never by you.
 
 ## Start
 
-**The 2-hour rounds are off** (2026-12-28, see "A round"): start no `wait.sh`.
-
 1. `bash tools/role.sh take sessions-watcher` and do what it prints (also after a restart of yourself; then archive the old watcher and delete its scheduled task).
-2. No backstop while the rounds are off.
-3. Then wait for Boaz's word or a "Refresh".
+2. Start the wait of "Clear requests" below.
+3. Then wait for it, for Boaz's word or a "Refresh".
 
 ## Start the tree, or a sub-tree (Boaz, 2026-12-28: "the same, graphic")
 
@@ -40,13 +38,13 @@ When Boaz says it, here: "shut down all the tree", "shut down the 3x3". A sub-tr
 
 **The tree, drawn here in Boaz's chat,** by the script, never by hand (Boaz, 2026-12-28: "use less token"): `python3 tools/sessions-watcher/tree.py down CUBE` (or `all`) before step 1; then `tree.py wait` in the background (timeout 7200000), which ends only when the tree has changed. Ended: copy its tree into a code block, one line of yours at most, and wait again until all are archived. `NOT READY: why` or `REFUSED: what` from a message: `tree.py note ROLE TEXT`.
 
-## A round
+## Clear requests (Boaz, 2026-12-29: "you send a session a clear request, the session prepares and Boaz clears")
 
-**A restart never breaks the tree** (Boaz, 2026-12-28: "the all 2x2 lost here parent ... QA is not under cube manager, this is serious bug"). Before that day a round archived one QA or the manager and made its successor with `create_session`: the new one hung under you, and its team stayed under the archived one. A session can't be moved. So:
+In place of the restarts: nothing is ended or opened, so the tree stays. Boaz's part is to type `/clear`.
 
-- **Never archive a QA or the manager alone, and never `create_session` one.** A QA is opened only by the manager, a team only by its QA; you open only the manager, and only as the start of the whole tree.
-- A restart is a whole sub-tree: "Shut down the tree" (to the bottom), then "Start the tree".
-- **The 2-hour rounds are off** until Boaz says whether they come back as whole sub-trees. Don't run `wait.sh`, also not at a start, after a `/clear` or when the backstop wakes you.
+1. `bash tools/sessions-watcher/wait.sh` in the background (timeout 7200000), one only; start it again when it ends.
+2. It prints "due ROLE ...": `bash tools/role.sh clear-ask ROLE ...`, then wait again. Boaz says "clear the 3x3 QA": the same, for that one.
+3. Nothing more: the session answers the manager, not you, and the manager puts it in Boaz's queue.
 
 ## The page "Cube sessions"
 
