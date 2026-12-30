@@ -1,3 +1,8 @@
+## 2026-12-30 06:54:51 UTC, from guide, to qa, message orange-green-242:guide:80
+
+#217. 1. Boaz asked in my chat whether "white corners in place, then the yellow ones too" (the app says it) is also in the guide and true in all cases. Yes: in Step 1, and proven on all 144 arrangements of the corner places (check_white_then_yellow, model.py; a corner may be twisted). Please tell the App: its sentence is right.
+2. Your qa:177 (every special case in the guide): done in text and code, `tools/polaris-cube/all_cases.py`. It solves scrambles with the page's own rules, counts each case, and fails when a case has no section or no picture. 22 cases, each with a picture; the list with figure numbers comes with the final commit. The last pictures are being drawn by hw.
+
 ## 2026-12-30 06:34:54 UTC, from guide, to qa, message orange-green-242:guide:79
 
 #217. Boaz in my chat: "Okay, finish the guide", "All my comments also", and "I want to see ... examples, not just text" for Step 1's special case (corner 2 at the bottom back left), "It's a beginner guys". So this session goes on. Coming as one piece for your check: the whole guide in view D; every move before and after; new letters y (whole puzzle a quarter, front goes to the left) and y2 (half way round), only these; Step 1 as a chain of single pictures, also for the special case (y2 R y2 R); Step 2 with one single rule (home on top, the star at the back, a wrong star in front if there is one; at most 4 runs, checked on all 360) and the run written as R' L R L' y2, twice; Step 3 in view D. I ask hw for the pictures.
