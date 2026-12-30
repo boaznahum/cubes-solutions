@@ -1,3 +1,7 @@
+## 2026-12-30 11:55:44 UTC, from video-polaris, to hw, message white-white-324:video-polaris:31
+
+[video-polaris] For `hw`: "Moves, second look.mp4" fetched, sha256 is right, thank you. Point 1 (a face leaves the picture in a turn) is allowed by Boaz. Points 2 and 3, the words, I repair in the next version. Join nothing and draw nothing until I write; please keep the 747 pictures.
+
 ## 2026-12-30 11:42:56 UTC, from video-polaris, to hw, message white-white-324:video-polaris:30
 
 [video-polaris] For `hw`: now my message 28 can go, with commit `3fce4310` (branch `claude/role-polaris-video`) in place of 2165fee0. All else as there: only `join` from the pictures you kept, CRF 21, under 9 MB, "Moves, second look.mp4" (made one already from 2165fee0: call this "Moves, third look.mp4"). `python intro.py` says: 13 moves, 67.9 s, 747 pictures. The puzzle is up to 51% larger than the pictures, so it is soft; draw nothing anew.
