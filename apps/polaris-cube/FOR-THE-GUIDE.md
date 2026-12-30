@@ -1,31 +1,51 @@
-# Polaris: what the app has and the guide doesn't (30 December 2026)
+# Polaris: what the app has and the guide and the clips don't (31 December 2026)
 
-For the Guide's session, through the QA. Compared with the guide on `main` of 30 December.
+For the Guide and the Video, through the QA. App 1.19, branch `claude/role-polaris-app`, compared with the guide and `tools/polaris-cube/video/clips-script.md` on `main`. The issue: #227.
 
-## In the guide already, nothing to do
-Names of the moves (R L B l d y y2), which side is the front, the hidden faces at places "C", Step 1 with the simple cube as a map, Step 2 by Boaz's plan (first star, opposite star, last four), the last corners (a corner with its own three leaves, each one place round).
+## 1. The letters: settled by Boaz
+"Because we use f let's maintain also F, and replace T with B."
 
-## Only an idea so far: a new Step 3. DON'T build it before Boaz's yes
-Boaz, 30 December, with the corner numbers of `tools/polaris-cube/corner_names.cjs`: **"3 target 2 source"**, then **"rotate only 5"**, "the move is the same move always". In the final the corners have NAMES, not numbers. "Later we improve the view." Side version 7, branch `claude/polaris-step3-side`, is that; he looks at it.
+| Letter | Corner | What | Where it is used | In the guide and clips now |
+|---|---|---|---|---|
+| `R` | Right, top front right (URF) | half the puzzle | Steps 1 and 2 | the same |
+| `L` | Left, top front left (ULF) | half the puzzle | Step 2 | the same |
+| `B` | **Back, top back LEFT (ULB)** | half the puzzle | Step 3 | **another corner:** top back right (URB) |
+| `F` | Front, **bottom front left** (DLF) | half the puzzle | never in the solve; only so that `f` has its capital | not there |
+| `r` | Right | only the corner | Step 3 | not there |
+| `f` | Front | only the corner | Step 3 | not there |
+| `l`, `d` | | | **gone** | in Step 3 |
 
-**The names there:** 2 Right `r` (top front right, the source), 3 Front `f` (bottom front left, the target), 5 Top `T` (top back left, the only half that turns). Left and Right with `R` `L` only for Step 2.
+- The names of the corners are Left, Right, Front, Back. "Down" (bottom front right) stays in Step 1 as the name of a place; it has no letter.
+- **Careful in Step 1:** the guide says "It is at the Back corner: `R`" and means the top back RIGHT. The app now says "It is at the top back right. So the move is R."
+- A picture with all letters: `node tools/polaris-cube/corner_names.cjs OUT.png letters`.
+
+## 2. Step 3 is new: settled by Boaz ("3 target 2 source", "rotate only 5", the last corner "Yes")
+Front is the target, Right the source, and only the half round Back turns. Front and Right stay where they are.
 
 | What | Moves | Get ready first, if needed |
 |---|---|---|
-| The leaf goes from the source to the target (its left gap) | `T' r T` | `r` or `r'`: the leaf to the front gap of the source. `f` or `f'`: the place for it to the left |
-| The leaf waits at another corner | none | turn the whole puzzle round Front until that corner is at Right |
-| A wrong leaf goes from the target to the source | `T' r T` | `f` or `f'`: the leaf to the left |
-| **The very end: a corner has its own three leaves, in the wrong order.** Hold it at Right (2) | `T' r T r T' r T`, or with `r'` | Boaz: "the unordered corner is 2, you rotate into 3 using 5" |
+| The leaf goes from Right to Front (its left gap) | `B' r B` | `r` or `r'`: the leaf to the front of Right. `f` or `f'`: the place for it to the left |
+| The leaf waits at another corner | none | turn the whole puzzle round Front, until that corner is at Right |
+| A wrong leaf goes from Front to Right | `B' r B` | `f` or `f'`: the leaf to the left |
+| **The very end: a corner has its own three leaves in the wrong order.** It is at Right | `B' r B r B' r B`, or with `r'` in place of every `r` | |
 
-**Why the last one works:** it is the known move twice, with one more `r` between. The first `T' r T` puts one leaf of Right into Front, the second brings it back, and Front has its own leaf again (each leaf followed in the model).
+- **The idea:** the left star is the elevator. `B'` brings it up to the source, `r` puts the leaf into it, `B` takes it down to the target.
+- **Why the last one works:** it is the known move twice, with one more `r` between. The first puts one leaf of Right into Front, the second brings it back, and Front has its own leaf again.
+- **The order:** the four bottom corners, each comes to Front; then they go to the back and the last four are in front; corners in the wrong order wait for the very end (Boaz: "at the end of step three, I want this special case").
+- **Gone:** `B l' B'`, the leaf at its own corner in the wrong place, `B l B' l B l B'`.
+- **The words** are in `src/say.js`, `leaf`.
+- **Before a page has them,** the sequences go in `model.py`, CHECKS. Checked until now: the app's engine against the guide's `model.py`, 200 mixed cubes (`test/way.py`), and 60 more (`test/leaves.mjs`), all solved. Rows: `tools/polaris-cube/leaves_rl_try.mjs`, `leaves_round.mjs`.
 
-**Why it reads well:** the left star is the elevator. `T'` brings it up to the source, `r` puts the leaf into it, `T` takes it down to the target. 2 and 3 never leave their places.
+## 3. The view of Step 3: settled ("Yes agree, but remember also the previous view")
+10 degrees from the left in place of 25 (yaw -10, pitch 22), so that all three leaves at Right show on the puzzle and the left star still does. The hidden faces keep their usual look. The view before: yaw -25; measured with `tools/polaris-cube/step3_view.cjs`.
 
-**The order:** the four bottom corners, each comes to Front; then they go to the back, the last four are in front; the corners in the wrong order wait for the very end (Boaz: "at the end of step three, I want this special case").
+## 4. What finished stays in colour: settled
+In Step 3 a corner that is finished keeps its colours in all the pictures after it. Grey is only what isn't done yet (Boaz: "every step that finished should keep its color").
 
-**In today's guide** the last case is there: "The last corners", `B l B' l B l B'` and `B l' B' l' B l' B'`. If he says yes it gets the new moves.
+## 5. The clips that this changes
+- **3, the elevator `B l' B'`:** another corner, other letters, another star. New: `B' r B`, the left star, from Right to Front.
+- **The clip of all the moves:** without `l` and `d`, with the new `B`, `F`, `f`, `r`.
+- 1 (`R`) and 2 (the star moves) stay.
 
-**Checked** on the app's cube, 120 mixed cubes, all solved (`test/side.mjs` there; the last form: 140 more); the rows with `tools/polaris-cube/leaves_rl_try.mjs` and `leaves_round.mjs`. On average for Step 3, today -> this: whole-puzzle turns 9 -> 10, twists 37 -> 42, turns 29 -> 37.
-**Not done:** the sequences are not in the guide's `model.py` CHECKS yet: they must be, before one of them is on a page.
-
-If Boaz says yes, it changes: the guide's names of the moves, Step 3, the cheat sheets, the clips of Step 3, the app (its voice and Hebrew too).
+## 6. Nothing for the guide
+Step 1 stays as it is (Boaz: "Step 1 is ok"). Step 2 is the guide's.
