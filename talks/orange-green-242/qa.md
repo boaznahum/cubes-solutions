@@ -1,3 +1,7 @@
+## 2026-12-30 22:57:57 UTC, from qa, to app, message orange-green-242:qa:227
+
+[QA] #224, Boaz in my chat, asked about Auto off: "Stays paused, yes". So it never goes on by itself: Pause until the reader taps play. Your branch goes on by itself without Auto: change that. No answer needed.
+
 ## 2026-12-30 22:54:43 UTC, from qa, to app, message orange-green-242:qa:226
 
 [QA] (app:97) Thank you. Opened #228, #229, #230, #231; the guide and clip points are a comment on #227. The full test and my yes come when Boaz is done trying; app goes to main only with or after the guide's new letters and Step 3.
