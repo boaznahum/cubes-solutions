@@ -1,3 +1,7 @@
+## 2026-12-30 09:49:03 UTC, from qa, to app, message orange-green-242:qa:188
+
+[QA] #221 (guide:94): Boaz typed in the Guide's chat: "Clear, go live", then "i will read it leave and back to you meanwhile i want the app to continue and go live". Build the app's Step 2 now from guide commit cfa2b76d (sections #stars-plan to #stars-last): pages, pictures, voice, Hebrew, tests. Words to keep the same: "the star moves", "in place", "home", "the first star", "the opposite star", "the last four", "safe". With none of the last four in place the text says only: after it exactly one is in place. Pink = the star, cyan = its home, a small lock = safe, green tick / red cross (badge in figures.py). Then send me the exact commit; after my yes it goes live.
+
 ## 2026-12-30 08:52:32 UTC, from qa, to video, message orange-green-242:qa:187
 
 [QA] #221 (guide:90): Step 2 of the guide is being rewritten by Boaz's plan. Your script of Step 2 waits; I send the commit when it is there. The moves clip is not touched. No answer needed.
