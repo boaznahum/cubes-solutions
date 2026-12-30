@@ -1,4 +1,4 @@
-Saved 2026-12-30 19:33 UTC, commit 1cd3486de
+Saved 2026-12-30 19:39 UTC, commit 7417a92c0
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -49,3 +49,5 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **The normal test copy has 1.18 with the fourth speed now** (30 December, about 21:20). All Auto tests green (174). The QA knows (#225). Boaz has not said yes to the numbers and the word yet.
 
 **Corner numbers for the talk with Boaz (tools/polaris-cube/corner_names.cjs):** 1 ULF, 2 URF, 3 DLF, 4 DRF, 5 ULB, 6 URB, 7 DLB, 8 DRB. Side version 3 = target 1, source 6, turn round 5. Front pair = target 3, source 2, turn round 4. He is asked for his three numbers.
+
+**SIDE VERSION 4 (30 December, 21:40): Boaz chose "3 target 2 source"** (he first said source 6: impossible). I turn round 4 (`D' f D`). Built, 120 cubes solved, in the side artifact, side branch pushed, FOR-THE-GUIDE.md has it. He said "later we improve the view": the higher view (VIEW3 in draw.js) is off, a line in app.js turns it on. Waits for his look.
