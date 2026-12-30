@@ -6,7 +6,7 @@ export const NAMES = { W: 'white', Y: 'yellow', B: 'blue', G: 'green', R: 'red',
 const says = GUIDE.says, c3 = c => 'BRGO'['BRGO'.indexOf(c) + 1] || 'B';      // the next side colour round the white side
 export const SAY = {
   ...says, guide: Object.fromEntries(Object.entries(says).filter(([k]) => k !== 'goal')),
-  goal: 'The goal: ' + says.goal.replace(/^Goal: /, ''),
+  goal: 'The goal of this step' + says.goal.replace(/^Goal of this step/, ''),
   cube: { bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.', hand: 'This is the cube you entered.' },
   hold: (top, front) => `Hold it with the ${NAMES[top]} star on top and the ${NAMES[front]} star in front.`,
   plan: 'We solve it in three steps: first the corners, then the stars, then the leaves.',
@@ -17,13 +17,14 @@ export const SAY = {
   already: { corners: 'The corners are in their places already.', stars: 'Every star is at home already.', leaves: 'Every leaf is in its place already.' },
   // which side is the front, the names of the corners, the names of the moves (#217): in the guide's order
   front: 'The front is the side that faces you. Keep it in front until I tell you to turn the whole puzzle.',
-  small: 'Three sides are hidden. They float beside the puzzle, as if you saw through it: left, back and bottom.',
+  small: 'Three sides are hidden. They float beside the puzzle, as if you saw through it: right, back and bottom.',
   star1: 'Now there are no flat sides. Look for the star.', star2: 'The front star faces you, with one arm up: the one highlighted in pink.',
   names: {
     four: 'The whole solve uses only four corners. Here are their names.', where: { R: 'Right: top front right.', L: 'Left: top front left.', B: 'Back: top back right.', D: 'Down: bottom front right, below Right.' }, place: 'A name is a place, not a piece. Whatever piece sits there now, that is the Right corner.',
     letter: 'The letter of a move is the first letter of its corner. R goes round the Right corner.', clock: 'Look straight at the corner. The letter alone is one click clockwise.', prime: "With a small stroke it is one click anticlockwise: R', say R prime.",
     capital: 'A capital letter is a turn: half the puzzle goes round.', small: 'A small letter is a twist: only that corner goes round, with its 3 leaves.', arrow: 'The straight arrow is what the move goes round. The ring shows the way.', pale: 'Full colour moves, pale stays.',
-    try: 'Do them with me, or just watch. Each move is followed by its way back.',
+    half: 'Twist every corner half a click: now the puzzle can turn.', y2: 'y2: turn the whole puzzle half way round. The top stays on top.',
+    read: 'Read from left to right, one move after the other.', swapped: 'After the four, the front star and the top star have changed places.', undo: 'To undo it, read it backwards and change every way round.',
     move: { URF: 'R: round the Right corner, clockwise. The front star goes up to the top.', "URF'": "R': the same corner, anticlockwise. The top star comes down to the front.", ULF: 'L: round the Left corner, clockwise. The top star comes down to the front.', "ULF'": "L': the same corner, anticlockwise. The front star goes up to the top.", URB: 'B: round the Back corner, clockwise. The right star goes up to the top.', "URB'": "B': the same corner, anticlockwise. The top star comes down to the right.",
       ulf: 'Small l: twist only the Left corner, clockwise.', "ulf'": "l': the same corner, anticlockwise.", drf: 'Small d: twist only the Down corner, clockwise.', "drf'": "d': the same corner, anticlockwise." },
     chart: 'A capital letter: half the puzzle. A small one: only the corner.', stroke: 'With a small stroke: anticlockwise.',
@@ -31,7 +32,7 @@ export const SAY = {
   // Step 1: the simple cube is the map
   map: {
     two: 'Think of a simple cube, a 2x2. It has only corners, 8 of them.', hold: 'White is at the bottom, red in front.',
-    same: 'The Polaris has the same 8 corners. Forget the stars and the leaves: they are grey now.', goal: 'The goal of this step: all 8 corners sit as on the simple cube.', twist: "How a corner is twisted doesn't matter now.",
+    same: 'The Polaris has the same 8 corners. Forget the stars and the leaves: they are grey now.', twist: "How a corner is twisted doesn't matter now.",
     one: 'The simple cube is your map. Say you have the corner with white, blue and red. It is number 1.', next: 'Its neighbour on the right is number 2: white, red and green. That is the corner to look for.', all: 'Nearly all cubes have their colours in this order.',
     other: 'Is yours different? Look straight at the corner you have.', other2: 'Start at its white and go anticlockwise: the next colour is on the next corner too.',
   },
@@ -42,7 +43,7 @@ export const SAY = {
   here: 'It is at the bottom front right already, the place Down.',
   into: 'Every white corner goes in there: the place highlighted in cyan.', any2: "It doesn't matter which way its white looks.",
   // the next ones
-  left: 'Turn the whole puzzle a quarter to the left. The top stays on top.',
+  left: 'y: turn the whole puzzle a quarter to the left. The top stays on top.',
   colour: (a, b) => `Look at the map. Next to white, ${NAMES[a]} and ${NAMES[b]} comes white, ${NAMES[b]} and ${NAMES[c3(b)]}.`,
   piece: (a, b) => `Find the corner with white, ${NAMES[a]} and ${NAMES[b]}: the one highlighted in pink.`,
   now: c => `Now the corner with white and ${NAMES[c]}, highlighted in pink.`,

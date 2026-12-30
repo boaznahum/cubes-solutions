@@ -3,12 +3,12 @@
 import { cap, nameOf, solved, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { SAY } from './say.js';
-import { short } from './notation.js';
+import { NAMED, short } from './notation.js';
 import { pieceAt } from './script.js';
 import { leafPlace } from './see.js';
 import { CLOSE, OPEN, act } from './way.js';
 /** name: [its title, where Next goes from its last page] */
-export const LESSONS = { puzzle: ['The puzzle and how it moves', 'step'], solved: ['See it on a solved cube', 'cube'], wrong: ['If you turn the wrong corner', 'cube'] };
+export const LESSONS = { puzzle: ['The puzzle and how it moves', 'step'], solved: ['See it on a solved cube', 'cube'], wrong: ['If you turn the wrong corner', 'cube'], moves: ['The moves and their names', 'step'] };
 const G = SAY.guide, L = SAY.lesson, FOUR = [{ turn: "URF'" }, { turn: 'ULF' }, { turn: 'URF' }, { turn: "ULF'" }].map(act), HALF = act({ hold: 'UB' });
 
 export function lesson(name) {
@@ -20,7 +20,7 @@ export function lesson(name) {
   const only = l => q => l.includes(q), all = kind => Object.keys(cube.pose).filter(q => q.startsWith(kind)), front = kind => only(all(kind).filter(q => GUIDE.pieces[q].colours.includes('F')));      // front: the pieces that show on the front of the solved cube
   /** The four moves of the algorithm, one after the other on one page. */
   const four = (first = [], last = [], more = {}) => page(short(FOUR[0]), [...first, ...FOUR.map(m => ({ move: m, say: SAY.go[m.what] })), ...last], { sequence: FOUR.map(short), faces: ['B'], ...more });
-  ({ puzzle, solved: demo, wrong })[name](); steps.at(-1).last = true; return steps;
+  ({ puzzle, solved: demo, wrong, moves })[name](); steps.at(-1).last = true; return steps;
 
   function puzzle() {
     page('Check your puzzle', [G.face, { say: G.parts, shown: front('star') }, { say: G.parts4, shown: front('corner') }, { say: G.parts8, shown: front('leaf') }]);
@@ -40,6 +40,20 @@ export function lesson(name) {
     page('Three stars moved', [{ move: CLOSE, say: G.demoClose }, L.white, { move: HALF, say: SAY.halfround }, L.orange, G.demoThree, G.demoLeaves]);
     page('Put the stars back', [{ move: HALF, say: G.demoBack }, { move: OPEN, say: G.demoOpen }], { faces: [] }); run();
     page('The stars are home', [{ move: CLOSE, say: G.demoClose }, L.home, L.toCube]);
+  }
+  /** Every move of the guide, on the solved cube, each on a page of its own: before and after (#217). id: the name of the page in a link (link.js); fresh: this page begins with the solved cube again. */
+  function moves() {
+    const SHOWS = { R: ['R'], L: [], l: [], B: ['B', 'R'], d: ['R', 'D'], y: ['B', 'R'] };      // the hidden faces that matter for a move, as in the guide's figures.py (HIDDEN_OF)
+    const N = SAY.names, label = (place, l) => ({ place, label: l }), four4 = [label('URF', 'Right'), label('ULF', 'Left'), label('URB', 'Back'), label('DRF', 'Down')], open = move(cube, OPEN).next;
+    page('Which side is the front?', [SAY.front, SAY.small], { id: 'front' });
+    const star = { piece: 'star:F', colour: 'orange' }; page('The turning position', [{ move: OPEN, say: N.half }, SAY.star1, { say: SAY.star2, marks: [star], rest: true }], { id: 'star' });
+    page('Four corners have a name', [N.four, ...'RLBD'.split('').map((k, i) => ({ say: N.where[k], marks: four4.slice(0, i + 1) })), N.place], { id: 'corners', shows: [] });
+    page('The names of the moves', [N.letter, N.clock, N.prime], { id: 'clock', chart: ['URF', "URF'"] });
+    page('Capital or small letter', [N.arrow, N.capital, N.small, N.pale], { id: 'letters', chart: ['ULF', 'ulf'] });
+    const one = (title, m, part, say) => { cube = open; const goes = new Set(move(open, m).moving); page(title, [{ move: m, say }], { id: title.replace("'", 'p'), sequence: [title], arrows: true, part, fresh: true, was: { cube: open, move: m }, shows: SHOWS[title[0]], stays: m.kind === 'hold' ? undefined : q => !goes.has(q) }); };
+    for (const m of NAMED) one(short(m), m, m.kind === 'turn' ? 'A turn: half the puzzle' : 'A twist: one corner', N.move[m.what]);
+    one('y', act({ hold: 'UR' }), 'The whole puzzle', SAY.left); one('y2', HALF, 'The whole puzzle', N.y2);
+    cube = open; page(short(FOUR[0]), [N.read, ...FOUR.map(m => ({ move: m, say: N.move[m.what] })), N.swapped, N.undo], { id: 'read', fresh: true, sequence: FOUR.map(short), arrows: true, part: 'Read a sequence' });
   }
   function wrong() {
     const two = [['URF', 'R'], ['ULF', 'L']].map(([place, label]) => ({ place, label, colour: 'cyan' })), star = f => ({ piece: pieceAt(cube, f), colour: 'orange' });

@@ -2,12 +2,13 @@
 //   ready  the id of a ready cube (cubes.json). An id never changes and is never used again, whatever the cube is called.
 //   step   1, 2 or 3: where this step begins. 1.3: its third part (a corner, a run for the stars, a leaf). Or a word: a page before Step 1 (WORDS). Without it: the first page.
 //   way    beginner or advanced; without it: beginner.
+//   learn=moves&step=Rp   a page of a lesson (lesson.js), without a cube: front, star, corners, clock, letters, R, Rp (R'), L, Lp, B, Bp, l, lp, d, dp, y, y2, read.
 // It counts parts and not pages, because pages come and go. Without a page: the tests use it too (test/link.mjs).
 import { STAGES } from './script.js';
 /** The words of the pages before Step 1. */
 export const WORDS = { front: 'Which side is the front?', corners: 'Four corners have a name', moves: 'The names of the moves', letters: 'Capital or small letter' };
 /** '#ready=...' -> {ready, step, way}, or null: it is no such link. */
-export function asked(hash) { const q = new URLSearchParams(hash.replace(/^#/, '')); return q.has('ready') ? { ready: q.get('ready'), step: q.get('step') || '', way: q.get('way') === 'advanced' ? 'advanced' : 'beginner' } : null; }
+export function asked(hash) { const q = new URLSearchParams(hash.replace(/^#/, '')); if (q.has('learn')) return { learn: q.get('learn'), step: q.get('step') || '' }; return q.has('ready') ? { ready: q.get('ready'), step: q.get('step') || '', way: q.get('way') === 'advanced' ? 'advanced' : 'beginner' } : null; }
 /** The page of this step; -1: there is none. */
 export function pageOf(steps, step) {
   if (!step) return 0;

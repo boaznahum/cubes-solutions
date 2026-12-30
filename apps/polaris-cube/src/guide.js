@@ -44,6 +44,7 @@ export const GUIDE = {
   "colours": {"U": [250, 105, 18], "D": [236, 30, 42], "F": [246, 218, 20], "B": [234, 234, 230], "R": [104, 212, 80], "L": [4, 86, 160]},
   "dark": [72, 68, 64],
   "grey": [169, 167, 161],
+  "view": {"yaw": -25, "pitch": 22},
   "light": {"watts": [270.0, 285.0, 255.0, 210.0], "sky": 0.2},
   "clips": {
     "stars": {"title": "Star algorithm", "moves": "URF' ULF URF ULF' ULB' URB ULB URB'", "yaw": 20, "pitch": 22, "steps": [{"kind": "all", "what": 60, "text": "Twist all 8 corners half a click, anticlockwise"}, {"kind": "turn", "what": "URF'", "text": "Right down"}, {"kind": "turn", "what": "ULF", "text": "Left down"}, {"kind": "turn", "what": "URF", "text": "Right up"}, {"kind": "turn", "what": "ULF'", "text": "Left up"}, {"kind": "cube", "what": 180, "text": "Turn the whole cube half way round"}, {"kind": "turn", "what": "URF'", "text": "Right down"}, {"kind": "turn", "what": "ULF", "text": "Left down"}, {"kind": "turn", "what": "URF", "text": "Right up"}, {"kind": "turn", "what": "ULF'", "text": "Left up"}, {"kind": "all", "what": -60, "text": "Twist the corners back, clockwise"}]},

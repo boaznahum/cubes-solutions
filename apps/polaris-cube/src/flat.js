@@ -5,9 +5,9 @@ import { GUIDE } from './guide.js';
 import { AFTER, leafPlace, look } from './see.js';
 import { OPEN } from './way.js';
 
-export const FAR = { L: 2.7, B: 4.9, D: 2.95 };      // the middle of a floating face from the middle of the cube, in half edges, as in the guide
+export const FAR = { R: 2.7, B: 4.9, D: 2.95 }, HIDDEN = Object.keys(FAR), UNSEEN = 'DRB';      // the middle of a floating face from the middle of the cube, in half edges, as in the guide's figures.py; HIDDEN: the sides that we don't see, UNSEEN: the one corner
 const HOME = { O: 'U', R: 'D', Y: 'F', W: 'B', G: 'R', B: 'L' }, PLAIN = '#b8b6b0', BODY = '#222', RIM = '#c2255c';
-const ink = c => `rgb(${GUIDE.colours[HOME[c]].join()})`, faceOf = v => Object.keys(AXIS).find(f => AXIS[f].every((x, i) => Math.abs(x - v[i]) < 1e-3));
+const ink = (c, pale) => `rgb(${GUIDE.colours[HOME[c]].map(v => (pale ? Math.round(.22 * v + .78 * 235) : v)).join()})`, faceOf = v => Object.keys(AXIS).find(f => AXIS[f].every((x, i) => Math.abs(x - v[i]) < 1e-3));
 
 /** The outline of every place on every face: {U: [{place: 'URF', side: 'U', pts}]}; the places are named as in look(). */
 const SHAPES = Object.fromEntries(Object.keys(AXIS).map(f => [f, []]));
@@ -29,10 +29,10 @@ const path = (g, pts) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(..
 const soft = (g, pts, r) => { const n = pts.length, to = (a, b) => a.map((v, i) => v + (b[i] - v) * r); g.beginPath(); pts.forEach((p, i) => { const a = to(p, pts[(i + n - 1) % n]), b = to(p, pts[(i + 1) % n]); if (i) g.lineTo(...a); else g.moveTo(...a); g.quadraticCurveTo(...p, ...b); }); g.closePath(); };
 const slid = (at, f, far) => p => at(p.map((v, i) => v + (far - 1) * AXIS[f][i]));
 /** One face of the puzzle. at: a point of the puzzle -> pixels; s: half an edge in pixels; grey(piece); marks: [[place, colour, alpha]] get an outline. */
-export function face(g, at, lay, f, { s, far = FAR[f], grey = () => false, marks = [] }) {
+export function face(g, at, lay, f, { s, far = FAR[f], grey = () => false, pale = null, marks = [] }) {
   const to = slid(at, f, far), a = Object.keys(AXIS).filter(x => AXIS[x].every((v, i) => !v || !AXIS[f][i])), u = AXIS[a[0]], v = AXIS[a.find(x => AXIS[x].every((n, i) => !n || !u[i]))], corner = (x, y) => to(AXIS[f].map((n, i) => n + x * u[i] + y * v[i]));
   g.save(); g.lineJoin = 'round'; g.fillStyle = g.strokeStyle = BODY; g.lineWidth = .035 * s; path(g, [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)]); g.fill(); g.stroke();
-  for (const p of SHAPES[f]) { path(g, p.pts.map(to)); g.fillStyle = grey(lay.at[p.place]) ? PLAIN : ink(p.colour(lay.see)); g.fill(); g.stroke(); }
+  for (const p of SHAPES[f]) { path(g, p.pts.map(to)); g.fillStyle = grey(lay.at[p.place]) ? PLAIN : ink(p.colour(lay.see), pale?.(lay.at[p.place])); g.fill(); g.stroke(); }
   for (const [place, colour, alpha = 1] of marks) for (const p of SHAPES[f]) if (p.place === place) { g.globalAlpha = alpha; for (const [c, w] of [['#fff', .1], [colour, .06]]) { g.strokeStyle = c; g.lineWidth = w * s; path(g, p.pts.map(to)); g.stroke(); } }
   g.restore();
 }
@@ -50,6 +50,6 @@ export function disc(g, [x, y], text, r) {
 }
 /** The place of a number on a floating face, over the corner c. */
 export const onFace = (c, f, wide) => c.map((v, i) => (AXIS[f][i] ? AXIS[f][i] * FAR[f] : v * wide));
-const NAME = { L: ['left', -.2, 1.14, 'center'], B: ['back', .3, -1.24, 'center'], D: ['bottom', -.75, -.42, 'right'] };
+const NAME = { R: ['right', .2, 1.14, 'center'], B: ['back', -.3, -1.24, 'center'], D: ['bottom', .75, -.42, 'left'] };
 /** The name of a floating face, beside it. */
 export function called(g, at, f, words, { s, colour, size }) { const [name, x, y, align] = NAME[f], [a, b] = at(AXIS[f].map(v => v * FAR[f])); g.save(); g.fillStyle = colour; g.font = `600 ${size}px system-ui, sans-serif`; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(words(name), a + x * s, b - y * s + .3 * size); g.restore(); }

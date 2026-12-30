@@ -1,4 +1,4 @@
-// Made by build/from_guide.py --shape from the guide's real3d.py (ab309d3333e08213). Don't change it by hand.
+// Made by build/from_guide.py --shape from the guide's real3d.py (7673ed977918c0fe). Don't change it by hand.
 // A point: four whole numbers of 2 bytes (right, up, front, each 32000 for 1; number of the coloured face; 3 and more: a dark strip in a hairline, 3 + 3 x its number of the leaf + the coloured face), then its normal, 4 of 1 byte (127 for 1). inside: how big the dark ball is.
 export const SHAPE = {
   star: {

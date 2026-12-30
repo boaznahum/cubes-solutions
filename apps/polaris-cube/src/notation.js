@@ -5,7 +5,8 @@ import { Drawing } from './draw.js';
 import { arrows } from './arrows.js';
 import { look } from './see.js';
 import { OPEN } from './way.js';
-import { kept } from '../../shared/drawing.js';
+import { kept, quiet } from '../../shared/drawing.js';
+import { T } from './words.js';
 const LETTER = { URF: 'R', ULF: 'L', URB: 'B', ulf: 'l', drf: 'd' };
 /** The letter of a movement: "R'"; null: it has none (the whole puzzle, or a corner that the method doesn't use). */
 export const short = m => { const c = String(m.what).replace("'", ''); return LETTER[c] ? LETTER[c] + (String(m.what).endsWith("'") ? "'" : '') : null; };
@@ -19,6 +20,12 @@ export function chart(box, cube, words, eye, which = null) {
     d.stays = q => !goes.has(q); d.arrows = arrows(all[i], eye).map(pts => ({ pts, axis: pts.axis, far: pts.far })); d.show(cube); });
 }
 
+/** The puzzle before a move, small, with the arrow of the move: beside the large one, which shows it afterwards. */
+export function before(canvas, { cube, move: m }, eye, stays) {
+  const d = kept(canvas) || new Drawing(canvas, true); d.simple = null; d.stays = stays || undefined; d.arrows = arrows(m, eye).map(pts => ({ pts, axis: pts.axis, far: pts.far })); d.show(cube);
+  const g = d.g, n = canvas.width / 9; g.save(); g.fillStyle = quiet(); g.font = `600 ${n}px system-ui, sans-serif`; g.textAlign = 'center'; g.fillText(T('before'), canvas.width / 2, canvas.height - .12 * n); g.restore();
+}
+
 const ORDER = 'BRGO';
 const nextTo = c => ORDER[(ORDER.indexOf(c) + 1) % 4];
 /** The two side colours of a white corner, in the order of the ring: the second comes after the first. */
@@ -26,5 +33,5 @@ export const pairOf = colours => { const l = colours.filter(c => c !== 'W'); ret
 /** The simple cube of Step 1, small: white below, this side colour in front; numbers: {place: number}, null: all in colour. */
 export function map(canvas, front, numbers) {
   let cube = move(move(solved(), OPEN).next, { kind: 'hold', what: 'FD' }).next; for (let i = 0; i < 4 && look(cube)['DRF.F'] !== front; i++) cube = move(cube, { kind: 'hold', what: 'UR' }).next;
-  const d = kept(canvas) || new Drawing(canvas, true); d.simple = { cube, numbers }; d.show(cube);
+  const d = kept(canvas) || new Drawing(canvas, true); d.simple = { cube, numbers }; d.stays = undefined; d.arrows = []; d.show(cube);
 }

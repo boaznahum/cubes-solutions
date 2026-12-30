@@ -117,7 +117,7 @@ def guide():
                        "steps": [{"kind": s[0], "what": s[1], "text": s[2]} for s in steps if s[0] not in ("rest", "tour")]}
     text = words()
     data = {"pieces": pieces, "colours": {k: list(v) for k, v in P.COLOUR.items()}, "dark": list(P.DARK), "grey": list(P.GREY),
-            "light": {"watts": [P.LIGHT * w for w in (900, 950, 850, P.BELOW)], "sky": P.WORLD}, "clips": clips, "seconds": moves.SECONDS, "pause": moves.PAUSE,
+            "view": {"yaw": P.VIEW[0], "pitch": P.VIEW[1]}, "light": {"watts": [P.LIGHT * w for w in (900, 950, 850, P.BELOW)], "sky": P.WORLD}, "clips": clips, "seconds": moves.SECONDS, "pause": moves.PAUSE,
             "says": sentences(text), "words": {k: hashlib.sha256(v.encode()).hexdigest()[:12] for k, v in text.items()}}
     lines = ",\n".join(f"  {json.dumps(k)}: " + ("{\n" + ",\n".join(f"    {json.dumps(n)}: {json.dumps(p)}" for n, p in v.items()) + "\n  }"
                                                   if k in ("pieces", "clips", "says") else json.dumps(v)) for k, v in data.items())

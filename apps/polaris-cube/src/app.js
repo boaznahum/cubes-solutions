@@ -9,11 +9,12 @@ import { about, ready } from './bank.js';
 import { PIECES, solved, step as move } from './cube.js';
 import { camera } from './render.js';
 import { Drawing, VIEW } from './draw.js';
+import { HIDDEN } from './flat.js';
 import { again as freeAgain, openFree } from './free.js';
-import { LESSONS } from './lesson.js';
+import { LESSONS, lesson } from './lesson.js';
 import { ABOUT, NOTES } from './notes.js';
 import { asked as linkOf, pageOf } from './link.js';
-import { chart, map } from './notation.js';
+import { before, chart, map } from './notation.js';
 import { PACE, timeFor } from './pace.js';
 import { packed, unpacked } from './pack.js';
 import { change, first, inside, lessonPart, made, pending, starts } from './parts.js';
@@ -130,7 +131,7 @@ let outer = null;
 function teach(name, page = 0, back = null, still = false) { unlock(still); outer = back; from = name; parts = [lessonPart(lastWay())]; build(); at = Math.min(page, steps.length - 1); $('lesson').textContent = T(LESSONS[name][0]); screen('guide'); if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at); }
 /** done: the reader has seen the last page. */
 function leave(done = false) { const back = outer, step = done && LESSONS[from][1] === 'step'; halt(); outer = null; if (back) begin(null, back.from, back, true); else if (step) $('step1').click(); else { from = 'bank'; screen('begin'); } }
-$('puzzle').onclick = () => { say(''); teach('puzzle'); };
+$('puzzle').onclick = () => { say(''); teach('puzzle'); }; $('learnMoves').onclick = () => { say(''); teach('moves'); };
 $('lessonBack').onclick = () => leave();
 for (const b of document.querySelectorAll('[data-lesson]')) b.onclick = () => { halt(); keep(); teach(b.dataset.lesson, 0, kept()); };
 /** The two ways, and the small line under the heading. */
@@ -184,9 +185,9 @@ const speed = new Speed({ box: $('pace'), turned: to => { pace = to; write(SPEED
 const runOn = () => go(at + 1, 0, !!steps[at + 1] && !starts(parts, steps, at + 1));
 
 /** The hidden faces float below the cube on every page (#217). */
-const facesOf = () => ['L', 'D', 'B'];
+const facesOf = s => s.shows || HIDDEN;      // shows: only these hidden faces; without the back and the bottom the cube is larger
 /** What a page shows beside the cube or in its stead: the simple cube, large or as a small map (Step 1), the numbers of the corners, or moves as small cubes. */
-function extras(s) { drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); $('map').hidden = !s.map; if (s.map) map($('map'), s.map.front, s.map.numbers); moves(!!s.chart, s.chart); }
+function extras(s) { drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.roomy = !!s.shows && !s.shows.some(f => f !== 'R'); $('movesBtn').hidden = inLesson(); $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
 /** The names of the moves over the cube: on their own page, and at any time with the button "Moves"; a tap closes them again. */
 function moves(on, which = null) { const box = $('chart'); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, Array.isArray(which) ? '' : `${T(SAY.names.chart)} ${T(SAY.names.stroke)}`, camera(VIEW.yaw, VIEW.pitch).slice(6), Array.isArray(which) ? which : null); } else { box.hidden = true; box.replaceChildren(); } }
 let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };
@@ -284,7 +285,7 @@ language(spoken);
 const blind = !document.createElement('canvas').getContext('webgl2'); if (blind) { say("This browser can't draw the cube."); $('ways').hidden = $('mine').hidden = true; }
 /** A link from the guide (link.js). The reader's own cube stays in "My cubes". No such cube: the list; no such step: its first page. Here again with another link: that one. */
 async function linked() {
-  const a = linkOf(location.hash); if (!a) return false; if (at >= 0 && !$('guide').hidden) halt(); if (!await loaded()) { screen('begin'); return true; }
+  const a = linkOf(location.hash); if (!a) return false; if (at >= 0 && !$('guide').hidden) halt(); if (a.learn) { say(''); if (!LESSONS[a.learn]) screen('begin'); else teach(a.learn, Math.max(0, lesson(a.learn).findIndex(s => s.id === a.step))); return true; } if (!await loaded()) { screen('begin'); return true; }
   const c = bank.find(c => c.id === a.ready); if (!c) { screen('begin'); $('choose').click(); return true; }
   outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = own.idFor({ parts }); build(); at = bar.jumped = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
 }

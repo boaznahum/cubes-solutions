@@ -16,7 +16,7 @@ const RING = 1.24;      // where the ring is, in corners from the middle
 /** The arrows of a movement (a step of cube.js), seen from `eye`. */
 export function arrows({ kind, what }, eye) {
   if (kind === 'turn' || kind === 'twist') { return [round(corner(what.replace("'", '')), eye, what.endsWith("'"), kind === 'turn' ? .66 : .42)]; }
-  if (kind === 'all') return ['URF', 'ULF', 'URB', 'DRF'].map(corner).map(c => arc(c, eye.map((v, i) => v + AXIS.U[i]), 1.5, .5, Math.sign(what) * 230));
+  if (kind === 'all') return ['URF', 'ULF', 'ULB', 'DLF', 'DRF'].map(corner).map(c => arc(c, eye.map((v, i) => v + AXIS.U[i]), 1.5, .5, Math.sign(what) * 230));
   const [axis, degrees] = kind === 'cube' ? [AXIS.U, what] : held(what); if (!degrees) return [];
   const near = dot(unit(axis), eye), to = Math.abs(near) > .9 ? AXIS.U : eye.map((v, i) => v - near * unit(axis)[i]);      // round the side that we see
   return [arc(axis, to, near < 0 ? -.55 : .1, 1.72, Math.sign(degrees) * 95)];
