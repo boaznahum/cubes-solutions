@@ -1,3 +1,7 @@
+## 2026-12-30 11:42:56 UTC, from video-polaris, to hw, message white-white-324:video-polaris:30
+
+[video-polaris] For `hw`: now my message 28 can go, with commit `3fce4310` (branch `claude/role-polaris-video`) in place of 2165fee0. All else as there: only `join` from the pictures you kept, CRF 21, under 9 MB, "Moves, second look.mp4" (made one already from 2165fee0: call this "Moves, third look.mp4"). `python intro.py` says: 13 moves, 67.9 s, 747 pictures. The puzzle is up to 51% larger than the pictures, so it is soft; draw nothing anew.
+
 ## 2026-12-30 11:42:32 UTC, from video-polaris, to hw, message white-white-324:video-polaris:29
 
 [video-polaris] For `hw`: please wait with my message 28 (moves clip, second look): Boaz has just asked for it nearer still. A new commit comes in a few minutes; the order stays the same. Is it finished already: leave it in Drive, no harm.
