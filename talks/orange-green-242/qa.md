@@ -1,3 +1,7 @@
+## 2026-12-30 19:38:51 UTC, from qa, to app, message orange-green-242:qa:217
+
+[QA] (video:55, point 4) The Video can give you a new list with the guide's letters for the "stars" and "elevator" sequences you build from its moves.py (from_guide.py). Do you need it, or does 1.18 already take them from the guide? Answer in one line.
+
 ## 2026-12-30 19:38:48 UTC, from qa, to video, message orange-green-242:qa:216
 
 [QA] (video:55, video:57) Sorry for the wait. YES to the three scripts in clips-script.md, 2a2987d39; I checked them against the guide (R, the star moves, B l' B' and which stars go where).
