@@ -3,8 +3,9 @@
 
     python3 tools/sessions-watcher/due.py
 
-One line for each: "due ROLE session_ID MINUTES": the manager or a QA, MINUTES since its last clear (or since it took its
-role), 120 or more, and no request open. Nothing printed: nothing to do. Read from the inbox branch: no tokens.
+One line for each: "due ROLE session_ID TOKENS": any session whose context holds 360,000 tokens or more, 90% of 400,000
+(Boaz, 2026-12-30; before: 120 minutes since its last clear), and no request open. The tokens are in runs/ROLE.md, which
+the session writes itself. Nothing printed: nothing to do. Read from the inbox branch: no tokens.
 Nobody is asked from 23:00 to 07:00, Boaz's time.
 An open request is not repeated: "asked" again only after 120 minutes with no answer, "ready" waits for Boaz.
 """
@@ -23,8 +24,8 @@ def fields(path):
     return dict(line.split(": ", 1) for line in git("show", f"{REF}:{path}").splitlines() if ": " in line)
 
 
-def due(state, clear, now, most=120):
-    """state: the role's "state:" line; clear: the fields of clear/ROLE.md; now: seconds. Minutes, or None."""
+def due(state, clear, run, now, most=360000):
+    """state: the role's "state:" line; clear, run: the fields of clear/ROLE.md and runs/ROLE.md; now: seconds. Tokens, or None."""
     if not state.startswith("working since "):
         return None
     try:
@@ -32,12 +33,14 @@ def due(state, clear, now, most=120):
     except ValueError:
         return None
     kind, at = clear.get("state"), int(clear.get("at", 0))
+    last, used = int(run.get("last", 0)), int(run.get("context", 0))
     if kind == "ready" and at >= since:
         return None
-    if kind in ("asked", "cleared"):
-        since = max(since, at)
-    minutes = int((now - since) // 60)
-    return minutes if minutes >= most else None
+    if kind == "asked" and now - at < 7200:
+        return None
+    if kind == "cleared" and last <= at:      # the number is still from before the clear
+        return None
+    return used if used >= most and last >= since else None
 
 
 def night(now):
@@ -52,13 +55,13 @@ def main():
         return
     for path in git("ls-tree", "--name-only", REF, "roles/").split():
         role = path.removeprefix("roles/").removesuffix(".md")
-        if not (role == "manager" or role.endswith("-qa")):
+        if role == "hw":
             continue
         lines = fields(path)
         sid = lines.get("session", "").strip()
-        minutes = sid and due(lines.get("state", ""), fields(f"clear/{role}.md"), now)
-        if minutes:
-            print("due", role, f"session_{sid}", minutes)
+        used = sid and due(lines.get("state", ""), fields(f"clear/{role}.md"), fields(f"runs/{role}.md"), now)
+        if used:
+            print("due", role, f"session_{sid}", used)
 
 
 if __name__ == "__main__":

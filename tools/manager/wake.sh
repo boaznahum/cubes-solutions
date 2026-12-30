@@ -39,6 +39,7 @@ add)
   }
   save "background queue: from $from" added && echo "in the manager's background queue; it reads it $at" ;;
 take)
+  bash "$here/../role.sh" beat >/dev/null 2>&1      # the manager's own context, for due.py
   now=$(date +%s)
   taken() { echo "last: $now"; body "$old" | sed 's/^## new /## taken /'; }
   save "manager: took the background queue" taken || exit 1

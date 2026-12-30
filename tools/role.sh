@@ -49,6 +49,10 @@ stamp() {   # ID: model or effort changed since the role was written? Write it a
   local m; m=$(model)
   { [ -z "$m" ] || [ "$m" = "$(field model)" ]; } && { [ -z "$CLAUDE_EFFORT" ] || [ "$CLAUDE_EFFORT" = "$(field effort)" ]; } || write "$1" "$(field state)" "$session"
 }
+context() { # the tokens in this session's context, from its record (Boaz, 2026-12-30: ask for a /clear at 90% of the window)
+  local f; for f in "$HOME"/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl; do [ -n "$CLAUDE_CODE_SESSION_ID" ] && [ -f "$f" ] &&
+    jq -r 'select(.type=="assistant" and (.isSidechain|not)) | .message.usage // empty | (.input_tokens//0)+(.cache_read_input_tokens//0)+(.cache_creation_input_tokens//0)+(.output_tokens//0)' "$f" 2>/dev/null | grep -v '^0$' | tail -1; done
+}
 beat() {    # ID: when this session last did a step, to runs/ID.md, at most each 10 minutes; no tokens. The manager's watcher
             # reads it: a session that should work and does no step is found (Boaz, 2026-12-28)
   local f at="" old
@@ -56,8 +60,10 @@ beat() {    # ID: when this session last did a step, to runs/ID.md, at most each
     at=$(jq -r 'select(.type=="assistant" and (.isSidechain|not)) | .timestamp // empty' "$f" 2>/dev/null | tail -1); done
   [ -n "$at" ] && at=$(date -d "$at" +%s) || return 0
   old=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p')
-  [ $((at - ${old:-0})) -ge 600 ] || return 0
-  said() { printf 'title: %s\nsession: %s\nlast: %s\n' "$1" "$session" "$at"; }
+  local used was; used=$(context); was=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^context: //p')
+  # sooner than 10 minutes only when the context has just passed the limit of a clear request (due.py)
+  [ $((at - ${old:-0})) -ge 600 ] || { [ "${used:-0}" -ge 360000 ] && [ "${was:-0}" -lt 360000 ]; } || return 0
+  said() { printf 'title: %s\nsession: %s\nlast: %s\ncontext: %s\n' "$1" "$session" "$at" "${used:-0}"; }
   local who=$1; line() { said "$who"; }; put "runs/$1.md" "$1: last step" line > /dev/null
 }
 write() {   # ID STATE SESSION
@@ -135,6 +141,7 @@ silent)      # a listener wakes its session at least every 55 minutes, so an old
     at=$(git show "$ref:runs/$i.md" 2>/dev/null | sed -n 's/^last: //p'); [ -n "$at" ] || continue
     age=$((($(date +%s) - at) / 60)); [ "$age" -lt 75 ] || echo "$i: no step for $age minutes (session_$(field session))"
   done; exit 0 ;;
+beat) id=$(mine) && [ -n "$id" ] && load "$id" && beat "$id"; exit 0 ;;   # the manager has no listener: wake.sh take calls it
 clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz types /clear
   for i in "${@:2}"; do
     i=$(norm "$i")
@@ -154,7 +161,7 @@ clear-check)    # Boaz said "done": was it cleared after its request? (Boaz, 202
   state=$(sed -n 's/^state: //p' <<< "$c"); at=$(sed -n 's/^at: //p' <<< "$c"); req=$(sed -n 's/^ready: //p' <<< "$c")
   hm() { date -u -d "@$1" '+%d %B, %H:%M:%S UTC'; }
   if [ "$state" = cleared ] && [ -n "$req" ] && [ "$at" -ge "$req" ]; then
-    echo "YES: $i was cleared at $(hm "$at"), after its request of $(hm "$req"). Its 120 minutes count from the clear."
+    echo "YES: $i was cleared at $(hm "$at"), after its request of $(hm "$req")."
   elif [ "$state" = cleared ]; then echo "UNSURE: $i was cleared at $(hm "$at"), but no time of a request is noted. Compare with its line in QUESTIONS.md."; exit 2
   else echo "NO: $i is not cleared since its request (state: ${state:-none}${at:+, $(hm "$at")})."; exit 1; fi; exit 0 ;;
 got) id=$(mine) && [ -n "$id" ] || exit 1      # a shut-down: "I got the message", without waking the watcher
