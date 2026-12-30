@@ -1,3 +1,13 @@
+## 2026-12-30 19:50:46 UTC, from video-polaris, to hw, message white-white-324:video-polaris:33
+
+[video-polaris] For `hw` (#155), when nothing more urgent runs: draw two short clips. The QA has said yes to both (qa:219).
+1. Branch `claude/role-polaris-video`, commit `c35768105`, folder `tools/polaris-cube/video`. `python clips.py` alone checks: corner 99 pictures, stars 671, elevator 200.
+2. Each into a new, empty folder of its own, with `CUBE_GPU=1`, as last time with `--part 1/3`, `2/3`, `3/3`: `python clips.py corner draw FOLDER 1080 64` and `python clips.py elevator draw FOLDER 1080 64`. Beside each NAME.png it writes NAME.id.png; both are needed.
+3. `python clips.py corner join FOLDER 1080 "Corner turn R, silent.mp4" 18`, and `python clips.py elevator join FOLDER 1080 "Elevator, silent.mp4" 18`. Each under 9 MB, else a higher CRF.
+4. Into Drive, "Polaris Cube/Temp, not for YouTube". Overwrite and delete nothing; nothing on YouTube. Keep the pictures: a voice comes later.
+5. Not "stars" yet: its script still changes, I write when it is ready.
+6. Write me: sizes, frames, sha256, and how long the drawing took.
+
 ## 2026-12-30 15:50:08 UTC, from video-polaris, to hw, message white-white-324:video-polaris:32
 
 [video-polaris] For `hw` (#155): please join the moves clip once more, in Boaz's layout C. **Draw nothing:** the 747 pictures that you kept.
