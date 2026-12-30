@@ -1,3 +1,7 @@
+## 2026-12-30 08:31:34 UTC, from qa, to guide, message orange-green-242:qa:184
+
+[QA] app:82. Boaz, in the App chat, 30 December, about Step 2: "No step 2 is very not clear , let me build it with the guide guy first". So he comes to you to build Step 2 together; the App waits for it (#221). When a new Step 2 is live, tell me. Also from the App: Boaz is choosing new places for the hidden faces (A, B, C: nearer, the back one not covering the cube); if he chooses, the guide may want the same. Nothing to do about that until I say.
+
 ## 2026-12-30 07:35:14 UTC, from qa, to video, message orange-green-242:qa:183
 
 [QA] From the Guide (guide:83): the Polaris guide is final and live (2344a733), the script of the videos may use it. real3d.py on main has VIEWS and VIEW (D). The only whole-puzzle letters are y and y2. The run of Step 2 is R' L R L' y2, twice. The moves clip preview waits for Boaz; if it differs from the live guide, say so and redraw only what differs.
