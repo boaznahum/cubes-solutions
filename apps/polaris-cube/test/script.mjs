@@ -38,8 +38,8 @@ const says = (s, what) => {
   for (const { move: m, say } of s.acts.filter(a => a.move)) {
     const no = why => wrong(`${what}: "${say}" is said and the movement is ${m.kind} ${m.what}: ${why}`), t = m.kind === 'all' ? page : say, ways = t.match(/(anti)?clockwise/g) || [], way = m.kind === 'all' ? m.what > 0 ? 'anticlockwise' : 'clockwise' : m.what.endsWith("'") ? 'anticlockwise' : 'clockwise', where = Object.entries(PLACE).filter(([, p]) => say.includes(p) && !say.includes(`goes to the ${p}`));
     if (m.kind === 'hold') { if (!/^(y2?: t|T)urn the whole puzzle/.test(say) || /^y/.test(say) && say.split(':')[0] !== { UR: 'y', UB: 'y2' }[m.what]) no('the whole puzzle'); continue; }
-    if (say.startsWith('Turn the whole') || ways.some(w => w !== way)) no('another way'); if (m.kind === 'all' && !(/every corner/i.test(page) && ways.length)) no('every corner'); if (m.kind === 'twist' && !/^[frt]'?:/.test(say) && !(/^(Twist|This corner)/.test(say) && ways.length)) no('a twist');
-    const letter = say.match(/^([RLDBfrt]'?):/)?.[1]; if (letter && letter !== short(m)) no('another letter'); if (m.kind === 'turn' && !letter && !(/^(Up|Down)[:.]/.test(say))) no('a turn'); if (where.some(([c]) => c !== m.what.replace("'", '').toUpperCase())) no('another corner');
+    if (say.startsWith('Turn the whole') || ways.some(w => w !== way)) no('another way'); if (m.kind === 'all' && !(/every corner/i.test(page) && ways.length)) no('every corner'); if (m.kind === 'twist' && !/^[fr]'?:/.test(say) && !(/^(Twist|This corner)/.test(say) && ways.length)) no('a twist');
+    const letter = say.match(/^([RLTfr]'?):/)?.[1]; if (letter && letter !== short(m)) no('another letter'); if (m.kind === 'turn' && !letter && !(/^(Up|Down)[:.]/.test(say))) no('a turn'); if (where.some(([c]) => c !== m.what.replace("'", '').toUpperCase())) no('another corner');
     const go = say.match(/^(Right|Left) (up|down)/)?.[0]; if (go && called(m) !== go) no('another turn'); if (/^(Up|Down):/.test(say) && called(m) !== say.split(':')[0]) no('Up and Down');
   }
 };

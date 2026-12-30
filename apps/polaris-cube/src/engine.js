@@ -79,28 +79,27 @@ export function next(step, see, mine = null) {
   // --- Step 3, "Solving all the leaves"
   if (step === 'leaves') {
     if (!FACES.every(f => colour(f) && colour(f) === see[f])) return none();
-    // SIDE VERSION 4 (Boaz, 30 December 2026, with the numbers of tools/polaris-cube/corner_names.cjs: "3 target 2 source"; not the guide's way yet). The target is always Front (3, bottom front left), the store is Right (2, top front right). One shape: turn, a small twist, turn back.
-    //   D' f D   round Down (4): the leaf in the front gap of the store goes into the left gap of the target, and the one that was there goes to the store
-    //   B' r B   round Back (6): the store is filled: the leaf in the top gap of Top (5, top back left) goes into the front gap of the store
-    //   D r D' f D r D'   the target's own three leaves go one place round
-    // First the 4 bottom corners, each comes to Front in turn; then the bottom goes to the back, and the last 4 are in front. Each row from the model: tools/polaris-cube/leaves_rl_try.mjs row "D' f D"
+    // SIDE VERSION 5 (Boaz, 30 December 2026, with the numbers of tools/polaris-cube/corner_names.cjs: "3 target 2 source", then "check if can rotate only 5"; not the guide's way yet). The target is always Front (3, bottom front left), the source is Right (2, top front right), and only the half round Top (5, top back left) ever turns: 2 and 3 stay where they are.
+    //   T' r T   the leaf in the front gap of the source goes into the left gap of the target, and the one that was there goes to the source: just what D' f D did
+    //   T f T' f T f T'   the target's own three leaves go one place round
+    // A leaf that waits at another corner (5 or 8): tilt the whole puzzle round the target, until its corner is at Right. Nothing else can bring it: with turns round 5 alone a leaf of 5 stays at 5.
+    // First the 4 bottom corners, each comes to Front in turn; then the bottom goes to the back, and the last 4 are in front. Each row from the model: tools/polaris-cube/leaves_rl_try.mjs row "K' r K" (K there is T here)
     const base = mine?.base || colour('D'), down = FACES.find(f => colour(f) === base), left = CORNERS.filter(c => !finished(c)); if (!left.length) return { do: 'done' };
-    const low = left.filter(c => c.includes(down)), first = low.length > 0, now = first ? low : left, kept = now.find(c => piece(c) === mine?.corner), hs = HOLDS.filter(h => h.to[down] === (first ? 'D' : 'B'));
-    const S = (corner, twist, say) => [{ turn: corner + "'", say: 'Down' }, { twist, say }, { turn: corner, say: 'Up' }], is = (l, c, f) => set(l) === set(beside(c, f)), best = l => l.reduce((a, b) => { const i = a.cost.findIndex((x, i) => x !== b.cost[i]); return i >= 0 && b.cost[i] < a.cost[i] ? b : a; });
-    /** What can be done with this corner at F. go 1: a leaf from the store; 2: the store is filled; 3: a wrong leaf of this corner goes up to the store. */
-    const can = (c, go) => { const h = hs.find(h => where(h, c) === 'DLF'); if (!h) return []; const at = p => CORNERS.find(x => where(h, x) === p), store = at('URF'); if (!first && finished(store)) return []; const top = at('ULB'), third = at('DRB'), face = (x, f) => [...x].find(g => h.to[g] === f), open = [...c].filter(f => !right(c, f)), about = { corner: c, store, first, mine: { base, corner: piece(c) } }, wants = l => open.find(f => is(l, c, f));
+    const low = left.filter(c => c.includes(down)), first = low.length > 0, now = first ? low : left, kept = now.find(c => piece(c) === mine?.corner), hs = HOLDS.filter(h => (first ? 'DLF' : 'B').includes(h.to[down]));
+    const S = say => [{ turn: "ULB'", say: 'Down' }, { twist: 'urf', say }, { turn: 'ULB', say: 'Up' }], is = (l, c, f) => set(l) === set(beside(c, f)), best = l => l.reduce((a, b) => { const i = a.cost.findIndex((x, i) => x !== b.cost[i]); return i >= 0 && b.cost[i] < a.cost[i] ? b : a; });
+    /** What can be done with this corner at Front, in each of the ways to hold it there. go 1: a leaf from the source; 3: a wrong leaf of this corner goes to the source. */
+    const can = (c, go) => hs.filter(h => where(h, c) === 'DLF').flatMap(h => { const at = p => CORNERS.find(x => where(h, x) === p), store = at('URF'); if (!first && finished(store)) return []; const others = [at('ULB'), at('DRB')], face = (x, f) => [...x].find(g => h.to[g] === f), open = [...c].filter(f => !right(c, f)), about = { corner: c, store, first, mine: { base, corner: piece(c) } }, wants = l => open.find(f => is(l, c, f));
       if (go === 1) return [...store].flatMap(g => { const f = wants(leaf(store, g)); if (!f) return []; const m = until('URF', h.to[g], 'F'), n = until('DLF', h.to[f], 'L');
-        return [{ ...play('store', [...hold(h), ...clicks('URF', m).map(a => ({ ...a, say: 'pick' })), ...clicks('DLF', n).map(a => ({ ...a, say: 'open' })), ...S('DRF', 'dlf', 'in')], { ...about, place: f, source: store, leaf: g }), cost: [+(!first && right(store, g)), +!!m + +!!n, +!!m] }]; });
-      if (go === 2 && first) return [...top].flatMap(g => { const f = wants(leaf(top, g)), n = until('ULB', h.to[g], 'U'); return f ? [{ ...play('fill', [...hold(h), ...clicks('ULB', n).map(a => ({ ...a, say: 'pick' })), ...S('URB', 'urf', 'fill')], { ...about, place: f, source: top, leaf: g, to: face(store, 'F') }), cost: [+!!n] }] : []; });
-      if (go === 3) return open.flatMap(g => { const l = leaf(c, g), own = open.some(f => f !== g && is(l, c, f)), other = first && !finished(third) && [...third].some(f => !right(third, f) && is(l, third, f)); return own || other ? [{ ...play('away', [...hold(h), ...clicks('DLF', until('DLF', h.to[g], 'L')).map(a => ({ ...a, say: 'open' })), ...S('DRF', 'dlf', 'out')], { ...about, place: g, source: store, leaf: face(store, 'U'), own }), cost: [+(!first && right(store, face(store, 'F'))), +!own] }] : []; });
-      return []; };
-    // the corner that is begun first, then the others; a leaf in the store first, then a leaf for the store; and only then one goes up
-    for (const go of [1, 2]) if (kept) { const l = can(kept, go); if (l.length) return best(l); }
+        return [{ ...play('store', [...hold(h), ...clicks('URF', m).map(a => ({ ...a, say: 'pick' })), ...clicks('DLF', n).map(a => ({ ...a, say: 'open' })), ...S('in')], { ...about, place: f, source: store, leaf: g }), cost: [h.far, +!!m + +!!n, +!!m] }]; });
+      if (go === 3) return open.flatMap(g => { const l = leaf(c, g), own = open.some(f => f !== g && is(l, c, f)), other = others.some(o => !finished(o) && [...o].some(f => !right(o, f) && is(l, o, f))); return own || other ? [{ ...play('away', [...hold(h), ...clicks('DLF', until('DLF', h.to[g], 'L')).map(a => ({ ...a, say: 'open' })), ...S('out')], { ...about, place: g, source: store, leaf: face(store, 'U'), own }), cost: [+right(store, face(store, 'F')), +!own, h.far] }] : []; });
+      return []; });
+    // the corner that is begun first, then the others; a leaf that goes in first; and only then one goes out
+    if (kept) { const l = can(kept, 1); if (l.length) return best(l); }
     if (kept) { const l = can(kept, 3).filter(x => x.own); if (l.length) return best(l); }
-    for (const go of [1, 2, 3]) { const l = now.flatMap(c => can(c, go).map(x => ({ ...x, cost: [...x.cost, hs.find(h => where(h, c) === 'DLF').far] }))); if (l.length) return best(l); }
+    for (const go of [1, 3]) { const l = now.flatMap(c => can(c, go)); if (l.length) return best(l); }
     // "when a corner holds its own three leaves, each one place round, and no diagonal corner is left unfinished"
     const last = now.find(c => [...c].every(f => !right(c, f) && [...c].some(g => is(leaf(c, g), c, f)))); if (!last) return none();
-    const [f] = last, onward = [...last].find(g => is(leaf(last, g), last, f)) === after(last, f, 2), t = onward ? "'" : '', h = hs.find(h => where(h, last) === 'DLF') || HOLDS.find(h => where(h, last) === 'DLF'), row = [{ turn: 'DRF', say: 'Down' }, { twist: 'urf' + t, say: 'twist' }, { turn: "DRF'", say: 'Up' }];
+    const [f] = last, onward = [...last].find(g => is(leaf(last, g), last, f)) === after(last, f, 2), t = onward ? "'" : '', h = hs.find(h => where(h, last) === 'DLF') || HOLDS.find(h => where(h, last) === 'DLF'), row = [{ turn: 'ULB', say: 'Down' }, { twist: 'dlf' + t, say: 'twist' }, { turn: "ULB'", say: 'Up' }];
     return play('round', [...hold(h), ...row, { twist: 'dlf' + t, say: 'between' }, ...row], { corner: last, first, mine: { base, corner: piece(last) }, clockwise: onward });
   }
 
