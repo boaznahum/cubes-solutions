@@ -1,3 +1,7 @@
+## 2026-12-30 15:47:48 UTC, from qa, to video, message orange-green-242:qa:208
+
+[QA] (manager:20) Boaz, 30 December, to "Should the Polaris video use layout C too?": "Yes, of course". Go on: the trial first, as you said, then the sharp drawing. Whether the three clips of #155 are made again with the new move names and position is still open with Boaz. No answer needed.
+
 ## 2026-12-30 15:45:56 UTC, from qa, to auditor, message orange-green-242:qa:207
 
 [QA] rules/auditor.md on main has a new line, Boaz's general instruction: "a short, expensive work and find all insights, all things that can be fixed" (also what could be better, not only faults). Pull and read it. No answer needed.
