@@ -1,4 +1,4 @@
-Saved 2026-12-30 22:29 UTC, commit c25d0c948
+Saved 2026-12-30 22:32 UTC, commit 14d0dd65f
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -73,3 +73,5 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 
 **31 December, about 00:40. Side version 8** (artifact version 1798669728-aae5): new view of Step 3 (VIEW3 yaw -10; Boaz agrees, "but remember also the previous view" = yaw -25, noted in draw.js), names Left Right Front Top in place of numbers. Issue #227 has the to-do list (Boaz asked for it); its text: gh api issues/227.
 **Now: he wants to talk about Step 1.** My suggestion, not built, he has not answered: working place Front (3) in place of Down (4), with L / L' in place of R' / R, the whole puzzle goes the other way (y'), next corner = white, clockwise. Proven equal to today (tools/polaris-cube/step1_place.mjs: 1.5 turns, 12 of 12 orders have a good first corner). Why: one target in Steps 1 and 3, only the four named corners, and Top is seen three times better than Back (4176 against 1329 pixels). In the side version Step 1 still says "the place Down", which its lesson no longer names. reload.cjs on the side branch: runs over a minute, look at the result.
+
+Boaz on Step 1: "Step 1 is ok" (31 December): I took it as: it stays as it is (R, R', target Down); told him so. Picture of all letters: corner_names.cjs OUT.png letters (sent).
