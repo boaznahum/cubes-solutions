@@ -12,11 +12,12 @@ export function sentences() {
   for (const name in LESSONS) for (const s of lesson(name)) for (const a of s.acts) out.add(a.say || a);
   const walk = (v, path) => {
     if (typeof v === 'string') out.add(v); else if (typeof v !== 'function') Object.entries(v).forEach(([k, x]) => walk(x, path ? `${path}.${k}` : k));
-    else if (path === 'leaf.corner') CORNER.forEach(r => out.add(v(...r.map(n => letter[n])))); else if (WITH[path]) of(v, WITH[path]).forEach(t => out.add(t)); else if (/\.(twist|short)\./.test(path)) ['', "'"].forEach(way => out.add(v(way))); else throw new Error(`no words for ${path}`);
+    else if (path === 'leaf.corner') CORNER.forEach(r => out.add(v(...r.map(n => letter[n])))); else if (WITH[path]) of(v, WITH[path]).forEach(t => out.add(t)); else if (path === 'leaf.round.twist') ['', "'"].forEach(way => out.add(v(way))); else if (path === 'leaf.fetch.pick') ['r', "r'"].forEach(x => out.add(v(x))); else if (/^leaf\.(fetch|away)\.open$/.test(path)) ['f', "f'"].forEach(x => out.add(v(x)));
+    else throw new Error(`no words for ${path}`);
   };
   walk(mine, ''); return [...out];
 }
 const CORNER = at(0, 1, 2);
 /** An English sentence as the voice must say it: R' is "R prime", l is "small L", y2 is "Y two". (Hebrew: spoken() in src/he.js.) */
-export const aloud = t => t.replace("R', say R prime", 'R with a stroke, say R prime').replace(/2x2/g, 'two by two').replace(/\b([Ss]mall )?([RLBDldy])(['2]?)(?![\w'])/g, (_, small, l, more) => (small || (/[ld]/.test(l) ? 'small ' : '')) + l.toUpperCase() + ({ "'": ' prime', 2: ' two' }[more] || '')).replace(/^small/, 'Small');
+export const aloud = t => t.replace("R', say R prime", 'R with a stroke, say R prime').replace(/2x2/g, 'two by two').replace(/\b([Ss]mall )?([RLBFfry])(['2]?)(?![\w'])/g, (_, small, l, more) => (small || (/[fr]/.test(l) ? 'small ' : '')) + l.toUpperCase() + ({ "'": ' prime', 2: ' two' }[more] || '')).replace(/^small/, 'Small');
 if (process.argv[1]?.endsWith('sentences.mjs')) sentences().forEach(t => console.log(t));

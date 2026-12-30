@@ -8,7 +8,7 @@ import { Speed } from '../../shared/auto.js';
 import { about, ready } from './bank.js';
 import { PIECES, solved, step as move } from './cube.js';
 import { camera } from './render.js';
-import { Drawing, VIEW } from './draw.js';
+import { Drawing, VIEW, VIEW3 } from './draw.js';
 import { HIDDEN } from './flat.js';
 import { again as freeAgain, openFree } from './free.js';
 import { LESSONS, lesson } from './lesson.js';
@@ -27,11 +27,11 @@ import { OPEN, act } from './way.js';
 import { FIELD, T, page as words, turnPage } from './words.js';
 
 if (window.history.state?.again) window.history.replaceState(null, '');
-const $ = id => document.getElementById(id), KEEP = 'polaris-guided', SCREENS = ['begin', 'library', 'bank', 'mix', 'hand', 'check', 'lost', 'guide', 'play'];      // begin: the first screen. ('polaris-cube' is the live cube of free.js)
+const $ = id => document.getElementById(id), KEEP = 'polaris-guided', SCREENS = ['begin', 'tutorial', 'library', 'bank', 'mix', 'hand', 'check', 'lost', 'guide', 'play'];      // begin: the first screen. ('polaris-cube' is the live cube of free.js)
 $('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => bar.menu(on, left) });
 const INTRO = ['', '1 of 2: The pieces', '2 of 2: The moves'];
 const inLesson = () => !!LESSONS[from];
-const screen = name => { if (['begin', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide' || inLesson(); $('lessonBack').hidden = $('lesson').hidden = !(name === 'guide' && inLesson()); $('twoWays').hidden = inLesson(); $('lang').hidden = name !== 'begin'; $('playBack').hidden = name !== 'play'; $('mineBack').hidden = name !== 'library'; $('name').hidden = !['begin', 'play'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
+const screen = name => { if (['begin', 'tutorial', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide' || inLesson(); $('lessonBack').hidden = $('lesson').hidden = !(name === 'guide' && inLesson()); $('twoWays').hidden = inLesson(); $('lang').hidden = name !== 'begin'; $('playBack').hidden = name !== 'play'; $('mineBack').hidden = !['library', 'tutorial'].includes(name); $('name').hidden = !['begin', 'play'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 const say = t => { say.now = t; $('problem').textContent = T(t); $('problem').hidden = !t; }, pause = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- a scrambled cube, or a ready one
@@ -49,7 +49,7 @@ $('mixNew').onclick = mix;
 $('mixGo').onclick = () => begin(mixed, 'scramble');
 $('mixBack').onclick = $('bankBack').onclick = $('mineBack').onclick = $('playBack').onclick = () => screen('begin');
 const play = async () => { say(''); screen('play'); address('turn'); await openFree(); freeAgain(); };
-$('free').onclick = play;
+$('free').onclick = play; $('tutorialLink').onclick = () => { say(''); screen('tutorial'); };
 const pictures = (list, cubes) => [...list.querySelectorAll('canvas')].forEach((e, i) => new Drawing(e, true).show(cubes[i]));
 let bank = null;
 const loaded = async () => { try { bank ||= await (await fetch('cubes.json', { cache: 'no-cache' })).json(); say(''); return true; } catch { say('The cubes could not be loaded. Check your connection and try again.'); return false; } };
@@ -136,7 +136,7 @@ function again(done) { halt(done); keep(); line('Press Next to go on.'); }
 let outer = null;
 function teach(name, page = 0, back = null, still = false, done = null) { unlock(still); outer = back; from = name; parts = [lessonPart(lastWay())]; build(); at = Math.min(page, steps.length - 1); $('lesson').textContent = T(LESSONS[name][0]); screen('guide'); if (still) again(doneOf(at, done)); else go(at); }
 /** done: the reader has seen the last page. */
-function leave(done = false) { const back = outer, step = done && LESSONS[from][1] === 'step'; halt(); outer = null; if (back) begin(null, back.from, back, true); else if (step) $('step1').click(); else { from = 'bank'; screen('begin'); } }
+function leave(done = false) { const back = outer, step = done && LESSONS[from][1] === 'step'; halt(); outer = null; if (back) begin(null, back.from, back, true); else if (step) $('step1').click(); else { from = 'bank'; screen('tutorial'); } }
 $('puzzle').onclick = () => { say(''); teach('puzzle'); }; $('learnMoves').onclick = () => { say(''); teach('moves'); };
 $('lessonBack').onclick = () => leave();
 for (const b of document.querySelectorAll('[data-lesson]')) b.onclick = () => { keep(); halt(); teach(b.dataset.lesson, 0, kept()); };
@@ -201,7 +201,7 @@ const facesOf = s => s.shows || HIDDEN;      // shows: only these hidden faces; 
 /** The buttons over the drawing on this kind of page: the cube keeps clear of them. Also of "Moves" where it is hidden: the cube keeps its size and its place. */
 drawing.boxes = () => { const at = $('cube').getBoundingClientRect(); return ['pace', 'movesBtn', drawing.page.split(' ')[1]].filter(Boolean).map(id => { const e = $(id), was = e.hidden; e.hidden = false; const r = e.getBoundingClientRect(); e.hidden = was; return [r.left - at.left, r.top - at.top, r.right - at.left, r.bottom - at.top]; }); };
 /** What a page shows beside the cube or in its stead: the simple cube, large or as a small map (Step 1), the numbers of the corners, or moves as small cubes. */
-function extras(s) { drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.inSight = !!s.inSight; drawing.only = s.shows || null; drawing.out = s.out || ''; drawing.page = `${words.lang} ${s.stage === 'stars' ? 'tips' : s.map || s.was ? 'map' : ''}`; $('movesBtn').hidden = $('lostBtn').hidden = inLesson() || s.stage === 'intro'; $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
+function extras(s) { drawing.view = s.stage === 'leaves' ? VIEW3 : null; drawing.close = null; Object.assign(drawing, { simple: s.simple || null, numbers: s.numbers || null }); drawing.stays = s.stays; drawing.inSight = !!s.inSight; drawing.only = s.shows || null; drawing.out = s.out || ''; drawing.page = `${words.lang} ${s.stage === 'stars' ? 'tips' : s.map || s.was ? 'map' : ''}`; $('movesBtn').hidden = $('lostBtn').hidden = inLesson() || s.stage === 'intro'; $('map').hidden = !s.map && !s.was; if (s.map) map($('map'), s.map.front, s.map.numbers); if (s.was) before($('map'), s.was, camera(VIEW.yaw, VIEW.pitch).slice(6), s.stays); moves(!!s.chart, s.chart); }
 /** The names of the moves over the cube: on their own page, and at any time with the button "Moves". Then the button says "Close"; the button back and a tap on the list close it too. */
 function moves(on, which = null) { const box = $('chart'); $('cubebox').classList.toggle('asked', asked); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, Array.isArray(which) ? '' : `${T(SAY.names.chart)} ${T(SAY.names.stroke)}`, camera(VIEW.yaw, VIEW.pitch).slice(6), Array.isArray(which) ? which : null); } else { box.hidden = true; box.replaceChildren(); } }
 let asked = false; const ask = on => { if (asked === on) return; asked = on; bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };
@@ -289,7 +289,7 @@ $('lostYes').onclick = () => {
   const { step, done } = past[back].on; screen('guide');
   if (done < steps[step].turn.length) go(step, done); else { at = step; again(null); }      // the rest of its movements
 };
-$('again').onclick = () => { halt(); parts = [{ ...parts[0], way: wayNow() }]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press New cube.'); };
+$('again').onclick = () => { halt(); parts = [{ ...parts[0], way: wayNow() }]; build(); go(0); $('where').textContent = T('Your cube must look like this, or press Home.'); };
 $('restart').onclick = () => { if (!inLesson()) keep(); halt(); screen('begin'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 new ResizeObserver(() => { if (!$('guide').hidden && drawing.last && !drawing.moving) drawing.show(...drawing.last); }).observe($('cubebox'));

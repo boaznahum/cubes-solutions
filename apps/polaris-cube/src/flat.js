@@ -6,7 +6,9 @@ import { camera } from './render.js';
 import { AFTER, leafPlace, look } from './see.js';
 import { OPEN } from './way.js';
 
-const CAM = camera(GUIDE.view.yaw, GUIDE.view.pitch);
+const USUAL = camera(GUIDE.view.yaw, GUIDE.view.pitch); let CAM = USUAL;
+/** From where the next drawing looks. Its hidden faces stand at the same places on the screen and look the same as from the usual point of view, like doors that are turned to the reader (Step 3, #227). */
+export const lookFrom = view => { CAM = view.yaw === GUIDE.view.yaw && view.pitch === GUIDE.view.pitch ? USUAL : camera(view.yaw, view.pitch); };
 /** The middle of a floating face from the middle of the cube, on the picture: [direction in degrees, how far in half edges, its size], the same numbers as in the guide's figures.py (PLACE); OUT: how far out where the arrow of a move stands before it (its OUTER). */
 const WHERE = { R: [12, 1.9, 1], B: [126, 2.42, .8], D: [-90, 1.88, 1] }, OUT = { R: 2.65, B: 2.7, D: 2.4 };
 export const HIDDEN = Object.keys(WHERE), UNSEEN = 'DRB';      // the sides that we don't see, and the one corner
@@ -33,7 +35,8 @@ export function layout(cube) {
 const path = (g, pts) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); };
 /** The same with round corners. */
 const soft = (g, pts, r) => { const n = pts.length, to = (a, b) => a.map((v, i) => v + (b[i] - v) * r); g.beginPath(); pts.forEach((p, i) => { const a = to(p, pts[(i + n - 1) % n]), b = to(p, pts[(i + 1) % n]); if (i) g.lineTo(...a); else g.moveTo(...a); g.quadraticCurveTo(...p, ...b); }); g.closePath(); };
-const moved = (p, f, { at, size }) => p.map((v, i) => (v - AXIS[f][i]) * size + at[i]), slid = (at, f, place) => p => at(place ? moved(p, f, place) : p);
+const facing = v => { const on = [0, 3, 6].map(r => USUAL[r] * v[0] + USUAL[r + 1] * v[1] + USUAL[r + 2] * v[2]); return [0, 1, 2].map(i => CAM[i] * on[0] + CAM[3 + i] * on[1] + CAM[6 + i] * on[2]); };
+const moved = (p, f, { at, size }) => { const v = p.map((v, i) => (v - AXIS[f][i]) * size); return (CAM === USUAL ? v : facing(v)).map((v, i) => v + at[i]); }, slid = (at, f, place) => p => at(place ? moved(p, f, place) : p);
 /** One face of the puzzle at its place (of places()). at: a point of the puzzle -> pixels; s: half an edge in pixels; grey(piece); marks: [[place, colour, alpha]] get an outline. */
 export function face(g, at, lay, f, { place, s, grey = () => false, pale = null, marks = [] }) {
   const to = slid(at, f, place), a = Object.keys(AXIS).filter(x => AXIS[x].every((v, i) => !v || !AXIS[f][i])), u = AXIS[a[0]], v = AXIS[a.find(x => AXIS[x].every((n, i) => !n || !u[i]))], corner = (x, y) => to(AXIS[f].map((n, i) => n + x * u[i] + y * v[i]));
@@ -76,7 +79,7 @@ export function word(g, text, x, y, { colour, size, bold = 600, align = 'center'
 export function room(w, h, faces, stand, { boxes = [], size = null, front = FRONT, pad = 3 } = {}) {
   const pts = [], turn = [...Array(36).keys()].map(i => i / 18 * Math.PI), names = []; for (const a of turn) pts.push([ROUND * Math.cos(a), ROUND * Math.sin(a)]);
   for (const f of faces) {
-    const [x, y] = stand[f].on, k = stand[f].size, [u, v] = [0, 1, 2].filter(i => !AXIS[f][i]).map(i => [CAM[i] * k, CAM[3 + i] * k]); names.push([x + NAME[f][1], y + NAME[f][2], 1.75 * NAME[f][3]]);
+    const [x, y] = stand[f].on, k = stand[f].size, [u, v] = [0, 1, 2].filter(i => !AXIS[f][i]).map(i => [USUAL[i] * k, USUAL[3 + i] * k]); names.push([x + NAME[f][1], y + NAME[f][2], 1.75 * NAME[f][3]]);
     for (let a = -1; a <= 1; a += .25) for (let b = -1; b <= 1; b += .25) if (Math.max(Math.abs(a), Math.abs(b)) === 1) pts.push([x + a * u[0] + b * v[0], y + a * u[1] + b * v[1]]);
   }
   if (size) names.push([...front, 0]); if (front === FRONT_D) pts.push([2.1, -1], [2.1, -1.75]);      // the arrow at the lower right
