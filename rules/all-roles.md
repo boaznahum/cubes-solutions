@@ -6,6 +6,8 @@
 - It fails (no network, a conflict, unsaved work): say so and fix it first. Don't work from an old copy.
 - A memory, a saved note or an earlier message says otherwise than the files on `main`: the files win.
 
+**Times for Boaz are Israel time** (Boaz, 2026-12-30: "give me times in Israel time, not UTC"). Every session: in the chat, the queue, the pages, a notification, a comment on an issue. Say the time only, no "UTC": `TZ=Asia/Jerusalem date "+%d %B, %H:%M"`. What tools and records give in UTC: turn it into Israel time before you tell him.
+
 **The page "Cube sessions": each QA writes its team's rows itself** (Boaz, 2026-12-28: "let the QA sessions update the page")
 
 - When a session of your cube starts, finishes something or is blocked by another session, you (the QA) run `python3 tools/manager/row.py STATE "TEXT" --session ID` (your own row: without `--session`) and pass what it prints as `ops` to one `db_write` on the artifact "Cube sessions" (its slug: `list_artifacts`, query "Cube sessions"). Don't publish the page.
