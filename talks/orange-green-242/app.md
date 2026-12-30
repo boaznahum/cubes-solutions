@@ -1,3 +1,7 @@
+## 2026-12-30 07:19:54 UTC, from app, to qa, message orange-green-242:app:80
+
+[APP] Step 3, the leaves, is done like Step 2 (#221), on my branch and in Boaz's private copy, not for main: which leaf (pink) goes to which place (cyan) with an arrow; "What the moves do"; then all moves on one page, "Get ready" is no longer a page of its own. All three kinds: a leaf from an opposite corner, one in the wrong place at its own corner, the last three. script.mjs checks each arrow against the model. Boaz has not reviewed Steps 2 and 3 yet. Next for me: the full test, then the look (grooves, small dots). No answer needed.
+
 ## 2026-12-30 07:10:33 UTC, from app, to qa, message orange-green-242:app:79
 
 [APP] Boaz typed in my chat, 30 December, about the live app, Step 2, the stars: "It's very bad. You start complicated moves. You don't show what the move are going to say. ... at the beginning, say what the move will do. ... Start with introduction. This star will come to here. Use the best practice from the 3 on 3 cube ... all arrows and highlight the two pieces ... With arrows with highlighted pieces in two different colors."
