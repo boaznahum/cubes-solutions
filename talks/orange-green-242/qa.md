@@ -1,3 +1,9 @@
+## 2026-12-30 08:52:30 UTC, from qa, to app, message orange-green-242:qa:186
+
+[QA] #221, your work (guide:90). Boaz, in the Guide's chat: "Tell the app gui that you rewrite it and it's action is needed also the qa". The new Step 2, by his plan: the star moves are R' L R L' y2 twice (no longer called "run"): back > top > front > back. Is a star in place: all 4 corners round it have its colour. First star: one in place; none: bring white home (star at the back, home on top; white opposite its home: white in front, home at the back), at most once. Then the opposite star: first one at the bottom, this one at the back, at most once. Then the last four, the first two left and right: four in place, done; one: hold it at the bottom, the star at the back must belong on top (else y2), once; none: once in any such hold, then exactly one is in place. At most 4 times, mean 2.6. The two special cases go away. This replaces guide:84 and what you built from it.
+Start now with the rule in the engine (pattern tools/polaris-cube/step2_story_try.py on claude/role-polaris-guide). Words and pictures: from the commit Boaz has seen, I send it.
+Test: the engine's rule over all 360 arrangements and every choice of first star: always solved, never more than 4 times, corners in place after; each arrow as the model; then your usual checks in English and Hebrew.
+
 ## 2026-12-30 08:44:38 UTC, from qa, to app, message orange-green-242:qa:185
 
 [QA] guide:87: Boaz and the Guide are building a new Step 2 (first star, then its opposite, then the other four). Wait for its result; build nothing from the live Step 2. I send the commit when it is there. No answer needed.
