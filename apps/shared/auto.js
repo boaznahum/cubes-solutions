@@ -3,17 +3,16 @@
 // Auto: while the switch is on, the guiding goes on without Next, to the solved cube. The app gives:  box: #pace;  PACE: its times (autoBreak, autoTurn, autoLongest);
 //   turned(on): the reader tapped the switch;  hold(): Pause, if something runs, because the phone was locked or shows another app.
 // The app calls:  show(end, runs) whenever its buttons change;  rest() after a page;  end() where Auto is over: the last page, "I'm lost", "Start again", "New cube".
-// Speed: one button, each tap the next one of slow, normal, fast. The app gives:  box, and turned(to);  it calls show(now), and spoken(audio, rate) for the voice.
-const WORDS = { en: { auto: 'Auto', plays: 'Plays by itself to the solved cube', group: 'Playing', speed: 'Speed', change: 'Change the speed', slow: 'Slow', normal: 'Normal', fast: 'Fast' }, he: { auto: 'אוטומטי', plays: 'ממשיך לבד עד הקובייה הפתורה', group: 'ניגון', speed: 'מהירות', change: 'שינוי המהירות', slow: 'לאט', normal: 'רגיל', fast: 'מהר' } };
-const words = () => WORDS[document.documentElement.lang] || WORDS.en, SPEEDS = ['slow', 'normal', 'fast'];
+// Speed: one button, each tap the next one of slow, normal, quick, fast. The app gives:  box, PACE, and turned(to);  quick (#225) is there only when the app gives its PACE and PACE.spoken has it;  it calls show(now), and spoken(audio, rate) for the voice.
+const WORDS = { en: { auto: 'Auto', plays: 'Plays by itself to the solved cube', group: 'Playing', speed: 'Speed', change: 'Change the speed', slow: 'Slow', normal: 'Normal', quick: 'Quick', fast: 'Fast' }, he: { auto: 'אוטומטי', plays: 'ממשיך לבד עד הקובייה הפתורה', group: 'ניגון', speed: 'מהירות', change: 'שינוי המהירות', slow: 'לאט', normal: 'רגיל', quick: 'זריז', fast: 'מהר' } };
+const words = () => WORDS[document.documentElement.lang] || WORDS.en, SPEEDS = ['slow', 'normal', 'quick', 'fast'];
 // 64 x 92 points: on a phone of 320 x 568, and on its side, there is no room for more without covering the cube
 const LOOK = `#cubebox { position: relative; } #pace { position: absolute; bottom: 0; inset-inline-start: 0; width: 64px; }
 #pace button { display: grid; place-items: center; align-content: center; gap: 3px; box-sizing: border-box; width: 100%; height: 46px; min-height: 0; padding: 0; font-size: .8rem; line-height: 1.1; white-space: nowrap; } #pace button:focus-visible { position: relative; z-index: 1; }
 #pace #auto { border-radius: 10px 10px 0 0; } #pace #speed { border-radius: 0 0 10px 10px; border-top: 0; }
 #auto i { display: block; box-sizing: border-box; width: 30px; height: 16px; border-radius: 9px; background: var(--muted); padding: 2px; } #auto i::before { content: ''; display: block; width: 12px; height: 12px; border-radius: 6px; background: var(--bg); }
 #auto[aria-pressed=true] { border-color: var(--accent); color: var(--accent); } #auto[aria-pressed=true] i { background: var(--accent); } #auto[aria-pressed=true] i::before { margin-inline-start: 14px; } #auto:disabled { opacity: .45; }
-#speed i { display: flex; align-items: flex-end; gap: 3px; height: 16px; } #speed b { width: 6px; height: 7px; border-radius: 2px; background: var(--line); } #speed b:nth-child(2) { height: 11px; } #speed b:nth-child(3) { height: 15px; }
-#speed[data-now=slow] b:first-child, #speed[data-now=normal] b:not(:last-child), #speed[data-now=fast] b { background: var(--fg); }
+#speed i { display: flex; align-items: flex-end; gap: 3px; height: 16px; } #speed b { width: 6px; border-radius: 2px; background: var(--line); } #speed b.on { background: var(--fg); }
 #next.unasked:not(:disabled) { background: var(--bg); color: var(--accent); border-color: var(--accent); }`;      // Next isn't needed in Auto: an outline, not filled
 /** A button of the group: a small picture, its word below. */
 function add(box, id, ...picture) {
@@ -22,9 +21,13 @@ function add(box, id, ...picture) {
 }
 
 export class Speed {
-  #now = 'normal';
-  constructor({ box, turned }) { this.button = add(box, 'speed', ...SPEEDS.map(() => document.createElement('b'))); this.button.onclick = () => turned(SPEEDS[(SPEEDS.indexOf(this.#now) + 1) % 3]); }
-  show(now) { this.#now = now; const w = words(), b = this.button; b.dataset.now = now; b.lastChild.textContent = w[now]; b.title = w.change; b.setAttribute('aria-label', `${w.speed}: ${w[now]}`); b.parentElement.setAttribute('aria-label', w.group); }
+  #now = 'normal'; #levels;
+  constructor({ box, PACE, turned }) {
+    const l = this.#levels = SPEEDS.filter(s => PACE ? s in PACE.spoken : s !== 'quick');
+    this.button = add(box, 'speed', ...l.map((_, i) => { const bar = document.createElement('b'); bar.style.height = Math.round(7 + 8 * i / (l.length - 1)) + 'px'; return bar; }));      // the bars grow from 7 to 15 points
+    this.button.onclick = () => turned(l[(l.indexOf(this.#now) + 1) % l.length]);
+  }
+  show(now) { this.#now = now; const w = words(), b = this.button; b.querySelectorAll('b').forEach((bar, i) => bar.classList.toggle('on', i <= this.#levels.indexOf(now))); b.dataset.now = now; b.lastChild.textContent = w[now]; b.title = w.change; b.setAttribute('aria-label', `${w.speed}: ${w[now]}`); b.parentElement.setAttribute('aria-label', w.group); }
   /** The recorded voice so many times as fast, at once, also in the middle of a sentence; the pitch stays. Both numbers: a new clip begins at the default one. */
   static spoken(audio, rate) { audio.defaultPlaybackRate = audio.playbackRate = rate; audio.preservesPitch = true; }
 }
