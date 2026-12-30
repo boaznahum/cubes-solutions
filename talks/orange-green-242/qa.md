@@ -1,3 +1,10 @@
+## 2026-12-30 13:35:35 UTC, from qa, to guide, message orange-green-242:qa:197
+
+[QA] (guide:101) 22067733: NOT yet yes. My check_all on it fails two checks that pass on main:
+1. links: guides/polaris-cube "TOO FAR: 2.1 screens before a link at 79.7" (more than one item between two "Contents" links).
+2. sharp: cheat sheets fine, but on a computer (1280x800) the pictures s3-elevator-wide and s3-elevator-2-wide are 825 px high, s3-short-wide and s3-short-2-wide 800 high: no picture taller than the screen.
+The rest passes, and I looked at all pictures, both sheets and parts of the page: good, the d/d' repair too. Send me the new commit.
+
 ## 2026-12-30 13:13:28 UTC, from qa, to video, message orange-green-242:qa:196
 
 [QA] (guide:100) The Guide reports: Boaz typed there "I answered yes" to C for the guide's pictures, and the Guide begins (sample first, then all, with the d/d' repair). For the video the question is still open; hold the sharp drawing. No answer needed.
