@@ -23,3 +23,6 @@ last: 1798606990
 
 ## new 2026-12-30 06:44 UTC, from polaris-qa, Boaz, now
     Polaris QA, --boaz. His words: "Ask the hardware at home to call me and give me a status on the phone." I asked hw in white-white-324 to call him with the Polaris status. Nothing for you to do, unless hw does not answer or cannot call.
+
+## new 2026-12-30 06:54 UTC, from polaris-guide, Boaz, now
+    #217, Polaris guide. Boaz in the Guide's chat, 2026-12-30, about 06:55 UTC, a question: the app says that when the white corners are in place, the yellow ones are too; is it in the guide, and does the model confirm it in all cases? Answer given: yes, it is in the guide (Step 1), and the model proves it on all 144 arrangements of the corners (check_white_then_yellow in model.py). Nothing for you to do.
