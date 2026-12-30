@@ -47,5 +47,12 @@ In Step 3 a corner that is finished keeps its colours in all the pictures after 
 - **The clip of all the moves:** without `l` and `d`, with the new `B`, `F`, `f`, `r`.
 - 1 (`R`) and 2 (the star moves) stay.
 
-## 6. Nothing for the guide
+## 6. The order of the introduction: settled
+Boaz, 31 December: "faces are part of cube parts and names", so "Which side is the front?" comes right after the pieces, before any move. And the moves belong to the part that describes the pieces ("combine them"), each one played, with its straight arrow ("the perpendicular vector is good, keep it").
+
+The app's order now, 16 pages: check your puzzle, the pieces, which side is the front, the turning position, the gaps of a star, four corners have a name, `R R'`, what turns and what stays (with `R`), `L L'`, `B B'`, `F F'`, `r r'`, `f f'`, `y y2`, read a sequence, three steps. The guide has "Which side is the front" after the turns and twists.
+
+Links to one move (#220): `#learn=moves&step=R`, `Rp` for `R'`, and so on; `front`, `star`, `corners` open the introduction there.
+
+## 7. Nothing for the guide
 Step 1 stays as it is (Boaz: "Step 1 is ok"). Step 2 is the guide's.
