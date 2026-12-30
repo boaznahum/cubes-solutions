@@ -5,7 +5,7 @@
 // close: {place, round}: a small picture beside the cube, the corner at this place as you look straight at it; round: with the arrow from white to the next colour.
 // faces: the hidden faces ('B') that float beside the cube, because a piece in question is there; then: the ones after its movements, if they are others. sequence: the moves of the title, one after the other; arrows: each of them has its arrow, because they are not always the same ones.
 // Two ways. "beginner": with the reasons; "advanced": what to do.
-import { AXIS, cap, held as turned, nameOf, on, corner, solved, spin, step as move } from './cube.js';
+import { AXIS, CORNERS, cap, held as turned, nameOf, on, corner, solved, spin, step as move } from './cube.js';
 import { next } from './engine.js';
 import { lesson } from './lesson.js';
 import { AFTER, leafPlace, look, rightLeaves } from './see.js';
@@ -145,7 +145,8 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
     round++; count = was; const nth = (runs[hit.case] = (runs[hit.case] || 0) + 1), long = slow && nth <= (hit.case === 'elevator' ? 3 : 1), tell = (...l) => (long ? l.flat() : []);      // the reasons and a page of its own for the preparation: only for the beginner's first ones of each kind
     const at = (place, colour) => ({ piece: pieceAt(cube, place), colour }), mine = round3 ? [...hit.corner].map(f => at(`${hit.corner}:${f}`, 'orange')) : [at(`${hit.source || hit.corner}:${hit.leaf}`, 'orange')], target = { place: hit.corner, colour: 'cyan' }, spot = place => ({ place, colour: 'cyan' });
     const held = { elevator: 'DRF', short: 'DRF', round: 'ULF' }[hit.case], room = round3 ? [] : [at(`${hit.corner}:${hit.place}`, 'cyan')], corners3 = [hit.source, hit.corner], where = q => (q.startsWith('leaf') ? leafPlace(cube, q).split(':')[0] : nameOf(cap(cube.pose[q], q)));
-    const near = new Set(Object.keys(cube.pose).filter(q => q.startsWith('star') || corners3.includes(where(q)))), colour3 = q => near.has(q), hidden = [...corners3.filter(Boolean)].every(c => [...c].some(f => !HIDDEN.includes(f))) ? [] : ['R'], faces = [...new Set([...(round3 ? [...hit.corner] : [hit.leaf]).filter(f => HIDDEN.includes(f)), ...hidden])];
+    const good = rightLeaves(see), finished = CORNERS.map(nameOf).filter(c => [...c].every(f => good.includes(`${c}:${f}`)));      // what is finished keeps its colours in all that comes after: the corners of Step 1, the stars of Step 2, and a corner's 3 leaves (Boaz, 2026-12-30)
+    const near = new Set(Object.keys(cube.pose).filter(q => !q.startsWith('leaf') || corners3.includes(where(q)) || finished.includes(where(q)))), colour3 = q => near.has(q), hidden = [...corners3.filter(Boolean)].every(c => [...c].some(f => !HIDDEN.includes(f))) ? [] : ['R'], faces = [...new Set([...(round3 ? [...hit.corner] : [hit.leaf]).filter(f => HIDDEN.includes(f)), ...hidden])];
     const floats = c => [...new Set([...room, ...mine].map(m => leafPlace(c, m.piece).split(':')[1]).filter(f => HIDDEN.includes(f)))], after = l => l.reduce((c, a) => move(c, a.m).next, cube);      // the hidden faces with the leaf or its place, before and after the movements
     const now = [{ ...target, place: held }, ...mine], seen = [...room, ...mine], title = round3 ? 'The last three leaves' : `${Big(NAMES[two[0]])}-${NAMES[two[1]]} leaf`;
     // the arrows: the leaf in question -> its place, the outlined one: that goes with its corner, if this twists. The last three: each to the one that is in its place now, from the model
