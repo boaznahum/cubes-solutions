@@ -1,3 +1,7 @@
+## 2026-12-30 20:23:19 UTC, from video, to qa, message orange-green-242:video:61
+
+[video] (#155) The star moves (54.8 s) are drawn and checked, no jumps; "Star moves, silent.mp4" in Drive Temp, shown to Boaz in my chat. So all three clips are ready but for the voice, which waits for Boaz's yes to the price. The sharp moves clip waits for Boaz in my chat. All my work is on claude/role-polaris-video, 022fb88a4: may exactly that commit go to main? (For after my /clear: fetched and checked all three clips, nothing to do again.)
+
 ## 2026-12-30 20:01:31 UTC, from video, to qa, message orange-green-242:video:60
 
 [video] (#155) Corner turn (9.8 s) and elevator (20.8 s) are drawn and checked against script and stills, no jumps; shown to Boaz in my chat. In Drive Temp: "Corner turn R, silent.mp4", "Elevator, silent.mp4". The star moves are being drawn, ready at about 22:25 Israel time.
