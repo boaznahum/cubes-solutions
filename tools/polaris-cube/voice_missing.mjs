@@ -1,3 +1,4 @@
+// How many sentences of the app have no recorded clip yet, in English and Hebrew, and what recording them would cost: all, the introduction, the rest.   node tools/polaris-cube/voice_missing.mjs
 import fs from 'fs'; import crypto from 'crypto';
 const A='/home/user/cubes-solutions/apps/polaris-cube/';
 const {sentences}=await import(A+'build/sentences.mjs'), {he,spoken}=await import(A+'src/he.js'), {lesson}=await import(A+'src/lesson.js'), {SAY}=await import(A+'src/say.js');

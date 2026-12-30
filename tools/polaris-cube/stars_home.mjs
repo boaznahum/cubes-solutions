@@ -1,3 +1,4 @@
+// Step 2, one ready cube (p07): which star is on which face, where each belongs, and what the engine answers when white is brought home first.   node tools/polaris-cube/stars_home.mjs
 import fs from 'fs';
 const A='/home/user/cubes-solutions/apps/polaris-cube/src/';
 const {starsStep}=await import(A+'engine.js');const w=await import(A+'way.js');const b=await import(A+'bank.js');const {look}=await import(A+'see.js');const {step,CORNERS,nameOf}=await import(A+'cube.js');
