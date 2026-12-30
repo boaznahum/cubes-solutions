@@ -46,6 +46,9 @@ Nothing.
 
 ## Pending
 
+**[Polaris app]** (30 December, asked at 13:42) Shall the introduction teach the pieces too, or only the moves as now? Answer: pieces too / moves only.
+
+Answered: (the voice recording, 30 December, "Yes" in the app chat; English recorded, Hebrew waits until the fixes are over.)
 Answered: (the Polaris clip of the moves, 30 December: "The movie is good", with a closer and bigger view and moving shadows to check; to the Polaris video and QA.)
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
@@ -142,7 +145,7 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1w. *Question.* **[Polaris app]** (29 December, 23:32) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
 
-2a. *Question.* **[Polaris app]** (30 December, 12:40) May it record all the missing sentences now, English and Hebrew, for about $0.54? Answer in https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r
+2c. *Question.* **[Polaris app]** (30 December, 13:42) The hidden faces: choose A (nearer, cube 10% bigger), B (back face behind the cube, 6%) or C (behind and smaller, 17%, the app recommends it). Its four pictures are in https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r
 
 1x. *Notification.* **[Polaris guide]** (30 December, 09:36) The whole new guide is live (#222): https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
