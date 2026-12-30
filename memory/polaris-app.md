@@ -1,4 +1,4 @@
-Saved 2026-12-30 22:32 UTC, commit 14d0dd65f
+Saved 2026-12-30 22:45 UTC, commit 2c39ae69e
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -75,3 +75,9 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **Now: he wants to talk about Step 1.** My suggestion, not built, he has not answered: working place Front (3) in place of Down (4), with L / L' in place of R' / R, the whole puzzle goes the other way (y'), next corner = white, clockwise. Proven equal to today (tools/polaris-cube/step1_place.mjs: 1.5 turns, 12 of 12 orders have a good first corner). Why: one target in Steps 1 and 3, only the four named corners, and Top is seen three times better than Back (4176 against 1329 pixels). In the side version Step 1 still says "the place Down", which its lesson no longer names. reload.cjs on the side branch: runs over a minute, look at the result.
 
 Boaz on Step 1: "Step 1 is ok" (31 December): I took it as: it stays as it is (R, R', target Down); told him so. Picture of all letters: corner_names.cjs OUT.png letters (sent).
+
+**31 December, 01:15: "Give me final app". Version 1.19 on claude/role-polaris-app, committed.** Boaz's words: "Because we use f let's maintain also F, and replace T with B", first screen lighter ("the list of the steps too heavy, add link that opens the page, way to go back", "called something like introduction and tutorial"), "New cube is not a good name, Home is better, all cubes", list all issues of the last hours for the QA (guide, video), common and Polaris-only.
+- Done: side version merged into the real app; letters R L B F r f (B = ULB top back left, F = DLF, F never needed); say.js/he.js without the old elevator; page Tutorial (section #tutorial, link #tutorialLink); Home; way.py, bank.mjs, guide.cjs changed; test/leaves.mjs (was side.mjs).
+- To do: preview_open + browser tests, update his normal copy (slug 973f705a, base 1798667644-9f2f), list to the QA (its message qa:222: words, app now, guide/clips now, settled or tried; the QA opens the issues, I open none), FOR-THE-GUIDE.md with the final letters, voice for the new sentences (ASK him, price from tools/polaris-cube/voice_missing.mjs), full qa.py.
+- He asked "Do we need a general back button near Home?" I answered no: make the phone's own Back go one screen back (today it leaves the app); waiting for his word.
+- "Before any task commit and push, session is going to end."
