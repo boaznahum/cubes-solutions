@@ -150,9 +150,9 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1y. *Notification.* **[Polaris guide]** (30 December, 09:38) The picture work is done, and its chat is still on high effort. Type `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
 
-1z. *Task.* **[Polaris app]** (31 December, 00:48) Its chat is on Fable 5.2, high; the rule is Opus, medium. If you didn't choose that, type `/model opus` and `/effort medium` in https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r . The Polaris guide is on Fable too (you set it); it has saved everything and has nothing in work.
+1z. *Task.* **[Polaris app and video]** (31 December, 00:53) Both chats are on Fable 5.2 (app high, video medium); the rule is Opus, medium. If you didn't choose that, type `/model opus` and `/effort medium` in each: app https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r , video https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf . The Polaris guide is back on Opus.
 
-2a. *Question.* **[Polaris app]** (30 December, 19:45) #224, all apps: you said that Auto stays on Pause when you come back. Without Auto: should it wait for "Go on" too (A), or go on by itself (B)?
+Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays paused; to infra.)
 
 2c. *Question.* **[All apps]** (30 December, 19:45) #226, a help on how to use the app: in the menu (A, advised) or a "?" button (B)?
 
@@ -161,6 +161,10 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 2d. *Question.* **[All apps]** (30 December, 20:07) #225, the fourth speed is ready, no app shows it yet. Its name "Quick" (Hebrew "זריז"), turns 1.3 and voice 1.12 times normal: good? Yes or your words.
 
 2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no.
+
+2f. *Question.* **[All apps]** (31 December, 00:54) #230, the Polaris first screen now has one link "Tutorial" instead of the list of steps (1.19, not on the site). The same in the other apps? Yes or no.
+
+2g. *Question.* **[All apps]** (31 December, 00:54) #231, going back one screen: the Polaris app proposes no new button, the phone's own Back goes one screen back (today it leaves the app). Yes or no.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
