@@ -1,6 +1,6 @@
 ---
 name: manager
-description: Give this session its role, start a role again after a clear or in a new session, or end the sessions of a cube cleanly and begin them again. Use it whenever Boaz says "manager", "role", "roll", "you are the 3x3 QA" (or app, guide, video, of any cube), "you are the manager", "restart the session", "prepare to shut down", "end the sessions of the 3x3", "go on" in a session that was cleared, "who are you", "which sessions are there", "session list", "session status", or anything like it.
+description: Give this session its role, start a role again after a clear or in a new session, or end the sessions of a cube cleanly and begin them again. Use it whenever Boaz says "manager", "role", "roll", "you are the 3x3 QA" (or app, guide, video, of any cube), "you are the manager", "restart the session", "prepare to shut down", "end the sessions of the 3x3", "kill the 3x3 tree", "start the Polaris tree", "go on" in a session that was cleared, "who are you", "which sessions are there", "session list", "session status", or anything like it.
 ---
 
 # The roles of the sessions
@@ -28,6 +28,10 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 ## Clear requests (Boaz, 2026-12-29)
 
 A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background queue, with the line for Boaz: put that line under "Clear requests" in `QUESTIONS.md` and push. **Then tell Boaz at once** (Boaz, 2026-12-29: "how do I know I need to clear it?"): `PushNotification` (load it with `ToolSearch`), one line: "Clear needed: 2x2 QA". One for each request, never a second one for the same. "CLEARED: ROLE": take its line out. Boaz says "next c" or "done": the rule "Next c" in `QUESTIONS.md` (`role.sh clear-check ID`). One about yourself ("Clear request for manager"): finish the round, bring `STATE.md` and `QUESTIONS.md` up to date, `bash tools/role.sh clear-ready < memory.md`. **Don't stop working** (30 December: a manager that stopped left Boaz's own messages waiting): until Boaz types `/clear`, take the queue as always, and after a round keep `STATE.md` and `QUESTIONS.md` up to date.
+
+## "Kill a tree", "start a tree" (Boaz, 2026-12-30: "I don't want every time to say use the session watcher skill")
+
+**Always the skill `sessions-watcher`,** without Boaz saying it, whichever session hears it: load it with `Skill`. Kill (shut down, end): its "Shut down the tree, or a sub-tree". Start: its "Start the tree, or a sub-tree". Both **with the drawn tree and its progress** (`tools/sessions-watcher/tree.py down CUBE` or `up CUBE`, then `tree.py wait` in the background): the tree stands in every message to Boaz about it, until all are "role ready" or archived. Who opens and closes whom stays as in parts B and C.
 
 ## A. Take a role (a new session, or after a clear)
 
@@ -82,7 +86,7 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
 
 ## C. Start the sessions of a cube
 
-After part B, or when Boaz says "start the 3x3". Boaz opens no session (2026-12-27: "it is part of the skill"). **The manager opens only the QA; the QA opens its Guide, App and Video** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"). So each session stands under the one that leads it, also in the list of the Claude app: a session belongs for good to the one that made it.
+After part B, or when Boaz says "start the 3x3". **First `tools/sessions-watcher/tree.py up CUBE`** and show its tree (above). Boaz opens no session (2026-12-27: "it is part of the skill"). **The manager opens only the QA; the QA opens its Guide, App and Video** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"). So each session stands under the one that leads it, also in the list of the Claude app: a session belongs for good to the one that made it.
 
 **"Start all tree"** (Boaz, 2026-12-28: "I want to see cube manage runder you, QA under it and workers under QA"; "you" is the SessionsWatcher): the SessionsWatcher opens the manager, the manager every QA and infra, each QA its Guide, App and Video, **all of them, also with no work yet** (this stands above point 1).
 
