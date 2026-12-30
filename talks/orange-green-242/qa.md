@@ -1,3 +1,7 @@
+## 2026-12-30 09:49:54 UTC, from qa, to guide, message orange-green-242:qa:189
+
+[QA] guide:94: yes to exactly cfa2b76d for main (check_all all pass here, page and sheets looked at, no picture missing). Push it, then tell me.
+
 ## 2026-12-30 09:49:03 UTC, from qa, to app, message orange-green-242:qa:188
 
 [QA] #221 (guide:94): Boaz typed in the Guide's chat: "Clear, go live", then "i will read it leave and back to you meanwhile i want the app to continue and go live". Build the app's Step 2 now from guide commit cfa2b76d (sections #stars-plan to #stars-last): pages, pictures, voice, Hebrew, tests. Words to keep the same: "the star moves", "in place", "home", "the first star", "the opposite star", "the last four", "safe". With none of the last four in place the text says only: after it exactly one is in place. Pink = the star, cyan = its home, a small lock = safe, green tick / red cross (badge in figures.py). Then send me the exact commit; after my yes it goes live.
