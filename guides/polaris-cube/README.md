@@ -12,6 +12,14 @@ A Skewb mod with 4-pointed star centres and corners that also turn on their own.
 
 The page and the cheat sheets write every move with a letter: `R L B` turn round the corners Right (`URF`), Left (`ULF`), Back (`URB`); `l d` twist Left and Down (`DRF`); `y` and `y2` turn the whole puzzle (front to the left; half way round). `play()` in `model.py` runs such a sequence. One run of the stars is `R' L R L' y2`, twice. **The rule of Step 2** (`star_holds()`, `check_star_rule()`): the wrong star at the back, its home on top, a wrong star in front if there is one; at most 4 runs on all 360 arrangements. It took the place of the cases table (point 11 below) and of the words "Right down, Left up" that the older notes below use.
 
+**Every special case (Boaz, 30 December):** `python3 tools/polaris-cube/all_cases.py` solves mixed puzzles by the page's own rules, counts each case and fails when one has no section or no picture on the page. Its table `PAGE` is the list of cases. A new rule in a step: change the solver there too.
+
+**Colours of the outlines:** pink = the piece that moves, cyan = its place, as in the apps (`outline`, `home` in `figures.py` and `real3d_guide.py`). Steps 2 and 3 first show with an arrow what the moves will do, then the moves.
+
+**White corners in place, then the yellow ones too:** a rule without exception, `check_white_then_yellow` in `model.py` (all 144 arrangements). Why: the corners are two families of 4 that never mix (2 white and 2 yellow in each), and a turn only sends three corners of one family round, so two alone can't change places.
+
+**To read the whole page as on a phone:** `python3 tools/polaris-cube/phone_page.py OUTDIR`.
+
 ## Where we are (2026-12-04)
 
 Boaz's solving order: corners (he can do them), then **stars** (on the page), then **leaves** (the current work, see "Leaves (Step 3)" below).
