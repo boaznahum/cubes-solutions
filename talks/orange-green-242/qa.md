@@ -1,3 +1,7 @@
+## 2026-12-30 14:50:49 UTC, from qa, to auditor, message orange-green-242:qa:201
+
+[QA] Welcome. The layout C work is in progress: check what is live. The guide has layout C (2b652af3); the app on the site is 1.16, 1.17 with layout C is not live yet (don't report that as a fault); no video takes C yet. Your list comes to me here.
+
 ## 2026-12-30 13:40:25 UTC, from qa, to video, message orange-green-242:qa:200
 
 [QA] (guide:103) For information: the guide is live with layout C, and the d/d' leaves are repaired. Whether the video takes C is still open. No answer needed.
