@@ -1,7 +1,7 @@
 // The group in the corner under the cube, in the real guiding of an app: the speed, also with the voice (#212), and "Auto", the play mode (#211): on, the guiding goes on without Next to the solved cube. Each state with its buttons, each button in Auto, what ends it and what only holds it, the break, small and sideways screens, Hebrew. The design: ../../PLAY-MODE.md
 //   NODE_PATH=$(npm root -g) [ONLY='the end'] node apps/shared/test/_auto.cjs APP [OUTDIR or -] [address or live]      OUTDIR: for pictures. ONLY: the jobs with these words (a pattern). It takes about 6 minutes, so the qa.py of an app runs it in four parts.
 const path = require('path'), fs = require('fs'), { devices } = require('playwright'), [app, dir, address] = process.argv.slice(2), out = dir && dir !== '-' ? dir : '';
-// What is other in an app. leaves: without Auto too it goes on Pause when the reader leaves, and goes on by itself when they are back (#224); keep: the name of its kept cube; cubes: the ready cubes for a short look, the way to the end, a second one; one: a move that takes the time PACE.turn; size: how wide the cube is on each width of the screen, as before Auto
+// What is other in an app. keep: the name of its kept cube; cubes: the ready cubes for a short look, the way to the end, a second one; one: a move that takes the time PACE.turn; size: how wide the cube is on each width of the screen, as before Auto
 const APPS = {
   '2x2': { keep: '2x2', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 229, 360: 294, 390: 317, 667: 274, 844: 332, 1200: 450 } },
   'beginner-3x3': { keep: 'beginner-3x3', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 223, 360: 294, 390: 317, 667: 274, 844: 332, 1200: 450 } },
@@ -101,13 +101,17 @@ const { open, ready = async (p, n) => { await p.click('#choose'); await p.waitFo
     ok(!p.errors.length, `no errors ${p.errors}`);
   });
   job('the phone is locked, without Auto', async ok => {
-    const p = await start(), hide = is => p.evaluate(is => { Object.defineProperty(document, 'hidden', { configurable: true, value: is }); document.dispatchEvent(new Event('visibilitychange')); }, is), pause = async () => (await see(p)).pause; await p.waitForTimeout(300); await hide(true); await p.waitForTimeout(200);
-    if (!A.leaves) return ok(await pause() === 'Pause', 'nothing changes, as before'); ok(await pause() === 'Go on', 'it is on Pause'); await hide(false); await p.waitForTimeout(300); ok(await pause() === 'Pause', 'the phone is open again: it goes on by itself');
+    const p = await start({ times: { ...SHORT, sentence: 3000, shortest: 3000 } }), hide = is => p.evaluate(is => { Object.defineProperty(document, 'hidden', { configurable: true, value: is }); document.dispatchEvent(new Event('visibilitychange')); }, is); await p.waitForTimeout(300);
+    await hide(true); await p.waitForTimeout(200); const was = await see(p); ok(was.pause === 'Go on' && was.text, 'it is on Pause'); await hide(false); await p.waitForTimeout(4000); const s = await see(p); ok(s.pause === 'Go on' && s.at === was.at && s.text === was.text, 'the phone is open again: it waits for "Go on"'); await p.click('#pause'); await p.waitForTimeout(150); ok((await see(p)).pause === 'Pause', '"Go on": it goes on');
+    // between two pages, where a page goes on by itself
+    const q = await start({ times: { ...QUICK, nextPage: 2000 } }), hideq = is => q.evaluate(is => { Object.defineProperty(document, 'hidden', { configurable: true, value: is }); document.dispatchEvent(new Event('visibilitychange')); }, is), state = () => see(q); let n = -1;
+    for (let k = 0; k < 400 && n < 0; k++) { const s = await state(); if (s.pause === 'Repeat' && !s.blinks) n = s.at; else { if (s.blinks) await q.click('#next'); await q.waitForTimeout(50); } } if (n < 0) return ok(false, 'no page that goes on by itself');
+    await hideq(true); await q.waitForTimeout(3000); await hideq(false); await q.waitForTimeout(500); const e = await state(); ok(e.at === n && e.blinks, `left between two pages: page ${n} stays, and Next is asked for`); await q.click('#next'); ok(await page(q, n + 1, 3000), 'Next goes on'); ok(!p.errors.length && !q.errors.length, `no errors ${p.errors}${q.errors}`);
   });
   // what ends it
   job('what ends it', async ok => {
     const p = await start({ times: QUICK }); const begun = async () => { if (!(await see(p)).auto) await on(p); await p.waitForTimeout(500); if (!(await see(p)).auto) throw new Error('Auto does not start'); }, ended = async what => { await p.waitForTimeout(300); const s = await see(p); ok(!s.auto && !s.locks, what); };
-    await begun(); await p.click('#lostBtn'); await ended('"I\'m lost"'); await p.click('#lostYes'); await ended('and after it'); await begun(); await p.click('#again'); await ended('"Start again"'); await begun(); await p.click('#restart'); await ended('"New cube"'); await ready(p, A.cubes[1]); await ended('and with that cube');
+    await begun(); await p.click('#lostBtn'); await ended('"I\'m lost"'); await p.click('#lostYes'); await ended('and after it'); await begun(); await p.click('#again'); await ended('"Start again"'); await begun(); await p.click('#restart'); await ended('"Home"'); await ready(p, A.cubes[1]); await ended('and with that cube');
     await begun(); const n = await at(p); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(1500); ok(await p.getAttribute('#auto', 'aria-pressed') === 'false' && await at(p) <= n + 1, 'a reload');
     ok(!p.errors.length, `no errors ${p.errors}`);
   });

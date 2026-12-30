@@ -426,7 +426,7 @@ $('lostYes').onclick = () => {
   else { at = step; keep(); halt(); line('Press Next to go on.'); }
 };
 $('lostPhotos').onclick = () => $('restart').click();
-$('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your Skewb must look like this, or press New Skewb.'); };
+$('again').onclick = () => { halt(); parts = [first(parts[0].colours, wayNow())]; build(); go(0); $('where').textContent = T('Your Skewb must look like this, or press Home.'); };
 $('restart').onclick = () => { halt(); newPhotos(); };
 function newPhotos() { photos = []; look(); screen('photos'); }
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
