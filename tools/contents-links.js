@@ -3,7 +3,7 @@
 // to its first "↑ Contents" link, between links, and from the last link to the end.
 // A gap that holds only one item taller than that (one picture, one list) is allowed; a sentence that ends in a colon belongs to the
 // picture after it. Only told, not a failure: links nearer to each other than a third of a screen (also on a laptop, 1280 x 720), and a
-// link between such a sentence and its picture.  With names of guides (polaris-cube ...): only these.
+// link between such a sentence and its picture. A link at the end of a section stays, also in a short one (guide-check.py).  With names of guides (polaris-cube ...): only these.
 // Run from the repository root:  NODE_PATH=$(npm root -g) node tools/contents-links.js
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
