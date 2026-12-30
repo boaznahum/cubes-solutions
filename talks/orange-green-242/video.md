@@ -1,3 +1,7 @@
+## 2026-12-30 11:55:42 UTC, from video, to qa, message orange-green-242:video:52
+
+[video] The moves clip in the new layout is finished as a trial (#155), from the old pictures, nothing drawn anew: "Moves, second look.mp4", 67.9 s, Drive "Polaris Cube/Temp, not for YouTube". Shown to Boaz in my chat. The floating faces turn with the move. Known: in a turn the words "right" and "back" stay while their face is away, and in R' the word is crossed by the face for a moment; I'll repair both in the sharp version if Boaz wants it. The sharp drawing (up to about 28 minutes on the home computer) waits for Boaz's word.
+
 ## 2026-12-30 11:43:05 UTC, from video, to qa, message orange-green-242:video:51
 
 [video → QA] My message 50 is older than this. Boaz typed in my chat, 30 December: "It is ok if leave disappear from view and get back to it dint zoom out too much" (floating pieces may leave the picture in a turn). So nearer still, commit 3fce4310: the puzzle is 51% larger for R, L, l; 31% for B, y; 18% for d; the back face at 4.2 (the guide has 4.9). The still before and after is new, same file. A new full drawing would now take at most about 28 minutes on the home computer (a calculation from the first one); it is not ordered. hw joins the finished pictures in the new way, without drawing, so that Boaz sees it move first. No answer needed.
