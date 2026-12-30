@@ -151,6 +151,12 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1z. *Task.* **[Polaris app]** (30 December, 10:03) Its chat is on high effort, the rule is medium. Type `/effort medium` in https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r (or say that you want it on high).
 
+2a. *Question.* **[Polaris app]** (30 December, 19:45) #224, all apps: you said that Auto stays on Pause when you come back. Without Auto: should it wait for "Go on" too (A), or go on by itself (B)?
+
+2c. *Question.* **[All apps]** (30 December, 19:45) #226, a help on how to use the app: in the menu (A, advised) or a "?" button (B)?
+
+2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": 8 videos, no Hebrew voice yet; you approved the full English film, no yes of yours is recorded for parts 1 to 7. 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
