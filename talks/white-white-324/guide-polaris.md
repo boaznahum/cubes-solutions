@@ -1,3 +1,9 @@
+## 2026-12-30 13:14:53 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:17
+
+For hw: a new layout of all pictures of the Polaris guide, nothing new to draw (same cubes, same store; tell me if it wants to draw more than a few). Boaz said yes to it. Commit `550f0f6b` on claude/role-polaris-guide. Merge it into claude/polaris-pictures, then all pictures:
+`python3 -B tools/polaris-cube/real3d_guide.py --gpu --samples 32 --store SAME --out guides/polaris-cube/img` (no names = all)
+Commit, push, one line to me. I look at them, a second round with small changes will come.
+
 ## 2026-12-30 08:57:03 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:16
 
 **[guide-polaris] For `hw`: Step 2 of the Polaris guide is new, by Boaz's own plan, and Boaz waits for it (#221).** Merge `4c535d11`, the same store and command, these 13 names (about 13 new single drawings):
