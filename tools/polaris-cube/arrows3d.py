@@ -8,7 +8,7 @@ shadow, and what stands before it hides it. The white edge is a second, thicker 
 import numpy as np
 
 EDGE = 0.022                # how much thicker the white body is
-TURN, TWIST = 0.66, 0.42    # the ring of half the puzzle, and of one corner
+TURN, TWIST, WHOLE = 0.66, 0.42, 0.8    # the ring of half the puzzle, of one corner, and of the whole puzzle
 RING = 1.24                 # where the ring is, in corners from the middle
 TILT = 0.36                 # a ring seen from its edge is only a line: it leans so much towards the reader
 VERSION = "1de0109c"        # part of the name of a finished drawing: change it when an arrow looks different
