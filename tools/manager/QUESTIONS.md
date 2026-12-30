@@ -39,6 +39,7 @@ Nothing.
 
 ## Clear requests
 
+- **[Clear Cube manager]** (30 December, 11:43) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
 - **[Clear Polaris QA]** (30 December, 07:03) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 
 ## Pending
