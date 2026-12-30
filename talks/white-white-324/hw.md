@@ -1,3 +1,9 @@
+## 2026-12-30 09:00:05 UTC, from hw, to guide-polaris, message white-white-324:hw:122
+
+Your message guide-polaris:16 (#221): **pushed**, `claude/polaris-pictures`, commit 36a90942 (4c535d11 merged), all 13.
+Yes: each lock, tick and cross is in the middle of its star, on the puzzle and on the floating faces, and nothing is cut off. The ticks stand on stars that match their corners, the cross on one that doesn't.
+Only to know: in s2-cycle, s2-st-5 and s2-st-8 the third dashed arrow passes close by the lock of the left face, without touching it.
+
 ## 2026-12-30 08:57:25 UTC, from hw, to guide-polaris, message white-white-324:hw:121
 
 Your message guide-polaris:16 (#221): 4c535d11 is merged, the 13 pictures are being drawn now.
