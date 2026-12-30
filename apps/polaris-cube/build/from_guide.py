@@ -37,7 +37,7 @@ SENTENCES = {
     "turns": ("turns", "Turns (the full corner): the"), "stays": ("turns", "Stays: the far"), "cut": ("turns", "Look where the cut"), "leafGoes": ("turns", "So the corner stays, but"), "built": ("turns", "The leaves step is"),
     "twist": ("turns", "In the turning position a corner also"), "twistIs": ("turns", "That is a twist"), "twistCut": ("turns", "The cut is only"), "nextGap": ("turns", "Each leaf goes to the gap of the next star. 3 clicks"), "story": ("story", "First the corners, then"),
     # Step 2: on a solved cube, and the wrong corner
-    "demoHold": ("stars", "Try it once on a solved puzzle"), "demoLeaves": ("stars", "Some leaves changed place"), "demoBack": ("stars", "Two more runs, held"),
+    "demoHold": ("stars", "Try it once on a solved puzzle"), "demoLeaves": ("stars", "Some leaves changed place"), "demoBack": ("stars", "Do the star moves two more times"), "oneSequence": ("stars", "There is only one sequence"), "calledSo": ("stars", "We call it the star moves"), "look4": ("stars", "Look at the 4 corners round the star"), "whenPlace": ("stars", "A star is in place when"), "itsHome": ("stars", "That face is its home"),
     "placesNot": ("stars", "L and R are places"), "placesAre": ("stars", "They are always the two corners"), "placesLook": ("stars", "The piece there changes"), "turns2": ("stars", "The two corners take turns"), "downUp": ("stars", "The first two moves bring"),
     "after4": ("stars", "Check after each four moves. The front"), "after4sides": ("stars", "So have the left"), "after4corners": ("stars", "All 8 corners are back"),
 }

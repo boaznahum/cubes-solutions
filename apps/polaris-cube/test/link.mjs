@@ -15,7 +15,7 @@ const FIXED = {
   p08: '10um0pf',
   p09: 'wcpfmg',
   p10: '1645acv',
-  p11: 'rcepvo', p12: '2vvp1w',
+  p11: 'rcepvo', p12: '2vvp1w', p13: 's4khna',
 };
 const bank = JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8')), bad = [], sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 0; return (h >>> 0).toString(36); };
 if (process.argv[2] === 'ids') { console.log(bank.map(c => `  ${c.id}: '${sum(c.cube)}',`).join('\n')); process.exit(); }
@@ -26,7 +26,7 @@ const open = hash => { const a = asked(hash), c = a && bank.find(c => c.id === a
 const is = (hash, what, good) => { const r = open(hash); if (!(r && good(r))) bad.push(`${hash}: not ${what}`); };
 is('#ready=p01', 'the first page', r => r.i === 0); is('#ready=p01&step=1', 'Step 1', r => r.s.stage === 'corners' && r.s.intro);
 is('#ready=p01&step=1.1', 'the first corner', r => r.s.title === 'The first corner'); is('#ready=p01&step=1.3', 'the third corner', r => r.s.part === 'Turn left' && r.s.count === 2); is('#ready=p01&step=1.3&way=advanced', 'the third corner', r => r.s.count === 2);
-is('#ready=p01&step=2.2', 'the second run', r => r.s.title === 'Which star?'); is('#ready=p01&step=3.1', 'the first leaf', r => r.s.title === 'Which leaf?'); for (const w of Object.keys(WORDS)) is(`#ready=p01&step=${w}`, WORDS[w], r => r.s.title === WORDS[w]);
+is('#ready=p01&step=2.2', 'the second part of the stars', r => r.s.title === 'The opposite star'); is('#ready=p01&step=3.1', 'the first leaf', r => r.s.title === 'Which leaf?'); for (const w of Object.keys(WORDS)) is(`#ready=p01&step=${w}`, WORDS[w], r => r.s.title === WORDS[w]);
 for (const no of ['#ready=nothing', '#ready=p01&step=1.9', '#ready=p01&step=4', '#cube=x']) if (open(no)) bad.push(`${no} opens a page`);
 // every link of the guide opens a page
 const guide = fs.readFileSync(new URL('../../../guides/polaris-cube/index.html', import.meta.url), 'utf8'); let links = 0; for (const [, h] of guide.matchAll(/apps\/polaris-cube\/(#ready=[^"]*)/g)) { links++; if (!open(h.replaceAll('&amp;', '&'))) bad.push(`the guide has ${h}: no such page`); }

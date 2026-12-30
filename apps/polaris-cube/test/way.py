@@ -100,12 +100,24 @@ def judge(step, a, was, now, seen):
         if not M.corners_placed(now):
             return "a corner left its place"
         seen["runs"] += 1
+        n, first = Counter(seen.get("stars", ())), seen.setdefault("first", None)
         before, after = stars_home(was), stars_home(now)
-        if case == "front-home":
-            return None if len(before) == len(after) and len(before & after) == len(before) - 1 else "not the case with the front star at home"
-        if len(before) == 3 and len(after) != 6:
-            return "one run doesn't finish"
-        return None if before < after else "a star left its home, or none came home"
+        seen.setdefault("stars", []).append(case)
+        if first is None:
+            seen["first"] = first = (a["mine"] or {}).get("first")                # the colour of the first star
+        name = {COLOUR[c]: c for c in M.AXIS}[first]
+        opposite = {COLOUR[c]: c for c in M.AXIS}[{"W": "Y", "Y": "W", "B": "G", "G": "B", "R": "O", "O": "R"}[first]]
+        if case.startswith("first"):
+            return None if first == "W" and not before and not n and name in after else "the white star didn't come home, or one was in place already"
+        if name not in before & after:
+            return "the first star wasn't in place, or it left"
+        if case == "second":
+            return None if not n["second"] and opposite not in before and opposite in after else "the opposite star didn't come home, or it was there already"
+        if opposite not in before & after:
+            return "the opposite star wasn't in place, or it left"
+        if case == "none":
+            return None if not n["none"] and len(before) == 2 and len(after) == 3 else "after it not exactly one of the last four is in place"
+        return None if case == "last" and len(before) == 3 and len(after) == 6 else "the last star moves don't finish"
     if step in ("leaves", "end") and not (M.corners_placed(now) and len(stars_home(now)) == 6):
         return "a corner or a star left its place"
     if step == "leaves":
@@ -226,9 +238,11 @@ def test(app, name, many, pool):
 
 CHANGES = [("engine.js", "const white = [...c].find(f => see[`${c}.${f}`] === 'W'); return white && see[`${c}.${after(c, white, 2)}`]", "const white = [...c].find(f => see[`${c}.${f}`] === 'W'); return white && see[`${c}.${after(c, white, 1)}`]", "Step 1 reads the corner clockwise"),
            ("engine.js", "if (at === 'ULF') return play('right-down', [FOUR[0]]", "if (at === 'ULF') return play('right-down', [FOUR[2]]", "Right up in place of Right down"),
-           ("engine.js", "{ U: home[f], B: f }", "{ U: home[f], F: f }", "the star in front, not at the back"),
-           ("engine.js", "by(bad(OPP[f]) ? 'usual' : 'front-home'", "by(!bad(OPP[f]) ? 'usual' : 'front-home'", "the star that also moves is home already"),
-           ("engine.js", "{ F: f, B: home[f], U: t }", "{ L: f, R: home[f], U: t }", "every wrong star opposite: the star at the left, not in front"),
+           ("engine.js", "go('first', { B: star, U: white }", "go('first', { F: star, U: white }", "the white star in front, not at the back"),
+           ("engine.js", "go('first-opposite', { F: star, B: white }", "go('first-opposite', { B: star, F: white }", "white opposite its home: at the back, not in front"),
+           ("engine.js", "go('second', { D: first, B: at(other) }", "go('second', { L: first, B: at(other) }", "the first star at the left, not at the bottom"),
+           ("engine.js", "sides(now) && home[now('B')] === now('U')", "sides(now)", "the star at the back doesn't belong on top"),
+           ("engine.js", "go('none', { B: f }, { ...about, safe: [first, other] }, sides)", "go('none', { B: f }, { ...about, safe: [first, other] })", "the two finished stars aren't at the sides"),
            ("engine.js", "twist: wait === 'L' ? 'ulf' : \"ulf'\"", "twist: wait === 'F' ? 'ulf' : \"ulf'\"", "the leaf is twisted out of the gap"),
            ("engine.js", "m = until('DRF', to, 'R'), gap", "m = 0, gap", "the target corner isn't twisted"),
            ("engine.js", "const breaks = right(source, gap), second", "const breaks = false, second", "a right leaf goes away without a word"),

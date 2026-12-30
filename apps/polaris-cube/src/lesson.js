@@ -35,7 +35,7 @@ export function lesson(name) {
   function demo() {
     const ten = [...FOUR, HALF, ...FOUR, HALF], trips = [['B', 'U'], ['U', 'F'], ['F', 'B']], run = (first, last) => page(short(FOUR[0]), [...first, ...ten.map(m => ({ move: m, say: m === HALF ? SAY.names.y2 : SAY.go[m.what] })), ...last], { sequence: ten.map(m => (m === HALF ? 'y2' : short(m))), inSight: true });
     page(part, [G.demoHold, { move: OPEN, say: SAY.names.half }]);
-    page('What the moves do', [SAY.three, { say: L.trips, flies: trips }, SAY.stay], { flies: trips }); run([{ say: SAY.ten, flies: trips, rest: true }], []);
+    page('What the star moves do', [SAY.three, { say: SAY.trip.all, flies: trips }, SAY.stay], { flies: trips }); run([{ say: SAY.ten, flies: trips, rest: true }], []);
     page('Three stars moved', [{ move: CLOSE, say: L.close }, L.white, L.orange, G.demoLeaves]);
     page('Put the stars back', [{ move: OPEN, say: SAY.names.half }, G.demoBack]); run([], []); run([], []);
     page('The stars are home', [{ move: CLOSE, say: L.close }, L.home, L.toCube]);

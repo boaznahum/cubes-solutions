@@ -52,6 +52,14 @@ export function plain(g, at, lay, f, { out = false, only = null }) {
 export function disc(g, [x, y], text, r) {
   g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = RIM; g.lineWidth = r / 6; g.stroke(); g.fillStyle = '#161614'; g.font = `700 ${1.35 * r}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y + .07 * r); g.restore();
 }
+/** A small sign on a star, as in the guide (badge in figures.py): "safe" a lock, it doesn't move; "yes" a green tick, in place; "no" a red cross. */
+export function badge(g, [x, y], kind, r, alpha = 1) {
+  const ink = { safe: '#1a1a1a', yes: '#14833b', no: '#c4161c' }[kind], line = l => { g.beginPath(); l.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](a * r, b * r)); g.stroke(); };
+  g.save(); g.globalAlpha *= alpha; g.translate(x, y); g.beginPath(); g.arc(0, 0, 1.14 * r, 0, 7); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(0, 0, .93 * r, 0, 7); g.fillStyle = kind === 'safe' ? '#fff' : ink; g.fill(); g.strokeStyle = ink; g.lineWidth = .14 * r; g.stroke();
+  if (kind === 'safe') { g.lineWidth = .18 * r; g.beginPath(); g.moveTo(-.25 * r, 0); g.lineTo(-.25 * r, -.3 * r); g.arc(0, -.3 * r, .25 * r, Math.PI, 0); g.lineTo(.25 * r, 0); g.stroke(); g.fillStyle = ink; g.fillRect(-.47 * r, -.1 * r, .94 * r, .66 * r); }
+  else { g.strokeStyle = '#fff'; g.lineWidth = .3 * r; g.lineJoin = 'round'; if (kind === 'yes') line([[-.45, .02], [-.12, .36], [.46, -.34]]); else { line([[-.36, -.36], [.36, .36]]); line([[-.36, .36], [.36, -.36]]); } }
+  g.restore();
+}
 /** The place of a number on a floating face, over the corner c. */
 export const onFace = (c, f, wide) => moved(c.map((v, i) => (AXIS[f][i] ? AXIS[f][i] : v * wide)), f);
 export const NAME = { R: ['right', .2, 1.14, 'center'], B: ['back', -.3, -1.24, 'center'], D: ['bottom', .75, -.42, 'left'] };

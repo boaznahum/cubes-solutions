@@ -6,7 +6,7 @@ import { NAMES, SAY } from '../src/say.js';
 const PAIRS = [['white', 'yellow'], ['blue', 'green'], ['orange', 'red']], C = Object.values(NAMES), at = (...i) => i.reduce((l, k) => l.flatMap(x => PAIRS[k].map(c => [...x, c])), [[]]);
 const letter = Object.fromEntries(Object.entries(NAMES).map(([k, n]) => [n, k])), of = (f, rows) => rows.map(r => f(...r.map(n => letter[n]))), beside = PAIRS.slice(1).flat().map(c => [c]), round = [['green', 'orange'], ['orange', 'blue'], ['blue', 'red'], ['red', 'green']], leaves = [...at(0, 1), ...at(0, 2), ...at(1, 2)];
 /** The sentences with a colour or a direction in them: what can stand there. */
-const WITH = { hold: C.flatMap(a => C.filter(b => b !== a).map(b => [a, b])), star: C.map(c => [c]), home: C.map(c => [c]), athome: C.map(c => [c]), colour: round, piece: round, now: beside, 'leaf.corner': null, 'leaf.needs': leaves, 'leaf.home': leaves };
+const WITH = { hold: C.flatMap(a => C.filter(b => b !== a).map(b => [a, b])), star: [['white']], home: C.map(c => [c]), firstIs: C.map(c => [c]), inPlace: C.map(c => [c]), oppositeIs: C.map(c => [c]), one4: C.map(c => [c]), back: C.map(c => [c]), opposite: PAIRS.flatMap(([a, b]) => [[a, b], [b, a]]), colour: round, piece: round, now: beside, 'leaf.corner': null, 'leaf.needs': leaves, 'leaf.home': leaves };
 export function sentences() {
   const out = new Set(), { guide, lesson: own, no, ...mine } = SAY;      // guide and lesson: only what the lessons take; the others are said by nobody
   for (const name in LESSONS) for (const s of lesson(name)) for (const a of s.acts) out.add(a.say || a);

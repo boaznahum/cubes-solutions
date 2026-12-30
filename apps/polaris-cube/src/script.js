@@ -1,6 +1,7 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see. It is data: tests read it too.
 // acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say}: first the sentence, with an arrow, then the movement: a step of cube.js.
 // marks: {piece: 'corner:URF', colour: 'orange'} goes with its piece; {place: 'DRF', colour: 'cyan'} is a place and goes only with the whole puzzle.
+// {star, badge: 'yes' | 'no' | 'safe', ids}: a small sign on a star, it goes with its star; ids: how fade() knows it.
 // close: {place, round}: a small picture beside the cube, the corner at this place as you look straight at it; round: with the arrow from white to the next colour.
 // faces: the hidden faces ('B') that float beside the cube, because a piece in question is there; then: the ones after its movements, if they are others. sequence: the moves of the title, one after the other; arrows: each of them has its arrow, because they are not always the same ones.
 // Two ways. "beginner": with the reasons; "advanced": what to do.
@@ -13,6 +14,7 @@ import { NAMES, SAY } from './say.js';
 import { HIDDEN } from './flat.js';
 import { pairOf, short } from './notation.js';
 export { SAY };
+const G = SAY.guide;
 const faceOf = v => Object.keys(AXIS).find(f => AXIS[f].every((x, i) => Math.abs(x - v[i]) < 1e-3));
 
 /** The guide's steps: their number, their name, their place in the guide's page. */
@@ -74,15 +76,16 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
       const M = SAY.map; if (slow) { step({ title: 'A simple cube', acts: [SAY.step.corners, M.two, M.hold], intro: true, simple: { cube: turnedSo, numbers: null } }); step({ title: 'The goal of Step 1', acts: [M.same, SAY.goal, M.twist], intro: true, picture: turnedSo, map: { front: 'R', numbers: null } }); }
       step({ title: 'Which corner comes next?', acts: [...(slow ? [] : [SAY.step.corners]), M.one, M.next, ...why(M.all, M.other, M.other2)], intro: true, simple: { cube: turnedSo, numbers: { DLF: '1', DRF: '2' } } });
     } else if (!here || here.intro) step({ title: STAGES[name][1], acts: [SAY.step[name], ...why(words)], intro: true });
+    if ((!here || here.intro) && name === 'stars' && slow) { const marks = signs([...'UDFBRL']); step({ title: 'Is a star in place?', acts: [G.look4, G.whenPlace, G.itsHome, SAY.twisted2, { say: SAY.signs, marks, rest: true }], marks, intro: true }); }
     for (let n = 0; hit.do !== 'done'; n++) {
       if (hit.do === 'none' || n > 60) { round++; step({ title: 'No answer', acts: [SAY.no], end: true, none: true }); return false; }
-      tell(hit); mine = hit.mine || null; hit = mine?.done === 4 ? { do: 'done' } : next(name, look(cube), mine);
+      tell(hit, mine); mine = hit.mine || null; hit = mine?.done === 4 ? { do: 'done' } : next(name, look(cube), mine);
     }
     if (!here?.end) { round++; count = all; step({ title: STAGES[name][1], acts: [...why(last), SAY.over[name]], over: true, wait: after }); }
     return true;
   };
   if (!open || open.stage === 'corners') { if (!go('corners', 4, corners, [], SAY.four, true)) return steps; }
-  if (!go('stars', 6, stars, [SAY.aim, SAY.face, SAY.grey], [], false)) return steps;
+  if (!go('stars', 6, stars, [SAY.aim, SAY.plan2, G.oneSequence, G.calledSo, SAY.grey], [], false)) return steps;
   if (!go('leaves', 24, leaves, [SAY.leaf.aim, SAY.leaf.each, SAY.leaf.still], [], false)) return steps;
   close();
   return steps;
@@ -106,18 +109,31 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
     const m = act(hit.acts[0]);
     step({ title: short(m), big: true, colour: c, acts: [...(slow ? [] : [{ say: SAY.now(c), marks }, SAY.come[hit.case]]), { move: m, say: SAY.move[m.what] }, ...once(SAY.twisted)], map, numbers, before: slow ? marks : [], marks, mine: now });
   }
-  // ---- Step 2: one run of the algorithm
-  function stars(hit) {
-    const colour = look(cube)[hit.star], n = hit.wrong.length, name = hit.case, mark = { piece: pieceAt(cube, hit.star), colour: 'orange' }, spot = place => ({ place, colour: 'cyan' }), hides = [hit.star, hit.home].filter(f => HIDDEN.includes(f));
-    const [hold] = hit.acts.length === 11 ? [act(hit.acts[0])] : [], run = hit.acts.slice(-10).map(act), part = `${Big(NAMES[colour])} star`, first = !known.has('trips'); round++; count = 6 - n; known.add('trips');
-    const marks = [spot(hit.home), mark], now = [spot(hold ? gone(hit.home, hold) : hit.home), mark], see = look([...(hold ? [hold] : []), ...run].reduce((c, m) => move(c, m).next, cube)), then = next('stars', see, null), all = n === 3 && then.do === 'done', same = then.do !== 'done' && then.wrong.length === n;      // same: the count stays, the star in front was at home and had to leave it
-    // what one run does: three stars go one place further, back -> top -> front -> back; the reader's own first, the others with broken arrows, or all three come home
-    const from = name === 'across' ? 'F' : 'B', trips = [['B', 'U'], ['U', 'F'], ['F', 'B']].map(([a, b]) => [a, b, a !== from && !all]).sort((a, b) => (b[0] === from) - (a[0] === from)), own = trips.slice(0, 1);
-    step({ title: 'Which star?', acts: [...(slow ? [SAY.wrong[n], ...(name === 'across' ? [SAY.across] : [])] : []), { say: SAY.star(colour), marks: [mark] }, ...(hides.length ? once(SAY.hidden) : []), { say: SAY.home(colour), marks }, { say: SAY.goal2, flies: [[hit.star, hit.home]], rest: true }, hold ? { move: hold, say: SAY.turnto[from] } : SAY.held[from]], marks: now, flies: own, wait: true });
-    const tell = [{ say: SAY.trip[from], flies: own }, { say: SAY.along[all ? 'home' : 'on'], flies: trips }];
-    if (slow) step({ title: 'What the moves do', part, acts: [SAY.three, ...tell, ...(name === 'front-home' ? [SAY.frontHome] : []), ...(first ? [SAY.stay] : [])], before: now, marks: now, flies: trips });
-    const names = run.map(m => (m.kind === 'hold' ? 'y2' : short(m)));
-    step({ title: names[0], sequence: names, part, acts: [...(slow ? [{ say: SAY.ten, flies: trips, rest: true }] : tell), ...run.map(m => ({ move: m, say: m.kind === 'hold' ? SAY.names.y2 : SAY.go[m.what] })), all ? SAY.all3 : SAY.athome(colour), ...(same ? [SAY.leftHome] : [])], before: now, marks: now, inSight: true, wait: slow });
+  // ---- Step 2: the first star, the opposite star, the last four. was: what the reader had in mind before this answer
+  /** The sign on a star: yes (a green tick, in place), no (a red cross), safe (a lock: it doesn't move). It goes with its star. */
+  function sign(badge, places, c = cube) { return places.map(f => { const star = pieceAt(c, f); return { star, badge, ids: `${badge} ${star}` }; }); }
+  function inPlace(c = cube) { const see = look(c); return [...'UDFBRL'].filter(f => Object.keys(AFTER).filter(p => p.includes(f)).every(p => [...p].some(x => see[`${p}.${x}`] === see[f]))); }
+  function signs(l, c = cube) { const right = inPlace(c); return l.flatMap(f => sign(right.includes(f) ? 'yes' : 'no', [f], c)); }
+  function stars(hit, was) {
+    const see = look(cube), name = hit.case, at = piece => [...'UDFBRL'].find(f => pieceAt(cube, f) === piece), own = c => [...'UDFBRL'].find(f => see[f] === c), told = was?.first, OPPOSITE = { W: 'Y', Y: 'W', B: 'G', G: 'B', R: 'O', O: 'R' };
+    if (hit.first && !told) { round++; count = 1; const c = see[hit.first]; step({ title: 'The first star', acts: [{ say: SAY.firstIs(c), marks: [orange(hit.first), ...sign('yes', [hit.first])], rest: true }, SAY.firstStar], marks: [orange(hit.first), ...sign('yes', [hit.first])], mine: null, wait: slow }); }
+    if (hit.safe.length > 1 && !was?.opposite) { round++; count = 2; const f = own(OPPOSITE[see[hit.first]]), marks = [orange(f), ...sign('yes', [hit.first, f])]; step({ title: 'The opposite star', acts: [{ say: SAY.oppositeIs(see[f]), marks, rest: true }], marks, mine: { first: see[hit.first] }, wait: slow }); }
+    round++; count = hit.safe.length; const mine = hit.first ? { first: see[hit.first], ...(count > 1 && { opposite: true }) } : null, part = count > 1 ? 'The last four' : count ? 'The opposite star' : 'The first star';
+    const [hold] = hit.acts.length === 11 ? [act(hit.acts[0])] : [], run = hit.acts.slice(-10).map(act), held = hold ? move(cube, hold).next : cube, end = run.reduce((c, m) => move(c, m).next, held), done = inPlace(end).length === 6, from = name === 'first-opposite' ? 'F' : 'B', to = from === 'F' ? 'B' : 'U', four = [...'UDFBRL'].filter(f => !hit.safe.slice(0, 2).includes(f));
+    const spot = place => ({ place, colour: 'cyan' }), star = { piece: pieceAt(held, from), colour: 'orange' }, colour = look(held)[from], none = name === 'none', safe = sign('safe', hit.safe), pair = none ? [] : [spot(to), star], now = [...pair, ...safe], key = { first: 'B', 'first-opposite': 'F', second: 'D', none: 'LR', last: 'D2' }[name], turnto = hold ? { move: hold, say: SAY.turnto[key] } : SAY.held[key];
+    // the three stars that go one place further: the reader's own first, the others with broken arrows, or all of them alike
+    const trips = [['B', 'U'], ['U', 'F'], ['F', 'B']].map(([a, b]) => [a, b, a !== from && !done && !none]).sort((a, b) => (b[0] === from) - (a[0] === from)), first = trips.slice(0, 1);
+    if (none || name === 'last') {
+      const seen = [...safe.slice(0, 2), ...signs(four)], one = none ? null : hit.safe[2];
+      step({ title: part, acts: [...(known.has('four') ? [] : [{ say: SAY.last4, marks: safe.slice(0, 2), rest: true }]), { say: none ? SAY.none4 : SAY.one4(see[one]), marks: seen, rest: true }, turnto, ...(none ? [...once(SAY.safe.LR), ...why(SAY.any4)] : [...once(SAY.safe.D2), { say: SAY.back(colour), marks: now, rest: true }, ...once(SAY.other)])], marks: none ? seen : now, flies: none ? undefined : first, mine }); known.add('four');
+    } else {
+      const small = [hit.star, hit.home].some(f => HIDDEN.includes(f)) ? once(SAY.hidden) : [], before = [spot(hit.home), star];
+      step({ title: part, acts: [...(count ? [{ say: SAY.opposite(see[hit.first], colour), marks: [star] }] : [{ say: SAY.noStar, marks: signs([...'UDFBRL']), rest: true }, { say: SAY.star(colour), marks: [star] }]), ...small, { say: SAY.home(colour), marks: before }, ...(name === 'first-opposite' ? [SAY.facing] : [{ say: SAY.goal2, flies: [[hit.star, hit.home]], rest: true }]), turnto, ...(count ? [{ say: SAY.safe.D, marks: now }] : [])], marks: now, flies: first, mine });
+    }
+    const alone = held === cube ? cube : held, three = sign('safe', ['L', 'R', 'D'], alone), tell = none ? [{ say: SAY.trip.all, flies: trips }, SAY.after4] : [{ say: SAY.trip[from], flies: first }, { say: SAY.along[done ? 'home' : 'on'], flies: trips }];
+    if (slow) step({ title: 'What the star moves do', part, acts: [SAY.three, ...tell, ...(known.has('safe') ? [] : [{ say: SAY.safe.all, marks: [...pair, ...three], rest: true }]), ...once(SAY.stay)], before: none ? safe : now, marks: known.has('safe') ? (none ? safe : now) : [...pair, ...three], flies: trips, mine }); known.add('safe');
+    const names = run.map(m => (m.kind === 'hold' ? 'y2' : short(m))), good = none ? signs(['U', 'F', 'B', 'D'], end) : [...pair, ...sign('yes', done ? [...'UDFBRL'] : [to], end)], says = done ? SAY.six : none ? SAY.now4 : SAY.inPlace(colour);
+    step({ title: names[0], sequence: names, part, acts: [...(slow ? [{ say: SAY.ten, flies: trips, rest: true }] : tell), ...run.map(m => ({ move: m, say: m.kind === 'hold' ? SAY.names.y2 : SAY.go[m.what] })), { say: says, marks: good, rest: true }, ...(name.startsWith('first') ? [SAY.firstStar] : [])], before: pair, marks: good, inSight: true, wait: slow, mine });
   }
   // ---- Step 3: one answer of the engine: a leaf from an opposite corner, a leaf at its own corner in the wrong place, or the last three leaves of a corner
   function leaves(hit) {

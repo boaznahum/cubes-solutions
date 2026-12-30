@@ -17,7 +17,7 @@ while (queue.length) { const c = queue.shift(); for (const h of HOLD) { const he
 const cases = {}; let most = 0, sum = 0, many = 0;
 let n = 0; for (const c0 of all.values()) for (let w = 0; w < WAYS; w++) {
   const c1 = step(c0, act({ hold: HOLD[(n * 7 + w * 5) % HOLD.length] })).next, h1 = homes(c1), there = FACES.filter(f => h1.home[f] === f); n++;
-  for (const f of there.length && there.length < 6 ? there : [null]) {      // every star in place as the first one; null: the engine's own choice
+  for (const f of there.length < 6 ? [...there, null] : [null]) {      // every star in place as the first one; null: the engine's own choice
     let c = c1, first = f, runs = { first: 0, second: 0, last: 0 }, piece = f && pieceAt(c, f);
     for (let k = 0; ; k++) {
       const { home, white } = homes(c), hit = starsStep(home, first || piece ? { first: FACES.find(x => pieceAt(c, x) === piece) } : { white }); if (hit.do === 'done') break; if (hit.do !== 'case' || k > 5) { no(`no answer or no end: ${hit.do}`, key(c0)); break; }

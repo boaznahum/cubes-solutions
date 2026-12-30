@@ -26,23 +26,28 @@
  },
  {
   "id": "p06",
-  "name": "Three stars, one run",
+  "name": "The star moves once",
   "cube": "ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'~LB~0"
  },
  {
   "id": "p07",
-  "name": "Three stars, two runs",
+  "name": "The star moves twice",
   "cube": "ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_ULB'_ULF_ULB_ULF'_DLF'_DLB_DLF_DLB'_DLB'_DRB_DLB_DRB'_URB'_ULB_URB_ULB'~BU~0"
  },
  {
   "id": "p08",
-  "name": "Many stars",
+  "name": "The star moves four times",
   "cube": "DRF'_URF_DRF_URF'_URB'_DRB_URB_DRB'_DRB'_DLB_DRB_DLB'_DLF'_DRF_DLF_DRF'_ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_DRB'_URB_DRB_URB'_ULB'_DLB_ULB_DLB'_URB'_ULB_URB_ULB'_DLB'_DRB_DLB_DRB'~BD~0"
  },
  {
   "id": "p12",
-  "name": "Every star is opposite",
+  "name": "Two opposite stars are in place",
   "cube": "ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_URB'_URF_URB_URF'_ULF'_ULB_ULF_ULB'_DLF'_DLB_DLF_DLB'_ULB'_ULF_ULB_ULF'~LU~0"
+ },
+ {
+  "id": "p13",
+  "name": "White is opposite its home",
+  "cube": "DRF'_DLF_DRF_DLF'_ULF'_URF_ULF_URF'_URF'_DRF_URF_DRF'_DLF'_ULF_DLF_ULF'_URF'_DRF_URF_DRF'_DLF'_ULF_DLF_ULF'_DRF'_DLF_DRF_DLF'_ULF'_URF_ULF_URF'_ULB'_URB_ULB_URB'_URF'_ULF_URF_ULF'~UF~0"
  },
  {
   "id": "p09",

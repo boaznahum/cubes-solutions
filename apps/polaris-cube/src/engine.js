@@ -3,7 +3,7 @@
 //   {do: 'case', case, acts, ...what the reader looks at}     acts, in this order: {hold: 'RF'} the whole puzzle anew (see held() in cube.js), {turn: "URF'"}, {twist: 'ulb'}, each named as the puzzle is held at that moment
 //   {do: 'done'}     the step is over
 //   {do: 'none'}     the guide has no answer
-// `mine` is what the reader has in mind, given back with the next question. Step 1: how many corners they have done in this row, and if they have turned left already. Step 3: in which order they do the corners.
+// `mine` is what the reader has in mind, given back with the next question. Step 1: how many corners they have done in this row, and if they have turned left already. Step 2: which star is the first one. Step 3: in which order they do the corners.
 import { AFTER } from './see.js';
 export const STEPS = ['corners', 'stars', 'leaves', 'end'];
 
@@ -23,14 +23,14 @@ const until = (c, from, to) => [0, 1, 2].find(n => after(c, from, n) === to);
 const diagonal = (a, b) => [...a].filter(f => b.includes(f)).length === 1;
 const FOUR = [{ turn: "URF'", say: 'Right down' }, { turn: 'ULF', say: 'Left down' }, { turn: 'URF', say: 'Right up' }, { turn: "ULF'", say: 'Left up' }];      // Step 2, "The algorithm"
 
-/** Step 2 as Boaz planned it (30 December 2026, #221): the first star, its opposite, then the other four. NOT USED YET: the pages follow when the guide has its words; then next('stars') is this. The guide's pattern: tools/polaris-cube/step2_story_try.py; the test: test/stars.mjs.
+/** Step 2 as Boaz planned it (30 December 2026, #221): the first star, its opposite, then the other four. The guide's pattern: tools/polaris-cube/step2_story_try.py; the test: test/stars.mjs.
  *  "The star moves once": R' L R L' y2, twice: back -> top -> front -> back; left, right and bottom are the three safe places.
  *  home: {the face where a star is now: the face where it belongs}. mine: {first: the face of the first star}, or nothing: then a star in place is taken. The answer: case, star (the one that goes home, if the reader can see it), home, first, safe (the stars that must stay), acts. */
 export function starsStep(home, mine = null) {
   const right = f => home[f] === f, at = f => FACES.find(x => home[x] === f), once = [...FOUR, { hold: 'UB', say: 'half round' }]; if (FACES.every(right)) return { do: 'done' };
   const go = (name, want, more, ok = () => true) => { const h = HOLDS.find(h => Object.entries(want).every(([to, now]) => h.to[now] === to) && ok(f => FACES.find(x => h.to[x] === f))); return h && { do: 'case', case: name, far: h.far, acts: [...hold(h), ...once, ...once], ...more }; }, nearest = l => l.filter(Boolean).reduce((a, b) => (b.far < a.far ? b : a));
   // the first star: "one that is in place"; the best is one whose opposite is in place too
-  const first = mine && right(mine.first) ? mine.first : FACES.find(f => right(f) && right(OPP[f])) || FACES.find(right), white = mine?.white;
+  const first = mine?.first && right(mine.first) ? mine.first : FACES.find(f => right(f) && right(OPP[f])) || FACES.find(right), white = mine?.white;
   if (!first) { const star = at(white), about = { star, home: white, first: null, safe: [] }; return star === OPP[white] ? go('first-opposite', { F: star, B: white }, about) : go('first', { B: star, U: white }, about); }      // none: "bring white home"
   const other = OPP[first], about = { first, mine: { first } };
   if (!right(other)) return go('second', { D: first, B: at(other) }, { ...about, star: at(other), home: other, safe: [first] });      // "hold the first one at the bottom, the opposite star at the back; its home is then on top"
@@ -68,19 +68,11 @@ export function next(step, see, mine = null) {
     return none(about);      // "Second corner only: it can also be at the bottom back left": never here, because at least two white corners are in a row from the start (test/way.py proves it)
   }
 
-  // --- Step 2, "Solving all six stars"
+  // --- Step 2, "The plan": the first star, the opposite star, the last four. mine: {first: the colour of the first star, opposite: true when its opposite is in place too}
   if (step === 'stars') {
     if (!FACES.every(colour)) return none();
-    const home = Object.fromEntries(FACES.map(f => [f, FACES.find(g => colour(g) === see[f])])), wrong = FACES.filter(f => home[f] !== f), bad = f => wrong.includes(f), about = { wrong };
-    if (!wrong.length) return { do: 'done' };
-    if (wrong.length < 3) return none(about);
-    // "Find a star that isn't on its own face. Hold the puzzle so that this star is at the back and its own face is on top. Look at the star in front: it should be a wrong one." One run: "R' L R L' y2", twice
-    const by = (name, want, more) => { const h = HOLDS.find(h => Object.entries(want).every(([to, now]) => h.to[now] === to)), once = [...FOUR, { hold: 'UB', say: 'half round' }]; return { far: h.far, ...play(name, [...hold(h), ...once, ...once], { ...about, ...more }) }; };
-    const nearest = l => l.reduce((a, b) => (b.far < a.far ? b : a)), opposite = l => l.some(f => l.includes(OPP[f])), across = wrong.filter(f => home[f] !== OPP[f]).length === 0;
-    if (across) return nearest(wrong.flatMap(f => wrong.filter(t => t !== f && t !== OPP[f]).map(t => by('across', { F: f, B: home[f], U: t }, { star: f, home: home[f] }))));      // "Every wrong star is opposite its own face: hold any wrong star on top and another wrong one in front"
-    const ways = wrong.filter(f => home[f] !== OPP[f]).map(f => by(bad(OPP[f]) ? 'usual' : 'front-home', { U: home[f], B: f }, { star: f, home: home[f] })), usual = ways.filter(w => w.case === 'usual');
-    const good = wrong.length === 4 ? usual.filter(w => opposite(wrong.filter(f => f !== w.home))) : [];      // of four: one that leaves three with two on opposite faces, the next run brings all of them home
-    return nearest(good.length ? good : usual.length ? usual : ways);      // "The star in front is always home: do the run anyway"
+    const home = Object.fromEntries(FACES.map(f => [f, FACES.find(g => colour(g) === see[f])])), at = c => FACES.find(f => see[f] === c), hit = starsStep(home, mine?.first ? { first: at(mine.first) } : { white: FACES.find(f => colour(f) === 'W') }); if (hit.do !== 'case') return hit;
+    return { ...hit, mine: { first: hit.first ? see[hit.first] : 'W', ...(hit.first && { opposite: true }) } };      // what is true after these moves
   }
 
   const beside = (c, f) => see[`${c}.${f}`] + see[`${c}.${AFTER[c][f]}`], leaf = (c, f) => see[`${c}:${f}`], right = (c, f) => leaf(c, f) === beside(c, f), finished = c => [...c].every(f => right(c, f));

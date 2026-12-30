@@ -93,7 +93,12 @@ export const GUIDE = {
     "story": "First the corners, then the stars, then the leaves.",
     "demoHold": "Try it once on a solved puzzle: orange on top, yellow in front, every corner twisted half a click.",
     "demoLeaves": "Some leaves changed place too: they travelled with the stars.",
-    "demoBack": "Two more runs, held the same way, bring everything back.",
+    "demoBack": "Do the star moves two more times, held the same way, and everything is back.",
+    "oneSequence": "There is only one sequence to learn.",
+    "calledSo": "We call it the star moves.",
+    "look4": "Look at the 4 corners round the star.",
+    "whenPlace": "A star is in place when all 4 corners have its colour.",
+    "itsHome": "That face is its home.",
     "placesNot": "L and R are places, not pieces.",
     "placesAre": "They are always the two corners between the upper arms of the star that faces you.",
     "placesLook": "The piece there changes during the four moves, so look at the place and not at the colours.",
@@ -103,5 +108,5 @@ export const GUIDE = {
     "after4sides": "So have the left and right stars.",
     "after4corners": "All 8 corners are back in their places."
   },
-  "words": {"check": "0205a9ff116f", "turns": "77c346978020", "story": "b46025631144", "corners": "814d11299449", "stars": "5f9cf546d627", "leaves": "3cd8d4a9b68c"}
+  "words": {"check": "0205a9ff116f", "turns": "77c346978020", "story": "b46025631144", "corners": "814d11299449", "stars": "ffc969647282", "leaves": "3cd8d4a9b68c"}
 };

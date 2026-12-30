@@ -1,6 +1,6 @@
 // A link from the guide into the app:   #ready=p01&step=1.3   opens the ready cube p01 at Step 1, its third corner.
 //   ready  the id of a ready cube (cubes.json). An id never changes and is never used again, whatever the cube is called.
-//   step   1, 2 or 3: where this step begins. 1.3: its third part (a corner, a run for the stars, a leaf). Or a word: a page before Step 1 (WORDS). Without it: the first page.
+//   step   1, 2 or 3: where this step begins. 1.3: its third part (a corner; the first star, the opposite star or a part of the last four; a leaf). Or a word: a page before Step 1 (WORDS). Without it: the first page.
 //   way    beginner or advanced; without it: beginner.
 //   learn=moves&step=Rp   a page of a lesson (lesson.js), without a cube: front, star, corners, clock, letters, R, Rp (R'), L, Lp, B, Bp, l, lp, d, dp, y, y2, read.
 // It counts parts and not pages, because pages come and go. Without a page: the tests use it too (test/link.mjs).

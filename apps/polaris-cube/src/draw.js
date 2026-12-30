@@ -7,7 +7,7 @@ import { AXIS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
 import { NAMES } from './say.js';
-import { HIDDEN, PLACE, UNSEEN, placed, called, disc, face, layout, onFace, plain } from './flat.js';
+import { HIDDEN, PLACE, UNSEEN, placed, called, badge, disc, face, layout, onFace, plain } from './flat.js';
 import { carried, pieceAt } from './script.js';
 import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
@@ -52,11 +52,14 @@ export class Drawing extends Moving {
     if (this.close) { const g = this.g; g.save(); g.globalAlpha = this.near ?? 1;      // a little smaller where there is little height: it stays clear of the cube
       const k = this.s / this.side.s * Math.max(.86, Math.min(1, .86 + .3 * (this.el.height / this.s - 4.5))); g.drawImage(this.side, 0, this.el.height - this.side.height * k, this.side.width * k, this.side.height * k); g.restore(); }
     if (!turning) for (const a of this.arrows) if (!a.axis) arrow(this.g, a.pts.map(p => this.at(p)), this.s * (a.small ? .42 : .62), a);
+    this.signs(pose, marks);      // over the arrows
   }
   /** How large the small words are: always to be read, also on a small phone. */
   get words() { return Math.max(.24 * this.s, 11.5 * this.el.width / (this.el.clientWidth || this.el.width)); }
   /** The word "front" below the front side: every name of a move counts from this one (#217). */
   front() { const g = this.g, [x, y] = this.at([.1, -1, 1]), size = this.words * 1.1; g.save(); g.font = `700 ${size}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = quiet(); g.fillText(T('front'), x, y + .85 * size); g.restore(); }
+  /** The small signs on the stars that we see: they go with their stars. */
+  signs(pose, marks) { for (const m of marks) if (m.badge) { const v = on(pose[m.star], AXIS[m.star.slice(5)]), f = Math.min(1, (dot(v, this.cam.slice(6)) - .15) * 8); if (f > 0) badge(this.g, this.at(v.map(x => x * 1.04)), m.badge, .19 * this.s, f * (m.alpha ?? 1)); } }
   /** The numbers of the corners in Step 1: they go with their pieces. this.numbers: {piece: number}. */
   numbered(pose) {
     for (const [q, n] of Object.entries(this.numbers || {})) { const v = on(pose[q], GUIDE.pieces[q].middle), l = Math.hypot(...v), out = v.map(x => x / l * 1.7); if (dot(out, this.cam.slice(6)) > -1) disc(this.g, this.at(out), n, Math.max(.19 * this.s, .72 * this.words)); }
@@ -67,7 +70,7 @@ export class Drawing extends Moving {
     const g = this.g, s = this.s, at = p => this.at(p), lay = layout(come ? turning.next : cube), c = this.apart ||= sheet(), G = c.getContext('2d'), l = marks.filter(m => m.colour).map(m => [m.piece ? lay.of[m.piece] : m.place, INK[m.colour], m.alpha, m.place && over.includes(lay.at[m.place])]).filter(m => !m[3]); this.floats = [];
     if (c.width !== this.el.width || c.height !== this.el.height) { c.width = this.el.width; c.height = this.el.height; } else G.clearRect(0, 0, c.width, c.height);
     for (const f of faces) {
-      face(G, at, lay, f, { s, grey, pale: this.stays, marks: l }); called(G, at, f, T, { s, colour: quiet(), size: this.words }); const [x, y] = at(PLACE[f].at); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] });
+      face(G, at, lay, f, { s, grey, pale: this.stays, marks: l }); called(G, at, f, T, { s, colour: quiet(), size: this.words }); const [x, y] = at(PLACE[f].at); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] }); for (const m of this.last[1]) if (m.badge && pieceAt(come ? turning.next : cube, f) === m.star) badge(G, [x, y], m.badge, .19 * s, m.alpha);
       for (const [q, n] of Object.entries(this.numbers || {})) if (lay.of[q].includes(f)) disc(G, at(onFace(corner(lay.of[q]), f, .64)), n, Math.max(.17 * s, .66 * this.words));
     }
     g.save(); g.globalAlpha = alpha; g.drawImage(c, 0, 0); g.restore();
