@@ -16,6 +16,7 @@ A picture that is in FOLDER already is not drawn again: take a new folder after 
 The moves stand in MOVES. Each begins where the one before ended: R' takes R back, and y, y2, y is once round.
 """
 import functools
+import math
 import os
 import subprocess
 import sys
@@ -35,19 +36,18 @@ FPS = 30
 MOVES = "R R' L L' B B' l l' d d' y y2 y".split()
 SECONDS = {"turn": 1.6, "y": 1.9, "y2": 2.8, "half": 1.6}
 ROOM = 6.4                                 # what a picture of Blender shows, which is square, in half edges of the puzzle
-NEAR, WIDE, LOW = (-0.03, 3.9), (0.33, 4.5), (-0.73, 5.0)      # (the middle of the video over the middle of the puzzle, what it shows from
+NEAR, WIDE, LOW = (0.16, 3.9, *G.FRONT), (0.71, 4.85, *G.FRONT), (-0.46, 5.12, *G.FRONT_D)      # (the middle of the video over the middle of the puzzle, what it shows from
 #                                            top to bottom), in half edges: for most moves; with the back above; with the bottom below.
 #                                            As near as what stands still allows. In a turn a floating piece may leave the picture and
 #                                            come back (Boaz, 2026-12-30: "dont zoom out too much")
-OUT = {"back": 4.2, "right": 2.3, "bottom": 2.8}              # how far the hidden faces are from the middle of the puzzle (1: on it) ...
-SOFT = 0.35, 1.05                          # a tile this far out begins to be seen, and is fully there
-OUT_R = 3.05                               # ... and the right one behind the arrow of R and of d
-WORD = {"back": ((-0.3, -1.24), "mm"), "right": ((0.3, -1.24), "mm"), "bottom": ((0.75, -0.45), "lm")}    # where the top of its name is from its middle
+SOFT = 0.15, 0.45                          # a tile whose way to its floating face is done to this share begins to be seen, and is fully there
+QUICK = 5                                  # in so many pictures the names of the floating faces go at the begin of a turn, and come at its end
 NORMAL = {"right": (1, 0, 0), "bottom": (0, -1, 0), "back": (0, 0, -1)}
 MONO = os.path.join(HERE, "..", "..", "fonts", "DejaVuSansMono-Bold.ttf")      # its small l has a tail: not a bar, not a capital I
 BACK = (0xF4, 0xF3, 0xF0)
 CAM = camera("F", "U", *P.VIEW)
 smooth = M.smooth
+MIDDLE = {f: np.array([math.cos(math.radians(way)), math.sin(math.radians(way))]) @ CAM[:2] for f, (way, _, _) in G.PLACE.items()}      # the way to each floating face
 
 
 def where_of(m):
@@ -55,14 +55,20 @@ def where_of(m):
 
 
 def floats_of(m):
-    """The hidden faces that float at the move m, and how far out: ((name, distance), ...)."""
-    return tuple((f, OUT_R if f == "right" and m[0] in "Rd" else OUT[f]) for f in G.HIDDEN_OF[m[0]])
+    """The hidden faces that float at the move m: ((name, how far out as the guide has it, share: 0 on the puzzle, 1 at its place), ...)."""
+    far = G.far_for([m])
+    return tuple((f, far.get(f, G.PLACE[f][1]), 1.0) for f in NORMAL if f in G.HIDDEN_OF[m[0]])
 
 
 def between(a, b, t):
-    """The floating faces on their way from a to b. Who isn't in one of them is on the puzzle there (1), behind it."""
-    a, b = dict(a), dict(b)
-    return tuple((f, round(a.get(f, 1) + (b.get(f, 1) - a.get(f, 1)) * t, 3)) for f in NORMAL if f in a or f in b)
+    """The floating faces on their way from a to b. Who isn't in one of them is on the puzzle there, behind it."""
+    a, b = ({f: v for f, *v in x} for x in (a, b))
+    out = []
+    for f in NORMAL:
+        if f in a or f in b:
+            (d0, s0), (d1, s1) = a.get(f, (b.get(f, (0, 0))[0], 0)), b.get(f, (a.get(f, (0, 0))[0], 0))
+            out.append((f, round(d0 + (d1 - d0) * t, 3), round(s0 + (s1 - s0) * t, 3)))
+    return tuple(out)
 
 
 def movers(pose, m):
@@ -222,14 +228,21 @@ def tiles():
     return out
 
 
-def slide(n, floats):
-    """How far a tile that looks to n is slid out along n. As the 3x3's float_out: nothing on the sides that we see, all of it on a
-    hidden side, and between them on the way, so that nothing jumps."""
-    away = float(n[0] - n[1] - n[2])                         # we see the left, the top and the front
+def place(n, floats):
+    """Where a tile that looks to n goes: (share of the way done, size, middle of its side): a point p of the closed cube -> size * (p - n) +
+    middle. As the 3x3's float_out: nothing on the sides that we see, all of it on a hidden side, and between them on the way, so that
+    nothing jumps. From one floating face to the next it goes round the puzzle, not through its middle."""
+    away = min(1.0, float(n[0] - n[1] - n[2]))               # we see the left, the top and the front
     hidden = {f: max(0.0, float(np.dot(n, k))) ** 2 for f, k in NORMAL.items()}
     if away < 1e-6:
-        return 0.0
-    return min(1.0, away) * sum(hidden[f] * (far - 1) for f, far in floats) / sum(hidden.values())
+        return 0.0, 1.0, n
+    part = [(f, out, away * share * hidden[f] / sum(hidden.values())) for f, out, share in floats]
+    done = sum(p for *_, p in part)
+    if done < 1e-6:
+        return 0.0, 1.0, n
+    mid = sum(p * MIDDLE[f] for f, _, p in part)
+    mid = mid / np.linalg.norm(mid) * sum(p * out for _, out, p in part)
+    return done, 1 + sum(p * (G.PLACE[f][2] - 1) for f, _, p in part), (1 - done) * n + mid
 
 
 class Joiner:
@@ -239,7 +252,6 @@ class Joiner:
         self.pics = story()[0]
         self.look = functools.lru_cache(8)(self.look)
         self.closed = {q: np.linalg.inv(m) for q, m in P.matrices(60).items()}
-        self.low = None
 
     def xy(self, v, view, q=1):
         x, y, _ = CAM @ np.asarray(v, float)
@@ -250,19 +262,8 @@ class Joiner:
         from PIL import Image
         return Image.open(os.path.join(self.folder, name + ".png")).convert("RGBA")
 
-    def foot(self, view):
-        """Where the word "front" stands: under the puzzle at rest, the same place in the whole video (as figures.under_front)."""
-        x = (CAM @ np.array([0, -1, 1.0]))[0] + 0.2
-        if self.low is None:
-            im = self.puzzle("half-048")
-            k = im.width / ROOM
-            col = im.getchannel("A").point(lambda v: 255 * (v > 128)).crop((int(im.width / 2 + x * k) - 20, 0, int(im.width / 2 + x * k) + 20, im.height))
-            self.low = col.getbbox()[3] / k - ROOM / 2
-        unit = self.h / view[1]
-        return self.w / 2 + x * unit, self.h / 2 + (self.low + view[0] + 0.25) * unit
-
     def plates(self, name, floats, pale, view):
-        """The floating faces, on nothing. Every tile is where its piece is at this moment, slid out along the way it looks: so in a
+        """The floating faces, on nothing. Every tile is where its piece is at this moment, moved to where place() says: so in a
         turn it goes with its piece, from one hidden side to the next, or to the puzzle when it comes to a side that we see."""
         from PIL import Image, ImageDraw
         q_, (pose, _) = 2, self.pics[name]
@@ -272,14 +273,14 @@ class Joiner:
         for q, n, colour, shape, ground in tiles():
             m = pose[q] @ self.closed[q]
             way = m @ n
-            far = slide(way, floats)
+            far, k, mid = place(way, floats)
             if far < SOFT[0]:
                 continue
             if q not in go:
                 colour = (206, 205, 200) if min(colour) > 200 else tuple(round(0.3 * x + 0.7 * y) for x, y in zip(colour, (236, 234, 228)))
-            put = lambda pts: [self.xy(m @ v + far * way, view, q_) for v in pts]                          # noqa: E731
+            put = lambda pts: [self.xy(k * (m @ v - way) + mid, view, q_) for v in pts]                     # noqa: E731
             groups.setdefault((q in go, tuple(np.round(way, 5))), (far, way, []))[2].append((colour, put(shape), put(ground)))
-        for far, way, parts in sorted(groups.values(), key=lambda g: float((CAM @ ((1 + g[0]) * g[1]))[2])):      # the far ones first
+        for far, way, parts in sorted(groups.values(), key=lambda g: float((CAM @ g[1])[2])):      # the far ones first
             one = Image.new("RGBA", big.size, (0, 0, 0, 0)) if far < SOFT[1] else big
             d = ImageDraw.Draw(one)
             for _, _, ground in parts:
@@ -291,13 +292,19 @@ class Joiner:
                 one.putalpha(one.getchannel("A").point(lambda v, k=max(0, far - SOFT[0]) / (SOFT[1] - SOFT[0]): round(v * k)))
                 big.alpha_composite(one)
         d = ImageDraw.Draw(big)
-        for f, far in floats:
-            x, y = self.xy([far * v for v in NORMAL[f]], view, q_)
-            (dx, dy), anchor = WORD[f]
+        i = int(name.rsplit("-", 1)[1]) if pale else 0       # in a turn the faces leave their names
+        last = max(int(k.rsplit("-", 1)[1]) for k in self.pics if k.startswith(name.rsplit("-", 1)[0] + "-") and k[-1].isdigit()) if pale else 0
+        for f, out, share in floats:
             unit = self.h / view[1] * q_
-            shown = round(255 * min(max((far - 1.3) / 0.6, 0), 1))
-            d.text((x + dx * unit, y + ((0 if f == "bottom" else 0.24) - dy) * unit), f, fill=(140, 139, 134, shown), font=G.bold(0.19 * unit), anchor=anchor)
+            x, y = self.xy(out * MIDDLE[f], view, q_)
+            shown = round(255 * max(0, 2 * share - 1) * (1 - min(i, last - i, QUICK) / QUICK))
+            if shown:
+                self.word(ImageDraw.Draw(big), x + G.SHADOW[f][0] * unit, y - G.SHADOW[f][1] * unit, f, unit, shown)
         return big.resize((self.w, self.h), Image.LANCZOS)
+
+    @staticmethod
+    def word(d, x, y, text, unit, shown=255):
+        d.text((x, y), text, fill=(140, 139, 134, shown), font=G.bold(0.19 * unit), anchor="mm")
 
     def look(self, look, view):
         from PIL import Image, ImageDraw, ImageFont
@@ -314,7 +321,7 @@ class Joiner:
         over.paste(p, (round(x - size / 2), round(y - size / 2)))
         im.alpha_composite(over)
         d = ImageDraw.Draw(im)
-        d.text(self.foot(view), "front", fill=(140, 139, 134), font=G.bold(0.19 * unit), anchor="mm")
+        self.word(d, self.w / 2 + view[2] * unit, self.h / 2 + (view[0] - view[3]) * unit, "front", unit)
         if m:                                                # the letter: always at the same place, in the purple of the arrow
             d.text((self.w * 0.10, self.h * 0.60), m, fill=G.INK, font=ImageFont.truetype(MONO, round(self.h * 0.21)), anchor="mm")
         return im.convert("RGB")
@@ -335,7 +342,7 @@ class Joiner:
 def check_tiles():
     """After every move the floating tiles have the colours that the guide's own drawing of the hidden faces has (figures.flat_face)."""
     from PIL import Image, ImageDraw
-    j, view, floats = Joiner(None, 270), (0, 9.0), tuple((f, OUT[f]) for f in NORMAL)
+    j, view, floats = Joiner(None, 270), (0, 9.0), tuple((f, G.PLACE[f][1], 1.0) for f in NORMAL)
     pose, done = P.matrices(60), []
     for m in MOVES:
         pose = part_of(pose, m)[0](1)
@@ -343,8 +350,9 @@ def check_tiles():
         j.pics["now"] = pose, None
         mine = np.asarray(j.plates("now", floats, None, view), int)
         big = Image.new("RGBA", (j.w * 2, j.h * 2), (0, 0, 0, 0))
-        for f, far in floats:
-            G.flat_face(ImageDraw.Draw(big), lambda v: j.xy(v, view, 2), play(" ".join(done)), NORMAL[f], lambda p, n=NORMAL[f], far=far: [a + (far - 1) * b for a, b in zip(p, n)], j.h / view[1] * 2)
+        for f, out, _ in floats:
+            G.flat_face(ImageDraw.Draw(big), lambda v: j.xy(v, view, 2), play(" ".join(done)), NORMAL[f], lambda p, f=f, out=out: G.PLACE[f][2] * (np.asarray(p, float) - NORMAL[f]) + out * MIDDLE[f],
+                        j.h / view[1] * 2 * G.PLACE[f][2])
         guide = np.asarray(big.resize((j.w, j.h), Image.LANCZOS), int)
         there = guide[..., 3] > 250
         wrong = (np.abs(mine[..., :3] - guide[..., :3]).max(-1) > 90) & there
@@ -363,16 +371,20 @@ def still_frames(line):
 
 
 def room():
-    """{move: (left, right, lowest, highest) point of the floating faces where they stand still}, in half edges from the middle of the puzzle."""
+    """{move: (left, right, lowest, highest) point of the floating faces and their names where they stand still}, in half edges from the middle of the puzzle."""
     pics, line = story()
     out, closed = {}, {q: np.linalg.inv(m) for q, m in P.matrices(60).items()}
     for (name, m, floats, pale), b, share, view in line:
         if floats and not pale and share == 0 and name in pics:
+            for f, far, _ in floats:                         # their names, 0.12 up and down from their middle
+                x, y = far * CAM[:2] @ MIDDLE[f] + G.SHADOW[f]
+                old = out.get(m, (9, -9, 9, -9))
+                out[m] = min(old[0], x), max(old[1], x), min(old[2], y - 0.12), max(old[3], y + 0.12)
             for q, n, _, _, ground in tiles():
                 a = pics[name][0][q] @ closed[q]
-                far = slide(a @ n, floats)
-                if far > (SOFT[0] + SOFT[1]) / 2:
-                    xy = ((ground @ a.T) + far * (a @ n)) @ CAM[:2].T
+                done, k, mid = place(a @ n, floats)
+                if done > 0.5:
+                    xy = (k * (ground @ a.T - a @ n) + mid) @ CAM[:2].T
                     old = out.get(m, (9, -9, 9, -9))
                     out[m] = min(old[0], xy[:, 0].min()), max(old[1], xy[:, 0].max()), min(old[2], xy[:, 1].min()), max(old[3], xy[:, 1].max())
     return {m: tuple(round(float(x), 2) for x in v) for m, v in out.items()}
