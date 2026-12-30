@@ -298,7 +298,7 @@ def titled(im, text, size=66):
 
 
 EYE = dict(yaw=REAL.VIEW[0], pitch=REAL.VIEW[1])      # the one point of view of the page, view D: front, left and top are seen
-FAR = {"back": 4.9, "right": 2.7, "bottom": 2.95}                         # the middle of a shadow face from the middle of the cube, in half edges
+FAR = {"back": 4.9, "right": 2.3, "bottom": 2.8}                         # the middle of a shadow face from the middle of the cube, in half edges
 SHADOW = {"back": ("B", (-0.3, -1.24), "mm"), "right": ("R", (0.3, -1.24), "mm"), "bottom": ("D", (0.75, -0.45), "lm")}      # the side, and where the top of its name is from its middle
 BW = False                                                             # real3d_guide.py --bw: white pieces with the letter of their colour
 PLAIN, BODY = (184, 182, 176), (34, 34, 34)                             # a surface that doesn't matter, and the lines between the pieces
@@ -675,9 +675,9 @@ def side_by_side(cells, out, gap=50):
     print("wrote", out, sheet.size)
 
 
-OUTER = {"right": 3.35, "back": 6.3, "bottom": 3.45}                   # a shadow face further out: the arrow of a move stands before it
+OUTER = {"right": 3.15, "back": 6.3, "bottom": 3.3}                   # a shadow face further out: the arrow of a move stands before it
 HIDDEN_OF = {"R": ("right",), "L": (), "l": (), "B": ("back", "right"), "d": ("right", "bottom"), "y": ("back", "right")}
-BEFORE = {"R": ("right",), "B": ("back", "right"), "d": ("right", "bottom"), "y": ("back",)}      # ... and which ones
+BEFORE = {"R": ("right",), "d": ("right", "bottom")}      # ... and which ones
 
 
 def far_for(letters):
@@ -810,17 +810,25 @@ def step1_simple():
     print("wrote s1-simple.webp, s1-next.webp, s1-map-3.webp, s1-map-4.webp")
 
 
+def corner_sides(place):
+    """The sides that a corner place touches: "DRF" -> {"D", "R", "F"}."""
+    from model import FACE, corner, faces_of
+    return {FACE[f] for f in faces_of(corner(place))}
+
+
 def step1_example_pictures():
     """img/s1-ex-1.webp ... s1-ex-7.webp: the example of Step 1, one picture for each moment, with the arrow of the next move: what is after
     one move is before the next (Boaz, 2026-12-30). The corners have the numbers of the simple cube. img/s1-hid-1.webp ... s1-hid-5.webp:
-    the same for the special case, corner 2 at the bottom back left ("I want to see to see examples, not just text")."""
+    the same for the special case, corner 2 at the bottom back left ("I want to see to see examples, not just text"). A hidden face is there only when one of the numbered corners has a side on it: so the
+    puzzle is as large as a phone allows."""
     from model import step1_chain, step1_hidden, white_down, piece_at, corner, cname, CORNERS
     solved = white_down()
     number = {piece_at(solved, corner(c)): str(i + 1) for i, c in enumerate(("DLF", "DRF", "DRB", "DLB"))}
     known = (1, 2, 2, 3, 3, 4, 4)                                       # the corners that count so far: a new one after each y
     for name, i, s, m, n in [("ex", i, *x, known[i]) for i, x in enumerate(step1_chain())] + [("hid", i, *x, 2) for i, x in enumerate(step1_hidden())]:
         at = sorted(((cname(c), number[piece_at(s, c)]) for c in CORNERS if piece_at(s, c) in number), key=lambda q: q[1])[:n]
-        im = now(s, m, HIDDEN["big"], numbers=at, only=tuple(c for c, _ in at))
+        shown = [f for f, v in (("back", "B"), ("right", "R"), ("bottom", "D")) if any(v in corner_sides(c) for c, _ in at)]
+        im = now(s, m, shown, numbers=at, only=tuple(c for c, _ in at))
         im = im.crop(im.getchannel("A").getbbox())
         titled(im, f"next: {m}" if m else "done", 88).save(os.path.join(OUT, f"s1-{name}-{i + 1}.webp"), quality=88)
         print("wrote", f"s1-{name}-{i + 1}.webp", im.size, at)
