@@ -8,7 +8,8 @@
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
-<style>code { white-space: nowrap; }</style>
+<style>code { white-space: nowrap; }
+@media (max-width: 699px) { figure img[style*="--phone"] { max-width: var(--phone) !important; margin: 0 auto; } }</style>
 </head>
 <body class="numbered">
 <main>
@@ -44,31 +45,40 @@
     <li><a href="#corners">Step 1: the corners</a>
       <ol>
         <li><a href="#corners-simple">Think of a simple cube</a></li>
+        <li><a href="#corners-already">Are they in place already?</a></li>
         <li><a href="#corners-order">Which corner comes next?</a></li>
         <li><a href="#corners-first">The first corner</a></li>
         <li><a href="#corners-next">The next three corners</a></li>
         <li><a href="#corners-example">A whole example</a></li>
+        <li><a href="#corners-down">The next corner is at Down already</a></li>
+        <li><a href="#corners-twisted">A corner comes in twisted</a></li>
         <li><a href="#corners-hidden">Can't find corner 2?</a></li>
       </ol>
     </li>
     <li><a href="#stars">Step 2: the stars</a>
       <ol>
+        <li><a href="#stars-where">Where must a star go?</a></li>
+        <li><a href="#stars-run">What one run does</a></li>
         <li><a href="#stars-the-algorithm">The algorithm</a></li>
         <li><a href="#stars-see-it-on-a">See it on a solved cube</a></li>
         <li><a href="#stars-if-you-turn-the">If you lose your place</a></li>
         <li><a href="#stars-solving-all-six-stars">Solving all six stars</a></li>
         <li><a href="#stars-example">An example with two runs</a></li>
+        <li><a href="#stars-front-home">The star in front is always home</a></li>
+        <li><a href="#stars-opposite">Every wrong star is opposite its face</a></li>
       </ol></li>
     <li><a href="#leaves">Step 3: the leaves</a>
       <ol>
         <li><a href="#leaves-where-a-leaf-belongs">Where a leaf belongs</a></li>
         <li><a href="#leaves-twins-and-diagonal-corners">Twins and diagonal corners</a></li>
         <li><a href="#leaves-the-three-corners">The three corners</a></li>
+        <li><a href="#leaves-ready">Get both corners ready</a></li>
         <li><a href="#leaves-the-elevator">The elevator</a></li>
         <li><a href="#leaves-a-leaf-at-its">A leaf at its own corner, in the wrong place</a></li>
         <li><a href="#leaves-up-twist-down-twist">The last corners</a></li>
         <li><a href="#leaves-solving-all-the-leaves">Solving all the leaves</a></li>
       </ol></li>
+    <li><a href="#end">The end: close the puzzle</a></li>
     <li><a href="#sources">Sources and assumptions</a></li>
   </ol>
   </nav>
@@ -119,7 +129,7 @@
   <h3 id="turns-a-turn-and-what">A turn, and what it cuts</h3>
   <p>A <strong>turn</strong> goes around one corner, the rotation corner. One click is a third of a circle, and 3 clicks bring it back. The cut goes through the middle of the puzzle and splits it in two halves.</p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/turn-wide.webp?v=1230d"><img src="img/turn.webp?v=1230d" alt="The puzzle in the turning position, the yellow star in front, twice. A straight purple arrow stands on the top front right corner, and a round one goes round it clockwise. Before: the half that turns is in full colour, the half that stays is pale, and a pink line between them is the cut. Half way: the coloured half has gone part of the way round, the pale half has not moved"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/turn-wide.webp?v=1230d"><img style="--phone:330px" src="img/turn.webp?v=1230d" alt="The puzzle in the turning position, the yellow star in front, twice. A straight purple arrow stands on the top front right corner, and a round one goes round it clockwise. Before: the half that turns is in full colour, the half that stays is pale, and a pink line between them is the cut. Half way: the coloured half has gone part of the way round, the pale half has not moved"></picture>
     <figcaption>A turn around the top front right corner. The straight arrow stands on that corner, the round arrow shows the way. Full colour turns, pale stays, and the pink line is the cut between them.</figcaption>
   </figure>
   <ul>
@@ -133,7 +143,7 @@
   <h3 id="turns-a-twist">A twist</h3>
   <p>In the turning position a corner also goes round on its own, with its 3 leaves. That is a <strong>twist</strong>. The cut is only around the corner, and nothing else moves. Each leaf goes to the gap of the next star. 3 clicks bring it back.</p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/twist-wide.webp?v=1230d"><img src="img/twist.webp?v=1230d" alt="The same corner, the top front right one, with a smaller round arrow. Only this corner and its 3 leaves are in full colour, all the rest is pale. Before: the corner with the arrow. Half way: the corner and its leaves have gone part of the way round, nothing else has moved"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/twist-wide.webp?v=1230d"><img style="--phone:320px" src="img/twist.webp?v=1230d" alt="The same corner, the top front right one, with a smaller round arrow. Only this corner and its 3 leaves are in full colour, all the rest is pale. Before: the corner with the arrow. Half way: the corner and its leaves have gone part of the way round, nothing else has moved"></picture>
     <figcaption>A twist of the same corner. Only the corner and its 3 leaves go round.</figcaption>
   </figure>
 
@@ -150,7 +160,7 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>In the turning position there are no flat sides. Look for the star: <strong>the front star faces you, with one arm pointing up.</strong></p>
   <figure class="one">
-    <img src="img/n-hold.webp?v=1230d" alt="The puzzle in the turning position, only the front star in colour: it faces the reader, one arm pointing up. The word front stands below it">
+    <img style="--phone:330px" src="img/n-hold.webp?v=1230d" alt="The puzzle in the turning position, only the front star in colour: it faces the reader, one arm pointing up. The word front stands below it">
     <figcaption>The front in the turning position: the star that faces you, one arm up.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -177,7 +187,7 @@
     <li><strong>With a stroke</strong> it is one click <strong>anticlockwise</strong>: <code>R'</code>. Say "R prime".</li>
   </ul>
   <figure>
-    <img src="img/n-ways.webp?v=1230d" style="max-width:520px;margin:0 auto" alt="The top front right corner seen straight on, twice. Left, under the name R, an arrow goes round it clockwise. Right, under the name R', an arrow goes round it anticlockwise">
+    <img src="img/n-ways.webp?v=1230d" style="--phone:355px;max-width:520px;margin:0 auto" alt="The top front right corner seen straight on, twice. Left, under the name R, an arrow goes round it clockwise. Right, under the name R', an arrow goes round it anticlockwise">
     <figcaption>The Right corner, looked at straight. The arrows show only the way round. The move itself is one click.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -189,7 +199,7 @@
     <li><strong>Small letter = twist.</strong> Only that corner goes round, with its 3 leaves. <code>l</code> and <code>d</code> twist the Left and the Down corner.</li>
   </ul>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/n-L-l-wide.webp?v=1230d"><img src="img/n-L-l.webp?v=1230d" alt="The same hold twice. First, L: half the puzzle, around the top front left corner, is in full colour, the rest is pale, and an arrow goes round that corner clockwise. Then, l: only that corner and its 3 leaves are in full colour, with a smaller arrow the same way round"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/n-L-l-wide.webp?v=1230d"><img style="--phone:260px" src="img/n-L-l.webp?v=1230d" alt="The same hold twice. First, L: half the puzzle, around the top front left corner, is in full colour, the rest is pale, and an arrow goes round that corner clockwise. Then, l: only that corner and its 3 leaves are in full colour, with a smaller arrow the same way round"></picture>
     <figcaption>The Left corner twice, the same way round. Full colour moves, pale stays. <code>L</code> takes half the puzzle along, <code>l</code> only the corner.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -208,12 +218,12 @@
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/m-left-wide.webp?v=1230d"><img src="img/m-left.webp?v=1230d" alt="Before L: the half around the top front left corner is in full colour, the rest is pale, and an arrow goes round that corner clockwise. After L: the orange star is in front, the yellow star at the left, the blue star on top"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/m-left-wide.webp?v=1230d"><img style="--phone:260px" src="img/m-left.webp?v=1230d" alt="Before L: the half around the top front left corner is in full colour, the rest is pale, and an arrow goes round that corner clockwise. After L: the orange star is in front, the yellow star at the left, the blue star on top"></picture>
     <figcaption><code>L</code>, round the <strong>Left</strong> corner. The top star comes down to the front, the front star goes to the left, the left star to the top.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/m-left-p-wide.webp?v=1230d"><img src="img/m-left-p.webp?v=1230d" alt="Before L': the half around the top front left corner is in full colour, the rest is pale, and an arrow goes round that corner anticlockwise. After L': the yellow star is on top, the orange star at the left, the blue star in front"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/m-left-p-wide.webp?v=1230d"><img style="--phone:260px" src="img/m-left-p.webp?v=1230d" alt="Before L': the half around the top front left corner is in full colour, the rest is pale, and an arrow goes round that corner anticlockwise. After L': the yellow star is on top, the orange star at the left, the blue star in front"></picture>
     <figcaption><code>L'</code>, the other way. The front star goes up to the top, the top star to the left, the left star to the front.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -230,12 +240,12 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>The twists.</strong> Only one corner moves, with its 3 leaves:</p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/m-twist-left-wide.webp?v=1230d"><img src="img/m-twist-left.webp?v=1230d" alt="Before l: only the top front left corner with its 3 leaves is in full colour, and an arrow goes round it clockwise. After l: that corner and its leaves have gone one place round, nothing else has moved"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/m-twist-left-wide.webp?v=1230d"><img style="--phone:255px" src="img/m-twist-left.webp?v=1230d" alt="Before l: only the top front left corner with its 3 leaves is in full colour, and an arrow goes round it clockwise. After l: that corner and its leaves have gone one place round, nothing else has moved"></picture>
     <figcaption><code>l</code>: twist the <strong>Left</strong> corner clockwise.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/m-twist-left-p-wide.webp?v=1230d"><img src="img/m-twist-left-p.webp?v=1230d" alt="Before l': only the top front left corner with its 3 leaves is in full colour, and an arrow goes round it anticlockwise. After l': that corner and its leaves have gone one place round the other way"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/m-twist-left-p-wide.webp?v=1230d"><img style="--phone:255px" src="img/m-twist-left-p.webp?v=1230d" alt="Before l': only the top front left corner with its 3 leaves is in full colour, and an arrow goes round it anticlockwise. After l': that corner and its leaves have gone one place round the other way"></picture>
     <figcaption><code>l'</code>: twist the Left corner anticlockwise.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -288,14 +298,19 @@
     <tr><td><a href="#corners">1.&nbsp;Corners</a></td><td>The turning position</td><td>All 8 corners in their places. They may still be twisted where they sit</td><td>No: when the 4 corners of one face are in place, the other 4 are too</td></tr>
     <tr><td><a href="#stars">2.&nbsp;Stars</a></td><td>Step 1</td><td>Every star on its own face</td><td>No: never only 1 or 2 stars wrong</td></tr>
     <tr><td><a href="#leaves">3.&nbsp;Leaves</a></td><td>Steps 1 and 2</td><td>Every corner has its own 3 leaves, in their places</td><td>No. The last corner may need one more sequence</td></tr>
-    <tr><td>After Step 3</td><td>Step 3</td><td>Every corner twisted back half a click: solved. A corner that closes with the wrong colours gets one more click</td><td>No</td></tr>
+    <tr><td><a href="#end">The end</a></td><td>Step 3</td><td>Every corner twisted back half a click: solved. A corner that closes with the wrong colours gets one more click</td><td>No</td></tr>
   </table>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="corners">Step 1: the corners</h2>
+  <p><strong>Goal:</strong> all 8 corners in their own places.</p>
+  <ul>
+    <li><strong>Matters:</strong> where each corner is.</li>
+    <li><strong>Doesn't matter:</strong> how a corner is twisted, the stars, the leaves.</li>
+  </ul>
   <p>In the cube shape nothing turns. <strong>First twist every corner half a click.</strong> Now the puzzle can turn.</p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/s1-ready-wide.webp?v=1230d"><img src="img/s1-ready.webp?v=1230d" alt="The solved puzzle twice, the yellow star in front. Before: the cube shape, with a small purple arrow on each corner you see well. After: the turning position, with every corner twisted half a click"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/s1-ready-wide.webp?v=1230d"><img style="--phone:350px" src="img/s1-ready.webp?v=1230d" alt="The solved puzzle twice, the yellow star in front. Before: the cube shape, with a small purple arrow on each corner you see well. After: the turning position, with every corner twisted half a click"></picture>
     <figcaption>Before: the cube shape, nothing turns. Twist every corner as the arrows show, also the hidden ones. After: every corner is twisted half a click, and the puzzle turns.</figcaption>
   </figure>
   <p>From here on, turns alone bring the corners to their places. No more twists are needed, and the only moves are <code>R</code>, <code>R'</code>, and <code>y</code> or <code>y2</code> for the whole puzzle. The half click goes back at the very end, after Step 3.</p>
@@ -313,12 +328,14 @@
     <figcaption>The Polaris, its stars and leaves grey, and the simple cube. The same 8 corners, in the same places.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>Goal of this step:</strong> all 8 corners sit as on the simple cube.</p>
-  <ul>
-    <li><strong>Matters:</strong> where each corner is.</li>
-    <li><strong>Doesn't matter:</strong> how a corner is twisted, the stars, the leaves.</li>
-  </ul>
-  <p><strong>Look first:</strong> does every face have one colour that all its 4 corners have? Then the corners are in place already: go to <a href="#stars">Step 2</a>.</p>
+  <p>So the goal is that all 8 corners of the Polaris sit as on the simple cube.</p>
+
+  <h3 id="corners-already">Look first: are they in place already?</h3>
+  <p>Look at each face: is there one colour that all its 4 corners <strong>have</strong>? They don't have to show it, a corner may be twisted. If it is so on every face, all corners are in place: go to <a href="#stars">Step 2</a>.</p>
+  <figure>
+    <img src="img/s1-already.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="The puzzle in the turning position, only its corners in colour. Some corners are twisted where they sit, so the colours look mixed, but the 4 corners around each face have one colour in common. The hidden sides float beside the puzzle">
+    <figcaption>All 8 corners are in place here, though some are twisted. The 4 corners around the front star all have red, those around the top star all have yellow.</figcaption>
+  </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="corners-order">Which corner comes next?</h3>
@@ -367,7 +384,7 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Corner 2.</strong> We are now in the picture below, after <code>y</code>. The map (the last picture of the simple cube above) says that beside 1 comes white, red, green. It is at the Left corner, so <code>R'</code>:</p>
   <figure>
-    <img src="img/s1-ex-2.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="Corner 1 is now at the bottom front left, corner 2 at the top front left. An arrow goes anticlockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-ex-2.webp?v=1230d" style="--phone:330px;max-width:460px;margin:0 auto" alt="Corner 1 is now at the bottom front left, corner 2 at the top front left. An arrow goes anticlockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>y</code>: corner 1 is at the bottom front left, and corner 2 is at Left. Next: <code>R'</code>.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -409,8 +426,23 @@
     <img src="img/s1-ex-7.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="All four white corners are at the bottom: 4 at the bottom front right, 3 at the bottom front left, and 1 and 2 behind them. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>R'</code>: all four white corners are at the bottom.</figcaption>
   </figure>
-  <p><strong>Done.</strong> The other 4 corners are in their places too, without any work.</p>
-  <p>In the example the white of every corner looks down. On your puzzle a corner may come in twisted, with its white to the side. Leave it so: it is in its place.</p>
+  <p><strong>Done.</strong> The 4 yellow corners on top are in their places too, without any work. <strong>This is a rule, it is always so:</strong> when the 4 white corners are in place, the 4 yellow ones are too. They may be twisted, but that doesn't matter here.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="corners-down">The next corner is at Down already</h3>
+  <p>After <code>y</code> you may find the next corner already beside the last one, at Down. Then there is no move to do. Go straight on with the next <code>y</code>:</p>
+  <figure>
+    <img src="img/s1-down.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="Corner 2 at the bottom front left, corner 3 beside it at the bottom front right, corner 1 at the bottom back left. An arrow over the top for y. The hidden sides float beside the puzzle">
+    <figcaption>Corner 3 is beside corner 2 already: nothing to bring down. Next: <code>y</code>, and look for corner 4.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="corners-twisted">A corner comes in twisted</h3>
+  <p>In the example the white of every corner looks down. On most puzzles some corners come in with their white to the side. Leave them so: they are in their places. Only the place matters in this step.</p>
+  <figure>
+    <img src="img/s1-twisted.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="Corner 1 at the bottom front left, its white down. Corner 2 at the bottom front right, twisted: its white looks to the side. The hidden sides float beside the puzzle">
+    <figcaption>Corner 2 is in its place, though its white doesn't look down. Go on with corner 3.</figcaption>
+  </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="corners-hidden">Can't find corner 2 at Left, Back or Down?</h3>
@@ -454,17 +486,43 @@
     <figcaption>The goal: every star on its own face. The pictures of this step are drawn as a cube, so that you see all the stars. Yours stays in the turning position.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>Which face belongs to a star?</strong> The one whose 4 corners all <strong>have</strong> its colour. Look for the one colour that all 4 have, not the one they show: a corner can still be twisted where it sits.</p>
   <p>The puzzle is still in the turning position from Step 1. If yours is a cube now, twist every corner half a click first.</p>
 
-  <h3 id="stars-the-algorithm">The algorithm</h3>
-  <p>Do this line <strong>twice</strong>:</p>
-  <pre>R' L R L' y2</pre>
-  <p>You know the four turns from <a href="#moves-read">Read a sequence</a>. <code>y2</code> turns the whole puzzle half way round, and after the second time you hold it as at the start.</p>
-  <p>One <strong>run</strong> (the line twice) moves 3 stars: <strong>back → top, top → front, front → back</strong>. The left, right and bottom stars stay. All 8 corners end where they were.</p>
+  <h3 id="stars-where">Where must a star go?</h3>
+  <p>To the face whose 4 corners all <strong>have</strong> its colour. Look for the one colour that all 4 have, not the one they show: a corner can still be twisted where it sits.</p>
   <figure>
-    <img src="img/s2-cycle.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="The puzzle drawn as a cube, only three stars in colour; the back, the right side and the bottom float beside it. Three dashed arrows with numbers. 1: from the back star to the top. 2: from the top star down to the front. 3: from the front star round to the back">
-    <figcaption>One run. 1: the back star goes to the top. 2: the top star comes down to the front. 3: the front star goes to the back.</figcaption>
+    <img src="img/s2-star.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The puzzle drawn as a cube, only its corners and one star in colour. The orange star is on the back, outlined in pink. The star's place on top, between four corners with orange, is outlined in cyan. A dashed arrow goes from the back to the top">
+    <figcaption>We want the orange star (<strong>pink</strong> outline) to go home (<strong>cyan</strong> outline), along the arrow. It is at the back. All 4 corners on top have orange, so the top is its home.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="stars-run">What one run does</h3>
+  <p>Before the moves, see what they will do. One <strong>run</strong> takes three stars one place further:</p>
+  <ol>
+    <li><strong>Your star</strong> goes from the back to the top: home.</li>
+    <li>The star on top comes down to the front.</li>
+    <li>The star in front goes to the back.</li>
+  </ol>
+  <figure>
+    <img src="img/s2-cycle.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The puzzle drawn as a cube, only three stars in colour: orange at the back, outlined in pink, white on top, in the place outlined in cyan, blue in front. Three dashed arrows with numbers. 1: from the back to the top. 2: from the top down to the front. 3: from the front round to the back">
+    <figcaption>One run: your star (pink) goes home (cyan), and two others go along.</figcaption>
+  </figure>
+  <p>The left, right and bottom stars stay. All 8 corners end where they were.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="stars-the-algorithm">The algorithm</h3>
+  <p>Hold your star at the back and its home on top. Then do this line <strong>twice</strong>:</p>
+  <pre>R' L R L' y2</pre>
+  <p>You know the four turns from <a href="#moves-read">Read a sequence</a>. <code>y2</code> turns the whole puzzle half way round. Follow your star all the way, it has the pink outline:</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/s2-run-1-wide.webp?v=1230e"><img src="img/s2-run-1.webp?v=1230e" alt="Five drawings in the turning position, only the stars in colour. The orange star, outlined in pink, is at the back in all five, on the floating back face; its home on top is outlined in cyan. Arrows for R', L, R, L' and y2"></picture>
+    <figcaption>The line once. The four turns never touch your star: it waits at the back. Then <code>y2</code> brings it to the front.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/s2-run-2-wide.webp?v=1230e"><img src="img/s2-run-2.webp?v=1230e" alt="Five more drawings. 6: the orange star, outlined in pink, is in front; an arrow for R'. 7: it is on the right side; an arrow for L. 8: still on the right side; an arrow for R. 9: it is in front again; an arrow for L'. 10: it is on top, home; an arrow for y2"></picture>
+    <figcaption>The same line again. Now your star goes from the front to the right, back to the front, and with <code>L'</code> up to the top: home. The last <code>y2</code> only brings your first front back to the front.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -495,11 +553,7 @@
   </ol>
   <p>At most 4 runs, mostly 2 or 3.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p>Now and then the rule needs help:</p>
-  <ul>
-    <li><strong>Whichever star you take, the star in front is home.</strong> Do the run anyway. That star leaves its face for a while, and a later run brings it back.</li>
-    <li><strong>Every wrong star is on the face opposite its own.</strong> Then point 2 can't be done. Hold any wrong star on top and another wrong one in front, do one run, and go on with the rule.</li>
-  </ul>
+  <p>Two special cases come after the example: <a href="#stars-front-home">the star in front is always home</a>, and <a href="#stars-opposite">every wrong star is opposite its own face</a>.</p>
   <p class="note">Only one or two wrong stars never happens while the corners are in place. If it looks like that, a corner is wrong.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -507,24 +561,74 @@
   <p>Four stars are wrong here: orange, white, blue and yellow. As in Step 1, each picture shows the puzzle as it is now, and your puzzle will be mixed in another way.</p>
   <p><strong>Run 1.</strong> Take the orange star. It is at the back and the orange face is on top. The star in front, blue, is wrong too. Good, do a run:</p>
   <figure>
-    <img src="img/s2-ex-1.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="The puzzle as a cube. A white star on the orange top, a blue star on the yellow front, a yellow star on the blue left side, and the orange star on the white back, which floats at the upper left. The green right side and the red bottom are home. Dashed arrows: back to top, top to front, front to back">
-    <figcaption>The start: the orange star is at the back, its own face is on top. The arrows show what the run does.</figcaption>
+    <img src="img/s2-ex-1.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The puzzle as a cube. A white star on the orange top, a blue star on the yellow front, a yellow star on the blue left side, and the orange star on the white back, which floats at the upper left. The green right side and the red bottom are home. Dashed arrows: back to top, top to front, front to back">
+    <figcaption>The start: the orange star is at the back, its own face is on top. The arrows show what the run does. Pink: your star. Cyan: its home.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s2-ex-2.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="The same hold after the run. The orange star is home on top, the white star is on the yellow front, the blue star on the white back, the yellow star still on the blue left side">
+    <img src="img/s2-ex-2.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The same hold after the run. The orange star is home on top, the white star is on the yellow front, the blue star on the white back, the yellow star still on the blue left side">
     <figcaption>After run 1: the orange star is home. White, blue and yellow are still wrong.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Run 2.</strong> We are now in the figure above. Take the blue star: it is at the back already. Its own face, the blue one, is at the left. So roll the puzzle until the blue face is on top; the back stays at the back:</p>
   <figure>
-    <img src="img/s2-ex-3.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="The same puzzle held anew: the blue face on top with a yellow star, the yellow face in front with a white star, the white face at the back with the blue star. The other three are home. Dashed arrows: back to top, top to front, front to back">
+    <img src="img/s2-ex-3.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The same puzzle held anew: the blue face on top with a yellow star, the yellow face in front with a white star, the white face at the back with the blue star. The other three are home. Dashed arrows: back to top, top to front, front to back">
     <figcaption>The same puzzle, held for the blue star: it is at the back, its own face is on top. The star in front, white, is wrong too.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s2-ex-4.webp?v=1230d" style="max-width:460px;margin:0 auto" alt="The same hold after the run: every star on its own face">
+    <img src="img/s2-ex-4.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The same hold after the run: every star on its own face">
     <figcaption>After run 2: this run brought three stars home at once. All six are home.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="stars-front-home">The star in front is always home</h3>
+  <p>Sometimes, whichever star you take, the star in front is home already. Nearly every second solve comes to this once, often with three stars left. <strong>Do the run anyway.</strong> The star in front leaves its face, and the next run brings it back.</p>
+  <p>Three stars are wrong here: orange, blue and white. The orange one is at the back, its own face on top, and the yellow star in front is home:</p>
+  <figure>
+    <img src="img/s2-home-1.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The puzzle as a cube. A blue star on the orange top, the yellow star home in front, a white star on the blue left side, the orange star on the white back. Dashed arrows: back to top, top to front, front to back">
+    <figcaption>The case: the front star, yellow, is home. Do the run anyway.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <img src="img/s2-home-2.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The same hold after the run. The orange star is home on top, the blue star is on the yellow front, the yellow star on the white back, the white star still on the blue left side">
+    <figcaption>After run 1: the orange star is home, the yellow one has left its face. Still three wrong stars, but now the usual rule works.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>We are now in the figure above. Take the blue star: hold it at the back, with the blue face on top. The star in front, yellow, is wrong now:</p>
+  <figure>
+    <img src="img/s2-home-3.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The same puzzle held anew: the blue face on top with a white star, the white face in front with the yellow star, the yellow face at the back with the blue star. Dashed arrows: back to top, top to front, front to back">
+    <figcaption>The same puzzle, held for the blue star.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <img src="img/s2-home-4.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The same hold after the run: every star on its own face">
+    <figcaption>After run 2: all six stars are home.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="stars-opposite">Every wrong star is opposite its own face</h3>
+  <p>This comes about once in ten solves. A star can't be at the back with its own face on top when that face is just opposite. <strong>Hold any wrong star on top and another wrong one in front, and do one run.</strong> Then go on with the rule.</p>
+  <p>Here orange and red have changed places, and so have yellow and white:</p>
+  <figure>
+    <img src="img/s2-opp-1.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The puzzle as a cube. A red star on the orange top, a white star on the yellow front, a yellow star on the white back, an orange star on the red bottom. Blue and green are home. Dashed arrows: back to top, top to front, front to back">
+    <figcaption>The case: every wrong star is opposite its own face. The red star is on top, the white one in front. This run brings the white star (pink) home, to the back (cyan).</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <img src="img/s2-opp-2.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The same hold after the run. A yellow star on the orange top, a red star on the yellow front, the white star home at the back, the orange star still on the red bottom">
+    <figcaption>After run 1: the white star is home. Three are left.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>We are now in the figure above. Take the yellow star: hold it at the back, with the yellow face on top. The star in front, orange, is wrong too:</p>
+  <figure>
+    <img src="img/s2-opp-3.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The same puzzle held anew: the yellow face on top with a red star, the red face in front with the orange star, the orange face at the back with the yellow star. Dashed arrows: back to top, top to front, front to back">
+    <figcaption>The same puzzle, held for the yellow star.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <img src="img/s2-opp-4.webp?v=1230e" style="max-width:460px;margin:0 auto" alt="The same hold after the run: every star on its own face">
+    <figcaption>After run 2: all six stars are home.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -568,27 +672,49 @@
     <li><strong>Rotation corner</strong> = <code>B</code>, top back right: the only corner you turn around.</li>
   </ul>
   <figure>
-    <img src="img/s3-corners.webp?v=1230d" style="max-width:420px;margin:0 auto" alt="The puzzle in the turning position, the yellow star in front. Three corners in colour with their names: l, the source, at the top front left; d, the target, at the bottom front right; B, the corner that turns, at the top back right">
-    <figcaption>The hold for all of Step 3. The front star is between source and target.</figcaption>
+    <img src="img/s3-corners.webp?v=1230d" style="--phone:305px;max-width:420px;margin:0 auto" alt="The puzzle in the turning position, the yellow star in front. Three corners in colour with their letters: l, the source, at the top front left; d, the target, at the bottom front right; B, the corner that turns, at the top back right">
+    <figcaption>The hold for all of Step 3. <code>l</code> is the source, <code>d</code> the target, and <code>B</code> turns. The front star is between source and target.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>The main point: the turn <code>B</code> cuts past the source and the target. Both corners stay where they are. But the <strong>top star</strong> touches the source, and the <strong>right star</strong> touches the target, and both stars turn. A leaf rides between the two corners in their gaps.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="leaves-the-elevator">The elevator</h3>
+  <h3 id="leaves-ready">Get both corners ready</h3>
   <ol>
-    <li><strong>Get the source ready:</strong> twist it (<code>l</code>) until the leaf is <em>not</em> in the gap of the top star. The leaf must stay behind in the first turn.</li>
-    <li><strong>Get the target ready:</strong> twist it (<code>d</code>) until the place for the leaf <em>is</em> in the gap of the right star. That place must move in the first turn. The place is between the two corner faces that have the leaf's colours.</li>
-    <li><strong>The elevator.</strong> Where does the leaf wait?
-      <ul>
-        <li>In the gap of the <strong>front</strong> star: <code>B l' B'</code></li>
-        <li>In the gap of the <strong>left</strong> star: <code>B l B'</code></li>
-      </ul></li>
+    <li><strong>The source:</strong> twist it (<code>l</code>) until the leaf is <em>not</em> in the gap of the top star. The leaf must stay behind in the first turn.</li>
+    <li><strong>The target:</strong> twist it (<code>d</code>) until the place for the leaf <em>is</em> in the gap of the right star. That place must move in the first turn. The place is between the two corner faces that have the leaf's colours.</li>
   </ol>
-  <p>Letter by letter: <code>B</code> brings the right star up to the source, with the place for the leaf in its gap. The twist puts the leaf into that gap. <code>B'</code> takes the star home, and the leaf rides down to the target.</p>
+  <p>Often one of them is ready already, or both. Here neither is:</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/s3-elevator-wide.webp?v=1230d"><img src="img/s3-elevator.webp?v=1230d" alt="Four drawings, the yellow star in front, the leaf outlined in orange. 1: the leaf waits at the source, in the gap of the front star; an arrow for B. 2: the right star has come up to the top; an arrow for l'. 3: the leaf is in that star's gap; an arrow for B'. Last: the leaf is at the target, at the bottom front right. The back and the right side float beside each"></picture>
-    <figcaption>The elevator <code>B l' B'</code>. The leaf is outlined in orange. Each drawing shows the puzzle before the move, and the arrow is the move to do now.</figcaption>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-ready-wide.webp?v=1230e"><img src="img/s3-ready.webp?v=1230e" alt="Three drawings, the yellow star in front, the leaf outlined in pink. 1: the leaf is at the source, in the gap of the top star; an arrow for l. 2: the leaf is now in the gap of the front star; an arrow for d. Ready: the target is twisted, the place for the leaf is in the gap of the right star"></picture>
+    <figcaption>1: the leaf (pink) is in the top star's gap, so <code>l</code>. 2: now it is in the front star's gap. Its place (cyan), between green and red, must come to the right star's gap, so <code>d</code>. Then both corners are ready.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="leaves-the-elevator">The elevator</h3>
+  <p>First see what it will do. The leaf goes from the source to its place at the target:</p>
+  <figure>
+    <img src="img/sheet-elevator.webp?v=1230e" style="--phone:270px;max-width:400px;margin:0 auto" alt="The puzzle in the turning position, the yellow star in front. The leaf, outlined in pink, is at the corner l, at the top front left. Its place, outlined in cyan, is at the corner d, at the bottom front right. A dashed arrow goes from the leaf to its place">
+    <figcaption>The leaf (pink) goes to its place (cyan). Corner <code>B</code> does the work: it turns the star that carries the leaf.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Where does the leaf wait at the source?</p>
+  <ul>
+    <li>In the gap of the <strong>front</strong> star: <code>B l' B'</code></li>
+    <li>In the gap of the <strong>left</strong> star: <code>B l B'</code></li>
+  </ul>
+  <p>Letter by letter: <code>B</code> brings the right star up to the source, with the place for the leaf in its gap. The twist puts the leaf into that gap. <code>B'</code> takes the star home, and the leaf rides down to the target.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-elevator-wide.webp?v=1230e"><img src="img/s3-elevator.webp?v=1230e" alt="Four drawings, the yellow star in front, the leaf outlined in pink. 1: the leaf waits at the source, in the gap of the front star; an arrow for B. 2: the right star has come up to the top; an arrow for l'. 3: the leaf is in that star's gap; an arrow for B'. Last: the leaf is at the target, at the bottom front right. The back and the right side float beside each"></picture>
+    <figcaption>The elevator <code>B l' B'</code>, for a leaf in the front star's gap. It begins where the figure above ends. Pink: the leaf. Cyan: its place. Each drawing shows the puzzle before the move, and the arrow is the move to do now.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>The leaf waits in the gap of the <strong>left</strong> star? The same, with the twist the other way:</p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-elevator-2-wide.webp?v=1230e"><img src="img/s3-elevator-2.webp?v=1230e" alt="Four drawings, the yellow star in front, the leaf outlined in pink. 1: the leaf waits at the source, in the gap of the left star; an arrow for B. 2: the right star has come up to the top; an arrow for l. 3: the leaf is in that star's gap; an arrow for B'. Last: the leaf is at the target, at the bottom front right"></picture>
+    <figcaption>The elevator <code>B l B'</code>, for a leaf in the left star's gap.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>The far corner works too.</strong> The turn leaves three corners where they are: the source, the target, and a third one at the bottom back left. If the leaf belongs at that far corner, turn the other way: get its place into the gap of the back star, then <code>B' l' B</code> when the leaf waits in the front star's gap, <code>B' l B</code> when it waits in the left star's gap.</p>
@@ -606,6 +732,11 @@
 
   <h3 id="leaves-a-leaf-at-its">A leaf at its own corner, in the wrong place</h3>
   <p>Use a short elevator: the leaf goes up, the corner twists under it, and the leaf comes down into the right place.</p>
+  <figure>
+    <img src="img/sheet-short.webp?v=1230e" style="--phone:270px;max-width:400px;margin:0 auto" alt="One corner at the bottom front right, marked d. Its leaf, outlined in pink, is on its right side. The right place, outlined in cyan, is at the front. A dashed arrow goes from the leaf to that place">
+    <figcaption>The leaf (pink) is at its own corner, but it belongs in the place outlined in cyan.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <ol>
     <li>Hold the corner at the bottom front right, the place of <code>d</code>.</li>
     <li>Twist it until the leaf <em>is</em> in the gap of the right star.</li>
@@ -615,17 +746,30 @@
         <li>In the gap of the <strong>bottom</strong> star: <code>B d' B'</code></li>
       </ul></li>
   </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/s3-short-wide.webp?v=1230d"><img src="img/s3-short.webp?v=1230d" alt="Four drawings, the yellow star in front, one corner at the bottom front right with its leaf outlined in orange. 1: the leaf is in the gap of the right star, but between the wrong faces of its corner; an arrow for B. 2: the star has taken the leaf up; an arrow for d. 3: the corner is twisted; an arrow for B'. Last: the leaf is back at the corner, in its right place. The back, the right side and the bottom float beside each"></picture>
-    <figcaption>The short elevator <code>B d B'</code>. The leaf is outlined in orange. It goes up, the corner twists, and it comes down between the faces with its own colours.</figcaption>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-short-wide.webp?v=1230e"><img style="max-width:690px;margin:0 auto" src="img/s3-short.webp?v=1230e" alt="Four drawings, the yellow star in front, one corner at the bottom front right with its leaf outlined in pink. 1: the leaf is in the gap of the right star, but between the wrong faces of its corner; an arrow for B. 2: the star has taken the leaf up; an arrow for d. 3: the corner is twisted; an arrow for B'. Last: the leaf is back at the corner, in its right place. The back, the right side and the bottom float beside each"></picture>
+    <figcaption>The short elevator <code>B d B'</code>. The leaf is outlined in pink. It goes up, the corner twists, and it comes down between the faces with its own colours.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p>What else changes: the leaf that was in the right place goes to the corner at the <strong>bottom back left</strong>, and a leaf from that corner comes here. So that corner must be unfinished. If it is finished, hold the puzzle another way, with your corner at <code>d</code> again and another star in front. Nothing else moves.</p>
+  <p>Is the right place in the gap of the <strong>bottom</strong> star? Then the twist goes the other way:</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-short-2-wide.webp?v=1230e"><img style="max-width:690px;margin:0 auto" src="img/s3-short-2.webp?v=1230e" alt="Four drawings, one corner at the bottom front right with its leaf outlined in pink. 1: the leaf is in the gap of the right star, its right place in the gap of the bottom star; an arrow for B. 2: the star has taken the leaf up; an arrow for d'. 3: the corner is twisted; an arrow for B'. Last: the leaf is in its right place"></picture>
+    <figcaption>The short elevator <code>B d' B'</code>.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>What else changes: the leaf that was in the right place goes to the corner at the <strong>bottom back left</strong>, and a leaf from that corner comes here. So that corner must be unfinished. Nothing else moves.</p>
+  <p><strong>Is the corner at the bottom back left finished?</strong> Then hold the puzzle another way: your corner stays at <code>d</code>, and another of its three stars comes to the front. Three holds are possible, take one with an unfinished corner at the bottom back left:</p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-hold-wide.webp?v=1230d"><img src="img/s3-hold.webp?v=1230d" alt="The same puzzle in two holds, your corner at the bottom front right, marked d, in both. Not like this: a finished corner is at the bottom back left. Like this: another star is in front, and the finished corner is at the top back right"></picture>
+    <figcaption>The same puzzle, held in two ways. First the finished corner is at the bottom back left: the sequence would mix it up. Then another star is in front, the finished corner is at Back, and nothing happens to it.</figcaption>
+  </figure>
   <p class="note">The full elevator works here too: send the leaf to a diagonal corner, then bring it back to the right place.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="leaves-up-twist-down-twist">The last corners</h3>
-  <p>You need this only at the very end: when a corner holds its own three leaves, each one place round, and no diagonal corner is left unfinished to work with. Usually that is the last two corners, when they are not diagonal to each other. Everywhere else the elevator does the job.</p>
+  <p>You need this at the very end, in most solves for one or two corners: when a corner holds its own three leaves, each one place round, and no diagonal corner is left unfinished to work with. Usually that is the last two corners, when they are not diagonal to each other. Everywhere else the elevator does the job.</p>
   <p>Hold the corner at the top front left, the place of <code>l</code>. Which way must its leaves go, as you look straight at the corner?</p>
   <ul>
     <li><strong>Anticlockwise:</strong> <code>B l B' l B l B'</code></li>
@@ -634,8 +778,13 @@
   <p>Remember it so: B and B' take turns, with the same twist between them, three times in all. The twists always go against the way the leaves must go.</p>
   <p>The three leaves of that corner each move one place round. The corner ends as it started, because three clicks make a full circle. Nothing else moves.</p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/s3-round-wide.webp?v=1230d"><img src="img/s3-round.webp?v=1230d" alt="One corner seen straight on, before and after, its three leaves outlined in orange. Dashed arrows show each leaf going one place round, anticlockwise"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-round-wide.webp?v=1230e"><img style="--phone:340px" src="img/s3-round.webp?v=1230e" alt="One corner seen straight on, before and after, its three leaves outlined in pink. Dashed arrows show each leaf going one place round, anticlockwise"></picture>
     <figcaption><code>B l B' l B l B'</code> on a corner that is right, looked at straight: its three leaves (outlined) go one place round, anticlockwise.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-round-2-wide.webp?v=1230e"><img style="--phone:340px" src="img/s3-round-2.webp?v=1230e" alt="The same corner before and after, its three leaves outlined in pink. Dashed arrows show each leaf going one place round, clockwise"></picture>
+    <figcaption>The other one, <code>B l' B' l' B l' B'</code>: the three leaves go one place round clockwise.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -650,6 +799,21 @@
   </ol>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <h2 id="end">The end: close the puzzle</h2>
+  <p><strong>Goal:</strong> the cube shape again, every face in one colour.</p>
+  <p>Every corner has its own leaves now. Twist <strong>every corner back half a click</strong>, the other way round than at the start of Step 1:</p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/s4-close-wide.webp?v=1230d"><img style="--phone:350px" src="img/s4-close.webp?v=1230d" alt="The solved puzzle twice, the yellow star in front. Before: the turning position, with a small purple arrow on each corner you see well. After: the cube, every face in one colour"></picture>
+    <figcaption>Twist every corner back as the arrows show, also the hidden ones.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>A corner closes with the wrong colours?</strong> That is normal: it was twisted where it sat. Its leaves come round with it, so just give it one more click, or two, until its colours fit:</p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/s4-wrong-wide.webp?v=1230d"><img style="--phone:250px" src="img/s4-wrong.webp?v=1230d" alt="The puzzle as a cube. First: everything fits, only the top front left corner with its leaves shows the wrong colours; an arrow goes round it. Then, after one more click: solved"></picture>
+    <figcaption>The top front left corner closed wrong. One more click, and the puzzle is solved.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h2 id="sources"><span id="credits"></span>Sources and assumptions</h2>
   <p>The method comes from the YouTube video <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>. The sequence for the last corners is at 9:27 in the video.</p>
   <p><strong>Assumption:</strong> your puzzle has the colours of the one in the pictures. If yours has other colours, the steps are the same: read each colour by its place.</p>

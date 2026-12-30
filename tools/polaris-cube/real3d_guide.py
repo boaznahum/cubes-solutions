@@ -50,14 +50,17 @@ LOOK = hashlib.sha1(open(R.__file__, "rb").read()).hexdigest()[:8]          # a 
 ARROWS = A.VERSION                                        # of arrows3d.py: only what has such an arrow
 BODY, EDGE = 253, 254                                        # an arrow in the picture of numbers
 SS = 2                                                      # drawn at twice the size, as render.py does
-PINK, WHITE, ORANGE, DEEP = G.MARK, (255, 255, 255), (240, 120, 0), (214, 78, 0)
+PINK, WHITE = G.MARK, (255, 255, 255)
 PIECES = list(R.OUTLINES)
 SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
 PICTURES = {"turn.webp": "turn_and_twist", "twist.webp": "turn_and_twist",
             "s1-order.webp": "step1_order", "s1-ready.webp": "step1_ready",
             **{f"s1-{n}.webp": "step1_simple" for n in ("simple", "eight", "next", "map-3", "map-4")},
             **{f"s1-ex-{n}.webp": "step1_example_pictures" for n in range(1, 8)}, **{f"s1-hid-{n}.webp": "step1_example_pictures" for n in range(1, 6)},
-            **{f"s2-{n}.webp": "step2_pictures" for n in ("goal", "cycle", "demo", "ex-1", "ex-2", "ex-3", "ex-4")},
+            **{f"s2-{n}.webp": "step2_pictures" for n in ("goal", "star", "cycle", "run-1", "run-2", "demo", *(f"{k}-{i}" for k in ("ex", "home", "opp") for i in (1, 2, 3, 4)))},
+            **{f"s1-{n}.webp": "step1_case_pictures" for n in ("already", "down", "twisted")},
+            **{f"s3-{n}.webp": "step3_more" for n in ("ready", "elevator-2", "short-2", "hold")}, "s3-round-2.webp": "step3_round",
+            "s4-close.webp": "the_end", "s4-wrong.webp": "the_end",
             "s3-corners.webp": "step3_corners", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures",
             "s3-round.webp": "step3_round", "s3-goal.webp": "step3_goal",
             "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-ways.webp": "notation_ways",
@@ -277,10 +280,11 @@ def biggest_part(mask):
 
 
 def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None, cube=False, size=640, axes=(),
-         turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), strong=False):
+         turning=None, twisting=None, zoom=None, fade=None, bg=(251, 250, 247), dist=None, only=None, outline=(), home=(), strong=False):
     """render.draw with the realistic cube; only what the guide's pictures use. The eye is far away (no perspective).
-    axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", or "half" for the half click into the
-    turning position; "cw" and "ccw" stand in the scene as solid things, the axis with a ring round it (arrows3d.py); "bow": clockwise, a flat arrow across the corner, for turn.webp, where a ring would be only a line. the third is "twist" for one corner alone. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale."""
+    axes: [(corner, way, "")], a round arrow about that corner; way: "cw", "ccw", "half" for the half click into the
+    turning position, "halfback" for the one back; "cw" and "ccw" stand in the scene as solid things, the axis with a ring round it (arrows3d.py); "bow": clockwise, a flat arrow across the corner, for turn.webp, where a ring would be only a line. the third is "twist" for one corner alone. Where a half is pale, or caught in a turn (not both), also the cut between the halves. twisting: (corner, degrees anticlockwise): that corner is caught in the middle of a twist, all the rest is pale.
+    outline: pieces, home: places, both ("leaf", "ULB", "B") or ("star", "U"): in the apps' colours, pink the piece and cyan its place."""
     state = state or R.START
     yaw = (0.0 if at else -28.0) if yaw is None else yaw
     pitch = (0.0 if at else 24.0) if pitch is None else pitch
@@ -325,13 +329,16 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         cut = a & b
         lay(grown(cut, round(4 * u)), WHITE)
         lay(grown(cut, round(u)), PINK)
-    if outline:                                              # round the biggest visible part of each leaf's bigger side
+    for names, rim, ink in ((() if BW else home, G.RIM_DARK, G.CYAN), (outline, WHITE, BLACK if BW else G.PINK)):
         mask = np.zeros(ident.shape, bool)
-        for c, f in FLAT.leaf_keys(outline):
-            n = max((i + 1 for i, (q, _) in enumerate(SIDES) if q == ("leaf", c, f)), key=lambda i: int((ident == i).sum()))
-            mask |= biggest_part(ident == n)
-        lay(grown(mask, round((14 if strong else 9) * u)) & ~mask, WHITE)      # strong: seen also on a leaf, star and corner of one colour
-        lay(grown(mask, round((10 if strong else 6) * u)) & ~mask, BLACK if BW else DEEP if strong else ORANGE)
+        for key in G.ring_keys(names):                       # the star, or the biggest visible part of the leaf's bigger side
+            sides = [i + 1 for i, (q, _) in enumerate(SIDES) if q == key]
+            seen_part = biggest_part(np.isin(ident, sides) if key[0] == "star" else ident == max(sides, key=lambda i: int((ident == i).sum())))
+            if key[0] == "leaf" or seen_part.sum() > 0.004 * S * S:       # not the slivers of a star on a hidden side, seen through a gap
+                mask |= seen_part
+        if mask.any():
+            lay(grown(mask, round((14 if strong else 9) * u)) & ~mask, rim)      # strong: seen also on a leaf, star and corner of one colour
+            lay(grown(mask, round((10 if strong else 6) * u)) & ~mask, ink)
     d = ImageDraw.Draw(im)
 
     def stroke(pts, width, ink):
@@ -359,7 +366,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         to_eye /= np.linalg.norm(to_eye)
         if ax[1] in ("cw", "ccw"):                           # a turn or a twist: solid, in the scene already
             continue
-        sign = -1 if ax[1] == "bow" else 1
+        sign = -1 if ax[1] in ("bow", "halfback") else 1
         way, out, width = (math.radians(250), 1.2, 12) if ax[1] == "bow" else (math.radians(60), 1.02, 11)      # half a click: as long as the way it goes
         arc = [p * out + 0.5 * (math.cos(t) * to_eye + sign * math.sin(t) * np.cross(k, to_eye))
                for t in np.linspace(-way / 2, way / 2 - 0.15, 40)]
