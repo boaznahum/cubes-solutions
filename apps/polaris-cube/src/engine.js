@@ -57,18 +57,13 @@ export function next(step, see, mine = null) {
     const home = Object.fromEntries(FACES.map(f => [f, FACES.find(g => colour(g) === see[f])])), wrong = FACES.filter(f => home[f] !== f), bad = f => wrong.includes(f), about = { wrong };
     if (!wrong.length) return { do: 'done' };
     if (wrong.length < 3) return none(about);
-    const by = (name, want, more) => { const h = HOLDS.find(h => Object.entries(want).every(([to, now]) => h.to[now] === to)); return { far: h.far, ...play(name, [...hold(h), ...FOUR, { hold: 'UB', say: 'half round' }, ...FOUR], { ...about, ...more }) }; };
-    const nearest = l => l.length ? l.reduce((a, b) => (b.far < a.far ? b : a)) : none(about), opposite = l => l.some(f => l.includes(OPP[f]));
-    if (wrong.length === 3) {
-      const third = wrong.find(f => !bad(OPP[f]) || !opposite(wrong));
-      if (opposite(wrong)) return by('two-opposite', { U: third, F: home[third] }, { star: third, home: home[third] });      // "Hold the third one on top ... so that the top star's home is in front"
-      return nearest(wrong.map(f => by('at-a-corner', { U: home[f], B: f }, { star: f, home: home[f] })));                    // "Hold a wrong star's home on top and the star at the back"
-    }
-    // "three ways to bring a star home. Choose the hold where the star that also moves is not home."
-    const ways = wrong.flatMap(f => { const h = home[f], more = { star: f, home: h }; return f === OPP[h] ? FACES.filter(t => t !== f && t !== h && bad(t)).map(t => by('opposite', { F: f, B: h, U: t }, { ...more, also: t }))
-      : [...(bad(OPP[f]) ? [by('beside-top', { U: h, B: f }, { ...more, also: OPP[f] })] : []), ...(bad(OPP[h]) ? [by('beside-front', { F: h, U: f }, { ...more, also: OPP[h] })] : [])]; });
-    const good = wrong.length === 4 ? ways.filter(w => opposite(wrong.filter(f => f !== w.home))) : [];      // "When you have a choice, leave three wrong stars with two of them on opposite faces"
-    return nearest(good.length ? good : ways);
+    // "Find a star that isn't on its own face. Hold the puzzle so that this star is at the back and its own face is on top. Look at the star in front: it should be a wrong one." One run: "R' L R L' y2", twice
+    const by = (name, want, more) => { const h = HOLDS.find(h => Object.entries(want).every(([to, now]) => h.to[now] === to)), once = [...FOUR, { hold: 'UB', say: 'half round' }]; return { far: h.far, ...play(name, [...hold(h), ...once, ...once], { ...about, ...more }) }; };
+    const nearest = l => l.reduce((a, b) => (b.far < a.far ? b : a)), opposite = l => l.some(f => l.includes(OPP[f])), across = wrong.filter(f => home[f] !== OPP[f]).length === 0;
+    if (across) return nearest(wrong.flatMap(f => wrong.filter(t => t !== f && t !== OPP[f]).map(t => by('across', { F: f, B: home[f], U: t }, { star: f, home: home[f] }))));      // "Every wrong star is opposite its own face: hold any wrong star on top and another wrong one in front"
+    const ways = wrong.filter(f => home[f] !== OPP[f]).map(f => by(bad(OPP[f]) ? 'usual' : 'front-home', { U: home[f], B: f }, { star: f, home: home[f] })), usual = ways.filter(w => w.case === 'usual');
+    const good = wrong.length === 4 ? usual.filter(w => opposite(wrong.filter(f => f !== w.home))) : [];      // of four: one that leaves three with two on opposite faces, the next run brings all of them home
+    return nearest(good.length ? good : usual.length ? usual : ways);      // "The star in front is always home: do the run anyway"
   }
 
   const beside = (c, f) => see[`${c}.${f}`] + see[`${c}.${AFTER[c][f]}`], leaf = (c, f) => see[`${c}:${f}`], right = (c, f) => leaf(c, f) === beside(c, f), finished = c => [...c].every(f => right(c, f));

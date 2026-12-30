@@ -8,7 +8,7 @@ import { pieceAt } from './script.js';
 import { leafPlace } from './see.js';
 import { CLOSE, OPEN, act } from './way.js';
 /** name: [its title, where Next goes from its last page] */
-export const LESSONS = { puzzle: ['The puzzle and how it moves', 'step'], solved: ['See it on a solved cube', 'cube'], wrong: ['If you turn the wrong corner', 'cube'], moves: ['The moves and their names', 'step'] };
+export const LESSONS = { puzzle: ['The puzzle and how it moves', 'step'], solved: ['See it on a solved cube', 'cube'], wrong: ['If you lose your place', 'cube'], moves: ['The moves and their names', 'step'] };
 const G = SAY.guide, L = SAY.lesson, FOUR = [{ turn: "URF'" }, { turn: 'ULF' }, { turn: 'URF' }, { turn: "ULF'" }].map(act), HALF = act({ hold: 'UB' });
 
 export function lesson(name) {
@@ -18,8 +18,6 @@ export function lesson(name) {
     steps.push({ title, part: '', acts, stage: name, round: steps.length, count: null, before: [], marks: acts.filter(a => a.marks).at(-1)?.marks || [], wait: true, colour3: shown || null, ...more, turn, cube: before, after: cube });
   };
   const only = l => q => l.includes(q), all = kind => Object.keys(cube.pose).filter(q => q.startsWith(kind)), front = kind => only(all(kind).filter(q => GUIDE.pieces[q].colours.includes('F')));      // front: the pieces that show on the front of the solved cube
-  /** The four moves of the algorithm, one after the other on one page. */
-  const four = (first = [], last = [], more = {}) => page(short(FOUR[0]), [...first, ...FOUR.map(m => ({ move: m, say: SAY.go[m.what] })), ...last], { sequence: FOUR.map(short), faces: ['B'], ...more });
   ({ puzzle, solved: demo, wrong, moves })[name](); steps.at(-1).last = true; return steps;
 
   function puzzle() {
@@ -35,11 +33,12 @@ export function lesson(name) {
     page('Three steps', [G.story, { move: CLOSE, say: G.halfBack }, L.toStep]);
   }
   function demo() {
-    const run = () => { four(); page('Half way round', [{ move: HALF, say: SAY.halfround }], { faces: ['B'] }); four([SAY.again]); };
-    page(part, [G.demoHold, { move: OPEN, say: G.demoOpen }, SAY.way]); run();
-    page('Three stars moved', [{ move: CLOSE, say: G.demoClose }, L.white, { move: HALF, say: SAY.halfround }, L.orange, G.demoThree, G.demoLeaves]);
-    page('Put the stars back', [{ move: HALF, say: G.demoBack }, { move: OPEN, say: G.demoOpen }], { faces: [] }); run();
-    page('The stars are home', [{ move: CLOSE, say: G.demoClose }, L.home, L.toCube]);
+    const ten = [...FOUR, HALF, ...FOUR, HALF], trips = [['B', 'U'], ['U', 'F'], ['F', 'B']], run = (first, last) => page(short(FOUR[0]), [...first, ...ten.map(m => ({ move: m, say: m === HALF ? SAY.names.y2 : SAY.go[m.what] })), ...last], { sequence: ten.map(m => (m === HALF ? 'y2' : short(m))), inSight: true });
+    page(part, [G.demoHold, { move: OPEN, say: SAY.names.half }]);
+    page('What the moves do', [SAY.three, { say: L.trips, flies: trips }, SAY.stay], { flies: trips }); run([{ say: SAY.ten, flies: trips, rest: true }], []);
+    page('Three stars moved', [{ move: CLOSE, say: L.close }, L.white, L.orange, G.demoLeaves]);
+    page('Put the stars back', [{ move: OPEN, say: SAY.names.half }, G.demoBack]); run([], []); run([], []);
+    page('The stars are home', [{ move: CLOSE, say: L.close }, L.home, L.toCube]);
   }
   /** Every move of the guide, on the solved cube, each on a page of its own: before and after (#217). id: the name of the page in a link (link.js); fresh: this page begins with the solved cube again. */
   function moves() {
@@ -58,8 +57,7 @@ export function lesson(name) {
   function wrong() {
     const two = [['URF', 'R'], ['ULF', 'L']].map(([place, label]) => ({ place, label, colour: 'cyan' })), star = f => ({ piece: pieceAt(cube, f), colour: 'orange' });
     page('Right and Left', [{ say: G.placesNot, marks: two }, G.placesAre, { move: FOUR[0], say: G.placesLook }, { move: FOUR[2], say: L.back }]);
-    four([G.ddUu], [G.firstUp], { faces: [] });
-    page('After the four moves', [{ say: G.after4, marks: [star('F'), star('U')] }, { say: G.after4sides, marks: [star('R'), star('L')] }, { say: G.after4corners, marks: [] }, G.after4top], { faces: ['L'] });
-    page('Two slips', [G.slips, G.slipLeft, G.slipUndo, L.toCube]);
+page(short(FOUR[0]), [G.turns2, ...FOUR.map(m => ({ move: m, say: SAY.go[m.what] })), G.downUp], { sequence: FOUR.map(short) });
+    page('After the four moves', [{ say: G.after4, marks: [star('F'), star('U')] }, { say: G.after4sides, marks: [star('R'), star('L')] }, { say: G.after4corners, marks: [] }, L.toCube]);
   }
 }

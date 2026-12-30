@@ -101,10 +101,10 @@ def judge(step, a, was, now, seen):
             return "a corner left its place"
         seen["runs"] += 1
         before, after = stars_home(was), stars_home(now)
-        if case == "two-opposite":
-            return None if len(before) == 3 and len(after) == 6 else "one run doesn't finish"
-        if case == "at-a-corner":
-            return None if len(before) == 3 and len(after) == 3 else "not the corner case"
+        if case == "front-home":
+            return None if len(before) == len(after) and len(before & after) == len(before) - 1 else "not the case with the front star at home"
+        if len(before) == 3 and len(after) != 6:
+            return "one run doesn't finish"
         return None if before < after else "a star left its home, or none came home"
     if step in ("leaves", "end") and not (M.corners_placed(now) and len(stars_home(now)) == 6):
         return "a corner or a star left its place"
@@ -226,9 +226,9 @@ def test(app, name, many, pool):
 
 CHANGES = [("engine.js", "const white = [...c].find(f => see[`${c}.${f}`] === 'W'); return white && see[`${c}.${after(c, white, 2)}`]", "const white = [...c].find(f => see[`${c}.${f}`] === 'W'); return white && see[`${c}.${after(c, white, 1)}`]", "Step 1 reads the corner clockwise"),
            ("engine.js", "if (at === 'ULF') return play('right-down', [FOUR[0]]", "if (at === 'ULF') return play('right-down', [FOUR[2]]", "Right up in place of Right down"),
-           ("engine.js", "by('beside-top', { U: h, B: f }", "by('beside-top', { U: h, F: f }", "the star in front, not at the back"),
-           ("engine.js", "...(bad(OPP[f]) ? [by('beside-top'", "...(!bad(OPP[f]) ? [by('beside-top'", "the star that also moves is home already"),
-           ("engine.js", "{ U: third, F: home[third] }", "{ U: third, B: home[third] }", "the last run held the wrong way round"),
+           ("engine.js", "{ U: home[f], B: f }", "{ U: home[f], F: f }", "the star in front, not at the back"),
+           ("engine.js", "by(bad(OPP[f]) ? 'usual' : 'front-home'", "by(!bad(OPP[f]) ? 'usual' : 'front-home'", "the star that also moves is home already"),
+           ("engine.js", "{ F: f, B: home[f], U: t }", "{ L: f, R: home[f], U: t }", "every wrong star opposite: the star at the left, not in front"),
            ("engine.js", "twist: wait === 'L' ? 'ulf' : \"ulf'\"", "twist: wait === 'F' ? 'ulf' : \"ulf'\"", "the leaf is twisted out of the gap"),
            ("engine.js", "m = until('DRF', to, 'R'), gap", "m = 0, gap", "the target corner isn't twisted"),
            ("engine.js", "const breaks = right(source, gap), second", "const breaks = false, second", "a right leaf goes away without a word"),

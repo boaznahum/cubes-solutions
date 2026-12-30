@@ -104,18 +104,16 @@ export function script(start, way, { from = 'bank', open = null } = {}) {
   }
   // ---- Step 2: one run of the algorithm
   function stars(hit) {
-    const at = place => ({ piece: 'star:' + [...'UDFBRL'].find(f => pieceAt(cube, place) === 'star:' + f), colour: 'orange' }), spot = place => ({ place, colour: 'cyan' }), name = hit.case, colour = look(cube)[hit.star], n = hit.wrong.length, mark = at(hit.star), hides = [hit.star, hit.home].filter(f => HIDDEN.includes(f));
-    const [hold] = hit.acts[0].hold && hit.acts.length === 10 ? [act(hit.acts[0])] : [], run = hit.acts.slice(-9).map(act), Name = Big(NAMES[colour]);
-    round++; count = 6 - n;
-    const marks = [spot(hit.home), mark], now = [spot(hold ? gone(hit.home, hold) : hit.home), mark];
+    const colour = look(cube)[hit.star], n = hit.wrong.length, name = hit.case, mark = { piece: pieceAt(cube, hit.star), colour: 'orange' }, spot = place => ({ place, colour: 'cyan' }), hides = [hit.star, hit.home].filter(f => HIDDEN.includes(f));
+    const [hold] = hit.acts.length === 11 ? [act(hit.acts[0])] : [], run = hit.acts.slice(-10).map(act), part = `${Big(NAMES[colour])} star`, first = !known.has('trips'); round++; count = 6 - n; known.add('trips');
+    const marks = [spot(hit.home), mark], now = [spot(hold ? gone(hit.home, hold) : hit.home), mark], see = look([...(hold ? [hold] : []), ...run].reduce((c, m) => move(c, m).next, cube)), then = next('stars', see, null), all = n === 3 && then.do === 'done', same = then.do !== 'done' && then.wrong.length === n;      // same: the count stays, the star in front was at home and had to leave it
     // what one run does: three stars go one place further, back -> top -> front -> back; the reader's own first, the others with broken arrows, or all three come home
-    const all = name === 'two-opposite', from = hold ? gone(hit.star, hold) : hit.star, trips = [['B', 'U'], ['U', 'F'], ['F', 'B']].map(([a, b]) => [a, b, a !== from && !all]).sort((a, b) => (b[0] === from) - (a[0] === from)), own = trips.slice(0, 1), first = !known.has('trips'); known.add('trips');
-    step({ title: 'Which star?', acts: [...(slow ? [SAY.wrong[n], ...(all ? [SAY.opposite] : name === 'at-a-corner' ? [SAY.meet] : [])] : []), { say: SAY.star(colour), marks: [mark] }, ...(hides.length ? once(SAY.hidden) : []), { say: SAY.home(colour), marks }, { say: SAY.goal2, flies: [[hit.star, hit.home]], rest: true }, hold ? { move: hold, say: SAY.turnto[name] } : SAY.held[name]], marks: now, flies: own, wait: true });
+    const from = name === 'across' ? 'F' : 'B', trips = [['B', 'U'], ['U', 'F'], ['F', 'B']].map(([a, b]) => [a, b, a !== from && !all]).sort((a, b) => (b[0] === from) - (a[0] === from)), own = trips.slice(0, 1);
+    step({ title: 'Which star?', acts: [...(slow ? [SAY.wrong[n], ...(name === 'across' ? [SAY.across] : [])] : []), { say: SAY.star(colour), marks: [mark] }, ...(hides.length ? once(SAY.hidden) : []), { say: SAY.home(colour), marks }, { say: SAY.goal2, flies: [[hit.star, hit.home]], rest: true }, hold ? { move: hold, say: SAY.turnto[from] } : SAY.held[from]], marks: now, flies: own, wait: true });
     const tell = [{ say: SAY.trip[from], flies: own }, { say: SAY.along[all ? 'home' : 'on'], flies: trips }];
-    if (slow) step({ title: 'What the moves do', part: `${Name} star`, acts: [SAY.three, ...tell, ...(first ? [SAY.stay] : [])], before: now, marks: now, flies: trips });
-    const see = look(run.reduce((c, m) => move(c, m).next, cube)), then = next('stars', see, null), same = then.do !== 'done' && then.wrong.length === n;      // the count stays: one that was at home had to leave it
-    const turned = now.map(m => (m.place ? spot(gone(m.place, run[4])) : m)), names = run.map(m => (m.kind === 'hold' ? 'y2' : short(m)));
-    step({ title: names[0], sequence: names, part: `${Name} star`, acts: [...(slow ? [{ say: SAY.nine, flies: trips, rest: true }] : tell), ...run.map(m => ({ move: m, say: m.kind === 'hold' ? SAY.names.y2 : SAY.go[m.what] })), all ? SAY.all3 : SAY.athome(colour), ...(same ? [SAY.leftHome] : [])], before: now, marks: turned, inSight: true, wait: slow });
+    if (slow) step({ title: 'What the moves do', part, acts: [SAY.three, ...tell, ...(name === 'front-home' ? [SAY.frontHome] : []), ...(first ? [SAY.stay] : [])], before: now, marks: now, flies: trips });
+    const names = run.map(m => (m.kind === 'hold' ? 'y2' : short(m)));
+    step({ title: names[0], sequence: names, part, acts: [...(slow ? [{ say: SAY.ten, flies: trips, rest: true }] : tell), ...run.map(m => ({ move: m, say: m.kind === 'hold' ? SAY.names.y2 : SAY.go[m.what] })), all ? SAY.all3 : SAY.athome(colour), ...(same ? [SAY.leftHome] : [])], before: now, marks: now, inSight: true, wait: slow });
   }
   // ---- Step 3: one answer of the engine: a leaf from an opposite corner, a leaf at its own corner in the wrong place, or the last three leaves of a corner
   function leaves(hit) {

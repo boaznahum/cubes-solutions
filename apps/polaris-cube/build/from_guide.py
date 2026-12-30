@@ -27,8 +27,8 @@ SEQUENCES = {"stars": "Star algorithm", "elevator": "Elevator"}      # the clips
 # The sentences that the app says in the guide's own words: name: (part of the page, how the sentence begins). A sentence that isn't there any more is an error.
 SENTENCES = {
     "nothing": ("corners", "In the cube shape nothing"), "half": ("corners", "First twist every corner"), "can": ("corners", "Now the puzzle can turn"),
-    "goal": ("corners", "Goal of this step: all 8 corners"), "goes": ("corners", "The corner you just did is now"),
-    "beside": ("corners", "The place beside it, Down"), "four": ("corners", "The other 4 corners are in"),
+    "goal": ("corners", "Goal: all 8 corners"), "goes": ("corners", "The corner you just did is now"),
+    "beside": ("corners", "The place beside it, Down"), "four": ("corners", "The 4 yellow corners on top"),
     # the lessons (src/lesson.js): the puzzle and how it moves
     "face": ("check", "Look at one face while"), "parts": ("check", "It should have 13 parts: 1 star"), "parts4": ("check", "4 corner pieces"), "parts8": ("check", "8 leaves, the small"),
     "corner": ("turns", "Corner: one of"), "corner3": ("turns", "It shows three"), "star": ("turns", "Star: the piece"), "star6": ("turns", "There are 6"), "leafIs": ("turns", "Leaf: one of"), "leaf3": ("turns", "Each corner has 3 leaves"), "leaf2": ("turns", "A leaf shows two"),
@@ -37,9 +37,9 @@ SENTENCES = {
     "turns": ("turns", "Turns (the full corner): the"), "stays": ("turns", "Stays: the far"), "cut": ("turns", "Look where the cut"), "leafGoes": ("turns", "So the corner stays, but"), "built": ("turns", "The leaves step is"),
     "twist": ("turns", "In the turning position a corner also"), "twistIs": ("turns", "That is a twist"), "twistCut": ("turns", "The cut is only"), "nextGap": ("turns", "Each leaf goes to the gap of the next star. 3 clicks"), "story": ("story", "First the corners, then"),
     # Step 2: on a solved cube, and the wrong corner
-    "demoHold": ("stars", "Hold the solved cube with"), "demoOpen": ("stars", "Twist all 8 corners"), "demoClose": ("stars", "Twist the corners back"), "demoThree": ("stars", "Three stars moved round"), "demoLeaves": ("stars", "Some leaves changed place"), "demoBack": ("stars", "To put the stars back"),
-    "placesNot": ("stars", "L and R are places"), "placesAre": ("stars", "They are always the two corners"), "placesLook": ("stars", "The piece sitting there"), "ddUu": ("stars", "Down, down, up, up. R' and L bring"), "firstUp": ("stars", "The corner that you turned first"),
-    "after4": ("stars", "Check after each four moves. The front"), "after4sides": ("stars", "So have the left"), "after4corners": ("stars", "All 8 corners are back"), "after4top": ("stars", "The four top ones"), "slips": ("stars", "Two slips do no"), "slipLeft": ("stars", "Starting with L ("), "slipUndo": ("stars", "Undoing in the wrong"),
+    "demoHold": ("stars", "Try it once on a solved puzzle"), "demoLeaves": ("stars", "Some leaves changed place"), "demoBack": ("stars", "Two more runs, held"),
+    "placesNot": ("stars", "L and R are places"), "placesAre": ("stars", "They are always the two corners"), "placesLook": ("stars", "The piece there changes"), "turns2": ("stars", "The two corners take turns"), "downUp": ("stars", "The first two moves bring"),
+    "after4": ("stars", "Check after each four moves. The front"), "after4sides": ("stars", "So have the left"), "after4corners": ("stars", "All 8 corners are back"),
 }
 STEPS = {"check": "turns", "turns": "story", "story": "corners", "corners": "stars", "stars": "leaves", "leaves": "sources"}      # the parts of the guide, and the one after each
 

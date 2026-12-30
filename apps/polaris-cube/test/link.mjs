@@ -15,7 +15,7 @@ const FIXED = {
   p08: '10um0pf',
   p09: 'wcpfmg',
   p10: '1645acv',
-  p11: 'rcepvo',
+  p11: 'rcepvo', p12: '2vvp1w',
 };
 const bank = JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8')), bad = [], sum = t => { let h = 0; for (const c of t) h = h * 31 + c.charCodeAt(0) | 0; return (h >>> 0).toString(36); };
 if (process.argv[2] === 'ids') { console.log(bank.map(c => `  ${c.id}: '${sum(c.cube)}',`).join('\n')); process.exit(); }

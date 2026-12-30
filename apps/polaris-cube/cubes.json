@@ -40,6 +40,11 @@
   "cube": "DRF'_URF_DRF_URF'_URB'_DRB_URB_DRB'_DRB'_DLB_DRB_DLB'_DLF'_DRF_DLF_DRF'_ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_DRB'_URB_DRB_URB'_ULB'_DLB_ULB_DLB'_URB'_ULB_URB_ULB'_DLB'_DRB_DLB_DRB'~BD~0"
  },
  {
+  "id": "p12",
+  "name": "Every star is opposite",
+  "cube": "ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_URB'_URF_URB_URF'_ULF'_ULB_ULF_ULB'_DLF'_DLB_DLF_DLB'_ULB'_ULF_ULB_ULF'~LU~0"
+ },
+ {
   "id": "p09",
   "name": "The last three leaves",
   "cube": "URF_DRF_DLF_ulf_dlb_DRF_DRB'_DLF_urb'_ULF_ULB_DLF'_ULB_DLB_dlf_dlb_ULB_dlf_dlb_URF'_DLF_DRF'_ulb'_drf_urf_DRF_ulb'_urb'_DLB'_URB'_URB'_URF_URF'_URB_URF_URB'_DRB'_DRF_DRB_DRF'_DRF'_DLF_DRF_DLF'_ULF'_URF_ULF_URF'_ULF'_DLF_ULF_DLF'_DLB'_ULB_DLB_ULB'_ULB'_URB_ULB_URB'_URF'_ULF_URF_ULF'_ulf'_DLB_drf_DLB'_drf_ulf_DLB_drf'_DLB'_DLF_drb_DLF'_drb'_urf_DLF_drb_DLF'_dlb'_ULF_dlb'_ULF'_drf'_ULF_dlb'_ULF'_drf_DLB_urb'_DLB'_drb_ULB_drb_ULB'_drb'_dlf'_ULB_drb_ULB'_ulb'_URF_drb_URF'_DLF_ulb'_DLF'_URF_drb_URF'_urb_DRF_dlb'_DRF'_urb_DRF_dlb_DRF'~DB~0"
