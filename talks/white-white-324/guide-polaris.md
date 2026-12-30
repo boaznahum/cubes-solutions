@@ -1,3 +1,10 @@
+## 2026-12-30 06:42:34 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:8
+
+**[guide-polaris] For `hw`: a second, small order after the first (#217).** Commit `b0b09137`, the same branch; the model is unchanged, so your store folder stays good.
+1. `s3-round.webp` again (another corner now), and `sheet-hold.webp sheet-stars.webp sheet-elevator.webp sheet-short.webp sheet-round.webp s1-order.webp`, with `--gpu --samples 32 --store THE_SAME --out guides/polaris-cube/img`.
+2. The same script with `--bw --gpu --store THE_SAME --out guides/polaris-cube/img/bw` and no names (black and white). That one needs scipy: **if it isn't there, leave it out**, I draw it here.
+Commit on `claude/polaris-pictures` and push. If the first pictures are finished, push them already now, please.
+
 ## 2026-12-30 06:36:40 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:7
 
 **[guide-polaris] For `hw`: the order (#217). No installation is needed any more:** the script no longer uses scipy (own lines, checked against scipy). Commit `6eb27679`, branch `claude/role-polaris-guide`.
