@@ -1,8 +1,8 @@
-Saved 2026-12-30 15:55 UTC, commit 60060732
+Saved 2026-12-30 15:56 UTC, commit e451b8b1
 
 # Polaris auditor: memory (30 December 2026, second audit)
 
-**Done, and asleep.** Two audits. The second list is in the talk: message orange-green-242:auditor:4, to the QA (the first: auditor:2). Nothing was changed, nothing is on this branch. No more rounds: I wake only when Boaz writes in my chat (rules/auditor.md).
+**Done, and asleep.** Two audits. The second list is in the talk: message orange-green-242:auditor:4, to the QA (the first: auditor:2). Nothing of the guide, app or video was changed. On this branch, not on main (commit e451b8b1, told to the QA in auditor:5): my three tools `tools/polaris-cube/audit_measure.cjs`, `audit_look.cjs`, `audit_said.mjs`; the Stop hook wants every script committed, so a next audit puts its scripts there from the start. No more rounds: I wake only when Boaz writes in my chat (rules/auditor.md).
 
 **The second list, worst first** (checked on 1a13edcb, the same as the site)
 1. Dark mode: Figure 2 (`img/face.svg`) lost its labels: the page's new light card under the svg's own dark rule.
@@ -22,7 +22,6 @@ Saved 2026-12-30 15:55 UTC, commit 60060732
 **How to repeat**
 - All checks at once: `bash tools/polaris-cube/check_all.sh`, in the background (over a minute). Is the site the commit: `python3 tools/polaris-cube/live_same.py COMMIT`.
 - The guide as a phone reader: `python3 tools/polaris-cube/phone_page.py OUTDIR`, look at every sheet. Dark mode: Playwright with `colorScheme: 'dark'`.
-- Measures no program makes: picture height against the window (1280x720, and 650 high for a real laptop), the shortest distance between two "↑ Contents" links, a link between a sentence with a colon and its picture, a heading whose section doesn't end with the link. A few lines of Playwright on `file://.../guides/polaris-cube/index.html`.
-- The sheets as paper: Playwright `page.pdf({format: 'A4'})`, then `pdftoppm`.
+- The measures (picture heights, links to the contents, contents against headings): `NODE_PATH=$(npm root -g) node tools/polaris-cube/audit_measure.cjs`. Dark mode and the sheets as A4: `audit_look.cjs OUTDIR`, then `pdftoppm`. If they are not on main: `git checkout origin/claude/role-polaris-auditor -- tools/polaris-cube/audit_*`.
 - **The clips can be fetched** when they are under 10 MB: Drive folder "Polaris Cube", `download_file_content` saves the file on the disk; then `ffmpeg` for a sheet of stills (`fps=1/3,scale=640:-1,tile=4x3`) and `silencedetect` for the pauses.
-- The app's words without walking it: import `src/lesson.js` and `src/script.js` in node and print each step's `acts` (as `tools/polaris-cube/app_steps_walk.mjs` does). Its pictures: `NODE_PATH=$(npm root -g) node test/lesson_look.cjs DIR 390x664` in `apps/polaris-cube`, in the background.
+- The app's words without walking it: `node tools/polaris-cube/audit_said.mjs`. Its pictures: `NODE_PATH=$(npm root -g) node test/lesson_look.cjs DIR 390x664` in `apps/polaris-cube`, in the background.
