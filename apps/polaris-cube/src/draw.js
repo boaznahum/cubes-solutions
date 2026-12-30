@@ -13,7 +13,7 @@ import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
 
-export const VIEW3 = { ...GUIDE.view, pitch: 34 };      // side version, Step 3: from a little higher, so that the store at the top back right is seen twice as well (tools/polaris-cube/step3_seen.cjs)
+export const VIEW3 = { ...GUIDE.view, yaw: -10 };      // Step 3: from a little more to the right, so that all three leaves at Right are seen on the puzzle, and the left star still is (measured: tools/polaris-cube/step3_view.cjs, #227)
 export const VIEW = GUIDE.view;      // the reader's hold, the one point of view of the guide, the videos and the app (view D, #217): the front looks at the reader; the top and the left side are seen too, and all corners but the one at the bottom back right
 const wordOf = s => Math.max(.24 * s, 11.5);      // how large the small words are when half an edge is s: always to be read, also on a small phone
 const SEEN = new Set('DRF:F URF:F DLF:F ULF:F DLF:L URF:U ULB:L ULB:U DLB:L URB:U ULF:L ULF:U DRF:D DRF:R'.split(' '));      // the leaf places that we see well enough on the cube, measured with test/leaf_seen.cjs; an arrow goes there, for the others to the floating face
@@ -32,7 +32,7 @@ export class Drawing extends Moving {
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
     const from = this.view || VIEW; lookFrom(from); this.stand = places(this.out);
     if (this.small && !this.simple) { Object.assign(this, { s: this.closed ? Math.min(W, H) / 3.8 : Math.min(W / 4.6, H / 4.4), x: W / 2, y: H / 2 }); return; }
-    const faces = this.only || HIDDEN, key = [w, h, faces, this.out, this.page, from.pitch].join(); if (this.fitted !== key) { this.fitted = key; this.fit = room(w, h, faces, this.stand, this.small ? { pad: 1 } : { boxes: this.boxes(), size: wordOf, front: this.forward }); }
+    const faces = this.only || HIDDEN, key = [w, h, faces, this.out, this.page, from.yaw, from.pitch].join(); if (this.fitted !== key) { this.fitted = key; this.fit = room(w, h, faces, this.stand, this.small ? { pad: 1 } : { boxes: this.boxes(), size: wordOf, front: this.forward }); }
     for (const i of 'sxy') this[i] = this.fit[i] * W / w;
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
@@ -114,7 +114,7 @@ export class Drawing extends Moving {
   flown(list, cube) {
     if (!list) return []; const cam = this.eye(), at = p => {
       if (p.length === 1) return HIDDEN.includes(p) ? this.stand[p].at : AXIS[p].map(v => v * 1.1);
-      const place = layout(cube).of[p]; return SEEN.has(place) ? on(cube.pose[p], GUIDE.pieces[p].middle).map(x => x * 1.06) : placed(place, this.stand); };
+      const place = layout(cube).of[p]; return SEEN.has(place) || this.view && place === 'URF:R' ? on(cube.pose[p], GUIDE.pieces[p].middle).map(x => x * 1.06) : placed(place, this.stand); };
     return flights(list.map(([a, b, along]) => [at(a), at(b), along]), cam, list[0]?.[0].length > 1 ? .13 : undefined).map((a, i) => ({ ...a, small: list[i][0].length > 1 }));
   }
   fly(cube, marks, list, ms) { return this.growing(cube, marks, this.flown(list, cube), ms); }
