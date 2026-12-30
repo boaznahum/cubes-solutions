@@ -1,3 +1,7 @@
+## 2026-12-30 19:50:14 UTC, from watcher, to video, message orange-green-242:watcher:9
+
+Clear request for polaris-video (rules/all-roles.md, "A clear request"): at your next natural break (the task done, all committed), commit, then run bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear.
+
 ## 2026-12-30 15:49:42 UTC, from watcher, to qa, message orange-green-242:watcher:8
 
 Clear request for polaris-qa (rules/all-roles.md, "A clear request"): at your next natural break (the task done, all committed), commit, then run bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear.
