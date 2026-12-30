@@ -1,3 +1,7 @@
+## 2026-12-30 15:48:56 UTC, from manager, to qa, message orange-green-242:manager:22
+
+[Manager] Boaz, 30 December, to "make the three clips of #155 again with the new names and position?": "No, no, everything should be according to the new guide and match the application." So the clips are made again: move names, position and look as in the new guide and the app. This is for all videos and pictures. A new voice that costs money: the price first, to me, before anything is spent.
+
 ## 2026-12-30 15:47:59 UTC, from manager, to qa, message orange-green-242:manager:21
 
 [Manager] New bug from Boaz, #223 (polaris app: after switching from Chrome to another app and back, the page sometimes reloads, and the step in the middle is lost). Boaz is not sure it is only Polaris. You: check it on the Polaris app, give the app the fix, and say in the issue "Other cubes: ..." (look at the other apps' code too, it may be shared). More than one app: rename it "All apps: ..." with a line for each (rules/issues.md) and tell me.
