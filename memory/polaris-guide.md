@@ -1,8 +1,8 @@
-Saved 2026-12-30 07:37 UTC, commit 05af8fb7
+Saved 2026-12-30 09:51 UTC, commit cfa2b76d
 
 # polaris-guide: memory (2026-12-30, 09:40 Israel time)
 
-**The whole new guide is live:** 2344a733 and 05af8fb7 on main, with the QA's yes to exactly these. Issue #222 (live-check). In work: nothing. Waits: Boaz reads it (private page: slug 33a53220-a326-42a0-a520-59c68bafa2de, version 1798615712-5ab1, the same text as live).
+**The whole new guide is live (#222), Step 2 new by Boaz's plan (#221): cfa2b76d on main, 30 December 11:51, Boaz: "Clear, go live".** Boaz reads it now and will come back with comments. The App builds its Step 2 from it (Boaz: "i want the app to continue and go live"). In work here: nothing. Private page: slug 33a53220-a326-42a0-a520-59c68bafa2de, version 1798621367-9f16.
 Boaz writes in this chat himself; often on a voice call too, that record is background only. Each thing Boaz types: to the manager (`wake.sh add polaris-guide --boaz`) and the QA. Times in Israel time, links as markdown.
 
 ## How the guide is made
