@@ -1,7 +1,7 @@
 // Pictures for Boaz to choose from: which corner gets the leaves in Step 3 (F), which one has them (T), and which one the turn goes round. The leaf's way is read from the moves, not written here. Not for a page.
-//   NODE_PATH=$(npm root -g) node tools/polaris-cube/step3_ways.cjs OUTDIR      -> A.png B.png
+//   NODE_PATH=$(npm root -g) node tools/polaris-cube/step3_ways.cjs OUTDIR      -> A.png B.png C.png; C is the best seen of all: step3_seen.cjs
 const { open } = require('../../apps/polaris-cube/test/site.cjs'), path = require('path');
-const WAYS = { A: { F: 'DLF', T: 'ULB', round: 'DLB', moves: ['DLB', "dlf'", "DLB'"], leaf: 'ULB:L' }, B: { F: 'ULF', T: 'URB', round: 'ULB', moves: ['ULB', "ulf'", "ULB'"], leaf: 'URB:U' } };
+const WAYS = { A: { F: 'DLF', T: 'ULB', round: 'DLB', moves: ['DLB', "dlf'", "DLB'"], leaf: 'ULB:L' }, B: { F: 'ULF', T: 'URB', round: 'ULB', moves: ['ULB', "ulf'", "ULB'"], leaf: 'URB:U' }, C: { F: 'DLF', T: 'URF', round: 'DRF', moves: ["DRF'", 'dlf', 'DRF'], leaf: 'URF:F' } };
 (async () => {
   const site = await open(''), p = await site.page({ viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, hasTouch: true }, { at: '#ready=p02&step=3' }); p.setDefaultTimeout(50000); await p.waitForFunction(() => app.steps.length); await p.waitForTimeout(1500);
   for (const [name, w] of Object.entries(WAYS)) {
