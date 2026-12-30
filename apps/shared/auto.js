@@ -1,8 +1,7 @@
 // The group in the corner under the cube, always there, with the voice and without it: "Auto", the play mode (Boaz, #211), and the speed (#212). The design, and how an app takes it: ../PLAY-MODE.md
 // In index.html: <div id="pace" data-own></div> in #cubebox. The words and the looks are here.
-// Auto: while the switch is on, the guiding goes on without Next, to the solved cube. The app gives:  box: #pace;  PACE: its times (autoBreak, autoTurn, autoLongest);
-//   turned(on): the reader tapped the switch;  hold(): Pause, if something runs, because the phone was locked or shows another app.
-// The app calls:  show(end, runs) whenever its buttons change;  rest() after a page;  end() where Auto is over: the last page, "I'm lost", "Start again", "New cube".
+// Auto: while the switch is on, the guiding goes on without Next, to the solved cube. The app gives:  box: #pace;  PACE: its times (autoBreak, autoTurn, autoLongest);  turned(on): the reader tapped the switch. The phone is locked or shows another app: bar.js makes it Pause.
+// The app calls:  show(end, runs) whenever its buttons change;  rest() after a page;  end() where Auto is over: the last page, "I'm lost", "Start again", "Home".
 // Speed: one button, each tap the next one of slow, normal, quick, fast. The app gives:  box, PACE, and turned(to);  quick (#225) is there only when the app gives its PACE and PACE.spoken has it;  it calls show(now), and spoken(audio, rate) for the voice.
 const WORDS = { en: { auto: 'Auto', plays: 'Plays by itself to the solved cube', group: 'Playing', speed: 'Speed', change: 'Change the speed', slow: 'Slow', normal: 'Normal', quick: 'Quick', fast: 'Fast' }, he: { auto: 'אוטומטי', plays: 'ממשיך לבד עד הקובייה הפתורה', group: 'ניגון', speed: 'מהירות', change: 'שינוי המהירות', slow: 'לאט', normal: 'רגיל', quick: 'זריז', fast: 'מהר' } };
 const words = () => WORDS[document.documentElement.lang] || WORDS.en, SPEEDS = ['slow', 'normal', 'quick', 'fast'];
@@ -34,11 +33,11 @@ export class Speed {
 
 export class Auto {
   on = false; #lock = null; #asks = false; #runs = false;
-  constructor({ box, PACE, turned, hold }) {
-    Object.assign(this, { PACE, hold });
+  constructor({ box, PACE, turned }) {
+    this.PACE = PACE;
     const b = this.button = add(box, 'auto');
     b.onclick = () => { this.on = !this.on; turned(this.on); };
-    document.addEventListener('visibilitychange', () => { if (document.hidden && this.on) this.hold(); this.#awake(); });
+    document.addEventListener('visibilitychange', () => this.#awake());
     this.show(false, false);
   }
   /** How the switch looks. end: the solved cube is there, nothing more comes. runs: it isn't on Pause. */
