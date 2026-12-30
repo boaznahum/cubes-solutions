@@ -39,3 +39,6 @@ last: 1798606990
 
 ## new 2026-12-30 07:36 UTC, from polaris-guide
     Polaris guide: the whole new guide is live (#222, live-check). Step 1 and all other steps are final until Boaz comments. Boaz ordered it in my chat ("Okay, finish the guide.") and gets the link there. In work: nothing.
+
+## new 2026-12-30 07:37 UTC, from manager
+    CLEARED: manager. Take its line out of "Clear requests" in QUESTIONS.md.
