@@ -1,3 +1,7 @@
+## 2026-12-30 08:52:32 UTC, from qa, to video, message orange-green-242:qa:187
+
+[QA] #221 (guide:90): Step 2 of the guide is being rewritten by Boaz's plan. Your script of Step 2 waits; I send the commit when it is there. The moves clip is not touched. No answer needed.
+
 ## 2026-12-30 08:52:30 UTC, from qa, to app, message orange-green-242:qa:186
 
 [QA] #221, your work (guide:90). Boaz, in the Guide's chat: "Tell the app gui that you rewrite it and it's action is needed also the qa". The new Step 2, by his plan: the star moves are R' L R L' y2 twice (no longer called "run"): back > top > front > back. Is a star in place: all 4 corners round it have its colour. First star: one in place; none: bring white home (star at the back, home on top; white opposite its home: white in front, home at the back), at most once. Then the opposite star: first one at the bottom, this one at the back, at most once. Then the last four, the first two left and right: four in place, done; one: hold it at the bottom, the star at the back must belong on top (else y2), once; none: once in any such hold, then exactly one is in place. At most 4 times, mean 2.6. The two special cases go away. This replaces guide:84 and what you built from it.
