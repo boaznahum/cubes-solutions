@@ -7,6 +7,7 @@ T=$(mktemp -d)
 git fetch -q origin main
 run() { local n=$1; shift; "$@" > "$T/$n" 2>&1; echo "exit code $?" >> "$T/$n"; }
 run model python3 guides/polaris-cube/model.py &
+run cases python3 -B tools/polaris-cube/all_cases.py 300 &
 run guide python3 tools/guide-check.py &
 run rules python3 tools/guide-rules-check.py polaris-cube &
 run links node tools/contents-links.js &
