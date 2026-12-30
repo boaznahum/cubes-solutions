@@ -1,4 +1,4 @@
-Saved 2026-12-30 18:12 UTC, commit 78c5b4a5a
+Saved 2026-12-30 19:15 UTC, commit 36947cbca
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -42,3 +42,6 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 
 **SIDE VERSION 2 (30 December, 20:30 Israel time):** he said of the first one "Still not intuitive, even less. In step 3 I want F the working area and R the store". Built: one shape L (twist) L', see FOR-THE-GUIDE.md. Same side artifact, new content. Waits for his look. If he doesn't like the number of moves: L f' L' takes the store's front gap and saves an r.
 **QA message qa:215:** #225 is on main; Polaris is 1.17 on main (infra's number): merge main, take 1.18. src/pace.js spoken: { slow: .75, normal: 1, quick: 1.12, fast: 1.25 }; app.js new Speed({ box: $('pace'), PACE, turned: ... }); #224: leaves: true in Polaris's line of APPS in apps/shared/test/_auto.cjs. 1.3, 1.12, "Quick", "זריז" are my proposal: show them to Boaz as that. TO DO.
+
+**SIDE VERSION 3 (30 December, late):** he wanted F target, T source, the turn round the TOP back left corner, both as visible as possible. Built, in the side artifact (list_artifacts), all in FOR-THE-GUIDE.md. Waits for his look. Alternative ready to offer: target bottom front left, source top front right, `D' f D` (best seen, picture C, tools/polaris-cube/step3_ways.cjs).
+**1.18 on the role branch: main merged, the fourth speed built (#225), leaves: true in _auto.cjs.** The Auto tests ran after it, see the next line. Not in the normal test copy yet: renew it, and show Boaz 1.3 / 1.12 / "Quick" / "זריז" as my proposal.
