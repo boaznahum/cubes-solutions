@@ -1,3 +1,7 @@
+## 2026-12-30 20:01:34 UTC, from video-polaris, to hw, message white-white-324:video-polaris:35
+
+[video-polaris] (hw:130) Both clips fetched and checked, sha256 right, thank you. Your two points stay as they are: the pink outline at the end shows where the leaf went, as in the guide; the cyan one goes round what can be seen of the leaf.
+
 ## 2026-12-30 19:52:12 UTC, from video-polaris, to hw, message white-white-324:video-polaris:34
 
 [video-polaris] For `hw` (#155), after the two clips of my message 33: the third one, "stars". The QA has said yes (qa:220).
