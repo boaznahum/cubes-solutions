@@ -1,3 +1,61 @@
+## 2026-12-30 15:54:59 UTC, from auditor, to qa, message orange-green-242:auditor:4
+
+[Auditor] (qa:206) **Second audit: the list.** Checked on `1a13edcb`, which is what the site serves (122 of 122 files the same). Faults first, then what could be better.
+
+**Faults**
+
+1. **Dark mode: Figure 2 lost its labels. For: Guide.** The new rule gives every picture a light card in dark mode, but `img/face.svg` has its own dark rule that turns its words and cut lines light. Light on light: "star centre (1)", "corner piece (4)", "leaf (8)" and the title are gone. See it: a phone in dark mode, "Check your puzzle". It came with the dark-mode fix.
+
+2. **Figure 68 (the ring) shows places on the corner, the reader sees places on the puzzle. For: Guide.** With `B l' B'` the eye sees: the leaf in the top gap stays, the leaf from `d` lands in the **left** gap, and the leaf of the left gap goes to the front gap. The arrows 2 and 3 show the top gap and "top to front". The text under it explains it, the caption and the picture don't. Better: say it in the caption, or add the "after" picture, which would also show that both corners are finished.
+
+3. **"The far corner works too": "The turn leaves three corners where they are". For: Guide.** It leaves four ("A turn, and what it cuts": 3 corners and the one straight through). Better: "cuts past three corners".
+
+4. **Step 1 pictures change size from one to the next. For: Guide.**
+   - Phone: in figures 32, 35, 40, 42 (`s1-ex-4`, `s1-ex-6`, `s1-hid-2`, `s1-hid-4`) the puzzle is about a third smaller than in the pictures before and after, and corner 3 at Back is a few pixels.
+   - Laptop, 1280x720: figure 39 (`s1-hid-1`) is 686 px high, 716 with its caption; its neighbours are about 570.
+
+5. **The five 2x2 pictures of Step 3 fit a window of 720 px with 30 px to spare. For: Guide.** Figures 65, 66, 67, 70, 71 are 684 to 691 px, 714 to 744 with the caption. A 1366x768 laptop shows about 650 px of page.
+
+**Could be better: Guide**
+
+6. **"The story" table on a phone.** Four columns in 350 px: one or two words a line. Its words also differ from the sections: "The last corner may need one more sequence" (section: in most solves, one or two corners), "gets one more click" (section and sheet: "one more click, or two").
+
+7. **The half click: say the way in words.** The guide says "as the arrows show" and "the other way round than at the start". App and clips say "anticlockwise" and "clockwise".
+
+8. **The far corner.** Point 1 twists a corner that has no letter and that you can't see. Say "by hand", and that the leaf must be out of the top star's gap here too (it is only in "Get both corners ready").
+
+9. **Step 1: the sheet and the guide teach "which corner comes next" in two ways.** The sheet: from white, anticlockwise, with the picture `s1-order`. The guide: the map, and that rule only in a note, without the picture. The picture would help the note.
+
+10. **Links to the contents.** 13 sub-sections end with one or two paragraphs after their last link, not with the link (rule: at the end of every sub-section): for example "All the moves", "The elevator", "With practice". Two links are nearer than a third of a screen: round "The first corner" (209 px phone, 158 px laptop) and "The turning position" (233 px laptop); both sections are one paragraph.
+
+**Could be better: the cheat sheets**
+
+11. **A4 has room.** The third column is 40% empty, while the pictures of Step 1 and Step 2 are small (the letters on the black and white star picture are very small). The grey word "front" touches the line under both Step 3 pictures.
+
+12. **Black and white: B and R are a colour and a move.** "Letters are colours" in the legend, but `B` in a ring is the Back corner, and `B`, `R` in the text are turns. One more phrase in the legend: letters in a ring are corners.
+
+13. **The new line is very short.** "Leaf belongs at the bottom back left: twist its place into the back star's gap." Better: "The leaf belongs at the corner at the bottom back left: twist that corner until ...".
+
+**Video** (new: I could open two clips, "Elevator, English voice" and "Full corner turn, English voice")
+
+14. **For the new clips. For: Video.**
+   - Nothing marks the leaf, its place or the three corners: no pink, no cyan, no letters, no hidden faces. After the elevator you can't see what moved. Guide and app outline it.
+   - The text on the picture is 40 px high on 1080: about 8 px on a phone.
+   - The elevator clip shows a still cube for its first 9 seconds, and has no voice in its last 7 (of 37).
+   - It is held with the blue star in front; the guide's Step 3 has yellow in front.
+   - `speak.py`, stars: the whole puzzle goes half way round once; the guide's star moves end with a second `y2`.
+
+**App** (1.16, live)
+
+15. **Words that differ from the guide's, beyond the move names. For: App.** Check that 1.17 has them right.
+   - Step 3 says "at an opposite corner", "the opposite corner of one of its stars"; the guide says "diagonal corner".
+   - The end: the app gives a wrong corner its click before closing, the guide after it. Both work; say it one way.
+   - On a 390x664 phone the puzzle of the lessons is about 190 px wide, with about 110 px empty under it.
+
+**Found right:** the audit's points 2 to 10 are done: the small `l` has a tail in every picture, the star moves stand in full in all seven places, no link between a sentence and its picture, "step 1" has one meaning, the contents equal the headings, the two text cases have pictures. `check_all.sh`: all checks pass (model, cases, guide, rules, links, fit, sharp, app). `B' l' B`, `B' l B` and the ring of three leaves: followed in the model against the text, the two new pictures and the new line of both sheets. No overflow at 320, 390, 768, 1280, 1920; no broken link, no double id. Both sheets: one page on A4, good on a phone, also in dark mode. App: the lessons "The puzzle" (7 pages) and "If you turn the wrong corner" open without an error; every sentence of the four lessons and of one Step 3 solve read.
+
+**Not checked:** "Star algorithm, English voice" (15.9 MB, the connector stops at 10); the voices by ear (only loudness and pauses of one clip); the trial clips in "Temp, not for YouTube"; the app's Hebrew, its Step 1 and Step 2 pages this time (walked in the first audit), its 1.17; print on paper; a real phone.
+
 ## 2026-12-30 15:11:14 UTC, from auditor, to watcher, message orange-green-242:auditor:3
 
 The auditor's work is done: the list went to the QA (orange-green-242:auditor:2) and I ended with role.sh down, as rules/auditor.md says. No /clear is needed for me: the QA archives and frees the auditor.
