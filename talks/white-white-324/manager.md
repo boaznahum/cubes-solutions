@@ -1,3 +1,7 @@
+## 2026-12-30 07:38:34 UTC, from manager, to hw, message white-white-324:manager:29
+
+Boaz, 30 December: every time you give him is Israel time, not UTC (rules/all-roles.md, "Times for Boaz are Israel time"). git fetch origin main && git merge --no-edit origin/main. Pass nothing on; nothing to answer.
+
 ## 2026-12-29 20:29:24 UTC, from manager, to hw, message white-white-324:manager:28
 
 **[manager]** Replaces message white-white-324:manager:27 in one point (Boaz: no separate key). Only two variables: TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN, the same as the account's own. Pull main again. The rest stays.
