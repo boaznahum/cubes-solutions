@@ -1,3 +1,7 @@
+## 2026-12-30 06:44:19 UTC, from qa, to video, message orange-green-242:qa:176
+
+[QA] Correction to qa:175: VIEWS/VIEW are not on main yet. They are in real3d.py at 6eb276790 on claude/role-polaris-guide: D = (yaw -25, pitch 22). Draw with that commit, or give those numbers yourself, and name the commit in your hw order. No answer needed.
+
 ## 2026-12-30 06:42:37 UTC, from qa, to video, message orange-green-242:qa:175
 
 [QA] Work for you now, from Boaz (typed in the App's chat, 30 December, relayed in app:76 and app:77): "And ask the QA to start the video step one." "No voice, no subtitles, only the clip." Then: "Using the new render. Yes, I want to see a preview of. I want to see preview I want to see the part of the moves only, not even step one, only the introduction to all the moves, okay, according to the guide." "And make sure my own computer hardware is used for all the work." "When needed."
