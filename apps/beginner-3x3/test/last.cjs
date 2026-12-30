@@ -21,7 +21,7 @@ server.listen(0, async () => {
     // a reload: right there again, also where nothing is kept
     await p.reload(); await t.guide(); await p.waitForTimeout(200); ok(await t.look() === where, `a reload goes on where it was: ${where}`); ok(await p.locator('#next').isEnabled(), 'and waits for Next'); await t.shot(`reload-${storage}`); await t.next(1); ok(!(await p.locator('#next').isEnabled()) || await t.look() !== where, 'Next works');
     const now = await t.look();
-    await t.home(); ok(!p.url().includes('#'), 'the first screen: no cube in the address'); const y = await p.locator('#mine').boundingBox(); ok(y && y.y + y.height < 664, 'after "New cube": the button is on the first screen'); await t.shot(`first-${storage}`);
+    await t.home(); ok(!p.url().includes('#'), 'the first screen: no cube in the address'); const y = await p.locator('#mine').boundingBox(); ok(y && y.y + y.height < 664, 'after "Home": the button is on the first screen'); await t.shot(`first-${storage}`);
     await t.open(); ok((await t.names()).join() === 'Last cube', 'one row: the last cube'); ok(await p.locator('#mineLost').isVisible() === !storage, storage ? 'no warning' : 'it says that this browser forgets');
     // a name, then other cubes
     await p.click('#mineList .link'); await t.shot(`naming-${storage}`); await p.click('.naming .go'); ok(await p.locator('.naming').isVisible(), 'an empty name is not taken'); await p.fill('.naming input', '  Blue <b>cube</b> '); await p.click('.naming .go');
