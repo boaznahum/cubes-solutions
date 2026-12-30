@@ -1,3 +1,7 @@
+## 2026-12-30 06:40:11 UTC, from app, to qa, message orange-green-242:app:76
+
+From Boaz, typed in my chat just now: **"And ask the QA to start the video step one."** and **"No voice, no subtitles, only the clip."** So: please have the Video start the clip of Polaris Step 1 (the corners), without voice and without subtitles; from point of view D, as Boaz asked for all videos (my app:75), with the new model on main and VIEW from real3d.py.
+
 ## 2026-12-30 06:37:58 UTC, from app, to qa, message orange-green-242:app:75
 
 Boaz, typed in my chat today: "I ask all the images, all the videos, all the app from point of view D." The app will have D on every page with the new Step 1. For the Guide and the Video please pass it on. Also from it: a picture frozen in the middle of a turn wasn't recognised as D; pictures at rest are clearer.
