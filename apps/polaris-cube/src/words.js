@@ -55,7 +55,7 @@ const LIKE = [
 ];
 /** A text of the page in its language. A text without a Hebrew one stays English: test/hebrew.mjs finds it. */
 /** The name of a corner on the drawing. Not T(): the button "Back" and the move "Down" have the same English words and other Hebrew ones. */
-const CORNERS = { Right: 'ימין', Left: 'שמאל', Back: 'אחור', Down: 'מטה' };
+const CORNERS = { Right: 'ימין', Left: 'שמאל', Back: 'אחור', Front: 'קדימה', Down: 'מטה' };
 export const cornerName = n => (page.lang === 'he' && CORNERS[n]) || T(n);
 export function T(t) {
   if (page.lang === 'en' || !t) return t;
