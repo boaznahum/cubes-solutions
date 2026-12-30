@@ -166,6 +166,10 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **A play mode:** one tap, and the solution plays by itself to the end, or until the reader goes back to the regular mode; Pause works in it (Boaz, 2026-12-28). **The design, with his yes of 2026-12-29: [PLAY-MODE.md](PLAY-MODE.md)**, the states of the screen, the buttons in each, the break, and how to build it. Live in the 3x3 app first, since 1.30 (#211) | yes | yes | yes | yes | yes |
 | A link from the guide opens a ready cube at a step: the cube has an ID that never changes, and the step counts parts (a corner, a leaf), not pages (Boaz, 2026-12-29, #219; a trial in the Polaris app first, not on the site) | #219 | #219 | #219 | #219 | #219 |
 | **The speed also with the voice,** in one button beside Auto (Boaz, 2026-12-29): [PLAY-MODE.md](PLAY-MODE.md), "The speed" (#212) | yes | yes | yes | yes | yes |
+| **A fourth speed, "Quick", between Normal and Fast** (#225; Boaz, 2026-12-30: "start with the Polaris application"): the shared part is there, the app takes it with two small changes, [PLAY-MODE.md](PLAY-MODE.md) | #225 | #225 | #225 | #225 | #225 |
+| **The app pauses when the reader leaves it** (another app, a locked phone). In Auto it stays on Pause until the reader taps "Go on" (Boaz, 2026-12-30: "No, user need to continue"); without Auto: asked of Boaz (#224) | #224 | #224 | #224 | #224 | #224 |
+| **After a reload in the middle of a page it goes on after the same movement,** not at the beginning of the step (#223) | #223 | #223 | #223 | #223 | #223 |
+| **A help that says how to use the app,** the common part once in the shared code; in the menu or behind a "?": asked of Boaz (#226) | #226 | #226 | #226 | #226 | #226 |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes | yes | yes | yes |
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes | yes | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes | yes | yes | todo |
@@ -394,7 +398,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 | `firstWords`, `outline`, `arrow` | when the outlines begin, how long they and an arrow take to come | 450, 1200, 600 |
 | `fast` | ">>": so many times as fast | 3 |
 | `roll`, `letGo`, `oldLines` | a new sentence pushes up; the wait after the reader let go of the text; how many old sentences are kept | 400, 1500, 40 |
-| `reader` | the reader's choice: `slow`, `normal`, `fast`, so many times as fast, for text, pauses and turns together | 0.6, 1, 1.7 |
+| `reader` | the reader's choice: `slow`, `normal`, `quick` (#225, only where `spoken` has it), `fast`, so many times as fast, for text, pauses and turns together | 0.6, 1, 1.3, 1.7 |
 | `spoken` | the same for the voice (#212, [PLAY-MODE.md](PLAY-MODE.md)) | 0.75, 1, 1.25 |
 | `autoBreak`, `autoTurn`, `autoLongest`, `autoLook` | Auto (#211): the break after a page, more for each turn, never more than; the look at the cube after the button to the next step | 1500, 1000, 6000, 3000 |
 

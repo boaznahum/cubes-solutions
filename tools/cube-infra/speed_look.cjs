@@ -1,0 +1,6 @@
+// The group "Auto" and speed of the 2x2 app, large, after each tap on the speed button, English above and Hebrew below (#225).
+//   NODE_PATH=$(npm root -g) node tools/cube-infra/speed_look.cjs CHECKOUT OUT.png      CHECKOUT: the folder of a checkout, also the one of speed_trial.sh
+const { open } = require(process.argv[2] + '/apps/2x2/test/site.cjs'); (async () => { const s = await open(), p = await s.page(''); await p.click('#choose'); await p.locator('#list button').nth(5).click(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(500);
+const imgs = []; for (let k = 0; k < 4; k++) { imgs.push((await p.locator('#pace').screenshot()).toString('base64')); await p.click('#speed'); await p.waitForTimeout(150); }
+await p.click('#lang2'); await p.waitForTimeout(300); for (let k = 0; k < 4; k++) { imgs.push((await p.locator('#pace').screenshot()).toString('base64')); await p.click('#speed'); await p.waitForTimeout(150); }
+await p.setContent('<body style="margin:8px;width:360px">' + imgs.map(i => `<img style="width:64px;margin:6px" src="data:image/png;base64,${i}">`).join('')); await p.waitForTimeout(200); await p.screenshot({ path: process.argv[3], clip: { x: 0, y: 0, width: 360, height: 240 } }); await s.close(); })();
