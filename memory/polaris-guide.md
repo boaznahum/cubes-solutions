@@ -1,6 +1,6 @@
-Saved 2026-12-30 15:44 UTC, commit 1a13edcb
+Saved 2026-12-30 22:46 UTC, commit 948044da2
 
-# polaris-guide: memory (2026-12-30, 17:45 Israel time)
+# polaris-guide: memory (2026-12-31, 00:47 Israel time)
 
 **Everything is live: 1a13edcb on main, 30 December 17:44** (#222 the new guide, #221 Step 2 by Boaz's plan, #217 hidden faces at places "C", and the auditor's points 2 to 10, qa:202). Boaz may come back with comments. In work here: nothing. The private page (slug 33a53220-a326-42a0-a520-59c68bafa2de) is older than the site.
 From the audit: the move l is drawn with a tail; number discs of Step 1 smaller, grey of the hidden faces darker (my judgement, the QA agreed, Boaz sees it on the site). The section end always keeps its "Contents" link (guide-check.py), also when it is near another one.
