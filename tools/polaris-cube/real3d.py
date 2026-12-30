@@ -81,6 +81,11 @@ DARK = (72, 68, 64)  # the inside: a shadow, not a black hole
 BELOW = 700          # a weak fourth light on the face opposite the top: a face seen from below stays white, as in
 #   the photos (2026-12-27); in the usual views, from above, that face is not seen
 LIGHT = 0.30         # a little more than the lights of the 3x3 (900, 950, 850), for a puzzle of half-edge 1
+# The point of view, (yaw, pitch) with F in front and U on top. VIEW is the one of the guide, the app and the videos (Boaz, 2026-12-30:
+# "From now I want D for all app guide and video , but remember the other options when asked Polaris other view options").
+# A: as the 3x3 guide. B: the guide's of 2026-12-29. C: straight at the front. D: front, left and top seen; right, back, bottom hidden.
+VIEWS = {"A": (45, 35.26), "B": (28, 24), "C": (8, 18), "D": (-25, 22)}
+VIEW = VIEWS["D"]
 ROUGH, COAT, WORLD = 0.32, 0.25, 0.2   # a soft shine, so that the rounded edges catch the light, and a weaker sky
 #   than the 3x3's (0.45): the photos' lit faces are stronger in colour, measured with colour_measure.py (2026-12-26)
 
@@ -709,6 +714,11 @@ def build(state=START, grey=()):
     stems()
     for q, o in build.pieces.items():                          # the lips of the grooves, cut after all the rest
         if q[0] != "star":
+            net = bmesh.new()                                  # points that lie on each other break the rounding of the lips
+            net.from_mesh(o.data)
+            bmesh.ops.remove_doubles(net, verts=net.verts, dist=1e-5)
+            net.to_mesh(o.data)
+            net.free()
             b = o.modifiers.new("lip", "BEVEL")
             b.width, b.segments, b.limit_method, b.angle_limit = LIP, 3, "ANGLE", math.radians(35)
             b.harden_normals = True
