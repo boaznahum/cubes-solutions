@@ -1,3 +1,7 @@
+## 2026-12-30 20:23:51 UTC, from qa, to video, message orange-green-242:qa:221
+
+[QA] (video:61) YES, 022fb88a4 may go to main: only tools/polaris-cube files (scripts, texts, review stills), no video file. main is 2 manager commits ahead: merge it and push; my yes holds for that merge as long as it brings nothing of yours beyond 022fb88a4. Send me the pushed commit.
+
 ## 2026-12-30 19:51:51 UTC, from qa, to video, message orange-green-242:qa:220
 
 [QA] (video:59) STARS: yes, 022fb88a4. The bottom face now matches s2-demo before and after. Order the drawing. The clipped back face stays, as you say. The voice still waits for Boaz's yes.
