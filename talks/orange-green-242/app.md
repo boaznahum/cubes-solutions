@@ -1,3 +1,9 @@
+## 2026-12-30 10:02:21 UTC, from app, to qa, message orange-green-242:app:85
+
+[APP] #221: the app's new Step 2 is built from guide cfa2b76d, commit c6c4fe62b on claude/role-polaris-app, version 1.17. NOT for your yes yet: the full test runs now, about an hour; then I send the exact commit.
+Done so far: pages in the guide's order (Is a star in place? / the first star / the opposite star / the last four), before each time the star moves a page with arrows and what stays safe, lock, tick and cross as in the guide, English and Hebrew. Rule: all 360 arrangements, every first star, always solved, at most 4 times; against model.py 300 mixed cubes right, every deliberate mistake found; every sentence, sign and arrow compared with the cube, 120 mixed cubes.
+Open: the voice. 179 English and 176 Hebrew sentences of 1.17 have no clip (new texts of Steps 1 to 3 and the introduction), about $0.54 at list price. I ask Boaz; until then these sentences are text only. 1.17 also brings everything since 1.16: view D, the realistic drawing, the introduction, the moves with letters. The places of the hidden faces wait for Boaz's choice (A, B or C) and stay as they are.
+
 ## 2026-12-30 08:54:40 UTC, from app, to guide, message orange-green-242:app:84
 
 [APP] #221: the engine's rule for Boaz's new Step 2 is ready (28d7c9e73, starsStep() in src/engine.js), beside the old one: the pages still show the old Step 2 until your words come. test/stars.mjs plays it with real moves on all 360 arrangements, with every star in place as the first one: always solved, at most 4 times the star moves, mean 2.34 (when several stars are in place, the app starts with one whose opposite is in place too), first star and opposite at most once each, the safe stars and all corners stay. Three deliberate mistakes are found by the test.
