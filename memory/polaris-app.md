@@ -1,4 +1,4 @@
-Saved 2026-12-30 21:37 UTC, commit cc5fd6ce9
+Saved 2026-12-30 21:45 UTC, commit 6c246f31a
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -64,3 +64,5 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **SIDE VERSION 6 in his copy** (30 December, about 23:20): he said "Beautiful, now try to do it on the upper corner when it is more visible": the last corner (wrong order) is at Left (1), `B l B' l B l B'`, all three leaves seen, the same as today's guide; to compare `&last=2`, at Right, `T' r T r T' r T`. 440 cubes solved. Waits for his choice. Then: the view of Step 3, names in place of numbers, guide.
 
 **He said "you misunderstood me, show me the corner numbers again":** picture sent; he is asked which corner, and for every leaf or only the last corner. Possible pairs: tools/polaris-cube/pairs.mjs (4 -> 1 NOT round 5: round 2, 3, 6 or 7; I corrected it).
+
+**SIDE VERSION 7 in his copy** (30 December, about 23:50): "The unordered corner is 2 you rotate into 3 using 5": the last corner at Right (2), `T' r T r T' r T`; only R L T f r in the whole app. Version 6 (at Left, B l) is dropped. 140 cubes solved, all side tests green. Waits for his look.
