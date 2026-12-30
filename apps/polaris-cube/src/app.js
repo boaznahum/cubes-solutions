@@ -186,6 +186,12 @@ function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'
 $('sound').onclick = () => { voice.turn(!voice.on); write(SOUND, { time: Date.now(), on: voice.on }); speaker(); bar.show(bar.waits); if (voice.on && !busy) go(at, waits || 0); else roll(); };
 // The buttons under the drawing, Pause and >> too: ../../shared/bar.js
 const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number: i => number(i), go: i => (waits !== null && i !== bar.jumped && [at, at + 1].includes(i) ? go(at, waits) : go(i)), next, runOn: () => runOn(), hurried: quiet, rushes: () => { through = false; }, goal: i => number(at) >= 1 || number(i) < 9, auto: { box: $('pace'), PACE } }), { auto } = bar; bar.waits = true;
+// The reader leaves for another app, or locks the phone: Pause, the voice too; back again, it goes on by itself and says the sentence again (Boaz, 2026-12-30). Not if they had pressed Pause before. In Auto it waits for "Go on" (auto.js, #211).
+let left = false, home = Promise.resolve(), isHome = () => {};      // left: this Pause is ours; home: a page that goes on by itself waits for it
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { isHome(); home = new Promise(r => { isHome = r; }); left = !$('guide').hidden && busy && !bar.paused; if (left) bar.hold(); return; }
+  isHome(); if (left && busy && bar.paused) $('pause').click(); left = false;
+});
 const speed = new Speed({ box: $('pace'), turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); if (through && !bar.rush) drawing.rate = PACE.fast; } });      // below Auto
 // Fast forward: a tap on >>, at any moment, stops the talk and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (parts.js). There the page begins as always (issue 83).
 const runOn = () => waits !== null ? go(at, waits, true) : go(at + 1, 0, !!steps[at + 1] && !starts(parts, steps, at + 1));
@@ -247,7 +253,7 @@ async function go(i, done = 0, fast = false) {
     if (auto.on) return go(at + 1);
   }
   if (bar.rush) bar.hurry(false); busy = false; bar.says('Repeat'); bar.show(s.wait);
-  if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (await bar.left()) { if (on() && !busy) bar.show(true); return; } if (on() && !busy) go(i + 1); }
+  if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); await home; if (await bar.left()) { if (on() && !busy) bar.show(true); return; } if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 const hurryUp = () => { if (through) drawing.rate = PACE.fast; };
