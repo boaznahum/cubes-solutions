@@ -17,7 +17,7 @@ const NAMED = /highlighted in (pink|cyan)|מסגר(?:ת|ות) (ה?וורוד|ב�
       const flash = P.flash; if (flash) P.flash = function (c, m, colour, ...l) { document.flashes = colour; return flash.call(this, c, m, colour, ...l); };
       if (small) for (const [k, v] of [['clientWidth', 100], ['clientHeight', 120]]) Object.defineProperty(app.drawing.el, k, { get: () => v }); else Object.assign(app.PACE, { sentence: 14000, longest: 20000, flash: 6000 });
       Object.assign(app.PACE, { turn: 100, wholeTurn: 100, openTurn: 100, afterTurn: 10, beforeMoves: 300 }); }, !out);
-    await p.click('#choose'); await p.click(`#list [data-cube=${cube}]`); await p.waitForSelector('#guide:not([hidden])'); if (way === 'advanced') await p.click('[data-way=advanced]');
+    await p.click('#choose'); await p.click(`#list [data-cube=${cube}]`); await p.waitForSelector('#guide:not([hidden])'); if (way === 'advanced') await p.click('[data-way=advanced]'); else if (!hold) await p.click('#skip');      // one run goes through the introduction too, the others past it
     const now = () => p.evaluate(() => { const s = app.steps[app.at]; return { at: app.at, stage: s.stage, end: !!s.end, busy: app.busy, named: s.acts.some(a => /highlighted in/.test(a.say || a)), text: document.getElementById('subtitle').textContent }; }), last = () => p.evaluate(() => JSON.stringify(log.at(-1)[1])); let held = null, tapped = null, shots = new Set(); const till = Date.now() + (voice ? 600000 : 150000);
     while (Date.now() < till) {
       const s = await now(); if (s.end || s.stage === until || p.errors.length) break;
