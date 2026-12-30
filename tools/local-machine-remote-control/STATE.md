@@ -18,6 +18,9 @@ check that it arrived, and tell Boaz in one line. No need to ask for this: instr
 **To start it:** in `D:\dev\code\python\cube-solutions\video-creation-hw-server`, `claude --name video-creation-hw-server --remote-control video-creation-hw-server`, then say "video server". That
 runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and checks the session (Boaz, 2026-12-24).
 
+**After a restart of the computer it starts by itself** (Boaz, 2026-12-30): a shortcut in the startup folder of Windows runs `start-at-logon.ps1` when Boaz logs on. It
+resumes the newest session of this folder, with Remote Control and the order to take the role hw, and starts the speaker timer. `-Uninstall` takes it away, `-DryRun` only shows.
+
 ## One session at a time
 
 Only one session does the image processing on this computer (Boaz, 2026-12-23). Any session can continue the project, but
