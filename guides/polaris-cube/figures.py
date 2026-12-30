@@ -709,7 +709,7 @@ def leaf_ring():
     w, h = im.size
     Z = 2.2
     im = with_margin(im)
-    for k, ((a, b), away, bend) in enumerate(zip(ring, ((w * 0.75, h * 0.1), (w * 0.3, h * 0.95), (w * 0.9, h * 0.5)), (0.22, 0.22, 0.5))):
+    for k, ((a, b), away, bend) in enumerate(zip(ring, ((w * 0.75, h * 0.1), (w * 0.3, h * 0.95), (w * 0.1, h * 0.45)), (0.22, 0.22, 0.5))):
         im = dashed_arrow(im, spots[a], spots[b], away, bend, INK, 24, 6)
         (x0, y0), (x1, y1) = spots[a], spots[b]
         n = math.hypot(x1 - x0, y1 - y0)
@@ -879,9 +879,9 @@ def now(state, m=None, hidden=(), numbers=(), marks=(), words=62, far=None, **kw
     the shadow faces; marks: only on the puzzle, [(corner place, text)] or with how far out from the middle it stands (0.98)."""
     far = far or (far_for([m]) if m else {})
     im = under_front(clear_render(state, size=SIZE, axes=[arrow_of(m)] if m else (), **MOVE_VIEW, **kw), words=words, at=FRONT_D if "bottom" in far else None, **MOVE_VIEW)
-    for c, text in numbers:                                                # a little further out and smaller: the colours of the corner show
+    for c, text in numbers:                                                # smaller: the colours of the corner show
         if c != "DRB":                                                     # the one corner that can't be seen
-            on_corner(im, c, text, 58, out=1.08, view=MOVE_VIEW)
+            on_corner(im, c, text, 58, out=1.0, view=MOVE_VIEW)
     for c, text, *out in marks:
         on_corner(im, c, text, 74 if len(text) < 3 else 48, out=(out or [0.98])[0], view=MOVE_VIEW)
     return shadows(im, state, hidden, MOVE_VIEW, words, numbers=numbers, far=far, **kw)
