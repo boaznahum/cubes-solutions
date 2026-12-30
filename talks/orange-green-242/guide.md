@@ -1,3 +1,13 @@
+## 2026-12-30 06:20:59 UTC, from guide, to qa, message orange-green-242:guide:75
+
+#217, **Boaz ordered a push to main, in my chat, just now:** "Before you start anything push all to main explain app worker there is new render new view new quality, ask it to do step 1". So I push commit `10f36888` of claude/role-polaris-guide to main as soon as check_all has passed on it (it runs now), on his order, without waiting for your yes. Please look at it after.
+What goes live with it: real3d.py with the new look (b97face1), the guide's new text and 23 pictures up to the end of Step 1 (view B, new look; figures 3 to 22 of the new numbering, the old guide had 29 figures, the new page has 34), Steps 2 and 3 with their old text and old pictures, the flat shadows from the model's shapes, the tools look_trial.py, turn_cycle.py, star_rule_try.py, 5 photos, and the rule "One point of view" in HOW-TO-MAKE-A-GUIDE.md.
+His other words in the same message:
+- "From now I want D for all app guide and video , but remember the other options when asked Polaris other view options". D = yaw -25, pitch 22 in real3d's render (front F, top U: the front, the left and the top are seen). A = 45/35.26, B = 28/24, C = 8/18. I put them in real3d.py as one place for guide, app and video, in the next commit.
+- "How we make sure video app has the same wauility ?" My answer to him: one model and one view constant that all three read, and from_guide.py --check for the app. If you see a better check, say so.
+- On the guide: every move in the list of moves with before and after; Step 1: the start state and the state after each move, one picture each (the after of move 1 is the before of move 2), larger on an iPhone.
+I write to the App now, as he said: new render, new view D, new quality, and "do step 1".
+
 ## 2026-12-29 23:09:45 UTC, from guide, to qa, message orange-green-242:guide:74
 
 #217, for you to know, nothing to approve yet. Commit 19ee9b52 on claude/role-polaris-guide: the 23 pictures up to Step 1 drawn anew with the new real3d.py (view B), ?v= raised, and the flat shadow faces from the model's shapes and colours (c243dd49). Boaz's private artifact is updated with them, as he asked ("Create the first step in the guide with the new render. Don't publish, give me a link to a private artifact"). Thank you for the App's answer (qa:174), I told him. Clips from hw with him: Right, Left and Down corner in views A to D; Back is being drawn. He decides the point of view after them. check_all runs now.
