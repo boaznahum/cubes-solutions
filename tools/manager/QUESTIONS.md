@@ -46,7 +46,7 @@ Nothing.
 
 ## Pending
 
-2b. *Question.* **[Polaris video]** (30 December, 12:40; asked at 13:36) Is the clip of the moves good as it is? https://drive.google.com/file/d/1q86BfdFQ1bzEkKOE55io1jK9_nTV1CPY/view
+**[Polaris video]** (30 December, 12:40; asked at 13:36) Is the clip of the moves good as it is? https://drive.google.com/file/d/1q86BfdFQ1bzEkKOE55io1jK9_nTV1CPY/view
 
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
