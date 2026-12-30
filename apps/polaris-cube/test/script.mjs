@@ -2,6 +2,8 @@
 // a change of the way in the middle still solves it; the address of a cube gives the same cube back; "I'm lost" shows each look once.     node test/script.mjs [HOW_MANY]
 import fs from 'node:fs';
 import { arrows } from '../src/arrows.js';
+import { HIDDEN } from '../src/flat.js';
+import { short } from '../src/notation.js';
 import { AXIS, CORNERS, dot, on, step, solved, nameOf, cap } from '../src/cube.js';
 import { mix } from '../src/live.js';
 import { alike, packed, unpacked } from '../src/pack.js';
@@ -14,15 +16,18 @@ import { CLOSE, OPEN } from '../src/way.js';
 import { T, page } from '../src/words.js';
 import { sentences } from '../build/sentences.mjs';
 import { he, spoken } from '../src/he.js';
-const N = +process.argv[2] || 300, bad = {}, wrong = t => { bad[t] = (bad[t] || 0) + 1; }, texts = new Set(['Left', 'Right']), said = new Set(); let seed = 11, kept = 0; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, pages = { beginner: 0, advanced: 0 };
+const N = +process.argv[2] || 300, bad = {}, wrong = t => { bad[t] = (bad[t] || 0) + 1; }, texts = new Set(['Left', 'Right']), said = new Set(); let seed = +process.argv[3] || 11, kept = 0; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, pages = { beginner: 0, advanced: 0 };
+const pieceIn = (c, place) => Object.keys(c.pose).find(q => q.startsWith('corner') && nameOf(cap(c.pose[q], q)) === place);
 const home = c => { const at = Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [q.slice(7), nameOf(cap(c.pose[q], q))]), all = at.every(([, p]) => p); if (!all) return false; const sides = new Set(at.map(([q, p]) => [...'UDFBLR'].map(f => +q.includes(f)).join('') + p)); return sides.size === 8; };
 const together = c => { const at = Object.fromEntries(Object.keys(c.pose).filter(q => q.startsWith('corner')).map(q => [nameOf(cap(c.pose[q], q)), q.slice(7)])); return [...'UDFBLR'].every(f => { const four = Object.keys(at).filter(p => p.includes(f)).map(p => at[p]); return [...'UDFBLR'].some(s => four.length === 4 && four.every(q => q.includes(s))); }); };      // around each face the four corners have one side in common
 /** The colour that all four corners of this face have: the home of its star. */
 const common = (see, f) => [...'WYBGRO'].find(c => CORNERS.map(nameOf).filter(p => p.includes(f)).every(p => [...p].some(x => see[`${p}.${x}`] === c)));
-// the arrow of a turn goes with a star: from where it is to where it comes
-for (const what of ['URF', "URF'", 'ULF', "ULF'", 'URB', "URB'"]) {
-  const pts = arrows({ kind: 'turn', what }, [0, 0, 1])[0], near = p => [...'UDFBLR'].reduce((a, b) => (dot(AXIS[b], p) > dot(AXIS[a], p) ? b : a)), c = step(solved(), OPEN).next, d = step(c, { kind: 'turn', what }).next, from = near(pts[0]), to = near(pts.at(-1));
-  if (from === to || pieceAt(d, to) !== pieceAt(c, from) || [from, to].some(f => 'LBD'.includes(f) && what.slice(0, 3) !== 'ULF')) wrong(`the arrow of ${what} goes from ${from} to ${to}`);
+// the arrow of a turn or a twist goes round its corner the way the piece goes in the model, and its middle is on the corner's axis
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+for (const kind of ['turn', 'twist']) for (const c of CORNERS.map(nameOf)) for (const back of ['', "'"]) {
+  const what = (kind === 'twist' ? c.toLowerCase() : c) + back, pts = arrows({ kind, what }, [.39, .37, .84])[0], open = step(solved(), OPEN).next, after = step(open, { kind, what }).next, axis = pts.axis, piece = pieceIn(open, c), point = [1, .2, 0];
+  const goes = Math.sign(dot(axis, cross(on(open.pose[piece], point), on(after.pose[piece], point)))), middle = [0, 1, 2].map(i => pts.reduce((s, p) => s + p[i], 0) / pts.length), drawn = Math.sign(pts.slice(1).reduce((s, p, i) => s + dot(axis, cross(pts[i].map((v, k) => v - middle[k]), p.map((v, k) => v - middle[k]))), 0));
+  if (!goes || goes !== drawn) wrong(`the arrow of ${what} goes the other way`);
 }
 /** The words of a page against its movements: which way, which corner, the whole puzzle or not. */
 const PLACE = { ULF: 'top front left', ULB: 'top back left', URF: 'top front right', URB: 'top back right', DLF: 'bottom front left', DRF: 'bottom front right', DLB: 'bottom back left', DRB: 'bottom back right' };
@@ -30,9 +35,9 @@ const says = (s, what) => {
   const page = s.acts.map(a => a.say || a).join(' ');
   for (const { move: m, say } of s.acts.filter(a => a.move)) {
     const no = why => wrong(`${what}: "${say}" is said and the movement is ${m.kind} ${m.what}: ${why}`), t = m.kind === 'all' ? page : say, ways = t.match(/(anti)?clockwise/g) || [], way = m.kind === 'all' ? m.what > 0 ? 'anticlockwise' : 'clockwise' : m.what.endsWith("'") ? 'anticlockwise' : 'clockwise', where = Object.entries(PLACE).filter(([, p]) => say.includes(p) && !say.includes(`goes to the ${p}`));
-    if (m.kind === 'hold') { if (!say.startsWith('Turn the whole puzzle')) no('the whole puzzle'); continue; }
+    if (m.kind === 'hold') { if (!/^(y2?: t|T)urn the whole puzzle/.test(say) || /^y/.test(say) && say.split(':')[0] !== { UR: 'y', UB: 'y2' }[m.what]) no('the whole puzzle'); continue; }
     if (say.startsWith('Turn the whole') || ways.some(w => w !== way)) no('another way'); if (m.kind === 'all' && !(/every corner/i.test(page) && ways.length)) no('every corner'); if (m.kind === 'twist' && !(/^(Twist|This corner)/.test(say) && ways.length)) no('a twist');
-    if (m.kind === 'turn' && !(/^(Right|Left) (up|down)|^(Up|Down)[:.]/.test(say))) no('a turn'); if (where.some(([c]) => c !== m.what.replace("'", '').toUpperCase())) no('another corner');
+    const letter = say.match(/^([RLBDld]'?):/)?.[1]; if (letter && letter !== short(m)) no('another letter'); if (m.kind === 'turn' && !letter && !(/^(Right|Left) (up|down)|^(Up|Down)[:.]/.test(say))) no('a turn'); if (where.some(([c]) => c !== m.what.replace("'", '').toUpperCase())) no('another corner');
     const go = say.match(/^(Right|Left) (up|down)/)?.[0]; if (go && called(m) !== go) no('another turn'); if (/^(Up|Down):/.test(say) && called(m) !== say.split(':')[0]) no('Up and Down');
   }
 };
@@ -50,7 +55,7 @@ const run = (steps, what) => {
       for (const f of orange(s.marks).map(q => leafPlace(s.after, q))) { if (s.sequence && !all.includes(f)) wrong(`${what}: the leaf didn't come to its place`); if (!s.sequence && s.title !== 'Get ready' && !f.startsWith('U') && !f.startsWith('DRF')) wrong(`${what}: after the hold the leaf is at ${f}`); }
       if (s.sequence) { const up = all.length - rightLeaves(look(s.cube)).length, round = s.part === 'The last three leaves'; runs[round ? 'round' : s.acts.some(a => a.say === SAY.leaf.short.Up) ? 'short' : 'elevator'] = 1 + (runs[round ? 'round' : s.acts.some(a => a.say === SAY.leaf.short.Up) ? 'short' : 'elevator'] || 0); if (!round && (says(0) !== (up === 2) || says(1) !== (up === 3) || s.acts.includes(SAY.leaf.left) !== (up < 1))) wrong(`${what}: ${up} leaves more, and the sentence says something else`); if (round && up !== 3) wrong(`${what}: round brings ${up}`);
         if (!round && cyan(s.marks, s.after)[0] !== orange(s.marks)[0]) wrong(`${what}: the leaf is not in the outlined place at the end`); if (s.acts.filter(a => a.move).length !== s.sequence.length) wrong(`${what}: the title has other moves`); }
-      for (const [c, faces, when] of [[s.cube, s.faces || [], 'before'], [s.after, s.then || s.faces || [], 'after']]) for (const q of orange(s.marks)) { const f = leafPlace(c, q).split(':')[1]; if ('LBD'.includes(f) && !faces.includes(f)) wrong(`${what}: "${s.title}", ${when}: a leaf is on a hidden face and nobody sees it`); }
+      for (const [c, faces, when] of [[s.cube, s.shows || HIDDEN, 'before'], [s.after, s.shows || HIDDEN, 'after']]) for (const q of orange(s.marks)) { const f = leafPlace(c, q).split(':')[1]; if (HIDDEN.includes(f) && !faces.includes(f)) wrong(`${what}: "${s.title}", ${when}: a leaf is on a hidden face and nobody sees it`); }
       const shown = q => s.colour3(q); if ([...orange(s.marks), ...cyan(s.before, s.cube)].some(q => !shown(q))) wrong(`${what}: "${s.title}": an outlined piece is grey`);
     }
     if (s.count !== null) { if (s.count < count) wrong(`${what}: the count goes back`); count = s.count; }
@@ -83,7 +88,7 @@ for (const f of ['app', 'draw', 'free']) for (const [, t] of fs.readFileSync(new
 ['Step 2 of 3: The stars · 3 of 6 done', 'Steps 2 and 3: stars, leaves · 19 turns', 'White star', 'Skip to Step 2', 'Skip to Step 3', 'Skip to the end', 'Steps 1 to 3: corners, stars, leaves · 60 turns', 'Step 3 of 3: The leaves · 21 of 24 done', 'Yellow-orange leaf', 'Advanced starts after this leaf.', 'Beginner starts after this leaf.', '1 move back, just after Up.', '3 moves back, just after a twist.', 'Step 1 of 3: The corners · 2 of 4 done', 'Step 1 of 3: The corners', 'Step 2 in the guide', 'White-red corner', 'Step 3: leaves · 2 turns', 'Step 3: leaves · 1 turn', 'Now.', 'Now, just after Right down.', '1 move back, just after the turn to the left.', '9 moves back, the cube you started with.'].forEach(t => texts.add(t));
 texts.delete('&nbsp;'); texts.delete('star'); texts.delete(', the cube you started with');
 page.lang = 'he'; ['every corner was twisted half a click', 'every corner was twisted back half a click', 'the turn to the left', 'the whole puzzle was turned'].forEach(t => { texts.delete(t); texts.add(`2 moves back, just after ${t}.`); });
-const none = [...texts].filter(t => { const h = T(t); return !/[א-ת]/.test(h) || /[A-Za-z]{3,}/.test(h.replace('GitHub', '').replace('Cookie', '')); });
+const none = [...texts].filter(t => !/^([RLBDld]'?|y2?)$/.test(t)).filter(t => { const h = T(t); return !/[א-ת]/.test(h) || /[A-Za-z]{3,}/.test(h.replace('GitHub', '').replace('Cookie', '')); });
 console.log(`${N} cubes: pages ${Math.round(pages.beginner / N)} beginner, ${Math.round(pages.advanced / N)} advanced; ${texts.size} texts; ${kept} times a star had to leave its home; leaves: ${JSON.stringify(runs)}`);
 if (none.length) wrong(`no Hebrew for: ${none.join(' | ')}`); if (N >= 100 && never.length) wrong(`never said: ${never.join(' | ')}`);
 for (const [t, n] of Object.entries(bad)) console.log(`WRONG ${n} times: ${t}`); process.exit(Object.keys(bad).length ? 1 : 0);

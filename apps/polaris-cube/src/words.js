@@ -38,7 +38,7 @@ const UI = {
   'Hold your cube any way you like. This is the side in front.': 'החזיקו את הקובייה איך שנוח לכם. זאת הפאה הקדמית.', 'Turn the whole cube to the left: the side on the right comes to the front.': 'סובבו את כל הקובייה שמאלה: הפאה הימנית עוברת קדימה.', 'Tilt the whole cube towards you: the top comes to the front.': 'הטו את כל הקובייה אליכם: הפאה העליונה עוברת קדימה.', 'Tilt it towards you twice more: the back comes to the front.': 'הטו אותה אליכם עוד פעמיים: הפאה האחורית עוברת קדימה.',
   'These pieces are never together like this. Look at them again.': 'החלקים האלה אף פעם לא ביחד ככה. בדקו אותם שוב.',
   // the names of the moves (#217)
-  'Moves': 'מהלכים', 'Front': 'חזית', 'front': 'חזית', 'The names of the moves': 'השמות של המהלכים', 'Which side is the front?': 'איזה צד הוא החזית?', 'Four corners have a name': 'לארבע פינות יש שם', 'Capital or small letter': 'אות גדולה או קטנה', 'A simple cube': 'קובייה פשוטה', 'Which corner comes next?': 'איזו פינה באה אחריה?', 'Right': 'ימין', 'Left': 'שמאל', 'Back': 'אחור', 'Down': 'מטה', 'The moves and their names': 'המהלכים והשמות שלהם', 'A turn: half the puzzle': 'סיבוב: חצי מהפאזל', 'A twist: one corner': 'פיתול: פינה אחת', 'The whole puzzle': 'כל הפאזל', 'Read a sequence': 'קריאת רצף', 'before': 'לפני', 'The goal of Step 1': 'המטרה של שלב 1',
+  'Moves': 'מהלכים', 'Front': 'חזית', 'front': 'חזית', 'The names of the moves': 'השמות של המהלכים', 'Which side is the front?': 'איזה צד הוא החזית?', 'Four corners have a name': 'לארבע פינות יש שם', 'Capital or small letter': 'אות גדולה או קטנה', 'A simple cube': 'קובייה פשוטה', 'Which corner comes next?': 'איזו פינה באה אחריה?', 'The moves and their names': 'המהלכים והשמות שלהם', 'A turn: half the puzzle': 'סיבוב: חצי מהפאזל', 'A twist: one corner': 'פיתול: פינה אחת', 'The whole puzzle': 'כל הפאזל', 'Read a sequence': 'קריאת רצף', 'before': 'לפני', 'The goal of Step 1': 'המטרה של שלב 1',
   ...MOVE,
 };
 const moves = n => (+n === 1 ? 'מהלך אחד' : `${n} מהלכים`), AFTER = { 'the turn to the left': 'הסיבוב שמאלה', 'the whole puzzle was turned': 'שסובבתם את כל הפאזל', 'every corner was twisted half a click': 'שפיתלתם כל פינה חצי נקישה', 'every corner was twisted back half a click': 'שפיתלתם כל פינה חצי נקישה חזרה' };
@@ -54,6 +54,9 @@ const LIKE = [
   [/^(?:Now|(\d+) moves? back)(?:, just after ([^,]+?)|(, the cube you started with))?\.$/, (_, n, move, first) => `${n ? `${moves(n)} אחורה` : 'עכשיו'}${move ? `, מיד אחרי ${AFTER[move] || MOVE[move] || T(move)}` : first ? ', הקובייה שהתחלתם איתה' : ''}.`],
 ];
 /** A text of the page in its language. A text without a Hebrew one stays English: test/hebrew.mjs finds it. */
+/** The name of a corner on the drawing. Not T(): the button "Back" and the move "Down" have the same English words and other Hebrew ones. */
+const CORNERS = { Right: 'ימין', Left: 'שמאל', Back: 'אחור', Down: 'מטה' };
+export const cornerName = n => (page.lang === 'he' && CORNERS[n]) || T(n);
 export function T(t) {
   if (page.lang === 'en' || !t) return t;
   if (UI[t]) return UI[t];

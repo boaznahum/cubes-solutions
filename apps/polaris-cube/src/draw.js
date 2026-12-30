@@ -1,7 +1,7 @@
 // The puzzle in a canvas of the page while guiding: the live drawing (render.js), outlines that fade and go with their piece, arrows, and beside it one corner as you look straight at it.
 // The marks: script.js. The names of the methods are those of the other apps.
 import { PACE } from './pace.js';
-import { T } from './words.js';
+import { T, cornerName } from './words.js';
 import { arrows } from './arrows.js';
 import { AXIS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
@@ -42,8 +42,8 @@ export class Drawing extends Moving {
       this.outline(pose, how, q, INK[m.colour], (m.alpha ?? 1) * (gone ? ends(turning.f) : 1));      // a place that is empty for a moment has no outline
     }
     for (const m of all) if (m.label && !turning) {      // the name of a place, on its corner
-      const g = this.g, size = .23 * this.s, [x, y] = this.at(corner(m.place).map(v => v * .66)); g.save(); g.globalAlpha = m.alpha ?? 1; g.font = `700 ${size * 1.15}px ui-monospace, Menlo, 'DejaVu Sans Mono', monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; const wide = g.measureText(T(m.label)).width + .7 * size;
-      g.fillStyle = '#fffffff0'; g.strokeStyle = '#1b1b1b'; g.lineWidth = .02 * this.s; g.beginPath(); g.roundRect(x - wide / 2, y - .75 * size, wide, 1.5 * size, .4 * size); g.fill(); g.stroke(); g.fillStyle = '#1b1b1b'; g.fillText(T(m.label), x, y + .04 * size); g.restore();
+      const g = this.g, size = .23 * this.s, [x, y] = this.at(corner(m.place).map(v => v * .66)); g.save(); g.globalAlpha = m.alpha ?? 1; g.font = `700 ${size * 1.15}px ui-monospace, Menlo, 'DejaVu Sans Mono', monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; const wide = g.measureText(cornerName(m.label)).width + .7 * size;
+      g.fillStyle = '#fffffff0'; g.strokeStyle = '#1b1b1b'; g.lineWidth = .02 * this.s; g.beginPath(); g.roundRect(x - wide / 2, y - .75 * size, wide, 1.5 * size, .4 * size); g.fill(); g.stroke(); g.fillStyle = '#1b1b1b'; g.fillText(cornerName(m.label), x, y + .04 * size); g.restore();
     }
     if (this.small) { if (!turning) for (const a of this.arrows) if (!a.axis) arrow(this.g, a.pts.map(p => this.at(p)), this.s * .75); return; }
     this.numbered(pose); if (!turning?.whole) this.front();
