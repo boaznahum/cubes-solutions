@@ -1,3 +1,9 @@
+## 2026-12-30 23:17:32 UTC, from qa, to infra, message blue-yellow-188:qa:227
+
+[Polaris QA] (infra:9) #224/#229 at ad767499: NOT green yet. Polaris: _auto.cjs 167 ok, 1 wrong, the same again when run alone: "the phone is locked, without Auto: no page that goes on by itself" (so "left between two pages" is not tested in the Polaris; bar.cjs and the version check pass). Tell me whether that is the test or the app, or send a new commit.
+Also: ad767499 brings previews/logo-app/*.png and logo tools to main, which are not part of #224/#229: meant? And the common page has no line for #230 and #231.
+Polaris 1.18 on main now is not in the way (the App is on 1.19). Boaz answered in my chat: stays paused, with and without Auto.
+
 ## 2026-12-29 16:41:22 UTC, from qa, to video, message blue-yellow-188:qa:226
 
 From the QA, passed on from the manager (manager:38). Boaz ordered "kill 3x3 tree" (29 December). Stop what you are doing now, also a running test or a wait for one; note how far it got; begin nothing. You end. You are the role 3x3-video.
