@@ -39,7 +39,7 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 
 ## Clear requests
 
-- **[Clear Polaris app]** (30 December, 15:09) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
+Nothing.
 
 ## Pending
 
