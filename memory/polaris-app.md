@@ -1,4 +1,4 @@
-Saved 2026-12-30 21:45 UTC, commit 6c246f31a
+Saved 2026-12-30 21:54 UTC, commit e858f6da3
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -66,3 +66,5 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **He said "you misunderstood me, show me the corner numbers again":** picture sent; he is asked which corner, and for every leaf or only the last corner. Possible pairs: tools/polaris-cube/pairs.mjs (4 -> 1 NOT round 5: round 2, 3, 6 or 7; I corrected it).
 
 **SIDE VERSION 7 in his copy** (30 December, about 23:50): "The unordered corner is 2 you rotate into 3 using 5": the last corner at Right (2), `T' r T r T' r T`; only R L T f r in the whole app. Version 6 (at Left, B l) is dropped. 140 cubes solved, all side tests green. Waits for his look.
+
+**His bug "Pressing moves no way back": fixed in both** (role branch 1.18 and side branch), both copies updated: the button says Close and stays in sight, the button back closes the list too; test/moves_close.cjs, in qa.py. The site has no such button yet. The normal copy has the OLD guide.js (one sentence, downUp, whose new form has no clip yet).
