@@ -1,4 +1,4 @@
-Saved 2026-12-30 21:54 UTC, commit e858f6da3
+Saved 2026-12-30 22:17 UTC, commit e858f6da3
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -68,3 +68,5 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **SIDE VERSION 7 in his copy** (30 December, about 23:50): "The unordered corner is 2 you rotate into 3 using 5": the last corner at Right (2), `T' r T r T' r T`; only R L T f r in the whole app. Version 6 (at Left, B l) is dropped. 140 cubes solved, all side tests green. Waits for his look.
 
 **His bug "Pressing moves no way back": fixed in both** (role branch 1.18 and side branch), both copies updated: the button says Close and stays in sight, the button back closes the list too; test/moves_close.cjs, in qa.py. The site has no such button yet. The normal copy has the OLD guide.js (one sentence, downUp, whose new form has no clip yet).
+
+**Boaz said YES to the last corner** (at 2, through 3, only 5 turns), 31 December about 00:05. Next: improve the view of Step 3, corner names in place of numbers; then the real guide and app when he says so.
