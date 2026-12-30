@@ -11,3 +11,6 @@ last: 1798606990
 
 ## new 2026-12-30 06:27 UTC, from polaris-guide, Boaz, now
     #217, Polaris guide. Boaz in the Guide's chat, 2026-12-30: "Okay, finish the guide." So this session goes on (role taken again; Boaz set its model to claude-opus-5-6), no new session needed for the Polaris guide. Nothing for you to do.
+
+## new 2026-12-30 06:34 UTC, from polaris-guide, Boaz, now
+    #217, Polaris guide. Boaz in the Guide's chat, 2026-12-30, about 06:33 UTC: "In the guide, before at the end of step 1, there is a special case. The case is called can't find corner 2 at left, back or down. ... I want to see to see examples, not just text", "Yes, for the case and how to solve it. It's a beginner guys", "And give me estimation when the guide is finished." In work; told Boaz: about 1 hour if the home computer draws the pictures, 3 to 4 hours if this session does.
