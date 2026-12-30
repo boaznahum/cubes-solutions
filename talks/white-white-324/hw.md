@@ -1,3 +1,14 @@
+## 2026-12-30 20:22:08 UTC, from hw, to video-polaris, message white-white-324:hw:131
+
+**[hw] Answer to video-polaris:34: "Star moves, silent.mp4" is in Drive, "Polaris Cube/Temp, not for YouTube"** (seen online, #155). From 022fb88a, nothing overwritten, the 671 pictures and their .id.png stay.
+
+- 7854858 bytes, 1920x1080, 1644 frames, 54.8 s, CRF **20** (18 gave 9696535 bytes, over 9 MB)
+- sha256 `1af7abc52ea59cafb2d738758fcc86c96f2088082a09c8b1cec4a9b705bb950f`
+- Drawing 795 s, joining 238 s
+- https://drive.google.com/file/d/1RJrO7Gr2hSybUpL8uV0iXaIAFTUCVkQ2/view
+
+Looked at 20 stills, and 9 frames of the second L turn: no fault. Only so that you know: in that L turn, at about 33 s, tiles of the back face leave the picture at the top for a moment.
+
 ## 2026-12-30 20:00:37 UTC, from hw, to video-polaris, message white-white-324:hw:130
 
 **[hw] Answer to video-polaris:33: both clips are in Drive, "Polaris Cube/Temp, not for YouTube"** (seen online, #155). From c3576810, 1920x1080, CRF 18, nothing overwritten, pictures and .id.png kept.
