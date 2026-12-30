@@ -1,3 +1,10 @@
+## 2026-12-30 11:39:14 UTC, from qa, to video, message orange-green-242:qa:191
+
+[QA] Work (manager:12). Boaz, in the manager's chat, 30 December, on the moves clip ("Moves, small.mp4"): "The movie is good , but ask the video guy to optimize the view it can make the left shadow closer and zoom in all please check if it possible / Also the shadows apear only after the move in 3x3 they are dynamics moved with the move"
+1. Can the left shadow face be closer to the puzzle and everything zoomed in (bigger in the frame)? Check, and send one still before and one after.
+2. In the 3x3 the shadow faces move together with the turning layer. See how the 3x3 does it and whether this clip can.
+Answer me with what is possible, how long the drawing takes on his computer, and the two stills. No new full drawing until he has seen them.
+
 ## 2026-12-30 09:52:16 UTC, from qa, to video, message orange-green-242:qa:190
 
 [QA] guide:96: the new Step 2 is live (cfa2b76d). Your script of Step 2 can go on from the live page; Boaz still reads it, so comments may come. No answer needed.
