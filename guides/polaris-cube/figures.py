@@ -13,11 +13,13 @@ tools/polaris-cube/photo_drawn.py. Pillow is needed; without it the photo is ski
 """
 import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "img")
 FONT = os.path.join(HERE, "..", "..", "tools", "fonts", "DejaVuSans-Bold.ttf")      # also on the computer at home
+FONT_L = os.path.join(HERE, "..", "..", "tools", "fonts", "DejaVuSansMono-Bold.ttf")   # only for the move l: its l has a tail
 
 STYLE = """<style>
 .ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
@@ -293,8 +295,18 @@ def titled(im, text, size=66):
     from PIL import Image, ImageDraw
     cell = Image.new("RGBA", (im.width, im.height + round(size * 1.6)), (0, 0, 0, 0))
     cell.alpha_composite(im, (0, round(size * 1.6)))
-    ImageDraw.Draw(cell).text((im.width / 2, size * 0.7), text, fill=(140, 139, 134, 255), font=bold(size), anchor="mm")
+    write(ImageDraw.Draw(cell), im.width / 2, size * 0.7, text, size, (140, 139, 134, 255))
     return cell
+
+
+def write(d, x, y, text, size, ink):
+    """Bold words with their middle at x, y. The move l has a tail there: without it, it reads as a capital I or a 1, and a twist as a turn."""
+    from PIL import ImageFont
+    parts = [(t, ImageFont.truetype(FONT_L, round(size)) if t == "l" else bold(size)) for t in re.split(r"(?<![A-Za-z])(l)(?![A-Za-z])", text) if t]
+    x -= sum(f.getlength(t) for t, f in parts) / 2
+    for t, f in parts:
+        d.text((x, y), t, fill=ink, font=f, anchor="lm")
+        x += f.getlength(t)
 
 
 EYE = dict(yaw=REAL.VIEW[0], pitch=REAL.VIEW[1])      # the one point of view of the page, view D: front, left and top are seen
@@ -305,7 +317,7 @@ SHADOW = {"back": (-0.35, -1.04), "right": (0.34, 1.3), "bottom": (0.95, -0.45)}
 FRONT = (1.38, -1.46)                                                  # and of the word "front": beside the cube, below the front side
 PINK, CYAN, RIM_DARK = (255, 43, 214), (0, 200, 255), (26, 26, 26)     # as in the apps (apps/shared/marks.js): the piece that moves, and its place
 BW = False                                                             # real3d_guide.py --bw: white pieces with the letter of their colour
-PLAIN, BODY = (184, 182, 176), (34, 34, 34)                             # a surface that doesn't matter, and the lines between the pieces
+PLAIN, BODY = (158, 156, 150), (34, 34, 34)                             # a surface that doesn't matter, and the lines between the pieces
 
 
 def ring_keys(names):
@@ -426,7 +438,7 @@ def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), number
         shadows.at[name] = tuple(v / q for v in at(mid))
         for c, text in numbers:
             if sum(x * y for x, y in zip(corner(c), n)) > 0:
-                disc(d, *at(slide([a if a else (0.5 if plain else 0.62) * v for a, v in zip(n, corner(c))])), text, 0.2 * unit * q)
+                disc(d, *at(slide([a if a else (0.5 if plain else 0.62) * v for a, v in zip(n, corner(c))])), text, 0.17 * unit * q)
     big = big.resize((side, side), Image.LANCZOS)
     big.alpha_composite(im, (pad, pad))
     d = ImageDraw.Draw(big)
@@ -655,6 +667,12 @@ def step3_more():
     assert before[("leaf", corner("ULF"), AXIS["L"])] == leaf
     assert letter_story(before, "B l B'", "s3-elevator-2.webp", "the leaf is home", ("stars",) + corners, [leaf], marks, hidden=("back", "right"),
                         home=way_of_place(("leaf", "DRF", "R"), "B l B'")) == START
+    # the far corner: the leaf belongs at the bottom back left
+    far, before = START[("leaf", corner("DLB"), AXIS["B"])], play("B' l B")
+    assert before[("leaf", corner("ULF"), AXIS["F"])] == far
+    assert letter_story(before, "B' l' B", "s3-far.webp", "the leaf is home", ("stars", "ULF", "DLB", "URB"), [far], marks[:2], hidden=("back", "right"),
+                        home=way_of_place(("leaf", "DLB", "B"), "B' l' B")) == START
+    leaf_ring()
     before = play("B d B'")
     assert before[("leaf", DRF, AXIS["R"])] == leaf
     way = way_of_place(("leaf", "DRF", "D"), "B d'", True)
@@ -669,6 +687,38 @@ def step3_more():
         cells.append((title, now(s, None, ("right", "bottom"), marks=((c, "finished", away), ("DRF", "d")), only=("stars", "DRF", c) + own)))
     names, ims = zip(*cells)
     pair([titled(im, t, 88) for t, im in zip(names, cut(ims))], "s3-hold.webp")
+
+
+def leaf_ring():
+    """img/s3-ring.webp: the three leaves that one elevator moves, with numbered arrows; here all three go home, so it fixes both corners."""
+    from PIL import ImageDraw
+    from model import START, play, LETTER_LEAVES
+    global Z
+    letters, state = "B l' B'", play("B l B'")
+    assert play(letters, state) == START
+    ring = [("ULF.F", "DRF.R"), ("DRF.R", "ULF.U"), ("ULF.U", "ULF.F")]     # as in the text: the sent leaf, the one from the target, the one in the gap
+    assert {to: frm for frm, to in ring} == LETTER_LEAVES[letters]
+    places = [("leaf", *a.split(".")) for a, _ in ring]
+    im = under_front(clear_render(state, size=1300, only=("stars", "ULF", "DRF", "URB", *places), outline=places, strong=True, **VIEW), words=62, **VIEW)
+    spots = {a: leaf_at(a) for a, _ in ring}
+    for c, text in (("ULF", "l"), ("DRF", "d"), ("URB", "B")):
+        on_corner(im, c, text, 50, out=1.0 if c != "ULF" else 0.8)
+    w, h = im.size
+    Z = 2.2
+    im = with_margin(im)
+    for k, ((a, b), away, bend) in enumerate(zip(ring, ((w * 0.75, h * 0.1), (w * 0.3, h * 0.95), (w * 0.9, h * 0.5)), (0.22, 0.22, 0.5))):
+        im = dashed_arrow(im, spots[a], spots[b], away, bend, INK, 24, 6)
+        (x0, y0), (x1, y1) = spots[a], spots[b]
+        n = math.hypot(x1 - x0, y1 - y0)
+        px, py = (y1 - y0) / n, (x0 - x1) / n
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        if (mx - away[0]) * px + (my - away[1]) * py < 0:
+            px, py = -px, -py
+        out = n * bend / 2 + 44
+        ImageDraw.Draw(im).text((mx + px * out + MARGIN * Z, my + py * out + MARGIN * Z), str(k + 1), fill=INK, font=bold(72), anchor="mm", stroke_width=8, stroke_fill="white")
+    Z = 1
+    im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "s3-ring.webp"), quality=88)
+    print("wrote s3-ring.webp")
 
 
 def the_end():
@@ -725,7 +775,7 @@ def on_corner(im, name, text, r, out=0.92, view=None):
     half = r + (0.55 * r * (len(text) - 1) if len(text) > 1 else 0)
     assert half < x < im.width - half and r < y < im.height - r, f"{text} is cut off at the edge"
     d.rounded_rectangle([x - half, y - r, x + half, y + r], r, fill="white", outline=MARK, width=max(4, round(r / 8)))
-    d.text((x, y), text, fill=(22, 22, 20, 255), font=bold(r * 1.25), anchor="mm")
+    write(d, x, y, text, r * 1.25, (22, 22, 20, 255))
 
 
 def notation_front():
@@ -826,9 +876,11 @@ def now(state, m=None, hidden=(), numbers=(), marks=(), words=62, far=None, **kw
     the shadow faces; marks: only on the puzzle, [(corner place, text)] or with how far out from the middle it stands (0.98)."""
     far = far or (far_for([m]) if m else {})
     im = under_front(clear_render(state, size=SIZE, axes=[arrow_of(m)] if m else (), **MOVE_VIEW, **kw), words=words, at=FRONT_D if "bottom" in far else None, **MOVE_VIEW)
-    for c, text, *out in (*numbers, *marks):
+    for c, text in numbers:                                                # a little further out and smaller: the colours of the corner show
         if c != "DRB":                                                     # the one corner that can't be seen
-            on_corner(im, c, text, 74 if len(text) < 3 else 48, out=(out or [0.98])[0], view=MOVE_VIEW)
+            on_corner(im, c, text, 58, out=1.08, view=MOVE_VIEW)
+    for c, text, *out in marks:
+        on_corner(im, c, text, 74 if len(text) < 3 else 48, out=(out or [0.98])[0], view=MOVE_VIEW)
     return shadows(im, state, hidden, MOVE_VIEW, words, numbers=numbers, far=far, **kw)
 
 
