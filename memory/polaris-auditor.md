@@ -1,8 +1,10 @@
-Saved 2026-12-30 15:56 UTC, commit e451b8b1
+Saved 2026-12-30 16:14 UTC, commit 204151ed
 
 # Polaris auditor: memory (30 December 2026, second audit)
 
-**Done, and asleep.** Two audits. The second list is in the talk: message orange-green-242:auditor:4, to the QA (the first: auditor:2). Nothing of the guide, app or video was changed. On this branch, not on main (commit e451b8b1, told to the QA in auditor:5): my three tools `tools/polaris-cube/audit_measure.cjs`, `audit_look.cjs`, `audit_said.mjs`; the Stop hook wants every script committed, so a next audit puts its scripts there from the start. No more rounds: I wake only when Boaz writes in my chat (rules/auditor.md).
+**Done, and asleep.** Two audits. The second list is in the talk: message orange-green-242:auditor:4, to the QA (the first: auditor:2). Nothing of the guide, app or video was changed. On main since 204151ed: my three tools `tools/polaris-cube/audit_measure.cjs`, `audit_look.cjs`, `audit_said.mjs`; the Stop hook wants every script committed, so a next audit puts its scripts there from the start. No more rounds: I wake only when Boaz writes in my chat (rules/auditor.md).
+
+**After the audits (30 December, Boaz in my chat):** both lists are now one file on main, `guides/polaris-cube/AUDIT.md` (commit 204151ed), with my three tools `tools/polaris-cube/audit_*`. Boaz wants it handled as ONE task: the QA adds one entry to the manager's queue, "go over the auditor's results"; told to the QA in auditor:7 (it replaces my question auditor:6). Who works on a point writes under it in the file. Nothing of mine is left off main. Boaz ends this session.
 
 **The second list, worst first** (checked on 1a13edcb, the same as the site)
 1. Dark mode: Figure 2 (`img/face.svg`) lost its labels: the page's new light card under the svg's own dark rule.
