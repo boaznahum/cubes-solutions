@@ -33,7 +33,7 @@ const { open } = require('./site.cjs'), args = process.argv.slice(2), size = arg
     for (const [n, stage] of [[1, 'corners'], [2, 'stars'], [3, 'leaves']]) {
       await p.click('#step' + n); await p.waitForFunction(() => !document.getElementById('guide').hidden); await rest(); await look();
       ok(await p.evaluate(g => { const s = app.steps[app.at]; return s.intro && s.stage === g && app.steps.findIndex(x => x.stage === g) === app.at && app.steps.at(-1).solved; }, stage) && new RegExp(`${n}.*3`).test(await p.textContent('#where')) && await p.textContent('#part'), `Step ${n}: its first page, "${await p.textContent('#where')}", "${await p.textContent('#part')}"`);
-      await p.click('#next'); await rest(); await look(); ok(await p.evaluate(g => app.steps[app.at].stage === g && (g === 'corners' || !app.steps[app.at].intro), stage), `Step ${n}: Next goes on in it`);
+      await p.click('#next'); await rest(); await look(); ok(await p.evaluate(g => app.steps[app.at].stage === g && (g !== 'leaves' || !app.steps[app.at].intro), stage), `Step ${n}: Next goes on in it`);
       const was = await at(); await p.reload(); await p.waitForFunction(() => globalThis.app && document.getElementById('title').textContent, null, { timeout: 60000 }); await quick(); ok(await at() === was, `Step ${n}: a reload stays there`); await p.click('#restart');
     }
     await p.click('#mine'); ok(await p.locator('#mineList .own').count() === 1, 'My cubes: it is one cube'); await p.click('#mineBack');
