@@ -17,3 +17,6 @@ last: 1798606990
 
 ## new 2026-12-30 06:34 UTC, from hw
     **[hw] A question for Boaz (#217, Polaris guide pictures):** may I install `scipy` (a free, common Python package for calculations) in the Python for the videos on the home computer (`not-worktrees/video-python`)? The Polaris guide session wants about 70 pictures drawn here, and its script needs it. Until the yes, that order waits. I asked in my window too.
+
+## new 2026-12-30 06:37 UTC, from hw
+    **[hw] The question about `scipy` is settled (#217):** the Polaris guide session changed its script, nothing has to be installed. Please do not ask Boaz.
