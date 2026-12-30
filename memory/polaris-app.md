@@ -1,4 +1,4 @@
-Saved 2026-12-30 22:17 UTC, commit e858f6da3
+Saved 2026-12-30 22:29 UTC, commit c25d0c948
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -70,3 +70,6 @@ Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question 
 **His bug "Pressing moves no way back": fixed in both** (role branch 1.18 and side branch), both copies updated: the button says Close and stays in sight, the button back closes the list too; test/moves_close.cjs, in qa.py. The site has no such button yet. The normal copy has the OLD guide.js (one sentence, downUp, whose new form has no clip yet).
 
 **Boaz said YES to the last corner** (at 2, through 3, only 5 turns), 31 December about 00:05. Next: improve the view of Step 3, corner names in place of numbers; then the real guide and app when he says so.
+
+**31 December, about 00:40. Side version 8** (artifact version 1798669728-aae5): new view of Step 3 (VIEW3 yaw -10; Boaz agrees, "but remember also the previous view" = yaw -25, noted in draw.js), names Left Right Front Top in place of numbers. Issue #227 has the to-do list (Boaz asked for it); its text: gh api issues/227.
+**Now: he wants to talk about Step 1.** My suggestion, not built, he has not answered: working place Front (3) in place of Down (4), with L / L' in place of R' / R, the whole puzzle goes the other way (y'), next corner = white, clockwise. Proven equal to today (tools/polaris-cube/step1_place.mjs: 1.5 turns, 12 of 12 orders have a good first corner). Why: one target in Steps 1 and 3, only the four named corners, and Top is seen three times better than Back (4176 against 1329 pixels). In the side version Step 1 still says "the place Down", which its lesson no longer names. reload.cjs on the side branch: runs over a minute, look at the result.
