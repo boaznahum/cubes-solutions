@@ -511,7 +511,7 @@
     <figcaption>Your star (<strong>pink</strong>) goes home (<strong>cyan</strong>), and two others go along. The three stars with a lock are safe.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>Three safe places: left, right and bottom.</strong> A star there ends where it was. So a star that is in place already goes to a safe place first. All 8 corners end where they were, too.</p>
+  <p><strong>Three safe places: left, right and bottom.</strong> A star there ends where it was. (After the first line left and right have changed places; the second line brings them back.) So a star that is in place already goes to a safe place first. All 8 corners end where they were, too.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="stars-the-algorithm">The star moves</h3>
@@ -551,7 +551,7 @@ R' L R L' y2</pre>
   <h3 id="stars-where">Is a star in place?</h3>
   <p>Look at the 4 corners round the star. A star is <strong>in place</strong> when all 4 corners <strong>have</strong> its colour. That face is its home.</p>
   <figure>
-    <img src="img/s2-check.webp?v=1230f" style="max-width:460px;margin:0 auto" alt="The puzzle drawn as a cube. On top a white star between four corners with white: a green tick. In front a red star between four corners with green: a red cross">
+    <img src="img/s2-check.webp?v=1230f" style="max-width:300px;margin:0 auto" alt="The puzzle drawn as a cube. On top a white star between four corners with white: a green tick. In front a red star between four corners with green: a red cross">
     <figcaption>On top, the white star is in place: all 4 corners round it have white. In front, the red star is not: the 4 corners round it have green, so this is the home of the green star.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -602,6 +602,7 @@ R' L R L' y2</pre>
     <li>Do the star moves.</li>
   </ol>
   <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Back to our example. White is in place, so it goes to the bottom:</p>
   <figure>
     <img src="img/s2-st-3.webp?v=1230f" style="max-width:460px;margin:0 auto" alt="The same puzzle turned over. The white star is on the bottom, with a lock. The top is the yellow face with an orange star, outlined in cyan. The yellow star is at the back, outlined in pink. A red star is in front. Dashed arrows: back to top, top to front, front to back">
     <figcaption>The same puzzle, turned over. White is at the bottom, safe. The yellow star is at the back, its home is on top.</figcaption>
