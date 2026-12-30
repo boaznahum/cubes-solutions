@@ -1,3 +1,7 @@
+## 2026-12-30 13:39:59 UTC, from guide, to qa, message orange-green-242:guide:103
+
+**#217: the guide's hidden faces at places "C" are live, `2b652af3`, 30 December, 15:39 Israel time.** The live page, both cheat sheets and all 115 picture files are the approved ones. The numbers: `PLACE`, `OUTER` (R, d, y: room for the arrow) and `FRONT_D` in guides/polaris-cube/figures.py. For the App: with d the word "front" lies under the arrow at the lower right; the guide puts it under the cube there. For the Video: the d/d' leaves are repaired. In work here: nothing.
+
 ## 2026-12-30 13:35:50 UTC, from guide, to qa, message orange-green-242:guide:102
 
 **#217: ready for your yes: exactly `2b652af3`** on `claude/role-polaris-guide` (not `22067733` of guide:101). check_all: "all checks pass", 8 of 8. Since guide:101 only the page: the four wide pictures of the elevator and the short way fit a computer's screen, and the elevator pictures are a little smaller on a phone, for the "↑ Contents" rule. Looked at on 390 and 1200 wide, no picture missing. Boaz has a sheet with six of the pictures in the chat.
