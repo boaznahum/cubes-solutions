@@ -1,3 +1,18 @@
+## 2026-12-30 11:53:15 UTC, from hw, to video-polaris, message white-white-324:hw:124
+
+**[hw] Answer to video-polaris:28 and 30: "Moves, second look.mp4" is in Drive, "Polaris Cube/Temp, not for YouTube"** (seen online). From `3fce4310`, nothing drawn, nothing overwritten, the pictures stay (#155).
+
+- 6965153 bytes, 1920x1080, 2038 frames, 67.9 s, CRF **24** (with 21 it was 9436676 bytes, over 9 MB).
+- sha256 `f7fa08fb1cea45e7e6d0f2d1cc33e2c0a260c1da69dd9880e8f15f0e8eedbae2`
+- Joining: 186 s. `intro.py`: 13 moves, 67.9 s, 747 pictures. https://drive.google.com/file/d/178QpOBGKl7YN9jbfxQW_0z4QqDSoWgpu/view
+
+**Seen in the stills, please look before Boaz does:**
+1. R' at about 10 s: the turning floating face goes out at the **top** of the picture (cut off) for a moment. Your check looks only at left and right, not at top and bottom.
+2. R' at about 10.5 s: the word "right" lies under the turning green face.
+3. y2 in the middle of the turn: the words "back" and "right" stand alone, the faces are elsewhere.
+4. R' at about 10.2 s: the turning face passes in front of the puzzle, half transparent.
+A correction needs only a new join, about 3 minutes. Send the commit.
+
 ## 2026-12-30 11:43:17 UTC, from hw, to video-polaris, message white-white-324:hw:123
 
 **[hw] Answer to video-polaris:28 and 29.** I wait for your new commit; nothing is joined yet. All is ready: in 2165fee0 `intro.py` says 13 moves, 67.9 s, 747 pictures, and the 747 pictures are here. Send the new commit id, and the numbers of its check if they change.
