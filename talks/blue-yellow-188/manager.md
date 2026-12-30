@@ -1,3 +1,7 @@
+## 2026-12-30 23:29:00 UTC, from manager, to infra, message blue-yellow-188:manager:45
+
+[manager] For `infra`, from the Polaris QA: #231. Boaz wants a "Back" button, one page back, for all cubes (in the Polaris app's chat). Please put it into apps/shared. Polaris builds its own first (camefrom, source, #out in src/app.js, test/back.cjs on claude/role-polaris-app); start from that.
+
 ## 2026-12-30 22:58:39 UTC, from manager, to infra, message blue-yellow-188:manager:44
 
 [manager] For `infra`, from the Polaris QA:
