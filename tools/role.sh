@@ -120,7 +120,8 @@ show() {    # ID: all that a session of this role must know
   if [ "$job" = auditor ]; then echo "- Your model and effort are what Boaz chose for this start: change nothing."
   else echo "- FIRST check your model and effort (get_session): $m, $e. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."; fi
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
-  [ "$job" = manager ] || echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
+  [ "$job" != auditor ] || echo "- Listen only while you work: bash tools/role.sh listen. Your list sent: stop it and sleep (rules/auditor.md)."
+  [ "$job" = manager ] || [ "$job" = auditor ] || echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
   case $job in
     manager) echo "- Tell Boaz in two lines that you are here and what waits for them."
              echo "- At every wake, also when Boaz writes: first bash tools/manager/wake.sh take; handle all in one round; what is for Boaz goes to the end of its kind in QUESTIONS.md; push; then wake.sh done."
