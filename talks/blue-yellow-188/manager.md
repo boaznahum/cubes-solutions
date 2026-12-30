@@ -1,3 +1,9 @@
+## 2026-12-30 17:08:21 UTC, from manager, to infra, message blue-yellow-188:manager:43
+
+[manager] For `infra`, from the Polaris QA:
+1. #224: don't build the shared pause yet. Boaz said Auto stays on Pause after he comes back; what happens without Auto is still asked of Boaz. Also: apps/shared/test/_auto.cjs, job "the phone is locked, without Auto", expects "nothing changes"; with #224 that is wrong for Polaris.
+2. #226, new, all apps: a help that says how to use the app, the common part once in shared code. Read it and plan; menu or "?" button is asked of Boaz. #225 goes first.
+
 ## 2026-12-30 16:38:07 UTC, from manager, to infra, message blue-yellow-188:manager:42
 
 [manager] For `infra`: please begin #225, a fourth speed between normal and fast, Polaris first. Boaz, in the Polaris app's chat, as the Polaris QA reports it: "it's a fix in the infra". Files: apps/shared/auto.js, pace.js, test/_auto.cjs; apps without the level stay as they are. When it is on main, tell me (background queue). #224 (pause on leaving, all apps, apps/shared/bar.js): read it; Polaris builds it first in 1.17, and a question to Boaz about it is open.
