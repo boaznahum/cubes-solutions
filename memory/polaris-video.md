@@ -1,22 +1,24 @@
-Saved 2026-12-28 19:33 UTC, commit 1de514ad
+Saved 2026-12-30 19:51 UTC, commit 022fb88a4
 
-**In work: nothing. Not on `main`: nothing.** The session of 2026-12-28, 19:14 to 19:35 UTC, only took the role and waited; nothing was made or changed.
+**In work (#155), all on the branch claude/role-polaris-video, commit 022fb88a4 or later; NOT on main yet:** `video/intro.py`, `check_intro.py`, `clips.py`, `clips-script.md`, `tools/fonts/DejaVuSansMono-Bold.ttf`, README lines, `review/25..28-*.jpg`. They go to main only after the QA's yes to exactly that commit.
 
-**Waits for Boaz (#155):** listen to the English voice of the three clips (full corner turn 17 s, elevator 37 s, star algorithm 46 s). They are in Drive, "Polaris Cube/Temp, not for YouTube": "..., English voice.mp4" and ".srt" beside the silent ones. The QA said yes on 2026-12-27, 22:58 UTC.
+**1. The clip of all moves** (`intro.py`, 13 moves, 67.9 s, silent, no subtitles: Boaz's order). Layout C as in the guide ("Yes, of course", Boaz, 30 December). The trial from the old, softer pictures is "Moves, layout C.mp4" in Drive, "Polaris Cube/Temp, not for YouTube"; checked and shown to Boaz in this chat on 30 December.
+- **Waits for Boaz's yes in this chat: the sharp drawing** (Boaz: "No new full drawing until he has seen them"). Then order from `hw`: a new empty folder, `CUBE_GPU=1 python intro.py draw FOLDER 1080 64 --part k/3`, then `join FOLDER 1080 OUT.mp4 18` (under 9 MB, else a higher CRF). At most about 28 minutes, calculated from 745 s.
+- After it: `check_intro.py CLIP.mp4 STILLS SHEET.jpg` (stills: `intro.py draw STILLS 540 12 --stills`), show Boaz, one line to the QA.
 
-**How the voice is made:** `video/speak.py` (its first lines explain it). SAY holds the sentences and their seconds in the silent clip; a clip can only be held at a rest. `speak.py` alone checks. The sentences as wav: "polaris-voice-sentences.zip" in the same Drive folder; with them another computer needs no key. `listen.py CLIP.mp4`: sound back into text (pip install pocketsphinx; better models are blocked in the cloud).
-- The Drive tool here sends at most about 7.5 MB and fetches at most 10 MB: bigger clips are joined by `hw`, order in white-white-324.
-- "Twist the corners back, clockwise" has 0.4 s of silence before its first word, in all three clips. The QA: leave it.
+**2. The three older clips made again as in the new guide** (Boaz, 30 December: "everything should be according to the new guide and match the application"): `clips.py`, text in `clips-script.md`. Silent so far.
+- corner (`R`) and elevator (`B l' B'`): QA yes (qa:219); ordered from `hw` in white-white-324, my message 33. Waits for hw's answer: fetch from Drive (search_files, download_file_content, at most 10 MB), check the sha256, look at stills, show Boaz, one line to the QA.
+- stars (`R' L R L' y2` twice): new stills sent (the bottom face floats before and at the end). Waits for the QA's yes; then order it from `hw` like message 33 (671 pictures).
+- **Voice: speak nothing** until the QA writes that Boaz has said yes to the price (about 1,100 characters, at most 3 cents; from memory, not looked up). Same Google voice, Umbriel. `speak.py` works with the old `moves.py`; for `clips.py` its `make()` needs the line and cues of `clips.story()` (cues: sentence -> frame; every cue comes after a rest, so the picture can be held there).
+- `moves.py` stays as it is: the app builds its clips from it (App needs no new list, qa:218). A change there: tell the App and the QA.
+- The old three clips with voice in Drive are out of date (old names and view); they go nowhere.
 
-**Nothing is deleted** before the manager tells `hw`. What could go then: on `hw` the drawn pictures of the old shape, of the draft of 27 December, and of the three final clips (145 + 490 + 811); in Drive the drafts, the ", old shape" clips, `voice-stars-0.mp4`, `voice-stars-1.mp4`, the zip. Never the silent or the voiced final clips.
+**Later:** clips of Step 1, then Step 2, from the live guide page, script first as a text file. Read the page anew: Step 2 was rewritten.
 
-**What comes next:** the videos of the guide itself, #155, after Boaz's review of the guide and the QA's word. Rules: `HOW-TO-MAKE-A-GUIDE.md`, section 6; first the script as a text file.
+**What Boaz said here:** a floating piece may leave the picture during a turn and come back; don't zoom out too much for it. His computer does the big drawings, when needed. Nothing to YouTube.
 
-**State and how to**
-- `real3d.py` is the Guide's file; Video never changes it. `moves.py` places the pieces itself, so every rule in `real3d.py`'s `pose()` must be in its `show()` too.
-- After a change of a clip in `moves.py`: tell App and QA, and run `python3 apps/polaris-cube/build/from_guide.py --check`.
-- Drawing: `pip install bpy pillow shapely`; stills `python3 moves.py CLIP FOLDER 960 32 --stills`, then `--sheet OUT.jpg`; stills of the three clips in commit 008c212, `video/stills/`. An order to `hw`: commit, new empty folder, `CUBE_GPU=1 python3 moves.py CLIP NEW 1920 128`, then `--join`.
-- A finished silent clip: `python3 check_clip.py CLIP FILE.mp4 STILLS_FOLDER SHEET.jpg`.
-- The mp4 files have no colour tag; the QA: leave it for these.
-- Listen with `role.sh listen`, not `listen me`. Links to files in Drive never go in a talk or in git.
-- "refusing to merge unrelated histories" at the start: the clone is only shallow. `git fetch --deepen=300 origin main`, then merge.
+**Worth knowing**
+- `intro.py` takes its places from the guide (`G.PLACE`, `G.SHADOW`, `G.FRONT`, `G.OUTER`): a change of `figures.py` changes the clip or breaks it. After each merge of main run `python3 intro.py` and `python3 clips.py`: both must say ok.
+- Blender draws only puzzle and arrow (and NAME.id.png for the outlines); faces, letters, words, logo are laid on by `join`. So their changes need no new drawing.
+- `pip install bpy pillow shapely numpy` in a new container. "refusing to merge unrelated histories": `git fetch --deepen=300 origin main`, then merge.
+- hw keeps the 747 pictures. Nothing in Drive is deleted. Drive links never in a talk or in git.
