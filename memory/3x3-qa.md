@@ -1,10 +1,7 @@
-Saved 2026-12-31 20:09 UTC, commit d1f826f2c
+Saved 2026-12-31 20:27 UTC, commit acb9f7925
 
-**3x3 QA, 2026-12-31, saved for a /clear, about 19:55 UTC.** Team open: only the 3x3 app (session_01YRgLpcrL1yDjfq5XQB2v8m, opus, medium; it asked for a clear too). No Guide, no Video.
+**3x3 QA, 2026-12-31, about 20:30 UTC.** Team: only the 3x3 app (session_01YRgLpcrL1yDjfq5XQB2v8m, opus, medium). No Guide, no Video.
 
-**1.38 is LIVE and checked** (#255). Manager told; question for Boaz: is the shown cube his?
+**Done:** 1.38 live. Boaz (in this chat): no session stops for a /clear, ❗ beside the time; on main (a2581f74c, tools/show-time.py, role.sh, rules/all-roles.md), manager told. #255 row is in the app page.
 
-**NEXT, at once after the clear: judge 3x3 app 1.39** (3bb6d87c9 on claude/role-3x3-app, message app:109: #219 step links, #225 Quick). No yes sent yet. Full qa.py --photos is done (log /tmp/claude-0/s/779015406807/scratchpad/qa39.log): 58 ok, 2 WRONG:
-1. "the speed, Auto's break" is LOCAL, not the site: "the voice, fast: a turn takes 937 ms, 653 are right". Run it alone first: cd apps/beginner-3x3; ONLY='the break|the speed|the voice,' node test/auto.cjs. Fails again: give it to the App.
-2. "the comments, on the site" (#219, #225, #157 open): the site is still 1.38, expected for 219 and 225; check #157 ("a tap in the talk: 1 turn can't be seen") on the checkout with node test/comments.cjs 157 219 225.
-Code diff read: fine. Both good: "YES for 3bb6d87c9" to the App (tools/talk.sh send blue-yellow-188 qa app, then ring); after its push test the link #ready=c06&step=2.3 and the photo sets live, tools/checks.sh, tell the manager. Test worktree: /tmp/claude-0/s/779015406807/scratchpad/t39.
+**NEXT:** YES for 3x3 app 1.39 (3bb6d87c9, #219 #225) given, message qa:233. When the App says it is live: test the link #ready=c06&step=2.3 and the photo sets on the site, tools/checks.sh, tell the manager (wake.sh add 3x3-qa).
