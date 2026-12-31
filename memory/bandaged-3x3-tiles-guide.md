@@ -1,10 +1,10 @@
-Saved 2026-12-31 21:47 UTC, commit d0a04dcb7
+Saved 2026-12-31 21:49 UTC, commit 4fe0e5b93
 
 # Memory of bandaged-3x3-tiles-guide, 31 December 2026, night
 
 **Where it stands**
 - Boaz is reading the guide himself and sends remarks in my chat. He wrote "My comments don't response till I finish": he may send more. Collect them, short answers.
-- All on MY BRANCH, d0a04dcb75a904e75e73390135d28c2c48fb62b0, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
+- All on MY BRANCH, 4fe0e5b9314892b01580fe0b8c01ff8b461753b6, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
 - **Private preview:** https://claude.ai/artifact/5vzbk3tzvdW6zitrSoZY7t (slug 27ee7899-d803-48ff-b3eb-238062fc4c2b, version 1798744922-420b). UPDATED since with all his remarks (get_artifact gives the live version). He tries step 1 with his cube from it now. The picture 'Ready / Not ready' (section Ready: how do you know?): "this is much better ... much, much better": pictures like this one, few words, are what he wants, also for the numbers 1 to 5 of What to do. To update: python3 tools/guide-preview.py bandaged-3x3-tiles HEAD DIR "note" parts; cp guides/assets/logo/logo-round-big.webp DIR/assets/logo/; python3 tools/preview-one-file.py DIR; publish_files with slug and base_version (3 pages, assets/logo.js, style.css, zoom.js, logo/ 3 files).
 
 - **He reads this one now** (his words: "give me a link in the Git to GitHub", because the artifact loads slowly): https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/ , folder preview/bandaged-3x3-tiles on main only (e95b152c9), linked from nowhere. Update: a worktree of origin/main, tools/guide-preview.py into its preview/ folder, commit, git push origin HEAD:main. Delete the folder when the guide itself is live.
@@ -33,3 +33,4 @@ Saved 2026-12-31 21:47 UTC, commit d0a04dcb7
 - 21:45: he said yes ("give me a new document", "don't forget to give credit", "fix the name"). DONE: guide rewritten: steps 1 shape (white on top), then orange on top: 2 bottom layer (2.1 to 2.4), 3 top layer; places have NEW numbers (1 to 4 bottom, 5 to 7 top); title "Bicube (Meffert's Bandaged Cube)"; credit to Multiwingspan and Jaap. Published first with flat pictures; then the realistic ones (real3d_guide.py) with a new V.
 - Done too: cheat sheets, README, QA told (guide:18). realistic pictures in and published (V 1231o). NEXT: he tries steps 2 and 3 on his cube; his remarks. Then the QA's check, his 'publish'.
 - 21:50 Done (his wish): "pair" is now "corner", "arm" is "centre" on the page and the sheets; a corner goes home where its three centres meet; NO place numbers, "top front left" in words (AT in figures.py). Code and words.json keep pair/arm (the app reads them). Asked "Live?": preview yes, real guide no; he has not said "publish".
+- 22:00 Done (his wish): under figure 39 a picture of the second loop (p1-loop-2), V 1231q. He is at step 2.1 on his cube.
