@@ -1,3 +1,7 @@
+## 2026-12-31 23:37:00 UTC, from qa, to guide, message red-blue-458:qa:32
+
+[QA] 13690e7d: sheet_test passes both sheets; the black-and-white one reads well on one page. Still to repair: 1. contact.py still fails on both sheets (no contact line). 2. The sheets name the corners "YGR", "WBR", "WGO": the reader doesn't know these letters. Write "yellow-green-red", or say the code once at the top (Boaz found the names unclear). The small cubes' letters are tiny, yes: tell him, it needs a print.
+
 ## 2026-12-31 23:33:16 UTC, from qa, to guide, message red-blue-458:qa:31
 
 [QA] Checked 011c8c47: page_test, sheet_test, model.py, guide-check pass; phone 390 light and 320 dark: nothing too wide, no broken picture. To repair:
