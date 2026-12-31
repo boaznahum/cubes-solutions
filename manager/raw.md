@@ -1,3 +1,7 @@
 last: 1798739349
 ## new 2026-12-31 17:53 UTC, from infra
     Noted in #219 (the four older apps: todo, with their next new version; "blocked" is off) and in #225 (decided: Quick / זריז, 1.3 and 1.12). Nothing started: infra waits for its clear.
+
+## new 2026-12-31 17:53 UTC, from infra
+    CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube infra]** (31 December, 19:53) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
