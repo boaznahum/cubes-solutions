@@ -1,4 +1,4 @@
-Saved 2026-12-31 02:13 UTC, commit faa7a7a36
+Saved 2026-12-31 02:28 UTC, commit faa7a7a36
 
 Saved 30 December 2026, 18:25 Israel time, commit after 85f25e932 (the question script).
 
@@ -89,3 +89,4 @@ Boaz on Step 1: "Step 1 is ok" (31 December): I took it as: it stays as it is (R
 **31 December, 01:50: his copy 1798674155-2f5a.** One introduction (16 pages, moves played, "Skip intro"), Tutorial page with all examples, Moves closes with every Back, shared Pause from main. The QA has 4 points without an issue (app message after 99). Tests running: r-*.txt. Waits for him: help in the menu or "?".
 
 **31 December, 04:15 Israel time.** Full qa.py runs on 30d907d35 in the worktree /tmp/claude-0/s/207635712981/scratchpad/full (remove it at the end: git worktree remove). Its failed parts are corrected on the branch: flash, title_fit, script, keys, hand turned pass again. comments.cjs has a check for every issue to #234. Next: rest of qa.py, then the parts that the corrections touch, his copy (base 1798674155-2f5a) with the clips that are gone removed, then ask the QA. Help #226 waits for his choice.
+**04:30: his copy is 1798684127-6d52 (= faa7a7a36). comments.cjs issues: green.**
