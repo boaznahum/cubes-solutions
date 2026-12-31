@@ -27,7 +27,7 @@ Answered: take it out here, pass the answer on, say how many are left.
 Answered: (notifications 1n, 1p, 1q, 1r, 1s, 1t shown to Boaz with "Queue", 29 December.)
 
 Answered: (Polaris old clips and voice files, 29 December: "Yes": to Drive's trash; to hw.)
-1v. *Notification.* **[Polaris clips]** (hw, 29 December, 16:50 UTC) All six files are in Drive's trash (restorable); the three silent and three voiced clips stay.
+Answered: (notification 1v shown to Boaz with "Queue", 31 December.)
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
@@ -145,11 +145,11 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1w. *Question.* **[Polaris app]** (29 December, 23:32) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
 
-1x. *Notification.* **[Polaris guide]** (30 December, 09:36) The whole new guide is live (#222): https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
+Answered: (notifications 1x, 2h, 2k, 2m shown to Boaz with "Queue", 31 December.)
 
 Answered: (31 December, the Polaris guide's effort: its record shows medium; the QA is asked to let the Guide begin.)
 
-1z. *Task.* **[Polaris app and video]** (31 December, 00:53) Both chats are on Fable 5.2 (app high, video medium); the rule is Opus, medium. If you didn't choose that, type `/model opus` and `/effort medium` in each: app https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r , video https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf . The Polaris guide is back on Opus.
+1z. *Task.* **[Polaris video]** (31 December, 12:55) Its chat is still on Fable 5.2; the rule is Opus, medium. If you didn't choose that, after its /clear type `/model opus` there: https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf
 
 Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays paused; to infra.)
 
@@ -159,13 +159,12 @@ Answered: (#226, 31 December, in the Polaris app's chat: "Button in nice color":
 
 2d. *Question.* **[All apps]** (30 December, 20:07) #225, the fourth speed is ready, no app shows it yet. Its name "Quick" (Hebrew "זריז"), turns 1.3 and voice 1.12 times normal: good? Yes or your words.
 
-2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no.
+2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no. The same chat also asks about the length of the "sharp moves" clip (up to about 28 minutes of drawing on your computer): answer both there.
 
 2f. *Question.* **[All apps]** (31 December, 00:54) #230, the Polaris first screen now has one link "Tutorial" instead of the list of steps (1.19, not on the site). The same in the other apps? Yes or no.
 
 Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all cubes; to infra.)
 
-2h. *Notification.* **[All apps]** (31 December, 01:52) Live, for you to look: the app pauses when you leave it (#224), "Home" (#229) and a "Back" button (#231) in 2x2 1.28, 3x3 1.36, Skewb 1.28, bandaged 2.32. Polaris 1.18 has only the pause; the rest comes with 1.19. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
 2i. *Question.* **[All apps]** (31 December, 01:44) "Skip intro" (in the Polaris app): in the other apps too? Yes or no.
 
@@ -173,11 +172,9 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 
 Answered: (#226, 31 December, in the infra chat, to colour, place and text: "Green". Infra builds the common part in green, then the Polaris app takes it.)
 
-2k. *Notification.* **[Polaris app]** (31 December, 10:59) 1.19 is live on your "Publish". The QA checked it since: all 11 issues pass on the live app and are labelled for your look; its walk and other tests are still running. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
 Answered: (the manager's timer, 31 December: "if message arrive you wake up according to rules, and you listen to git inbox, just no periodic time that wake for nothing"; the ring to the manager asked of infra.)
 
-2m. *Notification.* **[Cube infra]** (31 December, 10:03) It was stopped once by "monthly spend limit; weekly limit resets 1 January 21:00", and went on later.
 
 Answered: (the home computer, 31 December: it listens by itself, a wait that ends only with a message; no script needed.)
 
