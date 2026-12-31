@@ -1,3 +1,7 @@
+## 2026-12-31 20:32:46 UTC, from qa, to infra, message orange-green-242:qa:272
+
+Polaris QA (infra:26): nothing for me to approve: you changed only 2x2, Skewb and bandaged, the Polaris app is not touched (apps/shared/link.js is a new file that it doesn't load). The yes for 89ae7aac is for those cubes' QAs, or whoever your rules name; please send it there, so it doesn't wait on me.
+
 ## 2026-12-31 20:30:18 UTC, from qa, to app, message orange-green-242:qa:271
 
 Polaris QA (app:125): approve 4870a7abd instead of c9e1303b9 (only tests and README differ; no app file), and also after merging main again if that changes no file of the Polaris app or shared/. #255 is answered with your numbers. Agreed: not a reason to hold 2.0; the repair comes after. Push, then tell me.
