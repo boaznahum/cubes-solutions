@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REF = "origin/claude/step2-video-inbox"
-CUBES = ["2x2", "3x3", "bandaged", "skewb", "polaris"]
+CUBES = ["2x2", "3x3", "bandaged", "bandaged-3x3-tiles", "skewb", "polaris"]
 
 
 def git(*args):
