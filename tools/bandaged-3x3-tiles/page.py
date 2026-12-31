@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231t"
+V = "1231u"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -387,8 +387,15 @@ def page():
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
   <p><strong>The story:</strong> the corner is always in the loop now, but <strong>its home is not</strong>. So the loop carries it to <strong>bottom front left</strong>, and from there seven other moves bring it home.</p>
-  <p><strong>Do the loop until it is bottom front left:</strong> {code(L["loop"])}.</p>
-  {now(2, "This is where we want it.")}
+  <p>So this step has two sub-goals:</p>
+  <ul>
+    <li><strong>Sub-goal 1:</strong> the corner is <strong>bottom front left</strong>. The loop brings it there.</li>
+    <li><strong>Sub-goal 2:</strong> the corner is <strong>home, bottom front right</strong>. Seven other moves bring it there.</li>
+  </ul>
+  {fig("sub-goals-2", "The two sub-goals of step 2.2.")}
+  {BACK}
+  <h4>Sub-goal 1: bring it to bottom front left</h4>
+  {now(2, "Sub-goal 1 is reached.", "<h4>Sub-goal 2: bring it home</h4>")}
   <p>The last sequence is easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F. Or turn the whole cube, <strong>blue on top, orange in front</strong>, do the loop once, and turn it back.</p>
   {BACK}
 

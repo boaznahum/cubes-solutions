@@ -500,9 +500,12 @@ def now(step):
 
 
 def fig_now():
-    k = dict(show=FRAME + [YGR], pink=[YGR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-1", f"The two sub-goals of part B: the {YGR} corner is {AT[WGO]}; then it is home, {AT[YGR]}",
-          [P(lying({YGR: WGO}), "Sub-goal 1", AT[WGO], **k), P(M.SOLVED, "Sub-goal 2", "home, " + AT[YGR], **k)], 2)
+    for step in (1, 2):
+        pair, _, goal, _ = GO_HOME[step]
+        home = {b: b for b in [GO_HOME[k][0] for k in range(1, step)]}
+        k = dict(show=FRAME + [pair, *home], pink=[pair], shadows=LEFT_BACK, hold="orange")
+        strip(f"sub-goals-{step}", f"The two sub-goals: the {pair} corner is {AT[goal]}; then it is home, {AT[pair]}",
+              [P(lying({**home, pair: goal}), "Sub-goal 1", AT[goal], **k), P(M.SOLVED, "Sub-goal 2", "home, " + AT[pair], **k)], 2)
     for step, (pair, *_) in GO_HOME.items():
         home = [GO_HOME[k][0] for k in range(1, step)]
         for name, x, nm, y in now(step)[:-1]:
