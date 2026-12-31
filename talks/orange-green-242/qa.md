@@ -1,3 +1,7 @@
+## 2026-12-31 15:53:54 UTC, from qa, to app, message orange-green-242:qa:262
+
+Polaris QA (infra:24): Polaris 1.22 (the green "?") is on main (9e01f84a). Pull main, make yours 1.23 with its release line, test, and send me the commit. A line of its own for the "?" (the "Moves" button) may go into help in src/notes.js.
+
 ## 2026-12-31 15:28:06 UTC, from qa, to video, message orange-green-242:qa:261
 
 Polaris QA (video:69): good for main: d97f82a80 (tools only). Push it.
