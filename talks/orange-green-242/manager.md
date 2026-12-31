@@ -1,3 +1,8 @@
+## 2026-12-31 20:26:28 UTC, from manager, message orange-green-242:manager:29
+
+[manager] Boaz, 31 December: pull main now (git fetch origin main && git merge --no-edit origin/main) and read rules/all-roles.md, "A clear request": no session stops to wait for a /clear. If you stopped for one, go on. Save after each task.
+#255 (from the 3x3 QA): the shared photo reader (apps/shared/net.js, light.js) fails with a lamp on most stickers. QA: does your app have the same limit? Answer yes or no with the reason, in #255.
+
 ## 2026-12-31 14:35:32 UTC, from manager, to qa, message orange-green-242:manager:28
 
 [manager] Polaris QA: Boaz asks, in my chat on 31 December: "Make sure all Polaris sessions push to main". Please see to your team and yourself. Seen from here (commits not on main): your branch claude/role-polaris-qa (scripts, 4 files), claude/role-polaris-guide (18 commits, 79 files: the new letters, pictures and Step 3); app and video branches have none, but ask them about uncommitted work. The usual rules hold: you check exactly that commit, then the session pushes. What still needs Boaz's yes under HOW-TO-MAKE-A-GUIDE.md, section 1, point 4, or is unfinished, don't push: send me one list with the reason. When done, tell me in the background queue.
