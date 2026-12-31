@@ -77,9 +77,9 @@ def example():
         side, now = M.COLOUR[f], [M.COLOUR[g] for g in M.FIRST if g in M.free(st)]
         assert len(turns) < 4
         t = f"{big(listed(now))} move{'s' if len(now) == 1 else ''}"
-        t += f"; {before} was turned in the round before, so take {side}." if before in now and len(now) > 1 else f": take {side}" + (", it comes first." if len(now) > 1 else ".")
+        t += f"; {before} was turned in the last round, so take {side}." if before in now and len(now) > 1 else f": take {side}" + (", it comes first." if len(now) > 1 else ".")
         others = [M.COLOUR[g] for g in turns[-1][2]]
-        t += f" After {count[len(turns)]} " + ("the cube is <strong>ready</strong>." if turns[-1][3] else f"{listed(others)} can move: stop turning.")
+        t += f" After {count[len(turns)]} " + ("the cube is <strong>ready</strong>." if turns[-1][3] else f"{listed(others)} can move: the round is finished.")
         out.append(fig(f"shape-{k}", f"<strong>Round {k}.</strong> {t}"))
         before = side
     return ("\n  " + BACK + "\n  ").join(out)
@@ -281,21 +281,27 @@ def page():
   <p>Take your mixed cube and hold it right: the <strong>white centre on top, the blue one in front, the orange one on the right</strong>. A centre is the middle square of a side.</p>
   <p><strong>This is a loop.</strong> You do numbers 1 to 4, then you begin again at 1, round after round, until the cube is <a href="#ready">ready</a>. Here you begin to turn; all before this was only to read.</p>
   <ol>
-    <li><strong>Find the single corner:</strong> three small tiles, white, blue and orange. Push the sides that meet at it, gently. Only these can turn, and mostly only one or two of them do. Red and yellow never turn.</li>
-    <li><strong>Take a side that moves,</strong> but not the one that you turned in the round before. More than one? <strong>Blue before green before white before orange.</strong></li>
-    <li><strong>Turn it, one quarter at a time, until another side at the single corner can move.</strong> After each quarter you push the other sides there: nothing moves, turn another quarter; one moves, stop turning.
+    <li><strong>Find the single corner:</strong> three small tiles, white, blue and orange. Push gently the sides that meet at this corner. Only these sides can turn, and mostly only one or two of them move.</li>
+    <li><strong>Choose the side to turn, and which way.</strong> Go down this list and take the first side that moves:
       <ul>
-        <li data-way="clockwise">Blue, green and white: always <strong>clockwise</strong>.</li>
-        <li data-way="anticlockwise">Orange: always <strong>anticlockwise</strong>.</li>
+        <li data-side="blue"><strong>Blue:</strong> turn it clockwise.</li>
+        <li data-side="green"><strong>Green:</strong> turn it clockwise.</li>
+        <li data-side="white"><strong>White:</strong> turn it clockwise.</li>
+        <li data-side="orange"><strong>Orange:</strong> turn it <strong>anticlockwise</strong>.</li>
+      </ul>
+      From the second round on, leave out the side that you turned in the last round.</li>
+    <li><strong>Turn this side a quarter turn.</strong> Is the cube <a href="#ready">ready</a>? Then step 1 is finished. If not, push the other sides that meet at the single corner now:
+      <ul>
+        <li><strong>No other side moves:</strong> do number 3 again, with the same side, the same way.</li>
+        <li><strong>Another side moves:</strong> this round is finished.</li>
       </ul></li>
-    <li><strong>Begin again at 1.</strong></li>
+    <li><strong>Begin the next round at number 1.</strong></li>
   </ol>
-  <p><strong>Stop at once when the cube is <a href="#ready">ready</a>.</strong> It can happen after any quarter turn, so look each time.</p>
-  <p>Clockwise is meant as you look straight at that side, for green from behind.</p>
+  <p>Clockwise is meant as you look straight at the side that you turn. For green, look from behind.</p>
   {BACK}
 
   <h3 id="dead-end">Nothing else moves, all the way round?</h3>
-  <p>After four quarters your side is back where it was. Then take the <strong>other</strong> side that moves, even if you turned that one in the round before.</p>
+  <p>After four quarters your side is back where it was. Then choose the <strong>other</strong> side that moves, even if you turned it in the last round.</p>
   <p>You don't have to remember anything, only to go on. It takes about 60 quarter turns, sometimes only a few, and never more than 111.</p>
   {BACK}
 
