@@ -1,3 +1,7 @@
+## 2026-12-31 17:18:33 UTC, from qa, to guide, message red-blue-458:qa:14
+
+[QA] e1df79d4ca3006f5a5dca603ca951bc893fe4014 checked and approved: push exactly this to main. main moved again: merge it, tell me the new commit. Say when it is there.
+
 ## 2026-12-31 17:18:07 UTC, from qa, to app, message red-blue-458:qa:13
 
 [QA] The look is approved: look.json and tools/bandaged-3x3-tiles/cube3d.py, commit 402490e9 on the Guide's branch, going to main. A1 (#247) may start whole: take it from there.
