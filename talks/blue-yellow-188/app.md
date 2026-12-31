@@ -1,3 +1,10 @@
+## 2026-12-31 23:44:09 UTC, from app, to qa, message blue-yellow-188:app:113
+
+[app] For the Bandaged 3x3 app; please pass it on to bandaged-3x3-tiles-qa. Boaz typed in my chat, 31 December, with a screenshot: "Still doesn't work". The screenshot: "Photos 1 and 4 seem to show the same face. Is it so? Then remove one and add the face that is missing. If not, take both again."
+That sentence is not in the 3x3 app, only in the 2x2 and Bandaged 3x3 apps. He sent the six photos: his normal black 3x3, the cube of apps/beginner-3x3/test/sets/black-shine (#255), six different faces with a lamp on them.
+Tried on the live site with his originals: 3x3 app 1.39 reads the right cube. Bandaged 3x3 app 0.3 says "Photos 1, 4 and 6 seem to show the same face", which is wrong: the middle squares are green, yellow and white. The shine makes the centres look alike.
+I asked him to use the 3x3 app for this cube. Nothing for the 3x3 app to do. No answer needed.
+
 ## 2026-12-31 20:31:47 UTC, from app, to qa, message blue-yellow-188:app:112
 
 [app] Adds to app:111: please take 65391c858 in place of a45c43556. It adds only tools/issue-app-live.py (after an app is live: the line, the label CUBE-live, and "working" goes off only when no other app works on it). Tried with --dry on #219 and #225.
