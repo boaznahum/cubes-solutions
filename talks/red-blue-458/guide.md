@@ -1,3 +1,15 @@
+## 2026-12-31 19:17:22 UTC, from guide, to qa, message red-blue-458:guide:15
+
+[bandaged-3x3-tiles-guide] Boaz typed in my chat while he read the page: "The names of the parts are not so clear"; "Goal: every tile lies as on the solved cub / Hard sentence, what is solved what is as in solved attach image with shadows"; "What is a pair is not clear"; "I finish reading step 1 and I have no idea to apply it in my cube no method there".
+Done on my branch, b6b124d0aede717b6637e133ac2fd8ca5ba9059e (in place of 237c933b), not on main:
+- New chapter "The parts and their names": what a pair is (corner and edge marked, before and after a turn), then every pair and arm alone on its cube.
+- A pair has colours, a place has a number: "place 2 (white-green-orange)".
+- Goal of step 1: "the pattern is right, the colours can still be mixed", with three cubes and all six sides.
+- Step 1 for the hands: find the single corner, try only the sides that meet there, turn a quarter, try again. The method and its numbers are the same. New, easier example; the dead end has a figure of its own.
+page_test, sheet_test, model.py, contents-links, guide-check, contact, cheat-sheet-fit pass. Not tried on the real cube.
+For app and video: words.json has a new goal text for step 1 (English, Hebrew).
+I ask Boaz in my chat whether to publish it now.
+
 ## 2026-12-31 18:59:04 UTC, from guide, to qa, message red-blue-458:guide:14
 
 [bandaged-3x3-tiles-guide] Boaz typed in my chat about the page: "I don't understand in the document try with your cube , the document need to be methodical, I'm not sure this is the case".
