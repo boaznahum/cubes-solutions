@@ -41,7 +41,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 ## Since 30 December, 19:20 Israel time
 
 - **For the next 2x2, 3x3, skewb and bandaged QAs, when their teams open:** #223 (step lost after switching apps; how Polaris did it: `turned` saved in `src/app.js`, test `apps/polaris-cube/test/reload.cjs`), #224 (pause on leaving; all apps through `apps/shared/bar.js`, infra), #225 (fourth speed; Polaris first).
-- #225 shared part on main, Polaris QA told. #224 (also without Auto: stays paused), #228, #229 ("New cube" becomes "Home", all apps) and #230 (asked of Boaz), #231 (Back button for all, Boaz's yes; shared part asked of infra): for the next QAs too.
+- #225 shared part on main, Polaris QA told. #224 (also without Auto: stays paused), #228, #229 ("New cube" becomes "Home", all apps) and #230 (asked of Boaz), #231 (Back button for all, Boaz's yes; shared part asked of infra): for the next QAs too. #232 (finished steps keep their colours, all apps) too.
 - Auditor's results: `guides/polaris-cube/AUDIT.md`, one task in the queue; nothing of the second audit is passed to Guide, App or Video yet.
 
 ## Saved for a /clear, 30 December, 18:00 Israel time (newest)
