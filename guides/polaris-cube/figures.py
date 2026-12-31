@@ -686,7 +686,7 @@ def leaf_ring():
     w, h = im.size
     Z = 2.2
     im = with_margin(im)
-    for k, ((a, b), away, bend) in enumerate(zip(ring, ((w * 0.75, h * 0.9), (w * 0.2, h * 0.1), (w * 0.5, h * 0.3)), (0.22, 0.22, 0.5))):
+    for k, ((a, b), away, bend) in enumerate(zip(ring, ((w * 0.4, 0), (w * 0.6, h), (w * 0.5, h * 0.3)), (0.28, 0.28, 0.5))):
         im = dashed_arrow(im, spots[a], spots[b], away, bend, INK, 24, 6)
         (x0, y0), (x1, y1) = spots[a], spots[b]
         n = math.hypot(x1 - x0, y1 - y0)
