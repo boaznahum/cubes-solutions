@@ -21,6 +21,7 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | `src/version.js` | **the version**, x.y, shown at the top (Boaz, issue 98). Every push that changes the app needs a higher one: `python3 tools/app-version-check.py` |
 | `src/notes.js` | what the menu says (`apps/shared/menu.js`): one line for each version, and "about" |
 | `src/colours.js` | the start colour of Advanced, and the guide's words and pictures in other colours |
+| `src/link.js` | a link into the app (#219): `#ready=c06&step=2.3&way=advanced` opens the ready cube c06 at Step 2, its third corner. An id in `cubes.json` never changes; `node test/link.mjs list` shows every address |
 | `src/lasting.js` | the last cube and My cubes on the private Claude page: kept in that page's own store too. On the site it does nothing |
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`) |
@@ -75,6 +76,7 @@ node test/hebrew.mjs                      # every text has its Hebrew
 node test/hand.mjs                        # entered by hand: no false alarm on 500 cubes, every kind of fault is caught and said, also in Hebrew
 NODE_PATH=$(npm root -g) node test/hand.cjs                       # the page "Enter your cube" as a reader uses it: undo, a reload, Back, narrow, on its side, both languages
 NODE_PATH=$(npm root -g) node test/look_hand.cjs OUTDIR           # pictures of it, a sheet for each phone
+node test/link.mjs                        # the links into the app: every id is still there with the same cube, each step opens its page, and so does every link of the guide
 node test/legal.mjs                       # real cubes pass, impossible ones are found
 node build/bank.mjs check                 # the ready cubes need every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
@@ -114,12 +116,12 @@ node test/ways.mjs [TRIES] [SEED]                                  # changes bet
 NODE_PATH=$(npm root -g) node test/ways_look.cjs OUTDIR [he]       # pictures of such a change in the middle of a row of moves
 NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the five ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
-[ONLY='the end'] NODE_PATH=$(npm root -g) node test/auto.cjs [OUTDIR or -] [address]   # Auto, the play mode, and the speed (#211, #212, ../PLAY-MODE.md): every state and button, the break at three speeds, what ends and holds it, a whole solution with one tap, small and sideways screens, Hebrew
+[ONLY='the end'] NODE_PATH=$(npm root -g) node test/auto.cjs [OUTDIR or -] [address]   # Auto, the play mode, and the speed (#211, #212, ../PLAY-MODE.md): every state and button, the break at four speeds, what ends and holds it, a whole solution with one tap, small and sideways screens, Hebrew
 NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR or -] [address]   # fast forward: silent and three times as fast to the start of the next sub-step, and nothing waits on the way; how fast the machine draws doesn't count
 python3 ../../tools/beginner-3x3/app_test/broken.py                    # the app broken on purpose, one address for each fault: 157 and fast.cjs must complain
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
-NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is off: the text rolls, Next at any moment, scrolling back, the three speeds; the voice off and on in the middle
+NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is off: the text rolls, Next at any moment, scrolling back, the four speeds; the voice off and on in the middle
 NODE_PATH=$(npm root -g) node ../../tools/beginner-3x3/app_test/flash_look.cjs DIR OUTDIR   # the outline flashes until its sentence ends, and only the one that is named (DIR: from build/preview.py); a minute
 NODE_PATH=$(npm root -g) node test/picture_lost.cjs               # the phone takes the drawn picture away (page in the background): the cube is still there, the same, also in the middle of a turn (issue 100)
 NODE_PATH=$(npm root -g) node test/pace_look.cjs OUTDIR           # pictures of it on six screens

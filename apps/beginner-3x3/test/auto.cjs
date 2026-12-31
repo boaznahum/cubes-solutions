@@ -48,7 +48,7 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
     ok(!p.errors.length, `no errors ${p.errors}`);
   });
   // the break: 1.5 s and one more for each turn, at the reader's speed
-  for (const [pace, rate, voice] of [['slow', .6, false], ['normal', 1, true], ['fast', 1.7, false], ['fast', 1.7, true]]) job(`the break, ${pace}, voice ${voice ? 'on' : 'off'}`, async ok => {
+  for (const [pace, rate, voice] of [['slow', .6, false], ['normal', 1, true], ['quick', 1.3, false], ['fast', 1.7, false], ['fast', 1.7, true]]) job(`the break, ${pace}, voice ${voice ? 'on' : 'off'}`, async ok => {
     const p = await start({ voice, blind: true, times: { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, outline: 60, outlineNamed: 60, firstWords: 20 } }); await speed(p, pace); await on(p); await toBreak(p); const n = await at(p); await page(p, n + 1);
     const { ms, turns } = await p.evaluate(n => { const k = window.pages.findIndex(([i]) => i === n), from = window.pages[k][1], to = window.pages[k + 1][1], l = window.turns.filter(t => t > from && t < to); return { ms: to - l[l.length - 1], turns: l.length }; }, n), want = Math.min(6000, 1500 + 1000 * turns) / rate;
     ok(ms > want * .9 && ms < want * 1.35 + 300, `page ${n}, ${turns} turn${turns > 1 ? 's' : ''}: ${(ms / 1000).toFixed(1)} s, ${(want / 1000).toFixed(1)} s are right`); ok((await see(p)).auto, 'the speed doesn\'t end Auto');
@@ -56,11 +56,11 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
   // the speed: one button, there with the voice and without it, each tap the next one; the voice, the turns and the pauses follow, also in the middle of a sentence
   for (const he of [false, true]) job(`the speed${he ? ', Hebrew' : ''}`, async ok => {
     const p = await start({ voice: true, he }), b = () => p.evaluate(() => { const e = document.getElementById('speed'), g = document.getElementById('pace'); return [e.dataset.now, e.textContent, e.getAttribute('aria-label'), e.checkVisibility(), !e.disabled, g.getAttribute('aria-label')].join('|'); });
-    const want = now => { const w = he ? { slow: 'לאט', normal: 'רגיל', fast: 'מהר' }[now] : { slow: 'Slow', normal: 'Normal', fast: 'Fast' }[now]; return [now, w, `${he ? 'מהירות' : 'Speed'}: ${w}`, true, true, he ? 'ניגון' : 'Playing'].join('|'); };
-    ok(await b() === want('normal'), `with the voice it is there: ${await b()}`); for (const now of ['fast', 'slow', 'normal']) { await p.click('#speed'); ok(await b() === want(now), `a tap: ${now}`); }
-    await p.click('#sound'); ok(await b() === want('normal'), 'and without the voice'); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(500); ok(await b() === want('fast'), 'kept for the next visit'); await p.click('#sound'); await p.waitForTimeout(200); ok(await b() === want('fast'), 'the same with the voice'); ok(!p.errors.length, `no errors ${p.errors}`);
+    const want = now => { const w = he ? { slow: 'לאט', normal: 'רגיל', quick: 'זריז', fast: 'מהר' }[now] : { slow: 'Slow', normal: 'Normal', quick: 'Quick', fast: 'Fast' }[now]; return [now, w, `${he ? 'מהירות' : 'Speed'}: ${w}`, true, true, he ? 'ניגון' : 'Playing'].join('|'); };
+    ok(await b() === want('normal'), `with the voice it is there: ${await b()}`); for (const now of ['quick', 'fast', 'slow', 'normal']) { await p.click('#speed'); ok(await b() === want(now), `a tap: ${now}`); }
+    await p.click('#sound'); ok(await b() === want('normal'), 'and without the voice'); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(500); ok(await b() === want('quick'), 'kept for the next visit'); await p.click('#sound'); await p.waitForTimeout(200); ok(await b() === want('quick'), 'the same with the voice'); ok(!p.errors.length, `no errors ${p.errors}`);
   });
-  for (const [now, spoken, rate] of [['slow', .75, .6], ['normal', 1, 1], ['fast', 1.25, 1.7]]) job(`the voice, ${now}`, async ok => {
+  for (const [now, spoken, rate] of [['slow', .75, .6], ['normal', 1, 1], ['quick', 1.12, 1.3], ['fast', 1.25, 1.7]]) job(`the voice, ${now}`, async ok => {
     const p = await start({ voice: true }); await p.evaluate(async () => { const { Drawing: { prototype: D } } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), load = HTMLMediaElement.prototype.play, play = D.play; window.said = []; window.took = [];
       HTMLMediaElement.prototype.play = function () { window.media = this; const src = this.src; this.addEventListener('playing', () => window.said.push([src, this.playbackRate, this.preservesPitch]), { once: true }); return load.call(this); };
       D.play = async function (c, m, ...a) { const t = performance.now(), is = await play.call(this, c, m, ...a); if (is && !/2/.test(m[0])) window.took.push(performance.now() - t); return is; }; });
