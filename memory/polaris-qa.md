@@ -1,3 +1,5 @@
+Saved 2026-12-31 07:45 UTC, commit 452f72e37
+
 Saved 2026-12-31 07:44 UTC, commit 452f72e37
 
 # polaris-qa: memory (31 December, about 09:45 Israel)
@@ -15,3 +17,5 @@ Saved 2026-12-31 07:44 UTC, commit 452f72e37
 
 **Page "Cube sessions":** slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf; tools/manager/row.py + db_write.
 **Review tools:** tools/polaris-cube/check_all.sh, review_shots.cjs, picture_sheet.py, live_same.py, speed_look.cjs.
+
+**First after the clear:** app:103: 1.19 ready for my check, commit fce763185 on claude/role-polaris-app. All qa.py parts green but "Auto, its buttons" with voice ('"Go on": it plays on'; app's reading: apps/shared/test/_auto.cjs page() waits 40 s, needs 90; passed to infra). Green does NOT mean push: app goes to main only with or after the guide's new letters and Step 3.
