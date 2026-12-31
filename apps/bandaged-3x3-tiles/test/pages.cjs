@@ -1,5 +1,5 @@
 // The whole frame in a real browser, on five sizes: photos, a square put right, save, My cubes, by hand to the end, a reload, a scramble, Hebrew.   NODE_PATH=$(npm root -g) node test/pages.cjs [OUT folder for pictures]
-const { open, photos } = require('./_page.cjs'), OUT = process.argv[2];
+const { open, photos } = require('./site.cjs'), OUT = process.argv[2];
 (async () => {
   const app = await open(); let bad = 0;
   const only = process.argv[3]; await Promise.all([[390, 664], [375, 553], [360, 640], [320, 568], [667, 375]].filter(([w]) => !only || w === +only).map(async ([w, h]) => {

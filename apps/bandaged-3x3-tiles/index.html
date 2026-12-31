@@ -27,7 +27,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 .home { white-space: nowrap; display: inline-flex; align-items: center; position: relative; } #version { margin-inline-start: 0; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
 #helpBtn { width: 40px; height: 44px; min-height: 48px; margin: -.5rem 0; margin-inline-end: 2px; padding: 0; border: 0; background: none; display: inline-grid; place-items: center; } #helpBtn i { display: grid; place-items: center; box-sizing: border-box; width: 26px; height: 26px; padding-top: 1px; border-radius: 50%; background: #0b8457; color: #fff; font: 700 17px/1 system-ui, sans-serif; }
 /* the logo (#214): at the top left, also in Hebrew; not where "I'm lost" stands: no room on a small phone. Tested by ../shared/test/logo.cjs */
-#logo { flex: none; width: 28px; height: 28px; margin-right: 12px; } .crumb > .home { margin-inline-end: auto; } [dir=rtl] #logo { order: 9; margin-right: 4px; }
+#logo { flex: none; width: 28px; height: 28px; margin-right: 12px; } .crumb > .home { margin-inline-end: auto; } [dir=rtl] #logo { order: 9; margin-right: 4px; } .crumb:has(~ #guide:not([hidden])) > #logo { display: none; }
 #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
 #thumbs > div { border: 3px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); min-width: 0; }
 #thumbs > div > button { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; overflow: hidden; aspect-ratio: 1; position: relative; }

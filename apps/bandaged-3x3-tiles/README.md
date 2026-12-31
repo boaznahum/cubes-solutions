@@ -8,6 +8,7 @@ Under construction (#247 to #249). The common page for all apps: [`../HOW-TO-MAK
 
 | Test | What |
 |---|---|
+| `python3 test/qa.py` | all of these at once, and one test for each issue |
 | `test/same_as_guide.py`, `test/same_solution.py` | the cube, its blocked turns and the solution, against `model.py` |
 | `test/photos.py`, `test/read_squares.mjs`, `test/wrong_photos.mjs` (parts 0 to 3) | real photos, made-up ones, photos that don't fit |
 | `test/mend.mjs`, `test/scramble.mjs`, `test/all_cubes.mjs` | a square put right, scrambles, no two cubes alike |
