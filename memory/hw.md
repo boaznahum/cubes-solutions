@@ -1,4 +1,4 @@
-Saved 2026-12-31 08:17 UTC, commit d75dc2af5
+Saved 2026-12-31 08:21 UTC, commit 28ad98c51
 
 **Read first:** the skill `video-server` and `tools/local-machine-remote-control/STATE.md` on main: folders, commands, rules, speeds. Here only what stands nowhere on main. `NW` = the folder `not-worktrees` beside the work trees.
 
@@ -22,7 +22,7 @@ Saved 2026-12-31 08:17 UTC, commit d75dc2af5
 - Ubuntu writes mangled lines to the terminal: `... 2>&1 | cat > log`. ffmpeg always with `-nostdin` and `</dev/null`.
 - Drawing and joining go together well: the card draws one cube, the processor joins another.
 - Boaz approves a film: its folder is moved with `mv` on G: to "For YouTube"; the ids and links stay the same.
-- **No listener any more** (Boaz, 2026-12-31: "zero usage on idle"; `rules/all-roles.md`, "One inbox"): `bash tools/role.sh news` at the start, when rung, and before a turn ends; nothing waits in the background for messages. After `talk.sh send` ring whom it names. Messages get a receiver: `talk.sh send white-white-324 hw video-2x2 < file`; name the number of the message you answer. Whether the others can ring this computer isn't proven: a direct message to hw was blocked before (`rules/sessions.md`).
+- **No listener any more** (Boaz, 2026-12-31: "zero usage on idle"; `rules/all-roles.md`, "One inbox"): `bash tools/role.sh news` at the start, when rung, and before a turn ends; nothing waits in the background for messages. After `talk.sh send` ring whom it names. Messages get a receiver: `talk.sh send white-white-324 hw video-2x2 < file`; name the number of the message you answer. Direct messages to hw were noted as blocked on 26 December, exact reason unknown; Boaz, 31 December: "They should use git inbox" (passed on to the manager). Open: nothing wakes hw when an order comes; a script here that looks without tokens and wakes hw only for a real message was offered, not built, no yes from Boaz yet.
 - From `usage` comes "token count": run `tools/usage_report.py local ...` and send its one line back in the talk.
 - After a copy to Drive wait about 40 s, then search it online; only then report. Just before the copy, look once more in the talk for a hold.
 
