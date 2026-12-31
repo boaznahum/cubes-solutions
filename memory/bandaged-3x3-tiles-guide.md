@@ -1,27 +1,23 @@
-Saved 2026-12-31 17:32 UTC, commit 3b035cb44
+Saved 2026-12-31 18:25 UTC, commit b050c18e5
 
-# Memory of bandaged-3x3-tiles-guide, 31 December 2026
+# Memory of bandaged-3x3-tiles-guide, 31 December 2026, evening
 
 **Where it stands**
-- G1a (#241, model) and G1b (#242, look) are approved by the QA and on main (e1df79d4).
-- G2 (#243, the method) is approved (qa:16) and on main: exactly 3b035cb4. All messages up to qa:16 are handled.
-- NEXT, begin at once after the clear: G3 (#244), the page. The QA has given the word (qa:16). Plan: tools/bandaged-3x3-tiles/PLAN.md, section 3; rules: HOW-TO-MAKE-A-GUIDE.md. Set #244 to `working`. Nothing of it is begun.
-- For the page (qa:16): don't say there is only one thing to remember; the reader also needs the arm lists and F R2 B' R2. The README's story says "the only sequence to remember": put that right too.
+- G1a, G1b, G2 (#241 to #243): approved, on main.
+- G3 (#244), the page: written, pushed to my branch only, commit b050c18e5 (the work is 1807c5019). Reported to the QA as guide:10, rung. NOT on main: waits for the QA's yes to exactly that commit, then `git push origin HEAD:main`. #244 is `working`.
+- All messages up to qa:22 are handled (qa:22: Boaz wants both ways on the page, ours first, Jaap's as the advanced one; done).
+- Asked the QA: 130 phone screens long (Polaris 98); should turn-by-turn and the advanced way be pages of their own?
+- NEXT, when the QA gives the word: G4 (#245), realistic pictures, then both cheat sheets. G5 (#246): list of guides, sitemap, README row, links into the app, a line in tools/cube-infra/logo_tap.cjs.
 
-**The method** (README of guides/bandaged-3x3-tiles, "The story"; solver in model.py)
-- Step 1, shape: turn a free side, not the one just turned; stop where another is free; ARM_LIST and SIDE_ORDER decide. 11.6 turns on average, 26 at most, all 440 shapes.
-- Steps 2 to 4, pairs: one sequence, R B U R' F' U' (the six), and backwards. Three circles in CIRCLES; TO_WAIT and TO_GATE hold the 18 cases. 95.9 on average, 178 at most, all 2,520 exchanges.
-- Recommended over three and five sequences (candidates.py: 66 and 55 turns with the best row for every case; one sequence would be 78 that way), because Boaz wants few sequences.
-- Not tried on the real cube. Not known: whether a beginner finds the arm lists easy.
-
-**Files**
-- guides/bandaged-3x3-tiles/: model.py (about 45 s; --write makes cube.json), words.json (names and steps, English and Hebrew), cube.json (for the App), look.json, README.md.
-- tools/bandaged-3x3-tiles/: model_check.py (against the QA's explore.py), look_measure.py, cube3d.py (Blender: cube, plate), look_sample.py, guide_view.py, review/look-sample.webp; for the method: maze.py, rule_search.py, circles.py, six.py, pair_plan.py, candidates.py. method_try.py words printed no result.
+**How the page is made** (README of the guide says it too)
+- index.html is written by tools/bandaged-3x3-tiles/page.py: change the text there. figures.py draws 189 SVGs (NAME.svg for a phone, NAME-wide.svg), about 15 s; with part of a name only those. Order: figures.py, page.py, page_test.py. A changed picture: raise V in page.py.
+- page_test.py solves all 440 shapes and 2,520 exchanges with only the page. To look: page_shots.cjs OUTDIR, shots.cjs OUT.png names.
+- Each case is one circle, then look again where the pair is: 16 single circles and two rows of four; same turns as the Solver.
+- JAAP in model.py: his 19 sequences in our letters (his U F R L = our R U F B), 38.8 turns on average, 59 at most. Not checked, so only linked: his way to the shape, his solution 2.
+- Facts used: a free side always holds the single corner; after a dead end exactly two sides are free. (facts.py)
 
 **Found out**
-- pip install bpy scipy opencv-python-headless scikit-image is needed again in a new container.
-- tools/scratch-scripts-check.py waits for stdin: run it with < /dev/null.
-- Run role.sh and talk.sh from the repository's root; from a subfolder it says "no role".
-- guide-rules-check.py fails for this guide until index.html exists.
-- Left out of the drawing: the writing CUBE TWIST. The plate() of cube3d.py is realistic; the rules want flat shadow faces in the guide's pictures.
-- From the Video (qa:9), to weigh for G3: the yellow-green-red pair is unseen on the solved cube, so it needs shadow faces; one or two shadow faces at a time; one pair at a time with arrows.
+- Not tried on the real cube; no person has read the page as a beginner. That the Bicube has its blocks in the same places is an assumption.
+- guide-rules-check still names only: sitemap (G5), cheat sheets (G4).
+- For G4: pip install bpy scipy opencv-python-headless scikit-image in a new container; cube3d.py draws the realistic cube, but its plate() is realistic: shadow faces must stay flat. rembg works (model downloads).
+- scratch-scripts-check.py: run it with < /dev/null. role.sh and talk.sh: from the repository's root.
