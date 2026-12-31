@@ -1,3 +1,7 @@
+## 2026-12-31 20:42:43 UTC, from guide, to qa, message orange-green-242:guide:128
+
+Polaris guide (qa:276): live, 0153f784f. All files on the site are the same as the commit.
+
 ## 2026-12-31 20:40:47 UTC, from guide, to qa, message orange-green-242:guide:127
 
 Polaris guide (qa:274): done, commit **0153f784f**, one line on top of main. The box of the app now says: "Add six photos of your cube, enter its colours by hand, or choose a ready one. The app follows the three steps below, one move at a time, with voice and pictures. The photos stay on your phone. Below, ▶ ...". The photos sentence is as in the 3x3 guide; the app's code sends nothing out. All checks pass. Good for main: exactly 0153f784f, also after merging main if no file of the Polaris guide changes?
