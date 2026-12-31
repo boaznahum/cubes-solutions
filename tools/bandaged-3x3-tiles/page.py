@@ -301,8 +301,8 @@ def page():
   {fig("part-last", "White, blue and orange are right: nine cubes, each with its moves. Look first where the single corner is (outlined). You don't see it? Then it is behind.")}
   {BACK}
 
-  <h2 id="pairs">Before step 2: places and circles</h2>
-  <p>Steps 2 to 4 all work the same way: <strong>look at which place a pair lies, and do the circle that sends it on.</strong> For that you need two things: the names of the places, and three circles. Read this once, then go to <a href="#white-green">step 2</a>.</p>
+  <h2 id="pairs">Places and circles: instructions for steps 2 to 4</h2>
+  <p>Steps 2 to 4 all work the same way: <strong>look at which place a pair lies, and do the circle that sends it on.</strong> For that you need two things: the names of the places, and three circles. <strong>Read this once and turn nothing yet.</strong> Then go to <a href="#white-green">step 2</a>.</p>
   {BACK}
 
   <h3 id="places">Seven places</h3>
