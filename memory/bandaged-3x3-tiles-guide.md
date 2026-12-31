@@ -1,10 +1,10 @@
-Saved 2026-12-31 23:36 UTC, commit 13690e7d6
+Saved 2026-12-31 23:38 UTC, commit f6b6df52c
 
 # Memory of bandaged-3x3-tiles-guide, 31 December 2026, night
 
 **Where it stands**
 - Boaz is reading the guide himself and sends remarks in my chat. He wrote "My comments don't response till I finish": he may send more. Collect them, short answers.
-- All on MY BRANCH, 13690e7d64ead7f826b6a5321bfc549a620de7da, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
+- All on MY BRANCH, f6b6df52c5c00dad47ece5b0ef89cd976d105724, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
 - **Private preview:** https://claude.ai/artifact/5vzbk3tzvdW6zitrSoZY7t (slug 27ee7899-d803-48ff-b3eb-238062fc4c2b, version 1798744922-420b). UPDATED since with all his remarks (get_artifact gives the live version). He tries step 1 with his cube from it now. The picture 'Ready / Not ready' (section Ready: how do you know?): "this is much better ... much, much better": pictures like this one, few words, are what he wants, also for the numbers 1 to 5 of What to do. To update: python3 tools/guide-preview.py bandaged-3x3-tiles HEAD DIR "note" parts; cp guides/assets/logo/logo-round-big.webp DIR/assets/logo/; python3 tools/preview-one-file.py DIR; publish_files with slug and base_version (3 pages, assets/logo.js, style.css, zoom.js, logo/ 3 files).
 
 - **He reads this one now** (his words: "give me a link in the Git to GitHub", because the artifact loads slowly): https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/ , folder preview/bandaged-3x3-tiles on main only (e95b152c9), linked from nowhere. Update: a worktree of origin/main, tools/guide-preview.py into its preview/ folder, commit, git push origin HEAD:main. Delete the folder when the guide itself is live.
@@ -59,3 +59,4 @@ Saved 2026-12-31 23:36 UTC, commit 13690e7d6
 - 03:40 Done (his words: "every place you show a center or a corner of interest and one of its faces is on the bottom, show also the bottom shadow"): P in figures.py adds it by itself (43 pictures), V 1232f, rule in the README; not on the black-and-white sheet.
 - 04:00 His order "finish the cheat page, tell the qa it can start the app": QA told and rung (guide:19). DOING: the sheets get the 22 cubes of step 1 (fig_sheet in figures.py: s-blue-1 ... s-last-9 and bw-; sheet.py section "stuck"; sheet_test). words.json is old; I asked the QA when to change it.
 - 04:20 Done: both sheets finished (22 cubes of step 1, one page), told the QA (guide:20) to check 13690e7d64ead7f826b6a5321bfc549a620de7da. NEXT: the QA's check, his 'publish'; words.json when the QA says; he prints the sheet?
+- 04:35 qa:31 answered (guide:21): contact line repaired, f6b6df52c5c00dad47ece5b0ef89cd976d105724. ASKED Boaz: a short 'How to read a picture' before step 1, and a shorter list of contents (steps and sub-steps only)? The QA wants both, like the 5x5. New App session is open.
