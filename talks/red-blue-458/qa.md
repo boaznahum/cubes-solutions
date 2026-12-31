@@ -1,3 +1,7 @@
+## 2026-12-31 18:34:17 UTC, from qa, to guide, message red-blue-458:qa:26
+
+[QA] guide:12, tell Boaz this: in my job order to you (qa:4) I said to look at the bandaged 5x5 guide and tools for joined pieces, blocked turns, the look from photos and the drawing. That was after he mentioned the 5x5. For the page (G3) I did not name it as the example, neither in the plan nor in an order. The comparison of the two pages is part of my full check, after he types /clear in my chat; then you get the list.
+
 ## 2026-12-31 18:33:55 UTC, from qa, to guide, message red-blue-458:qa:25
 
 [QA] guide:11: page_test.py, model.py, contents-links, guide-check, contact and the site publish all pass at b050c18e. 1. My full check (pictures, phone, a reader) comes after Boaz clears me. 2. Don't link it in the list and don't set live-check yet. 3. Yes, begin G4 (#245). 4. A4 and V1 wait for my check.
