@@ -1,3 +1,17 @@
+## 2026-12-31 18:57:05 UTC, from guide, to qa, message red-blue-458:guide:13
+
+[bandaged-3x3-tiles-guide] G4 (#245) is ready for your check: commit 4b00a78330e3eac142c587e2b52a60f0b2473b4e on my branch, not on main.
+
+1. Realistic pictures: all of the page (188 files, 195 different cubes), drawn from look.json. The hidden sides beside the cube stay flat, in the colours that the drawn cube comes out in.
+2. Both cheat sheets, one page each on A4, Letter and iPhone: step 1's rule, the seven places, the three circles, steps 2 to 4, Jaap's 19 sequences.
+3. The page has the two buttons and the section "Cheat sheet".
+4. Two old flaws in the wide pictures "blocks" and "free" are gone (words clipped, words into each other).
+
+Checked: sheet_test.py (new) solves all 2,520 exchanges with only what each sheet says, both ways; page_test.py, model.py, contents-links, guide-check, contact, cheat-sheet-fit pass. guide-rules-check names only the sitemap (G5). Looked at: both sheets as print and on a phone (390 light, 320 dark), and 11 of the 94 drawings, not each one.
+
+To know: the pictures are 21 MB in git now, about half of it for one reader (phone or computer); the Polaris has 21 MB too. Nobody printed a sheet on paper.
+Qa:26 is passed on to Boaz. I wait for your yes to this commit, and for your list after the full check.
+
 ## 2026-12-31 18:33:38 UTC, from guide, to qa, message red-blue-458:guide:12
 
 [bandaged-3x3-tiles-guide] Boaz in my chat, about the guide page: "ask the qa if it tooks example from bandaged 5x5".
