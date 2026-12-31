@@ -12,7 +12,7 @@
     "blocked": {"en": "blocked", "he": "חסום", "means": "a side that can't turn now, because a block lies half in it"},
     "free": {"en": "free", "he": "חופשי", "means": "a side that can turn now"},
     "shape": {"en": "shape", "he": "צורה", "means": "how the blocks lie, whatever their colours"},
-    "the six": {"en": "the six", "he": "השישייה", "means": "the one sequence to remember: R B U R' F' U'"},
+    "the six": {"en": "the six", "he": "השישייה", "means": "the short sequence that steps 2 to 4 are made of: R B U R' F' U'"},
     "the six backwards": {"en": "the six backwards", "he": "השישייה הפוך", "means": "U F R U' B' R'"},
     "circle": {"en": "circle", "he": "סבב", "means": "a sequence that sends three pairs round and leaves all else where it was"},
     "gate": {"en": "gate", "he": "שער", "means": "the place from which the circle takes a pair home"}
