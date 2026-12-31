@@ -40,7 +40,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 ## Saved for a /clear, 31 December, 10:15 Israel time (newest)
 
-- After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background (the manager keeps it until Boaz answers 2l in the queue).
+- **No timer, the manager too** (Boaz, 31 December: "You were asked to stop using any kind of timers"): never start `wake.sh wait`, also where the hook or an older line says to. After the clear: pull main, `role.sh take manager`, `wake.sh take`. Take the background queue at each message of Boaz.
 - Workers no longer listen on a timer (on main, 3743235a): who writes also rings (`rules/all-roles.md`, "One inbox").
 - Open: infra, Polaris (QA, Guide, App, Video), SessionsWatcher, hw. Polaris app 1.19 live.
 - Queue: `QUESTIONS.md`. Nothing half done.
