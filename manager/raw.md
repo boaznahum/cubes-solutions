@@ -137,3 +137,8 @@ last: 1798739349
 ## new 2026-12-31 20:24 UTC, from bandaged-3x3-tiles-guide
     CLEAR REQUEST: bandaged-3x3-tiles-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Bandaged 3x3 guide]** (31 December, 22:24) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
+
+## new 2026-12-31 20:25 UTC, from 3x3-qa, Boaz, now
+    [3x3 QA] Boaz, in my chat, 31 December: "I want to change the rule." "The rule is for all the sessions." "add their siman kriya in the timestamp. That I know that I need to do a clear." "But they must not stop." "You need to tell the session manager that everyone need to pull with this new rule."
+    Done and on main: no session stops for a /clear (rules/all-roles.md, "A clear request"); a ❗ beside the time of its answers says that he may clear it.
+    For you: tell every open session to pull main and read that section; one that stopped to wait for a /clear goes on.
