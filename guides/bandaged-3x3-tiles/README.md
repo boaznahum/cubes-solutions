@@ -1,9 +1,11 @@
-# Bandaged 3x3 2x1 Tiles: the guide
+# Bicube (Meffert's Bandaged Cube): the guide
+
+The folder keeps its old name, bandaged-3x3-tiles; the title is the puzzle's own name since 31 December 2026 (Boaz: "there is a name for this cube ... fix the name"): Bicube on Jaap's page, Meffert's Bandaged Cube on Multiwingspan.
 
 Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x3-tiles/PLAN.md`](../../tools/bandaged-3x3-tiles/PLAN.md).
 
 - **The puzzle:** a 3x3 on which 20 long tiles join the 26 pieces into 13 blocks, read from Boaz's photos (`tools/bandaged-3x3-tiles/photos/`): 7 pairs (corner + edge), 4 arms (centre + edge), the fixed block (red centre, yellow centre, the edge between them), the single corner white-blue-orange.
-- **The hold:** white on top, blue in front, orange on the right. Red and yellow never turn. The cube is never turned as a whole.
+- **The hold:** white on top, blue in front, orange on the right. Red and yellow never turn. After step 1 the whole cube is turned once: orange on top, white in front, blue on the right, green on the left (`HAND` in `model.py`, `hold="orange"` in `figures.py`).
 - **An arm turns round its centre and points at one of the sides next to it; that side can't turn.** So white, blue, orange and green can only turn when no arm points at them and no pair lies across their edge.
 - 440 shapes x 2,520 exchanges of the pairs = 1,108,800 positions.
 
@@ -21,9 +23,9 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 **After a change:** `real3d_guide.py --store FOLDER` in `tools/bandaged-3x3-tiles/` (195 cubes, about half an hour the first time, in the background; with the same `--store` seconds after a change of arrows or words), then `page.py`, `sheet.py`, `sheet_test.py` (solves all 2,520 exchanges with only the sheets) and `page_test.py`: it solves all 440 shapes and all 2,520 exchanges with nothing but what `index.html` says, also the advanced way. A changed picture: raise `V` in `page.py`. To look: `page_shots.cjs`, `shots.cjs`, `part_shot.cjs`.
 
-**Every step has the same order** (Boaz, 31 December: "the document need to be methodical"): starts from, goal, matters, what to do, then the cases or the example. What steps 2 to 4 share (places, the six, circles, turn by turn) is a chapter before step 2. The example of step 1 has five short rounds (`START` in `figures.py`).
+**Every step has the same order** (Boaz, 31 December: "the document need to be methodical"): starts from, goal, matters, what to do, then the cases or the example. What steps 2 and 3 share (the new hold, places, the loop) is a chapter before step 2. The example of step 1 has five short rounds (`START` in `figures.py`).
 
-**Names** (Boaz, 31 December: "The names of the parts are not so clear", "What is a pair is not clear"): the chapter "The parts and their names" shows what a pair is, then every pair and arm alone, on its own cube. A pair has colours, a place has a number: "place 2 (white-green-orange)".
+**Names** (Boaz, 31 December: "The names of the parts are not so clear", "What is a pair is not clear"): the chapter "The parts and their names" shows what a pair is, then every pair and arm alone, on its own cube. A pair has colours, a place has only a number, 1 to 4 in the bottom layer in the order of the steps, 5 to 7 in the top layer; colours in brackets behind a place read as the pair that lies there.
 
 **Step 1 is told for the hands** (Boaz: "I have no idea to apply it in my cube no method there"): find the single corner, try only the sides that meet there, turn a quarter, try again. Every free side has the single corner in it, in all 440 shapes (`page_test.py`). Its goal is "the pattern is right": where the long and the small tiles lie, without colours; only one of the 440 shapes has the solved cube's pattern. The three visible sides are enough: only three small tiles there, all of the single corner, and the arms white left, blue down, orange to the back (true for no other of the 440 shapes; `page_test.py` stops by this test).
 
@@ -33,13 +35,22 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 **Before it, the loop without lists** (Boaz: "There must be a simpler way to describe it", then "Yes"): push the sides at the single corner; turn the one that moves a quarter (blue, green, white clockwise, orange anticlockwise); push the others: nothing moves, the same side again; a side moves, that one. Two: blue, green, white, orange. Stop when ready. A full circle needs no words: the side is back, so the one from before moves again. Words this short on purpose (Boaz: "we must find a simple English for it"). 58 quarter turns on average, 111 at most, from all 440 shapes (`page_test.py`, `first_stop.py`). **The rule with the arm lists below, and `ARM_LIST`, are the older way (12 turns, but each round tests three places): the app still has it.** `one_list.py`: the same with one list.
 
-**The page leads by places, not by whole cases:** each case is one circle, then the reader looks again where the pair is. That is the same as `TO_WAIT` and `TO_GATE`, cut in single circles, so the 18 cases are 16 single circles and two rows of four.
-
 **The advanced way** (Boaz, 31 December: both on the page) is solution 1 of [Jaap Scherphuis](https://www.jaapsch.net/puzzles/bandage.htm), phases 2 to 6, in our letters: his U F R L are our R U F B. `JAAP` in `model.py`: 19 sequences, 38.8 turns on average, 59 at most. Not on the page, because not checked: his own way to the shape (phase 1) and his solution 2; the page links to them.
 
 **Assumed on the page:** the Bicube has its blocks where Boaz's cube has them (the counts and Jaap's sequences fit; no Bicube was compared). Not tried on the real cube.
 
-## The story (#243, 31 December 2026; our own method, found with the model)
+## The layer method: steps 2 and 3 of the page (since 31 December 2026, evening)
+
+Boaz tried our own steps 2 to 4 on his cube ("four very long algorithms to do a simple move" for one case), asked for a pattern, and sent [Multiwingspan: Bandaged Cube](http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged): "It's much, much simpler. Can you use it?" The site's certificate is broken, so the page itself was never opened from here: its sequences come from search results, and each is checked (`LAYER`, `CHECKS`, `check_layer` in `model.py`). Bottom layer first, the four pairs with red, then the top layer, like a 3x3.
+
+| | To remember | Turns on average, most |
+|---|---|---|
+| Layer method | loop 7, home at the back 7 (ours; theirs has 13), home in front 7 (the loop with the next letters), top circle 9, last of the bottom layer 10 | 74.8, 144 |
+| Ours before (below) | the six, the ending, which circle from where | 95.9, 178 |
+
+`tools/bandaged-3x3-tiles/other_holds.py` finds the hold of another page's sequences, `layer_method.py` plays the method.
+
+## The method before it (#243, our own; steps 2 to 4 are no longer on the page, the app and the video may still have them)
 
 A place has the name of the pair that belongs there. "The six" = `R B U R' F' U'`, backwards `U F R U' B' R'`: nearly everything in steps 2 to 4 is made of it. To remember besides: the arm lists of step 1, and the ending `F R2 B' R2`.
 

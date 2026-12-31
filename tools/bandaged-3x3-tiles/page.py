@@ -57,7 +57,7 @@ def moves():
 
 def new_turns():
     way = {"": "a quarter turn clockwise, as seen from the left", "'": "a quarter turn anticlockwise", "2": "a half turn"}
-    return "\n  ".join(fig("m-" + ("L" + s).replace("'", "-back"), f"{code('L' + s)}: the green side, {way[s]}.") + ("\n  " + BACK if s != "'" else "") for s in ("", "'", "2"))
+    return "\n  ".join(fig("m-" + ("L" + s).replace("'", "-back"), f"{code('L' + s)}: the green side, {way[s]}.") + "\n  " + BACK for s in ("", "'", "2"))
 
 
 def turn_by_turn():
