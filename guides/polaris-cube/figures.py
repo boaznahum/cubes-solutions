@@ -26,9 +26,7 @@ STYLE = """<style>
 .side{fill:#ecebe6}.go{fill:#c2255c}.dim{fill:#77766f}
 .way{fill:#8f35e6}.wayl{stroke:#8f35e6;fill:none}.edge{fill:#fff;stroke:#fff}.edgel{stroke:#fff;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media screen and (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
-.side{fill:#3a3a36}.go{fill:#ff8fb1}.dim{fill:#a9a8a0}}
-</style>"""
+</style>"""                       # no dark colours here: in dark mode the page puts every picture on a light card
 
 
 BW_STYLE = """<style>
@@ -1013,7 +1011,7 @@ def step1_case_pictures():
     save(now(s, None, HIDDEN["big"], only=("corners",)), "s1-already.webp")
     chain = step1_chain()
     at = [("DLF", "2"), ("DRF", "3"), ("DLB", "1")]
-    save(now(chain[4][0], "y", HIDDEN["big"], numbers=at, only=tuple(c for c, _ in at)), "s1-down.webp", "next: y")
+    save(now(chain[4][0], "y", faces_for(at, "y"), numbers=at, only=tuple(c for c, _ in at)), "s1-down.webp", "next: y")
     at = [("DLF", "1"), ("DRF", "2")]
     save(now(run("drf'", chain[2][0]), None, ("right", "bottom"), numbers=at, only=tuple(c for c, _ in at)), "s1-twisted.webp")
 
@@ -1022,6 +1020,14 @@ def corner_sides(place):
     """The sides that a corner place touches: "DRF" -> {"D", "R", "F"}."""
     from model import FACE, corner, faces_of
     return {FACE[f] for f in faces_of(corner(place))}
+
+
+def faces_for(at, m, behind=False):
+    """The hidden faces of a picture of Step 1's examples: a corner at the bottom is on the bottom face, that is enough for one that is
+    done. The back only for a corner at the top back right, or when the corner `behind` is what the picture is about. The right one not
+    beside the ring of R. The fewer faces, the larger the puzzle on a phone."""
+    places = [c for c, _ in at]
+    return [f for f, yes in (("back", behind or "URB" in places), ("right", "DRF" in places and (m or "y")[0] == "y"), ("bottom", True)) if yes]
 
 
 def step1_example_pictures():
@@ -1035,8 +1041,7 @@ def step1_example_pictures():
     known = (1, 2, 2, 3, 3, 4, 4)                                       # the corners that count so far: a new one after each y
     for name, i, s, m, n in [("ex", i, *x, known[i]) for i, x in enumerate(step1_chain())] + [("hid", i, *x, 2) for i, x in enumerate(step1_hidden())]:
         at = sorted(((cname(c), number[piece_at(s, c)]) for c in CORNERS if piece_at(s, c) in number), key=lambda q: q[1])[:n]
-        shown = [f for f, v in (("back", "B"), ("right", "R"), ("bottom", "D")) if any(v in corner_sides(c) for c, _ in at)]
-        im = now(s, m, shown, numbers=at, only=tuple(c for c, _ in at))
+        im = now(s, m, faces_for(at, m, name == "hid" and i == 0), numbers=at, only=tuple(c for c, _ in at))
         im = im.crop(im.getchannel("A").getbbox())
         titled(im, f"next: {m}" if m else "done", 88).save(os.path.join(OUT, f"s1-{name}-{i + 1}.webp"), quality=88)
         print("wrote", f"s1-{name}-{i + 1}.webp", im.size, at)

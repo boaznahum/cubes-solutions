@@ -1,16 +1,16 @@
 # Polaris Cube
 
-**New session? Read [`HANDOFF.md`](HANDOFF.md) after this file: where the work stopped on 2026-12-06 and what to do next.**
+**New session? Read "Since 30 December 2026" below: that is how the guide is now.** Everything from "Where we are (2026-12-04)" on, and [`HANDOFF.md`](HANDOFF.md) (6 December), is history: who found what, and why. Its names, cases and next steps are the old ones.
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
 A Skewb mod with 4-pointed star centres and corners that also turn on their own. Sold as the MoYu Polaris Cube or MeiLong Polaris (Boaz's came from AliExpress as "MY Polaris"). Some listings call it a 3x3; it isn't one.
 
-**New session? Read "Where we are" first.** It is the working state as of 2026-12-04.
-
 ## Since 30 December 2026: the letters, view D, and one rule for the stars (#217)
 
 The page and the cheat sheets write every move with a letter: `R L B F` turn round the corners Right (`URF`), Left (`ULF`), Back (`ULB`) and Front (`DLF`); `r f` twist Right and Front; `y` and `y2` turn the whole puzzle (front to the left; half way round). `play()` in `model.py` runs such a sequence. One run of the stars is `R' L R L' y2`, twice. **The rule of Step 2** (`star_holds()`, `check_star_rule()`): the wrong star at the back, its home on top, a wrong star in front if there is one; at most 4 runs on all 360 arrangements. It took the place of the cases table (point 11 below) and of the words "Right down, Left up" that the older notes below use.
+
+**Links into the app (#220):** under a picture, `<span class="inapp">`, to a move (`#learn=moves&step=R`) or a ready cube at a step (`#ready=p16&step=3.1`). "This puzzle": exactly the picture's (`tools/polaris-cube/app_examples.py`); "another": a different puzzle with the same case. No link: corner 2 at the bottom back left (the app always begins with two corners side by side, so it never meets it). New or changed example: run `tools/polaris-cube/app_links.cjs`.
 
 **Since 31 December 2026 (#227), Boaz's words:** "Because we use f let's maintain also F, and replace T with B" (so `B` is now the top back LEFT corner, `l` and `d` are gone, and `F` is on the page though the solve never uses it: "we show all per case corners name even if only the small letter is used"); "3 target 2 source", "rotate only 5": every leaf goes from Right to Front with `B' r B`, only the half round Back turns. Two leaves swapped at Front: one goes to Right first, with the same three moves. A corner with its three leaves one place round waits for the very end: `B' r B r B' r B`, or with `r'`. `step3()` in `model.py` solves whole puzzles with these rules. Step 3 has its own view, `VIEW3` in `figures.py`: 10 degrees from the left in place of 25 ("Yes agree, but remember also the previous view"); the hidden faces keep their look. What a step has finished keeps its colours in the later steps (#228). The introduction has the app's order, the moves are part of "The pieces and how they move" ("combine them", #235). The older notes below still tell of the elevator with other corners, the short elevator and the far corner: all gone from the page.
 
@@ -24,7 +24,7 @@ The page and the cheat sheets write every move with a letter: `R L B F` turn rou
 
 **To read the whole page as on a phone:** `python3 tools/polaris-cube/phone_page.py OUTDIR`.
 
-## Where we are (2026-12-04)
+## Where we are (2026-12-04): history, not the state now
 
 Boaz's solving order: corners (he can do them), then **stars** (on the page), then **leaves** (the current work, see "Leaves (Step 3)" below).
 

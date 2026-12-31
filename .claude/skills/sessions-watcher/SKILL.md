@@ -21,7 +21,7 @@ Boaz, 2026-12-28: a session of its own that every half hour looks who is due, as
 
 ## Start the tree, or a sub-tree (Boaz, 2026-12-28: "the same, graphic")
 
-`python3 tools/sessions-watcher/tree.py up CUBE` (or `all`), then send the manager Boaz's words. **The whole tree stands in every message of yours to Boaz** until all are "role ready": the script draws it, in a code block, and `tree.py wait` in the background (timeout 7200000) ends only when it changes. States: `not opened` · `starting` · `role ready` (it has taken its role) · `REFUSED: what`. Only `role ready` comes by itself; the others by message: `tree.py note ROLE TEXT`.
+`python3 tools/sessions-watcher/tree.py up CUBE` (or `all`), then send the manager Boaz's words. One session named ("start the 3x3 app"): only it and its QA, `tree.py up 3x3 app` (Boaz, 2026-12-31). **The whole tree stands in every message of yours to Boaz** until all are "role ready": the script draws it, in a code block, and `tree.py wait` in the background (timeout 7200000) ends only when it changes. States: `not opened` · `starting` · `role ready` (it has taken its role) · `REFUSED: what`. Only `role ready` comes by itself; the others by message: `tree.py note ROLE TEXT`.
 
 ## Shut down the tree, or a sub-tree (Boaz, 2026-12-28)
 

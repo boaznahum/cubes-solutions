@@ -8,7 +8,7 @@
 #     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
 #     bash tools/role.sh silent                       # working sessions with a message that they haven't read: ring them
 #     bash tools/role.sh clear-ask ID ...             # ask sessions to get ready for Boaz's /clear (the SessionsWatcher)
-#     bash tools/role.sh clear-ready < memory.md      # I am ready: saved, and the manager tells Boaz to type /clear
+#     bash tools/role.sh clear-ready < memory.md      # saved, the manager tells Boaz he may type /clear; I go on working
 #     bash tools/role.sh clear-check ID               # for the manager, when Boaz says "done": cleared after its request?
 #     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
@@ -116,7 +116,6 @@ show() {    # ID: all that a session of this role must know
   esac
   echo "- Read these rules, and no others unless your work needs them: $read."
   local e=medium; case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
-  [[ $1 != bandaged-3x3-tiles-* ]] || m=Sonnet      # temporary (Boaz, 2026-12-31)
   if [ "$job" = auditor ]; then echo "- Your model and effort are what Boaz chose for this start: change nothing."
   else echo "- FIRST check your model and effort (get_session): $m, $e. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."; fi
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
@@ -148,8 +147,8 @@ full() {    # the context passed 60% or 75%: this session asks itself for a clea
   local used was=0 at; used=$(context); used=${used:-0}; [ ! -f "$gitdir/full-told" ] || was=$(cat "$gitdir/full-told")
   [ "$used" -ge 240000 ] || { rm -f "$gitdir/full-told"; return 0; }
   [ "$used" -ge 300000 ] && at=300000 || at=240000; [ "$was" -lt "$at" ] || return 0; echo "$at" > "$gitdir/full-told"
-  [ $at = 300000 ] && at="now, also in the middle of a task: note where you are" || at="at your next natural break (the task done, all committed)"
-  echo "Your context holds $used tokens. Get ready for a clear (rules/all-roles.md, \"A clear request\"): $at, commit, then bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear."
+  [ $at = 300000 ] && at="now, also in the middle of a task, noting where you are" || at="at your next natural break (the task done, all committed)"
+  echo "Your context holds $used tokens. Get ready for a clear (rules/all-roles.md, \"A clear request\"): $at, commit, then bash tools/role.sh clear-ready < memory.md. Don't stop: go on working, and after each later task bash tools/role.sh save < memory.md. Boaz types /clear when he likes."
 }
 
 get 2>/dev/null
@@ -162,7 +161,7 @@ silent)      # an idle session does no step, and that is right; one with an unre
   done; exit 0 ;;
 step)       # by the hook before each message (pull-main.sh): the last step and the context, and is a clear due? No tokens, no timer
   id=$(mine) && [ -n "$id" ] && load "$id" || exit 0
-  case $id in manager|hw) ;; *) full ;; esac
+  [ "$id" = hw ] || full
   (stamp "$id"; load "$id"; beat "$id") > /dev/null 2>&1 < /dev/null & exit 0 ;;
 beat) id=$(mine) && [ -n "$id" ] && load "$id" && beat "$id"; exit 0 ;;   # the manager has no listener: wake.sh take calls it
 clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz types /clear
@@ -173,7 +172,7 @@ clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz
     used=$(git show "$ref:runs/$i.md" 2>/dev/null | sed -n 's/^context: //p'); when="finish or note the step you are in"
     [ "${used:-0}" -lt 240000 ] || when="at your next natural break (the task done, all committed)"
     [ "${used:-0}" -lt 300000 ] || when="now, also in the middle of a task: note where you are"
-    asked() { echo "Clear request for $i (rules/all-roles.md, \"A clear request\"): $when, commit, then run bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear."; }
+    asked() { echo "Clear request for $i (rules/all-roles.md, \"A clear request\"): $when, commit, then run bash tools/role.sh clear-ready < memory.md and go on working. Boaz types /clear when he likes."; }
     if [ "$i" = manager ]; then asked | bash "$here/manager/wake.sh" add sessions-watcher --now
     else asked | bash "$here/talk.sh" send "${t%%:*}" watcher "${t##*:}"; fi && clear_mark "$i" asked
   done ;;
@@ -181,7 +180,7 @@ clear-ready)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role"; exit 1; }
   keep "$id"; load "$id"; clear_mark "$id" ready
   printf 'CLEAR REQUEST: %s is ready. Add this line under "Clear requests" in QUESTIONS.md:\n- **[Clear %s]** (%s) Ready. Open https://claude.ai/code/session_%s and type /clear.\n' "$id" "$(field title)" "$(TZ=Asia/Jerusalem date '+%d %B, %H:%M')" "$(field session)" |
-    bash "$here/manager/wake.sh" add "$id" && echo "Saved; the manager reads it at its next wake. Begin nothing new: Boaz types /clear here." ;;
+    bash "$here/manager/wake.sh" add "$id" && echo "Saved; the manager reads it at its next wake. Go on working; after each task: bash tools/role.sh save < memory.md. Boaz types /clear here when he likes." ;;
 clear-check)    # Boaz said "done": was it cleared after its request? (Boaz, 2026-12-29)
   i=$(norm "$2"); c=$(git show "$ref:clear/$i.md" 2>/dev/null)
   state=$(sed -n 's/^state: //p' <<< "$c"); at=$(sed -n 's/^at: //p' <<< "$c"); req=$(sed -n 's/^ready: //p' <<< "$c")

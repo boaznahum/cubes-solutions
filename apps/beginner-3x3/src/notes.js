@@ -1,5 +1,7 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.38', 'Photos: a shiny cube is read too', 'מזהה גם קובייה מבריקה'],
+  ['1.37', 'New: "?", how to use the app', 'חדש: "?", איך משתמשים'],
   ['1.36', '"Back" at the top, by "Home"', '"חזרה" למעלה, ליד "דף הבית"'],
   ['1.35', 'Home; pauses when you leave', 'דף הבית; עוצר כשיוצאים'],
   ['1.34', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
@@ -39,6 +41,7 @@ export const NOTES = [      // [version, English, Hebrew]
   ['1.0', 'From photos to a solved cube', 'מתמונות עד קובייה פתורה'],
 ];
 export const ABOUT = {
+  help: true,      // the "?" beside the menu (#226); lines for this app alone: ../../shared/help.js
   guide: '../../guides/beginner-3x3/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/beginner-3x3',
   does: { en: 'Photograph your 3x3, and the app guides you to a solved cube, move by move, with voice and pictures.', he: 'מצלמים את הקובייה, והאפליקציה מובילה אתכם מהלך אחר מהלך עד קובייה פתורה, עם קול ותמונות.' },
 };
