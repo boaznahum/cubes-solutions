@@ -4,8 +4,7 @@ export const page = { lang: 'en' };
 const MOVE = { 'Right down': 'ימין למטה', 'Right up': 'ימין למעלה', 'Left down': 'שמאל למטה', 'Left up': 'שמאל למעלה' };
 const UI = {
   'Polaris Cube': 'פולאריס קיוב', 'Under construction': 'בבנייה', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'Home': 'דף הבית', 'Back': 'חזרה',
-  'The app shows you each move.': 'האפליקציה מראה לכם כל מהלך.',
-  'Free, nothing to install, no sign-up. This is a plain web page on GitHub, and everyone can read': 'בחינם, בלי התקנה ובלי הרשמה. זה דף אינטרנט פשוט ב-GitHub, וכל אחד יכול לקרוא', 'its code': 'את הקוד שלו',
+  'its code': 'את הקוד שלו',
   'Scramble': 'ערבוב', 'Ready one': 'קובייה מוכנה', 'Turn it': 'לשחק', 'Scramble a cube': 'לערבב קובייה', 'Choose a ready cube': 'לבחור קובייה מוכנה', 'Turn a live cube': 'לסובב קובייה חיה', 'My cubes': 'הקוביות שלי',
   'Tap a cube to go on with it. The last five stay here, and all those with a name.': 'לחצו על קובייה כדי להמשיך איתה. חמש האחרונות נשמרות כאן, וגם כל אלה שיש להן שם.',
   'No cubes yet. A cube that you start is kept here, and you can give it a name.': 'אין עדיין קוביות. קובייה שמתחילים לפתור נשמרת כאן, ואפשר לתת לה שם.',
@@ -33,6 +32,12 @@ const UI = {
   'Half the puzzle moves, the rest stays': 'חצי מהפאזל זז, השאר נשאר', 'One corner moves, the rest stays': 'פינה אחת זזה, השאר נשאר', 'Turn anticlockwise': 'לסובב נגד כיוון השעון', 'Turn clockwise': 'לסובב עם כיוון השעון', 'Twist anticlockwise': 'לפתל נגד כיוון השעון', 'Twist clockwise': 'לפתל עם כיוון השעון',
   // the lessons
   'The puzzle and its moves': 'הפאזל והמהלכים שלו', 'Skip intro': 'דלגו', 'The gaps of a star': 'הרווחים של כוכב', 'See it on a solved cube': 'לראות על קובייה פתורה', 'If you lose your place': 'אם איבדתם את המקום', 'Solved cube': 'קובייה פתורה', 'Lost your place?': 'איבדתם מקום?', 'Check your puzzle': 'בדקו את הפאזל', 'The pieces': 'החלקים', 'The turning position': 'מצב הסיבוב', 'A turn': 'סיבוב', 'What turns, what stays': 'מה מסתובב, מה נשאר', 'A twist': 'פיתול', 'Three steps': 'שלושה שלבים', 'Three stars moved': 'שלושה כוכבים זזו', 'Put the stars back': 'להחזיר את הכוכבים', 'The stars are home': 'הכוכבים בבית', 'After the four moves': 'אחרי ארבעת המהלכים', 
+  // the photos (#236)
+  'Take six photos, one of each side, in any order and any way round. Then the app shows you each move.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך האפליקציה מראה לכם כל מהלך.', "The cube has its cube shape. Hold the phone straight above each side, and don't turn anything between the photos.": 'הפאזל בצורת קובייה. החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו כלום בין התמונות.',
+  'Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read': 'בחינם, בלי התקנה ובלי הרשמה. התמונות נשארות בטלפון שלכם. זה דף אינטרנט פשוט ב-GitHub, וכל אחד יכול לקרוא',
+  'Camera': 'מצלמה', 'Gallery': 'גלריה', 'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'Waiting for your photos…': 'מחכים לתמונות שלכם…', 'Analyzing your cube…': 'בודקים את הקובייה שלכם…', 'The cube from your photos': 'הקובייה מהתמונות',
+  'Put the four dots on the corners of the side': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'להסיר את התמונה', 'Tap: show the corners': 'לחצו: סמנו את הפינות', 'Take it again': 'צלמו שוב', 'Found': 'נמצאה', 'The same side?': 'אותה פאה?',
+  'There are more than six photos. Remove the extra ones with the trash icon.': 'יש יותר משש תמונות. הסירו את המיותרות עם סמל הפח.', 'The pieces with a pink frame were hard to read. Compare them well.': 'היה קשה לקרוא את החלקים עם המסגרת הוורודה. השוו אותם היטב.', 'Which one is your cube?': 'איזו מהן הקובייה שלכם?',
   // the cube by hand
   'By hand': 'ידנית', 'Enter your cube by hand': 'להזין את הקובייה ידנית', 'The cube you entered': 'הקובייה שהזנתם', 'Is this your cube?': 'זאת הקובייה שלכם?', 'As you hold it now: the front, the top and the left.': 'כמו שאתם מחזיקים אותה עכשיו: מקדימה, מלמעלה ומשמאל.', 'The other three sides: upside down, the left side in front.': 'שלוש הפאות האחרות: הפוכה, והפאה השמאלית מקדימה.', 'Your cube, from the front, the top and the left': 'הקובייה שלכם, מקדימה, מלמעלה ומשמאל', 'Your cube upside down, the left side in front': 'הקובייה שלכם הפוכה, הפאה השמאלית מקדימה', 'No, change it': 'לא, לתקן', 'No, another one': 'לא, אחרת', 'Yes, start': 'כן, להתחיל', 'white': 'לבן', 'yellow': 'צהוב', 'orange': 'כתום', 'red': 'אדום', 'green': 'ירוק', 'blue': 'כחול',
   'Hold your cube any way you like. This is the side in front.': 'החזיקו את הקובייה איך שנוח לכם. זאת הפאה הקדמית.', 'Turn the whole cube to the left: the side on the right comes to the front.': 'סובבו את כל הקובייה שמאלה: הפאה הימנית עוברת קדימה.', 'Tilt the whole cube towards you: the top comes to the front.': 'הטו את כל הקובייה אליכם: הפאה העליונה עוברת קדימה.', 'Tilt it towards you twice more: the back comes to the front.': 'הטו אותה אליכם עוד פעמיים: הפאה האחורית עוברת קדימה.',
@@ -44,7 +49,13 @@ const UI = {
 const moves = n => (+n === 1 ? 'מהלך אחד' : `${n} מהלכים`), AFTER = { 'the turn to the left': 'הסיבוב שמאלה', 'the whole puzzle was turned': 'שסובבתם את כל הפאזל', 'every corner was twisted half a click': 'שפיתלתם כל פינה חצי נקישה', 'every corner was twisted back half a click': 'שפיתלתם כל פינה חצי נקישה חזרה' };
 const both = t => t.toLowerCase().split('-').map(c => M[c]).join('-');
 const SWAPPED = { 'Two stars are swapped.': 'שני כוכבים התחלפו.', 'Two of these corners are swapped.': 'שתיים מהפינות האלה התחלפו.', 'Two of these leaves are swapped.': 'שניים מהעלים האלה התחלפו.' };
+const ltr = t => `\u2066${t}\u2069`, numbered = l => (/and/.test(l) ? `תמונות ${l.replace(' and ', ' ו-')}` : `תמונה ${l}`);
 const LIKE = [
+  [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'חסרה עוד תמונה אחת.' : `חסרות עוד ${n} תמונות.`)], [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`], [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Remove photo (\d+)$/, (_, n) => `להסיר את תמונה ${n}`], [/^Cube (\d+)$/, (_, n) => `קובייה ${n}`],
+  [/^Tap photos? ([\d, and]+) and show me the corners\.$/, (_, l) => `לחצו על ${numbered(l)} וסמנו את הפינות.`], [/^(.*): this browser can't open the photo\. Use a JPG or PNG\.$/, (_, name) => `${ltr(name)}: הדפדפן לא יכול לפתוח את התמונה. השתמשו ב-JPG או PNG.`],
+  [/^Photos ([\d, and]+) show the same side\. .*$/, (_, l) => `${numbered(l)} מראות את אותה פאה. הסירו אחת מהן, והוסיפו את הפאה שחסרה.`],
+  [/^The six photos don't fit together\.(?: Photos? ([\d, and]+) fits? least.*?again\.)? Look.*$/, (_, l) => `שש התמונות לא מתאימות זו לזו.${l ? ` ${numbered(l)} ${/and/.test(l) ? 'מתאימות הכי פחות: הסירו אותן וצלמו אותן שוב' : 'מתאימה הכי פחות: הסירו אותה וצלמו אותה שוב'}.` : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם כלום בין התמונות.`],
+  [/^Hold it so that the side in photo (\d+) is in front, the same way up\. (.*)$/, (_, n, more) => `החזיקו אותה כך שהפאה שבתמונה ${n} מקדימה, באותו כיוון. ${/^You/.test(more) ? 'רואים את הפאה הקדמית, העליונה והשמאלית.' : 'איזו מהן שלכם?'}`], [/^the side in photo (\d+) in front, the same way up$/, (_, n) => `הפאה שבתמונה ${n} מקדימה, באותו כיוון`],
   [/^(\w+) is there (\d+) times\. Each colour is there 13 times\.$/, (_, c, n) => `הצבע ${both(c)} מופיע ${n} פעמים. כל צבע מופיע 13 פעמים.`], [/^No (leaf|corner) has (\w+) twice\.$/, (_, k, c) => `אין ${k === 'leaf' ? 'עלה' : 'פינה'} עם ${M[c]} פעמיים.`], [/^(\w+) and (\w+) are never on the same (leaf|corner)\.$/, (_, a, b, k) => `${both(a)} ו${both(b)} אף פעם לא על ${k === 'leaf' ? 'אותו עלה' : 'אותה פינה'}.`],
   [/^The ([\w-]+) corner: two of its colours are swapped\.$/, (_, c) => `הפינה ${both(c)}: שניים מהצבעים שלה התחלפו.`], [/^The ([\w-]+) leaf: its two colours are swapped\.$/, (_, c) => `העלה ${both(c)}: שני הצבעים שלו התחלפו.`],
   [/^There are two (\w+) stars\.$/, (_, c) => `יש שני כוכבים בצבע ${M[c]}.`], [/^The same ([\w-]+) (leaf|corner) is there twice\.$/, (_, c, k) => (k === 'leaf' ? `העלה ${both(c)} מופיע פעמיים.` : `הפינה ${both(c)} מופיעה פעמיים.`)], [/^The ([\w-]+) corner can't be here\. Is it swapped with another one\?$/, (_, c) => `הפינה ${both(c)} לא יכולה להיות כאן. אולי היא התחלפה עם אחרת?`],
@@ -77,4 +88,10 @@ export function turnPage(lang, doc = document) {
 export const FIELD = {
   en: { first: 'Tap a colour, then its fields.', more: n => (n === 1 ? '1 field to go.' : `${n} fields to go.`), good: 'All fields are there, and they fit.', square: (n, c) => `Field ${n}: ${c}` },
   he: { first: 'לחצו על צבע, ואחר כך על השדות שלו.', more: n => (n === 1 ? 'נשאר שדה אחד.' : `נשארו ${n} שדות.`), good: 'כל השדות מלאים, והכול מתאים.', empty: 'ריק', square: (n, c) => `שדה ${n}: ${c}`, small: (n, k, all) => `פאה ${n}: ${k} מתוך ${all} מלאים` },
+};
+
+/** The page "None of these" in the words of the Polaris: apps/shared/none.js says "layer" and "sticker". */
+export const NONE = {
+  en: { say: hold => [['Hold it as in the pictures', ` and look once more: ${hold}.`], ['Was anything turned', ' between the photos, or after them? Take all six again.'], ['Still none?', " Then a piece is in a wrong place. The cube can't be solved until that is put right."]] },
+  he: { say: hold => [['החזיקו אותה כמו בתמונות שעל המסך', ` והסתכלו שוב: ${hold}.`], ['סובבתם משהו', ' בין התמונות, או אחריהן? צלמו שוב את כל השש.'], ['עדיין אף אחת?', ' אז יש חלק במקום לא נכון. אי אפשר לפתור את הקובייה עד שמתקנים את זה.']] },
 };

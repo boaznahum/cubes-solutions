@@ -1,5 +1,7 @@
 // The page: a scrambled cube, a ready one or one of the reader's own -> guiding; and the live cube to turn (free.js). Everything runs in the browser.
+import { album } from './album.js';
 import { byHand } from '../../shared/byhand.js';
+import { none } from '../../shared/none.js';
 import { menu } from '../../shared/menu.js';
 import { Voice } from '../../shared/voice.js';
 import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
@@ -21,14 +23,14 @@ import { packed, unpacked } from './pack.js';
 import { change, first, inside, lessonPart, made, pending, starts } from './parts.js';
 import { ALL, STAGES, called, carried, history, matters, pieceAt } from './script.js';
 import { NAMES, SAY } from './say.js';
-import { FIELDS, SIDES, TURNS, asHeld, check as sound, cubes as canBe, entered, heldFor, nearest, paint as painted, possible } from './hand.js';
+import { FIELDS, HOME, SIDES, SPOTS, TURNS, asHeld, check as sound, cubes as canBe, entered, heldFor, nearest, paint as painted, possible } from './hand.js';
 import { look } from './see.js';
 import { VERSION } from './version.js';
 import { OPEN, act } from './way.js';
-import { FIELD, T, page as words, turnPage } from './words.js';
+import { FIELD, NONE, T, page as words, turnPage } from './words.js';
 
 if (window.history.state?.again) window.history.replaceState(null, '');
-const $ = id => document.getElementById(id), KEEP = 'polaris-guided', SCREENS = ['begin', 'tutorial', 'library', 'bank', 'mix', 'hand', 'check', 'lost', 'guide', 'play'];      // begin: the first screen. ('polaris-cube' is the live cube of free.js)
+const $ = id => document.getElementById(id), KEEP = 'polaris-guided', SCREENS = ['begin', 'tutorial', 'library', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide', 'play'];      // begin: the first screen. ('polaris-cube' is the live cube of free.js)
 $('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => bar.menu(on, left) });
 const inLesson = () => !!LESSONS[from];
 const screen = name => { if (['begin', 'tutorial', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide' || inLesson(); $('lessonBack').hidden = $('lesson').hidden = !(name === 'guide' && inLesson()); $('twoWays').hidden = inLesson(); $('lang').hidden = name !== 'begin'; $('playBack').hidden = name !== 'play'; $('mineBack').hidden = !['library', 'tutorial'].includes(name); $('name').hidden = !['begin', 'play'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
@@ -106,10 +108,33 @@ const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 13, sides: S
 /** The cubes that have the sides that were entered, each side held any way round (#203), as the reader holds the cube now. */
 const fitting = (c, side) => canBe(c).map(k => asHeld(k, side));
 /** Is this your cube? All six sides, in two pictures. What was entered stays, also when the guiding has begun: it is 78 taps, and a field can still be put right. */
-let checked = null, checkAt = '', others = null;      // others: "No" shows the next cube that fits, if there is one
-function mineIs(all, side, n = 0) { const c = all[n]; others = n + 1 < all.length ? () => mineIs(all, side, n + 1) : null; $('checkNo').textContent = T(others ? 'No, another one' : 'No, change it'); checked = entered(c, side); screen('check'); address(checkAt = 'check=' + spelled(c, side)); new Drawing($('checkCube'), true).show(checked); new Drawing($('checkOther'), true).show(move(checked, act({ hold: 'DL' })).next); }
-$('checkYes').onclick = () => begin(checked, 'hand');
-$('checkNo').onclick = () => (others || byHandAgain)();
+let checked = null, checkAt = '', others = null, came = null;      // others: "No" shows the next cube that fits, if there is one; came: {colours, back} when it is from photos
+function isIt(cube, marks = []) { checked = cube; screen('check'); address(checkAt); $('checkBack').hidden = !came; new Drawing($('checkCube'), true).show(cube, marks); new Drawing($('checkOther'), true).show(move(cube, act({ hold: 'DL' })).next, marks); }
+function mineIs(all, side, n = 0) { const c = all[n]; came = null; others = n + 1 < all.length ? () => mineIs(all, side, n + 1) : null; $('checkNo').textContent = T(others ? 'No, another one' : 'No, change it'); $('checkHold').textContent = T(AS_HELD); $('checkHard').hidden = true; checkAt = 'check=' + spelled(c, side); isIt(entered(c, side)); }
+$('checkYes').onclick = () => begin(checked, came ? 'photos' : 'hand');
+$('checkNo').onclick = () => { if (came) byHandAgain({ c: came.colours, side: 0, turned: false }); else (others || byHandAgain)(); };      // from photos: all six sides by hand, filled with what was read, so that a field can be put right
+$('checkBack').onclick = () => came.back();
+
+// ---- from six photos (#236). The first photo is in front, as it was taken
+const AS_HELD = 'As you hold it now: the front, the top and the left.', FRONT = n => `Hold it so that the side in photo ${n} is in front, the same way up. You see the front, the top and the left.`;
+/** The pieces with a field that was hard to read, for the pink frames. */
+const hardOnes = (c, unsure) => SPOTS.filter(s => s.fields.some(id => unsure.includes(id))).map(s => ({ piece: HOME.get(s.kind + s.fields.map(id => c[id]).join('')), colour: 'orange' }));
+function photographed(c, unsure, n, back) { came = { colours: c, back }; others = null; $('checkNo').textContent = T('No, change it'); $('checkHold').textContent = T(FRONT(n)); $('checkHard').hidden = !unsure.length; checkAt = `check=${spelled(c, 0)}p${n}`; isIt(entered(c, 0), hardOnes(c, unsure)); }
+const MOST = 4, fits = none({ screen, hold: () => T(whichHold), fresh: () => pictured.fresh(), words: NONE }); let whichHold = '';
+/** The photos fit more than one cube: the reader chooses, the app never does (#58). Each one from the front and from behind, the likeliest first. */
+function which(all, n) {
+  return function ask() {
+    screen('which'); address(''); whichHold = `the side in photo ${n} in front, the same way up`; $('whichHold').textContent = T(FRONT(n).replace(' You see the front, the top and the left.', ' Which one is yours?'));
+    const box = $('cubes'), views = all.map(o => { const c = entered(o.c, 0); return [c, move(c, act({ hold: 'DL' })).next]; });
+    box.replaceChildren(...all.map((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(...views[i].map(() => { const e = document.createElement('canvas'); e.className = 'cube'; return e; })); b.onclick = () => photographed(o.c, o.unsure, n, ask); return b; }));
+    const draw = () => views.forEach((l, i) => l.forEach((c, k) => new Drawing(box.children[i].children[k], true).show(c))); draw(); if (fits()) draw();
+  };
+}
+$('whichBack').onclick = () => screen('begin');
+const pictured = album({ screen, T, found(cubes, unsures, n) {
+  const all = cubes.map((c, i) => ({ c: c.colours, unsure: unsures[i] })).filter(o => { try { return !!entered(o.c, 0); } catch { return false; } }).slice(0, MOST);      // only one that the app can solve
+  return !all.length ? null : all.length > 1 ? which(all, n) : () => photographed(all[0].c, all[0].unsure, n, () => screen('begin'));
+} });
 $('hand').addEventListener('click', e => {      // between two fields: the nearer one
   if (!e.target.matches('.face')) return; const b = e.target.getBoundingClientRect(), field = n => e.target.querySelector(`[data-key="${n}"]`), side = SIDES.find(s => field(s.cells[0][0])); field(nearest(side, (e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height)).click();
 });
@@ -118,7 +143,7 @@ $('byHand').onclick = () => byHandAgain();
 const whole = k => FIELDS.every(id => k.c[id]) && SIDES[k.side] && !possible(k.c).why, unhand = t => ({ c: Object.fromEntries(FIELDS.map((id, i) => [id, t[i]]).filter(([, k]) => COLOURS[k])), side: +t[FIELDS.length] || 0, turned: false });
 
 // ---- my cubes: the last five without a name, and those with a name, each where the reader left it
-const nameOf = (k, last) => T(last ? 'Last cube' : { hand: 'The cube you entered', scramble: 'The scrambled cube' }[k.from] || 'The cube you chose');
+const nameOf = (k, last) => T(last ? 'Last cube' : { photos: 'The cube from your photos', hand: 'The cube you entered', scramble: 'The scrambled cube' }[k.from] || 'The cube you chose');
 const { library } = myCubes({ T, show: () => screen('library'), lasts: () => own.lasts,
   list: () => own.list(nameOf).map(c => { const { k } = c, steps = made(k.parts, k.from), i = stepOf(steps, k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 3: ${n[1]}` : steps[k.at]?.end ? 'Done. Tap to start again.' : 'From the start' }; }),
   draw: (l, cubes) => l.forEach((e, i) => new Drawing(e, true).show(cubes[i])), open: c => begin(null, c.k.from, c.k), call: (c, name) => own.call(c.k, name), remove: c => own.remove(c.k) });
@@ -297,7 +322,7 @@ document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a'
 new ResizeObserver(() => { if (!$('guide').hidden && drawing.last && !drawing.moving) drawing.show(...drawing.last); }).observe($('cubebox'));
 
 // the language: a button on the first screen, and one beside the speaker while guiding (the step is said again), for the page and its voice
-function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); speaker(); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(say.now || ''); freeAgain(); }
+function language(lang) { turnPage(lang); voice.load(lang === 'he' ? 'voice/he/index.json' : 'voice/index.json'); speaker(); const other = lang === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); say(say.now || ''); freeAgain(); pictured.again(); }
 $('lang').onclick = $('lang2').onclick = () => { const lang = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, lang); } catch { /* not allowed here */ } language(lang); if (!$('guide').hidden) go(at, waits || 0); };
 let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
 language(spoken);
@@ -312,5 +337,5 @@ async function linked() {      // learn: a page of the introduction or of one mo
 }
 addEventListener('hashchange', linked);
 const hash = decodeURIComponent(location.hash.slice(1)), given = hash.startsWith('cube=') ? long(hash.slice(5)) : null;
-if (blind) screen('begin'); else if (linkOf(location.hash)) linked(); else if (given) begin(null, given.from, given, true); else if (hash.startsWith('check=') && whole(unhand(hash.slice(6)))) { const k = unhand(hash.slice(6)), was = read(BYHAND), all = was && FIELDS.every(id => was.c[id]) ? fitting(was.c, k.side) : [], n = all.findIndex(c => FIELDS.every(id => c[id] === k.c[id])); n < 0 ? mineIs([k.c], k.side) : mineIs(all, k.side, n); } else if (/^(hand|check)=/.test(hash)) byHandAgain(read(BYHAND) || unhand(hash.split('=')[1])); else if (hash.startsWith('lesson=') && LESSONS[hash.slice(7).split(';')[0]]) { const [name, page, back, done] = hash.slice(7).split(';'); teach(name, +page || 0, +back ? kept() : null, true, done ? +done : null); } else if (hash === 'turn') play(); else screen('begin');
+if (blind) screen('begin'); else if (linkOf(location.hash)) linked(); else if (given) begin(null, given.from, given, true); else if (hash.startsWith('check=') && whole(unhand(hash.slice(6)))) { const k = unhand(hash.slice(6)), was = read(BYHAND), all = was && FIELDS.every(id => was.c[id]) ? fitting(was.c, k.side) : [], n = all.findIndex(c => FIELDS.every(id => c[id] === k.c[id])), photo = /p(\d+)$/.exec(hash); photo ? photographed(k.c, [], +photo[1], () => screen('begin')) : n < 0 ? mineIs([k.c], k.side) : mineIs(all, k.side, n); } else if (/^(hand|check)=/.test(hash)) byHandAgain(read(BYHAND) || unhand(hash.split('=')[1])); else if (hash.startsWith('lesson=') && LESSONS[hash.slice(7).split(';')[0]]) { const [name, page, back, done] = hash.slice(7).split(';'); teach(name, +page || 0, +back ? kept() : null, true, done ? +done : null); } else if (hash === 'turn') play(); else screen('begin');
 globalThis.app = { get at() { return at; }, get turned() { return turned; }, get steps() { return steps; }, get busy() { return busy; }, go, drawing, PACE };      // for the tests
