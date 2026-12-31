@@ -65,14 +65,15 @@ for name, inside in re.findall(r'<figure data-seq="([^"]+)">(.*?)</figure>', HTM
 # the corner that is not in the loop: the cube is held as in step 1, where the letters are the model's
 WHITE = {"top": "white", "front": "blue", "right": "orange", "left": "red", "bottom": "yellow", "back": "green"}
 AT_WHITE = lambda words: next(p for p in M.PAIRS if set(p.split("-")) == {WHITE[w] for w in words.split()})
-assert "turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1" in HTML
+assert HTML.index('id="stuck"') < HTML.index('id="loop-1"') < HTML.index('id="home-1"') < HTML.index('id="part-2"')      # only forward (Boaz, 31 December)
+assert "Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1" in HTML
 TURNED = []
 for inside in re.findall(r'<figure data-white="\d">(.*?)</figure>', HTML, re.S):
     way = re.search(rf"from {WORDS} to {WORDS}", inside)
     TURNED.append((moves(inside)[0], AT_WHITE(way[1]), AT_WHITE(way[2])))
     pictured(inside, moves(inside)[0], way[1], way[2])
 assert len(TURNED) == 2
-TIMES = {"Nothing. Go on below.": 0, "once": 1, "twice": 2, "3 times": 3, "4 times": 4}
+TIMES = {"Nothing. Skip the loop.": 0, "Nothing. Skip the top circle.": 0, "once": 1, "twice": 2, "3 times": 3, "4 times": 4}
 TABLE = {part: {AT(n): TIMES[do.split(", ")[-1]] for n, do in re.findall(r"<strong>([\w ]+)</strong></td><td>([^<]*)</td>", rows)} for part, rows in re.findall(r'<table class="tight" data-part="([\d.]+)">(.*?)</table>', HTML, re.S)}
 PARTS_2 = re.findall(r'<h3 id="part-\d">Step (2\.\d): the ([\w-]+) corner</h3>', HTML)
 assert len(PARTS_2) == 4 and sorted(TABLE) == [k for k, _ in PARTS_2]
