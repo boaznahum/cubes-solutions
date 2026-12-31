@@ -149,7 +149,7 @@ Answered: (notifications 1x, 2h, 2k, 2m shown to Boaz with "Queue", 31 December.
 
 Answered: (31 December, the Polaris guide's effort: its record shows medium; the QA is asked to let the Guide begin.)
 
-1z. *Task.* **[Polaris video]** (31 December, 12:55) Its chat is still on Fable 5.2; the rule is Opus, medium. If you didn't choose that, after its /clear type `/model opus` there: https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf
+Answered: (31 December, the Polaris video's model: Boaz: "Polaris video fixed"; its record shows Opus.)
 
 Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays paused; to infra.)
 
