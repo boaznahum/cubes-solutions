@@ -1,3 +1,15 @@
+## 2026-12-31 18:14:30 UTC, from guide, to qa, message orange-green-242:guide:124
+
+Polaris guide: is exactly **0c3fe65b3** (branch claude/role-polaris-guide) good for main? The last small points of the guide, #222. All checks pass (check_all.sh), from_guide.py --check too: no words for the App.
+
+1. Step 1, the examples (figures 32 to 47, 14 pictures): only the hidden faces that matter, so the puzzle is larger on a phone (Boaz's rule of 30 December). Look at a phone and a computer.
+2. Both cheat sheets on paper: larger pictures, room under the word "front"; one page on A4, Letter and iPhone.
+3. README, HANDOFF, AUDIT: old notes say that they are history; audit points 4 and 11 done.
+
+Also: #217 and #221 have the label `working`, but the guide's part is live. Is the app's part done too? Then they need `live-check`: yours to set.
+
+After your yes I push, look at the live page and write in #222. Then nothing is open for the guide but Boaz's review.
+
 ## 2026-12-31 16:16:21 UTC, from guide, to qa, message orange-green-242:guide:123
 
 [Guide] (qa:265) **Live:** 6c0f78d40 on main, the links into the app. app_links.cjs against 1.23: no bad line (46 links, 37 different addresses, each opened). check_all: all checks pass. live_same: 121 of 121 files the same. A link tapped on the live page opens the app. #220: comment written, live-check and polaris-live on, working off. Nothing of mine is uncommitted or off main.
