@@ -63,7 +63,7 @@ export function part1({ cube, step: add, next, slow, later, known }) {
   const carry = (marks, moves) => marks.map(m => (m.colour === 'cyan' ? { ...m, place: after(m.place, moves.filter(x => 'Uy'.includes(x[0]))) } : { ...m, place: after(m.place, moves) }));
   const legend = { text: 'Pink: the piece. Cyan: where it goes.' }, right = name => GOAL[name].filter(at => [...at].every(f => see(at, f) === see(f, f))).length;
   let stage = null;
-  const step = s => add({ part: 1, pale: stage ? stage + '1' : 'all', ...s, place: { part: 1, stage: stage && stage + '1', ...s.place } });
+  const step = s => add({ part: 1, pale: stage ? stage + '1' : 'all1', ...s, place: { part: 1, stage: stage && stage + '1', ...s.place } });
   const turns = (moves, marks) => moves.map(move => { const along = marks; marks = carry(marks, [move]); return { move, say: SAY_Y[move] || `${move}.`, along, ...(move[0] === 'y' && { arrows: [['turn', move]] }) }; });
   const whole = (moves, marks) => moves.map(move => ({ move, say: SAY_Y[move], along: marks }));
 
