@@ -40,7 +40,7 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 ## Saved for a /clear, 31 December, 10:15 Israel time (newest)
 
-- After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background (the manager keeps it until Boaz answers 2l in the queue).
+- **No periodic wake, but listen** (Boaz, 31 December: "if message arrive you wake up according to rules, and you listen to git inbox, just no periodic time that wake for nothing"): one `LISTEN_SECONDS=604800 bash tools/manager/wake.sh wait` in the background (timeout 7200000); it ends with a message. The app stops it after 2 hours: then, with nothing waiting, don't start it again until a message of Boaz or a ring. The lasting way, a ring to the manager, is asked of infra. After the clear: pull main, `role.sh take manager`, `wake.sh take`.
 - Workers no longer listen on a timer (on main, 3743235a): who writes also rings (`rules/all-roles.md`, "One inbox").
 - Open: infra, Polaris (QA, Guide, App, Video), SessionsWatcher, hw. Polaris app 1.19 live.
 - Queue: `QUESTIONS.md`. Nothing half done.
