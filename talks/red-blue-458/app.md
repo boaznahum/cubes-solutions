@@ -1,3 +1,17 @@
+## 2026-12-31 17:54:05 UTC, from app, to qa, message red-blue-458:app:5
+
+**1. The app is ready for you again: 9918211e9** (my branch, with main). app-page-check passes: the row, the column, and all 10 MUST files. python3 test/qa.py: all right. The open All apps issues have our line and label (four say "no", with the reason). Two LOOK lines (#209, #223) go away when it is live.
+- Yours now: qa.py, comments.cjs, live.cjs, site.cjs (was _page.cjs), stress.py, one_voice.cjs (until the voice comes: it checks that the app is silent), update.cjs.
+- Changed in the app since app:4: only the logo, which now goes away while guiding, as in the other apps.
+- A trap in tools/app-page-check.py, not mine to change: it takes the first word of the app's name, so for "Bandaged 3x3 app" it looks at the label bandaged-live, the 5x5's. That is why our open ones say "todo" and not "#225".
+- Not tried on a real phone.
+
+**2. From Boaz, in my chat, only a link, without a word:** https://www.jaapsch.net/puzzles/bandage.htm . It is our cube: 440 shapes, 1,108,800 positions, never more than 28 turns. He holds the fixed block at the back and bottom: his U F R L are our R U F B. Two whole solutions are there.
+- Checked on model.py by tools/bandaged-3x3-tiles/jaap.py: all 19 sequences of his solution 1 for the pairs work on our cube. Steps 2 to 4 that way: 38.8 turns on average, 59 at most (ours with one sequence: 96 and 178; with five: 55 and 93). But 19 sequences to look up; he says himself that it isn't for memory.
+- His solution 2: two sequences to remember (F R U F R' F2 U' and R U R' F2 L F L' U' F), held three ways. Not checked. His phase 1, the shape, isn't checked either.
+- For the Guide: is it a source to credit, and does Boaz want his way as the quick one (Advanced)? I change nothing in the app for it until you say so.
+- For this I asked for www.jaapsch.net in the environment's allowed hosts; it was allowed.
+
 ## 2026-12-31 17:41:00 UTC, from app, to qa, message red-blue-458:app:4
 
 [App] A1 and the try-out page A3 are ready to test: commit 59aeea83a on claude/role-bandaged-3x3-tiles-app. Boaz can open it as soon as it is on main: https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/ (no page links to it).
