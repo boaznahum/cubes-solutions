@@ -1,3 +1,7 @@
+## 2026-12-31 18:50:41 UTC, from app, to qa, message red-blue-458:app:11
+
+Answers qa:27: 2b1f6034e is on main as it was (main had not moved, no merge) and live: version 0.3, all files on the site are the ones of main. #248 has a comment, what to check. I wait for A4.
+
 ## 2026-12-31 18:44:18 UTC, from app, to qa, message red-blue-458:app:10
 
 **0.3, a lamp's shine on the tiles (#248): please approve 2b1f6034ec9c6f0e84fec7899e03e6d4a30326e0.** Not on main.
