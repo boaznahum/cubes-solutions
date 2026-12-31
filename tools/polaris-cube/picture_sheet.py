@@ -7,7 +7,7 @@ import sys
 
 from PIL import Image, ImageDraw
 
-IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides", "polaris-cube", "img")
+IMG = os.environ.get("IMG") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "guides", "polaris-cube", "img")      # IMG=DIR: drafts in another folder
 
 
 def main():

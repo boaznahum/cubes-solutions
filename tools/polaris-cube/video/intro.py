@@ -4,6 +4,7 @@
     python3 intro.py draw FOLDER 1080 64                  # the pictures of the puzzle: folder, height of the video, samples (Blender)
     python3 intro.py draw FOLDER 1080 64 --part 1/3       # only every third picture, to share the work between programs
     python3 intro.py draw FOLDER 540 16 --stills          # only the pictures that --sheet needs
+    ... --moves B,F                                       # with --stills or sheet: only of these moves
     python3 intro.py sheet FOLDER 540 OUT.jpg             # stills of the video on one picture, to look at
     python3 intro.py join FOLDER 1080 OUT.mp4 [CRF]       # the whole video (Pillow, ffmpeg)
     CUBE_GPU=1 python3 intro.py draw ...                  # with the NVIDIA card
@@ -33,11 +34,12 @@ from model import AXIS, LETTERS, START, corner, play  # noqa: E402
 from render import camera  # noqa: E402
 
 FPS = 30
-MOVES = "R R' L L' B B' l l' d d' y y2 y".split()
+MOVES = "R R' L L' B B' F F' r r' f f' y y2 y".split()
 SECONDS = {"turn": 1.6, "y": 1.9, "y2": 2.8, "half": 1.6}
 ROOM = 6.4                                 # what a picture of Blender shows, which is square, in half edges of the puzzle
-NEAR, WIDE, LOW = (0.16, 3.9, *G.FRONT), (0.71, 4.85, *G.FRONT), (-0.46, 5.12, *G.FRONT_D)      # (the middle of the video over the middle of the puzzle, what it shows from
-#                                            top to bottom), in half edges: for most moves; with the back above; with the bottom below.
+NEAR, WIDE = (0.16, 3.9, *G.FRONT), (0.71, 4.85, *G.FRONT)
+HIGH, LOW = (0.96, 5.4, *G.FRONT), (-0.46, 5.12, *G.FRONT)      # (the middle of the video over the middle of the puzzle, what it shows from
+#                                            top to bottom), in half edges: for most moves; y, with the back above; B, the back further out; with the bottom below.
 #                                            As near as what stands still allows. In a turn a floating piece may leave the picture and
 #                                            come back (Boaz, 2026-12-30: "dont zoom out too much")
 SOFT = 0.15, 0.45                          # a tile whose way to its floating face is done to this share begins to be seen, and is fully there
@@ -45,13 +47,19 @@ QUICK = 5                                  # in so many pictures the names of th
 NORMAL = {"right": (1, 0, 0), "bottom": (0, -1, 0), "back": (0, 0, -1)}
 MONO = os.path.join(HERE, "..", "..", "fonts", "DejaVuSansMono-Bold.ttf")      # its small l has a tail: not a bar, not a capital I
 BACK = (0xF4, 0xF3, 0xF0)
-CAM = camera("F", "U", *P.VIEW)
+CAM = camera("F", "U", *P.VIEW)             # the floating faces look the same in every view of the guide (figures.shadows)
+EYE, SEEN = P.VIEW, CAM                    # how the puzzle itself is seen: clips.py may set another view
 smooth = M.smooth
 MIDDLE = {f: np.array([math.cos(math.radians(way)), math.sin(math.radians(way))]) @ CAM[:2] for f, (way, _, _) in G.PLACE.items()}      # the way to each floating face
 
 
 def where_of(m):
-    return LOW if m[0] == "d" else WIDE if m[0] in "By" else NEAR
+    return LOW if m[0] in "Ff" else HIGH if m[0] == "B" else WIDE if m[0] == "y" else NEAR
+
+
+def name_at(f, out):
+    """Where the middle of the name of a floating face is, from its own middle, as the guide has it."""
+    return G.NAME_UP if f == "back" and out == G.FAR_B else G.SHADOW[f]
 
 
 def floats_of(m):
@@ -253,8 +261,8 @@ class Joiner:
         self.look = functools.lru_cache(8)(self.look)
         self.closed = {q: np.linalg.inv(m) for q, m in P.matrices(60).items()}
 
-    def xy(self, v, view, q=1):
-        x, y, _ = CAM @ np.asarray(v, float)
+    def xy(self, v, view, q=1, cam=None):
+        x, y, _ = (CAM if cam is None else cam) @ np.asarray(v, float)
         unit = self.h / view[1]
         return (self.w / 2 + x * unit) * q, (self.h / 2 - (y - view[0]) * unit) * q
 
@@ -286,8 +294,8 @@ class Joiner:
             if far < SOFT[0]:
                 continue
             colour = self.colour(name, q, colour, q in go)
-            put = lambda pts: [self.xy(k * (m @ v - way) + mid, view, q_) for v in pts]                     # noqa: E731
-            groups.setdefault((q in go, tuple(np.round(way, 5))), (far, way, []))[2].append((colour, put(shape), put(ground), q))
+            put = lambda pts: [self.xy(k * (m @ v - way) + mid, view, q_, far * CAM + (1 - far) * SEEN) for v in pts]      # noqa: E731
+            groups.setdefault(tuple(np.round(way, 5)), (far, way, []))[2].append((colour, put(shape), put(ground), q))
         for far, way, parts in sorted(groups.values(), key=lambda g: float((CAM @ g[1])[2])):      # the far ones first
             one = Image.new("RGBA", big.size, (0, 0, 0, 0)) if far < SOFT[1] else big
             d = ImageDraw.Draw(one)
@@ -308,7 +316,8 @@ class Joiner:
             x, y = self.xy(out * MIDDLE[f], view, q_)
             shown = round(255 * max(0, 2 * share - 1) * (1 - min(i, last - i, QUICK) / QUICK))
             if shown:
-                self.word(ImageDraw.Draw(big), x + G.SHADOW[f][0] * unit, y - G.SHADOW[f][1] * unit, f, unit, shown)
+                dx, dy = name_at(f, out)
+                self.word(ImageDraw.Draw(big), x + dx * unit, y - dy * unit, f, unit, shown)
         return big.resize((self.w, self.h), Image.LANCZOS)
 
     @staticmethod
@@ -376,7 +385,8 @@ def still_frames(line):
         if a == b and a not in seen and a[1] and (number in ("000", "016", "024", "032") or not a[3] or line[i - 1][0] == a):
             out.append(i)
             seen.add(a)
-    return sorted(out)
+    only = sys.argv[sys.argv.index("--moves") + 1].split(",") if "--moves" in sys.argv else None
+    return sorted(i for i in out if not only or line[i][0][1] in only)
 
 
 def room():
@@ -386,7 +396,7 @@ def room():
     for (name, m, floats, pale), b, share, view in line:
         if floats and not pale and share == 0 and name in pics:
             for f, far, _ in floats:                         # their names, 0.12 up and down from their middle
-                x, y = far * CAM[:2] @ MIDDLE[f] + G.SHADOW[f]
+                x, y = far * CAM[:2] @ MIDDLE[f] + name_at(f, far)
                 old = out.get(m, (9, -9, 9, -9))
                 out[m] = min(old[0], x), max(old[1], x), min(old[2], y - 0.12), max(old[3], y + 0.12)
             for q, n, _, _, ground in tiles():

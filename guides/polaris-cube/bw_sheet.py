@@ -28,10 +28,10 @@ def main():
     rep("  .lead2 { font-size: .92rem;", "  h1 small { font-size: .6em; font-weight: 600; }\n  .lead2 { font-size: .92rem;")
     rep("<strong>Dashed arrow</strong> = where a piece goes. <strong>Pink outline</strong> = the piece that moves, <strong>cyan</strong> = its place.",
         "<strong>Letters are colours:</strong> <b>Y</b> yellow, <b>W</b> white, <b>B</b> blue, <b>G</b> green, <b>R</b> "
-        "red, <b>O</b> orange. <strong>Dashed arrow</strong> = where a piece goes. <strong>Thick outline</strong> = the piece that moves.")
+        "red, <b>O</b> orange. In a ring: a corner. In the moves: turns. <strong>Dashed arrow</strong> = where a piece goes. <strong>Thick outline</strong> = the piece that moves.")
     rep("logo-round-96.png", "logo-round-gray-96.png")
     c, n = re.subn(r'src="img/', 'src="img/bw/', c)
-    assert n == 6, n
+    assert n == 5, n
     with open(os.path.join(HERE, "cheat-sheet-bw.html"), "w") as f:
         f.write(c)
     print("wrote cheat-sheet-bw.html")

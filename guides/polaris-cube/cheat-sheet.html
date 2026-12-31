@@ -49,9 +49,9 @@
   <div class="cheat-grid">
     <section class="cheat-card">
       <h2>Hold it</h2>
-      <p><strong>First twist every corner half a click:</strong> now the puzzle can turn. The half click goes back at the very end.</p>
+      <p><strong>First twist every corner half a click, anticlockwise:</strong> now the puzzle can turn. The half click goes back at the very end.</p>
       <p>The front star faces you, one arm up. The four corners of the moves:</p>
-      <img src="img/sheet-hold.webp?v=1230h" alt="The puzzle in the turning position with a yellow star in front, one arm up, and the names of four corners: Left at the top front left, Right at the top front right, Back at the top back right, Down at the bottom front right">
+      <img src="img/sheet-hold.webp?v=1231a" alt="The puzzle in the turning position with a yellow star in front, one arm up, and the names of four corners: Left at the top front left, Right at the top front right, Back at the top back left, Front at the bottom front left">
     </section>
 
     <section class="cheat-card">
@@ -62,9 +62,9 @@
         <tr><td><code>R'</code></td><td>top → front → right → top</td></tr>
         <tr><td><code>L</code></td><td>top → front → left → top</td></tr>
         <tr><td><code>L'</code></td><td>front → top → left → front</td></tr>
-        <tr><td><code>B</code></td><td>right → top → back → right</td></tr>
-        <tr><td><code>B'</code></td><td>top → right → back → top</td></tr>
-        <tr><td><code>l</code> <code>d</code></td><td>twist the Left, the Down corner</td></tr>
+        <tr><td><code>B</code></td><td>top → left → back → top</td></tr>
+        <tr><td><code>B'</code></td><td>left → top → back → left</td></tr>
+        <tr><td><code>r</code> <code>f</code></td><td>twist the Right, the Front corner</td></tr>
         <tr><td><code>y</code></td><td>whole puzzle a quarter: front → left</td></tr>
         <tr><td><code>y2</code></td><td>whole puzzle half way round</td></tr>
       </table>
@@ -73,13 +73,13 @@
     <section class="cheat-card">
       <h2>Step 1. The corners</h2>
       <p><strong>Goal:</strong> around each face, the 4 corners have one colour in common. A corner may be twisted where it sits.</p>
-      <p>Take any corner with white and hold it at <strong>Down</strong>. Then three times:</p>
+      <p>Take any corner with white and hold it at <strong>Down</strong>, the bottom front right. Then three times:</p>
       <ol>
         <li><code>y</code>: the corner you did is now at the bottom front left.</li>
         <li>Look straight at it. From its white, <strong>anticlockwise</strong>: the next corner has white and that colour.</li>
-        <li>Bring it down. At Left: <code>R'</code>. At Back: <code>R</code>. At Down: nothing.</li>
+        <li>Bring it down. At Left: <code>R'</code>. At the top back right: <code>R</code>. At Down: nothing.</li>
       </ol>
-      <img src="img/s1-order.webp?v=1230h" alt="A corner seen straight on, twisted two ways: from white, anticlockwise, the next colour is red both times. So the next corner has white and red">
+      <img src="img/s1-order.webp?v=1231a" alt="A corner seen straight on, twisted two ways: from white, anticlockwise, the next colour is red both times. So the next corner has white and red">
       <p>Second corner at the bottom back left: <code>y2 R y2 R</code>.</p>
     </section>
 
@@ -89,7 +89,7 @@
       <p><strong>The star moves</strong> are this line, <strong>twice</strong>:</p>
       <pre>R' L R L' y2</pre>
       <p>Back → top → front → back. <strong>Safe: left, right, bottom.</strong> The corners stay.</p>
-      <img class="small" src="img/sheet-stars.webp?v=1230h" alt="Drawn as a cube: the back star goes to the top, the top star to the front, the front star to the back. After it all three are home">
+      <img class="small" src="img/sheet-stars.webp?v=1231a" alt="Drawn as a cube: the back star goes to the top, the top star to the front, the front star to the back. After it all three are home">
       <ol>
         <li><strong>First star:</strong> one in place. None: white at the back, its home on top (just opposite: white in front).</li>
         <li><strong>Opposite star:</strong> first star at the bottom, this one at the back.</li>
@@ -101,36 +101,30 @@
       <h2>Step 3. The leaves</h2>
       <p><strong>Goal:</strong> every corner has its own 3 leaves, each beside the corner faces of its colours.</p>
       <p><strong>Twins:</strong> each leaf has a twin. Yours sits at your corner or at one of its 3 <strong>diagonal</strong> corners (opposite corners of one star). Anywhere else: it's the twin.</p>
-      <p><strong>The elevator.</strong> The leaf is at <code>l</code>, it belongs at <code>d</code>.</p>
+      <p><strong>The hold:</strong> the corner you finish now at Front, <code>f</code>. The leaf it needs at Right, <code>r</code>: turn the whole puzzle round Front until it is there. The four bottom corners first.</p>
+    </section>
+
+    <section class="cheat-card">
+      <h2>Step 3. The elevator</h2>
       <ol>
-        <li>Twist <code>l</code>: the leaf <em>not</em> in the top star's gap.</li>
-        <li>Twist <code>d</code>: the leaf's place <em>in</em> the right star's gap.</li>
-        <li>Leaf in the front star's gap: <code>B l' B'</code>. In the left star's gap: <code>B l B'</code>.</li>
+        <li><code>r</code> or <code>r'</code>: the leaf <em>in</em> the front star's gap.</li>
+        <li><code>f</code> or <code>f'</code>: the leaf's place <em>in</em> the left star's gap.</li>
+        <li>From Right to Front:</li>
       </ol>
-      <img style="max-width:270px" src="img/sheet-elevator.webp?v=1230h" alt="The leaf, outlined, at the corner l at the top front left. An arrow shows its way to the corner d at the bottom front right. The corner B is at the top back right">
-      <p>Only the corner <code>l</code> also changes. Leaf belongs at the bottom back left: twist its place into the back star's gap. Leaf in the front star's gap: <code>B' l' B</code>. In the left star's gap: <code>B' l B</code>.</p>
+      <pre>B' r B</pre>
+      <img style="max-width:270px" src="img/sheet-elevator.webp?v=1231a" alt="The leaf, outlined, at the corner r at the top front right. An arrow shows its way to the corner f at the bottom front left. The corner B is at the top back left">
+      <p>Only Right also changes. <strong>Front has its own three, two of them swapped:</strong> one of the two <em>in</em> the left star's gap, an unfinished corner at Right, <code>B' r B</code>. Then go on.</p>
     </section>
 
     <section class="cheat-card">
-      <h2>Step 3. Own corner, wrong place</h2>
-      <p>Hold the corner at <code>d</code>. Twist it: the leaf <em>in</em> the right star's gap. Its right place is in the gap of</p>
+      <h2>Step 3. The very end</h2>
+      <p>A corner has its own 3 leaves, each one place round: leave it until all others are finished. Hold it at Right. Its leaves must go</p>
       <ul>
-        <li>the front star: <code>B d B'</code></li>
-        <li>the bottom star: <code>B d' B'</code></li>
+        <li>anticlockwise: <code>B' r B r B' r B</code></li>
+        <li>clockwise: <code>B' r' B r' B' r' B</code></li>
       </ul>
-      <img style="max-width:270px" src="img/sheet-short.webp?v=1230h" alt="The leaf, outlined, at the corner d at the bottom front right, on its right side. An arrow shows its right place, at the front. The corner B is at the top back right">
-      <p>It mixes up the corner at the bottom back left: do it while that one is unfinished.</p>
-    </section>
-
-    <section class="cheat-card">
-      <h2>Step 3. The last corners</h2>
-      <p>A corner has its own 3 leaves, one place round, and no diagonal corner is unfinished. Hold it at <code>l</code>. Its leaves must go</p>
-      <ul>
-        <li>anticlockwise: <code>B l B' l B l B'</code></li>
-        <li>clockwise: <code>B l' B' l' B l' B'</code></li>
-      </ul>
-      <img class="near" src="img/sheet-round.webp?v=1230h" alt="The Left corner seen straight on. Arrows show its three leaves going one place round, anticlockwise">
-      <p><strong>Done:</strong> twist every corner back half a click. One closes wrong: one more click, or two.</p>
+      <img class="near" src="img/sheet-round.webp?v=1231a" alt="The Right corner seen straight on. Arrows show its three leaves going one place round, anticlockwise">
+      <p><strong>Done:</strong> twist every corner back half a click, clockwise. One closes wrong: one more click, or two.</p>
     </section>
   </div>
   <p class="contact">Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>

@@ -26,6 +26,7 @@
 | Polaris: QA, App, Guide ("Polaris Cube handoff guide"), Video | `orange-green-242` as `qa`, `app`, `guide`, `video` | App `app-polaris`, Video `video-polaris`, Guide `guide-polaris` |
 | 2x2 (the ordinary one): QA, App, Guide, Video | `blue-blue-773` as `qa`, `app`, `guide`, `video` | App `app-2x2`, Video `video-2x2` |
 | Five Axis 5x5: QA, Guide (no App, no Video) | `red-blue-297` as `qa`, `guide` | Guide `guide-five-axis-5x5` |
+| Bandaged 3x3 2x1 Tiles: QA, App, Guide, Video (all on Sonnet for now) | `red-blue-458` as `qa`, `app`, `guide`, `video` | App `app-bandaged-3x3-tiles`, Video `video-bandaged-3x3-tiles` |
 | Hardware | | `hw` |
 | Cloud hardware (reserve) | | `cloud` |
 | Manager | | `manager`, only for "who goes first?" |

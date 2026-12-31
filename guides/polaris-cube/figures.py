@@ -19,7 +19,6 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "img")
 FONT = os.path.join(HERE, "..", "..", "tools", "fonts", "DejaVuSans-Bold.ttf")      # also on the computer at home
-FONT_L = os.path.join(HERE, "..", "..", "tools", "fonts", "DejaVuSansMono-Bold.ttf")   # only for the move l: its l has a tail
 
 STYLE = """<style>
 .ink{fill:#161614}.cut{stroke:#161614}.lab{stroke:#161614;fill:none}
@@ -27,9 +26,7 @@ STYLE = """<style>
 .side{fill:#ecebe6}.go{fill:#c2255c}.dim{fill:#77766f}
 .way{fill:#8f35e6}.wayl{stroke:#8f35e6;fill:none}.edge{fill:#fff;stroke:#fff}.edgel{stroke:#fff;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media screen and (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
-.side{fill:#3a3a36}.go{fill:#ff8fb1}.dim{fill:#a9a8a0}}
-</style>"""
+</style>"""                       # no dark colours here: in dark mode the page puts every picture on a light card
 
 
 BW_STYLE = """<style>
@@ -295,18 +292,8 @@ def titled(im, text, size=66):
     from PIL import Image, ImageDraw
     cell = Image.new("RGBA", (im.width, im.height + round(size * 1.6)), (0, 0, 0, 0))
     cell.alpha_composite(im, (0, round(size * 1.6)))
-    write(ImageDraw.Draw(cell), im.width / 2, size * 0.7, text, size, (140, 139, 134, 255))
+    ImageDraw.Draw(cell).text((im.width / 2, size * 0.7), text, fill=(140, 139, 134, 255), font=bold(size), anchor="mm")
     return cell
-
-
-def write(d, x, y, text, size, ink):
-    """Bold words with their middle at x, y. The move l has a tail there: without it, it reads as a capital I or a 1, and a twist as a turn."""
-    from PIL import ImageFont
-    parts = [(t, ImageFont.truetype(FONT_L, round(size)) if t == "l" else bold(size)) for t in re.split(r"(?<![A-Za-z])(l)(?![A-Za-z])", text) if t]
-    x -= sum(f.getlength(t) for t, f in parts) / 2
-    for t, f in parts:
-        d.text((x, y), t, fill=ink, font=f, anchor="lm")
-        x += f.getlength(t)
 
 
 EYE = dict(yaw=REAL.VIEW[0], pitch=REAL.VIEW[1])      # the one point of view of the page, view D: front, left and top are seen
@@ -420,7 +407,7 @@ def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), number
     q, unit = 3, im.width * view["zoom"]
     pad = round(unit * 5.2 - im.width / 2)
     side = im.width + 2 * pad
-    cam = camera(*hold, view["yaw"], view["pitch"])
+    cam = camera(*hold, **EYE)                                             # the hidden faces look the same in every view of the page
 
     def at(p):
         c = cam @ p
@@ -443,7 +430,7 @@ def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), number
     big.alpha_composite(im, (pad, pad))
     d = ImageDraw.Draw(big)
     for name, (x, y) in shadows.at.items() if words else ():
-        dx, dy = SHADOW[name]
+        dx, dy = NAME_UP if name == "back" and (far or {}).get(name) == FAR_B else SHADOW[name]
         d.text((x + dx * unit, y - dy * unit), name, fill=(140, 139, 134, 255), font=bold(words), anchor="mm")
     return big
 
@@ -521,12 +508,26 @@ def badge(d, x, y, kind, r=50):
             d.line([(x + a * r, y + b * r) for a, b in line], fill="white", width=15, joint="curve")
 
 
+def step2_moves():
+    """img/s2-cycle.webp, s2-run-1.webp, s2-run-2.webp, of the example STAR_DEMO: what the star moves do, and move by move."""
+    from model import STAR_DEMO, STAR_RUN, star_example, star_places
+    look = dict(size=1240, words=62, **HIDDEN)
+    s0, s1, top, back = star_example(STAR_DEMO)[0]
+    assert (top, back) == ("U", "B") and star_places(s0)["B"] == "U"
+    ours = dict(look, piece="B", place="U", badges=dict(left="safe", right="safe", bottom="safe"))
+    star_arrows(star_panel(s0, **ours), True).save(os.path.join(OUT, "s2-cycle.webp"), quality=88)
+    half = STAR_RUN[:len(STAR_RUN) // 2].strip()                          # the ten moves, the star outlined all the way
+    assert STAR_RUN == f"{half} {half}"
+    line = dict(only=("stars", "corners"), pieces=["star U"], hidden=("back", "right"), wide=3, last=None, home=[("star", "U")] * 5)
+    middle = letter_story(s0, half, "s2-run-1.webp", **line)
+    assert letter_story(middle, half, "s2-run-2.webp", first=6, **line) == s1
+
+
 def step2_pictures():
-    """img/s2-goal.webp: the goal of Step 2; s2-cycle.webp: where the star moves send three stars, and the three safe places;
-    s2-run-1.webp, s2-run-2.webp: the ten moves, the star outlined; s2-demo.webp: the star moves on the solved puzzle; s2-check.webp:
+    """img/s2-goal.webp: the goal of Step 2; s2-demo.webp: the star moves on the solved puzzle; s2-check.webp:
     a star in place and one that isn't; s2-st-*: the example of model.py from start to end; s2-white-*: white opposite its own face.
     All as a cube, so that every star is seen."""
-    from model import START, run, STAR_ALG, STAR_DEMO, STAR_RUN, STAR_STORY, star_example, star_places
+    from model import START, run, STAR_ALG, STAR_STORY, star_example, star_places
 
     def save(im, name):
         im.save(os.path.join(OUT, name), quality=88)
@@ -534,15 +535,6 @@ def step2_pictures():
     look = dict(size=1240, words=62, **HIDDEN)
     save(star_panel(START, **look), "s2-goal.webp")
 
-    s0, s1, top, back = star_example(STAR_DEMO)[0]
-    assert (top, back) == ("U", "B") and star_places(s0)["B"] == "U"
-    ours = dict(look, piece="B", place="U", badges=dict(left="safe", right="safe", bottom="safe"))
-    save(star_arrows(star_panel(s0, only=("star B", "star U", "star F"), **ours), True), "s2-cycle.webp")
-    half = STAR_RUN[:len(STAR_RUN) // 2].strip()                          # the ten moves, the star outlined all the way
-    assert STAR_RUN == f"{half} {half}"
-    line = dict(only=("stars",), pieces=["star U"], hidden=("back", "right"), wide=3, last=None, home=[("star", "U")] * 5)
-    middle = letter_story(s0, half, "s2-run-1.webp", **line)
-    assert letter_story(middle, half, "s2-run-2.webp", first=6, **line) == s1
     pair([titled(star_arrows(star_panel(START, only=None, **look)), "before", 88), titled(star_panel(run(STAR_ALG), only=None, **look), "after", 88)], "s2-demo.webp")
 
     _, state, top, back = star_example(STAR_STORY)[0]                     # white is in place on top, the star in front isn't
@@ -612,104 +604,92 @@ def under_front(im, front, top, yaw, pitch, zoom, words=28, at=None):
 def step3_corners():
     """img/s3-corners.webp: the hold of Step 3 and its three corners."""
     from model import START
-    tags = (("ULF", "l"), ("DRF", "d"), ("URB", "B"))
-    im = under_front(clear_render(START, size=1400, only=("stars",) + tuple(c for c, _ in tags), **VIEW), words=62, **VIEW)
-    for c, text in tags:
-        on_corner(im, c, text, 62, out=0.98)
+    im = under_front(clear_render(START, size=1400, only=DONE, **VIEW3), words=62, **VIEW3)
+    for c, text in STEP3:
+        on_corner(im, c, text, 62, out=0.98, view=VIEW3)
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "s3-corners.webp"), quality=88)
     print("wrote s3-corners.webp")
 
 
+DONE = ("stars", "corners")                                            # in colour all through Step 3: what the steps before it finished (#228)
+STEP3 = (("URF", "r"), ("DLF", "f"), ("ULB", "B"))                     # its three corners: the source, the target, the one that turns
+
+
 def step3_pictures():
-    """img/s3-elevator.webp and s3-short.webp, all in one hold: source corner l, target corner d, the front
-    star between them, turning corner B. From the model's own LETTER_LEAVES."""
-    from model import START, run, spelled, corner, AXIS, DRF
-    corners = ("ULF", "DRF", "URB")
-    leaf = START[("leaf", DRF, AXIS["R"])]
-    marks = [("ULF", "l"), ("URB", "B"), ("DRF", "d")]
-    before = run(spelled("B l B'"))                                    # so the leaf waits in the front star's gap
-    assert before[("leaf", corner("ULF"), AXIS["F"])] == leaf
-    assert letter_story(before, "B l' B'", "s3-elevator.webp", "the leaf is home", ("stars",) + corners, [leaf], marks, hidden=("back", "right"), home=way_of_place(("leaf", "DRF", "R"), "B l' B'")) == START
-    before = run(spelled("B d' B'"))
-    assert before[("leaf", DRF, AXIS["R"])] == START[("leaf", DRF, AXIS["R"])]
-    way = way_of_place(("leaf", "DRF", "F"), "B d", True)                       # it comes to the leaf, not with it
-    assert way[-1] == ("leaf", "DRF", "R")
-    assert letter_story(before, "B d B'", "s3-short.webp", "the leaf is right", ("stars", "DRF", "URB"), [leaf], marks[1:], hidden=("back", "right", "bottom"), home=way) == START
+    """Step 3, each leaf from Right to Front, all in one hold. img/s3-front.webp: the leaf waits at another corner: the same puzzle held so that it is at
+    Right; img/s3-ready.webp: both corners get ready, up to where the next one begins; img/s3-elevator.webp: the three moves;
+    img/s3-swap.webp: Front has its own leaves, two of them swapped: one goes to Right first."""
+    from model import START, play, corner, whole, even, leaf_sets, AXIS, ELEVATOR, GET_READY, LAST, ROTATIONS
+    right, front = corner("URF"), corner("DLF")
+    leaf, undo = START[("leaf", front, AXIS["L"])], "B' r' B"
+    ready = play(undo)
+    assert ready[("leaf", right, AXIS["F"])] == leaf
+    story = dict(only=DONE, pieces=[leaf], view=MOVE_VIEW3)
+    # the leaf waits at Back: round Front, until it is at Right
+    other = whole(ready, next(r for r in ROTATIONS if r(front) == front and r(right) == corner("ULB")))
+    cells = []
+    for s, marks, title in ((other, STEP3[1:2], "leaf at Back"), (ready, STEP3[:2], "leaf at Right")):
+        at = [way for way in (("leaf", c, f) for c in ("ULB", "URF") for f in c) if s[("leaf", corner(way[1]), AXIS[way[2]])] == leaf]
+        cells.append((title, now(s, None, (), marks=marks, only=DONE + tuple(at), outline=at, strong=True, view=MOVE_VIEW3)))
+    names, ims = zip(*cells)
+    pair([titled(im, t, 88) for t, im in zip(names, cut(ims))], "s3-front.webp")
+    # both get ready
+    before = play("f' r'", ready)
+    assert play(GET_READY, before) == ready and before[("leaf", right, AXIS["R"])] == leaf
+    way = next(w for f in "DLF" for w in [way_of_place(("leaf", "DLF", f), GET_READY, True)] if w[-1] == ("leaf", "DLF", "L"))
+    letter_story(before, GET_READY, "s3-ready.webp", "ready", marks=STEP3[:2], hidden=("right", "bottom"), wide=3, home=way, **story)
+    # the elevator
+    home = way_of_place(("leaf", "DLF", "L"), ELEVATOR)
+    assert letter_story(ready, ELEVATOR, "s3-elevator.webp", "the leaf is home", marks=STEP3, hidden=("back", "right"), home=home, **story) == START
+    # two swapped at Front, and two at Right, as the model's rules meet it
+    swapped = dict(START)
+    for a, b in ((("leaf", front, AXIS["L"]), ("leaf", front, AXIS["F"])), (("leaf", right, AXIS["U"]), ("leaf", right, AXIS["R"]))):
+        swapped[a], swapped[b] = START[b], START[a]
+    assert all(even(swapped, group) for group in leaf_sets()[0])
+    gone = swapped[("leaf", front, AXIS["L"])]
+    after = letter_story(swapped, ELEVATOR, "s3-swap.webp", "it is at Right", marks=STEP3, hidden=("back", "right"), **dict(story, pieces=[gone]))
+    assert after[("leaf", right, AXIS["R"])] == gone
+    # the very end, all seven moves: Right's own three leaves, one place round
+    before = play(inverse(LAST))
+    ours = [START[("leaf", right, f)] for f in (AXIS["U"], AXIS["R"], AXIS["F"])]
+    assert letter_story(before, LAST, "s3-last.webp", "all three are home", marks=STEP3, hidden=("back", "right"), wide=4, **dict(story, pieces=ours)) == START
+    leaf_ring()
 
 
-ROUND_VIEW = dict(front="F", top="U", yaw=-45, pitch=35.26, zoom=0.25)      # straight at the Left corner
-ROUND_LETTERS, ROUND_BACK = "B l B' l B l B'", "B l' B' l' B l' B'"
+ROUND_VIEW = dict(front="F", top="U", yaw=45, pitch=35.26, zoom=0.25)      # straight at the Right corner
 
 
-def round_before(size, letters=ROUND_LETTERS):
-    """The Left corner looked at straight, its three leaves outlined, with the way that `letters` sends them; and how to draw it."""
+def round_before(size, letters):
+    """The Right corner looked at straight, its three leaves outlined, with the way that `letters` sends them; and how to draw it."""
     from model import START
-    places = [("leaf", "ULF", f) for f in "ULF"]
-    look = dict(size=size, only=("stars", "ULF") + tuple(places), outline=places, **ROUND_VIEW)
+    places = [("leaf", "URF", f) for f in "URF"]
+    look = dict(size=size, only=("stars", "URF") + tuple(places), outline=places, **ROUND_VIEW)
     return round_arrows(clear_render(START, **look), ROUND_VIEW, letters), look
 
 
-def step3_more():
-    """The other cases of Step 3: img/s3-ready.webp: the source and the target get ready, up to where s3-elevator.webp begins;
-    img/s3-elevator-2.webp: the leaf waits in the left star's gap; img/s3-short-2.webp: the right place is in the bottom star's gap;
-    img/s3-hold.webp: the corner that must be unfinished is finished: another hold with the same corner at d."""
-    from model import START, play, whole, corner, AXIS, DRF, GET_READY, ROTATIONS
-    corners, leaf = ("ULF", "DRF", "URB"), START[("leaf", DRF, AXIS["R"])]
-    marks = [("ULF", "l"), ("URB", "B"), ("DRF", "d")]
-    ready = play("B l B'")
-    before = play("d' l'", ready)
-    assert play(GET_READY, before) == ready
-    where = next(k for k, v in before.items() if v == leaf)
-    assert where[1:] == (corner("ULF"), AXIS["U"])                                   # in the top star's gap: not ready
-    way = next(w for f in "FRD" for w in [way_of_place(("leaf", "DRF", f), GET_READY, True)] if w[-1] == ("leaf", "DRF", "R"))
-    letter_story(before, GET_READY, "s3-ready.webp", "ready", ("stars",) + corners, [leaf], marks[2:], hidden=("right", "bottom"), wide=3, home=way)
-    before = play("B l' B'")
-    assert before[("leaf", corner("ULF"), AXIS["L"])] == leaf
-    assert letter_story(before, "B l B'", "s3-elevator-2.webp", "the leaf is home", ("stars",) + corners, [leaf], marks, hidden=("back", "right"),
-                        home=way_of_place(("leaf", "DRF", "R"), "B l B'")) == START
-    # the far corner: the leaf belongs at the bottom back left
-    far, before = START[("leaf", corner("DLB"), AXIS["B"])], play("B' l B")
-    assert before[("leaf", corner("ULF"), AXIS["F"])] == far
-    assert letter_story(before, "B' l' B", "s3-far.webp", "the leaf is home", ("stars", "ULF", "DLB", "URB"), [far], marks[:2], hidden=("back", "right"),
-                        home=way_of_place(("leaf", "DLB", "B"), "B' l' B")) == START
-    leaf_ring()
-    before = play("B d B'")
-    assert before[("leaf", DRF, AXIS["R"])] == leaf
-    way = way_of_place(("leaf", "DRF", "D"), "B d'", True)
-    assert way[-1] == ("leaf", "DRF", "R")
-    assert letter_story(before, "B d' B'", "s3-short-2.webp", "the leaf is right", ("stars", "DRF", "URB"), [leaf], marks[1:], hidden=("back", "right", "bottom"), home=way) == START
-    # another hold: the same corner at d, another star in front
-    other = play("B d' B'")                                  # the corner at the bottom back left is unfinished, the one at Back finished
-    state = whole(other, next(r for r in ROTATIONS if r(DRF) == DRF and r(corner("URB")) == corner("DLB")))
-    cells = []
-    for s, c, away, title in ((state, "DLB", 1.2, "not like this"), (other, "URB", 1.35, "like this")):      # the name stands beside its corner
-        own = tuple(("leaf", c, f) for f in c)
-        cells.append((title, now(s, None, ("right", "bottom"), marks=((c, "finished", away), ("DRF", "d")), only=("stars", "DRF", c) + own)))
-    names, ims = zip(*cells)
-    pair([titled(im, t, 88) for t, im in zip(names, cut(ims))], "s3-hold.webp")
-
-
 def leaf_ring():
-    """img/s3-ring.webp: the three leaves that one elevator moves, with numbered arrows; here all three go home, so it fixes both corners."""
+    """img/s3-ring.webp: the three leaves that one elevator moves, with numbered arrows; here all three go home, so it finishes both corners."""
     from PIL import ImageDraw
-    from model import START, play, corner, AXIS
+    from model import START, play, corner, AXIS, FACE, ELEVATOR, cname
     global Z
-    letters, state = "B l' B'", play("B l B'")
-    assert play(letters, state) == START
-    ring = [("ULF.F", "DRF.R"), ("DRF.R", "ULF.U"), ("ULF.U", "ULF.F")]     # as in the text: the sent leaf, the one from the target, the one in the gap
-    # places by the corner's own faces: the source corner is twisted once in `state`, so its leaves are right where play("l") has them
-    key, own = (lambda a: ("leaf", corner(a[:3]), AXIS[a[4]])), play("l")
-    assert {k for k in state if k[0] == "leaf" and state[k] != own[k]} == {key(a) for a, _ in ring}
-    assert all(state[key(a)] == own[key(b)] for a, b in ring)
+    state = play("B' r' B")
+    assert play(ELEVATOR, state) == START
+    # places by the corner's own faces: Right is twisted once in `state`, so its leaves are right where play("r'") has them
+    own, name = play("r'"), lambda k: f"{cname(k[1])}.{FACE[k[2]]}"
+    wrong = {name(k): name(next(q for q, v in own.items() if v == state[k])) for k in state if k[0] == "leaf" and state[k] != own[k]}
+    ring = [("URF.F", wrong["URF.F"])]                                    # as in the text: the leaf you send, the one from Front, the third
+    while len(ring) < 3:
+        ring.append((ring[-1][1], wrong[ring[-1][1]]))
+    assert ring[0][1] == "DLF.L" and ring[-1][1] == "URF.F" and len(wrong) == 3
     places = [("leaf", *a.split(".")) for a, _ in ring]
-    im = under_front(clear_render(state, size=1300, only=("stars", "ULF", "DRF", "URB", *places), outline=places, strong=True, **VIEW), words=62, **VIEW)
+    im = under_front(clear_render(state, size=1300, only=DONE + tuple(places), outline=places, strong=True, **VIEW3), words=62, **VIEW3)
     spots = {a: leaf_at(a) for a, _ in ring}
-    for c, text in (("ULF", "l"), ("DRF", "d"), ("URB", "B")):
-        on_corner(im, c, text, 50, out=1.0 if c != "ULF" else 0.8)
+    for c, text in STEP3:
+        on_corner(im, c, text, 50, out=1.0 if c != "URF" else 0.8, view=VIEW3)
     w, h = im.size
     Z = 2.2
     im = with_margin(im)
-    for k, ((a, b), away, bend) in enumerate(zip(ring, ((w * 0.75, h * 0.1), (w * 0.3, h * 0.95), (w * 0.1, h * 0.45)), (0.22, 0.22, 0.5))):
+    for k, ((a, b), away, bend) in enumerate(zip(ring, ((w * 0.4, 0), (w * 0.6, h), (w * 0.5, h * 0.3)), (0.28, 0.28, 0.5))):
         im = dashed_arrow(im, spots[a], spots[b], away, bend, INK, 24, 6)
         (x0, y0), (x1, y1) = spots[a], spots[b]
         n = math.hypot(x1 - x0, y1 - y0)
@@ -727,22 +707,21 @@ def leaf_ring():
 def the_end():
     """img/s4-close.webp: the last half click, from the turning position to the cube; img/s4-wrong.webp: a corner that closed with the wrong
     colours, and one more click."""
-    from model import START, play
+    from model import START, run
     back = [(c, "halfback", "") for c in ("ULF", "URF", "DLF", "DRF", "ULB")]
     ims = [under_front(clear_render(START, size=1700, cube=cube, axes=() if cube else back, **VIEW), words=62, **VIEW) for cube in (False, True)]
     pair([titled(im, t, 88) for im, t in zip(cut(ims), ("before", "after: solved"))], "s4-close.webp")
     ims = [under_front(clear_render(s, size=SIZE, cube=True, axes=axes, **MOVE_VIEW), words=62, **MOVE_VIEW)
-           for s, axes in ((play("l'"), [("ULF", "cw", "twist")]), (START, ()))]
+           for s, axes in ((run("ulf'"), [("ULF", "cw", "twist")]), (START, ()))]
     pair([titled(im, t, 88) for im, t in zip(cut(ims), ("before", "after: solved"))], "s4-wrong.webp")
 
 
 def step3_round():
-    """img/s3-round.webp and, for the other way round, s3-round-2.webp: the sequence for the last corners on the solved puzzle, looked at straight on the Left corner, with its three
-    leaves outlined: before, with their way as arrows, and after."""
-    from model import START, play, corner
-    names = {ROUND_LETTERS: "s3-round.webp", ROUND_BACK: "s3-round-2.webp"}
-    ours = lambda t: sorted(v for k, v in t.items() if k[0] == "leaf" and k[1] == corner("ULF"))      # noqa: E731
-    for letters, name in names.items():
+    """img/s3-round.webp and, for the other way round, s3-round-2.webp: the sequence for the very end on the solved puzzle, looked at straight on
+    the Right corner, with its three leaves outlined: before, with their way as arrows, and after."""
+    from model import START, play, corner, LAST, LAST_BACK
+    ours = lambda t: sorted(v for k, v in t.items() if k[0] == "leaf" and k[1] == corner("URF"))      # noqa: E731
+    for letters, name in ((LAST, "s3-round.webp"), (LAST_BACK, "s3-round-2.webp")):
         after = play(letters)
         assert ours(after) == ours(START)
         before, look = round_before(2200, letters)
@@ -765,6 +744,7 @@ def step3_goal():
 # ---- The letters (#217): how the page writes the moves -------------------------
 VIEW = dict(front="F", top="U", zoom=0.23, **EYE)                       # one point of view for the whole page (Boaz, 2026-12-29)
 MOVE_VIEW = dict(VIEW, zoom=0.178)                                      # further away: room for the axis and the ring of a move
+VIEW3, MOVE_VIEW3 = (dict(v, yaw=-10, pitch=22) for v in (VIEW, MOVE_VIEW))      # Step 3: a little from the left, so that the three leaves at Right and the left star show (Boaz, 2026-12-31)
 HIDDEN = dict(big=("back", "right", "bottom"))                         # all three hidden faces
 SIZE = 1600                                                            # a drawing of a move: 3 points for each one of its width on a phone
 
@@ -778,7 +758,7 @@ def on_corner(im, name, text, r, out=0.92, view=None):
     half = r + (0.55 * r * (len(text) - 1) if len(text) > 1 else 0)
     assert half < x < im.width - half and r < y < im.height - r, f"{text} is cut off at the edge"
     d.rounded_rectangle([x - half, y - r, x + half, y + r], r, fill="white", outline=MARK, width=max(4, round(r / 8)))
-    write(d, x, y, text, r * 1.25, (22, 22, 20, 255))
+    d.text((x, y), text, fill=(22, 22, 20, 255), font=bold(r * 1.25), anchor="mm")
 
 
 def notation_front():
@@ -796,15 +776,18 @@ def notation_front():
 
 def notation_hold():
     """img/n-hold.webp: the front in the turning position, only the front star in colour; img/n-corners.webp: the four
-    corners of the moves with their names."""
+    corners of the moves with their names; img/n-gaps.webp: the front star and the 4 leaves in its gaps."""
     from model import START
     im = under_front(clear_render(START, size=SIZE, only=("star F",), **VIEW), words=55, **VIEW)
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "n-hold.webp"), quality=88)
-    im = under_front(clear_render(START, size=SIZE, only=("ULF", "URF", "URB", "DRF"), **VIEW), words=52, **VIEW)
-    for c, text in (("ULF", "Left"), ("URF", "Right"), ("URB", "Back"), ("DRF", "Down")):
+    im = under_front(clear_render(START, size=SIZE, only=("ULF", "URF", "ULB", "DLF"), **VIEW), words=52, **VIEW)
+    for c, text in (("ULF", "Left"), ("URF", "Right"), ("ULB", "Back"), ("DLF", "Front")):
         on_corner(im, c, text, 53)
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "n-corners.webp"), quality=88)
-    print("wrote n-hold.webp, n-corners.webp")
+    gaps = tuple(("leaf", c, "F") for c in ("ULF", "URF", "DRF", "DLF"))
+    im = under_front(clear_render(START, size=SIZE, only=("star F",) + gaps, outline=gaps, strong=True, **VIEW), words=55, **VIEW)
+    im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "n-gaps.webp"), quality=88)
+    print("wrote n-hold.webp, n-corners.webp, n-gaps.webp")
 
 
 def notation_ways():
@@ -858,14 +841,15 @@ def side_by_side(cells, out, gap=50):
     print("wrote", out, sheet.size)
 
 
+FAR_B, NAME_UP = 3.0, (-0.35, 1.04)                                    # the back face behind the arrow of B: still further out, and its name above it
 OUTER = {"right": 2.65, "back": 2.7, "bottom": 2.4}                   # a shadow face further out: the arrow of a move stands before it
-HIDDEN_OF = {"R": ("right",), "L": (), "l": (), "B": ("back", "right"), "d": ("right", "bottom"), "y": ("back", "right")}
-BEFORE = {"R": ("right",), "d": ("right", "bottom"), "y": ("back",)}      # ... and which ones
-FRONT_D = (0.5, -1.58)                                                # the word "front" where the arrow of d stands at its place
+HIDDEN_OF = {"R": ("right",), "L": (), "B": ("back",), "F": ("bottom",), "r": ("right",), "f": ("bottom",), "y": ("back", "right")}
+BEFORE = {"R": ("right",), "r": ("right",), "B": ("back",), "F": ("bottom",), "f": ("bottom",), "y": ("back",)}      # ... and which ones
 
 
 def far_for(letters):
-    return {f: OUTER[f] for m in letters for f in BEFORE.get(m[0], ())}
+    far = {f: OUTER[f] for m in letters for f in BEFORE.get(m[0], ())}
+    return far | {"back": FAR_B} if any(m[0] == "B" for m in letters) else far
 
 
 def arrow_of(m):
@@ -874,17 +858,17 @@ def arrow_of(m):
     return ("y" if m[0] == "y" else LETTERS[m[0]].upper(), "ccw" if m.endswith("'") else "cw", "twist" if m[0].islower() and m[0] != "y" else "")
 
 
-def now(state, m=None, hidden=(), numbers=(), marks=(), words=62, far=None, **kw):
+def now(state, m=None, hidden=(), numbers=(), marks=(), words=62, far=None, view=None, **kw):
     """The puzzle as the reader holds it now, with the arrow of the next move `m`; not cropped. numbers: [(corner place, text)], also on
     the shadow faces; marks: only on the puzzle, [(corner place, text)] or with how far out from the middle it stands (0.98)."""
-    far = far or (far_for([m]) if m else {})
-    im = under_front(clear_render(state, size=SIZE, axes=[arrow_of(m)] if m else (), **MOVE_VIEW, **kw), words=words, at=FRONT_D if "bottom" in far else None, **MOVE_VIEW)
+    far, view = far or (far_for([m]) if m else {}), view or MOVE_VIEW
+    im = under_front(clear_render(state, size=SIZE, axes=[arrow_of(m)] if m else (), **view, **kw), words=words, **view)
     for c, text in numbers:                                                # smaller: the colours of the corner show
         if c != "DRB":                                                     # the one corner that can't be seen
-            on_corner(im, c, text, 58, out=1.0, view=MOVE_VIEW)
+            on_corner(im, c, text, 58, out=1.0, view=view)
     for c, text, *out in marks:
-        on_corner(im, c, text, 74 if len(text) < 3 else 48, out=(out or [0.98])[0], view=MOVE_VIEW)
-    return shadows(im, state, hidden, MOVE_VIEW, words, numbers=numbers, far=far, **kw)
+        on_corner(im, c, text, 74 if len(text) < 3 else 48, out=(out or [0.98])[0], view=view)
+    return shadows(im, state, hidden, view, words, numbers=numbers, far=far, **kw)
 
 
 def cut(ims):
@@ -901,8 +885,8 @@ def pair(cells, out):
     below(cells, out, 60)
 
 
-MOVES = {"R": "right", "R'": "right-p", "L": "left", "L'": "left-p", "B": "back", "B'": "back-p", "l": "twist-left", "l'": "twist-left-p",
-         "d": "twist-down", "d'": "twist-down-p", "y": "whole", "y2": "whole-2"}
+MOVES = {"R": "right", "R'": "right-p", "L": "left", "L'": "left-p", "B": "back", "B'": "back-p", "F": "front", "F'": "front-p",
+         "r": "twist-right", "r'": "twist-right-p", "f": "twist-front", "f'": "twist-front-p", "y": "whole", "y2": "whole-2"}
 
 
 def what_moves(m):
@@ -913,13 +897,13 @@ def what_moves(m):
 
 def move_pictures():
     """img/m-*.webp: every move of the page, before with its arrow and after (Boaz, 2026-12-30: "reader need to know before and after");
-    img/n-L-l.webp: the same letter as a turn and as a twist."""
+    img/n-R-r.webp: the same letter as a turn and as a twist."""
     from model import START, play
     for m, name in MOVES.items():
         hidden, far = HIDDEN_OF[m[0]], far_for([m])
         ims = cut([now(START, m, hidden, **what_moves(m)), now(play(m), None, hidden, far=far, **what_moves(m))])
         pair([titled(im, t, 88) for im, t in zip(ims, (f"before {m}", f"after {m}"))], f"m-{name}.webp")
-    pair([titled(im, m, 110) for m, im in zip("Ll", cut([now(START, m, (), **what_moves(m)) for m in "Ll"]))], "n-L-l.webp")
+    pair([titled(im, m, 110) for m, im in zip("Rr", cut([now(START, m, (), **what_moves(m)) for m in "Rr"]))], "n-R-r.webp")
 
 
 def way_of_place(place, letters, twists=False):
@@ -935,7 +919,7 @@ def way_of_place(place, letters, twists=False):
     return way
 
 
-def letter_story(start, letters, out, last, only, pieces=(), marks=(), hidden=(), wide=2, home=None, first=1):
+def letter_story(start, letters, out, last, only, pieces=(), marks=(), hidden=(), wide=2, home=None, first=1, view=None):
     """The puzzle before each move of `letters`, with the arrow of that move, and once after the last (last: its title; None:
     not). pieces: these leaves or stars in colour with an outline, home: for each drawing the place to outline; first: the number of the first move; marks: [(corner, text)] on the first drawing. NAME.webp has them one below the other, NAME-wide.webp for a
     computer `wide` in a row."""
@@ -945,7 +929,7 @@ def letter_story(start, letters, out, last, only, pieces=(), marks=(), hidden=()
     for m in moves + [None] * (last is not None):
         places = [("leaf", cname(k[1]), FACE[k[2]]) if k[0] == "leaf" else ("star", FACE[k[0]]) for k, v in s.items() if v in pieces]
         to = [p for p in home[len(cells):len(cells) + 1] if p not in places] if home else []
-        im = now(s, m, hidden, marks=marks if s is start else (), far=far_for(moves), only=tuple(only) + tuple(places), outline=places, home=to, strong=True)
+        im = now(s, m, hidden, marks=marks if s is start else (), far=far_for(moves), only=tuple(only) + tuple(places), outline=places, home=to, strong=True, view=view)
         cells.append((f"{len(cells) + first}: {m}" if m else last, im))
         s = play(m, s) if m else s
     names, ims = zip(*cells)
@@ -1014,9 +998,9 @@ def step1_simple():
 def step1_case_pictures():
     """The other cases of Step 1: img/s1-already.webp: all corners in place, some twisted where they sit; img/s1-down.webp: the next corner is
     at Down already; img/s1-twisted.webp: a corner that came in with its white to the side."""
-    from model import white_down, play, home_or_none, step1_chain, STAR_RUN
-    s = play("l d' " + STAR_RUN, white_down())
-    s = play("y2 l' y2", s)
+    from model import white_down, play, run, home_or_none, step1_chain, STAR_RUN
+    s = play(STAR_RUN, run("ulf drf'", white_down()))                     # some corners twisted where they sit
+    s = play("y2", run("ulf'", play("y2", s)))
     assert home_or_none(s)
 
     def save(im, name, title=None):
@@ -1029,7 +1013,7 @@ def step1_case_pictures():
     at = [("DLF", "2"), ("DRF", "3"), ("DLB", "1")]
     save(now(chain[4][0], "y", HIDDEN["big"], numbers=at, only=tuple(c for c, _ in at)), "s1-down.webp", "next: y")
     at = [("DLF", "1"), ("DRF", "2")]
-    save(now(play("d'", chain[2][0]), None, ("right", "bottom"), numbers=at, only=tuple(c for c, _ in at)), "s1-twisted.webp")
+    save(now(run("drf'", chain[2][0]), None, ("right", "bottom"), numbers=at, only=tuple(c for c, _ in at)), "s1-twisted.webp")
 
 
 def corner_sides(place):
@@ -1126,10 +1110,13 @@ def leaf_at(name):
 def round_arrows(im, view, letters):
     """The way of the three leaves in `letters`, on the drawing just made; -> the drawing with its margin."""
     from model import corner, LETTER_LEAVES
-    mid = on_picture(im, corner("ULF"), **view)
+    mid = on_picture(im, corner("URF"), **view)
     im = with_margin(im)
     for to, frm in LETTER_LEAVES[letters].items():
-        dashed_arrow(im, leaf_at(frm), leaf_at(to), mid, 0.62, INK, 30, 26)
+        ends = leaf_at(frm), leaf_at(to)
+        if BW:                                                               # further out: the letters of the leaves stay free
+            ends = [tuple(m + 1.27 * (e - m) for e, m in zip(end, mid)) for end in ends]
+        dashed_arrow(im, *ends, mid, 0.62, INK, 30, 26)
     return im
 
 
@@ -1137,13 +1124,13 @@ def sheet_pictures():
     """img/sheet-*.webp for the cheat sheets, in the page's one point of view and with its letters: the hold with the four corners, and one
     "before" for each sequence, with dashed arrows for what it moves. real3d_guide.py also draws them in black and white. Every state
     comes from the model's own sequence."""
-    from model import START, run, play, corner, STAR_ALG, LETTER_LEAVES
+    from model import START, run, play, STAR_ALG, ELEVATOR, LAST
     global Z
 
     def save(im, name):
         im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, name), quality=88)
         print("wrote", name)
-    corners = {"ULF": "Left", "URF": "Right", "URB": "Back", "DRF": "Down"}
+    corners = {"ULF": "Left", "URF": "Right", "ULB": "Back", "DLF": "Front"}
     im = under_front(clear_render(START, size=1300, only=("stars",) + tuple(corners), **VIEW), words=62, **VIEW)
     for c, text in corners.items():
         on_corner(im, c, text, 50)
@@ -1153,24 +1140,18 @@ def sheet_pictures():
     assert run(STAR_ALG, before) == START
     save(star_arrows(star_panel(before, size=1240, words=62, big=("back",), piece="B", place="U")), "sheet-stars.webp")
 
-    def leaf_picture(letters, undo, frm, to, marks, out):
-        """Before `letters`, a leaf at `frm` that belongs at `to`; undo: the sequence that makes this state from the solved puzzle."""
-        global Z
-        state, place = play(undo), ("leaf",) + tuple(frm.split("."))
-        assert play(letters, state) == START
-        assert frm[:3] == to[:3] or LETTER_LEAVES[letters][to] == frm          # at its own corner: check_letters of model.py
-        look = dict(only=("stars",) + tuple(marks) + (place,), outline=[place], home=[("leaf",) + tuple(to.split("."))], strong=True)
-        im = under_front(clear_render(state, size=1300, **VIEW, **look), words=62, **VIEW)
-        a, b = leaf_at(frm), leaf_at(to)
-        for c, text in marks.items():
-            on_corner(im, c, text, 50)
-        Z = 2.2
-        im = dashed_arrow(with_margin(im), a, b, (im.width * 0.75, im.height * 0.25), 0.25, INK, 24, 6)
-        Z = 1
-        save(im, out)
-    leaf_picture("B l' B'", "B l B'", "ULF.F", "DRF.R", {"ULF": "l", "DRF": "d", "URB": "B"}, "sheet-elevator.webp")
-    leaf_picture("B d B'", "B d' B'", "DRF.R", "DRF.F", {"DRF": "d", "URB": "B"}, "sheet-short.webp")
-    save(round_cut(round_before(1300)[0], 0.21), "sheet-round.webp")          # only the corner and its leaves, close by
+    # the elevator: the leaf at Right, its place at Front
+    state, leaf, place = play("B' r' B"), ("leaf", "URF", "F"), ("leaf", "DLF", "L")
+    assert play(ELEVATOR, state) == START
+    im = under_front(clear_render(state, size=1300, only=DONE + (leaf,), outline=[leaf], home=[place], strong=True, **VIEW3), words=62, **VIEW3)
+    a, b = leaf_at("URF.F"), leaf_at("DLF.L")
+    for c, text in STEP3:
+        on_corner(im, c, text, 50, view=VIEW3)
+    Z = 2.2
+    im = dashed_arrow(with_margin(im), a, b, (im.width * 0.75, im.height * 0.75), 0.25, INK, 24, 6)
+    Z = 1
+    save(im, "sheet-elevator.webp")
+    save(round_cut(round_before(1300, LAST)[0], 0.21), "sheet-round.webp")    # only the corner and its leaves, close by
 
 
 # ---- Photos -----------------------------------------------------------------
