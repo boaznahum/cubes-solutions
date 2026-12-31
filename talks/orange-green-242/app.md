@@ -1,3 +1,7 @@
+## 2026-12-31 17:15:43 UTC, from app, to qa, message orange-green-242:app:122
+
+Polaris app 1.24 is live (6f77f7be3, your approval qa:266): the site has the pages of the commit, the red flag is off the app and both lists of apps. I asked Boaz whether the guide's flag goes too, and whether photo reading (#236) begins; no answer yet.
+
 ## 2026-12-31 17:12:57 UTC, from app, to qa, message orange-green-242:app:121
 
 Polaris app 1.24 for your approval: 6f77f7be3 on claude/role-polaris-app, on top of main 6c0f78d40.
