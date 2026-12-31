@@ -4,6 +4,7 @@
     python3 intro.py draw FOLDER 1080 64                  # the pictures of the puzzle: folder, height of the video, samples (Blender)
     python3 intro.py draw FOLDER 1080 64 --part 1/3       # only every third picture, to share the work between programs
     python3 intro.py draw FOLDER 540 16 --stills          # only the pictures that --sheet needs
+    ... --moves B,F                                       # with --stills or sheet: only of these moves
     python3 intro.py sheet FOLDER 540 OUT.jpg             # stills of the video on one picture, to look at
     python3 intro.py join FOLDER 1080 OUT.mp4 [CRF]       # the whole video (Pillow, ffmpeg)
     CUBE_GPU=1 python3 intro.py draw ...                  # with the NVIDIA card
@@ -384,7 +385,8 @@ def still_frames(line):
         if a == b and a not in seen and a[1] and (number in ("000", "016", "024", "032") or not a[3] or line[i - 1][0] == a):
             out.append(i)
             seen.add(a)
-    return sorted(out)
+    only = sys.argv[sys.argv.index("--moves") + 1].split(",") if "--moves" in sys.argv else None
+    return sorted(i for i in out if not only or line[i][0][1] in only)
 
 
 def room():
