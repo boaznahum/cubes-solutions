@@ -19,7 +19,7 @@
 </head>
 <body class="numbered whole-moves">
 <main>
-  <p style="background:#ffe27a;color:#1a1a1a;padding:12px 14px;border-radius:10px"><strong>Preview: not finished yet, and no page links to it.</strong> New: step 2.1 has a main goal and two sub-goals: 2.1.1, 2.1.2, 2.1.3. <a href="#part-1"><strong>Go there</strong></a></p>
+  <p style="background:#ffe27a;color:#1a1a1a;padding:12px 14px;border-radius:10px"><strong>Preview: not finished yet, and no page links to it.</strong> New: 2.1.1 says what to do, with the moves. <a href="#stuck"><strong>Go there</strong></a></p>
   <div class="crumb"><img class="logo" src="assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="https://boaznahum.github.io/cubes-solutions/guides/">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bicube (Meffert's Bandaged Cube): How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> Steps 2 and 3, the layer method, are from <a href="http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged">Multiwingspan: Bandaged Cube</a>. The advanced way is by Jaap Scherphuis, from <a href="https://www.jaapsch.net/puzzles/bandage.htm">Jaap's Puzzle Page: Bicube / Bandaged Rubik's Cube</a>.</p>
@@ -467,9 +467,19 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h4 id="stuck">Step 2.1.1: into the loop</h4>
   <p><strong>Sub-goal 1:</strong> the corner is in the loop.</p>
-  <p>Only one place is outside: <strong>bottom front right</strong>. Is the corner there?</p>
-  <p><strong>No?</strong> It is in the loop. Go to <a href="#loop-1">step 2.1.2</a>.</p>
-  <p><strong>Yes? Now it is bottom front right,</strong> not in the loop. Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
+  <p><strong>What to do:</strong> look at <strong>bottom front right</strong>. It is the only place that is not in the loop. Is your corner there?</p>
+  <ul>
+    <li><strong>No:</strong> it is in the loop already. Do nothing here, go to <a href="#loop-1">step 2.1.2</a>.</li>
+    <li><strong>Yes:</strong> do these three things:</li>
+  </ul>
+  <ol>
+    <li>Turn the whole cube: <strong>white on top, blue in front</strong>.</li>
+    <li>Do the loop twice: <code>F R U F R' F2 U'</code> and again <code>F R U F R' F2 U'</code></li>
+    <li>Turn the whole cube back: <strong>orange on top, white in front</strong>.</li>
+  </ol>
+  <p>Here are the same three things with pictures:</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>Now it is bottom front right.</strong> Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/now-1a-1-wide.svg?v=1231w"><img src="img/now-1a-1.svg?v=1231w" style="max-width:384px" alt="Orange on top: the yellow-green-red corner is bottom front right"></picture>
     <figcaption>Not in the loop. Turn the whole cube.</figcaption>
@@ -497,6 +507,7 @@
 
   <h4 id="loop-1">Step 2.1.2: the loop, to the temporary destination</h4>
   <p><strong>Sub-goal 2:</strong> the corner is top front left.</p>
+  <p><strong>What to do:</strong> do the loop, <code>F R U F R' F2 U'</code>, again and again, until the corner is top front left.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/loop-wide.svg?v=1231w"><img src="img/loop.svg?v=1231w" style="max-width:384px" alt="The loop: arrows from bottom front left to top front left, to bottom back right, to top back right, to top back left, and back to bottom front left. Bottom front right and bottom back left stay grey: they are not in it"></picture>
     <figcaption>What one loop does: every corner goes along its arrow, to the next place.</figcaption>
