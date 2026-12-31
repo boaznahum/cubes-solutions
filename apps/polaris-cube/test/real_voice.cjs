@@ -15,10 +15,10 @@ const fs = require('fs'), path = require('path'), { discs, open } = require('./s
     const through = async last => { for (let k = 0; k < 150; k++) { await p.waitForFunction(() => !document.getElementById('next').disabled || app.steps[app.at].end && !app.busy, null, { timeout: 240000 }); pages++; if (await p.evaluate(last => app.steps[app.at][last], last)) return; await p.click('#next'); } wrong.add('no end'); };
     /** Looks at the clips since the last time; the last one may have been cut off, because the reader went elsewhere. */
     const take = async () => { const log = await p.evaluate(() => window.log.splice(0)); clips += log.length; log.forEach((x, i) => { different.add(x.clip); if (x.he !== (lang === 'he') || all[lang][x.text] !== x.clip) wrong.add(`"${x.text}" with ${x.clip}`); if (!x.ended && i < log.length - 1) wrong.add(`not to its end: "${x.text}"`); }); };
-    if (way === 'beginner') { await p.click('#puzzle'); await through('last'); await take(); await p.click('#lessonBack'); }
+    await p.click('#tutorialLink'); if (way === 'beginner') { await p.click('#puzzle'); await through('last'); await take(); await p.click('#lessonBack'); }
     await p.click('#step1'); if (way === 'advanced') { await take(); await p.click('[data-way=advanced]'); }
     await through('end'); await take();
-    if (way === 'advanced') for (const name of ['solved', 'wrong']) { await p.click('#restart'); await p.click('#step2'); await take(); await p.click(`[data-lesson=${name}]`); await through('last'); await take(); await p.click('#lessonBack'); }
+    if (way === 'advanced') for (const name of ['solved', 'wrong']) { await p.click('#restart'); await p.click('#tutorialLink'); await p.click('#step2'); await take(); await p.click(`[data-lesson=${name}]`); await through('last'); await take(); await p.click('#lessonBack'); }
     await take(); if (p.errors.length) wrong.add(p.errors.join()); await p.context().close();
     ok(!wrong.size && clips > 5, `${lang}, ${way}: ${pages} pages, ${clips} clips, ${different.size} different ones, each with its own sentence and to its end ${[...wrong].slice(0, 4).join(' | ')}`);
   }));
