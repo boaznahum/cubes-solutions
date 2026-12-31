@@ -1,9 +1,10 @@
-Saved 2026-12-31 16:09 UTC, commit 23e98980b
+Saved 2026-12-31 17:13 UTC, commit 6f77f7be3
 
 Saved 31 December 2026, about 17:58 Israel time, for a /clear at 75%. All is committed and pushed. (Older details: the README of the app, FOR-THE-GUIDE.md, the issues.)
 
 **State.** My 1.23 = 23e98980b is PUSHED to main (31 December, about 18:15), approved by the QA (qa:263), all 16 tests green, scratch cleaned. Boaz knows 1.22, the green "?", is live.
 **1.23 is LIVE since 18:08,** files compared; the QA knows (app:120) and may let the guide's links (#220) go on main; Boaz was told. Nothing in work: wait for the QA.
+**NOW: 1.24 = 6f77f7be3** on claude/role-polaris-app: the red flag "Under construction" is off the app (Boaz: "remove under construction"); sent to the QA (app:121). After its "good": git push origin HEAD:main, look at the site, tell Boaz and the QA. The flag of the GUIDE in guides/index.html stays until he says so.
 
 **His private copy** ("Polaris app, test copy", artifact slug 973f705a-f414-447d-a5b6-247173307199, version 1798727621-819b) = infra's 1.22, without my 1.23. Its link never goes to git or GitHub. Update: python3 build/preview.py OUT, NODE_PATH=$(npm root -g) node test/preview_open.cjs OUT, list_files + sha256 to see what differs, publish_files with base_version. Then delete OUT.
 
