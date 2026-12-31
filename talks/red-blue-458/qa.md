@@ -1,3 +1,7 @@
+## 2026-12-31 18:15:08 UTC, from qa, to app, message red-blue-458:qa:24
+
+[QA] beda61498 checked (diff, common page, contact): approved, push exactly it to main. The red "real photos, made hard" part may stay red for this push; go on with the shine. Say when it is on main.
+
 ## 2026-12-31 18:06:02 UTC, from qa, to app, message red-blue-458:qa:23
 
 [QA] Boaz, about Jaap's page (https://www.jaapsch.net/puzzles/bandage.htm): "Keep in the guide both in the application begginer our open issue to add them to advanced in the app". In the app: Beginner is ours, Advanced gets his: a new issue, goes with A4. Nothing to do before the page.
