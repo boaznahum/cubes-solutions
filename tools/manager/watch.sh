@@ -1,18 +1,18 @@
 #!/bin/bash
-# Watches the open teams without tokens. It never wakes anybody: what may be wrong goes to the manager's background queue
-# (wake.sh), so the manager hears it at its next wake (Boaz, 2026-12-28). wake.sh wait starts it and ends it.
-#   bash tools/manager/watch.sh               only while teams are open
+# One look at the open teams, without tokens and without a timer (Boaz, 2026-12-31): wake.sh take runs it at every wake of the manager.
+# What may be wrong goes to the manager's background queue, once each. Between two wakes nobody looks.
+#   bash tools/manager/watch.sh
 # STALLED: a session that the page shows as working did no step for 30 minutes (Boaz, 2026-12-28: "make sure it don't happen
 #        again"): look at it (list_events) and get it going. So the states on the page must be true.
 # No report for silence alone: nobody is woken because time passed (Boaz, 2026-12-31: "no timer wake you periodically
 # only messages"; the QUIET report, every 45 minutes, is gone).
-# FAILED: GitHub's checks on main have been red for two looks, 20 minutes. Ask the QA; nobody repairs it: the same.
+# FAILED: GitHub's checks on main are red now. Look again (tools/checks.sh) before you tell anybody. Ask the QA; nobody repairs it: the same.
 # NOBODY: no team is open any more: queue, page, a message in the chat, a call (skill manager, part F, 6).
 # WRONG: a session is not on the model and effort of its role (Boaz, 2026-12-28: "I want to get alert ... call me"): check with
 # get_session, then a message in the chat and a call (skill manager, part F, 6). Each one is told once. It reads what the sessions wrote in their
 # roles (role.sh), so it knows only what they recorded. The computer at home has no role session: its talk.sh wait writes
 # runs/hw.md on the inbox branch. No session is ever asked: that costs tokens (Boaz, 2026-12-28: "everything goes through the script").
-cd "$(git rev-parse --show-toplevel)" || exit 1
+here=$(cd "$(dirname "$0")" && pwd); cd "$(git rev-parse --show-toplevel)" || exit 1
 told="$(git rev-parse --absolute-git-dir)/watch-told"; touch "$told"
 wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wants and wasn't told yet
   git fetch -q origin claude/step2-video-inbox || return 0
@@ -41,22 +41,16 @@ stalled() { # "ID MINUTES" of every session that the page shows as working and t
     grep -qxF "stalled $id $at" "$told" || { echo "stalled $id $at" >> "$told"; echo "$id $(((now - at) / 60))"; }
   done
 }
-report() { bash tools/manager/wake.sh add watch <<<"$1" >/dev/null; }
-red=0; round=0
-while :; do
-  bad=$(wrong)
-  [ -z "$bad" ] || { report "WRONG model or effort:"$'\n'"$bad" && echo "$bad" >> "$told"; }
-  stuck=$(stalled)
-  [ -z "$stuck" ] || report "STALLED, shown as working, no step for (minutes):"$'\n'"$stuck"
-  roles=$(bash tools/role.sh list 2>/dev/null) || roles=""
-  if [ -n "$roles" ]; then
-    open=$(grep 'session_' <<<"$roles" | awk '{print $1}' | grep -vx -e manager -e hw)
-    if [ -n "$open" ]; then sed -i '/^nobody$/d' "$told"
-    else grep -qx nobody "$told" || { report "NOBODY: no team is open any more" && echo nobody >> "$told"; }; fi
-  fi
-  if [ $((round % 2)) = 0 ]; then
-    out=$(bash tools/checks.sh 2>/dev/null); [ $? = 1 ] && red=$((red + 1)) || red=0
-    [ $red -lt 3 ] || { report "FAILED on main:"$'\n'"$(grep -v -e success -e running <<<"$out")"; red=0; }
-  fi
-  round=$((round + 1)); sleep 300
-done
+report() { bash "$here/wake.sh" add watch <<<"$1" >/dev/null; }
+bad=$(wrong); [ -z "$bad" ] || { report "WRONG model or effort:"$'\n'"$bad" && echo "$bad" >> "$told"; }
+stuck=$(stalled); [ -z "$stuck" ] || report "STALLED, shown as working, no step for (minutes):"$'\n'"$stuck"
+roles=$(bash tools/role.sh list 2>/dev/null) || roles=""
+if [ -n "$roles" ]; then
+  open=$(grep 'session_' <<<"$roles" | awk '{print $1}' | grep -vx -e manager -e hw)
+  if [ -z "$open" ]; then grep -qx nobody "$told" || { report "NOBODY: no team is open any more" && echo nobody >> "$told"; }
+  else sed -i '/^nobody$/d' "$told"; fi
+fi
+out=$(bash tools/checks.sh 2>/dev/null); if [ $? = 1 ]; then
+  out=$(grep -v -e success -e running <<<"$out"); grep -qxF "$out" "$told" || { report "FAILED on main:"$'\n'"$out" && echo "$out" >> "$told"; }
+fi
+exit 0
