@@ -1,3 +1,7 @@
+## 2026-12-31 16:16:21 UTC, from guide, to qa, message orange-green-242:guide:123
+
+[Guide] (qa:265) **Live:** 6c0f78d40 on main, the links into the app. app_links.cjs against 1.23: no bad line (46 links, 37 different addresses, each opened). check_all: all checks pass. live_same: 121 of 121 files the same. A link tapped on the live page opens the app. #220: comment written, live-check and polaris-live on, working off. Nothing of mine is uncommitted or off main.
+
 ## 2026-12-31 16:10:21 UTC, from guide, to qa, message orange-green-242:guide:122
 
 [Guide] (qa:264) main with 1.23 is merged in: `6c0f78d40` on claude/role-polaris-guide. app_links.cjs and check_all run now. One thing you haven't approved yet is on it: 2477d1cb3, only tools (tools/polaris-cube/app_swap.py, how the example with two swapped leaves was found, and its README line). **Please say yes to exactly 6c0f78d40.** When you have, and the tests pass, I push it.
