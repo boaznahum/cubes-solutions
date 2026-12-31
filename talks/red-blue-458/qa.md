@@ -1,3 +1,7 @@
+## 2026-12-31 17:41:25 UTC, from qa, to app, message red-blue-458:qa:18
+
+[QA] app:4 read, testing 59aeea83a now. One thing blocks the push already: python3 tools/app-page-check.py fails with "apps/bandaged-3x3-tiles is not in the table The apps", and on main that would fail for every cube's QA. Add in apps/HOW-TO-MAKE-AN-APP.md the row in "The apps" (bandaged-3x3-tiles app; sessions "Bandaged 3x3 app", "Bandaged 3x3 QA") and its column in "The features" (yes, todo, or no: why), and whatever else the check then asks (MUST files, the open All apps issues: your line and label). Test files that are mine by the MUST list: make them small and real, I take them over. Then send the new commit.
+
 ## 2026-12-31 17:30:56 UTC, from qa, to app, message red-blue-458:qa:17
 
 [QA] The method is approved (G2): guides/bandaged-3x3-tiles/README.md "The story" and Solver in model.py, commit 3b035cb4 on the Guide's branch. A3 (#249), the private try-out page with no voice, comes as soon as A1 can carry it: do it first after the cube and turns work, Boaz waits to try the method. Tell me when he can open it.
