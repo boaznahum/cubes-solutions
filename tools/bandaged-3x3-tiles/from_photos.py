@@ -63,3 +63,32 @@ if __name__ == "__main__":
             for b, v in blocks.items():
                 print("   ", M.block_places(st, b), v, "" if b not in M.PAIRS else "pair")
         print("side turns to ready:", [m for m in ("U", "U'", "U2") if M.shape(M.move(st, m)) == M.shape(M.SOLVED)])
+        # the pairs by their colours, on this cube turned to ready; then the page's way, step by step
+        _, more = 0, [M.SOLVED]
+        want = {}
+        for b in M.PAIRS:
+            who = next(p for p in M.PAIRS if set(p.split("-")) == {c for _, c in blocks[b]})
+            want[frozenset(M.block_places(M.move(st, "U2"), b))] = who
+        place = {M.BLOCK_OF[p]: who for ps, who in want.items() for p in ps}
+        number = {b: n for n, b in enumerate(("white-green-red", "white-green-orange", "white-blue-red", "yellow-blue-red", "yellow-blue-orange", "yellow-green-orange", "yellow-green-red"), 1)}
+        for b in number:
+            print("place", number[b], "has the", place[b], "pair")
+        met = {M.order(M.SOLVED)}
+        for x in more:
+            if all(M.block_places(x, place[b]) == M.BLOCKS[b] for b in M.PAIRS):
+                break
+            for c in M.CIRCLES.values():
+                y = M.run(c, x)
+                if M.order(y) not in met:
+                    met.add(M.order(y))
+                    more.append(y)
+        else:
+            raise SystemExit("these pairs can't be reached: a photo was read wrong")
+        way = M.Solver(x)
+        way.solve()
+        assert way.st == M.SOLVED or M.shape(way.st) == M.shape(M.SOLVED) and all(way.at(b) == b for b in M.PAIRS)
+        y = x
+        for c in way.used:
+            y = M.run(M.CIRCLES[c], y)
+            print(f"{c}: {M.CIRCLES[c]}   ->", ", ".join(f"{b} at {number[M.BLOCK_OF[M.block_places(y, b)[0]]]}" for b in M.PAIRS[:0] + list(number)))
+        print(len(way.moves), "turns")
