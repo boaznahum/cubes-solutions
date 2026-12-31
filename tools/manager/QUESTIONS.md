@@ -147,7 +147,7 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1x. *Notification.* **[Polaris guide]** (30 December, 09:36) The whole new guide is live (#222): https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
-1y. *Task.* **[Polaris guide]** (31 December, 10:02) The site guide still has the old move letters and the old Step 3. The Guide can't update it until you type `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
+Answered: (31 December, the Polaris guide's effort: its record shows medium; the QA is asked to let the Guide begin.)
 
 1z. *Task.* **[Polaris app and video]** (31 December, 00:53) Both chats are on Fable 5.2 (app high, video medium); the rule is Opus, medium. If you didn't choose that, type `/model opus` and `/effort medium` in each: app https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r , video https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf . The Polaris guide is back on Opus.
 
