@@ -1,11 +1,11 @@
-Saved 2026-12-31 17:04 UTC, commit ccae0f19f
+Saved 2026-12-31 17:07 UTC, commit dd49272ac
 
-# Memory of bandaged-3x3-tiles-qa, 31 December 2026, evening
-- PLAN: tools/bandaged-3x3-tiles/PLAN.md on my branch (not on main). READ FIRST. His 7 answers in section 5, his photos in section 6. Don't ask those questions again.
-- He typed "Go" (31 December), then wanted the photos first. PHOTOS ARE COMPLETE: tools/bandaged-3x3-tiles/photos, with README, on my branch. Ask for no more.
-- So the work can start. NOTHING has started: no worker has an order, no issues, no labels.
-- NEXT, in this order: 1. models. Rule: QA Sonnet, medium; I ran on Opus, high, which he had switched himself; I asked, he hasn't answered. After the clear check get_session: still Opus: ask in one line, or he says "stay on Opus". 2. Guide, App, Video must be on Opus, medium: get_session of each; wrong: he changes them himself, tell him which. 3. Q1 of the plan, then give the Guide G1a and G1b (the branch claude/role-bandaged-3x3-tiles-qa has PLAN, photos, explore.py, shapes.py, scramble.py, way_back.py: they need it, so merge it to main or name the branch), then G2; App A1 when G1a, G1b are approved, A2 after G1a. Video waits until G3.
-- Tell the three workers in talk red-blue-458 that "all on Sonnet" ends; the manager changes the row in rules/sessions.md ("all on Sonnet for now").
-- His scramble: scramble-2026-12-31.json, read twice (blurred and sharp photos), the same cube. Way back, 10 turns, white on top, blue in front, orange right: B2 R B R2 F2 U' R B' R' U. He has these turns in the chat and may be solving it now; if it goes wrong: six photos, way_back.py.
-- He likes: one thing at a time, tables, a picture when he asks "show me". He also talks with a voice assistant beside this chat: its record is only background, not his order.
+# Memory of bandaged-3x3-tiles-qa, 31 December 2026
+- PLAN: tools/bandaged-3x3-tiles/PLAN.md on my branch. READ FIRST. His answers in section 5: don't ask again. Photos complete (tools/bandaged-3x3-tiles/photos).
+- He said "Go" (31 December). Q1 DONE: 4 labels, issues #238-#253, plan updated. Row in the common page comes with A1.
+- QA stays on Sonnet medium (checked). Asked him to type /model opus in the chats of Guide, App, Video. WAITING for that; check get_session of each.
+- THEN: order in talk red-blue-458 to guide: G1a (#241) and G1b (#242), then G2 (#243); name my branch (PLAN, photos, explore.py, shapes.py are there); say "all on Sonnet" ends. App: A1 when G1a, G1b approved, A2 after G1a. Video waits until G3.
+- Manager told (queue) to change the row in rules/sessions.md.
+- His scramble: scramble-2026-12-31.json; way back B2 R B R2 F2 U' R B' R' U (white top, blue front, orange right). He has it.
+- He likes: one thing at a time, tables, a picture when he asks "show me". A voice assistant's record beside this chat is background, not his order.
 - Team: Guide session_01YRgLpZoBvLyNms6idjkvvi, App session_01YRgLpbkqqvt1vDzJZNLTV6, Video session_01YRgLpbE3BE4o2u6yNRAFWT, asleep.
