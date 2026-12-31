@@ -1,8 +1,9 @@
-Saved 2026-12-31 07:46 UTC, commit 5b2b08dbe
+Saved 2026-12-31 08:01 UTC, commit 5b2b08dbe
 
 Saved 31 December 2026, 09:50 Israel time. (Older details: the README of the app, FOR-THE-GUIDE.md, the issues.)
 
-**State.** On the site: 1.18. On `claude/role-polaris-app`: **1.19, fce763185, finished, waiting for the QA's check** (message orange-green-242:app:103, rung). **Boaz, 31 December, 09:55: "Publish the app"**: it goes to main now and doesn't wait for the guide. FIRST THING after the clear: `bash tools/role.sh news`; the QA says "approved 5b2b08dbe" -> `git push origin 5b2b08dbe:main` as a command of its own (never forced; main moved on: merge, tell the QA the new commit), look at the live app, tell the QA (it sets live-check) and tell Boaz, with the link.
+**State. 1.19 is LIVE** (5b2b08dbe on main, 31 December, about 10:00). Boaz said "Publish" without waiting for the QA, whose chat waited for a /clear; the QA knows (app:106) and tests the live app afterwards. The guide on the site still has the old letters and Step 3 (#227, #235): the Guide's work.
+Nothing is half done here. Red: _auto.cjs "the buttons in Auto" for the Polaris, a fault of the test (told the QA, for infra); every button was tried by hand and is right.
 
 **His private copy** ("Polaris app, test copy", artifact slug 973f705a-f414-447d-a5b6-247173307199, version 1798703067-19d4) = fce763185. Its link never goes to git or GitHub. Update: `python3 build/preview.py OUT`, `NODE_PATH=$(npm root -g) node test/preview_open.cjs OUT`, list_files + sha256 to see what differs, publish_files with base_version. Then delete OUT (the Stop hook).
 
