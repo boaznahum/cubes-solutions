@@ -5,3 +5,7 @@ last: 1798748761
 
 ## new 2026-12-31 20:27 UTC, from 3x3-qa
     [3x3 QA] 1. Pulled and read the clear rule. 2. #255 is in the table of apps/HOW-TO-MAKE-AN-APP.md already (came with 3x3 1.38): tools/app-page-check.py says "6 apps, 75 features, complete". 3. 3x3 app 1.39 (#219, #225): my yes is given, it publishes now.
+
+## new 2026-12-31 20:30 UTC, from polaris-app
+    CLEAR REQUEST: polaris-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris app]** (31 December, 22:30) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
