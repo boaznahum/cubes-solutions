@@ -287,11 +287,16 @@ def page():
 
   <h3 id="shape-rule">What to do</h3>
   <p>Take your mixed cube and hold it right: the <strong>white centre on top, the blue one in front, the orange one on the right</strong>. A centre is the middle square of a side.</p>
-  <p>Mostly only one or two sides can turn, and your hands find out which. You turn one side until another side can turn too, then you go on with that one. Again and again, until the pattern is right:</p>
+  <p>Mostly only one or two sides can turn, and your hands find out which. You turn one side until another side can turn too, then you go on with that one.</p>
+  <p><strong>This is a loop.</strong> You do numbers 1 to 6, then you begin again at 1, round after round, until the pattern is right. Here you begin to turn; all before this was only to read.</p>
   <ol>
     <li><strong>Find the single corner:</strong> three small tiles, white, blue and orange. <strong>Only the sides that meet at this corner can turn.</strong> So you never have to look at the rest.</li>
     <li><strong>Try these sides</strong> with a gentle push. Red and yellow never turn. Which of the others move?</li>
-    <li><strong>Choose</strong> one that moves, but not the one you have just turned. Two to choose from? <strong>Blue before orange before green before white.</strong></li>
+    <li><strong>Choose</strong> one side that moves. Two or three move? <strong>Blue before orange before green before white.</strong>
+      <ul>
+        <li>First round: you have turned nothing yet, so any of them is allowed.</li>
+        <li>From the second round on: not the side that you turned in the round before. That would only undo your work.</li>
+      </ul></li>
     <li><strong>Turn it a quarter turn and stop.</strong> The single corner has moved along. Try the <strong>other</strong> sides that meet there now: does one of them move? Then this is a <strong>good stop</strong>. Only try it, don't turn it yet. Do the same after a half turn and after three quarters.</li>
     <li><strong>Go to the good stop.</strong>
       <ul>
