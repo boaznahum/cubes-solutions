@@ -1,7 +1,9 @@
 // Is each issue of the Polaris app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
 // issues: also compares with GitHub: an open issue of the app without a test here, or live (../../shared/test/_live.cjs) and not done (exit 1 for each).
-const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { open, rest, state } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+const { live } = require('../../shared/test/_live.cjs'), { execFile, execFileSync } = require('child_process'), path = require('path'), { open, rest, state } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+/** An issue that has a script of its own: done when that ends without an error. */
+const own = (says, script, ...a) => ({ says, test: () => new Promise(r => execFile('node', [path.join(__dirname, script), ...a], { timeout: 600000 }, (e, out, err) => r([!e, e ? (out + err).split('\n').filter(l => l && !l.startsWith('ok')).slice(0, 3).join('; ').slice(0, 400) || String(e) : (out.trim().split('\n').at(-1) || 'ok').slice(0, 200)]))) });
 const TESTS = {
   154: { says: 'the whole app', test: async ({ page }) => {
     // Its parts one after the other (PLAN.md). The flag "Under construction" went away with 1.0 and is back since 1.10, both on Boaz's word: in the title and in the two lists of apps.
@@ -82,6 +84,17 @@ const TESTS = {
     }
     const wrong = runs.filter(r => !r[1]).map(r => r[0]), seen = drawn.every(n => n > 60); return [runs.length > 4 && !wrong.length && seen, `${runs.length} runs, each shown before it turns${wrong.length ? `, not in ${wrong}` : ''}; on the picture pink, cyan, arrows: ${drawn} points`, !errors.length];
   } },
+  223: own('after another app the page begins where the reader was', 'reload.cjs'),
+  224: own('it pauses when the reader leaves', 'away.cjs'),
+  225: { says: 'a fourth speed, between normal and fast', test: async ({ page }) => { const p = await page(undefined, { at: '' }); await p.click('#choose'); await p.click('#list button:nth-child(1)'); await p.waitForSelector('#guide:not([hidden])'); const l = []; for (let k = 0; k < 4; k++) { l.push(await p.getAttribute('#speed', 'data-now')); await p.click('#speed'); } const s = l.join(), all = ['slow', 'normal', 'quick', 'fast'], i = all.indexOf(l[0]); return [s === [...all.slice(i), ...all.slice(0, i)].join(), `the button: ${s}`, !p.errors.length]; } },
+  226: { says: 'a help that says how to use the app', test: async ({ page }) => { const p = await page(undefined, { at: '' }), n = await p.locator('#help').count(); return [false, n ? 'there is a help now: this test must look at it' : 'there is no help yet', !n && !p.errors.length]; } },
+  227: own('the new Step 3, one move for every leaf', 'leaves.mjs'),
+  229: { says: '"Home" in place of "New cube"', test: async ({ page }) => { const p = await page(undefined, { at: '' }); await p.click('#choose'); await p.click('#list button:nth-child(1)'); await p.waitForSelector('#guide:not([hidden])'); const word = (await p.textContent('#restart')).trim(); await p.click('#restart'); return [word === 'Home' && await p.isVisible('#begin'), `the button "${word}"`, !p.errors.length]; } },
+  230: { says: 'the first screen shows one link "Tutorial"', test: async ({ page }) => { const p = await page(undefined, { at: '' }), n = await p.locator('#begin a[href*="learn="], #begin a[href*="ready="], #begin [data-lesson]').count(), one = await p.locator('#begin #tutorialLink').count(); await p.click('#tutorialLink'); const l = await p.locator('#tutorial button, #tutorial a').count(); return [!n && one === 1 && l > 25, `${one} link and ${n} examples on the first screen, ${l} on the page Tutorial`, !p.errors.length]; } },
+  231: own('"Back" at the top, beside "Home"', 'back.cjs'),
+  232: own('what a step has finished stays', 'steps_kept.mjs'),
+  233: own('the list "Moves" leads back to the step', 'moves_close.cjs', '390x664'),
+  234: { says: 'a shorter introduction that can be skipped', test: async ({ page }) => { const p = await page(undefined, { at: '' }); await p.click('#choose'); await p.click('#list button:nth-child(1)'); await p.waitForSelector('#skipIntro:not([hidden])'); const n = await p.evaluate(() => app.steps.filter(s => s.stage === 'intro').length); await p.click('#skipIntro'); await p.waitForFunction(() => app.steps[app.at].stage === 'start'); return [n <= 16, `${n} pages; "Skip intro" goes to the cube`, !p.errors.length]; } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('polaris-cube'));
 (async () => {
