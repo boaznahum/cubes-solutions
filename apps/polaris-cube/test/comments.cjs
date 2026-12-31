@@ -4,6 +4,7 @@
 const { live } = require('../../shared/test/_live.cjs'), { execFile, execFileSync } = require('child_process'), path = require('path'), { open, rest, state } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
 /** An issue that has a script of its own: done when that ends without an error. */
 const own = (says, script, ...a) => ({ says, test: () => new Promise(r => execFile('node', [path.join(__dirname, script), ...a], { timeout: 600000 }, (e, out, err) => r([!e, e ? (out + err).split('\n').filter(l => l && !l.startsWith('ok')).slice(0, 3).join('; ').slice(0, 400) || String(e) : (out.trim().split('\n').at(-1) || 'ok').slice(0, 200)]))) });
+const PHOTOS = ['blue', 'green', 'orange', 'red', 'white', 'yellow'].map(c => path.join(__dirname, `../../../tools/polaris-cube/photos/mixed1-${c}-star-straight.jpg`));      // one mixed cube
 const TESTS = {
   154: { says: 'the whole app', test: async ({ page }) => {
     // Its parts one after the other (PLAN.md). The flag "Under construction" went away with 1.0 was back from 1.10 on and is gone since 1.24, each time on Boaz's word: from the title and from the two lists of apps.
@@ -61,7 +62,11 @@ const TESTS = {
     }
     return [good, said.join('; '), clean];
   } },
-  209: { says: 'photos: a number and a trash icon on each one', test: async ({ page }) => { const p = await page(undefined, { at: '' }), n = await p.locator('#files').count(); return [false, n ? 'there are photos now: this test must look at them' : 'the app has no photos yet', !n && !p.errors.length]; } },
+  209: { says: 'photos: a number and a trash icon on each one', test: async ({ page }) => {
+    const p = await page(undefined, { at: '' }); await p.setInputFiles('#files', PHOTOS.slice(0, 3)); await p.waitForFunction(() => document.querySelectorAll('#thumbs > div').length === 3 && !document.querySelector('#reading.busy'), null, { timeout: 60000 });
+    const numbers = () => p.locator('#thumbs b').allTextContents(), was = (await numbers()).join(), trash = p.locator('#thumbs .link'), big = await trash.evaluateAll(l => l.every(b => b.getBoundingClientRect().width >= 40 && b.getBoundingClientRect().height >= 40)), many = await trash.count(); await trash.nth(1).click(); const left = (await numbers()).join();
+    return [was === '1,2,3' && many === 3 && big && left === '1,3', `the numbers ${was}, ${many} trash icons; one tap on the second: ${left}`, !p.errors.length];
+  } },
   217: { says: 'the moves and their names, before Step 1', test: async ({ page }) => {      // one introduction: which side is the front, the four corners, then every move, played; and each move on a page of its own; is it true what they show: lesson.mjs
     const p = await page(undefined, { at: '' }); await p.click('#tutorialLink'); await p.click('#puzzle'); await p.waitForSelector('#guide:not([hidden])'); const r = await p.evaluate(() => ({ ids: app.steps.map(s => s.id), played: [...new Set(app.steps.flatMap(s => s.turn).filter(m => ['turn', 'twist'].includes(m.kind)).map(m => m.what))].length })), place = ['front', 'corners', 'R', 'r', 'read'].map(x => r.ids.indexOf(x)), order = place.every((n, k) => n >= 0 && (!k || n > place[k - 1]));
     await p.click('#lessonBack'); await p.waitForSelector('#tutorial:not([hidden])'); const links = await p.locator('#oneMove a').evaluateAll(l => l.map(a => new URLSearchParams(a.hash.slice(1)).get('step'))); await p.click('#oneMove a >> nth=1'); await p.waitForSelector('#guide:not([hidden])'); const one = await p.evaluate(() => ({ ids: app.steps.map(s => s.id), alone: app.steps.filter(s => s.sequence && s.id !== 'read').every(s => s.turn.length === 1 && s.arrows) })), missing = links.filter(x => !one.ids.includes(x));
@@ -98,7 +103,10 @@ const TESTS = {
   232: own('what a step has finished stays', 'steps_kept.mjs'),
   233: own('the list "Moves" leads back to the step', 'moves_close.cjs', '390x664'),
   234: { says: 'a shorter introduction that can be skipped', test: async ({ page }) => { const p = await page(undefined, { at: '' }); await p.click('#choose'); await p.click('#list button:nth-child(1)'); await p.waitForSelector('#skipIntro:not([hidden])'); const n = await p.evaluate(() => app.steps.filter(s => s.stage === 'intro').length); await p.click('#skipIntro'); await p.waitForFunction(() => app.steps[app.at].stage === 'start'); return [n <= 16, `${n} pages; "Skip intro" goes to the cube`, !p.errors.length]; } },
-  236: { says: 'a scrambled cube read from photos', test: async ({ page }) => { const p = await page(undefined, { at: '' }), n = await p.locator('#files').count(); return [false, n ? 'there are photos now: this test must look at them' : 'not begun, the app has no photos yet', !n && !p.errors.length]; } },
+  236: { says: 'a scrambled cube read from photos', test: async ({ page }) => {      // more: photo_page.cjs, photos.mjs
+    const p = await page(undefined, { at: '' }); await p.setInputFiles('#files', PHOTOS); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); const read = /check=([A-Z]{78})/.exec(p.url())?.[1] || ''; await p.click('#checkYes'); await p.waitForSelector('#guide:not([hidden])'); const ends = await p.evaluate(() => app.steps.at(-1).end && app.steps.length);
+    return [read.length === 78 && !!ends, `six photos, "Is this your cube?", and ${ends} pages to the solved cube`, !p.errors.length];
+  } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('polaris-cube'));
 (async () => {
