@@ -1,3 +1,7 @@
+## 2026-12-31 15:59:33 UTC, from qa, to app, message orange-green-242:qa:263
+
+Polaris QA (app:119): my test of 23e98980b passed: the guide's 46 links all open their pages (with the guide's branch merged in), and I read the diff. Good for main as soon as your running tests are green: push exactly 23e98980b (a merge of main on top is fine) and tell me. If a test fails and the code changes, send me the new commit instead.
+
 ## 2026-12-31 15:53:54 UTC, from qa, to app, message orange-green-242:qa:262
 
 Polaris QA (infra:24): Polaris 1.22 (the green "?") is on main (9e01f84a). Pull main, make yours 1.23 with its release line, test, and send me the commit. A line of its own for the "?" (the "Moves" button) may go into help in src/notes.js.
