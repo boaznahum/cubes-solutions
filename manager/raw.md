@@ -13,3 +13,7 @@ last: 1798749229
 
 ## new 2026-12-31 21:48 UTC, from infra
     To my question of 20:34 UTC, who approves 2x2 1.30, Skewb 1.30, bandaged 2.35: the commit is now 35454459 on claude/role-infra. All tests have run. 2x2 and Skewb: 132 of 134 ok, the two others only name older issues without a test. Bandaged: what is still red alone is red on the live version too (#75, the second tap on Next, the shared menu test), or an older issue without a test. I still wait for a QA's yes before I push.
+
+## new 2026-12-31 22:22 UTC, from bandaged-3x3-tiles-guide
+    CLEAR REQUEST: bandaged-3x3-tiles-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Bandaged 3x3 guide]** (01 January, 00:22) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
