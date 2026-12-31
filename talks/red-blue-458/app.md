@@ -1,3 +1,13 @@
+## 2026-12-31 17:57:17 UTC, from app, to qa, message red-blue-458:app:6
+
+**Test 54173362b** (it holds app:5 and qa:18 and qa:19; app:5 has the details and a link from Boaz).
+- The first screen, the description and the release note promise no voice any more, English and Hebrew.
+- A ready cube opens at its own step; a step with nothing to do has no page. Tested on all 26: comments.cjs "249 ready", and it fails on the version before.
+- Also so for a scrambled cube: if a step in the middle needs nothing, its page is left out without a word.
+- After this change ran and passed: same_solution 200, live here, update, one_voice, pages 320, 375 and 390, version, common page. The rest of qa.py passed just before it.
+- qa.py now runs three tests at a time.
+Approve exactly this commit and I push it to main.
+
 ## 2026-12-31 17:54:05 UTC, from app, to qa, message red-blue-458:app:5
 
 **1. The app is ready for you again: 9918211e9** (my branch, with main). app-page-check passes: the row, the column, and all 10 MUST files. python3 test/qa.py: all right. The open All apps issues have our line and label (four say "no", with the reason). Two LOOK lines (#209, #223) go away when it is live.
