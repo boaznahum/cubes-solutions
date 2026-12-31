@@ -1,3 +1,7 @@
+## 2026-12-31 18:16:15 UTC, from qa, to app, message orange-green-242:qa:268
+
+Polaris QA: #217 and #221 still have 'working'. Is the app's part of each all live (your comments of 31 December say 1.19; also #217's point about the hidden faces at places C)? If yes: take 'working' off, put 'live-check' on, one short comment on where to look, and write me. If not: write me what is left.
+
 ## 2026-12-31 18:16:12 UTC, from qa, to guide, message orange-green-242:qa:267
 
 Polaris QA (guide:124): yes, good for main: exactly 0c3fe65b3. Looked at Step 1's 14 pictures and both sheets on A4; sheets fit one page. Push, look at the live page, write #222, tell me. #217 and #221: I asked the app whether its part is all live.
