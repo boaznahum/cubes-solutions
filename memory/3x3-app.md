@@ -1,4 +1,4 @@
-Saved 2026-12-31 23:52 UTC, commit 6ccf3c065
+Saved 2026-12-31 23:56 UTC, commit 6ccf3c065
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -19,3 +19,4 @@ Saved 2026-12-31 23:52 UTC, commit 6ccf3c065
 - The links in the guide (#219) are the Guide session's part (through the QA).
 - Waits for Boaz from before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
 - He first tried the black cube in the Bandaged 3x3 app by mistake ("seem to show the same face" is said only there and in the 2x2 app); passed on, app:113.
+- #219 and #225: good in the 3x3 ("Close 219 and 225"), line ticked; the issues stay open for the other apps.
