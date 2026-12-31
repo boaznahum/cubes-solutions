@@ -1,10 +1,10 @@
-Saved 2026-12-31 21:03 UTC, commit f375880f7
+Saved 2026-12-31 21:06 UTC, commit 52ce07e8d
 
 # Memory of bandaged-3x3-tiles-guide, 31 December 2026, night
 
 **Where it stands**
 - Boaz is reading the guide himself and sends remarks in my chat. He wrote "My comments don't response till I finish": he may send more. Collect them, short answers.
-- All on MY BRANCH, f375880f726b8ae2c6f1a53de7b8db932ef2cefb, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
+- All on MY BRANCH, 52ce07e8d2dd5ce36257cb851789053b474f4095, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
 - **Private preview:** https://claude.ai/artifact/5vzbk3tzvdW6zitrSoZY7t (slug 27ee7899-d803-48ff-b3eb-238062fc4c2b, version 1798744922-420b). UPDATED since with all his remarks (get_artifact gives the live version). He tries step 1 with his cube from it now. The picture 'Ready / Not ready' (section Ready: how do you know?): "this is much better ... much, much better": pictures like this one, few words, are what he wants, also for the numbers 1 to 5 of What to do. To update: python3 tools/guide-preview.py bandaged-3x3-tiles HEAD DIR "note" parts; cp guides/assets/logo/logo-round-big.webp DIR/assets/logo/; python3 tools/preview-one-file.py DIR; publish_files with slug and base_version (3 pages, assets/logo.js, style.css, zoom.js, logo/ 3 files).
 
 - **He reads this one now** (his words: "give me a link in the Git to GitHub", because the artifact loads slowly): https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/ , folder preview/bandaged-3x3-tiles on main only (e95b152c9), linked from nowhere. Update: a worktree of origin/main, tools/guide-preview.py into its preview/ folder, commit, git push origin HEAD:main. Delete the folder when the guide itself is live.
@@ -28,3 +28,4 @@ Saved 2026-12-31 21:03 UTC, commit f375880f7
 - Done: before/after with arrows for the six (figures "six-does"), round pictures before every circle turn by turn, also backwards; chapter renamed by him "Places and circles: instructions for steps 2 to 4". His rule: before a list of turns, always one picture with arrows of what it does.
 - Done (his wish): the number of the place stands on every picture of steps 2 to 4 (places= in P), and a goal picture for each part. He is at step 2, part 1.
 - Done (his wish): the left side beside the back on all pictures of steps 2 to 4 ("I can find it easily"); "Find your case" text. He took the yellow-green-red pair (at place 3) for the white-green-red one (at 7), because places had names in brackets: brackets are gone. Sent him a picture of his cube (my_cube.py).
+- Done (his wish): the parts are numbered 1.1 to 3.3. He did 2.1; at 2.2 his white-green-orange pair is at place 1: the four circles (figure 71), then 2.3.
