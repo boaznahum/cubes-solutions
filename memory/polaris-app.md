@@ -1,4 +1,4 @@
-Saved 2026-12-31 15:55 UTC, commit 23e98980b
+Saved 2026-12-31 15:59 UTC, commit 23e98980b
 
 Saved 31 December 2026, about 17:58 Israel time, for a /clear at 75%. All is committed and pushed. (Older details: the README of the app, FOR-THE-GUIDE.md, the issues.)
 
@@ -6,7 +6,7 @@ Saved 31 December 2026, about 17:58 Israel time, for a /clear at 75%. All is com
 
 **NOW, my 1.23 = 23e98980b** on claude/role-polaris-app (main 9e01f84a merged): the guide's words (from_guide.py), cubes p14 to p20 for the guide's links, page ids gaps and stays, "This is an example.", three own lines in the help, the release line, comments.cjs 226. The QA has the commit (answer to qa:262).
 - **Tests were running at 17:57** in the background, 4 at a time; each writes /tmp/claude-0/s/265002702096/scratchpad/o/NAME, its last line is "exit N": links, open, comments, page, keep, hand, script, glink, titles, said, leaves_kept, steps_kept, lesson, keys, live, player. A file missing or without "exit": run it again (app_links.cjs: in a worktree of claude/role-polaris-guide with my branch merged in; link_open.cjs needs the folder of build/preview.py). All green: tell the QA; red: look, fix.
-- **Then:** the QA approves exactly that commit, git push origin HEAD:main (never forced), look at the live page, labels and lines of #219, #220, #226, tell the QA. Only after that may the guide's links (claude/role-polaris-guide) go on main: say so to the QA.
+- **Then:** the QA HAS APPROVED 23e98980b (qa:263), to push as soon as my tests are green (a merge of main on top is fine; other code: a new approval): git push origin HEAD:main (never forced), look at the live page, labels and lines of #219, #220, #226, tell the QA. Only after that may the guide's links (claude/role-polaris-guide) go on main: say so to the QA.
 - Clean up after the tests: git worktree remove --force /tmp/claude-0/s/265002702096/scratchpad/g, and delete out, o, links beside it (the Stop hook speaks of out: it is only the built copy).
 
 **His private copy** ("Polaris app, test copy", artifact slug 973f705a-f414-447d-a5b6-247173307199, version 1798727621-819b) = infra's 1.22, without my 1.23. Its link never goes to git or GitHub. Update: python3 build/preview.py OUT, NODE_PATH=$(npm root -g) node test/preview_open.cjs OUT, list_files + sha256 to see what differs, publish_files with base_version. Then delete OUT.
