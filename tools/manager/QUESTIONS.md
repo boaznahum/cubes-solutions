@@ -39,7 +39,6 @@ Nothing.
 
 ## Clear requests
 
-- **[Clear Cube infra]** (31 December, 09:43) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
 - **[Clear Polaris QA]** (31 December, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 - **[Clear Polaris video]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 
@@ -154,7 +153,7 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays paused; to infra.)
 
-2c. *Question.* **[All apps]** (30 December, 19:45) #226, a help on how to use the app: in the menu (A, advised) or a "?" button (B)?
+Answered: (#226, 31 December, in the Polaris app's chat: "Button in nice color": a "?" button, not in the menu; to infra. Colour and place: show a picture first.)
 
 2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
 
