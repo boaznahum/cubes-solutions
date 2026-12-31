@@ -1,7 +1,7 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating beside it, and outlines. marks: [{ids, colour: 'orange' (it is pink) or 'cyan', alpha}]; the two squares of a long tile get one outline.
 import { PACE } from './pace.js';
 import { T } from './words.js';
-import { CELLS, Cube, PLACE, SPIN, quarters, spec } from './cube.js';
+import { CELLS, Cube, PLACE, SPIN, carry, quarters, spec } from './cube.js';
 import { C30, OUT, floating, hidden, outlines, scene, solid } from './render.js';
 import { Moving, inside } from '../../shared/drawing.js';
 
@@ -43,13 +43,13 @@ export class Drawing extends Moving {
     layer(() => solid(S, tiles, M, turning));
     if (!this.small) this.names([['left', [-1.5 - OUT, 2.1, 0]], ['back', [0, 2.1, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]].map(([t, p]) => [T(t), p]), .37 * this.s);
   }
-  /** Plays moves one after the other from `cube`. Resolves true when it reached the end. */
+  /** Plays moves one after the other from `cube`; the outlines go with their tiles. Resolves true when it reached the end. */
   async play(cube, moves, marks = [], speed = 1) {
     const run = ++this.run; let c = cube.copy();
     for (const m of moves) {
       const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, over = this.clock((k === 2 ? PACE.halfTurn : PACE.turn) / speed);
       for (let f = 0; f < 1;) { f = over(); if (run !== this.run) return false; this.show(c, marks, { axis, layers, angle: angle * (f * f * (3 - 2 * f)) }); if (f < 1) await this.next(); }
-      c = c.copy().turn(m); this.show(c, marks); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); if (run !== this.run) return false;
+      c = c.copy().turn(m); marks = marks.map(x => ({ ...x, ids: x.ids.map(id => carry(m)[id]) })); this.show(c, marks); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); if (run !== this.run) return false;
     }
     return true;
   }

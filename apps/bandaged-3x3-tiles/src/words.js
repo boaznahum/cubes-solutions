@@ -20,7 +20,7 @@ const UI = {
   'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
   'No cubes yet. A cube that you start is kept here, and you can give it a name.': 'אין עדיין קוביות. קובייה שמתחילים לפתור נשמרת כאן, ואפשר לתת לה שם.',
   'Choose a cube': 'בחרו קובייה',
-  'From the last step alone to a whole cube.': 'מהשלב האחרון בלבד ועד קובייה שלמה.',
+  'One cube for each case, from the last step alone to a whole cube.': 'קובייה אחת לכל מקרה, מהשלב האחרון בלבד ועד קובייה שלמה.',
   'Scramble a cube': 'לערבב קובייה',
   'With a solved cube in your hand: white on top, blue in front. Do these moves:': 'עם קובייה פתורה ביד: לבן למעלה, כחול מקדימה. עשו את המהלכים האלה:',
   'Now it looks like this. No cube in your hand? Just start and watch.': 'עכשיו היא נראית כך. אין לכם קובייה ביד? פשוט התחילו וצפו.',
@@ -60,7 +60,6 @@ const UI = {
   'The six photos don\'t fit together. Was a layer turned between them? Then take all six again. Or does a lamp or window shine on a face? Then take that one again.': 'שש התמונות לא מתאימות זו לזו. סובבתם שכבה בין התמונות? אז צלמו שוב את כל השש. או שמנורה או חלון משתקפים באחת הפאות? אז צלמו אותה שוב.',
   'No cube has this colour there. Compare the other squares first.': 'אין קובייה עם הצבע הזה במקום הזה. השוו קודם את המשבצות האחרות.',
   'These photos were hard to read. Compare every square. Many are different? Take the photos again, without a lamp on the cube.': 'היה קשה לקרוא את התמונות האלה. השוו כל משבצת. הרבה מהן שונות? צלמו שוב, בלי מנורה שמאירה על הקובייה.',
-  'This part comes soon.': 'החלק הזה יגיע בקרוב.',
   'No cube has these colours. Compare all six sides.': 'אין קובייה עם הצבעים האלה. השוו את כל שש הפאות.',
   'No cube has these colours. Compare the squares with a pink frame first.': 'אין קובייה עם הצבעים האלה. השוו קודם את המשבצות עם המסגרת הוורודה.',
   'Edit': 'עריכה',
@@ -78,11 +77,13 @@ const UI = {
   'front': 'קדימה',
   'right': 'ימין',
   'bottom': 'למטה',
+  'A ready cube': 'קובייה מוכנה', 'Where you left it': 'מהמקום שבו עצרתם', Next: 'הלאה', Home: 'דף הבית', 'Play the rest': 'להריץ את השאר', 'Your cube now, from the front and right, the hidden faces next to it': 'הקובייה שלכם עכשיו, מלפנים ומימין, והפאות הנסתרות לידה',
   ...M,
 };
 /** "2 and 5" -> the photos with these numbers */
 const numbered = l => (/and/.test(l) ? `תמונות ${l.replace(' and ', ' ו-')}` : `תמונה ${l}`), low = t => t.toLowerCase();
 const LIKE = [
+  [/^Turn (\d+) of (\d+)$/, (_, a, b) => `סיבוב ${a} מתוך ${b}`],
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'נשארה עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Remove photo (\d+)$/, (_, n) => `להסיר את תמונה ${n}`],
