@@ -1,24 +1,22 @@
-Saved 2026-12-31 18:21 UTC, commit 955abc7f2
+Saved 2026-12-31 19:35 UTC, commit 3bb6d87c9
 
-**State, 2026-12-31, ready for a clear, in the middle of #255.** Model Opus, medium: checked.
+**State, 2026-12-31, ready for a clear.** Model Opus, medium: checked.
 
-## In work: #255, Boaz's bug ("My cube was not recognizing", six photos of the black cube)
-- **Where it is:** the repair is committed on claude/role-3x3-app (955abc7f2), merged with main. NOT live, NOT seen by the QA, no new version yet (main: 1.37).
-- **Cause:** a lamp on most stickers, also the middle ones; the app took each square's middle colour, and that was the lamp. Answer in 1.37: "misfit".
-- **Repair:** src/photos.js: readFace also gives `deep`, each square where it shines least. src/assemble.js: `underShine` (only when the old ways read no right cube), `lighter` (all orange stickers together lighter than the red ones; a check on every reading). Only the 3x3's own files, nothing in apps/shared.
-- **The right cube, read by eye:** test/sets/black-shine/truth.json; ten real cubes have these sides, so the app must ask. Boaz hasn't confirmed the six sides yet: he was asked in the chat.
-- **Measured (final code):** black-shine and white-shine in 13 lights: 21 of 26 right (1.37: 12, and one wrong cube), 5 ask for other photos, no wrong cube. test/deep_wrong.mjs (new, in qa.py): as many misses as 1.37 (4 of 76, all in extreme light). HARDLY = 5 was chosen from 30, 12, 5: with 30 and 12 more swapped stickers were missed.
-- **Measured before HARDLY went from 30 to 5:** photos.py DIR sets: ALL SETS ARE READ (18 sets, gan and white too). Must be run again.
+## Done
+- **1.38 is live** (main 502ebcdcd, #255: live-check, 3x3-live, comment). Boaz has a private copy of 1.38 (he asked "Give me a private test"): https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; no word from him yet, also not on the six sides that I read by eye (test/sets/black-shine/truth.json).
 
-## Next steps
-1. python3 test/photos.py DIR sets, with DIR = /tmp/claude-0/s/396418607552/scratchpad/sets (black, plain, real; still there if the container is the same). Else: make_photos.py (pip install bpy pillow, 4 minutes) and Drive "Photos of the cubes" (gan, white).
-2. node test/colours_seen.mjs /tmp/claude-0/s/396418607552/scratchpad/seen-made.json: the 14 made-up sets in 13 lights, read already, not yet looked at; compare with 1.37 (assemble.js of 3f5893b9 or main, put beside src/assemble.js for the run, then delete it).
-3. wrong_photos, shine, uneven, turned.mjs and the page itself: NODE_PATH=$(npm root -g) node test/photo_sets.cjs - . The page asks "Which one is your cube?" with ten cubes: look at it on a small phone.
-4. Version 1.38: src/version.js, a line in src/notes.js (English, Hebrew, short), then node ../shared/test/menu.cjs beginner-3x3. #219 (step links) goes out with this version, says Boaz ("Only on new publish"); #225 "Quick" has his yes (turns 1.3, voice 1.12): ask the QA whether both go in 1.38 or after.
-5. To the QA by the talk (blue-yellow-188, app, qa) and ring it; push to main after its yes for exactly that commit; then the live page, live-check and 3x3-live on #255, a comment.
-6. The QA asks the other cubes ("Other cubes:" in #255): the shared reader (apps/shared/net.js, light.js) has the same limit; if yes, infra takes `deep` over.
+## In work: 1.39, with the QA
+- 3bb6d87c9 on claude/role-3x3-app: #219 (src/link.js, ids c01 to c08 in cubes.json, test/link.mjs) and #225 (Quick). All my tests ok; not run: auto.cjs "to the end" and the rest of qa.py. Sent to the QA in the talk blue-yellow-188.
+- Both issues are "working" for the 3x3 (label and the line "3x3 app: working").
+
+## Next
+1. The QA's yes for exactly that commit: merge main, tools/app-version-check.py, git push origin HEAD:main, look at the live page (comments.cjs live 219 225).
+2. Then in #219 and #225: the line "- [ ] 3x3 app: live, Boaz looks. To check: ...", the label 3x3-live, take "working" off if no other app works on it; no comment needed. Tell the QA.
+3. The links in the guide itself are the Guide session's part (through the QA).
 
 ## Learned
-- The clone is shallow at first: git merge shows hundreds of false conflicts. git fetch --unshallow origin main claude/role-3x3-app, then merge.
-- colours_seen.cjs takes about a minute for each set: in the background, one process for each set.
+- screen('photos') clears the address: read location.hash before it.
+- test/stickers.mjs says WRONG with the new test/faces.json, in 1.37 too (one cube, 3 stickers moved); not in qa.py. turned.mjs now has the reading under the shine and takes up to two minutes.
+- Known: made-up set 2 in "bright" light gives a wrong cube, 1.37 too; set 0 "bright" asks for other photos since 1.38.
+- "Other cubes" for #255: the QA passed it to the manager. If yes, infra takes `deep` (src/photos.js) into apps/shared/net.js.
 - Waits for Boaz from before: #134 (white cube, photos again), #209, the voice at Slow and Fast, the iPhone's screen in Auto.
