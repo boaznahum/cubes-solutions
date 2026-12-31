@@ -6,8 +6,8 @@ Saved 2026-12-31 20:32 UTC, commit 3be8b6b0d
 - **1.39 is live** (main 7b9cc4385, the QA's yes qa:233): #219 (links, src/link.js, ids c01 to c08) and #225 (Quick). comments.cjs live 219 225: FIXED. Issues: line "live, Boaz looks", 3x3-live. "working" stays: 2x2, Skewb and Bandaged work on them.
 - 1.38 is live (#255). Boaz has a private copy of 1.38: https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; no word from him yet, also not on the six sides that I read by eye (test/sets/black-shine/truth.json).
 
-## Waits for the QA
-- 65391c858 on claude/role-3x3-app: only tools/issue-app-live.py is left (app:112). Its yes: push to main, no new version. The test repair a45c43556 is in main (qa:234).
+## In work: nothing
+- The test repair a45c43556 and tools/issue-app-live.py (use it when an app is live) are in main (qa:234, qa:235).
 
 ## Learned
 - Take "working" off an All apps issue only after reading the lines again just before: other apps change them.
