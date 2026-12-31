@@ -1,10 +1,10 @@
-Saved 2026-12-31 18:57 UTC, commit 64f312337
+Saved 2026-12-31 18:59 UTC, commit 64f312337
 
 # Memory of bandaged-3x3-tiles-qa, 31 December 2026, about 22:00 Israel time
-- FIRST AFTER THE CLEAR, two checks: (a) G4 (#245), commit 4b00a78330e3eac142c587e2b52a60f0b2473b4e on the Guide's branch, NOT on main, waits for my yes (talk guide:13: realistic pictures, both cheat sheets; run sheet_test.py, page_test.py, look at pictures and sheets). (b) full check of G3 (#244), which is on main and live since b050c18e5 (Boaz had the Guide push before my check): reader-test, phone and dark mode, shadow faces, no text about the model or Boaz; COMPARE WITH guides/bandaged-5x5 and send the Guide the list (Boaz asked); Guide asks: long page, own pages for turn-by-turn and the advanced way? Page not linked, no live-check until then.
-- A4 (#250, #254) and V1 (#252) wait for my check of the page. Then Gate 2 (words frozen), A5, G5, V2.
+- FIRST AFTER THE CLEAR: check the Guide's commit 237c933b1a63a5bf9801bc577f06fcb5c724adfe (their branch, NOT on main; replaces 4b00a783): G3 page reworked after Boaz ("I don't understand in the document try with your cube, the document need to be methodical") plus G4 (#245, realistic pictures, two cheat sheets). He hasn't seen it, the live page is the old one (b050c18e5): check this one first. Messages guide:10, 13, 14. Run page_test.py, sheet_test.py, model.py, contents-links, guide-check, contact; reader-test; phone and dark mode; pictures and sheets; shadow faces; no text about the model or Boaz; COMPARE WITH guides/bandaged-5x5 and send the Guide the list (Boaz asked). Guide asks: long page, own pages for turn-by-turn and advanced? Example begins with a dead end, easier start? Page not linked, no live-check until then.
+- A4 (#250, #254) and V1 (#252) wait for this check. Then Gate 2 (words frozen), A5, G5, V2.
 - PLAN: tools/bandaged-3x3-tiles/PLAN.md (on my branch). His answers in sections 5 and after: don't ask again.
-- App 0.3 live (2b1f6034e, lamp shine, site checked): https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/ . App waits for A4. Video waits (commit af6b7b780).
+- App 0.3 live: https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/ . App waits for A4. Video waits (commit af6b7b780). Guide got ready for its own clear (needs his /clear too).
 - App test: export NODE_PATH=$(npm root -g); python3 apps/bandaged-3x3-tiles/test/qa.py (background, worktree). Only "common page" red, for #255 of the 3x3: told the manager.
 - He likes: one thing at a time, tables, a picture when he asks. A voice record beside the chat is background, not his order.
 - Team: Guide session_01YRgLpZoBvLyNms6idjkvvi, App session_01YRgLpbkqqvt1vDzJZNLTV6, Video session_01YRgLpbE3BE4o2u6yNRAFWT.
