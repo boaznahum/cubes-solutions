@@ -3,6 +3,7 @@
 token"; "the process that start tree should be the same, graphic").
 
     python3 tools/sessions-watcher/tree.py up all             a start begins (a cube, or "all"); draws it
+    python3 tools/sessions-watcher/tree.py up 3x3 app          only the app and its QA
     python3 tools/sessions-watcher/tree.py down bandaged      a shut-down begins: who is in it now; draws it
     python3 tools/sessions-watcher/tree.py                    draws it
     python3 tools/sessions-watcher/tree.py wait               in the background: ends, with the tree, when it changes
@@ -112,8 +113,12 @@ def main():
     if "kind" in runs:                             # a file of the older form: one tree only
         runs = {}
     if command in ("up", "down"):
-        extra = [f"{args[0]}-{job}" for job in args[1:]]      # "up polaris auditor": only when Boaz asks for it
-        runs[args[0]] = {"kind": command, "members": members_of(command, args[0], roles()) + extra,
+        extra = [f"{args[0]}-{job}" for job in args[1:] if job == "auditor"]      # "up polaris auditor": only when Boaz asks
+        only = [f"{args[0]}-{job}" for job in ("qa", *args[1:]) if job != "auditor"]
+        members = members_of(command, args[0], roles())
+        if command == "up" and len(only) > 1:          # "up 3x3 app": the app and its QA, nothing more
+            members = [n for n in members if n in only]
+        runs[args[0]] = {"kind": command, "members": members + extra,
                          "start": int(time.time()), "got": [], "note": {}}
     for run in runs.values():
         if command == "got":
