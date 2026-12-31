@@ -17,7 +17,7 @@ function rod(net, pts, r, long, wide, more) {
   sweep(net, [...[1, .8, .5, .2].map(k => [plus(pts[0], dir[0], -R * k), dir[0], R * Math.sqrt(1 - k * k), -k]), ...pts.map((p, i) => [p, dir[i], R, 0])]);
   const back = plus(end, d, -more), tip = plus(end, d, long + more * 2.2); sweep(net, [[back, d, 0, -1], [back, d, W, -1]]); sweep(net, [[back, d, W, s], [plus(tip, d, -.06), d, W * .06 / (long + more), s], [tip, d, 0, s]]);
 }
-/** The net of one arrow of arrows.js that has an axis. */
-export function solid({ pts, axis: c, far }, more = 0) {
-  const net = { at: [], normal: [], index: [] }, line = [.9, .95, 1, far - .22].map(k => c.map(v => v * k)); rod(net, line, .055, .4, .13, more); rod(net, pts, .045, .29, .12, more); return net;
+/** The net of one arrow of arrows.js that has an axis; far 0: the ring alone. */
+export function solid({ pts, axis: c, far, bold: b = 1 }, more = 0) {
+  const net = { at: [], normal: [], index: [] }, line = [.9, .95, 1, far - .22].map(k => c.map(v => v * k)); if (far) rod(net, line, .055 * b, .4 * Math.sqrt(b), .13 * b, more); rod(net, pts, .045 * b, .29 * Math.sqrt(b), .12 * b, more); return net;
 }
