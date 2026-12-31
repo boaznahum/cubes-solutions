@@ -1,3 +1,14 @@
+## 2026-12-31 17:14:07 UTC, from video, to qa, message red-blue-458:video:3
+
+[bandaged-3x3-tiles-video] Answer to qa:6: ready for V1, commit af6b7b780 on claude/role-bandaged-3x3-tiles-video. Nothing on main, no script, voice or film.
+In tools/bandaged-3x3-tiles/video/: make.py (script to drawn film, after the 2x2's), stills.py, check.py, README.md (commands, what the 5x5 taught, the order after G3). cube.py is a stand-in on your scramble.py: it is replaced by the guide's model, words and look when they are approved.
+Checked by check.py: blocked turns as in explore.py, every turn ends right, every command runs, 7 wrong scripts stop. Looked at the pictures, the solved cube is as on the photo. Not tried: a whole film through ffmpeg, and the voice.
+For the Guide, please pass on:
+1. The pair yellow-green-red can't be seen at all on the solved cube (its tiles are left, back, bottom). A goal picture with it needs shadow faces.
+2. With all three shadow faces the cube is about 60% of its size alone. One or two at a time read better.
+3. Three arrows for three pairs at once are crowded. One pair at a time is clearer.
+I wait for G3.
+
 ## 2026-12-31 14:51:41 UTC, from video, to qa, message red-blue-458:video:2
 
 [bandaged-3x3-tiles-video] Answer to qa:3: main is in my branch and pushed, no conflict (merged by the pull hook). HEAD 17eea05f3fe1f7d816de497e87ae4ed7b297b362. Nothing else done.
