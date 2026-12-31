@@ -1,6 +1,6 @@
 """Writes guides/bandaged-3x3-tiles/index.html: the text is here, every sequence and every place comes from model.py and figures.py.
 
-    python3 -B tools/bandaged-3x3-tiles/page.py        after figures.py, because it reads the size of the pictures
+    python3 -B tools/bandaged-3x3-tiles/page.py        after real3d_guide.py, because it reads the size of the pictures
 
 Change the text here, never in index.html. page_test.py then solves the cube with nothing but the page."""
 import os
@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231a"
+V = "1231b"
 N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
@@ -174,6 +174,11 @@ def page():
     six_t = "".join(f"\n      <tr><td>{k}</td><td>{big(b)}</td></tr>" for b, k in N.items())
     lists = "".join(f'\n    <tr data-side="{f}"><td>{M.COLOUR[f]}</td><td>{names(f)}</td></tr>' for f in M.SIDE_ORDER)
     body = f"""
+  <h2 id="cheat-sheet">Cheat sheet</h2>
+  <p>Everything on one printable page: the rule of step 1, the three circles, and the advanced way. <a href="cheat-sheet.html"><strong>Open the cheat sheet</strong></a>, then print it from your browser.</p>
+  <p>For a black-and-white printer, one page too: <a href="cheat-sheet-bw.html"><strong>black-and-white cheat sheet</strong></a>. Letters stand for the colours, and grey pieces don't matter.</p>
+  {BACK}
+
   <h2 id="puzzle">The puzzle</h2>
   <p>It is a 3x3 with <strong>long tiles</strong>. A long tile covers two squares and joins the two pieces under it. So the pieces don't move alone, but in blocks. That is all that is new, and it is a lot: most of the time most sides are blocked.</p>
   <p>The 26 pieces make 13 blocks:</p>
@@ -413,7 +418,7 @@ def page():
 </head>
 <body class="numbered whole-moves">
 <main>
-  <div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">← All puzzles</a></div>
+  <div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bandaged 3x3 with 2x1 Tiles: How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> The advanced way on this page is by Jaap Scherphuis, from <a href="https://www.jaapsch.net/puzzles/bandage.htm">Jaap's Puzzle Page: Bicube / Bandaged Rubik's Cube</a>.</p>
   <p class="lead">First bring every tile into its shape, then bring the pairs home. One short sequence does most of the work.</p>

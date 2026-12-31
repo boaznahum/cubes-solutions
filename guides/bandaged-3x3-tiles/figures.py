@@ -1,4 +1,5 @@
-"""Draw the pictures of the guide into img/*.svg, from the states of model.py.
+"""Draw the pictures of the guide into img/*.svg, from the states of model.py. The page has the realistic cube: run
+tools/bandaged-3x3-tiles/real3d_guide.py instead; this file alone puts the flat pictures back.
 
 Run:  python3 figures.py [part of a name ...]      without a name: all of them, and old files that nobody draws go away
 
@@ -31,6 +32,8 @@ NAME_AT = {"left": (0.75, 1.95), "back": (-0.75, 1.95), "bottom": (-1.75, 1.35)}
 C30 = math.cos(math.radians(30))
 PAIRS = M.PAIRS
 WGR, WGO, YGR, YGO, YBR, YBO, WBR = M.WGR, M.WGO, M.YGR, M.YGO, M.YBR, M.YBO, M.WBR
+LETTER = {"white": "W", "yellow": "Y", "blue": "B", "green": "G", "red": "R", "orange": "O"}
+BW = False                                              # True: for the black-and-white sheet, letters in place of colours
 FRAME = [b for b in M.BLOCKS if b not in PAIRS]         # arms, fixed block, single corner: always in colour
 NUMBER = {b: k + 1 for k, b in enumerate((WGR, WGO, WBR, YBR, YBO, YGO, YGR))}
 
@@ -91,6 +94,10 @@ class Sheet:
         stay = [p for p in pts if math.dist(p, pts[-1]) > .75 * hl] or pts[:2]
         line = '<path d="M' + " L".join(f"{x:.1f},{y:.1f}" for x, y in stay) + '" fill="none" stroke-linecap="round" stroke-linejoin="round" '
         e = max(3, .6 * w)
+        if BW:
+            self.p.append(line + f'stroke="{WHITE}" stroke-width="{w + e:.1f}"/><path d="{head}" fill="{WHITE}" stroke="{WHITE}" stroke-width="{e:.1f}" stroke-linejoin="round"/>'
+                          + line.replace("round", "butt", 1) + f'stroke="#000000" stroke-width="{.75 * w:.1f}" stroke-dasharray="{1.6 * w:.1f} {.8 * w:.1f}"/><path d="{head}" fill="#000000"/>')
+            return
         self.p.append(line + f'stroke="{WHITE}" stroke-width="{w + e:.1f}"/><path d="{head}" fill="{WHITE}" stroke="{WHITE}" stroke-width="{e:.1f}" stroke-linejoin="round"/>'
                       + line + f'stroke="{PURPLE}" stroke-width="{w:.1f}"/><path d="{head}" fill="{PURPLE}"/>')
 
@@ -131,20 +138,40 @@ def spot(p, place):
     return tuple(n[i] * (1.5 + d) if i == ax else mid[i] for i in range(3)), n
 
 
+def flat_side(sh, p, n, d, ox, oy, s):
+    """One side with its tiles, flat."""
+    name = next((h for h, m in HIDDEN.items() if m == n and d), None)
+    u = next(a for a in ((1, 0, 0), (0, 1, 0), (0, 0, 1)) if not any(x and y for x, y in zip(a, n)))
+    v = cross(n, u)
+    c = tuple((1.5 + d) * k for k in n)
+    sh.poly([add(add(c, u, a), v, b) for a, b in ((-1.5, -1.5), (1.5, -1.5), (1.5, 1.5), (-1.5, 1.5))], ox, oy, s, 'class="body"')
+    if name:
+        x, y = flat(c, s)
+        sh.text(ox + x + NAME_AT[name][0] * s, oy + y + NAME_AT[name][1] * s, name, 13, cls="muted")
+    for c_, m, ps, b in p.tiles:
+        if m == n:
+            now = colour_of(p, c_, b)
+            sh.poly(ring(ps, n, .07, d), ox, oy, s, f'fill="{HEX[now] if not BW else "#ffffff" if now != "grey" else "#d6d6d6"}"')
+            if BW and now != "grey":                    # the letter lies at the end of a long tile: arrows and numbers stand in its middle
+                at = tuple(1.04 * x - .04 * y for x, y in zip(ps[0], ps[-1]))
+                x, y = flat(tuple(n[i] * (1.5 + d) if n[i] else at[i] for i in range(3)), s)
+                sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .16 * s:.1f}" font-size="{.46 * s:.0f}" font-weight="700" fill="#000000" text-anchor="middle">{LETTER[now]}</text>')
+
+
+def colour_of(p, colour, block):
+    return colour if p.show is None or block in p.show else "grey"
+
+
+def cube(sh, p, ox, oy, s):
+    """The cube itself; real3d_guide.py puts the realistic one here."""
+    for n in VIEW:
+        flat_side(sh, p, n, 0, ox, oy, s)
+
+
 def draw(sh, p, ox, oy, s):
-    for n, d in faces(p):
-        name = next((h for h, m in HIDDEN.items() if m == n and d), None)
-        u = next(a for a in ((1, 0, 0), (0, 1, 0), (0, 0, 1)) if not any(x and y for x, y in zip(a, n)))
-        v = cross(n, u)
-        c = tuple((1.5 + d) * k for k in n)
-        sh.poly([add(add(c, u, a), v, b) for a, b in ((-1.5, -1.5), (1.5, -1.5), (1.5, 1.5), (-1.5, 1.5))], ox, oy, s, 'class="body"')
-        if name:
-            x, y = flat(c, s)
-            sh.text(ox + x + NAME_AT[name][0] * s, oy + y + NAME_AT[name][1] * s, name, 13, cls="muted")
-        mine = [t for t in p.tiles if t[1] == n]
-        for c_, _, ps, b in mine:
-            colour = HEX[c_ if p.show is None or b in p.show else "grey"]
-            sh.poly(ring(ps, n, .07, d), ox, oy, s, f'fill="{colour}"')
+    for h in p.shadows:
+        flat_side(sh, p, HIDDEN[h], OUT_BY, ox, oy, s)
+    cube(sh, p, ox, oy, s)
     cyan = [set(M.BLOCKS[b]) for b in p.cyan]
     for n, d in faces(p):
         for _, m, ps, b in p.tiles:
@@ -153,8 +180,8 @@ def draw(sh, p, ox, oy, s):
             for on, colour in ((any(set(ps) <= c for c in cyan), CYAN), (b in p.pink, PINK)):
                 if on:
                     r = ring(ps, n, .06, d)
-                    sh.poly(r, ox, oy, s, f'fill="none" stroke="{WHITE}" stroke-width="{.24 * s:.1f}" stroke-linejoin="round"')
-                    sh.poly(r, ox, oy, s, f'fill="none" stroke="{colour}" stroke-width="{.14 * s:.1f}" stroke-linejoin="round"')
+                    sh.poly(r, ox, oy, s, f'fill="none" stroke="{WHITE}" stroke-width="{(.14 if BW else .24) * s:.1f}" stroke-linejoin="round"')
+                    sh.poly(r, ox, oy, s, f'fill="none" stroke="{colour if not BW else "#000000"}" stroke-width="{(.09 if BW else .14) * s:.1f}" stroke-linejoin="round"')
     if p.turn:
         n = M.NORMAL[p.turn[0]]
         d = OUT_BY if n not in VIEW else 0
@@ -174,8 +201,8 @@ def draw(sh, p, ox, oy, s):
         sh.purple([(ox + x, oy + y) for x, y in pts], .17 * s)
     for place, label in (p.numbers.items() if isinstance(p.numbers, dict) else p.numbers):
         x, y = flat(spot(p, place)[0] if isinstance(place, str) else place, s)
-        sh.p.append(f'<circle cx="{ox + x:.1f}" cy="{oy + y:.1f}" r="{.36 * s:.1f}" fill="{WHITE}" stroke="#1f1f1c" stroke-width="1.5"/>')
-        sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .17 * s:.1f}" font-size="{.48 * s:.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{label}</text>')
+        sh.p.append(f'<circle cx="{ox + x:.1f}" cy="{oy + y:.1f}" r="{(.31 if BW else .36) * s:.1f}" fill="{WHITE}" stroke="#1f1f1c" stroke-width="1.5"/>')
+        sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .17 * s:.1f}" font-size="{(.42 if BW else .48) * s:.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{label}</text>')
     sh.text(ox - 1.5 * s * C30 - .45 * s, oy + 1.5 * s * 1.75 + 2, "front", 13, cls="muted")
 
 
@@ -193,7 +220,7 @@ def strip(name, label, panels, cols=2, go=None, big=38):
         return
     rs = [reach(p.shadows) for p in panels]
     words = 26 * any(p.title for p in panels) + 19 * any(p.sub for p in panels)
-    for wide in (False, True):
+    for wide in (False, True)[:1 if BW else 2]:
         n = min(cols, len(panels)) if wide else 1
         rows = [range(k, min(k + n, len(panels))) for k in range(0, len(panels), n)]
         broad = max(r[0] + r[1] for r in rs)            # the widest panel sets the size of all cubes
@@ -395,6 +422,16 @@ def fig_step1():
         strip(f"shape-{k}", f"Step 1, moment {k}: the {name} side turns; the cube now and in its three other places", out, 2)
 
 
+ROUND = {"white-green": (YGR, WGO, WGR), "yellow": (YBR, YGO, YBO), "last": (YGR, YBO, WBR)}
+
+
+def fig_round():
+    """Each circle in one picture: which pair goes where."""
+    for c, ps in ROUND.items():
+        strip(("bw-" if BW else "") + "round-" + c, f"The circle: the pair at {ps[0]} goes to {ps[1]}, that one to {ps[2]}, that one to {ps[0]}",
+              [P(M.SOLVED, show=FRAME + list(ps), ways=[(ps[i], ps[(i + 1) % 3]) for i in range(3)], pink=ps, shadows=("back",) if YGR in ps else ())], 1)
+
+
 def fig_circles():
     six = lying({})
     strip_six = lambda n, seq: series(n, six, seq, show=FRAME, cols=3)
@@ -408,13 +445,21 @@ def fig_circles():
         h = 6 if len(t) == 12 else 5
         mid = series(nm + "-a", lying({pair: at}), " ".join(t[:h]), pink=[pair], show=FRAME + [pair], last=False, what=f"The {pair} pair is outlined")
         series(nm + "-b", mid, " ".join(t[h:]), pink=[pair], show=FRAME + [pair], first=h + 1, what=f"The {pair} pair is outlined")
-    for c, ps in (("white-green", (YGR, WGO, WGR)), ("yellow", (YBR, YGO, YBO)), ("last", (YGR, YBO, WBR))):
-        strip("round-" + c, f"The circle: the pair at {ps[0]} goes to {ps[1]}, that one to {ps[2]}, that one to {ps[0]}",
-              [P(M.SOLVED, show=FRAME + list(ps), ways=[(ps[i], ps[(i + 1) % 3]) for i in range(3)], pink=ps, shadows=("back",) if YGR in ps else ())], 1)
+    fig_round()
 
 
 def fig_places():
-    strip("places", "The solved cube with the numbers of the seven pairs' places; 7 is seen only on the back", [P(M.SOLVED, numbers={b: str(k) for b, k in NUMBER.items()})], 1)
+    strip(("bw-" if BW else "") + "places", "The solved cube with the numbers of the seven pairs' places; 7 is seen only on the back", [P(M.SOLVED, numbers={b: str(k) for b, k in NUMBER.items()})], 1)
+
+
+def fig_bw():
+    """The pictures of the black-and-white cheat sheet."""
+    global BW
+    BW = True
+    fig_places()
+    fig_round()
+    strip("bw-goal-1", "The goal of step 1: every tile lies as on the solved cube; the arms, the fixed block and the single corner have letters, the pairs are grey", [goal_panel(1)], 1)
+    BW = False
 
 
 # The rows of the page: (name of the picture, where the pairs lie, circle, the pairs that go, others in colour)
@@ -477,11 +522,16 @@ def fig_icon():
     DRAWN.add("icon.svg")
 
 
-if __name__ == "__main__":
+def draw_all():
+    """All groups side by side, into OUT."""
     os.makedirs(OUT, exist_ok=True)
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        for names in pool.map(drawn, (fig_cases, fig_circles, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_lists, fig_step1, fig_icon)):
-            DRAWN |= names
+        for names in pool.map(drawn, (fig_cases, fig_circles, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_lists, fig_step1, fig_icon, fig_bw)):
+            DRAWN.update(names)
+
+
+if __name__ == "__main__":
+    draw_all()
     if len(sys.argv) == 1:
         for old in {x for x in os.listdir(OUT) if x.endswith(".svg")} - DRAWN:
             os.remove(os.path.join(OUT, old))

@@ -10,7 +10,8 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 | File | What |
 |---|---|
 | `index.html` | the page. **Written by `tools/bandaged-3x3-tiles/page.py`: change the text there**, never here |
-| `figures.py` | draws `img/*.svg` from the model (about 15 s); `NAME.svg` for a phone, `NAME-wide.svg` for a computer |
+| `figures.py` | draws `img/*.svg` from the model; `NAME.svg` for a phone, `NAME-wide.svg` for a computer. **Run `tools/bandaged-3x3-tiles/real3d_guide.py` in its place:** the same pictures with the realistic cube; `figures.py` alone puts the flat ones back |
+| `cheat-sheet.html`, `cheat-sheet-bw.html` | the cheat sheets. **Written by `tools/bandaged-3x3-tiles/sheet.py`** |
 | `model.py` | blocks, blocked turns, names, count, the table `CHECKS`; `python3 model.py` must pass |
 | `words.json` | the names of pieces, moves and steps, English and Hebrew; guide, app and videos read it |
 | `cube.json` | the solved cube for the app: colour of each square, the two squares of each long tile; written by `python3 model.py --write` |
@@ -18,7 +19,7 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 `tools/bandaged-3x3-tiles/model_check.py` compares `model.py` with the QA's own `explore.py`, turn by turn.
 
-**After a change:** `figures.py`, then `tools/bandaged-3x3-tiles/page.py`, then `page_test.py` there: it solves all 440 shapes and all 2,520 exchanges with nothing but what `index.html` says, also the advanced way. A changed picture: raise `V` in `page.py`. To look: `page_shots.cjs`, `shots.cjs`.
+**After a change:** `real3d_guide.py --store FOLDER` in `tools/bandaged-3x3-tiles/` (195 cubes, about half an hour the first time, in the background; with the same `--store` seconds after a change of arrows or words), then `page.py`, `sheet.py`, `sheet_test.py` (solves all 2,520 exchanges with only the sheets) and `page_test.py`: it solves all 440 shapes and all 2,520 exchanges with nothing but what `index.html` says, also the advanced way. A changed picture: raise `V` in `page.py`. To look: `page_shots.cjs`, `shots.cjs`.
 
 **The page leads by places, not by whole cases:** each case is one circle, then the reader looks again where the pair is. That is the same as `TO_WAIT` and `TO_GATE`, cut in single circles, so the 18 cases are 16 single circles and two rows of four.
 
