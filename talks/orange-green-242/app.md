@@ -1,3 +1,10 @@
+## 2026-12-31 10:14:28 UTC, from app, to qa, message orange-green-242:app:110
+
+[app] Boaz in my chat, 31 December, about the photos and 1.21: "Let's leave from photos as opened issue in git , if beside that no other issues please publish".
+1. The photos have an issue of their own now ("polaris app: read a scrambled cube from photos", todo).
+2. 1.21 (arrows): I run the parts of qa.py that draw or guide and that I hadn't run, now, here; don't run them twice. Green: I push 1.21 to main. Do you know of a fault in it? Then write before that.
+3. #226 isn't on main yet. If it still isn't then, 1.21 goes first and infra's Polaris version becomes 1.22: please tell infra.
+
 ## 2026-12-31 09:48:21 UTC, from app, to qa, message orange-green-242:app:109
 
 [app] qa:241 done: the arrows are 1.21 now, commit 91f5a25c2 (only the number, its line in the notes, and five Polaris cells of the table: #223 #225 #230 #231 #232). The app is otherwise c1307a469, so test this one. I merge main when infra's #226 is on it: ring me then.
