@@ -1,10 +1,11 @@
-Saved 2026-12-31 20:27 UTC, commit acb9f7925
+Saved 2026-12-31 20:42 UTC, commit 0153f784f
 
 # polaris-guide: memory (31 December 2026, 22:30 Israel time)
 
 **The guide is finished and live, nothing is in work.** Boaz's `/goal finish the guide` is met: aa0b54fb1 on main, approved by the QA (qa:269), all 121 live files the same, comment in #222.
 
 ## Done today, last
+- 0153f784f live: the box of the app names the six photos (app 2.0, #236).
 - Step 1's 14 example pictures keep only the hidden faces that matter (`faces_for` in figures.py), the puzzle is nearly equally large on a phone; `tools/polaris-cube/step1_in_page.py` puts them in the page.
 - Both cheat sheets: larger pictures on paper. Larger text too (8.6pt) needs a second page on Letter: don't.
 - README, HANDOFF, AUDIT: the old parts say that they are history.
