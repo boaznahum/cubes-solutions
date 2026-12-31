@@ -26,10 +26,10 @@
 6. You wait for an answer: end your turn. Nothing comes for long: at your next wake `bash tools/role.sh silent` names who has a message unread; ring that one.
 7. The manager has its own queue and its own ring, below.
 
-**To the manager: write in its background queue, then ring it** (Boaz, 2026-12-31: "Yes, just no timers")
+**To the manager: write in its background queue, ring only if urgent or Boaz typed it** (Boaz, 2026-12-31: "Yes, just no timers"; "You wake only on imidatly and from Boaz")
 
 - For everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
-- **It prints "RING manager NOW ...": do that at once,** with exactly that line. It prints "don't ring": the manager was rung for an earlier message and reads yours with it.
+- **Only two kinds ring** (Boaz, 2026-12-31): `--now` and `--boaz`, below. For these it prints "RING manager NOW ...": do that at once, with exactly that line. All else waits in the queue until the manager's next wake: don't ring.
 - **Urgent** (Boaz, 2026-12-28): `--now` after your role: always a ring. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent.
 - **Boaz typed it in your chat: tell the manager at once, yourself** (Boaz, 2026-12-29), Guide, App and Video too, not through the QA: `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`, always a ring.
   - When: the manager has something to do or to know because of it: "tell the manager", work for another cube or session, a "good" or a decision, a changed order. Not for work that is only yours.

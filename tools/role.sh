@@ -127,7 +127,7 @@ show() {    # ID: all that a session of this role must know
     watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
     auditor) echo "- You check, you change nothing. Your list goes to the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
-    *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md and ring it if this prints RING. Questions for Boaz go the same way." ;;
+    *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (ring only if it prints RING: urgent, or typed by Boaz). Questions for Boaz go the same way." ;;
   esac
   [ "$job" != qa ] || echo "- You open the sessions of your team yourself, each when it has work: skill manager, part C."
   [ "$job" != qa ] || echo "- About 5 minutes after every push to main of your team: bash tools/checks.sh. Failed: have it repaired at once. Boaz doesn't read GitHub's mails."
@@ -180,7 +180,7 @@ clear-ready)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role"; exit 1; }
   keep "$id"; load "$id"; clear_mark "$id" ready
   printf 'CLEAR REQUEST: %s is ready. Add this line under "Clear requests" in QUESTIONS.md:\n- **[Clear %s]** (%s) Ready. Open https://claude.ai/code/session_%s and type /clear.\n' "$id" "$(field title)" "$(TZ=Asia/Jerusalem date '+%d %B, %H:%M')" "$(field session)" |
-    bash "$here/manager/wake.sh" add "$id" --now && echo "Saved and told the manager. Begin nothing new: Boaz types /clear here." ;;
+    bash "$here/manager/wake.sh" add "$id" && echo "Saved; the manager reads it at its next wake. Begin nothing new: Boaz types /clear here." ;;
 clear-check)    # Boaz said "done": was it cleared after its request? (Boaz, 2026-12-29)
   i=$(norm "$2"); c=$(git show "$ref:clear/$i.md" 2>/dev/null)
   state=$(sed -n 's/^state: //p' <<< "$c"); at=$(sed -n 's/^at: //p' <<< "$c"); req=$(sed -n 's/^ready: //p' <<< "$c")
