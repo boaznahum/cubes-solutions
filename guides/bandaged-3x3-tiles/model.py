@@ -78,15 +78,24 @@ SINGLE = BLOCKS["single"][0]
 
 def name_of(block, lang="en"):
     """The block's name for a reader: "the white-blue-red pair"."""
-    if block in WORDS["blocks"]:
-        return WORDS["blocks"][block][lang]
-    if lang == "en":
-        return f"the {block} pair"
-    he = {"white": "לבן", "yellow": "צהוב", "blue": "כחול", "green": "ירוק", "orange": "כתום", "red": "אדום"}
-    return "הזוג " + "-".join(he[c] for c in block.split("-"))
+    return WORDS["blocks"][block][lang]
 
 
 WORDS = json.load(open(os.path.join(HERE, "words.json"), encoding="utf-8"))
+
+
+# Every tile of the solved cube, 20 long and 14 square ones: (side, the places it covers).
+TILES = [(f, t) for f, ts in LONG.items() for t in ts]
+TILES += [(f, (p,)) for f, n in NORMAL.items() for p in PIECES if n in normals(p) and not any(f == g and p in t for g, t in TILES)]
+
+
+def tiles(st):
+    """The tiles as they lie now: [(colour, outward direction, places)]."""
+    at, out = places(st), []
+    for f, homes in TILES:
+        p = at[homes[0]]
+        out.append((COLOUR[f], m3.app(st[p][1], NORMAL[f]), tuple(at[h] for h in homes)))
+    return out
 
 
 # ---- turns ------------------------------------------------------------------------------------------------------------
@@ -229,16 +238,16 @@ def check_blocks():
     for b in PAIRS:                                     # a pair has two long tiles, on the two sides that both pieces share
         c, e = BLOCKS[b]
         assert sum(set(t) == {c, e} for ts in LONG.values() for t in ts) == 2 and set(home_colours(e)) < set(home_colours(c))
+    assert len(TILES) == 34 and sum(len(t) for _, t in TILES) == 54
     print(f"ok  20 long tiles, 13 blocks: 7 pairs ({', '.join(PAIRS)}), 4 arms, the fixed block, the single corner")
 
 
 def check_words():
-    for b in BLOCKS:
-        assert name_of(b) and name_of(b, "he")
+    assert set(WORDS["blocks"]) == set(BLOCKS) and all(name_of(b) == f"the {b} pair" for b in PAIRS)
     assert set(WORDS["moves"]) == set(MOVES) and all(v["side"] == COLOUR[m[0]] for m, v in WORDS["moves"].items())
     both = [v for part in ("terms", "blocks", "moves", "steps") for v in WORDS[part].values()]
     assert all(v["en"] and v["he"] for v in both + [WORDS["hold"]]) and len({v["en"] for v in WORDS["blocks"].values()}) == len(WORDS["blocks"])
-    print(f"ok  words.json: every block and all {len(MOVES)} moves have a name, English and Hebrew")
+    print(f"ok  words.json: all {len(BLOCKS)} blocks and all {len(MOVES)} moves have a name, English and Hebrew")
 
 
 def check_blocked(states):
@@ -246,9 +255,11 @@ def check_blocked(states):
     free_, torn, arm = 0, 0, 0
     for st in states:
         at = places(st)
-        tiles = [(at[a], at[b]) for ts in LONG.values() for a, b in ts]
+        long = [(at[a], at[b]) for ts in LONG.values() for a, b in ts]
+        for c, n, ps in tiles(st):                      # a tile lies flat on one side, on two squares next to each other
+            assert all(n in normals(p) and col(st, p, n) == c for p in ps) and (len(ps) == 1 or sum(abs(a - b) for a, b in zip(*ps)) == 1)
         for f in "UDFBRL":
-            tears = any(in_side(a, f) != in_side(b, f) for a, b in tiles)
+            tears = any(in_side(a, f) != in_side(b, f) for a, b in long)
             assert possible(f, st) is not tears
             free_, torn = free_ + (not tears), torn + tears
         assert "D" not in free(st) and "L" not in free(st)

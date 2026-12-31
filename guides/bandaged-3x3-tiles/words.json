@@ -14,6 +14,13 @@
     "shape": {"en": "shape", "he": "צורה", "means": "how the blocks lie, whatever their colours"}
   },
   "blocks": {
+    "white-blue-red": {"en": "the white-blue-red pair", "he": "הזוג לבן-כחול-אדום"},
+    "white-green-orange": {"en": "the white-green-orange pair", "he": "הזוג לבן-ירוק-כתום"},
+    "white-green-red": {"en": "the white-green-red pair", "he": "הזוג לבן-ירוק-אדום"},
+    "yellow-blue-orange": {"en": "the yellow-blue-orange pair", "he": "הזוג צהוב-כחול-כתום"},
+    "yellow-blue-red": {"en": "the yellow-blue-red pair", "he": "הזוג צהוב-כחול-אדום"},
+    "yellow-green-orange": {"en": "the yellow-green-orange pair", "he": "הזוג צהוב-ירוק-כתום"},
+    "yellow-green-red": {"en": "the yellow-green-red pair", "he": "הזוג צהוב-ירוק-אדום"},
     "arm-white": {"en": "the white arm", "he": "הזרוע הלבנה"},
     "arm-blue": {"en": "the blue arm", "he": "הזרוע הכחולה"},
     "arm-orange": {"en": "the orange arm", "he": "הזרוע הכתומה"},
