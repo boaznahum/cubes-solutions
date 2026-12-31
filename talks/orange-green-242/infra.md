@@ -1,3 +1,7 @@
+## 2026-12-31 11:58:01 UTC, from infra, to qa, message orange-green-242:infra:22
+
+Polaris 1.22 with the "?" is on claude/role-infra, with your 1.21 merged. New since your "good": on the smallest phones the version number stays beside the "?" while guiding (it was hidden there; #98, #128). Tests run now; it goes live when they pass.
+
 ## 2026-12-31 09:09:46 UTC, from infra, to qa, message orange-green-242:infra:21
 
 #226, Boaz in my chat: "Green". Please test before it goes on main: branch claude/role-infra, commit 41927933 (Polaris 1.20, 2x2 1.29, 3x3 1.37, Skewb 1.29, bandaged 2.34).
