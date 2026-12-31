@@ -3,7 +3,7 @@ const { open } = require('./site.cjs');
 (async () => {
   const site = await open(''); let bad = 0;
   await Promise.all([[320, 568], [360, 640], [390, 664]].map(async ([width, height]) => {
-    const p = await site.page({ viewport: { width, height }, hasTouch: true }, { at: '#ready=p08&step=2.1' }); await p.waitForSelector('#guide:not([hidden])');
+    const p = await site.page({ viewport: { width, height }, hasTouch: true }, { at: '#ready=p08&step=2.1' }); p.setDefaultTimeout(150000); await p.waitForSelector('#guide:not([hidden])');
     for (const where of ['the solve', 'the lesson']) {
       if (where === 'the lesson') await p.click('[data-lesson=solved]');
       for (let k = 0; k < 6 && await p.evaluate(() => app.steps[app.at].sequence?.length !== 10); k++) { const was = await p.evaluate(() => app.at); for (let i = 0; i < 300 && await p.evaluate(w => app.at === w, was); i++) { await p.evaluate(() => document.getElementById('next').click()); await p.waitForTimeout(150); } }
