@@ -230,7 +230,7 @@ def strip(name, label, panels, cols=2, go=None, big=38):
         sh, y = Sheet(), 0
         for row in rows:
             up, down = (max(rs[k][i] for k in row) * s for i in (2, 3))
-            corner = all(r[2] > 3 and r[0] <= r[1] for r in (rs[k] for k in row))
+            corner = all(r[2] > 3 and r[0] < r[1] for r in (rs[k] for k in row))
             head = 8 + (max(0, words - 1.6 * s + 4) if corner else words)
             for k in row:
                 p, r = panels[k], rs[k]
@@ -326,12 +326,27 @@ def M_tiles(st):
 
 
 # ---- the pictures ------------------------------------------------------------------------------------------------------
+def alone(block, title, sub, st=M.SOLVED):
+    """One part in colour, all else grey, with just the hidden sides on which it has a tile."""
+    on = {n for _, n, _, b in M_tiles(st) if b == block}
+    return P(st, title, sub, show=[block], shadows=tuple(h for h in ("back", "bottom", "left") if HIDDEN[h] in on))
+
+
 def fig_puzzle():
     s = M.SOLVED
-    strip("blocks", "The solved cube four times: seven pairs, four arms, the fixed block, the single corner in colour, all else grey",
-          [P(s, "7 pairs", "a corner and an edge", show=PAIRS), P(s, "4 arms", "a centre and an edge", show=list(M.ARMS.values())),
-           P(s, "The fixed block", "red and yellow centre", show=["fixed"], shadows=("bottom", "left")),
-           P(s, "The single corner", "white, blue, orange", show=["single"], shadows=())], 2)
+    ends = lambda corner, edge: [(q, "C") for q in corner] + [(q, "E") for q in edge]
+    strip("pair", "One pair in colour and outlined, its corner marked C and its edge marked E; then the same pair after a turn of the right side: corner and edge are still together",
+          [P(s, "A pair", "C = corner, E = edge", show=[YBO], shadows=("bottom",), pink=[YBO], numbers=ends([(1, -1, 1.5), (1.5, -1, 1)], [(1, 0, 1.5), (1.5, 0, 1)])),
+           P(M.move(s, "R"), "After the turn R", "still together", show=[YBO], shadows=(), pink=[YBO], numbers=ends([(1, 1.5, 1), (1.5, 1, 1)], [(1, 1.5, 0), (1.5, 1, 0)]))], 2)
+    for name, of in (("pairs-white", (WGR, WGO, WBR)), ("pairs-yellow", (YBR, YBO, YGO, YGR))):
+        strip(name, "One pair on each cube, all else grey: " + ", ".join(of), [alone(b, b, "pair") for b in of], 2)
+    arms = [(f, M.ARMS[f]) for f in "UFRB"]
+    strip("arms", "One arm on each cube, all else grey: white, blue, orange, green",
+          [alone(b, f"{M.COLOUR[f]} arm", f"points at {M.COLOUR[M.points_at(s, f)]}") for f, b in arms], 2)
+    strip("others", "The fixed block in colour, then the single corner in colour, all else grey",
+          [alone("fixed", "fixed block", "red and yellow"), alone("single", "single corner", "white, blue, orange")], 2)
+    strip("same-pair", "The white-green-red pair at home, and the same pair at another place, all else grey",
+          [alone(WGR, "At home", WGR), alone(WGR, "Somewhere else", WGR, lying({WGR: YBO}))], 2)
     strip("hold", "The solved cube in its hold: white on top, blue in front, orange on the right; the left side is red, the back green, the bottom yellow",
           [P(s, shadows=("back", "bottom", "left"))], 1)
 
@@ -358,7 +373,8 @@ def fig_moves():
         strip(nm, f"Before and after {mv.replace(chr(39), '&#39;')}", [P(st, "Before", turn=mv, shadows=sh), P(M.move(st, mv), "After", shadows=sh)], go=mv)
 
 
-START = "R U F' U"                                      # the example of step 1: every kind of moment comes up
+START = "U F R' F'"                                     # the example of step 1: one good stop, then two to choose from, then ready
+DEAD = "R U F' U"                                       # a cube whose first side is a dead end
 
 
 def goal_panel(step, **k):
@@ -372,6 +388,11 @@ def fig_goals():
            goal_panel(2, title="After step 2", sub="two white-green pairs"), goal_panel(3, title="After step 3", sub="two yellow pairs"),
            goal_panel(4, title="After step 4", sub="solved")], 3)
     strip("goal-1", "Goal of step 1: the arms, the fixed block and the single corner as on the solved cube, the pairs grey", [goal_panel(1)], 1)
+    every = ("back", "bottom", "left")
+    strip("same-shape", "Three cubes with all six sides. The solved one; one with the same pattern of long and small tiles but other colours, ready with step 1; one with another pattern, not ready",
+          [P(M.SOLVED, "Solved", "pattern and colours right", shadows=every),
+           P(lying({WGR: YBO, WGO: YBR, YGO: WBR}), "Step 1 is ready", "same pattern, colours mixed", shadows=every),
+           P(M.run(START, lying({WGR: YBO, WGO: YBR, YGO: WBR})), "Not ready", "another pattern", shadows=every)], 2)
     strip("goal-2", "Goal of step 2: the white-green-red and the white-green-orange pair are home, the other pairs grey", [goal_panel(2, pink=[WGR, WGO])], 1)
     strip("goal-3", "Goal of step 3: the yellow-green-orange and the yellow-blue-red pair are home too, three pairs grey", [goal_panel(3, pink=[YGO, YBR])], 1)
     strip("goal-4", "Goal of step 4: the solved cube", [goal_panel(4)], 1)
@@ -405,22 +426,31 @@ def way_of_step1(st):
     return out + [(st, [], "", {}, "")]
 
 
+def moment(name, label, st, f, stops, mv):
+    """One round of step 1: the cube now, and the three places where the side can stop. The single corner is outlined; more than one
+    good stop: a number on the arm of the turning side, its place in the list."""
+    several, n = sum(bool(v[1]) for v in stops.values()) > 1 and not stops[mv][2], M.NORMAL[f]
+    d = 1.5 + (OUT_BY if f == "B" else 0)
+    out = [P(st, "Now", f"turn the {M.COLOUR[f]} side", show=FRAME, pink=["single"], turn=mv or f)]
+    for q, part in ((f, "quarter turn"), (f + "2", "half turn"), (f + "'", "three quarters")):
+        at, others, home = stops[q]
+        text = "✓ the pattern is right" if home else "✓ " + " and ".join(M.COLOUR[g] for g in others) + (" turns too" if len(others) == 1 else " turn too") if others else "✗ no other side turns"
+        nums = [(add(tuple(d * k for k in n), M.NORMAL[at], .98), str(M.ARM_LIST[f].index(at) + 1))] if several and others else ()
+        out.append(P(M.move(st, q), f"{part}: {q}", text, show=FRAME, pink=["single"], numbers=nums))
+    strip(name, label, out, 2)
+
+
 def fig_step1():
-    st = M.run(START)
     k = 0
-    for st, can, f, stops, mv in way_of_step1(st):
+    for st, can, f, stops, mv in way_of_step1(M.run(START)):
         k += 1
         if not f:
-            strip(f"shape-{k}", "The shape is home: white and green arm point at red, blue at yellow, orange at green", [P(st, "Ready", show=FRAME)], 1)
+            strip(f"shape-{k}", "The pattern is right: white and green arm point at red, blue at yellow, orange at green", [P(st, "Ready", show=FRAME)], 1)
             break
-        name = M.COLOUR[f]
-        out = [P(st, f"{name.capitalize()} side", "now" if mv else "try it", show=FRAME, pink=[M.ARMS[f]], turn=mv)]
-        for q in (f, f + "2", f + "'"):
-            at, others, home = stops[q]
-            new = M.move(st, q)
-            text = "ready!" if home else (", ".join(M.COLOUR[g] for g in others) + (" is" if len(others) == 1 else " are") + " free") if others else "nothing gets free"
-            out.append(P(new, f"after {q}" + (" ✓" if q == mv else ""), text, show=FRAME, pink=[M.ARMS[f]]))
-        strip(f"shape-{k}", f"Step 1, moment {k}: the {name} side turns; the cube now and in its three other places", out, 2)
+        moment(f"shape-{k}", f"Step 1, round {k}: the {M.COLOUR[f]} side turns; the cube now and in its three other places", st, f, stops, mv)
+    st, _, f, stops, mv = way_of_step1(M.run(DEAD))[0]
+    assert not mv
+    moment("dead-end", f"A dead end: the {M.COLOUR[f]} side turns, but in none of its places another side gets free", st, f, stops, mv)
 
 
 ROUND = {"white-green": (YGR, WGO, WGR), "yellow": (YBR, YGO, YBO), "last": (YGR, YBO, WBR)}

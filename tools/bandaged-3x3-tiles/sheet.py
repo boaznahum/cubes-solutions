@@ -127,11 +127,11 @@ def sheet(bw):
 
     <section class="cheat-card">
       <h2>Step 1: the shape</h2>
-      <p><strong>Goal:</strong> every tile lies as when solved. The white and the green arm point at red, blue at yellow, orange at green.</p>
-      <img src="{pic("goal-1")}" alt="The goal of step 1: every tile lies as on the solved cube, the pairs grey">
+      <p><strong>Goal:</strong> the tile pattern of the solved cube, colours mixed. The white and the green arm point at red, blue at yellow, orange at green.</p>
+      <img src="{pic("goal-1")}" alt="The goal of step 1: the pattern of the solved cube, the pairs grey">
       <ol>
-        <li>Turn a free side, not the one just turned. Two free: {order}.</li>
-        <li>Stop where another side gets free. Every tile right: ready. More than one stop: the first in this list where its arm points at:
+        <li>Only sides at the single corner turn. Take one, not the one just turned. Two: {order}.</li>
+        <li>Stop where another side can turn too. Pattern right: ready. More than one stop: the first in this list where its arm points at:
           <table><tr><th>side</th><th>its arm points at</th></tr>{lists}</table></li>
         <li>No stop: turn it back, take the other free side.</li>
       </ol>

@@ -28,13 +28,13 @@ ARMS = dict(zip("UBFR", (FACE[GOAL[0]], FACE[GOAL[0]], FACE[GOAL[1]], FACE[GOAL[
 ROWS, seen = {}, 0
 for tag, inside in re.findall(r"<figure( data-step[^>]*)>(.*?)</figure>", HTML, re.S):
     d = dict(re.findall(r'data-(\w+)="([^"]*)"', tag))
-    said = re.search(r"It lies at ([\w-]+) \((\d)\)", inside)
+    said = re.search(r"It lies at place \d \(([\w-]+)\)", inside)
     assert said[1] == d["at"], said[0]
     seq = moves(inside)[0]
     ROWS[d["step"], d["at"]] = [seq]
     drawn = open(os.path.join(GUIDE, re.search(r'src="(img/[^"?]+)', inside)[1]), encoding="utf-8").read()
     assert f"Before and after {seq.replace(chr(39), '&#39;')}:" in drawn and f"from the place {d['at']} to the place {d['to']}" in drawn, (d, "another picture")
-    after = re.search(r"It is at ([\w-]+) \(\d\) now", inside)
+    after = re.search(r"It is at place \d \(([\w-]+)\) now", inside)
     assert not after or after[1] == d["to"], plain(inside)
     seen += 1
 for step, at, inside in re.findall(r'<ol class="way" data-step="(\w+)" data-at="([^"]+)">(.*?)</ol>', HTML, re.S):
@@ -50,7 +50,9 @@ ready = lambda st: {"U", "F", "R"} <= set(M.free(st)) and all(M.points_at(st, f)
 def shape(st):
     just, n = None, 0
     while not ready(st):
-        free = M.free(st)
+        corner = M.block_places(st, "single")[0]
+        free = [f for f in M.free(st) if sum(a * b for a, b in zip(corner, M.NORMAL[f])) == 1]
+        assert free == M.free(st), "a side turns that doesn't meet at the single corner"
         side = [f for f in ORDER if f in free and f != just][0]
         stops = [q for q in (M.move(st, side + s) for s in ("", "2", "'")) if len(M.free(q)) > 1]
         right = [q for q in stops if ready(q)]

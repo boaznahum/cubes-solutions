@@ -19,9 +19,15 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 `tools/bandaged-3x3-tiles/model_check.py` compares `model.py` with the QA's own `explore.py`, turn by turn.
 
-**After a change:** `real3d_guide.py --store FOLDER` in `tools/bandaged-3x3-tiles/` (195 cubes, about half an hour the first time, in the background; with the same `--store` seconds after a change of arrows or words), then `page.py`, `sheet.py`, `sheet_test.py` (solves all 2,520 exchanges with only the sheets) and `page_test.py`: it solves all 440 shapes and all 2,520 exchanges with nothing but what `index.html` says, also the advanced way. A changed picture: raise `V` in `page.py`. To look: `page_shots.cjs`, `shots.cjs`.
+**After a change:** `real3d_guide.py --store FOLDER` in `tools/bandaged-3x3-tiles/` (195 cubes, about half an hour the first time, in the background; with the same `--store` seconds after a change of arrows or words), then `page.py`, `sheet.py`, `sheet_test.py` (solves all 2,520 exchanges with only the sheets) and `page_test.py`: it solves all 440 shapes and all 2,520 exchanges with nothing but what `index.html` says, also the advanced way. A changed picture: raise `V` in `page.py`. To look: `page_shots.cjs`, `shots.cjs`, `part_shot.cjs`.
 
-**Every step has the same order** (Boaz, 31 December: "the document need to be methodical"): starts from, goal, matters, what to do, then the cases or the example. What steps 2 to 4 share (places, the six, circles, turn by turn) is a chapter before step 2. The example of step 1 is only to look at; it never asks the reader to mix the cube first.
+**Every step has the same order** (Boaz, 31 December: "the document need to be methodical"): starts from, goal, matters, what to do, then the cases or the example. What steps 2 to 4 share (places, the six, circles, turn by turn) is a chapter before step 2. The example of step 1 begins easy; the dead end has a figure of its own (`START`, `DEAD` in `figures.py`).
+
+**Names** (Boaz, 31 December: "The names of the parts are not so clear", "What is a pair is not clear"): the chapter "The parts and their names" shows what a pair is, then every pair and arm alone, on its own cube. A pair has colours, a place has a number: "place 2 (white-green-orange)".
+
+**Step 1 is told for the hands** (Boaz: "I have no idea to apply it in my cube no method there"): find the single corner, try only the sides that meet there, turn a quarter, try again. Every free side has the single corner in it, in all 440 shapes (`page_test.py`). Its goal is "the pattern is right": where the long and the small tiles lie, without colours; only one of the 440 shapes has the solved cube's pattern.
+
+**Possible, not on the page:** one list for all arms in place of four (`one_list.py`): sides blue, green, white, orange; arms green, orange, red, blue, yellow, white; 16.8 turns on average, 37 at most, in place of 11.6 and 26.
 
 **The page leads by places, not by whole cases:** each case is one circle, then the reader looks again where the pair is. That is the same as `TO_WAIT` and `TO_GATE`, cut in single circles, so the 18 cases are 16 single circles and two rows of four.
 

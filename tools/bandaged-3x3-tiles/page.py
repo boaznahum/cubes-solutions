@@ -14,12 +14,12 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231c"
+V = "1231d"
 N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
 code = lambda s: f"<code>{s}</code>"
-place = lambda p: f"{p} ({N[p]})"
+place = lambda p: f"place {N[p]} ({p})"
 pair = lambda p: f"the {p} pair"
 big = lambda s: s[0].upper() + s[1:]
 CIRCLE = {"white-green": "the white-green circle", "yellow": "the yellow circle", "last": "the last circle"}
@@ -69,35 +69,28 @@ def moves():
 
 
 def example():
-    """The moments of the example of step 1, in words."""
-    out, moments = [], F.way_of_step1(M.run(F.START))
-    for k, (st, can, f, stops, mv) in enumerate(moments, 1):
+    """The rounds of the example of step 1, in words."""
+    out, rounds = [], F.way_of_step1(M.run(F.START))
+    listed = lambda x: ", ".join(x[:-1]) + " and " * (len(x) > 1) + x[-1]
+    for k, (st, can, f, stops, mv) in enumerate(rounds, 1):
         if not f:
-            out.append(fig(f"shape-{k}", "<strong>The end.</strong> Every tile lies as on the solved cube. Step 1 is finished."))
+            out.append(fig(f"shape-{k}", "<strong>The end.</strong> The pattern is right. Step 1 is finished."))
             break
         side = M.COLOUR[f]
-        free = [M.COLOUR[g] for g in can]
-        came = M.COLOUR[moments[k - 2][2]] if k > 1 else ""
         now = [M.COLOUR[g] for g in M.free(st)]
-        t = f"<br><strong>Look:</strong> free {'is' if len(now) == 1 else 'are'} {', '.join(now[:-1]) + ' and ' * (len(now) > 1) + now[-1]}.<br><strong>Choose:</strong> "
-        if k > 1 and not moments[k - 2][4]:
-            t += f"{side}, because {came} was a dead end."
-        elif len(free) > 1:
-            t += f"{side}; it comes first in the order."
-        else:
-            t += f"{side}" + (f"; {came} has just been turned." if came else ".")
-        t += "<br><strong>Turn and stop:</strong> "
+        came = M.COLOUR[rounds[k - 2][2]] if k > 1 else ""
+        t = f"<br><strong>Try the sides at the single corner:</strong> {listed(now)} turn{'s' if len(now) == 1 else ''}.<br><strong>Choose:</strong> {side}"
+        t += f", because {came} has just been turned." if came and len(can) == 1 else ", the first in the order." if len(can) > 1 else "."
+        t += "<br><strong>Turn, stop and try:</strong> "
         good = [q for q in stops if stops[q][1]]
-        if not mv:
-            t += "nothing else gets free anywhere: <strong>a dead end</strong>. Turn it back."
-        elif stops[mv][2]:
-            t += f"{code(mv)}, because then every tile lies right."
+        assert mv
+        if stops[mv][2]:
+            t += f"after {code(mv)} the pattern is right. We stop there."
         elif len(good) > 1:
-            t += (f"{len(good)} places. The {side} arm points at " + ", or at ".join(f"{M.COLOUR[stops[q][0]]} (number {M.ARM_LIST[f].index(stops[q][0]) + 1})" for q in good)
+            t += (f"{len(good)} good stops. The {side} arm points at " + ", or at ".join(f"{M.COLOUR[stops[q][0]]} (number {M.ARM_LIST[f].index(stops[q][0]) + 1})" for q in good)
                   + f". The lowest number wins: {code(mv)}.")
         else:
-            t += f"only one place: {code(mv)}."
-        t += "<br><strong>Ready?</strong> " + ("Yes." if mv and stops[mv][2] else "No.")
+            t += f"only one good stop, {code(mv)}. There {listed([M.COLOUR[g] for g in stops[mv][1]])} can turn too."
         out.append(fig(f"shape-{k}", f"<strong>Round {k}.</strong>{t}"))
     return ("\n  " + BACK + "\n  ").join(out)
 
@@ -184,15 +177,8 @@ def page():
   {BACK}
 
   <h2 id="puzzle">The puzzle</h2>
-  <p>It is a 3x3 with <strong>long tiles</strong>. A long tile covers two squares and joins the two pieces under it. So the pieces don't move alone, but in blocks. That is all that is new, and it is a lot: most of the time most sides are blocked.</p>
-  <p>The 26 pieces make 13 blocks:</p>
-  <ul>
-    <li><strong>7 pairs:</strong> a corner and an edge. A pair is named after the three colours of its corner: "the white-green-red pair".</li>
-    <li><strong>4 arms:</strong> a centre and an edge. White, blue, orange and green have one each. An arm only turns round its centre.</li>
-    <li><strong>The fixed block:</strong> the red centre, the yellow centre and the edge between them. It never moves, so <strong>the red and the yellow side never turn</strong>.</li>
-    <li><strong>The single corner,</strong> white-blue-orange: the only piece that is joined to nothing.</li>
-  </ul>
-  {fig("blocks", "The solved cube four times. In colour: the pairs, the arms, the fixed block, the single corner. A hidden side floats beside the cube, as if you saw through it.")}
+  <p>It is a 3x3 with <strong>long tiles</strong>. A long tile covers two squares and joins the two pieces under it. So the pieces don't move alone, but in <strong>blocks</strong>. That is all that is new, and it is a lot: most of the time most sides are blocked.</p>
+  <p>As on every 3x3 there are three kinds of pieces: a <strong>centre</strong>, in the middle of a side, has one colour; an <strong>edge</strong> has two; a <strong>corner</strong> has three.</p>
   {BACK}
 
   <h3 id="puzzle-hold">How to hold it</h3>
@@ -200,6 +186,46 @@ def page():
   <p>You never turn the whole cube, from the first turn to the last. All pictures show it like this.</p>
   {fig("hold", "The solved cube in its hold, with its three hidden sides.")}
   <p><strong>Is it the same puzzle as yours?</strong> When yours is solved, its long tiles lie as in this picture. When it is mixed: one centre block joins red and yellow, and the single corner is white-blue-orange. Other bandaged cubes need another solution.</p>
+  {BACK}
+
+  <h2 id="parts">The parts and their names</h2>
+  <p>There are 13 blocks, of only four kinds. Count the tiles of a block, and you know which kind it is:</p>
+  <table class="tight">
+    <tr><th>Name</th><th>How many</th><th>What it is</th><th>Its tiles</th></tr>
+    <tr><td><strong><a href="#parts-pair">Pair</a></strong></td><td>7</td><td>a corner and the edge next to it</td><td>2 long, 1 small</td></tr>
+    <tr><td><strong><a href="#parts-arms">Arm</a></strong></td><td>4</td><td>a centre and an edge</td><td>1 long, 1 small</td></tr>
+    <tr><td><strong><a href="#parts-others">Fixed block</a></strong></td><td>1</td><td>two centres and the edge between them</td><td>2 long</td></tr>
+    <tr><td><strong><a href="#parts-others">Single corner</a></strong></td><td>1</td><td>a corner, joined to nothing</td><td>3 small</td></tr>
+  </table>
+  <p>In the pictures below only the part with the name is in colour. A hidden side floats beside the cube, as if you saw through it.</p>
+  {BACK}
+
+  <h3 id="parts-pair">What is a pair?</h3>
+  <p><strong>A pair is one corner and the edge next to it, stuck together.</strong> Two long tiles lie across both pieces, round the corner of the cube, and hold them together. A small tile sits on the third side of the corner.</p>
+  <p>On a normal 3x3 a turn can take the corner and the edge apart. Here it can't: they always move as one piece.</p>
+  {fig("pair", "One pair, outlined. C is its corner, E its edge. After a turn of the right side the pair lies on top, and C and E are still together.")}
+  {BACK}
+
+  <h3 id="parts-pairs">The seven pairs</h3>
+  <p>A pair has three colours, and <strong>these three colours are its name</strong>. The white-green-red pair has a white, a green and a red tile. No two pairs have the same three.</p>
+  {fig("pairs-white", "The three pairs with white, each at its home.")}
+  {BACK}
+  {fig("pairs-yellow", "The four pairs with yellow, each at its home.")}
+  {BACK}
+  <p>A pair keeps its name wherever it lies: look at its colours, not at its place.</p>
+  {fig("same-pair", "Twice the same pair, white-green-red: at home, and somewhere else.")}
+  {BACK}
+
+  <h3 id="parts-arms">The four arms</h3>
+  <p>An arm is named after <strong>the colour of its long tile</strong>, which has the centre in it. The arm turns round this centre, like the hand of a clock, and never leaves its side.</p>
+  <p>It <strong>points at</strong> the side where its small tile lies. That changes when it turns; its name doesn't.</p>
+  {fig("arms", "The four arms, and where each one points on the solved cube.")}
+  {BACK}
+
+  <h3 id="parts-others">The fixed block and the single corner</h3>
+  <p><strong>The fixed block</strong> holds the red and the yellow centre. It never moves, so <strong>the red and the yellow side never turn</strong>.</p>
+  <p><strong>The single corner</strong> is white, blue and orange. It is the only piece that moves alone.</p>
+  {fig("others", "The fixed block, on the left side and the bottom. The single corner, in front.")}
   {BACK}
 
   <h2 id="turns">The turns</h2>
@@ -219,7 +245,7 @@ def page():
   {moves()}
 
   <h2 id="story">The story: four steps</h2>
-  <p>First the <strong>shape</strong>: bring every tile to lie as on the solved cube, whatever its colour. Then the <strong>pairs</strong>: they lie right, but they sit in each other's places. Sequences that keep the shape bring them home.</p>
+  <p>First the <strong>shape</strong>, which is the pattern that the long and the small tiles make, without looking at their colours. Then the <strong>colours</strong>: the pairs are in each other's places, and sequences that keep the shape bring them home.</p>
   <table class="story">
     <tr><th>Step</th><th>Starts from</th><th>Goal</th></tr>
     <tr><td><a href="#shape">{STEP[0]}</a></td><td>any mixed cube</td><td>{W["steps"]["shape"]["goal"]["en"]}</td></tr>
@@ -241,41 +267,53 @@ def page():
 
   <h2 id="shape">{STEP[0]}</h2>
   <p><strong>Starts from:</strong> any mixed cube.</p>
-  <p><strong>Goal:</strong> every tile lies as on the solved cube. Then white, blue and orange are all free, and the arms point like this: <strong>white and green at red, blue at yellow, orange at green.</strong></p>
+  <p><strong>Goal:</strong> the pattern is right. The colours can still be mixed.</p>
+  <p><strong>The pattern</strong> is only this: where the long tiles lie, and where the small ones. Don't look at the colours. Compare with the solved cube, on all six sides:</p>
+  {fig("same-shape", "The first two cubes have the same pattern: put a long tile of the one on the other, and it fits. Only the colours differ, and that is steps 2 to 4. The third has another pattern: step 1 goes on.")}
+  {BACK}
+  <p><strong>A quick test.</strong> The pattern is right when white, blue and orange can all turn, and the arms point like this: <strong>white and green at red, blue at yellow, orange at green.</strong></p>
   <p><strong>Matters:</strong> how the blocks lie, above all the four arms and the single corner.<br><strong>Doesn't matter:</strong> which pair is where. They are grey in this step.</p>
-  {fig("goal-1", "The goal of step 1. The pairs lie right, but any pair may be in any of the seven places.")}
+  {fig("goal-1", "The quick test: the arms and the single corner lie like this. Grey are the pairs: any pair may be in any of these places.")}
   {BACK}
 
   <h3 id="shape-rule">What to do</h3>
-  <p>The cube is a maze: mostly only one or two sides can turn. So you turn one side until another side gets free, then turn that one. Do these four things again and again:</p>
+  <p>Take your mixed cube and hold it right: the <strong>white centre on top, the blue one in front, the orange one on the right</strong>. A centre is the middle square of a side.</p>
+  <p>Mostly only one or two sides can turn, and your hands find out which. You turn one side until another side can turn too, then you go on with that one. Again and again, until the pattern is right:</p>
   <ol>
-    <li><strong>Look:</strong> which sides are free?</li>
-    <li><strong>Choose</strong> a free side, but not the one that you have just turned. Two to choose from? <strong>Blue before orange before green before white.</strong></li>
-    <li><strong>Turn it and stop.</strong> Try its three other places: after a quarter turn, a half turn, a three-quarter turn. You can stop where another side gets free.
+    <li><strong>Find the single corner:</strong> three small tiles, white, blue and orange. <strong>Only the sides that meet at this corner can turn.</strong> So you never have to look at the rest.</li>
+    <li><strong>Try these sides</strong> with a gentle push. Red and yellow never turn. Which of the others move?</li>
+    <li><strong>Choose</strong> one that moves, but not the one you have just turned. Two to choose from? <strong>Blue before orange before green before white.</strong></li>
+    <li><strong>Turn it a quarter turn and stop.</strong> The single corner has moved along. Try the <strong>other</strong> sides that meet there now: does one of them move? Then this is a <strong>good stop</strong>. Only try it, don't turn it yet. Do the same after a half turn and after three quarters.</li>
+    <li><strong>Go to the good stop.</strong>
       <ul>
-        <li>One place to stop: take it.</li>
-        <li>More than one: take the one where every tile lies right, if there is one. If not, look where the <strong>arm of the turning side</strong> points, and take the place that comes first in <a href="#lists">its list</a>, below.</li>
-        <li>None: <strong>a dead end</strong>. Turn the side back to where it was. Then turn the other free side, even if you have just turned that one.</li>
+        <li>More than one? If the pattern is right at one of them, take that one. If not: <a href="#lists">which stop</a>.</li>
+        <li>None? That is <a href="#dead-end">a dead end</a>.</li>
       </ul></li>
-    <li><strong>Ready?</strong> Every tile lies right: go to the next step. If not, begin again at 1.</li>
+    <li><strong>Is the pattern right?</strong> Then step 1 is ready. If not, begin again at 1. Now another side can turn: go on with that one.</li>
   </ol>
   <p>It takes about 12 turns, and never more than 26.</p>
   {BACK}
-  <h3 id="lists">The four lists</h3>
-  <p>For number 3, when there is more than one place to stop.</p>
+
+  <h3 id="lists">More than one good stop: which one?</h3>
+  <p>Look at the <strong>arm of the side that you are turning</strong>. At each good stop it points at another colour. Take the stop whose colour comes first here:</p>
   <table class="tight">
-    <tr><th>Turning side</th><th>Best where its arm points at, in this order</th></tr>{lists}
+    <tr><th>You turn</th><th>Its arm should point at, best first</th></tr>{lists}
   </table>
-  <p>Blue and green have the same list.</p>
+  <p>Blue and green have the same list. Example: you turn white, and at the good stops the white arm points at red or at blue. Red comes before blue, so take red.</p>
   {fig("lists", "The same as a picture: the numbers show where the arm of the turning side should point, 1 is best.")}
   {BACK}
 
+  <h3 id="dead-end">No good stop: a dead end</h3>
+  <p>Turn the side back to where it was. Then turn the <strong>other</strong> side that can move, even if you have just turned that one.</p>
+  {fig("dead-end", "A dead end. Green turns, but at none of its three stops another side can turn. So green goes back, and white is next.")}
+  {BACK}
+
   <h3 id="shape-example">An example, from mixed to ready</h3>
-  <p><strong>Only look at this one; you don't have to turn anything.</strong> It shows one mixed cube, and how the four things above bring it to the goal. Yours is mixed in another way, so it needs other turns, but you do the same four things.</p>
-  <p>Each figure is one round. Its first picture is the cube now. The other three show the places where the chosen side can stop; ✓ is the one we take. The next figure begins there.</p>
+  <p>One mixed cube, and the same six things until its pattern is right. Yours is mixed in another way, so it needs other turns.</p>
+  <p>Each figure is one round. First the cube now, with the arrow of the turn that we take. Then its three stops: ✓ is a good stop, ✗ is not. The single corner is outlined.</p>
   {example()}
-  <p>The whole way: {code(" ".join(mv for *_, mv in F.way_of_step1(M.run(F.START)) if mv))}, six turns.</p>
-  <p>Do you want to turn along? Take a solved cube and do {code(F.START)}: then it looks like the first picture of the example.</p>
+  <p>The whole way: {code(" ".join(mv for *_, mv in F.way_of_step1(M.run(F.START)) if mv))}, four turns.</p>
+  <p>To follow it with a cube in your hand, take a solved one and do {code(F.START)}: then it looks like the first picture of the example.</p>
   {BACK}
 
   <h2 id="pairs">For steps 2 to 4: places and circles</h2>
@@ -283,10 +321,10 @@ def page():
   {BACK}
 
   <h3 id="places">Seven places</h3>
-  <p>After step 1 every tile lies right. So there are only seven places for the seven pairs, and each place has <strong>the name of the pair that belongs there</strong>. The pictures and the text also give it a number.</p>
+  <p>After step 1 the pattern is right. So there are only seven places for the seven pairs. <strong>A pair has colours, a place has a number.</strong> Behind the number stands the pair that belongs there: "place 2 (white-green-orange)" is the home of the white-green-orange pair, whichever pair lies there now.</p>
   {fig("places", "The seven places, on the solved cube. Number 7 is at the back, below: you don't see it from the front.")}
   <table class="tight">
-      <tr><th></th><th>Place</th></tr>{six_t}
+      <tr><th>Place</th><th>Home of the pair</th></tr>{six_t}
   </table>
   <p>A pair never lies turned the wrong way round. At its own place, it is right.</p>
   {BACK}
@@ -321,7 +359,7 @@ def page():
   {turn_by_turn()}
 
   <h2 id="white-green">{STEP[1]}</h2>
-  <p><strong>Starts from:</strong> every tile lies right.</p>
+  <p><strong>Starts from:</strong> the pattern is right, the colours are mixed.</p>
   <p><strong>Goal:</strong> the white-green-red and the white-green-orange pair are home.</p>
   <p><strong>Matters:</strong> these two pairs, and that the shape stays.<br><strong>Doesn't matter:</strong> the five other pairs. They are grey.</p>
   {fig("goal-2", "The goal of step 2: both white-green pairs (outlined) are home.")}
@@ -330,8 +368,8 @@ def page():
   <h3 id="white-green-plan">What to do</h3>
   <p>Both pairs come home together, with one white-green circle:</p>
   <ol>
-    <li><a href="#white-green-first">The white-green-red pair</a> <strong>waits</strong> at the place {place(M.WGO)}.</li>
-    <li><a href="#white-green-second">The white-green-orange pair</a> goes to the <strong>gate</strong>, the place {place(M.YGR)}.</li>
+    <li><a href="#white-green-first">The white-green-red pair</a> <strong>waits</strong> at {place(M.WGO)}.</li>
+    <li><a href="#white-green-second">The white-green-orange pair</a> goes to the <strong>gate</strong>, {place(M.YGR)}.</li>
     <li><a href="#white-green-together">The circle</a> moves each of them on by one place: home.</li>
   </ol>
   <p>Are both home already? Then go to <a href="#yellow">step 3</a>.</p>
@@ -364,8 +402,8 @@ def page():
   <h3 id="yellow-plan">What to do</h3>
   <p>The same as in step 2, with the yellow circle and another gate:</p>
   <ol>
-    <li><a href="#yellow-first">The yellow-green-orange pair</a> <strong>waits</strong> at the place {place(M.YBR)}.</li>
-    <li><a href="#yellow-second">The yellow-blue-red pair</a> goes to the <strong>gate</strong>, now the place {place(M.YBO)}.</li>
+    <li><a href="#yellow-first">The yellow-green-orange pair</a> <strong>waits</strong> at {place(M.YBR)}.</li>
+    <li><a href="#yellow-second">The yellow-blue-red pair</a> goes to the <strong>gate</strong>, now {place(M.YBO)}.</li>
     <li><a href="#yellow-together">The yellow circle</a> moves each of them on by one place: home.</li>
   </ol>
   <p>Are both home already? Then go to <a href="#last">step 4</a>.</p>
