@@ -1,5 +1,6 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['2.0', 'Six photos, and the app knows your cube', 'שש תמונות, והאפליקציה מכירה את הקובייה שלכם'],
   ['1.24', 'No longer under construction', 'כבר לא בבנייה'],
   ['1.23', 'The guide\'s examples open here', 'הדוגמאות מהמדריך נפתחות כאן'],
   ['1.22', 'New: "?", how to use the app', 'חדש: "?", איך משתמשים'],
@@ -41,6 +42,5 @@ export const ABOUT = {
     { en: ['Lost your place?', 'in Step 2: what to do when you lost count of the moves.'], he: ['איבדתם מקום?', 'בשלב 2: מה עושים כשלא זוכרים באיזה מהלך הייתם.'] },
   ],
   guide: '../../guides/polaris-cube/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/polaris-cube',
-  photos: false,      // it takes none: "About" doesn't speak of them (#180)
-  does: { en: 'It guides you through a Polaris Cube, move by move, to the solved cube: your own cube, entered by hand, or a scrambled one.', he: 'האפליקציה מלווה אתכם בפתרון של פולאריס קיוב, מהלך אחר מהלך, עד הקובייה הפתורה: קובייה משלכם, שמזינים ידנית, או קובייה מעורבבת.' },
+  does: { en: 'Photograph your Polaris Cube, and the app guides you to the solved cube, move by move, with pictures and a voice.', he: 'מצלמים את הפולאריס קיוב, והאפליקציה מובילה אתכם מהלך אחר מהלך עד הקובייה הפתורה, עם תמונות וקול.' },
 };

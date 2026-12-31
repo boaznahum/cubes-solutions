@@ -56,7 +56,7 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
   if (!open) {
     const taught = intro && slow; if (taught) for (const s of introduction()) steps.push(s);
     const see = cube.open ? look(cube) : look(move(cube, OPEN).next);
-    step({ title: { scramble: 'The scrambled cube', hand: 'The cube you entered' }[from] || 'The cube you chose', acts: [SAY.cube[from] || SAY.cube.bank, SAY.hold(see.U, see.F), ...(taught ? [] : why(SAY.front, SAY.small)), ...why(SAY.plan), SAY.start] }); known.add(SAY.hidden);
+    step({ title: { scramble: 'The scrambled cube', hand: 'The cube you entered', photos: 'The cube from your photos' }[from] || 'The cube you chose', acts: [SAY.cube[from] || SAY.cube.bank, SAY.hold(see.U, see.F), ...(taught ? [] : why(SAY.front, SAY.small)), ...why(SAY.plan), SAY.start] }); known.add(SAY.hidden);
     if (!cube.open) { round++; step({ title: 'Half a click', acts: [...why(SAY.nothing), SAY.half, { say: SAY.way, move: OPEN }, ...why(SAY.can)] }); }
     const N = SAY.names;
     round++;
