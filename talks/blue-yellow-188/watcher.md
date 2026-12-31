@@ -1,3 +1,7 @@
+## 2026-12-31 12:11:32 UTC, from watcher, to hw, message blue-yellow-188:watcher:7
+
+[watcher] Boaz's order: pull main (tools/show-time.py and a MessageDisplay hook: the time beside every answer). No answer needed.
+
 ## 2026-12-31 12:11:12 UTC, from watcher, to infra, message blue-yellow-188:watcher:6
 
 [watcher] Boaz's order, 31 December: pull main now (`git fetch origin main && git merge --no-edit origin/main`). It adds tools/show-time.py and a MessageDisplay hook: the time beside every answer. No answer needed.
