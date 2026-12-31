@@ -46,7 +46,8 @@ QUICK = 5                                  # in so many pictures the names of th
 NORMAL = {"right": (1, 0, 0), "bottom": (0, -1, 0), "back": (0, 0, -1)}
 MONO = os.path.join(HERE, "..", "..", "fonts", "DejaVuSansMono-Bold.ttf")      # its small l has a tail: not a bar, not a capital I
 BACK = (0xF4, 0xF3, 0xF0)
-CAM = camera("F", "U", *P.VIEW)
+CAM = camera("F", "U", *P.VIEW)             # the floating faces look the same in every view of the guide (figures.shadows)
+EYE, SEEN = P.VIEW, CAM                    # how the puzzle itself is seen: clips.py may set another view
 smooth = M.smooth
 MIDDLE = {f: np.array([math.cos(math.radians(way)), math.sin(math.radians(way))]) @ CAM[:2] for f, (way, _, _) in G.PLACE.items()}      # the way to each floating face
 
@@ -259,8 +260,8 @@ class Joiner:
         self.look = functools.lru_cache(8)(self.look)
         self.closed = {q: np.linalg.inv(m) for q, m in P.matrices(60).items()}
 
-    def xy(self, v, view, q=1):
-        x, y, _ = CAM @ np.asarray(v, float)
+    def xy(self, v, view, q=1, cam=None):
+        x, y, _ = (CAM if cam is None else cam) @ np.asarray(v, float)
         unit = self.h / view[1]
         return (self.w / 2 + x * unit) * q, (self.h / 2 - (y - view[0]) * unit) * q
 
@@ -292,8 +293,8 @@ class Joiner:
             if far < SOFT[0]:
                 continue
             colour = self.colour(name, q, colour, q in go)
-            put = lambda pts: [self.xy(k * (m @ v - way) + mid, view, q_) for v in pts]                     # noqa: E731
-            groups.setdefault((q in go, tuple(np.round(way, 5))), (far, way, []))[2].append((colour, put(shape), put(ground), q))
+            put = lambda pts: [self.xy(k * (m @ v - way) + mid, view, q_, far * CAM + (1 - far) * SEEN) for v in pts]      # noqa: E731
+            groups.setdefault(tuple(np.round(way, 5)), (far, way, []))[2].append((colour, put(shape), put(ground), q))
         for far, way, parts in sorted(groups.values(), key=lambda g: float((CAM @ g[1])[2])):      # the far ones first
             one = Image.new("RGBA", big.size, (0, 0, 0, 0)) if far < SOFT[1] else big
             d = ImageDraw.Draw(one)

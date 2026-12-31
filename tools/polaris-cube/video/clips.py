@@ -38,10 +38,9 @@ def keep(clip):
 
 
 def look_from(clip):
-    """The point of view of this clip, for all that intro.py lays on the pictures. The elevator: as Step 3 of the guide."""
+    """How the puzzle is seen in this clip. The elevator: as Step 3 of the guide."""
     I.EYE = CLIPS[clip].get("eye", P.VIEW)
-    I.CAM = I.camera("F", "U", *I.EYE)
-    I.MIDDLE = {f: np.array([np.cos(np.radians(way)), np.sin(np.radians(way))]) @ I.CAM[:2] for f, (way, _, _) in G.PLACE.items()}
+    I.SEEN = I.camera("F", "U", *I.EYE)
 
 
 def after(pose, letters):
@@ -241,7 +240,7 @@ class Joiner(I.Joiner):
         if any(what == "badges" for what, *_ in marks):      # which corner is which
             d, r = ImageDraw.Draw(im), 0.2 * self.h / view[1]
             for c, text in G.STEP3:
-                x, y = self.xy(0.98 * np.array(corner(c)), view)
+                x, y = self.xy(0.98 * np.array(corner(c)), view, cam=I.SEEN)
                 d.ellipse((x - r, y - r, x + r, y + r), fill="white", outline=G.MARK, width=max(2, round(r / 8)))
                 d.text((x, y), text, fill=(22, 22, 20), font=ImageFont.truetype(I.MONO, round(r * 1.35)), anchor="mm")
         return im
@@ -269,7 +268,7 @@ def draw(clip, folder, height, samples, part=(1, 1), stills=False):
             go = I.movers(pics[key[0] + "-000"][0], m) if m else pose
             if m:
                 c, way, wide = G.arrow_of(m)
-                A.put((0, 1.3, 0) if c == "y" else corner(c), way, A.TWIST if wide == "twist" else A.WHOLE if c == "y" else A.TURN, I.CAM[2], G.INK)
+                A.put((0, 1.3, 0) if c == "y" else corner(c), way, A.TWIST if wide == "twist" else A.WHOLE if c == "y" else A.TURN, I.SEEN[2], G.INK)
             P.paint(START, grey if plain else (), [q for q in pose if q not in go] if clip == "corner" else ())
             last = key
         M.show(pose)
