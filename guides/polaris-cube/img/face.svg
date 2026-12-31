@@ -5,8 +5,6 @@
 .side{fill:#ecebe6}.go{fill:#c2255c}.dim{fill:#77766f}
 .way{fill:#8f35e6}.wayl{stroke:#8f35e6;fill:none}.edge{fill:#fff;stroke:#fff}.edgel{stroke:#fff;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media screen and (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
-.side{fill:#3a3a36}.go{fill:#ff8fb1}.dim{fill:#a9a8a0}}
 </style>
 <polygon class="star cut" points="320.6,192.4 322.9,191.4 324.1,190.5 324.1,189.5 322.9,188.6 320.6,187.6 226.0,155.4 222.8,154.0 220.1,152.2 217.8,149.9 216.0,147.2 214.6,144.0 182.4,49.4 181.4,47.1 180.5,45.9 179.5,45.9 178.6,47.1 177.6,49.4 145.4,144.0 144.0,147.2 142.2,149.9 139.9,152.2 137.2,154.0 134.0,155.4 39.4,187.6 37.1,188.6 35.9,189.5 35.9,190.5 37.1,191.4 39.4,192.4 134.0,224.6 137.2,226.0 139.9,227.8 142.2,230.1 144.0,232.8 145.4,236.0 177.6,330.6 178.6,332.9 179.5,334.1 180.5,334.1 181.4,332.9 182.4,330.6 214.6,236.0 216.0,232.8 217.8,230.1 220.1,227.8 222.8,226.0 226.0,224.6" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon class="corner cut" points="330.0,40.0 330.0,130.0 239.6,148.1 231.8,148.8 226.1,147.4 222.6,143.9 221.2,138.2 221.9,130.4 240.0,40.0" stroke-width="2.5" stroke-linejoin="round"/>

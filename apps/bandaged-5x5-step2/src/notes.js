@@ -1,5 +1,6 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['2.34', 'New: "?", how to use the app', 'חדש: "?", איך משתמשים'],
   ['2.33', 'Finished parts keep colours', 'מה שגמור נשאר צבעוני'],
   ['2.32', '"Back" at the top, by "Home"', '"אחורה" למעלה, ליד "דף הבית"'],
   ['2.31', 'Home; pauses when you leave', 'דף הבית; עוצר כשיוצאים'],
@@ -37,6 +38,7 @@ export const NOTES = [      // [version, English, Hebrew]
   ['1.0', 'From photos to a solved cube', 'מתמונות עד קובייה פתורה'],
 ];
 export const ABOUT = {
+  help: true,      // the "?" beside the menu (#226); lines for this app alone: ../../shared/help.js
   guide: '../../guides/bandaged-5x5/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/bandaged-5x5-step2',
   does: { en: 'Photograph your bandaged 5x5, and the app guides you to a solved cube, move by move, with voice and pictures.', he: 'מצלמים את הקובייה, והאפליקציה מובילה אתכם מהלך אחר מהלך עד קובייה פתורה, עם קול ותמונות.' },
 };

@@ -5,7 +5,7 @@ according to the new guide and match the application". Change a sentence here fi
 
 The same in all three: view D (the elevator: the view of Step 3), yellow in front, orange on top; the floating faces in layout C, moving with the turn; the arrow of the move;
 the letter large at the left. In clip 1 what stays is pale. In 2 and 3,
-as in the guide, what doesn't matter is grey, a pink outline shows what travels, a cyan one its place. The voice says "R prime" for `R'`. No other words on the picture.
+as in the guide, only leaves that do not matter are grey (the corners and stars are finished and keep their colours, #228), a pink outline shows what travels, a cyan one its place. The voice says "R prime" for `R'`. No other words on the picture.
 The tour round the puzzle at the end is left out: the floating faces show the hidden sides.
 
 ## 1. A turn of the full corner: `R`

@@ -10,7 +10,15 @@
 <link rel="stylesheet" href="../assets/style.css">
 <style>code { white-space: nowrap; }
 @media screen and (prefers-color-scheme: dark) { figure img { background: #f3f1eb; border-radius: 8px; padding: 6px; } }
-@media (max-width: 699px) { figure img[style*="--phone"] { max-width: var(--phone) !important; margin: 0 auto; } }</style>
+@media (max-width: 699px) { figure img[style*="--phone"] { max-width: var(--phone) !important; margin: 0 auto; } }
+.inapp { display: block; } .inapp a { display: inline-block; padding: 10px 16px 10px 0; }      /* the links from an example into the app; high enough for a finger */
+@media print { .inapp { display: none; } }
+@media screen and (max-width: 699px) {
+  .story, .story tbody, .story tr, .story td { display: block; width: auto; } .story tr:first-child { display: none; }
+  .story tr { border-bottom: 1px solid var(--line); padding: 8px 0; } .story td { border: 0; padding: 2px 0; } .story td:first-child { font-weight: 600; }
+  .story td[data-is]::before { content: attr(data-is) ": "; color: var(--muted); }
+}</style>
+<script defer src="../../apps/shared/app-versions.js"></script>
 </head>
 <body class="numbered">
 <main>
@@ -19,6 +27,8 @@
   <p class="credit"><strong>Credit.</strong> The method on this page comes from the YouTube video <a href="https://youtu.be/-k71Fdnp2j4">How To Solve A Polaris Cube</a> by <a href="https://www.youtube.com/@SimplyBaileyJ">Simply Bailey</a>. This page writes its steps down and adds pictures.</p>
   <p class="lead">Solve it in three steps: corners, stars, leaves.</p>
   <p class="ask">Comments, fixes or ideas to make this better? Write to me: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+
+  <p id="app" class="note"><strong><a href="../../apps/polaris-cube/">Your own Polaris, step by step: open the app</a></strong> <small class="app-version" data-app="polaris-cube"></small><br>Enter the colours of your cube by hand, or choose a ready one. The app follows the three steps below, one move at a time, with voice and pictures. Below, ▶ under a picture opens the app at that place.</p>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
@@ -105,7 +115,7 @@
     <li><strong>8 leaves</strong>, the small pieces: two next to each corner piece, between the arms of the star.</li>
   </ul>
   <figure class="several">
-    <img src="img/face.svg?v=3" alt="Drawing of one solved face: the star centre, four corner pieces and eight leaves, labelled">
+    <img src="img/face.svg?v=1231b" alt="Drawing of one solved face: the star centre, four corner pieces and eight leaves, labelled">
     <figcaption>The pieces on one face. The two leaves at each corner are mirror images of each other.</figcaption>
   </figure>
 
@@ -123,7 +133,7 @@
   <p>The names of places only work if you know which side is the front. <strong>The front is the side that faces you.</strong> Each step says which side to take. Keep it in front until the page tells you to turn the whole puzzle.</p>
   <figure class="words">
     <img src="img/n-front.webp?v=1231a" alt="The solved puzzle as a cube with its sides named: front, top and left on the cube, and the three hidden faces floating beside it: right at the right, back at the upper left, bottom straight below">
-    <figcaption>The six sides. You see the front, the top and the left. The three hidden sides float beside the puzzle, as if you saw through it: back, right and bottom. All pictures of moves are seen like this.</figcaption>
+    <figcaption>The six sides. You see the front, the top and the left. The three hidden sides float beside the puzzle, as if you saw through it: back, right and bottom. All pictures of moves are seen like this. <span class="inapp"><a href="../../apps/polaris-cube/#learn=puzzle&amp;step=front">▶ The six sides in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -132,7 +142,7 @@
   <p>In the turning position there are no flat sides. Look for the star: <strong>the front star faces you, with one arm pointing up.</strong></p>
   <figure class="one">
     <img style="--phone:330px" src="img/n-hold.webp?v=1231a" alt="The puzzle in the turning position, only the front star in colour: it faces the reader, one arm pointing up. The word front stands at its lower right">
-    <figcaption>The front in the turning position: the star that faces you, one arm up.</figcaption>
+    <figcaption>The front in the turning position: the star that faces you, one arm up. <span class="inapp"><a href="../../apps/polaris-cube/#learn=puzzle&amp;step=star">▶ The turning position in the app</a></span></figcaption>
   </figure>
   <p class="note">A corner can go into the turning position by a half twist either way. For the stars step it makes no difference. It does change where the leaves end up.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -141,7 +151,7 @@
   <p><strong>Gap:</strong> the space between two arms of a star. In the turning position every leaf sits in a gap. Each star has 4 gaps, so it holds 4 leaves, and when the star turns it takes them along.</p>
   <figure class="one">
     <img style="--phone:330px" src="img/n-gaps.webp?v=1231a" alt="The puzzle in the turning position, only the front star and the 4 leaves between its arms in colour, the leaves outlined in pink">
-    <figcaption>The front star and the 4 leaves in its gaps (pink).</figcaption>
+    <figcaption>The front star and the 4 leaves in its gaps (pink). <span class="inapp"><a href="../../apps/polaris-cube/#learn=puzzle&amp;step=gaps">▶ The gaps in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -155,7 +165,7 @@
   </ul>
   <figure class="one">
     <img src="img/n-corners.webp?v=1231a" alt="The puzzle in the turning position, four corners in colour, each with its name: Left at the top front left, Right at the top front right, Back at the top back left, Front at the bottom front left">
-    <figcaption>The four corners. Right is the only one on the right side.</figcaption>
+    <figcaption>The four corners. Right is the only one on the right side. <span class="inapp"><a href="../../apps/polaris-cube/#learn=puzzle&amp;step=corners">▶ The four corners in the app</a></span></figcaption>
   </figure>
   <p>A name is a <strong>place</strong>, not a piece: whatever piece sits there now, that is the Right corner.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -168,7 +178,7 @@
   </ul>
   <figure>
     <img src="img/n-ways.webp?v=1231a" style="--phone:355px;max-width:520px;margin:0 auto" alt="The top front right corner seen straight on, twice. Left, under the name R, an arrow goes round it clockwise. Right, under the name R', an arrow goes round it anticlockwise">
-    <figcaption>The Right corner, looked at straight. The arrows show only the way round. The move itself is one click.</figcaption>
+    <figcaption>The Right corner, looked at straight. The arrows show only the way round. The move itself is one click. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=R">▶ <code>R</code> in the app</a> <a href="../../apps/polaris-cube/#learn=moves&amp;step=Rp">▶ <code>R'</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -176,7 +186,7 @@
   <p>A <strong>capital letter</strong> is a <strong>turn</strong>: half the puzzle goes round one corner. The cut goes through the middle of the puzzle and splits it in two halves. This is <code>R</code>:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/turn-wide.webp?v=1231a"><img style="--phone:330px" src="img/turn.webp?v=1231a" alt="The puzzle in the turning position, the yellow star in front, twice. A straight purple arrow stands on the top front right corner, and a round one goes round it clockwise. Before: the half that turns is in full colour, the half that stays is pale, and a pink line between them is the cut. Half way: the coloured half has gone part of the way round, the pale half has not moved"></picture>
-    <figcaption><code>R</code>, a turn round the Right corner. The straight arrow stands on that corner, the round arrow shows the way. Full colour turns, pale stays, and the pink line is the cut between them.</figcaption>
+    <figcaption><code>R</code>, a turn round the Right corner. The straight arrow stands on that corner, the round arrow shows the way. Full colour turns, pale stays, and the pink line is the cut between them. <span class="inapp"><a href="../../apps/polaris-cube/#learn=puzzle&amp;step=stays">▶ What turns and what stays, in the app</a></span></figcaption>
   </figure>
   <p>Each picture of a move has two arrows. The <strong>straight</strong> one stands on the corner: it is the axis, what the move goes round. The <strong>ring</strong> round it shows the way. To look straight at the corner, put your eye at the tip of the axis.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -195,13 +205,13 @@
   <p>In the turning position a corner also goes round on its own, with its 3 leaves. That is a <strong>twist</strong>, and it has the <strong>small letter</strong>. The cut is only around the corner, and nothing else moves. Each leaf goes to the gap of the next star. 3 clicks bring it back.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/twist-wide.webp?v=1231a"><img style="--phone:320px" src="img/twist.webp?v=1231a" alt="The same corner, the top front right one, with a smaller round arrow. Only this corner and its 3 leaves are in full colour, all the rest is pale. Before: the corner with the arrow. Half way: the corner and its leaves have gone part of the way round, nothing else has moved"></picture>
-    <figcaption><code>r</code>, a twist of the Right corner. Only the corner and its 3 leaves go round.</figcaption>
+    <figcaption><code>r</code>, a twist of the Right corner. Only the corner and its 3 leaves go round. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=r">▶ <code>r</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Capital or small, side by side:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/n-R-r-wide.webp?v=1231a"><img style="--phone:260px" src="img/n-R-r.webp?v=1231a" alt="The same hold twice. First, R: half the puzzle, around the top front right corner, is in full colour, the rest is pale, and an arrow goes round that corner clockwise. Then, r: only that corner and its 3 leaves are in full colour, with a smaller arrow the same way round"></picture>
-    <figcaption>The Right corner twice, the same way round. Full colour moves, pale stays. <code>R</code> takes half the puzzle along, <code>r</code> only the corner.</figcaption>
+    <figcaption>The Right corner twice, the same way round. Full colour moves, pale stays. <code>R</code> takes half the puzzle along, <code>r</code> only the corner. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=R">▶ <code>R</code> in the app</a> <a href="../../apps/polaris-cube/#learn=moves&amp;step=r">▶ <code>r</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -210,90 +220,91 @@
   <p><strong>The turns.</strong> Easier to remember by what the stars do. In the pictures the front star is yellow, the top star orange, the left star blue, the right star green, the back star white, the bottom star red.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-right-wide.webp?v=1231a"><img src="img/m-right.webp?v=1231a" alt="Before R: the half around the top front right corner is in full colour, the rest is pale, and an arrow goes round that corner clockwise. After R: the yellow star is on top, the orange star at the right, the green star in front"></picture>
-    <figcaption><code>R</code>, round the <strong>Right</strong> corner. The front star goes up to the top, the top star to the right, the right star to the front.</figcaption>
+    <figcaption><code>R</code>, round the <strong>Right</strong> corner. The front star goes up to the top, the top star to the right, the right star to the front. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=R">▶ <code>R</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-right-p-wide.webp?v=1231a"><img src="img/m-right-p.webp?v=1231a" alt="Before R': the half around the top front right corner is in full colour, the rest is pale, and an arrow goes round that corner anticlockwise. After R': the orange star is in front, the yellow star at the right, the green star on top"></picture>
-    <figcaption><code>R'</code>, the other way. The top star comes down to the front, the front star goes to the right, the right star to the top.</figcaption>
+    <figcaption><code>R'</code>, the other way. The top star comes down to the front, the front star goes to the right, the right star to the top. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=Rp">▶ <code>R'</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-left-wide.webp?v=1231a"><img style="--phone:260px" src="img/m-left.webp?v=1231a" alt="Before L: the half around the top front left corner is in full colour, the rest is pale, and an arrow goes round that corner clockwise. After L: the orange star is in front, the yellow star at the left, the blue star on top"></picture>
-    <figcaption><code>L</code>, round the <strong>Left</strong> corner. The top star comes down to the front, the front star goes to the left, the left star to the top.</figcaption>
+    <figcaption><code>L</code>, round the <strong>Left</strong> corner. The top star comes down to the front, the front star goes to the left, the left star to the top. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=L">▶ <code>L</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-left-p-wide.webp?v=1231a"><img style="--phone:260px" src="img/m-left-p.webp?v=1231a" alt="Before L': the half around the top front left corner is in full colour, the rest is pale, and an arrow goes round that corner anticlockwise. After L': the yellow star is on top, the orange star at the left, the blue star in front"></picture>
-    <figcaption><code>L'</code>, the other way. The front star goes up to the top, the top star to the left, the left star to the front.</figcaption>
+    <figcaption><code>L'</code>, the other way. The front star goes up to the top, the top star to the left, the left star to the front. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=Lp">▶ <code>L'</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-back-wide.webp?v=1231a"><img src="img/m-back.webp?v=1231a" alt="Before B: the half around the top back left corner is in full colour, the rest is pale, and an arrow goes round that corner clockwise. After B: the white star is on top, the orange star at the left, the blue star at the back"></picture>
-    <figcaption><code>B</code>, round the <strong>Back</strong> corner. The top star comes down to the left, the left star goes to the back, the back star to the top. The front star stays.</figcaption>
+    <figcaption><code>B</code>, round the <strong>Back</strong> corner. The top star comes down to the left, the left star goes to the back, the back star to the top. The front star stays. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=B">▶ <code>B</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-back-p-wide.webp?v=1231a"><img src="img/m-back-p.webp?v=1231a" alt="Before B': the half around the top back left corner is in full colour, the rest is pale, and an arrow goes round that corner anticlockwise. After B': the blue star is on top, the white star at the left, the orange star at the back"></picture>
-    <figcaption><code>B'</code>, the other way. The left star goes up to the top, the top star to the back, the back star to the left.</figcaption>
+    <figcaption><code>B'</code>, the other way. The left star goes up to the top, the top star to the back, the back star to the left. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=Bp">▶ <code>B'</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p class="note">You see the ring of the Back corner nearly from the side. Put your eye at the tip of the axis: then <code>B</code> is clockwise.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-front-wide.webp?v=1231a"><img style="--phone:285px" src="img/m-front.webp?v=1231a" alt="Before F: the half around the bottom front left corner is in full colour, the rest is pale, and an arrow goes round that corner clockwise. After F: the blue star is in front, the red star at the left, the yellow star at the bottom"></picture>
-    <figcaption><code>F</code>, round the <strong>Front</strong> corner. The left star comes to the front, the front star goes down to the bottom, the bottom star to the left. The top star stays.</figcaption>
+    <figcaption><code>F</code>, round the <strong>Front</strong> corner. The left star comes to the front, the front star goes down to the bottom, the bottom star to the left. The top star stays. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=F">▶ <code>F</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-front-p-wide.webp?v=1231a"><img style="--phone:285px" src="img/m-front-p.webp?v=1231a" alt="Before F': the half around the bottom front left corner is in full colour, the rest is pale, and an arrow goes round that corner anticlockwise. After F': the red star is in front, the yellow star at the left, the blue star at the bottom"></picture>
-    <figcaption><code>F'</code>, the other way. The bottom star comes up to the front, the front star goes to the left, the left star to the bottom.</figcaption>
+    <figcaption><code>F'</code>, the other way. The bottom star comes up to the front, the front star goes to the left, the left star to the bottom. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=Fp">▶ <code>F'</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>The solve never uses <code>F</code>. It is here because its corner has a small letter that you do need.</p>
   <p><strong>The twists.</strong> Only one corner moves, with its 3 leaves:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-twist-right-wide.webp?v=1231a"><img src="img/m-twist-right.webp?v=1231a" alt="Before r: only the top front right corner with its 3 leaves is in full colour, and an arrow goes round it clockwise. After r: that corner and its leaves have gone one place round, nothing else has moved"></picture>
-    <figcaption><code>r</code>: twist the <strong>Right</strong> corner clockwise.</figcaption>
+    <figcaption><code>r</code>: twist the <strong>Right</strong> corner clockwise. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=r">▶ <code>r</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-twist-right-p-wide.webp?v=1231a"><img src="img/m-twist-right-p.webp?v=1231a" alt="Before r': only the top front right corner with its 3 leaves is in full colour, and an arrow goes round it anticlockwise. After r': that corner and its leaves have gone one place round the other way"></picture>
-    <figcaption><code>r'</code>: twist the Right corner anticlockwise.</figcaption>
+    <figcaption><code>r'</code>: twist the Right corner anticlockwise. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=rp">▶ <code>r'</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-twist-front-wide.webp?v=1231a"><img style="--phone:285px" src="img/m-twist-front.webp?v=1231a" alt="Before f: only the bottom front left corner with its 3 leaves is in full colour, and an arrow goes round it clockwise. After f: that corner and its leaves have gone one place round, nothing else has moved"></picture>
-    <figcaption><code>f</code>: twist the <strong>Front</strong> corner clockwise.</figcaption>
+    <figcaption><code>f</code>: twist the <strong>Front</strong> corner clockwise. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=f">▶ <code>f</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-twist-front-p-wide.webp?v=1231a"><img style="--phone:285px" src="img/m-twist-front-p.webp?v=1231a" alt="Before f': only the bottom front left corner with its 3 leaves is in full colour, and an arrow goes round it anticlockwise. After f': that corner and its leaves have gone one place round the other way"></picture>
-    <figcaption><code>f'</code>: twist the Front corner anticlockwise.</figcaption>
+    <figcaption><code>f'</code>: twist the Front corner anticlockwise. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=fp">▶ <code>f'</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>The whole puzzle.</strong> Nothing changes on the puzzle, you only hold it another way. The top stays on top:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-whole-wide.webp?v=1231a"><img src="img/m-whole.webp?v=1231a" alt="Before y: the puzzle with the yellow star in front, the blue one at the left, the green one at the right; an arrow over the top goes round clockwise as seen from above. After y: the green star is in front, the yellow one at the left, the white one at the right"></picture>
-    <figcaption><code>y</code>: turn the whole puzzle a quarter to the left. The front goes to the left, and the right side is the new front.</figcaption>
+    <figcaption><code>y</code>: turn the whole puzzle a quarter to the left. The front goes to the left, and the right side is the new front. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=y">▶ <code>y</code> in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/m-whole-2-wide.webp?v=1231a"><img src="img/m-whole-2.webp?v=1231a" alt="Before y2: the puzzle with the yellow star in front, an arrow over the top. After y2: the white star, which was at the back, is in front, the green one at the left, the blue one at the right"></picture>
-    <figcaption><code>y2</code>: the same twice, so half way round. The back is the new front.</figcaption>
+    <figcaption><code>y2</code>: the same twice, so half way round. The back is the new front. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=y2">▶ <code>y2</code> in the app</a></span></figcaption>
   </figure>
   <p>One thing has no letter: the half click of all corners at the start and at the end. The page says it in words.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="moves-read">Read a sequence</h3>
   <p>Read from left to right, one move after the other. This is the first sequence you will need:</p>
   <pre>R' L R L'</pre>
+  <p>To undo a sequence, read it backwards and change every way round: the undo of <code>R' L R L'</code> is <code>L R' L' R</code>.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Try it on a solved puzzle in the turning position:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/n-read-wide.webp?v=1231a"><img src="img/n-read.webp?v=1231a" alt="Five drawings of the puzzle in the turning position, only the stars in colour, yellow in front and orange on top. 1: an arrow for R'. 2: an arrow for L. 3: an arrow for R. 4: an arrow for L'. After: orange is in front and yellow on top. The back and the right side float beside each"></picture>
-    <figcaption>Each drawing shows the puzzle before the move, and the arrow is the move to do now. After the four, the front star (yellow) and the top star (orange) have changed places.</figcaption>
+    <figcaption>Each drawing shows the puzzle before the move, and the arrow is the move to do now. After the four, the front star (yellow) and the top star (orange) have changed places. <span class="inapp"><a href="../../apps/polaris-cube/#learn=moves&amp;step=read">▶ Play all four in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p>To undo a sequence, read it backwards and change every way round: the undo of <code>R' L R L'</code> is <code>L R' L' R</code>.</p>
   <h2 id="story"><span id="plan"></span>The story: three steps</h2>
   <p><strong>First the corners, then the stars, then the leaves.</strong> Steps 2 and 3 each have a sequence that keeps the work of the steps before it.</p>
   <ul>
@@ -303,13 +314,13 @@
     <li><strong>The leaves come last.</strong> The elevator moves leaves and keeps every corner and every star where it is.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <table class="tight">
+  <table class="tight story">
     <tr><th>Step</th><th>Starts from</th><th>Goal when done</th><th>Parity?</th></tr>
-    <tr><td>Before Step 1</td><td>A scramble in the cube shape</td><td>Every corner twisted half a click: the puzzle turns</td><td>No</td></tr>
-    <tr><td><a href="#corners">1.&nbsp;Corners</a></td><td>The turning position</td><td>All 8 corners in their places. They may still be twisted where they sit</td><td>No: when the 4 corners of one face are in place, the other 4 are too</td></tr>
-    <tr><td><a href="#stars">2.&nbsp;Stars</a></td><td>Step 1</td><td>Every star on its own face</td><td>No: never only 1 or 2 stars wrong</td></tr>
-    <tr><td><a href="#leaves">3.&nbsp;Leaves</a></td><td>Steps 1 and 2</td><td>Every corner has its own 3 leaves, in their places</td><td>No. The last corner may need one more sequence</td></tr>
-    <tr><td><a href="#end">The end</a></td><td>Step 3</td><td>Every corner twisted back half a click: solved. A corner that closes with the wrong colours gets one more click</td><td>No</td></tr>
+    <tr><td>Before Step 1</td><td data-is="Starts from">A scramble in the cube shape</td><td data-is="Goal">Every corner twisted half a click: the puzzle turns</td><td data-is="Parity">No</td></tr>
+    <tr><td><a href="#corners">1.&nbsp;Corners</a></td><td data-is="Starts from">The turning position</td><td data-is="Goal">All 8 corners in their places. They may still be twisted where they sit</td><td data-is="Parity">No: when the 4 corners of one face are in place, the other 4 are too</td></tr>
+    <tr><td><a href="#stars">2.&nbsp;Stars</a></td><td data-is="Starts from">Step 1</td><td data-is="Goal">Every star on its own face</td><td data-is="Parity">No: never only 1 or 2 stars wrong</td></tr>
+    <tr><td><a href="#leaves">3.&nbsp;Leaves</a></td><td data-is="Starts from">Steps 1 and 2</td><td data-is="Goal">Every corner has its own 3 leaves, in their places</td><td data-is="Parity">No. At the very end one or two corners may need one more sequence</td></tr>
+    <tr><td><a href="#end">The end</a></td><td data-is="Starts from">Step 3</td><td data-is="Goal">Every corner twisted back half a click: solved. A corner that closes with the wrong colours gets one more click, or two</td><td data-is="Parity">No</td></tr>
   </table>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -319,7 +330,7 @@
     <li><strong>Matters:</strong> where each corner is.</li>
     <li><strong>Doesn't matter:</strong> how a corner is twisted, the stars, the leaves.</li>
   </ul>
-  <p>In the cube shape nothing turns. <strong>First twist every corner half a click.</strong> Now the puzzle can turn.</p>
+  <p>In the cube shape nothing turns. <strong>First twist every corner half a click, anticlockwise</strong> as you look straight at it. Now the puzzle can turn.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s1-ready-wide.webp?v=1231a"><img style="--phone:350px" src="img/s1-ready.webp?v=1231a" alt="The solved puzzle twice, the yellow star in front. Before: the cube shape, with a small purple arrow on each corner you see well. After: the turning position, with every corner twisted half a click"></picture>
     <figcaption>Before: the cube shape, nothing turns. Twist every corner as the arrows show, also the hidden ones. After: every corner is twisted half a click, and the puzzle turns.</figcaption>
@@ -338,14 +349,14 @@
     <picture><source media="(min-width: 700px), print" srcset="img/s1-eight-wide.webp?v=1231a"><img src="img/s1-eight.webp?v=1231a" alt="First the Polaris as a cube, only its 8 corner pieces in colour, the stars and leaves grey. Then the simple cube. Every corner has the same three colours in both. The hidden sides float beside each"></picture>
     <figcaption>The Polaris, its stars and leaves grey, and the simple cube. The same 8 corners, in the same places.</figcaption>
   </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>So the goal is that all 8 corners of the Polaris sit as on the simple cube.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="corners-already">Look first: are they in place already?</h3>
   <p>Look at each face: is there one colour that all its 4 corners <strong>have</strong>? They don't have to show it, a corner may be twisted. If it is so on every face, all corners are in place: go to <a href="#stars">Step 2</a>.</p>
   <figure>
     <img src="img/s1-already.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="The puzzle in the turning position, only its corners in colour. Some corners are twisted where they sit, so the colours look mixed, but the 4 corners around each face have one colour in common. The hidden sides float beside the puzzle">
-    <figcaption>All 8 corners are in place here, though some are twisted. The 4 corners around the front star all have red, those around the top star all have yellow.</figcaption>
+    <figcaption>All 8 corners are in place here, though some are twisted. The 4 corners around the front star all have red, those around the top star all have yellow. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p10&amp;step=1">▶ Another puzzle with its corners in place, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -363,7 +374,11 @@
     <tr><td>white, green, orange</td><td>white, <strong>orange, blue</strong></td></tr>
     <tr><td>white, orange, blue</td><td>white, <strong>blue, red</strong></td></tr>
   </table>
-  <p class="note">Nearly all cubes have these colours in this order. Yours is different? Look straight at the corner you have, start at its white and go round anticlockwise: the next colour is the one that the next corner has too.</p>
+  <p class="note">Nearly all cubes have these colours in this order. Yours is different? Look straight at the corner you have, start at its white and go round anticlockwise: the next colour is the one that the next corner has too:</p>
+  <figure>
+    <img src="img/s1-order.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Three corners looked at straight. The first two are corner 1, white, blue and red, twisted in two ways, with an arrow anticlockwise from white to red both times. The third is the next corner, with white and red: white, red and green">
+    <figcaption>Left and middle: corner 1, twisted in two ways. From white, anticlockwise, comes red both times. Right: so the next corner has white and red.</figcaption>
+  </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="corners-first">The first corner</h3>
@@ -382,25 +397,25 @@
         <li>It is at Down already: do nothing.</li>
       </ul></li>
   </ol>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p class="note"><strong>Do the same moves fit every puzzle?</strong> The three points above do, always. The moves in the example below don't: they fit only a puzzle that is mixed as in its first picture. Your corners will come from other places, so look each time where the next one is.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="corners-example">A whole example</h3>
   <p>One puzzle from the first corner to the fourth. Only the corners that matter are in colour, with their numbers from the map. Each picture shows the puzzle <strong>as it is now</strong>, and the arrow is the next move. The picture after it shows what the move did.</p>
   <p><strong>The start.</strong> Corner 1 (white, blue, red) is in its place, at Down. The first move is <code>y</code>:</p>
   <figure>
-    <img src="img/s1-ex-1.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="The puzzle with corner 1 at the bottom front right, and an arrow over the top for y. The back, the right side and the bottom float beside the puzzle">
-    <figcaption>The start: corner 1 is at Down. Next: <code>y</code>.</figcaption>
+    <img src="img/s1-ex-1.webp?v=1231a" style="--phone:460px;max-width:365px;margin:0 auto" alt="The puzzle with corner 1 at the bottom front right, and an arrow over the top for y. The back, the right side and the bottom float beside the puzzle">
+    <figcaption>The start: corner 1 is at Down. Next: <code>y</code>. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p04&amp;step=1.1">▶ Step 1 in the app, on another puzzle</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Corner 2.</strong> We are now in the picture below, after <code>y</code>. The map (the last picture of the simple cube above) says that beside 1 comes white, red, green. It is at the Left corner, so <code>R'</code>:</p>
   <figure>
-    <img src="img/s1-ex-2.webp?v=1231a" style="--phone:330px;max-width:460px;margin:0 auto" alt="Corner 1 is now at the bottom front left, corner 2 at the top front left. An arrow goes anticlockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
-    <figcaption>After <code>y</code>: corner 1 is at the bottom front left, and corner 2 is at Left. Next: <code>R'</code>.</figcaption>
+    <img src="img/s1-ex-2.webp?v=1231a" style="--phone:330px;max-width:332px;margin:0 auto" alt="Corner 1 is now at the bottom front left, corner 2 at the top front left. An arrow goes anticlockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
+    <figcaption>After <code>y</code>: corner 1 is at the bottom front left, and corner 2 is at Left. Next: <code>R'</code>. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p04&amp;step=1.4">▶ Another corner that needs <code>R'</code>, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s1-ex-3.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 2 is at the bottom front right, beside corner 1. An arrow over the top for y. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-ex-3.webp?v=1231a" style="--phone:460px;max-width:365px;margin:0 auto" alt="Corner 2 is at the bottom front right, beside corner 1. An arrow over the top for y. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>R'</code>: corner 2 is at Down, beside corner 1. Next: <code>y</code>.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -412,12 +427,12 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>On the puzzle it is at the top back right, so <code>R</code>:</p>
   <figure>
-    <img src="img/s1-ex-4.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 2 is at the bottom front left, corner 1 at the bottom back left, corner 3 at the top back right. An arrow goes clockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
-    <figcaption>After <code>y</code>: corner 3 is at the top back right. Next: <code>R</code>.</figcaption>
+    <img src="img/s1-ex-4.webp?v=1231a" style="--phone:460px;max-width:511px;margin:0 auto" alt="Corner 2 is at the bottom front left, corner 1 at the bottom back left, corner 3 at the top back right. An arrow goes clockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
+    <figcaption>After <code>y</code>: corner 3 is at the top back right. Next: <code>R</code>. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p04&amp;step=1.3">▶ Another corner that needs <code>R</code>, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s1-ex-5.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 3 is at the bottom front right, beside corner 2. An arrow over the top for y. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-ex-5.webp?v=1231a" style="--phone:460px;max-width:457px;margin:0 auto" alt="Corner 3 is at the bottom front right, beside corner 2. An arrow over the top for y. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>R</code>: corner 3 is at Down, beside corner 2. Next: <code>y</code>.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -429,12 +444,12 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>It is at the Left corner, so <code>R'</code>:</p>
   <figure>
-    <img src="img/s1-ex-6.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 3 is at the bottom front left, corner 4 at the top front left. An arrow goes anticlockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-ex-6.webp?v=1231a" style="--phone:460px;max-width:511px;margin:0 auto" alt="Corner 3 is at the bottom front left, corner 4 at the top front left. An arrow goes anticlockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>y</code>: corner 4 is at Left. Next: <code>R'</code>.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s1-ex-7.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="All four white corners are at the bottom: 4 at the bottom front right, 3 at the bottom front left, and 1 and 2 behind them. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-ex-7.webp?v=1231a" style="--phone:460px;max-width:441px;margin:0 auto" alt="All four white corners are at the bottom: 4 at the bottom front right, 3 at the bottom front left, and 1 and 2 behind them. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>R'</code>: all four white corners are at the bottom.</figcaption>
   </figure>
   <p><strong>Done.</strong> The 4 yellow corners on top are in their places too, without any work. <strong>This is a rule, it is always so:</strong> when the 4 white corners are in place, the 4 yellow ones are too. They may be twisted, but that doesn't matter here.</p>
@@ -443,15 +458,15 @@
   <h3 id="corners-down">The next corner is at Down already</h3>
   <p>After <code>y</code> you may find the next corner already beside the last one, at Down. Then there is no move to do. Go straight on with the next <code>y</code>:</p>
   <figure>
-    <img src="img/s1-down.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 2 at the bottom front left, corner 3 beside it at the bottom front right, corner 1 at the bottom back left. An arrow over the top for y. The hidden sides float beside the puzzle">
-    <figcaption>Corner 3 is beside corner 2 already: nothing to bring down. Next: <code>y</code>, and look for corner 4.</figcaption>
+    <img src="img/s1-down.webp?v=1231a" style="--phone:460px;max-width:457px;margin:0 auto" alt="Corner 2 at the bottom front left, corner 3 beside it at the bottom front right, corner 1 at the bottom back left. An arrow over the top for y. The hidden sides float beside the puzzle">
+    <figcaption>Corner 3 is beside corner 2 already: nothing to bring down. Next: <code>y</code>, and look for corner 4. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p04&amp;step=1.2">▶ Another corner that is at Down already, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="corners-twisted">A corner comes in twisted</h3>
   <p>In the example the white of every corner looks down. On most puzzles some corners come in with their white to the side. Leave them so: they are in their places. Only the place matters in this step.</p>
   <figure>
-    <img src="img/s1-twisted.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 1 at the bottom front left, its white down. Corner 2 at the bottom front right, twisted: its white looks to the side. The hidden sides float beside the puzzle">
+    <img src="img/s1-twisted.webp?v=1231a" style="--phone:460px;max-width:365px;margin:0 auto" alt="Corner 1 at the bottom front left, its white down. Corner 2 at the bottom front right, twisted: its white looks to the side. The hidden sides float beside the puzzle">
     <figcaption>Corner 2 is in its place, though its white doesn't look down. Go on with corner 3.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -461,27 +476,27 @@
   <pre>y2 R y2 R</pre>
   <p>Move by move. You did <code>y</code>, corner 1 is at the bottom front left, and corner 2 hides behind it:</p>
   <figure>
-    <img src="img/s1-hid-1.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 1 at the bottom front left, corner 2 behind it at the bottom back left. An arrow over the top for y2. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-hid-1.webp?v=1231a" style="--phone:460px;max-width:380px;margin:0 auto" alt="Corner 1 at the bottom front left, corner 2 behind it at the bottom back left. An arrow over the top for y2. The back, the right side and the bottom float beside the puzzle">
     <figcaption>The case: corner 2 is at the bottom back left. Next: <code>y2</code>, the whole puzzle half way round.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s1-hid-2.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 2 is at the bottom front right, corner 1 at the bottom back right, seen on the floating faces. An arrow goes clockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-hid-2.webp?v=1231a" style="--phone:460px;max-width:511px;margin:0 auto" alt="Corner 2 is at the bottom front right, corner 1 at the bottom back right, seen on the floating faces. An arrow goes clockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>y2</code>: corner 2 is at Down. Corner 1 is behind it, you see it only on the floating faces. Next: <code>R</code>.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s1-hid-3.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 2 is at the top front left. An arrow over the top for y2. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-hid-3.webp?v=1231a" style="--phone:460px;max-width:457px;margin:0 auto" alt="Corner 2 is at the top front left. An arrow over the top for y2. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>R</code>: corner 2 is on top, at Left. Next: <code>y2</code> again.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s1-hid-4.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 1 is at the bottom front left again, corner 2 at the top back right. An arrow goes clockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-hid-4.webp?v=1231a" style="--phone:460px;max-width:511px;margin:0 auto" alt="Corner 1 is at the bottom front left again, corner 2 at the top back right. An arrow goes clockwise round the Right corner. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>y2</code>: corner 1 is back at the bottom front left, and corner 2 is at the top back right. That is the usual case. Next: <code>R</code>.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <img src="img/s1-hid-5.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="Corner 2 is at the bottom front right, beside corner 1. The back, the right side and the bottom float beside the puzzle">
+    <img src="img/s1-hid-5.webp?v=1231a" style="--phone:460px;max-width:365px;margin:0 auto" alt="Corner 2 is at the bottom front right, beside corner 1. The back, the right side and the bottom float beside the puzzle">
     <figcaption>After <code>R</code>: corner 2 is at Down, beside corner 1. Go on with corner 3.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -496,8 +511,8 @@
     <img src="img/s2-goal.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="The goal of Step 2, drawn as a cube: an orange star on the orange top, a yellow star on the yellow front, a blue star on the blue left side. The leaves are grey. The hidden faces float beside it, each with its own star: white back, green right, red bottom">
     <figcaption>The goal: every star on its own face. The pictures of this step are drawn as a cube, so that you see all the stars. Yours stays in the turning position.</figcaption>
   </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>The puzzle is still in the turning position from Step 1. If yours is a cube now, twist every corner half a click first.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="stars-plan">The plan</h3>
   <p>There is only one sequence to learn. We call it <strong>the star moves</strong>. With it:</p>
@@ -520,8 +535,8 @@
     <img src="img/s2-cycle.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="The puzzle drawn as a cube, only three stars in colour: orange at the back, outlined in pink, white on top, in the place outlined in cyan, blue in front. Three dashed arrows with numbers. 1: from the back to the top. 2: from the top down to the front. 3: from the front round to the back. The left, right and bottom stars have a lock">
     <figcaption>Your star (<strong>pink</strong>) goes home (<strong>cyan</strong>), and two others go along. The three stars with a lock are safe.</figcaption>
   </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Three safe places: left, right and bottom.</strong> A star there ends where it was. (On the way the left and right stars change places, and each <code>y2</code> brings them back.) So a star that is in place already goes to a safe place first. All 8 corners end where they were, too.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="stars-the-algorithm">The star moves</h3>
   <p>Hold your star at the back and its home on top. Then do the same line twice:</p>
@@ -532,7 +547,7 @@ R' L R L' y2</pre>
   <p>Follow your star all the way, it has the pink outline:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s2-run-1-wide.webp?v=1231a"><img src="img/s2-run-1.webp?v=1231a" alt="Five drawings in the turning position, only the stars in colour. The orange star, outlined in pink, is at the back in all five, on the floating back face; its home on top is outlined in cyan. Arrows for R', L, R, L' and y2"></picture>
-    <figcaption>The first line. The four turns never touch your star: it waits at the back. Then <code>y2</code> brings it to the front.</figcaption>
+    <figcaption>The first line. The four turns never touch your star: it waits at the back. Then <code>y2</code> brings it to the front. <span class="inapp"><a href="../../apps/polaris-cube/#learn=solved">▶ Play the star moves in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
@@ -545,10 +560,10 @@ R' L R L' y2</pre>
   <p>Try it once on a solved puzzle: orange on top, yellow in front, every corner twisted half a click. Do the star moves once, <code>R' L R L' y2</code> twice:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s2-demo-wide.webp?v=1231a"><img src="img/s2-demo.webp?v=1231a" alt="Before: the solved cube, orange on top, yellow in front, with dashed arrows for the three stars that move: back to top, top to front, front to back. After: a white star on the orange top, the orange star on the yellow front, the yellow star on the white back. The hidden faces float beside both"></picture>
-    <figcaption>Before and after the star moves. The white star is on the orange face, the orange star on the yellow face, and the yellow star on the white face, at the back. The left, right and bottom stars are in place.</figcaption>
+    <figcaption>Before and after the star moves. The white star is on the orange face, the orange star on the yellow face, and the yellow star on the white face, at the back. The left, right and bottom stars are in place. <span class="inapp"><a href="../../apps/polaris-cube/#learn=solved">▶ Play it in the app</a></span></figcaption>
   </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Some leaves changed place too: they travelled with the stars. Do the star moves two more times, held the same way, and everything is back.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="stars-if-you-turn-the">If you lose your place</h3>
   <ul>
@@ -564,9 +579,9 @@ R' L R L' y2</pre>
     <img src="img/s2-check.webp?v=1231a" style="max-width:240px;margin:0 auto" alt="The puzzle drawn as a cube. On top a white star between four corners with white: a green tick. In front a red star between four corners with green: a red cross">
     <figcaption>On top, the white star is in place: all 4 corners round it have white. In front, the red star is not: the 4 corners round it have green, so this is the home of the green star.</figcaption>
   </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>A corner doesn't show the colour? It may be twisted. Look at all three colours of the corner: it only has to <strong>have</strong> the colour.</p>
   <p class="note"><strong>A quick way:</strong> look at two corners across the star from each other. They have exactly one colour in common. That is the colour of the star that belongs there.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="stars-first">1. The first star</h3>
   <p>Look at all six stars. <strong>Is one in place?</strong> That is your first star, go on with <a href="#stars-second">the opposite star</a>. It is so on about 2 of 3 puzzles.</p>
@@ -580,7 +595,7 @@ R' L R L' y2</pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <img src="img/s2-st-1.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="The puzzle as a cube, no star in place. The top is the white face with a red star. The white star is at the back, on the blue face, outlined in pink; its home on top is outlined in cyan. A yellow star is in front on the green face. Dashed arrows: back to top, top to front, front to back">
-    <figcaption>No star is in place. The white star is at the back, its home is on top. The arrows show what the star moves will do.</figcaption>
+    <figcaption>No star is in place. The white star is at the back, its home is on top. The arrows show what the star moves will do. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p14&amp;step=2.1">▶ This puzzle in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
@@ -593,7 +608,7 @@ R' L R L' y2</pre>
   <p>Then you can't hold it at the back with its home on top. Hold the white star in <strong>front</strong>, so its home is at the back, and do the star moves: <code>R' L R L' y2</code> twice. The front star goes to the back:</p>
   <figure>
     <img src="img/s2-white-1.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="The puzzle as a cube, no star in place. The white star is in front, on the yellow face, outlined in pink. Its home, the white face, is at the back, outlined in cyan, with a blue star. A red star is on the orange top. Dashed arrows: back to top, top to front, front to back">
-    <figcaption>The white star is in front, its home is at the back.</figcaption>
+    <figcaption>The white star is in front, its home is at the back. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p15&amp;step=2.1">▶ This puzzle in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
@@ -614,7 +629,7 @@ R' L R L' y2</pre>
   <p>Back to our example. White is in place, so it goes to the bottom:</p>
   <figure>
     <img src="img/s2-st-3.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="The same puzzle turned over. The white star is on the bottom, with a lock. The top is the yellow face with an orange star, outlined in cyan. The yellow star is at the back, outlined in pink. A red star is in front. Dashed arrows: back to top, top to front, front to back">
-    <figcaption>The same puzzle, turned over. White is at the bottom, safe. The yellow star is at the back, its home is on top.</figcaption>
+    <figcaption>The same puzzle, turned over. White is at the bottom, safe. The yellow star is at the back, its home is on top. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p14&amp;step=2.2">▶ This puzzle in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
@@ -635,7 +650,7 @@ R' L R L' y2</pre>
   <p>In our example none of the four is in place:</p>
   <figure>
     <img src="img/s2-st-5.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="The same puzzle held anew: the white star at the left and the yellow star at the right, both with a lock. The top is the red face with a blue star, an orange star is in front on the green face, a red star at the back on the blue face, a green star on the bottom, the orange face. Dashed arrows: back to top, top to front, front to back">
-    <figcaption>White is at the left and yellow at the right, both safe. None of the other four is in place, so do the star moves once: <code>R' L R L' y2</code> twice.</figcaption>
+    <figcaption>White is at the left and yellow at the right, both safe. None of the other four is in place, so do the star moves once: <code>R' L R L' y2</code> twice. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p14&amp;step=2.3">▶ This puzzle in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
@@ -646,7 +661,7 @@ R' L R L' y2</pre>
   <p>Now one is in place, so it goes to the bottom. White stays at the left:</p>
   <figure>
     <img src="img/s2-st-7.webp?v=1231a" style="max-width:460px;margin:0 auto" alt="The same puzzle turned over: the red star at the bottom, white at the left and yellow at the right, all three with a lock. The blue star is at the back on the green face, the top is the orange face with the green star, the orange star is in front on the blue face">
-    <figcaption>Red is at the bottom, safe. The star at the back is blue, but the top is the home of orange. So turn the puzzle half way round first.</figcaption>
+    <figcaption>Red is at the bottom, safe. The star at the back is blue, but the top is the home of orange. So turn the puzzle half way round first. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p14&amp;step=2.4">▶ The same case in the app, with another star</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
@@ -705,17 +720,17 @@ R' L R L' y2</pre>
   </ul>
   <figure>
     <img style="--phone:305px;max-width:420px;margin:0 auto" src="img/s3-corners.webp?v=1231a" alt="The puzzle in the turning position, the yellow star in front. Three corners have their letters: r, the source, at the top front right; f, the target, at the bottom front left; B, the corner that turns, at the top back left">
-    <figcaption>The hold for all of Step 3: from <code>r</code> to <code>f</code>, and only <code>B</code> turns.</figcaption>
+    <figcaption>The hold for all of Step 3: from <code>r</code> to <code>f</code>, and only <code>B</code> turns. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p16&amp;step=3.1">▶ The three corners in the app</a></span></figcaption>
   </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>The turn round Back leaves Right and Front where they are. But the <strong>left star</strong> touches Front, and it turns. It is the elevator: the leaf rides in its gap.</p>
   <p class="note">From here on you see the puzzle a little more from the right than before, so that all three leaves of the Right corner show.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="leaves-front">The leaf waits at another corner</h3>
   <p>The leaf you need sits at one of the 3 corners that are diagonal to Front: Right, Back, or the bottom back right. If it isn't at Right, <strong>turn the whole puzzle round the Front corner</strong> until it is. Front stays at its place, and another star comes to the front.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s3-front-wide.webp?v=1231a"><img style="--phone:285px" src="img/s3-front.webp?v=1231a" alt="The same puzzle in two holds. First the leaf, outlined in pink, is at the top back left, the Back corner. Then the whole puzzle has turned round the corner f at the bottom front left, and the leaf is at the corner r, at the top front right"></picture>
-    <figcaption>The same puzzle, held in two ways. The corner <code>f</code> stays at its place, and the leaf (pink) comes to Right.</figcaption>
+    <figcaption>The same puzzle, held in two ways. The corner <code>f</code> stays at its place, and the leaf (pink) comes to Right. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p07&amp;step=3.3">▶ Another leaf that waits at Back, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -728,7 +743,7 @@ R' L R L' y2</pre>
   <p>Often one of them is ready already, or both. Here neither is:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s3-ready-wide.webp?v=1231a"><img src="img/s3-ready.webp?v=1231a" alt="Three drawings, the yellow star in front, the leaf outlined in pink. 1: the leaf is at the corner r, in the gap of the right star; an arrow for r. 2: the leaf is now in the gap of the front star; an arrow for f. Ready: the corner f is twisted, and the place for the leaf is in the gap of the left star"></picture>
-    <figcaption>1: the leaf (pink) is in the right star's gap, so <code>r</code>. 2: now it is in the front star's gap. Its place (cyan) must come to the left star's gap, so <code>f</code>. Then both corners are ready.</figcaption>
+    <figcaption>1: the leaf (pink) is in the right star's gap, so <code>r</code>. 2: now it is in the front star's gap. Its place (cyan) must come to the left star's gap, so <code>f</code>. Then both corners are ready. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p16&amp;step=3.1">▶ This puzzle in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -746,8 +761,8 @@ R' L R L' y2</pre>
   </ol>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/s3-elevator-wide.webp?v=1231a"><img style="--phone:335px;max-width:660px;margin:0 auto" src="img/s3-elevator.webp?v=1231a" alt="Four drawings, the yellow star in front, the leaf outlined in pink. 1: the leaf waits at the corner r, in the gap of the front star; an arrow for B'. 2: the left star has come up to the top; an arrow for r. 3: the leaf is in that star's gap; an arrow for B. Last: the leaf is at the corner f, in the gap of the left star. The back and the right side float beside each"></picture>
-    <figcaption>The elevator <code>B' r B</code>. It begins where the figure of the two ready corners ends. Pink: the leaf. Cyan: its place. Each drawing shows the puzzle before the move, and the arrow is the move to do now.</figcaption>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-elevator-wide.webp?v=1231a"><img style="--phone:335px;max-width:540px;margin:0 auto" src="img/s3-elevator.webp?v=1231a" alt="Four drawings, the yellow star in front, the leaf outlined in pink. 1: the leaf waits at the corner r, in the gap of the front star; an arrow for B'. 2: the left star has come up to the top; an arrow for r. 3: the leaf is in that star's gap; an arrow for B. Last: the leaf is at the corner f, in the gap of the left star. The back and the right side float beside each"></picture>
+    <figcaption>The elevator <code>B' r B</code>. It begins where the figure of the two ready corners ends. Pink: the leaf. Cyan: its place. Each drawing shows the puzzle before the move, and the arrow is the move to do now. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p16&amp;step=3.1">▶ This puzzle in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -762,8 +777,8 @@ R' L R L' y2</pre>
     <img style="--phone:300px;max-width:420px;margin:0 auto" src="img/s3-ring.webp?v=1231a" alt="The puzzle in the turning position, three leaves outlined in pink. Dashed arrows with numbers. 1: from the corner r down to the corner f. 2: from the corner f up to the corner r. 3: from one place at the corner r to another">
     <figcaption>The three leaves of one elevator. Here each one goes to its own place, so one elevator finishes both corners.</figcaption>
   </figure>
-  <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Front keeps its other two leaves, and nothing else on the puzzle changes. So a finished corner stays finished, as long as you don't use it as the source. You never have to: the leaf you need is never at a finished corner.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="leaves-a-leaf-at-its">All three leaves are there, but two are swapped</h3>
   <p>Front has its own three leaves, one is right, and the other two sit in each other's places. No leaf is missing, so first send one of the two away:</p>
@@ -775,8 +790,8 @@ R' L R L' y2</pre>
   </ol>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/s3-swap-wide.webp?v=1231a"><img style="--phone:335px;max-width:660px;margin:0 auto" src="img/s3-swap.webp?v=1231a" alt="Four drawings, the yellow star in front, one of the two swapped leaves outlined in pink. 1: the leaf is at the corner f, in the gap of the left star; an arrow for B'. 2: the left star has taken it up to the top; an arrow for r. 3: an arrow for B. Last: the leaf is at the corner r. The back and the right side float beside each"></picture>
-    <figcaption>The same elevator <code>B' r B</code>, now for a leaf (pink) that must leave Front. It ends at Right.</figcaption>
+    <picture><source media="(min-width: 700px), print" srcset="img/s3-swap-wide.webp?v=1231a"><img style="--phone:335px;max-width:540px;margin:0 auto" src="img/s3-swap.webp?v=1231a" alt="Four drawings, the yellow star in front, one of the two swapped leaves outlined in pink. 1: the leaf is at the corner f, in the gap of the left star; an arrow for B'. 2: the left star has taken it up to the top; an arrow for r. 3: an arrow for B. Last: the leaf is at the corner r. The back and the right side float beside each"></picture>
+    <figcaption>The same elevator <code>B' r B</code>, now for a leaf (pink) that must leave Front. It ends at Right. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p19&amp;step=3.1">▶ This puzzle in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -791,18 +806,18 @@ R' L R L' y2</pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s3-round-wide.webp?v=1231a"><img style="--phone:340px" src="img/s3-round.webp?v=1231a" alt="One corner seen straight on, before and after, its three leaves outlined in pink. Dashed arrows show each leaf going one place round, anticlockwise"></picture>
-    <figcaption><code>B' r B r B' r B</code> on a corner that is right, looked at straight: its three leaves (outlined) go one place round, anticlockwise.</figcaption>
+    <figcaption><code>B' r B r B' r B</code> on a corner that is right, looked at straight: its three leaves (outlined) go one place round, anticlockwise. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p17&amp;step=3.1">▶ This sequence in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s3-round-2-wide.webp?v=1231a"><img style="--phone:340px" src="img/s3-round-2.webp?v=1231a" alt="The same corner before and after, its three leaves outlined in pink. Dashed arrows show each leaf going one place round, clockwise"></picture>
-    <figcaption>The other one, <code>B' r' B r' B' r' B</code>: the three leaves go one place round clockwise.</figcaption>
+    <figcaption>The other one, <code>B' r' B r' B' r' B</code>: the three leaves go one place round clockwise. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p18&amp;step=3.1">▶ This sequence in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Why it works: the first elevator lends one leaf of Right to Front, and the second one brings it back to another place. Front has its own leaf again, and nothing else has changed. Move by move:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s3-last-wide.webp?v=1231a"><img style="--phone:335px" src="img/s3-last.webp?v=1231a" alt="Eight drawings, the yellow star in front, the three leaves of the corner r outlined in pink. An arrow for each of the seven moves B', r, B, r, B', r, B. Last: all three leaves are in their right places at the corner r, and the puzzle is as before"></picture>
-    <figcaption>All seven moves of <code>B' r B r B' r B</code>. Pink: the three leaves of the Right corner. After move 3 one of them is at Front, after move 7 all three are home.</figcaption>
+    <figcaption>All seven moves of <code>B' r B r B' r B</code>. Pink: the three leaves of the Right corner. After move 3 one of them is at Front, after move 7 all three are home. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p17&amp;step=3.1">▶ This puzzle in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -819,7 +834,7 @@ R' L R L' y2</pre>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="end">The end: close the puzzle</h2>
   <p><strong>Goal:</strong> the cube shape again, every face in one colour.</p>
-  <p>Every corner has its own leaves now. Twist <strong>every corner back half a click</strong>, the other way round than at the start of Step 1:</p>
+  <p>Every corner has its own leaves now. Twist <strong>every corner back half a click, clockwise</strong> as you look straight at it:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s4-close-wide.webp?v=1231a"><img style="--phone:350px" src="img/s4-close.webp?v=1231a" alt="The solved puzzle twice, the yellow star in front. Before: the turning position, with a small purple arrow on each corner you see well. After: the cube, every face in one colour"></picture>
     <figcaption>Twist every corner back as the arrows show, also the hidden ones.</figcaption>
@@ -828,7 +843,7 @@ R' L R L' y2</pre>
   <p><strong>A corner closes with the wrong colours?</strong> That is normal: it was twisted where it sat. Its leaves come round with it, so just give it one more click, or two, until its colours fit:</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/s4-wrong-wide.webp?v=1231a"><img style="--phone:250px" src="img/s4-wrong.webp?v=1231a" alt="The puzzle as a cube. First: everything fits, only the top front left corner with its leaves shows the wrong colours; an arrow goes round it. Then, after one more click: solved"></picture>
-    <figcaption>The top front left corner closed wrong. One more click, and the puzzle is solved.</figcaption>
+    <figcaption>The top front left corner closed wrong. One more click, and the puzzle is solved. <span class="inapp"><a href="../../apps/polaris-cube/#ready=p20&amp;step=3.1">▶ This puzzle in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
