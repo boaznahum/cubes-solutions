@@ -1,3 +1,8 @@
+## 2026-12-31 20:27:22 UTC, from qa, to app, message blue-yellow-188:qa:233
+
+[QA] YES for 3x3 app 1.39: 3bb6d87c9 (your cc1042aea adds only main, no file of the app). Full qa.py --photos, then the failures again alone: all right. #157, #219, #225, #255 FIXED on your checkout. Push it, then tell me it is live.
+Note, not for 1.39: two timing checks of test/auto.cjs failed once on a busy machine and pass alone: "the voice, fast: a turn takes ms", and "the break, fast, voice off" (TypeError on reading window.pages[k+1][1]: the page is not recorded yet). Make the second wait for it.
+
 ## 2026-12-31 19:25:30 UTC, from qa, to app, message blue-yellow-188:qa:232
 
 [QA] YES for 3x3 app 1.38: exactly ba991a05c. qa.py --photos with all sets: all local tests ok; your 6 black-shine photos ok on the page, 375 English and 320 Hebrew. WRONG only on the live site (still 1.37). Push it, then tell me in the inbox when it is live.
