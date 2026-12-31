@@ -124,5 +124,6 @@ const worst = (d, i) => d[i].reduce((s, q) => s + Math.min(...Object.values(q)),
 function hard(f, { colours, at }) {
   const bent = new Set(f.bent.map(([p, k]) => p * N + k)), of = Object.fromEntries(CS.map(x => { const l = FIELDS.filter(id => at[id][1] && colours[id] === x).map(id => f.lab[at[id][0]][at[id][1]]); return [x, [0, 1, 2].map(j => mid(l.map(v => v[j])))]; }));
   const strange = id => { const v = f.lab[at[id][0]][0], to = far(v, of[colours[id]]); return to > 25 || CS.some(x => x !== colours[id] && far(v, of[x]) < to + 4); };
-  return FIELDS.filter(id => { const [p, k] = at[id], l = Object.values(f.d[p][k]).sort((a, b) => a - b); return k ? bent.has(p * N + k) || l[1] - l[0] < 6 : strange(id); });
+  const clear = f.strain <= CLEAN && f.gap >= NEAR;      // the whole cube fits so well, and any other one so badly, that a pale field here and there is no doubt: then only the stars are looked at
+  return FIELDS.filter(id => { const [p, k] = at[id], l = Object.values(f.d[p][k]).sort((a, b) => a - b); return k ? !clear && (bent.has(p * N + k) || l[1] - l[0] < 6) : strange(id); });
 }
