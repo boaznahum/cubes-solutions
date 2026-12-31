@@ -1,4 +1,4 @@
-Saved 2026-12-31 20:31 UTC, commit a45c43556
+Saved 2026-12-31 20:31 UTC, commit 65391c858
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -7,7 +7,7 @@ Saved 2026-12-31 20:31 UTC, commit a45c43556
 - 1.38 is live (#255). Boaz has a private copy of 1.38: https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; no word from him yet, also not on the six sides that I read by eye (test/sets/black-shine/truth.json).
 
 ## Waits for the QA
-- a45c43556 on claude/role-3x3-app, only a test: auto.cjs "the break" waits until the next page is noted (qa:233). Its yes: push to main, no new version.
+- 65391c858 on claude/role-3x3-app: tools/issue-app-live.py (an All apps issue when an app is live; use it) and a test: auto.cjs "the break" waits until the next page is noted (qa:233). Its yes: push to main, no new version.
 
 ## Learned
 - Take "working" off an All apps issue only after reading the lines again just before: other apps change them.
