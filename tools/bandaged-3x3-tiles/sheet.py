@@ -15,27 +15,29 @@ from page import V  # noqa: E402
 
 N, L = F.NUMBER, M.LAYER
 code = lambda s: f"<code>{s}</code>"
+home = lambda p: f"<strong>{short(p)} to {F.AT[p]}.</strong>"
 short = lambda p: p.replace("yellow", "Y").replace("white", "W").replace("green", "G").replace("blue", "B").replace("orange", "O").replace("red", "R").replace("-", "")
 
 
 def times(name, goal, skip=()):
-    """How often to do the loop or the top circle until the pair lies at the goal: "at 4: 1x, at 6: 2x"."""
+    """How often to do the loop or the top circle until the corner lies at the goal: "top back left 2x"."""
     goes, out = dict(F.way_of(name)), []
     for at in goes:
         k, x = 0, at
         while x != goal:
             k, x = k + 1, goes[x]
         if k and N[at] not in skip:
-            out.append((k, N[at]))
-    return ", ".join(f"at <b>{n}</b> {k}×" for k, n in sorted(out))
+            out.append((k, F.AT[at]))
+    return ", ".join(f"<b>{n}</b> {k}×" for k, n in sorted(out))
 
 
 def round_card(name, title, bw, more=""):
-    ring = [N[a] for a, _ in F.way_of(name)]
+    ring = [F.AT[a] for a, _ in F.way_of(name)]
     return f'''<section class="cheat-card">
-      <h2>{title}: {" → ".join(map(str, ring + ring[:1]))}</h2>
+      <h2>{title}</h2>
       <p>{code(L[name])}</p>
-      <img src="img/{"bw-" if bw else ""}{name}.svg?v={V}" alt="{title}: each pair goes on by one place, {", ".join(map(str, ring))}">{more}
+      <img src="img/{"bw-" if bw else ""}{name}.svg?v={V}" alt="{title}: each corner goes on, {", ".join(ring)}">
+      <p>{" → ".join(ring + ring[:1])}.</p>{more}
     </section>'''
 
 
@@ -47,16 +49,15 @@ def advanced():
         for at in sorted(every, key=N.get):
             home = {b: b for b in list(M.JAAP)[:list(M.JAAP).index(p)]}
             to = F.where(M.run(every[at], F.lying({**home, p: at})), p)
-            lis += f"<li><b>{N[at]}</b> {code(M.to_hand(every[at]))}{'' if to == p else f' <span>then at {N[to]}</span>'}</li>"
-        out.append(f"<div><p><strong>{word}: {short(p)} to {N[p]}.</strong> It lies at:</p><ul>{lis}</ul></div>")
+            lis += f"<li><b>{F.AT[at]}</b> {code(M.to_hand(every[at]))}{'' if to == p else f' <span>then {F.AT[to]}</span>'}</li>"
+        out.append(f"<div><p><strong>{word}: {short(p)} to {F.AT[p]}.</strong> It is:</p><ul>{lis}</ul></div>")
     return "\n        ".join(out)
 
 
 def sheet(bw):
     pic = lambda n: f'img/{"bw-" if bw else ""}{n}.svg?v={V}'
-    places = ", ".join(f"<b>{k}</b> {short(p)}" for p, k in N.items())
     legend = ("W white, Y yellow, B blue, G green, R red, O orange. <strong>Grey</strong> = doesn't matter now. "
-              "<strong>Arrow</strong> = where a pair goes." if bw else "<strong>Grey</strong> = doesn't matter now. <strong>Purple arrow</strong> = where a pair goes. <strong>WGR</strong> = the white-green-red pair.")
+              "<strong>Arrow</strong> = where a corner goes." if bw else "<strong>Grey</strong> = doesn't matter now. <strong>Purple arrow</strong> = where a corner goes. <strong>WGR</strong> = the white-green-red corner.")
     name = "Bicube cheat sheet"
     file = "cheat-sheet-bw.html" if bw else "cheat-sheet.html"
     other = '<a class="print-btn" href="cheat-sheet.html">In colour</a>' if bw else '<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>'
@@ -107,37 +108,36 @@ def sheet(bw):
     <section class="cheat-card">
       <h2>Step 1: the shape</h2>
       <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only the sides at the single corner can turn.</p>
-      <img src="{pic("goal-1")}" alt="The goal of step 1: the pattern of the solved cube, the pairs grey">
+      <img src="{pic("goal-1")}" alt="The goal of step 1: the pattern of the solved cube, the corners grey">
       <ol>
-        <li>Middle white tile to the left.</li>
-        <li>Middle blue tile down. Turn only orange, green, blue.</li>
-        <li>Middle orange tile to the back. Turn only green, orange.</li>
+        <li>White centre to the left.</li>
+        <li>Blue centre down. Turn only orange, green, blue.</li>
+        <li>Orange centre to the back. Turn only green, orange.</li>
       </ol>
       <p>A side never turns, or the shape is not ready? The guide has a picture with moves for each case.</p>
     </section>
 
     <section class="cheat-card">
-      <h2>The seven places</h2>
-      <p><strong>Now hold: orange on top, white in front, blue on the right,</strong> until the end.</p>
-      <img src="{pic("places")}" alt="The seven places of the pairs, numbered; 1 is at the back on the left">
-      <p>Home of: {places}.</p>
+      <h2>Now hold: orange on top</h2>
+      <p><strong>Orange on top, white in front, blue on the right,</strong> until the end. Green is left, red at the bottom, yellow at the back.</p>
+      <p><strong>A corner goes home</strong> to where the three centres of its colours meet, as on a 3x3. Its edge comes along.</p>
     </section>
 
     {round_card("loop", "The loop", bw)}
 
     <section class="cheat-card">
       <h2>Step 2: the bottom layer</h2>
-      <p><strong>{short(a)} to 1.</strong> Loop until it is at <b>5</b>: {times("loop", M.WGO)}. Then {code(L["back"])}. At <b>2</b>: these moves first, then it is at 7.</p>
-      <p><strong>{short(b)} to 2.</strong> Loop until it is at <b>4</b>: {times("loop", M.WGR)}. Then {code(L["front"])}.</p>
-      <p><strong>{short(c)} to 3.</strong> Loop until it is at <b>3</b>: {times("loop", M.YBR)}.</p>
-      <p><strong>{short(d)} to 4.</strong> Top circle until it is at <b>6</b>: {times("top", M.YGO)}. Then {code(L["swap"])}.</p>
+      <p>{home(a)} Loop until it is <b>top front left</b>: {times("loop", M.WGO)}. Then {code(L["back"])}. Is it <b>bottom front right</b>: these moves first, then it is top back right.</p>
+      <p>{home(b)} Loop until it is <b>bottom front left</b>: {times("loop", M.WGR)}. Then {code(L["front"])}.</p>
+      <p>{home(c)} Loop until it is <b>home</b>: {times("loop", M.YBR)}.</p>
+      <p>{home(d)} Top circle until it is <b>top back left</b>: {times("top", M.YGO)}. Then {code(L["swap"])}.</p>
     </section>
 
     {round_card("top", "The top circle", bw)}
 
     <section class="cheat-card">
       <h2>Step 3: the top layer</h2>
-      <p>{short(M.WGO)} at <b>5</b>: solved. Else the top circle: {times("top", M.WGO)}.</p>
+      <p>{short(M.WGO)} is home, <b>top front left</b>: solved. Else the top circle: {times("top", M.WGO)}.</p>
     </section>
   </div>
 

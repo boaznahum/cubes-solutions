@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 771" role="img" aria-label="The fixed block in colour, then the single corner in colour, all else grey"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 771" role="img" aria-label="The red and yellow centre in colour, then the single corner in colour, all else grey"><style>
 .ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#1d1d20}.go{stroke:#1f62c8;fill:none}.goh{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 @media screen and (prefers-color-scheme: dark){.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0a0a0c;stroke:#4a4a4e}.go{stroke:#8fb6f0}.goh{fill:#8fb6f0}}
-</style><text x="223" y="22" font-size="18" font-weight="600" class="ink" text-anchor="middle">fixed block</text>
-<text x="223" y="41" font-size="14" class="muted" text-anchor="middle">red and yellow</text>
+</style><text x="223" y="22" font-size="18" font-weight="600" class="ink" text-anchor="middle">red and yellow centre</text>
+<text x="223" y="41" font-size="14" class="muted" text-anchor="middle">stuck together</text>
 <polygon points="223.5,352.2 322.2,409.2 223.5,466.2 124.8,409.2" class="body"/>
 <text x="157" y="461" font-size="13" class="muted" text-anchor="middle">bottom</text>
 <polygon points="227.8,423.1 225.0,424.0 221.9,424.0 219.2,423.1 166.5,392.7 165.0,391.2 165.0,389.3 166.5,387.8 186.3,376.4 189.0,375.5 192.1,375.5 194.8,376.4 247.5,406.8 249.1,408.3 249.1,410.2 247.5,411.7" fill="#e9e93a"/>

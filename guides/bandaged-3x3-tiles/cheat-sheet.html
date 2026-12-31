@@ -33,7 +33,7 @@
 <main>
   <div class="crumb"><a href="./">← Bicube guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet-bw.html">Black and white</a></div>
   <div class="title"><img class="logo" src="../assets/logo/logo-round-96.png" width="30" height="30" alt=""><h1>Bicube cheat sheet</h1></div>
-  <p class="lead2"><strong>Grey</strong> = doesn't matter now. <strong>Purple arrow</strong> = where a pair goes. <strong>WGR</strong> = the white-green-red pair. Beside the cube: the hidden sides, seen through it.</p>
+  <p class="lead2"><strong>Grey</strong> = doesn't matter now. <strong>Purple arrow</strong> = where a corner goes. <strong>WGR</strong> = the white-green-red corner. Beside the cube: the hidden sides, seen through it.</p>
 
   <div class="cheat-grid">
     <section class="cheat-card strip">
@@ -44,56 +44,57 @@
     <section class="cheat-card">
       <h2>Step 1: the shape</h2>
       <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only the sides at the single corner can turn.</p>
-      <img src="img/goal-1.svg?v=1231o" alt="The goal of step 1: the pattern of the solved cube, the pairs grey">
+      <img src="img/goal-1.svg?v=1231p" alt="The goal of step 1: the pattern of the solved cube, the corners grey">
       <ol>
-        <li>Middle white tile to the left.</li>
-        <li>Middle blue tile down. Turn only orange, green, blue.</li>
-        <li>Middle orange tile to the back. Turn only green, orange.</li>
+        <li>White centre to the left.</li>
+        <li>Blue centre down. Turn only orange, green, blue.</li>
+        <li>Orange centre to the back. Turn only green, orange.</li>
       </ol>
       <p>A side never turns, or the shape is not ready? The guide has a picture with moves for each case.</p>
     </section>
 
     <section class="cheat-card">
-      <h2>The seven places</h2>
-      <p><strong>Now hold: orange on top, white in front, blue on the right,</strong> until the end.</p>
-      <img src="img/places.svg?v=1231o" alt="The seven places of the pairs, numbered; 1 is at the back on the left">
-      <p>Home of: <b>1</b> YGR, <b>2</b> WBR, <b>3</b> YBR, <b>4</b> WGR, <b>5</b> WGO, <b>6</b> YGO, <b>7</b> YBO.</p>
+      <h2>Now hold: orange on top</h2>
+      <p><strong>Orange on top, white in front, blue on the right,</strong> until the end. Green is left, red at the bottom, yellow at the back.</p>
+      <p><strong>A corner goes home</strong> to where the three centres of its colours meet, as on a 3x3. Its edge comes along.</p>
     </section>
 
     <section class="cheat-card">
-      <h2>The loop: 4 → 5 → 3 → 7 → 6 → 4</h2>
+      <h2>The loop</h2>
       <p><code>F R U F R' F2 U'</code></p>
-      <img src="img/loop.svg?v=1231o" alt="The loop: each pair goes on by one place, 4, 5, 3, 7, 6">
+      <img src="img/loop.svg?v=1231p" alt="The loop: each corner goes on, bottom front left, top front left, bottom back right, top back right, top back left">
+      <p>bottom front left → top front left → bottom back right → top back right → top back left → bottom front left.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 2: the bottom layer</h2>
-      <p><strong>YGR to 1.</strong> Loop until it is at <b>5</b>: at <b>4</b> 1×, at <b>6</b> 2×, at <b>7</b> 3×, at <b>3</b> 4×. Then <code>U2 L U' F' L' U' F</code>. At <b>2</b>: these moves first, then it is at 7.</p>
-      <p><strong>WBR to 2.</strong> Loop until it is at <b>4</b>: at <b>6</b> 1×, at <b>7</b> 2×, at <b>3</b> 3×, at <b>5</b> 4×. Then <code>U F R U F' U2 R'</code>.</p>
-      <p><strong>YBR to 3.</strong> Loop until it is at <b>3</b>: at <b>5</b> 1×, at <b>4</b> 2×, at <b>6</b> 3×, at <b>7</b> 4×.</p>
-      <p><strong>WGR to 4.</strong> Top circle until it is at <b>6</b>: at <b>7</b> 1×, at <b>5</b> 2×. Then <code>U L F2 R' F L' F2 R F' U'</code>.</p>
+      <p><strong>YGR to bottom back left.</strong> Loop until it is <b>top front left</b>: <b>bottom front left</b> 1×, <b>top back left</b> 2×, <b>top back right</b> 3×, <b>bottom back right</b> 4×. Then <code>U2 L U' F' L' U' F</code>. Is it <b>bottom front right</b>: these moves first, then it is top back right.</p>
+      <p><strong>WBR to bottom front right.</strong> Loop until it is <b>bottom front left</b>: <b>top back left</b> 1×, <b>top back right</b> 2×, <b>bottom back right</b> 3×, <b>top front left</b> 4×. Then <code>U F R U F' U2 R'</code>.</p>
+      <p><strong>YBR to bottom back right.</strong> Loop until it is <b>home</b>: <b>top front left</b> 1×, <b>bottom front left</b> 2×, <b>top back left</b> 3×, <b>top back right</b> 4×.</p>
+      <p><strong>WGR to bottom front left.</strong> Top circle until it is <b>top back left</b>: <b>top back right</b> 1×, <b>top front left</b> 2×. Then <code>U L F2 R' F L' F2 R F' U'</code>.</p>
     </section>
 
     <section class="cheat-card">
-      <h2>The top circle: 5 → 7 → 6 → 5</h2>
+      <h2>The top circle</h2>
       <p><code>R U R' F2 L F L' U' F</code></p>
-      <img src="img/top.svg?v=1231o" alt="The top circle: each pair goes on by one place, 5, 7, 6">
+      <img src="img/top.svg?v=1231p" alt="The top circle: each corner goes on, top front left, top back right, top back left">
+      <p>top front left → top back right → top back left → top front left.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 3: the top layer</h2>
-      <p>WGO at <b>5</b>: solved. Else the top circle: at <b>6</b> 1×, at <b>7</b> 2×.</p>
+      <p>WGO is home, <b>top front left</b>: solved. Else the top circle: <b>top back left</b> 1×, <b>top back right</b> 2×.</p>
     </section>
   </div>
 
   <section class="cheat-card adv">
     <h2>The advanced way, in place of steps 2 and 3 (by Jaap Scherphuis, jaapsch.net)</h2>
     <div class="all">
-        <div><p><strong>First: YGR to 1.</strong> It lies at:</p><ul><li><b>2</b> <code>F' U L F U L' U2</code></li><li><b>3</b> <code>R U F' U L F U L' U R'</code></li><li><b>4</b> <code>R U F' L F2 U F' L' U2 R'</code></li><li><b>5</b> <code>U2 L U' F' L' U' F</code></li><li><b>6</b> <code>U L F2 R' F' R U F' L' U2</code></li><li><b>7</b> <code>F' U L F R U2 L' U R'</code></li></ul></div>
-        <div><p><strong>Second: YBR to 3.</strong> It lies at:</p><ul><li><b>2</b> <code>U F R U F' U2 R'</code></li><li><b>4</b> <code>R U F R U' R2 F'</code></li><li><b>5</b> <code>F R U F R' F2 U'</code></li><li><b>6</b> <code>R U2 F U' R' F' U'</code></li><li><b>7</b> <code>U F2 R F' U' R' F'</code></li></ul></div>
-        <div><p><strong>Third: WGR to 4.</strong> It lies at:</p><ul><li><b>2</b> <code>U F' L' U L2 F L' U2</code></li><li><b>5</b> <code>F' U L F2 R U' R' U F' L' U'</code></li><li><b>6</b> <code>U L F2 R' F L' F2 R F' U'</code></li><li><b>7</b> <code>U2 L F' L2 U' L F U'</code></li></ul></div>
-        <div><p><strong>Fourth: WBR to 2.</strong> It lies at:</p><ul><li><b>5</b> <code>R U F R U' R' U F' L' U L U2 R'</code></li><li><b>6</b> <code>R U2 L' U' L F U' R U R' F' U' R'</code></li><li><b>7</b> <code>R U R' F2 L F L' U' F</code> <span>then at 6</span></li></ul></div>
-        <div><p><strong>Fifth: YGO to 6.</strong> It lies at:</p><ul><li><b>5</b> <code>F' U L F' L' F2 R U' R'</code></li><li><b>7</b> <code>R U R' F2 L F L' U' F</code></li></ul></div>
+        <div><p><strong>First: YGR to bottom back left.</strong> It is:</p><ul><li><b>bottom front right</b> <code>F' U L F U L' U2</code></li><li><b>bottom back right</b> <code>R U F' U L F U L' U R'</code></li><li><b>bottom front left</b> <code>R U F' L F2 U F' L' U2 R'</code></li><li><b>top front left</b> <code>U2 L U' F' L' U' F</code></li><li><b>top back left</b> <code>U L F2 R' F' R U F' L' U2</code></li><li><b>top back right</b> <code>F' U L F R U2 L' U R'</code></li></ul></div>
+        <div><p><strong>Second: YBR to bottom back right.</strong> It is:</p><ul><li><b>bottom front right</b> <code>U F R U F' U2 R'</code></li><li><b>bottom front left</b> <code>R U F R U' R2 F'</code></li><li><b>top front left</b> <code>F R U F R' F2 U'</code></li><li><b>top back left</b> <code>R U2 F U' R' F' U'</code></li><li><b>top back right</b> <code>U F2 R F' U' R' F'</code></li></ul></div>
+        <div><p><strong>Third: WGR to bottom front left.</strong> It is:</p><ul><li><b>bottom front right</b> <code>U F' L' U L2 F L' U2</code></li><li><b>top front left</b> <code>F' U L F2 R U' R' U F' L' U'</code></li><li><b>top back left</b> <code>U L F2 R' F L' F2 R F' U'</code></li><li><b>top back right</b> <code>U2 L F' L2 U' L F U'</code></li></ul></div>
+        <div><p><strong>Fourth: WBR to bottom front right.</strong> It is:</p><ul><li><b>top front left</b> <code>R U F R U' R' U F' L' U L U2 R'</code></li><li><b>top back left</b> <code>R U2 L' U' L F U' R U R' F' U' R'</code></li><li><b>top back right</b> <code>R U R' F2 L F L' U' F</code> <span>then top back left</span></li></ul></div>
+        <div><p><strong>Fifth: YGO to top back left.</strong> It is:</p><ul><li><b>top front left</b> <code>F' U L F' L' F2 R U' R'</code></li><li><b>top back right</b> <code>R U R' F2 L F L' U' F</code></li></ul></div>
     </div>
   </section>
   <p class="contact">Steps 2 and 3 are from multiwingspan.co.uk, Bandaged Cube. Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>

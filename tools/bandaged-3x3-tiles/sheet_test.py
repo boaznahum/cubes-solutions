@@ -13,33 +13,38 @@ sys.path[:0] = [GUIDE]
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
+SIDE = {"top": "orange", "front": "white", "right": "blue", "left": "green", "bottom": "red", "back": "yellow"}
+AT = lambda words: next(p for p in M.PAIRS if set(p.split("-")) == {SIDE[w] for w in words.lower().split()})      # "top front left" -> the home of the corner with these three centres
 plain = lambda h: re.sub(r"<[^>]+>", "", h)
+
+
+WORDS = [f"{a} {b} {c}" for a in ("top", "bottom") for b in ("front", "back") for c in ("left", "right") if (a, b, c) != ("top", "front", "right")]
 
 
 def read(name):
     t = open(os.path.join(GUIDE, name), encoding="utf-8").read()
-    home = {p: k for k, p in re.findall(r"<b>(\d)</b> (\w{3})[,.]", re.search(r"Home of:.*?</p>", t)[0])}
-    code = lambda title: re.search(rf"<h2>{title}:.*?<code>(.*?)</code>", t, re.S)[1]
+    hold = re.search(r"<strong>Orange on top, white in front, blue on the right,</strong> until the end\. Green is left, red at the bottom, yellow at the back\.", t)
+    assert hold
+    code = lambda title: re.search(rf"<h2>{title}</h2>.*?<code>(.*?)</code>", t, re.S)[1]
     round_ = {"Loop": code("The loop"), "Top circle": code("The top circle")}
-    table = lambda s: {at: int(k) for at, k in re.findall(r"at <b>(\d)</b> (\d)×", s)}
+    table = lambda s: {at: int(k) for at, k in re.findall(r"<b>([a-z ]+)</b> (\d)×", s)}
     steps = []
-    for p, to, name_, goal, rest in re.findall(r"<p><strong>(\w{3}) to (\d)\.</strong> (Loop|Top circle) until it is at <b>(\d)</b>: (.*?)</p>", t):
+    for p, to, name_, goal, rest in re.findall(r"<p><strong>(\w{3}) to ([a-z ]+)\.</strong> (Loop|Top circle) until it is <b>([a-z ]+)</b>: (.*?)</p>", t):
         then = re.search(r"Then <code>(.*?)</code>", rest)
-        steps.append((p, to, round_[name_], goal, table(rest), then and then[1], re.findall(r"At <b>(\d)</b>: these moves first", rest)))
+        steps.append((p, to, round_[name_], to if goal == "home" else goal, table(rest), then and then[1], re.findall(r"Is it <b>([a-z ]+)</b>: these moves first", rest)))
     last = round_["Top circle"], table(re.search(r"<h2>Step 3:.*?</section>", t, re.S)[0])
-    adv = [(p, to, {at: s for at, s in re.findall(r"<li><b>(\d)</b> <code>(.*?)</code>", ul)}) for p, to, ul in re.findall(r"\w+: (\w{3}) to (\d)\.</strong>.*?<ul>(.*?)</ul>", t, re.S)]
-    assert len(steps) == 4 and len(home) == 7 and len(last[1]) == 2 and len(adv) == 5, name
-    return home, steps, last, adv
+    adv = [(p, to, {at: s for at, s in re.findall(r"<li><b>([a-z ]+)</b> <code>(.*?)</code>", ul)}) for p, to, ul in re.findall(r"\w+: (\w{3}) to ([a-z ]+)\.</strong>.*?<ul>(.*?)</ul>", t, re.S)]
+    assert len(steps) == 4 and len(last[1]) == 2 and len(adv) == 5, name
+    return steps, last, adv
 
 
 def solve_all(name):
     short = {"".join(w[0].upper() for w in p.split("-")): p for p in M.PAIRS}
-    at = lambda st, p: str(F.NUMBER[F.where(st, short[p])])
+    at = lambda st, p: next(w for w in WORDS if AT(w) == F.where(st, short[p]))
     everything = list(F._mixed())
     assert len(everything) == 2520
-    home, steps, last, adv = read(name)
+    steps, last, adv = read(name)
     play = lambda s, st: M.run(M.from_hand(s), st)
-    assert {p: str(F.NUMBER[q]) for p, q in short.items()} == home
     turns = {"steps": [], "advanced": []}
     for st0 in everything:
         st, n = st0, 0
@@ -53,7 +58,7 @@ def solve_all(name):
             assert at(st, p) == goal
             if then:
                 st, n = play(then, st), n + len(then.split())
-            assert at(st, p) == to == home[p]
+            assert at(st, p) == to and AT(to) == short[p]
         for _ in range(last[1].get(at(st, "WGO"), 0)):
             st, n = play(last[0], st), n + len(last[0].split())
         assert M.order(st) == M.order(M.SOLVED)

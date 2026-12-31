@@ -14,15 +14,15 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231o"
+V = "1231p"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
 JAAP = "https://www.jaapsch.net/puzzles/bandage.htm"
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
 code = lambda s: f"<code>{s}</code>"
-place = lambda p: f"place {N[p]}"                # only the number: a name in brackets reads as the pair that lies there (Boaz, 31 December)
-pair = lambda p: f"the {p} pair"
+at_ = F.AT.get                                         # where a corner lies: "top front left"
+corner = lambda p: f"the {p} corner"
 big = lambda s: s[0].upper() + s[1:]
 NAMED = {"loop": "the loop", "back": "home at the back", "front": "home in front", "top": "the top circle", "swap": "home on the left"}
 link = lambda n: f'<a href="#t-{n}">turn by turn</a>'
@@ -66,7 +66,7 @@ def turn_by_turn():
     for n, seq in L.items():
         out.append(f'<h3 id="t-{n}">{big(NAMED[n])}: {code(seq)}</h3>')
         k = 6 if len(seq.split()) > 8 else 9
-        out.append(fig(f"t-{n}-a", f"The cube before each turn; the arrow is the turn to do now. Outlined: {pair(follow[n])}, so that you can follow it.") + "\n  " + BACK)
+        out.append(fig(f"t-{n}-a", f"The cube before each turn; the arrow is the turn to do now. Outlined: {corner(follow[n])}, so that you can follow it.") + "\n  " + BACK)
         if len(seq.split()) > k:
             out.append(fig(f"t-{n}-b", f"Then {code(' '.join(seq.split()[k:]))}.") + "\n  " + BACK)
     return "\n  ".join(out)
@@ -76,37 +76,37 @@ TIMES = {0: "Nothing. Go on below.", 1: "once", 2: "twice", 3: "3 times", 4: "4 
 
 
 def times(part, name, home, goal):
-    """The table of one part: where the pair lies, and how often to do the sequence until it lies at the goal."""
+    """The table of one part: where the corner lies, and how often to do the sequence until it lies at the goal."""
     goes, rows = dict(F.way_of(name)), []
     for at in goes:
         k, x = 0, at
         while x != goal:
             k, x = k + 1, goes[x]
-        rows.append((k, N[at]))
+        rows.append((k, N[at], at_(at)))
     say = lambda k: TIMES[0] if not k else f"{NAMED[name]}, {TIMES[k]}"
-    tr = "".join(f'\n    <tr><td><strong>{n}</strong></td><td>{big(say(k))}</td></tr>' for k, n in sorted(rows) if n not in home)
-    return f'<table class="tight" data-part="{part}">\n    <tr><th>It lies at place</th><th>Do</th></tr>{tr}\n  </table>'
+    tr = "".join(f'\n    <tr><td><strong>{big(at)}</strong></td><td>{big(say(k))}</td></tr>' for k, n, at in sorted(rows) if n not in home)
+    return f'<table class="tight" data-part="{part}">\n    <tr><th>Where is it now?</th><th>Do</th></tr>{tr}\n  </table>'
 
 
 def colours(p):
     a, b, c = p.split("-")
-    return f"Look for the pair with these three colours: <strong>{a}, {b} and {c}</strong>. Look at the left, the back and the bottom too."
+    return f"Look for the corner with these three colours: <strong>{a}, {b} and {c}</strong>. Look at the left, the back and the bottom too. Its home is where the {a}, the {b} and the {c} centre meet: <strong>{at_(p)}</strong>."
 
 
 def advanced():
     out, home = [], []
     for k, (p, rows) in enumerate(M.JAAP.items(), 1):
-        goal = f"{pair(p)} is home." if not home else "the cube is solved: the last three pairs come home together." if k == 5 else f"{pair(p)} is home too."
-        out.append(f'<h3 id="advanced-{k}">{k}. {big(pair(p))}</h3>')
-        out.append(f"<p><strong>Goal:</strong> {goal}<br><strong>Matters:</strong> where {pair(p)} lies" + (", and that the pairs that are home stay there" if home else "")
-                   + ".<br><strong>Doesn't matter:</strong> " + ("nothing any more." if k == 5 else "the grey pairs.") + "</p>")
-        out.append(fig(f"a-goal-{N[p]}", f"The goal: {pair(p)} is home."))
+        goal = f"{corner(p)} is home." if not home else "the cube is solved: the last three corners come home together." if k == 5 else f"{corner(p)} is home too."
+        out.append(f'<h3 id="advanced-{k}">{k}. {big(corner(p))}</h3>')
+        out.append(f"<p><strong>Goal:</strong> {goal}<br><strong>Matters:</strong> where {corner(p)} lies" + (", and that the corners that are home stay there" if home else "")
+                   + ".<br><strong>Doesn't matter:</strong> " + ("nothing any more." if k == 5 else "the grey corners.") + "</p>")
+        out.append(fig(f"a-goal-{N[p]}", f"The goal: {corner(p)} is home."))
         out.append(BACK + f"\n  <p>Is it home already? Then go on. If not, where does it lie?</p>")
         for at in sorted(set(rows) | {b for q, b in M.JAAP_FIRST if q == p}, key=N.get):
             seq = rows.get(at) or M.JAAP_FIRST[p, at]
             to = F.where(M.run(seq, F.lying({**{b: b for b in home}, p: at})), p)
-            more = "" if to == p else f" It is at {place(to)} now: go on with that one."
-            out.append(fig(f"a-{N[p]}-{N[at]}", f"<strong>It lies at {place(at)}.</strong> {code(M.to_hand(seq))}{more}", f' data-step="A{k}" data-pair="{p}" data-at="{at}" data-to="{to}"') + "\n  " + BACK)
+            more = "" if to == p else f" It is {at_(to)} now: go on with that one."
+            out.append(fig(f"a-{N[p]}-{N[at]}", f"<strong>It is {at_(at)}.</strong> {code(M.to_hand(seq))}{more}", f' data-step="A{k}" data-pair="{p}" data-at="{at}" data-to="{to}"') + "\n  " + BACK)
         home.append(p)
     return "\n  ".join(out)
 
@@ -127,8 +127,6 @@ def breaks(body):
 
 def page():
     a, b, c, d = M.LAYER_ORDER
-    at = dict(zip(range(1, 8), ("bottom, back left", "bottom, front right", "bottom, back right", "bottom, front left", "top, front left", "top, back left", "top, back right")))
-    places = "".join(f"\n    <tr><td>{k}</td><td>{at[k]}</td><td>{big(b)}</td></tr>" for b, k in N.items())
     body = f"""
   <h2 id="cheat-sheet">Cheat sheet</h2>
   <p>Everything on one printable page: step 1, the five sequences, and the advanced way. <a href="cheat-sheet.html"><strong>Open the cheat sheet</strong></a>, then print it from your browser.</p>
@@ -144,61 +142,60 @@ def page():
   {BACK}
 
   <h3 id="puzzle-hold">How to hold it</h3>
-  <p><strong>White on top, blue in front, orange on the right.</strong> Look at the big centres: they stay in this place all the time. Then red is on the left, green at the back, yellow at the bottom.</p>
+  <p><strong>White on top, blue in front, orange on the right.</strong> Look at the centres, the tiles in the middle of the sides: they never change their side. Then red is on the left, green at the back, yellow at the bottom.</p>
   <p>Keep it like this until step 1 is finished. After step 1 you turn the whole cube once, and then <strong>orange</strong> is on top until the end.</p>
   {fig("hold", "The solved cube in its hold, with its three hidden sides.")}
-  <p><strong>Is it the same puzzle as yours?</strong> When yours is solved, its long tiles lie as in this picture. When it is mixed: one centre block joins red and yellow, and the single corner is white-blue-orange. Other bandaged cubes need another solution.</p>
+  <p><strong>Is it the same puzzle as yours?</strong> When yours is solved, its long tiles lie as in this picture. When it is mixed: the red and the yellow centre are stuck together, and the single corner is white-blue-orange. Other bandaged cubes need another solution.</p>
   {BACK}
 
   <h2 id="parts">The parts and their names</h2>
-  <p>There are 13 blocks, of only four kinds. Count the tiles of a block, and you know which kind it is:</p>
+  <p>The names are those of every 3x3: <strong>corners</strong> and <strong>centres</strong>. Only, here most of them have an edge stuck to them.</p>
   <table class="tight">
     <tr><th>Name</th><th>How many</th><th>What it is</th><th>Its tiles</th></tr>
-    <tr><td><strong><a href="#parts-pair">Pair</a></strong></td><td>7</td><td>a corner and the edge next to it</td><td>2 long, 1 small</td></tr>
-    <tr><td><strong><a href="#parts-arms">Arm</a></strong></td><td>4</td><td>a centre and an edge</td><td>1 long, 1 small</td></tr>
-    <tr><td><strong><a href="#parts-others">Fixed block</a></strong></td><td>1</td><td>two centres and the edge between them</td><td>2 long</td></tr>
-    <tr><td><strong><a href="#parts-others">Single corner</a></strong></td><td>1</td><td>a corner, joined to nothing</td><td>3 small</td></tr>
+    <tr><td><strong><a href="#parts-corner">Corner</a></strong></td><td>7</td><td>a corner, with the edge next to it stuck to it</td><td>2 long, 1 small</td></tr>
+    <tr><td><strong><a href="#parts-others">Single corner</a></strong></td><td>1</td><td>a corner with nothing stuck to it</td><td>3 small</td></tr>
+    <tr><td><strong><a href="#parts-centres">Centre</a></strong></td><td>4</td><td>a centre, with an edge stuck to it</td><td>1 long, 1 small</td></tr>
+    <tr><td><strong><a href="#parts-others">Red and yellow centre</a></strong></td><td>1</td><td>two centres, stuck together by the edge between them</td><td>2 long</td></tr>
   </table>
   <p>In the pictures below only the part with the name is in colour. A hidden side floats beside the cube, as if you saw through it.</p>
   {BACK}
 
-  <h3 id="parts-pair">What is a pair?</h3>
-  <p><strong>A pair is one corner and the edge next to it, stuck together.</strong> Two long tiles lie across both pieces, round the corner of the cube, and hold them together. A small tile sits on the third side of the corner.</p>
-  <p>On a normal 3x3 a turn can take the corner and the edge apart. Here it can't: they always move as one piece.</p>
-  {fig("pair", "One pair, outlined. C is its corner, E its edge. After a turn of the right side the pair lies on top, and C and E are still together.")}
+  <h3 id="parts-corner">The corners</h3>
+  <p><strong>Each corner has one edge stuck to it.</strong> Two long tiles lie across both, round the corner of the cube, and hold them together. A small tile sits on the third side of the corner. They always move as one piece, so forget the edge: <strong>it comes along with its corner</strong>.</p>
+  {fig("pair", "One corner, outlined. C is the corner, E the edge that is stuck to it. After a turn of the right side they are still together.")}
+  {BACK}
+  <p>A corner has three colours, and <strong>these three colours are its name</strong>: white-green-red, for example.</p>
+  {fig("pairs-white", "The three corners with white, each at its home. (The fourth is the single corner.)")}
+  {BACK}
+  {fig("pairs-yellow", "The four corners with yellow, each at its home.")}
   {BACK}
 
-  <h3 id="parts-pairs">The seven pairs</h3>
-  <p>A pair has three colours, and <strong>these three colours are its name</strong>. The white-green-red pair has a white, a green and a red tile. No two pairs have the same three.</p>
-  {fig("pairs-white", "The three pairs with white, each at its home.")}
-  {BACK}
-  {fig("pairs-yellow", "The four pairs with yellow, each at its home.")}
-  {BACK}
-  <p>A pair keeps its name wherever it lies: look at its colours, not at its place.</p>
-  {fig("same-pair", "Twice the same pair, white-green-red: at home, and somewhere else.")}
+  <h3 id="parts-home">Where does a corner go?</h3>
+  <p><strong>As on every 3x3: where the three centres of its colours meet.</strong> The white-blue-red corner goes to where the white, the blue and the red centre meet. The centres never change their side, so you always see where that is.</p>
+  {fig("where-home", "A corner somewhere on the cube, and its home.")}
   {BACK}
 
-  <h3 id="parts-arms">The four arms</h3>
-  <p>An arm is named after <strong>the colour of its long tile</strong>, which has the centre in it. The arm turns round this centre, like the hand of a clock, and never leaves its side.</p>
-  <p>It <strong>points at</strong> the side where its small tile lies. That changes when it turns; its name doesn't.</p>
-  {fig("arms", "The four arms, and where each one points on the solved cube.")}
+  <h3 id="parts-centres">The four centres that turn</h3>
+  <p>The white, the blue, the orange and the green centre each have an edge stuck to them. So each one is a long tile in the middle of its side, and it turns round like the hand of a clock.</p>
+  <p>A centre <strong>points at</strong> the side where its small tile lies. That changes when it turns. Its side never changes.</p>
+  {fig("arms", "The four centres, and where each one points on the solved cube.")}
   {BACK}
 
-  <h3 id="parts-others">The fixed block and the single corner</h3>
-  <p><strong>The fixed block</strong> holds the red and the yellow centre. It never moves, so <strong>the red and the yellow side never turn</strong>.</p>
+  <h3 id="parts-others">The red and yellow centre, and the single corner</h3>
+  <p><strong>The red and the yellow centre</strong> are stuck together. They never move, so <strong>the red and the yellow side never turn</strong>.</p>
   <p><strong>The single corner</strong> is white, blue and orange. It is the only piece that moves alone.</p>
-  {fig("others", "The fixed block, on the left side and the bottom. The single corner, in front.")}
+  {fig("others", "The red and yellow centre, on the left side and the bottom. The single corner, in front.")}
   {BACK}
 
   <h2 id="turns">The turns</h2>
   <h3 id="turns-free">When a side can turn</h3>
   <p>A side is <strong>free</strong> when nothing crosses its edge: every block lies whole inside its layer, or whole outside. Otherwise it is <strong>blocked</strong>. Never use force.</p>
   <ul>
-    <li><strong>An arm points at a side: that side is blocked.</strong></li>
-    <li>A pair that stands half in the layer blocks it too.</li>
+    <li><strong>A centre points at a side: that side is blocked.</strong></li>
+    <li>A corner that stands half in the layer blocks it too.</li>
     <li><strong>A shortcut: a free side always has the single corner in it.</strong> So find the single corner, and try only its sides.</li>
   </ul>
-  {fig("free", "Is the white side free? Outlined: what is in the way. (In the first cube a pair is in the way as well.)")}
+  {fig("free", "Is the white side free? Outlined: what is in the way. (In the first cube a corner is in the way as well.)")}
   {BACK}
 
   <h3 id="turns-letters">The letters</h3>
@@ -207,18 +204,18 @@ def page():
   {moves()}
 
   <h2 id="story">The story: three steps</h2>
-  <p>First the <strong>shape</strong>, which is the pattern that the long and the small tiles make, without looking at their colours. Then the pairs go home, <strong>layer by layer, like on a 3x3</strong>: first the bottom layer, then the top layer.</p>
+  <p>First the <strong>shape</strong>, which is the pattern that the long and the small tiles make, without looking at their colours. Then the corners go home, <strong>layer by layer, like on a 3x3</strong>: first the bottom layer, then the top layer.</p>
   <table class="story">
     <tr><th>Step</th><th>Starts from</th><th>Goal</th></tr>
-    <tr><td><a href="#shape">{STEP[0]}</a></td><td>any mixed cube</td><td>every tile has the right shape and direction; the pairs are still mixed</td></tr>
-    <tr><td><a href="#bottom">{STEP[1]}</a></td><td>the shape is right</td><td>the four pairs with red are home</td></tr>
-    <tr><td><a href="#top">{STEP[2]}</a></td><td>the bottom layer is ready</td><td>the three pairs with orange are home: solved</td></tr>
+    <tr><td><a href="#shape">{STEP[0]}</a></td><td>any mixed cube</td><td>every tile has the right shape and direction; the corners are still mixed</td></tr>
+    <tr><td><a href="#bottom">{STEP[1]}</a></td><td>the shape is right</td><td>the four corners with red are home</td></tr>
+    <tr><td><a href="#top">{STEP[2]}</a></td><td>the bottom layer is ready</td><td>the three corners with orange are home: solved</td></tr>
   </table>
-  {fig("story", "The way to the solved cube. Grey: a pair that doesn't matter yet.")}
+  {fig("story", "The way to the solved cube. Grey: a corner that doesn't matter yet.")}
   {BACK}
   <p><strong>What there is to remember:</strong></p>
   <ul>
-    <li>for step 1: three middle tiles, one after the other, and then one picture;</li>
+    <li>for step 1: three centres, one after the other, and then one picture;</li>
     <li>for step 2: <strong>the loop</strong>, {code(L["loop"])}, and three short ways home;</li>
     <li>for step 3: one circle, done once or twice.</li>
   </ul>
@@ -227,7 +224,7 @@ def page():
 
   <h2 id="shape">{STEP[0]}</h2>
   <p><strong>Starts from:</strong> any mixed cube.</p>
-  <p><strong>Goal:</strong> the pattern is right. The colours of the pairs can still be mixed.</p>
+  <p><strong>Goal:</strong> the pattern is right. The colours of the corners can still be mixed.</p>
   <p><strong>The pattern</strong> is the picture that the black lines make: where a long tile lies (the coloured plate over two squares), and where a small one (one square).</p>
   {BACK}
 
@@ -235,34 +232,34 @@ def page():
   <p>Hold the cube right: white centre on top, blue in front, orange on the right. Look only at the three sides that you see.</p>
   <p><strong>These colours matter:</strong></p>
   <ol>
-    <li><strong>The three arms.</strong> The arm is the long tile in the middle of a side, and it has the colour of that side. It must point the right way: <strong>white to the left, blue down, orange to the back.</strong></li>
+    <li><strong>The three centres,</strong> the long tiles in the middle of the sides. They must point the right way: <strong>white to the left, blue down, orange to the back.</strong></li>
     <li><strong>The single corner,</strong> white, blue and orange. It lies in the middle, where the three sides meet. Its three tiles are the only small ones that you see.</li>
   </ol>
   <p><strong>These colours don't matter:</strong> all the other tiles that you see. They only have to be long. They are grey in the picture.</p>
   {fig("ready", "<strong>Ready:</strong> only three small tiles, all at the single corner (outlined), and the arrows go left on white, down on blue, to the back on orange. <strong>Not ready:</strong> 1 and 2 are small tiles too many, 3 points up in place of to the back.")}
   {BACK}
-  <p><strong>And left, back and bottom?</strong> You don't have to look at them. It is a rule of this cube: when the three sides in front are right, there is only one way in which the other blocks can lie behind them, and that is the right one. The green arm then points at red by itself.</p>
-  <p><strong>Matters:</strong> the arms, the single corner, and that all other tiles in front are long.<br><strong>Doesn't matter:</strong> which pair is where.</p>
-  {fig("goal-1", "The goal of step 1, with the hidden sides. In colour: the arms, the fixed block and the single corner. Grey: the pairs; any pair may be in any of these places.")}
+  <p><strong>And left, back and bottom?</strong> You don't have to look at them. It is a rule of this cube: when the three sides in front are right, there is only one way in which the other blocks can lie behind them, and that is the right one. The green centre then points at red by itself.</p>
+  <p><strong>Matters:</strong> the centres, the single corner, and that all other tiles in front are long.<br><strong>Doesn't matter:</strong> which corner is where.</p>
+  {fig("goal-1", "The goal of step 1, with the hidden sides. In colour: the centres and the single corner. Grey: the other corners; any of them may be in any of these places.")}
   {BACK}
 
   <h3 id="shape-rule">What to do</h3>
   <p>Like on a 3x3 cube, you begin with white. Hold the cube with <strong>white on top, blue in front, orange on the right</strong>, all the time.</p>
   <p>A side doesn't turn? <strong>Push the sides at the single corner.</strong> Only these can turn.</p>
-  <p><strong>The middle tile</strong> of a side is the long tile that covers the centre. It points to the edge that it covers. Other long tiles of the same colour don't count.</p>
+  <p><strong>The centre</strong> of a side is the long tile in its middle. It points to the edge that it covers. Other long tiles of the same colour don't count.</p>
 
   <h4 id="part-white">Step 1.1: White</h4>
-  <p>Turn white until the <strong>middle</strong> white tile points <strong>left</strong>.</p>
+  <p>Turn white until the white <strong>centre</strong> points <strong>left</strong>.</p>
   <p>White doesn't turn? Turn another side, until white turns. Three turns are always enough.</p>
-  {fig("part-1", "The middle white tile points left.")}
+  {fig("part-1", "The white centre points left.")}
   {BACK}
 
   <h4 id="part-blue">Step 1.2: Blue</h4>
   <p>From now on, don't turn white.</p>
-  <p>Turn blue until the <strong>middle</strong> blue tile points <strong>down</strong>.</p>
+  <p>Turn blue until the blue <strong>centre</strong> points <strong>down</strong>.</p>
   <p>It points down already? Go to <a href="#part-orange">step 1.3</a>.</p>
   <p>Blue doesn't turn? Turn orange or green, until blue turns.</p>
-  {fig("part-2", "The middle blue tile points down, and white still points left.")}
+  {fig("part-2", "The blue centre points down, and white still points left.")}
   {BACK}
   <p><strong>Only white turns, nothing else?</strong> Then your cube is number 1, 3 or 4 here. Look where the single corner is (outlined).</p>
   <p><strong>Only white and green turn?</strong> Then it is number 2. Turn green until your cube looks like the picture.</p>
@@ -272,21 +269,21 @@ def page():
 
   <h4 id="part-orange">Step 1.3: Orange</h4>
   <p>From now on, don't turn white and blue.</p>
-  <p>Turn orange until the <strong>middle</strong> orange tile points <strong>to the back</strong>.</p>
+  <p>Turn orange until the orange <strong>centre</strong> points <strong>to the back</strong>.</p>
   <p>It points to the back already? Go to <a href="#part-last">step 1.4</a>.</p>
   <p>Orange doesn't turn? Turn green, until orange turns.</p>
-  {fig("part-3", "The middle orange tile points to the back, and white and blue are still right.")}
+  {fig("part-3", "The orange centre points to the back, and white and blue are still right.")}
   {BACK}
   <p><strong>It never turns?</strong> Find your cube here and do its moves. Then the cube is ready, and step 1 is finished: go to <a href="#new-hold">the new hold</a>.</p>
   {fig("part-orange", "Orange doesn't turn: nine cubes, each with its moves.")}
   {BACK}
 
   <h4 id="part-last">Step 1.4: The last moves</h4>
-  <p>The three middle tiles are right. Now only ten cubes are possible. One is <a href="#ready">ready</a>. The other nine are here: find yours and do its moves. Then go to <a href="#new-hold">the new hold</a>.</p>
+  <p>The three centres are right. Now only ten cubes are possible. One is <a href="#ready">ready</a>. The other nine are here: find yours and do its moves. Then go to <a href="#new-hold">the new hold</a>.</p>
   {fig("part-last", "White, blue and orange are right: nine cubes, each with its moves. Look first where the single corner is (outlined). You don't see it? Then it is behind.")}
   {BACK}
 
-  <h2 id="pairs">Hold, places and loop: instructions for steps 2 and 3</h2>
+  <h2 id="pairs">The new hold and the loop: instructions for steps 2 and 3</h2>
   <p>Read this once and turn nothing yet. Only the first part, the new hold, you do now.</p>
   {BACK}
 
@@ -310,91 +307,85 @@ def page():
   {BACK}
   {new_turns()}
 
-  <h3 id="places">Seven places</h3>
-  <p>There are seven pairs and seven places. <strong>A pair has colours, a place has a number.</strong> Places 1 to 4 are in the bottom layer, places 5 to 7 in the top layer.</p>
-  <table class="tight">
-    <tr><th>Place</th><th>Where it is</th><th>Home of</th></tr>{places}
-  </table>
-  <p>The table says which pair belongs at each place on the solved cube. On your mixed cube another pair can lie there.</p>
-  {BACK}
-  {fig("places", "The seven places. Place 1 is at the back on the left: you see it only on the left and on the back.")}
-  <p>A pair never lies turned the wrong way round. At its own place, it is right.</p>
+  <h3 id="places">Where a corner lies</h3>
+  <p>There are only three words to say it: <strong>top or bottom, front or back, left or right</strong>. "Top front left" is the corner of the cube that is on top, in front, on the left.</p>
+  <p>A corner goes home <a href="#parts-home">where its three centres meet</a>. There it is right at once: it never lies turned the wrong way round.</p>
   {BACK}
 
   <h3 id="the-loop">The loop</h3>
   <p><strong>The loop</strong> is one short sequence that you do again and again:</p>
   <p>{do("loop")}</p>
-  <p>Each time it sends five pairs on by one place: <strong>{" → ".join(str(N[x]) for x, _ in F.way_of("loop"))} → {N[M.WGR]}</strong>. It never moves the pairs at places 1 and 2. All other tiles come back to where they were.</p>
-  {fig("loop", "One loop: each arrow shows where a pair goes.")}
-  <p>So you can bring a pair to any of these five places: do the loop, look where the pair is, and do the loop again.</p>
+  <p>Each time it sends five corners on by one place: <strong>{" → ".join(at_(x) for x, _ in F.way_of("loop"))} → {at_(M.WGR)}</strong>. It never moves the corners {at_(M.YGR)} and {at_(M.WBR)}. All other tiles come back to where they were.</p>
+  {fig("loop", "One loop: each arrow shows where a corner goes.")}
+  <p>So you can bring a corner to any of these five places: do the loop, look where the corner is, and do the loop again.</p>
   <p><strong>Shorter:</strong> 4 loops do the same as 1 loop backwards, {code("U F2 R F' U' R' F'")}.</p>
   {BACK}
 
   <h2 id="bottom">{STEP[1]}</h2>
   <p><strong>Starts from:</strong> the shape is right, and you hold the cube with <a href="#new-hold">orange on top and white in front</a>.</p>
-  <p><strong>Goal:</strong> the four pairs with red are home, in the bottom layer.</p>
-  <p><strong>Matters:</strong> these four pairs.<br><strong>Doesn't matter:</strong> the three pairs without red. They are grey.</p>
-  {fig("goal-2", "The goal of step 2: the four pairs with red (outlined) are home, and the whole bottom is red.")}
+  <p><strong>Goal:</strong> the four corners with red are home, in the bottom layer.</p>
+  <p><strong>Matters:</strong> these four corners.<br><strong>Doesn't matter:</strong> the three corners without red. They are grey.</p>
+  {fig("goal-2", "The goal of step 2: the four corners with red (outlined) are home, and the whole bottom is red.")}
   {BACK}
   <h3 id="bottom-plan">What to do</h3>
-  <p>One pair after the other goes home:</p>
+  <p>One corner after the other goes home:</p>
   <ul>
-    <li><a href="#part-1">Step 2.1</a>: {pair(a)}, to place 1.</li>
-    <li><a href="#part-2">Step 2.2</a>: {pair(b)}, to place 2.</li>
-    <li><a href="#part-3">Step 2.3</a>: {pair(c)}, to place 3.</li>
-    <li><a href="#part-4">Step 2.4</a>: {pair(d)}, to place 4.</li>
+    <li><a href="#part-1">Step 2.1</a>: {corner(a)} goes home, {at_(a)}.</li>
+    <li><a href="#part-2">Step 2.2</a>: {corner(b)} goes home, {at_(b)}.</li>
+    <li><a href="#part-3">Step 2.3</a>: {corner(c)} goes home, {at_(c)}.</li>
+    <li><a href="#part-4">Step 2.4</a>: {corner(d)} goes home, {at_(d)}.</li>
   </ul>
   {BACK}
 
-  <h3 id="part-1">Step 2.1: {big(a)} goes to place 1</h3>
-  <p>{colours(a)} Is it at place 1 already? Go to <a href="#part-2">step 2.2</a>.</p>
-  {fig("p1-goal", f"The goal of step 2.1: {pair(a)} lies at place 1, at the back on the left, at the bottom.")}
+  <h3 id="part-1">Step 2.1: the {a} corner</h3>
+  <p>{colours(a)} Is it home already? Go to <a href="#part-2">step 2.2</a>.</p>
+  {fig("p1-goal", f"The goal of step 2.1: {corner(a)} is home, {at_(a)}.")}
   {BACK}
-  <p><strong>First bring it to place 5.</strong> Where does it lie now?</p>
+  <p><strong>First bring it to top front left.</strong></p>
   {times("2.1", "loop", [], M.WGO)}
-  <p>At <strong>place 2</strong> the loop doesn't move it: see <a href="#stuck">below</a>.</p>
+  <p>Is it <strong>bottom front right</strong>? The loop doesn't move it: see <a href="#stuck">below</a>.</p>
   {BACK}
-  {fig("p1-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the pair goes from place 6 to place 4. Then once more, and it lies at place 5.", ' data-seq="2.1 loop"')}
+  {fig("p1-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left. Then once more, and it is top front left.", ' data-seq="2.1 loop"')}
   {BACK}
-  <p><strong>It lies at place 5? Bring it home:</strong></p>
-  {fig("p1-home", f"<strong>From 5 to 1:</strong> {do('back')}. Go to <a href='#part-2'>step 2.2</a>.", ' data-seq="2.1 home"')}
+  <p><strong>Is it top front left? Bring it home:</strong></p>
+  {fig("p1-home", f"<strong>From top front left to its home, bottom back left:</strong> {do('back')}. Go to <a href='#part-2'>step 2.2</a>.", ' data-seq="2.1 home"')}
   {BACK}
-  <p id="stuck"><strong>It lies at place 2?</strong> Do the same moves first. Then it lies at place 7, and you go on with 3 loops:</p>
-  {fig("p1-stuck", f"<strong>From 2 to 7:</strong> {code(L['back'])}. Now do the loop 3 times.", ' data-seq="2.1 stuck"')}
+  <p id="stuck"><strong>Is it bottom front right?</strong> Do the same moves first. Then it is top back right, and you go on with 3 loops:</p>
+  {fig("p1-stuck", f"<strong>From bottom front right to top back right:</strong> {code(L['back'])}. Now do the loop 3 times.", ' data-seq="2.1 stuck"')}
   {BACK}
 
-  <h3 id="part-2">Step 2.2: {big(b)} goes to place 2</h3>
-  <p>{colours(b)} Is it at place 2 already? Go to <a href="#part-3">step 2.3</a>.</p>
-  {fig("p2-goal", f"The goal of step 2.2: {pair(b)} lies at place 2, in front on the right, at the bottom.")}
+  <h3 id="part-2">Step 2.2: the {b} corner</h3>
+  <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
+  {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
-  <p><strong>First bring it to place 4.</strong> Where does it lie now?</p>
+  <p><strong>First bring it to bottom front left.</strong></p>
   {times("2.2", "loop", [], M.WGR)}
-  {fig("p2-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the pair goes from place 6 to place 4.", ' data-seq="2.2 loop"')}
+  {fig("p2-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.2 loop"')}
   {BACK}
-  <p><strong>It lies at place 4? Bring it home:</strong></p>
-  {fig("p2-home", f"<strong>From 4 to 2:</strong> {do('front')}. Go to <a href='#part-3'>step 2.3</a>.", ' data-seq="2.2 home"')}
+  <p><strong>Is it bottom front left? Bring it home:</strong></p>
+  {fig("p2-home", f"<strong>From bottom front left to its home, bottom front right:</strong> {do('front')}. Go to <a href='#part-3'>step 2.3</a>.", ' data-seq="2.2 home"')}
   <p>Easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F.</p>
   {BACK}
 
-  <h3 id="part-3">Step 2.3: {big(c)} goes to place 3</h3>
-  <p>{colours(c)} Is it at place 3 already? Go to <a href="#part-4">step 2.4</a>.</p>
-  {fig("p3-goal", f"The goal of step 2.3: {pair(c)} lies at place 3, at the back on the right, at the bottom.")}
+  <h3 id="part-3">Step 2.3: the {c} corner</h3>
+  <p>{colours(c)} Is it home already? Go to <a href="#part-4">step 2.4</a>.</p>
+  {fig("p3-goal", f"The goal of step 2.3: {corner(c)} is home, {at_(c)}.")}
   {BACK}
-  <p>Here the loop alone is enough. Where does it lie now?</p>
+  <p>Here the loop alone is enough:</p>
   {times("2.3", "loop", [N[M.YBR]], M.YBR)}
-  {fig("p3-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the pair goes from place 5 to place 3. It is home: go to <a href='#part-4'>step 2.4</a>.", ' data-seq="2.3 loop"')}
+  {fig("p3-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top front left to bottom back right. It is home: go to <a href='#part-4'>step 2.4</a>.", ' data-seq="2.3 loop"')}
   {BACK}
 
-  <h3 id="part-4">Step 2.4: {big(d)} goes to place 4</h3>
-  <p>{colours(d)} Is it at place 4 already? Go to <a href="#top">step 3</a>.</p>
-  {fig("p4-goal", f"The goal of step 2.4: {pair(d)} lies at place 4, in front on the left, at the bottom.")}
+  <h3 id="part-4">Step 2.4: the {d} corner</h3>
+  <p>{colours(d)} Is it home already? Go to <a href="#top">step 3</a>.</p>
+  {fig("p4-goal", f"The goal of step 2.4: {corner(d)} is home, {at_(d)}.")}
   {BACK}
-  <p>No loop now: it would move place 3. Use <strong>the top circle</strong>, which only moves the three pairs on top. <strong>First bring the pair to place 6.</strong> Where does it lie now?</p>
+  <p>No loop now: it would move a corner that is home. Use <strong>the top circle</strong>, which only moves the three corners on top. <strong>First bring the corner to top back left.</strong></p>
   {times("2.4", "top", [], M.YGO)}
-  {fig("p4-top", f"<strong>The top circle:</strong> {do('top')}. An example: the pair goes from place 7 to place 6.", ' data-seq="2.4 loop"')}
+  {fig("p4-top", f"<strong>The top circle:</strong> {do('top')}. An example: the corner goes from top back right to top back left.", ' data-seq="2.4 loop"')}
   {BACK}
-  <p><strong>It lies at place 6? Bring it home:</strong></p>
-  {fig("p4-home", f"<strong>From 6 to 4:</strong> {do('swap')}. The bottom layer is ready: go to <a href='#top'>step 3</a>.", ' data-seq="2.4 home"')}
+  <p><strong>Is it top back left? Bring it home:</strong></p>
+  {fig("p4-home", f"<strong>From top back left to its home, bottom front left:</strong> {do('swap')}. The bottom layer is ready: go to <a href='#top'>step 3</a>.", ' data-seq="2.4 home"')}
   {BACK}
 
   <h2 id="top">{STEP[2]}</h2>
@@ -403,15 +394,15 @@ def page():
   {fig("goal-3", "The goal: the solved cube.")}
   {BACK}
   <h3 id="top-plan">What to do</h3>
-  <p>Three pairs are left. Either they are home, or all three go round by one place. <strong>Where does {pair(M.WGO)} lie?</strong></p>
+  <p>Three corners are left. Either they are home, or all three go round by one place. <strong>Where is {corner(M.WGO)}?</strong></p>
   <ul>
-    <li>At place 5: the cube is solved.</li>
-    <li>At place 6: do the top circle <strong>once</strong>.</li>
-    <li>At place 7: do the top circle <strong>twice</strong>.</li>
+    <li>Top front left: it is home, and the cube is solved.</li>
+    <li>Top back left: do the top circle <strong>once</strong>.</li>
+    <li>Top back right: do the top circle <strong>twice</strong>.</li>
   </ul>
-  {fig("top-1", f"<strong>It lies at place 6.</strong> {do('top')}. The cube is solved.", ' data-seq="3 6"')}
+  {fig("top-1", f"<strong>It is top back left.</strong> {do('top')}. The cube is solved.", ' data-seq="3 6"')}
   {BACK}
-  {fig("top-2", f"<strong>It lies at place 7.</strong> {do('top')}. Now it lies at place 6: do the same moves once more.", ' data-seq="3 7"')}
+  {fig("top-2", f"<strong>It is top back right.</strong> {do('top')}. Now it is top back left: do the same moves once more.", ' data-seq="3 7"')}
   {BACK}
 
   <h2 id="turn-by-turn">Every sequence, turn by turn</h2>
@@ -420,14 +411,14 @@ def page():
   {turn_by_turn()}
 
   <h2 id="advanced">The advanced way</h2>
-  <p>By <a href="{JAAP}">Jaap Scherphuis</a>. It replaces steps 2 and 3: <strong>one pair after the other goes straight home</strong>, each with a sequence of its own. That is 19 sequences, but only about 40 turns in place of 75, and never more than 59.</p>
-  <p>It begins with the right shape: do <a href="#shape">step 1</a> first. The <a href="#new-hold">hold</a> with orange on top and the <a href="#places">seven places</a> are the same as in steps 2 and 3. His page holds the cube another way, so there the same sequences have other letters. It also has a second solution, which is easier to remember, and another way to the shape.</p>
+  <p>By <a href="{JAAP}">Jaap Scherphuis</a>. It replaces steps 2 and 3: <strong>one corner after the other goes straight home</strong>, each with a sequence of its own. That is 19 sequences, but only about 40 turns in place of 75, and never more than 59.</p>
+  <p>It begins with the right shape: do <a href="#shape">step 1</a> first. The <a href="#new-hold">hold</a> with orange on top is the same as in steps 2 and 3. His page holds the cube another way, so there the same sequences have other letters. It also has a second solution, which is easier to remember, and another way to the shape.</p>
   {BACK}
   {advanced()}
 
   <h2 id="sources">Sources and assumptions</h2>
   <ul>
-    <li>Steps 2 and 3: <a href="{WEB}">Bandaged Cube</a> on Multiwingspan, Twisting Puzzles. The order of the pairs, the loop, the top circle and the last way home are from there. The first way home (step 2.1) is a shorter one of our own.</li>
+    <li>Steps 2 and 3: <a href="{WEB}">Bandaged Cube</a> on Multiwingspan, Twisting Puzzles. The order of the corners, the loop, the top circle and the last way home are from there. The first way home (step 2.1) is a shorter one of our own.</li>
     <li>The advanced way: <a href="{JAAP}">Bicube / Bandaged Rubik's Cube</a> on Jaap's Puzzle Page, solution 1, written here for our hold.</li>
     <li>Step 1 and all pictures are our own.</li>
     <li><strong>The name:</strong> Jaap's page calls this puzzle Bicube, and Multiwingspan calls it Meffert's Bandaged Cube.</li>

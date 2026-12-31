@@ -21,48 +21,52 @@ plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 moves = lambda s: re.findall(r"<code>([^<]*)</code>", s)
 
 # ---- what the page says ------------------------------------------------------------------------------------------------
-for text in ("Turn white until the <strong>middle</strong> white tile points <strong>left</strong>.", "Turn blue until the <strong>middle</strong> blue tile points <strong>down</strong>.", "Turn orange until the <strong>middle</strong> orange tile points <strong>to the back</strong>."):
+for text in ("Turn white until the white <strong>centre</strong> points <strong>left</strong>.", "Turn blue until the blue <strong>centre</strong> points <strong>down</strong>.", "Turn orange until the orange <strong>centre</strong> points <strong>to the back</strong>."):
     assert text in HTML, text
 PARTS = {k: re.findall(r"\d+: ([^;]+)", html.unescape(alt).replace("&#39;", "'")) for k, alt in re.findall(r'img/part-(blue|orange|last)\.svg[^>]*alt="([^"]+)"', HTML)}
 assert [len(PARTS[k]) for k in ("blue", "orange", "last")] == [4, 9, 9]
 assert "<strong>white to the left, blue down, orange to the back.</strong>" in HTML
 ARMS = {"U": "L", "F": "D", "R": "B"}
 VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
-HOME = {n: name.lower() for n, name in re.findall(r"<tr><td>(\d)</td><td>[^<]*</td><td>([\w-]+)</td></tr>", HTML)}
-assert sorted(HOME) == list("1234567") and sorted(HOME.values()) == sorted(M.PAIRS)
 HAND = {h: FACE[c] for h, _, c in re.findall(r"<tr><td><code>([UFRL])</code></td><td>(\w+)</td><td>(\w+)</td></tr>", HTML)}      # the letters of steps 2 and 3
 assert sorted(HAND) == sorted("UFRL")
+assert "red, the side that never turns, is at the bottom" in HTML
+SIDE = {"top": "orange", "front": "white", "right": "blue", "left": "green", "bottom": "red", "back": "yellow"}
+assert all(SIDE[s] == c for _, s, c in re.findall(r"<tr><td><code>([UFRL])</code></td><td>(\w+)</td><td>(\w+)</td></tr>", HTML))
 turned = lambda seq: " ".join(HAND[m[0]] + m[1:] for m in seq.split())
-number = {v: k for k, v in HOME.items()}
+WORDS = r"((?:top|bottom) (?:front|back) (?:left|right))"
+AT = lambda words: next(p for p in M.PAIRS if set(p.split("-")) == {SIDE[w] for w in words.lower().split()})     # where three centres meet
+LIES = {AT(f"{a} {b} {c}"): f"{a} {b} {c}" for a in ("top", "bottom") for b in ("front", "back") for c in ("left", "right") if (a, b, c) != ("top", "front", "right")}
 
 
 def pictured(inside, seq, at, to):
     """The picture shows these moves, and this pair on its way."""
     drawn = open(os.path.join(GUIDE, re.search(r'src="(img/[^"?]+)', inside)[1]), encoding="utf-8").read()
-    assert f"Before and after {seq.replace(chr(39), '&#39;')}:" in drawn and f"from the place {HOME[at]} to the place {HOME[to]}" in drawn, (seq, at, to)
+    assert f"Before and after {seq.replace(chr(39), '&#39;')}:" in drawn and f"from {at} to {to}" in drawn, (seq, at, to)
 
 
 # the advanced way: a picture for each place
 ROWS, PAIR_OF = {}, {}
 for tag, inside in re.findall(r"<figure( data-step[^>]*)>(.*?)</figure>", HTML, re.S):
     d = dict(re.findall(r'data-(\w+)="([^"]*)"', tag))
-    said, seq = re.search(r"It lies at place (\d)\.", inside), moves(inside)[0]
-    assert HOME[said[1]] == d["at"], said[0]
+    said, seq = re.search(rf"It is {WORDS}\.", inside), moves(inside)[0]
+    assert AT(said[1]) == d["at"], said[0]
     ROWS[d["step"], d["at"]], PAIR_OF[d["step"]] = [turned(seq)], d["pair"]
-    pictured(inside, seq, said[1], number[d["to"]])
-    after = re.search(r"It is at place (\d) now", inside)
-    assert not after or HOME[after[1]] == d["to"], plain(inside)
-# steps 2 and 3: the moves under each picture, the tables "It lies at place ... do ..."
+    pictured(inside, seq, said[1], LIES[d["to"]])
+    after = re.search(rf"It is {WORDS} now", inside)
+    assert not after or AT(after[1]) == d["to"], plain(inside)
+# steps 2 and 3: the moves under each picture, the tables "Where is it now? Do ..."
 SEQ = {}
 for name, inside in re.findall(r'<figure data-seq="([^"]+)">(.*?)</figure>', HTML, re.S):
     SEQ[name] = turned(moves(inside)[0])
-    way = re.search(r"from place (\d) to place (\d)", inside) or re.search(r"From (\d) to (\d):", inside)
+    way = re.search(rf"from {WORDS} to {WORDS}", inside) or re.search(rf"From {WORDS} to (?:its home, )?{WORDS}:", inside)
     if way:
         pictured(inside, moves(inside)[0], way[1], way[2])
 TIMES = {"Nothing. Go on below.": 0, "once": 1, "twice": 2, "3 times": 3, "4 times": 4}
-TABLE = {part: {HOME[n]: TIMES[do.split(", ")[-1]] for n, do in re.findall(r"<strong>(\d)</strong></td><td>([^<]*)</td>", rows)} for part, rows in re.findall(r'<table class="tight" data-part="([\d.]+)">(.*?)</table>', HTML, re.S)}
-PARTS_2 = re.findall(r'<h3 id="part-\d">Step (2\.\d): ([\w-]+) goes to place (\d)</h3>', HTML)
-assert len(PARTS_2) == 4 and sorted(TABLE) == [k for k, _, _ in PARTS_2] and all(HOME[n] == p.lower() for _, p, n in PARTS_2)
+TABLE = {part: {AT(n): TIMES[do.split(", ")[-1]] for n, do in re.findall(r"<strong>([\w ]+)</strong></td><td>([^<]*)</td>", rows)} for part, rows in re.findall(r'<table class="tight" data-part="([\d.]+)">(.*?)</table>', HTML, re.S)}
+PARTS_2 = re.findall(r'<h3 id="part-\d">Step (2\.\d): the ([\w-]+) corner</h3>', HTML)
+assert len(PARTS_2) == 4 and sorted(TABLE) == [k for k, _ in PARTS_2]
+assert all(f"centre meet: <strong>{LIES[p]}</strong>" in HTML for _, p in PARTS_2)
 print(f"ok  read from the page: the rule of step 1, {len(ROWS)} cases of the advanced way, {len(SEQ)} pictures with moves and {len(TABLE)} tables of steps 2 and 3")
 
 # ---- step 1 ------------------------------------------------------------------------------------------------------------
@@ -155,11 +159,10 @@ def beginner(lies):
         for _ in range(k):
             lies, n = play(lies, seq), n + len(seq.split())
     done = []
-    for part, pair, _ in PARTS_2:
-        pair = pair.lower()
+    for part, pair in PARTS_2:
         if lies[pair] != pair:
             if lies[pair] not in TABLE[part]:
-                assert part == "2.1" and lies[pair] == HOME["2"]
+                assert part == "2.1" and LIES[lies[pair]] == "bottom front right"
                 do(SEQ["2.1 stuck"])
                 do(SEQ["2.1 loop"], 3)
             else:
@@ -168,11 +171,11 @@ def beginner(lies):
                 do(SEQ[part + " home"])
         done.append(pair)
         assert all(lies[p] == p for p in done), (part, lies)
-    at = number[lies[M.WGO]]
-    if at == "7":
+    at = LIES[lies[M.WGO]]
+    if at == "top back right":
         do(SEQ["3 7"])
-        at = number[lies[M.WGO]]
-    if at == "6":
+        at = LIES[lies[M.WGO]]
+    if at == "top back left":
         do(SEQ["3 6"])
     return lies, n
 
@@ -196,8 +199,8 @@ for name, way in (("steps 2 and 3", beginner), ("the advanced way", advanced)):
 
 # ---- what the page says about the loop ---------------------------------------------------------------------------------------
 LOOP = turned(moves(re.search(r'<h3 id="the-loop">(.*?)<figure', HTML, re.S)[1])[0])
-said = [HOME[x] for x in re.search(r"on by one place: <strong>([^<]*)</strong>", HTML)[1].split(" → ")]
-assert play({b: b for b in M.PAIRS}, LOOP) == {**{b: b for b in M.PAIRS}, **dict(zip(said, said[1:]))} and set(M.PAIRS) - set(said) == {HOME["1"], HOME["2"]}
+said = [AT(x) for x in re.search(r"on by one place: <strong>([^<]*)</strong>", HTML)[1].split(" → ")]
+assert play({b: b for b in M.PAIRS}, LOOP) == {**{b: b for b in M.PAIRS}, **dict(zip(said, said[1:]))} and set(M.PAIRS) - set(said) == {AT("bottom back left"), AT("bottom front right")}
 assert "4 loops do the same as 1 loop backwards" in HTML and M.run(turned(re.search(r"loop backwards, <code>([^<]*)</code>", HTML)[1])) == M.run(" ".join([LOOP] * 4))
 nxt = dict(re.findall(r"(\w) → (\w)(?=[,.])", re.search(r"each letter is the next one: (.*?)</p>", HTML)[1]))
 assert turned(" ".join(nxt[m[0]] + m[1:] for m in M.to_hand(LOOP).split())) == SEQ["2.2 home"]
