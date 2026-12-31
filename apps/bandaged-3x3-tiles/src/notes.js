@@ -1,5 +1,6 @@
 // What the menu (../../shared/menu.js) says about this app. One line for each version, the newest first, [version, English, Hebrew]: what the reader gets, short enough for one line on a 320 px phone. A new version adds its line here (#135).
 export const NOTES = [
+  ['0.2', 'In the lists of apps and guides', 'ברשימות האפליקציות והמדריכים'],
   ['0.1', 'Reads your cube from six photos', 'קוראת את הקובייה משש תמונות'],
 ];
 export const ABOUT = {
