@@ -17,8 +17,7 @@ from page import V  # noqa: E402
 
 N, L = F.NUMBER, M.LAYER
 code = lambda s: f"<code>{s}</code>"
-home = lambda p: f"<strong>{short(p)} to {F.AT[p]}.</strong>"
-short = lambda p: p.replace("yellow", "Y").replace("white", "W").replace("green", "G").replace("blue", "B").replace("orange", "O").replace("red", "R").replace("-", "")
+home = lambda p: f"<strong>{p} to {F.AT[p]}.</strong>"
 
 
 def times(name, goal, skip=()):
@@ -67,14 +66,14 @@ def advanced():
             home = {b: b for b in list(M.JAAP)[:list(M.JAAP).index(p)]}
             to = F.where(M.run(every[at], F.lying({**home, p: at})), p)
             lis += f"<li><b>{F.AT[at]}</b> {code(M.to_hand(every[at]))}{'' if to == p else f' <span>then {F.AT[to]}</span>'}</li>"
-        out.append(f"<div><p><strong>{word}: {short(p)} to {F.AT[p]}.</strong> It is:</p><ul>{lis}</ul></div>")
+        out.append(f"<div><p><strong>{word}: {p} to {F.AT[p]}.</strong></p><ul>{lis}</ul></div>")
     return "\n        ".join(out)
 
 
 def sheet(bw):
     pic = lambda n: f'img/{"bw-" if bw else ""}{n}.svg?v={V}'
-    legend = ("W white, Y yellow, B blue, G green, R red, O orange. <strong>Grey</strong> = doesn't matter now. "
-              "<strong>Arrow</strong> = where a corner goes." if bw else "<strong>Grey</strong> = doesn't matter now. <strong>Purple arrow</strong> = where a corner goes. <strong>WGR</strong> = the white-green-red corner.")
+    legend = ("W white, Y yellow, B blue, G green, R red, O orange. <strong>Grey</strong>: doesn't matter. "
+              "<strong>Arrow</strong>: where a corner goes." if bw else "<strong>Grey</strong> = doesn't matter now. <strong>Purple arrow</strong> = where a corner goes.")
     name = "Bicube cheat sheet"
     file = "cheat-sheet-bw.html" if bw else "cheat-sheet.html"
     other = '<a class="print-btn" href="cheat-sheet.html">In colour</a>' if bw else '<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>'
@@ -107,10 +106,10 @@ def sheet(bw):
     .cheat-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }} .cheat-grid .col {{ display: block; }}
     .cheat-card {{ margin-bottom: 5px; font-size: 8pt; line-height: 1.28; padding: 4px 6px; }}
     .cheat-card h2 {{ font-size: 10pt; margin: 0 0 2px; }} .cheat-card p {{ margin: 2px 0; }} .cheat-card code {{ font-size: 7.2pt; padding: 0 1px; }}
-    .cheat-card img {{ max-width: 60%; margin: 1px auto; }}
+    .cheat-card img {{ max-width: 54%; margin: 1px auto; }}
     .cheat-card ul, .cheat-card ol {{ margin: 2px 0; padding-left: 14px; }}
     .cheat-card td, .cheat-card th {{ padding: 0 4px; }} .cheat-card table {{ margin: 2px 0; }}
-    .adv {{ margin: 0; }} .cheat-card.adv ul {{ padding: 0; }} .adv li {{ margin: 0; line-height: 1.2; }} .adv .all {{ display: block; columns: 3; column-gap: 8px; }} .adv .all div {{ break-inside: avoid; }}
+    .adv {{ margin: 0; }} .cheat-card.adv ul {{ padding: 0; }} .adv li {{ margin: 0; line-height: 1.15; }} .cheat-card.adv p {{ margin: 1px 0 0; font-size: 7.5pt; }} .adv .all {{ display: block; columns: 3; column-gap: 8px; }} .adv .all div {{ break-inside: avoid; }}
     .adv code {{ font-size: 7pt; padding: 0; background: none; border: 0; white-space: nowrap; }}
   }}
 </style>
@@ -126,7 +125,7 @@ def sheet(bw):
     <div class="col">
     <section class="cheat-card">
       <h2>Step 1: the shape</h2>
-      <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only the faces at the single corner can turn.</p>
+      <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only faces at the single corner turn.</p>
       <img src="{pic("goal-1")}" alt="The goal of step 1: the pattern of the solved cube, the corners grey">
       <ol>
         <li>White centre to the left. White doesn't turn? Turn another face.</li>
@@ -158,7 +157,7 @@ def sheet(bw):
 
     <section class="cheat-card">
       <h2>Step 3: the top layer</h2>
-      <p>{short(M.WGO)} is home, <b>top front left</b>: solved. Else the top circle: {times("top", M.WGO)}.</p>
+      <p>The {M.WGO} corner is home, <b>top front left</b>: solved. Else the top circle: {times("top", M.WGO)}.</p>
     </section>
     </div>
   </div>

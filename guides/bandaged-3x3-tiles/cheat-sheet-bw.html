@@ -26,10 +26,10 @@
     .cheat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .cheat-grid .col { display: block; }
     .cheat-card { margin-bottom: 5px; font-size: 8pt; line-height: 1.28; padding: 4px 6px; }
     .cheat-card h2 { font-size: 10pt; margin: 0 0 2px; } .cheat-card p { margin: 2px 0; } .cheat-card code { font-size: 7.2pt; padding: 0 1px; }
-    .cheat-card img { max-width: 60%; margin: 1px auto; }
+    .cheat-card img { max-width: 54%; margin: 1px auto; }
     .cheat-card ul, .cheat-card ol { margin: 2px 0; padding-left: 14px; }
     .cheat-card td, .cheat-card th { padding: 0 4px; } .cheat-card table { margin: 2px 0; }
-    .adv { margin: 0; } .cheat-card.adv ul { padding: 0; } .adv li { margin: 0; line-height: 1.2; } .adv .all { display: block; columns: 3; column-gap: 8px; } .adv .all div { break-inside: avoid; }
+    .adv { margin: 0; } .cheat-card.adv ul { padding: 0; } .adv li { margin: 0; line-height: 1.15; } .cheat-card.adv p { margin: 1px 0 0; font-size: 7.5pt; } .adv .all { display: block; columns: 3; column-gap: 8px; } .adv .all div { break-inside: avoid; }
     .adv code { font-size: 7pt; padding: 0; background: none; border: 0; white-space: nowrap; }
   }
 </style>
@@ -38,14 +38,14 @@
 <main>
   <div class="crumb"><a href="./">← Bicube guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
   <div class="title"><img class="logo" src="../assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>Bicube cheat sheet <small>(black and white)</small></h1></div>
-  <p class="lead2">W white, Y yellow, B blue, G green, R red, O orange. <strong>Grey</strong> = doesn't matter now. <strong>Arrow</strong> = where a corner goes. Beside the cube: hidden faces.<br>
+  <p class="lead2">W white, Y yellow, B blue, G green, R red, O orange. <strong>Grey</strong>: doesn't matter. <strong>Arrow</strong>: where a corner goes. Beside the cube: hidden faces.<br>
     <strong>The turns:</strong> <code>U F R L B</code> top, front, right, left, back, clockwise as you look at that face. <code>'</code> the other way, <code>2</code> a half turn.</p>
 
   <div class="cheat-grid">
     <div class="col">
     <section class="cheat-card">
       <h2>Step 1: the shape</h2>
-      <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only the faces at the single corner can turn.</p>
+      <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only faces at the single corner turn.</p>
       <img src="img/bw-goal-1.svg?v=1232f" alt="The goal of step 1: the pattern of the solved cube, the corners grey">
       <ol>
         <li>White centre to the left. White doesn't turn? Turn another face.</li>
@@ -79,15 +79,15 @@
     </div><div class="col">
     <section class="cheat-card">
       <h2>Step 2: the bottom layer</h2>
-      <p><strong>YGR to bottom back left.</strong> Loop until it is <b>top front left</b>: <b>bottom front left</b> 1×, <b>top back left</b> 2×, <b>top back right</b> 3×, <b>bottom back right</b> 4×. Then <code>U2 L U' F' L' U' F</code>. Is it <b>bottom front right</b>: first hold white on top, blue in front, Loop 2×, hold orange on top again; then it is top front left.</p>
-      <p><strong>WBR to bottom front right.</strong> Loop until it is <b>bottom front left</b>: <b>top back left</b> 1×, <b>top back right</b> 2×, <b>bottom back right</b> 3×, <b>top front left</b> 4×. Then <code>U F R U F' U2 R'</code>.</p>
-      <p><strong>YBR to bottom back right.</strong> Loop until it is <b>home</b>: <b>top front left</b> 1×, <b>bottom front left</b> 2×, <b>top back left</b> 3×, <b>top back right</b> 4×.</p>
-      <p><strong>WGR to bottom front left.</strong> Top circle until it is <b>top back left</b>: <b>top back right</b> 1×, <b>top front left</b> 2×. Then <code>U L F2 R' F L' F2 R F' U'</code>.</p>
+      <p><strong>yellow-green-red to bottom back left.</strong> Loop until it is <b>top front left</b>: <b>bottom front left</b> 1×, <b>top back left</b> 2×, <b>top back right</b> 3×, <b>bottom back right</b> 4×. Then <code>U2 L U' F' L' U' F</code>. Is it <b>bottom front right</b>: first hold white on top, blue in front, Loop 2×, hold orange on top again; then it is top front left.</p>
+      <p><strong>white-blue-red to bottom front right.</strong> Loop until it is <b>bottom front left</b>: <b>top back left</b> 1×, <b>top back right</b> 2×, <b>bottom back right</b> 3×, <b>top front left</b> 4×. Then <code>U F R U F' U2 R'</code>.</p>
+      <p><strong>yellow-blue-red to bottom back right.</strong> Loop until it is <b>home</b>: <b>top front left</b> 1×, <b>bottom front left</b> 2×, <b>top back left</b> 3×, <b>top back right</b> 4×.</p>
+      <p><strong>white-green-red to bottom front left.</strong> Top circle until it is <b>top back left</b>: <b>top back right</b> 1×, <b>top front left</b> 2×. Then <code>U L F2 R' F L' F2 R F' U'</code>.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 3: the top layer</h2>
-      <p>WGO is home, <b>top front left</b>: solved. Else the top circle: <b>top back left</b> 1×, <b>top back right</b> 2×.</p>
+      <p>The white-green-orange corner is home, <b>top front left</b>: solved. Else the top circle: <b>top back left</b> 1×, <b>top back right</b> 2×.</p>
     </section>
     </div>
   </div>
@@ -104,11 +104,11 @@
   <section class="cheat-card adv">
     <h2>The advanced way, in place of steps 2 and 3 (by Jaap Scherphuis, jaapsch.net)</h2>
     <div class="all">
-        <div><p><strong>First: YGR to bottom back left.</strong> It is:</p><ul><li><b>bottom front right</b> <code>F' U L F U L' U2</code></li><li><b>bottom back right</b> <code>R U F' U L F U L' U R'</code></li><li><b>bottom front left</b> <code>R U F' L F2 U F' L' U2 R'</code></li><li><b>top front left</b> <code>U2 L U' F' L' U' F</code></li><li><b>top back left</b> <code>U L F2 R' F' R U F' L' U2</code></li><li><b>top back right</b> <code>F' U L F R U2 L' U R'</code></li></ul></div>
-        <div><p><strong>Second: YBR to bottom back right.</strong> It is:</p><ul><li><b>bottom front right</b> <code>U F R U F' U2 R'</code></li><li><b>bottom front left</b> <code>R U F R U' R2 F'</code></li><li><b>top front left</b> <code>F R U F R' F2 U'</code></li><li><b>top back left</b> <code>R U2 F U' R' F' U'</code></li><li><b>top back right</b> <code>U F2 R F' U' R' F'</code></li></ul></div>
-        <div><p><strong>Third: WGR to bottom front left.</strong> It is:</p><ul><li><b>bottom front right</b> <code>U F' L' U L2 F L' U2</code></li><li><b>top front left</b> <code>F' U L F2 R U' R' U F' L' U'</code></li><li><b>top back left</b> <code>U L F2 R' F L' F2 R F' U'</code></li><li><b>top back right</b> <code>U2 L F' L2 U' L F U'</code></li></ul></div>
-        <div><p><strong>Fourth: WBR to bottom front right.</strong> It is:</p><ul><li><b>top front left</b> <code>R U F R U' R' U F' L' U L U2 R'</code></li><li><b>top back left</b> <code>R U2 L' U' L F U' R U R' F' U' R'</code></li><li><b>top back right</b> <code>R U R' F2 L F L' U' F</code> <span>then top back left</span></li></ul></div>
-        <div><p><strong>Fifth: YGO to top back left.</strong> It is:</p><ul><li><b>top front left</b> <code>F' U L F' L' F2 R U' R'</code></li><li><b>top back right</b> <code>R U R' F2 L F L' U' F</code></li></ul></div>
+        <div><p><strong>First: yellow-green-red to bottom back left.</strong></p><ul><li><b>bottom front right</b> <code>F' U L F U L' U2</code></li><li><b>bottom back right</b> <code>R U F' U L F U L' U R'</code></li><li><b>bottom front left</b> <code>R U F' L F2 U F' L' U2 R'</code></li><li><b>top front left</b> <code>U2 L U' F' L' U' F</code></li><li><b>top back left</b> <code>U L F2 R' F' R U F' L' U2</code></li><li><b>top back right</b> <code>F' U L F R U2 L' U R'</code></li></ul></div>
+        <div><p><strong>Second: yellow-blue-red to bottom back right.</strong></p><ul><li><b>bottom front right</b> <code>U F R U F' U2 R'</code></li><li><b>bottom front left</b> <code>R U F R U' R2 F'</code></li><li><b>top front left</b> <code>F R U F R' F2 U'</code></li><li><b>top back left</b> <code>R U2 F U' R' F' U'</code></li><li><b>top back right</b> <code>U F2 R F' U' R' F'</code></li></ul></div>
+        <div><p><strong>Third: white-green-red to bottom front left.</strong></p><ul><li><b>bottom front right</b> <code>U F' L' U L2 F L' U2</code></li><li><b>top front left</b> <code>F' U L F2 R U' R' U F' L' U'</code></li><li><b>top back left</b> <code>U L F2 R' F L' F2 R F' U'</code></li><li><b>top back right</b> <code>U2 L F' L2 U' L F U'</code></li></ul></div>
+        <div><p><strong>Fourth: white-blue-red to bottom front right.</strong></p><ul><li><b>top front left</b> <code>R U F R U' R' U F' L' U L U2 R'</code></li><li><b>top back left</b> <code>R U2 L' U' L F U' R U R' F' U' R'</code></li><li><b>top back right</b> <code>R U R' F2 L F L' U' F</code> <span>then top back left</span></li></ul></div>
+        <div><p><strong>Fifth: yellow-green-orange to top back left.</strong></p><ul><li><b>top front left</b> <code>F' U L F' L' F2 R U' R'</code></li><li><b>top back right</b> <code>R U R' F2 L F L' U' F</code></li></ul></div>
     </div>
   </section>
   <p class="lead2 source">Steps 2 and 3 are from multiwingspan.co.uk, Bandaged Cube.</p>
