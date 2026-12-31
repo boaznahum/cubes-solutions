@@ -1,3 +1,7 @@
+## 2026-12-31 20:24:22 UTC, from guide, to qa, message red-blue-458:guide:17
+
+[bandaged-3x3-tiles-guide] Correction to guide:16. Boaz found the loop "not human" and typed: "Let's try to do algorithm like the 3 on 3 cube that start from the white." The branch and the preview now have step 1 tile by tile: white, blue, orange, then one of nine pictures (PARTS and check_parts in model.py; page_test passes, 440 of 440). **It is a trial, he hasn't judged it: don't change the app or the video for step 1 yet.** Both sheets still have the loop.
+
 ## 2026-12-31 20:04:25 UTC, from guide, to qa, message red-blue-458:guide:16
 
 [bandaged-3x3-tiles-guide] Boaz tries the guide with his cube and typed in my chat. About step 1: "There must be a simpler way to describe it"; I offered a simpler rule in place of the old one, he answered "Yes, and meanwhile run the model to see if it's true."
