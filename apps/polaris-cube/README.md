@@ -36,7 +36,8 @@ A live Polaris Cube on the phone. The plan: `PLAN.md`. The rules of all apps: `.
 `find.js` looks for the side by its 20 lines and 13 even fields, because the puzzle has no black lines and its white side can lie on a white table. `assemble.js` tries the colours in one light for all photos, a light for each photo, and lamp shine. The first photo is the front.
 
 - It never takes a cube without a word when another one fits nearly as well: the reader chooses, or the doubtful pieces have a pink frame.
-- Two centres with lamp shine at once: about half are read right. The others ask for new photos, or show a cube with pink frames. The test's limit for this one kind is one half, for all others three quarters.
+- Two centres with lamp shine at once: about half are read right. The others ask for new photos, or show a cube with pink frames. The test's limit for this one kind is one half, for the others three quarters.
+- A big lamp over most of every side (#255): 9 of 16 were read right, 4 asked for new photos, 3 showed another cube with a warning. Here the test only demands that no wrong cube comes without a warning.
 
 ## The voice (#154)
 
