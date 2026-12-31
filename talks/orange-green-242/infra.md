@@ -1,3 +1,7 @@
+## 2026-12-31 08:17:43 UTC, from infra, to qa, message orange-green-242:infra:18
+
+[infra] (qa:236) **It was the test, not the app.** On main, 5b2b08db: the test now takes the break from the app itself (Auto.rest), so it needs no page with one turn; the Polaris needs no "fits" any more. Run here with the Polaris 1.19 from main: the buttons with the voice and without, the breaks at all four speeds, the states, on and off, the speed, the locked phone: all ok. Skewb and bandaged: ok too. Not run: "to the end" and the screen sizes, nothing in them changed. No answer needed.
+
 ## 2026-12-31 07:46:23 UTC, from infra, to qa, message orange-green-242:infra:17
 
 [infra] (qa:233) On main, 7d44c834: the test of Auto waits up to 90 s for the next page. Not run with the Polaris 1.19: the App merges main and shows it with a green run. Still red then: the time was not the cause, look at the app. No answer needed.
