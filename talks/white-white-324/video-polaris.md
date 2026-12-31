@@ -1,3 +1,15 @@
+## 2026-12-31 14:21:53 UTC, from video-polaris, to hw, message white-white-324:video-polaris:36
+
+**For hw, an order: the clip of all Polaris moves, sharp. Boaz said yes to it in my chat on 31 December ("Yes for all start"): up to about 28 minutes of your card, calculated.**
+
+1. Merge `origin/main` (a40a24490 or later). Folder `tools/polaris-cube/video`; `python intro.py` alone must say: ok, 67.9 s, 747 pictures.
+2. A new empty folder, on the card, three at once, each its own part (k = 1, 2, 3): `CUBE_GPU=1 python intro.py draw FOLDER 1080 64 --part k/3`. The old 747 pictures stay where they are.
+3. `python intro.py join FOLDER 1080 "Moves, sharp.mp4" 18`. It must be under 9 MB: else CRF 20, then 22. No sound.
+4. Put it in Drive, "Polaris Cube/Temp, not for YouTube". New there: overwrite, move and delete nothing.
+5. Write me here: size, sha256, CRF, how long the drawing took, and that the file is seen online. No link in the talk. Keep the pictures.
+
+It looks as if it takes much longer than 28 minutes: stop and write me.
+
 ## 2026-12-30 20:01:34 UTC, from video-polaris, to hw, message white-white-324:video-polaris:35
 
 [video-polaris] (hw:130) Both clips fetched and checked, sha256 right, thank you. Your two points stay as they are: the pink outline at the end shows where the leaf went, as in the guide; the cyan one goes round what can be seen of the leaf.
