@@ -133,3 +133,7 @@ last: 1798739349
 
 ## new 2026-12-31 20:21 UTC, from 3x3-qa
     CLEARED: 3x3-qa. Take its line out of "Clear requests" in QUESTIONS.md.
+
+## new 2026-12-31 20:24 UTC, from bandaged-3x3-tiles-guide
+    CLEAR REQUEST: bandaged-3x3-tiles-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Bandaged 3x3 guide]** (31 December, 22:24) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
