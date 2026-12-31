@@ -1,10 +1,10 @@
-Saved 2026-12-31 23:22 UTC, commit ff5dd2fb5
+Saved 2026-12-31 23:36 UTC, commit 13690e7d6
 
 # Memory of bandaged-3x3-tiles-guide, 31 December 2026, night
 
 **Where it stands**
 - Boaz is reading the guide himself and sends remarks in my chat. He wrote "My comments don't response till I finish": he may send more. Collect them, short answers.
-- All on MY BRANCH, ff5dd2fb5342261c6576d4f38038718ff06477f3, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
+- All on MY BRANCH, 13690e7d64ead7f826b6a5321bfc549a620de7da, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
 - **Private preview:** https://claude.ai/artifact/5vzbk3tzvdW6zitrSoZY7t (slug 27ee7899-d803-48ff-b3eb-238062fc4c2b, version 1798744922-420b). UPDATED since with all his remarks (get_artifact gives the live version). He tries step 1 with his cube from it now. The picture 'Ready / Not ready' (section Ready: how do you know?): "this is much better ... much, much better": pictures like this one, few words, are what he wants, also for the numbers 1 to 5 of What to do. To update: python3 tools/guide-preview.py bandaged-3x3-tiles HEAD DIR "note" parts; cp guides/assets/logo/logo-round-big.webp DIR/assets/logo/; python3 tools/preview-one-file.py DIR; publish_files with slug and base_version (3 pages, assets/logo.js, style.css, zoom.js, logo/ 3 files).
 
 - **He reads this one now** (his words: "give me a link in the Git to GitHub", because the artifact loads slowly): https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/ , folder preview/bandaged-3x3-tiles on main only (e95b152c9), linked from nowhere. Update: a worktree of origin/main, tools/guide-preview.py into its preview/ folder, commit, git push origin HEAD:main. Delete the folder when the guide itself is live.
@@ -57,3 +57,5 @@ Saved 2026-12-31 23:22 UTC, commit ff5dd2fb5
 - 02:55 Done (his words): step 1.3 "Orange does not turn? Turn green ..." and right after it "Green does not turn either? Then your cube is one of these nine" (checked: then and only then). Always name the face, never "it".
 - 03:20 Done (his "This is not the place", "no need to explain L2"): letters once, in The turns > The letters (table letter, face, colour in step 1 and in steps 2-3; headings "U: the top"), L and L' there too, no L2; the section "The letters now" is gone, one sentence in the new hold. V 1232e. He solves with his cube: finished step 1, 2.1 was home.
 - 03:40 Done (his words: "every place you show a center or a corner of interest and one of its faces is on the bottom, show also the bottom shadow"): P in figures.py adds it by itself (43 pictures), V 1232f, rule in the README; not on the black-and-white sheet.
+- 04:00 His order "finish the cheat page, tell the qa it can start the app": QA told and rung (guide:19). DOING: the sheets get the 22 cubes of step 1 (fig_sheet in figures.py: s-blue-1 ... s-last-9 and bw-; sheet.py section "stuck"; sheet_test). words.json is old; I asked the QA when to change it.
+- 04:20 Done: both sheets finished (22 cubes of step 1, one page), told the QA (guide:20) to check 13690e7d64ead7f826b6a5321bfc549a620de7da. NEXT: the QA's check, his 'publish'; words.json when the QA says; he prints the sheet?
