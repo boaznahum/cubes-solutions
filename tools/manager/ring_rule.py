@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The one-time edit that left only two kinds of messages ringing the manager (Boaz, 2026-12-31): urgent and typed by Boaz.
-Already applied (bc221f133), so a second run stops at its first check. Run from the root: python3 tools/manager/two_kinds_ring.py
+Already applied (bc221f133), so a second run stops at its first check. Run from the root: python3 tools/manager/ring_rule.py
 """
 import re
 def sub(p, old, new, count=1):
