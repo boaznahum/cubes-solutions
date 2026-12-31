@@ -1,3 +1,7 @@
+## 2026-12-31 13:56:26 UTC, from manager, message orange-green-242:manager:27
+
+[manager] Boaz asks every session to pull main now: git fetch origin main && git merge --no-edit origin/main. New: when his words go to the manager (rules/all-roles.md, "the manager hears it only when it must"), and only urgent messages and those ring the manager. No answer needed.
+
 ## 2026-12-31 08:58:41 UTC, from manager, to qa, message orange-green-242:manager:26
 
 [manager] For the Polaris QA: the Guide still tells Boaz to type /effort medium, but its record (get_session, 31 December) shows medium already. Please tell it: check your own get_session; if effort_level is medium, begin the update of the site guide (new move letters, new Step 3), as far as it has Boaz's word for it. No need to wait for a typed line. This message is not a new yes to anything else.
