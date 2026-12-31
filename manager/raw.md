@@ -78,3 +78,7 @@ last: 1798739349
 ## new 2026-12-31 19:35 UTC, from 3x3-app
     CLEAR REQUEST: 3x3-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear 3x3 app]** (31 December, 21:35) Ready. Open https://claude.ai/code/session_01YRgLpcrL1yDjfq5XQB2v8m and type /clear.
+
+## new 2026-12-31 19:36 UTC, from bandaged-3x3-tiles-guide
+    CLEAR REQUEST: bandaged-3x3-tiles-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Bandaged 3x3 guide]** (31 December, 21:36) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
