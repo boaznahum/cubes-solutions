@@ -365,6 +365,8 @@ def page():
 
   <h4 id="loop-1">Part B: the loop, until it is top front left</h4>
   <p><strong>Do the loop:</strong> {code(L["loop"])}. Look where the corner is. Not top front left yet? Do the loop again.</p>
+  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to top front left.")}
+  {BACK}
   <p>How often? That depends on where it is now:</p>
   {times("2.1", "loop", [], M.WGO)}
   {BACK}
@@ -381,7 +383,10 @@ def page():
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
   <p><strong>The story:</strong> the corner is always in the loop now, but <strong>its home is not</strong>. So the loop carries it to <strong>bottom front left</strong>, and from there seven other moves bring it home.</p>
-  <p><strong>Do the loop until it is bottom front left:</strong> {code(L["loop"])}. How often? That depends on where it is now:</p>
+  <p><strong>Do the loop until it is bottom front left:</strong> {code(L["loop"])}.</p>
+  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to bottom front left.")}
+  {BACK}
+  <p>How often? That depends on where it is now:</p>
   {times("2.2", "loop", [], M.WGR)}
   {fig("p2-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.2 loop"')}
   {BACK}
@@ -395,7 +400,10 @@ def page():
   {fig("p3-goal", f"The goal of step 2.3: {corner(c)} is home, {at_(c)}.")}
   {BACK}
   <p><strong>The story:</strong> the corner is in the loop, and <strong>its home too</strong>. So the loop alone brings it home.</p>
-  <p><strong>Do the loop until it is home, bottom back right:</strong> {code(L["loop"])}. How often? That depends on where it is now:</p>
+  <p><strong>Do the loop until it is home, bottom back right:</strong> {code(L["loop"])}.</p>
+  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to bottom back right.")}
+  {BACK}
+  <p>How often? That depends on where it is now:</p>
   {times("2.3", "loop", [N[M.YBR]], M.YBR)}
   {fig("p3-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top front left to bottom back right. It is home. <strong>Step 2.3 is finished.</strong> Go on with step 2.4.", ' data-seq="2.3 loop"')}
   {BACK}
@@ -405,7 +413,10 @@ def page():
   {fig("p4-goal", f"The goal of step 2.4: {corner(d)} is home, {at_(d)}.")}
   {BACK}
   <p><strong>The story:</strong> no loop now, it would move a corner that is home. <strong>The top circle</strong> moves only the three corners on top. It carries the corner to <strong>top back left</strong>. From there, ten other moves bring it home.</p>
-  <p><strong>Do the top circle until it is top back left:</strong> {code(L["top"])}. How often? That depends on where it is now:</p>
+  <p><strong>Do the top circle until it is top back left:</strong> {code(L["top"])}.</p>
+  {fig("top", "What one top circle does: every corner goes along its arrow, to the next place. Follow the arrows to top back left.")}
+  {BACK}
+  <p>How often? That depends on where it is now:</p>
   {times("2.4", "top", [], M.YGO)}
   {fig("p4-top", f"<strong>The top circle:</strong> {do('top')}. An example: the corner goes from top back right to top back left.", ' data-seq="2.4 loop"')}
   {BACK}
