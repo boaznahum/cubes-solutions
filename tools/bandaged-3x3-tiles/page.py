@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1232a"
+V = "1232c"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -76,6 +76,7 @@ def now(step, words, second="", outside="", other=""):
     """The "Now" sentences with their pictures. words: what to say at the place where it stops; second: a heading before that place; outside: the place that is not in the loop; other: another way home, after that place."""
     pair, nm, goal, last = F.GO_HOME[step]
     rows, out = F.now(step), []
+    part = f"2.{step}" if step < 5 else "3"
     out.append("<p><strong>Where is it now?</strong> Start there, and go on down until it is home:</p>\n  <ul>" + outside
                + "".join(f'\n    <li><a href="#{n}">{at_(x)}</a></li>' for n, x, s, _ in rows if s) + "\n  </ul>\n  " + BACK)
     for n, x, s, y in rows:
@@ -84,11 +85,12 @@ def now(step, words, second="", outside="", other=""):
             say = words + " Bring it home:" if s == last else f"Do {NAMED[s]}:"
             out += [second] if second and s == last else []
             out.append(f'<p id="{n}"><strong>{head}</strong> {say} {do(s)}</p>\n  '
-                       + fig(n, f"Where the {'sequence' if s == last else NAMED[s][4:]} takes it: to {at_(y)}.", f' data-now="2.{step}"') + "\n  " + BACK)
+                       + fig(n, f"Where the {'sequence' if s == last else NAMED[s][4:]} takes it: to {at_(y)}.", f' data-now="{part}"') + "\n  " + BACK)
         else:
             out += [other] if other else []
-            out.append(f'<p><strong>{head} It is home. Step 2.{step} is finished.</strong> Go on with step {"2." + str(step + 1) if step < 4 else "3"}.</p>\n  '
-                       + fig(n, f"{big(corner(pair))} is home.", f' data-now="2.{step}"') + "\n  " + BACK)
+            then = f"Step {part} is finished.</strong> Go on with step {'2.' + str(step + 1) if step < 4 else '3'}." if step < 5 else "The cube is solved.</strong>"
+            out.append(f'<p><strong>{head} It is home. {then}</p>\n  '
+                       + fig(n, f"{big(corner(pair))} is home." if step < 5 else "The solved cube.", f' data-now="{part}"') + "\n  " + BACK)
     return "\n  ".join(out)
 
 
@@ -436,21 +438,14 @@ def page():
   {now(4, "This is the temporary destination: the sub-goal is reached.", SECOND_4)}
 
   <h2 id="top">{STEP[2]}</h2>
-  <p><strong>Starts from:</strong> the bottom layer is ready. Orange on top, white in front.</p>
-  <p><strong>Goal:</strong> the cube is solved.</p>
-  {fig("goal-3", "The goal: the solved cube.")}
+  <p>Hold the cube as in step 2: orange on top, white in front. Look for the corner with these three colours: <strong>white, green and orange</strong>. Its home is <strong>top front left</strong>. Is it home already? Then the cube is solved.</p>
+  {fig("goal-3", f"The goal of step 3: {corner(M.WGO)} is home, {at_(M.WGO)}, and the cube is solved.")}
   {BACK}
-  <h3 id="top-plan">What to do</h3>
-  <p>Three corners are left. Either they are home, or all three go round by one place. <strong>Where is {corner(M.WGO)}?</strong></p>
-  <ul>
-    <li>Top front left: it is home, and the cube is solved.</li>
-    <li>Top back left: do the top circle <strong>once</strong>.</li>
-    <li>Top back right: do the top circle <strong>twice</strong>.</li>
-  </ul>
-  {fig("top-1", f"<strong>It is top back left.</strong> {do('top')}. The cube is solved.", ' data-seq="3 6"')}
-  {BACK}
-  {fig("top-2", f"<strong>It is top back right.</strong> {do('top')}. Now it is top back left: do the same moves once more.", ' data-seq="3 7"')}
-  {BACK}
+  <p><strong>The story:</strong> only the three corners on top are left. They are all home, or none of them is. <strong>The top circle</strong> moves just these three, each to the next place. So when one of them comes home, <strong>all three come home</strong>. You look at one corner only.</p>
+  <p><strong>Now:</strong> the bottom layer is ready. The white-green-orange corner is on top, but not home.</p>
+  <p><strong>Main goal:</strong> the corner is home, top front left, and the cube is solved. There are no sub-goals here.</p>
+  <p><strong>What to do:</strong> do the top circle, {code(L["top"])}, until the corner is home. That is once or twice.</p>
+  {now(5, "")}
 
   <h2 id="turn-by-turn">Every sequence, turn by turn</h2>
   <p>Orange on top, white in front, blue on the right.</p>

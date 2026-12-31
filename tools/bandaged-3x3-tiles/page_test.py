@@ -55,13 +55,6 @@ for tag, inside in re.findall(r"<figure( data-step[^>]*)>(.*?)</figure>", HTML, 
     pictured(inside, seq, said[1], LIES[d["to"]])
     after = re.search(rf"It is {WORDS} now", inside)
     assert not after or AT(after[1]) == d["to"], plain(inside)
-# steps 2 and 3: the moves under each picture, the tables "Where is it now? Do ..."
-SEQ = {}
-for name, inside in re.findall(r'<figure data-seq="([^"]+)">(.*?)</figure>', HTML, re.S):
-    SEQ[name] = turned(moves(inside)[0])
-    way = re.search(rf"from {WORDS} to {WORDS}", inside) or re.search(rf"From {WORDS} to (?:its home, )?{WORDS}:", inside)
-    if way:
-        pictured(inside, moves(inside)[0], way[1], way[2])
 # the corner that is not in the loop: the cube is held as in step 1, where the letters are the model's
 WHITE = {"top": "white", "front": "blue", "right": "orange", "left": "red", "bottom": "yellow", "back": "green"}
 AT_WHITE = lambda words: next(p for p in M.PAIRS if set(p.split("-")) == {WHITE[w] for w in words.split()})
@@ -107,9 +100,9 @@ for w, text, kind, part, inside in NOW:
 for part, rows in TABLE.items():
     assert [b for _, _, b in rows[:-1]] == [a for a, _, _ in rows[1:]] and rows[-1][1:] == (None, None), part
 PARTS_2 = re.findall(r'<h3 id="part-\d">Step (2\.\d): the ([\w-]+) corner</h3>', HTML)
-assert len(PARTS_2) == 4 and sorted(TABLE) == [k for k, _ in PARTS_2]
+assert len(PARTS_2) == 4 and sorted(TABLE) == [k for k, _ in PARTS_2] + ["3"]
 assert all(f"centre meet: <strong>{LIES[p]}</strong>" in HTML for _, p in PARTS_2)
-print(f"ok  read from the page: the rule of step 1, {len(ROWS)} cases of the advanced way, {sum(map(len, TABLE.values())) + len(TURNED)} times 'Now it is ...' in step 2, {len(SEQ)} pictures of step 3")
+print(f"ok  read from the page: the rule of step 1, {len(ROWS)} cases of the advanced way, {sum(map(len, TABLE.values())) + len(TURNED)} places of the corner in steps 2 and 3")
 
 # ---- step 1 ------------------------------------------------------------------------------------------------------------
 small = lambda st: [ps[0] for _, n, ps in M.tiles(st) if n in VIEW and len(ps) == 1]
@@ -217,12 +210,11 @@ def beginner(lies):
                     do(seq)
         done.append(pair)
         assert all(lies[p] == p for p in done), (part, lies)
-    at = LIES[lies[M.WGO]]
-    if at == "top back right":
-        do(SEQ["3 7"])
-        at = LIES[lies[M.WGO]]
-    if at == "top back left":
-        do(SEQ["3 6"])
+    if lies[M.WGO] != M.WGO:                              # step 3: only this corner is looked at
+        for at, seq, _ in TABLE["3"][[a for a, _, _ in TABLE["3"]].index(lies[M.WGO]):]:
+            assert lies[M.WGO] == at
+            if seq:
+                do(seq)
     return lies, n
 
 

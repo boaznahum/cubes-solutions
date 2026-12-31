@@ -451,7 +451,7 @@ def fig_goals():
            P(mixed, "Not ready", "1, 2, 3 are wrong", show=FRAME, shadows=(), marks=extra, arrows=points(mixed)[2:],
              numbers=[(middle(*extra[0]), "1"), (middle(*extra[1]), "2"), (add(middle(*orange[0]), (0, -1, 0), .75), "3")])], 2)
     strip("goal-2", "Goal of step 2: the four corners with red are home in the bottom layer, the three corners on top grey", [goal_panel(2, pink=list(M.LAYER_ORDER))], 1)
-    strip("goal-3", "Goal of step 3: the solved cube, orange on top", [goal_panel(3)], 1)
+    strip("goal-3", f"Goal of step 3: the solved cube, orange on top; the {WGO} corner is {AT[WGO]}", [goal_panel(3, pink=[WGO])], 1)
 
 
 def fig_parts():
@@ -503,7 +503,7 @@ def fig_turn_the_cube(pair):
 
 
 # Steps 2.1 to 2.4: the corner, what carries it round, where it stops, what brings it home from there.
-GO_HOME = {1: (YGR, "loop", WGO, "back"), 2: (WBR, "loop", WGR, "front"), 3: (YBR, "loop", YBR, None), 4: (WGR, "top", YGO, "swap")}
+GO_HOME = {1: (YGR, "loop", WGO, "back"), 2: (WBR, "loop", WGR, "front"), 3: (YBR, "loop", YBR, None), 4: (WGR, "top", YGO, "swap"), 5: (WGO, "top", WGO, None)}      # 5: step 3
 
 
 def now(step):
@@ -515,7 +515,7 @@ def now(step):
     while at[-1] != goal:
         at.append(goes[at[-1]])
     rows = [(x, nm, y) for x, y in zip(at, at[1:])] + ([(goal, last, pair)] if last else [])
-    return [(f"now-{step}-{i}", *row) for i, row in enumerate(rows, 1)] + [(f"p{step}-goal", pair, None, None)]
+    return [(f"now-{step}-{i}", *row) for i, row in enumerate(rows, 1)] + [(f"p{step}-goal" if step < 5 else "goal-3", pair, None, None)]
 
 
 def fig_now():
@@ -543,7 +543,7 @@ def fig_now():
         home = [GO_HOME[k][0] for k in range(1, step)]
         for name, x, nm, y in now(step)[:-1]:
             strip(name, f"Orange on top, before {M.LAYER[nm].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT[x]} to {AT[y]}",
-                  [P(lying({**{b: b for b in home}, pair: x}), show=FRAME + [pair, *home], pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
+                  [P(lying({**{b: b for b in home}, pair: x}), show=FRAME + [pair, *home] if step < 5 else None, pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
 
 def fig_layer():
     """Steps 2 and 3: the loop, the parts of the bottom layer, the top."""
@@ -557,9 +557,6 @@ def fig_layer():
     L = M.LAYER
     fig_turn_the_cube(a)
     fig_now()
-    red = {x: x for x in M.LAYER_ORDER}
-    case("top-1", {**red, WGO: YGO}, L["top"], [WGO, YBO, YGO], M.LAYER_ORDER)
-    case("top-2", {**red, WGO: YBO}, L["top"], [WGO, YBO, YGO], M.LAYER_ORDER)
 
 
 def fig_turns():
