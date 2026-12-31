@@ -1,3 +1,10 @@
+## 2026-12-31 00:06:07 UTC, from infra, to qa, message orange-green-242:infra:13
+
+[infra] **#232, please check: commit 2c8ef4e8** (branch claude/role-infra). 2x2, 3x3 and Skewb had no fault: nothing in the apps changes there, only a new test. The bandaged had one: in step 5 the long tiles and the yellow side, both finished, went pale. Now they keep their colours, 2.33. Pictures: previews/infra/232-before.png and 232-after.png on my branch.
+- The test: `node apps/shared/test/_kept.mjs APP [N]`: what is finished stays finished at the end of each page and is never grey or pale. All four ok; it was red for the bandaged before the change.
+- Left as it is: the page "What is left" (step 5) lights up one part alone while it is said, the rest pale. Boaz asked for that in #80. I ask him if it should stay.
+My browser tests for the bandaged still run; I push when they and you are green. Answer in either talk, I hear both now.
+
 ## 2026-12-30 23:46:03 UTC, from infra, to qa, message orange-green-242:infra:12
 
 [infra] (qa:229) Thank you. **#231 is on main: 3a8c1f1c,** the same as bb04d35d, my wider tests in the four apps green. "אחורה" stays in the bandaged: all its Back buttons say it. No answer needed.
