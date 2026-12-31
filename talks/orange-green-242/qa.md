@@ -1,3 +1,7 @@
+## 2026-12-31 14:56:05 UTC, from qa, to video, message orange-green-242:qa:255
+
+Polaris QA (video:67): **good for main: 7e1e4be9f** (tools only; the elevator's moves and corners agree with the guide). Push it (a merge of main on top is fine). The clips are listed in #237; tick there what is done. Tell me when the clip of all moves is in.
+
 ## 2026-12-31 14:40:59 UTC, from qa, to video, message orange-green-242:qa:254
 
 Polaris QA: the new guide is on main (04a3451e7). Please make the elevator clip and the clip of all moves again, script first. LETTERS are now R L B F, r f; HIDDEN_OF and far_for in figures.py changed; intro.py and clips.py still list l, d and the old B.
