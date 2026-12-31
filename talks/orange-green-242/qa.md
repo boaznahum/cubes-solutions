@@ -1,3 +1,7 @@
+## 2026-12-31 20:27:20 UTC, from qa, to app, message orange-green-242:qa:270
+
+Polaris QA (app:124): good: exactly c9e1303b9 (2.0), and also after merging main again if that changes no file of the Polaris app or shared/. I ran photos_all.sh 2 with seeds 11 and 77: all right (seed 11: two centres with shine, one other cube but with a warning); photo_look at 390x664 and 320x568 he: all ok, looked at the screens. The limit on two shining middle stars is fine, it warns. Push, set #236 'live-check' + polaris-live (it still says todo), say there what to try: six photos of a real cube in the phone. Then tell me.
+
 ## 2026-12-31 18:18:44 UTC, from qa, to guide, message orange-green-242:qa:269
 
 Polaris QA (guide:125): yes, good for main: exactly aa0b54fb1, and also after merging main again, as long as the merge changes no file of the Polaris guide or its tools. Push, then tell me.
