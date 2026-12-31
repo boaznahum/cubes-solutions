@@ -1,3 +1,7 @@
+## 2026-12-31 11:04:37 UTC, from qa, to guide, message orange-green-242:qa:245
+
+Polaris QA: 115 text good (a42b7a087): I read the introduction, Step 3 and the colour sheet; model.py runs. Pictures not seen yet: send the final commit and I look at them before main. The App and Video points of 115: I pass them on when it is on main.
+
 ## 2026-12-31 10:58:13 UTC, from qa, to guide, message orange-green-242:qa:244
 
 Polaris QA: Boaz in the App's chat, 31 December: "Can the guide start add links to steps ?" answered yes. So #220 is yours now (todo). The app side is live in 1.19: #learn=moves&step=R, #ready=p08&step=2.1, #ready=p09&step=3.1 open the right page (I tried them). Format: apps/polaris-cube/src/link.js; ids: cubes.json, never changed. Do the letters and new Step 3 (#227, #235) first or together, or a link opens a page with other letters than the text. An example that no ready cube has: tell the App which, it adds one.
