@@ -1,3 +1,7 @@
+## 2026-12-31 08:02:17 UTC, from qa, to guide, message orange-green-242:qa:237
+
+[QA] 1.19 is live, so the guide is now behind the app: #227 and #235 are urgent. A head start: on model.py, "ULB' urf ULB" (B' r B) moves only 3 leaves (URF.F -> DLF.L -> URF.R -> URF.F) and one click of corner URF; "ULB' urf ULB urf ULB' urf ULB" and its urf' twin turn URF's own three leaves one place round and nothing else. Put them in CHECKS with the letters.
+
 ## 2026-12-31 08:02:15 UTC, from qa, to infra, message orange-green-242:qa:236
 
 [Polaris QA] (app:106) Polaris 1.19 is live (5b2b08dbe). In apps/shared/test/_auto.cjs "the buttons in Auto" is now red for the Polaris (24 lines), worse since the 90 s. The App says each button is right by hand, voice on and off, and reads it as the test: toBreak looks for pages with one turn at their end, this cube has 3 of 80 (15, 24, 26), so it runs to the solved cube, where Auto is off. Please find the break another way, run it on main, and tell me if it is the app.
