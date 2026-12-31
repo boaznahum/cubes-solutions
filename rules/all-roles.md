@@ -31,8 +31,10 @@
 - For everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
 - **Only two kinds ring** (Boaz, 2026-12-31): `--now` and `--boaz`, below. For these it prints "RING manager NOW ...": do that at once, with exactly that line. All else waits in the queue until the manager's next wake: don't ring.
 - **Urgent** (Boaz, 2026-12-28): `--now` after your role: always a ring. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent.
-- **Boaz typed it in your chat: tell the manager at once, yourself** (Boaz, 2026-12-29), Guide, App and Video too, not through the QA: `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`, always a ring.
-  - When: the manager has something to do or to know because of it: "tell the manager", work for another cube or session, a "good" or a decision, a changed order. Not for work that is only yours.
+- **Boaz typed it in your chat: the manager hears it only when it must** (Boaz, 2026-12-31: "only when my decision is needed or you need to pass something to other and is usually done by qa"). `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`, always a ring.
+  - Only when: a decision of Boaz is needed that the manager has to ask him, or the manager has to pass something on to another cube or session. Also when Boaz says "tell the manager".
+  - Passing on is usually the QA's job: Guide, App and Video tell their QA in the inbox, not the manager. A session that has a talk with the one concerned writes to it there.
+  - All else stays where he typed it: a "good", "publish it", a comment on your own work.
   - What: his words exactly, in quotes, then one line: what you do, and what the manager should do. A worker also tells its QA in the inbox.
   - Only for words he typed to you. Your own news about it later ("done", "live") goes without `--boaz`.
 - Nothing else by `send_message` to the manager, only that one line. The SessionsWatcher too: its clear request goes to the background queue. A hook refuses the rest (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
