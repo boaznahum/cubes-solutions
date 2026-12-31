@@ -17,6 +17,7 @@ State of the work: `guides/polaris-cube/README.md`, "Where we are".
 | `turn_blockers.py` | Which corners block a Right turn in the cube shape (six of them: all but the Right corner and the one opposite it), and that a half twist either way clears them |
 | `clip_state_check.py` | Does a clip show what `model.py` says? (Not a comparison with the real puzzle: that is `photo_match.py`.) Works out every piece's place from its matrix at the rests of a clip and compares all 78 coloured surfaces with `model.py`; tests itself with slips |
 | `app_examples.py` | The guide's examples as cubes of the app, for the links under the pictures (#220): the cube, its id, the pages that the app shows for it; `--json`: the lines for `cubes.json` |
+| `app_swap.py` | How the cube of the example with two swapped leaves was found |
 | `app_links.cjs` | Opens every link from the guide into the app on a phone, and says which page opens; also with ready cubes that the app doesn't have yet |
 | `app_state_check.py` | The app's live cube against `model.py` with `clip_state_check.py`: mixed cubes tapped very fast, then all undone, every rest compared |
 | `clip_look.sh` | A finished clip at a glance: size, jumps, 24 frames on one sheet, one in full size |
