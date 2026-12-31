@@ -15,8 +15,9 @@ import sys
 import numpy as np
 
 import intro as I  # noqa: E402  (it sets the paths)
-from intro import AXIS, CAM, FPS, G, LETTERS, M, NEAR, P, SECONDS, START, WIDE, corner, play, smooth  # noqa: E402
+from intro import AXIS, FPS, G, LETTERS, M, NEAR, P, SECONDS, START, WIDE, corner, play, smooth  # noqa: E402
 import real3d_guide as GUIDE  # noqa: E402
+from model import ELEVATOR  # noqa: E402
 
 GREY = (158, 156, 150)
 OPEN_REST, REST, LAST = 0.6, 0.6, 1.6     # seconds that it stands still: after the corners' half twist, after a move, at the end
@@ -24,7 +25,7 @@ ALL = (0.1, 5.6, *G.FRONT)                # the view with all three hidden faces
 CLIPS = {                                  # before: moves that lead to the first picture, from the solved puzzle. own: the piece with the
     "corner": dict(moves="R", view=NEAR),                      # pink outline. cube: how it ends
     "stars": dict(moves="R' L R L' y2 R' L R L' y2", view=WIDE, own=("star", (0, 0, -1)), goal=("star", (0, 1, 0)), cube=True, ends=ALL),
-    "elevator": dict(before="B l B'", moves="B l' B'", view=WIDE, own=("leaf", (1, -1, 1), (1, 0, 0)), goal="B l' B'", cube=True),
+    "elevator": dict(before="B' r' B", moves=ELEVATOR, view=I.HIGH, own=("leaf", (-1, -1, 1), (-1, 0, 0)), cube=True, eye=(G.VIEW3["yaw"], G.VIEW3["pitch"])),
 }
 
 
@@ -32,8 +33,15 @@ def keep(clip):
     """The pieces in colour where the others are grey; None: all."""
     if clip == "corner":
         return None
-    out = {q for q in P.OUTLINES if q[0] == "star"} | {CLIPS[clip]["own"]}
-    return out if clip == "stars" else out | {("corner", corner(c)) for c in ("ULF", "DRF", "URB")}
+    kinds = ("star",) if clip == "stars" else ("star", "corner")      # figures.DONE
+    return {q for q in P.OUTLINES if q[0] in kinds} | {CLIPS[clip]["own"]}
+
+
+def look_from(clip):
+    """The point of view of this clip, for all that intro.py lays on the pictures. The elevator: as Step 3 of the guide."""
+    I.EYE = CLIPS[clip].get("eye", P.VIEW)
+    I.CAM = I.camera("F", "U", *I.EYE)
+    I.MIDDLE = {f: np.array([np.cos(np.radians(way)), np.sin(np.radians(way))]) @ I.CAM[:2] for f, (way, _, _) in G.PLACE.items()}
 
 
 def after(pose, letters):
@@ -115,9 +123,9 @@ def story(clip):
         if own:
             q = there(pose, goal)
             if clip == "elevator":                           # the place rides in the gap of its star: the leaf that sits in it now
-                q = there(pose, after(half, "B" if m == "l'" else "")[own] @ P.MIDDLE[own])
+                q = there(pose, after(half, "B'" if m == "r" else "")[own] @ P.MIDDLE[own])
             if q != own and (clip != "elevator" or number < 3):
-                mark += (("cyan", q, q not in go or m == "B" or m == "y2"),)
+                mark += (("cyan", q, q not in go or m == "B'" or m == "y2"),)
         cues[f"{number}"] = len(line)
         letter = (now[0], m, floats, None, mark)
         fade(now, letter, 0.3)
@@ -168,10 +176,10 @@ def check(clip):
         for spot, (q, i) in now.items():
             p, j = places[spot]
             assert state[home(p, j)] == START[home(q, i)], (clip, done)
-    if clip == "elevator":                                   # the last picture is the solved cube, the leaf began at the Left corner
+    if clip == "elevator":                                   # the last picture is the solved cube, the leaf began at the Right corner
         assert play(done) == START and all(np.allclose(pose[q], a, atol=1e-6) for q, a in P.matrices(60).items())
         own = c["own"]
-        assert M.cap(after(P.matrices(60), c["before"])[own], own) == corner("ULF") and M.cap(pose[own], own) == corner("DRF")
+        assert M.cap(after(P.matrices(60), c["before"])[own], own) == corner("URF") and M.cap(pose[own], own) == corner("DLF")
     if clip == "stars":
         stars = {f: next(q for q in pose if q[0] == "star" and np.allclose(pose[q] @ q[1], AXIS[f])) for f in "UDFBLR"}
         assert {f: next(k for k in AXIS if AXIS[k] == q[1]) for f, q in stars.items()} == {"U": "B", "F": "U", "B": "F", "L": "L", "R": "R", "D": "D"}
@@ -232,7 +240,7 @@ class Joiner(I.Joiner):
         im = super().look((name, m, floats, move), view)
         if any(what == "badges" for what, *_ in marks):      # which corner is which
             d, r = ImageDraw.Draw(im), 0.2 * self.h / view[1]
-            for c, text in (("ULF", "l"), ("URB", "B"), ("DRF", "d")):
+            for c, text in G.STEP3:
                 x, y = self.xy(0.98 * np.array(corner(c)), view)
                 d.ellipse((x - r, y - r, x + r, y + r), fill="white", outline=G.MARK, width=max(2, round(r / 8)))
                 d.text((x, y), text, fill=(22, 22, 20), font=ImageFont.truetype(I.MONO, round(r * 1.35)), anchor="mm")
@@ -261,11 +269,11 @@ def draw(clip, folder, height, samples, part=(1, 1), stills=False):
             go = I.movers(pics[key[0] + "-000"][0], m) if m else pose
             if m:
                 c, way, wide = G.arrow_of(m)
-                A.put((0, 1.3, 0) if c == "y" else corner(c), way, A.TWIST if wide == "twist" else A.WHOLE if c == "y" else A.TURN, CAM[2], G.INK)
+                A.put((0, 1.3, 0) if c == "y" else corner(c), way, A.TWIST if wide == "twist" else A.WHOLE if c == "y" else A.TURN, I.CAM[2], G.INK)
             P.paint(START, grey if plain else (), [q for q in pose if q not in go] if clip == "corner" else ())
             last = key
         M.show(pose)
-        view = dict(yaw=P.VIEW[0], pitch=P.VIEW[1], px=px, scale=I.ROOM)
+        view = dict(yaw=I.EYE[0], pitch=I.EYE[1], px=px, scale=I.ROOM)
         P.render(path + ".png", samples=samples, gpu=gpu, **view)
         GUIDE.numbers(path + ".id.png", **view)
         print(f"{name}, {i + 1} of {len(names)}", flush=True)
@@ -292,6 +300,7 @@ if __name__ == "__main__":
               ", ".join(f"{k} {f / FPS:.1f}" for k, f in cues.items()), flush=True)
     if args:
         clip, what, folder, height = args[0], args[1], args[2], int(args[3])
+        look_from(clip)
         I.story, I.still_frames = (lambda: story(clip)[:2]), still_frames      # sheet() and join() of intro.py, with this clip
         I.Joiner, base = (lambda folder, height: Joiner(clip, folder, height)), I.Joiner
         if what == "draw":

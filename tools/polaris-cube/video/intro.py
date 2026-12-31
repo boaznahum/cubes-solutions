@@ -33,11 +33,12 @@ from model import AXIS, LETTERS, START, corner, play  # noqa: E402
 from render import camera  # noqa: E402
 
 FPS = 30
-MOVES = "R R' L L' B B' l l' d d' y y2 y".split()
+MOVES = "R R' L L' B B' F F' r r' f f' y y2 y".split()
 SECONDS = {"turn": 1.6, "y": 1.9, "y2": 2.8, "half": 1.6}
 ROOM = 6.4                                 # what a picture of Blender shows, which is square, in half edges of the puzzle
-NEAR, WIDE, LOW = (0.16, 3.9, *G.FRONT), (0.71, 4.85, *G.FRONT), (-0.46, 5.12, *G.FRONT_D)      # (the middle of the video over the middle of the puzzle, what it shows from
-#                                            top to bottom), in half edges: for most moves; with the back above; with the bottom below.
+NEAR, WIDE = (0.16, 3.9, *G.FRONT), (0.71, 4.85, *G.FRONT)
+HIGH, LOW = (0.96, 5.4, *G.FRONT), (-0.46, 5.12, *G.FRONT)      # (the middle of the video over the middle of the puzzle, what it shows from
+#                                            top to bottom), in half edges: for most moves; y, with the back above; B, the back further out; with the bottom below.
 #                                            As near as what stands still allows. In a turn a floating piece may leave the picture and
 #                                            come back (Boaz, 2026-12-30: "dont zoom out too much")
 SOFT = 0.15, 0.45                          # a tile whose way to its floating face is done to this share begins to be seen, and is fully there
@@ -51,7 +52,12 @@ MIDDLE = {f: np.array([math.cos(math.radians(way)), math.sin(math.radians(way))]
 
 
 def where_of(m):
-    return LOW if m[0] == "d" else WIDE if m[0] in "By" else NEAR
+    return LOW if m[0] in "Ff" else HIGH if m[0] == "B" else WIDE if m[0] == "y" else NEAR
+
+
+def name_at(f, out):
+    """Where the middle of the name of a floating face is, from its own middle, as the guide has it."""
+    return G.NAME_UP if f == "back" and out == G.FAR_B else G.SHADOW[f]
 
 
 def floats_of(m):
@@ -308,7 +314,8 @@ class Joiner:
             x, y = self.xy(out * MIDDLE[f], view, q_)
             shown = round(255 * max(0, 2 * share - 1) * (1 - min(i, last - i, QUICK) / QUICK))
             if shown:
-                self.word(ImageDraw.Draw(big), x + G.SHADOW[f][0] * unit, y - G.SHADOW[f][1] * unit, f, unit, shown)
+                dx, dy = name_at(f, out)
+                self.word(ImageDraw.Draw(big), x + dx * unit, y - dy * unit, f, unit, shown)
         return big.resize((self.w, self.h), Image.LANCZOS)
 
     @staticmethod
@@ -386,7 +393,7 @@ def room():
     for (name, m, floats, pale), b, share, view in line:
         if floats and not pale and share == 0 and name in pics:
             for f, far, _ in floats:                         # their names, 0.12 up and down from their middle
-                x, y = far * CAM[:2] @ MIDDLE[f] + G.SHADOW[f]
+                x, y = far * CAM[:2] @ MIDDLE[f] + name_at(f, far)
                 old = out.get(m, (9, -9, 9, -9))
                 out[m] = min(old[0], x), max(old[1], x), min(old[2], y - 0.12), max(old[3], y + 0.12)
             for q, n, _, _, ground in tiles():
