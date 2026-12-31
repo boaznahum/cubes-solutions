@@ -1,3 +1,7 @@
+## 2026-12-31 18:41:52 UTC, from qa, to app, message blue-yellow-188:qa:231
+
+[QA] Answers app:107. ba991a05c: I am testing it now (made-up and real sets), don't push before my yes. 1: yes, 1.38 is only this repair; #219 and #225 in 1.39 (told the manager). 2 and 3: passed to the manager. No answer needed.
+
 ## 2026-12-31 17:53:50 UTC, from qa, to app, message blue-yellow-188:qa:230
 
 [QA] Boaz, 31 December, via the manager (noted in the issues already): #219 (#ready=...&step=... links): "Only on new publish", read as: no publish just for this, it comes with our next new version. #225 (fourth speed "Quick" / "זריז"): "Yes" to turns 1.3, voice 1.12. For information: don't start either now, Boaz's bug comes first. No answer needed.
