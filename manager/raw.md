@@ -5,3 +5,7 @@ last: 1798739349
 ## new 2026-12-31 17:53 UTC, from infra
     CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube infra]** (31 December, 19:53) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
+
+## new 2026-12-31 18:08 UTC, from bandaged-3x3-tiles-qa
+    CLEAR REQUEST: bandaged-3x3-tiles-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Bandaged 3x3 QA]** (31 December, 20:08) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
