@@ -114,7 +114,7 @@ def name(s, folder):
     return os.path.join(folder, hashlib.sha256(s.encode()).hexdigest()[:16] + ".wav")
 
 
-def make(clip, silent, out, folder=None):
+def make(clip, silent, out, folder=None, crf=13):
     sys.path.insert(0, os.path.join(HERE, "..", "..", "bandaged-5x5", "video"))
     import voice
     assert not os.path.exists(out) and os.path.abspath(silent) != os.path.abspath(out), "nothing is overwritten"
@@ -131,7 +131,7 @@ def make(clip, silent, out, folder=None):
     size = w * h * 3 // 2
     read = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", silent, "-f", "rawvideo", "-pix_fmt", "yuv420p", "-"], stdout=subprocess.PIPE)
     write = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{w}x{h}", "-r", str(M.FPS), "-i", "-",
-                              "-i", wav, "-c:v", "libx264", "-crf", "13", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+                              "-i", wav, "-c:v", "libx264", "-crf", str(crf), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
                               "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     at, data = -1, b""
     for g in order:
