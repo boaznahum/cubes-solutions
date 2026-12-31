@@ -282,6 +282,7 @@ LAYER = {                                               # in the letters of that
     "front": "U F R U F' U2 R'",
     "top": "R U R' F2 L F L' U' F",
     "swap": "U L F2 R' F L' F2 R F' U'",
+    "turned": "R U F R U' R2 F'",                       # the loop, with the cube held as in step 1 (white on top): it also moves the corner that the loop leaves (Boaz, 31 December)
 }
 LAYER_ORDER = (YGR, WBR, YBR, WGR)                      # the bottom layer in the order of the page; then WGO, YGO, YBO on top
 # (what it does, the sequence, the places it goes round: the pair at each goes to the next; a list: several rounds at once)
@@ -291,6 +292,7 @@ CHECKS = [
     ("Layer method: home in front", from_hand(LAYER["front"]), (WGR, WBR, YBR, YGO, YBO)),
     ("Layer method: the top circle", from_hand(LAYER["top"]), (WGO, YBO, YGO)),
     ("Layer method: the last one of the bottom layer", from_hand(LAYER["swap"]), [(WGR, YGO), (WGO, YBO)]),
+    ("Layer method: the loop with white on top", from_hand(LAYER["turned"]), (WBR, YGO, WGO, WGR, YBR)),
     ("Step 2: the circle of the white-green pairs", CIRCLES["white-green"], (YGR, WGO, WGR)),
     ("Step 2: the same backwards", CIRCLES["white-green back"], (YGR, WGR, WGO)),
     ("Step 3: the circle of the yellow pairs", CIRCLES["yellow"], (YBR, YGO, YBO)),
@@ -624,7 +626,8 @@ def layer_way(lies):
             lies[b] = goes[n].get(lies[b], lies[b])
     if lies[YGR] != YGR:
         if lies[YGR] == WBR:                            # the loop doesn't reach this place
-            do("back")
+            do("turned")
+            do("turned")
         while lies[YGR] != WGO:
             do("loop")
         do("back")

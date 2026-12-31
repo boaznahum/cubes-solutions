@@ -45,10 +45,12 @@ Boaz tried our own steps 2 to 4 on his cube ("four very long algorithms to do a 
 
 | | To remember | Turns on average, most |
 |---|---|---|
-| Layer method | loop 7, home at the back 7 (ours; theirs has 13), home in front 7 (the loop with the next letters), top circle 9, last of the bottom layer 10 | 74.8, 144 |
+| Layer method | loop 7, home at the back 7 (ours; theirs has 13), home in front 7 (the loop with the next letters), top circle 9, last of the bottom layer 10 | 72.8, 144 |
 | Ours before (below) | the six, the ending, which circle from where | 95.9, 178 |
 
 `tools/bandaged-3x3-tiles/other_holds.py` finds the hold of another page's sequences, `layer_method.py` plays the method.
+
+**A corner that is not in the loop** (Boaz, 31 December: "probably turn the cube"): the loop never moves bottom front right and bottom back left. With the whole cube turned round the single corner the same loop runs through other corners (`loop_turned.py`): held with white on top it takes the corner from bottom front right to top front left in two rounds. Only bottom back left, opposite the single corner, is in the loop of no hold.
 
 ## The method before it (#243, our own; steps 2 to 4 are no longer on the page, the app and the video may still have them)
 

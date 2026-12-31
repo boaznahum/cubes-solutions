@@ -62,6 +62,16 @@ for name, inside in re.findall(r'<figure data-seq="([^"]+)">(.*?)</figure>', HTM
     way = re.search(rf"from {WORDS} to {WORDS}", inside) or re.search(rf"From {WORDS} to (?:its home, )?{WORDS}:", inside)
     if way:
         pictured(inside, moves(inside)[0], way[1], way[2])
+# the corner that is not in the loop: the cube is held as in step 1, where the letters are the model's
+WHITE = {"top": "white", "front": "blue", "right": "orange", "left": "red", "bottom": "yellow", "back": "green"}
+AT_WHITE = lambda words: next(p for p in M.PAIRS if set(p.split("-")) == {WHITE[w] for w in words.split()})
+assert "turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1" in HTML
+TURNED = []
+for inside in re.findall(r'<figure data-white="\d">(.*?)</figure>', HTML, re.S):
+    way = re.search(rf"from {WORDS} to {WORDS}", inside)
+    TURNED.append((moves(inside)[0], AT_WHITE(way[1]), AT_WHITE(way[2])))
+    pictured(inside, moves(inside)[0], way[1], way[2])
+assert len(TURNED) == 2
 TIMES = {"Nothing. Go on below.": 0, "once": 1, "twice": 2, "3 times": 3, "4 times": 4}
 TABLE = {part: {AT(n): TIMES[do.split(", ")[-1]] for n, do in re.findall(r"<strong>([\w ]+)</strong></td><td>([^<]*)</td>", rows)} for part, rows in re.findall(r'<table class="tight" data-part="([\d.]+)">(.*?)</table>', HTML, re.S)}
 PARTS_2 = re.findall(r'<h3 id="part-\d">Step (2\.\d): the ([\w-]+) corner</h3>', HTML)
@@ -163,8 +173,11 @@ def beginner(lies):
         if lies[pair] != pair:
             if lies[pair] not in TABLE[part]:
                 assert part == "2.1" and LIES[lies[pair]] == "bottom front right"
-                do(SEQ["2.1 stuck"])
-                do(SEQ["2.1 loop"], 3)
+                for seq, at, to in TURNED:
+                    assert lies[pair] == at
+                    do(seq)
+                    assert lies[pair] == to
+                assert LIES[lies[pair]] == "top front left"
             else:
                 do(SEQ[part + " loop"], TABLE[part][lies[pair]])
             if part + " home" in SEQ:
@@ -204,4 +217,6 @@ assert play({b: b for b in M.PAIRS}, LOOP) == {**{b: b for b in M.PAIRS}, **dict
 assert "4 loops do the same as 1 loop backwards" in HTML and M.run(turned(re.search(r"loop backwards, <code>([^<]*)</code>", HTML)[1])) == M.run(" ".join([LOOP] * 4))
 nxt = dict(re.findall(r"(\w) → (\w)(?=[,.])", re.search(r"each letter is the next one: (.*?)</p>", HTML)[1]))
 assert turned(" ".join(nxt[m[0]] + m[1:] for m in M.to_hand(LOOP).split())) == SEQ["2.2 home"]
+up, front = re.search(r"turn the whole cube, <strong>(\w+) on top, (\w+) in front</strong>, do the loop once", HTML).groups()
+assert {up, front} | {"white"} == {"blue", "orange", "white"} and " ".join({"U": FACE[up], "F": FACE[front], "R": "U"}[m[0]] + m[1:] for m in M.to_hand(LOOP).split()) == SEQ["2.2 home"]
 print("ok  what the loop does, 4 loops = 1 backwards, the way home in front is the loop with the next letters")

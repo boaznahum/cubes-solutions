@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231q"
+V = "1231r"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -63,7 +63,7 @@ def new_turns():
 def turn_by_turn():
     follow = {"loop": M.WGR, "back": M.YGR, "front": M.WBR, "top": M.WGO, "swap": M.WGR}
     out = []
-    for n, seq in L.items():
+    for n, seq in ((n, s) for n, s in L.items() if n in NAMED):
         out.append(f'<h3 id="t-{n}">{big(NAMED[n])}: {code(seq)}</h3>')
         k = 6 if len(seq.split()) > 8 else 9
         out.append(fig(f"t-{n}-a", f"The cube before each turn; the arrow is the turn to do now. Outlined: {corner(follow[n])}, so that you can follow it.") + "\n  " + BACK)
@@ -219,7 +219,7 @@ def page():
     <li>for step 2: <strong>the loop</strong>, {code(L["loop"])}, and three short ways home;</li>
     <li>for step 3: one circle, done once or twice.</li>
   </ul>
-  <p>A whole solve takes about 80 turns. The <a href="#advanced">advanced way</a> replaces steps 2 and 3 and needs about 40 turns instead of 75, but it has 19 sequences.</p>
+  <p>A whole solve takes about 80 turns. The <a href="#advanced">advanced way</a> replaces steps 2 and 3 and needs about 40 turns instead of 73, but it has 19 sequences.</p>
   {BACK}
 
   <h2 id="shape">{STEP[0]}</h2>
@@ -315,9 +315,12 @@ def page():
   <h3 id="the-loop">The loop</h3>
   <p><strong>The loop</strong> is one short sequence that you do again and again:</p>
   <p>{do("loop")}</p>
-  <p>Each time it sends five corners on by one place: <strong>{" → ".join(at_(x) for x, _ in F.way_of("loop"))} → {at_(M.WGR)}</strong>. It never moves the corners {at_(M.YGR)} and {at_(M.WBR)}. All other tiles come back to where they were.</p>
-  {fig("loop", "One loop: each arrow shows where a corner goes.")}
+  <p>Each time it sends five corners on by one place: <strong>{" → ".join(at_(x) for x, _ in F.way_of("loop"))} → {at_(M.WGR)}</strong>. All other tiles come back to where they were.</p>
+  {fig("loop", "One loop: each arrow shows where a corner goes. Only two corners are not in the loop: the grey ones, bottom front right and bottom back left.")}
   <p>So you can bring a corner to any of these five places: do the loop, look where the corner is, and do the loop again.</p>
+  {BACK}
+  <p><strong>Your corner is not in the loop? Turn the whole cube</strong>, with the single corner still on top, in front, on the right. Then the same loop runs through other corners, and yours is in it. Afterwards turn the cube back.</p>
+  <p>Only one corner is never in the loop, however you turn the cube: the one opposite the single corner, bottom back left.</p>
   <p><strong>Shorter:</strong> 4 loops do the same as 1 loop backwards, {code("U F2 R F' U' R' F'")}.</p>
   {BACK}
 
@@ -343,17 +346,23 @@ def page():
   {BACK}
   <p><strong>First bring it to top front left.</strong></p>
   {times("2.1", "loop", [], M.WGO)}
-  <p>Is it <strong>bottom front right</strong>? The loop doesn't move it: see <a href="#stuck">below</a>.</p>
+  <p>Is it <strong>bottom front right</strong>? Then it is not in the loop: <a href="#stuck">turn the cube</a> first.</p>
   {BACK}
   {fig("p1-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.1 loop"')}
   {BACK}
   {fig("p1-loop-2", f"<strong>The loop once more:</strong> {do('loop')}. The same corner goes from bottom front left to top front left. That is where you want it: now bring it home.", ' data-seq="2.1 loop again"')}
   {BACK}
-  <p><strong>Is it top front left? Bring it home:</strong></p>
+  <p id="home-1"><strong>Is it top front left? Bring it home:</strong></p>
   {fig("p1-home", f"<strong>From top front left to its home, bottom back left:</strong> {do('back')}. Go to <a href='#part-2'>step 2.2</a>.", ' data-seq="2.1 home"')}
   {BACK}
-  <p id="stuck"><strong>Is it bottom front right?</strong> Do the same moves first. Then it is top back right, and you go on with 3 loops:</p>
-  {fig("p1-stuck", f"<strong>From bottom front right to top back right:</strong> {code(L['back'])}. Now do the loop 3 times.", ' data-seq="2.1 stuck"')}
+  <p id="stuck"><strong>Is it bottom front right?</strong> It is not in the loop, so turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
+  {fig("p1-turn", f"The same corner, before and after you turn the whole cube. Now it is {F.AT_WHITE[b]}, in the loop.")}
+  {BACK}
+  {fig("p1-turned-1", f"<strong>The loop:</strong> {code(L['loop'])}. The corner goes from {F.AT_WHITE[b]} to {F.AT_WHITE[M.YGO]}.", ' data-white="1"')}
+  {BACK}
+  {fig("p1-turned-2", f"<strong>The loop once more:</strong> {code(L['loop'])}. The corner goes from {F.AT_WHITE[M.YGO]} to {F.AT_WHITE[M.WGO]}.", ' data-white="2"')}
+  {BACK}
+  {fig("p1-turn-back", "Turn the whole cube back: orange on top, white in front. The corner is top front left: <a href='#home-1'>bring it home</a>.")}
   {BACK}
 
   <h3 id="part-2">Step 2.2: the {b} corner</h3>
@@ -366,7 +375,7 @@ def page():
   {BACK}
   <p><strong>Is it bottom front left? Bring it home:</strong></p>
   {fig("p2-home", f"<strong>From bottom front left to its home, bottom front right:</strong> {do('front')}. Go to <a href='#part-3'>step 2.3</a>.", ' data-seq="2.2 home"')}
-  <p>Easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F.</p>
+  <p>Easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F. Or turn the whole cube, <strong>blue on top, orange in front</strong>, do the loop once, and turn it back.</p>
   {BACK}
 
   <h3 id="part-3">Step 2.3: the {c} corner</h3>
@@ -413,7 +422,7 @@ def page():
   {turn_by_turn()}
 
   <h2 id="advanced">The advanced way</h2>
-  <p>By <a href="{JAAP}">Jaap Scherphuis</a>. It replaces steps 2 and 3: <strong>one corner after the other goes straight home</strong>, each with a sequence of its own. That is 19 sequences, but only about 40 turns in place of 75, and never more than 59.</p>
+  <p>By <a href="{JAAP}">Jaap Scherphuis</a>. It replaces steps 2 and 3: <strong>one corner after the other goes straight home</strong>, each with a sequence of its own. That is 19 sequences, but only about 40 turns in place of 73, and never more than 59.</p>
   <p>It begins with the right shape: do <a href="#shape">step 1</a> first. The <a href="#new-hold">hold</a> with orange on top is the same as in steps 2 and 3. His page holds the cube another way, so there the same sequences have other letters. It also has a second solution, which is easier to remember, and another way to the shape.</p>
   {BACK}
   {advanced()}

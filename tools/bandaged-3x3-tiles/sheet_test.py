@@ -31,7 +31,7 @@ def read(name):
     steps = []
     for p, to, name_, goal, rest in re.findall(r"<p><strong>(\w{3}) to ([a-z ]+)\.</strong> (Loop|Top circle) until it is <b>([a-z ]+)</b>: (.*?)</p>", t):
         then = re.search(r"Then <code>(.*?)</code>", rest)
-        steps.append((p, to, round_[name_], to if goal == "home" else goal, table(rest), then and then[1], re.findall(r"Is it <b>([a-z ]+)</b>: these moves first", rest)))
+        steps.append((p, to, round_[name_], to if goal == "home" else goal, table(rest), then and then[1], re.findall(r"Is it <b>([a-z ]+)</b>: first hold white on top, blue in front, Loop 2×, hold orange on top again; then it is top front left", rest)))
     last = round_["Top circle"], table(re.search(r"<h2>Step 3:.*?</section>", t, re.S)[0])
     adv = [(p, to, {at: s for at, s in re.findall(r"<li><b>([a-z ]+)</b> <code>(.*?)</code>", ul)}) for p, to, ul in re.findall(r"\w+: (\w{3}) to ([a-z ]+)\.</strong>.*?<ul>(.*?)</ul>", t, re.S)]
     assert len(steps) == 4 and len(last[1]) == 2 and len(adv) == 5, name
@@ -52,7 +52,9 @@ def solve_all(name):
             if at(st, p) == to:
                 continue
             if at(st, p) in first:
-                st, n = play(then, st), n + len(then.split())
+                for _ in range(2):                          # held with white on top the letters are the model's
+                    st, n = M.run(seq, st), n + len(seq.split())
+                assert at(st, p) == "top front left"
             for _ in range(table.get(at(st, p), 0)):
                 st, n = play(seq, st), n + len(seq.split())
             assert at(st, p) == goal

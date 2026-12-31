@@ -127,7 +127,7 @@ def sheet(bw):
 
     <section class="cheat-card">
       <h2>Step 2: the bottom layer</h2>
-      <p>{home(a)} Loop until it is <b>top front left</b>: {times("loop", M.WGO)}. Then {code(L["back"])}. Is it <b>bottom front right</b>: these moves first, then it is top back right.</p>
+      <p>{home(a)} Loop until it is <b>top front left</b>: {times("loop", M.WGO)}. Then {code(L["back"])}. Is it <b>bottom front right</b>: first hold white on top, blue in front, Loop 2×, hold orange on top again; then it is top front left.</p>
       <p>{home(b)} Loop until it is <b>bottom front left</b>: {times("loop", M.WGR)}. Then {code(L["front"])}.</p>
       <p>{home(c)} Loop until it is <b>home</b>: {times("loop", M.YBR)}.</p>
       <p>{home(d)} Top circle until it is <b>top back left</b>: {times("top", M.YGO)}. Then {code(L["swap"])}.</p>

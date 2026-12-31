@@ -40,6 +40,8 @@ NUMBER = {b: k + 1 for k, b in enumerate((*M.LAYER_ORDER, WGO, YGO, YBO))}    # 
 # Where a corner lies, in the hold of steps 2 and 3. No numbers (Boaz, 31 December: "Why need to remember places every piece has its color code").
 AT = {YGR: "bottom back left", WBR: "bottom front right", YBR: "bottom back right", WGR: "bottom front left", WGO: "top front left", YGO: "top back left", YBO: "top back right"}
 
+AT_WHITE = {b: " ".join(w for w, c in (("top", "white"), ("bottom", "yellow"), ("front", "blue"), ("back", "green"), ("left", "red"), ("right", "orange")) if c in b.split("-")) for b in AT}      # the same, held with white on top
+
 add = lambda a, b, k=1: tuple(x + k * y for x, y in zip(a, b))
 cross = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 flat = lambda v, s: ((v[0] - v[2]) * C30 * s, ((v[0] + v[2]) * .5 - v[1]) * s)
@@ -462,9 +464,24 @@ def way_of(name):
 
 def fig_rounds():
     """What the loop and the top circle do, each in one picture."""
-    for nm, say in (("loop", "The loop: arrows from bottom front left to top front left, to bottom back right, to top back right, to top back left, and back to bottom front left"), ("top", "The top circle: arrows from top front left to top back right, to top back left, and back to top front left")):
+    for nm, say in (("loop", "The loop: arrows from bottom front left to top front left, to bottom back right, to top back right, to top back left, and back to bottom front left. Bottom front right and bottom back left stay grey: they are not in it"), ("top", "The top circle: arrows from top front left to top back right, to top back left, and back to top front left")):
         ps = [x for x, _ in way_of(nm)]
-        strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=(), hold="orange")], 1)
+        strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=EVERY if nm == "loop" and not BW else (), hold="orange")], 1)
+
+
+def fig_turn_the_cube(pair):
+    """The corner lies where the loop doesn't come: the whole cube back to white on top, the loop twice, orange on top again."""
+    st = [lying({pair: WBR})]
+    for _ in range(2):
+        st.append(M.run(M.LAYER["loop"], st[-1]))       # held with white on top, its letters are the model's own
+    at = [where(x, pair) for x in st]
+    k = dict(show=FRAME + [pair], pink=[pair], shadows=LEFT_BACK)
+    now, white = dict(hold="orange", sub="orange on top"), dict(sub="white on top")
+    strip("p1-turn", f"The same cube twice: orange on top, the {pair} corner {AT[at[0]]}; then the whole cube turned to white on top, the same corner {AT_WHITE[at[0]]}", [P(st[0], "Now", **now, **k), P(st[0], "Turn the cube", **white, **k)], 2)
+    for i in (1, 2):
+        strip(f"p1-turned-{i}", f"Before and after {M.LAYER['loop'].replace(chr(39), '&#39;')}: held with white on top, the {pair} corner goes from {AT_WHITE[at[i - 1]]} to {AT_WHITE[at[i]]}",
+              [P(st[i - 1], "Before", cyan=[at[i]], ways=[(at[i - 1], at[i])], **white, **k), P(st[i], "After", **white, **k)], go=M.LAYER["loop"])
+    strip("p1-turn-back", f"The same cube twice: white on top, the {pair} corner {AT_WHITE[at[2]]}; then the whole cube turned to orange on top, the same corner {AT[at[2]]}", [P(st[2], "Now", **white, **k), P(st[2], "Turn it back", **now, **k)], 2)
 
 
 def fig_layer():
@@ -480,7 +497,7 @@ def fig_layer():
     case("p1-loop", {a: YGO}, L["loop"], [a])
     case("p1-loop-2", {a: WGR}, L["loop"], [a])
     case("p1-home", {a: WGO}, L["back"], [a])
-    case("p1-stuck", {a: WBR}, L["back"], [a])
+    fig_turn_the_cube(a)
     case("p2-loop", {a: a, b: YGO}, L["loop"], [b], [a])
     case("p2-home", {a: a, b: WGR}, L["front"], [b], [a])
     case("p3-loop", {a: a, b: b, c: WGO}, L["loop"], [c], [a, b])
