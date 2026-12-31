@@ -150,10 +150,12 @@ const TESTS = {
   } },
   212: { says: 'the speed, also with the voice', test: async ({ page }) => {
     // One button, there with the voice and without it, and the recorded voice follows. All the rest: auto.cjs
-    const p = await page(); await ready(p, 5); const now = () => p.getAttribute('#speed', 'data-now'), l = [await p.locator('#speed').isVisible() && await now()]; for (let k = 0; k < 3; k++) { await p.click('#speed'); l.push(await now()); }
+    const p = await page(); await ready(p, 5); const now = () => p.getAttribute('#speed', 'data-now'), l = [await p.locator('#speed').isVisible() && await now()]; for (let k = 0; k < 4; k++) { await p.click('#speed'); l.push(await now()); }
     await p.evaluate(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.media = this; return play.call(this); }; }); await p.click('#speed'); await p.click('#pause'); await p.click('#pause'); await p.waitForFunction(() => window.media, null, { timeout: 30000 }); await p.waitForTimeout(300); const rate = await p.evaluate(() => window.media.playbackRate);
-    await p.click('#sound'); l.push(await now()); return [l.join() === 'normal,fast,slow,normal,fast' && rate === 1.25, `with the voice, tap by tap, then without it: ${l.join(', ')}; the voice at Fast: ${rate} times`];
+    await p.click('#sound'); l.push(await now()); return [l.join() === 'normal,quick,fast,slow,normal,quick' && rate === 1.12, `with the voice, tap by tap, then without it: ${l.join(', ')}; the voice at Quick: ${rate} times`];
   } },
+  219: { says: 'a link opens a ready cube at a step', test: async () => new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, '../../shared/test/link.cjs'), '2x2', ...(args.includes('live') ? ['live'] : [])], { encoding: 'utf8' }, (e, out) => r([!e, out.trim().replace(/\n/g, '; ')]))) },      // which page each link opens: link.mjs
+  225: { says: 'a fourth speed, between normal and fast', test: async ({ page }) => { const p = await page(), l = []; await ready(p, 5); for (let k = 0; k < 4; k++) { l.push(await p.getAttribute('#speed', 'data-now')); await p.click('#speed'); } return [l.join() === 'normal,quick,fast,slow' && !p.errors.length, `the button: ${l}`]; } },
   204: { says: '"My cubes": Back at the top', test: async ({ page }) => {
     // Twelve cubes with a name, so the list is longer than the screen; the smallest phone too, both languages, and the empty list
     const wrong = [];

@@ -66,10 +66,10 @@ elif __name__ == "__main__" and ARGS[:1] == ["later"]:                # to choos
 elif __name__ == "__main__":
     # a cube that is there stays as it is: step 1 is the 3x3 guide's, and since its rules changed (2026-12-25) the same seed gives another cube
     have = {c["from"]: c for c in json.load(open(os.path.join(HERE, "../cubes.json"), encoding="utf-8"))}
-    out = []
+    out, free = [], (f"c{k:02d}" for k in range(1, 100) if f"c{k:02d}" not in {c["id"] for c in have.values()})      # an id never changes (#219, test/link.mjs)
     for name, seed, i, done, needs in [(*p[:3], 1, p[3]) for p in PICKS] + LATER:
         key = f"{seed}:{i}" + ("" if done == 1 else f" after step {done}" if done else " as scrambled")
-        out.append({**(have.get(key) or {"name": name, "from": key, **cube(seed, i, done)}), "name": name, "needs": needs})
+        out.append({**(have.get(key) or {"id": next(free), "name": name, "from": key, **cube(seed, i, done)}), "name": name, "needs": needs})
     with open(os.path.join(HERE, "../cubes.json"), "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(json.dumps(c) for c in out) + "\n]\n")
     print(len(out), "cubes written")

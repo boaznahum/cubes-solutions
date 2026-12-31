@@ -14,6 +14,7 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `src/render.js`, `src/draw.js`, `src/arrows.js` | the realistic Skewb (WebGL), hidden faces, outlines, arrows |
 | `src/app.js`, `src/pace.js`, `src/lasting.js` | the page, with the voice of `apps/shared/voice.js` ; the times that are other than in `apps/shared/pace.js`; keeping on the private page |
 | `src/version.js` | the version, x.y: `python3 tools/app-version-check.py` |
+| `src/link.js` | a link into the app (#219): `#ready=c05&step=1.3&way=advanced` opens the ready Skewb c05 at Step 1, its third corner. An id in `cubes.json` never changes; `node test/link.mjs list` shows every address |
 | `cubes.json`, `src/bank.js`, `build/bank.mjs` | the ready Skewbs; together they use all 10 cases |
 | `build/preview.py` | a copy that stands alone, to try it as a private page |
 
