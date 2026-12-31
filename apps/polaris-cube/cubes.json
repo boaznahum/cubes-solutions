@@ -63,5 +63,47 @@
   "id": "p11",
   "name": "Only the leaves",
   "cube": "URF'_DLF'_ulb_URF_DLF_DRB'_URF'_ulb_DRF'_drb_DLB'_ulf_DRF_ULB_drb_urf'_DLF'_URF'_ULF'_drf_DRB'_ulf_URF_drb'_ulb'_DLB_drb'_dlb'_DRB'_DLB'_ULB'_ULF_ULF'_ULB_ULF_ULB'_URB'_URF_URB_URF'_ULB'_ULF_ULB_ULF'_DLF'_DLB_DLF_DLB'_URB'_ULB_URB_ULB'_DLB'_DRB_DLB_DRB'_dlb_ULF_urb'_ULF'_drf_URB_drf_URB'~RD~0"
+ },
+ {
+  "id": "p14",
+  "name": "Step 2, none in place, to the end",
+  "cube": "ULB_ULF'_ULB'_ULF_URF_URB'_URF'_URB_DLF_DLB'_DLF'_DLB_DRB_DRF'_DRB'_DRF_ULF_DLF'_ULF'_DLF_DRF_URF'_DRF'_URF_DLB_ULB'_DLB'_ULB_URB_DRB'_URB'_DRB~UF~0",
+  "example": true
+ },
+ {
+  "id": "p15",
+  "name": "Step 2, white opposite its home",
+  "cube": "URF_ULF'_URF'_ULF_DLF_DRF'_DLF'_DRF_URF_URB'_URF'_URB_ULB_ULF'_ULB'_ULF_URB_ULB'_URB'_ULB_ULF_URF'_ULF'_URF~UF~0",
+  "example": true
+ },
+ {
+  "id": "p16",
+  "name": "Step 3, both corners get ready, the elevator",
+  "cube": "ULB'_urf'_ULB_dlf'_urf'~UF~0",
+  "example": true
+ },
+ {
+  "id": "p17",
+  "name": "Step 3, the very end",
+  "cube": "ULB'_urf'_ULB_urf'_ULB'_urf'_ULB~UF~0",
+  "example": true
+ },
+ {
+  "id": "p18",
+  "name": "Step 3, the very end, the other way",
+  "cube": "ULB'_urf_ULB_urf_ULB'_urf_ULB~UF~0",
+  "example": true
+ },
+ {
+  "id": "p19",
+  "name": "Step 3, two leaves swapped",
+  "cube": "urf'_ULB'_urf'_ULB_dlf'_urf'_ULB'_urf'_ULB_dlf_urf'_ULB'_urf'_ULB~UF~0",
+  "example": true
+ },
+ {
+  "id": "p20",
+  "name": "The end, a corner closes wrong",
+  "cube": "ulf'~UF~0",
+  "example": true
  }
 ]

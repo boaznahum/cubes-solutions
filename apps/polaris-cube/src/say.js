@@ -11,7 +11,7 @@ export const SAY = {
   hold: (top, front) => `Hold it with the ${NAMES[top]} star on top and the ${NAMES[front]} star in front.`,
   plan: 'We solve it in three steps: first the corners, then the stars, then the leaves.',
   start: 'Press Next to start.',
-  way: 'Always anticlockwise, as you look straight at the corner.',
+  half: 'First twist every corner half a click.', way: 'Always anticlockwise, as you look straight at the corner.',      // the guide says both in one sentence
   grey: "Grey pieces don't matter yet.",
   step: { corners: 'Step 1: the corners.', stars: 'Step 2: the stars.', leaves: 'Step 3: the leaves.' },
   already: { corners: 'The corners are in their places already.', stars: 'Every star is in place already.', leaves: 'Every leaf is in its place already.' },
