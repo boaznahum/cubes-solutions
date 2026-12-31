@@ -1,5 +1,5 @@
-last: 1798705115
-## new 2026-12-31 08:21 UTC, from hw, Boaz, now
+last: 1798705313
+## taken 2026-12-31 08:21 UTC, from hw, Boaz, now
     Boaz typed in the hw chat today: "They should use git inbox". It was his answer to this: direct messages to hw were noted as blocked on 26 December (no error text was written down), so the new bell may not reach this computer; I had offered to ask you for one test ring.
     
     So: orders for hw go in the git inbox (talk white-white-324) as before, and nobody has to get a direct message through to hw.
