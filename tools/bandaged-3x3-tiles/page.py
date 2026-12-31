@@ -19,7 +19,7 @@ N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
 code = lambda s: f"<code>{s}</code>"
-place = lambda p: f"place {N[p]} ({p})"
+place = lambda p: f"place {N[p]}"                # only the number: a name in brackets reads as the pair that lies there (Boaz, 31 December)
 pair = lambda p: f"the {p} pair"
 big = lambda s: s[0].upper() + s[1:]
 CIRCLE = {"white-green": "the white-green circle", "yellow": "the yellow circle", "last": "the last circle"}
@@ -306,7 +306,7 @@ def page():
   {BACK}
 
   <h3 id="places">Seven places</h3>
-  <p>After step 1 the pattern is right. So there are only seven places for the seven pairs. <strong>A pair has colours, a place has a number.</strong> Behind the number stands the pair that belongs there: "place 2 (white-green-orange)" is the home of the white-green-orange pair, whichever pair lies there now.</p>
+  <p>After step 1 the pattern is right. So there are only seven places for the seven pairs. <strong>A pair has colours, a place has a number.</strong> The table says which pair belongs at each place on the solved cube. On your mixed cube another pair can lie there.</p>
   {fig("places", "The seven places, on the solved cube. Number 7 is at the back, below: you don't see it from the front.")}
   <table class="tight">
       <tr><th>Place</th><th>Home of the pair</th></tr>{six_t}
@@ -374,7 +374,7 @@ def page():
   <p><strong>Goal:</strong> it lies at {place(M.WGO)}. Does it lie there already? Go to <a href="#white-green-second">2</a>.</p>
   {fig("s2a-goal", "The goal of this part: the white-green-red pair lies at place 2.")}
   {BACK}
-  <p><strong>Find your case.</strong> Look where the white-green-red pair lies on your cube. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
+  <p><strong>Find your case.</strong> Look for the pair with these three colours: <strong>white, green and red</strong>. All three must be there. Look at the left, the back and the bottom too. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
   <p>Cyan is the place it goes to. After the moves look again where the pair is.</p>
   {first_rows("2a", M.WGO, M.YGR, [M.YGR, M.WGR, M.WBR, M.YBO, M.YBR, M.YGO])}
 
@@ -383,7 +383,7 @@ def page():
   {fig("s2b-goal", "The goal of this part: the white-green-orange pair lies at place 7, at the back.")}
   {BACK}
   <p>Does it lie there already? Go to <a href="#white-green-together">3</a>. </p>
-  <p><strong>Find your case.</strong> Look where the white-green-orange pair lies on your cube. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
+  <p><strong>Find your case.</strong> Look for the pair with these three colours: <strong>white, green and orange</strong>. All three must be there. Look at the left, the back and the bottom too. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
   {rows("2b", lambda at: GATE(M.YGR), [M.WBR, M.YBO, M.YBR, M.YGO])}
   {in_the_way("2", M.WGR, M.WGO)}
 
@@ -414,14 +414,14 @@ def page():
   <p><strong>Goal:</strong> it lies at {place(M.YBR)}. Does it lie there already? Go to <a href="#yellow-second">2</a>.</p>
   {fig("s3a-goal", "The goal of this part: the yellow-green-orange pair lies at place 4.")}
   {BACK}
-  <p><strong>Find your case.</strong> Look where the yellow-green-orange pair lies on your cube. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
+  <p><strong>Find your case.</strong> Look for the pair with these three colours: <strong>yellow, green and orange</strong>. All three must be there. Look at the left, the back and the bottom too. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
   {first_rows("3a", M.YBR, M.YBO, [M.YBO, M.YGO, M.WBR, M.YGR])}
 
   <h3 id="yellow-second">2. The yellow-blue-red pair goes to the gate</h3>
   <p><strong>Goal:</strong> it lies at the gate, {place(M.YBO)}. Does it lie there already? Go to <a href="#yellow-together">3</a>.</p>
   {fig("s3b-goal", "The goal of this part: the yellow-blue-red pair lies at place 5.")}
   {BACK}
-  <p><strong>Find your case.</strong> Look where the yellow-blue-red pair lies on your cube. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
+  <p><strong>Find your case.</strong> Look for the pair with these three colours: <strong>yellow, blue and red</strong>. All three must be there. Look at the left, the back and the bottom too. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
   {rows("3b", lambda at: GATE(M.YBO), [M.WBR, M.YGR])}
   {in_the_way("3", M.YGO, M.YBR)}
 

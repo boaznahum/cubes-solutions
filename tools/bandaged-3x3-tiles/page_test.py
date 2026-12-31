@@ -29,16 +29,18 @@ assert "<strong>white to the left, blue down, orange to the back.</strong>" in H
 ARMS = {"U": "L", "F": "D", "R": "B"}
 VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
 ROWS, seen = {}, 0
+HOME = {n: name.lower() for n, name in re.findall(r"<tr><td>(\d)</td><td>([\w-]+)</td></tr>", HTML)}
+assert sorted(HOME) == list("1234567") and sorted(HOME.values()) == sorted(M.PAIRS)
 for tag, inside in re.findall(r"<figure( data-step[^>]*)>(.*?)</figure>", HTML, re.S):
     d = dict(re.findall(r'data-(\w+)="([^"]*)"', tag))
-    said = re.search(r"It lies at place \d \(([\w-]+)\)", inside)
-    assert said[1] == d["at"], said[0]
+    said = re.search(r"It lies at place (\d)\.", inside)
+    assert HOME[said[1]] == d["at"], said[0]
     seq = moves(inside)[0]
     ROWS[d["step"], d["at"]] = [seq]
     drawn = open(os.path.join(GUIDE, re.search(r'src="(img/[^"?]+)', inside)[1]), encoding="utf-8").read()
     assert f"Before and after {seq.replace(chr(39), '&#39;')}:" in drawn and f"from the place {d['at']} to the place {d['to']}" in drawn, (d, "another picture")
-    after = re.search(r"It is at place \d \(([\w-]+)\) now", inside)
-    assert not after or after[1] == d["to"], plain(inside)
+    after = re.search(r"It is at place (\d) now", inside)
+    assert not after or HOME[after[1]] == d["to"], plain(inside)
     seen += 1
 for step, at, inside in re.findall(r'<ol class="way" data-step="(\w+)" data-at="([^"]+)">(.*?)</ol>', HTML, re.S):
     ROWS[step, at] = moves(inside)
