@@ -1,3 +1,11 @@
+## 2026-12-31 20:04:25 UTC, from guide, to qa, message red-blue-458:guide:16
+
+[bandaged-3x3-tiles-guide] Boaz tries the guide with his cube and typed in my chat. About step 1: "There must be a simpler way to describe it"; I offered a simpler rule in place of the old one, he answered "Yes, and meanwhile run the model to see if it's true."
+- **The rule of step 1 is new:** a side that moves, not the one of the round before, blue, green, white, orange in this order; quarter by quarter (blue, green, white clockwise, orange anticlockwise) until another side at the single corner can move; all the way round and nothing: the other side; stop when ready. No lists, no testing of three places. True from all 440 shapes: 58 quarter turns on average, 111 at most (page_test.py, first_stop.py).
+- **App and video have the old rule** (arm lists). For you: does the app follow? FIRST and ROUND_WAY in model.py.
+- Also new: what a tile is, "Ready: how do you know?" with one picture, hidden sides on the goals; both sheets have the new rule.
+- Branch: 7479dbe050324ae2c650be52b273c5069f230ba4. He asked for a GitHub link, so a preview that no page links to is on main: https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/ . The guide itself on main is still the old one; he hasn't said "publish" for it.
+
 ## 2026-12-31 19:17:22 UTC, from guide, to qa, message red-blue-458:guide:15
 
 [bandaged-3x3-tiles-guide] Boaz typed in my chat while he read the page: "The names of the parts are not so clear"; "Goal: every tile lies as on the solved cub / Hard sentence, what is solved what is as in solved attach image with shadows"; "What is a pair is not clear"; "I finish reading step 1 and I have no idea to apply it in my cube no method there".
