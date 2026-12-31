@@ -23,6 +23,16 @@ function learnt(faces, is) {
   }
   return { lamps, colours };
 }
+/** Do these two photos show the same face? Their squares and long tiles must agree, one of them turned, each photo in a light of its own. Two middles that look alike under a lamp are not enough (#255). */
+const SAME = 14, MOST = 8, BENDS = 2, TINT = 1.2;      // so near is the same colour (measured for 8 of 9 squares: the same face 9 at most, another one 22 at least); so many of the 9 squares; so many of the 12 lines may differ; no two lamps differ more than this in colour (else a red face would be an orange one)
+export function alike(a, b) {
+  const p = a.squares.map(linear), q = b.squares.map(linear), line = Object.fromEntries(b.joins.map(([x, y, bright]) => [`${Math.min(x, y)}-${Math.max(x, y)}`, bright > LONG]));
+  return WAY.some(w => {
+    const light = [0, 1, 2].map(j => Math.max(.01, middle(p.map((v, k) => [v[j] / Math.max(.004, q[w[k]][j]), 1]))));
+    if (Math.abs(Math.log(light[0] / light[1])) + Math.abs(Math.log(light[2] / light[1])) > TINT) return false;
+    return a.joins.filter(([x, y, bright]) => bright > LONG !== line[`${Math.min(w[x], w[y])}-${Math.max(w[x], w[y])}`]).length <= BENDS && p.filter((v, k) => far(labOf(under(v, light)), labOf(q[w[k]])) < SAME).length >= MOST;
+  });
+}
 const { centres, ownLights, shining } = colourReader({ n: 3, plain: PLAIN, middle: 3 });
 /** The photos may be bent only so little for a real cube (good photos, also with shine: 25 at most; a layer turned between them: 34 and more), and every other real cube must be so much further away: else the page says so. */
 export const BENT = 30, GAP = 15, FAR = 90;      // FAR: bent more than this, the photos can't be of one cube
@@ -46,7 +56,7 @@ export function reader(solved) {
       const now = shining(faces.map((f, i) => ({ squares: [...f.squares.map((s, k) => (k === M ? plain(colours[centre[i]].map((v, j) => v * lamps[i][j])) : s)), f.squares[M]] })), centre, lamps), mids = now.map(l => l.pop());
       look(centre, lamps, now, mids.reduce((t, d, i) => t + d[centre[i]] - Math.min(ODD, d[first(d)]), 0), ODD); if (best === was) break;
     }
-    if (c.twice.length && best.bent > BENT) return { error: 'twice', photos: c.twice.map(i => [c.own.findIndex((x, j) => j !== i && x === c.own[i]), i]) };
+    if (best.bent > BENT) { const photos = faces.flatMap((a, i) => faces.slice(0, i).flatMap((b, j) => (alike(b, a) ? [[j, i]] : []))); if (photos.length) return { error: 'twice', photos }; }
     return { ...found(best.given, best.list), sure: best.bent <= BENT && best.list.length === 1, bent: best.bent, seen: best.given };
   }
   /** The nearest cube of a search, with how each face was held, and the squares that looked like another colour (odd). */

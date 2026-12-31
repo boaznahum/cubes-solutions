@@ -10,9 +10,9 @@ from concurrent.futures import ThreadPoolExecutor
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT, NAME, LIVE = os.path.abspath(os.path.join(APP, "../..")), "bandaged-3x3-tiles", "live" in sys.argv[1:]
 SITE, NODE, PY = "https://boaznahum.github.io/cubes-solutions/", "node test/", "python3 test/"
-TESTS = {"four screens": NODE + "live.cjs" + ("" if LIVE else " here"), "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""), "an update of an open page": NODE + "update.cjs", "no sound yet": NODE + "one_voice.cjs" + (" live" if LIVE else ""),
+TESTS = {"four screens": NODE + "live.cjs" + ("" if LIVE else " here"), "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""), "an update of an open page": NODE + "update.cjs", "every text has room": NODE + "texts.cjs", "what is finished keeps its colours": NODE + "kept.mjs", "no sound yet": NODE + "one_voice.cjs" + (" live" if LIVE else ""),
          **{f"the whole app, {w}": NODE + f"pages.cjs '' {w}" for w in (320, 360, 375, 390, 667)},
-         "the cube and the solution, as in model.py": PY + "stress.py 300", "real photos": PY + "photos.py", "real photos, made hard": PY + "hard_photos.py 2", "made-up photos": NODE + "read_squares.mjs", **{f"photos that don't fit, {k}": NODE + f"wrong_photos.mjs {k}" for k in range(4)},
+         "the cube and the solution, as in model.py": PY + "stress.py 300", "real photos": PY + "photos.py", "real photos, made hard": PY + "hard_photos.py 2", "a face twice, or only alike": PY + "same_face.py", "made-up photos": NODE + "read_squares.mjs", **{f"photos that don't fit, {k}": NODE + f"wrong_photos.mjs {k}" for k in range(4)},
          "a square put right": NODE + "mend.mjs", "scrambles": NODE + "scramble.mjs", "no two cubes alike": NODE + "all_cubes.mjs",
          "the logo": f"node ../shared/test/logo.cjs {NAME}", "guide's model": f"python3 ../../guides/{NAME}/model.py", "version": "python3 ../../tools/app-version-check.py", "common page": "python3 ../../tools/app-page-check.py"}
 for _a in sys.argv[1:]:

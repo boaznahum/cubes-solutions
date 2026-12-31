@@ -77,6 +77,7 @@ const UI = {
   'front': 'קדימה',
   'right': 'ימין',
   'bottom': 'למטה',
+  'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'How to go': 'איך להמשיך',
   'A ready cube': 'קובייה מוכנה', 'Where you left it': 'מהמקום שבו עצרתם', Next: 'הלאה', Home: 'דף הבית', 'Play the rest': 'להריץ את השאר', 'Your cube now, from the front and right, the hidden faces next to it': 'הקובייה שלכם עכשיו, מלפנים ומימין, והפאות הנסתרות לידה',
   ...M,
 };

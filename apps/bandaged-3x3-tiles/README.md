@@ -2,7 +2,9 @@
 
 Under construction (#247 to #249). The common page for all apps: [`../HOW-TO-MAKE-AN-APP.md`](../HOW-TO-MAKE-AN-APP.md).
 
-- **Everything about the cube comes from the guide** when the page opens: `cube.json`, `look.json`, `words.json` in `guides/bandaged-3x3-tiles/`. The method is in `src/engine.js`, and `test/same_solution.py` compares it with `model.py`, turn by turn.
+- **Everything about the cube comes from the guide** when the page opens: `cube.json` and `look.json` in `guides/bandaged-3x3-tiles/`. The method is in `src/engine.js`: the three steps of the page since 0.4, and Jaap Scherphuis's way as Advanced; its tables are those of `model.py`, and `test/same_solution.py` compares them and plays all shapes and exchanges there. The sentences are in `src/guide.js`, in the page's words; `words.json` is not read any more.
+- **A letter is a place:** after step 1 the drawn cube is really turned (`y' x'`), so U is orange from then on, also in the engine.
+- **Beginner or Advanced** at any moment: the pages up to here stay, the rest comes from the other way (`pagesOf` in `src/app.js`). A cube kept by a version before 0.4 begins at its first page (`METHOD`).
 - **Reading photos:** not square by square. `src/real.js` knows all 1,108,800 cubes and finds the one nearest to the six photos. No two look alike (`test/all_cubes.mjs`), so there is no page "Which one is your cube?".
 - **Ready cubes:** `cubes.json`, one for each case of the method. `node build/bank.mjs` makes it again.
 
@@ -10,6 +12,7 @@ Under construction (#247 to #249). The common page for all apps: [`../HOW-TO-MAK
 |---|---|
 | `python3 test/qa.py` | all of these at once, and one test for each issue |
 | `test/same_as_guide.py`, `test/same_solution.py` | the cube, its blocked turns and the solution, against `model.py` |
+| `node test/texts.cjs` | every sentence on six screens, both languages: does it fit? 12 seconds |
 | `test/photos.py`, `test/read_squares.mjs`, `test/wrong_photos.mjs` (parts 0 to 3) | real photos, made-up ones, photos that don't fit |
 | `test/mend.mjs`, `test/scramble.mjs`, `test/all_cubes.mjs` | a square put right, scrambles, no two cubes alike |
 | `NODE_PATH=$(npm root -g) node test/pages.cjs [OUT] [WIDTH]` | the whole app in a browser, five sizes, both languages |

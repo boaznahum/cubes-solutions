@@ -7,7 +7,7 @@ import { PAINT, lookIs } from './render.js';
 import { scramble } from './scramble.js';
 import { byColours, turnTo, upTo } from './hand.js';
 import { engine } from './engine.js';
-import { marks, page as pageOf } from './guide.js';
+import { cornerName, dimmed, marks, page as pageOf, placeName, stepName } from './guide.js';
 import { GUIDE, solvedFrom } from './solved.js';
 import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
@@ -27,7 +27,7 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 // ---- the solved cube comes from the guide: with it the app knows every cube that there can be
 let known = null, byhand = null;
 const file = name => fetch(GUIDE + name, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-const start = Promise.all(['cube.json', 'look.json', 'words.json'].map(file)).then(([k, look, names]) => { lookIs(look); const solved = solvedFrom(k), read = reader(solved); known = { solved, names, E: engine(solved), ...read, ...byColours(solved, read) }; handPage(); })
+const start = Promise.all(['cube.json', 'look.json'].map(file)).then(([k, look]) => { lookIs(look); const solved = solvedFrom(k), read = reader(solved); known = { solved, E: engine(solved), ...read, ...byColours(solved, read) }; handPage(); })
   .catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 /** A cube as a short text: its 54 colours. They fit only one cube, so its long tiles needn't be in it. */
 const packed = cube => CELLS.map(id => cube.colours[id]).join(''), colours = t => Object.fromEntries(CELLS.map((id, i) => [id, t[i]]));
@@ -203,13 +203,16 @@ $('mixGo').onclick = () => begin({ parts: [{ colours: packed(mixed.cube), way: o
 
 // ---- or a ready one (cubes.json, made by build/bank.mjs): one for each case of the method
 let bank = null;
-const place = p => known.names.blocks[p][words.lang].replace(/^the | pair$/g, '').replace(/^הזוג /, '');
-const caseOf = c => { const { step, kind, from } = c, { wait, gate, home, leave, middle, long } = { wait: ['The first pair to its waiting place, from %', 'הזוג הראשון למקום שבו הוא מחכה, מ%'], gate: ['The second pair to the gate, from %', 'הזוג השני אל השער, מ%'], home: ['Both pairs are ready', 'שני הזוגות מוכנים'], leave: ['A side that frees no other', 'צד שלא משחרר צד אחר'], middle: ['A whole cube', 'קובייה שלמה'], long: ['A long one', 'פתרון ארוך'] }, t = { wait, gate, home, leave, middle, long }[kind] || (step === 'shape' ? ['A whole cube, a short one', 'קובייה שלמה, פתרון קצר'] : ['One circle', 'סבב אחד']); return t[+(words.lang === 'he')].replace('%', from ? (words.lang === 'he' ? '-' : '') + place(from) : ''); };
+const caseOf = c => {      // c: {step, kind, pair, from}
+  const he = words.lang === 'he', { kind, pair, from } = c, name = pair && cornerName(pair, words.lang), at = from && placeName(from, words.lang);
+  if (pair) return he ? `הפינה ${name} נמצאת ${at}` : `The ${name} corner is ${at}`;
+  return { free: ['A centre whose face doesn\'t turn', 'מרכז שהפאה שלו לא מסתובבת'], blue: ['Blue can\'t be freed', 'אי אפשר לשחרר את הפאה הכחולה'], orange: ['Orange and green don\'t turn', 'הפאות הכתומה והירוקה לא מסתובבות'], last: ['Only the last moves', 'רק המהלכים האחרונים'], middle: ['A whole cube', 'קובייה שלמה'], long: ['A long one', 'פתרון ארוך'] }[kind][+he];
+};
 async function choose() {
   await start; if (!known) return;
   try { bank ||= await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
   screen('bank'); const cubes = bank.map(c => unpacked(c.colours));
-  $('list').replaceChildren(...bank.map((c, i) => row(known.names.steps[c.step][words.lang], caseOf(c), () => begin({ parts: [{ colours: c.colours, way: own.way() }], from: 'bank', at: 0, time: Date.now() }))));
+  $('list').replaceChildren(...bank.map((c, i) => row(stepName(c.step, words.lang), caseOf(c), () => begin({ parts: [{ colours: c.colours, way: own.way() }], from: 'bank', at: 0, time: Date.now() }))));
   [...$('list').querySelectorAll('canvas')].forEach((e, i) => new Drawing(e, true).show(cubes[i]));
 }
 $('choose').onclick = choose;
@@ -218,19 +221,35 @@ $('choose').onclick = choose;
 const drawing = new Drawing($('cube')); let mine = null, parts = [], at = 0, made = 0, moving = false;      // mine: the kept cube; at: the page; made: how many of its turns are made; k.at keeps both
 const cubeNow = () => { const { before, moves } = parts[at]; return made ? before.copy().turn(moves.slice(0, made).join(' ')) : before.copy(); };
 function guided() {      // what the page says, and the cube as it is now
-  const p = parts[at], cube = cubeNow(), { title, lines } = pageOf(p, known.names, words.lang), total = parts.reduce((n, x) => n + x.moves.length, 0), done = parts.slice(0, at).reduce((n, x) => n + x.moves.length, 0) + made, last = at === parts.length - 1;
-  $('title').textContent = title; $('told').replaceChildren(...lines.map(t => { const e = document.createElement('p'); e.textContent = t; return e; })); $('count').textContent = T(`Turn ${done} of ${total}`);
-  $('moves').replaceChildren(...p.moves.map((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i < made ? 'was' : i === made ? 'now' : ''; return e; }));
-  $('back').disabled = !at && !made; $('next').textContent = T(last ? 'Home' : 'Next'); $('rest').disabled = made >= p.moves.length; drawing.show(cube, marks(p, cube, known.E, made));
+  const p = parts[at], cube = cubeNow(), { title, lines, then } = pageOf(p, words.lang), total = parts.reduce((n, x) => n + x.moves.length, 0), done = parts.slice(0, at).reduce((n, x) => n + x.moves.length, 0) + made, last = at === parts.length - 1;
+  $('title').textContent = title; $('told').replaceChildren(...written(made && made === p.moves.length ? then : lines)); $('count').textContent = `${done}/${total}`; $('count').setAttribute('aria-label', T(`Turn ${done} of ${total}`)); document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
+  $('moves').className = p.moves.length > 10 ? 'many' : ''; $('moves').replaceChildren(...p.moves.map((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i < made ? 'was' : i === made ? 'now' : ''; return e; }));
+  $('back').disabled = !at && !made; $('next').textContent = T(last ? 'Home' : 'Next'); $('rest').disabled = made >= p.moves.length; drawing.show(dimmed(p, cube, known.E), marks(p, cube, known.E, made));
 }
-function kept() { mine = { ...mine, at: at * 100 + made }; own.save(mine); address(`cube=${mine.parts[0].colours}.${mine.at}`); }
+/** The sentences as they stand on the page, each with its label */
+const written = lines => lines.map(([name, t]) => { const e = document.createElement('p'); if (name) { const b = document.createElement('b'); b.textContent = `${name}: `; e.append(b); } e.append(t); return e; });
+// The way: parts[0] of a kept cube has its colours and the way it began with; each change after it: {way, from: so many pages stay}. METHOD: pages are counted as this version counts them; a cube kept by an older one begins at its first page
+const METHOD = 2, wayNow = () => mine.parts[mine.parts.length - 1].way;
+const afterPage = p => (p.moves.length ? p.before.copy().turn(p.moves.join(' ')) : p.before);
+function pagesOf(cube, ways) {
+  let all = known.E.solve(cube, ways[0].way);
+  for (const { way, from } of ways.slice(1)) { const was = all.slice(0, from), more = known.E.solve(from ? afterPage(was[from - 1]) : cube, way), there = p => p.kind === 'begin' && was.some(q => q.kind === 'begin' && q.stage === p.stage && q.sub === p.sub); all = [...was, ...more.filter(p => !there(p))]; }
+  return all;
+}
+/** The other way: from this page on, or from the next one if this one is begun */
+document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {
+  const { way } = b.dataset; if (way === wayNow()) return; halt(); const from = at + (made ? 1 : 0), [first, ...rest] = mine.parts;
+  mine = { ...mine, parts: from ? [first, ...rest.filter(p => p.from < from), { way, from }] : [{ ...first, way }] }; parts = pagesOf(unpacked(first.colours), mine.parts); kept(); guided();
+}; });
+const waysText = l => l.map(p => p.way[0] + (p.from ?? '')).join('-'), waysFrom = (colours, t) => t.split('-').map((x, i) => ({ way: x[0] === 'a' ? 'advanced' : 'beginner', ...(i ? { from: +x.slice(1) } : { colours }) }));
+function kept() { mine = { ...mine, method: METHOD, at: at * 100 + made }; own.save(mine); address(`cube=${mine.parts[0].colours}.${mine.at}.${waysText(mine.parts)}`); }
 function halt() { drawing.stop(); moving = false; }
 /** One turn is played; a tap while it turns: at once to its end. */
 async function turnOn(all) {
   const p = parts[at];
   do {
     const cube = cubeNow(), m = p.moves[made]; made++; kept(); moving = true; $('moves').children[made - 1].className = 'now';
-    if (!await drawing.play(cube, [m], marks(p, cube, known.E, 1), all ? 1.6 : 1)) return; moving = false; guided();
+    if (!await drawing.play(dimmed(p, cube, known.E), [m], marks(p, cube, known.E, 1), all ? 1.6 : 1)) return; moving = false; guided();
   } while (all && made < p.moves.length);
 }
 $('next').onclick = () => {
@@ -245,7 +264,7 @@ $('restart').onclick = () => { halt(); screen('photos'); };
 /** k: a kept cube, or a new one. fresh: not after a reload */
 async function begin(k, fresh = true) {
   await start; const cube = known && unpacked(begun(k)); if (!cube) return screen('photos');
-  if (fresh) opener.opened(); halt(); mine = { ...k, id: k.id || own.idFor(k) }; parts = known.E.solve(cube); at = Math.floor((k.at || 0) / 100); made = (k.at || 0) % 100;
+  if (fresh) opener.opened(); halt(); mine = { ...k, id: k.id || own.idFor(k) }; if (mine.method !== METHOD) Object.assign(mine, { at: 0, parts: [{ colours: begun(k), way: k.parts[k.parts.length - 1].way || 'beginner' }] }); parts = pagesOf(cube, mine.parts); at = Math.floor((mine.at || 0) / 100); made = (mine.at || 0) % 100;
   if (!parts[at] || made > parts[at].moves.length || at === parts.length - 1) at = made = 0;
   screen('guide'); kept(); guided();
 }
@@ -264,5 +283,5 @@ let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch 
 const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1] || ''];
 screen('photos'); language(spoken);
 if (what === 'check') start.then(() => { const c = known && unpacked(given.slice(0, 54)); if (c) { const seen = known.seenAs(c.colours); check(seen, known.mend(seen, []), { hand: given.endsWith('.hand') }); } });
-if (what === 'cube') { const [c, at] = given.split('.'); start.then(() => { if (!known || !unpacked(c)) return; const k = [own.last(), ...own.named(), ...own.recent()].find(k => k && begun(k) === c); begin({ ...(k || { parts: [{ colours: c, way: own.way() }], from: 'bank', time: Date.now() }), at: +at || 0 }, false); }); }
+if (what === 'cube') { const [c, at, ways] = given.split('.'); start.then(() => { if (!known || !unpacked(c)) return; const k = [own.last(), ...own.named(), ...own.recent()].find(k => k && begun(k) === c); begin({ ...(k || { from: 'bank', time: Date.now() }), ...(ways ? { method: METHOD, parts: waysFrom(c, ways), at: +at || 0 } : { method: 0, parts: [{ colours: c, way: own.way() }] }) }, false); }); }
 if (what === 'hand') { const m = /^([WBOYGR-]{54})([0-5])$/.exec(given); if (m && !own.read(HAND)?.c) own.write(HAND, { c: Object.fromEntries(CELLS.map((id, i) => [id, m[1][i]]).filter(([, k]) => k !== '-')), side: +m[2], turned: false }); enter(); }
