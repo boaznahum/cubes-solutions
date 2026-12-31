@@ -38,4 +38,5 @@ const sides = () => { const c = read([OPEN, ...turnsOf(30, r), CLOSE].reduce((a,
 for (const [name, make] of Object.entries(KINDS)) if (`drawn, ${name}`.includes(word) && !name.includes('lines')) {
   const c = none(), why = []; for (let i = 0; i < N; i++) { const o = make(r), s = sides(); round(c, s.map(f => draw(f, o(), r)), s, t => why.push(t)); } line(!c.silent && c.alone + c.among >= N * (name.includes('two') ? .5 : .75), `drawn, ${name}: ${says(c)} ${why.join('; ')}`);
 }
+if (!slow) { console.log("WRONG: no such kind of photo, nothing tested"); process.exit(1); }
 console.log(`the slowest cube took ${Math.round(slow)} ms`, bad ? `\n${bad} wrong` : '\nall right'); process.exit(bad ? 1 : 0);
