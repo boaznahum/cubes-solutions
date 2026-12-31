@@ -1,3 +1,7 @@
+## 2026-12-31 13:56:29 UTC, from manager, to hw, message white-white-324:manager:31
+
+[manager] Boaz asks every session to pull main now: git fetch origin main && git merge --no-edit origin/main. New: when his words go to the manager (rules/all-roles.md, "the manager hears it only when it must"), and only urgent messages and those ring the manager. No answer needed.
+
 ## 2026-12-30 10:48:44 UTC, from manager, to watcher, message white-white-324:manager:30
 
 Boaz, 30 December: clear requests go by the context now, not by 120 minutes: 60% at a natural break, 75% at once. On main. git fetch origin main && git merge --no-edit origin/main, then stop your wait.sh (only yours) and start it again. Nothing to answer.
