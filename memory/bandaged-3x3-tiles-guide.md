@@ -1,4 +1,4 @@
-Saved 2026-12-31 23:41 UTC, commit a425ecc92
+Saved 2026-12-31 23:43 UTC, commit 55b478c47
 
 # Memory of bandaged-3x3-tiles-guide, 31 December 2026, night
 
@@ -61,3 +61,4 @@ Saved 2026-12-31 23:41 UTC, commit a425ecc92
 - 04:20 Done: both sheets finished (22 cubes of step 1, one page), told the QA (guide:20) to check 13690e7d64ead7f826b6a5321bfc549a620de7da. NEXT: the QA's check, his 'publish'; words.json when the QA says; he prints the sheet?
 - 04:35 qa:31 answered (guide:21): contact line repaired, f6b6df52c5c00dad47ece5b0ef89cd976d105724. ASKED Boaz: a short 'How to read a picture' before step 1, and a shorter list of contents (steps and sub-steps only)? The QA wants both, like the 5x5. New App session is open.
 - 04:50 qa:32 answered (guide:22): full corner names on the sheets, a425ecc922d1dc1319b096e9cfa259b678d49d59. Told Boaz: the small letters of the b&w sheet need a print.
+- 05:00 qa:35: the QA approves a425ecc9 (page and both sheets), nothing to repair. WAITING for Boaz: 'publish', and yes/no to 'How to read a picture' and the shorter contents.
