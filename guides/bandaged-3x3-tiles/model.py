@@ -14,6 +14,7 @@ import concurrent.futures
 import contextlib
 import importlib.util
 import io
+import itertools
 import json
 import math
 import os
@@ -279,6 +280,18 @@ CHECKS = [
     ("Step 4: the same backwards", CIRCLES["last back"], (YGR, WBR, YBO)),
 ]
 
+# The advanced way: Jaap Scherphuis's first solution (https://www.jaapsch.net/puzzles/bandage.htm), one pair at a time; his letters
+# U F R L are our R U F B. The pair that goes home: {where it lies: the sequence}. A pair that is home stays there.
+JAAP = {
+    YGR: {WGO: "R2 B R' U' B' R' U", YGO: "R B U2 F' U' F R U' B' R2", YBO: "U' R B U F R2 B' R F'", WBR: "U' R B U R B' R2",
+          WGR: "F R U' B U2 R U' B' R2 F'", YBR: "F R U' R B U R B' R F'"},
+    YBR: {WGO: "U F R U F' U2 R'", YGO: "F R2 U R' F' U' R'", YBO: "R U2 F U' R' F' U'", WBR: "R U F R U' R2 F'", WGR: "F R U F R' F2 U'"},
+    WGR: {WGO: "U' R B U2 F R' F' R U' B' R'", YGO: "R B U2 F' U B' U2 F U' R'", YBO: "R2 B U' B2 R' B U R'", WBR: "R U' B' R B2 U B' R2"},
+    WBR: {WGO: "F R U F R' F' R U' B' R B R2 F'", YGO: "F R2 B' R' B U R' F R F' U' R' F'"},
+    YGO: {WGO: "U' R B U' B' U2 F R' F'", YBO: "F R F' U2 B U B' R' U"},
+}
+JAAP_FIRST = {(WBR, YBO): JAAP[YGO][YBO]}                 # no sequence for this one: this brings it to yellow-green-orange first
+
 # Step 1, the shape. Turn a free side, not the one just turned; stop where another side is free. If there is a choice, the
 # arm of the turning side points at the first of its list; if two sides can be turned, the first in SIDE_ORDER.
 ARM_LIST = {"U": "BRLF", "R": "BUDF", "F": "LDRU", "B": "LDRU"}
@@ -505,6 +518,31 @@ def check_whole(n=200):
     print(f"ok  the whole method, one step after the other: {n} random scrambles: {spread(ns)}")
 
 
+def check_jaap():
+    """The advanced way: each sequence brings its pair home, keeps the shape and the pairs that are home; all exchanges are solved."""
+    after, home, n = {}, [], 0
+    for pair, rows in JAAP.items():
+        assert set(rows) | {b for p, b in JAAP_FIRST if p == pair} == set(PAIRS) - set(home) - {pair}, pair
+        for at, seq in rows.items():
+            st = run(seq)
+            to = {b: BLOCK_OF[block_places(st, b)[0]] for b in PAIRS}
+            assert shape(st) == shape(SOLVED) and to[at] == pair and all(to[b] == b for b in home), (pair, at)
+            after[seq], n = to, n + 1
+        home.append(pair)
+    turns = []
+    for perm in itertools.permutations(PAIRS):
+        if sum(a > b for a, b in itertools.combinations(perm, 2)) % 2:
+            continue
+        lies, k = dict(zip(PAIRS, perm)), 0
+        for pair in JAAP:
+            while lies[pair] != pair:
+                seq = JAAP[pair].get(lies[pair]) or JAAP_FIRST[pair, lies[pair]]
+                lies, k = {b: after[seq][p] for b, p in lies.items()}, k + len(seq.split())
+        assert all(b == p for b, p in lies.items())
+        turns.append(k)
+    print(f"ok  The advanced way: {n} sequences, all {len(turns)} exchanges: {spread(turns)}")
+
+
 def text_of(check, *args):
     """Run one check and give back what it prints, so that checks side by side don't mix their lines."""
     out = io.StringIO()
@@ -519,7 +557,7 @@ if __name__ == "__main__":
     check_cube_file()
     _, STATES, EDGES = shape_graph()
     parts = [(check_count, STATES, EDGES), (check_blocked, STATES), (check_random,), (check_sequences,), (check_shape, STATES), (check_pairs,),
-             (check_whole,)]
+             (check_whole,), (check_jaap,)]
     with concurrent.futures.ProcessPoolExecutor() as pool:
         for job in [pool.submit(text_of, *part) for part in parts]:
             print(job.result(), end="", flush=True)     # a check that fails raises here
