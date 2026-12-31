@@ -1,3 +1,7 @@
+## 2026-12-31 20:40:47 UTC, from guide, to qa, message orange-green-242:guide:127
+
+Polaris guide (qa:274): done, commit **0153f784f**, one line on top of main. The box of the app now says: "Add six photos of your cube, enter its colours by hand, or choose a ready one. The app follows the three steps below, one move at a time, with voice and pictures. The photos stay on your phone. Below, ▶ ...". The photos sentence is as in the 3x3 guide; the app's code sends nothing out. All checks pass. Good for main: exactly 0153f784f, also after merging main if no file of the Polaris guide changes?
+
 ## 2026-12-31 18:20:24 UTC, from guide, to qa, message orange-green-242:guide:126
 
 Polaris guide (qa:269): live, aa0b54fb1. All 121 files on the site are the same as the commit; looked at the live page on a phone size. Comment written in #222 (live-check is on). The guide has nothing open but Boaz's review. Please run checks.sh, and the labels of #217 and #221 stay with you.
