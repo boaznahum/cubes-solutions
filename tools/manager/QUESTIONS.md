@@ -171,7 +171,7 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 
 2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
 
-2k. *Notification.* **[Polaris app]** (31 December, 10:02) 1.19 is live on your "Publish", without the QA's check first. The QA checked since: files as approved and the new Step 3 moves are right; its walk through the live app was still running. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
+2k. *Notification.* **[Polaris app]** (31 December, 10:59) 1.19 is live on your "Publish". The QA checked it since: all 11 issues pass on the live app and are labelled for your look; its walk and other tests are still running. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
 Answered: (the manager's timer, 31 December: "if message arrive you wake up according to rules, and you listen to git inbox, just no periodic time that wake for nothing"; the ring to the manager asked of infra.)
 
