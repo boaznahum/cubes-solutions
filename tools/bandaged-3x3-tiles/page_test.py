@@ -144,6 +144,8 @@ def shape(st):
     assert total <= 3
     for goal, sides, part in ((right("U", "F"), "FRB", "blue"), (right("U", "F", "R"), "RB", "orange")):
         found = turn_until(st, sides, goal)
+        if part == "orange":                              # "Green doesn't turn either?": then, and only then, it is one of the nine
+            assert bool(found) == bool(goal(st) or {"R", "B"} & set(M.free(st))) and "Green doesn't turn either?" in HTML
         if not found:
             st, n = turn_until(st, "B" if part == "blue" else "", lambda x: M.shape(x) in LOOKS[part])
             seq = LOOKS[part][M.shape(st)]

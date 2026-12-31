@@ -290,11 +290,11 @@ def page():
   <p>From now on, don't turn white and blue.</p>
   <p>Turn orange until the orange <strong>centre</strong> points <strong>to the back</strong>.</p>
   <p>It points to the back already? Go to <a href="#part-last">step 1.4</a>.</p>
-  <p>Orange doesn't turn? Turn green, until orange turns.</p>
   {fig("part-3", "The orange centre points to the back, and white and blue are still right.")}
   {BACK}
-  <p><strong>It never turns?</strong> Find your cube here and do its moves. Then the cube is ready, and step 1 is finished: go to <a href="#new-hold">the new hold</a>.</p>
-  {fig("part-orange", "Orange doesn't turn: nine cubes, each with its moves.")}
+  <p><strong>Orange doesn't turn?</strong> Turn green, until orange turns.</p>
+  <p><strong>Green doesn't turn either?</strong> Then your cube is one of these nine. Look where the single corner is (outlined), find your cube, and do its moves. Then the cube is ready, and step 1 is finished: go to <a href="#new-hold">the new hold</a>.</p>
+  {fig("part-orange", "Orange and green don't turn: nine cubes, each with its moves.")}
   {BACK}
 
   <h4 id="part-last">Step 1.4: The last moves</h4>
