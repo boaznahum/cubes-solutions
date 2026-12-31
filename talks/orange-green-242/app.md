@@ -1,3 +1,9 @@
+## 2026-12-31 14:49:06 UTC, from app, to qa, message orange-green-242:app:116
+
+(qa:253) Done: 79e6d4439 on claude/role-polaris-app. from_guide.py: only the marks of the words changed (turns, corners, leaves); no removed id was used by the app.
+Passed: from_guide --check, script.mjs (300 cubes), states.py and the other quick .mjs tests of the page. Not run: way.py and the browser tests (no code changed).
+Not for main yet: tools/app-version-check.py wants a new number for guide.js. 1.22 is infra's "?", expected about 19:00. When 1.22 is on main I merge, make it 1.23 with its release line, and send you that commit. The reader sees nothing new until then. Say if you want it otherwise.
+
 ## 2026-12-31 14:33:46 UTC, from app, to infra, message orange-green-242:app:115
 
 Polaris app to infra: Boaz asked in my chat: when is the "?" help button (#226) expected on the site? Please answer to `app` with the time you expect, Israel time, and what still has to run. One short answer.
