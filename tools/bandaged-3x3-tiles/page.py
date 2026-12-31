@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231s"
+V = "1231t"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -72,8 +72,8 @@ def turn_by_turn():
     return "\n  ".join(out)
 
 
-def now(step, words):
-    """The "Now" sentences with their pictures. words: what to say at the place where it stops."""
+def now(step, words, second=""):
+    """The "Now" sentences with their pictures. words: what to say at the place where it stops; second: a heading before that place."""
     pair, nm, goal, last = F.GO_HOME[step]
     rows, out = F.now(step), []
     out.append("<p><strong>Where is it now?</strong> Start there, and go on down until it is home:</p>\n  <ul>"
@@ -82,6 +82,7 @@ def now(step, words):
         head = f"Now it is {at_(x)}."
         if s:
             say = words + " Bring it home:" if s == last else f"Do {NAMED[s]}:"
+            out += [second] if second and s == last else []
             out.append(f'<p id="{n}"><strong>{head}</strong> {say} {do(s)}</p>\n  '
                        + fig(n, f"Where the {'sequence' if s == last else NAMED[s][4:]} takes it: to {at_(y)}.", f' data-now="2.{step}"') + "\n  " + BACK)
         else:
@@ -369,9 +370,17 @@ def page():
   <p>With orange on top it is <strong>top front left</strong>. So go on <a href="#{F.now(1)[-2][0]}">there, in part B</a>.</p>
 
   <h4 id="loop-1">Part B: do the loop until it is top front left, then bring it home</h4>
+  <p>Part B has two sub-goals:</p>
+  <ul>
+    <li><strong>Sub-goal 1:</strong> the corner is <strong>top front left</strong>. The loop brings it there.</li>
+    <li><strong>Sub-goal 2:</strong> the corner is <strong>home, bottom back left</strong>. Seven other moves bring it there.</li>
+  </ul>
+  {fig("sub-goals-1", "The two sub-goals of part B.")}
+  {BACK}
+  <h4>Sub-goal 1: bring it to top front left</h4>
   {fig("loop", "What one loop does: every corner goes along its arrow, to the next place.")}
   {BACK}
-  {now(1, "This is where we want it.")}
+  {now(1, "Sub-goal 1 is reached.", "<h4>Sub-goal 2: bring it home</h4>")}
 
   <h3 id="part-2">Step 2.2: the {b} corner</h3>
   <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
