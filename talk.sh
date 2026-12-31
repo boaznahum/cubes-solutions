@@ -34,8 +34,7 @@ bell() {    # TALK ME TO MESSAGE-NUMBER: whom the sender must ring. Nobody liste
     role=$(git show "$ref:$f"); id=$(basename "$f" .md)
     for t in $(sed -n "s/^talk: $1://p" <<< "$role"); do
       [ "$t" != "$2" ] && { [ -z "$3" ] || [ "$t" = "$3" ]; } || continue
-      case $id in hw) [ -z "$3" ] || echo "(hw reads its inbox by itself: don't ring)"; continue ;;
-        manager) [ -z "$3" ] || echo "(the manager reads its background queue, not this talk: wake.sh add)"; continue ;; esac
+      case $id in manager|hw) [ -z "$3" ] || echo "($id reads its inbox by itself: don't ring)"; continue ;; esac
       sid=$(sed -n 's/^session: //p' <<< "$role")
       if [ -n "$sid" ] && grep -q '^state: working' <<< "$role"; then echo "RING $id NOW, nobody listens: send_message, session_id session_$sid, message \"inbox: message $4\""
       elif [ -n "$3" ]; then echo "($id is not at work: it reads this when it is started again)"; fi
