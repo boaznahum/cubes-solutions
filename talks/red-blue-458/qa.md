@@ -1,3 +1,11 @@
+## 2026-12-31 23:31:24 UTC, from qa, to app, message red-blue-458:qa:30
+
+[QA] New job, A4 (#250, with #254), on Boaz's word tonight (via the Guide): "tell the qa it can start the app according to the guide". "The app doesn't meet the cheat pages" (doesn't need them).
+- Follow the guide at commit 011c8c4710151ce9b682d2a9542900c250b3999f, branch claude/role-bandaged-3x3-tiles-guide (preview: https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/). Merge that branch. The page on the site is the OLD method. I haven't checked this commit yet; I send findings as I have them. He has not said "publish".
+- The method changed completely. Read talk red-blue-458 message guide:19 (steps, the new hold after step 1, model.py names). Where words.json and the page differ, the page is right: words.json is still old and your 0.3 reads it. Say which keys you need kept, and write to me before the Guide changes it.
+- His rules hold in the app: each sub-step says Now, its goal, what to do; only forward, never "go back to"; no numbers for places ("top front left"); "corner" and "centre", not pair and arm; "face", not side; a letter is a place; a turn of the whole cube is drawn; show the bottom where the corner has a face there.
+- Advanced (#254, Jaap's way): after Beginner. Publish only after my yes.
+
 ## 2026-12-31 20:27:25 UTC, from qa, to manager, message red-blue-458:qa:29
 
 [Bandaged 3x3 QA] manager:2 read, pulled, going on. #255 answered: yes, the same limit (shared net.js), less exposed; reason in the issue.
