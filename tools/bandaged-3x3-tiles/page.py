@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231e"
+V = "1231f"
 N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
@@ -279,6 +279,7 @@ def page():
     <li><strong>Small tiles:</strong> there are only three, and they are the single corner, in the middle where the three sides meet. All other tiles are long.</li>
     <li><strong>Arms:</strong> the long tile in the middle of each side points the right way: <strong>white to the left, blue down, orange to the back.</strong></li>
   </ol>
+  {fig("ready", "Ready: the small tiles are outlined, the arrows show where the long middle tiles point. Not ready: three things are wrong.")}
   <p>Both true? Then the hidden sides are right too, and step 1 is ready.</p>
   <p><strong>Why is the third cube not ready?</strong> Its top has two more small tiles, <strong>1</strong> and <strong>2</strong>. And its orange arm, <strong>3</strong>, points up, not to the back.</p>
   <p><strong>Matters:</strong> how the blocks lie, above all the four arms and the single corner.<br><strong>Doesn't matter:</strong> which pair is where. They are grey in this step.</p>

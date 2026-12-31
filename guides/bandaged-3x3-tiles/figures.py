@@ -45,9 +45,9 @@ flat = lambda v, s: ((v[0] - v[2]) * C30 * s, ((v[0] + v[2]) * .5 - v[1]) * s)
 class P:
     """One panel. st: the cube. show: the blocks in colour (None: all). shadows: hidden faces. turn: the turn to do now, as an arrow.
     pink: blocks outlined. cyan: pair places outlined. ways: [(pair place, pair place)] arrows. numbers: {place name: text} or a list
-    of (outward side, place, text). title: above the cube; marks: tiles outlined, [(side, places)]; mono: a title in the letters of a sequence; sub: a small line under it."""
+    of (outward side, place, text). title: above the cube; marks: tiles outlined, [(side, places)]; arrows: [(point, point)], straight; mono: a title in the letters of a sequence; sub: a small line under it."""
 
-    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=()):
+    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=()):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         self.tiles = [(c, n, ps, M.BLOCK_OF[homes[0]]) for (c, n, ps), (_, homes) in zip(M.tiles(st), M.TILES)]
 
@@ -192,6 +192,9 @@ def draw(sh, p, ox, oy, s):
         at = lambda a: tuple(n[i] * (1.5 + d) + 1.02 * (up[i] * math.cos(a) - side[i] * math.sin(a)) for i in range(3))
         pts = [flat(at(math.radians(sign * (-half + 2 * half * k / 30))), s) for k in range(31)]
         sh.purple([(ox + x, oy + y) for x, y in pts], .2 * s)
+    for a, b in p.arrows:
+        (x0, y0), (x1, y1) = flat(a, s), flat(b, s)
+        sh.purple([(ox + x0 + (x1 - x0) * k / 12, oy + y0 + (y1 - y0) * k / 12) for k in range(13)], .2 * s)
     for a, b in p.ways:
         (x0, y0), (x1, y1) = (flat(spot(p, q)[0], s) for q in (a, b))
         dist = math.hypot(x1 - x0, y1 - y0)
@@ -407,6 +410,12 @@ def fig_goals():
            P(lying({WGR: YBO, WGO: YBR, YGO: WBR}), "Step 1 is ready", "same pattern, colours mixed", shadows=EVERY),
            P(mixed, "Not ready", "1, 2, 3 are wrong", shadows=EVERY, marks=extra + orange,
              numbers=[(middle(n, ps), str(k)) for k, (n, ps) in enumerate(extra + orange, 1)])], 2)
+    way = {f: (tuple(1.5 * k for k in M.NORMAL[f])) for f in "UFR"}
+    points = lambda st: [(add(way[f], M.NORMAL[M.points_at(st, f)], -.3), add(way[f], M.NORMAL[M.points_at(st, f)], 1.2)) for f in "UFR"]
+    strip("ready", "Left a cube that is ready: the only small tiles on top, front and right are the single corner; the white arm points left, blue down, orange to the back. Right one that is not: two more small tiles, and the orange arm points up",
+          [P(M.SOLVED, "Ready", "3 small tiles, arrows right", show=FRAME, shadows=(), pink=["single"], arrows=points(M.SOLVED)),
+           P(mixed, "Not ready", "1, 2, 3 are wrong", show=FRAME, shadows=(), marks=extra, arrows=points(mixed)[2:],
+             numbers=[(middle(*extra[0]), "1"), (middle(*extra[1]), "2"), (add(middle(*orange[0]), (0, -1, 0), .75), "3")])], 2)
     strip("goal-2", "Goal of step 2: the white-green-red and the white-green-orange pair are home, the other pairs grey", [goal_panel(2, pink=[WGR, WGO])], 1)
     strip("goal-3", "Goal of step 3: the yellow-green-orange and the yellow-blue-red pair are home too, three pairs grey", [goal_panel(3, pink=[YGO, YBR])], 1)
     strip("goal-4", "Goal of step 4: the solved cube", [goal_panel(4)], 1)
