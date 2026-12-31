@@ -39,13 +39,17 @@
   - Only for words he typed to you. Your own news about it later ("done", "live") goes without `--boaz`.
 - Nothing else by `send_message` to the manager, only that one line. The SessionsWatcher too: its clear request goes to the background queue. A hook refuses the rest (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
 
-## A clear request (Boaz, 2026-12-29: no restarts any more; a session gets ready and Boaz types `/clear`)
+## A clear request (Boaz, 2026-12-29: no restarts any more; Boaz types `/clear`)
 
-- The hook says that your context is full, or a talk message "Clear request for ROLE" comes (the manager gets it in its background queue): finish or note the step you are in, commit, then `bash tools/role.sh clear-ready < memory.md` and stop. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
+**No session stops to wait for a `/clear`** (Boaz, 2026-12-31: "they must not stop"), in any role.
+
+- The hook says that your context is full, or a talk message "Clear request for ROLE" comes (the manager also gets it in its background queue): finish or note the step you are in, commit, `bash tools/role.sh clear-ready < memory.md`, and **go on working**: the next task, the messages, Boaz. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
+- **From then on, after each task:** commit, then `bash tools/role.sh save < memory.md`. Boaz may type `/clear` at any time, and what isn't saved is lost.
+- **The ❗ beside the time of an answer** (Boaz, 2026-12-31) is how Boaz sees it: the context passed 60%. `tools/show-time.py` adds it by itself; don't write it yourself. It goes with the `/clear`.
 - `clear-ready` saves and tells the manager. The manager puts its line under "Clear requests" in `QUESTIONS.md`; Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. The line goes out when the queue says "CLEARED".
-- **When to clear** (Boaz, 2026-12-30; it replaces the 120 minutes): by the context, of 400,000 tokens. Each session is told by its own hook before a message (`role.sh step`, since 2026-12-31; before, the SessionsWatcher asked, on a timer), not `hw` and not the manager:
-  - at 60% (240,000): get ready at your next natural break, the task done and all committed;
-  - at 75% (300,000): get ready now, also in the middle of a task, and note where you are.
+- **When to clear** (Boaz, 2026-12-30; it replaces the 120 minutes): by the context, of 400,000 tokens. Each session is told by its own hook before a message (`role.sh step`, since 2026-12-31; before, the SessionsWatcher asked, on a timer), not `hw` (its ❗ only):
+  - at 60% (240,000): save at your next natural break, the task done and all committed, and go on;
+  - at 75% (300,000): save now, also in the middle of a task, note where you are, and go on.
   Compaction, by itself at about 367,000, is only the safety net. Boaz may ask it for any session.
 - **The page "Cube sessions" is made by the SessionsWatcher,** not by the manager. The manager may edit `TODO`, `DO` and `VIDEOS` in `sessions_page.py` and push; it doesn't publish.
 
