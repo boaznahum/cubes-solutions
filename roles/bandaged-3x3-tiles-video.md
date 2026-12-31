@@ -1,4 +1,4 @@
-title: Bandaged 3x3 2x1 Tiles video
+title: Bandaged 3x3 video
 branch: claude/role-bandaged-3x3-tiles-video
 session: 01YRgLpbE3BE4o2u6yNRAFWT
 state: working since 2026-12-31 14:46 UTC
