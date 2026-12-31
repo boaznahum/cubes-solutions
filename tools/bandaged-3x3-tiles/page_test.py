@@ -1,4 +1,4 @@
-"""A reader who has only the page: reads index.html (the lists, the order of the sides, the place of each case and its moves, never
+"""A reader who has only the page: reads index.html (the order of the sides and which way each turns, the place of each case and its moves, never
 model.py's method or words) and solves the cube with it. The model only turns the cube and says what can be seen.
 
     python3 -B tools/bandaged-3x3-tiles/page_test.py
@@ -20,9 +20,9 @@ plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 moves = lambda s: re.findall(r"<code>([^<]*)</code>", s)
 
 # ---- what the page says ------------------------------------------------------------------------------------------------
-LISTS = {f: [FACE[c] for c in names.split(", ")] for f, names in re.findall(r'<tr data-side="(\w)"><td>\w+</td><td>([^<]+)</td>', HTML)}
-assert sorted(LISTS) == sorted("UFRB") and all(len(v) == 4 for v in LISTS.values())
 ORDER = [FACE[c.lower()] for c in re.search(r"<strong>(\w+) before (\w+) before (\w+) before (\w+)\.</strong>", HTML).groups()]
+WAY = {FACE[c.lower()]: "" if way == "clockwise" else "'" for way, said in re.findall(r'<li data-way="(\w+)">([^:]+):', HTML) for c in re.findall(r"\w+", said) if c != "and"}
+assert sorted(WAY) == sorted(ORDER) == sorted("UFRB")
 assert "<strong>white to the left, blue down, orange to the back.</strong>" in HTML
 ARMS = {"U": "L", "F": "D", "R": "B"}
 VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
@@ -42,26 +42,32 @@ for step, at, inside in re.findall(r'<ol class="way" data-step="(\w+)" data-at="
     ROWS[step, at] = moves(inside)
 TOGETHER = {s: moves(x)[0] for s, x in re.findall(r'<p data-step="(\w+)">(.*?)</p>', HTML)}
 PAIR_OF = {f"A{k}": p for k, p in re.findall(r'data-step="A(\d)" data-pair="([^"]+)"', HTML)}
-print(f"ok  read from the page: {len(LISTS)} lists, {seen} cases with a picture, {len(ROWS) - seen} with several circles")
+print(f"ok  read from the page: the rule of step 1, {seen} cases with a picture, {len(ROWS) - seen} with several circles")
 
 # ---- step 1 ------------------------------------------------------------------------------------------------------------
 small = lambda st: [ps[0] for _, n, ps in M.tiles(st) if n in VIEW and len(ps) == 1]
 ready = lambda st: small(st) == [(1, 1, 1)] * 3 and all(M.points_at(st, f) == g for f, g in ARMS.items())
 
 
+def free_sides(st):
+    """What a hand finds: the sides that meet at the single corner and move."""
+    corner = M.block_places(st, "single")[0]
+    free = [f for f in M.free(st) if sum(a * b for a, b in zip(corner, M.NORMAL[f])) == 1]
+    assert free == M.free(st), "a side turns that doesn't meet at the single corner"
+    return free
+
+
 def shape(st):
-    just, n = None, 0
+    """The loop of the page, quarter by quarter."""
+    before, n = None, 0
     while not ready(st):
-        corner = M.block_places(st, "single")[0]
-        free = [f for f in M.free(st) if sum(a * b for a, b in zip(corner, M.NORMAL[f])) == 1]
-        assert free == M.free(st), "a side turns that doesn't meet at the single corner"
-        side = [f for f in ORDER if f in free and f != just][0]
-        stops = [q for q in (M.move(st, side + s) for s in ("", "2", "'")) if len(M.free(q)) > 1]
-        right = [q for q in stops if ready(q)]
-        if stops:
-            st, n = (right or sorted(stops, key=lambda q: LISTS[side].index(M.points_at(q, side))))[0], n + 1
-        just = side
-        assert n < 60
+        side = [f for f in ORDER if f in free_sides(st) and f != before][0]
+        for quarter in range(4):
+            st, n = M.move(st, side + WAY[side]), n + 1
+            if ready(st) or quarter < 3 and len(free_sides(st)) > 1:
+                break
+        before = side
+        assert n < 300, "the loop doesn't end"
     return st, n
 
 
@@ -71,7 +77,8 @@ for st in states:
     end, n = shape(st)
     assert M.shape(end) == M.shape(M.SOLVED)
     ns.append(n)
-print(f"ok  step 1 from all {len(ns)} shapes: {sum(ns) / len(ns):.1f} turns on average, {max(ns)} at most")
+print(f"ok  step 1 from all {len(ns)} shapes: {sum(ns) / len(ns):.1f} quarter turns on average, {max(ns)} at most")
+assert max(ns) == int(re.search(r"never more than (\d+)\.</p>", HTML)[1])
 
 # ---- the pairs ---------------------------------------------------------------------------------------------------------
 GOES = {}

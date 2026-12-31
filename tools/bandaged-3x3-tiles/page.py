@@ -172,7 +172,7 @@ def page():
     lists = "".join(f'\n    <tr data-side="{f}"><td>{M.COLOUR[f]}</td><td>{names(f)}</td></tr>' for f in M.SIDE_ORDER)
     body = f"""
   <h2 id="cheat-sheet">Cheat sheet</h2>
-  <p>Everything on one printable page: the rule of step 1, the three circles, and the advanced way. <a href="cheat-sheet.html"><strong>Open the cheat sheet</strong></a>, then print it from your browser.</p>
+  <p>Everything on one printable page: step 1, the three circles, and the advanced way. <a href="cheat-sheet.html"><strong>Open the cheat sheet</strong></a>, then print it from your browser.</p>
   <p>For a black-and-white printer, one page too: <a href="cheat-sheet-bw.html"><strong>black-and-white cheat sheet</strong></a>. Letters stand for the colours, and grey pieces don't matter.</p>
   {BACK}
 
@@ -260,12 +260,12 @@ def page():
   {BACK}
   <p><strong>What there is to remember:</strong></p>
   <ul>
-    <li>for step 1: one rule and <a href="#lists">four short lists</a>;</li>
+    <li>for step 1: one short rule;</li>
     <li>for steps 2 to 4: one sequence of six turns, {six}, also backwards, and the ending {code("F R2 B' R2")};</li>
     <li>which circle to use from which place. Until you know that, look at the pictures.</li>
   </ul>
   <p>No bad surprise waits at the end: when four pairs are home, the last three are either home too, or one circle takes all three home.</p>
-  <p>A whole solve takes about 110 turns. The <a href="#advanced">advanced way</a> replaces steps 2 to 4 and needs far fewer, about 40 instead of 95, but it has 19 sequences.</p>
+  <p>A whole solve takes about 150 turns. The <a href="#advanced">advanced way</a> replaces steps 2 to 4 and needs far fewer, about 40 instead of 95, but it has 19 sequences.</p>
   {BACK}
 
   <h2 id="shape">{STEP[0]}</h2>
@@ -291,53 +291,24 @@ def page():
 
   <h3 id="shape-rule">What to do</h3>
   <p>Take your mixed cube and hold it right: the <strong>white centre on top, the blue one in front, the orange one on the right</strong>. A centre is the middle square of a side.</p>
-  <p>Mostly only one or two sides can turn, and your hands find out which. You turn one side until another side can turn too, then you go on with that one.</p>
-  <p><strong>This is a loop.</strong> You do numbers 1 to 6, then you begin again at 1, round after round, until the pattern is right. Here you begin to turn; all before this was only to read.</p>
+  <p><strong>This is a loop.</strong> You do numbers 1 to 4, then you begin again at 1, round after round, until the cube is <a href="#ready">ready</a>. Here you begin to turn; all before this was only to read.</p>
   <ol>
-    <li><strong>Find the single corner:</strong> three small tiles, white, blue and orange. <strong>Only the sides that meet at this corner can turn.</strong> So you never have to look at the rest.</li>
-    <li><strong>Try these sides</strong> with a gentle push. Red and yellow never turn. Which of the others move?</li>
-    <li><strong>Choose</strong> one side that moves. Two or three move? <strong>Blue before orange before green before white.</strong>
+    <li><strong>Find the single corner:</strong> three small tiles, white, blue and orange. Push the sides that meet at it, gently. Only these can turn, and mostly only one or two of them do. Red and yellow never turn.</li>
+    <li><strong>Take a side that moves,</strong> but not the one that you turned in the round before. More than one? <strong>Blue before green before white before orange.</strong></li>
+    <li><strong>Turn it, one quarter at a time, until another side at the single corner can move.</strong> After each quarter you push the other sides there: nothing moves, turn another quarter; one moves, stop turning.
       <ul>
-        <li>First round: you have turned nothing yet, so any of them is allowed.</li>
-        <li>From the second round on: not the side that you turned in the round before. That would only undo your work.</li>
+        <li data-way="clockwise">Blue, green and white: always <strong>clockwise</strong>.</li>
+        <li data-way="anticlockwise">Orange: always <strong>anticlockwise</strong>.</li>
       </ul></li>
-    <li><strong>Turn it a quarter turn.</strong> The single corner moves along. Now push the <strong>other</strong> sides that meet at it. Only push, don't turn them.
-      <ul>
-        <li><strong>One of them moves:</strong> this is a <strong>good position</strong>. Remember it.</li>
-        <li><strong>None of them moves:</strong> not a good position.</li>
-      </ul>
-      Turn your side another quarter and push again. Then once more. Now you have tested three positions.</li>
-    <li><strong>How many good positions did you find?</strong>
-      <ul>
-        <li><strong>One:</strong> turn your side to it.</li>
-        <li><strong>Two or three:</strong> is the cube <a href="#ready">ready</a> in one of them? Take that one. If not, <a href="#lists">look here which one</a>.</li>
-        <li><strong>None:</strong> turn your side back to where it was. Go to 4 with the other side that moves, even if you turned that one in the round before. (<a href="#dead-end">Picture</a>)</li>
-      </ul></li>
-    <li><strong>Is it <a href="#ready">ready</a>?</strong> Then step 1 is finished. If not, begin again at 1. Now another side can turn: go on with that one.</li>
+    <li><strong>Begin again at 1.</strong></li>
   </ol>
-  <p>It takes about 12 turns, and never more than 26.</p>
+  <p><strong>Stop at once when the cube is <a href="#ready">ready</a>.</strong> It can happen after any quarter turn, so look each time.</p>
+  <p>Clockwise is meant as you look straight at that side, for green from behind.</p>
   {BACK}
 
-  <h3 id="lists">More than one good position: which one?</h3>
-  <p>Look at the <strong>arm of the side that you are turning</strong>. In each good position it points at another colour. Take the position whose colour comes first here:</p>
-  <table class="tight">
-    <tr><th>You turn</th><th>Its arm should point at, best first</th></tr>{lists}
-  </table>
-  <p>Blue and green have the same list. Example: you turn white, and in the good positions the white arm points at red or at blue. Red comes before blue, so take red.</p>
-  {fig("lists", "The same as a picture: the numbers show where the arm of the turning side should point, 1 is best.")}
-  {BACK}
-
-  <h3 id="dead-end">No good position: a dead end</h3>
-  <p>Turn the side back to where it was. Then turn the <strong>other</strong> side that can move, even if you have just turned that one.</p>
-  {fig("dead-end", "A dead end. Green turns, but in none of its three positions another side can turn. So green goes back, and white is next.")}
-  {BACK}
-
-  <h3 id="shape-example">An example, from mixed to ready</h3>
-  <p>One mixed cube, and the same six things until its pattern is right. Yours is mixed in another way, so it needs other turns.</p>
-  <p>Each figure is one round. First the cube now, with the arrow of the turn that we take. Then its three positions: ✓ is a good one, ✗ is not. The single corner is outlined.</p>
-  {example()}
-  <p>The whole way: {code(" ".join(mv for *_, mv in F.way_of_step1(M.run(F.START)) if mv))}, four turns.</p>
-  <p>To follow it with a cube in your hand, take a solved one and do {code(F.START)}: then it looks like the first picture of the example.</p>
+  <h3 id="dead-end">Nothing else moves, all the way round?</h3>
+  <p>After four quarters your side is back where it was. Then take the <strong>other</strong> side that moves, even if you turned that one in the round before.</p>
+  <p>You don't have to remember anything, only to go on. It takes about 60 quarter turns, sometimes only a few, and never more than 111.</p>
   {BACK}
 
   <h2 id="pairs">For steps 2 to 4: places and circles</h2>
