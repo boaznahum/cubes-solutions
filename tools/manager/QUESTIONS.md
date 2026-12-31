@@ -40,10 +40,12 @@ Nothing.
 ## Clear requests
 
 
-- **[Clear Cube infra]** (31 December, 17:53) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
+- **[Clear Cube infra]** (31 December, 19:53) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
 - **[Clear Polaris video]** (31 December, 17:28) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 - **[Clear Polaris QA]** (31 December, 19:16) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 - **[Clear Polaris app]** (31 December, 19:44) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
+- **[Clear Bandaged 3x3 QA]** (31 December, 22:05) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
+- **[Clear Bandaged 3x3 guide]** (31 December, 22:24) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
 ## Pending
 
 Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
@@ -178,6 +180,8 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 2i. *Question.* **[All apps]** (31 December, 01:44) "Skip intro" (in the Polaris app): in the other apps too? Yes or no.
 
 2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
+
+2s. *Question.* **[3x3 app]** (31 December, 22:28) #255, your shiny black cube: 3x3 app 1.38 is live and reads it. Take your six photos again: is the cube it shows yours? https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
 Answered: (#226, 31 December, in the infra chat, to colour, place and text: "Green". Infra builds the common part in green, then the Polaris app takes it.)
 
