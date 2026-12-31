@@ -1,10 +1,10 @@
-Saved 2026-12-31 22:42 UTC, commit a7d4b1fc1
+Saved 2026-12-31 22:47 UTC, commit d9b5cfc6a
 
 # Memory of bandaged-3x3-tiles-guide, 31 December 2026, night
 
 **Where it stands**
 - Boaz is reading the guide himself and sends remarks in my chat. He wrote "My comments don't response till I finish": he may send more. Collect them, short answers.
-- All on MY BRANCH, a7d4b1fc1fbd586ddd6d57fb172269a2f8ab7255, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
+- All on MY BRANCH, d9b5cfc6af9675afb26aaea8e5998d2020184c09, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
 - **Private preview:** https://claude.ai/artifact/5vzbk3tzvdW6zitrSoZY7t (slug 27ee7899-d803-48ff-b3eb-238062fc4c2b, version 1798744922-420b). UPDATED since with all his remarks (get_artifact gives the live version). He tries step 1 with his cube from it now. The picture 'Ready / Not ready' (section Ready: how do you know?): "this is much better ... much, much better": pictures like this one, few words, are what he wants, also for the numbers 1 to 5 of What to do. To update: python3 tools/guide-preview.py bandaged-3x3-tiles HEAD DIR "note" parts; cp guides/assets/logo/logo-round-big.webp DIR/assets/logo/; python3 tools/preview-one-file.py DIR; publish_files with slug and base_version (3 pages, assets/logo.js, style.css, zoom.js, logo/ 3 files).
 
 - **He reads this one now** (his words: "give me a link in the Git to GitHub", because the artifact loads slowly): https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/ , folder preview/bandaged-3x3-tiles on main only (e95b152c9), linked from nowhere. Update: a worktree of origin/main, tools/guide-preview.py into its preview/ folder, commit, git push origin HEAD:main. Delete the folder when the guide itself is live.
@@ -48,3 +48,4 @@ Saved 2026-12-31 22:42 UTC, commit a7d4b1fc1
 - 00:35 Done (his words): 2.2 has its two sub-goals with pictures too (V 1231u). 2.4 not yet: only on his word (GO_HOME loop "for step in (1, 2)" in fig_now, and the list in page.py). He is at 2.2.
 - 00:45 Done ("you forget the case that is not in the path"): the list in 2.1 part B names bottom front right (part A first); the story of 2.2 says why it cannot happen there.
 - 01:00 Done (his words): 2.1 = story, main goal (home), sub-goal 1 (into the loop, 2.1.1), sub-goal 2 (temporary destination, 2.1.2), then home (2.1.3); numbers "so we have a reference that we can talk". V 1231w. 2.2 still says "Sub-goal 1/2" without numbers 2.2.1, 2.2.2; 2.4 has no sub-goals yet: ask, then the same way.
+- 01:15 Done ("You do not say what to do", "there is no algorithm there"): 2.1.1 and 2.1.2 have "What to do:" right under the goal, with the moves in letters. Rule for every sub-step: goal, What to do + moves, then the pictures. ASKED: 2.2 to 2.4 the same way? He wants to read 2.1 first.
