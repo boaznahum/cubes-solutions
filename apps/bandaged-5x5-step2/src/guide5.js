@@ -1,5 +1,5 @@
 // Step 5 for the reader: what engine5.js says, as steps in the form that guide.js explains. Every sentence is in SAY5. (After apps/beginner-3x3/src/guide.js; many sentences are the same.)
-// pale: which squares have their full colour; the others are pale: 'all' = the nine of each face; 'middle', 'up', 'sides' = of these only the ones that this part looks at.
+// pale: which squares have their full colour, beside the long tiles and the yellow side, which are finished; the others are pale: 'all' = the nine of each face; 'middle', 'up', 'sides' = of these only the ones that this part looks at.
 // before: the outlines at the start of a step. "learn": with the reasons; the first time that a row of moves comes, one move at a time. "quick": what to do.
 import { STAGES, next as ask } from './engine5.js';
 import { big, moved, pieceOf, spot } from './cube.js';
@@ -82,11 +82,12 @@ function fitsTogether(start, rules) {
 /** The parts of the 3x3, by the faces that a place is on (the colours of their centres): the place lights up, whatever stands there. */
 const LIT = { first: f => f.includes('Y'), edges1: f => f.length < 3 && f.includes('Y'), corners1: f => f.length === 3 && f.includes('Y'), second: f => f.length === 2 && !f.includes('Y') && !f.includes('W'), cross: f => f.length < 3 && f.includes('W'), corners: f => f.length === 3 && f.includes('W') };
 /** The opening of steps 1 and 5: where the 3x3 is, and that R becomes Rw. more: what is said between the two. */
-export const open3 = (cube, n, slow, more = []) => [{ say: SAY5.in3[n], flash: Object.keys(cube.colours).filter(big).map(place => ({ place, colour: 'cyan', only: true })) }, ...(slow ? [SAY5.pale, ...more, { say: SAY5.moves3, lit: 'all' }] : []), SAY5.wide];
-/** Is this square pale in a step with `pale`? */
-export function isPale(cube, id, pale) {
+export const open3 = (cube, n, slow, more = []) => [{ say: SAY5.in3[n], flash: Object.keys(cube.colours).filter(big).map(place => ({ place, colour: 'cyan', only: true })) }, ...(slow ? [SAY5.pale, ...more, { say: SAY5.moves3, lit: n === 1 ? 'all1' : 'all' }] : []), SAY5.wide];
+/** Is this square pale in a step with `pale`? long: the squares of the long tiles. In step 5 they and the yellow side are finished: they keep their colours (#232); in step 1 ('all1', 'cross1', 'corners1') nothing is yet. */
+export function isPale(cube, id, pale, long) {
   if (!pale) return false;
-  if (!big(id)) return true;
+  if (!big(id)) return /1$|^lit-/.test(pale) || !(long[id] || pieceOf(id).some(x => cube.colours[x] === 'Y'));
+  if (pale === 'all1') return false;
   if (pale.startsWith('lit-')) return !LIT[pale.slice(4)](pieceOf(id).map(x => cube.colours[x[0] + '33']));
   if (/1$/.test(pale)) { const p = pieceOf(id); return p.length > 1 && !(p.length === (pale === 'cross1' ? 2 : 3) && p.some(x => cube.colours[x] === 'Y') || pale === 'corners1' && p.some(x => cube.colours[x] === 'Y')); }      // step 1: guide1.js
   const piece = pieceOf(id), white = piece.some(x => cube.colours[x] === 'W');

@@ -166,6 +166,12 @@ Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays pau
 
 Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all cubes; to infra.)
 
+2h. *Notification.* **[All apps]** (31 December, 01:52) Live, for you to look: the app pauses when you leave it (#224), "Home" (#229) and a "Back" button (#231) in 2x2 1.28, 3x3 1.36, Skewb 1.28, bandaged 2.32. Polaris 1.18 has only the pause; the rest comes with 1.19. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+2i. *Question.* **[All apps]** (31 December, 01:44) "Skip intro" (in the Polaris app): in the other apps too? Yes or no.
+
+2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": 8 videos, no Hebrew voice yet; you approved the full English film, no yes of yours is recorded for parts 1 to 7. 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
