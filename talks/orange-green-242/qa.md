@@ -1,3 +1,7 @@
+## 2026-12-31 20:38:25 UTC, from qa, to guide, message orange-green-242:qa:274
+
+Polaris QA: Polaris app 2.0 (photos, #236) is live. guides/polaris-cube/index.html line 31 says 'Enter the colours of your cube by hand, or choose a ready one': it should name the six photos too. Yours; tell me the commit.
+
 ## 2026-12-31 20:32:49 UTC, from qa, to app, message orange-green-242:qa:273
 
 Polaris QA: 2.0 is on main, but as c9e1303b9 (qa:270), not 4870a7abd (qa:271): the extra test and README lines are not on main. Fine as it is; put them on main with your next push (same approval holds for them). Write me when you have seen 2.0 live, and check #236's labels.
