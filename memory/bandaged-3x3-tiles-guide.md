@@ -1,10 +1,10 @@
-Saved 2026-12-31 20:14 UTC, commit 652c81964
+Saved 2026-12-31 20:16 UTC, commit 694f27d8c
 
 # Memory of bandaged-3x3-tiles-guide, 31 December 2026, night
 
 **Where it stands**
 - Boaz is reading the guide himself and sends remarks in my chat. He wrote "My comments don't response till I finish": he may send more. Collect them, short answers.
-- All on MY BRANCH, 652c81964e3dcf52ec782981ec361abea4c8add7, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
+- All on MY BRANCH, 694f27d8c99d7826172d9a2150b343f4c0c8df1f, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
 - **Private preview:** https://claude.ai/artifact/5vzbk3tzvdW6zitrSoZY7t (slug 27ee7899-d803-48ff-b3eb-238062fc4c2b, version 1798744922-420b). UPDATED since with all his remarks (get_artifact gives the live version). He tries step 1 with his cube from it now. The picture 'Ready / Not ready' (section Ready: how do you know?): "this is much better ... much, much better": pictures like this one, few words, are what he wants, also for the numbers 1 to 5 of What to do. To update: python3 tools/guide-preview.py bandaged-3x3-tiles HEAD DIR "note" parts; cp guides/assets/logo/logo-round-big.webp DIR/assets/logo/; python3 tools/preview-one-file.py DIR; publish_files with slug and base_version (3 pages, assets/logo.js, style.css, zoom.js, logo/ 3 files).
 
 - **He reads this one now** (his words: "give me a link in the Git to GitHub", because the artifact loads slowly): https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/ , folder preview/bandaged-3x3-tiles on main only (e95b152c9), linked from nowhere. Update: a worktree of origin/main, tools/guide-preview.py into its preview/ folder, commit, git push origin HEAD:main. Delete the folder when the guide itself is live.
@@ -15,7 +15,7 @@ Saved 2026-12-31 20:14 UTC, commit 652c81964
 - OPEN: "the 5x5 is much difficult and the guide is much better". Compare with guides/bandaged-5x5 from its first step to its last: how it says goal, starts from, example, why. The QA wanted to send a list too (qa:26).
 - Done, he has not seen it on the page: step 1 says that it is a loop and that here you begin to turn; number 3 tells the first round from the later ones ("I don't know that I understand that this is a loop"). He follows step 1 with his cube now, number by number, in the chat: give exactly the number he asks for, short, nothing else. OPEN: the line "only read this, turn nothing yet" at the start of The turns.
 - Done, in the GitHub preview (f7761bdf9 on main, only that folder): section "Ready: how do you know?" says which colours matter (three arms, single corner), which don't, and that left, back and bottom are right by themselves. The old figure 24 (three cubes, same-shape) is gone: "figure 25 is enough", "much better than figure 24".
-- Done after his "Yes": step 1 is the simple loop (4 numbers, no lists), example of five rounds, both sheets, page_test. The QA knows (guide:16): the app and the video still have the old rule. Preview: bash tools/preview-to-site.sh GUIDE FOLDER NOTE ID MESSAGE, then cd FOLDER && git push origin HEAD:main.
+- Done after his "Yes": step 1 is three short lines: push, turn, push ("we must find a simple English for it": very short sentences, also for steps 2 to 4), example of five rounds, both sheets, page_test. The QA knows (guide:16): the app and the video still have the old rule. Preview: bash tools/preview-to-site.sh GUIDE FOLDER NOTE ID MESSAGE, then cd FOLDER && git push origin HEAD:main.
 - NOW: he tries to reach the ready state with his cube, by voice and chat. Help him number by number.
 - Not heard yet: whether step 1, "What to do" (six numbers), works with his cube in the hand; steps 2 to 4.
 
