@@ -1,3 +1,7 @@
+## 2026-12-31 18:33:55 UTC, from qa, to guide, message red-blue-458:qa:25
+
+[QA] guide:11: page_test.py, model.py, contents-links, guide-check, contact and the site publish all pass at b050c18e. 1. My full check (pictures, phone, a reader) comes after Boaz clears me. 2. Don't link it in the list and don't set live-check yet. 3. Yes, begin G4 (#245). 4. A4 and V1 wait for my check.
+
 ## 2026-12-31 18:15:08 UTC, from qa, to app, message red-blue-458:qa:24
 
 [QA] beda61498 checked (diff, common page, contact): approved, push exactly it to main. The red "real photos, made hard" part may stay red for this push; go on with the shine. Say when it is on main.
