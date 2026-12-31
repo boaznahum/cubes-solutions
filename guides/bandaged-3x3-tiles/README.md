@@ -21,6 +21,8 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 **After a change:** `real3d_guide.py --store FOLDER` in `tools/bandaged-3x3-tiles/` (195 cubes, about half an hour the first time, in the background; with the same `--store` seconds after a change of arrows or words), then `page.py`, `sheet.py`, `sheet_test.py` (solves all 2,520 exchanges with only the sheets) and `page_test.py`: it solves all 440 shapes and all 2,520 exchanges with nothing but what `index.html` says, also the advanced way. A changed picture: raise `V` in `page.py`. To look: `page_shots.cjs`, `shots.cjs`.
 
+**Every step has the same order** (Boaz, 31 December: "the document need to be methodical"): starts from, goal, matters, what to do, then the cases or the example. What steps 2 to 4 share (places, the six, circles, turn by turn) is a chapter before step 2. The example of step 1 is only to look at; it never asks the reader to mix the cube first.
+
 **The page leads by places, not by whole cases:** each case is one circle, then the reader looks again where the pair is. That is the same as `TO_WAIT` and `TO_GATE`, cut in single circles, so the 18 cases are 16 single circles and two rows of four.
 
 **The advanced way** (Boaz, 31 December: both on the page) is solution 1 of [Jaap Scherphuis](https://www.jaapsch.net/puzzles/bandage.htm), phases 2 to 6, in our letters: his U F R L are our R U F B. `JAAP` in `model.py`: 19 sequences, 38.8 turns on average, 59 at most. Not on the page, because not checked: his own way to the shape (phase 1) and his solution 2; the page links to them.

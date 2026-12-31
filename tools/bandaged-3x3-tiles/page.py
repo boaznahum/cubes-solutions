@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231b"
+V = "1231c"
 N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
@@ -71,30 +71,34 @@ def moves():
 def example():
     """The moments of the example of step 1, in words."""
     out, moments = [], F.way_of_step1(M.run(F.START))
-    for k, (_, can, f, stops, mv) in enumerate(moments, 1):
+    for k, (st, can, f, stops, mv) in enumerate(moments, 1):
         if not f:
-            out.append(fig(f"shape-{k}", "Every tile lies as on the solved cube. Step 1 is finished."))
+            out.append(fig(f"shape-{k}", "<strong>The end.</strong> Every tile lies as on the solved cube. Step 1 is finished."))
             break
         side = M.COLOUR[f]
         free = [M.COLOUR[g] for g in can]
         came = M.COLOUR[moments[k - 2][2]] if k > 1 else ""
-        if len(free) > 1:
-            t = f"Free, and not just turned: {' and '.join(free)}. {big(side)} comes first in the order."
-        elif k > 1 and not moments[k - 2][4]:
-            t = f"{big(came)} was a dead end. So the other free side: {side}."
+        now = [M.COLOUR[g] for g in M.free(st)]
+        t = f"<br><strong>Look:</strong> free {'is' if len(now) == 1 else 'are'} {', '.join(now[:-1]) + ' and ' * (len(now) > 1) + now[-1]}.<br><strong>Choose:</strong> "
+        if k > 1 and not moments[k - 2][4]:
+            t += f"{side}, because {came} was a dead end."
+        elif len(free) > 1:
+            t += f"{side}; it comes first in the order."
         else:
-            t = f"{big(side)} is free now, {came} has just been turned."
+            t += f"{side}" + (f"; {came} has just been turned." if came else ".")
+        t += "<br><strong>Turn and stop:</strong> "
         good = [q for q in stops if stops[q][1]]
         if not mv:
-            t += f" Wherever you stop, nothing else gets free: <strong>a dead end</strong>. Leave the {side} side as it was."
+            t += "nothing else gets free anywhere: <strong>a dead end</strong>. Turn it back."
         elif stops[mv][2]:
-            t += f" {code(mv)}: every tile lies right. <strong>Ready.</strong>"
+            t += f"{code(mv)}, because then every tile lies right."
         elif len(good) > 1:
-            t += (f" {len(good)} places to stop. The {side} arm points at " + ", or at ".join(f"{M.COLOUR[stops[q][0]]} (number {M.ARM_LIST[f].index(stops[q][0]) + 1})" for q in good)
+            t += (f"{len(good)} places. The {side} arm points at " + ", or at ".join(f"{M.COLOUR[stops[q][0]]} (number {M.ARM_LIST[f].index(stops[q][0]) + 1})" for q in good)
                   + f". The lowest number wins: {code(mv)}.")
         else:
-            t += f" Only one place to stop: {code(mv)}."
-        out.append(fig(f"shape-{k}", f"<strong>Moment {k}.</strong> {t}"))
+            t += f"only one place: {code(mv)}."
+        t += "<br><strong>Ready?</strong> " + ("Yes." if mv and stops[mv][2] else "No.")
+        out.append(fig(f"shape-{k}", f"<strong>Round {k}.</strong>{t}"))
     return ("\n  " + BACK + "\n  ").join(out)
 
 
@@ -236,26 +240,29 @@ def page():
   {BACK}
 
   <h2 id="shape">{STEP[0]}</h2>
+  <p><strong>Starts from:</strong> any mixed cube.</p>
   <p><strong>Goal:</strong> every tile lies as on the solved cube. Then white, blue and orange are all free, and the arms point like this: <strong>white and green at red, blue at yellow, orange at green.</strong></p>
   <p><strong>Matters:</strong> how the blocks lie, above all the four arms and the single corner.<br><strong>Doesn't matter:</strong> which pair is where. They are grey in this step.</p>
   {fig("goal-1", "The goal of step 1. The pairs lie right, but any pair may be in any of the seven places.")}
   {BACK}
 
-  <h3 id="shape-rule">The rule</h3>
-  <p>The cube is a maze. Mostly only one or two sides can turn. The idea: <strong>turn a side until another side gets free, then turn that one.</strong> Do this again and again:</p>
+  <h3 id="shape-rule">What to do</h3>
+  <p>The cube is a maze: mostly only one or two sides can turn. So you turn one side until another side gets free, then turn that one. Do these four things again and again:</p>
   <ol>
-    <li><strong>Which side?</strong> A free one, but not the one that you have just turned. Two to choose from? <strong>Blue before orange before green before white.</strong></li>
-    <li><strong>How far?</strong> Try the quarter turn, the half turn and the three-quarter turn. Where another side gets free, you can stop.
+    <li><strong>Look:</strong> which sides are free?</li>
+    <li><strong>Choose</strong> a free side, but not the one that you have just turned. Two to choose from? <strong>Blue before orange before green before white.</strong></li>
+    <li><strong>Turn it and stop.</strong> Try its three other places: after a quarter turn, a half turn, a three-quarter turn. You can stop where another side gets free.
       <ul>
-        <li>Does every tile lie right at one of them? Stop there: the step is finished.</li>
         <li>One place to stop: take it.</li>
-        <li>More than one: look where the <strong>arm of the turning side</strong> points, and take the place that comes first in its list, below.</li>
-        <li>None: <strong>a dead end</strong>. Turn the side back to where it was, and go on with the other free side, even if you have just turned that one.</li>
+        <li>More than one: take the one where every tile lies right, if there is one. If not, look where the <strong>arm of the turning side</strong> points, and take the place that comes first in <a href="#lists">its list</a>, below.</li>
+        <li>None: <strong>a dead end</strong>. Turn the side back to where it was. Then turn the other free side, even if you have just turned that one.</li>
       </ul></li>
+    <li><strong>Ready?</strong> Every tile lies right: go to the next step. If not, begin again at 1.</li>
   </ol>
   <p>It takes about 12 turns, and never more than 26.</p>
   {BACK}
   <h3 id="lists">The four lists</h3>
+  <p>For number 3, when there is more than one place to stop.</p>
   <table class="tight">
     <tr><th>Turning side</th><th>Best where its arm points at, in this order</th></tr>{lists}
   </table>
@@ -263,20 +270,20 @@ def page():
   {fig("lists", "The same as a picture: the numbers show where the arm of the turning side should point, 1 is best.")}
   {BACK}
 
-  <h3 id="shape-example">A whole example</h3>
-  <p>To try it on your own cube, begin with the solved one and do {code(F.START)}. It isn't undone the same way: we go by the rule. Each picture shows the cube now, and the three other places of the side that turns. ✓ is the place where we stop.</p>
+  <h3 id="shape-example">An example, from mixed to ready</h3>
+  <p><strong>Only look at this one; you don't have to turn anything.</strong> It shows one mixed cube, and how the four things above bring it to the goal. Yours is mixed in another way, so it needs other turns, but you do the same four things.</p>
+  <p>Each figure is one round. Its first picture is the cube now. The other three show the places where the chosen side can stop; ✓ is the one we take. The next figure begins there.</p>
   {example()}
-  <p>Six turns: {code(" ".join(mv for *_, mv in F.way_of_step1(M.run(F.START)) if mv))}. Your own cube needs other turns, but the same rule.</p>
+  <p>The whole way: {code(" ".join(mv for *_, mv in F.way_of_step1(M.run(F.START)) if mv))}, six turns.</p>
+  <p>Do you want to turn along? Take a solved cube and do {code(F.START)}: then it looks like the first picture of the example.</p>
   {BACK}
 
-  <h2 id="white-green">{STEP[1]}</h2>
-  <p><strong>Goal:</strong> the white-green-red and the white-green-orange pair are home.</p>
-  <p><strong>Matters:</strong> these two pairs, and that the shape stays.<br><strong>Doesn't matter:</strong> the five other pairs. They are grey.</p>
-  {fig("goal-2", "The goal of step 2: both white-green pairs (outlined) are home.")}
+  <h2 id="pairs">For steps 2 to 4: places and circles</h2>
+  <p>Steps 2 to 4 all work the same way: <strong>look at which place a pair lies, and do the circle that sends it on.</strong> For that you need two things: the names of the places, and three circles. Read this once, then go to <a href="#white-green">step 2</a>.</p>
   {BACK}
 
   <h3 id="places">Seven places</h3>
-  <p>From now on every tile lies right. So there are only seven places for the seven pairs, and each place has <strong>the name of the pair that belongs there</strong>. The pictures and the text also give it a number.</p>
+  <p>After step 1 every tile lies right. So there are only seven places for the seven pairs, and each place has <strong>the name of the pair that belongs there</strong>. The pictures and the text also give it a number.</p>
   {fig("places", "The seven places, on the solved cube. Number 7 is at the back, below: you don't see it from the front.")}
   <table class="tight">
       <tr><th></th><th>Place</th></tr>{six_t}
@@ -285,7 +292,7 @@ def page():
   {BACK}
 
   <h3 id="six">The six</h3>
-  <p>One short sequence is in nearly everything from here on. We call it <strong>the six</strong>:</p>
+  <p>One short sequence is in nearly everything of steps 2 to 4. We call it <strong>the six</strong>:</p>
   <p>The six: {six}<br>The six backwards: {back}</p>
   <p>Alone it breaks the shape. The sequences below always put it right again. So do each one <strong>to its end</strong>.</p>
   {fig("six", f"The six, {six}. The cube before each turn, with the turn to do now.")}
@@ -306,10 +313,21 @@ def page():
   <p><strong>The last circle:</strong> the six, then {code("F R2 B' R2")}:</p>
   <p>{code(C["last"])}</p>
   {fig("round-last", f"The last circle: from {place(M.YGR)} to {place(M.YBO)} to {place(M.WBR)}, and back to {place(M.YGR)}.")}
-  <p>All six, turn by turn: <a href="#turn-by-turn">at the end of this step</a>.</p>
+  <p>All six, turn by turn: <a href="#turn-by-turn">below</a>.</p>
   {BACK}
 
-  <h3 id="white-green-plan">The plan</h3>
+  <h3 id="turn-by-turn">The circles, turn by turn</h3>
+  <p>For your first solves. If a side doesn't want to turn, compare your cube with the picture: the arms and the single corner must lie the same.</p>
+  {turn_by_turn()}
+
+  <h2 id="white-green">{STEP[1]}</h2>
+  <p><strong>Starts from:</strong> every tile lies right.</p>
+  <p><strong>Goal:</strong> the white-green-red and the white-green-orange pair are home.</p>
+  <p><strong>Matters:</strong> these two pairs, and that the shape stays.<br><strong>Doesn't matter:</strong> the five other pairs. They are grey.</p>
+  {fig("goal-2", "The goal of step 2: both white-green pairs (outlined) are home.")}
+  {BACK}
+
+  <h3 id="white-green-plan">What to do</h3>
   <p>Both pairs come home together, with one white-green circle:</p>
   <ol>
     <li><a href="#white-green-first">The white-green-red pair</a> <strong>waits</strong> at the place {place(M.WGO)}.</li>
@@ -336,15 +354,21 @@ def page():
   {fig("s2c-both", "The white-green circle takes both home.")}
   {BACK}
 
-  <h3 id="turn-by-turn">The circles, turn by turn</h3>
-  <p>For your first solves. If a side doesn't want to turn, compare your cube with the picture: the arms and the single corner must lie the same.</p>
-  {turn_by_turn()}
-
   <h2 id="yellow">{STEP[2]}</h2>
+  <p><strong>Starts from:</strong> both white-green pairs are home.</p>
   <p><strong>Goal:</strong> the yellow-green-orange and the yellow-blue-red pair are home too.</p>
   <p><strong>Matters:</strong> these two pairs, and that the two white-green pairs stay home.<br><strong>Doesn't matter:</strong> the other three pairs. They are grey.</p>
   {fig("goal-3", "The goal of step 3: these two yellow pairs (outlined) are home as well.")}
-  <p>It goes as in step 2, with the yellow circle: one pair waits, the other goes to the gate, the circle takes both home. The gate is another place now: <strong>{place(M.YBO)}</strong>. Are both home already? Then go to <a href="#last">step 4</a>.</p>
+  {BACK}
+
+  <h3 id="yellow-plan">What to do</h3>
+  <p>The same as in step 2, with the yellow circle and another gate:</p>
+  <ol>
+    <li><a href="#yellow-first">The yellow-green-orange pair</a> <strong>waits</strong> at the place {place(M.YBR)}.</li>
+    <li><a href="#yellow-second">The yellow-blue-red pair</a> goes to the <strong>gate</strong>, now the place {place(M.YBO)}.</li>
+    <li><a href="#yellow-together">The yellow circle</a> moves each of them on by one place: home.</li>
+  </ol>
+  <p>Are both home already? Then go to <a href="#last">step 4</a>.</p>
   {BACK}
 
   <h3 id="yellow-first">1. The yellow-green-orange pair waits</h3>
@@ -363,9 +387,13 @@ def page():
   {BACK}
 
   <h2 id="last">{STEP[3]}</h2>
+  <p><strong>Starts from:</strong> four pairs are home.</p>
   <p><strong>Goal:</strong> the cube is solved.</p>
   <p><strong>Matters:</strong> everything now.<br><strong>Doesn't matter:</strong> nothing any more.</p>
   {fig("goal-4", "The goal: the solved cube.")}
+  {BACK}
+
+  <h3 id="last-plan">What to do</h3>
   <p>Three pairs are left: yellow-green-red, yellow-blue-orange and white-blue-red. Either they are home, or all three have to go round by one place. <strong>Where does the yellow-green-red pair lie?</strong></p>
   {BACK}
   {grid([case("4", r, lambda to: "All three are home: the cube is solved.") for r in F.CASES["4"]])}
