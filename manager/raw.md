@@ -13,3 +13,7 @@ last: 1798686926
 ## new 2026-12-31 07:43 UTC, from infra, now
     CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube infra]** (31 December, 09:43) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
+
+## new 2026-12-31 07:44 UTC, from polaris-qa, now
+    CLEAR REQUEST: polaris-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris QA]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
