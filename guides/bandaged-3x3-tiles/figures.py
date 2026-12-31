@@ -45,9 +45,9 @@ flat = lambda v, s: ((v[0] - v[2]) * C30 * s, ((v[0] + v[2]) * .5 - v[1]) * s)
 class P:
     """One panel. st: the cube. show: the blocks in colour (None: all). shadows: hidden faces. turn: the turn to do now, as an arrow.
     pink: blocks outlined. cyan: pair places outlined. ways: [(pair place, pair place)] arrows. numbers: {place name: text} or a list
-    of (outward side, place, text). title: above the cube; mono: a title in the letters of a sequence; sub: a small line under it."""
+    of (outward side, place, text). title: above the cube; marks: tiles outlined, [(side, places)]; mono: a title in the letters of a sequence; sub: a small line under it."""
 
-    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False):
+    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=()):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         self.tiles = [(c, n, ps, M.BLOCK_OF[homes[0]]) for (c, n, ps), (_, homes) in zip(M.tiles(st), M.TILES)]
 
@@ -177,7 +177,7 @@ def draw(sh, p, ox, oy, s):
         for _, m, ps, b in p.tiles:
             if m != n:
                 continue
-            for on, colour in ((any(set(ps) <= c for c in cyan), CYAN), (b in p.pink, PINK)):
+            for on, colour in ((any(set(ps) <= c for c in cyan), CYAN), (b in p.pink or (n, ps) in p.marks, PINK)):
                 if on:
                     r = ring(ps, n, .06, d)
                     sh.poly(r, ox, oy, s, f'fill="none" stroke="{WHITE}" stroke-width="{(.14 if BW else .24) * s:.1f}" stroke-linejoin="round"')
@@ -347,6 +347,9 @@ def fig_puzzle():
           [alone("fixed", "fixed block", "red and yellow"), alone("single", "single corner", "white, blue, orange")], 2)
     strip("same-pair", "The white-green-red pair at home, and the same pair at another place, all else grey",
           [alone(WGR, "At home", WGR), alone(WGR, "Somewhere else", WGR, lying({WGR: YBO}))], 2)
+    long, small = ((n, ps) for n, ps in (((0, 0, 1), YBR), ((1, 0, 0), "single")) for n, ps in [next((m, q) for _, m, q, b in M_tiles(s) if m == n and b == ps)])
+    strip("tiles", "The solved cube with one long tile and one small tile outlined",
+          [P(s, "L = long tile, S = small tile", shadows=(), marks=[long, small], numbers=[(middle(*long), "L"), (middle(*small), "S")])], 1)
     strip("hold", "The solved cube in its hold: white on top, blue in front, orange on the right; the left side is red, the back green, the bottom yellow",
           [P(s, shadows=("back", "bottom", "left"))], 1)
 
@@ -377,22 +380,33 @@ START = "U F R' F'"                                     # the example of step 1:
 DEAD = "R U F' U"                                       # a cube whose first side is a dead end
 
 
+EVERY = ("back", "bottom", "left")
+
+
+def middle(n, ps):
+    """The middle of a tile, on its side."""
+    return tuple(1.5 * n[i] if n[i] else sum(p[i] for p in ps) / len(ps) for i in range(3))
+
+
 def goal_panel(step, **k):
     show = {1: FRAME, 2: FRAME + [WGR, WGO], 3: FRAME + [WGR, WGO, YGO, YBR], 4: None}[step]
-    return P(M.SOLVED, show=show, **k)
+    return P(M.SOLVED, show=show, **{"shadows": ("back",) if BW else EVERY, **k})
 
 
 def fig_goals():
     strip("story", "Five cubes: mixed; every tile lies right, the pairs grey; the two white-green pairs in colour; two yellow pairs too; solved",
-          [P(M.run(START, lying({WGR: YBO, WGO: YBR, YGO: WBR})), "Mixed"), goal_panel(1, title="After step 1", sub="the shape"),
+          [P(M.run(START, lying({WGR: YBO, WGO: YBR, YGO: WBR})), "Mixed", shadows=EVERY), goal_panel(1, title="After step 1", sub="the shape"),
            goal_panel(2, title="After step 2", sub="two white-green pairs"), goal_panel(3, title="After step 3", sub="two yellow pairs"),
            goal_panel(4, title="After step 4", sub="solved")], 3)
     strip("goal-1", "Goal of step 1: the arms, the fixed block and the single corner as on the solved cube, the pairs grey", [goal_panel(1)], 1)
-    every = ("back", "bottom", "left")
-    strip("same-shape", "Three cubes with all six sides. The solved one; one with the same pattern of long and small tiles but other colours, ready with step 1; one with another pattern, not ready",
-          [P(M.SOLVED, "Solved", "pattern and colours right", shadows=every),
-           P(lying({WGR: YBO, WGO: YBR, YGO: WBR}), "Step 1 is ready", "same pattern, colours mixed", shadows=every),
-           P(M.run(START, lying({WGR: YBO, WGO: YBR, YGO: WBR})), "Not ready", "another pattern", shadows=every)], 2)
+    mixed = M.run(START, lying({WGR: YBO, WGO: YBR, YGO: WBR}))
+    extra = [(n, ps) for _, n, ps, b in M_tiles(mixed) if n in VIEW and len(ps) == 1 and b != "single"]
+    orange = [(n, ps) for _, n, ps, b in M_tiles(mixed) if b == M.ARMS["R"] and n in VIEW and len(ps) == 2]
+    strip("same-shape", "Three cubes with all six sides. The solved one; one with the same pattern of long and small tiles but other colours, ready with step 1; one with another pattern, not ready: two small tiles too many (1, 2) and the orange arm points up (3)",
+          [P(M.SOLVED, "Solved", "pattern and colours right", shadows=EVERY),
+           P(lying({WGR: YBO, WGO: YBR, YGO: WBR}), "Step 1 is ready", "same pattern, colours mixed", shadows=EVERY),
+           P(mixed, "Not ready", "1, 2, 3 are wrong", shadows=EVERY, marks=extra + orange,
+             numbers=[(middle(n, ps), str(k)) for k, (n, ps) in enumerate(extra + orange, 1)])], 2)
     strip("goal-2", "Goal of step 2: the white-green-red and the white-green-orange pair are home, the other pairs grey", [goal_panel(2, pink=[WGR, WGO])], 1)
     strip("goal-3", "Goal of step 3: the yellow-green-orange and the yellow-blue-red pair are home too, three pairs grey", [goal_panel(3, pink=[YGO, YBR])], 1)
     strip("goal-4", "Goal of step 4: the solved cube", [goal_panel(4)], 1)
@@ -535,7 +549,7 @@ def fig_jaap():
                 case(f"a-{NUMBER[pair]}-{NUMBER[at]}", {**{b: b for b in home}, pair: at}, seq, [pair], home, back=True)
         home.append(pair)
         strip(f"a-goal-{NUMBER[pair]}", f"The {pair} pair is home" + (", and " + str(len(home) - 1) + " before it" if len(home) > 1 else ""),
-              [P(M.SOLVED, show=None if len(home) == 5 else FRAME + home, pink=[pair])], 1)
+              [P(M.SOLVED, show=None if len(home) == 5 else FRAME + home, pink=[pair], shadows=EVERY)], 1)
 
 
 def fig_icon():

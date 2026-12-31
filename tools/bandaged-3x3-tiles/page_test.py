@@ -23,8 +23,9 @@ moves = lambda s: re.findall(r"<code>([^<]*)</code>", s)
 LISTS = {f: [FACE[c] for c in names.split(", ")] for f, names in re.findall(r'<tr data-side="(\w)"><td>\w+</td><td>([^<]+)</td>', HTML)}
 assert sorted(LISTS) == sorted("UFRB") and all(len(v) == 4 for v in LISTS.values())
 ORDER = [FACE[c.lower()] for c in re.search(r"<strong>(\w+) before (\w+) before (\w+) before (\w+)\.</strong>", HTML).groups()]
-GOAL = re.search(r"<strong>white and green at (\w+), blue at (\w+), orange at (\w+)\.</strong>", HTML).groups()
-ARMS = dict(zip("UBFR", (FACE[GOAL[0]], FACE[GOAL[0]], FACE[GOAL[1]], FACE[GOAL[2]])))
+assert "<strong>white to the left, blue down, orange to the back.</strong>" in HTML
+ARMS = {"U": "L", "F": "D", "R": "B"}
+VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
 ROWS, seen = {}, 0
 for tag, inside in re.findall(r"<figure( data-step[^>]*)>(.*?)</figure>", HTML, re.S):
     d = dict(re.findall(r'data-(\w+)="([^"]*)"', tag))
@@ -44,7 +45,8 @@ PAIR_OF = {f"A{k}": p for k, p in re.findall(r'data-step="A(\d)" data-pair="([^"
 print(f"ok  read from the page: {len(LISTS)} lists, {seen} cases with a picture, {len(ROWS) - seen} with several circles")
 
 # ---- step 1 ------------------------------------------------------------------------------------------------------------
-ready = lambda st: {"U", "F", "R"} <= set(M.free(st)) and all(M.points_at(st, f) == g for f, g in ARMS.items())
+small = lambda st: [ps[0] for _, n, ps in M.tiles(st) if n in VIEW and len(ps) == 1]
+ready = lambda st: small(st) == [(1, 1, 1)] * 3 and all(M.points_at(st, f) == g for f, g in ARMS.items())
 
 
 def shape(st):

@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231d"
+V = "1231e"
 N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
@@ -177,7 +177,10 @@ def page():
   {BACK}
 
   <h2 id="puzzle">The puzzle</h2>
-  <p>It is a 3x3 with <strong>long tiles</strong>. A long tile covers two squares and joins the two pieces under it. So the pieces don't move alone, but in <strong>blocks</strong>. That is all that is new, and it is a lot: most of the time most sides are blocked.</p>
+  <p>A <strong>tile</strong> is one coloured plate on the cube, what is a sticker on other cubes. Here there are two sizes: a <strong>small tile</strong> covers one square, a <strong>long tile</strong> covers two.</p>
+  {fig("tiles", "Two tiles, outlined: L is a long one, S a small one.")}
+  {BACK}
+  <p>A long tile joins the two pieces under it. So the pieces don't move alone, but in <strong>blocks</strong>. That is all that is new, and it is a lot: most of the time most sides are blocked.</p>
   <p>As on every 3x3 there are three kinds of pieces: a <strong>centre</strong>, in the middle of a side, has one colour; an <strong>edge</strong> has two; a <strong>corner</strong> has three.</p>
   {BACK}
 
@@ -268,12 +271,18 @@ def page():
   <h2 id="shape">{STEP[0]}</h2>
   <p><strong>Starts from:</strong> any mixed cube.</p>
   <p><strong>Goal:</strong> the pattern is right. The colours can still be mixed.</p>
-  <p><strong>The pattern</strong> is only this: where the long tiles lie, and where the small ones. Don't look at the colours. Compare with the solved cube, on all six sides:</p>
-  {fig("same-shape", "The first two cubes have the same pattern: put a long tile of the one on the other, and it fits. Only the colours differ, and that is steps 2 to 4. The third has another pattern: step 1 goes on.")}
+  <p><strong>The pattern</strong> is the picture that the black lines make: where a long tile lies (the coloured plate over two squares), and where a small one (one square). Don't look at the colours.</p>
+  {fig("same-shape", "Solved, ready with step 1, and not ready. The second has the same black lines as the first; only colours differ, and they are for steps 2 to 4.")}
   {BACK}
-  <p><strong>A quick test.</strong> The pattern is right when white, blue and orange can all turn, and the arms point like this: <strong>white and green at red, blue at yellow, orange at green.</strong></p>
+  <p><strong>How do you know that it is ready?</strong> Look only at the three sides that you see, top, front and right:</p>
+  <ol>
+    <li><strong>Small tiles:</strong> there are only three, and they are the single corner, in the middle where the three sides meet. All other tiles are long.</li>
+    <li><strong>Arms:</strong> the long tile in the middle of each side points the right way: <strong>white to the left, blue down, orange to the back.</strong></li>
+  </ol>
+  <p>Both true? Then the hidden sides are right too, and step 1 is ready.</p>
+  <p><strong>Why is the third cube not ready?</strong> Its top has two more small tiles, <strong>1</strong> and <strong>2</strong>. And its orange arm, <strong>3</strong>, points up, not to the back.</p>
   <p><strong>Matters:</strong> how the blocks lie, above all the four arms and the single corner.<br><strong>Doesn't matter:</strong> which pair is where. They are grey in this step.</p>
-  {fig("goal-1", "The quick test: the arms and the single corner lie like this. Grey are the pairs: any pair may be in any of these places.")}
+  {fig("goal-1", "The goal of step 1. In colour: the arms, the fixed block and the single corner. Grey: the pairs; any pair may be in any of these places.")}
   {BACK}
 
   <h3 id="shape-rule">What to do</h3>

@@ -25,7 +25,9 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 **Names** (Boaz, 31 December: "The names of the parts are not so clear", "What is a pair is not clear"): the chapter "The parts and their names" shows what a pair is, then every pair and arm alone, on its own cube. A pair has colours, a place has a number: "place 2 (white-green-orange)".
 
-**Step 1 is told for the hands** (Boaz: "I have no idea to apply it in my cube no method there"): find the single corner, try only the sides that meet there, turn a quarter, try again. Every free side has the single corner in it, in all 440 shapes (`page_test.py`). Its goal is "the pattern is right": where the long and the small tiles lie, without colours; only one of the 440 shapes has the solved cube's pattern.
+**Step 1 is told for the hands** (Boaz: "I have no idea to apply it in my cube no method there"): find the single corner, try only the sides that meet there, turn a quarter, try again. Every free side has the single corner in it, in all 440 shapes (`page_test.py`). Its goal is "the pattern is right": where the long and the small tiles lie, without colours; only one of the 440 shapes has the solved cube's pattern. The three visible sides are enough: only three small tiles there, all of the single corner, and the arms white left, blue down, orange to the back (true for no other of the 440 shapes; `page_test.py` stops by this test).
+
+**Goal pictures** have all three hidden sides (Boaz: "add bottom shadows in the goal of each step"); the black-and-white sheet only the back.
 
 **Possible, not on the page:** one list for all arms in place of four (`one_list.py`): sides blue, green, white, orange; arms green, orange, red, blue, yellow, white; 16.8 turns on average, 37 at most, in place of 11.6 and 26.
 
