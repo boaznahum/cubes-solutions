@@ -34,3 +34,9 @@ last: 1798739349
 
 ## new 2026-12-31 18:26 UTC, from bandaged-3x3-tiles-guide
     CLEARED: bandaged-3x3-tiles-guide. Take its line out of "Clear requests" in QUESTIONS.md.
+
+## new 2026-12-31 18:41 UTC, from 3x3-qa
+    [3x3 QA] #255, Boaz's bug: the App's repair (3x3 app 1.38) is in testing now; not live yet.
+    1. No question, say if wrong: 1.38 is only this repair, so Boaz gets it soon; #219 and #225 come with 1.39.
+    2. Question for Boaz, after it is live: the App read your cube's six sides by eye; they are in the table in #255 (ten real cubes fit them, so the app asks which). After your new photos: is the cube it shows yours?
+    3. For the other QAs (#255, 'Other cubes'): the shared photo reader (apps/shared/net.js, light.js) has the same limit, a lamp on most stickers. Each tries it on its app and answers yes or no with the reason.
