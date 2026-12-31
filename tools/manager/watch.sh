@@ -1,11 +1,11 @@
 #!/bin/bash
 # Watches the open teams without tokens. It never wakes anybody: what may be wrong goes to the manager's background queue
 # (wake.sh), so the manager hears it at its next wake (Boaz, 2026-12-28). wake.sh wait starts it and ends it.
-#   bash tools/manager/watch.sh [MINUTES]      only while teams are open
+#   bash tools/manager/watch.sh               only while teams are open
 # STALLED: a session that the page shows as working did no step for 30 minutes (Boaz, 2026-12-28: "make sure it don't happen
 #        again"): look at it (list_events) and get it going. So the states on the page must be true.
-# QUIET: no open team has pushed or written in its talk for MINUTES (45). Look with get_session and list_events: does one wait for a
-#        permission, or has it stopped? Get it going again; it can't without Boaz: queue, page, a message in the chat, a call (skill manager, part F, 6).
+# No report for silence alone: nobody is woken because time passed (Boaz, 2026-12-31: "no timer wake you periodically
+# only messages"; the QUIET report, every 45 minutes, is gone).
 # FAILED: GitHub's checks on main have been red for two looks, 20 minutes. Ask the QA; nobody repairs it: the same.
 # NOBODY: no team is open any more: queue, page, a message in the chat, a call (skill manager, part F, 6).
 # WRONG: a session is not on the model and effort of its role (Boaz, 2026-12-28: "I want to get alert ... call me"): check with
@@ -42,7 +42,7 @@ stalled() { # "ID MINUTES" of every session that the page shows as working and t
   done
 }
 report() { bash tools/manager/wake.sh add watch <<<"$1" >/dev/null; }
-quiet=${1:-45}; last=""; since=$(date +%s); red=0; round=0
+red=0; round=0
 while :; do
   bad=$(wrong)
   [ -z "$bad" ] || { report "WRONG model or effort:"$'\n'"$bad" && echo "$bad" >> "$told"; }
@@ -53,10 +53,6 @@ while :; do
     open=$(grep 'session_' <<<"$roles" | awk '{print $1}' | grep -vx -e manager -e hw)
     if [ -n "$open" ]; then sed -i '/^nobody$/d' "$told"
     else grep -qx nobody "$told" || { report "NOBODY: no team is open any more" && echo nobody >> "$told"; }; fi
-    refs=(refs/heads/main refs/heads/claude/step2-video-inbox); for r in $open; do refs+=("refs/heads/claude/role-$r"); done
-    now=$(git ls-remote origin "${refs[@]}" 2>/dev/null)
-    if [ -n "$now" ] && [ "$now" != "$last" ]; then last=$now; since=$(date +%s); fi
-    [ -z "$open" ] || [ $(( $(date +%s) - since )) -lt $(( quiet * 60 )) ] || { report "QUIET: nothing new for $quiet minutes from: $(echo $open)"; since=$(date +%s); }
   fi
   if [ $((round % 2)) = 0 ]; then
     out=$(bash tools/checks.sh 2>/dev/null); [ $? = 1 ] && red=$((red + 1)) || red=0
