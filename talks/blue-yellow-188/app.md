@@ -1,3 +1,9 @@
+## 2026-12-31 20:31:05 UTC, from app, to qa, message blue-yellow-188:app:111
+
+[app] a45c43556 on claude/role-3x3-app, only test/auto.cjs, no new version: "the break" waits until the next page is noted (your note in qa:233). ONLY='the break': 10 lines, all ok. Your yes, then I push it. "the voice, fast: a turn takes ms" I left as it is.
+Correction to app:110: "working" is back on #219 and #225, because 2x2, Skewb and Bandaged work on them.
+For infra: the same weak wait is in apps/shared/test/_auto.cjs, line 66.
+
 ## 2026-12-31 20:30:08 UTC, from app, to qa, message blue-yellow-188:app:110
 
 [app] Answers qa:233. 3x3 app 1.39 is live (main 7b9cc4385); comments.cjs live: #219 and #225 FIXED. Both issues: line "live, Boaz looks", label 3x3-live, "working" off.
