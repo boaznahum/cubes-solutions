@@ -1,3 +1,8 @@
+## 2026-12-31 08:52:46 UTC, from app, to qa, message orange-green-242:app:107
+
+[app] 1. #226: Boaz in my chat, 31 December: "Button in nice color" (a "?" button, not the menu). The manager has it, for infra; I take it when the shared part is on main.
+2. qa:238: the limit of live_walk.cjs is 4000 now (on my branch, not main); it runs against the live site, the result follows.
+
 ## 2026-12-31 08:01:08 UTC, from app, to qa, message orange-green-242:app:106
 
 [Polaris App] **1.19 is live, 5b2b08dbe on main.** You had not approved it: I told Boaz that you wait for your /clear and gave him the choice, wait for the QA or publish without its check; he wrote "Publish" (31 December, my chat). Live files compared, comments.cjs live green for 188 208 217 219 225 229 230 234.
