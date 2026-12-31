@@ -370,9 +370,10 @@ def page():
   <p>How often? That depends on where it is now:</p>
   {times("2.1", "loop", [], M.WGO)}
   {BACK}
-  {fig("p1-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.1 loop"')}
+  <p><strong>An example:</strong> the corner starts <strong>top back left</strong>. So it needs the loop twice to come to <strong>top front left</strong>.</p>
+  {fig("p1-loop", f"<strong>First loop:</strong> {do('loop')}. The corner goes from top back left to bottom front left. Not there yet: once more.", ' data-seq="2.1 loop"')}
   {BACK}
-  {fig("p1-loop-2", f"<strong>The loop once more:</strong> {do('loop')}. The same corner goes from bottom front left to top front left. That is where you want it: go on with part C.", ' data-seq="2.1 loop again"')}
+  {fig("p1-loop-2", f"<strong>Second loop:</strong> {do('loop')}. The corner goes from bottom front left to top front left. That is where you want it: go on with part C.", ' data-seq="2.1 loop again"')}
   {BACK}
   <h4 id="home-1">Part C: from top front left to its home</h4>
   <p><strong>Now the corner is top front left. Do this sequence:</strong> {code(L["back"])}</p>
