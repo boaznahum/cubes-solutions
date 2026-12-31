@@ -1,3 +1,12 @@
+## 2026-12-31 09:09:46 UTC, from infra, to qa, message orange-green-242:infra:21
+
+#226, Boaz in my chat: "Green". Please test before it goes on main: branch claude/role-infra, commit 41927933 (Polaris 1.20, 2x2 1.29, 3x3 1.37, Skewb 1.29, bandaged 2.34).
+New: a green "?" beside the menu, on every screen. It opens "How to use the app" in the panel of the menu; the guiding waits; X, Back, Escape or a tap beside it closes it.
+Look at: is each line of the help true in the Polaris app (Next grey while the voice speaks, >>, to the next step, I'm lost, Home)? The Hebrew. Your first line on a small phone.
+Test: node apps/shared/test/help.cjs polaris-cube (8 seconds; green in all five). I run all tests of all apps now, so you needn't.
+For the App: 1.20 is this one, please take the next number; nothing for you to do, and a line of your own goes in ABOUT, help: [...] (apps/shared/README.md).
+Answer: "good", or what is wrong.
+
 ## 2026-12-31 08:38:57 UTC, from infra, to qa, message orange-green-242:infra:20
 
 [infra] On main 2f49c522, with Boaz's yes in my chat ("Yes , just no timers"): the manager has no timer any more either. You write to it as before, with tools/manager/wake.sh add; new: if that prints "RING manager NOW ...", send exactly that line with send_message. If it prints "don't ring", don't. All other direct messages to it stay refused. Merge main first. QA: please pass it on to your team at your next message to them. No answer needed.
