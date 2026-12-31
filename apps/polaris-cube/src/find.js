@@ -58,8 +58,9 @@ export function look(img, near) {
     const all = [], low = Math.min(c.W, c.H);
     for (let r = low * .2; r < low * .53; r *= 1.06) for (let i = 0; i < 12; i++) { const a = (i - 6) * Math.PI / 24, m = r * .85, step = Math.max(2, Math.round(r * .06));
       // the points of the lines once for this size and angle, then only moved over the photo
-      const at = maker(square(0, 0, r, a)), P = FEW.flatMap(([[s, t], ts]) => { const way = across(at(...s), at(...t)); return ts.map(z => [way, ...at(s[0] + (t[0] - s[0]) * z, s[1] + (t[1] - s[1]) * z), (ts.length > 3 ? .5 / 4 : .5 / 16) / ts.length]); }), way = P.map(p => p[0]), dx = P.map(p => Math.round(p[1])), dy = P.map(p => Math.round(p[2])), part = P.map(p => p[3]);
-      for (let y = Math.round(m); y < c.H - m; y += step) for (let x = Math.round(m); x < c.W - m; x += step) { let sum = 0; for (let n = 0; n < P.length; n++) sum += ec(way[n], x + dx[n], y + dy[n]) * part[n]; all.push([sum, a, x, y, r]); } }
+      const at = maker(square(0, 0, r, a)), P = FEW.flatMap(([[s, t], ts]) => { const way = across(at(...s), at(...t)); return ts.map(z => [way, ...at(s[0] + (t[0] - s[0]) * z, s[1] + (t[1] - s[1]) * z), (ts.length > 3 ? .5 / 4 : .5 / 16) / ts.length]); }), way = P.map(p => p[0]), dx = P.map(p => Math.round(p[1])), dy = P.map(p => Math.round(p[2])), part = P.map(p => p[3]), RIMS = 4 * FEW[0][1].length;
+      for (let y = Math.round(m); y < c.H - m; y += step) for (let x = Math.round(m); x < c.W - m; x += step) { let sum = 0; let n = 0; for (; n < RIMS; n++) sum += ec(way[n], x + dx[n], y + dy[n]) * part[n]; if (sum < .1) continue;      // nearly no rim: not here
+        for (; n < P.length; n++) sum += ec(way[n], x + dx[n], y + dy[n]) * part[n]; all.push([sum, a, x, y, r]); } }
     all.sort((x, y) => y[0] - x[0]); const some = [];                // the best, but not ten times the same place
     for (const t of all.slice(0, 9000)) { if (some.length === 60) break; if (!some.some(o => Math.hypot(o[2] - t[2], o[3] - t[3]) < t[4] * .12 && Math.abs(o[4] - t[4]) < t[4] * .1 && Math.abs(o[1] - t[1]) < .2)) some.push(t); }
     first = some.map(t => climb(c, ec, square(t[2], t[3], t[4], t[1]), [2, 1])).sort((x, y) => y[1] - x[1]).slice(0, 25).map(([q]) => q.map(p => p.map(v => v * k)));

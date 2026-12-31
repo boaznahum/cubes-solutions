@@ -5,7 +5,7 @@ import { colourReader, far, labOf, linear, mid } from '../../shared/light.js';
 import { FIELDS, HOME, ROTATIONS, SIDES, SPOTS, away, carried, even } from './hand.js';
 import { PLACES, SPUN } from './photos.js';
 
-const N = PLACES.length, CS = ['Y', 'W', 'B', 'G', 'R', 'O'], TURNS = [0, 1, 2, 3], NEAR = 40, SAME = 1e-6, NUM = Object.fromEntries(CS.map((c, i) => [c, i]));
+const N = PLACES.length, CS = ['Y', 'W', 'B', 'G', 'R', 'O'], TURNS = [0, 1, 2, 3], NEAR = 40, CLEAR = 10, SAME = 1e-6, NUM = Object.fromEntries(CS.map((c, i) => [c, i]));
 /** The field of each side at each place, and back: field -> [side, place]. */
 const SHOWN = SIDES.map(s => PLACES.map(([u, v], i) => (i ? s.cells.filter(c => !c[0].startsWith('star')) : s.cells.filter(c => c[0].startsWith('star'))).map(([id, x, y, w, h]) => [Math.hypot(x + w / 2 - u, y + h / 2 - v), id]).sort((a, b) => a[0] - b[0])[0][1])), AT = Object.fromEntries(SHOWN.flatMap((l, s) => l.map((id, i) => [id, [s, i]])));
 /** ROUND[turns][place]: which place of the photo is there when the photo was turned so many quarters clockwise. */
@@ -43,7 +43,8 @@ export function together(d, centre, cap = 1e6) {
   const least = (k, a) => { const l = kept[k], key = a.reduce((s, v) => s * M + v, 0); if (l[key] < 0) { let m = 1e9; for (const w of WAYS[k]) m = Math.min(m, price(a, w.cols)); l[key] = Math.max(0, m - a.reduce((s, v) => s + own[v], 0)); } return l[key]; };
   const put = [], used = [], order = [0, 1, 4, 3, 5, 2], look = ([f, i]) => put[f][0] * N + ROUND[put[f][1]][i], pieces = SPOTS.map((s, i) => [s.kind, PLACE[i]]).filter(([k]) => k !== 'star');
   const ready = order.map((f, n) => pieces.filter(([, l]) => l.some(x => x[0] === f) && l.every(x => order.indexOf(x[0]) <= n)).sort(([a], [b]) => (a === b ? 0 : a === 'corner' ? -1 : 1)));
-  const ways = d.map(p => TURNS.filter(w => !TURNS.slice(0, w).some(v => PLACES.every((_, i) => CS.every(c => p[ROUND[w][i]][c] === p[ROUND[v][i]][c])))));      // a side that looks the same another way round is tried once
+  // a side that looks the same another way round, a finished one say, is tried once: every field is clearly one colour, and the colours are the same
+  const seen = d.map(p => p.map(q => { const l = CS.map(c => [q[c], c]).sort((x, y) => x[0] - y[0]); return l[1][0] - l[0][0] > CLEAR ? l[0][1] : '?'; })), ways = seen.map(p => TURNS.filter(w => !TURNS.slice(0, w).some(v => PLACES.every((_, i) => p[ROUND[w][i]] !== '?' && p[ROUND[w][i]] === p[ROUND[v][i]]))));
   const tries = [], go = (n, bend) => {
     if (n === 6) { tries.push([plain + bend, put.map(x => x.slice())]); return; }
     for (let p = n ? 1 : 0; p < (n ? 6 : 1); p++) if (!used[p]) {
@@ -59,7 +60,8 @@ export function together(d, centre, cap = 1e6) {
     at.forEach((x, f) => { put[f] = x; }); const here = PLACE.map(l => l.map(look));
     for (const side of [0, 1]) {
       const s = STARS[side]; if (!even(s.of.map(c => s.side.findIndex(f => centre[at[f][0]] === c)))) continue;
-      let sum = 0; const sits = []; for (const { ways: of, to } of GROUPS[side]) { const by = of.map(l => to.map(q => l.reduce((m, cols) => { const v = price(here[q], cols); return v < m[0] ? [v, cols] : m; }, [1e9]))), [v, t] = evenly(by.map(r => r.map(x => x[0]))); sum += v; t.forEach((c, r) => sits.push([to[c], by[r][c][1]])); if (sum > best + NEAR) break; }
+      const by = GROUPS[side].map(({ ways: of, to }) => of.map(l => to.map(q => l.reduce((m, cols) => { const v = price(here[q], cols); return v < m[0] ? [v, cols] : m; }, [1e9])))), cost = by.map(g => g.map(r => r.map(x => x[0]))), floor = cost.map(g => Math.max(g.reduce((s, r) => s + Math.min(...r), 0), g[0].reduce((s, _, c) => s + g.reduce((m, r) => Math.min(m, r[c]), 1e9), 0)));      // floor: what each group costs at least; often it is too much already, and the slow part isn't needed
+      let sum = floor.reduce((s, v) => s + v, 0); const sits = []; for (let g = 0; g < 4 && sum <= best + NEAR; g++) { const [v, t] = evenly(cost[g]); sum += v - floor[g]; t.forEach((c, r) => sits.push([GROUPS[side][g].to[c], by[g][r][c][1]])); }
       if (sum <= best + NEAR) { best = Math.min(best, sum); found.push([sum, at, sits]); }
     }
   }
@@ -69,7 +71,7 @@ export function together(d, centre, cap = 1e6) {
     for (const [q, cols] of sits) SPOTS[q].fields.forEach((id, i) => { const n = look(PLACE[q][i]); colours[id] = read[n] = CS[cols[i]]; where[id] = [Math.floor(n / N), n % N]; });
     return { cost, read: read.join(''), cube: { colours, at: where } };
   });
-  const same = all.filter(x => x.read === all[0].read && x.cost < best + SAME * 100), other = all.find(x => x.read !== all[0].read), cubes = [...new Map(same.map(x => [oneName(x.cube.colours), x.cube]).reverse()).values()].reverse();
+  const same = all.filter(x => x.read === all[0].read && x.cost < best + SAME * 100), other = all.find(x => x.read !== all[0].read), once = (l, name) => [...new Map(l.map(x => [name(x.colours), x]).reverse()).values()].reverse(), cubes = once(once(same.map(x => x.cube), c => FIELDS.map(id => c[id]).join('')), oneName);
   return { cubes, cost: best + stars, strain: best + stars - own.reduce((a, b) => a + b, 0), gap: other ? other.cost - best : NEAR, bent: [...all[0].read].map((c, i) => [Math.floor(i / N), i % N, c]).filter(([p, k, c]) => d[p][k][c] > own[p * N + k] + SAME) };
 }
 
