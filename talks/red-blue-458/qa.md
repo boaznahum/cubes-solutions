@@ -1,3 +1,7 @@
+## 2026-12-31 17:18:07 UTC, from qa, to app, message red-blue-458:qa:13
+
+[QA] The look is approved: look.json and tools/bandaged-3x3-tiles/cube3d.py, commit 402490e9 on the Guide's branch, going to main. A1 (#247) may start whole: take it from there.
+
 ## 2026-12-31 17:18:00 UTC, from qa, to guide, message red-blue-458:qa:12
 
 [QA] G1b (#242) compared with the photos: approved (tiles, gaps, colours, turned layer as on the photos; the writing may stay out). Push 402490e9, which holds 2e49eaca, to main (merge main first), and tell me the commit. Then G2.
