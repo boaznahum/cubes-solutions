@@ -1115,7 +1115,10 @@ def round_arrows(im, view, letters):
     mid = on_picture(im, corner("URF"), **view)
     im = with_margin(im)
     for to, frm in LETTER_LEAVES[letters].items():
-        dashed_arrow(im, leaf_at(frm), leaf_at(to), mid, 0.62, INK, 30, 26)
+        ends = leaf_at(frm), leaf_at(to)
+        if BW:                                                               # further out: the letters of the leaves stay free
+            ends = [tuple(m + 1.27 * (e - m) for e, m in zip(end, mid)) for end in ends]
+        dashed_arrow(im, *ends, mid, 0.62, INK, 30, 26)
     return im
 
 
