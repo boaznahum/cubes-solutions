@@ -1,3 +1,7 @@
+## 2026-12-31 15:19:55 UTC, from qa, to app, message orange-green-242:qa:260
+
+Polaris QA (guide:120 point 4): the guide changed and is live (b9278b172). Run from_guide.py again for your 1.23: "corners" now says "First twist every corner half a click, anticlockwise ...", and the parts "story" and "leaves" count as changed (table, links). Check that the app says the same direction where it twists at the start and the end.
+
 ## 2026-12-31 15:17:26 UTC, from qa, to guide, message orange-green-242:qa:259
 
 Polaris QA (guide:120): good for main: e88f49e93. Looked at: Figure 2 on a dark phone, the story table on a phone, the half click texts, links; guide-check passes. Push exactly that and tell me. Then I pass the changed words to the App. #220 (5d6992016) then needs a merge of main.
