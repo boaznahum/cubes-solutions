@@ -467,7 +467,7 @@ Every issue of every app is named on this page; the check says which one is miss
 
 | Issue | What it was | What to do from the start |
 | --- | --- | --- |
-| #239, #247 to #251 | The bandaged 3x3 with long tiles, and its parts: the cube, the photos, the try-out page, the guiding, the voice | Few cubes can exist (1,108,800): don't read square by square, look for the real cube nearest to the photos |
+| #239, #247 to #251, #254 | The bandaged 3x3 with long tiles, and its parts: the cube, the photos, the try-out page, the guiding, the voice, Jaap Scherphuis's solutions in Advanced | Few cubes can exist (1,108,800): don't read square by square, look for the real cube nearest to the photos |
 | #1 | "The white layer", but it was at the bottom | We said the place ("the top layer, the white one"); Boaz meant the role: "the first layer, the white one". The names of the layers are in one place in the code. A sentence must be true for every cube and every start |
 | #2, #3, #14 | The reader didn't see what a turn is for | Arrows only before the first turn. An arrow ends where the sentence says: the one for `y'` first pointed the wrong way, and only Boaz saw it. A test now compares each arrow with the turn. Its colour must not be one that the guide's cases use |
 | #4 | "I lost the ability to switch language" | A phone that saw the button once must always have it, whatever address it opens |
