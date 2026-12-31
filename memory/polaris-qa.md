@@ -1,3 +1,5 @@
+Saved 2026-12-31 08:46 UTC, commit ecc81ab7e
+
 Saved 2026-12-31 08:39 UTC, commit 5e633b15b
 
 Saved 2026-12-31 08:18 UTC, commit 364e16567
@@ -24,3 +26,5 @@ Published on Boaz's "Publish" (app's chat) without my approval; told Boaz and th
 **Review tools:** tools/polaris-cube/check_all.sh, review_shots.cjs, picture_sheet.py, live_same.py (guide only), speed_look.cjs.
 
 infra:20: manager has no timer now (rules/all-roles.md): after wake.sh add, if it prints "RING manager NOW ...", send exactly that line. Pass this on to guide, app and video in my next message to them.
+
+Later (08:40 UTC): the walk ran: exit 1 "end was not reached" (test stops after 1000 x 1.2 s, still in Step 3); asked the app to raise the limit and run it. So walk (1) is with the app now; labels (2) still mine. The manager-ring rule was passed to the app; still pass to guide and video.
