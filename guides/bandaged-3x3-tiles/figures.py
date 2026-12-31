@@ -379,8 +379,8 @@ def fig_moves():
         strip(nm, f"Before and after {mv.replace(chr(39), '&#39;')}", [P(st, "Before", turn=mv, shadows=sh), P(M.move(st, mv), "After", shadows=sh)], go=mv)
 
 
-START = "U F R' F'"                                     # the example of step 1: one good stop, then two to choose from, then ready
-DEAD = "R U F' U"                                       # a cube whose first side is a dead end
+MIXED = "U F R' F'"                                     # the mixed cube of the story and of the picture "Ready, not ready"
+START = "U' R B2 U' F2"                                 # the example of step 1: five short rounds
 
 
 EVERY = ("back", "bottom", "left")
@@ -398,11 +398,11 @@ def goal_panel(step, **k):
 
 def fig_goals():
     strip("story", "Five cubes: mixed; every tile lies right, the pairs grey; the two white-green pairs in colour; two yellow pairs too; solved",
-          [P(M.run(START, lying({WGR: YBO, WGO: YBR, YGO: WBR})), "Mixed", shadows=EVERY), goal_panel(1, title="After step 1", sub="the shape"),
+          [P(M.run(MIXED, lying({WGR: YBO, WGO: YBR, YGO: WBR})), "Mixed", shadows=EVERY), goal_panel(1, title="After step 1", sub="the shape"),
            goal_panel(2, title="After step 2", sub="two white-green pairs"), goal_panel(3, title="After step 3", sub="two yellow pairs"),
            goal_panel(4, title="After step 4", sub="solved")], 3)
     strip("goal-1", "Goal of step 1: the arms, the fixed block and the single corner as on the solved cube, the pairs grey", [goal_panel(1)], 1)
-    mixed = M.run(START, lying({WGR: YBO, WGO: YBR, YGO: WBR}))
+    mixed = M.run(MIXED, lying({WGR: YBO, WGO: YBR, YGO: WBR}))
     extra = [(n, ps) for _, n, ps, b in M_tiles(mixed) if n in VIEW and len(ps) == 1 and b != "single"]
     orange = [(n, ps) for _, n, ps, b in M_tiles(mixed) if b == M.ARMS["R"] and n in VIEW and len(ps) == 2]
     way = {f: (tuple(1.5 * k for k in M.NORMAL[f])) for f in "UFR"}
@@ -416,59 +416,30 @@ def fig_goals():
     strip("goal-4", "Goal of step 4: the solved cube", [goal_panel(4)], 1)
 
 
-def fig_lists():
-    """For each side that turns: 1 to 4 where its arm may point."""
-    out = []
-    for f, sub in (("U", "White turns"), ("R", "Orange turns"), ("F", "Blue turns"), ("B", "Green turns")):
-        n = M.NORMAL[f]
-        d = 1.5 + (OUT_BY if f == "B" else 0)
-        nums = [(add(tuple(d * k for k in n), M.NORMAL[g], .98), str(k + 1)) for k, g in enumerate(M.ARM_LIST[f])]
-        out.append(P(M.SOLVED, sub, show=[M.ARMS[f]], shadows=("back",) if f == "B" else (), numbers=nums))
-    strip("lists", "Four cubes. White: 1 back, 2 right, 3 left, 4 front. Orange: 1 back, 2 up, 3 down, 4 front. Blue and green: 1 left, 2 down, 3 right, 4 up", out, 2)
-
-
 def way_of_step1(st):
-    """What the page's rule does, moment by moment: [(state, free sides, side, stops {arm points at: (turn, free then)}, turn or "")]"""
-    out, came = [], None
-    while not M.Solver(st).home_shape():
-        can = [f for f in M.SIDE_ORDER if f in M.free(st) and f != came]
-        f, stops = can[0], {}
-        for mv in (f, f + "2", f + "'"):
-            new = M.move(st, mv)
-            stops[mv] = (M.points_at(new, f), [g for g in M.free(new) if g != f], M.Solver(new).home_shape())
-        good = {mv: v for mv, v in stops.items() if v[1]}
-        home = [mv for mv, v in good.items() if v[2]]
-        mv = home[0] if home else min(good, key=lambda q: M.ARM_LIST[f].find(good[q][0])) if good else ""
-        out.append((st, can, f, stops, mv))
-        st, came = (M.move(st, mv) if mv else st), f
-    return out + [(st, [], "", {}, "")]
-
-
-def moment(name, label, st, f, stops, mv):
-    """One round of step 1: the cube now, and the three places where the side can stop. The single corner is outlined; more than one
-    good stop: a number on the arm of the turning side, its place in the list."""
-    several, n = sum(bool(v[1]) for v in stops.values()) > 1 and not stops[mv][2], M.NORMAL[f]
-    d = 1.5 + (OUT_BY if f == "B" else 0)
-    out = [P(st, "Now", f"turn the {M.COLOUR[f]} side", show=FRAME, pink=["single"], turn=mv or f)]
-    for q, part in ((f, "quarter turn"), (f + "2", "half turn"), (f + "'", "three quarters")):
-        at, others, home = stops[q]
-        text = "✓ the pattern is right" if home else "✓ " + " and ".join(M.COLOUR[g] for g in others) + (" turns too" if len(others) == 1 else " turn too") if others else "✗ no other side turns"
-        nums = [(add(tuple(d * k for k in n), M.NORMAL[at], .98), str(M.ARM_LIST[f].index(at) + 1))] if several and others else ()
-        out.append(P(M.move(st, q), f"{part}: {q}", text, show=FRAME, pink=["single"], numbers=nums))
-    strip(name, label, out, 2)
+    """The page's loop: [(state before the round, the side, [(turn, state after it, the other sides that move, ready)])]"""
+    out, before = [], None
+    while M.shape(st) != M.shape(M.SOLVED):
+        f = next(f for f in M.FIRST if f in M.free(st) and f != before)
+        now, turns = st, []
+        while len(turns) < 4 and not (turns and (turns[-1][2] or turns[-1][3])):
+            mv = f + M.ROUND_WAY[f]
+            st = M.move(st, mv)
+            turns.append((mv, st, [g for g in M.free(st) if g != f], M.shape(st) == M.shape(M.SOLVED)))
+        out.append((now, f, turns))
+        before = f
+    return out
 
 
 def fig_step1():
-    k = 0
-    for st, can, f, stops, mv in way_of_step1(M.run(START)):
-        k += 1
-        if not f:
-            strip(f"shape-{k}", "The pattern is right: white and green arm point at red, blue at yellow, orange at green", [P(st, "Ready", show=FRAME)], 1)
-            break
-        moment(f"shape-{k}", f"Step 1, round {k}: the {M.COLOUR[f]} side turns; the cube now and in its three other places", st, f, stops, mv)
-    st, _, f, stops, mv = way_of_step1(M.run(DEAD))[0]
-    assert not mv
-    moment("dead-end", f"A dead end: the {M.COLOUR[f]} side turns, but in none of its places another side gets free", st, f, stops, mv)
+    for k, (st, f, turns) in enumerate(way_of_step1(M.run(START)), 1):
+        out = []
+        for q, (mv, new, others, home) in enumerate(turns):
+            out.append(P(st, f"{M.COLOUR[f]}: {mv}", "a quarter turn" if not q else "another quarter", show=FRAME, pink=["single"], turn=mv))
+            st = new
+        say = "✓ ready" if home else " and ".join(M.COLOUR[g] for g in others) + (" moves now" if len(others) == 1 else " move now")
+        out.append(P(st, "After it", say, show=FRAME, pink=["single"]))
+        strip(f"shape-{k}", f"Step 1, round {k}: the {M.COLOUR[f]} side, quarter by quarter; the single corner is outlined", out, 3)
 
 
 ROUND = {"white-green": (YGR, WGO, WGR), "yellow": (YBR, YGO, YBO), "last": (YGR, YBO, WBR)}
@@ -575,7 +546,7 @@ def draw_all():
     """All groups side by side, into OUT."""
     os.makedirs(OUT, exist_ok=True)
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        for names in pool.map(drawn, (fig_cases, fig_circles, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_lists, fig_step1, fig_icon, fig_bw)):
+        for names in pool.map(drawn, (fig_cases, fig_circles, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_step1, fig_icon, fig_bw)):
             DRAWN.update(names)
 
 

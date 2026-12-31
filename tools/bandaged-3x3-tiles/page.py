@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231f"
+V = "1231g"
 N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
@@ -70,28 +70,18 @@ def moves():
 
 def example():
     """The rounds of the example of step 1, in words."""
-    out, rounds = [], F.way_of_step1(M.run(F.START))
+    out, before, count = [], "", ("", "one quarter", "two quarters", "three quarters")
     listed = lambda x: ", ".join(x[:-1]) + " and " * (len(x) > 1) + x[-1]
-    for k, (st, can, f, stops, mv) in enumerate(rounds, 1):
-        if not f:
-            out.append(fig(f"shape-{k}", "<strong>The end.</strong> The pattern is right. Step 1 is finished."))
-            break
-        side = M.COLOUR[f]
-        now = [M.COLOUR[g] for g in M.free(st)]
-        came = M.COLOUR[rounds[k - 2][2]] if k > 1 else ""
-        t = f"<br><strong>Try the sides at the single corner:</strong> {listed(now)} turn{'s' if len(now) == 1 else ''}.<br><strong>Choose:</strong> {side}"
-        t += f", because {came} has just been turned." if came and len(can) == 1 else ", the first in the order." if len(can) > 1 else "."
-        t += "<br><strong>Turn and push:</strong> "
-        good = [q for q in stops if stops[q][1]]
-        assert mv
-        if stops[mv][2]:
-            t += f"after {code(mv)} the cube is ready. We leave it there."
-        elif len(good) > 1:
-            t += (f"{len(good)} good positions. The {side} arm points at " + ", or at ".join(f"{M.COLOUR[stops[q][0]]} (number {M.ARM_LIST[f].index(stops[q][0]) + 1})" for q in good)
-                  + f". The lowest number wins: {code(mv)}.")
-        else:
-            t += f"only one good position, {code(mv)}. There {listed([M.COLOUR[g] for g in stops[mv][1]])} can turn too."
-        out.append(fig(f"shape-{k}", f"<strong>Round {k}.</strong>{t}"))
+    rounds = F.way_of_step1(M.run(F.START))
+    for k, (st, f, turns) in enumerate(rounds, 1):
+        side, now = M.COLOUR[f], [M.COLOUR[g] for g in M.FIRST if g in M.free(st)]
+        assert len(turns) < 4
+        t = f"{big(listed(now))} move{'s' if len(now) == 1 else ''}"
+        t += f"; {before} was turned in the round before, so take {side}." if before in now and len(now) > 1 else f": take {side}" + (", it comes first." if len(now) > 1 else ".")
+        others = [M.COLOUR[g] for g in turns[-1][2]]
+        t += f" After {count[len(turns)]} " + ("the cube is <strong>ready</strong>." if turns[-1][3] else f"{listed(others)} can move: stop turning.")
+        out.append(fig(f"shape-{k}", f"<strong>Round {k}.</strong> {t}"))
+        before = side
     return ("\n  " + BACK + "\n  ").join(out)
 
 
@@ -149,7 +139,6 @@ def first_rows(step, wait, gate, order):
     return rows(step, says, order)
 
 
-names = lambda f: ", ".join(M.COLOUR[g] for g in M.ARM_LIST[f])
 
 
 def breaks(body):
@@ -169,7 +158,6 @@ def breaks(body):
 def page():
     six, back = code(M.SIX), code(M.SIX_BACK)
     six_t = "".join(f"\n      <tr><td>{k}</td><td>{big(b)}</td></tr>" for b, k in N.items())
-    lists = "".join(f'\n    <tr data-side="{f}"><td>{M.COLOUR[f]}</td><td>{names(f)}</td></tr>' for f in M.SIDE_ORDER)
     body = f"""
   <h2 id="cheat-sheet">Cheat sheet</h2>
   <p>Everything on one printable page: step 1, the three circles, and the advanced way. <a href="cheat-sheet.html"><strong>Open the cheat sheet</strong></a>, then print it from your browser.</p>
@@ -309,6 +297,12 @@ def page():
   <h3 id="dead-end">Nothing else moves, all the way round?</h3>
   <p>After four quarters your side is back where it was. Then take the <strong>other</strong> side that moves, even if you turned that one in the round before.</p>
   <p>You don't have to remember anything, only to go on. It takes about 60 quarter turns, sometimes only a few, and never more than 111.</p>
+  {BACK}
+
+  <h3 id="shape-example">An example, from mixed to ready</h3>
+  <p>One mixed cube, and the same loop until it is ready. Yours is mixed in another way, so it needs other turns, and mostly more rounds. The single corner is outlined, and the arrow is the quarter turn to do.</p>
+  {example()}
+  <p>To follow it with a cube in your hand, take a solved one and do {code(F.START)}: then it looks like the first picture.</p>
   {BACK}
 
   <h2 id="pairs">For steps 2 to 4: places and circles</h2>

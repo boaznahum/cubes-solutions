@@ -296,6 +296,9 @@ JAAP_FIRST = {(WBR, YBO): JAAP[YGO][YBO]}                 # no sequence for this
 # arm of the turning side points at the first of its list; if two sides can be turned, the first in SIDE_ORDER.
 ARM_LIST = {"U": "BRLF", "R": "BUDF", "F": "LDRU", "B": "LDRU"}
 SIDE_ORDER = "FRBU"
+# The page's loop since Boaz's "Yes" (31 December, late): no lists. The first free side of FIRST that isn't the one of the round before,
+# quarter by quarter its own way round, until another side is free; four quarters without one: the other side. The app has the lists.
+FIRST, ROUND_WAY = "FBUR", {"F": "", "B": "", "U": "", "R": "'"}
 # Steps 2 and 3: two pairs go home together. The first one waits at the place of the second, the second one goes to the
 # gate, then the circle takes both home. (first pair, second pair, gate, circle)
 TOGETHER = {"white-green": (WGR, WGO, YGR, "white-green"), "yellow": (YGO, YBR, YBO, "yellow")}

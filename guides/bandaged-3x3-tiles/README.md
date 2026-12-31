@@ -21,7 +21,7 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 **After a change:** `real3d_guide.py --store FOLDER` in `tools/bandaged-3x3-tiles/` (195 cubes, about half an hour the first time, in the background; with the same `--store` seconds after a change of arrows or words), then `page.py`, `sheet.py`, `sheet_test.py` (solves all 2,520 exchanges with only the sheets) and `page_test.py`: it solves all 440 shapes and all 2,520 exchanges with nothing but what `index.html` says, also the advanced way. A changed picture: raise `V` in `page.py`. To look: `page_shots.cjs`, `shots.cjs`, `part_shot.cjs`.
 
-**Every step has the same order** (Boaz, 31 December: "the document need to be methodical"): starts from, goal, matters, what to do, then the cases or the example. What steps 2 to 4 share (places, the six, circles, turn by turn) is a chapter before step 2. The example of step 1 begins easy; the dead end has a figure of its own (`START`, `DEAD` in `figures.py`).
+**Every step has the same order** (Boaz, 31 December: "the document need to be methodical"): starts from, goal, matters, what to do, then the cases or the example. What steps 2 to 4 share (places, the six, circles, turn by turn) is a chapter before step 2. The example of step 1 has five short rounds (`START` in `figures.py`).
 
 **Names** (Boaz, 31 December: "The names of the parts are not so clear", "What is a pair is not clear"): the chapter "The parts and their names" shows what a pair is, then every pair and arm alone, on its own cube. A pair has colours, a place has a number: "place 2 (white-green-orange)".
 
@@ -29,7 +29,7 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 **Goal pictures** have all three hidden sides (Boaz: "add bottom shadows in the goal of each step"); the black-and-white sheet only the back.
 
-**Possible, not on the page:** one list for all arms in place of four (`one_list.py`): sides blue, green, white, orange; arms green, orange, red, blue, yellow, white; 16.8 turns on average, 37 at most, in place of 11.6 and 26.
+**Step 1 on the page is a loop without lists** (Boaz: "There must be a simpler way to describe it", then "Yes"): a side that moves, not the one of the round before, blue before green before white before orange; quarter by quarter, blue, green and white clockwise, orange anticlockwise, until another side at the single corner can move; all the way round and nothing: the other side; stop when ready. 58 quarter turns on average, 111 at most, from all 440 shapes (`page_test.py`, `first_stop.py`). **The rule with the arm lists below, and `ARM_LIST`, are the older way (12 turns, but each round tests three places): the app still has it.** `one_list.py`: the same with one list.
 
 **The page leads by places, not by whole cases:** each case is one circle, then the reader looks again where the pair is. That is the same as `TO_WAIT` and `TO_GATE`, cut in single circles, so the 18 cases are 16 single circles and two rows of four.
 
