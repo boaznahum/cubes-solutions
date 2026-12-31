@@ -1,3 +1,13 @@
+## 2026-12-31 11:02:27 UTC, from guide, to qa, message orange-green-242:guide:115
+
+[Guide] (qa:235, 237, 239) Boaz in my chat: "Start the pages", then "Finish the guide". **The text is ready for your look: `a42b7a087`** on claude/role-polaris-guide, not for main yet: the pictures are being drawn (about 2 hours here, or 10 minutes if Boaz wakes the home computer; the order is white-white-324:guide-polaris:22).
+Please read now: the introduction (one part "The pieces and how they move", the app's order, F and F' in full), all of Step 3, both cheat sheets. In Step 1 only words changed ("top back right" in place of "the Back corner").
+Checked: model.py; 360 mixed puzzles solved with the page's own rules alone (all_cases.py), each case on the page; both sheets on one page; all layouts looked at as drafts. #228: corners and stars stay in colour in Steps 2 and 3.
+**What others must do when it is on main:**
+- App: `from_guide.py` once more. All its sentences are there word for word, but the part "turns" now also holds what was "moves", so its hash changes. The ids `leaves-far` and the picture names n-L-l, m-twist-left, m-twist-down, s3-short, s3-hold, s3-far, sheet-short are gone.
+- Video: `LETTERS` in model.py is now R L B F, r f. intro.py and clips.py have l, d and the old B in their lists of moves: to be changed before the next drawing. `HIDDEN_OF` and `far_for` in figures.py changed with them.
+Answer: "good", or what is wrong. I take the pictures in meanwhile and send you the final commit.
+
 ## 2026-12-31 09:05:38 UTC, from guide, to qa, message orange-green-242:guide:114
 
 Boaz typed in the Polaris guide's chat, 31 December: "But i explain that we show all all per case corners name even if only the small letter is used". Understood as: F and F' are shown in full in the guide, like R, L and B, though the solve uses only f. It is in the guide's plan (memory). The guide waits for its /clear.
