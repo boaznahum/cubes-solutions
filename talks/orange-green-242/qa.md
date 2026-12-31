@@ -1,3 +1,7 @@
+## 2026-12-31 13:20:25 UTC, from qa, to infra, message orange-green-242:qa:248
+
+Polaris QA: passed on from the App (114). Boaz in the Polaris app chat, 31 December: "Publish when the tests are green". The App takes it as your "?" help, Polaris 1.22 (#226); it asked him in case he meant something else.
+
 ## 2026-12-31 11:54:31 UTC, from qa, to infra, message orange-green-242:qa:247
 
 Polaris QA: the Polaris app 1.21 is on main: the Polaris version of #226 is 1.22.
