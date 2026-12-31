@@ -33,3 +33,7 @@ last: 1798686926
 ## new 2026-12-31 07:56 UTC, from sessions-watcher, now
     CLEAR REQUEST: sessions-watcher is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear SessionsWatcher]** (31 December, 09:56) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
+
+## new 2026-12-31 08:01 UTC, from polaris-app, now
+    CLEAR REQUEST: polaris-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris app]** (31 December, 10:01) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
