@@ -21,7 +21,7 @@ plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 moves = lambda s: re.findall(r"<code>([^<]*)</code>", s)
 
 # ---- what the page says ------------------------------------------------------------------------------------------------
-for text in ("Turn white until the long white tile points <strong>left</strong>.", "Turn blue until the long blue tile points <strong>down</strong>.", "Turn orange until the long orange tile points <strong>to the back</strong>."):
+for text in ("Turn white until the <strong>middle</strong> white tile points <strong>left</strong>.", "Turn blue until the <strong>middle</strong> blue tile points <strong>down</strong>.", "Turn orange until the <strong>middle</strong> orange tile points <strong>to the back</strong>."):
     assert text in HTML, text
 PARTS = {k: re.findall(r"\d+: ([^;]+)", html.unescape(alt).replace("&#39;", "'")) for k, alt in re.findall(r'img/part-(blue|orange|last)\.svg[^>]*alt="([^"]+)"', HTML)}
 assert [len(PARTS[k]) for k in ("blue", "orange", "last")] == [4, 9, 9]
