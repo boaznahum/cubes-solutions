@@ -17,7 +17,7 @@ First: `bash tools/role.sh who` (nothing printed = this session has no role yet)
 
 ## The manager is rung, no timer (Boaz, 2026-12-31: "just no timers")
 
-Everything for the manager waits in one background queue on git (`tools/manager/wake.sh`); who writes in it rings you with one line, "inbox: background queue, from ROLE". One ring for many messages.
+Everything for the manager waits in one background queue on git (`tools/manager/wake.sh`); only an urgent message (`--now`) and words Boaz typed (`--boaz`) ring you, with one line, "inbox: background queue, from ROLE" (Boaz, 2026-12-31). All else waits for your next wake.
 
 1. **First at every wake, also when Boaz writes:** `bash tools/manager/wake.sh take`. It looks once at the open teams (`watch.sh`: stuck, wrong model, the site's publishing failed) and gives all that waits.
 2. Handle all of it in one round. What Boaz must see or decide goes to the end of its kind in `QUESTIONS.md`; the rest you pass on or answer. Push.
