@@ -510,12 +510,26 @@ def badge(d, x, y, kind, r=50):
             d.line([(x + a * r, y + b * r) for a, b in line], fill="white", width=15, joint="curve")
 
 
+def step2_moves():
+    """img/s2-cycle.webp, s2-run-1.webp, s2-run-2.webp, of the example STAR_DEMO: what the star moves do, and move by move."""
+    from model import STAR_DEMO, STAR_RUN, star_example, star_places
+    look = dict(size=1240, words=62, **HIDDEN)
+    s0, s1, top, back = star_example(STAR_DEMO)[0]
+    assert (top, back) == ("U", "B") and star_places(s0)["B"] == "U"
+    ours = dict(look, piece="B", place="U", badges=dict(left="safe", right="safe", bottom="safe"))
+    star_arrows(star_panel(s0, **ours), True).save(os.path.join(OUT, "s2-cycle.webp"), quality=88)
+    half = STAR_RUN[:len(STAR_RUN) // 2].strip()                          # the ten moves, the star outlined all the way
+    assert STAR_RUN == f"{half} {half}"
+    line = dict(only=("stars", "corners"), pieces=["star U"], hidden=("back", "right"), wide=3, last=None, home=[("star", "U")] * 5)
+    middle = letter_story(s0, half, "s2-run-1.webp", **line)
+    assert letter_story(middle, half, "s2-run-2.webp", first=6, **line) == s1
+
+
 def step2_pictures():
-    """img/s2-goal.webp: the goal of Step 2; s2-cycle.webp: where the star moves send three stars, and the three safe places;
-    s2-run-1.webp, s2-run-2.webp: the ten moves, the star outlined; s2-demo.webp: the star moves on the solved puzzle; s2-check.webp:
+    """img/s2-goal.webp: the goal of Step 2; s2-demo.webp: the star moves on the solved puzzle; s2-check.webp:
     a star in place and one that isn't; s2-st-*: the example of model.py from start to end; s2-white-*: white opposite its own face.
     All as a cube, so that every star is seen."""
-    from model import START, run, STAR_ALG, STAR_DEMO, STAR_RUN, STAR_STORY, star_example, star_places
+    from model import START, run, STAR_ALG, STAR_STORY, star_example, star_places
 
     def save(im, name):
         im.save(os.path.join(OUT, name), quality=88)
@@ -523,15 +537,6 @@ def step2_pictures():
     look = dict(size=1240, words=62, **HIDDEN)
     save(star_panel(START, **look), "s2-goal.webp")
 
-    s0, s1, top, back = star_example(STAR_DEMO)[0]
-    assert (top, back) == ("U", "B") and star_places(s0)["B"] == "U"
-    ours = dict(look, piece="B", place="U", badges=dict(left="safe", right="safe", bottom="safe"))
-    save(star_arrows(star_panel(s0, **ours), True), "s2-cycle.webp")
-    half = STAR_RUN[:len(STAR_RUN) // 2].strip()                          # the ten moves, the star outlined all the way
-    assert STAR_RUN == f"{half} {half}"
-    line = dict(only=("stars", "corners"), pieces=["star U"], hidden=("back", "right"), wide=3, last=None, home=[("star", "U")] * 5)
-    middle = letter_story(s0, half, "s2-run-1.webp", **line)
-    assert letter_story(middle, half, "s2-run-2.webp", first=6, **line) == s1
     pair([titled(star_arrows(star_panel(START, only=None, **look)), "before", 88), titled(star_panel(run(STAR_ALG), only=None, **look), "after", 88)], "s2-demo.webp")
 
     _, state, top, back = star_example(STAR_STORY)[0]                     # white is in place on top, the star in front isn't
