@@ -250,6 +250,15 @@ assert play({b: b for b in M.PAIRS}, LOOP) == {**{b: b for b in M.PAIRS}, **dict
 assert "4 loops do the same as 1 loop backwards" in HTML and M.run(turned(re.search(r"loop backwards, <code>([^<]*)</code>", HTML)[1])) == M.run(" ".join([LOOP] * 4))
 nxt = dict(re.findall(r"(\w) → (\w)(?=[,.])", re.search(r"each letter is the next one: (.*?)</p>", HTML)[1]))
 assert turned(" ".join(nxt[m[0]] + m[1:] for m in M.to_hand(LOOP).split())) == TABLE["2.2"][-2][1]
-up, front = re.search(r"turn the whole cube, <strong>(\w+) on top, (\w+) in front</strong>, do the loop once", HTML).groups()
-assert {up, front} | {"white"} == {"blue", "orange", "white"} and " ".join({"U": FACE[up], "F": FACE[front], "R": "U"}[m[0]] + m[1:] for m in M.to_hand(LOOP).split()) == TABLE["2.2"][-2][1]
+# home with the loop alone: the whole cube is turned, then the loop takes the corner to its home (step 2.2.2)
+BLUE = rotate("y' x'", SIDE)
+assert BLUE["top"] == "blue" and BLUE["front"] == "orange" and "After <code>y' x'</code> blue is on top and orange in front" in html.unescape(HTML)
+FLOW = html.unescape(re.search(r'<figure data-flow="2.2.2">.*?alt="([^"]*)"', HTML, re.S)[1])
+DOES, PLACES = re.findall(r"Do (.*?)\. ", FLOW), re.findall(rf"(?:Before|After): {WORDS}, (orange|blue) on top", FLOW)
+place = lambda words, hold: next(p for p in M.PAIRS if set(p.split("-")) == {hold[w] for w in words.split()})
+PLACES = [place(w, SIDE if c == "orange" else BLUE) for w, c in PLACES]
+assert DOES[0] == "y' x'" and rotate(DOES[2], BLUE) == SIDE and turned(DOES[1]) == LOOP and len(DOES) == 3 and len(PLACES) == 4
+assert PLACES[0] == PLACES[1] == TABLE["2.2"][-2][0] and PLACES[2] == PLACES[3] == dict(PARTS_2)["2.2"]
+HOLD = {"U": "top", "F": "front", "R": "right"}
+assert " ".join(FACE[BLUE[HOLD[m[0]]]] + m[1:] for m in M.to_hand(LOOP).split()) == TABLE["2.2"][-2][1]      # the same turns as the sequence of step 2.2.2
 print("ok  what the loop does, 4 loops = 1 backwards, the way home in front is the loop with the next letters")

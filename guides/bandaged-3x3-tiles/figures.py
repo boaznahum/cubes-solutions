@@ -40,7 +40,13 @@ NUMBER = {b: k + 1 for k, b in enumerate((*M.LAYER_ORDER, WGO, YGO, YBO))}    # 
 # Where a corner lies, in the hold of steps 2 and 3. No numbers (Boaz, 31 December: "Why need to remember places every piece has its color code").
 AT = {YGR: "bottom back left", WBR: "bottom front right", YBR: "bottom back right", WGR: "bottom front left", WGO: "top front left", YGO: "top back left", YBO: "top back right"}
 
-AT_WHITE = {b: " ".join(w for w, c in (("top", "white"), ("bottom", "yellow"), ("front", "blue"), ("back", "green"), ("left", "red"), ("right", "orange")) if c in b.split("-")) for b in AT}      # the same, held with white on top
+def held_at(top, bottom, front, back, left, right):
+    """The same places, with other sides on top, below, in front ..."""
+    return {b: " ".join(w for w, c in (("top", top), ("bottom", bottom), ("front", front), ("back", back), ("left", left), ("right", right)) if c in b.split("-")) for b in AT}
+
+
+AT_WHITE = held_at("white", "yellow", "blue", "green", "red", "orange")
+AT_BLUE = held_at("blue", "green", "orange", "red", "yellow", "white")
 
 add = lambda a, b, k=1: tuple(x + k * y for x, y in zip(a, b))
 cross = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
@@ -55,7 +61,8 @@ class P:
     def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=(), hold="white", whole=0):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         # hold "orange": the whole cube turned round the single corner, orange on top, white in front, blue on the right
-        self.held = held = (lambda q: (q[2], q[0], q[1])) if hold == "orange" else tuple
+        # hold "blue": the other way round it, blue on top, orange in front, white on the right
+        self.held = held = {"orange": lambda q: (q[2], q[0], q[1]), "blue": lambda q: (q[1], q[2], q[0]), "white": tuple}[hold]
         self.tiles = [(c, held(n), tuple(held(q) for q in ps), M.BLOCK_OF[homes[0]]) for (c, n, ps), (_, homes) in zip(M.tiles(st), M.TILES)]
 
     def block(self, place):
@@ -518,8 +525,20 @@ def fig_now():
            P(lying({YGR: WGO}), "Sub-goal 2", "temporary: " + AT[WGO], **k),
            P(M.SOLVED, "Main goal", "home: " + AT[YGR], **k)], 3)
     k = dict(show=FRAME + [WBR, YGR], pink=[WBR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-2", f"The two sub-goals: the {WBR} corner is {AT[WGR]}; then it is home, {AT[WBR]}",
-          [P(lying({YGR: YGR, WBR: WGR}), "Sub-goal 1", AT[WGR], **k), P(M.SOLVED, "Sub-goal 2", "home, " + AT[WBR], **k)], 2)
+    strip("sub-goals-2", f"The two goals of step 2.2: the {WBR} corner is {AT[WGR]}, the temporary destination; then it is home, {AT[WBR]}",
+          [P(lying({YGR: YGR, WBR: WGR}), "Sub-goal", "temporary: " + AT[WGR], **k), P(M.SOLVED, "Main goal", "home: " + AT[WBR], **k)], 2)
+    st, k = [lying({YGR: YGR, WBR: WGR}), M.SOLVED], {**k, "hold": "blue"}      # home with the loop: the whole cube turned so that its home is in the loop
+    strip("loop-home", f"The {WBR} corner. Before: {AT[WGR]}, orange on top. Do y&#39; x&#39;. After: {AT_BLUE[WGR]}, blue on top. "
+          f"Do {M.LAYER['loop']}. After: {AT_BLUE[WBR]}, blue on top. Do x y. After: {AT[WBR]}, orange on top.".replace("'", "&#39;"),
+          [P(st[0], "Before: " + AT[WGR], "orange on top", whole=-1, **{**k, "hold": "orange"}),
+           P(st[0], "After: " + AT_BLUE[WGR], "blue on top", cyan=[WBR], ways=[(WGR, WBR)], **k),
+           P(st[1], "After: " + AT_BLUE[WBR], "blue on top", whole=1, **k),
+           P(st[1], "After: " + AT[WBR], "orange on top, home", **{**k, "hold": "orange"})],
+          go=["y' x'|the whole cube", M.LAYER["loop"], "x y|the whole cube"])
+    home = [YGR, WBR, YBR]
+    k = dict(show=FRAME + [WGR, *home], pink=[WGR], shadows=LEFT_BACK, hold="orange")
+    strip("sub-goals-4", f"The two goals of step 2.4: the {WGR} corner is {AT[YGO]}, the temporary destination; then it is home, {AT[WGR]}",
+          [P(lying({**{b: b for b in home}, WGR: YGO}), "Sub-goal", "temporary: " + AT[YGO], **k), P(M.SOLVED, "Main goal", "home: " + AT[WGR], **k)], 2)
     for step, (pair, *_) in GO_HOME.items():
         home = [GO_HOME[k][0] for k in range(1, step)]
         for name, x, nm, y in now(step)[:-1]:

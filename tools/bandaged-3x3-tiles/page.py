@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231z"
+V = "1232a"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -72,8 +72,8 @@ def turn_by_turn():
     return "\n  ".join(out)
 
 
-def now(step, words, second="", outside=""):
-    """The "Now" sentences with their pictures. words: what to say at the place where it stops; second: a heading before that place; outside: the place that is not in the loop."""
+def now(step, words, second="", outside="", other=""):
+    """The "Now" sentences with their pictures. words: what to say at the place where it stops; second: a heading before that place; outside: the place that is not in the loop; other: another way home, after that place."""
     pair, nm, goal, last = F.GO_HOME[step]
     rows, out = F.now(step), []
     out.append("<p><strong>Where is it now?</strong> Start there, and go on down until it is home:</p>\n  <ul>" + outside
@@ -86,9 +86,23 @@ def now(step, words, second="", outside=""):
             out.append(f'<p id="{n}"><strong>{head}</strong> {say} {do(s)}</p>\n  '
                        + fig(n, f"Where the {'sequence' if s == last else NAMED[s][4:]} takes it: to {at_(y)}.", f' data-now="2.{step}"') + "\n  " + BACK)
         else:
+            out += [other] if other else []
             out.append(f'<p><strong>{head} It is home. Step 2.{step} is finished.</strong> Go on with step {"2." + str(step + 1) if step < 4 else "3"}.</p>\n  '
                        + fig(n, f"{big(corner(pair))} is home.", f' data-now="2.{step}"') + "\n  " + BACK)
     return "\n  ".join(out)
+
+
+SECOND_2 = f"""<h4 id="home-2">Step 2.2.2: from there to its home</h4>
+  <p><strong>Now:</strong> the corner is bottom front left.</p>
+  <p><strong>Main goal:</strong> the corner is home, bottom front right.</p>
+  <p><strong>What to do:</strong> {code(L["front"])}. Or use only the loop: go to <a href="#only-loop">the other way</a>.</p>
+  <p>It is easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F.</p>"""
+SECOND_4 = f"""<h4 id="home-4">Step 2.4.2: from there to its home</h4>
+  <p><strong>Now:</strong> the corner is top back left.</p>
+  <p><strong>Main goal:</strong> the corner is home, bottom front left.</p>
+  <p><strong>What to do:</strong> {code(L["swap"])}.</p>"""
+OTHER_2 = f"""<p id="only-loop"><strong>The other way, only with the loop.</strong> Is the corner still bottom front left? Do {code("y' x'")}, the loop once, and {code("x y")}. After {code("y' x'")} blue is on top and orange in front. The picture shows all of it, from top to bottom.</p>
+  """ + fig("loop-home", "Before, the algorithm, after ... until the corner is home. The arrows show what the next algorithm does.", ' data-flow="2.2.2"') + "\n  " + BACK
 
 
 def colours(p):
@@ -381,36 +395,45 @@ def page():
   <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
-  <p><strong>The story:</strong> two places are not in the loop. In one of them, bottom back left, the corner of step 2.1 is already home. The other one is <strong>the home of this corner</strong>. So your corner is always in the loop, but its home is not. The loop carries it to <strong>bottom front left</strong>, and from there seven other moves bring it home.</p>
-  <p>So this step has two sub-goals:</p>
+  <p><strong>The story:</strong> two places are not in the loop. In one of them, bottom back left, the corner of step 2.1 is already home. The other one is <strong>the home of this corner</strong>. So your corner is always in the loop, but its home is not. The loop brings it to a <strong>temporary destination</strong>, bottom front left, and from there one sequence brings it home. So there is one sub-goal on the way to the main goal:</p>
   <ul>
-    <li><strong>Sub-goal 1:</strong> the corner is <strong>bottom front left</strong>. The loop brings it there.</li>
-    <li><strong>Sub-goal 2:</strong> the corner is <strong>home, bottom front right</strong>. Seven other moves bring it there.</li>
+    <li><a href="#loop-2">Step 2.2.1</a>, <strong>sub-goal:</strong> the loop brings it to the temporary destination, bottom front left.</li>
+    <li><a href="#home-2">Step 2.2.2</a>, <strong>main goal:</strong> from there, bring it home, bottom front right.</li>
   </ul>
-  {fig("sub-goals-2", "The two sub-goals of step 2.2.")}
+  {fig("sub-goals-2", "The sub-goal and the main goal of step 2.2.")}
   {BACK}
-  <h4>Sub-goal 1: bring it to bottom front left</h4>
+  <h4 id="loop-2">Step 2.2.1: the loop, to the temporary destination</h4>
   <p><strong>Now:</strong> the corner is in the loop.</p>
-  <p><strong>Sub-goal 1:</strong> the corner is bottom front left.</p>
-  {now(2, "Sub-goal 1 is reached.", "<h4>Sub-goal 2: bring it home</h4>\n  <p><strong>Now:</strong> the corner is bottom front left.</p>\n  <p><strong>Sub-goal 2:</strong> the corner is home, bottom front right.</p>")}
-  <p>The last sequence is easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F. Or turn the whole cube, <strong>blue on top, orange in front</strong>, do the loop once, and turn it back.</p>
-  {BACK}
+  <p><strong>Sub-goal:</strong> the corner is bottom front left.</p>
+  <p><strong>What to do:</strong> do the loop, {code(L["loop"])}, again and again, until the corner is bottom front left.</p>
+  {now(2, "This is the temporary destination: the sub-goal is reached.", SECOND_2, other=OTHER_2)}
 
   <h3 id="part-3">Step 2.3: the {c} corner</h3>
   <p>{colours(c)} Is it home already? Go to <a href="#part-4">step 2.4</a>.</p>
   {fig("p3-goal", f"The goal of step 2.3: {corner(c)} is home, {at_(c)}.")}
   {BACK}
   <p><strong>The story:</strong> the corner is in the loop, and <strong>its home too</strong>. So the loop alone brings it home.</p>
-  <p><strong>Do the loop until it is home, bottom back right:</strong> {code(L["loop"])}.</p>
+  <p><strong>Now:</strong> the corner is in the loop.</p>
+  <p><strong>Main goal:</strong> the corner is home, bottom back right. There are no sub-goals here.</p>
+  <p><strong>What to do:</strong> do the loop, {code(L["loop"])}, again and again, until the corner is home.</p>
   {now(3, "")}
 
   <h3 id="part-4">Step 2.4: the {d} corner</h3>
   <p>{colours(d)} Is it home already? Go to <a href="#top">step 3</a>.</p>
   {fig("p4-goal", f"The goal of step 2.4: {corner(d)} is home, {at_(d)}.")}
   {BACK}
-  <p><strong>The story:</strong> no loop now, it would move a corner that is home. <strong>The top circle</strong> moves only the three corners on top. It carries the corner to <strong>top back left</strong>. From there, ten other moves bring it home.</p>
-  <p><strong>Do the top circle until it is top back left:</strong> {code(L["top"])}.</p>
-  {now(4, "This is where we want it.")}
+  <p><strong>The story:</strong> no loop now, it would move a corner that is home. <strong>The top circle</strong> moves only the three corners on top. It brings the corner to a <strong>temporary destination</strong>, top back left, and from there one sequence brings it home. So there is one sub-goal on the way to the main goal:</p>
+  <ul>
+    <li><a href="#top-circle-4">Step 2.4.1</a>, <strong>sub-goal:</strong> the top circle brings it to the temporary destination, top back left.</li>
+    <li><a href="#home-4">Step 2.4.2</a>, <strong>main goal:</strong> from there, bring it home, bottom front left.</li>
+  </ul>
+  {fig("sub-goals-4", "The sub-goal and the main goal of step 2.4.")}
+  {BACK}
+  <h4 id="top-circle-4">Step 2.4.1: the top circle, to the temporary destination</h4>
+  <p><strong>Now:</strong> the corner is on top, at one of three places.</p>
+  <p><strong>Sub-goal:</strong> the corner is top back left.</p>
+  <p><strong>What to do:</strong> do the top circle, {code(L["top"])}, until the corner is top back left.</p>
+  {now(4, "This is the temporary destination: the sub-goal is reached.", SECOND_4)}
 
   <h2 id="top">{STEP[2]}</h2>
   <p><strong>Starts from:</strong> the bottom layer is ready. Orange on top, white in front.</p>
