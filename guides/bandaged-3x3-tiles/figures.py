@@ -534,17 +534,25 @@ IN_THE_WAY = {"2": ({WGR: WGO, WGO: WGR}, ["white-green", "last", "white-green b
               "3": ({WGR: WGR, WGO: WGO, YGO: YBR, YBR: YGO}, ["yellow", "last back", "yellow back", "last"], YBR, YGO, [WGR, WGO])}
 
 
+def way_steps(step):
+    """The four circles one by one: the circle, where the pairs lie before it, and which of the two pairs it moves."""
+    want, circles, second, first, _ = IN_THE_WAY[step]
+    out, at = [], dict(want)
+    for c in circles:
+        st = M.run(M.CIRCLES[c], lying(at))
+        after = {b: where(st, b) for b in at}
+        out.append((c, at, [b for b in (second, first) if after[b] != at[b]]))
+        at = after
+    return out
+
+
 def fig_cases():
     for step, rows in CASES.items():
         for nm, want, circle, pairs, others in rows:
             case(f"s{step}-{nm}", want, M.CIRCLES[circle], pairs, others, back=step != "4" and circle.startswith("last"))
     for step, (want, circles, second, first, others) in IN_THE_WAY.items():
-        st = lying(want)
-        out = [P(st, "Before", show=FRAME + [first, second] + others, pink=[second], shadows=LEFT_BACK, places=[where(st, second)])]
-        for k, c in enumerate(circles):
-            st = M.run(M.CIRCLES[c], st)
-            out.append(P(st, f"After circle {k + 1}", show=FRAME + [first, second] + others, pink=[second], shadows=LEFT_BACK, places=[where(st, second)]))
-        strip(f"s{step}-way", f"The {second} pair, outlined, lies at the home of the {first} pair; after four circles it is at the gate and the other one waits again", out, 3)
+        for k, (c, at, moved) in enumerate(way_steps(step), 1):
+            case(f"s{step}-way-{k}", at, M.CIRCLES[c], moved, [b for b in at if b not in moved])
 
 
 def fig_waits():

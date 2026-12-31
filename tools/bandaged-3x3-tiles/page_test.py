@@ -42,8 +42,12 @@ for tag, inside in re.findall(r"<figure( data-step[^>]*)>(.*?)</figure>", HTML, 
     after = re.search(r"It is at place (\d) now", inside)
     assert not after or HOME[after[1]] == d["to"], plain(inside)
     seen += 1
-for step, at, inside in re.findall(r'<ol class="way" data-step="(\w+)" data-at="([^"]+)">(.*?)</ol>', HTML, re.S):
-    ROWS[step, at] = moves(inside)
+WAYS = re.findall(r'<figure data-way="(\w+)" data-at="([^"]+)">(.*?)</figure>', HTML, re.S)
+assert len(WAYS) == 8
+for step, at, inside in WAYS:
+    seq = moves(inside)[0]
+    assert f"Before and after {seq.replace(chr(39), '&#39;')}:" in inside, seq      # each picture shows its own moves
+    ROWS.setdefault((step, at), []).append(seq)
 TOGETHER = {s: moves(x)[0] for s, x in re.findall(r'<p data-step="(\w+)">(.*?)</p>', HTML)}
 PAIR_OF = {f"A{k}": p for k, p in re.findall(r'data-step="A(\d)" data-pair="([^"]+)"', HTML)}
 print(f"ok  read from the page: the rule of step 1, {seen} cases with a picture, {len(ROWS) - seen} with several circles")

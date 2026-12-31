@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231l"
+V = "1231m"
 N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
@@ -101,11 +101,16 @@ def advanced():
 
 
 def in_the_way(step, first, second):
-    want, circles, *_ = F.IN_THE_WAY[step]
-    lis = "\n    ".join(f"<li>{code(C[c])} ({named(c)}, {link(c)})</li>" for c in circles)
-    return (f'<p><strong>It lies at {place(want[second])}.</strong> That is the home of the other pair, which waits. No single circle takes it to the gate. Do these four, one after the other:</p>\n'
-            f'  <ol class="way" data-step="{step}b" data-at="{want[second]}">\n    {lis}\n  </ol>\n  '
-            + fig(f"s{step}-way", f"Outlined: {pair(second)}. {big(pair(first))} is away for a while and comes back. At the end one waits and the other is at the gate. {go_to(step + chr(98))}") + "\n  " + BACK)
+    """The longest case: four pictures like all the others, each with its own moves."""
+    want, *_ = F.IN_THE_WAY[step]
+    figs = []
+    for k, (c, at, moved) in enumerate(F.way_steps(step), 1):
+        st = M.run(C[c], F.lying(at))
+        goes = " and ".join(f"{pair(b)} goes to {place(F.where(st, b))}" for b in moved)
+        then = "Now do picture " + str(k + 1) + "." if k < 4 else go_to(step + "b")
+        figs.append(fig(f"s{step}-way-{k}", f"<strong>Picture {k} of 4.</strong> {code(C[c])} ({named(c)}, {link(c)}). {big(goes)}. {then}", f' data-way="{step}b" data-at="{want[second]}"'))
+    return (f'<p><strong>It lies at {place(want[second])}?</strong> Then do these four pictures, one after the other.</p>\n'
+            "  " + grid(figs))
 
 
 NEXT = {"2a": ("white-green-second", "2.2"), "2b": ("white-green-together", "2.3"), "3a": ("yellow-second", "3.2"), "3b": ("yellow-together", "3.3")}
