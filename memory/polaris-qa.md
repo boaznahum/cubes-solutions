@@ -1,3 +1,5 @@
+Saved 2026-12-31 08:39 UTC, commit 5e633b15b
+
 Saved 2026-12-31 08:18 UTC, commit 364e16567
 
 # polaris-qa: memory (31 December, about 10:20 Israel)
@@ -20,3 +22,5 @@ Published on Boaz's "Publish" (app's chat) without my approval; told Boaz and th
 
 **Page "Cube sessions":** slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf; tools/manager/row.py + db_write.
 **Review tools:** tools/polaris-cube/check_all.sh, review_shots.cjs, picture_sheet.py, live_same.py (guide only), speed_look.cjs.
+
+infra:20: manager has no timer now (rules/all-roles.md): after wake.sh add, if it prints "RING manager NOW ...", send exactly that line. Pass this on to guide, app and video in my next message to them.
