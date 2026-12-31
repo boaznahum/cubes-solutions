@@ -518,6 +518,8 @@ Every issue of every app is named on this page; the check says which one is miss
 | #49, #54, #56 | In the middle of a step "Advanced" showed another cube: the two ways have different turns, and the page went back to the start of the piece | What is played stays; the other way goes on from the cube in the hand. Test the change of the way in the middle of every step, and compare the cube, not only the step. It must be the cube in the hand, not one from before the last turns (#56). In the 3x3 app (`src/way.js`): nothing turned yet for this piece: at once; else the piece is finished first, and a line says "Advanced starts after this piece" |
 | #60 | "Which one is your cube?" was empty: a new second place of a function got the number in the list from `map` | Test each page that comes up only sometimes, with a cube that brings it up: a solved cube after R |
 | #68 | "This green piece goes to the cyan place", but the orange outline stood where the piece would be after the turn | A test that reads the page like the reader: for each sentence, is the outlined piece the one that is named, at that moment? A test that is begun and complains must be read to the end before the feature goes live |
+| #233 | "Pressing moves no way back": the Polaris list "Moves" had no clear way back to the step | Whatever opens over the guiding has a large button that says where it leads ("Back to your step"); "Back" at the top and the phone's own Back close it too |
+| #234 | The Polaris introduction was long, could not be skipped, and named moves without showing them | An introduction has a quick way to skip it, and plays every move that it names |
 
 **What the QA learned:**
 

@@ -3,7 +3,7 @@
 // The place is looked at where a page ends and no row of moves is under way: inside a row pieces go away and come back. The last step of the 2x2, 3x3 and bandaged one breaks what is done until its end, and says so ("looks broken"): there only the end counts. The colours: on every page. Not looked at: a part that lights up alone while it is said (bandaged, "What is left", #80).
 import fs from 'node:fs';
 const [app, many] = process.argv.slice(2), at = f => new URL(`../../${app}/${f}`, import.meta.url), use = f => import(at(f)), read = f => fs.readFileSync(new URL('../../../guides/' + f, import.meta.url), 'utf8');
-let seed = 11; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; }, pick = l => l[rnd(l.length)], N = +many || 40;
+let seed = 11; const rnd = n => { let t = seed = seed + 0x6D2B79F5 | 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return Math.floor(((t ^ t >>> 14) >>> 0) / 4294967296 * n); }, pick = l => l[rnd(l.length)], N = +many || 40;
 const mixed = (C, moves) => { const c = new C.Cube(C.SOLVED); for (let i = 0; i < 40; i++) c.turn(pick(moves)); return c; };
 
 /** parts, in the order of the guide: {name, stage: the last stage that works on it, mine(piece, colour, square, cube): is this square part of it, right(cube): is it finished}. free: the last stage, which breaks things until its end.
