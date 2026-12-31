@@ -1,10 +1,10 @@
-Saved 2026-12-31 20:29 UTC, commit 4870a7abd
+Saved 2026-12-31 20:38 UTC, commit f73bf0040
 
-Saved 31 December 2026, 22:35 Israel time. All committed and pushed on claude/role-polaris-app (4870a7abd), main merged.
+Saved 31 December 2026, 22:50 Israel time. All committed and pushed (f73bf0040).
 
-**Goal of Boaz (/goal): "finish the app".** 1.24 is live. **2.0 = photo reading (#236) is DONE and with the QA** (talk orange-green-242, app:124 and the message after it). Asked to approve 4870a7abd; the app's own files are the same since 545252627.
+**Goal of Boaz (/goal) "finish the app": 2.0 is LIVE** (main f73bf0040, approved by the QA in qa:270 and qa:271). Photo reading (#236): live-check + polaris-live, comment with what to try; #209: the Polaris line live. Now Boaz tries it with the real cube; his comments come as issues or through the QA.
 
-**When the QA answers:** fix what it finds, or, approved: git push origin HEAD:main (never forced; exactly the approved commit), look at the live page (NODE_PATH=$(npm root -g) node apps/polaris-cube/test/comments.cjs live 236 209 208), then #236: labels todo/working off, live-check and polaris-live on, a short comment with link and footer; the Polaris part of #209. Tell the QA that the guide's line 31 (guides/polaris-cube/index.html) should name photos.
+**Next, only when the QA gives it:** the big lamp (#255), then the open "todo" rows below. The guide's line 31 (photos) is the guide session's job; the QA knows.
 
 **Tests:** all parts of test/qa.py green (two runs; --but=FILE goes on after a cut: a run is longer than 2 hours). #202 is red only on a busy computer. test/photos_all.sh 2 [seed] = photos in every light, 75 s; it tested nothing in qa.py until c9e1303b9.
 **Limits:** lamp on two middle stars: about half right. Big lamp over most of every side (#255): 9 of 16 right, never a wrong one without a warning; up to 25 s. Possible next work: read each field also where it shines least, as the 3x3 1.38 does (apps/beginner-3x3/src/assemble.js). Nobody tried it with a phone in the hand.
