@@ -1,17 +1,17 @@
-Saved 2026-12-31 19:37 UTC, commit a12fc9338
+Saved 2026-12-31 19:41 UTC, commit 3d7098223
 
 # Memory of bandaged-3x3-tiles-guide, 31 December 2026, night
 
 **Where it stands**
 - Boaz is reading the guide himself and sends remarks in my chat. He wrote "My comments don't response till I finish": he may send more. Collect them, short answers.
-- All on MY BRANCH, a12fc9338ef0d399a4a75056fc5c89dce61dadc0, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
+- All on MY BRANCH, 3d70982239ec1d9f0d44cf11f326e9a818961953, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
 - **Private preview:** https://claude.ai/artifact/5vzbk3tzvdW6zitrSoZY7t (slug 27ee7899-d803-48ff-b3eb-238062fc4c2b, version 1798744922-420b). It has the state BEFORE his last remarks: not updated, because a new version reloads the page he is reading. Update when he is done: python3 tools/guide-preview.py bandaged-3x3-tiles HEAD DIR "note" parts; cp guides/assets/logo/logo-round-big.webp DIR/assets/logo/; python3 tools/preview-one-file.py DIR; publish_files with slug and base_version (3 pages, assets/logo.js, style.css, zoom.js, logo/ 3 files).
 
 **His remarks**
 - Done and good: "Pair definition is good", "Names are now perfect".
 - Done now, he hasn't seen it: hidden sides on each goal picture (also the story and the advanced goals); what a tile is, with a picture; how to see that step 1 is ready (three visible sides: only 3 small tiles, arms white left, blue down, orange back) and why the third cube is not ready (1, 2, 3).
 - OPEN: "the 5x5 is much difficult and the guide is much better". Compare with guides/bandaged-5x5 from its first step to its last: how it says goal, starts from, example, why. The QA wanted to send a list too (qa:26).
-- OPEN: "What to do , do we start with step 1 or step before it is the turn of face ?" I answered: solving starts at step 1; the chapters before it (parts, turns) are only to read. The page must say so itself: a line at the start of "The turns" ("only read this, turn nothing yet") and at the start of step 1 ("Here you begin to turn"), and perhaps the same in the contents.
+- Done, he has not seen it on the page: step 1 says that it is a loop and that here you begin to turn; number 3 tells the first round from the later ones ("I don't know that I understand that this is a loop"). He follows step 1 with his cube now, number by number, in the chat: give exactly the number he asks for, short, nothing else. OPEN: the line "only read this, turn nothing yet" at the start of The turns.
 - Not heard yet: whether step 1, "What to do" (six numbers), works with his cube in the hand; steps 2 to 4.
 
 **How it is made**
