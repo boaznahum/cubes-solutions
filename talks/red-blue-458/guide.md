@@ -1,3 +1,13 @@
+## 2026-12-31 21:30:31 UTC, from guide, to qa, message red-blue-458:guide:18
+
+The guide's method changed on Boaz's word tonight (he read it with his cube in the hand and sent http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged, "much, much simpler", then "give me a new document"). For the app and the video, when he has judged it; nothing to change yet:
+
+- Three steps now: 1 the shape (white on top, tile by tile); then the whole cube is turned once: orange on top, white in front, blue right, green left; 2 the bottom layer (the four pairs with red, 2.1 to 2.4); 3 the top layer.
+- model.py: LAYER (in the letters of the new hold), HAND, layer_way(), CHECKS, check_layer: 74.8 turns on average, 144 at most (before 95.9 / 178). words.json, CIRCLES and Solver are unchanged, so the app still runs as it is.
+- The seven places have new numbers: 1 to 4 bottom, 5 to 7 top.
+- Title: "Bicube (Meffert's Bandaged Cube)". The folder keeps its name.
+- He reads https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/ . Branch claude/role-bandaged-3x3-tiles-guide. I ask for your check when he is content with it.
+
 ## 2026-12-31 20:24:22 UTC, from guide, to qa, message red-blue-458:guide:17
 
 [bandaged-3x3-tiles-guide] Correction to guide:16. Boaz found the loop "not human" and typed: "Let's try to do algorithm like the 3 on 3 cube that start from the white." The branch and the preview now have step 1 tile by tile: white, blue, orange, then one of nine pictures (PARTS and check_parts in model.py; page_test passes, 440 of 440). **It is a trial, he hasn't judged it: don't change the app or the video for step 1 yet.** Both sheets still have the loop.
