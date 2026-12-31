@@ -1,24 +1,28 @@
-Saved 2026-12-31 14:46 UTC, commit 1c4cdc403
+Saved 2026-12-31 15:01 UTC, commit aa51184ea
 
-# polaris-guide: memory (2026-12-31, 13:05 Israel time, before a clear)
+# polaris-guide: memory (2026-12-31, 17:01 Israel time, before a clear)
 
-**DONE AND LIVE since 16:41 (aa434dce8). NEXT: #220, the links into the app (below).** Earlier: Boaz in this chat today: "Start the pages", "Finish the guide".** The guide with the new letters, the new Step 3 (#227), the introduction in the app's order (#235), finished pieces in colour (#228). **All text, model, cheat sheets, README, layouts are done and pushed on claude/role-polaris-guide.**
+**The guide itself is live (aa434dce8). NOW: #220, the links into the app: done, on claude/role-polaris-guide, waits for the app.**
 
-### 1. Where it stands
-Guide live, the QA told (guide:118), comments and live-check on #227, #235, #228 written. The clips are the Video's.
+## Where it stands
+- Commit 5d6992016 (page, tools, READMEs): the QA wrote "good, links and captions only" (qa:258). After it only `tools/polaris-cube/app_swap.py` and its README line were committed: the QA hasn't approved that commit, name it when you report.
+- **Not on main, on purpose:** the QA writes when the app is live. The App needs first: ready cubes p14 to p20 (`app_examples.py --json`), page ids `gaps` and `stays` in the introduction; a wish: "This is an example" in place of "Your cube must look like this now" (guide:119).
+- #220 has the label `working`.
 
-### 3. New work, after or together with that: #220, links from the guide's examples into the app
-qa:244 (read, not answered): Boaz in the App's chat, "Can the guide start add links to steps ?", answered yes. The app side is live: #learn=moves&step=R (R' is Rp), front, star, corners; #ready=p08&step=2.1, #ready=p09&step=3.1. Format: apps/polaris-cube/src/link.js; ids: cubes.json. An example that no ready cube has: tell the App. **qa:246: app 1.21 is live, Boaz: "Ok when app done inform the guide it can embed links in the guide". So the links go with the letters and Step 3: put them in while the pictures are drawn.**
+## Next, when the QA says the app is live
+1. Merge origin/main. 2. In the background: `NODE_PATH=$(npm root -g) node tools/polaris-cube/app_links.cjs OUT` (some minutes; 46 links, no bad line; ONLY=ready or ONLY=learn for a part). The App may have given other ids: then change the links and IDS in app_examples.py. 3. The checks of HOW-TO-MAKE-A-GUIDE.md. 4. `git push origin HEAD:main`, look at the live page, `tools/polaris-cube/live_same.py`. 5. #220: comment, `working` off, `live-check` and `polaris-live` on. Tell the QA.
 
-## How it is built now
-- model.py: LETTERS R L B F r f (B = ULB, F = DLF), ELEVATOR, LAST, LAST_BACK, GET_READY, LETTER_LEAVES, step3(), check_step3.
-- figures.py: STEP3, DONE, VIEW3 and MOVE_VIEW3 (yaw -10; the hidden faces keep the look of yaw -25), step3_pictures (front, ready, elevator, swap, last, ring), step3_round, FAR_B and NAME_UP (the back face behind the arrow of B), n-gaps, n-R-r.
-- all_cases.py step3() solves by the page's own list; 360 puzzles, at most 21 sequences, 85 % of solves have one or two corners at the very end.
-- Text: guides/polaris-cube/index.html; from_guide.py takes sentences from the parts turns, corners, stars, story: keep them word for word.
+## How the links are built
+- `<span class="inapp">` in the figcaption; not printed. "This puzzle" = the picture's own puzzle; "another" or "the same case" = a different one with that case.
+- Links stay inside figures: from_guide.py (app) strips figures, so its hashes don't change. `from_guide.py` WRITES guide.js when it is run with anything but --check: never run it here without --check.
+- No link: corner 2 at the bottom back left (the app never meets it).
 
-### Always
-**No timers, no listener:** `role.sh news` at the start, when rung, before a turn ends; after each talk.sh send ring the one it names with send_message; the manager is rung only for --now and --boaz. Effort medium. Scripts never stay in the scratch folder.
-Boaz writes in this chat himself; often on a voice call too, that record is background only. Times in Israel time, links as markdown.
+## How the guide is built
+- model.py: LETTERS R L B F r f (B = ULB, F = DLF), ELEVATOR, LAST, LAST_BACK, GET_READY, check_step3. figures.py: STEP3, VIEW3 and MOVE_VIEW3 (yaw -10), step3_pictures. Pictures: tools/polaris-cube/real3d_guide.py, never figures.py alone. all_cases.py solves by the page's own list.
+- from_guide.py takes sentences from the parts turns, corners, stars, story: keep them word for word.
+
+## Always
+No timers, no listener: `role.sh news` at the start, when rung, before a turn ends; after each talk.sh send ring the one it names. Opus, effort medium. Commands under a minute, long ones in the background. No scripts left in the scratch folder. Times in Israel time.
 
 ## Open
-#218 (arrows), #120, #194, #155 wait for Boaz or the QA. The app's introduction: nothing for the guide.
+#218 (arrows), #120, #194, #155 wait for Boaz or the QA. The clips with the new letters are the Video's.
