@@ -347,8 +347,8 @@ def page():
   <p><strong>The story:</strong> two places are not in the loop. One is <strong>its home</strong>, bottom back left. So the loop can't bring it home, only to top front left, and from there other moves do it. The other one is bottom front right: from there the corner must first come into the loop.</p>
   <ul>
     <li><strong>Part A:</strong> is it bottom front right? Bring it into the loop. If not, skip this part.</li>
-    <li><strong>Part B:</strong> the loop, until it is top front left.</li>
-    <li><strong>Part C:</strong> seven other moves, from top front left to its home. Finished.</li>
+    <li><strong>Part B, first:</strong> the loop, until it is top front left.</li>
+    <li><strong>Part B, then:</strong> seven other moves, from top front left to its home. Finished.</li>
   </ul>
   {BACK}
   <h4 id="stuck">Part A: is it bottom front right?</h4>
@@ -360,11 +360,12 @@ def page():
   {BACK}
   {fig("p1-turned-2", f"<strong>The loop once more:</strong> {code(L['loop'])}. The corner goes from {F.AT_WHITE[M.YGO]} to {F.AT_WHITE[M.WGO]}.", ' data-white="2"')}
   {BACK}
-  {fig("p1-turn-back", "Turn the whole cube back: orange on top, white in front. The corner is top front left. Skip part B, go to <a href='#home-1'>part C</a>.")}
+  {fig("p1-turn-back", "Turn the whole cube back: orange on top, white in front. The corner is top front left. So skip the loop: go to <a href='#home-1'>part B, number 2</a>.")}
   {BACK}
 
-  <h4 id="loop-1">Part B: the loop, until it is top front left</h4>
-  <p><strong>Do the loop:</strong> {code(L["loop"])}. Look where the corner is. Not top front left yet? Do the loop again.</p>
+  <h4 id="loop-1">Part B: bring it home</h4>
+  <p><strong>1. Do the loop until the corner is top front left:</strong> {code(L["loop"])}</p>
+  <p>After each loop look where the corner is. Not top front left yet? Do the loop again.</p>
   {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to top front left.")}
   {BACK}
   <p>How often? That depends on where it is now:</p>
@@ -373,10 +374,9 @@ def page():
   <p><strong>An example:</strong> the corner starts <strong>top back left</strong>. So it needs the loop twice to come to <strong>top front left</strong>.</p>
   {fig("p1-loop", f"<strong>First loop:</strong> {do('loop')}. The corner goes from top back left to bottom front left. Not there yet: once more.", ' data-seq="2.1 loop"')}
   {BACK}
-  {fig("p1-loop-2", f"<strong>Second loop:</strong> {do('loop')}. The corner goes from bottom front left to top front left. That is where you want it: go on with part C.", ' data-seq="2.1 loop again"')}
+  {fig("p1-loop-2", f"<strong>Second loop:</strong> {do('loop')}. The corner goes from bottom front left to top front left. That is where you want it: go on with number 2.", ' data-seq="2.1 loop again"')}
   {BACK}
-  <h4 id="home-1">Part C: from top front left to its home</h4>
-  <p><strong>Now the corner is top front left. Do this sequence:</strong> {code(L["back"])}</p>
+  <p id="home-1"><strong>2. Now it is top front left. Bring it home, to bottom back left:</strong> {code(L["back"])}</p>
   {fig("p1-home", f"<strong>From top front left to its home, bottom back left:</strong> {do('back')}. <strong>Now it is home. Step 2.1 is finished.</strong> Go on with step 2.2.", ' data-seq="2.1 home"')}
   {BACK}
   <h3 id="part-2">Step 2.2: the {b} corner</h3>
