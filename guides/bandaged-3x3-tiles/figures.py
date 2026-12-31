@@ -237,6 +237,7 @@ def strip(name, label, panels, cols=2, go=None, big=38):
                 x = (k % n) * (cw + gap) + (w - cw) / 2 * (not wide)
                 mid = x + cw / 2
                 tx = mid + (r[0] - r[1]) * s / 2 - .9 * s * corner              # the middle of the words
+                tx = max(tx, x + 4 + max(.31 * 18 * len(p.title), .26 * 14 * len(p.sub)))      # not over the left edge
                 ox, oy = mid + (r[0] - r[1]) * s / 2, y + head + up
                 if p.title:
                     sh.text(tx, y + 22, p.title, 18, True, "ink mono" if p.mono else "ink")
@@ -342,8 +343,8 @@ def fig_free():
     arm = next(st for st in states if M.blockers(st, "U") == ["arm-blue", YBO])     # an arm in the way is never alone
     pair = max((st for st in states if len(M.blockers(st, "U")) == 1 and M.blockers(st, "U")[0] in PAIRS), key=lambda st: seen(st, M.blockers(st, "U")[0]))
     strip("free", "Three cubes. An arm points up at white: white is blocked. A pair stands half in the white layer: blocked. Nothing crosses the edge of the white layer: free",
-          [P(arm, "Blocked by an arm", "The blue arm points at white", pink=["arm-blue"], shadows=()),
-           P(pair, "Blocked by a pair", "It stands half in the white layer", pink=M.blockers(pair, "U"), shadows=()),
+          [P(arm, "Blocked by an arm", "It points at white", pink=["arm-blue"], shadows=()),
+           P(pair, "Blocked by a pair", "Half in the white layer", pink=M.blockers(pair, "U"), shadows=()),
            P(M.SOLVED, "Free", "Nothing crosses its edge", turn="U", shadows=())], 3)
 
 
