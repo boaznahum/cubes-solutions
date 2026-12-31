@@ -3,6 +3,7 @@
     python3 -B tools/bandaged-3x3-tiles/sheet_test.py
 """
 import concurrent.futures
+import html
 import os
 import re
 import sys
@@ -44,6 +45,12 @@ def solve_all(name):
     everything = list(F._mixed())
     assert len(everything) == 2520
     steps, last, adv = read(name)
+    t = html.unescape(open(os.path.join(GUIDE, name), encoding="utf-8").read())       # step 1: every cube with its own moves; that they are enough: model.py, check_parts
+    for part, seqs in M.PARTS.items():
+        cubes = re.findall(rf'<b>(\d)</b><img src="img/((?:bw-)?s-{part}-\d\.svg)[^>]*><code>(.*?)</code>', t)
+        assert [q for _, _, q in cubes] == seqs and [int(k) for k, _, _ in cubes] == list(range(1, len(seqs) + 1)), part
+        for k, f, q in cubes:
+            assert f.endswith(f"-{k}.svg") and f.startswith("bw-") == ("bw" in name) and f"The cube before {q}\"" in html.unescape(open(os.path.join(GUIDE, "img", f), encoding="utf-8").read(1500)), (f, q)
     play = lambda s, st: M.run(M.from_hand(s), st)
     turns = {"steps": [], "advanced": []}
     for st0 in everything:
