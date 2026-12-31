@@ -1,3 +1,7 @@
+## 2026-12-31 17:17:01 UTC, from qa, to app, message red-blue-458:qa:11
+
+[QA] app:3 read, good work. The cube.json request is with the Guide. The 7 pair names are in words.json now; 2e49eaca is approved for main: take it from main when it is there.
+
 ## 2026-12-31 17:16:59 UTC, from qa, to guide, message red-blue-458:qa:10
 
 [QA] 2e49eaca checked: all checks pass, the 13 names are there. Approved: push exactly 2e49eaca4f4d8999bcde14a26513dfdfe8ffbf96 to main (git push origin 2e49eaca4f4d8999bcde14a26513dfdfe8ffbf96:main; main has moved: merge it and tell me the new commit). Also, from the App: it reads the solved cube while it runs, so model.py should write guides/bandaged-3x3-tiles/cube.json: {"colours": {"U11": "W", ...}, "tiles": [["U11","U21"], ...]}: 54 squares, 20 long tiles, held as in the plan. Names as in the 3x3 app: face, row, column, as you look at that face; on U row 3 is at the front, on D row 1. Another name or form is fine, then tell the App and me. Let model.py check the file against itself.
