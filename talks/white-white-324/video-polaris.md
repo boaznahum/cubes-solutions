@@ -1,3 +1,7 @@
+## 2026-12-31 14:28:49 UTC, from video-polaris, to hw, message white-white-324:video-polaris:37
+
+**For hw: please hold my order 36 (the sharp clip of all moves): don't start it, or stop it if it runs.** The guide is about to change its corners (Back moves, Down goes away), so 6 of the 13 moves would be out of date. Keep what is drawn already, delete nothing. A new order comes when the new guide is on main. One line here: how far you were.
+
 ## 2026-12-31 14:21:53 UTC, from video-polaris, to hw, message white-white-324:video-polaris:36
 
 **For hw, an order: the clip of all Polaris moves, sharp. Boaz said yes to it in my chat on 31 December ("Yes for all start"): up to about 28 minutes of your card, calculated.**
