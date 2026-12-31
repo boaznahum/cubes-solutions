@@ -14,6 +14,8 @@ main { max-width: 640px; padding-top: .3rem; }      /* no empty strip above the 
 .crumb { display: flex; justify-content: space-between; align-items: center; }
 #menuBtn { width: 44px; height: 44px; margin: -.5rem 0; margin-inline-start: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: inline-grid; place-items: center; vertical-align: middle; }
 .home { white-space: nowrap; display: inline-flex; align-items: center; position: relative; } #version { margin-inline-start: 0; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
+#helpBtn { width: 40px; height: 44px; min-height: 48px; margin: -.5rem 0; margin-inline-end: 2px; padding: 0; border: 0; background: none; display: inline-grid; place-items: center; } #helpBtn i { display: grid; place-items: center; box-sizing: border-box; width: 26px; height: 26px; padding-top: 1px; border-radius: 50%; background: #0b8457; color: #fff; font: 700 17px/1 system-ui, sans-serif; }
+.guiding #helpBtn { position: relative; } @media (max-width: 374px) { .guiding #menuBtn { width: 34px; margin-inline-start: -6px; } .guiding #helpBtn { width: 28px; } .guiding #helpBtn i { width: 24px; height: 24px; font-size: 16px; } .guiding #helpBtn::after { content: ""; position: absolute; inset: 0; inset-inline-end: -22px; } }      /* four links beside it: closer together, and the version stays (#98, #128). A tap on the version is a tap on the "?" */
 /* the logo (#214): at the top left, also in Hebrew; not where "I'm lost" stands: no room on a small phone. Tested by ../shared/test/logo.cjs */
 #logo { flex: none; width: 28px; height: 28px; margin-right: 12px; } .crumb > .home { margin-inline-end: auto; } [dir=rtl] #logo { order: 9; margin-right: 4px; } .crumb:has(> #tools:not([hidden])) > #logo { display: none; }
 .early { animation: early 1s ease-in-out infinite alternate; } @keyframes early { to { opacity: .4; } }
@@ -22,7 +24,7 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 .go { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
 #ways { display: flex; gap: .4rem; } #ways > * { flex: 1 1 0; min-width: 0; box-sizing: border-box; position: relative; display: grid; justify-items: center; align-content: center; gap: .15rem; padding: .4rem .1rem; min-height: 60px; font-size: .8rem; line-height: 1.2; white-space: nowrap; }
 #ways svg { width: 1.8rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #ways input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-@media (max-width: 359px) { #ways > * { font-size: .7rem; } }
+@media (max-width: 359px) { #ways > * { font-size: .7rem; } } @media (max-height: 480px) and (min-width: 560px) and (max-width: 700px) { #ways > * { font-size: .7rem; white-space: normal; } }
 /* by hand: the fields aren't rectangles, so their edge is the same shape a little larger behind them */ #check .cube { height: clamp(90px, calc(50svh - 145px), 300px); } #check .row { position: sticky; bottom: 0; margin: 0; padding: .3rem 0; background: var(--bg); } #hand .face button { background: var(--muted); } #hand .face .has { background: #55524a; } #hand .face .wrong { background: repeating-linear-gradient(45deg, #111 0 4px, #ff2bd6 4px 9px); } #hand .face button i { inset: 0; border: 0; border-radius: 0; outline: 0; clip-path: inherit; transform: scale(.95); } #hand .face .wrong i { transform: scale(.72); } #hand .face button:focus-visible { background: var(--accent); } #hand .sides i { border-radius: 0; box-shadow: none; } #hand .sides i.wrong { outline: 0; background: repeating-linear-gradient(45deg, #111 0 2px, #ff2bd6 2px 4px) !important; } #hand .sides button:has(.wrong) { border-color: #ff2bd6; }
 /* the cube beside the side: square, and large enough to see how it turns */ #hand canvas { flex: none; width: 80px; height: 80px; }
 @media (orientation: portrait) { #hand .face { width: max(160px, min(100vw - 135px, 100svh - 387px, 320px)); } } @media (max-height: 480px) and (min-width: 560px) { #hand .face { width: min(24vw, 56svh); } }
@@ -32,8 +34,8 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 @media (max-width: 350px) { .guiding .crumb, .guiding .crumb .link { font-size: .8rem; } .guiding .crumb .link { padding-inline: .2rem; } }
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
 #safe { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: 1rem 0 0; }
-#mine, #puzzle { width: 100%; margin-top: .6rem; } #lesson { flex: 1; align-self: center; font-size: 1.05rem; line-height: 1.25; }
-#three { margin: .8rem 0 .3rem; } #steps { display: flex; gap: .4rem; } #steps button { flex: 1 1 0; min-width: 0; padding: .4rem .1rem; line-height: 1.3; } #steps button > * { display: block; pointer-events: none; } #steps span { font-size: .85rem; white-space: nowrap; }
+#mine { width: 100%; margin-top: .6rem; } #lesson { flex: 1; align-self: center; font-size: 1.05rem; line-height: 1.25; }
+.stack { display: grid; gap: .45rem; margin: .4rem 0 .8rem; } .stack button { min-height: 48px; padding: .55rem 1rem; text-align: start; } #tutorial h2 { margin: .4rem 0 0; } #tutorial .stack { margin: .9rem 0 .5rem; } #tutorial .stack button { display: flex; align-items: baseline; gap: .8rem; } #tutorial .stack button > * { pointer-events: none; } .chips { display: flex; flex-wrap: wrap; gap: .4rem; } .chips a { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 10px; color: var(--accent); text-decoration: none; font-size: .95rem; } .chips.moves a { min-width: 46px; padding: .2rem .4rem; font: 600 1.1rem ui-monospace, Menlo, monospace; } #tutorial h3 { margin: .7rem 0 0; } #tutorial p { margin: .3rem 0 0; } #tutorialLink { display: block; margin: .6rem auto 0; }
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 .pick canvas { width: 84px; height: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
 .own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; } .own svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -53,9 +55,16 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 #rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
 #rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
-/* slow, normal, fast: in the free corner at the top left, because the corner "straight on" has the one below it, so that nothing moves when they come */
-#cubebox { position: relative; } #pace { position: absolute; top: 0; left: 0; display: grid; width: 62px; } #pace button { padding: 0; min-height: 34px; font-size: .8rem; border-radius: 0; } #pace button + button { border-top: 0; } #pace button:first-child { border-radius: 10px 10px 0 0; } #pace button:last-child { border-radius: 0 0 10px 10px; } #pace [aria-pressed=true] { background: var(--fg); color: var(--bg); }
-/* Step 2: the two lessons, in the free corner at the top right */ #tips { position: absolute; top: 0; right: 0; display: grid; gap: .3rem; width: 66px; } #tips button { padding: .1rem; min-height: 44px; font-size: .78rem; line-height: 1.2; color: var(--accent); }
+/* Auto and the speed (../shared/auto.js): at the bottom left, also in Hebrew: the hidden faces have the two corners above */ #cubebox { position: relative; } #cubebox #pace { top: auto; bottom: 0; left: 0; right: auto; }
+/* the names of the moves (#217): a button for them, all of them as small cubes over the cube, and in Step 1 the simple cube as a map */
+#skipIntro, #movesBtn { position: absolute; top: 0; right: 0; width: 76px; min-height: 44px; padding: 0; font-size: .8rem; color: var(--accent); } #map { position: absolute; bottom: 0; right: 0; width: 112px; height: 112px; pointer-events: none; }
+#chart { position: absolute; inset: 0; z-index: 2; background: var(--bg); display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: .2rem; direction: ltr; } #chart figure { margin: 0; position: relative; min-height: 0; } #chart canvas { position: absolute; inset: .5rem 0 0; width: 100%; height: calc(100% - .5rem); } #chart figcaption { position: absolute; top: 0; left: .1rem; z-index: 1; margin: 0; font: 700 1.25rem/1 ui-monospace, Menlo, monospace; color: var(--fg); } #chart p { align-self: center; margin: 0; font-size: .85rem; line-height: 1.35; color: var(--muted); } [dir=rtl] #chart p { direction: rtl; }
+#guide h2.moves { font-family: ui-monospace, Menlo, monospace; letter-spacing: .02em; } #guide h2.long { font-size: min(1.3rem, 5.5vw); } [dir=rtl] #guide h2.moves { text-align: right; }
+#chart.two { grid-template: 1fr / 1fr 1fr; }
+/* opened with the button: the button stays in sight and closes it */
+#listBar { display: none; position: sticky; bottom: 0; margin: .2rem 0 0; padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); background: var(--bg); } #listBar button { min-height: 52px; } main:has(.asked) #listBar { display: flex; } main:has(.asked) #bar { display: none; } #movesBtn span + span, .asked #movesBtn span { display: none; } .asked #movesBtn span + span { display: inline; } #movesBtn span + span::before { content: '\2715\00a0'; } .asked #movesBtn { z-index: 3; } .asked #chart { grid-template-rows: auto repeat(2, minmax(0, 1fr)); } .asked #chart p { order: -1; grid-column: 1 / -1; min-height: 44px; padding-right: 88px; }
+@media (max-width: 350px) { #map { width: 88px; height: 88px; } }
+/* Step 2: the two lessons, in the free corner at the bottom right */ #tips { position: absolute; bottom: 0; right: 0; display: grid; gap: .3rem; width: 66px; } #tips button { padding: .1rem; min-height: 44px; font-size: .78rem; line-height: 1.2; color: var(--accent); }
 #bar button:disabled { cursor: default; }
 .go:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; }
 #next.calls { animation: calls 1.4s ease-in-out 3; } @keyframes calls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent); } }
@@ -75,6 +84,9 @@ main button { font: inherit; border: 1px solid var(--line); background: var(--ca
 main button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) {
+  /* the first screen: the ways on the left, "My cubes" and the tutorial on the right, so that no button is below the edge (#208) */
+  main:has(> #begin:not([hidden])) { max-width: 900px; } #begin:not([hidden]) { display: grid; grid-template: auto auto auto auto / minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+  #begin > * { grid-column: 2; margin-top: 0; } #begin > .lead { grid-area: 1 / 1; margin: 0 0 .5rem; } #begin > #ways { grid-area: 2 / 1 / 4 / 2; } 
   main.guiding { max-width: 900px; }
   #stage { display: grid; min-height: 0; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; }
   #stage > * { grid-column: 2; } #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; } #stage > #bar { grid-row: 6; } #stage > #bar :is(#first, #back, #pause, #fast, #skip) { width: clamp(2.75rem, 6vw, 3.5rem); }
@@ -99,8 +111,8 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <div class="crumb"><img id="logo" src="../../guides/assets/logo/logo-round-96.png" width="28" height="28" alt=""><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><button class="link" id="playBack" hidden>Back</button><button class="link" id="mineBack" hidden>Back</button><button class="link" id="lessonBack" hidden>Back</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New cube</button></span></div>
-  <h1 id="name">Polaris Cube <span class="flag">Under construction</span></h1>
+  <div class="crumb"><img id="logo" src="../../guides/assets/logo/logo-round-96.png" width="28" height="28" alt=""><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="helpBtn" type="button"><i>?</i></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><button class="link" id="playBack" hidden>Back</button><button class="link" id="mineBack" hidden>Back</button><button class="link" id="lessonBack" hidden>Back</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="out">Back</button><button class="link" id="restart">Home</button></span></div>
+  <h1 id="name">Polaris Cube</h1>
   <p class="notice" id="problem" hidden></p>
 
   <section id="begin">
@@ -111,12 +123,22 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
       <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready one</span></button>
       <button id="free" aria-label="Turn a live cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v5h-5M19.5 9A8 8 0 1 0 20 13.5M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2L12 15.5l-1.2-2.3L8.5 12l2.3-1.2z"/></svg><span>Turn it</span></button>
     </div>
-    <button id="puzzle">The puzzle and how it moves</button>
-    <p id="three">The three steps. Tap one to see it:</p>
-    <div id="steps"><button id="step1"><b>Step 1</b><span>The corners</span></button><button id="step2"><b>Step 2</b><span>The stars</span></button><button id="step3"><b>Step 3</b><span>The leaves</span></button></div>
     <button id="mine">My cubes</button>
+    <button class="link" id="tutorialLink">Tutorial</button>
     <!-- it must stay true (issue 91): if the app ever sends something away, or needs a sign-up, these words change first -->
     <p id="safe">Free, nothing to install, no sign-up. This is a plain web page on GitHub, and everyone can read <a href="https://github.com/boaznahum/cubes-solutions/tree/main/apps/polaris-cube">its code</a>.</p>
+  </section>
+
+  <section id="tutorial" hidden>
+    <h2>Tutorial</h2>
+    <div class="stack"><button id="puzzle"><b>Introduction</b><span>The puzzle and its moves</span></button></div>
+    <div class="chips moves" id="oneMove" dir="ltr"><a href="#learn=moves&amp;step=R">R</a><a href="#learn=moves&amp;step=Rp">R'</a><a href="#learn=moves&amp;step=L">L</a><a href="#learn=moves&amp;step=Lp">L'</a><a href="#learn=moves&amp;step=B">B</a><a href="#learn=moves&amp;step=Bp">B'</a><a href="#learn=moves&amp;step=F">F</a><a href="#learn=moves&amp;step=Fp">F'</a><a href="#learn=moves&amp;step=r">r</a><a href="#learn=moves&amp;step=rp">r'</a><a href="#learn=moves&amp;step=f">f</a><a href="#learn=moves&amp;step=fp">f'</a><a href="#learn=moves&amp;step=y">y</a><a href="#learn=moves&amp;step=y2">y2</a><a href="#learn=moves&amp;step=read">R' L R L'</a></div>
+    <div class="stack"><button id="step1"><b>Step 1</b><span>The corners</span></button></div>
+    <div class="chips"><a href="#ready=p01&amp;step=1.3">The third corner</a><a href="#ready=p01&amp;step=1.3&amp;way=advanced">The same, Advanced</a><a href="#ready=p01&amp;step=1.4">The fourth corner</a></div>
+    <div class="stack"><button id="step2"><b>Step 2</b><span>The stars</span></button></div>
+    <div class="chips"><a href="#ready=p08&amp;step=2.1">The first star</a><a href="#ready=p13&amp;step=2.1">White opposite its home</a><a href="#ready=p08&amp;step=2.2">The opposite star</a><a href="#ready=p08&amp;step=2.3">The last four: none in place</a><a href="#ready=p08&amp;step=2.4">The last four: one in place</a></div>
+    <div class="stack"><button id="step3"><b>Step 3</b><span>The leaves</span></button></div>
+    <div class="chips"><a href="#ready=p01&amp;step=3.3">The next leaf</a><a href="#ready=p10&amp;step=3.3">A wrong leaf goes out</a><a href="#ready=p09&amp;step=3.1">The last corner, wrong order</a><a href="#ready=p10&amp;step=3.6">The same, the other way round</a></div>
   </section>
 
   <section id="library" hidden>
@@ -139,7 +161,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <p>With a solved cube in your hand, orange on top, yellow in front: twist every corner half a click anticlockwise. Then do these moves:</p>
     <ol id="mixMoves"></ol>
     <p class="quiet">Right, Left: the two top corners in front. Down: its top goes to the front, one click.</p>
-    <canvas id="mixCube" class="cube" role="img" aria-label="The scrambled cube, from the front, the top and the right"></canvas>
+    <canvas id="mixCube" class="cube" role="img" aria-label="The scrambled cube, from the front, the top and the left"></canvas>
     <p class="quiet">Now it looks like this. No cube in your hand? Just start and watch.</p>
     <div class="row"><button id="mixBack">Back</button><button id="mixNew">Another</button><button id="mixGo" class="go">Start</button></div>
   </section>
@@ -148,8 +170,8 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 
   <section id="check" hidden>
     <h2>Is this your cube?</h2>
-    <p>As you hold it now: the front, the top and the right.</p>
-    <canvas id="checkCube" class="cube" role="img" aria-label="Your cube, from the front, the top and the right"></canvas>
+    <p>As you hold it now: the front, the top and the left.</p>
+    <canvas id="checkCube" class="cube" role="img" aria-label="Your cube, from the front, the top and the left"></canvas>
     <p>The other three sides: upside down, the left side in front.</p>
     <canvas id="checkOther" class="cube" role="img" aria-label="Your cube upside down, the left side in front"></canvas>
     <div class="row"><button id="checkNo">No, change it</button><button id="checkYes" class="go">Yes, start</button></div>
@@ -158,7 +180,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   <section id="lost" hidden>
     <h2>Does your cube look like this?</h2>
     <p id="lostHold"></p>
-    <canvas id="lostCube" class="cube" role="img" aria-label="How your cube should look, from the front, the top and the right"></canvas>
+    <canvas id="lostCube" class="cube" role="img" aria-label="How your cube should look, from the front, the top and the left"></canvas>
     <p id="lostWhen" aria-live="polite"></p>
     <div class="row"><button id="lostNo">No, go one move back</button><button id="lostYes" class="go">Yes, go on from here</button></div>
     <p>You know which move went wrong? Undo it on your cube, then compare again.</p>
@@ -172,8 +194,8 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <h2 id="title" aria-live="polite"></h2>
     <p id="part"></p>
     <div id="rolled"><p id="subtitle"></p></div>
-    <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front, the top and the right"></canvas><div id="pace" role="group" aria-label="How fast"><button data-pace="slow">Slow</button><button data-pace="normal">Normal</button><button data-pace="fast">Fast</button></div><div id="tips" hidden><button data-lesson="solved" aria-label="See it on a solved cube">Solved cube</button><button data-lesson="wrong" aria-label="If you turn the wrong corner">Wrong corner?</button></div></div>
-    <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
+    <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front, the top and the left"></canvas><div id="pace" data-own></div><button id="skipIntro" hidden>Skip intro</button><button id="movesBtn"><span>Moves</span><span>Close</span></button><canvas id="map" hidden></canvas><div id="chart" hidden></div><div id="tips" hidden><button data-lesson="solved" aria-label="See it on a solved cube">Solved cube</button><button data-lesson="wrong" aria-label="If you lose your place">Lost your place?</button></div></div>
+    <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav><div class="row" id="listBar"><button id="movesDone" class="go">Back to your step</button></div>
     </div>
     <p class="quiet" id="more"></p>
   </section>

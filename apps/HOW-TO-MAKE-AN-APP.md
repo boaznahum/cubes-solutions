@@ -149,7 +149,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes | yes | yes | todo |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | yes | yes | yes | yes |
 | **The photos** | | | | | |
-| Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes | yes | yes | todo |
+| Six photos, any order, any way round; a face that isn't found: four dots on its corners | yes | yes | yes | yes | #236 |
 | Each photo has a number, and beside it a trash icon that takes the photo away with one tap; every text names photos by number, "Photos 1 and 6", never "the red photos" (Boaz, 2026-12-28, #209) | yes | #209 | #209 | yes | #209 |
 | "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes | yes | yes | todo |
 | Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes | yes | yes | todo |
@@ -163,8 +163,16 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes | yes | yes | yes |
 | Back, Pause, Next. With the voice, Next is off while the app speaks or turns; without it, Next works at any moment (#94) | yes | yes | yes | yes | yes |
 | **">>" runs fast to the start of the next sub-step,** at any moment: it stops the talk and runs all that is left, setup, algorithm, undo and closing words. A sub-step is one thing to reach (one edge home); every page, sentence and turn belongs to one; the opening and the ending of a step are their own. Next and ">>" are two buttons, always there, each in its own place; ">>" is never grey. The two older ideas, only the sequence (#33, #34, #35) and only the talking (#72, #73, #74), are part of it (#82, #83, #84) | yes | yes | yes | yes | yes |
-| **A play mode:** one tap, and the solution plays by itself to the end, or until the reader goes back to the regular mode; Pause works in it (Boaz, 2026-12-28). **The design, with his yes of 2026-12-29: [PLAY-MODE.md](PLAY-MODE.md)**, the states of the screen, the buttons in each, the break, and how to build it. Live in the 3x3 app first, since 1.30 (#211) | yes | #211 | yes | yes | #211 |
-| **The speed also with the voice,** in one button beside Auto (Boaz, 2026-12-29): [PLAY-MODE.md](PLAY-MODE.md), "The speed" (#212) | yes | #212 | yes | yes | #212 |
+| **A play mode:** one tap, and the solution plays by itself to the end, or until the reader goes back to the regular mode; Pause works in it (Boaz, 2026-12-28). **The design, with his yes of 2026-12-29: [PLAY-MODE.md](PLAY-MODE.md)**, the states of the screen, the buttons in each, the break, and how to build it. Live in the 3x3 app first, since 1.30 (#211) | yes | yes | yes | yes | yes |
+| A link from the guide opens a ready cube at a step: the cube has an ID that never changes, and the step counts parts (a corner, a leaf), not pages (Boaz, 2026-12-29, #219; live in the Polaris app first) | #219 | #219 | #219 | #219 | yes |
+| **The speed also with the voice,** in one button beside Auto (Boaz, 2026-12-29): [PLAY-MODE.md](PLAY-MODE.md), "The speed" (#212) | yes | yes | yes | yes | yes |
+| **A fourth speed, "Quick", between Normal and Fast** (#225; Boaz, 2026-12-30: "start with the Polaris application"): the shared part is there, the app takes it with two small changes, [PLAY-MODE.md](PLAY-MODE.md) | #225 | #225 | #225 | #225 | yes |
+| **The app pauses when the reader leaves it** (another app, a locked phone), the voice too, and stays on Pause until they tap "Go on", with Auto and without (Boaz, 2026-12-30: "No, user need to continue"; 2026-12-31: "Stays paused, yes"). In `apps/shared/bar.js`, nothing to do in an app (#224) | yes | yes | yes | yes | yes |
+| **After a reload in the middle of a page it goes on after the same movement,** not at the beginning of the step (#223) | #223 | #223 | #223 | #223 | yes |
+| **A green "?" beside the menu opens "How to use the app"** (Boaz, 31 December: "Button in nice color", then "Green"): one text for all apps in `shared/help.js`; an app adds lines of its own with `help: [...]` in `ABOUT` (#226) | yes | yes | yes | yes | yes |
+| **"Back" at the top, beside "Home":** one screen back, to where this cube was opened (the ready cubes, "My cubes", the scramble, "Is this your cube?"), also after a reload; the photos and the scramble are gone then, so the first screen comes (Boaz, 2026-12-31: "For all cubes open issue"). `apps/shared/back.js`, test `apps/shared/test/_back.cjs` (#231) | yes | yes | yes | yes | yes |
+| **What a step has finished keeps its colours** (#232), never grey or pale, in every later step, and no later step destroys it (Boaz, 2026-12-30: "every step that finished should keep its color", for all cubes). Only the last step may look broken on its way, and says so. The check: `apps/shared/test/_kept.mjs APP`, where a new app adds its steps; the Polaris: its `test/steps_kept.mjs` | yes | yes | yes | yes | yes |
+| **The first screen has one link "Tutorial"** in place of the list of steps, with a way back (Boaz, 2026-12-31: "too heavy"). For the other apps: asked of Boaz (#230) | todo | todo | todo | todo | yes |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes | yes | yes | yes |
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes | yes | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes | yes | yes | todo |
@@ -172,7 +180,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | yes | yes | no: it has no such part | todo |
 | How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet | yes | yes | yes |
 | Grey: what doesn't matter yet | yes | yes | yes | yes | yes |
-| "I'm lost", "Start again", "New cube" at the top | yes | yes | yes | yes | yes |
+| "I'm lost", "Start again", "Home" at the top; "Home" was "New cube" (Boaz, 2026-12-31: "home is better, all cubes", #229) | yes | yes | yes | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes | yes | yes | yes |
 | The version stands in the first line, beside text that is there anyway; no line and no height of its own on a phone (#127) | yes | yes | yes | yes | yes |
 | **The pages that lead to an app show its version** (the list of apps, the list of guides, the guide), read from `src/version.js`, so a new version changes no page (Boaz, 2026-12-29) | yes | yes | yes | yes | yes |
@@ -310,7 +318,7 @@ An app shows it as a circle of 28 px at the top left, in Hebrew too: `#logo` in 
 - **The app and the stress test use the same solution code.** No second copy of the method.
 - **Two ways:** "Step by step" explains the search and why a case doesn't fit; "Advanced" goes straight to what to do.
 - **The cube looks realistic,** like the guide's realistic pictures, not drawn flat as in the first app (Boaz, 2026-12-24).
-- **The reader sets the pace:** Next, Back, Pause, Start again, New cube, "I'm lost".
+- **The reader sets the pace:** Next, Back, Pause, Start again, Home, "I'm lost".
 - **He reviews on his iPhone.** English first, then Hebrew.
 
 ## 2. The parts
@@ -342,6 +350,7 @@ Every line here was a comment of his. Start with them instead of learning them a
 
 - **The voice first, then the turn.** Never both at once.
 - **Slowly.** At the start only the cube, then how to hold it, then what is not done yet, then "Press Next to start".
+- **First say and show what the moves will do** (Boaz, 2026-12-30, about the stars of the Polaris app, #221): "This star will come to here": the piece in pink, its place in cyan, an arrow for every piece that moves; the pieces that only move along have broken arrows. Then the whole algorithm on one page, not cut in pieces, and no page that turns something before it was said why.
 - **Introduce, wait, answer.** "Look at case 2" while its outlines fade in (2 seconds), 2 seconds to find them, then the answer. The answer isn't on the screen before it is said.
 - **With the voice, Next is off while the app speaks or turns,** and lights up when the app waits for the reader. Pause turns Next on, and "Go on" says the last sentence again. **Without the voice, Next works at any moment** (#94); before the turns of the page are seen it skips the sentences, shows the turns, and then goes on; Next once more goes to the next page at once (#157, #158, #182).
 - **Say why.** When a case doesn't fit, say the reason and flash the outline that is meant (three times at least).
@@ -393,11 +402,11 @@ Every line here was a comment of his. Start with them instead of learning them a
 | `firstWords`, `outline`, `arrow` | when the outlines begin, how long they and an arrow take to come | 450, 1200, 600 |
 | `fast` | ">>": so many times as fast | 3 |
 | `roll`, `letGo`, `oldLines` | a new sentence pushes up; the wait after the reader let go of the text; how many old sentences are kept | 400, 1500, 40 |
-| `reader` | the reader's choice: `slow`, `normal`, `fast`, so many times as fast, for text, pauses and turns together | 0.6, 1, 1.7 |
+| `reader` | the reader's choice: `slow`, `normal`, `quick` (#225, only where `spoken` has it), `fast`, so many times as fast, for text, pauses and turns together | 0.6, 1, 1.3, 1.7 |
 | `spoken` | the same for the voice (#212, [PLAY-MODE.md](PLAY-MODE.md)) | 0.75, 1, 1.25 |
 | `autoBreak`, `autoTurn`, `autoLongest`, `autoLook` | Auto (#211): the break after a page, more for each turn, never more than; the look at the cube after the button to the next step | 1500, 1000, 6000, 3000 |
 
-- On the page: `#rolled` holds the older sentences (`.old`) and `#subtitle`, the newest alone. `#pace` has three buttons, `data-pace`, seen only without the voice, in the free corner beside the cube, so that nothing moves. Kept as `<app>-pace`. **New since #212 (3x3 first):** one speed button, also with the voice, and Auto above it: [PLAY-MODE.md](PLAY-MODE.md).
+- On the page: `#rolled` holds the older sentences (`.old`) and `#subtitle`, the newest alone. `#pace` has Auto and the speed (`apps/shared/auto.js`, #211, #212), also with the voice, in the free corner beside the cube, so that nothing moves. Kept as `<app>-pace`. **New since #212 (3x3 first):** one speed button, also with the voice, and Auto above it: [PLAY-MODE.md](PLAY-MODE.md).
 
 ## 6. The clips are made in the cloud session
 
@@ -429,7 +438,7 @@ The Claude session **`video-creation-hw-server`** runs on his Windows computer a
 | the whole page in a phone-sized browser, both ways, to the end; voice and turn never together; missing clips | most faults were in the order of things |
 | many screen sizes: the newest line is seen, no button covers it | an iPhone in Safari has less room than you think |
 
-- Split browser tests into parts that run at the same time. A GitHub workflow runs the quick ones after every change of the guide or the app.
+- Split browser tests into parts that run at the same time. No GitHub Action runs them (Boaz, 2026-12-29): run them yourself before the push.
 - Big runs (1000 cubes and more) are the job of the session "Bandaged cube tester and watcher".
 - Look at pictures of every changed screen yourself before you say it is done.
 
@@ -492,7 +501,7 @@ Every issue of every app is named on this page; the check says which one is miss
 | #209 | "The two red photos seem to show the same face": on a 2x2 Boaz looked for a red face. And to take a photo away the reader had to open it, where the iPhone began to drag the corners | Name a photo by its number, never by the colour of its frame. A photo keeps its number when another goes, and the photos don't change places. What the reader does often is one tap, on the thing itself |
 | #210 | On a phone 320 or 375 px wide "Is this your cube?" and "None of these" were a little longer than the screen | The pages before the guiding too belong in the test of the small screens, with real photos, in both languages. The 3x3 measures what is missing and makes the cube smaller by that much, down to a size that can still be compared; only then the letters (`fitCheck()` in its `src/app.js`) |
 | #146 to #152, #160, #163 | The Skewb app: the whole, its stages, its real look, and its voice with its button | One issue for each stage; on the site since 1.4; the flag "Under construction" went away with 1.11, on Boaz's word (2026-12-27) |
-| #154 | The Polaris app: the whole | Part by part: the live cube first (0.1, 2026-12-27), "Under construction"; then the guide's steps, when Boaz has approved the guide; the flag went away with 1.0 and is back since 1.10, both on Boaz's word (2026-12-28) |
+| #154 | The Polaris app: the whole | Part by part: the live cube first (0.1, 2026-12-27), "Under construction"; then the guide's steps, when Boaz has approved the guide; the flag went away with 1.0 , was back from 1.10 on (2026-12-28) and is gone since 1.24 (2026-12-31), each time on Boaz's word |
 | #166, #172 to #177 | The 2x2 app: the whole, and its six stages | A cube without centres: no photo says which face it is, and its light can't be found from the middles (`apps/2x2/PLAN.md`) |
 | #157, #158 | "There is no motion at all": with the voice off, a tap on Next before the turn went to the next page, and the turn was never seen (first seen in the Skewb app; all three had it) | Next plays the turn first, always. The test taps early and fast, and looks at the pictures in the middle of a turn, not only at the start and the end |
 | #61, #62 | After choosing photos the page looked stuck: "Reading photo 2 of 6" slid below the screen as the pictures came, and so did the error at the end | While the app works, something in view must say so, from the first moment to the last. Test what is inside the screen, not only what is on the page, with a slow phone and six real photos |
@@ -510,6 +519,8 @@ Every issue of every app is named on this page; the check says which one is miss
 | #49, #54, #56 | In the middle of a step "Advanced" showed another cube: the two ways have different turns, and the page went back to the start of the piece | What is played stays; the other way goes on from the cube in the hand. Test the change of the way in the middle of every step, and compare the cube, not only the step. It must be the cube in the hand, not one from before the last turns (#56). In the 3x3 app (`src/way.js`): nothing turned yet for this piece: at once; else the piece is finished first, and a line says "Advanced starts after this piece" |
 | #60 | "Which one is your cube?" was empty: a new second place of a function got the number in the list from `map` | Test each page that comes up only sometimes, with a cube that brings it up: a solved cube after R |
 | #68 | "This green piece goes to the cyan place", but the orange outline stood where the piece would be after the turn | A test that reads the page like the reader: for each sentence, is the outlined piece the one that is named, at that moment? A test that is begun and complains must be read to the end before the feature goes live |
+| #233 | "Pressing moves no way back": the Polaris list "Moves" had no clear way back to the step | Whatever opens over the guiding has a large button that says where it leads ("Back to your step"); "Back" at the top and the phone's own Back close it too |
+| #234 | The Polaris introduction was long, could not be skipped, and named moves without showing them | An introduction has a quick way to skip it, and plays every move that it names |
 
 **What the QA learned:**
 

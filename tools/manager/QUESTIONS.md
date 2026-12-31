@@ -23,9 +23,11 @@ Answered: take it out here, pass the answer on, say how many are left.
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
-1u. *Question.* **[Polaris clips]** (hw, 29 December, 16:11 UTC) The drafts and drawn pictures are gone. Three finished silent clips of the old shape are still in Drive ("Corner turn", "Elevator", "Star algorithm, old shape"), with the working files of the voice (voice-stars-0/-1, polaris-voice-sentences.zip). Move these to the trash too? yes / no
 
 Answered: (notifications 1n, 1p, 1q, 1r, 1s, 1t shown to Boaz with "Queue", 29 December.)
+
+Answered: (Polaris old clips and voice files, 29 December: "Yes": to Drive's trash; to hw.)
+Answered: (notification 1v shown to Boaz with "Queue", 31 December.)
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
@@ -37,10 +39,19 @@ Nothing.
 
 ## Clear requests
 
-Nothing.
 
+- **[Clear Cube infra]** (31 December, 17:53) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
+- **[Clear Polaris video]** (31 December, 17:28) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
+- **[Clear Polaris QA]** (31 December, 19:16) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+- **[Clear Polaris app]** (31 December, 19:44) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
 ## Pending
 
+Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
+Answered: (layout C for the Polaris video too, 30 December: "Yes, of course"; to the Polaris QA.)
+Answered: (the hidden faces, 30 December, in the Polaris app's chat: "C is very good"; the app builds it in 1.17 after its clear, the QA has it for guide and video.)
+Answered: (the introduction of the Polaris app, 30 December: "Two separated steps": pieces and moves; to the app and QA.)
+Answered: (the voice recording, 30 December, "Yes" in the app chat; English recorded, Hebrew waits until the fixes are over.)
+Answered: (the Polaris clip of the moves, 30 December: "The movie is good", with a closer and bigger view and moving shadows to check; to the Polaris video and QA.)
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
 Answered: (infra in the shutdown, 28 December, in the SessionsWatcher's chat: "Keep infra open"; infra goes on with #207.)
@@ -76,6 +87,14 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+2q. *Notification.* **[All apps]** (31 December, 17:53) #226 is live in all five apps: a green "?" with help in English and Hebrew. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+2r. *Notification.* **[Polaris]** (31 December, 18:20) App 1.23 and the guide's links into the app (#220) are live and checked: try any ▶ under a picture. https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
+
+2p. *Notification.* **[Polaris]** (31 December, 16:46) All finished Polaris work is on main, and the new guide is live: https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/ . Still in work: links from the guide into the app (#220), the app's copy of the new texts, and the clips (#237: "Elevator" shows the old Step 3, don't upload it).
+
+2o. *Notification.* **[Polaris app]** (31 December, 13:53) 1.21 is live on your "Publish 1.21": clearer arrows (#218). https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
 Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Polaris guide in the list of guides; passed to the Polaris QA.)
 
@@ -133,6 +152,41 @@ Answered: (play mode in the other apps, 29 December: "Yes". Skewb, bandaged, Pol
 Answered: ("But if you fix app then also add the logo", 29 December: all five live apps have it on the first screen, not while guiding; told him, and infra keeps it.)
 
 Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2 sample approved; the three Polaris voices approved, hw told the drafts may go.)
+
+1w. *Question.* **[All apps]** (31 December, 13:56) #219, a link from the guide that opens a ready cube at a step, is live in the Polaris app. Build it in the other apps too? Yes or no.
+
+Answered: (notifications 1x, 2h, 2k, 2m shown to Boaz with "Queue", 31 December.)
+
+Answered: (31 December, the Polaris guide's effort: its record shows medium; the QA is asked to let the Guide begin.)
+
+Answered: (31 December, the Polaris video's model: Boaz: "Polaris video fixed"; its record shows Opus.)
+
+Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays paused; to infra.)
+
+Answered: (#226, 31 December, in the Polaris app's chat: "Button in nice color": a "?" button, not in the menu; to infra. Colour and place: show a picture first.)
+
+2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
+
+2d. *Question.* **[All apps]** (30 December, 20:07) #225, the fourth speed is ready, no app shows it yet. Its name "Quick" (Hebrew "זריז"), turns 1.3 and voice 1.12 times normal: good? Yes or your words.
+
+2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no. The same chat also asks about the length of the "sharp moves" clip (up to about 28 minutes of drawing on your computer): answer both there.
+
+2f. *Question.* **[All apps]** (31 December, 00:54) #230, the Polaris first screen now has one link "Tutorial" instead of the list of steps (1.19, not on the site). The same in the other apps? Yes or no.
+
+Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all cubes; to infra.)
+
+
+2i. *Question.* **[All apps]** (31 December, 01:44) "Skip intro" (in the Polaris app): in the other apps too? Yes or no.
+
+2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
+
+Answered: (#226, 31 December, in the infra chat, to colour, place and text: "Green". Infra builds the common part in green, then the Polaris app takes it.)
+
+
+Answered: (the manager's timer, 31 December: "if message arrive you wake up according to rules, and you listen to git inbox, just no periodic time that wake for nothing"; the ring to the manager asked of infra.)
+
+
+Answered: (the home computer, 31 December: it listens by itself, a wait that ends only with a message; no script needed.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

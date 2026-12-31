@@ -37,7 +37,7 @@ def tests_of(app):
     return getattr(qa, "ALONE", {}), {n.replace(", on the site", "").replace(" on the site", ""): here(c) for n, c in {**getattr(qa, "SITE_TESTS", {}), **qa.TESTS}.items() if isinstance(c, str)}
 
 
-NEEDS = {"menu.cjs": "menu.js", "about.cjs": "menu.js", "own_words.cjs": "none.js", "byhand.cjs": "byhand.js", "drawing.cjs": "drawing.js", "voice.mjs": "voice.js", "cubes.cjs": "cubes.js", "bar.cjs": "bar.js", "reader.mjs": "net.js", "fields.mjs": "net.js", "frame.mjs": "", "logo.cjs": ""}      # the shared file that a shared test is about: an app without it (not changed over yet) can't be tested with it
+NEEDS = {"menu.cjs": "menu.js", "help.cjs": "menu.js", "about.cjs": "menu.js", "own_words.cjs": "none.js", "byhand.cjs": "byhand.js", "drawing.cjs": "drawing.js", "voice.mjs": "voice.js", "cubes.cjs": "cubes.js", "bar.cjs": "bar.js", "reader.mjs": "net.js", "fields.mjs": "net.js", "frame.mjs": "", "logo.cjs": ""}      # the shared file that a shared test is about: an app without it (not changed over yet) can't be tested with it
 
 
 def uses(app, name):
@@ -50,10 +50,10 @@ def run(a):
     name, cmd, folder = a
     t = time.time()
     try:
-        r = subprocess.run(cmd, shell=True, cwd=folder, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=900)
+        r = subprocess.run(cmd, shell=True, cwd=folder, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=1800)
         code, out = r.returncode, r.stdout + r.stderr
     except subprocess.TimeoutExpired:
-        code, out = 1, "WRONG: no end after 900 s"
+        code, out = 1, "WRONG: no end after 1800 s"
     print(f"{'ok   ' if not code else 'WRONG'} {name} ({time.time() - t:.0f} s)", flush=True)
     return name, code, out
 

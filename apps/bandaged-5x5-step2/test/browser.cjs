@@ -90,7 +90,7 @@ const server = http.createServer((q, r) => {
     if (!flashes.length || flashes.some(([, n]) => n < 3) || colour[1] !== 'c-' + colour[0] || !/^Case \d+$/.test(colour[2])) errors.push('the reason does not flash, or the case has not its colour');
     // start again: the first step, the same cube
     const first = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2')).colours);
-    await p.click('#again'); await p.waitForTimeout(300); if (await p.evaluate(() => { const w = document.querySelector('#where'); return !/New cube\.$/.test(w.textContent) || w.scrollWidth > w.clientWidth; })) errors.push('start again: its line is cut off'); await shot('C-start-again');
+    await p.click('#again'); await p.waitForTimeout(300); if (await p.evaluate(() => { const w = document.querySelector('#where'); return !/Home\.$/.test(w.textContent) || w.scrollWidth > w.clientWidth; })) errors.push('start again: its line is cut off'); await shot('C-start-again');
     const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2'))); if (kept.at !== 0 || JSON.stringify(kept.colours) !== JSON.stringify(first)) errors.push('start again');
     await p.click('#restart'); const last = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name.startsWith('The hardest'))); await choose(last); await end('the hardest ready cube, step by step');
   }

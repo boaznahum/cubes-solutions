@@ -19,7 +19,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/render.js` | the realistic cube, drawn live with WebGL: measures and colours as in the realistic pictures of the guide; `draw.js` calls it (pictures: `node test/drawn_shots.cjs OUT.png`) |
 | `src/plain.js` | the same cube, flat: only for a phone without WebGL (picture: `node test/drawn_shots.cjs OUT.png plain`) |
-| `src/guide5.js`, `src/he5.js` | step 5, and its Hebrew. `pale`: the squares that don't matter now are drawn pale (`isPale`, used by `draw.js`) |
+| `src/guide5.js`, `src/he5.js` | step 5, and its Hebrew. `pale`: the squares that don't matter now are drawn pale (`isPale`, used by `draw.js`); the long tiles and the yellow side are finished then and keep their colours (#232) |
 | `src/guide6.js`, `src/he6.js` | step 6, and its Hebrew; `pale6`: the pale squares of 6a and 6b |
 | `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos or with a name stays in the list; of the other ready ones the last five |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
@@ -35,7 +35,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 ## The buttons of the guiding page
 
 - One row: to the start of the step (again, or at the start: the step before), back, pause, **Next**, to the next step. All but Next are symbols; the name of each is there for a screen reader (`#pause span` has the word that a tap does now).
-- **All times are in `src/pace.js`** (#96), with the names of the common page. The voice off: the text rolls in `#rolled` (`line()`, `roll()` in app.js), Next works at any moment, the reader chooses slow, normal or fast. Test: `test/pace.cjs`; pictures: `test/pace_look.cjs OUTDIR`.
+- **All times are in `src/pace.js`** (#96), with the names of the common page. The voice off: the text rolls in `#rolled` (`line()`, `roll()` in app.js), Next works at any moment, the reader chooses slow, normal or fast in one button, also with the voice (#212), below Auto, the play mode (#211): `../PLAY-MODE.md`, test `../shared/test/_auto.cjs`. Test: `test/pace.cjs`; pictures: `test/pace_look.cjs OUTDIR`.
 - Steps 1 and 5 open with the 3x3 (#93): `open3()` in guide5.js; `flash` in a sentence: these outlines flash while it is said. Pictures: `node test/three_shots.cjs OUT.png`.
 - Step 6b has two parts, as in the guide (#86): `place.half` 1 or 2, seen in the line at the top. Pictures: `node test/parts6_shots.cjs OUT.png`.
 - **The outline that a sentence names flashes until the sentence is over** (#202): `namedIn()` in app.js finds it in the words ("highlighted in pink", "the cyan outline"), `glow()` in draw.js draws it. In Hebrew too: the app finds it in the English sentence, which it always has. Not with reduce motion, and it waits on Pause. No English sentence ends in a colour. Test: `test/named.cjs [live] [OUTDIR]`, about 7 minutes.

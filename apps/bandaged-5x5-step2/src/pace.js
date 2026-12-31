@@ -10,4 +10,10 @@ export const { PACE, timeFor } = pace({
   flash: 650,             // one flash of an outline
   flashNamed: 800,        // one soft flash of the outline that a sentence names (#202)
   outlineNamed: 400,      // such an outline comes quickly, so that it can flash
+  // Auto, the play mode (#211), and the speed with the voice too (#212): ../../PLAY-MODE.md
+  autoBreak: 1500,        // the break after a page
+  autoTurn: 1000,         // and so much more for each of its turns
+  autoLongest: 6000,      // but never more than this
+  autoLook: 3000,         // how long "Your cube must look like this now." stays
+  spoken: { slow: .75, normal: 1, fast: 1.25 },      // the voice, so many times as fast: it changes less than the turns and pauses (reader), or it isn't clear any more
 });
