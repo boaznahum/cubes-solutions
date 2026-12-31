@@ -62,7 +62,8 @@ export function engine(solved) {
     }
     // step 4
     const at = whereIs(cube, YGR); if (at !== YGR) { const circle = at === YBO ? 'last back' : 'last'; part('last', 'last', CIRCLES[circle], { pair: YGR, from: at, to: YGR, circle }); }
-    part('last', 'done'); return parts;
+    part('last', 'done');
+    return parts.filter(p => p.kind !== 'done' || p.stage === 'last' || parts.some(q => q.stage === p.stage && q.moves.length));      // a step with nothing to do has no page; the last page always comes
   }
   return { solve, squaresAt, whereIs, homeShape, pairAt: (cube, pair) => withEdge(cube, CORNERS.find(ids => named(cube, ids) === pair)) };
 }

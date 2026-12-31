@@ -4,7 +4,7 @@ const M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדו�
 const MANY = { white: 'לבנות', yellow: 'צהובות', blue: 'כחולות', red: 'אדומות', green: 'ירוקות', orange: 'כתומות' };
 const ltr = t => `\u2066${t}\u2069`;
 const UI = {
-  'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פשוט הקשיבו לקול.',
+  'Take six photos, one of each face, in any order and any way round. Then solve it step by step, one turn at a time.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פותרים צעד אחר צעד, מהלך אחד בכל פעם.',
   'Hold the phone straight above each face, and don\'t turn any layer between the photos.': 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו שום שכבה בין התמונות.',
   'Camera': 'מצלמה',
   'Gallery': 'גלריה',

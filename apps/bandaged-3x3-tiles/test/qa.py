@@ -1,6 +1,6 @@
 """Everything at once: is the bandaged 3x3 app good?   python3 test/qa.py [live] [--done] [--only=PATTERN]
 
-All tests of this folder, two at a time, then one test for each issue (comments.cjs; an issue that is still open is no error). Some minutes: run it in the background.
+All tests of this folder, three at a time, then one test for each issue (comments.cjs; an issue that is still open is no error). Some minutes: run it in the background.
 live     the app is on the site: also the site's files against origin/main, and the page there on four screens and issue by issue
 --only   only the parts whose name has this pattern
 --done   write down what was tested (test/qa_last.json; commit it)
@@ -52,7 +52,7 @@ if __name__ == "__main__":
         good = there and not other
         print("the site is origin/main" if good else f"WRONG: not on the site as on main: {', '.join(other[:6]) or 'the app'}")
         bad += [] if good else ["the site"]
-    with ThreadPoolExecutor(2) as pool:
+    with ThreadPoolExecutor(min(3, os.cpu_count() or 1)) as pool:
         got = list(pool.map(run, TESTS.items()))
     for name, code, out in got:
         if name == "issue by issue" or code:
