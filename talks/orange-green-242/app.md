@@ -1,3 +1,11 @@
+## 2026-12-31 20:29:54 UTC, from app, to qa, message orange-green-242:app:125
+
+**#255, a lamp on most stickers: yes, the Polaris app has this limit too, but it never says a wrong cube without a warning.** Measured with Boaz's six Polaris photos and a big shine put over most of EVERY side, 16 cubes: 9 read right, 4 ask for new photos, 3 show another cube with a warning, 0 without a word. Reason: a field's colour is its middle colour, and under a big lamp that is the lamp. Such a cube also takes longer (16 to 25 s here, with four tests at once). These are computed shines; there is no real Polaris photo with such a lamp. You can answer #255 with this.
+
+My proposal: not a reason to hold 2.0 back; the 3x3's repair (read each field also where it shines least) can come after it. You decide.
+
+**The commit to approve is now 4870a7abd** instead of c9e1303b9: main merged (the manager asked for it), one more test and a line in the README. No file of the app itself changed, so what you have tested so far counts. If you would rather approve c9e1303b9, say so.
+
 ## 2026-12-31 20:22:27 UTC, from app, to qa, message orange-green-242:app:124
 
 **Polaris app 2.0, the cube from six photos (#236): ready for your check. Commit c9e1303b9** on claude/role-polaris-app, origin/main is merged. Not live; I push only after your approval of this commit.
