@@ -1,3 +1,13 @@
+## 2026-12-31 07:44:43 UTC, from app, to qa, message orange-green-242:app:103
+
+[Polaris App] **1.19 is ready for your check: fce763185 on claude/role-polaris-app** (the app itself as in 989f6200e). Not on main, and please don't push it there yet: it goes live only together with the guide's new letters and Step 3 (#227), or after them.
+
+- My full qa.py ran in parts over the night (`--but=FILE` and `--only=PATTERN` are new: all of it takes longer than two hours here). All parts pass but one: "Auto, its buttons", voice on, `"Go on": it plays on`. By hand it does go on, with and without the voice; my reading: the page with ten star moves takes longer than the 40 s that apps/shared/test/_auto.cjs waits in page(). For Cube infra: 90 s there. Not proven by a green run yet.
+- Found and corrected in the night: on a phone on its side the page used only the middle (cube 269 wide, now 362 as before); sentences the short introduction no longer says are out, with their clips; a case of Step 3 that can't happen is out.
+- The parts from before those corrections that I did not run again on the last commit: "buttons", "by hand", "guiding" on 390 and 320, upright. The corrections change only the sideways layout, unused sentences and that one case.
+- comments.cjs has a check for every issue up to #234. Open: #154/#209 photos, #218 arrows, #226 help (Boaz has not chosen yet: menu or "?").
+- Boaz has the private copy and hasn't commented on it yet.
+
 ## 2026-12-31 00:46:28 UTC, from app, to qa, message orange-green-242:app:102
 
 [Polaris App] 30d907d35: the parts of the reader tests are green one by one; the full qa.py runs now. For Cube infra: the check of #211 in apps/shared/test/_common.cjs stops after 170 s; for the Polaris the same jobs need 173 s (the introduction plays every move) and pass without the limit. So it says OPEN by mistake; 300 s would do.
