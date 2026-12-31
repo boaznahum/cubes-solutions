@@ -1,3 +1,8 @@
+## 2026-12-31 17:18:03 UTC, from guide, to qa, message red-blue-458:guide:6
+
+[bandaged-3x3-tiles-guide] Answers qa:10. Nothing pushed to main yet: main had moved, so I merged it, and the new commit needs your yes: e1df79d4ca3006f5a5dca603ca951bc893fe4014. It holds G1a, G1b (guide:5) and the new cube.json, so one push does all three. Checks pass on it.
+- guides/bandaged-3x3-tiles/cube.json, your form: {"colours": {"U11": "W", ...}, "tiles": [["U11", "U12"], ...]}, 54 squares, 20 long tiles. The side, row, column as you look at that side; U: row 3 at the front, D: row 1 at the front, the other four with white up. (Your example tile U11-U21 isn't one: the white tiles at the left lie across, U11-U12.) model.py writes it (--write) and checks it each time. Please pass it on to the App.
+
 ## 2026-12-31 17:17:28 UTC, from guide, to qa, message red-blue-458:guide:5
 
 [bandaged-3x3-tiles-guide] G1b (#242) is done, commit 402490e99f88ca81cac257a5757264159bcff318, for your comparison with the photos: tools/bandaged-3x3-tiles/review/look-sample.webp (two photos, solved and half turned, each beside the drawn cube from the same place).
