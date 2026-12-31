@@ -45,7 +45,7 @@ const KEEP = 'bandaged-step2', NONE = "The pale squares don't matter now. They j
     },
     async () => {                                                      // the choice and the language: kept, and in Hebrew
       const p = await open(false); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(300); ok((await state(p)).pressed === 'quick', 'the choice is kept after a reload');
-      await p.click('#lang2'); await p.waitForTimeout(400); const w = await p.evaluate(() => document.getElementById('pace').innerText.replace(/\s+/g, ' ')); ok(w === 'אוטומטי מהר', `Hebrew: ${w}`);
+      await p.click('#lang2'); await p.waitForTimeout(400); const w = await p.evaluate(() => document.getElementById('pace').innerText.replace(/\s+/g, ' ')); ok(w === 'אוטומטי זריז', `Hebrew: ${w}`);
     },
   ].map(f => f().catch(e => ok(false, 'stopped: ' + e.message.split('\n')[0]))));
   // no other file has a time of its own (400: a moment that is not worth the words "The voice is loading"; 1000 in speed(): ">>" shows all but the turns at once)
