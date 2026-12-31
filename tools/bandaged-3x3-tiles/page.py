@@ -357,9 +357,19 @@ def page():
   {BACK}
   <h4 id="stuck">Step 2.1.1: into the loop</h4>
   <p><strong>Sub-goal 1:</strong> the corner is in the loop.</p>
-  <p>Only one place is outside: <strong>bottom front right</strong>. Is the corner there?</p>
-  <p><strong>No?</strong> It is in the loop. Go to <a href="#loop-1">step 2.1.2</a>.</p>
-  <p><strong>Yes? Now it is bottom front right,</strong> not in the loop. Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
+  <p><strong>What to do:</strong> look at <strong>bottom front right</strong>. It is the only place that is not in the loop. Is your corner there?</p>
+  <ul>
+    <li><strong>No:</strong> it is in the loop already. Do nothing here, go to <a href="#loop-1">step 2.1.2</a>.</li>
+    <li><strong>Yes:</strong> do these three things:</li>
+  </ul>
+  <ol>
+    <li>Turn the whole cube: <strong>white on top, blue in front</strong>.</li>
+    <li>Do the loop twice: {code(L["loop"])} and again {code(L["loop"])}</li>
+    <li>Turn the whole cube back: <strong>orange on top, white in front</strong>.</li>
+  </ol>
+  <p>Here are the same three things with pictures:</p>
+  {BACK}
+  <p><strong>Now it is bottom front right.</strong> Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
   {fig("now-1a-1", "Not in the loop. Turn the whole cube.")}
   {BACK}
   <p><strong>Now it is {F.AT_WHITE[b]}.</strong> Do the loop: {code(L['loop'])}</p>
@@ -375,6 +385,7 @@ def page():
 
   <h4 id="loop-1">Step 2.1.2: the loop, to the temporary destination</h4>
   <p><strong>Sub-goal 2:</strong> the corner is top front left.</p>
+  <p><strong>What to do:</strong> do the loop, {code(L["loop"])}, again and again, until the corner is top front left.</p>
   {fig("loop", "What one loop does: every corner goes along its arrow, to the next place.")}
   {BACK}
   {now(1, "This is the temporary destination: sub-goal 2 is reached.", '<h4 id="home-1">Step 2.1.3: from there to its home</h4>\n  <p><strong>Main goal:</strong> the corner is home, bottom back left.</p>', '\n    <li><strong>bottom front right</strong>: not in the loop. <a href="#stuck">Step 2.1.1</a> first.</li>')}
