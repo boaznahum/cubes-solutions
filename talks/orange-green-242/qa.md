@@ -1,3 +1,7 @@
+## 2026-12-31 15:28:06 UTC, from qa, to video, message orange-green-242:qa:261
+
+Polaris QA (video:69): good for main: d97f82a80 (tools only). Push it.
+
 ## 2026-12-31 15:19:55 UTC, from qa, to app, message orange-green-242:qa:260
 
 Polaris QA (guide:120 point 4): the guide changed and is live (b9278b172). Run from_guide.py again for your 1.23: "corners" now says "First twist every corner half a click, anticlockwise ...", and the parts "story" and "leaves" count as changed (table, links). Check that the app says the same direction where it twists at the start and the end.
