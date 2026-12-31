@@ -21,7 +21,7 @@ for (const c of JSON.parse(read('cubes.json'))) {
   }
 }
 const html = read('index.html').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
-for (const [, t] of html.matchAll(/>([^<>]+)</g)) if (t.trim()) texts.add(t.trim());
+for (const [, t] of html.matchAll(/>([^<>]+)</g)) if (t.trim() && t.trim() !== '?') texts.add(t.trim());   // "?", the button of the help (#226), is the same in Hebrew
 for (const [, t] of html.matchAll(/aria-label="([^"]+)"/g)) texts.add(t);
 // the texts in app.js: whole sentences and button words in quotes
 for (const m of read('src/app.js').matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)) { const t = m[1] ?? m[2]; if (/^[A-Z][a-z']+( .*)?$/.test(t) && !/^(Arrow.*|Now|English|Look at case 2)$/.test(t)) texts.add(t); }
