@@ -1,4 +1,4 @@
-Saved 2026-12-31 11:54 UTC, commit 5c11dd301
+Saved 2026-12-31 11:55 UTC, commit 5c11dd301
 
 Saved 31 December 2026, about 14:00, at a natural break: 1.21 is out, nothing half done. (Older details: the README of the app, FOR-THE-GUIDE.md, the issues.)
 
@@ -9,7 +9,7 @@ Boaz hasn't said "good" to the arrows yet.
 
 **Decided by Boaz, 31 December.** #226 the help: a "?" button "in nice color", not the menu; infra builds the shared part (branch claude/role-infra, 41927933; green, not on main); its Polaris version must be 1.22 or later. When it is on main: merge, and comments.cjs 226 must look at it. Photos of a scrambled cube: "leave as opened issue": #236, not begun. Links from the guide: "when app done inform the guide it can embed links": passed on in app:112 (#220, with #227/#235); an example without a ready cube: the Guide writes, I add it.
 
-**Asked by Boaz, answered in the chat, waits for his choice:** the plugin claude-code-timestamps. Nothing installed. Its time line for Claude costs about 40 tokens a message; the visible clock costs none but it isn't known whether the Claude app shows it. Our own way: one line in the UserPromptSubmit hook (tools/pull-main.sh); that is infra's/manager's file.
+**The plugin claude-code-timestamps: a trial that Boaz asked for ("Try the plugin here"), in this container only.** Its code was read: no network calls. Installed for the user (chat-timestamps@chat-timestamps 2.1.1, in ~/.claude, nothing in git), the clock beside each answer is ON, Israel time (one line changed in the installed message-display.sh). The script gives the right output by hand. OPEN: does Boaz see [HH:MM:SS] before each answer in the Claude app? Ask him first thing after the /clear; perhaps it needs /reload-plugins or a restart. "/timestamps" shows UTC here (add TZ=Asia/Jerusalem). The time line for Claude (about 40 tokens a message) is off. He sees nothing: `claude plugin uninstall chat-timestamps@chat-timestamps`. For all sessions: only with his yes, through infra.
 
 **Tests.** `python3 test/qa.py` takes longer than 2 hours: `--only=PATTERN` or `--but=FILE`. Never `--help`: it starts the full run. All parts passed on 1.21 but those not run for it: Auto's four, the voice, by hand as a reader, stress, way.py (nothing of theirs changed). "Auto, its buttons" is red by a fault of the test (told infra). "#213" was red once under load. A new issue with the label polaris-app needs its check in test/comments.cjs and a line in apps/HOW-TO-MAKE-AN-APP.md (tools/app-page-check.py). live_walk.cjs may take 4000 turns now (it needs about 25 minutes). Pictures of arrows: test/axis_look.cjs, test/arrow_pages.cjs.
 
