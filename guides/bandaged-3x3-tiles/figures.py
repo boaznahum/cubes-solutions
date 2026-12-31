@@ -478,6 +478,7 @@ def fig_layer():
               [P(M.SOLVED, show=FRAME + home, pink=[pair], shadows=EVERY, hold="orange")], 1)
     L = M.LAYER
     case("p1-loop", {a: YGO}, L["loop"], [a])
+    case("p1-loop-2", {a: WGR}, L["loop"], [a])
     case("p1-home", {a: WGO}, L["back"], [a])
     case("p1-stuck", {a: WBR}, L["back"], [a])
     case("p2-loop", {a: a, b: YGO}, L["loop"], [b], [a])

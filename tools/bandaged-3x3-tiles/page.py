@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231p"
+V = "1231q"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -345,7 +345,9 @@ def page():
   {times("2.1", "loop", [], M.WGO)}
   <p>Is it <strong>bottom front right</strong>? The loop doesn't move it: see <a href="#stuck">below</a>.</p>
   {BACK}
-  {fig("p1-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left. Then once more, and it is top front left.", ' data-seq="2.1 loop"')}
+  {fig("p1-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.1 loop"')}
+  {BACK}
+  {fig("p1-loop-2", f"<strong>The loop once more:</strong> {do('loop')}. The same corner goes from bottom front left to top front left. That is where you want it: now bring it home.", ' data-seq="2.1 loop again"')}
   {BACK}
   <p><strong>Is it top front left? Bring it home:</strong></p>
   {fig("p1-home", f"<strong>From top front left to its home, bottom back left:</strong> {do('back')}. Go to <a href='#part-2'>step 2.2</a>.", ' data-seq="2.1 home"')}
