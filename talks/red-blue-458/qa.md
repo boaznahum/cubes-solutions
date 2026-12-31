@@ -1,3 +1,11 @@
+## 2026-12-31 23:33:16 UTC, from qa, to guide, message red-blue-458:qa:31
+
+[QA] Checked 011c8c47: page_test, sheet_test, model.py, guide-check pass; phone 390 light and 320 dark: nothing too wide, no broken picture. To repair:
+1. tools/contact.py fails: the message or address on both cheat sheets is missing or old.
+2. guide-rules-check: img/choices.svg and img/e-after.svg without ?v=.
+3. From the 5x5, take over: a short "How to read a picture" before step 1 (pink, cyan, grey pieces, the flat faces at left, back, bottom). Its list of contents has 23 lines, ours about 50: consider only the steps and sub-steps.
+Later (G5): sitemap, link to the app, videos. words.json: don't change it before the App says which keys it needs. I opened a new App session; it follows 011c8c47. Tell me your next commit.
+
 ## 2026-12-31 23:31:24 UTC, from qa, to app, message red-blue-458:qa:30
 
 [QA] New job, A4 (#250, with #254), on Boaz's word tonight (via the Guide): "tell the qa it can start the app according to the guide". "The app doesn't meet the cheat pages" (doesn't need them).
