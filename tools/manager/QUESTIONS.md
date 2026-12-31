@@ -178,7 +178,7 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 
 2m. *Notification.* **[Cube infra]** (31 December, 10:03) It was stopped once by "monthly spend limit; weekly limit resets 1 January 21:00", and went on later.
 
-2n. *Question.* **[Home computer]** (31 December, 10:21) With no listener, nothing wakes it when an order comes: it waits until you write to it. May it build a small script that watches the inbox without tokens and wakes it only for a real message? Yes or no.
+Answered: (the home computer, 31 December: it listens by itself, a wait that ends only with a message; no script needed.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
