@@ -89,7 +89,7 @@ export const SAY = {
       pick: x => `${x}: the leaf comes to the front.`, open: x => `${x}: the place for it comes to the left side.`, Down: "B': the left star comes up to the source.", in: 'r: the leaf goes into it.', Up: 'B: the star goes back down, and brings the leaf to the target.',
     },
     away: {
-      there: 'This leaf, highlighted in pink, is at the target, but in the wrong place.', other: 'This leaf, highlighted in pink, is at the target, but it belongs to another corner.', goal: 'First it goes to the source, along the arrow.', why: ['The same three moves also take a leaf up.'],
+      there: 'This leaf, highlighted in pink, is at the target, but in the wrong place.', goal: 'First it goes to the source, along the arrow.', why: ['The same three moves also take a leaf up.'],
       open: x => `${x}: this leaf comes to the left side.`, Down: "B': the left star goes up, with the leaf.", out: 'r: the source takes the leaf.', Up: 'B: the star goes back down, without it.', home: 'The leaf is at the source.',
     },
     // the very end: a corner with its own three leaves in the wrong order
