@@ -1,1 +1,4 @@
 last: 1798714486
+## new 2026-12-31 11:03 UTC, from polaris-guide
+    CLEAR REQUEST: polaris-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris guide]** (31 December, 13:03) Ready. Open https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr and type /clear.
