@@ -24,18 +24,18 @@
 4. **You read** with `bash tools/role.sh news` (one look, all your talks): when you start, when you are rung, and before you end a turn. Never a listener, a waiting loop or a wake-up on a timer for messages. A background command for your own work (a test, a build, the wait until the site is live) is fine: it ends.
 5. Something urgent (a shut-down): the same bell with `priority: "now"`, because it interrupts a running turn.
 6. You wait for an answer: end your turn. Nothing comes for long: at your next wake `bash tools/role.sh silent` names who has a message unread; ring that one.
-7. The manager is not part of this: it has its background queue, below.
+7. The manager has its own queue and its own ring, below.
 
-**Nobody messages the manager: write in its background queue** (Boaz, 2026-12-28: the manager wakes at most once in T minutes)
+**To the manager: write in its background queue, then ring it** (Boaz, 2026-12-31: "Yes, just no timers")
 
-- In place of `send_message` to the manager, for everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
-- The manager reads it at its next wake, at most T minutes after its last one (`tools/manager/period`, on `main`; Boaz changes it). Boaz typing in the manager's chat wakes it at once.
-- **Handle at once** (Boaz, 2026-12-28): `bash tools/manager/wake.sh add YOUR-ROLE --now < message.md` wakes the manager within a minute. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent; all else waits for the period.
-- **Boaz typed it in your chat: tell the manager at once, yourself** (Boaz, 2026-12-29), Guide, App and Video too, not through the QA: `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`. It wakes the manager within a minute.
+- For everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
+- **It prints "RING manager NOW ...": do that at once,** with exactly that line. It prints "don't ring": the manager was rung for an earlier message and reads yours with it.
+- **Urgent** (Boaz, 2026-12-28): `--now` after your role: always a ring. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent.
+- **Boaz typed it in your chat: tell the manager at once, yourself** (Boaz, 2026-12-29), Guide, App and Video too, not through the QA: `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`, always a ring.
   - When: the manager has something to do or to know because of it: "tell the manager", work for another cube or session, a "good" or a decision, a changed order. Not for work that is only yours.
   - What: his words exactly, in quotes, then one line: what you do, and what the manager should do. A worker also tells its QA in the inbox.
   - Only for words he typed to you. Your own news about it later ("done", "live") goes without `--boaz`.
-- Never `send_message` to the manager, also not for something urgent (that is `--now`). The SessionsWatcher too: its clear request goes to the background queue. A hook refuses it (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
+- Nothing else by `send_message` to the manager, only that one line. The SessionsWatcher too: its clear request goes to the background queue. A hook refuses the rest (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
 
 ## A clear request (Boaz, 2026-12-29: no restarts any more; a session gets ready and Boaz types `/clear`)
 
