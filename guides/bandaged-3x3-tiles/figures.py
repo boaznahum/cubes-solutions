@@ -45,9 +45,9 @@ flat = lambda v, s: ((v[0] - v[2]) * C30 * s, ((v[0] + v[2]) * .5 - v[1]) * s)
 class P:
     """One panel. st: the cube. show: the blocks in colour (None: all). shadows: hidden faces. turn: the turn to do now, as an arrow.
     pink: blocks outlined. cyan: pair places outlined. ways: [(pair place, pair place)] arrows. numbers: {place name: text} or a list
-    of (outward side, place, text). title: above the cube; marks: tiles outlined, [(side, places)]; arrows: [(point, point)], straight; mono: a title in the letters of a sequence; sub: a small line under it."""
+    of (outward side, place, text). places: pair places that get their number, beside the arrows. title: above the cube; marks: tiles outlined, [(side, places)]; arrows: [(point, point)], straight; mono: a title in the letters of a sequence; sub: a small line under it."""
 
-    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=()):
+    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=(), places=()):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         self.tiles = [(c, n, ps, M.BLOCK_OF[homes[0]]) for (c, n, ps), (_, homes) in zip(M.tiles(st), M.TILES)]
 
@@ -138,6 +138,28 @@ def spot(p, place):
     return tuple(n[i] * (1.5 + d) if i == ax else mid[i] for i in range(3)), n
 
 
+def number_spot(p, place):
+    """Where the number of a pair place stands, clear of the arrows: on the pair's other long tile, else on the end of the tile away from the arrow."""
+    best, n = spot(p, place)
+    ps = set(M.BLOCKS[place])
+    middles = []
+    for m, d in faces(p)[::-1]:
+        ax = next(i for i in range(3) if m[i])
+        for _, k, q, _ in p.tiles:
+            if k == m and len(q) == 2 and set(q) <= ps:
+                middles.append((tuple(m[i] * (1.5 + d) if i == ax else (q[0][i] + q[1][i]) / 2 for i in range(3)), q))
+    if not any(place in w for w in p.ways):
+        return best
+    for mid, _ in middles:
+        if mid != best:
+            return mid
+    q = next(q for mid, q in middles if mid == best)
+    along = tuple((b - a) / 2 for a, b in zip(*q))
+    ends = [flat(spot(p, o)[0], 1) for w in p.ways if place in w for o in w if o != place]
+    far = lambda x: min(math.dist(flat(x, 1), e) for e in ends)
+    return max((add(best, along, .95), add(best, along, -.95)), key=far)
+
+
 def flat_side(sh, p, n, d, ox, oy, s):
     """One side with its tiles, flat."""
     name = next((h for h, m in HIDDEN.items() if m == n and d), None)
@@ -206,6 +228,10 @@ def draw(sh, p, ox, oy, s):
         qx, qy = (x0 + x1) / 2 + (y1 - y0) / dist * bow, (y0 + y1) / 2 - (x1 - x0) / dist * bow
         pts = [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * qx + t * t * x1, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * qy + t * t * y1) for t in (k / 24 for k in range(25))]
         sh.purple([(ox + x, oy + y) for x, y in pts], .17 * s)
+    for q in p.places:
+        x, y = flat(number_spot(p, q), s)
+        sh.p.append(f'<circle cx="{ox + x:.1f}" cy="{oy + y:.1f}" r="{.29 * s:.1f}" fill="{WHITE}" stroke="#1f1f1c" stroke-width="1.5"/>')
+        sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .14 * s:.1f}" font-size="{.4 * s:.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{NUMBER[q]}</text>')
     for place, label in (p.numbers.items() if isinstance(p.numbers, dict) else p.numbers):
         x, y = flat(spot(p, place)[0] if isinstance(place, str) else place, s)
         sh.p.append(f'<circle cx="{ox + x:.1f}" cy="{oy + y:.1f}" r="{(.31 if BW else .36) * s:.1f}" fill="{WHITE}" stroke="#1f1f1c" stroke-width="1.5"/>')
@@ -310,8 +336,8 @@ def case(name, want, seq, pairs, colour=(), back=False):
     sh = ("back",) if back or any(YGR in w for w in ways) else ()
     say = ", ".join(f"the {p} pair goes from the place {a} to the place {b}" for p, (a, b) in zip(pairs, ways))
     strip(name, f"Before and after {seq.replace(chr(39), '&#39;')}: {say}",
-          [P(st0, "Before", show=show, shadows=sh, pink=pairs, cyan=[b for _, b in ways], ways=ways),
-           P(st1, "After", show=show, shadows=sh, pink=pairs)], go=seq)
+          [P(st0, "Before", show=show, shadows=sh, pink=pairs, cyan=[b for _, b in ways], ways=ways, places=list(dict.fromkeys(q for w in ways for q in w))),
+           P(st1, "After", show=show, shadows=sh, pink=pairs, places=[b for _, b in ways])], go=seq)
 
 
 def series(name, st, seq, pink=(), show=None, cols=3, first=1, last=True, what=""):
@@ -446,7 +472,7 @@ def fig_round():
         done = M.run(M.CIRCLES[c.replace("-back", " back")])
         assert all(where(done, ps[i]) == ps[(i + 1) % 3] for i in range(3)), c
         strip(("bw-" if BW else "") + "round-" + c, f"The circle: the pair at {ps[0]} goes to {ps[1]}, that one to {ps[2]}, that one to {ps[0]}",
-              [P(M.SOLVED, show=FRAME + list(ps), ways=[(ps[i], ps[(i + 1) % 3]) for i in range(3)], pink=ps, shadows=("back",) if YGR in ps else ())], 1)
+              [P(M.SOLVED, show=FRAME + list(ps), ways=[(ps[i], ps[(i + 1) % 3]) for i in range(3)], pink=ps, places=() if BW else ps, shadows=("back",) if YGR in ps else ())], 1)
 
 
 def fig_circles():
@@ -459,7 +485,7 @@ def fig_circles():
         assert all(where(end, a) == b for a, b in swaps)
         k = dict(show=FRAME + [WGR, YGR, YBR, YBO], shadows=("back",))
         strip(nm, f"Before and after {seq.replace(chr(39), '&#39;')}: the pairs at the places 1 and 7 change places, and so do those at 4 and 5; the blue and the green middle tile are turned away",
-              [P(M.SOLVED, "Before", "ready", ways=swaps, pink=[WGR, YGR, YBR, YBO], **k), P(end, "After", "not ready: blue, green", cyan=[], pink=[M.ARMS["F"], M.ARMS["B"]], **k)], go=seq)
+              [P(M.SOLVED, "Before", "ready", ways=swaps, places=[WGR, YGR, YBR, YBO], pink=[WGR, YGR, YBR, YBO], **k), P(end, "After", "not ready: blue, green", cyan=[], pink=[M.ARMS["F"], M.ARMS["B"]], **k)], go=seq)
     strip_six("six-back", M.SIX_BACK)
     follow = {"white-green": (WGR, YGR), "white-green back": (WGR, WGR), "yellow": (YGO, YBO), "yellow back": (YGO, YGO), "last": (WGO, WBR), "last back": (WGO, YBO)}
     for c, seq in M.CIRCLES.items():
@@ -511,11 +537,18 @@ def fig_cases():
             case(f"s{step}-{nm}", want, M.CIRCLES[circle], pairs, others, back=step != "4" and circle.startswith("last"))
     for step, (want, circles, second, first, others) in IN_THE_WAY.items():
         st = lying(want)
-        out = [P(st, "Before", show=FRAME + [first, second] + others, pink=[second])]
+        out = [P(st, "Before", show=FRAME + [first, second] + others, pink=[second], places=[where(st, second)])]
         for k, c in enumerate(circles):
             st = M.run(M.CIRCLES[c], st)
-            out.append(P(st, f"After circle {k + 1}", show=FRAME + [first, second] + others, pink=[second]))
+            out.append(P(st, f"After circle {k + 1}", show=FRAME + [first, second] + others, pink=[second], places=[where(st, second)]))
         strip(f"s{step}-way", f"The {second} pair, outlined, lies at the home of the {first} pair; after four circles it is at the gate and the other one waits again", out, 3)
+
+
+def fig_waits():
+    """The goal of each part of steps 2 and 3: the pair at its place, with the number."""
+    for nm, want, pair in (("s2a-goal", {WGR: WGO}, WGR), ("s2b-goal", {WGR: WGO, WGO: YGR}, WGO),
+                           ("s3a-goal", {WGR: WGR, WGO: WGO, YGO: YBR}, YGO), ("s3b-goal", {WGR: WGR, WGO: WGO, YGO: YBR, YBR: YBO}, YBR)):
+        strip(nm, f"The {pair} pair lies at place {NUMBER[want[pair]]}", [P(lying(want), show=FRAME + list(want), pink=[pair], places=[want[pair]], shadows=("back",))], 1)
 
 
 def fig_jaap():
@@ -550,7 +583,7 @@ def draw_all():
     """All groups side by side, into OUT."""
     os.makedirs(OUT, exist_ok=True)
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        for names in pool.map(drawn, (fig_cases, fig_circles, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_parts, fig_icon, fig_bw)):
+        for names in pool.map(drawn, (fig_cases, fig_waits, fig_circles, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_parts, fig_icon, fig_bw)):
             DRAWN.update(names)
 
 
