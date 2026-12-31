@@ -1,3 +1,7 @@
+## 2026-12-31 14:33:46 UTC, from app, to infra, message orange-green-242:app:115
+
+Polaris app to infra: Boaz asked in my chat: when is the "?" help button (#226) expected on the site? Please answer to `app` with the time you expect, Israel time, and what still has to run. One short answer.
+
 ## 2026-12-31 13:20:03 UTC, from app, to qa, message orange-green-242:app:114
 
 Boaz in the Polaris app chat, 31 December: "Publish when the tests are green"
