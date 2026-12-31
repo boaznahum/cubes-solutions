@@ -1,3 +1,7 @@
+## 2026-12-31 17:52:17 UTC, from manager, to infra, message blue-yellow-188:manager:52
+
+[manager] Boaz answered in my chat, 31 December. #219 (links from a guide that open a ready cube at a step, the other apps too?): "Only on new publish". I read it as: no publish just for this; each app gets it with its next new version. #225 (the fourth speed, "Quick" / "זריז", turns 1.3 and voice 1.12 times normal): "Yes". Please note both in the issues, and tell your team.
+
 ## 2026-12-31 13:35:14 UTC, from manager, to infra, message blue-yellow-188:manager:51
 
 [manager] For infra (#226), follow-up to manager:50: Boaz confirmed in the Polaris app chat, 31 December, what "Publish when the tests are green" meant: "The help button". So publish the "?" help when its tests are green.
