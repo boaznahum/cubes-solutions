@@ -39,8 +39,9 @@ Nothing.
 
 ## Clear requests
 
-- **[Clear Polaris QA]** (31 December, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+- **[Clear Polaris QA]** (31 December, 13:58) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 - **[Clear Polaris video]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
+- **[Clear Polaris guide]** (31 December, 13:03) Ready. Open https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr and type /clear.
 
 ## Pending
 
@@ -85,6 +86,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+2o. *Notification.* **[Polaris app]** (31 December, 13:53) 1.21 is live on your "Publish 1.21": clearer arrows (#218). https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
 Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Polaris guide in the list of guides; passed to the Polaris QA.)
 
@@ -143,7 +146,7 @@ Answered: ("But if you fix app then also add the logo", 29 December: all five li
 
 Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2 sample approved; the three Polaris voices approved, hw told the drafts may go.)
 
-1w. *Question.* **[Polaris app]** (29 December, 23:32) #219, a link from the guide that opens a ready cube at a step: try the private trial the Polaris app gave you, and answer in its chat https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r whether you like it. The other apps wait for that.
+1w. *Question.* **[All apps]** (31 December, 13:56) #219, a link from the guide that opens a ready cube at a step, is live in the Polaris app. Build it in the other apps too? Yes or no.
 
 Answered: (notifications 1x, 2h, 2k, 2m shown to Boaz with "Queue", 31 December.)
 

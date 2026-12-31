@@ -40,6 +40,8 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 ## Saved for a /clear, 31 December, 10:15 Israel time (newest)
 
+- Polaris app stays on Sonnet, medium (Boaz, 31 December, in its chat: "Stay on Sonnet"): no model alert, no call.
+
 - **No timer, no waiting** (Boaz, 31 December: "Yes , just no timers"): start no `wake.sh wait`, listener or loop. Whoever writes in the background queue rings the manager; `wake.sh take` looks once at the teams. After the clear: pull main, `role.sh take manager`, `wake.sh take`. Older lines below about a `wait` in the background no longer count.
 - Workers no longer listen on a timer (on main, 3743235a): who writes also rings (`rules/all-roles.md`, "One inbox").
 - Open: infra, Polaris (QA, Guide, App, Video), SessionsWatcher, hw. Polaris app 1.19 live.
