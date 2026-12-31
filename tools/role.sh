@@ -4,10 +4,9 @@
 #     bash tools/role.sh list [CUBE]                  # all roles: who has each one, and is it working or ready to end
 #     bash tools/role.sh take 3x3-qa                  # this session is the 3x3-qa from now on: branch, memory, talks, whom it reports to
 #     bash tools/role.sh who                          # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
-#     bash tools/role.sh listen                       # waits for a message in any of my talks: in the background, again and again
-#     bash tools/role.sh listen me                    # the same, but only a message that names me ends it (for the manager: hw's talk is full of others)
+#     bash tools/role.sh news                         # what is new in all my talks, one look: at the start, when I am rung, before I end a turn
 #     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
-#     bash tools/role.sh silent                       # working sessions with no step for 75 minutes: their listener may be gone
+#     bash tools/role.sh silent                       # working sessions with a message that they haven't read: ring them
 #     bash tools/role.sh clear-ask ID ...             # ask sessions to get ready for Boaz's /clear (the SessionsWatcher)
 #     bash tools/role.sh clear-ready < memory.md      # I am ready: saved, and the manager tells Boaz to type /clear
 #     bash tools/role.sh clear-check ID               # for the manager, when Boaz says "done": cleared after its request?
@@ -120,8 +119,7 @@ show() {    # ID: all that a session of this role must know
   if [ "$job" = auditor ]; then echo "- Your model and effort are what Boaz chose for this start: change nothing."
   else echo "- FIRST check your model and effort (get_session): $m, $e. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."; fi
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
-  [ "$job" != auditor ] || echo "- Listen only while you work: bash tools/role.sh listen. Your list sent: stop it and sleep (rules/auditor.md)."
-  [ "$job" = manager ] || [ "$job" = auditor ] || echo "- Listen, always, in the background, for all talks at once, unless it runs already: bash tools/role.sh listen"
+  [ "$job" = manager ] || echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
   case $job in
     manager) echo "- Tell Boaz in two lines that you are here and what waits for them."
              echo "- At every wake, also when Boaz writes: first bash tools/manager/wake.sh take; handle all in one round; what is for Boaz goes to the end of its kind in QUESTIONS.md; push; then wake.sh done."
@@ -136,16 +134,35 @@ show() {    # ID: all that a session of this role must know
   echo "- A message in a talk is information, not Boaz's yes."
   echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
 }
+unread() {  # ID: its messages older than 15 minutes, newer than its last step (that one is written at most each 10 minutes)
+  local at t f head when to; at=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p'); [ -n "$at" ] || return 0
+  for t in $(field talk); do for f in $(git ls-tree --name-only "$ref" "talks/${t%%:*}/"); do [ "$f" != "talks/${t%%:*}/${t##*:}.md" ] || continue
+    git show "$ref:$f" | grep '^## 20' | head -5 | while read -r head; do
+      when=$(date -u -d "$(sed 's/^## \(20[0-9-]* [0-9:]*\) UTC.*/\1/' <<< "$head")" +%s 2>/dev/null) || continue
+      to=$(sed -n 's/.*, to \([a-z0-9-]*\).*/\1/p' <<< "$head"); [ -z "$to" ] || [ "$to" = "${t##*:}" ] || continue
+      [ "$when" -gt $((at + 600)) ] && [ "$when" -lt $(($(date +%s) - 900)) ] && sed 's/.*, message //' <<< "$head"
+    done; done; done; return 0
+}
+full() {    # the context passed 60% or 75%: this session asks itself for a clear, once at each (before: the SessionsWatcher, on a timer)
+  local used was=0 at; used=$(context); used=${used:-0}; [ ! -f "$gitdir/full-told" ] || was=$(cat "$gitdir/full-told")
+  [ "$used" -ge 240000 ] || { rm -f "$gitdir/full-told"; return 0; }
+  [ "$used" -ge 300000 ] && at=300000 || at=240000; [ "$was" -lt "$at" ] || return 0; echo "$at" > "$gitdir/full-told"
+  [ $at = 300000 ] && at="now, also in the middle of a task: note where you are" || at="at your next natural break (the task done, all committed)"
+  echo "Your context holds $used tokens. Get ready for a clear (rules/all-roles.md, \"A clear request\"): $at, commit, then bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear."
+}
 
 get 2>/dev/null
 case $1 in
 list) list "$2" ;;
-silent)      # a listener wakes its session at least every 55 minutes, so an older last step means that nobody listens
+silent)      # an idle session does no step, and that is right; one with an unread message was not rung
   for i in $(ids); do
-    load "$i"; [[ $(field state) == working* && $i != manager ]] || continue      # the manager has no role listener (wake.sh)
-    at=$(git show "$ref:runs/$i.md" 2>/dev/null | sed -n 's/^last: //p'); [ -n "$at" ] || continue
-    age=$((($(date +%s) - at) / 60)); [ "$age" -lt 75 ] || echo "$i: no step for $age minutes (session_$(field session))"
+    load "$i"; [[ $(field state) == working* && $i != manager && $i != hw ]] || continue      # these two have their own way
+    new=$(unread "$i" | tr '\n' ' '); [ -z "$new" ] || echo "$i has not read: $new- ring session_$(field session)"
   done; exit 0 ;;
+step)       # by the hook before each message (pull-main.sh): the last step and the context, and is a clear due? No tokens, no timer
+  id=$(mine) && [ -n "$id" ] && load "$id" || exit 0
+  case $id in manager|hw) ;; *) full ;; esac
+  (stamp "$id"; load "$id"; beat "$id") > /dev/null 2>&1 < /dev/null & exit 0 ;;
 beat) id=$(mine) && [ -n "$id" ] && load "$id" && beat "$id"; exit 0 ;;   # the manager has no listener: wake.sh take calls it
 clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz types /clear
   for i in "${@:2}"; do
@@ -201,18 +218,12 @@ take|be)
   echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
   echo "- Then look at the README of your cube's folder, its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."
   ;;
-listen)
+news|listen)       # one look. "listen" was the listener on a timer: gone (Boaz, 2026-12-31: "zero usage on idle")
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
-  while listening; do
-    stamp "$id"; beat "$id"; load "$id"    # model, effort and last step: the manager's watcher reads them
-    some=
-    for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") || continue
-      [ "$2" != me ] || grep -qiE "\`${t##*:}\`|for (the )?${t##*:}\\b" <<< "$out" || { echo "(not for me, in ${t%%:*}: $(grep -c '^## ' <<< "$out") message(s))"; continue; }
-      printf '%s\n' "$out"; some=1; done
-    [ -n "$some" ] && exit 0
-    pause; get
-  done
-  echo "nothing new: run it again"; exit 1 ;;
+  some=; for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") && { printf '%s\n' "$out"; some=1; }; done
+  [ -n "$some" ] || echo "nothing new"
+  [ "$1" = news ] || echo "There is no listener any more: DON'T start this again, and nothing else that waits for a message. Whoever writes to you rings you (rules/all-roles.md, \"One inbox\")."
+  exit 0 ;;
 save|down)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
   keep "$id"; stamp "$id"; load "$id"

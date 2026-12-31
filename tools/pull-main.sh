@@ -3,7 +3,9 @@
 # .claude/settings.json, at every start and before each message. Prints nothing when there is nothing to tell.
 # A branch that had nothing unpushed gets the merge pushed too: otherwise the session is woken only to push it.
 #   bash tools/pull-main.sh
+# It also notes this session's last step and context, and says when a clear is due (role.sh step): no timer does it.
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
+[ ! -f tools/role.sh ] || bash tools/role.sh step < /dev/null
 git fetch -q origin main 2>/dev/null || exit 0
 [ "$(git rev-list --count HEAD..origin/main 2>/dev/null)" -gt 0 ] 2>/dev/null || exit 0
 before=$(git rev-parse HEAD)
