@@ -36,3 +36,6 @@ last: 1798728478
 ## new 2026-12-31 15:28 UTC, from polaris-video
     CLEAR REQUEST: polaris-video is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Polaris video]** (31 December, 17:28) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
+
+## new 2026-12-31 15:53 UTC, from infra
+    #226 is live in all five apps (green "?", help in English and Hebrew), main 9e01f84a. Boaz looks: the issue has a line for each app. Infra is ready for its clear after this.
