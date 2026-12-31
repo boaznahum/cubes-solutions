@@ -109,9 +109,20 @@ const byhand = byHand({ section: $('hand'), colours: COLOURS, many: 13, sides: S
 const fitting = (c, side) => canBe(c).map(k => asHeld(k, side));
 /** Is this your cube? All six sides, in two pictures. What was entered stays, also when the guiding has begun: it is 78 taps, and a field can still be put right. */
 let checked = null, checkAt = '', others = null, came = null;      // others: "No" shows the next cube that fits, if there is one; came: {colours, back} when it is from photos
-function isIt(cube, marks = []) { checked = cube; screen('check'); address(checkAt); $('checkBack').hidden = !came; new Drawing($('checkCube'), true).show(cube, marks); new Drawing($('checkOther'), true).show(move(cube, act({ hold: 'DL' })).next, marks); }
+function isIt(cube, marks = []) { checked = cube; saved = own.named().find(k => start(k) === first(cube, 'beginner').cube)?.id || null; nameHere(null); tick(); screen('check'); address(checkAt); $('checkBack').hidden = !came; new Drawing($('checkCube'), true).show(cube, marks); new Drawing($('checkOther'), true).show(move(cube, act({ hold: 'DL' })).next, marks); }
 function mineIs(all, side, n = 0) { const c = all[n]; came = null; others = n + 1 < all.length ? () => mineIs(all, side, n + 1) : null; $('checkNo').textContent = T(others ? 'No, another one' : 'No, change it'); $('checkHold').textContent = T(AS_HELD); $('checkHard').hidden = true; checkAt = 'check=' + spelled(c, side); isIt(entered(c, side)); }
-$('checkYes').onclick = () => begin(checked, came ? 'photos' : 'hand');
+$('checkYes').onclick = () => begin(checked, came ? 'photos' : 'hand', null, false, null, false, saved);
+// "Save": in "My cubes" with a name, also when it is never started (#51)
+let saved = null;      // the id of this cube in "My cubes", if it has a name there
+function tick() { const b = $('save'); b.querySelector('svg').toggleAttribute('hidden', !saved); b.setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); b.title = saved ? T('Change the name') : ''; }
+function nameHere(form) { const row = $('checkYes').parentNode; if (row.nextElementSibling) row.nextElementSibling.remove(); row.hidden = !!form; if (form) { row.after(form); form.ready(); } }
+$('save').onclick = () => {
+  const old = own.named().find(k => k.id === saved), n = 1 + Math.max(0, ...own.named().map(k => +(/^(?:Cube|קובייה) (\d+)$/.exec(k.name) || [])[1] || 0)), back = () => { nameHere(null); tick(); $('save').focus(); };
+  nameHere(nameForm(old ? old.name : T(`Cube ${n}`), name => {
+    const parts = [first(checked, lastWay())], k = old || own.recent().find(k => start(k) === parts[0].cube) || { parts, from: came ? 'photos' : 'hand', at: 0, turned: 0, look: lookOf(made(parts, came ? 'photos' : 'hand')[0]), time: Date.now(), id: Date.now().toString(36) };
+    saved = k.id; own.call(k, name); back();
+  }, back));
+};
 $('checkNo').onclick = () => { if (came) byHandAgain({ c: came.colours, side: 0, turned: false }); else (others || byHandAgain)(); };      // from photos: all six sides by hand, filled with what was read, so that a field can be put right
 $('checkBack').onclick = () => came.back();
 
@@ -144,7 +155,7 @@ const whole = k => FIELDS.every(id => k.c[id]) && SIDES[k.side] && !possible(k.c
 
 // ---- my cubes: the last five without a name, and those with a name, each where the reader left it
 const nameOf = (k, last) => T(last ? 'Last cube' : { photos: 'The cube from your photos', hand: 'The cube you entered', scramble: 'The scrambled cube' }[k.from] || 'The cube you chose');
-const { library } = myCubes({ T, show: () => screen('library'), lasts: () => own.lasts,
+const { library, nameForm } = myCubes({ T, show: () => screen('library'), lasts: () => own.lasts,
   list: () => own.list(nameOf).map(c => { const { k } = c, steps = made(k.parts, k.from), i = stepOf(steps, k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 3: ${n[1]}` : steps[k.at]?.end ? 'Done. Tap to start again.' : 'From the start' }; }),
   draw: (l, cubes) => l.forEach((e, i) => new Drawing(e, true).show(cubes[i])), open: c => begin(null, c.k.from, c.k), call: (c, name) => own.call(c.k, name), remove: c => own.remove(c.k) });
 
@@ -153,8 +164,8 @@ function unlock(still) { if (still) addEventListener('click', () => voice.unlock
 /** All cubes of the page "Tutorial" are one row of "My cubes", so that they don't push out the reader's own; one with a name stays. */
 const idOf = taught => (taught && !own.named().some(k => k.id === 'tutorial') ? 'tutorial' : own.idFor({ parts }));
 /** last: a kept cube, to go on with. still: after a reload. stage: straight to this step. */
-function begin(cube, kind, last = null, still = false, stage = null, taught = false) {
-  linkedAt = -1; unlock(still); if (!still) opener.opened(); from = kind; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || idOf(taught); build();      // the same cube again is not a second row
+function begin(cube, kind, last = null, still = false, stage = null, taught = false, id = null) {      // id: this cube has a name already
+  linkedAt = -1; unlock(still); if (!still) opener.opened(); from = kind; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || id || idOf(taught); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : stage ? bar.jumped = steps.findIndex(s => s.stage === stage) : 0; screen('guide'); const done = last && doneOf(at, last.turned);
   if (still) again(done); else go(at, done || 0);
 }
@@ -307,10 +318,10 @@ function compare(k) {
   back = k; const { step, done, cube } = past[k], last = done ? called(steps[step].turn[done - 1]) : '', see = look(cube.open ? cube : move(cube, OPEN).next); screen('lost');
   $('lostHold').textContent = T(SAY.hold(see.U, see.F));
   $('lostWhen').textContent = T(`${k ? `${k} move${k > 1 ? 's' : ''} back` : 'Now'}${last ? `, just after ${last}` : k === past.length - 1 ? ', the cube you started with' : ''}.`);
-  $('lostNo').disabled = k === past.length - 1; new Drawing($('lostCube'), true).show(cube);
+  $('lostNew').hidden = from !== 'photos'; $('lostNo').disabled = k === past.length - 1; new Drawing($('lostCube'), true).show(cube);
 }
 $('lostBtn').onclick = () => { halt(); past = history(steps, at); compare(0); };
-$('lostNo').onclick = () => compare(back + 1);
+$('lostNo').onclick = () => compare(back + 1); $('lostPhotos').onclick = () => { screen('begin'); pictured.fresh(); };
 $('lostYes').onclick = () => {
   const { step, done } = past[back].on; screen('guide');
   if (done < steps[step].turn.length) go(step, done); else { at = step; again(null); }      // the rest of its movements
