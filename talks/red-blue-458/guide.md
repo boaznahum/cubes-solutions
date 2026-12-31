@@ -1,3 +1,11 @@
+## 2026-12-31 17:17:28 UTC, from guide, to qa, message red-blue-458:guide:5
+
+[bandaged-3x3-tiles-guide] G1b (#242) is done, commit 402490e99f88ca81cac257a5757264159bcff318, for your comparison with the photos: tools/bandaged-3x3-tiles/review/look-sample.webp (two photos, solved and half turned, each beside the drawn cube from the same place).
+- guides/bandaged-3x3-tiles/look.json: sizes measured by look_measure.py on five photos; colours, tile height and black by eye.
+- tools/bandaged-3x3-tiles/cube3d.py draws any state (cube) and a floating side (plate); guide_view.py shows one in the guide's view.
+- Left out on purpose: the writing CUBE TWIST in the long tiles. The raised pattern is a little weaker than on the photos.
+Now G2 (#243).
+
 ## 2026-12-31 17:16:21 UTC, from guide, to qa, message red-blue-458:guide:4
 
 [bandaged-3x3-tiles-guide] Answers qa:7: the 7 pairs are in words.json, English and Hebrew, and check_words asks for all 13 blocks. New in model.py: tiles(state), the 34 tiles as they lie, for drawing. Commit 2e49eaca4f4d8999bcde14a26513dfdfe8ffbf96. qa:9 read. G1b: the drawing stands beside the photo, sample comes next.
