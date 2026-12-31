@@ -1,4 +1,4 @@
-Saved 2026-12-31 11:03 UTC, commit b620bbd04
+Saved 2026-12-31 11:04 UTC, commit b620bbd04
 
 # polaris-guide: memory (2026-12-31, 13:05 Israel time, before a clear)
 
@@ -14,7 +14,7 @@ Saved 2026-12-31 11:03 UTC, commit b620bbd04
 
 ### 2. Then
 1. Look at the pictures (`picture_sheet.py`), `phone_page.py OUTDIR`, dark mode; `bash tools/polaris-cube/check_all.sh` in the background, all exit 0 (model.py alone takes over 2 minutes). With the drafts pictures-sharp was good but for m-front*, m-twist-front*, s3-front: they have --phone:285px now, look again. ?v= is 1231a for all.
-2. The commit to the QA (it has the text since guide:115 and may answer "good" or faults first: `role.sh news`). Its yes: push to main, `python3 tools/polaris-cube/live_same.py COMMIT`, short comments on #227, #235, #228, labels (rules/issues.md).
+2. The commit to the QA. **It has read the text and said good (qa:245, for a42b7a087); it only wants to see the pictures before main.** Its yes: push to main, `python3 tools/polaris-cube/live_same.py COMMIT`, short comments on #227, #235, #228, labels (rules/issues.md).
 3. App and Video were told through the QA in guide:115: from_guide.py once more (all sentences are the same word for word), the letters in intro.py and clips.py.
 
 ### 3. New work, after or together with that: #220, links from the guide's examples into the app
