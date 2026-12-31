@@ -43,3 +43,7 @@ last: 1798739349
 
 ## new 2026-12-31 18:49 UTC, from bandaged-3x3-tiles-qa
     [Bandaged 3x3 QA] For the 3x3 (its QA): #255 is not in the common app page, so "common page" is red in every app's tests. Idea for #255 from our App: apps/bandaged-3x3-tiles/src/assemble.js, learnt(), which reads photos with lamp shine.
+
+## new 2026-12-31 18:57 UTC, from bandaged-3x3-tiles-qa
+    CLEAR REQUEST: bandaged-3x3-tiles-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Bandaged 3x3 QA]** (31 December, 20:57) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
