@@ -9,6 +9,7 @@ them. Grey surfaces, the pale half and the orange outline are made as render.py 
     python3 -B tools/polaris-cube/real3d_guide.py --out DIR [name.webp ...]    # into DIR, only these pictures
     python3 -B tools/polaris-cube/real3d_guide.py --count [name.webp ...]      # how many single drawings; draws nothing
     python3 -B tools/polaris-cube/real3d_guide.py --bw            # the black-and-white sheet's, into img/bw/: seconds each
+    --draft: half as large, to look at the layout; give it its own --store and --out.
     --samples N (32); --store DIR: finished single drawings, nothing in it is drawn twice; --share 1/2: draws only half
     of them into the store, to run two programs together, then once without it.
 """
@@ -36,8 +37,9 @@ def option(name, default=None):
 
 OUT, SAMPLES, SHARE = option("--out"), int(option("--samples", 32)), option("--share")
 STORE = option("--store", os.path.join(tempfile.gettempdir(), "polaris-real"))
+DRAFT = "--draft" in ARGS
 COUNT, BW, GPU = "--count" in ARGS, "--bw" in ARGS, "--gpu" in ARGS
-NAMES = [a for a in ARGS if a not in ("--count", "--bw", "--gpu")]
+NAMES = [a for a in ARGS if a not in ("--count", "--bw", "--gpu", "--draft")]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import real3d as R  # noqa: E402  (it puts guides/polaris-cube on the path)
@@ -49,7 +51,7 @@ from model import AXIS, corner  # noqa: E402
 LOOK = hashlib.sha1(open(R.__file__, "rb").read()).hexdigest()[:8]          # a change of real3d.py: everything anew
 ARROWS = A.VERSION                                        # of arrows3d.py: only what has such an arrow
 BODY, EDGE = 253, 254                                        # an arrow in the picture of numbers
-SS = 2                                                      # drawn at twice the size, as render.py does
+SS = 1 if DRAFT else 2                                                      # drawn at twice the size, as render.py does
 PINK, WHITE = G.MARK, (255, 255, 255)
 PIECES = list(R.OUTLINES)
 SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
@@ -63,7 +65,7 @@ PICTURES = {"turn.webp": "turn_and_twist", "twist.webp": "turn_and_twist",
             "s4-close.webp": "the_end", "s4-wrong.webp": "the_end",
             "s3-corners.webp": "step3_corners",
             "s3-round.webp": "step3_round", "s3-goal.webp": "step3_goal",
-            "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-ways.webp": "notation_ways",
+            "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-gaps.webp": "notation_hold", "n-ways.webp": "notation_ways",
             **{f"m-{n}.webp": "move_pictures" for n in G.MOVES.values()}, "n-R-r.webp": "move_pictures", "n-read.webp": "notation_read",
             **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "round")}}
 BW_PICTURES = {n: PICTURES[n] for n in PICTURES if n.startswith("sheet-")} | {"s1-order.webp": "step1_order"}

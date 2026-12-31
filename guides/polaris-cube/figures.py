@@ -409,7 +409,7 @@ def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), number
     q, unit = 3, im.width * view["zoom"]
     pad = round(unit * 5.2 - im.width / 2)
     side = im.width + 2 * pad
-    cam = camera(*hold, view["yaw"], view["pitch"])
+    cam = camera(*hold, **EYE)                                             # the hidden faces look the same in every view of the page
 
     def at(p):
         c = cam @ p
@@ -432,7 +432,7 @@ def shadows(im, state, faces, view, words=0, cube=False, hold=("F", "U"), number
     big.alpha_composite(im, (pad, pad))
     d = ImageDraw.Draw(big)
     for name, (x, y) in shadows.at.items() if words else ():
-        dx, dy = SHADOW[name]
+        dx, dy = NAME_UP if name == "back" and (far or {}).get(name) == FAR_B else SHADOW[name]
         d.text((x + dx * unit, y - dy * unit), name, fill=(140, 139, 134, 255), font=bold(words), anchor="mm")
     return big
 
@@ -773,7 +773,7 @@ def notation_front():
 
 def notation_hold():
     """img/n-hold.webp: the front in the turning position, only the front star in colour; img/n-corners.webp: the four
-    corners of the moves with their names."""
+    corners of the moves with their names; img/n-gaps.webp: the front star and the 4 leaves in its gaps."""
     from model import START
     im = under_front(clear_render(START, size=SIZE, only=("star F",), **VIEW), words=55, **VIEW)
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "n-hold.webp"), quality=88)
@@ -781,7 +781,10 @@ def notation_hold():
     for c, text in (("ULF", "Left"), ("URF", "Right"), ("ULB", "Back"), ("DLF", "Front")):
         on_corner(im, c, text, 53)
     im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "n-corners.webp"), quality=88)
-    print("wrote n-hold.webp, n-corners.webp")
+    gaps = tuple(("leaf", c, "F") for c in ("ULF", "URF", "DRF", "DLF"))
+    im = under_front(clear_render(START, size=SIZE, only=("star F",) + gaps, outline=gaps, strong=True, **VIEW), words=55, **VIEW)
+    im.crop(im.getchannel("A").getbbox()).save(os.path.join(OUT, "n-gaps.webp"), quality=88)
+    print("wrote n-hold.webp, n-corners.webp, n-gaps.webp")
 
 
 def notation_ways():
@@ -835,13 +838,15 @@ def side_by_side(cells, out, gap=50):
     print("wrote", out, sheet.size)
 
 
+FAR_B, NAME_UP = 3.0, (-0.35, 1.04)                                    # the back face behind the arrow of B: still further out, and its name above it
 OUTER = {"right": 2.65, "back": 2.7, "bottom": 2.4}                   # a shadow face further out: the arrow of a move stands before it
 HIDDEN_OF = {"R": ("right",), "L": (), "B": ("back",), "F": ("bottom",), "r": ("right",), "f": ("bottom",), "y": ("back", "right")}
 BEFORE = {"R": ("right",), "r": ("right",), "B": ("back",), "F": ("bottom",), "f": ("bottom",), "y": ("back",)}      # ... and which ones
 
 
 def far_for(letters):
-    return {f: OUTER[f] for m in letters for f in BEFORE.get(m[0], ())}
+    far = {f: OUTER[f] for m in letters for f in BEFORE.get(m[0], ())}
+    return far | {"back": FAR_B} if any(m[0] == "B" for m in letters) else far
 
 
 def arrow_of(m):
