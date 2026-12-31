@@ -33,28 +33,30 @@ export function real(solved) {
   /** The cube with this shape and these pairs, pair order[i] in place i */
   const make = (s, order) => { const c = Object.fromEntries(s.rest); s.slots.forEach((slot, i) => slot.forEach((id, k) => { c[id] = colours[order[i]][k]; })); return new Cube(c, s.tiles); };
   /** All real cubes that are at most `more` worse than the best one, the nearest first: [{cost, cube, ways}, ...]; ways: how each photo was turned.
-   *  faces: {F: {far: [{colour: how far square k of the photo is from it}, ...], long: [is line k no black line?, ...]}, ...}; the photo may be any way round. miss: what a line costs that isn't as on the cube. */
-  function search(faces, more = 0, miss = 25) {
-    const F = [...FACES], seenAs = Object.fromEntries(F.map(f => [f, LINED.map(w => faces[f].long.reduce((m, l, i) => m | (l ? 1 << w[i] : 0), 0))]));
-    const off = shapes.map(s => F.map(f => seenAs[f].map(m => bits(m ^ s.lines[f])))), least = off.map(o => o.reduce((t, l) => t + Math.min(...l), 0)), few = Math.min(...least) + 1;      // the shapes whose lines fit best, and those with one more line wrong
-    let top = Infinity, found = [];
+   *  faces: {F: {far: [{colour: how far square k of the photo is from it}, ...], long: [is line k no black line?, ...]}, ...}; the photo may be any way round. long: null: nobody knows where the long tiles lie, only the colours.
+   *  miss: what a line costs that isn't as on the cube. limit: nothing worse than this is wanted. */
+  function search(faces, more = 0, { miss = 25, limit = Infinity } = {}) {
+    const F = [...FACES], lined = !!faces.F.long, seenAs = lined && Object.fromEntries(F.map(f => [f, LINED.map(w => faces[f].long.reduce((m, l, i) => m | (l ? 1 << w[i] : 0), 0))])), sum = l => l.reduce((t, v) => t + v, 0);
+    // far, for each way round, by the name of the square
+    const at = Object.fromEntries(F.flatMap(f => WAY[0].map(k => [cell(f, k), [0, 1, 2, 3].map(by => faces[f].far[WAY[by].indexOf(k)])])));
+    const off = shapes.map(s => F.map(f => [0, 1, 2, 3].map(by => (lined ? bits(seenAs[f][by] ^ s.lines[f]) : 0)))), least = off.map(o => sum(o.map(l => Math.min(...l)))), few = least.reduce((a, b) => Math.min(a, b)) + 1;      // the shapes whose lines fit best, and those with one more line wrong
+    let top = limit, found = [];
     shapes.forEach((s, n) => {
       if (least[n] > few) return;
-      let ways = [{ by: [], off: 0 }]; F.forEach((_, i) => { ways = ways.flatMap(w => off[n][i].map((o, by) => ({ by: [...w.by, by], off: w.off + o })).filter(w => w.off + off[n].slice(i + 1).reduce((t, l) => t + Math.min(...l), 0) <= few)); });
-      for (const { by, off: wrong } of ways) {
-        const d = {}; F.forEach((f, i) => WAY[by[i]].forEach((k, j) => { d[cell(f, k)] = faces[f].far[j]; }));
-        const base = wrong * miss + s.rest.reduce((t, [id, c]) => t + d[id][c], 0); if (base > top + more) continue;
-        const cost = s.slots.map(slot => colours.map(c => slot.reduce((t, id, k) => t + d[id][c[k]], 0))), rest = cost.map(r => Math.min(...r)); for (let i = 5; i >= 0; i--) rest[i] += rest[i + 1]; rest.push(0);
-        const order = [], used = Array(7).fill(false);
-        (function put(i, sum) {
-          if (sum + rest[i] > top + more + 1e-9) return;
-          if (i === 7) { if (even(order) === s.even) { top = Math.min(top, sum); found.push({ cost: sum, shape: s, order: [...order], by }); } return; }
-          for (const j of cost[i].map((_, j) => j).filter(j => !used[j]).sort((a, b) => cost[i][a] - cost[i][b])) { used[j] = true; order.push(j); put(i + 1, sum + cost[i][j]); order.pop(); used[j] = false; }
+      const side = F.map((f, i) => off[n][i].map((o, by) => ({ by, cost: o * miss + s.rest.reduce((t, [id, c]) => (id[0] === f ? t + at[id][by][c] : t), 0) })).sort((a, b) => a.cost - b.cost)), after = F.map((_, i) => sum(side.slice(i + 1).map(l => l[0].cost)));
+      const by = {}; (function turn(i, base) {
+        if (i < 6) { for (const w of side[i]) { if (base + w.cost + after[i] > top + more + 1e-9) break; by[F[i]] = w.by; turn(i + 1, base + w.cost); } return; }
+        const cost = s.slots.map(slot => { const d = slot.map(id => at[id][by[id[0]]]); return colours.map(c => d[0][c[0]] + d[1][c[1]] + d[2][c[2]] + d[3][c[3]] + d[4][c[4]]); }), rest = cost.map(r => Math.min(...r)); for (let k = 5; k >= 0; k--) rest[k] += rest[k + 1]; rest.push(0);
+        if (base + rest[0] > top + more + 1e-9) return;
+        const order = [], used = Array(7).fill(false), near = cost.map(r => r.map((_, j) => j).sort((a, b) => r[a] - r[b]));
+        (function put(k, sum) {
+          if (k === 7) { if (even(order) === s.even) { top = Math.min(top, sum); found.push({ cost: sum, shape: s, order: [...order], by: { ...by } }); } return; }
+          for (const j of near[k]) { if (sum + cost[k][j] + rest[k + 1] > top + more + 1e-9) break; if (used[j]) continue; used[j] = true; order.push(j); put(k + 1, sum + cost[k][j]); order.pop(); used[j] = false; }
         })(0, base);
         if (found.length > 4000) found = found.filter(x => x.cost <= top + more + 1e-9);
-      }
+      })(0, 0);
     });
-    const cubes = new Map(); for (const x of found.filter(x => x.cost <= top + more + 1e-9).sort((a, b) => a.cost - b.cost)) { const cube = make(x.shape, x.order), k = cube.look(); if (!cubes.has(k)) cubes.set(k, { cost: x.cost, cube, ways: Object.fromEntries(F.map((f, i) => [f, x.by[i]])) }); }
+    const cubes = new Map(); for (const x of found.filter(x => x.cost <= top + more + 1e-9).sort((a, b) => a.cost - b.cost)) { const cube = make(x.shape, x.order), k = cube.look(); if (!cubes.has(k)) cubes.set(k, { cost: x.cost, cube, ways: x.by }); }
     return [...cubes.values()];
   }
   return { shapes, pairs, count: shapes.length * 2520, make, search };

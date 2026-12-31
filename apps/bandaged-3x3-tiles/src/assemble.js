@@ -10,13 +10,14 @@ const LONG = .45;                     // a line this bright (against its squares
 const PLAIN = { W: [208, 208, 190], B: [31, 90, 165], O: [226, 100, 35], Y: [205, 206, 40], G: [57, 168, 52], R: [190, 52, 51] };
 const { centres, ownLights, shining } = colourReader({ n: 3, plain: PLAIN, middle: 3 });
 /** The photos may be bent only so little for a real cube (good photos, also with shine: 25 at most; a layer turned between them: 34 and more), and every other real cube must be so much further away: else the page says so. */
-export const BENT = 30, GAP = 15;
+export const BENT = 30, GAP = 15, FAR = 90;      // FAR: bent more than this, the photos can't be of one cube
+const SURELY = 1200;
 
 /** solved: the guide's solved cube. {assemble, fits, cubes: real(solved)} */
 export function reader(solved) {
   const cubes = real(solved), faceOf = Object.fromEntries([...FACES].map(f => [solved.colours[f + '22'], f])), first = d => CS.reduce((a, b) => (d[b] < d[a] ? b : a));
-  /** faces: six of readFace(). {error: 'twice', photos: [[0, 3], ...]}: photos that show the same face. Else {cube, all, sure, odd, bent, gap}:
-   *  all: every cube that these photos can show (more than one: only the reader can tell); sure: false: too far from every real cube; odd: the squares that looked like another colour. */
+  /** faces: six of readFace(). {error: 'twice', photos: [[0, 3], ...]}: photos that show the same face. Else {cube, ways, odd, sure, bent, seen}:
+   *  the nearest cube (no two look alike on six photos: test/all_cubes.mjs); ways: how each photo was turned; odd: the squares that looked like another colour; sure: false: far from every real cube, or another one is nearly as near; seen: for mend(). */
   function assemble(faces) {
     const c = centres(faces), long = faces.map(f => f.joins.map(j => j[2] > LONG)), tries = [...(c.twice.length ? [] : [{ centre: c.centre }]), ...ownLights(faces, 2)]; let best = null;
     for (const { centre, lamps } of tries) {
@@ -25,14 +26,21 @@ export function reader(solved) {
       if (!best || bent < best.bent) best = { given, list, bent };
     }
     if (c.twice.length && best.bent > BENT) return { error: 'twice', photos: c.twice.map(i => [c.own.findIndex((x, j) => j !== i && x === c.own[i]), i]) };
-    const { given, list, bent } = best, [a] = list, all = list.filter(x => x.cost - a.cost < 1e-6), next = list.find(x => x.cost - a.cost >= 1e-6);
-    const odd = [...FACES].flatMap(f => given[f].far.map((d, k) => [cell(f, WAY[a.ways[f]][k]), first(d)])).filter(([id, x]) => a.cube.colours[id] !== x).map(([id]) => id);
-    return { cube: a.cube, all: all.map(x => x.cube), sure: bent <= BENT && !next, odd, bent, gap: next ? next.cost - a.cost : GAP };
+    return { ...found(best.given, best.list), sure: best.bent <= BENT && best.list.length === 1, bent: best.bent, seen: best.given };
   }
+  /** The nearest cube of a search, with how each face was held, and the squares that looked like another colour (odd). */
+  const found = (seen, [a]) => ({ cube: a.cube.copy(), ways: a.ways, odd: [...FACES].flatMap(f => seen[f].far.map((d, k) => [cell(f, WAY[a.ways[f]][k]), first(d)])).filter(([id, x]) => a.cube.colours[id] !== x).map(([id]) => id) });
+  /** The reader says which colours some squares have: fixed: [{face, k: the square of the photo, colour}]. The nearest cube that has them, so one tap can put right all that was read wrong; null: no cube has them all. */
+  function mend(seen, fixed) {
+    const now = Object.fromEntries([...FACES].map(f => [f, { ...seen[f], far: seen[f].far.map((d, k) => { const x = fixed.find(x => x.face === f && x.k === k); return x ? Object.fromEntries(CS.map(c => [c, c === x.colour ? 0 : SURELY])) : d; }) }])), list = cubes.search(now, 0, { limit: SURELY - 1 });
+    return list.length ? found(now, list) : null;
+  }
+  /** The square of the photo that is this square of the cube */
+  const squareOf = (ways, id) => ({ face: id[0], k: WAY[ways[id[0]]].findIndex(k => cell(id[0], k) === id) });
   /** All cubes that look like this one on six photos, whichever way round each face was held. */
   function fits(cube) {
     const long = cube.long();
     return cubes.search(Object.fromEntries([...FACES].map(f => [f, { far: WAY[0].map(k => Object.fromEntries(CS.map(c => [c, cube.colours[cell(f, k)] === c ? 0 : 45]))), long: LINES.map(([a, b]) => long[cell(f, a)] === cell(f, b)) }]))).filter(x => !x.cost).map(x => x.cube);
   }
-  return { assemble, fits, cubes };
+  return { assemble, mend, squareOf, fits, cubes };
 }

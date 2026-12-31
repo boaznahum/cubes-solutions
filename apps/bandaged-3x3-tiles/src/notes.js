@@ -1,0 +1,9 @@
+// What the menu (../../shared/menu.js) says about this app. One line for each version, the newest first, [version, English, Hebrew]: what the reader gets, short enough for one line on a 320 px phone. A new version adds its line here (#135).
+export const NOTES = [
+  ['0.1', 'Reads your cube from six photos', 'קוראת את הקובייה משש תמונות'],
+];
+export const ABOUT = {
+  help: true,      // the "?" beside the menu (#226); lines for this app alone: ../../shared/help.js
+  guide: '../../guides/bandaged-3x3-tiles/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/bandaged-3x3-tiles',
+  does: { en: 'Photograph your bandaged 3x3, and the app guides you to a solved cube, move by move, with voice and pictures.', he: 'מצלמים את הקובייה, והאפליקציה מובילה אתכם מהלך אחר מהלך עד קובייה פתורה, עם קול ותמונות.' },
+};
