@@ -88,6 +88,8 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
 
 After part B, or when Boaz says "start the 3x3". **First `tools/sessions-watcher/tree.py up CUBE`** and show its tree (above). Boaz opens no session (2026-12-27: "it is part of the skill"). **The manager opens only the QA; the QA opens its Guide, App and Video** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"). So each session stands under the one that leads it, also in the list of the Claude app: a session belongs for good to the one that made it.
 
+**One session named, only the minimal tree that contains it** (Boaz, 2026-12-31: "if I say start the app then only the minimal that contains it"). "Start the 3x3 app": the manager opens the QA, the QA opens the App, and no Guide or Video. The same for the guide or the video. The tree: `tree.py up 3x3 app`.
+
 **"Start all tree"** (Boaz, 2026-12-28: "I want to see cube manage runder you, QA under it and workers under QA"; "you" is the SessionsWatcher): the SessionsWatcher opens the manager, the manager every QA and infra, each QA its Guide, App and Video, **all of them, also with no work yet** (this stands above point 1).
 
 1. `bash tools/role.sh list CUBE`. A role that has no session gets one **when its work begins**: the QA always, Guide, App and Video only if there is work for them now. A session that only waits takes one of about 20 places, and Boaz then gets the warning "too many tasks" (2026-12-27). Never a second session for a role that is "working".
