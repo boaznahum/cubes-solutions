@@ -1,10 +1,10 @@
-Saved 2026-12-31 20:32 UTC, commit 3be8b6b0d
+Saved 2026-12-31 23:52 UTC, commit 6ccf3c065
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
 ## Done
 - **1.39 is live** (main 7b9cc4385, the QA's yes qa:233): #219 (links, src/link.js, ids c01 to c08) and #225 (Quick). comments.cjs live 219 225: FIXED. Issues: line "live, Boaz looks", 3x3-live. "working" stays: 2x2, Skewb and Bandaged work on them.
-- 1.38 is live (#255). Boaz has a private copy of 1.38: https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; no word from him yet, also not on the six sides that I read by eye (test/sets/black-shine/truth.json).
+- 1.38 is live (#255). Boaz has a private copy of 1.38: https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; #255 and #134 closed on his word, 31 December ("Works", "Close both").
 
 ## In work: nothing
 - The test repair a45c43556 and tools/issue-app-live.py (use it when an app is live) are in main (qa:234, qa:235).
@@ -17,4 +17,5 @@ Saved 2026-12-31 20:32 UTC, commit 3be8b6b0d
 - Known: made-up set 2 in "bright" light gives a wrong cube, 1.37 too; set 0 "bright" asks for other photos since 1.38.
 - "Other cubes" for #255: with the manager. If yes, infra takes `deep` (src/photos.js) into apps/shared/net.js.
 - The links in the guide (#219) are the Guide session's part (through the QA).
-- Waits for Boaz from before: #134 (white cube, photos again), #209, the voice at Slow and Fast, the iPhone's screen in Auto.
+- Waits for Boaz from before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
+- He first tried the black cube in the Bandaged 3x3 app by mistake ("seem to show the same face" is said only there and in the 2x2 app); passed on, app:113.
