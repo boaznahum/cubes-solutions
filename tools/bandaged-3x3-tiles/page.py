@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231u"
+V = "1231w"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -345,16 +345,20 @@ def page():
 
   <h3 id="part-1">Step 2.1: the {a} corner</h3>
   <p>{colours(a)} Is it home already? Go to <a href="#part-2">step 2.2</a>.</p>
-  {fig("p1-goal", f"The goal of step 2.1: {corner(a)} is home, {at_(a)}.")}
+  {fig("p1-goal", f"The main goal of step 2.1: {corner(a)} is home, {at_(a)}.")}
   {BACK}
-  <p><strong>The story:</strong> two places are not in the loop. One is <strong>its home</strong>, bottom back left. So the loop can't bring it home, only to top front left, and from there other moves do it. The other one is bottom front right: from there the corner must first come into the loop.</p>
+  <p><strong>The story:</strong> the home of this corner is <strong>not in the loop</strong>. So the loop brings it to a <strong>temporary destination</strong>, top front left, and from there one sequence brings it home. Maybe the corner itself is not in the loop either. Then you first bring it in. So there are two sub-goals on the way to the main goal:</p>
   <ul>
-    <li><strong>Part A:</strong> is it bottom front right? Bring it into the loop. If not, skip this part.</li>
-    <li><strong>Part B:</strong> do the loop until it is top front left. Then bring it home.</li>
+    <li><a href="#stuck">Step 2.1.1</a>, <strong>sub-goal 1:</strong> bring it into the loop. (Is it there already? Skip this.)</li>
+    <li><a href="#loop-1">Step 2.1.2</a>, <strong>sub-goal 2:</strong> the loop brings it to the temporary destination, top front left.</li>
+    <li><a href="#home-1">Step 2.1.3</a>, <strong>main goal:</strong> from there, bring it home, bottom back left.</li>
   </ul>
+  {fig("sub-goals-1", "The two sub-goals and the main goal of step 2.1.")}
   {BACK}
-  <h4 id="stuck">Part A: is it bottom front right?</h4>
-  <p><strong>No?</strong> Skip this part: go to <a href="#loop-1">part B</a>.</p>
+  <h4 id="stuck">Step 2.1.1: into the loop</h4>
+  <p><strong>Sub-goal 1:</strong> the corner is in the loop.</p>
+  <p>Only one place is outside: <strong>bottom front right</strong>. Is the corner there?</p>
+  <p><strong>No?</strong> It is in the loop. Go to <a href="#loop-1">step 2.1.2</a>.</p>
   <p><strong>Yes? Now it is bottom front right,</strong> not in the loop. Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
   {fig("now-1a-1", "Not in the loop. Turn the whole cube.")}
   {BACK}
@@ -367,20 +371,13 @@ def page():
   <p><strong>Now it is {F.AT_WHITE[M.WGO]}.</strong> Turn the whole cube back: <strong>orange on top, white in front</strong>.</p>
   {fig("now-1a-4", "Turn the whole cube back.")}
   {BACK}
-  <p>With orange on top it is <strong>top front left</strong>. So go on <a href="#{F.now(1)[-2][0]}">there, in part B</a>.</p>
+  <p>With orange on top it is <strong>top front left</strong>: the temporary destination already, so sub-goal 2 is reached too. Skip step 2.1.2 and go to <a href="#home-1">step 2.1.3</a>.</p>
 
-  <h4 id="loop-1">Part B: do the loop until it is top front left, then bring it home</h4>
-  <p>Part B has two sub-goals:</p>
-  <ul>
-    <li><strong>Sub-goal 1:</strong> the corner is <strong>top front left</strong>. The loop brings it there.</li>
-    <li><strong>Sub-goal 2:</strong> the corner is <strong>home, bottom back left</strong>. Seven other moves bring it there.</li>
-  </ul>
-  {fig("sub-goals-1", "The two sub-goals of part B.")}
-  {BACK}
-  <h4>Sub-goal 1: bring it to top front left</h4>
+  <h4 id="loop-1">Step 2.1.2: the loop, to the temporary destination</h4>
+  <p><strong>Sub-goal 2:</strong> the corner is top front left.</p>
   {fig("loop", "What one loop does: every corner goes along its arrow, to the next place.")}
   {BACK}
-  {now(1, "Sub-goal 1 is reached.", "<h4>Sub-goal 2: bring it home</h4>", '\n    <li><strong>bottom front right</strong>: not in the loop. <a href="#stuck">Part A</a> first.</li>')}
+  {now(1, "This is the temporary destination: sub-goal 2 is reached.", '<h4 id="home-1">Step 2.1.3: from there to its home</h4>\n  <p><strong>Main goal:</strong> the corner is home, bottom back left.</p>', '\n    <li><strong>bottom front right</strong>: not in the loop. <a href="#stuck">Step 2.1.1</a> first.</li>')}
 
   <h3 id="part-2">Step 2.2: the {b} corner</h3>
   <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>

@@ -500,12 +500,14 @@ def now(step):
 
 
 def fig_now():
-    for step in (1, 2):
-        pair, _, goal, _ = GO_HOME[step]
-        home = {b: b for b in [GO_HOME[k][0] for k in range(1, step)]}
-        k = dict(show=FRAME + [pair, *home], pink=[pair], shadows=LEFT_BACK, hold="orange")
-        strip(f"sub-goals-{step}", f"The two sub-goals: the {pair} corner is {AT[goal]}; then it is home, {AT[pair]}",
-              [P(lying({**home, pair: goal}), "Sub-goal 1", AT[goal], **k), P(M.SOLVED, "Sub-goal 2", "home, " + AT[pair], **k)], 2)
+    k = dict(show=FRAME + [YGR], pink=[YGR], shadows=LEFT_BACK, hold="orange")
+    strip("sub-goals-1", f"The three goals of step 2.1: the {YGR} corner is in the loop, at one of the five places with a blue outline; then it is {AT[WGO]}, the temporary destination; then it is home, {AT[YGR]}",
+          [P(M.SOLVED, "Sub-goal 1: in the loop", "at one of these five places", cyan=[x for x, _ in way_of("loop")], shadows=LEFT_BACK, hold="orange", show=FRAME),
+           P(lying({YGR: WGO}), "Sub-goal 2", "temporary: " + AT[WGO], **k),
+           P(M.SOLVED, "Main goal", "home: " + AT[YGR], **k)], 3)
+    k = dict(show=FRAME + [WBR, YGR], pink=[WBR], shadows=LEFT_BACK, hold="orange")
+    strip("sub-goals-2", f"The two sub-goals: the {WBR} corner is {AT[WGR]}; then it is home, {AT[WBR]}",
+          [P(lying({YGR: YGR, WBR: WGR}), "Sub-goal 1", AT[WGR], **k), P(M.SOLVED, "Sub-goal 2", "home, " + AT[WBR], **k)], 2)
     for step, (pair, *_) in GO_HOME.items():
         home = [GO_HOME[k][0] for k in range(1, step)]
         for name, x, nm, y in now(step)[:-1]:
