@@ -174,7 +174,7 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 
 2k. *Notification.* **[Polaris app]** (31 December, 10:02) 1.19 is live on your "Publish", without the QA's check first. The QA checked since: files as approved and the new Step 3 moves are right; its walk through the live app was still running. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
-2l. *Question.* **[Manager]** (31 December, 10:30) My timer is off. Now what the workers write to me waits until you write here. May urgent things and your own words ring me directly? Yes or no.
+Answered: (the manager's timer, 31 December: "if message arrive you wake up according to rules, and you listen to git inbox, just no periodic time that wake for nothing"; the ring to the manager asked of infra.)
 
 2m. *Notification.* **[Cube infra]** (31 December, 10:03) It was stopped once by "monthly spend limit; weekly limit resets 1 January 21:00", and went on later.
 
