@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231g"
+V = "1231h"
 N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
@@ -66,23 +66,6 @@ def moves():
                        f"{code('B')} goes round the other way. Your hand doesn't mind: from the front, {code('B')} pulls the top of the back layer to the left.</p>")
         out += [fig("m-" + (f + s).replace("'", "-back"), f"{code(f + s)}: {say[f].lower()}, {way[s]}.") + ("\n  " + BACK if s != "'" else "") for s in ("", "'", "2")]
     return "\n  ".join(out)
-
-
-def example():
-    """The rounds of the example of step 1, in words."""
-    out, before, count = [], "", ("", "one quarter", "two quarters", "three quarters")
-    listed = lambda x: ", ".join(x[:-1]) + " and " * (len(x) > 1) + x[-1]
-    rounds = F.way_of_step1(M.run(F.START))
-    for k, (st, f, turns) in enumerate(rounds, 1):
-        side, now = M.COLOUR[f], [M.COLOUR[g] for g in M.FIRST if g in M.free(st)]
-        assert len(turns) < 4
-        new = [s for s in now if s != before]
-        t = f"{big(listed(new))} {'moves' if len(new) == 1 else 'move'}. Turn {side}" + (", it is first." if len(new) > 1 else ".")
-        others = [M.COLOUR[g] for g in turns[-1][2]]
-        t += f" After {count[len(turns)]} " + ("the cube is <strong>ready</strong>." if turns[-1][3] else f"{listed(others)} {'moves' if len(others) == 1 else 'move'}.")
-        out.append(fig(f"shape-{k}", f"<strong>{big(side)}.</strong> {t}"))
-        before = side
-    return ("\n  " + BACK + "\n  ").join(out)
 
 
 def turn_by_turn():
@@ -248,7 +231,7 @@ def page():
   {BACK}
   <p><strong>What there is to remember:</strong></p>
   <ul>
-    <li>for step 1: one short rule;</li>
+    <li>for step 1: three long tiles, one after the other, and then one picture;</li>
     <li>for steps 2 to 4: one sequence of six turns, {six}, also backwards, and the ending {code("F R2 B' R2")};</li>
     <li>which circle to use from which place. Until you know that, look at the pictures.</li>
   </ul>
@@ -278,31 +261,38 @@ def page():
   {BACK}
 
   <h3 id="shape-rule">What to do</h3>
-  <p>Hold the cube with <strong>white on top, blue in front, orange on the right</strong>.</p>
-  <p>Find the <strong>single corner</strong>: three small tiles, white, blue and orange. Three sides meet there. Only these sides can turn.</p>
-  <ol>
-    <li><strong>Push</strong> the sides at the single corner. Which side moves?</li>
-    <li><strong>Turn</strong> this side a quarter turn.
-      <ul>
-        <li data-way="clockwise">Blue, green or white: <strong>clockwise</strong>.</li>
-        <li data-way="anticlockwise">Orange: <strong>anticlockwise</strong>.</li>
-      </ul></li>
-    <li><strong>Push</strong> the other sides at the single corner. Only push.
-      <ul>
-        <li><strong>Nothing moves?</strong> Go to 2. Turn the same side again.</li>
-        <li><strong>A side moves?</strong> Go to 2. Turn the new side.</li>
-      </ul></li>
-  </ol>
-  <p><strong>Stop when the cube is <a href="#ready">ready</a>.</strong> Look after every turn.</p>
-  <p><strong>Two sides move?</strong> Take the first of these: <strong>blue, green, white, orange.</strong></p>
-  <p>Clockwise: look straight at the side that you turn. Look at green from behind.</p>
-  <p>It takes about 60 quarter turns, sometimes only a few, and never more than 111.</p>
+  <p>Like on a 3x3 cube, you begin with white. Hold the cube with <strong>white on top, blue in front, orange on the right</strong>, all the time.</p>
+  <p>A side doesn't turn? <strong>Push the sides at the single corner.</strong> Only these can turn.</p>
+
+  <h4 id="part-white">1. White</h4>
+  <p>Turn white until the long white tile points <strong>left</strong>.</p>
+  <p>White doesn't turn? Turn another side, until white turns. Three turns are always enough.</p>
+  {fig("part-1", "The long white tile points left.")}
   {BACK}
 
-  <h3 id="shape-example">An example, from mixed to ready</h3>
-  <p>Your cube is mixed in another way, so your turns are different. The single corner is outlined. The arrow is the quarter turn to do.</p>
-  {example()}
-  <p>To follow it with a cube in your hand, take a solved one and do {code(F.START)}: then it looks like the first picture.</p>
+  <h4 id="part-blue">2. Blue</h4>
+  <p>From now on, don't turn white.</p>
+  <p>Turn blue until the long blue tile points <strong>down</strong>.</p>
+  <p>Blue doesn't turn? Turn orange or green, until blue turns.</p>
+  {fig("part-2", "The long blue tile points down, and white still points left.")}
+  {BACK}
+  <p><strong>It never turns?</strong> That is rare. Turn green until your cube looks like one of these, and do its moves. Then the cube is ready: step 1 is finished.</p>
+  {fig("part-blue", "Blue doesn't turn: four cubes, each with its moves.")}
+  {BACK}
+
+  <h4 id="part-orange">3. Orange</h4>
+  <p>From now on, don't turn white and blue.</p>
+  <p>Turn orange until the long orange tile points <strong>to the back</strong>.</p>
+  <p>Orange doesn't turn? Turn green, until orange turns.</p>
+  {fig("part-3", "The long orange tile points to the back, and white and blue are still right.")}
+  {BACK}
+  <p><strong>It never turns?</strong> Find your cube here and do its moves. Then the cube is ready: step 1 is finished.</p>
+  {fig("part-orange", "Orange doesn't turn: nine cubes, each with its moves.")}
+  {BACK}
+
+  <h4 id="part-last">4. The last moves</h4>
+  <p>The three long tiles are right. Now only ten cubes are possible. One is <a href="#ready">ready</a>. The other nine are here: find yours and do its moves.</p>
+  {fig("part-last", "White, blue and orange are right: nine cubes, each with its moves. Look first where the single corner is (outlined). You don't see it? Then it is behind.")}
   {BACK}
 
   <h2 id="pairs">For steps 2 to 4: places and circles</h2>

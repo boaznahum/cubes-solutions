@@ -7,6 +7,7 @@ Step 1 from all 440 shapes, steps 2 to 4 and the advanced way from all 2,520 exc
 sequence that is blocked or does something else than its caption says, and a caption, moves or picture that don't belong together."""
 import itertools
 import os
+import html
 import re
 import sys
 
@@ -20,9 +21,10 @@ plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 moves = lambda s: re.findall(r"<code>([^<]*)</code>", s)
 
 # ---- what the page says ------------------------------------------------------------------------------------------------
-ORDER = [FACE[c] for c in re.search(r"Take the first of these: <strong>(\w+), (\w+), (\w+), (\w+)\.</strong>", HTML).groups()]
-WAY = {FACE[c.lower()]: {"clockwise": "", "anticlockwise": "'"}[way] for way, said, shown in re.findall(r'<li data-way="(\w+)">([^:]+): <strong>(\w+)', HTML) if way == shown for c in re.findall(r"\w+", said) if c != "or"}
-assert sorted(WAY) == sorted(ORDER) == sorted("UFRB")
+for text in ("Turn white until the long white tile points <strong>left</strong>.", "Turn blue until the long blue tile points <strong>down</strong>.", "Turn orange until the long orange tile points <strong>to the back</strong>."):
+    assert text in HTML, text
+PARTS = {k: re.findall(r"\d+: ([^;]+)", html.unescape(alt).replace("&#39;", "'")) for k, alt in re.findall(r'img/part-(blue|orange|last)\.svg[^>]*alt="([^"]+)"', HTML)}
+assert [len(PARTS[k]) for k in ("blue", "orange", "last")] == [4, 9, 9]
 assert "<strong>white to the left, blue down, orange to the back.</strong>" in HTML
 ARMS = {"U": "L", "F": "D", "R": "B"}
 VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
@@ -57,15 +59,40 @@ def free_sides(st):
     return free
 
 
+LOOKS = {k: {M.shape(M.part_start(q)): q for q in v} for k, v in PARTS.items()}   # the picture is drawn from the same start
+
+
+def turn_until(st, sides, good):
+    """The fewest turns of these sides after which good(cube); None: never. (A hand that tries needs more.)"""
+    line, met = [(st, 0)], {M.shape(st)}
+    for x, n in line:
+        if good(x):
+            return x, n
+        for f in free_sides(x):
+            for q in ("", "2", "'") if f in sides else ():
+                new = M.move(x, f + q)
+                if M.shape(new) not in met:
+                    met.add(M.shape(new))
+                    line.append((new, n + 1))
+    return None
+
+
 def shape(st):
-    """The page's three lines: push; turn a quarter; push the other sides: nothing moves, the same side again; a side moves, that one."""
-    n, side = 0, None
-    while not ready(st):
-        moves_now = [f for f in ORDER if f in free_sides(st) and f != side]
-        side = moves_now[0] if moves_now else side
-        st, n = M.move(st, side + WAY[side]), n + 1
-        assert n < 300, "it doesn't end"
-    return st, n
+    """The four parts of the page."""
+    right = lambda *fs: lambda x: all(M.points_at(x, f) == {"U": "L", "F": "D", "R": "B"}[f] for f in fs)
+    st, total = turn_until(st, "UFRB", right("U"))
+    assert total <= 3
+    for goal, sides, part in ((right("U", "F"), "FRB", "blue"), (right("U", "F", "R"), "RB", "orange")):
+        found = turn_until(st, sides, goal)
+        if not found:
+            st, n = turn_until(st, "B" if part == "blue" else "", lambda x: M.shape(x) in LOOKS[part])
+            seq = LOOKS[part][M.shape(st)]
+            return M.run(seq, st), total + n + len(seq.split())
+        st, total = found[0], total + found[1]
+    if ready(st):
+        return st, total
+    seq = LOOKS["last"][M.shape(st)]
+    return M.run(seq, st), total + len(seq.split())
 
 
 _, states, _ = M.shape_graph()
@@ -74,8 +101,7 @@ for st in states:
     end, n = shape(st)
     assert M.shape(end) == M.shape(M.SOLVED)
     ns.append(n)
-print(f"ok  step 1 from all {len(ns)} shapes: {sum(ns) / len(ns):.1f} quarter turns on average, {max(ns)} at most")
-assert max(ns) == int(re.search(r"never more than (\d+)\.</p>", HTML)[1])
+print(f"ok  step 1 from all {len(ns)} shapes: {sum(ns) / len(ns):.1f} turns on average, {max(ns)} at most, with the fewest turns in each part")
 
 # ---- the pairs ---------------------------------------------------------------------------------------------------------
 GOES = {}

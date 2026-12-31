@@ -299,6 +299,53 @@ SIDE_ORDER = "FRBU"
 # The page's loop since Boaz's "Yes" (31 December, late): no lists. The first free side of FIRST that isn't the one of the round before,
 # quarter by quarter its own way round, until another side is free; four quarters without one: the other side. The app has the lists.
 FIRST, ROUND_WAY = "FBUR", {"F": "", "B": "", "U": "", "R": "'"}
+# Boaz tries another one ("it's not human. This algorithm", "like the 3 on 3 cube that start from the white"): the long white tile left, the blue
+# one down, the orange one to the back; then ten shapes are left. A picture for each that isn't ready, and for each where blue or orange can't
+# get there by turning the sides that spoil nothing. All these go straight to ready. Their shape is the sequence run backwards from the solved cube.
+PARTS = {
+    "blue": ["U F R U' R'", "U2 F U2 B' R'", "U2 B U2 R B' R F'", "U2 F' U' R U' B' R'"],
+    "orange": ["F R' F'", "F R U F' U'", "U' B' R' B' R' U", "F' U F U2 B2 R' U", "F2 R' F' R2 B R2 F'", "F U' R B' R' U R' F'", "U' R B' R' B U B' R2", "F U2 B' U R B' R' U R' F'", "F2 R2 B R2 F' R U F' U'"],
+    "last": ["R2 B' R2", "R B R'", "U R U' B' R'", "F R2 B R2 F'", "U' R B' R' U", "R2 B U R' U' R'", "R F' U F U' R'", "F U' R U R' F'", "U R' F R F' U'"],
+}
+
+
+def part_start(seq):
+    """The cube on which this sequence of PARTS begins."""
+    return run(" ".join(x if x.endswith("2") else x[0] if x.endswith("'") else x + "'" for x in reversed(seq.split())))
+
+
+def check_parts(states):
+    """From all shapes: white, then blue, then orange by turning only what spoils nothing, or one of the pictures; every sequence ends at ready."""
+    arm = lambda st, f: points_at(st, f) == points_at(SOLVED, f)
+    home = shape(SOLVED)
+
+    def reach(st, sides):
+        out, line = {shape(st): st}, [st]
+        for x in line:
+            for f in free(x):
+                if f in sides:
+                    new = move(x, f)
+                    if shape(new) not in out:
+                        out[shape(new)] = new
+                        line.append(new)
+        return out
+    pictures = {k: {shape(part_start(q)) for q in v} for k, v in PARTS.items()}
+    for v in PARTS.values():
+        for q in v:
+            assert shape(run(q, part_start(q))) == home, q
+    every = [st for st in states.values()] if isinstance(states, dict) else list(states)
+    white = [st for st in every if arm(st, "U")]
+    both = [st for st in white if arm(st, "F")]
+    for st in white:
+        r = reach(st, "FRB")
+        assert any(arm(x, "F") for x in r.values()) or r.keys() & pictures["blue"], "blue: no way and no picture"
+    for st in both:
+        r = reach(st, "RB")
+        assert any(arm(x, "R") for x in r.values()) or r.keys() & pictures["orange"], "orange: no way and no picture"
+    last = {shape(st) for st in both if arm(st, "R")}
+    assert last == pictures["last"] | {home} and len(last) == 10
+    print(f"ok  step 1 by parts: {len(every)} shapes, white {len(white)}, blue {len(both)}, orange {len(last)}; {sum(map(len, PARTS.values()))} pictures")
+
 # Steps 2 and 3: two pairs go home together. The first one waits at the place of the second, the second one goes to the
 # gate, then the circle takes both home. (first pair, second pair, gate, circle)
 TOGETHER = {"white-green": (WGR, WGO, YGR, "white-green"), "yellow": (YGO, YBR, YBO, "yellow")}
@@ -559,7 +606,7 @@ if __name__ == "__main__":
     check_words()
     check_cube_file()
     _, STATES, EDGES = shape_graph()
-    parts = [(check_count, STATES, EDGES), (check_blocked, STATES), (check_random,), (check_sequences,), (check_shape, STATES), (check_pairs,),
+    parts = [(check_count, STATES, EDGES), (check_blocked, STATES), (check_random,), (check_sequences,), (check_shape, STATES), (check_parts, STATES), (check_pairs,),
              (check_whole,), (check_jaap,)]
     with concurrent.futures.ProcessPoolExecutor() as pool:
         for job in [pool.submit(text_of, *part) for part in parts]:

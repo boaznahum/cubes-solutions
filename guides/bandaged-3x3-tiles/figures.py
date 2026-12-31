@@ -380,7 +380,6 @@ def fig_moves():
 
 
 MIXED = "U F R' F'"                                     # the mixed cube of the story and of the picture "Ready, not ready"
-START = "U' R B2 U' F2"                                 # the example of step 1: five short rounds
 
 
 EVERY = ("back", "bottom", "left")
@@ -416,30 +415,21 @@ def fig_goals():
     strip("goal-4", "Goal of step 4: the solved cube", [goal_panel(4)], 1)
 
 
-def way_of_step1(st):
-    """The page's loop: [(state before the round, the side, [(turn, state after it, the other sides that move, ready)])]"""
-    out, before = [], None
-    while M.shape(st) != M.shape(M.SOLVED):
-        f = next(f for f in M.FIRST if f in M.free(st) and f != before)
-        now, turns = st, []
-        while len(turns) < 4 and not (turns and (turns[-1][2] or turns[-1][3])):
-            mv = f + M.ROUND_WAY[f]
-            st = M.move(st, mv)
-            turns.append((mv, st, [g for g in M.free(st) if g != f], M.shape(st) == M.shape(M.SOLVED)))
-        out.append((now, f, turns))
-        before = f
-    return out
-
-
-def fig_step1():
-    for k, (st, f, turns) in enumerate(way_of_step1(M.run(START)), 1):
-        out = []
-        for q, (mv, new, others, home) in enumerate(turns):
-            out.append(P(st, f"{M.COLOUR[f]}: {mv}", "a quarter turn" if not q else "another quarter", show=FRAME, pink=["single"], turn=mv))
-            st = new
-        say = "✓ ready" if home else " and ".join(M.COLOUR[g] for g in others) + (" moves now" if len(others) == 1 else " move now")
-        out.append(P(st, "After it", say, show=FRAME, pink=["single"]))
-        strip(f"shape-{k}", f"Step 1, round {k}: the {M.COLOUR[f]} side, quarter by quarter; the single corner is outlined", out, 3)
+def fig_parts():
+    """Step 1 by parts: white, blue, orange, and the cubes with a sequence that goes straight to ready."""
+    arm = lambda st, f: (add(tuple(1.5 * k for k in M.NORMAL[f]), M.NORMAL[M.points_at(st, f)], -.3), add(tuple(1.5 * k for k in M.NORMAL[f]), M.NORMAL[M.points_at(st, f)], 1.2))
+    states = M.shape_graph()[1]
+    far = {f: next(st for st in states if all(M.points_at(st, g) == M.points_at(M.SOLVED, g) for g in "UFR"[:k]) and M.points_at(st, f) != M.points_at(M.SOLVED, f) and f in M.free(st)) for k, f in enumerate("UFR")}
+    way = {"U": "left", "F": "down", "R": "to the back"}
+    for k, f in enumerate("UFR"):
+        now = far[f]
+        turn = next(q for q in ("", "'", "2") if M.points_at(M.move(now, f + q), f) == M.points_at(M.SOLVED, f))
+        strip(f"part-{k + 1}", f"The long {M.COLOUR[f]} tile, first another way, then {way[f]}", [
+            P(now, "Not yet", f"{M.COLOUR[f]} points another way", show=FRAME, shadows=(), arrows=[arm(now, g) for g in "UFR"[:k + 1]]),
+            P(M.move(now, f + turn), "Good", f"{M.COLOUR[f]} points {way[f]}", show=FRAME, shadows=(), arrows=[arm(M.move(now, f + turn), g) for g in "UFR"[:k + 1]])], 2)
+    for part, seqs in M.PARTS.items():
+        strip(f"part-{part}", "; ".join(f"{k}: {q.replace(chr(39), '&#39;')}" for k, q in enumerate(seqs, 1)),
+              [P(M.part_start(q), str(k), q, show=FRAME, shadows=(), pink=["single"]) for k, q in enumerate(seqs, 1)], 3)
 
 
 ROUND = {"white-green": (YGR, WGO, WGR), "yellow": (YBR, YGO, YBO), "last": (YGR, YBO, WBR)}
@@ -546,7 +536,7 @@ def draw_all():
     """All groups side by side, into OUT."""
     os.makedirs(OUT, exist_ok=True)
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        for names in pool.map(drawn, (fig_cases, fig_circles, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_step1, fig_icon, fig_bw)):
+        for names in pool.map(drawn, (fig_cases, fig_circles, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_parts, fig_icon, fig_bw)):
             DRAWN.update(names)
 
 
