@@ -1,9 +1,9 @@
-Saved 2026-12-29 16:44 UTC, commit 3f5893b96
+Saved 2026-12-31 19:25 UTC, commit 2b1f6034e
 
-**3x3 tree shut down on Boaz's order "kill 3x3 tree", 2026-12-29 about 16:45 UTC.** Video, Guide and App: ready, archived, roles freed. Nothing in work, nothing missing on main. Start a new team only when the manager or Boaz asks.
+**3x3 QA, 2026-12-31 about 19:10 UTC.** Team open: only the 3x3 app (session_01YRgLpcrL1yDjfq5XQB2v8m, opus, medium). No Guide, no Video.
 
-**Live:** 3x3 app 1.33 (photo logo, shared button row apps/shared/bar.js, looked after by infra). Guide and both cheat sheets: logo, a tap shows it big. GitHub checks green at 16:44.
-**Hebrew voices** of all 8 videos: Drive "3x3/For YouTube" (nobody has listened; F may sound like "אף"). Upload is Boaz's (#110).
-**Logo:** only `logo-round*` (the photos). Finished videos and thumbnails are not remade (Boaz: "Yes only new").
-**Open, the 2x2's:** tools/logo/look.cjs times out on guides with the logo (guide:37, passed to 2x2-qa, qa:223).
-**Not tried:** a real iPhone (Auto, screen stays on, slow and fast voice).
+**#255 (Boaz's bug: shiny black cube not recognized):** I said YES to 1.38, exactly ba991a05c (message qa:232). NEXT: the App pushes and writes when live; then look at the live page (test/photo_sets.cjs - live), bash tools/checks.sh 5 minutes after the push, #255 has live-check + 3x3-live, and tell the manager: live, ask Boaz whether the shown cube is his (already queued as a question for after it is live).
+**Told the manager:** 1.38 is only this repair; #219 and #225 come in 1.39 (told the App too). #255 "other cubes" (shared reader, same limit): passed to the manager to ask the other QAs.
+**Later, small:** comments.cjs says #136 OPEN also on the checkout (old test, the logo took the top left), #94/#95 NOT TRUE on the live site (95 FIXED locally); no test for #255 and several "All apps" issues.
+
+**Full QA again:** qa.py --photos DIR needs DIR/black 0..9 and plain 0..3 (test/make_photos.py, pip install bpy pillow, ~12 min) and DIR/real/gan, white (Drive "Photos of the cubes", 6 jpg + truth.json each).
