@@ -2,7 +2,7 @@
 // The marks: script.js. The names of the methods are those of the other apps.
 import { PACE } from './pace.js';
 import { T, cornerName } from './words.js';
-import { arrows, flights } from './arrows.js';
+import { bodies, flights } from './arrows.js';
 import { AXIS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
@@ -32,7 +32,7 @@ export class Drawing extends Moving {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
     const from = this.view || VIEW; lookFrom(from); this.stand = places(this.out);
-    if (this.small && !this.simple) { Object.assign(this, { s: this.closed ? Math.min(W, H) / 3.8 : Math.min(W / 4.6, H / 4.4), x: W / 2, y: H / 2 }); return; }
+    if (this.small && !this.simple) { Object.assign(this, { s: this.closed ? Math.min(W, H) / 3.8 : Math.min(W / 4.6, H / 4.4), x: W / 2, y: H / 2 }); if (this.aside) { const [x, y] = this.arrows[0].axis; this.x -= x * .04 * W; this.y += y * .06 * H; } return; }      // aside: the puzzle makes room for its arrow
     const faces = this.only || HIDDEN, key = [w, h, faces, this.out, this.page, from.yaw, from.pitch].join(); if (this.fitted !== key) { this.fitted = key; this.fit = room(w, h, faces, this.stand, this.small ? { pad: 1 } : { boxes: this.boxes(), size: wordOf, front: this.forward }); }
     for (const i of 'sxy') this[i] = this.fit[i] * W / w;
   }
@@ -122,7 +122,7 @@ export class Drawing extends Moving {
   /** The arrows of a movement grow; they stay until this.arrows is emptied. */
   /** From where we look now: this.view, or the one of all pages. */
   eye() { const v = this.view || VIEW; return camera(v.yaw, v.pitch); }
-  grow(cube, marks, m, ms) { return this.growing(cube, marks, arrows(m, this.eye().slice(6)).map(pts => ({ pts, axis: pts.axis, far: pts.far })), ms); }
+  grow(cube, marks, m, ms) { return this.growing(cube, marks, bodies(m, this.eye().slice(6)), ms); }
   /** The outlines of this colour flash, softly, until over() says that the sentence is done; then they stand still again. While held() they wait (#202).
    *  The cube is drawn only twice, without these outlines and with them; each frame mixes the two pictures, so that a phone has little to do. */
   async flash(cube, marks, colour, over, held) {

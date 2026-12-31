@@ -29,7 +29,7 @@ export const HELP_LOOKS = `
 .home.open > button:not(.on) { visibility: hidden; }
 #menu .h { padding: 14px 16px; } #menu .h h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: 1.15rem; } #menu .h p { margin: 0 0 6px; line-height: 1.4; } #menu .h h3 { margin: 12px 0 2px; padding: 0; border: 0; font-size: .85rem; font-weight: 600; color: var(--muted); }
 #menu .h div { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 3px 0; line-height: 1.35; font-size: .95rem; } #menu .h i { flex: none; display: grid; place-items: center; width: 34px; height: 30px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); } #menu .h .h-go { background: var(--accent); border-color: var(--accent); color: var(--card); } #menu .h .h-on { color: var(--accent); border-color: var(--accent); } #menu .h i svg { width: 20px; height: 20px; } [dir=rtl] #menu .h .h-bars svg { transform: scaleX(-1); } #menu .h .last { margin: 12px 0 0; }
-@media (max-width: 374px) { #menu .h { padding-inline: 12px; } .crumb:has(> #tools:not([hidden])) #version { display: none; } }`;
+@media (max-width: 374px) { #menu .h { padding-inline: 12px; } }`;
 
 /** What stands in the panel now. */
 export function help(own = []) {

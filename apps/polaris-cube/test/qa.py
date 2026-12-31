@@ -4,7 +4,7 @@ All tests of this folder (about an hour here), two at a time, then one test for 
 live     the app is on the site: also the site's files against origin/main, and the page there on four screens and issue by issue
 --only   only the parts whose name has this pattern;  --but: not the parts that this output of an earlier run calls ok (a run of all is longer than a session's two hours)
 --done   write down what was tested (test/qa_last.json; commit it)
-Not yet: photos (#154). By hand: look.cjs, colours.py, stills.py (Blender).
+Not yet: photos (#236). By hand: look.cjs, colours.py, stills.py (Blender).
 Exit 1: something is wrong."""
 import datetime, json, os, re, subprocess, sys, time  # noqa: E401
 from concurrent.futures import ThreadPoolExecutor

@@ -1,4 +1,4 @@
-// The "?" beside the menu and "How to use the app" (#226, ../help.js): on three screens and in both languages the first line has room for it, with "I'm lost" too, and doesn't jump; the help stays on the screen, no line is empty or wider than it, every button that the app has is there;
+// The "?" beside the menu and "How to use the app" (#226, ../help.js): on three screens and in both languages the first line has room for it, with "I'm lost" and the version number too (seven widths), and doesn't jump; the help stays on the screen, no line is empty or wider than it, every button that the app has is there;
 // Back, the cross, a tap beside it and Escape close it, and nothing else; the guiding waits behind it and goes on after it, but not when the reader had pressed Pause; the menu still opens as before.
 //   NODE_PATH=$(npm root -g) node apps/shared/test/help.cjs APP [OUTDIR for pictures]
 const [app, out] = process.argv.slice(2), { devices } = require('playwright'), fs = require('fs'), path = require('path'), { open, ready, discs } = require(`../../${app}/test/site.cjs`), bad = [], polaris = app === 'polaris-cube', errors = [];
@@ -8,7 +8,7 @@ const paused = p => p.evaluate(() => document.getElementById('pause').className 
 /** What is wrong with the first line; jump: do the button's looks in the page and in the code agree? */
 const line = (p, lost) => p.evaluate(lost => {
   const b = document.getElementById('lostBtn'), was = b.hidden, bad = []; if (lost) b.hidden = false; const all = () => [...document.querySelectorAll('.crumb button, #version')].filter(e => e.getClientRects().length).map(e => [e.id, e.getBoundingClientRect()]).sort((a, b) => a[1].left - b[1].left), text = l => l.map(([id, r]) => [id, r.left, r.top, r.width, r.height].map(v => +v ? Math.round(v) : v).join()).join(' ');
-  const l = all(); l.forEach(([id, r], i) => { if (r.left < 0 || r.right > innerWidth) bad.push(`${id} is off the screen`); const q = l[i - 1]; if (q && q[1].right > r.left + 1.5) bad.push(`${q[0]} and ${id} lie on each other: ${Math.round(q[1].right - r.left)} px`); if (Math.abs((r.top + r.bottom) / 2 - (l[0][1].top + l[0][1].bottom) / 2) > 6) bad.push(`${id} is on another line`); });
+  const l = all(); if (!l.some(([id]) => id === 'version')) bad.push('no version number (#98, #128)'); l.forEach(([id, r], i) => { if (r.left < 0 || r.right > innerWidth) bad.push(`${id} is off the screen`); const q = l[i - 1]; if (q && q[1].right > r.left + 1.5) bad.push(`${q[0]} and ${id} lie on each other: ${Math.round(q[1].right - r.left)} px`); if (Math.abs((r.top + r.bottom) / 2 - (l[0][1].top + l[0][1].bottom) / 2) > 6) bad.push(`${id} is on another line`); });
   if (document.documentElement.scrollWidth > innerWidth) bad.push('wider than the screen'); const css = document.getElementById('menuCss'); css.disabled = true; const plain = text(all()); css.disabled = false; if (plain !== text(l)) bad.push(`it jumps when the code's looks arrive: ${plain} -> ${text(l)}`); b.hidden = was; return bad;
 }, lost);
 /** What is wrong with the open help. */
@@ -28,6 +28,7 @@ const faults = p => p.evaluate(() => {
     for (const screen of ['first', 'guiding']) {
       const where = `${w}x${h}${he ? ' Hebrew' : ''}, ${screen}: `; if (screen === 'guiding') { await guiding(p); await p.waitForTimeout(400); }
       for (const x of await line(p, screen === 'guiding')) bad.push(where + x); ok(await p.getAttribute('#helpBtn', 'aria-label') === (he ? 'איך משתמשים באפליקציה' : 'How to use the app'), where + 'the name of the button'); const shot = n => out && p.screenshot({ path: path.join(out, `${app}-${w}-${he ? 'he' : 'en'}-${screen}${n}.png`) });
+      if (w === 390 && screen === 'guiding') { for (const wide of [430, 375, 360, 350, 320]) { await p.setViewportSize({ width: wide, height: h }); await p.waitForTimeout(150); for (const x of await line(p, true)) bad.push(where.replace('390', wide) + x); } await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(150); }
       await shot(''); await p.click('#helpBtn'); for (const x of await faults(p)) bad.push(where + x); await shot('-help'); await p.click('#helpBtn'); await p.waitForTimeout(100); ok(await closed(p), where + "the cross doesn't close it");
     } await p.context().close();
   });
