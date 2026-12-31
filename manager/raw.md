@@ -2,3 +2,6 @@ last: 1798748761
 ## new 2026-12-31 20:27 UTC, from manager
     CLEAR REQUEST: manager is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube manager]** (31 December, 22:27) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
+
+## new 2026-12-31 20:27 UTC, from 3x3-qa
+    [3x3 QA] 1. Pulled and read the clear rule. 2. #255 is in the table of apps/HOW-TO-MAKE-AN-APP.md already (came with 3x3 1.38): tools/app-page-check.py says "6 apps, 75 features, complete". 3. 3x3 app 1.39 (#219, #225): my yes is given, it publishes now.
