@@ -310,6 +310,9 @@ def _mixed():
 _known, _more = [], _mixed()
 
 
+LEFT_BACK = ("back", "left")                             # the hidden sides of every picture in which the reader looks for a pair
+
+
 def lying(want):
     """A cube in the solved shape with these pairs at these places: {pair: place}. The fewest circles away from the solved one."""
     fits = lambda st: all(M.block_places(st, p)[0] == M.BLOCKS[q][0] for p, q in want.items())
@@ -333,7 +336,7 @@ def case(name, want, seq, pairs, colour=(), back=False):
     st1 = M.run(seq, st0)
     ways = [(where(st0, p), where(st1, p)) for p in pairs]
     show = FRAME + list(pairs) + list(colour)
-    sh = ("back",) if back or any(YGR in w for w in ways) else ()
+    sh = LEFT_BACK                                      # "add the shadow of the left, I can find it easily" (Boaz, 31 December)
     say = ", ".join(f"the {p} pair goes from the place {a} to the place {b}" for p, (a, b) in zip(pairs, ways))
     strip(name, f"Before and after {seq.replace(chr(39), '&#39;')}: {say}",
           [P(st0, "Before", show=show, shadows=sh, pink=pairs, cyan=[b for _, b in ways], ways=ways, places=list(dict.fromkeys(q for w in ways for q in w))),
@@ -537,10 +540,10 @@ def fig_cases():
             case(f"s{step}-{nm}", want, M.CIRCLES[circle], pairs, others, back=step != "4" and circle.startswith("last"))
     for step, (want, circles, second, first, others) in IN_THE_WAY.items():
         st = lying(want)
-        out = [P(st, "Before", show=FRAME + [first, second] + others, pink=[second], places=[where(st, second)])]
+        out = [P(st, "Before", show=FRAME + [first, second] + others, pink=[second], shadows=LEFT_BACK, places=[where(st, second)])]
         for k, c in enumerate(circles):
             st = M.run(M.CIRCLES[c], st)
-            out.append(P(st, f"After circle {k + 1}", show=FRAME + [first, second] + others, pink=[second], places=[where(st, second)]))
+            out.append(P(st, f"After circle {k + 1}", show=FRAME + [first, second] + others, pink=[second], shadows=LEFT_BACK, places=[where(st, second)]))
         strip(f"s{step}-way", f"The {second} pair, outlined, lies at the home of the {first} pair; after four circles it is at the gate and the other one waits again", out, 3)
 
 
@@ -548,7 +551,7 @@ def fig_waits():
     """The goal of each part of steps 2 and 3: the pair at its place, with the number."""
     for nm, want, pair in (("s2a-goal", {WGR: WGO}, WGR), ("s2b-goal", {WGR: WGO, WGO: YGR}, WGO),
                            ("s3a-goal", {WGR: WGR, WGO: WGO, YGO: YBR}, YGO), ("s3b-goal", {WGR: WGR, WGO: WGO, YGO: YBR, YBR: YBO}, YBR)):
-        strip(nm, f"The {pair} pair lies at place {NUMBER[want[pair]]}", [P(lying(want), show=FRAME + list(want), pink=[pair], places=[want[pair]], shadows=("back",))], 1)
+        strip(nm, f"The {pair} pair lies at place {NUMBER[want[pair]]}", [P(lying(want), show=FRAME + list(want), pink=[pair], places=[want[pair]], shadows=LEFT_BACK)], 1)
 
 
 def fig_jaap():
