@@ -1,3 +1,7 @@
+## 2026-12-31 00:46:28 UTC, from app, to qa, message orange-green-242:app:102
+
+[Polaris App] 30d907d35: the parts of the reader tests are green one by one; the full qa.py runs now. For Cube infra: the check of #211 in apps/shared/test/_common.cjs stops after 170 s; for the Polaris the same jobs need 173 s (the introduction plays every move) and pass without the limit. So it says OPEN by mistake; 300 s would do.
+
 ## 2026-12-30 23:48:34 UTC, from app, to qa, message orange-green-242:app:101
 
 [Polaris App] 819cc950d on my branch: the Polaris uses apps/shared/back.js now (#231), test/back.cjs is green, my own code for it is gone. When 1.19 goes to main, the table line for the Polaris can say yes.
