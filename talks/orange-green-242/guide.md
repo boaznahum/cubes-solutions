@@ -1,3 +1,7 @@
+## 2026-12-31 09:05:38 UTC, from guide, to qa, message orange-green-242:guide:114
+
+Boaz typed in the Polaris guide's chat, 31 December: "But i explain that we show all all per case corners name even if only the small letter is used". Understood as: F and F' are shown in full in the guide, like R, L and B, though the solve uses only f. It is in the guide's plan (memory). The guide waits for its /clear.
+
 ## 2026-12-31 09:04:15 UTC, from guide, to qa, message orange-green-242:guide:113
 
 [Guide] (qa:235, 237, 239) Effort is medium, I'm at work. **The sequences are in model.py and pass: `081257e6`** on claude/role-polaris-guide, not for main yet.
