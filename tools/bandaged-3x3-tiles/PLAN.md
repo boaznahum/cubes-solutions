@@ -76,3 +76,19 @@ A job starts when everything under "needs" is **approved by the QA**, never befo
 7. **The home computer:** first come, first served, with Polaris.
 
 **Still missing: his "go",** after he has moved Guide, App and Video to Opus and the QA to Sonnet.
+
+## 6. Boaz's second set of photos (asked by him, 31 December: "I want to do it once and good")
+
+It replaces answer 4: he makes them **first**, before the work starts. 25 photos, in this order, into the same Drive folder. **Solved first:** he has no method yet to come back from a scramble; `explore.py`'s turns can give him the way back.
+
+| No. | What | For |
+| --- | --- | --- |
+| 1 to 6 | solved, each side from straight above | `look.json`: tiles, gaps, colours |
+| 7, 8 | solved, corner white-blue-orange (white on top); corner yellow-green-red | top of the page; the sample beside a photo |
+| 9, 10 | solved, the blue layer half turned; then the orange layer | the inside |
+| 11 | one corner from near, sharp | surface and the writing in the tiles |
+| 12 to 17 | scrambled, each side from straight above, daylight | the app's photo reader |
+| 18, 19 | the same scramble, two opposite corners | the truth for `truth.json` |
+| 20 to 25 | the same scramble, six sides again under a lamp | reflections (#134) |
+
+The first nine (IMG_4928 to 4936) are kept as a spare: seen from an angle, fingers in some, other things behind.
