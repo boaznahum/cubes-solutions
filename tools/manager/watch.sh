@@ -23,6 +23,7 @@ wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wa
     [[ $id != *-auditor ]] || continue      # Boaz chooses its model and effort at each start
     m=$(sed -n 's/^model: //p' <<<"$role"); e=$(sed -n 's/^effort: //p' <<<"$role")
     level=medium; case $id in manager|*-qa|sessions-watcher) want=sonnet ;; *) want=opus ;; esac
+    [[ $id != bandaged-3x3-tiles-* ]] || want=sonnet      # temporary (Boaz, 2026-12-31)
     { [ -z "$m" ] || [[ $m == claude-$want-* ]]; } && { [ -z "$e" ] || [ "$e" = "$level" ]; } && continue
     grep -qxF "$id $m $e" "$told" || echo "$id $m $e"
   done

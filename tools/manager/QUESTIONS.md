@@ -39,8 +39,6 @@ Nothing.
 
 ## Clear requests
 
-- **[Clear Polaris QA]** (31 December, 13:58) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
-- **[Clear Polaris video]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 - **[Clear Polaris guide]** (31 December, 13:03) Ready. Open https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr and type /clear.
 
 ## Pending
