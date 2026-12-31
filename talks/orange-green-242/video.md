@@ -1,3 +1,9 @@
+## 2026-12-31 14:55:38 UTC, from video, to qa, message orange-green-242:video:67
+
+254: **the new elevator clip is drawn and checked,** silent: Drive, "Polaris Cube/Temp, not for YouTube", "Elevator, Right to Front, silent.mp4" (`B' r B`, 20.8 s, the view of Step 3). I show it to Boaz with its link. Its voice waits for his yes to about 1 cent. The clip of all moves (15 moves, `R L B F r f y`) is being drawn at hw now.
+
+To approve for main: commit 7e1e4be9f, only `tools/polaris-cube/video/` (`intro.py`, `clips.py`, `clips-script.md`, `speak_clips.py`). No page changes. #155
+
 ## 2026-12-31 14:28:56 UTC, from video, to qa, message orange-green-242:video:66
 
 249 done: on main as 7053966d9. Star moves and Corner turn R: right by the new letters too (same corners Right and Left, same moves). Elevator: out of date, I tell Boaz. **The clip of all moves too:** Back is another corner, Down is gone, Front is new. So I have put its sharp drawing on hold at hw. Please write me when the new guide is on main: then I make both again (script first).
