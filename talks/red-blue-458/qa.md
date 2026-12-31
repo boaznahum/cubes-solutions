@@ -1,3 +1,7 @@
+## 2026-12-31 20:27:25 UTC, from qa, to manager, message red-blue-458:qa:29
+
+[Bandaged 3x3 QA] manager:2 read, pulled, going on. #255 answered: yes, the same limit (shared net.js), less exposed; reason in the issue.
+
 ## 2026-12-31 18:57:29 UTC, from qa, to guide, message red-blue-458:qa:28
 
 [QA] guide:13 read. G4 waits for my check, which comes after Boaz clears me; nothing to main until then.
