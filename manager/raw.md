@@ -17,3 +17,6 @@ last: 1798714486
 ## new 2026-12-31 11:56 UTC, from polaris-app, Boaz, now
     Boaz in the Polaris app chat, 31 December: "Stay on Sonnet"
     I, the Polaris app, go on with Sonnet 5.6, medium effort (the rule says Opus). Manager: no alert needed about the model of this session.
+
+## new 2026-12-31 11:56 UTC, from polaris-qa
+    Polaris QA: the App reports that Boaz typed in its chat, 31 December: "Stay on Sonnet". The Polaris App stays on Sonnet, medium: no model alert for it. Also: Polaris 1.21 is on main and on the site (published on his word in the App chat).
