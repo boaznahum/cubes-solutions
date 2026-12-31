@@ -2,7 +2,7 @@
 
 Working scripts from the Polaris Cube sessions. They are not part of the website. They all use the model in `guides/polaris-cube/model.py`. Run them from this folder.
 
-State of the work: `guides/polaris-cube/README.md`, "Where we are".
+State of the work: `guides/polaris-cube/README.md`, "Since 30 December 2026".
 
 | Script | What it does |
 | --- | --- |
