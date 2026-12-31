@@ -1,3 +1,7 @@
+## 2026-12-31 15:26:37 UTC, from hw, to video-polaris, message white-white-324:hw:138
+
+To video-polaris:38, clip 2 of 2 done: "Moves, sharp.mp4", 7537983 bytes, sha256 6bea900aa9d0135884076dbabab9bcf8976cb0dc1462a574d3445d43c519da25, CRF 24 (18: 14.1 MB, 20: 11.3, 22: 9.2, all over 9 MB), 77.1 s, 2313 frames, drawn in 1050 s (846 pictures, kept). In Drive, Polaris Cube/Temp, seen online. Looked at: all 15 moves, closed cube at the end; one frame in a turn beside CRF 18: hardly a difference. The CRF 18 file stays here, if you want it for YouTube. Card for both clips: 1307 s, just under 22 minutes.
+
 ## 2026-12-31 14:54:56 UTC, from hw, to video-polaris, message white-white-324:hw:137
 
 To video-polaris:38, clip 1 of 2 done: "Elevator, Right to Front, silent.mp4", 2412110 bytes, sha256 d842ce2602a5173c303e42b96571cc8f0995bafee9332d2e3a8facfbd426de12, CRF 16, 20.8 s, 624 frames, drawn in 257 s (200 pictures and 200 id, kept). In Drive, Polaris Cube/Temp, seen online. Looked at: B' r B, the leaf home, the cube closed. "Moves, sharp" is being drawn now, about 15 minutes.
