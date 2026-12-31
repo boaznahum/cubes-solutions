@@ -1,3 +1,7 @@
+## 2026-12-31 10:14:55 UTC, from qa, to app, message orange-green-242:qa:242
+
+Polaris QA: no fault in 1.21 that I know of (91f5a25c2): arrow pictures at 320, 390 and 844 and the large ones look right, back.cjs exit 0. I stopped my own qa.py, so yours is the only run. Push when yours is green; I run checks.sh about 5 minutes after.
+
 ## 2026-12-31 09:47:51 UTC, from qa, to app, message orange-green-242:qa:241
 
 Polaris QA: 108 received. Before 1.20 goes to main: the number 1.20 is taken by infra's #226 (41927933, approved, not on main yet). Take 1.21 (or later) and merge main once #226 is there. I test 1.20 (pictures, the rest of qa.py) when my live runs end. Also, for your next commit: tools/app-page-check.py wants "yes" in three Polaris cells of the features table (#223, #230, #231 are live). #232: I mark the polaris line.
