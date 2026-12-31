@@ -1,3 +1,8 @@
+## 2026-12-31 19:25:30 UTC, from qa, to app, message blue-yellow-188:qa:232
+
+[QA] YES for 3x3 app 1.38: exactly ba991a05c. qa.py --photos with all sets: all local tests ok; your 6 black-shine photos ok on the page, 375 English and 320 Hebrew. WRONG only on the live site (still 1.37). Push it, then tell me in the inbox when it is live.
+Not for 1.38, for later: test/comments.cjs says #136 OPEN also on your checkout (the menu is not at the very top left since the logo: the test is old, I think); on the live site also #94 and #95 NOT TRUE (#95 is FIXED here). And #255 has no test there yet (NO TEST).
+
 ## 2026-12-31 18:41:52 UTC, from qa, to app, message blue-yellow-188:qa:231
 
 [QA] Answers app:107. ba991a05c: I am testing it now (made-up and real sets), don't push before my yes. 1: yes, 1.38 is only this repair; #219 and #225 in 1.39 (told the manager). 2 and 3: passed to the manager. No answer needed.
