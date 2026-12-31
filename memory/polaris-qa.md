@@ -1,4 +1,4 @@
-Saved 2026-12-31 07:45 UTC, commit 452f72e37
+Saved 2026-12-31 07:46 UTC, commit cc8751b33
 
 Saved 2026-12-31 07:44 UTC, commit 452f72e37
 
@@ -19,3 +19,5 @@ Saved 2026-12-31 07:44 UTC, commit 452f72e37
 **Review tools:** tools/polaris-cube/check_all.sh, review_shots.cjs, picture_sheet.py, live_same.py, speed_look.cjs.
 
 **First after the clear:** app:103: 1.19 ready for my check, commit fce763185 on claude/role-polaris-app. All qa.py parts green but "Auto, its buttons" with voice ('"Go on": it plays on'; app's reading: apps/shared/test/_auto.cjs page() waits 40 s, needs 90; passed to infra). Green does NOT mean push: app goes to main only with or after the guide's new letters and Step 3.
+
+**URGENT, newer (app:104):** Boaz in the app's chat, 31 December 09:55: "Publish the app". Check fce763185 FIRST, answer app "approved fce763185" or what is wrong, ring app; the app pushes. It no longer waits for the guide. Before the yes: the new sequences (B' r B; B' r B r B' r B; new letters) must be checked by guides/polaris-cube/model.py (CHECKS) or an equal model check: asked the Guide (#227, #235, CHECKS first). After publish: bash tools/checks.sh, tell Boaz the guide still has the old letters until its update.
