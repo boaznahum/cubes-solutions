@@ -8,12 +8,14 @@ A state is the 3x3 model's: place -> (home place, orientation). A block is named
 Two states with the same key() look the same: only the turn of a centre in its place is left out, which nobody sees.
 
 Run:  python3 model.py        (some seconds; prints each check, fails loudly if one is wrong)
+      python3 model.py --write    writes cube.json, the solved cube for the app, and then checks everything
 """
 import importlib.util
 import json
 import math
 import os
 import random
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("beginner_3x3_model", os.path.join(HERE, "..", "beginner-3x3", "model.py"))
@@ -96,6 +98,21 @@ def tiles(st):
         p = at[homes[0]]
         out.append((COLOUR[f], m3.app(st[p][1], NORMAL[f]), tuple(at[h] for h in homes)))
     return out
+
+
+def square(p, f):
+    """The name of a square of side f, as in the 3x3 app: side, row, column, as you look at that side. On U the last row
+    is at the front, on D the first one; the four others with white up."""
+    x, y, z = p
+    row, column = {"U": (z, x), "D": (-z, x), "F": (-y, x), "B": (-y, -x), "R": (-y, -z), "L": (-y, z)}[f]
+    return f"{f}{row + 2}{column + 2}"
+
+
+def cube_file():
+    """cube.json: the solved cube, for the app: the colour of each square, and the two squares of each long tile."""
+    colours = {square(p, f): COLOUR[f][0].upper() for f in NORMAL for p in PIECES if NORMAL[f] in normals(p)}
+    long = [sorted(square(p, f) for p in t) for f, ts in LONG.items() for t in ts]
+    return {"colours": dict(sorted(colours.items())), "tiles": sorted(long)}
 
 
 # ---- turns ------------------------------------------------------------------------------------------------------------
@@ -250,6 +267,17 @@ def check_words():
     print(f"ok  words.json: all {len(BLOCKS)} blocks and all {len(MOVES)} moves have a name, English and Hebrew")
 
 
+def check_cube_file():
+    want, path = cube_file(), os.path.join(HERE, "cube.json")
+    assert len(want["colours"]) == 54 and len({s for t in want["tiles"] for s in t}) == 40
+    assert all(a[0] == b[0] and abs(int(a[1]) - int(b[1])) + abs(int(a[2]) - int(b[2])) == 1 for a, b in want["tiles"])
+    if "--write" in sys.argv:
+        with open(path, "w") as f:
+            f.write("{\n" + ",\n".join(f'"{k}": {json.dumps(v)}' for k, v in want.items()) + "\n}\n")
+    assert json.load(open(path)) == want, "cube.json says something else: python3 model.py --write"
+    print("ok  cube.json: 54 squares, 20 long tiles, as in the model")
+
+
 def check_blocked(states):
     """A turn is refused exactly when it would tear a long tile, seen on the tiles and not on the blocks."""
     free_, torn, arm = 0, 0, 0
@@ -301,6 +329,7 @@ def check_sequences():
 if __name__ == "__main__":
     check_blocks()
     check_words()
+    check_cube_file()
     _, STATES, EDGES = shape_graph()
     check_count(STATES, EDGES)
     check_blocked(STATES)

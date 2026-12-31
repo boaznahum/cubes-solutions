@@ -11,6 +11,7 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 |---|---|
 | `model.py` | blocks, blocked turns, names, count, the table `CHECKS`; `python3 model.py` must pass |
 | `words.json` | the names of pieces, moves and steps, English and Hebrew; guide, app and videos read it |
+| `cube.json` | the solved cube for the app: colour of each square, the two squares of each long tile; written by `python3 model.py --write` |
 | `look.json` | how the real cube looks, measured on the photos |
 
 `tools/bandaged-3x3-tiles/model_check.py` compares `model.py` with the QA's own `explore.py`, turn by turn.
