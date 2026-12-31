@@ -270,8 +270,27 @@ CIRCLES = {
 CIRCLES.update({k + " back": inverse(v) for k, v in list(CIRCLES.items())})
 WGR, WGO, YGR, YGO, YBR, YBO, WBR = (f"{x}" for x in ("white-green-red", "white-green-orange", "yellow-green-red", "yellow-green-orange",
                                                       "yellow-blue-red", "yellow-blue-orange", "white-blue-red"))
-# (what it does, the sequence, the places it goes round: the pair at each goes to the next)
+# The layer method, steps 2 and 3 of the page since 31 December 2026 (Boaz sent http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged:
+# "It's much, much simpler. Can you use it?"). The reader holds orange on top, white in front, blue on the right, green on the left:
+# HAND says which side of ours a letter of that hold turns. First the bottom layer, the four pairs with red, then the top layer.
+HAND = {"U": "R", "F": "U", "R": "F", "L": "B"}
+from_hand = lambda seq: " ".join(HAND[m[0]] + m[1:] for m in seq.split())
+to_hand = lambda seq: " ".join(next(h for h, f in HAND.items() if f == m[0]) + m[1:] for m in seq.split())
+LAYER = {                                               # in the letters of that hold; all from that page, "back" is ours
+    "loop": "F R U F R' F2 U'",
+    "back": "U2 L U' F' L' U' F",
+    "front": "U F R U F' U2 R'",
+    "top": "R U R' F2 L F L' U' F",
+    "swap": "U L F2 R' F L' F2 R F' U'",
+}
+LAYER_ORDER = (YGR, WBR, YBR, WGR)                      # the bottom layer in the order of the page; then WGO, YGO, YBO on top
+# (what it does, the sequence, the places it goes round: the pair at each goes to the next; a list: several rounds at once)
 CHECKS = [
+    ("Layer method: the loop", from_hand(LAYER["loop"]), (WGR, WGO, YBR, YBO, YGO)),
+    ("Layer method: home at the back", from_hand(LAYER["back"]), (WGR, WGO, YGR, WBR, YBO)),
+    ("Layer method: home in front", from_hand(LAYER["front"]), (WGR, WBR, YBR, YGO, YBO)),
+    ("Layer method: the top circle", from_hand(LAYER["top"]), (WGO, YBO, YGO)),
+    ("Layer method: the last one of the bottom layer", from_hand(LAYER["swap"]), [(WGR, YGO), (WGO, YBO)]),
     ("Step 2: the circle of the white-green pairs", CIRCLES["white-green"], (YGR, WGO, WGR)),
     ("Step 2: the same backwards", CIRCLES["white-green back"], (YGR, WGR, WGO)),
     ("Step 3: the circle of the yellow pairs", CIRCLES["yellow"], (YBR, YGO, YBO)),
@@ -507,7 +526,8 @@ def check_sequences():
         st = run(seq)
         assert shape(st) == shape(SOLVED), what
         now = {b: BLOCK_OF[block_places(st, b)[0]] for b in PAIRS}
-        assert {b: c for b, c in now.items() if b != c} == {b: circle[(i + 1) % len(circle)] for i, b in enumerate(circle)}, (what, now)
+        rounds = circle if isinstance(circle, list) else [circle]
+        assert {b: c for b, c in now.items() if b != c} == {b: c[(i + 1) % len(c)] for c in rounds for i, b in enumerate(c)}, (what, now)
         print(f"ok  {what}: {seq}")
 
 
@@ -593,6 +613,45 @@ def check_jaap():
     print(f"ok  The advanced way: {n} sequences, all {len(turns)} exchanges: {spread(turns)}")
 
 
+def layer_way(lies):
+    """The layer method: {pair: place} -> the names of the sequences to do, in order. A pair that is home is left alone."""
+    goes = {n: dict(p for c in (c if isinstance(c, list) else [c]) for p in zip(c, c[1:] + c[:1])) for n, (_, _, c) in zip(LAYER, CHECKS)}
+    lies, out = dict(lies), []
+
+    def do(n):
+        out.append(n)
+        for b in lies:
+            lies[b] = goes[n].get(lies[b], lies[b])
+    if lies[YGR] != YGR:
+        if lies[YGR] == WBR:                            # the loop doesn't reach this place
+            do("back")
+        while lies[YGR] != WGO:
+            do("loop")
+        do("back")
+    if lies[WBR] != WBR:
+        while lies[WBR] != WGR:
+            do("loop")
+        do("front")
+    while lies[YBR] != YBR:
+        do("loop")
+    if lies[WGR] != WGR:
+        while lies[WGR] != YGO:
+            do("top")
+        do("swap")
+    while lies[WGO] != WGO:
+        do("top")
+    assert all(a == b for a, b in lies.items()), lies
+    return out
+
+
+def check_layer():
+    turns = []
+    for perm in itertools.permutations(PAIRS):
+        if sum(a > b for a, b in itertools.combinations(perm, 2)) % 2 == 0:
+            turns.append(sum(len(LAYER[n].split()) for n in layer_way(dict(zip(PAIRS, perm)))))
+    print(f"ok  The layer method: {len(LAYER)} sequences, all {len(turns)} exchanges: {spread(turns)}")
+
+
 def text_of(check, *args):
     """Run one check and give back what it prints, so that checks side by side don't mix their lines."""
     out = io.StringIO()
@@ -607,7 +666,7 @@ if __name__ == "__main__":
     check_cube_file()
     _, STATES, EDGES = shape_graph()
     parts = [(check_count, STATES, EDGES), (check_blocked, STATES), (check_random,), (check_sequences,), (check_shape, STATES), (check_parts, STATES), (check_pairs,),
-             (check_whole,), (check_jaap,)]
+             (check_whole,), (check_jaap,), (check_layer,)]
     with concurrent.futures.ProcessPoolExecutor() as pool:
         for job in [pool.submit(text_of, *part) for part in parts]:
             print(job.result(), end="", flush=True)     # a check that fails raises here

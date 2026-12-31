@@ -35,7 +35,7 @@ WGR, WGO, YGR, YGO, YBR, YBO, WBR = M.WGR, M.WGO, M.YGR, M.YGO, M.YBR, M.YBO, M.
 LETTER = {"white": "W", "yellow": "Y", "blue": "B", "green": "G", "red": "R", "orange": "O"}
 BW = False                                              # True: for the black-and-white sheet, letters in place of colours
 FRAME = [b for b in M.BLOCKS if b not in PAIRS]         # arms, fixed block, single corner: always in colour
-NUMBER = {b: k + 1 for k, b in enumerate((WGR, WGO, WBR, YBR, YBO, YGO, YGR))}
+NUMBER = {b: k + 1 for k, b in enumerate((*M.LAYER_ORDER, WGO, YGO, YBO))}    # 1 to 4: the bottom layer in the order of the page, 5 to 7: the top layer
 
 add = lambda a, b, k=1: tuple(x + k * y for x, y in zip(a, b))
 cross = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
@@ -47,9 +47,15 @@ class P:
     pink: blocks outlined. cyan: pair places outlined. ways: [(pair place, pair place)] arrows. numbers: {place name: text} or a list
     of (outward side, place, text). places: pair places that get their number, beside the arrows. title: above the cube; marks: tiles outlined, [(side, places)]; arrows: [(point, point)], straight; mono: a title in the letters of a sequence; sub: a small line under it."""
 
-    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=(), places=()):
+    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=(), places=(), hold="white"):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
-        self.tiles = [(c, n, ps, M.BLOCK_OF[homes[0]]) for (c, n, ps), (_, homes) in zip(M.tiles(st), M.TILES)]
+        # hold "orange": the whole cube turned round the single corner, orange on top, white in front, blue on the right
+        self.held = held = (lambda q: (q[2], q[0], q[1])) if hold == "orange" else tuple
+        self.tiles = [(c, held(n), tuple(held(q) for q in ps), M.BLOCK_OF[homes[0]]) for (c, n, ps), (_, homes) in zip(M.tiles(st), M.TILES)]
+
+    def block(self, place):
+        """The pieces of a pair place, as this panel shows them."""
+        return {self.held(q) for q in M.BLOCKS[place]}
 
 
 def reach(shadows):
@@ -129,7 +135,7 @@ def faces(p):
 
 def spot(p, place):
     """The middle of the pair that lies at this place, on the best side of the panel: (point, side)."""
-    ps = set(M.BLOCKS[place])
+    ps = p.block(place)
     seen = [(len(q), -k, n, d, q) for k, (n, d) in enumerate(faces(p)[::-1]) for _, m, q, _ in p.tiles if m == n and set(q) <= ps]
     assert seen, (place, "can't be seen")
     _, _, n, d, q = max(seen)
@@ -141,7 +147,7 @@ def spot(p, place):
 def number_spot(p, place):
     """Where the number of a pair place stands, clear of the arrows: on the pair's other long tile, else on the end of the tile away from the arrow."""
     best, n = spot(p, place)
-    ps = set(M.BLOCKS[place])
+    ps = p.block(place)
     middles = []
     for m, d in faces(p)[::-1]:
         ax = next(i for i in range(3) if m[i])
@@ -194,7 +200,7 @@ def draw(sh, p, ox, oy, s):
     for h in p.shadows:
         flat_side(sh, p, HIDDEN[h], OUT_BY, ox, oy, s)
     cube(sh, p, ox, oy, s)
-    cyan = [set(M.BLOCKS[b]) for b in p.cyan]
+    cyan = [p.block(b) for b in p.cyan]
     for n, d in faces(p):
         for _, m, ps, b in p.tiles:
             if m != n:
@@ -207,7 +213,7 @@ def draw(sh, p, ox, oy, s):
     if p.turn:
         n = M.NORMAL[p.turn[0]]
         d = OUT_BY if n not in VIEW else 0
-        assert d == 0 or "back" in p.shadows, "the back turns and isn't drawn"
+        assert d == 0 or next(h for h, m in HIDDEN.items() if m == n) in p.shadows, "the side that turns isn't drawn"
         up = (0, 0, -1) if n[1] else (0, 1, 0)
         side = cross(n, up)                             # clockwise from outside: from up towards -side
         half, sign = (95 if "2" in p.turn else 52), (-1 if "'" in p.turn else 1)
@@ -300,8 +306,8 @@ def _mixed():
     seen, made = {M.order(M.SOLVED)}, [dict(M.SOLVED)]
     for st in made:
         yield st
-        for c in ("white-green", "yellow", "last", "white-green back", "yellow back", "last back"):
-            new = M.run(M.CIRCLES[c], st)
+        for c in ("loop", "back", "front", "top"):
+            new = M.run(M.from_hand(M.LAYER[c]), st)
             if M.order(new) not in seen:
                 seen.add(M.order(new))
                 made.append(new)
@@ -330,29 +336,27 @@ def where(st, pair):
     return M.BLOCK_OF[M.block_places(st, pair)[0]]
 
 
-def case(name, want, seq, pairs, colour=(), back=False):
-    """Before -> after of pairs that go to another place. want: where the pairs lie; pairs: the ones that go; colour: others in colour."""
+def case(name, want, seq, pairs, colour=(), titles=("Before", "After"), ways=None, shadows=LEFT_BACK):
+    """Before -> after in the hold of steps 2 and 3. want: where the pairs lie; seq: in the letters of that hold; pairs: the ones that go;
+    colour: others in colour; ways: the arrows, if there are more than those of the pairs."""
     st0 = lying(want)
-    st1 = M.run(seq, st0)
-    ways = [(where(st0, p), where(st1, p)) for p in pairs]
+    st1 = M.run(M.from_hand(seq), st0)
+    goes = [(where(st0, p), where(st1, p)) for p in pairs]
     show = FRAME + list(pairs) + list(colour)
-    sh = LEFT_BACK                                      # "add the shadow of the left, I can find it easily" (Boaz, 31 December)
-    say = ", ".join(f"the {p} pair goes from the place {a} to the place {b}" for p, (a, b) in zip(pairs, ways))
+    say = ", ".join(f"the {p} pair goes from the place {a} to the place {b}" for p, (a, b) in zip(pairs, goes))
+    k = dict(show=show, shadows=shadows, hold="orange")
+    ways = ways or goes
     strip(name, f"Before and after {seq.replace(chr(39), '&#39;')}: {say}",
-          [P(st0, "Before", show=show, shadows=sh, pink=pairs, cyan=[b for _, b in ways], ways=ways, places=list(dict.fromkeys(q for w in ways for q in w))),
-           P(st1, "After", show=show, shadows=sh, pink=pairs, places=[b for _, b in ways])], go=seq)
+          [P(st0, titles[0], pink=pairs, cyan=[b for _, b in goes], ways=ways, places=list(dict.fromkeys(q for w in ways for q in w)), **k),
+           P(st1, titles[1], pink=pairs, places=[b for _, b in goes], **k)], go=seq)
 
 
 def series(name, st, seq, pink=(), show=None, cols=3, first=1, last=True, what=""):
-    """The cube before each turn, with the arrow of that turn; at the end the cube after the last one."""
+    """The cube before each turn, with the arrow of that turn; at the end the cube after the last one. The hold of steps 2 and 3."""
     out, k = [], first
     for i, mv in enumerate(seq.split() + ([""] if last else [])):
-        hidden = {"back"}
-        seen = {n for _, n, _, b in M_tiles(st) if b in pink}
-        if pink and not seen & set(VIEW + [HIDDEN["back"]]):
-            hidden |= {h for h, n in HIDDEN.items() if n in seen}
-        out.append(P(st, f"{k}. {mv}" if mv else "After", show=show, shadows=tuple(sorted(hidden)), turn=mv, pink=pink, mono=bool(mv)))
-        st, k = (M.move(st, mv) if mv else st), k + 1
+        out.append(P(st, f"{k}. {mv}" if mv else "After", show=show, shadows=LEFT_BACK, turn=mv, pink=pink, mono=bool(mv), hold="orange"))
+        st, k = (M.move(st, M.from_hand(mv)) if mv else st), k + 1
     strip(name, f"The cube before each turn of {seq.replace(chr(39), '&#39;')}, an arrow for the turn" + (f", and after the last one. {what}" if last else f". {what}"), out, cols, big=32)
     return st
 
@@ -412,6 +416,16 @@ def fig_moves():
         strip(nm, f"Before and after {mv.replace(chr(39), '&#39;')}", [P(st, "Before", turn=mv, shadows=sh), P(M.move(st, mv), "After", shadows=sh)], go=mv)
 
 
+def fig_new_hold():
+    """From the hold of step 1 to that of steps 2 and 3, and the one side that is new there."""
+    strip("new-hold", "The same ready cube twice: white on top, blue in front, orange on the right; then the whole cube turned: orange on top, white in front, blue on the right. The single corner stays where it was",
+          [P(M.SOLVED, "Step 1", "white on top", show=FRAME, shadows=(), pink=["single"]), P(M.SOLVED, "Now", "orange on top", show=FRAME, shadows=(), pink=["single"], hold="orange")], 2)
+    st = M.run(M.from_hand("U2"))                       # here the green side is free
+    for mv in ("L", "L'", "L2"):
+        k = dict(shadows=("left",), hold="orange")
+        strip("m-" + mv.replace("'", "-back"), f"Before and after {mv.replace(chr(39), '&#39;')}, orange on top", [P(st, "Before", turn=mv, **k), P(M.move(st, M.from_hand(mv)), "After", **k)], go=mv)
+
+
 MIXED = "U F R' F'"                                     # the mixed cube of the story and of the picture "Ready, not ready"
 
 
@@ -424,15 +438,14 @@ def middle(n, ps):
 
 
 def goal_panel(step, **k):
-    show = {1: FRAME, 2: FRAME + [WGR, WGO], 3: FRAME + [WGR, WGO, YGO, YBR], 4: None}[step]
-    return P(M.SOLVED, show=show, **{"shadows": ("back",) if BW else EVERY, **k})
+    show = {1: FRAME, 2: FRAME + list(M.LAYER_ORDER), 3: None}[step]
+    return P(M.SOLVED, show=show, **{"shadows": ("back",) if BW else EVERY, "hold": "white" if step == 1 else "orange", **k})
 
 
 def fig_goals():
-    strip("story", "Five cubes: mixed; every tile lies right, the pairs grey; the two white-green pairs in colour; two yellow pairs too; solved",
-          [P(M.run(MIXED, lying({WGR: YBO, WGO: YBR, YGO: WBR})), "Mixed", shadows=EVERY), goal_panel(1, title="After step 1", sub="the shape"),
-           goal_panel(2, title="After step 2", sub="two white-green pairs"), goal_panel(3, title="After step 3", sub="two yellow pairs"),
-           goal_panel(4, title="After step 4", sub="solved")], 3)
+    strip("story", "Four cubes: mixed; every tile lies right, the pairs grey; held with orange on top, the four pairs of the bottom layer in colour; solved",
+          [P(M.run(MIXED, lying({WGR: YBO, WGO: YBR, YGO: WBR})), "Mixed", "white on top", shadows=EVERY), goal_panel(1, title="After step 1", sub="ready, white on top"),
+           goal_panel(2, title="After step 2", sub="the bottom layer, orange on top"), goal_panel(3, title="After step 3", sub="solved")], 2)
     strip("goal-1", "Goal of step 1: the arms, the fixed block and the single corner as on the solved cube, the pairs grey", [goal_panel(1)], 1)
     mixed = M.run(MIXED, lying({WGR: YBO, WGO: YBR, YGO: WBR}))
     extra = [(n, ps) for _, n, ps, b in M_tiles(mixed) if n in VIEW and len(ps) == 1 and b != "single"]
@@ -443,9 +456,8 @@ def fig_goals():
           [P(M.SOLVED, "Ready", "3 small tiles, arrows right", show=FRAME, shadows=(), pink=["single"], arrows=points(M.SOLVED)),
            P(mixed, "Not ready", "1, 2, 3 are wrong", show=FRAME, shadows=(), marks=extra, arrows=points(mixed)[2:],
              numbers=[(middle(*extra[0]), "1"), (middle(*extra[1]), "2"), (add(middle(*orange[0]), (0, -1, 0), .75), "3")])], 2)
-    strip("goal-2", "Goal of step 2: the white-green-red and the white-green-orange pair are home, the other pairs grey", [goal_panel(2, pink=[WGR, WGO])], 1)
-    strip("goal-3", "Goal of step 3: the yellow-green-orange and the yellow-blue-red pair are home too, three pairs grey", [goal_panel(3, pink=[YGO, YBR])], 1)
-    strip("goal-4", "Goal of step 4: the solved cube", [goal_panel(4)], 1)
+    strip("goal-2", "Goal of step 2: the four pairs with red are home in the bottom layer, the three pairs on top grey", [goal_panel(2, pink=list(M.LAYER_ORDER))], 1)
+    strip("goal-3", "Goal of step 3: the solved cube, orange on top", [goal_panel(3)], 1)
 
 
 def fig_parts():
@@ -465,44 +477,52 @@ def fig_parts():
               [P(M.part_start(q), str(k), q, show=FRAME, shadows=(), pink=["single"]) for k, q in enumerate(seqs, 1)], 3)
 
 
-ROUND = {"white-green": (YGR, WGO, WGR), "yellow": (YBR, YGO, YBO), "last": (YGR, YBO, WBR)}
+def way_of(name):
+    """The places a sequence sends round, in order, with an arrow from each to the next."""
+    rounds = next(c for _, s, c in M.CHECKS if s == M.from_hand(M.LAYER[name]))
+    return [(a, b) for c in (rounds if isinstance(rounds, list) else [rounds]) for a, b in zip(c, c[1:] + c[:1])]
 
 
-def fig_round():
-    """Each circle in one picture: which pair goes where."""
-    back = {} if BW else {c + "-back": (a, d, b) for c, (a, b, d) in ROUND.items()}
-    for c, ps in {**ROUND, **back}.items():
-        done = M.run(M.CIRCLES[c.replace("-back", " back")])
-        assert all(where(done, ps[i]) == ps[(i + 1) % 3] for i in range(3)), c
-        strip(("bw-" if BW else "") + "round-" + c, f"The circle: the pair at {ps[0]} goes to {ps[1]}, that one to {ps[2]}, that one to {ps[0]}",
-              [P(M.SOLVED, show=FRAME + list(ps), ways=[(ps[i], ps[(i + 1) % 3]) for i in range(3)], pink=ps, places=() if BW else ps, shadows=("back",) if YGR in ps else ())], 1)
+def fig_layer():
+    """Steps 2 and 3: the loop, the parts of the bottom layer, the top."""
+    a, b, c, d = M.LAYER_ORDER
+    five = [x for x, _ in way_of("loop")]
+    strip("loop", "The loop: arrows from place 4 to 5, 5 to 3, 3 to 7, 7 to 6, 6 to 4", [P(M.SOLVED, show=FRAME + five, ways=way_of("loop"), places=five, pink=five, shadows=(), hold="orange")], 1)
+    top = [x for x, _ in way_of("top")]
+    strip("top", "The top circle: arrows from place 5 to 7, 7 to 6, 6 to 5", [P(M.SOLVED, show=FRAME + top, ways=way_of("top"), places=top, pink=top, shadows=(), hold="orange")], 1)
+    home = []
+    for k, pair in enumerate(M.LAYER_ORDER, 1):
+        home.append(pair)
+        strip(f"p{k}-goal", f"The {pair} pair is home at place {NUMBER[pair]}" + (", with those before it" if k > 1 else ""),
+              [P(M.SOLVED, show=FRAME + home, pink=[pair], places=[pair], shadows=EVERY, hold="orange")], 1)
+    L = M.LAYER
+    case("p1-loop", {a: YGO}, L["loop"], [a])
+    case("p1-home", {a: WGO}, L["back"], [a])
+    case("p1-stuck", {a: WBR}, L["back"], [a])
+    case("p2-loop", {a: a, b: YGO}, L["loop"], [b], [a])
+    case("p2-home", {a: a, b: WGR}, L["front"], [b], [a])
+    case("p3-loop", {a: a, b: b, c: WGO}, L["loop"], [c], [a, b])
+    case("p4-top", {a: a, b: b, c: c, d: YBO}, L["top"], [d], [a, b, c])
+    case("p4-home", {a: a, b: b, c: c, d: YGO}, L["swap"], [d], [a, b, c])
+    red = {x: x for x in M.LAYER_ORDER}
+    case("top-1", {**red, WGO: YGO}, L["top"], [WGO, YBO, YGO], M.LAYER_ORDER)
+    case("top-2", {**red, WGO: YBO}, L["top"], [WGO, YBO, YGO], M.LAYER_ORDER)
 
 
-def fig_circles():
-    six = lying({})
-    strip_six = lambda n, seq: series(n, six, seq, show=FRAME, cols=3)
-    strip_six("six", M.SIX)
-    swaps = [(WGR, YGR), (YGR, WGR), (YBR, YBO), (YBO, YBR)]
-    for nm, seq in (("six-does", M.SIX), ("six-back-does", M.SIX_BACK)):
-        end = M.run(seq)
-        assert all(where(end, a) == b for a, b in swaps)
-        k = dict(show=FRAME + [WGR, YGR, YBR, YBO], shadows=("back",))
-        strip(nm, f"Before and after {seq.replace(chr(39), '&#39;')}: the pairs at the places 1 and 7 change places, and so do those at 4 and 5; the blue and the green middle tile are turned away",
-              [P(M.SOLVED, "Before", "ready", ways=swaps, places=[WGR, YGR, YBR, YBO], pink=[WGR, YGR, YBR, YBO], **k), P(end, "After", "not ready: blue, green", cyan=[], pink=[M.ARMS["F"], M.ARMS["B"]], **k)], go=seq)
-    strip_six("six-back", M.SIX_BACK)
-    follow = {"white-green": (WGR, YGR), "white-green back": (WGR, WGR), "yellow": (YGO, YBO), "yellow back": (YGO, YGO), "last": (WGO, WBR), "last back": (WGO, YBO)}
-    for c, seq in M.CIRCLES.items():
-        pair, at = follow[c]
-        nm = "c-" + c.replace(" ", "-")
-        t = seq.split()
-        h = 6 if len(t) == 12 else 5
-        mid = series(nm + "-a", lying({pair: at}), " ".join(t[:h]), pink=[pair], show=FRAME + [pair], last=False, what=f"The {pair} pair is outlined")
-        series(nm + "-b", mid, " ".join(t[h:]), pink=[pair], show=FRAME + [pair], first=h + 1, what=f"The {pair} pair is outlined")
-    fig_round()
+def fig_turns():
+    """Every sequence turn by turn, one pair outlined."""
+    for nm, pair, at in (("loop", WGR, WGR), ("back", YGR, WGO), ("front", WBR, WGR), ("top", WGO, YGO), ("swap", WGR, YGO)):
+        t = M.LAYER[nm].split()
+        h = 6 if len(t) > 8 else 9
+        k = dict(pink=[pair], show=FRAME + [pair])
+        mid = series(f"t-{nm}-a", lying({pair: at}), " ".join(t[:h]), last=len(t) <= h, what=f"The {pair} pair is outlined", **k)
+        if len(t) > h:
+            series(f"t-{nm}-b", mid, " ".join(t[h:]), first=h + 1, what=f"The {pair} pair is outlined", **k)
 
 
 def fig_places():
-    strip(("bw-" if BW else "") + "places", "The solved cube with the numbers of the seven pairs' places; 7 is seen only on the back", [P(M.SOLVED, numbers={b: str(k) for b, k in NUMBER.items()})], 1)
+    strip(("bw-" if BW else "") + "places", "The solved cube with orange on top and the numbers of the seven pairs' places: 1 to 4 in the bottom layer, 5 to 7 in the top layer",
+          [P(M.SOLVED, numbers={b: str(k) for b, k in NUMBER.items()}, shadows=LEFT_BACK, hold="orange")], 1)
 
 
 def fig_bw():
@@ -510,69 +530,21 @@ def fig_bw():
     global BW
     BW = True
     fig_places()
-    fig_round()
     strip("bw-goal-1", "The goal of step 1: every tile lies as on the solved cube; the arms, the fixed block and the single corner have letters, the pairs are grey", [goal_panel(1)], 1)
     BW = False
-
-
-# The rows of the page: (name of the picture, where the pairs lie, circle, the pairs that go, others in colour)
-CASES = {
-    "2a": [("gate", {WGR: YGR}, "white-green", [WGR], []), ("home", {WGR: WGR}, "white-green back", [WGR], []), ("ybo", {WGR: YBO}, "last back", [WGR], []),
-           ("wbr", {WGR: WBR}, "last", [WGR], []), ("ybr", {WGR: YBR}, "yellow back", [WGR], []), ("ygo", {WGR: YGO}, "yellow", [WGR], [])],
-    "2b": [("ybo", {WGR: WGO, WGO: YBO}, "last back", [WGO], [WGR]), ("wbr", {WGR: WGO, WGO: WBR}, "last", [WGO], [WGR]),
-           ("ybr", {WGR: WGO, WGO: YBR}, "yellow back", [WGO], [WGR]), ("ygo", {WGR: WGO, WGO: YGO}, "yellow", [WGO], [WGR])],
-    "2c": [("both", {WGR: WGO, WGO: YGR}, "white-green", [WGO, WGR], [])],
-    "3a": [("gate", {WGR: WGR, WGO: WGO, YGO: YBO}, "yellow", [YGO], [WGR, WGO]), ("home", {WGR: WGR, WGO: WGO, YGO: YGO}, "yellow back", [YGO], [WGR, WGO]),
-           ("ygr", {WGR: WGR, WGO: WGO, YGO: YGR}, "last", [YGO], [WGR, WGO]), ("wbr", {WGR: WGR, WGO: WGO, YGO: WBR}, "last back", [YGO], [WGR, WGO])],
-    "3b": [("ygr", {WGR: WGR, WGO: WGO, YGO: YBR, YBR: YGR}, "last", [YBR], [WGR, WGO, YGO]), ("wbr", {WGR: WGR, WGO: WGO, YGO: YBR, YBR: WBR}, "last back", [YBR], [WGR, WGO, YGO])],
-    "3c": [("both", {WGR: WGR, WGO: WGO, YGO: YBR, YBR: YBO}, "yellow", [YGO, YBR], [WGR, WGO])],
-    "4": [("ybo", {WGR: WGR, WGO: WGO, YGO: YGO, YBR: YBR, YGR: YBO}, "last back", [YGR, YBO, WBR], PAIRS),
-          ("wbr", {WGR: WGR, WGO: WGO, YGO: YGO, YBR: YBR, YGR: WBR}, "last", [YGR, YBO, WBR], PAIRS)],
-}
-# The one case of a step that needs four circles: the second pair lies at the first one's home.
-IN_THE_WAY = {"2": ({WGR: WGO, WGO: WGR}, ["white-green", "last", "white-green back", "last back"], WGO, WGR, []),
-              "3": ({WGR: WGR, WGO: WGO, YGO: YBR, YBR: YGO}, ["yellow", "last back", "yellow back", "last"], YBR, YGO, [WGR, WGO])}
-
-
-def way_steps(step):
-    """The four circles one by one: the circle, where the pairs lie before it, and which of the two pairs it moves."""
-    want, circles, second, first, _ = IN_THE_WAY[step]
-    out, at = [], dict(want)
-    for c in circles:
-        st = M.run(M.CIRCLES[c], lying(at))
-        after = {b: where(st, b) for b in at}
-        out.append((c, at, [b for b in (second, first) if after[b] != at[b]]))
-        at = after
-    return out
-
-
-def fig_cases():
-    for step, rows in CASES.items():
-        for nm, want, circle, pairs, others in rows:
-            case(f"s{step}-{nm}", want, M.CIRCLES[circle], pairs, others, back=step != "4" and circle.startswith("last"))
-    for step, (want, circles, second, first, others) in IN_THE_WAY.items():
-        for k, (c, at, moved) in enumerate(way_steps(step), 1):
-            case(f"s{step}-way-{k}", at, M.CIRCLES[c], moved, [b for b in at if b not in moved])
-
-
-def fig_waits():
-    """The goal of each part of steps 2 and 3: the pair at its place, with the number."""
-    for nm, want, pair in (("s2a-goal", {WGR: WGO}, WGR), ("s2b-goal", {WGR: WGO, WGO: YGR}, WGO),
-                           ("s3a-goal", {WGR: WGR, WGO: WGO, YGO: YBR}, YGO), ("s3b-goal", {WGR: WGR, WGO: WGO, YGO: YBR, YBR: YBO}, YBR)):
-        strip(nm, f"The {pair} pair lies at place {NUMBER[want[pair]]}", [P(lying(want), show=FRAME + list(want), pink=[pair], places=[want[pair]], shadows=LEFT_BACK)], 1)
 
 
 def fig_jaap():
     home = []
     for pair, rows in M.JAAP.items():
         for at, seq in rows.items():
-            case(f"a-{NUMBER[pair]}-{NUMBER[at]}", {**{b: b for b in home}, pair: at}, seq, [pair], home, back=True)
+            case(f"a-{NUMBER[pair]}-{NUMBER[at]}", {**{b: b for b in home}, pair: at}, M.to_hand(seq), [pair], home)
         for (p, at), seq in M.JAAP_FIRST.items():
             if p == pair:
-                case(f"a-{NUMBER[pair]}-{NUMBER[at]}", {**{b: b for b in home}, pair: at}, seq, [pair], home, back=True)
+                case(f"a-{NUMBER[pair]}-{NUMBER[at]}", {**{b: b for b in home}, pair: at}, M.to_hand(seq), [pair], home)
         home.append(pair)
         strip(f"a-goal-{NUMBER[pair]}", f"The {pair} pair is home" + (", and " + str(len(home) - 1) + " before it" if len(home) > 1 else ""),
-              [P(M.SOLVED, show=None if len(home) == 5 else FRAME + home, pink=[pair], shadows=EVERY)], 1)
+              [P(M.SOLVED, show=None if len(home) == 5 else FRAME + home, pink=[pair], shadows=EVERY, hold="orange")], 1)
 
 
 def fig_icon():
@@ -594,7 +566,7 @@ def draw_all():
     """All groups side by side, into OUT."""
     os.makedirs(OUT, exist_ok=True)
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        for names in pool.map(drawn, (fig_cases, fig_waits, fig_circles, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_parts, fig_icon, fig_bw)):
+        for names in pool.map(drawn, (fig_layer, fig_turns, fig_new_hold, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_places, fig_parts, fig_icon, fig_bw)):
             DRAWN.update(names)
 
 
