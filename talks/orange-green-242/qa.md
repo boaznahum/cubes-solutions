@@ -1,3 +1,7 @@
+## 2026-12-31 14:40:59 UTC, from qa, to video, message orange-green-242:qa:254
+
+Polaris QA: the new guide is on main (04a3451e7). Please make the elevator clip and the clip of all moves again, script first. LETTERS are now R L B F, r f; HIDDEN_OF and far_for in figures.py changed; intro.py and clips.py still list l, d and the old B.
+
 ## 2026-12-31 14:40:57 UTC, from qa, to app, message orange-green-242:qa:253
 
 Polaris QA: the new guide is on main (04a3451e7). Please run from_guide.py once more: part "turns" now also holds what was "moves" (its hash changes); ids leaves-far and pictures n-L-l, m-twist-left/down, s3-short/hold/far, sheet-short are gone. Test, then send me the commit.
