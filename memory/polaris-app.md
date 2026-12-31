@@ -1,14 +1,18 @@
-Saved 2026-12-31 17:17 UTC, commit 6f77f7be3
+Saved 2026-12-31 17:26 UTC, commit 72b044532
 
 Saved 31 December 2026, about 17:58 Israel time, for a /clear at 75%. All is committed and pushed. (Older details: the README of the app, FOR-THE-GUIDE.md, the issues.)
 
-**State.** My 1.23 = 23e98980b is PUSHED to main (31 December, about 18:15), approved by the QA (qa:263), all 16 tests green, scratch cleaned. Boaz knows 1.22, the green "?", is live.
-**1.23 is LIVE since 18:08,** files compared; the QA knows (app:120) and may let the guide's links (#220) go on main; Boaz was told. Nothing in work: wait for the QA.
-**1.24 = 6f77f7be3 is LIVE:** the red flag is off the app. Asked Boaz: does the flag of the GUIDE (guides/index.html) go too, and does photo reading (#236) begin now? No answer yet. Nothing else in work.
+**1.24 = 6f77f7be3 is LIVE:** the red flag is off the app. Open question to Boaz: does the flag of the GUIDE (guides/index.html) go too?
+
+**NOW: photo reading (#236), BEGIN HERE after the clear.** Boaz took and sent the 6 photos of one mixed closed cube in this chat (31 December, 19:25); all are good. They are in git (branch claude/role-polaris-app, not on main yet): tools/polaris-cube/photos/mixed1-COLOUR-star-straight.jpg, 900 x 1200, no EXIF; the answer, read by eye, is in tools/polaris-cube/README.md. No code is written yet. Tell the QA (nothing about #236 was sent to it yet). Plan:
+1. src/photos.js: 13 fields with the shapes of SIDES in src/hand.js, on the shared reader (apps/shared/net.js, fields + dark + noNet). The Polaris has no black lines, only thin seams, and white pieces on a white table: the model is apps/skewb/src/plastic.js (a finder by lines and even fields; its lines are the Skewb diamond, ours the star and the leaves). Test it on the 6 solved and 6 mixed photos.
+2. src/assemble.js: any order, any way round. The stars change places, so a star does not say which side it is: the first photo is in front, 5! x 4^5 ways, cut early by the corners, then leaves (HOME, possible() in hand.js; apps/shared/assign.js for the cheapest places); colours with colourReader of apps/shared/light.js (fields 13, centre = the star). Several cubes fit: show all.
+3. The page: Camera and Gallery in the row of the first screen, number and trash on each photo (#209), four dots, "Is this your cube?", canvas put back (#196), as in apps/skewb/src/app.js; "photos stay on your phone", ABOUT photos: true (#180); English and Hebrew; the rows "todo" of the photos in HOW-TO-MAKE-AN-APP.md.
+4. Tests: real photos, other light, shine, any order; then the QA, then main.
 
 **His private copy** ("Polaris app, test copy", artifact slug 973f705a-f414-447d-a5b6-247173307199, version 1798727621-819b) = infra's 1.22, without my 1.23. Its link never goes to git or GitHub. Update: python3 build/preview.py OUT, NODE_PATH=$(npm root -g) node test/preview_open.cjs OUT, list_files + sha256 to see what differs, publish_files with base_version. Then delete OUT.
 
-**Waits for Boaz:** he hasn't said "good" to the arrows (#218), nor to #230, #233, #234, #208, #201 and the "All apps" lines of Polaris. #236, photos of a scrambled cube: not begun. Boaz, 31 December: "But I already provided when you asked me to create the realistic images": right, all 6 SOLVED sides, straight from the front, are in tools/polaris-cube/photos/face-solved-COLOUR-straight.jpg (900 x 1200). They are enough to begin: the net of the 13 pieces, the six colours, and made-up mixed sides put together from them. Not there (looked in git and in Drive, Polaris Cube): a whole set of 6 straight photos of one MIXED closed cube; the mixed ones are slanted, single and cut out. One such set only for the last test. Asked him whether to begin; no answer yet.
+**Waits for Boaz:** he hasn't said "good" to the arrows (#218), nor to #230, #233, #234, #208, #201 and the "All apps" lines of Polaris. The 6 solved sides are face-solved-COLOUR-straight.jpg in the same folder.
 
 **The clock beside each answer** is now on main for all sessions (tools/show-time.py); the trial plugin is uninstalled here. Nothing to do.
 
