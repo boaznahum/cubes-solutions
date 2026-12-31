@@ -9,6 +9,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIDE = os.path.join(HERE, "..", "..", "guides", "bandaged-3x3-tiles")
 sys.path[:0] = [GUIDE, HERE]
+sys.path.append(os.path.join(HERE, ".."))
+import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 from page import V  # noqa: E402
@@ -97,6 +99,7 @@ def sheet(bw):
   .col {{ display: contents; }} .stuck {{ margin-top: 10px; }} .cubes {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }}
   .cubes div {{ text-align: center; font-size: .8rem; }} .cheat-card .cubes img {{ display: block; width: 100%; max-width: 130px; margin: 0 auto; }} .cubes code {{ font-size: .72rem; }}
   @media print {{
+    .source {{ display: none; }}
     .cheat-card.stuck {{ margin: 0 0 5px; }} .cases {{ display: grid; grid-template-columns: 2fr 5fr 5fr; gap: 6px; }} .cases .case p {{ min-height: 2.5em; font-size: 7pt; line-height: 1.2; margin: 0; }}
     .cubes {{ gap: 2px; grid-template-columns: repeat(5, 1fr); }} .blue .cubes {{ grid-template-columns: repeat(2, 1fr); }}
     .cubes div {{ font-size: 7pt; line-height: 1.1; }} .cheat-card .cubes img {{ max-width: 84%; margin: 0 auto; }} .cheat-card .cubes code {{ font-size: 5.8pt; padding: 0; background: none; border: 0; }}
@@ -173,7 +176,8 @@ def sheet(bw):
         {advanced()}
     </div>
   </section>
-  <p class="contact">Steps 2 and 3 are from multiwingspan.co.uk, Bandaged Cube. Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+  <p class="lead2 source">Steps 2 and 3 are from multiwingspan.co.uk, Bandaged Cube.</p>
+  {contact.SHEET}
 </main>
 <script src="../assets/zoom.js" defer></script>
 </body>
