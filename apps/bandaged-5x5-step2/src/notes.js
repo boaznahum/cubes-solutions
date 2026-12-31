@@ -1,5 +1,6 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['2.33', 'Finished parts keep colours', 'מה שגמור נשאר צבעוני'],
   ['2.32', '"Back" at the top, by "Home"', '"אחורה" למעלה, ליד "דף הבית"'],
   ['2.31', 'Home; pauses when you leave', 'דף הבית; עוצר כשיוצאים'],
   ['2.30', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
