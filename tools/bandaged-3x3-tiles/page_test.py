@@ -20,10 +20,8 @@ plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 moves = lambda s: re.findall(r"<code>([^<]*)</code>", s)
 
 # ---- what the page says ------------------------------------------------------------------------------------------------
-LIST = re.findall(r'<li data-side="(\w+)"><strong>(\w+):</strong> turn it (?:<strong>)?(\w+)', HTML)
-assert all(c == said.lower() for c, said, _ in LIST)
-ORDER = [FACE[c] for c, _, _ in LIST]
-WAY = {FACE[c]: {"clockwise": "", "anticlockwise": "'"}[way] for c, _, way in LIST}
+ORDER = [FACE[c.lower()] for c in re.search(r"<strong>(\w+) before (\w+) before (\w+) before (\w+)\.</strong>", HTML).groups()]
+WAY = {FACE[c.lower()]: {"clockwise": "", "anticlockwise": "'"}[way] for way, said, shown in re.findall(r'<li data-way="(\w+)">([^:]+): <strong>(\w+)', HTML) if way == shown for c in re.findall(r"\w+", said) if c != "or"}
 assert sorted(WAY) == sorted(ORDER) == sorted("UFRB")
 assert "<strong>white to the left, blue down, orange to the back.</strong>" in HTML
 ARMS = {"U": "L", "F": "D", "R": "B"}
