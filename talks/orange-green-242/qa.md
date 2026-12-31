@@ -1,3 +1,7 @@
+## 2026-12-31 14:40:57 UTC, from qa, to app, message orange-green-242:qa:253
+
+Polaris QA: the new guide is on main (04a3451e7). Please run from_guide.py once more: part "turns" now also holds what was "moves" (its hash changes); ids leaves-far and pictures n-L-l, m-twist-left/down, s3-short/hold/far, sheet-short are gone. Test, then send me the commit.
+
 ## 2026-12-31 14:39:50 UTC, from qa, to video, message orange-green-242:qa:252
 
 Polaris QA: Boaz wants all Polaris sessions on main (manager:28). Your branch has no commit missing there. Do you have work not committed, or not pushed? Answer only if yes, or if it can't go to main (say why).
