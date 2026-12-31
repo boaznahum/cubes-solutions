@@ -336,7 +336,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         mask = np.zeros(ident.shape, bool)
         for key in G.ring_keys(names):                       # the star, or the biggest visible part of the leaf's bigger side
             sides = [i + 1 for i, (q, _) in enumerate(SIDES) if q == key]
-            seen_part = biggest_part(np.isin(ident, sides) if key[0] == "star" else ident == max(sides, key=lambda i: int((ident == i).sum())))
+            seen_part = biggest_part(np.isin(ident, sides) if key[0] == "star" else ident == max(sides, key=lambda i: size_of(ident, i)))
             if key[0] == "leaf" or seen_part.sum() > 0.004 * S * S:       # not the slivers of a star on a hidden side, seen through a gap
                 mask |= seen_part
         if mask.any():
@@ -390,7 +390,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             x, y = project(place[q] @ np.mean(pts, axis=0))
             draw.spots[("corner", q[1], AXIS[letter])] = (x / SS, y / SS)
         elif q[0] == "leaf":                                 # the middle of a leaf's bigger side
-            count = int((ident == n + 1).sum())
+            count = size_of(ident, n + 1)
             if count > draw.spots.get(q, (0, 0, -1))[2]:
                 x, y = project(place[q] @ np.mean(R.OUTLINES[q][i][1], axis=0))
                 draw.spots[q] = (x / SS, y / SS, count)
@@ -412,6 +412,13 @@ def letters_for_swatches(im, colours, y, r=26, gap=34):
     font = ImageFont.truetype(G.FONT, 52)
     ImageDraw.Draw(im).text((im.width / 2, y), " + ".join(LETTER[tuple(c)] for c in colours), fill=BLACK + (255,), font=font, anchor="mm")
     return im
+
+
+def size_of(ident, n):
+    """How much of side n is seen. A leaf's two sides are often as large as each other: then the one of its own star's face counts more, so that the
+    leaves round a corner that is looked at straight are all marked on the same side."""
+    q, i = SIDES[n - 1]
+    return int((ident == n).sum()) * (1.1 if q[0] == "leaf" and AXIS[R.OUTLINES[q][i][0]] == q[2] else 1)
 
 
 def main():
