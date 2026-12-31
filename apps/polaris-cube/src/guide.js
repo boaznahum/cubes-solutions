@@ -54,7 +54,6 @@ export const GUIDE = {
   "pause": 0.6,
   "says": {
     "nothing": "In the cube shape nothing turns.",
-    "half": "First twist every corner half a click.",
     "can": "Now the puzzle can turn.",
     "goal": "Goal: all 8 corners in their own places.",
     "goes": "The corner you just did is now at the bottom front left.",
@@ -103,5 +102,5 @@ export const GUIDE = {
     "after4sides": "So have the left and right stars.",
     "after4corners": "All 8 corners are back in their places."
   },
-  "words": {"check": "0205a9ff116f", "turns": "010daa822654", "story": "b46025631144", "corners": "983fe5aa6815", "stars": "42351dcef67b", "leaves": "db2cd0ee6c2e"}
+  "words": {"check": "0205a9ff116f", "turns": "2c7e5c930bce", "story": "7853b8b23f6f", "corners": "b2ca7ccc56df", "stars": "42351dcef67b", "leaves": "ce7f66c3c9cd"}
 };

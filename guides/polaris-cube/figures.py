@@ -26,9 +26,7 @@ STYLE = """<style>
 .side{fill:#ecebe6}.go{fill:#c2255c}.dim{fill:#77766f}
 .way{fill:#8f35e6}.wayl{stroke:#8f35e6;fill:none}.edge{fill:#fff;stroke:#fff}.edgel{stroke:#fff;fill:none}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media screen and (prefers-color-scheme: dark){.ink{fill:#f2f1ec}.cut{stroke:#f2f1ec}.lab{stroke:#f2f1ec}
-.side{fill:#3a3a36}.go{fill:#ff8fb1}.dim{fill:#a9a8a0}}
-</style>"""
+</style>"""                       # no dark colours here: in dark mode the page puts every picture on a light card
 
 
 BW_STYLE = """<style>
