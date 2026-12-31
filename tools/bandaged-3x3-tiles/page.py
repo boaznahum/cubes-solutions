@@ -17,7 +17,6 @@ import model as M  # noqa: E402
 V = "1231n"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
-SHEET = False                                           # True when the cheat sheets tell the layer method too
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
 JAAP = "https://www.jaapsch.net/puzzles/bandage.htm"
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
@@ -130,14 +129,13 @@ def page():
     a, b, c, d = M.LAYER_ORDER
     at = dict(zip(range(1, 8), ("bottom, back left", "bottom, front right", "bottom, back right", "bottom, front left", "top, front left", "top, back left", "top, back right")))
     places = "".join(f"\n    <tr><td>{k}</td><td>{at[k]}</td><td>{big(b)}</td></tr>" for b, k in N.items())
-    sheet = "" if not SHEET else f"""  <h2 id="cheat-sheet">Cheat sheet</h2>
+    body = f"""
+  <h2 id="cheat-sheet">Cheat sheet</h2>
   <p>Everything on one printable page: step 1, the five sequences, and the advanced way. <a href="cheat-sheet.html"><strong>Open the cheat sheet</strong></a>, then print it from your browser.</p>
   <p>For a black-and-white printer, one page too: <a href="cheat-sheet-bw.html"><strong>black-and-white cheat sheet</strong></a>. Letters stand for the colours, and grey pieces don't matter.</p>
   {BACK}
 
-"""
-    body = f"""
-{sheet}  <h2 id="puzzle">The puzzle</h2>
+  <h2 id="puzzle">The puzzle</h2>
   <p>A <strong>tile</strong> is one coloured plate on the cube, what is a sticker on other cubes. Here there are two sizes: a <strong>small tile</strong> covers one square, a <strong>long tile</strong> covers two.</p>
   {fig("tiles", "Two tiles, outlined: L is a long one, S a small one.")}
   {BACK}
@@ -355,6 +353,7 @@ def page():
   <p><strong>First bring it to place 5.</strong> Where does it lie now?</p>
   {times("2.1", "loop", [], M.WGO)}
   <p>At <strong>place 2</strong> the loop doesn't move it: see <a href="#stuck">below</a>.</p>
+  {BACK}
   {fig("p1-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the pair goes from place 6 to place 4. Then once more, and it lies at place 5.", ' data-seq="2.1 loop"')}
   {BACK}
   <p><strong>It lies at place 5? Bring it home:</strong></p>
@@ -417,6 +416,7 @@ def page():
 
   <h2 id="turn-by-turn">Every sequence, turn by turn</h2>
   <p>Orange on top, white in front, blue on the right.</p>
+  {BACK}
   {turn_by_turn()}
 
   <h2 id="advanced">The advanced way</h2>
@@ -470,7 +470,7 @@ def page():
 </head>
 <body class="numbered whole-moves">
 <main>
-  <div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">← All puzzles</a>{'<a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a>' if SHEET else ""}</div>
+  <div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>Bicube (Meffert's Bandaged Cube): How to Solve It</h1>
   <p class="credit"><strong>Credit.</strong> Steps 2 and 3, the layer method, are from <a href="{WEB}">Multiwingspan: Bandaged Cube</a>. The advanced way is by Jaap Scherphuis, from <a href="{JAAP}">Jaap's Puzzle Page: Bicube / Bandaged Rubik's Cube</a>.</p>
   <p class="lead">First bring every tile into its shape. Then solve the bottom layer and the top layer, like on a 3x3. One short sequence does most of the work.</p>

@@ -483,13 +483,17 @@ def way_of(name):
     return [(a, b) for c in (rounds if isinstance(rounds, list) else [rounds]) for a, b in zip(c, c[1:] + c[:1])]
 
 
+def fig_rounds():
+    """What the loop and the top circle do, each in one picture."""
+    for nm, say in (("loop", "The loop: arrows from place 4 to 5, 5 to 3, 3 to 7, 7 to 6, 6 to 4"), ("top", "The top circle: arrows from place 5 to 7, 7 to 6, 6 to 5")):
+        ps = [x for x, _ in way_of(nm)]
+        strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), places=ps, pink=ps, shadows=(), hold="orange")], 1)
+
+
 def fig_layer():
     """Steps 2 and 3: the loop, the parts of the bottom layer, the top."""
     a, b, c, d = M.LAYER_ORDER
-    five = [x for x, _ in way_of("loop")]
-    strip("loop", "The loop: arrows from place 4 to 5, 5 to 3, 3 to 7, 7 to 6, 6 to 4", [P(M.SOLVED, show=FRAME + five, ways=way_of("loop"), places=five, pink=five, shadows=(), hold="orange")], 1)
-    top = [x for x, _ in way_of("top")]
-    strip("top", "The top circle: arrows from place 5 to 7, 7 to 6, 6 to 5", [P(M.SOLVED, show=FRAME + top, ways=way_of("top"), places=top, pink=top, shadows=(), hold="orange")], 1)
+    fig_rounds()
     home = []
     for k, pair in enumerate(M.LAYER_ORDER, 1):
         home.append(pair)
@@ -530,6 +534,7 @@ def fig_bw():
     global BW
     BW = True
     fig_places()
+    fig_rounds()
     strip("bw-goal-1", "The goal of step 1: every tile lies as on the solved cube; the arms, the fixed block and the single corner have letters, the pairs are grey", [goal_panel(1)], 1)
     BW = False
 

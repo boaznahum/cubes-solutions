@@ -13,46 +13,29 @@ import figures as F  # noqa: E402
 import model as M  # noqa: E402
 from page import V  # noqa: E402
 
-N, C = F.NUMBER, M.CIRCLES
+N, L = F.NUMBER, M.LAYER
 code = lambda s: f"<code>{s}</code>"
-NAME = {"white-green": "White-green", "yellow": "Yellow", "last": "Last"}
-named = lambda c: NAME[c.removesuffix(" back")] + (" backwards" if c.endswith("back") else "")
 short = lambda p: p.replace("yellow", "Y").replace("white", "W").replace("green", "G").replace("blue", "B").replace("orange", "O").replace("red", "R").replace("-", "")
-long = lambda p: f"{p} ({N[p]})"
 
 
-def ways(step, pair, goal):
-    """The table of one part of a step: where the pair lies, the circle, where it is then."""
-    out = {}
-    for _, want, circle, pairs, _ in F.CASES[step]:
-        at, to = want[pair], F.where(M.run(C[circle], F.lying(want)), pair)
-        out.setdefault((circle, to), []).append(N[at])
-    rows = [(sorted(at), circle, N[to], to == goal) for (circle, to), at in out.items()]
-    rows.sort(key=lambda r: (not r[3], r[2] != N[M.YGR], r[0]))
-    return "".join(f"<tr><td><b>{', '.join(map(str, at))}</b></td><td>{named(c)}</td><td>{'✓ ' if done else ''}{to}</td></tr>" for at, c, to, done in rows)
+def times(name, goal, skip=()):
+    """How often to do the loop or the top circle until the pair lies at the goal: "at 4: 1x, at 6: 2x"."""
+    goes, out = dict(F.way_of(name)), []
+    for at in goes:
+        k, x = 0, at
+        while x != goal:
+            k, x = k + 1, goes[x]
+        if k and N[at] not in skip:
+            out.append((k, N[at]))
+    return ", ".join(f"at <b>{n}</b> {k}×" for k, n in sorted(out))
 
 
-def table(rows):
-    return f'<table><tr><th>at</th><th>circle</th><th>then at</th></tr>{rows}</table>'
-
-
-def four(step):
-    want, circles, second, _, _ = F.IN_THE_WAY[step]
-    return f"<p>At <b>{N[want[second]]}</b>: " + ", ".join(named(c).lower() for c in circles) + f". Then it is at {N[M.YGR if step == '2' else M.YBO]}.</p>"
-
-
-def last_step():
-    return " ".join(f"At <b>{N[want[M.YGR]]}</b>: {named(circle).lower()}." for _, want, circle, _, _ in F.CASES["4"])
-
-
-def circle_card(c, bw):
-    a, b, d = (N[p] for p in F.ROUND[c])
-    img = f'<img src="img/{"bw-" if bw else ""}round-{c}.svg?v={V}" alt="The {c} circle sends the pair at {a} to {b}, that one to {d}, that one to {a}">'
+def round_card(name, title, bw, more=""):
+    ring = [N[a] for a, _ in F.way_of(name)]
     return f'''<section class="cheat-card">
-      <h2>{NAME[c]} circle: {a} → {b} → {d} →</h2>
-      <p>{code(C[c])}</p>
-      {img}
-      <p>Backwards:<br>{code(C[c + " back"])}</p>
+      <h2>{title}: {" → ".join(map(str, ring + ring[:1]))}</h2>
+      <p>{code(L[name])}</p>
+      <img src="img/{"bw-" if bw else ""}{name}.svg?v={V}" alt="{title}: each pair goes on by one place, {", ".join(map(str, ring))}">{more}
     </section>'''
 
 
@@ -64,30 +47,28 @@ def advanced():
         for at in sorted(every, key=N.get):
             home = {b: b for b in list(M.JAAP)[:list(M.JAAP).index(p)]}
             to = F.where(M.run(every[at], F.lying({**home, p: at})), p)
-            lis += f"<li><b>{N[at]}</b> {code(every[at])}{'' if to == p else f' <span>then at {N[to]}</span>'}</li>"
+            lis += f"<li><b>{N[at]}</b> {code(M.to_hand(every[at]))}{'' if to == p else f' <span>then at {N[to]}</span>'}</li>"
         out.append(f"<div><p><strong>{word}: {short(p)} to {N[p]}.</strong> It lies at:</p><ul>{lis}</ul></div>")
     return "\n        ".join(out)
 
 
 def sheet(bw):
     pic = lambda n: f'img/{"bw-" if bw else ""}{n}.svg?v={V}'
-    colour = lambda f: M.COLOUR[f]
-    order = ", ".join(colour(f) for f in M.FIRST)
     places = ", ".join(f"<b>{k}</b> {short(p)}" for p, k in N.items())
     legend = ("W white, Y yellow, B blue, G green, R red, O orange. <strong>Grey</strong> = doesn't matter now. "
               "<strong>Arrow</strong> = where a pair goes." if bw else "<strong>Grey</strong> = doesn't matter now. <strong>Purple arrow</strong> = where a pair goes. <strong>WGR</strong> = the white-green-red pair.")
-    name = "Bandaged 3x3 with 2x1 tiles cheat sheet"
+    name = "Bicube cheat sheet"
     file = "cheat-sheet-bw.html" if bw else "cheat-sheet.html"
     other = '<a class="print-btn" href="cheat-sheet.html">In colour</a>' if bw else '<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>'
-    a2, g2, a3, g3 = M.WGR, M.WGO, M.YGO, M.YBR
+    a, b, c, d = M.LAYER_ORDER
     return f"""<!doctype html>
 <!-- Written by tools/bandaged-3x3-tiles/sheet.py: change the text there. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bandaged 3x3 with 2x1 Tiles Cheat Sheet{" (black and white)" if bw else ""}</title>
-<meta name="description" content="The bandaged 3x3 with long 2x1 tiles (Bicube) on one {"page for a black-and-white printer, with letters for the colours" if bw else "printable page"}: the rule for the shape, the three circles, and the 19 sequences of the advanced way.">
+<title>Bicube (Meffert's Bandaged Cube) Cheat Sheet{" (black and white)" if bw else ""}</title>
+<meta name="description" content="The Bicube, Meffert's bandaged 3x3 with long 2x1 tiles, on one {"page for a black-and-white printer, with letters for the colours" if bw else "printable page"}: the shape, the two layers, and the 19 sequences of the advanced way.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/{file}">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -113,73 +94,60 @@ def sheet(bw):
 </head>
 <body class="cheat phone-fit">
 <main>
-  <div class="crumb"><a href="./">← Bandaged 3x3 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button>{other}</div>
+  <div class="crumb"><a href="./">← Bicube guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button>{other}</div>
   <div class="title"><img class="logo" src="../assets/logo/logo-round-{"gray-" if bw else ""}96.png" width="30" height="30" alt=""><h1>{name}{" <small>(black and white)</small>" if bw else ""}</h1></div>
-  <p class="lead2">{legend} Beside the cube: the back, seen through it.</p>
+  <p class="lead2">{legend} Beside the cube: the hidden sides, seen through it.</p>
 
   <div class="cheat-grid">
     <section class="cheat-card strip">
-      <h2>Hold it and the turns</h2>
-      <p><strong>White on top, blue in front, orange on the right,</strong> all the time. {code("U F R B")}: top, front, right, back, clockwise as you look at that side. {code("'")} the other way, {code("2")} twice. Red and yellow never turn.</p>
+      <h2>The turns</h2>
+      <p>{code("U F R L B")}: top, front, right, left, back, a quarter turn clockwise as you look at that side. {code("'")} the other way, {code("2")} a half turn. Red and yellow never turn.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 1: the shape</h2>
-      <p><strong>Goal:</strong> the tile pattern of the solved cube, colours mixed. The white and the green arm point at red, blue at yellow, orange at green.</p>
+      <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only the sides at the single corner can turn.</p>
       <img src="{pic("goal-1")}" alt="The goal of step 1: the pattern of the solved cube, the pairs grey">
       <ol>
-        <li>Push the sides at the single corner. Which side moves?</li>
-        <li>Turn it a quarter: blue, green, white clockwise, orange anticlockwise.</li>
-        <li>Push the other sides there. Nothing moves: 2 again, the same side. A side moves: 2 with the new side.</li>
+        <li>Middle white tile to the left.</li>
+        <li>Middle blue tile down. Turn only orange, green, blue.</li>
+        <li>Middle orange tile to the back. Turn only green, orange.</li>
       </ol>
-      <p>Stop when it is ready. Two sides move: {order}.</p>
+      <p>A side never turns, or the shape is not ready? The guide has a picture with moves for each case.</p>
     </section>
 
     <section class="cheat-card">
       <h2>The seven places</h2>
-      <img src="{pic("places")}" alt="The seven places of the pairs, numbered; 7 is on the back">
+      <p><strong>Now hold: orange on top, white in front, blue on the right,</strong> until the end.</p>
+      <img src="{pic("places")}" alt="The seven places of the pairs, numbered; 1 is at the back on the left">
       <p>Home of: {places}.</p>
     </section>
 
-    {circle_card("white-green", bw)}
-
-    {circle_card("yellow", bw)}
-
-    {circle_card("last", bw)}
+    {round_card("loop", "The loop", bw)}
 
     <section class="cheat-card">
-      <h2>Step 2: {short(a2)} and {short(g2)}</h2>
-      <p><strong>{short(a2)} to 2.</strong> It lies:</p>
-      {table(ways("2a", a2, M.WGO))}
-      <p><strong>Then {short(g2)} to 7.</strong> It lies:</p>
-      {table(ways("2b", g2, M.YGR))}
-      {four("2")}
-      <p><strong>Then the white-green circle:</strong> both home.</p>
+      <h2>Step 2: the bottom layer</h2>
+      <p><strong>{short(a)} to 1.</strong> Loop until it is at <b>5</b>: {times("loop", M.WGO)}. Then {code(L["back"])}. At <b>2</b>: these moves first, then it is at 7.</p>
+      <p><strong>{short(b)} to 2.</strong> Loop until it is at <b>4</b>: {times("loop", M.WGR)}. Then {code(L["front"])}.</p>
+      <p><strong>{short(c)} to 3.</strong> Loop until it is at <b>3</b>: {times("loop", M.YBR)}.</p>
+      <p><strong>{short(d)} to 4.</strong> Top circle until it is at <b>6</b>: {times("top", M.YGO)}. Then {code(L["swap"])}.</p>
     </section>
 
-    <section class="cheat-card">
-      <h2>Step 3: {short(a3)} and {short(g3)}</h2>
-      <p><strong>{short(a3)} to 4.</strong> It lies:</p>
-      {table(ways("3a", a3, M.YBR))}
-      <p><strong>Then {short(g3)} to 5.</strong> It lies:</p>
-      {table(ways("3b", g3, M.YBO))}
-      {four("3")}
-      <p><strong>Then the yellow circle:</strong> both home.</p>
-    </section>
+    {round_card("top", "The top circle", bw)}
 
     <section class="cheat-card">
-      <h2>Step 4: the last three</h2>
-      <p>{short(M.YGR)} at <b>7</b>: solved. {last_step()}</p>
+      <h2>Step 3: the top layer</h2>
+      <p>{short(M.WGO)} at <b>5</b>: solved. Else the top circle: {times("top", M.WGO)}.</p>
     </section>
   </div>
 
   <section class="cheat-card adv">
-    <h2>The advanced way, in place of steps 2 to 4 (by Jaap Scherphuis, jaapsch.net)</h2>
+    <h2>The advanced way, in place of steps 2 and 3 (by Jaap Scherphuis, jaapsch.net)</h2>
     <div class="all">
         {advanced()}
     </div>
   </section>
-  <p class="contact">Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+  <p class="contact">Steps 2 and 3 are from multiwingspan.co.uk, Bandaged Cube. Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
 </main>
 <script src="../assets/zoom.js" defer></script>
 </body>
