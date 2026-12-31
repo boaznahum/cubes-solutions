@@ -1,4 +1,6 @@
-# Polaris Cube: handoff to a new session
+# Polaris Cube: handoff to a new session (history)
+
+**History, from 6 December 2026.** Don't start here: the guide was made new since then. Start with [`README.md`](README.md), "Since 30 December 2026".
 
 Written 2026-12-06 at Boaz's request. He opened the old session in the wrong project and wants to continue in a new one.
 

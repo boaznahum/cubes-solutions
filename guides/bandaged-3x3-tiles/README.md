@@ -9,6 +9,8 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 | File | What |
 |---|---|
+| `index.html` | the page. **Written by `tools/bandaged-3x3-tiles/page.py`: change the text there**, never here |
+| `figures.py` | draws `img/*.svg` from the model (about 15 s); `NAME.svg` for a phone, `NAME-wide.svg` for a computer |
 | `model.py` | blocks, blocked turns, names, count, the table `CHECKS`; `python3 model.py` must pass |
 | `words.json` | the names of pieces, moves and steps, English and Hebrew; guide, app and videos read it |
 | `cube.json` | the solved cube for the app: colour of each square, the two squares of each long tile; written by `python3 model.py --write` |
@@ -16,9 +18,17 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 
 `tools/bandaged-3x3-tiles/model_check.py` compares `model.py` with the QA's own `explore.py`, turn by turn.
 
+**After a change:** `figures.py`, then `tools/bandaged-3x3-tiles/page.py`, then `page_test.py` there: it solves all 440 shapes and all 2,520 exchanges with nothing but what `index.html` says, also the advanced way. A changed picture: raise `V` in `page.py`. To look: `page_shots.cjs`, `shots.cjs`.
+
+**The page leads by places, not by whole cases:** each case is one circle, then the reader looks again where the pair is. That is the same as `TO_WAIT` and `TO_GATE`, cut in single circles, so the 18 cases are 16 single circles and two rows of four.
+
+**The advanced way** (Boaz, 31 December: both on the page) is solution 1 of [Jaap Scherphuis](https://www.jaapsch.net/puzzles/bandage.htm), phases 2 to 6, in our letters: his U F R L are our R U F B. `JAAP` in `model.py`: 19 sequences, 38.8 turns on average, 59 at most. Not on the page, because not checked: his own way to the shape (phase 1) and his solution 2; the page links to them.
+
+**Assumed on the page:** the Bicube has its blocks where Boaz's cube has them (the counts and Jaap's sequences fit; no Bicube was compared). Not tried on the real cube.
+
 ## The story (#243, 31 December 2026; our own method, found with the model)
 
-A place has the name of the pair that belongs there. "The six" = `R B U R' F' U'`, backwards `U F R U' B' R'`: **the only sequence to remember.**
+A place has the name of the pair that belongs there. "The six" = `R B U R' F' U'`, backwards `U F R U' B' R'`: nearly everything in steps 2 to 4 is made of it. To remember besides: the arm lists of step 1, and the ending `F R2 B' R2`.
 
 **Step 1: the shape.** From a scrambled cube to one on which every tile lies as when solved; the colours of the pairs don't matter. No sequence, one rule:
 
