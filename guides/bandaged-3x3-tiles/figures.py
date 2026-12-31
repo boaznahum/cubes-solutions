@@ -238,7 +238,9 @@ def strip(name, label, panels, cols=2, go=None, big=38):
         return
     rs = [reach(p.shadows) for p in panels]
     words = 26 * any(p.title for p in panels) + 19 * any(p.sub for p in panels)
+    down_only = bool(go) and len(panels) > 2            # a row of cubes with the moves between them: always from top to bottom
     for wide in (False, True)[:1 if BW else 2]:
+        file, wide = name + ("-wide" if wide else ""), wide and not down_only
         n = min(cols, len(panels)) if wide else 1
         rows = [range(k, min(k + n, len(panels))) for k in range(0, len(panels), n)]
         broad = max(r[0] + r[1] for r in rs)            # the widest panel sets the size of all cubes
@@ -276,7 +278,7 @@ def strip(name, label, panels, cols=2, go=None, big=38):
                             sh.text(82, cy + 33 + 23 * (i - (len(ls) - 1) / 2), l, 18, True, "ink mono", "start")
             h = y + head + up + down + 12
             y = h + (0 if wide else gap)
-        sh.save(name + ("-wide" if wide else "") + ".svg", w, h, label)
+        sh.save(file + ".svg", w, h, label)
 
 
 # ---- the cubes that are drawn ------------------------------------------------------------------------------------------
@@ -325,9 +327,10 @@ def case(name, want, seq, pairs, colour=(), titles=("Before", "After"), ways=Non
     say = ", ".join(f"the {p} corner goes from {AT[a]} to {AT[b]}" for p, (a, b) in zip(pairs, goes))
     k = dict(show=show, shadows=shadows, hold="orange")
     ways = ways or goes
+    subs = [AT[x] for x in goes[0]] if len(pairs) == 1 else []
     strip(name, f"Before and after {seq.replace(chr(39), '&#39;')}: {say}",
-          [P(st0, titles[0], pink=pairs, cyan=[b for _, b in goes], ways=ways, **k),
-           P(st1, titles[1], pink=pairs, **k)], go=seq)
+          [P(st0, titles[0], *subs[:1], pink=pairs, cyan=[b for _, b in goes], ways=ways, **k),
+           P(st1, titles[1], *subs[1:], pink=pairs, **k)], go=seq)
 
 
 def series(name, st, seq, pink=(), show=None, cols=3, first=1, last=True, what=""):
@@ -469,6 +472,20 @@ def fig_rounds():
         strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=EVERY if nm == "loop" and not BW else (), hold="orange")], 1)
 
 
+def fig_again(name, nm, pair, goal, home=()):
+    """The loop or the top circle again and again, one cube for each place of the corner, until it lies at the goal. The reader starts at his cube
+    (Boaz, 31 December: "Why you need example here? ... Before after what? What is the purpose of this step?")."""
+    goes = dict(way_of(nm))
+    at = [goes[goal]]
+    while at[-1] != goal:
+        at.append(goes[at[-1]])
+    k = dict(show=FRAME + [pair, *home], pink=[pair], shadows=LEFT_BACK, hold="orange")
+    cubes = [lying({**{b: b for b in home}, pair: x}) for x in at]
+    strip(name, f"{'The loop' if nm == 'loop' else 'The top circle'} again and again: the {pair} corner is " + ", then ".join(AT[x] for x in at),
+          [P(st, AT[x].capitalize(), "do the " + ("loop" if nm == "loop" else "top circle"), cyan=[y], ways=[(x, y)], **k) for st, x, y in zip(cubes, at, at[1:])]
+          + [P(cubes[-1], AT[goal].capitalize(), "here you stop", **k)], go=M.LAYER[nm])
+
+
 def fig_turn_the_cube(pair):
     """The corner lies where the loop doesn't come: the whole cube back to white on top, the loop twice, orange on top again."""
     st = [lying({pair: WBR})]
@@ -480,7 +497,7 @@ def fig_turn_the_cube(pair):
     strip("p1-turn", f"The same cube twice: orange on top, the {pair} corner {AT[at[0]]}; then the whole cube turned to white on top, the same corner {AT_WHITE[at[0]]}", [P(st[0], "Now", **now, **k), P(st[0], "Turn the cube", **white, **k)], 2)
     for i in (1, 2):
         strip(f"p1-turned-{i}", f"Before and after {M.LAYER['loop'].replace(chr(39), '&#39;')}: held with white on top, the {pair} corner goes from {AT_WHITE[at[i - 1]]} to {AT_WHITE[at[i]]}",
-              [P(st[i - 1], "Before", cyan=[at[i]], ways=[(at[i - 1], at[i])], **white, **k), P(st[i], "After", **white, **k)], go=M.LAYER["loop"])
+              [P(st[i - 1], "Before the loop", cyan=[at[i]], ways=[(at[i - 1], at[i])], **white, **k), P(st[i], "After the loop", **white, **k)], go=M.LAYER["loop"])
     strip("p1-turn-back", f"The same cube twice: white on top, the {pair} corner {AT_WHITE[at[2]]}; then the whole cube turned to orange on top, the same corner {AT[at[2]]}", [P(st[2], "Now", **white, **k), P(st[2], "Turn it back", **now, **k)], 2)
 
 
@@ -494,14 +511,13 @@ def fig_layer():
         strip(f"p{k}-goal", f"The {pair} corner is home, {AT[pair]}" + (", with those before it" if k > 1 else ""),
               [P(M.SOLVED, show=FRAME + home, pink=[pair], shadows=EVERY, hold="orange")], 1)
     L = M.LAYER
-    case("p1-loop", {a: YGO}, L["loop"], [a])
-    case("p1-loop-2", {a: WGR}, L["loop"], [a])
+    fig_again("p1-again", "loop", a, WGO)
     case("p1-home", {a: WGO}, L["back"], [a])
     fig_turn_the_cube(a)
-    case("p2-loop", {a: a, b: YGO}, L["loop"], [b], [a])
+    fig_again("p2-again", "loop", b, WGR, [a])
     case("p2-home", {a: a, b: WGR}, L["front"], [b], [a])
-    case("p3-loop", {a: a, b: b, c: WGO}, L["loop"], [c], [a, b])
-    case("p4-top", {a: a, b: b, c: c, d: YBO}, L["top"], [d], [a, b, c])
+    fig_again("p3-again", "loop", c, c, [a, b])
+    fig_again("p4-again", "top", d, YGO, [a, b, c])
     case("p4-home", {a: a, b: b, c: c, d: YGO}, L["swap"], [d], [a, b, c])
     red = {x: x for x in M.LAYER_ORDER}
     case("top-1", {**red, WGO: YGO}, L["top"], [WGO, YBO, YGO], M.LAYER_ORDER)

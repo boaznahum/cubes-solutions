@@ -73,8 +73,10 @@ for inside in re.findall(r'<figure data-white="\d">(.*?)</figure>', HTML, re.S):
     TURNED.append((moves(inside)[0], AT_WHITE(way[1]), AT_WHITE(way[2])))
     pictured(inside, moves(inside)[0], way[1], way[2])
 assert len(TURNED) == 2
-TIMES = {"Nothing. Skip the loop.": 0, "Nothing. Skip the top circle.": 0, "once": 1, "twice": 2, "3 times": 3, "4 times": 4}
-TABLE = {part: {AT(n): TIMES[do.split(", ")[-1]] for n, do in re.findall(r"<strong>([\w ]+)</strong></td><td>([^<]*)</td>", rows)} for part, rows in re.findall(r'<table class="tight" data-part="([\d.]+)">(.*?)</table>', HTML, re.S)}
+TABLE = {}                                              # the cubes one under the other: from the cube where the corner lies down to the last one
+for part, alt in re.findall(r'<figure data-seq="([\d.]+) loop">.*?alt="[^"]* again and again: the [\w-]+ corner is ([^"]*)"', HTML):
+    at = [AT(x) for x in alt.split(", then ")]
+    TABLE[part] = {x: len(at) - 1 - k for k, x in enumerate(at)}
 PARTS_2 = re.findall(r'<h3 id="part-\d">Step (2\.\d): the ([\w-]+) corner</h3>', HTML)
 assert len(PARTS_2) == 4 and sorted(TABLE) == [k for k, _ in PARTS_2]
 assert all(f"centre meet: <strong>{LIES[p]}</strong>" in HTML for _, p in PARTS_2)
