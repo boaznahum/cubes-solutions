@@ -32,8 +32,8 @@ hasnt "who is right isn't in it" "3x3-app claude" "$out"
 wake manager done > /dev/null
 is "told once, then nothing waits" "nothing waits" "$(wake manager take)"
 
-has "the first message rings" "$RING" "$(echo "the menu is done" | wake app add 3x3-app)"
-out=$(echo "the page too" | wake app add 3x3-app); hasnt "the second one doesn't" "RING manager NOW" "$out"; has "and says so" "don't ring" "$out"
+out=$(echo "the menu is done" | wake app add 3x3-app); hasnt "an ordinary message doesn't ring" "RING manager NOW" "$out"; has "and says so" "don't ring" "$out"
+echo "the page too" | wake app add 3x3-app > /dev/null
 has "Boaz's words always ring" "$RING" "$(printf '"good, now the 2x2"\nThe 2x2 is yours to start.\n' | wake app add 3x3-app --boaz)"
 has "--now always rings" "$RING" "$(echo ready | wake app add 3x3-app --now)"
 
@@ -41,18 +41,11 @@ out=$(wake manager take)
 has "marked as from Boaz, with the session" "from 3x3-app, Boaz, now" "$out"
 has "his words are there" '"good, now the 2x2"' "$out"
 has "the first one is there" "the menu is done" "$out"; has "and the one without a ring" "the page too" "$out"
-has "in the middle of a round the first new one rings" "$RING" "$(echo "one more" | wake app add 3x3-app)"
+echo "one more" | wake app add 3x3-app > /dev/null
 wake manager done > /dev/null; has "it survives the end of the round" "one more" "$(wake manager take)"
 wake manager done > /dev/null; is "after the round nothing waits" "nothing waits" "$(wake manager take)"
 
 out=$(echo "a call is still needed" | wake manager add call); hasnt "the manager's own note rings nobody" "RING" "$out"
-has "and doesn't keep the next one from ringing" "$RING" "$(echo "news" | wake app add 3x3-app)"
-
-# a ring that was lost: the message has waited for 40 minutes
-git fetch -q origin claude/step2-video-inbox; git reset -q --hard FETCH_HEAD
-printf 'last: 1\n## new %s UTC, from 3x3-app\n    old\n' "$(date -u -d '-40 minutes' '+%Y-%m-%d %H:%M')" > manager/raw.md; git commit -qam old; git push -q origin HEAD:claude/step2-video-inbox
-has "after a lost ring the next writer rings again" "$RING" "$(echo "news" | wake app add 3x3-app)"
-
 out=$(wake manager wait); is "there is no waiting any more" 2 $?; has "it says why" "no timer" "$out"
 echo "x" | wake app add 3x3-app --baoz > /dev/null 2>&1; is "a misspelled option is refused, not sent as ordinary" 2 $?
 
