@@ -625,7 +625,7 @@ def step3_pictures():
     # the leaf waits at Back: round Front, until it is at Right
     other = whole(ready, next(r for r in ROTATIONS if r(front) == front and r(right) == corner("ULB")))
     cells = []
-    for s, marks, title in ((other, STEP3[1:2], "the leaf is at Back"), (ready, STEP3[:2], "now it is at Right")):
+    for s, marks, title in ((other, STEP3[1:2], "leaf at Back"), (ready, STEP3[:2], "leaf at Right")):
         at = [way for way in (("leaf", c, f) for c in ("ULB", "URF") for f in c) if s[("leaf", corner(way[1]), AXIS[way[2]])] == leaf]
         cells.append((title, now(s, None, (), marks=marks, only=DONE + tuple(at), outline=at, strong=True, view=MOVE_VIEW3)))
     names, ims = zip(*cells)
