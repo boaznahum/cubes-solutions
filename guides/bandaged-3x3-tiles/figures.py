@@ -405,11 +405,6 @@ def fig_goals():
     mixed = M.run(START, lying({WGR: YBO, WGO: YBR, YGO: WBR}))
     extra = [(n, ps) for _, n, ps, b in M_tiles(mixed) if n in VIEW and len(ps) == 1 and b != "single"]
     orange = [(n, ps) for _, n, ps, b in M_tiles(mixed) if b == M.ARMS["R"] and n in VIEW and len(ps) == 2]
-    strip("same-shape", "Three cubes with all six sides. The solved one; one with the same pattern of long and small tiles but other colours, ready with step 1; one with another pattern, not ready: two small tiles too many (1, 2) and the orange arm points up (3)",
-          [P(M.SOLVED, "Solved", "pattern and colours right", shadows=EVERY),
-           P(lying({WGR: YBO, WGO: YBR, YGO: WBR}), "Step 1 is ready", "same pattern, colours mixed", shadows=EVERY),
-           P(mixed, "Not ready", "1, 2, 3 are wrong", shadows=EVERY, marks=extra + orange,
-             numbers=[(middle(n, ps), str(k)) for k, (n, ps) in enumerate(extra + orange, 1)])], 2)
     way = {f: (tuple(1.5 * k for k in M.NORMAL[f])) for f in "UFR"}
     points = lambda st: [(add(way[f], M.NORMAL[M.points_at(st, f)], -.3), add(way[f], M.NORMAL[M.points_at(st, f)], 1.2)) for f in "UFR"]
     strip("ready", "Left a cube that is ready: the only small tiles on top, front and right are the single corner; the white arm points left, blue down, orange to the back. Right one that is not: two more small tiles, and the orange arm points up",

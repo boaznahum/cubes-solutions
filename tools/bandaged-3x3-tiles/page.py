@@ -270,21 +270,23 @@ def page():
 
   <h2 id="shape">{STEP[0]}</h2>
   <p><strong>Starts from:</strong> any mixed cube.</p>
-  <p><strong>Goal:</strong> the pattern is right. The colours can still be mixed.</p>
-  <p><strong>The pattern</strong> is the picture that the black lines make: where a long tile lies (the coloured plate over two squares), and where a small one (one square). Don't look at the colours.</p>
-  {fig("same-shape", "Solved, ready with step 1, and not ready. The second has the same black lines as the first; only colours differ, and they are for steps 2 to 4.")}
+  <p><strong>Goal:</strong> the pattern is right. The colours of the pairs can still be mixed.</p>
+  <p><strong>The pattern</strong> is the picture that the black lines make: where a long tile lies (the coloured plate over two squares), and where a small one (one square).</p>
   {BACK}
+
   <h3 id="ready">Ready: how do you know?</h3>
-  <p>Look only at the three sides that you see, top, front and right:</p>
+  <p>Hold the cube right: white centre on top, blue in front, orange on the right. Look only at the three sides that you see.</p>
+  <p><strong>These colours matter:</strong></p>
   <ol>
-    <li><strong>Small tiles:</strong> there are only three, and they are the single corner, in the middle where the three sides meet. All other tiles are long.</li>
-    <li><strong>Arms:</strong> the long tile in the middle of each side points the right way: <strong>white to the left, blue down, orange to the back.</strong></li>
+    <li><strong>The three arms.</strong> The arm is the long tile in the middle of a side, and it has the colour of that side. It must point the right way: <strong>white to the left, blue down, orange to the back.</strong></li>
+    <li><strong>The single corner,</strong> white, blue and orange. It lies in the middle, where the three sides meet. Its three tiles are the only small ones that you see.</li>
   </ol>
+  <p><strong>These colours don't matter:</strong> all the other tiles that you see. They only have to be long. They are grey in the picture.</p>
   {fig("ready", "<strong>Ready:</strong> only three small tiles, all at the single corner (outlined), and the arrows go left on white, down on blue, to the back on orange. <strong>Not ready:</strong> 1 and 2 are small tiles too many, 3 points up in place of to the back.")}
   {BACK}
-  <p>Both true? Then the hidden sides are right too, and step 1 is ready.</p>
-    <p><strong>Matters:</strong> how the blocks lie, above all the four arms and the single corner.<br><strong>Doesn't matter:</strong> which pair is where. They are grey in this step.</p>
-  {fig("goal-1", "The goal of step 1. In colour: the arms, the fixed block and the single corner. Grey: the pairs; any pair may be in any of these places.")}
+  <p><strong>And left, back and bottom?</strong> You don't have to look at them. It is a rule of this cube: when the three sides in front are right, there is only one way in which the other blocks can lie behind them, and that is the right one. The green arm then points at red by itself.</p>
+  <p><strong>Matters:</strong> the arms, the single corner, and that all other tiles in front are long.<br><strong>Doesn't matter:</strong> which pair is where.</p>
+  {fig("goal-1", "The goal of step 1, with the hidden sides. In colour: the arms, the fixed block and the single corner. Grey: the pairs; any pair may be in any of these places.")}
   {BACK}
 
   <h3 id="shape-rule">What to do</h3>
