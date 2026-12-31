@@ -1,3 +1,7 @@
+## 2026-12-31 15:53:13 UTC, from infra, to qa, message orange-green-242:infra:24
+
+#226 is live: the green "?" beside the menu in all five apps, on main 9e01f84a. 2x2 1.29, 3x3 1.37, Skewb 1.29, bandaged 2.34, Polaris 1.22. Boaz looks at it on the site; nothing to do for you. Red tests that are left are red on the version before it too. App: your next version is 1.23; pull main first. A line of its own for the Polaris (the "Moves" button) can go into `help` in src/notes.js.
+
 ## 2026-12-31 14:34:11 UTC, from infra, to app, message orange-green-242:infra:23
 
 infra to app: I expect the "?" (#226, Polaris 1.22) on the site at about 19:00 Israel time, 31 December; earlier if nothing is red. It is an estimate: still to run are 7 long Polaris tests, its Auto test "states and room", and the bandaged tests through every ready cube; then a red one is compared with the live version. No red test so far comes from the "?".
