@@ -31,7 +31,7 @@ def main():
         "red, <b>O</b> orange. <strong>Dashed arrow</strong> = where a piece goes. <strong>Thick outline</strong> = the piece that moves.")
     rep("logo-round-96.png", "logo-round-gray-96.png")
     c, n = re.subn(r'src="img/', 'src="img/bw/', c)
-    assert n == 6, n
+    assert n == 5, n
     with open(os.path.join(HERE, "cheat-sheet-bw.html"), "w") as f:
         f.write(c)
     print("wrote cheat-sheet-bw.html")

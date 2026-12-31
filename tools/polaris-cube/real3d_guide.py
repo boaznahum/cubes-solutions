@@ -9,6 +9,7 @@ them. Grey surfaces, the pale half and the orange outline are made as render.py 
     python3 -B tools/polaris-cube/real3d_guide.py --out DIR [name.webp ...]    # into DIR, only these pictures
     python3 -B tools/polaris-cube/real3d_guide.py --count [name.webp ...]      # how many single drawings; draws nothing
     python3 -B tools/polaris-cube/real3d_guide.py --bw            # the black-and-white sheet's, into img/bw/: seconds each
+    --draft: half as large, to look at the layout; give it its own --store and --out.
     --samples N (32); --store DIR: finished single drawings, nothing in it is drawn twice; --share 1/2: draws only half
     of them into the store, to run two programs together, then once without it.
 """
@@ -36,8 +37,9 @@ def option(name, default=None):
 
 OUT, SAMPLES, SHARE = option("--out"), int(option("--samples", 32)), option("--share")
 STORE = option("--store", os.path.join(tempfile.gettempdir(), "polaris-real"))
+DRAFT = "--draft" in ARGS
 COUNT, BW, GPU = "--count" in ARGS, "--bw" in ARGS, "--gpu" in ARGS
-NAMES = [a for a in ARGS if a not in ("--count", "--bw", "--gpu")]
+NAMES = [a for a in ARGS if a not in ("--count", "--bw", "--gpu", "--draft")]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import real3d as R  # noqa: E402  (it puts guides/polaris-cube on the path)
@@ -49,7 +51,7 @@ from model import AXIS, corner  # noqa: E402
 LOOK = hashlib.sha1(open(R.__file__, "rb").read()).hexdigest()[:8]          # a change of real3d.py: everything anew
 ARROWS = A.VERSION                                        # of arrows3d.py: only what has such an arrow
 BODY, EDGE = 253, 254                                        # an arrow in the picture of numbers
-SS = 2                                                      # drawn at twice the size, as render.py does
+SS = 1 if DRAFT else 2                                                      # drawn at twice the size, as render.py does
 PINK, WHITE = G.MARK, (255, 255, 255)
 PIECES = list(R.OUTLINES)
 SIDES = [(q, i) for q in PIECES for i in range(len(R.OUTLINES[q]))]      # one coloured side of a piece; its number + 1
@@ -57,15 +59,16 @@ PICTURES = {"turn.webp": "turn_and_twist", "twist.webp": "turn_and_twist",
             "s1-order.webp": "step1_order", "s1-ready.webp": "step1_ready",
             **{f"s1-{n}.webp": "step1_simple" for n in ("simple", "eight", "next", "map-3", "map-4")},
             **{f"s1-ex-{n}.webp": "step1_example_pictures" for n in range(1, 8)}, **{f"s1-hid-{n}.webp": "step1_example_pictures" for n in range(1, 6)},
-            **{f"s2-{n}.webp": "step2_pictures" for n in ("goal", "cycle", "run-1", "run-2", "demo", "check", "white-1", "white-2", *(f"st-{i}" for i in range(1, 10)))},
+            **{f"s2-{n}.webp": "step2_pictures" for n in ("goal", "demo", "check", "white-1", "white-2", *(f"st-{i}" for i in range(1, 10)))},
             **{f"s1-{n}.webp": "step1_case_pictures" for n in ("already", "down", "twisted")},
-            **{f"s3-{n}.webp": "step3_more" for n in ("ready", "elevator-2", "short-2", "hold", "far", "ring")}, "s3-round-2.webp": "step3_round",
+            **{f"s3-{n}.webp": "step3_pictures" for n in ("front", "ready", "elevator", "swap", "last", "ring")}, "s3-round-2.webp": "step3_round",
+            **{f"s2-{n}.webp": "step2_moves" for n in ("cycle", "run-1", "run-2")},
             "s4-close.webp": "the_end", "s4-wrong.webp": "the_end",
-            "s3-corners.webp": "step3_corners", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures",
+            "s3-corners.webp": "step3_corners",
             "s3-round.webp": "step3_round", "s3-goal.webp": "step3_goal",
-            "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-ways.webp": "notation_ways",
-            **{f"m-{n}.webp": "move_pictures" for n in G.MOVES.values()}, "n-L-l.webp": "move_pictures", "n-read.webp": "notation_read",
-            **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "short", "round")}}
+            "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-gaps.webp": "notation_hold", "n-ways.webp": "notation_ways",
+            **{f"m-{n}.webp": "move_pictures" for n in G.MOVES.values()}, "n-R-r.webp": "move_pictures", "n-read.webp": "notation_read",
+            **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "round")}}
 BW_PICTURES = {n: PICTURES[n] for n in PICTURES if n.startswith("sheet-")} | {"s1-order.webp": "step1_order"}
 BLACK, LIGHT, INSIDE = (22, 22, 20), (222, 220, 214), (170, 168, 162)
 LETTER = {rgb: n for rgb, n in zip((R.COLOUR[f] for f in "UDFBRL"), "ORYWGB")}
@@ -333,7 +336,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
         mask = np.zeros(ident.shape, bool)
         for key in G.ring_keys(names):                       # the star, or the biggest visible part of the leaf's bigger side
             sides = [i + 1 for i, (q, _) in enumerate(SIDES) if q == key]
-            seen_part = biggest_part(np.isin(ident, sides) if key[0] == "star" else ident == max(sides, key=lambda i: int((ident == i).sum())))
+            seen_part = biggest_part(np.isin(ident, sides) if key[0] == "star" else ident == max(sides, key=lambda i: size_of(ident, i)))
             if key[0] == "leaf" or seen_part.sum() > 0.004 * S * S:       # not the slivers of a star on a hidden side, seen through a gap
                 mask |= seen_part
         if mask.any():
@@ -387,7 +390,7 @@ def draw(state=None, out=None, front="F", top="U", yaw=None, pitch=None, at=None
             x, y = project(place[q] @ np.mean(pts, axis=0))
             draw.spots[("corner", q[1], AXIS[letter])] = (x / SS, y / SS)
         elif q[0] == "leaf":                                 # the middle of a leaf's bigger side
-            count = int((ident == n + 1).sum())
+            count = size_of(ident, n + 1)
             if count > draw.spots.get(q, (0, 0, -1))[2]:
                 x, y = project(place[q] @ np.mean(R.OUTLINES[q][i][1], axis=0))
                 draw.spots[q] = (x / SS, y / SS, count)
@@ -409,6 +412,13 @@ def letters_for_swatches(im, colours, y, r=26, gap=34):
     font = ImageFont.truetype(G.FONT, 52)
     ImageDraw.Draw(im).text((im.width / 2, y), " + ".join(LETTER[tuple(c)] for c in colours), fill=BLACK + (255,), font=font, anchor="mm")
     return im
+
+
+def size_of(ident, n):
+    """How much of side n is seen. A leaf's two sides are often as large as each other: then the one of its own star's face counts more, so that the
+    leaves round a corner that is looked at straight are all marked on the same side."""
+    q, i = SIDES[n - 1]
+    return int((ident == n).sum()) * (1.1 if q[0] == "leaf" and AXIS[R.OUTLINES[q][i][0]] == q[2] else 1)
 
 
 def main():

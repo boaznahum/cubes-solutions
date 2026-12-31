@@ -25,7 +25,7 @@ UNDER = {"ULF": "Left", "URB": "Back", "DRF": "Down", "DLB": "hidden"}
 PAGE = {
     "1 in place": ("Step 1: all corners are in place already", "corners-already", ["s1-already"]),
     "1 Left": ("Step 1: the next corner is at Left", "corners-example", ["s1-ex-2", "s1-ex-3"]),
-    "1 Back": ("Step 1: the next corner is at Back", "corners-example", ["s1-ex-4", "s1-ex-5"]),
+    "1 Back": ("Step 1: the next corner is at the top back right", "corners-example", ["s1-ex-4", "s1-ex-5"]),
     "1 Down": ("Step 1: the next corner is at Down already", "corners-down", ["s1-down"]),
     "1 hidden": ("Step 1: corner 2 is at the bottom back left", "corners-hidden", [f"s1-hid-{n}" for n in range(1, 6)]),
     "1 twisted": ("Step 1: a corner comes in twisted, its white not at the bottom", "corners-twisted", ["s1-twisted"]),
@@ -39,15 +39,13 @@ PAGE = {
     "2 one of four": ("Step 2: one of the last four is in place, and the star at the back belongs on top", "stars-last", ["s2-st-8", "s2-st-9"]),
     "2 half round": ("Step 2: the same, but the star at the back doesn't belong on top: half way round first", "stars-last", ["s2-st-7"]),
     "3 all right": ("Step 3: a corner has its three leaves already", "leaves", ["s3-goal"]),
-    "3 front gap": ("Step 3: the leaf waits at a diagonal corner, in the front star's gap", "leaves-the-elevator", ["s3-elevator"]),
-    "3 left gap": ("Step 3: the leaf waits at a diagonal corner, in the left star's gap", "leaves-the-elevator", ["s3-elevator-2"]),
-    "3 top gap": ("Step 3: the leaf is in the top star's gap: the source is twisted first", "leaves-ready", ["s3-ready"]),
-    "3 target twist": ("Step 3: the place for the leaf isn't in the right star's gap: the target is twisted first", "leaves-ready", ["s3-ready"]),
-    "3 own front": ("Step 3: the leaf is at its own corner, its place in the front star's gap", "leaves-a-leaf-at-its", ["s3-short"]),
-    "3 own bottom": ("Step 3: the leaf is at its own corner, its place in the bottom star's gap", "leaves-a-leaf-at-its", ["s3-short-2"]),
-    "3 own other hold": ("Step 3: the same, but the corner at the bottom back left is finished: another hold", "leaves-a-leaf-at-its", ["s3-hold"]),
-    "3 last anticlockwise": ("Step 3: a last corner, its leaves must go anticlockwise", "leaves-up-twist-down-twist", ["s3-round"]),
-    "3 last clockwise": ("Step 3: a last corner, its leaves must go clockwise", "leaves-up-twist-down-twist", ["s3-round-2"]),
+    "3 at Right": ("Step 3: the leaf waits at Right", "leaves-the-elevator", ["s3-elevator"]),
+    "3 round Front": ("Step 3: the leaf waits at another diagonal corner: the whole puzzle turns round Front", "leaves-front", ["s3-front"]),
+    "3 source twist": ("Step 3: the leaf isn't in the front star's gap: Right is twisted first", "leaves-ready", ["s3-ready"]),
+    "3 target twist": ("Step 3: the place for the leaf isn't in the left star's gap: Front is twisted first", "leaves-ready", ["s3-ready"]),
+    "3 two swapped": ("Step 3: a corner has its own three leaves, two of them swapped", "leaves-a-leaf-at-its", ["s3-swap"]),
+    "3 last anticlockwise": ("Step 3: the very end, the leaves must go anticlockwise", "leaves-up-twist-down-twist", ["s3-round", "s3-last"]),
+    "3 last clockwise": ("Step 3: the very end, the leaves must go clockwise", "leaves-up-twist-down-twist", ["s3-round-2"]),
     "4 closes right": ("The end: a corner closes with the right colours", "end", ["s4-close"]),
     "4 closes wrong": ("The end: a corner closes with the wrong colours", "end", ["s4-wrong"]),
 }
@@ -114,68 +112,62 @@ def right(s, c):
 
 
 def step3(s, seen):
-    left, right_ = AXIS["L"], AXIS["R"]
-    d, src, b = DRF, corner("ULF"), corner("DLB")
-    n = 0
+    """As the page's list "Solving all the leaves" says it: the four corners of one side first, each at Front; every leaf comes from Right."""
+    src, d, left, front = corner("URF"), corner("DLF"), AXIS["L"], AXIS["F"]
     finished = lambda t, c: all(right(t, c).values())        # noqa: E731
-    while any(not finished(s, c) for c in CORNERS):
-        n += 1
-        assert n < 60
-        c = random.choice([c for c in CORNERS if not finished(s, c)])
-        diagonal = [q for q in CORNERS if dot(q, c) == -1]
-        f = random.choice([f for f, ok in right(s, c).items() if not ok])      # the place, and the leaf that belongs there
-        leaf = "leaf " + s[(c, f)][7:]
-        at = next(q for q in s if q[0] == "leaf" and s[q] == leaf)
-        assert at[1] == c or at[1] in diagonal, "the leaf is at no diagonal corner"
-        if at[1] != c:
-            s = hold(s, {cname_(at[1]): "ULF", cname_(c): "DRF"})
-            gap = lambda: next(q[2] for q in s if q[0] == "leaf" and s[q] == leaf)      # noqa: E731,B023
-            if gap() == AXIS["U"]:
-                seen.add("3 top gap")
-                s = play(random.choice(("l", "l'")), s)
-            want = lambda: next(k for k in faces_of(d) if s[(d, k)][7:] == leaf[5:])     # noqa: E731,B023
-            if want() != right_:
-                seen.add("3 target twist")
-                s = play("d", s)
-                s = play("d", s) if want() != right_ else s
-            seen.add("3 left gap" if gap() == left else "3 front gap")
-            keep = {k: s[("leaf", d, k)] for k in faces_of(d) if k != right_}
-            s = play("B l B'" if gap() == left else "B l' B'", s)
-            assert s[("leaf", d, right_)] == leaf and all(s[("leaf", d, k)] == v for k, v in keep.items())
-        elif any(not finished(s, q) for q in diagonal):
-            holds = [t for t in (whole(s, r) for r in M.ROTATIONS) if piece_at(t, d) == piece_at(s, c)]
-            free = [t for t in holds if not finished(t, b)]
-            if len(free) < len(holds):
-                seen.add("3 own other hold")
-            s = random.choice(free)
-            while s[("leaf", d, right_)] != leaf:
-                s = play("d", s)
-            want = next(k for k in faces_of(d) if s[(d, k)][7:] == leaf[5:])
-            seen.add("3 own front" if want == AXIS["F"] else "3 own bottom")
-            done = {piece_at(s, q) for q in CORNERS if finished(s, q)}
-            s = play("B d B'" if want == AXIS["F"] else "B d' B'", s)
-            assert next(ok for k, ok in right(s, d).items() if s[(d, k)][7:] == leaf[5:])
-            assert done <= {piece_at(s, q) for q in CORNERS if finished(s, q)}, "a finished corner was mixed up"
-        else:
-            r = next(r for r in M.ROTATIONS if r(c) == src)
-            s = whole(s, r)
-            assert {x[5:8] for x in (s[("leaf", src, k)] for k in faces_of(src))} == {piece_at(s, src)}, "not its own three leaves"
-            # which way: where a leaf is, and where its place is, both seen straight at the corner
-            k0 = faces_of(src)[0]
-            want = next(k for k in faces_of(src) if s[(src, k)][7:] == s[("leaf", src, k0)][5:])
-            clock = want == M.rot(src, k0)
-            seen.add("3 last clockwise" if clock else "3 last anticlockwise")
-            others = {q: v for q, v in s.items() if q[0] != src and q[1] != src}
-            s = play("B l' B' l' B l' B'" if clock else "B l B' l B l B'", s)
-            assert finished(s, src) and all(s[q] == v for q, v in others.items())
-    if n < 24:
+    own = lambda t, c: {t[("leaf", c, f)][5:8] for f in faces_of(c)} == {piece_at(t, c)}      # noqa: E731   its own three leaves, in any order
+    waits = lambda t, c: own(t, c) and not any(right(t, c).values())                          # noqa: E731   one place round
+    place = lambda t, piece: next(c for c in CORNERS if piece_at(t, c) == piece)              # noqa: E731
+    find = lambda t, leaf: next(q for q in t if q[0] == "leaf" and t[q] == leaf)              # noqa: E731
+    holds = lambda t: [u for u in (whole(t, r) for r in M.ROTATIONS) if piece_at(u, d) == piece_at(t, d)]      # noqa: E731   round Front
+    if any(finished(s, c) for c in CORNERS):
         seen.add("3 all right")
+    n, side = 0, random.choice(list(AXIS.values()))
+    first = [piece_at(s, c) for c in CORNERS if dot(c, side) > 0]
+    for four in (first, [piece_at(s, c) for c in CORNERS if piece_at(s, c) not in first]):
+        random.shuffle(four)
+        for me in four:
+            s = random.choice([t for t in (whole(s, r) for r in M.ROTATIONS) if piece_at(t, d) == me])
+            while not finished(s, d) and not waits(s, d):
+                n += 1
+                assert n < 60
+                done = {piece_at(s, q) for q in CORNERS if finished(s, q)}
+                if own(s, d):                                # two swapped: one of them goes to Right first
+                    seen.add("3 two swapped")
+                    s = random.choice([t for t in holds(s) if not finished(t, src)])
+                    leaf = s[("leaf", d, random.choice([f for f, ok in right(s, d).items() if not ok]))]
+                    while s[("leaf", d, left)] != leaf:
+                        s = play("f", s)
+                    s = play(M.ELEVATOR, s)
+                    assert find(s, leaf)[1] == src
+                else:
+                    away = [f for f, ok in right(s, d).items() if not ok and find(s, "leaf " + s[(d, f)][7:])[1] != d]
+                    leaf = "leaf " + s[(d, random.choice(away))][7:]
+                    assert dot(find(s, leaf)[1], d) == -1, "the leaf is at no diagonal corner"
+                    seen.add("3 at Right" if find(s, leaf)[1] == src else "3 round Front")
+                    s = next(t for t in holds(s) if find(t, leaf)[1] == src)
+                    if find(s, leaf)[2] != front:
+                        seen.add("3 source twist")
+                        s = next(t for t in (play("r", s), play("r'", s)) if find(t, leaf)[2] == front)
+                    if s[(d, left)][7:] != leaf[5:]:
+                        seen.add("3 target twist")
+                        s = next(t for t in (play("f", s), play("f'", s)) if t[(d, left)][7:] == leaf[5:])
+                    keep = {k: s[("leaf", d, k)] for k in faces_of(d) if k != left}
+                    s = play(M.ELEVATOR, s)
+                    assert s[("leaf", d, left)] == leaf and all(s[("leaf", d, k)] == v for k, v in keep.items())
+                assert done <= {piece_at(s, q) for q in CORNERS if finished(s, q)}, "a finished corner was mixed up"
+    for me in [piece_at(s, c) for c in CORNERS if not finished(s, c)]:       # the very end
+        n += 1
+        s = whole(s, next(r for r in M.ROTATIONS if r(place(s, me)) == src))
+        assert waits(s, src)
+        # which way: where a leaf is, and where its place is, both seen straight at the corner
+        k0 = faces_of(src)[0]
+        clock = next(k for k in faces_of(src) if s[(src, k)][7:] == s[("leaf", src, k0)][5:]) == M.rot(src, k0)
+        seen.add("3 last clockwise" if clock else "3 last anticlockwise")
+        others = {q: v for q, v in s.items() if q[0] != src and q[1] != src}
+        s = play(M.LAST_BACK if clock else M.LAST, s)
+        assert finished(s, src) and all(s[q] == v for q, v in others.items())
     return s, n
-
-
-def cname_(c):
-    """The name of a corner place as the page's tables have it."""
-    return next(n for n in ("ULF", "URF", "URB", "ULB", "DLF", "DRF", "DRB", "DLB") if corner(n) == c)
 
 
 def end(s, seen):
