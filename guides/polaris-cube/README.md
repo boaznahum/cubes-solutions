@@ -1,12 +1,10 @@
 # Polaris Cube
 
-**New session? Read [`HANDOFF.md`](HANDOFF.md) after this file: where the work stopped on 2026-12-06 and what to do next.**
+**New session? Read "Since 30 December 2026" below: that is how the guide is now.** Everything from "Where we are (2026-12-04)" on, and [`HANDOFF.md`](HANDOFF.md) (6 December), is history: who found what, and why. Its names, cases and next steps are the old ones.
 
 Page: https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
 A Skewb mod with 4-pointed star centres and corners that also turn on their own. Sold as the MoYu Polaris Cube or MeiLong Polaris (Boaz's came from AliExpress as "MY Polaris"). Some listings call it a 3x3; it isn't one.
-
-**New session? Read "Where we are" first.** It is the working state as of 2026-12-04.
 
 ## Since 30 December 2026: the letters, view D, and one rule for the stars (#217)
 
@@ -26,7 +24,7 @@ The page and the cheat sheets write every move with a letter: `R L B F` turn rou
 
 **To read the whole page as on a phone:** `python3 tools/polaris-cube/phone_page.py OUTDIR`.
 
-## Where we are (2026-12-04)
+## Where we are (2026-12-04): history, not the state now
 
 Boaz's solving order: corners (he can do them), then **stars** (on the page), then **leaves** (the current work, see "Leaves (Step 3)" below).
 
