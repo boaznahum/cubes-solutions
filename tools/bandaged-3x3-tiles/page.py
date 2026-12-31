@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231s"
+V = "1231r"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -70,6 +70,22 @@ def turn_by_turn():
         if len(seq.split()) > k:
             out.append(fig(f"t-{n}-b", f"Then {code(' '.join(seq.split()[k:]))}.") + "\n  " + BACK)
     return "\n  ".join(out)
+
+
+TIMES = {0: "Nothing. Skip the {}.", 1: "once", 2: "twice", 3: "3 times", 4: "4 times"}
+
+
+def times(part, name, home, goal):
+    """The table of one part: where the corner lies, and how often to do the sequence until it lies at the goal."""
+    goes, rows = dict(F.way_of(name)), []
+    for at in goes:
+        k, x = 0, at
+        while x != goal:
+            k, x = k + 1, goes[x]
+        rows.append((k, N[at], at_(at)))
+    say = lambda k: TIMES[0].format(NAMED[name][4:]) if not k else f"{NAMED[name]}, {TIMES[k]}"
+    tr = "".join(f'\n    <tr><td><strong>{big(at)}</strong></td><td>{big(say(k))}</td></tr>' for k, n, at in sorted(rows) if n not in home)
+    return f'<table class="tight" data-part="{part}">\n    <tr><th>Where is it now?</th><th>Do</th></tr>{tr}\n  </table>'
 
 
 def colours(p):
@@ -349,11 +365,16 @@ def page():
 
   <h4 id="loop-1">Part B: bring it home</h4>
   <p><strong>1. Do the loop until the corner is top front left:</strong> {code(L["loop"])}</p>
-  <p>Why there? Because from top front left a short sequence brings it home. The loop alone can't.</p>
-  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place.")}
+  <p>After each loop look where the corner is. Not top front left yet? Do the loop again.</p>
+  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to top front left.")}
   {BACK}
-  <p>Find the cube where your corner lies. <strong>Start there</strong> and go down to the last cube.</p>
-  {fig("p1-again", f"{do('loop')} takes the corner from each cube to the next. At top front left you stop.", ' data-seq="2.1 loop"')}
+  <p>How often? That depends on where it is now:</p>
+  {times("2.1", "loop", [], M.WGO)}
+  {BACK}
+  <p><strong>An example:</strong> the corner starts <strong>top back left</strong>. So it needs the loop twice to come to <strong>top front left</strong>.</p>
+  {fig("p1-loop", f"<strong>First loop:</strong> {do('loop')}. The corner goes from top back left to bottom front left. Not there yet: once more.", ' data-seq="2.1 loop"')}
+  {BACK}
+  {fig("p1-loop-2", f"<strong>Second loop:</strong> {do('loop')}. The corner goes from bottom front left to top front left. That is where you want it: go on with number 2.", ' data-seq="2.1 loop again"')}
   {BACK}
   <p id="home-1"><strong>2. Now it is top front left. Bring it home, to bottom back left:</strong> {code(L["back"])}</p>
   {fig("p1-home", f"<strong>From top front left to its home, bottom back left:</strong> {do('back')}. <strong>Now it is home. Step 2.1 is finished.</strong> Go on with step 2.2.", ' data-seq="2.1 home"')}
@@ -364,8 +385,11 @@ def page():
   {BACK}
   <p><strong>The story:</strong> the corner is always in the loop now, but <strong>its home is not</strong>. So the loop carries it to <strong>bottom front left</strong>, and from there seven other moves bring it home.</p>
   <p><strong>Do the loop until it is bottom front left:</strong> {code(L["loop"])}.</p>
-  <p>Find the cube where your corner lies. <strong>Start there</strong> and go down to the last cube.</p>
-  {fig("p2-again", f"{do('loop')} takes the corner from each cube to the next. At bottom front left you stop.", ' data-seq="2.2 loop"')}
+  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to bottom front left.")}
+  {BACK}
+  <p>How often? That depends on where it is now:</p>
+  {times("2.2", "loop", [], M.WGR)}
+  {fig("p2-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.2 loop"')}
   {BACK}
   <p><strong>Now the corner is bottom front left. Do this sequence:</strong> {code(L["front"])}</p>
   {fig("p2-home", f"<strong>From bottom front left to its home, bottom front right:</strong> {do('front')}. <strong>Now it is home. Step 2.2 is finished.</strong> Go on with step 2.3.", ' data-seq="2.2 home"')}
@@ -378,8 +402,11 @@ def page():
   {BACK}
   <p><strong>The story:</strong> the corner is in the loop, and <strong>its home too</strong>. So the loop alone brings it home.</p>
   <p><strong>Do the loop until it is home, bottom back right:</strong> {code(L["loop"])}.</p>
-  <p>Find the cube where your corner lies. <strong>Start there</strong> and go down to the last cube.</p>
-  {fig("p3-again", f"{do('loop')} takes the corner from each cube to the next. At bottom back right it is home. <strong>Step 2.3 is finished.</strong> Go on with step 2.4.", ' data-seq="2.3 loop"')}
+  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to bottom back right.")}
+  {BACK}
+  <p>How often? That depends on where it is now:</p>
+  {times("2.3", "loop", [N[M.YBR]], M.YBR)}
+  {fig("p3-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top front left to bottom back right. It is home. <strong>Step 2.3 is finished.</strong> Go on with step 2.4.", ' data-seq="2.3 loop"')}
   {BACK}
 
   <h3 id="part-4">Step 2.4: the {d} corner</h3>
@@ -388,8 +415,11 @@ def page():
   {BACK}
   <p><strong>The story:</strong> no loop now, it would move a corner that is home. <strong>The top circle</strong> moves only the three corners on top. It carries the corner to <strong>top back left</strong>. From there, ten other moves bring it home.</p>
   <p><strong>Do the top circle until it is top back left:</strong> {code(L["top"])}.</p>
-  <p>Find the cube where your corner lies. <strong>Start there</strong> and go down to the last cube.</p>
-  {fig("p4-again", f"{do('top')} takes the corner from each cube to the next. At top back left you stop.", ' data-seq="2.4 loop"')}
+  {fig("top", "What one top circle does: every corner goes along its arrow, to the next place. Follow the arrows to top back left.")}
+  {BACK}
+  <p>How often? That depends on where it is now:</p>
+  {times("2.4", "top", [], M.YGO)}
+  {fig("p4-top", f"<strong>The top circle:</strong> {do('top')}. An example: the corner goes from top back right to top back left.", ' data-seq="2.4 loop"')}
   {BACK}
   <p><strong>Now the corner is top back left. Do this sequence:</strong> {code(L["swap"])}</p>
   {fig("p4-home", f"<strong>From top back left to its home, bottom front left:</strong> {do('swap')}. <strong>Now it is home. Step 2.4 is finished,</strong> the bottom layer is ready. Go on with step 3.", ' data-seq="2.4 home"')}
