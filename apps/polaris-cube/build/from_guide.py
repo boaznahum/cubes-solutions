@@ -26,7 +26,7 @@ SEQUENCES = {"stars": "Star algorithm", "elevator": "Elevator"}      # the clips
 
 # The sentences that the app says in the guide's own words: name: (part of the page, how the sentence begins). A sentence that isn't there any more is an error.
 SENTENCES = {
-    "nothing": ("corners", "In the cube shape nothing"), "half": ("corners", "First twist every corner"), "can": ("corners", "Now the puzzle can turn"),
+    "nothing": ("corners", "In the cube shape nothing"), "can": ("corners", "Now the puzzle can turn"),
     "goal": ("corners", "Goal: all 8 corners"), "goes": ("corners", "The corner you just did is now"),
     "beside": ("corners", "The place beside it, Down"), "four": ("corners", "The 4 yellow corners on top"),
     # the lessons (src/lesson.js): the puzzle and how it moves
