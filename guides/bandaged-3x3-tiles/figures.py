@@ -195,10 +195,14 @@ def draw(sh, p, ox, oy, s):
     for a, b in p.arrows:
         (x0, y0), (x1, y1) = flat(a, s), flat(b, s)
         sh.purple([(ox + x0 + (x1 - x0) * k / 12, oy + y0 + (y1 - y0) * k / 12) for k in range(13)], .2 * s)
+    ends = [flat(spot(p, a)[0], s) for a, _ in p.ways]      # of three arrows, each bows away from the middle of the circle
+    mid = [sum(c) / len(ends) for c in zip(*ends)] if len(ends) == 3 else None
     for a, b in p.ways:
         (x0, y0), (x1, y1) = (flat(spot(p, q)[0], s) for q in (a, b))
         dist = math.hypot(x1 - x0, y1 - y0)
         bow = .22 * dist
+        if mid and ((x0 + x1) / 2 - mid[0]) * (y1 - y0) - ((y0 + y1) / 2 - mid[1]) * (x1 - x0) < 0:
+            bow = -bow
         qx, qy = (x0 + x1) / 2 + (y1 - y0) / dist * bow, (y0 + y1) / 2 - (x1 - x0) / dist * bow
         pts = [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * qx + t * t * x1, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * qy + t * t * y1) for t in (k / 24 for k in range(25))]
         sh.purple([(ox + x, oy + y) for x, y in pts], .17 * s)
@@ -437,7 +441,10 @@ ROUND = {"white-green": (YGR, WGO, WGR), "yellow": (YBR, YGO, YBO), "last": (YGR
 
 def fig_round():
     """Each circle in one picture: which pair goes where."""
-    for c, ps in ROUND.items():
+    back = {} if BW else {c + "-back": (a, d, b) for c, (a, b, d) in ROUND.items()}
+    for c, ps in {**ROUND, **back}.items():
+        done = M.run(M.CIRCLES[c.replace("-back", " back")])
+        assert all(where(done, ps[i]) == ps[(i + 1) % 3] for i in range(3)), c
         strip(("bw-" if BW else "") + "round-" + c, f"The circle: the pair at {ps[0]} goes to {ps[1]}, that one to {ps[2]}, that one to {ps[0]}",
               [P(M.SOLVED, show=FRAME + list(ps), ways=[(ps[i], ps[(i + 1) % 3]) for i in range(3)], pink=ps, shadows=("back",) if YGR in ps else ())], 1)
 
@@ -446,6 +453,13 @@ def fig_circles():
     six = lying({})
     strip_six = lambda n, seq: series(n, six, seq, show=FRAME, cols=3)
     strip_six("six", M.SIX)
+    swaps = [(WGR, YGR), (YGR, WGR), (YBR, YBO), (YBO, YBR)]
+    for nm, seq in (("six-does", M.SIX), ("six-back-does", M.SIX_BACK)):
+        end = M.run(seq)
+        assert all(where(end, a) == b for a, b in swaps)
+        k = dict(show=FRAME + [WGR, YGR, YBR, YBO], shadows=("back",))
+        strip(nm, f"Before and after {seq.replace(chr(39), '&#39;')}: the pairs at the places 1 and 7 change places, and so do those at 4 and 5; the blue and the green middle tile are turned away",
+              [P(M.SOLVED, "Before", "ready", ways=swaps, pink=[WGR, YGR, YBR, YBO], **k), P(end, "After", "not ready: blue, green", cyan=[], pink=[M.ARMS["F"], M.ARMS["B"]], **k)], go=seq)
     strip_six("six-back", M.SIX_BACK)
     follow = {"white-green": (WGR, YGR), "white-green back": (WGR, WGR), "yellow": (YGO, YBO), "yellow back": (YGO, YGO), "last": (WGO, WBR), "last back": (WGO, YBO)}
     for c, seq in M.CIRCLES.items():

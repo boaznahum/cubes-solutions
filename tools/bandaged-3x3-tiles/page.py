@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231h"
+V = "1231j"
 N, C, W = F.NUMBER, M.CIRCLES, M.WORDS
 STEP = [W["steps"][k]["en"] for k in ("shape", "white-green", "yellow", "last")]
 BACK = '<p class="back"><a href="#contents">↑ Contents</a></p>'
@@ -76,6 +76,7 @@ def turn_by_turn():
         half = 6 if len(seq.split()) == 12 else 5
         t = seq.split()
         out.append(f'<p id="t-{c.replace(" ", "-")}"><strong>{big(named(c))}</strong>, {code(seq)}:</p>')
+        out.append(fig("round-" + c.replace(" ", "-"), "What it does: the arrows show where each pair goes.") + "\n  " + BACK)
         out.append(fig(nm + "-a", f"{code(' '.join(t[:half]))}. The cube before each turn, the arrow is the turn to do now. Outlined: one pair, here {pair(follow[c])}, so that you can follow it.") + "\n  " + BACK)
         out.append(fig(nm + "-b", f"Then {code(' '.join(t[half:]))}. The arms and the single corner lie as before.") + "\n  " + BACK)
     return "\n  ".join(out)
@@ -300,7 +301,7 @@ def page():
   {fig("part-last", "White, blue and orange are right: nine cubes, each with its moves. Look first where the single corner is (outlined). You don't see it? Then it is behind.")}
   {BACK}
 
-  <h2 id="pairs">For steps 2 to 4: places and circles</h2>
+  <h2 id="pairs">Before step 2: places and circles</h2>
   <p>Steps 2 to 4 all work the same way: <strong>look at which place a pair lies, and do the circle that sends it on.</strong> For that you need two things: the names of the places, and three circles. Read this once, then go to <a href="#white-green">step 2</a>.</p>
   {BACK}
 
@@ -316,8 +317,18 @@ def page():
   <h3 id="six">The six</h3>
   <p>One short sequence is in nearly everything of steps 2 to 4. We call it <strong>the six</strong>:</p>
   <p>The six: {six}<br>The six backwards: {back}</p>
-  <p>Alone it breaks the shape. The sequences below always put it right again. So do each one <strong>to its end</strong>.</p>
+  <p><strong>What does it do?</strong></p>
+  <ul>
+    <li>Good: two times, two pairs change places. The pairs at places <strong>1 and 7</strong>, and the pairs at places <strong>4 and 5</strong>.</li>
+    <li>Bad: the middle tiles of blue and green are turned away. So the cube isn't ready any more.</li>
+  </ul>
+  {fig("six-does", "The six. Before: the arrows show where each pair goes. After: the two middle tiles that were turned away are outlined.")}
+  {BACK}
+  <p>So you never do the six alone. The three circles below are made of it, and they put blue and green right again. Do each circle <strong>to its end</strong>.</p>
   {fig("six", f"The six, {six}. The cube before each turn, with the turn to do now.")}
+  {BACK}
+  <p>The six backwards sends the pairs the same way. Only blue and green are turned away to other sides:</p>
+  {fig("six-back-does", "The six backwards: where each pair goes, and the two middle tiles that were turned away.")}
   {BACK}
   {fig("six-back", f"The six backwards, {back}: the same way back.")}
   {BACK}

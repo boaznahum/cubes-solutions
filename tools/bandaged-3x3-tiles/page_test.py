@@ -158,3 +158,11 @@ for name, way in (("steps 2 to 4", beginner), ("the advanced way", advanced)):
             assert all(a == b for a, b in end.items())
             ns.append(n)
     print(f"ok  {name} from all {len(ns)} exchanges: {sum(ns) / len(ns):.1f} turns on average, {max(ns)} at most")
+
+# ---- what the six does alone --------------------------------------------------------------------------------------------
+assert "places <strong>1 and 7</strong>, and the pairs at places <strong>4 and 5</strong>." in HTML
+after = M.run(M.SIX)
+gone = {b: M.BLOCK_OF[M.block_places(after, b)[0]] for b in M.PAIRS if M.block_places(after, b) != M.BLOCKS[b]}
+assert gone == {"white-green-red": "yellow-green-red", "yellow-green-red": "white-green-red", "yellow-blue-red": "yellow-blue-orange", "yellow-blue-orange": "yellow-blue-red"}
+assert [f for f in "UFRB" if M.points_at(after, f) != M.points_at(M.SOLVED, f)] == ["F", "B"]
+print("ok  what the six does alone")
