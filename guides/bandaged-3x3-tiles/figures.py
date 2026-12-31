@@ -415,7 +415,7 @@ def fig_new_hold():
     strip("new-hold", "The same ready cube twice: white on top, blue in front, orange on the right; then the whole cube turned: orange on top, white in front, blue on the right. The single corner stays where it was",
           [P(M.SOLVED, "Step 1", "white on top", show=FRAME, shadows=(), pink=["single"]), P(M.SOLVED, "Now", "orange on top", show=FRAME, shadows=(), pink=["single"], hold="orange")], 2)
     st = M.run(M.from_hand("U2"))                       # here the green side is free
-    for mv in ("L", "L'", "L2"):
+    for mv in ("L", "L'"):                          # not L2: "2" is explained once (Boaz, 1 January)
         k = dict(shadows=("left",), hold="orange")
         strip("m-" + mv.replace("'", "-back"), f"Before and after {mv.replace(chr(39), '&#39;')}, orange on top", [P(st, "Before", turn=mv, **k), P(M.move(st, M.from_hand(mv)), "After", **k)], go=mv)
 

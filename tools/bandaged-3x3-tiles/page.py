@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1232d"
+V = "1232e"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -43,21 +43,20 @@ def grid(items, back=True):
 
 
 def moves():
-    say = {"U": "The white face", "F": "The blue face", "R": "The orange face", "B": "The green face"}
+    """Every letter, once, before step 1: a place, not a colour (Boaz, 1 January: "why it's not in the beginning of the document?")."""
+    say = {"U": "the top", "F": "the front", "R": "the right", "B": "the back", "L": "the left"}
     way = {"": "a quarter turn clockwise", "'": "a quarter turn anticlockwise", "2": "a half turn"}
     out = []
-    for f in "UFRB":
-        out.append(f'<h3 id="turns-{f}">{big(M.COLOUR[f])}: {code(f)}</h3>')
+    for f in "UFRBL":
+        out.append(f'<h3 id="turns-{f}">{code(f)}: {say[f]}</h3>')
         if f == "B":
-            out.append("<p>The back. Clockwise is meant as you look at it <strong>from behind</strong>. In the pictures you see the back through the cube, so there "
+            out.append("<p>Clockwise is meant as you look at the back <strong>from behind</strong>. In the pictures you see the back through the cube, so there "
                        f"{code('B')} goes round the other way. Your hand doesn't mind: from the front, {code('B')} pulls the top of the back layer to the left.</p>")
-        out += [fig("m-" + (f + s).replace("'", "-back"), f"{code(f + s)}: {say[f].lower()}, {way[s]}.") + ("\n  " + BACK if s != "'" else "") for s in ("", "'", "2")]
+        if f == "L":
+            out.append(f"<p>You need it only in steps 2 and 3, with orange on top. Clockwise is meant as you look at it <strong>from the left</strong>: {code('L')} pulls the front of the left layer down. "
+                       "In the pictures you see the left through the cube, so there it goes round the other way.</p>")
+        out += [fig("m-" + (f + s).replace("'", "-back"), f"{code(f + s)}: {say[f]}, {way[s]}.") + ("\n  " + BACK if s != "'" or f == "L" else "") for s in ("", "'", "2") if f + s != "L2"]
     return "\n  ".join(out)
-
-
-def new_turns():
-    way = {"": "a quarter turn clockwise, as seen from the left", "'": "a quarter turn anticlockwise", "2": "a half turn"}
-    return "\n  ".join(fig("m-" + ("L" + s).replace("'", "-back"), f"{code('L' + s)}: the green face, {way[s]}.") + "\n  " + BACK for s in ("", "'", "2"))
 
 
 def turn_by_turn():
@@ -218,7 +217,16 @@ def page():
   {BACK}
 
   <h3 id="turns-letters">The letters</h3>
-  <p>A letter is a quarter turn of one face, <strong>clockwise</strong> as you look straight at that face: {code("U")} the top (white), {code("F")} the front (blue), {code("R")} the right face (orange), {code("B")} the back (green). A stroke, {code("U'")}, means anticlockwise. A {code("2")}, {code("U2")}, means a half turn. For step 1 you need these twelve turns and no others.</p>
+  <p>A letter says <strong>which face</strong> you turn, as you hold the cube. {code("U")} is always the top, whatever colour is there. After step 1 you turn the whole cube, so then the top has another colour:</p>
+  <table class="tight" id="hand">
+    <tr><th>Letter</th><th>Face</th><th>Step 1</th><th>Steps 2 and 3</th></tr>
+    <tr><td>{code("U")}</td><td>top</td><td>white</td><td>orange</td></tr>
+    <tr><td>{code("F")}</td><td>front</td><td>blue</td><td>white</td></tr>
+    <tr><td>{code("R")}</td><td>right</td><td>orange</td><td>blue</td></tr>
+    <tr><td>{code("B")}</td><td>back</td><td>green</td><td>not needed</td></tr>
+    <tr><td>{code("L")}</td><td>left</td><td>not needed</td><td>green</td></tr>
+  </table>
+  <p>{code("U")} alone is a quarter turn <strong>clockwise</strong>, as you look straight at that face. A stroke, {code("U'")}, means anticlockwise. A {code("2")}, {code("U2")}, means a half turn.</p>
   {BACK}
   {moves()}
 
@@ -310,21 +318,9 @@ def page():
   <p>Step 1 is finished, the cube is ready. Now take the whole cube and turn it, without turning any face:</p>
   <p><strong>Orange on top, white in front, blue on the right.</strong></p>
   <p>The single corner stays where it is: on top, in front, on the right. Then green is on the left, and red, the face that never turns, is at the bottom. Hold it like this until the end.</p>
+  <p>The letters stay the same: {code("U")} is the top, {code("F")} the front, {code("R")} the right, {code("L")} the left.</p>
   {fig("new-hold", "The same cube, held in the two ways. The single corner (outlined) stays in its place.")}
   {BACK}
-
-  <h3 id="new-letters">The letters now</h3>
-  <p>The letters mean top, front, right and left, as you hold the cube. So now they are other colours:</p>
-  <table class="tight" id="hand">
-    <tr><th>Letter</th><th>Face</th><th>Colour now</th></tr>
-    <tr><td>{code("U")}</td><td>top</td><td>orange</td></tr>
-    <tr><td>{code("F")}</td><td>front</td><td>white</td></tr>
-    <tr><td>{code("R")}</td><td>right</td><td>blue</td></tr>
-    <tr><td>{code("L")}</td><td>left</td><td>green</td></tr>
-  </table>
-  <p>{code("L")} is new. Clockwise is meant as you look at the green face <strong>from the left</strong>: {code("L")} pulls the front of the left layer down. In the pictures you see the left face through the cube, so there it goes round the other way.</p>
-  {BACK}
-  {new_turns()}
 
   <h3 id="places">Where a corner lies</h3>
   <p>There are only three words to say it: <strong>top or bottom, front or back, left or right</strong>. "Top front left" is the corner of the cube that is on top, in front, on the left.</p>

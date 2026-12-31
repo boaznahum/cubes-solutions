@@ -28,11 +28,13 @@ assert [len(PARTS[k]) for k in ("blue", "orange", "last")] == [4, 9, 9]
 assert "<strong>white to the left, blue down, orange to the back.</strong>" in HTML
 ARMS = {"U": "L", "F": "D", "R": "B"}
 VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
-HAND = {h: FACE[c] for h, _, c in re.findall(r"<tr><td><code>([UFRL])</code></td><td>(\w+)</td><td>(\w+)</td></tr>", HTML)}      # the letters of steps 2 and 3
+LETTERS = re.findall(r"<tr><td><code>([UFRBL])</code></td><td>(\w+)</td><td>([\w ]+)</td><td>([\w ]+)</td></tr>", HTML)      # letter, face, colour in step 1, in steps 2 and 3
+assert {h: FACE[c] for h, _, c, _ in LETTERS if c != "not needed"} == {f: f for f in "UFRB"} and "L2</code>:" not in HTML
+HAND = {h: FACE[c] for h, _, _, c in LETTERS if c != "not needed"}      # the letters of steps 2 and 3
 assert sorted(HAND) == sorted("UFRL")
 assert "red, the face that never turns, is at the bottom" in HTML
 SIDE = {"top": "orange", "front": "white", "right": "blue", "left": "green", "bottom": "red", "back": "yellow"}
-assert all(SIDE[s] == c for _, s, c in re.findall(r"<tr><td><code>([UFRL])</code></td><td>(\w+)</td><td>(\w+)</td></tr>", HTML))
+assert all(SIDE[s] == c for _, s, _, c in LETTERS if c != "not needed")
 turned = lambda seq: " ".join(HAND[m[0]] + m[1:] for m in seq.split())
 WORDS = r"((?:top|bottom) (?:front|back) (?:left|right))"
 AT = lambda words: next(p for p in M.PAIRS if set(p.split("-")) == {SIDE[w] for w in words.lower().split()})     # where three centres meet
