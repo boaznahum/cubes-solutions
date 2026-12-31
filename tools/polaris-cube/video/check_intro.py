@@ -3,6 +3,7 @@
     python3 check_intro.py CLIP.mp4 STILLS SHEET.jpg
     python3 check_intro.py CLIP.mp4 STILLS SHEET.jpg 1314 1990      # and these frames of the video beside their stills: SHEET-beside.jpg
     python3 check_intro.py --clip elevator CLIP.mp4 STILLS SHEET.jpg      # a clip of clips.py
+    ... --moves B,F                                       # at the end: only the stills of these moves
 
 Prints the number of frames, the largest change where the picture should stand still, the largest step anywhere (a jump), and how
 far the stills are from the video at their places (mean, of 255). SHEET.jpg: 20 frames over the whole clip, to look at.
@@ -20,6 +21,12 @@ if sys.argv[1] == "--clip":
     del sys.argv[1:3]
     C.look_from(clip)
     I.story, I.still_frames, I.Joiner = (lambda: C.story(clip)[:2]), C.still_frames, (lambda folder, height: joiner(clip, folder, height))
+if "--moves" in sys.argv:                  # only the stills of these moves: intro.still_frames
+    at = sys.argv.index("--moves")
+    only = sys.argv[at + 1].split(",")
+    del sys.argv[at:at + 2]
+    every = I.still_frames
+    I.still_frames = lambda line: [i for i in every(line) if line[i][0][1] in only]
 W,H=480,270
 f=sys.argv[1]
 raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-vf',f'scale={W}:{H}:flags=area','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
