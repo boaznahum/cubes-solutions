@@ -1,4 +1,4 @@
-Saved 2026-12-30 22:46 UTC, commit 948044da2
+Saved 2026-12-31 07:44 UTC, commit 3743235a0
 
 **All work is on main (948044da2, QA yes qa:221): `video/intro.py`, `check_intro.py`, `clips.py`, `clips-script.md`, stills `review/25..28-*.jpg`. Nothing is half done, nothing is being drawn.** (#155)
 
