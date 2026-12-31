@@ -273,16 +273,20 @@ def page():
   <h4 id="part-blue">2. Blue</h4>
   <p>From now on, don't turn white.</p>
   <p>Turn blue until the long blue tile points <strong>down</strong>.</p>
+  <p>It points down already? Go to <a href="#part-orange">3. Orange</a>.</p>
   <p>Blue doesn't turn? Turn orange or green, until blue turns.</p>
   {fig("part-2", "The long blue tile points down, and white still points left.")}
   {BACK}
-  <p><strong>It never turns?</strong> That is rare. Turn green until your cube looks like one of these, and do its moves. Then the cube is ready: step 1 is finished.</p>
+  <p><strong>Only white turns, nothing else?</strong> Then your cube is number 1, 3 or 4 here. Look where the single corner is (outlined).</p>
+  <p><strong>Only white and green turn?</strong> Then it is number 2. Turn green until your cube looks like the picture.</p>
+  <p>Do the moves above the picture. Then the cube is ready: step 1 is finished.</p>
   {fig("part-blue", "Blue doesn't turn: four cubes, each with its moves.")}
   {BACK}
 
   <h4 id="part-orange">3. Orange</h4>
   <p>From now on, don't turn white and blue.</p>
   <p>Turn orange until the long orange tile points <strong>to the back</strong>.</p>
+  <p>It points to the back already? Go to <a href="#part-last">4. The last moves</a>.</p>
   <p>Orange doesn't turn? Turn green, until orange turns.</p>
   {fig("part-3", "The long orange tile points to the back, and white and blue are still right.")}
   {BACK}

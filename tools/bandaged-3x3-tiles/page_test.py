@@ -60,6 +60,8 @@ def free_sides(st):
 
 
 LOOKS = {k: {M.shape(M.part_start(q)): q for q in v} for k, v in PARTS.items()}   # the picture is drawn from the same start
+assert "Then your cube is number 1, 3 or 4 here." in HTML and [k for k, q in enumerate(PARTS["blue"], 1) if M.free(M.part_start(q)) == ["U"]] == [1, 3, 4]
+assert "Then it is number 2." in HTML and sorted(M.free(M.part_start(PARTS["blue"][1]))) == ["B", "U"]
 
 
 def turn_until(st, sides, good):
