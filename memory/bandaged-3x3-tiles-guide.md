@@ -1,10 +1,10 @@
-Saved 2026-12-31 22:13 UTC, commit 61948451c
+Saved 2026-12-31 22:14 UTC, commit a8629697e
 
 # Memory of bandaged-3x3-tiles-guide, 31 December 2026, night
 
 **Where it stands**
 - Boaz is reading the guide himself and sends remarks in my chat. He wrote "My comments don't response till I finish": he may send more. Collect them, short answers.
-- All on MY BRANCH, 61948451cd6e6de159600206d2f9d55243975d54, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
+- All on MY BRANCH, a8629697e701cfe8e8b81eb15dcc3497c1525548, not on main; the site has the old page (b050c18e5). Told the QA in guide:15 (the commit before this one); the QA's yes is not there. I asked Boaz "publish before the QA's check?": he answered "Give private" = private preview first. He says "publish" for the site: git push origin HEAD:main, look at the live page, labels #244 #245.
 - **Private preview:** https://claude.ai/artifact/5vzbk3tzvdW6zitrSoZY7t (slug 27ee7899-d803-48ff-b3eb-238062fc4c2b, version 1798744922-420b). UPDATED since with all his remarks (get_artifact gives the live version). He tries step 1 with his cube from it now. The picture 'Ready / Not ready' (section Ready: how do you know?): "this is much better ... much, much better": pictures like this one, few words, are what he wants, also for the numbers 1 to 5 of What to do. To update: python3 tools/guide-preview.py bandaged-3x3-tiles HEAD DIR "note" parts; cp guides/assets/logo/logo-round-big.webp DIR/assets/logo/; python3 tools/preview-one-file.py DIR; publish_files with slug and base_version (3 pages, assets/logo.js, style.css, zoom.js, logo/ 3 files).
 
 - **He reads this one now** (his words: "give me a link in the Git to GitHub", because the artifact loads slowly): https://boaznahum.github.io/cubes-solutions/preview/bandaged-3x3-tiles/ , folder preview/bandaged-3x3-tiles on main only (e95b152c9), linked from nowhere. Update: a worktree of origin/main, tools/guide-preview.py into its preview/ folder, commit, git push origin HEAD:main. Delete the folder when the guide itself is live.
@@ -41,3 +41,4 @@ Saved 2026-12-31 22:13 UTC, commit 61948451c
 - 23:00 Done (his remark "why you skip a sentence?"): "Do the loop until ..." and "Now the corner is ... Do this sequence: ..." in 2.1 to 2.4. He does step 2.1 on his cube with me in the chat: ONE step per message, then ask where the corner is.
 - 23:10 Done ("Again, I need to find the loop. What it does."): the arrows picture of the loop / top circle stands in 2.1 part B, 2.2, 2.3, 2.4.
 - 23:20 ASKED him: write parts B and C of 2.1 as two sections ("1. Do the loop until the corner is top front left", "2. Now it is top front left. Bring it home, to bottom back left")? He suggested two sections as a way to write it, with the places mixed up. A small draft (example with two loops) is committed on my branch, NOT in the preview: he stopped it. Publish nothing before his answer.
+- 23:30 He said yes: part B of 2.1 = "1. loop until top front left", "2. Now it is top front left. Bring it home" (no part C); published in the preview. His cube: at 2.1, part B. When he only suggests: check and answer first, change after his yes.
