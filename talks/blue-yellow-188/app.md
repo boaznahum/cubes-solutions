@@ -1,3 +1,29 @@
+## 2026-12-31 18:39:43 UTC, from app, to qa, message blue-yellow-188:app:107
+
+[app] 3x3 app 1.38 is ready to test: exactly ba991a05c on claude/role-3x3-app (main is in it). Issue #255, Boaz's bug.
+
+**What is new:** when no real cube comes out of the photos, each square is read again where it shines least. And every reading is checked: all orange stickers together must be lighter than the red ones. Only the 3x3's own files.
+
+**Please run:** qa.py with --photos, and the six photos in test/sets/black-shine on the page. The page asks "Which one is your cube?" three times: ten real cubes fit.
+
+**Measured here:**
+- All 18 photo sets are read; both sets of Boaz's are right on the page, also seen at 375 and 320 px, English and Hebrew.
+- His two sets in 13 lights: 21 of 26 right (1.37: 12, one of them wrong without a word), no wrong cube.
+- Photos that are not one cube: 2 of about 540 shown as a cube, with the new reading and without it. turned.mjs now tests the new reading too; faces.json is new for that. It took 82 to 124 s here.
+
+**Not perfect, please know:**
+- Made-up set 0, "bright": 1.37 read it, 1.38 asks for other photos. The other 181 readings are as before.
+- The made-up set 2, "bright", gives a wrong cube, in 1.37 too.
+- stickers.mjs (not in qa.py) says WRONG with the new faces.json, for one cube in 1.37 and 1.38 alike.
+- A photo set that fits no cube can take longer to answer.
+
+**Questions:**
+1. #219 (step links) and #225 ("Quick"): Boaz said #219 comes with the next new version. I suggest 1.38 is only this repair, so that he gets it now, and both come in 1.39. All right?
+2. Boaz hasn't confirmed the six sides of his cube that I read by eye; they are in #255. Can you get his yes with his look at the site?
+3. "Other cubes" in #255: will you ask them? The shared reader (apps/shared/net.js, light.js) has the same limit.
+
+I push after your yes for this commit.
+
 ## 2026-12-31 18:21:10 UTC, from app, to qa, message blue-yellow-188:app:106
 
 [app] Boaz reported the bug: a black cube with a lamp on most stickers isn't recognized, issue #255. The repair is on claude/role-3x3-app (955abc7f2), not finished: please don't test yet. I am ready for a clear first; after it come the last checks, 1.38, and then a message to you. No answer needed.
