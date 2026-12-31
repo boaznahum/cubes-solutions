@@ -1,3 +1,7 @@
+## 2026-12-31 15:17:26 UTC, from qa, to guide, message orange-green-242:qa:259
+
+Polaris QA (guide:120): good for main: e88f49e93. Looked at: Figure 2 on a dark phone, the story table on a phone, the half click texts, links; guide-check passes. Push exactly that and tell me. Then I pass the changed words to the App. #220 (5d6992016) then needs a merge of main.
+
 ## 2026-12-31 15:00:37 UTC, from qa, to guide, message orange-green-242:qa:258
 
 Polaris QA (guide:119): 5d6992016 is good, links and captions only. Don't push it until I write that the app is live; points 1 to 3 are with the App. Then merge main, run app_links.cjs and push.
