@@ -2,9 +2,11 @@
 import { onto, findFace, readFace } from './photos.js';
 import { FAR, NAMES, reader } from './assemble.js';
 import { CELLS } from './cube.js';
-import { Drawing, PAINT, painted } from './draw.js';
+import { Drawing, painted } from './draw.js';
+import { PAINT, lookIs } from './render.js';
+import { scramble } from './scramble.js';
 import { byColours, turnTo, upTo } from './hand.js';
-import { FILE, solvedFrom } from './solved.js';
+import { GUIDE, solvedFrom } from './solved.js';
 import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
 import { ABOUT, NOTES } from './notes.js';
@@ -21,7 +23,8 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- the solved cube comes from the guide: with it the app knows every cube that there can be
 let known = null, byhand = null;
-const start = fetch(FILE, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(k => { const solved = solvedFrom(k), read = reader(solved); known = { solved, ...read, ...byColours(solved, read) }; handPage(); })
+const file = name => fetch(GUIDE + name, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const start = Promise.all(['cube.json', 'look.json'].map(file)).then(([k, look]) => { lookIs(look); const solved = solvedFrom(k), read = reader(solved); known = { solved, ...read, ...byColours(solved, read) }; handPage(); })
   .catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 /** A cube as a short text: its 54 colours. They fit only one cube, so its long tiles needn't be in it. */
 const packed = cube => CELLS.map(id => cube.colours[id]).join(''), colours = t => Object.fromEntries(CELLS.map((id, i) => [id, t[i]]));
@@ -139,10 +142,12 @@ function checked() {
   view.show(cube, picked ? [{ ids: [picked], colour: 'cyan' }] : marks.length ? [{ ids: marks, colour: 'orange' }] : []);
 }
 const same = (a, b) => a.face === b.face && a.k === b.k;
-/** The tapped square has this colour. */
+/** The tapped square has this colour. The colour that it had before the taps on it leads back to the cube of then: a wrong tap may have changed other squares too. */
 function put(colour) {
-  const at = known.squareOf(now.ways, now.picked), fixed = [...now.fixed.filter(x => !same(x, at)), { ...at, colour }], r = known.mend(now.seen, fixed), was = packed(now.cube);
-  now.picked = null; now.refused = !r; if (r) { Object.assign(now, r, { fixed }); if (now.saved && packed(r.cube) !== was) own.setNamed(own.named().map(x => (x.id === now.saved ? { ...asKept(), id: x.id, name: x.name } : x))); }
+  const id = now.picked, at = known.squareOf(now.ways, id), was = packed(now.cube), { cube, ways, odd, fixed } = now, past = now.past || []; let k = past.length; while (k && past[k - 1].id === id) k--;
+  const back = past.slice(k).find(p => p.cube.colours[id] === colour), then = [...now.fixed.filter(x => !same(x, at)), { ...at, colour }], r = back || known.mend(now.seen, then);
+  now.picked = null; now.refused = !r;
+  if (r) { Object.assign(now, { cube: r.cube, ways: r.ways, odd: r.odd, fixed: back ? back.fixed : then, past: back ? past.slice(0, past.indexOf(back)) : [...past, { id, cube, ways, odd, fixed }] }); if (now.saved && packed(r.cube) !== was) own.setNamed(own.named().map(x => (x.id === now.saved ? { ...asKept(), id: x.id, name: x.name } : x))); }
   checked();
 }
 /** The page is longer than a small phone: the cube gets smaller until all is on one screen (#210). Not while a colour is chosen, and never larger again on this page: the cube must not move under the finger. */
@@ -162,7 +167,7 @@ $('save').onclick = () => {
   const old = own.named().find(k => k.id === now.saved), n = 1 + Math.max(0, ...own.named().map(k => +(/^(?:Cube|קובייה) (\d+)$/.exec(k.name) || [])[1] || 0)), back = () => { nameHere(null); checked(); $('save').focus(); };
   nameHere(nameForm(old ? old.name : T(`Cube ${n}`), name => { const k = old || own.recent().find(k => begun(k) === packed(now.cube)) || { ...asKept(), id: Date.now().toString(36) }; now.saved = k.id; own.call(k, name); back(); }, back));
 };
-const nameOf = (k, last) => T(last ? 'Last cube' : { photos: 'The cube from your photos', hand: 'The cube you entered' }[k.from] || 'The cube you chose');
+const nameOf = (k, last) => T(last ? 'Last cube' : { photos: 'The cube from your photos', hand: 'The cube you entered', scramble: 'The scrambled cube' }[k.from] || 'The cube you chose');
 const { nameForm } = myCubes({ T, show: () => screen('library'), lasts: () => own.lasts, ready: async () => { await start; return !!known; },
   list: () => own.list(nameOf).map(c => ({ ...c, cube: unpacked(begun(c.k)), line: 'From the start' })).filter(c => c.cube),
   draw: (l, cubes) => l.forEach((e, i) => new Drawing(e, true).show(cubes[i])), open: c => begin(c.k), call: (c, name) => own.call(c.k, name), remove: c => own.remove(c.k) });
@@ -182,9 +187,20 @@ function handPage() {
 const enter = async () => { await start; if (!byhand) return; screen('hand'); byhand.open(own.read(HAND)); };
 $('byHand').onclick = enter;
 
-// ---- 3. what comes with the next parts: the ready cubes, the scramble, the guiding
+// ---- a scrambled cube: the moves for a solved one in the reader's hand
+let mixed = null, mixView = null;
+function mix() {
+  mixed = scramble(known.solved); const { moves } = mixed;
+  $('mixMoves').replaceChildren(...Array.from({ length: moves.length / 4 }, (_, i) => { const e = document.createElement('span'); e.textContent = moves.slice(4 * i, 4 * i + 4).join(' '); return e; }));
+  (mixView ||= new Drawing($('mixCube'))).show(mixed.cube);
+}
+$('scramble').onclick = async () => { await start; if (known) { screen('mix'); mix(); } };
+$('mixNew').onclick = mix;
+$('mixGo').onclick = () => begin({ parts: [{ colours: packed(mixed.cube), way: own.way() }], from: 'scramble', at: 0, time: Date.now() });
+
+// ---- 3. what comes with the next parts: the ready cubes, the guiding
 const LATER = 'This part comes soon.';
-$('choose').onclick = $('scramble').onclick = () => say(LATER);
+$('choose').onclick = () => say(LATER);
 function begin(k) { own.save({ ...k, id: k.id || own.idFor(k) }); screen('photos'); say(LATER); }
 $('tutorialLink').onclick = () => screen('tutorial');
 $('tutorialBack').onclick = $('mixBack').onclick = $('bankBack').onclick = $('mineBack').onclick = () => screen('photos');

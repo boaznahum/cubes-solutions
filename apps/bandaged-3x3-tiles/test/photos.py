@@ -37,7 +37,7 @@ def same(cube, truth):
     return True
 if __name__ == "__main__":
     if len(sys.argv) == 7: print(json.dumps(read(sys.argv[1:]))); sys.exit()
-    truth = json.load(open(os.path.join(TOOLS, "scramble-2026-12-31.json"))); s = json.loads(subprocess.run([sys.executable, os.path.join(HERE, "solved.py")], capture_output=True, text=True, check=True).stdout)
+    truth = json.load(open(os.path.join(TOOLS, "scramble-2026-12-31.json"))); s = json.load(open(os.path.join(TOOLS, "../../guides/bandaged-3x3-tiles/cube.json")))
     solved = {f: [" ".join(r) for r in grid(s, f)] for f in "UDLRFB"}
     jobs = [(p, k) for p in ("scrambled", "scrambled-blurred", "solved") for k in KINDS]
     def one(job):

@@ -30,10 +30,12 @@ export function reader(solved) {
   }
   /** The nearest cube of a search, with how each face was held, and the squares that looked like another colour (odd). */
   const found = (seen, [a]) => ({ cube: a.cube.copy(), ways: a.ways, odd: [...FACES].flatMap(f => seen[f].far.map((d, k) => [cell(f, WAY[a.ways[f]][k]), first(d)])).filter(([id, x]) => a.cube.colours[id] !== x).map(([id]) => id) });
-  /** The reader says which colours some squares have: fixed: [{face, k: the square of the photo, colour}]. The nearest cube that has them, so one tap can put right all that was read wrong; null: no cube has them all. */
+  /** The reader says which colours some squares have: fixed: [{face, k: the square of the photo, colour}]. The nearest cube that has them, so one tap can put right all that was read wrong; null: no cube near what was seen has them all. */
   function mend(seen, fixed) {
-    const now = Object.fromEntries([...FACES].map(f => [f, { ...seen[f], far: seen[f].far.map((d, k) => { const x = fixed.find(x => x.face === f && x.k === k); return x ? Object.fromEntries(CS.map(c => [c, c === x.colour ? 0 : SURELY])) : d; }) }])), list = cubes.search(now, 0, { limit: SURELY - 1 });
-    return list.length ? found(now, list) : null;
+    const now = Object.fromEntries([...FACES].map(f => [f, { ...seen[f], far: seen[f].far.map((d, k) => { const x = fixed.find(x => x.face === f && x.k === k); return x ? Object.fromEntries(CS.map(c => [c, c === x.colour ? 0 : SURELY])) : d; }) }]));
+    const free = [...FACES].flatMap(f => now[f].far).reduce((t, d) => t + d[first(d)], 0);      // what a cube costs that is just as seen
+    for (const more of [50, 120, 190]) { const list = cubes.search(now, 0, { limit: free + more }); if (list.length) return found(now, list); }      // the near ones first, that is a hundred times faster; and one that differs in more than four other squares is no answer
+    return null;
   }
   /** The square of the photo that is this square of the cube */
   const squareOf = (ways, id) => ({ face: id[0], k: WAY[ways[id[0]]].findIndex(k => cell(id[0], k) === id) });
