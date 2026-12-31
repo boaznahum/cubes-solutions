@@ -75,7 +75,7 @@ def turn_by_turn():
 TIMES = {0: "Nothing. Go on below.", 1: "once", 2: "twice", 3: "3 times", 4: "4 times"}
 
 
-def times(part, name, home, goal):
+def times(part, name, home, goal, outside=""):
     """The table of one part: where the corner lies, and how often to do the sequence until it lies at the goal."""
     goes, rows = dict(F.way_of(name)), []
     for at in goes:
@@ -85,6 +85,8 @@ def times(part, name, home, goal):
         rows.append((k, N[at], at_(at)))
     say = lambda k: TIMES[0] if not k else f"{NAMED[name]}, {TIMES[k]}"
     tr = "".join(f'\n    <tr><td><strong>{big(at)}</strong></td><td>{big(say(k))}</td></tr>' for k, n, at in sorted(rows) if n not in home)
+    if outside:                                         # the one place where the loop doesn't come
+        tr += f'\n    <tr><td><strong>{big(at_(M.WBR))}</strong></td><td>{outside}</td></tr>'
     return f'<table class="tight" data-part="{part}">\n    <tr><th>Where is it now?</th><th>Do</th></tr>{tr}\n  </table>'
 
 
@@ -344,9 +346,15 @@ def page():
   <p>{colours(a)} Is it home already? Go to <a href="#part-2">step 2.2</a>.</p>
   {fig("p1-goal", f"The goal of step 2.1: {corner(a)} is home, {at_(a)}.")}
   {BACK}
-  <p><strong>First bring it to top front left.</strong></p>
-  {times("2.1", "loop", [], M.WGO)}
-  <p>Is it <strong>bottom front right</strong>? Then it is not in the loop: <a href="#stuck">turn the cube</a> first.</p>
+  <p><strong>The story:</strong></p>
+  <ol>
+    <li>The loop carries the corner round the cube. Do it until the corner is <strong>top front left</strong>.</li>
+    <li>From there, seven other moves <a href="#home-1">bring it home</a>.</li>
+  </ol>
+  <p>One place is not in the loop: <strong>bottom front right</strong>. If your corner is there, you first <a href="#stuck">turn the whole cube</a>.</p>
+  {BACK}
+  <p><strong>So first bring it to top front left:</strong></p>
+  {times("2.1", "loop", [], M.WGO, '<a href="#stuck">Turn the whole cube</a> first')}
   {BACK}
   {fig("p1-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.1 loop"')}
   {BACK}
@@ -369,7 +377,8 @@ def page():
   <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
-  <p><strong>First bring it to bottom front left.</strong></p>
+  <p><strong>The story:</strong> the loop carries it to <strong>bottom front left</strong>. From there, seven other moves bring it home. This time it is always in the loop.</p>
+  <p><strong>So first bring it to bottom front left:</strong></p>
   {times("2.2", "loop", [], M.WGR)}
   {fig("p2-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.2 loop"')}
   {BACK}
@@ -382,7 +391,7 @@ def page():
   <p>{colours(c)} Is it home already? Go to <a href="#part-4">step 2.4</a>.</p>
   {fig("p3-goal", f"The goal of step 2.3: {corner(c)} is home, {at_(c)}.")}
   {BACK}
-  <p>Here the loop alone is enough:</p>
+  <p><strong>The story:</strong> the loop alone carries it home. It is always in the loop.</p>
   {times("2.3", "loop", [N[M.YBR]], M.YBR)}
   {fig("p3-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top front left to bottom back right. It is home: go to <a href='#part-4'>step 2.4</a>.", ' data-seq="2.3 loop"')}
   {BACK}
@@ -391,7 +400,8 @@ def page():
   <p>{colours(d)} Is it home already? Go to <a href="#top">step 3</a>.</p>
   {fig("p4-goal", f"The goal of step 2.4: {corner(d)} is home, {at_(d)}.")}
   {BACK}
-  <p>No loop now: it would move a corner that is home. Use <strong>the top circle</strong>, which only moves the three corners on top. <strong>First bring the corner to top back left.</strong></p>
+  <p><strong>The story:</strong> no loop now, it would move a corner that is home. <strong>The top circle</strong> moves only the three corners on top. It carries the corner to <strong>top back left</strong>. From there, ten other moves bring it home.</p>
+  <p><strong>So first bring it to top back left:</strong></p>
   {times("2.4", "top", [], M.YGO)}
   {fig("p4-top", f"<strong>The top circle:</strong> {do('top')}. An example: the corner goes from top back right to top back left.", ' data-seq="2.4 loop"')}
   {BACK}
