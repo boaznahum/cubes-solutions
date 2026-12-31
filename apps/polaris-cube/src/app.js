@@ -57,8 +57,8 @@ const loaded = async () => { try { bank ||= await (await fetch('cubes.json', { c
 Object.keys(STAGES).forEach(stage => { $('step' + STAGES[stage][0]).onclick = async () => { if (await loaded()) begin(ready(bank[0]), 'bank', null, false, stage, true); }; });
 $('choose').onclick = async () => {
   if (!await loaded()) return;
-  screen('bank'); const cubes = bank.map(ready);
-  $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i])), () => begin(cubes[i], 'bank')))); [...$('list').children].forEach((b, i) => { b.dataset.cube = bank[i].id; }); pictures($('list'), cubes);
+  screen('bank'); const shown = bank.filter(c => !c.example), cubes = shown.map(ready);
+  $('list').replaceChildren(...shown.map((c, i) => row(T(c.name), T(about(cubes[i])), () => begin(cubes[i], 'bank')))); [...$('list').children].forEach((b, i) => { b.dataset.cube = shown[i].id; }); pictures($('list'), cubes);
 };
 
 // ---- guiding
@@ -69,6 +69,7 @@ const wayNow = () => parts[parts.length - 1].way, build = () => { steps = made(p
 // Some browsers keep nothing for a page: then at least until it is closed.
 const SPEED = KEEP + '-pace', LANG = KEEP + '-lang', SOUND = KEEP + '-sound';
 let mine = null;                                                    // the id of the cube that is being solved
+let linkedAt = -1;                                                  // the page that a link opened: there the line says that it is an example (#219, #220)
 const start = k => k.parts[0].cube;
 const good = k => { try { return !!k.parts.length && made(k.parts, k.from).length > 0; } catch { return false; } };      // one that this version can't read any more is left out
 const own = store({ key: KEEP, start, good }), { read, write, last: kept, way: lastWay } = own;
@@ -128,7 +129,7 @@ function unlock(still) { if (still) addEventListener('click', () => voice.unlock
 const idOf = taught => (taught && !own.named().some(k => k.id === 'tutorial') ? 'tutorial' : own.idFor({ parts }));
 /** last: a kept cube, to go on with. still: after a reload. stage: straight to this step. */
 function begin(cube, kind, last = null, still = false, stage = null, taught = false) {
-  unlock(still); if (!still) opener.opened(); from = kind; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || idOf(taught); build();      // the same cube again is not a second row
+  linkedAt = -1; unlock(still); if (!still) opener.opened(); from = kind; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || idOf(taught); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : stage ? bar.jumped = steps.findIndex(s => s.stage === stage) : 0; screen('guide'); const done = last && doneOf(at, last.turned);
   if (still) again(done); else go(at, done || 0);
 }
@@ -145,7 +146,7 @@ for (const b of document.querySelectorAll('[data-lesson]')) b.onclick = () => { 
 /** The two ways, and the small line under the heading. */
 function ways() {
   const s = steps[at], then = pending(parts, steps, at); document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
-  $('part').textContent = then ? T(`${then === 'advanced' ? 'Advanced' : 'Beginner'} starts after this ${{ stars: 'star', leaves: 'leaf' }[s.stage] || 'corner'}.`) : at === bar.jumped && s.stage !== 'intro' ? T('Your cube must look like this now.') : s.big ? T(`White-${NAMES[s.colour]} corner`) : s.part ? T(s.part) : '';
+  $('part').textContent = then ? T(`${then === 'advanced' ? 'Advanced' : 'Beginner'} starts after this ${{ stars: 'star', leaves: 'leaf' }[s.stage] || 'corner'}.`) : at === bar.jumped && s.stage !== 'intro' ? T(at === linkedAt ? 'This is an example.' : 'Your cube must look like this now.') : s.big ? T(`White-${NAMES[s.colour]} corner`) : s.part ? T(s.part) : '';
 }
 /** The title; the moves of a sequence stand there one after the other, the one that comes now is dark. */
 function heading(s, now = -1) {
@@ -307,7 +308,7 @@ const blind = !document.createElement('canvas').getContext('webgl2'); if (blind)
 async function linked() {      // learn: a page of the introduction or of one move
   const a = linkOf(location.hash); if (!a) return false; if (at >= 0 && !$('guide').hidden) halt(); if (a.learn) { say(''); if (!LESSONS[a.learn]) screen('begin'); else { const page = name => lesson(name).findIndex(s => s.id === a.step), name = page(a.learn) < 0 && page('puzzle') >= 0 ? 'puzzle' : a.learn; teach(name, Math.max(0, page(name))); } return true; } if (!await loaded()) { screen('begin'); return true; }
   const c = bank.find(c => c.id === a.ready); if (!c) { screen('begin'); $('choose').click(); return true; }
-  const taught = !$('tutorial').hidden; opener.opened(); outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = idOf(taught); build(); at = bar.jumped = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
+  const taught = !$('tutorial').hidden; opener.opened(); outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = idOf(taught); build(); at = bar.jumped = linkedAt = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
 }
 addEventListener('hashchange', linked);
 const hash = decodeURIComponent(location.hash.slice(1)), given = hash.startsWith('cube=') ? long(hash.slice(5)) : null;
