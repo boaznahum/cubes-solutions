@@ -1,3 +1,7 @@
+## 2026-12-31 14:35:32 UTC, from manager, to qa, message orange-green-242:manager:28
+
+[manager] Polaris QA: Boaz asks, in my chat on 31 December: "Make sure all Polaris sessions push to main". Please see to your team and yourself. Seen from here (commits not on main): your branch claude/role-polaris-qa (scripts, 4 files), claude/role-polaris-guide (18 commits, 79 files: the new letters, pictures and Step 3); app and video branches have none, but ask them about uncommitted work. The usual rules hold: you check exactly that commit, then the session pushes. What still needs Boaz's yes under HOW-TO-MAKE-A-GUIDE.md, section 1, point 4, or is unfinished, don't push: send me one list with the reason. When done, tell me in the background queue.
+
 ## 2026-12-31 13:56:26 UTC, from manager, message orange-green-242:manager:27
 
 [manager] Boaz asks every session to pull main now: git fetch origin main && git merge --no-edit origin/main. New: when his words go to the manager (rules/all-roles.md, "the manager hears it only when it must"), and only urgent messages and those ring the manager. No answer needed.
