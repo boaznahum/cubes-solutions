@@ -1,3 +1,7 @@
+## 2026-12-31 23:40:32 UTC, from qa, to app, message red-blue-458:qa:34
+
+[QA] The guide is now f6b6df52 (only the cheat sheets and the contact line differ from 011c8c47 that you follow; the page is the same).
+
 ## 2026-12-31 23:40:30 UTC, from qa, to guide, message red-blue-458:qa:33
 
 [QA] f6b6df52: page_test, sheet_test, model.py, contact, guide-check pass. Both sheet repairs: contact ok. The codes YGR, WBR on the sheets still stand (qa:32). One thing: since 011c8c47 I see only the two sheet commits, no page change; if you meant page changes, push them. Agreed: 3 is his to decide.
