@@ -16,12 +16,15 @@
 
 **One inbox for all sessions** (Boaz, 2026-12-29: "a generic protocol between all sessions"). It replaces "`send_message`; refused: the inbox" everywhere.
 
-1. **Every message goes through the git inbox:** `bash tools/talk.sh send ID ME TO < message.md`. `TO` is the name in the talk (`qa`, `app`, `guide`, `video`): only that one is woken. Without `TO`, all of the talk.
-2. It prints the message's number, `message ID:ME:N`. A reply names the number it answers. A number you have handled already: nothing to do.
-3. **Listen always,** in the background: `bash tools/role.sh listen`. It ends with a message, or after 55 minutes (the cache lasts an hour, so that wake is cheap). Woken: **first start it again, then handle what came.**
-4. **`send_message` only for something urgent** (a shut-down, with `priority: "now"`, because it interrupts a running turn). First write to the inbox, then send one line: `inbox: message ID:ME:N`. Refused: nothing more to do, the inbox delivers.
-5. No step for 75 minutes: the listener is gone. `bash tools/role.sh silent` names such sessions; the QA looks at its team, the manager at all.
-6. The manager is not part of this: it has its background queue, below.
+**Nobody wakes on a timer** (Boaz, 2026-12-31: "Make sure that no workers even manager is waked on timer [...] I want to see zero usage on idle"). A session with nothing to do has nothing in the background and costs nothing. A message wakes it, nothing else.
+
+1. **Every message goes through the git inbox:** `bash tools/talk.sh send ID ME TO < message.md`. `TO` is the name in the talk (`qa`, `app`, `guide`, `video`): only that one is rung. Without `TO`, all of the talk.
+2. **Then ring:** a push wakes nobody. The script prints whom: `RING x-qa NOW ...`. Do it at once with `send_message` (tool of `claude-code-remote`), the one line that it gives, nothing more: `inbox: message ID:ME:N`. Refused or failed: don't try another way; the other one reads it before its next turn ends, and you tell the manager in one line which pair it was.
+3. The number `message ID:ME:N`: a reply names the number it answers. A number you have handled already: nothing to do.
+4. **You read** with `bash tools/role.sh news` (one look, all your talks): when you start, when you are rung, and before you end a turn. Never a listener, a waiting loop or a wake-up on a timer for messages. A background command for your own work (a test, a build, the wait until the site is live) is fine: it ends.
+5. Something urgent (a shut-down): the same bell with `priority: "now"`, because it interrupts a running turn.
+6. You wait for an answer: end your turn. Nothing comes for long: at your next wake `bash tools/role.sh silent` names who has a message unread; ring that one.
+7. The manager is not part of this: it has its background queue, below.
 
 **Nobody messages the manager: write in its background queue** (Boaz, 2026-12-28: the manager wakes at most once in T minutes)
 
@@ -36,9 +39,9 @@
 
 ## A clear request (Boaz, 2026-12-29: no restarts any more; a session gets ready and Boaz types `/clear`)
 
-- A talk message "Clear request for ROLE" (the manager gets it in its background queue): finish or note the step you are in, commit, then `bash tools/role.sh clear-ready < memory.md` and stop. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
+- The hook says that your context is full, or a talk message "Clear request for ROLE" comes (the manager gets it in its background queue): finish or note the step you are in, commit, then `bash tools/role.sh clear-ready < memory.md` and stop. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
 - `clear-ready` saves and tells the manager. The manager puts its line under "Clear requests" in `QUESTIONS.md`; Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. The line goes out when the queue says "CLEARED".
-- **When to clear** (Boaz, 2026-12-30; it replaces the 120 minutes): by the context, of 400,000 tokens. The SessionsWatcher asks any session, not `hw`:
+- **When to clear** (Boaz, 2026-12-30; it replaces the 120 minutes): by the context, of 400,000 tokens. Each session is told by its own hook before a message (`role.sh step`, since 2026-12-31; before, the SessionsWatcher asked, on a timer), not `hw` and not the manager:
   - at 60% (240,000): get ready at your next natural break, the task done and all committed;
   - at 75% (300,000): get ready now, also in the middle of a task, and note where you are.
   Compaction, by itself at about 367,000, is only the safety net. Boaz may ask it for any session.

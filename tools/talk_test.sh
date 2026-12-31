@@ -35,43 +35,38 @@ as() {      # ROLE COMMAND ...: in that session
   (cd "$tmp/$r" && CLAUDE_CODE_REMOTE_SESSION_ID="session_S$r" CLAUDE_PROJECT_DIR="$tmp/$r" "$@")
 }
 send() { local from=$1 to=$2; echo "$3" | as "$from" bash "$here/talk.sh" send t-1 "$from" $to; }
-listen() { as "$1" timeout 60 bash "$here/role.sh" listen; }
+listen() { as "$1" timeout 60 bash "$here/role.sh" news; }
 
-# 1. a message wakes the one it is for, and nobody else
-listen app > "$tmp/app.out" & app=$!
-LISTEN_SECONDS=8 listen guide > "$tmp/guide.out" & guide=$!
-sleep 2
+# 1. a message says whom to ring, and only that one gets it
 out=$(send qa app "do the menu")
 has "the sender gets the number of the message" "message t-1:qa:1" "$out"
-wait $app; code=$?
-[ $code = 0 ] && ok "the listener of the one it is for ends" || bad "app's listener ended with $code"
-has "it prints the message" "do the menu" "$(cat "$tmp/app.out")"
-has "and its number" "message t-1:qa:1" "$(cat "$tmp/app.out")"
-wait $guide; code=$?
-[ $code = 1 ] && ok "another one of the talk is not woken" || bad "guide's listener ended with $code: $(cat "$tmp/guide.out")"
-hasnt "and doesn't see the message" "do the menu" "$(cat "$tmp/guide.out")"
+has "and whom to ring" 'RING x-app NOW, nobody listens: send_message, session_id session_Sapp, message "inbox: message t-1:qa:1"' "$out"
+hasnt "nobody else is rung" "x-guide" "$out"
+out=$(listen app)
+has "the one it is for reads it" "do the menu" "$out"
+hasnt "another one of the talk doesn't see it" "do the menu" "$(listen guide)"
 
-# 2. nothing twice: the next listener finds nothing, and ends by its own time
-out=$(LISTEN_SECONDS=3 listen app); code=$?
-[ $code = 1 ] && ok "with nothing new it ends after its time" || bad "second listen ended with $code"
-hasnt "the same message is not handled twice" "do the menu" "$out"
+# 2. nothing twice, and one look only: nothing waits
+start=$SECONDS; out=$(listen app)
+has "with nothing new it says so" "nothing new" "$out"
+[ $((SECONDS - start)) -lt 5 ] && ok "and ends at once" || bad "it waited"
+has "the old listener ends at once too, and says not to start it again" "DON'T start this again" "$(as app timeout 20 bash "$here/role.sh" listen)"
 
-# 3. nobody listens (busy): the messages wait, and come together, oldest first
+# 3. nobody looked (busy): the messages wait, and come together, oldest first
 send qa app "first" > /dev/null; send qa app "second" > /dev/null
 out=$(listen app)
-has "a waiting message is delivered" "message t-1:qa:2" "$out"
+has "a waiting message is delivered" "message t-1:qa:3" "$out"
 [ "$(grep -o 'first\|second' <<< "$out" | tr '\n' ' ')" = "first second " ] && ok "oldest first" || bad "order: $out"
 
 # 4. without a receiver: all of the talk
-send qa "" "for all" > /dev/null
+out=$(send qa "" "for all")
+has "both are to be rung" "RING x-app" "$out"; has "both" "RING x-guide" "$out"; hasnt "not the sender" "RING x-qa" "$out"
 has "app gets it" "for all" "$(listen app)"
 has "guide gets it, and not what was for app" "for all" "$(out=$(listen guide); echo "$out")"
 
 # 5. an answer comes back, and the number it answers with it
-listen qa > "$tmp/qa.out" & qa=$!
 send app qa "done, answers t-1:qa:1" > /dev/null
-wait $qa
-has "the QA is woken by the answer" "answers t-1:qa:1" "$(cat "$tmp/qa.out")"
+has "the QA reads the answer" "answers t-1:qa:1" "$(listen qa)"
 
 # 6. talk.sh wait (the computer at home) filters the same way
 send qa guide "only guide" > /dev/null; send qa app "only app" > /dev/null
@@ -79,20 +74,32 @@ out=$(as guide bash "$here/talk.sh" wait t-1 guide)
 has "wait: my message" "only guide" "$out"
 hasnt "wait: not the other's" "only app" "$out"
 
-# 7. a session whose last step is old is named: its listener is gone
+# 7. a session with a message that it hasn't read is named; an idle one with nothing unread is not
 cd "$tmp/seed" && git fetch -q origin claude/step2-video-inbox && git reset -q --hard origin/claude/step2-video-inbox
-mkdir -p runs; echo "last: $(($(date +%s) - 6000))" > runs/x-app.md; echo "last: $(date +%s)" > runs/x-qa.md
+mkdir -p runs; echo "last: $(($(date +%s) - 9000))" > runs/x-app.md; echo "last: $(($(date +%s) - 9000))" > runs/x-guide.md
 printf 'title: manager\nsession: Sm\nstate: working since now\n' > roles/manager.md; echo "last: 1" > runs/manager.md
+{ printf '## %s UTC, from qa, to app, message t-1:qa:99\n\nold\n\n' "$(date -u -d '-1 hour' '+%Y-%m-%d %H:%M:%S')"; } > talks/t-1/qa.md; : > talks/t-1/app.md
 git add -A && git commit -q -m runs && git push -q origin HEAD:claude/step2-video-inbox
 out=$(as qa bash "$here/role.sh" silent)
-has "silent: the one with no step" "x-app: no step for 100 minutes" "$out"
-hasnt "silent: not a living one" "x-qa" "$out"
-hasnt "silent: not the manager, it has no listener of this kind" "manager" "$out"
+has "silent: the one that hasn't read its message" "x-app has not read: t-1:qa:99" "$out"
+hasnt "silent: not one that is only idle" "x-guide" "$out"
+hasnt "silent: not the manager" "manager" "$out"
+sed -i 's/^state: .*/state: ready to end/' roles/x-guide.md; git add -A && git commit -q -m ended && git push -q origin HEAD:claude/step2-video-inbox
+out=$(send qa guide "later"); has "a session that has ended is not rung" "x-guide is not at work" "$out"; hasnt "no ring" "RING" "$out"
+
+# 8. the context: a session asks itself for a clear, once at 60% and once at 75%
+export HOME="$tmp/home"; mkdir -p "$HOME/.claude/projects/p"; step() { echo "{\"type\":\"assistant\",\"timestamp\":\"$(date -u +%FT%TZ)\",\"message\":{\"model\":\"claude-opus-x\",\"usage\":{\"input_tokens\":$1}}}" >> "$HOME/.claude/projects/p/one.jsonl"; as app env CLAUDE_CODE_SESSION_ID=one bash "$here/role.sh" step; }
+[ -z "$(step 100000)" ] && ok "full: nothing at 25%" || bad "full: said something at 25%"
+has "full: 60%" "next natural break" "$(step 250000)"
+[ -z "$(step 260000)" ] && ok "full: said once" || bad "full: twice"
+has "full: 75%" "now, also in the middle" "$(step 310000)"
+step 9000 > /dev/null; has "full: after a clear it counts anew" "next natural break" "$(step 250000)"
+sleep 4; git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; has "step: the last step is noted" "context: " "$(git -C "$tmp/seed" show FETCH_HEAD:runs/x-app.md)"
 
 # 9. clear requests: asked, ready (to the manager's queue), cleared (out of the queue), and when due again
 mkdir -p "$tmp/seed/tools"; inbox() { git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; git -C "$tmp/seed" show "FETCH_HEAD:$1" 2>/dev/null; }
-listen qa >/dev/null 2>&1; as app bash "$here/role.sh" clear-ask x-qa >/dev/null
-has "clear: the asked session is woken" "Clear request for x-qa" "$(listen qa)"
+listen qa >/dev/null 2>&1; has "clear: the asker is told to ring" "RING x-qa" "$(as app bash "$here/role.sh" clear-ask x-qa)"
+has "clear: the asked session reads it" "Clear request for x-qa" "$(listen qa)"
 has "clear: noted as asked" "state: asked" "$(inbox clear/x-qa.md)"
 echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
 has "clear: the manager is told" "CLEAR REQUEST: x-qa is ready" "$(inbox manager/raw.md)"
@@ -118,8 +125,5 @@ import due
 print(due.night(1767225600), due.night(1767225600 + 36000))')     # 02:00 and 12:00 in Jerusalem
 has "clear: nobody is asked at night" "True False" "$out"
 has "clear: due at 60% of the context, again at 75%, not while one is open" "240000 None None None None 300000" "$due"
-
-# 8. the default is under the hour of the cache
-grep -q 'LISTEN_SECONDS:-3300' "$here/talk.sh" && ok "a listener lasts 55 minutes" || bad "the default is not 55 minutes"
 
 [ $fails = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
