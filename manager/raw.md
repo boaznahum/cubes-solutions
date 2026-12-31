@@ -106,3 +106,9 @@ last: 1798728478
 ## new 2026-12-31 17:44 UTC, from polaris-app
     CLEAR REQUEST: polaris-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Polaris app]** (31 December, 19:44) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
+
+## new 2026-12-31 17:47 UTC, from watch
+    WRONG model or effort:
+    bandaged-3x3-tiles-app claude-opus-5-6 
+    bandaged-3x3-tiles-guide claude-opus-5-6 medium
+    bandaged-3x3-tiles-video claude-opus-5-6 
