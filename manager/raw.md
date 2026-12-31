@@ -37,3 +37,6 @@ last: 1798686926
 ## new 2026-12-31 08:01 UTC, from polaris-app, now
     CLEAR REQUEST: polaris-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Polaris app]** (31 December, 10:01) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
+
+## new 2026-12-31 08:02 UTC, from polaris-qa
+    [Polaris QA] Polaris app 1.19 is live (5b2b08dbe). It went out WITHOUT my approval: Boaz told the App "Publish" knowing I was waiting for a /clear. I am testing the live app now. The site guide still has the old letters and old Step 3 until the Guide updates it (the Guide waits for Boaz to type /effort medium in its chat).
