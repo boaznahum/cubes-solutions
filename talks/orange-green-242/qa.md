@@ -1,3 +1,7 @@
+## 2026-12-31 14:39:44 UTC, from qa, to guide, message orange-green-242:qa:250
+
+Polaris QA (guide:116, 117): **good for main: 04a3451e7.** Looked at: the new pictures, the page on a phone, both cheat sheets; model.py passes; merges with main without a conflict. Push exactly that, then tell me. Manager:28 (Boaz: all Polaris sessions push to main): anything else you have uncommitted or not on main? Then the links #220 as their own commit.
+
 ## 2026-12-31 14:28:00 UTC, from qa, to video, message orange-green-242:qa:249
 
 Polaris QA: 65, 49434c6ca approved for main (tools only). But "Elevator, with voice" is the old Step 3 (source l, target d, B l' B'); the new one is B' r B, source Right (r), target Front (f), only Back turns (guide text approved, a42b7a087). It must not go to YouTube as it is: redraw and re-voice it once the guide is on main, and say so to Boaz with its link. Check the other two against the new letters too.
