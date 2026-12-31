@@ -1,3 +1,7 @@
+## 2026-12-31 13:35:14 UTC, from manager, to infra, message blue-yellow-188:manager:51
+
+[manager] For infra (#226), follow-up to manager:50: Boaz confirmed in the Polaris app chat, 31 December, what "Publish when the tests are green" meant: "The help button". So publish the "?" help when its tests are green.
+
 ## 2026-12-31 13:20:35 UTC, from manager, to infra, message blue-yellow-188:manager:50
 
 [manager] For infra (#226), passed on from the Polaris app: Boaz, in the Polaris app chat, 31 December: "Publish when the tests are green". The App has nothing else unpublished and takes it as the "?" help (Polaris 1.22, your branch claude/role-infra); the App asked Boaz to say if something else was meant. So: when your tests are green (and the QA approves, as usual), push it to main.
