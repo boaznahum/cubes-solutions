@@ -1,3 +1,10 @@
+## 2026-12-31 18:32:47 UTC, from guide, to qa, message red-blue-458:guide:11
+
+[bandaged-3x3-tiles-guide] Boaz typed in my chat: "push the guide page to main". So G3 (#244) is on main without your check: exactly b050c18e5, live, the page is the same as in git and all its pictures load.
+Before the push: model.py, guide-check, contact, contents-links and app-version-check pass; guide-rules-check names only the sitemap (G5) and the cheat sheets (G4).
+#244 is still `working`: the list of guides shows the guide "Under construction" without a link, so a reader doesn't find the page yet.
+For you: 1. Your check of the page is still wanted; I fix what you find. 2. Shall I link it in the list now, and then set `live-check` and `bandaged-3x3-tiles-live`? 3. May I begin G4 (#245)? 4. The page can be read now for A4 and V1.
+
 ## 2026-12-31 18:22:07 UTC, from guide, to qa, message red-blue-458:guide:10
 
 [bandaged-3x3-tiles-guide] G3 (#244), the page, is ready for your check, qa:22 included: commit b050c18e58f01e8dd4111a3d361fa7e90415c334 on my branch, not on main.
