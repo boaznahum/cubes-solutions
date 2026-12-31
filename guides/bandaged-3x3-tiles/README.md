@@ -54,6 +54,8 @@ Boaz tried our own steps 2 to 4 on his cube ("four very long algorithms to do a 
 
 **Words:** a **face** of the cube, not "side" (Boaz, 1 January: "you usually use the term face").
 
+**The bottom:** an outlined corner or centre (pink, or its place in blue) with a tile at the bottom: the picture also shows the shadow of the bottom (Boaz, 1 January: "I don't need to guess that the bottom is the red"). `P` in `figures.py` adds it by itself; the black-and-white sheet doesn't have it.
+
 **How a step is written** (Boaz, 31 December: "before after what? What is the purpose of this step?", "now it is in top back left, now you need to do the move"): no "before" and "after", no example. Each picture has a sentence above it: **Now it is (place). Do (moves).** The arrow shows where the moves take it, and the next picture begins there: "Now it is ...". The last one: "It is home. Step 2.1 is finished." The reader starts at the picture where his corner is and only goes down (`now` in `figures.py` and `page.py`). A case that needs something first (part A) stands before the normal way. Each sub-step has a number (2.1.1) and begins with **Now:** (where the corner is), its **goal**, and **What to do** with the moves. Where the whole cube must be turned, one picture shows the whole flow: before, algorithm, after, algorithm, after (`into-loop`; Boaz, 1 January: "the before, the algorithm, the after ... till we reach that it is in the loop").
 
 ## The method before it (#243, our own; steps 2 to 4 are no longer on the page, the app and the video may still have them)

@@ -64,6 +64,10 @@ class P:
         # hold "blue": the other way round it, blue on top, orange in front, white on the right
         self.held = held = {"orange": lambda q: (q[2], q[0], q[1]), "blue": lambda q: (q[1], q[2], q[0]), "white": tuple}[hold]
         self.tiles = [(c, held(n), tuple(held(q) for q in ps), M.BLOCK_OF[homes[0]]) for (c, n, ps), (_, homes) in zip(M.tiles(st), M.TILES)]
+        if not BW and "bottom" not in shadows:              # an outlined corner or centre with a tile at the bottom: the bottom is shown too (Boaz, 1 January)
+            to = [self.block(b) for b in cyan]
+            if any(n == HIDDEN["bottom"] and (b in pink or (n, ps) in marks or any(set(ps) <= c for c in to)) for _, n, ps, b in self.tiles):
+                self.shadows = (*shadows, "bottom")
 
     def block(self, place):
         """The pieces of a pair place, as this panel shows them."""
