@@ -72,11 +72,11 @@ def turn_by_turn():
     return "\n  ".join(out)
 
 
-def now(step, words, second=""):
-    """The "Now" sentences with their pictures. words: what to say at the place where it stops; second: a heading before that place."""
+def now(step, words, second="", outside=""):
+    """The "Now" sentences with their pictures. words: what to say at the place where it stops; second: a heading before that place; outside: the place that is not in the loop."""
     pair, nm, goal, last = F.GO_HOME[step]
     rows, out = F.now(step), []
-    out.append("<p><strong>Where is it now?</strong> Start there, and go on down until it is home:</p>\n  <ul>"
+    out.append("<p><strong>Where is it now?</strong> Start there, and go on down until it is home:</p>\n  <ul>" + outside
                + "".join(f'\n    <li><a href="#{n}">{at_(x)}</a></li>' for n, x, s, _ in rows if s) + "\n  </ul>\n  " + BACK)
     for n, x, s, y in rows:
         head = f"Now it is {at_(x)}."
@@ -380,13 +380,13 @@ def page():
   <h4>Sub-goal 1: bring it to top front left</h4>
   {fig("loop", "What one loop does: every corner goes along its arrow, to the next place.")}
   {BACK}
-  {now(1, "Sub-goal 1 is reached.", "<h4>Sub-goal 2: bring it home</h4>")}
+  {now(1, "Sub-goal 1 is reached.", "<h4>Sub-goal 2: bring it home</h4>", '\n    <li><strong>bottom front right</strong>: not in the loop. <a href="#stuck">Part A</a> first.</li>')}
 
   <h3 id="part-2">Step 2.2: the {b} corner</h3>
   <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
-  <p><strong>The story:</strong> the corner is always in the loop now, but <strong>its home is not</strong>. So the loop carries it to <strong>bottom front left</strong>, and from there seven other moves bring it home.</p>
+  <p><strong>The story:</strong> two places are not in the loop. In one of them, bottom back left, the corner of step 2.1 is already home. The other one is <strong>the home of this corner</strong>. So your corner is always in the loop, but its home is not. The loop carries it to <strong>bottom front left</strong>, and from there seven other moves bring it home.</p>
   <p>So this step has two sub-goals:</p>
   <ul>
     <li><strong>Sub-goal 1:</strong> the corner is <strong>bottom front left</strong>. The loop brings it there.</li>
