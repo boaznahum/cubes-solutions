@@ -56,15 +56,15 @@ flat = lambda v, s: ((v[0] - v[2]) * C30 * s, ((v[0] + v[2]) * .5 - v[1]) * s)
 class P:
     """One panel. st: the cube. show: the blocks in colour (None: all). shadows: hidden faces. turn: the turn to do now, as an arrow.
     pink: blocks outlined. cyan: pair places outlined. ways: [(pair place, pair place)] arrows. numbers: {place name: text} or a list
-    of (outward side, place, text). whole: 1 or -1, the whole cube turns round the single corner, clockwise or back. title: above the cube; marks: tiles outlined, [(side, places)]; arrows: [(point, point)], straight; mono: a title in the letters of a sequence; sub: a small line under it."""
+    of (outward side, place, text). small: for the cheat sheet, without the bottom. whole: 1 or -1, the whole cube turns round the single corner, clockwise or back. title: above the cube; marks: tiles outlined, [(side, places)]; arrows: [(point, point)], straight; mono: a title in the letters of a sequence; sub: a small line under it."""
 
-    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=(), hold="white", whole=0):
+    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=(), hold="white", whole=0, small=False):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         # hold "orange": the whole cube turned round the single corner, orange on top, white in front, blue on the right
         # hold "blue": the other way round it, blue on top, orange in front, white on the right
         self.held = held = {"orange": lambda q: (q[2], q[0], q[1]), "blue": lambda q: (q[1], q[2], q[0]), "white": tuple}[hold]
         self.tiles = [(c, held(n), tuple(held(q) for q in ps), M.BLOCK_OF[homes[0]]) for (c, n, ps), (_, homes) in zip(M.tiles(st), M.TILES)]
-        if not BW and "bottom" not in shadows:              # an outlined corner or centre with a tile at the bottom: the bottom is shown too (Boaz, 1 January)
+        if not BW and not small and "bottom" not in shadows:              # an outlined corner or centre with a tile at the bottom: the bottom is shown too (Boaz, 1 January)
             to = [self.block(b) for b in cyan]
             if any(n == HIDDEN["bottom"] and (b in pink or (n, ps) in marks or any(set(ps) <= c for c in to)) for _, n, ps, b in self.tiles):
                 self.shadows = (*shadows, "bottom")
@@ -246,23 +246,23 @@ def lines_of(moves):
     return [" ".join(t[sum(size[:i]):sum(size[:i + 1])]) for i in range(k)]
 
 
-def strip(name, label, panels, cols=2, go=None, big=38):
+def strip(name, label, panels, cols=2, go=None, big=38, tight=False):
     """Write NAME.svg and NAME-wide.svg. go: the moves between two panels, drawn at an arrow from the one to the other;
     a list: the moves (and after | a word) between each two, all cubes from top to bottom.
-    big: how large a cube is at most on a phone. The words stand above the cube, or, beside a back that floats high, in the empty corner."""
+    big: how large a cube is at most on a phone. tight: one file, no room beside the cube (cheat sheet). The words stand above the cube, or, beside a back that floats high, in the empty corner."""
     if len(sys.argv) > 1 and not any(a in name for a in sys.argv[1:]):
         return
     rs = [reach(p.shadows) for p in panels]
     words = 26 * any(p.title for p in panels) + 19 * any(p.sub for p in panels)
     flow = isinstance(go, list)
-    for wide in (False, True)[:1 if BW else 2]:
+    for wide in (False, True)[:1 if BW or tight else 2]:
         file, wide = name + ("-wide" if wide else ""), wide and not flow
         n = min(cols, len(panels)) if wide else 1
         rows = [range(k, min(k + n, len(panels))) for k in range(0, len(panels), n)]
         broad = max(r[0] + r[1] for r in rs)            # the widest panel sets the size of all cubes
         s = min(34, (820 / n - 16 - (100 if go else 0)) / broad) if wide else min(big, 324 / broad)
         cw, gap = broad * s + 16, (112 if wide else 74) if go else 0
-        w = n * cw + (n - 1) * gap if wide else 340
+        w = n * cw + (n - 1) * gap if wide else broad * s + 8 if tight else 340
         sh, y = Sheet(), 0
         for row in rows:
             up, down = (max(rs[k][i] for k in row) * s for i in (2, 3))
@@ -475,6 +475,13 @@ def fig_parts():
               [P(M.part_start(q), str(k), q, show=FRAME, shadows=(), pink=["single"]) for k, q in enumerate(seqs, 1)], 3)
 
 
+def fig_sheet():
+    """The cubes of step 1 that need moves, one by one, for the cheat sheet (its moves stand under them in the HTML)."""
+    for part, seqs in M.PARTS.items():
+        for k, q in enumerate(seqs, 1):
+            strip(("bw-" if BW else "") + f"s-{part}-{k}", f"The cube before {q.replace(chr(39), '&#39;')}", [P(M.part_start(q), show=FRAME, shadows=(), pink=["single"], small=True)], 1, tight=True)
+
+
 def way_of(name):
     """The places a sequence sends round, in order, with an arrow from each to the next."""
     rounds = next(c for _, s, c in M.CHECKS if s == M.from_hand(M.LAYER[name]))
@@ -587,6 +594,7 @@ def fig_bw():
     BW = True
     fig_rounds()
     strip("bw-goal-1", "The goal of step 1: every tile lies as on the solved cube; the centres and the single corner have letters, the other corners are grey", [goal_panel(1)], 1)
+    fig_sheet()
     BW = False
 
 
@@ -622,7 +630,7 @@ def draw_all():
     """All groups side by side, into OUT."""
     os.makedirs(OUT, exist_ok=True)
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        for names in pool.map(drawn, (fig_layer, fig_turns, fig_new_hold, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_home, fig_parts, fig_icon, fig_bw)):
+        for names in pool.map(drawn, (fig_layer, fig_turns, fig_new_hold, fig_jaap, fig_goals, fig_puzzle, fig_free, fig_moves, fig_home, fig_parts, fig_sheet, fig_icon, fig_bw)):
             DRAWN.update(names)
 
 

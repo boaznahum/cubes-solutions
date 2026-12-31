@@ -41,6 +41,21 @@ def round_card(name, title, bw, more=""):
     </section>'''
 
 
+CASES = {"blue": ("Blue doesn't turn", "Green turns? Turn it until it looks like 2."),
+         "orange": ("Orange and green don't turn", "Outlined: the single corner."),
+         "last": ("All three are right, but not ready", "No outline? The single corner is behind.")}
+
+
+def cases(bw):
+    """The 22 cubes of step 1 that need moves, each with its own."""
+    out = []
+    for part, seqs in M.PARTS.items():
+        head, say = CASES[part]
+        cubes = "".join(f'<div><b>{k}</b><img src="img/{"bw-" if bw else ""}s-{part}-{k}.svg?v={V}" alt="Cube {k}: {head}">{code(q)}</div>' for k, q in enumerate(seqs, 1))
+        out.append(f'<div class="case {part}"><p><strong>{head}.</strong> {say}</p><div class="cubes">{cubes}</div></div>')
+    return "\n      ".join(out)
+
+
 def advanced():
     out = []
     for word, (p, rows) in zip(("First", "Second", "Third", "Fourth", "Fifth"), M.JAAP.items()):
@@ -79,16 +94,20 @@ def sheet(bw):
   .cheat-card ul, .cheat-card ol {{ margin: 4px 0; padding-left: 20px; }}
   .adv {{ margin-top: 10px; }} .adv ul {{ list-style: none; padding: 0; }} .adv li {{ margin: 3px 0; }} .adv li span {{ margin-left: 6px; }}
   .adv .all {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 4px 16px; }}
+  .col {{ display: contents; }} .stuck {{ margin-top: 10px; }} .cubes {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }}
+  .cubes div {{ text-align: center; font-size: .8rem; }} .cheat-card .cubes img {{ display: block; width: 100%; max-width: 130px; margin: 0 auto; }} .cubes code {{ font-size: .72rem; }}
   @media print {{
-    body.cheat {{ font-size: 8.5pt; }} .lead2 {{ font-size: 8pt; margin: 2px 0 5px; }}
-    .cheat-grid {{ display: block; columns: 3; column-gap: 6px; padding-right: 1px; }}
+    .cheat-card.stuck {{ margin: 0 0 5px; }} .cases {{ display: grid; grid-template-columns: 2fr 5fr 5fr; gap: 6px; }} .cases .case p {{ min-height: 2.5em; font-size: 7pt; line-height: 1.2; margin: 0; }}
+    .cubes {{ gap: 2px; grid-template-columns: repeat(5, 1fr); }} .blue .cubes {{ grid-template-columns: repeat(2, 1fr); }}
+    .cubes div {{ font-size: 7pt; line-height: 1.1; }} .cheat-card .cubes img {{ max-width: 84%; margin: 0 auto; }} .cheat-card .cubes code {{ font-size: 5.8pt; padding: 0; background: none; border: 0; }}
+    body.cheat {{ font-size: 8.5pt; }} .lead2 {{ font-size: 8pt; line-height: 1.35; margin: 2px 0 5px; }}
+    .cheat-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }} .cheat-grid .col {{ display: block; }}
     .cheat-card {{ margin-bottom: 5px; font-size: 8pt; line-height: 1.28; padding: 4px 6px; }}
     .cheat-card h2 {{ font-size: 10pt; margin: 0 0 2px; }} .cheat-card p {{ margin: 2px 0; }} .cheat-card code {{ font-size: 7.2pt; padding: 0 1px; }}
-    .cheat-card img {{ max-width: 68%; margin: 1px auto; }}
+    .cheat-card img {{ max-width: 60%; margin: 1px auto; }}
     .cheat-card ul, .cheat-card ol {{ margin: 2px 0; padding-left: 14px; }}
     .cheat-card td, .cheat-card th {{ padding: 0 4px; }} .cheat-card table {{ margin: 2px 0; }}
-    .cheat-card.strip {{ column-span: all; }}
-    .adv {{ margin: 0; }} .cheat-card.adv ul {{ padding: 0; }} .adv li {{ margin: 0; }} .adv .all {{ display: block; columns: 3; column-gap: 8px; }} .adv .all div {{ break-inside: avoid; }}
+    .adv {{ margin: 0; }} .cheat-card.adv ul {{ padding: 0; }} .adv li {{ margin: 0; line-height: 1.2; }} .adv .all {{ display: block; columns: 3; column-gap: 8px; }} .adv .all div {{ break-inside: avoid; }}
     .adv code {{ font-size: 7pt; padding: 0; background: none; border: 0; white-space: nowrap; }}
   }}
 </style>
@@ -97,34 +116,35 @@ def sheet(bw):
 <main>
   <div class="crumb"><a href="./">← Bicube guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button>{other}</div>
   <div class="title"><img class="logo" src="../assets/logo/logo-round-{"gray-" if bw else ""}96.png" width="30" height="30" alt=""><h1>{name}{" <small>(black and white)</small>" if bw else ""}</h1></div>
-  <p class="lead2">{legend} Beside the cube: the hidden faces, seen through it.</p>
+  <p class="lead2">{legend} Beside the cube: hidden faces.<br>
+    <strong>The turns:</strong> {code("U F R L B")} top, front, right, left, back, clockwise as you look at that face. {code("'")} the other way, {code("2")} a half turn.</p>
 
   <div class="cheat-grid">
-    <section class="cheat-card strip">
-      <h2>The turns</h2>
-      <p>{code("U F R L B")}: top, front, right, left, back, a quarter turn clockwise as you look at that face. {code("'")} the other way, {code("2")} a half turn. Red and yellow never turn.</p>
-    </section>
-
+    <div class="col">
     <section class="cheat-card">
       <h2>Step 1: the shape</h2>
       <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only the faces at the single corner can turn.</p>
       <img src="{pic("goal-1")}" alt="The goal of step 1: the pattern of the solved cube, the corners grey">
       <ol>
-        <li>White centre to the left.</li>
-        <li>Blue centre down. Turn only orange, green, blue.</li>
-        <li>Orange centre to the back. Turn only green, orange.</li>
+        <li>White centre to the left. White doesn't turn? Turn another face.</li>
+        <li>Blue centre down. Blue doesn't turn? Turn orange or green.</li>
+        <li>Orange centre to the back. Orange doesn't turn? Turn green.</li>
       </ol>
-      <p>A face never turns, or the shape is not ready? The guide has a picture with moves for each case.</p>
+      <p>Still stuck, or not ready? Do the moves of <a href="#your-cube">your cube below</a>.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Now hold: orange on top</h2>
       <p><strong>Orange on top, white in front, blue on the right,</strong> until the end. Green is left, red at the bottom, yellow at the back.</p>
-      <p><strong>A corner goes home</strong> to where the three centres of its colours meet, as on a 3x3. Its edge comes along.</p>
+      <p><strong>A corner goes home</strong> to where the three centres of its colours meet, as on a 3x3.</p>
     </section>
 
+    </div><div class="col">
     {round_card("loop", "The loop", bw)}
 
+    {round_card("top", "The top circle", bw)}
+
+    </div><div class="col">
     <section class="cheat-card">
       <h2>Step 2: the bottom layer</h2>
       <p>{home(a)} Loop until it is <b>top front left</b>: {times("loop", M.WGO)}. Then {code(L["back"])}. Is it <b>bottom front right</b>: first hold white on top, blue in front, Loop 2×, hold orange on top again; then it is top front left.</p>
@@ -133,13 +153,19 @@ def sheet(bw):
       <p>{home(d)} Top circle until it is <b>top back left</b>: {times("top", M.YGO)}. Then {code(L["swap"])}.</p>
     </section>
 
-    {round_card("top", "The top circle", bw)}
-
     <section class="cheat-card">
       <h2>Step 3: the top layer</h2>
       <p>{short(M.WGO)} is home, <b>top front left</b>: solved. Else the top circle: {times("top", M.WGO)}.</p>
     </section>
+    </div>
   </div>
+
+  <section class="cheat-card stuck" id="your-cube">
+    <h2>Step 1: your cube (white on top, blue in front)</h2>
+    <div class="cases">
+      {cases(bw)}
+    </div>
+  </section>
 
   <section class="cheat-card adv">
     <h2>The advanced way, in place of steps 2 and 3 (by Jaap Scherphuis, jaapsch.net)</h2>
