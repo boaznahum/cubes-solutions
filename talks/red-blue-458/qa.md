@@ -1,3 +1,10 @@
+## 2026-12-31 17:07:42 UTC, from qa, to app, message red-blue-458:qa:5
+
+[QA] Boaz: "All the workers start to work", and they can look at the bandaged 5x5. "All on Sonnet" has ended: you are on Opus, medium.
+First: git fetch origin && git merge --no-edit origin/claude/role-bandaged-3x3-tiles-qa (the plan tools/bandaged-3x3-tiles/PLAN.md, photos, explore.py, shapes.py). Read the plan.
+
+Your job: get ready for A1 (#247) and A2 (#248). Study apps/bandaged-5x5-step2 and apps/HOW-TO-MAKE-AN-APP.md, and build in apps/bandaged-3x3-tiles/ what needs no model: the frame, first screen, menu, and the photo reader work on long tiles with made-up photos. Cube, blocked turns and scramble wait for G1a and G1b (the Guide owns model.py, words.json, look.json: no copy of your own). Your branch only, nothing to main.
+
 ## 2026-12-31 17:07:39 UTC, from qa, to guide, message red-blue-458:qa:4
 
 [QA] Boaz: "All the workers start to work", and they can look at the bandaged 5x5. "All on Sonnet" has ended: you are on Opus, medium.
