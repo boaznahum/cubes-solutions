@@ -1,7 +1,8 @@
-"""Checks a finished clip of intro.py against its script and the small stills (intro.py draw STILLS 540 12 --stills).
+"""Checks a finished clip of intro.py, or of clips.py, against its script and the small stills (intro.py draw STILLS 540 12 --stills).
 
     python3 check_intro.py CLIP.mp4 STILLS SHEET.jpg
     python3 check_intro.py CLIP.mp4 STILLS SHEET.jpg 1314 1990      # and these frames of the video beside their stills: SHEET-beside.jpg
+    python3 check_intro.py --clip elevator CLIP.mp4 STILLS SHEET.jpg      # a clip of clips.py
 
 Prints the number of frames, the largest change where the picture should stand still, the largest step anywhere (a jump), and how
 far the stills are from the video at their places (mean, of 255). SHEET.jpg: 20 frames over the whole clip, to look at.
@@ -13,6 +14,12 @@ import numpy as np
 
 import intro as I  # noqa: E402
 from PIL import Image
+if sys.argv[1] == "--clip":
+    import clips as C
+    clip, joiner = sys.argv[2], C.Joiner
+    del sys.argv[1:3]
+    C.look_from(clip)
+    I.story, I.still_frames, I.Joiner = (lambda: C.story(clip)[:2]), C.still_frames, (lambda folder, height: joiner(clip, folder, height))
 W,H=480,270
 f=sys.argv[1]
 raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-vf',f'scale={W}:{H}:flags=area','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
