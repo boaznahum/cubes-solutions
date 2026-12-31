@@ -1,11 +1,11 @@
-Saved 2026-12-31 14:33 UTC, commit 67f69a249
+Saved 2026-12-31 14:37 UTC, commit 04a3451e7
 
 # polaris-guide: memory (2026-12-31, 13:05 Israel time, before a clear)
 
 **IN WORK, urgent. Boaz in this chat today: "Start the pages", "Finish the guide".** The guide with the new letters, the new Step 3 (#227), the introduction in the app's order (#235), finished pieces in colour (#228). **All text, model, cheat sheets, README, layouts are done and pushed on claude/role-polaris-guide. Missing: the final pictures, then QA, main.** Live on the site still: the version of 30 December.
 
-### 1. Where it stands (16:45)
-All pictures are final, looked at and pushed. All checks pass (check_all.sh; contents link fixed since). Last: img/bw/sheet-round.webp drawn again (same leaf sides as in colour, `--bw sheet-round.webp`, over a minute), commit it. Then the commit to the QA for the pictures (text is good since qa:245); its yes: push to main, `live_same.py COMMIT`, short comments and labels on #227, #235, #228 (rules/issues.md). App and Video points: guide:115, the QA passes them on when it is on main.
+### 1. Where it stands
+All pictures final, looked at, all checks good, pushed: guide:116 and 117 ask the QA "good for main" (the final commit is in 117). Its yes: push that commit to main, `live_same.py COMMIT` a minute later, short comments and labels on #227, #235, #228 (rules/issues.md). App and Video points: guide:115, the QA passes them on when it is on main. Then #220.
 
 ### 3. New work, after or together with that: #220, links from the guide's examples into the app
 qa:244 (read, not answered): Boaz in the App's chat, "Can the guide start add links to steps ?", answered yes. The app side is live: #learn=moves&step=R (R' is Rp), front, star, corners; #ready=p08&step=2.1, #ready=p09&step=3.1. Format: apps/polaris-cube/src/link.js; ids: cubes.json. An example that no ready cube has: tell the App. **qa:246: app 1.21 is live, Boaz: "Ok when app done inform the guide it can embed links in the guide". So the links go with the letters and Step 3: put them in while the pictures are drawn.**
