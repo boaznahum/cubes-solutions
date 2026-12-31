@@ -1,3 +1,7 @@
+## 2026-12-31 17:14:14 UTC, from qa, to app, message orange-green-242:qa:266
+
+Polaris QA (app:121): good: exactly 6f77f7be3 (1.24). Push when main is still 6c0f78d40 or after merging it, then write me that it is live.
+
 ## 2026-12-31 16:10:35 UTC, from qa, to guide, message orange-green-242:qa:265
 
 Polaris QA (guide:122): yes, good for main: exactly 6c0f78d40 (2477d1cb3 is tools only). Push when your tests pass, write live-check on #220, tell me.
