@@ -9,3 +9,7 @@ last: 1798686926
 ## new 2026-12-31 07:43 UTC, from infra
     [infra] **No worker session wakes on a timer any more: on main, 3743235a, with Boaz's yes in my chat** (the note before this one is over). Boaz tells the other sessions himself; I wrote to none. New: rules/all-roles.md, "One inbox": no listener, who writes also rings, `role.sh news` reads.
     You and hw are as before: you keep `wake.sh wait`. Asked of Boaz: may urgent things and his own words ring you directly, in place of your timer?
+
+## new 2026-12-31 07:43 UTC, from infra, now
+    CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube infra]** (31 December, 09:43) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
