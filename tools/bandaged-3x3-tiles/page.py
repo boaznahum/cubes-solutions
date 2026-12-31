@@ -76,11 +76,11 @@ def example():
     for k, (st, f, turns) in enumerate(rounds, 1):
         side, now = M.COLOUR[f], [M.COLOUR[g] for g in M.FIRST if g in M.free(st)]
         assert len(turns) < 4
-        t = f"{big(listed(now))} move{'s' if len(now) == 1 else ''}"
-        t += f"; {before} was turned in the last round, so take {side}." if before in now and len(now) > 1 else f": take {side}" + (", it comes first." if len(now) > 1 else ".")
+        new = [s for s in now if s != before]
+        t = f"{big(listed(new))} {'moves' if len(new) == 1 else 'move'}. Turn {side}" + (", it is first." if len(new) > 1 else ".")
         others = [M.COLOUR[g] for g in turns[-1][2]]
-        t += f" After {count[len(turns)]} " + ("the cube is <strong>ready</strong>." if turns[-1][3] else f"{listed(others)} can move: the round is finished.")
-        out.append(fig(f"shape-{k}", f"<strong>Round {k}.</strong> {t}"))
+        t += f" After {count[len(turns)]} " + ("the cube is <strong>ready</strong>." if turns[-1][3] else f"{listed(others)} {'moves' if len(others) == 1 else 'move'}.")
+        out.append(fig(f"shape-{k}", f"<strong>{big(side)}.</strong> {t}"))
         before = side
     return ("\n  " + BACK + "\n  ").join(out)
 
@@ -278,33 +278,29 @@ def page():
   {BACK}
 
   <h3 id="shape-rule">What to do</h3>
-  <p>Take your mixed cube and hold it right: the <strong>white centre on top, the blue one in front, the orange one on the right</strong>. A centre is the middle square of a side.</p>
-  <p><strong>This is a loop.</strong> You do numbers 1 to 4, then you begin again at 1, round after round, until the cube is <a href="#ready">ready</a>. Here you begin to turn; all before this was only to read.</p>
+  <p>Hold the cube with <strong>white on top, blue in front, orange on the right</strong>.</p>
+  <p>Find the <strong>single corner</strong>: three small tiles, white, blue and orange. Three sides meet there. Only these sides can turn.</p>
   <ol>
-    <li><strong>Find the single corner:</strong> three small tiles, white, blue and orange. Push gently the sides that meet at this corner. Only these sides can turn, and mostly only one or two of them move.</li>
-    <li><strong>Choose one side that moves.</strong> More than one side moves? <strong>Blue before green before white before orange.</strong>
-      <br>From the second round on, leave out the side that you turned in the last round.</li>
-    <li><strong>Turn this side a quarter turn:</strong>
+    <li><strong>Push</strong> the sides at the single corner. Which side moves?</li>
+    <li><strong>Turn</strong> this side a quarter turn.
       <ul>
         <li data-way="clockwise">Blue, green or white: <strong>clockwise</strong>.</li>
         <li data-way="anticlockwise">Orange: <strong>anticlockwise</strong>.</li>
       </ul></li>
-    <li><strong>Is the cube <a href="#ready">ready</a>?</strong> Then step 1 is finished. If not, push the other sides that meet at the single corner now. <strong>Only push, don't turn them.</strong>
+    <li><strong>Push</strong> the other sides at the single corner. Only push.
       <ul>
-        <li><strong>No other side moves:</strong> do number 3 again, with the same side.</li>
-        <li><strong>Another side moves:</strong> this round is finished. Begin the next round at number 1.</li>
+        <li><strong>Nothing moves?</strong> Go to 2. Turn the same side again.</li>
+        <li><strong>A side moves?</strong> Go to 2. Turn the new side.</li>
       </ul></li>
   </ol>
-  <p>Clockwise is meant as you look straight at the side that you turn. For green, look from behind.</p>
-  {BACK}
-
-  <h3 id="dead-end">Nothing else moves, all the way round?</h3>
-  <p>After four quarters your side is back where it was. Then choose the <strong>other</strong> side that moves, even if you turned it in the last round.</p>
-  <p>You don't have to remember anything, only to go on. It takes about 60 quarter turns, sometimes only a few, and never more than 111.</p>
+  <p><strong>Stop when the cube is <a href="#ready">ready</a>.</strong> Look after every turn.</p>
+  <p><strong>Two sides move?</strong> Take the first of these: <strong>blue, green, white, orange.</strong></p>
+  <p>Clockwise: look straight at the side that you turn. Look at green from behind.</p>
+  <p>It takes about 60 quarter turns, sometimes only a few, and never more than 111.</p>
   {BACK}
 
   <h3 id="shape-example">An example, from mixed to ready</h3>
-  <p>One mixed cube, and the same loop until it is ready. Yours is mixed in another way, so it needs other turns, and mostly more rounds. The single corner is outlined, and the arrow is the quarter turn to do.</p>
+  <p>Your cube is mixed in another way, so your turns are different. The single corner is outlined. The arrow is the quarter turn to do.</p>
   {example()}
   <p>To follow it with a cube in your hand, take a solved one and do {code(F.START)}: then it looks like the first picture.</p>
   {BACK}

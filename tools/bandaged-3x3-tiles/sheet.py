@@ -72,7 +72,7 @@ def advanced():
 def sheet(bw):
     pic = lambda n: f'img/{"bw-" if bw else ""}{n}.svg?v={V}'
     colour = lambda f: M.COLOUR[f]
-    order = " before ".join(colour(f) for f in M.FIRST)
+    order = ", ".join(colour(f) for f in M.FIRST)
     places = ", ".join(f"<b>{k}</b> {short(p)}" for p, k in N.items())
     legend = ("W white, Y yellow, B blue, G green, R red, O orange. <strong>Grey</strong> = doesn't matter now. "
               "<strong>Arrow</strong> = where a pair goes." if bw else "<strong>Grey</strong> = doesn't matter now. <strong>Purple arrow</strong> = where a pair goes. <strong>WGR</strong> = the white-green-red pair.")
@@ -128,10 +128,11 @@ def sheet(bw):
       <p><strong>Goal:</strong> the tile pattern of the solved cube, colours mixed. The white and the green arm point at red, blue at yellow, orange at green.</p>
       <img src="{pic("goal-1")}" alt="The goal of step 1: the pattern of the solved cube, the pairs grey">
       <ol>
-        <li>Only sides at the single corner turn. Take one that moves, not the one of the round before. More than one: {order}.</li>
-        <li>Turn it quarter by quarter until another side there can move: blue, green, white clockwise, orange anticlockwise. Then again from 1. Ready can come at any quarter.</li>
-        <li>All the way round and nothing: take the other side.</li>
+        <li>Push the sides at the single corner. Which side moves?</li>
+        <li>Turn it a quarter: blue, green, white clockwise, orange anticlockwise.</li>
+        <li>Push the other sides there. Nothing moves: 2 again, the same side. A side moves: 2 with the new side.</li>
       </ol>
+      <p>Stop when it is ready. Two sides move: {order}.</p>
     </section>
 
     <section class="cheat-card">

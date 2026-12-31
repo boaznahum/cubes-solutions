@@ -20,7 +20,7 @@ plain = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 moves = lambda s: re.findall(r"<code>([^<]*)</code>", s)
 
 # ---- what the page says ------------------------------------------------------------------------------------------------
-ORDER = [FACE[c.lower()] for c in re.search(r"<strong>(\w+) before (\w+) before (\w+) before (\w+)\.</strong>", HTML).groups()]
+ORDER = [FACE[c] for c in re.search(r"Take the first of these: <strong>(\w+), (\w+), (\w+), (\w+)\.</strong>", HTML).groups()]
 WAY = {FACE[c.lower()]: {"clockwise": "", "anticlockwise": "'"}[way] for way, said, shown in re.findall(r'<li data-way="(\w+)">([^:]+): <strong>(\w+)', HTML) if way == shown for c in re.findall(r"\w+", said) if c != "or"}
 assert sorted(WAY) == sorted(ORDER) == sorted("UFRB")
 assert "<strong>white to the left, blue down, orange to the back.</strong>" in HTML
@@ -58,16 +58,13 @@ def free_sides(st):
 
 
 def shape(st):
-    """The loop of the page, quarter by quarter."""
-    before, n = None, 0
+    """The page's three lines: push; turn a quarter; push the other sides: nothing moves, the same side again; a side moves, that one."""
+    n, side = 0, None
     while not ready(st):
-        side = [f for f in ORDER if f in free_sides(st) and f != before][0]
-        for quarter in range(4):
-            st, n = M.move(st, side + WAY[side]), n + 1
-            if ready(st) or quarter < 3 and len(free_sides(st)) > 1:
-                break
-        before = side
-        assert n < 300, "the loop doesn't end"
+        moves_now = [f for f in ORDER if f in free_sides(st) and f != side]
+        side = moves_now[0] if moves_now else side
+        st, n = M.move(st, side + WAY[side]), n + 1
+        assert n < 300, "it doesn't end"
     return st, n
 
 
