@@ -50,9 +50,9 @@ flat = lambda v, s: ((v[0] - v[2]) * C30 * s, ((v[0] + v[2]) * .5 - v[1]) * s)
 class P:
     """One panel. st: the cube. show: the blocks in colour (None: all). shadows: hidden faces. turn: the turn to do now, as an arrow.
     pink: blocks outlined. cyan: pair places outlined. ways: [(pair place, pair place)] arrows. numbers: {place name: text} or a list
-    of (outward side, place, text). title: above the cube; marks: tiles outlined, [(side, places)]; arrows: [(point, point)], straight; mono: a title in the letters of a sequence; sub: a small line under it."""
+    of (outward side, place, text). whole: 1 or -1, the whole cube turns round the single corner, clockwise or back. title: above the cube; marks: tiles outlined, [(side, places)]; arrows: [(point, point)], straight; mono: a title in the letters of a sequence; sub: a small line under it."""
 
-    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=(), hold="white"):
+    def __init__(self, st, title="", sub="", show=None, shadows=("back",), turn="", pink=(), cyan=(), ways=(), numbers=(), mono=False, marks=(), arrows=(), hold="white", whole=0):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
         # hold "orange": the whole cube turned round the single corner, orange on top, white in front, blue on the right
         self.held = held = (lambda q: (q[2], q[0], q[1])) if hold == "orange" else tuple
@@ -203,6 +203,10 @@ def draw(sh, p, ox, oy, s):
         at = lambda a: tuple(n[i] * (1.5 + d) + 1.02 * (up[i] * math.cos(a) - side[i] * math.sin(a)) for i in range(3))
         pts = [flat(at(math.radians(sign * (-half + 2 * half * k / 30))), s) for k in range(31)]
         sh.purple([(ox + x, oy + y) for x, y in pts], .2 * s)
+    if p.whole:                                         # seen along the single corner, so on paper it is a circle through the middles of the three sides
+        for start in (-150, -30, 90):
+            pts = [math.radians(start + p.whole * (18 + 84 * k / 24)) for k in range(25)]
+            sh.purple([(ox + 1.5 * s * math.cos(a), oy + 1.5 * s * math.sin(a)) for a in pts], .2 * s)
     for a, b in p.arrows:
         (x0, y0), (x1, y1) = flat(a, s), flat(b, s)
         sh.purple([(ox + x0 + (x1 - x0) * k / 12, oy + y0 + (y1 - y0) * k / 12) for k in range(13)], .2 * s)
@@ -476,11 +480,14 @@ def fig_turn_the_cube(pair):
         st.append(M.run(M.LAYER["loop"], st[-1]))       # held with white on top, its letters are the model's own
     at = [where(x, pair) for x in st]
     k = dict(show=FRAME + [pair], pink=[pair], shadows=LEFT_BACK)
-    strip("now-1a-1", f"Orange on top: the {pair} corner is {AT[at[0]]}", [P(st[0], sub="orange on top", hold="orange", **k)], 1)
+    five = [x for x, _ in way_of("turned")]
+    strip("now-1a-1", f"The whole cube turns round the single corner: white goes to the top, blue to the front, orange to the right. The {pair} corner is {AT[at[0]]} before, not in the loop; then it is {AT_WHITE[at[0]]}, one of the five places of the loop",
+          [P(st[0], "Turn the whole cube", "orange on top", hold="orange", whole=1, **k), P(st[0], "Now it is in the loop", "white on top", cyan=five, **k)], 2)
     for i in (0, 1):
         strip(f"now-1a-{i + 2}", f"White on top, before {M.LAYER['loop'].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT_WHITE[at[i]]} to {AT_WHITE[at[i + 1]]}",
               [P(st[i], sub="white on top", cyan=[at[i + 1]], ways=[(at[i], at[i + 1])], **k)], 1)
-    strip("now-1a-4", f"White on top: the {pair} corner is {AT_WHITE[at[2]]}", [P(st[2], sub="white on top", **k)], 1)
+    strip("now-1a-4", f"The whole cube turns back: white goes to the front, orange to the top, blue to the right. The {pair} corner is {AT_WHITE[at[2]]} before, then {AT[at[2]]}",
+          [P(st[2], "Turn the whole cube back", "white on top", whole=-1, **k), P(st[2], "Temporary destination", "orange on top", hold="orange", **k)], 2)
 
 
 # Steps 2.1 to 2.4: the corner, what carries it round, where it stops, what brings it home from there.

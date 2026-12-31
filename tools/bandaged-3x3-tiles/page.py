@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231w"
+V = "1231x"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -369,17 +369,18 @@ def page():
   </ol>
   <p>Here are the same three things with pictures:</p>
   {BACK}
-  <p><strong>Now it is bottom front right.</strong> Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
-  {fig("now-1a-1", "Not in the loop. Turn the whole cube.")}
+  <p><strong>Now it is bottom front right.</strong> That is not in the loop. Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
+  <p><strong>Why?</strong> The loop always runs through the same five places in front of you. When you turn the whole cube, your corner comes to one of them.</p>
+  {fig("now-1a-1", "White goes up, blue comes to the front, orange goes to the right. The single corner stays where it is. Blue outlines: the five places of the loop. Your corner is at one of them now.")}
   {BACK}
-  <p><strong>Now it is {F.AT_WHITE[b]}.</strong> Do the loop: {code(L['loop'])}</p>
+  <p><strong>Now it is {F.AT_WHITE[b]}.</strong> It is in the loop, so do the loop: {code(L['loop'])}</p>
   {fig("now-1a-2", f"Where the loop takes it: to {F.AT_WHITE[M.YGO]}.", ' data-white="1"')}
   {BACK}
   <p><strong>Now it is {F.AT_WHITE[M.YGO]}.</strong> Do the loop again: {code(L['loop'])}</p>
   {fig("now-1a-3", f"Where the loop takes it: to {F.AT_WHITE[M.WGO]}.", ' data-white="2"')}
   {BACK}
   <p><strong>Now it is {F.AT_WHITE[M.WGO]}.</strong> Turn the whole cube back: <strong>orange on top, white in front</strong>.</p>
-  {fig("now-1a-4", "Turn the whole cube back.")}
+  {fig("now-1a-4", "White comes to the front, orange goes up, blue goes to the right. Now the corner is top front left.")}
   {BACK}
   <p>With orange on top it is <strong>top front left</strong>: the temporary destination already, so sub-goal 2 is reached too. Skip step 2.1.2 and go to <a href="#home-1">step 2.1.3</a>.</p>
 
