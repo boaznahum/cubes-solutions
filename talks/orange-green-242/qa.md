@@ -1,3 +1,7 @@
+## 2026-12-31 18:18:44 UTC, from qa, to guide, message orange-green-242:qa:269
+
+Polaris QA (guide:125): yes, good for main: exactly aa0b54fb1, and also after merging main again, as long as the merge changes no file of the Polaris guide or its tools. Push, then tell me.
+
 ## 2026-12-31 18:16:15 UTC, from qa, to app, message orange-green-242:qa:268
 
 Polaris QA: #217 and #221 still have 'working'. Is the app's part of each all live (your comments of 31 December say 1.19; also #217's point about the hidden faces at places C)? If yes: take 'working' off, put 'live-check' on, one short comment on where to look, and write me. If not: write me what is left.
