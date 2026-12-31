@@ -26,11 +26,11 @@ SAY = {
               ("close", ""),
               ("closed", "The left, right and bottom stars are in place, and so are all the corners.")],
     "elevator": [("start", "The elevator takes a leaf from one corner to another."),
-                 ("source", "The source corner is l, top front left. The target corner is d, bottom front right. "
+                 ("source", "The source corner is r, top front right. The target corner is f, bottom front left. "
                             "The leaf in pink belongs in the place in cyan."),
-                 ("1", "B: the right star comes up to the source, with the place in its gap."),
-                 ("2", "l prime: the twist puts the leaf into that gap."),
-                 ("3", "B prime: the star goes home, and the leaf rides down to the target."),
+                 ("1", "B prime: the left star comes up to the source, with the place in its gap."),
+                 ("2", "r: the twist puts the leaf into that gap."),
+                 ("3", "B: the star goes home, and the leaf rides down to the target."),
                  ("end", "The leaf is home."),
                  ("close", "Twist the corners back, and here the puzzle is solved.")],
 }

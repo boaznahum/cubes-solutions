@@ -3,7 +3,7 @@
 The text of the clips "corner", "stars" and "elevator": what is seen, and what the voice says. Boaz, 2026-12-30: "everything should be
 according to the new guide and match the application". Change a sentence here first, then in the script that makes the clip.
 
-The same in all three: view D, yellow in front, orange on top; the floating faces in layout C, moving with the turn; the arrow of the move;
+The same in all three: view D (the elevator: the view of Step 3), yellow in front, orange on top; the floating faces in layout C, moving with the turn; the arrow of the move;
 the letter large at the left. In clip 1 what stays is pale. In 2 and 3,
 as in the guide, what doesn't matter is grey, a pink outline shows what travels, a cyan one its place. The voice says "R prime" for `R'`. No other words on the picture.
 The tour round the puzzle at the end is left out: the floating faces show the hidden sides.
@@ -34,16 +34,18 @@ It ends there, in the turning position, as the guide's picture "after R".
 | Still, the back face floats at the left | Three stars went one place further. The back star, white, is on top. The top star, orange, is in front. The front star, yellow, is at the back. |
 | All in colour, the corners twist back | The left, right and bottom stars are in place, and so are all the corners. |
 
-## 3. The elevator: `B l' B'`
+## 3. The elevator: `B' r B`
+
+Seen a little more from the right than the other clips, as Step 3 of the guide.
 
 | Seen | Voice |
 |---|---|
-| The turning position; the leaf at Left has the pink outline | The elevator takes a leaf from one corner to another. |
-| The letters l, B and d on the corners, the cyan outline at Down | The source corner is l, top front left. The target corner is d, bottom front right. The leaf in pink belongs in the place in cyan. |
-| `B` | B: the right star comes up to the source, with the place in its gap. |
-| `l'` | l prime: the twist puts the leaf into that gap. |
-| `B'` | B prime: the star goes home, and the leaf rides down to the target. |
+| The turning position; the leaf at Right has the pink outline | The elevator takes a leaf from one corner to another. |
+| The letters r, B and f on the corners, the cyan outline at Front | The source corner is r, top front right. The target corner is f, bottom front left. The leaf in pink belongs in the place in cyan. |
+| `B'` | B prime: the left star comes up to the source, with the place in its gap. |
+| `r` | r: the twist puts the leaf into that gap. |
+| `B` | B: the star goes home, and the leaf rides down to the target. |
 | Still | The leaf is home. |
 | All in colour, the corners twist back: solved | Twist the corners back, and here the puzzle is solved. |
 
-As the guide's picture of the elevator: it begins after `B l B'` on a solved puzzle, and ends solved.
+As the guide's picture of the elevator: it begins after `B' r' B` on a solved puzzle, and ends solved.

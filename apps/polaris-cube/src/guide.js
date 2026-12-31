@@ -103,5 +103,5 @@ export const GUIDE = {
     "after4sides": "So have the left and right stars.",
     "after4corners": "All 8 corners are back in their places."
   },
-  "words": {"check": "0205a9ff116f", "turns": "77c346978020", "story": "b46025631144", "corners": "814d11299449", "stars": "42351dcef67b", "leaves": "f19dc54687d6"}
+  "words": {"check": "0205a9ff116f", "turns": "010daa822654", "story": "b46025631144", "corners": "983fe5aa6815", "stars": "42351dcef67b", "leaves": "db2cd0ee6c2e"}
 };
