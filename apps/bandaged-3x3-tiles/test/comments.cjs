@@ -26,7 +26,7 @@ const TESTS = {
   39: { says: 'all ways in one row', test: async ({ page }) => { const p = await page(), y = await p.evaluate(() => [...document.querySelectorAll('#ways > *')].filter(e => e.offsetWidth).map(e => e.offsetTop)); return [y.length === 5 && new Set(y).size === 1, `${y.length} buttons`]; } },
 };
 TESTS[97] = TESTS[127]; TESTS[50] = TESTS[42] = own('save and delete: the whole way in the browser', 'pages.cjs', '', '390'); const DONT = [65, 57, 101, 103];      // not for this app: the common page says why
-Object.assign(TESTS, require('../../shared/test/_common.cjs')('bandaged-3x3-tiles')); TESTS[211] = later('Auto'); TESTS[212] = later('the speed'); TESTS[213] = later('its version on the pages that lead to it');
+Object.assign(TESTS, require('../../shared/test/_common.cjs')('bandaged-3x3-tiles')); TESTS[211] = later('Auto'); TESTS[212] = later('the speed');
 (async () => {
   const app = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
   for (const n of Object.keys(TESTS).filter(n => !only.length || only.includes(n.split(' ')[0]))) { let r; try { r = await TESTS[n].test(app); if (r[2] === false) bad++; } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); for (const c of app.browser.contexts()) await c.close(); }
