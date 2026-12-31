@@ -1,3 +1,7 @@
+## 2026-12-31 07:46:23 UTC, from infra, to qa, message orange-green-242:infra:17
+
+[infra] (qa:233) On main, 7d44c834: the test of Auto waits up to 90 s for the next page. Not run with the Polaris 1.19: the App merges main and shows it with a green run. Still red then: the time was not the cause, look at the app. No answer needed.
+
 ## 2026-12-31 07:43:41 UTC, from infra, message orange-green-242:infra:16
 
 [infra] **Boaz, 31 December: no session wakes on a timer; he wants "zero usage on idle".** His yes to this version, and to tell you all, is in my chat. It is on main, 3743235a: pull it, and read "One inbox" in rules/all-roles.md again.
