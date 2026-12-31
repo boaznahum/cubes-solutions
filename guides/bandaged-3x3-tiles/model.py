@@ -7,10 +7,13 @@ names of the blocks (words.json), and the count of all positions.
 A state is the 3x3 model's: place -> (home place, orientation). A block is named by its home; BLOCKS[name] = its pieces.
 Two states with the same key() look the same: only the turn of a centre in its place is left out, which nobody sees.
 
-Run:  python3 model.py        (some seconds; prints each check, fails loudly if one is wrong)
+Run:  python3 model.py        (half a minute, the checks side by side; prints each check, fails loudly if one is wrong)
       python3 model.py --write    writes cube.json, the solved cube for the app, and then checks everything
 """
+import concurrent.futures
+import contextlib
 import importlib.util
+import io
 import json
 import math
 import os
@@ -241,9 +244,126 @@ def count(states, edges):
     return len(states), len(seen)
 
 
-# ---- the sequences of the page ----------------------------------------------------------------------------------------
-# (what it does, the sequence, the pairs that go round: each to the place of the next)
-CHECKS = []
+# ---- the method: the sequences ----------------------------------------------------------------------------------------
+SIX, SIX_BACK = "R B U R' F' U'", "U F R U' B' R'"         # the one sequence to remember, forwards and backwards
+
+
+def joined(seq):
+    """Two turns of the same side after each other become one: U' U is nothing, U U is U2."""
+    out = []
+    for mv in seq.split():
+        n = m3.SUFFIX[mv[1:]]
+        if out and out[-1][0] == mv[0]:
+            n = (n + out.pop()[1]) % 4
+        if n:
+            out.append((mv[0], n))
+    return " ".join(f + ("", "2", "'")[n - 1] for f, n in out)
+
+
+# Each sends three pairs round and leaves all else where it was. "back" is the same backwards, the other way round.
+CIRCLES = {
+    "white-green": joined(f"U' {SIX} U {SIX_BACK}"),        # a turn, the six, the turn back, the six backwards
+    "yellow": joined(f"R {SIX_BACK} R' {SIX}"),
+    "last": f"{SIX} F R2 B' R2",
+}
+CIRCLES.update({k + " back": inverse(v) for k, v in list(CIRCLES.items())})
+WGR, WGO, YGR, YGO, YBR, YBO, WBR = (f"{x}" for x in ("white-green-red", "white-green-orange", "yellow-green-red", "yellow-green-orange",
+                                                      "yellow-blue-red", "yellow-blue-orange", "white-blue-red"))
+# (what it does, the sequence, the places it goes round: the pair at each goes to the next)
+CHECKS = [
+    ("Step 2: the circle of the white-green pairs", CIRCLES["white-green"], (YGR, WGO, WGR)),
+    ("Step 2: the same backwards", CIRCLES["white-green back"], (YGR, WGR, WGO)),
+    ("Step 3: the circle of the yellow pairs", CIRCLES["yellow"], (YBR, YGO, YBO)),
+    ("Step 3: the same backwards", CIRCLES["yellow back"], (YBR, YBO, YGO)),
+    ("Step 4: the last circle", CIRCLES["last"], (YGR, YBO, WBR)),
+    ("Step 4: the same backwards", CIRCLES["last back"], (YGR, WBR, YBO)),
+]
+
+# Step 1, the shape. Turn a free side, not the one just turned; stop where another side is free. If there is a choice, the
+# arm of the turning side points at the first of its list; if two sides can be turned, the first in SIDE_ORDER.
+ARM_LIST = {"U": "BRLF", "R": "BUDF", "F": "LDRU", "B": "LDRU"}
+SIDE_ORDER = "FRBU"
+# Steps 2 and 3: two pairs go home together. The first one waits at the place of the second, the second one goes to the
+# gate, then the circle takes both home. (first pair, second pair, gate, circle)
+TOGETHER = {"white-green": (WGR, WGO, YGR, "white-green"), "yellow": (YGO, YBR, YBO, "yellow")}
+# Where the wanted pair is: the circles that bring it on, one after the other.
+TO_WAIT = {
+    "white-green": {YGR: ["white-green"], WGR: ["white-green back"], YBO: ["last back", "white-green"], WBR: ["last", "white-green"],
+                    YBR: ["yellow back", "last back", "white-green"], YGO: ["yellow", "last back", "white-green"]},
+    "yellow": {YBO: ["yellow"], YGO: ["yellow back"], YGR: ["last", "yellow"], WBR: ["last back", "yellow"]},
+}
+TO_GATE = {
+    "white-green": {YBO: ["last back"], WBR: ["last"], YBR: ["yellow back", "last back"], YGO: ["yellow", "last back"],
+                    WGR: ["white-green", "last", "white-green back", "last back"]},     # it stands in the way of the first one
+    "yellow": {YGR: ["last"], WBR: ["last back"], YGO: ["yellow", "last back", "yellow back", "last"]},
+}
+
+
+class Solver:
+    """Follows the page, and only what it says: it asks where arms point, which sides are free, and where a pair lies."""
+
+    def __init__(self, st):
+        self.st, self.moves, self.used = dict(st), [], []
+
+    def play(self, seq):
+        self.st = run(seq, self.st)
+        self.moves += seq.split()
+
+    def home_shape(self):
+        """What the reader sees: white, blue and orange are free, and all four arms point as on the solved cube."""
+        return set("UFR") <= set(free(self.st)) and all(points_at(self.st, f) == points_at(SOLVED, f) for f in TURNS)
+
+    def shape(self, begin=None):
+        came = None
+        for _ in range(60):
+            if self.home_shape():
+                return
+            can = [f for f in SIDE_ORDER if f in free(self.st) and f != came] or [came]
+            f, begin = begin or can[0], None
+            stops = {}
+            for mv in (f, f + "2", f + "'"):
+                st = move(self.st, mv)
+                if len(free(st)) > 1:
+                    stops[points_at(st, f)] = mv
+                    if Solver(st).home_shape():
+                        stops = {"": mv}
+                        break
+            if stops:                                   # none: a dead end, back to the side that was turned before
+                self.play(min(stops.items(), key=lambda s: ARM_LIST[f].find(s[0]))[1])
+                self.used.append(f)
+            came = f
+        raise AssertionError("the shape never comes")
+
+    def at(self, pair):
+        return BLOCK_OF[block_places(self.st, pair)[0]]
+
+    def circles(self, names):
+        for n in names:
+            self.play(CIRCLES[n])
+            self.used.append(n)
+
+    def together(self, step):
+        first, second, gate, circle = TOGETHER[step]
+        if self.at(first) == first and self.at(second) == second:
+            return
+        if self.at(first) != second:
+            self.circles(TO_WAIT[step][self.at(first)])
+        if self.at(second) != gate:
+            self.circles(TO_GATE[step][self.at(second)])
+        assert self.at(first) == second and self.at(second) == gate
+        self.circles([circle])
+
+    def last(self):
+        if self.at(YGR) == YBO:
+            self.circles(["last back"])
+        elif self.at(YGR) == WBR:
+            self.circles(["last"])
+
+    def solve(self):
+        self.shape()
+        self.together("white-green")
+        self.together("yellow")
+        self.last()
 
 
 # ---- checks -----------------------------------------------------------------------------------------------------------
@@ -262,6 +382,8 @@ def check_blocks():
 def check_words():
     assert set(WORDS["blocks"]) == set(BLOCKS) and all(name_of(b) == f"the {b} pair" for b in PAIRS)
     assert set(WORDS["moves"]) == set(MOVES) and all(v["side"] == COLOUR[m[0]] for m, v in WORDS["moves"].items())
+    assert list(WORDS["steps"]) == ["shape", "white-green", "yellow", "last"] and set(CIRCLES) == {f"{c}{b}" for c in list(WORDS["steps"])[1:] for b in ("", " back")}
+    assert SIX in WORDS["terms"]["the six"]["means"] and SIX_BACK in WORDS["terms"]["the six backwards"]["means"]
     both = [v for part in ("terms", "blocks", "moves", "steps") for v in WORDS[part].values()]
     assert all(v["en"] and v["he"] for v in both + [WORDS["hold"]]) and len({v["en"] for v in WORDS["blocks"].values()}) == len(WORDS["blocks"])
     print(f"ok  words.json: all {len(BLOCKS)} blocks and all {len(MOVES)} moves have a name, English and Hebrew")
@@ -326,13 +448,79 @@ def check_sequences():
         print(f"ok  {what}: {seq}")
 
 
+def spread(ns):
+    return f"{sum(ns) / len(ns):.1f} turns on average, {max(ns)} at most"
+
+
+def check_shape(states):
+    """Step 1 from every shape, begun with each side that is free."""
+    ns, homes = [], [st for st in states if Solver(st).home_shape()]
+    assert [shape(st) for st in homes] == [shape(SOLVED)], "another shape looks like the solved one"
+    for st in states:
+        for f in free(st):
+            s = Solver(st)
+            s.shape(f)
+            assert shape(s.st) == shape(SOLVED)
+            ns.append(len(s.moves))
+    print(f"ok  Step 1: every one of {len(states)} shapes, begun with each free side: {spread(ns)}")
+
+
+def check_pairs():
+    """Steps 2 to 4 from every exchange of the pairs; what a step has finished stays."""
+    mixed, new = {order(SOLVED): dict(SOLVED)}, [dict(SOLVED)]
+    for st in new:
+        for c in ("white-green", "yellow", "last"):
+            st2 = run(CIRCLES[c], st)
+            if order(st2) not in mixed:
+                mixed[order(st2)] = st2
+                new.append(st2)
+    assert len(mixed) == math.factorial(7) // 2
+    ns, used, per = [], [], {"Step 2": [], "Step 3": [], "Step 4": []}
+    for st in new:
+        s, before = Solver(st), 0
+        for name, do, done in (("Step 2", lambda: s.together("white-green"), (WGR, WGO)), ("Step 3", lambda: s.together("yellow"), (WGR, WGO, YGO, YBR)),
+                               ("Step 4", s.last, PAIRS)):
+            do()
+            assert all(s.at(p) == p for p in done), name
+            per[name].append(len(s.moves) - before)
+            before = len(s.moves)
+        assert solved(s.st)
+        ns.append(before)
+        used.append(len(s.used))
+    for name, n in per.items():
+        print(f"ok  {name}: {spread(n)}")
+    print(f"ok  Steps 2 to 4: all {len(new)} exchanges: {spread(ns)}; {sum(used) / len(used):.1f} circles on average, {max(used)} at most")
+
+
+def check_whole(n=200):
+    rnd, ns = random.Random(5), []
+    for _ in range(n):
+        st = run(" ".join(rnd.choice(list(CIRCLES.values())) for _ in range(20)))     # mixes the pairs, the turns after it the shape
+        for _ in range(40):
+            st = move(st, rnd.choice([m for m in MOVES if m[0] in free(st)]))
+        s = Solver(st)
+        s.solve()
+        assert solved(s.st)
+        ns.append(len(s.moves))
+    print(f"ok  the whole method, one step after the other: {n} random scrambles: {spread(ns)}")
+
+
+def text_of(check, *args):
+    """Run one check and give back what it prints, so that checks side by side don't mix their lines."""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        check(*args)
+    return out.getvalue()
+
+
 if __name__ == "__main__":
     check_blocks()
     check_words()
     check_cube_file()
     _, STATES, EDGES = shape_graph()
-    check_count(STATES, EDGES)
-    check_blocked(STATES)
-    check_random()
-    check_sequences()
+    parts = [(check_count, STATES, EDGES), (check_blocked, STATES), (check_random,), (check_sequences,), (check_shape, STATES), (check_pairs,),
+             (check_whole,)]
+    with concurrent.futures.ProcessPoolExecutor() as pool:
+        for job in [pool.submit(text_of, *part) for part in parts]:
+            print(job.result(), end="", flush=True)     # a check that fails raises here
     print("all checks passed")

@@ -15,3 +15,39 @@ Under construction (issue #238). The plan and who does what: [`tools/bandaged-3x
 | `look.json` | how the real cube looks, measured on the photos |
 
 `tools/bandaged-3x3-tiles/model_check.py` compares `model.py` with the QA's own `explore.py`, turn by turn.
+
+## The story (#243, 31 December 2026; our own method, found with the model)
+
+A place has the name of the pair that belongs there. "The six" = `R B U R' F' U'`, backwards `U F R U' B' R'`: **the only sequence to remember.**
+
+**Step 1: the shape.** From a scrambled cube to one on which every tile lies as when solved; the colours of the pairs don't matter. No sequence, one rule:
+
+1. Turn a side that is free, but not the one you have just turned. Two to choose from: blue before orange before green before white.
+2. Stop where another side is free. Can you stop in more than one place, look where the arm of the turning side points and take the first in its list:
+
+   | Arm | points at |
+   |---|---|
+   | white | green, orange, red, blue |
+   | orange | green, white, yellow, blue |
+   | blue, green | red, yellow, orange, white |
+3. No place frees another side: leave it, and turn the side before it again.
+4. Ready when white, blue and orange are free and the arms point as on the solved cube: white and green at red, blue at yellow, orange at green. No other shape looks like that. Take this stop whenever it comes up.
+
+**Step 2: the two white-green pairs.** The circle: `U'` the six `U` the six backwards = `U' R B U R' F' U F R U' B' R'`. It sends the pair at yellow-green-red to white-green-orange, that one to white-green-red, that one to yellow-green-red. Both pairs go home together: first the white-green-red pair to the place white-green-orange, where it waits; then the white-green-orange pair to the gate, yellow-green-red; then the circle.
+
+**Step 3: two yellow pairs.** The same idea with `R` the six backwards `R'` the six = `R U F R U' B' R' B U R' F' U'` (yellow-blue-red → yellow-green-orange → yellow-blue-orange). The yellow-green-orange pair waits at yellow-blue-red, the yellow-blue-red pair goes to the gate, yellow-blue-orange; then the circle. The white-green pairs stay.
+
+**Step 4: the last three pairs.** The six, then `F R2 B' R2` (yellow-green-red → yellow-blue-orange → white-blue-red), once forwards or once backwards. No parity: with four pairs home, the last three are right or go round. This circle also brings a pair to the gate of steps 2 and 3.
+
+All cases of steps 2 and 3: `TO_WAIT` and `TO_GATE` in `model.py`.
+
+**Checked by `model.py`:** a program that asks only where arms point, which sides are free and where a pair lies, solves all 440 shapes (begun with each free side) and all 2,520 exchanges; so every position. No later step moves what an earlier one has finished.
+
+| Candidate | To remember | Cases for the pairs | Turns on average, most |
+|---|---|---|---|
+| **One sequence (recommended)** | the arm lists + **6 moves**, and `F R2 B' R2` | 10 to wait, 8 to the gate, 2 last | step 1: 12, 26; steps 2 to 4: 96, 178 (78, 134 with the best row for every case) |
+| Three sequences | the arm lists + 9 + 9 + 10 moves | the same kind | step 1 the same; pairs 66, 113 with the best rows |
+| Five sequences | the arm lists + 9 + 9 + 9 + 10 + 10 moves | 20, one pair at a time, no waiting | step 1 the same; pairs 55, 93 |
+| Step 1 without lists | "turn a side always the same way round until another is free, then that one" | | step 1: 109, 267 |
+
+Played by `tools/bandaged-3x3-tiles/candidates.py`. Not tried on the real cube yet.
