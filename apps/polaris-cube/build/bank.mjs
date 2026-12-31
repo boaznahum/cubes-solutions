@@ -26,7 +26,7 @@ if (process.argv[2] !== 'check') {
   const turns = l => +about(ready(l)).match(/(\d+) turn/)[1], from = l => +about(ready(l)).match(/\d/)[0]; list.sort((a, b) => (b.name === ALL) - (a.name === ALL) || from(a) - from(b) || turns(a) - turns(b));
   // links have the ids (src/link.js): the same cube keeps its id, another cube gets a new one, never an old one (test/link.mjs)
   const old = JSON.parse(fs.readFileSync(FILE, 'utf8')); let last = Math.max(0, ...old.map(c => +c.id.slice(1)));
-  fs.writeFileSync(FILE, JSON.stringify(list.map(c => ({ id: old.find(o => o.cube === c.cube)?.id || `p${String(++last).padStart(2, '0')}`, ...c })), null, 1) + '\n');
+  fs.writeFileSync(FILE, JSON.stringify([...list.map(c => ({ id: old.find(o => o.cube === c.cube && !o.example)?.id || `p${String(++last).padStart(2, '0')}`, ...c })), ...old.filter(o => o.example)], null, 1) + '\n');      // example: the guide's own puzzles, for its links (#220); not in the list
 }
 for (const c of JSON.parse(fs.readFileSync(FILE, 'utf8'))) cases(ready(c)).forEach(x => seen.add(x));
 const miss = WANTED.filter(c => !seen.has(c)); console.log(`${WANTED.length - miss.length} of ${WANTED.length} cases used${miss.length ? ', not: ' + miss : ''}`); process.exit(miss.length ? 1 : 0);
