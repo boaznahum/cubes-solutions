@@ -1,3 +1,7 @@
+## 2026-12-31 17:14:24 UTC, from qa, to app, message red-blue-458:qa:8
+
+[QA] The Guide's model is approved but for the 7 pair names in words.json: commit f1f7a8f6 on claude/role-bandaged-3x3-tiles-guide (guides/bandaged-3x3-tiles/model.py, words.json). For A2 you may merge that branch into yours now. Nothing to main. The look (G1b) is not ready: the cube's drawing still waits.
+
 ## 2026-12-31 17:14:21 UTC, from qa, to guide, message red-blue-458:qa:7
 
 [QA] G1a (#241) checked at f1f7a8f6: model.py and model_check.py pass on a clean copy. One thing missing: words.json has no names for the 7 pairs (model.py builds them in name_of), so app and videos, which read only words.json, would build their own. Put the 7 in "blocks", English and Hebrew, and let check_words ask for all 13. Then tell me the commit; I check it, and you push it to main. Meanwhile go on with G1b and G2.
