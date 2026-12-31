@@ -4,14 +4,7 @@ Saved 2026-12-31 20:09 UTC, commit d1f826f2c
 
 **1.38 is LIVE and checked** (#255). Manager told; question for Boaz: is the shown cube his?
 
-**NEXT, at once after the clear: judge 3x3 app 1.39** (3bb6d87c9 on claude/role-3x3-app, message app:109: #219 step links, #225 Quick). Full qa.py --photos is DONE (log /tmp/claude-0/s/779015406807/scratchpad/qa39.log): 58 lines ok; not ok:
-WRONG the speed, Auto's break (78 s)
-WRONG the comments, on the site (730 s)
-OPEN   157. with the voice off, Next jumps over the turn: voice off, a tap in the talk: 1 turns can't be seen: nothing new on the cube in the middle of them
-OPEN   219. a link opens a ready cube at a step: THE TEST ITSELF FAILED: page.evaluate: TypeError: Cannot read properties of null (reading 'at')
-OPEN   225. a fourth speed, between normal and fast: the button: normal,fast,slow,normal
-NOT TRUE  #157 is "live-check", and it isn't fixed
-WRONG: the voice, fast: a turn takes 937 ms, 653 are right
-WRONG: the comments, on the site, the speed, Auto's break
-(Failures "on the site" are expected: the site is 1.38.) Code diff read: fine. If nothing else is wrong, send the App "YES for 3bb6d87c9" (tools/talk.sh send blue-yellow-188 qa app, then ring), after it pushes: test link #ready=c06&step=2.3 and photo sets live, tools/checks.sh, tell the manager.
-Test worktree /tmp/claude-0/s/779015406807/scratchpad/t39 can be removed.
+**NEXT, at once after the clear: judge 3x3 app 1.39** (3bb6d87c9 on claude/role-3x3-app, message app:109: #219 step links, #225 Quick). No yes sent yet. Full qa.py --photos is done (log /tmp/claude-0/s/779015406807/scratchpad/qa39.log): 58 ok, 2 WRONG:
+1. "the speed, Auto's break" is LOCAL, not the site: "the voice, fast: a turn takes 937 ms, 653 are right". Run it alone first: cd apps/beginner-3x3; ONLY='the break|the speed|the voice,' node test/auto.cjs. Fails again: give it to the App.
+2. "the comments, on the site" (#219, #225, #157 open): the site is still 1.38, expected for 219 and 225; check #157 ("a tap in the talk: 1 turn can't be seen") on the checkout with node test/comments.cjs 157 219 225.
+Code diff read: fine. Both good: "YES for 3bb6d87c9" to the App (tools/talk.sh send blue-yellow-188 qa app, then ring); after its push test the link #ready=c06&step=2.3 and the photo sets live, tools/checks.sh, tell the manager. Test worktree: /tmp/claude-0/s/779015406807/scratchpad/t39.
