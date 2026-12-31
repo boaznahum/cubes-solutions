@@ -13,6 +13,8 @@ Under construction (#247 to #249). The common page for all apps: [`../HOW-TO-MAK
 | `python3 test/qa.py` | all of these at once, and one test for each issue |
 | `test/same_as_guide.py`, `test/same_solution.py` | the cube, its blocked turns and the solution, against `model.py` |
 | `node test/texts.cjs` | every sentence on six screens, both languages: does it fit? 12 seconds |
+| `node test/kept.mjs` | what a step has finished is never grey later: 60 cubes, both ways. 1 second |
+| `python3 test/same_face.py` | "the same face" is said for a face taken twice, never for six different ones, also under a lamp. 1 minute |
 | `test/photos.py`, `test/read_squares.mjs`, `test/wrong_photos.mjs` (parts 0 to 3) | real photos, made-up ones, photos that don't fit |
 | `test/mend.mjs`, `test/scramble.mjs`, `test/all_cubes.mjs` | a square put right, scrambles, no two cubes alike |
 | `NODE_PATH=$(npm root -g) node test/pages.cjs [OUT] [WIDTH]` | the whole app in a browser, five sizes, both languages |
