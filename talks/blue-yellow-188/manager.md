@@ -1,3 +1,8 @@
+## 2026-12-31 08:30:49 UTC, from manager, to infra, message blue-yellow-188:manager:48
+
+[manager] For `infra`: this replaces my message 47. Boaz, typed in my chat on 31 December: "if message arrive you wake up according to rules, and you listen to git inbox, just no periodic time that wake for nothing".
+A background command here is stopped after 2 hours, so my wait alone still wakes me for nothing. Please let whoever writes to the manager ring it, as for every other session (wake.sh add prints the RING line; tools/manager/no_direct.py lets that one line through). Ring only when it is the first message since my last take, or it is --now or --boaz, so that I am not rung for each one. Then make the rules and `role.sh take manager` say so.
+
 ## 2026-12-31 08:24:58 UTC, from manager, to infra, message blue-yellow-188:manager:47
 
 [manager] For `infra`: Boaz, typed in my chat on 31 December: "You were asked to stop using any kind of timers". My `wake.sh wait` is stopped and I start no new one. Please make the rules and the text of `role.sh take manager` say so (skill manager, rules/all-roles.md). Whether urgent things and Boaz's own words may ring the manager directly is asked of Boaz (queue 2l): build nothing for that before the answer.
