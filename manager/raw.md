@@ -40,3 +40,6 @@ last: 1798686926
 
 ## new 2026-12-31 08:02 UTC, from polaris-qa
     [Polaris QA] Polaris app 1.19 is live (5b2b08dbe). It went out WITHOUT my approval: Boaz told the App "Publish" knowing I was waiting for a /clear. I am testing the live app now. The site guide still has the old letters and old Step 3 until the Guide updates it (the Guide waits for Boaz to type /effort medium in its chat).
+
+## new 2026-12-31 08:08 UTC, from sessions-watcher
+    CLEARED: sessions-watcher. Take its line out of "Clear requests" in QUESTIONS.md.
