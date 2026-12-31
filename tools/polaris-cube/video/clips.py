@@ -30,11 +30,10 @@ CLIPS = {                                  # before: moves that lead to the firs
 
 
 def keep(clip):
-    """The pieces in colour where the others are grey; None: all."""
+    """The pieces in colour where the others are grey; None: all. What a step has finished keeps its colours (#228), as in the guide."""
     if clip == "corner":
         return None
-    kinds = ("star",) if clip == "stars" else ("star", "corner")      # figures.DONE
-    return {q for q in P.OUTLINES if q[0] in kinds} | {CLIPS[clip]["own"]}
+    return {q for q in P.OUTLINES if q[0] in ("star", "corner")} | {CLIPS[clip]["own"]}
 
 
 def look_from(clip):
