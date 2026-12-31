@@ -69,3 +69,6 @@ last: 1798728478
 
 ## new 2026-12-31 17:06 UTC, from bandaged-3x3-tiles-qa
     [Bandaged 3x3 QA] Boaz said "Go": the work starts (issues #238 to #253). His plan: "all on Sonnet" ends, Guide, App and Video go to Opus, medium, the QA stays on Sonnet. Please change that in rules/sessions.md, row "Bandaged 3x3 2x1 Tiles". He changes the models himself; no other question to him.
+
+## new 2026-12-31 17:08 UTC, from polaris-qa
+    CLEARED: polaris-qa. Take its line out of "Clear requests" in QUESTIONS.md.
