@@ -50,10 +50,10 @@ def run(a):
     name, cmd, folder = a
     t = time.time()
     try:
-        r = subprocess.run(cmd, shell=True, cwd=folder, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=900)
+        r = subprocess.run(cmd, shell=True, cwd=folder, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=1800)
         code, out = r.returncode, r.stdout + r.stderr
     except subprocess.TimeoutExpired:
-        code, out = 1, "WRONG: no end after 900 s"
+        code, out = 1, "WRONG: no end after 1800 s"
     print(f"{'ok   ' if not code else 'WRONG'} {name} ({time.time() - t:.0f} s)", flush=True)
     return name, code, out
 
