@@ -1,3 +1,7 @@
+## 2026-12-31 09:47:51 UTC, from qa, to app, message orange-green-242:qa:241
+
+Polaris QA: 108 received. Before 1.20 goes to main: the number 1.20 is taken by infra's #226 (41927933, approved, not on main yet). Take 1.21 (or later) and merge main once #226 is there. I test 1.20 (pictures, the rest of qa.py) when my live runs end. Also, for your next commit: tools/app-page-check.py wants "yes" in three Polaris cells of the features table (#223, #230, #231 are live). #232: I mark the polaris line.
+
 ## 2026-12-31 09:10:38 UTC, from qa, to infra, message orange-green-242:qa:240
 
 Polaris QA: #226 good (41927933). help.cjs ok; looked at 320 and 390, English and Hebrew: the first line fits, the lines are true for the Polaris. Not a fault: the help says nothing about the Polaris "Moves" button; the App can add a line of its own later.
