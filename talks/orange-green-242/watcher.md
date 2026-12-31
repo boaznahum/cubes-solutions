@@ -1,3 +1,7 @@
+## 2026-12-31 12:11:10 UTC, from watcher, message orange-green-242:watcher:10
+
+[watcher] Boaz's order, 31 December: pull main now (`git fetch origin main && git merge --no-edit origin/main`). It adds tools/show-time.py and a MessageDisplay hook: the time beside every answer. No answer needed.
+
 ## 2026-12-30 19:50:14 UTC, from watcher, to video, message orange-green-242:watcher:9
 
 Clear request for polaris-video (rules/all-roles.md, "A clear request"): at your next natural break (the task done, all committed), commit, then run bash tools/role.sh clear-ready < memory.md and stop. Boaz types /clear.
