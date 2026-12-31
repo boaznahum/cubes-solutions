@@ -1,33 +1,41 @@
 [
  {
+  "id": "c01",
   "name": "Turn the last corners",
   "colours": "RGYGGGGGGWWWWWWWWWBBYBBBBBBGOOOOOOOOBRYRRRRRROYGYYYYYR"
  },
  {
+  "id": "c02",
   "name": "The last corners",
   "colours": "OGGGGGGGGWWWWWWWWWBBOBBBBBBYOYOOOOOOBRGRRRRRRRYYYYYRYY"
  },
  {
+  "id": "c03",
   "name": "The last layer",
   "colours": "OGRGGGGGGWWWWWWWWWYRYBBBBBBYYGOOOOOOGYYRRRRRRBYBBYORYO"
  },
  {
+  "id": "c04",
   "name": "Second and last layer",
   "colours": "RGYOGRGGGWWWWWWWWWYRBOBRBBBGORBOBOOOYBYGRGRRROYGYYYBYO"
  },
  {
+  "id": "c05",
   "name": "White cross is done",
   "colours": "GGWOGRBOBOBWGYBRYOYBGRBOGYBBRGYRGYYWOOWGOBRRYOWRWWWRWY"
  },
  {
+  "id": "c06",
   "name": "A whole cube",
   "colours": "WGYBGBWROYYYRYYGWOBGROBGGRGOGYWRYWBOBORYOORBBBOGWWWRRW"
  },
  {
+  "id": "c07",
   "name": "A hard cube",
   "colours": "GRBWGBBYWORYWYRGGRORRYBOGGRYWBORBROWGYYGOBBWWOYOGWOWBY"
  },
  {
+  "id": "c08",
   "name": "The hardest cube",
   "colours": "WRBOGGBWWBYGGYRGBOGRYBBWRORWGOWRYRYYGBOOOGYYYRWBRWOWBO"
  }
