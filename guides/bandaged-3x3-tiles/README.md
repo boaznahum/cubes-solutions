@@ -52,6 +52,8 @@ Boaz tried our own steps 2 to 4 on his cube ("four very long algorithms to do a 
 
 **A corner that is not in the loop** (Boaz, 31 December: "probably turn the cube"): the loop never moves bottom front right and bottom back left. With the whole cube turned round the single corner the same loop runs through other corners (`loop_turned.py`): held with white on top it takes the corner from bottom front right to top front left in two rounds. Only bottom back left, opposite the single corner, is in the loop of no hold.
 
+**How a step is written** (Boaz, 31 December: "before after what? What is the purpose of this step?", "now it is in top back left, now you need to do the move"): no "before" and "after", no example. Each picture has a sentence above it: **Now it is (place). Do (moves).** The arrow shows where the moves take it, and the next picture begins there: "Now it is ...". The last one: "It is home. Step 2.1 is finished." The reader starts at the picture where his corner is and only goes down (`now` in `figures.py` and `page.py`). A case that needs something first (part A) stands before the normal way.
+
 ## The method before it (#243, our own; steps 2 to 4 are no longer on the page, the app and the video may still have them)
 
 A place has the name of the pair that belongs there. "The six" = `R B U R' F' U'`, backwards `U F R U' B' R'`: nearly everything in steps 2 to 4 is made of it. To remember besides: the arm lists of step 1, and the ending `F R2 B' R2`.

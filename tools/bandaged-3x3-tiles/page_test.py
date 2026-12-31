@@ -65,20 +65,34 @@ for name, inside in re.findall(r'<figure data-seq="([^"]+)">(.*?)</figure>', HTM
 # the corner that is not in the loop: the cube is held as in step 1, where the letters are the model's
 WHITE = {"top": "white", "front": "blue", "right": "orange", "left": "red", "bottom": "yellow", "back": "green"}
 AT_WHITE = lambda words: next(p for p in M.PAIRS if set(p.split("-")) == {WHITE[w] for w in words.split()})
-assert HTML.index('id="stuck"') < HTML.index('id="loop-1"') < HTML.index('id="home-1"') < HTML.index('id="part-2"')      # only forward (Boaz, 31 December)
+assert HTML.index('id="stuck"') < HTML.index('id="loop-1"') < HTML.index('id="now-1-5"') < HTML.index('id="part-2"')      # only forward (Boaz, 31 December)
 assert "Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1" in HTML
-TURNED = []
-for inside in re.findall(r'<figure data-white="\d">(.*?)</figure>', HTML, re.S):
-    way = re.search(rf"from {WORDS} to {WORDS}", inside)
-    TURNED.append((moves(inside)[0], AT_WHITE(way[1]), AT_WHITE(way[2])))
-    pictured(inside, moves(inside)[0], way[1], way[2])
+NOW = re.findall(rf'<p[^>]*><strong>Now it is {WORDS}\.([^\n]*)</p>\s*<figure data-(now|white)="([\d.]+)">(.*?)</figure>', HTML, re.S)
+
+
+def one(place, text, inside):
+    """One "Now it is ...": the place, the moves (none: it is home), the place to which the picture and its caption take the corner."""
+    seq, to = (moves(text) or [None])[0], re.search(rf"takes it: to {WORDS}\.", inside)
+    if seq:
+        assert f"before {seq}: the" in html.unescape(inside) and f"from {place} to {to[1]}" in inside, (place, seq)
+    else:
+        assert "It is home." in text and not to
+    return place, seq, to and to[1]
+
+
+TURNED = [(q, AT_WHITE(a), AT_WHITE(b)) for a, q, b in (one(w, text, inside) for w, text, kind, _, inside in NOW if kind == "white")]
 assert len(TURNED) == 2
-TIMES = {"Nothing. Skip the loop.": 0, "Nothing. Skip the top circle.": 0, "once": 1, "twice": 2, "3 times": 3, "4 times": 4}
-TABLE = {part: {AT(n): TIMES[do.split(", ")[-1]] for n, do in re.findall(r"<strong>([\w ]+)</strong></td><td>([^<]*)</td>", rows)} for part, rows in re.findall(r'<table class="tight" data-part="([\d.]+)">(.*?)</table>', HTML, re.S)}
+TABLE = {}                                              # step -> its places in order, each with its moves and the next place
+for w, text, kind, part, inside in NOW:
+    if kind == "now":
+        a, q, b = one(w, text, inside)
+        TABLE.setdefault(part, []).append((AT(a), q and turned(q), b and AT(b)))
+for part, rows in TABLE.items():
+    assert [b for _, _, b in rows[:-1]] == [a for a, _, _ in rows[1:]] and rows[-1][1:] == (None, None), part
 PARTS_2 = re.findall(r'<h3 id="part-\d">Step (2\.\d): the ([\w-]+) corner</h3>', HTML)
 assert len(PARTS_2) == 4 and sorted(TABLE) == [k for k, _ in PARTS_2]
 assert all(f"centre meet: <strong>{LIES[p]}</strong>" in HTML for _, p in PARTS_2)
-print(f"ok  read from the page: the rule of step 1, {len(ROWS)} cases of the advanced way, {len(SEQ)} pictures with moves and {len(TABLE)} tables of steps 2 and 3")
+print(f"ok  read from the page: the rule of step 1, {len(ROWS)} cases of the advanced way, {sum(map(len, TABLE.values())) + len(TURNED)} times 'Now it is ...' in step 2, {len(SEQ)} pictures of step 3")
 
 # ---- step 1 ------------------------------------------------------------------------------------------------------------
 small = lambda st: [ps[0] for _, n, ps in M.tiles(st) if n in VIEW and len(ps) == 1]
@@ -172,17 +186,18 @@ def beginner(lies):
     done = []
     for part, pair in PARTS_2:
         if lies[pair] != pair:
-            if lies[pair] not in TABLE[part]:
+            places = [a for a, _, _ in TABLE[part]]
+            if lies[pair] not in places:
                 assert part == "2.1" and LIES[lies[pair]] == "bottom front right"
                 for seq, at, to in TURNED:
                     assert lies[pair] == at
                     do(seq)
                     assert lies[pair] == to
                 assert LIES[lies[pair]] == "top front left"
-            else:
-                do(SEQ[part + " loop"], TABLE[part][lies[pair]])
-            if part + " home" in SEQ:
-                do(SEQ[part + " home"])
+            for at, seq, _ in TABLE[part][places.index(lies[pair]):]:
+                assert lies[pair] == at
+                if seq:
+                    do(seq)
         done.append(pair)
         assert all(lies[p] == p for p in done), (part, lies)
     at = LIES[lies[M.WGO]]
@@ -217,7 +232,7 @@ said = [AT(x) for x in re.search(r"on by one place: <strong>([^<]*)</strong>", H
 assert play({b: b for b in M.PAIRS}, LOOP) == {**{b: b for b in M.PAIRS}, **dict(zip(said, said[1:]))} and set(M.PAIRS) - set(said) == {AT("bottom back left"), AT("bottom front right")}
 assert "4 loops do the same as 1 loop backwards" in HTML and M.run(turned(re.search(r"loop backwards, <code>([^<]*)</code>", HTML)[1])) == M.run(" ".join([LOOP] * 4))
 nxt = dict(re.findall(r"(\w) → (\w)(?=[,.])", re.search(r"each letter is the next one: (.*?)</p>", HTML)[1]))
-assert turned(" ".join(nxt[m[0]] + m[1:] for m in M.to_hand(LOOP).split())) == SEQ["2.2 home"]
+assert turned(" ".join(nxt[m[0]] + m[1:] for m in M.to_hand(LOOP).split())) == TABLE["2.2"][-2][1]
 up, front = re.search(r"turn the whole cube, <strong>(\w+) on top, (\w+) in front</strong>, do the loop once", HTML).groups()
-assert {up, front} | {"white"} == {"blue", "orange", "white"} and " ".join({"U": FACE[up], "F": FACE[front], "R": "U"}[m[0]] + m[1:] for m in M.to_hand(LOOP).split()) == SEQ["2.2 home"]
+assert {up, front} | {"white"} == {"blue", "orange", "white"} and " ".join({"U": FACE[up], "F": FACE[front], "R": "U"}[m[0]] + m[1:] for m in M.to_hand(LOOP).split()) == TABLE["2.2"][-2][1]
 print("ok  what the loop does, 4 loops = 1 backwards, the way home in front is the loop with the next letters")

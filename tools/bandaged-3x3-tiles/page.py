@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231r"
+V = "1231s"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -72,20 +72,22 @@ def turn_by_turn():
     return "\n  ".join(out)
 
 
-TIMES = {0: "Nothing. Skip the {}.", 1: "once", 2: "twice", 3: "3 times", 4: "4 times"}
-
-
-def times(part, name, home, goal):
-    """The table of one part: where the corner lies, and how often to do the sequence until it lies at the goal."""
-    goes, rows = dict(F.way_of(name)), []
-    for at in goes:
-        k, x = 0, at
-        while x != goal:
-            k, x = k + 1, goes[x]
-        rows.append((k, N[at], at_(at)))
-    say = lambda k: TIMES[0].format(NAMED[name][4:]) if not k else f"{NAMED[name]}, {TIMES[k]}"
-    tr = "".join(f'\n    <tr><td><strong>{big(at)}</strong></td><td>{big(say(k))}</td></tr>' for k, n, at in sorted(rows) if n not in home)
-    return f'<table class="tight" data-part="{part}">\n    <tr><th>Where is it now?</th><th>Do</th></tr>{tr}\n  </table>'
+def now(step, words):
+    """The "Now" sentences with their pictures. words: what to say at the place where it stops."""
+    pair, nm, goal, last = F.GO_HOME[step]
+    rows, out = F.now(step), []
+    out.append("<p><strong>Where is it now?</strong> Start there, and go on down until it is home:</p>\n  <ul>"
+               + "".join(f'\n    <li><a href="#{n}">{at_(x)}</a></li>' for n, x, s, _ in rows if s) + "\n  </ul>\n  " + BACK)
+    for n, x, s, y in rows:
+        head = f"Now it is {at_(x)}."
+        if s:
+            say = words + " Bring it home:" if s == last else f"Do {NAMED[s]}:"
+            out.append(f'<p id="{n}"><strong>{head}</strong> {say} {do(s)}</p>\n  '
+                       + fig(n, f"Where the {'sequence' if s == last else NAMED[s][4:]} takes it: to {at_(y)}.", f' data-now="2.{step}"') + "\n  " + BACK)
+        else:
+            out.append(f'<p><strong>{head} It is home. Step 2.{step} is finished.</strong> Go on with step {"2." + str(step + 1) if step < 4 else "3"}.</p>\n  '
+                       + fig(n, f"{big(corner(pair))} is home.", f' data-now="2.{step}"') + "\n  " + BACK)
+    return "\n  ".join(out)
 
 
 def colours(p):
@@ -347,53 +349,38 @@ def page():
   <p><strong>The story:</strong> two places are not in the loop. One is <strong>its home</strong>, bottom back left. So the loop can't bring it home, only to top front left, and from there other moves do it. The other one is bottom front right: from there the corner must first come into the loop.</p>
   <ul>
     <li><strong>Part A:</strong> is it bottom front right? Bring it into the loop. If not, skip this part.</li>
-    <li><strong>Part B, first:</strong> the loop, until it is top front left.</li>
-    <li><strong>Part B, then:</strong> seven other moves, from top front left to its home. Finished.</li>
+    <li><strong>Part B:</strong> do the loop until it is top front left. Then bring it home.</li>
   </ul>
   {BACK}
   <h4 id="stuck">Part A: is it bottom front right?</h4>
   <p><strong>No?</strong> Skip this part: go to <a href="#loop-1">part B</a>.</p>
-  <p><strong>Yes?</strong> Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
-  {fig("p1-turn", f"The same corner, before and after you turn the whole cube. Now it is {F.AT_WHITE[b]}, in the loop.")}
+  <p><strong>Yes? Now it is bottom front right,</strong> not in the loop. Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
+  {fig("now-1a-1", "Not in the loop. Turn the whole cube.")}
   {BACK}
-  {fig("p1-turned-1", f"<strong>The loop:</strong> {code(L['loop'])}. The corner goes from {F.AT_WHITE[b]} to {F.AT_WHITE[M.YGO]}.", ' data-white="1"')}
+  <p><strong>Now it is {F.AT_WHITE[b]}.</strong> Do the loop: {code(L['loop'])}</p>
+  {fig("now-1a-2", f"Where the loop takes it: to {F.AT_WHITE[M.YGO]}.", ' data-white="1"')}
   {BACK}
-  {fig("p1-turned-2", f"<strong>The loop once more:</strong> {code(L['loop'])}. The corner goes from {F.AT_WHITE[M.YGO]} to {F.AT_WHITE[M.WGO]}.", ' data-white="2"')}
+  <p><strong>Now it is {F.AT_WHITE[M.YGO]}.</strong> Do the loop again: {code(L['loop'])}</p>
+  {fig("now-1a-3", f"Where the loop takes it: to {F.AT_WHITE[M.WGO]}.", ' data-white="2"')}
   {BACK}
-  {fig("p1-turn-back", "Turn the whole cube back: orange on top, white in front. The corner is top front left. So skip the loop: go to <a href='#home-1'>part B, number 2</a>.")}
+  <p><strong>Now it is {F.AT_WHITE[M.WGO]}.</strong> Turn the whole cube back: <strong>orange on top, white in front</strong>.</p>
+  {fig("now-1a-4", "Turn the whole cube back.")}
   {BACK}
+  <p>With orange on top it is <strong>top front left</strong>. So go on <a href="#{F.now(1)[-2][0]}">there, in part B</a>.</p>
 
-  <h4 id="loop-1">Part B: bring it home</h4>
-  <p><strong>1. Do the loop until the corner is top front left:</strong> {code(L["loop"])}</p>
-  <p>After each loop look where the corner is. Not top front left yet? Do the loop again.</p>
-  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to top front left.")}
+  <h4 id="loop-1">Part B: do the loop until it is top front left, then bring it home</h4>
+  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place.")}
   {BACK}
-  <p>How often? That depends on where it is now:</p>
-  {times("2.1", "loop", [], M.WGO)}
-  {BACK}
-  <p><strong>An example:</strong> the corner starts <strong>top back left</strong>. So it needs the loop twice to come to <strong>top front left</strong>.</p>
-  {fig("p1-loop", f"<strong>First loop:</strong> {do('loop')}. The corner goes from top back left to bottom front left. Not there yet: once more.", ' data-seq="2.1 loop"')}
-  {BACK}
-  {fig("p1-loop-2", f"<strong>Second loop:</strong> {do('loop')}. The corner goes from bottom front left to top front left. That is where you want it: go on with number 2.", ' data-seq="2.1 loop again"')}
-  {BACK}
-  <p id="home-1"><strong>2. Now it is top front left. Bring it home, to bottom back left:</strong> {code(L["back"])}</p>
-  {fig("p1-home", f"<strong>From top front left to its home, bottom back left:</strong> {do('back')}. <strong>Now it is home. Step 2.1 is finished.</strong> Go on with step 2.2.", ' data-seq="2.1 home"')}
-  {BACK}
+  {now(1, "This is where we want it.")}
+
   <h3 id="part-2">Step 2.2: the {b} corner</h3>
   <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
   <p><strong>The story:</strong> the corner is always in the loop now, but <strong>its home is not</strong>. So the loop carries it to <strong>bottom front left</strong>, and from there seven other moves bring it home.</p>
   <p><strong>Do the loop until it is bottom front left:</strong> {code(L["loop"])}.</p>
-  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to bottom front left.")}
-  {BACK}
-  <p>How often? That depends on where it is now:</p>
-  {times("2.2", "loop", [], M.WGR)}
-  {fig("p2-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.2 loop"')}
-  {BACK}
-  <p><strong>Now the corner is bottom front left. Do this sequence:</strong> {code(L["front"])}</p>
-  {fig("p2-home", f"<strong>From bottom front left to its home, bottom front right:</strong> {do('front')}. <strong>Now it is home. Step 2.2 is finished.</strong> Go on with step 2.3.", ' data-seq="2.2 home"')}
-  <p>Easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F. Or turn the whole cube, <strong>blue on top, orange in front</strong>, do the loop once, and turn it back.</p>
+  {now(2, "This is where we want it.")}
+  <p>The last sequence is easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F. Or turn the whole cube, <strong>blue on top, orange in front</strong>, do the loop once, and turn it back.</p>
   {BACK}
 
   <h3 id="part-3">Step 2.3: the {c} corner</h3>
@@ -402,12 +389,7 @@ def page():
   {BACK}
   <p><strong>The story:</strong> the corner is in the loop, and <strong>its home too</strong>. So the loop alone brings it home.</p>
   <p><strong>Do the loop until it is home, bottom back right:</strong> {code(L["loop"])}.</p>
-  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place. Follow the arrows to bottom back right.")}
-  {BACK}
-  <p>How often? That depends on where it is now:</p>
-  {times("2.3", "loop", [N[M.YBR]], M.YBR)}
-  {fig("p3-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top front left to bottom back right. It is home. <strong>Step 2.3 is finished.</strong> Go on with step 2.4.", ' data-seq="2.3 loop"')}
-  {BACK}
+  {now(3, "")}
 
   <h3 id="part-4">Step 2.4: the {d} corner</h3>
   <p>{colours(d)} Is it home already? Go to <a href="#top">step 3</a>.</p>
@@ -415,15 +397,7 @@ def page():
   {BACK}
   <p><strong>The story:</strong> no loop now, it would move a corner that is home. <strong>The top circle</strong> moves only the three corners on top. It carries the corner to <strong>top back left</strong>. From there, ten other moves bring it home.</p>
   <p><strong>Do the top circle until it is top back left:</strong> {code(L["top"])}.</p>
-  {fig("top", "What one top circle does: every corner goes along its arrow, to the next place. Follow the arrows to top back left.")}
-  {BACK}
-  <p>How often? That depends on where it is now:</p>
-  {times("2.4", "top", [], M.YGO)}
-  {fig("p4-top", f"<strong>The top circle:</strong> {do('top')}. An example: the corner goes from top back right to top back left.", ' data-seq="2.4 loop"')}
-  {BACK}
-  <p><strong>Now the corner is top back left. Do this sequence:</strong> {code(L["swap"])}</p>
-  {fig("p4-home", f"<strong>From top back left to its home, bottom front left:</strong> {do('swap')}. <strong>Now it is home. Step 2.4 is finished,</strong> the bottom layer is ready. Go on with step 3.", ' data-seq="2.4 home"')}
-  {BACK}
+  {now(4, "This is where we want it.")}
 
   <h2 id="top">{STEP[2]}</h2>
   <p><strong>Starts from:</strong> the bottom layer is ready. Orange on top, white in front.</p>

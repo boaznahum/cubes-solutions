@@ -476,13 +476,35 @@ def fig_turn_the_cube(pair):
         st.append(M.run(M.LAYER["loop"], st[-1]))       # held with white on top, its letters are the model's own
     at = [where(x, pair) for x in st]
     k = dict(show=FRAME + [pair], pink=[pair], shadows=LEFT_BACK)
-    now, white = dict(hold="orange", sub="orange on top"), dict(sub="white on top")
-    strip("p1-turn", f"The same cube twice: orange on top, the {pair} corner {AT[at[0]]}; then the whole cube turned to white on top, the same corner {AT_WHITE[at[0]]}", [P(st[0], "Now", **now, **k), P(st[0], "Turn the cube", **white, **k)], 2)
-    for i in (1, 2):
-        strip(f"p1-turned-{i}", f"Before and after {M.LAYER['loop'].replace(chr(39), '&#39;')}: held with white on top, the {pair} corner goes from {AT_WHITE[at[i - 1]]} to {AT_WHITE[at[i]]}",
-              [P(st[i - 1], "Before", cyan=[at[i]], ways=[(at[i - 1], at[i])], **white, **k), P(st[i], "After", **white, **k)], go=M.LAYER["loop"])
-    strip("p1-turn-back", f"The same cube twice: white on top, the {pair} corner {AT_WHITE[at[2]]}; then the whole cube turned to orange on top, the same corner {AT[at[2]]}", [P(st[2], "Now", **white, **k), P(st[2], "Turn it back", **now, **k)], 2)
+    strip("now-1a-1", f"Orange on top: the {pair} corner is {AT[at[0]]}", [P(st[0], sub="orange on top", hold="orange", **k)], 1)
+    for i in (0, 1):
+        strip(f"now-1a-{i + 2}", f"White on top, before {M.LAYER['loop'].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT_WHITE[at[i]]} to {AT_WHITE[at[i + 1]]}",
+              [P(st[i], sub="white on top", cyan=[at[i + 1]], ways=[(at[i], at[i + 1])], **k)], 1)
+    strip("now-1a-4", f"White on top: the {pair} corner is {AT_WHITE[at[2]]}", [P(st[2], sub="white on top", **k)], 1)
 
+
+# Steps 2.1 to 2.4: the corner, what carries it round, where it stops, what brings it home from there.
+GO_HOME = {1: (YGR, "loop", WGO, "back"), 2: (WBR, "loop", WGR, "front"), 3: (YBR, "loop", YBR, None), 4: (WGR, "top", YGO, "swap")}
+
+
+def now(step):
+    """Every "Now the corner is ..." of a step, in order: (picture, place, sequence, next place). The reader starts at the one where his corner is
+    (Boaz, 31 December: not "before" and "after", but where it is now, what to do, where it is then). The last one is home: no sequence."""
+    pair, nm, goal, last = GO_HOME[step]
+    goes = dict(way_of(nm))
+    at = [goes[goal]]
+    while at[-1] != goal:
+        at.append(goes[at[-1]])
+    rows = [(x, nm, y) for x, y in zip(at, at[1:])] + ([(goal, last, pair)] if last else [])
+    return [(f"now-{step}-{i}", *row) for i, row in enumerate(rows, 1)] + [(f"p{step}-goal", pair, None, None)]
+
+
+def fig_now():
+    for step, (pair, *_) in GO_HOME.items():
+        home = [GO_HOME[k][0] for k in range(1, step)]
+        for name, x, nm, y in now(step)[:-1]:
+            strip(name, f"Orange on top, before {M.LAYER[nm].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT[x]} to {AT[y]}",
+                  [P(lying({**{b: b for b in home}, pair: x}), show=FRAME + [pair, *home], pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
 
 def fig_layer():
     """Steps 2 and 3: the loop, the parts of the bottom layer, the top."""
@@ -494,15 +516,8 @@ def fig_layer():
         strip(f"p{k}-goal", f"The {pair} corner is home, {AT[pair]}" + (", with those before it" if k > 1 else ""),
               [P(M.SOLVED, show=FRAME + home, pink=[pair], shadows=EVERY, hold="orange")], 1)
     L = M.LAYER
-    case("p1-loop", {a: YGO}, L["loop"], [a])
-    case("p1-loop-2", {a: WGR}, L["loop"], [a])
-    case("p1-home", {a: WGO}, L["back"], [a])
     fig_turn_the_cube(a)
-    case("p2-loop", {a: a, b: YGO}, L["loop"], [b], [a])
-    case("p2-home", {a: a, b: WGR}, L["front"], [b], [a])
-    case("p3-loop", {a: a, b: b, c: WGO}, L["loop"], [c], [a, b])
-    case("p4-top", {a: a, b: b, c: c, d: YBO}, L["top"], [d], [a, b, c])
-    case("p4-home", {a: a, b: b, c: c, d: YGO}, L["swap"], [d], [a, b, c])
+    fig_now()
     red = {x: x for x in M.LAYER_ORDER}
     case("top-1", {**red, WGO: YGO}, L["top"], [WGO, YBO, YGO], M.LAYER_ORDER)
     case("top-2", {**red, WGO: YBO}, L["top"], [WGO, YBO, YGO], M.LAYER_ORDER)
