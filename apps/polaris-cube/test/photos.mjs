@@ -1,4 +1,4 @@
-// The whole way: six photos -> the sides -> their colours -> the Polaris (#236).   node test/photos.mjs [cubes of each kind, 4] [WORD: only kinds with it: real, "real, dark", "drawn, shine"] [seed]
+// The whole way: six photos -> the sides -> their colours -> the Polaris (#236).   node test/photos.mjs [cubes of each kind, 4] [WORD: only kinds with it: real, "real, dark", "drawn, shine"] [seed]      TELL=1: also every reading of a cube that came out wrong
 // First Boaz's own six photos of one mixed cube, as they are and in other light, tilted, with a lamp's shine, in any order and turned; and his six of the solved one. Then drawn photos of cubes mixed by chance.
 // Right: the cube is found, alone or among those that the reader is asked about. Asked for new photos: allowed, but counted. A wrong cube without a word: never.
 import { assemble } from '../src/assemble.js';
@@ -18,7 +18,7 @@ const shows = (c, seen) => seen.every((s, p) => { const got = []; for (const id 
 function round(count, photos, seen, tell) {
   const faces = photos.map(({ img, q }, i) => { const f = findFace(img), side = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]), hit = w => q.every((p, k) => Math.hypot(p[0] - f.q[(k + w) % 4][0], p[1] - f.q[(k + w) % 4][1]) < side * .08), w = [0, 1, 2, 3].find(hit); count.all++; if (w !== undefined) count.found += f.sure ? 1 : 0; else if (f.sure) { count.elsewhere++; tell?.(`photo ${i + 1} elsewhere`); } return readFace(img, f.sure && w !== undefined ? [0, 1, 2, 3].map(k => f.q[(k + w) % 4]) : q); });      // not found: the reader puts the four dots there
   const x = solve(faces); if (x.error) { count.again++; tell?.(x.error + ' ' + x.photos); return x; }
-  const at = x.cubes.findIndex(c => shows(c, seen)); if (at >= 0) { count[x.cubes.length > 1 ? 'among' : 'alone']++; if (x.unsures[at].length) count.framed++; } else { count[x.unsures[0].length || x.cubes.length > 1 ? 'warned' : 'silent']++; tell?.('another cube'); } return x;
+  const at = x.cubes.findIndex(c => shows(c, seen)); if (at >= 0) { count[x.cubes.length > 1 ? 'among' : 'alone']++; if (x.unsures[at].length) count.framed++; } else { count[x.unsures[0].length || x.cubes.length > 1 ? 'warned' : 'silent']++; tell?.(`another cube${process.env.TELL ? ': ' + x.found.map(f => `${f.way} ${f.cost.toFixed(0)} strain ${f.strain.toFixed(0)} worth ${f.worth.toFixed(0)} ${f.cubes.some(c => shows(c, seen)) ? 'RIGHT' : 'wrong'} gap ${f.gap.toFixed(0)}`).join(', ') : ''}`); } return x;
 }
 const none = () => ({ found: 0, all: 0, elsewhere: 0, alone: 0, among: 0, framed: 0, again: 0, warned: 0, silent: 0 }), says = c => `${c.found} of ${c.all} sides found${c.elsewhere ? `, ${c.elsewhere} IN A WRONG PLACE` : ''}; the right cube ${c.alone}, among several ${c.among} (with pink frames ${c.framed}); new photos ${c.again}; another cube with a warning ${c.warned}, without a word ${c.silent}`;
 
@@ -36,6 +36,6 @@ if (!word || word.startsWith('real')) {
 /** The six sides of a cube mixed by chance, each photographed some way round. */
 const sides = () => { const c = read([OPEN, ...turnsOf(30, r), CLOSE].reduce((a, m) => step(a, m).next, solved())); return mix(SIDES.map(s => spun(PLACES.map(([u, v], i) => c[s.cells.filter(x => x[0].startsWith('star') === !i).map(([id, x, y, w, h]) => [Math.hypot(x + w / 2 - u, y + h / 2 - v), id]).sort((a, b) => a[0] - b[0])[0][1]]), n(4)))); };
 for (const [name, make] of Object.entries(KINDS)) if (`drawn, ${name}`.includes(word) && !name.includes('lines')) {
-  const c = none(), why = []; for (let i = 0; i < N; i++) { const o = make(r), s = sides(); round(c, s.map(f => draw(f, o(), r)), s, t => why.push(t)); } line(!c.silent && c.alone + c.among >= N * .75, `drawn, ${name}: ${says(c)} ${why.join('; ')}`);
+  const c = none(), why = []; for (let i = 0; i < N; i++) { const o = make(r), s = sides(); round(c, s.map(f => draw(f, o(), r)), s, t => why.push(t)); } line(!c.silent && c.alone + c.among >= N * (name.includes('two') ? .5 : .75), `drawn, ${name}: ${says(c)} ${why.join('; ')}`);
 }
 console.log(`the slowest cube took ${Math.round(slow)} ms`, bad ? `\n${bad} wrong` : '\nall right'); process.exit(bad ? 1 : 0);

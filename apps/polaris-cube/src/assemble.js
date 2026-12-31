@@ -105,8 +105,8 @@ export function nearness(a, b) {
 }
 /** Two photos of one side are nearer than this; and how much one light can be warmer than the other. */
 const TWICE = 7, LAMPS = .35;
-/** Photos bent further than CAP are no reading at all; up to CLEAN they show the cube nearly by themselves. Another cube that is not CLEARLY worse is shown too, and the reader chooses. */
-const CAP = 200, CLEAN = 8, CLEARLY = 60;
+/** Photos bent further than CAP are no reading at all; up to CLEAN they show the cube nearly by themselves. Another cube that is not CLEARLY worse, or that bends its own reading by hardly more (CLOSE), is shown too, and the reader chooses. */
+const CAP = 200, CLEAN = 8, CLEARLY = 60, CLOSE = 15;
 /** faces: six of readFace(). {error: 'twice', photos}: these two show one side; {error: 'misfit', photos}: no cube fits, and these photos fit least;
  *  or {cubes, unsures}: cubes: [{colours, at}], the cube, or several when more than one fits, the likeliest first; unsures: for each one its fields that were hard to read. */
 export function assemble(faces) {
@@ -115,7 +115,7 @@ export function assemble(faces) {
   const one = R.one(); ask(one); if (!found.some(f => f.strain <= CLEAN && f.gap >= NEAR) || R.own.join() !== R.centre.join()) { const each = R.each(); ask(each); ask(R.shine([R.centre, ...each.map(e => e.centre)])); }
   if (!found.length) { const bends = one[0].d.map((_, i) => worst(one[0].d, i)), most = Math.max(...bends); return { error: 'misfit', photos: bends.map((v, i) => (v > most * .6 ? i : -1)).filter(i => i >= 0) }; }
   found.sort((a, b) => a.worth - b.worth); const cubes = [], unsures = [], has = new Set();
-  for (const f of found) if (f.worth < found[0].worth + CLEARLY) for (const c of f.cubes) { const k = oneName(c.colours); if (!has.has(k)) { has.add(k); cubes.push(c); unsures.push(hard(f, c)); } }
+  for (const f of found) if (f.worth < found[0].worth + CLEARLY || f.strain < found[0].strain + CLOSE) for (const c of f.cubes) { const k = oneName(c.colours); if (!has.has(k)) { has.add(k); cubes.push(c); unsures.push(hard(f, c)); } }
   return { cubes, unsures, found };
 }
 /** How unclear photo i is by itself: its fields that are far from every colour. */
