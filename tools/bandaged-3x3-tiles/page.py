@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1232c"
+V = "1232d"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -43,7 +43,7 @@ def grid(items, back=True):
 
 
 def moves():
-    say = {"U": "The white side", "F": "The blue side", "R": "The orange side", "B": "The green side"}
+    say = {"U": "The white face", "F": "The blue face", "R": "The orange face", "B": "The green face"}
     way = {"": "a quarter turn clockwise", "'": "a quarter turn anticlockwise", "2": "a half turn"}
     out = []
     for f in "UFRB":
@@ -57,7 +57,7 @@ def moves():
 
 def new_turns():
     way = {"": "a quarter turn clockwise, as seen from the left", "'": "a quarter turn anticlockwise", "2": "a half turn"}
-    return "\n  ".join(fig("m-" + ("L" + s).replace("'", "-back"), f"{code('L' + s)}: the green side, {way[s]}.") + "\n  " + BACK for s in ("", "'", "2"))
+    return "\n  ".join(fig("m-" + ("L" + s).replace("'", "-back"), f"{code('L' + s)}: the green face, {way[s]}.") + "\n  " + BACK for s in ("", "'", "2"))
 
 
 def turn_by_turn():
@@ -156,14 +156,14 @@ def page():
   <p>A <strong>tile</strong> is one coloured plate on the cube, what is a sticker on other cubes. Here there are two sizes: a <strong>small tile</strong> covers one square, a <strong>long tile</strong> covers two.</p>
   {fig("tiles", "Two tiles, outlined: L is a long one, S a small one.")}
   {BACK}
-  <p>A long tile joins the two pieces under it. So the pieces don't move alone, but in <strong>blocks</strong>. That is all that is new, and it is a lot: most of the time most sides are blocked.</p>
-  <p>As on every 3x3 there are three kinds of pieces: a <strong>centre</strong>, in the middle of a side, has one colour; an <strong>edge</strong> has two; a <strong>corner</strong> has three.</p>
+  <p>A long tile joins the two pieces under it. So the pieces don't move alone, but in <strong>blocks</strong>. That is all that is new, and it is a lot: most of the time most faces are blocked.</p>
+  <p>As on every 3x3 there are three kinds of pieces: a <strong>centre</strong>, in the middle of a face, has one colour; an <strong>edge</strong> has two; a <strong>corner</strong> has three.</p>
   {BACK}
 
   <h3 id="puzzle-hold">How to hold it</h3>
-  <p><strong>White on top, blue in front, orange on the right.</strong> Look at the centres, the tiles in the middle of the sides: they never change their side. Then red is on the left, green at the back, yellow at the bottom.</p>
+  <p><strong>White on top, blue in front, orange on the right.</strong> Look at the centres, the tiles in the middle of the faces: they never change their face. Then red is on the left, green at the back, yellow at the bottom.</p>
   <p>Keep it like this until step 1 is finished. After step 1 you turn the whole cube once, and then <strong>orange</strong> is on top until the end.</p>
-  {fig("hold", "The solved cube in its hold, with its three hidden sides.")}
+  {fig("hold", "The solved cube in its hold, with its three hidden faces.")}
   <p><strong>Is it the same puzzle as yours?</strong> When yours is solved, its long tiles lie as in this picture. When it is mixed: the red and the yellow centre are stuck together, and the single corner is white-blue-orange. Other bandaged cubes need another solution.</p>
   {BACK}
 
@@ -176,12 +176,12 @@ def page():
     <tr><td><strong><a href="#parts-centres">Centre</a></strong></td><td>4</td><td>a centre, with an edge stuck to it</td><td>1 long, 1 small</td></tr>
     <tr><td><strong><a href="#parts-others">Red and yellow centre</a></strong></td><td>1</td><td>two centres, stuck together by the edge between them</td><td>2 long</td></tr>
   </table>
-  <p>In the pictures below only the part with the name is in colour. A hidden side floats beside the cube, as if you saw through it.</p>
+  <p>In the pictures below only the part with the name is in colour. A hidden face floats beside the cube, as if you saw through it.</p>
   {BACK}
 
   <h3 id="parts-corner">The corners</h3>
-  <p><strong>Each corner has one edge stuck to it.</strong> Two long tiles lie across both, round the corner of the cube, and hold them together. A small tile sits on the third side of the corner. They always move as one piece, so forget the edge: <strong>it comes along with its corner</strong>.</p>
-  {fig("pair", "One corner, outlined. C is the corner, E the edge that is stuck to it. After a turn of the right side they are still together.")}
+  <p><strong>Each corner has one edge stuck to it.</strong> Two long tiles lie across both, round the corner of the cube, and hold them together. A small tile sits on the third face of the corner. They always move as one piece, so forget the edge: <strong>it comes along with its corner</strong>.</p>
+  {fig("pair", "One corner, outlined. C is the corner, E the edge that is stuck to it. After a turn of the right face they are still together.")}
   {BACK}
   <p>A corner has three colours, and <strong>these three colours are its name</strong>: white-green-red, for example.</p>
   {fig("pairs-white", "The three corners with white, each at its home. (The fourth is the single corner.)")}
@@ -190,35 +190,35 @@ def page():
   {BACK}
 
   <h3 id="parts-home">Where does a corner go?</h3>
-  <p><strong>As on every 3x3: where the three centres of its colours meet.</strong> The white-blue-red corner goes to where the white, the blue and the red centre meet. The centres never change their side, so you always see where that is.</p>
+  <p><strong>As on every 3x3: where the three centres of its colours meet.</strong> The white-blue-red corner goes to where the white, the blue and the red centre meet. The centres never change their face, so you always see where that is.</p>
   {fig("where-home", "A corner somewhere on the cube, and its home.")}
   {BACK}
 
   <h3 id="parts-centres">The four centres that turn</h3>
-  <p>The white, the blue, the orange and the green centre each have an edge stuck to them. So each one is a long tile in the middle of its side, and it turns round like the hand of a clock.</p>
-  <p>A centre <strong>points at</strong> the side where its small tile lies. That changes when it turns. Its side never changes.</p>
+  <p>The white, the blue, the orange and the green centre each have an edge stuck to them. So each one is a long tile in the middle of its face, and it turns round like the hand of a clock.</p>
+  <p>A centre <strong>points at</strong> the face where its small tile lies. That changes when it turns. Its face never changes.</p>
   {fig("arms", "The four centres, and where each one points on the solved cube.")}
   {BACK}
 
   <h3 id="parts-others">The red and yellow centre, and the single corner</h3>
-  <p><strong>The red and the yellow centre</strong> are stuck together. They never move, so <strong>the red and the yellow side never turn</strong>.</p>
+  <p><strong>The red and the yellow centre</strong> are stuck together. They never move, so <strong>the red and the yellow face never turn</strong>.</p>
   <p><strong>The single corner</strong> is white, blue and orange. It is the only piece that moves alone.</p>
-  {fig("others", "The red and yellow centre, on the left side and the bottom. The single corner, in front.")}
+  {fig("others", "The red and yellow centre, on the left face and the bottom. The single corner, in front.")}
   {BACK}
 
   <h2 id="turns">The turns</h2>
-  <h3 id="turns-free">When a side can turn</h3>
-  <p>A side is <strong>free</strong> when nothing crosses its edge: every block lies whole inside its layer, or whole outside. Otherwise it is <strong>blocked</strong>. Never use force.</p>
+  <h3 id="turns-free">When a face can turn</h3>
+  <p>A face is <strong>free</strong> when nothing crosses its edge: every block lies whole inside its layer, or whole outside. Otherwise it is <strong>blocked</strong>. Never use force.</p>
   <ul>
-    <li><strong>A centre points at a side: that side is blocked.</strong></li>
+    <li><strong>A centre points at a face: that face is blocked.</strong></li>
     <li>A corner that stands half in the layer blocks it too.</li>
-    <li><strong>A shortcut: a free side always has the single corner in it.</strong> So find the single corner, and try only its sides.</li>
+    <li><strong>A shortcut: a free face always has the single corner in it.</strong> So find the single corner, and try only its faces.</li>
   </ul>
-  {fig("free", "Is the white side free? Outlined: what is in the way. (In the first cube a corner is in the way as well.)")}
+  {fig("free", "Is the white face free? Outlined: what is in the way. (In the first cube a corner is in the way as well.)")}
   {BACK}
 
   <h3 id="turns-letters">The letters</h3>
-  <p>A letter is a quarter turn of one side, <strong>clockwise</strong> as you look straight at that side: {code("U")} the top (white), {code("F")} the front (blue), {code("R")} the right side (orange), {code("B")} the back (green). A stroke, {code("U'")}, means anticlockwise. A {code("2")}, {code("U2")}, means a half turn. For step 1 you need these twelve turns and no others.</p>
+  <p>A letter is a quarter turn of one face, <strong>clockwise</strong> as you look straight at that face: {code("U")} the top (white), {code("F")} the front (blue), {code("R")} the right face (orange), {code("B")} the back (green). A stroke, {code("U'")}, means anticlockwise. A {code("2")}, {code("U2")}, means a half turn. For step 1 you need these twelve turns and no others.</p>
   {BACK}
   {moves()}
 
@@ -248,28 +248,28 @@ def page():
   {BACK}
 
   <h3 id="ready">Ready: how do you know?</h3>
-  <p>Hold the cube right: white centre on top, blue in front, orange on the right. Look only at the three sides that you see.</p>
+  <p>Hold the cube right: white centre on top, blue in front, orange on the right. Look only at the three faces that you see.</p>
   <p><strong>These colours matter:</strong></p>
   <ol>
-    <li><strong>The three centres,</strong> the long tiles in the middle of the sides. They must point the right way: <strong>white to the left, blue down, orange to the back.</strong></li>
-    <li><strong>The single corner,</strong> white, blue and orange. It lies in the middle, where the three sides meet. Its three tiles are the only small ones that you see.</li>
+    <li><strong>The three centres,</strong> the long tiles in the middle of the faces. They must point the right way: <strong>white to the left, blue down, orange to the back.</strong></li>
+    <li><strong>The single corner,</strong> white, blue and orange. It lies in the middle, where the three faces meet. Its three tiles are the only small ones that you see.</li>
   </ol>
   <p><strong>These colours don't matter:</strong> all the other tiles that you see. They only have to be long. They are grey in the picture.</p>
   {fig("ready", "<strong>Ready:</strong> only three small tiles, all at the single corner (outlined), and the arrows go left on white, down on blue, to the back on orange. <strong>Not ready:</strong> 1 and 2 are small tiles too many, 3 points up in place of to the back.")}
   {BACK}
-  <p><strong>And left, back and bottom?</strong> You don't have to look at them. It is a rule of this cube: when the three sides in front are right, there is only one way in which the other blocks can lie behind them, and that is the right one. The green centre then points at red by itself.</p>
+  <p><strong>And left, back and bottom?</strong> You don't have to look at them. It is a rule of this cube: when the three faces in front are right, there is only one way in which the other blocks can lie behind them, and that is the right one. The green centre then points at red by itself.</p>
   <p><strong>Matters:</strong> the centres, the single corner, and that all other tiles in front are long.<br><strong>Doesn't matter:</strong> which corner is where.</p>
-  {fig("goal-1", "The goal of step 1, with the hidden sides. In colour: the centres and the single corner. Grey: the other corners; any of them may be in any of these places.")}
+  {fig("goal-1", "The goal of step 1, with the hidden faces. In colour: the centres and the single corner. Grey: the other corners; any of them may be in any of these places.")}
   {BACK}
 
   <h3 id="shape-rule">What to do</h3>
   <p>Like on a 3x3 cube, you begin with white. Hold the cube with <strong>white on top, blue in front, orange on the right</strong>, all the time.</p>
-  <p>A side doesn't turn? <strong>Push the sides at the single corner.</strong> Only these can turn.</p>
-  <p><strong>The centre</strong> of a side is the long tile in its middle. It points to the edge that it covers. Other long tiles of the same colour don't count.</p>
+  <p>A face doesn't turn? <strong>Push the faces at the single corner.</strong> Only these can turn.</p>
+  <p><strong>The centre</strong> of a face is the long tile in its middle. It points to the edge that it covers. Other long tiles of the same colour don't count.</p>
 
   <h4 id="part-white">Step 1.1: White</h4>
   <p>Turn white until the white <strong>centre</strong> points <strong>left</strong>.</p>
-  <p>White doesn't turn? Turn another side, until white turns. Three turns are always enough.</p>
+  <p>White doesn't turn? Turn another face, until white turns. Three turns are always enough.</p>
   {fig("part-1", "The white centre points left.")}
   {BACK}
 
@@ -307,22 +307,22 @@ def page():
   {BACK}
 
   <h3 id="new-hold">Turn the whole cube: orange on top</h3>
-  <p>Step 1 is finished, the cube is ready. Now take the whole cube and turn it, without turning any side:</p>
+  <p>Step 1 is finished, the cube is ready. Now take the whole cube and turn it, without turning any face:</p>
   <p><strong>Orange on top, white in front, blue on the right.</strong></p>
-  <p>The single corner stays where it is: on top, in front, on the right. Then green is on the left, and red, the side that never turns, is at the bottom. Hold it like this until the end.</p>
+  <p>The single corner stays where it is: on top, in front, on the right. Then green is on the left, and red, the face that never turns, is at the bottom. Hold it like this until the end.</p>
   {fig("new-hold", "The same cube, held in the two ways. The single corner (outlined) stays in its place.")}
   {BACK}
 
   <h3 id="new-letters">The letters now</h3>
   <p>The letters mean top, front, right and left, as you hold the cube. So now they are other colours:</p>
   <table class="tight" id="hand">
-    <tr><th>Letter</th><th>Side</th><th>Colour now</th></tr>
+    <tr><th>Letter</th><th>Face</th><th>Colour now</th></tr>
     <tr><td>{code("U")}</td><td>top</td><td>orange</td></tr>
     <tr><td>{code("F")}</td><td>front</td><td>white</td></tr>
     <tr><td>{code("R")}</td><td>right</td><td>blue</td></tr>
     <tr><td>{code("L")}</td><td>left</td><td>green</td></tr>
   </table>
-  <p>{code("L")} is new. Clockwise is meant as you look at the green side <strong>from the left</strong>: {code("L")} pulls the front of the left layer down. In the pictures you see the left side through the cube, so there it goes round the other way.</p>
+  <p>{code("L")} is new. Clockwise is meant as you look at the green face <strong>from the left</strong>: {code("L")} pulls the front of the left layer down. In the pictures you see the left face through the cube, so there it goes round the other way.</p>
   {BACK}
   {new_turns()}
 

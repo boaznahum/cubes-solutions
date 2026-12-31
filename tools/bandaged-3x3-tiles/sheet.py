@@ -97,24 +97,24 @@ def sheet(bw):
 <main>
   <div class="crumb"><a href="./">← Bicube guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button>{other}</div>
   <div class="title"><img class="logo" src="../assets/logo/logo-round-{"gray-" if bw else ""}96.png" width="30" height="30" alt=""><h1>{name}{" <small>(black and white)</small>" if bw else ""}</h1></div>
-  <p class="lead2">{legend} Beside the cube: the hidden sides, seen through it.</p>
+  <p class="lead2">{legend} Beside the cube: the hidden faces, seen through it.</p>
 
   <div class="cheat-grid">
     <section class="cheat-card strip">
       <h2>The turns</h2>
-      <p>{code("U F R L B")}: top, front, right, left, back, a quarter turn clockwise as you look at that side. {code("'")} the other way, {code("2")} a half turn. Red and yellow never turn.</p>
+      <p>{code("U F R L B")}: top, front, right, left, back, a quarter turn clockwise as you look at that face. {code("'")} the other way, {code("2")} a half turn. Red and yellow never turn.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 1: the shape</h2>
-      <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only the sides at the single corner can turn.</p>
+      <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only the faces at the single corner can turn.</p>
       <img src="{pic("goal-1")}" alt="The goal of step 1: the pattern of the solved cube, the corners grey">
       <ol>
         <li>White centre to the left.</li>
         <li>Blue centre down. Turn only orange, green, blue.</li>
         <li>Orange centre to the back. Turn only green, orange.</li>
       </ol>
-      <p>A side never turns, or the shape is not ready? The guide has a picture with moves for each case.</p>
+      <p>A face never turns, or the shape is not ready? The guide has a picture with moves for each case.</p>
     </section>
 
     <section class="cheat-card">

@@ -30,7 +30,7 @@ ARMS = {"U": "L", "F": "D", "R": "B"}
 VIEW = [(0, 1, 0), (0, 0, 1), (1, 0, 0)]
 HAND = {h: FACE[c] for h, _, c in re.findall(r"<tr><td><code>([UFRL])</code></td><td>(\w+)</td><td>(\w+)</td></tr>", HTML)}      # the letters of steps 2 and 3
 assert sorted(HAND) == sorted("UFRL")
-assert "red, the side that never turns, is at the bottom" in HTML
+assert "red, the face that never turns, is at the bottom" in HTML
 SIDE = {"top": "orange", "front": "white", "right": "blue", "left": "green", "bottom": "red", "back": "yellow"}
 assert all(SIDE[s] == c for _, s, c in re.findall(r"<tr><td><code>([UFRL])</code></td><td>(\w+)</td><td>(\w+)</td></tr>", HTML))
 turned = lambda seq: " ".join(HAND[m[0]] + m[1:] for m in seq.split())

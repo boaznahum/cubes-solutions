@@ -369,7 +369,7 @@ def alone(block, title, sub, st=M.SOLVED):
 def fig_puzzle():
     s = M.SOLVED
     ends = lambda corner, edge: [(q, "C") for q in corner] + [(q, "E") for q in edge]
-    strip("pair", "One corner with its edge, in colour and outlined, the corner marked C and the edge E; then the same after a turn of the right side: corner and edge are still together",
+    strip("pair", "One corner with its edge, in colour and outlined, the corner marked C and the edge E; then the same after a turn of the right face: corner and edge are still together",
           [P(s, "A corner", "C = corner, E = edge", show=[YBO], shadows=("bottom",), pink=[YBO], numbers=ends([(1, -1, 1.5), (1.5, -1, 1)], [(1, 0, 1.5), (1.5, 0, 1)])),
            P(M.move(s, "R"), "After the turn R", "still together", show=[YBO], shadows=(), pink=[YBO], numbers=ends([(1, 1.5, 1), (1.5, 1, 1)], [(1, 1.5, 0), (1.5, 1, 0)]))], 2)
     for name, of in (("pairs-white", (WGR, WGO, WBR)), ("pairs-yellow", (YBR, YBO, YGO, YGR))):
@@ -384,7 +384,7 @@ def fig_puzzle():
     long, small = ((n, ps) for n, ps in (((0, 0, 1), YBR), ((1, 0, 0), "single")) for n, ps in [next((m, q) for _, m, q, b in M_tiles(s) if m == n and b == ps)])
     strip("tiles", "The solved cube with one long tile and one small tile outlined",
           [P(s, "L = long tile, S = small tile", shadows=(), marks=[long, small], numbers=[(middle(*long), "L"), (middle(*small), "S")])], 1)
-    strip("hold", "The solved cube in its hold: white on top, blue in front, orange on the right; the left side is red, the back green, the bottom yellow",
+    strip("hold", "The solved cube in its hold: white on top, blue in front, orange on the right; the left face is red, the back green, the bottom yellow",
           [P(s, shadows=("back", "bottom", "left"))], 1)
 
 
