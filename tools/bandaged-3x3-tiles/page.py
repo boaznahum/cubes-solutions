@@ -103,13 +103,15 @@ def advanced():
 def in_the_way(step, first, second):
     want, circles, *_ = F.IN_THE_WAY[step]
     lis = "\n    ".join(f"<li>{code(C[c])} ({named(c)}, {link(c)})</li>" for c in circles)
-    return (f'<p>It lies at {place(want[second])}: the home of the other pair, which waits. No single circle takes it to the gate. Do these four, one after the other:</p>\n'
+    return (f'<p><strong>It lies at {place(want[second])}.</strong> That is the home of the other pair, which waits. No single circle takes it to the gate. Do these four, one after the other:</p>\n'
             f'  <ol class="way" data-step="{step}b" data-at="{want[second]}">\n    {lis}\n  </ol>\n  '
-            + fig(f"s{step}-way", f"Outlined: {pair(second)}. {big(pair(first))} is away for a while and comes back. At the end one waits and the other is at the gate.") + "\n  " + BACK)
+            + fig(f"s{step}-way", f"Outlined: {pair(second)}. {big(pair(first))} is away for a while and comes back. At the end one waits and the other is at the gate. {go_to(step + chr(98))}") + "\n  " + BACK)
 
 
-GATE = lambda gate: lambda to: f"It is at the gate now." if to == gate else f"It is at {place(to)} now: go on with that one."
-FIRST = lambda gate: lambda to: f"It is at the gate, {place(gate)}, now: go on with that one." if to == gate else f"It is at {place(to)} now: go on with that one."
+NEXT = {"2a": ("white-green-second", "2.2"), "2b": ("white-green-together", "2.3"), "3a": ("yellow-second", "3.2"), "3b": ("yellow-together", "3.3")}
+go_to = lambda step: f'Go to <a href="#{NEXT[step][0]}">step {NEXT[step][1]}</a>.'
+AGAIN = lambda to: f"It is at {place(to)} now: do the picture for {place(to)} next."
+GATE = lambda gate, step: lambda to: f"It is at the gate now. {go_to(step)}" if to == gate else AGAIN(to)
 
 
 def rows(step, says, order):
@@ -119,7 +121,7 @@ def rows(step, says, order):
 
 def first_rows(step, wait, gate, order):
     def says(at):
-        return lambda to: "Now it waits." if to == wait else FIRST(gate)(to)
+        return lambda to: f"Now it waits. {go_to(step)}" if to == wait else AGAIN(to)
     return rows(step, says, order)
 
 
@@ -266,16 +268,16 @@ def page():
   <p>A side doesn't turn? <strong>Push the sides at the single corner.</strong> Only these can turn.</p>
   <p><strong>The middle tile</strong> of a side is the long tile that covers the centre. It points to the edge that it covers. Other long tiles of the same colour don't count.</p>
 
-  <h4 id="part-white">1. White</h4>
+  <h4 id="part-white">Step 1.1: White</h4>
   <p>Turn white until the <strong>middle</strong> white tile points <strong>left</strong>.</p>
   <p>White doesn't turn? Turn another side, until white turns. Three turns are always enough.</p>
   {fig("part-1", "The middle white tile points left.")}
   {BACK}
 
-  <h4 id="part-blue">2. Blue</h4>
+  <h4 id="part-blue">Step 1.2: Blue</h4>
   <p>From now on, don't turn white.</p>
   <p>Turn blue until the <strong>middle</strong> blue tile points <strong>down</strong>.</p>
-  <p>It points down already? Go to <a href="#part-orange">3. Orange</a>.</p>
+  <p>It points down already? Go to <a href="#part-orange">step 1.3</a>.</p>
   <p>Blue doesn't turn? Turn orange or green, until blue turns.</p>
   {fig("part-2", "The middle blue tile points down, and white still points left.")}
   {BACK}
@@ -285,10 +287,10 @@ def page():
   {fig("part-blue", "Blue doesn't turn: four cubes, each with its moves.")}
   {BACK}
 
-  <h4 id="part-orange">3. Orange</h4>
+  <h4 id="part-orange">Step 1.3: Orange</h4>
   <p>From now on, don't turn white and blue.</p>
   <p>Turn orange until the <strong>middle</strong> orange tile points <strong>to the back</strong>.</p>
-  <p>It points to the back already? Go to <a href="#part-last">4. The last moves</a>.</p>
+  <p>It points to the back already? Go to <a href="#part-last">step 1.4</a>.</p>
   <p>Orange doesn't turn? Turn green, until orange turns.</p>
   {fig("part-3", "The middle orange tile points to the back, and white and blue are still right.")}
   {BACK}
@@ -296,7 +298,7 @@ def page():
   {fig("part-orange", "Orange doesn't turn: nine cubes, each with its moves.")}
   {BACK}
 
-  <h4 id="part-last">4. The last moves</h4>
+  <h4 id="part-last">Step 1.4: The last moves</h4>
   <p>The three middle tiles are right. Now only ten cubes are possible. One is <a href="#ready">ready</a>. The other nine are here: find yours and do its moves.</p>
   {fig("part-last", "White, blue and orange are right: nine cubes, each with its moves. Look first where the single corner is (outlined). You don't see it? Then it is behind.")}
   {BACK}
@@ -362,32 +364,32 @@ def page():
 
   <h3 id="white-green-plan">What to do</h3>
   <p>Both pairs come home together, with one white-green circle:</p>
-  <ol>
-    <li><a href="#white-green-first">The white-green-red pair</a> <strong>waits</strong> at {place(M.WGO)}.</li>
-    <li><a href="#white-green-second">The white-green-orange pair</a> goes to the <strong>gate</strong>, {place(M.YGR)}.</li>
-    <li><a href="#white-green-together">The circle</a> moves each of them on by one place: home.</li>
-  </ol>
+  <ul>
+    <li><a href="#white-green-first">Step 2.1</a>: the white-green-red pair <strong>waits</strong> at {place(M.WGO)}.</li>
+    <li><a href="#white-green-second">Step 2.2</a>: the white-green-orange pair goes to the <strong>gate</strong>, {place(M.YGR)}.</li>
+    <li><a href="#white-green-together">Step 2.3</a>: the circle moves each of them on by one place: home.</li>
+  </ul>
   <p>Are both home already? Then go to <a href="#yellow">step 3</a>.</p>
   {BACK}
 
-  <h3 id="white-green-first">1. The white-green-red pair waits</h3>
-  <p><strong>Goal:</strong> it lies at {place(M.WGO)}. Does it lie there already? Go to <a href="#white-green-second">2</a>.</p>
+  <h3 id="white-green-first">Step 2.1: The white-green-red pair waits</h3>
+  <p><strong>Goal:</strong> it lies at {place(M.WGO)}. Does it lie there already? Go to <a href="#white-green-second">step 2.2</a>.</p>
   {fig("s2a-goal", "The goal of this part: the white-green-red pair lies at place 2.")}
   {BACK}
   <p><strong>Find your case.</strong> Look for the pair with these three colours: <strong>white, green and red</strong>. All three must be there. Look at the left, the back and the bottom too. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
   <p>Cyan is the place it goes to. After the moves look again where the pair is.</p>
   {first_rows("2a", M.WGO, M.YGR, [M.YGR, M.WGR, M.WBR, M.YBO, M.YBR, M.YGO])}
 
-  <h3 id="white-green-second">2. The white-green-orange pair goes to the gate</h3>
+  <h3 id="white-green-second">Step 2.2: The white-green-orange pair goes to the gate</h3>
   <p><strong>Goal:</strong> it lies at the gate, {place(M.YGR)}. The other pair stays where it waits.</p>
   {fig("s2b-goal", "The goal of this part: the white-green-orange pair lies at place 7, at the back.")}
   {BACK}
-  <p>Does it lie there already? Go to <a href="#white-green-together">3</a>. </p>
+  <p>Does it lie there already? Go to <a href="#white-green-together">step 2.3</a>.</p>
   <p><strong>Find your case.</strong> Look for the pair with these three colours: <strong>white, green and orange</strong>. All three must be there. Look at the left, the back and the bottom too. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
-  {rows("2b", lambda at: GATE(M.YGR), [M.WBR, M.YBO, M.YBR, M.YGO])}
+  {rows("2b", lambda at: GATE(M.YGR, "2b"), [M.WBR, M.YBO, M.YBR, M.YGO])}
   {in_the_way("2", M.WGR, M.WGO)}
 
-  <h3 id="white-green-together">3. Both go home</h3>
+  <h3 id="white-green-together">Step 2.3: Both go home</h3>
   <p>One pair waits, the other is at the gate. The white-green circle, {link("white-green")}:</p>
   <p data-step="2c">{code(C["white-green"])}</p>
   {fig("s2c-both", "The white-green circle takes both home.")}
@@ -402,30 +404,30 @@ def page():
 
   <h3 id="yellow-plan">What to do</h3>
   <p>The same as in step 2, with the yellow circle and another gate:</p>
-  <ol>
-    <li><a href="#yellow-first">The yellow-green-orange pair</a> <strong>waits</strong> at {place(M.YBR)}.</li>
-    <li><a href="#yellow-second">The yellow-blue-red pair</a> goes to the <strong>gate</strong>, now {place(M.YBO)}.</li>
-    <li><a href="#yellow-together">The yellow circle</a> moves each of them on by one place: home.</li>
-  </ol>
+  <ul>
+    <li><a href="#yellow-first">Step 3.1</a>: the yellow-green-orange pair <strong>waits</strong> at {place(M.YBR)}.</li>
+    <li><a href="#yellow-second">Step 3.2</a>: the yellow-blue-red pair goes to the <strong>gate</strong>, now {place(M.YBO)}.</li>
+    <li><a href="#yellow-together">Step 3.3</a>: the yellow circle moves each of them on by one place: home.</li>
+  </ul>
   <p>Are both home already? Then go to <a href="#last">step 4</a>.</p>
   {BACK}
 
-  <h3 id="yellow-first">1. The yellow-green-orange pair waits</h3>
-  <p><strong>Goal:</strong> it lies at {place(M.YBR)}. Does it lie there already? Go to <a href="#yellow-second">2</a>.</p>
+  <h3 id="yellow-first">Step 3.1: The yellow-green-orange pair waits</h3>
+  <p><strong>Goal:</strong> it lies at {place(M.YBR)}. Does it lie there already? Go to <a href="#yellow-second">step 3.2</a>.</p>
   {fig("s3a-goal", "The goal of this part: the yellow-green-orange pair lies at place 4.")}
   {BACK}
   <p><strong>Find your case.</strong> Look for the pair with these three colours: <strong>yellow, green and orange</strong>. All three must be there. Look at the left, the back and the bottom too. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
   {first_rows("3a", M.YBR, M.YBO, [M.YBO, M.YGO, M.WBR, M.YGR])}
 
-  <h3 id="yellow-second">2. The yellow-blue-red pair goes to the gate</h3>
-  <p><strong>Goal:</strong> it lies at the gate, {place(M.YBO)}. Does it lie there already? Go to <a href="#yellow-together">3</a>.</p>
+  <h3 id="yellow-second">Step 3.2: The yellow-blue-red pair goes to the gate</h3>
+  <p><strong>Goal:</strong> it lies at the gate, {place(M.YBO)}. Does it lie there already? Go to <a href="#yellow-together">step 3.3</a>.</p>
   {fig("s3b-goal", "The goal of this part: the yellow-blue-red pair lies at place 5.")}
   {BACK}
   <p><strong>Find your case.</strong> Look for the pair with these three colours: <strong>yellow, blue and red</strong>. All three must be there. Look at the left, the back and the bottom too. Then find the picture where the <strong>pink</strong> pair lies at the same place, and do the moves of that picture.</p>
-  {rows("3b", lambda at: GATE(M.YBO), [M.WBR, M.YGR])}
+  {rows("3b", lambda at: GATE(M.YBO, "3b"), [M.WBR, M.YGR])}
   {in_the_way("3", M.YGO, M.YBR)}
 
-  <h3 id="yellow-together">3. Both go home</h3>
+  <h3 id="yellow-together">Step 3.3: Both go home</h3>
   <p>The yellow circle, {link("yellow")}:</p>
   <p data-step="3c">{code(C["yellow"])}</p>
   {fig("s3c-both", "The yellow circle takes both home.")}
