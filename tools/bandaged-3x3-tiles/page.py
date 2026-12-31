@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1231x"
+V = "1231z"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -356,40 +356,26 @@ def page():
   {fig("sub-goals-1", "The two sub-goals and the main goal of step 2.1.")}
   {BACK}
   <h4 id="stuck">Step 2.1.1: into the loop</h4>
+  <p><strong>Now:</strong> the corner is anywhere, in the loop or not.</p>
   <p><strong>Sub-goal 1:</strong> the corner is in the loop.</p>
   <p><strong>What to do:</strong> look at <strong>bottom front right</strong>. It is the only place that is not in the loop. Is your corner there?</p>
   <ul>
     <li><strong>No:</strong> it is in the loop already. Do nothing here, go to <a href="#loop-1">step 2.1.2</a>.</li>
-    <li><strong>Yes:</strong> do these three things:</li>
+    <li><strong>Yes:</strong> do {code("x y")}, the loop, the loop again, and {code("y' x'")}. The picture shows all of it, from top to bottom.</li>
   </ul>
-  <ol>
-    <li>Turn the whole cube: <strong>white on top, blue in front</strong>.</li>
-    <li>Do the loop twice: {code(L["loop"])} and again {code(L["loop"])}</li>
-    <li>Turn the whole cube back: <strong>orange on top, white in front</strong>.</li>
-  </ol>
-  <p>Here are the same three things with pictures:</p>
+  <p>{code("x")} turns the whole cube the way of {code("R")}, {code("y")} turns the whole cube the way of {code("U")}. After {code("x y")} white is on top and blue in front.</p>
   {BACK}
-  <p><strong>Now it is bottom front right.</strong> That is not in the loop. Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1.</p>
-  <p><strong>Why?</strong> The loop always runs through the same five places in front of you. When you turn the whole cube, your corner comes to one of them.</p>
-  {fig("now-1a-1", "White goes up, blue comes to the front, orange goes to the right. The single corner stays where it is. Blue outlines: the five places of the loop. Your corner is at one of them now.")}
+  {fig("into-loop", "Before, the algorithm, after, the next algorithm, after ... until the corner is in the loop. The arrows show what the next algorithm does.", ' data-flow="2.1.1"')}
   {BACK}
-  <p><strong>Now it is {F.AT_WHITE[b]}.</strong> It is in the loop, so do the loop: {code(L['loop'])}</p>
-  {fig("now-1a-2", f"Where the loop takes it: to {F.AT_WHITE[M.YGO]}.", ' data-white="1"')}
-  {BACK}
-  <p><strong>Now it is {F.AT_WHITE[M.YGO]}.</strong> Do the loop again: {code(L['loop'])}</p>
-  {fig("now-1a-3", f"Where the loop takes it: to {F.AT_WHITE[M.WGO]}.", ' data-white="2"')}
-  {BACK}
-  <p><strong>Now it is {F.AT_WHITE[M.WGO]}.</strong> Turn the whole cube back: <strong>orange on top, white in front</strong>.</p>
-  {fig("now-1a-4", "White comes to the front, orange goes up, blue goes to the right. Now the corner is top front left.")}
-  {BACK}
-  <p>With orange on top it is <strong>top front left</strong>: the temporary destination already, so sub-goal 2 is reached too. Skip step 2.1.2 and go to <a href="#home-1">step 2.1.3</a>.</p>
+  <p>Now the corner is <strong>top front left</strong>. That is the temporary destination already, so skip step 2.1.2 and go to <a href="#home-1">step 2.1.3</a>.</p>
 
   <h4 id="loop-1">Step 2.1.2: the loop, to the temporary destination</h4>
+  <p><strong>Now:</strong> the corner is in the loop.</p>
   <p><strong>Sub-goal 2:</strong> the corner is top front left.</p>
   <p><strong>What to do:</strong> do the loop, {code(L["loop"])}, again and again, until the corner is top front left.</p>
   {fig("loop", "What one loop does: every corner goes along its arrow, to the next place.")}
   {BACK}
-  {now(1, "This is the temporary destination: sub-goal 2 is reached.", '<h4 id="home-1">Step 2.1.3: from there to its home</h4>\n  <p><strong>Main goal:</strong> the corner is home, bottom back left.</p>', '\n    <li><strong>bottom front right</strong>: not in the loop. <a href="#stuck">Step 2.1.1</a> first.</li>')}
+  {now(1, "This is the temporary destination: sub-goal 2 is reached.", '<h4 id="home-1">Step 2.1.3: from there to its home</h4>\n  <p><strong>Now:</strong> the corner is top front left.</p>\n  <p><strong>Main goal:</strong> the corner is home, bottom back left.</p>', '\n    <li><strong>bottom front right</strong>: not in the loop. <a href="#stuck">Step 2.1.1</a> first.</li>')}
 
   <h3 id="part-2">Step 2.2: the {b} corner</h3>
   <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
@@ -404,7 +390,9 @@ def page():
   {fig("sub-goals-2", "The two sub-goals of step 2.2.")}
   {BACK}
   <h4>Sub-goal 1: bring it to bottom front left</h4>
-  {now(2, "Sub-goal 1 is reached.", "<h4>Sub-goal 2: bring it home</h4>")}
+  <p><strong>Now:</strong> the corner is in the loop.</p>
+  <p><strong>Sub-goal 1:</strong> the corner is bottom front left.</p>
+  {now(2, "Sub-goal 1 is reached.", "<h4>Sub-goal 2: bring it home</h4>\n  <p><strong>Now:</strong> the corner is bottom front left.</p>\n  <p><strong>Sub-goal 2:</strong> the corner is home, bottom front right.</p>")}
   <p>The last sequence is easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F. Or turn the whole cube, <strong>blue on top, orange in front</strong>, do the loop once, and turn it back.</p>
   {BACK}
 

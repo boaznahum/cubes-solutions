@@ -236,13 +236,16 @@ def lines_of(moves):
 
 
 def strip(name, label, panels, cols=2, go=None, big=38):
-    """Write NAME.svg and NAME-wide.svg. go: the moves between two panels, drawn at an arrow from the one to the other.
+    """Write NAME.svg and NAME-wide.svg. go: the moves between two panels, drawn at an arrow from the one to the other;
+    a list: the moves (and after | a word) between each two, all cubes from top to bottom.
     big: how large a cube is at most on a phone. The words stand above the cube, or, beside a back that floats high, in the empty corner."""
     if len(sys.argv) > 1 and not any(a in name for a in sys.argv[1:]):
         return
     rs = [reach(p.shadows) for p in panels]
     words = 26 * any(p.title for p in panels) + 19 * any(p.sub for p in panels)
+    flow = isinstance(go, list)
     for wide in (False, True)[:1 if BW else 2]:
+        file, wide = name + ("-wide" if wide else ""), wide and not flow
         n = min(cols, len(panels)) if wide else 1
         rows = [range(k, min(k + n, len(panels))) for k in range(0, len(panels), n)]
         broad = max(r[0] + r[1] for r in rs)            # the widest panel sets the size of all cubes
@@ -267,7 +270,8 @@ def strip(name, label, panels, cols=2, go=None, big=38):
                     sh.text(tx, y + 41, p.sub, 14, cls="muted")
                 draw(sh, p, ox, oy, s)
                 if go and k:
-                    ls = lines_of(go)
+                    seq, _, word = (go[k - 1] if flow else go).partition("|")
+                    ls = lines_of(seq) + [word] * bool(word)
                     if wide:
                         cx = x - gap / 2
                         for i, l in enumerate(ls):
@@ -280,7 +284,7 @@ def strip(name, label, panels, cols=2, go=None, big=38):
                             sh.text(82, cy + 33 + 23 * (i - (len(ls) - 1) / 2), l, 18, True, "ink mono", "start")
             h = y + head + up + down + 12
             y = h + (0 if wide else gap)
-        sh.save(name + ("-wide" if wide else "") + ".svg", w, h, label)
+        sh.save(file + ".svg", w, h, label)
 
 
 # ---- the cubes that are drawn ------------------------------------------------------------------------------------------
@@ -479,15 +483,16 @@ def fig_turn_the_cube(pair):
     for _ in range(2):
         st.append(M.run(M.LAYER["loop"], st[-1]))       # held with white on top, its letters are the model's own
     at = [where(x, pair) for x in st]
-    k = dict(show=FRAME + [pair], pink=[pair], shadows=LEFT_BACK)
-    five = [x for x, _ in way_of("turned")]
-    strip("now-1a-1", f"The whole cube turns round the single corner: white goes to the top, blue to the front, orange to the right. The {pair} corner is {AT[at[0]]} before, not in the loop; then it is {AT_WHITE[at[0]]}, one of the five places of the loop",
-          [P(st[0], "Turn the whole cube", "orange on top", hold="orange", whole=1, **k), P(st[0], "Now it is in the loop", "white on top", cyan=five, **k)], 2)
-    for i in (0, 1):
-        strip(f"now-1a-{i + 2}", f"White on top, before {M.LAYER['loop'].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT_WHITE[at[i]]} to {AT_WHITE[at[i + 1]]}",
-              [P(st[i], sub="white on top", cyan=[at[i + 1]], ways=[(at[i], at[i + 1])], **k)], 1)
-    strip("now-1a-4", f"The whole cube turns back: white goes to the front, orange to the top, blue to the right. The {pair} corner is {AT_WHITE[at[2]]} before, then {AT[at[2]]}",
-          [P(st[2], "Turn the whole cube back", "white on top", whole=-1, **k), P(st[2], "Temporary destination", "orange on top", hold="orange", **k)], 2)
+    k = dict(pink=[pair], show=FRAME + [pair], shadows=LEFT_BACK)
+    loop = M.LAYER["loop"]
+    say = [f"{AT[at[0]]}, orange on top", *(f"{AT_WHITE[x]}, white on top" for x in at), f"{AT[at[2]]}, orange on top"]
+    does = ["x y", loop, loop, "y' x'"]
+    strip("into-loop", (f"The {pair} corner. Before: {say[0]}. " + " ".join(f"Do {m}. After: {s}." for m, s in zip(does, say[1:]))).replace("'", "&#39;"),
+          [P(st[0], "Before: " + AT[at[0]], "orange on top, not in the loop", hold="orange", whole=1, **k),
+           *(P(st[i], "After: " + AT_WHITE[at[i]], "white on top", cyan=[at[i + 1]], ways=[(at[i], at[i + 1])], **k) for i in (0, 1)),
+           P(st[2], "After: " + AT_WHITE[at[2]], "white on top", whole=-1, **k),
+           P(st[2], "After: " + AT[at[2]], "orange on top, in the loop", hold="orange", **k)],
+          go=["x y|the whole cube", loop, loop, "y' x'|the whole cube"])
 
 
 # Steps 2.1 to 2.4: the corner, what carries it round, where it stops, what brings it home from there.

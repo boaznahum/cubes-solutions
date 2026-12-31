@@ -66,8 +66,18 @@ for name, inside in re.findall(r'<figure data-seq="([^"]+)">(.*?)</figure>', HTM
 WHITE = {"top": "white", "front": "blue", "right": "orange", "left": "red", "bottom": "yellow", "back": "green"}
 AT_WHITE = lambda words: next(p for p in M.PAIRS if set(p.split("-")) == {WHITE[w] for w in words.split()})
 assert HTML.index('id="stuck"') < HTML.index('id="loop-1"') < HTML.index('id="now-1-5"') < HTML.index('id="part-2"')      # only forward (Boaz, 31 December)
-assert "Turn the whole cube: <strong>white on top, blue in front, orange on the right</strong>, as in step 1" in HTML
-NOW = re.findall(rf'<p[^>]*><strong>Now it is {WORDS}\.([^\n]*)</p>\s*<figure data-(now|white)="([\d.]+)">(.*?)</figure>', HTML, re.S)
+ROTATE = {"x": "front top back bottom", "y": "front left back right"}      # x: front goes to the top, top to the back ...
+
+
+def rotate(turns, hold):
+    for m in turns.split():
+        ring = ROTATE[m[0]].split()
+        ring = ring[::-1] if m.endswith("'") else ring
+        hold = {**hold, **{b: hold[a] for a, b in zip(ring, ring[1:] + ring[:1])}}
+    return hold
+
+
+NOW = re.findall(rf'<p[^>]*><strong>Now it is {WORDS}\.([^\n]*)</p>\s*<figure data-(now)="([\d.]+)">(.*?)</figure>', HTML, re.S)
 
 
 def one(place, text, inside):
@@ -80,7 +90,14 @@ def one(place, text, inside):
     return place, seq, to and to[1]
 
 
-TURNED = [(q, AT_WHITE(a), AT_WHITE(b)) for a, q, b in (one(w, text, inside) for w, text, kind, _, inside in NOW if kind == "white")]
+FLOW = html.unescape(re.search(r'<figure data-flow="2.1.1">.*?alt="([^"]*)"', HTML, re.S)[1])
+DOES, PLACES = re.findall(r"Do (.*?)\. ", FLOW), re.findall(rf"(?:Before|After): {WORDS}, (orange|white) on top", FLOW)
+assert [c for _, c in PLACES] == ["orange", "white", "white", "white", "orange"] and len(DOES) == 4 and "x y</code>, the loop, the loop again, and <code>y' x'" in HTML
+assert rotate(DOES[0], SIDE) == WHITE and rotate(DOES[3], WHITE) == SIDE and "After <code>x y</code> white is on top and blue in front" in HTML
+AT_BOTH = {"orange": AT, "white": AT_WHITE}
+PLACES = [AT_BOTH[c](w) for w, c in PLACES]
+assert PLACES[0] == PLACES[1] and PLACES[3] == PLACES[4]   # turning the whole cube moves no corner
+TURNED = [(DOES[k], PLACES[k], PLACES[k + 1]) for k in (1, 2)]
 assert len(TURNED) == 2
 TABLE = {}                                              # step -> its places in order, each with its moves and the next place
 for w, text, kind, part, inside in NOW:
