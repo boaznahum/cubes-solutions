@@ -274,15 +274,16 @@ def page():
   <p><strong>The pattern</strong> is the picture that the black lines make: where a long tile lies (the coloured plate over two squares), and where a small one (one square). Don't look at the colours.</p>
   {fig("same-shape", "Solved, ready with step 1, and not ready. The second has the same black lines as the first; only colours differ, and they are for steps 2 to 4.")}
   {BACK}
-  <p><strong>How do you know that it is ready?</strong> Look only at the three sides that you see, top, front and right:</p>
+  <h3 id="ready">Ready: how do you know?</h3>
+  <p>Look only at the three sides that you see, top, front and right:</p>
   <ol>
     <li><strong>Small tiles:</strong> there are only three, and they are the single corner, in the middle where the three sides meet. All other tiles are long.</li>
     <li><strong>Arms:</strong> the long tile in the middle of each side points the right way: <strong>white to the left, blue down, orange to the back.</strong></li>
   </ol>
-  {fig("ready", "Ready: the small tiles are outlined, the arrows show where the long middle tiles point. Not ready: three things are wrong.")}
+  {fig("ready", "<strong>Ready:</strong> only three small tiles, all at the single corner (outlined), and the arrows go left on white, down on blue, to the back on orange. <strong>Not ready:</strong> 1 and 2 are small tiles too many, 3 points up in place of to the back.")}
+  {BACK}
   <p>Both true? Then the hidden sides are right too, and step 1 is ready.</p>
-  <p><strong>Why is the third cube not ready?</strong> Its top has two more small tiles, <strong>1</strong> and <strong>2</strong>. And its orange arm, <strong>3</strong>, points up, not to the back.</p>
-  <p><strong>Matters:</strong> how the blocks lie, above all the four arms and the single corner.<br><strong>Doesn't matter:</strong> which pair is where. They are grey in this step.</p>
+    <p><strong>Matters:</strong> how the blocks lie, above all the four arms and the single corner.<br><strong>Doesn't matter:</strong> which pair is where. They are grey in this step.</p>
   {fig("goal-1", "The goal of step 1. In colour: the arms, the fixed block and the single corner. Grey: the pairs; any pair may be in any of these places.")}
   {BACK}
 
@@ -304,7 +305,7 @@ def page():
         <li>More than one? If the pattern is right at one of them, take that one. If not: <a href="#lists">which stop</a>.</li>
         <li>None? That is <a href="#dead-end">a dead end</a>.</li>
       </ul></li>
-    <li><strong>Is the pattern right?</strong> Then step 1 is ready. If not, begin again at 1. Now another side can turn: go on with that one.</li>
+    <li><strong>Is it <a href="#ready">ready</a>?</strong> Then step 1 is finished. If not, begin again at 1. Now another side can turn: go on with that one.</li>
   </ol>
   <p>It takes about 12 turns, and never more than 26.</p>
   {BACK}
