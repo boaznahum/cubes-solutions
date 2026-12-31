@@ -34,21 +34,21 @@ A job starts when everything under "needs" is **approved by the QA**, never befo
 | No. | Who | Job | Needs | Done when |
 | --- | --- | --- | --- | --- |
 | Q1 | QA | Labels, issues (guide, app, video, one for each stage), row in the common page, all with this plan's numbers | "go" | `app-page-check.py` knows the app |
-| G1a | Guide | `model.py` with the 13 blocks, blocked turns and names; `words.json` | "go" | equals `shapes.py`: 1,108,800; every blocked turn refused |
-| G1b | Guide | `look.json` and the cube's drawing from the photos; one sample beside a photo | "go" | QA compares with the photos |
-| G2 | Guide | **The method:** 2 or 3 candidates, each played by a program that has only the page's rules on all 440 shapes and all exchanges; table: sequences to remember, cases, turns (average, most); one recommended; the story | G1a | no position without an answer, no step destroys an earlier one |
-| A1 | App | Cube on the screen, blocked turns, first screen, menu, By hand, My cubes, scramble with allowed turns only | G1a, G1b | `qa.py` runs; same as `model.py` on random turns |
-| A2 | App | Photo reader with long tiles (from the bandaged 5x5), sets of photos | G1a | made-up photos read right; his six real ones are added when they come, before Gate 3 |
-| A3 | App | **Try-out page of the method,** private, no voice: ready cubes, step by step | G2, A1 | all of G2's cases can be played |
+| G1a (#241) | Guide | `model.py` with the 13 blocks, blocked turns and names; `words.json` | "go" | equals `shapes.py`: 1,108,800; every blocked turn refused |
+| G1b (#242) | Guide | `look.json` and the cube's drawing from the photos; one sample beside a photo | "go" | QA compares with the photos |
+| G2 (#243) | Guide | **The method:** 2 or 3 candidates, each played by a program that has only the page's rules on all 440 shapes and all exchanges; table: sequences to remember, cases, turns (average, most); one recommended; the story | G1a | no position without an answer, no step destroys an earlier one |
+| A1 (#247) | App | Cube on the screen, blocked turns, first screen, menu, By hand, My cubes, scramble with allowed turns only | G1a, G1b | `qa.py` runs; same as `model.py` on random turns |
+| A2 (#248) | App | Photo reader with long tiles (from the bandaged 5x5), sets of photos | G1a | made-up photos read right; his six real ones are added when they come, before Gate 3 |
+| A3 (#249) | App | **Try-out page of the method,** private, no voice: ready cubes, step by step | G2, A1 | all of G2's cases can be played |
 | **Gate 1** | QA, then **Boaz** | The QA approves the method and the work goes on **at once**. Boaz gets A3 and the story to try; nobody waits for him | G2, A3 | the QA's yes |
-| G3 | Guide | The page: notation, story, steps, every case in pictures, drawn cube | Gate 1 | all checks; the reader-test; phone, dark mode |
-| G4 | Guide | Realistic pictures; then both cheat sheets | G3, G1b | one page each on A4, Letter and iPhone |
-| A4 | App | The guiding: Beginner and Advanced, English and Hebrew text, read from the page | G3 | stress test with a referee, spoiled pages caught, all screens |
-| V1 | Video | Script and drawn film of the story, then the steps; stills to the QA | G3 | `make.py --check` |
+| G3 (#244) | Guide | The page: notation, story, steps, every case in pictures, drawn cube | Gate 1 | all checks; the reader-test; phone, dark mode |
+| G4 (#245) | Guide | Realistic pictures; then both cheat sheets | G3, G1b | one page each on A4, Letter and iPhone |
+| A4 (#250) | App | The guiding: Beginner and Advanced, English and Hebrew text, read from the page | G3 | stress test with a referee, spoiled pages caught, all screens |
+| V1 (#252) | Video | Script and drawn film of the story, then the steps; stills to the QA | G3 | `make.py --check` |
 | **Gate 2** | QA | Guide, app and script say and show the same; the words are frozen | G4, A4, V1 | comparison test passes |
-| A5 | App | Voice, both languages; live | Gate 2 | no sentence without its clip |
-| G5 | Guide | Live; links into the app at a step (#219) | Gate 2, A4 | live page looked at |
-| V2 | Video | Realistic films: a short sample first, then all; Hebrew voice; the files of section 8 | Gate 2, home computer | every folder complete |
+| A5 (#251) | App | Voice, both languages; live | Gate 2 | no sentence without its clip |
+| G5 (#246) | Guide | Live; links into the app at a step (#219) | Gate 2, A4 | live page looked at |
+| V2 (#253) | Video | Realistic films: a short sample first, then all; Hebrew voice; the files of section 8 | Gate 2, home computer | every folder complete |
 | **Gate 3** | **Boaz** | **Reviews guide, app and films as a whole.** YouTube only on his word | A5, G5, V2 | his words, as issues |
 
 **At the same time:** G1a and G1b, then G2 beside A1 and A2; after Gate 1 the page first, then G4, A4 and V1 together. **Video has nothing to do before G3,** so it waits and costs nothing.
@@ -75,7 +75,7 @@ A job starts when everything under "needs" is **approved by the QA**, never befo
 6. **His stops:** "Try it, but don't wait". He gets the method to try as soon as it is ready, the work goes on. Only Gate 3 waits for him.
 7. **The home computer:** first come, first served, with Polaris.
 
-**Still missing: his "go",** after he has moved Guide, App and Video to Opus and the QA to Sonnet.
+**"Go": 31 December.** Guide, App and Video go to Opus before their first job. Q1 done: the labels `bandaged-3x3-tiles-*`, the whole issues #238 (guide), #239 (app), #240 (video) and one for each job (#241 to #253). The app's row and column in the common page, with its lines in the open "All apps" issues, come with A1: `app-page-check.py` fails on a row without the app's files.
 
 ## 6. Boaz's second set of photos (asked by him, 31 December: "I want to do it once and good")
 
