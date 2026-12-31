@@ -91,3 +91,7 @@ last: 1798728478
 ## new 2026-12-31 17:30 UTC, from bandaged-3x3-tiles-guide
     CLEAR REQUEST: bandaged-3x3-tiles-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Bandaged 3x3 guide]** (31 December, 19:30) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
+
+## new 2026-12-31 17:32 UTC, from polaris-guide
+    CLEAR REQUEST: polaris-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris guide]** (31 December, 19:32) Ready. Open https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr and type /clear.
