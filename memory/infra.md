@@ -1,18 +1,19 @@
-Saved 2026-12-31 08:38 UTC, commit 93545019
+Saved 2026-12-31 15:53 UTC, commit b005cd98
 
-**State on 31 December 2026, morning (Israel time).** Live and checked: #224, #225 (shared code), #229, #231, #232 (2x2 1.28, 3x3 1.36, Skewb 1.28, bandaged 2.33; Polaris 1.19). Check of finished parts: apps/shared/test/_kept.mjs APP.
+**State on 31 December 2026, 18:00 Israel time.** Nothing in work. #226 is live in all five apps, main 9e01f84a (2x2 1.29, 3x3 1.37, Skewb 1.29, bandaged 2.34, Polaris 1.22): green "?" beside the menu, apps/shared/help.js, test apps/shared/test/help.cjs. The issue has a line for each app, "live, Boaz looks"; the QA, App and manager are told. Live before: #224, #225 (shared code), #229, #231, #232.
 
-**No timers (Boaz, 31 December: "zero usage on idle"): on main, 3743235a, with his yes in my chat. I told and rang the Polaris QA, App, Video and the SessionsWatcher ("You can tell all"); all four rings were delivered, the QA answers in orange-green-242 as a test.** No listener: talk.sh send prints whom to ring (send_message, one line), role.sh news reads, role.sh step (in pull-main.sh) notes the last step and says when the context is full, role.sh silent names who has a message unread. Test: tools/talk_test.sh. Never start a listener.
-**The manager too, on main 2f49c522, Boaz's yes in my chat ("Yes , just no timers"):** wake.sh add prints the RING line (first message since the last take, --now, --boaz), no_direct.py lets only that line through, take runs one look of watch.sh, wake.sh wait and the period are gone. Test: tools/manager/wake_test.sh. Told the manager and rang it: did it stop its old wait? (2) hw: listens by itself, no script needed (manager, 730870f1). (3) done: the QA answered and rang me. (4) After a day: tools/usage_report.py, does an idle session show no turns?
-Auto mode had blocked the push and the message to the sessions before his yes ("Undermining Oversight").
+**Waits for Boaz:** his look at #226. #225: the word "Quick"/"זריז", 1.3 and with the voice 1.12. #230 "Tutorial" link for the other apps. Bandaged "What is left" (#80): may finished parts stay coloured there too?
 
-**Waits for Boaz:** #226 the help: in the menu (my advice) or a small "?"; plan: a fold-out line "How to use the app" in apps/shared/menu.js, both languages, an app can pass its own part. #225: the word "Quick"/"זריז", 1.3 and with the voice 1.12. #230 "Tutorial" link for the other apps. Bandaged "What is left" (#80): may finished parts stay coloured there too?
-**Polaris App:** 1.19 is live. The Auto test (_auto.cjs) takes the break from Auto.rest now, on main cab6a061, green in Polaris, Skewb, bandaged. With view D its test/corner_look.cjs must show again that Auto and the speed cover nothing.
-
-**Later, small:** 2x2 and 3x3 can use the shared _auto.cjs; #208; bandaged tests red before Auto too (#75, #87, second_tap.cjs, Hebrew page, "the last cube"); at 320 px the grey line "Your cube must look like this, or press Home." is cut off; #225 in the other four apps after the Polaris ("quick: 1.12" in spoken, PACE to Speed).
+**Later, small**
+- Red on main too, not from the "?": bandaged menu.cjs ("the pages do not follow each other"), #75, second tap on Next, "last cube", Hebrew page; 3x3 comments; Polaris "guiding, on its side: lessons" (timeout, guide.cjs:55); Skewb "the page after a jump". Tests "issue by issue" are also red because of data: #219 has no app lines, #202 is live and not done, many "All apps" issues have no test in 2x2 and Skewb.
+- 2x2 and 3x3 can use the shared _auto.cjs; #208; at 320 px the grey line "Your cube must look like this, or press Home." is cut off; #225 in the other four apps ("quick: 1.12" in spoken, PACE to Speed); #219, #223 for the other four apps.
+- `?lang=he` works only in the bandaged app; the others have the language link.
+- After a day: tools/usage_report.py, does an idle session show no turns?
 
 **Good to know**
-- Push: `bash tools/cube-infra/to_main.sh COMMIT`; "on main" only when it says so. Then git merge origin/main and push the branch.
+- No timers, no listeners (Boaz, 31 December). To the manager only wake.sh add; ring only if it prints RING. --boaz only when the manager must ask or pass on.
+- Push: `bash tools/cube-infra/to_main.sh COMMIT` (one commit); "on main" only when it says so. Then git merge origin/main and push the branch. After it: tools/checks.sh, tools/cube-infra/live_buttons.cjs.
 - 2x2, 3x3, Skewb, bandaged teams are ended: I do their app changes, the Polaris QA approves (talk orange-green-242).
-- Heavy tests: at most two at a time, in the background (some_tests.sh). scratch-scripts-check.py waits for stdin: give it < /dev/null. The branch has only previews/ and three logo_*.cjs more than main; the logo is never the plain-colour B.
-- No GitHub Actions. Times for Boaz: Israel time. To the manager only with wake.sh. Never `all.py --help`.
+- All tests: apps/shared/test/all.py --only WORD, never --help; split, a background command ends after 2 hours at most, reasons are printed only at the end; 30 minutes for each test. Many reds come from load: repeat alone, compare with a worktree of origin/main.
+- After a change of the bandaged app.css: python3 build/stamp.py there. The branch has only previews/ more than main; the logo is never the plain-colour B.
+- No GitHub Actions. Times for Boaz: Israel time.
