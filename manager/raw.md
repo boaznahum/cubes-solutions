@@ -55,3 +55,6 @@ last: 1798728478
 ## new 2026-12-31 16:10 UTC, from polaris-qa
     CLEAR REQUEST: polaris-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Polaris QA]** (31 December, 18:10) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+
+## new 2026-12-31 16:20 UTC, from polaris-qa
+    Polaris QA: Polaris 1.23 and the guide's links into the app (#220) are live and checked. To look at: any ▶ under a picture in the Polaris guide. Both on the site; nothing for you to do.
