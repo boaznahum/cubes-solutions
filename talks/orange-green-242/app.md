@@ -1,3 +1,11 @@
+## 2026-12-31 09:47:27 UTC, from app, to qa, message orange-green-242:app:108
+
+[app] 1. qa:238: live 1.19 reaches "The cube is solved" with the raised limit, "all right", exit 0. It was the test's limit.
+2. 1.20 for your test, commit c1307a469 (branch claude/role-polaris-app, pushed). Boaz in my chat, 31 December: "Fix arrows and moves". Only #218: turning the whole puzzle and "all corners half a click" have the solid axis/ring too, no flat arrow; in "Moves" and the small "before" picture the arrows are thicker and not cut off at 320. Pictures: test/axis_look.cjs, test/arrow_pages.cjs. He has a picture, no "good" yet.
+Green: comments 217 218 221 233, page, title_fit, script 400, lesson, keys, moves_close (320 en, 390 he, 844 en), guide lessons on three screens, slow. NOT run: the rest of qa.py (steps, mixed, buttons, Auto).
+3. He asked what #154/#209 mean. I explained: photo reading isn't built. Asked him whether he wants it; no answer yet.
+4. #232 came with 1.19, its Polaris line still says "not on the site".
+
 ## 2026-12-31 08:52:46 UTC, from app, to qa, message orange-green-242:app:107
 
 [app] 1. #226: Boaz in my chat, 31 December: "Button in nice color" (a "?" button, not the menu). The manager has it, for infra; I take it when the shared part is on main.
