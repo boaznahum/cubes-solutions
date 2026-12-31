@@ -41,6 +41,7 @@ Nothing.
 
 - **[Clear Polaris QA]** (31 December, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 - **[Clear Polaris video]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
+- **[Clear Polaris guide]** (31 December, 11:05) Ready. Open https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr and type /clear.
 
 ## Pending
 
@@ -171,7 +172,7 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 
 2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
 
-2n. *Question.* **[All apps]** (31 December, 11:00) #226, the "?" button is ready as a preview, in no app yet. 1: colour A purple (advised: no cube has it), B orange, C green? 2: place in the first line beside the menu, good? (On a narrow phone the version number hides while solving.) 3: the help text, good? Pictures, shown in the chat with the question: commit 85ad8697, previews/infra/226/ (colours, help-en, help-he, small).
+Answered: (#226, 31 December, in the infra chat, to colour, place and text: "Green". Infra builds the common part in green, then the Polaris app takes it.)
 
 2k. *Notification.* **[Polaris app]** (31 December, 10:59) 1.19 is live on your "Publish". The QA checked it since: all 11 issues pass on the live app and are labelled for your look; its walk and other tests are still running. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
