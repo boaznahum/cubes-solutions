@@ -22,7 +22,7 @@
 gitdir=$(cd "${CLAUDE_PROJECT_DIR:-.}" && git rev-parse --absolute-git-dir) || exit 0
 here=$(cd "$(dirname "$0")" && pwd)
 if [ ! "$here" -ef "$gitdir/role-tools" ]; then       # from a copy: take changes the branch, and with it these files
-  mkdir -p "$gitdir/role-tools" && cp "$here/talk.sh" "$here/role.sh" "$gitdir/role-tools/" && mkdir -p "$gitdir/role-tools/manager" && cp "$here/manager/wake.sh" "$here/manager/watch.sh" "$here/manager/period" "$gitdir/role-tools/manager/" && exec bash "$gitdir/role-tools/role.sh" "$@"
+  mkdir -p "$gitdir/role-tools" && cp "$here/talk.sh" "$here/role.sh" "$gitdir/role-tools/" && mkdir -p "$gitdir/role-tools/manager" && cp "$here/manager/wake.sh" "$here/manager/watch.sh" "$gitdir/role-tools/manager/" && exec bash "$gitdir/role-tools/role.sh" "$@"
 fi
 . "$here/talk.sh"
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
@@ -123,11 +123,11 @@ show() {    # ID: all that a session of this role must know
   case $job in
     manager) echo "- Tell Boaz in two lines that you are here and what waits for them."
              echo "- At every wake, also when Boaz writes: first bash tools/manager/wake.sh take; handle all in one round; what is for Boaz goes to the end of its kind in QUESTIONS.md; push; then wake.sh done."
-             echo "- In the background, one (timeout 7200000): bash tools/manager/wake.sh wait. It runs watch.sh itself." ;;
+             echo "- No timer, no listener (Boaz, 2026-12-31): who writes to you rings you (\"inbox: background queue, from ROLE\"). Start nothing that waits for messages." ;;
     watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
     auditor) echo "- You check, you change nothing. Your list goes to the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
-    *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (it reads it at its next wake). Questions for Boaz go the same way." ;;
+    *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md and ring it if this prints RING. Questions for Boaz go the same way." ;;
   esac
   [ "$job" != qa ] || echo "- You open the sessions of your team yourself, each when it has work: skill manager, part C."
   [ "$job" != qa ] || echo "- About 5 minutes after every push to main of your team: bash tools/checks.sh. Failed: have it repaired at once. Boaz doesn't read GitHub's mails."
