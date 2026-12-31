@@ -56,7 +56,7 @@ export class Drawing extends Moving {
   /** marks: [{place: 'F14 F24', colour: 'orange'}]; turning: {axis, layers, angle} while a move goes on: the outlines turn with their layer (still: a place that its layer doesn't take along, #75) */
   show(cube, marks = [], turning) {
     this.last = [cube, marks, turning]; this.size();
-    const g = this.g, { width: w, height: h } = this.el, S = scene(), long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale));
+    const g = this.g, { width: w, height: h } = this.el, S = scene(), long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale, long));
     const tiles = CELLS.filter(id => !(long[id] && long[id] < id)).map(id => [id, long[id] || id, cube.colours[id] + (isGrey(id) && (!long[id] || isGrey(long[id])) ? 'pale' : '')]), M = marks.map(m => ({ ...m, tiles: outlined(m) }));
     const start = () => S.start(w, h, this.s, this.ox, this.oy), put = (from, on = g) => { on.clearRect(0, 0, w, h); on.drawImage(from, 0, 0, w, h, 0, 0, w, h); };
     if (!S) { g.clearRect(0, 0, w, h); plain(this, tiles, M, turning); }
