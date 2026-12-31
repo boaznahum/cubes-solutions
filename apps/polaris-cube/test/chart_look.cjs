@@ -1,0 +1,3 @@
+// A picture of the table "Moves" on a phone, over a page of Step 3.   NODE_PATH=$(npm root -g) node test/chart_look.cjs OUT.png [LINK]
+const { open } = require('./site.cjs'), [out, link = 'ready=p09&step=3.1'] = process.argv.slice(2);
+(async () => { const s = await open(''), p = await s.page({ viewport: { width: 390, height: 664 }, deviceScaleFactor: 1, hasTouch: true }, { at: '' }); await p.evaluate(l => { location.hash = l; }, link); await p.waitForFunction(() => app.steps.length && app.steps[app.at]?.stage === 'leaves'); await p.click('#movesBtn'); await p.waitForTimeout(2500); await p.screenshot({ path: out }); await s.close(); })().catch(e => { console.error(e.message); process.exit(1); });
