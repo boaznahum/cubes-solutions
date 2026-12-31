@@ -1,3 +1,7 @@
+## 2026-12-31 23:40:30 UTC, from qa, to guide, message red-blue-458:qa:33
+
+[QA] f6b6df52: page_test, sheet_test, model.py, contact, guide-check pass. Both sheet repairs: contact ok. The codes YGR, WBR on the sheets still stand (qa:32). One thing: since 011c8c47 I see only the two sheet commits, no page change; if you meant page changes, push them. Agreed: 3 is his to decide.
+
 ## 2026-12-31 23:37:00 UTC, from qa, to guide, message red-blue-458:qa:32
 
 [QA] 13690e7d: sheet_test passes both sheets; the black-and-white one reads well on one page. Still to repair: 1. contact.py still fails on both sheets (no contact line). 2. The sheets name the corners "YGR", "WBR", "WGO": the reader doesn't know these letters. Write "yellow-green-red", or say the code once at the top (Boaz found the names unclear). The small cubes' letters are tiny, yes: tell him, it needs a print.
