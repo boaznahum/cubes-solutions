@@ -32,6 +32,12 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-f
 <polygon points="133.0,148.0 131.1,149.7 129.7,152.1 129.2,154.6 129.2,175.7 129.7,177.6 131.1,178.4 133.0,177.9 180.7,150.4 182.6,148.7 184.0,146.3 184.5,143.7 184.5,122.7 184.0,120.8 182.6,119.9 180.7,120.5" fill="none" stroke="#ff2bd6" stroke-width="4.8" stroke-linejoin="round"/>
 <path d="M221.5,110.0 L219.4,112.8 L217.2,115.4 L215.0,118.0 L212.8,120.4 L210.4,122.8 L208.1,125.0 L205.6,127.2 L203.1,129.2 L200.6,131.2 L198.0,133.0 L195.3,134.8 L192.6,136.4 L189.8,138.0 L186.9,139.4 L184.0,140.7 L181.0,142.0 L178.0,143.1 L174.9,144.2 L171.8,145.1 L168.6,145.9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#ffffff" stroke-width="9.2"/><path d="M155.2,148.2 L167.6,137.9 L170.2,154.3 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/><path d="M221.5,110.0 L219.4,112.8 L217.2,115.4 L215.0,118.0 L212.8,120.4 L210.4,122.8 L208.1,125.0 L205.6,127.2 L203.1,129.2 L200.6,131.2 L198.0,133.0 L195.3,134.8 L192.6,136.4 L189.8,138.0 L186.9,139.4 L184.0,140.7 L181.0,142.0 L178.0,143.1 L174.9,144.2 L171.8,145.1 L168.6,145.9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8f35e6" stroke-width="5.8"/><path d="M155.2,148.2 L167.6,137.9 L170.2,154.3 Z" fill="#8f35e6"/>
 <path d="M155.2,148.2 L152.3,146.5 L149.5,144.8 L146.8,142.9 L144.2,141.0 L141.7,139.1 L139.3,137.0 L136.9,134.9 L134.7,132.7 L132.5,130.5 L130.5,128.2 L128.5,125.8 L126.6,123.4 L124.8,120.8 L123.1,118.3 L121.5,115.6 L120.0,112.9 L118.5,110.1 L117.2,107.3 L115.9,104.4 L114.8,101.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#ffffff" stroke-width="9.2"/><path d="M111.1,88.8 L122.8,99.9 L106.7,104.3 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/><path d="M155.2,148.2 L152.3,146.5 L149.5,144.8 L146.8,142.9 L144.2,141.0 L141.7,139.1 L139.3,137.0 L136.9,134.9 L134.7,132.7 L132.5,130.5 L130.5,128.2 L128.5,125.8 L126.6,123.4 L124.8,120.8 L123.1,118.3 L121.5,115.6 L120.0,112.9 L118.5,110.1 L117.2,107.3 L115.9,104.4 L114.8,101.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#8f35e6" stroke-width="5.8"/><path d="M111.1,88.8 L122.8,99.9 L106.7,104.3 Z" fill="#8f35e6"/>
+<circle cx="235.5" cy="118.1" r="9.9" fill="#ffffff" stroke="#1f1f1c" stroke-width="1.5"/>
+<text x="235.5" y="122.8" font-size="14" font-weight="700" fill="#1f1f1c" text-anchor="middle">7</text>
+<circle cx="140.5" cy="122.8" r="9.9" fill="#ffffff" stroke="#1f1f1c" stroke-width="1.5"/>
+<text x="140.5" y="127.5" font-size="14" font-weight="700" fill="#1f1f1c" text-anchor="middle">2</text>
+<circle cx="221.5" cy="42.0" r="9.9" fill="#ffffff" stroke="#1f1f1c" stroke-width="1.5"/>
+<text x="221.5" y="46.8" font-size="14" font-weight="700" fill="#1f1f1c" text-anchor="middle">1</text>
 <text x="37" y="256" font-size="13" class="muted" text-anchor="middle">front</text>
 <text x="466" y="22" font-size="18" font-weight="600" class="ink" text-anchor="middle">After</text>
 <polygon points="592.4,8.0 680.7,59.0 680.7,161.0 592.4,110.0" class="body"/>
@@ -53,6 +59,10 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-f
 <polygon points="577.7,114.6 579.1,113.2 579.1,111.6 577.7,110.2 559.4,99.6 557.0,98.8 554.2,98.8 551.8,99.6 504.1,127.2 502.7,128.6 502.7,130.2 504.1,131.6 522.3,142.1 524.7,142.9 527.5,142.9 530.0,142.1" fill="none" stroke="#ff2bd6" stroke-width="4.8" stroke-linejoin="round"/>
 <polygon points="533.4,148.0 531.4,149.7 530.0,152.1 529.5,154.6 529.5,175.7 530.0,177.6 531.4,178.4 533.4,177.9 581.1,150.4 583.0,148.7 584.4,146.3 584.9,143.7 584.9,122.7 584.4,120.8 583.0,119.9 581.1,120.5" fill="none" stroke="#ffffff" stroke-width="8.2" stroke-linejoin="round"/>
 <polygon points="533.4,148.0 531.4,149.7 530.0,152.1 529.5,154.6 529.5,175.7 530.0,177.6 531.4,178.4 533.4,177.9 581.1,150.4 583.0,148.7 584.4,146.3 584.9,143.7 584.9,122.7 584.4,120.8 583.0,119.9 581.1,120.5" fill="none" stroke="#ff2bd6" stroke-width="4.8" stroke-linejoin="round"/>
+<circle cx="555.6" cy="148.2" r="9.9" fill="#ffffff" stroke="#1f1f1c" stroke-width="1.5"/>
+<text x="555.6" y="153.0" font-size="14" font-weight="700" fill="#1f1f1c" text-anchor="middle">2</text>
+<circle cx="511.4" cy="88.8" r="9.9" fill="#ffffff" stroke="#1f1f1c" stroke-width="1.5"/>
+<text x="511.4" y="93.5" font-size="14" font-weight="700" fill="#1f1f1c" text-anchor="middle">1</text>
 <text x="437" y="256" font-size="13" class="muted" text-anchor="middle">front</text>
 <text x="344" y="101" font-size="18" font-weight="600" class="ink mono" text-anchor="middle">U' R B U</text>
 <text x="344" y="124" font-size="18" font-weight="600" class="ink mono" text-anchor="middle">R' F' U F</text>
