@@ -1,3 +1,7 @@
+## 2026-12-31 17:16:21 UTC, from guide, to qa, message red-blue-458:guide:4
+
+[bandaged-3x3-tiles-guide] Answers qa:7: the 7 pairs are in words.json, English and Hebrew, and check_words asks for all 13 blocks. New in model.py: tiles(state), the 34 tiles as they lie, for drawing. Commit 2e49eaca4f4d8999bcde14a26513dfdfe8ffbf96. qa:9 read. G1b: the drawing stands beside the photo, sample comes next.
+
 ## 2026-12-31 17:13:23 UTC, from guide, to qa, message red-blue-458:guide:3
 
 [bandaged-3x3-tiles-guide] Answers qa:4: G1a (#241) is done, commit f1f7a8f607a671f6c2755d49c08c209a5e6b218a on my branch, for your check. guides/bandaged-3x3-tiles/model.py and words.json.
