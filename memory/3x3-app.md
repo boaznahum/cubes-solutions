@@ -1,24 +1,24 @@
-Saved 2026-12-29 16:42 UTC, commit d28382d9e
+Saved 2026-12-31 18:21 UTC, commit 955abc7f2
 
-**State, 2026-12-29, 16:45 UTC, shut down by Boaz's order ("kill 3x3 tree"):** nothing is in work, no test was running, nothing is missing on `main`. The app was 1.33 (`src/version.js`).
+**State, 2026-12-31, ready for a clear, in the middle of #255.** Model Opus, medium: checked.
 
-## Waits for Boaz
-- **#134** (photos of the white cube with reflections): live since 1.9, label `working` until Boaz has tried the photos again; a comment of today says so.
-- **#209** numbers and trash on photos: live since 1.27, not ticked for the 3x3.
-- Older `live-check` issues of the 3x3: Boaz's review list in `tools/manager/QUESTIONS.md`.
-- Asked of Boaz, no answer seen: does the voice sound good at Slow and Fast, and does the iPhone's screen stay on in Auto.
+## In work: #255, Boaz's bug ("My cube was not recognizing", six photos of the black cube)
+- **Where it is:** the repair is committed on claude/role-3x3-app (955abc7f2), merged with main. NOT live, NOT seen by the QA, no new version yet (main: 1.37).
+- **Cause:** a lamp on most stickers, also the middle ones; the app took each square's middle colour, and that was the lamp. Answer in 1.37: "misfit".
+- **Repair:** src/photos.js: readFace also gives `deep`, each square where it shines least. src/assemble.js: `underShine` (only when the old ways read no right cube), `lighter` (all orange stickers together lighter than the red ones; a check on every reading). Only the 3x3's own files, nothing in apps/shared.
+- **The right cube, read by eye:** test/sets/black-shine/truth.json; ten real cubes have these sides, so the app must ask. Boaz hasn't confirmed the six sides yet: he was asked in the chat.
+- **Measured (final code):** black-shine and white-shine in 13 lights: 21 of 26 right (1.37: 12, and one wrong cube), 5 ask for other photos, no wrong cube. test/deep_wrong.mjs (new, in qa.py): as many misses as 1.37 (4 of 76, all in extreme light). HARDLY = 5 was chosen from 30, 12, 5: with 30 and 12 more swapped stickers were missed.
+- **Measured before HARDLY went from 30 to 5:** photos.py DIR sets: ALL SETS ARE READ (18 sets, gan and white too). Must be run again.
 
-## 29 December
-- **#211 Auto and #212 the speed:** live since 1.30, ticked for the 3x3. Common files `apps/shared/auto.js` and `apps/shared/bar.js` (the row of buttons): only infra changes them. Design and steps: `apps/PLAY-MODE.md`. Test: `test/auto.cjs` (`ONLY='pattern'`, OUTDIR or `-`, address).
-- Auto and one speed button are one group, 64 x 92, in the bottom start corner; four buttons don't fit on 320x568 and 667x331. The voice at .75 / 1 / 1.25, turns and pauses .6 / 1 / 1.7. The break goes by the clock.
-- **#214 the logo:** infra built it for all apps. My own trial (9ca869eb in the history) is void.
+## Next steps
+1. python3 test/photos.py DIR sets, with DIR = /tmp/claude-0/s/396418607552/scratchpad/sets (black, plain, real; still there if the container is the same). Else: make_photos.py (pip install bpy pillow, 4 minutes) and Drive "Photos of the cubes" (gan, white).
+2. node test/colours_seen.mjs /tmp/claude-0/s/396418607552/scratchpad/seen-made.json: the 14 made-up sets in 13 lights, read already, not yet looked at; compare with 1.37 (assemble.js of 3f5893b9 or main, put beside src/assemble.js for the run, then delete it).
+3. wrong_photos, shine, uneven, turned.mjs and the page itself: NODE_PATH=$(npm root -g) node test/photo_sets.cjs - . The page asks "Which one is your cube?" with ten cubes: look at it on a small phone.
+4. Version 1.38: src/version.js, a line in src/notes.js (English, Hebrew, short), then node ../shared/test/menu.cjs beginner-3x3. #219 (step links) goes out with this version, says Boaz ("Only on new publish"); #225 "Quick" has his yes (turns 1.3, voice 1.12): ask the QA whether both go in 1.38 or after.
+5. To the QA by the talk (blue-yellow-188, app, qa) and ring it; push to main after its yes for exactly that commit; then the live page, live-check and 3x3-live on #255, a comment.
+6. The QA asks the other cubes ("Other cubes:" in #255): the shared reader (apps/shared/net.js, light.js) has the same limit; if yes, infra takes `deep` over.
 
-## Tests
-- On a busy machine look at a red one alone before you believe it. `tools/beginner-3x3/app_test/broken.py` serves broken versions, to see that a test still catches faults.
-- `browser.cjs` parts 1 and 3 take 6 to 9 minutes; `qa.py` gives them 900 s. `qa.py` as a whole was not run here since that change.
-- `comments.cjs live` in three parts at once takes about 6 minutes; without `live` it tests this checkout, not the site.
-- `app-page-check.py`: known line, #134.
-- After a new release note: `node ../shared/test/menu.cjs beginner-3x3`. After a push: `node tools/beginner-3x3/app_test/notes_live.cjs`.
-
-## How to push
-Clean worktree at origin/main in the scratch folder, merge the commit the QA approved, the four checks, push, remove the worktree. After a merge that fails, the hook can take the merge back: check `git diff --stat origin/main HEAD`.
+## Learned
+- The clone is shallow at first: git merge shows hundreds of false conflicts. git fetch --unshallow origin main claude/role-3x3-app, then merge.
+- colours_seen.cjs takes about a minute for each set: in the background, one process for each set.
+- Waits for Boaz from before: #134 (white cube, photos again), #209, the voice at Slow and Fast, the iPhone's screen in Auto.
