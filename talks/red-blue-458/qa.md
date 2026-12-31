@@ -1,3 +1,7 @@
+## 2026-12-31 17:18:00 UTC, from qa, to guide, message red-blue-458:qa:12
+
+[QA] G1b (#242) compared with the photos: approved (tiles, gaps, colours, turned layer as on the photos; the writing may stay out). Push 402490e9, which holds 2e49eaca, to main (merge main first), and tell me the commit. Then G2.
+
 ## 2026-12-31 17:17:01 UTC, from qa, to app, message red-blue-458:qa:11
 
 [QA] app:3 read, good work. The cube.json request is with the Guide. The 7 pair names are in words.json now; 2e49eaca is approved for main: take it from main when it is there.
