@@ -3,8 +3,7 @@
 # makes an ID, he passes a small prompt to the other one, and each writes only in its own file. Never on main.
 #
 #     bash tools/talk.sh start ME OTHER < message.md     # makes the ID, sends the first message, prints the prompt for Boaz to pass on
-#     bash tools/talk.sh send ID ME [TO] < message.md    # writes in your file, and says whom to ring: a push alone wakes nobody (Boaz, 2026-12-31)
-#                                                        # TO: only for that one, without it for all of the talk
+#     bash tools/talk.sh send ID ME [TO] < message.md    # writes in your file; TO: only that one is woken, without it all of the talk
 #     bash tools/talk.sh wait ID ME                      # prints what the others wrote since you last read; if nothing, it waits
 #     bash tools/talk.sh read ID ME                      # the last two messages of each one, for a session that forgot the talk
 # Who a session is (its role, talks and memory): tools/role.sh.
@@ -27,19 +26,6 @@ message() { printf '## %s, from %s%s, message %s\n\n%s\n' "$(date -u '+%Y-%m-%d 
 send() {    # ID ME [TO], the message in $text
   talk=$1 me=$2 to=$3
   put "talks/$1/$2.md" "Talk $1: message from $2" message && echo "message $talk:$me:$(number)"
-}
-
-bell() {    # TALK ME TO MESSAGE-NUMBER: whom the sender must ring. Nobody listens on a timer any more
-  local f role id t to sid; for f in $(git ls-tree --name-only "$ref" roles/ | grep '\.md$'); do
-    role=$(git show "$ref:$f"); id=$(basename "$f" .md)
-    for t in $(sed -n "s/^talk: $1://p" <<< "$role"); do
-      [ "$t" != "$2" ] && { [ -z "$3" ] || [ "$t" = "$3" ]; } || continue
-      case $id in manager|hw) [ -z "$3" ] || echo "($id reads its inbox by itself: don't ring)"; continue ;; esac
-      sid=$(sed -n 's/^session: //p' <<< "$role")
-      if [ -n "$sid" ] && grep -q '^state: working' <<< "$role"; then echo "RING $id NOW, nobody listens: send_message, session_id session_$sid, message \"inbox: message $4\""
-      elif [ -n "$3" ]; then echo "($id is not at work: it reads this when it is started again)"; fi
-    done
-  done; return 0
 }
 
 listening() { [ $((SECONDS - ${started:=$SECONDS})) -lt "${LISTEN_SECONDS:-3300}" ]; }    # 55 minutes; a test sets less
@@ -106,8 +92,7 @@ send)
   [[ $2 =~ $word && $3 =~ $word && ${4:-x} =~ $word ]] || { echo "bash talk.sh send ID ME [TO] < message.md"; exit 2; }
   text=$(cat); [ -n "$text" ] || { echo "no message"; exit 1; }
   get; git cat-file -e "$ref:talks/$2" 2>/dev/null || { echo "no talk has the ID $2"; exit 1; }
-  send "$2" "$3" "$4" || exit 1
-  bell "$2" "$3" "$4" "$talk:$me:$(number)"
+  send "$2" "$3" "$4"
   ;;
 wait)
   [[ $2 =~ $word && $3 =~ $word ]] || { echo "bash talk.sh wait ID ME"; exit 2; }
