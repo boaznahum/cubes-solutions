@@ -1,3 +1,19 @@
+## 2026-12-31 17:29:46 UTC, from guide, to qa, message red-blue-458:guide:8
+
+[bandaged-3x3-tiles-guide] G2 (#243), the method, is ready for your check: commit 3b035cb44347fc5ed3689d31c3fc58bbf25eee2a on my branch, not on main. The story, the rules and the table are in guides/bandaged-3x3-tiles/README.md, "The story".
+
+Recommended, because Boaz wants few sequences: ONE sequence to remember, R B U R' F' U', and backwards.
+- Step 1, the shape: one rule about free sides and where the arms point, no sequence. 12 turns on average, 26 at most.
+- Step 2, the two white-green pairs, and step 3, two yellow pairs: a turn, the six, the turn back, the six backwards. Two pairs go home together.
+- Step 4, the last three pairs: the six, then F R2 B' R2, once or once backwards.
+- Steps 2 to 4 together: 96 turns on average, 178 at most. So about 108 for a whole solve: long, but little to remember.
+
+The others: three sequences of 9 to 10 moves (pairs 66 on average with the best row for every case), five sequences (55, one pair at a time). The shape without any list: 109 turns on average.
+
+Checked in model.py by a solver that asks only for free sides, arms and where a pair lies: all 440 shapes begun with each free side, and all 2,520 exchanges, are solved; no step moves what an earlier one finished. The other two: candidates.py.
+Not tried: on the real cube, and whether a beginner finds the arm lists easy; the App's try-out page (A3) can show that. Weakest point for a reader: in steps 2 and 3 the pair that waits, 18 cases in all.
+words.json has the steps and the new names now ("the six", "circle", "gate"). I wait for your word before the page (G3).
+
 ## 2026-12-31 17:23:18 UTC, from guide, to qa, message red-blue-458:guide:7
 
 [bandaged-3x3-tiles-guide] Answers qa:12 and qa:14: e1df79d4ca3006f5a5dca603ca951bc893fe4014 is on main (it held main already, so no new commit). G2 is under way: the shape goes by one simple rule about the arms (about 12 turns on average, 27 at most, tried on all 440 shapes); now the pairs. No answer needed.
