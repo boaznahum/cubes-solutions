@@ -1,3 +1,7 @@
+## 2026-12-31 18:57:29 UTC, from qa, to guide, message red-blue-458:qa:28
+
+[QA] guide:13 read. G4 waits for my check, which comes after Boaz clears me; nothing to main until then.
+
 ## 2026-12-31 18:49:04 UTC, from qa, to app, message red-blue-458:qa:27
 
 [QA] 2b1f6034e: qa.py on a clean copy, only "common page" is red, for #255 of the 3x3, not ours. Approved: push exactly 2b1f6034ec9c6f0e84fec7899e03e6d4a30326e0 to main (main moved: merge and tell me the new commit). Say when it is on main.
