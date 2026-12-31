@@ -1,0 +1,11 @@
+# Bandaged 3x3 with long tiles: the plan of the app (#239)
+
+| Part | State |
+| --- | --- |
+| A1 (#247): the cube, realistic, with its blocked turns; scramble, ready cubes, by hand, "My cubes" | built |
+| A2 (#248): six photos, read as the nearest real cube; a wrong square is put right with a tap | built; not yet tried on a real phone |
+| A3 (#249): the method step by step, without a voice, to try it | built |
+| A4 (#250): the guiding whole: Auto, the speeds, "I'm lost", grey tiles, the Tutorial's lessons, ">>" | not begun |
+| A5 (#251): the voice, and live in the lists of apps and guides | not begun |
+
+What is missing compared with the other apps: the column "Bandaged 3x3 app" in [the features](../HOW-TO-MAKE-AN-APP.md#the-features).
