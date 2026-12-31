@@ -40,7 +40,7 @@ Nothing.
 ## Clear requests
 
 - **[Clear Cube infra]** (31 December, 09:43) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
-- **[Clear Polaris QA]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+- **[Clear Polaris QA]** (31 December, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 - **[Clear Polaris video]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 
 ## Pending
@@ -174,9 +174,11 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 
 2k. *Notification.* **[Polaris app]** (31 December, 10:02) 1.19 is live on your "Publish", without the QA's check first. The QA checked since: files as approved and the new Step 3 moves are right; its walk through the live app was still running. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
-2l. *Question.* **[Manager]** (31 December, 10:15) You ordered: nobody wakes on a timer. The workers no longer do; I still do, about once an hour. May urgent things and your own words ring me directly instead, with the timer off? Yes or no.
+2l. *Question.* **[Manager]** (31 December, 10:30) My timer is off. Now what the workers write to me waits until you write here. May urgent things and your own words ring me directly? Yes or no.
 
 2m. *Notification.* **[Cube infra]** (31 December, 10:03) It was stopped once by "monthly spend limit; weekly limit resets 1 January 21:00", and went on later.
+
+2n. *Question.* **[Home computer]** (31 December, 10:21) With no listener, nothing wakes it when an order comes: it waits until you write to it. May it build a small script that watches the inbox without tokens and wakes it only for a real message? Yes or no.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
