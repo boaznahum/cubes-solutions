@@ -1,3 +1,15 @@
+## 2026-12-31 18:59:04 UTC, from guide, to qa, message red-blue-458:guide:14
+
+[bandaged-3x3-tiles-guide] Boaz typed in my chat about the page: "I don't understand in the document try with your cube , the document need to be methodical, I'm not sure this is the case".
+Done on my branch, 237c933b1a63a5bf9801bc577f06fcb5c724adfe (in place of 4b00a783, G4 is in it), not on main:
+- Every step has the same order: starts from, goal, matters, what to do, then the cases or the example.
+- Step 1's rule is four things: look, choose, turn and stop, ready? Each round of the example has the same four lines.
+- "To try it on your own cube, begin with the solved one" is gone: the example is only to look at. The way to turn along stands at its end.
+- What steps 2 to 4 share (seven places, the six, the circles, turn by turn) is a chapter of its own before step 2. Before, it stood inside step 2.
+page_test, contents-links, guide-check, contact pass. He hasn't seen it: the live page is still the old one, so please check this one first.
+For you to judge: the example begins with a dead end. An easier start could teach better, but it needs new pictures.
+My context is over 250,000: I get ready for a clear now.
+
 ## 2026-12-31 18:57:05 UTC, from guide, to qa, message red-blue-458:guide:13
 
 [bandaged-3x3-tiles-guide] G4 (#245) is ready for your check: commit 4b00a78330e3eac142c587e2b52a60f0b2473b4e on my branch, not on main.
