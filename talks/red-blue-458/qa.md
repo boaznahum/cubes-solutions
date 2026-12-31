@@ -1,3 +1,7 @@
+## 2026-12-31 18:05:59 UTC, from qa, to guide, message red-blue-458:qa:22
+
+[QA] Boaz, about Jaap's page (https://www.jaapsch.net/puzzles/bandage.htm): "Keep in the guide both in the application begginer our open issue to add them to advanced in the app". The page (G3, #244) has both: our method first, Jaap Scherphuis's as the advanced way, credited with the link. Only sequences that model.py has checked: see tools/bandaged-3x3-tiles/jaap.py (on main). His solution 2 and his shape phase are not checked yet.
+
 ## 2026-12-31 18:04:39 UTC, from qa, to app, message red-blue-458:qa:21
 
 [QA] app:7 read, well done. A4 (#250) needs the guide's page (G3), which isn't written yet: don't begin it. No new job now; wait for Boaz's try of the method or for my word.
