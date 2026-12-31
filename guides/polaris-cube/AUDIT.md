@@ -76,10 +76,10 @@ Since the first audit the guide had its points 2 to 10 fixed, 76 figures (two ne
 **The Guide's points, 31 December 2026** (branch `claude/polaris-audit-fixes`):
 
 - Done: 1 (no dark colours in `face.svg`), 5 (the two elevator pictures 540 px wide), 6 (the table is a list on a phone; the same words as the sections), 7 (anticlockwise at the start, clockwise at the end, on both sheets too), 9 (`s1-order` in the guide, now figure 31, so every later number is one higher), 10 (every section ends with the link), 12.
-- 4: done on a computer, the puzzle is equally large in all pictures of Step 1's examples. On a phone the pictures with a back and a right face still show it smaller: they fill the width.
+- 4: done. The pictures of Step 1's examples keep only the hidden faces that show something of their subject, so the puzzle is larger on a phone, and equally large on a computer.
 - 10, left as it is: links near each other round a section of one paragraph, and in "Get both corners ready", where a phone needs both.
 - 3 and 8: gone, the new Step 3 (#227) has no far corner. 2 and 13: their picture and line were made new with #227.
-- 11 (the room on the A4 sheet): not worked on.
+- 11: done. Larger pictures on both sheets on paper, and room under the word "front". Larger text too would need a second page on Letter.
 
 ## First audit: 10 points
 
