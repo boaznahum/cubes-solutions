@@ -19,8 +19,8 @@ const NONE = 'We solve it in six steps, layer by layer.';
   const said = (p, k) => p.waitForFunction(x => window.said.length >= x, k, { timeout: 30000 }).then(() => p.evaluate(() => window.said)), at = p => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at), near = (a, b) => Math.abs(a - b) < 260;
   const state = p => p.evaluate(() => { const b = document.getElementById('rolled'), s = document.getElementById('subtitle').getBoundingClientRect(), r = b.getBoundingClientRect(); return { old: [...b.querySelectorAll('.old')].map(e => e.textContent), text: document.getElementById('subtitle').textContent, low: Math.round(r.bottom - s.bottom), next: !document.getElementById('next').disabled, choice: document.getElementById('speed').checkVisibility(), pressed: document.getElementById('speed').dataset.now }; });
   await Promise.all([
-    async () => {                                                      // how long each sentence waits, at three speeds
-      await Promise.all(['slow', 'normal', 'fast'].map(async pace => {
+    async () => {                                                      // how long each sentence waits, at four speeds
+      await Promise.all(['slow', 'normal', 'quick', 'fast'].map(async pace => {
         const p = await open(false, { 'beginner-3x3-pace': JSON.stringify({ time: 1, pace }) }), l = await said(p, 3), wants = [timeFor(l[0][1]) + PACE.beforeMoves, timeFor(l[1][1])].map(t => t / PACE.reader[pace]), took = [l[1][0] - l[0][0], l[2][0] - l[1][0]], s = await state(p);
         ok(near(took[0], wants[0]) && near(took[1], wants[1]) && s.pressed === pace, `${pace}, kept from the last visit: sentences waited ${took.map(Math.round)} ms, the settings say ${wants.map(Math.round)}`); await p.close();
       }));
@@ -46,7 +46,7 @@ const NONE = 'We solve it in six steps, layer by layer.';
       const m = await said(p, 4), k = m.findIndex(x => x[1] === NONE); ok(k > 0, 'the sentence without a clip comes'); const g = await said(p, k + 2); ok(near(g[k + 1][0] - g[k][0], timeFor(NONE)) || g[k + 1][0] - g[k][0] > timeFor(NONE), `a sentence without a clip waits as without the voice: ${Math.round(g[k + 1][0] - g[k][0])} ms, ${timeFor(NONE)}`); await p.close();
     },
     async () => {                                                      // the choice is kept
-      const p = await open(false); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(300); ok((await state(p)).pressed === 'fast', 'the choice is kept after a reload'); await p.close();
+      const p = await open(false); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(300); ok((await state(p)).pressed === 'quick', 'the choice is kept after a reload'); await p.close();
     },
   ].map(f => f().catch(e => ok(false, 'stopped: ' + e.message.split('\n')[0]))));
   // no other file has a time of its own
