@@ -39,9 +39,9 @@ Nothing.
 
 ## Clear requests
 
-- **[Clear Cube infra]** (31 December, 09:43) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
 - **[Clear Polaris QA]** (31 December, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 - **[Clear Polaris video]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
+- **[Clear Polaris guide]** (31 December, 11:05) Ready. Open https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr and type /clear.
 
 ## Pending
 
@@ -148,13 +148,13 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1x. *Notification.* **[Polaris guide]** (30 December, 09:36) The whole new guide is live (#222): https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
-1y. *Task.* **[Polaris guide]** (31 December, 10:02) The site guide still has the old move letters and the old Step 3. The Guide can't update it until you type `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
+Answered: (31 December, the Polaris guide's effort: its record shows medium; the QA is asked to let the Guide begin.)
 
 1z. *Task.* **[Polaris app and video]** (31 December, 00:53) Both chats are on Fable 5.2 (app high, video medium); the rule is Opus, medium. If you didn't choose that, type `/model opus` and `/effort medium` in each: app https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r , video https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf . The Polaris guide is back on Opus.
 
 Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays paused; to infra.)
 
-2c. *Question.* **[All apps]** (30 December, 19:45) #226, a help on how to use the app: in the menu (A, advised) or a "?" button (B)?
+Answered: (#226, 31 December, in the Polaris app's chat: "Button in nice color": a "?" button, not in the menu; to infra. Colour and place: show a picture first.)
 
 2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
 
@@ -172,7 +172,9 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 
 2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
 
-2k. *Notification.* **[Polaris app]** (31 December, 10:02) 1.19 is live on your "Publish", without the QA's check first. The QA checked since: files as approved and the new Step 3 moves are right; its walk through the live app was still running. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
+Answered: (#226, 31 December, in the infra chat, to colour, place and text: "Green". Infra builds the common part in green, then the Polaris app takes it.)
+
+2k. *Notification.* **[Polaris app]** (31 December, 10:59) 1.19 is live on your "Publish". The QA checked it since: all 11 issues pass on the live app and are labelled for your look; its walk and other tests are still running. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
 Answered: (the manager's timer, 31 December: "if message arrive you wake up according to rules, and you listen to git inbox, just no periodic time that wake for nothing"; the ring to the manager asked of infra.)
 
