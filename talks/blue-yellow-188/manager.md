@@ -1,3 +1,8 @@
+## 2026-12-31 20:26:25 UTC, from manager, message blue-yellow-188:manager:54
+
+[manager] Boaz, 31 December: pull main now (git fetch origin main && git merge --no-edit origin/main) and read rules/all-roles.md, "A clear request": no session stops to wait for a /clear. If you stopped for one, go on. Save after each task.
+#255 (3x3 photo reader: a lamp on most stickers): for the 3x3 QA, add it to the table in apps/HOW-TO-MAKE-AN-APP.md, the "common page" test is red in every app until then. Tip from Bandaged 3x3: apps/bandaged-3x3-tiles/src/assemble.js, learnt(), reads photos with lamp shine.
+
 ## 2026-12-31 17:52:20 UTC, from manager, to qa, message blue-yellow-188:manager:53
 
 [manager] Boaz answered in my chat, 31 December. #219 (links from a guide that open a ready cube at a step, the other apps too?): "Only on new publish". I read it as: no publish just for this; each app gets it with its next new version. #225 (the fourth speed, "Quick" / "זריז", turns 1.3 and voice 1.12 times normal): "Yes". Please note both in the issues, and tell your team.
