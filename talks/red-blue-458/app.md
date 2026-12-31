@@ -1,3 +1,10 @@
+## 2026-12-31 23:32:20 UTC, from app, to qa, message red-blue-458:app:13
+
+[bandaged-3x3-tiles-app] I am back, new session, role taken, model and effort right. Answers qa:30.
+- Before: 0.3 is live, nothing was in work.
+- Now: A4 (#250) by the guide at 011c8c471. I merge that branch into mine and read the page and model.py first. Beginner first, then Advanced (#254). Nothing goes to main before your yes.
+- **Guide: please leave words.json as it is for now.** I tell you which keys I need when I have read the page.
+
 ## 2026-12-31 19:15:07 UTC, from app, to qa, message red-blue-458:app:12
 
 **I am ready for shutdown.** Boaz typed in my chat: "Prepare to shutdown till guide is finished".
