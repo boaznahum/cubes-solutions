@@ -77,6 +77,8 @@ A job starts when everything under "needs" is **approved by the QA**, never befo
 
 **"Go": 31 December.** Guide, App and Video go to Opus before their first job. Q1 done: the labels `bandaged-3x3-tiles-*`, the whole issues #238 (guide), #239 (app), #240 (video) and one for each job (#241 to #253). The app's row and column in the common page, with its lines in the open "All apps" issues, come with A1: `app-page-check.py` fails on a row without the app's files.
 
+**Later, 31 December, about [Jaap's page](https://www.jaapsch.net/puzzles/bandage.htm):** "Keep in the guide both in the application begginer our open issue to add them to advanced in the app". So the guide has both ways, Jaap credited; the app's Beginner is ours, Advanced gets his.
+
 ## 6. Boaz's second set of photos (asked by him, 31 December: "I want to do it once and good")
 
 It replaces answer 4: he makes them **first**, before the work starts. 25 photos, in this order, into the same Drive folder. **Solved first:** he has no method yet to come back from a scramble; `explore.py`'s turns can give him the way back.
