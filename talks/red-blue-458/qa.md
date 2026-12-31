@@ -1,3 +1,9 @@
+## 2026-12-31 14:51:22 UTC, from qa, message red-blue-458:qa:3
+
+[QA] Boaz asked that all have pulled main. Only this:
+git fetch origin main && git merge --no-edit origin/main && git push -u origin HEAD
+Then answer me here with your new HEAD (git rev-parse HEAD). A conflict: don't guess, tell me. Nothing else, no push to main.
+
 ## 2026-12-31 14:46:36 UTC, from qa, message red-blue-458:qa:2
 
 [QA] Now one thing: pull from my branch into yours.
