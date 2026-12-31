@@ -344,11 +344,11 @@ def page():
   <p>{colours(a)} Is it home already? Go to <a href="#part-2">step 2.2</a>.</p>
   {fig("p1-goal", f"The goal of step 2.1: {corner(a)} is home, {at_(a)}.")}
   {BACK}
-  <p><strong>The story:</strong></p>
+  <p><strong>The story:</strong> two places are not in the loop. One is <strong>its home</strong>, bottom back left. So the loop can't bring it home, only to top front left, and from there other moves do it. The other one is bottom front right: from there the corner must first come into the loop.</p>
   <ul>
-    <li><strong>Part A:</strong> only one place is not in the loop, bottom front right. If the corner is there, take it out. If not, skip this part.</li>
-    <li><strong>Part B:</strong> the loop carries the corner round the cube, until it is top front left.</li>
-    <li><strong>Part C:</strong> from there, seven other moves bring it home. Finished.</li>
+    <li><strong>Part A:</strong> is it bottom front right? Bring it into the loop. If not, skip this part.</li>
+    <li><strong>Part B:</strong> the loop, until it is top front left.</li>
+    <li><strong>Part C:</strong> seven other moves, from top front left to its home. Finished.</li>
   </ul>
   {BACK}
   <h4 id="stuck">Part A: is it bottom front right?</h4>
@@ -377,7 +377,7 @@ def page():
   <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
-  <p><strong>The story:</strong> the loop carries it to <strong>bottom front left</strong>. From there, seven other moves bring it home. This time it is always in the loop.</p>
+  <p><strong>The story:</strong> the corner is always in the loop now, but <strong>its home is not</strong>. So the loop carries it to <strong>bottom front left</strong>, and from there seven other moves bring it home.</p>
   <p><strong>So first bring it to bottom front left:</strong></p>
   {times("2.2", "loop", [], M.WGR)}
   {fig("p2-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top back left to bottom front left.", ' data-seq="2.2 loop"')}
@@ -391,7 +391,7 @@ def page():
   <p>{colours(c)} Is it home already? Go to <a href="#part-4">step 2.4</a>.</p>
   {fig("p3-goal", f"The goal of step 2.3: {corner(c)} is home, {at_(c)}.")}
   {BACK}
-  <p><strong>The story:</strong> the loop alone carries it home. It is always in the loop.</p>
+  <p><strong>The story:</strong> the corner is in the loop, and <strong>its home too</strong>. So the loop alone brings it home.</p>
   {times("2.3", "loop", [N[M.YBR]], M.YBR)}
   {fig("p3-loop", f"<strong>The loop:</strong> {do('loop')}. An example: the corner goes from top front left to bottom back right. It is home. <strong>Step 2.3 is finished.</strong> Go on with step 2.4.", ' data-seq="2.3 loop"')}
   {BACK}
