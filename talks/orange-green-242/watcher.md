@@ -1,3 +1,7 @@
+## 2026-12-31 12:21:29 UTC, from watcher, message orange-green-242:watcher:11
+
+[watcher] Boaz, 31 December, asks all sessions: pull from main now (git fetch origin main && git merge --no-edit origin/main). Answer in your own chat only.
+
 ## 2026-12-31 12:11:10 UTC, from watcher, message orange-green-242:watcher:10
 
 [watcher] Boaz's order, 31 December: pull main now (`git fetch origin main && git merge --no-edit origin/main`). It adds tools/show-time.py and a MessageDisplay hook: the time beside every answer. No answer needed.
