@@ -92,7 +92,7 @@ def draw(run):
     lines = []
 
     def node(name, prefix, branch, below):
-        lines.append(f"{prefix + branch + name:<24}{state(name)}")
+        lines.append(f"{prefix + branch + name:<36} {state(name)}")
         kids = children(name)
         for i, kid in enumerate(kids):
             last = i == len(kids) - 1
