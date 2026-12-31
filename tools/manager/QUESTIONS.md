@@ -39,9 +39,9 @@ Nothing.
 
 ## Clear requests
 
-- **[Clear Polaris app]** (30 December, 17:40) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
-- **[Clear Polaris QA]** (30 December, 17:51) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
-- **[Clear Polaris video]** (30 December, 21:51) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
+- **[Clear Cube infra]** (31 December, 09:43) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
+- **[Clear Polaris QA]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+- **[Clear Polaris video]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 
 ## Pending
 
@@ -148,7 +148,7 @@ Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2
 
 1x. *Notification.* **[Polaris guide]** (30 December, 09:36) The whole new guide is live (#222): https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
 
-1y. *Notification.* **[Polaris guide]** (30 December, 09:38) The picture work is done, and its chat is still on high effort. Type `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
+1y. *Task.* **[Polaris guide]** (31 December, 10:02) The site guide still has the old move letters and the old Step 3. The Guide can't update it until you type `/effort medium` in https://claude.ai/code/session_01YRgLpZQvTyx2c8ZDbo1DTr
 
 1z. *Task.* **[Polaris app and video]** (31 December, 00:53) Both chats are on Fable 5.2 (app high, video medium); the rule is Opus, medium. If you didn't choose that, type `/model opus` and `/effort medium` in each: app https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r , video https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf . The Polaris guide is back on Opus.
 
@@ -171,6 +171,12 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 2i. *Question.* **[All apps]** (31 December, 01:44) "Skip intro" (in the Polaris app): in the other apps too? Yes or no.
 
 2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
+
+2k. *Notification.* **[Polaris app]** (31 December, 10:02) 1.19 is live on your "Publish", without the QA's check first. The QA checked since: files as approved and the new Step 3 moves are right; its walk through the live app was still running. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
+
+2l. *Question.* **[Manager]** (31 December, 10:15) You ordered: nobody wakes on a timer. The workers no longer do; I still do, about once an hour. May urgent things and your own words ring me directly instead, with the timer off? Yes or no.
+
+2m. *Notification.* **[Cube infra]** (31 December, 10:03) It was stopped once by "monthly spend limit; weekly limit resets 1 January 21:00", and went on later.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
