@@ -1,28 +1,28 @@
-Saved 2026-12-31 15:01 UTC, commit aa51184ea
+Saved 2026-12-31 17:31 UTC, commit e1df79d4c
 
-# polaris-guide: memory (2026-12-31, 17:01 Israel time, before a clear)
+# polaris-guide: memory (2026-12-31, evening, Israel time, before a clear)
 
-**The guide itself is live (aa434dce8). NOW: #220, the links into the app: done, on claude/role-polaris-guide, waits for the app.**
+**The guide is finished and live, main has everything of mine. No work open: it waits for Boaz's review.** He asked "Guide is done?"; answered yes, but for the two small points below.
 
-## Where it stands
-- Commit 5d6992016 (page, tools, READMEs): the QA wrote "good, links and captions only" (qa:258). After it only `tools/polaris-cube/app_swap.py` and its README line were committed: the QA hasn't approved that commit, name it when you report.
-- **Not on main, on purpose:** the QA writes when the app is live. The App needs first: ready cubes p14 to p20 (`app_examples.py --json`), page ids `gaps` and `stays` in the introduction; a wish: "This is an example" in place of "Your cube must look like this now" (guide:119).
-- #220 has the label `working`.
+## Live today
+- b9278b172: the open points of the second audit (list with what was done: guides/polaris-cube/AUDIT.md, "The Guide's points, 31 December 2026"). New Figure 31 (s1-order), so every later number is one higher.
+- 6c0f78d40: #220, the links into the app (1.23). 46 links, 37 addresses, all tested. #220 has live-check.
 
-## Next, when the QA says the app is live
-1. Merge origin/main. 2. In the background: `NODE_PATH=$(npm root -g) node tools/polaris-cube/app_links.cjs OUT` (some minutes; 46 links, no bad line; ONLY=ready or ONLY=learn for a part). The App may have given other ids: then change the links and IDS in app_examples.py. 3. The checks of HOW-TO-MAKE-A-GUIDE.md. 4. `git push origin HEAD:main`, look at the live page, `tools/polaris-cube/live_same.py`. 5. #220: comment, `working` off, `live-check` and `polaris-live` on. Tell the QA.
+## Small and open (Boaz knows, nobody ordered it)
+- Step 1 on a phone: pictures with a floating face on both sides show the puzzle smaller; needs new pictures (Blender).
+- A4 cheat sheets: empty room, pictures could be larger (audit point 11).
+- #217 and #221 have the label `working`, though the guide's part is live. Their last comments (app 1.19: "The guide does not have this yet") are old.
+- guides/polaris-cube/README.md still sends a new session to HANDOFF.md of 6 December: old.
 
-## How the links are built
-- `<span class="inapp">` in the figcaption; not printed. "This puzzle" = the picture's own puzzle; "another" or "the same case" = a different one with that case.
-- Links stay inside figures: from_guide.py (app) strips figures, so its hashes don't change. `from_guide.py` WRITES guide.js when it is run with anything but --check: never run it here without --check.
-- No link: corner 2 at the bottom back left (the app never meets it).
+## Waits for others
+- Boaz's review: #235 #228 #227 #222 #220 #218 #194 #120. #120 also: new photos on a plain background, if he still wants them. The videos (#155) and the clips with the new letters: Video.
 
 ## How the guide is built
-- model.py: LETTERS R L B F r f (B = ULB, F = DLF), ELEVATOR, LAST, LAST_BACK, GET_READY, check_step3. figures.py: STEP3, VIEW3 and MOVE_VIEW3 (yaw -10), step3_pictures. Pictures: tools/polaris-cube/real3d_guide.py, never figures.py alone. all_cases.py solves by the page's own list.
-- from_guide.py takes sentences from the parts turns, corners, stars, story: keep them word for word.
+- model.py: LETTERS R L B F r f (B = ULB, F = DLF), check_step3. Pictures: tools/polaris-cube/real3d_guide.py, never figures.py alone (one flat picture: `python3 -B -c "import figures; figures.face()"`). all_cases.py solves by the page's own list. Black and white sheet: bw_sheet.py after a change of cheat-sheet.html.
+- Links into the app: `<span class="inapp">` in the figcaption; after a change `tools/polaris-cube/app_links.cjs OUT` (ONLY=ready and ONLY=learn side by side). No link: corner 2 at the bottom back left.
+- The app takes sentences from the guide: apps/polaris-cube/build/from_guide.py --check (without --check it WRITES). Changed words: tell the QA for the App.
+- Step 1 pictures on a computer: max-width = file width / 3, so the puzzle is equally large.
+- check_all.sh takes 2 to 3 minutes: in the background, alone.
 
 ## Always
-No timers, no listener: `role.sh news` at the start, when rung, before a turn ends; after each talk.sh send ring the one it names. Opus, effort medium. Commands under a minute, long ones in the background. No scripts left in the scratch folder. Times in Israel time.
-
-## Open
-#218 (arrows), #120, #194, #155 wait for Boaz or the QA. The clips with the new letters are the Video's.
+No timers, no listener: `role.sh news` at the start, when rung, before a turn ends; after each talk.sh send ring the one it names. Opus, effort medium. Push only the commit that the QA approved. Times in Israel time.
