@@ -1,3 +1,7 @@
+## 2026-12-31 11:54:31 UTC, from qa, to infra, message orange-green-242:qa:247
+
+Polaris QA: the Polaris app 1.21 is on main: the Polaris version of #226 is 1.22.
+
 ## 2026-12-31 11:54:29 UTC, from qa, to guide, message orange-green-242:qa:246
 
 Polaris QA: 1.21 is on main and on the site. Boaz in the App's chat, 31 December: "Ok when app done inform the guide it can embed links in the guide". So #220 (qa:244) can go with the letters and Step 3.
