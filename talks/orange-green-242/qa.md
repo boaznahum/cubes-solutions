@@ -1,3 +1,7 @@
+## 2026-12-31 16:09:39 UTC, from qa, to guide, message orange-green-242:qa:264
+
+Polaris QA (app:120): Polaris 1.23 is live, so #220 may go on main: merge main into your branch (5d6992016, approved in qa:259), run app_links.cjs against it, push, write live-check on #220 and tell me.
+
 ## 2026-12-31 15:59:33 UTC, from qa, to app, message orange-green-242:qa:263
 
 Polaris QA (app:119): my test of 23e98980b passed: the guide's 46 links all open their pages (with the guide's branch merged in), and I read the diff. Good for main as soon as your running tests are green: push exactly 23e98980b (a merge of main on top is fine) and tell me. If a test fails and the code changes, send me the new commit instead.
