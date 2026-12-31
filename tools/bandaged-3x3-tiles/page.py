@@ -81,16 +81,16 @@ def example():
         came = M.COLOUR[rounds[k - 2][2]] if k > 1 else ""
         t = f"<br><strong>Try the sides at the single corner:</strong> {listed(now)} turn{'s' if len(now) == 1 else ''}.<br><strong>Choose:</strong> {side}"
         t += f", because {came} has just been turned." if came and len(can) == 1 else ", the first in the order." if len(can) > 1 else "."
-        t += "<br><strong>Turn, stop and try:</strong> "
+        t += "<br><strong>Turn and push:</strong> "
         good = [q for q in stops if stops[q][1]]
         assert mv
         if stops[mv][2]:
-            t += f"after {code(mv)} the pattern is right. We stop there."
+            t += f"after {code(mv)} the cube is ready. We leave it there."
         elif len(good) > 1:
-            t += (f"{len(good)} good stops. The {side} arm points at " + ", or at ".join(f"{M.COLOUR[stops[q][0]]} (number {M.ARM_LIST[f].index(stops[q][0]) + 1})" for q in good)
+            t += (f"{len(good)} good positions. The {side} arm points at " + ", or at ".join(f"{M.COLOUR[stops[q][0]]} (number {M.ARM_LIST[f].index(stops[q][0]) + 1})" for q in good)
                   + f". The lowest number wins: {code(mv)}.")
         else:
-            t += f"only one good stop, {code(mv)}. There {listed([M.COLOUR[g] for g in stops[mv][1]])} can turn too."
+            t += f"only one good position, {code(mv)}. There {listed([M.COLOUR[g] for g in stops[mv][1]])} can turn too."
         out.append(fig(f"shape-{k}", f"<strong>Round {k}.</strong>{t}"))
     return ("\n  " + BACK + "\n  ").join(out)
 
@@ -301,34 +301,40 @@ def page():
         <li>First round: you have turned nothing yet, so any of them is allowed.</li>
         <li>From the second round on: not the side that you turned in the round before. That would only undo your work.</li>
       </ul></li>
-    <li><strong>Turn it a quarter turn and stop.</strong> The single corner has moved along. Try the <strong>other</strong> sides that meet there now: does one of them move? Then this is a <strong>good stop</strong>. Only try it, don't turn it yet. Do the same after a half turn and after three quarters.</li>
-    <li><strong>Go to the good stop.</strong>
+    <li><strong>Turn it a quarter turn.</strong> The single corner moves along. Now push the <strong>other</strong> sides that meet at it. Only push, don't turn them.
       <ul>
-        <li>More than one? If the pattern is right at one of them, take that one. If not: <a href="#lists">which stop</a>.</li>
-        <li>None? That is <a href="#dead-end">a dead end</a>.</li>
+        <li><strong>One of them moves:</strong> this is a <strong>good position</strong>. Remember it.</li>
+        <li><strong>None of them moves:</strong> not a good position.</li>
+      </ul>
+      Turn your side another quarter and push again. Then once more. Now you have tested three positions.</li>
+    <li><strong>How many good positions did you find?</strong>
+      <ul>
+        <li><strong>One:</strong> turn your side to it.</li>
+        <li><strong>Two or three:</strong> is the cube <a href="#ready">ready</a> in one of them? Take that one. If not, <a href="#lists">look here which one</a>.</li>
+        <li><strong>None:</strong> turn your side back to where it was. Go to 4 with the other side that moves, even if you turned that one in the round before. (<a href="#dead-end">Picture</a>)</li>
       </ul></li>
     <li><strong>Is it <a href="#ready">ready</a>?</strong> Then step 1 is finished. If not, begin again at 1. Now another side can turn: go on with that one.</li>
   </ol>
   <p>It takes about 12 turns, and never more than 26.</p>
   {BACK}
 
-  <h3 id="lists">More than one good stop: which one?</h3>
-  <p>Look at the <strong>arm of the side that you are turning</strong>. At each good stop it points at another colour. Take the stop whose colour comes first here:</p>
+  <h3 id="lists">More than one good position: which one?</h3>
+  <p>Look at the <strong>arm of the side that you are turning</strong>. In each good position it points at another colour. Take the position whose colour comes first here:</p>
   <table class="tight">
     <tr><th>You turn</th><th>Its arm should point at, best first</th></tr>{lists}
   </table>
-  <p>Blue and green have the same list. Example: you turn white, and at the good stops the white arm points at red or at blue. Red comes before blue, so take red.</p>
+  <p>Blue and green have the same list. Example: you turn white, and in the good positions the white arm points at red or at blue. Red comes before blue, so take red.</p>
   {fig("lists", "The same as a picture: the numbers show where the arm of the turning side should point, 1 is best.")}
   {BACK}
 
-  <h3 id="dead-end">No good stop: a dead end</h3>
+  <h3 id="dead-end">No good position: a dead end</h3>
   <p>Turn the side back to where it was. Then turn the <strong>other</strong> side that can move, even if you have just turned that one.</p>
-  {fig("dead-end", "A dead end. Green turns, but at none of its three stops another side can turn. So green goes back, and white is next.")}
+  {fig("dead-end", "A dead end. Green turns, but in none of its three positions another side can turn. So green goes back, and white is next.")}
   {BACK}
 
   <h3 id="shape-example">An example, from mixed to ready</h3>
   <p>One mixed cube, and the same six things until its pattern is right. Yours is mixed in another way, so it needs other turns.</p>
-  <p>Each figure is one round. First the cube now, with the arrow of the turn that we take. Then its three stops: ✓ is a good stop, ✗ is not. The single corner is outlined.</p>
+  <p>Each figure is one round. First the cube now, with the arrow of the turn that we take. Then its three positions: ✓ is a good one, ✗ is not. The single corner is outlined.</p>
   {example()}
   <p>The whole way: {code(" ".join(mv for *_, mv in F.way_of_step1(M.run(F.START)) if mv))}, four turns.</p>
   <p>To follow it with a cube in your hand, take a solved one and do {code(F.START)}: then it looks like the first picture of the example.</p>
