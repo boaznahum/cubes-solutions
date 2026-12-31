@@ -40,8 +40,8 @@ bash tools/role.sh new SLUG-video "NAME video" ID:video white-white-324:video-SL
 ```
 You are the role SLUG-JOB of the cube NAME in Boaz's repository cubes-solutions.
 1. Before anything else: bash tools/role.sh take SLUG-JOB
-   Do what it prints: your branch, the rules, your talks, and always listen in the background.
-2. Answer in each of your talks "read, I listen", with who you are: bash tools/talk.sh send ID ME < message.md
+   Do what it prints: your branch, the rules, your talks. No listener: you are rung.
+2. Answer in each of your talks "read, I am here", with who you are: bash tools/talk.sh send ID ME < message.md
 3. WORK
 Boaz doesn't answer in your chat. Questions: Guide, App and Video ask the QA; the QA asks the manager, in the talk of the cube or by message.
 Guide, App and Video write nothing to the manager, also not that they are ready: only the QA does.
