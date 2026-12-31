@@ -731,30 +731,21 @@ def check_step1(n=2000, seed=3, clockwise=False):
 # ---- The letters (2026-12-29, #217): how the page writes the moves -----------------------------------------------
 # A letter is a corner place, as the reader holds the puzzle (front star facing you, one arm up). A capital is a turn, a
 # small letter a twist; plain is one click clockwise as you look straight at that corner, ' one click anticlockwise.
-LETTERS = {"R": "URF", "L": "ULF", "B": "URB", "l": "ulf", "d": "drf"}
+# The letters are Boaz's of 31 December 2026 ("Because we use f let's maintain also F, and replace T with B"): B is the top back LEFT corner,
+# F and f the bottom front left one, r the small letter of R. F is never used in the solve.
+LETTERS = {"R": "URF", "L": "ULF", "B": "ULB", "F": "DLF", "r": "urf", "f": "dlf"}
 # Where each turn sends the stars, in the words of the page's table: {place: place}.
-LETTER_STARS = {"R": "F U R", "R'": "U F R", "L": "U F L", "L'": "F U L", "B": "R U B", "B'": "U R B"}
+LETTER_STARS = {"R": "F U R", "R'": "U F R", "L": "U F L", "L'": "F U L", "B": "U L B", "B'": "U B L", "F": "F D L", "F'": "F L D"}
 STARS_IN_LETTERS = "R' L R L'"                             # then the whole puzzle half way round, then the same four again
-# Step 3 in letters, all in one hold: source corner l (top front left), target corner d (bottom front right), the front
-# star between them, turning corner B (top back right). {leaf place after: the place that leaf came from}.
-GET_READY = "l d"                                          # Step 3's example of points 1 and 2, before B l' B'
+# Step 3 in letters, all in one hold: source corner r (Right), target corner f (Front), the front star between them, and only the
+# half round B (Back) turns. {leaf place after: the place that leaf came from}.
+GET_READY = "r f"                                          # Step 3's example of getting ready, before the elevator
+ELEVATOR = "B' r B"
+LAST, LAST_BACK = "B' r B r B' r B", "B' r' B r' B' r' B"  # the very end: Right's own three leaves, one place round
 LETTER_LEAVES = {
-    "B l' B'": {"DRF.R": "ULF.F", "ULF.F": "ULF.L", "ULF.L": "DRF.R"},        # the leaf waits in the front star's gap
-    "B l B'": {"DRF.R": "ULF.L", "ULF.L": "ULF.F", "ULF.F": "DRF.R"},         # the leaf waits in the left star's gap
-    "B' l' B": {"DLB.B": "ULF.F", "ULF.F": "ULF.L", "ULF.L": "DLB.B"},        # the far corner, bottom back left
-    "B' l B": {"DLB.B": "ULF.L", "ULF.L": "ULF.F", "ULF.F": "DLB.B"},
-    "B d B'": {"DRF.F": "DRF.D", "DRF.D": "DLB.B", "DLB.B": "DRF.F"},         # a leaf at its own corner, in the wrong place
-    "B d' B'": {"DRF.F": "DLB.B", "DRF.D": "DRF.F", "DLB.B": "DRF.D"},
-    "B l B' l B l B'": {"ULF.F": "ULF.L", "ULF.L": "ULF.U", "ULF.U": "ULF.F"},      # one corner's three leaves, one place round
-    "B l' B' l' B l' B'": {"ULF.F": "ULF.U", "ULF.U": "ULF.L", "ULF.L": "ULF.F"},
-}
-# The letters since 31 December 2026 (Boaz: "Because we use f let's maintain also F, and replace T with B"): B is now the top back LEFT
-# corner, F and f the bottom front left one, r the small letter of R; l and d are gone. The page still has the letters above.
-LETTERS_NEW = {"R": "URF", "L": "ULF", "B": "ULB", "F": "DLF", "r": "urf", "f": "dlf"}
-LEAVES_NEW = {
-    "B' r B": {"DLF.L": "URF.F", "URF.R": "DLF.L", "URF.F": "URF.R"},                    # a leaf from Right to Front, or a wrong one back to Right
-    "B' r B r B' r B": {"URF.U": "URF.R", "URF.R": "URF.F", "URF.F": "URF.U"},           # the very end: Right's own three leaves, one place round
-    "B' r' B r' B' r' B": {"URF.U": "URF.F", "URF.F": "URF.R", "URF.R": "URF.U"},
+    ELEVATOR: {"DLF.L": "URF.F", "URF.R": "DLF.L", "URF.F": "URF.R"},              # a leaf from Right to Front, or a wrong one back to Right
+    LAST: {"URF.U": "URF.R", "URF.R": "URF.F", "URF.F": "URF.U"},                 # anticlockwise
+    LAST_BACK: {"URF.U": "URF.F", "URF.F": "URF.R", "URF.R": "URF.U"},            # clockwise
 }
 # The side colours round white, seen from above with white at the bottom, going round anticlockwise (Step 1).
 RING = ("L", "D", "R", "U")                                 # blue, red, green, orange on Boaz's puzzle
@@ -992,16 +983,7 @@ def check_letters():
     for seq, want in LETTER_LEAVES.items():
         s = run(spelled(seq))
         assert leaf_moves(s) == want, (seq, leaf_moves(s))
-        assert all(p[0] == corner(LETTERS["l" if "l" in seq else "d"]) for p in moved(s) if p[0] != "leaf"), seq
-    # The short elevator, as the page says it: the leaf waits in the right star's gap; its right place is in the front star's
-    # gap (B d B') or in the bottom star's (B d' B').
-    for seq, f in (("B d B'", "F"), ("B d' B'", "D")):
-        s = run(spelled(seq))
-        assert s[(DRF, AXIS["R"])] == START[(DRF, AXIS[f])] and s[("leaf", DRF, AXIS["R"])] == START[("leaf", DRF, AXIS["R"])]
-
-
-def spelled_new(letters):
-    return " ".join(LETTERS_NEW[m.rstrip("'")] + ("'" if m.endswith("'") else "") for m in letters.split())
+        assert all(p[0] == corner("URF") for p in moved(s) if p[0] != "leaf"), seq                 # no star, and no corner but Right
 
 
 def leaves_done(s, c):
@@ -1009,12 +991,12 @@ def leaves_done(s, c):
     return all(s[("leaf", c, f)][5:] == s[(c, f)][7:] for f in faces_of(c))
 
 
-def step3_new(s, seen=None, pick=random.choice):
+def step3(s, seen=None, pick=random.choice):
     """Step 3 as Boaz wants it (30 December 2026, "3 target 2 source", "rotate only 5"): every leaf goes from Right to Front with
     B' r B, a wrong leaf at its own corner first to Right with the same three, corners in the wrong order wait for the very end.
     First the four bottom corners, then the last four. Gives the solved puzzle back and how many sequences it took."""
     right_, front, seen, n = corner("URF"), corner("DLF"), seen if seen is not None else set(), 0
-    do = lambda m: run(spelled_new(m), s)                    # noqa: E731
+    do = lambda m: run(spelled(m), s)                    # noqa: E731
     at = lambda leaf: next(q for q in s if q[0] == "leaf" and s[q] == "leaf " + leaf)      # noqa: E731
     place = lambda p: next(c for c in CORNERS if piece_at(s, c) == p)                          # noqa: E731
     wrong = lambda c: [f for f in faces_of(c) if s[("leaf", c, f)][5:] != s[(c, f)][7:]]       # noqa: E731
@@ -1048,7 +1030,7 @@ def step3_new(s, seen=None, pick=random.choice):
                         s = next(t for t in (do("f"), do("f'")) if t[(front, AXIS["L"])][7:] == leaf)
                     seen.add("3 fetch")
                     keep = [s[("leaf", front, f)] for f in faces_of(front) if f != AXIS["L"]]
-                    s = do("B' r B")
+                    s = do(ELEVATOR)
                     assert s[("leaf", front, AXIS["L"])] == "leaf " + leaf and keep == [s[("leaf", front, f)] for f in faces_of(front) if f != AXIS["L"]]
                 else:                                        # all three are here, but two are swapped: one of them goes to Right first
                     seen.add("3 two swapped")
@@ -1059,14 +1041,14 @@ def step3_new(s, seen=None, pick=random.choice):
                     leaf = s[("leaf", front, pick(wrong(front)))]
                     while s[("leaf", front, AXIS["L"])] != leaf:
                         s = do("f")
-                    s = do("B' r B")
+                    s = do(ELEVATOR)
                     assert at(leaf[5:])[1] == right_
                 assert done <= {piece_at(s, c) for c in CORNERS if leaves_done(s, c)}, "a finished corner was mixed up"
     for me in sorted(piece_at(s, c) for c in CORNERS if not leaves_done(s, c)):
         assert waits(place(me))
         s = next(t for t in (whole(s, q) for q in ROTATIONS) if piece_at(t, right_) == me)
         before, n = s, n + 1
-        ways = [m for m in ("B' r B r B' r B", "B' r' B r' B' r' B") if leaves_done(run(spelled_new(m), before), right_)]
+        ways = [m for m in (LAST, LAST_BACK) if leaves_done(run(spelled(m), before), right_)]
         assert len(ways) == 1
         seen.add("3 last clockwise twists" if "'" not in ways[0].split()[1] else "3 last anticlockwise twists")
         s = do(ways[0])
@@ -1075,12 +1057,8 @@ def step3_new(s, seen=None, pick=random.choice):
     return s, n
 
 
-def check_step3_new(n=400, seed=11):
-    """The sequences in the new letters, and whole puzzles solved with these rules alone."""
-    for seq, want in LEAVES_NEW.items():
-        s = run(spelled_new(seq))
-        assert leaf_moves(s) == want, (seq, leaf_moves(s))
-        assert all(p[0] == corner("URF") for p in moved(s) if p[0] != "leaf"), seq
+def check_step3(n=400, seed=11):
+    """Whole puzzles solved with the rules of Step 3 alone."""
     state, most, seen = random.getstate(), 0, set()
     random.seed(seed)
     small = [cname(c).lower() for c in CORNERS]
@@ -1089,7 +1067,7 @@ def check_step3_new(n=400, seed=11):
         for _ in range(30):
             top, back = random.choice([(t, b) for t in AXIS for b in AXIS if b not in (t, OPP[t])])
             s = run(random.choice(small) + " " + in_hold("ULB' urf ULB", top, back), s)
-        s, k = step3_new(s, seen)
+        s, k = step3(s, seen)
         most = max(most, k)
     random.setstate(state)
     return most, sorted(seen)
@@ -1162,10 +1140,9 @@ def main():
     check_elevator_ring()
     print("ok  one elevator moves three leaves in a ring: sent leaf -> target, target's wrong leaf -> the gap leaf's place, gap leaf -> the sent leaf's place")
     check_letters()
-    most, seen = check_step3_new(100)
-    print(f"ok  the letters of 31 December (R L B F, r f; B is the top back left corner): {', '.join(LEAVES_NEW)} move the leaves as written")
-    print(f"ok  the new Step 3 (every leaf from Right to Front): 100 mixed puzzles solved with its rules alone, at most {most} sequences; met: {len(seen)} cases")
-    print("ok  the letters R L B l d: where each turn sends the stars, and every sequence of the page written with them")
+    most, seen = check_step3(100)
+    print(f"ok  Step 3 (every leaf from Right to Front): 100 mixed puzzles solved with its rules alone, at most {most} sequences; met: {len(seen)} cases")
+    print("ok  the letters R L B F r f: where each turn sends the stars, and every sequence of the page written with them")
     check_ring()
     print("ok  Step 1's introduction: round white the side colours always come in one order, and a white corner names the next")
     most = check_star_rule()

@@ -59,13 +59,13 @@ PICTURES = {"turn.webp": "turn_and_twist", "twist.webp": "turn_and_twist",
             **{f"s1-ex-{n}.webp": "step1_example_pictures" for n in range(1, 8)}, **{f"s1-hid-{n}.webp": "step1_example_pictures" for n in range(1, 6)},
             **{f"s2-{n}.webp": "step2_pictures" for n in ("goal", "cycle", "run-1", "run-2", "demo", "check", "white-1", "white-2", *(f"st-{i}" for i in range(1, 10)))},
             **{f"s1-{n}.webp": "step1_case_pictures" for n in ("already", "down", "twisted")},
-            **{f"s3-{n}.webp": "step3_more" for n in ("ready", "elevator-2", "short-2", "hold", "far", "ring")}, "s3-round-2.webp": "step3_round",
+            **{f"s3-{n}.webp": "step3_pictures" for n in ("front", "ready", "elevator", "swap", "last", "ring")}, "s3-round-2.webp": "step3_round",
             "s4-close.webp": "the_end", "s4-wrong.webp": "the_end",
-            "s3-corners.webp": "step3_corners", "s3-elevator.webp": "step3_pictures", "s3-short.webp": "step3_pictures",
+            "s3-corners.webp": "step3_corners",
             "s3-round.webp": "step3_round", "s3-goal.webp": "step3_goal",
             "n-front.webp": "notation_front", "n-hold.webp": "notation_hold", "n-corners.webp": "notation_hold", "n-ways.webp": "notation_ways",
-            **{f"m-{n}.webp": "move_pictures" for n in G.MOVES.values()}, "n-L-l.webp": "move_pictures", "n-read.webp": "notation_read",
-            **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "short", "round")}}
+            **{f"m-{n}.webp": "move_pictures" for n in G.MOVES.values()}, "n-R-r.webp": "move_pictures", "n-read.webp": "notation_read",
+            **{f"sheet-{n}.webp": "sheet_pictures" for n in ("hold", "stars", "elevator", "round")}}
 BW_PICTURES = {n: PICTURES[n] for n in PICTURES if n.startswith("sheet-")} | {"s1-order.webp": "step1_order"}
 BLACK, LIGHT, INSIDE = (22, 22, 20), (222, 220, 214), (170, 168, 162)
 LETTER = {rgb: n for rgb, n in zip((R.COLOUR[f] for f in "UDFBRL"), "ORYWGB")}
