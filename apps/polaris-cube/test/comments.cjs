@@ -67,7 +67,7 @@ const TESTS = {
     await p.click('#lessonBack'); await p.waitForSelector('#tutorial:not([hidden])'); const links = await p.locator('#oneMove a').evaluateAll(l => l.map(a => new URLSearchParams(a.hash.slice(1)).get('step'))); await p.click('#oneMove a >> nth=1'); await p.waitForSelector('#guide:not([hidden])'); const one = await p.evaluate(() => ({ ids: app.steps.map(s => s.id), alone: app.steps.filter(s => s.sequence && s.id !== 'read').every(s => s.turn.length === 1 && s.arrows) })), missing = links.filter(x => !one.ids.includes(x));
     return [order && r.played === 12 && links.length > 10 && !missing.length && one.alone, `${r.ids.length} pages, ${order ? 'in order' : `not in order: ${place}`}, ${r.played} moves played; ${links.length} moves alone${missing.length ? `, missing: ${missing}` : ''}${one.alone ? '' : ', a page has more than its own move'}`, !p.errors.length];
   } },
-  218: { says: 'the arrows of the moves are better', test: async ({ page }) => {      // still to do. What can be measured: the arrow for turning the whole puzzle is still the old flat one, without an axis
+  218: { says: 'the arrows of the moves are better', test: async ({ page }) => {      // what can be measured: turning the whole puzzle has the solid axis and ring too, no flat arrow; how they look: axis_look.cjs
     const p = await page(), solid = await p.evaluate(async () => { const { arrows } = await import('./src/arrows.js'), { act } = await import('./src/way.js'), { camera } = await import('./src/render.js'), { VIEW } = await import('./src/draw.js'); return [{ turn: 'URF' }, { hold: 'UR' }].map(m => arrows(act(m), camera(VIEW.yaw, VIEW.pitch).slice(6)).some(a => a.axis)); });
     return [solid.every(Boolean), `an axis: a turn ${solid[0] ? 'yes' : 'no'}, the whole puzzle ${solid[1] ? 'yes' : 'no'}`, solid[0] && !p.errors.length];
   } },
@@ -95,6 +95,7 @@ const TESTS = {
   232: own('what a step has finished stays', 'steps_kept.mjs'),
   233: own('the list "Moves" leads back to the step', 'moves_close.cjs', '390x664'),
   234: { says: 'a shorter introduction that can be skipped', test: async ({ page }) => { const p = await page(undefined, { at: '' }); await p.click('#choose'); await p.click('#list button:nth-child(1)'); await p.waitForSelector('#skipIntro:not([hidden])'); const n = await p.evaluate(() => app.steps.filter(s => s.stage === 'intro').length); await p.click('#skipIntro'); await p.waitForFunction(() => app.steps[app.at].stage === 'start'); return [n <= 16, `${n} pages; "Skip intro" goes to the cube`, !p.errors.length]; } },
+  236: { says: 'a scrambled cube read from photos', test: async ({ page }) => { const p = await page(undefined, { at: '' }), n = await p.locator('#files').count(); return [false, n ? 'there are photos now: this test must look at them' : 'not begun, the app has no photos yet', !n && !p.errors.length]; } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('polaris-cube'));
 (async () => {

@@ -2,7 +2,7 @@
 // And for Step 1 the simple 2x2 cube as a map: which corner comes next.
 import { solved, step as move } from './cube.js';
 import { Drawing } from './draw.js';
-import { arrows } from './arrows.js';
+import { bodies, SMALL } from './arrows.js';
 import { look } from './see.js';
 import { OPEN } from './way.js';
 import { kept, quiet } from '../../shared/drawing.js';
@@ -17,12 +17,12 @@ export function chart(box, cube, words, eye, which = null) {
   const all = which ? which.map(what => NAMED.find(m => m.what === what)) : NAMED.filter(m => !m.what.endsWith("'")), two = !!which; box.classList.toggle('two', two);      // with ' only the ring goes the other way
   box.replaceChildren(...all.map(m => { const e = document.createElement('figure'), c = document.createElement('canvas'), t = document.createElement('figcaption'); t.textContent = short(m); t.dir = 'ltr'; e.append(t, c); return e; }), ...(words ? [Object.assign(document.createElement('p'), { textContent: words })] : []));
   box.querySelectorAll('canvas').forEach((c, i) => { const d = new Drawing(c, true), goes = new Set(move(cube, all[i]).moving);
-    d.stays = q => !goes.has(q); d.arrows = arrows(all[i], eye).map(pts => ({ pts, axis: pts.axis, far: pts.far })); d.show(cube); });
+    d.stays = q => !goes.has(q); d.aside = true; d.arrows = bodies(all[i], eye, SMALL); d.show(cube); });
 }
 
 /** The puzzle before a move, small, with the arrow of the move: beside the large one, which shows it afterwards. */
 export function before(canvas, { cube, move: m }, eye, stays) {
-  const d = kept(canvas) || new Drawing(canvas, true); d.simple = null; d.stays = stays || undefined; d.arrows = arrows(m, eye).map(pts => ({ pts, axis: pts.axis, far: pts.far })); d.show(cube);
+  const d = kept(canvas) || new Drawing(canvas, true); d.simple = null; d.stays = stays || undefined; d.arrows = bodies(m, eye, SMALL); d.show(cube);
   const g = d.g, n = canvas.width / 9; g.save(); g.fillStyle = quiet(); g.font = `600 ${n}px system-ui, sans-serif`; g.textAlign = 'center'; g.fillText(T('before'), canvas.width / 2, /^d/i.test(m.what) ? .8 * n : canvas.height - .12 * n);      /* the arrow of F and f is at the bottom: then the word is at the top */ g.restore();
 }
 
