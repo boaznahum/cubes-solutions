@@ -38,6 +38,13 @@ Models and effort, fewer messages, one numbered batch to Boaz: `HOW-TO-MAKE-A-GU
 
 - Cleared at 09:37. Polaris guide: whole new guide live (#222). Polaris QA waits for Boaz's /clear (queue). Times for Boaz are Israel time now; told the open sessions.
 
+## Saved for a /clear, 31 December, 10:15 Israel time (newest)
+
+- After the clear: pull main, `role.sh take manager`, `wake.sh take`, one `wake.sh wait` in the background (the manager keeps it until Boaz answers 2l in the queue).
+- Workers no longer listen on a timer (on main, 3743235a): who writes also rings (`rules/all-roles.md`, "One inbox").
+- Open: infra, Polaris (QA, Guide, App, Video), SessionsWatcher, hw. Polaris app 1.19 live.
+- Queue: `QUESTIONS.md`. Nothing half done.
+
 ## Since 30 December, 19:20 Israel time
 
 - **For the next 2x2, 3x3, skewb and bandaged QAs, when their teams open:** #223 (step lost after switching apps; how Polaris did it: `turned` saved in `src/app.js`, test `apps/polaris-cube/test/reload.cjs`), #224 (pause on leaving; all apps through `apps/shared/bar.js`, infra), #225 (fourth speed; Polaris first).
