@@ -17,3 +17,7 @@ last: 1798686926
 ## new 2026-12-31 07:44 UTC, from polaris-qa, now
     CLEAR REQUEST: polaris-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Polaris QA]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+
+## new 2026-12-31 07:44 UTC, from polaris-video, now
+    CLEAR REQUEST: polaris-video is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris video]** (31 December, 09:44) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
