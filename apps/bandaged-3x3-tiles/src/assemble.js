@@ -1,5 +1,5 @@
 // Six read faces, in any order and any way round -> one cube. The light and the colours: apps/shared/light.js; which cubes there are: real.js.
-import { colourReader } from '../../shared/light.js';
+import { colourReader, far, labOf, linear, under } from '../../shared/light.js';
 import { FACES } from './cube.js';
 import { LINES, WAY, cell, real } from './real.js';
 
@@ -8,10 +8,25 @@ const CS = Object.keys(NAMES);
 const LONG = .45;                     // a line this bright (against its squares) is no black line: one long tile. Real photos: .69 and more, or .12 and less
 // the colours of the real cube, from its photos (solved-*.jpg), as a camera gives them
 const PLAIN = { W: [208, 208, 190], B: [31, 90, 165], O: [226, 100, 35], Y: [205, 206, 40], G: [57, 168, 52], R: [190, 52, 51] };
+/** Is there no black line here? j: [square, square, how bright, its colour]. A lamp that shines on a black line makes it bright, but grey: the line in a coloured long tile has the tile's colour. */
+const GREY = .35, strong = (rgb, lamp) => { const [, a, b] = labOf(under(linear(rgb), lamp)); return Math.hypot(a, b); };
+const isLong = ([a, b, bright, p], squares, lamp) => bright > LONG && !(p && strong(p, lamp) < GREY * Math.max(strong(squares[a], lamp), strong(squares[b], lamp)) - 2);
+const M = 4, LIN = Object.fromEntries(CS.map(c => [c, linear(PLAIN[c])])), plain = l => l.map(v => 255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055));
+/** The middle one of [value, weight] */
+const middle = l => { l.sort((a, b) => a[0] - b[0]); let half = l.reduce((t, x) => t + x[1], 0) / 2; for (const [v, w] of l) if ((half -= w) <= 0) return v; return l[l.length - 1][0]; };
+/** The light of each photo and the six colours of this very cube, from all 54 squares, once it is known what each one is (is: [photo][square] -> letter). A middle under a lamp's shine spoils nothing here. {lamps, colours} */
+function learnt(faces, is) {
+  const q = faces.map(f => f.squares.map(linear)); let colours = LIN, lamps;
+  for (let n = 0; n < 3; n++) {
+    lamps = q.map((l, i) => [0, 1, 2].map(j => Math.max(.02, middle(l.map((v, k) => [v[j] / colours[is[i][k]][j], colours[is[i][k]][j]])))));
+    colours = Object.fromEntries(CS.map(c => { const l = q.flatMap((l, i) => l.filter((_, k) => is[i][k] === c).map(v => under(v, lamps[i]))); return [c, [0, 1, 2].map(j => Math.max(.005, middle(l.map(v => [v[j], 1]))))]; }));
+  }
+  return { lamps, colours };
+}
 const { centres, ownLights, shining } = colourReader({ n: 3, plain: PLAIN, middle: 3 });
 /** The photos may be bent only so little for a real cube (good photos, also with shine: 25 at most; a layer turned between them: 34 and more), and every other real cube must be so much further away: else the page says so. */
 export const BENT = 30, GAP = 15, FAR = 90;      // FAR: bent more than this, the photos can't be of one cube
-const SURELY = 1200;
+const SURELY = 1200, EVEN = 5, ODD = 20;      // EVEN: bent less than this, there is nothing to make better; ODD: a square so far from all six colours isn't explained by any, and what is more than this counts as bent
 
 /** solved: the guide's solved cube. {assemble, fits, cubes: real(solved)} */
 export function reader(solved) {
@@ -19,11 +34,17 @@ export function reader(solved) {
   /** faces: six of readFace(). {error: 'twice', photos: [[0, 3], ...]}: photos that show the same face. Else {cube, ways, odd, sure, bent, seen}:
    *  the nearest cube (no two look alike on six photos: test/all_cubes.mjs); ways: how each photo was turned; odd: the squares that looked like another colour; sure: false: far from every real cube, or another one is nearly as near; seen: for mend(). */
   function assemble(faces) {
-    const c = centres(faces), long = faces.map(f => f.joins.map(j => j[2] > LONG)), tries = [...(c.twice.length ? [] : [{ centre: c.centre }]), ...ownLights(faces, 2)]; let best = null;
-    for (const { centre, lamps } of tries) {
-      const far = shining(faces, centre, lamps), given = Object.fromEntries(centre.map((x, i) => [faceOf[x], { far: far[i], long: long[i], photo: i }])), list = cubes.search(given, GAP), [a] = list;
-      const free = far.flat().reduce((t, d) => t + d[first(d)], 0), bent = a.cost - free;
-      if (!best || bent < best.bent) best = { given, list, bent };
+    const c = centres(faces), tries = [...(c.twice.length ? [] : [{ centre: c.centre }]), ...ownLights(faces, 2)]; let best = null;
+    const look = (centre, lamps, far, more = 0, most = 45) => {
+      const long = faces.map((f, i) => f.joins.map(j => isLong(j, f.squares, lamps?.[i] || c.lamp))), given = Object.fromEntries(centre.map((x, i) => [faceOf[x], { far: far[i], long: long[i], photo: i }])), list = cubes.search(given, GAP);
+      const bent = list[0].cost + more - far.flat().reduce((t, d) => t + Math.min(most, d[first(d)]), 0); if (!best || bent < best.bent) best = { given, list, bent, centre };
+    };
+    for (const { centre, lamps } of tries) look(centre, lamps, shining(faces, centre, lamps));
+    for (let n = 0; n < 2 && best.bent > EVEN; n++) {      // again, with the colours and the lights that the nearest cube gives
+      const { centre, list: [a] } = best, was = best, { lamps, colours } = learnt(faces, centre.map((x, i) => faces[i].squares.map((_, k) => a.cube.colours[cell(faceOf[x], WAY[a.ways[faceOf[x]]][k])])));
+      if (CS.some(x => first(Object.fromEntries(CS.map(y => [y, far(labOf(colours[x]), labOf(LIN[y]))]))) !== x)) break;      // an orange that is really a red: one face twice, or not one cube
+      const now = shining(faces.map((f, i) => ({ squares: [...f.squares.map((s, k) => (k === M ? plain(colours[centre[i]].map((v, j) => v * lamps[i][j])) : s)), f.squares[M]] })), centre, lamps), mids = now.map(l => l.pop());
+      look(centre, lamps, now, mids.reduce((t, d, i) => t + d[centre[i]] - Math.min(ODD, d[first(d)]), 0), ODD); if (best === was) break;
     }
     if (c.twice.length && best.bent > BENT) return { error: 'twice', photos: c.twice.map(i => [c.own.findIndex((x, j) => j !== i && x === c.own[i]), i]) };
     return { ...found(best.given, best.list), sure: best.bent <= BENT && best.list.length === 1, bent: best.bent, seen: best.given };
