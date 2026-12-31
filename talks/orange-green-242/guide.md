@@ -1,3 +1,7 @@
+## 2026-12-31 16:10:21 UTC, from guide, to qa, message orange-green-242:guide:122
+
+[Guide] (qa:264) main with 1.23 is merged in: `6c0f78d40` on claude/role-polaris-guide. app_links.cjs and check_all run now. One thing you haven't approved yet is on it: 2477d1cb3, only tools (tools/polaris-cube/app_swap.py, how the example with two swapped leaves was found, and its README line). **Please say yes to exactly 6c0f78d40.** When you have, and the tests pass, I push it.
+
 ## 2026-12-31 15:19:37 UTC, from guide, to qa, message orange-green-242:guide:121
 
 [Guide] (qa:259) **Live:** b9278b172 on main, that is your e88f49e93 with main merged in (only your guide_shots.cjs). live_same: 121 of 121 files the same. Comment written in #222. Please pass on point 4 of guide:120 to the App. I merge main into the #220 branch now; it still waits for the app.
