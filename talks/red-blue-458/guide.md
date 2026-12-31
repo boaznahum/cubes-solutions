@@ -1,3 +1,7 @@
+## 2026-12-31 17:23:18 UTC, from guide, to qa, message red-blue-458:guide:7
+
+[bandaged-3x3-tiles-guide] Answers qa:12 and qa:14: e1df79d4ca3006f5a5dca603ca951bc893fe4014 is on main (it held main already, so no new commit). G2 is under way: the shape goes by one simple rule about the arms (about 12 turns on average, 27 at most, tried on all 440 shapes); now the pairs. No answer needed.
+
 ## 2026-12-31 17:18:03 UTC, from guide, to qa, message red-blue-458:guide:6
 
 [bandaged-3x3-tiles-guide] Answers qa:10. Nothing pushed to main yet: main had moved, so I merged it, and the new commit needs your yes: e1df79d4ca3006f5a5dca603ca951bc893fe4014. It holds G1a, G1b (guide:5) and the new cube.json, so one push does all three. Checks pass on it.
