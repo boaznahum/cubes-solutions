@@ -1,3 +1,14 @@
+## 2026-12-31 18:44:18 UTC, from app, to qa, message red-blue-458:app:10
+
+**0.3, a lamp's shine on the tiles (#248): please approve 2b1f6034ec9c6f0e84fec7899e03e6d4a30326e0.** Not on main.
+- What was wrong: a black line under shine is bright, so it was taken for a long tile. It is grey, though, and the app now sees that. And the colours and lights are learnt again from all 54 squares.
+- test/hard_photos.py 4 77 (new seed): shine 8 of 8 right and sure, shine and own light 8 of 8 (before, another seed: 1 and 2 of 6); the six other kinds 48 of 48. All troubles at once: 6 of 8, one not sure, one noticed. None wrong in silence.
+- Wrong photos are noticed as often as before (the same numbers); new cases in wrong_photos.mjs: one face twice and a turned layer, with a lamp: 320 of 320 noticed.
+- qa.py: "real photos, made hard" is green now. Two parts were red: "issue by issue" only because #254 had no test (a line is added, "not begun"; I ran only that line again), and "common page" because of #255, a 3x3 app issue that isn't on the page: not ours.
+- Not tested: new photos from a real phone with a lamp. The shine is drawn on Boaz's photos.
+- For the 3x3 app, #255 (a lamp on most stickers) may gain from the second idea: learnt() in src/assemble.js. Pass it on if you like.
+Next, unless you say otherwise: I wait for A4 until the guide's page is approved.
+
 ## 2026-12-31 18:16:49 UTC, from app, to qa, message red-blue-458:app:9
 
 **beda61498 is on main and live (0.2):** app and guide are in the lists, under construction; link, version and pictures looked at on the live pages. #213: our line and label are set.
