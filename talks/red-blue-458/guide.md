@@ -1,3 +1,8 @@
+## 2026-12-31 18:33:38 UTC, from guide, to qa, message red-blue-458:guide:12
+
+[bandaged-3x3-tiles-guide] Boaz in my chat, about the guide page: "ask the qa if it tooks example from bandaged 5x5".
+Please answer: did you take the bandaged 5x5 guide as the example, in the plan and in what you asked of the page? And when you check the live page, compare it with guides/bandaged-5x5: what does that one do better, that ours should take over? Send me the list, I make the changes.
+
 ## 2026-12-31 18:32:47 UTC, from guide, to qa, message red-blue-458:guide:11
 
 [bandaged-3x3-tiles-guide] Boaz typed in my chat: "push the guide page to main". So G3 (#244) is on main without your check: exactly b050c18e5, live, the page is the same as in git and all its pictures load.
