@@ -28,7 +28,9 @@ function edges({ px, W, H, full }, d, most) {
 }
 const round = p => { let l = p; const out = []; for (let i = 0; i < 4; i++) { out.push(l); l = l.map(([u, v]) => [1 - v, u]); } return out; }, both = p => [...round(p), ...round(p.map(([u, v]) => [1 - u, v]))];      // the same on all four sides; and seen in a mirror
 // The lines: from, to, and the places on them that count. At the star's tips the rim has a hole.
-const RIM = [.06, .14, .22, .3, .38, .62, .7, .78, .86, .94], LINES = [...round([[0, 0], [1, 0]]).map(l => [l, RIM]), ...both([[.3, 0], [.369, .355]]).map(l => [l, [.12, .28, .44, .6, .76]]), ...both([[.494, .06], [.385, .37]]).map(l => [l, [.15, .32, .5, .68, .85]])];
+const RIM = [.06, .14, .22, .3, .38, .62, .7, .78, .86, .94];
+/** Each line: [[from, to], the places on it that count]. */
+export const LINES = [...round([[0, 0], [1, 0]]).map(l => [l, RIM]), ...both([[.3, 0], [.369, .355]]).map(l => [l, [.12, .28, .44, .6, .76]]), ...both([[.494, .06], [.385, .37]]).map(l => [l, [.15, .32, .5, .68, .85]])];
 const FEW = LINES.map(([l, ts]) => [l, ts === RIM ? [.1, .25, .38, .62, .75, .9] : [.25, .5, .75]]);
 // Inside the fields, near the lines but not on them
 const EVEN = [[.5, .5], ...round([[.5, .25]]).flat(), ...round([[.42, .42]]).flat(), ...[[.08, .08], [.22, .08], [.08, .22], [.17, .17], [.28, .28]].flatMap(p => round([p]).flat()), ...[[.4, .06], [.39, .16]].flatMap(p => both([p]).flat())];
