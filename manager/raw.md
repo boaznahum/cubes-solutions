@@ -20,3 +20,7 @@ last: 1798728478
 
 ## new 2026-12-31 15:22 UTC, from bandaged-3x3-tiles-qa
     CLEARED: bandaged-3x3-tiles-qa. Take its line out of "Clear requests" in QUESTIONS.md.
+
+## new 2026-12-31 15:22 UTC, from polaris-qa
+    CLEAR REQUEST: polaris-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris QA]** (31 December, 17:22) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
