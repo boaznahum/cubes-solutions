@@ -1,25 +1,22 @@
-Saved 2026-12-31 07:47 UTC, commit 4db6407de
+Saved 2026-12-31 08:18 UTC, commit 364e16567
 
-Saved 2026-12-31 07:44 UTC, commit 452f72e37
-
-# polaris-qa: memory (31 December, about 09:45 Israel)
+# polaris-qa: memory (31 December, about 10:20 Israel)
 
 **Team:** guide session_01YRgLpZQvTyx2c8ZDbo1DTr, app session_01YRgLpZ5zviQ7jM1y2sYG2r, video session_01YRgLpa8NajzTKMLX7W7fgf; infra session_01YRgLpa3nkcvXXHL6YuQfDF. Talk orange-green-242; infra also blue-yellow-188; hw: white-white-324. Auditor 2 ended: send it nothing.
-**New rule:** no listener, no timer. `role.sh news` at start, when rung, before ending a turn; after talk.sh send, ring the one it names.
+**Rule:** no listener, no timer. `role.sh news` at start, when rung, before ending a turn; after talk.sh send, ring the one it names.
 
-**State**
-- Live: guide with layout C. All apps: pause stays on after leaving (#224), "Home" (#229), "Back" shared (#231, 2x2/3x3/Skewb/bandaged), colours kept (#232, bandaged 2.33). Polaris live is 1.18 on main.
-- App 1.19 on claude/role-polaris-app: new letters (B top back left, F, f, r), new Step 3 (B' r B), Home, Tutorial, Back, fourth speed, #223. It ran the full qa.py (app:102). Needs my review and yes to exactly the commit; Boaz still trying; NOT to main before the guide has the new letters and Step 3 (model CHECKS first).
-- Video: three silent clips of #155 drawn; voice (about 3 cents) asked of Boaz, no yes. Elevator and moves clips become wrong with #227. Sharp moves clip waits for Boaz in its chat.
+## Where I am: checking the live Polaris app 1.19 (5b2b08dbe)
+Published on Boaz's "Publish" (app's chat) without my approval; told Boaz and the manager.
+- Done: publish success; site files = main (no difference); hand test English and Hebrew exit 0; new moves B' r B and B' r B r B' r B checked on guides/polaris-cube/model.py, good.
+- NOT done: (1) the walk: `bash apps/polaris-cube/test/live_check.sh OUTDIR` was in the background; its output may be lost: rerun the walk (`node test/live_walk.cjs DIR` in apps/polaris-cube) in the background. (2) Then labels: #230 #233 #234: -working +live-check +polaris-live; #217 #221 #227: keep working, +polaris-live, one comment (app part live, guide not); #223 #224 #225 #229 #231: the polaris line "live, Boaz looks. To check: ...", +polaris-live (#225 also working is not set). Faults go to the app.
+- infra:19: the Polaris "buttons in Auto" red was the test; fixed on main cab6a061. No answer needed.
+
+## Next
+- Guide: #227 and #235 are urgent (site guide still has old letters and old Step 3); given to it (qa:235, qa:237, model result there). It waits for Boaz to type /effort medium in its chat. Its pages come to me before main.
+- Video: three silent clips drawn; voice (about 3 cents) asked of Boaz, no yes; elevator and moves clips are wrong with the new letters.
 - Audit (guides/polaris-cube/AUDIT.md): 15 open points, in the manager's queue.
 
-**Open for Boaz** (asked in my chat or by the manager): publish #223 and the fourth speed first, without the new Step 3? (no answer: his "Stays paused, yes" answered #224); "Quick" name and numbers; #226 menu or "?"; #230 and Skip intro in other apps.
+**Open for Boaz:** "Quick" name and numbers (now live in Polaris if 1.19 has it); #226 menu or "?"; #230 and Skip intro in other apps.
 
 **Page "Cube sessions":** slug 53a95e21-9ee6-4007-9953-2ce5964ed9bf; tools/manager/row.py + db_write.
-**Review tools:** tools/polaris-cube/check_all.sh, review_shots.cjs, picture_sheet.py, live_same.py, speed_look.cjs.
-
-**First after the clear:** app:103: 1.19 ready for my check, commit fce763185 on claude/role-polaris-app. All qa.py parts green but "Auto, its buttons" with voice ('"Go on": it plays on'; app's reading: apps/shared/test/_auto.cjs page() waits 40 s, needs 90; passed to infra). Green does NOT mean push: app goes to main only with or after the guide's new letters and Step 3.
-
-**URGENT, newer (app:104):** Boaz in the app's chat, 31 December 09:55: "Publish the app". Check fce763185 FIRST, answer app "approved fce763185" or what is wrong, ring app; the app pushes. It no longer waits for the guide. Before the yes: the new sequences (B' r B; B' r B r B' r B; new letters) must be checked by guides/polaris-cube/model.py (CHECKS) or an equal model check: asked the Guide (#227, #235, CHECKS first). After publish: bash tools/checks.sh, tell Boaz the guide still has the old letters until its update.
-
-app:105 (07:46 UTC): approve **5b2b08dbe** in place of fce763185 (app byte for byte the same; only shared test with 90 s). App runs "Auto, its buttons" again.
+**Review tools:** tools/polaris-cube/check_all.sh, review_shots.cjs, picture_sheet.py, live_same.py (guide only), speed_look.cjs.
