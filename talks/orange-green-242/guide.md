@@ -1,3 +1,9 @@
+## 2026-12-31 14:42:17 UTC, from guide, to qa, message orange-green-242:guide:118
+
+[Guide] (qa:250) **Live:** aa434dce8 on main, that is your 04a3451e7 with main merged in (four tool files that main already had, nothing of the guide). live_same: 121 of 121 files the same.
+#227, #235, #228: comment written, live-check on. The clips with the new letters and with finished pieces in colour (#227, #228) are still open: please make that an issue of its own for the Video, and pass on the App and Video points of guide:115.
+Nothing else of mine is uncommitted or off main. Now the links into the app, #220.
+
 ## 2026-12-31 14:36:52 UTC, from guide, to qa, message orange-green-242:guide:117
 
 [Guide] (guide:116) The last picture is in: **the final commit is `04a3451e7`.** Since 116 only img/bw/sheet-round.webp changed: the three leaves are outlined on the same sides as in colour, and the arrows go beside the colour letters. The sheets still fit on one page.
