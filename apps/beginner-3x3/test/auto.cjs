@@ -49,7 +49,7 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
   });
   // the break: 1.5 s and one more for each turn, at the reader's speed
   for (const [pace, rate, voice] of [['slow', .6, false], ['normal', 1, true], ['quick', 1.3, false], ['fast', 1.7, false], ['fast', 1.7, true]]) job(`the break, ${pace}, voice ${voice ? 'on' : 'off'}`, async ok => {
-    const p = await start({ voice, blind: true, times: { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, outline: 60, outlineNamed: 60, firstWords: 20 } }); await speed(p, pace); await on(p); await toBreak(p); const n = await at(p); await page(p, n + 1);
+    const p = await start({ voice, blind: true, times: { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, outline: 60, outlineNamed: 60, firstWords: 20 } }); await speed(p, pace); await on(p); await toBreak(p); const n = await at(p); await page(p, n + 1); await p.waitForFunction(n => { const k = window.pages.findIndex(([i]) => i === n); return k >= 0 && window.pages[k + 1]; }, n, { polling: 50, timeout: 10000 });      // on a busy machine the page may be noted a moment later
     const { ms, turns } = await p.evaluate(n => { const k = window.pages.findIndex(([i]) => i === n), from = window.pages[k][1], to = window.pages[k + 1][1], l = window.turns.filter(t => t > from && t < to); return { ms: to - l[l.length - 1], turns: l.length }; }, n), want = Math.min(6000, 1500 + 1000 * turns) / rate;
     ok(ms > want * .9 && ms < want * 1.35 + 300, `page ${n}, ${turns} turn${turns > 1 ? 's' : ''}: ${(ms / 1000).toFixed(1)} s, ${(want / 1000).toFixed(1)} s are right`); ok((await see(p)).auto, 'the speed doesn\'t end Auto');
   });
