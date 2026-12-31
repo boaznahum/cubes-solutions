@@ -95,6 +95,7 @@ const TESTS = {
   232: own('what a step has finished stays', 'steps_kept.mjs'),
   233: own('the list "Moves" leads back to the step', 'moves_close.cjs', '390x664'),
   234: { says: 'a shorter introduction that can be skipped', test: async ({ page }) => { const p = await page(undefined, { at: '' }); await p.click('#choose'); await p.click('#list button:nth-child(1)'); await p.waitForSelector('#skipIntro:not([hidden])'); const n = await p.evaluate(() => app.steps.filter(s => s.stage === 'intro').length); await p.click('#skipIntro'); await p.waitForFunction(() => app.steps[app.at].stage === 'start'); return [n <= 16, `${n} pages; "Skip intro" goes to the cube`, !p.errors.length]; } },
+  236: { says: 'a scrambled cube read from photos', test: async ({ page }) => { const p = await page(undefined, { at: '' }), n = await p.locator('#files').count(); return [false, n ? 'there are photos now: this test must look at them' : 'not begun, the app has no photos yet', !n && !p.errors.length]; } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('polaris-cube'));
 (async () => {
