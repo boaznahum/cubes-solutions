@@ -91,4 +91,6 @@ It replaces answer 4: he makes them **first**, before the work starts. 25 photos
 | 18, 19 | the same scramble, two opposite corners | the truth for `truth.json` |
 | 20 to 25 | the same scramble, six sides again under a lamp | reflections (#134) |
 
+**Done, 31 December:** all needed are in `photos/` (its README says what is what); the set with shine is replaced by the blurred one, the close-up by `solved-orange-near`.
+
 The first nine (IMG_4928 to 4936) are kept as a spare: seen from an angle, fingers in some, other things behind.

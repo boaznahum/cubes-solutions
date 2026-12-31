@@ -14,7 +14,9 @@ P = {  # upload: name, cut (as if the long side were 2000 points), None = whole
  '1371d4af':('half-turned-blue',(60,300,1500,1900)),'9f61dfeb':('half-turned-orange',(80,470,1420,1800)),
  '48dee9f3':('scrambled-corner-1',None),'3fb1f1bf':('scrambled-corner-2',None),'0eafb7fd':('scrambled-corner-3',None),'90fa8e14':('scrambled-corner-4',None),
  '2a957ebd':('scrambled-blurred-white',None),'e0fcc3ba':('scrambled-blurred-yellow',None),'190347bb':('scrambled-blurred-green',None),
- 'b30c8604':('scrambled-blurred-red',None),'130f5b93':('scrambled-blurred-blue',None),'45bb0501':('scrambled-blurred-orange',None)}
+ 'b30c8604':('scrambled-blurred-red',None),'130f5b93':('scrambled-blurred-blue',None),'45bb0501':('scrambled-blurred-orange',None),
+ '59e684ed':('scrambled-white',None),'61a2439f':('scrambled-yellow',(0,345,1500,2000)),'db60d8d3':('scrambled-red',(0,200,1500,2000)),
+ '9c10591d':('scrambled-green',(0,150,1500,2000)),'38ed479a':('scrambled-orange',None),'4c7b92a8':('scrambled-blue',None)}
 out = Path(__file__).parent / 'photos'; out.mkdir(exist_ok=True)
 for key, (name, cut) in P.items():
     im = ImageOps.exif_transpose(Image.open(next(Path(sys.argv[1]).glob(key + '*')))).convert('RGB')
