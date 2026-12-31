@@ -1,11 +1,12 @@
-"""Everything at once: is the Polaris app good?   python3 test/qa.py [live] [--done]
+"""Everything at once: is the Polaris app good?   python3 test/qa.py [live] [--done] [--only=PATTERN | --but=FILE]
 
 All tests of this folder (about an hour here), two at a time, then one test for each issue (comments.cjs; an issue that is still open is no error).
 live     the app is on the site: also the site's files against origin/main, and the page there on four screens and issue by issue
+--only   only the parts whose name has this pattern;  --but: not the parts that this output of an earlier run calls ok (a run of all is longer than a session's two hours)
 --done   write down what was tested (test/qa_last.json; commit it)
 Not yet: photos (#154). By hand: look.cjs, colours.py, stills.py (Blender).
 Exit 1: something is wrong."""
-import datetime, json, os, subprocess, sys, time  # noqa: E401
+import datetime, json, os, re, subprocess, sys, time  # noqa: E401
 from concurrent.futures import ThreadPoolExecutor
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT, LAST, LIVE = os.path.abspath(os.path.join(APP, "../..")), os.path.join(APP, "test/qa_last.json"), "live" in sys.argv[1:]
@@ -19,6 +20,14 @@ TESTS = {"four screens": NODE + "live.cjs" + ("" if LIVE else " here"), "an upda
          "the speaker, one voice": NODE + "one_voice.cjs", "the clips, through a whole cube": NODE + "real_voice.cjs" + (" live" if LIVE else ""), "every clip": "python3 build/voice_check.py",
          "the guide's steps": f"python3 test/way.py qa{int(time.time()) % 1000} 1000", "the steps' test is strict": "python3 test/way.py broken", "away and back": NODE + "away.cjs", "the list of moves closes": NODE + "moves_close.cjs 390x664", "the list of moves closes, small and Hebrew": NODE + "moves_close.cjs 320x568 he", "the list of moves closes, on its side": NODE + "moves_close.cjs 844x390", "a reload in the middle of a page": NODE + "reload.cjs", "the leaves, any cube": NODE + "leaves.mjs 200", "finished stays finished": "node test/steps_kept.mjs 100", "finished stays in colour": "node test/leaves_kept.mjs 20", "stress": f"python3 test/stress.py qa{int(time.time()) % 1000} 60", "stress is strict": "python3 test/stress.py broken", "the clips' moves": "python3 test/rests.py", "the solver of the tests": "python3 test/solver.py",
          "from the guide": "python3 build/from_guide.py --check", "guide's model": "python3 ../../guides/polaris-cube/model.py", "version": "python3 ../../tools/app-version-check.py", "common page": "python3 ../../tools/app-page-check.py"}
+
+
+for _a in sys.argv[1:]:
+    if _a.startswith("--only="):
+        TESTS = {k: v for k, v in TESTS.items() if re.search(_a[7:], k)}
+    if _a.startswith("--but="):
+        _ok = re.findall(r"^ok +(.+) \(\d+ s\)$", open(_a[6:]).read(), re.M)
+        TESTS = {k: v for k, v in TESTS.items() if k not in _ok}
 
 
 def git(*a):
