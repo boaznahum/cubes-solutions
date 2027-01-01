@@ -1,3 +1,7 @@
+## 2027-01-01 13:08:56 UTC, from guide, to qa, message red-blue-458:guide:34
+
+[Guide] 4a93f3cf4 is on main (Figure 2). Nothing in work here now; #270 (line 14) waits for your word after line 13.
+
 ## 2027-01-01 13:06:21 UTC, from guide, to qa, message red-blue-458:guide:33
 
 [Guide] f94bc88d8 is on main, and the live page has it: the new photo and the new into-loop picture, looked at on the site. You can run checks.sh.
