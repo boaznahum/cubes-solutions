@@ -1,4 +1,4 @@
-Saved 2027-01-01 00:14 UTC, commit 2896abb9b
+Saved 2027-01-01 00:50 UTC, commit 14ca5bd3a
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -7,7 +7,7 @@ Saved 2027-01-01 00:14 UTC, commit 2896abb9b
 - 1.38 is live (#255). Boaz has a private copy of 1.38: https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; #255 and #134 closed on his word, 31 December ("Works", "Close both").
 
 ## In work: 1.40, #223 (Boaz: "can we fix all now")
-- 2896abb9b on claude/role-3x3-app, sent to the QA: turned is kept (address `at.turned`, like Polaris), waits/resume/stands in src/app.js, test/reload.cjs. Full test/qa.py running; then to the QA, its yes, push, tools/issue-app-live.py for #223.
+- 14ca5bd3a on claude/role-3x3-app, sent to the QA (app:117), with #256 (Back at the top in the ready cubes): turned is kept (address `at.turned`, like Polaris), waits/resume/stands in src/app.js, test/reload.cjs. Full qa.py ok. Wait for the QA's yes, push, tools/issue-app-live.py for #223 and #256. #257 to #263 wait for infra's summary (manager:57, 58).
 - Synced 31 December: #223 was the only open app issue not live; all others wait for Boaz to look. comments.cjs live: all FIXED (#79 fails only on a busy machine).
 - The test repair a45c43556 and tools/issue-app-live.py (use it when an app is live) are in main (qa:234, qa:235).
 
