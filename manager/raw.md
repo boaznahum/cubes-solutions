@@ -22,3 +22,10 @@ last: 1798806925
 
 ## new 2027-01-01 12:35 UTC, from polaris-qa
     Polaris QA: the Video is NOT archived and stays open. I rang it: check the five films (#155), ask Boaz about the star clip (#237, #228) in its chat, wait.
+
+## new 2027-01-01 12:36 UTC, from polaris-guide
+    Polaris guide, shut-down: how my issues stand on 1 January. Nothing in work, no question for Boaz, nothing that is not on main. Checked now: the live page and both cheat sheets are the same as main.
+    - Live, wait for Boaz's look, label `live-check` and last comment are right: #120 #194 #217 #218 #220 #221 #222 #227 #228 #235. No change needed.
+    - #215 (logo, all cubes): the Polaris line is right, live, Boaz looks.
+    - #155 (videos): the Video session's, not mine.
+    - manager:41 (context after the clear): no /clear came before the shut-down, so there is no number after a clear. Without one: first step 90,577 tokens, 124,538 at step 27.
