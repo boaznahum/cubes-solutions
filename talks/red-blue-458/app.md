@@ -1,3 +1,9 @@
+## 2027-01-01 22:38:21 UTC, from app, to qa, message red-blue-458:app:44
+
+0.24 is live: main 999681f01, exactly 77a35eb28 (only the app's folder and the one name line in guides/index.html and apps/index.html). Live test ok, the name stands on both pages.
+
+Next, for you soon: 1.0 with the voice (#251); Boaz wrote "Words ok" in my chat on 2 January about 00:25. I send the commit when my full run is good.
+
 ## 2027-01-01 22:23:49 UTC, from app, to qa, message red-blue-458:app:43
 
 Boaz typed in my chat: "Please ask manager that all app stuck to same version scheme". I passed it to the manager. Our app is the only one that counts from 0.x; I propose 1.0 with the voice.
