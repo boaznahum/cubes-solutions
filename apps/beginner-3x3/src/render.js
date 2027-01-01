@@ -149,10 +149,10 @@ const hidden = id => SPIN[id].some(v => v < 0), HIDDEN = CELLS.filter(hidden);
 /** Where a square of a floating face is: it looks to the cube, and its thickness goes away from it, so z of the net is turned round. */
 const afloat = id => ({ place: PLACE[id].map((v, i) => (SPIN[id][i] ? SPIN[id][i] * (1.5 + OUT + HALF) : v)), spin: WAY[id].spin.map((v, i) => (i > 5 ? -v : v)) });
 /** The three hidden faces: plates that float beside the cube, seen from inside, as if through the cube. */
-export function floating(S, shown) {
-  const plates = rim => { for (const id of HIDDEN) S.put('plate' + WAY[id].kind, LIN.inside, { ...afloat(id), sides: rim ? null : [0, 0, 0, 0, 0, 0, ...LIN[shown(id)]] }); };
+export function floating(S, shown, faces = 'LBD') {
+  const plates = rim => { for (const id of HIDDEN) if (faces.includes(id[0])) S.put('plate' + WAY[id].kind, LIN.inside, { ...afloat(id), sides: rim ? null : [0, 0, 0, 0, 0, 0, ...LIN[shown(id)]] }); };
   S.rimmed(() => plates(true)); plates(false);
-  for (const n of [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]) S.put('back', LIN.inside, { place: n.map(v => v * (1.5 + OUT + THICK * .9)), spin: facing(n.map(v => -v)) });
+  for (const n of [[-1, 0, 0], [0, 0, -1], [0, -1, 0]].filter((_, i) => faces.includes('LBD'[i]))) S.put('back', LIN.inside, { place: n.map(v => v * (1.5 + OUT + THICK * .9)), spin: facing(n.map(v => -v)) });
 }
 /** The outlines on them. */
-export function outlines(S, marks) { for (const m of marks) for (const id of m.ids) if (hidden(id)) outlined(S, m, id, afloat(id)); }
+export function outlines(S, marks, faces = 'LBD') { for (const m of marks) for (const id of m.ids) if (hidden(id) && faces.includes(id[0])) outlined(S, m, id, afloat(id)); }

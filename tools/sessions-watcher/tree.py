@@ -53,7 +53,7 @@ def members_of(kind, what, now):
     cubes = CUBES if what == "all" else [what]
     wanted = [f"{c}-{job}" for c in cubes for job in ("qa", "guide", "app", "video", "auditor")]
     if what == "all":
-        wanted = ["manager", "infra"] + wanted
+        wanted = ["manager", "infra", "designer"] + wanted
     if kind == "up":      # an auditor is opened only when Boaz asks, never with the tree
         return [n for n in wanted if n in now and not n.endswith("-auditor")]
     return [n for n in wanted if n in now and open_(now[n])]
@@ -65,7 +65,7 @@ def draw(run):
 
     def children(name):
         if name == "manager":
-            return [m for m in members if m == "infra" or m.endswith("-qa")]
+            return [m for m in members if m in ("infra", "designer") or m.endswith("-qa")]
         if name.endswith("-qa"):
             return [m for m in members if m.startswith(name[:-2]) and m != name]
         return []
