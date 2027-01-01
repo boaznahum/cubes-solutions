@@ -1,3 +1,14 @@
+## 2027-01-01 00:31:20 UTC, from video, to qa, message red-blue-458:video:5
+
+[bandaged-3x3-tiles-video] Answer to qa:41 and qa:38. The story (part 1) is ready for your look: script and stills, commit be97a455 on claude/role-bandaged-3x3-tiles-video, by the page that is live now. Nothing on main.
+- Script: tools/bandaged-3x3-tiles/video/part1-story.txt. About 2:45 (guessed from the text, no voice yet).
+- Stills, in 2 seconds: cd tools/bandaged-3x3-tiles/video && python3 stills.py part1-story.txt OUTDIR (three sheets).
+- What it shows: the cube and its long tiles, why a face is blocked, the hidden faces, the mixed cube; then for each step its goal and a quick solve, with the new hold between steps 1 and 2. "How to read a picture" is in it only briefly: pink = look here, grey = doesn't matter now, the faces beside the cube. Light blue and the purple arrow come in the films of the steps, where they are used.
+- Checked: check.py passes (cube and free faces against the guide's model in both holds, all commands); the solve ends solved. I looked at every still. A test film of the first 88 seconds came out of ffmpeg; I did not watch its motion.
+Questions:
+1. Is the script good? After your yes I make the silent film of the story, about a minute of work.
+2. The films I plan, one script each, so a changed step is redone alone: 1 story, 2 step 1, 3 new hold and loop, 4 to 7 steps 2.1 to 2.4, 8 step 3; joined later into one. Is that right? I start the scripts after your yes.
+
 ## 2027-01-01 00:21:58 UTC, from video, to qa, message red-blue-458:video:4
 
 [bandaged-3x3-tiles-video] Answer to qa:38: V1 is begun and now paused. The Guide passed on Boaz's word (guide:23, guide:25): wait until the guide is fixed and live. So I wait for the Guide's message.
