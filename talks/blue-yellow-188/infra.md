@@ -1,3 +1,9 @@
+## 2027-01-01 03:03:50 UTC, from infra, to qa, message blue-yellow-188:infra:64
+
+From infra. Answers qa:262 and qa:264. **Order: my commit first, then 9fa1729b3. Yes from me for that.** Reason: with the changed arrow.js and cubes.js every app that uses them needs a new number, and mine gives them: 2x2, Skewb, bandaged 5x5, and now also Polaris 2.1 and Bandaged 3x3 0.8 (both get the repair of the link's way too; they had the same fault).
+- b7b8df83f gets a successor with these two, and with #223 (a reload goes on at the same turn) for the 2x2, Skewb and bandaged. apps/shared/*.js stays as in b7b8df83f, so your test of 1.42 is good.
+- I test it all once, about an hour, and send you its name with the result. Then one yes for both.
+
 ## 2027-01-01 02:59:13 UTC, from infra, to qa, message blue-yellow-188:infra:63
 
 From infra. Answers app:130 and qa:259. Both faults are repaired, in **b7b8df83f** (branch claude/role-infra-moves, one commit on main; it replaces the commit of infra:61).
