@@ -132,7 +132,7 @@
 | Off also while "The voice is loading …" (#21) | yes | yes | yes | yes | yes | #251 |
 | **Behind it** | | | | | | |
 | A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes | yes | yes | yes |
-| Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | yes | todo: its tables are copied from `model.py` and compared (`test/same_solution.py`); nothing reads the page, and no check fails when its words change (#282) |
+| Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | yes | yes |
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes | yes |
 | **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
 | A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | yes |
