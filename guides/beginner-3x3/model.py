@@ -481,6 +481,14 @@ def check_sequences():
     st = run(FRU)
     assert keep(st, layer(-1) | layer(0))
     print("ok  Step 4: F R U R' U' F' and F U R U' R' F' keep the bottom two layers")
+    # which three edges they move, and which of them turn over (#277): the pictures of step 4a show this
+    for seq, ways in ((FRU, {"UF": ("UR", True), "UR": ("UB", False), "UB": ("UF", True)}),
+                      (FUR, {"UF": ("UB", True), "UR": ("UF", True), "UB": ("UR", False)})):
+        st = run(seq)
+        assert keep(st, layer(-1) | layer(0)) and st[pos("UL")] == (pos("UL"), I)
+        for a, (b, turned) in ways.items():
+            assert st[pos(b)][0] == pos(a) and (col(st, pos(b), NORMAL["U"]) != "yellow") == turned, (seq, a)
+    print("ok  Step 4: F R U R' U' F' and F U R U' R' F' move three top edges round and turn two of them over; the left one stays")
     st = run(SWAP)
     assert keep(st, layer(-1) | layer(0))
     assert st[pos("UF")][0] == pos("UL") and st[pos("UL")][0] == pos("UF")
