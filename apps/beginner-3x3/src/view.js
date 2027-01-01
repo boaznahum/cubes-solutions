@@ -20,15 +20,17 @@ export function needed(steps) {
 const flat = ([x, y, z]) => [(x - z) * C30, (x + z) / 2 - y], FAR = 1.5 + OUT + .1, H = 1.5;
 const SHAPE = { cube: [[-H, H, -H], [H, H, -H], [H, -H, -H], [H, -H, H], [-H, -H, H], [-H, H, H]], L: [[-FAR, H, -H], [-FAR, H, H], [-FAR, -H, H], [-FAR, -H, -H]], B: [[-H, H, -FAR], [H, H, -FAR], [H, -H, -FAR], [-H, -H, -FAR]], D: [[-H, -FAR, -H], [H, -FAR, -H], [H, -FAR, H], [-H, -FAR, H]] };
 for (const k in SHAPE) SHAPE[k] = SHAPE[k].map(flat);
-const within = (q, [x, y]) => { const s = q.map((a, m) => { const b = q[(m + 1) % q.length]; return (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) > 0; }); return s.every(v => v === s[0]); };
-const EDGE = .15;      // the room round it, for the rim, an outline and the axis of a turn
-/** The largest cube with these faces in w x h that leaves the buttons free (boxes [left, top, right, bottom]): { s: one cubie, ox, oy: the middle of the cube }. */
+const EDGE = .15, WORD = [[1.28, 5.6], [2.55, 5.85]];      // EDGE: the room round it, for the rim, an outline and the axis of a turn; WORD: the box of "bottom", right of that face (draw.js)
+const boxed = ([[l, t], [r, b]]) => [[l, t], [r, t], [r, b], [l, b]], SLIDE = [.5, .25, .75, 0, 1];
+/** Two shapes without a dent lie on each other, if no side of one of them parts them. */
+const meet = (a, b) => ![a, b].some(q => q.some((p, i) => { const n = q[(i + 1) % q.length], u = [n[1] - p[1], p[0] - n[0]], on = l => l.map(([x, y]) => x * u[0] + y * u[1]), [A, B] = [on(a), on(b)]; return Math.max(...A) <= Math.min(...B) || Math.max(...B) <= Math.min(...A); }));
+/** The largest cube with these faces in w x h that leaves the buttons free (boxes [left, top, right, bottom]): { s: one cubie, ox, oy: the middle of the cube }. In the middle if it can be, else it slides to a side. */
 export function place(w, h, faces, free = []) {
-  const shapes = ['cube', ...faces].map(k => SHAPE[k]), all = shapes.flat(), [x0, x1, y0, y1] = [[0, Math.min], [0, Math.max], [1, Math.min], [1, Math.max]].map(([i, f], k) => f(...all.map(p => p[i])) + (k % 2 ? EDGE : -EDGE));
-  const spots = free.flatMap(([l, t, r, b]) => Array.from({ length: 9 }, (_, i) => i / 8).flatMap(f => [[l + (r - l) * f, t], [l, t + (b - t) * f], [r, t + (b - t) * f]]));
-  for (let s = Math.min(w / (x1 - x0), h / (y1 - y0)); s > 4; s *= .985) for (const up of [.5, .25, 0]) {
-    const ox = (w - (x1 + x0) * s) / 2, oy = (h - (y1 - y0) * s) * up - y0 * s, k = 1 + .12 / 3;
-    if (!spots.some(([x, y]) => shapes.some(q => within(q.map(p => p.map(v => v * k)), [(x - ox) / s, (y - oy) / s])))) return { s, ox, oy };
+  const shapes = ['cube', ...faces].map(k => SHAPE[k]); if (faces.includes('D')) shapes.push(boxed(WORD));
+  const all = shapes.flat(), xs = all.map(p => p[0]), ys = all.map(p => p[1]), x0 = Math.min(...xs) - EDGE, x1 = Math.max(...xs) + EDGE, y0 = Math.min(...ys) - EDGE, y1 = Math.max(...ys) + EDGE, boxes = free.map(([l, t, r, b]) => boxed([[l, t], [r, b]]));
+  for (let s = Math.min(w / (x1 - x0), h / (y1 - y0)); s > 4; s *= .985) for (const up of [.5, .25, 0]) for (const side of SLIDE) {
+    const ox = (w - (x1 - x0) * s) * side - x0 * s, oy = (h - (y1 - y0) * s) * up - y0 * s, room = boxes.map(b => b.map(([x, y], i) => [(x - ox) / s + (i % 3 ? EDGE : -EDGE), (y - oy) / s + (i > 1 ? EDGE : -EDGE)]));
+    if (!room.some(b => shapes.some(q => meet(q, b)))) return { s, ox, oy };
   }
   return { s: 4, ox: w / 2, oy: h / 2 };
 }

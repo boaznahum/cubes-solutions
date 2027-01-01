@@ -16,6 +16,7 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
 | `../shared/auto.js` | shared by all apps: the group in the corner under the cube: "Auto", the play mode (#211), and the speed, also for the voice (#212); their words and looks, the break between pages, the phone's screen stays on. The design is [../PLAY-MODE.md](../PLAY-MODE.md) |
 | `src/render.js`, `src/draw.js` | the real GAN cube (WebGL): coloured plastic, no black border; its hidden faces and outlines |
+| `src/view.js` | which hidden faces a page of the guiding draws (only those where an outline is; they change only where a new piece or case begins, `BEGINS`), and the largest cube that leaves "Auto" and "Moves" free (#258, #268) |
 | `src/voice.js`, `src/app.js` | the voice, the page |
 | `src/pace.js` | **all times of the guiding** (Boaz, issue 95): change a number there and it is changed for every reader |
 | `src/version.js` | **the version**, x.y, shown at the top (Boaz, issue 98). Every push that changes the app needs a higher one: `python3 tools/app-version-check.py` |
@@ -95,6 +96,7 @@ NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole pa
 NODE_PATH=$(npm root -g) node test/voice_play.cjs OUTDIR          # the recorded clips really play (OUTDIR: from build/preview.py)
 NODE_PATH=$(npm root -g) node test/last.cjs [OUTDIR]              # My cubes, names, a reload: no cube is lost, also where the browser keeps nothing
 NODE_PATH=$(npm root -g) node test/reload.cjs                    # a reload in the middle of a page: the same turn, the same cube (#223)
+node test/view.mjs [N]                                              # the hidden faces change only with a new piece, every outline is seen, the cube is under no button (#258, #268)
 node test/moves.mjs [N]                                             # the list "Moves" has every letter of the method, each arrow goes its way (#257, #260)
 NODE_PATH=$(npm root -g) node test/sideways.cjs [OUTDIR]          # a phone on its side, and Back on every page (#263, #231)
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]            # after a new version is pushed: a browser with the old files still starts, with the cube
@@ -128,6 +130,7 @@ NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is
 NODE_PATH=$(npm root -g) node ../../tools/beginner-3x3/app_test/flash_look.cjs DIR OUTDIR   # the outline flashes until its sentence ends, and only the one that is named (DIR: from build/preview.py); a minute
 NODE_PATH=$(npm root -g) node test/picture_lost.cjs               # the phone takes the drawn picture away (page in the background): the cube is still there, the same, also in the middle of a turn (issue 100)
 NODE_PATH=$(npm root -g) node test/pace_look.cjs OUTDIR           # pictures of it on six screens
+NODE_PATH=$(npm root -g) node test/view_look.cjs OUTDIR [live]     # pictures of each step with its hidden faces, on three phones
 NODE_PATH=$(npm root -g) node test/screens_look.cjs OUTDIR [live]  # pictures of the first screen and the guiding, 390 px English and 320 px Hebrew
 NODE_PATH=$(npm root -g) node test/cube_look.cjs OUT.png [WIDTH]  # the cube alone: grey pieces, layers on their way, outlines, small, on white and in the dark
 NODE_PATH=$(npm root -g) node test/cube_zoom.cjs OUT.png          # a corner of it many times bigger: specks and cracks

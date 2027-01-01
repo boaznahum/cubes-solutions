@@ -89,7 +89,7 @@ export class Drawing extends Moving {
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     if (this.small || from) return;
     const named = { left: 'L', back: 'B', bottom: 'D' };                // the words beside the faces that are drawn; "front" and "right" only where all stand round the cube
-    this.names([['left', [-1.5 - OUT, 1.86, -.36]], ['back', [-.36, 1.86, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]].filter(([t]) => (named[t] ? faces.includes(named[t]) : faces === 'LBD')).map(([t, p]) => [T(t), p]), .37 * this.s);
+    this.names([['left', [-1.5 - OUT, 1.86, -.36]], ['back', [-.36, 1.86, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]].filter(([t]) => (named[t] ? faces.includes(named[t]) : faces === 'LBD')).map(([t, p]) => [T(t), p]), Math.min(.37 * this.s, 15 * (window.devicePixelRatio || 1)));
   }
 
   /** Arrows that say what the algorithm will do (the kinds in arrows.js) grow on the cube; they stay until this.arrows is emptied. */
