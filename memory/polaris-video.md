@@ -1,7 +1,9 @@
-Saved 2027-01-01 00:11 UTC, commit 6ccf3c065
+Saved 2027-01-01 00:13 UTC, commit 6ccf3c065
 
-**START HERE. Boaz to the QA, 1 January 2027 (qa:277): "Ask video to recreate the video according to new guide and app ok to use Google for voices".** A talk is not his yes, so I asked in this chat on 1 January; look first if he answered: (1) the star clip drawn again (about 14 minutes of his card) and the Google voice of the elevator (about 1 cent)? (2) does "the video" also mean the videos of the guide: the story, Steps 1 to 3, all joined, English and Hebrew voice (HOW-TO section 6)? There is no whole Polaris video yet, only the four clips. My plan is message video:70 or the last one in the talk with the QA. He wants the Drive link of every finished clip here, and the QA its place in Drive.
-Part B, after his yes: the texts first, as small files, from the live guide page read anew; name the app 2.0 (reads the cube from six photos) with its link; the time on the card when the texts are done; then ask for it.
+**START HERE. Boaz typed here on 1 January 2027: "Yes do all"** to: finish the two clips (about 14 minutes of his card, 1 cent of voice) and start on the texts of the whole video: the story, Steps 1 to 3, all joined, Google voices English and Hebrew, the app 2.0 that reads the cube from six photos (HOW-TO section 6; plan: video:70 in the talk with the QA). Before the drawing of the whole video: the texts to Boaz, tell him the time on his card, ask. Every finished clip: its Drive link here, its place in Drive to the QA.
+1. Star clip: ordered from hw on 1 January (the order is the newest message of video-polaris). When it comes: check, voice, upload, link.
+2. Elevator voice: being made on 1 January; look in Drive Temp for "Elevator, Right to Front, with voice.mp4".
+3. Then the texts, from the live guide page read anew, as small files in tools/polaris-cube/video/.
 
 **All is on main, nothing half done.**
 
