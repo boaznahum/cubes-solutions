@@ -1,10 +1,10 @@
-Saved 2027-01-01 12:13 UTC, commit f65ab3377
+Saved 2027-01-01 12:16 UTC, commit 7479516b0
 
 **State, 2027-01-01, about 14:20 Israel time.** Live: 1.48 (click #274, icons #275, Back in the ready cubes #256). 'Play with the cube' (Q-6de8): Boaz: "After" the app is finished.
 
 ## In work: 1.49, the yellow cross 4a (Boaz: "Yes, build it like the picture", Q-5e90)
-Built: guide.js ways(), arrows.js `go`, app.js after() + #after, view.js: 4a shows only the back face; pictures with tools/beginner-3x3/cross_arrows_look.cjs. Commit f65ab3377 on my branch, with QA. qa.py runs in the background -> scratchpad qa149.txt.
-Then: QA's yes -> push that commit to main -> look live -> tell Boaz with the links (c07 4a.1 L, c07 4a.2 line, c04 4a.1 dot; he asked "Give me link to the step") -> text for the issue (number comes from the manager; then its line in ELSEWHERE of comments.cjs). The guide page: the guide session.
+Built: guide.js ways(), arrows.js `go`, app.js after() + #after, view.js: 4a shows only the back face; pictures with tools/beginner-3x3/cross_arrows_look.cjs. Commit 7479516b0 on my branch, with QA (with the sign for "turns over", Q-7c31: "Yes, add the sign"; issue #277). qa.py runs in the background -> scratchpad qa149.txt.
+Then: QA's yes -> push that commit to main -> look live -> tell Boaz with the links (c07 4a.1 L, c07 4a.2 line, c04 4a.1 dot; he asked "Give me link to the step") -> text for #277 to the manager's queue. The guide page: the guide session.
 
 ## Waits for Boaz
 His look at the live issues; the click on a real iPhone, also on silent. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
