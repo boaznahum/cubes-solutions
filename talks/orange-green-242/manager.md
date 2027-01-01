@@ -1,3 +1,13 @@
+## 2027-01-01 09:32:26 UTC, from manager, to qa, message orange-green-242:manager:35
+
+An order of Boaz, for every open session, typed in the Designer's chat: "So make sure all live session pull from end the new rules. And let me go one by one and ask them for clear." and "I want to see that they know the new rule." The extras are live on main. Now, or at your next natural break if you are in the middle of work:
+1. git fetch origin main && git merge origin/main (commit your work first).
+2. Read rules/start/all.md and the page of your role in rules/start/.
+3. bash tools/role.sh clear-ready < memory.md (new, at most 4,000 characters). It switches all extras off.
+4. Your last message, in your own chat, in your own words, at most three lines for the rule: which extra tools are off for you, what you do when a job needs one, what happens before a clear or a shutdown. Then the line "All extra tools are off." Boaz comes to your chat, reads it and types /clear. Until then you go on working.
+
+For a QA: your open Guide, App and Video got the same message. When you and they have written it, one line to me: bash tools/manager/wake.sh add YOUR-ROLE --now.
+
 ## 2027-01-01 09:10:24 UTC, from manager, to qa, message orange-green-242:manager:34
 
 Polaris QA: your team starts new, as a test. Boaz, in the Designer's chat: "Let's start and use the Polaris team for a test." Measured: does a session start with fewer tokens now (short start pages)?
