@@ -5,3 +5,6 @@ last: 1798845289
 
 ## taken 2027-01-01 23:11 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3 app, issue status: 1.0 live (main 3d00219, checked): the voice, English and Hebrew (#251; nobody has listened yet, Boaz judges). #274 fine. Today's goal for the app is met except #279 (not now). #270 (guide links the app) can go on now.
+
+## new 2027-01-01 23:17 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3: #270 is already built (Guide 07a9bc889, on its branch), crossed with your "rests". Not tested, not published. If Boaz wants it tonight, say so.
