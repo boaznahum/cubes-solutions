@@ -27,43 +27,32 @@
     <figcaption>The solved cube (photo, background removed).</figcaption>
   </figure>
 
-  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <nav class="toc-box" id="contents" data-short aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
     <li><a href="#cheat-sheet">Cheat sheet</a>
     </li>
     <li><a href="#puzzle">The puzzle</a>
-    <ol><li><a href="#puzzle-hold">How to hold it</a></li>
-    </ol></li>
+    </li>
     <li><a href="#parts">The parts and their names</a>
-    <ol><li><a href="#parts-corner">The corners</a></li>
-    <li><a href="#parts-home">Where does a corner go?</a></li>
-    <li><a href="#parts-centres">The four centres that turn</a></li>
-    <li><a href="#parts-others">The red and yellow centre, and the single corner</a></li>
-    </ol></li>
+    </li>
     <li><a href="#turns">The turns</a>
-    <ol><li><a href="#turns-free">When a face can turn</a></li>
-    <li><a href="#turns-letters">The letters</a></li>
-    <li><a href="#turns-U">U: the top</a></li>
-    <li><a href="#turns-F">F: the front</a></li>
-    <li><a href="#turns-R">R: the right</a></li>
-    <li><a href="#turns-B">B: the back</a></li>
-    <li><a href="#turns-L">L: the left</a></li>
-    </ol></li>
+    </li>
     <li><a href="#story">The story: three steps</a>
     </li>
+    <li><a href="#read">How to read a picture</a>
+    </li>
     <li><a href="#shape">Step 1: the shape</a>
-    <ol><li><a href="#ready">Ready: how do you know?</a></li>
-    <li><a href="#shape-rule">What to do</a></li>
+    <ol><li><a href="#part-white">Step 1.1: White</a></li>
+    <li><a href="#part-blue">Step 1.2: Blue</a></li>
+    <li><a href="#part-orange">Step 1.3: Orange</a></li>
+    <li><a href="#part-last">Step 1.4: The last moves</a></li>
     </ol></li>
     <li><a href="#pairs">The new hold and the loop: instructions for steps 2 and 3</a>
-    <ol><li><a href="#new-hold">Turn the whole cube: orange on top</a></li>
-    <li><a href="#places">Where a corner lies</a></li>
-    <li><a href="#the-loop">The loop</a></li>
+    <ol><li><a href="#the-loop">The loop</a></li>
     </ol></li>
     <li><a href="#bottom">Step 2: the bottom layer</a>
-    <ol><li><a href="#bottom-plan">What to do</a></li>
-    <li><a href="#part-1">Step 2.1: the yellow-green-red corner</a></li>
+    <ol><li><a href="#part-1">Step 2.1: the yellow-green-red corner</a></li>
     <li><a href="#part-2">Step 2.2: the white-blue-red corner</a></li>
     <li><a href="#part-3">Step 2.3: the yellow-blue-red corner</a></li>
     <li><a href="#part-4">Step 2.4: the white-green-red corner</a></li>
@@ -71,19 +60,9 @@
     <li><a href="#top">Step 3: the top layer</a>
     </li>
     <li><a href="#turn-by-turn">Every sequence, turn by turn</a>
-    <ol><li><a href="#t-loop">The loop: F R U F R' F2 U'</a></li>
-    <li><a href="#t-back">Home at the back: U2 L U' F' L' U' F</a></li>
-    <li><a href="#t-front">Home in front: U F R U F' U2 R'</a></li>
-    <li><a href="#t-top">The top circle: R U R' F2 L F L' U' F</a></li>
-    <li><a href="#t-swap">Home on the left: U L F2 R' F L' F2 R F' U'</a></li>
-    </ol></li>
+    </li>
     <li><a href="#advanced">The advanced way</a>
-    <ol><li><a href="#advanced-1">1. The yellow-green-red corner</a></li>
-    <li><a href="#advanced-2">2. The yellow-blue-red corner</a></li>
-    <li><a href="#advanced-3">3. The white-green-red corner</a></li>
-    <li><a href="#advanced-4">4. The white-blue-red corner</a></li>
-    <li><a href="#advanced-5">5. The yellow-green-orange corner</a></li>
-    </ol></li>
+    </li>
     <li><a href="#sources">Sources and assumptions</a>
     </li>
   </ol>
@@ -294,6 +273,23 @@
     <li>for step 3: one circle, done once or twice.</li>
   </ul>
   <p>A whole solve takes about 80 turns. The <a href="#advanced">advanced way</a> replaces steps 2 and 3 and needs about 40 turns instead of 73, but it has 19 sequences.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="read">How to read a picture</h2>
+  <p>An example, from step 2:</p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/now-1-1-wide.svg?v=1232f"><img src="img/now-1-1.svg?v=1232f" style="max-width:384px" alt="Orange on top, before F R U F R&#39; F2 U&#39;: the yellow-green-red corner goes from bottom back right to top back right"></picture>
+    <figcaption>The corner is bottom back right. The moves take it to top back right.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <ul>
+    <li><strong>Pink outline:</strong> the part to look at now. Find it on your cube.</li>
+    <li><strong>Light blue outline:</strong> where it goes.</li>
+    <li><strong>Purple arrow:</strong> the way it goes. In a picture of one turn: which way to turn.</li>
+    <li><strong>Grey:</strong> doesn't matter now. Your cube can have any colour there.</li>
+    <li><strong>The faces beside the cube:</strong> left, back and bottom, which you can't see from the front. You see them as if you look through the cube.</li>
+    <li><strong>Blue arrow between two cubes:</strong> do the moves beside it. Then your cube looks like the next one.</li>
+  </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="shape">Step 1: the shape</h2>
