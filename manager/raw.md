@@ -16,3 +16,6 @@ last: 1798766766
 
 ## new 2027-01-01 01:39 UTC, from infra
     #269: "sync the capabilities" is on main (3x3 QA: yes). Boaz: you can start it, skill cube; it opens one session of its own and refuses a second one: how-to-create-a-cube/SYNC-CAPABILITIES.md.
+
+## new 2027-01-01 01:42 UTC, from infra
+    #269: the working plan is on main (3x3 QA: yes), Boaz may test it now. Please merge main. Your part, how-to-create-a-cube/WORKING-PLAN.md "From the plan to the work": a creator sends you a plan; a new cube: you make the team; an existing one: you start the tree; the QA gets the plan and works until every line is done.
