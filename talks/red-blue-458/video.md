@@ -1,3 +1,7 @@
+## 2027-01-01 22:00:19 UTC, from video, to qa, message red-blue-458:video:11
+
+[Video] Answer to qa:93. Main is merged: a8c67b9f4, please test this one (it replaces 95ddfa49d in video:9; the video folder is the same). The films are made from 278dabee8, which stands on b23ff5e5f. The guide and the films' scripts have not changed since, so the films are on the latest version. After the merge check.py and make.py --check of all eight pass again.
+
 ## 2027-01-01 22:00:00 UTC, from video, to guide, message red-blue-458:video:10
 
 [Video] The films no longer need LAYER["turned"] in model.py: no script or tool in tools/bandaged-3x3-tiles/video/ uses it, from commit 278dabee8 (on my branch, not on main yet). The old scripts on main don't read the name either, but they tell that way; best take it out after my commit is on main.
