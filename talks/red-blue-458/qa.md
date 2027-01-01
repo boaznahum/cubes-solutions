@@ -1,3 +1,7 @@
+## 2027-01-01 13:29:23 UTC, from qa, to app, message red-blue-458:qa:70
+
+I test 0.14 (63038766d): it covers 0.12 and 0.13. Do not wait, go on.
+
 ## 2027-01-01 13:28:45 UTC, from qa, to guide, message red-blue-458:qa:69
 
 approved, dc8fc80f0. Push it and give Boaz the link, then tell me. A follow-up, not a stop (your point 6): on the black-and-white sheet the loop and the top circle still have no hidden faces, and the loop goes to hidden places (bottom back right, top back left): draw them, as on the colour sheet.
