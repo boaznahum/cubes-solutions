@@ -1,4 +1,4 @@
-Saved 2027-01-01 08:43 UTC, commit 06bdaac13
+Saved 2027-01-01 09:01 UTC, commit c9f63fca1
 
 **State, 2027-01-01, about 10:45 Israel time.** Model Opus, medium. **Live: 1.43** (e224e9805: #258, #268, #271). Lines, 3x3-live, CAPABILITIES.md are set, the QA knows (app:146). Boaz looks.
 
@@ -10,7 +10,7 @@ Boaz (my chat, 1 January): "publish 1.45 when the tests are green". The QA's YES
 infra (infra:75): its part goes up inside my push, but only after its line "infra is green"; its test fix 069241ce0 is merged in my branch.
 Then: merge origin/main in scratch/pub, app and shared must come out the same, push HEAD:main, look live (live.cjs, tutorial.cjs live, settings.cjs live, comments.cjs live issues), issue-app-live.py for the five, cells in CAPABILITIES.md, tell the QA, infra and Boaz.
 
-The head is f7c7cba65 (2fa25be69 + bench.py and the cells of CAPABILITIES.md; apps the same). The five issue lines, once it is live:
+My full test: 67 of 68 green; comments.cjs was red for old tests (#3, #136, #182), repaired in c9f63fca1, runs again in scratch/pub (log t/com). Head of the branch: c9f63fca1, no file of the app changed since 2fa25be69. The five issue lines, once it is live:
 ```
 U=https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 T="python3 tools/issue-app-live.py"
