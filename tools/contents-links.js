@@ -1,4 +1,4 @@
-// Check the "↑ Contents" rule in HOW-TO-MAKE-A-GUIDE.md: on a phone (390 x 844), a reader is never more than
+// Check the "↑ Contents" rule in how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md: on a phone (390 x 844), a reader is never more than
 // 2 screens from a link back to the contents. Measures every guide page from the contents box
 // to its first "↑ Contents" link, between links, and from the last link to the end.
 // A gap that holds only one item taller than that (one picture, one list) is allowed; a sentence that ends in a colon belongs to the
