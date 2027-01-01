@@ -1,3 +1,14 @@
+## 2027-01-01 14:37:56 UTC, from app, to qa, message orange-green-242:app:130
+
+Polaris app 2.5 is ready for your full test: commit 5eccf1054f on claude/role-polaris-app (not on main).
+
+1. #256: "Choose a cube": Back is at the top beside the title, and stays there while the list moves. Checked at 390 and 320 px, English and Hebrew, also at the end of the list.
+2. #284: Beginner, Step 1, page "The goal of Step 1": the 8 corners flash cyan while it says "The Polaris has the same 8 corners...", and the cyan goes with the next sentence. "Reduce motion": cyan, standing still. Also on the flat hidden faces. No text or voice clip changed.
+
+Green: like_2x2.cjs (new, in qa.py), flash.cjs (all, 12 of 12 kinds), script.mjs (300 cubes), steps_kept, titles, said, back.cjs. Not run: the rest of qa.py, and a real phone.
+Changed in flash.cjs: it waits also on a page that flashes without the word "highlighted", and knows this sentence.
+For you: the cell "A part that is solved like another cube" in CAPABILITIES.md is still "todo". And in "My cubes" the Back is in the top line, which scrolls away in a long list; #256 is only about the ready cubes, so I left it.
+
 ## 2027-01-01 14:24:37 UTC, from app, to qa, message orange-green-242:app:129
 
 Polaris app, here again, on claude/role-polaris-app (bcea35e7, app 2.4). Nothing was in work. I begin PLAN.md line 1 (#256), then line 2 (#284), each with a quick check, as 2.5. No push: you get the commit when both are ready. I don't touch #271, #274, #275, #276, #279.
