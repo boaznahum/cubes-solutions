@@ -1,8 +1,11 @@
 // (room: 1.16: a turning layer stays inside the picture.) One short clip for each sound: the cube of the 3x3 app turns, always the same moves, and the sound is laid on each turn. Needs ffmpeg.
-//   node clips.cjs OUTPUT-FOLDER        -> A-speed-cube.mp4 ...; about half a minute
+//   node clips.cjs OUTPUT-FOLDER        -> A-speed-cube.mp4 ...; about half a minute for four
+//   node clips.cjs OUTPUT-FOLDER D1,D2   -> only these
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), { execFileSync, spawn } = require('child_process'), { turnSound, CLICK_AT } = require('./sound.js');
 const ROOT = path.resolve(__dirname, '../../..'), FPS = 30, RATE = 44100, W = 720, H = 900, TOP = 90, SIDE = 720;
-const CLIPS = [['A', 'speed', 'Speed cube'], ['B', 'classic', 'Old cube'], ['C', 'magnet', 'Magnetic cube'], ['D', 'soft', 'Soft tick']];
+const CLIPS = [['A', 'speed', 'Speed cube'], ['B', 'classic', 'Old cube'], ['C', 'magnet', 'Magnetic cube'], ['D', 'soft', 'Soft tick'],
+  ['D1', 'soft1', 'Rounder'], ['D2', 'soft2', 'Higher'], ['D3', 'soft3', 'Shorter'], ['D4', 'soft4', 'Longer'],
+  ['D5', 'soft5', 'Double tick'], ['D6', 'soft6', 'With a soft slide'], ['D7', 'soft7', 'Muffled'], ['D8', 'soft8', 'Brighter']].filter(c => !process.argv[3] || process.argv[3].split(",").includes(c[0]));
 // the moves: four single turns at Normal, then eight at Fast, with the times of the app (apps/shared/pace.js: 850, 260; fast 1.7)
 const turns = []; let t = 700; const four = ['R', 'U', "R'", "U'"];
 four.forEach(m => { turns.push({ m, at: t, ms: 850, loud: 1 }); t += 850 + 700; }); t += 500;
@@ -34,7 +37,7 @@ four.forEach(m => { turns.push({ m, at: t, ms: 850, loud: 1 }); t += 850 + 700; 
   await Promise.all(CLIPS.map(async ([l, kind, name]) => {
     const d = new Float32Array(Math.ceil(END / 1000 * RATE)); turns.forEach((x, i) => turnSound(kind, x.ms, i % 5 + 1, RATE).forEach((v, j) => { d[Math.round(x.at / 1000 * RATE) + j] += v * x.loud; }));
     const raw = path.join(tmp, kind + '.raw'); fs.writeFileSync(raw, Buffer.from(d.map(v => Math.max(-1, Math.min(1, v))).buffer));
-    const file = path.join(out, `${l}-${name.toLowerCase().replace(' ', '-')}.mp4`);
+    const file = path.join(out, `${l}-${name.toLowerCase().replaceAll(' ', '-')}.mp4`);
     await run(['-f', 'concat', '-i', path.join(tmp, 'list.txt'), '-i', path.join(tmp, `title-${l}.png`), '-f', 'f32le', '-ar', RATE, '-ac', 1, '-i', raw, '-filter_complex', `[0]fps=${FPS},pad=${W}:${H}:(ow-iw)/2:${TOP}:white[a];[a][1]overlay=0:0,format=yuv420p[v]`, '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-crf', 20, '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-t', END / 1000, file].map(String));
     // heard where it is seen? The loudest place in the finished file, near each click
     const back = new Float32Array(new Uint8Array(execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-f', 'f32le', '-ac', '1', '-ar', String(RATE), '-'], { maxBuffer: 1e8 })).buffer);

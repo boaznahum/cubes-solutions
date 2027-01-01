@@ -7,6 +7,15 @@ const KINDS = {
   speed: { slide: .05, band: 2600, grain: .25, hits: [[0, 1], [7, .45], [17, .22]], tones: [[880, .55, 15], [1720, .6, 11], [2950, .45, 8], [4300, .25, 5]], snap: .6, start: .12 },
   classic: { slide: .15, band: 1500, grain: .85, hits: [[0, 1], [11, .6], [26, .35], [39, .15]], tones: [[410, .8, 26], [760, .7, 20], [1380, .5, 14], [2300, .3, 8]], snap: .5, start: .3 },
   magnet: { slide: .02, band: 3400, grain: .1, hits: [[0, 1], [13, .75]], tones: [[1500, .4, 7], [3100, .7, 7], [5200, .45, 4]], snap: .8, start: .38 },
+  // the second round: variants of the soft tick (Boaz, 2027-01-01: "Give me more variants", "of the soft click sound, the D")
+  soft1: { slide: 0, band: 0, grain: 0, hits: [[0, 1]], tones: [[780, .9, 12], [1350, .35, 7]], snap: .15, start: 0 },
+  soft2: { slide: 0, band: 0, grain: 0, hits: [[0, 1]], tones: [[2000, .7, 7], [3300, .4, 4]], snap: .25, start: 0 },
+  soft3: { slide: 0, band: 0, grain: 0, hits: [[0, 1]], tones: [[1300, .6, 3.5], [2300, .4, 2.5]], snap: .35, start: 0 },
+  soft4: { slide: 0, band: 0, grain: 0, hits: [[0, 1]], tones: [[1150, .8, 24], [2050, .25, 12]], snap: .15, start: 0 },
+  soft5: { slide: 0, band: 0, grain: 0, hits: [[0, 1], [32, .5]], tones: [[1250, .8, 8], [2100, .4, 5]], snap: .25, start: 0 },
+  soft6: { slide: .07, band: 1900, grain: .1, hits: [[0, 1]], tones: [[1250, .8, 9], [2100, .4, 6]], snap: .25, start: 0 },
+  soft7: { slide: 0, band: 0, grain: 0, hits: [[0, 1]], tones: [[430, .9, 11], [820, .5, 7]], snap: .06, start: 0 },
+  soft8: { slide: 0, band: 0, grain: 0, hits: [[0, 1]], tones: [[1250, .5, 8], [2700, .5, 6], [4400, .3, 4]], snap: .7, start: 0 },
 };
 function turnSound(kind, ms, seed = 1, rate = 44100) {
   const k = KINDS[kind], n = Math.ceil((ms * CLICK_AT + 190) / 1000 * rate), out = new Float32Array(n);

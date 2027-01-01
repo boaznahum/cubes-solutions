@@ -15,9 +15,22 @@ For all apps. The sounds he can choose from, each in a clip of 13 seconds with t
 | C | Magnetic cube | it lets go with a tick and snaps shut | `magnet` |
 | D | Soft tick | one short, round tick | `soft` |
 
-All four are calculated: no recording, no licence, nothing to load. A recording of a real cube of his can take their place later. A library was not used: what was found is sold, or its licence could not be checked.
+**The second round** (Boaz, 2027-01-01: "this is very good. Give me more variants", "Of the soft click sound, the D"): eight variants of D.
 
-**What he chose:** nothing yet.
+| | Name | How it is meant to sound | `kind` |
+| --- | --- | --- | --- |
+| D1 | Rounder | lower and rounder | `soft1` |
+| D2 | Higher | lighter, like a small tap | `soft2` |
+| D3 | Shorter | very dry | `soft3` |
+| D4 | Longer | rings a little | `soft4` |
+| D5 | Double tick | a tick and a soft second one | `soft5` |
+| D6 | With a soft slide | the layer is heard moving, then the tick | `soft6` |
+| D7 | Muffled | dark, as through cloth; a small phone speaker may hardly play it | `soft7` |
+| D8 | Brighter | more snap, like hard plastic | `soft8` |
+
+All are calculated: no recording, no licence, nothing to load. A recording of a real cube of his can take their place later. A library was not used: what was found is sold, or its licence could not be checked.
+
+**What he chose:** the direction, D, the soft tick. Which variant: not yet.
 
 ## The design
 
