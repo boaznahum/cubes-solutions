@@ -1,6 +1,6 @@
 // The first screen's photos (#236): camera or gallery -> the six photos, each with its number and a trash icon -> the four dots where the app doesn't find the side -> one Polaris, or several. What it does with them is said in a line at the bottom of the screen.
 // album({screen, T, found}): found(cubes, unsures, number of the first photo) gives the way on, a function: "Is this your cube?", or the question which one it is.
-import { trash } from '../../shared/cubes.js';
+import { added, called, tiles, toNamed } from '../../shared/photos.js';
 import { assemble } from './assemble.js';
 import { LINES } from './find.js';
 import { findFace, onto, readFace } from './photos.js';
@@ -14,28 +14,13 @@ export function album({ screen, T, found }) {
     const c = document.createElement('canvas'), k = Math.min(1, 900 / Math.min(im.width, im.height)); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
     const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, c.width, c.height);
     const p = { small: c, img: { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height } }; await pause(20);
-    Object.assign(p, findFace(p.img)); p.n = 1; while (photos.some(o => o.n === p.n)) p.n++;      // a photo keeps its number when another one goes
-    photos = [...photos, p].sort((a, b) => a.n - b.n);
+    photos = added(photos, Object.assign(p, findFace(p.img)));
   }
-  function thumbs() {
-    $('thumbs').replaceChildren(...photos.map(p => {
-      const tile = document.createElement('div'), foot = document.createElement('div'), n = document.createElement('b'), b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span');
-      c.width = 240; c.height = Math.round(240 * p.img.h / p.img.w); net(c, p); const state = !p.sure ? 'Tap: show the corners' : p.again || 'Found'; s.textContent = T(state);
-      tile.className = p.sure && !p.again ? '' : 'bad'; b.type = 'button'; b.setAttribute('aria-label', T(`Photo ${p.n}: ${state}`)); b.append(c, s); b.onclick = () => corners(p);
-      n.textContent = p.n; foot.append(n, trash(T(`Remove photo ${p.n}`), () => away(p))); tile.append(b, foot); return tile;
-    }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
-    $('begin').classList.toggle('six', !!photos.length || !!coming);
-  }
-  /** The photos that the text speaks of are brought on the screen, above the text at its bottom. */
-  function toRed() {
-    const red = [...$('thumbs').querySelectorAll('.bad')].map(e => e.getBoundingClientRect()); if (!red.length) return;
-    const top = red[0].top - 8, hidden = red[red.length - 1].bottom + 8 - (innerHeight - $('reading').offsetHeight); scrollBy(0, top < 0 ? top : Math.max(0, Math.min(top, hidden)));
-  }
-  const listed = l => (l.length === 1 ? `${l[0]}` : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`), called = l => `photo${l.length > 1 ? 's' : ''} ${listed(l.map(p => p.n))}`, Called = l => 'P' + called(l).slice(1);
+  function thumbs() { tiles($('thumbs'), photos, coming, { T, net, open: corners, away, state: p => (!p.sure ? ['Tap: show the corners'] : p.again ? [p.again] : ['Found', true]) }); $('begin').classList.toggle('six', !!photos.length || !!coming); }
   function away(p) { photos = photos.filter(o => o !== p); if (coming) thumbs(); else look(); }
   /** While the app works on the photos: how far it is, and at the end a sand clock (#62, #66). */
   function busy(text, part = 0, sand = false) { const e = $('reading'); told = text; e.textContent = T(text); e.classList.toggle('busy', !!text); e.classList.toggle('sand', sand); e.style.setProperty('--part', `${Math.round(part * 100)}%`); }
-  const tell = t => { told = t; $('reading').textContent = T(t); toRed(); }, forth = f => { onward = f; $('onward').hidden = !f; };      // "Go on": forward again from the photos to where they led, at once, while nothing was changed (#70)
+  const tell = t => { told = t; $('reading').textContent = T(t); toNamed($('thumbs'), $('reading')); }, forth = f => { onward = f; $('onward').hidden = !f; };      // "Go on": forward again from the photos to where they led, at once, while nothing was changed (#70)
   $('onward').onclick = () => onward();
   for (const id of ['files', 'shot']) if ('oncancel' in $(id)) {      // the phone may need some seconds before it gives the photos to the page
     let before = ''; $(id).addEventListener('click', () => { before = told; busy('Waiting for your photos…'); }); $(id).addEventListener('cancel', () => { busy(''); tell(before); });
@@ -59,10 +44,10 @@ export function album({ screen, T, found }) {
     busy('Analyzing your cube…', 1, true); const since = performance.now(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // on the screen before the work begins, and long enough to read
     const r = assemble(photos.map(p => readFace(p.img, p.q))), on = r.error ? null : found(r.cubes, r.unsures, photos[0].n); await pause(Math.max(0, 600 - (performance.now() - since)));
     if (run !== look.run) return; busy(''); if ($('begin').hidden) return;
-    if (r.error === 'twice') { const l = r.photos.map(i => photos[i]); l.forEach(p => { p.again = 'The same side?'; }); thumbs(); return tell(`${Called(l)} show the same side. Remove one of them, and add the side that is missing.`); }
+    if (r.error === 'twice') { const l = r.photos.map(i => photos[i]); l.forEach(p => { p.again = 'The same side?'; }); thumbs(); return tell(`${called(l, true)} show the same side. Remove one of them, and add the side that is missing.`); }
     if (!on) {
       photos.forEach((p, i) => { p.again = r.photos?.includes(i) ? 'Take it again' : ''; }); thumbs(); const l = photos.filter(p => p.again);
-      return tell(`The six photos don't fit together.${l.length ? ` ${Called(l)} ${l.length > 1 ? 'fit least: remove them and take them again' : 'fits least: remove it and take it again'}.` : ''} Look that no lamp or window shines on the side, and that nothing was turned between the photos.`);
+      return tell(`The six photos don't fit together.${l.length ? ` ${called(l, true)} ${l.length > 1 ? 'fit least: remove them and take them again' : 'fits least: remove it and take it again'}.` : ''} Look that no lamp or window shines on the side, and that nothing was turned between the photos.`);
     }
     tell(''); forth(on); on();
   }

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { SAY, names } from '../src/guide.js';
 import { ORDER, back } from '../src/colours.js';
+import { TELL } from '../src/lesson.js';
 import { readPage } from '../src/page.js';
 import { spoken } from '../src/voice.js';
 import { he as inHebrew, spoken as hebrew } from '../src/he.js';
@@ -16,7 +17,7 @@ export function sentences(cases) {
   const FOR = { facing: ['white', 'yellow'].flatMap(u => SIDES.map(f => [u, f])), some: [1, 2, 3].flatMap(n => ['white edge', 'white corner', 'middle edge'].map(w => [n, w])), now: [...EDGES, ...CORNERS, ...MIDDLE], side: SIDES, noTurn: SIDES, move: [...new Set([...cases.flatMap(c => c.moves).filter(m => m[0] !== 'y'), ...'UD'].flatMap(m => ('UD'.includes(m) ? [m, m + "'", m + '2'] : [m])))] };
   const flat = v => (typeof v === 'string' ? [v] : Object.values(v).flatMap(flat));
   const of = base => Object.entries(SAY).flatMap(([k, v]) => (k === 'now' ? FOR.now.filter(p => base === 'W' || !EDGES.includes(p)).map(p => v(p, names(p, base))) : typeof v === 'function' ? FOR[k].map(x => (Array.isArray(x) ? v(...x) : v(x))) : flat(v)));
-  return [...new Set([...ORDER].flatMap(base => of(base).filter(t => base === 'W' || !WHITE_ONLY.has(t) && !/white edges? (is|are)/.test(t)).map(t => back(t, base))))];
+  return [...new Set([...[...ORDER].flatMap(base => of(base).filter(t => base === 'W' || !WHITE_ONLY.has(t) && !/white edges? (is|are)/.test(t)).map(t => back(t, base))), ...Object.values(TELL)])];
 }
 if (process.argv[1] && process.argv[1].endsWith('voice_list.mjs')) {
   const here = new URL('..', import.meta.url), { cases } = readPage(fs.readFileSync(new URL('../../guides/beginner-3x3/index.html', here), 'utf8')), all = sentences(cases);

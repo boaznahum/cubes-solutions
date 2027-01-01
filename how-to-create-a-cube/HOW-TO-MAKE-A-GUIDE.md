@@ -220,6 +220,7 @@ node tools/contents-links.js
 node tools/cheat-sheet-fit.js
 node apps/bandaged-5x5-step2/test/page.mjs      # after a change of the bandaged 5x5's or the beginner 3x3's page: its app reads both
 python3 tools/app-version-check.py              # an app that changed has a higher version number (git fetch origin main first)
+python3 tools/start-size-check.py              # the start pages, the skills and the notes of the manager stay short
 node tools/app-versions-test.cjs                # after a change of a list of apps or of the box "open the app": it shows the app's version
 ```
 

@@ -29,7 +29,8 @@ const allSteps = async () => {
         if (was || away) { cyan[1]++; if (same(at(), away ? ride(home, away) : home)) cyan[0]++; }
       }
       for (const a of s.acts) { if (typeof a === 'string') say.push(a); else { if (a.say) say.push(a.say); if (a.arrows) arrows = a.arrows.length; if (a.move) { moves.push({ move: a.move, arrows }); arrows = 0; } } }
-      out.push({ way, base, last: base === 'W' ? 'Y' : table(base).back.Y, stage: s.stage, title: s.title, sequence: (s.sequence || []).join(' '), at: s.at, say, moves, cyan, whole: s.acts.filter(a => /^[xyz]/.test(a.move || '')).map(a => { const p = a.arrows && drawn(a.arrows)[0].pts; return [a.move, p && p[0], p && p[p.length - 1]]; }), up: s.after.colours.U22, down: s.after.colours.D22, before: s.before.map(m => [m.at, m.colour]), after: s.marks.map(m => [m.at, m.colour]) });
+      out.push({ way, base, last: base === 'W' ? 'Y' : table(base).back.Y, stage: s.stage, title: s.title, sequence: (s.sequence || []).join(' '), at: s.at, say, moves, cyan, whole: s.acts.filter(a => /^[xyz]/.test(a.move || '')).map(a => { const r = a.arrows && drawn(a.arrows).find(x => x.axis); if (!r) return [a.move, 0, '']; const x = a.move[0] === 'x', by = p => (x ? Math.atan2(p[1], p[2]) : Math.atan2(p[2], p[0])), d = r.pts.map(by).map((v, i, l) => (i ? ((v - l[i - 1]) * 180 / Math.PI + 540) % 360 - 180 : 0)); return [a.move, Math.round(d.reduce((s, v) => s + v, 0)), 'xyz'[r.axis.findIndex(v => v)]]; })      // how far the ring goes round its axis, in degrees: more than 0 is right to front (y), front to top (x)
+       , up: s.after.colours.U22, down: s.after.colours.D22, before: s.before.map(m => [m.at, m.colour]), after: s.marks.map(m => [m.at, m.colour]) });
     }
   }
   return out;
@@ -53,7 +54,7 @@ async function shown(p, photos) {
 /** The page's address without the cube. */
 const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
 // Issues whose test is a file of its own; all of these are in qa.py
-const ELSEWHERE = { 265: 'test/script.mjs, test/arrows.cjs', 257: 'test/moves.mjs, ../shared/test/moves_page.cjs', 260: 'test/moves.mjs', 231: 'test/sideways.cjs, ../shared/test/_back.cjs', 263: 'test/sideways.cjs', 224: '../shared/test/bar.cjs', 226: '../shared/test/help.cjs', 232: '../shared/test/_kept.mjs', 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube", 211: 'test/auto.cjs', 212: 'test/auto.cjs' };
+const ELSEWHERE = { 262: '51 here', 261: 'test/photo_page.cjs', 268: 'test/view.mjs', 272: 'test/settings.cjs', 266: 'test/signs.mjs, test/settings.cjs', 267: 'test/tutorial.cjs', 230: 'test/lesson.mjs, test/tutorial.cjs', 259: 'test/script.mjs', 258: 'test/view.mjs', 265: 'test/script.mjs, test/arrows.cjs', 257: 'test/moves.mjs, ../shared/test/moves_page.cjs', 260: 'test/moves.mjs', 231: 'test/sideways.cjs, ../shared/test/_back.cjs', 263: 'test/sideways.cjs', 224: '../shared/test/bar.cjs', 226: '../shared/test/help.cjs', 232: '../shared/test/_kept.mjs', 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube", 211: 'test/auto.cjs', 212: 'test/auto.cjs' };
 const TESTS = {
   1: { says: 'say the role of a layer first, then its colour', test: async ({ steps }) => {      // "the first layer, the white one", "the last layer, the yellow one": in both ways, for every start colour, and it is true
     const wrong = [], all = await steps(), missing = [];
@@ -79,13 +80,13 @@ const TESTS = {
   } },
   3: { says: 'highlight the pieces that change places', test: async ({ steps }) => {      // the pieces that change places have their outline from the first turn to the last
     const count = { places: [0, 0], swap: [0, 0] }, turns = {};      // and an arrow shows what the turn is for: not any face that moves, but the one that must come to the front (Boaz, 2026-12-25: y' went from the front to the right)
-    for (const s of await steps()) for (const [m, from, to] of s.whole) { const t = turns[m] = turns[m] || [0, 0], front = to && Math.abs(to[0]) < .4 && to[2] > 1.4, right = { y: () => front && from[0] > .7, "y'": () => front && from[0] < -.7, y2: () => front, x2: () => to && to[1] > 1.4 }[m]; t[1]++; if (right && right()) t[0]++; }
+    for (const s of await steps()) for (const [m, round, axis] of s.whole) { const t = turns[m] = turns[m] || [0, 0]; t[1]++; if (axis === m[0] && (m.endsWith("'") ? -round : round) > 180) t[0]++; }
     for (const s of await steps()) {
       const kind = s.stage === 'places' && s.sequence === CYCLE ? 'places' : s.stage === 'sides' && s.sequence === SWAP ? 'swap' : null; if (!kind || !s.moves.length) continue;
       const need = kind === 'places' ? 3 : 2, len = kind === 'places' ? 3 : 2, good = l => { const o = l.filter(m => m[1] === 'orange' && m[0].length === len); return new Set(o.map(m => m[0])).size === need && l.every(m => m[1] === 'cyan' || o.includes(m)); };
       count[kind][1]++; if (good(s.after) && (!s.at || good(s.before))) count[kind][0]++;
     }
-    return [count.places[1] > 0 && count.swap[1] > 0 && Object.keys(turns).length > 1 && [...Object.values(count), ...Object.values(turns)].every(([a, b]) => a === b), `all moving pieces have their outline: step 5 in ${count.places.join(' of ')} screens, the swap in ${count.swap.join(' of ')}; the arrow of a whole-cube turn goes to the front (x2: to the top) from the side that comes there: ${Object.entries(turns).map(([m, v]) => `${m} ${v.join(' of ')}`).join(', ')}`];
+    return [count.places[1] > 0 && count.swap[1] > 0 && Object.keys(turns).length > 1 && [...Object.values(count), ...Object.values(turns)].every(([a, b]) => a === b), `all moving pieces have their outline: step 5 in ${count.places.join(' of ')} screens, the swap in ${count.swap.join(' of ')}; a turn of the whole cube has its axis, and the ring goes round it the way the cube turns: ${Object.entries(turns).map(([m, v]) => `${m} ${v.join(' of ')}`).join(', ')}`];
   } },
   4: { says: 'switch the language while solving', test: async ({ page }) => {      // in the middle of a step: Hebrew and back, the same cube at the same step
     const p = await page(); await ready(p, 5); for (let k = 0; k < 4; k++) await next(p);      // a new phone at the normal address: a hidden button is not live
@@ -226,13 +227,13 @@ const TESTS = {
     const p = await page(), bad = [], at = () => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at), items = () => p.evaluate(() => [...document.querySelectorAll('#menu a, #menu button')].map(e => e.innerText.trim()).filter(Boolean)), version = await p.evaluate(async () => (await import(new URL('src/version.js', location.href.split(/[?#]/)[0]).href)).VERSION);
     if (await p.locator('.crumb a:visible').filter({ hasText: 'guide' }).count()) bad.push('the old link to the guide is still there');
     await p.click('#menuBtn'); const box = await p.locator('#menuBtn').boundingBox(), three = (await items()).filter(w => w !== 'All apps'); if (box.x > 90 || box.y > 40) bad.push('not at the top left');      // the logo is before it (#214)
-    if (['The guide', 'Release notes', 'About'].some((w, i) => three[i] !== w)) bad.push(`it has ${three.join(', ')}`);
+    if (['The guide', 'Settings', 'Release notes', 'About'].some((w, i) => three[i] !== w)) bad.push(`it has ${three.join(', ')}`);
     await p.getByRole('button', { name: 'Release notes' }).click(); const lines = await p.evaluate(async () => (await import(new URL('src/notes.js', location.href.split(/[?#]/)[0]).href)).NOTES), text = await p.locator('#menu').innerText();
     if (!text.includes(`Current version: ${version}`) || lines[0][0] !== version) bad.push(`the release notes don't begin with ${version}`); if (lines.some(l => !text.includes(l[1]) || l.slice(1).some(w => w.length > 45))) bad.push('a version is missing, or its line is long'); await p.click('#menuBtn');
     await ready(p, 1); await p.click('#sound'); await next(p); await p.waitForTimeout(700); await p.click('#menuBtn'); await p.waitForTimeout(500); const look = () => p.locator('#guide').screenshot(), a = [await at(), await look()]; await p.waitForTimeout(6000); if (a[0] !== await at() || !a[1].equals(await look())) bad.push('the guiding goes on behind it');
     await p.route('**/guides/beginner-3x3/**', r => r.fulfill({ status: 204, body: '' })); await p.locator('#menu a').first().click(); await p.waitForTimeout(1000); if (await p.locator('#menu').count()) bad.push('still open after the guide');      // 204: the page stays, as when Safari kept it for Back
     if (await p.getAttribute('#pause', 'aria-label') === 'Go on') await p.click('#pause'); const from = await at(); for (let i = 0; i < 25 && await at() < from + 2; i++) await p.waitForTimeout(1000); if (await at() < from + 2) bad.push('after the guide and Back it stops at the end of the page');
-    return [!bad.length, bad.length ? bad.join('; ') : `the three parts, ${lines.length} versions in short lines, and the guiding waits and goes on`];
+    return [!bad.length, bad.length ? bad.join('; ') : `the guide, settings (#272), release notes and about, ${lines.length} versions in short lines, and the guiding waits and goes on`];
   } },
   128: { says: 'the version number without a line of its own', test: async ({ page }) => {      // beside text that is there already: on the iPhone and a 320 px phone, both languages, on five screens; without the number every other thing stands at the same place
     const bad = []; let seen = 0;
@@ -560,12 +561,13 @@ const TESTS = {
         const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms)), kept = () => JSON.parse(localStorage['beginner-3x3']), at = () => kept().at, part = kept().parts[0], c = new Cube(part.colours), steps = script(held(c, startOf(c, 'beginner')), simple(cases), 'beginner');
         const look = c => JSON.stringify(Object.entries(c.colours).sort()), show = Drawing.prototype.show, shown = []; let turning = false, far = 0, page = 0;      // far: how much of a quarter turn is seen, so that a slow computer changes nothing
         Drawing.prototype.show = function (cube, marks, turn) { turning = !!turn; far = turn ? Math.abs(turn.angle) / (Math.PI / 2) : 0; shown.push({ page: at(), cube: look(cube), turning }); return show.call(this, cube, marks, turn); };
+        const film = Drawing.prototype.film; Drawing.prototype.film = function (old, was, cube, marks) { turning = false; shown.push({ page: at(), cube: look(cube), turning }); return film.call(this, old, was, cube, marks); };      // a page that begins with the smooth zoom (#271) draws its cube in this way
         const bad = []; let taps = 0, many = 0; $('again').click(); for (let k = 0; k < skips; k++) $('skip').click(); const upTo = Math.min(at() + 24, steps.length - 1);
         for (const t0 = performance.now(); performance.now() - t0 < 60000 && at() < upTo;) {
           page = at(); const s = steps[page]; if (voice && $('next').disabled) { $('pause').click(); await sleep(30); }
           if (!s.turn.length) { $('next').click(); await sleep(60); continue; }
           $('next').click(); for (let k = 0; k < 400 && after && !(turning && far >= after) && at() === page; k++) await sleep(5); if (!after) await sleep(60); if (at() !== page || after && !turning) continue;
-          if (voice) { $('pause').click(); await sleep(30); if (at() !== page) continue; } shown.length = 0; $('next').click(); taps++; if (s.turn.length > 1) many++; const now = at(), first = shown[0];
+          if (voice) { $('pause').click(); await sleep(30); if (at() !== page) continue; } shown.length = 0; $('next').click(); taps++; if (s.turn.length > 1) many++; const now = at(); for (let k = 0; k < 20 && !shown.length; k++) await null; const first = shown[0];      // before the browser draws anything
           if (now !== page + 1) { bad.push(`page ${page}: after the second tap it is page ${now}`); continue; } if (!first || first.turning || first.cube !== look(steps[now].cube)) bad.push(`page ${now}: not the right cube at once`);
           await sleep(150); if (shown.some(x => x.page === now && !x.turning && x.cube !== look(steps[now].cube) && x.cube !== look(steps[now].after))) bad.push(`page ${now}: another cube is drawn after it`); if (at() !== now && steps[now].turn.length) bad.push(`page ${now}: it goes on by itself`);
         }
@@ -573,6 +575,21 @@ const TESTS = {
       }, [voice, after, skips]); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.taps} pages, ${r.many} of them with more turns than one`;
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `the next page at once, with its cube: ${told.join('; ')}`];
+  } },
+  271: { says: 'a smooth zoom when the hidden faces appear or disappear', test: async ({ page }) => {      // through a whole cube, voice off: when the hidden faces of a page are others, the picture starts at the size and place that was there, ends at the new one, and has sizes in between
+    const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); await p.click('#sound');
+    const r = await p.evaluate(async () => {
+      const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), $ = id => document.getElementById(id), D = Drawing.prototype, { show, film } = D, bad = [], spot = d => [d.s, d.ox, d.oy], near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < .5);
+      let last = null, faces = null, zooms = 0, grew = 0, pictures = 0;
+      D.show = function (...a) { const out = show.apply(this, a); if (this.el.id !== 'cube') return out; if (faces !== null && faces !== this.faces) bad.push(`from "${faces}" to "${this.faces}" in one jump`); faces = this.faces; last = spot(this); return out; };
+      D.film = function (...a) {
+        const from = last, draw = film.apply(this, a); if (!draw) return draw; let first = true; zooms++; faces = this.faces;
+        return f => { if (first && from) { first = false; draw(0); if (!near(spot(this), from)) bad.push('it does not start where the cube was'); draw(1); const end = spot(this), seat = this.seat, k = devicePixelRatio || 1; if (!near(end, [seat.s, seat.ox, seat.oy].map(v => v * k))) bad.push('it does not end at the new place'); draw(.5); if (Math.abs(end[0] - from[0]) > 1) { grew++; if (Math.abs(this.s - (from[0] + end[0]) / 2) > Math.abs(end[0] - from[0]) / 3) bad.push('no size in between'); } } pictures++; draw(f); last = spot(this); };
+      };
+      for (const t0 = performance.now(); performance.now() - t0 < 30000 && zooms < 8;) { if (!$('next').disabled) $('next').click(); await new Promise(r => setTimeout(r, 350)); }
+      return { bad, zooms, grew, pictures };
+    });
+    return [!r.bad.length && r.zooms > 3 && r.grew > 0 && r.pictures > r.zooms * 2 && !p.errors.length, r.bad.slice(0, 3).join('; ') || `${r.zooms} times other hidden faces, ${r.grew} of them with another size, ${r.pictures} pictures on the way; no jump ${p.errors.join(' ')}`];
   } },
   188: { says: 'enter the cube by hand, colour by colour, without photos', test: async ({ page }) => {      // a whole scrambled cube, side by side, as the turns say; the guiding begins with this cube. All the rest: hand.mjs, hand.cjs
     const p = await page(); if (!await p.locator('#byHand').count()) return [false, 'there is no button "By hand" on the first page']; await p.click('#byHand');

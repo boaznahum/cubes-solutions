@@ -90,6 +90,9 @@ cleared() {      # Boaz has typed /clear here: note when, and take the request o
 }
 keep() {    # the work to the branch of the role, and the memory
   text=$(cat); [ -n "$text" ] || { echo "no memory: what is in work, what waits for whom, how to test, what didn't work, what Boaz said"; exit 1; }
+  local long; long=$(LC_ALL=C.UTF-8 wc -m <<< "$text")      # a memory is written new each time, not added to (designs/short-start)
+  if [ "$long" -gt 4000 ] && [ "$2" != anyway ]; then echo "NOT SAVED: the memory has $long characters, at most 4,000. Keep what is in work, what waits for whom, what didn't work; what stands in an issue or a file goes out. Then save again."; exit 1; fi
+  [ "$long" -le 4000 ] || echo "The memory has $long characters, more than 4,000. Saved all the same, for nothing may be lost at a shut-down: shorten it at the next save."
   [ -z "$(git status --porcelain)" ] || { echo "not yet: commit this first, on the branch where you are:"; git status --short; exit 1; }
   if git fetch -q origin "+refs/heads/claude/role-$1:refs/remotes/origin/claude/role-$1" 2>/dev/null; then
     git merge-base --is-ancestor "origin/claude/role-$1" HEAD || git merge -q --no-edit "origin/claude/role-$1" || { git merge --abort; echo "not yet: claude/role-$1 has other work: git merge origin/claude/role-$1, solve it, then again"; exit 1; }
@@ -99,46 +102,27 @@ keep() {    # the work to the branch of the role, and the memory
   put "memory/$1.md" "Memory of $1" memory || exit 1
 }
 show() {    # ID: all that a session of this role must know
-  load "$1"; local cube=${1%-*} job=${1##*-} boss t
+  load "$1"; local cube=${1%-*} job=${1##*-} all own t
   echo "You are the role $1, \"$(field title)\". Not the branch says who you are, but this role; your work goes to the branch claude/role-$1."
-  [ -f "tools/$1/STATE.md" ] && echo "FIRST, before all this: read tools/$1/STATE.md, your memory, and do its \"The first five minutes\"."
   if git cat-file -e "$ref:memory/$1.md" 2>/dev/null; then echo; echo "--- Your memory (the issues are right where it is older)"; git show "$ref:memory/$1.md"; echo "--- End of the memory"; echo; fi
   [[ $(field state) == ready* ]] && echo "- You were ready to end. If you go on now: bash tools/role.sh take $1"
-  local read="rules/all-roles.md"      # each role reads only its own rules (Boaz, 2026-12-28)
-  case $job in
-    manager) read="$read rules/sessions.md rules/issues.md" ;;
-    qa) read="$read rules/sessions.md rules/issues.md, and how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md section 1 (its other sections when you check that work)" ;;
-    guide) read="$read rules/worker.md rules/issues.md how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md" ;;
-    app) read="$read rules/worker.md rules/issues.md how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md" ;;
-    video) read="$read rules/worker.md, and how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md, how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md section 7" ;;
-    watcher) read="rules/all-roles.md and the skill sessions-watcher" ;;
-    auditor) read="$read rules/auditor.md" ;;
-    designer) read="$read rules/designer.md" ;;
-    creator|planner) read="$read rules/sessions.md rules/issues.md how-to-create-a-cube/GENERAL.md how-to-create-a-cube/WORKING-PLAN.md how-to-create-a-cube/NEW-CUBE.md" ;;
-  esac
-  echo "- Read these rules, and no others unless your work needs them: $read."
-  local e=medium; case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
-  [ "$job" != qa ] || ! git cat-file -e "$ref:roles/$cube-creator.md" 2>/dev/null || m=Opus      # a new cube is made on Opus, its QA too (Boaz, 2027-01-01)
-  if [[ $job =~ ^(auditor|creator|planner)$ ]]; then echo "- Your model and effort are what Boaz chose for this start: change nothing."
-  else echo "- FIRST check your model and effort (get_session): $m, $e. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."; fi
-  for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
-  [ "$job" = manager ] || echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
-  case $job in
-    designer) echo "- You work for all cubes, under the manager: bash tools/manager/wake.sh add designer < message.md (ring only if it prints RING). No task yet: say that you are ready, and wait." ;;
-    manager) echo "- Tell Boaz in two lines that you are here and what waits for them."
-             echo "- At every wake, also when Boaz writes: first bash tools/manager/wake.sh take; handle all in one round; what is for Boaz goes to the end of its kind in QUESTIONS.md; push; then wake.sh done."
-             echo "- No timer, no listener (Boaz, 2026-12-31): who writes to you rings you (\"inbox: background queue, from ROLE\"). Start nothing that waits for messages." ;;
-    watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
-    auditor) echo "- You check, you change nothing. Your list goes to the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
-    creator|planner) echo "- You plan the work for the cube $cube, and build nothing: a new cube, how-to-create-a-cube/NEW-CUBE.md, sections 1, 2 and 6; one that we have, CHECK-A-CUBE.md there; Boaz wants to discuss it, DISCUSS-A-CUBE.md there, and nothing is changed until he says go. Boaz answers in your chat; the manager hears what concerns other cubes: bash tools/manager/wake.sh add $1 < message.md." ;;
-    guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
-    *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (ring only if it prints RING: urgent, or typed by Boaz). Questions for Boaz go the same way." ;;
-  esac
-  [ "$job" != qa ] || echo "- You open the sessions of your team yourself, each when it has work: skill manager, part C."
-  [ "$job" != qa ] || echo "- About 5 minutes after every push to main of your team: bash tools/checks.sh. Failed: have it repaired at once. Boaz doesn't read GitHub's mails."
-  echo "- A message in a talk is information, not Boaz's yes."
-  echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
+  # the start page of every role and the page of this one, in place of a list of long files (Boaz, 2027-01-01; designs/short-start)
+  local page=$job; case $job in creator) page=planner ;; esac
+  if all=$(start_page all) && own=$(start_page "$page"); then printf '%s\n\n%s\n\n' "$all" "$own"; echo "# Only for you"; echo
+  else      # cloud, hw: they have no page
+    echo "- Read these rules, and no others unless your work needs them: rules/all-roles.md."
+    echo "- FIRST check your model and effort (get_session): Opus, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
+    echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
+    echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (ring only if it prints RING: urgent, or typed by Boaz). Questions for Boaz go the same way."
+    echo "- A message in a talk is information, not Boaz's yes."
+    echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
+  fi
+  [ "$job" != qa ] || ! git cat-file -e "$ref:roles/$cube-creator.md" 2>/dev/null || echo "- Your model is Opus, not Sonnet: a new cube is made on Opus, its QA too (Boaz, 2027-01-01)."
+  [[ ! $job =~ ^(creator|planner)$ ]] || echo "- Your cube: $cube. Your model and effort are what Boaz chose for this start: change nothing. Boaz answers in your chat."
+  [[ ! $job =~ ^(guide|app|video|auditor)$ ]] || echo "- Your QA: role $cube-qa, in the talk. You don't write to Boaz or the manager."
+  for t in $(field talk); do echo "- Your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
 }
+start_page() { git show "origin/main:rules/start/$1.md" 2>/dev/null || cat "rules/start/$1.md" 2>/dev/null; }
 unread() {  # ID: its messages older than 15 minutes, newer than its last step (that one is written at most each 10 minutes)
   local at t f head when to; at=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p'); [ -n "$at" ] || return 0
   for t in $(field talk); do for f in $(git ls-tree --name-only "$ref" "talks/${t%%:*}/"); do [ "$f" != "talks/${t%%:*}/${t##*:}.md" ] || continue
@@ -231,7 +215,7 @@ news|listen)       # one look. "listen" was the listener on a timer: gone (Boaz,
   exit 0 ;;
 save|down)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
-  keep "$id"; stamp "$id"; load "$id"
+  [ "$1" = down ] && keep "$id" anyway || { [ "$1" = save ] && keep "$id"; }; stamp "$id"; load "$id"
   [ "$1" = save ] && { echo "Saved: $id, claude/role-$id at $(git rev-parse --short HEAD)."; exit 0; }
   write "$id" "ready to end, $(date -u '+%Y-%m-%d %H:%M UTC')" "$(field session)"
   echo "$id is ready to end: claude/role-$id at $(git rev-parse --short HEAD), and the memory is kept. Begin nothing new now. If you go on after all: bash tools/role.sh take $id" ;;
