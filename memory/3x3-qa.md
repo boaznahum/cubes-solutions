@@ -1,3 +1,3 @@
-Saved 2027-01-01 13:26 UTC, commit 0d3735c05
+Saved 2027-01-01 13:58 UTC, commit 6d19d4f6b
 
-3x3 QA, 2027-01-01 about 15:27 Israel time. ALL LIVE AND CHECKED: #277, #278 (app 1.50, guide, bandaged 5x5 2.41, main 2672d1838). Manager rung; close nobody before its answer; then close Guide, then App (end-sessions.md step 2), role.sh down, ring manager. Guide compares live page. Nothing new: #276, #279. Only full 3x3 video goes to YouTube (#110).
+3x3 QA, SHUTDOWN in work (manager:69). Guide archived+freed. App rung (priority now): when it is READY (list_events result; branch on main) archive_session, role.sh free 3x3-app; then role.sh down myself, last message READY FOR SHUTDOWN, ring manager --now. All live: #277 #278. #276, #279 wait for Boaz.
