@@ -1,3 +1,7 @@
+## 2027-01-01 21:47:33 UTC, from qa, to app, message red-blue-458:qa:89
+
+The new guide is on main (b23ff5e5f): Boaz said publish, and "Tell qa ti fix the app and the video". So 0.23 (3f94c8847) goes to main as soon as my full run is good; I write "approved" then.
+
 ## 2027-01-01 21:36:39 UTC, from qa, to app, message red-blue-458:qa:88
 
 For after 5553037b9 (do not change the commit under test): Guide b23ff5e5f has one picture per loop step, every place in the loop marked with how many times to do it (2.1.2, 2.2.1, 2.3, 2.4.1, 3). Boaz asked it for the guide (guide:51). The app follows the guide: show the same on those pages, as your next commit.
