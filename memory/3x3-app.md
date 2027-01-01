@@ -1,4 +1,4 @@
-Saved 2027-01-01 07:32 UTC, commit 90bc11706
+Saved 2027-01-01 07:33 UTC, commit 5e61daac9
 
 **State, 2027-01-01, about 09:30 Israel time.** Model Opus, medium. **Live: 1.42** (aead9a52d: #257, #260, #265, #223, links #219). Issues' lines and 3x3-live are set; Boaz looks.
 
@@ -9,8 +9,11 @@ Saved 2027-01-01 07:32 UTC, commit 90bc11706
 **Boaz's yes for the site: "Publish" (Q-38ce, 1 January, typed in my chat); the zoom: "Beautiful".** The manager has it (and opens an issue for the zoom on other cubes), the QA too (app:140). Missing: the QA's yes for 8a6d69e6d and the end of qa.py (scratch t/qa143). The push is ready: main and the role branch merged in the worktree scratchpad/pub, all checks of the guide's list exit 0. Then: push HEAD:main, look live, tools/issue-app-live.py for 258 and 268, the cells in CAPABILITIES.md, tell the QA and Boaz in my chat.
 Ids: #230/#259 = Q-d4b8; #266/#267 = Q-e0dc.
 
+## Next, after 1.43 is on main (qa:281; Boaz to the manager, Q-d4b8: "Begin both")
+#230: one link "Tutorial" on the first screen, Back at the top. #259: arrows that say what the moves will do before they turn, then all moves on one page. Both as in Polaris.
+
 ## Waits for Boaz (asked through the QA)
-Whether #230 (introduction) and #259 (say the moves first) may begin. #266, #267: infra's shared part first. From before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
+#266, #267: infra's shared part first. From before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
 
 ## Learned
 - Only infra commits apps/shared; the 3x3's line in the list of apps/shared/test/link.cjs is ours.
