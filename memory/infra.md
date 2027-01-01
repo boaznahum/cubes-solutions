@@ -1,23 +1,21 @@
-Saved 2027-01-01 02:41 UTC, commit 5602468e
+Saved 2027-01-01 03:09 UTC, commit 499985954
 
-**Shut down on 1 January 2027 by Boaz ("Ok shutdown infra then you"). Nothing runs. Begin only when Boaz or the manager says so.**
+**Goal from Boaz, 1 January 2027, about 05:00 (relayed by the manager, blue-yellow-188:manager:68): "start cube 3x3 and infra and give them goal to finish all tonight".** The 3x3 QA is open and approves; Polaris, 2x2, Skewb, bandaged teams are closed.
 
-**In work, on claude/role-infra, not on main: #257 (list "Moves") and #260 (axis and ring for a turn of the whole cube), for the 2x2, Skewb and bandaged 5x5**
-- Done: apps/shared/moves.js, solid.js, arrow.js (bold); in each app src/moves.js, arrows.js, draw.js, app.js; tests apps/APP/test/moves.mjs and apps/shared/test/moves_page.cjs APP, green in all three.
-- Open: versions 1.32, 1.32, 2.37 with a short note in two languages; the Hebrew look (tools/cube-infra/moves_look.cjs APP OUTDIR he); python3 build/stamp.py after a change of the bandaged app.css; all other tests of the three apps; the rows of CAPABILITIES.md; the QA's yes; push; lines and labels.
-- The 3x3 app has the commit 847ed6d9 for its 1.42 and tried the shared files: they work. They must be on main before or with its 1.42.
+**In work: one commit for main, 29113c23b, on the branch claude/role-infra-moves** (the same files as claude/role-infra, without previews/): 2x2 1.32, Skewb 1.32, bandaged 5x5 2.37, Polaris 2.1, Bandaged 3x3 0.8.
+- #257 list "Moves", #260 axis and ring (2x2, Skewb, bandaged); #223 a reload goes on at the same turn (same three); #219: a link keeps the reader's own way (own.linked in apps/shared/cubes.js), and opens while the guiding is open (popstate in moves.js, and in the Polaris app.js, where the fault was live in 2.0).
+- tools/app-page-check.py: right live label for "Bandaged 3x3 app". The same mistake (app.split()[0]) is still in tools/manager/all_apps.py line 28: not repaired yet.
+- New tests: apps/shared/test/_reload.cjs APP, _link_way.cjs APP, a part in link.cjs, a Hebrew check in moves_page.cjs. All green alone.
+- **The full test runs in the background** (in the scratchpad, folder cand, log all.log; after a new container: a worktree of 29113c23b, `python3 apps/shared/test/all.py --only 2x2 --only skewb --only bandaged-5x5-step2 --only polaris-cube --only bandaged-3x3-tiles --only "common page"`, an hour, nothing beside it).
+- Then: each red one alone, beside a worktree of origin/main; the result to the 3x3 QA with the name of the commit; after its yes `bash tools/cube-infra/to_main.sh COMMIT`; then the QA's 3x3 1.42 (9fa1729b3) may follow (I said yes: my commit first). app-version-check.py names only beginner-3x3 until 1.42 is there.
+- After it is live: tools/checks.sh, tools/cube-infra/live_buttons.cjs, tools/issue-app-live.py for the lines of #257, #260, #223 (2x2, Skewb, bandaged), a comment in #219; previews of nothing needed.
 
-**On main this night:** #269: the folder how-to-create-a-cube/, the skill "cube" with discuss, new, check, sync; the working plan; the lock of the sync (tools/capabilities-sync.py). Boaz tests it. Apps de59ae1c: 2x2 1.31, Skewb 1.31, bandaged 2.36 (#219, #225, #256, #263, #231), pushed on Boaz's "Push all to main", without the QA's approval.
+**Old red tests, the same on main:** shared cubes.cjs for bandaged-3x3-tiles ("Next does not work"); menu.cjs in bandaged 5x5 and in bandaged-3x3-tiles; bandaged comments 85, 96, 129, #75 (timeouts on a busy machine: repeat alone).
 
-**Waits for Boaz:** #230 Tutorial and #259 (the 3x3 is the model), #258 and #268 (Boaz to the 3x3 app: "3 and 4 (but 4 is case if 3)": only the hidden faces that matter, none when none does; when it may change is open), #265 to #267; his look at #226, #269 and the five issues above; bandaged "What is left" (#80): may finished parts stay coloured there too?
-
-**Later, small**
-- Old red tests, the same on the version before: bandaged comments 85, 96, 129 (the test itself runs into a timeout), menu.cjs ("the pages do not follow each other"), #75, second tap on Next; menu.cjs in bandaged-3x3-tiles ("next is not a function"). On a busy machine many more time out: repeat them alone, beside a worktree of origin/main.
-- #223 for the 2x2, Skewb, bandaged; #208; 2x2 and 3x3 on the shared _auto.cjs; 3x3 and Polaris on shared link.js; the trash icon (#209) in Skewb and bandaged; the grey line cut off at 320 px; old paths in comments of apps/shared/pace.js and apps/skewb/test/features.cjs; tools/usage_report.py after a day without timers.
+**Next, waits for nobody:** #209 (number and trash at each photo) in Skewb and bandaged; all_apps.py; 2x2 and 3x3 on the shared _auto.cjs; old paths in comments of apps/shared/pace.js and apps/skewb/test/features.cjs; the grey line cut off at 320 px.
+**Waits for Boaz:** #230 and #259 (the 3x3 is the model), #258 and #268 (when may the hidden faces change), #265 to #267; his look at #226, #269, #219, #225, #231, #256, #263; bandaged "What is left" (#80): may finished parts stay coloured there too?
 
 **Good to know**
-- No timers, no listeners. To the manager only tools/manager/wake.sh add; ring only if it prints RING.
-- Push: one commit made from origin/main, bash tools/cube-infra/to_main.sh COMMIT; "on main" only when it says so; then merge main, tools/checks.sh, tools/cube-infra/live_buttons.cjs, tools/issue-app-live.py for the lines.
-- All tests: apps/shared/test/all.py --only WORD (never --help); for the layout tools/cube-infra/layout_tests.sh, 50 minutes, in the background.
-- The test folders on GitHub claude/role-infra-apps, -269, -269-sync, -269-plan, -269-discuss are all on main; they can't be deleted from here.
-- No GitHub Actions. Times for Boaz: Israel time.
+- No timers, no listeners. To the manager only tools/manager/wake.sh add; ring only if it prints RING. Talk with the 3x3: blue-yellow-188.
+- Main has several merge bases since 353edeaeb: a merge may show conflicts that are none. Compare `git diff --stat OLDMAIN origin/main -- apps`; empty: take ours.
+- Layout tests: tools/cube-infra/layout_tests.sh, 50 minutes. No GitHub Actions. Times for Boaz: Israel time.
