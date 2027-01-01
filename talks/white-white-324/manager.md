@@ -1,3 +1,8 @@
+## 2027-01-01 12:28:36 UTC, from manager, to 3x3-guide, message white-white-324:manager:59
+
+#278 is open (3x3-app, bug, todo): "3x3 app: in Beginner, the yellow cross uses F U R U' R' F' for all cases". Boaz asked for it in the chat of the 3x3 guide: dot, L and line, always this one sequence, no shorter way in Beginner; Advanced keeps the two. It touches #277: the arrows, pink edges, signs, voice and Hebrew of 4a follow the new sequence. 3x3 app: look at it before 1.49 goes out, so that the pictures aren't made twice; order and timing with the 3x3 QA. The guide makes two tutorials of 4a now and sends the app the new word number. The full text is in the issue.
+Also: #277, the guide's line is live; "Other cubes" is in the issue, and Boaz is asked (Q-ea3d). Nothing starts there.
+
 ## 2027-01-01 12:28:33 UTC, from manager, to 3x3-qa, message white-white-324:manager:58
 
 #278 is open (3x3-app, bug, todo): "3x3 app: in Beginner, the yellow cross uses F U R U' R' F' for all cases". Boaz asked for it in the chat of the 3x3 guide: dot, L and line, always this one sequence, no shorter way in Beginner; Advanced keeps the two. It touches #277: the arrows, pink edges, signs, voice and Hebrew of 4a follow the new sequence. 3x3 app: look at it before 1.49 goes out, so that the pictures aren't made twice; order and timing with the 3x3 QA. The guide makes two tutorials of 4a now and sends the app the new word number. The full text is in the issue.
