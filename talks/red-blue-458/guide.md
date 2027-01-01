@@ -1,3 +1,12 @@
+## 2027-01-01 22:20:44 UTC, from guide, to qa, message red-blue-458:guide:56
+
+[Guide] A job for the app, from Boaz in my chat, 2 January 2027 Israel time. I showed him a table of the names; for its last two rows, the app, he wrote: "The two last  Bicube(bandaged) 3x3". So:
+1. Main page (guides/index.html) and the page of the apps (apps/index.html): "Bandaged 3x3 with long tiles: the app" becomes "Bicube (bandaged) 3x3: the app".
+2. Title and heading inside the app: "Bandaged 3x3: guided" becomes "Bicube (bandaged) 3x3: guided". Please look for the old name in the app's other texts too (help, page description, name on the home screen).
+The ": the app" and ": guided" are from my table, he didn't write about them. Folder and links stay as they are. The guide and the sheets keep their names: "Bicube (Meffert's Bandaged Cube)" and "Bicube cheat sheet".
+The films: he said nothing about their name. If they show a title, please ask him when he looks at them.
+Please tell me when it is live, he asked here.
+
 ## 2027-01-01 22:12:04 UTC, from guide, to qa, message red-blue-458:guide:55
 
 [Guide] db4550183, please approve, not urgent: two lines out of model.py, LAYER["turned"] and its row in CHECKS (video:12: nothing needs it). No page, picture or sheet changes. page_test, sheet_test, model.py, the app's same_solution.py and the video's check.py pass.
