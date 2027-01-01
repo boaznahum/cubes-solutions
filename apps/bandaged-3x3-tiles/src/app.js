@@ -7,12 +7,13 @@ import { PAINT, lookIs } from './render.js';
 import { scramble } from './scramble.js';
 import { byColours, turnTo, upTo } from './hand.js';
 import { engine } from './engine.js';
-import { cornerName, dimmed, marks, page as pageOf, placeName, stepName } from './guide.js';
+import { cornerName, dimmed, marks, page, placeName, signs, stepName } from './guide.js';
 import { GUIDE, solvedFrom } from './solved.js';
 import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
 import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
+import { settings } from '../../shared/settings.js';
 import { byHand } from '../../shared/byhand.js';
 import { address, myCubes, row, store } from '../../shared/cubes.js';
 import { added, called, tiles, toNamed } from '../../shared/photos.js';
@@ -26,7 +27,8 @@ import { LESSONS, lesson } from './lesson.js';
 import { cubeAt, history, number, pagesOf, starts } from './parts.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-3x3-tiles', SCREENS = ['photos', 'tutorial', 'library', 'bank', 'mix', 'hand', 'corners', 'check', 'lost', 'guide'];
-$('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => bar.menu(on, left) });
+const set = settings(KEEP, { signs: true }, () => { drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
+$('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
 const screen = name => { if (['photos', 'library', 'tutorial'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('lang').hidden = name !== 'photos'; $('tools').hidden = name !== 'guide'; document.querySelector('main').classList.toggle('guiding', name === 'guide'); $('name').hidden = !['photos', 'corners'].includes(name); say(''); scrollTo(0, 0); };
 let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; };
@@ -209,7 +211,9 @@ async function choose() {
 $('choose').onclick = choose;
 
 // ---- 3. the guiding: a page for each part of the solution. One thing after the other: a sentence, the outline that it speaks of, and then the turns. For now without a voice (#251): each sentence waits as long as it takes to read it
-const drawing = new Drawing($('cube')), voice = new Voice(line); voice.on = false;
+const drawing = new Drawing($('cube')), voice = new Voice(line); voice.on = false; drawing.signed = set.now.signs;
+/** The words of a page; without the signs nothing explains them */
+const pageOf = (p, lang) => { const r = page(p, lang), seen = l => l.filter(x => x[2] !== 'signs' || set.now.signs); return { ...r, lines: seen(r.lines), then: seen(r.then) }; };
 let mine = null, parts = [], at = 0, busy = false, moving = false, turned = 0, waits = null, linkedAt = -1;      // linkedAt: the page that a link opened: there the text says that it is an example
 // mine: the kept cube; at: the page; turned: how many of its turns are made; moving: one is made now; waits: after a reload the page waits after so many turns, and goes on from there (#223)
 // The way: parts[0] of a kept cube has its colours and the way it began with; each change after it: {way, from: so many pages stay}. METHOD: pages are counted as this version counts them; a cube kept by an older one begins at its first page
@@ -226,7 +230,7 @@ function paint() {
   $('moves').className = p.moves.length > 10 ? 'many' : ''; $('moves').replaceChildren(...p.moves.map((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i < turned ? 'was' : i === turned ? 'now' : ''; return e; }));
   const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = T(p.says ? 'Next page' : !to || to.s.end ? 'Skip to the solved cube' : `Skip to step ${number(to.s)}`); $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T(p.says ? 'Back to the start of the page. Twice: the previous page' : 'Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title); $('fast').setAttribute('aria-label', T('Fast forward'));
 }
-const picture = (marked = marks(parts[at], cubeAt(parts[at], turned), known.E, turned), n) => { const cube = cubeAt(parts[at], turned); drawing.show(dimmed(parts[at], cube, known.E, n), marked); };      // n: the sentence, in a lesson
+const picture = (marked = marks(parts[at], cubeAt(parts[at], turned), known.E, turned), n) => { const cube = cubeAt(parts[at], turned); drawing.signs = turned && turned < parts[at].moves.length ? [] : signs(parts[at], cube, known.E); drawing.show(dimmed(parts[at], cube, known.E, n), marked); };      // n: the sentence, in a lesson
 // The text rolls like the credits of a film: a new sentence comes in at the bottom and pushes the others up. The sentences of this page are dark, those before it pale (#94, #95). The reader can scroll back; then the text waits until they let go.
 let newText = true, inHand = false, letGo = 0;      // newText: the next sentence begins a new text
 /** A sentence with its label: [label or '', words] */
@@ -263,7 +267,7 @@ async function go(i, done = 0, fast = false, seen = true) {
   inHand = false; bar.free(); at = i; busy = true; moving = false; turned = done; waits = null; bar.hurry(fast); kept();
   const speak = async t => { while (true) { await bar.gate; if (!on()) return false; if (leaving || bar.rush) return true; const h = bar.holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === bar.holds && !bar.rush && !leaving) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !bar.rush && !leaving; t += 50 * tempo()) { await bar.gate; if (!on()) return false; await pause(50); } await bar.gate; return on(); };
-  drawing.stop(); drawing.arrows = []; paint(); bar.says('Pause'); bar.show(false); if (fast) $('told').replaceChildren();
+  drawing.stop(); drawing.arrows = []; drawing.signs = []; paint(); bar.says('Pause'); bar.show(false); if (fast) $('told').replaceChildren();
   const S = pageOf(p, words.lang), all = marks(p, cubeAt(p, done), known.E, done), only = c => all.filter(m => m.colour === c); let drawn = done ? all : [];
   if (seen) picture(drawn, done ? undefined : 0);
   const look = bar.looks(i); if (i === bar.jumped && !p.end && !p.says) { newText = true; line(['', T(i === linkedAt ? 'This is an example.' : 'Your cube must look like this now.')]); if (look && !(await wait(PACE.autoLook))) return; }
@@ -279,7 +283,7 @@ async function go(i, done = 0, fast = false, seen = true) {
   }
   if (p.moves.length > done && !(await wait(PACE.beforeMoves))) return;
   while (turned < p.moves.length) {
-    await bar.gate; if (!on()) return; drawing.arrows = []; const cube = cubeAt(p, turned), m = p.moves[turned]; quiet(); moving = true;
+    await bar.gate; if (!on()) return; drawing.arrows = []; drawing.signs = []; const cube = cubeAt(p, turned), m = p.moves[turned]; quiet(); moving = true;
     const played = await drawing.play(dimmed(p, cube, known.E), [m], marks(p, cube, known.E, turned)); if (!on()) return; moving = false; if (!played) return;
     turned++; kept(); paint(); bar.show(false);
   }
