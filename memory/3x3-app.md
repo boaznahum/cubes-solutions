@@ -1,4 +1,4 @@
-Saved 2027-01-01 01:01 UTC, commit 84cc97fc9
+Saved 2027-01-01 01:02 UTC, commit a21c2c17f
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -6,10 +6,10 @@ Saved 2027-01-01 01:01 UTC, commit 84cc97fc9
 - **1.39 is live** (main 7b9cc4385, the QA's yes qa:233): #219 (links, src/link.js, ids c01 to c08) and #225 (Quick). comments.cjs live 219 225: FIXED. Issues: line "live, Boaz looks", 3x3-live. "working" stays: 2x2, Skewb and Bandaged work on them.
 - 1.38 is live (#255). Boaz has a private copy of 1.38: https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; #255 and #134 closed on his word, 31 December ("Works", "Close both").
 
-## In work: 1.41, only #256 (Back at the top in the ready cubes)
+## In work: 1.41, with the QA (qa:240: tests it after infra's run)
 - **1.40 is live** (67e9cea9, #223: reload keeps the turn; line and 3x3-live done).
-- 84cc97fc9 on claude/role-3x3-app = 1.41: #256, #231 (Back on the four dots and I'm lost), #263 (sideways; test/sideways.cjs). Sent to the QA (app:120); my full qa.py runs into scratchpad qa2.txt. After its yes: push, live look, tools/issue-app-live.py for 256, 231, 263.
-- Boaz's /goal in my chat: "finish app all issues fixed". Infra's plan stands in the comments of the issues (1 January, 00:51). #261, #262: the 3x3 has them, lines written. Small for us: #231 (Back on the four dots and "Does your cube look like this?"), #263 (first screen sideways). Medium: #257, #260 (infra's shared part first). #258: Boaz sees pictures first. Large: #230 (words, clips), #259 (one app first). I asked Boaz whether to build #231 and #263 now.
+- a21c2c17f on claude/role-3x3-app = 1.41: #256, #231 (Back on the four dots and I'm lost), #263 (sideways; test/sideways.cjs). Sent to the QA (app:120); my full qa.py runs into scratchpad qa2.txt. After its yes: push, live look, tools/issue-app-live.py for 256, 231, 263.
+- Boaz's /goal in my chat: "finish app all issues fixed". Infra's plan stands in the comments of the issues (1 January, 00:51). #261, #262: the 3x3 has them, lines written. Small for us: #231 (Back on the four dots and "Does your cube look like this?"), #263 (first screen sideways). Medium: #257, #260 (infra's shared part first). #258: Boaz sees pictures first. Large: #230 (words, clips), #259 (one app first).
 - Synced 31 December: #223 was the only open app issue not live; all others wait for Boaz to look. comments.cjs live: all FIXED (#79 fails only on a busy machine).
 - The test repair a45c43556 and tools/issue-app-live.py (use it when an app is live) are in main (qa:234, qa:235).
 
