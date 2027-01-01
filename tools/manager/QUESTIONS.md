@@ -47,6 +47,7 @@ Nothing.
 - **[Clear Cube manager]** (1 January, 09:37) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
 - **[Clear 3x3 app]** (1 January, 10:17) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear 3x3 QA]** (1 January, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
+- **[Clear Cube designer]** (1 January, 11:01) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
@@ -228,7 +229,9 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 
 2v. *Task.* **[Bandaged 3x3 guide]** (1 January, 02:25) Its chat is on high effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi
 
-Q-cbe1. *Question.* **[Designer]** (1 January, 10:40) Which sound when a layer turns: Speed cube, Old cube, Magnetic cube, Soft tick, or a recording of your own cube? The Designer advises Speed cube. Listen: https://claude.ai/artifact/DbnrUrQcbFPk3y35rmcw7J . The clips you asked for, with the cube turning, come in the Designer's chat.
+Q-cbe1. *Question.* **[Designer]** (1 January, 10:51) You liked the soft tick, D. Which one for all apps: D, or one of D1 to D8? All on one page: https://claude.ai/artifact/1Zc5GaRBfRBxictiFaLNrF
+
+Q-d8cb. *Question.* **[Designer]** (1 January, 10:59) The short start you want: each role reads one short page, and a script stops it from growing. May we try it with one app session first?
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
