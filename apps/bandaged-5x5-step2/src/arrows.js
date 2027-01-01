@@ -20,15 +20,15 @@ function around(move, at) {
     const first = way < 0 ? Math.min(end - by - trim, 2.33) : Math.max(end - by + trim, -.76), last = end - way * trim, high = layers.reduce((a, b) => a + b, 0) / layers.length;
     return row(f => { const t = first + (last - first) * f, r = (2.5 + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8); return [r * Math.sin(t), high, r * Math.cos(t)]; });
   }
-  const [, layers] = spec(move), by = sweep(move), way = Math.sign(by), whole = layers.length === 5, high = whole ? 0 : layers.reduce((a, b) => a + b, 0) / layers.length;
+  const [ax, layers] = spec(move), by = sweep(move), way = Math.sign(by), whole = layers.length === 5, high = whole ? 0 : layers.reduce((a, b) => a + b, 0) / layers.length;
   const half = Math.abs(by) > 2, start = half ? (way < 0 ? 2.25 : -.7) : whole ? -by : way < 0 ? Math.PI / 2 : 0, end = half ? (way < 0 ? -.55 : 2.1) : whole ? 0 : start + by;
-  const first = Math.max(-.76, Math.min(2.33, start));                   // behind the edges of the cube nothing is seen
-  return row(f => { const t = first + (end - first) * f, r = (2.5 + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8); return [r * Math.sin(t), high, r * Math.cos(t)]; });
+  const put = (a, b) => { const p = [0, 0, 0]; p[ax] = high; p[(ax + 1) % 3] = a; p[(ax + 2) % 3] = b; return p; }, first = Math.max(-.76, Math.min(2.33, start));                   // behind the edges of the cube nothing is seen
+  return row(f => { const t = first + (end - first) * f, r = (2.5 + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8); return put(r * Math.cos(t), r * Math.sin(t)); });
 }
-/** On the front, about its centre: a piece with its face, or the whole cube over (z2). Next to the centre a little further out, else the arrow is too short to see. */
+/** On the front, about its centre: a piece with its face. Next to the centre a little further out, else the arrow is too short to see. */
 function wheel(move, at) {
-  const by = sweep(move), way = Math.sign(by), [x, y] = at ? PLACE[at] : [-way * 1.9, 0], r = Math.max(1.6, Math.hypot(x, y)), start = Math.atan2(y, x), gap = at ? 0 : .12;
-  return row(f => { const t = start + way * gap + (by - 2 * way * gap) * f; return [r * Math.cos(t), r * Math.sin(t), 2.5 + LIFT]; });
+  const by = sweep(move), way = Math.sign(by), [x, y] = PLACE[at], r = Math.max(1.6, Math.hypot(x, y)), start = Math.atan2(y, x);
+  return row(f => { const t = start + by * f; return [r * Math.cos(t), r * Math.sin(t), 2.5 + LIFT]; });
 }
 /** From one square to another, pulled out on the way. */
 function to(a, b) {
@@ -50,7 +50,7 @@ function bow(a, b, by = -.12, trim = .1) { const p = out(a), d = out(b).map((v, 
 function half(a, b, r = 1.96, gap = .12) { const p = out(a), m = out(b).map((v, i) => (v + p[i]) / 2), from = Math.atan2(p[2] - m[2], p[0] - m[0]); return row(f => { const t = from + gap + (Math.PI - 2 * gap) * f; return [m[0] + r * Math.cos(t), m[1], m[2] + r * Math.sin(t)]; }); }
 function roll(side, top) { return row(f => { const t = (.02 + .96 * f) * Math.PI / 2, r = .5 + LIFT + .5 * Math.sin(2 * t); return PLACE[side].map((v, i) => v + r * (SPIN[side][i] * Math.cos(t) + SPIN[top][i] * Math.sin(t))); }); }
 const curve = (p, c, q) => row(t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t));
-const KIND = { turn: (move, at) => (spec(move)[0] === 1 ? around(move, at) : wheel(move, at)), to, tile,
+const KIND = { turn: (move, at) => (spec(move)[0] === 1 || !at ? around(move, at) : wheel(move, at)), to, tile,
   swap: (a, b) => Object.assign(half(a, b), { both: true }), in: side => curve([0, 2.7, 1.8], side > 0 ? [.4, 1.8, 3.2] : [-.9, 2, 3.2], [1.67 * side, -.1, 2.7]), pop: () => Object.assign(curve([2.7, .15, 1.67], [2.9, 3.5, .9], [.2, 2.7, -1.5]), { dash: true }),
   roll: (side, top) => roll(side, top), drop: (side, top) => roll(side, top).reverse() };
 /** Each: its points; both: a head at each end; dash: in pieces. */
