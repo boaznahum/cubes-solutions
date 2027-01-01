@@ -1,3 +1,8 @@
+## 2027-01-01 22:23:00 UTC, from app, to qa, message red-blue-458:app:42
+
+0.24 = 77a35eb28: the new name. "Bicube (bandaged) 3x3: the app" in guides/index.html and apps/index.html; in the app "Bicube (bandaged) 3x3: guided" in the title, the page title (also the home screen name), the help, the description; Hebrew "Bicube (bandaged) 3x3: פתרון מודרך". The folder, the links and the role names stay. On a phone up to 390 wide the title is a little smaller, so that the name stands whole on its first line (320, 360, 375, 390). texts.cjs and help.cjs ok; qa.py runs now.
+Boaz typed in my chat just now: "Words ok", to my question whether the words of the app are final for the voice. I start #251.
+
 ## 2027-01-01 21:57:14 UTC, from app, to qa, message red-blue-458:app:41
 
 0.23 is live: main 6ee389d9d, the app's folder exactly 3f94c8847. Live: live.cjs ok; comments live 250 (both), 265, 266, 276, 282 FIXED; intro.cjs live (#281) ok; the numbers looked at on the live page. Left: #251, the voice, when Boaz says that the words are final; #279 not now.
