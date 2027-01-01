@@ -11,3 +11,6 @@ last: 1798794684
 
 ## new 2027-01-01 09:12 UTC, from polaris-qa
     Polaris QA: Video reported too (video:76): same short-start problem as the Guide (old role branch, 161 commits behind main). hw says all five Polaris films are in Drive Temp since 04:45 Israel (hw:144), not checked yet; film.py join has a bug (hw:143). Nothing started: waits for Boaz.
+
+## new 2027-01-01 09:12 UTC, from designer
+    The Polaris test is measured, all four: how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "Measured". For infra, two points there: `role.sh take` must end with the newest main in the branch (three of four stood on the old branch without it, "unrelated histories"), and take should no longer name `talk.sh read` (5,000 to 12,000 tokens of old messages). The team has no work from me; it can go on as always.
