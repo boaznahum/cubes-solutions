@@ -89,6 +89,7 @@
 
 **Skills and start pages stay short** (Boaz, 2027-01-01: "Split every skill to short description of its capabilities, the verbs it supports, and the actual work how to do in different MD files. So when the skill is loaded, it takes very few tokens"; "it doesn't get bigger and bigger")
 
-- **A skill of ours:** `SKILL.md` says only what it can do, its verbs, and which file to read for each; at most 2,000 characters. How the work is done is in files beside it, one for each job.
+- **A skill of ours:** `SKILL.md` says only what it can do, its verbs, and which file to read for each; at most 2,000 characters. How the work is done is in `references/` beside it, one file for each job.
+- **A new skill, or a change of one, is made with Anthropic's skill creator** (Boaz, 2027-01-01: "from now, each skill that is created by it. Check that it follow Anthropic rules"): the skill `anthropic-skills:skill-creator`; it comes with Boaz's account, nothing to install. Before the push its check: `python3 /mnt/skills/examples/skill-creator/scripts/quick_validate.py .claude/skills/NAME`. "Unexpected key" for `model`, `context`, `agent` or `argument-hint` is right here: Claude Code knows them, only an upload to claude.ai doesn't. Every other complaint is repaired.
 - **A start page** (`rules/start/`): `all.md` and the page of a role together at most 6,000 characters.
 - Something new goes in the file of its job. Only Boaz raises a limit.

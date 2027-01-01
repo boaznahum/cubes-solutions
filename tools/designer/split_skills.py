@@ -3,7 +3,7 @@ Run in the repository: python3 tools/designer/split_skills.py. It moves the text
 import re
 from pathlib import Path
 S = Path('.claude/skills')
-if (S / 'manager/take-a-role.md').exists(): raise SystemExit('done already')
+if (S / 'manager/references/take-a-role.md').exists(): raise SystemExit('done already')
 PULL = '**First pull main:** `git fetch origin main && git merge --no-edit origin/main`, then read this again if it changed.\n'
 
 def load(name):

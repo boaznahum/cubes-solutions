@@ -21,7 +21,7 @@ Measured that day, in characters, what a role is told to read at each start and 
 ## The design
 
 1. **One start page for each role,** `rules/start/ROLE.md`, with `rules/start/all.md` for what holds for every role: together at most **6,000 characters**. It holds what the role needs every time: who it is, what it must never do, one round of its work, and a table "When ... read ...". They are written: [`rules/start/`](../../../rules/start/all.md).
-   **The skills** the same way: `SKILL.md` has what it can do and its verbs, at most 2,000 characters; the work is in files beside it.
+   **The skills** the same way: `SKILL.md` has what it can do and its verbs, at most 2,000 characters; the work is in `references/` beside it, as Anthropic recommends; its check passes (`rules/all-roles.md`, "Skills and start pages stay short").
 2. **The memory of a role:** at most **4,000 characters**. It is written new each time, not added to: what is in work, what waits for whom, what didn't work.
 3. **The first messages of a talk:** at most **2,000 characters**, the newest first, and how many more there are.
 4. **Everything else stays where it is** and is read by part, when its moment comes. No rule is deleted.

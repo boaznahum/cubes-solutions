@@ -11,7 +11,7 @@ Makes this session the one on Boaz's Windows computer that draws the pictures an
 
 **In the cloud, or on another computer: stop here.** This session can't be the server; it can ask the server.
 
-| When | Read, beside this file in `.claude/skills/video-server/` |
+| When | Read, in `.claude/skills/video-server/` |
 | --- | --- |
-| you start as the server, or go on after a restart | `start.md`, whole: do its steps in their order |
-| there is a job, an order or a message | `job.md`; for the queue and who goes first also step 5 of `start.md` |
+| you start as the server, or go on after a restart | `references/start.md`, whole: do its steps in their order |
+| there is a job, an order or a message | `references/job.md`; for the queue and who goes first also step 5 of `references/start.md` |

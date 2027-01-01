@@ -9,11 +9,11 @@ Starts and shuts down the tree of sessions, drawn in the chat; asks a session to
 
 **First pull main:** `git fetch origin main && git merge --no-edit origin/main`, then read this again if it changed.
 
-**Read only the file of your job,** beside this one in `.claude/skills/sessions-watcher/`:
+**Read only the file of your job,** in `.claude/skills/sessions-watcher/`:
 
 | The job | Read |
 | --- | --- |
-| "you are the SessionsWatcher", or a restart of it | `start.md` |
-| start or shut down the tree, a cube or a session: also the manager and the QAs | `tree.md` |
-| "clear the 3x3 QA" | `clear.md` |
-| "Refresh", or the page "Cube sessions" | `page.md` |
+| "you are the SessionsWatcher", or a restart of it | `references/start.md` |
+| start or shut down the tree, a cube or a session: also the manager and the QAs | `references/tree.md` |
+| "clear the 3x3 QA" | `references/clear.md` |
+| "Refresh", or the page "Cube sessions" | `references/page.md` |
