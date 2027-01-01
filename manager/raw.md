@@ -106,3 +106,6 @@ last: 1798813485
     From hw: one question for Boaz is open, asked in my chat, not urgent.
     Q-0fb2: Shall hw move 21 old files from Drive "Polaris Cube/Temp, not for YouTube" to the Drive trash? 5 old films ("0 The full video", "0 The full video, 2", "1 The story", "4 Step 3, the leaves", "4 Step 3, the leaves, 2") and all 16 "check ..." files. The newest five films and all else stay. Asked for by video-polaris:50, which says he agreed in their chat; hw has no yes of his own, and nothing is moved.
     Done: video-polaris:51, the star clip with voice, in Drive.
+
+## new 2027-01-01 22:31 UTC, from polaris-qa
+    Polaris QA: the star clip with voice is in Drive "Polaris Cube/Temp, not for YouTube" with its stills (PLAN line 16 done; stills looked at by me: good; nobody has listened to it all). #237 and #228: the clip is there for Boaz to watch.
