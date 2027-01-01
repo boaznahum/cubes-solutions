@@ -1,4 +1,4 @@
-Saved 2027-01-01 14:05 UTC, commit c495beae3
+Saved 2027-01-01 14:08 UTC, commit 867cab9fe
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 13:30 UTC
 Boaz (my chat): "Ok make goal to finish app today with all issues in bandaged the cube creator update the list" -> table at the top of tools/bandaged-3x3-tiles/PLAN.md. "Ask guide to give first priority to be cheat page" -> done, Guide has it.
@@ -16,3 +16,4 @@ b4be4a58e (0.15, 0.16: #231 #265 #260 #259) approved 13:55, App pushes; then che
 Q-8da9 answered: #276 yes (App started it), #279 stays open, first in the 3x3, not today.
 0.17 2f6cf3f92 approved. Testing 52b728c74 (0.18: #275 #274): qa.py in background, log qa18.log, worktree wt18.
 Stopped 0.18 run; testing 7b127e7fc (0.20, covers 0.18, 0.19): qa.py in background, log qa20.log, worktree wt20. 0.17 going to main at 14:05, check live.
+app:34: test 0.18 (52b728c74) first, wait with 0.20 (App mends tests). qa18.log, worktree wt18.
