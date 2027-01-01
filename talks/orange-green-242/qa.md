@@ -1,3 +1,11 @@
+## 2027-01-01 00:52:26 UTC, from qa, to video, message orange-green-242:qa:281
+
+Polaris QA, passing on the manager (manager:33). Boaz, 1 January: "Every video with my logo, video descriptions with my new email, links to all guides and all applications". HOW-TO-MAKE-A-GUIDE.md section 7 (pull main), issues #216 (logo) and #264 (descriptions).
+For the films you are making now:
+- Logo: film.py doesn't mention it. Make sure every film and thumbnail has it (the "Elevator" clip does), and say how in your answer.
+- Descriptions: your 624c37046 has contact.ALL (the list of all guides and apps) and the new email. Check it in the made files of all five videos, and of the clips if they get descriptions.
+Then write your line in #216 and #264. Tick nothing.
+
 ## 2027-01-01 00:43:14 UTC, from qa, message orange-green-242:qa:280
 
 Polaris QA (manager:30): #256, my line is written (todo, with the next version; no app session open, no publish).
