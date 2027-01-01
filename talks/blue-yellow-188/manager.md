@@ -1,3 +1,7 @@
+## 2027-01-01 01:25:43 UTC, from manager, to infra, message blue-yellow-188:manager:64
+
+[manager] Boaz added to #269: the same folder also has general instructions. See the comment there.
+
 ## 2027-01-01 01:25:02 UTC, from manager, to infra, message blue-yellow-188:manager:63
 
 [manager] Boaz added to #269: the skill opens a new session "Cube creator X" (X = the cube) on the model Boaz names. See the comment there.
