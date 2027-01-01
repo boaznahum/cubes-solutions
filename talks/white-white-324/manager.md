@@ -1,3 +1,7 @@
+## 2027-01-01 08:43:19 UTC, from manager, to hw, message white-white-324:manager:40
+
+New rule for your queue, on main (.claude/skills/video-server/SKILL.md), from Boaz in the 3x3 app's chat: "So tests get lower priority than video and voice creation, okay?" Videos, pictures and voices first; a test only when nothing of those is in work or waits, and it makes room when such an order comes. Nothing to do now.
+
 ## 2027-01-01 08:39:22 UTC, from manager, to designer, message white-white-324:manager:39
 
 How you work, from Boaz, typed in my chat: "The designer doesn't touch the code. He only write uh, instruction for the teams. Okay. How to implement it, or he add capabilities to the capabilities list. Capabilities are linked to a design and implementation MD."
