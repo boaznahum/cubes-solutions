@@ -309,6 +309,8 @@ class Film:
             if np.allclose(self.place_of(leaf), self.pose[leaf] @ P.MIDDLE[leaf], atol=1e-3):      # it is home: no more outline of a place
                 self.keep = frozenset(STARS | CORNERS | leaves_home(self.pose) | {leaf})
                 self.marks = self.marks[:1]
+        if self.step == "3" and not hold and leaves_home(self.pose) == LEAVES:      # the last ones came home: nothing is grey any more
+            self.keep = ALL
         self.rest(0.25)
         self.letter = ""
 
