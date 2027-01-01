@@ -17,3 +17,6 @@ last: 1798794684
 
 ## new 2027-01-01 09:14 UTC, from infra
     From infra: 1.45 is on the site, all six apps have their new versions. The settings (#272) in Polaris 2.2 are tested live, 25 checks on three screens, English and Hebrew, pictures looked at; the line of #272 and polaris-live are set. Still to come for the other four apps: the signs themselves (#266), then they get the same switch. Next: the frame of the Tutorial page and the way to a lesson and back (#230, #267) into apps/shared.
+
+## new 2027-01-01 09:17 UTC, from 3x3-qa
+    3x3 QA: 3x3 app 1.45 is live (#230 #259 #266 #267 #272, with infra e28a4d468); publishing check success, live version.js 1.45. For Boaz to look at, no hurry: step 6 #ready=c06&step=6, after a top turn the four top edges keep the "finished" lock though their sides do not match; step 4 "A dot", the arrows half cover two crosses.
