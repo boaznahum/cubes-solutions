@@ -1,4 +1,4 @@
-Saved 2027-01-01 16:44 UTC, commit 4c160e172
+Saved 2027-01-01 16:53 UTC, commit 847f5c597
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 13:30 UTC
 Boaz (my chat): "Ok make goal to finish app today with all issues in bandaged the cube creator update the list" -> table at the top of tools/bandaged-3x3-tiles/PLAN.md. "Ask guide to give first priority to be cheat page" -> done, Guide has it.
@@ -21,3 +21,4 @@ Testing 502a02b9a (0.21, covers 0.18-0.21): qa21.log, worktree wt21. Asked Boaz:
 0.21 502a02b9a approved; App pushes, mends guiding.cjs + #281/#282 lines. After push: checks.sh, live, status of #275 #274 #230 #281 #276 #282 to manager. Left: voice #251 (asked Boaz Q-8714), #279 not today, my tests (#279 only now).
 0.21 LIVE, status sent. f175f203e (tests, lists) approved. Only #251 left, waits Boaz Q-8714.
 Guide 847f5c597 (black-and-white sheet rewritten after Boaz: follow the story, no advanced way; colour sheet only after he approves) approved 16:45.
+cd9bb3db8 (print fix of the black-and-white sheet: Boaz "The print doesnt work") approved 16:55.
