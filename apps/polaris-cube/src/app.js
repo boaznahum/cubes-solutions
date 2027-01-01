@@ -238,9 +238,10 @@ function extras(s) { drawing.view = s.stage === 'leaves' ? VIEW3 : null; drawing
 /** The names of the moves over the cube: on their own page, and at any time with the button "Moves". Then the button says "Close"; the button back and a tap on the list close it too. */
 function moves(on, which = null) { const box = $('chart'); $('cubebox').classList.toggle('asked', asked); if (on) { box.hidden = false; const c = steps[at].cube; chart(box, c.open ? c : move(c, OPEN).next, Array.isArray(which) ? '' : `${T(SAY.names.chart)} ${T(SAY.names.stroke)}`, camera(VIEW.yaw, VIEW.pitch).slice(6), Array.isArray(which) ? which : null); } else { box.hidden = true; box.replaceChildren(); } }
 let asked = false, ours = false;      // ours: a line in the phone's history, so that its own Back only closes the list
-const shut = () => { if (ours) { ours = false; window.history.back(); } }, ask = (on, gone = false) => { if (asked === on) return; asked = on; if (on) { try { window.history.pushState({ moves: true }, ''); ours = true; } catch { ours = false; } } else if (gone) ours = false; else shut(); bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };
+let closing = false;      // the step back in the history is the list's own
+const shut = () => { if (ours) { ours = false; closing = true; window.history.back(); } }, ask = (on, gone = false) => { if (asked === on) return; asked = on; if (on) { try { window.history.pushState({ moves: true }, ''); ours = true; } catch { ours = false; } } else if (gone) ours = false; else shut(); bar.menu(on); moves(on || !!steps[at].chart, on ? null : steps[at].chart); };
 /** While the list is open every way back closes it, and the step is as it was (Boaz, 2026-12-31: "pressing moves no way back to the step I was"): one large button in place of the row, Back at the top, the phone's own. */
-addEventListener('popstate', () => { if (asked) ask(false, true); if (!$('guide').hidden && steps.length) keep(); }); $('movesDone').onclick = () => ask(false);
+addEventListener('popstate', () => { const own = closing || asked; closing = false; if (asked) ask(false, true); if (own && !$('guide').hidden && steps.length) keep(); });      // another one is a link into the app: its address must stay as it is $('movesDone').onclick = () => ask(false);
 $('movesBtn').onclick = () => ask(!asked); $('chart').onclick = () => { if (asked) ask(false); }; for (const b of ['back', 'out']) $(b).addEventListener('click', e => { if (asked) { e.stopImmediatePropagation(); ask(false); } }, true);
 /** The outline that a sentence names flashes until the sentence is over: pink the piece, cyan its place (#202). In Hebrew too (Boaz, 2026-12-28); t is always the English sentence. */
 const namedIn = t => ({ pink: 'orange', cyan: 'cyan' })[/highlighted in (pink|cyan)/.exec(t)?.[1]] || null;
@@ -344,7 +345,7 @@ const blind = !document.createElement('canvas').getContext('webgl2'); if (blind)
 async function linked() {      // learn: a page of the introduction or of one move
   const a = linkOf(location.hash); if (!a) return false; if (at >= 0 && !$('guide').hidden) halt(); if (a.learn) { say(''); if (!LESSONS[a.learn]) screen('begin'); else { const page = name => lesson(name).findIndex(s => s.id === a.step), name = page(a.learn) < 0 && page('puzzle') >= 0 ? 'puzzle' : a.learn; teach(name, Math.max(0, page(name))); } return true; } if (!await loaded()) { screen('begin'); return true; }
   const c = bank.find(c => c.id === a.ready); if (!c) { screen('begin'); $('choose').click(); return true; }
-  const taught = !$('tutorial').hidden; opener.opened(); outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = idOf(taught); build(); at = bar.jumped = linkedAt = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
+  const taught = !$('tutorial').hidden; opener.opened(); outer = null; from = 'bank'; const cube = ready(c); parts = [first(cube, a.way)]; mine = idOf(taught); own.linked(mine, a.way); build(); at = bar.jumped = linkedAt = Math.max(0, pageOf(steps, a.step)); say(''); screen('guide'); unlock(true); go(at); return true;
 }
 addEventListener('hashchange', linked);
 const hash = decodeURIComponent(location.hash.slice(1)), given = hash.startsWith('cube=') ? long(hash.slice(5)) : null;
