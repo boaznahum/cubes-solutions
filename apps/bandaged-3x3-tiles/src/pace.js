@@ -2,6 +2,7 @@
 import { pace } from '../../shared/pace.js';
 export const { PACE, timeFor } = pace({
   flash: 800,             // one flash of an outline, while its sentence is said (#202)
+  zoom: 700,              // the cube grows or shrinks, when hidden faces come or go (#271)
   outlineNamed: 400,      // such an outline comes quickly, so that it can flash
   // Auto, the play mode (#211), and the speed (#212, #225): ../../PLAY-MODE.md
   autoBreak: 1500,        // the break after a page

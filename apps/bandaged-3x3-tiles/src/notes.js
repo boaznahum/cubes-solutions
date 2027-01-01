@@ -1,5 +1,6 @@
 // What the menu (../../shared/menu.js) says about this app. One line for each version, the newest first, [version, English, Hebrew]: what the reader gets, short enough for one line on a 320 px phone. A new version adds its line here (#135).
 export const NOTES = [
+  ['0.17', 'A larger cube, smooth zoom', 'קובייה גדולה יותר, זום חלק'],
   ['0.16', 'Arrows: where the corner goes', 'חצים: לאן הפינה הולכת'],
   ['0.15', '"Back" on every page', '"חזרה" בכל דף'],
   ['0.14', 'A lesson beside the cube, and back', 'שיעור ליד הקובייה, וחזרה לשלב'],

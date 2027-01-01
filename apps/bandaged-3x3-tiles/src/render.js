@@ -122,12 +122,12 @@ export function solid(S, tiles, marks, t) {
   });
   for (const m of marks) for (const ids of m.tiles) outlined(S, m, ids, { ...lies(ids), turn: m.still ? ONE : turnOf(PLACE[ids[0]]) });
 }
-/** The three hidden faces: they float beside the cube, seen from inside, as if through the cube. */
-export function floating(S, tiles) {
+/** The hidden faces, or only some of them: they float beside the cube, seen from inside, as if through the cube. */
+export function floating(S, tiles, faces = 'LBD') {
   S.rimmed(() => {
-    for (const { ids, colour } of tiles) if (hidden(ids[0])) S.put('tile' + (ids.length - 1), LIN[colour], { ...lies(ids, true), tile: true });
-    for (const f of 'LBD') { const { spin } = lies([f + '22'], true); S.put('board', LIN.body, { spin, place: SPIN[f + '22'].map(v => v * (1.5 + OUT + LOOK.tile.height + THICK / 2)) }); }
+    for (const { ids, colour } of tiles) if (hidden(ids[0]) && faces.includes(ids[0][0])) S.put('tile' + (ids.length - 1), LIN[colour], { ...lies(ids, true), tile: true });
+    for (const f of faces) { const { spin } = lies([f + '22'], true); S.put('board', LIN.body, { spin, place: SPIN[f + '22'].map(v => v * (1.5 + OUT + LOOK.tile.height + THICK / 2)) }); }
   });
 }
 /** The outlines on them. */
-export function outlines(S, marks) { for (const m of marks) for (const ids of m.tiles) if (hidden(ids[0])) outlined(S, m, ids, lies(ids, true)); }
+export function outlines(S, marks, faces = 'LBD') { for (const m of marks) for (const ids of m.tiles) if (hidden(ids[0]) && faces.includes(ids[0][0])) outlined(S, m, ids, lies(ids, true)); }
