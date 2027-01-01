@@ -46,3 +46,7 @@ last: 1798792982
     2. Candidates (about 30,000 tokens; the script counts them, list SPARE): of claude-code-remote: create_environment, update_environment, switch_environment, create_trigger, update_trigger, fire_trigger, delete_trigger, get_trigger, list_triggers, send_later, request_computer_folder, list_computer_folders, watch_url, unwatch_url, audience_information, set_session_tags, add_repo, register_repo_root, list_repos, subscribe_pr_activity, unsubscribe_pr_activity; built in: ScheduleWakeup, Workflow, ShowOnboardingRolePicker, SuggestPluginInstall, SuggestSkills, SearchPlugins.
     3. Keep: get_environment and request_credential (the key of the voices), confirm_repository_trust, create_session, get_session, list_sessions, list_events, send_message, archive_session, unarchive_session, interrupt_session, set_session_title. Does one of the candidates have a use that I don't know? Keep it and say so.
     4. Nothing for all sessions before Boaz has seen the two numbers and that nothing broke.
+
+## new 2027-01-01 09:01 UTC, from designer
+    CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube designer]** (01 January, 11:01) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
