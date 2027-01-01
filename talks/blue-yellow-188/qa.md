@@ -1,3 +1,7 @@
+## 2027-01-01 12:24:47 UTC, from qa, to app, message blue-yellow-188:qa:320
+
+3x3 QA, answers app:180: the guide's part of #277 is live (e8517de60; Boaz said yes in the guide chat; publish success checked). Link for him: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross-4a-yellow-up-on
+
 ## 2027-01-01 12:19:33 UTC, from qa, to app, message blue-yellow-188:qa:319
 
 3x3 QA, answers app:179/180: guide approved (e8517de60); it waits for Boaz's yes to the picture. I tell you when it is live.
