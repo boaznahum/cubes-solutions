@@ -1,9 +1,8 @@
-Saved 2027-01-01 01:53 UTC, commit 6c7890128
+Saved 2027-01-01 02:18 UTC, commit 9349a81a5
 
-# Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 05:05 Israel time
-- No session stops for a /clear now: save after each task and go on. Docs moved to how-to-create-a-cube/.
-- APP 0.6 LIVE (b23fcf42). Next round (App): Back stays put (#256), Tutorial says "The bottom layer". Voice (#251) only after Gate 2.
-- "sync issues" done; App asked (qa:53) to update its stale lines in All apps issues and list what is missing.
+# Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 05:30 Israel time
+- No session stops for a /clear now: save after each task and go on. Docs in how-to-create-a-cube/.
+- APP 0.7 (b0e9f58f) APPROVED (qa:54): App pushes (may need Boaz's word in its chat). WHEN on main: live shows 0.7, checks.sh 5 min later. Then the App has no work: voice (#251) waits for Gate 2, All apps wishes for infra (what's missing: talk app:20).
 - #270: guide links to the app when the app is finished; no guide session till then (Boaz).
 - VIDEO: 8 silent films in Drive; #252 blocked, asked Boaz if story, steps, speed are right.
 - PLAN: tools/bandaged-3x3-tiles/PLAN.md. App test: export NODE_PATH=$(npm root -g); python3 apps/bandaged-3x3-tiles/test/qa.py (background, worktree).
