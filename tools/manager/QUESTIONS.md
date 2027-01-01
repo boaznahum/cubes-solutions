@@ -43,6 +43,7 @@ Nothing.
 
 ## Clear requests
 
+- **[Clear Cube infra]** (1 January, 09:51) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
 - **[Clear Cube manager]** (1 January, 09:37) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
 - **[Clear 3x3 app]** (1 January, 07:34) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear 3x3 guide]** (1 January, 09:21) Ready. Open https://claude.ai/code/session_01YRgLpbUDDfnTwNiLzEkPBf and type /clear.
