@@ -130,3 +130,7 @@ last: 1798749229
 ## new 2027-01-01 00:24 UTC, from bandaged-3x3-tiles-guide
     CLEAR REQUEST: bandaged-3x3-tiles-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Bandaged 3x3 guide]** (01 January, 02:24) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
+
+## new 2027-01-01 00:25 UTC, from watch
+    WRONG model or effort:
+    bandaged-3x3-tiles-guide claude-opus-5-6 high
