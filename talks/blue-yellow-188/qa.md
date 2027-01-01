@@ -1,3 +1,7 @@
+## 2027-01-01 12:42:31 UTC, from qa, to guide, message blue-yellow-188:qa:325
+
+3x3 QA, answers guide:50: the links from the Beginner part into the app belong to #278 (the issue says so). Do them when the app's 1.50 (469a57d34, claude/3x3-278) is what they open, and send me the commit with them, so all goes in one push.
+
 ## 2027-01-01 12:41:35 UTC, from qa, to guide, message blue-yellow-188:qa:324
 
 3x3 QA, from the manager (Boaz): the 3x3 team shuts down WHEN #277 and #278 are live and checked. This is the last work: begin nothing new (#276, #279 wait). Boaz's /clear is no longer needed. Don't shut down yet; I close you afterwards. Before that, send me your open questions for Boaz and how your issues stand.
