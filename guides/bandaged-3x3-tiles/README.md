@@ -13,7 +13,7 @@ On the site since 1 January 2027 (#246). The app is linked from the page when it
 |---|---|
 | `index.html` | the page. **Written by `tools/bandaged-3x3-tiles/page.py`: change the text there**, never here |
 | `figures.py` | draws `img/*.svg` from the model; `NAME.svg` for a phone, `NAME-wide.svg` for a computer. **Run `tools/bandaged-3x3-tiles/real3d_guide.py` in its place:** the same pictures with the realistic cube; `figures.py` alone puts the flat ones back. A new session has no drawn cubes: first `store_from_pictures.py`, it takes them out of the live pictures, and no Blender is needed until a new cube is asked for. No `-wide` picture is higher than 790 (`HIGH`), a computer's screen |
-| `cheat-sheet.html`, `cheat-sheet-bw.html` | the cheat sheets. **Written by `tools/bandaged-3x3-tiles/sheet.py`** |
+| `cheat-sheet.html`, `cheat-sheet-bw.html` | the cheat sheets. **Written by `tools/bandaged-3x3-tiles/sheet.py`**. Colour: one page. Black-and-white: two (Boaz, 1 January 2027: "if more than two pages let me know"), in the order of the solve, letters at least 6 points. `sheet_look.cjs` shows them, `sheet_moves.cjs` checks the gap between the moves of neighbouring cubes |
 | `model.py` | blocks, blocked turns, names, count, the table `CHECKS`; `python3 model.py` must pass |
 | `words.json` | the names of pieces, moves and steps, English and Hebrew; guide, app and videos read it |
 | `cube.json` | the solved cube for the app: colour of each square, the two squares of each long tile; written by `python3 model.py --write` |
