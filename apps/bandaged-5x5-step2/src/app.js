@@ -228,7 +228,7 @@ $('save').onclick = () => {
   const k = inList(), plain = show(`Cube ${k ? k.n : mine.number()}`), back = () => { naming1(false); checked(); $('save').focus(); };
   naming1(nameForm(k?.name || plain, name => {
     const cube = chosen(); if (was) mine.becomes(was, cube); was = cube; own = true;
-    mine.call({ colours: cube.colours, tiles: cube.tiles, from: entered ? 'hand' : 'photos', way: wayNow(), at: 0, look: null, sound: voice.on }, name === plain ? undefined : name); back();
+    mine.call({ colours: cube.colours, tiles: cube.tiles, from: entered ? 'hand' : 'photos', way: readers(), at: 0, look: null, sound: voice.on }, name === plain ? undefined : name); back();
   }, back));
 };
 // a ready cube instead of photos: the list tells what each needs, solved now by the guide's cases
@@ -300,6 +300,8 @@ function long(t) {
 /** Turns were made in this case already: then the other way begins after it, or the cube on the page would be an older one than the cube in the hand (#56). */
 const inside = () => { const r = steps[at]?.round || 0; return steps.slice(steps.findIndex(s => s.round === r), at + 1).some(s => s.turn.length); };
 const wayNow = () => wayAt(way, (steps[at]?.round || 0) + inside());           // step by step or advanced: what the buttons show
+/** The reader's own way: a link that opens a cube in the other one doesn't change it */
+const readers = () => { const l = mine.link(), w = wayNow(); return l && w === l.way ? l.was : w; };
 /** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. */
 const stepOf = (k, l = steps) => { const all = l.map(lookOf), look = k.look && lookNow(k.look), same = t => (look ? t === look : !k.sum || sum(t) === k.sum); return all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); };
 
@@ -308,7 +310,7 @@ async function begin(cube, source = 'photos', last = null, still = false) {
   if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
   await page;
   if (!cases) return;
-  if (!last) way = wayNow();
+  if (!last) way = readers(); if (!still) mine.setLink(null);
   start = cube; from = source; steps = script(start, cases, way, from, later); bar.jumped = linkedAt = -1; at = last ? stepOf(last) : 0;
   if (!still) opener.opened(); screen('guide');
   if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
@@ -319,7 +321,7 @@ async function linked(hash = location.hash) {
   const a = linkOf(hash); if (!a) return; if (!$('guide').hidden) halt(); if (!await loaded()) return;
   const c = bank.find(c => c.id === a.ready); if (!c) return $('choose').click();
   addEventListener('click', () => voice.unlock(), { once: true, capture: true });
-  way = a.way === 'advanced' ? 'quick' : 'learn'; start = ready(c); from = 'bank'; steps = script(start, cases, way, from, later); bar.jumped = -1; at = Math.max(0, pageOf(steps, a.step)); linkedAt = at; if (at) bar.jumped = at;
+  const was = readers(); way = a.way === 'advanced' ? 'quick' : 'learn'; mine.setLink({ was, way }); start = ready(c); from = 'bank'; steps = script(start, cases, way, from, later); bar.jumped = -1; at = Math.max(0, pageOf(steps, a.step)); linkedAt = at; if (at) bar.jumped = at;
   opener.opened(); say(''); screen('guide'); go(at);
 }
 addEventListener('hashchange', () => linked());
@@ -531,7 +533,7 @@ $('restart').onclick = () => { halt(); newPhotos(); };
 const opener = wayBack({ key: KEEP, screens: SCREENS, screen, halt, opens: { bank: () => $('choose').click(), library, mix: () => (mixed ? screen('mix') : false), check: () => { if (!now || !read) return false; now.show(); if (entered) follow(); } } });      // "Back", beside it
 function newPhotos() { photos = []; look(); screen('photos'); }
 // the other way: from the start of the case that the reader is in; if it has been turned already, from the next one, and this screen goes on as it was
-document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === wayNow()) return; const r = steps[at].round, later1 = inside(), one = wayAt(way, r) === b.dataset.way; way = changed(way, r + later1, b.dataset.way); steps = script(start, cases, way, from, later);
+document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === wayNow()) return; mine.setLink(null); const r = steps[at].round, later1 = inside(), one = wayAt(way, r) === b.dataset.way; way = changed(way, r + later1, b.dataset.way); steps = script(start, cases, way, from, later);
   if (!later1) { bar.jumped = -1; go(steps.findIndex(s => s.round === r)); return; }
   keep(); pressed(); if (one || steps[steps.length - 1].round === r) where(steps[at], true); else put($('where'), `${b.dataset.way === 'quick' ? 'Advanced' : 'Step by step'}: after this case`);
 }; });
@@ -569,6 +571,7 @@ const given = location.hash;
 const goOn = (k, still) => { way = k.way; voice.on = heard() ?? k.sound; return begin(new Cube(k.colours, k.tiles), k.from, k, still); };
 voice.on = heard() ?? kept()?.sound !== false;
 screen('photos');
+if (!given.startsWith('#cube=')) mine.setLink(null);
 if (given.startsWith('#ready=')) linked(given);
 if (given.startsWith('#cube=')) try { const t = decodeURIComponent(given.slice(6)), k = long(t); if (k) { address('cube=' + t); goOn(k, true).catch(() => screen('photos')); } } catch { /* not a cube */ }
 if (given.startsWith('#check=')) { const m = /^([WYBRGO]{150});((?:([FRBLUD])[1-5]{2}-\3[1-5]{2}(?:\.|$)){16})$/.exec(decodeURIComponent(given.slice(7))); if (m) { now = handPage(); check(ready({ colours: m[1], tiles: m[2].split('.').join(' ') }), null, false, '', true); follow(); page.then(() => { if (!$('check').hidden) checked(); }); } }      // (before the guide is loaded nobody knows if step 1 can begin)

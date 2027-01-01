@@ -19,14 +19,14 @@ export function list({ moves, small, cube, bar, keep = () => {}, name = m => m, 
   const el = (tag, cls, ...inside) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside); return e; }, looks = el('style', '', LOOK); document.head.append(looks);
   const words = () => WORDS[document.documentElement.lang] || WORDS.en, open = el('button'), back = el('button'), done = el('button', 'done go'), title = el('h2'), says = el('p'), all = el('div', 'all'), page = el('section', '', el('div', 'head', back, title), says, all, done);
   open.id = 'movesBtn'; page.id = 'moves'; page.hidden = true; page.setAttribute('role', 'dialog'); page.setAttribute('aria-modal', 'true'); back.id = 'movesBack'; done.id = 'movesDone'; [open, back, done].forEach(b => { b.type = 'button'; b.dataset.own = ''; });
-  document.getElementById('cubebox').append(open); document.body.append(page); let ours = false;
+  document.getElementById('cubebox').append(open); document.body.append(page); let ours = false, closing = false;      // closing: the step back in the history is this page's own
   const say = () => { const w = words(); open.textContent = w.button; back.textContent = w.back; done.textContent = w.done; title.textContent = w.title; says.textContent = note ? note[document.documentElement.lang === 'he' ? 1 : 0] : w.note; page.setAttribute('aria-label', w.title); }; say();
   new MutationObserver(say).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   /** As many in a row as makes the pictures largest. Too many moves for one screen: the list moves, and the buttons stay. */
   const fit = () => { const { width: w, height: h } = all.getBoundingClientRect(), n = moves.length, size = k => Math.min(w / k, h / Math.ceil(n / k) * .82); let best = 1; for (let k = 2; k <= n; k++) if (size(k) > size(best)) best = k; const long = size(best) < SMALLEST; if (long) best = Math.max(1, Math.floor(w / SMALLEST)); all.style.setProperty('--n', best); all.style.gridAutoRows = long ? `${w / best * 1.15}px` : ''; };
   const draw = () => { fit(); const c = cube(); all.querySelectorAll('canvas').forEach((e, i) => small(e, c, moves[i])); };
   const shut = () => { if (page.hidden) return; page.hidden = true; all.replaceChildren(); document.documentElement.style.overflow = ''; bar.menu(false); open.focus({ preventScroll: true }); };
-  const close = () => { shut(); if (ours) { ours = false; history.back(); } };
+  const close = () => { shut(); if (ours) { ours = false; closing = true; history.back(); } };
   open.onclick = () => {
     bar.menu(true); page.hidden = false; document.documentElement.style.overflow = 'hidden'; say();
     all.replaceChildren(...moves.map(m => { const t = name(m), c = el('figcaption', t.length > 3 ? 'words' : '', t), f = el('figure', '', c, el('canvas')); f.onclick = close; return f; })); draw(); back.focus({ preventScroll: true });
@@ -34,5 +34,5 @@ export function list({ moves, small, cube, bar, keep = () => {}, name = m => m, 
   };
   back.onclick = done.onclick = close; page.onkeydown = e => { if (e.key === 'Escape') close(); };
   addEventListener('resize', () => { if (!page.hidden) draw(); });
-  addEventListener('popstate', () => { if (!page.hidden) { ours = false; shut(); } if (!document.getElementById('guide').hidden) keep(); });
+  addEventListener('popstate', () => { const own = closing || !page.hidden; closing = false; if (!page.hidden) { ours = false; shut(); } if (own && !document.getElementById('guide').hidden) keep(); });      // another popstate is a link into the app (link.js): its address must stay as it is
 }
