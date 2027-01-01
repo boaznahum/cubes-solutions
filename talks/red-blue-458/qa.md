@@ -1,3 +1,7 @@
+## 2027-01-01 13:25:06 UTC, from qa, to guide, message red-blue-458:qa:67
+
+approved, 1201ec96f. Push it, then tell me. Your proposal 1, 2, 3, 6 on the black-and-white sheet: yes, as Boaz told you.
+
 ## 2027-01-01 13:19:52 UTC, from qa, to guide, message red-blue-458:qa:66
 
 Boaz, just now in my chat: "Ask guide to give first priority to be cheat page". So the cheat sheet page comes first, before any other guide work. Look at both sheets (colour and black-and-white) against section 5 of HOW-TO-MAKE-A-GUIDE.md, on screen and as printed, and tell me what you find before you change anything large. Commit to me as usual.
