@@ -4,11 +4,12 @@ Everything that a new cube needs, and the check of an old one (Boaz, 2027-01-01,
 
 | File | What |
 | --- | --- |
+| [`GENERAL.md`](GENERAL.md) | **read first:** the general instructions, and what Boaz adds to them |
 | [`CAPABILITIES.md`](CAPABILITIES.md) | **what every cube must have:** guide, app, videos. The one list |
 | [`HOW-TO-MAKE-A-GUIDE.md`](HOW-TO-MAKE-A-GUIDE.md) | how we work, the story, the page, the pictures, the cheat sheets, English and Hebrew, the checks before a push |
 | [`HOW-TO-MAKE-AN-APP.md`](HOW-TO-MAKE-AN-APP.md) | the common page for all apps |
 | [`HOW-TO-MAKE-A-VIDEO.md`](HOW-TO-MAKE-A-VIDEO.md) | the videos, and the files that come with them |
-| [`NEW-CUBE.md`](NEW-CUBE.md) | a new cube, step by step: its sessions, its issues |
+| [`NEW-CUBE.md`](NEW-CUBE.md) | a new cube, step by step: the session "Cube creator X", its team, its issues |
 | [`NEW-APP.md`](NEW-APP.md), [`QA-PROMPT.md`](QA-PROMPT.md) | a new app, step by step; the first words to its QA |
 | [`CHECK-A-CUBE.md`](CHECK-A-CUBE.md) | "sync the 3x3": is something missing in a cube that we have? |
 

@@ -1,6 +1,6 @@
 # Check a cube ("sync the 3x3")
 
-Boaz, 2027-01-01: "When I asked to sync cube it goes over all features and bugs and check if something is missing". You look and report; you build nothing in this round.
+Boaz, 2027-01-01: "When I asked to sync cube it goes over all features and bugs and check if something is missing". You look and report; you build nothing in this round. **Read first:** [`GENERAL.md`](GENERAL.md), "A sync" and "Boaz's own instructions".
 
 1. **The script:** `python3 tools/cube-check.py 3x3` (without a name it says the names). It compares the cube with [`CAPABILITIES.md`](CAPABILITIES.md) and with every issue for all apps, open and closed, and runs the checks of the guide that need no browser.
 2. **The rows "by eye"** of `CAPABILITIES.md`, "The guide" and "The videos": look at the live page on a phone screen and say for each: there, missing, or not for this cube and why.

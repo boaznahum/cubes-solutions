@@ -55,6 +55,7 @@ apps/                       web pages that do something with a guide
   bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through all steps, from a full scramble (see its README)
   skewb/                    reads a Skewb from six photos and guides to the solved one (see its README)
 how-to-create-a-cube/       everything needed for a new cube, and to check an old one (the skill cube)
+  GENERAL.md                read first: the general instructions
   CAPABILITIES.md           the one list of what a cube must have: guide, app, videos
   HOW-TO-MAKE-A-GUIDE.md, HOW-TO-MAKE-AN-APP.md, HOW-TO-MAKE-A-VIDEO.md
   NEW-CUBE.md, NEW-APP.md, QA-PROMPT.md, CHECK-A-CUBE.md    what the skill does, step by step
