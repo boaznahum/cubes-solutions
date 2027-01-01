@@ -99,7 +99,7 @@ keep() {    # the work to the branch of the role, and the memory
   fi
   git push -q origin "HEAD:refs/heads/claude/role-$1" || { echo "not pushed"; exit 1; }
   memory() { printf 'Saved %s, commit %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$(git rev-parse --short HEAD)" "$text"; }
-  put "memory/$1.md" "Memory of $1" memory || exit 1
+  put "memory/$1.md" "Memory of $1" memory || { echo "!!! YOUR MEMORY WAS NOT SAVED ($1). What is kept is the older one. Save it again before a clear or a shut-down."; exit 1; }
 }
 show() {    # ID: all that a session of this role must know
   load "$1"; local cube=${1%-*} job=${1##*-} all own t
