@@ -1,4 +1,6 @@
-# Sync the capabilities
+# Sync the capabilities ("sync")
+
+**This is what "sync" means** (Boaz, 2027-01-01), in every chat. To compare one cube with the list is a check: [`CHECK-A-CUBE.md`](CHECK-A-CUBE.md).
 
 Boaz, 2027-01-01 (#269): `CAPABILITIES.md` holds the last commit that was scanned; "all commits since this commit are scanned for new features and bug found"; "a races must be avoided so in my cube manager can start the skill but the skill start in new session till it finish".
 
