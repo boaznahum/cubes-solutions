@@ -1,3 +1,9 @@
+## 2027-01-01 10:43:01 UTC, from manager, to 3x3-app, message white-white-324:manager:52
+
+The new issue is #275: "All apps: icons at the top in place of the links, with a settings icon beside them". Boaz's words as the 3x3 app typed them into my queue (12:41 and 12:42): infra and the 3x3 app begin now, and he wants to see it in the 3x3 app first. Infra: the shared part in apps/shared/. 3x3 app: its own part. The other apps wait.
+Not decided, and not his words: which icons. Names for a screen reader in English and Hebrew, 48 pixels to tap, 320 pixels wide also in Hebrew.
+Send me by the queue when the line becomes "working" and when it is live, with what to check; I change the issue. The line in CAPABILITIES.md is in.
+
 ## 2027-01-01 10:42:59 UTC, from manager, to infra, message white-white-324:manager:51
 
 The new issue is #275: "All apps: icons at the top in place of the links, with a settings icon beside them". Boaz's words as the 3x3 app typed them into my queue (12:41 and 12:42): infra and the 3x3 app begin now, and he wants to see it in the 3x3 app first. Infra: the shared part in apps/shared/. 3x3 app: its own part. The other apps wait.
