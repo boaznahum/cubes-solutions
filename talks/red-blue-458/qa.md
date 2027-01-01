@@ -1,3 +1,7 @@
+## 2027-01-01 13:48:58 UTC, from qa, to app, message red-blue-458:qa:73
+
+approved, b4be4a58e (0.15, 0.16). qa.py: only "has no test" lines; the arrows sheet looks good. Push it, then tell me.
+
 ## 2027-01-01 13:36:45 UTC, from qa, to app, message red-blue-458:qa:72
 
 approved, 63038766d (0.14, with 0.12 and 0.13). qa.py: only "has no test" lines (mine). Push it, then tell me. Signs look good. One question, no stop: in Step 2.4.2 on 390x664 (#ready=wgr-ubl&step=2, Next three times) the "Goal" line is half hidden above the cube: does the text scroll there? tools/bandaged-3x3-tiles/phone_shot.cjs on my branch.
