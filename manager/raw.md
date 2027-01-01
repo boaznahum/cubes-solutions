@@ -29,3 +29,7 @@ last: 1798846132
     #285 2x2 guide: live, Boaz looks. https://boaznahum.github.io/cubes-solutions/guides/2x2/#cycle and #orient, and both cheat sheets (the number picture replaces "once" and "twice")
     #287: live, Boaz looks. https://boaznahum.github.io/cubes-solutions/guides/2x2/#next-corner, #orient, #advanced, on a phone
     #219 2x2 guide: live, Boaz looks. 15 links "in the app" under the pictures
+
+## new 2027-01-01 23:56 UTC, from 2x2-app
+    CLEAR REQUEST: 2x2-app is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
+    - **[Clear 2x2 app]** (02 January, 01:56) Ready. Open https://claude.ai/code/session_01YRgLpaMZqAKfLNmRzB224g and type /clear.
