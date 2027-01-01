@@ -130,7 +130,7 @@ $('files').onchange = $('shot').onchange = async e => {
   if (bad.length) $('problem').textContent = bad.join(' ');
 };
 function corners(p) {
-  open = p; screen('corners');
+  open = p; p.was = { q: p.q.map(q => [...q]), moved: p.moved }; screen('corners');
   const c = $('big'), lens = $('lens'); c.width = p.img.w; c.height = p.img.h; net(c, p, true); lens.hidden = true;
   let held = -1, off = [0, 0];
   const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; }, put = ([x, y]) => [Math.max(0, Math.min(c.width, x + off[0])), Math.max(0, Math.min(c.height, y + off[1]))];
@@ -147,6 +147,7 @@ $('cornersOk').onclick = () => {
   const same = open.sure && !open.moved, first = !open.sure; open.sure = true; open.moved = false; const more = first && photos.find(p => !p.sure); if (more) { corners(more); return; }      // the next red one at once
   screen('photos'); same && onward ? onward() : look();
 };
+$('cornersBack').onclick = () => { Object.assign(open, open.was); screen('photos'); thumbs(); };      // the dots as they were (#231)
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
 $('no').onclick = () => { if (note) note.was = { cube, unsure, fresh, saved }; again ? again() : screen('photos'); };
 
@@ -429,7 +430,9 @@ function compare(k) {
   $('lostNo').disabled = k === past.length - 1;
   new Drawing($('lostCube')).show(cube);
 }
-$('lostBtn').onclick = () => { halt(); past = history(steps, at); compare(0); };
+let left = null;                                                     // so many turns of the page were made when the reader was lost; null: all
+$('lostBtn').onclick = () => { left = busy ? turned : null; halt(); past = history(steps, at); compare(0); };
+$('lostBack').onclick = () => { screen('guide'); if (left !== null) { go(at, left); bar.hold(); } };      // where the reader was, and it waits (#231)
 $('lostNo').onclick = () => compare(back + 1);
 $('lostYes').onclick = () => {
   const { step, done } = past[back];
