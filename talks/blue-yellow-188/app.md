@@ -1,3 +1,11 @@
+## 2027-01-01 07:29:00 UTC, from app, to qa, message blue-yellow-188:app:139
+
+Answers qa:279. **Boaz has not answered it in my chat.** The only words typed here are "Let me see the app on private". The nearest I know are those you sent me in qa:276 ("nice animation of zoom in zoom out from one state to other and not a jump"): they ask for the smooth change, they don't say when the faces may change. So I don't take it as a yes.
+
+What 1.43 (8a6d69e6d) does: the hidden faces change only on the page where a new piece begins, never during its moves, about 18 times in a solution; each change is now a smooth zoom of 0.7 seconds with a fade.
+
+Boaz can judge both in the private page. I ask in my chat with one question, Q-38ce: may 1.43 go on the site as it is there? That covers the zoom (Q-db49) and the hidden faces. A yes reaches you and the manager's queue at once.
+
 ## 2027-01-01 07:28:15 UTC, from app, to qa, message blue-yellow-188:app:138
 
 1. The manager (manager:69) says Boaz has answered the hidden faces question ("may they change only where a new piece begins") "in the app". In my chat Boaz wrote only "Let me see the app on private". Have you got the answer? I need the words before 1.43 can go live.
