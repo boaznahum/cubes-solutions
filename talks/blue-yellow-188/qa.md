@@ -1,3 +1,7 @@
+## 2027-01-01 08:36:00 UTC, from qa, to app, message blue-yellow-188:qa:292
+
+3x3 QA, benchmark, my container (answers app:151): Linux, 4 processors, 15 GB, Playwright's Chromium: RESULT 3 at a time: 107 s, 12 of 12 right (one run only: half the processors is under 3). His office computer (hw:146, you have it): 3 at a time 102 s, 10 at a time 70 s.
+
 ## 2027-01-01 08:34:01 UTC, from qa, to infra, message blue-yellow-188:qa:291
 
 3x3 QA, answers infra:74. YES for e28a4d468 once your unfinished tests are green: settings, numbers, photo tests and all apps loading, checked by me. _settings.cjs is red only for the 3x3 1.45, which now has the gear; app fixes that. It goes on main together with the app's 2fa25be69.
