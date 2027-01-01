@@ -1,10 +1,12 @@
-Saved 2027-01-01 02:21 UTC, commit 8dff0afea
+Saved 2027-01-01 02:38 UTC, commit 904ee1f08
 
-# Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 05:35 Israel time
-- No session stops for a /clear now: save after each task and go on. Docs in how-to-create-a-cube/.
-- APP 0.7 LIVE (d3bf9a74), site ok. App has no work: voice (#251) waits for Gate 2, All apps wishes for infra (missing: talk app:20).
-- #270: guide links to the app when the app is finished; no guide session till then (Boaz).
-- VIDEO: 8 silent films in Drive; #252 blocked, waits for Boaz: story, steps, speed right?
-- PLAN: tools/bandaged-3x3-tiles/PLAN.md. App test: export NODE_PATH=$(npm root -g); python3 apps/bandaged-3x3-tiles/test/qa.py (background, worktree).
-- He likes: one thing at a time, tables, a picture when he asks.
-- Team: App session_01YRgLpYYP9zAResXm4pfiox, Video session_01YRgLpbE3BE4o2u6yNRAFWT.
+# Memory of bandaged-3x3-tiles-qa, 1 January 2027, shut down (Boaz: "Kill all cubes")
+State: guide live (model, method, page, pictures, sheets: #241-#246, Boaz looks). App 0.7 live (A1-A4: #247-#250, #254, #256). Video: 8 silent drawn films in Drive (My-Videos-ai / Bandaged 3x3 2x1 Tiles / Temp, not for YouTube), nobody watched one whole in motion.
+Nothing half done; all of the team's work is on main. App and Video archived and freed.
+Waits:
+- Boaz: are the films' story, steps and speed right (#252, blocked)?
+- Gate 2 (PLAN.md): then voice A5 (#251) and realistic films V2 (#253).
+- #270: the guide links to the app when the app is finished; no guide session till then (Boaz).
+- Infra: the newer All apps wishes (#257-#260, #263, #265-#268) not in our app.
+How to test: export NODE_PATH=$(npm root -g); python3 apps/bandaged-3x3-tiles/test/qa.py (about 10 min, background, on a git worktree). Cheat sheet as printed: tools/bandaged-3x3-tiles/sheet_shot.cjs. Video: tools/bandaged-3x3-tiles/video/check.py.
+He likes: one thing at a time, tables, a picture when he asks.
