@@ -42,6 +42,12 @@ play 2.1 1
 play 2.2 1
 text One turn is blocked.
 outline blocks B
+cases last 3
+text The guide's cubes.
+wait 1
+cases off
+lies yellow-green-red: bottom back left
+outline place top front left
 text One tile.
 outline tile right single corner
 text This corner goes on.
@@ -58,7 +64,8 @@ shadows off
 """
 BAD = {"a tile is in the way": "do D", "shadows back before it": "move R\ndo B", "shadows left before it": "do L", "nobody sees": "follow yellow-green-red: U",
        "not bring the blocks": f"shadows left back bottom\nhold orange\nfollow white-green-red: {LOOP}\ndo U", "no block": "outline white yellow",
-       "nothing is in the way": "outline blocks U", "hold orange": "do c", "no tile": "outline tile top yellow-green-red", "can't be seen": "play 2 1"}
+       "nothing is in the way": "outline blocks U", "hold orange": "do c", "no tile": "outline tile top yellow-green-red", "can't be seen": "play 2 1",
+       "is not top front left": "lies yellow-green-red: top front left", "no place": "outline place top left", "there are: cases": "cases green"}
 
 
 def same(a, st, hold):

@@ -82,15 +82,18 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=
     ox, oy, s = (v * SS for v in place)
     shadow(im, ox, oy, s, faces, far)
     still = not move or part <= 0
+    whole = not still and part < 1 and move[0] in C.WHOLE
+    if whole:                              # the shadow faces come nearer on the way, or they would cross the title; their names wait
+        far *= 1 - 0.55 * math.sin(math.pi * part)
     cyan = [t for t in go[1] if t[3] in go[0]] if go else ()
     C.draw(d, state, colour, move, part, new, cyan, ox, oy, s, faces, far)
     if go and still:
         C.arrows(d, [C.way(b, state, go[1], faces, far, ox, oy, s) for b in sorted(go[0])], s)
     small = font(max(16 if faces else 13, round(s / SS * 0.29)))
     little = bool(faces) and s / SS < 40   # the goal beside the cube: no room for the names of its faces
-    if not little:
+    if not little and not whole:
         d.text((ox - 2.15 * s, oy + 2.45 * s), "front", font=small, fill=MUTED, anchor="mm")
-    for name in faces if far == C.FAR and not little else ():
+    for name in faces if far == C.FAR and not little and not whole else ():
         x, y = C.on_screen([(1.5 + far) * k for k in C.HIDDEN[name]], ox, oy, s)
         dx, dy = {"left": (0.95, 2.1), "back": (-0.95, 2.1), "bottom": (-1.95, 1.5)}[name]
         d.text((x + dx * s, y + dy * s), name, font=small, fill=MUTED, anchor="mm")
@@ -117,7 +120,10 @@ def render(sc, move, part):
             d.text((640 * SS, (325 + 76 * (i - (len(rows) - 1) / 2)) * SS), ln, font=font(58, True), fill=C.INK, anchor="lm")
     else:
         centred(42, sc["title"], font(38, True))
-    draw_cube(im, d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], faces=sc["faces"], far=sc["far"], go=sc["go"])
+    if sc["cases"]:
+        draw_cases(d, *sc["cases"])
+    else:
+        draw_cube(im, d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], faces=sc["faces"], far=sc["far"], go=sc["go"])
     if sc["goal"]:
         draw_cube(im, d, **sc["goal"])
     if sc["moves"]:                        # the moves, the one being done in blue
@@ -156,10 +162,37 @@ def solve_line(step):
     return " ".join(solve_lines()[x] for x in of_step(step))
 
 
+def back(moves):
+    """The same moves backwards."""
+    return " ".join(m if m.endswith("2") else m[:-1] if m.endswith("'") else m + "'" for m in reversed(moves.split()))
+
+
+def draw_cases(d, part, pink):
+    """The guide's cubes of a part of step 1 (blue, orange, last), each with its number and its moves; pink: the one that is ours."""
+    seqs = C.M.PARTS[part]
+    cols = 2 if len(seqs) == 4 else 3
+    rows = -(-len(seqs) // cols)
+    wide, high = (540, 275) if cols == 2 else (400, 183)
+    s = (43 if cols == 2 else 28.5) * SS
+    for i, q in enumerate(seqs):
+        x = (640 + (i % cols - (cols - 1) / 2) * wide) * SS
+        y = (350 + (i // cols - (rows - 1) / 2) * high) * SS
+        ours = i + 1 == pink
+        state = C.run(back(q))
+        C.draw(d, state, C.blocks("step1"), None, 0, C.blocks("single corner"), (), x - 3.2 * s, y, s)
+        d.text((x - 0.3 * s, y - 0.5 * s), str(i + 1), font=font(26, True), fill=HOT if ours else C.INK, anchor="lm")
+        d.text((x - 0.3 * s, y + 0.5 * s), q, font=font(19, True), fill=HOT if ours else C.INK, anchor="lm")
+
+
 def start(what):
-    """solved, solve (the scramble of solve.txt), solve_step2.1 or solve_hold (its cube after that), then turns."""
+    """solved, solve (the scramble of solve.txt), solve_step2.1 or solve_hold (its cube after that), then turns. before MOVES: the cube
+    that these moves solve; before orange MOVES: in the hold of steps 2 and 3."""
     name, _, turns = what.partition(" ")
     st = C.START
+    if name == "before":
+        if turns.split()[:1] == ["orange"]:
+            st, turns = C.run("c"), turns.removeprefix("orange")
+        return C.run(back(turns), st)
     if name.startswith("solve_"):
         lines = list(solve_lines())
         last = of_step(name[6:].removeprefix("step"))[-1]
@@ -178,6 +211,15 @@ def one_tile(state, words):
     side, _, who = words.strip().partition(" ")
     b = C.blocks(who)
     return next((t for t in state if t[3] in b and t[1] == LOOKS[side]), None) or sys.exit(f"no tile of {who} on the {side}")
+
+
+def lies_at(state, place):
+    """The corner at this place, "top front left" as the page says it."""
+    ways = {"top": (1, 1), "bottom": (1, -1), "front": (2, 1), "back": (2, -1), "right": (0, 1), "left": (0, -1)}
+    if len({ways[w][0] for w in place.split() if w in ways}) != 3 or len(place.split()) != 3:
+        sys.exit(f"no place {place!r}: top or bottom, front or back, left or right")
+    p = tuple(v for _, v in sorted(ways[w] for w in place.split()))
+    return next(t[3] for t in state if p in t[2])
 
 
 def soft(t):
@@ -318,7 +360,7 @@ def play(script, emit=None, voiced=True, lengths=None):
     voiced False: every sentence is held long (stills.py). "guess": how long each takes is only guessed; nothing is spoken.
     lengths: the seconds of every sentence, when the voice itself is not here."""
     sc = {"title": "", "text": "", "card": "", "colour": C.BLOCKS, "state": C.START, "moves": [], "at": 0, "new": frozenset(),
-          "place": ONE, "goal": None, "faces": (), "far": C.FAR, "go": None}
+          "place": ONE, "goal": None, "faces": (), "far": C.FAR, "go": None, "cases": None}
     speed, secs, quiet, speaker, said, log, last, during, room = 1.0, 0.0, 0.0, None, [], [], [None], False, False
     promise = None                         # what "follow" said: these blocks will be there when the next "do" is over
     SOLVE[0] = "solve.txt"
@@ -359,7 +401,9 @@ def play(script, emit=None, voiced=True, lengths=None):
             elif cmd == "text":
                 if promise:
                     stop("the moves of the follow before it were not done")
-                if speaker:
+                if not arg:                # nothing to say
+                    secs = finish()
+                elif speaker:
                     secs = finish()
                     if not voiced:
                         length = 60
@@ -380,6 +424,12 @@ def play(script, emit=None, voiced=True, lengths=None):
             elif cmd == "card":            # big words, the cube on the left; "card off": the cube alone again
                 secs = finish()
                 sc["card"], sc["place"] = ("", ONE) if arg == "off" else (arg, LEFT)
+            elif cmd == "cases":           # cases last 3 = the guide's cubes of 1.4 with their moves, the third in blue; cases off
+                secs = finish()
+                part, _, ours = arg.partition(" ")
+                if part != "off" and part not in C.M.PARTS:
+                    stop("there are: cases " + ", ".join(C.M.PARTS))
+                sc["cases"] = None if part == "off" else (part, int(ours or 0))
             elif cmd == "colour":
                 sc["colour"] = C.blocks(arg)
             elif cmd == "show":
@@ -388,21 +438,28 @@ def play(script, emit=None, voiced=True, lengths=None):
             elif cmd == "same":            # stops if the cube isn't this one: our slow turns end where the story's do
                 if sc["state"] != start(arg):
                     stop(f"the cube is not {arg!r}")
-            elif cmd == "outline":         # blocks by their colours; "blocks U": those with a tile in the way of U
+            elif cmd == "outline":
+                sc["go"] = None            # blocks by their colours; "blocks U": those with a tile in the way of U
                 if arg.startswith("blocks "):
                     sc["new"] = frozenset(t[3] for t in C.in_the_way(sc["state"], arg.split()[1]))
                     if not sc["new"]:
                         stop(f"nothing is in the way of {arg.split()[1]}")
+                elif arg.startswith("place "):     # whatever corner lies there: outline place top front left
+                    sc["new"] = frozenset([lies_at(sc["state"], arg[6:])])
                 elif arg.startswith("tile "):      # one tile: outline tile front yellow-blue-red, right single corner
                     sc["new"] = frozenset(one_tile(sc["state"], x) for x in arg[5:].split(","))
                 else:
                     sc["new"] = C.blocks(arg)
-            elif cmd == "follow":          # follow yellow green red: F R F' ... = what these moves will do with these blocks
+            elif cmd == "lies":            # lies white-blue-red: top back left = stops if the words of the script would be wrong
+                who, _, place = arg.partition(": ")
+                if C.blocks(who) != {lies_at(sc["state"], place)}:
+                    stop(f"{who} is not {place}")
+            elif cmd in ("follow", "way"):          # way: the same picture, but the moves come later, or not at all. follow yellow green red: F R F' ... = what these moves will do with these blocks
                 who, _, moves = arg.partition(":")
                 who, after = C.blocks(who), C.run(moves, sc["state"])
                 for b in who:
                     C.way(b, sc["state"], after, sc["faces"])
-                sc["new"], sc["go"], promise = who, (who, after), (who, after)
+                sc["new"], sc["go"], promise = who, (who, after), (who, after) if cmd == "follow" else None
             elif cmd == "goal":            # goal 1 5 all: step 1 of the solve, 5 seconds, what is in colour then; "keep" at the end
                 sc["moves"] = []
                 step, t, words = arg.split(" ", 2)

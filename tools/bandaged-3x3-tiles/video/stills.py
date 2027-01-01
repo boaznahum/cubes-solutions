@@ -21,7 +21,7 @@ def sheets(script, out):
         # held for a second or more: a scene (the voice counts as very long here); not the same scene twice
         if n >= K.FPS and pic.func is K.render:
             sc = pic.args[0]
-            key = repr([sc[k] for k in ("text", "title", "card", "place", "faces", "state", "new", "go", "moves")] + [bool(sc["goal"])])
+            key = repr([sc[k] for k in ("text", "title", "card", "place", "faces", "state", "new", "go", "moves", "cases")] + [bool(sc["goal"])])
             if key != before[0]:
                 held.append(pic)
             before[0] = key

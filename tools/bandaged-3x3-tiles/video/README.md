@@ -1,6 +1,6 @@
 # Bandaged 3x3 with 2x1 tiles: the videos
 
-**Status (1 January 2027):** V1 (#252). The script of part 1, the story, and its stills are with the QA. No voice yet (after Gate 2); the realistic films are V2. Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md) and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
+**Status (1 January 2027):** V1 (#252). The QA said yes to the story; its silent film is in Drive, `Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`. The scripts of the steps (parts 2 to 8) are with the QA. No voice yet (after Gate 2); the realistic films are V2. Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md) and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
 
 **The words are those of the page on the site** (`guides/bandaged-3x3-tiles/index.html`), not of `words.json`.
 
@@ -25,6 +25,12 @@ As in the [2x2](../../2x2/video/README.md): `voice`, `room hebrew`, `solve FILE`
 | `outline tile front yellow-blue-red, right single corner` | pink round single tiles: the side, then the block |
 | `move R` | turns without writing the letters |
 | `hold orange` / `hold white` | the whole cube, slowly, to the hold of steps 2 and 3, and back to that of step 1 |
+| `outline place top front left` | pink round the corner that lies there |
+| `lies white-blue-red: top back left` | shows nothing: it stops if the corner isn't there, so the words can't be wrong |
+| `cases last 3` / `cases off` | the guide's cubes of step 1 that need a sequence (`blue`, `orange`, `last`), each with its moves; the third one in blue |
+| `show before MOVES` / `show before orange MOVES` | the cube that these moves solve; `orange`: in the hold of steps 2 and 3 |
+| `way ...` | as `follow`, but the moves come later or not at all |
+| `text` with nothing | no words, before another cube comes: picture first, then its sentence |
 | `outline blocks U` | pink round the blocks with a tile in the way of `U`; it stops if nothing is |
 | `follow yellow-green-red: F R F' ...` | what the moves will do, before they are done: the block pink, its new place light blue, a purple arrow. The place is worked out, not typed; the next `do` must bring it there |
 | `goal 1 5 all`, with `keep` at the end | the goal of step 1 of the solve, 5 seconds, what is in colour then; `merge` ends it after a `do` (`play` merges by itself when the cube has reached it, so `goal 2` can be reached by `play 2.1` ... `play 2.4`) |
@@ -47,4 +53,4 @@ It stops at: a blocked turn (it names the tile), `do B` without the back face, a
 
 1 the story; 2 step 1; 3 the new hold and the loop; 4 to 7 steps 2.1 to 2.4; 8 step 3. Joined later into the full film.
 
-Next: the silent film of the story, then the scripts of the steps, each with its stills to the QA first. After Gate 2, V2 (#253): the voice, `realistic.py` on the guide's cube, thumbnails, YouTube texts, Hebrew voice, the order to the home computer, the cube in `tools/drive_videos.py`.
+Next: the silent films of the steps, after the QA's yes to their scripts. After Gate 2, V2 (#253): the voice, `realistic.py` on the guide's cube, thumbnails, YouTube texts, Hebrew voice, the order to the home computer, the cube in `tools/drive_videos.py`.
