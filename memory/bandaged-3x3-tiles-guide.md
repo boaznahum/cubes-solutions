@@ -1,10 +1,9 @@
-Saved 2027-01-01 21:34 UTC, commit b23ff5e5f
+Saved 2027-01-01 21:47 UTC, commit b23ff5e5f
 
 # Memory of bandaged-3x3-tiles-guide, 1 January 2027, late evening Israel time
 
-**Live now** (main b5484fb46): the guide with the OLD story, and both cheat sheets with two pages (black-and-white approved by Boaz, "Approved, do the color"). https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/
-
-**IN WORK, NOT on main: Boaz's new story, commit b23ff5e5f on my branch.** Boaz is reading it ("Let me read the guide"; he has the one-file copy Bicube-guide-new-2.html in the chat). **Push to main only after his yes AND the QA's "approved" for the newest commit.** The QA approved 9806cabe7; b23ff5e5f (the numbers) is asked in guide:51. Then: merge main, compare my files with the approved commit, run all checks, `git push origin HEAD:main`, look at the live pages, give him the links WITH "?new=N" (his browser printed a saved old page), tell the QA.
+**Live now** (main b23ff5e5f, 1 January): the NEW story in the guide and both cheat sheets. Boaz: "Publish and give me link I want to read in browser". He got the links with ?new=3; next time a higher number (his browser keeps old pages). He is reading it: wait for his comments.
+**His order** "Tell qa ti fix the app and the video": given to the QA in guide:52, with the list of changes.
 
 **What he decided, 1 January (also in guides/bandaged-3x3-tiles/README.md)**
 - Step 1: each sub-step is named after its piece; 1.4 is the single corner. End of 1.3: "not in its place yet? That is right".
@@ -16,7 +15,7 @@ Saved 2027-01-01 21:34 UTC, commit b23ff5e5f
 
 **To do after that**
 1. Ask him: the same pictures with numbers on the cheat sheets too? (They say "4 times at most".)
-2. App and video must follow the new story: the QA has the list (guide:48, guide:51). model.py LAYER["straight"] is new; "turned" stays until the video is done.
+2. App and video: the QA gives out the work (guide:52). When the video no longer needs LAYER["turned"], take it out of model.py. model.py LAYER["straight"] is new; "turned" stays until the video is done.
 3. #270, links from the guide to the app: waits for the app's voice and the QA.
 4. words.json has old names: ask the QA which keys must stay.
 5. Can he read the small letters on a print of the black-and-white sheet?
