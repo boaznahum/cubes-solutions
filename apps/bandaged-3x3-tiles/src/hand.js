@@ -12,7 +12,7 @@ export function byColours(solved, { cubes }) {
   const colourOf = f => solved.colours[f + '22'], CENTRES = Object.fromEntries([...FACES].map(f => [f + '22', colourOf(f)])), full = c => CELLS.every(id => c[id]);
   const SIDES = MOVES.map((m, n) => {
     const at = names.copy().turn(upTo(n)).colours, front = NAMES[colourOf(at.F22[0])], up = NAMES[colourOf(at.U22[0])];
-    return { how: n ? `${m === 'y' ? 'Turn the whole cube to the left' : 'Tilt the whole cube away from you'}: ${front} middle square in front.` : `${big(front)} middle square in front, ${up} on top. A long tile is two squares.`, cells: [1, 2, 3].flatMap(r => [1, 2, 3].map(k => [at[`F${r}${k}`], (k - 1) / 3, (r - 1) / 3, 1 / 3, 1 / 3])) };
+    return { how: n ? `${m === 'y' ? 'Turn the whole cube to the left' : 'Tilt the whole cube away from you'}: ${front} centre in front.` : `${big(front)} centre in front, ${up} on top. A long tile is two squares.`, cells: [1, 2, 3].flatMap(r => [1, 2, 3].map(k => [at[`F${r}${k}`], (k - 1) / 3, (r - 1) / 3, 1 / 3, 1 / 3])) };
   });
   /** For the search: what stands on each face, as if it were a photo */
   const seenAs = c => Object.fromEntries([...FACES].map(f => [f, { far: WAY[0].map(k => Object.fromEntries(Object.keys(NAMES).map(x => [x, c[cell(f, k)] === x ? 0 : 45]))), long: null }]));
