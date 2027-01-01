@@ -23,7 +23,7 @@ import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else GUIDE
-VERSION = "0101bw1"                 # in the page's picture links: a new one when the pictures change
+VERSION = "0101bw2"                 # in the page's picture links: a new one when the pictures change
 S = 30                              # one sticker, in the pictures' own units
 FAR = 3.05                          # how far out a hidden face floats
 SHADE = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e6e6e6", (1, 0, 0): "#d9d9d9"}
@@ -278,11 +278,16 @@ def step4a():
         yellow = lambda s, at: next(n for n in M.normals(at) if M.col(s, at, n) == "yellow")
         for k in CROSS:
             p.show(M.pos(k), yellow(st, M.pos(k)), bold=M.pos(k) in ways)
+        signs = []
         for a, b in ways.items():                            # from where the yellow is to where it ends (#277)
             near = .3 * S if a[0] * b[0] + a[2] * b[2] == 0 else 0     # neighbours: a little towards the other one
             (x0, y0), (x1, y1) = ([q + near * c for q, c in zip(p.at(i, yellow(s, i)), (j[0], j[2]))] for s, i, j in ((st, a, b), (end, b, a)))
             out_ = (y1 - y0) * -x0 - (x1 - x0) * -y0          # > 0: the centre is on the left
-            p.arrow((x0, y0), (x1, y1), math.copysign(.3, -out_) if abs(out_) > 1 else .62, (.1, 0) if near else (.4, .1), fine=True)
+            bow = math.copysign(.3, -out_) if abs(out_) > 1 else .62
+            if yellow(st, a)[1] != yellow(end, b)[1]:        # it turns over
+                signs.append(F.turn_sign((x0, y0), (x1, y1), bow * S, .27 * S, "#000"))
+            p.arrow((x0, y0), (x1, y1), bow, (.1, 0) if near else (.4, .1), fine=True)
+        p.over += signs
         p.front()
         out.append(figure(title, (words or "as L, U, as line", p.save(f"yellow-{name}.svg", f"Yellow cross, seen from above. {title}. {seq}."))))
     return out

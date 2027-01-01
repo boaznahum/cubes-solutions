@@ -276,20 +276,37 @@ def moved_edges(st0, seq):
     return {p: M.where(st1, M.colours(st0, p)) for p in M.layer(1) if M.kind(p) == "edge" and st0[p] != st1[p]}
 
 
+def turn_sign(a, b, bow, r, colour="#6a14bd"):
+    """The round sign of an edge that turns over, at the middle of the arrow a -> b: a round arrow in a white disc, as the app's turnsOver()."""
+    d, end, q = math.hypot(b[0] - a[0], b[1] - a[1]), -.9, .52 * r
+    x, y = (a[0] + b[0]) / 2 + (b[1] - a[1]) / d * bow / 2, (a[1] + b[1]) / 2 - (b[0] - a[0]) / d * bow / 2
+    at = lambda t: f"{q * math.cos(t):.2f},{q * math.sin(t):.2f}"
+    return (f'<g transform="translate({x:.1f},{y:.1f})"><circle r="{r:.1f}" fill="#fff" stroke="{colour}" stroke-width="{.13 * r:.2f}"/>'
+            f'<path d="M{at(.2)} A{q:.2f},{q:.2f} 0 1 1 {at(end - .25)}" fill="none" stroke="{colour}" stroke-width="{.24 * r:.2f}"/>'
+            f'<path transform="translate({at(end)}) rotate({math.degrees(end):.1f})" d="M{-.42 * r:.2f},{-.2 * r:.2f} L{.42 * r:.2f},{-.2 * r:.2f} L0,{.42 * r:.2f} Z" fill="{colour}"/></g>')
+
+
 def yellow_ways(f, st0, seq, x, y, c):
-    """On a top view: an arrow for each edge that seq moves, from where its yellow is to where its yellow ends (#277)."""
+    """On a top view: an arrow for each edge that seq moves, from where its yellow is to where its yellow ends, with a sign if the edge turns over (#277)."""
     st1, strip = M.run(seq, st0), 1.5 + .08 + .16           # the middle of a side's strip, in stickers from the centre
+    signs = []
     for a, b in moved_edges(st0, seq).items():
-        ends = []
+        ends, up = [], []
         for st, p, other in ((st0, a, b), (st1, b, a)):
             n = next(n for n in M.normals(p) if M.col(st, p, n) == "yellow")
+            up.append(n[1])
             at = [p[i] if n[1] else strip * n[i] for i in (0, 2)]
             if a[0] * b[0] + a[2] * b[2] == 0:             # neighbours: a little towards the other one, so that two arrows at one edge don't meet
                 at = [at[k] + .24 * other[i] for k, i in enumerate((0, 2))]
             ends.append((x + (at[0] + 1.5) * c, y + (at[1] + 1.5) * c))
         (ax, ay), (bx, by) = ends
         out = (by - ay) * (x + 1.5 * c - ax) - (bx - ax) * (y + 1.5 * c - ay)     # > 0: the centre is on the left
-        purple_arrow(f, *ends, .13 * c, math.copysign(.3 * c, -out) if abs(out) > 1 else .55 * c)
+        bow = math.copysign(.3 * c, -out) if abs(out) > 1 else .55 * c
+        purple_arrow(f, *ends, .13 * c, bow)
+        if up[0] != up[1]:
+            signs.append(turn_sign(*ends, bow, .2 * c))
+    assert len(signs) == 2
+    f.p += signs                                            # over all the arrows
 
 
 def pink_edges(f, places, x, y, c):
