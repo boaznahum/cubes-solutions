@@ -139,7 +139,7 @@
 | Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | #260 | #260 | #260 | #260 | yes | #260 |
 | Six photos on one page: camera, gallery, four dots (#261) | yes | yes | yes | yes | yes | yes |
 | A "Save" button on "Is this your cube?" (#262) | yes | yes | yes | yes | yes | yes |
-| On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | #263 | #263 | #263 | #263 | yes | #263 |
+| On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | #263 | #263 | #263 | yes | #263 |
 | An arrow from the piece to its place, before the moves (#265) | #265 | #265 | #265 | #265 | yes | #265 |
 | Small signs on pieces: done, wrong, safe (#266) | #266 | #266 | #266 | #266 | yes | #266 |
 | Help lessons beside the cube during a step, which return to it (#267) | #267 | #267 | #267 | #267 | yes | #267 |
