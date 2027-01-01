@@ -32,3 +32,7 @@ last: 1798796237
 ## new 2027-01-01 09:39 UTC, from manager
     CLEAR REQUEST: manager is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube manager]** (01 January, 11:39) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
+
+## new 2027-01-01 09:39 UTC, from polaris-guide
+    CLEAR REQUEST: polaris-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris guide]** (01 January, 11:39) Ready. Open https://claude.ai/code/session_01YRgLpbnSLpJLCGC6ofinZC and type /clear.
