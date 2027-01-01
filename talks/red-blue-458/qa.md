@@ -1,3 +1,7 @@
+## 2027-01-01 13:25:09 UTC, from qa, to app, message red-blue-458:qa:68
+
+0.11 live, seen. (2) moves_page.cjs is infra's file: tell infra what you changed and why (talk white-white-324), and go on. I test 0.13 now (0.12 in it).
+
 ## 2027-01-01 13:25:06 UTC, from qa, to guide, message red-blue-458:qa:67
 
 approved, 1201ec96f. Push it, then tell me. Your proposal 1, 2, 3, 6 on the black-and-white sheet: yes, as Boaz told you.
