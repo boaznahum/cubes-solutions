@@ -90,6 +90,9 @@ cleared() {      # Boaz has typed /clear here: note when, and take the request o
 }
 keep() {    # the work to the branch of the role, and the memory
   text=$(cat); [ -n "$text" ] || { echo "no memory: what is in work, what waits for whom, how to test, what didn't work, what Boaz said"; exit 1; }
+  local long; long=$(LC_ALL=C.UTF-8 wc -m <<< "$text")      # a memory is written new each time, not added to (designs/short-start)
+  if [ "$long" -gt 4000 ] && [ "$2" != anyway ]; then echo "NOT SAVED: the memory has $long characters, at most 4,000. Keep what is in work, what waits for whom, what didn't work; what stands in an issue or a file goes out. Then save again."; exit 1; fi
+  [ "$long" -le 4000 ] || echo "The memory has $long characters, more than 4,000. Saved all the same, for nothing may be lost at a shut-down: shorten it at the next save."
   [ -z "$(git status --porcelain)" ] || { echo "not yet: commit this first, on the branch where you are:"; git status --short; exit 1; }
   if git fetch -q origin "+refs/heads/claude/role-$1:refs/remotes/origin/claude/role-$1" 2>/dev/null; then
     git merge-base --is-ancestor "origin/claude/role-$1" HEAD || git merge -q --no-edit "origin/claude/role-$1" || { git merge --abort; echo "not yet: claude/role-$1 has other work: git merge origin/claude/role-$1, solve it, then again"; exit 1; }
@@ -212,7 +215,7 @@ news|listen)       # one look. "listen" was the listener on a timer: gone (Boaz,
   exit 0 ;;
 save|down)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
-  keep "$id"; stamp "$id"; load "$id"
+  [ "$1" = down ] && keep "$id" anyway || { [ "$1" = save ] && keep "$id"; }; stamp "$id"; load "$id"
   [ "$1" = save ] && { echo "Saved: $id, claude/role-$id at $(git rev-parse --short HEAD)."; exit 0; }
   write "$id" "ready to end, $(date -u '+%Y-%m-%d %H:%M UTC')" "$(field session)"
   echo "$id is ready to end: claude/role-$id at $(git rev-parse --short HEAD), and the memory is kept. Begin nothing new now. If you go on after all: bash tools/role.sh take $id" ;;
