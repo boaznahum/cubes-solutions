@@ -5,6 +5,8 @@ const M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדו�
 const MANY = { white: 'לבנות', yellow: 'צהובות', blue: 'כחולות', red: 'אדומות', green: 'ירוקות', orange: 'כתומות' };
 const ltr = t => `\u2066${t}\u2069`;
 const UI = {
+  // the Tutorial (lesson.js)
+  "Tutorial": "הדרכה", "Introduction": "היכרות", "Read the moves": "לקרוא את הסיבובים", "The six steps": "ששת השלבים", "The cube looks broken": "הקובייה נראית מקולקלת", "Looks broken?": "נראית מקולקלת?", "The centres": "המרכזים", "An edge": "צלע", "A corner": "פינה", "The place of a piece": "המקום של חלק", "Opposite colours": "צבעים מנוגדים", "Six steps": "שישה שלבים", "The letters": "האותיות", "Two corners are left": "נשארו שתי פינות", "Keep going": "ממשיכים", "It comes back": "היא חוזרת", "The pieces and the colours": "החלקים והצבעים", "What R, U and R' mean": "מה זה R, U ו-R'", "The goal of each step": "המטרה של כל שלב", "Why that is normal in Step 6": "למה זה בסדר בשלב 6", "Try it": "לנסות", "To your step": "לשלב שלכם", "Skip to the next lesson": "לדלג לשיעור הבא", "Back to your step": "חזרה לשלב שלכם",
   // the first screen
   'Beginner 3x3: guided': 'קובייה 3x3 למתחילים: פתרון מודרך', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'Home': 'דף הבית',
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פשוט הקשיבו לקול.',
