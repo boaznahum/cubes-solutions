@@ -103,7 +103,7 @@ has "clear: the asked session reads it" "Clear request for x-qa" "$(listen qa)"
 has "clear: noted as asked" "state: asked" "$(inbox clear/x-qa.md)"
 start=$(as qa bash "$here/role.sh" who < /dev/null)
 has "start: the page of every role" "# Every role, at its start" "$start"; has "start: the page of its job" "# QA" "$start"
-hasnt "start: no list of long files" "Read these rules, and no others" "$start"; has "start: its talk" "talk.sh read t-1 qa" "$start"
+hasnt "start: no list of long files" "Read these rules, and no others" "$start"; has "start: its talk" "talk.sh send t-1 qa" "$start"; hasnt "start: no talk.sh read" "talk.sh read" "$start"
 long=$(cat "$here/../rules/start/all.md" "$here/../rules/start/qa.md" | wc -m)
 [ "$long" -le 6000 ] && ok "start: both pages at most 6,000 characters" || bad "start: both pages are $long characters"
 big=$(printf 'x%.0s' {1..4001})
@@ -138,6 +138,15 @@ has "clear: due at 60% of the context, again at 75%, not while one is open" "240
 # at a shut-down nothing may be lost: a long memory is saved all the same, and it says so
 out=$(as guide bash "$here/role.sh" down <<< "$big")
 has "memory: down says that it is too long" "Saved all the same" "$out"; has "memory: down keeps it" "xxxx" "$(inbox memory/x-guide.md)"
+
+# a role taken in a short clone gets the newest main, also when the clone has no common commit of the two
+(cd "$tmp/seed" && git switch -q main && git switch -q -c claude/role-x-app && echo app > app.txt && git add app.txt && git commit -q -m "work of the app" && git push -q origin claude/role-x-app
+ git switch -q main; for n in 1 2 3 4; do echo $n > new.txt; git add new.txt; git commit -q -m "main $n"; done; git push -q origin main)
+git clone -q --depth 1 --no-single-branch "file://$tmp/origin.git" "$tmp/short"
+(cd "$tmp/short" && git merge-base origin/main origin/claude/role-x-app > /dev/null) && bad "take: the clone of the test is not short" || ok "take: no common commit in the short clone"
+out=$(cd "$tmp/short" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sapp CLAUDE_PROJECT_DIR="$tmp/short" bash "$here/role.sh" take x-app 2>&1)
+has "take: it says that main is in it" "The newest main is in it" "$out"
+[ "$(cat "$tmp/short/new.txt" 2>/dev/null)$(cat "$tmp/short/app.txt" 2>/dev/null)" = 4app ] && ok "take: both are there" || bad "take: main or the work is missing: $out"
 
 # a session that looks for the first time gets the newest first, at most 2,000 characters, not the whole history
 look() { rm -rf "$tmp/new"; git clone -q "$tmp/origin.git" "$tmp/new"; again; }
