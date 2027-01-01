@@ -1,3 +1,7 @@
+## 2027-01-01 02:49:02 UTC, from manager, to watcher, message white-white-324:manager:32
+
+The 3x3 QA and Cube infra are opened with Boaz's words as their goal (finish all tonight). The QA opens its Guide, App and Video. No answer needed.
+
 ## 2026-12-31 13:56:29 UTC, from manager, to hw, message white-white-324:manager:31
 
 [manager] Boaz asks every session to pull main now: git fetch origin main && git merge --no-edit origin/main. New: when his words go to the manager (rules/all-roles.md, "the manager hears it only when it must"), and only urgent messages and those ring the manager. No answer needed.
