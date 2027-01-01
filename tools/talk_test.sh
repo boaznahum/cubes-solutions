@@ -110,7 +110,9 @@ big=$(printf 'x%.0s' {1..4001})
 has "memory: too long is refused" "NOT SAVED" "$(as qa bash "$here/role.sh" save <<< "$big")"
 hasnt "memory: and really not saved" "xxxx" "$(inbox memory/x-qa.md)"
 has "memory: 3,900 characters are saved" "Saved: x-qa" "$(as qa bash "$here/role.sh" save <<< "${big:0:3900}")"
-echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
+(cd "$tmp/qa" && mkdir -p .claude tools && cp "$here/../.claude/settings.json" .claude/ && cp "$here/extras.py" tools/ && git add -A && git commit -q -m extras && python3 tools/extras.py on pages > /dev/null)
+ready=$(echo "memory of qa" | as qa bash "$here/role.sh" clear-ready)
+has "extras: clear-ready says it" "All extra tools are off" "$ready"; has "extras: and they are" "pages: off" "$(cd "$tmp/qa" && python3 tools/extras.py)"
 has "clear: the manager is told" "CLEAR REQUEST: x-qa is ready" "$(inbox manager/raw.md)"
 has "clear: with the line for Boaz" "type /clear" "$(inbox manager/raw.md)"
 echo '{"source":"compact"}' | as qa bash "$here/role.sh" who >/dev/null
