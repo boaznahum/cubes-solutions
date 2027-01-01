@@ -1,13 +1,11 @@
-Saved 2027-01-01 00:31 UTC, commit be97a455
+Saved 2027-01-01 00:40 UTC, commit ae80f018
 
 Role bandaged-3x3-tiles-video. Opus, medium. QA: bandaged-3x3-tiles-qa (talk red-blue-458, I am "video").
 
-NO LONGER PAUSED: the fixed guide is live on main (b5dafa45, qa:41), merged into my branch. Follow the page on the site; words.json isn't the source.
+ORDER: qa:38, qa:41, qa:44. V1 (#252): silent drawn films, story then steps, by the page on the site (not words.json). Commit only on my branch. No voice (after Gate 2); realistic films are V2. Boaz's words: each sub-step Now, goal, what to do; no numbers for places; "corner", "centre", "face".
 
-ORDER NOW: qa:38 and qa:41. V1 (#252): script and silent drawn film of the story, then the steps. Script and stills to the QA before anything long. No voice (after Gate 2); realistic films are V2. A changed step is redone alone. Boaz's words: each sub-step Now, goal, what to do; only forward; no numbers for places; "corner", "centre", "face"; a letter is a place; a turn of the whole cube is drawn.
-
-WHERE I AM (commit be97a455, my branch, not on main; all in tools/bandaged-3x3-tiles/video/, README.md is up to date):
-- part1-story.txt done, about 2:45; stills looked at; check.py passes; a test film of 88 s went through ffmpeg in 32 s, its motion not watched.
-- Sent to the QA: video:5, two questions: is the script good; is the plan of 8 films right (1 story, 2 step 1, 3 new hold and loop, 4 to 7 steps 2.1 to 2.4, 8 step 3).
-NEXT, after the QA's answer: python3 make.py part1-story.txt --silent (in the background, about a minute; the film never in git, it goes to Drive "Temp, not for YouTube", at most 7 MB), look at frames of the turns; then the script of step 1 with stills. In the step films use "follow" (pink, light blue, purple arrow) and explain them by the page's "How to read a picture".
-Not yet tried: the voice. Slow commands under a minute, parts side by side.
+WHERE I AM (commit ae80f018, tools/bandaged-3x3-tiles/video/, README.md up to date):
+- Story: QA said yes. Silent film in Drive, My-Videos-ai / Bandaged 3x3 2x1 Tiles / Temp, not for YouTube (folder id 1h9_KN6Cs8hVc_75s2zhYlTG5t-WzQBee).
+- Plan of 8 films: yes. Scripts part2 to part8 written, stills looked at, check.py passes. Sent to the QA (video:6): are they good? Left out: the other way of 2.2, the advanced way.
+NEXT, after the QA's yes: the 7 silent films. Copy the scripts and solve.txt to the scratch folder, python3 make.py SCRIPT --silent there in the background (about 75 s for 164 s of film, uses all 4 cores: one at a time). Then ffmpeg -crf 30 -preset medium for a copy under 7 MB, look at frames of the turns, upload with create_file (base64Content = sha256:HEX:PATH), names "2 Step 1, the shape, drawn, silent.mp4" and so on.
+Not yet tried: the voice.
