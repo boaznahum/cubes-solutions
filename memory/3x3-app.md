@@ -1,9 +1,9 @@
-Saved 2027-01-01 06:38 UTC, commit 29c952ec6
+Saved 2027-01-01 06:39 UTC, commit 29c952ec6
 
 **State, 2027-01-01, about 08:45 Israel time.** Model Opus, medium. **Live: 1.42** (aead9a52d: #257, #260, #265, the lost/Back repair #223, links #219). Issues' lines and 3x3-live are set; Boaz looks.
 
 ## In work
-1. **5388185ea:** three cells of CAPABILITIES.md (3x3: yes for #257, #260, #265), waits for the QA's yes (asked in app:136); then push exactly that commit, with main merged, to main.
+1. 5388185ea (CAPABILITIES, three cells) is on main. Nothing else to push.
 2. **1.43 = the head of claude/role-3x3-app** (#258, #268; src/view.js: needed(), place()). Built, tested (qa.py 64 ok on b30a96348, red only bookkeeping) and the QA's yes (qa:266, qa:268, for 80277aaad). **Not to be published before Boaz's answer** to: may the hidden faces change only where a new piece begins (BEGINS in view.js; about 18 changes in a solution, never during the moves)? After his yes: a worktree, merge main, checks, push HEAD:main, look live, tools/issue-app-live.py for 258 and 268, the cells in CAPABILITIES.md, tell the QA.
 
 ## Waits for Boaz (asked through the QA)
