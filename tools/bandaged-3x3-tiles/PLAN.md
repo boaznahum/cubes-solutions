@@ -6,11 +6,11 @@ By the Designer, on Boaz's order, with [`CHECK-A-CUBE.md`](../../how-to-create-a
 
 **Good, nothing to do:** the guide's model, story, recipes, realistic pictures, hidden faces, figure numbers and dark mode; both sheets print on one page; the app reads real photos, solves every cube as the model does, and all its texts fit on five screens in both languages.
 
-**One issue for each thing** (Boaz, 1 January: "I don't want a global issue for all the application and also" one for this cube). Is there an "All apps" issue: only this cube's line there. "New A" to "New C": the manager opens them and puts in the numbers.
+**One issue for each thing** (Boaz, 1 January: "I don't want a global issue for all the application and also" one for this cube). Is there an "All apps" issue: only this cube's line there. #280, #281 and #282 were new.
 
 | No. | Work | Who | Waits for | Done when | Issue |
 | --- | --- | --- | --- | --- | --- |
-| 1 | The light blue outline stays to the last turn (today it goes out at the first turn, 17 of 17 times), and Step 1 has one | App | - | `node apps/shared/test/outlines.cjs bandaged-3x3-tiles` says ok | New A |
+| 1 | The light blue outline stays to the last turn (today it goes out at the first turn, 17 of 17 times), and Step 1 has one | App | - | `node apps/shared/test/outlines.cjs bandaged-3x3-tiles` says ok | #280 |
 | 2 | On a phone held sideways the first screen fits (today 196 px too high) | App | - | `test/comments.cjs 263` says FIXED | #263 |
 | 3 | Settings with a gear, and small signs on pieces: `shared/settings.js`, `shared/signs.js` | App | - | the switch takes the signs away, also after a reload | #272, #266 |
 | 4 | "Moves" in the middle of a step, and back to the same turn: `shared/moves.js` | App | - | `apps/shared/test/moves_page.cjs` knows this app and passes | #257 |
@@ -18,8 +18,8 @@ By the Designer, on Boaz's order, with [`CHECK-A-CUBE.md`](../../how-to-create-a
 | 6 | Arrows: a ring and axis when the whole cube turns (`shared/solid.js`); an arrow from the piece to its place; what the moves will do, before they turn | App | 1 | seen in Steps 1, 2.1 to 2.4 and 3, both ways | #260, #265, #259 |
 | 7 | The hidden faces nearer, the cube larger; the best view for each step | App | 6 | the cube is wider than today at 320 and 390 px, and every text still fits (`test/texts.cjs`) | #258, #268 |
 | 8 | An introduction before Step 1, with "Skip intro" | App | - | a mixed cube begins with it, one tap jumps over it | #230 |
-| 9 | "2 of 4 corners home" in Step 2; the same "Now" and "Goal" not twice in a row (Step 2.3) | App | - | seen in Steps 2.1 to 2.4, both languages | New B |
-| 10 | A check that compares the app's sentences and names with the guide's page | App | - | a word changed on a copy of the page makes it fail | New C |
+| 9 | "2 of 4 corners home" in Step 2; the same "Now" and "Goal" not twice in a row (Step 2.3) | App | - | seen in Steps 2.1 to 2.4, both languages | #281 |
+| 10 | A check that compares the app's sentences and names with the guide's page | App | - | a word changed on a copy of the page makes it fail | #282 |
 | 11 | In the app's QA: a test for the picture that comes back after the background, and one for each of #271, #272, #274, #275, #276, #279; "waits for infra" goes out of `comments.cjs`, the shared code is there | QA | - | `python3 test/qa.py live` is all ok | #196 |
 | 12 | Guide: "Matters" and "Doesn't matter" in Steps 2.1 to 2.4 and 3; the photo at the top sharper (2.5 points, needs 3); eight pictures that are taller than a computer's screen | Guide | - | `tools/guide-rules-check.py` and `tools/pictures-sharp.cjs` name only what has a reason | #238 |
 | 13 | The voice, both languages | App | 1 to 10, and the words frozen | no sentence without its clip | #251 |
