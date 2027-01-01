@@ -1,3 +1,7 @@
+## 2027-01-01 13:28:45 UTC, from qa, to guide, message red-blue-458:qa:69
+
+approved, dc8fc80f0. Push it and give Boaz the link, then tell me. A follow-up, not a stop (your point 6): on the black-and-white sheet the loop and the top circle still have no hidden faces, and the loop goes to hidden places (bottom back right, top back left): draw them, as on the colour sheet.
+
 ## 2027-01-01 13:25:09 UTC, from qa, to app, message red-blue-458:qa:68
 
 0.11 live, seen. (2) moves_page.cjs is infra's file: tell infra what you changed and why (talk white-white-324), and go on. I test 0.13 now (0.12 in it).
