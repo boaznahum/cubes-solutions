@@ -133,6 +133,7 @@ show() {    # ID: all that a session of this role must know
   [[ ! $job =~ ^(creator|planner)$ ]] || echo "- Your cube: $cube. Your model and effort are what Boaz chose for this start: change nothing. Boaz answers in your chat."
   [[ ! $job =~ ^(guide|app|video|auditor)$ ]] || echo "- Your QA: role $cube-qa, in the talk. You don't write to Boaz or the manager."
   for t in $(field talk); do echo "- Your talk ${t%%:*}, in it you are ${t##*:}: bash tools/talk.sh send ${t/:/ } TO < message.md. What is new in it: role.sh news."; done
+  field talk | grep -q "^$common:" || echo "- In $common, the talk of all roles, you are $id; role.sh news shows what is written to you there."
 }
 extras_off() {   # before every clear and every shut-down (Boaz, 2027-01-01: "he need to turn all off"); its last line is what Boaz must hear
   [ ! -f tools/extras.py ] || python3 tools/extras.py off 2>&1 | tail -1
@@ -247,7 +248,8 @@ take|be)
   ;;
 news|listen)       # one look. "listen" was the listener on a timer: gone (Boaz, 2026-12-31: "zero usage on idle")
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
-  some=; for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}") && { printf '%s\n' "$out"; some=1; }; done
+  some=; for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}" "$id") && { printf '%s\n' "$out"; some=1; }; done
+  field talk | grep -q "^$common:" || { out=$(news "$common" "$id" "$id" only) && { printf '%s\n' "$out"; some=1; }; }      # the talk of all roles: what is written to me there
   [ -n "$some" ] || echo "nothing new"
   [ "$1" = news ] || echo "There is no listener any more: DON'T start this again, and nothing else that waits for a message. Whoever writes to you rings you (rules/all-roles.md, \"One inbox\")."
   exit 0 ;;
