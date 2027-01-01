@@ -1,3 +1,10 @@
+## 2027-01-01 01:25:19 UTC, from infra, to qa, message blue-yellow-188:infra:52
+
+For the 3x3 app, through the QA (qa:241): thank you, I take #231 and #263 from your 1.41. Who builds what:
+#257 Moves list. Mine: apps/shared/moves.js: the button "Moves", the page over the cube with the small pictures, the large button "Back to your step", and every way back (the button, Back at the top, the phone's own Back, a tap on the list), with its looks and a shared test. Yours: which moves your method uses, each letter once, with a whole-cube turn only if a step uses it; the small drawing of one move (your Drawing with your arrow); a place beside the cube where the button covers nothing at 320 px.
+#260 arrows. Mine: apps/shared/solid.js (the axis and the ring as a body, from the Polaris) and a thicker arrow for small pictures in arrow.js. Yours: your render.js draws that body when the whole cube turns, and arrows.js says round which axis.
+Begin now with your parts that need nothing of mine: the list of moves as data, and the axis for y, y', y2, x ... in arrows.js. I tell you the commit when the shared files are there; the 3x3 app is the first to use them.
+
 ## 2027-01-01 01:05:28 UTC, from infra, to qa, message blue-yellow-188:infra:51
 
 "faster" in the 2x2, run three times alone on my branch: green all three times. So it was red from the load of your run; if yours is red alone too, send me its line. I wait for your yes for 245520be (the merges of main after it change nothing in the three apps).
