@@ -50,6 +50,7 @@ export const HE = {
   // step 1b: the next corner
   'Its place, highlighted in cyan, is at the top, in front, on the right.': 'הַמָּקוֹם שֶׁלָּהּ לְמַעְלָה, מִקָּדִימָה מִיָּמִין, מְסוּמָּן בִּתְכֵלֶת.',
   'Good, it is in its place.': 'יוֹפִי, הִיא ' + HER + '.',
+  'Small signs: a tick is right, a cross is not right yet, a lock is finished.': 'סִימָנִים קְטַנִּים: וִי, נָכוֹן. אִיקְס, עוֹד לֹא נָכוֹן. מַנְעוּל, גָּמוּר.',
   'Now do the moves.': 'עַכְשָׁיו עֲשׂוּ אֶת הַמַּהֲלָכִים.',
   'You know these moves.': 'אֶת ' + THESE + ' אַתֶּם מַכִּירִים.',
   'It is on top, but not in its place.': 'הִיא לְמַעְלָה, אֲבָל לֹא ' + HER + '.',

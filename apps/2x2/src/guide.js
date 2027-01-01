@@ -45,7 +45,7 @@ export const SAY = {
   fits: 'It is there already: white on top, and the two front stickers match.',
   pass: 'It goes to the left, and the next one comes beside it.',
   good: 'Good, it is in its place.',
-  moves: 'Now do the moves.',
+  moves: 'Now do the moves.', signs: 'Small signs: a tick is right, a cross is not right yet, a lock is finished.',
   same: 'You know these moves.',
   move: m => `${m}.`,
   topWrong: 'It is on top, but not in its place.',
@@ -108,12 +108,13 @@ const ROW = ['UFL', 'UBL', 'UBR'];
  *  open: {stage, intro, done}: begin in this stage, with or without its first words, with so many corners done (the reader changed the way). */
 export function script(start, rules, way, { from = 'photos', open = null } = {}) {
   const steps = [], cube = start.copy(), slow = way === 'beginner', known = new Set(), told = new Set(), see = (a, f) => cube.see(a, f), layer = down(cube);
-  let stage = open ? open.stage : 'start', round = 0, played = null, count = null, counted = [null, null];       // count: how many corners of step 1 are done; it is shown as it was when a round began
+  let stage = open ? open.stage : 'start', round = 0, played = null, count = null, counted = [null, null], safe = null, signed = !!open;       // count: how many corners of step 1 are done; it is shown as it was when a round began
   const step = s => {
     const before = cube.copy(), turn = s.acts.filter(a => a.move).map(a => a.move);
     turn.forEach(m => cube.turn(m));
     if (s.over || counted[0] !== round) counted = [round, stage === 'twist' ? ['UFL', 'UFR', 'UBR', 'UBL'].filter(at => before.see(at, 'U') === 'Y').length : count];      // (Step 3: those with yellow on top, #286)
-    steps.push({ stage, round, count: counted[1], before: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy() });
+    const lock = safe; if (s.stays) safe = s.stays;                       // the corner that stays in Step 2: its lock (signs.js)
+    steps.push({ stage, round, count: counted[1], before: [], marks: [], wait: true, ...s, turn, cube: before, after: cube.copy(), safe: lock, safeThen: safe });
   };
   const after = (marks, moves) => moves.reduce(carried, marks), orange = ats => ats.map(at => ({ at, colour: 'orange' }));
   const road = (at, to) => [...(to && to !== at ? [{ at: to, colour: 'cyan', trip: true }] : []), { at, colour: 'orange' }];
@@ -131,7 +132,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   function play(name, parts, words, marks, tail = null, arrows = []) {
     parts.forEach((moves, k) => {
       const row = moves.join(' '), last = k === parts.length - 1, sum = parts.length > 1 ? `${k + 1} of ${parts.length}` : '', say = (words[k] || []).filter(Boolean);
-      const lead = say.map((t, i) => (i || k ? t : { say: t, marks })), done = why(last && tail), base = { big: true, name, sum, sequence: moves, rule: played }, row1 = turns(moves), said = showing(lead, row1, arrows[k]).slice(0, lead.length);
+      const lead = say.map((t, i) => (i || k ? t : { say: t, marks })), done = why(last && tail), base = { big: true, name, sum, sequence: moves, rule: played, part: k, last }, row1 = turns(moves), said = showing(lead, row1, arrows[k]).slice(0, lead.length);
       const fresh = slow && moves.length > 1 && !known.has('row ' + row), again = slow && moves.length > 1 && !fresh && !k && !told.has(row);
       known.add('row ' + row); if (again) told.add(row);
       step({ ...base, title: row, acts: [...said, ...(again ? [SAY.same] : fresh ? [SAY.moves, { rest: true }] : []), ...row1, ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(marks, moves);
@@ -156,7 +157,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   for (const name of STEPS.slice(open ? STEPS.indexOf(open.stage) : !slow && layer !== null ? STEPS.indexOf('places') : 0)) {      // (Advanced: the first words have spoken of the layer that is done)
     if (cube.solved()) break;
     if (name === 'next' && count === 4) continue;
-    stage = name; round++;
+    stage = name; round++; safe = null;
     const title = STAGES[name][1], mid = open && open.stage === name && !open.intro, now = { piece: null, last: null };
     let mine = name === 'next' ? { done: ROW.slice(0, mid ? open.done : 1).map(at => cube.piece(at)) } : null;
     if (name === 'next') count = mine.done.length;
@@ -168,7 +169,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
       } else {
         count = null;
         const over = name === 'places' ? whole([down(cube)].filter(Boolean), m => (m === 'x2' ? SAY.yellowUp : SAY.turnTo[m])) : [], c = cube.copy().turn(over.map(a => a.move).join(' ')), done = next(name, rules, (a, f) => c.see(a, f)).do === 'done';
-        step({ title, acts: [SAY.step[name], ...over, ...(done ? [SAY.already[name]] : [...why(SAY.goal[name]), ...(name === 'twist' ? [SAY.noTurn, SAY.broken] : [])])], intro: true, wait: !done });
+        step({ title, acts: [SAY.step[name], ...over, ...(done ? [SAY.already[name]] : [...why(SAY.goal[name]), ...(name === 'twist' ? [SAY.noTurn, SAY.broken] : []), ...(signed ? [] : [{ say: SAY.signs, signs: true }])])], intro: true, wait: !done }); if (!done) signed = true;      // what the signs mean: once, where they first come
         if (done) continue;
       }
     } else if (mid && name !== 'next') count = name === 'first' ? 0 : null;
@@ -244,7 +245,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     if (hit.do === 'set') return turnOn(name, hit, [SAY.none1, SAY.untilOne]);
     if (!now.one) {
       const marks = orange([hit.one]); now.one = true;
-      step({ title: name, acts: [SAY.one, { say: SAY.take[1], marks, rest: true }, SAY.stays, ...whole(hold), SAY.noTurnYet], marks: after(marks, hold) });
+      step({ title: name, acts: [SAY.one, { say: SAY.take[1], marks, rest: true }, SAY.stays, ...whole(hold), SAY.noTurnYet], marks: after(marks, hold), stays: cube.piece(hit.one) });
       if (hold.length) return;
     }
     if (now.last === 'places') return void play(name, hit.rule.parts, [[SAY.roundAgain]], orange(['UFL', 'UBR', 'UBL']), null, [[['round', 'UFL', 'UBR', 'UBL']]]);
