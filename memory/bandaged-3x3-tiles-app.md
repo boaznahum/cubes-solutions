@@ -1,9 +1,9 @@
-Saved 2027-01-01 22:55 UTC, commit a825174f7
+Saved 2027-01-01 23:11 UTC, commit 303930fcd
 
 # Bandaged 3x3 app: memory, 2 January 2027, 00:00 Israel time
 QA: talk red-blue-458 (I am `app`); its session is in `role.sh list`; ring it: `inbox: message red-blue-458:app:N`.
 **Goal of Boaz (on main at the top of tools/bandaged-3x3-tiles/PLAN.md): the app is finished today, all open issues.** Small versions; the QA tests, I push after "approved", exactly that commit.
-**Live: 0.24** (main 999681f01 = 77a35eb28, the name Bicube (bandaged) 3x3). **1.0 with the voice (#251)** = a825174f7 on the branch: Boaz wrote "Words ok" on 2 January; it waits for the QA (sent). A changed word now needs a new clip: build/voice_list.mjs en|he, record, index; test/clips.mjs says what is missing. Publishing 1.0: extra files guides/index.html apps/index.html apps/shared/test/_auto.cjs apps/shared/test/_site.cjs. Asked the manager: one version scheme for all apps (Boaz), no answer yet.
+**Live: 1.0** (main 3d0021980 = a825174f7, the voice, #251; live tests ok). Boaz hasn't listened yet (samples in the chat). Nothing waits for the QA. A changed word now needs a new clip: build/voice_list.mjs en|he, record, index; test/clips.mjs says what is missing. Asked the manager: one version scheme for all apps (Boaz), no answer yet.
 **Once, cause unknown:** in a full run intro.cjs found no "Skip intro"; about 140 tries didn't repeat it. The test now prints the screen.
 **Next:** #279 free play: NOT now. Words changed in the guide: test/words.mjs names the app's sentences.
 **qa.py** known WRONG: only "issue by issue" for issues without a test (#279). Run it in the background, about 9 minutes; don't edit the main checkout meanwhile: I work in a git worktree (scratchpad/wt), push from there to the branch claude/role-bandaged-3x3-tiles-app, and merge the commit by its id in the main checkout.
