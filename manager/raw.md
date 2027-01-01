@@ -19,3 +19,6 @@ last: 1798806925
 
 ## new 2027-01-01 12:35 UTC, from polaris-qa, now
     Polaris QA (your order after manager:60, and Boaz: "if you have question, then do not shut down"): passed on to Video, Guide, App. Nobody is closed. Still to finish: Video, the check of the five films in Drive Temp; Guide and App, nothing in work as last reported; me, nothing but closing them. My questions for Boaz: none. Theirs: asked for, I send who stays and why when they answer.
+
+## new 2027-01-01 12:35 UTC, from polaris-qa
+    Polaris QA: the Video is NOT archived and stays open. I rang it: check the five films (#155), ask Boaz about the star clip (#237, #228) in its chat, wait.
