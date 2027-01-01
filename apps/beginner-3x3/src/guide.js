@@ -77,8 +77,8 @@ export const SAY = {
   shape: { dot: 'None: only a dot.', L: 'Two, next to each other: an L.', line: 'Two, opposite each other: a line.' },
   holdL: 'Turn U until the L is at the left and at the back.',
   holdLine: 'Turn U, so that the line goes from left to right.',
-  makes: { dot: 'The same moves make an L of the dot.', L: 'The same moves make a line of the L.', line: 'The same moves make the cross of the line.' },
-  makesFirst: { dot: 'These moves make an L of the dot.', L: 'These moves make a line of the L.', line: 'These moves make the cross of the line.' },
+  makes: { dot: 'The same moves make a line of the dot.', line: 'The same moves make an L of the line.', L: 'The same moves make the cross of the L.' },
+  makesFirst: { dot: 'These moves make a line of the dot.', line: 'These moves make an L of the line.', L: 'These moves make the cross of the L.' },
   cross: 'These moves make the cross.',
   right4: 'Turn U until the right edge fits the right centre.',
   backLeft: 'The edge for the back, highlighted in pink, is on the left.',
@@ -283,7 +283,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     if (hit.do === 'set') return set(name, why(hit.shape === 'L' ? SAY.holdL : SAY.holdLine), hit.moves, marks);
     const row = hit.rule.parts[0].join(' '), one = rules.filter(c => c.case === 'cross-up' && c.moves.length > 1).every(c => c.moves.join(' ') === row);       // one row for all three
     const does = ways(hit.rule.parts);
-    play(name, hit.rule.parts, [why(!one || hit.shape === 'line' && !known.has('row ' + row) ? SAY.cross : (known.has('row ' + row) ? SAY.makes : SAY.makesFirst)[hit.shape])], [], null, does.map(d => d.arrows), does.map(d => d.marks));
+    play(name, hit.rule.parts, [why(!one || hit.shape === 'L' && !known.has('row ' + row) ? SAY.cross : (known.has('row ' + row) ? SAY.makes : SAY.makesFirst)[hit.shape])], [], null, does.map(d => d.arrows), does.map(d => d.marks));
   }
 
   /** For each part of a row that makes the cross: the edges of the top that go to another place (always the same three), and the way of the yellow of each: from the square where it is to the
