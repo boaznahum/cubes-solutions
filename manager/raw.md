@@ -118,3 +118,6 @@ last: 1798813485
 
 ## new 2027-01-01 22:48 UTC, from polaris-qa
     Polaris QA: Boaz confirmed in my chat the missing features he wants in the Polaris, free play (#279) among five: "Those five". So #279 is to be built in the Polaris too, not waiting for the 3x3 (PLAN line 17). The 3x3 team should know, not to build it twice: infra's shared part first, if there is one.
+
+## new 2027-01-01 22:49 UTC, from polaris-qa
+    Polaris QA: Boaz in my chat: "Make live after tests , today I want Polaris ended". 2.6 is in its full test; free play (#279) is being started.
