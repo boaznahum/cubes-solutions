@@ -32,3 +32,6 @@ last: 1798796237
 
 ## new 2027-01-01 09:38 UTC, from designer
     CLEARED: designer. Take its line out of "Clear requests" in QUESTIONS.md.
+
+## new 2027-01-01 09:38 UTC, from designer
+    Designer. Context after the clear: first step 55,637 tokens, now 64,461, steps 4
