@@ -1,4 +1,4 @@
-Saved 2027-01-01 11:32 UTC, commit 46f5f6098
+Saved 2027-01-01 13:03 UTC, commit d4b930b6f
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
@@ -8,9 +8,8 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 
 **Short-start:** points 1 to 5 and the extras are live. Open: all.py prints each right test.
 
-**Small, from the Designer (manager:86):** 1. tools/app-page-check.py (PAGE, "text") and tools/cube-check.py (line 76) also read how-to-create-a-cube/ISSUES.md when it is there; push, tell the Designer (white-white-324). 2. tools/talk.sh put(): more tries with a random pause; role.sh says loudly when a memory was NOT saved.
-
-**1.45 is live with #272** (Polaris 2.2), tested live, issue line set. The 18 tests on Boaz's computer: all right (hw:148).
+**In work (white-white-324:manager:67, before the Bandaged 3x3 QA needs it):** shared tests that didn't know that app: branch claude/role-infra-tests, worktree rel, NOT on main. _site.cjs (new), _reload, _back, sideways, moves_page, _auto know it; guide-rules-check.py; also the Designer's two points of manager:86 (ISSUES.md read when there; talk.sh put: 12 tries, loud). talk_test.sh passes. Left: the last run of _auto.cjs bandaged-3x3-tiles; then to main (tests and tools only), and tell bandaged-3x3-tiles-qa and the Designer in white-white-324 what is red in the APP itself: no #lostBack, no #cornersBack, buttons off the screen sideways (#263, #231), no "Moves" (#257), and without storage Back from "Is this your cube?" empties the page by hand.
+role.sh news doesn't show white-white-324 to infra: read it with git (branch claude/step2-video-inbox), or add the talk to the role.
 
 **On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). 1.46 is tested live; #273 has live-check and a comment. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
 
