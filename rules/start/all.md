@@ -10,7 +10,7 @@ This page and the page of your role are all that you read at the start, at most 
 - **Your memory, the news and the open issues of your cube are enough to begin.** Don't read the record of another session (`list_events`) to catch up: one look costs 25,000 tokens.
 - **Nothing waits in the background:** no listener, no timer. No command longer than a minute in the foreground.
 - **Read a part, not the file:** `grep -n '^## ' FILE`, then those lines. Long output goes to a file; look at its end, or only at what failed.
-- **The repository is public.** Scripts go in `tools/`, videos never in git. In a commit `#7`, never "Fixes #7"; only Boaz closes an issue.
+- **The repository is public.** Scripts go in `tools/`, videos never in git. In a commit `#7`, never "Fixes #7"; only Boaz closes an issue. **Only the manager writes to GitHub issues** (Boaz, 2027-01-01); your text goes to its queue.
 
 **Off at the start, but they exist** (Boaz, 2027-01-01). Your job needs one: say so and ask Boaz in one line, "May I switch on PAGES for this job?", and wait. **Never a way round it, and never worse work without it.** After his yes: `python3 tools/extras.py on NAME`; the job is done: `python3 tools/extras.py off`.
 
