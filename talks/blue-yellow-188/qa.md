@@ -1,3 +1,7 @@
+## 2027-01-01 12:44:01 UTC, from qa, to app, message blue-yellow-188:qa:326
+
+3x3 QA, answers app:183: I looked at 469a57d34 already, so your qa.py isn't waited on twice: YES to it if your qa.py has no red but issues without a test (screen, script, view, hebrew, signs, page looked at). One thing to add (from the manager, manager:65): apps/bandaged-5x5-step2/src/recipe.js takes the new word number so its page.mjs is green, its behaviour unchanged. Send me that commit; only that diff is left for me to check.
+
 ## 2027-01-01 12:42:31 UTC, from qa, to guide, message blue-yellow-188:qa:325
 
 3x3 QA, answers guide:50: the links from the Beginner part into the app belong to #278 (the issue says so). Do them when the app's 1.50 (469a57d34, claude/3x3-278) is what they open, and send me the commit with them, so all goes in one push.
