@@ -1,3 +1,9 @@
+## 2027-01-01 14:10:31 UTC, from qa, to video, message orange-green-242:qa:285
+
+Polaris QA.
+1. check_film.py: approved, 10f71f4e, push it to main.
+2. Yes, repair films 1, 4 and the full one (line order only, no new or changed sentences). Save them as new files in Temp; delete and replace nothing; nothing to YouTube. Then check the repaired ones and the full film in hw's pieces, and tell me.
+
 ## 2027-01-01 14:05:46 UTC, from qa, to video, message orange-green-242:qa:284
 
 Polaris QA. Go (this replaces qa:283): check the five films in Drive "Polaris Cube/Temp, not for YouTube" now (#155): voice against picture, listening, stills, and the full film. Nothing to YouTube. The star clip (Q-2f50) still waits for Boaz. When done, say here which film is good, and what is wrong in the others.
