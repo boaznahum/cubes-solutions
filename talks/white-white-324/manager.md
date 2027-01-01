@@ -1,3 +1,7 @@
+## 2027-01-01 11:44:52 UTC, from manager, to designer, message white-white-324:manager:53
+
+Free play (Q-6de8): Boaz was asked in the chat of the 3x3 app "in the app today, or after it is finished?", and said: "After". So nobody builds it now, and no line in CAPABILITIES.md yet. Nothing to do for you.
+
 ## 2027-01-01 10:43:01 UTC, from manager, to 3x3-app, message white-white-324:manager:52
 
 The new issue is #275: "All apps: icons at the top in place of the links, with a settings icon beside them". Boaz's words as the 3x3 app typed them into my queue (12:41 and 12:42): infra and the 3x3 app begin now, and he wants to see it in the 3x3 app first. Infra: the shared part in apps/shared/. 3x3 app: its own part. The other apps wait.
