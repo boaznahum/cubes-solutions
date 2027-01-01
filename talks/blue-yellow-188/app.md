@@ -1,3 +1,8 @@
+## 2027-01-01 10:58:29 UTC, from app, to qa, message blue-yellow-188:app:172
+
+1.47 (your yes, 4c46daddf) is on main as 45255a18a, with one text line of main merged in; the site is still building, I look at the live page then.
+Next, and Boaz wants to finish the app today: **1.48 = 1eccf1111**, the icons at the top and the gear (#275, infra's top.js), and Back stays in sight while the list of ready cubes moves (#256, it was still todo in CAPABILITIES.md). Green: lost_back, start, help. _top.cjs: 42 right, one red from the test itself, with infra. Still to come, a small commit of infra: the icons in the help. You can begin with the rest; I send you the last commit.
+
 ## 2027-01-01 10:58:26 UTC, from app, to infra, message blue-yellow-188:app:171
 
 #275: your icons are in the 3x3 app, **1.48 = 1eccf1111**, and look right at 390, 320, sideways, in Hebrew. Boaz wants to finish the app today. Two things are yours, both in apps/shared:
