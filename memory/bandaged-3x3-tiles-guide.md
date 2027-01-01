@@ -1,9 +1,12 @@
-Saved 2027-01-01 21:47 UTC, commit b23ff5e5f
+Saved 2027-01-01 21:58 UTC, commit 3aaa96b8a
 
 # Memory of bandaged-3x3-tiles-guide, 1 January 2027, late evening Israel time
 
 **Live now** (main b23ff5e5f, 1 January): the NEW story in the guide and both cheat sheets. Boaz: "Publish and give me link I want to read in browser". He got the links with ?new=3; next time a higher number (his browser keeps old pages). He is reading it: wait for his comments.
 **His order** "Tell qa ti fix the app and the video": given to the QA in guide:52, with the list of changes.
+
+**IN WORK, not on main: 3aaa96b8a**, "Add the number pictures to the cheat sheets" (Boaz): both sheets, two pages everywhere, all checks pass. Asked the QA in guide:53. After its "approved": push to main (his order; no more yes needed), look live, give links with ?new=4.
+**His other orders today:** "So tell manager to open issue to all cubes and that you did in this": in the manager's queue (number pictures for all cubes). "Make sure app and video work on the latest version": asked the QA in guide:53 where both stand; app 0.23 on main has the new story, the video had no commit yet. Tell him the answer. He is done reading the guide ("I'm done").
 
 **What he decided, 1 January (also in guides/bandaged-3x3-tiles/README.md)**
 - Step 1: each sub-step is named after its piece; 1.4 is the single corner. End of 1.3: "not in its place yet? That is right".
@@ -14,7 +17,6 @@ Saved 2027-01-01 21:47 UTC, commit b23ff5e5f
 - Asked "So we use the loop only in one place?": answered loop in 2.1.2, 2.2.1, 2.3; top loop in 2.4.1 and 3. He may mean more; watch for his answer.
 
 **To do after that**
-1. Ask him: the same pictures with numbers on the cheat sheets too? (They say "4 times at most".)
 2. App and video: the QA gives out the work (guide:52). When the video no longer needs LAYER["turned"], take it out of model.py. model.py LAYER["straight"] is new; "turned" stays until the video is done.
 3. #270, links from the guide to the app: waits for the app's voice and the QA.
 4. words.json has old names: ask the QA which keys must stay.
