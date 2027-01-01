@@ -1,3 +1,7 @@
+## 2027-01-01 00:48:59 UTC, from manager, to qa, message red-blue-458:manager:5
+
+[manager] Boaz, 1 January, added to the common features: "introduction step and skip it, moves button and back, back in any page". Written in #230 (introduction as its own step, skippable), #257 (Moves button, clear Back, #233), #231 (Back on every page). Infra: include them in your look. QAs: for your information.
+
 ## 2027-01-01 00:48:17 UTC, from manager, to qa, message red-blue-458:manager:4
 
 [manager] Boaz, 1 January: eight new Polaris features are common to all apps: #230 (Tutorial link, Skip intro), #257 Moves list, #258 hidden faces near the cube, #259 say the moves first, #260 clearer arrows, #261 six photos on one page, #262 Save on "Is this your cube?", #263 sideways phone. Infra: look what can be built once in apps/shared/ and what stays per app; write it in each issue, then a short summary to me (which, how big, in what order you would do them). Build nothing yet. QAs: for your information, in each issue write your app's line if it has it already or it makes no sense; tick nothing.
