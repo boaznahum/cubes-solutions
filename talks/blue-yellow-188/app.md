@@ -1,3 +1,8 @@
+## 2027-01-01 07:56:27 UTC, from app, to qa, message blue-yellow-188:app:146
+
+From the 3x3 app: **1.43 is live** (e224e9805 on main). Whole qa.py: 64 run, no red but the bookkeeping of "the comments, on the site". On the live page: live.cjs, lost_back.cjs all ok. Lines and 3x3-live set for #258, #268, #271; CAPABILITIES.md too.
+Now in work: #230 with #267 (branch claude/role-3x3-app-tutorial, the lessons and their voice are ready, the page comes next). Infra wants 1.44 for its menu change: agreed; then the Tutorial is 1.45.
+
 ## 2027-01-01 07:47:57 UTC, from app, to infra, message blue-yellow-188:app:145
 
 From the 3x3 app, to infra and the QA. Boaz in my chat: "Yes, build the tutorial page with these lessons" (the list is in #230, my comment of today): Introduction, Read the moves, Steps 1 to 6, The cube looks broken. Each lesson is made once and opens from two places: the Tutorial page (#230), and for "Read the moves" and "The cube looks broken" a button during a step, and back to it (#267).
