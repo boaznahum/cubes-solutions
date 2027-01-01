@@ -57,7 +57,7 @@ const UI = {
   'The cube you entered': 'הקובייה שהזנתם',
   'The cube you chose': 'הקובייה שבחרתם',
   'From the start': 'מההתחלה',
-  'Bandaged 3x3: guided': 'קובייה 3x3 עם אריחים ארוכים: פתרון מודרך',
+  'Bicube (bandaged) 3x3: guided': '\u2066Bicube (bandaged) 3x3\u2069: פתרון מודרך',
   'Tutorial': 'מדריך קצר', 'The shape': 'הצורה', 'The loop': 'הלולאה', 'The top loop': 'הלולאה העליונה', 'To your step': 'לשלב שלכם', 'Skip intro': 'לדלג על ההיכרות',
   'White centre on top, blue in front. Compare. Is a square wrong? Tap it.': 'המרכז הלבן למעלה, הכחול מקדימה. השוו. יש משבצת לא נכונה? לחצו עליה.',
   'The six photos don\'t fit together. Was a layer turned between them? Then take all six again. Or does a lamp or window shine on a face? Then take that one again.': 'שש התמונות לא מתאימות זו לזו. סובבתם שכבה בין התמונות? אז צלמו שוב את כל השש. או שמנורה או חלון משתקפים באחת הפאות? אז צלמו אותה שוב.',
@@ -115,7 +115,7 @@ export function T(t) {
 const first = new WeakMap();                                       // what stands in index.html, in English
 /** Turns the page itself: its texts, its direction. What the code writes goes through T(). */
 export function turnPage(lang, doc = document) {
-  page.lang = lang; doc.documentElement.lang = lang; doc.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; doc.title = T('Bandaged 3x3: guided');
+  page.lang = lang; doc.documentElement.lang = lang; doc.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; doc.title = T('Bicube (bandaged) 3x3: guided');
   const walk = doc.createTreeWalker(doc.body, 4);
   for (let n; (n = walk.nextNode());) { if (n.parentElement.closest('script, [data-own]')) continue; if (!first.has(n)) first.set(n, n.data); const t = first.get(n), key = t.trim(); if (UI[key]) n.data = t.replace(key, () => T(key)); }
   for (const e of doc.querySelectorAll('[aria-label]')) { if (!first.has(e)) first.set(e, e.getAttribute('aria-label')); if (UI[first.get(e)]) e.setAttribute('aria-label', T(first.get(e))); }
