@@ -185,6 +185,35 @@ const TESTS = {
   } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('2x2'));
+// The older issues of all apps whose test is a shared script of apps/shared/test (PLAN.md, line 13).
+const sh = (says, script, ...more) => ({ says, test: () => new Promise(r => execFile(process.execPath, [require('path').join(__dirname, '../../shared/test', script), '2x2', ...more, ...args.includes('live') ? ['live'] : []], { timeout: 300000 }, (e, out, err) => r([!e, (out + err).trim().split('\n').filter(l => /WRONG|Error/.test(l)).slice(0, 3).join(' | ') || (e ? 'failed' : 'all ok')]))) });
+Object.assign(TESTS, {
+  223: sh('after switching apps the step goes on where it was', '_reload.cjs'),
+  226: sh('a help that says how to use the app', 'help.cjs'),
+  229: { says: '"Home" in place of "New cube"', test: async ({ page }) => { const p = await page(); await ready(p, 5); const t = (await p.textContent('#restart')).trim(); await p.click('#restart'); return [t === 'Home' && await p.isVisible('#photos'), `the button says "${t}"`, !p.errors.length]; } },
+  224: { says: 'it pauses when the reader leaves', test: async ({ page }) => {      // Auto on, then the page is hidden: meanwhile no page turns and no layer moves
+    const p = await page('', { quick: true }); await ready(p, 5); await p.getByRole('button', { name: /Auto/ }).first().click(); await p.waitForTimeout(1500);
+    const see = () => p.evaluate(() => JSON.parse(localStorage.getItem('2x2')).at + ' ' + document.getElementById('subtitle').textContent), first = await see(); await p.waitForTimeout(6000); const ran = first !== await see();      // it does go on while the reader is here
+    await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: true }); Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
+    await p.waitForTimeout(1500); const a = await see(); await p.waitForTimeout(6000); const b = await see();
+    return [ran && a === b, !ran ? 'Auto did not go on even with the reader here' : a === b ? 'hidden: nothing goes on' : `hidden: it went on from "${a.slice(0, 40)}" to "${b.slice(0, 40)}"`, !p.errors.length];
+  } },
+  231: sh('"Back" at the top, beside "Home"', '_back.cjs'),
+  232: sh('what a step has finished keeps its colours', '_kept.mjs'),
+  257: sh('a list "Moves", and back to the same step', 'moves_page.cjs'),
+  263: sh('on a phone held sideways all fits', 'sideways.cjs'),
+  261: { says: 'the six photos on one page', test: async ({ page }) => {
+    const p = await page('', { look: { viewport: { width: 320, height: 568 }, hasTouch: true } }); await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => require('path').join(__dirname, `sets/plain-table/${k}.jpg`))); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.click('#no'); await p.waitForSelector('#thumbs', { state: 'visible' });
+    const r = await p.evaluate(() => [...document.querySelectorAll('#thumbs img, #thumbs canvas')].map(i => { const b = i.getBoundingClientRect(); return b.width > 20 && b.left >= 0 && b.right <= innerWidth; }));
+    return [r.length === 6 && r.every(Boolean), `${r.length} photos shown, ${r.filter(Boolean).length} whole within 320 px`, !p.errors.length];
+  } },
+  262: { says: '"Save" on "Is this your cube?"', test: async ({ page }) => {
+    const p = await page(''); await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => require('path').join(__dirname, `sets/plain-table/${k}.jpg`))); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.click('#save'); await p.getByRole('button', { name: 'OK', exact: true }).click(); await p.waitForTimeout(500);
+    await p.goto((await p.evaluate(() => location.href.split('#')[0]))); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1000); await p.click('#mine'); await p.waitForTimeout(500); const t = (await p.locator('body').innerText()).includes('Cube 1');
+    return [t, `after Save and a new load "My cubes" ${t ? 'has' : 'lacks'} "Cube 1"`, !p.errors.length];
+  } },
+});
+const { execFile } = require('child_process');
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
