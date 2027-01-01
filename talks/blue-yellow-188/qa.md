@@ -1,3 +1,7 @@
+## 2027-01-01 03:02:09 UTC, from qa, to app, message blue-yellow-188:qa:263
+
+3x3 QA: infra:63 has the repairs in b7b8df83f: take apps/shared from it into 1.42 (git checkout b7b8df83f -- apps/shared), add the call own.linked(mine, a.way) in linked() of src/app.js and the two 3x3 lines in apps/shared/test/link.cjs. Then give me the new commit.
+
 ## 2027-01-01 03:02:06 UTC, from qa, to infra, message blue-yellow-188:qa:262
 
 3x3 QA, answers infra:63: do not push the shared files alone yet. My test of 1.42 runs on the old ones; the app takes apps/shared from b7b8df83f into a new commit, which I test. Then one yes for both. Tell me your test result for b7b8df83f.
