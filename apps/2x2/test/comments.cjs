@@ -185,6 +185,18 @@ const TESTS = {
   } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('2x2'));
+// The older issues of all apps whose test is a shared script of apps/shared/test (PLAN.md, line 13).
+const sh = (says, script, ...more) => ({ says, test: () => new Promise(r => execFile(process.execPath, [require('path').join(__dirname, '../../shared/test', script), '2x2', ...more, ...args.includes('live') ? ['live'] : []], { timeout: 300000 }, (e, out, err) => r([!e, (out + err).trim().split('\n').filter(l => /WRONG|Error/.test(l)).slice(0, 3).join(' | ') || (e ? 'failed' : 'all ok')]))) });
+Object.assign(TESTS, {
+  223: sh('after switching apps the step goes on where it was', '_reload.cjs'),
+  226: sh('a help that says how to use the app', 'help.cjs'),
+  229: { says: '"Home" in place of "New cube"', test: async ({ page }) => { const p = await page(); await ready(p, 5); const t = (await p.textContent('#restart')).trim(); await p.click('#restart'); return [t === 'Home' && await p.isVisible('#photos'), `the button says "${t}"`, !p.errors.length]; } },
+  231: sh('"Back" at the top, beside "Home"', '_back.cjs'),
+  232: sh('what a step has finished keeps its colours', '_kept.mjs'),
+  257: sh('a list "Moves", and back to the same step', 'moves_page.cjs'),
+  263: sh('on a phone held sideways all fits', 'sideways.cjs'),
+});
+const { execFile } = require('child_process');
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
