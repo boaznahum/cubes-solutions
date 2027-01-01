@@ -54,7 +54,7 @@ python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube besi
 python3 test/colours.py DIR OUT.png               # after these two: the colour of each star, to fit the light
 ```
 
-**To do, from the common page** ([the features](../HOW-TO-MAKE-AN-APP.md#the-features), column "polaris app"): what says "todo" there.
+**To do, from the common page** ([the features](../../how-to-create-a-cube/CAPABILITIES.md#the-features), column "polaris app"): what says "todo" there.
 
 **The cube by hand (#188), version 0.9.** `src/hand.js` on the shared page `apps/shared/byhand.js`. Six sides of 13 fields (star, 4 corners, 8 leaves), their shapes from the model; the cube is in its cube shape.
 

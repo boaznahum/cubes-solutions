@@ -2,7 +2,7 @@
 
 Boaz, 2026-12-24: "work on bw too, give me the smallest that still looks good"; "No need for 3x3 steps": so steps 2, 3,
 4 and 6 only. He prints in black and white: no colours, a colour is a letter, light grey is what doesn't matter
-(HOW-TO-MAKE-A-GUIDE.md, section 5). A picture for each case, before the moves, and one for its mirror ("I think there
+(how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 5). A picture for each case, before the moves, and one for its mirror ("I think there
 missing cases in step 2 b&w"; "add the mirror pictures, two pages is ok"; "add the mirrors for steps 3 and 6 too",
 2026-12-25). Step 2 is page 1, the other steps are page 2. Step 2's marks: black = the tile, thick frame = where it goes, ring = must be free too, black ring
 filled = a tile stands there, cross = no tile exactly there.

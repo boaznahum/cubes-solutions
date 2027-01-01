@@ -94,6 +94,8 @@ node test/wrong_photos.mjs [ASSEMBLE.js]    # one face twice, a face of another 
 NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole page, phone size (PART=1..4: a part; "-" for DIR: no photos)
 NODE_PATH=$(npm root -g) node test/voice_play.cjs OUTDIR          # the recorded clips really play (OUTDIR: from build/preview.py)
 NODE_PATH=$(npm root -g) node test/last.cjs [OUTDIR]              # My cubes, names, a reload: no cube is lost, also where the browser keeps nothing
+NODE_PATH=$(npm root -g) node test/reload.cjs                    # a reload in the middle of a page: the same turn, the same cube (#223)
+NODE_PATH=$(npm root -g) node test/sideways.cjs [OUTDIR]          # a phone on its side, and Back on every page (#263, #231)
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]            # after a new version is pushed: a browser with the old files still starts, with the cube
 NODE_PATH=$(npm root -g) node test/one_voice.cjs                  # only the recorded voice, never the phone's own, also when the clips come late or never
 NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced starts from what is done already, Beginner from white
@@ -153,7 +155,7 @@ Before a push, on a copy that later work does not disturb: `test/run_one.sh` (it
 
 It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
 
-- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3-app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3-app`; how they work: `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, section 1.
 - **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number. Before you trust it, see it say OPEN on the app of today and FIXED on a copy where you made the change in a crude way.
 - `NO STATUS`: an open issue must have exactly one of `todo`, `working`, `blocked`, `live-check`. The tests look at the app as a new phone at the normal address: what is hidden is not live.
 - `TO MARK`: fixed on the site: give it the label `live-check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.

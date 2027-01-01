@@ -2,8 +2,8 @@
 
 Everything needed for one puzzle, from the first look to the videos: the story, the page, the pictures, the cheat sheets, the videos, the two languages, the files. It holds for every puzzle. What is true for one puzzle only is in that puzzle's `README.md`.
 
-- **The rules are here, and only here.** [`CLAUDE.md`](CLAUDE.md), which every session loads by itself, holds only what must never be missed and points here. A new rule from Boaz goes in this file, with its date. If the two ever disagree, tell Boaz; don't pick one.
-- What each guide still lacks: its GitHub issue, "NAME guide: what is still missing"; [`TODO.md`](TODO.md) links them all. Folders and the site: [`README.md`](README.md).
+- **The rules are here, and only here.** [`CLAUDE.md`](../CLAUDE.md), which every session loads by itself, holds only what must never be missed and points here. A new rule from Boaz goes in this file, with its date. If the two ever disagree, tell Boaz; don't pick one.
+- What each guide still lacks: its GitHub issue, "NAME guide: what is still missing"; [`TODO.md`](../TODO.md) links them all. Folders and the site: [`README.md`](../README.md).
 - Good examples: step pages, Five Axis 5x5 and bandaged 5x5; realistic pictures, bandaged 5x5 and beginner 3x3; videos, beginner 3x3.
 
 ## 1. How we work
@@ -24,13 +24,13 @@ Everything needed for one puzzle, from the first look to the videos: the story, 
 
 ### Rules that moved (Boaz, 2026-12-28: each role reads only what it needs)
 
-- Boaz's comments are GitHub issues: [`rules/issues.md`](rules/issues.md).
-- The sessions of a cube, and two sessions that talk: [`rules/sessions.md`](rules/sessions.md).
-- To save the weekly limit: [`rules/all-roles.md`](rules/all-roles.md).
+- Boaz's comments are GitHub issues: [`rules/issues.md`](../rules/issues.md).
+- The sessions of a cube, and two sessions that talk: [`rules/sessions.md`](../rules/sessions.md).
+- To save the weekly limit: [`rules/all-roles.md`](../rules/all-roles.md).
 
 ### The public address (Boaz, 2026-12-28)
 
-**Boaz's public address is written by hand in one place only: `EMAIL` in [`tools/contact.py`](tools/contact.py).** No other address of his goes on a page, a sheet, an app, a video or a description, and no document types it. To change it, or the words: edit that file, then `python3 tools/contact.py --write`, which rewrites every copy (the pages, the style of a printed page, the apps' menu, the README, the stored video descriptions). `python3 tools/contact.py` says what is wrong. The video tools read it from the file. An app whose menu changed gets a new version, and published YouTube descriptions are Boaz's to change.
+**Boaz's public address is written by hand in one place only: `EMAIL` in [`tools/contact.py`](../tools/contact.py).** No other address of his goes on a page, a sheet, an app, a video or a description, and no document types it. To change it, or the words: edit that file, then `python3 tools/contact.py --write`, which rewrites every copy (the pages, the style of a printed page, the apps' menu, the README, the stored video descriptions). `python3 tools/contact.py` says what is wrong. The video tools read it from the file. An app whose menu changed gets a new version, and published YouTube descriptions are Boaz's to change.
 
 The message asks for comments, fixes and suggestions for improvements. Where it is:
 
@@ -38,12 +38,12 @@ The message asks for comments, fixes and suggestions for improvements. Where it 
 - **Cheat sheets:** one short line at the end on the screen; on paper the address is in the bottom margin, beside "Page N of M", so it takes no room.
 - **The lists** of guides and of apps: "Is your puzzle not here? Write to me". The list of apps also says that they are safe, in the words of the apps' first screen.
 - **Each app's "About"** (`apps/shared/menu.js`).
-- **Every video description**, English and Hebrew (what else is in it: section 8, "The description").
+- **Every video description**, English and Hebrew (what else is in it: `HOW-TO-MAKE-A-VIDEO.md`, "The description").
 - **New videos:** the address small and pale in the bottom right corner (`contact.on_video`), under the subtitles. No finished video is drawn again for it.
 
 ### The logo (Boaz, 2026-12-29, #214)
 
-One logo for everything, in `guides/assets/logo/` ([how it is made](tools/logo/README.md)): **the one Boaz chose, "C4": the B of photos of his cubes, with his shelf of cubes behind it** (`logo-*.png`). In apps, documents, videos and thumbnails it is a small, modest circle at the top left (Boaz: "צנוע place top left and make it circle"): `logo-round*.png`. **Never the B in plain colours or the letter alone** (Boaz, 2026-12-29: "this not my logo"), even where it is small. Sizes: app and guide page 28 px (`logo-round-96.png`, small and sharp), black-and-white sheet 30 px (`logo-round-gray-96.png`), video 88 of 1280 px (Boaz, 29 December: twice the first size; it must hide nothing), thumbnail 76 of 1280 px.
+One logo for everything, in `guides/assets/logo/` ([how it is made](../tools/logo/README.md)): **the one Boaz chose, "C4": the B of photos of his cubes, with his shelf of cubes behind it** (`logo-*.png`). In apps, documents, videos and thumbnails it is a small, modest circle at the top left (Boaz: "צנוע place top left and make it circle"): `logo-round*.png`. **Never the B in plain colours or the letter alone** (Boaz, 2026-12-29: "this not my logo"), even where it is small. Sizes: app and guide page 28 px (`logo-round-96.png`, small and sharp), black-and-white sheet 30 px (`logo-round-gray-96.png`), video 88 of 1280 px (Boaz, 29 December: twice the first size; it must hide nothing), thumbnail 76 of 1280 px.
 
 - **On a guide page** it is first in the top line, before "← All puzzles": `<div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">...`. **On both cheat sheets** beside the title, because the top line isn't printed: `<div class="title"><img class="logo" src="../assets/logo/logo-round-96.png" width="30" height="30" alt=""><h1>...</h1></div>`, on the black-and-white one `logo-round-gray-96.png`. `style.css` does the rest (6 mm on paper). Look at it: `tools/logo/look.cjs`.
 - **A tap on it shows it big** (Boaz, 2026-12-29: "in doc can it be tappable", then "Yes"): every page with the logo has `<script src="../assets/logo.js" defer></script>` after `zoom.js`, the black-and-white sheet too (in its generator). Test: `tools/cube-infra/logo_tap.cjs`, where a new guide gets its line.
@@ -165,25 +165,7 @@ For someone who only wants to remember the sequences: pictures in a grid, the mo
 
 ## 6. The videos
 
-Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles: [`PRINCIPLES.md`](tools/bandaged-5x5/video/PRINCIPLES.md). The commands: the READMEs of the [3x3](tools/beginner-3x3/video/README.md) and the [5x5](tools/bandaged-5x5/video/README.md). For a new cube, copy the 3x3 folder.
-
-**The split:** part 1 is the story: every step's goal, then a quick solve. Then one slow video per step. Then all parts joined into one full video. Same steps, names and sequences as the guide, and one real solve through all of it.
-
-**In the picture:**
-
-- Grey and colour as in the guide, in the story and in the step videos.
-- **Pink outline** = the pieces to look at now. (Finished videos change only when they are made again.)
-- For each case: first the guide's picture and how to recognise it, then the turns.
-- The cube never jumps. Whole-cube turns are slow, and said in words.
-
-**The order of work:**
-
-1. The script: a small text file Boaz can edit himself.
-2. `make.py SCRIPT --check` checks every move; `stills.py` shows every scene in seconds.
-3. The drawn video. Boaz approves the story here.
-4. The realistic video: same script, voice and timing. Drawn here or on Boaz's Windows computer (`make_real_pc.py`; the session there starts with the skill `video-server`), never on GitHub Actions. A short sample first.
-5. The Hebrew voice, one sound file per video (section 7). A video isn't finished without it (Boaz, 2026-12-24).
-6. The files of section 8.
+Moved to [`HOW-TO-MAKE-A-VIDEO.md`](HOW-TO-MAKE-A-VIDEO.md), "How we work on a video".
 
 ## 7. English and Hebrew
 
@@ -201,7 +183,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
   - Hebrew: `tools/bandaged-5x5/video/voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`, for every cube. The Google key it needs is on Boaz's computer since 2026-12-24 (how to run it there: `tools/local-machine-remote-control/STATE.md`), and in the cloud. The key is never in git, in Drive or in a chat.
 - New words or new timing in a video: make its Hebrew voice again too, also the full video's.
 - The Hebrew description is the whole one: links, chapters, moves.
-- **Every video has the logo, and every description (English and Hebrew) has boaznahumcubes@gmail.com and links to all guides and all apps** (Boaz, 2027-01-01; #216, #264).
+- **Every video has the logo, and every description (English and Hebrew) has boaznahumcubes@gmail.com and links to all guides and all apps** (Boaz, 2027-01-01; #216, #264). New videos only; published ones stay as they are (Boaz, the same day).
 - The Hebrew thumbnail goes in YouTube Studio, on the video's Languages page, beside the Hebrew audio: add the audio first. (From guides on the web, not tried yet; not every channel has it.)
 - **Vowel points (ניקוד) for the Hebrew voice: only a few** (Boaz, 2026-12-25, after a sample of three: all points "sound awful", a few "is the best"). Only on a word that can be read in two ways: פונֶה, עולָה, שלָהּ, אותָהּ, עֲשו. The list of the 3x3 app: `ONLY` in `apps/beginner-3x3/src/he.js`.
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
@@ -209,54 +191,11 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
 
 ## 8. The files that come with each video
 
-**Whatever must not be lost is in git or in Google Drive, never only on a computer** (Boaz, 2026-12-24). Text, scripts and tools: git. Videos and other big files: Drive.
-
-On Boaz's computer everything for the cubes is in one folder, `D:\dev\code\python\cube-solutions` (Boaz, 2026-12-24): the repository, its worktrees, and `not-worktrees/` for all that isn't git, sorted by cube too (`video-output/<guide>/`). Nothing is put elsewhere on the disk. What takes long to make again also gets a backup in Drive, in `Needed by the tools, keep`; many small files as one zip.
-
-Drive is sorted by cube, and Boaz must see at once what to upload (Boaz, 2026-12-24). The main folder is `Puzzles/Cubic-Solvig/My-Videos-ai`:
-
-```
-<cube>/For YouTube/<video>/          one folder per video, e.g. "1 The story": only the final files of the table below
-<cube>/Temp, not for YouTube/        everything else: old versions, photos, trials
-    Needed by the tools, keep/       what a new video is made from (the 5x5's drawn videos with the voice); don't delete
-```
-
-- A file's name starts with its video's: `1 The story.mp4`, `1 The story, English title, description, tags.txt`, `..., English subtitles.srt`, `..., Hebrew title, description, tags.txt`, `..., Hebrew subtitles.ytt`, `..., Hebrew voice.m4a`, `..., thumbnail.png`, `..., Hebrew thumbnail.png`.
-- One version of each file. A new one replaces the old one; no "(new)" or "(1)" in a name. Not final yet: it goes in Temp.
-- **Boaz approves a film: its files leave Temp the same day,** into `<cube>/For YouTube/<video>/`, moved, not copied, before Boaz is told that it is ready to publish (Boaz, 2026-12-28). A folder "..., for YouTube when Boaz says so" inside Temp is not the place. The Drive connection can't move these files: the session on Boaz's computer does. The QA checks where they are.
-- `python tools/drive_videos.py` (on Boaz's computer) says what is missing; with `restore` it brings the videos back to a new folder. Run it after every change in Drive. A new cube is added to its list.
-
-| File | How many |
-|---|---|
-| The video, `.mp4` | one |
-| `..., English title, description, tags.txt`: title, description with links and chapters, tags. The name says what is in it, so that Boaz finds it (Boaz, 2026-12-24) | one per video |
-| `..., Hebrew title, description, tags.txt`: the same in Hebrew | one per video |
-| English subtitles, `.srt` | one per video |
-| Hebrew subtitles, `.ytt` | one per video |
-| Thumbnail, English | one per video |
-| Thumbnail, Hebrew (Boaz, 2026-12-24) | one per video |
-| Hebrew voice, `.m4a` | one per video |
-
-**The description** (Boaz, 2026-12-28: every one has the line to all guides and applications). Written by the cube's `youtube.py`, never by hand; the same in English and Hebrew, in this order:
-
-1. One or two sentences: what this video shows.
-2. The links of this cube: the written guide, the cheat sheet, the app if there is one, and for a step video its place in the guide.
-3. **"All guides and applications: "** and the address of the list of guides. In every description, of every cube. Typed in one place: `ALL` and `ALL_HE` in `tools/contact.py`.
-4. The line that asks for comments, with the public address: `LINE` and `LINE_HE` there. `contact.DESCRIPTION` holds 3 and 4 together.
-5. The chapters: the first at 0:00, at least three, each 10 seconds or longer.
-6. The other videos of the series, then the hashtags.
-
-At most 5000 characters, the title 100, and no `<` or `>`.
-
-- Five parts = five text files in each language, and one more for the full video, with the parts as its chapters.
-- Tags: commas between them, no `#`, at most 500 characters for both languages together.
-- The Drive connection takes files up to about 7 MB, so the videos are copied there on Boaz's Windows computer (by Boaz, or by the session that works there: `tools/local-machine-remote-control/STATE.md`).
-- When a step changes, the full video changes too: join it again, and make its subtitles and chapter times again, in both languages.
-- Nothing is uploaded, and no video goes on the website, before Boaz says so.
+Moved to [`HOW-TO-MAKE-A-VIDEO.md`](HOW-TO-MAKE-A-VIDEO.md), "The files that come with each video". Also there: what goes in Google Drive.
 
 ## 9. Checklist for a new cube
 
-Its sessions: [The sessions of a cube](#the-sessions-of-a-cube-boaz-2026-12-26).
+Its sessions: [The sessions of a cube](../rules/sessions.md).
 
 - [ ] Photos and the source of the method, from Boaz
 - [ ] The story, agreed
@@ -267,7 +206,7 @@ Its sessions: [The sessions of a cube](#the-sessions-of-a-cube-boaz-2026-12-26).
 - [ ] Colour and black-and-white cheat sheets
 - [ ] Photos of Boaz's own puzzle are there (before any realistic picture)
 - [ ] Realistic pictures
-- [ ] Videos: story, steps, full, each with the files of section 8, the Hebrew voice too
+- [ ] Videos: story, steps, full, each with its files (`HOW-TO-MAKE-A-VIDEO.md`), the Hebrew voice too
 
 Checks before every push:
 
@@ -284,4 +223,4 @@ python3 tools/app-version-check.py              # an app that changed has a high
 node tools/app-versions-test.cjs                # after a change of a list of apps or of the box "open the app": it shows the app's version
 ```
 
-Then ask: preview or push? (Not for a fix: push it.) For an app say its version in the question, "Push 3x3 app 1.4?", and give each push a new one (Boaz, 2026-12-26; `apps/HOW-TO-MAKE-AN-APP.md`, section 8). After a push, look at the live page.
+Then ask: preview or push? (Not for a fix: push it.) For an app say its version in the question, "Push 3x3 app 1.4?", and give each push a new one (Boaz, 2026-12-26; `HOW-TO-MAKE-AN-APP.md`, section 8). After a push, look at the live page.
