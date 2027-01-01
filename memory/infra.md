@@ -39,3 +39,4 @@ No session waits for a /clear any more (Boaz, 31 December): save after each task
 - #257/#260: the bandaged arrows are right now; apps/APP/test/moves.mjs (shared/test/_moves.mjs) green in all three. Open: a line for it in each qa.py, a shared browser test of the ways back of "Moves", Hebrew look, versions 1.32/1.32/2.37 with notes, CAPABILITIES rows, app.css/stamp, tell the 3x3 app the commit, QA.
 - The 3x3 app got 847ed6d9 for 1.42.
 - The commit to push is now 2bd8d756 (on branch claude/role-infra-apps, on main b23fcf42; same app files as 7dea1782).
+- #258/#268 (from the 3x3 app, Boaz in its chat: "3 and 4 (but 4 is case if 3)"): only the hidden faces that matter, none when none does. When that may change is still open; wait for the 3x3 as the model.
