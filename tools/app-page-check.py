@@ -1,4 +1,4 @@
-"""Is the common page for all apps (apps/HOW-TO-MAKE-AN-APP.md) complete and true?   python3 tools/app-page-check.py [--offline]
+"""Are the common page for all apps (how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md) and the list of features (CAPABILITIES.md beside it) complete and true?   python3 tools/app-page-check.py [--offline]
 
 1. Every folder in apps/ is in the table "The apps", with its app session and its QA session, and has the files that every app must have.
 2. "The features": every feature says something for every app: yes, todo, no: why, or an issue (#14).
@@ -11,14 +11,15 @@ import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-PAGE = "apps/HOW-TO-MAKE-AN-APP.md"
+PAGE, LIST = "how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md", "how-to-create-a-cube/CAPABILITIES.md"
 MUST = ["README.md", "PLAN.md", "index.html", "test/qa.py", "test/comments.cjs", "test/site.cjs", "test/live.cjs", "test/stress.py", "test/one_voice.cjs", "test/update.cjs"]
-text, bad = open(os.path.join(ROOT, PAGE), encoding="utf-8").read(), []
+page, features = (open(os.path.join(ROOT, f), encoding="utf-8").read() for f in (PAGE, LIST))
+text, bad = page + features, []
 
 
-def table(title):
+def table(title, text):
     """The rows of the first table under a heading, as lists of cells; the header first."""
-    part = re.split(r"^## ", text.split(f"\n## {title}\n", 1)[1], maxsplit=1, flags=re.M)[0]
+    part = re.split(r"^##+ ", re.split(rf"^##+ {title}\n", text, maxsplit=1, flags=re.M)[1], maxsplit=1, flags=re.M)[0]
     rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in part.split("\n") if line.startswith("|")]
     return [r for r in rows if not set("".join(r)) <= set("-: ")]
 
@@ -35,7 +36,7 @@ def issues():
             return [i for i in got if "pull_request" not in i]
 
 
-apps = {r[0]: r for r in table("The apps")[1:]}
+apps = {r[0]: r for r in table("The apps", page)[1:]}
 line = re.search(r"^Only begun: ([^.]+)\.", text, re.M)
 begun = set(line.group(1).split(", ")) if line else set()      # their issues don't have to be on the page yet
 folders = {label: re.search(r"`([^`]+)`", r[1]).group(1) for label, r in apps.items()}
@@ -46,7 +47,7 @@ for label, folder in folders.items():
     bad += [f"{label}: apps/{folder}/{f} is missing" for f in MUST if not os.path.exists(os.path.join(ROOT, "apps", folder, f))]
     bad += [f"{label}: no {what} session in the table" for what, cell in zip(("app", "QA"), apps[label][3:5]) if not cell]
 
-head, *rows = table("The features")
+head, *rows = table("The features", features)
 if head[1:] != list(apps):
     bad.append(f"The features: the columns are {head[1:]}, the apps are {list(apps)}")
 cells = []
@@ -89,5 +90,5 @@ if "--offline" not in sys.argv:
                 look.append(f'LOOK  {label}, "{feature[:60]}": yes, but #{n} is not live. Right only if it was live and is in work again')
     print("\n".join(look), end="\n" if look else "")
 
-print("\n".join(bad) if bad else f"{PAGE}: {len(apps)} apps, {len(cells) // max(1, len(apps))} features, complete")
+print("\n".join(bad) if bad else f"{LIST}: {len(apps)} apps, {len(cells) // max(1, len(apps))} features, complete")
 sys.exit(1 if bad else 0)

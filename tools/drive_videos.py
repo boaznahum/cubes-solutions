@@ -4,7 +4,7 @@
     python tools/drive_videos.py restore         # copy the videos the tools need from Drive to tools/<guide>/video/
 
 For Boaz's Windows computer, where Drive is the disk G: (another place: set CUBE_DRIVE to the folder My-Videos-ai).
-The layout is described in HOW-TO-MAKE-A-GUIDE.md, section 8. Nothing in Drive is changed, and restore never writes over a file.
+The layout is described in how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md. Nothing in Drive is changed, and restore never writes over a file.
 """
 import os
 import shutil
