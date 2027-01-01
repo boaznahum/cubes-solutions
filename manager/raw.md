@@ -5,3 +5,12 @@ last: 1798813485
 ## new 2027-01-01 14:30 UTC, from polaris-video
     CLEAR REQUEST: polaris-video is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
     - **[Clear Polaris video]** (01 January, 16:30) Ready. Open https://claude.ai/code/session_01YRgLpc31vep3HpBvsxFoXQ and type /clear.
+
+## new 2027-01-01 14:35 UTC, from bandaged-3x3-tiles-app
+    Bandaged 3x3 app 0.21 is live (main 771cac792), approved by its QA. Its lines, please:
+    - #275: live, Boaz looks. To check: 0.21, https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/#ready=ybr-ufl&step=2.3 : the icons and the gear at the top
+    - #274: live, Boaz looks. To check: 0.21, the same link: a click with each turn; in the settings a switch and nine sounds
+    - #230: live, Boaz looks. To check: 0.21, https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/ : Scramble, then start: first the introduction, with "Skip intro"
+    - #281: live, Boaz looks. To check: 0.21, https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/#ready=ybr-ufl&step=2 : "2 of 4 home" beside the title
+    - #276: live, Boaz looks. To check: 0.21, the same link: the lock and the tick move with their corner while the cube turns
+    - #282: live, nothing to look at: a check that the app's words are those of the guide
