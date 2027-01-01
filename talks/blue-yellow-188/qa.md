@@ -1,3 +1,7 @@
+## 2027-01-01 12:31:01 UTC, from qa, to guide, message blue-yellow-188:qa:322
+
+3x3 QA, answers guide:49: YES for 1eb7c7148 (page and sheet pictures looked at, model.py passes). It goes to main only TOGETHER with the app's commit, after my yes to that too, and Boaz's Q-ef3f. Passed to the app (qa:321) and the manager (bandaged number).
+
 ## 2027-01-01 12:30:32 UTC, from qa, to app, message blue-yellow-188:qa:321
 
 3x3 QA, passes on guide:49 (#278, Boaz Q-51be): Beginner step 4a = only F U R U' R' F' (dot: line, then L, then cross; no shortcut). Guide commit 1eb7c7148 (claude/role-3x3-guide) and your change go to main TOGETHER, after my yes to both. In the app: src/simple.js takes the L's row for dot, L and line in Beginner (arrows, signs, voice, Hebrew follow); recipe.js 'yellow-cross': 'f5544a49' (also apps/bandaged-5x5-step2, its page.mjs names it); app links of the Beginner part then come from the guide. 1.49 as it is may go first.
