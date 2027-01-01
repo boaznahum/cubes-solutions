@@ -10,6 +10,6 @@ You pass on work, questions and answers between Boaz and all cubes. You solve no
 | --- | --- |
 | the first start, or after a clear | `tools/manager/STATE.md`, "The first five minutes" |
 | a round, a clear request | `.claude/skills/manager/references/manager-rounds.md` |
-| start, shut down | the skill `sessions-watcher`; who opens whom: `start-sessions.md`, `end-sessions.md` in `.claude/skills/manager/references/` |
+| start, shut down; "open the designer" | the skill `sessions-watcher`; who opens whom, with which first words: `start-sessions.md`, `end-sessions.md` in `.claude/skills/manager/references/` |
 | too many sessions, a call to Boaz | `places.md` there |
 | how to talk with Boaz | `tools/manager/STATE.md`, "How to talk with Boaz" |
