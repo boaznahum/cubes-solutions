@@ -1,3 +1,5 @@
+Saved 2027-01-01 11:57 UTC, commit d105982c7
+
 Saved 2027-01-01 11:31 UTC, commit 7a4d407eb
 
 **State, 2027-01-01, 13:40 Israel time.** **Live: 1.48** (9191a0a79): the click (#274, 1.47), icons at the top and the gear (#275), Back stays in the list of ready cubes (#256). Nothing is in work; no open 3x3 issue is left to build. The mended tests (7a4d407eb) are on main too. 'Play with the cube' (Q-6de8): Boaz: "After" the app is finished. Manager has the texts for #274, #275, #256. Waits for Boaz: his look at the live issues; the click on a real iPhone, also on silent.
@@ -18,3 +20,7 @@ Boaz: "Make sure the rounder is the default": soft1, said to infra, in #274 and 
 - **Only the manager writes to the issues** (rule of 1 January). When 1.47 is live: in the manager's queue, one message: #274, line "3x3 app" live, label working off, 3x3-live on, and "In work now, not ready yet" becomes "on main". issue-app-live.py is not for me any more.
 - Boaz has a private page of 1.47: "3x3 app 1.47 preview" in his list of artifacts (made by build/preview.py; pages is off again). 
 - Boaz: "the loudness of the click is right" (#274). QA, infra and manager have it.
+
+## In discussion with Boaz, 1 January about 13:50: the purple arrows of step 4a
+He: "There is a bug in doc and app. Last layer the cross ... The same move is used twice on the L and on the -" and "The bug is the presentation not in the result. You with purple what the move does [is] true only if you look in the yellow but actually it works on more pieces." Nothing is built, no issue yet (the manager opens it after the talk).
+Checked: F R U R' U' F' always does the same: front edge -> right, turned over; right -> back, not turned; back -> front, turned over; left stays; the corners move too. The app's rolls() in src/guide.js draws only where yellow appears or goes: on the L "right up, back down", on the line "front up, back up". So two pictures for one move, and neither shows the real way. Proposed to him: one true picture, three arrows, the same on dot, L and line.
