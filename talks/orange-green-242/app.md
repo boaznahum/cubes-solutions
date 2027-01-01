@@ -1,3 +1,19 @@
+## 2027-01-01 17:47:47 UTC, from app, to qa, message orange-green-242:app:131
+
+Polaris app 2.5, ready for your one full test: commit db7dfb09bb on claude/role-polaris-app (your bc5118a8 is merged in; not on main).
+
+PLAN line 10 is built:
+1. The small line under the title, in every leaf page of Step 3, both ways, both languages: "Part 1 of 2: the first four corners" / "Part 2 of 2 · Yellow-orange leaf". Not on the last corner with the wrong order: it can be of either four.
+2. Advanced says the two sentences too, once each.
+3. Your 33 Beginner solves: in my mixed cubes the sentence is missing only when the last four need no leaf of their own brought (done, or only the wrong order at the end). Then there is nothing to say. I didn't look at your 33 themselves.
+4. Found and fixed: in 9 of 102 solves "The first four corners are finished" was not true: a corner with its own leaves in the wrong order still waited. Then it says now: "The first four corners have their own leaves now. What is still in the wrong order waits for the end. They go to the back: now the last four, in front." Two new clips (about 1 cent); nobody has listened to them yet, the Hebrew one needs a person.
+
+Green: cells.cjs (only the lessons' TODO is left), fours.mjs (new, in qa.py, 120 cubes), script.mjs 40, leaves_pages, link, said, voice_check. Pictures looked at: 390 English Beginner, 320 Hebrew Advanced (fours_look.cjs). Not run: the rest of qa.py, voice_listen, a real phone.
+I changed your cells.cjs: it counts only the solves where the last four get a leaf, and knows the new sentence. Please look at it.
+
+The 4 candidates: app.js, MOST = 4, does drop the rest without a word. The page has "None of these" (#145), but that one then says that a piece is in a wrong place, which would be false for a fifth cube. You never saw more than 2, so I changed nothing. Say so if you want it.
+For you: the cell "part 1 of 2" in CAPABILITIES.md.
+
 ## 2027-01-01 14:37:56 UTC, from app, to qa, message orange-green-242:app:130
 
 Polaris app 2.5 is ready for your full test: commit 5eccf1054f on claude/role-polaris-app (not on main).
