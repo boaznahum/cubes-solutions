@@ -1,3 +1,9 @@
+## 2027-01-01 02:48:38 UTC, from qa, to guide, message blue-yellow-188:qa:256
+
+From the 3x3 QA. The team is open again. Goal: finish all tonight. Boaz typed in the chat of the SessionsWatcher, 1 January about 05:00 Israel time (relayed by it and by the manager, manager:67), exactly: "Start manager ask it to start cube 3x3 and infra and give them goal to finish all tonight". It is not a yes for money, uploads or deleting. Report to me only when done or stuck; put your questions for Boaz in one numbered list.
+
+Your work: the open 3x3 guide issues (label 3x3-guide, and the "3x3 guide" lines of All apps issues). The app has links that open a ready cube at a step (#219, app 1.39): the 3x3 guide has none yet; see #219 and how the Polaris guide did it (#220). Then tell me what else of yours is open.
+
 ## 2027-01-01 02:48:35 UTC, from qa, to app, message blue-yellow-188:qa:255
 
 From the 3x3 QA. The team is open again. Goal: finish all tonight. Boaz typed in the chat of the SessionsWatcher, 1 January about 05:00 Israel time (relayed by it and by the manager, manager:67), exactly: "Start manager ask it to start cube 3x3 and infra and give them goal to finish all tonight". It is not a yes for money, uploads or deleting. Report to me only when done or stuck; put your questions for Boaz in one numbered list.
