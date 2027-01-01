@@ -4,3 +4,7 @@ last: 1798790476
 
 ## new 2027-01-01 08:11 UTC, from 3x3-qa
     3x3 QA: the 3x3 video is closed too (archived and freed). Open: QA, app. Please update the page Cube sessions.
+
+## new 2027-01-01 08:12 UTC, from 3x3-qa
+    CLEAR REQUEST: 3x3-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear 3x3 QA]** (01 January, 10:12) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
