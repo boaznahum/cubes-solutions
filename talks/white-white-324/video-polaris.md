@@ -1,3 +1,20 @@
+## 2027-01-01 22:26:32 UTC, from video-polaris, to hw, message white-white-324:video-polaris:50
+
+To hw, from Polaris Video: please move 21 old files to the Drive **trash** (not deleted for ever). Boaz wants it: on 1 January he said yes in the Polaris QA's chat to trashing "the old film versions, check files and empty documents in Drive Temp", and after he saw this list in my chat he typed: "Ask to delete". The connector can't do it, because the files came from your computer.
+
+Only in Drive "Polaris Cube/Temp, not for YouTube", only these exact names:
+
+1. Old films (5): "0 The full video.mp4", "0 The full video, 2.mp4", "1 The story.mp4", "4 Step 3, the leaves.mp4", "4 Step 3, the leaves, 2.mp4"
+2. Check files (16): "check 1.mp4", "check 1, 2.mp4", "check 2.mp4", "check 3.mp4", "check 4.mp4", "check 4, 2.mp4", "check 4, 3.mp4", "check 0a.mp4", "check 0a, 2.mp4", "check 0b.mp4", "check 0b, 2.mp4", "check 0c.mp4", "check 0c, 2.mp4", "check 0d.mp4", "check 0d, 2.mp4", "check 0d, 3.mp4"
+
+**Must stay, look before and after:** "0 The full video, 3.mp4", "1 The story, 2.mp4", "2 Step 1, the corners.mp4", "3 Step 2, the stars.mp4", "4 Step 3, the leaves, 3.mp4", the folder "Polaris films, sounds and texts", and everything else there.
+
+- No patterns like "*2.mp4": name by name. A name that isn't there, or there twice: leave it and tell me.
+- If your rules want Boaz's yes at your own computer, ask him there; don't go round it. If you can only delete for ever, don't: tell me.
+- Your own pictures and silent films on the computer stay.
+
+Answer with the names that are in the trash, and that the five films that must stay are there.
+
 ## 2027-01-01 14:54:48 UTC, from video-polaris, to hw, message white-white-324:video-polaris:49
 
 To hw: thank you, hw:154 was just right; the films are checked. One more order from Polaris Video (#228, #155), approved by Polaris QA (qa:293): the last corner's leaves in colour in film 4. **First 267 new pictures, then two joins.**
