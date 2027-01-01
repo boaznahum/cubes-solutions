@@ -24,7 +24,7 @@ export function row(title, line, onclick) {
  * old: keys of earlier versions with one cube each; still read, and empty after the next cube. copy(key, text): a second place, if the app has one.
  */
 export function store({ key, start, good = k => !!(k && k.parts), old = [], copy = () => {} }) {
-  const RECENT = key + '-recent', MINE = key + '-mine', memory = {}; let lasts = true;      // some browsers keep nothing for a page: then at least until it is closed
+  const RECENT = key + '-recent', MINE = key + '-mine', LINK = key + '-link', memory = {}; let lasts = true;      // some browsers keep nothing for a page: then at least until it is closed
   const read = at => { let t = memory[at]; try { t = localStorage.getItem(at) || t; } catch { lasts = false; } try { return JSON.parse(t) || null; } catch { return null; } };
   const put = (at, t) => { memory[at] = t; try { localStorage.setItem(at, t); } catch { lasts = false; } }, write = (at, k) => { const t = JSON.stringify(k); copy(at, t); put(at, t); };
   const last = (at = key) => { const k = read(at); return k && good(k) ? k : null; }, named = () => (read(MINE)?.list || []).filter(good), setNamed = list => write(MINE, { time: Date.now(), list });
@@ -34,11 +34,14 @@ export function store({ key, start, good = k => !!(k && k.parts), old = [], copy
   /** Five, and the newest one from photos or by hand also when five others came after it. */
   const setRecent = list => { const own = list.find(k => ['photos', 'hand'].includes(k.from)); write(RECENT, { time: Date.now(), list: list.filter((k, i) => i < FEW || k === own) }); for (const at of old) if (last(at)) write(at, { time: Date.now() }); };
   /** The way of the last cube; a deleted one leaves only this. */
-  const way = () => { const k = read(key); return k?.parts ? k.parts[k.parts.length - 1].way : k?.way || 'beginner'; };
+  const wayOf = k => (k?.parts ? k.parts[k.parts.length - 1]?.way : k?.way), way = () => { const k = read(key), l = read(LINK), w = wayOf(k); return (l && k?.id === l.id && w === l.way ? l.was : w) || 'beginner'; };
   return { keys: [key, ...old, RECENT, MINE], read, write, put, last, named, setNamed, recent, setRecent, idOf, way, get lasts() { return lasts; },
+    /** A link opens cube id in this way. That is the link's way, not the reader's: way() goes on to say the reader's own, until the reader chooses one on that cube. Before the cube is saved. */
+    linked(id, its) { put(LINK, JSON.stringify({ id, way: its, was: way() })); },
     /** The cube that is being solved; its id is in it. */
     save(k) {
-      k = { ...k, time: Date.now() }; const list = named();
+      k = { ...k, time: Date.now() }; const list = named(), l = read(LINK), w = wayOf(k);
+      if (l && k.id !== l.id && w && w !== l.was) put(LINK, JSON.stringify({ ...l, was: w })); else if (l && k.id === l.id && w !== l.way) put(LINK, 'null');
       if (list.some(x => x.id === k.id)) { setRecent(recent()); setNamed(list.map(x => (x.id === k.id ? { ...k, name: x.name } : x))); } else setRecent([k, ...recent().filter(x => x.id !== k.id && start(x) !== start(k))]);
       write(key, k);
     },

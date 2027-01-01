@@ -15,6 +15,7 @@ const [app, where] = process.argv.slice(2), own = require(`../../${app}/test/sit
       await back(); await p.waitForTimeout(500); const shut = await p.evaluate(() => document.getElementById('moves').hidden), after = await now();
       say(open.shown && open.n > 2 && open.wide && open.ink && !open.cut && shut && after === before, `${at}: ${open.n} moves, and ${name} leads to the same step${after === before ? '' : `: ${before} -> ${after}`}${open.cut ? ', a button is cut off' : ''}${open.ink ? '' : ', no picture'}`);
     }
+    await p.click('#movesBtn'); const latin = await p.evaluate(() => [...document.querySelectorAll('#moves figcaption.words, #moves button, #moves h2')].map(e => e.textContent).filter(t => /[A-Za-z]{2}/.test(t))); await p.click('#movesBack'); if (he) say(!latin.length, `${at}: all its words are Hebrew ${latin.join()}`);
     const e = p.errors.filter(x => !/voice/.test(x)); say(!e.length, `${at}: no errors ${e.join()}`); await p.context().close();
   }
   await s.close(); console.log(bad ? `${bad} WRONG` : 'all right'); process.exitCode = bad ? 1 : 0;
