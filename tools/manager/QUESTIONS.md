@@ -109,7 +109,7 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 3y. *Notification.* **[3x3]** (1 January, 15:26) 1.50 and the guide's new step 4a are live: in Beginner one sequence for the whole yellow cross (#278), with the new arrows (#277). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c04&step=4a.1
 
-3x. *Question.* **[Bandaged 3x3 app]** Q-8da9 (1 January, 15:18) Your goal is to finish this app today with all its issues. Does it also mean #276 (lock and tick travel with the piece) and #279 (play with the cube)? You had said "don't start it" and "after the 3x3". Yes or no. All else goes on meanwhile.
+3x. *Question.* **[Bandaged 3x3 app]** Q-8da9 (1 January, 15:18) Does the goal for today also mean #279, play with the cube, in this app? You had said "after the 3x3", and the 3x3 is finished now; its shared part is not built yet. Yes or no. (#276, lock and tick: "Yes, start with this", 15:59, in the QA's chat.)
 
 3w. *Question.* **[Bandaged 3x3]** Q-ad4d (1 January, 15:13) May #239 (the whole app) and #240 (all the films) be closed? The QA read both: all in them stands in smaller issues. Yes or no.
 
