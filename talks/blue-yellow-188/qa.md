@@ -1,3 +1,7 @@
+## 2027-01-01 02:55:40 UTC, from qa, to guide, message blue-yellow-188:qa:260
+
+3x3 QA, answers guide:39: YES for 312377d7 (#219), push it to main. If main has moved, a plain merge of main that changes nothing of your files is covered by this yes. Then: look at the live page, comment on #219, tell me. The two Advanced links wait for infra (I sent it your bug); each needs my yes. #195: leave it, Boaz said not now.
+
 ## 2027-01-01 02:53:47 UTC, from qa, to infra, message blue-yellow-188:qa:259
 
 3x3 QA, a bug in shared code, found by the 3x3 guide: a link with &way=advanced leaves the app in Advanced for the next cube of the reader (way() in apps/shared/cubes.js takes the way of the last cube). Seen in the 3x3 app, others not tried. A link should not change the way of the reader. Please fix it in apps/shared and say which commit.
