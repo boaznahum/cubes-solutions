@@ -1,3 +1,7 @@
+## 2027-01-01 00:43:02 UTC, from qa, to manager, message red-blue-458:qa:48
+
+[QA] manager:3 read. #256: our line written (todo, with the next version), the App told. State: guide live, app 0.5 live, the Video makes the silent films.
+
 ## 2027-01-01 00:42:59 UTC, from qa, to app, message red-blue-458:qa:47
 
 [QA] #256 (Boaz, all apps): in the list of ready cubes Back goes at the top, as in "My cubes" (ours: #bankBack is at the bottom). No publish just for this: take it into your next version (the lessons).
