@@ -1,4 +1,4 @@
-Saved 2027-01-01 06:42 UTC, commit 297261e6f
+Saved 2027-01-01 07:20 UTC, commit 297261e6f
 
 **3x3 guide: state on 2027-01-01, 08:45 Israel time.** You make and change `guides/beginner-3x3/` (page, pictures, both cheat sheets) and `tools/beginner-3x3/`. Work comes from the 3x3 QA; you report there, not to the app or video. No listener any more: `role.sh news`, and ring whom `talk.sh send` names.
 
@@ -49,6 +49,6 @@ After it: compare the live page and pictures with the files (it took about 1.5 m
 - Commit before a turn ends: the hook that pulls main undoes a merge that isn't finished.
 - The QA's yes is for one commit; then `git push origin HEAD:main` as a command of its own.
 
-**What Boaz said:** about the GAN cube: "Yes, the images are beautiful." The colours stay. The logo: only the one with the photos (`logo-round`), never the B in plain colours ("this not my logo"). The rules for the method are in `guides/beginner-3x3/README.md`, "The method".
+**What Boaz said:** "You are 3x3 don't confuse me with others send it to the manager" (1 January, after I showed all cubes of #219): in his chat speak only of the 3x3; the other cubes go to the manager (`wake.sh add 3x3-guide --boaz`; done for #219). About #219 he has not said "good" yet. about the GAN cube: "Yes, the images are beautiful." The colours stay. The logo: only the one with the photos (`logo-round`), never the B in plain colours ("this not my logo"). The rules for the method are in `guides/beginner-3x3/README.md`, "The method".
 
 **Files only in the container:** none that are needed.
