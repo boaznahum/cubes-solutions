@@ -6,6 +6,7 @@ import { drawn } from './arrows.js';
 import { CELLS, PLACE, PLACES, SPIN, inTurn, movedTo, placeOf, spec, squares, whole } from './cube.js';
 import { floating, onPicture, scene, solid } from './render.js';
 import { arrow } from '../../shared/arrow.js';
+import { solid as body } from '../../shared/solid.js';
 import { Moving, inside, quiet } from '../../shared/drawing.js';
 export { movedTo };
 const goes = (m, move) => m.colour === 'orange' || whole(move);
@@ -18,12 +19,13 @@ const NAMED = [['left', [-2.13, 1.86]], ['back', [2.42, 2.3]], ['front', [-1.02,
 const ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));
 export class Drawing extends Moving {
   /** small: only the Skewb, without the hidden faces (the pictures in the list) */
-  constructor(canvas, small = false) { super(canvas, small, PACE.flash); this.matters = null; }
+  constructor(canvas, small = false) { super(canvas, small, PACE.flash); this.matters = null; this.stays = null; }
+  room = 1;                                                           // a small picture: so much larger than the puzzle, for arrows that stand out from it (the list of moves)
   size() {
     if (!this.el.clientWidth && this.s) return;      // on a hidden screen: as large as it was
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.06 : 1.02);
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
-    this.s = this.el.width / (this.small ? 2.9 : 6.2); this.ox = this.el.width * (this.small ? .5 : .44); this.oy = this.el.height * (this.small ? .5 : .418);
+    this.s = this.el.width / (this.small ? 2.9 * this.room : 6.2); this.ox = this.el.width * (this.small ? .5 : .44); this.oy = this.el.height * (this.small ? .5 : .418);
   }
   at(p) { const [x, y] = p.length === 2 ? p : onPicture(p); return [this.ox + x * this.s, this.oy - y * this.s]; }
 
@@ -44,7 +46,7 @@ export class Drawing extends Moving {
     const S = scene(); if (!S) return;                                // no picture to be had now: what was drawn last stays
     this.size();
     const { width: w, height: h } = this.el, g = this.g;
-    const colours = cube => { const grey = {}; if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); } return id => (grey[id] ? 'grey' : cube.colours[id]); };
+    const colours = cube => { const grey = {}; if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); } return id => (grey[id] || this.stays?.(id) ? 'grey' : cube.colours[id]); };      // stays(square): it doesn't go with the move (the list of moves)
     const order = marks => marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && !o.along && o.at && o.at === m.at)).sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange'))
       .map(m => ({ ...m, ids: m.ids || squares(m.at), inner: m.colour === 'cyan' && marks.some(o => o.along && o.at === m.at) })), M = order(marks), shown = colours(cube);      // the orange one first: what comes later at the same height is not seen. A place that is not reached yet, under a piece that is only `along`: cyan inside the orange
     const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.save(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.restore(); };
@@ -53,8 +55,8 @@ export class Drawing extends Moving {
     const { part = 0, next, then, more } = turning || {}, come = part > .5, there = turning ? (come ? !more() : !this.away) * ends(part) : +!this.away;      // in a row of turns they stay away until the last one
     if (!this.small && there) layer(() => (come ? floating(S, colours(next), order(then)) : floating(S, shown, M)), there);
     layer(() => solid(S, shown, M, turning), 1);
+    if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s * .62, a);
     if (this.small) return;
-    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s * .62, a);
     g.fillStyle = quiet(); g.font = `${.215 * this.s}px system-ui, sans-serif`; g.textAlign = 'center';
     for (const [t, p] of NAMED) { g.globalAlpha = ['left', 'back', 'bottom'].includes(t) ? there : 1; g.fillText(T(t), ...this.at(p)); }      // the name of a hidden face goes and comes with it
     g.globalAlpha = 1;

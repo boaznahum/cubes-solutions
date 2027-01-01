@@ -1,6 +1,6 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
 import { PACE } from './pace.js';
-import { drawn } from './arrows.js';
+import { arrows } from './arrows.js';
 import { CELLS, PLACE, SPIN, beside, moved, pieceOf, spec } from './cube.js';
 import { isPale } from './guide5.js';
 import { pale6 } from './guide6.js';
@@ -8,6 +8,7 @@ import { plain } from './plain.js';
 import { C30, floating, scene, solid } from './render.js';
 import { show } from './words.js';
 import { arrow } from '../../shared/arrow.js';
+import { solid as body } from '../../shared/solid.js';
 import { Moving, inside, keepDrawn, kept } from '../../shared/drawing.js';
 
 export const HEX = { Y: '#f2d21b', W: '#f4f4f0', B: '#2f7fd0', G: '#2fa35f', R: '#d8312c', O: '#f08236' };
@@ -26,14 +27,15 @@ export function flat(canvas, cube, f) {
 }
 export class Drawing extends Moving {
   /** small: only the cube, without the hidden faces */
-  constructor(canvas, small = false) { super(canvas, small, PACE.flashNamed); this.pale = null; }      // pale: guide5.js, guide6.js
+  constructor(canvas, small = false) { super(canvas, small, PACE.flashNamed); this.pale = null; this.stays = null; }      // stays(square): it doesn't go with the move (the list of moves); pale: guide5.js, guide6.js
+  room = 1;                                                           // a small picture: so much larger than the puzzle, for arrows that stand out from it (the list of moves)
   again() { this.behind = null; super.again(); }                      // the phone may have emptied the kept floating faces too
   next() { return new Promise(r => setTimeout(r, 30)); }
 
   size() {
     const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
     if (this.el.width !== Math.round(w * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
-    this.s = this.el.width / (this.small ? 9.1 : 17.4); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
+    this.s = this.el.width / (this.small ? 9.1 * this.room : 17.4); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
   }
   at([x, y, z]) { return [this.ox + (x - z) * C30 * this.s, this.oy + ((x + z) / 2 - y) * this.s]; }
   /** A flat rectangle: the squares a and b (or one square), a little inside the lines. */
@@ -56,7 +58,7 @@ export class Drawing extends Moving {
   /** marks: [{place: 'F14 F24', colour: 'orange'}]; turning: {axis, layers, angle} while a move goes on: the outlines turn with their layer (still: a place that its layer doesn't take along, #75) */
   show(cube, marks = [], turning) {
     this.last = [cube, marks, turning]; this.size();
-    const g = this.g, { width: w, height: h } = this.el, S = scene(), long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale, long));
+    const g = this.g, { width: w, height: h } = this.el, S = scene(), long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => this.stays ? this.stays(id) : (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale, long));
     const tiles = CELLS.filter(id => !(long[id] && long[id] < id)).map(id => [id, long[id] || id, cube.colours[id] + (isGrey(id) && (!long[id] || isGrey(long[id])) ? 'pale' : '')]), M = marks.map(m => ({ ...m, tiles: outlined(m) }));
     const start = () => S.start(w, h, this.s, this.ox, this.oy), put = (from, on = g) => { on.clearRect(0, 0, w, h); on.drawImage(from, 0, 0, w, h, 0, 0, w, h); };
     if (!S) { g.clearRect(0, 0, w, h); plain(this, tiles, M, turning); }
@@ -66,13 +68,13 @@ export class Drawing extends Moving {
       if (this.behind !== key) { this.behind = key; b.width = w; b.height = h; start(); floating(S, tiles, M); const on = b.getContext('2d'); on.globalAlpha = .3; put(S.el, on); }
       start(); solid(S, tiles, cube.tiles, M, turning); put(b); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
     } else { start(); floating(S, tiles, M); solid(S, tiles, cube.tiles, M); put(S.el); }
-    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), 1.6 * this.s, a);
+    if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), 1.6 * this.s, a);
     if (this.small) return;
     this.names([['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]].map(([t, p]) => [show(t), p]), .62 * this.s);
   }
 
   /** Arrows (the kinds in arrows.js) grow on the cube; they stay until this.arrows is emptied. */
-  grow(cube, marks, list, ms) { return this.growing(cube, marks, drawn(list).map(pts => ({ pts, both: pts.both, dash: pts.dash })), ms); }
+  grow(cube, marks, list, ms) { return this.growing(cube, marks, arrows(list), ms); }
 
   /** The outlines of one colour flash, the others stay: three times at least, and until `until` is over. While still() they don't flash. */
   async flash(cube, marks, colour, until, still = () => false) {
