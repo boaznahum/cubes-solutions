@@ -6,6 +6,7 @@ Every issue of every app is named here or on [the common page for all apps](HOW-
 
 | Issue | What it was | What to do from the start |
 | --- | --- | --- |
+| #278 | Beginner's one yellow cross row was our choice (`F R U R' U' F'`); Boaz's is `F U R U' R' F'` (3x3) | Where a beginner gets one sequence for a job, Boaz chooses which one. No shorter way is offered |
 | #277 | One row of moves had two pictures: its arrows showed only where yellow appears or goes, not the pieces, and nothing was pink (3x3, yellow cross) | The arrows and the pink follow the pieces that really move, so a row looks the same in every case. The simple result stands beside it, as a small cube "After" |
 | #239, #247 to #251, #254 | The bandaged 3x3 with long tiles, and its parts: the cube, the photos, the try-out page, the guiding, the voice, Jaap Scherphuis's solutions in Advanced | Few cubes can exist (1,108,800): don't read square by square, look for the real cube nearest to the photos |
 | #1 | "The white layer", but it was at the bottom | We said the place ("the top layer, the white one"); Boaz meant the role: "the first layer, the white one". The names of the layers are in one place in the code. A sentence must be true for every cube and every start |

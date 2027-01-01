@@ -748,18 +748,25 @@ def yellow_edges(st, p):
 
 
 def fig_yellow_cross():
-    """Every row of moves has its own before and after, so the dot has two rows: first the L's moves, then U and the line's."""
+    """Two tutorials (Boaz, 2027-01-01). Beginner, yellow-one-1 to 3: only FUR, dot -> line -> L -> cross, a picture for each time.
+    Advanced, yellow-cross-1 to 3: two sequences; the dot has two rows, because every row of moves has its own before and after."""
     states = ll_states()
     def pick(want, seq):
         return next(st for st in states if shape(st) == want and len(shape(M.run(seq, st))) == 4)
     dot, line, ell = pick(set(), M.DOT), pick({"UL", "UR"}, M.FRU), pick({"UL", "UB"}, M.FUR)
-    half = M.run(M.FUR, dot)
-    assert shape(half) == {"UF", "UB"} and shape(M.run("U", half)) == {"UL", "UR"}
+    half = M.run(M.FUR + " U", dot)
+    one = pick(set(), M.FUR + " U " + M.FUR + " " + M.FUR)
+    two = M.run(M.FUR + " U", one)
+    three = M.run(M.FUR, two)
+    assert shape(half) == shape(two) == {"UL", "UR"} and shape(three) == {"UL", "UB"}
     say = "Step 4, the yellow cross, seen from above. The three edges that move are pink, with an arrow from where the yellow of each is to where it ends. "
-    for i, (title, sub, rows, words) in enumerate((
-            ("line", "left to right", [(line, M.FRU)], M.FRU),
-            ("L shape", "left and back", [(ell, M.FUR)], M.FUR),
-            ("dot", "no yellow edge up", [(dot, M.FUR), (M.run("U", half), M.FRU)], "L shape, U, line"))):
+    for name, title, sub, rows, words in (
+            ("one-1", "dot", "any way: it becomes a line", [(one, M.FUR)], M.FUR),
+            ("one-2", "line", "left to right: it becomes an L", [(two, M.FUR)], M.FUR),
+            ("one-3", "L shape", "left and back: it becomes the cross", [(three, M.FUR)], M.FUR),
+            ("cross-1", "line", "left to right", [(line, M.FRU)], M.FRU),
+            ("cross-2", "L shape", "left and back", [(ell, M.FUR)], M.FUR),
+            ("cross-3", "dot", "no yellow edge up", [(dot, M.FUR), (half, M.FRU)], "L shape, U, line")):
         label = say + f"{title}: " + ", U, ".join(seq for _, seq in rows)
         f, c = Fig(560, 275 + 235 * (len(rows) - 1), label), 38
         f.text(280, 30, title, 17, True)
@@ -770,13 +777,15 @@ def fig_yellow_cross():
                 f.text(280, y - 42, "then U: now it is a line, left to right", 15, True)
             yellow_pair(f, st, seq, (140, 420), y, c)
             beside(f, 280, y + 8 + 1.5 * c, seq)
-        f.save(f"yellow-cross-{i + 1}.svg")
-        g, c = Fig(360, 236, label), 34                 # the sheet's copy; the dot: its first row, then it is the line's picture
+        f.save(f"yellow-{name}.svg")
+        if name.startswith("cross"):                    # the sheets show the Beginner way
+            continue
+        g, c = Fig(360, 236, label), 34
         yellow_pair(g, *rows[0], (90, 270), 46, c)
         g.arrow(166, 46 + 1.5 * c, 194)
         g.text(180, 24, title, 22, True)
-        g.text(180, 228, words, 23 if len(words) < 24 else 19, True, mono=True)
-        g.save(f"cheat-yellow-cross-{i + 1}.svg")
+        g.text(180, 228, words, 23, True, mono=True)
+        g.save(f"cheat-yellow-{name}.svg")
 
 
 def cross_only(st, p):

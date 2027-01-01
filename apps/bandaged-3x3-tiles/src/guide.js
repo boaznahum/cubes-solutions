@@ -1,5 +1,6 @@
 // The solution (engine.js) as pages to read and play. Every sentence is in SAY, English and Hebrew, in the words of the guide's page: a corner, a centre, a face; where a corner lies is "top front left". Each page says where it is now, its goal, and what to do.
 import { PAIRS, armOf, singleOf } from './engine.js';
+import { slot } from './slot.js';
 
 const FACE = { U: ['white', 'הלבנה'], F: ['blue', 'הכחולה'], B: ['green', 'הירוקה'], R: ['orange', 'הכתומה'] }, CENTRE = { U: ['white', 'הלבן'], F: ['blue', 'הכחול'], R: ['orange', 'הכתום'] };
 const TOWARDS = { U: ['up', 'למעלה'], D: ['down', 'למטה'], L: ['left', 'שמאלה'], R: ['right', 'ימינה'], F: ['to the front', 'קדימה'], B: ['to the back', 'אחורה'] };
@@ -96,13 +97,24 @@ function told(part, lang) {
   if (p.kind === 'home') return { title: p.stage === 'advanced' ? t.straight(w, p) : t.home(p.sub), lines: three(S.is(w, p), S.until(w, p), (p.to === p.home ? S.home : S.on)(w, p)), after };
   return { title: p.sub === '2.1.1' ? t[p.sub] : (p.name === 'top' ? t.circle : t.loop)(p.sub), lines: three(S.is(w, p), p.goal ? S.until(w, p) : S.twice(w, p), S[p.name](w, p)), after };
 }
-/** The outlines: pink what the page speaks of, cyan where it goes. cube: as it is now; made: how many turns of the page are made. After the first one only the pink ones are left: a place has its shape only between two sequences. line: in a lesson each sentence has its own; -1: the last one */
+/** Where the piece of this page goes: its squares, and a cube on which they have its tiles. A corner: its next place; a centre: the same arm, where it must point; the single corner: where it lies at the end. null: nothing goes anywhere */
+function goal(p, E) {
+  if (p.kind === 'hold' || !p.moves.length && !p.pair) return null;
+  if (p.pair) return p.to !== p.from ? [E.squaresAt(p.before, p.to), p.before] : null;
+  const end = p.before.copy().turn(p.moves.join(' ')), ids = p.kind === 'point' ? armOf(end, p.side) : ['picture', 'seek'].includes(p.kind) ? singleOf(end) : null;
+  return ids && !ids.every(id => (p.kind === 'point' ? armOf(p.before, p.side) : singleOf(p.before)).includes(id)) ? [ids, end] : null;
+}
+/** The outlines: pink what the page speaks of, cyan where it goes. cube: as it is now; made: how many turns of the page are made. The cyan one stays to the last turn (slot.js). line: in a lesson each sentence has its own; -1: the last one */
 export function marks(part, cube, E, made = 0, line = -1) {
-  if (part.says) return part.says.at(line).marks(cube).filter(m => !made || m.colour === 'orange');
-  const p = part, pink = ids => ({ ids, colour: 'orange' }), whole = made === p.moves.length;
-  if (p.pair) return [...(!made && p.kind !== 'hold' && p.to !== p.from ? [{ ids: E.squaresAt(cube, p.to), colour: 'cyan' }] : []), pink(E.pairAt(cube, p.pair))];
-  if (p.kind === 'hold' || ['picture', 'seek'].includes(p.kind) && !(p.kind === 'picture' && whole)) return [pink(singleOf(cube))];
-  return p.side && p.kind !== 'picture' ? [pink(armOf(cube, p.side))] : [];
+  const p = part, pink = ids => ({ ids, colour: 'orange' }), whole = made === p.moves.length, place = (ids, c) => slot(ids, c, p.moves, made);
+  if (p.says) {      // (in a lesson the places are those of its first picture)
+    const { marks: of } = p.says.at(line), is = c => m => m.colour === c, to = whole && made ? [] : of(p.before).filter(is('cyan'));
+    return [...to.map(m => (p.moves.length ? place(m.ids, p.before) : m)), ...of(cube).filter(is('orange'))];
+  }
+  const to = whole && made ? null : goal(p, E), cyan = to ? [place(...to)] : [];
+  if (p.pair) return [...cyan, pink(E.pairAt(cube, p.pair))];
+  if (p.kind === 'hold' || ['picture', 'seek'].includes(p.kind) && !(p.kind === 'picture' && whole)) return [...cyan, pink(singleOf(cube))];
+  return p.side && p.kind !== 'picture' ? [...cyan, pink(armOf(cube, p.side))] : [];
 }
 /** Grey: the corners that don't matter on this page. In step 1 all of them; then those that are neither home for good nor the one that is looked at. */
 export function dimmed(part, cube, E, line = -1) {

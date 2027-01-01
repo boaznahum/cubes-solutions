@@ -489,6 +489,16 @@ def check_sequences():
         for a, (b, turned) in ways.items():
             assert st[pos(b)][0] == pos(a) and (col(st, pos(b), NORMAL["U"]) != "yellow") == turned, (seq, a)
     print("ok  Step 4: F R U R' U' F' and F U R U' R' F' move three top edges round and turn two of them over; the left one stays")
+    # the Beginner way of 4a: only FUR, from a dot to a line, an L and the cross (Boaz, 2027-01-01)
+    def ups(st):
+        return {k for k in ("UF", "UR", "UB", "UL") if col(st, pos(k), NORMAL["U"]) == "yellow"}
+    for cross in (SOLVED, run(SWAP), run("U " + CYCLE)):
+        st = run(inverse(FUR + " U " + FUR + " " + FUR), cross)
+        assert ups(st) == set()
+        for seq, want in ((FUR, {"UF", "UB"}), ("U", {"UL", "UR"}), (FUR, {"UL", "UB"}), (FUR, {"UF", "UR", "UB", "UL"})):
+            st = run(seq, st)
+            assert ups(st) == want, (seq, ups(st))
+    print("ok  Step 4, Beginner: F U R U' R' F' alone makes a line of a dot, an L of a line, the cross of an L")
     st = run(SWAP)
     assert keep(st, layer(-1) | layer(0))
     assert st[pos("UF")][0] == pos("UL") and st[pos("UL")][0] == pos("UF")

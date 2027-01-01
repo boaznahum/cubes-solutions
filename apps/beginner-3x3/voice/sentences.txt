@@ -135,12 +135,12 @@ afd5008ce1.m4a	None: only a dot.	None: only a dot.
 7f2b0ae10d.m4a	Two, opposite each other: a line.	Two, opposite each other: a line.
 b79b1b024e.m4a	Turn U until the L is at the left and at the back.	Turn U until the L is at the left and at the back.
 51d73ee2af.m4a	Turn U, so that the line goes from left to right.	Turn U, so that the line goes from left to right.
-94a185932a.m4a	The same moves make an L of the dot.	The same moves make an L of the dot.
-c8369eec21.m4a	The same moves make a line of the L.	The same moves make a line of the L.
-5afa0254dd.m4a	The same moves make the cross of the line.	The same moves make the cross of the line.
-f1481754e5.m4a	These moves make an L of the dot.	These moves make an L of the dot.
-9e85b9a486.m4a	These moves make a line of the L.	These moves make a line of the L.
-a8d1e87df9.m4a	These moves make the cross of the line.	These moves make the cross of the line.
+0d017b9aa9.m4a	The same moves make a line of the dot.	The same moves make a line of the dot.
+035f3835be.m4a	The same moves make an L of the line.	The same moves make an L of the line.
+9239e01f2f.m4a	The same moves make the cross of the L.	The same moves make the cross of the L.
+017c071482.m4a	These moves make a line of the dot.	These moves make a line of the dot.
+3b44803a0b.m4a	These moves make an L of the line.	These moves make an L of the line.
+a667a93821.m4a	These moves make the cross of the L.	These moves make the cross of the L.
 7966880fd2.m4a	These moves make the cross.	These moves make the cross.
 21e6b75425.m4a	Turn U until the right edge fits the right centre.	Turn U until the right edge fits the right centre.
 ad3d3c48e9.m4a	The edge for the back, highlighted in pink, is on the left.	The edge for the back, highlighted in pink, is on the left.
