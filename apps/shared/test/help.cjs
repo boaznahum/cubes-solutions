@@ -1,7 +1,7 @@
 // The "?" beside the menu and "How to use the app" (#226, ../help.js): on three screens and in both languages the first line has room for it, with "I'm lost" and the version number too (seven widths), and doesn't jump; the help stays on the screen, no line is empty or wider than it, every button that the app has is there;
 // Back, the cross, a tap beside it and Escape close it, and nothing else; the guiding waits behind it and goes on after it, but not when the reader had pressed Pause; the menu still opens as before.
 //   NODE_PATH=$(npm root -g) node apps/shared/test/help.cjs APP [OUTDIR for pictures]
-const [app, out] = process.argv.slice(2), { devices } = require('playwright'), fs = require('fs'), path = require('path'), { open, ready, discs } = require(`../../${app}/test/site.cjs`), bad = [], polaris = app === 'polaris-cube', errors = [];
+const [app, out] = process.argv.slice(2), { devices } = require('playwright'), fs = require('fs'), path = require('path'), { open, ready, discs } = require('./_site.cjs')(app), bad = [], polaris = app === 'polaris-cube', errors = [];
 const ok = (yes, what) => { if (!yes) bad.push(what); }, look = (width, height, deviceScaleFactor = 1) => ({ ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor });
 const guiding = async p => { if (polaris) { await p.evaluate(() => { location.hash = '#ready=p01&step=1.3'; }); await p.reload(); await p.waitForSelector('#guide:not([hidden])', { timeout: 60000 }); } else await ready(p, 3); };
 const paused = p => p.evaluate(() => document.getElementById('pause').className === 'on'), closed = async p => !(await p.locator('#menu').count());
