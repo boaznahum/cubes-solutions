@@ -1,4 +1,6 @@
-Saved 2027-01-01 00:17 UTC, commit 50597abc4
+Saved 2027-01-01 00:18 UTC, commit 50597abc4
+
+**BOAZ'S GOAL, typed 1 January 2027 right after my message with the texts and "roughly 2 hours of your card": `/goal finish the video`** (a Stop hook holds it: go on without asking). So: the texts count as good unless he sends changes; the card for the whole video (about 2 hours) and the Google voices are covered; YouTube is NOT. Next: `film.py` (script -> timeline -> stills -> hw draws -> join with voice), stills of every scene checked by me, order to hw, voices English and Hebrew, subtitles, descriptions, thumbnails (HOW-TO 6 to 8), all in Drive Temp, links to Boaz.
 
 **START HERE. Boaz typed here on 1 January 2027: "Yes do all"** to: finish the two clips (about 14 minutes of his card, 1 cent of voice) and start on the texts of the whole video: the story, Steps 1 to 3, all joined, Google voices English and Hebrew, the app 2.0 that reads the cube from six photos (HOW-TO section 6; plan: video:70 in the talk with the QA). Before the drawing of the whole video: the texts to Boaz, tell him the time on his card, ask. Every finished clip: its Drive link here, its place in Drive to the QA.
 1. Star clip: ordered from hw on 1 January (video-polaris:39), "Star moves, corners in colour, silent.mp4". When it comes: check (`check_intro.py --clip stars`), voice (`speak_clips.py stars SILENT OUT 22`), listen.py, upload, link to Boaz, name to the QA, tick #237.
