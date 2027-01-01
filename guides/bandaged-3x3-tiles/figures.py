@@ -398,7 +398,7 @@ def fig_puzzle():
           [alone(WGR, "At home", WGR), alone(WGR, "Somewhere else", WGR, lying({WGR: YBO}))], 2)
     long, small = ((n, ps) for n, ps in (((0, 0, 1), YBR), ((1, 0, 0), "single")) for n, ps in [next((m, q) for _, m, q, b in M_tiles(s) if m == n and b == ps)])
     strip("tiles", "The solved cube with one long tile and one small tile outlined",
-          [P(s, "L = long tile, S = small tile", shadows=(), marks=[long, small], numbers=[(middle(*long), "L"), (middle(*small), "S")])], 1)
+          [P(s, "L = long tile", "S = small tile", shadows=(), marks=[long, small], numbers=[(middle(*long), "L"), (middle(*small), "S")])], 1)
     strip("hold", "The solved cube in its hold: white on top, blue in front, orange on the right; the left face is red, the back green, the bottom yellow",
           [P(s, shadows=("back", "bottom", "left"))], 1)
 
