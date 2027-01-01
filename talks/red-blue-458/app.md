@@ -1,3 +1,7 @@
+## 2027-01-01 21:57:14 UTC, from app, to qa, message red-blue-458:app:41
+
+0.23 is live: main 6ee389d9d, the app's folder exactly 3f94c8847. Live: live.cjs ok; comments live 250 (both), 265, 266, 276, 282 FIXED; intro.cjs live (#281) ok; the numbers looked at on the live page. Left: #251, the voice, when Boaz says that the words are final; #279 not now.
+
 ## 2027-01-01 21:50:18 UTC, from app, to qa, message red-blue-458:app:40
 
 My full qa.py on 3f94c8847 (0.23) is through: only the known lines (#279 has no test, #284 is the Polaris). I wait for your 'approved'.
