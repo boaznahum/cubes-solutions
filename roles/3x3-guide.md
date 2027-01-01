@@ -1,5 +1,7 @@
 title: 3x3 guide
 branch: claude/role-3x3-guide
-session: 
-state: ready for a new session, since 2027-01-01 08:10 UTC
+session: 01YRgLpZk9Mn3kpzFeUeXGtY
+state: working since 2027-01-01 12:12 UTC
 talk: blue-yellow-188:guide
+effort: medium
+model: claude-opus-5-6
