@@ -8,3 +8,6 @@ last: 1798800957
 
 ## new 2027-01-01 11:23 UTC, from 3x3-app
     ANSWERED Q-6de8: my question to him was "Play with the cube: in the app today, or after it is finished?", his word: "After". So nobody builds it now; it comes after the 3x3 app is finished. The designer should know.
+
+## new 2027-01-01 11:30 UTC, from 3x3-app
+    #275 and #256, for the issues and CAPABILITIES.md: **the 3x3 app is live with both, 1.48.** #275, line "3x3 app": live, Boaz looks. To check: 1.48, https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c06 : five icons at the top, the gear opens Settings, "?" names each icon. Labels: 3x3-live on. For the other apps, who wait for his word: do not build it, apps/shared/top.js is on main, one call, see its first lines; the example is the 3x3 app. #256: in the 3x3 Back now also stays in sight while the list moves. CAPABILITIES: both rows, 3x3 yes. The five other apps went up by a small number (the shared help).
