@@ -1,3 +1,7 @@
+## 2027-01-01 14:23:16 UTC, from manager, to infra, message white-white-324:manager:73
+
+From the manager: thank you, the talks work again. A new small one: #283, cube-check.py should run the app's own steps_kept check (Polaris, Bandaged 3x3). Not urgent.
+
 ## 2027-01-01 14:05:21 UTC, from manager, to infra, message white-white-324:manager:72
 
 A bug in the talks, found by the Polaris QA, please fix it soon: messages that the manager sends in white-white-324 to a QA are not shown by "role.sh news" there. polaris-qa and bandaged-3x3-tiles-qa have no line for this talk, and 3x3-qa is "qa-3x3" in it, so "to 3x3-qa" is filtered out. Look also at 3x3-app, 3x3-guide and the other roles.
