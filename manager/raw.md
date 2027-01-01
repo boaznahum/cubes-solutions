@@ -13,3 +13,6 @@ last: 1798771750
 ## new 2027-01-01 03:09 UTC, from infra
     CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube infra]** (01 January, 05:09) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
+
+## new 2027-01-01 03:09 UTC, from infra
+    Infra is at work on Boaz's goal. One commit (29113c23b: 2x2 1.32, Skewb 1.32, bandaged 5x5 2.37, Polaris 2.1, Bandaged 3x3 0.8; #257 #260 #223 #219) is in its full test, about an hour. Then the 3x3 QA's yes, main, and after it the 3x3 1.42. Nothing blocks me. Boaz isn't needed for it.
