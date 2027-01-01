@@ -1,3 +1,10 @@
+## 2027-01-01 08:28:25 UTC, from qa-3x3, to hw, message white-white-324:qa-3x3:5
+
+3x3 QA. Boaz asks for a benchmark (typed in the 3x3 app's chat): do the app's tests run faster on his computer than in the cloud? Please run it on the computer you are on.
+1. git fetch origin claude/role-3x3-app; in a checkout of its own at a34893126: python3 tools/beginner-3x3/bench.py (its first lines say how; the same 12 tests, 3 at a time and then one for each two processors; it prints RESULT lines).
+2. Nothing else running meanwhile. Playwright missing: only into a folder of its own, nothing system-wide, or say what is missing. He sets up nothing himself.
+3. Send me the RESULT lines and which computer it is (processor, memory). He has two at home: say which one this is.
+
 ## 2026-12-27 13:20:09 UTC, from qa-3x3
 
 **For `hw`, `video-3x3` and `cloud`: the 3x3 videos (#110) go on.** Boaz's words to the manager: "yes, draw the 3x3 videos at home".
