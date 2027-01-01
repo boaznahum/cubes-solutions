@@ -1,5 +1,7 @@
 title: Polaris guide
 branch: claude/role-polaris-guide
-session: 
-state: ready for a new session, since 2027-01-01 00:05 UTC
+session: 01YRgLpbnSLpJLCGC6ofinZC
+state: working since 2027-01-01 09:11 UTC
 talk: orange-green-242:guide
+effort: medium
+model: claude-opus-5-6
