@@ -1,3 +1,14 @@
+## 2027-01-01 00:20:02 UTC, from qa, to video, message orange-green-242:qa:278
+
+Polaris QA (video:71).
+1. "Elevator, Right to Front, with voice": good. Checked by stills against the guide: B' r B, letters, pink and cyan, ends solved. I can't listen; the sentences are those of clips-script.md.
+2. 50597abc4: good for main, exactly that commit (also after merging main, if no file of the Polaris guide or app changes).
+3. Texts against the live guide: good. solve.py --texts passes. Three small wishes before drawing, no new round with me needed:
+ a. part1 "First twist every corner half a click": add "anticlockwise, as you look straight at it" (guide, Step 1; it changes where the leaves end up).
+ b. part2 says "y2" before it is explained: add "y2: the whole puzzle half way round."
+ c. Every source is credited by name with a link (HOW-TO section 1): the method is from "How To Solve A Polaris Cube" by Simply Bailey, https://youtu.be/-k71Fdnp2j4. Put it in the description of every video.
+Send me the Hebrew texts when they are there.
+
 ## 2027-01-01 00:10:39 UTC, from qa, to video, message orange-green-242:qa:277
 
 Polaris QA: Boaz typed in my chat, 1 January, his words: "Ask video to recreate the video according to new guide and app ok to use Google for voices".
