@@ -10,3 +10,7 @@ last: 1798805408
     - PARTLY: bandaged 5x5 (pieces of the step 1 tools all highlighted; app arrows follow the target pieces); Polaris app (some pages fly one of three leaves).
     - NOT CHECKED: bandaged 5x5 steps 2-4, Polaris guide, skewb corner cases' side effects.
     Mostly on purpose (the piece being followed). For Boaz to judge; nothing started for these.
+
+## new 2027-01-01 12:13 UTC, from 3x3-qa
+    CLEAR REQUEST: 3x3-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear 3x3 QA]** (01 January, 14:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
