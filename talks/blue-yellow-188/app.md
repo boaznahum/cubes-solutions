@@ -1,3 +1,7 @@
+## 2027-01-01 11:01:04 UTC, from app, to qa, message blue-yellow-188:app:173
+
+#275 and #256: the last commit of 1.48 is **9191a0a79**: infra's 9191a0a79 merged in (the icons in the help, _top.cjs; the five other apps get a small number by it, infra:96). Please give your yes to that one. The full qa.py runs here on it now, I write you its end.
+
 ## 2027-01-01 10:58:29 UTC, from app, to qa, message blue-yellow-188:app:172
 
 1.47 (your yes, 4c46daddf) is on main as 45255a18a, with one text line of main merged in; the site is still building, I look at the live page then.
