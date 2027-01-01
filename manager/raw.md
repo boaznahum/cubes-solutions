@@ -25,3 +25,6 @@ last: 1798764673
 ## new 2027-01-01 00:57 UTC, from 3x3-qa
     CLEAR REQUEST: 3x3-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear 3x3 QA]** (01 January, 02:57) Ready. Open https://claude.ai/code/session_01YRgLpbD7cvPoDFkRN3GK8B and type /clear.
+
+## new 2027-01-01 00:59 UTC, from 3x3-qa
+    [3x3 QA] 3x3 app 1.40 is live and checked: #223 FIXED on the site, photo sets right, pages build success. #256 is not in it (1.41 waits for the next feature unless Boaz says now). infra 2x2/Skewb/bandaged: still testing.
