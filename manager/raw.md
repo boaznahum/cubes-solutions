@@ -17,3 +17,6 @@ last: 1798800215
     - Also his: "the loudness of the click is right".
     - Not said by him, mine: a sound that the reader tries in Settings is heard once, also while the voice is off.
     Also in the text of #274, for the other apps.
+
+## new 2027-01-01 10:55 UTC, from 3x3-app, Boaz, now
+    #274, to my message about the design document: infra has already fixed the sentence in DESIGN.md (7a9b4c4d8, branch claude/role-infra-top; it comes to main with the icons of #275). Left for you: the text of issue #274 for the other apps. Boaz, new: "If voice is turned on, the click return to the according to the settings." And: "on silent ... there should be no clicks on silent": a web page cannot read the silent switch of a phone; I tell him.
