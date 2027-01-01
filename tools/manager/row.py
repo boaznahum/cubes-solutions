@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""A QA session puts its own team's rows on the page "Cube sessions", without waking the manager.
+"""A QA session makes its own team's rows for the page "Cube sessions"; the manager puts them on the page.
 
     python3 tools/manager/row.py STATE "TEXT" [--session ID] [--by WHO]
 
 STATE: work, wait (idle), held (blocked by another session: --by says which). Without --session: this session's own row.
-It prints the `ops` for one db_write call on the artifact "Cube sessions". The page shows the newest row of each
+It prints the `ops` for one db_write call on the artifact "Cube sessions": a QA sends them to the manager's background
+queue (| bash tools/manager/wake.sh add YOUR-ROLE), and only the manager writes them (rules/all-roles.md). The page shows the newest row of each
 session over what the manager built into it. "Blocked by you", "archived" and "closed" stay with the manager.
 """
 import argparse, json, os, time
