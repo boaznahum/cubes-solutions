@@ -1,18 +1,14 @@
-Saved 2027-01-01 14:55 UTC, commit 4c160e172
+Saved 2027-01-01 15:36 UTC, commit 4c160e172
 
-**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. I wait for hw (order video-polaris:49). All my commits are on main (last: 4c160e172, approved qa:294).**
+**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. **All checked and reported (video:86); no open work of mine.** All my commits are on main (last: 4c160e172).**
 Boaz's goal, typed 1 January: `/goal finish the video`: texts good unless he sends changes; his card for this video and the Google voices covered; **YouTube is NOT**. Google's cloud card: not without a new yes. Delete and replace nothing in Drive.
 
-**1. The films (#155).** Films 2 and 3 are good and stay. Films 1, 4 and the full one had outlines and goals one sentence late; repaired by the order of lines (081a42ba), sounds moved with `move_voice.py`.
-- **hw:154: all joined, checked by me: good.** Film 1 ("1 The story, 2.mp4") is finished.
-- **Film 4 at 297-364 s and the full film (#228):** the last corner's three leaves were grey; the QA chose colour from "One corner is left" (qa:293). Commit 4c160e172, 267 new pictures, same times and sounds. Ordered from hw (the newest order of video-polaris): "4 Step 3, the leaves, 3.mp4", "0 The full video, 3.mp4", small "check 4, 3.mp4", "check 0d, 3.mp4" in Temp.
-- **Then check:** `check_film.py 4 FILM OUT` for both small ones, `tools/polaris-cube/video/listen.py` (not the one of the 2x2 app; 39 of 42 is normal), stills at 298-364 s, report to the QA.
-- New sounds and "Titles, descriptions, tags and subtitles, 2.zip": in Drive, "Polaris films, sounds and texts".
+**1. The films (#155): done.** The set that counts, in Drive: "0 The full video, 3.mp4", "1 The story, 2.mp4", films 2 and 3 as first made, "4 Step 3, the leaves, 3.mp4". Sounds ", 2" for 0, 1, 4 (English and Hebrew), the first ones for 2 and 3; "Titles, descriptions, tags and subtitles, 2.zip"; "Thumbnails.zip". Older versions and the "check ..." files stay until Boaz says delete. Checks: `check_film.py 4 FILM OUT`, `tools/polaris-cube/video/listen.py` (39 of 42 is normal in film 4). No person has watched or listened from start to end.
 
 **2. The clips (#237, #228).** Corner turn, star moves, Moves: QA good, no new join. **Elevator is done:** "Elevator, leaves in colour, with voice.mp4" (964 frames, old sound copied) and its stills are in Temp, made with `revoice.py`; approved by the QA (qa:292).
 - Star clip with voice, 7.8 MB, too big for the connector: **Q-2f50**, the manager asks Boaz. Again: `python3 speak_clips.py stars SILENT OUT 22` (about 1 cent).
 
-**3. Logo, email, links (#216, #264):** seen in the new films 1, 4 and the full one; ready.
+**3. Logo, email, links (#216, #264):** seen in all five films and on all ten thumbnails; done.
 
 **4. Five useless Google documents in Temp,** my mistake: "Stills, ..." without .jpg or .png. The QA asks Boaz if they may go; I leave them.
 
