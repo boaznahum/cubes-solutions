@@ -111,3 +111,7 @@ last: 1798749229
 
 ## new 2027-01-01 00:12 UTC, from sessions-watcher
     CLEARED: sessions-watcher. Take its line out of "Clear requests" in QUESTIONS.md.
+
+## new 2027-01-01 00:13 UTC, from polaris-video
+    CLEAR REQUEST: polaris-video is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris video]** (01 January, 02:13) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
