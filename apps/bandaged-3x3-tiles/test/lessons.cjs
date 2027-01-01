@@ -9,7 +9,7 @@ const QUICK = { sentence: 60, letter: 0, shortest: 60, beforeMoves: 30, nextPage
     const p = await tutorial(w, h, he), on = `${w} x ${h} ${he ? 'he' : 'en'}`; if (out) await p.screenshot({ path: `${out}/tutorial-${w}-${he ? 'he' : 'en'}.png`, fullPage: true });
     const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); await p.click('#tutorial .part'); await p.waitForSelector('#guide:not([hidden])'); await p.click('#pause');
     const wrong = await p.evaluate(async lang => {
-      const [{ engine }, { page }, { solvedFrom, GUIDE }, { LESSONS, lesson }] = await Promise.all(['engine', 'guide', 'solved', 'lesson'].map(m => import(`./src/${m}.js`))), $ = id => document.getElementById(id), solved = solvedFrom(await (await fetch(GUIDE + 'cube.json')).json()), E = engine(solved), wrong = []; $('moves').textContent = '';
+      const [{ engine }, { page }, { solvedFrom, GUIDE }, { LESSONS, lesson }] = await Promise.all(['engine', 'guide', 'solved', 'lesson'].map(m => import(`./src/${m}.js`))), $ = id => document.getElementById(id), solved = solvedFrom(await (await fetch(GUIDE + 'cube.json')).json()), E = engine(solved), wrong = []; $('row').textContent = '';
       // (a page with four sentences or more rolls: the first ones may be gone when the last one comes)
       for (const n of LESSONS) for (const q of lesson(n, E, solved)) {
         const { title, lines, then } = page(q, lang); $('title').textContent = title; if ($('title').offsetHeight > 1.7 * parseFloat(getComputedStyle($('title')).fontSize)) wrong.push('two lines: ' + title);

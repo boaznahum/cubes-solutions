@@ -5,7 +5,8 @@ export const cubeAt = (p, made = p.moves.length) => (made ? p.before.copy().turn
 export function pagesOf(E, cube, ways) {
   let all = E.solve(cube, ways[0].way);
   for (const { way, from } of ways.slice(1)) { const was = all.slice(0, from), more = E.solve(from ? cubeAt(was[from - 1]) : cube, way), there = p => p.kind === 'begin' && was.some(q => q.kind === 'begin' && q.stage === p.stage && q.sub === p.sub); all = [...was, ...more.filter(p => !there(p))]; }
-  return all.map((p, i) => (i === all.length - 1 ? { ...p, end: true, done: true } : p));
+  const first = all.findIndex(p => p.kind === 'begin' && !p.pair && p.stage !== 'shape');      // there the signs are explained, once
+  return all.map((p, i) => (i === all.length - 1 ? { ...p, end: true, done: true } : i === first ? { ...p, signs: true } : p));
 }
 /** The step of the guide that a page is in; 4: solved. In a lesson each page is one */
 export const number = p => (p.says ? p.nr : p.end ? 4 : p.stage === 'hold' ? p.then : { shape: 1, bottom: 2, top: 3, advanced: 2 }[p.stage] || 4);
