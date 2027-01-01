@@ -65,3 +65,7 @@ last: 1798813485
 
 ## new 2027-01-01 21:47 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3: new guide and sheets published (b23ff5e5f, Boaz said publish; #243 #245 live). Boaz: fix the app and the video. App 0.23 under test; I opened the Video session (session_01YRgLpZC4K66ox5Nx5V9P7M) for the films.
+
+## new 2027-01-01 21:52 UTC, from polaris-qa
+    Polaris QA.
+    ANSWERED Q-1c9b: "Keep lessons as now"
