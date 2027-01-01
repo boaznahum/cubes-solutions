@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "1232f"
+V = "0101b"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -102,13 +102,21 @@ SECOND_4 = f"""<h4 id="home-4">Step 2.4.2: from there to its home</h4>
   <p><strong>Now:</strong> the corner is top back left.</p>
   <p><strong>Main goal:</strong> the corner is home, bottom front left.</p>
   <p><strong>What to do:</strong> {code(L["swap"])}.</p>"""
-OTHER_2 = f"""<p id="only-loop"><strong>The other way, only with the loop.</strong> Is the corner still bottom front left? Do {code("y' x'")}, the loop once, and {code("x y")}. After {code("y' x'")} blue is on top and orange in front. The picture shows all of it, from top to bottom.</p>
+OTHER_2 = f"""<p id="only-loop"><strong>The other way, only with the loop.</strong> Is the corner still bottom front left? Do {code("y' x'")}, the loop once, and {code("x y")}. After {code("y' x'")} blue is on top and orange in front. The picture shows all of it: follow the blue arrows.</p>
   """ + fig("loop-home", "Before, the algorithm, after ... until the corner is home. The arrows show what the next algorithm does.", ' data-flow="2.2.2"') + "\n  " + BACK
 
 
 def colours(p):
     a, b, c = p.split("-")
     return f"Look for the corner with these three colours: <strong>{a}, {b} and {c}</strong>. Look at the left, the back and the bottom too. Its home is where the {a}, the {b} and the {c} centre meet: <strong>{at_(p)}</strong>."
+
+
+def matters(p, home):
+    """Two lines before the goal picture of a step; home: the corners that are home already."""
+    stay = (", and that " + " and ".join(corner(h) for h in home) + (" stay" if len(home) > 1 else " stays") + " home") if home else ""
+    if len(home) == 3:
+        stay = f", and that the three corners of steps 2.1 to 2.{len(home)} stay home"
+    return f"<p><strong>Matters:</strong> {corner(p)}{stay}.<br><strong>Doesn't matter:</strong> the grey corners.</p>"
 
 
 def advanced():
@@ -371,6 +379,7 @@ def page():
 
   <h3 id="part-1">Step 2.1: the {a} corner</h3>
   <p>{colours(a)} Is it home already? Go to <a href="#part-2">step 2.2</a>.</p>
+  {matters(a, [])}
   {fig("p1-goal", f"The main goal of step 2.1: {corner(a)} is home, {at_(a)}.")}
   {BACK}
   <p><strong>The story:</strong> the home of this corner is <strong>not in the loop</strong>. So the loop brings it to a <strong>temporary destination</strong>, top front left, and from there one sequence brings it home. Maybe the corner itself is not in the loop either. Then you first bring it in. So there are two sub-goals on the way to the main goal:</p>
@@ -387,7 +396,7 @@ def page():
   <p><strong>What to do:</strong> look at <strong>bottom front right</strong>. It is the only place that is not in the loop. Is your corner there?</p>
   <ul>
     <li><strong>No:</strong> it is in the loop already. Do nothing here, go to <a href="#loop-1">step 2.1.2</a>.</li>
-    <li><strong>Yes:</strong> do {code("x y")}, the loop, the loop again, and {code("y' x'")}. The picture shows all of it, from top to bottom.</li>
+    <li><strong>Yes:</strong> do {code("x y")}, the loop, the loop again, and {code("y' x'")}. The picture shows all of it: follow the blue arrows.</li>
   </ul>
   <p>{code("x")} turns the whole cube the way of {code("R")}, {code("y")} turns the whole cube the way of {code("U")}. After {code("x y")} white is on top and blue in front.</p>
   {BACK}
@@ -405,6 +414,7 @@ def page():
 
   <h3 id="part-2">Step 2.2: the {b} corner</h3>
   <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
+  {matters(b, [a])}
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
   <p><strong>The story:</strong> two places are not in the loop. In one of them, bottom back left, the corner of step 2.1 is already home. The other one is <strong>the home of this corner</strong>. So your corner is always in the loop, but its home is not. The loop brings it to a <strong>temporary destination</strong>, bottom front left, and from there one sequence brings it home. So there is one sub-goal on the way to the main goal:</p>
@@ -422,6 +432,7 @@ def page():
 
   <h3 id="part-3">Step 2.3: the {c} corner</h3>
   <p>{colours(c)} Is it home already? Go to <a href="#part-4">step 2.4</a>.</p>
+  {matters(c, [a, b])}
   {fig("p3-goal", f"The goal of step 2.3: {corner(c)} is home, {at_(c)}.")}
   {BACK}
   <p><strong>The story:</strong> the corner is in the loop, and <strong>its home too</strong>. So the loop alone brings it home.</p>
@@ -432,6 +443,7 @@ def page():
 
   <h3 id="part-4">Step 2.4: the {d} corner</h3>
   <p>{colours(d)} Is it home already? Go to <a href="#top">step 3</a>.</p>
+  {matters(d, [a, b, c])}
   {fig("p4-goal", f"The goal of step 2.4: {corner(d)} is home, {at_(d)}.")}
   {BACK}
   <p><strong>The story:</strong> no loop now, it would move a corner that is home. <strong>The top circle</strong> moves only the three corners on top. It brings the corner to a <strong>temporary destination</strong>, top back left, and from there one sequence brings it home. So there is one sub-goal on the way to the main goal:</p>
@@ -449,6 +461,7 @@ def page():
 
   <h2 id="top">{STEP[2]}</h2>
   <p>Hold the cube as in step 2: orange on top, white in front. Look for the corner with these three colours: <strong>white, green and orange</strong>. Its home is <strong>top front left</strong>. Is it home already? Then the cube is solved.</p>
+  <p><strong>Matters:</strong> the three corners on top, and that the bottom layer stays as it is.<br><strong>Doesn't matter:</strong> nothing any more.</p>
   {fig("goal-3", f"The goal of step 3: {corner(M.WGO)} is home, {at_(M.WGO)}, and the cube is solved.")}
   {BACK}
   <p><strong>The story:</strong> only the three corners on top are left. They are all home, or none of them is. <strong>The top circle</strong> moves just these three, each to the next place. So when one of them comes home, <strong>all three come home</strong>. You look at one corner only.</p>
