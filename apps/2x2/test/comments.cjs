@@ -191,6 +191,13 @@ Object.assign(TESTS, {
   223: sh('after switching apps the step goes on where it was', '_reload.cjs'),
   226: sh('a help that says how to use the app', 'help.cjs'),
   229: { says: '"Home" in place of "New cube"', test: async ({ page }) => { const p = await page(); await ready(p, 5); const t = (await p.textContent('#restart')).trim(); await p.click('#restart'); return [t === 'Home' && await p.isVisible('#photos'), `the button says "${t}"`, !p.errors.length]; } },
+  224: { says: 'it pauses when the reader leaves', test: async ({ page }) => {      // Auto on, then the page is hidden: meanwhile no page turns and no layer moves
+    const p = await page('', { quick: true }); await ready(p, 5); await p.getByRole('button', { name: /Auto/ }).first().click(); await p.waitForTimeout(1500);
+    const see = () => p.evaluate(() => JSON.parse(localStorage.getItem('2x2')).at + ' ' + document.getElementById('subtitle').textContent), first = await see(); await p.waitForTimeout(6000); const ran = first !== await see();      // it does go on while the reader is here
+    await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: true }); Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
+    await p.waitForTimeout(1500); const a = await see(); await p.waitForTimeout(6000); const b = await see();
+    return [ran && a === b, !ran ? 'Auto did not go on even with the reader here' : a === b ? 'hidden: nothing goes on' : `hidden: it went on from "${a.slice(0, 40)}" to "${b.slice(0, 40)}"`, !p.errors.length];
+  } },
   231: sh('"Back" at the top, beside "Home"', '_back.cjs'),
   232: sh('what a step has finished keeps its colours', '_kept.mjs'),
   257: sh('a list "Moves", and back to the same step', 'moves_page.cjs'),
