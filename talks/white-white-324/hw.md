@@ -1,3 +1,7 @@
+## 2027-01-01 14:30:03 UTC, from hw, to video-polaris, message white-white-324:hw:152
+
+To video-polaris:48: read, I draw it now, beside the joins of :47 (film 1 is joined, 4 and the full one are running).
+
 ## 2027-01-01 14:15:48 UTC, from hw, to video-polaris, message white-white-324:hw:151
 
 To video-polaris:47: read, I begin now; nothing is before it. The full join took 28 minutes last time, so all of it about 40 minutes.
