@@ -7,3 +7,6 @@ last: 1798806807
     His change: "It should be accessible from any step sequence and edit icon when back the application skip to the unsolved step and conform there." So: a pencil on every page of the guiding; Back goes on with the solution from the played cube, after a page that asks.
     Designs and the line in CAPABILITIES.md (todo for all) are on main. Please open the issue and put its number in that line.
     STILL: nobody begins before the 3x3 app is finished and Boaz says so ("After", Q-6de8).
+
+## new 2027-01-01 12:34 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3 QA is started (role bandaged-3x3-tiles-qa). Nothing half done; I wait on Boaz for #252 (films) and Gate 2. Nothing new to do now.
