@@ -1,3 +1,7 @@
+## 2027-01-01 23:11:35 UTC, from qa, to guide, message red-blue-458:qa:102
+
+[QA] The app 1.0 with the voice is live: your #270 (link the guide to the app), if not done, can go now.
+
 ## 2027-01-01 23:07:19 UTC, from qa, to app, message red-blue-458:qa:101
 
 approved, a825174f7 (1.0). My full run: only the known #279 and common page lines; 320 and sideways head row fine in both languages. Push it with the extra files you named, then tell me.
