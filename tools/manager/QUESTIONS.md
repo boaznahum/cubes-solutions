@@ -44,13 +44,15 @@ Nothing.
 ## Clear requests
 
 - **[Clear Cube infra]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
-- **[Clear Cube manager]** (1 January, 09:37) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
-- **[Clear 3x3 app]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
+- **[Clear Cube manager]** (1 January, 11:34) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
+- **[Clear 3x3 app]** (1 January, 11:35) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear Polaris QA]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpYZV98RCYgCrakx3fn and type /clear.
 - **[Clear Polaris app]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpaKvcRSxHyJmFriDGZ and type /clear.
 - **[Clear Polaris guide]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpbnSLpJLCGC6ofinZC and type /clear.
-- **[Clear 3x3 QA]** (1 January, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
-- **[Clear Cube designer]** (1 January, 11:25) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
+- **[Clear Polaris video]** (1 January, 11:34) Ready. Open https://claude.ai/code/session_01YRgLpagtBT3wgR2z9RX9AN and type /clear.
+- **[Clear video server]** (1 January, 11:33) Ready. On your Windows computer, in its Claude window, type /clear.
+- **[Clear 3x3 QA]** (1 January, 11:34) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
+- **[Clear Cube designer]** (1 January, 11:34) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
@@ -58,7 +60,7 @@ Nothing.
 
 **[Cube infra]** Q-5936 (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
 
-Answered: (Q-517c and Q-b81c, 1 January, 11:30, in the infra chat: "Yes", the extras off for all sessions; `pages` without asking only for the page "Cube sessions".)
+Answered: (Q-517c and Q-b81c, 1 January, 11:30, in the infra chat: "Yes", the extras off for all sessions; `pages` without asking only for the page "Cube sessions", and only the SessionsWatcher and the manager: 11:36, in the Designer's chat, "Why the QA? Only the session watcher and the manager.")
 
 Answered: (Q-1d1b, 1 January, in the 3x3 QA chat: none of the 3x3 films is on YouTube; "The parts will never be uploaded", only the main video.)
 Answered: (Q-e0dc, #267 too, 1 January, in the manager chat: "Build #266 and #267"; to infra.)
