@@ -1,3 +1,3 @@
-Saved 2027-01-01 05:20 UTC, commit 0ee5b2467
+Saved 2027-01-01 05:55 UTC, commit 0ee5b2467
 
-3x3 QA, 05:20 UTC: infra replaced 29113c23b by 8baebe848, still testing (infra:67); test nothing yet. Asked the app to check the "Back from I am lost" fault in the 3x3 (1.42 waits for infra anyway). Rest as saved before: 1.43 = b30a96348 waits for Boaz; guide Advanced links after infra.
+3x3 QA about 06:20 UTC: approved 776253568 + d9810a15e (qa:269) and 3x3 1.42 = 125c6f008 (qa:268). Waiting for infra to push; then ring the app to push 1.42, then checks.sh, then guide Advanced links and 86667235 need my yes. 1.43 = 80277aaad waits for Boaz on the faces.
