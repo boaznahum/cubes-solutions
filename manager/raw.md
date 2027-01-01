@@ -23,3 +23,9 @@ last: 1798846132
     #127 1.34, the version stands in the top line, no line of its own
     #135 1.34, the menu at the top left: guide, release notes, about
     Newer ones: #223 #224 #225 #226 #229 #231 #232 #256 #257 #261 #262 #263 have a test and are FIXED live (tests on claude/role-2x2-qa, e6a4ca262). #211-#214 too.
+
+## new 2027-01-01 23:47 UTC, from 2x2-qa
+    2x2 QA: guide lines 14-16 are live (e3358a093, my yes; the guide checked the live page). New lines, live-check:
+    #285 2x2 guide: live, Boaz looks. https://boaznahum.github.io/cubes-solutions/guides/2x2/#cycle and #orient, and both cheat sheets (the number picture replaces "once" and "twice")
+    #287: live, Boaz looks. https://boaznahum.github.io/cubes-solutions/guides/2x2/#next-corner, #orient, #advanced, on a phone
+    #219 2x2 guide: live, Boaz looks. 15 links "in the app" under the pictures
