@@ -52,9 +52,9 @@ Nothing.
 
 ## Pending
 
-Answered: (Q-1d1b, 1 January, in the 3x3 QA chat: none of the 3x3 films is on YouTube; "The parts will never be uploaded", only the main video.)
 **[Cube infra]** Q-5936 (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
 
+Answered: (Q-1d1b, 1 January, in the 3x3 QA chat: none of the 3x3 films is on YouTube; "The parts will never be uploaded", only the main video.)
 Answered: (Q-e0dc, #267 too, 1 January, in the manager chat: "Build #266 and #267"; to infra.)
 Answered: (Q-e0dc, the #266 half, 1 January, in the 3x3 app chat: "Build smaller as you suggested"; #272 opened. To infra.)
 Answered: (Q-d4b8, #230 and #259, 1 January, in the manager chat: "Begin both"; to the 3x3 QA.)
