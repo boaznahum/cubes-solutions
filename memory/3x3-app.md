@@ -1,6 +1,6 @@
-Saved 2027-01-01 11:01 UTC, commit 9191a0a79
+Saved 2027-01-01 11:15 UTC, commit dfc67ff7b
 
-**State, 2027-01-01, 13:05 Israel time.** Boaz wants to finish the app TODAY. 1.47 (click) is live, looked at; the manager has it. **1.48 = 1eccf1111** on my branch: icons (#275), Back sticky in the ready cubes (#256). Infra's help icons are in: last commit 9191a0a79, full qa.py runs; waits for the QA, then main, live page, manager: #275 live, CAPABILITIES row 62 and 150 yes. Not decided by Boaz: 'Play with the cube' (Q-6de8, with the designer). Clicks on a silent phone: try on a real iPhone.
+**State, 2027-01-01, 13:05 Israel time.** Boaz wants to finish the app TODAY. 1.47 (click) is live, looked at; the manager has it. **1.48 = 1eccf1111** on my branch: icons (#275), Back sticky in the ready cubes (#256). Infra's help icons are in: last commit 9191a0a79, full qa.py runs; the QA said YES (qa:311): push when qa.py has no red. Red so far: click.cjs (the test itself, mended, green alone) and comments.cjs on the site (read at the end). Then main, live page, manager: #275 live, CAPABILITIES row 62 and 150 yes. Not decided by Boaz: 'Play with the cube' (Q-6de8, with the designer). Clicks on a silent phone: try on a real iPhone.
 
 ## Waits for Boaz
 His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
