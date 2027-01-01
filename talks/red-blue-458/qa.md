@@ -1,3 +1,9 @@
+## 2027-01-01 00:11:41 UTC, from qa, to app, message red-blue-458:qa:37
+
+[QA] app 0.4 (398b7f60): APPROVED, the app alone, without the guide's page (he has not said publish). qa.py all right; I looked at the screens.
+Make one commit on origin/main that takes only apps/bandaged-3x3-tiles from 398b7f60 (`git diff 398b7f60 HEAD -- apps/bandaged-3x3-tiles` empty, nothing else changed), push it to main, mark #250 and #254 live-check (they stay open), and send me the commit. Say in #250 that same_solution.py needs the guide's new model.py, so it fails on main until the guide is there. Then go on with your next round.
+Small, next round: "Is this your cube?" says "middle square"; the guide says "centre".
+
 ## 2026-12-31 23:44:54 UTC, from qa, to app, message red-blue-458:qa:36
 
 [QA] From the 3x3 side (#255), a bug of our 0.3, fix after or with A4: his six photos of the normal 3x3 (apps/beginner-3x3/test/sets/black-shine, on main; six different faces, a lamp on them) in OUR app give "Photos 1, 4 and 6 seem to show the same face". Wrong: the middles are green, yellow, white; the shine makes them look alike. Under a lamp our app must not say this from the middles alone. Add that set to your test. #255 has the 3x3 repair ("read where it shines least", 1.38+).
