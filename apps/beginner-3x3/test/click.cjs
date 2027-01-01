@@ -22,7 +22,7 @@ server.listen(0, async () => {
   const walk = async (p, voice = true) => { await p.evaluate(() => { location.hash = '#ready=c05&step=2.2'; }); await p.waitForSelector('#guide:not([hidden])'); await p.click('#cube'); if (!voice) await p.click('#sound');
     for (let k = 0; k < 3; k++) { await p.click('#fast'); await p.waitForTimeout(5000); } };      // >> plays every turn up to the next sub-step; quick taps on Next would jump over them
   const [on, mute, off, none] = await Promise.all([open(count), open(count), open(new Function(`(${count})(); `)), open(() => { delete window.AudioContext; delete window.webkitAudioContext; })]);
-  await off.click('#menuBtn'); await off.getByText('Settings').first().click(); await off.locator('[data-set=sound]').first().click(); await off.click('#menuBtn').catch(() => {}); await off.reload();
+  await off.click('#menuBtn'); await off.locator('#menu').getByText('Settings').first().click(); await off.locator('[data-set=sound]').first().click(); await off.click('#menuBtn').catch(() => {}); await off.reload();
   await Promise.all([on, mute, off, none].map(p => walk(p, p !== mute)));
   const m = await mute.evaluate(() => window.ticks); await mute.click('#sound'); await mute.click('#fast'); await mute.waitForFunction(() => window.ticks > 0, null, { timeout: 12000 }).catch(() => {}); const back = await mute.evaluate(() => window.ticks);
   ok(m === 0, `the voice is off: ${m} clicks`); ok(back > 0, `the voice is on again: ${back}`);
