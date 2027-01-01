@@ -264,7 +264,9 @@ $('choose').onclick = async () => {
 };
 
 // ---- 3. guiding
-const drawing = new Drawing($('cube')), signsOf = (s, cube) => (s.done ? [] : signs(s.stage, cube)), voice = new Voice(line); drawing.sound = click;
+const drawing = new Drawing($('cube')), signsOf = (s, cube) => (s.done ? [] : signs(s.stage, cube)), voice = new Voice(line);
+// The click of a turn (#274) is heard only while the voice is on (Boaz, 2027-01-01)
+drawing.sound = { slide: ms => voice.on && click.slide(ms), click: quiet => voice.on && click.click(quiet), stop: () => click.stop() };
 /** In a tap: the browser lets the voice and the click of a turn (#274) be heard from now on. */
 const wake = () => { voice.unlock(); click.unlock(); };
 drawing.signed = set.now.signs;

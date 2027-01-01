@@ -1,4 +1,4 @@
-// The click of a turning layer (#274): one for each turn of a layer, none for the whole cube, quieter at fast forward, none after a turn that is broken off, none when it is switched off, and no error without sound.
+// The click of a turning layer (#274): one for each turn of a layer, none for the whole cube, quieter at fast forward, none after a turn that is broken off, none when it is switched off or the voice is off, and no error without sound.
 //   NODE_PATH=$(npm root -g) node test/click.cjs
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../../..');
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json' };
@@ -19,11 +19,13 @@ server.listen(0, async () => {
   ok(n(got.fast, 'click') === 2 && got.fast.every(x => x[0] !== 'click' || x[1] === true), 'fast forward: the quiet click'); ok(!n(got.cut, 'click') && n(got.cut, 'stop') === 1, 'a turn that is broken off: no click, and the slide stops');
   // the app itself: counted where a sound begins
   const count = () => { window.ticks = 0; const s = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { window.ticks++; return s.apply(this, a); }; };
-  const walk = async p => { await p.evaluate(() => { location.hash = '#ready=c05&step=2.2'; }); await p.waitForSelector('#guide:not([hidden])'); await p.click('#sound');
+  const walk = async (p, voice = true) => { await p.evaluate(() => { location.hash = '#ready=c05&step=2.2'; }); await p.waitForSelector('#guide:not([hidden])'); await p.click('#cube'); if (!voice) await p.click('#sound');
     for (let k = 0; k < 3; k++) { await p.click('#fast'); await p.waitForTimeout(5000); } };      // >> plays every turn up to the next sub-step; quick taps on Next would jump over them
-  const [on, off, none] = await Promise.all([open(count), open(new Function(`(${count})(); `)), open(() => { delete window.AudioContext; delete window.webkitAudioContext; })]);
+  const [on, mute, off, none] = await Promise.all([open(count), open(count), open(new Function(`(${count})(); `)), open(() => { delete window.AudioContext; delete window.webkitAudioContext; })]);
   await off.click('#menuBtn'); await off.getByText('Settings').first().click(); await off.locator('[data-set=sound]').first().click(); await off.click('#menuBtn').catch(() => {}); await off.reload();
-  await Promise.all([on, off, none].map(p => walk(p)));
+  await Promise.all([on, mute, off, none].map(p => walk(p, p !== mute)));
+  const m = await mute.evaluate(() => window.ticks); await mute.click('#sound'); await mute.click('#fast'); await mute.waitForFunction(() => window.ticks > 0, null, { timeout: 12000 }).catch(() => {}); const back = await mute.evaluate(() => window.ticks);
+  ok(m === 0, `the voice is off: ${m} clicks`); ok(back > 0, `the voice is on again: ${back}`);
   const a = await on.evaluate(() => window.ticks), z = await off.evaluate(() => window.ticks);
   ok(a >= 3, `in the guiding: ${a} clicks`); ok(z === 0, `switched off, after a reload: ${z}`); for (const [x, w] of [[on, 'on'], [off, 'off'], [none, 'no AudioContext']]) ok(!x.errors.length, `${w}: no error ${x.errors.join(' | ')}`);
   ok(/R|U|D|F|L/.test(await none.textContent('#guide')), 'without sound the guide runs');
