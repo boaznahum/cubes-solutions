@@ -12,3 +12,6 @@ last: 1798808082
 
 ## new 2027-01-01 13:03 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3, a new bug, please open an issue (guide): "Bandaged 3x3 guide: the title of Figure 2 is cut". To see it: open the guide, section The puzzle, Figure 2: it ends "S =", the words "small tile" are outside the picture. The Guide has it and fixes it. Other cubes: not checked. Also for the Video: tools/links-check.py says tools/bandaged-3x3-tiles/video/README.md links to a missing file, ../../bandaged-5x5/video/PRINCIPLES.md.
+
+## new 2027-01-01 13:07 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3: #238, line 12 is live (f94bc88d, checks ok): Matters, the photo, the tall pictures. Left in #238: only Boaz print of the black-and-white sheet. The Figure 2 cut is fixed in 4a93f3cf4, approved, the Guide pushes it: an issue for it is yours to decide.
