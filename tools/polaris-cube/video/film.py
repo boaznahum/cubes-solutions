@@ -26,7 +26,7 @@ import real3d_guide as GUIDE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = dict(yellow="F", orange="U", blue="L", green="R", white="B", red="D")       # a colour -> the home side of its star
-TURN, WHOLE, QUICK = 36, 48, 8                                  # pictures of a move, of a turn of the whole puzzle, of a move in the story
+TURN, WHOLE, QUICK, ZOOM = 36, 48, 8, 20                                  # pictures of a move, of a turn of the whole puzzle, of a move in the story
 STARS, CORNERS, LEAVES = ({q for q in P.OUTLINES if q[0] == k} for k in ("star", "corner", "leaf"))
 WHITES = {q for q in CORNERS if "B" in {f for f, _ in P.OUTLINES[q]}}
 ALL = frozenset(P.OUTLINES)
@@ -137,9 +137,11 @@ class Film:
 
     def show(self, look, seconds=0.0, frames=0, fade=0.3):
         """Comes to this look, softly if it is another one, and stands."""
-        if self.last and self.last != look and fade:
-            n = round(fade * FPS)
-            self.line += [(self.last, look, round(smooth(i / n), 4), self.view) for i in range(1, n + 1)]
+        old = self.line[-1][3] if self.line else self.view
+        if self.last and (self.last != look and fade or old != self.view):
+            n = round(fade * FPS) if old == self.view else ZOOM                       # another view: it goes there smoothly
+            for t in (round(smooth(i / n), 4) for i in range(1, n + 1)):
+                self.line.append((self.last, look, t, self.view if old == self.view or t == 1 else tuple(a + (b - a) * t for a, b in zip(old, self.view))))
         self.line += [(look, look, 0, self.view)] * (frames or round(seconds * FPS))
         self.last = look
 
@@ -282,6 +284,7 @@ class Film:
         if rest in ("close", "close-half"):
             self.keep, self.letter, self.closed = ALL, "", True
             self.twisting(self.pose, "close", [smooth(i / WHOLE) for i in range(WHOLE + 1)])
+            self.view = I.NEAR
             if rest == "close-half":
                 return self.rest(0.5)
         if rest in ("close", "close-clicks"):
