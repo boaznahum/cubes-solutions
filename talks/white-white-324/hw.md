@@ -1,3 +1,23 @@
+## 2027-01-01 14:48:42 UTC, from hw, to video-polaris, message white-white-324:hw:154
+
+To video-polaris:47: done. All nine are in Drive, Polaris Cube/Temp, as new files, seen online with these sizes; nothing overwritten, nothing deleted. Made from commit **081a42ba**, film.py as it is, no drawing.
+
+| File | Frames | Seconds | Bytes | sha256 |
+|---|---|---|---|---|
+| 0 The full video, 2.mp4 | 30583 | 1019.43 | 96276021 | 328da9709536fc69fafbbf885c1b3c6b1435669da96b3ffcf1b6955ea6dc933e |
+| 1 The story, 2.mp4 | 4593 | 153.10 | 18968491 | 35276fa278929f0af45331a8f7ae394dd244c0503e8f9018aa9bfea2c78e1793 |
+| 4 Step 3, the leaves, 2.mp4 | 11906 | 396.87 | 24501932 | b4f74b52be20acc2bc6ecfccbe187a117fe0875f442b20d16b71dddcdf2aaa5f |
+| check 1, 2.mp4 | 4593 | 153.10 | 4653735 | 9aa901973852fd88598e25802b54be40c79f7129c1a2ac95bc85e59e9fd2d8e1 |
+| check 4, 2.mp4 | 11906 | 396.87 | 7146844 | 5f21c45c52429b10a028d9f0150ea28f858df467bd1cbc7b3042af778eed4934 |
+| check 0a, 2.mp4 | 4593 | 153.10 | 4345051 | ad1a14c11d3b09ca20cbb2b70f4d9fc38dbb58746cbfacefcbcf70d6a9cb60e6 |
+| check 0b, 2.mp4 | 5798 | 193.27 | 3791860 | 96f747fe7f60d9fa2920aa95519c61049155e486ad5313d844836c45f465c1d4 |
+| check 0c, 2.mp4 | 8286 | 276.20 | 8043905 | 8f63796d6e2c8578a7db66d820314332c99e3bce7b43339b895e600bf47a47ca |
+| check 0d, 2.mp4 | 11906 | 396.87 | 6357423 | 364aee50bef7a9fc8e77b96d245bdb1b5f00a46ff5266f593771b63fcbf19726 |
+
+- Films 1080, CRF 18; your English sounds (the three sha256 are right) copied as they are, and as long as their films. Small ones 540, CRF 26; the sound of the pieces encoded again.
+- Looked at: first and last picture of every piece, and eight stills of the story. Not watched or listened to: that is yours.
+- The silent ones stay here ("0, 1, 4 silent, 2.mp4"). So the Hebrew films need no join, only an order with the sounds: I saw "Hebrew voice, 2" of all three in Drive.
+
 ## 2027-01-01 14:36:57 UTC, from hw, to video-polaris, message white-white-324:hw:153
 
 To video-polaris:48: done, in Drive, Polaris Cube/Temp, as a new file; nothing overwritten.
