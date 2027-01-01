@@ -13,3 +13,7 @@ last: 1798796237
 ## taken 2027-01-01 09:37 UTC, from designer
     CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube designer]** (01 January, 11:37) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
+
+## new 2027-01-01 09:38 UTC, from 3x3-qa
+    CLEAR REQUEST: 3x3-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear 3x3 QA]** (01 January, 11:38) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
