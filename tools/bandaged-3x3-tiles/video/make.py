@@ -78,7 +78,8 @@ def spot(base, faces):
 
 
 def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=ONE, label="", faces=(), far=C.FAR, go=None):
-    """go: (blocks, the cube after the moves): a cyan outline round their new places, and an arrow to each."""
+    """go: (blocks, the cube after the moves): a cyan outline round their new places, and an arrow to each. Or (the block at the goal,
+    the cube, {block: number}): no arrows, but a number on each of these blocks, as in the guide's pictures times-1 to times-5."""
     ox, oy, s = (v * SS for v in place)
     shadow(im, ox, oy, s, faces, far)
     still = not move or part <= 0
@@ -87,8 +88,14 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=
         far *= 1 - 0.55 * math.sin(math.pi * part)
     cyan = [t for t in go[1] if t[3] in go[0]] if go else ()
     C.draw(d, state, colour, move, part, new, cyan, ox, oy, s, faces, far)
-    if go and still:
+    if go and still and len(go) == 2:
         C.arrows(d, [C.way(b, state, go[1], faces, far, ox, oy, s) for b in sorted(go[0])], s)
+    elif go and still:
+        for b, n in go[2].items():
+            x, y = C.spot([t for t in state if t[3] == b], faces, far, ox, oy, s)
+            r = 0.36 * s
+            d.ellipse((x - r, y - r, x + r, y + r), fill="#ffffff", outline=C.INK, width=round(0.06 * s))
+            d.text((x, y), str(n), font=font(round(s / SS * 0.52), True), fill=C.INK, anchor="mm")
     small = font(max(16 if faces else 13, round(s / SS * 0.29)))
     little = bool(faces) and s / SS < 40   # the goal beside the cube: no room for the names of its faces
     if not little and not whole:
@@ -454,6 +461,15 @@ def play(script, emit=None, voiced=True, lengths=None):
                 who, _, place = arg.partition(": ")
                 if C.blocks(who) != {lies_at(sc["state"], place)}:
                     stop(f"{who} is not {place}")
+            elif cmd == "times":           # times 2.1 = 1: how many loops from each place, as in the guide; it stops if our corner isn't at the 1
+                step, _, ours = arg.partition(" = ")
+                key = {"2.1": 1, "2.2": 2, "2.3": 3, "2.4": 4, "3": 5}.get(step) or stop("there are: times 2.1, 2.2, 2.3, 2.4, 3")
+                there = {lies_at(sc["state"], C.G.AT[x]): n for x, n in C.G.times(key).items()}
+                who = C.G.GO_HOME[key][0]
+                if there.get(who) != int(ours):
+                    stop(f"{who} is at number {there.get(who)}, not {ours}")
+                sc["new"] = frozenset(b for b, n in there.items() if n)
+                sc["go"] = (frozenset(b for b, n in there.items() if not n), sc["state"], there)
             elif cmd in ("follow", "way"):          # way: the same picture, but the moves come later, or not at all. follow yellow green red: F R F' ... = what these moves will do with these blocks
                 who, _, moves = arg.partition(":")
                 who, after = C.blocks(who), C.run(moves, sc["state"])

@@ -55,7 +55,7 @@ def step1(st):
 def steps23(lies):
     """The sequences of each sub-step; None if one has nothing to do or the corner isn't in the loop."""
     names = M.layer_way(lies)
-    if "turned" in names or any(names.count(n) != 1 for n in ("back", "front", "swap")):
+    if "straight" in names or any(names.count(n) != 1 for n in ("back", "front", "swap")):
         return None
     a, b, c = (names.index(n) for n in ("back", "front", "swap"))
     mid = names[b + 1:c]

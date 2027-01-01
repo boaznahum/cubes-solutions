@@ -81,15 +81,7 @@ def corner_piece(colours):
     return next(q for q in CORNERS if {f for f, _ in P.OUTLINES[q]} == {NAME[c] for c in colours})
 
 
-def leaves_home(pose):
-    """The leaves that lie at their own corner in their right place."""
-    out = set()
-    for q in LEAVES:
-        c = ("corner", q[1])
-        a = np.linalg.inv(OPEN[c]) @ OPEN[q]
-        if np.allclose(np.linalg.inv(pose[c]) @ pose[q], a, atol=1e-4):
-            out.add(q)
-    return out
+leaves_home = C.leaves_home
 
 
 def travellers():
@@ -199,6 +191,8 @@ class Film:
             own = {("star", AXIS[NAME[words[1]]])}
         else:
             own = {corner_piece([w for w in words if w != "corner"])}
+            if self.step == "3" and {("corner", q[1]) for q in LEAVES - leaves_home(self.pose)} == own:
+                self.keep = ALL                              # the last corner: where its own three leaves lie is what matters now
         self.marks = tuple(("pink", q, True) for q in sorted(own, key=repr))
         self.rest(0.3)
 
@@ -344,11 +338,14 @@ def seconds(words):
     return max(KNOWN.get(s, len(s) / 14 + 0.4) for s in voices(words) if s)
 
 
+BASE = I.Joiner                                            # the main part gives I.Joiner another meaning for `join`
+
+
 class Joiner(C.Joiner):
     def __init__(self, film, folder, height):
         self.film, self.clip = film, "film"
         self.lines = ({k: (v[0], v[1], v[2] != ALL) for k, v in film.pics.items()},)
-        I.Joiner.__init__(self, folder, height, {k: (v[0], v[1]) for k, v in film.pics.items()})
+        BASE.__init__(self, folder, height, {k: (v[0], v[1]) for k, v in film.pics.items()})
         self.marks, self.fade = (), 1
 
     def colour(self, name, q, colour, goes):
@@ -385,7 +382,7 @@ class Joiner(C.Joiner):
         self.marks = self.seen(name, marks)
         i, n = int(name[-3:]), WHOLE if move and (move[0] in "hy") else TURN
         self.fade = 1 - min(i, n - i, QUICK) / QUICK if move else 1                  # in a turn the faces leave their names
-        im = I.Joiner.look(self, (name, letter, floats, None), view).convert("RGBA")
+        im = BASE.look(self, (name, letter, floats, None), view).convert("RGBA")
         d, h, w = ImageDraw.Draw(im), self.h, self.w
         if title:
             d.text((w * 0.022, h * 0.965), title, fill=(60, 59, 56), font=G.bold(round(h * 0.042)), anchor="ls")
@@ -444,7 +441,7 @@ class Joiner(C.Joiner):
 
     def word(self, d, x, y, text, unit, shown=255):
         if round(shown * self.fade):                                                 # (letters of no ink would cut a hole)
-            I.Joiner.word(d, x, y, text, unit, round(shown * self.fade))
+            BASE.word(d, x, y, text, unit, round(shown * self.fade))
 
 
 def still_frames(line):

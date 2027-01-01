@@ -42,10 +42,10 @@ show before orange
 colour step1, white-green-red, white-green-orange, yellow-blue-red, yellow-blue-orange, yellow-green-orange
 wait 1
 text Now the loop. On the solved cube you see best what it does.
-text It sends five corners on, each to the next place.|Pink: where it is now. Light blue: where it goes. The arrow shows the way.
+text It sends five long corners on, each to the next place, along its arrow.|Pink: where it is now. Light blue: where it goes.
 way white-green-red, white-green-orange, yellow-blue-red, yellow-blue-orange, yellow-green-orange: F R U F R' F2 U'
 wait 2
-text The two grey corners are not in the loop:|bottom front right, and bottom back left.
+text Only two places are not in the loop:|bottom front right, and bottom back left.
 outline white-blue-red, yellow-green-red
 wait 1.5
 text Now slowly. Follow one corner: it is bottom front left.

@@ -27,6 +27,8 @@ CUBES = {                    # folder in Drive: (folder in tools/, {folder of a 
         "0 The full video": None, "1 The story": "part1-story-v2", "2 Step 1, the white cross": "part2-step1-v2",
         "3 Step 2, the white corners": "part3-step2-v2", "4 Step 3, the second layer": "part4-step3-v2", "5 Step 4, the yellow cross": "part5-step4-v2",
         "6 Step 5, the yellow corners in place": "part6-step5-v2", "7 Step 6, turn the yellow corners": "part7-step6-v2"}, None),
+    "Polaris Cube": ("polaris-cube", {
+        "0 The full video": None, "1 The story": None, "2 Step 1, the corners": None, "3 Step 2, the stars": None, "4 Step 3, the leaves": None}, None),
 }
 
 

@@ -54,6 +54,9 @@ text This corner goes on.
 follow white-green-red: {LOOP}
 speed 0.5
 do {LOOP}
+text The numbers on the loop.
+times 2.4 = 2
+wait 1
 text All of them go on.
 follow white-green-red, white-green-orange, yellow-blue-red, yellow-blue-orange, yellow-green-orange: {LOOP}
 wait 1
@@ -65,7 +68,7 @@ shadows off
 BAD = {"a tile is in the way": "do D", "shadows back before it": "move R\ndo B", "shadows left before it": "do L", "nobody sees": "follow yellow-green-red: U",
        "not bring the blocks": f"shadows left back bottom\nhold orange\nfollow white-green-red: {LOOP}\ndo U", "no block": "outline white yellow",
        "nothing is in the way": "outline blocks U", "hold orange": "do c", "no tile": "outline tile top yellow-green-red", "can't be seen": "play 2 1",
-       "is not top front left": "lies yellow-green-red: top front left", "no place": "outline place top left", "there are: cases": "cases green"}
+       "is not top front left": "lies yellow-green-red: top front left", "is at number": "hold orange\ntimes 2.3 = 1", "there are: times": "times 5 = 1", "no place": "outline place top left", "there are: cases": "cases green"}
 
 
 def same(a, st, hold):

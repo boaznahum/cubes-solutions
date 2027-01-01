@@ -95,6 +95,7 @@ do B' r B r B' r B
 text If they must go clockwise, all three twists are r prime.
 text All the leaves are home.
 
+outline none
 title Two leaves swapped?
 text Sometimes a corner has its own three leaves, one is right,|and the other two sit in each other's places.
 text Then send one of the two away first, with the elevator.|After that bring the leaves back, as always.
@@ -102,8 +103,8 @@ text Then send one of the two away first, with the elevator.|After that bring th
 title Close the puzzle
 text Now twist every corner back half a click, clockwise.
 do close-half
-text Four corners don't fit yet. That is normal:|they were twisted where they sat.
 outline wrong-corners
+text Four corners don't fit yet. That is normal:|they were twisted where they sat.
 text Give each of them one more click. With other puzzles it can be two.
 do close-clicks
 
