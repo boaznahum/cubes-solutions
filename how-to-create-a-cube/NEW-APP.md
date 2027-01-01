@@ -1,11 +1,4 @@
----
-name: new-app
-description: Start a new guided app for a puzzle of this repository, or its QA session, with every feature and rule that the other apps already have. Use it whenever Boaz says "new app", "new app: skewb", "an app for this cube", "make an app like the 3x3 one", "QA for the X app", or anything like it, at the start of a session or later.
----
-
 # A new app
-
-**First of all: pull main** (`rules/all-roles.md`, "First pull main"): `git fetch origin main && git merge --no-edit origin/main`, then read this skill again if it changed.
 
 Boaz wants to say only the puzzle's name (2026-12-25). Everything else is written down: don't ask for what the common page answers.
 
@@ -13,7 +6,7 @@ Boaz wants to say only the puzzle's name (2026-12-25). Everything else is writte
 
 ## 1. Read, whole
 
-1. `apps/HOW-TO-MAKE-AN-APP.md`: **the common page.** Sessions and how they talk, features, how an app follows its guide, where the apps differ, bugs to look for, parts, voice, tests, what the issues taught.
+1. `CAPABILITIES.md`, "The app": every feature. `HOW-TO-MAKE-AN-APP.md`: **the common page.** Sessions and how they talk, how an app follows its guide, where the apps differ, bugs to look for, parts, voice, tests, what the issues taught.
 2. **Every issue with the label `all-apps`,** also the closed ones, with their comments (Boaz, 2026-12-25). Each one is a feature of your app too. An open one gets a line for your app, "- [ ] skewb app: todo", and its label (`HOW-TO-MAKE-A-GUIDE.md`, section 1, "All apps"); a closed one stays closed, and your app has it from its first version. One that has no row in "The features" gets it now.
    `gh api 'repos/boaznahum/cubes-solutions/issues?state=all&creator=boaznahum&labels=all-apps&per_page=100' --jq '.[] | "#\(.number) \(.title)\n\(.body)\n"'`
 3. `HOW-TO-MAKE-A-GUIDE.md`, section 1; the README, page and `model.py` of the puzzle's guide.
@@ -27,7 +20,7 @@ Boaz wants to say only the puzzle's name (2026-12-25). Everything else is writte
 
 1. Your session's title: "NAME app" (`set_session_title`), NAME as in the guide.
 2. The label `NAME-app` on GitHub (no spaces, no colon) (look first if it is there), and these issues, each with the label, "Boaz: new app" with the date, and the footer: the whole app; one for each stage of section 4 below. They get the label `feature` too. The status `todo` comes by itself.
-3. On the common page: a line in "The apps", and a column in "The features", every cell `todo` or `no: why`. **That column is your list of work.** `python3 tools/app-page-check.py` names what is missing.
+3. On the common page: a line in "The apps", and in `CAPABILITIES.md` a column in "The features", every cell `todo` or `no: why`. **That column is your list of work.** `python3 tools/app-page-check.py` names what is missing.
 4. The folder `apps/GUIDE-FOLDER/`. **Copy** the files of the other app and change them; never import from its folder, and don't change that app.
 5. `PLAN.md`: every place where the guide leaves a choice, with the answer you took (the guide's order; else the fewest turns of the whole cube). Tell Boaz only those that change what the reader does.
 
@@ -44,7 +37,7 @@ Everything else: take the sensible choice, go on, and tell in one line.
 Each ends with a commit on your branch. Show something early: after stage 2 he can try it.
 
 1. **The solution:** the rules from the page, the cube against `model.py`, the stress test with a referee after every case, spoiled pages all caught. Its GitHub workflow.
-2. **The guiding** with ready cubes and subtitles, in English, the Hebrew texts in the same table. **Is there no QA session yet?** (The manager opens it for a new cube.) Then start it now: `create_session` with this repository, `effort: "medium"`, the title "NAME app QA", the branch `claude/NAME-app-qa`, and the text of `QA-PROMPT.md` with the names filled in.
+2. **The guiding** with ready cubes and subtitles, in English, the Hebrew texts in the same table. **Is there no QA session yet?** (The manager opens it for a new cube.) Then start it now: `create_session` with this repository, `model: "opus"`, `effort: "medium"`, the title "NAME app QA", the branch `claude/NAME-app-qa`, and the text of `QA-PROMPT.md` with the names filled in.
 3. **The photos,** with "Is this your cube?", and their sets.
 4. **The voice:** when Boaz is happy with the words, make the clips yourself, here in the cloud (section 6 of the common page). Your sentence may have its clip already in another app: same words, same file name.
 5. **On the site,** with his yes, and the link at the top of the guide.

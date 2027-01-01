@@ -2,7 +2,7 @@
 
 The name of the session, of Remote Control, of the folder and of the branch is `video-creation-hw-server`. Only this file's folder has an older name, `local-machine-remote-control`.
 
-State on 2026-12-24. For the next Claude session: read this first, then `CLAUDE.md`, `HOW-TO-MAKE-A-GUIDE.md` (section 6) and
+State on 2026-12-24. For the next Claude session: read this first, then `CLAUDE.md`, `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` and
 the README of the video you work on ([5x5](../bandaged-5x5/video/README.md), [3x3](../beginner-3x3/video/README.md)).
 
 ## What this project is
@@ -12,7 +12,7 @@ The Claude session that runs on Boaz's Windows computer and makes the guide vide
 this file is its memory: update it when something changes, commit it and push to `main` (Boaz, 2026-12-23).
 
 **Always keep the instructions up to date, and push them to `main`** (Boaz, 2026-12-24). As soon as something is learned, set up, moved or decided, and
-at the latest when a job ends: this file, the video READMEs, `HOW-TO-MAKE-A-GUIDE.md` or the skill, whichever it belongs in. Commit, push to `main`,
+at the latest when a job ends: this file, the video READMEs, `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md` or the skill, whichever it belongs in. Commit, push to `main`,
 check that it arrived, and tell Boaz in one line. No need to ask for this: instructions that are only on a branch or in a chat are lost for the next session.
 
 **To start it:** in `D:\dev\code\python\cube-solutions\video-creation-hw-server`, `claude --name video-creation-hw-server --remote-control video-creation-hw-server`, then say "video server". That
@@ -37,7 +37,7 @@ one takes over from the other; they never draw side by side.
 
 ## Orders and the queue (Boaz, 2026-12-26)
 
-The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `hw` in the git talk `white-white-324`.
+The rules: `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `hw` in the git talk `white-white-324`.
 
 - **Always keep this running in the background,** and start it again after each message (it also ends by itself after 110 minutes):
   `bash tools/talk.sh wait white-white-324 hw`. Answer: `bash tools/talk.sh send white-white-324 hw < message.md`.
@@ -77,7 +77,7 @@ If it moves, only this line and the two commands below change; no tool has the p
 | `NW\video-output\bandaged-5x5` | output of the 5x5 videos (until 2026-12-24 `cubes-video-out`), about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs |
 | `NW\video-output\beginner-3x3` | the same for the 3x3 videos (until 2026-12-24 `D:\cube-video-3x3`), 1.9 GB |
 | `D:\dev\code\python\guide-video-render-remote-controlled` | the folder of the session before 2026-12-24; nothing in it that isn't on `main` |
-| `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive, sorted by cube on 2026-12-24: `For YouTube\<video>\` and `Temp, not for YouTube\` (`HOW-TO-MAKE-A-GUIDE.md`, section 8). `python tools/drive_videos.py` checks it |
+| `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive, sorted by cube on 2026-12-24: `For YouTube\<video>\` and `Temp, not for YouTube\` (`how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`. `python tools/drive_videos.py` checks it |
 
 **Git:**
 
@@ -111,7 +111,7 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 
 - Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
   install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
-- **Voices no longer need this computer** (Boaz, 2026-12-26): the cloud session makes them itself (`HOW-TO-MAKE-A-GUIDE.md`, section 7). What stands below still works.
+- **Voices no longer need this computer** (Boaz, 2026-12-26): the cloud session makes them itself (`how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, section 7). What stands below still works.
 - **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), How: below.
 - **The Hebrew voice is made there too** (`voice_he.py`, Umbriel, Google Cloud; Kore until 2026-12-24; every video needs it: Boaz, 2026-12-24). Tested with one sentence; not yet with a whole video. How: below.
 - Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute). Measure a small sample first; change over only if it is really faster or does something Windows can't.
@@ -217,7 +217,7 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   14402 pictures, 8.1 GB; 3x3 3308 pictures, 1.7 GB). To get them back, unpack it in `NW\video-output\<guide>`. After new pictures, make that zip again
   (not compressed: they are PNG), and compare it with the pictures before it replaces the old one. Both are in the cloud at
   their full size (checked 2026-12-24).
-- One version of each file. Folder and file names: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
+- One version of each file. Folder and file names: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`.
 - A " (1)" in a name on `G:` only means that the old file of that name is in the trash; in Drive itself the name is right (so says "Bandaged cube solution video", 2026-12-24).
   `drive_videos.py` knows this.
 - Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under

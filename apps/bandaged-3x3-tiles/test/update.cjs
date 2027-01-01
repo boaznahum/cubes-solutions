@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), fs = require('fs'), os = require('os
 const now = fs.readFileSync(path.join(root, APP, 'src/version.js'), 'utf8').match(/VERSION = '([^']+)'/)[1];
 for (const d of [APP, 'apps/shared', 'guides/bandaged-3x3-tiles', 'guides/assets']) fs.cpSync(path.join(root, d), path.join(old, d), { recursive: true });
 const change = (f, a, b) => { const n = path.join(old, APP, f), t = fs.readFileSync(n, 'utf8'); if (!t.includes(a)) throw new Error(`${f} has changed: ${a}`); fs.writeFileSync(n, t.replaceAll(a, b)); };
-change('src/version.js', `'${now}'`, "'0.0'"); change('src/engine.js', 'pointsAt', 'looksAt'); change('src/engine.js', 'armOf', 'handOf'); change('src/guide.js', 'armOf', 'handOf'); change('index.html', '<title>', '<title>Old ');
+change('src/version.js', `'${now}'`, "'0.0'"); change('src/engine.js', 'pointsAt', 'looksAt'); change('src/engine.js', 'armOf', 'handOf'); change('src/guide.js', 'armOf', 'handOf'); change('src/lesson.js', 'armOf', 'handOf'); change('index.html', '<title>', '<title>Old ');
 (async () => {
   let from = old, bad = 0; const { server, url } = await serve(() => from, true), b = await chromium.launch();
   for (const how of ['reload', 'opened again']) {

@@ -1,4 +1,4 @@
-"""The picture of the sessions of all cubes (HOW-TO-MAKE-A-GUIDE.md, "The sessions of a cube"), tall, to be read on a phone.
+"""The picture of the sessions of all cubes (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, "The sessions of a cube"), tall, to be read on a phone.
 
     python3 tools/sessions/structure.py tools/sessions/structure.svg
     python3 tools/sessions/structure.py OUT.svg --open "2x2 QA,2x2 Video,Skewb QA"

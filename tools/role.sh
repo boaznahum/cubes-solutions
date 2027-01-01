@@ -16,7 +16,7 @@
 #     bash tools/role.sh proof CUBE [WORD]            # do they all reach each other? (skill manager, part D). Without WORD: gives a new one
 #     bash tools/role.sh new ID "TITLE" TALK:ME ...   # for the manager: a new role      (drop ID: takes a role away)
 #
-# ID = CUBE-JOB: 3x3-qa, bandaged-app, skewb-guide, polaris-video, 3x3-auditor; and manager, infra, cloud, hw.
+# ID = CUBE-JOB: 3x3-qa, bandaged-app, skewb-guide, polaris-video, 3x3-auditor, skewb-creator; and manager, infra, cloud, hw.
 # The role is in roles/ID.md on the inbox branch: its session, its state, its talks. Its memory: memory/ID.md there.
 # Its work: the branch claude/role-ID, whatever branch the session is on. Public, all of it: nothing private.
 gitdir=$(cd "${CLAUDE_PROJECT_DIR:-.}" && git rev-parse --absolute-git-dir) || exit 0
@@ -107,16 +107,18 @@ show() {    # ID: all that a session of this role must know
   local read="rules/all-roles.md"      # each role reads only its own rules (Boaz, 2026-12-28)
   case $job in
     manager) read="$read rules/sessions.md rules/issues.md" ;;
-    qa) read="$read rules/sessions.md rules/issues.md, and HOW-TO-MAKE-A-GUIDE.md section 1 (its other sections when you check that work)" ;;
-    guide) read="$read rules/worker.md rules/issues.md HOW-TO-MAKE-A-GUIDE.md" ;;
-    app) read="$read rules/worker.md rules/issues.md apps/HOW-TO-MAKE-AN-APP.md" ;;
-    video) read="$read rules/worker.md, and HOW-TO-MAKE-A-GUIDE.md sections 6 to 8" ;;
+    qa) read="$read rules/sessions.md rules/issues.md, and how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md section 1 (its other sections when you check that work)" ;;
+    guide) read="$read rules/worker.md rules/issues.md how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md" ;;
+    app) read="$read rules/worker.md rules/issues.md how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md" ;;
+    video) read="$read rules/worker.md, and how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md, how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md section 7" ;;
     watcher) read="rules/all-roles.md and the skill sessions-watcher" ;;
     auditor) read="$read rules/auditor.md" ;;
+    creator|planner) read="$read rules/sessions.md rules/issues.md how-to-create-a-cube/GENERAL.md how-to-create-a-cube/WORKING-PLAN.md how-to-create-a-cube/NEW-CUBE.md" ;;
   esac
   echo "- Read these rules, and no others unless your work needs them: $read."
   local e=medium; case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
-  if [ "$job" = auditor ]; then echo "- Your model and effort are what Boaz chose for this start: change nothing."
+  [ "$job" != qa ] || ! git cat-file -e "$ref:roles/$cube-creator.md" 2>/dev/null || m=Opus      # a new cube is made on Opus, its QA too (Boaz, 2027-01-01)
+  if [[ $job =~ ^(auditor|creator|planner)$ ]]; then echo "- Your model and effort are what Boaz chose for this start: change nothing."
   else echo "- FIRST check your model and effort (get_session): $m, $e. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."; fi
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
   [ "$job" = manager ] || echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
@@ -126,6 +128,7 @@ show() {    # ID: all that a session of this role must know
              echo "- No timer, no listener (Boaz, 2026-12-31): who writes to you rings you (\"inbox: background queue, from ROLE\"). Start nothing that waits for messages." ;;
     watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
     auditor) echo "- You check, you change nothing. Your list goes to the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
+    creator|planner) echo "- You plan the work for the cube $cube, and build nothing: a new cube, how-to-create-a-cube/NEW-CUBE.md, sections 1, 2 and 6; one that we have, CHECK-A-CUBE.md there; Boaz wants to discuss it, DISCUSS-A-CUBE.md there, and nothing is changed until he says go. Boaz answers in your chat; the manager hears what concerns other cubes: bash tools/manager/wake.sh add $1 < message.md." ;;
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (ring only if it prints RING: urgent, or typed by Boaz). Questions for Boaz go the same way." ;;
   esac
@@ -216,7 +219,7 @@ take|be)
   git fetch -q origin main; show "$id"; due "$id"
   echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. Bring in what is new: git merge origin/main"
   echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
-  echo "- Then look at the README of your cube's folder, its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."
+  echo "- Then look at the README of your cube's folder, its open issues (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."
   ;;
 news|listen)       # one look. "listen" was the listener on a timer: gone (Boaz, 2026-12-31: "zero usage on idle")
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
