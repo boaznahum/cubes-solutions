@@ -163,9 +163,9 @@ full() {    # the context passed the limit: this session asks itself for a clear
   at="now, also in the middle of a task, noting where you are"
   echo "Your context holds $used tokens. Get ready for a clear (rules/all-roles.md, \"A clear request\"): $at, commit, then bash tools/role.sh clear-ready < memory.md. Don't stop: go on working, and after each later task bash tools/role.sh save < memory.md. Boaz types /clear when he likes."
 }
-idle_queue() {   # the manager: its queue is empty and it looked less than half an hour ago, so the step for wake.sh take is saved (36 of 107 were empty, 2027-01-01)
-  local raw last; raw=$(git show "$ref:manager/raw.md" 2>/dev/null) || return 0
-  ! grep -q '^## ' <<< "$raw" || return 0
+idle_queue() {   # the manager: how many wait, always said: silence was read as "empty" (found by cube-infra/compare_tokens.sh). Or it is empty and it looked less than half an hour ago, so the step for wake.sh take is saved (36 of 107 were empty, 2027-01-01)
+  local raw last n; raw=$(git show "$ref:manager/raw.md" 2>/dev/null) || return 0
+  n=$(grep -c '^## ' <<< "$raw"); [ "$n" = 0 ] || { echo "$n waiting in your background queue: first bash tools/manager/wake.sh take."; return 0; }
   last=$(sed -n '1s/^last: //p' <<< "$raw"); [ $(($(date +%s) - ${last:-0})) -lt 1800 ] || return 0
   echo "Your background queue is empty, looked up just now: no wake.sh take in this round. If a ring woke you, its message is handled already: end your turn."
 }

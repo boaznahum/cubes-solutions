@@ -50,7 +50,7 @@ wake manager done > /dev/null; is "after the round nothing waits" "nothing waits
 
 out=$(echo "a call is still needed" | wake manager add call); hasnt "the manager's own note rings nobody" "RING" "$out"
 idle() { (cd "$tmp/manager" && CLAUDE_CODE_REMOTE_SESSION_ID=cse_Mm bash "$here/../role.sh" step < /dev/null); }
-hasnt "something waits: the hook doesn't say empty" "queue is empty" "$(idle)"
+out=$(idle); hasnt "something waits: the hook doesn't say empty" "queue is empty" "$out"; has "it says that something waits" "waiting in your background queue: first" "$out"
 wake manager take > /dev/null; wake manager done > /dev/null; has "nothing waits: the hook saves the look" "queue is empty" "$(idle)"
 echo ready | wake app add 3x3-app --now > /dev/null; hasnt "urgent waits: the hook doesn't say empty" "queue is empty" "$(idle)"
 wake manager take > /dev/null; wake manager done > /dev/null
