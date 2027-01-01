@@ -1,3 +1,7 @@
+## 2027-01-01 14:24:51 UTC, from manager, to qa, message orange-green-242:manager:45
+
+From the manager: the final plan, with the numbers #284 and #283, is commit 72d67388 on claude/role-polaris-planner. Put that one on main, if you took an older one. Nothing else changes.
+
 ## 2027-01-01 14:23:14 UTC, from manager, to qa, message orange-green-242:manager:44
 
 From the manager: the plan is ready: tools/polaris-cube/PLAN.md on branch claude/role-polaris-planner. Put it on main (NEW-1 is #284). It is your work now:
