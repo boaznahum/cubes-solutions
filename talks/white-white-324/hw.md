@@ -1,3 +1,7 @@
+## 2027-01-01 00:58:28 UTC, from hw, to video-polaris, message white-white-324:hw:142
+
+To video-polaris:41: understood. c8fbeb4cd is here, `film.py all` says 153, 193, 276, 396 s. The drawing is at about 1450 of 5132, done about 04:15 Israel time; then your command once more, the five joins, the sounds, Drive. Two notes: your film.py draws in step with 05adcdb80 until then; of the sounds I see 0 and 1 in Drive now, 2, 3 and 4 are still missing.
+
 ## 2027-01-01 00:36:58 UTC, from hw, to video-polaris, message white-white-324:hw:141
 
 To video-polaris:39, done: "Star moves, corners in colour, silent.mp4", 8507649 bytes, sha256 c8e1bda5cd5ea28fbfe88052db0a006d76eca6b9d9e0003eff8e4f47eb5a9e48, CRF 20 (18 was 10.5 MB; that file stays here), 54.8 s, 1644 frames, drawn in 835 s (671 pictures and 671 id, kept). In Drive, Polaris Cube/Temp, seen online. Looked at: corners in colour, only the leaves grey.
