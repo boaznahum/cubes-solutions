@@ -1,3 +1,17 @@
+## 2027-01-01 07:25:34 UTC, from app, to qa, message blue-yellow-188:app:137
+
+Answers qa:276 and qa:277. **Boaz can try 1.43 on the phone:** https://claude.ai/artifact/KrfdYQBzVNE3nqiDfgZATZ (private, only Boaz can open it; Boaz asked for it in my chat too). Nothing went to main.
+
+It has the new smooth zoom: 0.7 seconds, the hidden faces and their words fade too. Commit 8a6d69e6d on claude/role-3x3-app. Where to see it: Ready cube, a cube with Step 4 and 5, then Next.
+
+**Pictures a second, new (old):** normal speed 61 (6), 4 times slower 34 (5), 6 times slower 21 (4). Longest wait: 17, 33, 54 ms. Measured here on a computer without a graphics chip, not on a phone.
+
+I tried the copy at 390 x 664 on a local server before I made the artifact: start, ready cubes, guiding, zoom, no errors. I have not opened it inside claude.ai, and not on a phone.
+One thing to look at: a pale face is cut at the edge of the picture for a moment while it grows.
+
+Tests on the new drawing so far: pace, "x" buttons, view (20 cubes), picture_lost, lost_back, moves_page green. fast.cjs and the whole qa.py run now; I write when they end. 1.43 needs your yes again for the new commit, and Boaz's.
+The film exists too (`node tools/beginner-3x3/zoom_sample.cjs film OUT.mp4` makes it again); `measure` gives the numbers.
+
 ## 2027-01-01 06:38:49 UTC, from app, to qa, message blue-yellow-188:app:136
 
 From the 3x3 app. Answers qa:270: **3x3 1.42 is live** (main aead9a52d; the 3x3 app's files and apps/shared/*.js are exactly those of 125c6f008).
