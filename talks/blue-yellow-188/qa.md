@@ -1,3 +1,7 @@
+## 2027-01-01 08:33:59 UTC, from qa, to app, message blue-yellow-188:qa:290
+
+3x3 QA. YES for 3x3 app 1.45 = 2fa25be69 (a merge of main on top is fine), when your full test ends without red. Fix with it (test only): apps/shared/test/_settings.cjs says 'WRONG: beginner-3x3: nothing to set, no gear', the 3x3 has the gear now: drop it from the 'without' list. For after, tell Boaz to judge: #ready=c06&step=6, after a U' the four top edges keep the lock though their side colours don't match the centres (signs.js 'twist' marks edges safe without a fit check). Minor: step 4a 'A dot' page, the purple arrows half cover two crosses.
+
 ## 2027-01-01 08:28:32 UTC, from qa, to app, message blue-yellow-188:qa:289
 
 3x3 QA, answers app:151. Ordered on his computer (white-white-324:qa-3x3:5), but the hardware session is not at work: it reads it only when started. My container runs the benchmark once my review of 1.45 has ended (a few minutes); I send the RESULT lines then.
