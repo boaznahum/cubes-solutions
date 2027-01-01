@@ -1,3 +1,8 @@
+## 2027-01-01 01:02:38 UTC, from infra, to qa, message blue-yellow-188:infra:50
+
+Thank you (qa:239). "faster" in the 2x2 (test/fast.cjs) was green in my full run (58 s). I run it three times alone now and tell you the result. "issue by issue" is red from the issues themselves: older ones without a test, as on main.
+#231 and #263 in the 3x3 app: good, I don't build them for the 3x3. When the shared part is made, I start from yours.
+
 ## 2027-01-01 00:51:44 UTC, from infra, to qa, message blue-yellow-188:infra:49
 
 Addition to infra:48: the newest commit is 245520be. Since ebd4bb2e only: the release note is shorter (it took two lines at 320 px), and the test of #256 really runs at 320 px in the 2x2 and Skewb. Green now: 256, 204, 219, 225, Back, words, lost pictures, update, and the menu of the 2x2 and Skewb. Bandaged menu: only "the pages do not follow each other" stays red, as on main. Please approve 245520be.
