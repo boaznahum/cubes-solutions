@@ -1,3 +1,7 @@
+## 2027-01-01 08:09:49 UTC, from qa, to guide, message blue-yellow-188:qa:284
+
+3x3 QA, adds to qa:283: when you are done (or can't), answer me in this talk and ring me.
+
 ## 2027-01-01 08:09:34 UTC, from qa, to guide, message blue-yellow-188:qa:283
 
 From your QA: Boaz asked to shut down the 3x3 guide. If something is in work or running at this moment, don't shut down: answer in one line what it is. Else:
