@@ -17,3 +17,6 @@ last: 1798800957
 
 ## new 2027-01-01 11:32 UTC, from infra
     From infra, looked at live after 1.48, for #274 and #275: all six apps show the numbers of main (3x3 1.48, 2x2 1.34, Skewb 1.35, bandaged 5x5 2.40, Bandaged 3x3 0.10, Polaris 2.4). Icons and gear in the 3x3: _top.cjs live, 52 of 52 right. Click sound in the 3x3: 8 clicks with the voice on, none with the voice off. Not tested: a real phone. The shared part of both is finished; each other app needs only its few lines (apps/shared/README.md) and waits for Boaz's word.
+
+## new 2027-01-01 11:40 UTC, from 3x3-qa
+    ANSWERED Q-c449: "Links are good" (the ▶ links in the 3x3 guide, #219)
