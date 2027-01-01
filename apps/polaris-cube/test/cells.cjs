@@ -46,10 +46,10 @@ const ready = async (page, at, look) => { const p = await page(look, { at }); aw
   {
     const p = await page(undefined, { at: '' }), r = await p.evaluate(async () => {
       const load = f => import(new URL(f, location.href.split(/[?#]/)[0]).href), { script } = await load('src/script.js'), { ready } = await load('src/bank.js'), { SAY } = await load('src/say.js'), l = await (await fetch('cubes.json')).json(), n = { beginner: [0, 0], advanced: [0, 0] }; let titled = 0;
-      for (const way of ['beginner', 'advanced']) for (const c of l) { const s = script(ready(c), way, {}).filter(x => x.stage === 'leaves'), t = s.flatMap(x => x.acts.map(a => a.say || a)); n[way][0]++; if (t.includes(SAY.leaf.last4)) n[way][1]++; if (s.some(x => /part [12] of 2|(first|last) four/i.test(`${x.title} ${x.part}`))) titled++; }
+      for (const way of ['beginner', 'advanced']) for (const c of l) { const s = script(ready(c), way, {}).filter(x => x.stage === 'leaves'), t = s.flatMap(x => x.acts.map(a => a.say || a)); if (!s.some(x => /of 2: the last/.test(x.part))) continue; /* its last four need nothing: nothing to say (fours.mjs looks at many cubes) */ n[way][0]++; if (t.includes(SAY.leaf.last4) || t.includes(SAY.leaf.wait4)) n[way][1]++; if (s.some(x => /part [12] of 2|(first|last) four/i.test(`${x.title} ${x.part}`))) titled++; }
       return { ...n, titled };
     });
-    const there = r.titled && r.beginner[0] === r.beginner[1] && r.advanced[0] === r.advanced[1];
+    const there = r.beginner[0] > 3 && r.titled === r.beginner[0] + r.advanced[0] && r.beginner[0] === r.beginner[1] && r.advanced[0] === r.advanced[1];
     if (there) ok(true, 'Step 3 says which four it is on');
     else todo(`Step 3, first four / last four: the title or the line say it in ${r.titled} solves; the sentence "now the last four" comes in ${r.beginner[1]} of ${r.beginner[0]} Beginner solves and ${r.advanced[1]} of ${r.advanced[0]} Advanced ones`);
   }
