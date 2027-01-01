@@ -1,4 +1,4 @@
-Saved 2027-01-01 22:20 UTC, commit d9b209569
+Saved 2027-01-01 22:39 UTC, commit a6af787c0
 
 # Memory of bandaged-3x3-tiles-guide, 1 January 2027, late evening Israel time
 
@@ -8,7 +8,7 @@ Saved 2027-01-01 22:20 UTC, commit d9b209569
 **Also live** (cbb1af75a): the number pictures on both cheat sheets; he got links with ?new=4. Nothing of mine is open. App 0.23 is done and tested against the new guide; the video session rewrites its films since 23:47 (QA, qa:92).
 **His other orders today:** "So tell manager to open issue to all cubes and that you did in this": in the manager's queue (number pictures for all cubes). "Make sure app and video work on the latest version": asked the QA in guide:53 where both stand; app 0.23 on main has the new story, the video had no commit yet. Tell him the answer. He is done reading the guide ("I'm done").
 
-**The name** (Boaz, 2 January): guide "Bicube (Meffert's Bandaged Cube)", sheets "Bicube cheat sheet"; the app, on the main page and in its title: "The two last  Bicube(bandaged) 3x3". Given to the QA for the app role in guide:56; tell Boaz when it is live.
+**The name** (Boaz, 2 January): guide "Bicube (Meffert's Bandaged Cube)", sheets "Bicube cheat sheet"; the app, on the main page and in its title: "The two last  Bicube(bandaged) 3x3". Live (app 0.24), Boaz was told; he closes this session. Only on my branch: d9b209569, one README line with that name; it goes to main with the next work.
 
 **What he decided, 1 January (also in guides/bandaged-3x3-tiles/README.md)**
 - Step 1: each sub-step is named after its piece; 1.4 is the single corner. End of 1.3: "not in its place yet? That is right".
