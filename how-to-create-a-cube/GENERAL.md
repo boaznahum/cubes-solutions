@@ -13,7 +13,7 @@
 
 ## A sync
 
-1. **Look and report first,** then open the issues; build nothing in that round.
+1. **Look first, then the issues and the plan.** The one who looks builds nothing; the QA does, with its team.
 2. **The whole cube:** guide, cheat sheets, app and videos, in both languages, on a phone.
 3. **Every feature and every bug,** the closed ones and those of the other cubes too.
 
@@ -24,3 +24,4 @@ Each with its date, and for what it is: new cube, sync, or both.
 1. **New cube: free Boaz from questions as soon as possible** (2027-01-01: "Cube creator must try release me from questions as soon as possible so work can be done without me"). All that only he can answer or give is asked in the first round, together. After it the work goes on without him.
 2. **New cube: ask in that round for quality pictures for the realistic renderer** (2027-01-01: "Among it ask for quality images for realistic renderer").
 3. **New cube: search the internet for a solution before you invent one** (2027-01-01: "It must search solution in the internet before inviting new one , it must confirm by me that there is no solution"). Nothing found: Boaz must confirm that there is no solution. Before that, no method of our own.
+4. **Both: the creator plans, the manager makes the team or starts the tree, the QA works until all is done** (2027-01-01): [`WORKING-PLAN.md`](WORKING-PLAN.md).
