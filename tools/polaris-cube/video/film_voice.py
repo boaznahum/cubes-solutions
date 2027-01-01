@@ -3,6 +3,7 @@
     python3 film_voice.py                       # speaks every sentence once (kept in ~/.cache), writes voice_lengths.json; film.py reckons with it
     python3 film_voice.py words                 # what the Hebrew voice is given; speaks nothing
     python3 film_voice.py PART SILENT.mp4 OUT   # OUT.mp4 (English voice), OUT.he.m4a, OUT.en.srt, OUT.he.srt; PART as in film.py, or several: a,b
+                                                # SILENT = - : only the sounds and subtitles, also OUT.en.m4a (the film is joined on Boaz's computer)
 
 The pictures aren't changed or made longer here: film.py holds them as long as the longer voice needs.
 """
@@ -98,6 +99,8 @@ def make(parts, silent, out):
             for i, ((w, t), (_, after)) in enumerate(zip(said, said[1:] + [("", total)])):
                 rows = w.split("|") if lang == "en" else ["\u202b" + re.sub(r"(?<![A-Za-z])([RLBFrfy][2']?)(?![A-Za-z])", "\u2066\\1\u2069", x) + "\u202c" for x in F.HEBREW[w].split("|")]
                 s.write(f"{i + 1}\n{stamp(t)} --> {stamp(min(after - 0.05, t + max(sound[w][1], sound[w][3]) + 1))}\n" + "\n".join(rows) + "\n\n")
+    if silent == "-":
+        return print(f"{out}: {total:.1f} s, {len(said)} sentences, every one has room in both voices")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", out + ".en.m4a", "-map", "0:v", "-map", "1:a", "-c", "copy",
                     "-movflags", "+faststart", out + ".mp4"], check=True)
     os.remove(out + ".en.m4a")
