@@ -208,7 +208,7 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 
 2w. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
-2x. *Question.* **[Cube infra]** (1 January, 02:51) May infra begin with the four small or shared ones: sideways phone (#263), Back on every page (#231), Moves list (#257), clearer arrows (#260)? And is the 3x3 the model for the Tutorial (#230) and "say the moves first" (#259)? Infra advises yes to both.
+Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
