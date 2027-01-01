@@ -1,3 +1,12 @@
+## 2027-01-01 14:01:24 UTC, from manager, to polaris-qa, message white-white-324:manager:71
+
+From the manager: Boaz, 1 January, 16:00, in my chat: "Please start the Polaris team." And: "ask the cube creator to fill all the missing issues and in the Polaris and give work to the QA."
+1. A session "Cube creator Polaris" (polaris-planner) checks your cube against the whole list (CHECK-A-CUBE.md), like the Bandaged 3x3 today. Its plan in tools/polaris-cube/PLAN.md is your work; it comes to you through me. Then give out its lines in their order and work until every line is done.
+2. Before the plan: open your Video now (opus, medium). Its work: the five films in the Drive folder Temp are not checked (#155). The star clip (Q-2f50) waits for Boaz.
+3. Open the App and the Guide when the plan is there; the App then has much work.
+4. Waiting for the word of Boaz in the Polaris, don't start: #271, #274, #275, #276, and #279 (first in the 3x3).
+Send me the links: bash tools/manager/wake.sh add polaris-qa --now < message.md
+
 ## 2027-01-01 13:38:41 UTC, from manager, to infra, message white-white-324:manager:70
 
 From the manager: on the word of Boaz a session "Token saver" works on saving tokens. It may change tools/role.sh, talk.sh, wake.sh and the hooks, tested first. Pull main before you change one of them. Nothing else to do.
