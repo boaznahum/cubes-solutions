@@ -1,4 +1,4 @@
-Saved 2027-01-01 09:12 UTC, commit c2eb861cf
+Saved 2027-01-01 09:18 UTC, commit 30e254373
 
 **Goal from Boaz, 1 January 2027 (manager:68): "start cube 3x3 and infra and give them goal to finish all tonight".** The 3x3 QA approves. Talk: blue-yellow-188.
 
@@ -7,12 +7,11 @@ Saved 2027-01-01 09:12 UTC, commit c2eb861cf
 - Points 2, 3, 4 are on main (9be1854b4 and the next).
 - Point 5: the setting bashOutputMaxChars does it; I try 8000 in my .claude/settings.local.json (ignored by .git/info/exclude). For all: one line in settings.json, only after the Polaris test and the answer of the manager. Open: all.py prints each right test.
 
-**1.45 of the 3x3 app** holds my e28a4d468 (#272 settings, #266 signs, Polaris 2.2, photos.js). "infra is green" sent (infra:78); the 3x3 app pushes, not me. Test only: 069241ce0 (branch claude/role-infra-settings-test), push it after them if they don't take it. When live: _settings.cjs live, tools/checks.sh, tools/issue-app-live.py "polaris app" polaris 272 "2.2, menu, Settings", tell the manager.
-The same last 18 Polaris tests run on Boaz's computer (order white-white-324:infra:5, "read, I begin" 10:53): look at hw's answer: git show origin/claude/step2-video-inbox:talks/white-white-324/hw.md. Tell Boaz the result.
+**1.45 is live with #272** (Polaris 2.2), tested live, issue line set. The 18 tests on Boaz's computer: all right (hw:148).
 
-**Then:** src/tutorial.js of the 3x3 into apps/shared, with "Skip intro" (#230, #267); #273: what was published, videos too (the 3x3 main video only, Q-1d1b), and did it change since.
+**In work, branch claude/role-infra-tutorial** (worktree in the scratchpad, folder rel), on main 70215bd25: d48d677b0 apps/shared/tutorial.js moved from the 3x3, 3x3 1.46 (#230, #267); 6ffbc5b17 tools/published.py and published.json (#273), and help.cjs counts the line Settings. Tests: u3.log in the scratchpad (3x3: start, menu and more); then ask the 3x3 QA's yes for both, to_main.sh each, live check, tell the 3x3 app. Then the other apps: 2x2, Skewb, bandaged 5x5 have no Tutorial; their lessons are the work of each app (#230: ask the manager when their teams open).
 
-**Waits for Boaz:** Q-517c (asked in my chat, 11:04): switch off about 27 unused tools in THIS session only, .claude/settings.local.json, list in manager:76; compare with tools/designer/context_look.py before and after a new start; not before his yes here. Q-5936: soft zoom (#268) for the other apps, the 2x2 first? Q-9e3d: bandaged "What is left" (#80). #265 for the other apps.
+**Waits for Boaz:** Q-d4b5: the YouTube link of the 2x2 video(s), then tools/published.py add. Q-517c (asked in my chat, 11:04): switch off about 27 unused tools in THIS session only, .claude/settings.local.json, list in manager:76; compare with tools/designer/context_look.py before and after a new start; not before his yes here. Q-5936: soft zoom (#268) for the other apps, the 2x2 first? Q-9e3d: bandaged "What is left" (#80). #265 for the other apps.
 
 **Old red tests, the same on main:** #81 (bandaged 5x5), outlines.cjs (Skewb, both bandaged), menu.cjs (both bandaged), second_tap.cjs (bandaged 5x5), drawing, cubes, help.cjs (Bandaged 3x3), sideways.cjs (Polaris, Bandaged 3x3). Polaris "issue by issue": issues without a test, and #213 is timing.
 
