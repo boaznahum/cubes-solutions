@@ -8,7 +8,7 @@ import { PAINT, lookIs } from './render.js';
 import { scramble } from './scramble.js';
 import { byColours, turnTo, upTo } from './hand.js';
 import { engine } from './engine.js';
-import { cornerName, dimmed, flight, homes, marks, page, placeName, signs, stepName } from './guide.js';
+import { cornerName, dimmed, flight, homes, marks, page, placeName, signsAt, stepName } from './guide.js';
 import { GUIDE, solvedFrom } from './solved.js';
 import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
@@ -247,7 +247,7 @@ function paint() {
 }
 /** The arrow on a page that stands still before its first turn: the way of the piece to its place, or the first turn */
 const ahead = (p, done) => { const l = done ? [] : flight(p, known.E, -1, needed(parts, known.E)[at]); return l.length || done || !p.moves.length ? l : turning(p.moves[0]); };
-const picture = (marked, n) => { const still = !marked; marked ??= marks(parts[at], cubeAt(parts[at], turned), known.E, turned); const cube = cubeAt(parts[at], turned); drawing.signs = turned && turned < parts[at].moves.length ? [] : signs(parts[at], cube, known.E); if (still) drawing.arrows = ahead(parts[at], turned); drawing.show(dimmed(parts[at], cube, known.E, n), marked); };      // n: the sentence, in a lesson
+const picture = (marked, n) => { const still = !marked; marked ??= marks(parts[at], cubeAt(parts[at], turned), known.E, turned); const cube = cubeAt(parts[at], turned); drawing.signs = signsAt(parts[at], known.E, turned); if (still) drawing.arrows = ahead(parts[at], turned); drawing.show(dimmed(parts[at], cube, known.E, n), marked); };      // n: the sentence, in a lesson
 // The text rolls like the credits of a film: a new sentence comes in at the bottom and pushes the others up. The sentences of this page are dark, those before it pale (#94, #95). The reader can scroll back; then the text waits until they let go.
 let newText = true, inHand = false, letGo = 0;      // newText: the next sentence begins a new text
 /** A sentence with its label: [label or '', words] */
@@ -292,6 +292,7 @@ async function go(i, done = 0, fast = false, seen = true) {
   drawing.stop(); drawing.arrows = []; drawing.signs = []; paint(); bar.says('Pause'); bar.show(false); if (fast) $('told').replaceChildren();
   const S = pageOf(p, words.lang), all = marks(p, cubeAt(p, done), known.E, done), only = c => all.filter(m => m.colour === c); let drawn = done || same.length ? all : [];
   drawing.sat = null; const faces = needed(parts, known.E)[i], start = cubeAt(p, done), n0 = done ? undefined : 0;      // other hidden faces: softly (#271). The words don't wait for it, all else that is drawn does
+  if (same.length) drawing.arrows = flight(p, known.E, -1, faces);      // the goal is still the same, and so is its arrow
   const placed = drawing.look(faces, dimmed(p, start, known.E, n0), drawn, still || fast || !seen ? 0 : PACE.zoom).then(ok => { if (!ok || !on()) return false; if (seen) picture(drawn, n0); return true; });
   const look = bar.looks(i); if (i === bar.jumped && !p.end && !p.says) { newText = true; line(['', T(i === linkedAt ? 'This is an example.' : 'Your cube must look like this now.')]); if (look && !(await wait(PACE.autoLook))) return; }
   if (!done) for (const [n, said] of S.lines.entries()) if (n >= same.length) {      // the first sentence: what it speaks of, in pink; the second: where it goes, in cyan; the last: the arrow of the first turn
@@ -307,7 +308,7 @@ async function go(i, done = 0, fast = false, seen = true) {
   if (p.moves.length > done && !(await wait(PACE.beforeMoves))) return;
   if (!await placed) return;
   while (turned < p.moves.length) {
-    await bar.gate; if (!on()) return; drawing.arrows = []; drawing.signs = []; const cube = cubeAt(p, turned), m = p.moves[turned]; quiet(); moving = true;
+    await bar.gate; if (!on()) return; drawing.arrows = []; drawing.signs = signsAt(p, known.E, turned); const cube = cubeAt(p, turned), m = p.moves[turned]; quiet(); moving = true;
     if (turned > done && 'xyz'.includes(m[0]) && !bar.rush && !leaving && !await drawing.grow(dimmed(p, cube, known.E), marks(p, cube, known.E, turned), m, PACE.arrow)) return; await bar.gate; if (!on()) return; drawing.arrows = [];      // each turn of the whole cube has its own ring
     const played = await drawing.play(dimmed(p, cube, known.E), [m], marks(p, cube, known.E, turned)); if (!on()) return; moving = false; if (!played) return;
     turned++; kept(); paint(); bar.show(false);

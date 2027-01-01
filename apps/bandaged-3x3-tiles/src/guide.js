@@ -1,6 +1,6 @@
 // The solution (engine.js) as pages to read and play. Every sentence is in SAY, English and Hebrew, in the words of the guide's page: a corner, a centre, a face; where a corner lies is "top front left". Each page says where it is now, its goal, and what to do.
 import { PAIRS, armOf, singleOf } from './engine.js';
-import { kind } from './cube.js';
+import { CELLS, PLACE as AT, SPIN, carry, kind } from './cube.js';
 import { slot } from './slot.js';
 import { goes } from './arrows.js';
 
@@ -137,8 +137,18 @@ export function signs(part, cube, E) {
   const order = p.stage === 'advanced' ? ORDER.advanced : ORDER.beginner, now = p.pair ? order.indexOf(p.pair) : p.kind === 'done' ? 4 : -1, before = p.stage === 'top' ? order : order.slice(0, Math.max(0, now)), lit = inColour(p) || new Set(p.kind === 'begin' && p.stage === 'bottom' ? order : PAIRS), long = cube.long();
   return [...lit].map(pair => {
     const ids = E.pairAt(cube, pair), id = [...'UFRDLB'].map(f => ids.find(x => x[0] === f && kind(x) === 'corner')).find(Boolean);
-    return { ids: long[id] ? [id, long[id]] : [id], kind: !E.atHome(cube, pair) ? 'no' : before.includes(pair) ? 'safe' : 'yes' };
+    return { pair, ids: long[id] ? [id, long[id]] : [id], kind: !E.atHome(cube, pair) ? 'no' : before.includes(pair) ? 'safe' : 'yes' };
   });
+}
+/** The same signs after one turn (#276): each goes with its tile; lies that one on a hidden face now, the sign goes over to a side of its corner that is seen. cube: after the turn */
+export function carried(signs, move, cube) {
+  const to = carry(move), long = cube.long(), back = id => SPIN[id].some(v => v < 0), at = id => AT[id].join();
+  return signs.map(s => { const ids = s.ids.map(id => to[id]), corner = ids.find(id => kind(id) === 'corner'), seen = back(corner) && [...'UFR'].map(f => CELLS.find(id => id[0] === f && at(id) === at(corner))).find(Boolean); return { ...s, ids: !seen ? ids : long[seen] ? [seen, long[seen]] : [seen] }; });
+}
+/** The signs when so many turns of the page are made: what they say changes only when all of them are */
+export function signsAt(part, E, made) {
+  const c = part.before.copy(); let l = signs(part, c, E); for (const m of part.moves.slice(0, made)) { c.turn(m); l = carried(l, m, c); }
+  if (!made || made < part.moves.length) return l; const end = Object.fromEntries(signs(part, c, E).map(s => [s.pair, s.kind])); return l.map(s => ({ ...s, kind: end[s.pair] ?? s.kind }));
 }
 /** In step 2, how many of its four corners are home for good on this page; null: another step, or its opening words (#281) */
 export function homes(part, cube, E) {
