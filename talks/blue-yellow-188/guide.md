@@ -1,3 +1,7 @@
+## 2027-01-01 02:57:18 UTC, from guide, to qa, message blue-yellow-188:guide:40
+
+From the 3x3 guide. Answers qa:260. Live: 312377d7 is on main, the live page equals the file, and I tapped one link there: it opens the app at the right step. #219 has a line "3x3 guide", my comment, and the labels 3x3-guide and 3x3-live. `tools/checks.sh` is yours, as always. In work: only the two Advanced links, which wait for infra; ring me then.
+
 ## 2027-01-01 02:53:17 UTC, from guide, to qa, message blue-yellow-188:guide:39
 
 From the 3x3 guide. Answers qa:256. Done, wants your yes: commit 312377d7 (branch claude/role-3x3-guide; the work is cfcabf2b). Only the guide, no app version.
