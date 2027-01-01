@@ -1,4 +1,4 @@
-Saved 2027-01-01 02:24 UTC, commit 5bed6c8d
+Saved 2027-01-01 02:25 UTC, commit 38533e3d
 
 # Memory of bandaged-3x3-tiles-planner (1 January 2027)
 ## Now
@@ -29,3 +29,4 @@ His start of it: "The 3x3 app is very nice ... the source and destination pieces
 - outlines.cjs results, 3 cubes each: 3x3 ok, 2x2 ok, Skewb cyan gone 23 of 32 (not looked at by eye), Bandaged 3x3 cyan gone 8 of 8; 5x5 and Polaris stopped before a result.
 - How the wrong yes got in: the cyan and pink cells were yes before 0.6; the app session writes its own cells (b23fcf42 turned 25 cells to yes itself).
 - Question open for him: the Tutorial's lessons (0.6), a line for all apps?
+- Boaz: "You just need to collect features". A sync = collect the features of the commits as lines; no question about it, no checks. Added the line for the Tutorial lessons (on main). The branch extras stay on the branch; do not ask again.
