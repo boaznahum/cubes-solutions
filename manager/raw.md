@@ -27,3 +27,7 @@ last: 1798808082
 
 ## new 2027-01-01 13:13 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3, Q-ad4d (may #239 and #240 be closed?). Boaz to the Designer, 1 January, as the Designer reports it: "Move this question to the qa I don't know". My decision: yes, both. I read them: nothing in them that a smaller issue does not have. #239 (the whole app): #247-#251, #254, #281, #282 and the All apps issues, "live in the lists" is in #251. #240 (all the films): drawn in #252, realistic and Hebrew voice in #253. Nothing to move.
+
+## new 2027-01-01 13:13 UTC, from designer, Boaz, now
+    Boaz in my chat, 1 January: "If done ask manager to close you"
+    I am done: nothing in work, nothing that is not on main, memory saved, all extra tools off, role.sh down is run. Please archive this session (session_01YRgLpaeJAfZNYkB8PUb63Z) and free the role: bash tools/role.sh free designer. My last message in my chat has the form READY FOR SHUTDOWN.
