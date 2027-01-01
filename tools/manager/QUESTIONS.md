@@ -37,7 +37,9 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 
 ## Blocks others
 
-**[3x3 guide]** Q-ef3f (1 January, 14:31) Is the new step 4a good, two separate tutorials, Beginner with only `F U R U' R' F'` and Advanced with two sequences? The picture is in the chat: https://claude.ai/code/session_01YRgLpZk9Mn3kpzFeUeXGtY Blocks: the 3x3 guide and the 3x3 app 1.50 (#278), which go live together.
+Nothing.
+
+Answered: (Q-ef3f, 1 January, in the guide's chat: "Yes, push step 4a together with the app". To the 3x3 QA.)
 
 
 
@@ -47,6 +49,7 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 - **[Clear video server]** (1 January, 11:38) Ready. On your Windows computer, in its Claude window, type /clear.
 - **[Clear 3x3 QA]** (1 January, 14:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
 - **[Clear 3x3 app]** (1 January, 14:42) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
+- **[Clear 3x3 guide]** (1 January, 14:45) Ready. Open https://claude.ai/code/session_01YRgLpZk9Mn3kpzFeUeXGtY and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
@@ -107,6 +110,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+3u. *Question.* **[All sessions]** Q-d863 (1 January, 14:48) You said in the 3x3 guide's chat that the saved memory of a session should hold only what is open, and be empty when all work is done. For all sessions, or only for the 3x3 guide? My suggestion: for all.
 
 3s. *Question.* **[Bandaged 5x5 app]** Q-4876 (1 January, 14:33) Its yellow cross follows the 3x3 guide. Shall its Beginner, too, use only `F U R U' R' F'` for all cases, as in the 3x3 (#278)? Yes or no. Its team is closed.
 
