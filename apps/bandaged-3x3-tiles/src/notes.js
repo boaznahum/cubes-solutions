@@ -1,5 +1,6 @@
 // What the menu (../../shared/menu.js) says about this app. One line for each version, the newest first, [version, English, Hebrew]: what the reader gets, short enough for one line on a 320 px phone. A new version adds its line here (#135).
 export const NOTES = [
+  ['0.6', 'Tutorial: lessons, and every turn', 'מדריך קצר: שיעורים וכל סיבוב'],
   ['0.5', 'Plays by itself; "I\'m lost"; speeds', 'מתנגנת לבד; "התבלבלתי"; מהירויות'],
   ['0.4', 'The new way: three steps, and Advanced', 'הדרך החדשה: שלושה שלבים, ומתקדמים'],
   ['0.3', 'Reads photos with a lamp on the cube', 'קוראת גם תמונות עם מנורה על הקובייה'],
