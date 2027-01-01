@@ -1,9 +1,9 @@
-Saved 2027-01-01 14:35 UTC, commit f175f203e
+Saved 2027-01-01 14:45 UTC, commit eab18f5a1
 
-# Bandaged 3x3 app: memory, 1 January 2027, 16:45 Israel time
+# Bandaged 3x3 app: memory, 1 January 2027, 16:50 Israel time
 QA: talk red-blue-458 (I am `app`); its session is in `role.sh list`; ring it: `inbox: message red-blue-458:app:N`.
 **Goal of Boaz (on main at the top of tools/bandaged-3x3-tiles/PLAN.md): the app is finished today, all open issues.** Small versions; the QA tests, I push after "approved", exactly that commit.
-**Live: 0.21** (main 771cac792 = 502a02b9a; live tests ok). Nothing waits for the QA. Branch f175f203e has newer tests and two lines of the common page (#281 #282): they go to main with the next version.
+**Live: 0.21** (main 771cac792 = 502a02b9a; live tests ok). Nothing waits for the QA; the newer tests are on main too (62accb412). qa.py there: only the known ones (#279 no test, #284 is the Polaris).
 **Once, cause unknown:** in a full run intro.cjs found no "Skip intro"; about 140 tries didn't repeat it. The test now prints the screen.
 **Next:** #251, the voice, only with the words frozen; the click (#274) then follows the speaker button. #279 free play: NOT today (Boaz, QA's message 75).
 **qa.py** known WRONG: only "issue by issue" for issues without a test (#279). Run it in the background, about 9 minutes; don't edit the main checkout meanwhile: I work in a git worktree (scratchpad/wt), push from there to the branch claude/role-bandaged-3x3-tiles-app, and merge the commit by its id in the main checkout.
