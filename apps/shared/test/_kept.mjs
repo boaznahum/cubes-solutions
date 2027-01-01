@@ -1,5 +1,5 @@
 // What a step has finished: does it stay finished in every later step, and does it keep its colours, never grey or pale (#232, Boaz, 30 December 2026)?
-//   node apps/shared/test/_kept.mjs APP [N mixed cubes, 40; the bandaged one: its ready cubes]      The Polaris has its own: apps/polaris-cube/test/steps_kept.mjs
+//   node apps/shared/test/_kept.mjs APP [N mixed cubes, 40; the bandaged one: its ready cubes]      Two have their own: apps/polaris-cube/test/steps_kept.mjs and apps/bandaged-3x3-tiles/test/kept.mjs (with same_solution.py)
 // The place is looked at where a page ends and no row of moves is under way: inside a row pieces go away and come back. The last step of the 2x2, 3x3 and bandaged one breaks what is done until its end, and says so ("looks broken"): there only the end counts. The colours: on every page. Not looked at: a part that lights up alone while it is said (bandaged, "What is left", #80).
 import fs from 'node:fs';
 const [app, many] = process.argv.slice(2), at = f => new URL(`../../${app}/${f}`, import.meta.url), use = f => import(at(f)), read = f => fs.readFileSync(new URL('../../../guides/' + f, import.meta.url), 'utf8');

@@ -73,7 +73,7 @@ told = {int(n) for r in told for n in re.findall(r"#(\d+)", r[0])}      # their 
 
 every, own, other, no_row = [], [], [], []
 label = lambda i: {l["name"] for l in i["labels"]}
-numbers = {int(n) for n in re.findall(r"#(\d+)", listed + read("how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md"))}
+numbers = {int(n) for n in re.findall(r"#(\d+)", listed + "".join(read(f) for f in ("how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md", "how-to-create-a-cube/ISSUES.md") if os.path.exists(os.path.join(ROOT, f))))}
 for i in sorted(issues(), key=lambda i: -i["number"]):
     n, title, names, closed = i["number"], i["title"], label(i), i["state"] == "closed"
     if i.get("state_reason") in ("not_planned", "duplicate"):

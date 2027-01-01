@@ -14,6 +14,6 @@ Never: a move that isn't from the guide's rules; text about the model, the check
 | --- | --- |
 | a part of this app that you change | that part of the app's `README.md` |
 | moves, or the guide changed | "How an app follows its guide" |
-| a fault | "Bugs to look for"; section 10: search it for the word |
+| a fault | "Bugs to look for"; `ISSUES.md` beside it: search it for the word |
 | photos; voice; Hebrew | sections 4; 5 and 6; 9 |
 | tests; a push | sections 7; 8 |

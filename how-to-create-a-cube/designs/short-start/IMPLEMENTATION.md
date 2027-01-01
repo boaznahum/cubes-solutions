@@ -6,7 +6,7 @@ The design: [`DESIGN.md`](DESIGN.md). The Designer writes the texts, infra the s
 
 1. **Done:** `rules/start/`: `all.md`, `app.md`, `guide.md`, `video.md`, `qa.md`, `manager.md`, `infra.md`, `designer.md`, `auditor.md`, `planner.md`, `watcher.md`. Each QA, infra and the manager read the page of their role once and say what is missing.
 2. **Done:** the skills `manager`, `sessions-watcher`, `video-server`, `usage`, `cube` (`tools/designer/split_skills.py` moved the text; no line got lost).
-3. **`HOW-TO-MAKE-AN-APP.md`:** section 10, the story of the issues (17,500 characters), becomes a file of its own. First infra: `tools/app-page-check.py` and `tools/cube-check.py` (line 76) look for the numbers of the issues on this page; they must read the new file `how-to-create-a-cube/ISSUES.md` too, when it is there. Then the Designer moves the section. **Done:** the old text about `talk.sh wait` is out, here and in `rules/sessions.md`.
+3. **`HOW-TO-MAKE-AN-APP.md`:** section 10, the story of the issues (17,500 characters), is a file of its own, `how-to-create-a-cube/ISSUES.md`; the checks read it too. **Done** (1 January). **Done:** the old text about `talk.sh wait` is out, here and in `rules/sessions.md`.
 4. **`tools/manager/STATE.md`:** one part "Now", written over. The notes of 28 to 31 December go out; git keeps them. **`QUESTIONS.md`:** only what is open; the rest in `tools/manager/ANSWERED.md`.
 
 ## The scripts (infra)
