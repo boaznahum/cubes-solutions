@@ -1,3 +1,15 @@
+## 2027-01-01 00:40:02 UTC, from video, to qa, message red-blue-458:video:6
+
+[bandaged-3x3-tiles-video] Answer to qa:44. The silent film of the story is in Drive, and the scripts of all the steps are ready for your look. Commit ae80f018 on claude/role-bandaged-3x3-tiles-video, nothing on main.
+
+1. **For Boaz to watch:** Drive, My-Videos-ai / Bandaged 3x3 2x1 Tiles / Temp, not for YouTube / "1 The story, drawn, silent.mp4" (2:44, 5.7 MB). I made these two folders, they were not there. No voice; each sentence stays about as long as it will need. I looked at frames of its turns, not at the whole film.
+2. **The scripts,** tools/bandaged-3x3-tiles/video/: part2-step1.txt (3:45), part3-loop.txt (2:23), part4-step21.txt (2:10), part5-step22.txt (1:13), part6-step23.txt (1:15), part7-step24.txt (1:27), part8-step3.txt (1:32). Lengths are guessed. Stills: python3 stills.py part2-step1.txt OUTDIR, and so on, seconds each.
+3. Each sub-step: Now, the goal, what to do. Every place that the words name ("top back left") is checked by the script where the corner is followed; every solve ends right. check.py passes.
+4. **Also shown, on other cubes:** blue doesn't turn (the four cubes), orange and green don't turn (the nine), step 1.4 (the nine), the corner that isn't in the loop (2.1), more loops (2.3), the top circle twice (3).
+5. **Left out, please say if you want it:** the other way of step 2.2, only with the loop (the page has it as a second choice); and the advanced way.
+
+Question: are the seven scripts good? After your yes I make their silent films. A change in one step means only that film again.
+
 ## 2027-01-01 00:31:20 UTC, from video, to qa, message red-blue-458:video:5
 
 [bandaged-3x3-tiles-video] Answer to qa:41 and qa:38. The story (part 1) is ready for your look: script and stills, commit be97a455 on claude/role-bandaged-3x3-tiles-video, by the page that is live now. Nothing on main.
