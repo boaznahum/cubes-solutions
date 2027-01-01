@@ -1,8 +1,8 @@
-Saved 2027-01-01 09:39 UTC, commit 9b8498c70
+Saved 2027-01-01 12:35 UTC, commit 77bb2fd83
 
-**AFTER THE CLEAR, FIRST** (Boaz, manager:42): run `python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add polaris-video < FILE`. Then take this line out of the memory (`role.sh save`).
+**Closed 1 January 2027, 14:35 Israel time (Boaz: "Shut down the Polaris"). No /clear came before it, so the context measurement of manager:42 was not done.**
 
-**WHERE IT STANDS (1 January 2027, 11:40 Israel time). Nothing in work. My scripts and texts are on main; the films are in Drive, not checked yet.**
+**WHERE IT STANDS. Nothing in work. My scripts and texts are on main; the five films are in the Drive folder Temp, NOT checked.**
 Boaz's goal, typed 1 January: `/goal finish the video` (after "Yes do all"). I take it as: texts good unless he sends changes; his card for this video (about 2 hours) and the Google voices covered; **YouTube is NOT**. Google's cloud card: not without a new yes of his.
 **But the QA (qa:283, 1 January): after the start test no new work until Boaz gives some.** The test is done and sent.
 
