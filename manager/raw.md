@@ -18,3 +18,6 @@ last: 1798810726
 
 ## new 2027-01-01 13:54 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3 app, issue status: 0.16 live (93bd4ed, checked on the site): #231, #265, #260, #259: live, Boaz looks. In test: 0.17 (#258, #268, #271). Next: #275, #274.
+
+## new 2027-01-01 13:57 UTC, from bandaged-3x3-tiles-qa, Boaz, now
+    Boaz typed in the Bandaged 3x3 QA chat: "send to the manager". About my last report: Bandaged 3x3 app 0.16 is live (#231, #265, #260, #259: Boaz looks); 0.17 (#258, #268, #271: larger cube, smooth zoom) is in its full tests.
