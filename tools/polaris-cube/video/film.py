@@ -191,6 +191,8 @@ class Film:
             own = {("star", AXIS[NAME[words[1]]])}
         else:
             own = {corner_piece([w for w in words if w != "corner"])}
+            if self.step == "3" and {("corner", q[1]) for q in LEAVES - leaves_home(self.pose)} == own:
+                self.keep = ALL                              # the last corner: where its own three leaves lie is what matters now
         self.marks = tuple(("pink", q, True) for q in sorted(own, key=repr))
         self.rest(0.3)
 
