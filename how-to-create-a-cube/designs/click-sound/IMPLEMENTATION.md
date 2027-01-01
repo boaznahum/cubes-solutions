@@ -55,5 +55,5 @@ Before a `yes` stands in the table:
 ## Still open
 
 - Which cube is the first: Boaz says it to the manager.
-- D1 as the first sound, the names, and "on from the start": Boaz looks at them in the first cube.
+- The names, and "on from the start": Boaz looks at them in the first cube.
 - On an iPhone on silent the clicks may be heard while a sentence plays: to be tried.
