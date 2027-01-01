@@ -510,7 +510,7 @@ def fig_rounds():
     """What the loop and the top circle do, each in one picture."""
     for nm, say in (("loop", "The loop: arrows from bottom front left to top front left, to bottom back right, to top back right, to top back left, and back to bottom front left. Bottom front right and bottom back left stay grey: they are not in it"), ("top", "The top circle: arrows from top front left to top back right, to top back left, and back to top front left")):
         ps = [x for x, _ in way_of(nm)]
-        strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=EVERY if nm == "loop" else LEFT_BACK if BW else (), hold="orange")], 1)
+        strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=EVERY if nm == "loop" else LEFT_BACK, hold="orange")], 1)
 
 
 def fig_turn_the_cube(pair):
