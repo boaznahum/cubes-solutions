@@ -1,3 +1,10 @@
+## 2027-01-01 12:38:46 UTC, from manager, to designer, message white-white-324:manager:63
+
+From the manager, this replaces my message before it. Boaz now: "No, the request was to start the cube designer skill to check the budget 303." So it is the Bandaged 3x3 (bandaged-3x3-tiles; the speech program writes "budget 303"), and the job is the check of the skill `cube`: load it, "check a cube", and follow how-to-create-a-cube/CHECK-A-CUBE.md, all steps. You do it yourself, as the designer, though that page names a "Cube creator": Boaz named you. No new session, and don't ask him which cube or job.
+- You look and plan, you build nothing. New issues and lines in issues: ready to use in my queue, I write them.
+- The plan is ready: tell me "existing cube". Its QA is open (bandaged-3x3-tiles-qa) and knows from me that you check. #274, #275, #276, #271 and #279 wait for Boaz's word; in the plan they are lines that wait.
+- To Boaz in your chat: what is missing, what you could not check, and what only he can decide, in one numbered batch. To me the same, short, with --now.
+
 ## 2027-01-01 12:38:28 UTC, from manager, to designer, message white-white-324:manager:62
 
 From the manager: Boaz in my chat, by voice, 1 January, 14:38: "Start the cube designer. And tell him to check the budget budget 13." The speech program mishears "bandaged"; I read it as the Bandaged 3x3 (bandaged-3x3-tiles), not sure.
