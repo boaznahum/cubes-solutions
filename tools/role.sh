@@ -128,7 +128,7 @@ show() {    # ID: all that a session of this role must know
              echo "- No timer, no listener (Boaz, 2026-12-31): who writes to you rings you (\"inbox: background queue, from ROLE\"). Start nothing that waits for messages." ;;
     watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
     auditor) echo "- You check, you change nothing. Your list goes to the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
-    creator|planner) echo "- You plan the work for the cube $cube, and build nothing: a new cube, how-to-create-a-cube/NEW-CUBE.md, sections 1, 2 and 6; one that we have, CHECK-A-CUBE.md there. Boaz answers in your chat; the manager hears what concerns other cubes: bash tools/manager/wake.sh add $1 < message.md." ;;
+    creator|planner) echo "- You plan the work for the cube $cube, and build nothing: a new cube, how-to-create-a-cube/NEW-CUBE.md, sections 1, 2 and 6; one that we have, CHECK-A-CUBE.md there; Boaz wants to discuss it, DISCUSS-A-CUBE.md there, and nothing is changed until he says go. Boaz answers in your chat; the manager hears what concerns other cubes: bash tools/manager/wake.sh add $1 < message.md." ;;
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (ring only if it prints RING: urgent, or typed by Boaz). Questions for Boaz go the same way." ;;
   esac
