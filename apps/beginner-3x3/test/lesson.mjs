@@ -26,9 +26,9 @@ ok(up(at('steps.4a').after, ['UF', 'UR', 'UB', 'UL']) && fits(at('steps.4b').aft
 ok(['UFR', 'UFL', 'UBR', 'UBL'].every(p => [...p].map(f => at('steps.5').after.colours[f + '22']).sort().join() === [...p].map(f => at('steps.5').after.see(p, f)).sort().join()) && at('steps.6').after.solved(), 'step 5: each corner in its place; step 6: solved');
 const b = at('broken.two').cube; ok(fits(b, [...LOW, 'UF', 'UR', 'UB', 'UL', 'UBR', 'UBL']) && !fits(b, ['UFR']) && !fits(b, ['UFL']), 'broken: only the two corners are left');
 ok(!fits(at('broken.first').after, LOW) && up(at('broken.first').after, ['UFR']), 'after the first corner the two layers look broken, and it has yellow on top');
-ok(!up(at('broken.next').cube, ['UFR']) && up(at('broken.next').after, ['UFR', 'UFL', 'UBR', 'UBL']), "U' brings the next corner, and the same moves turn it");
-{ const c = at('broken.next').after; ok(fits(c, LOW) && !c.solved() && at('broken.back').after.solved(), 'then the two layers are back, and U solves it'); }
+ok(!up(at('broken.next').cube, ['UFR']) && !up(at('broken.next').after, ['UFR']) && up(at('broken.again').after, ['UFR', 'UFL', 'UBR', 'UBL']), "U' brings the next corner, and the same moves turn it");
+{ const c = at('broken.again').after; ok(fits(c, LOW) && !c.solved() && at('broken.back').after.solved(), 'then the two layers are back, and U solves it'); }
 ok(P.every((p, i) => !i || p.lesson !== 'broken' || P[i - 1].lesson !== 'broken' || Object.keys(SOLVED).every(id => p.cube.colours[id] === P[i - 1].after.colours[id])), 'each page of it goes on with the cube of the one before');
 const says = lessonSays(P), none = says.filter(t => !he(t)); ok(!none.length, `${says.length} sentences, all in Hebrew ${none.join(' | ')}`); ok(Object.values(TELL).every(t => says.includes(t)), 'every sentence of TELL is used');
-words.lang = 'he'; const names = [...Object.values(LESSONS), ...P.filter(p => !p.sequence && !/^\(/.test(p.title)).map(p => p.title)].filter(t => T(t) === t); ok(!names.length, `the titles in Hebrew ${names.join(' | ')}`);
+words.lang = 'he'; const names = [...Object.values(LESSONS), ...P.filter(p => !p.sequence).map(p => p.title)].filter(t => T(t) === t); ok(!names.length, `the titles in Hebrew ${names.join(' | ')}`);
 process.exit(bad ? 1 : 0);

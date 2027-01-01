@@ -113,7 +113,7 @@ const MATTERS = {
   cross: piece => piece.length === 2 && piece.includes('W'), corners: piece => piece.includes('W'), middle: piece => !piece.includes('Y'),
   up: (piece, colour) => !piece.includes('Y') || (piece.length === 2 && colour === 'Y'), sides: piece => !piece.includes('Y') || piece.length === 2,
 };
-export const matters = s => MATTERS[s.stage] && ((piece, colour) => { const { to } = table(s.base); return MATTERS[s.stage]([...piece].map(c => to[c]).join(''), to[colour]); });
+export const matters = s => s.lesson ? s.grey : MATTERS[s.stage] && ((piece, colour) => { const { to } = table(s.base); return MATTERS[s.stage]([...piece].map(c => to[c]).join(''), to[colour]); });
 /** The places that a step fills, one after the other. */
 const GOAL = { cross: ['UF', 'UR', 'UB', 'UL'], corners: ['UFR', 'UBR', 'UBL', 'UFL'], middle: ['FR', 'BR', 'BL', 'FL'] };
 const fits = (cube, at) => [...at].every(f => cube.see(at, f) === cube.see(f, f));

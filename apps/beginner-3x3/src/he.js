@@ -40,6 +40,7 @@ export const HE = {
   "The moves take some pieces out of these layers. They come back with the last corner.": "הַסִּיבּוּבִים מוֹצִיאִים כַּמָּה חֲלָקִים מֵהַשְּׁכָבוֹת הָאֵלֶּה. הֵם חוֹזְרִים עִם הַפִּינָה הָאַחֲרוֹנָה.",
   "Don't turn the whole cube. Only U' brings the next corner.": "לֹא מְסוֹבְבִים אֶת כָּל הַקּוּבִּיָּה. רַק U' מֵבִיא אֶת הַפִּינָה הַבָּאָה.",
   "Now the same moves, until this corner has yellow on top too.": "עַכְשָׁיו אוֹתָם סִיבּוּבִים, עַד שֶׁגַּם בַּפִּינָה הַזֹּאת הַצָּהוֹב לְמַעְלָה.",
+  "Yellow is not on top yet: the same moves once more.": "הַצָּהוֹב עוֹד לֹא לְמַעְלָה: אוֹתָם סִיבּוּבִים עוֹד פַּעַם.",
   "The first two layers are back.": "שְׁתֵּי הַשְּׁכָבוֹת הָרִאשׁוֹנוֹת חָזְרוּ.",
   "One last turn of the top, and the cube is solved.": "עוֹד סִיבּוּב אַחֲרוֹן שֶׁל הַשִּׁכְבָה הָעֶלְיוֹנָה, וְהַקּוּבִּיָּה פְּתוּרָה.",
   // the guiding

@@ -6,7 +6,7 @@ const MANY = { white: 'לבנות', yellow: 'צהובות', blue: 'כחולות'
 const ltr = t => `\u2066${t}\u2069`;
 const UI = {
   // the Tutorial (lesson.js)
-  "Tutorial": "הדרכה", "Introduction": "היכרות", "Read the moves": "לקרוא את הסיבובים", "The six steps": "ששת השלבים", "The cube looks broken": "הקובייה נראית מקולקלת", "Looks broken?": "נראית מקולקלת?", "The centres": "המרכזים", "An edge": "צלע", "A corner": "פינה", "The place of a piece": "המקום של חלק", "Opposite colours": "צבעים מנוגדים", "Six steps": "שישה שלבים", "The letters": "האותיות", "Two corners are left": "נשארו שתי פינות", "Keep going": "ממשיכים", "It comes back": "היא חוזרת", "The pieces and the colours": "החלקים והצבעים", "What R, U and R' mean": "מה זה R, U ו-R'", "The goal of each step": "המטרה של כל שלב", "Why that is normal in Step 6": "למה זה בסדר בשלב 6", "Try it": "לנסות", "To your step": "לשלב שלכם", "Skip to the next lesson": "לדלג לשיעור הבא", "Back to your step": "חזרה לשלב שלכם",
+  "Skip intro": "לדלג על ההיכרות", "Tutorial": "הדרכה", "Introduction": "היכרות", "Read the moves": "לקרוא את הסיבובים", "The six steps": "ששת השלבים", "The cube looks broken": "הקובייה נראית מקולקלת", "Looks broken?": "נראית מקולקלת?", "The centres": "המרכזים", "An edge": "צלע", "A corner": "פינה", "The place of a piece": "המקום של חלק", "Opposite colours": "צבעים מנוגדים", "Six steps": "שישה שלבים", "The letters": "האותיות", "Two corners are left": "נשארו שתי פינות", "Keep going": "ממשיכים", "It comes back": "היא חוזרת", "The pieces and the colours": "החלקים והצבעים", "What R, U and R' mean": "מה זה \u2066R\u2069, \u2066U\u2069 ו-\u2066R'\u2069", "The goal of each step": "המטרה של כל שלב", "Why that is normal in Step 6": "למה זה בסדר בשלב 6", "Try it": "לנסות", "To your step": "לשלב שלכם", "Skip to the next lesson": "לדלג לשיעור הבא", "Back to your step": "חזרה לשלב שלכם",
   // the first screen
   'Beginner 3x3: guided': 'קובייה 3x3 למתחילים: פתרון מודרך', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'Home': 'דף הבית',
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פשוט הקשיבו לקול.',
@@ -70,6 +70,8 @@ const LIKE = [
   [/^Tilt (the whole cube towards you|it towards you twice more): the (\w+) middle square comes to the front\.$/, (_, how, c) => `${how[0] === 't' ? 'הטו את כל הקובייה אליכם' : 'הטו אותה אליכם עוד פעמיים'}: המשבצת האמצעית ה${F[c]} עוברת קדימה.`],
   [/^Hold it with (.*)\.$/, (_, hold) => `החזיקו אותה כש${T(hold)}.`],
   [/^Step (\d) of 6: ([^·]+)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 6: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
+  [/^Step (\d)$/, (_, n) => `שלב ${n}`],
+  [/^Page (\d+) of (\d+)$/, (_, a, b) => `עמוד ${a} מתוך ${b}`],
   [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`],
   [/^(\d) of (\d)$/, (_, a, b) => `חלק ${a} מתוך ${b}`],
   [new RegExp(`^${PIECE}$`), (_, cols, k) => piece(cols, k)],

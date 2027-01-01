@@ -8,6 +8,7 @@ const KNOWN = new WeakMap();
 /** For each page of the guiding: the hidden faces, 'LD' ... ''. They change only where a new piece begins (BEGINS), never while it is on its way. */
 const BEGINS = (s, was) => s.stage !== was.stage || s.round !== was.round;
 export function needed(steps) {
+  if (steps[0]?.lesson) return steps.map(s => s.faces);                // a lesson says itself what it needs (lesson.js)
   if (KNOWN.has(steps)) return KNOWN.get(steps);
   const runs = []; steps.forEach((s, i) => { if (!i || BEGINS(s, steps[i - 1])) runs.push({ pages: [], faces: new Set(), marked: false }); const r = runs[runs.length - 1]; r.pages.push(i);
     const lists = [s.before, ...s.acts.filter(a => a.marks).map(a => a.marks)]; if (lists.some(l => l.length)) r.marked = true; lists.forEach(l => of(l, s.at > 0).forEach(f => r.faces.add(f)));
