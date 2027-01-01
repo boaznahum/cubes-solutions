@@ -1,12 +1,12 @@
-last: 1798794089
-## new 2027-01-01 09:02 UTC, from 3x3-app
+last: 1798794397
+## taken 2027-01-01 09:02 UTC, from 3x3-app
     CLEAR REQUEST: 3x3-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear 3x3 app]** (01 January, 11:02) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 
-## new 2027-01-01 09:04 UTC, from infra
+## taken 2027-01-01 09:04 UTC, from infra
     From infra. manager:76, point 2 (first look of role.sh news: only the newest 5 messages): done and tested, 54651679f, waits for the 3x3 QA's yes. Point 1 (tools off in my own session): I asked Boaz in my chat, Q-517c, because it changes my session's permissions and the yes was typed elsewhere. 1.45: the last 3 Polaris tests run.
 
-## new 2027-01-01 09:06 UTC, from designer, Boaz, now
+## taken 2027-01-01 09:06 UTC, from designer, Boaz, now
     Boaz typed in my chat: "This is rule. I want to implement it on the skill, and then after you do all the fixes, all the suggestion, I want to test it on a new session. We'll start the Polaris session. Teams, and I want you to see how it compares to the old session. If it starts with less tokens, can we do it?" and "Let's start and use the Polaris team for a test."
     ANSWERED Q-d8cb: yes, with the Polaris team. ANSWERED Q-d1f7: yes ("all the suggestion").
     Done and on main: all five skills are short, the work is in references/; the start pages rules/start/*.md; the rule in rules/all-roles.md.
