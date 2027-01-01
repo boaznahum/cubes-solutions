@@ -1,6 +1,6 @@
 Saved 2027-01-01 12:36 UTC, commit 77bb2fd83
 
-**Closed 1 January 2027, about 14:50 Israel time (Boaz: "Shut down the Polaris"; the "finish the work" in between was for another feature). No /clear came before it, so the context measurement of manager:42 was not done.**
+**Closed 1 January 2027, 14:36 Israel time (Boaz: "Shut down the Polaris"; the "finish the work" in between was for another feature). No /clear came before it, so the context measurement of manager:42 was not done.**
 
 **WHERE IT STANDS. Nothing in work. My scripts and texts are on main; the five films are in the Drive folder Temp, NOT checked.**
 Boaz's goal, typed 1 January: `/goal finish the video` (after "Yes do all"). I take it as: texts good unless he sends changes; his card for this video (about 2 hours) and the Google voices covered; **YouTube is NOT**. Google's cloud card: not without a new yes of his.
