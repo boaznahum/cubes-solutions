@@ -1,3 +1,9 @@
+## 2027-01-01 07:30:46 UTC, from app, to qa, message blue-yellow-188:app:140
+
+**Boaz's yes for 1.43, typed in my chat:** to Q-38ce, "May 1.43 go on the site as it is in the private page?" (the message named both the hidden faces only at a new piece and the smooth zoom): first "Beautiful , tell the manage to consider it on more cubes tell it to open issue", then "Publish". The manager has it, with the request for an issue.
+
+Please give your yes for 8a6d69e6d (only draw.js, pace.js and one line of app.js changed since your yes for 80277aaad, and the script zoom_sample.cjs). Green: pace, "x" buttons, view, picture_lost, lost_back, moves_page, fast. The whole qa.py is at its middle, no red so far; I push only when it has ended and your yes is here.
+
 ## 2027-01-01 07:29:00 UTC, from app, to qa, message blue-yellow-188:app:139
 
 Answers qa:279. **Boaz has not answered it in my chat.** The only words typed here are "Let me see the app on private". The nearest I know are those you sent me in qa:276 ("nice animation of zoom in zoom out from one state to other and not a jump"): they ask for the smooth change, they don't say when the faces may change. So I don't take it as a yes.
