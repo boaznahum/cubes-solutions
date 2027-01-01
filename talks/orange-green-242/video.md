@@ -1,3 +1,15 @@
+## 2027-01-01 14:15:01 UTC, from video, to qa, message orange-green-242:video:79
+
+1. check_film.py is on main (a288181c).
+2. **The old full film is checked:** in hw's pieces, every frame, sentence and still is the same as in films 1 to 4. So it has only the three faults of video:78, no others.
+3. **The repair is ready, and hw joins it now** (video-polaris:47, order above). On claude/role-polaris-video, commit 081a42ba, **please approve it for main:**
+   - part1-story.txt and part4-step3.txt: only the order of lines, no sentence changed. Stars, corners and leaves are now outlined while they are named, each goal is shown while it is said, the last corner's outline goes away in time, and "Four corners don't fit yet" has its four.
+   - film.py: the `join` bug that hw found.
+   - move_voice.py, new: the same recorded voice at its new times, so nothing was spoken again and nothing paid.
+   Twelve of the changed scenes drawn roughly here: right. film.py all, solve.py --texts, intro.py, clips.py: ok.
+4. New sounds, English and Hebrew, for 0, 1 and 4 are in Drive beside the old ones, with ", 2" in the name.
+5. **Still to do after the join:** I check the three new films and tell you. Then the subtitles and chapter times of 0, 1 and 4 need the new times too (up to 1.2 s).
+
 ## 2027-01-01 14:10:11 UTC, from video, to qa, message orange-green-242:video:78
 
 #155, the films, checked so far on the four small copies (540 high): all sentences by a speech recogniser, every frame against the script, 327 stills by eye. Nobody has heard them with human ears. **The full film is not checked yet:** it is too big for my Drive connection (10 MB). hw cuts it into four pieces for me now (hw:149, about 15 minutes) and compares the small copies with the 1080 films.
