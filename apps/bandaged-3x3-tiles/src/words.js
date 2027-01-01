@@ -56,7 +56,7 @@ const UI = {
   'Bandaged 3x3: guided': 'קובייה 3x3 עם אריחים ארוכים: פתרון מודרך',
   'Tutorial': 'מדריך קצר',
   'The lessons come here.': 'השיעורים יופיעו כאן.',
-  'White middle square on top, blue in front. Compare. Is a square wrong? Tap it.': 'המשבצת האמצעית הלבנה למעלה, הכחולה מקדימה. השוו. יש משבצת לא נכונה? לחצו עליה.',
+  'White centre on top, blue in front. Compare. Is a square wrong? Tap it.': 'המרכז הלבן למעלה, הכחול מקדימה. השוו. יש משבצת לא נכונה? לחצו עליה.',
   'The six photos don\'t fit together. Was a layer turned between them? Then take all six again. Or does a lamp or window shine on a face? Then take that one again.': 'שש התמונות לא מתאימות זו לזו. סובבתם שכבה בין התמונות? אז צלמו שוב את כל השש. או שמנורה או חלון משתקפים באחת הפאות? אז צלמו אותה שוב.',
   'No cube has this colour there. Compare the other squares first.': 'אין קובייה עם הצבע הזה במקום הזה. השוו קודם את המשבצות האחרות.',
   'These photos were hard to read. Compare every square. Many are different? Take the photos again, without a lamp on the cube.': 'היה קשה לקרוא את התמונות האלה. השוו כל משבצת. הרבה מהן שונות? צלמו שוב, בלי מנורה שמאירה על הקובייה.',
@@ -77,12 +77,17 @@ const UI = {
   'front': 'קדימה',
   'right': 'ימין',
   'bottom': 'למטה',
-  'A ready cube': 'קובייה מוכנה', 'Where you left it': 'מהמקום שבו עצרתם', Next: 'הלאה', Home: 'דף הבית', 'Play the rest': 'להריץ את השאר', 'Your cube now, from the front and right, the hidden faces next to it': 'הקובייה שלכם עכשיו, מלפנים ומימין, והפאות הנסתרות לידה',
+  'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'How to go': 'איך להמשיך',
+  'A ready cube': 'קובייה מוכנה', 'Where you left it': 'מהמקום שבו עצרתם', Next: 'הלאה', Home: 'דף הבית', 'Your cube now, from the front and right, the hidden faces next to it': 'הקובייה שלכם עכשיו, מלפנים ומימין, והפאות הנסתרות לידה',
+  "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'Pause': 'עצירה', 'Repeat': 'שוב', 'Fast forward': 'מהר קדימה', 'Back to the start of the step. Twice: the previous step': 'לתחילת השלב. פעמיים: לשלב הקודם', 'Skip to the solved cube': 'לדלג לקובייה הפתורה', 'This is an example.': 'זאת דוגמה.', 'Your cube must look like this now.': 'הקובייה שלכם צריכה להיראות כך עכשיו.',
+  'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your cube, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו על הקובייה שלכם, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם תמונות חדשות', 'How your cube should look, from the front and right, the hidden faces next to it': 'איך הקובייה שלכם צריכה להיראות, מלפנים ומימין, והפאות הנסתרות לידה',
   ...M,
 };
 /** "2 and 5" -> the photos with these numbers */
 const numbered = l => (/and/.test(l) ? `תמונות ${l.replace(' and ', ' ו-')}` : `תמונה ${l}`), low = t => t.toLowerCase();
 const LIKE = [
+  [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`], [/^Turn the whole cube until (\w+) is on top and (\w+) in front\.$/, (_, a, b) => `סובבו את כל הקובייה עד ש${M[low(a)]} למעלה ו${M[low(b)]} מקדימה.`],
+  [/^(?:Now|(\d+) turns? back)(?:, just after (\S+?)|(, the cube you started with))?\.$/, (_, n, move, first) => `${n ? (n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`) : 'עכשיו'}${move ? `, מיד אחרי ${ltr(move)}` : first ? ', הקובייה שהתחלתם איתה' : ''}.`],
   [/^Turn (\d+) of (\d+)$/, (_, a, b) => `סיבוב ${a} מתוך ${b}`],
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'נשארה עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
@@ -92,9 +97,9 @@ const LIKE = [
   [/^Cube (\d+)$/, (_, n) => `קובייה ${n}`],
   [/^(.*): this browser can't open the photo\. Use a JPG or PNG\.$/, (_, name) => `${ltr(name)}: הדפדפן לא יכול לפתוח את התמונה. השתמשו ב-JPG או PNG.`],
   [/^There are (\d+) (\w+) squares\. Each colour is there 9 times\.$/, (_, n, x) => `יש ${n} משבצות ${MANY[x]}. כל צבע מופיע 9 פעמים.`],
-  [/^(\w+) middle square in front, (\w+) on top\. A long tile is two squares\.$/, (_, a, b) => `המשבצת האמצעית ה${F[low(a)]} מקדימה, ה${F[b]} למעלה. אריח ארוך הוא שתי משבצות.`],
-  [/^Turn the whole cube to the left: (\w+) middle square in front\.$/, (_, a) => `סובבו את כל הקובייה שמאלה: המשבצת האמצעית ה${F[a]} מקדימה.`],
-  [/^Tilt the whole cube away from you: (\w+) middle square in front\.$/, (_, a) => `הטו את כל הקובייה הרחק מכם: המשבצת האמצעית ה${F[a]} מקדימה.`],
+  [/^(\w+) centre in front, (\w+) on top\. A long tile is two squares\.$/, (_, a, b) => `המרכז ה${M[low(a)]} מקדימה, ה${M[b]} למעלה. אריח ארוך הוא שתי משבצות.`],
+  [/^Turn the whole cube to the left: (\w+) centre in front\.$/, (_, a) => `סובבו את כל הקובייה שמאלה: המרכז ה${M[a]} מקדימה.`],
+  [/^Tilt the whole cube away from you: (\w+) centre in front\.$/, (_, a) => `הטו את כל הקובייה הרחק מכם: המרכז ה${M[a]} מקדימה.`],
 ];
 export const missing = new Set();                                  // texts without Hebrew: they stay English; the tests look here
 /** A text of the page in its language. */
