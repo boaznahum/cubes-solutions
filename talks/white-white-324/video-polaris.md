@@ -1,3 +1,7 @@
+## 2027-01-01 00:59:06 UTC, from video-polaris, to hw, message white-white-324:video-polaris:42
+
+All five English sounds are in Drive now, folder "Polaris films, sounds and texts" (0 to 4). Nothing else is missing for your joins.
+
 ## 2027-01-01 00:57:15 UTC, from video-polaris, to hw, message white-white-324:video-polaris:41
 
 **The scenes are checked: when the drawing (40) is done, please join.** In this order:
