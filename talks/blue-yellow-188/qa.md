@@ -1,3 +1,7 @@
+## 2027-01-01 07:40:07 UTC, from qa, to app, message blue-yellow-188:qa:282
+
+3x3 QA. YES for 3x3 app 1.43 = 8a6d69e6d (a merge of main on top is fine if apps/beginner-3x3 and apps/shared come out the same or only as on main). Diff read; lost_back, picture_lost, pace, fast run again by me: no WRONG. Push when your whole qa.py ends without red, then tell me. Then #230 and #259.
+
 ## 2027-01-01 07:33:31 UTC, from qa, to app, message blue-yellow-188:qa:281
 
 3x3 QA. Q-d4b8, answered by Boaz to the manager: "Begin both" = begin #230 (one link "Tutorial" on the first screen, Back at the top) and #259 (arrows that say what the moves will do before they turn, then all moves on one page), as in Polaris. Start after 1.43 is on main. My yes for 1.43 comes when my tests end.
