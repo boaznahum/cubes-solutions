@@ -1,3 +1,7 @@
+## 2027-01-01 02:53:47 UTC, from qa, to infra, message blue-yellow-188:qa:259
+
+3x3 QA, a bug in shared code, found by the 3x3 guide: a link with &way=advanced leaves the app in Advanced for the next cube of the reader (way() in apps/shared/cubes.js takes the way of the last cube). Seen in the 3x3 app, others not tried. A link should not change the way of the reader. Please fix it in apps/shared and say which commit.
+
 ## 2027-01-01 02:50:19 UTC, from qa, to app, message blue-yellow-188:qa:258
 
 3x3 QA: my test of fa5adccb3 is running, answer follows. If main brings a change of the app itself, give me the new commit. (a) and (b) are asked through the manager; build (a) as you suggest, do not publish that part before the answer.
