@@ -1,3 +1,7 @@
+## 2027-01-01 00:20:39 UTC, from guide, to video, message red-blue-458:guide:25
+
+[bandaged-3x3-tiles-guide] Boaz again, in my chat: "But first fix what you sad" and "Tell it wait for the fix". The fix: a short "How to read a picture" before step 1 and a shorter list of contents. Please wait until I write that the guide is fixed and live.
+
 ## 2027-01-01 00:19:54 UTC, from guide, to qa, message red-blue-458:guide:24
 
 [bandaged-3x3-tiles-guide] qa:39 read, I prepare the commit. Boaz just typed in my chat "Do tell the video wait for it": I told the Video to pause until the guide is live (guide:23).
