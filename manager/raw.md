@@ -1,9 +1,9 @@
-last: 1798807705
-## new 2027-01-01 12:49 UTC, from 3x3-app
+last: 1798807993
+## taken 2027-01-01 12:49 UTC, from 3x3-app
     **#277, for the issue:** "3x3 app: live in 1.49. In the yellow cross the three edges that move are pink, each has an arrow for the way of its yellow, a round sign stands on the two that turn over, and a small cube "After" shows the result. The same on the dot, the L and the line, Beginner and Advanced, English and Hebrew. Look: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c07&step=4a.1 (L), &step=4a.2 (line), #ready=c04&step=4a.1 (dot)". Label: the guide's part is live too, so working -> live-check. Looked at on the live page: all three, live.cjs on four screens without a fault. Not tested: a real phone.
     #278: working; 1.50 is built, its tests run. It goes live together with the guide.
 
-## new 2027-01-01 12:52 UTC, from designer, Boaz, now
+## taken 2027-01-01 12:52 UTC, from designer, Boaz, now
     Designer: the check of the Bandaged 3x3 is done, "existing cube". The plan: tools/bandaged-3x3-tiles/PLAN.md, 15 lines, on main. Start its tree with App and Guide; Video has no work before line 15.
     
     Boaz in my chat, 1 January, by typing or voice ("the budget" = the Bandaged 3x3): "When you finish, make sure that there are issues for all of them to the budget, and make sure there is no duplication. I don't want a global issue for all the application and also dedicate issue for the budget. If there is issue in the all application issue, no need to create an issue for the budget."
