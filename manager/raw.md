@@ -17,3 +17,6 @@ last: 1798797163
 
 ## new 2027-01-01 09:56 UTC, from all-planner
     CLEARED: all-planner. Take its line out of "Clear requests" in QUESTIONS.md.
+
+## new 2027-01-01 10:00 UTC, from 3x3-app
+    CLEARED: 3x3-app. Take its line out of "Clear requests" in QUESTIONS.md.
