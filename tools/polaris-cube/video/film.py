@@ -354,6 +354,27 @@ class Joiner(C.Joiner):
     def seen(self, name, marks):
         return [(G.CYAN if what == "cyan" else G.PINK, G.RIM_DARK if what == "cyan" else (255, 255, 255), q, 1) for what, q, _ in marks]
 
+    def puzzle(self, name):
+        """A corner's outline goes round every side of it that is seen."""
+        from PIL import Image
+        marks, self.marks = self.marks, [m for m in self.marks if m[2][0] != "corner"]
+        im, self.marks = super().puzzle(name), marks
+        own = [m for m in marks if m[2][0] == "corner"]
+        if not own:
+            return im
+        ident = np.array(Image.open(os.path.join(self.folder, name + ".id.png")).convert("RGBA"))
+        ident = np.where(ident[..., 3] > 127, ident[..., 0], 0).astype(int)
+        clear, k = (ident != GUIDE.BODY) & (ident != GUIDE.EDGE), im.width / I.ROOM
+        masks = [(m, ident == i + 1) for m in own for i, (p, _) in enumerate(GUIDE.SIDES) if p == m[2]]
+        for m, mask in masks:
+            mask = GUIDE.biggest_part(mask) if mask.any() else mask
+            if mask.sum() < 0.02 * k * k:
+                continue
+            for w, c in ((0.056, m[1]), (0.040, m[0])):
+                line = GUIDE.grown(mask, max(1, round(w * k))) & ~mask & clear
+                im.paste(Image.new("RGBA", im.size, c + (255,)), (0, 0), Image.fromarray((line * 255).astype("uint8")))
+        return im
+
     def look(self, look, view):
         from PIL import Image, ImageDraw, ImageFont
         name, letter, floats, move, marks, title, extra = look
@@ -363,7 +384,7 @@ class Joiner(C.Joiner):
         im = I.Joiner.look(self, (name, letter, floats, flat), view).convert("RGBA")
         d, h, w = ImageDraw.Draw(im), self.h, self.w
         if title:
-            d.text((w * 0.975, h * 0.045), title, fill=(60, 59, 56), font=G.bold(round(h * 0.042)), anchor="rt")
+            d.text((w * 0.022, h * 0.965), title, fill=(60, 59, 56), font=G.bold(round(h * 0.042)), anchor="ls")
         for what, value in extra:
             if what == "letters":
                 r = 0.2 * h / view[1]
@@ -435,6 +456,37 @@ def still_frames(line):
     return out
 
 
+class Many:
+    """One joiner for the frames of all films, for the full video."""
+    def __init__(self, films, folder, height):
+        self.joiners = [Joiner(f, folder, height) for f in films]
+        self.h, self.w = self.joiners[0].h, self.joiners[0].w
+        self.at = {}
+        for f, j in zip(films, self.joiners):
+            for item in f.line:
+                self.at.setdefault(item, j)
+
+    def frame(self, item):
+        return self.at[item].frame(item)
+
+
+def sheet(film, folder, height, out, columns=6, width=640):
+    """A still of every scene, with its second; those that aren't drawn yet are left out."""
+    from PIL import Image, ImageDraw
+    j, h = Joiner(film, folder, height), width * 9 // 16
+    there = [n for n in still_frames(film.line) if os.path.exists(os.path.join(folder, film.line[n][0][0] + ".id.png"))]
+    there = [n for n in there if all(os.path.exists(os.path.join(folder, v + ".id.png")) for k, v in film.line[n][0][6] if k == "goal")]
+    big = Image.new("RGB", (columns * width, -(-len(there) // columns) * h), "white")
+    for i, n in enumerate(there):
+        small = j.frame(film.line[n]).resize((width, h), Image.LANCZOS)
+        d = ImageDraw.Draw(small)
+        d.text((width - 8, h - 8), f"{n / FPS:.1f} s", fill="black", font_size=16, anchor="rd")
+        d.rectangle((0, 0, width - 1, h - 1), outline="#c8c6c0")
+        big.paste(small, (i % columns * width, i // columns * h))
+    big.save(out, quality=88)
+    print(out, len(there), "of", len(still_frames(film.line)), "stills")
+
+
 def draw(films, folder, height, samples, part, stills):
     import arrows3d as A
     P.build()
@@ -503,6 +555,7 @@ if __name__ == "__main__":
         k = tuple(map(int, args[args.index("--part") + 1].split("/"))) if "--part" in args else (1, 1)
         draw(films, args[2], int(args[3]), int(args[4]), k, "--stills" in args)
     elif args[1:2] == ["sheet"]:
-        I.story, I.still_frames = (lambda: (films[0].pics, films[0].line)), still_frames
-        I.Joiner = lambda folder, height, base=Joiner: base(films[0], folder, height)
-        I.sheet(args[2], int(args[3]), args[4])
+        sheet(films[0], args[2], int(args[3]), args[4])
+    elif args[1:2] == ["join"]:
+        I.story, I.Joiner = (lambda: (None, [x for f in films for x in f.line])), (lambda folder, height: Many(films, folder, height))
+        I.join(args[2], int(args[3]), *args[4:])

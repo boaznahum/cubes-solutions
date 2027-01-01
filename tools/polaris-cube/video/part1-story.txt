@@ -22,7 +22,7 @@ text The small pieces beside them are the leaves. Each corner has three.|A leaf 
 outline leaves
 
 title It doesn't turn yet
-text In the cube shape nothing turns.|First twist every corner half a click.
+text In the cube shape nothing turns.|First twist every corner half a click,|anticlockwise, as you look straight at it.
 do open
 text Now it turns. We call this the turning position.|At the very end we twist every corner back.
 

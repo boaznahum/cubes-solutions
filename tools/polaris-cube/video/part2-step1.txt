@@ -18,6 +18,8 @@ text R prime: one click the other way.
 do R'
 text y: the whole puzzle a quarter to the left.|The right side is the new front.
 do y
+text y2: the whole puzzle half way round.
+do y2
 
 title Which corner comes next?
 map 1
