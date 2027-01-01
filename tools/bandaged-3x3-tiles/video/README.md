@@ -12,6 +12,7 @@
 | `part1-story.txt` ... | the scripts, one per film |
 | `stills.py` | every scene of a script on sheets, in seconds |
 | `check.py` | the cube against the guide's model, and all commands, with made-up words: run it after a change here or in the guide's model |
+| `free_turns.py` | the free faces after some moves, to choose the moves of a script |
 
 ## The commands
 
