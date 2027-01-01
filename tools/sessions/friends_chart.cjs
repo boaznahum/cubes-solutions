@@ -13,6 +13,13 @@ const steps = [
   ['t', 'Infra', 'answers which cubes it fits, and asks: may I build it?'],
   ['b', 'Manager', 'puts the question in Boaz’s queue'],
 ]
+const cheap = [
+  ['y', 'Batches', 'Messages wait in a queue, and the Manager handles them all in one round. This morning: 18 at once.'],
+  ['g', 'Cache', 'An AI goes over its whole chat again at every step. What it read in the last hour comes from a cache, much cheaper. Manager today: 97% from the cache.'],
+  ['o', 'Memory', 'A chat gets full? It saves its notes, is cleared, and goes on from the notes.'],
+  ['t', 'Sleep', 'No message, no work: a sleeping AI costs nothing.'],
+]
+const row = ([c, n, t]) => `<div class="step"><div class="s ${c}"><b>${n}</b></div><p>${t}</p></div>`
 const html = `<!doctype html><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
 body{width:1080px;background:#17181c;color:#f4f4f2;font-family:Inter,sans-serif;padding:56px 48px 52px}
@@ -46,8 +53,9 @@ h2{font:800 40px 'Inter Display',Inter;margin:48px 0 20px}
 <div style="height:24px"></div><div class="s g" style="width:560px"><b>QA</b><span>leads the team, tests all its work</span></div>${line(24)}<div class="fork"></div>
 <div class="three"><div class="s y"><b>Guide</b><span>writes the solution page</span></div><div class="s o"><b>App</b><span>builds the app that solves with you</span></div><div class="s r"><b>Video</b><span>makes the films and the voice</span></div></div></div>
 <h2>Helping all the teams</h2><div class="two"><div class="s t"><b>Infra</b><span>code that all the apps share</span></div><div class="s t"><b>Home computer</b><span>draws the videos on its graphics card</span></div><div class="s t"><b>Watcher</b><span>keeps the map of who is working</span></div></div>
-<h2>How a message travels: a true story</h2>${steps.map(([c, n, t]) => `<div class="step"><div class="s ${c}"><b>${n}</b></div><p>${t}</p></div>`).join('')}
-<h2>The house rules</h2><div class="rules"><p><b>Work goes down, questions go up.</b> Every question has its own number.</p><p><b>One shared mailbox.</b> A message wakes you; no message, you sleep.</p><p><b>Test first, then publish.</b> That is the QA’s job.</p></div>`
+<h2>How a message travels: a true story</h2>${steps.map(row).join('')}
+<h2>How it stays fast and cheap</h2>${cheap.map(row).join('')}
+<h2>The house rules</h2><div class="rules"><p><b>Work goes down, questions go up.</b> Every question has its own number.</p><p><b>One shared mailbox.</b> A message wakes the one it is for.</p><p><b>Test first, then publish.</b> That is the QA’s job.</p></div>`
 ;(async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1200 }, deviceScaleFactor: 2 })
   await p.setContent(html); await p.evaluate(() => document.fonts.ready)
