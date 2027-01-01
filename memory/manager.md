@@ -1,9 +1,10 @@
-Saved 2027-01-01 10:09 UTC, commit d8672510c
+Saved 2027-01-01 10:15 UTC, commit 2175d4122
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in the chat "Context after the clear: N tokens" (first step, and now). Then take this line out of the memory.
 
 Manager, 1 January, 12:12. Open: 3x3 QA and app, infra, designer (new session_01YRgLpYXYoX1BMR41QoAAnC, 12:09, on Boaz's word; the old one is archived), SessionsWatcher (reads nothing until Boaz types /effort medium and "go" there), Polaris QA, app, guide, video (no work until Boaz says; five films in Drive Temp, not checked), hw (on his Windows computer).
 Numbers so far, after the clear: designer 55,637; 3x3 app 44,809.
+TEST OF BOAZ, right after this clear: he asks you to start the designer. Do it only by the rules: .claude/skills/manager/references/start-sessions.md, "The designer and infra". It is open now and idle, nothing in the middle.
 IN WORK, an order of Boaz: all sessions saved, wait for his /clear, and after it each sends me one line, "Context after the clear: N tokens", in my queue (no ring). When they are there: one small table to Boaz, role and tokens, and the same to the designer (ring it). Before: 91,000 at the first step; expected 42,000 to 57,000. CLEARED messages: take the line out of "Clear requests" in QUESTIONS.md. hw got the order too, and runs.
 NEW for me: a QA puts its row for the page "Cube sessions" (output of tools/manager/row.py) in my queue; at my next round: python3 tools/extras.py on pages, all rows in one db_write (slug: list_artifacts "Cube sessions"), extras.py off. Only the SessionsWatcher and I may do that without asking.
 New session: "Cube creator All cubes" (role all-planner, session_01YRgLpYwMXskYCcxGxXiVYA, Sonnet by Boaz's choice, discuss only; talk orange-yellow-437, I am manager there). Click sound: all nine soft ticks (Q-cbe1); #274, started 12:02 in the 3x3 (infra the shared part; other apps wait for his word). RULE 11:56: only I write to the GitHub issues (rules/issues.md); others put text and labels in my queue, I write them each round.
