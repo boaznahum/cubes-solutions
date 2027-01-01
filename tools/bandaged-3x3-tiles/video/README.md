@@ -1,6 +1,6 @@
 # Bandaged 3x3 with 2x1 tiles: the videos
 
-**Status (1 January 2027):** V1 (#252). The QA said yes to the story; its silent film is in Drive, `Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`. The scripts of the steps (parts 2 to 8) are with the QA. No voice yet (after Gate 2); the realistic films are V2. Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md) and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
+**Status (1 January 2027):** V1 (#252). All eight silent drawn films are in Drive, `My-Videos-ai/Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`, for Boaz to judge the story. No voice yet (after Gate 2); the realistic films are V2. Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md) and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
 
 **The words are those of the page on the site** (`guides/bandaged-3x3-tiles/index.html`), not of `words.json`.
 
@@ -54,4 +54,4 @@ It stops at: a blocked turn (it names the tile), `do B` without the back face, a
 
 1 the story; 2 step 1; 3 the new hold and the loop; 4 to 7 steps 2.1 to 2.4; 8 step 3. Joined later into the full film.
 
-Next: the silent films of the steps, after the QA's yes to their scripts. After Gate 2, V2 (#253): the voice, `realistic.py` on the guide's cube, thumbnails, YouTube texts, Hebrew voice, the order to the home computer, the cube in `tools/drive_videos.py`.
+Next: Boaz looks at the silent films. After Gate 2, V2 (#253): the voice, `realistic.py` on the guide's cube, thumbnails, YouTube texts, Hebrew voice, the order to the home computer, the cube in `tools/drive_videos.py`.
