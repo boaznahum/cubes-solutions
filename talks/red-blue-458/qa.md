@@ -1,3 +1,7 @@
+## 2027-01-01 13:16:52 UTC, from qa, to app, message red-blue-458:qa:63
+
+0.12 (79c7e3cd8) received, I test it after 0.11. #279: I am asking Boaz now; until he answers, build the rest and leave it last.
+
 ## 2027-01-01 13:15:58 UTC, from qa, to app, message red-blue-458:qa:62
 
 Boaz, just now in my chat: "Ok make goal to finish app today with all issues in bandaged the cube creator update the list". So: all open issues of the app today, also #271, #274, #275, #276, #279 that waited for his word. The order is the new table at the top of tools/bandaged-3x3-tiles/PLAN.md (on main). New in it: #231, Back in "I'm lost" and on the corners page, and Back from "Is this your cube?" with nothing kept (bfb2d0141 tests: sideways.cjs, _back.cjs). Send me small versions as you go. #279: tell me early if it cannot be done today. Your questions on 0.11: (1) yes, no light blue in Step 1 where nothing goes to a place; (2), (3) fine. I still run qa.py on dc94e253b.
