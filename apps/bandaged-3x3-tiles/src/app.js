@@ -357,7 +357,7 @@ const opener = wayBack({ key: KEEP, screens: SCREENS, screen, halt: () => halt(t
 async function linked(hash) {
   const a = linkOf(hash); if (a?.learn) return learn(a); if (!a || !await loaded()) return; if (!$('guide').hidden) halt(turned);
   const c = bank.find(c => c.id === a.ready); if (!c) return choose();
-  opener.opened(); mine = { parts: [{ colours: c.colours, way: a.way }], from: 'bank', time: Date.now() }; mine.id = own.idFor(mine); build(); at = linkedAt = bar.jumped = pageOfStep(parts, a.step); screen('guide'); go(at);
+  opener.opened(); mine = { parts: [{ colours: c.colours, way: a.way }], from: 'bank', time: Date.now() }; mine.id = own.idFor(mine); own.linked(mine.id, a.way); build(); at = linkedAt = bar.jumped = pageOfStep(parts, a.step); screen('guide'); go(at);
 }
 /** A lesson of the Tutorial (lesson.js), at one of its pages. No such lesson: the Tutorial */
 async function learn({ learn: name, step }) {

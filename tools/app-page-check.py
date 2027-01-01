@@ -47,6 +47,12 @@ for label, folder in folders.items():
     bad += [f"{label}: apps/{folder}/{f} is missing" for f in MUST if not os.path.exists(os.path.join(ROOT, "apps", folder, f))]
     bad += [f"{label}: no {what} session in the table" for what, cell in zip(("app", "QA"), apps[label][3:5]) if not cell]
 
+def live_label(app):
+    """"3x3 app": 3x3-live. A cube with a name of more words has that of its folder: "Bandaged 3x3 app": bandaged-3x3-tiles-live"""
+    words = app.split()[:-1]
+    return (words[0].lower() if len(words) == 1 else folders.get(app, "-".join(words).lower())) + "-live"
+
+
 head, *rows = table("The features", features)
 if head[1:] != list(apps):
     bad.append(f"The features: the columns are {head[1:]}, the apps are {list(apps)}")
@@ -74,7 +80,7 @@ if "--offline" not in sys.argv:
             if "live-check" in labels and i["state"] == "open":
                 bad.append(f'#{n}: an "All apps" issue has "<cube>-live", never "live-check"')
             for tick, app, state in re.findall(r"^- \[(.)\] ([^:\n]+): *(\w+)", i["body"] or "", re.M):
-                lines[n, app if app in apps else app.lower()] = i["state"] == "closed" or tick == "x" or state == "no" or app.split()[0].lower() + "-live" in labels
+                lines[n, app if app in apps else app.lower()] = i["state"] == "closed" or tick == "x" or state == "no" or live_label(app) in labels
         if topic[n] in begun:
             continue
         if (topic[n] in apps or topic[n].endswith(" app") or topic[n].lower() == "all apps" or "all-apps" in labels) and n not in named and i.get("state_reason") != "not_planned":
