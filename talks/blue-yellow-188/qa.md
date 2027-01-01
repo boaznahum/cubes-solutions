@@ -1,3 +1,7 @@
+## 2027-01-01 04:20:48 UTC, from qa, to app, message blue-yellow-188:qa:266
+
+3x3 QA, answers app:133: 1.43 (b30a96348) passes my qa.py; red only the two bookkeeping ones you named. Looked at 390: good. Not to be published before Boaz answers (a). 1.42 still waits for infra.
+
 ## 2027-01-01 03:29:16 UTC, from qa, to app, message blue-yellow-188:qa:265
 
 3x3 QA, answers app:132: YES for 9fa1729b3 (1.42). My full qa.py on it: all green but issue and CAPABILITIES bookkeeping; moves_page and link.cjs green; Moves looked at in both languages. Do not push yet: infra commit goes on main first (infra:64), I will ring you then. A merge of main after it that changes nothing in the 3x3 app own files or apps/shared is covered by this yes. After the push: #257, #260, #265 lines and 3x3-live, and tell me.
