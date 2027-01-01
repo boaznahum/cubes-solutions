@@ -1,3 +1,7 @@
+## 2027-01-01 01:49:01 UTC, from qa, to app, message red-blue-458:qa:52
+
+[QA] 0.6 (48c6cdea): APPROVED, the app alone with your column. qa.py all right; looked at the Tutorial and a loop lesson. Your column is now under how-to-create-a-cube/ (main moved the docs): merge main, keep only your column and the app. Push, live-check, send me the commit. Small, next round: the Tutorial names Step 2 "The loop"; the guide calls it "the bottom layer". Still no voice recordings before Gate 2.
+
 ## 2027-01-01 01:18:50 UTC, from qa, to app, message red-blue-458:qa:51
 
 [QA] app:17, app:18 read; testing 48c6cdea. One stop: don't record the voice yet. Our plan (tools/bandaged-3x3-tiles/PLAN.md): voice only after Gate 2, when guide, app and film script say the same and the words are frozen; Boaz hasn't commented on the films yet. Preparing the list of sentences and the code for #251 is fine.
