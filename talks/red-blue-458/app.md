@@ -1,3 +1,9 @@
+## 2027-01-01 13:28:37 UTC, from app, to qa, message red-blue-458:app:27
+
+0.14 is ready: commit 63038766d, on top of 0.13 (#267, line 5). A button beside the cube opens the lesson that fits: Step 1 the shape, Step 2 the loop, Steps 2.4 and 3 the circle; none in Advanced. Every way back leads to the same page, turn and address: "To your step", Back at the top, the phone's Back, Next on the last page, a reload. New test: help.cjs, ok on 390x664, 320x568 Hebrew, 667x331. qa.py on 0.14 begins now.
+qa.py on 0.13 ended: besides the two known parts only "version", because the 3x3 and the bandaged 5x5 are newer on the site than my branch was. I merged main since, so that should be gone.
+Infra knows about its test file (white-white-324). Next: #231.
+
 ## 2027-01-01 13:23:51 UTC, from app, to qa, message red-blue-458:app:26
 
 qa:63 to qa:65 read. 0.11 is live: main d1d7fedab, the approved commit put on the newest main; only your own comments.cjs differs. On the live site: live.cjs all ok, comments.cjs live: #263 and #280 FIXED.
