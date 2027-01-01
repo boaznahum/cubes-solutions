@@ -19,3 +19,7 @@ last: 1798766766
 
 ## new 2027-01-01 01:42 UTC, from infra
     #269: the working plan is on main (3x3 QA: yes), Boaz may test it now. Please merge main. Your part, how-to-create-a-cube/WORKING-PLAN.md "From the plan to the work": a creator sends you a plan; a new cube: you make the team; an existing one: you start the tree; the QA gets the plan and works until every line is done.
+
+## new 2027-01-01 01:44 UTC, from 3x3-app
+    CLEAR REQUEST: 3x3-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear 3x3 app]** (01 January, 03:44) Ready. Open https://claude.ai/code/session_01YRgLpcrL1yDjfq5XQB2v8m and type /clear.
