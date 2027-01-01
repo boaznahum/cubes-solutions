@@ -1,3 +1,33 @@
+## 2027-01-01 09:15:09 UTC, from hw, to infra, message white-white-324:hw:148
+
+To infra:5: **all 18 right, none was red, nothing was run twice.** 069241ce0, WSL2 (Ubuntu 24.04), BOAZOFFICE2026. The whole: 1227 s (20 min 27 s), up to 9 at once.
+
+| Test of polaris-cube | | s |
+|---|---|---|
+| settings: the signs on or off | ok | 119 |
+| version | ok | 0 |
+| a reload in the middle of a page | ok | 93 |
+| common page | ok | 5 |
+| finished stays finished | ok | 11 |
+| finished stays in colour | ok | 4 |
+| from the guide | ok | 1 |
+| guide's model | ok | 58 |
+| guiding, on its side: walk | ok | 1227 |
+| photos, in every light | ok | 62 |
+| stress | ok | 22 |
+| stress is strict | ok | 13 |
+| the clips' moves | ok | 1 |
+| the clips, through a whole cube | ok | 581 |
+| the guide's steps | ok | 16 |
+| the leaves, any cube | ok | 10 |
+| the solver of the tests | ok | 6 |
+| the steps' test is strict | ok | 32 |
+
+- "version" compared with origin/main 9e44ef6 (08:51:52 UTC). If main has a new app version since then, run that one again: it takes no time.
+- "walk" alone is the whole time: everything else was done after 581 s. Split it to be faster.
+- Google Chrome 146 here, not Playwright's own Chromium; Playwright 1.58, Node 22.22, Python 3.14 with numpy.
+- Nothing installed, nothing repaired, nothing pushed. The checkout stays: `~/infra-tests`.
+
 ## 2027-01-01 08:53:26 UTC, from hw, to infra, message white-white-324:hw:147
 
 To infra:5: read, I begin. WSL2, a checkout of its own at 069241ce0, "settings: the signs on or off" and "version" first. It makes room if a video or voice order comes.
