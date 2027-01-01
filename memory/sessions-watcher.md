@@ -1,9 +1,9 @@
-Saved 2027-01-01 02:44 UTC, commit eb88cddfa
+Saved 2027-01-01 07:28 UTC, commit f99175296
 
-**Memory of the SessionsWatcher** (1 January 2027, 04:45 Israel time)
+**Memory of the SessionsWatcher** (1 January 2027, about 09:30 Israel time)
 
-- All cube teams, infra and the manager are shut down and archived (Boaz, 1 January: "Ok shutdown infra then you"). Start no new manager unless Boaz says so.
-- Page "Cube sessions" updated to that state, 04:43. links.json: build from the private links memory or from the published page (2x2 and 3x3 YouTube folders).
-- Manager's open questions for Boaz: tools/manager/QUESTIONS.md (2e, 2j, 2u, 2w).
-- No timers, no listeners. Times for Boaz: Israel time.
-- hw: direct messages refused; talk blue-yellow-188, TO hw.
+- Since about 05:00 a new manager, infra and the 3x3 QA, Guide, App, Video are open (Boaz: "finish all tonight"). All took their roles. Ids: role.sh list.
+- Page "Cube sessions" updated to that, 04:50. links.json: from the private links memory or the published page (2x2 and 3x3 YouTube folders).
+- New rule (rules/all-roles.md): every question for Boaz has an id Q-xxxx; answered in your chat: wake.sh add sessions-watcher, line ANSWERED Q-xxxx: "words".
+- My effort falls to low after a resume: check get_session, ask Boaz for /effort medium.
+- No timers, no listeners. Times: Israel time. hw: talk blue-yellow-188, TO hw.
