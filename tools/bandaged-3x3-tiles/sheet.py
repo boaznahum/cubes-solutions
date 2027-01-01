@@ -96,12 +96,12 @@ def sheet(bw):
   .adv {{ margin-top: 10px; }} .adv ul {{ list-style: none; padding: 0; }} .adv li {{ margin: 3px 0; }} .adv li span {{ margin-left: 6px; }}
   .adv .all {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 4px 16px; }}
   .col {{ display: contents; }} .stuck {{ margin-top: 10px; }} .cubes {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }}
-  .cubes div {{ text-align: center; font-size: .8rem; }} .cheat-card .cubes img {{ display: block; width: 100%; max-width: 130px; margin: 0 auto; }} .cubes code {{ font-size: .72rem; }}
+  .cubes div {{ text-align: center; font-size: .8rem; }} .cheat-card .cubes img {{ display: block; width: 100%; max-width: 130px; margin: 0 auto; }} .cubes code {{ font-size: .72rem; display: inline-block; text-wrap: balance; }}
   @media print {{
     .source {{ display: none; }}
     .cheat-card.stuck {{ margin: 0 0 5px; }} .cases {{ display: grid; grid-template-columns: 2fr 5fr 5fr; gap: 6px; }} .cases .case p {{ min-height: 2.5em; font-size: 7pt; line-height: 1.2; margin: 0; }}
-    .cubes {{ gap: 2px; grid-template-columns: repeat(5, 1fr); }} .blue .cubes {{ grid-template-columns: repeat(2, 1fr); }}
-    .cubes div {{ font-size: 7pt; line-height: 1.1; }} .cheat-card .cubes img {{ max-width: 84%; margin: 0 auto; }} .cheat-card .cubes code {{ font-size: 5.8pt; padding: 0; background: none; border: 0; }}
+    .cubes {{ gap: 2px 9px; grid-template-columns: repeat(5, 1fr); }} .blue .cubes {{ grid-template-columns: repeat(2, 1fr); }}
+    .cubes div {{ font-size: 7pt; line-height: 1.1; }} .cheat-card .cubes img {{ max-width: 96%; margin: 0 auto; }} .cheat-card .cubes code {{ font-size: 5.8pt; padding: 0; background: none; border: 0; }}
     body.cheat {{ font-size: 8.5pt; }} .lead2 {{ font-size: 8pt; line-height: 1.35; margin: 2px 0 5px; }}
     .cheat-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }} .cheat-grid .col {{ display: block; }}
     .cheat-card {{ margin-bottom: 5px; font-size: 8pt; line-height: 1.28; padding: 4px 6px; }}
