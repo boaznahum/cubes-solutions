@@ -50,7 +50,8 @@ Answered: (Q-ef3f, 1 January, in the guide's chat: "Yes, push step 4a together w
 - **[Clear Cube manager]** (1 January, 15:20) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
 - **[Clear 3x3 QA]** (1 January, 14:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
 - **[Clear 3x3 app]** (1 January, 15:25) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
-- **[Clear 3x3 guide]** (1 January, 14:45) Ready. Open https://claude.ai/code/session_01YRgLpZk9Mn3kpzFeUeXGtY and type /clear.
+- **[Clear 3x3 guide]** (1 January, 15:26) Ready. Open https://claude.ai/code/session_01YRgLpZk9Mn3kpzFeUeXGtY and type /clear.
+- **[Clear Bandaged 3x3 QA]** (1 January, 15:29) Ready. Open https://claude.ai/code/session_01YRgLpbfoV5gGTFby875JYj and type /clear.
 - **[Clear Bandaged 3x3 app]** (1 January, 15:19) Ready. Open https://claude.ai/code/session_01YRgLpbA8HNJTGDemX36ck7 and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
