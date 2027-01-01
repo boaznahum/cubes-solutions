@@ -17,3 +17,7 @@ last: 1798796237
 ## new 2027-01-01 09:38 UTC, from 3x3-qa
     CLEAR REQUEST: 3x3-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear 3x3 QA]** (01 January, 11:38) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
+
+## new 2027-01-01 09:38 UTC, from infra
+    CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube infra]** (01 January, 11:38) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
