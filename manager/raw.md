@@ -9,3 +9,6 @@ last: 1798808082
 ## new 2027-01-01 13:03 UTC, from infra
     CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube infra]** (01 January, 15:03) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
+
+## new 2027-01-01 13:03 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3, a new bug, please open an issue (guide): "Bandaged 3x3 guide: the title of Figure 2 is cut". To see it: open the guide, section The puzzle, Figure 2: it ends "S =", the words "small tile" are outside the picture. The Guide has it and fixes it. Other cubes: not checked. Also for the Video: tools/links-check.py says tools/bandaged-3x3-tiles/video/README.md links to a missing file, ../../bandaged-5x5/video/PRINCIPLES.md.
