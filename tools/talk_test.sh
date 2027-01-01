@@ -106,6 +106,10 @@ has "start: the page of every role" "# Every role, at its start" "$start"; has "
 hasnt "start: no list of long files" "Read these rules, and no others" "$start"; has "start: its talk" "talk.sh read t-1 qa" "$start"
 long=$(cat "$here/../rules/start/all.md" "$here/../rules/start/qa.md" | wc -m)
 [ "$long" -le 6000 ] && ok "start: both pages at most 6,000 characters" || bad "start: both pages are $long characters"
+big=$(printf 'x%.0s' {1..4001})
+has "memory: too long is refused" "NOT SAVED" "$(as qa bash "$here/role.sh" save <<< "$big")"
+hasnt "memory: and really not saved" "xxxx" "$(inbox memory/x-qa.md)"
+has "memory: 3,900 characters are saved" "Saved: x-qa" "$(as qa bash "$here/role.sh" save <<< "${big:0:3900}")"
 echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
 has "clear: the manager is told" "CLEAR REQUEST: x-qa is ready" "$(inbox manager/raw.md)"
 has "clear: with the line for Boaz" "type /clear" "$(inbox manager/raw.md)"
@@ -130,6 +134,10 @@ import due
 print(due.night(1767225600), due.night(1767225600 + 36000))')     # 02:00 and 12:00 in Jerusalem
 has "clear: nobody is asked at night" "True False" "$out"
 has "clear: due at 60% of the context, again at 75%, not while one is open" "240000 None None None None 300000" "$due"
+
+# at a shut-down nothing may be lost: a long memory is saved all the same, and it says so
+out=$(as guide bash "$here/role.sh" down <<< "$big")
+has "memory: down says that it is too long" "Saved all the same" "$out"; has "memory: down keeps it" "xxxx" "$(inbox memory/x-guide.md)"
 
 # a session that looks for the first time gets the newest 5 messages, not the whole history
 git clone -q "$tmp/origin.git" "$tmp/new"
