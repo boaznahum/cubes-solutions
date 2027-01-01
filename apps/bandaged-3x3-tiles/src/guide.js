@@ -140,6 +140,11 @@ export function signs(part, cube, E) {
     return { ids: long[id] ? [id, long[id]] : [id], kind: !E.atHome(cube, pair) ? 'no' : before.includes(pair) ? 'safe' : 'yes' };
   });
 }
+/** In step 2, how many of its four corners are home for good on this page; null: another step, or its opening words (#281) */
+export function homes(part, cube, E) {
+  const p = part; if (p.says || p.stage !== 'bottom' || !p.pair) return p.kind === 'done' && p.stage === 'bottom' ? 4 : null;
+  const four = ORDER.beginner; let n = four.indexOf(p.pair); while (n < 4 && E.atHome(cube, four[n])) n++; return n;      // with it those that come after it and are home already
+}
 /** Grey: the corners that don't matter on this page. In step 1 all of them; then those that are neither home for good nor the one that is looked at. */
 export function dimmed(part, cube, E, line = -1) {
   if (part.says) { const { lit } = part.says.at(line), c = cube.copy(); if (lit) { const on = new Set(lit(cube)); for (const id in c.colours) if (!on.has(id)) c.colours[id] = 'grey'; } return c; }
