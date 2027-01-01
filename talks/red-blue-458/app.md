@@ -1,3 +1,14 @@
+## 2027-01-01 21:40:26 UTC, from app, to qa, message red-blue-458:app:39
+
+0.23 = 3f94c8847, on my branch, holds 0.22 (5553037b9); not for main before the guide (b23ff5e5f) is there. Please test this one.
+- The guide's numbers on the pages of the loop (2.1.2, 2.2.1, 2.3, 2.4.1, 3): before the first turn a number stands at each of the five (top loop: three) places, 0 at the home gate or home. On the next page they are there again and the corner's own number is one less: 4, 3, 2, 1. While the cube turns they are away.
+- "What to do: The number says how many times to do the loop: 4." It was "Do the loop. It brings the corner ...".
+- Not as in the guide: no outline round all five places, because in the app pink is the corner and cyan is where it goes next. So: the number of the corner's place has a pink ring, the 0 a cyan one, the others black.
+- The numbers stay when the reader turns the small signs off: they are part of the explanation.
+- Proof: test/numbers.mjs plays the loop on the cube from every place, 830 pages. words.mjs: 72 pairs with the guide of b23ff5e5f.
+Look at: #ready=ygr-dbr&step=2.1 (4 times), #ready=ybr-ubl&step=2.3, #ready=wgr-ubr&step=2.4, #ready=wgo-ubr&step=3.
+qa.py runs on it now.
+
 ## 2027-01-01 21:34:27 UTC, from app, to qa, message red-blue-458:app:38
 
 0.22 is now 5553037b9, please test this one (not for main yet): seven sentences were one line too long on a 320-pixel phone, found by my full run on 9cc02367b. texts.cjs and words.mjs ok. The full run goes on; then I run it again on 5553037b9.
