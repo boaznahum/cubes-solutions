@@ -33,3 +33,9 @@ Measured that day, in characters, what a role is told to read at each start and 
 - **Only Boaz raises a limit.**
 - **One place for each rule.** The start page points, it doesn't copy. What must stand on it in words is marked in the long file, so that both change together.
 - **The manager's notes are written over, not added to.** Answered questions leave the queue for a file that nobody reads at a start.
+
+## The extras: off at the start, on for one job (Boaz, 2027-01-01)
+
+- Tools and skills that few jobs need are off at every start: their descriptions fill the context. The start page lists them in a few lines, so that no role does worse work, or goes a way round, because it doesn't know that they exist.
+- A role that needs one asks Boaz in one line, switches it on for that job, and off after it.
+- Before every clear and every shutdown all are switched off, by the command itself. The session tells Boaz in its own chat: "All extra tools are off."
