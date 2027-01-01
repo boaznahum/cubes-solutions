@@ -78,7 +78,7 @@ From top to bottom:
 1. Crumb line, with the "Cheat sheet" and "B&W cheat" buttons.
 2. Title, and right under it the credit: every video, web page, book or person the guide is built on, by name (never "the PDF"), with a link. A Sources section at the end can add detail but doesn't replace it.
 3. A few lines: what this puzzle is, and under them the line that asks for comments ("The public address", section 1). A photo with its background removed.
-4. The contents box, with every section and sub-section.
+4. The contents box, with every section and sub-section. (The Bicube's has only the sections, steps and sub-steps, `data-short`: Boaz agreed to it on 1 January 2027. For another guide ask him.)
 5. The cheat sheet section.
 6. The notation, then the story, then the steps.
 7. Sources. One plain line for a real assumption ("This page assumes ...").
