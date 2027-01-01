@@ -15,5 +15,5 @@ export const { PACE, timeFor } = pace({
   autoTurn: 1000,         // and so much more for each of its turns
   autoLongest: 6000,      // but never more than this
   autoLook: 3000,         // how long "Your cube must look like this now." stays
-  spoken: { slow: .75, normal: 1, fast: 1.25 },      // the voice, so many times as fast: it changes less than the turns and pauses (reader), or it isn't clear any more
+  spoken: { slow: .75, normal: 1, quick: 1.12, fast: 1.25 },      // the voice, so many times as fast: it changes less than the turns and pauses (reader), or it isn't clear any more
 });

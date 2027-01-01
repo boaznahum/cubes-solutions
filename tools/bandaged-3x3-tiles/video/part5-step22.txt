@@ -1,0 +1,41 @@
+# Part 5, step 2.2: the white-blue-red corner. Words: the page's. Commands: README.md.
+voice Umbriel
+card Step 2.2|The corner|white-blue-red
+show solve_step2.1
+colour step2.1
+text Step 2.2: the white-blue-red corner.
+wait 0.5
+card off
+title Step 2.2: the white-blue-red corner
+text The yellow-green-red corner is home already.
+during shadows left back bottom
+text The goal: the white-blue-red corner is home.|The white, the blue and the red centre meet bottom front right.
+goal 2.2 5 step2.2
+text Look for it on your cube. It is always in the loop,|but its home is not. So again there is one stop on the way: bottom front left.
+outline white-blue-red
+wait 0.5
+
+text Now: it is top back left.|The goal: bottom front left.
+lies white-blue-red: top back left
+wait 0.3
+text Do the loop, until it is there. Here once is enough.
+follow white-blue-red: F R U F R' F2 U'
+speed 1
+do F R U F R' F2 U'
+lies white-blue-red: bottom front left
+outline white-blue-red
+wait 0.5
+text Now: it is bottom front left.|The goal: home, bottom front right.
+way white-blue-red: U F R U F' U2 R'
+wait 0.5
+text Easy to remember: it is the loop, only each letter is the next one.|F becomes U, U becomes R, and R becomes F.
+wait 0.5
+text Like this.
+follow white-blue-red: U F R U F' U2 R'
+speed 1.3
+do U F R U F' U2 R'
+merge
+same solve_step2.2
+text It is home. Step 2.2 is finished.
+outline white-blue-red
+wait 1.5

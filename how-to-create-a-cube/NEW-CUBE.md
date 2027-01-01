@@ -20,7 +20,7 @@ Boaz, 2027-01-01: "I want the skill start a new session. "Cube creator X" where 
 1. **Look first:** `list_sessions` and `bash tools/role.sh list SLUG`. Is there a creator already? Ring it, never open a second one. Boaz must have activated **this** cube; "all cubes" is not enough.
 2. **The model that Boaz names.** He named none: ask him, with buttons, Opus or higher, before you open anything. Never a smaller one.
 3. `bash tools/talk.sh start manager creator < message.md` prints the ID. `bash tools/role.sh new SLUG-creator "Cube creator NAME" ID:creator`. **A cube that we have:** the role id is `SLUG-planner`, here and below, with the same title (the QA of a cube with a `creator` runs on Opus, that of one with a `planner` stays on Sonnet), and `SLUG` is the name in its roles ("3x3").
-4. `create_session` with this repository, the title "Cube creator NAME", that `model`, `effort: "medium"` and this prompt:
+4. `create_session` with this repository, the title "Cube creator NAME", that `model`, `effort: "medium"` and this prompt (a cube that we have: SLUG-planner in place of SLUG-creator, each time; "discuss": its second line is in [`DISCUSS-A-CUBE.md`](DISCUSS-A-CUBE.md)):
 
 ```
 You are the role SLUG-creator, "Cube creator NAME", in Boaz's repository cubes-solutions. You plan the work for the cube NAME; its QA does it with its team, until all is on the site. You build nothing yourself.
