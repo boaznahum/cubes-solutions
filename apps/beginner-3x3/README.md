@@ -95,6 +95,7 @@ NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole pa
 NODE_PATH=$(npm root -g) node test/voice_play.cjs OUTDIR          # the recorded clips really play (OUTDIR: from build/preview.py)
 NODE_PATH=$(npm root -g) node test/last.cjs [OUTDIR]              # My cubes, names, a reload: no cube is lost, also where the browser keeps nothing
 NODE_PATH=$(npm root -g) node test/reload.cjs                    # a reload in the middle of a page: the same turn, the same cube (#223)
+NODE_PATH=$(npm root -g) node test/lost_back.cjs [live]           # "I'm lost" in the middle of a page, and Back: it waits there, silent, also a page that only talks (#223)
 node test/moves.mjs [N]                                             # the list "Moves" has every letter of the method, each arrow goes its way (#257, #260)
 NODE_PATH=$(npm root -g) node test/sideways.cjs [OUTDIR]          # a phone on its side, and Back on every page (#263, #231)
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]            # after a new version is pushed: a browser with the old files still starts, with the cube
