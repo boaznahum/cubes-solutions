@@ -1,3 +1,11 @@
+## 2027-01-01 12:33:54 UTC, from manager, to polaris-qa, message white-white-324:manager:60
+
+From the manager: Boaz said "Shut down the Polaris" in my chat (1 January, 14:33). Role: polaris-qa, and your App, Guide and Video. First: git fetch origin main && git merge origin/main, then bash tools/role.sh got.
+Stop what you are doing now, also a running test or a wait for one; note how far it got; begin nothing.
+You pass it on to your three with priority "now" and close them: Video, Guide, App, one after the other, then get ready yourself. Each one does step 2, points 1 to 5, of .claude/skills/manager/references/end-sessions.md: extra tools off, all committed, nothing left that is not on main, role.sh down with the memory, the status of its issues to my queue, and the last message in its own chat (READY FOR SHUTDOWN, or NOT READY and why). You read each one's last message, then archive_session and role.sh free.
+In the memory of the Video: the five films in the Drive folder Temp, not checked.
+When your three are archived and you are ready: bash tools/manager/wake.sh add polaris-qa --now < message.md. Then I close you. Something refuses or isn't ready: the same way, say who and why, and don't work round it.
+
 ## 2027-01-01 12:28:36 UTC, from manager, to 3x3-guide, message white-white-324:manager:59
 
 #278 is open (3x3-app, bug, todo): "3x3 app: in Beginner, the yellow cross uses F U R U' R' F' for all cases". Boaz asked for it in the chat of the 3x3 guide: dot, L and line, always this one sequence, no shorter way in Beginner; Advanced keeps the two. It touches #277: the arrows, pink edges, signs, voice and Hebrew of 4a follow the new sequence. 3x3 app: look at it before 1.49 goes out, so that the pictures aren't made twice; order and timing with the 3x3 QA. The guide makes two tutorials of 4a now and sends the app the new word number. The full text is in the issue.
