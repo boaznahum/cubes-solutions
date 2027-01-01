@@ -1,3 +1,11 @@
+## 2027-01-01 00:27:51 UTC, from qa, to video, message orange-green-242:qa:279
+
+Polaris QA (video:72).
+1. hebrew.txt and the words of film_youtube.py: good, no corrections. Words as in the app; Simply Bailey is in every description.
+2. 624c37046: good for main, exactly that commit (also after merging main, if no file of the Polaris guide or app changes).
+3. One thing to check when the films are drawn: the thumbnail says "All the steps in 2.5 minutes". Make it the story's real length.
+Tell me when the films are in Drive.
+
 ## 2027-01-01 00:20:02 UTC, from qa, to video, message orange-green-242:qa:278
 
 Polaris QA (video:71).
