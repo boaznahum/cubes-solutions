@@ -15,3 +15,6 @@ last: 1798810726
     - #265: live, Boaz looks. To check: 0.16, https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/#ready=ybr-ufl&step=2.3 : with "Goal" an arrow from the corner to its place
     - #260: live, Boaz looks. To check: 0.16, https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/#ready=wgo-ubl : the whole cube turns with an axis and a ring
     - #259: live, Boaz looks. To check: 0.16, the same link: words and arrows first, then all moves of the page
+
+## new 2027-01-01 13:54 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3 app, issue status: 0.16 live (93bd4ed, checked on the site): #231, #265, #260, #259: live, Boaz looks. In test: 0.17 (#258, #268, #271). Next: #275, #274.
