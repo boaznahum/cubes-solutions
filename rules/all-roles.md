@@ -52,12 +52,11 @@
 
 - The hook says that your context is full, or a talk message "Clear request for ROLE" comes (the manager also gets it in its background queue): finish or note the step you are in, commit, `bash tools/role.sh clear-ready < memory.md`, and **go on working**: the next task, the messages, Boaz. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
 - **From then on, after each task:** commit, then `bash tools/role.sh save < memory.md`. Boaz may type `/clear` at any time, and what isn't saved is lost.
-- **The ❗ beside the time of an answer** (Boaz, 2026-12-31) is how Boaz sees it: the context passed 60%. `tools/show-time.py` adds it by itself; don't write it yourself. It goes with the `/clear`.
-- `clear-ready` saves and tells the manager. The manager puts its line under "Clear requests" in `QUESTIONS.md`; Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. The line goes out when the queue says "CLEARED".
-- **When to clear** (Boaz, 2026-12-30; it replaces the 120 minutes): by the context, of 400,000 tokens. Each session is told by its own hook before a message (`role.sh step`, since 2026-12-31; before, the SessionsWatcher asked, on a timer), not `hw` (its ❗ only):
-  - at 60% (240,000): save at your next natural break, the task done and all committed, and go on;
-  - at 75% (300,000): save now, also in the middle of a task, note where you are, and go on.
-  Compaction, by itself at about 367,000, is only the safety net. Boaz may ask it for any session.
+- **The ❗ beside the time of an answer** (Boaz, 2026-12-31) is how Boaz sees it: the context passed 350,000 tokens. `tools/show-time.py` adds it by itself; don't write it yourself. It goes with the `/clear`.
+- `clear-ready` saves; the first time it tells the manager, who tells Boaz once. The list of open requests makes itself: `bash tools/role.sh clears`. Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. With that you are out of the list.
+- **When to clear** (Boaz, 2027-01-01, Q-046a: "350"; it replaces 240,000 and 300,000): by the context, at 350,000 of 400,000 tokens. Each session is told by its own hook before a message (`role.sh step`, since 2026-12-31; before, the SessionsWatcher asked, on a timer), not `hw` (its ❗ only):
+  - save now, also in the middle of a task, note where you are, and go on.
+  Compaction, by itself at about 367,000, is the safety net, and close: get ready at once. Boaz may ask it for any session.
 - **The page "Cube sessions" is made by the SessionsWatcher,** not by the manager. The manager may edit `TODO`, `DO` and `VIDEOS` in `sessions_page.py` and push; it doesn't publish.
 
 **Model and effort** (replaces "the manager should be high")

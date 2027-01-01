@@ -46,6 +46,11 @@ wake manager done > /dev/null; has "it survives the end of the round" "one more"
 wake manager done > /dev/null; is "after the round nothing waits" "nothing waits" "$(wake manager take)"
 
 out=$(echo "a call is still needed" | wake manager add call); hasnt "the manager's own note rings nobody" "RING" "$out"
+idle() { (cd "$tmp/manager" && CLAUDE_CODE_REMOTE_SESSION_ID=cse_Mm bash "$here/../role.sh" step < /dev/null); }
+hasnt "something waits: the hook doesn't say empty" "queue is empty" "$(idle)"
+wake manager take > /dev/null; wake manager done > /dev/null; has "nothing waits: the hook saves the look" "queue is empty" "$(idle)"
+echo ready | wake app add 3x3-app --now > /dev/null; hasnt "urgent waits: the hook doesn't say empty" "queue is empty" "$(idle)"
+wake manager take > /dev/null; wake manager done > /dev/null
 out=$(wake manager wait); is "there is no waiting any more" 2 $?; has "it says why" "no timer" "$out"
 echo "x" | wake app add 3x3-app --baoz > /dev/null 2>&1; is "a misspelled option is refused, not sent as ordinary" 2 $?
 

@@ -5,7 +5,7 @@
 
 Boaz, 2026-12-28: what blocks others is told apart from what only waits for him.
 """
-import pathlib, re
+import pathlib, re, subprocess
 
 s = pathlib.Path(__file__).with_name("QUESTIONS.md").read_text()
 
@@ -18,7 +18,7 @@ def section(title):
 one = lambda head: len(re.findall(r"^\*\*\[", section(head), re.M))
 kind = lambda k: len(re.findall(rf"^(?:\d+[a-z]?|Q-[0-9a-f]{{4}})\. \*{k}\.\*", s, re.M))
 counts = [(one("Blocks others"), "blocks others", "block others"), (one("Pending"), "pending", "pending"),
-          (len(re.findall(r"^- ", section("Clear requests"), re.M)), "clear request", "clear requests"),
+          (len(re.findall(r"^- ", subprocess.run(["bash", str(pathlib.Path(__file__).parent.parent / "role.sh"), "clears"], capture_output=True, text=True).stdout, re.M)), "clear request", "clear requests"),
           (kind("Answer"), "answer", "answers"), (kind("Notification"), "notification", "notifications"),
           (kind("Question"), "question", "questions"), (kind("Task"), "task", "tasks"),
           (len(re.findall(r"^- ", section("Long-term tasks"), re.M)), "long-term", "long-term")]

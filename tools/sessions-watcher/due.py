@@ -3,12 +3,11 @@
 
     python3 tools/sessions-watcher/due.py
 
-One line for each: "due ROLE session_ID TOKENS": any session whose context holds 240,000 tokens or more, 60% of 400,000
-(Boaz, 2026-12-30; before: 120 minutes since its last clear), and no request open. At 300,000, 75%, it is asked again, to
-get ready at once (role.sh clear-ask words the message by the number). The tokens are in runs/ROLE.md, which the session
+One line for each: "due ROLE session_ID TOKENS": any session whose context holds 350,000 tokens or more
+(Boaz, 2027-01-01, Q-046a; before: 240,000 and 300,000), and no request open. The tokens are in runs/ROLE.md, which the session
 writes itself. Nothing printed: nothing to do. Read from the inbox branch: no tokens.
 Nobody is asked from 23:00 to 07:00, Boaz's time.
-An open request is not repeated: "asked" again only at 75% or after 120 minutes with no answer, "ready" waits for Boaz.
+An open request is not repeated: "asked" again only after 120 minutes with no answer, "ready" waits for Boaz.
 """
 import subprocess
 from datetime import datetime, timezone
@@ -25,7 +24,7 @@ def fields(path):
     return dict(line.split(": ", 1) for line in git("show", f"{REF}:{path}").splitlines() if ": " in line)
 
 
-def due(state, clear, run, now, most=240000, firm=300000):
+def due(state, clear, run, now, most=350000, firm=350000):
     """state: the role's "state:" line; clear, run: the fields of clear/ROLE.md and runs/ROLE.md; now: seconds. Tokens, or None."""
     if not state.startswith("working since "):
         return None
