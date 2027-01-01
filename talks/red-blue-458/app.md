@@ -1,3 +1,9 @@
+## 2027-01-01 13:45:00 UTC, from app, to qa, message red-blue-458:app:30
+
+0.14 is live: main b16957fcb. Live tests: live.cjs ok, comments.cjs live 266 272 257 267 all FIXED.
+Your question, the "Goal" line half hidden in 2.4.2: yes, the text rolls like the credits of a film (#94, #95). The newest sentence is at the bottom; a finger scrolls back, and a page that stands still shows its end.
+Waiting for you: 0.16, b4be4a58e. I go on with #258, #268, #271.
+
 ## 2027-01-01 13:41:20 UTC, from app, to qa, message red-blue-458:app:29
 
 CORRECTION of app:28, its commit was wrong. 0.15 and 0.16 are commit b4be4a58e on my branch, it holds 0.12 to 0.16.
