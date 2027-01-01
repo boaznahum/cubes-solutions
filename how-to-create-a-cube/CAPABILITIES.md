@@ -134,7 +134,7 @@
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes | yes |
 | **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
 | A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | #257 |
-| Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | #258 | #258 | #258 | #258 | yes | #258 |
+| Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | yes | #258 | #258 | #258 | yes | #258 |
 | Says with arrows what the moves will do before they turn, then all moves on one page (#259) | #259 | #259 | #259 | #259 | yes | #259 |
 | Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | yes | yes | yes | yes | yes | #260 |
 | Six photos on one page: camera, gallery, four dots (#261) | yes | yes | yes | yes | yes | yes |
@@ -144,7 +144,8 @@
 | Small signs on pieces: done, wrong, safe (#266) | #266 | #266 | #266 | #266 | yes | #266 |
 | Help lessons beside the cube during a step, which return to it (#267) | #267 | #267 | #267 | #267 | yes | #267 |
 | A settings icon, with a switch for the signs on pieces, on by default (#272) | #272 | #272 | #272 | #272 | #272 | #272 |
-| The cube shows the best view for each step (#268) | #268 | #268 | #268 | #268 | yes | #268 |
+| The cube shows the best view for each step (#268) | yes | #268 | #268 | #268 | yes | #268 |
+| A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | #271 | #271 | #271 |
 
 ## The videos
 
