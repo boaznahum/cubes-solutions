@@ -79,6 +79,7 @@ const big = t => t[0].toUpperCase() + t.slice(1);
 export const stepName = (stage, lang) => SAY[lang].title[stage];
 /** {title, lines, then} of a part of the solution. lines: [[its label or '', the sentence], ...]; then: the lines when all its turns are made: what is so now, and the goal */
 export function page(part, lang) {
+  if (part.says) { const i = +(lang === 'he'), lines = part.says.map(s => ['', s.t[i]]); return { title: part.title[i], lines, then: part.after ? [['', part.after[i]]] : lines }; }      // a page of a lesson (lesson.js)
   const { title, lines, after } = told(part, lang);
   return { title, lines, then: after ? [[SAY[lang].now, after], lines[1]] : lines };
 }
@@ -95,15 +96,17 @@ function told(part, lang) {
   if (p.kind === 'home') return { title: p.stage === 'advanced' ? t.straight(w, p) : t.home(p.sub), lines: three(S.is(w, p), S.until(w, p), (p.to === p.home ? S.home : S.on)(w, p)), after };
   return { title: p.sub === '2.1.1' ? t[p.sub] : (p.name === 'top' ? t.circle : t.loop)(p.sub), lines: three(S.is(w, p), p.goal ? S.until(w, p) : S.twice(w, p), S[p.name](w, p)), after };
 }
-/** The outlines: pink what the page speaks of, cyan where it goes. cube: as it is now; made: how many turns of the page are made. After the first one only the pink ones are left: a place has its shape only between two sequences */
-export function marks(part, cube, E, made = 0) {
+/** The outlines: pink what the page speaks of, cyan where it goes. cube: as it is now; made: how many turns of the page are made. After the first one only the pink ones are left: a place has its shape only between two sequences. line: in a lesson each sentence has its own; -1: the last one */
+export function marks(part, cube, E, made = 0, line = -1) {
+  if (part.says) return part.says.at(line).marks(cube).filter(m => !made || m.colour === 'orange');
   const p = part, pink = ids => ({ ids, colour: 'orange' }), whole = made === p.moves.length;
   if (p.pair) return [...(!made && p.kind !== 'hold' && p.to !== p.from ? [{ ids: E.squaresAt(cube, p.to), colour: 'cyan' }] : []), pink(E.pairAt(cube, p.pair))];
   if (p.kind === 'hold' || ['picture', 'seek'].includes(p.kind) && !(p.kind === 'picture' && whole)) return [pink(singleOf(cube))];
   return p.side && p.kind !== 'picture' ? [pink(armOf(cube, p.side))] : [];
 }
 /** Grey: the corners that don't matter on this page. In step 1 all of them; then those that are neither home for good nor the one that is looked at. */
-export function dimmed(part, cube, E) {
+export function dimmed(part, cube, E, line = -1) {
+  if (part.says) { const { lit } = part.says.at(line), c = cube.copy(); if (lit) { const on = new Set(lit(cube)); for (const id in c.colours) if (!on.has(id)) c.colours[id] = 'grey'; } return c; }
   const p = part, ORDER = p.stage === 'advanced' ? ['yellow-green-red', 'yellow-blue-red', 'white-green-red', 'white-blue-red', 'yellow-green-orange'] : ['yellow-green-red', 'white-blue-red', 'yellow-blue-red', 'white-green-red'];
   if (p.stage === 'end' || p.stage === 'top' || p.kind === 'begin' && !p.pair) return cube;
   const upTo = p.pair ? ORDER.indexOf(p.pair) + 1 : p.stage === 'bottom' ? 4 : 0, lit = new Set(ORDER.slice(0, upTo)); if (p.stage === 'advanced' && upTo === 5) return cube;

@@ -66,6 +66,8 @@ main:has(:is(#check, #hand):not([hidden])) { padding-bottom: 0; } main:has(#chec
 .own p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .own p b { display: block; text-align: match-parent; } .own p ~ button { flex: none; padding-inline: .7rem; }
 .naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }
 .top { display: flex; align-items: center; gap: .8rem; } .top button { flex: none; min-height: 44px; padding: .35rem .9rem; }      /* Back beside the heading: a long list never hides it (#204) */
+.part { display: flex; align-items: center; gap: .8rem; box-sizing: border-box; min-height: 48px; margin: .9rem 0 .45rem; padding: .4rem 1rem; border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; } .part > * { pointer-events: none; } .chips { display: flex; flex-wrap: wrap; gap: .4rem; } .chips a { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 10px; color: var(--accent); text-decoration: none; font-size: .95rem; } .chips.turns a { min-width: 46px; padding: .2rem .4rem; font: 600 1.1rem ui-monospace, Menlo, monospace; } #tutorial h3 { margin: .9rem 0 .45rem; font-size: 1rem; }
+.lesson .how, .lesson #lostBtn { display: none; } .lesson #count { margin-inline-start: 0; margin-inline-end: auto; }      /* a lesson has no two ways, and no cube in the hand */
 #tutorial h2, #library h2, #bank h2, #mix h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p { margin: .3rem 0; }
 /* guiding: everything on one screen, the cube takes the room that is left; the text, the title and the moves keep their height, also empty: the cube never moves (#32) */
 .guiding .crumb { margin: 0; } .crumb a, #tools { white-space: nowrap; } #tools .link { padding: .3rem .35rem; } @media (max-width: 374px) { .guiding .crumb .link { font-size: .85rem; padding: .3rem .25rem; } } @media (max-width: 350px) { .guiding .crumb .link { font-size: .8rem; padding-inline: .2rem; } [dir=rtl] .guiding .crumb .link { font-size: .74rem; padding-inline: .15rem; } }
@@ -124,10 +126,19 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <p id="safe">Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read <a href="https://github.com/boaznahum/cubes-solutions/tree/main/apps/bandaged-3x3-tiles">its code</a>.</p>
   </section>
 
-  <!-- its content comes with the guide (#230) -->
+  <!-- the lessons: src/lesson.js; the buttons under a step: ready cubes (cubes.json) -->
   <section id="tutorial" hidden>
     <div class="top"><button id="tutorialBack">Back</button><h2>Tutorial</h2></div>
-    <p id="tutorialSoon">The lessons come here.</p>
+    <a class="part" href="#learn=puzzle"><b>Introduction</b><span>The puzzle and how it turns</span></a>
+    <div class="chips turns" id="oneTurn" dir="ltr"><a href="#learn=moves&amp;step=U">U</a><a href="#learn=moves&amp;step=Up">U'</a><a href="#learn=moves&amp;step=U2">U2</a><a href="#learn=moves&amp;step=F">F</a><a href="#learn=moves&amp;step=Fp">F'</a><a href="#learn=moves&amp;step=F2">F2</a><a href="#learn=moves&amp;step=R">R</a><a href="#learn=moves&amp;step=Rp">R'</a><a href="#learn=moves&amp;step=R2">R2</a><a href="#learn=moves&amp;step=B">B</a><a href="#learn=moves&amp;step=Bp">B'</a><a href="#learn=moves&amp;step=B2">B2</a><a href="#learn=moves&amp;step=L">L</a><a href="#learn=moves&amp;step=Lp">L'</a></div>
+    <a class="part" href="#learn=shape"><b>Step 1</b><span>The shape</span></a>
+    <div class="chips"><a href="#ready=free&amp;step=1">A face doesn't turn</a><a href="#ready=blue&amp;step=1.2">Blue can't be freed</a><a href="#ready=orange&amp;step=1.3">Orange and green don't turn</a><a href="#ready=last&amp;step=1.4">The last moves</a></div>
+    <a class="part" href="#learn=loop"><b>Step 2</b><span>The loop</span></a>
+    <div class="chips"><a href="#ready=ygr-ubl&amp;step=2.1">The first corner</a><a href="#ready=ygr-dfr&amp;step=2.1">It isn't in the loop</a><a href="#ready=wbr-ufl&amp;step=2.2">The second corner</a><a href="#ready=ybr-ubl&amp;step=2.3">The third corner</a><a href="#ready=wgr-ubl&amp;step=2.4">The fourth corner</a></div>
+    <a class="part" href="#learn=circle"><b>Step 3</b><span>The top circle</span></a>
+    <div class="chips"><a href="#ready=wgo-ubl&amp;step=3">Once</a><a href="#ready=wgo-ubr&amp;step=3">Twice</a></div>
+    <h3>Advanced</h3>
+    <div class="chips"><a href="#ready=ygr-ubl&amp;step=2&amp;way=advanced">Every corner straight home</a></div>
   </section>
 
   <section id="library" hidden>
@@ -139,10 +150,9 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   </section>
 
   <section id="bank" hidden>
-    <h2>Choose a cube</h2>
+    <div class="top"><button id="bankBack">Back</button><h2>Choose a cube</h2></div>
     <p>One cube for each case, from the last step alone to a whole cube.</p>
     <div id="list" class="list"></div>
-    <div class="row"><button id="bankBack">Back</button></div>
   </section>
 
   <section id="mix" hidden>
