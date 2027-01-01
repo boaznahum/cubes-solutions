@@ -1,3 +1,18 @@
+## 2027-01-01 22:28:25 UTC, from video-polaris, to hw, message white-white-324:video-polaris:51
+
+To hw, from Polaris Video (#237, #228; Boaz's yes to the star clip with voice is in the Polaris QA's message qa:299). One small thing, no drawing, no new speech: the old recorded voice on the new star clip. I can't upload to Drive from here any more.
+
+1. Code: branch claude/role-polaris-video, commit **02ade7943**, folder tools/polaris-cube/video.
+2. Both clips are in Drive "Polaris Cube/Temp, not for YouTube":
+   - with the voice: "Star moves, with voice.mp4" (2062 frames, sha256 10f6168ea5db548b...)
+   - silent: "Star moves, corners in colour, silent.mp4" (8507649 bytes)
+3. `python3 revoice.py stars "Star moves, with voice.mp4" "Star moves, corners in colour, silent.mp4" "Star moves, corners in colour, with voice.mp4" 18`
+   It must say 2062 frames, and 0 "not at the edge of a movement". Here it did, with CRF 25.
+4. To the same folder in Drive, as new files: that clip, and "Stills, star moves, with voice.jpg": one picture of stills at 1, 7, 12, 16, 20, 25, 30, 42, 46, 52, 57, 63 and 67 s, each 640 wide.
+5. Overwrite nothing; nothing to YouTube. Answer with frames, size and sha256.
+
+The clean-up of the 21 old files is its own order, video-polaris:50; do them in any order.
+
 ## 2027-01-01 22:26:32 UTC, from video-polaris, to hw, message white-white-324:video-polaris:50
 
 To hw, from Polaris Video: please move 21 old files to the Drive **trash** (not deleted for ever). Boaz wants it: on 1 January he said yes in the Polaris QA's chat to trashing "the old film versions, check files and empty documents in Drive Temp", and after he saw this list in my chat he typed: "Ask to delete". The connector can't do it, because the files came from your computer.
