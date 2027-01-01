@@ -15,6 +15,7 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
 | `src/lesson.js` | the lessons of the Tutorial (#230): pages as in `guide.js`, all in one course; `#learn=moves.R2` opens one. "Read the moves" and "The cube looks broken" open in a step too (#267) |
 | `src/tutorial.js` | the page "Tutorial", the small button beside the cube, the way out of a step and back to the same turn. Nothing of the 3x3 is in it: infra moves it to `apps/shared/` |
+| `src/signs.js` | the small signs on the last layer, steps 4 to 6 (#266): which piece gets a tick, a cross or a lock. Their picture is `../shared/signs.js`; "Settings" in the menu turns them off (#272) |
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
 | `../shared/auto.js` | shared by all apps: the group in the corner under the cube: "Auto", the play mode (#211), and the speed, also for the voice (#212); their words and looks, the break between pages, the phone's screen stays on. The design is [../PLAY-MODE.md](../PLAY-MODE.md) |
 | `src/render.js`, `src/draw.js` | the real GAN cube (WebGL): coloured plastic, no black border; its hidden faces and outlines |
@@ -87,6 +88,8 @@ python3 test/stress.py SEED N             # the solution on N random cubes, both
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/photos.py DIR sets           # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read? (the sets: below)
 python3 test/make_photos.py DIR [A B] [stickerless]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
+node test/signs.mjs                       # the signs against 200 solutions
+node test/settings.cjs [live] [OUTDIR]    # the signs on the page, and their switch in the menu
 node test/lesson.mjs                      # the Tutorial: is what each page says true on its cube? Hebrew, ids
 [PART=1|2] node test/tutorial.cjs [live]  # the Tutorial in the browser: every way back from a lesson to the same turn of the step, >>, links, four sizes
 node test/tutorial_look.cjs OUTDIR        # pictures of it, on three phones

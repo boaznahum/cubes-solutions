@@ -36,7 +36,7 @@ export const SAY = {
   now: (piece, names) => `Now the ${list(names)} ${kind(piece)}, highlighted in pink.`,
   place: { cross: 'Its place, highlighted in cyan, is at the top, in front.', corners: 'Its place, highlighted in cyan, is at the top, in front, on the right.' },
   good: 'Good, it is in its place.',
-  moves: 'Now do the moves.',
+  moves: 'Now do the moves.', signs: 'Small signs: a tick is right, a cross is not right yet, a lock is finished.',
   same: 'You know these moves.',
   move: m => `${m}.`,
   // step 1
@@ -195,6 +195,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     if (over) return steps;
   }
   const ready = open || way !== 'advanced' ? 0 : grade(start, base);      // the steps that the first words have spoken of already
+  let signed = !!open;                                                // the signs on the last layer (signs.js) are explained once, where they first come
   for (const name of STEPS.slice(open ? STEPS.indexOf(open.stage) : ready)) {
     if (cube.solved()) break;
     stage = name; round++;
@@ -205,7 +206,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
       const under = 'cross corners'.includes(name) && see('U', 'U') === 'Y', over = hit.over ? whole(hit.moves) : [], c = cube.copy(); over.forEach(a => c.turn(a.move));
       const n = count(c, name), done = under || next(name, rules, (a, f) => c.see(a, f)).do === 'done', facing = over.length ? [SAY.facing('yellow', NAMES[c.see('F', 'F')])] : [];
       if (done) { step({ title, acts: [SAY.step[name], ...over, SAY.already[name]], intro: true, wait: false }); continue; }
-      step({ title, acts: [SAY.step[name], ...over, ...facing, ...why(SAY.goal[name]), ...(MATTERS[name] ? once(SAY.grey) : []), ...why(n && SAY.some(n, { cross: 'white edge', corners: 'white corner', middle: 'middle edge' }[name])), ...(name === 'twist' ? [SAY.noTurn(NAMES[see('F', 'F')]), SAY.broken] : [])], intro: true });
+      step({ title, acts: [SAY.step[name], ...over, ...facing, ...why(SAY.goal[name]), ...(MATTERS[name] ? once(SAY.grey) : []), ...why(n && SAY.some(n, { cross: 'white edge', corners: 'white corner', middle: 'middle edge' }[name])), ...(name === 'twist' ? [SAY.noTurn(NAMES[see('F', 'F')]), SAY.broken] : []), ...(signed || !['up', 'sides', 'places', 'twist'].includes(name) ? [] : [{ say: SAY.signs, signs: true }])], intro: true }); if (['up', 'sides', 'places', 'twist'].includes(name)) signed = true;
       hit = ask(null);
     }
     for (let n = 0; hit.do !== 'done'; n++) {

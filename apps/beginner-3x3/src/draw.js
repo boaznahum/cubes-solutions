@@ -1,5 +1,7 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating next to it, outlines that fade, flash and
 // turn with their piece. marks: [{at: 'UF', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
+import { badge } from '../../shared/signs.js';
+import { face } from './signs.js';
 import { PACE } from './pace.js';
 import { T } from './words.js';
 import { drawn } from './arrows.js';
@@ -32,6 +34,7 @@ export class Drawing extends Moving {
   room = 1;                                                           // a small picture: so much larger than the cube, for an arrow that stands out from it (the list of moves)
   /** The guiding (view.js, #258): the picture fills its room, and only these hidden faces are drawn. free(): the boxes of the buttons on it. null: all faces, in the shape of the picture. */
   faces = null; free = () => [];
+  signs = []; signed = true;                                          // the signs on the pieces (signs.js, #266), and whether the reader wants them (#272)
   /** Other faces from now on: the cube grows or shrinks to its new size, those faces go and these come, softly. True at the end.
    *  A phone must not draw the whole cube anew sixty times a second: it is drawn once, in its larger size, and these pictures are then only made smaller and paler (#258). */
   async look(faces, cube, marks, ms) {
@@ -107,6 +110,7 @@ export class Drawing extends Moving {
       if (!turning && M.length) layer(() => outlines(S, M, faces));
     }
     layer(() => solid(S, shown, M, turning));
+    if (!turning && this.signed) for (const { id, kind } of this.signs) badge(g, this.at(face(PLACE[id], id)), kind, this.s * .13);
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     if (!this.small) this.words(faces);
   }

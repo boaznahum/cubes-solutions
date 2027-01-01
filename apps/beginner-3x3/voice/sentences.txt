@@ -71,6 +71,7 @@ f1130c90a9.m4a	Now the red and green edge, highlighted in pink.	Now the red and 
 a428e8d48e.m4a	Its place, highlighted in cyan, is at the top, in front, on the right.	Its place, highlighted in cyan, is at the top, in front, on the right.
 2bf31fda1c.m4a	Good, it is in its place.	Good, it is in its place.
 89a2a60824.m4a	Now do the moves.	Now do the moves.
+f1b3000a27.m4a	Small signs: a tick is right, a cross is not right yet, a lock is finished.	Small signs: a tick is right, a cross is not right yet, a lock is finished.
 4791218c8d.m4a	You know these moves.	You know these moves.
 ac8eb7ffd6.m4a	F'.	F prime.
 fd0a559e71.m4a	F.	F.
