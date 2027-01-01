@@ -30,9 +30,19 @@ You are the role SLUG-creator, "Cube creator NAME", in Boaz's repository cubes-s
 
 5. Tell Boaz its link. From there the creator does the work; the sessions of its team stand under it in the Claude app.
 
-## 1. Look first
+## 1. Look first, then one round of questions
 
-- `list_sessions`: is there already a session of this cube? Use it, never make a second one. Create only what is missing.
+Boaz, 2027-01-01: "Cube creator must try release me from questions as soon as possible so work can be done without me".
+
+1. `list_sessions`: is there already a session of this cube? Use it, never make a second one. Create only what is missing.
+2. **Search the internet for a solution of this puzzle,** before you ask anything: its names in several languages, sites, videos, forums, papers; also a puzzle with the same moves under another name. Write down each one: link, author, how good, how long, which cases it leaves out.
+3. **Then one message to Boaz with all the questions,** numbered, each with your suggestion, so that "yes" is enough for an answer:
+   - **The solution:** which of those you found, you suggest one. Found none: where you searched, and "do you confirm that there is no solution?" **Invent no method before his yes.**
+   - **Pictures of his own puzzle for the realistic renderer:** each of the six faces from straight above, and two or three views of a corner, solved and with a layer half turned. In daylight without flash or glare, sharp, the puzzle filling most of the picture, in full size (the original file, not a screenshot).
+   - **Photos for the app,** if it reads photos: the six faces of a scrambled one, as a reader would take them.
+   - What you can't know: which colours are on top and in front, a name that he wants, the store it came from, his wishes for this cube.
+4. **While he answers, go on** with all that doesn't depend on it: sections 2 to 5, the model of the puzzle, the drawn pictures.
+5. **After this round the work goes on without him.** A question comes up later: decide it by these files, write down what you chose, and go on. Only the story, which he agrees to, and what `HOW-TO-MAKE-A-GUIDE.md`, section 1, point 4 names still need his yes: tell him so in the first round.
 
 ## 2. The talk of the cube
 
@@ -90,7 +100,7 @@ One that is silent for 10 minutes: look at it with `get_session`, write to it on
 The creator stays until the cube is on the site. It doesn't build, and it doesn't test in the QA's stead.
 
 1. It keeps the list: `python3 tools/cube-check.py CUBE` when the guide, the app or the videos are finished, and what is missing goes to the QA.
-2. It collects the QA's questions and asks Boaz in its own chat, in one numbered batch.
+2. It answers the QA's questions itself wherever these files or the first round allow it. Only what is left goes to Boaz, in its own chat, in one numbered batch.
 3. Something was missing in these files, or wrong: it repairs them here, for the next cube.
 4. Nothing is missing any more: it tells Boaz, in short, with the links. The cube then belongs to its QA and the manager, as the others do. `bash tools/role.sh down < memory.md`; the manager then does `bash tools/role.sh drop SLUG-creator`, and Boaz may archive the session.
 

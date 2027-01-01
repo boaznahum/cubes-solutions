@@ -5,10 +5,10 @@
 ## A new cube
 
 1. **The order:** the guide, its cheat sheets and realistic pictures, the app, the videos. App and videos begin when the guide is final and on `main`.
-2. **The story first.** Ask Boaz where the method comes from; every source is credited. Boaz agrees to the story before any step is written.
+2. **The story first.** The method comes from a source that we found or that Boaz named, and it is credited. Boaz agrees to the story before any step is written.
 3. **Begin with the whole list** of [`CAPABILITIES.md`](CAPABILITIES.md), not with the features of one older cube. What doesn't fit this cube: say why, in the list.
 4. **Learn from the cubes that we have:** use their code (`apps/shared/`, `tools/`), and read what went wrong there before you build the same.
-5. **Ask Boaz little, and together:** his own photos, names, and decisions of taste. All else is decided by these files.
+5. **Ask Boaz little, and together,** in the first round ([`NEW-CUBE.md`](NEW-CUBE.md), section 1). All else is decided by these files.
 6. **Nothing is published that the model hasn't checked,** and nothing without the QA's yes. Then publish, and Boaz reviews on the site.
 
 ## A sync
@@ -21,4 +21,6 @@
 
 Each with its date, and for what it is: new cube, sync, or both.
 
-None yet.
+1. **New cube: free Boaz from questions as soon as possible** (2027-01-01: "Cube creator must try release me from questions as soon as possible so work can be done without me"). All that only he can answer or give is asked in the first round, together. After it the work goes on without him.
+2. **New cube: ask in that round for quality pictures for the realistic renderer** (2027-01-01: "Among it ask for quality images for realistic renderer").
+3. **New cube: search the internet for a solution before you invent one** (2027-01-01: "It must search solution in the internet before inviting new one , it must confirm by me that there is no solution"). Nothing found: Boaz must confirm that there is no solution. Before that, no method of our own.
