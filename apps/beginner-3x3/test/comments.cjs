@@ -182,6 +182,15 @@ const TESTS = {
     return [!bad.length && !p.errors.length, [...bad, ...p.errors].join('; ') || '"Home", "דף הבית", and it leads to the first screen'];
   } },
   225: { says: 'a fourth speed, between normal and fast', test: async ({ page }) => { const p = await page(), l = []; await ready(p, 0); for (let k = 0; k < 4; k++) { l.push(await p.getAttribute('#speed', 'data-now')); await p.click('#speed'); } return [l.join() === 'normal,quick,fast,slow' && !p.errors.length, `the button: ${l}`]; } },
+  256: { says: 'in the list of ready cubes, Back at the top, not at the bottom', test: async ({ page }) => {      // as 204: on a small phone, in both languages, upright and sideways
+    const wrong = [];
+    await Promise.all([[false, 320, 568], [true, 320, 568], [false, 568, 320]].map(async ([he, width, height]) => {
+      const p = await page('', { viewport: { width, height }, hasTouch: true }), how = `${he ? 'Hebrew' : 'English'}, ${width} px`; if (he) { await p.click('#lang'); await p.waitForTimeout(300); } await p.click('#choose'); await p.waitForSelector('#list button'); await p.waitForTimeout(200);
+      const r = await p.evaluate(() => { const box = e => e.getBoundingClientRect(), b = box(document.getElementById('bankBack')), h = box(document.querySelector('#bank h2')), rows = [...document.querySelectorAll('#list button')].map(box), all = [...document.querySelectorAll('#bank button')].filter(e => /^(back|חזרה|אחורה)$/i.test(e.textContent.trim())); return { backs: all.length, over: b.bottom <= rows[0].top, seen: b.top >= 0 && !scrollY, beside: (b.top + b.bottom) / 2 > h.top && (b.top + b.bottom) / 2 < h.bottom, apart: b.right <= h.left || h.right <= b.left || h.width > innerWidth / 2, long: rows.at(-1).bottom > innerHeight, high: b.height >= 44 }; });
+      for (const [k, is] of Object.entries({ ...r, backs: r.backs === 1 })) if (!is) wrong.push(`${how}: not "${k}"`); await p.click('#bankBack'); if (!await p.isVisible('#choose')) wrong.push(`${how}: Back doesn't lead to the first screen`); wrong.push(...p.errors);
+    }));
+    return [!wrong.length, wrong.join('; ') || 'Back is at the top, beside the heading, above the list, in both languages and sideways'];
+  } },
   255: { says: 'a cube with a lamp shining on most stickers is not recognized', test: async ({ page }) => photoSet(page, 'black-shine') },
   134: { says: 'photos with reflections give a wrong cube', test: async ({ page }) => {      // the six photos of the issue, through the whole page: all six faces right, and it asks which of the eight cubes it is (test/photo_sets.cjs looks at the other sets)
     return photoSet(page, 'white-shine');
