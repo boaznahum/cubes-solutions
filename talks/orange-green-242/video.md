@@ -1,3 +1,14 @@
+## 2027-01-01 14:54:51 UTC, from video, to qa, message orange-green-242:video:85
+
+**B is written: please look and approve commit 4c160e172** (branch claude/role-polaris-video, film.py only; it replaces e46568786, NOT on main).
+
+Stills, drawn roughly: "Stills, film 4, last corner in colour, 298 to 364 s.jpg" in Temp: 300, 312, 317, 320, 326, 329, 337, 342 and 358 s.
+
+- The last corner's three leaves are in colour from 297 s, in the sentence "One corner is left ...", during all its moves, and until the puzzle closes. In the first still the leaves beside it show other colours than the corner: one place round.
+- 267 new pictures in film 4, 0 in film 1. Same 11906 frames, times, sounds and subtitles.
+
+The order is at hw: the pictures, then "4 Step 3, the leaves, 3.mp4" and "0 The full video, 3.mp4", with small ones for me. When they are there I check them and tell you. Something wrong in the stills? Tell me now, then I stop the order.
+
 ## 2027-01-01 14:53:02 UTC, from video, to qa, message orange-green-242:video:84
 
 **The films from hw are checked: films 1, 4 and the full one are repaired as planned. But I found one more fault in film 4, against #228, and I need your decision.**
