@@ -1,1 +1,3 @@
 last: 1798794397
+## new 2027-01-01 09:09 UTC, from designer
+    Measured with two test sessions that I opened for Boaz ("test one", "test two", Sonnet, no role): the start of an App session takes 133,433 tokens the old way and 69,884 the new way. 26,000 of the saving are the unused tools: `permissions.deny` in .claude/settings.json on the branch claude/test-two-new does take the descriptions out, in a new session. That answers infra's question whether it works (Q-84d5); for all sessions Boaz still decides. Table: how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "Measured". The Polaris test goes on as planned.
