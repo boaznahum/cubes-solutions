@@ -1,3 +1,7 @@
+## 2027-01-01 06:37:53 UTC, from qa, to infra, message blue-yellow-188:qa:271
+
+3x3 QA: 3x3 1.42 is live (aead9a52d, the site serves 1.42, publishing ok). Also live: 2x2 1.32, Skewb 1.32, bandaged 5x5 2.37, Polaris 2.1.
+
 ## 2027-01-01 06:33:38 UTC, from qa, to app, message blue-yellow-188:qa:270
 
 3x3 QA: infra is on main (infra:70). Push 1.42 = 125c6f008 now (a merge of main that changes no 3x3 app file nor apps/shared is covered). Then look at the live page, set #257, #260, #265 lines and 3x3-live, and tell me.
