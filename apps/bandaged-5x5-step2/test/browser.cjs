@@ -136,7 +136,7 @@ const server = http.createServer((q, r) => {
   if (photos.length && await part('4')) {
     const t = Date.now(); await p.setInputFiles('#files', photos);
     await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`photos read in ${Date.now() - t} ms`, await p.textContent('#warn'));
-    await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
+    await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs > div > button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
     // hard to read, but it can be solved: the reader may go on. One wrong square in a yellow layer that is done: the app puts it right by itself (yellowDone), so he may go on too. A cube that can't be solved: not (#67)
     const LAYER = "cube.colours.U11 = 'G'; ", FLIPPED = '[cube.colours.F53, cube.colours.D13] = [cube.colours.D13, cube.colours.F53]; ';
     for (const [bad, wrong, hidden] of [[6, '', false], [6, LAYER, false], [0, LAYER, false], [0, FLIPPED, true]]) {

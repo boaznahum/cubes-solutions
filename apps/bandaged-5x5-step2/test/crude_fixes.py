@@ -43,7 +43,7 @@ ROUGH = {
     "37, always the step before": [("src/app.js", "(again || (at === start && !turned))", "true")],
     "37, at the wrong end": [("app.css", "#bar button { padding-inline: .3rem; }", "#bar button { padding-inline: .3rem; } #bar #first { order: 9; }")],
     "41, another look": [("index.html", '<button id="choose" ', '<button id="choose" style="background: #26c" ')],
-    "41, the row goes down when photos come": [("app.css", "#ways { display: flex; gap: .4rem; }", "#ways { display: flex; gap: .4rem; } #photos:has(#thumbs button) #ways { margin-top: 300px; }")],
+    "41, the row goes down when photos come": [("app.css", "#ways { display: flex; gap: .4rem; }", "#ways { display: flex; gap: .4rem; } #photos:has(#thumbs > div) #ways { margin-top: 300px; }")],
     "44, without a question": [("src/app.js", "() => deleting(box, c.k, name)", "() => { mine.remove(c.k); library(); }")],
     "44, only out of the picture": [("src/app.js", "yes.onclick = () => { mine.remove(k); library(); };", "yes.onclick = () => { box.remove(); $('mineNone').hidden = !!$('mineList').children.length; };")],
     "47, an old number": [("index.html", 'href="app.css?v=', 'href="app.css?v=00')],

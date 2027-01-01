@@ -43,12 +43,12 @@ const TESTS = {
     const p = await page(); if (!await p.locator('#files').count()) return [false, 'no photos yet'];
     const dir = require('path').join(__dirname, '../../../tools/skewb/photos/solved-'), W = 620, H = 827;      // the corners in a photo of this size; two of the faces are cut by its edge
     const Q = [['white-front-green-top', [110, 245], [584, 208], [579, 617], [132, 662]], ['red-front-green-top', [173, 165], [619, 135], [619, 568], [185, 598]], ['blue-front-yellow-top', [68, 132], [611, 134], [602, 612], [92, 614]], ['yellow-front-green-top', [213, 200], [619, 185], [619, 622], [223, 632]], ['green-front-white-top', [8, 133], [553, 130], [552, 608], [50, 610]], ['orange-front-green-top', [68, 263], [512, 225], [516, 617], [97, 654]]];
-    const rest = () => p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 90000 });
-    await p.setInputFiles('#files', Q.map(q => `${dir}${q[0]}.jpg`)); await rest(); await p.waitForTimeout(600); const alone = 6 - await p.locator('#thumbs button.bad').count(); let taps = 0;
+    const rest = () => p.waitForFunction(() => document.querySelectorAll('#thumbs > div').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 90000 });
+    await p.setInputFiles('#files', Q.map(q => `${dir}${q[0]}.jpg`)); await rest(); await p.waitForTimeout(600); const alone = 6 - await p.locator('#thumbs .bad > button').count(); let taps = 0;
     if (alone < 6) {
-      await p.locator('#thumbs button.bad').first().click();
+      await p.locator('#thumbs .bad > button').first().click();
       for (; taps < 6 && await p.isVisible('#corners'); taps++) {
-        const i = await p.evaluate(() => [...document.querySelectorAll('#thumbs button')].findIndex(b => b.classList.contains('bad'))), b = await p.locator('#big').boundingBox();
+        const i = await p.evaluate(() => [...document.querySelectorAll('#thumbs > div')].findIndex(b => b.classList.contains('bad'))), b = await p.locator('#big').boundingBox();
         for (const [x, y] of Q[i].slice(1)) { const at = [b.x + x * b.width / W, b.y + y * b.height / H]; await p.mouse.move(...at); await p.mouse.down(); await p.mouse.move(at[0] + 1, at[1], { steps: 2 }); await p.mouse.up(); }
         await p.click('#cornersOk'); await p.waitForTimeout(200);
       }
