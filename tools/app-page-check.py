@@ -71,13 +71,14 @@ for r in rows:
             bad.append(f'{label}, "{r[0][:60]}": "{cell}" is not yes, todo, no: why, or an issue')
 
 if "--offline" not in sys.argv:
+    called = {label.lower(): label for label in apps}      # "Polaris app: ..." is the topic "polaris app" too
     named, done, topic, look = {int(n) for n in re.findall(r"#(\d+)", text)}, {}, {}, []
     lines = {}      # (issue for all apps, app): is it live there?
     for a, b in re.findall(r"#(\d+) to #(\d+)", text):
         named |= set(range(int(a), int(b) + 1))
     for i in issues():
         labels, n = [x["name"] for x in i["labels"]], i["number"]
-        topic[n], done[n] = i["title"].split(":")[0], i["state"] == "closed" or "live-check" in labels and "all-apps" not in labels
+        topic[n], done[n] = called.get(i["title"].split(":")[0].lower(), i["title"].split(":")[0]), i["state"] == "closed" or "live-check" in labels and "all-apps" not in labels
         if "all-apps" in labels:
             if "live-check" in labels and i["state"] == "open":
                 bad.append(f'#{n}: an "All apps" issue has "<cube>-live", never "live-check"')
