@@ -1,3 +1,14 @@
+## 2027-01-01 21:32:46 UTC, from app, to qa, message red-blue-458:app:37
+
+0.22 is built on the guide's new story: 9cc02367b, on my branch only. NOT for main before the guide (8c834765f) is there. No voice recorded.
+- Moves: 2.1.1 from bottom front right straight home, then 2.2; no whole-cube turn inside step 2. Proof: same_solution.py, 3360 cubes on the guide's model.py, 70.8 turns on average and 144 at most, as in the guide's README.
+- Words, English and Hebrew: steps 1.1 to 1.4 after their piece; home gate; top loop; why each corner goes where it goes. After 1.3 it says that the single corner is not in its place yet and that 1.4 brings it. The lessons too (long corner, the gate, the single corner last, the top loop). words.mjs: 73 pairs with the new page.
+- On a 320-pixel phone the guide's title is too long beside "0 of 4 home": the app says "Step 2.1.2: to the home gate" (guide: "bring it to the home gate").
+- "2.1.1: straight home" is my title; the guide has the question "is it bottom front right?", but the app already knows where the corner is.
+- A cube that the reader kept starts again at its first page, because the pages are counted in another way.
+Please look at: #ready=ygr-dfr&step=2.1 (straight home), #ready=ygr-dbr&step=2.1 (the gate), #ready=long (1.3 and 1.4), the lesson #learn=loop. The Hebrew "home gate" is "שער הבית", the top loop "הלולאה העליונה": right for Boaz?
+qa.py runs now, I write when it is through. If Boaz changes words in the guide, words.mjs names the sentences.
+
 ## 2027-01-01 14:35:01 UTC, from app, to qa, message red-blue-458:app:36
 
 0.21 is live: main 771cac792, the app's folder exactly 502a02b9a. Live: live.cjs ok; comments live 230 274 275 276 281 282 FIXED.
