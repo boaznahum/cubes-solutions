@@ -98,7 +98,6 @@ clear_mark() {   # ID STATE (asked, ready, cleared), to clear/ID.md: due.py read
 }
 cleared() {      # Boaz has typed /clear here: note when; with that it is out of his list (clears)
   clear_mark "$1" cleared
-  [ "$was" != ready ] || echo "CLEARED: $1. Take its line out of \"Clear requests\" in QUESTIONS.md." | bash "$here/manager/wake.sh" add "$1" > /dev/null
 }
 keep() {    # the work to the branch of the role, and the memory
   text=$(cat); [ -n "$text" ] || { echo "no memory: what is in work, what waits for whom, how to test, what didn't work, what Boaz said"; exit 1; }
