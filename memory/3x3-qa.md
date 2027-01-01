@@ -1,5 +1,5 @@
-Saved 2027-01-01 12:29 UTC, commit d0df37f15
+Saved 2027-01-01 12:31 UTC, commit 6f7afc6c6
 
-3x3 QA, 2027-01-01 about 14:30 Israel time. #277: guide LIVE (e8517de60). App 1.49 7479516b0 yes sent, pushes after qa.py: then checks.sh + live look + link #ready=c07&step=4a.1.
-#278 open: Beginner yellow cross uses only F U R U' R' F' (app todo; guide session says in work, ordered by Boaz there): each needs my test + yes.
+3x3 QA, 2027-01-01 about 14:33 Israel time. #277: guide LIVE. App 1.49 7479516b0 yes sent, not on main: after push checks.sh + live look + link #ready=c07&step=4a.1.
+#278 (Beginner yellow cross one sequence, Boaz Q-51be): guide 1eb7c7148 yes sent; waits app commit (test it); both go TOGETHER; Boaz Q-ef3f open in guide chat.
 #276: do NOT start. Boaz: only the full 3x3 video goes to YouTube (#110); pasted link: python3 tools/published.py add.
