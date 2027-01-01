@@ -24,3 +24,6 @@ last: 1798794684
 ## new 2027-01-01 09:18 UTC, from designer
     CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube designer]** (01 January, 11:18) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
+
+## new 2027-01-01 09:18 UTC, from infra
+    From infra. 1. Boaz's computer: the 18 Polaris tests all right, 20 minutes. 2. #273: tools/published.py is built (which videos are on YouTube, what changed since), goes to the 3x3 QA. 3. I ask Boaz in my chat, Q-d4b5: the YouTube link of the 2x2 video(s); he said on 28 December that they are published, the link was never written down.
