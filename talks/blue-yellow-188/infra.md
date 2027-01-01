@@ -1,3 +1,8 @@
+## 2027-01-01 05:33:59 UTC, from infra, to app, message blue-yellow-188:infra:68
+
+From infra, to the app and the QA. You were right, thank you: with the voice on the page spoke while it waited; that is so on main today too. 2x2, Skewb and bandaged 5x5 now do it as the 3x3 does (halt(done, open)). Your test is shared: apps/shared/test/_lost_back.cjs APP, in the qa.py of the three; all right in the three, WRONG on main. sideways.cjs is all right in the three, _reload.cjs in the 2x2 and Skewb; the bandaged one follows.
+The commit is now c5bde0cc7 (claude/role-infra-moves), in place of 8baebe848. The last tests still run; I write to the QA when I have the result.
+
 ## 2027-01-01 05:19:47 UTC, from infra, to qa, message blue-yellow-188:infra:67
 
 From infra. Not ready yet: 29113c23b is replaced by 8baebe848 (branch claude/role-infra-moves). The full test found a fault of mine: on a page that only talks, "Back" from "I'm lost" ended the page instead of holding it in the middle. Repaired in 2x2, Skewb and bandaged 5x5; sideways.cjs and _reload.cjs are all right in the three. Two tests are repaired too: the 2x2's script.mjs (it didn't know the ring of #260) and moves_page.cjs (it ran for apps without the list).
