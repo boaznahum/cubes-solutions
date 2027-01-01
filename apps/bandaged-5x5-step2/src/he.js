@@ -8,6 +8,7 @@ import { FIRST_HE } from './layers.js';
 import { EXACT5, PATTERNS5 } from './he5.js';
 import { EXACT6, PATTERNS6 } from './he6.js';
 import { EXACTHAND, PATTERNSHAND } from './hehand.js';
+import { CALLED, calledHe } from '../../shared/photos.js';
 
 const FACE = { blue: 'הכחולה', red: 'האדומה', green: 'הירוקה', orange: 'הכתומה', yellow: 'הצהובה', white: 'הלבנה' };
 const CASES = { green: 'הירוקים', blue: 'הכחולים', grey: 'האפורים' }, CHIP = { green: 'ירוק', blue: 'כחול', grey: 'אפור' };
@@ -126,7 +127,7 @@ export const EXACT = {
   // photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'הסרת התמונה', Done: 'סיום', Found: 'נמצאה', 'Tap: show the corners': 'לחצו וסמנו את הפינות',
   'Waiting for your photos…': 'ממתינים לתמונות שלכם…',
-  'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
+  'There are more than six photos. Remove the extra ones with the trash icon.': 'יש יותר משש תמונות. הסירו את המיותרות עם סמל הפח.', 'The same face?': 'אותה פאה?',
   "The six photos don't fit together. Take them again: straight above, sharp, without a strong shadow or reflection. Don't turn any layer between photos.": 'שש התמונות לא מתאימות זו לזו. צלמו אותן שוב: ישר מלמעלה, חד, בלי צל חזק או השתקפות. אל תסובבו שום שכבה בין התמונות.',
   "In these photos the first layer, the yellow one, isn't done yet: the picture shows what I read. Finish step 1 first, then take new photos. If the picture is wrong, tap the wrong squares.": 'בתמונות האלה ' + FIRST_HE + ', עוד לא גמורה: הציור מראה מה נקרא מהן. סיימו קודם את שלב 1, ואז צלמו שוב. אם הציור לא נכון, געו בריבועים הלא נכונים.',
   'Some small squares were hard to read, also in the first layer, the yellow one. If yours is done and the long tiles match, go on.': 'היה קשה לקרוא כמה ריבועים קטנים, גם בשכבה הראשונה, הצהובה. אם היא גמורה אצלכם והאריחים הארוכים תואמים, המשיכו.',
@@ -210,7 +211,8 @@ export const PATTERNS = [
   [/^The yellow face on top\. In front the (\w+) middle square, with (\w+) tiles above it\.$/, (_, a, b) => `הפאה הצהובה למעלה. מלפנים הריבוע האמצעי ה${TILE[a]}, ומעליו אריחים ${TILES[b]}.`],
   [/^Picture (\d)$/, (_, n) => `תמונה ${n}`],
   [/^(Advanced|Step by step): after this case$/, (_, w) => `${w === 'Advanced' ? 'מתקדמים' : 'צעד אחר צעד'}: אחרי המקרה הזה`],
-  [/^Two photos show the (.*?) face, and the (.*?) face is missing\. The middle square tells which face it is\. Remove one and add the other\.$/, (_, a, b) => `יש שתי תמונות של הפאה ${faces(a)}, וחסרה הפאה ${faces(b)}. הריבוע האמצעי מראה איזו פאה זו. הסירו תמונה אחת והוסיפו את החסרה.`],
+  [new RegExp(`^${CALLED} show the (.*?) faces?, and the (.*?) (face is|faces are) missing\\. The middle square tells which face it is\\..*$`), (_, l, a, b, one) => `${calledHe(l)} מראות את הפאה ${faces(a)}, וחסרה הפאה ${faces(b)}. הריבוע האמצעי מראה איזו פאה זו. ${/is/.test(one) ? 'הסירו תמונה אחת והוסיפו את החסרה' : 'הסירו את המיותרות והוסיפו את החסרות'}.`],
+  [new RegExp(`^Tap ${CALLED} and show me the corners\\.$`), (_, l) => `לחצו על ${calledHe(l)} וסמנו את הפינות.`], [/^Remove photo (\d+)$/, (_, n) => `הסרת תמונה ${n}`],
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+)|(, the cube you started with))?\.$/, (_, n, m, start) => `${!n ? 'עכשיו' : n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`}${m ? `, מיד אחרי ${m}` : start ? ', הקובייה שהתחלתם איתה' : ''}.`],
 ];
 

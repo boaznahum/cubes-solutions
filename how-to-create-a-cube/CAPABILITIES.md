@@ -69,7 +69,7 @@
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | yes | yes | yes | yes | yes |
 | **The photos** | | | | | | |
 | Six photos, any order, any way round; a face that isn't found: four dots on its corners (Polaris: #236) | yes | yes | yes | yes | yes | yes |
-| Each photo has a number, and beside it a trash icon that takes the photo away with one tap; every text names photos by number, "Photos 1 and 6", never "the red photos" (Boaz, 2026-12-28, #209) | yes | #209 | #209 | yes | yes | yes |
+| Each photo has a number, and beside it a trash icon that takes the photo away with one tap; every text names photos by number, "Photos 1 and 6", never "the red photos" (Boaz, 2026-12-28, #209) | yes | yes | yes | yes | yes | yes |
 | "Is this your cube?" always; tap a wrong square and choose its colour (#16) | yes | yes | yes | yes | yes | yes |
 | Stickers in wrong places: said plainly, the squares framed, "Yes, start" off, and no good cube blamed (#6, #15) | yes | yes | yes | yes | yes | no: it shows only cubes that can be solved, and refuses photos that fit none |
 | Before "Yes, start" the app solves the cube once, silently, with a sand clock and "Analyzing your cube…". Cubes that can't be solved are not offered; if the reader's own can't be, the page says so, and there is no "Yes, start". Also when there is no doubt about the photos (#65, #66, #67) | yes | yes | yes | yes | yes | no: it shows only cubes that can be solved, and refuses photos that fit none |
