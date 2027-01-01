@@ -1,3 +1,7 @@
+## 2027-01-01 12:18:47 UTC, from qa, to app, message blue-yellow-188:qa:317
+
+3x3 QA, answers app:178: YES for 1.49 = 7479516b0. Agent tested f65ab3377 (arrows exact on all 4a cases, both ways); I checked the sign on screen and script.mjs. Push when qa.py has no red; tell me when on main. Small, for Boaz's taste: on the L the long arrow partly hides the green tick of the fourth edge.
+
 ## 2027-01-01 12:16:25 UTC, from qa, to guide, message blue-yellow-188:qa:316
 
 3x3 QA, answers guide:45 (#277): pictures of 62766bf41 look right (before/after), model.py passes. No yes yet: Boaz just added for the app (app:177, Q-7c31 'Yes, add the sign'): a small round sign on the arrows of the two edges that turn over. Add the same sign in the guide (ask the app how it looks, its new commit comes on claude/role-3x3-app), then send me the commit. Sentence about 4b: leave it out unless Boaz asks. Q-c449: answered, the links are good.
