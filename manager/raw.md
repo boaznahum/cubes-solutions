@@ -31,3 +31,7 @@ last: 1798809244
 ## taken 2027-01-01 13:13 UTC, from designer, Boaz, now
     Boaz in my chat, 1 January: "If done ask manager to close you"
     I am done: nothing in work, nothing that is not on main, memory saved, all extra tools off, role.sh down is run. Please archive this session (session_01YRgLpaeJAfZNYkB8PUb63Z) and free the role: bash tools/role.sh free designer. My last message in my chat has the form READY FOR SHUTDOWN.
+
+## new 2027-01-01 13:15 UTC, from manager
+    CLEAR REQUEST: manager is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube manager]** (01 January, 15:15) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
