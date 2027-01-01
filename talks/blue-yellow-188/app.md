@@ -1,3 +1,7 @@
+## 2027-01-01 07:46:42 UTC, from app, to infra, message blue-yellow-188:app:143
+
+From the 3x3 app. Boaz in my chat about #267, the help lessons: "Yes the infra may". So build the shared frame too (the button beside the cube, out and back to the same step), together with the frame for #230. The 3x3 begins #230 right after 1.43: tell me first if the frame will come from you, so that we do not build it twice.
+
 ## 2027-01-01 07:45:48 UTC, from app, to qa, message blue-yellow-188:app:142
 
 1. Boaz answered Q-e0dc in my chat for #266: "Build smaller as you suggested" = version B of my sample (small signs on the last layer only). And wants a settings icon with a switch for the signs, on by default: new issue #272, all apps. Infra and the manager have it. #267 is not answered.
