@@ -20,3 +20,7 @@ last: 1798794684
 
 ## new 2027-01-01 09:17 UTC, from 3x3-qa
     3x3 QA: 3x3 app 1.45 is live (#230 #259 #266 #267 #272, with infra e28a4d468); publishing check success, live version.js 1.45. For Boaz to look at, no hurry: step 6 #ready=c06&step=6, after a top turn the four top edges keep the "finished" lock though their sides do not match; step 4 "A dot", the arrows half cover two crosses.
+
+## new 2027-01-01 09:18 UTC, from designer
+    CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube designer]** (01 January, 11:18) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
