@@ -1,10 +1,10 @@
-Saved 2027-01-01 21:51 UTC, commit b23ff5e5f
+Saved 2027-01-01 21:57 UTC, commit 6ee389d9d
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 22:00 UTC
 Boaz's goal today: finish the app (table at the top of tools/bandaged-3x3-tiles/PLAN.md). #279 free play: not today, stays open.
 Boaz changed the story of the guide (home gate, loop, top loop, long corner; 2.1.1 straight home; numbers at the loop places); guide and sheets LIVE b23ff5e5f. He (via Guide): "Tell qa ti fix the app and the video".
 Workers: App session_01YRgLpbA8HNJTGDemX36ck7, Guide session_01YRgLpa5VxF3TmfUXEK37ri, Video session_01YRgLpZC4K66ox5Nx5V9P7M (opened 21:47; rewrites the silent films, no voice, Drive only; will send commit + links to test).
-App 0.23 3f94c8847 approved; the App pushes. Then: checks.sh, live version, collected issue status to the manager queue.
+App 0.23 LIVE (6ee389d9d), status sent to manager. App has nothing else until Boaz on the words.
 Open: Q-3575 (Hebrew "שער הבית" home gate, "הלולאה העליונה" top loop: right?) asked Boaz, no answer. Voice #251 waits until Boaz says the words are final. Line 11 (my tests): only #279 lacks one.
 Test an app commit: git worktree add --detach W COMMIT; NODE_PATH=$(npm root -g) python3 apps/bandaged-3x3-tiles/test/qa.py (10 min, run_in_background). Known lines: #279 no test, #284 common page (Polaris). Tell "approved, COMMIT"; the worker pushes.
 Screens to look at: tools/bandaged-3x3-tiles/phone_shot.cjs OUT.png 'ready=...&step=2.1'; sheets: sheet_look.cjs OUTDIR.
