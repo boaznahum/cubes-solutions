@@ -1,50 +1,112 @@
-// The solution (engine.js) as pages to read and play. Every sentence is in SAY, English and Hebrew; the names of pairs and steps come from the guide's words.json.
-import { ARM_LIST, SIX, SIX_BACK, armOf } from './engine.js';
+// The solution (engine.js) as pages to read and play. Every sentence is in SAY, English and Hebrew, in the words of the guide's page: a corner, a centre, a face; where a corner lies is "top front left". Each page says where it is now, its goal, and what to do.
+import { PAIRS, armOf, singleOf } from './engine.js';
 
-const SIDE = { U: ['white', 'הלבן'], D: ['yellow', 'הצהוב'], F: ['blue', 'הכחול'], B: ['green', 'הירוק'], R: ['orange', 'הכתום'], L: ['red', 'האדום'] };
-const six = { en: `the six (${SIX})`, he: `השישייה (\u2066${SIX}\u2069)` }, back = { en: `the six backwards (${SIX_BACK})`, he: `השישייה הפוך (\u2066${SIX_BACK}\u2069)` };
-const list = (l, and) => (l.length < 2 ? l.join() : l.slice(0, -1).join(', ') + and + l[l.length - 1]);
-/** side(f), sides(['F', 'R']), pair(name), place(name): in this language */
-const said = (lang, words) => { const i = +(lang === 'he'), side = f => SIDE[f][i]; return { side, sides: l => list([...l].map(side), i ? ' ו' : ' and '), pair: p => words.blocks[p][lang], place: p => words.blocks[p][lang].replace(/^the | pair$/g, '').replace(/^הזוג /, ''), of: l => [...l].map(side).join(', ') }; };
+const FACE = { U: ['white', 'הלבנה'], F: ['blue', 'הכחולה'], B: ['green', 'הירוקה'], R: ['orange', 'הכתומה'] }, CENTRE = { U: ['white', 'הלבן'], F: ['blue', 'הכחול'], R: ['orange', 'הכתום'] };
+const TOWARDS = { U: ['up', 'למעלה'], D: ['down', 'למטה'], L: ['left', 'שמאלה'], R: ['right', 'ימינה'], F: ['to the front', 'קדימה'], B: ['to the back', 'אחורה'] };
+const PLACE = { U: ['top', 'למעלה'], D: ['bottom', 'למטה'], F: ['front', 'מקדימה'], B: ['back', 'מאחור'], L: ['left', 'משמאל'], R: ['right', 'מימין'] };
+const COLOUR = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', green: 'ירוק', red: 'אדום', orange: 'כתום' };
+/** "white-green-red", in this language */
+export const cornerName = (pair, lang) => (lang === 'he' ? pair.split('-').map(c => COLOUR[c]).join('-') : pair);
+/** "top front left", in this language */
+export const placeName = (place, lang) => [...place].map(f => PLACE[f][+(lang === 'he')]).join(' ');
+const said = lang => { const i = +(lang === 'he'), all = (l, and) => (l.length < 2 ? l.join() : l.slice(0, -1).join(', ') + and + l[l.length - 1]);
+  return { face: f => FACE[f][i], centre: f => CENTRE[f][i], faces: moves => all([...new Set(moves.map(m => m[0]))].map(f => FACE[f][i]), i ? ' ו' : ' and '), towards: f => TOWARDS[f][i], corner: p => cornerName(p, lang), at: p => placeName(p, lang) }; };
 const SAY = {
   en: {
-    begin: { shape: () => 'The rule: turn a free side until another side is free too. Then that one.', 'white-green': () => 'One waits at the place of the other. The other goes to the gate. Then a circle takes both home.', yellow: () => 'As before: one waits, the other goes to the gate, then a circle.', last: () => 'Once round, forwards or backwards.' },
-    choose: (w, p) => (p.can.length > 1 ? `Free now: ${w.sides(p.can)}. The order is blue, orange, green, white: turn the ${w.side(p.side)} side.` : p.came && p.came !== p.side ? `The ${w.side(p.came)} side has just been turned. Now turn the ${w.side(p.side)} one.` : p.came ? `No other side is free: turn the ${w.side(p.side)} side again.` : `Only the ${w.side(p.side)} side is free: turn it.`),
-    stop: (w, p) => (p.home ? 'Stop here: now every tile lies as on the solved cube.' : p.stops > 1 ? `It can stop in ${p.stops} places. Take the one where its arm points at ${w.side(p.at)}: first in the list ${w.of(ARM_LIST[p.side])}.` : 'Stop where another side is free.'),
-    leave: (w, p) => `The ${w.side(p.side)} side: wherever it stops, no other side gets free. Leave it, and turn the side before it again.`,
-    wait: (w, p) => `${big(w.pair(p.pair))} lies at ${w.place(p.from)}. It waits at ${w.place(p.to)}.`, gate: (w, p) => `${big(w.pair(p.pair))} lies at ${w.place(p.from)}. It goes to the gate, ${w.place(p.to)}.`,
-    home: (w, p) => `${big(w.pair(p.first))} waits, ${w.pair(p.second)} is at the gate. This circle takes both home.`, last: () => 'Three pairs are left. One circle takes all three home.',
-    nr: (w, p) => `Circle ${p.nr} of ${p.of}.`,
-    'white-green': () => `U', then ${six.en}, U, ${back.en}. U' U in the middle falls away.`, yellow: () => `R, then ${back.en}, R', ${six.en}. R' R in the middle falls away.`, 'last circle': () => `${big(six.en)}, then F R2 B' R2.`, backwards: () => 'The same circle, backwards.',
-    done: { shape: () => 'Every tile lies as on the solved cube. From now on only pairs change places.', 'white-green': () => 'Both white-green pairs are home. They stay there.', yellow: () => 'Two yellow pairs are home too. Three pairs are left.', last: () => 'Your cube is solved!' },
+    title: {
+      shape: 'Step 1: the shape', bottom: 'Step 2: the bottom layer', top: 'Step 3: the top layer', advanced: 'Step 2: straight home', end: 'Solved',
+      '1.1': 'Step 1.1: White', '1.2': 'Step 1.2: Blue', '1.3': 'Step 1.3: Orange', '1.4': 'Step 1.4: The last moves', '2.1.1': 'Step 2.1.1: into the loop',
+      loop: n => `Step ${n}: the loop`, circle: n => `Step ${n}: the top circle`, home: n => `Step ${n}: home`, corner: (w, p) => `Step ${p.sub}: ${w.corner(p.pair)}`, straight: (w, p) => `Corner ${p.sub} of 5: ${w.corner(p.pair)}`, hold: n => `Before step ${n}: orange on top`,
+    },
+    now: 'Now', goal: 'Goal', todo: 'What to do',
+    begin: {
+      shape: () => ['White on top, blue in front, orange on the right.', 'Goal: every tile lies as on the solved cube. The corners\' colours don\'t matter yet.', 'First three centres: white, blue, orange.'],
+      bottom: () => ['Goal: the four corners with red are home, in the bottom layer.', 'One corner after the other goes home. The three corners without red don\'t matter yet.'],
+      top: () => ['Goal: the white-green-orange corner is home, and the cube is solved.', 'Only the three corners on top are left. When one of them comes home, all three do. So look at one only.'],
+      advanced: () => ['Goal: all corners are home.', 'One corner after the other goes straight home, each with one sequence. By Jaap Scherphuis.'],
+    },
+    story: {
+      '2.1': (w, p) => `Its home is not in the loop. So the loop brings it ${w.at(p.goal)}, and from there one sequence brings it home.`, '2.2': (w, p) => `Its home is not in the loop. So the loop brings it ${w.at(p.goal)}, and from there one sequence brings it home.`,
+      '2.3': () => 'Its home is in the loop. So the loop alone brings it home.', '2.4': (w, p) => `No loop now: it would move a corner that is home. The top circle brings it ${w.at(p.goal)}. From there one sequence brings it home.`,
+    },
+    is: (w, p) => `The corner is ${w.at(p.from)}.`, wants: (w, p) => `It is home, ${w.at(p.to)}.`,
+    points: (w, p) => `The ${w.centre(p.side)} centre points ${w.towards(p.at)}.`, stuck: (w, p) => `The ${w.centre(p.side)} centre points ${w.towards(p.at)}, and ${w.face(p.side)} doesn't turn.`,
+    pointsTo: (w, p) => `It points ${w.towards(p.to)}.`, turns: (w, p) => `${big(w.face(p.side))} turns.`,
+    point: (w, p) => `Turn ${w.face(p.side)} until its centre points ${w.towards(p.to)}.`, free: (w, p) => `Turn ${w.faces(p.moves)}, until ${w.face(p.side)} turns.`, seek: (w, p) => `Turn ${w.faces(p.moves)}, until the single corner lies as in the picture.`, seekGoal: () => 'From there, one sequence makes the cube ready.',
+    never: (w, p) => ({ '1.2': 'Blue can\'t be freed without turning white.', '1.3': 'Orange and green don\'t turn.', '1.4': 'The three centres are right, but not all other tiles.' })[p.sub], ready: () => 'The cube is ready: step 1 is finished.', these: () => 'Do these moves.',
+    hold: () => ['Every tile lies right. White is on top.', 'Orange on top, white in front, blue on the right.', 'Turn the whole cube, no face. The single corner stays there.'],
+    'hold white': (w, p) => [`The corner is ${w.at(p.from)}. This place is not in the loop.`, 'The corner is in the loop.', 'Turn the whole cube: white on top, blue in front. Now the loop runs through other places.'],
+    'hold orange': (w, p) => [`The corner is ${w.at(p.from)}. White is on top.`, 'Orange on top again, white in front.', 'Turn the whole cube back. The corner comes along.'],
+    until: (w, p) => (p.goal === p.home ? `It is home, ${w.at(p.goal)}.` : `It is ${w.at(p.goal)}.`), twice: (w, p) => `The corner is in the loop. This is loop ${p.nr} of 2.`,
+    loop: (w, p) => `Do the loop. It brings the corner ${w.at(p.to)}.`, top: (w, p) => `Do the top circle. It brings the corner ${w.at(p.to)}.`, home: () => 'This sequence brings it home.', on: (w, p) => `This sequence brings it ${w.at(p.to)}. From there the next one brings it home.`,
+    after: { point: (w, p) => `The ${w.centre(p.side)} centre points ${w.towards(p.to)}.`, free: (w, p) => `${big(w.face(p.side))} turns.`, seek: () => 'The single corner lies right.', ready: () => 'The cube is ready.', hold: top => `${big(top)} is on top.`, at: (w, p) => `The corner is ${w.at(p.to)}.`, home: (w, p) => `The corner is ${w.at(p.to)}. It is home.` },
+    done: { shape: () => ['Every tile lies as on the solved cube. Step 1 is finished.', 'From now on only corners change places.'], bottom: () => ['The four corners with red are home. The bottom layer is ready.'], end: () => ['Your cube is solved!'] },
   },
   he: {
-    begin: { shape: () => 'הכלל: מסובבים צד חופשי עד שעוד צד חופשי. אחר כך מסובבים אותו.', 'white-green': () => 'זוג אחד מחכה במקום של השני. השני הולך אל השער. אחר כך סבב אחד מביא את שניהם הביתה.', yellow: () => 'כמו קודם: זוג אחד מחכה, השני הולך אל השער, ואז סבב.', last: () => 'סבב אחד, קדימה או הפוך.' },
-    choose: (w, p) => (p.can.length > 1 ? `חופשיים עכשיו: ${w.sides(p.can)}. הסדר הוא כחול, כתום, ירוק, לבן: סובבו את הצד ${w.side(p.side)}.` : p.came && p.came !== p.side ? `את הצד ${w.side(p.came)} סובבתם עכשיו. סובבו את הצד ${w.side(p.side)}.` : p.came ? `אין צד חופשי אחר: סובבו שוב את הצד ${w.side(p.side)}.` : `רק הצד ${w.side(p.side)} חופשי: סובבו אותו.`),
-    stop: (w, p) => (p.home ? 'עצרו כאן: עכשיו כל אריח מונח כמו בקובייה הפתורה.' : p.stops > 1 ? `אפשר לעצור ב-${p.stops} מקומות. בחרו במקום שבו הזרוע שלו מצביעה על הצד ${w.side(p.at)}: הראשון ברשימה ${w.of(ARM_LIST[p.side])}.` : 'עצרו במקום שבו עוד צד חופשי.'),
-    leave: (w, p) => `הצד ${w.side(p.side)}: בכל מקום שבו הוא נעצר, אף צד אחר לא משתחרר. השאירו אותו, וסובבו שוב את הצד שלפניו.`,
-    wait: (w, p) => `${w.pair(p.pair)} נמצא במקום ${w.place(p.from)}. הוא יחכה במקום ${w.place(p.to)}.`, gate: (w, p) => `${w.pair(p.pair)} נמצא במקום ${w.place(p.from)}. הוא הולך אל השער, ${w.place(p.to)}.`,
-    home: (w, p) => `${w.pair(p.first)} מחכה, ${w.pair(p.second)} בשער. הסבב הזה מביא את שניהם הביתה.`, last: () => 'נשארו שלושה זוגות. סבב אחד מביא את שלושתם הביתה.',
-    nr: (w, p) => `סבב ${p.nr} מתוך ${p.of}.`,
-    'white-green': () => `\u2066U'\u2069, אחר כך ${six.he}, \u2066U\u2069, ${back.he}. \u2066U' U\u2069 באמצע מתבטלים.`, yellow: () => `\u2066R\u2069, אחר כך ${back.he}, \u2066R'\u2069, ${six.he}. \u2066R' R\u2069 באמצע מתבטלים.`, 'last circle': () => `${six.he}, אחר כך \u2066F R2 B' R2\u2069.`, backwards: () => 'אותו סבב, הפוך.',
-    done: { shape: () => 'כל אריח מונח כמו בקובייה הפתורה. מעכשיו רק זוגות מחליפים מקומות.', 'white-green': () => 'שני הזוגות הלבן-ירוק בבית. הם נשארים שם.', yellow: () => 'גם שני זוגות צהובים בבית. נשארו שלושה זוגות.', last: () => 'הקובייה שלכם פתורה!' },
+    title: {
+      shape: 'שלב 1: הצורה', bottom: 'שלב 2: השכבה התחתונה', top: 'שלב 3: השכבה העליונה', advanced: 'שלב 2: ישר הביתה', end: 'פתורה',
+      '1.1': 'שלב 1.1: לבן', '1.2': 'שלב 1.2: כחול', '1.3': 'שלב 1.3: כתום', '1.4': 'שלב 1.4: המהלכים האחרונים', '2.1.1': 'שלב 2.1.1: אל תוך הלולאה',
+      loop: n => `שלב ${n}: הלולאה`, circle: n => `שלב ${n}: הסבב העליון`, home: n => `שלב ${n}: הביתה`, corner: (w, p) => `שלב ${p.sub}: ${w.corner(p.pair)}`, straight: (w, p) => `פינה ${p.sub} מתוך 5: ${w.corner(p.pair)}`, hold: n => `לפני שלב ${n}: כתום למעלה`,
+    },
+    now: 'עכשיו', goal: 'המטרה', todo: 'מה עושים',
+    begin: {
+      shape: () => ['לבן למעלה, כחול מקדימה, כתום מימין.', 'המטרה: כל אריח מונח כמו בקובייה הפתורה. צבעי הפינות עדיין לא חשובים.', 'קודם שלושה מרכזים: לבן, כחול, כתום.'],
+      bottom: () => ['המטרה: ארבע הפינות עם אדום בבית, בשכבה התחתונה.', 'פינה אחרי פינה הולכת הביתה. שלוש הפינות בלי אדום עדיין לא חשובות.'],
+      top: () => ['המטרה: הפינה לבן-ירוק-כתום בבית, והקובייה פתורה.', 'נשארו רק שלוש הפינות למעלה. כשאחת מהן מגיעה הביתה, שלושתן מגיעות. לכן מסתכלים רק על אחת.'],
+      advanced: () => ['המטרה: כל הפינות בבית.', 'פינה אחרי פינה הולכת ישר הביתה, כל אחת ברצף אחד. השיטה של Jaap Scherphuis.'],
+    },
+    story: {
+      '2.1': (w, p) => `הבית שלה לא בתוך הלולאה. לכן הלולאה מביאה אותה ${w.at(p.goal)}, ומשם רצף אחד מביא אותה הביתה.`, '2.2': (w, p) => `הבית שלה לא בתוך הלולאה. לכן הלולאה מביאה אותה ${w.at(p.goal)}, ומשם רצף אחד מביא אותה הביתה.`,
+      '2.3': () => 'הבית שלה בתוך הלולאה. לכן הלולאה לבדה מביאה אותה הביתה.', '2.4': (w, p) => `בלי הלולאה: היא תזיז פינה שכבר בבית. הסבב העליון מביא אותה ${w.at(p.goal)}, ומשם רצף אחד הביתה.`,
+    },
+    is: (w, p) => `הפינה נמצאת ${w.at(p.from)}.`, wants: (w, p) => `היא בבית, ${w.at(p.to)}.`,
+    points: (w, p) => `המרכז ${w.centre(p.side)} מצביע ${w.towards(p.at)}.`, stuck: (w, p) => `המרכז ${w.centre(p.side)} מצביע ${w.towards(p.at)}, והפאה ${w.face(p.side)} לא מסתובבת.`,
+    pointsTo: (w, p) => `הוא מצביע ${w.towards(p.to)}.`, turns: (w, p) => `הפאה ${w.face(p.side)} מסתובבת.`,
+    point: (w, p) => `סובבו את הפאה ${w.face(p.side)} עד שהמרכז שלה מצביע ${w.towards(p.to)}.`, free: (w, p) => `סובבו את הפאה ${w.faces(p.moves)}, עד שהפאה ${w.face(p.side)} מסתובבת.`, seek: (w, p) => `סובבו את הפאה ${w.faces(p.moves)}, עד שהפינה הבודדת מונחת כמו בתמונה.`, seekGoal: () => 'משם, רצף אחד מסיים את הצורה.',
+    never: (w, p) => ({ '1.2': 'אי אפשר לשחרר את הפאה הכחולה בלי לסובב את הלבנה.', '1.3': 'הפאות הכתומה והירוקה לא מסתובבות.', '1.4': 'שלושת המרכזים נכונים, אבל לא כל שאר האריחים.' })[p.sub], ready: () => 'הצורה מוכנה: שלב 1 הסתיים.', these: () => 'עשו את המהלכים האלה.',
+    hold: () => ['כל אריח מונח נכון. לבן למעלה.', 'כתום למעלה, לבן מקדימה, כחול מימין.', 'סובבו את כל הקובייה, בלי לסובב אף פאה. הפינה הבודדת נשארת במקומה.'],
+    'hold white': (w, p) => [`הפינה נמצאת ${w.at(p.from)}. המקום הזה לא בתוך הלולאה.`, 'הפינה בתוך הלולאה.', 'סובבו את כל הקובייה: לבן למעלה, כחול מקדימה. עכשיו הלולאה עוברת במקומות אחרים.'],
+    'hold orange': (w, p) => [`הפינה נמצאת ${w.at(p.from)}. לבן למעלה.`, 'שוב כתום למעלה, לבן מקדימה.', 'סובבו את כל הקובייה בחזרה. הפינה באה איתה.'],
+    until: (w, p) => (p.goal === p.home ? `היא בבית, ${w.at(p.goal)}.` : `היא נמצאת ${w.at(p.goal)}.`), twice: (w, p) => `הפינה בתוך הלולאה. זאת לולאה ${p.nr} מתוך 2.`,
+    loop: (w, p) => `עשו את הלולאה. היא מביאה את הפינה ${w.at(p.to)}.`, top: (w, p) => `עשו את הסבב העליון. הוא מביא את הפינה ${w.at(p.to)}.`, home: () => 'הרצף הזה מביא אותה הביתה.', on: (w, p) => `הרצף הזה מביא אותה ${w.at(p.to)}. משם הרצף הבא מביא אותה הביתה.`,
+    after: { point: (w, p) => `המרכז ${w.centre(p.side)} מצביע ${w.towards(p.to)}.`, free: (w, p) => `הפאה ${w.face(p.side)} מסתובבת.`, seek: () => 'הפינה הבודדת מונחת נכון.', ready: () => 'הצורה מוכנה.', hold: top => `${COLOUR[top]} למעלה.`, at: (w, p) => `הפינה נמצאת ${w.at(p.to)}.`, home: (w, p) => `הפינה נמצאת ${w.at(p.to)}. היא בבית.` },
+    done: { shape: () => ['כל אריח מונח כמו בקובייה הפתורה. שלב 1 הסתיים.', 'מעכשיו רק פינות מחליפות מקומות.'], bottom: () => ['ארבע הפינות עם אדום בבית. השכבה התחתונה מוכנה.'], end: () => ['הקובייה שלכם פתורה!'] },
   },
 };
 const big = t => t[0].toUpperCase() + t.slice(1);
 
-/** {title, lines} of a part of the solution. words: the guide's words.json*/
-export function page(part, words, lang) {
-  const S = SAY[lang], w = said(lang, words), p = part, step = words.steps[p.stage], lines = [];
-  if (p.kind === 'done') lines.push(S.done[p.stage]());
-  else if (p.kind === 'begin') lines.push(step.goal[lang], S.begin[p.stage]());
-  else if (p.stage === 'shape') lines.push(...(p.kind === 'leave' ? [S.leave(w, p)] : [S.choose(w, p), S.stop(w, p)]));
-  else { const name = p.circle.replace(' back', ''); lines.push(S[p.kind](w, p) + (p.of > 1 ? ' ' + S.nr(w, p) : ''), name === p.circle ? S[name === 'last' ? 'last circle' : name]() : S.backwards()); }
-  return { title: step[lang], lines };
+/** The name of a step, for the ready cubes: 'shape', 'bottom', 'top' */
+export const stepName = (stage, lang) => SAY[lang].title[stage];
+/** {title, lines, then} of a part of the solution. lines: [[its label or '', the sentence], ...]; then: the lines when all its turns are made: what is so now, and the goal */
+export function page(part, lang) {
+  const { title, lines, after } = told(part, lang);
+  return { title, lines, then: after ? [[SAY[lang].now, after], lines[1]] : lines };
 }
-/** The outlines: pink what the page speaks of, cyan where it goes. cube: as it is now; made: how many turns of the page are made. After the first one only the pink ones are left: the places are of the whole shape */
+function told(part, lang) {
+  const S = SAY[lang], t = S.title, w = said(lang), p = part, three = (now, goal, todo) => [[S.now, now], [S.goal, goal], [S.todo, todo]], plain = l => l.map(x => ['', x]);
+  if (p.kind === 'done') return { title: t[p.stage], lines: plain(S.done[p.stage]()) };
+  if (p.kind === 'begin') return p.pair ? { title: t.corner(w, p), lines: [[S.now, S.is(w, p)], [S.goal, S.wants(w, p)], ['', S.story[p.sub](w, p)]] } : { title: t[p.stage], lines: plain(S.begin[p.stage]()) };
+  if (p.kind === 'hold') return { title: p.sub ? t[p.sub] : t.hold(p.then), lines: three(...(p.sub ? S[`hold ${p.top}`](w, p) : S.hold())), after: S.after.hold(p.top) + (p.pair ? ' ' + S.after.at(w, p) : '') };
+  if (p.stage === 'shape') {
+    const [now, goal, todo, after] = { free: [S.stuck, S.turns, S.free, S.after.free], point: [S.points, S.pointsTo, S.point, S.after.point], seek: [S.never, S.seekGoal, S.seek, S.after.seek], picture: [S.never, S.ready, S.these, S.after.ready] }[p.kind];
+    return { title: t[p.sub], lines: three(now(w, p), goal(w, p), todo(w, p)), after: after?.(w, p) };
+  }
+  const after = (p.to === p.home ? S.after.home : S.after.at)(w, p);
+  if (p.kind === 'home') return { title: p.stage === 'advanced' ? t.straight(w, p) : t.home(p.sub), lines: three(S.is(w, p), S.until(w, p), (p.to === p.home ? S.home : S.on)(w, p)), after };
+  return { title: p.sub === '2.1.1' ? t[p.sub] : (p.name === 'top' ? t.circle : t.loop)(p.sub), lines: three(S.is(w, p), p.goal ? S.until(w, p) : S.twice(w, p), S[p.name](w, p)), after };
+}
+/** The outlines: pink what the page speaks of, cyan where it goes. cube: as it is now; made: how many turns of the page are made. After the first one only the pink ones are left: a place has its shape only between two sequences */
 export function marks(part, cube, E, made = 0) {
-  if (part.stage === 'shape') return part.side ? [{ ids: armOf(cube, part.side), colour: 'orange' }] : [];
-  if (['begin', 'done'].includes(part.kind)) return [];
-  const pairs = part.kind === 'home' ? [part.first, part.second] : [part.pair], to = part.kind === 'home' ? pairs : [part.to];
-  return [...(made ? [] : to).map(p => ({ ids: E.squaresAt(p), colour: 'cyan' })), ...pairs.map(p => ({ ids: E.pairAt(cube, p), colour: 'orange' }))];
+  const p = part, pink = ids => ({ ids, colour: 'orange' }), whole = made === p.moves.length;
+  if (p.pair) return [...(!made && p.kind !== 'hold' && p.to !== p.from ? [{ ids: E.squaresAt(cube, p.to), colour: 'cyan' }] : []), pink(E.pairAt(cube, p.pair))];
+  if (p.kind === 'hold' || ['picture', 'seek'].includes(p.kind) && !(p.kind === 'picture' && whole)) return [pink(singleOf(cube))];
+  return p.side && p.kind !== 'picture' ? [pink(armOf(cube, p.side))] : [];
+}
+/** Grey: the corners that don't matter on this page. In step 1 all of them; then those that are neither home for good nor the one that is looked at. */
+export function dimmed(part, cube, E) {
+  const p = part, ORDER = p.stage === 'advanced' ? ['yellow-green-red', 'yellow-blue-red', 'white-green-red', 'white-blue-red', 'yellow-green-orange'] : ['yellow-green-red', 'white-blue-red', 'yellow-blue-red', 'white-green-red'];
+  if (p.stage === 'end' || p.stage === 'top' || p.kind === 'begin' && !p.pair) return cube;
+  const upTo = p.pair ? ORDER.indexOf(p.pair) + 1 : p.stage === 'bottom' ? 4 : 0, lit = new Set(ORDER.slice(0, upTo)); if (p.stage === 'advanced' && upTo === 5) return cube;
+  const c = cube.copy(); for (const pair of PAIRS) if (!lit.has(pair)) for (const id of E.pairAt(cube, pair)) c.colours[id] = 'grey';
+  return c;
 }
