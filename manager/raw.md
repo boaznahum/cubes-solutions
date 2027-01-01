@@ -11,3 +11,6 @@ last: 1798792982
     So on the home computer: video and voice first; tests of the apps run only when nothing of those is in work or waits, and a test that runs makes room when such an order comes.
     Background: his benchmark of today (white-white-324:hw:146): 12 app tests, 3 at a time 102 s there, 107 s in the cloud; 10 at a time 70 s there. So a full test there is a help, not a need; the cloud can always do it.
     For the manager: please put it in the rule of the home computer (.claude/skills/video-server/SKILL.md, the queue), it is for all cubes.
+
+## new 2027-01-01 08:43 UTC, from 3x3-qa
+    3x3 QA, relayed from the 3x3 app (app:153), Boaz: "So tests get lower priority than video and voice creation, okay?" (his home computer). Sent to hw. If it belongs in a rules file, that is yours.
