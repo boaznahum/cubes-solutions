@@ -59,8 +59,8 @@ for d in sorted(glob.glob(sys.argv[1] + '/*-[0-9]')):
         try: r = json.load(open(f'{d}/{n}.json'))
         except Exception as e: per.append('FAILED'); ans[n] = str(e); continue
         u = r['usage']; tot['steps'] += r['num_turns']; tot['read'] += u['cache_read_input_tokens']
-        tot['new'] += u['cache_creation_input_tokens'] + u['input_tokens']; tot['out'] += u['output_tokens']; tot['cost'] += r['total_cost_usd']
+        tot['new'] += u['cache_creation_input_tokens'] + u['input_tokens']; tot['out'] += u['output_tokens']; tot['cost'] = r['total_cost_usd']      # it holds the earlier messages of the session already
         per.append(r['num_turns']); ans[n] = (r.get('result') or r.get('subtype') or '')[:260].replace('\n', ' ')
-    print(d.rsplit('/', 1)[1], {k: round(v, 2) for k, v in tot.items()}, 'steps of each message', per)
+    print(d.rsplit('/', 1)[1], {k: round(v, 3) for k, v in tot.items()}, 'steps of each message', per)
     for n in (5, 7, 9): print('   ', n, ans[n])
 P
