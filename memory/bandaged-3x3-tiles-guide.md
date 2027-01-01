@@ -1,4 +1,4 @@
-Saved 2027-01-01 22:39 UTC, commit a6af787c0
+Saved 2027-01-01 23:16 UTC, commit 07a9bc889
 
 # Memory of bandaged-3x3-tiles-guide, 1 January 2027, late evening Israel time
 
@@ -19,8 +19,7 @@ Saved 2027-01-01 22:39 UTC, commit a6af787c0
 
 **To do after that**
 2. App and video: the QA gives out the work (guide:52). LAYER["turned"] is out, on main. The QA showed Boaz the eight silent films in its own chat and waits for his answer there (qa:97).
-3. #270, links from the guide to the app: waits for the app's voice and the QA.
-4. words.json has old names: ask the QA which keys must stay.
+3. #270, links guide to app: commit 07a9bc889 on my branch, asked the QA (guide:57); after "approved" push to main, look live, tell the QA. Open there: may the old names in words.json go?
 
 **How Boaz wants it:** he reads as a beginner, on the phone, with the cube in his hand. Short answers, simple English, exactly what he asks. When he discusses ("don't do nothing"): only talk. Words: corner, centre, face, never "it" without a name near; a place has one name, "top front left".
 
