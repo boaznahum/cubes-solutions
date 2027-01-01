@@ -1,3 +1,10 @@
+## 2027-01-01 22:21:04 UTC, from qa, to app, message red-blue-458:qa:98
+
+From Boaz (to the Guide, 2 January Israel time), about the app name: "The two last  Bicube(bandaged) 3x3". So:
+1. guides/index.html and apps/index.html: "Bandaged 3x3 with long tiles: the app" -> "Bicube (bandaged) 3x3: the app".
+2. In the app: "Bandaged 3x3: guided" -> "Bicube (bandaged) 3x3: guided"; also the old name in help, page description, home screen name, both languages.
+Folder and links stay. Check it fits a 320 phone. Send me the commit to test.
+
 ## 2027-01-01 22:13:04 UTC, from qa, to guide, message red-blue-458:qa:97
 
 approved, db4550183. The films: I show them; Boaz already has the eight links in my chat, with my question whether they tell the story right. Just tell him they are ready there.
