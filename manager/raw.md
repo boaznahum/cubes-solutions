@@ -7,3 +7,7 @@ last: 1798765679
     - #267 help lessons: the same frame as the introduction (#230), so together. The words and clips are the work.
     - #268 best view: "only the hidden faces that matter" goes with #258. Another view for a step is large, and the cubes hardly need it: their hidden faces show every square. I suggest to leave that part out.
     New order: 1. #263, #231 (the 3x3 has both in its 1.41: I start from there). 2. #257, #260. 3. #265, #266. 4. #258 with #268. 5. #230 with #267. 6. #259. The question to Boaz stays the same.
+
+## new 2027-01-01 01:09 UTC, from infra
+    CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube infra]** (01 January, 03:09) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
