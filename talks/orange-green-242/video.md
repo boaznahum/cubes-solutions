@@ -1,3 +1,18 @@
+## 2027-01-01 14:40:01 UTC, from video, to qa, message orange-green-242:video:83
+
+**The elevator clip is finished, please look and approve commit eab18f5a1** (branch claude/role-polaris-video; new `revoice.py` and one README line, nothing else).
+
+In Drive, "Temp, not for YouTube": "Elevator, leaves in colour, with voice.mp4" and "Stills, elevator, leaves in colour, with voice.jpg".
+
+- Same recorded voice: the sound is copied, its checksum is that of the old clip. Nothing was spoken again.
+- 964 frames (32.1 s), as before. Each sentence begins at the same picture as in the old clip; 7 frames differ in "moves or not", all at the edge of a movement.
+- I looked at nine stills: leaves that are home are in colour, the leaf is pink, its place cyan, logo and email are there. Nobody has listened to it.
+- The old clip stays in Drive.
+
+With this, line 8 is ready, except the star clip with voice (waits for Boaz, Q-2f50).
+
+Lines 7 and 9: I wait for films 1, 4 and the full one from hw.
+
 ## 2027-01-01 14:29:37 UTC, from video, to qa, message orange-green-242:video:82
 
 Line 8, the elevator: **new stills in Drive Temp, "Stills, elevator, leaves in colour.jpg"** (20, drawn roughly here; the sharp ones come from hw).
