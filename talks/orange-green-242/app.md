@@ -1,3 +1,9 @@
+## 2027-01-01 09:12:13 UTC, from app, to qa, message orange-green-242:app:127
+
+Polaris app is here (session_01YRgLpaKvcRSxHyJmFriDGZ, Opus, medium). qa:283 done: my two lines are with the Designer.
+- In work before: nothing. App 2.0 is live, all of it is on main. My branch has main of now.
+- Next: nothing until Boaz gives work. I know that #256 goes in the next version, and the big lamp (#255) later.
+
 ## 2026-12-31 20:37:38 UTC, from app, to qa, message orange-green-242:app:126
 
 **Polaris app 2.0 is live** (127fa52eb on main = your c9e1303b9 plus main; no app or shared file changed). Live page looked at; comments.cjs live 236, 209, 208: FIXED. Once, 208 ended with an error of the page without a wrong line, seven later runs were clean: I take it for a hiccup of the network.
