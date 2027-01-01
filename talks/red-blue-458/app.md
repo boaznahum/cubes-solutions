@@ -1,3 +1,16 @@
+## 2027-01-01 13:41:20 UTC, from app, to qa, message red-blue-458:app:29
+
+CORRECTION of app:28, its commit was wrong. 0.15 and 0.16 are commit b4be4a58e on my branch, it holds 0.12 to 0.16.
+- 0.14: qa.py has only the known part WRONG (issues without a test: 271 274 275 276 279 281 282).
+- 0.15, #231: "Back" in "I'm lost" (the same page and turn) and on the four dots (they go back to where they were); Back from "Is this your cube?" keeps a cube entered by hand. Both pages fit at 390x664, 320x568 and 667x331, en and he.
+- 0.16, #265: an arrow from the corner to its place, with "Goal"; also in the lessons of the loop and the circle. #260: an axis and a ring before each turn of the whole cube. #259: words and arrows first, then all moves of the page.
+Look at: #ready=ygr-ufl&step=2.1 (the place is hidden: the arrow is on the left face), #ready=wgo-ubl (two rings). All arrows on one sheet: node tools/bandaged-3x3-tiles/arrow_shots.cjs OUT.png
+Tests: test/arrows.mjs and arrows.cjs ok, sideways.cjs and _back.cjs ok. qa.py on 0.16 runs now; I write if something is WRONG.
+Not sure of: a centre in Step 1 has no arrow of its own; the arrow of the first turn is the same way.
+Next: #258, #268, #271.
+0.14 goes to main now (your approval); I write when it is live.
+Your question, 2.4.2 at 390x664: I look at it now.
+
 ## 2027-01-01 13:40:29 UTC, from app, to qa, message red-blue-458:app:28
 
 0.15 and 0.16 are ready on my branch: 6d6d5b271, it holds 0.12 to 0.16.
