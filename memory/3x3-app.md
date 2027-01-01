@@ -1,6 +1,6 @@
-Saved 2027-01-01 09:21 UTC, commit e4f4ef4f1
+Saved 2027-01-01 09:33 UTC, commit e5ece1e82
 
-**State, 2027-01-01, about 11:20 Israel time.** Model Opus, medium. **Live: 1.45** (ab1f5fcb9): the Tutorial #230, help lessons #267, a row on one page #259, signs #266, Settings #272, and infra's shared part. Lines, 3x3-live, CAPABILITIES.md are set; QA (app:156), infra (app:157) and Boaz know. **Nothing is in work.** Next work comes from the QA. Infra made 1.46 (09:20 UTC): src/tutorial.js is now apps/shared/tutorial.js, nothing else visible. Take main before the next change.
+**State, 2027-01-01, about 11:20 Israel time.** Model Opus, medium. **Live: 1.46** (1.45 = ab1f5fcb9, then infra moved the Tutorial frame to apps/shared): the Tutorial #230, help lessons #267, a row on one page #259, signs #266, Settings #272, and infra's shared part. Lines, 3x3-live, CAPABILITIES.md are set; QA (app:156), infra (app:157) and Boaz know. **Nothing is in work.** Next work comes from the QA. Since 1.46 src/tutorial.js is now apps/shared/tutorial.js, nothing else visible. Take main before the next change.
 
 ## Waits for Boaz
 His look at 1.43 and 1.45, and at the older live issues (46 on 1 January). To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
