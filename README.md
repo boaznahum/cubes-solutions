@@ -58,7 +58,7 @@ how-to-create-a-cube/       everything needed for a new cube, and to check an ol
   GENERAL.md                read first: the general instructions
   CAPABILITIES.md           the one list of what a cube must have: guide, app, videos
   HOW-TO-MAKE-A-GUIDE.md, HOW-TO-MAKE-AN-APP.md, HOW-TO-MAKE-A-VIDEO.md
-  NEW-CUBE.md, NEW-APP.md, QA-PROMPT.md, CHECK-A-CUBE.md    what the skill does, step by step
+  NEW-CUBE.md, NEW-APP.md, QA-PROMPT.md, CHECK-A-CUBE.md, SYNC-CAPABILITIES.md    what the skill does, step by step
 tools/                      working scripts that are not part of the website
   polaris-cube/             searches and drawings for the Polaris Cube (see its README)
   bandaged-5x5/photos/      Boaz's photos of his bandaged 5x5 (resized, no EXIF)

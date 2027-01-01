@@ -1,6 +1,6 @@
 ---
 name: cube
-description: Create a new cube (opens the session "Cube creator X" on the model Boaz names; guide, app, videos), start a new app or its QA, or check ("sync") a cube that we have against everything a cube must have. Use it whenever Boaz says "new cube", "activate the skewb", "set up the sessions for this cube", "test cube", "new app", "an app for this cube", "QA for the X app", "sync the 3x3", "sync cube", "check the 2x2", "is something missing in the Polaris", or anything like it. Not for "sync issues" (rules/issues.md).
+description: Create a new cube (opens the session "Cube creator X" on the model Boaz names; guide, app, videos), start a new app or its QA, or check ("sync") a cube that we have against everything a cube must have, or sync the list CAPABILITIES.md with the newest commits. Use it whenever Boaz says "new cube", "activate the skewb", "set up the sessions for this cube", "test cube", "new app", "an app for this cube", "QA for the X app", "sync the 3x3", "sync cube", "sync the capabilities", "update the capabilities", "check the 2x2", "is something missing in the Polaris", or anything like it. Not for "sync issues" (rules/issues.md).
 model: opus
 ---
 
@@ -16,6 +16,7 @@ The work is described in `how-to-create-a-cube/`. **Read only the file of your j
 | a new app for a cube that has a guide | `how-to-create-a-cube/GENERAL.md`, then `NEW-APP.md` there |
 | a QA for an app | `how-to-create-a-cube/QA-PROMPT.md` |
 | to check or sync a cube | `how-to-create-a-cube/GENERAL.md`, then `CHECK-A-CUBE.md` there |
+| to sync the list itself (CAPABILITIES.md) | `how-to-create-a-cube/SYNC-CAPABILITIES.md`: it runs in a new session, one at a time |
 | to add a general instruction | `how-to-create-a-cube/GENERAL.md`: his words, with the date, in "Boaz's own instructions"; push |
 
 What a cube must have is in `how-to-create-a-cube/CAPABILITIES.md`, the one list.
