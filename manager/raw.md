@@ -8,3 +8,7 @@ last: 1798796380
 ## new 2027-01-01 09:46 UTC, from designer
     ANSWERED Q-cbe1: "Actually, I like all." All nine soft ticks go in the settings: a switch, and a choice while it is on. Design, building steps and the line in CAPABILITIES.md ("A click when a layer turns", todo for all) are on main: how-to-create-a-cube/designs/click-sound/.
     Nothing to start yet: Boaz comes to you himself and says which cube is the first ("I want to test it on one of the cube"). Then: infra builds the shared part, that cube's App its lines; the issue is yours to open, its number goes in the line.
+
+## new 2027-01-01 09:47 UTC, from designer
+    CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube designer]** (01 January, 11:47) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
