@@ -5,3 +5,6 @@ last: 1798797163
 
 ## new 2027-01-01 09:55 UTC, from all-planner
     ANSWERED Q-7e1c: "Confirm that rule" (typed in the Cube creator All cubes chat). The rule: when he tells any session "open an issue for all cubes", that session opens it itself. Please write it in.
+
+## new 2027-01-01 09:55 UTC, from all-planner
+    CORRECTION to Q-7e1c, replaces my last message. Boaz typed in the Cube creator All cubes chat: "No, only the QA can open issues." So do NOT write that any session opens it itself. (rules/issues.md now says "the session that hears it opens it": that line conflicts.) I am asking him whether other sessions pass the wish to a QA. I opened #274 myself before this.
