@@ -1,6 +1,7 @@
 """What YouTube needs beside the films of film.py: title, description with links and chapters, tags, subtitles, thumbnails; English and Hebrew.
 
     python3 film_youtube.py OUT                # the texts and subtitles of the five videos, with the names they get in Drive
+    python3 film_youtube.py OUT --no-sound     # the same without the sounds: nothing is spoken; for new times after move_voice.py
     python3 film_youtube.py thumbs FOLDER OUT  # the thumbnails, from the pictures that film.py drew into FOLDER
 
 Nothing is uploaded from here. The times come from film.py, in frames. The source of the method is credited in every description.
@@ -72,7 +73,7 @@ def chapters(film, lang):
     return [f"{clock(t)} {w}" for t, w in out]
 
 
-def texts(out):
+def texts(out, sounds=True):
     page = open(os.path.join(TOOLS, "..", "guides", "polaris-cube", "index.html"), encoding="utf-8").read()
     os.makedirs(out, exist_ok=True)
     films = [F.Film(p) for p in W.PARTS]
@@ -96,11 +97,12 @@ def texts(out):
     assert sum(map(len, TAGS.values())) <= 500
     for n, v in enumerate(VIDEOS):
         base = os.path.join(out, v[0])
-        W.make(W.PARTS if n == 0 else [W.PARTS[n - 1]], "-", base)
+        W.make(W.PARTS if n == 0 else [W.PARTS[n - 1]], "-", base, sounds)
         os.replace(base + ".en.srt", base + ", English subtitles.srt")
         subprocess.run([sys.executable, os.path.join(TOOLS, "srt_to_ytt.py"), base + ".he.srt", base + ", Hebrew subtitles.ytt"], check=True)
-        os.replace(base + ".he.m4a", base + ", Hebrew voice.m4a")
-        os.replace(base + ".en.m4a", base + ", English voice.m4a")
+        if sounds:
+            os.replace(base + ".he.m4a", base + ", Hebrew voice.m4a")
+            os.replace(base + ".en.m4a", base + ", English voice.m4a")
         os.remove(base + ".he.srt")
 
 
@@ -184,4 +186,4 @@ def thumbs(folder, out):
 
 if __name__ == "__main__":
     F.P.check()
-    thumbs(*sys.argv[2:]) if sys.argv[1] == "thumbs" else texts(sys.argv[1])
+    thumbs(*sys.argv[2:]) if sys.argv[1] == "thumbs" else texts(sys.argv[1], "--no-sound" not in sys.argv)

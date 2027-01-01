@@ -28,6 +28,7 @@ import { Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { asked as linkOf, pageOf as pageOfStep } from './link.js';
 import { LESSONS, lesson } from './lesson.js';
+import { needed } from './view.js';
 import { cubeAt, history, number, pagesOf, starts } from './parts.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-3x3-tiles', SCREENS = ['photos', 'tutorial', 'library', 'bank', 'mix', 'hand', 'corners', 'check', 'lost', 'guide'];
@@ -217,6 +218,7 @@ $('choose').onclick = choose;
 
 // ---- 3. the guiding: a page for each part of the solution. One thing after the other: a sentence, the outline that it speaks of, and then the turns. For now without a voice (#251): each sentence waits as long as it takes to read it
 const drawing = new Drawing($('cube')), voice = new Voice(line); voice.on = false; drawing.signed = set.now.signs;
+drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [$('pace'), $('movesBtn'), lessons.box].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };      // the buttons on the picture (#258)
 /** The words of a page; without the signs nothing explains them */
 const pageOf = (p, lang) => { const r = page(p, lang), seen = l => l.filter(x => x[2] !== 'signs' || set.now.signs); return { ...r, lines: seen(r.lines), then: seen(r.then) }; };
 let mine = null, parts = [], at = 0, busy = false, moving = false, turned = 0, waits = null, linkedAt = -1;      // linkedAt: the page that a link opened: there the text says that it is an example
@@ -239,7 +241,7 @@ function paint() {
   const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = T(p.says ? 'Next page' : !to || to.s.end ? 'Skip to the solved cube' : `Skip to step ${number(to.s)}`); $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T(p.says ? 'Back to the start of the page. Twice: the previous page' : 'Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title); $('fast').setAttribute('aria-label', T('Fast forward'));
 }
 /** The arrow on a page that stands still before its first turn: the way of the piece to its place, or the first turn */
-const ahead = (p, done) => { const l = done ? [] : flight(p, known.E); return l.length || done || !p.moves.length ? l : turning(p.moves[0]); };
+const ahead = (p, done) => { const l = done ? [] : flight(p, known.E, -1, needed(parts, known.E)[at]); return l.length || done || !p.moves.length ? l : turning(p.moves[0]); };
 const picture = (marked, n) => { const still = !marked; marked ??= marks(parts[at], cubeAt(parts[at], turned), known.E, turned); const cube = cubeAt(parts[at], turned); drawing.signs = turned && turned < parts[at].moves.length ? [] : signs(parts[at], cube, known.E); if (still) drawing.arrows = ahead(parts[at], turned); drawing.show(dimmed(parts[at], cube, known.E, n), marked); };      // n: the sentence, in a lesson
 // The text rolls like the credits of a film: a new sentence comes in at the bottom and pushes the others up. The sentences of this page are dark, those before it pale (#94, #95). The reader can scroll back; then the text waits until they let go.
 let newText = true, inHand = false, letGo = 0;      // newText: the next sentence begins a new text
@@ -281,19 +283,21 @@ async function go(i, done = 0, fast = false, seen = true) {
   const wait = async ms => { for (let t = 0; t < ms && !bar.rush && !leaving; t += 50 * tempo()) { await bar.gate; if (!on()) return false; await pause(50); } await bar.gate; return on(); };
   drawing.stop(); drawing.arrows = []; drawing.signs = []; paint(); bar.says('Pause'); bar.show(false); if (fast) $('told').replaceChildren();
   const S = pageOf(p, words.lang), all = marks(p, cubeAt(p, done), known.E, done), only = c => all.filter(m => m.colour === c); let drawn = done ? all : [];
-  if (seen) picture(drawn, done ? undefined : 0);
+  drawing.sat = null; const faces = needed(parts, known.E)[i], start = cubeAt(p, done), n0 = done ? undefined : 0;      // other hidden faces: softly (#271). The words don't wait for it, all else that is drawn does
+  const placed = drawing.look(faces, dimmed(p, start, known.E, n0), drawn, still || fast || !seen ? 0 : PACE.zoom).then(ok => { if (!ok || !on()) return false; if (seen) picture(drawn, n0); return true; });
   const look = bar.looks(i); if (i === bar.jumped && !p.end && !p.says) { newText = true; line(['', T(i === linkedAt ? 'This is an example.' : 'Your cube must look like this now.')]); if (look && !(await wait(PACE.autoLook))) return; }
   if (!done) for (const [n, said] of S.lines.entries()) {      // the first sentence: what it speaks of, in pink; the second: where it goes, in cyan; the last: the arrow of the first turn
-    const colour = ['orange', 'cyan'][n], now = p.says ? marks(p, p.before, known.E, 0, n) : n ? all : only('orange'), fresh = p.says ? p.says[n].fresh && now.length > 0 : now.length > drawn.length, cube = dimmed(p, cubeAt(p, 0), known.E, n), last = n === S.lines.length - 1, way = n || p.says ? flight(p, known.E, p.says ? n : -1) : [], saying = speak(said); let over = false; saying.then(() => { over = true; });
+    const colour = ['orange', 'cyan'][n], now = p.says ? marks(p, p.before, known.E, 0, n) : n ? all : only('orange'), fresh = p.says ? p.says[n].fresh && now.length > 0 : now.length > drawn.length, cube = dimmed(p, cubeAt(p, 0), known.E, n), last = n === S.lines.length - 1, way = n || p.says ? flight(p, known.E, p.says ? n : -1, faces) : [], saying = speak(said); let over = false; saying.then(() => { over = true; });
     const shown = (async () => {
       if (!await wait(PACE.firstWords)) return false; if (leaving || bar.rush) return true;
-      if (p.says) drawing.arrows = fresh ? [] : way; if (p.says && !fresh) drawing.show(cube, drawn = now);      // other pieces are in colour now
+      if (!await placed) return false; if (p.says) drawing.arrows = fresh ? [] : way; if (p.says && !fresh) drawing.show(cube, drawn = now);      // other pieces are in colour now
       if (fresh) { const was = p.says ? [] : drawn; drawn = now; if (!await drawing.fade(cube, was, now, PACE.outlineNamed)) return false; if (way.length && !await drawing.grow(cube, now, way, PACE.arrow)) return false; if (!still && !await drawing.flash(cube, now, colour, () => over || leaving || bar.rush, () => bar.paused)) return false; }
       return !last || !p.moves.length || drawing.grow(cube, drawn = all, p.moves[0], PACE.arrow);
     })();
     const [said1, there] = await Promise.all([saying, shown]); if (!said1 || !there || !on()) return;
   }
   if (p.moves.length > done && !(await wait(PACE.beforeMoves))) return;
+  if (!await placed) return;
   while (turned < p.moves.length) {
     await bar.gate; if (!on()) return; drawing.arrows = []; drawing.signs = []; const cube = cubeAt(p, turned), m = p.moves[turned]; quiet(); moving = true;
     if (turned > done && 'xyz'.includes(m[0]) && !bar.rush && !leaving && !await drawing.grow(dimmed(p, cube, known.E), marks(p, cube, known.E, turned), m, PACE.arrow)) return; await bar.gate; if (!on()) return; drawing.arrows = [];      // each turn of the whole cube has its own ring
@@ -322,7 +326,7 @@ function next() {
 /** It stops. done: the page stands still after so many of its turns, and Next goes on from there; without it: the end of the page */
 function halt(done = null) {
   go.run++; auto.end(); busy = moving = leaving = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); drawing.arrows = []; if (!parts.length) return;
-  const all = parts[at].moves.length; turned = done === null ? all : Math.min(done, all); waits = done !== null && !parts[at].end && (turned < all || !all) ? turned : null; paint(); picture(); whole(); bar.says(waits === null ? 'Repeat' : 'Go on'); bar.show(true);
+  drawing.sat = null; drawing.faces = needed(parts, known.E)[at]; const all = parts[at].moves.length; turned = done === null ? all : Math.min(done, all); waits = done !== null && !parts[at].end && (turned < all || !all) ? turned : null; paint(); picture(); whole(); bar.says(waits === null ? 'Repeat' : 'Go on'); bar.show(true);
 }
 /** The other way: from this page on, or from the next one if a turn of this one is made or begun */
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => {

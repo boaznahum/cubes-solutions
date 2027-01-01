@@ -78,23 +78,26 @@ def stamp(t):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
-def make(parts, silent, out):
+def make(parts, silent, out, sounds=True):
+    """sounds=False: only the subtitles, by the lengths in voice_lengths.json; nothing is spoken."""
     said, frames = [], 0
     for p in parts:
         f = F.Film(p)
         F.check(f)
         said += [(words, (frames + at) / F.FPS) for words, at in f.said]
         frames += len(f.line)
-    total, sound = frames / F.FPS, speak(list({w: 1 for w, _ in said}))
+    total = frames / F.FPS
+    sound = speak(list({w: 1 for w, _ in said})) if sounds else {w: (None, F.KNOWN[F.voices(w)[0]], None, F.KNOWN[F.voices(w)[1]]) for w, _ in said}
     for lang, k in (("en", 0), ("he", 2)):
         for (w, t), (_, after) in zip(said, said[1:] + [("", total)]):
             assert t + sound[w][k + 1] + 0.2 < after, (lang, w, "no room")
-        wav = f"{out}.{lang}.wav"
-        voice.track([(t, sound[w][k]) for w, t in said], total, wav)
-        target = f"{out}.{lang}.m4a"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "96k",
-                        "-metadata:s:a:0", "language=" + {"en": "eng", "he": "heb"}[lang], target], check=True)
-        os.remove(wav)
+        if sounds:
+            wav = f"{out}.{lang}.wav"
+            voice.track([(t, sound[w][k]) for w, t in said], total, wav)
+            target = f"{out}.{lang}.m4a"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "96k",
+                            "-metadata:s:a:0", "language=" + {"en": "eng", "he": "heb"}[lang], target], check=True)
+            os.remove(wav)
         with open(f"{out}.{lang}.srt", "w", encoding="utf-8", newline="\n") as s:
             for i, ((w, t), (_, after)) in enumerate(zip(said, said[1:] + [("", total)])):
                 rows = w.split("|") if lang == "en" else ["\u202b" + re.sub(r"(?<![A-Za-z])([RLBFrfy][2']?)(?![A-Za-z])", "\u2066\\1\u2069", x) + "\u202c" for x in F.HEBREW[w].split("|")]

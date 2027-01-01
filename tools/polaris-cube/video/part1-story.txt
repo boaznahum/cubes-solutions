@@ -14,12 +14,12 @@ text Mixed up, it looks like this.|We solve it in three steps.
 card off
 title The pieces
 show solved
-text In the middle of each face is a star, with four arms.|There are six stars.
 outline stars
-text The eight big pieces are the corners.|A corner shows three colours.
+text In the middle of each face is a star, with four arms.|There are six stars.
 outline corners
-text The small pieces beside them are the leaves. Each corner has three.|A leaf shows two colours.
+text The eight big pieces are the corners.|A corner shows three colours.
 outline leaves
+text The small pieces beside them are the leaves. Each corner has three.|A leaf shows two colours.
 
 title It doesn't turn yet
 text In the cube shape nothing turns.|First twist every corner half a click,|anticlockwise, as you look straight at it.
@@ -32,18 +32,18 @@ text First we go quickly over the three steps.|Then we go slowly through each on
 show mixed
 
 title Step 1: the corners
-text Goal: all eight corners in their own places.|Grey pieces don't matter yet.
 goal corners
+text Goal: all eight corners in their own places.|Grey pieces don't matter yet.
 play 1
 
 title Step 2: the stars
-text Goal: every star on its own face.|The corners stay in their places.
 goal stars
+text Goal: every star on its own face.|The corners stay in their places.
 play 2
 
 title Step 3: the leaves
-text Goal: every corner has its own three leaves.|The corners and the stars stay where they are.
 goal leaves
+text Goal: every corner has its own three leaves.|The corners and the stars stay where they are.
 play 3
 
 title Close the puzzle
