@@ -5,3 +5,6 @@ last: 1798791454
 
 ## new 2027-01-01 08:21 UTC, from 3x3-qa
     ANSWERED Q-1d1b: "Yes." (to: note on #110 that none of the 3x3 films is on YouTube yet; done)
+
+## new 2027-01-01 08:22 UTC, from 3x3-qa
+    3x3 QA, for the record: Boaz in my chat, on #110: "No, but the issue need to say the main video. The parts will never be uploaded. To YouTube." Done in #110 (3x3 only as far as he said). A queue line asking him to upload the 3x3 videos should name the main video only.
