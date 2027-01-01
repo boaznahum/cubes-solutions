@@ -1,3 +1,7 @@
+## 2027-01-01 01:25:02 UTC, from manager, to infra, message blue-yellow-188:manager:63
+
+[manager] Boaz added to #269: the skill opens a new session "Cube creator X" (X = the cube) on the model Boaz names. See the comment there.
+
 ## 2027-01-01 01:22:40 UTC, from manager, message blue-yellow-188:manager:62
 
 [manager] Boaz, 1 January, to "May infra begin with sideways phone, Back, Moves list and arrows, with the 3x3 as model?": "Infra may begin". So: #263, #231, #257, #260; the 3x3 is the model for #230 and #259. The later steps of your order wait for Boaz.
