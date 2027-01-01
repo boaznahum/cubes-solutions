@@ -35,10 +35,10 @@ ROWS = {
         ('archived', 'Shut down. Eight films in Drive wait for your review (#252).', 'session_01YRgLpbE3BE4o2u6yNRAFWT'),
     ],
     "3x3": [
-        ('archived', 'Shut down. App 1.41 is live; 1.42 (Moves list, arrows) is not on main and needs a full test.', 'session_01YRgLpbD7cvPoDFkRN3GK8B'),
-        ('archived', 'Shut down. Done, all on main.', 'session_01YRgLpakjsH54qFHYiQzAkR'),
-        ('archived', 'Shut down. The 1.42 work is committed, half done.', 'session_01YRgLpcrL1yDjfq5XQB2v8m'),
-        ('archived', 'Shut down. The videos can be uploaded from For YouTube.', 'session_01YRgLpcSxqqT53kBRfWFyoS'),
+        ('work', 'Started: finish all tonight.', 'session_01YRgLpZZyBXC1wxDuk7WCpG'),
+        ('work', 'Started.', 'session_01YRgLpbUDDfnTwNiLzEkPBf'),
+        ('work', 'Started.', 'session_01YRgLpYYNREjEqFyjy3zX7B'),
+        ('work', 'Started.', 'session_01YRgLpaUypomjopnZHijb1r'),
     ],
     "2x2": [
         ("archived", "Shut down.", "session_01YRgLpYL41LUCwm6tWg2kxS"),
@@ -73,11 +73,11 @@ ROWS = {
 }
 
 OTHERS = [
-    ('Manager', 'archived', 'Shut down on your word, with all its teams. Say “start the manager” to the SessionsWatcher.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
+    ('Manager', 'work', 'The manager. Write "next" in its chat for your queue.', 'session_01YRgLpbsPz4AqibcXk5y3jh'),
     ('SessionsWatcher', 'wait', 'Makes this page. No timers.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
     ('Home computer', 'wait', 'Open, nothing asked of it.', 'session_01YRgLpbKV71d4GnZf6phYaJ'),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
-    ('Shared code', 'archived', 'Shut down. Published 2x2 1.31, Skewb 1.31 and bandaged 2.36 for your review.', 'session_01YRgLpa3nkcvXXHL6YuQfDF'),
+    ('Shared code', 'work', 'Started: finish all tonight.', 'session_01YRgLpYcaB3Vj7JjuNynimj'),
     ('Logo design', 'closed', 'Deleted. The logo is on main.', ''),
     ('Google Photos', 'archived', 'No Google Photos connector was found.', 'session_01YRgLpYme8ednsZw5xwpSL8'),
     ("Cache question", "archived", "Explained the cache in a file for you.", "session_01YRgLpbPRUkxCvQMaz6io7w"),
@@ -88,6 +88,11 @@ OTHERS = [
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ('3x3 QA', "1 January.", 'session_01YRgLpbD7cvPoDFkRN3GK8B'),
+    ('3x3 guide', "1 January.", 'session_01YRgLpakjsH54qFHYiQzAkR'),
+    ('3x3 app', "1 January.", 'session_01YRgLpcrL1yDjfq5XQB2v8m'),
+    ('3x3 video', "1 January.", 'session_01YRgLpcSxqqT53kBRfWFyoS'),
+    ('Shared code', "1 January.", 'session_01YRgLpa3nkcvXXHL6YuQfDF'),
     ('3x3 QA', "1 January.", 'session_01YRgLpaRTVnYXaxeZYJJTSN'),
     ('3x3 app', "1 January.", 'session_01YRgLpZtB4rHHy4MhQmRa1z'),
     ('Polaris QA', "1 January.", 'session_01YRgLpZPa7NpfJAZRyzACmX'),
@@ -238,7 +243,7 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
     ("Try Auto in the apps", "The new switch that plays the solution by itself, and the speed button.", SITE + "apps/"),
     ("Review the apps", "New versions of all five apps are live.", SITE + "apps/"),
-    ("Questions waiting for you", "2e, 2j, 2u and 2w are queued. Say “start the manager” to the SessionsWatcher when you want them.", CHAT + "session_01YRgLpbjL45Pn46JaxfxZiM"),
+    ("Your queue", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpbsPz4AqibcXk5y3jh"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27). Never assumed (Boaz, 2026-12-28: "It should check, not assuming"):
