@@ -120,7 +120,16 @@ show() {    # ID: all that a session of this role must know
   [ "$job" != qa ] || ! git cat-file -e "$ref:roles/$cube-creator.md" 2>/dev/null || echo "- Your model is Opus, not Sonnet: a new cube is made on Opus, its QA too (Boaz, 2027-01-01)."
   [[ ! $job =~ ^(creator|planner)$ ]] || echo "- Your cube: $cube. Your model and effort are what Boaz chose for this start: change nothing. Boaz answers in your chat."
   [[ ! $job =~ ^(guide|app|video|auditor)$ ]] || echo "- Your QA: role $cube-qa, in the talk. You don't write to Boaz or the manager."
-  for t in $(field talk); do echo "- Your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
+  for t in $(field talk); do echo "- Your talk ${t%%:*}, in it you are ${t##*:}: bash tools/talk.sh send ${t/:/ } TO < message.md. What is new in it: role.sh news."; done
+}
+bring_main() {   # BRANCH: the newest main into it. A clone in the cloud is short: when the two have no common commit in it, git says "unrelated histories"; then more of both is fetched
+  local since; git fetch -q origin main
+  for since in "10 days ago" "60 days ago"; do
+    git merge-base HEAD origin/main > /dev/null && break
+    git fetch -q --shallow-since="$since" origin main "$1" 2> /dev/null
+  done
+  if git merge -q --no-edit origin/main > /dev/null 2>&1; then brought="The newest main is in it ($(git rev-parse --short origin/main))."
+  else git merge --abort 2> /dev/null; brought="MAIN IS NOT IN IT, the merge has conflicts or no common commit: git merge origin/main, and solve it first."; fi
 }
 start_page() { git show "origin/main:rules/start/$1.md" 2>/dev/null || cat "rules/start/$1.md" 2>/dev/null; }
 unread() {  # ID: its messages older than 15 minutes, newer than its last step (that one is written at most each 10 minutes)
@@ -200,10 +209,11 @@ take|be)
   else git fetch -q origin main; from=origin/main; fi
   if git show-ref -q --verify "refs/heads/$b"; then git switch -q "$b" && git merge -q --ff-only "$from" || { echo "Not taken: look at the branch $b here first."; exit 1; }
   else git switch -q --no-track -c "$b" "$from" || exit 1; fi
+  bring_main "$b"
   git push -q -u origin "$b" || exit 1
   write "$id" "working since $(date -u '+%Y-%m-%d %H:%M UTC')" "$session"; echo "$id" > "$gitdir/role"; get
   git fetch -q origin main; show "$id"; due "$id"
-  echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. Bring in what is new: git merge origin/main"
+  echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. $brought"
   echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
   echo "- Then look at the README of your cube's folder, its open issues (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."
   ;;
