@@ -7,11 +7,12 @@ import { AXIS, cap, corner, dot, nameOf, on, step as move } from './cube.js';
 import { GUIDE } from './guide.js';
 import { camera, draw } from './render.js';
 import { NAMES } from './say.js';
-import { FRONT, FRONT_D, HIDDEN, UNSEEN, badge, called, disc, face, layout, onFace, placed, places, plain, room, word, lookFrom } from './flat.js';
+import { FRONT, FRONT_D, HIDDEN, UNSEEN, called, disc, face, layout, onFace, placed, places, plain, room, word, lookFrom } from './flat.js';
 import { carried, pieceAt } from './script.js';
 import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
+import { badge } from '../../shared/signs.js';
 
 /** The view before it, everywhere else still so: GUIDE.view (yaw -25, pitch 22). To go back to it in Step 3: `drawing.view = null` in app.js extras(). Boaz, 31 December: the new one is good, "but remember also the previous view". */
 export const VIEW3 = { ...GUIDE.view, yaw: -10 };      // Step 3: from a little more to the right, so that all three leaves at Right are seen on the puzzle, and the left star still is (measured: tools/polaris-cube/step3_view.cjs, #227)
@@ -26,6 +27,7 @@ export class Drawing extends Moving {
   /** small: only the puzzle, for the lists. closed (a property): it is always in the cube shape, which needs less room */
   constructor(canvas, small = false) { super(canvas, small, PACE.flash); Object.assign(this, { matters: null, close: null, faces: [], fine: 3, mask: sheet(), ring: sheet(), side: sheet() }); }
   stand = places(); out = ''; only = null; page = ''; boxes = () => [];      // where the floating faces are, which of them further out, which there are at all (null: every one), and the buttons over the drawing on this kind of page
+  signed = true;                                                      // the small signs on the stars: the reader can turn them off (#272)
   patience = 500;                                                     // the phone took the picture away: so long until it is drawn anew
   again() { if (this.el.clientWidth) super.again(); }
   size() {
@@ -64,7 +66,7 @@ export class Drawing extends Moving {
   get forward() { return this.out.includes('D') ? FRONT_D : FRONT; }
   front() { if (!this.out.includes('D') && this.arrows.some(a => a.axis && nameOf(a.axis) === 'DRF')) return; const [x, y] = this.forward; word(this.g, T('front'), this.x + x * this.s, this.y - y * this.s, { colour: quiet(), size: this.words * 1.1, bold: 700 }); }
   /** The small signs on the stars that we see: they go with their stars. */
-  signs(pose, marks) { for (const m of marks) if (m.badge) { const v = on(pose[m.star], AXIS[m.star.slice(5)]), f = Math.min(1, (dot(v, this.cam.slice(6)) - .15) * 8); if (f > 0) badge(this.g, this.at(v.map(x => x * 1.04)), m.badge, .19 * this.s, f * (m.alpha ?? 1)); } }
+  signs(pose, marks) { if (this.signed) for (const m of marks) if (m.badge) { const v = on(pose[m.star], AXIS[m.star.slice(5)]), f = Math.min(1, (dot(v, this.cam.slice(6)) - .15) * 8); if (f > 0) badge(this.g, this.at(v.map(x => x * 1.04)), m.badge, .19 * this.s, f * (m.alpha ?? 1)); } }
   /** The numbers of the corners in Step 1: they go with their pieces. this.numbers: {piece: number}. */
   numbered(pose) {
     for (const [q, n] of Object.entries(this.numbers || {})) { const v = on(pose[q], GUIDE.pieces[q].middle), l = Math.hypot(...v), out = v.map(x => x / l * 1.7); if (dot(out, this.cam.slice(6)) > -1) disc(this.g, this.at(out), n, Math.max(.19 * this.s, .72 * this.words)); }
@@ -75,7 +77,7 @@ export class Drawing extends Moving {
     const g = this.g, s = this.s, at = p => this.at(p), lay = layout(come ? turning.next : cube), c = this.apart ||= sheet(), G = c.getContext('2d'), l = marks.filter(m => m.colour).map(m => [m.piece ? lay.of[m.piece] : m.place, INK[m.colour], m.alpha, m.place && over.includes(lay.at[m.place])]).filter(m => !m[3]); this.floats = [];
     if (c.width !== this.el.width || c.height !== this.el.height) { c.width = this.el.width; c.height = this.el.height; } else G.clearRect(0, 0, c.width, c.height);
     for (const f of faces) {
-      face(G, at, lay, f, { place: this.stand[f], s, grey, pale: this.stays, marks: l }); called(G, at, f, T, { place: this.stand[f], s, colour: quiet(), size: this.words }); const [x, y] = at(this.stand[f].at); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] }); for (const m of this.last[1]) if (m.badge && pieceAt(come ? turning.next : cube, f) === m.star) badge(G, [x, y], m.badge, .19 * s, m.alpha);
+      face(G, at, lay, f, { place: this.stand[f], s, grey, pale: this.stays, marks: l }); called(G, at, f, T, { place: this.stand[f], s, colour: quiet(), size: this.words }); const [x, y] = at(this.stand[f].at); this.floats.push({ f, x, y, star: NAMES[lay.see[f]] }); if (this.signed) for (const m of this.last[1]) if (m.badge && pieceAt(come ? turning.next : cube, f) === m.star) badge(G, [x, y], m.badge, .19 * s, m.alpha);
       for (const [q, n] of Object.entries(this.numbers || {})) if (lay.of[q].includes(f)) disc(G, at(onFace(corner(lay.of[q]), f, .64, this.stand[f])), n, Math.max(.17 * s, .66 * this.words) * (f === 'B' ? .9 : 1));
     }
     g.save(); g.globalCompositeOperation = 'destination-over'; g.globalAlpha = alpha; g.drawImage(c, 0, 0); g.restore();
