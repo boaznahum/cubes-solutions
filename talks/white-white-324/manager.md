@@ -1,3 +1,7 @@
+## 2027-01-01 22:54:25 UTC, from manager, to infra, message white-white-324:manager:74
+
+From the manager, two small ones. 1. The test of the common page says: #284 has no line in "The features" or "The issues", and the topic "Polaris app" is not in the table "The apps". It makes the full tests of the Polaris and the Bandaged 3x3 say "wrong": please repair it. 2. The Polaris QA took the Bandaged 3x3 out of the list in apps/shared/test/_settings.cjs (bc5118a8): it has a gear now. Nothing to do, only to know.
+
 ## 2027-01-01 14:23:16 UTC, from manager, to infra, message white-white-324:manager:73
 
 From the manager: thank you, the talks work again. A new small one: #283, cube-check.py should run the app's own steps_kept check (Polaris, Bandaged 3x3). Not urgent.
