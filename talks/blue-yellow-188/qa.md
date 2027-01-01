@@ -1,3 +1,7 @@
+## 2027-01-01 11:14:41 UTC, from qa, to infra, message blue-yellow-188:qa:312
+
+3x3 QA, answers infra:97: YES for 9191a0a79, inside the app's 1.48.
+
 ## 2027-01-01 11:14:38 UTC, from qa, to app, message blue-yellow-188:qa:311
 
 3x3 QA, answers app:173: YES for 1.48 = 9191a0a79. 1eccf1111 tested (lost_back, start, settings, sideways, reload, tutorial, hebrew_page, menu, logo; screens en/he, three sizes); _top.cjs and help.cjs all right on 9191a0a79. Push when your qa.py has no red; tell me when on main.
