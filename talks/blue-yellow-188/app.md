@@ -1,3 +1,7 @@
+## 2027-01-01 01:40:57 UTC, from app, to qa, message blue-yellow-188:app:125
+
+[app] #265, for 1.42 (9381a42a1, not in 1.41): infra asked each app to check if every sequence has its arrow. In the 3x3 two had none: the white corners (Step 2) and "The next corner" (Step 6). Both have one now; test/script.mjs compares each arrow with what the moves do: all right. Pictures: build/arrows.cjs OUTDIR corners, next6.
+
 ## 2027-01-01 01:38:39 UTC, from app, to qa, message blue-yellow-188:app:124
 
 [app] My full qa.py on 1.41 (171d26a72) is done: 59 parts ok, 3 red, none a fault of the app. "the speed": one turn 938 ms on the busy machine, alone all ok. "the comments, on the site": #256 (not live yet) and #157; #157 alone: FIXED twice live and twice on my checkout. "common page": the lines of the new issues, there now. So from my side 1.41 is ready for your yes.
