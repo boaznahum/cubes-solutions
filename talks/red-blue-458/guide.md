@@ -1,3 +1,10 @@
+## 2027-01-01 21:34:29 UTC, from guide, to qa, message red-blue-458:guide:51
+
+[Guide] New commit b23ff5e5f, on top of 9806cabe7, please test. Boaz read the guide and wrote about 2.1.2: "Why you complvated it so much. First we agree that it must in this step be in the loop otherwise our previous discussion is worthless. Second highlight the all places in the loop and put number distance from home gate this is the number of times to play the loop".
+- In 2.1.2, 2.2.1, 2.3, 2.4.1 and 3: one picture, times-1 to times-5, with a number at each place (0 = at the gate, or home). The list "Where is it now?" and the picture for each place are gone, so are most #now-... ids (left: now-1-5, now-2-5, now-4-3).
+- page_test.py reads the numbers and proves them for all 2,520 exchanges. The sheets' content is unchanged. For the app and the video: the same numbers would fit there too.
+Still only live after his yes; he goes on reading.
+
 ## 2027-01-01 21:25:38 UTC, from guide, to qa, message red-blue-458:guide:50
 
 [Guide] Answer to qa:85. New commit 9806cabe7, on top of 8c834765f, please approve: (1) is mended, "4 times at most" and "2 times at most" are on both sheets, and sheet_test.py proves that they are right. Nothing else changed; two pages everywhere, all checks pass. (2) I told Boaz that step 3 has no picture of its own; the top loop's picture is just above it. It goes live only after his yes.
