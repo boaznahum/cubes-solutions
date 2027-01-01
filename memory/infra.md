@@ -1,4 +1,4 @@
-Saved 2027-01-01 09:20 UTC, commit a1065265f
+Saved 2027-01-01 09:22 UTC, commit 3be968d96
 
 **Goal from Boaz, 1 January 2027 (manager:68): "start cube 3x3 and infra and give them goal to finish all tonight".** The 3x3 QA approves. Talk: blue-yellow-188.
 
@@ -9,9 +9,9 @@ Saved 2027-01-01 09:20 UTC, commit a1065265f
 
 **1.45 is live with #272** (Polaris 2.2), tested live, issue line set. The 18 tests on Boaz's computer: all right (hw:148).
 
-**On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). The live test of 1.46 (test/tutorial.cjs live, live1.log and live2.log in the scratchpad) ran at 11:20. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
+**On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). 1.46 is tested live; #273 has live-check and a comment. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
 
-**Next:** the signs (#266) for the 2x2, Skewb and both bandaged apps, each with the switch of #272: ask the manager whether infra or their teams build them; short-start point 5 after the Polaris test.
+**Next:** the signs (#266) for the 2x2, Skewb and both bandaged apps, each with the switch of #272: asked the manager at 11:22 whether infra or their teams build them; short-start point 5 after the Polaris test.
 
 **Waits for Boaz:** Q-d4b5: the YouTube link of the 2x2 video(s), then tools/published.py add. Q-517c (asked in my chat, 11:04): switch off about 27 unused tools in THIS session only, .claude/settings.local.json, list in manager:76; compare with tools/designer/context_look.py before and after a new start; not before his yes here. Q-5936: soft zoom (#268) for the other apps, the 2x2 first? Q-9e3d: bandaged "What is left" (#80). #265 for the other apps.
 
