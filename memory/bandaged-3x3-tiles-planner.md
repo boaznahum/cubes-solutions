@@ -1,4 +1,4 @@
-Saved 2027-01-01 02:26 UTC, commit 8c0d91c4
+Saved 2027-01-01 02:28 UTC, commit 8c0d91c4
 
 # Memory of bandaged-3x3-tiles-planner (1 January 2027)
 ## Now
@@ -30,3 +30,4 @@ His start of it: "The 3x3 app is very nice ... the source and destination pieces
 - How the wrong yes got in: the cyan and pink cells were yes before 0.6; the app session writes its own cells (b23fcf42 turned 25 cells to yes itself).
 - Question open for him: the Tutorial's lessons (0.6), a line for all apps?
 - Boaz: "You just need to collect features". A sync = collect the features of the commits as lines; no question about it, no checks. Added the line for the Tutorial lessons (on main). The branch extras stay on the branch; do not ask again.
+- Boaz: "Commit and push all to main": done, the branch extras are on main now (rule yes must be proven, outline rows and cells, cube-check runs row tests, outlines.cjs). app-page-check has one old error, not mine: 3x3 app #263 is live, its cell must be yes.
