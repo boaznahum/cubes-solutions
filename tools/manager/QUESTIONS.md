@@ -60,7 +60,7 @@ Nothing.
 
 **[Cube infra]** Q-5936 (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
 
-Answered: (Q-517c and Q-b81c, 1 January, 11:30, in the infra chat: "Yes", the extras off for all sessions; `pages` without asking only for the page "Cube sessions".)
+Answered: (Q-517c and Q-b81c, 1 January, 11:30, in the infra chat: "Yes", the extras off for all sessions; `pages` without asking only for the page "Cube sessions", and only the SessionsWatcher and the manager: 11:36, in the Designer's chat, "Why the QA? Only the session watcher and the manager.")
 
 Answered: (Q-1d1b, 1 January, in the 3x3 QA chat: none of the 3x3 films is on YouTube; "The parts will never be uploaded", only the main video.)
 Answered: (Q-e0dc, #267 too, 1 January, in the manager chat: "Build #266 and #267"; to infra.)
