@@ -1,6 +1,6 @@
-Saved 2027-01-01 10:51 UTC, commit d9914f553
+Saved 2027-01-01 10:55 UTC, commit 4c46daddf
 
-**State, 2027-01-01, 12:20 Israel time.** Live: 1.46. **In work: #274, the click sound: 1.47 = 3f840b6cd on my branch,** infra's b353bbedb inside, sent to the QA. Full qa.py done, green (see app's last message to the QA). Boaz has the film of the real app (tools/beginner-3x3/app_film.cjs), no answer yet. After the QA's yes: push to main, live page, live-check, and in #274 change 'In work now, not ready yet' to 'on main'. Not tried: a real phone. Also his word, passed to the manager: open the designer.
+**State, 2027-01-01, 12:57 Israel time.** Live: 1.46. **#274, the click: 1.47 = 4c46daddf**, the click only while the voice is on (Boaz), waits for the QA's second yes (it said yes to 3f840b6cd). Then push THAT commit to main, look at the live page, and the manager gets the text for #274. **#275, the icons:** infra's part is ready: 7a9b4c4d8 on claude/role-infra-top (has the click too; merge only it). Mine, as 1.48: after menu(...): top({ lost: $('lostBtn'), again: $('again'), back: $('out'), home: $('restart'), settings: set }) from ../../shared/top.js; index.html stays; the texts that say press Home/Back/I'm lost; the help with five icons; test apps/shared/test/_top.cjs. Boaz wants no clicks on a silent phone: a page can't read that switch, to be tried on a real iPhone.
 
 ## Waits for Boaz
 His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
