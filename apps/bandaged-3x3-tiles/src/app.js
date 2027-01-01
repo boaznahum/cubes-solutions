@@ -113,7 +113,7 @@ $('files').onchange = $('shot').onchange = async e => {
   if (bad.length) $('problem').textContent = bad.join(' ');
 };
 function corners(p) {
-  open = p; screen('corners'); $('corners').querySelector('h2').textContent = T(`Photo ${p.n}: Put the four dots on the corners of the face`);
+  open = p; p.was = { q: p.q.map(q => [...q]), sure: p.sure, moved: p.moved }; screen('corners'); $('corners').querySelector('h2').textContent = T(`Photo ${p.n}: Put the four dots on the corners of the face`);
   const c = $('big'); c.width = p.img.w; c.height = p.img.h; net(c, p, true);
   let held = -1;
   const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
@@ -122,6 +122,7 @@ function corners(p) {
   c.onpointerup = c.onpointercancel = () => { held = -1; };
 }
 $('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } const same = open.sure && !open.moved; open.sure = true; open.moved = false; screen('photos'); same && onward ? onward() : look(); };
+$('cornersBack').onclick = () => { Object.assign(open, open.was); screen('photos'); thumbs(); };      // the dots as they were (#231)
 $('remove').onclick = () => { screen('photos'); away(open); };
 
 // ---- 2. Is this your cube? The reader can put a square right: the app then shows the nearest real cube that has this colour there, so one tap may put right more than one square
@@ -155,7 +156,7 @@ function room() {
   for (let k = 0; k < 4 && over() > 0; k++) { const { width, height } = el.getBoundingClientRect(); if (width <= 170) return; $('check').style.setProperty('--pic', Math.max(170, Math.floor(width - over() * width / height)) + 'px'); }
 }
 $('checkCube').onclick = e => { const id = view.squareAt(e.offsetX, e.offsetY); now.picked = id && id.slice(1) !== '22' ? id : null; now.refused = false; checked(); };      // (the middle squares name the faces: they are right)
-$('no').onclick = () => (now.hand ? enter() : screen('photos'));
+$('no').onclick = () => { if (!now.hand) return screen('photos'); if (!own.read(HAND)?.c) own.write(HAND, { c: { ...now.cube.colours }, side: 0, turned: false }); enter(); };      // the squares are still there, also when the guiding had begun
 $('yes').onclick = () => { if (now.hand) own.write(HAND, {}); begin(asKept()); };
 
 // ---- my cubes: the last five without a name, and those with a name. A kept cube: {parts: [{colours, way}], from, at, time, id}
@@ -334,6 +335,7 @@ function compare(k) {
   $('lostNo').disabled = k === past.length - 1; new Drawing($('lostCube')).show(cube);
 }
 $('lostBtn').onclick = () => { const t = turned; halt(t); past = history(parts, at, t); compare(0); };
+$('lostBack').onclick = () => { screen('guide'); halt(turned); };      // the same place, and it waits (#231)
 $('lostNo').onclick = () => compare(back + 1);
 $('lostYes').onclick = () => { const { page: i, done } = past[back]; screen('guide'); if (done < parts[i].moves.length || !parts[i].moves.length) go(i, done); else { at = i; halt(); kept(); } };
 $('lostPhotos').onclick = () => { photos = []; look(); screen('photos'); };
