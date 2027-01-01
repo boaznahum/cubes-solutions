@@ -59,6 +59,8 @@ Nothing.
 
 **[Cube infra]** Q-5936 (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
 
+Answered: (Q-cbe1, the click sound, 1 January, in the Designer's chat: "Actually, I like all.": all nine soft ticks in the settings. Waits: Boaz names the first cube to test it on.)
+
 Answered: (Q-517c and Q-b81c, 1 January, 11:30, in the infra chat: "Yes", the extras off for all sessions; `pages` without asking only for the page "Cube sessions", and only the SessionsWatcher and the manager: 11:36, in the Designer's chat, "Why the QA? Only the session watcher and the manager.")
 
 Answered: (Q-1d1b, 1 January, in the 3x3 QA chat: none of the 3x3 films is on YouTube; "The parts will never be uploaded", only the main video.)
@@ -236,8 +238,6 @@ Answered: (the manager's timer, 31 December: "if message arrive you wake up acco
 Answered: (the home computer, 31 December: it listens by itself, a wait that ends only with a message; no script needed.)
 
 2v. *Task.* **[Bandaged 3x3 guide]** (1 January, 02:25) Its chat is on high effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi
-
-Q-cbe1. *Question.* **[Designer]** (1 January, 10:51) You liked the soft tick, D. Which one for all apps: D, or one of D1 to D8? All on one page: https://claude.ai/artifact/1Zc5GaRBfRBxictiFaLNrF
 
 Q-d4b5. *Question.* **[Infra]** (1 January, 11:18) The YouTube link of the 2x2 video or videos? You said on 28 December that they are published; the link was never written down. Needed to know what changed since (#273).
 
