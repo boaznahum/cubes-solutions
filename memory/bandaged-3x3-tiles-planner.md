@@ -1,4 +1,4 @@
-Saved 2027-01-01 02:19 UTC, commit 042ecf9d
+Saved 2027-01-01 02:24 UTC, commit 5bed6c8d
 
 # Memory of bandaged-3x3-tiles-planner (1 January 2027)
 ## Now
@@ -22,3 +22,10 @@ His start of it: "The 3x3 app is very nice ... the source and destination pieces
 - yes only when a test proves it: a script goes through the list, and for each yes runs the test with the row's issue number in the app's test/comments.cjs; says OK, WRONG or NO TEST. The apps lack tests for many numbers. Then step 3 of CHECK-A-CUBE uses it.
 - Draft apps/shared/test/outlines.cjs APP [CUBES] [live], on my branch only. Finished run only for bandaged-3x3-tiles (3 cubes). beginner-3x3 was stopped before a result; the other four never ran. It reads the marks handed to show(), not what is drawn (the Polaris hides some inside show).
 - Done, on main: "sync" is always the capabilities list; a cube is never synced, only checked ("no sync cube only check"). Still waiting for his "go" to sync. #256 is now yes (app 0.7).
+## After "go" (on Fable 5.2, Boaz set it)
+- SYNC DONE: commits up to 976a492b scanned, no new line, marked on main (60b88a9c), lock free.
+- Boaz stopped me: "Why are you looking and fixing cubes ?" A sync only reads commits and updates the list. No test runs on apps, no cells of cubes from my own looking.
+- On my branch only, NOT on main, waits for his word: the rule "a yes must be proven" in CAPABILITIES.md, the two outline rows with their test and todo cells (Bandaged 3x3, Skewb cyan), the "guide's rules" cell todo, cube-check.py runs row tests, CHECK-A-CUBE step 3, a line in HOW-TO-MAKE-AN-APP, apps/shared/test/outlines.cjs.
+- outlines.cjs results, 3 cubes each: 3x3 ok, 2x2 ok, Skewb cyan gone 23 of 32 (not looked at by eye), Bandaged 3x3 cyan gone 8 of 8; 5x5 and Polaris stopped before a result.
+- How the wrong yes got in: the cyan and pink cells were yes before 0.6; the app session writes its own cells (b23fcf42 turned 25 cells to yes itself).
+- Question open for him: the Tutorial's lessons (0.6), a line for all apps?
