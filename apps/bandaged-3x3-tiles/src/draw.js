@@ -1,4 +1,4 @@
-// Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating beside it, and outlines. marks: [{ids, colour: 'orange' (it is pink) or 'cyan', alpha}]; the two squares of a long tile get one outline.
+// Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating beside it, and outlines. marks: [{ids, colour: 'orange' (it is pink) or 'cyan', alpha}]; the two squares of a long tile get one outline. tiles: an outline with tiles of its own; still: it stays where it is while its layer turns (slot.js)
 import { PACE } from './pace.js';
 import { T } from './words.js';
 import { CELLS, Cube, PLACE, SPIN, carry, quarters, spec } from './cube.js';
@@ -33,7 +33,7 @@ export class Drawing extends Moving {
     const S = scene(); if (!S) return;                                // no picture to be had now: what was drawn last stays
     this.size();
     const { width: w, height: h } = this.el, g = this.g, long = cube.long(), tiles = CELLS.filter(id => !(long[id] < id)).map(id => ({ ids: long[id] ? [id, long[id]] : [id], colour: cube.colours[id] || 'grey' }));
-    const M = [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, tiles: tiles.map(t => t.ids).filter(ids => ids.some(id => m.ids.includes(id))) }));      // the pink one on top
+    const M = [...marks].sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange')).map(m => ({ ...m, tiles: m.tiles || tiles.map(t => t.ids).filter(ids => ids.some(id => m.ids.includes(id))) }));      // the pink one first: where two lie in the same place, the first one is seen
     const layer = draw => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); };
     g.clearRect(0, 0, w, h);
     if (!this.small) {                                                // the floating faces are drawn once and kept, only their outlines come anew; while a layer turns they wait, pale and without outlines
@@ -48,13 +48,13 @@ export class Drawing extends Moving {
   }
   /** The arrow of this move grows on the cube; it stays until this.arrows is emptied. */
   grow(cube, marks, move, ms) { return this.growing(cube, marks, [{ pts: way(move) }], ms); }
-  /** Plays moves one after the other from `cube`; the outlines go with their tiles. Resolves true when it reached the end. */
+  /** Plays moves one after the other from `cube`; the outlines go with their tiles, but not one that is still. Resolves true when it reached the end. */
   async play(cube, moves, marks = [], speed = 1) {
     const run = ++this.run; let c = cube.copy();
     for (const m of moves) {
       const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, over = this.clock((k === 2 ? PACE.halfTurn : PACE.turn) / speed);
       for (let f = 0; f < 1;) { f = over(); if (run !== this.run) return false; this.show(c, marks, { axis, layers, angle: angle * (f * f * (3 - 2 * f)) }); if (f < 1) await this.next(); }
-      c = c.copy().turn(m); marks = marks.map(x => ({ ...x, ids: x.ids.map(id => carry(m)[id]) })); this.show(c, marks); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); if (run !== this.run) return false;
+      c = c.copy().turn(m); marks = marks.map(x => (x.still ? x : { ...x, ids: x.ids.map(id => carry(m)[id]), tiles: x.tiles?.map(t => t.map(id => carry(m)[id])) })); this.show(c, marks); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); if (run !== this.run) return false;
     }
     return true;
   }

@@ -14,6 +14,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 PAGE, LIST = "how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md", "how-to-create-a-cube/CAPABILITIES.md"
 MUST = ["README.md", "PLAN.md", "index.html", "test/qa.py", "test/comments.cjs", "test/site.cjs", "test/live.cjs", "test/stress.py", "test/one_voice.cjs", "test/update.cjs"]
 page, features = (open(os.path.join(ROOT, f), encoding="utf-8").read() for f in (PAGE, LIST))
+ISSUES = os.path.join(ROOT, "how-to-create-a-cube/ISSUES.md")      # the table of the issues, once it has a file of its own
+page += "\n" + open(ISSUES, encoding="utf-8").read() if os.path.exists(ISSUES) else ""
 text, bad = page + features, []
 
 
