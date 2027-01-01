@@ -1,13 +1,13 @@
-Saved 2027-01-01 08:17 UTC, commit 882f0c846
+Saved 2027-01-01 08:25 UTC, commit 2fa25be69
 
 **State, 2027-01-01, about 10:45 Israel time.** Model Opus, medium. **Live: 1.43** (e224e9805: #258, #268, #271). Lines, 3x3-live, CAPABILITIES.md are set, the QA knows (app:146). Boaz looks.
 
 Boaz in my chat (1 January): **"Ok finish all"**: 1.43 (done), then #230 + #267, #259, #266 + #272. Each goes live by itself after the QA's yes.
 
-## In work: three versions, one on top of the other, each live by itself
-1. **1.45, the Tutorial (#230, #267): f90ee0b69**, head of claude/role-3x3-app. The QA's yes is here (qa:286). Missing: my whole qa.py without red (started 08:10 UTC, log scratch t/qa145). Then: worktree scratch/pub, merge origin/main and the branch, app-version-check, push HEAD:main, look live (live.cjs, tutorial.cjs live), issue-app-live.py for 230 and 267, cells in CAPABILITIES.md, tell the QA, infra (the file for apps/shared is src/tutorial.js) and Boaz.
-2. **1.46, #259: 07e743566**, claude/role-3x3-app-arrows: the Beginner has a whole row on one page. Waits for the QA's yes, and its own qa.py.
-3. **1.47, #266 + #272: 24987bfb3**, claude/role-3x3-app-signs: src/signs.js, Settings in the menu. Contains infra's claude/role-infra-settings: only after that is on main (infra's 1.44 for the 3x3 falls away if 1.45 is live first). Waits for the QA's yes, and its own qa.py.
+## In work: ONE version, 1.45 = 2fa25be69, head of claude/role-3x3-app
+Boaz (1 January, in my chat): "So do all with one version and test. I want to finish it today." In it: #230, #267, #259, #266, #272; it contains infra's e28a4d468, which must be on main first or with it.
+Missing: the QA's yes for #259, #266, #272 (app:149), infra's push (app:150), my full test (scratch worktree pub, log t/qa145c, ends with "END, red: [...]", started 08:27 UTC).
+Then: merge origin/main in scratch/pub, app and shared must come out the same, push HEAD:main, look live (live.cjs, tutorial.cjs live, settings.cjs live, comments.cjs live issues), issue-app-live.py for the five, cells in CAPABILITIES.md, tell the QA, infra and Boaz.
 
 ## Waits for Boaz
 #209, the voice at Slow and Fast, the iPhone's screen in Auto; the looks of 1.43.
