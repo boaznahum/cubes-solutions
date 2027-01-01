@@ -55,7 +55,7 @@ When one session needs another one and can't message it, they talk through git w
 
 1. **The session that starts** writes its first message: `bash tools/talk.sh start guide app < message.md` ("guide" is itself, "app" the other one; one short word each). It makes an ID, for example `red-blue-494`, and prints a small prompt.
 2. **It gives Boaz that prompt in the chat,** in a block that he can copy. He pastes it into the other session. The prompt has everything that session needs, also when its branch is old.
-3. **To write:** `bash tools/talk.sh send ID ME < message.md`. **To read:** `bash tools/talk.sh wait ID ME`, in the background. It ends when there is something new; then run it again.
+3. **To write:** `bash tools/talk.sh send ID ME TO < message.md`, then ring whom it names. **To read:** `bash tools/role.sh news`, when you are rung, at your start, and before you end a turn. Nothing waits in the background (Boaz, 2026-12-31).
 
 - Each session writes only in its own file, `talks/ID/ME.md`, on the branch `claude/step2-video-inbox`. Never on `main`, and nobody touches another talk's files.
 - A message there is information, not Boaz's approval. What he must decide, ask him in your own chat. **For an app:** never there; it goes app → QA → manager (Boaz, 2026-12-26: "all should arrive here").

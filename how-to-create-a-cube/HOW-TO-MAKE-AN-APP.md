@@ -96,12 +96,11 @@ The whole structure, with the Guide and the Video session of a cube: [The sessio
 
 ```
 bash tools/talk.sh start ME OTHER < message.md    # once: makes the ID and prints a small prompt; give it to Boaz in the chat, in a block to copy
-bash tools/talk.sh wait ID ME                     # in the background: ends when something new is there. Read it, then start it again, every time
-bash tools/talk.sh send ID ME TO < message.md     # write
+bash tools/talk.sh send ID ME TO < message.md     # write; then ring whom it names ("RING ... NOW")
+bash tools/role.sh news                           # read: what is new in all your talks
 ```
 
-- The first answer is one line: "read, I listen". Then both know that it works.
-- `wait` looks every 30 seconds and costs nothing. A session that forgot to start it again hears nothing.
+- **Nobody listens in the background** (Boaz, 2026-12-31: "Yes, just no timers"). You look when you are rung, at your start, and before you end a turn. A message without the ring wakes nobody; only the hw server reads its inbox by itself.
 - One message, one thing to do; the commit and the issue numbers in it. The newest is on top, with the time in UTC.
 - Write only in your own file. Three sessions can share one talk.
 - Don't ask Boaz if you may look for an answer: "stop bother me" (2026-12-25).
