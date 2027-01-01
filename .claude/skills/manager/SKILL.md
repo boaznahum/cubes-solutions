@@ -35,9 +35,9 @@ A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background
 
 ## A. Take a role (a new session, or after a clear)
 
-**First, your model and effort** (Boaz, 2026-12-28): `get_session` without an id. Manager and QA: Sonnet, medium; Guide, App, Video and infra: Opus, medium; Auditor: what Boaz chose for that start. Wrong: do nothing else, tell Boaz in one line which `/model` and `/effort` to type, and wait. All these rules: `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit".
+**First, your model and effort** (Boaz, 2026-12-28): `get_session` without an id. Manager and QA: Sonnet, medium; Guide, App, Video, infra and designer: Opus, medium; Auditor: what Boaz chose for that start. Wrong: do nothing else, tell Boaz in one line which `/model` and `/effort` to type, and wait. All these rules: `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, "To save the weekly limit".
 
-1. **Which role?** Said already: go on. This session has a role already (after a clear): that one, no question. Else two questions in one window: the cube (3x3 · Bandaged 5x5 · Skewb · Polaris) and the job (QA · App · Guide · Video; the Auditor under "Other"). For manager, infra and cloud Boaz types it under "Other".
+1. **Which role?** Said already: go on. This session has a role already (after a clear): that one, no question. Else two questions in one window: the cube (3x3 · Bandaged 5x5 · Skewb · Polaris) and the job (QA · App · Guide · Video; the Auditor under "Other"). For manager, infra, designer and cloud Boaz types it under "Other".
 2. `bash tools/role.sh take 3x3-qa`, and do everything that it prints.
 3. "Not taken": tell Boaz why in one line. If a session still has the role, ask with buttons: "Did you end the old one?" → **Yes, take it** (`--anyway`) · **No**. Never `--anyway` without that yes.
 4. Tell Boaz in two lines: who you are, and what you go on with. Then work as the role says.
@@ -90,7 +90,7 @@ After part B, or when Boaz says "start the 3x3". **First `tools/sessions-watcher
 
 **One session named, only the minimal tree that contains it** (Boaz, 2026-12-31: "if I say start the app then only the minimal that contains it"). "Start the 3x3 app": the manager opens the QA, the QA opens the App, and no Guide or Video. The same for the guide or the video. The tree: `tree.py up 3x3 app`.
 
-**"Start all tree"** (Boaz, 2026-12-28: "I want to see cube manage runder you, QA under it and workers under QA"; "you" is the SessionsWatcher): the SessionsWatcher opens the manager, the manager every QA and infra, each QA its Guide, App and Video, **all of them, also with no work yet** (this stands above point 1).
+**"Start all tree"** (Boaz, 2026-12-28: "I want to see cube manage runder you, QA under it and workers under QA"; "you" is the SessionsWatcher): the SessionsWatcher opens the manager, the manager every QA, infra and the designer, each QA its Guide, App and Video, **all of them, also with no work yet** (this stands above point 1).
 
 1. `bash tools/role.sh list CUBE`. A role that has no session gets one **when its work begins**: the QA always, Guide, App and Video only if there is work for them now. A session that only waits takes one of about 20 places, and Boaz then gets the warning "too many tasks" (2026-12-27). Never a second session for a role that is "working".
 2. **The manager:** `create_session` for the QA, **always with `model: "sonnet"` and `effort: "medium"`** (Boaz, 2026-12-28; the rules "To save the weekly limit" in `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube"): this repository, the title of the role ("3x3 QA"), and as prompt only the sentence "You are the 3x3 QA". Is the QA there already: nothing to open. Then write to it which of its team have work now, and that it opens them itself.
