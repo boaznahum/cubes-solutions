@@ -19,6 +19,7 @@ import { settings } from '../../shared/settings.js';
 import { byHand } from '../../shared/byhand.js';
 import { address, myCubes, row, store } from '../../shared/cubes.js';
 import { added, called, tiles, toNamed } from '../../shared/photos.js';
+import { tutorial } from '../../shared/tutorial.js';
 import { wayBack } from '../../shared/back.js';
 import { Bar } from '../../shared/bar.js';
 import { Speed } from '../../shared/auto.js';
@@ -223,13 +224,16 @@ const METHOD = 2, wayNow = () => mine.parts[mine.parts.length - 1].way;
 const waysText = l => l.map(p => p.way[0] + (p.from ?? '')).join('-'), waysFrom = (colours, t) => t.split('-').map((x, i) => ({ way: x[0] === 'a' ? 'advanced' : 'beginner', ...(i ? { from: +x.slice(1) } : { colours }) }));
 function build() { parts = mine.lesson ? lesson(mine.lesson, known.E, known.solved) : pagesOf(known.E, unpacked(begun(mine)), mine.parts); bar.jumped = -1; }
 /** Where the reader is, for a reload: also how many turns of the page are made */
-function kept() { if (mine.lesson) { address(`learn=${mine.lesson}&step=${parts[at].id}`); return; } mine = { ...mine, method: METHOD, at, turned }; own.save(mine); address(`cube=${begun(mine)}.${at * 100 + turned}.${waysText(mine.parts)}`); }
+function kept() { if (mine.lesson) { if (!lessons.helping) address(`learn=${mine.lesson}&step=${parts[at].id}`); return; } mine = { ...mine, method: METHOD, at, turned }; own.save(mine); address(`cube=${begun(mine)}.${at * 100 + turned}.${waysText(mine.parts)}`); }
+/** The lesson that helps on this page (#267), beside the cube. Advanced has none: it knows no loop and no circle */
+const helpOn = p => (p.says || p.end || p.stage === 'advanced' || wayNow() === 'advanced' && p.stage !== 'shape' ? null : p.stage === 'shape' ? ['shape', 'The shape'] : p.stage === 'top' || p.name === 'top' || String(p.sub).startsWith('2.4') || p.then === 3 ? ['circle', 'The circle'] : ['loop', 'The loop']);
 /** The head of the page: its title, its moves (the one that comes now in colour), how far it is, the way, the buttons */
 function paint() {
   const p = parts[at], { title } = pageOf(p, words.lang), sum = l => l.reduce((n, x) => n + x.moves.length, 0), total = sum(parts), done = sum(parts.slice(0, at)) + turned;
   document.querySelector('main').classList.toggle('lesson', !!p.says); const [n, of] = p.says ? [at + 1, parts.length] : [done, total];      // a lesson counts its pages, a solution its turns
   $('title').textContent = title; $('count').textContent = `${n}/${of}`; $('count').setAttribute('aria-label', T(`${p.says ? 'Page' : 'Turn'} ${n} of ${of}`)); document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
   $('row').className = p.moves.length > 10 ? 'many' : ''; $('row').replaceChildren(...p.moves.map((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i < turned ? 'was' : i === turned ? 'now' : ''; return e; }));
+  const h = helpOn(p); lessons.beside(lessons.helping ? [{ text: 'To your step', tap: lessons.leave }] : h ? [{ text: h[1], tap: () => lessons.help(h[0]) }] : []);
   const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = T(p.says ? 'Next page' : !to || to.s.end ? 'Skip to the solved cube' : `Skip to step ${number(to.s)}`); $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T(p.says ? 'Back to the start of the page. Twice: the previous page' : 'Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title); $('fast').setAttribute('aria-label', T('Fast forward'));
 }
 const picture = (marked = marks(parts[at], cubeAt(parts[at], turned), known.E, turned), n) => { const cube = cubeAt(parts[at], turned); drawing.signs = turned && turned < parts[at].moves.length ? [] : signs(parts[at], cube, known.E); drawing.show(dimmed(parts[at], cube, known.E, n), marked); };      // n: the sentence, in a lesson
@@ -265,6 +269,7 @@ const runOn = () => (waits !== null ? go(at, waits, true) : go(at + 1, 0, !start
 let leaving = false;      // Next while the page still runs: the turns that are left are made without the sentences, then the next page comes
 /** Shows page i. done: so many of its turns are made already; fast: it runs to the next sub-step; seen = false: the next turn begins at once */
 async function go(i, done = 0, fast = false, seen = true) {
+  if (i >= parts.length) return lessons.leave();      // after the last page of a lesson over a step
   if (i !== at + 1 || done || fast) newText = true; else older();      // another place: the old sentences don't belong to it
   const p = parts[i], run = ++go.run, on = () => run === go.run, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   inHand = false; bar.free(); at = i; busy = true; moving = false; turned = done; waits = null; bar.hurry(fast); kept();
@@ -333,7 +338,7 @@ $('lostNo').onclick = () => compare(back + 1);
 $('lostYes').onclick = () => { const { page: i, done } = past[back]; screen('guide'); if (done < parts[i].moves.length || !parts[i].moves.length) go(i, done); else { at = i; halt(); kept(); } };
 $('lostPhotos').onclick = () => { photos = []; look(); screen('photos'); };
 $('again').onclick = () => { halt(); if (mine.lesson) return go(0); mine = { ...mine, parts: [{ colours: begun(mine), way: wayNow() }] }; build(); bar.jumped = 0; go(0); };
-$('restart').onclick = () => { halt(turned); screen('photos'); };
+$('restart').onclick = () => { halt(turned); lessons.drop(); screen('photos'); };
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
 new ResizeObserver(() => { if (!$('guide').hidden && drawing.last && !moving) drawing.show(...drawing.last); }).observe($('cubebox'));
 /** k: a kept cube, or a new one. fresh: not after a reload; then the page waits where it was */
@@ -346,15 +351,21 @@ async function begin(k, fresh = true) {
 const opener = wayBack({ key: KEEP, screens: SCREENS, screen, halt: () => halt(turned), opens: { tutorial: () => screen('tutorial'), bank: choose, library: () => $('mine').click(), mix: () => (mixed ? screen('mix') : false), check: () => { if (!now) return false; screen('check'); checked(); } } });
 /** A link from the guide (link.js). The reader's own cube stays in "My cubes". No such cube: the list of all. Here again with another link: that one */
 async function linked(hash) {
-  const a = linkOf(hash); if (a?.learn) return learn(a); if (!a || !await loaded()) return; if (!$('guide').hidden) halt(turned);
+  const a = linkOf(hash); if (a?.learn) return learn(a); if (!a || !await loaded()) return; if (!$('guide').hidden) halt(turned); lessons.drop();
   const c = bank.find(c => c.id === a.ready); if (!c) return choose();
   opener.opened(); mine = { parts: [{ colours: c.colours, way: a.way }], from: 'bank', time: Date.now() }; mine.id = own.idFor(mine); own.linked(mine.id, a.way); build(); at = linkedAt = bar.jumped = pageOfStep(parts, a.step); screen('guide'); go(at);
 }
 /** A lesson of the Tutorial (lesson.js), at one of its pages. No such lesson: the Tutorial */
 async function learn({ learn: name, step }) {
-  await start; if (!known) return; if (!$('guide').hidden) halt(turned); if (!LESSONS.includes(name)) return screen('tutorial');
+  await start; if (!known) return; if (!$('guide').hidden) halt(turned); lessons.drop(); if (!LESSONS.includes(name)) return screen('tutorial');
   opener.opened(); linkedAt = -1; mine = { lesson: name, parts: [{ way: own.way() }] }; build(); at = Math.max(0, parts.findIndex(p => p.id === step)); screen('guide'); go(at);
 }
+// A lesson over a step (#267): every way back leads to the same page and the same turn. The frame is ../../shared/tutorial.js; the page "Tutorial" is this app's own, in index.html, so the one of the frame goes.
+const lessons = tutorial({ T, rows: [], screen, home: () => screen('photos'), follow: () => {}, ready: async () => { await start; return !!known; }, keep: () => { if (!$('guide').hidden) kept(); },
+  play: id => { linkedAt = -1; mine = { lesson: id, parts: [{ way: own.way() }] }; build(); parts[parts.length - 1].end = false; screen('guide'); go(0); },
+  hold: () => { const was = { mine, parts, at, linkedAt }, done = !busy && waits === null ? null : turned; halt(done); return () => { halt(turned); ({ mine, parts, at, linkedAt } = was); bar.jumped = -1; screen('guide'); halt(done); kept(); }; } });
+document.querySelectorAll('#tutorial')[1].remove();
+const out = $('out').onclick; $('out').onclick = () => (lessons.helping ? lessons.leave() : out());
 addEventListener('hashchange', () => linked(location.hash));
 $('tutorialLink').onclick = () => screen('tutorial');
 $('tutorialBack').onclick = $('mixBack').onclick = $('bankBack').onclick = $('mineBack').onclick = () => screen('photos');
