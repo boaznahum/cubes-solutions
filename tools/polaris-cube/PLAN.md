@@ -20,6 +20,11 @@ By "Cube creator Polaris", on Boaz's order, with [`CHECK-A-CUBE.md`](../../how-t
 | 6 | **The full test once,** then one push | QA | 1 to 5, 10 | `python3 test/qa.py live` is all ok, and the live app shows the new version | - |
 | 10 | Step 3 says which four it is on: "part 1 of 2" (the first four corners) and "part 2 of 2" (the last four), in both ways; today only the Beginner hears it, not in every solve. `test/cells.cjs` says TODO | App | - | `cells.cjs` has no TODO for Step 3, in both languages | - |
 | 11 | Lessons: **not done, as Boaz said** (2027-01-01: "Keep lessons as now"): a row of turns stays on one page | - | - | closed | #230 |
+| 12 | The click when a layer turns, with its settings (`apps/shared/click.js`) | App | - | as in the 3x3; voice off: no click | #274 |
+| 13 | Icons at the top in place of the links, with the gear (`apps/shared/top.js`) | App | - | as in the 3x3, both languages, three sizes | #275 |
+| 14 | The smooth zoom when the hidden faces appear or disappear | App | - | no jump | #271 |
+| 15 | The lock and the tick travel with their piece (first look what the Bandaged 3x3 put in `apps/shared`) | App | - | the signs move with the turn | #276 |
+| 16 | The star clip with voice, small enough to go into Drive | Video | - | in Drive; the QA looked at stills | #237, #228 |
 | 7 | The films: joined and checked (in work today) | Video | Boaz's computer | `check_film.py` passes for the story, Steps 1 to 3 and the full video; all in Drive, in both languages | #155 |
 | 8 | The short clips: finished pieces in colour; the leaf pink and its place cyan; text readable on a phone | Video | - | stills of each clip looked at by the QA | #237, #228 |
 | 9 | New films and thumbnails have the logo, and the description has the email and all links | Video | 7 | seen in one still of each film; `tools/contact.py` passes | #216, #264 |
@@ -30,7 +35,7 @@ The Guide has no line: nothing is missing that it can do without Boaz.
 
 **The 17 issues of line 4:** #33, #38, #39, #42, #50, #57, #65, #69, #82, #90, #94, #97, #107, #127, #135 (the feature is in the list as `yes`), and #101 and #103 (line: `no`, the Polaris has no cross and no layers). #72 is closed and is part of #82.
 
-**Waits for Boaz's word, nobody begins:** the smooth zoom (#271), the click (#274), the icons at the top (#275), lock and tick that travel (#276), free play (#279, first in the 3x3).
+**Boaz, 2027-01-01, "Yes"** to building the new features and the star clip: lines 12 to 16. Free play (#279) begins in the 3x3 (his word before), so not here yet.
 
 **What still needs Boaz** (no line above waits for it):
 
