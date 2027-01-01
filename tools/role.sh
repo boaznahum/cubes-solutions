@@ -122,6 +122,9 @@ show() {    # ID: all that a session of this role must know
   [[ ! $job =~ ^(guide|app|video|auditor)$ ]] || echo "- Your QA: role $cube-qa, in the talk. You don't write to Boaz or the manager."
   for t in $(field talk); do echo "- Your talk ${t%%:*}, in it you are ${t##*:}: bash tools/talk.sh send ${t/:/ } TO < message.md. What is new in it: role.sh news."; done
 }
+extras_off() {   # before every clear and every shut-down (Boaz, 2027-01-01: "he need to turn all off"); its last line is what Boaz must hear
+  [ ! -f tools/extras.py ] || python3 tools/extras.py off 2>&1 | tail -1
+}
 bring_main() {   # BRANCH: the newest main into it. A clone in the cloud is short: when the two have no common commit in it, git says "unrelated histories"; then more of both is fetched
   local since; git fetch -q origin main
   for since in "10 days ago" "60 days ago"; do
@@ -170,13 +173,13 @@ clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz
     used=$(git show "$ref:runs/$i.md" 2>/dev/null | sed -n 's/^context: //p'); when="finish or note the step you are in"
     [ "${used:-0}" -lt 240000 ] || when="at your next natural break (the task done, all committed)"
     [ "${used:-0}" -lt 300000 ] || when="now, also in the middle of a task: note where you are"
-    asked() { echo "Clear request for $i (rules/all-roles.md, \"A clear request\"): $when, commit, then run bash tools/role.sh clear-ready < memory.md and go on working. Boaz types /clear when he likes."; }
+    asked() { echo "Clear request for $i (rules/all-roles.md, \"A clear request\"): $when, commit, then run bash tools/role.sh clear-ready < memory.md (it switches all extra tools off: tell Boaz so in your chat) and go on working. Boaz types /clear when he likes."; }
     if [ "$i" = manager ]; then asked | bash "$here/manager/wake.sh" add sessions-watcher --now
     else asked | bash "$here/talk.sh" send "${t%%:*}" watcher "${t##*:}"; fi && clear_mark "$i" asked
   done ;;
 clear-ready)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role"; exit 1; }
-  keep "$id"; load "$id"; clear_mark "$id" ready
+  extras_off; keep "$id"; load "$id"; clear_mark "$id" ready
   printf 'CLEAR REQUEST: %s is ready. Add this line under "Clear requests" in QUESTIONS.md:\n- **[Clear %s]** (%s) Ready. Open https://claude.ai/code/session_%s and type /clear.\n' "$id" "$(field title)" "$(TZ=Asia/Jerusalem date '+%d %B, %H:%M')" "$(field session)" |
     bash "$here/manager/wake.sh" add "$id" && echo "Saved; the manager reads it at its next wake. Go on working; after each task: bash tools/role.sh save < memory.md. Boaz types /clear here when he likes." ;;
 clear-check)    # Boaz said "done": was it cleared after its request? (Boaz, 2026-12-29)
@@ -225,6 +228,7 @@ news|listen)       # one look. "listen" was the listener on a timer: gone (Boaz,
   exit 0 ;;
 save|down)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
+  [ "$1" != down ] || extras_off
   [ "$1" = down ] && keep "$id" anyway || { [ "$1" = save ] && keep "$id"; }; stamp "$id"; load "$id"
   [ "$1" = save ] && { echo "Saved: $id, claude/role-$id at $(git rev-parse --short HEAD)."; exit 0; }
   write "$id" "ready to end, $(date -u '+%Y-%m-%d %H:%M UTC')" "$(field session)"
