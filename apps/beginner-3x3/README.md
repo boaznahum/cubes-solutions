@@ -109,6 +109,7 @@ node test/view.mjs [N]                                              # the hidden
 node test/moves.mjs [N]                                             # the list "Moves" has every letter of the method, each arrow goes its way (#257, #260)
 NODE_PATH=$(npm root -g) node test/sideways.cjs [OUTDIR]          # a phone on its side, and Back on every page (#263, #231)
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]            # after a new version is pushed: a browser with the old files still starts, with the cube
+NODE_PATH=$(npm root -g) node test/click.cjs                      # the click of a turning layer (#274): one for each turn, none for the whole cube, none when switched off
 NODE_PATH=$(npm root -g) node test/one_voice.cjs                  # only the recorded voice, never the phone's own, also when the clips come late or never
 NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced starts from what is done already, Beginner from white
 NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in Hebrew: right to left, nothing left in English, every sentence has room

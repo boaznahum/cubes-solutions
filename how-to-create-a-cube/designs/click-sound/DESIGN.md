@@ -44,7 +44,7 @@ The switch and the choice are Boaz's. The rest is the Designer's proposal: he se
 - **In the settings (#272), two things,** kept on the phone, for each app on its own:
   1. **A switch,** English "Turn sound", Hebrew "צליל סיבוב". On from the start.
   2. **Under it, only while it is on, the list of the nine sounds,** one chosen, with a mark that is not only a colour. **A tap on a name chooses it and plays it at once.** The settings stay open, so the reader can try one after the other. Each line at least 48 pixels high; the list may scroll on a phone held sideways.
-  - **The first one is D1, "Round"** (proposal). Switched off and on again: the choice is still there.
+  - **The first one is D1, "Round"** (Boaz, 2027-01-01: "Make sure the rounder is the default"). Switched off and on again: the choice is still there.
   - The voice is speaking while a sound is tried: it goes on, the try-out is as quiet as the click.
 - **Phone on silent:** the click may stay silent there while the voice speaks. Don't work around it: who sets the phone to silent wants no clicks.
 - **It can't work** (an old browser, sound not allowed yet): no click, no message; everything else goes on as before.
