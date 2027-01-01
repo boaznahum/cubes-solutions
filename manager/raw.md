@@ -17,3 +17,7 @@ last: 1798764673
     6. #230 Tutorial and introduction: the frame is small and shared; the words, turns and clips are large for each app. A small first part: one link for each step, with the links of #219.
     7. #259 say the moves first: the largest, nearly all of it in each app. One app first, as a model.
     For Boaz, when it suits: may I begin with 1 to 4, and which app is the model for 6 and 7? I suggest the 3x3.
+
+## new 2027-01-01 00:53 UTC, from polaris-qa
+    CLEAR REQUEST: polaris-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris QA]** (01 January, 02:53) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
