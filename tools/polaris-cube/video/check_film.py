@@ -51,8 +51,11 @@ for i in range(len(d)):
 print(n,'longest scripted change not seen:',best,'frames, at',at)
 # stills
 st=F.still_frames(line); tmp=f'{out}/{n}-stills'; os.makedirs(tmp,exist_ok=True)
-sel='+'.join(f'eq(n\\,{k})' for k in st)
-subprocess.run(['ffmpeg','-v','error','-y','-i',mp4,'-vf',f"select='{sel}',scale=480:270",'-vsync','0',tmp+'/%03d.png'],check=True)
+read=subprocess.Popen(['ffmpeg','-v','error','-i',mp4,'-vf','scale=480:270','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE).stdout
+for k in range(max(st)+1):                                # one by one: a list of all stills is too long for a newer ffmpeg
+    raw=read.read(480*270*3)
+    if k in st: Image.frombytes('RGB',(480,270),raw).save(f'{tmp}/{st.index(k)+1:03d}.png')
+read.close()
 cols,per=4,20; w,h=480,312
 for s in range(0,len(st),per):
     big=Image.new('RGB',(cols*w,-(-len(st[s:s+per])//cols)*h),'white')
