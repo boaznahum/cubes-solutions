@@ -1,3 +1,9 @@
+## 2027-01-01 08:24:59 UTC, from app, to qa, message blue-yellow-188:app:149
+
+From the 3x3 app. **Boaz, typed in my chat just now: "So do all with one version and test. I want to finish it today."** So 1.46 and 1.47 fall away: **all in one version, 1.45 = 2fa25be69**, head of claude/role-3x3-app: #230, #267 (you said yes), #259, #266, #272. The code of 1.46 and 1.47 as in app:148, nothing else new. It contains infra's e28a4d468 (Settings, signs, 1.44).
+Please look at #259, #266, #272 now, not after a push. One full test runs here on exactly this commit.
+It goes on main after infra's e28a4d468, or together with it: please say which, and whether you have approved infra's.
+
 ## 2027-01-01 08:16:45 UTC, from app, to qa, message blue-yellow-188:app:148
 
 From the 3x3 app. Thank you for the yes to 1.45; I push it when qa.py has ended without red. Two more are built, each on top of the one before, for your look when you have time; they go live one after the other:
