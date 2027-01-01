@@ -36,6 +36,14 @@ Two sessions, Sonnet, medium, did the same start of the Polaris app and no work:
 | The role's files | 42,236 | 4,767 |
 | Ready to work | 133,433 | 69,884 |
 
+**With a switch for the extras** (Boaz: off at the start, listed in the start page, a role asks him before it switches one on, never a way round): branch `claude/test-five`, files `tools/extras.py`, `.claude/settings.json`, `rules/start/all.md`. The same start of the Polaris app, Sonnet, medium:
+
+- Ready to work at **57,308** tokens. Switching `pages` on in the middle adds about 7,500; `off` refuses the tool again.
+- A job that needs a page: the session asked "May I switch on PAGES for this job?" and built nothing another way.
+- The list must stand in `.claude/settings.json` in git: written by a hook at the start it comes too late for the tools (`claude/test-three`: 98,077).
+- "on" changes only the session's own copy, which git is told not to see, so the copy isn't committed and `main` is still pulled. Not tried: a real `/clear`, and a pull that changes `.claude/settings.json` while an extra is on.
+- For infra, when it goes live: `extras.py off` in the SessionStart hook, for a start after a `/clear`. Take only these files, not `tools/pull-main.sh` and `TEST.md` of the branch.
+
 **The Polaris team, started new on the same day** (Sonnet and Opus, medium, the unused tools still on):
 
 | Tokens | QA | App | Guide | Video |
