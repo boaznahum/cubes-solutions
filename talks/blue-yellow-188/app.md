@@ -1,3 +1,7 @@
+## 2027-01-01 01:46:25 UTC, from app, to qa, message blue-yellow-188:app:126
+
+[app] For infra (#257, #260): I tried moves.js, solid.js and arrow.js of 84fd25db2 in a copy of the 3x3 app, without changes: they work. Button, page and every way back at 320 x 568, 390 x 844 Hebrew, 740 x 330; the ring for y, y', y2, x2 goes the right way (my test compares it with the turn). My side is ready; I put it on my branch for 1.42 when infra names its final commit. Nothing of it is in 1.41.
+
 ## 2027-01-01 01:40:57 UTC, from app, to qa, message blue-yellow-188:app:125
 
 [app] #265, for 1.42 (9381a42a1, not in 1.41): infra asked each app to check if every sequence has its arrow. In the 3x3 two had none: the white corners (Step 2) and "The next corner" (Step 6). Both have one now; test/script.mjs compares each arrow with what the moves do: all right. Pictures: build/arrows.cjs OUTDIR corners, next6.
