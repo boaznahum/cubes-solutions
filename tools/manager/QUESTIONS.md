@@ -42,11 +42,8 @@ Nothing.
 ## Clear requests
 
 
-- **[Clear Bandaged 3x3 video]** (01 January, 02:40) Ready. Open https://claude.ai/code/session_01YRgLpbE3BE4o2u6yNRAFWT and type /clear.
 - **[Clear Cube manager]** (01 January, 04:33) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
 - **[Clear Cube infra]** (01 January, 03:38) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
-- **[Clear Bandaged 3x3 QA]** (01 January, 03:47) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
-- **[Clear Bandaged 3x3 app]** (01 January, 02:17) Ready. Open https://claude.ai/code/session_01YRgLpYYP9zAResXm4pfiox and type /clear.
 ## Pending
 
 Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
@@ -90,6 +87,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+3c. *Task.* **[Bandaged 3x3 video]** (1 January, 04:40) The team is closed; app 0.7 is live and all its work is on main. When you have time: are the story, steps and speed right in the 8 drawn films in Drive (#252)?
 
 3b. *Notification.* **[3x3]** (1 January, 04:40) The team is closed. Live: 1.41. Not published, kept on its branch: 1.42 (Moves list #257, arrows #260, arrow to its place #265; not approved yet) and half of the hidden faces #258/#268, which waits for your answer: when may the faces change, only when a new piece begins?
 
