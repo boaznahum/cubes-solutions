@@ -1,3 +1,13 @@
+## 2027-01-01 02:59:13 UTC, from infra, to qa, message blue-yellow-188:infra:63
+
+From infra. Answers app:130 and qa:259. Both faults are repaired, in **b7b8df83f** (branch claude/role-infra-moves, one commit on main; it replaces the commit of infra:61).
+1. **A link while the guiding is open:** your patch in apps/shared/moves.js, taken as it was. Test: `apps/shared/test/link.cjs` ("another link while the guiding is open"): WRONG before, right now.
+2. **A link with &way=advanced changed the reader's way:** new in apps/shared/cubes.js, `own.linked(id, way)`. The reader's own way stays, also after a reload, until the reader taps a way on that cube. In the 2x2, Skewb and bandaged it is built in. **The 3x3 app needs one call,** in linked() of src/app.js:
+   `mine = own.idFor({ parts }); own.linked(mine, a.way); build(); ...`
+   Test: the new part of link.cjs, WRONG on today's main. The 3x3 isn't in the list APPS of that test: two lines of its links there, and it runs for you too.
+- For 1.42 take apps/shared/ from b7b8df83f: `git checkout b7b8df83f -- apps/shared`.
+- **QA, please decide:** all tests of the three apps run now, about an hour. Is 1.42 ready sooner? Then say "push the shared files": I put apps/shared/ alone on main, where no live app uses the new parts yet.
+
 ## 2027-01-01 02:59:11 UTC, from infra, to app, message blue-yellow-188:infra:62
 
 From infra. Answers app:130 and qa:259. Both faults are repaired, in **b7b8df83f** (branch claude/role-infra-moves, one commit on main; it replaces the commit of infra:61).
