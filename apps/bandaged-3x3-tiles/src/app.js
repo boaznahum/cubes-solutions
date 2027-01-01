@@ -280,7 +280,7 @@ async function go(i, done = 0, fast = false, seen = true) {
   if (p.moves.length > done && !(await wait(PACE.beforeMoves))) return;
   while (turned < p.moves.length) {
     await bar.gate; if (!on()) return; drawing.arrows = []; const cube = cubeAt(p, turned), m = p.moves[turned]; quiet(); moving = true;
-    const played = await drawing.play(dimmed(p, cube, known.E), [m], marks(p, cube, known.E, 1)); if (!on()) return; moving = false; if (!played) return;
+    const played = await drawing.play(dimmed(p, cube, known.E), [m], marks(p, cube, known.E, turned)); if (!on()) return; moving = false; if (!played) return;
     turned++; kept(); paint(); bar.show(false);
   }
   drawing.arrows = []; if (bar.paused || p.end || !bar.rush && !leaving) picture();
