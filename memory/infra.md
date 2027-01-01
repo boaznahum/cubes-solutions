@@ -1,4 +1,4 @@
-Saved 2027-01-01 13:03 UTC, commit d4b930b6f
+Saved 2027-01-01 13:06 UTC, commit 5159ad755
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
@@ -8,7 +8,7 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 
 **Short-start:** points 1 to 5 and the extras are live. Open: all.py prints each right test.
 
-**In work (white-white-324:manager:67, before the Bandaged 3x3 QA needs it):** shared tests that didn't know that app: branch claude/role-infra-tests, worktree rel, NOT on main. _site.cjs (new), _reload, _back, sideways, moves_page, _auto know it; guide-rules-check.py; also the Designer's two points of manager:86 (ISSUES.md read when there; talk.sh put: 12 tries, loud). talk_test.sh passes. Left: the last run of _auto.cjs bandaged-3x3-tiles; then to main (tests and tools only), and tell bandaged-3x3-tiles-qa and the Designer in white-white-324 what is red in the APP itself: no #lostBack, no #cornersBack, buttons off the screen sideways (#263, #231), no "Moves" (#257), and without storage Back from "Is this your cube?" empties the page by hand.
+**Waits for the yes of bandaged-3x3-tiles-qa (asked in white-white-324):** bfb2d0141, branch claude/role-infra-tests, worktree rel: the shared tests know the Bandaged 3x3 app; guide-rules-check.py; talk.sh and role.sh louder; ISSUES.md read when there. Tests and tools only. After the yes: bash tools/cube-infra/to_main.sh COMMIT, then tell the Designer (white-white-324): section 10 can move.
 role.sh news doesn't show white-white-324 to infra: read it with git (branch claude/step2-video-inbox), or add the talk to the role.
 
 **On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). 1.46 is tested live; #273 has live-check and a comment. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
