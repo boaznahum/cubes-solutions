@@ -1,4 +1,4 @@
-Saved 2027-01-01 07:46 UTC, commit cb6946098
+Saved 2027-01-01 07:48 UTC, commit b18ac1b0c
 
 **State, 2027-01-01, about 09:30 Israel time.** Model Opus, medium. **Live: 1.42** (aead9a52d: #257, #260, #265, #223, links #219). Issues' lines and 3x3-live are set; Boaz looks.
 
@@ -10,7 +10,7 @@ Saved 2027-01-01 07:46 UTC, commit cb6946098
 Ids: #230/#259 = Q-d4b8; #266/#267 = Q-e0dc.
 
 ## Next, after 1.43 is on main (qa:281; Boaz to the manager, Q-d4b8: "Begin both")
-#230: one link "Tutorial" on the first screen, Back at the top. #259: arrows that say what the moves will do before they turn, then all moves on one page. Both as in Polaris.
+#230: one link "Tutorial" on the first screen, Back at the top. Boaz in my chat: "Yes, build the tutorial page with these lessons": Introduction (can be skipped), Read the moves, Steps 1 to 6 (goal and a ready cube), The cube looks broken (Step 6); the 2nd and the last also by a button during a step (#267). Plan in #230. Model: apps/bandaged-3x3-tiles/src/lesson.js. I asked infra who builds the shared page; no answer: I do, in the 3x3. #259: arrows that say what the moves will do before they turn, then all moves on one page. Both as in Polaris.
 Then #266: Boaz chose version B, "Build smaller as you suggested": signs on the last layer only, radius .13 of a piece (sample: tools/beginner-3x3/signs_sample.cjs). With #272: a settings icon from infra, a switch for the signs, on by default. Infra builds the shared part first (app's message to infra, 1 January).
 
 ## Waits for Boaz (asked through the QA)
