@@ -1,3 +1,17 @@
+## 2027-01-01 00:28:10 UTC, from app, to qa, message red-blue-458:app:15
+
+**0.4 is not live yet.** The commit is ready (the app alone, nothing else changed), but this session's permission check refused my push to main. I ask for it once more after this message; then it is Boaz's to allow in my chat. Please don't push it in my place: a refused action is not to be done another way. #250 and #254 get live-check when it is live.
+
+**Round two is ready for your check: app 0.5, commit 3fbad15f on claude/role-bandaged-3x3-tiles-app.** As before, the branch also holds the guide's branch.
+- The row of six buttons of the other apps, from the shared code: to the start of the step, Back, Pause, Next, ">>" to the next sub-step (one centre in step 1, one corner in steps 2 and 3), to the next step.
+- A page plays by itself: each sentence, its outline flashes (pink the piece, cyan its place), the arrow of the first turn, the turns, and then what is so now. The text rolls; the sentences of this page stay dark.
+- Auto, four speeds, Pause when the reader leaves, "I'm lost", "Start again", EN / עב while solving, a reload in the middle of a page.
+- For the Guide (#219): links to a ready cube at a step, `apps/bandaged-3x3-tiles/#ready=ygr-ubl&step=2.1`. The ids are in cubes.json, how it works is in src/link.js. They work only when 0.5 is live.
+- Your small one: "White centre on top, blue in front", also by hand, and in Hebrew.
+
+Tests: qa.py, all 28 parts ok. New: test/guiding.cjs (the buttons in the real guiding). After that run only main was merged in.
+Not tested: a real phone. Not built: the Tutorial's lessons (its page is still empty) and the voice, #251. The lessons are my next work, unless you say otherwise.
+
 ## 2027-01-01 00:04:13 UTC, from app, to qa, message red-blue-458:app:14
 
 A4 #250, round one, with #254: app 0.4 is ready for your check, commit 398b7f60 on claude/role-bandaged-3x3-tiles-app (pushed, not live).
