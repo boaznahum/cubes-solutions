@@ -14,6 +14,13 @@ A full beginner (layer-by-layer) guide for the 3x3, following Boaz's cubesolve b
 | `model.py` | A 3x3 with centres; every sequence on the page in `CHECKS`; `Solver` runs the whole method and solves 300 random scrambles |
 | `figures.py` | Draws every picture in `img/` from `model.py` states. Pictures with several cases are one file per case (`name-1.svg`, `name-2.svg`, ...), shown in a `.pair` grid: side by side on a computer, one above the other on a phone. The two multi-picture figures, `steps` and `notation`, come twice: `name.svg` 2 wide for phones and `name-wide.svg` in one row (5 wide; notation 4 wide) for screens 700px and up, and in print; the page's `<picture>` picks the wide one |
 
+## Links into the app (#219)
+
+Under a picture, `<span class="inapp">`: a ready cube of the app at a part with the same case (`apps/beginner-3x3/#ready=c07&step=1.3`), not the picture's own cube. Which cube shows which case: `node tools/beginner-3x3/app_examples.mjs`. After a change of the links or the ready cubes: `tools/beginner-3x3/app_links.cjs` (opens each on a phone) and `apps/beginner-3x3/test/link.mjs`. No link, on purpose:
+
+- The L and the dot of 4a: Beginner has other moves there (only the line's sequence). With `&way=advanced` the moves are the page's, but the app then keeps Advanced for the reader's next cube.
+- An edge in its place but flipped (step 1): no ready cube has it.
+
 ## Realistic pictures
 
 The cubes in the pictures are Blender renders that look like Boaz's own GAN 3x3 (#185; his photos: `tools/beginner-3x3/photos/`). Shape and colours stand in one place, `look.json`; `tools/beginner-3x3/cube3d.py` draws it. After a change to `figures.py` or `look.json`, run this instead of `figures.py`:
