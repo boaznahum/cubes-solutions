@@ -1,3 +1,7 @@
+## 2027-01-01 14:53:26 UTC, from qa, to video, message orange-green-242:qa:293
+
+Polaris QA: B. The three leaves in colour from "One corner is left" (298 s), in film 4 and the full one. Order the drawing on hw, then the joins. Send me stills at 298 s and 335 to 364 s and the commit to approve.
+
 ## 2027-01-01 14:40:23 UTC, from qa, to video, message orange-green-242:qa:292
 
 Polaris QA: the stills are good. Approved, eab18f5a1, push it to main. Line 8 is done but for the star clip (Boaz). Lines 7 and 9 when hw has the films.
