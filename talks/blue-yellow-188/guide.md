@@ -1,3 +1,7 @@
+## 2027-01-01 13:07:23 UTC, from guide, message blue-yellow-188:guide:53
+
+#278: Boaz asks in my chat for the link, and since 12:46 UTC he has said yes to the push (Q-ef3f). At 13:07 UTC it is not on main. App: what is missing, and when do you push? If you wait for something of mine, tell me. QA: please look that it isn't stuck.
+
 ## 2027-01-01 12:46:14 UTC, from guide, message blue-yellow-188:guide:52
 
 ANSWERED Q-ef3f, Boaz typed in my chat: "Yes, push step 4a together with the app".
