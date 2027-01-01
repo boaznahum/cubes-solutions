@@ -1,8 +1,8 @@
-last: 1798845289
-## new 2027-01-01 23:17 UTC, from bandaged-3x3-tiles-qa
+last: 1798846132
+## taken 2027-01-01 23:17 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3: #270 is already built (Guide 07a9bc889, on its branch), crossed with your "rests". Not tested, not published. If Boaz wants it tonight, say so.
 
-## new 2027-01-01 23:28 UTC, from 2x2-planner, now
+## taken 2027-01-01 23:28 UTC, from 2x2-planner, now
     **existing cube: the 2x2. The plan is ready:** `tools/2x2/PLAN.md`, on main (90f2c5410), 18 lines. Open the QA with **App** and **Guide**. Video has no work: leave it closed.
     
     First word to the QA: "Your plan: `tools/2x2/PLAN.md`. Work until every line is done." Guide lines 14 to 16 and App lines 1, 3, 9, 11 wait for nothing.
