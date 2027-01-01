@@ -24,7 +24,7 @@ mkdir -p rules && cp -r "$here/../rules/start" rules/ && git add rules && git co
 git switch -q --orphan claude/step2-video-inbox; rm -rf rules
 mkdir -p roles talks/t-1
 for r in qa app guide; do
-  printf 'title: x %s\nbranch: claude/role-x-%s\nsession: %s\nstate: working since now\ntalk: t-1:%s\n' $r $r "S$r" $r > roles/x-$r.md
+  printf 'title: x %s\nbranch: claude/role-x-%s\nsession: %s\nstate: working since 2026-01-01 00:00 UTC\ntalk: t-1:%s\n' $r $r "S$r" $r > roles/x-$r.md
   : > talks/t-1/$r.md
 done
 git add -A && git commit -q -m inbox && git push -q origin HEAD:claude/step2-video-inbox
@@ -77,7 +77,7 @@ hasnt "wait: not the other's" "only app" "$out"
 # 7. a session with a message that it hasn't read is named; an idle one with nothing unread is not
 cd "$tmp/seed" && git fetch -q origin claude/step2-video-inbox && git reset -q --hard origin/claude/step2-video-inbox
 mkdir -p runs; echo "last: $(($(date +%s) - 9000))" > runs/x-app.md; echo "last: $(($(date +%s) - 9000))" > runs/x-guide.md
-printf 'title: manager\nsession: Sm\nstate: working since now\n' > roles/manager.md; echo "last: 1" > runs/manager.md
+printf 'title: manager\nsession: Sm\nstate: working since 2026-01-01 00:00 UTC\n' > roles/manager.md; echo "last: 1" > runs/manager.md
 { printf '## %s UTC, from qa, to app, message t-1:qa:99\n\nold\n\n' "$(date -u -d '-1 hour' '+%Y-%m-%d %H:%M:%S')"; } > talks/t-1/qa.md; : > talks/t-1/app.md
 git add -A && git commit -q -m runs && git push -q origin HEAD:claude/step2-video-inbox
 out=$(as qa bash "$here/role.sh" silent)
@@ -87,13 +87,13 @@ hasnt "silent: not the manager" "manager" "$out"
 sed -i 's/^state: .*/state: ready to end/' roles/x-guide.md; git add -A && git commit -q -m ended && git push -q origin HEAD:claude/step2-video-inbox
 out=$(send qa guide "later"); has "a session that has ended is not rung" "x-guide is not at work" "$out"; hasnt "no ring" "RING" "$out"
 
-# 8. the context: a session asks itself for a clear, once at 60% and once at 75%
+# 8. the context: a session asks itself for a clear, once, at 350,000
 export HOME="$tmp/home"; mkdir -p "$HOME/.claude/projects/p"; step() { echo "{\"type\":\"assistant\",\"timestamp\":\"$(date -u +%FT%TZ)\",\"message\":{\"model\":\"claude-opus-x\",\"usage\":{\"input_tokens\":$1}}}" >> "$HOME/.claude/projects/p/one.jsonl"; as app env CLAUDE_CODE_SESSION_ID=one bash "$here/role.sh" step; }
 [ -z "$(step 100000)" ] && ok "full: nothing at 25%" || bad "full: said something at 25%"
-has "full: 60%" "next natural break" "$(step 250000)"
-[ -z "$(step 260000)" ] && ok "full: said once" || bad "full: twice"
-has "full: 75%" "now, also in the middle" "$(step 310000)"
-step 9000 > /dev/null; has "full: after a clear it counts anew" "next natural break" "$(step 250000)"
+[ -z "$(step 349000)" ] && ok "full: nothing under the limit" || bad "full: said something under the limit"
+has "full: at the limit" "now, also in the middle" "$(step 350000)"
+[ -z "$(step 360000)" ] && ok "full: said once" || bad "full: twice"
+step 9000 > /dev/null; has "full: after a clear it counts anew" "now, also in the middle" "$(step 355000)"
 sleep 4; git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; has "step: the last step is noted" "context: " "$(git -C "$tmp/seed" show FETCH_HEAD:runs/x-app.md)"
 
 # 9. clear requests: asked, ready (to the manager's queue), cleared (out of the queue), and when due again
@@ -115,27 +115,37 @@ ready=$(echo "memory of qa" | as qa bash "$here/role.sh" clear-ready)
 has "extras: clear-ready says it" "All extra tools are off" "$ready"; has "extras: and they are" "pages: off" "$(cd "$tmp/qa" && python3 tools/extras.py)"
 has "clear: the manager is told" "CLEAR REQUEST: x-qa is ready" "$(inbox manager/raw.md)"
 has "clear: with the line for Boaz" "type /clear" "$(inbox manager/raw.md)"
+has "clear: it is in the list" "[Clear x qa]" "$(as app bash "$here/role.sh" clears)"
+has "clear: a second request tells nobody" "nobody is told twice" "$(echo "memory of qa, newer" | as qa bash "$here/role.sh" clear-ready)"
+is1=$(inbox manager/raw.md | grep -c "CLEAR REQUEST: x-qa"); [ "$is1" = 1 ] && ok "clear: one message in the queue" || bad "clear: $is1 messages in the queue"
+echo "memory of app" | as app bash "$here/role.sh" clear-ready > /dev/null; rm -f "$tmp/app/.git/full-told"
+[ -z "$(step 356000)" ] && ok "full: a request is open, the computer started again: not asked twice" || bad "full: asked twice"
+has "clear: the watcher asks nobody who has asked" "has asked already" "$(as app bash "$here/role.sh" clear-ask x-qa)"
+has "clear: but the memory is the new one" "memory of qa, newer" "$(inbox memory/x-qa.md)"
+resume=$(echo '{"source":"resume"}' | as qa bash "$here/role.sh" who); has "resume: who it is" "still the role x-qa" "$resume"; hasnt "resume: not the rules again" "# Every role, at its start" "$resume"
+has "resume: the request stays" "state: ready" "$(inbox clear/x-qa.md)"
+compact=$(echo '{"source":"compact"}' | as qa bash "$here/role.sh" who); has "compaction: all is printed" "# Every role, at its start" "$compact"
 echo '{"source":"compact"}' | as qa bash "$here/role.sh" who >/dev/null
 has "clear: a compaction is not a clear" "state: ready" "$(inbox clear/x-qa.md)"
 echo '{"source":"clear"}' | as qa bash "$here/role.sh" who >/dev/null
 has "clear: the clear is noted" "state: cleared" "$(inbox clear/x-qa.md)"
-has "clear: the manager takes it out" "CLEARED: x-qa" "$(inbox manager/raw.md)"
+hasnt "clear: no message for it" "CLEARED" "$(inbox manager/raw.md)"; hasnt "clear: it is out of the list" "[Clear x qa]" "$(as qa bash "$here/role.sh" clears)"
 has "clear: checked after done" "YES: x-qa was cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
 echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
 has "clear: not cleared yet is said" "NO: x-qa is not cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
 due=$(cd "$here/sessions-watcher" && python3 -c '
 import due
 s = "working since 2026-01-01 00:00 UTC"; t = 1767225600      # that moment in seconds
-full = {"last": t + 100, "context": 240000}
-print(due.due(s, {}, full, t + 200), due.due(s, {}, {"last": t + 100, "context": 239999}, t + 200),
+full = {"last": t + 100, "context": 350000}
+print(due.due(s, {}, full, t + 200), due.due(s, {}, {"last": t + 100, "context": 349999}, t + 200),
       due.due(s, {"state": "cleared", "at": t + 150}, full, t + 200),
-      due.due(s, {"state": "ready", "at": t + 60}, full, t + 90000), due.due(s, {"state": "asked", "at": t + 100, "used": 240000}, full, t + 200),
-      due.due(s, {"state": "asked", "at": t + 100, "used": 240000}, {"last": t + 150, "context": 300000}, t + 200))')
+      due.due(s, {"state": "ready", "at": t + 60}, full, t + 90000), due.due(s, {"state": "asked", "at": t + 100, "used": 350000}, full, t + 200),
+      due.due(s, {"state": "asked", "at": t + 100, "used": 350000}, full, t + 7400))')
 out=$(cd "$here/sessions-watcher" && python3 -c '
 import due
 print(due.night(1767225600), due.night(1767225600 + 36000))')     # 02:00 and 12:00 in Jerusalem
 has "clear: nobody is asked at night" "True False" "$out"
-has "clear: due at 60% of the context, again at 75%, not while one is open" "240000 None None None None 300000" "$due"
+has "clear: due at 350,000, again after two hours with no answer, not while one is open" "350000 None None None None 350000" "$due"
 
 # at a shut-down nothing may be lost: a long memory is saved all the same, and it says so
 out=$(as guide bash "$here/role.sh" down <<< "$big")

@@ -1,6 +1,8 @@
 // The solution (engine.js) as pages to read and play. Every sentence is in SAY, English and Hebrew, in the words of the guide's page: a corner, a centre, a face; where a corner lies is "top front left". Each page says where it is now, its goal, and what to do.
 import { PAIRS, armOf, singleOf } from './engine.js';
+import { kind } from './cube.js';
 import { slot } from './slot.js';
+import { goes } from './arrows.js';
 
 const FACE = { U: ['white', 'הלבנה'], F: ['blue', 'הכחולה'], B: ['green', 'הירוקה'], R: ['orange', 'הכתומה'] }, CENTRE = { U: ['white', 'הלבן'], F: ['blue', 'הכחול'], R: ['orange', 'הכתום'] };
 const TOWARDS = { U: ['up', 'למעלה'], D: ['down', 'למטה'], L: ['left', 'שמאלה'], R: ['right', 'ימינה'], F: ['to the front', 'קדימה'], B: ['to the back', 'אחורה'] };
@@ -26,6 +28,7 @@ const SAY = {
       top: () => ['Goal: the white-green-orange corner is home, and the cube is solved.', 'Only the three corners on top are left. When one of them comes home, all three do. So look at one only.'],
       advanced: () => ['Goal: all corners are home.', 'One corner after the other goes straight home, each with one sequence. By Jaap Scherphuis.'],
     },
+    signs: 'Small signs: a tick is home, a cross is not home yet, a lock is finished.',
     story: {
       '2.1': (w, p) => `Its home is not in the loop. So the loop brings it ${w.at(p.goal)}, and from there one sequence brings it home.`, '2.2': (w, p) => `Its home is not in the loop. So the loop brings it ${w.at(p.goal)}, and from there one sequence brings it home.`,
       '2.3': () => 'Its home is in the loop. So the loop alone brings it home.', '2.4': (w, p) => `No loop now: it would move a corner that is home. The top circle brings it ${w.at(p.goal)}. From there one sequence brings it home.`,
@@ -56,6 +59,7 @@ const SAY = {
       top: () => ['המטרה: הפינה לבן-ירוק-כתום בבית, והקובייה פתורה.', 'נשארו רק שלוש הפינות למעלה. כשאחת מהן מגיעה הביתה, שלושתן מגיעות. לכן מסתכלים רק על אחת.'],
       advanced: () => ['המטרה: כל הפינות בבית.', 'פינה אחרי פינה הולכת ישר הביתה, כל אחת ברצף אחד. השיטה של Jaap Scherphuis.'],
     },
+    signs: 'סימנים קטנים: וי, הפינה בבית. איקס, עדיין לא בבית. מנעול, הפינה גמורה.',
     story: {
       '2.1': (w, p) => `הבית שלה לא בתוך הלולאה. לכן הלולאה מביאה אותה ${w.at(p.goal)}, ומשם רצף אחד מביא אותה הביתה.`, '2.2': (w, p) => `הבית שלה לא בתוך הלולאה. לכן הלולאה מביאה אותה ${w.at(p.goal)}, ומשם רצף אחד מביא אותה הביתה.`,
       '2.3': () => 'הבית שלה בתוך הלולאה. לכן הלולאה לבדה מביאה אותה הביתה.', '2.4': (w, p) => `בלי הלולאה: היא תזיז פינה שכבר בבית. הסבב העליון מביא אותה ${w.at(p.goal)}, ומשם רצף אחד הביתה.`,
@@ -78,7 +82,7 @@ const big = t => t[0].toUpperCase() + t.slice(1);
 
 /** The name of a step, for the ready cubes: 'shape', 'bottom', 'top' */
 export const stepName = (stage, lang) => SAY[lang].title[stage];
-/** {title, lines, then} of a part of the solution. lines: [[its label or '', the sentence], ...]; then: the lines when all its turns are made: what is so now, and the goal */
+/** {title, lines, then} of a part of the solution. lines: [[its label or '', the sentence, 'signs': it explains the signs], ...]; then: the lines when all its turns are made: what is so now, and the goal */
 export function page(part, lang) {
   if (part.says) { const i = +(lang === 'he'), lines = part.says.map(s => ['', s.t[i]]); return { title: part.title[i], lines, then: part.after ? [['', part.after[i]]] : lines }; }      // a page of a lesson (lesson.js)
   const { title, lines, after } = told(part, lang);
@@ -87,7 +91,7 @@ export function page(part, lang) {
 function told(part, lang) {
   const S = SAY[lang], t = S.title, w = said(lang), p = part, three = (now, goal, todo) => [[S.now, now], [S.goal, goal], [S.todo, todo]], plain = l => l.map(x => ['', x]);
   if (p.kind === 'done') return { title: t[p.stage], lines: plain(S.done[p.stage]()) };
-  if (p.kind === 'begin') return p.pair ? { title: t.corner(w, p), lines: [[S.now, S.is(w, p)], [S.goal, S.wants(w, p)], ['', S.story[p.sub](w, p)]] } : { title: t[p.stage], lines: plain(S.begin[p.stage]()) };
+  if (p.kind === 'begin') return p.pair ? { title: t.corner(w, p), lines: [[S.now, S.is(w, p)], [S.goal, S.wants(w, p)], ['', S.story[p.sub](w, p)]] } : { title: t[p.stage], lines: [...plain(S.begin[p.stage]()), ...(p.signs ? [['', S.signs, 'signs']] : [])] };
   if (p.kind === 'hold') return { title: p.sub ? t[p.sub] : t.hold(p.then), lines: three(...(p.sub ? S[`hold ${p.top}`](w, p) : S.hold())), after: S.after.hold(p.top) + (p.pair ? ' ' + S.after.at(w, p) : '') };
   if (p.stage === 'shape') {
     const [now, goal, todo, after] = { free: [S.stuck, S.turns, S.free, S.after.free], point: [S.points, S.pointsTo, S.point, S.after.point], seek: [S.never, S.seekGoal, S.seek, S.after.seek], picture: [S.never, S.ready, S.these, S.after.ready] }[p.kind];
@@ -116,12 +120,30 @@ export function marks(part, cube, E, made = 0, line = -1) {
   if (p.kind === 'hold' || ['picture', 'seek'].includes(p.kind) && !(p.kind === 'picture' && whole)) return [...cyan, pink(singleOf(cube))];
   return p.side && p.kind !== 'picture' ? [...cyan, pink(armOf(cube, p.side))] : [];
 }
+/** The arrow from the piece to its place, before the first turn (#265). line: in a lesson the sentence; null: as it is when all of them are said */
+export function flight(part, E, line = -1) {
+  const all = marks(part, part.before, E, 0, line), [[from, more], [to, two]] = ['orange', 'cyan'].map(c => all.filter(m => m.colour === c)); return from && to && !more && !two ? goes(from.ids, to.ids) : [];
+}
+const ORDER = { advanced: ['yellow-green-red', 'yellow-blue-red', 'white-green-red', 'white-blue-red', 'yellow-green-orange'], beginner: ['yellow-green-red', 'white-blue-red', 'yellow-blue-red', 'white-green-red'] };
+/** The corners that are in colour on this page; null: the whole cube is */
+function inColour(p) {
+  if (p.stage === 'end' || p.stage === 'top' || p.kind === 'begin' && !p.pair) return null;
+  const order = ORDER[p.stage] || ORDER.beginner, upTo = p.pair ? order.indexOf(p.pair) + 1 : p.stage === 'bottom' ? 4 : 0;
+  return p.stage === 'advanced' && upTo === 5 ? null : new Set(order.slice(0, upTo));
+}
+/** The small signs on the corners (#266), in steps 2 and 3, on those that are in colour: a cross: not home yet, a tick: it has come home on this page, a lock: home for good. [{ids: the tile it stands on, kind}]. Not in step 1 and not in a lesson. */
+export function signs(part, cube, E) {
+  const p = part; if (p.says || p.end || !['bottom', 'top', 'advanced'].includes(p.stage)) return [];
+  const order = p.stage === 'advanced' ? ORDER.advanced : ORDER.beginner, now = p.pair ? order.indexOf(p.pair) : p.kind === 'done' ? 4 : -1, before = p.stage === 'top' ? order : order.slice(0, Math.max(0, now)), lit = inColour(p) || new Set(p.kind === 'begin' && p.stage === 'bottom' ? order : PAIRS), long = cube.long();
+  return [...lit].map(pair => {
+    const ids = E.pairAt(cube, pair), id = [...'UFRDLB'].map(f => ids.find(x => x[0] === f && kind(x) === 'corner')).find(Boolean);
+    return { ids: long[id] ? [id, long[id]] : [id], kind: !E.atHome(cube, pair) ? 'no' : before.includes(pair) ? 'safe' : 'yes' };
+  });
+}
 /** Grey: the corners that don't matter on this page. In step 1 all of them; then those that are neither home for good nor the one that is looked at. */
 export function dimmed(part, cube, E, line = -1) {
   if (part.says) { const { lit } = part.says.at(line), c = cube.copy(); if (lit) { const on = new Set(lit(cube)); for (const id in c.colours) if (!on.has(id)) c.colours[id] = 'grey'; } return c; }
-  const p = part, ORDER = p.stage === 'advanced' ? ['yellow-green-red', 'yellow-blue-red', 'white-green-red', 'white-blue-red', 'yellow-green-orange'] : ['yellow-green-red', 'white-blue-red', 'yellow-blue-red', 'white-green-red'];
-  if (p.stage === 'end' || p.stage === 'top' || p.kind === 'begin' && !p.pair) return cube;
-  const upTo = p.pair ? ORDER.indexOf(p.pair) + 1 : p.stage === 'bottom' ? 4 : 0, lit = new Set(ORDER.slice(0, upTo)); if (p.stage === 'advanced' && upTo === 5) return cube;
+  const p = part, lit = inColour(p); if (!lit) return cube;
   const c = cube.copy(); for (const pair of PAIRS) if (!lit.has(pair)) for (const id of E.pairAt(cube, pair)) c.colours[id] = 'grey';
   return c;
 }

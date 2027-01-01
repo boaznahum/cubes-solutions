@@ -135,18 +135,18 @@
 | Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | yes | todo: its tables are copied from `model.py` and compared (`test/same_solution.py`); nothing reads the page, and no check fails when its words change (#282) |
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes | yes |
 | **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
-| A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | #257 |
+| A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | yes |
 | Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | yes | #258 | #258 | #258 | yes | #258 |
-| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | yes | #259 | #259 | #259 | yes | #259 |
-| Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | yes | yes | yes | yes | yes | #260 |
+| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | yes | #259 | #259 | #259 | yes | yes |
+| Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | yes | yes | yes | yes | yes | yes |
 | Six photos on one page: camera, gallery, four dots (#261) | yes | yes | yes | yes | yes | yes |
 | A "Save" button on "Is this your cube?" (#262) | yes | yes | yes | yes | yes | yes |
 | On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | yes | yes | yes | yes | yes |
-| An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | #265 |
-| Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | #266 | yes | #266 |
+| An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | yes |
+| Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | #266 | yes | yes |
 | The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | todo | todo | todo |
-| Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | #267 | yes | #267 |
-| A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | #272 | yes | #272 |
+| Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | #267 | yes | yes |
+| A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | #272 | yes | yes |
 | A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | todo | todo | todo | todo | todo |
 | Free play: a pencil on every page of the guiding opens the cube to turn it, with buttons and with the fingers; Back goes on with the solution from there, at the first step that isn't solved (Boaz, 2027-01-01, #279). **Nobody begins before he says so** ([design](designs/free-play/DESIGN.md), [how to build it](designs/free-play/IMPLEMENTATION.md)) | todo | todo | todo | todo | todo | todo |
 | Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | todo | todo | todo | todo | todo |

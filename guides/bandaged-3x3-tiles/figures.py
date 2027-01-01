@@ -177,7 +177,7 @@ def flat_side(sh, p, n, d, ox, oy, s):
             if BW and now != "grey":                    # the letter lies at the end of a long tile: arrows and numbers stand in its middle
                 at = tuple(1.04 * x - .04 * y for x, y in zip(ps[0], ps[-1]))
                 x, y = flat(tuple(n[i] * (1.5 + d) if n[i] else at[i] for i in range(3)), s)
-                sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .16 * s:.1f}" font-size="{.46 * s:.0f}" font-weight="700" fill="#000000" text-anchor="middle">{LETTER[now]}</text>')
+                sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + (.22 if p.small else .2) * s:.1f}" font-size="{(.64 if p.small else .58) * s:.0f}" font-weight="700" fill="#000000" stroke="#ffffff" stroke-width="{.14 * s:.1f}" paint-order="stroke" data-letter="" text-anchor="middle">{LETTER[now]}</text>')
 
 
 def colour_of(p, colour, block):
@@ -191,6 +191,13 @@ def cube(sh, p, ox, oy, s):
 
 
 def draw(sh, p, ox, oy, s):
+    start = len(sh.p)
+    draw_all_of(sh, p, ox, oy, s)
+    if BW:                                              # letters lie over the arrows, with a white rim: no arrow hides a colour
+        sh.p[start:] = sorted(sh.p[start:], key=lambda x: "data-letter" in x)
+
+
+def draw_all_of(sh, p, ox, oy, s):
     for h in p.shadows:
         flat_side(sh, p, HIDDEN[h], OUT_BY, ox, oy, s)
     cube(sh, p, ox, oy, s)
@@ -503,7 +510,7 @@ def fig_rounds():
     """What the loop and the top circle do, each in one picture."""
     for nm, say in (("loop", "The loop: arrows from bottom front left to top front left, to bottom back right, to top back right, to top back left, and back to bottom front left. Bottom front right and bottom back left stay grey: they are not in it"), ("top", "The top circle: arrows from top front left to top back right, to top back left, and back to top front left")):
         ps = [x for x, _ in way_of(nm)]
-        strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=EVERY if nm == "loop" and not BW else (), hold="orange")], 1)
+        strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=EVERY if nm == "loop" else LEFT_BACK if BW else (), hold="orange")], 1)
 
 
 def fig_turn_the_cube(pair):
@@ -606,6 +613,11 @@ def fig_bw():
     fig_rounds()
     strip("bw-goal-1", "The goal of step 1: every tile lies as on the solved cube; the centres and the single corner have letters, the other corners are grey", [goal_panel(1)], 1)
     fig_sheet()
+    for step in range(1, 5):                            # step 2: the last move of each corner, to its home
+        pair = GO_HOME[step][0]
+        _, x, nm, y = now(step)[-2]
+        strip(f"bw-home-{step}", f"Orange on top, before {M.LAYER[nm].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT[x]} to {AT[y]}",
+              [P(lying({**{GO_HOME[k][0]: GO_HOME[k][0] for k in range(1, step)}, pair: x}), show=FRAME + [GO_HOME[k][0] for k in range(1, step + 1)], pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
     BW = False
 
 

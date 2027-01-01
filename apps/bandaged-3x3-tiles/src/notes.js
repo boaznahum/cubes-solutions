@@ -1,5 +1,10 @@
 // What the menu (../../shared/menu.js) says about this app. One line for each version, the newest first, [version, English, Hebrew]: what the reader gets, short enough for one line on a 320 px phone. A new version adds its line here (#135).
 export const NOTES = [
+  ['0.16', 'Arrows: where the corner goes', 'חצים: לאן הפינה הולכת'],
+  ['0.15', '"Back" on every page', '"חזרה" בכל דף'],
+  ['0.14', 'A lesson beside the cube, and back', 'שיעור ליד הקובייה, וחזרה לשלב'],
+  ['0.13', '"Moves": every move with its letter', '"סיבובים": כל סיבוב והאות שלו'],
+  ['0.12', 'Small signs on the corners; Settings', 'סימנים קטנים על הפינות; הגדרות'],
   ['0.11', 'Blue outline stays; fits sideways', 'המסגרת התכולה נשארת; גם לרוחב'],
   ['0.10', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
   ['0.9', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
