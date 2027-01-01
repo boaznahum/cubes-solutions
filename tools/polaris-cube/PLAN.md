@@ -13,7 +13,7 @@ By "Cube creator Polaris", on Boaz's order, with [`CHECK-A-CUBE.md`](../../how-t
 | No. | Work | Who | Waits for | Done when | Issue |
 | --- | --- | --- | --- | --- | --- |
 | 1 | In "Choose a cube" (the ready cubes), Back at the top, and it stays while the list moves. Today it is only at the bottom | App | - | at 390 and 320 px, English and Hebrew: Back is seen at the top, also after scrolling to the end | #256 |
-| 2 | Step 1 says it is like a 2x2: the 8 corners of the Polaris flash cyan while it says so | App | - | seen in Beginner, both languages; still with "reduce motion" | NEW-1 |
+| 2 | Step 1 says it is like a 2x2: the 8 corners of the Polaris flash cyan while it says so | App | - | seen in Beginner, both languages; still with "reduce motion" | #284 |
 | 3 | Cells of the app that nobody has proven: "Skip intro" (seen working today), lessons in the Tutorial, Advanced starts from what is done, "first four / last four" in Step 3, one way to do one job (the Back turn `B` is Boaz's own method) | QA | - | each cell of the "polaris app" column says `yes` after a test, `todo: what is missing`, or `no: why`; what is `todo` is a new line here | #230, and the rows |
 | 4 | The 16 older "All apps" issues with no line for the Polaris: try each on the live site | QA | - | each issue has its "polaris app" line (through the manager) | see the list below |
 | 5 | A test in `test/comments.cjs` for #256 to #263, #265 to #268 and #272 (today: "has no test") | QA | 1 | `node test/comments.cjs issues` names only #271, #274, #275, #276, #279 | those |
