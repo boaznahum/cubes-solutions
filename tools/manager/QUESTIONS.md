@@ -33,6 +33,8 @@ Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 firs
 
 Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the manager to impelent on 2x2": 3x3 ticked on #211, #212; 2x2 QA opened.)
 
+- **Every question has an id,** `Q-1a2b` (Boaz, 2027-01-01). A session where Boaz answered sends "ANSWERED Q-1a2b": take the question out, say nothing about it. Rule: `rules/all-roles.md`.
+
 ## Blocks others
 
 Nothing.
@@ -47,8 +49,7 @@ Nothing.
 
 ## Pending
 
-3f. *Question.* **[3x3 app]** (1 January, 04:49) Hidden faces (#258/#268): when may they change? Suggested: only when a new piece begins, softly, never during the moves (about 18 changes in a solution). OK?
-
+Answered: (3f, hidden faces #258/#268, 1 January: Boaz answered it in the 3x3 app chat.)
 Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
 Answered: (layout C for the Polaris video too, 30 December: "Yes, of course"; to the Polaris QA.)
 Answered: (the hidden faces, 30 December, in the Polaris app's chat: "C is very good"; the app builds it in 1.17 after its clear, the QA has it for guide and video.)
@@ -189,7 +190,7 @@ Answered: (#226, 31 December, in the Polaris app's chat: "Button in nice color":
 2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
 
 
-2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no. The same chat also asks about the length of the "sharp moves" clip (up to about 28 minutes of drawing on your computer): answer both there.
+Q-a72d. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no. The same chat also asks about the length of the "sharp moves" clip (up to about 28 minutes of drawing on your computer): answer both there.
 
 Answered: (2f and 2i, 1 January: yes, the Tutorial link and Skip intro in all apps; with six more Polaris features: #230, #257 to #263. Infra looks first, builds nothing yet.)
 
@@ -197,11 +198,11 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 
 
 
-2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
+Q-9e3d. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
 
 Answered: (#255: Boaz closed it on their word in the 3x3 app chat, "Works", "Close both", 31 December.)
 
-2u. *Question.* **[Polaris]** (1 January, 02:10) The red "under construction" flag is off the Polaris app. Take it off the Polaris guide in the list of guides too? Yes or no.
+Q-ca65. *Question.* **[Polaris]** (1 January, 02:10) The red "under construction" flag is off the Polaris app. Take it off the Polaris guide in the list of guides too? Yes or no.
 
 Answered: (#226, 31 December, in the infra chat, to colour, place and text: "Green". Infra builds the common part in green, then the Polaris app takes it.)
 
@@ -213,11 +214,13 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 
 2v. *Task.* **[Bandaged 3x3 guide]** (1 January, 02:25) Its chat is on high effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi
 
-2w. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
+Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
-3g. *Question.* **[3x3 app]** (1 January, 05:50) #230 (a shorter introduction, one link "Tutorial") and #259 (say what the moves will do before they turn) are large. May the app begin them? Yes or no.
+Q-d4b8. *Question.* **[3x3 app]** (1 January, 05:50) #230 (a shorter introduction, one link "Tutorial") and #259 (say what the moves will do before they turn) are large. May the app begin them? Yes or no.
 
-3h. *Question.* **[All apps]** (1 January, 09:44) #266 (small signs on pieces: done, wrong, safe) and #267 (help lessons during a step): may infra build them? Yes or no.
+Q-e0dc. *Question.* **[All apps]** (1 January, 09:44) #266 (small signs on pieces: done, wrong, safe) and #267 (help lessons during a step): may infra build them? Yes or no.
+
+Q-38ce. *Question.* **[3x3 app]** (1 January, 10:28) Publish 1.43 (smooth zoom) on the site, after its full tests? Preview: https://claude.ai/artifact/KrfdYQBzVNE3nqiDfgZATZ . Also asked in the QA's chat. Yes or no.
 
 Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 
