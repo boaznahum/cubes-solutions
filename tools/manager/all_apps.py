@@ -13,7 +13,15 @@ for page in range(1, 20):
     issues.update({i["number"]: i for i in got})
     if len(got) < 100:
         break
-STATUS = {"todo": "todo", "working": "working", "blocked": "blocked"}      # "live": the label of the cube, 3x3-live
+STATUS = {"todo": "todo", "working": "working", "blocked": "blocked"}      # "live": the label of the cube, 3x3-live; "has": it has it, no status
+FOLDER = {"Bandaged 3x3": "bandaged-3x3-tiles"}      # a cube with a name of more words: its labels have the name of its folder
+
+
+def cube(app):
+    name = re.sub(r" app$", "", app)
+    return FOLDER.get(name, name.split()[0].lower())
+
+
 shown = 0
 for n, i in sorted(issues.items()):
     labels = {x["name"] for x in i["labels"]}
@@ -25,7 +33,7 @@ for n, i in sorted(issues.items()):
     if not lines:
         bad.append(f"#{n}: no lines")
     left = [(app, state) for tick, app, state, _ in lines if tick != "x" and state != "no"]
-    want = {app.lower().replace(" ", "-") for app, _ in left} | {app.split()[0].lower() + "-live" if state == "live" else STATUS.get(state, f"?{state}") for app, state in left}
+    want = {cube(app) + "-app" if app.endswith(" app") else app.lower().replace(" ", "-") for app, _ in left} | {cube(app) + "-live" if state == "live" else STATUS.get(state, f"?{state}") for app, state in left if state != "has"}
     have = {x for x in labels if x.endswith(("-app", "-guide", "-live")) or x == "live-check" or x in STATUS.values()}
     if want != have:
         bad.append(f"#{n}: missing {sorted(want - have)}, too much {sorted(have - want)}")

@@ -9,6 +9,7 @@ import { LOOK } from './look.js';
 const CORE = LOOK.middle.corner.map(c => c[0].toUpperCase()).sort().join('');                  // the piece that the middle is fixed to, by name
 const K = HALF / 1.5;                                              // the numbers below are those of the 3x3 app, so that both cubes are as big on the screen
 import { arrow } from '../../shared/arrow.js';
+import { solid as body } from '../../shared/solid.js';
 import { Moving, inside } from '../../shared/drawing.js';
 
 const PLACE_OF = Object.fromEntries(PLACES.flatMap(p => squares(p).map(id => [id, p])));
@@ -29,12 +30,13 @@ export const carried = (marks, move) => marks.map(m => {
 
 export class Drawing extends Moving {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
-  constructor(canvas, small = false) { super(canvas, small, PACE.flash); this.matters = null; }
+  constructor(canvas, small = false) { super(canvas, small, PACE.flash); this.matters = null; this.stays = null; }
+  room = 1;                                                           // a small picture: so much larger than the puzzle, for arrows that stand out from it (the list of moves)
   again() { if (this.el.clientWidth) { this.kept = null; super.again(); } }
   size() {
     const w = this.el.clientWidth || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
-    this.s = this.el.width / ((this.small ? 5.5 : 10.44) * K); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
+    this.s = this.el.width / ((this.small ? 5.5 * this.room : 10.44) * K); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
   }
   at([x, y, z]) { return [this.ox + (x - z) * C30 * this.s, this.oy + ((x + z) / 2 - y) * this.s]; }
 
@@ -59,7 +61,7 @@ export class Drawing extends Moving {
     const { width: w, height: h } = this.el, g = this.g;
     const grey = {};
     if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); }
-    const shown = id => (grey[id] ? 'grey' : cube.colours[id]);
+    const shown = id => (grey[id] || this.stays?.(id) ? 'grey' : cube.colours[id]);      // stays(square): it doesn't go with the move (the list of moves)
     const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
     const layer = draw => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); };
     g.clearRect(0, 0, w, h);
@@ -70,8 +72,8 @@ export class Drawing extends Moving {
       if (!turning && M.length) layer(() => outlines(S, M));
     }
     layer(() => solid(S, shown, M, turning, turning && PLACES.find(p => cube.piece(p) === CORE)));
+    if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s, { ...a, most: a.both ? .33 : .42 });
     if (this.small) return;
-    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s, { ...a, most: a.both ? .33 : .42 });
     this.names([['left', [-4.25, 1.86, -.36]], ['back', [-.36, 1.86, -4.25]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -4.25, .55]]].map(([t, p]) => [T(t), p.map(v => v * K)]), .37 * K * this.s);
   }
 
