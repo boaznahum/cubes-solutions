@@ -1,6 +1,6 @@
-Saved 2027-01-01 10:01 UTC, commit bf31b318c
+Saved 2027-01-01 10:04 UTC, commit d10a74bc1
 
-**State, 2027-01-01, after the clear.** Live: 1.46: the Tutorial #230, help lessons #267, a row on one page #259, signs #266, Settings #272, infra's shared part. **Nothing is in work.** All open 3x3-app issues are live except #274 (click sound): Boaz said not to start it yet, design in how-to-create-a-cube/designs/click-sound/. Next work comes from the QA. src/tutorial.js is now apps/shared/tutorial.js. Take main before the next change.
+**State, 2027-01-01, 12:10 Israel time.** Live: 1.46. **In work: #274, the click sound** (Boaz: "Start the sound issue", and he wants a demo; the 3x3 is the first cube). Done: the lines in src/draw.js play() on my branch, not testable before infra's apps/shared/click.js (branch claude/role-infra-click, infra rings me). Left: merge it; in app.js drawing.sound, the option in settings(), unlock() beside voice.unlock(); tests of IMPLEMENTATION.md; pictures of Settings; version 1.47, notes; demo of the real app to Boaz; then the QA. When it is on main: write in #274 that the shared part is ready for the other apps. Boaz has the clip of the nine sounds.
 
 ## Waits for Boaz
 His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
