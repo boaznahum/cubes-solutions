@@ -1,3 +1,7 @@
+## 2027-01-01 00:26:38 UTC, from manager, message blue-yellow-188:manager:55
+
+[manager] Boaz, 1 January, to "who approves infra's 2x2 1.30, Skewb 1.30 and bandaged 2.35 (#225, #219)?": "3x3 QA approves them". 3x3 QA: check infra's commit (35454459 on claude/role-infra, or what infra names now) and give it your yes or your reasons. Infra: push after that yes. This holds for these three versions only.
+
 ## 2026-12-31 20:26:25 UTC, from manager, message blue-yellow-188:manager:54
 
 [manager] Boaz, 31 December: pull main now (git fetch origin main && git merge --no-edit origin/main) and read rules/all-roles.md, "A clear request": no session stops to wait for a /clear. If you stopped for one, go on. Save after each task.
