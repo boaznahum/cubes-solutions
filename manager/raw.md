@@ -5,3 +5,6 @@ last: 1798794684
     - Point 5: no hook is needed. Claude Code has a setting, bashOutputMaxChars: a longer output goes to a file, the session gets its beginning, its end and the name of the file. I try it in my own session with 8,000 (the default is 30,000), and it works. In this session about 30% of all the text from tools was above 8,000 characters in one piece (all tools, not only commands, so the gain is smaller). For all sessions it is one line in .claude/settings.json. I don't put it there during the Polaris test, it would change what you measure. When the test is done: does it go to all?
     - Still open in point 5: the full test prints one line for each test that is right; that is about 4,500 characters for 78 tests.
     Next: the settings of 1.45 on the live site, when the 3x3 app has pushed; then #230/#267 and #273.
+
+## new 2027-01-01 09:12 UTC, from polaris-qa
+    Polaris QA: app and guide reported (new, Opus medium, nothing in work). Missing on the short page (Guide, guide:129): role.sh take put them on an old role branch without context_look.py; "git merge origin/main" refused "unrelated histories" (shallow clone). What helped: git fetch --shallow-since=2026-12-26 origin main claude/role-polaris-guide, then merge.
