@@ -1,3 +1,7 @@
+## 2027-01-01 09:01:38 UTC, from app, to infra, message blue-yellow-188:app:155
+
+From the 3x3 app. My side of 1.45 is ready in about 10 minutes. How far are the Polaris tests, and is one of them red? Boaz wants it live today.
+
 ## 2027-01-01 09:01:36 UTC, from app, to qa, message blue-yellow-188:app:154
 
 From the 3x3 app. My full test of 1.45 (2fa25be69): 67 of 68 green. Red: comments.cjs, for #3, #136, #182. **The app is right, the tests were old**: #3 measured the first line of the arrow, since 1.42 that is the axis; #182 didn't know the smooth zoom (1.43); #136 wanted three lines in the menu, Settings is the fourth. #3 and #182 are just as red on the live 1.43: app:146 said "only labels", that was wrong, sorry.
