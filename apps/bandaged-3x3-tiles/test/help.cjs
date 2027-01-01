@@ -12,6 +12,6 @@ const { open } = require('./site.cjs'); let bad = 0; const say = (is, t) => { if
     for (const [way, back] of Object.entries(ways)) { await p.click('#beside button'); await p.waitForSelector('main.lesson'); await p.waitForTimeout(150); await back(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForFunction(() => !document.querySelector('main').classList.contains('lesson'), null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(400); const after = await now(); say(after === before, `${at}: ${way}${after === before ? '' : `: ${before} -> ${after}`}`); }
     say(!p.errors.length, `${at}: no errors ${p.errors.join()}`); await p.context().close();
   };
-  await Promise.all([one(390, 664, false, 'ready=ygr-ufl&step=2.1', 'the loop'), one(320, 568, true, 'ready=wgo-ubl&step=3', 'the circle'), one(667, 331, false, 'ready=last&step=1.4', 'the shape')]);
+  await Promise.all([one(390, 664, false, 'ready=ygr-ufl&step=2.1', 'the loop'), one(320, 568, true, 'ready=wgo-ubl&step=3', 'the top loop'), one(667, 331, false, 'ready=last&step=1.4', 'the shape')]);
   await app.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e.message.slice(0, 500)); process.exit(2); });
