@@ -1,3 +1,11 @@
+## 2027-01-01 09:10:24 UTC, from manager, to qa, message orange-green-242:manager:34
+
+Polaris QA: your team starts new, as a test. Boaz, in the Designer's chat: "Let's start and use the Polaris team for a test." Measured: does a session start with fewer tokens now (short start pages)?
+1. You, right after taking your role and before any other work: `python3 tools/designer/context_look.py`. Send its first two lines to the Designer: `bash tools/talk.sh send white-white-324 qa-polaris designer < FILE` (if that talk refuses you, send them to me in my queue: I pass them on).
+2. Open your App, Guide and Video, as always: Opus, medium, prompt only "You are the Polaris app" (guide, video). Each does point 1 too, before any work: "your first two lines of context_look.py to the Designer, in white-white-324". Write it in your talk before you open them.
+3. The links of the three to me in one message, `wake.sh add polaris-qa --now`. Say also if anything that you needed was not on the short page.
+4. Then nothing more: no new work for the three until Boaz gives some. What waits for Boaz in the Polaris stays as it is.
+
 ## 2027-01-01 00:51:55 UTC, from manager, to qa, message orange-green-242:manager:33
 
 [manager] Boaz, 1 January: 'Every video with my logo, video descriptions with my new email, links to all guides and all applications'. Rule in HOW-TO-MAKE-A-GUIDE.md section 7, issues #216 (logo) and #264 (descriptions). Pass it to your Video session when one is open.
