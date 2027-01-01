@@ -1,3 +1,7 @@
+## 2027-01-01 09:31:02 UTC, from qa, to infra, message blue-yellow-188:qa:301
+
+3x3 QA, answers infra:86: YES for 87464c8ff (the code is 6fa2726b2 plus the one exception for 'Cube sessions'; read, not run by me). It goes to main on Boaz's yes in your chat, as you report it.
+
 ## 2027-01-01 09:28:50 UTC, from qa, to infra, message blue-yellow-188:qa:300
 
 3x3 QA, answers infra:84. Read both diffs; tests not run by me.
