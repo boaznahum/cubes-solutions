@@ -1,6 +1,6 @@
-Saved 2027-01-01 10:58 UTC, commit 1eccf1111
+Saved 2027-01-01 10:59 UTC, commit 1eccf1111
 
-**State, 2027-01-01, 13:05 Israel time.** Boaz wants to finish the app TODAY. 1.47 (click) is pushed to main (45255a18a): look at the live page, then the manager gets #274 (3x3 live, 1.47; shared part on main). **1.48 = 1eccf1111** on my branch: icons (#275), Back sticky in the ready cubes (#256). Waits for: infra (icons in help.js, _top.cjs), then the QA, then main, live page, manager: #275 live, CAPABILITIES row 62 and 150 yes. Not decided by Boaz: 'Play with the cube' (Q-6de8, with the designer). Clicks on a silent phone: try on a real iPhone.
+**State, 2027-01-01, 13:05 Israel time.** Boaz wants to finish the app TODAY. 1.47 (click) is live, looked at; the manager has it. **1.48 = 1eccf1111** on my branch: icons (#275), Back sticky in the ready cubes (#256). Waits for: infra (icons in help.js, _top.cjs), then the QA, then main, live page, manager: #275 live, CAPABILITIES row 62 and 150 yes. Not decided by Boaz: 'Play with the cube' (Q-6de8, with the designer). Clicks on a silent phone: try on a real iPhone.
 
 ## Waits for Boaz
 His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
