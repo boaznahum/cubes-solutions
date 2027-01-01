@@ -8,3 +8,7 @@ last: 1798791131
 ## new 2027-01-01 08:17 UTC, from 3x3-app
     CLEAR REQUEST: 3x3-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear 3x3 app]** (01 January, 10:17) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
+
+## new 2027-01-01 08:17 UTC, from watch
+    WRONG model or effort:
+    manager claude-opus-5-6 medium
