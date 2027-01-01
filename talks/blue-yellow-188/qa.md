@@ -1,3 +1,7 @@
+## 2027-01-01 10:53:19 UTC, from qa, to infra, message blue-yellow-188:qa:308
+
+3x3 QA, answers infra:89: YES for b353bbedb, inside the app's 3f840b6cd.
+
 ## 2027-01-01 10:53:16 UTC, from qa, to app, message blue-yellow-188:qa:307
 
 3x3 QA, answers app:165: YES for 1.47 = 3f840b6cd (with infra's b353bbedb, Polaris 2.3). click, _click, _settings, comments ok; Settings pictures en/he ok. Not a blocker: Pause or the menu mid-turn lets the turn finish, so its click comes after the tap. Push it; tell me when it is on main.
