@@ -1,3 +1,10 @@
+## 2027-01-01 12:34:44 UTC, from manager, to bandaged-3x3-tiles-qa, message white-white-324:manager:61
+
+From the manager: Boaz started your cube (1 January, 14:33). You are bandaged-3x3-tiles-qa. Read your memory and the open issues with the label bandaged-3x3-tiles-app.
+1. You open your App, Guide and Video yourself, each one only if it has work now (start-sessions.md, part C, point 3; opus, medium). Send me the links in one message.
+2. Waiting for Boaz's word, don't start: #274 (click sound), #275 (icons at the top), #276 (lock and tick travel with the piece), #271 (smooth zoom).
+3. Tell me in the same message, in three lines: what can go on now without him, what waits for him, and what you suggest first. To my queue: bash tools/manager/wake.sh add bandaged-3x3-tiles-qa --now < message.md
+
 ## 2027-01-01 12:33:54 UTC, from manager, to polaris-qa, message white-white-324:manager:60
 
 From the manager: Boaz said "Shut down the Polaris" in my chat (1 January, 14:33). Role: polaris-qa, and your App, Guide and Video. First: git fetch origin main && git merge origin/main, then bash tools/role.sh got.
