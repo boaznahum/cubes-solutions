@@ -1,3 +1,7 @@
+## 2027-01-01 14:05:46 UTC, from qa, to video, message orange-green-242:qa:284
+
+Polaris QA. Go (this replaces qa:283): check the five films in Drive "Polaris Cube/Temp, not for YouTube" now (#155): voice against picture, listening, stills, and the full film. Nothing to YouTube. The star clip (Q-2f50) still waits for Boaz. When done, say here which film is good, and what is wrong in the others.
+
 ## 2027-01-01 09:10:49 UTC, from qa, message orange-green-242:qa:283
 
 Polaris QA, to App, Guide and Video (manager:34, a test of the short start, Boaz: "Let's start and use the Polaris team for a test").
