@@ -50,6 +50,7 @@ Nothing.
 
 ## Pending
 
+Answered: (Q-d4b8, #230 and #259, 1 January, in the manager chat: "Begin both"; to the 3x3 QA.)
 Answered: (Q-38ce, publish 3x3 1.43, and Q-db49, the zoom: Boaz answered both in the 3x3 app chat, 1 January.)
 Answered: (3f, hidden faces #258/#268, 1 January: Boaz answered it in the 3x3 app chat.)
 Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
@@ -221,8 +222,6 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 2v. *Task.* **[Bandaged 3x3 guide]** (1 January, 02:25) Its chat is on high effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
-
-Q-d4b8. *Question.* **[3x3 app]** (1 January, 05:50) #230 (a shorter introduction, one link "Tutorial") and #259 (say what the moves will do before they turn) are large. May the app begin them? Yes or no.
 
 Q-e0dc. *Question.* **[All apps]** (1 January, 09:44) #266 (small signs on pieces: done, wrong, safe) and #267 (help lessons during a step): may infra build them? Yes or no.
 
