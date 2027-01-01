@@ -1,4 +1,4 @@
-Saved 2027-01-01 00:58 UTC, commit 581001620
+Saved 2027-01-01 01:01 UTC, commit 84cc97fc9
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -8,7 +8,7 @@ Saved 2027-01-01 00:58 UTC, commit 581001620
 
 ## In work: 1.41, only #256 (Back at the top in the ready cubes)
 - **1.40 is live** (67e9cea9, #223: reload keeps the turn; line and 3x3-live done).
-- 581001620 on claude/role-3x3-app. qa:238: good, yes for exactly this commit ONLY if Boaz says in my chat to publish it now; else it goes with the next version. Asked him: build #231 and #263 and publish all as 1.41, or publish 1.41 now. After the push: tools/issue-app-live.py for #256.
+- 84cc97fc9 on claude/role-3x3-app = 1.41: #256, #231 (Back on the four dots and I'm lost), #263 (sideways; test/sideways.cjs). Sent to the QA (app:120); my full qa.py runs into scratchpad qa2.txt. After its yes: push, live look, tools/issue-app-live.py for 256, 231, 263.
 - Boaz's /goal in my chat: "finish app all issues fixed". Infra's plan stands in the comments of the issues (1 January, 00:51). #261, #262: the 3x3 has them, lines written. Small for us: #231 (Back on the four dots and "Does your cube look like this?"), #263 (first screen sideways). Medium: #257, #260 (infra's shared part first). #258: Boaz sees pictures first. Large: #230 (words, clips), #259 (one app first). I asked Boaz whether to build #231 and #263 now.
 - Synced 31 December: #223 was the only open app issue not live; all others wait for Boaz to look. comments.cjs live: all FIXED (#79 fails only on a busy machine).
 - The test repair a45c43556 and tools/issue-app-live.py (use it when an app is live) are in main (qa:234, qa:235).
