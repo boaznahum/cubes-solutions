@@ -1,4 +1,4 @@
-Saved 2026-12-31 23:56 UTC, commit 6ccf3c065
+Saved 2027-01-01 00:08 UTC, commit a83a41641
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -6,7 +6,9 @@ Saved 2026-12-31 23:56 UTC, commit 6ccf3c065
 - **1.39 is live** (main 7b9cc4385, the QA's yes qa:233): #219 (links, src/link.js, ids c01 to c08) and #225 (Quick). comments.cjs live 219 225: FIXED. Issues: line "live, Boaz looks", 3x3-live. "working" stays: 2x2, Skewb and Bandaged work on them.
 - 1.38 is live (#255). Boaz has a private copy of 1.38: https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; #255 and #134 closed on his word, 31 December ("Works", "Close both").
 
-## In work: nothing
+## In work: 1.40, #223 (Boaz: "can we fix all now")
+- a83a41641 on claude/role-3x3-app: turned is kept (address `at.turned`, like Polaris), waits/resume/stands in src/app.js, test/reload.cjs. Full test/qa.py running; then to the QA, its yes, push, tools/issue-app-live.py for #223.
+- Synced 31 December: #223 was the only open app issue not live; all others wait for Boaz to look. comments.cjs live: all FIXED (#79 fails only on a busy machine).
 - The test repair a45c43556 and tools/issue-app-live.py (use it when an app is live) are in main (qa:234, qa:235).
 
 ## Learned
