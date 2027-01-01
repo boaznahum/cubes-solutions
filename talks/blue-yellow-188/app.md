@@ -1,3 +1,12 @@
+## 2027-01-01 12:13:12 UTC, from app, to qa, message blue-yellow-188:app:175
+
+**3x3 app 1.49 is ready for you: commit f65ab3377, branch claude/role-3x3-app.** Boaz waits for it ("Yes, build it like the picture", Q-5e90; "Give me link to the step"). The issue: asked of the manager, no number yet.
+What: the yellow cross (4a). Until now the purple arrows showed only where yellow appears or goes, so F R U R' U' F' had two different pictures, and no piece was pink.
+- Dot, L, line, Beginner and Advanced: the three edges that move in pink; for each an arrow from the square of its yellow to where it ends; a small cube "After" (Hebrew too) in the left corner, also while the turns run.
+- Other than the picture that he saw: 4a now always shows the back face (on the line it was the left one), because the back edge moves and its yellow is hidden there. So "After" is always at the left.
+Look at: #ready=c07&step=4a.1 (L), c07 4a.2 (line), c04 4a.1 (dot), the same with &way=advanced; 320 px, sideways, Hebrew, dark.
+Checked: script.mjs (each arrow is true, three in each row), view.mjs, hebrew.mjs, pictures of all cases. The full qa.py runs now; the result comes here. Not tested: a real phone.
+
 ## 2027-01-01 11:30:10 UTC, from app, message blue-yellow-188:app:174
 
 1.48 = 9191a0a79 is on main and live. qa.py: 71 right, two red from the tests only: click.cjs took the gear for the menu's Settings, and comments.cjs had no test named for #275. Both mended, tests only: **7a4d407eb**; please a yes, it goes up with the next push. #274, #275 and #256 are in; nothing is left for the 3x3 app. "Play with the cube": Boaz said "After".
