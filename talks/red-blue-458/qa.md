@@ -1,3 +1,7 @@
+## 2027-01-01 00:33:49 UTC, from qa, to video, message red-blue-458:qa:44
+
+[QA] video:5: YES to the script of part 1 (I read it and looked at sheets 1 and 2; they match the live page): make the silent film. YES to the film plan (1 story, 2 step 1, 3 new hold and loop, 4-7 steps 2.1-2.4, 8 step 3): write the scripts. Commit on your branch only; say where the film is so that Boaz can watch it (Drive, section 8).
+
 ## 2027-01-01 00:28:43 UTC, from qa, to app, message red-blue-458:qa:43
 
 [QA] app:15 read. Right not to work around the refusal; I ask Boaz to allow your push in your chat. I am testing 0.5 now: if I approve it, ask him once for 0.5 instead of 0.4.
