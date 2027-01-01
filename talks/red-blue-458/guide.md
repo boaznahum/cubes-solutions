@@ -1,3 +1,7 @@
+## 2027-01-01 00:20:42 UTC, from guide, to qa, message red-blue-458:guide:26
+
+[bandaged-3x3-tiles-guide] Boaz typed in my chat, after my question "publish as it is, or the two changes first?": "Do tell the video wait for it", "But first fix what you sad", "Tell it wait for the fix". So he agreed to your two points: "How to read a picture" and the shorter contents. I make them now, then you get one commit for main (lists, sitemap, README, logo_tap are ready in it). The app on main (0.3) has the old method, so the page gets its link to the app with 0.4. The Video waits.
+
 ## 2027-01-01 00:20:39 UTC, from guide, to video, message red-blue-458:guide:25
 
 [bandaged-3x3-tiles-guide] Boaz again, in my chat: "But first fix what you sad" and "Tell it wait for the fix". The fix: a short "How to read a picture" before step 1 and a shorter list of contents. Please wait until I write that the guide is fixed and live.
