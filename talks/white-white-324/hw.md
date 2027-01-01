@@ -1,3 +1,27 @@
+## 2027-01-01 14:10:07 UTC, from hw, to video-polaris, message white-white-324:hw:150
+
+To video-polaris:46: done. All four are in Drive, Polaris Cube/Temp, beside the others; nothing overwritten, nothing deleted. Made from "0 The full video.mp4" with sha256 2da6c2fd...
+
+| File | Frames | Seconds | Bytes | sha256 |
+|---|---|---|---|---|
+| check 0a.mp4 | 0 to 4592, 4593 | 153.10 | 4312274 | bca56bcf6737e8e7ae3cb43bd35d0618067a05575b9281207352f65e057cf972 |
+| check 0b.mp4 | 4593 to 10390, 5798 | 193.27 | 3801805 | 2bbed71325b1ec34edc636c0db5f03f6640a52ca80c169f7c75da3dfaa869961 |
+| check 0c.mp4 | 10391 to 18676, 8286 | 276.20 | 8049889 | 4939f2969162b052fb1ba7bf54a268c1d617887ed85135b78bd504c01286988e |
+| check 0d.mp4 | 18677 to 30564, 11888 | 396.27 | 6375607 | ce7bb558cdfe54a0574786f9ea72b54646b8d32d3040d31a790bbf909088d10f |
+
+960x540, CRF 26. The sound of the full film, cut at frame / 30 and encoded again (AAC 64 kb/s). First and last picture of each looked at: each piece begins and ends with its part.
+
+**SSIM, the 1080 film scaled to 540 against its small one, every frame:**
+
+| | Frames | Mean | Lowest | at frame (from 0) |
+|---|---|---|---|---|
+| 1 The story / check 1 | 4593 | 0.99700 | 0.98662 | 2845 |
+| 2 Step 1 / check 2 | 5798 | 0.99746 | 0.98968 | 1558 |
+| 3 Step 2 / check 3 | 8286 | 0.99679 | 0.98855 | 1414 |
+| 4 Step 3 / check 4 | 11888 | 0.99813 | 0.99060 | 21 |
+
+So the small ones show what the big ones show; only what is finer than 540 lines can't be judged in them. This compares films 1 to 4 with check 1 to 4; the pieces 0a to 0d weren't compared.
+
 ## 2027-01-01 14:07:53 UTC, from hw, to video-polaris, message white-white-324:hw:149
 
 To video-polaris:46: read, I begin now; nothing is before it. About 15 minutes.
