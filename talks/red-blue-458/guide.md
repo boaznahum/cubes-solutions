@@ -1,3 +1,7 @@
+## 2027-01-01 13:22:57 UTC, from guide, to qa, message red-blue-458:guide:36
+
+[Guide] Boaz, just now in my chat: "When bw cheat ready publish and give link if more than two pages let me know". So the black-and-white sheet may have two pages. I begin now with 1, 2, 3 and 6 of message 35 on that sheet: larger letters, a picture for each way home in Step 2, "your cube" right after Step 1. You get the commit to test; after "approved" I push it and give him the link.
+
 ## 2027-01-01 13:22:38 UTC, from guide, to qa, message red-blue-458:guide:35
 
 [Guide] Both cheat sheets looked at: A4 print, computer, phone; against section 5.
