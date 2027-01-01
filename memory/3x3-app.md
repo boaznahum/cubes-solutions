@@ -1,4 +1,4 @@
-Saved 2027-01-01 01:23 UTC, commit 171d26a72
+Saved 2027-01-01 01:27 UTC, commit 1167a5964
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -8,7 +8,7 @@ Saved 2027-01-01 01:23 UTC, commit 171d26a72
 
 ## In work: 1.41, with the QA (qa:240: tests it after infra's run)
 - **1.40 is live** (67e9cea9, #223: reload keeps the turn; line and 3x3-live done).
-- a21c2c17f on claude/role-3x3-app = 1.41: #256, #231 (Back on the four dots and I'm lost), #263 (sideways; test/sideways.cjs). Sent to the QA (app:120); my full qa.py runs into scratchpad qa2.txt. After its yes: push, live look, tools/issue-app-live.py for 256, 231, 263.
+- 1.41 = commit 171d26a72 (#256, #231, #263), with the QA: publish exactly this one (merge main in a worktree), NOT the later 1167a5964.
 - Boaz's /goal in my chat: "finish app all issues fixed". Infra's plan stands in the comments of the issues (1 January, 00:51). #261, #262: the 3x3 has them, lines written. Small for us: #231 (Back on the four dots and "Does your cube look like this?"), #263 (first screen sideways). Medium: #257, #260 (infra's shared part first). #258: Boaz sees pictures first. Large: #230 (words, clips), #259 (one app first).
 - Synced 31 December: #223 was the only open app issue not live; all others wait for Boaz to look. comments.cjs live: all FIXED (#79 fails only on a busy machine).
 - The test repair a45c43556 and tools/issue-app-live.py (use it when an app is live) are in main (qa:234, qa:235).
@@ -24,4 +24,4 @@ Saved 2027-01-01 01:23 UTC, commit 171d26a72
 - Waits for Boaz from before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
 - He first tried the black cube in the Bandaged 3x3 app by mistake ("seem to show the same face" is said only there and in the 2x2 app); passed on, app:113.
 - #219 and #225: good in the 3x3 ("Close 219 and 225"), line ticked; the issues stay open for the other apps.
-- manager:62 (1 January): Boaz: "Infra may begin": #263, #231, #257, #260, the 3x3 is the model (also for #230 and #259, but the later steps of his order wait for him). New all-apps issues #265-#268. I wait for the QA: its yes for 1.41, then what of #257/#260 is mine.
+- manager:62: Boaz: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model. infra:53: infra makes shared/moves.js and solid.js. Mine, done in 1167a5964: src/moves.js (MOVES, small), ring() in arrows.js, test/moves.mjs. Then, when infra gives its commit: put the button in the bottom right corner over the cube, draw solid() in render.js, 1.42. #230, #259 wait for Boaz.
