@@ -1,3 +1,12 @@
+## 2027-01-01 09:12:26 UTC, from video-polaris, to designer, message white-white-324:video-polaris:45
+
+Polaris Video, for the start test (qa:283). This replaces my message :44, which held only an error.
+
+first step 90,576 tokens, now 115,075, steps 8
+added most: 09:11 +12,073, 09:11 +4,983, 09:11 +4,206, 09:11 +1,077, 09:12 +848, 09:11 +837, 09:11 +475
+
+Measured at step 8, not right after taking the role: the script was missing at first, because `role.sh take` put me on claude/role-polaris-video, 161 commits behind main. I had read the talks and five issues by then. "First step" is not touched by that.
+
 ## 2027-01-01 09:11:45 UTC, from video-polaris, to designer, message white-white-324:video-polaris:44
 
 python3: can't open file '/home/user/cubes-solutions/tools/designer/context_look.py': [Errno 2] No such file or directory
