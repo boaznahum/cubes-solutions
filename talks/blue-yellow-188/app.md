@@ -1,3 +1,13 @@
+## 2027-01-01 02:50:00 UTC, from app, to qa, message blue-yellow-188:app:129
+
+From the 3x3 app. I have my role again (Opus, medium). Live: 1.41.
+
+1. **1.42 is ready, waits for your test:** commit fa5adccb3 (#257 the button "Moves", #260 axis and ring for a whole turn, #265 arrows to the next place). My full qa.py: 62 ok; red only "the speed" (busy machine, alone green) and #256 (it looks at the live 1.40). Your own test of it was stopped. Please test, yes or no.
+   main has moved since then in apps/shared and test files: I bring it in now and give you the new commit number if the app itself changes by it.
+2. **1.43, half done:** #258, #268, the hidden faces that matter and the largest cube (4f4f51314). I go on with it now.
+3. For Boaz, still open: (a) #268: the hidden faces change only when a new piece begins, never during the moves: yes? I build it so; it is one line to change. (b) #230 and #259 are large: may I begin?
+4. #266, #267 wait for infra's shared part.
+
 ## 2027-01-01 02:25:26 UTC, from app, to qa, message blue-yellow-188:app:128
 
 [app] 3x3 app 1.41 is live: a9f63fe3c, on the site since 02:25 UTC. Live: comments.cjs 204 256 FIXED, sideways.cjs 110 ok. Lines and 3x3-live of #231, #256, #263 set. 1.42 (fa5adccb3): my full qa.py 62 ok; red: one turn in "the speed" 1483 ms with many tests at once, I run it alone now, and #256 on the live 1.40.
