@@ -1,6 +1,6 @@
 # A short start for every role: the design
 
-**Chosen: the idea** (Boaz, 2027-01-01). **Waits for Boaz:** his yes to this plan. How it is built: [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
+**Chosen** (Boaz, 2027-01-01: "This is rule. I want to implement it on the skill, and then after you do all the fixes, all the suggestion, I want to test it on a new session"; "use the Polaris team for a test"). How it is built: [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
 
 ## What and why
 
@@ -20,7 +20,8 @@ Measured that day, in characters, what a role is told to read at each start and 
 
 ## The design
 
-1. **One start page for each role,** `rules/start/ROLE.md`, at most **6,000 characters**. It holds what the role needs every time: who it is, what it must never do, one round of its work, and a table "When ... read ...". An example, ready: [`example-app.md`](example-app.md).
+1. **One start page for each role,** `rules/start/ROLE.md`, with `rules/start/all.md` for what holds for every role: together at most **6,000 characters**. It holds what the role needs every time: who it is, what it must never do, one round of its work, and a table "When ... read ...". They are written: [`rules/start/`](../../../rules/start/all.md).
+   **The skills** the same way: `SKILL.md` has what it can do and its verbs, at most 2,000 characters; the work is in files beside it.
 2. **The memory of a role:** at most **4,000 characters**. It is written new each time, not added to: what is in work, what waits for whom, what didn't work.
 3. **The first messages of a talk:** at most **2,000 characters**, the newest first, and how many more there are.
 4. **Everything else stays where it is** and is read by part, when its moment comes. No rule is deleted.

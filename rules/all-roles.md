@@ -86,3 +86,9 @@
 - The tools `mcp__Google_Drive__*`; not in your list: load them with `ToolSearch`, query "Google Drive". Never say that you can't see Drive, and never ask Boaz what is in it.
 - **He says something about a file there: open that file and read what is inside,** before you answer. The name, git or what another session wrote is not enough.
 - You can search, read, download (at most 10 MB) and put new files there (up to about 7 MB). A file that the connection didn't make it can't change, move or delete: that, and big files, go to the hardware session.
+
+**Skills and start pages stay short** (Boaz, 2027-01-01: "Split every skill to short description of its capabilities, the verbs it supports, and the actual work how to do in different MD files. So when the skill is loaded, it takes very few tokens"; "it doesn't get bigger and bigger")
+
+- **A skill of ours:** `SKILL.md` says only what it can do, its verbs, and which file to read for each; at most 2,000 characters. How the work is done is in files beside it, one for each job.
+- **A start page** (`rules/start/`): `all.md` and the page of a role together at most 6,000 characters.
+- Something new goes in the file of its job. Only Boaz raises a limit.
