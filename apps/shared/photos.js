@@ -1,5 +1,5 @@
 // The photos as small pictures on the first page (#209): each has a number and a trash, and every text names photos by their numbers, never "the red ones". A photo keeps its number when another goes, and a new one takes the lowest number that is free.
-// The looks (#thumbs) are in each app's page; the 2x2, 3x3, Polaris and Bandaged 3x3 apps still have this in their own files. Tested by test/_numbers.cjs.
+// The looks (#thumbs) are in each app's page; the 3x3 app still has this in its own files. Tested by test/_numbers.cjs, and by the photo_page.cjs of the 2x2 and Polaris.
 import { trash } from './cubes.js';
 
 /** The photos with one more, in the order of their numbers. */

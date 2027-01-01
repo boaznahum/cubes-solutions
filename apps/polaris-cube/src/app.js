@@ -3,6 +3,7 @@ import { album } from './album.js';
 import { byHand } from '../../shared/byhand.js';
 import { none } from '../../shared/none.js';
 import { menu } from '../../shared/menu.js';
+import { settings } from '../../shared/settings.js';
 import { Voice } from '../../shared/voice.js';
 import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
 import { wayBack } from '../../shared/back.js';
@@ -31,7 +32,8 @@ import { FIELD, NONE, T, page as words, turnPage } from './words.js';
 
 if (window.history.state?.again) window.history.replaceState(null, '');
 const $ = id => document.getElementById(id), KEEP = 'polaris-guided', SCREENS = ['begin', 'tutorial', 'library', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide', 'play'];      // begin: the first screen. ('polaris-cube' is the live cube of free.js)
-$('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => bar.menu(on, left) });
+$('version').textContent = VERSION; const set = settings(KEEP, { signs: true }, () => { drawing.signed = set.now.signs; drawing.again(); });      // the gear in the menu (#272)
+menu({ version: VERSION, notes: NOTES, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
 const inLesson = () => !!LESSONS[from];
 const screen = name => { if (['begin', 'tutorial', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide' || inLesson(); $('lessonBack').hidden = $('lesson').hidden = !(name === 'guide' && inLesson()); $('twoWays').hidden = inLesson(); $('lang').hidden = name !== 'begin'; $('playBack').hidden = name !== 'play'; $('mineBack').hidden = !['library', 'tutorial'].includes(name); $('name').hidden = !['begin', 'play'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 const say = t => { say.now = t; $('problem').textContent = T(t); $('problem').hidden = !t; }, pause = ms => new Promise(r => setTimeout(r, ms));
@@ -64,7 +66,7 @@ $('choose').onclick = async () => {
 };
 
 // ---- guiding
-const drawing = new Drawing($('cube')), voice = new Voice(line);
+const drawing = new Drawing($('cube')), voice = new Voice(line); drawing.signed = set.now.signs;
 let parts = [], from = 'bank', steps = [], at = 0, busy = false, moving = false, turned = 0, waits = null;      // the steps are made from parts (parts.js). turned: movements of this page that the drawing has made; moving: it makes one now; waits: after a reload the page waits after so many of them, and goes on from there (#223)
 const wayNow = () => parts[parts.length - 1].way, build = () => { steps = made(parts, from); bar.jumped = -1; }, lookOf = s => `${s.title} ${packed(s.after)}`;
 // What is kept: the last cube, the last five without a name (another cube must not wipe one out: Boaz, issue 46), and the ones with a name: {time, list: [{id, name, parts, at, ...}]}.
@@ -256,7 +258,7 @@ async function go(i, done = 0, fast = false) {
   const speak = async t => { while (true) { await bar.gate; if (!on()) return false; if (bar.rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } if (through) { if ($('subtitle').textContent !== T(t)) voice.onSentence(t); return true; } const h = bar.holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === bar.holds && !bar.rush && !through) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !bar.rush && !through; t += 50 * tempo()) { await bar.gate; if (!on()) return false; await pause(50); } await bar.gate; return on(); };
   const flashing = async (text, marks, saying) => { const colour = namedIn(text); if (!colour || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; saying.then(() => { over = true; }); return drawing.flash(cube, marks, colour, () => over || through || bar.rush, () => bar.paused); };
-  let cube = inside(s, done), acts = s.acts;
+  let cube = inside(s, done), acts = s.acts.filter(a => set.now.signs || a.say !== SAY.signs);      // without the signs nothing explains them (#272)
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); drawing.away = false; paint(s); bar.says('Pause'); bar.show(false);
   drawing.matters = matters(s); drawing.leaves = s.stage === 'leaves'; drawing.arrows = []; extras(s); drawing.faces = facesOf(s);

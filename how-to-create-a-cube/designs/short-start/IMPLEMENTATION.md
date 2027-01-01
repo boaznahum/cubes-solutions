@@ -13,7 +13,7 @@ The design: [`DESIGN.md`](DESIGN.md). The Designer writes the texts, infra the s
 
 1. `tools/role.sh take` and `who` print `rules/start/all.md`, the page of the role and its memory, in place of the list `read=` and of the lines that say the same. The jobs: `creator` and `planner` read `planner.md`, the SessionsWatcher `watcher.md`; `cloud`, `hw` stay as they are. Printed once, so nothing is read twice.
 2. `tools/role.sh save`, `clear-ready`, `down`: a memory over 4,000 characters is not saved; the message says how long it is, so that the session shortens it and saves again. **Exception:** `down` saves it anyway and says so, because nothing may be lost at a shut-down.
-3. `tools/role.sh news`, the first time in a container: now it prints the whole history of a talk (170,000 characters were seen), which is cut off, and new messages are overlooked. New: what came since the role's last step (`runs/ID.md`), the newest first, at most 2,000 characters, then "N older: talk.sh read ...". After that as now, whole and never cut.
+3. **Done:** `tools/role.sh news`, the first time in a container: each talk, the newest first, at most 2,000 characters, then how many older ones there are and where. Before it was the whole history of a talk (170,000 characters were seen), cut off, so that new messages were overlooked. Not "since the last step" (`runs/ID.md`): the hook writes that step before the session can look. After that whole and never cut.
 4. `tools/start-size-check.py`: `all.md` with each page in `rules/start/` at most 6,000 characters, every `.claude/skills/*/SKILL.md` at most 2,000, `STATE.md` at most 4,000, every file named in them is there. It runs with the checks before a push.
 5. **Long output:** look whether a hook can cut the output of a command that is too long: its beginning, its end, and the name of the file with the rest. The tests of the QAs print only what failed; the whole text goes to a file.
 6. **The Polaris team first** (Boaz). Then all.
@@ -35,6 +35,21 @@ Two sessions, Sonnet, medium, did the same start of the Polaris app and no work:
 | Before the first file | 91,197 | 65,117 |
 | The role's files | 42,236 | 4,767 |
 | Ready to work | 133,433 | 69,884 |
+
+**The Polaris team, started new on the same day** (Sonnet and Opus, medium, the unused tools still on):
+
+| Tokens | QA | App | Guide | Video |
+| --- | --- | --- | --- | --- |
+| Before the first file | 90,895 | 90,578 | 90,577 | 90,576 |
+| The role is taken | 96,255 | 99,266 | 96,334 | 101,679 |
+| News and issues read, the numbers sent | 107,812 | 132,342 | 109,724 | 115,575 |
+
+What they read and need not (`tools/designer/start_look.py` shows it):
+
+- App: the record of the QA's session, 28,000. Now a line in `rules/start/all.md`.
+- App and Video: the rules of the weekly limit, because the skill `manager` named them. The line is gone.
+- Guide and Video: old messages of the talks, 5,000 to 12,000, also through `talk.sh read`. For infra: `news` is enough at the start; `role.sh take` should not name `talk.sh read` any more.
+- Guide, App, Video: `role.sh take` left them on the old branch of the role, without the newest `main` ("unrelated histories", because the clone has little history): files were missing. For infra: `take` ends with the newest `main` in the branch.
 
 ## Still open
 
