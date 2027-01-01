@@ -11,7 +11,7 @@ const PHOTOS = {
     const l = await p.evaluate(({ faces, RGB }) => faces.map((f, i) => { const c = document.createElement('canvas'); c.width = 600; c.height = 800; const g = c.getContext('2d'); g.fillStyle = ['#b08d62', '#c9c2b8', '#7d8f7c'][i % 3]; g.fillRect(0, 0, 600, 800); g.translate(300 + i * 9, 390 - i * 7); g.rotate((i - 2.5) * .07); g.fillStyle = '#17181a'; g.beginPath(); g.roundRect(-160, -160, 320, 320, 20); g.fill(); f.forEach((x, k) => { g.fillStyle = RGB[x]; g.beginPath(); g.roundRect(k % 2 ? 6 : -146, k > 1 ? 6 : -146, 140, 140, 18); g.fill(); }); return c.toDataURL('image/png').split(',')[1]; }), { faces: faces(c), RGB });
     return l.map((b, i) => ({ name: `${i}.png`, mimeType: 'image/png', buffer: Buffer.from(b, 'base64') }));
   } };
-const PICK = app === 'bandaged-5x5-step2' ? '#faces button' : '#cubes button', THUMB = app === '2x2' ? '#thumbs > div > button' : '#thumbs button';
+const PICK = app === 'bandaged-5x5-step2' ? '#faces button' : '#cubes button', THUMB = '#thumbs > div > button';
 (async () => {
   if (!PHOTOS[app]) { console.log(`WRONG: ${app} is not in the list of this test`); process.exit(1); }
   const site = await own.open(rest.includes('live') ? 'live' : '', false); let bad = 0, asked = 0; if (out) fs.mkdirSync(out, { recursive: true }); const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; };
