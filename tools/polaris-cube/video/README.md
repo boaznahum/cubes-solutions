@@ -25,6 +25,8 @@ After a change:
 
 `move_voice.py`: the order of lines changed, no sentence did: the same recorded voice at its new times.
 
+`revoice.py`: a clip of `clips.py` drawn again, its times and sentences unchanged: the voice of the old clip on the new one, its sound copied as it is.
+
 `check_film.py`: a finished film against its script: voice, rest and movement, stills, and what is outlined while it is named.
 
 `intro.py`: all moves. `clips.py`, `clips-script.md`, `speak_clips.py`: a corner turn, the star moves, the elevator. `check_intro.py`: a finished clip against its stills. `listen.py`: does a speech recogniser hear the sentences? `moves.py`, `speak.py`: the older clips; the app builds its clips from `moves.py`.
