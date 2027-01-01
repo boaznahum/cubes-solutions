@@ -48,7 +48,9 @@ Two sessions, Sonnet, medium, did the same start of the Polaris app and no work:
 ### It goes live for all sessions (Boaz, 2027-01-01): for infra
 
 1. From `origin/claude/test-five` to `main`: `tools/extras.py`, the list "Off at the start, but they exist" in `rules/start/all.md`, and from `.claude/settings.json` only `permissions.deny` and `skillOverrides`. Not `tools/pull-main.sh`, not `TEST.md`, not its SessionStart hook, which replaced ours.
-2. **Before every clear and every shutdown all extras go off** (Boaz: "every time I telling a session to clear or prepare to shout down, he need to turn all off"): `role.sh clear-ready`, `role.sh down` and `role.sh clear-ask` at the session that gets ready run `python3 tools/extras.py off` themselves and say so in one line.
+2. **Before every clear and every shutdown all extras go off** (Boaz: "every time I telling a session to clear or prepare to shout down, he need to turn all off"): `role.sh clear-ready`, `role.sh down` and `role.sh clear-ask` at the session that gets ready run `python3 tools/extras.py off` themselves and print "All extra tools are off: tell Boaz so in your chat."
+   **The session tells Boaz** (Boaz: "When they ask to prepare to shut down, to kill or clear, they need to tell me that they are shouting all tools off"): one line in its own chat, before "ready": "All extra tools are off." It is true only when `extras.py` shows all of them off; one is still on: it says which.
+   In `rules/start/all.md`, under the list, with point 1: "**Boaz or the manager says clear, prepare to shut down, or kill:** all extras go off first, and you tell Boaz in your chat: \"All extra tools are off.\"" The same line goes in the message of `.claude/skills/manager/references/end-sessions.md`, step 2.
 3. The same command in our SessionStart hook, before `pull-main.sh`: for a `/clear` that came without a preparation.
 4. Test: switch `pages` on, `role.sh clear-ready`: `extras.py` says all off. A new session: about 57,000 tokens when its role is taken. Opening a session and writing to it still works for the manager and a QA.
 5. Open sessions get it with their next `/clear`. Tell all roles in one message.

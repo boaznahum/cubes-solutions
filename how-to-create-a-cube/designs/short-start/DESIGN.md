@@ -38,4 +38,4 @@ Measured that day, in characters, what a role is told to read at each start and 
 
 - Tools and skills that few jobs need are off at every start: their descriptions fill the context. The start page lists them in a few lines, so that no role does worse work, or goes a way round, because it doesn't know that they exist.
 - A role that needs one asks Boaz in one line, switches it on for that job, and off after it.
-- Before every clear and every shutdown all are switched off, by the command itself.
+- Before every clear and every shutdown all are switched off, by the command itself. The session tells Boaz in its own chat: "All extra tools are off."
