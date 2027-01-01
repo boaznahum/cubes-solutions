@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """The Designer's sample "Play with the cube" as one file, to open on a phone:  python3 tools/designer/free-play/make.py OUT.html
+or as a folder with index.html and its modules, for a private page, which may not load scripts from inside a file:  make.py FOLDER
 The cube is the one of the 3x3 app, drawn by its own render.js; what the sample needs more is put in here and nowhere else, and is what IMPLEMENTATION.md asks for."""
 import base64, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent; APPS = HERE.parents[2] / 'apps'; SRC = APPS / 'beginner-3x3/src'
@@ -17,6 +18,11 @@ todo = list(files)
 while todo:      # whatever these files import too
     for n in re.findall(r" from '\.[^']*?([\w-]+\.js)'", files[todo.pop()]):
         if n not in files: p = SRC / n; files[n] = (p if p.exists() else APPS / 'shared' / n).read_text(); todo.append(n)
-url = lambda t: 'data:text/javascript;base64,' + base64.b64encode(re.sub(r" from '\.[^']*?([\w-]+\.js)'", r" from 'x/\1'", t).encode()).decode()
-maps = '<script type="importmap">{"imports":{' + ','.join(f'"x/{n}":"{url(t)}"' for n, t in files.items()) + '}}</script>'
-pathlib.Path(sys.argv[1]).write_text((HERE / 'sample.html').read_text().replace('</head>', maps + '</head>'))
+own = lambda t, to: re.sub(r" from '(?:\.[^']*?|x/)([\w-]+\.js)'", rf" from '{to}\1'", t)
+page, out = (HERE / 'sample.html').read_text(), pathlib.Path(sys.argv[1])
+if out.suffix == '.html':
+    url = lambda t: 'data:text/javascript;base64,' + base64.b64encode(own(t, 'x/').encode()).decode()
+    out.write_text(page.replace('</head>', '<script type="importmap">{"imports":{' + ','.join(f'"x/{n}":"{url(t)}"' for n, t in files.items()) + '}}</script></head>'))
+else:
+    out.mkdir(parents=True, exist_ok=True); (out / 'index.html').write_text(own(page, './'))
+    for n, t in files.items(): (out / n).write_text(own(t, './'))
