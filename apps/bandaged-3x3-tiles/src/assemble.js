@@ -24,7 +24,7 @@ function learnt(faces, is) {
   return { lamps, colours };
 }
 /** Do these two photos show the same face? Their squares and long tiles must agree, one of them turned, each photo in a light of its own. Two middles that look alike under a lamp are not enough (#255). */
-const SAME = 14, MOST = 8, BENDS = 2, TINT = 1.2;      // so near is the same colour (measured for 8 of 9 squares: the same face 9 at most, another one 22 at least); so many of the 9 squares; so many of the 12 lines may differ; no two lamps differ more than this in colour (else a red face would be an orange one)
+const SAME = 14, MOST = 8, BENDS = 2, TINT = 1.2;      // so near is the same colour (measured for 8 of 9 squares: the same face 9 at most, another one 15 at least, or 12 in a light of another tint); so many of the 9 squares; so many of the 12 lines may differ; no two lamps differ more than this in colour (else a red face would be an orange one)
 export function alike(a, b) {
   const p = a.squares.map(linear), q = b.squares.map(linear), line = Object.fromEntries(b.joins.map(([x, y, bright]) => [`${Math.min(x, y)}-${Math.max(x, y)}`, bright > LONG]));
   return WAY.some(w => {
