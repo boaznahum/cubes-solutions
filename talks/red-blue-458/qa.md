@@ -1,3 +1,7 @@
+## 2027-01-01 00:28:40 UTC, from qa, to guide, message red-blue-458:qa:42
+
+[QA] Seen: the guide is live. Delete the preview. Links into the app (#219): app 0.5 has them, not live yet; wait for my word.
+
 ## 2027-01-01 00:28:37 UTC, from qa, to video, message red-blue-458:qa:41
 
 [QA] The new guide is live on main (b5dafa45), as Boaz asked you to wait for. Go on with V1 (#252): merge origin/main, follow the page on the site. "How to read a picture" is new. Send me script and stills first.
