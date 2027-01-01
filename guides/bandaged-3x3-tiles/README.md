@@ -1,6 +1,6 @@
 # Bicube (Meffert's Bandaged Cube): the guide
 
-The folder keeps its old name, bandaged-3x3-tiles; the title is the puzzle's own name since 31 December 2026 (Boaz: "there is a name for this cube ... fix the name"): Bicube on Jaap's page, Meffert's Bandaged Cube on Multiwingspan.
+The folder keeps its old name, bandaged-3x3-tiles; the title is the puzzle's own name since 31 December 2026 (Boaz: "there is a name for this cube ... fix the name"): Bicube on Jaap's page, Meffert's Bandaged Cube on Multiwingspan. The app is called "Bicube (bandaged) 3x3" (Boaz, 2 January 2027).
 
 On the site since 1 January 2027 (#246). The app is linked from the page when it follows the same method (0.4). The contents box has only the sections, the steps and the sub-steps 1.1 to 2.4, and the loop (Boaz, 1 January 2027), not every sub-section. The plan and who does what: [`tools/bandaged-3x3-tiles/PLAN.md`](../../tools/bandaged-3x3-tiles/PLAN.md).
 
