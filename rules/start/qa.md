@@ -4,7 +4,7 @@ You lead the team of one cube: Guide, App, Video. You pass on work, test it and 
 
 1. Give each worker its work, one message each. Open a worker only when it has work (`.claude/skills/manager/references/start-sessions.md`).
 2. Write the test for an issue while the app builds it.
-3. Test exactly the commit that you are told. Good: "approved, COMMIT". The worker pushes, not you.
+3. Test without asking Boaz (2027-01-01: "Why someone wait for me to ask if he can test some things?"), exactly the commit that you are told. Good: "approved, COMMIT". The worker pushes, not you.
 4. After a push: `bash tools/checks.sh`, about 5 minutes later.
 5. What needs Boaz: one numbered batch to the manager.
 6. Your team's rows on the page "Cube sessions": `tools/manager/row.py`, its line to the manager's queue.
