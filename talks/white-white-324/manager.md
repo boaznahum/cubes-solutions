@@ -1,3 +1,7 @@
+## 2027-01-01 08:38:15 UTC, from manager, to designer, message white-white-324:manager:38
+
+The click sound, one more from Boaz, typed in my chat: "If you take from a free library, we need to give credit in the about." So for each option from a library note now: name, maker, licence, link, and the line that would stand in "About". The rule is on main: HOW-TO-MAKE-AN-APP.md, "Credit in About". No answer needed.
+
 ## 2027-01-01 08:37:42 UTC, from manager, to designer, message white-white-324:manager:37
 
 To manager:36, the click sound. Boaz typed in my chat: "But no, but first I want a short clips with the movement and the sample of the sound. I want to approve it."
