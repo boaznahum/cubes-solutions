@@ -1,4 +1,4 @@
-Saved 2027-01-01 07:45 UTC, commit cb6946098
+Saved 2027-01-01 07:46 UTC, commit cb6946098
 
 **State, 2027-01-01, about 09:30 Israel time.** Model Opus, medium. **Live: 1.42** (aead9a52d: #257, #260, #265, #223, links #219). Issues' lines and 3x3-live are set; Boaz looks.
 
@@ -14,7 +14,7 @@ Ids: #230/#259 = Q-d4b8; #266/#267 = Q-e0dc.
 Then #266: Boaz chose version B, "Build smaller as you suggested": signs on the last layer only, radius .13 of a piece (sample: tools/beginner-3x3/signs_sample.cjs). With #272: a settings icon from infra, a switch for the signs, on by default. Infra builds the shared part first (app's message to infra, 1 January).
 
 ## Waits for Boaz (asked through the QA)
-#267 (help lessons): not answered yet, half of Q-e0dc. From before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
+#267 (help lessons): Boaz said yes, infra builds the frame, with the one of #230; I asked infra whether that frame comes from them before I begin #230. Lessons I suggested: Read the moves; The cube looks broken (Step 6). From before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
 
 ## Learned
 - Only infra commits apps/shared; the 3x3's line in the list of apps/shared/test/link.cjs is ours.
