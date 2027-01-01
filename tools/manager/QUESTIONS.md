@@ -111,7 +111,7 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
-**[Cube designer]** Q-6de8 (1 January, 12:33) "Play with the cube" in the apps, in three steps: 1 buttons with the moves, 2 look round the cube with a finger beside it, 3 turn the layers with a finger. The design is ready. Shall the teams build it? Yes or no. The designer shows you the working sample: https://claude.ai/code/session_01YRgLpZGP1sXCBeemPmAeeZ
+3o. *Question.* **[Cube designer]** Q-6de8 (1 January, 12:33) "Play with the cube" in the apps, in three steps: 1 buttons with the moves, 2 look round the cube with a finger beside it, 3 turn the layers with a finger. The design is ready. Shall the teams build it? Yes or no. The designer shows you the working sample: https://claude.ai/code/session_01YRgLpZGP1sXCBeemPmAeeZ
 
 3e. *Notification.* **[SessionsWatcher]** (1 January, 04:46) Its chat is on low effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM
 
