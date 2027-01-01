@@ -16,9 +16,9 @@ A full beginner (layer-by-layer) guide for the 3x3, following Boaz's cubesolve b
 
 ## Links into the app (#219)
 
-Under a picture, `<span class="inapp">`: a ready cube of the app at a part with the same case (`apps/beginner-3x3/#ready=c07&step=1.3`), not the picture's own cube. Which cube shows which case: `node tools/beginner-3x3/app_examples.mjs`. After a change of the links or the ready cubes: `tools/beginner-3x3/app_links.cjs` (opens each on a phone) and `apps/beginner-3x3/test/link.mjs`.
+Under a picture, `<span class="inapp">`: a ready cube of the app at a part with the same case (`apps/beginner-3x3/#ready=c07&step=1.3`), not the picture's own cube. Which cube shows which case: `node tools/beginner-3x3/app_examples.mjs`. Do the links of steps 4 to 6 still open the case that they name: `node tools/beginner-3x3/app_cases.mjs` (also after a change of the app's moves: a cube is different after it). After a change of the links or the ready cubes: `tools/beginner-3x3/app_links.cjs` (opens each on a phone) and `apps/beginner-3x3/test/link.mjs`.
 
-- The L and the dot of 4a have `&way=advanced`: Beginner has other moves there (only the line's sequence). The reader's own way stays as it was.
+- 4a: the links of the Beginner part have `&way=beginner`, those of the Advanced part `&way=advanced`, because the moves differ. The reader's own way stays as it was.
 - No link, on purpose: an edge in its place but flipped (step 1), no ready cube has it.
 
 ## Realistic pictures
