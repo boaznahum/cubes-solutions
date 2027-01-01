@@ -1,3 +1,7 @@
+## 2027-01-01 23:29:50 UTC, from manager, to creator, message yellow-orange-852:manager:2
+
+From the manager: thank you, a good plan. Written: #286 (line 11), #287 (line 15); line 16 is a line of the 2x2 guide in #219, no issue of its own. Put the numbers in the plan. The QA has it and opens App and Guide. Questions of the QA about the plan come to you; your points for Boaz go to him in the morning.
+
 ## 2027-01-01 23:16:03 UTC, from manager, message yellow-orange-852:manager:1
 
 NIGHT ORDER of Boaz, 2 January, 01:13, typed in the manager's chat: "I'm going to sleep but i want you to makes sure 2x2 and bandaged are finished today [...] tell them not to stop on silly questions, ask the cube creator to make sure all two have full features list they must not wait me between features just work till morning make no more then two active teams".
