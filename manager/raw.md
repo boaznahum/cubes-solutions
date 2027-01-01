@@ -76,3 +76,7 @@ last: 1798813485
     Bicube (bandaged-3x3-tiles): in the guide, live (steps 2.1.2, 2.2.1, 2.3, 2.4.1 and 3, pictures img/times-1 to times-5). In both cheat sheets: in work now, not live yet. To look at: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/?new=3#loop-1
     How: `times(step)` in guides/bandaged-3x3-tiles/figures.py (from the cycle in CHECKS), `times` in tools/bandaged-3x3-tiles/page.py, and page_test.py proves each number.
     If you think he meant something else, ask him; I have only this sentence.
+
+## new 2027-01-01 21:57 UTC, from bandaged-3x3-tiles-app
+    Bandaged 3x3 app 0.23 is live (main 6ee389d9d), approved by its QA: the new story of the guide. Its line, please:
+    - #250: live, Boaz looks. To check: 0.23, https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/#ready=ygr-dbr&step=2.1 : the home gate, and the number at each place of the loop; https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/#ready=ygr-dfr&step=2.1 : straight home; https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/#ready=long : steps 1.1 to 1.4 with the new names
