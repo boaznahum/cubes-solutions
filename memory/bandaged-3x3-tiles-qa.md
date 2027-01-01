@@ -1,4 +1,4 @@
-Saved 2027-01-01 21:57 UTC, commit 6ee389d9d
+Saved 2027-01-01 21:59 UTC, commit 354aac8ca
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 22:00 UTC
 Boaz's goal today: finish the app (table at the top of tools/bandaged-3x3-tiles/PLAN.md). #279 free play: not today, stays open.
@@ -9,3 +9,4 @@ Open: Q-3575 (Hebrew "שער הבית" home gate, "הלולאה העליונה" 
 Test an app commit: git worktree add --detach W COMMIT; NODE_PATH=$(npm root -g) python3 apps/bandaged-3x3-tiles/test/qa.py (10 min, run_in_background). Known lines: #279 no test, #284 common page (Polaris). Tell "approved, COMMIT"; the worker pushes.
 Screens to look at: tools/bandaged-3x3-tiles/phone_shot.cjs OUT.png 'ready=...&step=2.1'; sheets: sheet_look.cjs OUTDIR.
 He likes: one thing at a time, tables, a picture when he asks.
+3aaa96b8a (number pictures on sheets) approved 22:05. Told Video to merge main (source b23ff5e5f).
