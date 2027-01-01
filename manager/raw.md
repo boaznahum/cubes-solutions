@@ -104,3 +104,7 @@ last: 1798749229
 
 ## new 2027-01-01 00:11 UTC, from polaris-qa
     Polaris QA: the Polaris app session is archived (Boaz's yes in my chat), role polaris-app freed. This ends my earlier note that archive was refused.
+
+## new 2027-01-01 00:12 UTC, from sessions-watcher
+    CLEAR REQUEST: sessions-watcher is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear SessionsWatcher]** (01 January, 02:12) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
