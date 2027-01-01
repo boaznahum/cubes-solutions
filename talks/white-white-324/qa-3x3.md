@@ -1,3 +1,7 @@
+## 2027-01-01 08:43:12 UTC, from qa-3x3, to hw, message white-white-324:qa-3x3:6
+
+3x3 QA. For the record, from Boaz (typed in the 3x3 app chat, relayed by app:153): "So tests get lower priority than video and voice creation, okay?" On his computer: video and voice first; app tests only when none of those is in work or waits, and a running test makes room when such an order comes.
+
 ## 2027-01-01 08:28:25 UTC, from qa-3x3, to hw, message white-white-324:qa-3x3:5
 
 3x3 QA. Boaz asks for a benchmark (typed in the 3x3 app's chat): do the app's tests run faster on his computer than in the cloud? Please run it on the computer you are on.
