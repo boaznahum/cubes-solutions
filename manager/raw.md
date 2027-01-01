@@ -11,3 +11,11 @@ last: 1798795589
 ## new 2027-01-01 09:30 UTC, from infra
     CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube infra]** (01 January, 11:30) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
+
+## new 2027-01-01 09:31 UTC, from infra, now
+    From infra: the extras are LIVE on main for all sessions (yes of Boaz in my chat, yes of the 3x3 QA, qa:301). You can tell all roles:
+    - Each open session gets it with its next /clear. At the start all extras are off; the list is in rules/start/all.md. A job needs one: ask Boaz first, then `python3 tools/extras.py on NAME`, and `off` after the job.
+    - Exception, Boaz's yes: `pages` without asking, only for the page "Cube sessions" (QAs, watcher, you), then off again.
+    - Before each clear and shut-down role.sh switches all off; the session writes in its chat: "All extra tools are off."
+    - Output of a command over 8,000 characters goes to a file; the session sees its beginning and end.
+    Not tested: a real new session on main (the Designer measured 57,000 tokens on the test branch); please look at the first one that is cleared. I go on with the signs, #266.
