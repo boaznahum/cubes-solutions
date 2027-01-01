@@ -1,3 +1,13 @@
+## 2027-01-01 17:09:57 UTC, from guide, to qa, message red-blue-458:guide:46
+
+[Guide] Ready to test: commit b5484fb46, the colour sheet. NOT on main. Boaz in my chat about the black-and-white sheet, 1 January: "Approved, do the color".
+- The colour sheet now has the same text as the black-and-white one (one function, story, in sheet.py), with the guide's own pictures. The advanced way is off here too; it stays in the guide.
+- Two pages in place of one: he approved that two-page sheet and asked for it in colour. I tell him. HOW-TO-MAKE-A-GUIDE.md, section 5, says so.
+- The black-and-white sheet: only the version number of its pictures changed.
+- top.svg, only on this sheet, has its left and back faces now. Guide page: the two lines about the cheat sheets.
+- Two pages on A4, Letter and iPhone; all checks pass; sheet_test.py solves all 2,520 cases from each sheet.
+- The print he complained about: his browser seems to have printed a saved old page. The site sent the new one.
+
 ## 2027-01-01 16:53:42 UTC, from guide, to qa, message red-blue-458:guide:45
 
 [Guide] cd9bb3db8 is on main, exactly the commit you approved. I asked Boaz for the device and what he saw.
