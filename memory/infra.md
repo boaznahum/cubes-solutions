@@ -1,4 +1,4 @@
-Saved 2027-01-01 07:51 UTC, commit f6f1eb08a
+Saved 2027-01-01 07:52 UTC, commit f6f1eb08a
 
 **Goal from Boaz, 1 January 2027, about 05:00 (relayed by the manager, blue-yellow-188:manager:68): "start cube 3x3 and infra and give them goal to finish all tonight".** The 3x3 QA is open and approves; Polaris, 2x2, Skewb, bandaged teams are closed.
 
@@ -7,6 +7,7 @@ Saved 2027-01-01 07:51 UTC, commit f6f1eb08a
 **#209 is live** in Skewb 1.33 and bandaged 5x5 2.38 (c7417ad9a), tested live, all told. Nothing in work.
 
 **In work: #272 and #266** (Boaz in the 3x3 chat, blue-yellow-188:app:141: signs smaller, yes; infra adds a settings icon, a switch for the signs, on by default). Branch claude/role-infra-settings (on main of 09:50; worktree in the scratchpad, folder set): apps/shared/settings.js, signs.js, menu.js; Polaris 2.2 is the first; 2x2 1.33, Bandaged 3x3 0.9, bandaged 5x5 2.39, Skewb 1.34 only 'Small improvements inside', with the shared photos.js and the repaired test of #75. The 3x3's version number is NOT bumped: app-version-check names it; agree with the 3x3 QA (1.43 first, or with it). Test: apps/shared/test/_settings.cjs, all right but the 3x3 line (test only, repaired, run again).
+The 3x3 app builds the Tutorial page and the way to a lesson and back first (#230, #267), I take it to apps/shared afterwards; it knows the names of #272 and #266 (infra talk, answers app:141, 143, 145). Tests running: t0, t1, t2.log in the scratchpad.
 Still to do: the Polaris tests (guide.cjs, buttons, script, flash, page), menu.cjs of the others, photo tests; QA's yes; to_main.sh takes ONE commit, so squash the three; live; lines of #272 and #266; tell the 3x3 app the names (settings, set.now.signs, badge(g, [x, y], 'yes', r, alpha)); answer app:141.
 
 Not on main and not told to the QA: tools/cube-infra/link_tests.sh (never run), to_shared_photos.py, previews/infra.
