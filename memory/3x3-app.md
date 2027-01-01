@@ -1,10 +1,9 @@
-Saved 2027-01-01 13:20 UTC, commit 10cfc4741
+Saved 2027-01-01 13:25 UTC, commit 2672d1838
 
-**State, 2027-01-01, about 14:20 Israel time.** Live: 1.48 (click #274, icons #275, Back in the ready cubes #256). 'Play with the cube' (Q-6de8): Boaz: "After" the app is finished.
+**State, 2027-01-01, about 15:30 Israel time.** Live: 1.50 (click #274, icons #275, Back in the ready cubes #256). 'Play with the cube' (Q-6de8): Boaz: "After" the app is finished.
 
-## In work
-- **1.49 (#277) is LIVE** (cc45b5147), he was told, text in the manager's queue.
-- **1.50 (#278, Boaz: one sequence F U R U' R' F' in Beginner)**: f30c19924 on branch claude/3x3-278 (worktree w278 in the scratchpad), guide and main in it. QA's YES 38f3c74c7 (qa:331), Boaz's yes Q-ef3f. Full qa.py had 69 ok; red: stress, stress is strict (old rule dot-L-line: mended, green), fast forward (rerun alone), #29 in comments.cjs (its cube is solved after Step 5 now: another cube). Then: QA's look at the test changes, push to main, look live, tell Boaz with links (here) and the guide session the commit, text for #278 to the manager. Then the team shuts down: begin nothing new, #276 and #279 wait.
+## In work: nothing
+1.49 (#277: true arrows, pink, round sign, "After" in the yellow cross) and 1.50 (#278: Beginner has one sequence F U R U' R' F', with the guide) are live, main 2672d1838; Boaz was told. The team shuts down after this; #276 and #279 wait. In Beginner the cube c06 is solved after Step 5: tests of Step 6 take c07. The bandaged 5x5 app's Beginner still has F R U R' U' F'.
 
 ## Waits for Boaz
 His look at the live issues; the click on a real iPhone, also on silent. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
