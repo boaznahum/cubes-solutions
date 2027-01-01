@@ -95,6 +95,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+2y. *Notification.* **[3x3 app]** (1 January, 04:26) 1.41 is live: Back on every page (#231), a sideways phone (#263), Back at the top of the ready cubes (#256). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
 Answered: (1 January: four guiding features common too, #265 to #268; videos: "Only new videos".)
 
 Answered: (3a, 1 January: "3x3 QA approves them": 2x2 1.30, Skewb 1.30, bandaged 2.35. To infra and the 3x3 QA.)
