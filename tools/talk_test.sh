@@ -118,6 +118,9 @@ has "clear: with the line for Boaz" "type /clear" "$(inbox manager/raw.md)"
 has "clear: it is in the list" "[Clear x qa]" "$(as app bash "$here/role.sh" clears)"
 has "clear: a second request tells nobody" "nobody is told twice" "$(echo "memory of qa, newer" | as qa bash "$here/role.sh" clear-ready)"
 is1=$(inbox manager/raw.md | grep -c "CLEAR REQUEST: x-qa"); [ "$is1" = 1 ] && ok "clear: one message in the queue" || bad "clear: $is1 messages in the queue"
+echo "memory of app" | as app bash "$here/role.sh" clear-ready > /dev/null; rm -f "$tmp/app/.git/full-told"
+[ -z "$(step 356000)" ] && ok "full: a request is open, the computer started again: not asked twice" || bad "full: asked twice"
+has "clear: the watcher asks nobody who has asked" "has asked already" "$(as app bash "$here/role.sh" clear-ask x-qa)"
 has "clear: but the memory is the new one" "memory of qa, newer" "$(inbox memory/x-qa.md)"
 resume=$(echo '{"source":"resume"}' | as qa bash "$here/role.sh" who); has "resume: who it is" "still the role x-qa" "$resume"; hasnt "resume: not the rules again" "# Every role, at its start" "$resume"
 has "resume: the request stays" "state: ready" "$(inbox clear/x-qa.md)"
@@ -126,7 +129,7 @@ echo '{"source":"compact"}' | as qa bash "$here/role.sh" who >/dev/null
 has "clear: a compaction is not a clear" "state: ready" "$(inbox clear/x-qa.md)"
 echo '{"source":"clear"}' | as qa bash "$here/role.sh" who >/dev/null
 has "clear: the clear is noted" "state: cleared" "$(inbox clear/x-qa.md)"
-hasnt "clear: no message for it" "CLEARED" "$(inbox manager/raw.md)"; has "clear: it is out of the list" "no clear request is open" "$(as qa bash "$here/role.sh" clears)"
+hasnt "clear: no message for it" "CLEARED" "$(inbox manager/raw.md)"; hasnt "clear: it is out of the list" "[Clear x qa]" "$(as qa bash "$here/role.sh" clears)"
 has "clear: checked after done" "YES: x-qa was cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
 echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
 has "clear: not cleared yet is said" "NO: x-qa is not cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"

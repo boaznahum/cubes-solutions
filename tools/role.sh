@@ -159,7 +159,7 @@ unread() {  # ID: its messages older than 15 minutes, newer than its last step (
 full() {    # the context passed the limit: this session asks itself for a clear, once (before: the SessionsWatcher, on a timer)
   local used was=0 at; used=$(context); used=${used:-0}; [ ! -f "$gitdir/full-told" ] || was=$(cat "$gitdir/full-told")
   [ "$used" -ge "$limit" ] || { rm -f "$gitdir/full-told"; return 0; }
-  [ "$was" = 0 ] || return 0; echo "$used" > "$gitdir/full-told"
+  [ "$was" = 0 ] && ! clear_open "$1" || return 0; echo "$used" > "$gitdir/full-told"      # once, also when the computer started again and the note is lost (Boaz, 2027-01-01: "ask only once")
   at="now, also in the middle of a task, noting where you are"
   echo "Your context holds $used tokens. Get ready for a clear (rules/all-roles.md, \"A clear request\"): $at, commit, then bash tools/role.sh clear-ready < memory.md. Don't stop: go on working, and after each later task bash tools/role.sh save < memory.md. Boaz types /clear when he likes."
 }
@@ -182,7 +182,7 @@ silent)      # an idle session does no step, and that is right; one with an unre
   done; exit 0 ;;
 step)       # by the hook before each message (pull-main.sh): the last step and the context, and is a clear due? No tokens, no timer
   id=$(mine) && [ -n "$id" ] && load "$id" || exit 0
-  [ "$id" = hw ] || full
+  [ "$id" = hw ] || full "$id"
   [ "$id" != manager ] || [ -n "$stale" ] || idle_queue
   (stamp "$id"; load "$id"; beat "$id") > /dev/null 2>&1 < /dev/null & exit 0 ;;
 beat) id=$(mine) && [ -n "$id" ] && load "$id" && beat "$id"; exit 0 ;;   # the manager has no listener: wake.sh take calls it
@@ -190,6 +190,7 @@ clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz
   for i in "${@:2}"; do
     i=$(norm "$i")
     load "$i" && [ "$i" != hw ] && [ -n "$(field session)" ] && [[ $(field state) == working* ]] || { echo "$i: no session to ask"; continue; }
+    clear_open "$i" && { echo "$i has asked already and is ready: Boaz may type /clear there"; continue; }
     t=$(field talk | head -1)
     used=$(git show "$ref:runs/$i.md" 2>/dev/null | sed -n 's/^context: //p'); when="finish or note the step you are in"
     [ "${used:-0}" -lt "$limit" ] || when="now, also in the middle of a task: note where you are"
