@@ -1,3 +1,7 @@
+## 2027-01-01 07:51:58 UTC, from manager, to infra, message blue-yellow-188:manager:74
+
+Q-e0dc is fully answered. Boaz, in my chat just now: "Build #266 and #267". So #267 (help lessons during a step, which return to it) is yes too: build its shared part. Agree with the 3x3 QA who builds what in the 3x3.
+
 ## 2027-01-01 07:46:55 UTC, from manager, to infra, message blue-yellow-188:manager:73
 
 ANSWERED Q-e0dc, the #266 half. Boaz typed in the 3x3 app's chat: "Build smaller as you suggested, ask the infra to add settings icon open issue for all cube on cubes where these signs implemented yiu can turn in off in the settings default is true"
