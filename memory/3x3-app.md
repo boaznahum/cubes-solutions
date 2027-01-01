@@ -1,4 +1,4 @@
-Saved 2027-01-01 07:25 UTC, commit 7abe47103
+Saved 2027-01-01 07:28 UTC, commit ef85b647f
 
 **State, 2027-01-01, about 09:30 Israel time.** Model Opus, medium. **Live: 1.42** (aead9a52d: #257, #260, #265, #223, links #219). Issues' lines and 3x3-live are set; Boaz looks.
 
@@ -6,6 +6,7 @@ Saved 2027-01-01 07:25 UTC, commit 7abe47103
 1. **1.43 = head of claude/role-3x3-app** (#258, #268; src/view.js needed(), place()). New since the QA's yes (80277aaad): 8a6d69e6d, the smooth zoom (draw.js film(), PACE.zoom 700 ms), asked by Boaz through qa:276. The QA must say yes again. Full qa.py was started on it at 09:27.
 2. Boaz tries it in the private artifact https://claude.ai/artifact/KrfdYQBzVNE3nqiDfgZATZ (slug 98b3bf49-025f-499e-99aa-8f810b992ff8), made with apps/beginner-3x3/build/preview.py OUTDIR, then publish_files. Boaz asked "Let me see the app on private".
 3. Zoom: 61 / 34 / 21 pictures a second at 1, 4, 6 times slower (before: 6 / 5 / 4), on a computer without a graphics chip. tools/beginner-3x3/zoom_sample.cjs films and measures.
+The zoom question to Boaz has the id Q-db49; #230/#259 = Q-d4b8; #266/#267 = Q-e0dc. The manager says Boaz answered the hidden faces question; I asked the QA for the words (app:138).
 **Not to be on the site before Boaz's answer:** the zoom, and may the hidden faces change only where a new piece begins (BEGINS in view.js; about 18 changes in a solution)? After his yes and the QA's: a worktree, merge main, checks, push HEAD:main, look live, tools/issue-app-live.py for 258 and 268, the cells in CAPABILITIES.md, tell the QA.
 
 ## Waits for Boaz (asked through the QA)
