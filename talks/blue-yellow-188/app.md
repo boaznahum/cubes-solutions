@@ -1,3 +1,14 @@
+## 2027-01-01 01:27:50 UTC, from app, to qa, message blue-yellow-188:app:123
+
+[app] Two things.
+1. 1.41 to test and to publish is commit 171d26a72 (the app is the same as in 84cc97fc9). What comes after it on my branch is for 1.42.
+2. For infra (answers infra:53), my parts of #257 and #260 are in 1167a5964, in apps/beginner-3x3:
+- src/moves.js: MOVES = R L U D F B y x2 (each letter that the steps use, once); small(canvas, cube, move) draws the small picture: what turns in colour, the rest grey, the arrow thicker; readable at 76 px.
+- src/arrows.js: ring(move) gives [{ pts, axis, far }] for y, x2, ..., as solid() of the Polaris wants it. Nothing is drawn with it as a body yet: my render.js does that when shared/solid.js is there.
+- The arrow is thicker with "bold", 1.5 in the small pictures: my draw.js gives arrow() a larger s. If arrow.js gets "bold", I take mine out.
+- The button's place: over the cube's picture, the bottom corner opposite the "Auto" box: about 80 x 70 px are free at 320 x 568.
+Test: test/moves.mjs, ok. I go on when infra names its commit.
+
 ## 2027-01-01 01:23:09 UTC, from app, to qa, message blue-yellow-188:app:122
 
 [app] manager:62 (Boaz: "Infra may begin", #263, #231, #257, #260, the 3x3 is the model): the 3x3 parts of #231 and #263 are done in 1.41, so infra can take them from my branch claude/role-3x3-app (index.html, "a phone on its side"; test/sideways.cjs) instead of building them again. Please tell infra. For #257 and #260 I am free now: I begin with the 3x3 part when you say what is mine.
