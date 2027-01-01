@@ -249,6 +249,20 @@ def page():
   <p>A whole solve takes about 80 turns. The <a href="#advanced">advanced way</a> replaces steps 2 and 3 and needs about 40 turns instead of 73, but it has 19 sequences.</p>
   {BACK}
 
+  <h2 id="read">How to read a picture</h2>
+  <p>An example, from step 2:</p>
+  {fig("now-1-1", "The corner is bottom back right. The moves take it to top back right.")}
+  {BACK}
+  <ul>
+    <li><strong>Pink outline:</strong> the part to look at now. Find it on your cube.</li>
+    <li><strong>Light blue outline:</strong> where it goes.</li>
+    <li><strong>Purple arrow:</strong> the way it goes. In a picture of one turn: which way to turn.</li>
+    <li><strong>Grey:</strong> doesn't matter now. Your cube can have any colour there.</li>
+    <li><strong>The faces beside the cube:</strong> left, back and bottom, which you can't see from the front. You see them as if you look through the cube.</li>
+    <li><strong>Blue arrow between two cubes:</strong> do the moves beside it. Then your cube looks like the next one.</li>
+  </ul>
+  {BACK}
+
   <h2 id="shape">{STEP[0]}</h2>
   <p><strong>Starts from:</strong> any mixed cube.</p>
   <p><strong>Goal:</strong> the pattern is right. The colours of the corners can still be mixed.</p>
@@ -466,7 +480,10 @@ def page():
 """
     body = breaks(body)
     toc, open_ = [], False
-    for lv, i, title in re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', body):
+    # Only the sections, the steps and the sub-steps 1.1 to 2.4 (Boaz, 1 January 2027: shorter, like the 5x5), and the loop, which the reader looks up.
+    for lv, i, title in re.findall(r'<h([234]) id="([^"]+)">(.*?)</h\1>', body):
+        if lv != "2" and i != "the-loop" and not re.match(r"Step \d\.\d:", title):
+            continue
         title = re.sub(r"</?code>", "", title)
         if lv == "2":
             toc.append("</ol></li>" if open_ else "</li>" if toc else "")
@@ -506,7 +523,7 @@ def page():
   {contact.INTRO}
   {photo}
 
-  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <nav class="toc-box" id="contents" data-short aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
     {toc}
