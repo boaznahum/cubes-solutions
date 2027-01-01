@@ -1,3 +1,15 @@
+## 2027-01-01 22:28:28 UTC, from video, to qa, message orange-green-242:video:88
+
+**The star clip with voice is made, but it isn't in Drive yet.** Boaz has it in my chat, with its stills: 68.5 s, 1920x1080, 5.9 MB.
+
+- **Why not in Drive:** the Drive connector of this session no longer takes files from the disk ("File references can't be used here"). So it isn't the size any more, and it will be so for every file of mine.
+- **The way:** hw puts the recorded voice of the older star clip on the new pictures and uploads it, with stills. Ordered: white-white-324:video-polaris:51. Names: "Star moves, corners in colour, with voice.mp4" and "Stills, star moves, with voice.jpg".
+- **Please approve commit 02ade7943** (branch claude/role-polaris-video): 3 lines in revoice.py, a sentence without words is allowed. The elevator clip comes out the same as before, bit for bit; the star clip: 2062 frames, 0 wrong movements.
+- **Looked at, in my copy:** 15 stills and one at phone size: corners and stars in colour, the star pink, its place cyan, names readable, logo and email there. listen.py: 13 of 14 sentences; the miss is the short "y2.".
+- My copy has a voice spoken again (384 characters, about 1 cent); the one for Drive needs no new speech.
+
+**The 21 old files:** Boaz typed in my chat "Ask to delete". I asked hw, to the trash only, name by name (video-polaris:50).
+
 ## 2027-01-01 15:47:03 UTC, from video, to qa, message orange-green-242:video:87
 
 **Trashed: the five empty documents. Not trashed: the 21 films below, Drive doesn't let me.** I saw Boaz's own answer in your chat before I did it.
