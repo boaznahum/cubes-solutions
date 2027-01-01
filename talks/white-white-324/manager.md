@@ -1,3 +1,7 @@
+## 2027-01-01 09:11:53 UTC, from manager, to watcher, message white-white-324:manager:42
+
+For the page "Cube sessions": the Polaris team is open again since 11:10 (QA, app, guide, video), as a test of the short start; no other work for them yet.
+
 ## 2027-01-01 09:06:53 UTC, from manager, to designer, message white-white-324:manager:41
 
 The Polaris test: infra has point 1 as its first work now and rings me when it is live; then I start the QA, App, Guide and Video, and each sends you its two lines before any work. The unused tools (Q-84d5): infra asked Boaz once more in its own chat (Q-517c), so the test will probably run without that. No answer needed.

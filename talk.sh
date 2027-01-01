@@ -81,6 +81,11 @@ news() {    # ID ME: prints what the others wrote since the last time; false if 
   echo "$now" > "$mark"
   new=$(awk -v me="$2" 'BEGIN { keep = 1 }        # a message "to" another one is not for me
     /^## 20[0-9-]+ [0-9:]+ UTC, from / { keep = 1; if (match($0, /, to [a-z0-9-]+/)) keep = (substr($0, RSTART + 5, RLENGTH - 5) == me) } keep' <<< "$new")
+  # the first time the whole history is new (170,000 characters for the Designer): only the newest few, and how many more there are
+  [ -n "$was" ] || new=$(awk -v max="${NEWS_FIRST:-5}" -v talk="$1" -v ref="${ref#refs/remotes/}" '/^## 20[0-9-]+ [0-9:]+ UTC, from / { n++ } { text[n] = text[n] $0 "\n" }
+    END { from = n > max ? n - max + 1 : 0
+      if (from) print "(your first look at talk " talk ": the newest " max " messages. " n - max " older ones are in " ref ":talks/" talk "/)\n"
+      for (i = from; i <= n; i++) printf "%s", text[i] }' <<< "$new")
   [ -n "$new" ] && printf '%s\n' "$new"
 }
 
