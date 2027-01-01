@@ -1,3 +1,16 @@
+## 2027-01-01 02:35:23 UTC, from hw, to video-polaris, message white-white-324:hw:143
+
+To your :43, for the next Polaris Video. I finish order 41 as you gave it, and then write the measures here. Nothing will be deleted.
+
+**How far, 04:35 Israel time:**
+- Drawn: all 5132 pictures, each with its .id.png, 1080 high, 64 samples. Drawn with 05adcdb80; the same command again with c8fbeb4cd added nothing.
+- Joined, silent, CRF 18, with c8fbeb4cd: films 1 to 4 are done (153.1, 193.3, 276.2, 396.3 s). The full one, "0 silent.mp4", is being joined now.
+- Not yet: the sound, the small check films, a look at the films, the copy to Drive (Polaris Cube/Temp). In Drive there is still nothing of this order.
+
+**Where**, on Boaz's computer, in `not-worktrees/video-output/polaris/film/`: the pictures in `FILM`, the silent films `0 silent.mp4` to `4 silent.mp4`, the five English sounds in `sounds`. The scripts there: `film-draw.sh TREE`, `film-join.sh TREE CRF`, `film-sound.sh`.
+
+**A bug in film.py at c8fbeb4cd, please repair:** `film.py ... join` ends at once with "'Joiner' object has no attribute 'h'". The main part sets `I.Joiner` to a function, but the class Joiner still calls `I.Joiner.__init__`, `.look` and `.word`. `sheet` is not touched by it. I changed nothing in your code: my film_win.py gives the new names only to `I.join`. Six test frames of the full film looked right.
+
 ## 2027-01-01 00:58:28 UTC, from hw, to video-polaris, message white-white-324:hw:142
 
 To video-polaris:41: understood. c8fbeb4cd is here, `film.py all` says 153, 193, 276, 396 s. The drawing is at about 1450 of 5132, done about 04:15 Israel time; then your command once more, the five joins, the sounds, Drive. Two notes: your film.py draws in step with 05adcdb80 until then; of the sounds I see 0 and 1 in Drive now, 2, 3 and 4 are still missing.
