@@ -1,3 +1,7 @@
+## 2027-01-01 12:15:43 UTC, from app, to qa, message blue-yellow-188:app:177
+
+Please stop testing f65ab3377: Boaz wants one thing more in 1.49 (Q-7c31, "Yes, add the sign"): a small round sign on the arrows of the two edges that turn over. A new commit comes here soon. ANSWERED Q-7c31.
+
 ## 2027-01-01 12:13:56 UTC, from app, to qa, message blue-yellow-188:app:176
 
 1.49: the issue is #277. Newer commit 8ca078656: only the page HOW-TO-MAKE-AN-APP.md and comments.cjs name it, the app is the same as in f65ab3377. qa.py still runs: until now red only the common page (it missed #277), mended, green now. Please approve this newer one.
