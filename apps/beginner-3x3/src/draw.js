@@ -10,6 +10,7 @@ import { C30, OUT, floating, outlines, scene, solid } from './render.js';
 import { arrow } from '../../shared/arrow.js';
 import { solid as body } from '../../shared/solid.js';
 import { place } from './view.js';
+import { CLICK_AT } from '../../shared/click.js';
 import { Moving, inside } from '../../shared/drawing.js';
 
 const PLACE_OF = Object.fromEntries(PLACES.flatMap(p => squares(p).map(id => [id, p])));
@@ -29,6 +30,7 @@ export const carried = (marks, move) => marks.map(m => {
 });
 
 export class Drawing extends Moving {
+  sound = null;                                                       // only the big cube of the guiding has one (app.js)
   /** small: only the cube, without the hidden faces (the pictures in the list) */
   constructor(canvas, small = false) { super(canvas, small, PACE.flash); this.matters = null; this.stays = null; }
   room = 1;                                                           // a small picture: so much larger than the cube, for an arrow that stands out from it (the list of moves)
@@ -129,10 +131,13 @@ export class Drawing extends Moving {
     const run = ++this.run;
     let c = cube.copy();
     for (const m of moves) {
-      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, over = this.clock((k === 2 ? PACE.halfTurn : PACE.turn) / speed);
+      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, ms = (k === 2 ? PACE.halfTurn : PACE.turn) / speed, over = this.clock(ms);
+      let sound = 'xyz'.includes(m[0]) ? null : this.sound;                // a click for each turn of a layer, none when the whole cube is turned (#274)
+      sound?.slide(ms / this.rate);
       while (true) {
         const f = over();
-        if (run !== this.run) return false;
+        if (run !== this.run) { sound?.stop(); return false; }
+        if (sound && f >= CLICK_AT) { sound.click(this.rate >= PACE.fast); sound = null; }      // the layer looks closed before f is 1
         this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true })), { axis, layers, angle: angle * (f * f * (3 - 2 * f)) });
         if (f === 1) break;
         await this.next();

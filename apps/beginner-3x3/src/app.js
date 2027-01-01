@@ -21,6 +21,7 @@ import { Bar } from '../../shared/bar.js';
 import { LESSONS, alone, course, pageAt } from './lesson.js';
 import { tutorial } from '../../shared/tutorial.js';
 import { settings } from '../../shared/settings.js';
+import { clicks } from '../../shared/click.js';
 import { signs } from './signs.js';
 import { about, packed, ready } from './bank.js';
 import { asked as linkOf, pageOf } from './link.js';
@@ -35,7 +36,7 @@ import { address, myCubes, row, store, sum, trash } from '../../shared/cubes.js'
 import { CENTRES, SIDES, TURNS, asNamed, check as sound, cubes as canBe, upTo } from './hand.js';
 
 const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', SCREENS = ['photos', 'library', 'tutorial', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
-$('version').textContent = VERSION; const set = settings(KEEP, { signs: true }, () => { drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
+$('version').textContent = VERSION; const click = clicks(), set = settings(KEEP, { signs: true, sound: click }, name => { if (name !== 'signs') return; drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
 menu({ version: VERSION, notes: NOTES, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
 const screen = name => { if (['photos', 'library', 'tutorial'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
@@ -264,6 +265,10 @@ $('choose').onclick = async () => {
 
 // ---- 3. guiding
 const drawing = new Drawing($('cube')), signsOf = (s, cube) => (s.done ? [] : signs(s.stage, cube)), voice = new Voice(line);
+// The click of a turn (#274) is heard only while the voice is on (Boaz, 2027-01-01)
+drawing.sound = { slide: ms => voice.on && click.slide(ms), click: quiet => voice.on && click.click(quiet), stop: () => click.stop() };
+/** In a tap: the browser lets the voice and the click of a turn (#274) be heard from now on. */
+const wake = () => { voice.unlock(); click.unlock(); };
 drawing.signed = set.now.signs;
 drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [...['pace', 'movesBtn'].map($), lessons.box].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };
 // The steps are made from parts (way.js).
@@ -307,7 +312,7 @@ const { library, nameForm } = myCubes({ T, show: () => screen('library'), lasts:
 
 /** last: a kept cube, to go on with. still: after a reload; the page may not play a sound before a tap. id: the cube has a name already. */
 async function begin(cube, source, last = null, still = false, id = null) {
-  if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
+  if (still) addEventListener('click', () => wake(), { once: true, capture: true }); else wake();
   await page;
   if (!rules) return;
   from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; mine = last?.id || id || own.idFor({ parts }); build();      // the same cube again is not a second row
@@ -321,10 +326,10 @@ async function begin(cube, source, last = null, still = false, id = null) {
 function resume(done, open) { halt(done, open); keep(); line('Press Next to go on.'); }
 /** A link (link.js, #219). The reader's own cube stays in "My cubes". No such cube: the list; no such step: its first page. Here again with another link: that one. */
 async function linked(hash = location.hash) {
-  const taught = /^#learn=([\w.]+)$/.exec(hash); if (taught) { addEventListener('click', () => voice.unlock(), { once: true, capture: true }); return learn(taught[1]); }
+  const taught = /^#learn=([\w.]+)$/.exec(hash); if (taught) { addEventListener('click', () => wake(), { once: true, capture: true }); return learn(taught[1]); }
   const a = linkOf(hash); if (!a) return; if (!$('guide').hidden) halt(); lessons.drop(); if (!await loaded()) return;
   const c = bank.find(c => c.id === a.ready); if (!c) return $('choose').click();
-  addEventListener('click', () => voice.unlock(), { once: true, capture: true });
+  addEventListener('click', () => wake(), { once: true, capture: true });
   from = 'bank'; parts = [first(ready(c).colours, a.way)]; mine = own.idFor({ parts }); own.linked(mine, a.way); build(); at = Math.max(0, pageOf(steps, a.step)); linkedAt = at; if (at) bar.jumped = at;
   opener.opened(); say(''); screen('guide'); go(at);
 }
@@ -334,10 +339,10 @@ const LINES = { puzzle: 'The pieces and the colours', moves: "What R, U and R' m
 /** A lesson, or one page of it. help: only this lesson, over the step that is there. */
 async function learn(id, help = false) {
   if (!help && !$('guide').hidden) halt(); if (!await loaded()) return; pages ||= course(ready(bank.find(c => c.id === TRIED)).colours, rules.beginner); if (pageAt(pages, id) < 0) return screen('tutorial');
-  if (!help) { lessons.drop(); opener.opened(); say(''); voice.unlock(); }
+  if (!help) { lessons.drop(); opener.opened(); say(''); wake(); }
   parts = [{ way: lastWay(), cut: 0 }]; mine = null; steps = help ? alone(pages, id) : pages; at = pageAt(steps, id); bar.jumped = linkedAt = -1; screen('guide'); go(at);
 }
-const lessons = tutorial({ T, screen, home: () => screen('photos'), ready: () => loaded(), play: learn, follow: link => { voice.unlock(); linked(link); }, keep: () => { if (!$('guide').hidden) keep(); },
+const lessons = tutorial({ T, screen, home: () => screen('photos'), ready: () => loaded(), play: learn, follow: link => { wake(); linked(link); }, keep: () => { if (!$('guide').hidden) keep(); },
   rows: Object.entries(LESSONS).flatMap(([id, name]) => (id === 'steps' ? Object.values(STAGES).map(([n, title]) => ({ n, title })).filter((s, i, l) => !i || l[i - 1].n !== s.n).map(({ n, title }) => ({ id: n === 4 ? 'steps.4a' : 'steps.' + n, name: `Step ${n}`, line: title, tries: `#ready=${TRIED}&step=${n}` })) : [{ id, name, line: LINES[id] }])),
   hold: () => { const was = { parts, from, mine, steps, at, linkedAt, jumped: bar.jumped }, done = busy || waits !== null ? turned : null; halt(); return () => { halt(); ({ parts, from, mine, steps, at, linkedAt } = was); bar.jumped = was.jumped; screen('guide'); resume(done, done !== null); }; } });
 $('learn').onclick = () => screen('tutorial');
