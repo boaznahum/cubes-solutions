@@ -10,6 +10,7 @@ import { arrow } from '../../shared/arrow.js';
 import { solid as body } from '../../shared/solid.js';
 import { CLICK_AT } from '../../shared/click.js';
 import { badge } from '../../shared/signs.js';
+import { PINK } from '../../shared/marks.js';
 import { Moving, inside } from '../../shared/drawing.js';
 
 export class Drawing extends Moving {
@@ -97,7 +98,7 @@ export class Drawing extends Moving {
     layer(() => solid(S, tiles, M, turning));
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     if (turning && this.signed) for (const { ids, kind } of this.signs) { const { p, alpha } = this.riding(ids, turning); if (alpha) badge(g, this.at(p), kind, this.s * .25, alpha); }
-    if (!turning && this.signed) for (const { ids, kind } of this.signs) if (!hidden(ids[0]) || faces.includes(ids[0][0])) badge(g, this.at(this.middle(ids)), kind, this.s * .25);
+    if (!turning) for (const { ids, kind, number, colour } of this.signs) if ((this.signed || number !== undefined) && (!hidden(ids[0]) || faces.includes(ids[0][0]))) { const at = this.at(this.middle(ids)); if (number === undefined) badge(g, at, kind, this.s * .25); else count(g, at, number, this.s * .3, colour); }
     if (!this.small) this.words(faces);
   }
   /** The words beside the faces that are drawn; "front" and "right" only where all stand round the cube. alpha: how much of them is seen; other: on the way to or from these faces, a word that is there too is there all the time. */
@@ -118,6 +119,11 @@ export class Drawing extends Moving {
     }
     return true;
   }
+}
+/** A number at a place of the loop (guide.js numbers), its middle at [x, y] */
+function count(g, [x, y], number, r, colour) {
+  g.save(); g.translate(x, y); g.beginPath(); g.arc(0, 0, 1.2 * r, 0, 7); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.strokeStyle = { orange: PINK, cyan: '#00c3f5' }[colour] || '#1a1a1a'; g.lineWidth = (colour ? .26 : .14) * r; g.stroke();
+  g.fillStyle = '#1a1a1a'; g.font = `700 ${1.35 * r}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'ltr'; g.fillText(number, 0, .08 * r); g.restore();
 }
 /** Any 54 colours, not a real cube yet: for the drawing */
 export const painted = (colours, tiles = []) => new Cube(colours, tiles);
