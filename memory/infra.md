@@ -1,4 +1,4 @@
-Saved 2027-01-01 02:04 UTC, commit 82bf19c4
+Saved 2027-01-01 02:37 UTC, commit 64052cba
 
 **State on 31 December 2026, 23:00 Israel time.** IN WORK: #225 and #219 for 2x2 1.30, Skewb 1.30, bandaged 2.35, committed on claude/role-infra 35454459, NOT on main. All tests have run: nothing new is red (second_tap, #75, menu.cjs: red on main too). Boaz, 1 January, through the manager: "3x3 QA approves them" (these three versions only). Asked the 3x3 QA (blue-yellow-188, infra:47, then the newer commit 8d6e07fd with #256, Back at the top of the ready cubes); push after its yes. #256: my three lines are "working"; 3x3, Polaris, bandaged 3x3 take it with their next version. Main with 3x3 1.39 and Polaris 2.0 is merged. Then: main merged, one commit without previews/, to_main.sh, live look, the lines and labels of #219 and #225 ("live, Boaz looks. To check: ..."), message to the QA and the manager.
 #269 is ON MAIN, 0add8bd3; Boaz looks. His general instructions go in GENERAL.md, "Boaz's own instructions". In CAPABILITIES.md the rows #219, #225, #256 are "yes" for 2x2, Skewb, bandaged on my branch only: right after the push of the apps.
@@ -38,6 +38,6 @@ No session waits for a /clear any more (Boaz, 31 December): save after each task
 - **Boaz, 1 January: "Push all to main".** The commit for it (2x2 1.31, Skewb 1.31, bandaged 2.36, without the Moves list, which isn't finished) is in the worktree scratchpad/rel = 7dea1782, its tests run; then to_main.sh, live look, lines and labels of #219 #225 #256 #263 #231, tell QA and manager.
 - #257/#260: the bandaged arrows are right now; apps/APP/test/moves.mjs (shared/test/_moves.mjs) green in all three. Open: a line for it in each qa.py, a shared browser test of the ways back of "Moves", Hebrew look, versions 1.32/1.32/2.37 with notes, CAPABILITIES rows, app.css/stamp, tell the 3x3 app the commit, QA.
 - The 3x3 app got 847ed6d9 for 1.42.
-- The commit to push is now 2bd8d756 (on branch claude/role-infra-apps, on main b23fcf42; same app files as 7dea1782).
+- The commit to push is now 87908fe7 (branch claude/role-infra-apps, on main f69f33a7). The tests: only bandaged comments 129 85 96 188 80 196 had timeouts on the busy machine; they are repeated alone in scratchpad/rel and, to compare, base. Same there: push.
 - #258/#268 (from the 3x3 app, Boaz in its chat: "3 and 4 (but 4 is case if 3)"): only the hidden faces that matter, none when none does. When that may change is still open; wait for the 3x3 as the model.
 - The verb "discuss" (#269) is ON MAIN.
