@@ -35,7 +35,7 @@ const faults = p => p.evaluate(() => {
   const closing = async () => {
     const p = await page(look(390, 664)); await guiding(p); const here = p.url(), there = async () => await closed(p) && p.url() === here && await p.locator('#guide').isVisible() && !(await p.evaluate(() => history.state?.menu));
     for (const [name, close] of [['Back', () => p.goBack()], ['a tap beside it', () => p.locator('#menuShade').click({ position: { x: 4, y: 660 } })], ['Escape', () => p.keyboard.press('Escape')]]) { await p.click('#helpBtn'); await close(); await p.waitForTimeout(200); ok(await there(), `${name} does not only close the help`); }
-    await p.click('#menuBtn'); ok(await p.locator('#menu .m-row').count() === 4 && !(await p.locator('#menu .h').count()), 'after the help, the menu is not the menu'); await p.click('#menuBtn'); await p.waitForTimeout(200); await p.click('#helpBtn'); ok(await p.locator('#menu .h').count() === 1, 'after the menu, the help is not the help'); await p.keyboard.press('Escape'); await p.context().close();
+    await p.click('#menuBtn'); ok(await p.locator('#menu .m-row').count() === 4 + await p.locator('#menu [data-part=settings]').count() && !(await p.locator('#menu .h').count()), 'after the help, the menu is not the menu'); await p.click('#menuBtn'); await p.waitForTimeout(200); await p.click('#helpBtn'); ok(await p.locator('#menu .h').count() === 1, 'after the menu, the help is not the help'); await p.keyboard.press('Escape'); await p.context().close();
   };
   const waits = async () => {      // the sentence and the turns wait behind it
     const p = await page(look(390, 664)); await guiding(p); await p.waitForTimeout(300); const word = () => p.getAttribute('#pause', 'title');
