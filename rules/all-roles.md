@@ -64,6 +64,8 @@
 
 5. Manager and QA pass on work, questions and answers. The QA still tests. Neither tries to solve a difficult question: it goes to the worker that knows the subject, or to Boaz.
 
+**Only your own cube** (Boaz, 2027-01-01, to the 3x3 guide: "You are 3x3 don't confuse me with others send it to the manager"): a session of a cube tells Boaz about that cube alone. What concerns other cubes goes to the manager.
+
 **In batches, up and down**
 
 6. A worker writes to its QA only when it is done or stuck. No "nothing to report".
