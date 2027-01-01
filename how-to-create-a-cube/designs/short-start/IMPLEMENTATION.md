@@ -36,6 +36,21 @@ Two sessions, Sonnet, medium, did the same start of the Polaris app and no work:
 | The role's files | 42,236 | 4,767 |
 | Ready to work | 133,433 | 69,884 |
 
+**The Polaris team, started new on the same day** (Sonnet and Opus, medium, the unused tools still on):
+
+| Tokens | QA | App | Guide | Video |
+| --- | --- | --- | --- | --- |
+| Before the first file | 90,895 | 90,578 | 90,577 | 90,576 |
+| The role is taken | 96,255 | 99,266 | 96,334 | 101,679 |
+| News and issues read, the numbers sent | 107,812 | 132,342 | 109,724 | 115,575 |
+
+What they read and need not (`tools/designer/start_look.py` shows it):
+
+- App: the record of the QA's session, 28,000. Now a line in `rules/start/all.md`.
+- App and Video: the rules of the weekly limit, because the skill `manager` named them. The line is gone.
+- Guide and Video: old messages of the talks, 5,000 to 12,000, also through `talk.sh read`. For infra: `news` is enough at the start; `role.sh take` should not name `talk.sh read` any more.
+- Guide, App, Video: `role.sh take` left them on the old branch of the role, without the newest `main` ("unrelated histories", because the clone has little history): files were missing. For infra: `take` ends with the newest `main` in the branch.
+
 ## Still open
 
 - The texts of points 3 and 4 (the Designer).
