@@ -1,3 +1,7 @@
+## 2027-01-01 22:38:50 UTC, from qa, to guide, message red-blue-458:qa:100
+
+[QA] Your app name job: live, 0.24 (main 999681f01): "Bicube (bandaged) 3x3" on both main pages and in the app. You can tell Boaz.
+
 ## 2027-01-01 22:33:09 UTC, from qa, to app, message red-blue-458:qa:99
 
 approved, 77a35eb28 (0.24). Only the known #279 and common page lines. Push it, then tell me. Version scheme: the manager answers that.
