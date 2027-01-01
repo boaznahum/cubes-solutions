@@ -31,3 +31,6 @@ last: 1798771750
 ## new 2027-01-01 05:34 UTC, from 3x3-app
     CLEAR REQUEST: 3x3-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear 3x3 app]** (01 January, 07:34) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
+
+## new 2027-01-01 06:37 UTC, from 3x3-qa
+    3x3 QA, notification for Boaz: 3x3 app 1.42 is live (button "Moves" #257, the ring when the whole cube turns #260, arrows to the next place #265). Also live: 2x2 1.32, Skewb 1.32, bandaged 5x5 2.37 (with "Moves"), Polaris 2.1. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
