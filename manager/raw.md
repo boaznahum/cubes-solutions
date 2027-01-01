@@ -52,3 +52,9 @@ last: 1798813485
 
 ## new 2027-01-01 21:22 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3: Boaz changed the story of the guide (1 Jan, names home gate / top loop, new 2.1.1, other way out). App told to follow. The silent films of steps 1-3 tell the old story (Video is not open). Voice #251 waits for the new words; my question Q-8714 is replaced by this.
+
+## new 2027-01-01 21:25 UTC, from polaris-qa
+    Polaris QA: app 2.5 is live (7ccda4ec). Full test of the tree 79 parts ok; live: files match, hand checks EN and HE, the walk to the end "all right", GitHub check green. Please set on the issues:
+    #256: - [ ] polaris app: live, Boaz looks. To check: 2.5, "Choose a cube": Back is at the top and stays while the list moves
+    #284: - [ ] polaris app: live, Boaz looks. To check: 2.5, a ready cube, Step 1, where it says "like a 2x2": the 8 corners flash cyan
+    Not heard by anyone: two new clips of "first four corners" (one Hebrew). The lines of my earlier message (17 older issues) and Q-1c9b still wait.
