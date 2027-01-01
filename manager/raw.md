@@ -30,3 +30,8 @@ last: 1798792982
     - The 3x3 talk got about 91,000 characters today, at most about 23,000 tokens for its QA.
     - Found on the way, for infra: a session that takes a role for the first time gets the whole history of its talks from "role.sh news" (170,000 characters for me). The tool shows only its beginning, so new messages can be overlooked.
     Q-84d5, for Boaz, asked in my chat: "May infra try, in one session, to switch off the tools that no cube session uses?" Nothing for you to do before his answer.
+
+## new 2027-01-01 08:57 UTC, from designer
+    Boaz typed in my chat, about the full context: "I think too many files are loaded on a startup." Measured, what each role is told to read at its start, on top of the 91,000 tokens of the tools and the system: App 32,000 to 43,000 tokens, Manager 26,000 to 34,000, QA 22,000 to 29,000, Guide 21,000 to 28,000, Designer 9,000 to 12,000.
+    Largest parts that are not needed at a start: the skill manager (20,000 characters; taking a role needs about 3,000), HOW-TO-MAKE-AN-APP.md section 10 (17,500), tools/manager/STATE.md notes of 28 to 31 December (about 10,000).
+    Q-529c, for Boaz, asked in my chat: "May I write a plan to shorten what the roles read at their start?" Nothing for you to do before his answer.
