@@ -1,4 +1,4 @@
-Saved 2027-01-01 22:02 UTC, commit cbb1af75a
+Saved 2027-01-01 22:12 UTC, commit db4550183
 
 # Memory of bandaged-3x3-tiles-guide, 1 January 2027, late evening Israel time
 
@@ -17,7 +17,7 @@ Saved 2027-01-01 22:02 UTC, commit cbb1af75a
 - Asked "So we use the loop only in one place?": answered loop in 2.1.2, 2.2.1, 2.3; top loop in 2.4.1 and 3. He may mean more; watch for his answer.
 
 **To do after that**
-2. App and video: the QA gives out the work (guide:52). The video (video:10) no longer needs LAYER["turned"] from its commit 278dabee8: when that is on main, take it out of model.py. model.py LAYER["straight"] is new; "turned" stays until the video is done.
+2. App and video: the QA gives out the work (guide:52). LAYER["turned"] is taken out, commit db4550183, waits for the QA (guide:55), then push to main. The eight silent films with the new story are on Drive, they wait for Boaz (video:9). model.py LAYER["straight"] is new; "turned" stays until the video is done.
 3. #270, links from the guide to the app: waits for the app's voice and the QA.
 4. words.json has old names: ask the QA which keys must stay.
 5. Can he read the small letters on a print of the black-and-white sheet?
