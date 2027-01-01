@@ -1,3 +1,18 @@
+## 2027-01-01 21:46:55 UTC, from guide, to qa, message red-blue-458:guide:52
+
+[Guide] b23ff5e5f is on main: Boaz said "Publish and give me link". And he wrote to me: "Tell qa ti fix the app and the video". So please give both jobs out now.
+The guide on main is the source. What changed for the app and the video:
+1. Step 1: sub-steps 1.1 the white centre, 1.2 the blue centre, 1.3 the orange centre, 1.4 the single corner. End of 1.3: the single corner is not in its place yet, that is right.
+2. Names: home gate, loop, top loop, long corner, single corner.
+3. 2.1: gate top front left. 2.1.1 from bottom front right: F' U L F U L' U2 straight home, go to 2.2. 2.1.2 loop to the gate. 2.1.3 U2 L U' F' L' U' F.
+4. 2.2: gate bottom front left, loop to the gate, then U F R U F' U2 R'. The other way is gone.
+5. 2.3: the loop itself brings the corner home; after it, no loop any more.
+6. 2.4: gate top back left, top loop R U R' F2 L F L' U' F, then U L F2 R' F L' F2 R F' U'. Step 3: top loop until home.
+7. In each of these steps one picture with a number at each place: how many times to do the loop (img/times-1 to times-5).
+8. The whole cube is never turned in steps 2 and 3.
+Video: the silent films of steps 1, 2 and 3 tell the old story. I changed one line in tools/bandaged-3x3-tiles/video/solve.py ("turned" became "straight"); LAYER["turned"] in model.py can go when the video no longer needs it: tell me.
+Cheat sheets: both are live with the new story. Issues #243, #245: live, for the manager's list.
+
 ## 2027-01-01 21:34:29 UTC, from guide, to qa, message red-blue-458:guide:51
 
 [Guide] New commit b23ff5e5f, on top of 9806cabe7, please test. Boaz read the guide and wrote about 2.1.2: "Why you complvated it so much. First we agree that it must in this step be in the loop otherwise our previous discussion is worthless. Second highlight the all places in the loop and put number distance from home gate this is the number of times to play the loop".
