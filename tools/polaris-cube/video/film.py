@@ -161,7 +161,7 @@ class Film:
     def c_title(self, rest):
         self.title = rest
         self.marks = tuple(m for m in self.marks if m[0] == "pink") if self.step == "3" else ()
-        self.extra = tuple(e for e in self.extra if e[0] != "map")
+        self.extra = tuple(e for e in self.extra if e[0] not in ("map", "arrows"))
         self.rest(0.5)
 
     def c_card(self, rest):
@@ -405,12 +405,12 @@ class Joiner(C.Joiner):
             elif what == "card":
                 y = h * 0.42
                 for row in value.split("|"):
-                    d.text((w * 0.965, y), row, fill=G.INK, font=G.bold(round(h * 0.062)), anchor="rm")
-                    y += h * 0.09
+                    d.text((w * 0.965, y), row, fill=G.INK, font=G.bold(round(h * 0.048)), anchor="rm")
+                    y += h * 0.075
             elif what == "arrows":
-                y = h * 0.55
+                y = h * 0.44
                 for row in ("back star \u2192 top", "top star \u2192 front", "front star \u2192 back"):
-                    d.text((w * 0.97, y), row, fill=(60, 59, 56), font=G.bold(round(h * 0.036)), anchor="rm")
+                    d.text((w * 0.022, y), row, fill=(60, 59, 56), font=G.bold(round(h * 0.036)), anchor="lm")
                     y += h * 0.065
         return im.convert("RGB")
 
@@ -440,7 +440,8 @@ class Joiner(C.Joiner):
         d.text((self.w * 0.925, self.h * 0.55), "the map", fill=(140, 139, 134), font=G.bold(round(self.h * 0.036)), anchor="mm")
 
     def word(self, d, x, y, text, unit, shown=255):
-        I.Joiner.word(d, x, y, text, unit, round(shown * self.fade))
+        if round(shown * self.fade):                                                 # (letters of no ink would cut a hole)
+            I.Joiner.word(d, x, y, text, unit, round(shown * self.fade))
 
 
 def still_frames(line):
