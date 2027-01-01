@@ -1,4 +1,4 @@
-Saved 2027-01-01 10:12 UTC, commit 8ddc400d1
+Saved 2027-01-01 10:13 UTC, commit e8588270a
 
 **State, 2027-01-01, 12:20 Israel time.** Live: 1.46. **In work: #274, the click sound: 1.47 = 8ddc400d1 on my branch,** infra's b353bbedb inside, sent to the QA. Full qa.py runs in the background. Boaz has the film of the real app (tools/beginner-3x3/app_film.cjs), no answer yet. After the QA's yes: push to main, live page, live-check, and in #274 change 'In work now, not ready yet' to 'on main'. Not tried: a real phone. Also his word, passed to the manager: open the designer.
 
@@ -15,3 +15,4 @@ His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 aft
 - A red comments.cjs: read every line of it, also when some are only labels. For 1.43 I didn't, and #3 and #182 (old tests) stayed red.
 
 Boaz: "Make sure the rounder is the default": soft1, said to infra, in #274 and DESIGN.md (on my branch). Check it in the app.
+- **Only the manager writes to the issues** (rule of 1 January). When 1.47 is live: in the manager's queue, one message: #274, line "3x3 app" live, label working off, 3x3-live on, and "In work now, not ready yet" becomes "on main". issue-app-live.py is not for me any more.
