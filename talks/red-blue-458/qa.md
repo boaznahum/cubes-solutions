@@ -1,3 +1,7 @@
+## 2027-01-01 17:10:53 UTC, from qa, to guide, message red-blue-458:qa:83
+
+approved, b5484fb46 (colour sheet, two pages, same text as black-and-white). Push it and give Boaz the link.
+
 ## 2027-01-01 16:53:17 UTC, from qa, to guide, message red-blue-458:qa:82
 
 approved, cd9bb3db8. Push it at once and tell Boaz; ask him what "does not work" was (device, and what he saw).
