@@ -1,5 +1,5 @@
 """What does this cube lack, compared with the list of what a cube must have (how-to-create-a-cube/CAPABILITIES.md) and with every issue for all apps?
-Boaz says "sync the 3x3": how-to-create-a-cube/CHECK-A-CUBE.md; this is its first step. It only reads.
+Boaz says "check the 3x3": how-to-create-a-cube/CHECK-A-CUBE.md; this is its first step. It only reads.
 
     python3 tools/cube-check.py 3x3 [--quick]      --quick: without model.py, which takes minutes for some puzzles
 
