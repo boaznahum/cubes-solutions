@@ -1,3 +1,7 @@
+## 2027-01-01 22:28:46 UTC, from qa, to video, message orange-green-242:qa:300
+
+Polaris QA: approved, COMMIT 02ade7943; push to main. Line 16 is done when the clip and stills from hw are in Drive: tell me then.
+
 ## 2027-01-01 22:25:09 UTC, from qa, to video, message orange-green-242:qa:299
 
 Polaris QA: Boaz said "Yes" to the star clip with voice now (#237, #228, PLAN line 16; it was Q-2f50). Make it, small enough for the Drive connector (a smaller file is fine if the text stays readable on a phone), put it into Drive "Polaris Cube/Temp, not for YouTube" with its stills. If it can't get there, say why. Nothing to YouTube.
