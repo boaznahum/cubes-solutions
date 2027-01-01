@@ -4,7 +4,7 @@
 
 (Say "sync the capabilities" to scan all commits since then: [`SYNC-CAPABILITIES.md`](SYNC-CAPABILITIES.md). Only that sync changes this line.)
 
-**The one list, for every cube: guide, app, videos** (Boaz, 2027-01-01, #269). A new cube begins with all of it. "Sync the 3x3" checks a cube against it: [`CHECK-A-CUBE.md`](CHECK-A-CUBE.md).
+**The one list, for every cube: guide, app, videos** (Boaz, 2027-01-01, #269). A new cube begins with all of it. "Check the 3x3" compares a cube with it: [`CHECK-A-CUBE.md`](CHECK-A-CUBE.md).
 
 - **A feature or a bug of Boaz that is for all cubes gets its line here at once,** from the manager; infra adds what else is relevant (`rules/issues.md`). With the issue's number.
 - **Only what, not how.** How it is made is in [the guide's file](HOW-TO-MAKE-A-GUIDE.md), [the app's](HOW-TO-MAKE-AN-APP.md) and [the videos'](HOW-TO-MAKE-A-VIDEO.md). No second list stands beside this one.

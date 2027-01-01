@@ -1,6 +1,6 @@
 ---
 name: cube
-description: Discuss a cube with Boaz in a new "Cube creator X" chat, create a new cube (opens the session "Cube creator X" on the model Boaz names; guide, app, videos), start a new app or its QA, check a cube that we have against everything a cube must have, or sync: bring the list CAPABILITIES.md up to date with the newest commits. Use it whenever Boaz says "discuss the Skewb", "new cube", "activate the skewb", "set up the sessions for this cube", "test cube", "new app", "an app for this cube", "QA for the X app", "sync" (alone: the capabilities list, in any chat, also a cube's own), "sync the 3x3", "sync cube", "sync the capabilities", "update the capabilities", "check the 2x2", "is something missing in the Polaris", or anything like it. Not for "sync issues" (rules/issues.md).
+description: Discuss a cube with Boaz in a new "Cube creator X" chat, create a new cube (opens the session "Cube creator X" on the model Boaz names; guide, app, videos), start a new app or its QA, check a cube that we have against everything a cube must have, or sync: bring the list CAPABILITIES.md up to date with the newest commits. Use it whenever Boaz says "discuss the Skewb", "new cube", "activate the skewb", "set up the sessions for this cube", "test cube", "new app", "an app for this cube", "QA for the X app", "sync" (always the capabilities list, never a cube, in any chat), "sync the capabilities", "update the capabilities", "check the 2x2", "is something missing in the Polaris", or anything like it. Not for "sync issues" (rules/issues.md).
 model: opus
 ---
 
@@ -16,7 +16,7 @@ The work is described in `how-to-create-a-cube/`. **Read only the file of your j
 | a new cube | `how-to-create-a-cube/GENERAL.md`, then `NEW-CUBE.md` there |
 | a new app for a cube that has a guide | `how-to-create-a-cube/GENERAL.md`, then `NEW-APP.md` there |
 | a QA for an app | `how-to-create-a-cube/QA-PROMPT.md` |
-| to check a cube: "check the 3x3", or "sync" with the name of a cube, "sync the 3x3" | `how-to-create-a-cube/GENERAL.md`, then `CHECK-A-CUBE.md` there: also a session "Cube creator X" |
+| to check a cube: "check the 3x3" | `how-to-create-a-cube/GENERAL.md`, then `CHECK-A-CUBE.md` there: also a session "Cube creator X" |
 | the manager got a plan from a creator | `how-to-create-a-cube/WORKING-PLAN.md`, "From the plan to the work" |
 | **to sync: "sync", "you sync"**, "sync the capabilities" | `how-to-create-a-cube/SYNC-CAPABILITIES.md`: it runs in a new session, one at a time |
 | to add a general instruction | `how-to-create-a-cube/GENERAL.md`: his words, with the date, in "Boaz's own instructions"; push |
@@ -25,7 +25,7 @@ The work is described in `how-to-create-a-cube/`. **Read only the file of your j
 
 - **Sync:** the commits since "Last commit scanned" in `CAPABILITIES.md` are read, and the **list** is brought up to date. No cube is checked, no plan, no team.
 - **Check:** one **cube** is compared with the list. Its plan goes to the QA.
-- "Sync" without the name of a cube is always the first one, also in the chat of a "Cube creator X": the cube of the chat is not a cube that he named.
+- **A cube is never synced, only checked** (Boaz, 2027-01-01: "no sync cube only check"). "Sync" is always the list, also in the chat of a "Cube creator X". He says "sync" with the name of a cube: ask in one line whether he means the check.
 - He asks what a sync is, or you aren't sure: read `SYNC-CAPABILITIES.md` before you answer, not your memory.
 
 What a cube must have is in `how-to-create-a-cube/CAPABILITIES.md`, the one list.

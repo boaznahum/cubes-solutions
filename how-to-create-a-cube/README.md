@@ -14,6 +14,6 @@ Everything that a new cube needs, and the check of an old one (Boaz, 2027-01-01,
 | [`SYNC-CAPABILITIES.md`](SYNC-CAPABILITIES.md) | "sync", "sync the capabilities": the commits since the last time go into `CAPABILITIES.md`, in a session of its own |
 | [`WORKING-PLAN.md`](WORKING-PLAN.md) | the plan for the team of a cube: who writes it, what is in it, and how it becomes work |
 | [`DISCUSS-A-CUBE.md`](DISCUSS-A-CUBE.md) | "discuss X": Boaz talks with "Cube creator X" about a cube; nothing changes until he says go |
-| [`CHECK-A-CUBE.md`](CHECK-A-CUBE.md) | "check the 3x3", "sync the 3x3": is something missing in a cube that we have? |
+| [`CHECK-A-CUBE.md`](CHECK-A-CUBE.md) | "check the 3x3": is something missing in a cube that we have? |
 
 Who does what, the sessions and the issues: [`rules/`](../rules/).
