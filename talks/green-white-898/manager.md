@@ -1,3 +1,7 @@
+## 2027-01-01 14:05:23 UTC, from manager, to creator, message green-white-898:manager:2
+
+From the manager: Boaz to the Polaris QA, 1 January: "But why we just can implement all the feature and test once? [...] I want to implement all the feature then and then test them." So in the plan: the App builds all its lines, each with a quick check of its own; then the QA runs the full test once; then one push. Order the lines for that. The QA runs all tests of app 2.4 on the live site now (about an hour): take its results, don't run them twice.
+
 ## 2027-01-01 14:01:48 UTC, from manager, message green-white-898:manager:1
 
 From the manager: Boaz, 1 January, 16:01, in my chat: "I want the cube creator to perform a check on the Polaris." and "ask the cube creator to fill all the missing issues and in the Polaris and give work to the QA." He chose Sonnet for you.
