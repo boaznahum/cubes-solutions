@@ -110,7 +110,7 @@ show() {    # ID: all that a session of this role must know
     qa) read="$read rules/sessions.md rules/issues.md, and how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md section 1 (its other sections when you check that work)" ;;
     guide) read="$read rules/worker.md rules/issues.md how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md" ;;
     app) read="$read rules/worker.md rules/issues.md how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md" ;;
-    video) read="$read rules/worker.md, and how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md, HOW-TO-MAKE-A-GUIDE.md section 7" ;;
+    video) read="$read rules/worker.md, and how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md, how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md section 7" ;;
     watcher) read="rules/all-roles.md and the skill sessions-watcher" ;;
     auditor) read="$read rules/auditor.md" ;;
     creator) read="$read rules/sessions.md rules/issues.md how-to-create-a-cube/GENERAL.md how-to-create-a-cube/NEW-CUBE.md" ;;
