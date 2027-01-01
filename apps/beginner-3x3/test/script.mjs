@@ -37,10 +37,12 @@ function arrows(steps, way) {
               return !!t && Math.sign(round) === Math.sign(quarters(a)) && Math.abs(end[i]) > 1.6 && up && now.see(t, t) === (face ? was.see(face[0].toUpperCase(), face[0].toUpperCase()) : was.see('D', 'D')); }
             let to = b[0]; for (let i = 0; i < (b[1] || 1); i++) to = movedTo(to, a); if (b[1]) { if (s.turn.length !== b[1] || s.turn.some(m => m !== a) || s.after.piece(to) !== was.piece(b[0])) return false; } else if (!goes(b[0], to)) return false; if (s.stage === 'twist' && to !== 'UFR') return false; return true && near(end, to) && (near(first, b[0]) || 'DLB'.includes(a[0])) && (outlines.some(m => m.at === b[0]) || s.stage === 'up' && !outlines.length || s.stage === 'cross' && a[0] === 'U'); },
           rise: () => goes('DFR', 'UFR') && was.see('DFR', a) === top && now.see('UFR', 'U') === top && near(drawn([['rise', a]])[0].pts[0], 'DFR') && near(drawn([['rise', a]])[0].pts.at(-1), 'UFR'), tip: () => goes('DFR', 'DFR') && was.see('DFR', 'D') === top && now.see('DFR', 'R') === top, down: () => goes(a, b[0]) && outlines.some(m => m.at === a) && a[0] === 'U' && b[0][0] === 'D',
-          roll: () => was.see(a, b[0]) === top && now.see(a, 'U') === top, drop: () => was.see(a, 'U') === top && now.see(a, 'U') !== top }[kind]();
+          roll: () => was.see(a, b[0]) === top && now.see(a, 'U') === top, go: () => a !== b[1] && goes(a, b[1]) && was.see(a, b[0]) === top && now.see(b[1], b[2]) === top && !!drawn([['go', a, ...b]])[0].over === ((b[0] === 'U') !== (b[2] === 'U')) && outlines.some(m => m.at === a && m.colour === 'orange') }[kind]();
         if (!true_) wrong(`${way}: the arrow ${kind} ${a} ${b} is not what ${layer ? next.move : s.sequence.join(' ')} does`);
       }
-      if (s.rule && s.rule.case === 'cross-up' && !layer && act.arrows.length !== 2) wrong('the yellow cross: not two arrows');
+      if (s.rule && s.rule.case === 'cross-up' && !layer && (act.arrows.length !== 3 || ['UF', 'UR', 'UB', 'UL'].filter(at => was.piece(at) !== now.piece(at)).some(at => !act.arrows.some(x => x[1] === at)))) wrong('the yellow cross: not an arrow for each of the three edges that move');
+      if (way === 'beginner' && s.rule && s.rule.case === 'cross-up' && !layer && s.sequence.join(' ') !== "F U R U' R' F'") wrong('the yellow cross in Beginner: another row than F U R U\' R\' F\' (#278)');
+      if (s.rule && s.rule.case === 'cross-up' && !layer && drawn(act.arrows).filter(a => a.over).length !== 2) wrong('the yellow cross: not two edges that turn over');
       const key = layer ? `${way} ${act.arrows[0][2] ? s.stage : 'the whole cube'} layer` : `${way} ${s.rule.case} ${act.arrows.map(a => a.join('-')).join(' ')}`; arrowed[key] = (arrowed[key] || 0) + 1;
     }
   });
