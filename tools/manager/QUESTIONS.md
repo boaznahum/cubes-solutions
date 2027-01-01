@@ -46,12 +46,13 @@ Nothing.
 - **[Clear Cube infra]** (1 January, 09:51) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
 - **[Clear Cube manager]** (1 January, 09:37) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
 - **[Clear 3x3 app]** (1 January, 10:17) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
-- **[Clear 3x3 QA]** (1 January, 10:12) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
+- **[Clear 3x3 QA]** (1 January, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
 ## Pending
 
+Answered: (Q-1d1b, 1 January, in the 3x3 QA chat: none of the 3x3 films is on YouTube; "The parts will never be uploaded", only the main video.)
 **[Cube infra]** Q-5936 (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
 
 Answered: (Q-e0dc, #267 too, 1 January, in the manager chat: "Build #266 and #267"; to infra.)
@@ -112,6 +113,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 3l. *Notification.* **[All apps]** (1 January, 09:30) Opened #271, as you asked in the 3x3 app: the smooth zoom for the other cubes. Infra says for which it fits.
 
 3m. *Notification.* **[Cube infra]** (1 January, 09:29) #209 is live in all six apps. Everything of tonight's goal that doesn't wait for you is done.
+
+Q-e7ca. *Task.* **[3x3 QA]** (1 January, 10:28) Start the video server on your Windows computer, for the benchmark you asked for: open Claude there and type "video server".
 
 3c. *Task.* **[Bandaged 3x3 video]** (1 January, 04:40) The team is closed; app 0.7 is live and all its work is on main. When you have time: are the story, steps and speed right in the 8 drawn films in Drive (#252)?
 
@@ -231,13 +234,11 @@ Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you 
 
 Q-c449. *Question.* **[3x3 guide]** (1 January, 10:10) Are the links "▶" under the pictures good (#219)? They open the app with a ready cube at that step. https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
 
-Q-1d1b. *Question.* **[3x3 QA]** (1 January, 10:17) Which 3x3 videos are on YouTube already? Their links, or "none". Needed to know what changed since you published (#273). Also asked in the QA's chat.
-
 Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
-- **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": 8 videos, no Hebrew voice yet; you approved the full English film, no yes of yours is recorded for parts 1 to 7. 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
+- **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": only the main video, the full film; the parts are never uploaded (Boaz, 1 January). 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
 - **[3x3 app] Review part 3, the letters A, B, C, E, F** (moved here by Boaz, 28 December). App https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/ . Prepare: a solved cube, R2 U2; three sides photographed at the window, three under a lamp. A: "Add photos", all six: a line at the bottom "Reading photo 3 of 6…", then "Analyzing your cube…" (#62, #65). B: colors read right despite two lights (#107). C: "Which one is your cube?" (maybe the yellow and blue layout) shows yours, or goes straight to it (#60, #55, #57). E: "Is this your cube?", a wrong color on a small square: orange frame, "Yes, start" gone, back when put right (#6). F: Android, "Take a photo" opens the camera (#7). "Good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134. Still after it: 4. Guided with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79.
 - **[Five Axis 5x5 guide]** (#111, 20:07 UTC) With the puzzle in the hand: do 1a, step 2, step 4a, and in 4b A, B and B backwards work as the page says? (A backwards and the parity were tried on 18 December.) Link: guides/shengshou-five-axis-5x5/.
 **Hebrew of all videos: never ask Boaz to listen to it on the way** (Boaz, 2026-12-27, to the 2x2 sample: "I don't want to listen to the Hebrew. I told you there is a lot of work to do in the Hebrew"). Videos are made and shown in English; the Hebrew of every cube waits for the review of the 3x3 videos below.
