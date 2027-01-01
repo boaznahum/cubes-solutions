@@ -45,7 +45,7 @@ Nothing.
 
 - **[Clear Cube infra]** (1 January, 09:51) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
 - **[Clear Cube manager]** (1 January, 09:37) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
-- **[Clear 3x3 app]** (1 January, 09:56) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
+- **[Clear 3x3 app]** (1 January, 10:17) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear 3x3 QA]** (1 January, 10:12) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
@@ -230,6 +230,8 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
 Q-c449. *Question.* **[3x3 guide]** (1 January, 10:10) Are the links "▶" under the pictures good (#219)? They open the app with a ready cube at that step. https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+
+Q-1d1b. *Question.* **[3x3 QA]** (1 January, 10:17) Which 3x3 videos are on YouTube already? Their links, or "none". Needed to know what changed since you published (#273). Also asked in the QA's chat.
 
 Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 
