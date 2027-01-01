@@ -1,6 +1,6 @@
-Saved 2027-01-01 10:05 UTC, commit ed40dae91
+Saved 2027-01-01 10:12 UTC, commit 8ddc400d1
 
-**State, 2027-01-01, 12:10 Israel time.** Live: 1.46. **In work: #274, the click sound** (Boaz: "Start the sound issue", and he wants a demo; the 3x3 is the first cube). Done: the lines in src/draw.js play() on my branch, not testable before infra's apps/shared/click.js (branch claude/role-infra-click, infra rings me). Left: merge it; in app.js drawing.sound, the option in settings(), unlock() beside voice.unlock(); tests of IMPLEMENTATION.md; pictures of Settings; version 1.47, notes; demo of the real app to Boaz; then the QA. When it is on main: write in #274 that the shared part is ready for the other apps. Boaz has the clip of the nine sounds.
+**State, 2027-01-01, 12:20 Israel time.** Live: 1.46. **In work: #274, the click sound: 1.47 = 8ddc400d1 on my branch,** infra's b353bbedb inside, sent to the QA. Full qa.py runs in the background. Boaz has the film of the real app (tools/beginner-3x3/app_film.cjs), no answer yet. After the QA's yes: push to main, live page, live-check, and in #274 change 'In work now, not ready yet' to 'on main'. Not tried: a real phone. Also his word, passed to the manager: open the designer.
 
 ## Waits for Boaz
 His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
