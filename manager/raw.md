@@ -8,3 +8,6 @@ last: 1798794684
 
 ## new 2027-01-01 09:12 UTC, from polaris-qa
     Polaris QA: app and guide reported (new, Opus medium, nothing in work). Missing on the short page (Guide, guide:129): role.sh take put them on an old role branch without context_look.py; "git merge origin/main" refused "unrelated histories" (shallow clone). What helped: git fetch --shallow-since=2026-12-26 origin main claude/role-polaris-guide, then merge.
+
+## new 2027-01-01 09:12 UTC, from polaris-qa
+    Polaris QA: Video reported too (video:76): same short-start problem as the Guide (old role branch, 161 commits behind main). hw says all five Polaris films are in Drive Temp since 04:45 Israel (hw:144), not checked yet; film.py join has a bug (hw:143). Nothing started: waits for Boaz.
