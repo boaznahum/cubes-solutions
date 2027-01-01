@@ -1,6 +1,8 @@
-Saved 2027-01-01 09:33 UTC, commit e5ece1e82
+Saved 2027-01-01 09:39 UTC, commit 9b8498c70
 
-Saved 1 January 2027, for Boaz's /clear (manager:36: he goes to every session, one by one).
+AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add polaris-app < FILE. Then take this line out of the memory (role.sh save).
+
+Saved 1 January 2027, for Boaz's /clear (manager:40: pull, clear, then report the context size).
 
 **Polaris app 2.0 is LIVE** (photos). Nothing in work, nothing that is not on main. The start test (qa:283) is done: numbers to the Designer (white-white-324:app-polaris:3), report to the QA (app:127). No new work until Boaz gives some, through the QA.
 
