@@ -1,4 +1,4 @@
-Saved 2027-01-01 12:05 UTC, commit 2200d0a7e
+Saved 2027-01-01 12:07 UTC, commit b1f1fc6d0
 
 Saved 2027-01-01 11:31 UTC, commit 7a4d407eb
 
@@ -25,3 +25,4 @@ Boaz: "Make sure the rounder is the default": soft1, said to infra, in #274 and 
 He: "There is a bug in doc and app. Last layer the cross ... The same move is used twice on the L and on the -" and "The bug is the presentation not in the result. You with purple what the move does [is] true only if you look in the yellow but actually it works on more pieces." Nothing is built, no issue yet (the manager opens it after the talk).
 Checked: F R U R' U' F' always does the same: front edge -> right, turned over; right -> back, not turned; back -> front, turned over; left stays; the corners move too. The app's rolls() in src/guide.js draws only where yellow appears or goes: on the L "right up, back down", on the line "front up, back up". So two pictures for one move, and neither shows the real way. Proposed to him: one true picture, three arrows, the same on dot, L and line.
 He: "Make, there is trade off maybe ... for the beginner it hide the final simple result, maybe a side small picture with the expected result". The sample is tools/beginner-3x3/cross_arrows_look.cjs (ring of three arrows + small "After" cube in the free corner); sent to him, Q-5e90, waits for his word. Yes: an issue from the manager, then guide.js rolls(), the small picture, 1.49; the guide page is the guide role.
+The sample now, after his "three pieces are involved" and "And the highlighted pieces?": UF, UR, UB in pink; for each an arrow from the square of its yellow to the square where the yellow ends (kind "go" in the sample); small "After" cube in the free corner. The picture is with him, Q-5e90: build it?
