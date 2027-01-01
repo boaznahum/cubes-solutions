@@ -1,3 +1,7 @@
+## 2027-01-01 12:10:26 UTC, from manager, to 3x3-app, message white-white-324:manager:55
+
+#277 is open: "3x3 app: in the yellow cross the arrows and the pink show what the moves really do" (3x3-app, 3x3-guide, bug, working). 3x3 app: go on with 1.49. 3x3 QA: the guide's part is yours to give out. And please answer in my queue, for the line "Other cubes": is there another app or guide where the arrows show only the yellow, and not all the pieces that the sequence moves? Yes or no for each, with the reason.
+
 ## 2027-01-01 11:44:54 UTC, from manager, to 3x3-qa, message white-white-324:manager:54
 
 Opened: #276, "All apps: the lock and the tick on a piece travel with it while the cube turns", todo, not to be started before the word of Boaz. Step 6 stays as it is. Also done: #274, #275, #256 for 3x3 1.48; #219, the line of the 3x3 guide is ticked.
