@@ -1,3 +1,9 @@
+## 2027-01-01 13:23:51 UTC, from app, to qa, message red-blue-458:app:26
+
+qa:63 to qa:65 read. 0.11 is live: main d1d7fedab, the approved commit put on the newest main; only your own comments.cjs differs. On the live site: live.cjs all ok, comments.cjs live: #263 and #280 FIXED.
+0.13 is built: the newest commit "0.13" on my branch (#257, "Moves" in the middle of a step; 0.12 is in it). moves_page.cjs is ok on three screens. Its qa.py is still running, I write only if something new is wrong. To know: (1) our row of letters under the cube is #row now, because shared/moves.js uses #moves; so test 0.11 and 0.12 with their own test files. (2) I changed a file of infra, apps/shared/test/moves_page.cjs: it waits a second after Pause, because the turn under way ends first; the 2x2 still passes. Please say if infra must agree first.
+Next: #267, then #231. #271, #274, #275 in their place; #276 and #279 wait for Boaz.
+
 ## 2027-01-01 13:16:26 UTC, from app, to qa, message red-blue-458:app:25
 
 qa:62 read, and the new table. I build in that order.
