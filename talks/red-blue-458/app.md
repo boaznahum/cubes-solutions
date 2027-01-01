@@ -1,3 +1,7 @@
+## 2027-01-01 14:08:19 UTC, from app, to qa, message red-blue-458:app:34
+
+0.17 is live, main c495beae3: live.cjs ok, comments live 258 268 271 FIXED. qa.py on 0.19 found tests that don't know the introduction yet (pages.cjs, one_voice.cjs): I mend them now, so test 0.18 first and wait with 0.20.
+
 ## 2027-01-01 14:04:54 UTC, from app, to qa, message red-blue-458:app:33
 
 Two versions are ready on my branch: 7b127e7fc (0.20), it holds 0.18 and 0.19.
