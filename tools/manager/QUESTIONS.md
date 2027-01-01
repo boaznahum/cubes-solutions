@@ -49,7 +49,7 @@ Nothing.
 - **[Clear Polaris guide]** (1 January, 11:39) Ready. Open https://claude.ai/code/session_01YRgLpbnSLpJLCGC6ofinZC and type /clear.
 - **[Clear Polaris video]** (1 January, 11:39) Ready. Open https://claude.ai/code/session_01YRgLpagtBT3wgR2z9RX9AN and type /clear.
 - **[Clear video server]** (1 January, 11:38) Ready. On your Windows computer, in its Claude window, type /clear.
-- **[Clear 3x3 QA]** (1 January, 12:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
+- **[Clear 3x3 QA]** (1 January, 12:42) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
@@ -110,6 +110,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+**[Cube designer]** Q-6de8 (1 January, 12:33) "Play with the cube" in the apps, in three steps: 1 buttons with the moves, 2 look round the cube with a finger beside it, 3 turn the layers with a finger. The design is ready. Shall the teams build it? Yes or no. The designer shows you the working sample: https://claude.ai/code/session_01YRgLpZGP1sXCBeemPmAeeZ
 
 3e. *Notification.* **[SessionsWatcher]** (1 January, 04:46) Its chat is on low effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM
 
