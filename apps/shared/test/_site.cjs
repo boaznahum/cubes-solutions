@@ -3,5 +3,5 @@
 module.exports = app => {
   const own = require(`../../${app}/test/site.cjs`); if (app !== 'bandaged-3x3-tiles') return own;
   const ready = async (p, n) => { await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(n).click(); await p.waitForSelector('#guide:not([hidden])'); };
-  return { ...own, ready, open: async (...a) => { const s = await own.open(...a); return { ...s, page: (hash = '', { viewport: { width, height } = {}, ...look } = {}, before = null) => s.page(width, height, { hash, before, ...look }) }; } };
+  return { ...own, ready, open: async (...a) => { const s = await own.open(...a); return { ...s, page: (hash = '', { viewport: { width, height } = {}, ...look } = {}, before = null) => s.page(width, height, { hash, before, voice: true, ...look }) }; } };
 };
