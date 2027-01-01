@@ -75,7 +75,7 @@ def story(bw):
       <h3>Step 2.1.1: is it bottom front right?</h3>
       <p>No: go to step 2.1.2. Yes: do {code(L["straight"])} Now it is <b>home</b>: jump to step 2.2.</p>
       <h3>Step 2.1.2: bring it to the home gate</h3>
-      <p>It is in the loop. Do the loop, {loop} until the corner is <b>top front left</b>.</p>
+      <p>It is in the loop. Do the loop, {loop} until the corner is <b>top front left</b> (4 times at most).</p>
       <h3>Step 2.1.3: bring it home</h3>
       <p>Do {code(L["back"])}</p>
     </div>
@@ -87,7 +87,7 @@ def story(bw):
       <h2>Step 2.2: the {b} corner</h2>
       <p>{start(b, "Jump to step 2.3.")} If not, it must be in the loop. Its <strong>home gate</strong>: bottom front left.</p>
       <h3>Step 2.2.1: bring it to the home gate</h3>
-      <p>Do the loop, {loop} until the corner is <b>bottom front left</b>.</p>
+      <p>Do the loop, {loop} until the corner is <b>bottom front left</b> (4 times at most).</p>
       <h3>Step 2.2.2: bring it home</h3>
       <p>Do {code(L["front"])}</p>
     </div>
@@ -98,7 +98,7 @@ def story(bw):
     <div>
       <h2>Step 2.3: the {c} corner</h2>
       <p>{start(c, "Jump to step 2.4.")} If not, it must be in the loop. Its home is in the loop too, so it needs no gate.</p>
-      <p>Do the loop, {loop} until the corner is <b>home</b>. The picture: the last loop.</p>
+      <p>Do the loop, {loop} until the corner is <b>home</b> (4 times at most). The picture: the last loop.</p>
       <p>From now on, don't use the loop any more: it would move this corner.</p>
     </div>
     {last(3, "Step 2.3: the last loop, from top front left to its home")}
@@ -109,7 +109,7 @@ def story(bw):
       <h2>Step 2.4: the {d} corner</h2>
       <p>{start(d, "Jump to step 3.")} If not, it must be on top. Its <strong>home gate</strong>: top back left.</p>
       <h3>Step 2.4.1: bring it to the home gate</h3>
-      <p>The top loop moves only the three long corners on top. Do the top loop, {top} until the corner is <b>top back left</b>.</p>
+      <p>The top loop moves only the three long corners on top. Do the top loop, {top} until the corner is <b>top back left</b> (2 times at most).</p>
     </div>
     {pic("top", "The top loop: from top front left to top back right, to top back left, and back")}
     <div>
@@ -122,7 +122,7 @@ def story(bw):
   <section class="cheat-card two">
     <h2>Step 3: the top layer</h2>
     <p>Look for the {M.WGO} corner. {start(M.WGO, "The cube is solved.")} If not, it must be on top.</p>
-    <p>Do the top loop, {top} until the corner is <b>home</b>. Then the cube is solved.</p>
+    <p>Do the top loop, {top} until the corner is <b>home</b> (2 times at most). Then the cube is solved.</p>
   </section>
 """
 
