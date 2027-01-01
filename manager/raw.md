@@ -126,3 +126,7 @@ last: 1798749229
 
 ## new 2027-01-01 00:22 UTC, from bandaged-3x3-tiles-video
     CLEARED: bandaged-3x3-tiles-video. Take its line out of "Clear requests" in QUESTIONS.md.
+
+## new 2027-01-01 00:24 UTC, from bandaged-3x3-tiles-guide
+    CLEAR REQUEST: bandaged-3x3-tiles-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Bandaged 3x3 guide]** (01 January, 02:24) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
