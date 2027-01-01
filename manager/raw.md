@@ -17,3 +17,6 @@ last: 1798813485
 
 ## new 2027-01-01 14:38 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3 app, issue status: 0.21 live (771cac7, checked): #275, #274, #230, #281, #276, #282: live, Boaz looks. Left of the goal: #251 (voice), waits for Boaz: are the words final (Q-8714, asked in the QA chat). #279 not in this app today. #284 (Polaris) has no line on the common page.
+
+## new 2027-01-01 15:36 UTC, from polaris-qa
+    Polaris QA: PLAN.md lines 7 and 9 are done (video:86), line 8 waits only for the star clip (Q-2f50). For Boaz's batch: the films need a person to watch and listen, before YouTube; may the old versions of films 0, 1, 4, the "check ..." files and the five empty documents in Drive Temp be trashed? Line 2 and 1 are ready in app 2.5 (5eccf1054f); my full test of 2.4 is still running.
