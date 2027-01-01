@@ -97,7 +97,8 @@ export function engine(solved) {
         begin(stage); const target = homeOf(cube, goal), first = sub === '2.1' ? 2 : 1, name = k => (last ? `${sub}.${k}` : sub), out = sub === '2.1' && whereIs(cube, pair) === homeOf(cube, WBR);      // out: the one place, beside its home, that is not in the loop: one move straight home
         if (stage === 'bottom') begin(stage, { sub, pair, from: whereIs(cube, pair), to: homeOf(cube, pair), goal: target, out });
         if (out) { go(stage, '2.1.1', 'home', 'straight', LAYER.straight, pair, homeOf(cube, pair)); continue; }
-        for (let n = 0; whereIs(cube, pair) !== target; n++) { if (n > 5) throw new Error('it is not in the loop'); go(stage, name(first), 'loop', by, LAYER[by], pair, target); }
+        const loops = parts.length; while (whereIs(cube, pair) !== target) { if (parts.length - loops > 5) throw new Error('it is not in the loop'); go(stage, name(first), 'loop', by, LAYER[by], pair, target); }
+        for (let i = loops; i < parts.length; i++) parts[i].times = parts.length - i;      // how many times to do the loop from here
         if (last) go(stage, name(first + 1), 'home', last, LAYER[last], pair, homeOf(cube, pair));
       }
     }

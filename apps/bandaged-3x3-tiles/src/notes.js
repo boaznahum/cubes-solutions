@@ -1,5 +1,6 @@
 // What the menu (../../shared/menu.js) says about this app. One line for each version, the newest first, [version, English, Hebrew]: what the reader gets, short enough for one line on a 320 px phone. A new version adds its line here (#135).
 export const NOTES = [
+  ['0.23', 'The loop: a number at each place says how many times to do it', 'הלולאה: מספר בכל מקום אומר כמה פעמים לעשות אותה'],
   ['0.22', 'Clearer names: each part of step 1 is named after its piece, the "home gate", the "top loop"; the first corner goes straight home when it can', 'שמות ברורים יותר: כל חלק של שלב 1 נקרא על שם החלק שהוא מביא, "שער הבית", "הלולאה העליונה"; הפינה הראשונה הולכת ישר הביתה כשאפשר'],
   ['0.21', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
   ['0.20', 'The signs move with their corners', 'הסימנים זזים עם הפינות'],

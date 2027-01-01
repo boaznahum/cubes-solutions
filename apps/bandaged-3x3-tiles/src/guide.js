@@ -3,6 +3,7 @@ import { PAIRS, armOf, singleOf } from './engine.js';
 import { CELLS, PLACE as AT, SPIN, carry, kind } from './cube.js';
 import { slot } from './slot.js';
 import { goes } from './arrows.js';
+import { CIRCLE, LOOP } from './lesson.js';
 
 const FACE = { U: ['white', 'הלבנה'], F: ['blue', 'הכחולה'], B: ['green', 'הירוקה'], R: ['orange', 'הכתומה'] }, CENTRE = { U: ['white', 'הלבן'], F: ['blue', 'הכחול'], R: ['orange', 'הכתום'] };
 const TOWARDS = { U: ['up', 'למעלה'], D: ['down', 'למטה'], L: ['left', 'שמאלה'], R: ['right', 'ימינה'], F: ['to the front', 'קדימה'], B: ['to the back', 'אחורה'] };
@@ -40,7 +41,7 @@ const SAY = {
     never: (w, p) => ({ '1.2': 'Blue can\'t be freed without turning white.', '1.3': 'Orange and green don\'t turn.', '1.4': 'The three centres are right, but the single corner is not in its place.' })[p.sub], ready: () => 'The single corner is in its place too: step 1 is finished.', these: () => 'Do these moves.', single: () => 'The single corner is in its place: step 1 is finished.', later: 'The single corner is not in its place yet: step 1.4 brings it.',
     hold: () => ['Every tile lies right. White is on top.', 'Orange on top, white in front, blue on the right.', 'Turn the whole cube, no face. The single corner stays there.'],
     until: (w, p) => (p.goal === p.home ? `It is home, ${w.at(p.goal)}.` : `It is at the home gate, ${w.at(p.goal)}.`),
-    loop: (w, p) => `Do the loop. It brings the corner ${w.at(p.to)}.`, top: (w, p) => `Do the top loop. It brings the corner ${w.at(p.to)}.`, straight: () => 'This sequence brings it straight home.', home: () => 'This sequence brings it home.', on: (w, p) => `This sequence brings it ${w.at(p.to)}. From there the next one brings it home.`,
+    loop: (w, p) => `The number says how many times to do the loop: ${p.times}.`, top: (w, p) => `The number says how many times to do the top loop: ${p.times}.`, straight: () => 'This sequence brings it straight home.', home: () => 'This sequence brings it home.', on: (w, p) => `This sequence brings it ${w.at(p.to)}. From there the next one brings it home.`,
     after: { point: (w, p) => `The ${w.centre(p.side)} centre points ${w.towards(p.to)}.`, free: (w, p) => `${big(w.face(p.side))} turns.`, seek: () => 'The single corner lies right.', ready: () => 'The cube is ready.', hold: top => `${big(top)} is on top.`, at: (w, p) => `The corner is ${w.at(p.to)}.`, home: (w, p) => `The corner is ${w.at(p.to)}. It is home.` },
     done: { shape: () => ['Every tile lies as on the solved cube. Step 1 is finished.', 'From now on only corners change places.'], bottom: () => ['The four corners with red are home. The bottom layer is ready.'], end: () => ['Your cube is solved!'] },
   },
@@ -69,7 +70,7 @@ const SAY = {
     never: (w, p) => ({ '1.2': 'אי אפשר לשחרר את הפאה הכחולה בלי לסובב את הלבנה.', '1.3': 'הפאות הכתומה והירוקה לא מסתובבות.', '1.4': 'שלושת המרכזים נכונים, אבל הפינה הבודדת לא במקומה.' })[p.sub], ready: () => 'גם הפינה הבודדת במקומה: שלב 1 הסתיים.', these: () => 'עשו את המהלכים האלה.', single: () => 'הפינה הבודדת במקומה: שלב 1 הסתיים.', later: 'הפינה הבודדת עדיין לא במקומה: שלב 1.4 מביא אותה.',
     hold: () => ['כל אריח מונח נכון. לבן למעלה.', 'כתום למעלה, לבן מקדימה, כחול מימין.', 'סובבו את כל הקובייה, בלי לסובב אף פאה. הפינה הבודדת נשארת במקומה.'],
     until: (w, p) => (p.goal === p.home ? `היא בבית, ${w.at(p.goal)}.` : `היא בשער הבית, ${w.at(p.goal)}.`),
-    loop: (w, p) => `עשו את הלולאה. היא מביאה את הפינה ${w.at(p.to)}.`, top: (w, p) => `עשו את הלולאה העליונה. היא מביאה את הפינה ${w.at(p.to)}.`, straight: () => 'הרצף הזה מביא אותה ישר הביתה.', home: () => 'הרצף הזה מביא אותה הביתה.', on: (w, p) => `הרצף הזה מביא אותה ${w.at(p.to)}. משם הרצף הבא מביא אותה הביתה.`,
+    loop: (w, p) => `המספר אומר כמה פעמים לעשות את הלולאה: ${p.times}.`, top: (w, p) => `המספר אומר כמה פעמים לעשות את הלולאה העליונה: ${p.times}.`, straight: () => 'הרצף הזה מביא אותה ישר הביתה.', home: () => 'הרצף הזה מביא אותה הביתה.', on: (w, p) => `הרצף הזה מביא אותה ${w.at(p.to)}. משם הרצף הבא מביא אותה הביתה.`,
     after: { point: (w, p) => `המרכז ${w.centre(p.side)} מצביע ${w.towards(p.to)}.`, free: (w, p) => `הפאה ${w.face(p.side)} מסתובבת.`, seek: () => 'הפינה הבודדת מונחת נכון.', ready: () => 'הצורה מוכנה.', hold: top => `${COLOUR[top]} למעלה.`, at: (w, p) => `הפינה נמצאת ${w.at(p.to)}.`, home: (w, p) => `הפינה נמצאת ${w.at(p.to)}. היא בבית.` },
     done: { shape: () => ['כל אריח מונח כמו בקובייה הפתורה. שלב 1 הסתיים.', 'מעכשיו רק פינות מחליפות מקומות.'], bottom: () => ['ארבע הפינות עם אדום בבית. השכבה התחתונה מוכנה.'], end: () => ['הקובייה שלכם פתורה!'] },
   },
@@ -145,6 +146,15 @@ export function carried(signs, move, cube) {
 export function signsAt(part, E, made) {
   const c = part.before.copy(); let l = signs(part, c, E); for (const m of part.moves.slice(0, made)) { c.turn(m); l = carried(l, m, c); }
   if (!made || made < part.moves.length) return l; const end = Object.fromEntries(signs(part, c, E).map(s => [s.pair, s.kind])); return l.map(s => ({ ...s, kind: end[s.pair] ?? s.kind }));
+}
+/** On a page of the loop, before its first turn: at each place of the loop how many times to do it from there, 0 at the home gate, or at home (Boaz, 2027-01-01). [{ids: a tile that is seen, number, colour: the corner's own number is pink, the 0 is cyan}] */
+export function numbers(part, E) {
+  const p = part; if (p.kind !== 'loop') return []; const way = p.name === 'top' ? CIRCLE : LOOP, end = way.indexOf(p.goal), long = p.before.long();
+  return way.map((place, i) => { const ids = E.squaresAt(p.before, place), id = [...'FRU'].map(f => ids.find(x => x[0] === f && kind(x) === 'corner')).find(Boolean), number = (end - i + way.length) % way.length; return { place, ids: long[id] ? [id, long[id]] : [id], number, colour: place === p.from ? 'orange' : number ? null : 'cyan' }; });
+}
+/** What stands on the cube while it waits: the signs; before the first turn of a loop the numbers, and no sign at their places */
+export function standing(part, E, made) {
+  const l = signsAt(part, E, made), all = made ? [] : numbers(part, E), at = new Set(all.map(n => n.place)); return [...l.filter(s => !at.has(E.whereIs(part.before, s.pair)) || made), ...all];
 }
 /** In step 2, how many of its four corners are home for good on this page; null: another step, or its opening words (#281) */
 export function homes(part, cube, E) {

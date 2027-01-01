@@ -8,7 +8,7 @@ import { PAINT, lookIs } from './render.js';
 import { scramble } from './scramble.js';
 import { byColours, turnTo, upTo } from './hand.js';
 import { engine } from './engine.js';
-import { cornerName, dimmed, flight, homes, marks, page, placeName, signsAt, stepName } from './guide.js';
+import { cornerName, dimmed, flight, homes, marks, page, placeName, signsAt, standing, stepName } from './guide.js';
 import { GUIDE, solvedFrom } from './solved.js';
 import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
@@ -247,7 +247,7 @@ function paint() {
 }
 /** The arrow on a page that stands still before its first turn: the way of the piece to its place, or the first turn */
 const ahead = (p, done) => { const l = done ? [] : flight(p, known.E, -1, needed(parts, known.E)[at]); return l.length || done || !p.moves.length ? l : turning(p.moves[0]); };
-const picture = (marked, n) => { const still = !marked; marked ??= marks(parts[at], cubeAt(parts[at], turned), known.E, turned); const cube = cubeAt(parts[at], turned); drawing.signs = signsAt(parts[at], known.E, turned); if (still) drawing.arrows = ahead(parts[at], turned); drawing.show(dimmed(parts[at], cube, known.E, n), marked); };      // n: the sentence, in a lesson
+const picture = (marked, n) => { const still = !marked; marked ??= marks(parts[at], cubeAt(parts[at], turned), known.E, turned); const cube = cubeAt(parts[at], turned); drawing.signs = standing(parts[at], known.E, turned); if (still) drawing.arrows = ahead(parts[at], turned); drawing.show(dimmed(parts[at], cube, known.E, n), marked); };      // n: the sentence, in a lesson
 // The text rolls like the credits of a film: a new sentence comes in at the bottom and pushes the others up. The sentences of this page are dark, those before it pale (#94, #95). The reader can scroll back; then the text waits until they let go.
 let newText = true, inHand = false, letGo = 0;      // newText: the next sentence begins a new text
 /** A sentence with its label: [label or '', words] */
