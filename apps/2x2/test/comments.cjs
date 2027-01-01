@@ -185,8 +185,9 @@ const TESTS = {
   } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('2x2'));
+const LOCAL = ['help.cjs', '_kept.mjs'];      // these two look at this checkout only, and would take 'live' for another argument
 // The older issues of all apps whose test is a shared script of apps/shared/test (PLAN.md, line 13).
-const sh = (says, script, ...more) => ({ says, test: () => new Promise(r => execFile(process.execPath, [require('path').join(__dirname, '../../shared/test', script), '2x2', ...more, ...args.includes('live') ? ['live'] : []], { timeout: 300000 }, (e, out, err) => r([!e, (out + err).trim().split('\n').filter(l => /WRONG|Error/.test(l)).slice(0, 3).join(' | ') || (e ? 'failed' : 'all ok')]))) });
+const sh = (says, script, ...more) => ({ says, test: () => new Promise(r => execFile(process.execPath, [require('path').join(__dirname, '../../shared/test', script), '2x2', ...more, ...args.includes('live') && !LOCAL.includes(script) ? ['live'] : []], { timeout: 300000 }, (e, out, err) => r([!e, (out + err).trim().split('\n').filter(l => /WRONG|Error/.test(l)).slice(0, 3).join(' | ') || (e ? 'failed' : 'all ok')]))) });
 Object.assign(TESTS, {
   223: sh('after switching apps the step goes on where it was', '_reload.cjs'),
   226: sh('a help that says how to use the app', 'help.cjs'),
