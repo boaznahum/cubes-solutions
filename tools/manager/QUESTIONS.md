@@ -105,7 +105,7 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
-3z. *Notification.* **[Bandaged 3x3 app]** (1 January, 15:54) 0.16 is live. New since 0.11: signs on the corners, Settings, "Moves", a lesson beside the cube, "Back" on every page, clearer arrows (#266, #272, #257, #267, #231, #265, #260, #259). https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+3z. *Notification.* **[Bandaged 3x3 app]** (1 January, 16:08) 0.17 is live. New since 0.11: a larger cube, the best view for each step, a smooth zoom (#258, #268, #271), signs on the corners, Settings, "Moves", a lesson beside the cube, "Back" on every page, clearer arrows (#266, #272, #257, #267, #231, #265, #260, #259). https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
 
 3y. *Notification.* **[3x3]** (1 January, 15:26) 1.50 and the guide's new step 4a are live: in Beginner one sequence for the whole yellow cross (#278), with the new arrows (#277). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c04&step=4a.1
 
