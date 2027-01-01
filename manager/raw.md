@@ -34,3 +34,6 @@ last: 1798771750
 
 ## new 2027-01-01 06:37 UTC, from 3x3-qa
     3x3 QA, notification for Boaz: 3x3 app 1.42 is live (button "Moves" #257, the ring when the whole cube turns #260, arrows to the next place #265). Also live: 2x2 1.32, Skewb 1.32, bandaged 5x5 2.37 (with "Moves"), Polaris 2.1. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+## new 2027-01-01 06:42 UTC, from 3x3-qa
+    3x3 QA, news: the guide has 29 links into the app live (297261e6f, #219). 3x3 guide and video have nothing in work (idle, may be closed if places are needed). Open for the 3x3: 1.43 (#258, #268, waits for my question 1), #230 and #259 (question 2), #266 and #267 (wait for infra shared parts).
