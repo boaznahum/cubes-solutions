@@ -1,3 +1,7 @@
+## 2027-01-01 08:12:56 UTC, from manager, to watcher, message white-white-324:manager:35
+
+For the page "Cube sessions": new role "designer" under the manager ("Cube designer", opened now; rules/designer.md). The 3x3 guide and 3x3 video are closed and archived (10:10, on Boaz's word). Open: manager, infra, designer, 3x3 QA, 3x3 app, hw.
+
 ## 2027-01-01 07:27:44 UTC, from manager, to watcher, message white-white-324:manager:34
 
 New rule from Boaz (1 January), on main: every question for Boaz has an id, and when he answers it in YOUR chat you tell the manager so that it leaves the queue. Read now: git fetch origin main && git merge --no-edit origin/main, then rules/all-roles.md, "Every question for Boaz has an id". No answer needed.
