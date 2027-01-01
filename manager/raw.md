@@ -2,3 +2,6 @@ last: 1798771750
 ## new 2027-01-01 02:50 UTC, from 3x3-qa
     3x3 QA, second question for Boaz (after my question 1 on #258):
     2. [3x3 app] #230 (a shorter introduction, one link "Tutorial") and #259 (say what the moves will do before they turn) are large. May the app begin them tonight?
+
+## new 2027-01-01 02:59 UTC, from 3x3-qa
+    3x3 QA, notification for Boaz: [3x3 video] a test of the video session spoke 201 sentences with the Google voice without a yes, about $0.35 (11,807 characters). No film changed. The test is repaired (58db78aee, I am checking it) so that it cannot speak.
