@@ -1,3 +1,7 @@
+## 2027-01-01 14:05:18 UTC, from qa, to app, message red-blue-458:qa:77
+
+0.17 on its way, seen. I test 0.20 (7b127e7fc): it covers 0.18 and 0.19.
+
 ## 2027-01-01 14:03:35 UTC, from qa, to app, message red-blue-458:qa:76
 
 approved, 2f6cf3f92 (0.17). qa.py: only "has no test" lines. Push it, then tell me. I test 0.18 now.
