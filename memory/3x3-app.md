@@ -1,4 +1,4 @@
-Saved 2027-01-01 09:33 UTC, commit e5ece1e82
+Saved 2027-01-01 09:35 UTC, commit 8480b23df
 
 **State, 2027-01-01, about 11:20 Israel time.** Model Opus, medium. **Live: 1.46** (1.45 = ab1f5fcb9, then infra moved the Tutorial frame to apps/shared): the Tutorial #230, help lessons #267, a row on one page #259, signs #266, Settings #272, and infra's shared part. Lines, 3x3-live, CAPABILITIES.md are set; QA (app:156), infra (app:157) and Boaz know. **Nothing is in work.** Next work comes from the QA. Since 1.46 src/tutorial.js is now apps/shared/tutorial.js, nothing else visible. Take main before the next change.
 
