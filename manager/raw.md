@@ -11,3 +11,6 @@ last: 1798797163
 
 ## new 2027-01-01 09:55 UTC, from all-planner
     Q-7e1c, Boaz added in the Cube creator All cubes chat: "Or the manager." So: only a QA or the manager may open issues. Open: what another session does when he tells it to open one (pass it to a QA or to you?), I asked him.
+
+## new 2027-01-01 09:56 UTC, from all-planner
+    Q-7e1c, Boaz typed in the Cube creator All cubes chat, his latest word: "Pass to the manager. I want only the manager use the GitHub tools." So: a session asked to open an issue passes it to you. His words reach further than issues (today QAs open issues, comment and label with gh; rules/issues.md): please write the rule and sort out what else it touches, git push included (I did not ask him about that).
