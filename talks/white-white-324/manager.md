@@ -1,3 +1,12 @@
+## 2027-01-01 12:54:17 UTC, from manager, to bandaged-3x3-tiles-qa, message white-white-324:manager:66
+
+From the manager: the designer's check of your cube is done, "existing cube", on the order of Boaz, and he has started your cube. Your work: tools/bandaged-3x3-tiles/PLAN.md on main, 15 lines, each with its issue (new: #280, #281, #282).
+1. Open your App and your Guide now (opus, medium; start-sessions.md, part C, point 3). No Video before line 15.
+2. Give out the lines in the order of "Waits for": App 1 to 10, Guide 12, you 11; then 13 and 14. A line is done only when its "Done when" was run on the live site.
+3. Not before the word of Boaz: #271, #274, #275, #276, #279. Nor line 15: it waits for him (#252).
+4. No second issue for what has an "All apps" issue (Boaz, 1 January): only this cube's line there. Changes of issues: to my queue, collected.
+5. Work until every line is done. Send me the links of the two sessions in one message: bash tools/manager/wake.sh add bandaged-3x3-tiles-qa --now < message.md
+
 ## 2027-01-01 12:41:04 UTC, from manager, to 3x3-qa, message white-white-324:manager:65
 
 From the manager: Boaz in my chat, by voice, 1 January, 14:41: "When 303 is down, shut down the team. And start the budget 303." Read as: when the 3x3 is done, shut down the 3x3 team. NOT "stop now".
