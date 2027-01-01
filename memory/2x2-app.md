@@ -1,30 +1,25 @@
-Saved 2026-12-29 14:17 UTC, commit e332d917a
+Saved 2027-01-01 23:56 UTC, commit 60385b3c1
 
-# Memory of 2x2-app (2026-12-29, closed because idle, the QA's order)
+# Memory of 2x2-app (2027-01-01)
 
-## Live or on `main`: 2x2 app 1.25
-Mine today: 1.23, "Auto" (#211) and the one speed button, also with the voice (#212). After it, from infra: 1.24, the logo (#214), and 1.25, the shared buttons (#140). I have not tested 1.24 and 1.25.
+## In work: version 2.0, tools/2x2/PLAN.md, App lines 1 to 12 (order of the QA: blue-blue-773:qa:212)
+Night order: finish today, don't stop for questions, decide by the files and write the choice in the plan. No push to main until all lines are built; then the QA gets the commit, tests once, I push once, version 2.0.
+- Built and committed on `claude/role-2x2-app` (65039de16): lines 1-8 and 11.
+- Now: 9 (link Tutorial, introduction before Step 1 with "Skip intro") and 10 (lessons Read the moves, In its place?, Looks broken?), by `apps/shared/tutorial.js`, model `apps/beginner-3x3/src/lesson.js` and `app.js`; the introduction at a new cube as in `apps/bandaged-3x3-tiles/src/app.js` (`introduce()`).
+- Then 12: clips only for new sentences (`build/voice_list.mjs he`, `build/voice_he_clips.py`; the same sentence in the 3x3: copy its clip).
+- Then: version 2.0, notes.js, README (new files and tests), new tests into `test/qa.py` (view, zoom, signs, settings, click, top, tutorial, lesson), merge main, tell the QA.
 
-## In work: nothing. Not on main: nothing.
+## Choices to write in the plan
+Hidden faces cover every outlined square; signs belong to the piece and change only after a whole case; the lock travels during the parity's U2; the 3x3's sentence about the signs reused; `#where` smaller at 345 px and less.
 
-## Waits for Boaz (label `2x2-live`)
-- #211: does a real iPhone's screen stay on in Auto? #212: how does the real voice sound at Slow (0.75) and Fast (1.25)? Only its speed is measured.
-- #213, #214: the 2x2 part is live, done by others.
-
-## Later, only when the QA says so
-- The two parity ready cubes get the names "Parity" and "Parity, then three corners go round" (the QA has said yes to the names): `cubes.json`, `build/bank.mjs`, `src/words.js`, the test of #187.
+## Waits for infra (white-white-324:app-2x2:2)
+Take '2x2' out of `without` in `apps/shared/test/_settings.cjs`; `_settings.cjs` and `_top.cjs` take an app's name.
 
 ## How to test
-- `export NODE_PATH=$(npm root -g)`; `cd apps/2x2`; everything: `python3 test/qa.py` (about 15 minutes, in the background, four tests at a time). **Change no file and merge nothing while it runs:** a page that loads at that moment doesn't start, and #173 then runs into its 60 s limit.
-- Auto and the speed: `ONLY='the end' node test/auto.cjs [- live]`, a copy of the 3x3's with changes: the cube is 229 points at 320 x 568; `waits` looks at the blinking Next; "the voice" jobs have a short break, because the first turns of a 2x2 come late.
-- `test/update.cjs` takes the version of before from GitHub's successful Pages builds (needs `gh`). The Skewb's asks `git log`; the QA told infra.
-- `tools/2x2/qa/cube_size.cjs [live] [W,H]`: how wide the cube is, here and on the site.
-- Live: `node test/live.cjs`, `node test/comments.cjs live 211 212`.
-- Last whole `qa.py`: on 1.23, 44 good; #173 red by the fault above (good alone, twice), and the common page for #208 (Polaris). Not run on 1.24 and 1.25; `test/qa_last.json` is old.
+- `export NODE_PATH=$(npm root -g)`; `cd apps/2x2`; everything: `python3 test/qa.py`. Change no file while page tests run: use a worktree (mine: scratchpad `base`, remove it at the end).
+- `test/browser.cjs` part 3 needs 290 s; `auto.cjs` has not run since the changes.
+- `ONLY=...` goes before `timeout` or through `env`.
 
 ## Learned
-- A deployment that says "cancelled" was replaced by a newer push: look at the next one, the site takes some minutes then.
-- `--first-parent` on `main` finds branch commits too, because we push merges made on our branches.
-- "Is this your cube?": `room()` in `src/app.js` makes the cube smaller until the page fits, never larger again on that page. The canvas needs its `aspect-ratio` in the CSS.
 - `apps/shared/` belongs to infra: use it, don't change it.
-- The talk of the 2x2 is `blue-blue-773` (name `app`), the hardware session's `white-white-324` (name `app-2x2`).
+- A tap on Next cuts the zoom and the outline fade short (`soon()`), or `next_twice` is red.
