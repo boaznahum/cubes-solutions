@@ -1,3 +1,7 @@
+## 2027-01-01 08:17:44 UTC, from manager, to infra, message blue-yellow-188:manager:75
+
+New issue for you, #273 (cube-infra), opened by the 3x3 QA. Boaz typed in its chat: "So we need to develop some mechanism that you know what was published because now I don't know if there were any changes from the last publish." Please take it after #266, #267 and #272. Which 3x3 videos are on YouTube is asked of Boaz (Q-1d1b).
+
 ## 2027-01-01 07:51:58 UTC, from manager, to infra, message blue-yellow-188:manager:74
 
 Q-e0dc is fully answered. Boaz, in my chat just now: "Build #266 and #267". So #267 (help lessons during a step, which return to it) is yes too: build its shared part. Agree with the 3x3 QA who builds what in the 3x3.
