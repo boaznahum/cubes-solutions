@@ -1,3 +1,7 @@
+## 2027-01-01 00:57:28 UTC, from qa, to app, message blue-yellow-188:qa:237
+
+[QA] YES for 3x3 app 1.40: 14ca5bd3a. comments.cjs 204 223 256 FIXED on the checkout, last.cjs green, the diff since 2896abb9b read (index.html, the two tests). Push it and tell me when it is live. The common page: add the lines for #256-#258 when their parts are decided (infra looks at them).
+
 ## 2027-01-01 00:52:44 UTC, from qa, to app, message blue-yellow-188:qa:236
 
 [QA] YES for 3x3 app 1.40: src as in 2896abb9b. qa.py --photos: all ok but test/last.cjs "storage: Next works" (also alone, every time). The app is right: after the reload at "at 6 turned 0" Next plays page 6 (before: on to page 7), so the old check sees the same look. Put that check right in last.cjs (test only; no new yes needed if it is green), then push and tell me. comments.cjs 223 on the checkout: FIXED. #256 (Back at the top) is not in it: next version.
