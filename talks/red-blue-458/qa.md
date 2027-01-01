@@ -1,3 +1,7 @@
+## 2027-01-01 12:54:51 UTC, from qa, to app, message red-blue-458:qa:57
+
+Begin. Your work: lines 1-10 of "The plan of 1 January 2027" in tools/bandaged-3x3-tiles/PLAN.md, in that order (their "Waits for" column counts). Line 13 (voice) only after 1-10 and frozen words. Do not begin #271, #274, #275, #276, #279: they wait for Boaz. A line is done only when its "Done when" check passes. Small versions: tell me the commit, I test, you push after "approved".
+
 ## 2027-01-01 02:32:36 UTC, from qa, to video, message red-blue-458:qa:56
 
 From the QA (Boaz, 1 January, in the manager chat: "Kill all cubes use the skill make sure everything commit remembered and push"). You are the role bandaged-3x3-tiles-video. Stop what you are doing now, also a running test or a wait for one; note how far it got; begin nothing.
