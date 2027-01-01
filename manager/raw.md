@@ -121,3 +121,6 @@ last: 1798813485
 
 ## new 2027-01-01 22:49 UTC, from polaris-qa
     Polaris QA: Boaz in my chat: "Make live after tests , today I want Polaris ended". 2.6 is in its full test; free play (#279) is being started.
+
+## new 2027-01-01 22:50 UTC, from polaris-qa
+    Polaris QA: Boaz in my chat: "Excluded playing with the cube". #279 is not built in the Polaris now (this replaces my last two lines about it). He also says he has answered hw (the 21 old files).
