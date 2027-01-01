@@ -81,15 +81,7 @@ def corner_piece(colours):
     return next(q for q in CORNERS if {f for f, _ in P.OUTLINES[q]} == {NAME[c] for c in colours})
 
 
-def leaves_home(pose):
-    """The leaves that lie at their own corner in their right place."""
-    out = set()
-    for q in LEAVES:
-        c = ("corner", q[1])
-        a = np.linalg.inv(OPEN[c]) @ OPEN[q]
-        if np.allclose(np.linalg.inv(pose[c]) @ pose[q], a, atol=1e-4):
-            out.add(q)
-    return out
+leaves_home = C.leaves_home
 
 
 def travellers():
