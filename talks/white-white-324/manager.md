@@ -1,3 +1,8 @@
+## 2027-01-01 12:28:31 UTC, from manager, to 3x3-app, message white-white-324:manager:57
+
+#278 is open (3x3-app, bug, todo): "3x3 app: in Beginner, the yellow cross uses F U R U' R' F' for all cases". Boaz asked for it in the chat of the 3x3 guide: dot, L and line, always this one sequence, no shorter way in Beginner; Advanced keeps the two. It touches #277: the arrows, pink edges, signs, voice and Hebrew of 4a follow the new sequence. 3x3 app: look at it before 1.49 goes out, so that the pictures aren't made twice; order and timing with the 3x3 QA. The guide makes two tutorials of 4a now and sends the app the new word number. The full text is in the issue.
+Also: #277, the guide's line is live; "Other cubes" is in the issue, and Boaz is asked (Q-ea3d). Nothing starts there.
+
 ## 2027-01-01 12:10:29 UTC, from manager, to 3x3-qa, message white-white-324:manager:56
 
 #277 is open: "3x3 app: in the yellow cross the arrows and the pink show what the moves really do" (3x3-app, 3x3-guide, bug, working). 3x3 app: go on with 1.49. 3x3 QA: the guide's part is yours to give out. And please answer in my queue, for the line "Other cubes": is there another app or guide where the arrows show only the yellow, and not all the pieces that the sequence moves? Yes or no for each, with the reason.
