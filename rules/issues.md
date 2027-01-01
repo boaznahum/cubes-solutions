@@ -3,7 +3,7 @@
 [The issues](https://github.com/boaznahum/cubes-solutions/issues), for every cube, guide, app and video. No list anywhere else.
 
 - **Only the manager writes to the issues** (Boaz, 2027-01-01: "Pass to the manager. I want only the manager use the GitHub tools"): opening, text, comments, labels, closing on his word. This stands above every line below that says "the session opens", "the QA labels" and so on.
-  - **Boaz tells another session to open an issue, or an issue of yours has a new status:** put it ready to use in the manager's queue, `bash tools/manager/wake.sh add YOUR-ROLE < message.md`: the number (or "new" and the title), his words, the comment, which line and which labels change. He typed it himself: `--boaz`. Collect the rest of a job in one message. No answer comes; go on with your work.
+  - **Boaz tells another session to open an issue, or an issue of yours has a new status:** put it ready to use in the manager's queue, `bash tools/manager/wake.sh add YOUR-ROLE < message.md`: the number (or "new" and the title), his words, the comment, which line and which labels change. He said "send to the manager": `--boaz`. Collect the rest of a job in one message. No answer comes; go on with your work.
   - **The manager** writes them all at its next round, and sends the number of a new issue back.
   - **Reading stays free for all** ("sync issues"), and so do `git push` and the checks after it.
 - **Topic:** the title starts with it, "3x3 app: ...", "3x3 guide: ...", and the issue has a label with the same name, with a hyphen: `3x3-app`. **Labels have no spaces and no colon** (Boaz, 2026-12-26: the GitHub app can't search for a name in quotes). If Boaz leaves one out, add it. A new topic gets a new label.

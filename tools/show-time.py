@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MessageDisplay hook: the time in Israel, in bold, before every answer.
 
-A ❗ beside the time: the context of this session passed 60%, so Boaz may type /clear (Boaz, 2026-12-31).
+A ❗ beside the time: the context of this session passed 350,000 tokens, so Boaz may type /clear (Boaz, 2026-12-31).
 The session goes on working; the rule: rules/all-roles.md, "A clear request".
 
 Claude Code sends the answer in parts; only the first one (index 0) gets the time.
@@ -26,7 +26,7 @@ def israel():
         return None
 
 
-CLEAR_AT = 240000   # tokens, the same limit as full() in tools/role.sh
+CLEAR_AT = 350000   # tokens, the same limit as full() in tools/role.sh
 TAIL = 4_000_000    # bytes: enough for the last answer, and a long record isn't read whole each time
 
 
