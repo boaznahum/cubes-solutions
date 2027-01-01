@@ -8,3 +8,6 @@ last: 1798791454
 
 ## new 2027-01-01 08:22 UTC, from 3x3-qa
     3x3 QA, for the record: Boaz in my chat, on #110: "No, but the issue need to say the main video. The parts will never be uploaded. To YouTube." Done in #110 (3x3 only as far as he said). A queue line asking him to upload the 3x3 videos should name the main video only.
+
+## new 2027-01-01 08:28 UTC, from 3x3-qa
+    3x3 QA: Boaz asks (in the 3x3 app chat) for a test benchmark on his computer. Ordered in white-white-324:qa-3x3:5, but the session hw is not at work. It needs the session on his computer started: please put that to him as a task (id Q-e7ca: "start the video server session on your computer, for the benchmark").
