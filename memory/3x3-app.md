@@ -1,6 +1,6 @@
-Saved 2027-01-01 11:30 UTC, commit 7a4d407eb
+Saved 2027-01-01 11:31 UTC, commit 7a4d407eb
 
-**State, 2027-01-01, 13:40 Israel time.** **Live: 1.48** (9191a0a79): the click (#274, 1.47), icons at the top and the gear (#275), Back stays in the list of ready cubes (#256). Nothing is in work; no open 3x3 issue is left to build. On my branch only tests (7a4d407eb), up with the next push after the QA's yes. 'Play with the cube' (Q-6de8): Boaz: "After" the app is finished. Manager has the texts for #274, #275, #256. Waits for Boaz: his look at the live issues; the click on a real iPhone, also on silent.
+**State, 2027-01-01, 13:40 Israel time.** **Live: 1.48** (9191a0a79): the click (#274, 1.47), icons at the top and the gear (#275), Back stays in the list of ready cubes (#256). Nothing is in work; no open 3x3 issue is left to build. The mended tests (7a4d407eb) are on main too. 'Play with the cube' (Q-6de8): Boaz: "After" the app is finished. Manager has the texts for #274, #275, #256. Waits for Boaz: his look at the live issues; the click on a real iPhone, also on silent.
 
 ## Waits for Boaz
 His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
