@@ -87,14 +87,17 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=
     if go and still:
         C.arrows(d, [C.way(b, state, go[1], faces, far, ox, oy, s) for b in sorted(go[0])], s)
     small = font(max(16 if faces else 13, round(s / SS * 0.29)))
-    d.text((ox - 2.15 * s, oy + 2.45 * s), "front", font=small, fill=MUTED, anchor="mm")
-    for name in faces if far == C.FAR else ():
+    little = bool(faces) and s / SS < 40   # the goal beside the cube: no room for the names of its faces
+    if not little:
+        d.text((ox - 2.15 * s, oy + 2.45 * s), "front", font=small, fill=MUTED, anchor="mm")
+    for name in faces if far == C.FAR and not little else ():
         x, y = C.on_screen([(1.5 + far) * k for k in C.HIDDEN[name]], ox, oy, s)
         dx, dy = {"left": (0.95, 2.1), "back": (-0.95, 2.1), "bottom": (-1.95, 1.5)}[name]
         d.text((x + dx * s, y + dy * s), name, font=small, fill=MUTED, anchor="mm")
     if label:
-        left, right = C.reach(faces, s)[:2]
-        d.text((ox + (right - left) / 2, oy - 3.4 * s), label, font=font(24), fill=C.INK, anchor="mm")
+        left, right, up, _ = C.reach(faces, s)
+        high = oy - up + 2 * SS if little else oy - 3.4 * s
+        d.text((ox + (right - left) / 2, high), label, font=font(24), fill=C.INK, anchor="mm")
 
 
 def frame(sc, move=None, part=0.0):
@@ -469,7 +472,7 @@ def play(script, emit=None, voiced=True, lengths=None):
             stop(why)
     during = False
     secs = finish()
-    print(f"moves ok, {secs:.1f} s; the cube at the end: {'solved' if sc['state'] == C.START else 'not solved'}", flush=True)
+    print(f"moves ok, {secs:.1f} s; the cube at the end: {'solved' if sc['state'] in (C.START, C.run('c')) else 'not solved'}", flush=True)
     return secs, said, log
 
 

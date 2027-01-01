@@ -125,7 +125,7 @@ def scripts(out):
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
             return path
-        solve = write("solve.txt", f"start U R'\n1.1 R\n1.2 U'\nhold c\n2.1 {LOOP}\n2.2 U F2 R F' U' R' F'\n")
+        solve = write("solve.txt", f"start R U'\n1.1 U\n1.2 R'\nhold c\n2.1 {LOOP}\n2.2 U F2 R F' U' R' F'\n")
         good, frames = write("made-up.txt", GOOD.replace("SOLVE", solve)), []
         secs = K.play(good, lambda pic, n: frames.append((pic, n)), voiced="guess")[0]
         if abs(sum(n for _, n in frames) / K.FPS - secs) > 0.1:

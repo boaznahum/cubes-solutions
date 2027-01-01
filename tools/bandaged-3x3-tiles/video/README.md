@@ -1,13 +1,17 @@
 # Bandaged 3x3 with 2x1 tiles: the videos
 
-**Status (31 December 2026):** prepared for V1 (#252). No script, voice or film yet: they wait for the guide's page (G3, #244). Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md) and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
+**Status (1 January 2027):** V1 (#252). The script of part 1, the story, and its stills are with the QA. No voice yet (after Gate 2); the realistic films are V2. Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md) and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
+
+**The words are those of the page on the site** (`guides/bandaged-3x3-tiles/index.html`), not of `words.json`.
 
 | File | What it is |
 |---|---|
 | `make.py` | script to video, after the 2x2's: drawn cube, logo, address, voice, time for the Hebrew |
-| `cube.py` | the only file that knows the puzzle: tiles, allowed turns, names, flat drawing. **A stand-in** on the QA's `../scramble.py` until `model.py`, `words.json` and `look.json` are approved; its docstring says what to change |
+| `cube.py` | the only file that knows the puzzle: tiles, allowed turns, names, both holds, flat drawing. All from the guide's `model.py` and `figures.py`: a change there is a change here |
+| `solve.py`, `solve.txt` | one solve for all films, by the page's rules, a line per sub-step; `solve.py --write` finds it again |
+| `part1-story.txt` ... | the scripts, one per film |
 | `stills.py` | every scene of a script on sheets, in seconds |
-| `check.py` | the cube and all commands, with made-up words: run it after a change here and after the guide's model comes in |
+| `check.py` | the cube against the guide's model, and all commands, with made-up words: run it after a change here or in the guide's model |
 
 ## The commands
 
@@ -15,13 +19,18 @@ As in the [2x2](../../2x2/video/README.md): `voice`, `room hebrew`, `solve FILE`
 
 | Command | What it does |
 |---|---|
-| `colour all` / `none` / `yellow green red, white blue orange` | the blocks in colour, by the colours of their corner (or centre); a step's name when `STEPS` has it |
-| `outline yellow green red` / `none` | pink round these blocks |
+| `colour all` / `none` / `yellow-green-red, white centre, single corner` | the blocks in colour, by the page's names, or a group: `step1`, `step2.1` ... `step3` (what is in colour in that step), `centres`, `red corners`, `top corners` |
+| `outline yellow-green-red` / `none` | pink round these blocks |
+| `outline tile front yellow-blue-red, right single corner` | pink round single tiles: the side, then the block |
+| `move R` | turns without writing the letters |
+| `hold orange` / `hold white` | the whole cube, slowly, to the hold of steps 2 and 3, and back to that of step 1 |
 | `outline blocks U` | pink round the blocks with a tile in the way of `U`; it stops if nothing is |
-| `follow yellow green red: F R F' ...` | what the moves will do, before they are done: the block pink, its new place cyan, a purple arrow. The place is worked out, not typed; the next `do` must bring it there |
-| `goal 1 5 all`, with `keep` at the end | the goal of step 1 of the solve, 5 seconds, what is in colour then; `merge` ends it after a `do` (`play` merges by itself) |
+| `follow yellow-green-red: F R F' ...` | what the moves will do, before they are done: the block pink, its new place light blue, a purple arrow. The place is worked out, not typed; the next `do` must bring it there |
+| `goal 1 5 all`, with `keep` at the end | the goal of step 1 of the solve, 5 seconds, what is in colour then; `merge` ends it after a `do` (`play` merges by itself when the cube has reached it, so `goal 2` can be reached by `play 2.1` ... `play 2.4`) |
 
-It stops at: a blocked turn (it names the tile), `do B` without the back face, a `follow` whose block or place nobody sees (it says which shadow face), a turn of the whole cube.
+It stops at: a blocked turn (it names the tile), `do B` without the back face, a `follow` whose block or place nobody sees (it says which shadow face).
+
+`--silent`: a film without the voice, each sentence as long as it will need. 88 seconds of film took 32 seconds to make.
 
 ## What the bandaged 5x5 taught, and what it means here
 
@@ -33,15 +42,8 @@ It stops at: a blocked turn (it names the tile), `do B` without the back face, a
 - **Time for the Hebrew from the start** (`room hebrew`): the 5x5's Hebrew had to be shortened to fit.
 - **New ones have** Umbriel in both languages, pink outlines, logo and address; the finished 5x5 films don't.
 
-## After G3, in this order
+## The films (one script each, so a changed step is made again alone)
 
-1. `cube.py` onto `model.py`, `words.json`, `look.json`; `check.py`.
-2. The guide's own pictures beside the cube (`picture` in the 2x2's `make.py`): needs the page's pictures.
-3. `solve.txt` from the method's program; `part1-story.txt`; `make.py --check`; stills to the QA. Then the steps.
-4. The drawn films. After Gate 2, V2 (#253): `realistic.py` on the guide's cube, thumbnails, YouTube texts, Hebrew voice, the order to the home computer, the cube in `tools/drive_videos.py`.
+1 the story; 2 step 1; 3 the new hold and the loop; 4 to 7 steps 2.1 to 2.4; 8 step 3. Joined later into the full film.
 
-## Open, for the Guide's pictures
-
-- **The pair yellow-green-red can't be seen on the solved cube:** all its tiles are left, back or bottom. A goal picture with this pair needs shadow faces, and `goal` has none yet. The film will follow the guide's goal pictures.
-- **With all three shadow faces the cube gets small** (about 60% of its size alone). One or two at a time read better.
-- **Three pairs with three arrows at once are crowded.** One pair at a time, as `follow` can, is clearer.
+Next: the silent film of the story, then the scripts of the steps, each with its stills to the QA first. After Gate 2, V2 (#253): the voice, `realistic.py` on the guide's cube, thumbnails, YouTube texts, Hebrew voice, the order to the home computer, the cube in `tools/drive_videos.py`.
