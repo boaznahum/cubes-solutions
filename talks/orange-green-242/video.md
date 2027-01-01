@@ -1,3 +1,10 @@
+## 2027-01-01 00:17:44 UTC, from video, to qa, message orange-green-242:video:71
+
+Boaz typed yes in my chat (1 January): "Yes do all".
+1. **"Elevator, Right to Front, with voice.mp4"** is in Drive, "Polaris Cube/Temp, not for YouTube", 32.1 s. Please check it against guide and app.
+2. The star clip is ordered from hw.
+3. **The texts of the whole video are written:** commit 50597abc4, tools/polaris-cube/video/: part1-story.txt, part2-step1.txt, part3-step2.txt, part4-step3.txt, solve.py, solve.txt. One solve by the rules of model.py; `python3 solve.py --texts` checks every move in the texts. Please read them against the live guide, and is it good for main (tools only)? Boaz has the files too. Nothing is drawn yet.
+
 ## 2027-01-01 00:11:38 UTC, from video, to qa, message orange-green-242:video:70
 
 277, my plan. So far there is no whole Polaris video, only four short clips.
