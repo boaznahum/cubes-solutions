@@ -2,6 +2,7 @@
 //   NODE_PATH=$(npm root -g) node apps/shared/test/link.cjs APP [live] [OUTDIR for pictures]
 const [app, ...rest] = process.argv.slice(2), { devices } = require('playwright'), path = require('path'), { open, ready, next } = require(`../../${app}/test/site.cjs`), out = rest.find(a => a !== 'live'), bad = [];
 const APPS = {      // two links: what the top line and the heading say; the second one in the other way
+  'beginner-3x3': { one: ['ready=c06&step=2.1', 'Step 2 of 6', 'White-red-green corner'], two: ['ready=c05&step=5&way=advanced', 'Step 5 of 6', 'Corners to their places'], end: 'ready=c06&step=1.9' },
   '2x2': { one: ['ready=c08&step=1.3', 'Step 1 of 3', 'White-blue-orange corner'], two: ['ready=c04&step=2&way=advanced', 'Step 2 of 3', 'Corners to their places'], end: 'ready=c08&step=1.9' },
   skewb: { one: ['ready=c05&step=1.3', 'Step 1 of 4', 'The next corner'], two: ['ready=c04&step=2&way=advanced', 'Step 2 of 4', 'Yellow corners'], end: 'ready=c05&step=1.9' },
   'bandaged-5x5-step2': { one: ['ready=c23&step=4.2', 'Step 4', '5 yellow pieces not on top yet'], two: ['ready=c21&step=6a&way=advanced', 'Step 6a', 'The side edges'], end: 'ready=c23&step=4.99' } }, A = APPS[app];
@@ -22,6 +23,13 @@ const EXAMPLE = 'This is an example.', HE = 'זו דוגמה.';
     async () => {      // the reader's own cube
       const p = await site.page('', look); await ready(p, 1); await next(p); const kept = () => p.evaluate(() => Object.values(localStorage).join().match(/"from":"bank"/g)?.length || 0); await to(p, A.one[0]); await shown(p, A.one[1], A.one[2], 'after another cube'); await p.waitForTimeout(300); const n = await kept(); if (n < 2) bad.push(`the cube before the link is not kept: ${n}`);
       await to(p, A.end); await p.waitForTimeout(1500); const s = await see(p); if (/^(Step \d)/.test(s.where) && s.title === A.one[2]) bad.push('no such step: not the first page'); errors(p);
+    },
+    async () => {      // a link in the other way: the next cube begins in the reader's own way again, also after a reload, unless the reader chooses a way there
+      const p = await site.page('', look), way = async () => (await see(p)).way, begin = async n => { await p.evaluate(() => document.getElementById('choose').click()); await p.waitForSelector('#list button'); await p.evaluate(n => document.querySelectorAll('#list button')[n].click(), n); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(600); return way(); };
+      const own = await begin(0), link = async () => { await to(p, A.two[0]); await shown(p, A.two[1], A.two[2], 'a link in the other way'); await p.waitForTimeout(300); return way(); }, its = await link(); if (its === own) bad.push('the link is not in the other way');
+      const next1 = await begin(1); if (next1 !== own) bad.push(`after a link in the other way the next cube begins as ${next1}, the reader had ${own}`);
+      await link(); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(600); if (await way() !== its) bad.push('a reload changes the way of the link'); const next2 = await begin(2); if (next2 !== own) bad.push(`after a link and a reload the next cube begins as ${next2}, the reader had ${own}`);
+      await p.evaluate(w => document.querySelector(`[data-way=${w}]`).click(), its); await p.waitForTimeout(500); const next3 = await begin(3); if (next3 !== its) bad.push(`the reader chose ${its}, and the next cube begins as ${next3}`); errors(p);
     },
     async () => {      // Hebrew, chosen before
       const p = await site.page('', { ...look, viewport: { width: 320, height: 568 } }); await p.click('#lang'); await p.waitForTimeout(300); await to(p, A.one[0]); await p.waitForSelector('#guide:not([hidden])', { timeout: 15000 }); await p.waitForTimeout(600); const s = await see(p); if (!s.said.includes(HE)) bad.push(`Hebrew: "${s.said}"`); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) bad.push('Hebrew, 320 px: wider than the screen'); if (out) await p.screenshot({ path: path.join(out, `link-${app}-he.png`) }); errors(p);

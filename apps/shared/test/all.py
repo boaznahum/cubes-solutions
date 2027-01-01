@@ -37,7 +37,7 @@ def tests_of(app):
     return getattr(qa, "ALONE", {}), {n.replace(", on the site", "").replace(" on the site", ""): here(c) for n, c in {**getattr(qa, "SITE_TESTS", {}), **qa.TESTS}.items() if isinstance(c, str)}
 
 
-NEEDS = {"link.cjs": "link.js", "menu.cjs": "menu.js", "help.cjs": "menu.js", "about.cjs": "menu.js", "own_words.cjs": "none.js", "byhand.cjs": "byhand.js", "drawing.cjs": "drawing.js", "voice.mjs": "voice.js", "cubes.cjs": "cubes.js", "bar.cjs": "bar.js", "reader.mjs": "net.js", "fields.mjs": "net.js", "frame.mjs": "", "logo.cjs": ""}      # the shared file that a shared test is about: an app without it (not changed over yet) can't be tested with it
+NEEDS = {"link.cjs": "link.js", "menu.cjs": "menu.js", "help.cjs": "menu.js", "about.cjs": "menu.js", "own_words.cjs": "none.js", "byhand.cjs": "byhand.js", "drawing.cjs": "drawing.js", "voice.mjs": "voice.js", "cubes.cjs": "cubes.js", "bar.cjs": "bar.js", "moves_page.cjs": "moves.js", "reader.mjs": "net.js", "fields.mjs": "net.js", "frame.mjs": "", "logo.cjs": ""}      # the shared file that a shared test is about: an app without it (not changed over yet) can't be tested with it
 
 
 def uses(app, name):
@@ -59,6 +59,9 @@ def run(a):
 
 
 if __name__ == "__main__":
+    strange = [x for x in sys.argv[1:] if x.startswith("-") and x not in ("--photos", "--only", "--root", "--list")]
+    if strange:      # --help too: only say how it is used, never start everything
+        sys.exit(__doc__)
     start, alone, many, without = time.time(), [], [], []
     ours = os.path.join(ROOT, "apps/shared/test")
     for f in sorted(os.listdir(ours)) if os.path.isdir(ours) else []:

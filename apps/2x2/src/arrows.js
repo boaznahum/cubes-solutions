@@ -2,6 +2,7 @@
 // An arrow is a row of points in space; draw.js puts them on the picture.
 import { PLACE, SPIN, quarters, square } from './cube.js';
 import { row } from '../../shared/arrow.js';
+import { whole } from '../../shared/solid.js';
 const HALF = 1, LIFT = .1, out = id => PLACE[id].map((v, i) => v + SPIN[id][i] * (.5 + LIFT));      // the middle of a square, a little above it
 const N = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], R: [1, 0, 0], B: [0, 0, -1], L: [-1, 0, 0] };
 /** From one square to another on the same face, bowed to the side: bow > 0 to the left of the way. */
@@ -26,11 +27,13 @@ function layer(move, from) {
   const trim = c ? .23 : 0, first = way < 0 ? Math.min(start - trim, Math.PI * .76) : Math.max(start + trim, -Math.PI * .26), last = end - way * trim;      // (behind the edge of the cube nothing is seen)
   return row(f => { const t = first + (last - first) * f; return put(t, (HALF + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8)); });
 }
+/** The whole cube turns (#260): the axis out of the side that is seen, and a ring round it. */
+export const ring = move => whole([0, 1, 2].map(i => (i === 'xyz'.indexOf(move[0]) ? HALF : 0)), Math.sign(quarters(move)));
 /** What an algorithm does -> what is drawn: ['round', a, b, c]: each to the next, on the top; ['swap', a, b]: these two change places (two heads); ['layer', move, from]: the piece at `from` goes round with its layer; ['layer', move]: the whole cube turns; ['roll', at, face]: this side comes up. */
 const KIND = {
   round: (...l) => l.map((a, i) => ({ pts: bow(a, l[(i + 1) % l.length], 'U', -.12, .1) })),
   swap: (a, b) => [{ pts: bow(a, b, 'U', 0, a[1] === b[1] || a[2] === b[2] ? -.14 : .03), both: true }],
-  layer: (move, from) => [{ pts: layer(move, from) }],
+  layer: (move, from) => ('xyz'.includes(move[0]) ? ring(move) : [{ pts: layer(move, from) }]),
   roll: (at, face) => [{ pts: roll(at, face) }],
 };
 export const drawn = list => list.flatMap(([kind, ...a]) => KIND[kind](...a));
