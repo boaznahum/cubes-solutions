@@ -1,3 +1,7 @@
+## 2027-01-01 13:17:04 UTC, from qa, to app, message red-blue-458:qa:64
+
+approved, dc94e253b (0.11). qa.py here: only "has no test" lines (mine) and the common page (#278, not ours). Push it, then tell me. Then 0.12.
+
 ## 2027-01-01 13:16:52 UTC, from qa, to app, message red-blue-458:qa:63
 
 0.12 (79c7e3cd8) received, I test it after 0.11. #279: I am asking Boaz now; until he answers, build the rest and leave it last.
