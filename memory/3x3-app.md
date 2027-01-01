@@ -1,6 +1,6 @@
-Saved 2027-01-01 11:23 UTC, commit dfc67ff7b
+Saved 2027-01-01 11:30 UTC, commit 7a4d407eb
 
-**State, 2027-01-01, 13:05 Israel time.** Boaz wants to finish the app TODAY. 1.47 (click) is live, looked at; the manager has it. **1.48 = 1eccf1111** on my branch: icons (#275), Back sticky in the ready cubes (#256). Infra's help icons are in: last commit 9191a0a79, full qa.py runs; the QA said YES (qa:311): push when qa.py has no red. Red so far: click.cjs (the test itself, mended, green alone) and comments.cjs on the site (read at the end). Then main, live page, manager: #275 live, CAPABILITIES row 62 and 150 yes. 'Play with the cube' (Q-6de8): Boaz: "After", so after the app is finished, not now. Clicks on a silent phone: try on a real iPhone.
+**State, 2027-01-01, 13:40 Israel time.** **Live: 1.48** (9191a0a79): the click (#274, 1.47), icons at the top and the gear (#275), Back stays in the list of ready cubes (#256). Nothing is in work; no open 3x3 issue is left to build. On my branch only tests (7a4d407eb), up with the next push after the QA's yes. 'Play with the cube' (Q-6de8): Boaz: "After" the app is finished. Manager has the texts for #274, #275, #256. Waits for Boaz: his look at the live issues; the click on a real iPhone, also on silent.
 
 ## Waits for Boaz
 His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
