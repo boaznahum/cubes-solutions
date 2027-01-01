@@ -1,6 +1,6 @@
 Saved 2027-01-01 09:38 UTC, commit 9b8498c70
 
-AFTER THE CLEAR, FIRST: run `python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add hw < file`. Then take this line out of the memory (`role.sh save`).
+AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add hw < file`. Then take this line out of the memory (`role.sh save`).
 
 **Read first:** skill `video-server`, `tools/local-machine-remote-control/STATE.md` on main. `NW` = `not-worktrees` beside the work trees. Queue and every finished order: `NW/hw-queue.md`. The long old memory (where all pictures are, logos, speaker timer, what was learned): `NW/hw-memory-2026-12-31.md`; read only the part that you need.
 
