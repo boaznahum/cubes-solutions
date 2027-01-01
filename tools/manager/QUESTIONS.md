@@ -42,10 +42,11 @@ Nothing.
 ## Clear requests
 
 
+- **[Clear Bandaged 3x3 video]** (01 January, 02:40) Ready. Open https://claude.ai/code/session_01YRgLpbE3BE4o2u6yNRAFWT and type /clear.
 - **[Clear Cube manager]** (31 December, 22:27) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
 - **[Clear Cube infra]** (31 December, 22:33) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
 - **[Clear Polaris video]** (01 January, 02:13) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
-- **[Clear Bandaged 3x3 QA]** (31 December, 22:05) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
+- **[Clear Bandaged 3x3 QA]** (01 January, 02:40) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
 - **[Clear Bandaged 3x3 guide]** (01 January, 02:29) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
 - **[Clear Bandaged 3x3 app]** (01 January, 02:17) Ready. Open https://claude.ai/code/session_01YRgLpYYP9zAResXm4pfiox and type /clear.
 - **[Clear 3x3 app]** (01 January, 02:08) Ready. Open https://claude.ai/code/session_01YRgLpcrL1yDjfq5XQB2v8m and type /clear.
@@ -179,12 +180,11 @@ Answered: (#226, 31 December, in the Polaris app's chat: "Button in nice color":
 
 2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no. The same chat also asks about the length of the "sharp moves" clip (up to about 28 minutes of drawing on your computer): answer both there.
 
-2f. *Question.* **[All apps]** (31 December, 00:54) #230, the Polaris first screen now has one link "Tutorial" instead of the list of steps (1.19, not on the site). The same in the other apps? Yes or no.
+Answered: (2f and 2i, 1 January: yes, the Tutorial link and Skip intro in all apps; with six more Polaris features: #230, #257 to #263. Infra looks first, builds nothing yet.)
 
 Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all cubes; to infra.)
 
 
-2i. *Question.* **[All apps]** (31 December, 01:44) "Skip intro" (in the Polaris app): in the other apps too? Yes or no.
 
 2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
 
