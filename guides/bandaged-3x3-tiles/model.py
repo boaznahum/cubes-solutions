@@ -282,7 +282,6 @@ LAYER = {                                               # in the letters of that
     "front": "U F R U F' U2 R'",
     "top": "R U R' F2 L F L' U' F",
     "swap": "U L F2 R' F L' F2 R F' U'",
-    "turned": "R U F R U' R2 F'",                       # the loop, with the cube held as in step 1 (white on top): it also moves the corner that the loop leaves (Boaz, 31 December)
     "straight": "F' U L F U L' U2",                     # "back" backwards: from bottom front right, where the loop doesn't come, straight home (Boaz, 1 January: "A so you need to say jump to 2.2")
 }
 LAYER_ORDER = (YGR, WBR, YBR, WGR)                      # the bottom layer in the order of the page; then WGO, YGO, YBO on top
@@ -293,7 +292,6 @@ CHECKS = [
     ("Layer method: home in front", from_hand(LAYER["front"]), (WGR, WBR, YBR, YGO, YBO)),
     ("Layer method: the top loop", from_hand(LAYER["top"]), (WGO, YBO, YGO)),
     ("Layer method: the last one of the bottom layer", from_hand(LAYER["swap"]), [(WGR, YGO), (WGO, YBO)]),
-    ("Layer method: the loop with white on top", from_hand(LAYER["turned"]), (WBR, YGO, WGO, WGR, YBR)),
     ("Layer method: from bottom front right straight home", from_hand(LAYER["straight"]), (YBO, WBR, YGR, WGO, WGR)),
     ("Step 2: the circle of the white-green pairs", CIRCLES["white-green"], (YGR, WGO, WGR)),
     ("Step 2: the same backwards", CIRCLES["white-green back"], (YGR, WGR, WGO)),
