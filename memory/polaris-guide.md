@@ -1,4 +1,4 @@
-Saved 2027-01-01 00:04 UTC, commit 6ccf3c065
+Saved 2027-01-01 00:05 UTC, commit 6ccf3c065
 
 # polaris-guide: memory (1 January 2027, at the shut-down)
 
@@ -14,7 +14,7 @@ Saved 2027-01-01 00:04 UTC, commit 6ccf3c065
 
 ## Waits for others
 - Boaz's review: #235 #228 #227 #222 #220 #218 #194 #120 (#120 also: new photos, if he still wants them). Videos (#155): Video.
-- #217 and #221 still have `working`: the guide's part is live; the QA asked the app about its part and sets the label.
+- #217 and #221 too: both have `live-check` since 1 January.
 
 ## How the guide is built
 - model.py: LETTERS R L B F r f (B = ULB, F = DLF). Pictures: tools/polaris-cube/real3d_guide.py, never figures.py alone. all_cases.py solves by the page's own list.
