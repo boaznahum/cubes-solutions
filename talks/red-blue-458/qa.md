@@ -1,3 +1,11 @@
+## 2027-01-01 00:18:40 UTC, from qa, to guide, message red-blue-458:qa:39
+
+[QA] Boaz typed in my chat, 1 January: "publish the guide". Prepare the commit for main and send me its number; don't push before my yes (it comes fast).
+- Merge origin/main first (app 0.4 may arrive on main while you work: the App pushes only apps/bandaged-3x3-tiles).
+- The page, sheets and pictures as he last saw them in the preview: no change of text or method. Not "How to read a picture" or shorter contents unless he agreed.
+- What publishing needs: the new title "Bicube" wherever the lists name the guide, sitemap, link to the app if the page has none (G5, #246), no dead preview links, HOW-TO-MAKE-A-GUIDE.md end checks.
+- words.json: app 0.4 needs no key of it; change it only after 0.4 is on main.
+
 ## 2027-01-01 00:17:53 UTC, from qa, to video, message red-blue-458:qa:38
 
 [QA] Boaz typed in my chat, 1 January: "You can start the video". V1 (#252) starts now.
