@@ -1,4 +1,4 @@
-Saved 2027-01-01 23:16 UTC, commit d2b8e8ebd
+Saved 2027-01-01 23:17 UTC, commit 6782a29e9
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 22:00 UTC
 Boaz's goal today: finish the app (table at the top of tools/bandaged-3x3-tiles/PLAN.md). #279 free play: not today, stays open.
@@ -18,3 +18,4 @@ Video a8c67b9f4 (8 silent films, new story) approved 22:15; links sent to Boaz; 
 1.0 a825174f7 approved; after push: checks, live, status to manager.
 1.0 LIVE, status sent. Guide told: #270 now. Waits for Boaz: listen to voice; films; Q-3575.
 Team rests since 23:16 UTC (manager:9): no new work; #270, #279 wait. Boaz still to judge: voice 1.0, films, Q-3575.
+#270 built: guide 07a9bc889 held, untested (team rests); first when we start. Then ask App about words.json keys.
