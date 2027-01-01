@@ -50,6 +50,12 @@ def solve_all(name):
         assert [q for _, _, q in cubes] == seqs and [int(k) for k, _, _ in cubes] == list(range(1, len(seqs) + 1)), part
         for k, f, q in cubes:
             assert f.endswith(f"-{k}.svg") and f.startswith("bw-") == ("bw" in name) and f"The cube before {q}\"" in html.unescape(open(os.path.join(GUIDE, "img", f), encoding="utf-8").read(1500)), (f, q)
+    if "bw" in name:                                        # the pictures of step 2: the same corner, moves and places as the text beside them
+        for k, (p, to, seq, goal, table, then, _) in enumerate(steps, 1):
+            say = html.unescape(open(os.path.join(GUIDE, "img", f"bw-home-{k}.svg"), encoding="utf-8").read(1500))
+            start = goal if then else next(at for at, n in table.items() if n == 1)
+            assert f'before {then or seq}: the {p} corner goes from {start} to {to}"' in say, (k, say[:400])
+            assert re.search(rf'img/bw-home-{k}\.svg[^>]*>\s*<p><strong>{p} to', t), k
     play = lambda s, st: M.run(M.from_hand(s), st)
     turns = {"steps": [], "advanced": []}
     for st0 in everything:
