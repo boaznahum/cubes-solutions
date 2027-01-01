@@ -14,6 +14,8 @@ import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { Speed } from '../../shared/auto.js';
 import { wayBack } from '../../shared/back.js';
+import { list as movesList } from '../../shared/moves.js';
+import { MOVES, small as movePicture } from './moves.js';
 import { Bar } from '../../shared/bar.js';
 import { about, packed, ready } from './bank.js';
 import { asked as linkOf, pageOf } from './link.js';
@@ -306,13 +308,13 @@ async function begin(cube, source, last = null, still = false, id = null) {
   if (still) resume(done); else go(at, done || 0);
 }
 /** The page waits for Next. done: after so many of its turns, and Next makes the others; null: at its end. */
-function resume(done) { halt(done); keep(); line('Press Next to go on.'); }
+function resume(done, open) { halt(done, open); keep(); line('Press Next to go on.'); }
 /** A link (link.js, #219). The reader's own cube stays in "My cubes". No such cube: the list; no such step: its first page. Here again with another link: that one. */
 async function linked(hash = location.hash) {
   const a = linkOf(hash); if (!a) return; if (!$('guide').hidden) halt(); if (!await loaded()) return;
   const c = bank.find(c => c.id === a.ready); if (!c) return $('choose').click();
   addEventListener('click', () => voice.unlock(), { once: true, capture: true });
-  from = 'bank'; parts = [first(ready(c).colours, a.way)]; mine = own.idFor({ parts }); build(); at = Math.max(0, pageOf(steps, a.step)); linkedAt = at; if (at) bar.jumped = at;
+  from = 'bank'; parts = [first(ready(c).colours, a.way)]; mine = own.idFor({ parts }); own.linked(mine, a.way); build(); at = Math.max(0, pageOf(steps, a.step)); linkedAt = at; if (at) bar.jumped = at;
   opener.opened(); say(''); screen('guide'); go(at);
 }
 addEventListener('hashchange', () => linked());
@@ -368,6 +370,7 @@ voice.speed = tempo; voice.held = () => inHand; voice.time = t => timeFor(T(t));
 function quiet() { drawing.rate = bar.rush ? PACE.fast : tempo(); $('rolled').classList.toggle('off', !voice.on); speed.show(pace); Speed.spoken(voice.audio, PACE.spoken[pace]); if (voice.on) { inHand = false; $('rolled').scrollTop = 0; } }
 // The buttons under the drawing, Pause and >> too: ../../shared/bar.js
 const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number: i => number(i), go: i => (waits !== null && i !== bar.jumped && [at, at + 1].includes(i) ? go(at, waits) : go(i)), next, runOn: () => runOn(), hurried: () => { leaving = false; quiet(); }, auto: { box: $('pace'), PACE } }), { auto } = bar;
+movesList({ moves: MOVES, small: movePicture, bar, cube: () => steps[at].cube, keep: () => keep() });      // the button "Moves" (#257)
 // Next while the page still runs: the turns that are still to come are played, without the sentences, then the next page begins (issue 157). Next once more meanwhile: the next page at once, also in the middle of a turn (Boaz, issue 182).
 let leaving = false;
 // Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
@@ -433,10 +436,10 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (!s.wait && !s.end) { await pause(PACE.nextPage / tempo()); if (await bar.left()) { if (on() && !busy) bar.show(true); return; } if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
-/** It stops, and shows the end of the page. done: after so many of its turns, to go on from there. */
-function halt(done = null) {
+/** It stops, and shows the end of the page. done: after so many of its turns, to go on from there. open: also when no turn is left, because something is still to be said. */
+function halt(done = null, open = false) {
   if (!$('guide').hidden && steps.length) keep();                     // the lists too: "My cubes" goes on at the same turn
-  go.run++; auto.end(); busy = moving = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); const s = steps[at], part = done !== null && done < s.turn.length; turned = part ? done : s.turn.length; waits = part ? done : null;
+  go.run++; auto.end(); busy = moving = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); const s = steps[at], part = done !== null && (open || done < s.turn.length); turned = part ? done : s.turn.length; waits = part ? done : null;
   paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The page while nothing moves: its end, or where it waits. */
@@ -469,9 +472,9 @@ function compare(k) {
   $('lostNo').disabled = k === past.length - 1;
   new Drawing($('lostCube')).show(cube);
 }
-let left = null;                                                     // so many turns of the page were made when the reader was lost; null: all
-$('lostBtn').onclick = () => { left = busy || waits !== null ? turned : null; halt(); past = history(steps, at); compare(0); };
-$('lostBack').onclick = () => { screen('guide'); resume(left); };
+let left = null, talked = false;                                     // so many turns of the page were made when the reader was lost; null: all; talked: it was in the middle of it
+$('lostBtn').onclick = () => { left = busy || waits !== null ? turned : null; talked = left !== null; halt(); past = history(steps, at); compare(0); };
+$('lostBack').onclick = () => { screen('guide'); resume(left, talked); };      // the same place, and it waits, also on a page that only talks (#223)
 $('lostNo').onclick = () => compare(back + 1);
 $('lostYes').onclick = () => {
   const { step, done } = past[back];

@@ -173,9 +173,9 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     });
   }
   /** The round arrow for turns that only bring something to where it must be: from the orange piece to where it goes. Of two, the one that ends on the left. */
-  const way1 = (marks, moves) => { const l = marks.filter(m => m.colour === 'orange'), m = l.find(m => after([m], moves)[0].at === 'UL') || l[0]; return m && [['layer', moves[0], m.at]]; };
-  /** A turn that brings something to where it must be. arrow: a round one shows the way. */
-  const set = (name, words, moves, marks, arrow = true) => step({ title: moves.join(' '), name, big: true, sequence: moves, together: true, acts: showing(words, turns(moves), arrow && way1(marks, moves)), before: marks, marks: after(marks, moves), wait: slow });
+  const way1 = (marks, moves) => { const l = marks.filter(m => m.colour === 'orange'), m = l.find(m => after([m], moves)[0].at === 'UL') || l[0]; return m && [['layer', moves[0], m.at, ...(moves.length > 1 ? [moves.length] : [])]]; };
+  /** A turn that brings something to where it must be; a round arrow shows the way. */
+  const set = (name, words, moves, marks) => step({ title: moves.join(' '), name, big: true, sequence: moves, together: true, acts: showing(words, turns(moves), way1(marks, moves)), before: marks, marks: after(marks, moves), wait: slow });
 
   /** Step 1: one turn after the other, each with its reason, never a row of letters. list: [{move, say}]. Slow the first time that a case comes.
    *  A turn of the whole cube can be one of them. Each turn has its arrow: from the edge to where it goes; if the edge doesn't move, from its place, which goes with the top. */
@@ -249,8 +249,8 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     if (hit.do === 'set') return set(what, name === 'cross' ? [SAY.atBottom, SAY.under] : why(!now.last && name !== 'middle' && SAY.atBottom, name === 'middle' ? SAY.above : SAY.under), hit.moves, marks);
     if (name === 'cross') return cross(what, hit, now, marks);
     const white = hit.rule.shows && hit.rule.shows.split(' ')[1];
-    if (rule === 'corner-out') return play(what, hit.rule.parts, [why(hit.at === hit.to ? SAY.topTurned : !(hit.out && now.last === 'hold') && SAY.topWrong, SAY.takeOut)], marks);
-    if (rule === 'corner-in') return play(what, hit.rule.parts, [why(!now.last && SAY.atBottom, SAY.white[white], white === 'D' && SAY.roll)], marks, white === 'D' ? null : SAY.good);
+    if (rule === 'corner-out') return play(what, hit.rule.parts, [why(hit.at === hit.to ? SAY.topTurned : !(hit.out && now.last === 'hold') && SAY.topWrong, SAY.takeOut)], marks, null, [[['down', hit.at, cube.copy().turn(hit.rule.parts.flat().join(' ')).find(cube.piece(hit.at))]]]);
+    if (rule === 'corner-in') return play(what, hit.rule.parts, [why(!now.last && SAY.atBottom, SAY.white[white], white === 'D' && SAY.roll)], marks, white === 'D' ? null : SAY.good, [[white === 'D' ? ['tip'] : ['rise', white]]]);
     if (rule === 'middle-out') return play(what, hit.rule.parts, [why(SAY.lift)], marks, null, [[['pop']]]);
     return play(what, hit.rule.parts, [why(SAY.goes[hit.to])], marks, SAY.good, [[['in', hit.to === 'FR' ? 1 : -1]]]);
   }
@@ -323,7 +323,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     round++;
     if (hit.last) return set('The last turn', why(SAY.sides), hit.moves, [], false);
     const marks = orange([hit.at]);
-    if (hit.do === 'set') return set('The next corner', why(now.last === 'twist' ? SAY.next6 : SAY.find6), hit.moves, marks, false);
+    if (hit.do === 'set') return set('The next corner', why(now.last === 'twist' ? SAY.next6 : SAY.find6), hit.moves, marks);
     play('Turn the corner', hit.rule.parts, [[SAY.times[hit.rule.parts.length]]], marks, null, [[['roll', hit.at, hit.rule.shows.split(' ')[1]]]]);
   }
 }

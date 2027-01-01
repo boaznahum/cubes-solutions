@@ -2,6 +2,7 @@
 //   NODE_PATH=$(npm root -g) node apps/shared/test/link.cjs APP [live] [OUTDIR for pictures]
 const [app, ...rest] = process.argv.slice(2), { devices } = require('playwright'), path = require('path'), { open, ready, next } = require(`../../${app}/test/site.cjs`), out = rest.find(a => a !== 'live'), bad = [];
 const APPS = {      // two links: what the top line and the heading say; the second one in the other way
+  'beginner-3x3': { one: ['ready=c06&step=2.1', 'Step 2 of 6', 'White-red-green corner'], two: ['ready=c05&step=5&way=advanced', 'Step 5 of 6', 'Corners to their places'], end: 'ready=c06&step=1.9' },
   '2x2': { one: ['ready=c08&step=1.3', 'Step 1 of 3', 'White-blue-orange corner'], two: ['ready=c04&step=2&way=advanced', 'Step 2 of 3', 'Corners to their places'], end: 'ready=c08&step=1.9' },
   skewb: { one: ['ready=c05&step=1.3', 'Step 1 of 4', 'The next corner'], two: ['ready=c04&step=2&way=advanced', 'Step 2 of 4', 'Yellow corners'], end: 'ready=c05&step=1.9' },
   'bandaged-5x5-step2': { one: ['ready=c23&step=4.2', 'Step 4', '5 yellow pieces not on top yet'], two: ['ready=c21&step=6a&way=advanced', 'Step 6a', 'The side edges'], end: 'ready=c23&step=4.99' } }, A = APPS[app];
