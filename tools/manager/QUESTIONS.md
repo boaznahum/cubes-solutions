@@ -43,11 +43,11 @@ Nothing.
 
 ## Clear requests
 
-- **[Clear Cube infra]** (1 January, 09:51) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
+- **[Clear Cube infra]** (1 January, 11:19) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
 - **[Clear Cube manager]** (1 January, 09:37) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
 - **[Clear 3x3 app]** (1 January, 11:02) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear 3x3 QA]** (1 January, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
-- **[Clear Cube designer]** (1 January, 11:01) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
+- **[Clear Cube designer]** (1 January, 11:25) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
@@ -112,6 +112,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 3k. *Notification.* **[All guides]** (1 January, 09:20) Links from the guide into the app (#219): live in the 3x3 (29 links, your look) and Polaris. The 2x2, Skewb, bandaged 5x5 and Bandaged 3x3 guides have none yet: their teams are closed. https://boaznahum.github.io/cubes-solutions/guides/
 
 3l. *Notification.* **[All apps]** (1 January, 09:30) Opened #271, as you asked in the 3x3 app: the smooth zoom for the other cubes. Infra says for which it fits.
+
+3n. *Notification.* **[3x3 app]** (1 January, 11:22) 1.46 is live: the Tutorial with "Skip" (#230), the signs on the pieces (#266), lessons from the help (#267), the switch in the settings (#272), #259. Two small things to look at: step 6, the four top edges keep the "finished" lock after a top turn; step 4, the arrows half cover two crosses. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
 3m. *Notification.* **[Cube infra]** (1 January, 09:29) #209 is live in all six apps. Everything of tonight's goal that doesn't wait for you is done.
 
@@ -231,7 +233,9 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 
 Q-cbe1. *Question.* **[Designer]** (1 January, 10:51) You liked the soft tick, D. Which one for all apps: D, or one of D1 to D8? All on one page: https://claude.ai/artifact/1Zc5GaRBfRBxictiFaLNrF
 
-Q-517c. *Question.* **[Infra]** (1 January, 11:04) May infra switch off the unused tools in its own session, as a trial? You said yes in the Designer's chat; infra asks again in its own chat, because it changes what that session may use. Answer there: https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj
+Q-b81c. *Question.* **[SessionsWatcher]** (1 January, 11:27) Its only job is the page "Cube sessions", and the tool for pages will be off at each start. May it always switch on PAGES by itself, without asking you each time?
+
+Q-d4b5. *Question.* **[Infra]** (1 January, 11:18) The YouTube link of the 2x2 video or videos? You said on 28 December that they are published; the link was never written down. Needed to know what changed since (#273).
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
