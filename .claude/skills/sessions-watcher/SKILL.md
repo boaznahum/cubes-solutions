@@ -21,11 +21,11 @@ Boaz, 2026-12-28: a session of its own that every half hour looks who is due, as
 
 ## Start the tree, or a sub-tree (Boaz, 2026-12-28: "the same, graphic")
 
-`python3 tools/sessions-watcher/tree.py up CUBE` (or `all`), then send the manager Boaz's words. **The whole tree stands in every message of yours to Boaz** until all are "role ready": the script draws it, in a code block, and `tree.py wait` in the background (timeout 7200000) ends only when it changes. States: `not opened` · `starting` · `role ready` (it has taken its role) · `REFUSED: what`. Only `role ready` comes by itself; the others by message: `tree.py note ROLE TEXT`.
+`python3 tools/sessions-watcher/tree.py up CUBE` (or `all`), then send the manager Boaz's words. One session named ("start the 3x3 app"): only it and its QA, `tree.py up 3x3 app` (Boaz, 2026-12-31). **The whole tree stands in every message of yours to Boaz** until all are "role ready": the script draws it, in a code block, and `tree.py wait` in the background (timeout 7200000) ends only when it changes. States: `not opened` · `starting` · `role ready` (it has taken its role) · `REFUSED: what`. Only `role ready` comes by itself; the others by message: `tree.py note ROLE TEXT`.
 
 ## Shut down the tree, or a sub-tree (Boaz, 2026-12-28)
 
-When Boaz says it, here: "shut down all the tree", "shut down the 3x3". A sub-tree: the node named and all under it. **The word goes down, the "ready" comes up, then each closes its own children, lowest first.** Nothing of that sub-tree is restarted meanwhile (`wait.sh ROLE ...`).
+When Boaz says it, here: "shut down all the tree", "shut down the 3x3". A sub-tree: the node named and all under it. **The word goes down, the "ready" comes up, then each closes its own children, lowest first.**
 
 1. **Down.** You tell the manager which sub-tree (also when the manager stays: it passes the word on and closes the QA). The manager tells each QA in it, each QA its Guide, App and Video. The message is the one of the skill `manager`, part B, step 2, with the sub-tree, your session id, and: "First run: git merge origin/main (after a fetch), then bash tools/role.sh got". No message to you for it. A sub-tree of one worker: its QA tells it and closes it.
    **A shut-down order interrupts** (Boaz, 2026-12-28: "yes, make shutdown orders interrupt"): everybody who passes it on uses `send_message` with `priority: "now"`, and the message says: "Stop what you are doing now, also a running test or a wait for one; note how far it got; begin nothing." A node still busy 3 minutes after it: send it the same again, `priority: "now"`.
@@ -42,8 +42,8 @@ When Boaz says it, here: "shut down all the tree", "shut down the 3x3". A sub-tr
 
 In place of the restarts: nothing is ended or opened, so the tree stays. Boaz's part is to type `/clear`.
 
-1. `bash tools/sessions-watcher/wait.sh` in the background (timeout 7200000), one only; start it again when it ends.
-2. It prints "due ROLE ...": `bash tools/role.sh clear-ask ROLE ...`, then wait again. Boaz says "clear the 3x3 QA": the same, for that one.
+1. No `wait.sh` any more (Boaz, 2026-12-31: nobody wakes on a timer). Each session is told by its own hook when its context is full (`role.sh step`).
+2. Boaz says "clear the 3x3 QA": `bash tools/role.sh clear-ask 3x3-qa`, then ring whom it names.
 3. Nothing more: the session answers the manager, not you, and the manager puts it in Boaz's queue.
 
 ## The page "Cube sessions"

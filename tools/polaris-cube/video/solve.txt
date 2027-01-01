@@ -1,0 +1,6 @@
+# The one solve of all parts of the video. Made by solve.py --pick, which also says how to read it. No line by hand.
+mix R F F' R L f' B' f L
+1 hold:F,D / y / y R / y R'
+2 / hold:D,B R' L R L' y2 R' L R L' y2 / hold:D,F R' L R L' y2 R' L R L' y2 / hold:F,L R' L R L' y2 R' L R L' y2
+3 / f B' r B / r f' B' r B / r f' B' r B / hold:L,F f B' r B / r f' B' r B / r f' B' r B / hold:F,R r' f' B' r B / hold:R,F B' r B / hold:U,R B' r B r B' r B
+close DLB:1 DLF:1 ULB:1 URF:1

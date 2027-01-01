@@ -1,0 +1,15 @@
+// What the menu (../../shared/menu.js) says about this app. One line for each version, the newest first, [version, English, Hebrew]: what the reader gets, short enough for one line on a 320 px phone. A new version adds its line here (#135).
+export const NOTES = [
+  ['0.7', 'Back stays at the top of the lists', '"חזרה" נשאר בראש הרשימות'],
+  ['0.6', 'Tutorial: lessons, and every turn', 'מדריך קצר: שיעורים וכל סיבוב'],
+  ['0.5', 'Plays by itself; "I\'m lost"; speeds', 'מתנגנת לבד; "התבלבלתי"; מהירויות'],
+  ['0.4', 'The new way: three steps, and Advanced', 'הדרך החדשה: שלושה שלבים, ומתקדמים'],
+  ['0.3', 'Reads photos with a lamp on the cube', 'קוראת גם תמונות עם מנורה על הקובייה'],
+  ['0.2', 'In the lists of apps and guides', 'ברשימות האפליקציות והמדריכים'],
+  ['0.1', 'Reads your cube from six photos', 'קוראת את הקובייה משש תמונות'],
+];
+export const ABOUT = {
+  help: true,      // the "?" beside the menu (#226); lines for this app alone: ../../shared/help.js
+  guide: '../../guides/bandaged-3x3-tiles/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/bandaged-3x3-tiles',
+  does: { en: 'Photograph your bandaged 3x3, and the app guides you to a solved cube, move by move, with pictures.', he: 'מצלמים את הקובייה, והאפליקציה מובילה אתכם מהלך אחר מהלך עד קובייה פתורה, עם תמונות.' },
+};

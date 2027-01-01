@@ -1,0 +1,55 @@
+{
+  "about": "The names of pieces, moves and steps, the same in the guide, the app and the videos. English and Hebrew. Read by model.py, which checks that every block and every move has its name here. The Hebrew colour comes after the noun and agrees with it.",
+  "hold": {"en": "White on top, blue in front, orange on the right. The cube is never turned as a whole.", "he": "לבן למעלה, כחול מקדימה, כתום מימין. את הקובייה עצמה לא מסובבים אף פעם."},
+  "terms": {
+    "tile": {"en": "tile", "he": "אריח"},
+    "long tile": {"en": "long tile", "he": "אריח ארוך", "means": "covers two squares of a side and joins the two pieces under it"},
+    "block": {"en": "block", "he": "גוש", "means": "pieces that long tiles join; they always move together"},
+    "pair": {"en": "pair", "he": "זוג", "means": "a corner and an edge, joined; there are 7"},
+    "arm": {"en": "arm", "he": "זרוע", "means": "a centre and an edge, joined; it turns round its centre and points at a side"},
+    "single corner": {"en": "single corner", "he": "הפינה הבודדת", "means": "the only piece that is joined to nothing"},
+    "fixed block": {"en": "fixed block", "he": "הגוש הקבוע", "means": "the red centre, the yellow centre and the edge between them; it never moves"},
+    "blocked": {"en": "blocked", "he": "חסום", "means": "a side that can't turn now, because a block lies half in it"},
+    "free": {"en": "free", "he": "חופשי", "means": "a side that can turn now"},
+    "shape": {"en": "shape", "he": "צורה", "means": "how the blocks lie, whatever their colours"},
+    "the six": {"en": "the six", "he": "השישייה", "means": "the short sequence that steps 2 to 4 are made of: R B U R' F' U'"},
+    "the six backwards": {"en": "the six backwards", "he": "השישייה הפוך", "means": "U F R U' B' R'"},
+    "circle": {"en": "circle", "he": "סבב", "means": "a sequence that sends three pairs round and leaves all else where it was"},
+    "gate": {"en": "gate", "he": "שער", "means": "the place from which the circle takes a pair home"}
+  },
+  "blocks": {
+    "white-blue-red": {"en": "the white-blue-red pair", "he": "הזוג לבן-כחול-אדום"},
+    "white-green-orange": {"en": "the white-green-orange pair", "he": "הזוג לבן-ירוק-כתום"},
+    "white-green-red": {"en": "the white-green-red pair", "he": "הזוג לבן-ירוק-אדום"},
+    "yellow-blue-orange": {"en": "the yellow-blue-orange pair", "he": "הזוג צהוב-כחול-כתום"},
+    "yellow-blue-red": {"en": "the yellow-blue-red pair", "he": "הזוג צהוב-כחול-אדום"},
+    "yellow-green-orange": {"en": "the yellow-green-orange pair", "he": "הזוג צהוב-ירוק-כתום"},
+    "yellow-green-red": {"en": "the yellow-green-red pair", "he": "הזוג צהוב-ירוק-אדום"},
+    "arm-white": {"en": "the white arm", "he": "הזרוע הלבנה"},
+    "arm-blue": {"en": "the blue arm", "he": "הזרוע הכחולה"},
+    "arm-orange": {"en": "the orange arm", "he": "הזרוע הכתומה"},
+    "arm-green": {"en": "the green arm", "he": "הזרוע הירוקה"},
+    "fixed": {"en": "the fixed block", "he": "הגוש הקבוע"},
+    "single": {"en": "the single corner", "he": "הפינה הבודדת"}
+  },
+  "moves": {
+    "U": {"side": "white", "en": "the top, clockwise", "he": "הפאה העליונה, עם כיוון השעון"},
+    "U'": {"side": "white", "en": "the top, counter-clockwise", "he": "הפאה העליונה, נגד כיוון השעון"},
+    "U2": {"side": "white", "en": "the top, a half turn", "he": "הפאה העליונה, חצי סיבוב"},
+    "F": {"side": "blue", "en": "the front, clockwise", "he": "הפאה הקדמית, עם כיוון השעון"},
+    "F'": {"side": "blue", "en": "the front, counter-clockwise", "he": "הפאה הקדמית, נגד כיוון השעון"},
+    "F2": {"side": "blue", "en": "the front, a half turn", "he": "הפאה הקדמית, חצי סיבוב"},
+    "R": {"side": "orange", "en": "the right side, clockwise", "he": "הפאה הימנית, עם כיוון השעון"},
+    "R'": {"side": "orange", "en": "the right side, counter-clockwise", "he": "הפאה הימנית, נגד כיוון השעון"},
+    "R2": {"side": "orange", "en": "the right side, a half turn", "he": "הפאה הימנית, חצי סיבוב"},
+    "B": {"side": "green", "en": "the back, clockwise as seen from behind", "he": "הפאה האחורית, עם כיוון השעון במבט מאחור"},
+    "B'": {"side": "green", "en": "the back, counter-clockwise as seen from behind", "he": "הפאה האחורית, נגד כיוון השעון במבט מאחור"},
+    "B2": {"side": "green", "en": "the back, a half turn", "he": "הפאה האחורית, חצי סיבוב"}
+  },
+  "steps": {
+    "shape": {"en": "Step 1: the shape", "he": "שלב 1: הצורה", "goal": {"en": "Every tile lies as on the solved cube. The colours of the pairs don't matter yet.", "he": "כל אריח מונח כמו בקובייה הפתורה. צבעי הזוגות עוד לא חשובים."}},
+    "white-green": {"en": "Step 2: the two white-green pairs", "he": "שלב 2: שני הזוגות הלבן-ירוק", "goal": {"en": "The white-green-red and the white-green-orange pair are home.", "he": "הזוג לבן-ירוק-אדום והזוג לבן-ירוק-כתום בבית."}},
+    "yellow": {"en": "Step 3: two yellow pairs", "he": "שלב 3: שני זוגות צהובים", "goal": {"en": "The yellow-green-orange and the yellow-blue-red pair are home.", "he": "הזוג צהוב-ירוק-כתום והזוג צהוב-כחול-אדום בבית."}},
+    "last": {"en": "Step 4: the last three pairs", "he": "שלב 4: שלושת הזוגות האחרונים", "goal": {"en": "The cube is solved.", "he": "הקובייה פתורה."}}
+  }
+}

@@ -1,0 +1,31 @@
+// A link into the app (link.js, #219) in the page itself: a new visitor, another link while the guiding is open, the other way, a reload, a step or a cube that isn't there, Hebrew; and the reader's own cube stays. Which page each link opens: the app's test/link.mjs.
+//   NODE_PATH=$(npm root -g) node apps/shared/test/link.cjs APP [live] [OUTDIR for pictures]
+const [app, ...rest] = process.argv.slice(2), { devices } = require('playwright'), path = require('path'), { open, ready, next } = require(`../../${app}/test/site.cjs`), out = rest.find(a => a !== 'live'), bad = [];
+const APPS = {      // two links: what the top line and the heading say; the second one in the other way
+  '2x2': { one: ['ready=c08&step=1.3', 'Step 1 of 3', 'White-blue-orange corner'], two: ['ready=c04&step=2&way=advanced', 'Step 2 of 3', 'Corners to their places'], end: 'ready=c08&step=1.9' },
+  skewb: { one: ['ready=c05&step=1.3', 'Step 1 of 4', 'The next corner'], two: ['ready=c04&step=2&way=advanced', 'Step 2 of 4', 'Yellow corners'], end: 'ready=c05&step=1.9' },
+  'bandaged-5x5-step2': { one: ['ready=c23&step=4.2', 'Step 4', '5 yellow pieces not on top yet'], two: ['ready=c21&step=6a&way=advanced', 'Step 6a', 'The side edges'], end: 'ready=c23&step=4.99' } }, A = APPS[app];
+const EXAMPLE = 'This is an example.', HE = 'זו דוגמה.';
+(async () => {
+  if (!A) { console.log(`WRONG: ${app} is not in the list of this test`); process.exit(1); }
+  const site = await open(rest.includes('live') ? 'live' : undefined), look = { ...devices['iPhone 13'] }, see = p => p.evaluate(() => { const t = i => document.getElementById(i)?.innerText.trim() || ''; return { where: t('where'), title: t('title'), said: t('part') + ' ' + t('lines'), way: document.querySelector('[data-way][aria-pressed=true]')?.dataset.way }; });
+  const shown = async (p, where, title, what) => { const ok = await p.waitForFunction(([w, t]) => !document.getElementById('guide').hidden && document.getElementById('where').innerText.trim().startsWith(w) && document.getElementById('title').innerText.trim() === t, [where, title], { timeout: 15000 }).then(() => true, () => false), s = await see(p); if (!ok) bad.push(`${what}: ${JSON.stringify(s)}`); return s; };
+  const to = (p, hash) => p.evaluate(h => { location.hash = h; }, hash), errors = p => { if (p.errors.length) bad.push(...p.errors); };
+  await Promise.all([
+    async () => {      // a new visitor, then other links in the same page
+      const p = await site.page('#' + A.one[0], look); let s = await shown(p, A.one[1], A.one[2], 'a new visitor'); if (!s.said.includes(EXAMPLE)) bad.push(`it doesn't say that it is an example: "${s.said}"`); if (!/beginner|learn/.test(s.way)) bad.push(`the way is ${s.way}`); if (out) await p.screenshot({ path: path.join(out, `link-${app}.png`) });
+      await next(p); await p.waitForTimeout(300); if ((await see(p)).said.includes(EXAMPLE)) bad.push('the line stays on the next page');
+      await to(p, A.two[0]); s = await shown(p, A.two[1], A.two[2], 'another link while the guiding is open'); if (!/advanced|quick/.test(s.way)) bad.push(`the second link: the way is ${s.way}`); if (!s.said.includes(EXAMPLE)) bad.push('the second link: no line');
+      await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(400); const again = await see(p); if (again.where !== s.where || again.title !== s.title) bad.push(`a reload goes elsewhere: ${JSON.stringify(again)}`);
+      await to(p, 'ready=nothing'); await p.waitForSelector('#bank:not([hidden])', { timeout: 8000 }).catch(() => bad.push('no such cube: the list is not there')); errors(p);
+    },
+    async () => {      // the reader's own cube
+      const p = await site.page('', look); await ready(p, 1); await next(p); const kept = () => p.evaluate(() => Object.values(localStorage).join().match(/"from":"bank"/g)?.length || 0); await to(p, A.one[0]); await shown(p, A.one[1], A.one[2], 'after another cube'); await p.waitForTimeout(300); const n = await kept(); if (n < 2) bad.push(`the cube before the link is not kept: ${n}`);
+      await to(p, A.end); await p.waitForTimeout(1500); const s = await see(p); if (/^(Step \d)/.test(s.where) && s.title === A.one[2]) bad.push('no such step: not the first page'); errors(p);
+    },
+    async () => {      // Hebrew, chosen before
+      const p = await site.page('', { ...look, viewport: { width: 320, height: 568 } }); await p.click('#lang'); await p.waitForTimeout(300); await to(p, A.one[0]); await p.waitForSelector('#guide:not([hidden])', { timeout: 15000 }); await p.waitForTimeout(600); const s = await see(p); if (!s.said.includes(HE)) bad.push(`Hebrew: "${s.said}"`); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) bad.push('Hebrew, 320 px: wider than the screen'); if (out) await p.screenshot({ path: path.join(out, `link-${app}-he.png`) }); errors(p);
+    },
+  ].map((f, i) => f().catch(e => bad.push(`part ${i + 1} stopped: ${e.message.split('\n')[0]}`))));
+  console.log(bad.length ? bad.map(b => 'WRONG: ' + b).join('\n') : `ok: links into ${app}`); await site.close(); process.exit(bad.length ? 1 : 0);
+})();

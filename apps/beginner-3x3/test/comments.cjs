@@ -5,6 +5,11 @@
 const { live, mark } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
 const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', CUBE = '3x3', STATUS = ['todo', 'working', 'blocked', 'live-check'], label = topic => topic.toLowerCase().replace(/ /g, '-'), api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 
+/** One of Boaz's photo sets (test/sets) through the whole page. */
+const photoSet = async (page, set) => {
+  const url = (await page()).url().split(/[?#]/)[0], out = await new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, 'photo_sets.cjs'), '-', url.includes('localhost') ? '' : url, set], { timeout: 100000 }, (_, o) => r(o))), line = out.split('\n').find(l => l.includes(`set sets/${set}`)) || 'WRONG: no result';
+  return [line.startsWith('ok'), line];
+};
 /** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
 const allSteps = async () => {
   const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED, CELLS } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { carried } = await load('draw.js'), { drawn } = await load('arrows.js'), { simple } = await load('simple.js'), { startOf, table } = await load('colours.js');
@@ -48,7 +53,7 @@ async function shown(p, photos) {
 /** The page's address without the cube. */
 const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
 // Issues whose test is a file of its own; all of these are in qa.py
-const ELSEWHERE = { 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube", 211: 'test/auto.cjs', 212: 'test/auto.cjs' };
+const ELSEWHERE = { 231: 'test/sideways.cjs, ../shared/test/_back.cjs', 263: 'test/sideways.cjs', 224: '../shared/test/bar.cjs', 226: '../shared/test/help.cjs', 232: '../shared/test/_kept.mjs', 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube", 211: 'test/auto.cjs', 212: 'test/auto.cjs' };
 const TESTS = {
   1: { says: 'say the role of a layer first, then its colour', test: async ({ steps }) => {      // "the first layer, the white one", "the last layer, the yellow one": in both ways, for every start colour, and it is true
     const wrong = [], all = await steps(), missing = [];
@@ -151,9 +156,44 @@ const TESTS = {
     for (const [f, { text, pics, old: drawn }] of Object.entries(files)) { if (!pics) wrong.push(`${f}: no pictures were found`); if (drawn.length) wrong.push(`${f}, in ${drawn.length} of ${pics} pictures: ${drawn.slice(0, 3).join(', ')}`); const l = [...text.matchAll(/.{0,25}\b(?:middle|centre|center) layer.{0,15}/gi)].map(m => m[0].trim()); if (l.length) wrong.push(`${f}, ${l.length} times: "${l[0]}"`); if (!/second layer/i.test(text)) wrong.push(`${f} never says "second layer"`); } if (!files['index.html'].at) wrong.push('the address #middle is gone');
     return [!wrong.length, wrong.join('; ') || `"second layer" in the app (${told.filter(t => /second layer/i.test(t)).length} sentences), in the guide and in both cheat sheets; #middle is still there`];
   } },
+  202: { says: 'the named outline flashes, and new English words for it', test: async ({ page }) => {      // the sentence that names the outline says "highlighted in", and that outline goes away and comes back while it is said, in both languages
+    const bad = [], seen = [];
+    for (const he of [false, true]) {
+      const p = await page(); if (he) await p.click('#lang'); await p.evaluate(async () => { const { Drawing: { prototype: D } } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), { flash } = D; window.flashed = []; D.flash = function (cube, marks, colour, ...a) { const n = window.flashed.push({ colour, has: marks.some(m => m.colour === colour) }) - 1, at = performance.now(); const r = flash.call(this, cube, marks, colour, ...a); Promise.resolve(r).then(() => { window.flashed[n].ms = performance.now() - at; }); return r; }; });
+      await p.evaluate(() => { location.hash = 'ready=c06&step=1.1'; }); const both = await p.waitForFunction(() => { const l = ['orange', 'cyan'].map(c => window.flashed.find(f => f.ms && f.colour === c)); return l.every(Boolean) && l; }, null, { timeout: 40000 }).then(h => h.jsonValue(), () => null);      // orange: drawn as pink
+      if (!both) bad.push(`${he ? 'Hebrew' : 'English'}: not both flash, the piece and its place`); for (const got of both || []) { seen.push(`${got.colour === 'cyan' ? 'cyan' : 'pink'}, ${Math.round(got.ms)} ms`); if (!got.has) bad.push(`no ${got.colour} outline there`); if (got.ms < 400) bad.push(`it flashes only ${Math.round(got.ms)} ms`); } bad.push(...p.errors);
+    }
+    const text = await (await page()).evaluate(async () => (await (await fetch('src/guide.js')).text()).match(/[^'`]*highlighted in (pink|cyan)[^'`]*/g) || []); if (!text.some(t => /pink/.test(t)) || !text.some(t => /cyan/.test(t))) bad.push('the words "highlighted in pink" and "in cyan" are not both there');
+    return [!bad.length, bad.join('; ') || `while the sentence is said, English and Hebrew: ${seen.join('; ')}`];
+  } },
+  219: { says: 'a link opens a ready cube at a step', test: async ({ page }) => {      // which page each link opens: test/link.mjs. Here the page itself: a fresh address, another link while the guiding is open, no such cube, the reader's own cube stays
+    const p = await page('#ready=c06&step=2.3'), bad = [], at = async (step, title, line) => { const ok = await p.waitForFunction(([s, t]) => !document.getElementById('guide').hidden && document.getElementById('where').textContent.startsWith(s) && document.querySelector('#guide').innerText.includes(t), [step, title], { timeout: 8000 }).then(() => true, () => false); if (!ok) bad.push(`not at ${step}, ${title}: ${await p.textContent('#where')}`); else if (line !== await p.textContent('#part')) bad.push(`it says "${await p.textContent('#part')}"`); };
+    await at('Step 2 of 6', 'White-blue-orange corner', 'This is an example.'); await p.evaluate(() => { location.hash = 'ready=c03&step=4&way=advanced'; }); await at('Step 4 of 6', 'Yellow cross', 'This is an example.'); if (await p.getAttribute('[data-way=advanced]', 'aria-pressed') !== 'true') bad.push('not the advanced way');
+    await next(p); if (await p.textContent('#part') === 'This is an example.') bad.push('the line stays on the next page'); const was = await p.textContent('#where'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); if (await p.textContent('#where') !== was) bad.push('a reload goes elsewhere');
+    await p.evaluate(() => { location.hash = 'ready=nothing'; }); await p.waitForSelector('#bank:not([hidden])', { timeout: 5000 }).catch(() => bad.push('no such cube: the list is not there')); const kept = await p.evaluate(() => Object.values(localStorage).join().match(/"from":"bank"/g)?.length || 0); if (kept < 2) bad.push(`${kept} cubes are kept, not 2`);
+    return [!bad.length && !p.errors.length, [...bad, ...p.errors].join('; ') || 'a fresh link, a second one, a reload, no such cube'];
+  } },
+  223: { says: 'after switching apps the page reloads and the step begins again', test: async ({ page }) => {      // the page is dropped in the middle of a sequence: test/reload.cjs
+    const url = (await page()).url().split(/[?#]/)[0], out = await new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, 'reload.cjs'), ...(url.includes('localhost') ? [] : [url])], { timeout: 170000 }, (_, o) => r(o))), lines = out.trim().split('\n'), bad = lines.filter(l => !l.startsWith('ok'));
+    return [lines.length > 15 && !bad.length, bad.join('; ').slice(0, 300) || `${lines.length} checks: a reload goes on at the same turn`];
+  } },
+  229: { says: 'the button "New cube" should be called "Home"', test: async ({ page }) => {
+    const p = await page(), bad = []; await ready(p, 0); for (const word of ['Home', 'דף הבית']) { const t = (await p.textContent('#restart')).trim(); if (t !== word) bad.push(`it says "${t}", not "${word}"`); await p.click('#lang2'); await p.waitForTimeout(200); } await p.click('#restart'); if (!await p.locator('#photos').isVisible()) bad.push('it does not lead to the first screen');
+    return [!bad.length && !p.errors.length, [...bad, ...p.errors].join('; ') || '"Home", "דף הבית", and it leads to the first screen'];
+  } },
+  225: { says: 'a fourth speed, between normal and fast', test: async ({ page }) => { const p = await page(), l = []; await ready(p, 0); for (let k = 0; k < 4; k++) { l.push(await p.getAttribute('#speed', 'data-now')); await p.click('#speed'); } return [l.join() === 'normal,quick,fast,slow' && !p.errors.length, `the button: ${l}`]; } },
+  256: { says: 'in the list of ready cubes, Back at the top, not at the bottom', test: async ({ page }) => {      // as 204: on a small phone, in both languages, upright and sideways
+    const wrong = [];
+    await Promise.all([[false, 320, 568], [true, 320, 568], [false, 568, 320]].map(async ([he, width, height]) => {
+      const p = await page('', { viewport: { width, height }, hasTouch: true }), how = `${he ? 'Hebrew' : 'English'}, ${width} px`; if (he) { await p.click('#lang'); await p.waitForTimeout(300); } await p.click('#choose'); await p.waitForSelector('#list button'); await p.waitForTimeout(200);
+      const r = await p.evaluate(() => { const box = e => e.getBoundingClientRect(), b = box(document.getElementById('bankBack')), h = box(document.querySelector('#bank h2')), rows = [...document.querySelectorAll('#list button')].map(box), all = [...document.querySelectorAll('#bank button')].filter(e => /^(back|חזרה|אחורה)$/i.test(e.textContent.trim())); return { backs: all.length, over: b.bottom <= rows[0].top, seen: b.top >= 0 && !scrollY, beside: (b.top + b.bottom) / 2 > h.top && (b.top + b.bottom) / 2 < h.bottom, apart: b.right <= h.left || h.right <= b.left || h.width > innerWidth / 2, long: rows.at(-1).bottom > innerHeight, high: b.height >= 44 }; });
+      for (const [k, is] of Object.entries({ ...r, backs: r.backs === 1 })) if (!is) wrong.push(`${how}: not "${k}"`); await p.click('#bankBack'); if (!await p.isVisible('#choose')) wrong.push(`${how}: Back doesn't lead to the first screen`); wrong.push(...p.errors);
+    }));
+    return [!wrong.length, wrong.join('; ') || 'Back is at the top, beside the heading, above the list, in both languages and sideways'];
+  } },
+  255: { says: 'a cube with a lamp shining on most stickers is not recognized', test: async ({ page }) => photoSet(page, 'black-shine') },
   134: { says: 'photos with reflections give a wrong cube', test: async ({ page }) => {      // the six photos of the issue, through the whole page: all six faces right, and it asks which of the eight cubes it is (test/photo_sets.cjs looks at the other sets)
-    const url = (await page()).url().split(/[?#]/)[0], out = await new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, 'photo_sets.cjs'), '-', url.includes('localhost') ? '' : url, 'white-shine'], { timeout: 100000 }, (_, o) => r(o))), line = out.split('\n').find(l => l.includes('set sets/white-shine')) || 'WRONG: no result';
-    return [line.startsWith('ok'), line];
+    return photoSet(page, 'white-shine');
   } },
   108: { says: 'photos in very uneven light', test: async ({ page }) => {      // the colours read from ten made-up cubes, each photo in another strong light, three mixes (test/uneven.json, by photos.py): all are read right (where the room is "bright" the colours are burnt out, there the page may ask), never a wrong cube without a word; and stickers that were moved are still found
     const all = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'uneven.json'), 'utf8')), p = await page(), got = await p.evaluate(async all => {
@@ -185,7 +225,8 @@ const TESTS = {
   136: { says: 'a menu at the top left: the guide, release notes, about', test: async ({ page }) => {      // in place of the link to the guide; the guiding waits behind it, and goes on after it and after a visit to the guide, page by page (apps/shared/test/menu.cjs looks at the rest)
     const p = await page(), bad = [], at = () => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at), items = () => p.evaluate(() => [...document.querySelectorAll('#menu a, #menu button')].map(e => e.innerText.trim()).filter(Boolean)), version = await p.evaluate(async () => (await import(new URL('src/version.js', location.href.split(/[?#]/)[0]).href)).VERSION);
     if (await p.locator('.crumb a:visible').filter({ hasText: 'guide' }).count()) bad.push('the old link to the guide is still there');
-    await p.click('#menuBtn'); const box = await p.locator('#menuBtn').boundingBox(), three = (await items()).filter(w => w !== 'All apps'); if (box.x > 40 || box.y > 40) bad.push('not at the top left'); if (['The guide', 'Release notes', 'About'].some((w, i) => three[i] !== w)) bad.push(`it has ${three.join(', ')}`);
+    await p.click('#menuBtn'); const box = await p.locator('#menuBtn').boundingBox(), three = (await items()).filter(w => w !== 'All apps'); if (box.x > 90 || box.y > 40) bad.push('not at the top left');      // the logo is before it (#214)
+    if (['The guide', 'Release notes', 'About'].some((w, i) => three[i] !== w)) bad.push(`it has ${three.join(', ')}`);
     await p.getByRole('button', { name: 'Release notes' }).click(); const lines = await p.evaluate(async () => (await import(new URL('src/notes.js', location.href.split(/[?#]/)[0]).href)).NOTES), text = await p.locator('#menu').innerText();
     if (!text.includes(`Current version: ${version}`) || lines[0][0] !== version) bad.push(`the release notes don't begin with ${version}`); if (lines.some(l => !text.includes(l[1]) || l.slice(1).some(w => w.length > 45))) bad.push('a version is missing, or its line is long'); await p.click('#menuBtn');
     await ready(p, 1); await p.click('#sound'); await next(p); await p.waitForTimeout(700); await p.click('#menuBtn'); await p.waitForTimeout(500); const look = () => p.locator('#guide').screenshot(), a = [await at(), await look()]; await p.waitForTimeout(6000); if (a[0] !== await at() || !a[1].equals(await look())) bad.push('the guiding goes on behind it');

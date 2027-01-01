@@ -1,7 +1,7 @@
 """Make the 3x3 beginner guide's black-and-white cheat sheet: its pictures (img/bw/) and the page (cheat-sheet-bw.html).
 
 Boaz, 2026-12-25: one page (two at most), small and packed like the bandaged 5x5's. He prints in black and white: no
-colours, a colour is its letter, light grey is what doesn't matter (HOW-TO-MAKE-A-GUIDE.md, section 5). One picture for
+colours, a colour is its letter, light grey is what doesn't matter (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 5). One picture for
 each case, before the moves, with an arrow to where the piece goes (the empty thick frame); mirrors have their own.
 
 The moves are model.py's, and every picture is checked: the moves really bring the piece to the frame.

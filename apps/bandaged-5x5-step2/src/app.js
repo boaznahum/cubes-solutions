@@ -6,10 +6,14 @@ import { assemble, fits, judge, NAMES, yellowDone } from './assemble.js';
 import { readLater, readPage } from './page.js';
 import { KNOWN, KNOWN34, mark } from './recipe.js';
 import { changed, history, isWay, SAY, script, starts, wayAt } from './guide.js';
+import { asked as linkOf } from '../../shared/link.js';
+import { pageOf } from './link.js';
 import { CELLS, Cube, beside, moved, UP, yellowLayer } from './cube.js';
 import { Drawing, flat, HEX } from './draw.js';
 import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
+import { Speed } from '../../shared/auto.js';
+import { wayBack } from '../../shared/back.js';
 import { about, packed, ready } from './bank.js';
 import * as mine from './mine.js';
 import { VERSION } from './version.js';
@@ -28,7 +32,7 @@ const $ = id => document.getElementById(id), KEEP = 'bandaged-step2';
 /** A text on the page: written here in English, shown in the reader's language, and again when the language changes. */
 const put = (el, text) => { el.dataset.en = text; el.textContent = show(text); };
 const SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
-const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || ['lost', 'which', 'none'].includes(name); $('name').hidden = full || name === 'hand'; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
+const screen = name => { if (['photos', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; const full = name === 'guide' || ['lost', 'which', 'none'].includes(name); $('name').hidden = name !== 'photos'; document.querySelector('main').classList.toggle('guiding', full); scrollTo(0, 0); };
 $('version').textContent = VERSION;
 const say = t => { put($('notice'), t); $('notice').hidden = !t; };
 
@@ -201,7 +205,7 @@ $('files').onchange = $('shot').onchange = async e => {
   if (bad.length) { delete $('problem').dataset.en; $('problem').textContent = bad.map(show).join(' '); }
 };
 function corners(p) {
-  open = p; screen('corners');
+  open = p; p.was = { q: p.q.map(q => [...q]), moved: p.moved }; screen('corners');
   const c = $('big'); c.width = p.img.w; c.height = p.img.h; net(c, p, true);
   let held = -1;
   const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
@@ -210,6 +214,7 @@ function corners(p) {
   c.onpointerup = c.onpointercancel = () => { held = -1; };
 }
 $('cornersOk').onclick = () => { if (first && !open.moved) { turnTo(first); return; } if (open.moved) { const f = findFace(open.img, open.q); if (f.sure) open.q = f.q; } open.sure = true; open.moved = false; screen('photos'); look(); };
+$('cornersBack').onclick = () => { Object.assign(open, open.was); screen('photos'); thumbs(); };      // the dots as they were (#231)
 $('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
 $('no').onclick = () => { if (steps.length && !settled && !entered) screen('guide'); else goBack(); };      // ("Put the colours right" in the guiding: back there)
 /** The cube that "Yes, start" starts and "Save" keeps. */
@@ -226,10 +231,9 @@ $('save').onclick = () => {
 };
 // a ready cube instead of photos: the list tells what each needs, solved now by the guide's cases
 let bank = null;
+const loaded = async () => { await page; if (!cases) return false; try { bank = bank || await (await fetch('cubes.json')).json(); return true; } catch { say('The cubes could not be loaded. Check your connection and try again.'); return false; } };
 $('choose').onclick = async () => {
-  await page;
-  if (!cases) return;
-  try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
+  if (!await loaded()) return;
   screen('bank');
   $('list').replaceChildren(...bank.filter(c => later?.[1] || yellowLayer(ready(c))).map(c => {
     const cube = ready(c), a = about(cube, cases, later), b = document.createElement('button'), pic = document.createElement('canvas'), text = document.createElement('span'), name = document.createElement('b'), info = document.createElement('span'), chips = document.createElement('span');
@@ -303,10 +307,20 @@ async function begin(cube, source = 'photos', last = null, still = false) {
   await page;
   if (!cases) return;
   if (!last) way = wayNow();
-  start = cube; from = source; steps = script(start, cases, way, from, later); bar.jumped = -1; at = last ? stepOf(last) : 0;
-  screen('guide');
+  start = cube; from = source; steps = script(start, cases, way, from, later); bar.jumped = linkedAt = -1; at = last ? stepOf(last) : 0;
+  if (!still) opener.opened(); screen('guide');
   if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
 }
+let linkedAt = -1;                                                  // the page that a link opened: there it says that it is an example (#219)
+/** A link (link.js, #219). The reader's own cube stays in "My cubes". No such cube: the list; no such step: its first page. Here again with another link: that one. */
+async function linked(hash = location.hash) {
+  const a = linkOf(hash); if (!a) return; if (!$('guide').hidden) halt(); if (!await loaded()) return;
+  const c = bank.find(c => c.id === a.ready); if (!c) return $('choose').click();
+  addEventListener('click', () => voice.unlock(), { once: true, capture: true });
+  way = a.way === 'advanced' ? 'quick' : 'learn'; start = ready(c); from = 'bank'; steps = script(start, cases, way, from, later); bar.jumped = -1; at = Math.max(0, pageOf(steps, a.step)); linkedAt = at; if (at) bar.jumped = at;
+  opener.opened(); say(''); screen('guide'); go(at);
+}
+addEventListener('hashchange', () => linked());
 // ---- my cubes: each goes on where the reader left it. What is kept, and how long: mine.js
 const { library, nameForm } = myCubes({ T: show, show: () => screen('library'), lasts: () => mine.lasts, ready: async () => { await page; return !!cases; },
   list: () => mine.list().flatMap(k => { try { const l = script(new Cube(k.colours, k.tiles), cases, k.way, k.from, later), i = stepOf(k, l), s = l[i], over = s.end && s.done, name = k.name || show(`Cube ${k.n}`); return { k, name, value: name, saved: true, over, cube: (over ? l[0] : s).cube, line: over ? 'Done. Tap to start again.' : i ? PARTS[s.place?.part || s.part || 2] : 'From the start' }; } catch { return []; } }),      // (a damaged one doesn't block the others)
@@ -330,7 +344,7 @@ function paint(s, told = true) {
   where(s, told);
   title(s); drawing.pale = s.pale || null;
   $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'), text = show(l.text), name = p && /^(Case|מקרה) \d+/.exec(text); if (name) { const e = document.createElement('span'); e.className = 'c-' + p.colour; e.textContent = name[0]; li.append(e, text.slice(name[0].length)); } else li.textContent = text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; if (l.head) li.className = 'head'; return li; }));
-  if (at === bar.jumped) { const li = document.createElement('li'); li.className = 'head'; li.textContent = show('Your cube must look like this now.'); $('lines').append(li); }
+  if (at === bar.jumped || at === linkedAt) { const li = document.createElement('li'); li.className = 'head'; li.textContent = show(at === linkedAt ? 'This is an example.' : 'Your cube must look like this now.'); $('lines').append(li); }
   const to = bar.ahead(), n = to && !to.s.done && numberOf(to.s.place); $('skip').hidden = $('skip').disabled = !to;
   if (to) { $('skip').title = show(n ? `Skip to step ${n}` : 'Skip to the end'); $('skip').setAttribute('aria-label', $('skip').title); }
   // tap a case that doesn't fit: its outlines again
@@ -378,15 +392,15 @@ function roll() {
 roll.run = 0;
 const hand = on => { if (voice.on) return; clearTimeout(letGo); inHand = true; roll.run++; if (!on) letGo = setTimeout(() => { inHand = false; if (busy && !bar.paused) roll(); }, PACE.letGo); };
 for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false], ['wheel', false]]) $('rolled').addEventListener(event, () => hand(on), { passive: true });
-// How fast it goes without the voice: the reader's choice, one dial for the text, the pauses and the turns. It is kept for the next visit.
+// How fast it goes, with the voice and without it (#212): the reader's choice, one button for the voice, the text, the pauses and the turns. It is kept for the next visit.
 let pace = 'normal'; try { const t = localStorage.getItem(KEEP + '-pace'); if (Object.hasOwn(PACE.reader, t)) pace = t; } catch { /* private window */ }
-const tempo = () => (voice.on ? 1 : PACE.reader[pace]);
-voice.speed = () => PACE.reader[pace]; voice.held = () => inHand; voice.time = t => timeFor(T(t)); voice.key = T;
-document.querySelectorAll('[data-pace]').forEach(b => { b.onclick = () => { pace = b.dataset.pace; try { localStorage.setItem(KEEP + '-pace', pace); } catch { /* private window */ } quiet(); }; });
+const tempo = () => PACE.reader[pace];
+voice.speed = tempo; voice.held = () => inHand; voice.time = t => timeFor(T(t)); voice.key = T;
 /** What the page looks like with and without the voice. */
-function quiet() { speed(); $('rolled').classList.toggle('off', !voice.on); $('pace').hidden = voice.on; document.querySelectorAll('[data-pace]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pace === pace)); if (voice.on) { inHand = false; $('rolled').scrollTop = 0; } }
+function quiet() { speed(); $('rolled').classList.toggle('off', !voice.on); dial.show(pace); Speed.spoken(voice.audio, PACE.spoken[pace]); if (voice.on) { inHand = false; $('rolled').scrollTop = 0; } }
 // The buttons under the drawing, Pause and >> too: ../../shared/bar.js
-const bar = new Bar({ T: show, voice, now: () => ({ steps, at, busy, turned }), number: i => number(steps[i]), go: i => go(i), next, runOn: () => runOn(), hurried: () => { turnsFirst = false; speed(); }, named: (b, word) => put(b.querySelector('span'), word), shown: () => { const f = $('fast'); f.title = show('Fast forward'); f.setAttribute('aria-label', f.title); } });
+const bar = new Bar({ T: show, voice, now: () => ({ steps, at, busy, turned }), number: i => number(steps[i]), go: i => go(i), next, runOn: () => runOn(), hurried: () => { turnsFirst = false; speed(); }, named: (b, word) => put(b.querySelector('span'), word), shown: () => { const f = $('fast'); f.title = show('Fast forward'); f.setAttribute('aria-label', f.title); }, auto: { box: $('pace'), PACE } }), { auto } = bar;
+const dial = new Speed({ box: $('pace'), PACE, turned: to => { pace = to; try { localStorage.setItem(KEEP + '-pace', pace); } catch { /* private window */ } quiet(); } });      // below Auto
 // Fast forward (#84): >> is always there, beside Next. A tap, at any moment, stops the voice and runs to the start of the next sub-step (starts() in guide.js), over as many screens as it takes: the turns
 // are seen, three times as fast; everything else is there at once. There the screen begins as always. Pause stops it.
 let turning = false;
@@ -418,6 +432,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   const going = done ? s.acts.filter(a => a.move)[done]?.along : null;
   let drawn = going || (s.before && !done) ? (going || s.before).map(({ still, ...m }) => m) : tiles.length ? orange() : done < moves || s.acts.some(a => a.marks) ? [] : open;   // the outlines that are on the cube now
   drawing.show(cube, drawn);
+  if (bar.looks(i)) { put($('subtitle'), ''); if (!(await wait(PACE.autoLook))) return; }
   let grown = Promise.resolve();                                                              // the arrows have grown: only then may an outline flash, one drawing at a time
   const glowing = async (text, marks, said) => { const colour = namedIn(text); if (!colour || skims() || !marks.some(m => m.colour === colour) || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; said.then(() => { over = true; }); await grown; return !on() || drawing.glow(cube, marks, colour, () => over || skims(), () => bar.paused); };
   // a sentence, and while it is said the outlines fade in; the one that it names flashes until it is over
@@ -457,16 +472,22 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   }
   if (!tries.length) drawing.show(cube, s.marks);
   if (bar.rush && !s.end) { await bar.gate; if (on()) runOn(); return; }
+  if (s.end) auto.end();
+  if (auto.on) {
+    await auto.rest(s.wait ? auto.after(moves) : PACE.nextPage, tempo, () => bar.gate, () => !on() || bar.rush); if (!on()) return;
+    if (bar.rush) return runOn();
+    if (auto.on) return go(at + 1);
+  }
   busy = false; bar.hurry(false); bar.says('Repeat'); bar.show(s.wait);
   if (!s.wait && !s.end) { await new Promise(r => setTimeout(r, PACE.nextPage / tempo())); if (await bar.left()) { if (on() && !busy) bar.show(true); return; } if (on() && !busy) go(i + 1); }
 }
 go.run = 0;
 /** The outlines of the case in line i: one that doesn't fit, now or on a tile before, or the one that fits, with its checks under it. */
 function outlines(s, i) { const l = s.lines[i], li = box.children[i]; drawing.show(s.after, l.marks || s.marks); [...box.children].forEach(e => e.classList.toggle('now', e === li && !!l.marks)); edges(); }
-function halt() { go.run++; busy = turning = false; bar.hurry(false); turned = steps[at].turn.length; bar.free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); bar.says('Repeat'); bar.show(true); }
+function halt() { go.run++; auto.end(); busy = turning = false; bar.hurry(false); turned = steps[at].turn.length; bar.free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(steps[at]); box.scrollTop = y; edges(); drawing.show(steps[at].after, steps[at].marks); title(steps[at]); bar.says('Repeat'); bar.show(true); }
 function next() {
   if (at >= steps.length - 1) return;
-  if (voice.on || !busy || skims() || turned >= steps[at].turn.length) { go(at + 1); return; }
+  if (voice.on && !auto.on || !busy || skims() || turned >= steps[at].turn.length) { go(at + 1); return; }
   turnsFirst = true; speed(); voice.stop(); if (bar.paused) { bar.goOn(); bar.show(false); }
 }
 /** The step of the guide that a screen is in; 6a, 6b and 6c are three. */
@@ -488,7 +509,9 @@ function compare(k) {
   $('lostNo').disabled = k === past.length - 1;
   new Drawing($('lostCube')).show(cube);
 }
-$('lostBtn').onclick = () => { halt(); past = history(steps, at); compare(0); };
+let left = null;                                                     // so many turns of the page were made when the reader was lost; null: all
+$('lostBtn').onclick = () => { left = busy ? turned : null; halt(); past = history(steps, at); compare(0); };
+$('lostBack').onclick = () => { screen('guide'); if (left !== null) { go(at, left); bar.hold(); } };      // where the reader was, and it waits (#231)
 $('lostNo').onclick = () => compare(back + 1);
 $('lostYes').onclick = () => {
   const { step, done } = past[back];
@@ -499,9 +522,10 @@ $('lostYes').onclick = () => {
 $('lostPhotos').onclick = () => $('restart').click();
 $('again').onclick = () => {
   halt(); go(0);
-  put($('where'), 'Your cube must look like this, or press New cube.');
+  put($('where'), 'Your cube must look like this, or press Home.');
 };
 $('restart').onclick = () => { halt(); newPhotos(); };
+const opener = wayBack({ key: KEEP, screens: SCREENS, screen, halt, opens: { bank: () => $('choose').click(), library, mix: () => (mixed ? screen('mix') : false), check: () => { if (!now || !read) return false; now.show(); if (entered) follow(); } } });      // "Back", beside it
 function newPhotos() { photos = []; look(); screen('photos'); }
 // the other way: from the start of the case that the reader is in; if it has been turned already, from the next one, and this screen goes on as it was
 document.querySelectorAll('[data-way]').forEach(b => { b.onclick = () => { if (b.dataset.way === wayNow()) return; const r = steps[at].round, later1 = inside(), one = wayAt(way, r) === b.dataset.way; way = changed(way, r + later1, b.dataset.way); steps = script(start, cases, way, from, later);
@@ -513,8 +537,8 @@ addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('gu
 
 // ---- the language: English, or Hebrew by the button (?lang=he opens it in Hebrew); the reader's choice is kept.
 const fixed = [];                                                    // the texts that stand in index.html
-for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) { const n = w.currentNode, en = n.data.trim(); if (en && !n.parentNode.closest('script,.lang')) fixed.push([t => { n.data = n.data.replace(n.data.trim(), () => t); }, en]); }
-for (const e of document.querySelectorAll('[aria-label]')) fixed.push([t => e.setAttribute('aria-label', t), e.getAttribute('aria-label')]);
+for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) { const n = w.currentNode, en = n.data.trim(); if (en && !n.parentNode.closest('script,.lang,[data-own]')) fixed.push([t => { n.data = n.data.replace(n.data.trim(), () => t); }, en]); }
+for (const e of document.querySelectorAll('[aria-label]:not([data-own])')) fixed.push([t => e.setAttribute('aria-label', t), e.getAttribute('aria-label')]);
 fixed.push([t => { document.title = t; }, document.title]);
 menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => bar.menu(on, left) });
 const fitting = none({ screen: name => screen(name), hold: () => T(`the ${asked[0]} face towards you, the ${asked[1]} middle square at the bottom`), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return byHandNow ? HAND_WORDS.en : {}; }, get he() { return byHandNow ? HAND_WORDS.he : {}; } } });
@@ -531,7 +555,7 @@ document.querySelectorAll('.lang').forEach(b => { b.onclick = () => {
   const l = lang === 'he' ? 'en' : 'he', on = !$('guide').hidden;
   try { localStorage.setItem(KEEP + '-lang', l); } catch { /* private window */ }
   window.history.replaceState(null, '', location.pathname + location.hash);
-  if (on) halt(); voice.unlock();
+  if (on) { const plays = auto.on; halt(); auto.on = plays; } voice.unlock();      // Auto plays on in the other language
   language(l);
   if (on) go(at); else if (photos.length) thumbs();
 }; });
@@ -542,6 +566,7 @@ const given = location.hash;
 const goOn = (k, still) => { way = k.way; voice.on = heard() ?? k.sound; return begin(new Cube(k.colours, k.tiles), k.from, k, still); };
 voice.on = heard() ?? kept()?.sound !== false;
 screen('photos');
+if (given.startsWith('#ready=')) linked(given);
 if (given.startsWith('#cube=')) try { const t = decodeURIComponent(given.slice(6)), k = long(t); if (k) { address('cube=' + t); goOn(k, true).catch(() => screen('photos')); } } catch { /* not a cube */ }
 if (given.startsWith('#check=')) { const m = /^([WYBRGO]{150});((?:([FRBLUD])[1-5]{2}-\3[1-5]{2}(?:\.|$)){16})$/.exec(decodeURIComponent(given.slice(7))); if (m) { now = handPage(); check(ready({ colours: m[1], tiles: m[2].split('.').join(' ') }), null, false, '', true); follow(); page.then(() => { if (!$('check').hidden) checked(); }); } }      // (before the guide is loaded nobody knows if step 1 can begin)
 if (given.startsWith('#hand=')) { const m = /^([WYBRGO-]{150})([0-5])$/.exec(given.slice(6)); if (m && !mine.hand().c) mine.setHand({ c: Object.fromEntries(CELLS.map((id, i) => [id, m[1][i]]).filter(([, k]) => k !== '-')), side: +m[2], turned: false }); if (m) enter(); }

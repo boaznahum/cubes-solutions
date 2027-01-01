@@ -103,10 +103,10 @@ export const EXACT = {
   'Look at the front': 'מסתכלים על החזית', 'Hold it as it is': 'ממשיכים להחזיק כך', 'Step 2 is done': 'שלב 2 הסתיים', 'All 8 long tiles are up.': 'כל 8 האריחים הארוכים למעלה.',
   'The cyan slot is free': 'משבצת התכלת פנויה', 'The purple slot is free': 'המשבצת הסגולה פנויה', 'A tile stands in the purple slot': 'אריח עומד במשבצת הסגולה', 'Every red outline is empty': 'כל המסגרות האדומות ריקות',
   // buttons, links and notices
-  "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'New cube': 'קובייה חדשה', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
+  "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'Home': 'דף הבית', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
   Back: 'אחורה', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Slow: 'לאט', Normal: 'רגיל', Fast: 'מהר', 'How fast': 'כמה מהר', Next: 'הבא', 'Fast forward': 'קדימה מהר', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול',
-  'Your cube must look like this now.': 'כך הקובייה צריכה להיראות עכשיו.', 'Skip to the end': 'לדלג לסוף',
-  'Your cube must look like this, or press New cube.': 'הקובייה שלכם צריכה להיראות כך.', 'Press Next to go on.': 'כדי להמשיך, לחצו על הבא.',
+  'This is an example.': 'זו דוגמה.', 'Your cube must look like this now.': 'כך הקובייה צריכה להיראות עכשיו.', 'Skip to the end': 'לדלג לסוף',
+  'Your cube must look like this, or press Home.': 'הקובייה שלכם צריכה להיראות כך.', 'Press Next to go on.': 'כדי להמשיך, לחצו על הבא.',
   'The recipe in the guide has changed. This page may not follow it yet.': 'המתכון במדריך השתנה. ייתכן שהדף הזה עוד לא תואם לו.',
   'Steps 3 and 4 could not be read from the guide. This page stops after step 2.': 'לא ניתן לקרוא את שלבים 3 ו-4 במדריך. הדף הזה מסתיים אחרי שלב 2.',
   'The guide could not be read. Check your connection and open the page again.': 'לא ניתן לקרוא את המדריך. בדקו את החיבור לאינטרנט ופתחו את הדף שוב.',
@@ -123,7 +123,6 @@ export const EXACT = {
   Edit: 'עריכה', 'A name for this cube': 'שם לקובייה', Save: 'שמירה', Saved: 'נשמרה', OK: 'אישור', 'Change the name': 'שינוי השם', Cancel: 'ביטול', Delete: 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', No: 'לא', 'Done. Tap to start again.': 'גמורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה', 'Step 2: the long tiles up': 'שלב 2: האריחים הארוכים למעלה',
   'Choose a cube': 'בחירת קובייה',
   'Real cubes. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.': 'קוביות אמיתיות. המספרים הם המקרים במדריך שכל קובייה צריכה. המקרים הכחולים והאפורים קשים יותר.',
-  'Back to the photos': 'חזרה לתמונות',
   // photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'הסרת התמונה', Done: 'סיום', Found: 'נמצאה', 'Tap: show the corners': 'לחצו וסמנו את הפינות',
   'Waiting for your photos…': 'ממתינים לתמונות שלכם…',

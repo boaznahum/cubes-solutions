@@ -1,0 +1,4 @@
+// Which corners can a leaf ever reach? Every turn and twist, again and again, until nothing new comes: a leaf stays with four corners, each two of them diagonal on a face.   node tools/polaris-cube/leaf_reach.mjs
+import { CORNERS, nameOf, solved, step } from '../../apps/polaris-cube/src/cube.js'; import { OPEN } from '../../apps/polaris-cube/src/way.js'; import { leafPlace } from '../../apps/polaris-cube/src/see.js';
+const open=step(solved(),OPEN).next, to={}; for(const c of CORNERS.map(nameOf)) for(const what of [c,c.toLowerCase()]){const a=step(open,{kind:what===c?'turn':'twist',what}).next; for(const q of Object.keys(open.pose).filter(q=>q.startsWith('leaf'))) (to[leafPlace(open,q)]??=new Set).add(leafPlace(a,q));}
+const seen=new Set(['DLF:D']); for(let n=-1;n!==seen.size;){n=seen.size; for(const x of [...seen]) for(const y of to[x]) seen.add(y);} console.log('a leaf of DLF can ever be at:', [...new Set([...seen].map(x=>x.split(':')[0]))].join(' '));

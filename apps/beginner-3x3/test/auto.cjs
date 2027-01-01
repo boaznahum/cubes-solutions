@@ -48,19 +48,19 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
     ok(!p.errors.length, `no errors ${p.errors}`);
   });
   // the break: 1.5 s and one more for each turn, at the reader's speed
-  for (const [pace, rate, voice] of [['slow', .6, false], ['normal', 1, true], ['fast', 1.7, false], ['fast', 1.7, true]]) job(`the break, ${pace}, voice ${voice ? 'on' : 'off'}`, async ok => {
-    const p = await start({ voice, blind: true, times: { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, outline: 60, outlineNamed: 60, firstWords: 20 } }); await speed(p, pace); await on(p); await toBreak(p); const n = await at(p); await page(p, n + 1);
+  for (const [pace, rate, voice] of [['slow', .6, false], ['normal', 1, true], ['quick', 1.3, false], ['fast', 1.7, false], ['fast', 1.7, true]]) job(`the break, ${pace}, voice ${voice ? 'on' : 'off'}`, async ok => {
+    const p = await start({ voice, blind: true, times: { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, outline: 60, outlineNamed: 60, firstWords: 20 } }); await speed(p, pace); await on(p); await toBreak(p); const n = await at(p); await page(p, n + 1); await p.waitForFunction(n => { const k = window.pages.findIndex(([i]) => i === n); return k >= 0 && window.pages[k + 1]; }, n, { polling: 50, timeout: 10000 });      // on a busy machine the page may be noted a moment later
     const { ms, turns } = await p.evaluate(n => { const k = window.pages.findIndex(([i]) => i === n), from = window.pages[k][1], to = window.pages[k + 1][1], l = window.turns.filter(t => t > from && t < to); return { ms: to - l[l.length - 1], turns: l.length }; }, n), want = Math.min(6000, 1500 + 1000 * turns) / rate;
     ok(ms > want * .9 && ms < want * 1.35 + 300, `page ${n}, ${turns} turn${turns > 1 ? 's' : ''}: ${(ms / 1000).toFixed(1)} s, ${(want / 1000).toFixed(1)} s are right`); ok((await see(p)).auto, 'the speed doesn\'t end Auto');
   });
   // the speed: one button, there with the voice and without it, each tap the next one; the voice, the turns and the pauses follow, also in the middle of a sentence
   for (const he of [false, true]) job(`the speed${he ? ', Hebrew' : ''}`, async ok => {
     const p = await start({ voice: true, he }), b = () => p.evaluate(() => { const e = document.getElementById('speed'), g = document.getElementById('pace'); return [e.dataset.now, e.textContent, e.getAttribute('aria-label'), e.checkVisibility(), !e.disabled, g.getAttribute('aria-label')].join('|'); });
-    const want = now => { const w = he ? { slow: 'לאט', normal: 'רגיל', fast: 'מהר' }[now] : { slow: 'Slow', normal: 'Normal', fast: 'Fast' }[now]; return [now, w, `${he ? 'מהירות' : 'Speed'}: ${w}`, true, true, he ? 'ניגון' : 'Playing'].join('|'); };
-    ok(await b() === want('normal'), `with the voice it is there: ${await b()}`); for (const now of ['fast', 'slow', 'normal']) { await p.click('#speed'); ok(await b() === want(now), `a tap: ${now}`); }
-    await p.click('#sound'); ok(await b() === want('normal'), 'and without the voice'); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(500); ok(await b() === want('fast'), 'kept for the next visit'); await p.click('#sound'); await p.waitForTimeout(200); ok(await b() === want('fast'), 'the same with the voice'); ok(!p.errors.length, `no errors ${p.errors}`);
+    const want = now => { const w = he ? { slow: 'לאט', normal: 'רגיל', quick: 'זריז', fast: 'מהר' }[now] : { slow: 'Slow', normal: 'Normal', quick: 'Quick', fast: 'Fast' }[now]; return [now, w, `${he ? 'מהירות' : 'Speed'}: ${w}`, true, true, he ? 'ניגון' : 'Playing'].join('|'); };
+    ok(await b() === want('normal'), `with the voice it is there: ${await b()}`); for (const now of ['quick', 'fast', 'slow', 'normal']) { await p.click('#speed'); ok(await b() === want(now), `a tap: ${now}`); }
+    await p.click('#sound'); ok(await b() === want('normal'), 'and without the voice'); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(500); ok(await b() === want('quick'), 'kept for the next visit'); await p.click('#sound'); await p.waitForTimeout(200); ok(await b() === want('quick'), 'the same with the voice'); ok(!p.errors.length, `no errors ${p.errors}`);
   });
-  for (const [now, spoken, rate] of [['slow', .75, .6], ['normal', 1, 1], ['fast', 1.25, 1.7]]) job(`the voice, ${now}`, async ok => {
+  for (const [now, spoken, rate] of [['slow', .75, .6], ['normal', 1, 1], ['quick', 1.12, 1.3], ['fast', 1.25, 1.7]]) job(`the voice, ${now}`, async ok => {
     const p = await start({ voice: true }); await p.evaluate(async () => { const { Drawing: { prototype: D } } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), load = HTMLMediaElement.prototype.play, play = D.play; window.said = []; window.took = [];
       HTMLMediaElement.prototype.play = function () { window.media = this; const src = this.src; this.addEventListener('playing', () => window.said.push([src, this.playbackRate, this.preservesPitch]), { once: true }); return load.call(this); };
       D.play = async function (c, m, ...a) { const t = performance.now(), is = await play.call(this, c, m, ...a); if (is && !/2/.test(m[0])) window.took.push(performance.now() - t); return is; }; });
@@ -88,11 +88,19 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
     await hide(true); await p.waitForTimeout(100); n = await at(p); await p.waitForTimeout(2500); s = await see(p); ok(s.at === n && s.pause === 'Go on' && s.auto && !s.locks, 'the phone is locked: it is on Pause'); await hide(false); await p.waitForTimeout(1500); s = await see(p); ok(s.pause === 'Go on' && s.at === n, 'the phone is open again: it waits for "Go on"'); await p.click('#pause'); ok(await page(p, n + 1), '"Go on": it plays on');
     ok(!p.errors.length, `no errors ${p.errors}`);
   });
-  job('the phone is locked, without Auto', async ok => { const p = await start(); await p.waitForTimeout(300); await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(200); ok((await see(p)).pause === 'Pause', 'nothing changes, as before'); });
+  job('the phone is locked, without Auto', async ok => {
+    const p = await start({ times: { ...SHORT, sentence: 3000, shortest: 3000 } }), hide = is => p.evaluate(is => { Object.defineProperty(document, 'hidden', { configurable: true, value: is }); document.dispatchEvent(new Event('visibilitychange')); }, is); await p.waitForTimeout(300);
+    await hide(true); await p.waitForTimeout(200); const was = await see(p); ok(was.pause === 'Go on' && was.text, 'it is on Pause'); await hide(false); await p.waitForTimeout(4000); const s = await see(p); ok(s.pause === 'Go on' && s.at === was.at && s.text === was.text, 'the phone is open again: it waits for "Go on"'); await p.click('#pause'); await p.waitForTimeout(150); ok((await see(p)).pause === 'Pause', '"Go on": it goes on');
+    // between two pages, where a page goes on by itself
+    const q = await start({ times: { ...QUICK, nextPage: 2000 } }), hideq = is => q.evaluate(is => { Object.defineProperty(document, 'hidden', { configurable: true, value: is }); document.dispatchEvent(new Event('visibilitychange')); }, is), state = () => see(q); let n = -1;
+    for (const from = performance.now(); performance.now() - from < 150000 && n < 0;) {      // in the Polaris it is page 22
+       const s = await state(); if (s.pause === 'Repeat' && !s.blinks) n = s.at; else { if (s.blinks) await q.click('#next'); await q.waitForTimeout(50); } } if (n < 0) return ok(false, 'no page that goes on by itself');
+    await hideq(true); await q.waitForTimeout(3000); await hideq(false); await q.waitForTimeout(500); const e = await state(); ok(e.at === n && e.blinks, `left between two pages: page ${n} stays, and Next is asked for`); await q.click('#next'); ok(await page(q, n + 1, 3000), 'Next goes on'); ok(!p.errors.length && !q.errors.length, `no errors ${p.errors}${q.errors}`);
+  });
   // what ends it
   job('what ends it', async ok => {
     const p = await start({ times: QUICK }); const begun = async () => { if (!(await see(p)).auto) await on(p); await p.waitForTimeout(500); if (!(await see(p)).auto) throw new Error('Auto does not start'); }, ended = async what => { await p.waitForTimeout(300); const s = await see(p); ok(!s.auto && !s.locks, what); };
-    await begun(); await p.click('#lostBtn'); await ended('"I\'m lost"'); await p.click('#lostYes'); await ended('and after it'); await begun(); await p.click('#again'); await ended('"Start again"'); await begun(); await p.click('#restart'); await ended('"New cube"'); await ready(p, 6); await ended('and with that cube');
+    await begun(); await p.click('#lostBtn'); await ended('"I\'m lost"'); await p.click('#lostYes'); await ended('and after it'); await begun(); await p.click('#again'); await ended('"Start again"'); await begun(); await p.click('#restart'); await ended('"Home"'); await ready(p, 6); await ended('and with that cube');
     await begun(); const n = await at(p); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(1500); ok(await p.getAttribute('#auto', 'aria-pressed') === 'false' && await at(p) <= n + 1, 'a reload');
     ok(!p.errors.length, `no errors ${p.errors}`);
   });

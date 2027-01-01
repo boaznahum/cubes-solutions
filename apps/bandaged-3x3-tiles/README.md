@@ -1,0 +1,26 @@
+# Bandaged 3x3 with long tiles: the app
+
+Under construction (#247 to #249). The common page for all apps: [`how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md`](../../how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md).
+
+- **Everything about the cube comes from the guide** when the page opens: `cube.json` and `look.json` in `guides/bandaged-3x3-tiles/`. The method is in `src/engine.js`: the three steps of the page since 0.4, and Jaap Scherphuis's way as Advanced; its tables are those of `model.py`, and `test/same_solution.py` compares them and plays all shapes and exchanges there. The sentences are in `src/guide.js`, in the page's words; `words.json` is not read any more.
+- **A letter is a place:** after step 1 the drawn cube is really turned (`y' x'`), so U is orange from then on, also in the engine.
+- **Beginner or Advanced** at any moment: the pages up to here stay, the rest comes from the other way (`pagesOf` in `src/parts.js`). A cube kept by a version before 0.4 begins at its first page (`METHOD`).
+- **A page plays by itself** (0.5): a sentence, its outline flashes, the arrow of the first turn, the turns. The buttons, Auto and the speeds are those of all apps (`../shared/bar.js`, `auto.js`). The app has no sound yet (#251): `voice.on` is false, and a sentence waits as long as it takes to read it.
+- **The Tutorial** (0.6): five lessons in `src/lesson.js`, played on the page of the guiding, and buttons to ready cubes. A link to one page: `#learn=moves&step=Up` (U'), `#learn=loop&step=loop1`. Each sentence has its own outlines and its own pieces in colour.
+- **A link from the guide** (#219): `#ready=ygr-ubl&step=2.1` opens this ready cube where step 2.1 begins; `src/link.js`, the ids are in `cubes.json`.
+- **Reading photos:** not square by square. `src/real.js` knows all 1,108,800 cubes and finds the one nearest to the six photos. No two look alike (`test/all_cubes.mjs`), so there is no page "Which one is your cube?".
+- **Ready cubes:** `cubes.json`, one for each case of the method. `node build/bank.mjs` makes it again.
+
+| Test | What |
+|---|---|
+| `python3 test/qa.py` | all of these at once, and one test for each issue |
+| `test/same_as_guide.py`, `test/same_solution.py` | the cube, its blocked turns and the solution, against `model.py` |
+| `node test/texts.cjs` | every sentence on six screens, both languages: does it fit? 12 seconds |
+| `node test/guiding.cjs [OUT]` | the row of buttons, Auto, speeds, "I'm lost", a reload in the middle, links; `ONLY=3`: one part. 80 seconds |
+| `node test/lessons.mjs` | the lessons: every turn possible, every place as the sentence says. 1 second |
+| `node test/lessons.cjs [OUT]` | the Tutorial in a browser: every button, every lesson to its end, room for every sentence. 40 seconds |
+| `node test/kept.mjs` | what a step has finished is never grey later: 60 cubes, both ways. 1 second |
+| `python3 test/same_face.py` | "the same face" is said for a face taken twice, never for six different ones, also under a lamp. 1 minute |
+| `test/photos.py`, `test/read_squares.mjs`, `test/wrong_photos.mjs` (parts 0 to 3) | real photos, made-up ones, photos that don't fit |
+| `test/mend.mjs`, `test/scramble.mjs`, `test/all_cubes.mjs` | a square put right, scrambles, no two cubes alike |
+| `NODE_PATH=$(npm root -g) node test/pages.cjs [OUT] [WIDTH]` | the whole app in a browser, five sizes, both languages |

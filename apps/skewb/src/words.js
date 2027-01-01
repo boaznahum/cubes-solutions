@@ -4,7 +4,7 @@ export const page = { lang: 'en' };
 const M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' }, ltr = t => `\u2066${t}\u2069`;
 const UI = {
   // the first screen
-  'Skewb: guided': 'סקיוב: פתרון מודרך', '← The guide': '→ המדריך', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'New Skewb': 'סקיוב חדש',
+  'Skewb: guided': 'סקיוב: פתרון מודרך', '← The guide': '→ המדריך', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'Home': 'דף הבית',
   'Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read': 'בחינם, בלי התקנה ובלי הרשמה. התמונות נשארות בטלפון שלכם. זה דף אינטרנט פשוט ב-GitHub, וכל אחד יכול לקרוא', 'its code': 'את הקוד שלו',
   'My Skewbs': 'הסקיובים שלי', 'Tap a Skewb to go on with it. The last five stay here, and all those with a name.': 'לחצו על סקיוב כדי להמשיך איתו. חמשת האחרונים נשמרים כאן, וגם כל אלה שיש להם שם.',
   'No Skewbs yet. A Skewb that you start is kept here, and you can give it a name.': 'אין עדיין סקיובים. סקיוב שמתחילים לפתור נשמר כאן, ואפשר לתת לו שם.',
@@ -42,7 +42,7 @@ const UI = {
   'White face': 'הפאה הלבנה', 'Yellow corners': 'הפינות הצהובות', 'Yellow centre': 'המרכז הצהוב', 'Last centres': 'המרכזים האחרונים',
   'Your Skewb': 'הסקיוב שלכם', 'The Skewb you chose': 'הסקיוב שבחרתם', 'The scrambled Skewb': 'הסקיוב המעורבב', 'The next corner': 'הפינה הבאה', 'Two with yellow on top': 'שתיים עם צהוב למעלה', 'No yellow on top': 'אין צהוב למעלה', 'The yellow centre': 'המרכז הצהוב', 'One matches': 'אחד מתאים', 'None matches': 'אף אחד לא מתאים',
   'Turn half round': 'חצי סיבוב', 'Lay it on its side': 'להשכיב על הצד', 'Stand it up': 'להעמיד', 'Solved!': 'פתור!', 'No answer': 'אין תשובה',
-  'The voice is loading …': 'הקול נטען…', 'Press Next to go on.': 'לחצו על הבא כדי להמשיך.', 'Your Skewb must look like this now.': 'עכשיו הסקיוב שלכם צריך להיראות כך.', 'Your Skewb must look like this, or press New Skewb.': 'הסקיוב שלכם צריך להיראות כך, או לחצו על סקיוב חדש.',
+  'The voice is loading …': 'הקול נטען…', 'Press Next to go on.': 'לחצו על הבא כדי להמשיך.', 'This is an example.': 'זו דוגמה.', 'Your Skewb must look like this now.': 'עכשיו הסקיוב שלכם צריך להיראות כך.', 'Your Skewb must look like this, or press Home.': 'הסקיוב שלכם צריך להיראות כך, או לחצו על דף הבית.',
   'Advanced starts after these moves.': 'עוברים למתקדמים אחרי המהלכים האלה.', 'Beginner starts after these moves.': 'עוברים למתחילים אחרי המהלכים האלה.', 'Advanced starts after this corner.': 'עוברים למתקדמים אחרי הפינה הזאת.', 'Beginner starts after this corner.': 'עוברים למתחילים אחרי הפינה הזאת.',
   'Skip to the solved Skewb': 'לדלג לסקיוב הפתור', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם',
   'The guide has changed. This page may not follow it yet.': 'המדריך השתנה. ייתכן שהדף עוד לא מתאים לו.', 'The guide could not be read. Check your connection and open the page again.': 'אי אפשר לקרוא את המדריך. בדקו את החיבור ופתחו את הדף שוב.', 'The Skewbs could not be loaded. Check your connection and try again.': 'אי אפשר לטעון את הסקיובים. בדקו את החיבור ונסו שוב.',

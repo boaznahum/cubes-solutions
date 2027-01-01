@@ -58,7 +58,7 @@ python3 tools/cloud-hw/order.py polaris-cube stars FRAMES_DIR --size 1920 128
 python3 tools/polaris-cube/video/moves.py stars FRAMES_DIR --join OUT.mp4
 ```
 
-First unpack the pictures that are already drawn (`cubes.zip` in Drive, `HOW-TO-MAKE-A-GUIDE.md`, section 8), or everything is drawn again. `--old-sound` needs the drawn video or `sound/`, as at home.
+First unpack the pictures that are already drawn (`cubes.zip` in Drive, `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`), or everything is drawn again. `--old-sound` needs the drawn video or `sound/`, as at home.
 
 ## After a new setup
 

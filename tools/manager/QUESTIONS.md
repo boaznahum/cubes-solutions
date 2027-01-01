@@ -6,7 +6,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Everything goes in the queue, until Boaz says "next q", no matter what** (Boaz, 2026-12-27, 14:29 UTC: "everything goes to queue from now, till i ask next q, no matter what"). Questions, answers and results of other sessions, "it is live", "it is broken", links, pictures: each one is an item here, and none is told by itself. It replaces the older rule that a notification goes before a question. When the program wants an answer and Boaz wrote nothing: "Nothing to do now." and the queue line, no news in it. What Boaz asks or orders in the chat is still answered at once, but only that.
 - **The order (Boaz, 2026-12-27, 14:45 UTC: "answers first priority, then notifications, then questions, above all the pending"):** the pending one, then answers, then notifications, then questions, then tasks. Among the questions: first what stops a session, then small ones, then what needs a picture or a review. News of the same thing becomes one item; what is no longer true goes out.
 - **A message to Boaz ends with one short line: only the kinds that aren't empty, in the order of the priority, in bold on its own line, nothing more: "🔴 **5 questions, 2 tasks**", "🔴 **1 pending, 1 answer, 4 questions**"; nothing at all: "🔴 **Queue empty**".** (Boaz, 2026-12-27, 15:23 UTC: "we have too many categories, there is no space on the line"; before: all five, also with 0, and the sum.) An answer is what Boaz asked for, from me or from another session; a notification is news, also with something to look at; a question needs an answer of Boaz; **a task is something that only Boaz can do** (Boaz, 2026-12-27: "add to q my pending task, seems it is a new category"), like taking photos. A task comes last, because Boaz does it at a time of their own; it stays until it is done. Every item below says which it is. No question in it, no open question again.
-- **"Clear requests"** (Boaz, 2026-12-29): a session is ready and waits for his `/clear`; one line each under that heading, with the link to its chat. Counted in the last line after "pending"; "next" gives it after the pending one. It is a task: it stays until the session says "CLEARED".
+- **"Clear requests"** (Boaz, 2026-12-29): a session is saved and ready for his `/clear` (it goes on working meanwhile, 2026-12-31); one line each under that heading, with the link to its chat. Counted in the last line after "pending"; "next" gives it after the pending one. It is a task: it stays until the session says "CLEARED".
 - **"Blocks others" comes above "pending"** (Boaz, 2026-12-28: "make it blocks others, distinguish from other pending"). What stops the work of a session until Boaz answers stands under "Blocks others" and says whom ("Blocks: ..."). "Pending" waits for Boaz but stops nobody. The line: "🔴 **2 block others, 2 pending, 1 task**", counted by `queue_line.py`, never by hand. The map "Cube sessions" shows "Blocked by you" only for what is under "Blocks others".
 - **A question that was asked and has no answer yet is "pending"** (Boaz, 2026-12-27: "dont pop from queue", say that a question is pending). As long as one is pending, no other question is taken from the queue. The last line begins with it: "🔴 **1 pending, 1 notification, 2 questions**". The pending one stands below under "Pending", not in the numbered list.
 - **One numbered batch** (Boaz, 2026-12-28): the manager gives Boaz all questions of all cubes in one numbered list, Boaz answers them in one message, and each QA gets one message with its answers. It replaces "one question at a time" below; what is said there about "pending", "next" and tasks stays.
@@ -23,9 +23,11 @@ Answered: take it out here, pass the answer on, say how many are left.
 - Things to do or to review are not questions: the list below.
 - **Small questions on top** (Boaz, 2026-12-27: "I want small questions without a lot of knowledge, and that will go to the top of the queue"): one or two sentences, understood without knowing what came before, answered with yes, no or a letter. A question with a picture to look at, or something to review, has normal priority: after the small ones. A question that needs explaining goes to the bottom, or is cut into small ones.
 
-1u. *Question.* **[Polaris clips]** (hw, 29 December, 16:11 UTC) The drafts and drawn pictures are gone. Three finished silent clips of the old shape are still in Drive ("Corner turn", "Elevator", "Star algorithm, old shape"), with the working files of the voice (voice-stars-0/-1, polaris-voice-sentences.zip). Move these to the trash too? yes / no
 
 Answered: (notifications 1n, 1p, 1q, 1r, 1s, 1t shown to Boaz with "Queue", 29 December.)
+
+Answered: (Polaris old clips and voice files, 29 December: "Yes": to Drive's trash; to hw.)
+Answered: (notification 1v shown to Boaz with "Queue", 31 December.)
 
 Answered: (#211 play mode, 29 December: yes, four choices as suggested; 3x3 first, "wait the 3x3 push all to main then make sure 2x2 take it give me live app". To the 3x3 QA; then open the 2x2 QA and give Boaz the live app. And: "After it but before that my review on live": the 2x2 only after his review of the live 3x3.)
 
@@ -35,12 +37,21 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 
 Nothing.
 
+
+
 ## Clear requests
 
-Nothing.
+Nothing: all sessions were closed on 1 January.
+
 
 ## Pending
 
+Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
+Answered: (layout C for the Polaris video too, 30 December: "Yes, of course"; to the Polaris QA.)
+Answered: (the hidden faces, 30 December, in the Polaris app's chat: "C is very good"; the app builds it in 1.17 after its clear, the QA has it for guide and video.)
+Answered: (the introduction of the Polaris app, 30 December: "Two separated steps": pieces and moves; to the app and QA.)
+Answered: (the voice recording, 30 December, "Yes" in the app chat; English recorded, Hebrew waits until the fixes are over.)
+Answered: (the Polaris clip of the moves, 30 December: "The movie is good", with a closer and bigger view and moving shadows to check; to the Polaris video and QA.)
 Answered: (the six 2x2 issues, 29 December: "All good on 2x2": #173, #175, #177, #187 closed; #188, #196 2x2 lines ticked. And a new bug, #212 "2x2 app: no speed mode"; the 3x3 QA checks the 3x3.)
 Answered: (#204 and the 2x2 review, 28 December, about 21:45 UTC: Boaz reviews only the 2x2 so far, so "204 done" was the 2x2 alone; then "202 done, 198 done": #202 2x2 line to the 2x2 QA, #198 closed.)
 Answered: (infra in the shutdown, 28 December, in the SessionsWatcher's chat: "Keep infra open"; infra goes on with #207.)
@@ -76,6 +87,32 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+3e. *Notification.* **[SessionsWatcher]** (1 January, 04:46) Its chat is on low effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM
+
+3d. *Notification.* **[Cube infra]** (1 January, 04:41) Closed. Live: 2x2 1.31, Skewb 1.31, bandaged 2.36, published on your "Push all to main" without a QA's check. Built but not published: the Moves list (#257) and clearer arrows (#260) in these three; the 3x3 1.42 needs the same files first.
+
+3c. *Task.* **[Bandaged 3x3 video]** (1 January, 04:40) The team is closed; app 0.7 is live and all its work is on main. When you have time: are the story, steps and speed right in the 8 drawn films in Drive (#252)?
+
+3b. *Notification.* **[3x3]** (1 January, 04:40) The team is closed. Live: 1.41. Not published, kept on its branch: 1.42 (Moves list #257, arrows #260, arrow to its place #265; not approved yet) and half of the hidden faces #258/#268, which waits for your answer: when may the faces change, only when a new piece begins?
+
+2z. *Notification.* **[Polaris video]** (1 January, 04:35) The team is closed with the five films unfinished (#155): your computer was still drawing (about 1,450 of 5,132 pictures at 02:58). The star clip with voice (#237) is too large for Drive: when the video is opened again, choose whether it comes through your computer or smaller.
+
+2y. *Notification.* **[3x3 app]** (1 January, 04:26) 1.41 is live: Back on every page (#231), a sideways phone (#263), Back at the top of the ready cubes (#256). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+Answered: (1 January: four guiding features common too, #265 to #268; videos: "Only new videos".)
+
+Answered: (3a, 1 January: "3x3 QA approves them": 2x2 1.30, Skewb 1.30, bandaged 2.35. To infra and the 3x3 QA.)
+
+2t. *Notification.* **[3x3 app]** (31 December, 22:31) 1.39 is live: links that open a ready cube at a step (#219) and the speed "Quick" (#225). The 3x3 guide has no such links yet (its Guide is closed). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+2q. *Notification.* **[All apps]** (31 December, 17:53) #226 is live in all five apps: a green "?" with help in English and Hebrew. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+2r. *Notification.* **[Polaris]** (31 December, 18:20) App 1.23 and the guide's links into the app (#220) are live and checked: try any ▶ under a picture. https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/
+
+2p. *Notification.* **[Polaris]** (31 December, 16:46) All finished Polaris work is on main, and the new guide is live: https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/ . Still in work: links from the guide into the app (#220), the app's copy of the new texts, and the clips (#237: "Elevator" shows the old Step 3, don't upload it).
+
+2o. *Notification.* **[Polaris app]** (31 December, 13:53) 1.21 is live on your "Publish 1.21": clearer arrows (#218). https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
 Answered: (28 December, 13:12 UTC, "Yes": "Under construction" goes from the Polaris guide in the list of guides; passed to the Polaris QA.)
 
@@ -133,6 +170,51 @@ Answered: (play mode in the other apps, 29 December: "Yes". Skewb, bandaged, Pol
 Answered: ("But if you fix app then also add the logo", 29 December: all five live apps have it on the first screen, not while guiding; told him, and infra keeps it.)
 
 Answered: (29 December: "Yes, logo in movie is ok , Polaris clip is ok". The 2x2 sample approved; the three Polaris voices approved, hw told the drafts may go.)
+
+Answered: (#219, 31 December: "Only on new publish". #225, 31 December: "Yes". To infra and the 3x3 QA.)
+
+Answered: (notifications 1x, 2h, 2k, 2m shown to Boaz with "Queue", 31 December.)
+
+Answered: (31 December, the Polaris guide's effort: its record shows medium; the QA is asked to let the Guide begin.)
+
+Answered: (31 December, the Polaris video's model: Boaz: "Polaris video fixed"; its record shows Opus.)
+
+Answered: (#224, 31 December, in the Polaris chat: without Auto too it stays paused; to infra.)
+
+Answered: (#226, 31 December, in the Polaris app's chat: "Button in nice color": a "?" button, not in the menu; to infra. Colour and place: show a picture first.)
+
+2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
+
+
+2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no. The same chat also asks about the length of the "sharp moves" clip (up to about 28 minutes of drawing on your computer): answer both there.
+
+Answered: (2f and 2i, 1 January: yes, the Tutorial link and Skip intro in all apps; with six more Polaris features: #230, #257 to #263. Infra looks first, builds nothing yet.)
+
+Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all cubes; to infra.)
+
+
+
+2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
+
+Answered: (#255: Boaz closed it on their word in the 3x3 app chat, "Works", "Close both", 31 December.)
+
+2u. *Question.* **[Polaris]** (1 January, 02:10) The red "under construction" flag is off the Polaris app. Take it off the Polaris guide in the list of guides too? Yes or no.
+
+Answered: (#226, 31 December, in the infra chat, to colour, place and text: "Green". Infra builds the common part in green, then the Polaris app takes it.)
+
+
+Answered: (the manager's timer, 31 December: "if message arrive you wake up according to rules, and you listen to git inbox, just no periodic time that wake for nothing"; the ring to the manager asked of infra.)
+
+
+Answered: (the home computer, 31 December: it listens by itself, a wait that ends only with a message; no script needed.)
+
+2v. *Task.* **[Bandaged 3x3 guide]** (1 January, 02:25) Its chat is on high effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi
+
+2w. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
+
+3f. *Question.* **[3x3 app]** (1 January, 04:49) Hidden faces (#258/#268): when may they change? Suggested: only when a new piece begins, softly, never during the moves (about 18 changes in a solution). OK?
+
+Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

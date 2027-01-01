@@ -21,6 +21,7 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | `src/version.js` | **the version**, x.y, shown at the top (Boaz, issue 98). Every push that changes the app needs a higher one: `python3 tools/app-version-check.py` |
 | `src/notes.js` | what the menu says (`apps/shared/menu.js`): one line for each version, and "about" |
 | `src/colours.js` | the start colour of Advanced, and the guide's words and pictures in other colours |
+| `src/link.js` | a link into the app (#219): `#ready=c06&step=2.3&way=advanced` opens the ready cube c06 at Step 2, its third corner. An id in `cubes.json` never changes; `node test/link.mjs list` shows every address |
 | `src/lasting.js` | the last cube and My cubes on the private Claude page: kept in that page's own store too. On the site it does nothing |
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`) |
@@ -75,6 +76,7 @@ node test/hebrew.mjs                      # every text has its Hebrew
 node test/hand.mjs                        # entered by hand: no false alarm on 500 cubes, every kind of fault is caught and said, also in Hebrew
 NODE_PATH=$(npm root -g) node test/hand.cjs                       # the page "Enter your cube" as a reader uses it: undo, a reload, Back, narrow, on its side, both languages
 NODE_PATH=$(npm root -g) node test/look_hand.cjs OUTDIR           # pictures of it, a sheet for each phone
+node test/link.mjs                        # the links into the app: every id is still there with the same cube, each step opens its page, and so does every link of the guide
 node test/legal.mjs                       # real cubes pass, impossible ones are found
 node build/bank.mjs check                 # the ready cubes need every case
 python3 test/cube_model.py                # the app's cube = the guide's model.py
@@ -92,6 +94,8 @@ node test/wrong_photos.mjs [ASSEMBLE.js]    # one face twice, a face of another 
 NODE_PATH=$(npm root -g) node test/browser.cjs DIR/0 [OUTDIR]     # the whole page, phone size (PART=1..4: a part; "-" for DIR: no photos)
 NODE_PATH=$(npm root -g) node test/voice_play.cjs OUTDIR          # the recorded clips really play (OUTDIR: from build/preview.py)
 NODE_PATH=$(npm root -g) node test/last.cjs [OUTDIR]              # My cubes, names, a reload: no cube is lost, also where the browser keeps nothing
+NODE_PATH=$(npm root -g) node test/reload.cjs                    # a reload in the middle of a page: the same turn, the same cube (#223)
+NODE_PATH=$(npm root -g) node test/sideways.cjs [OUTDIR]          # a phone on its side, and Back on every page (#263, #231)
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]            # after a new version is pushed: a browser with the old files still starts, with the cube
 NODE_PATH=$(npm root -g) node test/one_voice.cjs                  # only the recorded voice, never the phone's own, also when the clips come late or never
 NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced starts from what is done already, Beginner from white
@@ -114,12 +118,12 @@ node test/ways.mjs [TRIES] [SEED]                                  # changes bet
 NODE_PATH=$(npm root -g) node test/ways_look.cjs OUTDIR [he]       # pictures of such a change in the middle of a row of moves
 NODE_PATH=$(npm root -g) node test/ways.cjs OUTDIR [six photos]    # pictures of the first screen, with the five ways to a cube
 NODE_PATH=$(npm root -g) node test/first.cjs [OUTDIR]             # the button back: to the start of the step, then to the step before
-[ONLY='the end'] NODE_PATH=$(npm root -g) node test/auto.cjs [OUTDIR or -] [address]   # Auto, the play mode, and the speed (#211, #212, ../PLAY-MODE.md): every state and button, the break at three speeds, what ends and holds it, a whole solution with one tap, small and sideways screens, Hebrew
+[ONLY='the end'] NODE_PATH=$(npm root -g) node test/auto.cjs [OUTDIR or -] [address]   # Auto, the play mode, and the speed (#211, #212, ../PLAY-MODE.md): every state and button, the break at four speeds, what ends and holds it, a whole solution with one tap, small and sideways screens, Hebrew
 NODE_PATH=$(npm root -g) node test/fast.cjs [OUTDIR or -] [address]   # fast forward: silent and three times as fast to the start of the next sub-step, and nothing waits on the way; how fast the machine draws doesn't count
 python3 ../../tools/beginner-3x3/app_test/broken.py                    # the app broken on purpose, one address for each fault: 157 and fast.cjs must complain
 NODE_PATH=$(npm root -g) node test/skip.cjs [OUTDIR]              # the button to the next of the six steps, in both ways, on five screens
 NODE_PATH=$(npm root -g) node test/sound.cjs [OUTDIR]             # the speaker at the top: off at once, the step goes on, the choice holds; the language in the middle; the camera button on phones
-NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is off: the text rolls, Next at any moment, scrolling back, the three speeds; the voice off and on in the middle
+NODE_PATH=$(npm root -g) node test/pace.cjs                       # the voice is off: the text rolls, Next at any moment, scrolling back, the four speeds; the voice off and on in the middle
 NODE_PATH=$(npm root -g) node ../../tools/beginner-3x3/app_test/flash_look.cjs DIR OUTDIR   # the outline flashes until its sentence ends, and only the one that is named (DIR: from build/preview.py); a minute
 NODE_PATH=$(npm root -g) node test/picture_lost.cjs               # the phone takes the drawn picture away (page in the background): the cube is still there, the same, also in the middle of a turn (issue 100)
 NODE_PATH=$(npm root -g) node test/pace_look.cjs OUTDIR           # pictures of it on six screens
@@ -151,7 +155,7 @@ Before a push, on a copy that later work does not disturb: `test/run_one.sh` (it
 
 It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above, three at a time (about 4 minutes), and looks at the site itself. `--quick`: only the site.
 
-- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3-app`; how they work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+- **DIR:** the sets of photos, below. The issues it reads by itself (`gh api`), those with the label `3x3-app`; how they work: `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, section 1.
 - **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number. Before you trust it, see it say OPEN on the app of today and FIXED on a copy where you made the change in a crude way.
 - `NO STATUS`: an open issue must have exactly one of `todo`, `working`, `blocked`, `live-check`. The tests look at the app as a new phone at the normal address: what is hidden is not live.
 - `TO MARK`: fixed on the site: give it the label `live-check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.
@@ -173,7 +177,7 @@ It says which version is on the site and if it is new since the last QA (`test/q
 | `DIR/black/N` | made-up cubes with black lines | `python3 test/make_photos.py DIR/black 0 9` (always the same ones) |
 | `DIR/plain/N` | made-up cubes without stickers | `python3 test/make_photos.py DIR/plain 0 3 stickerless` |
 | `DIR/real/NAME` | Boaz's own cubes: `gan` (no stickers), `white` (white body, marks, a hand in the photo) | Drive, `My-Videos-ai/3x3/Photos of the cubes`: not in git |
-| `test/sets/NAME`, in the repository | **every set of Boaz's that was once read wrong** (Boaz, 2026-12-26): `white-shine` (the white cube, a lamp shines on some stickers, #134; as from the iPhone, with its colour profile, without EXIF) | read always, also without DIR: `node test/photo_sets.cjs` |
+| `test/sets/NAME`, in the repository | **every set of Boaz's that was once read wrong** (Boaz, 2026-12-26): `white-shine` (the white cube, a lamp shines on some stickers, #134; as from the iPhone, with its colour profile, without EXIF), `black-shine` (the black cube, a lamp on most stickers, also the middle ones, #255) | read always, also without DIR: `node test/photo_sets.cjs` |
 
 - A set that is read wrong: agree with Boaz on the right cube, then its six photos go in a new folder of `test/sets`, `1.jpg` to `6.jpg`, 1200 px wide, without EXIF, with a `truth.json`: `seen` = the nine letters of each photo, row by row, read by eye; `fits` = are they one real cube; `cubes` = how many real cubes have these six faces, if more than one (`node test/photo_fit.mjs truth.json` counts them). `node test/glare.cjs FOLDER` says which stickers are read wrong, and the colour seen there. The photos of `white` are not one real cube: there every square must be read right, and the page must say that the photos don't fit.
 - The made-up "bright" cubes (4 and 9) have burnt-out colours: there the page may ask for new photos.

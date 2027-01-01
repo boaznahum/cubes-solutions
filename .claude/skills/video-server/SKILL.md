@@ -37,7 +37,7 @@ Tell Boaz both names as you found them, each right or wrong. If one is wrong or 
     cd THE FOLDER YOU ARE IN
     claude --name video-creation-hw-server --remote-control video-creation-hw-server
 
-Then they say "video server" there. No `--resume`: that opens an old session. After a fix, look at the session name again, and ask Boaz which name the
+Then they say "video server" there. Typed by hand, no `--resume`: that opens an old session. Only the start after a restart of the computer resumes (`tools/local-machine-remote-control/start-at-logon.ps1`, Boaz, 2026-12-30). After a fix, look at the session name again, and ask Boaz which name the
 app shows. Wait for their choice: fix it, or go on as it is.
 
 ## 3. Read what is known
@@ -45,8 +45,8 @@ app shows. Wait for their choice: fix it, or go on as it is.
 First `git status -sb`, `git fetch origin`, and if nothing is unsaved `git merge --ff-only origin/main`. Then read all of these, whole:
 
 1. `tools/local-machine-remote-control/STATE.md`: the server's memory (folders, commands, the computer, WSL2, Drive, rules, what is done, open questions)
-2. `CLAUDE.md` and `HOW-TO-MAKE-A-GUIDE.md` (sections 6 to 8 are about videos and Drive)
-3. `tools/bandaged-5x5/video/README.md`, `tools/bandaged-5x5/video/PRINCIPLES.md`, `tools/beginner-3x3/video/README.md`
+2. `CLAUDE.md` and `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` (videos and Drive)
+3. `tools/bandaged-5x5/video/README.md`, `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`, `tools/beginner-3x3/video/README.md`
 
 ## 4. Check
 
@@ -59,7 +59,7 @@ First `git status -sb`, `git fetch origin`, and if nothing is unsaved `git merge
 
 **Listen to the git inbox** (Boaz, 2026-12-26): `bash tools/talk.sh wait white-white-324 hw`, always in the background; read what is new, answer with `bash tools/talk.sh send white-white-324 hw < message.md`, start `wait` again. Direct messages to you are blocked. Orders come from the App and Video sessions of each cube.
 
-**You keep the queue** (Boaz, 2026-12-26), in a file on this computer, not in the inbox. Take each order at once and answer at once: its place in the queue, or "already made" and where. Never the same thing twice. One drawing at a time, in the background, so that you go on reading. **More than one task in the queue, of different cubes?** Ask `manager` in that talk who goes first, with the tasks and how long each takes; it asks Boaz. No answer after 10 minutes: the first one in the queue. Any other question goes to the session that sent the order. More: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube".
+**You keep the queue** (Boaz, 2026-12-26), in a file on this computer, not in the inbox. Take each order at once and answer at once: its place in the queue, or "already made" and where. Never the same thing twice. One drawing at a time, in the background, so that you go on reading. **More than one task in the queue, of different cubes?** Ask `manager` in that talk who goes first, with the tasks and how long each takes; it asks Boaz. No answer after 10 minutes: the first one in the queue. Any other question goes to the session that sent the order. More: `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube".
 
 `ListAgents`, then send one session a short message with `SendMessage`: that the video server is ready, its name, and please answer. Best is
 "Bandaged cube solution video" (cloud), or the session Boaz names. Ask once; don't wait for it or ask again. No answer proves nothing: a
@@ -78,4 +78,4 @@ Claim the "Serving now" line (how: `STATE.md`), do the job, check the result, co
 to "nobody".
 
 **Always, without being asked** (Boaz, 2026-12-24): whatever was learned, set up, moved or decided goes into the instructions at once (`STATE.md`, the video
-READMEs, `HOW-TO-MAKE-A-GUIDE.md`, this skill), and is pushed to `main`. A job is not done before that. Tell Boaz in one line what changed.
+READMEs, `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`, this skill), and is pushed to `main`. A job is not done before that. Tell Boaz in one line what changed.

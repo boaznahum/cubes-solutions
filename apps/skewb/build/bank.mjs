@@ -18,7 +18,7 @@ else {
     if (!best) throw new Error('none for ' + name);
     used(best[1]).forEach(x => seen.add(x)); return { name, colours: packed(best[0]) };
   });
-  fs.writeFileSync(FILE, JSON.stringify(list, null, 1) + '\n');
+  fs.writeFileSync(FILE, JSON.stringify(list.map((c, i) => ({ id: 'c' + String(i + 1).padStart(2, '0'), ...c })), null, 1) + '\n');
 }
 const miss = cases.map(id).filter(c => !seen.has(c));
 const less = JSON.parse(fs.readFileSync(FILE, 'utf8')).filter(c => !every(solve(ready(c)))).map(c => c.name);

@@ -1,0 +1,76 @@
+# Part 2: step 1, slowly. You can change any text here. do = these moves, each with its arrow and its letter.
+# The same solve as in the story (solve.txt, line 1). In colour: the corners that matter. Grey: everything else.
+
+voice Umbriel
+
+title Step 1: the corners
+show after-mix
+text Step 1, slowly: the corners.
+goal corners
+text Goal: all eight corners in their own places.|How a corner is twisted doesn't matter. The stars and the leaves don't matter yet.
+
+title The moves
+show solved open
+text We need only one corner for the moves: the Right corner.|It is at the top front right.
+text R: one click clockwise, as you look straight at the corner.
+do R
+text R prime: one click the other way.
+do R'
+text y: the whole puzzle a quarter to the left.|The right side is the new front.
+do y
+text y2: the whole puzzle half way round.
+do y2
+
+title Which corner comes next?
+map 1
+text Here is a simple cube with the same eight corners, white at the bottom.|It is our map.
+text Around the white side the corners come in this order.|The next corner always shares two colours with the last one.
+
+title The first corner
+show after-mix
+text Take any corner with white. Ours is white, red and green.
+do hold:F,D
+outline white red green
+text Hold the puzzle so that it is at the bottom front right.|We call this place Down. So the first corner is done.
+
+title The second corner
+text Turn the whole puzzle: y. The place beside our corner|is waiting for the next one.
+do y
+map white red green
+text The map says: next comes white, green and orange.
+outline white green orange
+text It is at Down already. So there is nothing to do.
+
+title The third corner
+text Again y.
+do y
+map white green orange
+text Next comes white, orange and blue.
+outline white orange blue
+text It is at the top back right. R brings it down.
+do R
+
+title The fourth corner
+text Once more y.
+do y
+map white orange blue
+text Next comes white, blue and red.
+outline white blue red
+text It is at the Left corner. R prime brings it down.
+do R'
+text Its white looks to the front, not down. That is fine:|only the place matters in this step.
+
+title All eight
+outline corners
+text The four white corners are in place.|Then the other four are in place too. It is always so.
+
+title One more case
+show hidden
+outline white green orange
+text Only the second corner can hide: behind the first one, at the bottom back left.
+text Then bring it to the top first: y2, R, y2.|And now down as always: R.
+do y2 R y2 R
+
+title Step 1 is done
+show after-1
+text All eight corners are in their places.|Next come the stars.

@@ -24,7 +24,7 @@ const faults = p => p.evaluate(() => {
   const site = await open(), errors = [], page = async (...a) => { const p = await site.page(...a); errors.push(p.errors); return p; }; if (out) fs.mkdirSync(out, { recursive: true });
   const screens = [[390, 664], [320, 568], [844, 390]].flatMap(s => [[...s, false], [...s, true]]).map(([w, h, he]) => async () => {
     const p = await page('', look(w, h)), where = `${w}x${h}${he ? ' Hebrew' : ''}`; if (he) await hebrew(p);
-    const button = () => p.evaluate(() => ['menuBtn', 'version', 'tools', 'lang'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); }).join(' '));
+    const button = () => p.evaluate(() => ['menuBtn', 'helpBtn', 'version', 'tools', 'lang'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); }).join(' '));
     for (const screen of ['first', 'guiding']) {
       if (screen === 'guiding') { await ready(p, 3); await p.waitForTimeout(400); }
       const a = await button(); await p.evaluate(() => { document.getElementById('menuCss').disabled = true; }); const b = await button(); await p.evaluate(() => { document.getElementById('menuCss').disabled = false; }); ok(a === b, `${where}, ${screen}: the first line jumps when the menu's looks arrive: ${b} -> ${a}`);

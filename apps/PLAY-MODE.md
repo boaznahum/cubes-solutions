@@ -18,10 +18,12 @@ Boaz, 2026-12-29: "speed mode is only when voice is off I think it is a bug", an
 - **One button in place of three:** it shows the speed that is chosen, three bars and the word. Each tap is the next one: Slow, Normal, Fast, and Slow again. Hebrew: לאט, רגיל, מהר.
 - **It works with the voice too.** One choice for both, kept for the next visit under the same name as before (`<app>-pace`).
 
-| | Slow | Normal | Fast |
-| --- | --- | --- | --- |
-| The voice (`spoken`) | 0.75 | 1 | 1.25 |
-| Turns, pauses, arrows, the break of Auto, the time to read (`reader`) | 0.6 | 1 | 1.7 |
+| | Slow | Normal | Quick (#225) | Fast |
+| --- | --- | --- | --- | --- |
+| The voice (`spoken`) | 0.75 | 1 | 1.12 | 1.25 |
+| Turns, pauses, arrows, the break of Auto, the time to read (`reader`) | 0.6 | 1 | 1.3 | 1.7 |
+
+- **A fourth speed, between Normal and Fast** (#225; Boaz, 2026-12-30: "I want something between normal and fast, additional level", "start with the Polaris application"). The word "Quick", in Hebrew זריז, and its two numbers are a proposal, not his word. An app has it as soon as its `spoken` has `quick` and it gives `PACE` to `Speed` (step 3 below); until then it has three speeds and three bars.
 
 - The voice changes less than the rest, or it isn't clear any more. Its pitch stays.
 - **A tap in the middle of a sentence** changes it at once; the sentence isn't said again.
@@ -70,8 +72,8 @@ On the very first page "To the start of the step" and "Back" are grey, as before
 
 ## What ends Auto, and what doesn't
 
-- **Ends it:** the switch, the solved cube, "I'm lost", "Start again", "New cube", a reload. It is not kept for the next visit.
-- **Only holds it:** Pause; the open menu (closed: it goes on by itself); a locked phone or another app in front (back again: it waits for "Go on").
+- **Ends it:** the switch, the solved cube, "I'm lost", "Start again", "Home", a reload. It is not kept for the next visit.
+- **Only holds it:** Pause; the open menu (closed: it goes on by itself); a locked phone or another app in front (back again: it waits for "Go on"; without Auto too, #224, in `bar.js`).
 - **Changes nothing:** the voice, the language, the way (Beginner, Advanced), Slow, Normal, Fast.
 - **The screen of the phone stays on** while it plays, because nobody taps (`navigator.wakeLock`); not on Pause. Not tried on a real iPhone yet.
 
@@ -79,9 +81,9 @@ On the very first page "To the start of the step" and "Back" are grey, as before
 
 The file makes the group with both buttons, their words and their looks, the length of the break, and keeps the screen on. **An app takes the whole file and changes nothing in it.**
 
-1. `src/pace.js`: `autoBreak: 1500, autoTurn: 1000, autoLongest: 6000, autoLook: 3000, spoken: { slow: .75, normal: 1, fast: 1.25 }`. `index.html`: the group is `<div id="pace" data-own></div>` in `#cubebox`; the three old buttons and the looks of `#pace` go away (Polaris has it at the top left: it comes to the corner too).
+1. `src/pace.js`: `autoBreak: 1500, autoTurn: 1000, autoLongest: 6000, autoLook: 3000, spoken: { slow: .75, normal: 1, fast: 1.25 }`. `index.html`: the group is `<div id="pace" data-own></div>` in `#cubebox`; the three old buttons and the looks of `#pace` go away (in the Polaris it stays at the top left, also in Hebrew: the hidden faces and the corner "straight on" have the two corners below; one line of CSS).
 2. `src/app.js`: every app has the row of buttons from `apps/shared/bar.js` already. Give it `auto: { box: $('pace'), PACE }`, and take `const { auto } = bar;`. With that the switch, Pause, Next, the menu and "to the next step" do in Auto what the tables above say.
-3. After it: `import { Speed } from '../../shared/auto.js'`, `const speed = new Speed({ box: $('pace'), turned: to => { keep the choice; quiet(); } })`.
+3. After it: `import { Speed } from '../../shared/auto.js'`, `const speed = new Speed({ box: $('pace'), PACE, turned: to => { keep the choice; quiet(); } })`. With `PACE` the button has the speeds of the app's `spoken`: `quick: 1.12` in it is the fourth one (#225).
 4. At the end of a page (`go`): `await auto.rest(auto.after(turns), tempo, () => bar.gate, over)`. The page stays "busy" in the break, so Pause, the menu and >> work there as they do while it talks. At its beginning: `if (bar.looks(i))` the look at the cube, `PACE.autoLook`, without talk.
 5. The speed: `tempo()` is `PACE.reader[pace]`, with the voice too; `quiet()` calls `speed.show(pace)` and `Speed.spoken(voice.audio, PACE.spoken[pace])`, and hides nothing any more.
 6. `auto.end()` on the last page and where the guiding is stopped (`halt`).
