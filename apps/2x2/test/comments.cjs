@@ -150,10 +150,16 @@ const TESTS = {
   } },
   212: { says: 'the speed, also with the voice', test: async ({ page }) => {
     // One button, there with the voice and without it, and the recorded voice follows. All the rest: auto.cjs
-    const p = await page(); await ready(p, 5); const now = () => p.getAttribute('#speed', 'data-now'), l = [await p.locator('#speed').isVisible() && await now()]; for (let k = 0; k < 3; k++) { await p.click('#speed'); l.push(await now()); }
+    const p = await page(); await ready(p, 5); const now = () => p.getAttribute('#speed', 'data-now'), l = [await p.locator('#speed').isVisible() && await now()]; for (let k = 0; k < 4; k++) { await p.click('#speed'); l.push(await now()); }
     await p.evaluate(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.media = this; return play.call(this); }; }); await p.click('#speed'); await p.click('#pause'); await p.click('#pause'); await p.waitForFunction(() => window.media, null, { timeout: 30000 }); await p.waitForTimeout(300); const rate = await p.evaluate(() => window.media.playbackRate);
-    await p.click('#sound'); l.push(await now()); return [l.join() === 'normal,fast,slow,normal,fast' && rate === 1.25, `with the voice, tap by tap, then without it: ${l.join(', ')}; the voice at Fast: ${rate} times`];
+    await p.click('#sound'); l.push(await now()); return [l.join() === 'normal,quick,fast,slow,normal,quick' && rate === 1.12, `with the voice, tap by tap, then without it: ${l.join(', ')}; the voice at Quick: ${rate} times`];
   } },
+  256: { says: 'in the list of ready cubes, Back at the top, not at the bottom', test: async ({ page }) => {      // on a 320 px phone: whole on the screen when the list opens, still there at its end, and it leads to the first screen
+    const p = await page('', { ...devices['iPhone 13'], viewport: { width: 320, height: 568 } }), at = () => p.evaluate(() => { const b = document.getElementById('bankBack'), q = b.getBoundingClientRect(); return !!(b.compareDocumentPosition(document.getElementById('list')) & 4) && q.top >= 0 && q.bottom <= innerHeight && q.height >= 44 && document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2) === b && document.documentElement.scrollWidth <= innerWidth; }), got = [];
+    await p.click('#choose'); await p.waitForSelector('#list button'); got.push(await at()); await p.evaluate(() => scrollTo(0, 1e6)); await p.waitForTimeout(200); got.push(await at()); await p.click('#bankBack'); got.push(await p.isVisible('#photos')); return [got.every(Boolean) && !p.errors?.length, `first, at the end of the list, back: ${got}`];
+  } },
+  219: { says: 'a link opens a ready cube at a step', test: async () => new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, '../../shared/test/link.cjs'), '2x2', ...(args.includes('live') ? ['live'] : [])], { encoding: 'utf8' }, (e, out) => r([!e, out.trim().replace(/\n/g, '; ')]))) },      // which page each link opens: link.mjs
+  225: { says: 'a fourth speed, between normal and fast', test: async ({ page }) => { const p = await page(), l = []; await ready(p, 5); for (let k = 0; k < 4; k++) { l.push(await p.getAttribute('#speed', 'data-now')); await p.click('#speed'); } return [l.join() === 'normal,quick,fast,slow' && !p.errors.length, `the button: ${l}`]; } },
   204: { says: '"My cubes": Back at the top', test: async ({ page }) => {
     // Twelve cubes with a name, so the list is longer than the screen; the smallest phone too, both languages, and the empty list
     const wrong = [];
