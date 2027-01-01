@@ -54,7 +54,7 @@ async function shown(p, photos) {
 /** The page's address without the cube. */
 const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
 // Issues whose test is a file of its own; all of these are in qa.py
-const ELSEWHERE = { 271: 'test/cube_zoom.cjs', 268: 'test/view.mjs', 272: 'test/settings.cjs', 266: 'test/signs.mjs, test/settings.cjs', 267: 'test/tutorial.cjs', 230: 'test/lesson.mjs, test/tutorial.cjs', 259: 'test/script.mjs', 258: 'test/view.mjs', 265: 'test/script.mjs, test/arrows.cjs', 257: 'test/moves.mjs, ../shared/test/moves_page.cjs', 260: 'test/moves.mjs', 231: 'test/sideways.cjs, ../shared/test/_back.cjs', 263: 'test/sideways.cjs', 224: '../shared/test/bar.cjs', 226: '../shared/test/help.cjs', 232: '../shared/test/_kept.mjs', 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube", 211: 'test/auto.cjs', 212: 'test/auto.cjs' };
+const ELSEWHERE = { 268: 'test/view.mjs', 272: 'test/settings.cjs', 266: 'test/signs.mjs, test/settings.cjs', 267: 'test/tutorial.cjs', 230: 'test/lesson.mjs, test/tutorial.cjs', 259: 'test/script.mjs', 258: 'test/view.mjs', 265: 'test/script.mjs, test/arrows.cjs', 257: 'test/moves.mjs, ../shared/test/moves_page.cjs', 260: 'test/moves.mjs', 231: 'test/sideways.cjs, ../shared/test/_back.cjs', 263: 'test/sideways.cjs', 224: '../shared/test/bar.cjs', 226: '../shared/test/help.cjs', 232: '../shared/test/_kept.mjs', 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube", 211: 'test/auto.cjs', 212: 'test/auto.cjs' };
 const TESTS = {
   1: { says: 'say the role of a layer first, then its colour', test: async ({ steps }) => {      // "the first layer, the white one", "the last layer, the yellow one": in both ways, for every start colour, and it is true
     const wrong = [], all = await steps(), missing = [];
@@ -575,6 +575,21 @@ const TESTS = {
       }, [voice, after, skips]); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.taps} pages, ${r.many} of them with more turns than one`;
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `the next page at once, with its cube: ${told.join('; ')}`];
+  } },
+  271: { says: 'a smooth zoom when the hidden faces appear or disappear', test: async ({ page }) => {      // through a whole cube, voice off: when the hidden faces of a page are others, the picture starts at the size and place that was there, ends at the new one, and has sizes in between
+    const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); await p.click('#sound');
+    const r = await p.evaluate(async () => {
+      const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), $ = id => document.getElementById(id), D = Drawing.prototype, { show, film } = D, bad = [], spot = d => [d.s, d.ox, d.oy], near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < .5);
+      let last = null, faces = null, zooms = 0, grew = 0, pictures = 0;
+      D.show = function (...a) { const out = show.apply(this, a); if (this.el.id !== 'cube') return out; if (faces !== null && faces !== this.faces) bad.push(`from "${faces}" to "${this.faces}" in one jump`); faces = this.faces; last = spot(this); return out; };
+      D.film = function (...a) {
+        const from = last, draw = film.apply(this, a); if (!draw) return draw; let first = true; zooms++; faces = this.faces;
+        return f => { if (first && from) { first = false; draw(0); if (!near(spot(this), from)) bad.push('it does not start where the cube was'); draw(1); const end = spot(this), seat = this.seat, k = devicePixelRatio || 1; if (!near(end, [seat.s, seat.ox, seat.oy].map(v => v * k))) bad.push('it does not end at the new place'); draw(.5); if (Math.abs(end[0] - from[0]) > 1) { grew++; if (Math.abs(this.s - (from[0] + end[0]) / 2) > Math.abs(end[0] - from[0]) / 3) bad.push('no size in between'); } } pictures++; draw(f); last = spot(this); };
+      };
+      for (const t0 = performance.now(); performance.now() - t0 < 30000 && zooms < 8;) { if (!$('next').disabled) $('next').click(); await new Promise(r => setTimeout(r, 350)); }
+      return { bad, zooms, grew, pictures };
+    });
+    return [!r.bad.length && r.zooms > 3 && r.grew > 0 && r.pictures > r.zooms * 2 && !p.errors.length, r.bad.slice(0, 3).join('; ') || `${r.zooms} times other hidden faces, ${r.grew} of them with another size, ${r.pictures} pictures on the way; no jump ${p.errors.join(' ')}`];
   } },
   188: { says: 'enter the cube by hand, colour by colour, without photos', test: async ({ page }) => {      // a whole scrambled cube, side by side, as the turns say; the guiding begins with this cube. All the rest: hand.mjs, hand.cjs
     const p = await page(); if (!await p.locator('#byHand').count()) return [false, 'there is no button "By hand" on the first page']; await p.click('#byHand');
