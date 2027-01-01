@@ -1,4 +1,4 @@
-"""Check every guide page against the contents rule in HOW-TO-MAKE-A-GUIDE.md: every <h2>/<h3> has an id and a
+"""Check every guide page against the contents rule in how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md: every <h2>/<h3> has an id and a
 contents entry, and every section and sub-section ends with a "↑ Contents" link (an <h2> that goes
 straight on into its first <h3> needs none there: the section ends after its last <h3>).
 A contents box with data-short (only where Boaz agreed) needs the sections, and the sub-sections named "Step 1.1: ...", no others.

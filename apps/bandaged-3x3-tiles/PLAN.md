@@ -10,4 +10,4 @@
 | A4 (#250), round three: the Tutorial's lessons | not begun |
 | A5 (#251): the voice, and live in the lists of apps and guides | not begun |
 
-What is missing compared with the other apps: the column "Bandaged 3x3 app" in [the features](../HOW-TO-MAKE-AN-APP.md#the-features).
+What is missing compared with the other apps: the column "Bandaged 3x3 app" in [the features](../../how-to-create-a-cube/CAPABILITIES.md#the-features).

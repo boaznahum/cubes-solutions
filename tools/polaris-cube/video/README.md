@@ -1,6 +1,6 @@
 # The Polaris Cube videos
 
-Everything for the videos of the Polaris Cube. The rules: `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. Videos never go in git; they are in Google Drive.
+Everything for the videos of the Polaris Cube. The rules: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`. Videos never go in git; they are in Google Drive.
 
 ## The whole video: the story, Steps 1 to 3, and all joined
 

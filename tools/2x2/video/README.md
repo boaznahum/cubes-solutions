@@ -1,6 +1,6 @@
 # 2x2 videos
 
-The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/video/README.md); Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md).
+The videos of the guide `guides/2x2/`, made like the [3x3's](../../beginner-3x3/video/README.md); Boaz's rules for a video: [`HOW-TO-MAKE-A-VIDEO.md`](../../../how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md).
 
 **Status (2026-12-28, #167, #197):** all four parts are made, **English only**, in Drive, "2x2/Temp, not for YouTube". Part 3 is made again with the new Step 2, one corner first and then the other three (Boaz said yes). The solve is the same, so parts 1, 2 and 4 stay as they are. Nothing goes to YouTube.
 

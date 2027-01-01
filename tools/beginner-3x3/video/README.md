@@ -1,6 +1,6 @@
 # 3x3 beginner videos
 
-The videos of the guide `guides/beginner-3x3/`, made as the bandaged 5x5 ones (`tools/bandaged-5x5/video/`: its `PRINCIPLES.md` holds Boaz's rules for a video). A video is one small text file and one command:
+The videos of the guide `guides/beginner-3x3/`, made as the bandaged 5x5 ones (`tools/bandaged-5x5/video/`; `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` holds Boaz's rules for a video). A video is one small text file and one command:
 
 1. Edit the script, e.g. `part1-story.txt`: the texts, the times, the moves.
 2. `python3 make.py part1-story.txt` writes `part1-story.mp4` with the drawn cube: quick, to judge the story.

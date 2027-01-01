@@ -47,7 +47,7 @@ Nothing.
 - **[Clear 3x3 app]** (01 January, 02:51) Ready. Open https://claude.ai/code/session_01YRgLpcrL1yDjfq5XQB2v8m and type /clear.
 - **[Clear Bandaged 3x3 video]** (01 January, 02:40) Ready. Open https://claude.ai/code/session_01YRgLpbE3BE4o2u6yNRAFWT and type /clear.
 - **[Clear Cube manager]** (31 December, 22:27) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
-- **[Clear Cube infra]** (31 December, 22:33) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
+- **[Clear Cube infra]** (01 January, 03:25) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
 - **[Clear Polaris video]** (01 January, 02:13) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 - **[Clear Bandaged 3x3 QA]** (01 January, 02:40) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
 - **[Clear Bandaged 3x3 guide]** (01 January, 02:29) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
@@ -208,7 +208,7 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 
 2w. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
-2x. *Question.* **[Cube infra]** (1 January, 02:51) May infra begin with the four small or shared ones: sideways phone (#263), Back on every page (#231), Moves list (#257), clearer arrows (#260)? And is the 3x3 the model for the Tutorial (#230) and "say the moves first" (#259)? Infra advises yes to both.
+Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

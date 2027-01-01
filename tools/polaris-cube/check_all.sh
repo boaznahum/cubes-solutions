@@ -1,5 +1,5 @@
 #!/bin/bash
-# All checks of HOW-TO-MAKE-A-GUIDE.md for the Polaris guide, at the same time (about a minute; run it in the background).
+# All checks of how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md for the Polaris guide, at the same time (about a minute; run it in the background).
 # Run:  bash tools/polaris-cube/check_all.sh     It prints the end of each check, and its exit code.
 cd "$(dirname "$0")/../.." || exit 1
 export NODE_PATH=$(npm root -g)
