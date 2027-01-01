@@ -1,4 +1,4 @@
-Saved 2027-01-01 02:17 UTC, commit bd78cc0c
+Saved 2027-01-01 02:18 UTC, commit 2905b5fb
 
 # Memory of bandaged-3x3-tiles-planner (1 January 2027)
 ## Now
@@ -21,3 +21,4 @@ His start of it: "The 3x3 app is very nice ... the source and destination pieces
 ## My idea, not built and not told to him in full
 - yes only when a test proves it: a script goes through the list, and for each yes runs the test with the row's issue number in the app's test/comments.cjs; says OK, WRONG or NO TEST. The apps lack tests for many numbers. Then step 3 of CHECK-A-CUBE uses it.
 - Draft apps/shared/test/outlines.cjs APP [CUBES] [live], on my branch only. Finished run only for bandaged-3x3-tiles (3 cubes). beginner-3x3 was stopped before a result; the other four never ran. It reads the marks handed to show(), not what is drawn (the Polaris hides some inside show).
+- Done: the skill cube now says "sync" alone = the capabilities list (on main). Still waiting for his "go" to sync.
