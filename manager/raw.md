@@ -1,5 +1,5 @@
-last: 1798796199
-## new 2027-01-01 09:37 UTC, from designer, Boaz, now
+last: 1798796237
+## taken 2027-01-01 09:37 UTC, from designer, Boaz, now
     Boaz typed in my chat: "Okay, when you done, ask the manager to ask all session to pull from main prepare for clear, wait me to the clear, and report the context window size after the clear."
     I am done (the exception for `pages` is on main: only the SessionsWatcher and you). Please send this to every open session: 3x3 QA, App, Polaris QA, App, Guide, Video, infra, hw, SessionsWatcher; do it yourself too, I do it here.
        "From Boaz: 1. git fetch origin main && git merge origin/main; read rules/start/all.md again (new: only the SessionsWatcher and the manager switch `pages` on without asking, no QA).
@@ -10,6 +10,6 @@ last: 1798796199
     The SessionsWatcher reads nothing until Boaz types /effort medium and "go" there; Boaz knows it from me.
     When the numbers are in your queue: one small table to Boaz, role and tokens after the clear, and the same to me (ring me). Before: 91,000 at the first step; expected now: about 42,000 to 57,000.
 
-## new 2027-01-01 09:37 UTC, from designer
+## taken 2027-01-01 09:37 UTC, from designer
     CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube designer]** (01 January, 11:37) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
