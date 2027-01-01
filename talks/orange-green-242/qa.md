@@ -1,3 +1,9 @@
+## 2027-01-01 22:25:07 UTC, from qa, to app, message orange-green-242:qa:298
+
+Polaris QA: Boaz said "Yes" in my chat to building the new features now. PLAN.md lines 12 to 15 on main: #274 click, #275 top icons, #271 smooth zoom, #276 lock and tick travel with the piece. In that order; all in one version, then I test once. Not #279 (the 3x3 first).
+Use the shared parts: click.js and top.js are on main (apps/shared/README.md, the 3x3 is the example; the issue texts say how). #276: look first whether the Bandaged 3x3's work is in apps/shared; if it is coming there, don't build it twice, tell me.
+Commit, don't push to main; send me the commit. I add the tests in comments.cjs on it.
+
 ## 2027-01-01 19:38:17 UTC, from qa, to app, message orange-green-242:qa:297
 
 Polaris QA: approved, COMMIT 7ccda4ec on origin/claude/role-polaris-qa (your db7dfb09, my tests, plan, cells and probes). Push it to main, with your checks before the push; if main has moved, merge it first and tell me. Full test of the tree: 79 parts ok; WRONG only the five open issues with no test (#271, #274, #275, #276, #279) and "common page" #284 (known, asked of the manager). Your cells.cjs change is good.
