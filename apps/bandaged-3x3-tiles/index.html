@@ -76,7 +76,7 @@ main:has(:is(#check, #hand):not([hidden])) { padding-bottom: 0; } main:has(#chec
 #count { min-width: 3.8em; text-align: center; color: var(--muted); font-size: .8rem; white-space: nowrap; direction: ltr; } #lang2 { flex: none; width: 48px; min-height: 40px; padding: 0; display: grid; place-items: center; }
 #stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 25rem; } #stage > * { flex: none; } #stage > #cubebox { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; } #guide #cube { width: min(100cqw, 98cqh, 520px); max-width: none; aspect-ratio: 1 / 1.02; }
 #guide h2 { border: 0; margin: .3rem 0 0; padding: 0; font-size: 1.15rem; line-height: 1.5; height: 1.5em; white-space: nowrap; }
-#moves { direction: ltr; margin: 0; height: 1.6em; white-space: nowrap; text-align: center; font-size: min(1.15rem, 5vw); font-weight: 600; } #moves.many { font-size: min(1rem, 3.7vw); } #moves span { display: inline-block; padding: 0 .22em; border-radius: 6px; } #moves .was { color: var(--muted); font-weight: 400; } #moves .now { background: var(--accent); color: var(--bg); }
+#row { direction: ltr; margin: 0; height: 1.6em; white-space: nowrap; text-align: center; font-size: min(1.15rem, 5vw); font-weight: 600; } #row.many { font-size: min(1rem, 3.7vw); } #row span { display: inline-block; padding: 0 .22em; border-radius: 6px; } #row .was { color: var(--muted); font-weight: 400; } #row .now { background: var(--accent); color: var(--bg); }
 /* the sentences roll from the bottom up in the same place: those of this page dark, those before it pale; an empty box above them, so that the first one comes from below too */
 #told { height: 8.8em; margin: .1rem 0; font-size: .97rem; line-height: 1.35; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #told::-webkit-scrollbar { display: none; } #told::before { content: ''; display: block; height: 100%; } #told p { margin: 0; } #told p + p { margin-top: .22rem; } #told .old { color: var(--muted); opacity: .75; }
 #bar button:disabled { cursor: default; }
@@ -209,7 +209,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <h2 id="title"></h2>
     <div id="told" aria-live="polite"></div>
     <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas><div id="pace" data-own></div></div>
-    <p id="moves"></p>
+    <p id="row"></p>
     <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>
   </section>
