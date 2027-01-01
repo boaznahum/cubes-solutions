@@ -1,4 +1,4 @@
-Saved 2027-01-01 01:38 UTC, commit e05686aa1
+Saved 2027-01-01 01:40 UTC, commit 9381a42a1
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -26,3 +26,4 @@ Saved 2027-01-01 01:38 UTC, commit e05686aa1
 - #219 and #225: good in the 3x3 ("Close 219 and 225"), line ticked; the issues stay open for the other apps.
 - manager:62: Boaz: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model. infra:53: infra makes shared/moves.js and solid.js. Mine, done in 1167a5964: src/moves.js (MOVES, small), ring() in arrows.js, test/moves.mjs. Then, when infra gives its commit: put the button in the bottom right corner over the cube, draw solid() in render.js, 1.42. #230, #259 wait for Boaz.
 - Full qa.py on 1.41: 59 ok; the 3 red ones explained (a turn too slow and #157: a busy machine, both good alone; the common page; #256 not live). Told the QA (app:124). The common page is now how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md.
+- #265 (arrows in Step 2 and for the next corner in Step 6): done in 9381a42a1 for 1.42, script.mjs all right. #266, #267, #268: wait (infra's shared part, Boaz's word).
