@@ -2,6 +2,7 @@
 // Its words, looks and what it does are here; what belongs to one app comes in: menu({ version, guide, code, does: { en, he }, notes: [[version, English, Hebrew], newest first], photos, hold }).
 // photos: false: the app takes no photos, so "About" doesn't speak of them (#180).
 // hold(true): it opens, the guiding waits as with Pause; hold(false): it is closed, the guiding goes on where it was, if it was going on before; hold(false, true): the reader left for the guide or the page with all apps: it stays on Pause, because Safari may keep this page and show it again. The phone's Back closes it. The language is the one of <html lang>.
+// settings: what settings() of settings.js gives: then the menu has the line "Settings", with a gear (#272).
 // help: true, or the app's own part (help.js): the "?" beside the menu, "How to use the app" (#226). It opens in the same panel. Without it there is no "?".
 import { HELP_LOOKS, closes, help as helpText, name as helpName } from './help.js';
 
@@ -26,9 +27,9 @@ const APPS = 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', BOOK = 'M4 5a
 const make = (name, more = {}, ...inside) => { const e = document.createElement(name); for (const [k, v] of Object.entries(more)) k === 'class' ? (e.className = v) : k in e ? (e[k] = v) : e.setAttribute(k, v); e.append(...inside); return e; };
 const icon = (d, name = '') => { const s = document.createElementNS(SVG, 'svg'), p = document.createElementNS(SVG, 'path'); for (const [k, v] of Object.entries({ class: name, width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v); p.setAttribute('d', d); s.append(p); return s; };
 
-export function menu({ version, guide, code, does, notes, photos = true, help = null, hold = () => {} }) {
+export function menu({ version, guide, code, does, notes, photos = true, help = null, settings = null, hold = () => {} }) {
   const root = document.documentElement, home = document.querySelector('.home'), t = () => TEXT[root.lang === 'he' ? 'he' : 'en'];
-  document.head.append(make('style', { id: 'menuCss', textContent: help ? LOOKS + HELP_LOOKS : LOOKS }));
+  document.head.append(make('style', { id: 'menuCss', textContent: LOOKS + (help ? HELP_LOOKS : '') + (settings ? settings.looks : '') }));
   let button = document.getElementById('menuBtn'); if (!button) { button = make('button', { id: 'menuBtn', type: 'button' }); const link = home.querySelector('a'); link ? link.replaceWith(button) : home.prepend(button); }      // a page from before the menu
   let asks = null; if (help) { asks = document.getElementById('helpBtn'); if (!asks) { asks = make('button', { id: 'helpBtn', type: 'button' }); button.after(asks); } }
   let helps = false;      // the panel shows the help, not the menu
@@ -37,10 +38,11 @@ export function menu({ version, guide, code, does, notes, photos = true, help = 
     if (asks) { const on = !!panel && helps; asks.setAttribute('aria-label', on ? closes() : helpName()); asks.setAttribute('aria-expanded', String(on)); asks.replaceChildren(make('i', {}, on ? icon(CROSS) : '?')); asks.classList.toggle('on', on); } };
   const fill = () => {
     if (helps) { panel.replaceChildren(helpText(Array.isArray(help) ? help : [])); return; }
-    const w = t(), he = w === TEXT.he, fold = (name, d) => make('button', { class: 'm-row', type: 'button', 'aria-expanded': String(part === name), onclick: () => { part = part === name ? '' : name; fill(); panel.querySelector(`[data-part=${name}]`).focus(); }, 'data-part': name }, icon(d), make('span', {}, w[name]), icon(part === name ? UP : DOWN, 'm-end'));
+    const w = t(), he = w === TEXT.he, fold = (name, d) => make('button', { class: 'm-row', type: 'button', 'aria-expanded': String(part === name), onclick: () => { part = part === name ? '' : name; fill(); panel.querySelector(`[data-part=${name}]`).focus(); }, 'data-part': name }, icon(d), make('span', {}, name === 'settings' ? settings.name(he) : w[name]), icon(part === name ? UP : DOWN, 'm-end'));
     const go = e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); const own = ours; ours = false; close(true); if (own) location.replace(e.currentTarget.href); else location.assign(e.currentTarget.href); };      // in place of the menu's entry: Back from there opens the app, not its menu
     const link = (name, d, href) => make('a', { class: 'm-row', href, onclick: go }, icon(d), make('span', {}, w[name]), icon('M9 6l6 6-6 6', 'm-end m-go'));
     panel.replaceChildren(link('guide', BOOK, guide), link('apps', APPS, '../'),
+      ...(settings ? [fold('settings', settings.gear), ...(part === 'settings' ? [make('div', { class: 'm-in m-set' }, ...settings.rows(he))] : [])] : []),
       fold('notes', STAR), ...(part === 'notes' ? [make('div', { class: 'm-in' }, make('p', { class: 'now' }, w.now + ': ', make('bdi', {}, version)), make('ul', {}, ...notes.map(n => make('li', {}, make('b', {}, n[0]), make('span', {}, n[he ? 2 : 1])))))] : []),
       fold('about', INFO), ...(part === 'about' ? [make('div', { class: 'm-in' }, make('p', { class: 'made' }, w.made), make('p', {}, does[he ? 'he' : 'en']), make('p', {}, photos ? `${w.safe} ${w.photos}` : w.safe), make('p', {}, make('a', { href: code }, w.code)), make('p', { class: 'ask' }, w.ask, make('a', { href: 'mailto:' + MAIL, dir: 'ltr' }, MAIL)))] : []));
   };

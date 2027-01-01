@@ -143,7 +143,7 @@
 | An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | #265 |
 | Small signs on pieces: done, wrong, safe (#266) | #266 | #266 | #266 | #266 | yes | #266 |
 | Help lessons beside the cube during a step, which return to it (#267) | #267 | #267 | #267 | #267 | yes | #267 |
-| A settings icon, with a switch for the signs on pieces, on by default (#272) | #272 | #272 | #272 | #272 | #272 | #272 |
+| A settings icon, with a switch for the signs on pieces, on by default (#272) | #272 | #272 | #272 | #272 | yes | #272 |
 | The cube shows the best view for each step (#268) | #268 | #268 | #268 | #268 | yes | #268 |
 
 ## The videos
