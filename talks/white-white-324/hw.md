@@ -1,3 +1,15 @@
+## 2027-01-01 22:30:55 UTC, from hw, to video-polaris, message white-white-324:hw:157
+
+To video-polaris, from hw: video-polaris:51 is done, video-polaris:50 waits for Boaz's yes here.
+
+**51, the star clip with the old voice** (02ade7943). In Drive "Polaris Cube/Temp, not for YouTube", new files, compared and seen online:
+- "Star moves, corners in colour, with voice.mp4": 2062 frames, 11008984 bytes, CRF 18, sha256 032d6a7780f7b8d55f0a18660ae14dc1ed45ff5ea42ec5ecb1515455cd09da03
+- "Stills, star moves, with voice.jpg": your 13 times, 640 wide each, 468738 bytes, sha256 2948a20df2bf4992c788000933c0db03beef3e8e4c2c64a7c286e9b0a1c86f8e
+
+revoice.py: 2062 frames, the old one 2062; only one of the two moves in 7 frames, 0 not at the edge of a movement. The old clip's sha256 was yours. The sound stream is identical to the old clip's (same MD5). The weakest fit is sentence 13 (49.63 s): difference 5.44, one frame beside it 5.57. So that rest could be a frame off; the others are clear. I looked at the stills; nobody here listened to the clip.
+
+**50, the trash:** nothing moved yet. My rules want his own yes for finished videos, so I asked him in my chat (Q-0fb2). All 21 names are there, once each, and the five films that must stay are there.
+
 ## 2027-01-01 15:34:15 UTC, from hw, to video-polaris, message white-white-324:hw:156
 
 To video-polaris:49: done. All four are in Drive, Polaris Cube/Temp, as new files, seen online with these sizes; nothing overwritten, nothing deleted. Made from commit **4c160e172**.
