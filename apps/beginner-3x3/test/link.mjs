@@ -21,12 +21,13 @@ if (new Set(bank.map(c => c.id)).size !== bank.length) bad.push('an id is there 
 const stepsOf = (c, way) => made([first(ready(c).colours, way)], rules, 'bank');
 const open = hash => { const a = asked(hash), c = a && bank.find(c => c.id === a.ready); if (!c) return null; const steps = stepsOf(c, a.way), i = pageOf(steps, a.step); return i < 0 ? null : { i, steps, s: steps[i] }; };
 const is = (hash, what, good) => { const r = open(hash); if (!(r && good(r))) bad.push(`${hash}: not ${what}`); };
+const LAST = { beginner: 'c07', advanced: 'c06' };      // a cube with a Step 6: in Beginner c06 is solved after Step 5 (#278)
 is('#ready=c06', 'the first page', r => r.i === 0);
 for (const way of ['beginner', 'advanced']) {
-  const w = `&way=${way}`; for (const n of [1, 2, 3, 4, 5, 6]) is(`#ready=c06&step=${n}${w}`, `where step ${n} begins`, r => r.s.intro && STAGES[r.s.stage][0] === n && STAGES[r.steps[r.i - 1].stage]?.[0] !== n);
+  const w = `&way=${way}`; for (const n of [1, 2, 3, 4, 5, 6]) is(`#ready=${n === 6 ? LAST[way] : 'c06'}&step=${n}${w}`, `where step ${n} begins`, r => r.s.intro && STAGES[r.s.stage][0] === n && STAGES[r.steps[r.i - 1].stage]?.[0] !== n);
   for (const [n, count] of [[1, 3], [2, 4], [3, 4]]) { for (let k = 1; k <= count; k++) is(`#ready=c06&step=${n}.${k}${w}`, `piece ${k} of step ${n}`, r => STAGES[r.s.stage][0] === n && !r.s.intro && r.s.round !== r.steps[r.i - 1].round && r.s.count === k - (n === 1 ? 0 : 1)); if (open(`#ready=c06&step=${n}.${count + 1}${w}`)) bad.push(`step ${n}.${count + 1} opens a page, ${way}`); }
   is(`#ready=c06&step=4a${w}`, '4a', r => r.s.stage === 'up' && r.s.intro); is(`#ready=c06&step=4b${w}`, '4b', r => r.s.stage === 'sides' && r.s.intro); is(`#ready=c06&step=4.1${w}`, 'the dot', r => r.s.title === 'A dot'); is(`#ready=c06&step=4a.1${w}`, 'the dot', r => r.s.title === 'A dot');
-  is(`#ready=c06&step=6.2${w}`, 'the turn to the second corner', r => r.s.name === 'The next corner' && r.steps[r.i - 1].name === 'Turn the corner');
+  is(`#ready=${LAST[way]}&step=6.2${w}`, 'the turn to the second corner', r => r.s.name === 'The next corner' && r.steps[r.i - 1].name === 'Turn the corner');
 }
 for (const no of ['#ready=nothing', '#ready=c06&step=1.9', '#ready=c06&step=7', '#ready=c01&step=2.1', '#cube=x']) if (open(no)) bad.push(`${no} opens a page`);
 // every link of the guide opens a page
