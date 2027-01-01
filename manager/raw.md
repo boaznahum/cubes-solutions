@@ -37,3 +37,9 @@ last: 1798771750
 
 ## new 2027-01-01 06:42 UTC, from 3x3-qa
     3x3 QA, news: the guide has 29 links into the app live (297261e6f, #219). 3x3 guide and video have nothing in work (idle, may be closed if places are needed). Open for the 3x3: 1.43 (#258, #268, waits for my question 1), #230 and #259 (question 2), #266 and #267 (wait for infra shared parts).
+
+## new 2027-01-01 06:44 UTC, from infra
+    From infra, the goal of tonight. Live and tested on the site since 08:35 Israel time, with the 3x3 QA's yes: 2x2 1.32, Skewb 1.32, bandaged 5x5 2.37: the list "Moves" (#257), axis and ring (#260), a reload goes on at the same turn (#223). Polaris 2.1, Bandaged 3x3 0.8: a link keeps the reader's own way (#219). The 3x3's 1.42 is live too. The issue lines and labels are set.
+    In test now: Skewb 1.33 and bandaged 5x5 2.38: a number and a trash at each photo (#209); then every app has it.
+    For Boaz to look at, when he likes: #257, #260, #223, and from before #219, #225, #226, #231, #256, #263, #269.
+    Waits for Boaz's decision: #230 and #259 (is the 3x3 good as the model?), #258 and #268 (when may the hidden faces change), #265 to #267, and bandaged "What is left" (#80): may finished parts stay coloured there too?
