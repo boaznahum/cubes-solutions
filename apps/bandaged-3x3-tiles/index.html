@@ -27,7 +27,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 .home { white-space: nowrap; display: inline-flex; align-items: center; position: relative; } #version { margin-inline-start: 0; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
 #helpBtn { width: 40px; height: 44px; min-height: 48px; margin: -.5rem 0; margin-inline-end: 2px; padding: 0; border: 0; background: none; display: inline-grid; place-items: center; } #helpBtn i { display: grid; place-items: center; box-sizing: border-box; width: 26px; height: 26px; padding-top: 1px; border-radius: 50%; background: #0b8457; color: #fff; font: 700 17px/1 system-ui, sans-serif; }
 /* the logo (#214): at the top left, also in Hebrew; not where "I'm lost" stands: no room on a small phone. Tested by ../shared/test/logo.cjs */
-#logo { flex: none; width: 28px; height: 28px; margin-right: 12px; } .crumb > .home { margin-inline-end: auto; } [dir=rtl] #logo { order: 9; margin-right: 4px; } .crumb:has(~ #guide:not([hidden])) > #logo { display: none; }
+#logo { flex: none; width: 28px; height: 28px; margin-right: 12px; } .crumb > .home { margin-inline-end: auto; } [dir=rtl] #logo { order: 9; margin-right: 4px; } .crumb:has(> #tools:not([hidden])) > #logo { display: none; }
 #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
 #thumbs > div { border: 3px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); min-width: 0; }
 #thumbs > div > button { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; overflow: hidden; aspect-ratio: 1; position: relative; }
@@ -67,13 +67,30 @@ main:has(:is(#check, #hand):not([hidden])) { padding-bottom: 0; } main:has(#chec
 .naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }
 .top { display: flex; align-items: center; gap: .8rem; } .top button { flex: none; min-height: 44px; padding: .35rem .9rem; }      /* Back beside the heading: a long list never hides it (#204) */
 #tutorial h2, #library h2, #bank h2, #mix h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p { margin: .3rem 0; }
-#guide h2 { border: 0; margin: .1rem 0 .2rem; padding: 0; font-size: 1.15rem; } #tools { display: flex; align-items: center; gap: .3rem; } #count { margin-inline-start: auto; color: var(--muted); font-size: .8rem; white-space: nowrap; direction: ltr; } #tools .link { padding-inline: .2rem; }
-.how { display: flex; } .how button { border-radius: 0; padding: .2rem .4rem; min-height: 40px; font-size: .8rem; } .how button:first-child { border-start-start-radius: 10px; border-end-start-radius: 10px; } .how button:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; } @media (max-width: 340px) { #guide h2 { font-size: 1rem; } #tools { gap: .15rem; } .how button { padding-inline: .25rem; font-size: .75rem; } #count { font-size: .72rem; } } .how [aria-pressed=true] { background: var(--fg); color: var(--bg); }
-#moves.many { font-size: min(1rem, 3.7vw); }
-#told { height: 8.8em; overflow: auto; font-size: .97rem; line-height: 1.35; } #told p { margin: 0; } #told p + p { margin-top: .22rem; } #guide .cube { max-width: min(100%, 100svh - 21.6rem); aspect-ratio: 1 / 1.02; }      /* the text has its own height: the cube never moves (#32) */
-#moves { direction: ltr; margin: .1rem 0; height: 1.6em; white-space: nowrap; text-align: center; font-size: min(1.15rem, 5vw); font-weight: 600; } #moves span { display: inline-block; padding: 0 .22em; border-radius: 6px; } #moves .was { color: var(--muted); font-weight: 400; } #moves .now { background: var(--accent); color: var(--bg); } #guide .row { margin: .3rem 0; } #guide .row button { padding: .3rem .2rem; min-width: 0; min-height: 44px; } #back:disabled { opacity: .45; }
-main:has(#guide:not([hidden])) { padding-bottom: 0; } main:has(#guide:not([hidden])) .crumb { margin: 0; }
-@media (max-height: 480px) and (min-width: 560px) { #guide { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; align-content: start; } #guide > * { grid-column: 1; } #guide .cube { grid-column: 2; grid-row: 1 / 7; max-width: min(100%, 82svh); } #guide h2 { font-size: 1rem; } #told { font-size: .85rem; } #moves { font-size: .95rem; } }
+/* guiding: everything on one screen, the cube takes the room that is left; the text, the title and the moves keep their height, also empty: the cube never moves (#32) */
+.guiding .crumb { margin: 0; } .crumb a, #tools { white-space: nowrap; } #tools .link { padding: .3rem .35rem; } @media (max-width: 374px) { .guiding .crumb .link { font-size: .85rem; padding: .3rem .25rem; } } @media (max-width: 350px) { .guiding .crumb .link { font-size: .8rem; padding-inline: .2rem; } [dir=rtl] .guiding .crumb .link { font-size: .74rem; padding-inline: .15rem; } }
+.guiding #helpBtn { position: relative; } @media (max-width: 374px) { .guiding #menuBtn { width: 34px; margin-inline-start: -6px; } .guiding #helpBtn { width: 28px; } .guiding #helpBtn i { width: 24px; height: 24px; font-size: 16px; } .guiding #helpBtn::after { content: ""; position: absolute; inset: 0; inset-inline-end: -22px; } }      /* four links beside it: closer together, and the version stays (#98, #128). A tap on the version is a tap on the "?" */
+#head { display: flex; align-items: center; gap: .5rem; } .how { display: flex; flex: 1; } .how button { flex: 1; border-radius: 0; padding: .2rem .4rem; min-height: 40px; font-size: .9rem; } .how button:first-child { border-start-start-radius: 10px; border-end-start-radius: 10px; } .how button:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; } .how [aria-pressed=true] { background: var(--fg); color: var(--bg); }
+#count { min-width: 3.8em; text-align: center; color: var(--muted); font-size: .8rem; white-space: nowrap; direction: ltr; } #lang2 { flex: none; width: 48px; min-height: 40px; padding: 0; display: grid; place-items: center; }
+#stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 25rem; } #stage > * { flex: none; } #stage > #cubebox { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; } #guide #cube { width: min(100cqw, 98cqh, 520px); max-width: none; aspect-ratio: 1 / 1.02; }
+#guide h2 { border: 0; margin: .3rem 0 0; padding: 0; font-size: 1.15rem; line-height: 1.5; height: 1.5em; white-space: nowrap; }
+#moves { direction: ltr; margin: 0; height: 1.6em; white-space: nowrap; text-align: center; font-size: min(1.15rem, 5vw); font-weight: 600; } #moves.many { font-size: min(1rem, 3.7vw); } #moves span { display: inline-block; padding: 0 .22em; border-radius: 6px; } #moves .was { color: var(--muted); font-weight: 400; } #moves .now { background: var(--accent); color: var(--bg); }
+/* the sentences roll from the bottom up in the same place: those of this page dark, those before it pale; an empty box above them, so that the first one comes from below too */
+#told { height: 8.8em; margin: .1rem 0; font-size: .97rem; line-height: 1.35; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #told::-webkit-scrollbar { display: none; } #told::before { content: ''; display: block; height: 100%; } #told p { margin: 0; } #told p + p { margin-top: .22rem; } #told .old { color: var(--muted); opacity: .75; }
+#bar button:disabled { cursor: default; }
+.go:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; }
+#next.calls { animation: calls 1.4s ease-in-out 3; } @keyframes calls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) { #next.calls { animation: none; } }
+#bar { position: sticky; bottom: 0; background: var(--bg); padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); margin: .2rem 0 0; gap: .3rem; }
+#bar button { padding-inline: .3rem; } #bar :is(#first, #back, #pause, #fast, #skip) { flex: none; width: clamp(2.75rem, 12vw, 3.5rem); padding: 0; display: grid; place-items: center; }      /* symbols, so that Next has room for its word: to the start of the step, back, pause, Next, fast forward, to the next step */
+#bar button > * { pointer-events: none; }      /* a tap on the word of a grey button is no tap */
+#next svg { display: none; } @media (max-width: 345px) { #next { display: grid; place-items: center; } #next span { display: none; } #next svg { display: block; } }      /* six buttons: no room for the word there */
+#bar svg { width: 1.6rem; fill: currentColor; } #bar svg.line { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #bar :disabled svg { opacity: .3; } [dir=rtl] #bar :is(#first, #back, #skip, #next, #fast, #pause.on) svg { transform: scaleX(-1); }
+#fast { border-color: var(--accent); color: var(--accent); } #fast svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } #fast.on { background: var(--accent); color: var(--bg); }      /* filled while it runs */
+main:has(#guide:not([hidden])) { padding-bottom: 0; } @media (max-width: 340px) { #guide h2 { font-size: 1rem; } .how button { padding-inline: .25rem; font-size: .8rem; } } @media (max-height: 560px) { #stage #bar { padding: .3rem 0; } }
+#lost h2 { border: 0; margin: .3rem 0; padding: 0; } #lost p { margin: .3rem 0; } #lost .cube { max-width: min(100%, 48svh); }
+/* a phone on its side: the cube on the left, the rest on the right */
+@media (max-height: 480px) and (min-width: 560px) { main.guiding { max-width: 900px; } #stage { display: grid; min-height: 0; grid-template: auto auto minmax(0, 1fr) auto auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; } #stage > * { grid-column: 2; } #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; } #stage > #bar :is(#first, #back, #pause, #fast, #skip) { width: clamp(2.75rem, 6vw, 3.5rem); } #guide h2 { font-size: 1rem; } #told { height: auto; min-height: 0; font-size: .87rem; line-height: 1.3; } }
 #mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 40svh); }
 </style>
 <script>
@@ -84,7 +101,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <div class="crumb"><img id="logo" src="../../guides/assets/logo/logo-round-96.png" width="28" height="28" alt=""><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="helpBtn" type="button"><i>?</i></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button></div>
+  <div class="crumb"><img id="logo" src="../../guides/assets/logo/logo-round-96.png" width="28" height="28" alt=""><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="helpBtn" type="button"><i>?</i></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="out">Back</button><button class="link" id="restart">Home</button></span></div>
   <h1 id="name">Bandaged 3x3: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
@@ -154,13 +171,25 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <div class="row"><button id="no">Back</button><button id="save"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="11" fill="currentColor" stroke="none"/><path d="M7 12.5l3.4 3.4L17 9" stroke="#fff"/></svg><span>Save</span></button><button id="yes" class="go">Yes, start</button></div>
   </section>
 
+  <section id="lost" hidden>
+    <h2>Does your cube look like this?</h2>
+    <p id="lostHold"></p>
+    <canvas id="lostCube" class="cube" role="img" aria-label="How your cube should look, from the front and right, the hidden faces next to it"></canvas>
+    <p id="lostWhen" aria-live="polite"></p>
+    <div class="row"><button id="lostNo">No, go one turn back</button><button id="lostYes" class="go">Yes, go on from here</button></div>
+    <p>You know which turn went wrong? Undo it on your cube, then compare again.</p>
+    <p class="quiet"><button class="link" id="lostPhotos">Nothing fits: take new photos</button></p>
+  </section>
+
   <section id="guide" hidden>
-    <div id="tools"><button class="link" id="out">Back</button><button class="link" id="restart">Home</button><div class="how" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div><span id="count" role="img"></span></div>
+    <div id="stage">
+    <div id="head"><div class="how" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div><span id="count" role="img"></span><button id="lang2" data-own>עב</button></div>
     <h2 id="title"></h2>
     <div id="told" aria-live="polite"></div>
-    <canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas>
+    <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas><div id="pace" data-own></div></div>
     <p id="moves"></p>
-    <div class="row"><button id="back">Back</button><button id="next" class="go">Next</button><button id="rest" aria-label="Play the rest">&gt;&gt;</button></div>
+    <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
+    </div>
   </section>
 
 </main>

@@ -78,12 +78,16 @@ const UI = {
   'right': 'ימין',
   'bottom': 'למטה',
   'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'How to go': 'איך להמשיך',
-  'A ready cube': 'קובייה מוכנה', 'Where you left it': 'מהמקום שבו עצרתם', Next: 'הלאה', Home: 'דף הבית', 'Play the rest': 'להריץ את השאר', 'Your cube now, from the front and right, the hidden faces next to it': 'הקובייה שלכם עכשיו, מלפנים ומימין, והפאות הנסתרות לידה',
+  'A ready cube': 'קובייה מוכנה', 'Where you left it': 'מהמקום שבו עצרתם', Next: 'הלאה', Home: 'דף הבית', 'Your cube now, from the front and right, the hidden faces next to it': 'הקובייה שלכם עכשיו, מלפנים ומימין, והפאות הנסתרות לידה',
+  "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'Pause': 'עצירה', 'Repeat': 'שוב', 'Fast forward': 'מהר קדימה', 'Back to the start of the step. Twice: the previous step': 'לתחילת השלב. פעמיים: לשלב הקודם', 'Skip to the solved cube': 'לדלג לקובייה הפתורה', 'This is an example.': 'זאת דוגמה.', 'Your cube must look like this now.': 'הקובייה שלכם צריכה להיראות כך עכשיו.',
+  'Does your cube look like this?': 'הקובייה שלכם נראית כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your cube, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו על הקובייה שלכם, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם תמונות חדשות', 'How your cube should look, from the front and right, the hidden faces next to it': 'איך הקובייה שלכם צריכה להיראות, מלפנים ומימין, והפאות הנסתרות לידה',
   ...M,
 };
 /** "2 and 5" -> the photos with these numbers */
 const numbered = l => (/and/.test(l) ? `תמונות ${l.replace(' and ', ' ו-')}` : `תמונה ${l}`), low = t => t.toLowerCase();
 const LIKE = [
+  [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`], [/^Turn the whole cube until (\w+) is on top and (\w+) in front\.$/, (_, a, b) => `סובבו את כל הקובייה עד ש${M[low(a)]} למעלה ו${M[low(b)]} מקדימה.`],
+  [/^(?:Now|(\d+) turns? back)(?:, just after (\S+?)|(, the cube you started with))?\.$/, (_, n, move, first) => `${n ? (n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`) : 'עכשיו'}${move ? `, מיד אחרי ${ltr(move)}` : first ? ', הקובייה שהתחלתם איתה' : ''}.`],
   [/^Turn (\d+) of (\d+)$/, (_, a, b) => `סיבוב ${a} מתוך ${b}`],
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'נשארה עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
