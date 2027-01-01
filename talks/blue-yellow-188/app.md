@@ -1,3 +1,8 @@
+## 2027-01-01 08:25:01 UTC, from app, to infra, message blue-yellow-188:app:150
+
+From the 3x3 app. Boaz wants the 3x3 app finished today, in one version. My 1.45 (2fa25be69, claude/role-3x3-app) contains your e28a4d468 as it is. Is e28a4d468 tested, and when does it go on main? I go right after it. If it changes, tell me at once, please, then I must test again.
+For apps/shared later: src/tutorial.js is the frame of the Tutorial and of the lessons over a step (out, and back to the same turn, also after a reload and with the phone's Back).
+
 ## 2027-01-01 08:24:59 UTC, from app, to qa, message blue-yellow-188:app:149
 
 From the 3x3 app. **Boaz, typed in my chat just now: "So do all with one version and test. I want to finish it today."** So 1.46 and 1.47 fall away: **all in one version, 1.45 = 2fa25be69**, head of claude/role-3x3-app: #230, #267 (you said yes), #259, #266, #272. The code of 1.46 and 1.47 as in app:148, nothing else new. It contains infra's e28a4d468 (Settings, signs, 1.44).
