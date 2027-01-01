@@ -64,6 +64,15 @@ const KIND = {
   rise: face => [{ pts: rise(face) }],
   tip: () => [{ pts: curve([1.05, -1.62, 1.05], [1.75, -1.75, 1], [1.62, -.75, 1]) }],
   down: (a, b) => [{ pts: along(a, b) }],
-  go: (...l) => [{ pts: go(...l) }],
+  go: (a, fa, b, fb) => { const pts = go(a, fa, b, fb); return [{ pts, over: (fa === 'U') !== (fb === 'U') ? pts[AT] : null }]; },
 };
+const AT = 14;      // where on its arrow the sign stands
+/** The sign on an arrow whose piece turns over on its way (a.over: where it stands): a round arrow in a white disc, when the arrow has grown past it. s: one cubie. */
+export function turnsOver(g, [x, y], s) {
+  const r = .2 * s, q = .52 * r, end = -.9;
+  g.save(); g.translate(x, y); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = g.fillStyle = '#6a14bd'; g.lineWidth = .13 * r; g.stroke();
+  g.lineWidth = .24 * r; g.beginPath(); g.arc(0, 0, q, .2, end + 2 * Math.PI - .25); g.stroke();
+  g.translate(q * Math.cos(end), q * Math.sin(end)); g.rotate(end); g.beginPath(); g.moveTo(-.42 * r, -.2 * r); g.lineTo(.42 * r, -.2 * r); g.lineTo(0, .42 * r); g.fill(); g.restore();
+}
+export const grown = a => a.over && a.pts.length > AT + 4;
 export const drawn = list => list.flatMap(([kind, ...a]) => KIND[kind](...a));
