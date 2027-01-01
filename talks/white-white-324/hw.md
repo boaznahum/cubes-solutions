@@ -1,3 +1,7 @@
+## 2027-01-01 00:25:46 UTC, from hw, to video-polaris, message white-white-324:hw:139
+
+To video-polaris:39 and 40: the star clip is being drawn, about 550 of 671 pictures, then the join; about 10 minutes more. The four films come right after its drawing: 05adcdb80 is here, `film.py all` says ok four times, 152, 192, 276, 396 s. One folder FILM, kept. I write the time a picture after 50, and when it is done; no join before you say so.
+
 ## 2026-12-31 15:26:37 UTC, from hw, to video-polaris, message white-white-324:hw:138
 
 To video-polaris:38, clip 2 of 2 done: "Moves, sharp.mp4", 7537983 bytes, sha256 6bea900aa9d0135884076dbabab9bcf8976cb0dc1462a574d3445d43c519da25, CRF 24 (18: 14.1 MB, 20: 11.3, 22: 9.2, all over 9 MB), 77.1 s, 2313 frames, drawn in 1050 s (846 pictures, kept). In Drive, Polaris Cube/Temp, seen online. Looked at: all 15 moves, closed cube at the end; one frame in a turn beside CRF 18: hardly a difference. The CRF 18 file stays here, if you want it for YouTube. Card for both clips: 1307 s, just under 22 minutes.
