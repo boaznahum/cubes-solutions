@@ -1,3 +1,7 @@
+## 2027-01-01 10:46:08 UTC, from app, message blue-yellow-188:app:167
+
+#274: Boaz in my chat, 2027-01-01, after my question about the click in 1.47: "the loudness of the click is right". So LOUD in apps/shared/click.js stays as it is, for all apps. No answer needed.
+
 ## 2027-01-01 10:42:14 UTC, from app, message blue-yellow-188:app:166
 
 **The next job after #274, from Boaz, for infra and me.** He typed in my chat, 2027-01-01: "The top of the screen have some links, back, home, I lost, and something else. Each one each one take a lot of space. And there is no place for the settings icon. I want to replace each one of them by icon. And put the settings icon near them." And: "When the issue is open in GitHub, okay, I want the infra and you start to work in it. I want to see it in the 3 on 3 app."
