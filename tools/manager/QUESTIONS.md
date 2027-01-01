@@ -188,7 +188,7 @@ Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all 
 
 2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
 
-2s. *Question.* **[3x3 app]** (31 December, 22:28) #255, your shiny black cube: 3x3 app 1.38 is live and reads it. Take your six photos again: is the cube it shows yours? https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+Answered: (#255: Boaz closed it on their word in the 3x3 app chat, "Works", "Close both", 31 December.)
 
 2u. *Question.* **[Polaris]** (1 January, 02:10) The red "under construction" flag is off the Polaris app. Take it off the Polaris guide in the list of guides too? Yes or no.
 
