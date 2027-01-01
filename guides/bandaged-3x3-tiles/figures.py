@@ -45,8 +45,6 @@ def held_at(top, bottom, front, back, left, right):
     return {b: " ".join(w for w, c in (("top", top), ("bottom", bottom), ("front", front), ("back", back), ("left", left), ("right", right)) if c in b.split("-")) for b in AT}
 
 
-AT_WHITE = held_at("white", "yellow", "blue", "green", "red", "orange")
-AT_BLUE = held_at("blue", "green", "orange", "red", "yellow", "white")
 
 add = lambda a, b, k=1: tuple(x + k * y for x, y in zip(a, b))
 cross = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
@@ -507,28 +505,10 @@ def way_of(name):
 
 
 def fig_rounds():
-    """What the loop and the top circle do, each in one picture."""
-    for nm, say in (("loop", "The loop: arrows from bottom front left to top front left, to bottom back right, to top back right, to top back left, and back to bottom front left. Bottom front right and bottom back left stay grey: they are not in it"), ("top", "The top circle: arrows from top front left to top back right, to top back left, and back to top front left")):
+    """What the loop and the top loop do, each in one picture."""
+    for nm, say in (("loop", "The loop: arrows from bottom front left to top front left, to bottom back right, to top back right, to top back left, and back to bottom front left. Bottom front right and bottom back left stay grey: they are not in it"), ("top", "The top loop: arrows from top front left to top back right, to top back left, and back to top front left")):
         ps = [x for x, _ in way_of(nm)]
         strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=EVERY if nm == "loop" else LEFT_BACK, hold="orange")], 1)
-
-
-def fig_turn_the_cube(pair):
-    """The corner lies where the loop doesn't come: the whole cube back to white on top, the loop twice, orange on top again."""
-    st = [lying({pair: WBR})]
-    for _ in range(2):
-        st.append(M.run(M.LAYER["loop"], st[-1]))       # held with white on top, its letters are the model's own
-    at = [where(x, pair) for x in st]
-    k = dict(pink=[pair], show=FRAME + [pair], shadows=LEFT_BACK)
-    loop = M.LAYER["loop"]
-    say = [f"{AT[at[0]]}, orange on top", *(f"{AT_WHITE[x]}, white on top" for x in at), f"{AT[at[2]]}, orange on top"]
-    does = ["x y", loop, loop, "y' x'"]
-    strip("into-loop", (f"The {pair} corner. Before: {say[0]}. " + " ".join(f"Do {m}. After: {s}." for m, s in zip(does, say[1:]))).replace("'", "&#39;"),
-          [P(st[0], "Before: " + AT[at[0]], "orange on top, not in the loop", hold="orange", whole=1, **k),
-           *(P(st[i], "After: " + AT_WHITE[at[i]], "white on top", cyan=[at[i + 1]], ways=[(at[i], at[i + 1])], **k) for i in (0, 1)),
-           P(st[2], "After: " + AT_WHITE[at[2]], "white on top", whole=-1, **k),
-           P(st[2], "After: " + AT[at[2]], "orange on top, in the loop", hold="orange", **k)],
-          go=["x y|the whole cube", loop, loop, "y' x'|the whole cube"])
 
 
 # Steps 2.1 to 2.4: the corner, what carries it round, where it stops, what brings it home from there.
@@ -549,25 +529,17 @@ def now(step):
 
 def fig_now():
     k = dict(show=FRAME + [YGR], pink=[YGR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-1", f"The three goals of step 2.1: the {YGR} corner is in the loop, at one of the five places with a blue outline; then it is {AT[WGO]}, the temporary destination; then it is home, {AT[YGR]}",
-          [P(M.SOLVED, "Sub-goal 1: in the loop", "at one of these five places", cyan=[x for x, _ in way_of("loop")], shadows=LEFT_BACK, hold="orange", show=FRAME),
-           P(lying({YGR: WGO}), "Sub-goal 2", "temporary: " + AT[WGO], **k),
-           P(M.SOLVED, "Main goal", "home: " + AT[YGR], **k)], 3)
+    strip("sub-goals-1", f"Step 2.1: the {YGR} corner is at its home gate, {AT[WGO]}; then it is home, {AT[YGR]}",
+          [P(lying({YGR: WGO}), "The home gate", AT[WGO], **k), P(M.SOLVED, "Home", AT[YGR], **k)], 2)
+    strip("straight", f"Orange on top, before {M.LAYER['straight'].replace(chr(39), '&#39;')}: the {YGR} corner goes from {AT[WBR]} to {AT[YGR]}",
+          [P(lying({YGR: WBR}), cyan=[YGR], ways=[(WBR, YGR)], **k)], 1)
     k = dict(show=FRAME + [WBR, YGR], pink=[WBR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-2", f"The two goals of step 2.2: the {WBR} corner is {AT[WGR]}, the temporary destination; then it is home, {AT[WBR]}",
-          [P(lying({YGR: YGR, WBR: WGR}), "Sub-goal", "temporary: " + AT[WGR], **k), P(M.SOLVED, "Main goal", "home: " + AT[WBR], **k)], 2)
-    st, k = [lying({YGR: YGR, WBR: WGR}), M.SOLVED], {**k, "hold": "blue"}      # home with the loop: the whole cube turned so that its home is in the loop
-    strip("loop-home", f"The {WBR} corner. Before: {AT[WGR]}, orange on top. Do y&#39; x&#39;. After: {AT_BLUE[WGR]}, blue on top. "
-          f"Do {M.LAYER['loop']}. After: {AT_BLUE[WBR]}, blue on top. Do x y. After: {AT[WBR]}, orange on top.".replace("'", "&#39;"),
-          [P(st[0], "Before: " + AT[WGR], "orange on top", whole=-1, **{**k, "hold": "orange"}),
-           P(st[0], "After: " + AT_BLUE[WGR], "blue on top", cyan=[WBR], ways=[(WGR, WBR)], **k),
-           P(st[1], "After: " + AT_BLUE[WBR], "blue on top", whole=1, **k),
-           P(st[1], "After: " + AT[WBR], "orange on top, home", **{**k, "hold": "orange"})],
-          go=["y' x'|the whole cube", M.LAYER["loop"], "x y|the whole cube"])
+    strip("sub-goals-2", f"Step 2.2: the {WBR} corner is at its home gate, {AT[WGR]}; then it is home, {AT[WBR]}",
+          [P(lying({YGR: YGR, WBR: WGR}), "The home gate", AT[WGR], **k), P(M.SOLVED, "Home", AT[WBR], **k)], 2)
     home = [YGR, WBR, YBR]
     k = dict(show=FRAME + [WGR, *home], pink=[WGR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-4", f"The two goals of step 2.4: the {WGR} corner is {AT[YGO]}, the temporary destination; then it is home, {AT[WGR]}",
-          [P(lying({**{b: b for b in home}, WGR: YGO}), "Sub-goal", "temporary: " + AT[YGO], **k), P(M.SOLVED, "Main goal", "home: " + AT[WGR], **k)], 2)
+    strip("sub-goals-4", f"Step 2.4: the {WGR} corner is at its home gate, {AT[YGO]}; then it is home, {AT[WGR]}",
+          [P(lying({**{b: b for b in home}, WGR: YGO}), "The home gate", AT[YGO], **k), P(M.SOLVED, "Home", AT[WGR], **k)], 2)
     for step, (pair, *_) in GO_HOME.items():
         home = [GO_HOME[k][0] for k in range(1, step)]
         for name, x, nm, y in now(step)[:-1]:
@@ -576,7 +548,6 @@ def fig_now():
 
 def fig_layer():
     """Steps 2 and 3: the loop, the parts of the bottom layer, the top."""
-    a, b, c, d = M.LAYER_ORDER
     fig_rounds()
     home = []
     for k, pair in enumerate(M.LAYER_ORDER, 1):
@@ -584,13 +555,12 @@ def fig_layer():
         strip(f"p{k}-goal", f"The {pair} corner is home, {AT[pair]}" + (", with those before it" if k > 1 else ""),
               [P(M.SOLVED, show=FRAME + home, pink=[pair], shadows=EVERY, hold="orange")], 1)
     L = M.LAYER
-    fig_turn_the_cube(a)
     fig_now()
 
 
 def fig_turns():
     """Every sequence turn by turn, one pair outlined."""
-    for nm, pair, at in (("loop", WGR, WGR), ("back", YGR, WGO), ("front", WBR, WGR), ("top", WGO, YGO), ("swap", WGR, YGO)):
+    for nm, pair, at in (("loop", WGR, WGR), ("straight", YGR, WBR), ("back", YGR, WGO), ("front", WBR, WGR), ("top", WGO, YGO), ("swap", WGR, YGO)):
         t = M.LAYER[nm].split()
         h = 6 if len(t) > 8 else 9
         k = dict(pink=[pair], show=FRAME + [pair])

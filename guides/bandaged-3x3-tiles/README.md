@@ -45,18 +45,22 @@ Boaz tried our own steps 2 to 4 on his cube ("four very long algorithms to do a 
 
 | | To remember | Turns on average, most |
 |---|---|---|
-| Layer method | loop 7, home at the back 7 (ours; theirs has 13), home in front 7 (the loop with the next letters), top circle 9, last of the bottom layer 10 | 72.8, 144 |
+| Layer method | loop 7, home at the back 7 (ours; theirs has 13), home in front 7 (the loop with the next letters), straight home 7 (home at the back, backwards), top loop 9, last of the bottom layer 10 | 70.8, 144 |
 | Ours before (below) | the six, the ending, which circle from where | 95.9, 178 |
 
 `tools/bandaged-3x3-tiles/other_holds.py` finds the hold of another page's sequences, `layer_method.py` plays the method.
 
-**A corner that is not in the loop** (Boaz, 31 December: "probably turn the cube"): the loop never moves bottom front right and bottom back left. With the whole cube turned round the single corner the same loop runs through other corners (`loop_turned.py`): held with white on top it takes the corner from bottom front right to top front left in two rounds. Only bottom back left, opposite the single corner, is in the loop of no hold.
+**The story of steps 1 to 3** (Boaz, 1 January 2027, his own words in the page). Step 1: each part is named after the piece that it brings ("it tooks me hours to understand why in 2.3 the corner is not in place if I just see the better name it wouldn't happen"): the white, the blue, the orange centre, the single corner. Steps 2 and 3: every step first says why the corner must be where it is, then the same two parts everywhere, **bring it to the home gate** and **bring it home**. The **home gate** is the place from which one move goes home: top front left (2.1), bottom front left (2.2), top back left (2.4); 2.3 and 3 need none, their home is in the loop.
+
+**Names:** the **long corners** (seven) and the **single corner**; the **loop** and the **top loop** (before: top circle).
+
+**A corner that is not in the loop** (only in 2.1, bottom front right): one move straight home, `F' U L F U L' U2`, then "jump to step 2.2" (Boaz chose it, "A"). The whole cube is never turned in steps 2 and 3, and 2.2 has no "other way, only with the loop" any more ("take out the other way"). `loop_turned.py` still has the loop in other holds.
 
 **Words:** a **face** of the cube, not "side" (Boaz, 1 January: "you usually use the term face").
 
 **The bottom:** an outlined corner or centre (pink, or its place in blue) with a tile at the bottom: the picture also shows the shadow of the bottom (Boaz, 1 January: "I don't need to guess that the bottom is the red"). `P` in `figures.py` adds it by itself; the black-and-white sheet doesn't have it.
 
-**How a step is written** (Boaz, 31 December: "before after what? What is the purpose of this step?", "now it is in top back left, now you need to do the move"): no "before" and "after", no example. Each picture has a sentence above it: **Now it is (place). Do (moves).** The arrow shows where the moves take it, and the next picture begins there: "Now it is ...". The last one: "It is home. Step 2.1 is finished." The reader starts at the picture where his corner is and only goes down (`now` in `figures.py` and `page.py`). A case that needs something first (part A) stands before the normal way. Each sub-step has a number (2.1.1) and begins with **Now:** (where the corner is), its **goal**, and **What to do** with the moves. Where the whole cube must be turned, one picture shows the whole flow: before, algorithm, after, algorithm, after (`into-loop`; Boaz, 1 January: "the before, the algorithm, the after ... till we reach that it is in the loop").
+**How a step is written** (Boaz, 31 December: "before after what? What is the purpose of this step?", "now it is in top back left, now you need to do the move"): no "before" and "after", no example. Each picture has a sentence above it: **Now it is (place). Do (moves).** The arrow shows where the moves take it, and the next picture begins there: "Now it is ...". The last one: "It is home. Step 2.1 is finished." The reader starts at the picture where his corner is and only goes down (`now` in `figures.py` and `page.py`). The place that is not in the loop stands before the normal way. Each sub-step has a number (2.1.1), and its title says what it does.
 
 ## The method before it (#243, our own; steps 2 to 4 are no longer on the page, the app and the video may still have them)
 

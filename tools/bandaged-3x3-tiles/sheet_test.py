@@ -31,12 +31,14 @@ def read_story(name):
     steps = []
     for k, p, body in re.findall(r"<h2>Step (2\.\d|3): the ([\w-]+ corner|top layer)</h2>(.*?)</section>", t, re.S):
         p = p.replace(" corner", "") if k != "3" else re.search(r"Look for the ([\w-]+) corner", body)[1]
-        to = re.search(r"Its home: <b>([a-z ]+)</b>\. Is it there already\?", body)[1]
-        seq, goal = re.search(r"<code>([^<]*)</code> (?:again and again|once or twice), until the corner is <b>([a-z ]+)</b>", body).groups()
-        then = re.search(r": home</h3>\s*<p>Do <code>(.*?)</code>", body)
-        into = re.search(r"Is it <b>([a-z ]+)</b>\? Turn the whole cube: white on top, blue in front\. Do the loop twice: <code>(.*?)</code> and again <code>(.*?)</code> Turn the whole cube back: orange on top, white in front\. Now it is top front left: go to step 2\.1\.3", body)
-        assert not into or into[2] == into[3] == seq
-        steps.append((p, to, seq, to if goal == "home" else goal, then and then[1], into and into[1]))
+        to = re.search(r"Its home: <b>([a-z ]+)</b>\. Is it home already\?", body)[1]
+        seq, goal = re.search(r"Do the (?:top )?loop, <code>([^<]*)</code> until the corner is <b>([a-z ]+)</b>", body).groups()
+        then = re.search(r": bring it home</h3>\s*<p>Do <code>(.*?)</code>", body)
+        gate = re.search(r"<strong>home gate</strong>: ([a-z ]+)\.", body)
+        assert bool(gate) == bool(then) and (not gate or gate[1] == goal), (k, goal)
+        into = re.search(r": is it ([a-z ]+)\?</h3>\s*<p>No: go to step 2\.1\.2\. Yes: do <code>(.*?)</code> Now it is <b>home</b>: jump to step 2\.2\.", body)
+        assert bool(into) == (k == "2.1")
+        steps.append((p, to, seq, to if goal == "home" else goal, then and then[1], into and into.groups()))
     assert [s[0] for s in steps] == [*M.LAYER_ORDER, M.WGO], steps
     picture = lambda k: f"bw-home-{k}" if "bw" in name else S.HOME[k]
     for k, (p, to, seq, goal, then, _) in enumerate(steps[:4], 1):      # the pictures of step 2: the same corner, moves and places as the text beside them
@@ -56,10 +58,10 @@ def solve_story(name):
         for p, to, seq, goal, then, into in read_story.steps:
             if at(st, p) == to:
                 continue
-            if at(st, p) == into:
-                for _ in range(2):                          # held with white on top the letters are the model's
-                    st, n = M.run(seq, st), n + len(seq.split())
-                assert at(st, p) == "top front left" == goal
+            if into and at(st, p) == into[0]:               # where the loop doesn't come: straight home
+                st, n = play(into[1], st), n + len(into[1].split())
+                assert at(st, p) == to
+                continue
             k = 0
             while at(st, p) != goal:
                 st, n, k = play(seq, st), n + len(seq.split()), k + 1

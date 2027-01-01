@@ -30,7 +30,7 @@ def story(bw):
         f'<div><b>{k}</b><img src="img/{b_}s-{part}-{k}.svg?v={V}" alt="Cube {k}: {head}">{code(q)}</div>' for k, q in enumerate(M.PARTS[part], 1)) + "</div>"
     loop, top = code(L["loop"]), code(L["top"])
     ring = [F.AT[x] for x, _ in F.way_of("loop")]
-    start = lambda p, go: f'Its home: <b>{F.AT[p]}</b>. Is it there already? {go}'
+    start = lambda p, go: f'Its home: <b>{F.AT[p]}</b>. Is it home already? {go}'
     a, b, c, d = M.LAYER_ORDER
     return f"""  <section class="cheat-card step">
     <div>
@@ -43,90 +43,86 @@ def story(bw):
   </section>
 
   <section class="cheat-card stuck" id="your-cube">
-    <h3>Step 1.1: White</h3>
+    <h3>Step 1.1: the white centre</h3>
     <p>Turn white until the white centre points <b>left</b>. White doesn't turn? Turn another face, until white turns.</p>
-    <h3>Step 1.2: Blue</h3>
+    <h3>Step 1.2: the blue centre</h3>
     <p>From now on, don't turn white. Turn blue until the blue centre points <b>down</b>. Blue doesn't turn? Turn orange or green, until blue turns.</p>
-    {cubes("blue", "blue doesn't turn", '<p class="beside">Only white turns, nothing else? Your cube is 1, 3 or 4.<br>Only white and green turn? It is 2: turn green until it looks like the picture.<br>Do the moves of your cube: step 1 is finished.</p>')}
-    <h3>Step 1.3: Orange</h3>
+    {cubes("blue", "blue doesn't turn", '<p class="beside">Only white turns, nothing else? Your cube is 1, 3 or 4.<br>Only white and green turn? It is 2: turn green until it looks like the picture.<br>Do the moves of your cube. They bring the single corner to its place too: step 1 is finished.</p>')}
+    <h3>Step 1.3: the orange centre</h3>
     <p>From now on, don't turn white and blue. Turn orange until the orange centre points <b>to the back</b>. Orange doesn't turn? Turn green, until orange turns.</p>
-    <p>Green doesn't turn either? Find your cube and do its moves: step 1 is finished. Outlined: the single corner.</p>
+    <p>Green doesn't turn either? Find your cube and do its moves. They bring the single corner (outlined) to its place too: step 1 is finished.</p>
     {cubes("orange", "orange and green don't turn")}
-    <h3>Step 1.4: The last moves</h3>
-    <p>The three centres are right. Is the goal reached? Step 1 is finished. If not, find your cube and do its moves. No outline? The single corner is behind.</p>
+    <h3>Step 1.4: the single corner</h3>
+    <p>Now bring the single corner (outlined) to its place: on top, in front, on the right. Is it there already? Step 1 is finished. If not, find your cube and do its moves. No outline? It is behind.</p>
     {cubes("last", "the three centres are right")}
   </section>
 
-  <section class="cheat-card step">
-    <div>
-      <h2>The new hold and the loop</h2>
-      <p>Turn the whole cube: <strong>Orange on top, white in front, blue on the right,</strong> until the end. Green is left, red at the bottom, yellow at the back.</p>
-      <p><strong>The loop:</strong> {loop}</p>
-      <p>Each loop sends five corners on by one place: {" → ".join(ring + ring[:1])}.</p>
-      <p>Not in the loop: bottom front right and bottom back left.</p>
-    </div>
-    {pic("loop", "The loop: each corner goes on, " + ", ".join(ring))}
+  <section class="cheat-card">
+    <h2>The new hold</h2>
+    <p>Step 1 is finished. Turn the whole cube: <strong>Orange on top, white in front, blue on the right,</strong> until the end. Green is left, red at the bottom, yellow at the back.</p>
   </section>
 
   <section class="cheat-card step two">
     <div>
       <h2>Step 2: the bottom layer</h2>
-      <p><strong>Goal:</strong> the four corners with red are home, one after the other. A corner's home is where its three centres meet.</p>
+      <p><strong>Goal:</strong> the four corners with red are home. A corner's home is where its three centres meet.</p>
+      <p><strong>The loop:</strong> {loop} It sends five corners on by one place: {" → ".join(ring + ring[:1])}. Not in the loop: bottom front right and bottom back left.</p>
+    </div>
+    {pic("loop", "The loop: each corner goes on, " + ", ".join(ring))}
+    <div>
       <h2>Step 2.1: the {a} corner</h2>
-      <p>{start(a, "Go to step 2.2.")}</p>
-      <h3>Step 2.1.1: into the loop</h3>
-      <p>Is it <b>bottom front right</b>? Turn the whole cube: white on top, blue in front. Do the loop twice: {loop} and again {loop} Turn the whole cube back: orange on top, white in front. Now it is top front left: go to step 2.1.3.</p>
-      <h3>Step 2.1.2: the loop</h3>
-      <p>Do {loop} again and again, until the corner is <b>top front left</b>.</p>
-      <h3>Step 2.1.3: home</h3>
+      <p>{start(a, "Jump to step 2.2.")} Its <strong>home gate</strong>: top front left.</p>
+      <h3>Step 2.1.1: is it bottom front right?</h3>
+      <p>No: go to step 2.1.2. Yes: do {code(L["straight"])} Now it is <b>home</b>: jump to step 2.2.</p>
+      <h3>Step 2.1.2: bring it to the home gate</h3>
+      <p>It is in the loop. Do the loop, {loop} until the corner is <b>top front left</b>.</p>
+      <h3>Step 2.1.3: bring it home</h3>
       <p>Do {code(L["back"])}</p>
     </div>
-    {last(1, "Step 2.1.3: from top front left to its home")}
+    {last(1, "Step 2.1.3: from the home gate, top front left, to its home")}
   </section>
 
   <section class="cheat-card step two">
     <div>
       <h2>Step 2.2: the {b} corner</h2>
-      <p>{start(b, "Go to step 2.3.")}</p>
-      <h3>Step 2.2.1: the loop</h3>
-      <p>Do {loop} again and again, until the corner is <b>bottom front left</b>.</p>
-      <h3>Step 2.2.2: home</h3>
+      <p>{start(b, "Jump to step 2.3.")} If not, it must be in the loop. Its <strong>home gate</strong>: bottom front left.</p>
+      <h3>Step 2.2.1: bring it to the home gate</h3>
+      <p>Do the loop, {loop} until the corner is <b>bottom front left</b>.</p>
+      <h3>Step 2.2.2: bring it home</h3>
       <p>Do {code(L["front"])}</p>
     </div>
-    {last(2, "Step 2.2.2: from bottom front left to its home")}
+    {last(2, "Step 2.2.2: from the home gate, bottom front left, to its home")}
   </section>
 
   <section class="cheat-card step two">
     <div>
       <h2>Step 2.3: the {c} corner</h2>
-      <p>{start(c, "Go to step 2.4.")}</p>
-      <p>Its home is in the loop. Do {loop} again and again, until the corner is <b>home</b>. The picture: the last loop.</p>
+      <p>{start(c, "Jump to step 2.4.")} If not, it must be in the loop. Its home is in the loop too, so it needs no gate.</p>
+      <p>Do the loop, {loop} until the corner is <b>home</b>. The picture: the last loop.</p>
+      <p>From now on, don't use the loop any more: it would move this corner.</p>
     </div>
     {last(3, "Step 2.3: the last loop, from top front left to its home")}
   </section>
 
-  <section class="cheat-card step two">
+  <section class="cheat-card step two both">
     <div>
       <h2>Step 2.4: the {d} corner</h2>
-      <p>{start(d, "Go to step 3.")}</p>
-      <h3>Step 2.4.1: the top circle</h3>
-      <p>No loop now. Do the top circle, {top} again and again, until the corner is <b>top back left</b>.</p>
+      <p>{start(d, "Jump to step 3.")} If not, it must be on top. Its <strong>home gate</strong>: top back left.</p>
+      <h3>Step 2.4.1: bring it to the home gate</h3>
+      <p>The top loop moves only the three long corners on top. Do the top loop, {top} until the corner is <b>top back left</b>.</p>
     </div>
-    {pic("top", "The top circle: from top front left to top back right, to top back left, and back")}
+    {pic("top", "The top loop: from top front left to top back right, to top back left, and back")}
     <div>
-      <h3>Step 2.4.2: home</h3>
+      <h3>Step 2.4.2: bring it home</h3>
       <p>Do {code(L["swap"])}</p>
     </div>
-    {last(4, "Step 2.4.2: from top back left to its home")}
+    {last(4, "Step 2.4.2: from the home gate, top back left, to its home")}
   </section>
 
-  <section class="cheat-card step two">
-    <div>
-      <h2>Step 3: the top layer</h2>
-      <p>Look for the {M.WGO} corner. {start(M.WGO, "The cube is solved.")}</p>
-      <p>Do the top circle, {top} once or twice, until the corner is <b>home</b>. Then the cube is solved.</p>
-    </div>
-    {pic("top", "The top circle: from top front left to top back right, to top back left, and back")}
+  <section class="cheat-card two">
+    <h2>Step 3: the top layer</h2>
+    <p>Look for the {M.WGO} corner. {start(M.WGO, "The cube is solved.")} If not, it must be on top.</p>
+    <p>Do the top loop, {top} until the corner is <b>home</b>. Then the cube is solved.</p>
   </section>
 """
 
@@ -140,7 +136,7 @@ TWO = """
     .cheat-card, .cheat-card.stuck {{ margin: 0 0 5px; break-inside: avoid; font-size: 8.8pt; line-height: 1.3; }} .cheat-card code {{ font-size: 8.6pt; white-space: nowrap; }} .cheat-card p {{ margin: 1px 0; }} .cheat-card h3 {{ font-size: 9.2pt; margin: 3px 0 0; }}
     .cubes {{ grid-template-columns: repeat(9, 1fr); gap: 2px 5px; }} .cubes div {{ font-size: 8pt; }} .cheat-card .cubes img {{ max-width: 100%; }} .cheat-card .cubes code {{ font-size: 6.6pt; line-height: 1.2; white-space: normal; }}
     .cubes .beside {{ grid-column: 5 / -1; grid-row: 1; align-self: center; line-height: 1.6; padding-left: 6px; }}
-    .step {{ grid-template-columns: 1fr 35mm; gap: 2px 10px; }} .step.two {{ grid-template-columns: 1fr 42mm; }} .cheat-card.step img {{ max-width: 100%; }}
+    .step {{ grid-template-columns: 1fr 35mm; gap: 2px 10px; }} .step.two {{ grid-template-columns: 1fr 42mm; }} .step.both {{ grid-template-columns: 1fr 38mm 38mm; align-items: start; }} .both > div {{ grid-column: 1; }} .both > img {{ grid-row: 1 / 3; align-self: center; }} .both > div + img {{ grid-column: 2; }} .both > div ~ div + img {{ grid-column: 3; }} .cheat-card.step img {{ max-width: 100%; }}
     .two, .two p, .cheat-card.two p {{ font-size: 9.5pt; }} .cheat-card.two h3 {{ font-size: 9.8pt; margin-top: 5px; }} .cheat-card.two code {{ font-size: 9.6pt; }}
     body.cheat {{ padding-right: 1px; }}                /* else the paper cuts half of the right border */
   }}
@@ -180,7 +176,7 @@ def sheet(bw):
     .cheat-card {{ margin-bottom: 5px; font-size: 8pt; line-height: 1.28; padding: 4px 6px; }}
     .cheat-card h2 {{ font-size: 10pt; margin: 0 0 2px; }} .cheat-card p {{ margin: 2px 0; }} .cheat-card code {{ font-size: 7.2pt; padding: 0 1px; }}
     .cheat-card ul, .cheat-card ol {{ margin: 2px 0; padding-left: 14px; }}
-  }}{TWO if bw else TWO.replace("1fr 42mm", "1fr 36mm").replace("1fr 35mm", "1fr 32mm")}
+  }}{TWO if bw else TWO.replace("1fr 42mm", "1fr 36mm").replace("1fr 35mm", "1fr 32mm").replace("38mm 38mm", "36mm 36mm")}
 </style>
 </head>
 <body class="cheat phone-fit">
