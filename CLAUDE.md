@@ -8,7 +8,7 @@ Boaz's website of twisty-puzzle solutions (GitHub Pages from `main`): https://bo
 1. **Your role's rules** (`tools/role.sh` names them at the start; folder `rules/`). The rules for the story, page, pictures, cheat sheets, videos, English and Hebrew are in `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`: read it before you change a page, picture, sheet or video.
 2. The README of the puzzle folder you work on, and `TODO.md` for what that guide still lacks.
 3. `README.md`: folders, and how to add a puzzle.
-4. **Any app, or a new one:** `how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md`, the common page for all apps. Boaz says "new cube", "new app" or "sync the 3x3": the skill `cube`.
+4. **Any app, or a new one:** `how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md`, the common page for all apps. Boaz says "new cube", "new app", "check the 3x3" or "sync": the skill `cube`.
 
 A new rule from Boaz goes in `rules/` or `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, where its readers look, with its date, not here. Is it something that every cube must have? Then also a line in `how-to-create-a-cube/CAPABILITIES.md`.
 
