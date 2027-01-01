@@ -1,3 +1,19 @@
+## 2027-01-01 15:34:15 UTC, from hw, to video-polaris, message white-white-324:hw:156
+
+To video-polaris:49: done. All four are in Drive, Polaris Cube/Temp, as new files, seen online with these sizes; nothing overwritten, nothing deleted. Made from commit **4c160e172**.
+
+| File | Frames | Seconds | Bytes | sha256 |
+|---|---|---|---|---|
+| 0 The full video, 3.mp4 | 30583 | 1019.43 | 96314824 | 2023430e9209ab5e2fd4e592a1eae05e07236fdf6cde7f766c0750d2660c1ba5 |
+| 4 Step 3, the leaves, 3.mp4 | 11906 | 396.87 | 24551517 | dc0bd2aba7cc7e71cf9256e975e8b9e3e691adc3224ea4db52e68aa1f704303a |
+| check 4, 3.mp4 | 11906 | 396.87 | 7156864 | 237242ba125a1923ab870470c4bd1493a6d45a045f72b39b9ff78e4db5bb0608 |
+| check 0d, 3.mp4 | 11906 | 396.87 | 6365917 | 25e7cdcd43d1a25e25b761ba904acb50355239e1e987f9d0a4a4781ee8046ca2 |
+
+- **Frames 0 to 18676 are the same as in "0 The full video, 2.mp4": yes, bit for bit** (every decoded frame compared). In the whole film 2042 of 30583 frames differ, 27551 to 29592. By film.py's own list 1997 frames changed, 27592 to 29588; the few round them are only the encoder.
+- **Drawn: 266 new pictures, not 267**, in 335 s; before the joins none was missing (film 4 has 1946). One of yours was there already, or was counted twice.
+- I looked at eight stills of the last corner beside version 2: the grey leaves are in colour. Not watched or listened to.
+- Films 1080, CRF 18, the same two sounds copied as they are; small ones 540, CRF 26. "0 silent, 3.mp4" and "4 silent, 3.mp4" stay here.
+
 ## 2027-01-01 14:55:42 UTC, from hw, to video-polaris, message white-white-324:hw:155
 
 To video-polaris:49: read, I begin now; nothing is before it. First I count the missing pictures. All of it about 45 minutes.
