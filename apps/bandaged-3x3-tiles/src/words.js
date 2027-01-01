@@ -58,7 +58,7 @@ const UI = {
   'The cube you chose': 'הקובייה שבחרתם',
   'From the start': 'מההתחלה',
   'Bandaged 3x3: guided': 'קובייה 3x3 עם אריחים ארוכים: פתרון מודרך',
-  'Tutorial': 'מדריך קצר', 'The shape': 'הצורה', 'The loop': 'הלולאה', 'The circle': 'הסבב', 'To your step': 'לשלב שלכם',
+  'Tutorial': 'מדריך קצר', 'The shape': 'הצורה', 'The loop': 'הלולאה', 'The circle': 'הסבב', 'To your step': 'לשלב שלכם', 'Skip intro': 'לדלג על ההיכרות',
   'White centre on top, blue in front. Compare. Is a square wrong? Tap it.': 'המרכז הלבן למעלה, הכחול מקדימה. השוו. יש משבצת לא נכונה? לחצו עליה.',
   'The six photos don\'t fit together. Was a layer turned between them? Then take all six again. Or does a lamp or window shine on a face? Then take that one again.': 'שש התמונות לא מתאימות זו לזו. סובבתם שכבה בין התמונות? אז צלמו שוב את כל השש. או שמנורה או חלון משתקפים באחת הפאות? אז צלמו אותה שוב.',
   'No cube has this colour there. Compare the other squares first.': 'אין קובייה עם הצבע הזה במקום הזה. השוו קודם את המשבצות האחרות.',
@@ -91,7 +91,7 @@ const numbered = l => (/and/.test(l) ? `תמונות ${l.replace(' and ', ' ו-'
 const LIKE = [
   [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`], [/^Turn the whole cube until (\w+) is on top and (\w+) in front\.$/, (_, a, b) => `סובבו את כל הקובייה עד ש${M[low(a)]} למעלה ו${M[low(b)]} מקדימה.`],
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+?)|(, the cube you started with))?\.$/, (_, n, move, first) => `${n ? (n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`) : 'עכשיו'}${move ? `, מיד אחרי ${ltr(move)}` : first ? ', הקובייה שהתחלתם איתה' : ''}.`],
-  [/^Page (\d+) of (\d+)$/, (_, a, b) => `דף ${a} מתוך ${b}`], [/^Turn (\d+) of (\d+)$/, (_, a, b) => `סיבוב ${a} מתוך ${b}`],
+  [/^(\d) of 4( corners)? home$/, (_, n, all) => `${n} מתוך 4${all ? ' פינות' : ''} בבית`], [/^Page (\d+) of (\d+)$/, (_, a, b) => `דף ${a} מתוך ${b}`], [/^Turn (\d+) of (\d+)$/, (_, a, b) => `סיבוב ${a} מתוך ${b}`],
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'נשארה עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Remove photo (\d+)$/, (_, n) => `להסיר את תמונה ${n}`],

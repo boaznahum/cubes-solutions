@@ -247,6 +247,8 @@ addEventListener('popstate', () => { const own = closing || asked; closing = fal
 $('movesBtn').onclick = () => ask(!asked); $('chart').onclick = () => { if (asked) ask(false); }; for (const b of ['back', 'out']) $(b).addEventListener('click', e => { if (asked) { e.stopImmediatePropagation(); ask(false); } }, true);
 /** The outline that a sentence names flashes until the sentence is over: pink the piece, cyan its place (#202). In Hebrew too (Boaz, 2026-12-28); t is always the English sentence. */
 const namedIn = t => ({ pink: 'orange', cyan: 'cyan' })[/highlighted in (pink|cyan)/.exec(t)?.[1]] || null;
+/** What flashes while this is said: what its sentence names, or what it asks for itself (the 8 corners of Step 1, #284). */
+const flashOf = a => a.flash || namedIn(a.say);
 /** The outlines on page i when so many of its movements are done. */
 const marksAt = (i, done) => { const s = steps[i]; return done ? s.turn.slice(0, done).reduce(carried, s.marks) : i && s.acts.some(a => a.marks) ? steps[i - 1].marks : s.before; };
 /** Shows step i. One thing after the other: a sentence, then the movement it speaks of, then the next sentence. */
@@ -257,7 +259,7 @@ async function go(i, done = 0, fast = false) {
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
   const speak = async t => { while (true) { await bar.gate; if (!on()) return false; if (bar.rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } if (through) { if ($('subtitle').textContent !== T(t)) voice.onSentence(t); return true; } const h = bar.holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === bar.holds && !bar.rush && !through) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !bar.rush && !through; t += 50 * tempo()) { await bar.gate; if (!on()) return false; await pause(50); } await bar.gate; return on(); };
-  const flashing = async (text, marks, saying) => { const colour = namedIn(text); if (!colour || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; saying.then(() => { over = true; }); return drawing.flash(cube, marks, colour, () => over || through || bar.rush, () => bar.paused); };
+  const flashing = async (a, marks, saying) => { const colour = flashOf(a); if (!colour || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; saying.then(() => { over = true; }); return drawing.flash(s.picture || cube, marks, colour, () => over || through || bar.rush, () => bar.paused); };
   let cube = inside(s, done), acts = s.acts.filter(a => set.now.signs || a.say !== SAY.signs);      // without the signs nothing explains them (#272)
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); drawing.away = false; paint(s); bar.says('Pause'); bar.show(false);
@@ -268,7 +270,7 @@ async function go(i, done = 0, fast = false) {
   for (const a of acts) {
     if (a.shown !== undefined) { drawing.matters = a.shown; drawing.show(cube, drawn); }
     if (a.marks) {
-      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && (same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && flashing(a.say, a.marks, saying))]);
+      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && (same(drawn, a.marks) || await drawing.fade(s.picture || cube, drawn, a.marks, flashOf(a) ? PACE.outlineNamed : PACE.outline)) && flashing(a, a.marks, saying))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else {

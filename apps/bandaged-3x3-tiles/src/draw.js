@@ -1,18 +1,21 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating beside it, and outlines. marks: [{ids, colour: 'orange' (it is pink) or 'cyan', alpha}]; the two squares of a long tile get one outline. tiles: an outline with tiles of its own; still: it stays where it is while its layer turns (slot.js)
 import { PACE } from './pace.js';
 import { place } from './view.js';
+import { carried } from './guide.js';
 import { T } from './words.js';
 import { CELLS, Cube, PLACE, SPIN, carry, quarters, spec } from './cube.js';
 import { C30, OUT, floating, hidden, outlines, scene, solid } from './render.js';
 import { turning as arrowsOf } from './arrows.js';
 import { arrow } from '../../shared/arrow.js';
 import { solid as body } from '../../shared/solid.js';
+import { CLICK_AT } from '../../shared/click.js';
 import { badge } from '../../shared/signs.js';
 import { Moving, inside } from '../../shared/drawing.js';
 
 export class Drawing extends Moving {
   /** small: only the cube, without the hidden faces (the pictures in the lists, and by hand) */
   constructor(canvas, small = false) { super(canvas, small, PACE.flash); }
+  sound = null;                                                       // only the big cube of the guiding has one (app.js)
   signs = []; signed = true;                                          // the signs on the corners (guide.js, #266), and whether the reader wants them (#272)
   /** The guiding (view.js, #258): the picture fills its room, and only these hidden faces are drawn. free(): the boxes of the buttons on it. null: all faces, in the shape of the picture. */
   faces = null; free = () => [];
@@ -53,6 +56,14 @@ export class Drawing extends Moving {
   at([x, y, z]) { return [this.ox + (x - z) * C30 * this.s, this.oy + ((x + z) / 2 - y) * this.s]; }
   /** The middle of a tile, in space; a hidden one's: on its floating face */
   middle(ids) { const n = SPIN[ids[0]], far = hidden(ids[0]) ? 1.5 + OUT : 1.5; return [0, 1, 2].map(i => (n[i] ? n[i] * far : ids.reduce((v, id) => v + PLACE[id][i], 0) / ids.length)); }
+  /** A sign while its layer turns (#276): where its tile is now, and how much of it is seen: less the more the tile looks away, nothing behind the cube. */
+  riding(ids, { axis, layers, angle }) {
+    const on = layers.includes(PLACE[ids[0]][axis]), [a, b] = [(axis + 1) % 3, (axis + 2) % 3], turn = ([...v], by) => { const c = Math.cos(by), s = Math.sin(by), x = v[a], y = v[b]; v[a] = x * c - y * s; v[b] = x * s + y * c; return v; };
+    const far = SPIN[ids[0]], n = on ? turn(far, angle) : far, at = [0, 1, 2].map(i => (far[i] ? far[i] * 1.5 : ids.reduce((v, id) => v + PLACE[id][i], 0) / ids.length)), p = on ? turn(at, angle) : at, looks = (n[0] + n[1] + n[2]) / Math.sqrt(3); if (looks <= 0) return { p, alpha: 0 };
+    const inside = q => q.every(v => Math.abs(v) < 1.47), among = q => layers.includes(Math.max(-1, Math.min(1, Math.round(q[axis]))));
+    for (let t = .1; t < 3; t += .1) { const q = p.map(v => v + t), r = turn(q, -angle); if (inside(q) && !among(q) || inside(r) && among(r)) return { p, alpha: 0 }; }
+    return { p, alpha: Math.min(1, looks * 4) };
+  }
   /** The square under a tap (x, y in the canvas's own CSS pixels), or null. The cube itself is in front of the floating faces. */
   squareAt(x, y) {
     const k = this.el.width / this.el.clientWidth;
@@ -85,6 +96,7 @@ export class Drawing extends Moving {
     }
     layer(() => solid(S, tiles, M, turning));
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s, a);
+    if (turning && this.signed) for (const { ids, kind } of this.signs) { const { p, alpha } = this.riding(ids, turning); if (alpha) badge(g, this.at(p), kind, this.s * .25, alpha); }
     if (!turning && this.signed) for (const { ids, kind } of this.signs) if (!hidden(ids[0]) || faces.includes(ids[0][0])) badge(g, this.at(this.middle(ids)), kind, this.s * .25);
     if (!this.small) this.words(faces);
   }
@@ -100,9 +112,9 @@ export class Drawing extends Moving {
   async play(cube, moves, marks = [], speed = 1) {
     const run = ++this.run; let c = cube.copy();
     for (const m of moves) {
-      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, over = this.clock((k === 2 ? PACE.halfTurn : PACE.turn) / speed);
-      for (let f = 0; f < 1;) { f = over(); if (run !== this.run) return false; this.show(c, marks, { axis, layers, angle: angle * (f * f * (3 - 2 * f)) }); if (f < 1) await this.next(); }
-      c = c.copy().turn(m); marks = marks.map(x => (x.still ? x : { ...x, ids: x.ids.map(id => carry(m)[id]), tiles: x.tiles?.map(t => t.map(id => carry(m)[id])) })); this.show(c, marks); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); if (run !== this.run) return false;
+      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, ms = (k === 2 ? PACE.halfTurn : PACE.turn) / speed, over = this.clock(ms); let sound = 'xyz'.includes(m[0]) ? null : this.sound; sound?.slide(ms / this.rate);      // none when the whole cube is turned
+      for (let f = 0; f < 1;) { f = over(); if (run !== this.run) { sound?.stop(); return false; } if (sound && f >= CLICK_AT) { sound.click(this.rate >= PACE.fast); sound = null; } this.show(c, marks, { axis, layers, angle: angle * (f * f * (3 - 2 * f)) }); if (f < 1) await this.next(); }
+      c = c.copy().turn(m); this.signs = carried(this.signs, m, c); marks = marks.map(x => (x.still ? x : { ...x, ids: x.ids.map(id => carry(m)[id]), tiles: x.tiles?.map(t => t.map(id => carry(m)[id])) })); this.show(c, marks); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); if (run !== this.run) return false;
     }
     return true;
   }

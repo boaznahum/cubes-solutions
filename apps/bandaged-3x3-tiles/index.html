@@ -75,7 +75,7 @@ main:has(:is(#check, #hand):not([hidden])) { padding-bottom: 0; } main:has(#chec
 #head { display: flex; align-items: center; gap: .5rem; } .how { display: flex; flex: 1; } .how button { flex: 1; border-radius: 0; padding: .2rem .4rem; min-height: 40px; font-size: .9rem; } .how button:first-child { border-start-start-radius: 10px; border-end-start-radius: 10px; } .how button:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; } .how [aria-pressed=true] { background: var(--fg); color: var(--bg); }
 #count { min-width: 3.8em; text-align: center; color: var(--muted); font-size: .8rem; white-space: nowrap; direction: ltr; } #lang2 { flex: none; width: 48px; min-height: 40px; padding: 0; display: grid; place-items: center; }
 #stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 25rem; } #stage > * { flex: none; } #stage > #cubebox { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; } #guide #cube { width: 100cqw; height: 100cqh; max-width: none; } /* the picture fills its room; how large the cube is: src/view.js (#258) */
-#guide h2 { border: 0; margin: .3rem 0 0; padding: 0; font-size: 1.15rem; line-height: 1.5; height: 1.5em; white-space: nowrap; }
+#titled { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; } #homes { color: var(--muted); font-size: .75rem; white-space: nowrap; } #guide h2 { border: 0; margin: .3rem 0 0; padding: 0; font-size: 1.15rem; line-height: 1.5; height: 1.5em; white-space: nowrap; }
 #row { direction: ltr; margin: 0; height: 1.6em; white-space: nowrap; text-align: center; font-size: min(1.15rem, 5vw); font-weight: 600; } #row.many { font-size: min(1rem, 3.7vw); } #row span { display: inline-block; padding: 0 .22em; border-radius: 6px; } #row .was { color: var(--muted); font-weight: 400; } #row .now { background: var(--accent); color: var(--bg); }
 /* the sentences roll from the bottom up in the same place: those of this page dark, those before it pale; an empty box above them, so that the first one comes from below too */
 #told { height: 8.8em; margin: .1rem 0; font-size: .97rem; line-height: 1.35; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #told::-webkit-scrollbar { display: none; } #told::before { content: ''; display: block; height: 100%; } #told p { margin: 0; } #told p + p { margin-top: .22rem; } #told .old { color: var(--muted); opacity: .75; }
@@ -210,7 +210,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   <section id="guide" hidden>
     <div id="stage">
     <div id="head"><div class="how" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div><span id="count" role="img"></span><button id="lang2" data-own>עב</button></div>
-    <h2 id="title"></h2>
+    <div id="titled"><h2 id="title"></h2><span id="homes" role="img"></span></div>
     <div id="told" aria-live="polite"></div>
     <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas><div id="pace" data-own></div></div>
     <p id="row"></p>
