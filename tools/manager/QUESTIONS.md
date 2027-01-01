@@ -220,6 +220,8 @@ Q-d4b8. *Question.* **[3x3 app]** (1 January, 05:50) #230 (a shorter introductio
 
 Q-e0dc. *Question.* **[All apps]** (1 January, 09:44) #266 (small signs on pieces: done, wrong, safe) and #267 (help lessons during a step): may infra build them? Yes or no.
 
+Q-38ce. *Question.* **[3x3 app]** (1 January, 10:28) Publish 1.43 (smooth zoom) on the site, after its full tests? Preview: https://claude.ai/artifact/KrfdYQBzVNE3nqiDfgZATZ . Also asked in the QA's chat. Yes or no.
+
 Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
