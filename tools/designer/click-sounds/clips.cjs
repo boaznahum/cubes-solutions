@@ -1,4 +1,4 @@
-// One short clip for each sound: the cube of the 3x3 app turns, always the same moves, and the sound is laid on each turn. Needs ffmpeg.
+// (room: 1.16: a turning layer stays inside the picture.) One short clip for each sound: the cube of the 3x3 app turns, always the same moves, and the sound is laid on each turn. Needs ffmpeg.
 //   node clips.cjs OUTPUT-FOLDER        -> A-speed-cube.mp4 ...; about half a minute
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), { execFileSync, spawn } = require('child_process'), { turnSound, CLICK_AT } = require('./sound.js');
 const ROOT = path.resolve(__dirname, '../../..'), FPS = 30, RATE = 44100, W = 720, H = 900, TOP = 90, SIDE = 720;
@@ -19,7 +19,7 @@ four.forEach(m => { turns.push({ m, at: t, ms: 850, loud: 1 }); t += 850 + 700; 
     const p = await b.newPage({ viewport: { width: SIDE, height: H } }); p.on('pageerror', e => console.log('ERROR', e.message)); await p.goto(url + '/blank');
     for (let i = w; i < need.length; i += 4) {
       const data = await p.evaluate(async ({ x, moves, SIDE }) => {
-        if (!window.ready) { const [d, c] = await Promise.all([import('/apps/beginner-3x3/src/draw.js'), import('/apps/beginner-3x3/src/cube.js')]); const el = document.createElement('canvas'); el.style.cssText = `display:block;width:${SIDE}px;height:${SIDE * 1.12}px`; document.body.append(el); window.ready = { ...c, d: Object.assign(new d.Drawing(el, true), { room: 1.16 }), el };       // room: a turning layer stays inside }
+        if (!window.ready) { const [d, c] = await Promise.all([import('/apps/beginner-3x3/src/draw.js'), import('/apps/beginner-3x3/src/cube.js')]); const el = document.createElement('canvas'); el.style.cssText = `display:block;width:${SIDE}px;height:${SIDE * 1.12}px`; document.body.append(el); window.ready = { ...c, d: Object.assign(new d.Drawing(el, true), { room: 1.16 }), el }; }
         const { Cube, SOLVED, spec, quarters, d, el } = window.ready; let c = new Cube({ ...SOLVED }); for (const m of moves.slice(0, x.done)) c = c.copy().turn(m);
         if (x.f) { const m = moves[x.done], [axis, layers] = spec(m); d.show(c, [], { axis, layers, angle: quarters(m) * Math.PI / 2 * (x.f * x.f * (3 - 2 * x.f)) }); } else d.show(c);
         const k = document.createElement('canvas'); k.width = el.width; k.height = el.height; const g = k.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, k.width, k.height); g.drawImage(el, 0, 0); return k.toDataURL('image/png');
