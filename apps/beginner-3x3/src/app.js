@@ -20,6 +20,8 @@ import { MOVES, small as movePicture } from './moves.js';
 import { Bar } from '../../shared/bar.js';
 import { LESSONS, alone, course, pageAt } from './lesson.js';
 import { tutorial } from './tutorial.js';
+import { settings } from '../../shared/settings.js';
+import { signs } from './signs.js';
 import { about, packed, ready } from './bank.js';
 import { asked as linkOf, pageOf } from './link.js';
 import { keepLasting, openLasting } from './lasting.js';
@@ -33,7 +35,8 @@ import { address, myCubes, row, store, sum, trash } from '../../shared/cubes.js'
 import { CENTRES, SIDES, TURNS, asNamed, check as sound, cubes as canBe, upTo } from './hand.js';
 
 const $ = id => document.getElementById(id), KEEP = 'beginner-3x3', SCREENS = ['photos', 'library', 'tutorial', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
-$('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => bar.menu(on, left) });
+$('version').textContent = VERSION; const set = settings(KEEP, { signs: true }, () => { drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
+menu({ version: VERSION, notes: NOTES, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
 const screen = name => { if (['photos', 'library', 'tutorial'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'photos'; $('name').hidden = !['photos', 'corners'].includes(name); document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; }, hands = c => T(`the ${NAMES[c.see('U', 'U')]} face on top and the ${NAMES[c.see('F', 'F')]} face in front`);
@@ -260,7 +263,8 @@ $('choose').onclick = async () => {
 };
 
 // ---- 3. guiding
-const drawing = new Drawing($('cube')), voice = new Voice(line);
+const drawing = new Drawing($('cube')), signsOf = (s, cube) => (s.done ? [] : signs(s.stage, cube)), voice = new Voice(line);
+drawing.signed = set.now.signs;
 drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [...['pace', 'movesBtn'].map($), lessons.box].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };
 // The steps are made from parts (way.js).
 let parts = [], from = 'photos', steps = [], at = 0, busy = false, moving = false, turned = 0, waits = null;      // turned: turns of this screen that the drawing has made; moving: it makes one now; waits: after a reload in the middle of a page: go on after so many turns
@@ -419,12 +423,13 @@ async function go(i, done = 0, fast = false) {
   let cube = inside(s, done), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); bar.says('Pause'); bar.show(false);
-  drawing.matters = matters(s) || null; drawing.arrows = [];
+  drawing.matters = matters(s) || null; drawing.arrows = []; drawing.signs = done ? [] : signsOf(s, s.cube);      // in the middle of a row there are none
   let drawn = marksAt(i, done);       // the outlines that are on the cube now
   const placed = drawing.look(needed(steps)[i], cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PACE.zoom).then(ok => { if (!ok || !on()) return false; drawing.show(cube, drawn); return true; });      // other hidden faces: only where a new piece begins (#258). The words don't wait for it, all else that is drawn does
   const look = bar.looks(i);
   if (look) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const a of acts) {
+    if (a.signs && !set.now.signs) continue;                          // nothing to explain
     if (a.move && s.together) title(s, done);
     if (a.marks) {
       const saying = speak(a.say);
@@ -438,14 +443,14 @@ async function go(i, done = 0, fast = false) {
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
     if (!a.move) continue;
-    if (!(await placed)) return; drawing.arrows = [];
+    if (!(await placed)) return; drawing.arrows = []; drawing.signs = [];
     await bar.gate; if (!on()) return;
     moving = true; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!played) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); turned = ++done; keep(true);
   }
   if (s.together) title(s);
   if (!(await placed)) return; drawing.arrows = [];
-  drawing.show(cube, s.marks);
+  drawing.signs = signsOf(s, cube); drawing.show(cube, s.marks);
   if (bar.rush && !s.end) { await bar.gate; if (on()) runOn(); return; }
   if (leaving) { await bar.gate; if (on()) go(i + 1); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
@@ -466,7 +471,7 @@ function halt(done = null, open = false) {
   paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.faces = needed(steps)[at]; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The page while nothing moves: its end, or where it waits. */
-function stands() { const s = steps[at]; if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }
+function stands() { const s = steps[at]; drawing.signs = waits === null ? signsOf(s, s.after) : waits ? [] : signsOf(s, s.cube); if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }
 function next() {
   if (waits !== null) return go(at, waits);
   if (at >= steps.length - 1 && !lessons.helping) return;

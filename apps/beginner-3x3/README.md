@@ -15,6 +15,7 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
 | `src/lesson.js` | the lessons of the Tutorial (#230): pages as in `guide.js`, all in one course; `#learn=moves.R2` opens one. "Read the moves" and "The cube looks broken" open in a step too (#267) |
 | `src/tutorial.js` | the page "Tutorial", the small button beside the cube, the way out of a step and back to the same turn. Nothing of the 3x3 is in it: infra moves it to `apps/shared/` |
+| `src/signs.js` | the small signs on the last layer, steps 4 to 6 (#266): which piece gets a tick, a cross or a lock. Their picture is `../shared/signs.js`; "Settings" in the menu turns them off (#272) |
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
 | `../shared/auto.js` | shared by all apps: the group in the corner under the cube: "Auto", the play mode (#211), and the speed, also for the voice (#212); their words and looks, the break between pages, the phone's screen stays on. The design is [../PLAY-MODE.md](../PLAY-MODE.md) |
 | `src/render.js`, `src/draw.js` | the real GAN cube (WebGL): coloured plastic, no black border; its hidden faces and outlines |
@@ -55,7 +56,7 @@ Boaz, 2026-12-25 (`../PROMPT-beginner-3x3-simple-rules.md`), in both modes: one 
 2. **Side colours of the yellow cross:** only the swap of front and left, `R U R' U R U2 R' U`.
 3. **Yellow corners to their places:** only `U R U' L' U R' U' L`. Look again; if needed, the same once more. Never the reverse.
 
-**The two modes differ in four things.** Beginner gives the reasons in every step and waits after each turn the first time that a case comes; Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two. A white corner that is wrong on top: Beginner always brings it to the front right first, then `R' D' R`; Advanced takes it down where it is. The fourth is where to start:
+**The two modes differ in four things.** Beginner gives the reasons in every step, and in Step 1 it waits after each turn the first time that a case comes (a row of moves is on one page, after the arrows that say what it will do: #259); Advanced says less and flows to the end of a case. And for the yellow cross (4a) Beginner uses one sequence, Advanced the guide's two. A white corner that is wrong on top: Beginner always brings it to the front right first, then `R' D' R`; Advanced takes it down where it is. The fourth is where to start:
 
 **Where to start** (Boaz, 2026-12-25: "only in advanced mode"). Beginner always starts from white. Advanced starts from what is done already, in any colour: a whole layer (then it goes on with step 3); if there is none, a cross (step 2); if there is none, white. White wins between two that are equal. Done means that the sides fit too. The first words say it: "The yellow layer is done already. We start from it." A change to Beginner in the middle keeps the start colour. The start is looked at again whenever Advanced is entered: a new cube, the last cube opened again, "Start again", and the button Advanced in steps 1 and 2.
 
@@ -87,6 +88,8 @@ python3 test/stress.py SEED N             # the solution on N random cubes, both
 python3 test/stress.py broken             # is that test strict? Spoiled pages must be caught
 python3 test/photos.py DIR sets           # AFTER EVERY CHANGE of the photo reader: are all sets of photos still read? (the sets: below)
 python3 test/make_photos.py DIR [A B] [stickerless]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
+node test/signs.mjs                       # the signs against 200 solutions
+node test/settings.cjs [live] [OUTDIR]    # the signs on the page, and their switch in the menu
 node test/lesson.mjs                      # the Tutorial: is what each page says true on its cube? Hebrew, ids
 [PART=1|2] node test/tutorial.cjs [live]  # the Tutorial in the browser: every way back from a lesson to the same turn of the step, >>, links, four sizes
 node test/tutorial_look.cjs OUTDIR        # pictures of it, on three phones
