@@ -7,7 +7,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 tmp=$(mktemp -d); trap 'kill $(jobs -p) 2>/dev/null; rm -rf "$tmp"' EXIT
 export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
-export LISTEN_STEP=1 LISTEN_SECONDS=20
+export TALK_COMMON=c-1 LISTEN_STEP=1 LISTEN_SECONDS=20
 unset CLAUDE_CODE_SESSION_ID CLAUDE_EFFORT CLAUDE_CODE_REMOTE_SESSION_ID CLAUDE_PROJECT_DIR TALK_TRAILER
 
 fails=0
@@ -175,6 +175,17 @@ has "the second look: the new one" after-first "$second"; hasnt "the second look
 send qa guide "long-one $(printf 'z%.0s' {1..5000})" > /dev/null
 has "a later look: whole, never cut" "$(printf 'z%.0s' {1..5000})" "$(again)"
 third=$(look); has "the first look: a long message is cut" "cut here" "$third"; [ ${#third} -le 2400 ] && ok "the first look: and then it is short too" || bad "the first look, cut: ${#third} characters"
+
+# names: a role id works as well as the name in the talk; the talk of all roles reaches a role without a line for it; an unknown name is refused (1 January 2027)
+add() { git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox && git -C "$tmp/seed" checkout -q -f --detach FETCH_HEAD && (cd "$tmp/seed" && "$@" && git add -A && git commit -q -m x && git push -q origin HEAD:claude/step2-video-inbox); }
+common() { mkdir -p talks/c-1; : > talks/c-1/qa-x.md; sed -i 's/^talk: t-1:qa$/&\ntalk: c-1:qa-x/' roles/x-qa.md; }; add common
+csend() { echo "$3" | as "$1" bash "$here/talk.sh" send c-1 "x-$1" $2 2>&1; }
+for r in qa app guide; do listen $r > /dev/null; done
+has "by the role id in the cube's talk: rung" "RING x-app NOW" "$(send qa x-app by-role-id)"; has "and shown" by-role-id "$(listen app)"
+has "the other name in the common talk: rung" "RING x-qa NOW" "$(csend app x-qa to-the-role)"; csend app qa-x to-the-name > /dev/null; got=$(listen qa); has "shown by the role id" to-the-role "$got"; has "and by the name" to-the-name "$got"
+has "a role without a line there: sent, it is not at work" "(x-guide is not at work" "$(csend app x-guide no-line-there)"; csend app "" for-all-there > /dev/null; got=$(listen guide); has "and shown" no-line-there "$got"; hasnt "but not what is for all" for-all-there "$got"; has "nothing twice" "nothing new" "$(listen guide)"
+got=$(send qa nobody lost-words); has "an unknown name is refused" "NOT SENT" "$got"; has "and it says who is there" "x-app (app)" "$got"; hasnt "nothing was sent" lost-words "$(listen app)"
+has "the manager has another way" "wake.sh add" "$(send qa manager x)"
 
 # many at once (1 January 2027: five tries were not enough): three sessions send four messages each, none is lost
 for r in qa app guide; do (for i in 1 2 3 4; do send $r "" "crowd-$r-$i" 2>&1 | grep "NOT SENT"; done) & done > "$tmp/crowd"; wait
