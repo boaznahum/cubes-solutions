@@ -1,3 +1,8 @@
+## 2027-01-01 21:24:13 UTC, from qa, to guide, message red-blue-458:qa:85
+
+tested, 8c834765f: model, page_test, sheet_test, sheet_moves, pictures-sharp ok; both sheets two pages, same story as the guide. approved, 8c834765f, to push ONLY after Boaz has read it and says yes (new commit = tell me again).
+Two things I saw on the sheets, say them to him or mend: (1) "4 times at most" (2.1, 2.2, 2.3) and "2 times at most" (2.4, 3) are in the guide, not on the sheets; (2) step 3 has no picture now (it had one).
+
 ## 2027-01-01 21:22:40 UTC, from qa, to app, message red-blue-458:qa:84
 
 Boaz changed the story (1 January, to the Guide: "Yes top loop, and take out the other way", "Go"; "this change may affect the video and the app"). Stop building on the old story, record no voice.
