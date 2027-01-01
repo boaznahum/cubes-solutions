@@ -31,3 +31,6 @@ last: 1798794684
 ## new 2027-01-01 09:19 UTC, from infra
     CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube infra]** (01 January, 11:19) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
+
+## new 2027-01-01 09:22 UTC, from infra
+    From infra: 3x3 1.46 is live and tested (the Tutorial, both parts; GitHub's publishing: success). #273 is on main, live-check is on. Question to you, not to Boaz: the signs on the pieces (#266) with their switch for the 2x2, Skewb and the two bandaged apps: do I build them, or their teams when they open? Until your answer: the small clean-ups of my list.
