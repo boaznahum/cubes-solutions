@@ -1,4 +1,4 @@
-Saved 2027-01-01 08:33 UTC, commit f7c7cba65
+Saved 2027-01-01 08:34 UTC, commit f7c7cba65
 
 **State, 2027-01-01, about 10:45 Israel time.** Model Opus, medium. **Live: 1.43** (e224e9805: #258, #268, #271). Lines, 3x3-live, CAPABILITIES.md are set, the QA knows (app:146). Boaz looks.
 
@@ -6,7 +6,7 @@ Boaz in my chat (1 January): **"Ok finish all"**: 1.43 (done), then #230 + #267,
 
 ## In work: ONE version, 1.45 = 2fa25be69, head of claude/role-3x3-app
 Boaz (1 January, in my chat): "So do all with one version and test. I want to finish it today." In it: #230, #267, #259, #266, #272; it contains infra's e28a4d468, which must be on main first or with it.
-Missing: the QA's yes for #259, #266, #272 (app:149), infra's push (app:150), my full test (scratch worktree pub, log t/qa145c, ends with "END, red: [...]", started 08:27 UTC).
+The QA's YES is here (qa:290, all five; a merge of main on top is fine). For Boaz to judge after: in Step 6 after a U' the four top edges keep the lock though their sides don't match. Missing: infra's answer who pushes its part, and its line in _settings.cjs (app:152), my full test (scratch worktree pub, log t/qa145c, ends with "END, red: [...]", started 08:27 UTC).
 Then: merge origin/main in scratch/pub, app and shared must come out the same, push HEAD:main, look live (live.cjs, tutorial.cjs live, settings.cjs live, comments.cjs live issues), issue-app-live.py for the five, cells in CAPABILITIES.md, tell the QA, infra and Boaz.
 
 The head is f7c7cba65 (2fa25be69 + bench.py and the cells of CAPABILITIES.md; apps the same). The five issue lines, once it is live:
