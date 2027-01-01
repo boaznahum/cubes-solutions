@@ -29,6 +29,7 @@ HIDDEN = {"left": (-1, 0, 0), "back": (0, 0, -1), "bottom": (0, -1, 0)}
 SHADOW_D = 2.2          # how far out a shadow face floats: just clear of the cube (half its width is 1)
 LOOK = json.load(open(os.path.join(HERE, "look.json")))     # the shape of the real cube's pieces
 PURPLE, EDGE = "#8f35e6", "#ffffff"      # the arrows on a cube: purple with a white edge, as in the apps (Boaz, 2026-12-28)
+PINK, CYAN = "#ff2bd1", "#19c8f5"       # the numbers' pictures (#285): a place of the piece, and its home, as in the Bandaged 3x3
 C30, S30 = math.cos(math.radians(30)), 0.5
 CORNERS = list(M.SOLVED)
 pos = M.pos
@@ -102,11 +103,15 @@ def on(p, n):
 
 
 def fill(st, p, n, show):
-    return HEX[M.col(st, p, n)] if show is None or show(st, p) else HEX["grey"]
+    """show gives True (its own colours), False (grey), or {side: colour name} for a corner that isn't on the cube."""
+    c = show is None or show(st, p)
+    if isinstance(c, dict):
+        return HEX[c.get(n, "grey")]
+    return HEX[M.col(st, p, n)] if c else HEX["grey"]
 
 
-def cube(f, st, ox, oy, s=52, hot=(), track=(), marks=(), show=None, shadows=()):
-    """show(st, p) -> True if the corner at p is in colour (else grey). marks: (corner, face normal) of single stickers to
+def cube(f, st, ox, oy, s=52, hot=(), track=(), marks=(), show=None, shadows=(), small=13):
+    """small: the size of the shadow faces' names. show(st, p) -> True if the corner at p is in colour (else grey). marks: (corner, face normal) of single stickers to
     outline in orange. shadows: names of HIDDEN; such a face floats beside the cube, seen through it."""
     faces = [(HIDDEN[k], SHADOW_D, k) for k in shadows] + [(n, 0, None) for n in VIEW]
     for n, d, name in faces:
@@ -119,7 +124,7 @@ def cube(f, st, ox, oy, s=52, hot=(), track=(), marks=(), show=None, shadows=())
         if name:
             x, y = proj(tuple((1 + d) * k for k in n), ox, oy, s)
             dx, dy = {"left": (0.5, 1.35), "back": (-0.5, 1.35), "bottom": (-1.2, 0.95)}[name]
-            f.text(x + dx * s, y + dy * s, name, 13, cls="muted")
+            f.text(x + dx * s - (1.8 if name == "bottom" else 0) * (small - 13), y + dy * s + 0.8 * (small - 13), name, small, cls="muted")
     lines = [(p, n, d, "hot", 4) for p in hot for n, d, k in faces if on(p, n) and not k]
     seen = [(p, n, d) for p in track for n, d, _ in faces if on(p, n)]
     seen += [(p, n, d) for p, n in marks for m, d, _ in faces if m == n]
@@ -130,7 +135,7 @@ def cube(f, st, ox, oy, s=52, hot=(), track=(), marks=(), show=None, shadows=())
 
 
 def front(f, x, y, s, size=13):
-    f.text(x - s * C30 - 22, y + 1.75 * s, "front", size, cls="muted")
+    f.text(x - s * C30 - 22 - 0.6 * (size - 13), y + 1.75 * s + 0.7 * (size - 13), "front", size, cls="muted")
 
 
 def ticks(f, places, x, y, s):
@@ -208,7 +213,7 @@ def room(shadows, s):
             (2 + SHADOW_D) * s if "bottom" in shadows else 2 * s)
 
 
-def case(name, label, title, sub, st0, seq, show, track, moves=None, marks=((), ()), shadows=((), ()), s=50, over=None):
+def case(name, label, title, sub, st0, seq, show, track, moves=None, marks=((), ()), shadows=((), ()), s=50, over=None, cheat=True):
     """Before -> moves -> after. track(st) -> the corners to follow. over(fig, x, y, s): draws on the before picture."""
     st1 = M.run(seq, st0)
     a, b = room(shadows[0], s), room(shadows[1], s)
@@ -217,19 +222,23 @@ def case(name, label, title, sub, st0, seq, show, track, moves=None, marks=((), 
     x0 = 48 + spare + a[0]
     mid = x0 + a[1] + 58
     x1 = mid + 58 + b[0]
-    y = 66 + max(a[2], b[2])
+    k = w / 400                                 # two cubes side by side are wide, so a phone shows them small: words as large there as in a picture of one cube (#287)
+    small = round(13 * k)
+    y = 14 + 52 * k + max(a[2], b[2])
     f = Fig(round(w), round(y + max(a[3], b[3]) + 12), label)
-    f.text(w / 2, 30, title, 18, True)
-    f.text(w / 2, 51, sub, 14, cls="muted")
+    f.text(w / 2, 9 + 20 * k, title, round(18 * k), True)
+    f.text(w / 2, 9 + 41 * k, sub, round(14 * k), cls="muted")
     t0, t1 = (() if m else track(st) for m, st in zip(marks, (st0, st1)))
-    cube(f, st0, x0, y, s, track=t0, marks=marks[0], show=show, shadows=shadows[0])
+    cube(f, st0, x0, y, s, track=t0, marks=marks[0], show=show, shadows=shadows[0], small=small)
     if over:
         over(f, x0, y, s)
     hot = {p for p in CORNERS if st0[p] != st1[p] and show(st1, p)} - set(track(st1))
-    cube(f, st1, x1, y, s, hot=hot, track=t1, marks=marks[1], show=show, shadows=shadows[1])
+    cube(f, st1, x1, y, s, hot=hot, track=t1, marks=marks[1], show=show, shadows=shadows[1], small=small)
     beside(f, mid, y + 8, moves or seq)
-    front(f, x0, y, s)
+    front(f, x0, y, s, small)
     f.save(name)
+    if not cheat:
+        return
     # the cheat sheet's copy: tighter, bigger text, the moves below
     s = 40
     a, b = room(shadows[0], s), room(shadows[1], s)
@@ -237,12 +246,12 @@ def case(name, label, title, sub, st0, seq, show, track, moves=None, marks=((), 
     x1 = x0 + a[1] + 44 + b[0]
     g = Fig(round(x1 + b[1] + 6), round(y + max(a[3], b[3]) + 36), label)
     g.text(g.w / 2, 24, title, 21, True)
-    cube(g, st0, x0, y, s, track=t0, marks=marks[0], show=show, shadows=shadows[0])
+    cube(g, st0, x0, y, s, track=t0, marks=marks[0], show=show, shadows=shadows[0], small=18)
     if over:
         over(g, x0, y, s)
-    cube(g, st1, x1, y, s, hot=hot, track=t1, marks=marks[1], show=show, shadows=shadows[1])
+    cube(g, st1, x1, y, s, hot=hot, track=t1, marks=marks[1], show=show, shadows=shadows[1], small=18)
     g.arrow(x0 + a[1] + 6, y, x0 + a[1] + 38)
-    front(g, x0, y, s)
+    front(g, x0, y, s, 18)
     g.text(g.w / 2, g.h - 8, moves or seq, 23, True, mono=True)
     g.save("cheat-" + name)
 
@@ -407,8 +416,8 @@ def fig_step2():
     once, twice, swap = M.CYCLE, f"{M.CYCLE} {M.CYCLE}", M.SWAP_LEFT
     before = lambda seq: M.run(M.inverse(seq), PLACES_GOAL)
     assert right(before(once)) == right(before(twice)) == {"UFR"} and right(before(swap)) == {"UFR", "UBR"}
-    down("cycle-1.svg", "none: move the three", "here once is enough", before(once), once, [once], cheat="none: do it once")
-    down("cycle-2.svg", "none: the other way round", "the same sequence twice", before(twice), twice, [f"({once}) ×2"], cheat="other way round: twice")
+    down("cycle-1.svg", "none: move the three", "here once is enough", before(once), once, [once], cheat=None)
+    down("cycle-2.svg", "none: the other way round", "the same sequence twice", before(twice), twice, [f"({once}) ×2"], cheat=None)
     down("parity-1.svg", "only one: parity", "here all four fit at once", before(swap), swap, [f"{once} U2", f"{once} U'"], cheat="only one: parity")
 
 
@@ -462,11 +471,53 @@ def fig_step3():
         st = M.run(M.inverse(seq))
         assert mark(st, pos("UFR"), "yellow")[1] == ((1, 0, 0), (0, 0, 1))[i]
         case(f"twist-{i + 1}.svg", f"The top front right corner has {title}. After (R' D' R D) x2{', twice,' if n == 2 else ''} yellow is on top; the other "
-             "top corners stay", title, sub, st, seq, upper, lambda s: (pos("UFR"),), moves=moves)
+             "top corners stay", title, sub, st, seq, upper, lambda s: (pos("UFR"),), moves=moves, cheat=False)   # the sheet has times-twist in their place
     st = M.run(M.TWIST, pick(lambda s: len(right(s)) == 4 and up(s) == {"UBR", "UBL"} and mark(s, pos("UFR"), "yellow")[1] == (1, 0, 0)))
     assert up(st) == {"UFR", "UBR", "UBL"}
     one("twist-mess.svg", "The front right corner is oriented, the front left one not yet. The first layer, the white one, now at the bottom, looks broken; its moved corners are outlined",
         st, track=[p for p in CORNERS if p[1] == -1 and st[p] != M.SOLVED[p]], title="between two corners", sub="the first layer looks broken: keep going")
+
+
+def numbered(name, label, title, sub, foot, show, at, done=()):
+    """One cube with a number at each place (#285): how many times to do the sequence when the piece is there. at: [(the sides of
+    the place as (corner, face), the side where the number stands, number)]; 0 is its home. foot: the moves. done: corners with a tick."""
+    for file, s, size in ((name, 70, 18), ("cheat-" + name, 64, 21)):
+        cheat = file != name
+        f = Fig(360, round((36 if cheat else 60) + 4 * s + 46), label)
+        x, y = 180, (36 if cheat else 60) + 2 * s
+        f.text(180, 26, title, size, True)
+        if not cheat:
+            f.text(180, 47, sub, 14, cls="muted")
+        cube(f, M.SOLVED, x, y, s, show=show)
+        ticks(f, done, x, y, s)
+        for sides, (p, n), k in sorted(at, key=lambda t: not t[2]):
+            for q, m in sides:
+                for col, w in (("#1f1f1c", 8), (PINK if k else CYAN, 4.5)):
+                    f.p.append(f'<polygon points="{pts(tile(q, m, 0, 0.04), x, y, s)}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round"/>')
+        for sides, (p, n), k in at:
+            cx, cy = proj(tuple(0.5 * p[i] + 0.5 * n[i] for i in range(3)), x, y, s)
+            f.p.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{0.27 * s:.1f}" fill="#fff" stroke="#1f1f1c" stroke-width="1.5"/>'
+                       f'<text x="{cx:.1f}" y="{cy + 0.145 * s:.1f}" font-size="{0.41 * s:.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{k}</text>')
+        front(f, x, y, s, 18 if cheat else 13)
+        f.text(180, f.h - 10, foot, 23 if cheat and len(foot) < 20 else 20, True, mono=True)
+        f.save(file)
+
+
+TOP_SIDE = (0, 1, 0)
+
+
+def fig_times():
+    n = M.times_round()
+    at = [([(pos(k), m) for m in VIEW if on(pos(k), m)], (pos(k), TOP_SIDE), i) for k, i in n.items()]
+    numbered("times-round.svg", "How many times to do U R U' L' U R' U' L, for the corner that belongs at the front left. It is there: "
+             f"{n['UFL']}. At the back left: {n['UBL']}. At the back right: {n['UBR']}. The front right corner has a tick: it is in its place",
+             "front left: where is its corner?", "the number: how many times", M.CYCLE,
+             lambda st, p: p[1] == -1 or p == pos("UFR"), at, [pos("UFR")])
+    n, p = M.times_twist(), pos("UFR")
+    side = {f: M.NORMAL[f] for f in n}
+    numbered("times-twist.svg", f"How many times to do (R' D' R D) x2, for the corner at the top front right. Yellow on top: {n['U']}. On the right: {n['R']}. In front: {n['F']}",
+             "where is its yellow?", "the number: how many times", "(R' D' R D) ×2",
+             lambda st, q: {m: "yellow" for m in side.values()} if q == p else False, [([(p, side[f])], (p, side[f]), i) for f, i in n.items()])
 
 
 def fig_swap():
@@ -505,5 +556,6 @@ if __name__ == "__main__":
     fig_step1()
     fig_step2()
     fig_step3()
+    fig_times()
     fig_swap()
     fig_icon()

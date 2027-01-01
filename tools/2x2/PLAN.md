@@ -46,6 +46,8 @@ Guide lines 14 to 16 wait for nothing and are pushed on their own, after the QA'
 
 **What I chose, in place of a question:** sequences of Step 1 are one page too (they are like Step 2 of the 3x3); the signs begin in Step 2, because in Step 1 grey and colour already say what is done; one big version 2.0.
 
+**What the Guide chose (lines 14 to 16):** the picture of 2d is for the corner that belongs at the front left, where the reader sees it and the corner below it. On the page the number pictures stand before the old ones; on the sheets they stand in place of the two pictures "once" and "twice" (both together don't fit on one page, and one picture for all places is the idea of #285). The links have another cube than the picture, as in the 3x3, and the page says so. "Which corner is next?" and 2c have no link of their own: the links under the next pictures show the same. `tools/2x2/app_cases.mjs` says whether each link still opens its case: run it for line 18.
+
 **What went wrong in other cubes:** a cell said "yes" and nobody had looked. So a line is done only when its "Done when" was run. A test that clicks through many pages is cut by a time limit and then says OPEN: run the numbers in parts (`node test/comments.cjs live 173`).
 
 **What still needs Boaz** (no line waits for it):
