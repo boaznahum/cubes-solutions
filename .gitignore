@@ -6,3 +6,4 @@ guides/bandaged-5x5/progress.txt
 *.tmp.*
 # videos are kept in Google Drive, never in git (Boaz, 2026-12-23)
 *.mp4
+.claude/settings.local.json
