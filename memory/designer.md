@@ -1,9 +1,11 @@
-Saved 2027-01-01 12:29 UTC, commit 2beb5891
+Saved 2027-01-01 12:34 UTC, commit 77bb2fd8
 
 FREE PLAY ("play with the cube", Boaz 2027-01-01): designed, in designs/free-play/ (DESIGN.md, IMPLEMENTATION.md, screens.png), sample in tools/designer/free-play/ (make.py OUT.html or FOLDER; check.cjs tests it with real touches, about half a minute). All on main.
-- WHEN: Boaz said "After" (Q-6de8, by the manager): after the 3x3 app is finished. Nobody builds; no line in CAPABILITIES.md until his yes to the design.
-- WAITS FOR BOAZ, he tries the sample on his iPhone: 1 the screen; 2 where it opens (proposed: guiding and first screen); 3 M E S with the finger (proposed yes); 4 which cube first (proposed 3x3, steps 1 and 2 together). He has the private page "Play with the cube: a sample" in my chat and in his artifacts. A change of it: make.py FOLDER, publish again to the same page (needs PAGES, ask him).
-- After his yes: first line of DESIGN.md and the table of designs/README.md to "chosen", the line in CAPABILITIES.md with the issue's number, tell the manager.
+- CHOSEN by Boaz on 1 January, with his change: a pencil on every page of the guiding, and Back goes on with the solution from the played cube, at the first unsolved step, after a page that asks "Does your cube look like this now?". The line in CAPABILITIES.md is there; the manager opens the issue and puts in its number.
+- WHEN: "After" (Q-6de8): after the 3x3 app is finished and he says so. Nobody builds before.
+- He has the private page "Play with the cube: a sample" (in my chat and in his artifacts); it shows only the playing, not the pencil and the way back. Changing it: make.py FOLDER, publish again to the same page (needs PAGES, ask him).
+- He looks at them in the first cube: the place of the pencil, the page after Back, "Solve it" on the first screen (my proposals).
+- tools/designer/free-play/goes_on.mjs: the 3x3's solver goes on from any played cube. mock.cjs makes back.png.
 - Not tried on a real phone yet. What he finds there goes in both documents. Found while testing: take the speed of a flick from e.timeStamp; the page for him must be separate files, scripts in data: are likely blocked there.
 - cubesolve is read (public, git clone works once REPOSITORIES is on): what we take from it stands in DESIGN.md.
 CLICK SOUND (#274): chosen, the 3x3 builds or has built it; built differently and he likes it: correct its DESIGN.md.
