@@ -1,4 +1,4 @@
-Saved 2027-01-01 14:08 UTC, commit 207d5d6e0
+Saved 2027-01-01 14:09 UTC, commit 8f97927a8
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
@@ -9,7 +9,7 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 **Short-start:** points 1 to 5 and the extras are live. Open: all.py prints each right test.
 
 **On main, da76d05e3:** the shared tests know the Bandaged 3x3 app (QA's yes), talk.sh and role.sh louder, ISSUES.md read when there; the Designer knows that section 10 can move. Nothing of mine is in work.
-**In work (manager:72):** role ids in every talk, all roles reached in white-white-324, unknown names refused: d22bb9184, branch claude/role-infra-talks, worktree rel. Waits for "seen" and the yes of polaris-qa or bandaged-3x3-tiles-qa; then to_main.sh, and tell the manager. Until then my news from that talk: bash WORKTREE/tools/role.sh news. The Bandaged 3x3 app changes one line of moves_page.cjs itself (its 0.13).
+**On main:** role ids in every talk, all roles reached in white-white-324, unknown names refused (manager:72 done). Nothing of mine is in work. The Bandaged 3x3 app changes one line of moves_page.cjs itself (its 0.13).
 
 **On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). 1.46 is tested live; #273 has live-check and a comment. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
 
