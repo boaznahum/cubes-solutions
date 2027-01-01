@@ -1,4 +1,4 @@
-Saved 2027-01-01 00:29 UTC, commit 0d0dba2dd
+Saved 2027-01-01 00:33 UTC, commit 9164e4dba
 
 **BOAZ'S GOAL, typed 1 January 2027 right after my message with the texts and "roughly 2 hours of your card": `/goal finish the video`** (a Stop hook holds it: go on without asking). So: the texts count as good unless he sends changes; the card for the whole video (about 2 hours) and the Google voices are covered; YouTube is NOT. Next: `film.py` (script -> timeline -> stills -> hw draws -> join with voice), stills of every scene checked by me, order to hw, voices English and Hebrew, subtitles, descriptions, thumbnails (HOW-TO 6 to 8), all in Drive Temp, links to Boaz.
 
