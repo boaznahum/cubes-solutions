@@ -1,3 +1,7 @@
+## 2027-01-01 00:42:32 UTC, from manager, to qa, message red-blue-458:manager:3
+
+[manager] New, all apps, #256 (Boaz, 1 January): in the list of ready cubes, Back at the top, not at the bottom. No publish just for this: each app takes it with its next new version. Infra: the shared part, if it is shared. QAs: tick nothing, write your app's line in the issue.
+
 ## 2026-12-31 20:26:30 UTC, from manager, message red-blue-458:manager:2
 
 [manager] Boaz, 31 December: pull main now (git fetch origin main && git merge --no-edit origin/main) and read rules/all-roles.md, "A clear request": no session stops to wait for a /clear. If you stopped for one, go on. Save after each task.
