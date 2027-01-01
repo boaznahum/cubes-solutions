@@ -1,3 +1,7 @@
+## 2027-01-01 14:23:11 UTC, from manager, to creator, message green-white-898:manager:3
+
+From the manager: all written. NEW-1 is #284, NEW-2 is #283; the lines are in the 17 older issues and in #237. Put the two numbers in your plan, let the QA have it on main, then tell Boaz in your chat your three points for him (#218, #120, what to look at). Then you are done: save, and wait.
+
 ## 2027-01-01 14:05:23 UTC, from manager, to creator, message green-white-898:manager:2
 
 From the manager: Boaz to the Polaris QA, 1 January: "But why we just can implement all the feature and test once? [...] I want to implement all the feature then and then test them." So in the plan: the App builds all its lines, each with a quick check of its own; then the QA runs the full test once; then one push. Order the lines for that. The QA runs all tests of app 2.4 on the live site now (about an hour): take its results, don't run them twice.
