@@ -139,14 +139,20 @@ has "clear: due at 60% of the context, again at 75%, not while one is open" "240
 out=$(as guide bash "$here/role.sh" down <<< "$big")
 has "memory: down says that it is too long" "Saved all the same" "$out"; has "memory: down keeps it" "xxxx" "$(inbox memory/x-guide.md)"
 
-# a session that looks for the first time gets the newest 5 messages, not the whole history
-git clone -q "$tmp/origin.git" "$tmp/new"
-for n in 1 2 3 4 5 6 7 8; do send qa guide "history-$n" > /dev/null; done
-first=$(cd "$tmp/new" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sguide CLAUDE_PROJECT_DIR="$tmp/new" bash "$here/role.sh" news)
-has "the first look: the newest" history-8 "$first"; has "the first look: the fifth" history-4 "$first"
-hasnt "the first look: not the sixth" history-3 "$first"; has "the first look: says that there are more" "older ones are in" "$first"
+# a session that looks for the first time gets the newest first, at most 2,000 characters, not the whole history
+look() { rm -rf "$tmp/new"; git clone -q "$tmp/origin.git" "$tmp/new"; again; }
+again() { (cd "$tmp/new" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sguide CLAUDE_PROJECT_DIR="$tmp/new" bash "$here/role.sh" news); }
+for n in 1 2 3 4 5 6; do send qa guide "history-$n $(printf 'y%.0s' {1..500})" > /dev/null; done
+first=$(look)
+has "the first look: the newest" history-6 "$first"; has "the first look: the third" history-4 "$first"
+hasnt "the first look: not the fourth" history-3 "$first"; has "the first look: says that there are more" "older ones are in" "$first"
+[ "$(grep -n history-6 <<< "$first" | cut -d: -f1)" -lt "$(grep -n history-5 <<< "$first" | cut -d: -f1)" ] && ok "the first look: the newest first" || bad "the first look: the order"
+[ ${#first} -le 2300 ] && ok "the first look: short" || bad "the first look: ${#first} characters"
 send qa guide after-first > /dev/null
-second=$(cd "$tmp/new" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sguide CLAUDE_PROJECT_DIR="$tmp/new" bash "$here/role.sh" news)
-has "the second look: the new one" after-first "$second"; hasnt "the second look: nothing old" history-8 "$second"
+second=$(again)
+has "the second look: the new one" after-first "$second"; hasnt "the second look: nothing old" history-6 "$second"
+send qa guide "long-one $(printf 'z%.0s' {1..5000})" > /dev/null
+has "a later look: whole, never cut" "$(printf 'z%.0s' {1..5000})" "$(again)"
+third=$(look); has "the first look: a long message is cut" "cut here" "$third"; [ ${#third} -le 2400 ] && ok "the first look: and then it is short too" || bad "the first look, cut: ${#third} characters"
 
 [ $fails = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

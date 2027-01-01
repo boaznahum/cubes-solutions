@@ -81,11 +81,13 @@ news() {    # ID ME: prints what the others wrote since the last time; false if 
   echo "$now" > "$mark"
   new=$(awk -v me="$2" 'BEGIN { keep = 1 }        # a message "to" another one is not for me
     /^## 20[0-9-]+ [0-9:]+ UTC, from / { keep = 1; if (match($0, /, to [a-z0-9-]+/)) keep = (substr($0, RSTART + 5, RLENGTH - 5) == me) } keep' <<< "$new")
-  # the first time the whole history is new (170,000 characters for the Designer): only the newest few, and how many more there are
-  [ -n "$was" ] || new=$(awk -v max="${NEWS_FIRST:-5}" -v talk="$1" -v ref="${ref#refs/remotes/}" '/^## 20[0-9-]+ [0-9:]+ UTC, from / { n++ } { text[n] = text[n] $0 "\n" }
-    END { from = n > max ? n - max + 1 : 0
-      if (from) print "(your first look at talk " talk ": the newest " max " messages. " n - max " older ones are in " ref ":talks/" talk "/)\n"
-      for (i = from; i <= n; i++) printf "%s", text[i] }' <<< "$new")
+  # the first time the whole history is new (170,000 characters for the Designer): the newest first, at most 2,000 characters
+  # (designs/short-start), and how many older ones there are
+  [ -n "$was" ] || new=$(LC_ALL=C.UTF-8 awk -v max="${NEWS_FIRST:-2000}" -v talk="$1" -v ref="${ref#refs/remotes/}" '/^## 20[0-9-]+ [0-9:]+ UTC, from / { n++ } { text[n] = text[n] $0 "\n" }
+    END { place = ref ":talks/" talk "/, each sender a file: git show"
+      for (i = n; i > 0 && length(text[i]) <= max - used; i--) { used += length(text[i]); printf "%s", text[i] }
+      if (i == n && n) { printf "%s\n(cut here: the whole message is in %s)\n", substr(text[i], 1, max), place; i-- }
+      if (i > 0) print "(your first look at talk " talk ", the newest first. " i " older ones are in " place ")" }' <<< "$new")
   [ -n "$new" ] && printf '%s\n' "$new"
 }
 
