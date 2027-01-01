@@ -1,0 +1,67 @@
+# Part 3: step 2, slowly. You can change any text here.
+# The same solve as in the story (solve.txt, line 2). In colour: the corners, which are finished, and the stars. Grey: the leaves.
+
+voice Umbriel
+
+title Step 2: the stars
+show after-1
+text Step 2, slowly: the stars.
+goal stars
+text Goal: every star on its own face.|The corners stay in their places. The leaves don't matter yet.
+
+title One sequence
+show solved open
+text There is only one sequence to learn.|We call it the star moves.
+text It goes round two corners: Right and Left.|They are between the upper arms of the star that faces you.
+text R prime, L, R, L prime.|Then y2: the whole puzzle half way round.
+do R' L R L' y2
+text And the same line once more.
+do R' L R L' y2
+
+title What it does
+arrows stars
+text Three stars go one place further.|The back star goes to the top, the top star to the front, and the front star to the back.
+text The stars at the left, at the right and at the bottom|end where they were. These places are safe.
+
+title Is a star in place?
+show after-1
+text Look at the four corners round a star.|The star is in place when all four have its colour.
+text On our puzzle no star is in place.|Then we begin with the white one.
+
+title The first star
+text Hold the white star at the back,|and its home on top. Its home has four corners with white.
+do hold:D,B
+outline star white
+text Now the star moves.
+do R' L R L' y2
+do R' L R L' y2
+text The white star is home.
+
+title The opposite star
+text Next comes the star of the opposite face. For white it is yellow.
+text Hold white at the bottom, where it is safe.|Turn the puzzle until the yellow star is at the back.
+do hold:D,F
+outline star yellow
+text Its home is on top. So again the star moves.
+do R' L R L' y2
+do R' L R L' y2
+text Yellow is home too, and white has stayed.
+
+title The last four
+text Hold the two finished stars at the left and at the right.|Now count: how many of the other four are in place?
+text Here it is one, the blue star. Hold it at the bottom.
+do hold:F,L
+outline star green
+text The green star is at the back, and it belongs on top.|So the star moves will finish this step.
+text If it didn't belong there, you would turn the puzzle half way round first.
+do R' L R L' y2
+do R' L R L' y2
+outline stars
+text All six stars are home.
+
+title None of the four?
+text Sometimes none of the last four is in place.|Then do the star moves once. After that exactly one is, and you go on as we did.
+text Is the white star just opposite its home? Hold it in front,|and do the star moves. The front star goes to the back.
+
+title Step 2 is done
+text The corners and the stars are finished.|Next come the leaves.
