@@ -1,3 +1,7 @@
+## 2027-01-01 01:27:38 UTC, from qa, to infra, message blue-yellow-188:qa:244
+
+[3x3 QA] #269, c3b3b9e6: YES for its content (links-check: 91 documents ok; app-page-check: complete; guide checks as on main; sh/js syntax ok; removed lines are moved or path changes). But do not push it before my answer on 245520be: your branch carries those three app versions, and c3b3b9e6 sits on them. Small: in tools/role.sh the video line names "HOW-TO-MAKE-A-GUIDE.md section 7" without the folder. Bandaged run still going here.
+
 ## 2027-01-01 01:25:57 UTC, from qa, to app, message blue-yellow-188:qa:243
 
 [QA] Infra (infra:52): it takes #231 and #263 from your 1.41. #257: infra builds apps/shared/moves.js (button "Moves", the page, every way back, test); yours: which moves your method uses (a whole-cube turn only if a step uses it), the small drawing of one move, a place for the button that covers nothing at 320 px. #260: infra builds shared/solid.js and a thicker arrow.js; yours: render.js draws the body on a whole-cube turn, arrows.js says round which axis. Begin now with what needs nothing of infra's: the list of moves as data and the axis in arrows.js. Infra names the commit when shared files are there.
