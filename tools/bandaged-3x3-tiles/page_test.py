@@ -57,7 +57,7 @@ for tag, inside in re.findall(r"<figure( data-step[^>]*)>(.*?)</figure>", HTML, 
     pictured(inside, seq, said[1], LIES[d["to"]])
     after = re.search(rf"It is {WORDS} now", inside)
     assert not after or AT(after[1]) == d["to"], plain(inside)
-assert HTML.index('id="stuck"') < HTML.index('id="loop-1"') < HTML.index('id="now-1-5"') < HTML.index('id="part-2"')      # only forward (Boaz, 31 December)
+assert HTML.index('id="stuck"') < HTML.index('id="loop-1"') < HTML.index('data-times="2.1"') < HTML.index('id="now-1-5"') < HTML.index('id="part-2"')      # only forward (Boaz, 31 December)
 NOW = re.findall(rf'<p[^>]*><strong>Now it is {WORDS}\.([^\n]*)</p>\s*<figure data-(now)="([\d.]+)">(.*?)</figure>', HTML, re.S)
 
 
@@ -77,10 +77,17 @@ TO = re.search(rf"straight home, to {WORDS}\.", INSIDE)[1]
 assert f"before {STRAIGHT}: the" in html.unescape(INSIDE) and f"from {STUCK} to {TO}" in INSIDE
 STUCK, STRAIGHT, TO = AT(STUCK), turned(STRAIGHT), AT(TO)
 TABLE = {}                                              # step -> its places in order, each with its moves and the next place
+for seq, part, inside in re.findall(r'<p><code>([^<]*)</code>[^\n]*</p>\s*<figure data-times="([\d.]+)">(.*?)</figure>', HTML, re.S):      # the picture with a number at each place
+    said = {AT(a): int(k) for a, k in re.findall(rf"{WORDS} (\d)", re.search(r'alt="([^"]*)"', inside)[1])}
+    order = sorted(said, key=said.get, reverse=True)
+    assert sorted(said.values()) == list(range(len(said))) and f"already, {LIES[order[-1]]}." in inside and f"at one of these {({3: 'three', 5: 'five'})[len(said)]} places" in HTML
+    TABLE[part] = [(a, turned(seq), b) for a, b in zip(order, order[1:])]
+    drawn = open(os.path.join(GUIDE, re.search(r'src="(img/[^"?]+)', inside)[1]), encoding="utf-8").read()
+    assert sorted(re.findall(r'text-anchor="middle">(\d)</text>', drawn)) == sorted(map(str, said.values())), part
 for w, text, kind, part, inside in NOW:
     if kind == "now":
         a, q, b = one(w, text, inside)
-        TABLE.setdefault(part, []).append((AT(a), q and turned(q), b and AT(b)))
+        TABLE[part].append((AT(a), q and turned(q), b and AT(b)))
 for part, rows in TABLE.items():
     assert [b for _, _, b in rows[:-1]] == [a for a, _, _ in rows[1:]] and rows[-1][1:] == (None, None), part
 PARTS_2 = re.findall(r'<h3 id="part-\d">Step (2\.\d): the ([\w-]+) corner</h3>', HTML)
@@ -232,7 +239,7 @@ assert turned(" ".join(nxt[m[0]] + m[1:] for m in M.to_hand(LOOP).split())) == T
 for part, gate, k in (("2.1", "top front left", 4), ("2.2", "bottom front left", 4), ("2.3", None, 4), ("2.4", "top back left", 2), ("3", None, 2)):
     rows, here = TABLE[part], re.search(rf'<h3 id="part-{part[-1]}">.*?(?=<h[23])' if part != "3" else r'<h2 id="top">.*?(?=<h2)', HTML, re.S)[0]
     assert re.findall(rf"<strong>home gate</strong>(?: is|,) {WORDS}", here) == [gate] * bool(gate) and (not gate or AT(gate) == rows[-2][0]), part
-    assert re.findall(r"That is (\d) times at most", here) == [str(k)] and len([1 for _, q, _ in rows if q == rows[0][1]]) == k, part
+    assert len([1 for _, q, _ in rows if q == rows[0][1]]) == k, part
     for name in ("Bring it to the home gate", "Bring it home") if gate else ():
         assert re.search(rf"<h4 id=\"[\w-]+\">Step {part}\.\d: {name[0].lower() + name[1:]}</h4>", here), (part, name)
 print("ok  what the loop does, 4 loops = 1 backwards, step 2.2.2 is the loop with the next letters, the home gates and how many loops at most")

@@ -527,6 +527,16 @@ def now(step):
     return [(f"now-{step}-{i}", *row) for i, row in enumerate(rows, 1)] + [(f"p{step}-goal" if step < 5 else "goal-3", pair, None, None)]
 
 
+def times(step):
+    """{place: how many times to do the loop (or the top loop) until a corner from there is at the home gate, or home}."""
+    _, nm, goal, _ = GO_HOME[step]
+    goes, out, x = dict(way_of(nm)), {goal: 0}, goal
+    back = {y: x for x, y in goes.items()}
+    while back[x] != goal:
+        out[back[x]], x = out[x] + 1, back[x]
+    return out
+
+
 def fig_now():
     k = dict(show=FRAME + [YGR], pink=[YGR], shadows=LEFT_BACK, hold="orange")
     strip("sub-goals-1", f"Step 2.1: the {YGR} corner is at its home gate, {AT[WGO]}; then it is home, {AT[YGR]}",
@@ -540,11 +550,16 @@ def fig_now():
     k = dict(show=FRAME + [WGR, *home], pink=[WGR], shadows=LEFT_BACK, hold="orange")
     strip("sub-goals-4", f"Step 2.4: the {WGR} corner is at its home gate, {AT[YGO]}; then it is home, {AT[WGR]}",
           [P(lying({**{b: b for b in home}, WGR: YGO}), "The home gate", AT[YGO], **k), P(M.SOLVED, "Home", AT[WGR], **k)], 2)
-    for step, (pair, *_) in GO_HOME.items():
+    for step, (pair, nm, goal, last) in GO_HOME.items():
         home = [GO_HOME[k][0] for k in range(1, step)]
-        for name, x, nm, y in now(step)[:-1]:
+        n = times(step)                                 # one picture for all places (Boaz, 1 January: "highlight the all places in the loop and put number distance from home gate this is the number of times to play the loop")
+        strip(f"times-{step}", f"Step {'2.' + str(step) if step < 5 else '3'}, how many times to do the {'loop' if nm == 'loop' else 'top loop'}: " + ", ".join(f"{AT[x]} {k}" for x, k in n.items()),
+              [P(M.SOLVED, show=FRAME + home, pink=[x for x in n if x != goal], cyan=[goal], numbers={x: str(k) for x, k in n.items()}, shadows=LEFT_BACK, hold="orange")], 1)
+        if step < 5:                                    # the last move home
+            name, x, nm, y = now(step)[-2]
             strip(name, f"Orange on top, before {M.LAYER[nm].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT[x]} to {AT[y]}",
-                  [P(lying({**{b: b for b in home}, pair: x}), show=FRAME + [pair, *home] if step < 5 else None, pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
+                  [P(lying({**{b: b for b in home}, pair: x}), show=FRAME + [pair, *home], pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
+
 
 def fig_layer():
     """Steps 2 and 3: the loop, the parts of the bottom layer, the top."""
