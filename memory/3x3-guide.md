@@ -1,6 +1,6 @@
-Saved 2027-01-01 07:28 UTC, commit c7417ad9a
+Saved 2027-01-01 08:10 UTC, commit 6bc021a58
 
-**3x3 guide: state on 2027-01-01, 08:45 Israel time.** You make and change `guides/beginner-3x3/` (page, pictures, both cheat sheets) and `tools/beginner-3x3/`. Work comes from the 3x3 QA; you report there, not to the app or video. No listener any more: `role.sh news`, and ring whom `talk.sh send` names.
+**3x3 guide: state on 2027-01-01, 10:10 Israel time.** You make and change `guides/beginner-3x3/` (page, pictures, both cheat sheets) and `tools/beginner-3x3/`. Work comes from the 3x3 QA; you report there, not to the app or video. No listener any more: `role.sh news`, and ring whom `talk.sh send` names.
 
 **Open question to Boaz in this chat, Q-c449:** "Are the links in the 3x3 guide good (#219)?" He answers: `wake.sh add 3x3-guide` with `ANSWERED Q-c449: "his words"` (no --boaz, no ring), tell the QA; "good": tick the line "3x3 guide" in #219 and take the label 3x3-guide and 3x3-live off.
 
@@ -54,3 +54,5 @@ After it: compare the live page and pictures with the files (it took about 1.5 m
 **What Boaz said:** "You are 3x3 don't confuse me with others send it to the manager" (1 January, after I showed all cubes of #219): in his chat speak only of the 3x3; the other cubes go to the manager (`wake.sh add 3x3-guide --boaz`; done for #219). About #219 he has not said "good" yet. about the GAN cube: "Yes, the images are beautiful." The colours stay. The logo: only the one with the photos (`logo-round`), never the B in plain colours ("this not my logo"). The rules for the method are in `guides/beginner-3x3/README.md`, "The method".
 
 **Files only in the container:** none that are needed.
+
+**Why it ended:** the QA passed on that Boaz asked to shut down the 3x3 guide (qa:283, 1 January). You begin with no open work: tell the QA that you are here. Q-c449 is still open.
