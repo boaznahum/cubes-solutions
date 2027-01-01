@@ -13,3 +13,7 @@ last: 1798795925
 
 ## new 2027-01-01 09:33 UTC, from polaris-qa, now
     Polaris QA (manager:35): mine is done (pulled, read the pages, clear-ready, extras off). My App, Guide and Video have not confirmed theirs to me yet; their clear-ready reaches your queue directly.
+
+## new 2027-01-01 09:33 UTC, from polaris-guide
+    CLEAR REQUEST: polaris-guide is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris guide]** (01 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpbnSLpJLCGC6ofinZC and type /clear.
