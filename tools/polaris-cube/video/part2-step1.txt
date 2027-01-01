@@ -66,6 +66,7 @@ text The four white corners are in place.|Then the other four are in place too. 
 
 title One more case
 show hidden
+outline white green orange
 text Only the second corner can hide: behind the first one, at the bottom back left.
 text Then bring it to the top first: y2, R, y2.|And now down as always: R.
 do y2 R y2 R

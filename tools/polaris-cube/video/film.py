@@ -133,7 +133,7 @@ class Film:
     def look(self, name=None, move=None):
         if name is None:
             name = self.picture(twisted(self.pose, 1) if self.closed else self.pose)
-        return name, self.letter, () if self.closed else self.floats, move, self.marks, self.title, self.extra
+        return name, self.letter, () if self.closed or any(k == "goal" for k, _ in self.extra) else self.floats, move, self.marks, self.title, self.extra
 
     def show(self, look, seconds=0.0, frames=0, fade=0.3):
         """Comes to this look, softly if it is another one, and stands."""
@@ -161,7 +161,7 @@ class Film:
     def c_title(self, rest):
         self.title = rest
         self.marks = tuple(m for m in self.marks if m[0] == "pink") if self.step == "3" else ()
-        self.extra = tuple(e for e in self.extra if e[0] not in ("map", "arrows"))
+        self.extra = tuple(e for e in self.extra if e[0] not in ("map", "arrows", "goal"))
         self.rest(0.5)
 
     def c_card(self, rest):
