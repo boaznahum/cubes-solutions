@@ -62,6 +62,8 @@ Boaz tried our own steps 2 to 4 on his cube ("four very long algorithms to do a 
 
 **The sheets have the same number pictures** (Boaz, 1 January 2027: "Add the number pictures to the cheat sheets"): `times-1` to `times-5`, black and white `bw-times-1` to `bw-times-5`, bigger than the picture of the last move beside them. What a number means stands once, at the start of step 2.
 
+**Links into the app** (#270, 2 January 2027): one at the top, and "▶ See it in the app" under 14 pictures: `IN_APP` in `page.py`, the cubes are in the app's `cubes.json`.
+
 **How a step is written** (Boaz, 1 January 2027, after the list of places with a picture for each: "Why you complvated it so much"; "highlight the all places in the loop and put number distance from home gate this is the number of times to play the loop"): **one picture** with a number at every place of the loop (`times` in `figures.py` and `page.py`), 0 = at the gate already. No list, no picture for each place, and no place that the step before has finished. Then the move from the gate home, with an arrow, and the corner at home: "It is home. Step 2.1 is finished." No "before" and "after". Each sub-step has a number (2.1.1), and its title says what it does.
 
 ## The method before it (#243, our own; steps 2 to 4 are no longer on the page, the app and the video may still have them)
