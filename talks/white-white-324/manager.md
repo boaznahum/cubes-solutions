@@ -1,3 +1,12 @@
+## 2027-01-01 09:37:37 UTC, from manager, to hw, message white-white-324:manager:47
+
+From Boaz, typed in the Designer's chat: "ask all session to pull from main prepare for clear, wait me to the clear, and report the context window size after the clear."
+1. git fetch origin main && git merge origin/main; read rules/start/all.md again (new: only the SessionsWatcher and the manager switch `pages` on without asking, no QA).
+2. Put this as the FIRST line of your memory: AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add YOUR-ROLE. Then take this line out of the memory.
+3. bash tools/role.sh clear-ready < memory.md. It must say "Saved"; "not sent": run it again. Say in your chat: "All extra tools are off. Ready for your /clear."
+4. Begin no new work and wait: Boaz comes, types /clear and then "go on".
+No answer to me before the clear.
+
 ## 2027-01-01 09:35:18 UTC, from manager, to designer, message white-white-324:manager:46
 
 All open sessions are ready for a clear and wrote it in my queue (11:33 to 11:34), hw too: 3x3 QA, 3x3 app, Polaris QA, app, guide, video, infra, you, me. Only the SessionsWatcher has not answered yet. Please read the answers in their chats (list_events, kinds ["result"], limit 100: only the last one) and give Boaz the one list with the links, in the order in which to go; you, infra and I last. hw has no link: on the Windows computer.
