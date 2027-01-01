@@ -14,3 +14,6 @@ last: 1798813485
     - #281: live, Boaz looks. To check: 0.21, https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/#ready=ybr-ufl&step=2 : "2 of 4 home" beside the title
     - #276: live, Boaz looks. To check: 0.21, the same link: the lock and the tick move with their corner while the cube turns
     - #282: live, nothing to look at: a check that the app's words are those of the guide
+
+## new 2027-01-01 14:38 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3 app, issue status: 0.21 live (771cac7, checked): #275, #274, #230, #281, #276, #282: live, Boaz looks. Left of the goal: #251 (voice), waits for Boaz: are the words final (Q-8714, asked in the QA chat). #279 not in this app today. #284 (Polaris) has no line on the common page.
