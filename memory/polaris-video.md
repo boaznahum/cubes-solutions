@@ -1,12 +1,12 @@
-Saved 2027-01-01 14:53 UTC, commit e46568786
+Saved 2027-01-01 14:54 UTC, commit 4c160e172
 
-**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. I wait for the QA's answer to video:84 (A or B). On main: all up to eab18f5a1; e46568786 only on the role branch.**
+**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. I wait for the QA's approval of 4c160e172 (video:85), then push it to main, and for hw. On main: all up to eab18f5a1.**
 Boaz's goal, typed 1 January: `/goal finish the video`: texts good unless he sends changes; his card for this video and the Google voices covered; **YouTube is NOT**. Google's cloud card: not without a new yes. Delete and replace nothing in Drive.
 
 **1. The films (#155).** Films 2 and 3 are good and stay. Films 1, 4 and the full one had outlines and goals one sentence late; repaired by the order of lines (081a42ba), sounds moved with `move_voice.py`.
 - **hw:154: all joined, checked by me: good.** Film 1 ("1 The story, 2.mp4") is finished.
-- **One more fault, film 4 at 335-364 s and in the full film (#228):** the last corner's three leaves stay grey though they are home. **A** = e46568786 (film.py, 2 lines): 1 new picture, same times and sounds. **B** = in colour already from "One corner is left" (298 s), about 267 new pictures, not written (in `c_outline`: step 3, a corner, only three leaves not home: keep = ALL). Asked the QA, I recommend B.
-- **After the answer:** push to main, order from hw: draw the new pictures, join film 4 and the full one under NEW names (", 3"), small ones "check 4, 3.mp4" and "check 0d, 3.mp4". Then `check_film.py N FILM OUT` (N 4), `tools/polaris-cube/video/listen.py` (not the one of the 2x2 app), stills at 298-364 s, report.
+- **Film 4 at 297-364 s and the full film (#228):** the last corner's three leaves were grey; the QA chose colour from "One corner is left" (qa:293). Commit 4c160e172, 267 new pictures, same times and sounds. Ordered from hw (the newest order of video-polaris): "4 Step 3, the leaves, 3.mp4", "0 The full video, 3.mp4", small "check 4, 3.mp4", "check 0d, 3.mp4" in Temp.
+- **Then check:** `check_film.py 4 FILM OUT` for both small ones, `tools/polaris-cube/video/listen.py` (not the one of the 2x2 app; 39 of 42 is normal), stills at 298-364 s, report to the QA.
 - New sounds and "Titles, descriptions, tags and subtitles, 2.zip": in Drive, "Polaris films, sounds and texts".
 
 **2. The clips (#237, #228).** Corner turn, star moves, Moves: QA good, no new join. **Elevator is done:** "Elevator, leaves in colour, with voice.mp4" (964 frames, old sound copied) and its stills are in Temp, made with `revoice.py`; approved by the QA (qa:292).
