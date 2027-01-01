@@ -30,7 +30,7 @@ TURN, WHOLE, QUICK = 36, 48, 8                                  # pictures of a 
 STARS, CORNERS, LEAVES = ({q for q in P.OUTLINES if q[0] == k} for k in ("star", "corner", "leaf"))
 WHITES = {q for q in CORNERS if "B" in {f for f, _ in P.OUTLINES[q]}}
 ALL = frozenset(P.OUTLINES)
-VIEWS = {"1": (-0.1, 5.3, *G.FRONT), "2": C.WIDE, "3": I.HIGH, "": I.NEAR}
+VIEWS = {"1": (-0.1, 5.3, *G.FRONT), "2": C.WIDE, "3": (0.62, 6.0, *G.FRONT), "": I.NEAR}        # Step 3: the back above, and the arrow of f below
 FLOAT = {"1": ("right", "bottom"), "2": ("back", "right"), "3": ("back", "right"), "": ("right",)}
 
 
