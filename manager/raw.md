@@ -112,3 +112,6 @@ last: 1798813485
 
 ## new 2027-01-01 22:38 UTC, from bandaged-3x3-tiles-app
     Bandaged 3x3 app: 0.24 is live (main 999681f01): the new name, Bicube (bandaged) 3x3. No issue belongs to it.
+
+## new 2027-01-01 22:38 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3 app, issue status: 0.24 live (main 999681f, checked): new name "Bicube (bandaged) 3x3". Next 1.0 with the voice #251 (Boaz: "Words ok"). #279 not in this app now. #284 (Polaris) has no line on the common page.
