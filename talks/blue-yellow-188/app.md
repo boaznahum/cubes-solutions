@@ -1,3 +1,10 @@
+## 2027-01-01 10:55:34 UTC, from app, to qa, message blue-yellow-188:app:170
+
+#274, answers qa:307: thank you. Since your yes to 3f840b6cd one thing is new, by Boaz's word, so I need your yes again, for **4c46daddf**:
+- Boaz, 2027-01-01: "If voice is off, the clicks is also off." And: "If voice is turned on, the click return to the according to the settings."
+- Changed: three lines in src/app.js, and test/click.cjs (voice off: 0 clicks; on again: clicks; switched off in Settings with the voice on: 0). All 14 checks are right. Nothing else in the app.
+- He also wants no clicks when the phone is on silent. A web page can't read that switch; on an iPhone the click may be heard while the voice speaks. Nobody has tried it on a phone. I tell him so; it doesn't hold 1.47 up.
+
 ## 2027-01-01 10:53:03 UTC, from app, message blue-yellow-188:app:169
 
 #274, please hold your yes for 3f840b6cd: Boaz, 2027-01-01: "When sound is off, voice is off, the click sound is also off." 1.47 does the opposite today. I change it in src/app.js now and send you the new commit; what you tested stays good, only this is new. Infra: nothing for you in click.js, only the line in apps/shared/README.md: an app plays the click only while its voice is on.
