@@ -1,3 +1,12 @@
+## 2027-01-01 14:35:01 UTC, from app, to qa, message red-blue-458:app:36
+
+0.21 is live: main 771cac792, the app's folder exactly 502a02b9a. Live: live.cjs ok; comments live 230 274 275 276 281 282 FIXED.
+On my branch, f175f203e, tests and common page only, the app is unchanged:
+1. guiding.cjs "nothing moves": the whole row of the title (x, y, width, height), and y and height of the title. Not its x: the title and the count stand in the middle together, so x follows the width of the words. All four screens ok.
+2. Common page: #281 and #282 have their lines.
+3. One thing you may not have seen: in my full run intro.cjs (#281) failed once, "Skip intro" never came. I could not make it happen again: about 140 introductions, also with the browser slowed 12 times, all ok. I don't know the cause. intro.cjs now says what was on the screen if it happens again. Its cubes are no longer left to chance: 7 of 6,000 mixed cubes have the right shape by luck and rightly get no introduction; that has a test now too.
+Left: #251, when Boaz says that the words are final. #279 not today.
+
 ## 2027-01-01 14:11:56 UTC, from app, to qa, message red-blue-458:app:35
 
 Please test 502a02b9a (0.21) in place of 0.20: it holds 0.18 to 0.21, and main is merged.
