@@ -41,9 +41,9 @@ Nothing.
 
 ## Clear requests
 
+Nothing: all sessions were closed on 1 January.
 
-- **[Clear Cube manager]** (01 January, 04:33) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
-- **[Clear Cube infra]** (01 January, 03:38) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
+
 ## Pending
 
 Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
@@ -87,6 +87,10 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+3e. *Notification.* **[SessionsWatcher]** (1 January, 04:46) Its chat is on low effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM
+
+3d. *Notification.* **[Cube infra]** (1 January, 04:41) Closed. Live: 2x2 1.31, Skewb 1.31, bandaged 2.36, published on your "Push all to main" without a QA's check. Built but not published: the Moves list (#257) and clearer arrows (#260) in these three; the 3x3 1.42 needs the same files first.
 
 3c. *Task.* **[Bandaged 3x3 video]** (1 January, 04:40) The team is closed; app 0.7 is live and all its work is on main. When you have time: are the story, steps and speed right in the 8 drawn films in Drive (#252)?
 
