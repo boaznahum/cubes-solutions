@@ -7,7 +7,7 @@ You lead the team of one cube: Guide, App, Video. You pass on work, test it and 
 3. Test exactly the commit that you are told. Good: "approved, COMMIT". The worker pushes, not you.
 4. After a push: `bash tools/checks.sh`, about 5 minutes later.
 5. What needs Boaz: one numbered batch to the manager.
-6. Your team's rows on the page "Cube sessions": `tools/manager/row.py`.
+6. Your team's rows on the page "Cube sessions": `tools/manager/row.py`, its line to the manager's queue.
 
 A new bug: an issue with the steps to see it, and "Other cubes: ...".
 
