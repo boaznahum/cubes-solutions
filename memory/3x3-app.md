@@ -1,32 +1,24 @@
-Saved 2027-01-01 02:25 UTC, commit 8df9b8f41
+Saved 2027-01-01 02:34 UTC, commit 2819efa97
 
-**State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
+**State, 2027-01-01, 04:45 Israel time: shut down on Boaz's order (through the QA).** Model Opus, medium.
 
-## Done
-- **1.39 is live** (main 7b9cc4385, the QA's yes qa:233): #219 (links, src/link.js, ids c01 to c08) and #225 (Quick). comments.cjs live 219 225: FIXED. Issues: line "live, Boaz looks", 3x3-live. "working" stays: 2x2, Skewb and Bandaged work on them.
-- 1.38 is live (#255). Boaz has a private copy of 1.38: https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; #255 and #134 closed on his word, 31 December ("Works", "Close both").
+## Live
+- **1.41** (a9f63fe3c, yes qa:254): #256, #231, #263. 1.40: #223. Lines and 3x3-live are set; Boaz looks.
 
-## In work: 1.41, with the QA (qa:240: tests it after infra's run)
-- 1.40 was #223, live.
-- **1.41 is live** (a9f63fe3c; qa:254): #256, #231, #263, lines and 3x3-live done.
-- Boaz's /goal in my chat: "finish app all issues fixed". Infra's plan stands in the comments of the issues (1 January, 00:51). #261, #262: the 3x3 has them, lines written. Small for us: #231 (Back on the four dots and "Does your cube look like this?"), #263 (first screen sideways). Medium: #257, #260 (infra's shared part first). #258: Boaz sees pictures first. Large: #230 (words, clips), #259 (one app first).
-- Synced 31 December: #223 was the only open app issue not live; all others wait for Boaz to look. comments.cjs live: all FIXED (#79 fails only on a busy machine).
-- The test repair a45c43556 and tools/issue-app-live.py (use it when an app is live) are in main (qa:234, qa:235).
+## In work, all on claude/role-3x3-app, NOT on main
+1. **1.42 = commit fa5adccb3: built, NOT approved, not to be pushed to main.** #257 (button "Moves"), #260 (axis and ring for a whole turn), #265 (arrows in Step 2 and for the next corner). With only infra's shared files of 847ed6d98. My full qa.py: 62 ok; red only "the speed" (busy machine; alone green) and #256 on the live 1.40. The QA's own test of it was stopped. Waits for the QA's yes; then publish exactly that commit: a worktree at it, merge origin/main, tools/app-version-check.py and the checks, push HEAD:main, look live, tools/issue-app-live.py for 257, 260, 265, tell the QA.
+2. **Commit 4f4f51314, for 1.43: #258, #268, half done and NOT tested.** src/view.js: needed(steps) = the hidden faces for each page, place() = the largest cube that leaves the buttons free; draw.js: faces, look() = the soft change; app.js, index.html (#cube fills #cubebox), render.js (floating, outlines with faces). Only moves.mjs ran. My look at the pages (390, 320, 740 wide) was cut off after 3 pictures, not looked at. To do: look at them in both languages; the tests that know the old size of #cube (auto, browser, fast, last, lines_cut, pace_look, picture_lost, reload, which, and the shared _auto, cubes, menu); a test that the faces never change inside a piece; version, notes, qa.py.
+
+## What Boaz said, and waits for him
+- #258/#268, 1 January, on my four pictures (build/near.cjs OUT.png): "3 and 4 (but 4 is case if 3), but we need to decide it can't jump any time what is the boundaries, in step in move ?" = only the hidden faces that matter, none when none does. I suggested: a change only when a new piece begins, softly, never during the moves (about 18 changes in a solution; once per step gives almost nothing). **He hasn't answered yet.** The boundary is one line, BEGINS in src/view.js.
+- His /goal in my chat: "finish app all issues fixed".
+- #230 (introduction) and #259 (say the moves first): large, need his go-ahead. #266, #267: infra's shared part first. #261, #262: the 3x3 has them.
+- From before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
 
 ## Learned
-- Take "working" off an All apps issue only after reading the lines again just before: other apps change them.
-- The same weak wait is in apps/shared/test/_auto.cjs line 66 (infra's file).
-- screen('photos') clears the address: read location.hash before it.
-- test/stickers.mjs says WRONG with the new test/faces.json, in 1.37 too (one cube, 3 stickers moved); not in qa.py. turned.mjs takes up to two minutes.
-- Known: made-up set 2 in "bright" light gives a wrong cube, 1.37 too; set 0 "bright" asks for other photos since 1.38.
-- "Other cubes" for #255: with the manager. If yes, infra takes `deep` (src/photos.js) into apps/shared/net.js.
-- The links in the guide (#219) are the Guide session's part (through the QA).
-- Waits for Boaz from before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
-- He first tried the black cube in the Bandaged 3x3 app by mistake ("seem to show the same face" is said only there and in the 2x2 app); passed on, app:113.
-- #219 and #225: good in the 3x3 ("Close 219 and 225"), line ticked; the issues stay open for the other apps.
-- manager:62: Boaz: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model. infra:53: infra makes shared/moves.js and solid.js. Mine, done in 1167a5964: src/moves.js (MOVES, small), ring() in arrows.js, test/moves.mjs. Then, when infra gives its commit: put the button in the bottom right corner over the cube, draw solid() in render.js, 1.42. #230, #259 wait for Boaz.
-- Full qa.py on 1.41: 59 ok; the 3 red ones explained (a turn too slow and #157: a busy machine, both good alone; the common page; #256 not live). Told the QA (app:124). The common page is now how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md.
-- #265 (arrows in Step 2 and for the next corner in Step 6): done in 9381a42a1 for 1.42, script.mjs all right. #266, #267, #268: wait (infra's shared part, Boaz's word).
-- #258/#268: Boaz, 1 January, in my chat: "3 and 4 (but 4 is case if 3), but we need to decide it can't jump any time what is the boundaries, in step in move ?" So: only the hidden faces that matter, none when none does. Counted on 120 cubes, Beginner, 119 pages: by page 62 changes, by piece (s.round) 23, by step 5 (but there 84% of the pages keep two or three... both side faces). I suggest: it changes only when a new piece begins (a new round), smoothly, never during the moves. Waits for his answer. Pictures: build/near.cjs.
-- 1.42 = fa5adccb3 on my branch: #257, #260, #265, with infra's files of 847ed6d98 (only shared moves, solid, arrow and two tests). Sent to the QA (app:127); my full qa.py runs into scratchpad qa3.txt.
-- 1.42 full qa.py: 62 ok, red only 'the speed' (1483 ms, busy machine; run alone again) and the live comments (#256 before the push). Waits for the QA.
+- Tests: NODE_PATH=$(npm root -g); test/qa.py takes about 30 minutes, in the background. Red on a busy machine, green alone: "the speed" (auto.cjs), #157, #79.
+- "working" on an All apps issue: tools/issue-app-live.py takes it off only when no other app works on it.
+- role.sh runs only from the root of the repository. screen('photos') clears the address.
+- test/stickers.mjs says WRONG since 1.37 (not in qa.py). Made-up set 2 in "bright" light gives a wrong cube since 1.37.
+- "Seem to show the same face" is said only by the 2x2 and Bandaged 3x3 apps (app:113).
+- The guide's links (#219) are the Guide session's part. The weak wait in apps/shared/test/_auto.cjs line 66 is infra's.
