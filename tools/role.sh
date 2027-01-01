@@ -113,12 +113,12 @@ show() {    # ID: all that a session of this role must know
     video) read="$read rules/worker.md, and how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md, how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md section 7" ;;
     watcher) read="rules/all-roles.md and the skill sessions-watcher" ;;
     auditor) read="$read rules/auditor.md" ;;
-    creator) read="$read rules/sessions.md rules/issues.md how-to-create-a-cube/GENERAL.md how-to-create-a-cube/NEW-CUBE.md" ;;
+    creator|planner) read="$read rules/sessions.md rules/issues.md how-to-create-a-cube/GENERAL.md how-to-create-a-cube/WORKING-PLAN.md how-to-create-a-cube/NEW-CUBE.md" ;;
   esac
   echo "- Read these rules, and no others unless your work needs them: $read."
   local e=medium; case $job in qa|manager|watcher) m=Sonnet ;; *) m=Opus ;; esac
   [ "$job" != qa ] || ! git cat-file -e "$ref:roles/$cube-creator.md" 2>/dev/null || m=Opus      # a new cube is made on Opus, its QA too (Boaz, 2027-01-01)
-  if [[ $job == auditor || $job == creator ]]; then echo "- Your model and effort are what Boaz chose for this start: change nothing."
+  if [[ $job =~ ^(auditor|creator|planner)$ ]]; then echo "- Your model and effort are what Boaz chose for this start: change nothing."
   else echo "- FIRST check your model and effort (get_session): $m, $e. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."; fi
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
   [ "$job" = manager ] || echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
@@ -128,7 +128,7 @@ show() {    # ID: all that a session of this role must know
              echo "- No timer, no listener (Boaz, 2026-12-31): who writes to you rings you (\"inbox: background queue, from ROLE\"). Start nothing that waits for messages." ;;
     watcher) echo "- Read the skill sessions-watcher and do its \"Start\"." ;;
     auditor) echo "- You check, you change nothing. Your list goes to the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
-    creator) echo "- You create the cube $cube: how-to-create-a-cube/NEW-CUBE.md, from section 1 on. Boaz answers in your chat; the manager hears what concerns other cubes: bash tools/manager/wake.sh add $1 < message.md." ;;
+    creator|planner) echo "- You plan the work for the cube $cube, and build nothing: a new cube, how-to-create-a-cube/NEW-CUBE.md, sections 1, 2 and 6; one that we have, CHECK-A-CUBE.md there. Boaz answers in your chat; the manager hears what concerns other cubes: bash tools/manager/wake.sh add $1 < message.md." ;;
     guide|app|video) echo "- Your work comes from the QA of your cube, role $cube-qa, in the talk. You don't write to Boaz or the manager." ;;
     *) echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (ring only if it prints RING: urgent, or typed by Boaz). Questions for Boaz go the same way." ;;
   esac
