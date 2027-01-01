@@ -201,7 +201,7 @@ A line with a number happened to a reader or in a test; the others are to preven
 - [ ] Moved stickers accepted, or a good cube blamed (#6, #15). Also in warm, cold, dark, bright and uneven light (#19)
 
 **The guiding**
-- [ ] The outline is on the wrong square, comes after the turn, stays behind, or is missing in some rows (#9, #68, #75, #81)
+- [ ] The outline is on the wrong square, comes after the turn, stays behind, goes out when the moves start, or is missing in some rows (#9, #68, #75, #81; again in the Bandaged 3x3 app, 2027-01-01). `apps/shared/test/outlines.cjs APP`
 - [ ] An arrow points the wrong way, above all for `y'` (#3)
 - [ ] A sentence isn't true for this cube: "down", "top", "the last one" (#1)
 - [ ] The cube moves or changes its size, mostly because a sentence has one line more, or at 320 px (#32, #85)
