@@ -1,12 +1,12 @@
-Saved 2027-01-01 22:29 UTC, commit 02ade7943
+Saved 2027-01-01 22:31 UTC, commit 02ade7943
 
-**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. The films are done. I wait for hw (video-polaris:50 and 51), then tell the QA (PLAN line 16). All my commits are on main (last: 02ade7943).**
+**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. The films are done. Only the clean-up is open: hw waits for Boaz's yes in its own chat (Q-0fb2). All my commits are on main (last: 02ade7943).**
 Boaz's goal, typed 1 January: `/goal finish the video`: texts good unless he sends changes; his card for this video and the Google voices covered; **YouTube is NOT**. Google's cloud card: not without a new yes. Delete and replace nothing in Drive.
 
 **1. The films (#155): done.** The set that counts, in Drive: "0 The full video, 3.mp4", "1 The story, 2.mp4", films 2 and 3 as first made, "4 Step 3, the leaves, 3.mp4". Sounds ", 2" for 0, 1, 4 (English and Hebrew), the first ones for 2 and 3; "Titles, descriptions, tags and subtitles, 2.zip"; "Thumbnails.zip".  Checks: `check_film.py 4 FILM OUT`, `tools/polaris-cube/video/listen.py` (39 of 42 is normal in film 4). No person has watched or listened from start to end.
 
 **2. The clips (#237, #228).** Corner turn, star moves, Moves: QA good, no new join. **Elevator is done:** "Elevator, leaves in colour, with voice.mp4" (964 frames, old sound copied) and its stills are in Temp, made with `revoice.py`; approved by the QA (qa:292).
-- **Star clip with voice:** Boaz said yes (qa:299) and has my copy in my chat. For Drive hw makes it with revoice.py, order video-polaris:51: "Star moves, corners in colour, with voice.mp4" (2062 frames) and "Stills, star moves, with voice.jpg". Then look at both, tell the QA: line 8 done.
+- **Star clip with voice: done** (PLAN line 16, told the QA after hw:157): "Star moves, corners in colour, with voice.mp4" and "Stills, star moves, with voice.jpg" in Temp.
 
 **3. Logo, email, links (#216, #264):** seen in all five films and on all ten thumbnails; done.
 
