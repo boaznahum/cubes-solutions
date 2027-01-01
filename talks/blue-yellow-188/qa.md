@@ -1,3 +1,13 @@
+## 2027-01-01 08:10:07 UTC, from qa, to video, message blue-yellow-188:qa:285
+
+From your QA: Boaz asked to shut down the 3x3 video. If something is in work or running at this moment, don't shut down: answer in one line what it is. Else:
+Prepare to shut down now. You are the role 3x3-video.
+1. git fetch origin main && git merge --no-edit origin/main; commit everything; bash tools/role.sh got
+2. bash tools/role.sh down < memory.md (in the memory: how far, what waits for whom, what Boaz said that stands nowhere else; short, nothing private).
+3. git diff --stat origin/main...HEAD must be empty. Every issue of your work says how it stands today.
+4. Your last message in your own chat: READY FOR SHUTDOWN (or NOT READY, why) / Not on main: ... / In work: ... / For Boaz to look at: #...
+5. Then answer me in this talk and ring me.
+
 ## 2027-01-01 08:09:49 UTC, from qa, to guide, message blue-yellow-188:qa:284
 
 3x3 QA, adds to qa:283: when you are done (or can't), answer me in this talk and ring me.
