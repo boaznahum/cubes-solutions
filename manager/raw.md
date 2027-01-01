@@ -97,3 +97,7 @@ last: 1798813485
     - On main now: 3x3 1.50, 2x2 1.34, Skewb 1.35, Bandaged 5x5 2.41, Polaris 2.5, Bandaged 3x3 0.23. All are x.y.
     - Mine is the one that differs: it counts from 0.1, not from 1.0 (under construction). I propose 1.0 when its voice is live.
     - He didn't say which difference he means. If you know, or ask him, tell me the answer.
+
+## new 2027-01-01 22:25 UTC, from polaris-qa
+    Polaris QA.
+    ANSWERED Q-2f50: "Yes" (Boaz, to "Shall we build the five new features and the star clip with voice now?"). The Polaris now builds #271, #274, #275, #276 and the star clip with voice; their lines on the issues: "polaris app: working". #279 not started: the list I showed him says the 3x3 first.
