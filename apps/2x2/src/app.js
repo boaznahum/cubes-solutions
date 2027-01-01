@@ -9,6 +9,7 @@ import { changed } from './recipe.js';
 import { SAY, STAGES, history, matters } from './guide.js';
 import { asked as linkOf } from '../../shared/link.js';
 import { pageOf } from './link.js';
+import { needed } from './view.js';
 import { change, first, made, pending, starts } from './way.js';
 import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
@@ -252,6 +253,8 @@ $('choose').onclick = async () => {
 
 // ---- 3. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(line);
+/** The boxes of the buttons on the picture: the cube leaves them free (view.js, #258). */
+drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [...['pace', 'movesBtn'].map($)].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };
 // The steps are made from parts (way.js).
 let parts = [], from = 'photos', steps = [], at = 0, busy = false, moving = false, turned = 0, waits = null;      // turned: turns of this screen that the drawing has made; moving: it makes one now; waits: after a reload in the middle of a page: go on after so many turns (#223)
 const wayNow = () => parts[parts.length - 1].way;
@@ -387,29 +390,29 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
   drawing.stop(); paint(s); bar.says('Pause'); bar.show(false);
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = marksAt(i, done);       // the outlines that are on the cube now
-  if (seen && !(fast && acts.some(a => a.move))) drawing.show(cube, drawn);
+  const placed = drawing.look(needed(steps)[i], cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PACE.zoom).then(ok => { if (!ok || !on()) return false; if (seen && !(fast && acts.some(a => a.move))) drawing.show(cube, drawn); return true; });      // other hidden faces: only where a new piece begins (#258, #271). The words don't wait for it, all else that is drawn does
   const look = bar.looks(i);
   if (look) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
-      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
+      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && await placed && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else if (typeof a === 'string' || a.say) {
-      const t = a.say || a, grown = a.arrows && drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow), saying = speak(t);      // nobody waits for the arrows; they stay until the first turn
-      if (drawn.some(m => m.colour === namedIn(t))) { await grown; if (!on() || !(await flashing(t, drawn, saying))) return; }      // the outline that it names is there already
+      const t = a.say || a, grown = a.arrows && placed.then(ok => ok && drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow)), saying = speak(t);      // nobody waits for the arrows; they stay until the first turn
+      if (drawn.some(m => m.colour === namedIn(t))) { await grown; if (!(await placed) || !on() || !(await flashing(t, drawn, saying))) return; }      // the outline that it names is there already
       if (!(await saying)) return;
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
     if (!a.move) continue;
-    drawing.arrows = [];
+    if (!(await placed)) return; drawing.arrows = [];
     await bar.gate; if (!on()) return;
     moving = true; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!played) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); turned = ++done; keep(true);
   }
   if (s.together) title(s);
-  drawing.arrows = [];
+  if (!(await placed)) return; drawing.arrows = [];
   if (bar.paused || s.end || !bar.rush && !leaving) drawing.show(cube, s.marks);      // (not when it runs on at once: the next page comes)
   if (bar.rush && !s.end) { await bar.gate; if (on()) runOn(); return; }
   if (leaving) { await bar.gate; if (on()) go(i + 1); return; }
@@ -428,7 +431,7 @@ go.run = 0;
 function halt(done = null, open = false) {
   if (!$('guide').hidden && steps.length) keep();                     // the lists too: "My cubes" goes on at the same turn
   go.run++; auto.end(); busy = moving = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); const s = steps[at], part = done !== null && (open || done < s.turn.length); turned = part ? done : s.turn.length; waits = part ? done : null;
-  paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
+  paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.faces = needed(steps)[at]; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The page while nothing moves: its end, or where it waits. */
 function stands() { const s = steps[at]; if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }
