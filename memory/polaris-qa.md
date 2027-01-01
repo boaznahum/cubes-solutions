@@ -1,7 +1,8 @@
-Saved 2027-01-01 09:33 UTC, commit e5ece1e8
+Saved 2027-01-01 09:39 UTC, commit 9b8498c7
 
-# polaris-qa: memory (1 January 2027, 11:33 Israel)
-**Now:** manager:35 (Boaz's order: pull new rules, clear-ready, then he types /clear) done by me. After my team too: one line to manager, `wake.sh add polaris-qa --now`.
+AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add polaris-qa. Then take this line out of the memory.
+# polaris-qa: memory (1 January 2027, 11:39 Israel)
+**Now:** manager:39 (Boaz: prepare for his /clear) done; waiting, no new work. QA does not switch `pages` on by itself (new rule).
 **Team** (opened for the short-start test, reported, waiting; **no new work until Boaz gives some**): app session_01YRgLpaKvcRSxHyJmFriDGZ, guide session_01YRgLpbnSLpJLCGC6ofinZC, video session_01YRgLpagtBT3wgR2z9RX9AN.
 **Videos:** hw:144: all five films in Drive Temp since 04:45, NOT checked (voice against picture); film.py join bug (hw:143). Texts, Hebrew, tools c8fbeb4cd on main and good. I asked Boaz in my chat "Check the five films now?": no answer yet.
 **Star clip with voice (#237):** not in Drive (too large); Boaz asked in the video chat, no answer.
