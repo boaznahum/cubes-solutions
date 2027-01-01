@@ -1,6 +1,6 @@
-Saved 2027-01-01 14:30 UTC, commit 64c9e8894
+Saved 2027-01-01 14:40 UTC, commit eab18f5a1
 
-**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. I wait for hw (two orders). All my commits are on main (last: 64c9e8894).**
+**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. I wait for hw (the three films) and for the QA's approval of eab18f5a1 (`revoice.py`, role branch), then push it to main.**
 Boaz's goal, typed 1 January: `/goal finish the video`: texts good unless he sends changes; his card for this video and the Google voices covered; **YouTube is NOT**. Google's cloud card: not without a new yes. Delete and replace nothing in Drive.
 
 **1. The films (#155).** Films 2 and 3 are good and stay. Films 1, 4 and the full one had outlines and goals one sentence late; repaired by the order of lines (081a42ba), sounds moved with `move_voice.py`.
@@ -8,8 +8,7 @@ Boaz's goal, typed 1 January: `/goal finish the video`: texts good unless he sen
 - **Then check:** download the small ones (at most 10 MB a file), in tools/polaris-cube/video `python3 check_film.py N FILM.mp4 OUT` (N 1 to 4; pieces 0a to 0d = 1 to 4), `listen.py` with its .srt beside the film, look at the sheets: film 1 at 15-35, 66-75, 81-88, 100-109 s, film 4 at 342-384 s; logo top left, email bottom right. Good is: starts within 0.12 s, 0 changes at rest (1 tiny one in 0d was compression); `listen.py` misses 1 sentence in film 1, 3 in film 4, also in the old ones. Report to the QA.
 - New sounds and "Titles, descriptions, tags and subtitles, 2.zip": in Drive, "Polaris films, sounds and texts".
 
-**2. The clips (#237, #228).** Corner turn, star moves, Moves: QA good, no new join. **Elevator drawn again** (leaves that are home in colour, larger names; stills good, qa:291): hw has order **video-polaris:48**, after the films: "Elevator, leaves in colour, silent.mp4", 624 frames, in Temp.
-- **Then the same voice on it, nothing spoken again:** "Elevator, Right to Front, with voice.mp4" (964 frames) has it, and the silent timing is unchanged: hold the same frames (speak.py `plan`, sentence lengths cut from the old clip), old sound with `-c copy`. New name, under 7.5 MB; stills to the QA.
+**2. The clips (#237, #228).** Corner turn, star moves, Moves: QA good, no new join. **Elevator is done:** "Elevator, leaves in colour, with voice.mp4" (964 frames, old sound copied) and its stills are in Temp, made with `revoice.py`; told the QA (video:83), no answer yet.
 - Star clip with voice, 7.8 MB, too big for the connector: **Q-2f50**, the manager asks Boaz. Again: `python3 speak_clips.py stars SILENT OUT 22` (about 1 cent).
 
 **3. Logo, email, links (#216, #264).** Left: one still of each of the three new films.
