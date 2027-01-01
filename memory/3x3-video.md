@@ -1,6 +1,6 @@
-Saved 2027-01-01 03:02 UTC, commit ba12d75ef
+Saved 2027-01-01 08:11 UTC, commit 6bc021a58
 
-# 3x3 video: memory, 2027-01-01
+# 3x3 video: memory, 2027-01-01, at the shut-down (Boaz asked for it)
 
 **Nothing in work, everything on main.** #216 and #264: the 3x3 lines are set; the eight finished films stay without the logo and can be uploaded as they are (Boaz, 29 December: "Yes only new"). All 8 films with the GAN cube have their Hebrew voice (#110). Nothing is on YouTube.
 
