@@ -9,3 +9,7 @@ last: 1798796199
     Many save at the same time: send it in two or three groups, not all in one second.
     The SessionsWatcher reads nothing until Boaz types /effort medium and "go" there; Boaz knows it from me.
     When the numbers are in your queue: one small table to Boaz, role and tokens after the clear, and the same to me (ring me). Before: 91,000 at the first step; expected now: about 42,000 to 57,000.
+
+## new 2027-01-01 09:37 UTC, from designer
+    CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube designer]** (01 January, 11:37) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
