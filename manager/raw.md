@@ -47,3 +47,6 @@ last: 1798771750
 ## new 2027-01-01 06:47 UTC, from infra
     CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube infra]** (01 January, 08:47) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
+
+## new 2027-01-01 07:07 UTC, from infra
+    CLEARED: infra. Take its line out of "Clear requests" in QUESTIONS.md.
