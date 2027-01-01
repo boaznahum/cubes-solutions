@@ -107,10 +107,10 @@ show() {    # ID: all that a session of this role must know
   local read="rules/all-roles.md"      # each role reads only its own rules (Boaz, 2026-12-28)
   case $job in
     manager) read="$read rules/sessions.md rules/issues.md" ;;
-    qa) read="$read rules/sessions.md rules/issues.md, and HOW-TO-MAKE-A-GUIDE.md section 1 (its other sections when you check that work)" ;;
-    guide) read="$read rules/worker.md rules/issues.md HOW-TO-MAKE-A-GUIDE.md" ;;
-    app) read="$read rules/worker.md rules/issues.md apps/HOW-TO-MAKE-AN-APP.md" ;;
-    video) read="$read rules/worker.md, and HOW-TO-MAKE-A-GUIDE.md sections 6 to 8" ;;
+    qa) read="$read rules/sessions.md rules/issues.md, and how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md section 1 (its other sections when you check that work)" ;;
+    guide) read="$read rules/worker.md rules/issues.md how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md" ;;
+    app) read="$read rules/worker.md rules/issues.md how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md" ;;
+    video) read="$read rules/worker.md, and how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md, HOW-TO-MAKE-A-GUIDE.md section 7" ;;
     watcher) read="rules/all-roles.md and the skill sessions-watcher" ;;
     auditor) read="$read rules/auditor.md" ;;
   esac
@@ -216,7 +216,7 @@ take|be)
   git fetch -q origin main; show "$id"; due "$id"
   echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. Bring in what is new: git merge origin/main"
   echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
-  echo "- Then look at the README of your cube's folder, its open issues (HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."
+  echo "- Then look at the README of your cube's folder, its open issues (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."
   ;;
 news|listen)       # one look. "listen" was the listener on a timer: gone (Boaz, 2026-12-31: "zero usage on idle")
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }

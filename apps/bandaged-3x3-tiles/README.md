@@ -1,6 +1,6 @@
 # Bandaged 3x3 with long tiles: the app
 
-Under construction (#247 to #249). The common page for all apps: [`../HOW-TO-MAKE-AN-APP.md`](../HOW-TO-MAKE-AN-APP.md).
+Under construction (#247 to #249). The common page for all apps: [`how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md`](../../how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md).
 
 - **Everything about the cube comes from the guide** when the page opens: `cube.json` and `look.json` in `guides/bandaged-3x3-tiles/`. The method is in `src/engine.js`: the three steps of the page since 0.4, and Jaap Scherphuis's way as Advanced; its tables are those of `model.py`, and `test/same_solution.py` compares them and plays all shapes and exchanges there. The sentences are in `src/guide.js`, in the page's words; `words.json` is not read any more.
 - **A letter is a place:** after step 1 the drawn cube is really turned (`y' x'`), so U is orange from then on, also in the engine.

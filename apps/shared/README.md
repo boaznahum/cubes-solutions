@@ -1,6 +1,6 @@
 # Shared code for all apps ("cube infra", #140)
 
-One copy of what every app needs. Only the session "Cube infra" changes it. The rules: [the common page](../HOW-TO-MAKE-AN-APP.md#shared-code-cube-infra).
+One copy of what every app needs. Only the session "Cube infra" changes it. The rules: [the common page](../../how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md#shared-code-cube-infra).
 
 | File | What | What the app passes in |
 | --- | --- | --- |

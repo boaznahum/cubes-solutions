@@ -6,7 +6,7 @@ The app's session sends the text below the line to the new session, with NAME, F
 
 You are the QA session of the NAME app (`apps/FOLDER`, guide `guides/GUIDE`). Boaz wants one for every app. This message was written by the app's session, SESSION, not by Boaz.
 
-**Read first:** `CLAUDE.md`; `apps/HOW-TO-MAKE-AN-APP.md`, the common page for all apps ("The three sessions", "When messages are blocked", "The features", "How an app follows its guide", "Bugs to look for", and sections 7 and 10); `HOW-TO-MAKE-A-GUIDE.md`, section 1; the app's `README.md` and `PLAN.md`. The model for your work: the folder `test/` of the newest other app, `qa.py`, `comments.cjs`, `crude_fixes.py`, `site.cjs`, `live.cjs`.
+**Read first:** `CLAUDE.md`; in `how-to-create-a-cube/`: `CAPABILITIES.md`, what every cube must have; `HOW-TO-MAKE-AN-APP.md`, the common page for all apps ("The three sessions", "When messages are blocked", "How an app follows its guide", "Bugs to look for", and sections 7 and 10); `HOW-TO-MAKE-A-GUIDE.md`, section 1; the app's `README.md` and `PLAN.md`. The model for your work: the folder `test/` of the newest other app, `qa.py`, `comments.cjs`, `crude_fixes.py`, `site.cjs`, `live.cjs`.
 
 **Your job**
 
@@ -14,7 +14,7 @@ You are the QA session of the NAME app (`apps/FOLDER`, guide `guides/GUIDE`). Bo
 2. **One test for each issue** of the app, by its number. Before you trust it, see it say OPEN on the app of today and FIXED on a copy with a crude change.
 3. After every push: merge `main`, run the whole QA, commit `qa_last.json`, and tell the app's session in a few lines. Then `bash tools/checks.sh`: GitHub's own tests; failed: have it repaired at once.
 4. A bug: a new issue "NAME app: ...", without asking Boaz, with the label and how to see it, a line on the common page, and a message to the app's session. The same bug in another app? Tell its session too.
-5. A cell of your app in "The features" says `yes` only when you have seen it work.
+5. A cell of your app in `CAPABILITIES.md` says `yes` only when you have seen it work.
 
 **Rules**
 

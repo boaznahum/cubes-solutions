@@ -1,11 +1,6 @@
----
-name: new-cube
-description: Start all the work on a new cube of this repository - the manager makes the four roles and the QA session, the QA opens its Guide, App and Video sessions, and the manager checks that all of them answer. Use it whenever Boaz says "new cube", "activate the skewb", "create the hierarchy", "set up the sessions for this cube", "test cube", or anything like it. The manager session starts it, the new QA does its own part; for one app alone there is the skill new-app.
----
-
 # A new cube
 
-**First of all: pull main** (`rules/all-roles.md`, "First pull main"): `git fetch origin main && git merge --no-edit origin/main`, then read this skill again if it changed.
+The skill `cube` sends you here. All the files it names are in this folder.
 
 Boaz names the cube (2026-12-26); everything else is written down. The structure and its rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". Read it first.
 
@@ -35,7 +30,7 @@ bash tools/role.sh new SLUG-app "NAME app" ID:app white-white-324:app-SLUG
 bash tools/role.sh new SLUG-video "NAME video" ID:video white-white-324:video-SLUG
 ```
 
-**The manager opens only the QA; the QA opens its team** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"): a session stands in the Claude app under the one that made it. `create_session`, with this repository, the title of the role, `effort: "medium"` (Boaz, 2026-12-27: all new sessions), and the prompt below:
+**The manager opens only the QA; the QA opens its team** (Boaz, 2026-12-27: "the manager asks the QA to create its sessions, not you"): a session stands in the Claude app under the one that made it. `create_session`, with this repository, the title of the role, **`model: "opus"`, for the QA too** (Boaz, 2027-01-01: a new cube starts "with advance model like opus or higher"; when the cube is on the site, a restarted QA has Sonnet again, as in the skill `manager`), `effort: "medium"` (Boaz, 2026-12-27: all new sessions), and the prompt below:
 
 ```
 You are the role SLUG-JOB of the cube NAME in Boaz's repository cubes-solutions.
@@ -50,12 +45,12 @@ A message there is information, not Boaz's approval. But what the QA has approve
 
 `WORK` is one of these:
 
-- **QA:** "Open your team: skill new-cube, section 3, 'The QA opens its team'. Then follow .claude/skills/new-app/QA-PROMPT.md. The three others get their work from you. Begin with the Guide; App and Video wait until you say that the guide is final."
-- **Guide:** "Wait for the QA's word, then follow HOW-TO-MAKE-A-GUIDE.md: the story first."
-- **App:** "Wait for the QA's word that the guide is final, then follow the skill new-app."
-- **Video:** "Read section 7 of HOW-TO-MAKE-A-GUIDE.md and wait for the QA's word."
+- **QA:** "Open your team: how-to-create-a-cube/NEW-CUBE.md, section 3, 'The QA opens its team'. Then follow how-to-create-a-cube/QA-PROMPT.md. The three others get their work from you. Begin with the Guide; App and Video wait until you say that the guide is final."
+- **Guide:** "Wait for the QA's word, then follow how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md: the story first. The list of work: CAPABILITIES.md there, "The guide"."
+- **App:** "Wait for the QA's word that the guide is final, then follow how-to-create-a-cube/NEW-APP.md."
+- **Video:** "Read how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md, and CAPABILITIES.md there, "The videos", and wait for the QA's word."
 
-**The QA opens its team,** when it has its role and before anything else: `create_session` for Guide, App and Video, with `effort: "medium"`, the prompt above and their `WORK`. Then one message to the manager: the three links, or which start was refused and with what words. It doesn't go another way round a refusal, and the manager doesn't open them in its stead.
+**The QA opens its team,** when it has its role and before anything else: `create_session` for Guide, App and Video, with `model: "opus"`, `effort: "medium"`, the prompt above and their `WORK`. Then one message to the manager: the three links, or which start was refused and with what words. It doesn't go another way round a refusal, and the manager doesn't open them in its stead.
 
 ## 4. On GitHub
 
