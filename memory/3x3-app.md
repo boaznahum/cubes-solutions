@@ -1,10 +1,10 @@
-Saved 2027-01-01 12:24 UTC, commit bdf078e3d
+Saved 2027-01-01 12:32 UTC, commit fc684ef7b
 
 **State, 2027-01-01, about 14:20 Israel time.** Live: 1.48 (click #274, icons #275, Back in the ready cubes #256). 'Play with the cube' (Q-6de8): Boaz: "After" the app is finished.
 
-## In work: 1.49, the yellow cross 4a (Boaz: "Yes, build it like the picture", Q-5e90)
-Built: guide.js ways(), arrows.js `go`, app.js after() + #after, view.js: 4a shows only the back face; pictures with tools/beginner-3x3/cross_arrows_look.cjs. Commit 7479516b0 on my branch, with QA (with the sign for "turns over", Q-7c31: "Yes, add the sign"; issue #277). qa.py runs in the background -> scratchpad qa149.txt.
-Then: QA's yes -> push that commit to main -> look live -> tell Boaz with the links (c07 4a.1 L, c07 4a.2 line, c04 4a.1 dot; he asked "Give me link to the step") -> text for #277 to the manager's queue. The guide part of #277 is LIVE (e8517de60) and Boaz was told here; my Q-dc02 is settled by his yes there (Q-7cd2). QA said YES for 7479516b0 (qa:317), push when qa.py has no red; main is newer: merge it first, guide files only, tell the QA.
+## In work
+- **1.49 (#277, yellow cross arrows, pink, sign, "After"): 7479516b0 + main's guide = my branch.** QA said YES (qa:317): push when qa.py has no red. qa149.txt in the scratchpad; the one red, "the comments", is only NO TEST #278 on the site; all issues are run again on the new version (comments_local.txt). Then push, look live, tell Boaz with links (he asked twice: "tell me when 1.49 is live"), text for #277 to the manager's queue. The guide part is live, he knows.
+- **1.50 (#278, Boaz: one sequence F U R U' R' F' in Beginner, "don't try to optimize"): built**, branch claude/3x3-278, commit 2509b3445 (voice and Hebrew too). After 1.49: merge, full qa.py, QA. The guide session makes two tutorials of 4a: then the word number in recipe.js, and the guide's app links.
 
 ## Waits for Boaz
 His look at the live issues; the click on a real iPhone, also on silent. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
