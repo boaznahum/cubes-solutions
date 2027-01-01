@@ -113,6 +113,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+3x. *Question.* **[Bandaged 3x3 app]** Q-8da9 (1 January, 15:18) Your goal is to finish this app today with all its issues. Does it also mean #276 (lock and tick travel with the piece) and #279 (play with the cube)? You had said "don't start it" and "after the 3x3". Yes or no. All else goes on meanwhile.
+
 3w. *Question.* **[Bandaged 3x3]** Q-ad4d (1 January, 15:13) May #239 (the whole app) and #240 (all the films) be closed? The QA read both: all in them stands in smaller issues. Yes or no.
 
 3v. *Task.* **[Bandaged 3x3 guide]** (1 January, 15:07) Print the black-and-white sheet of the Bandaged 3x3 once: can you read the small letters? (#238)
