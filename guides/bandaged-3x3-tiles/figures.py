@@ -246,9 +246,13 @@ def lines_of(moves):
     return [" ".join(t[sum(size[:i]):sum(size[:i + 1])]) for i in range(k)]
 
 
+HIGH = 790                      # no picture for a computer is higher: its screen has 800
+
+
 def strip(name, label, panels, cols=2, go=None, big=38, tight=False):
     """Write NAME.svg and NAME-wide.svg. go: the moves between two panels, drawn at an arrow from the one to the other;
-    a list: the moves (and after | a word) between each two, all cubes from top to bottom.
+    a list: the moves (and after | a word) between each two, all cubes one after the other: from top to bottom on a phone,
+    two in a row on a computer, each with its arrow on its left.
     big: how large a cube is at most on a phone. tight: one file, no room beside the cube (cheat sheet). The words stand above the cube, or, beside a back that floats high, in the empty corner."""
     if len(sys.argv) > 1 and not any(a in name for a in sys.argv[1:]):
         return
@@ -256,29 +260,35 @@ def strip(name, label, panels, cols=2, go=None, big=38, tight=False):
     words = 26 * any(p.title for p in panels) + 19 * any(p.sub for p in panels)
     flow = isinstance(go, list)
     for wide in (False, True)[:1 if BW or tight else 2]:
-        file, wide = name + ("-wide" if wide else ""), wide and not flow
+        file, wide = name + ("-wide" if wide else ""), wide
         n = min(cols, len(panels)) if wide else 1
         rows = [range(k, min(k + n, len(panels))) for k in range(0, len(panels), n)]
         broad = max(r[0] + r[1] for r in rs)            # the widest panel sets the size of all cubes
-        s = min(34, (820 / n - 16 - (100 if go else 0)) / broad) if wide else min(big, 324 / broad)
+        s = min(34, (820 / n - 16 - (112 if flow else 100 if go else 0)) / broad) if wide else min(big, 324 / broad)
+        corner = [all(r[2] > 3 and r[0] < r[1] for r in (rs[k] for k in row)) for row in rows]
+        head = lambda c, s: 8 + (max(0, words - 1.6 * s + 4) if c else words)
+        high = lambda s: sum(head(c, s) + sum(max(rs[k][i] for k in row) for i in (2, 3)) * s + 12 for row, c in zip(rows, corner))
+        while wide and high(s) > HIGH:
+            s -= .1
         cw, gap = broad * s + 16, (112 if wide else 74) if go else 0
-        w = n * cw + (n - 1) * gap if wide else broad * s + 8 if tight else 340
+        fine = 13 if wide and not go and max(.47 * 14 * len(p.sub) for p in panels) > cw - 12 else 14        # long moves keep a gap to the next cube's
+        lead = gap if wide and flow else 0              # room for the arrow on the left of the first cube in a row
+        w = n * cw + (n - 1) * gap + lead if wide else broad * s + 8 if tight else 340
         sh, y = Sheet(), 0
-        for row in rows:
+        for row, corner_ in zip(rows, corner):
             up, down = (max(rs[k][i] for k in row) * s for i in (2, 3))
-            corner = all(r[2] > 3 and r[0] < r[1] for r in (rs[k] for k in row))
-            head = 8 + (max(0, words - 1.6 * s + 4) if corner else words)
+            top = head(corner_, s)
             for k in row:
                 p, r = panels[k], rs[k]
-                x = (k % n) * (cw + gap) + (w - cw) / 2 * (not wide)
+                x = lead + (k % n) * (cw + gap) + (w - cw) / 2 * (not wide)
                 mid = x + cw / 2
-                tx = mid + (r[0] - r[1]) * s / 2 - .9 * s * corner              # the middle of the words
+                tx = mid + (r[0] - r[1]) * s / 2 - .9 * s * corner_              # the middle of the words
                 tx = max(tx, x + 4 + max(.31 * 18 * len(p.title), .26 * 14 * len(p.sub)))      # not over the left edge
-                ox, oy = mid + (r[0] - r[1]) * s / 2, y + head + up
+                ox, oy = mid + (r[0] - r[1]) * s / 2, y + top + up
                 if p.title:
                     sh.text(tx, y + 22, p.title, 18, True, "ink mono" if p.mono else "ink")
                 if p.sub:
-                    sh.text(tx, y + 41, p.sub, 14, cls="muted")
+                    sh.text(tx, y + 41, p.sub, fine, cls="muted")
                 draw(sh, p, ox, oy, s)
                 if go and k:
                     seq, _, word = (go[k - 1] if flow else go).partition("|")
@@ -286,14 +296,15 @@ def strip(name, label, panels, cols=2, go=None, big=38, tight=False):
                     if wide:
                         cx = x - gap / 2
                         for i, l in enumerate(ls):
-                            sh.text(cx, oy - 18 - 23 * (len(ls) - 1 - i), l, 18, True, "ink mono")
+                            plain = flow and l == word
+                            sh.text(cx, oy - 18 - 23 * (len(ls) - 1 - i), l, 14 if plain else 18, not plain, "muted" if plain else "ink mono")
                         sh.go(cx - 30, oy, cx + 30, oy)
                     else:
                         cy = y - gap + 8
                         sh.go(56, cy, 56, cy + 54)
                         for i, l in enumerate(ls):
                             sh.text(82, cy + 33 + 23 * (i - (len(ls) - 1) / 2), l, 18, True, "ink mono", "start")
-            h = y + head + up + down + 12
+            h = y + top + up + down + 12
             y = h + (0 if wide else gap)
         sh.save(file + ".svg", w, h, label)
 
@@ -387,7 +398,7 @@ def fig_puzzle():
           [alone(WGR, "At home", WGR), alone(WGR, "Somewhere else", WGR, lying({WGR: YBO}))], 2)
     long, small = ((n, ps) for n, ps in (((0, 0, 1), YBR), ((1, 0, 0), "single")) for n, ps in [next((m, q) for _, m, q, b in M_tiles(s) if m == n and b == ps)])
     strip("tiles", "The solved cube with one long tile and one small tile outlined",
-          [P(s, "L = long tile, S = small tile", shadows=(), marks=[long, small], numbers=[(middle(*long), "L"), (middle(*small), "S")])], 1)
+          [P(s, "L = long tile", "S = small tile", shadows=(), marks=[long, small], numbers=[(middle(*long), "L"), (middle(*small), "S")])], 1)
     strip("hold", "The solved cube in its hold: white on top, blue in front, orange on the right; the left face is red, the back green, the bottom yellow",
           [P(s, shadows=("back", "bottom", "left"))], 1)
 
@@ -472,7 +483,7 @@ def fig_parts():
             P(M.move(now, f + turn), "Good", f"{M.COLOUR[f]} points {way[f]}", show=FRAME, shadows=(), arrows=[arm(M.move(now, f + turn), g) for g in "UFR"[:k + 1]])], 2)
     for part, seqs in M.PARTS.items():
         strip(f"part-{part}", "; ".join(f"{k}: {q.replace(chr(39), '&#39;')}" for k, q in enumerate(seqs, 1)),
-              [P(M.part_start(q), str(k), q, show=FRAME, shadows=(), pink=["single"]) for k, q in enumerate(seqs, 1)], 3)
+              [P(M.part_start(q), str(k), q, show=FRAME, shadows=(), pink=["single"]) for k, q in enumerate(seqs, 1)], 3 if len(seqs) < 9 else 5)
 
 
 def fig_sheet():
