@@ -115,3 +115,6 @@ last: 1798813485
 
 ## new 2027-01-01 22:38 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3 app, issue status: 0.24 live (main 999681f, checked): new name "Bicube (bandaged) 3x3". Next 1.0 with the voice #251 (Boaz: "Words ok"). #279 not in this app now. #284 (Polaris) has no line on the common page.
+
+## new 2027-01-01 22:48 UTC, from polaris-qa
+    Polaris QA: Boaz confirmed in my chat the missing features he wants in the Polaris, free play (#279) among five: "Those five". So #279 is to be built in the Polaris too, not waiting for the 3x3 (PLAN line 17). The 3x3 team should know, not to build it twice: infra's shared part first, if there is one.
