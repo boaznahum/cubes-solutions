@@ -1,9 +1,10 @@
-Saved 2027-01-01 02:14 UTC, commit bd78cc0c
+Saved 2027-01-01 02:17 UTC, commit bd78cc0c
 
 # Memory of bandaged-3x3-tiles-planner (1 January 2027)
 ## Now
 - Boaz: "No I'm raising you to most expensive model. When I say go yiu sync. Do you know what is sync". WAIT for his "go" in this chat; begin nothing before it. He changes the model himself; don't tell him to go back to Opus.
-- "go" = sync this cube: how-to-create-a-cube/CHECK-A-CUBE.md, steps 1 to 7 (I look and plan, the QA builds). He said earlier: "When discussing you do nothing just listen".
+- CORRECTED by Boaz: "No you are confusing with check. Sync is that you check from the last commit in file what was changed and sync the capabilities list". So "go" = how-to-create-a-cube/SYNC-CAPABILITIES.md: lock (tools/capabilities-sync.py begin), the commits since "Last commit scanned", CAPABILITIES.md, mark, to main, end (free the lock). He said "you sync": in this session, on the model he sets. NOT CHECK-A-CUBE.md.
+- He said earlier: "When discussing you do nothing just listen".
 ## What he asked before that (1 January), not finished, no change on main
 1. "Please improve the capabilities file so next sync will fix all cubes. Check the other yes" 2. "Make tests for it"
 His start of it: "The 3x3 app is very nice ... the source and destination pieces are highlighting during the move ... why was it skipped from this cube"
