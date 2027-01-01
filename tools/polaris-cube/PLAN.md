@@ -19,7 +19,7 @@ By "Cube creator Polaris", on Boaz's order, with [`CHECK-A-CUBE.md`](../../how-t
 | 5 | A test in `test/comments.cjs` for #256 to #263, #265 to #268 and #272 (today: "has no test") | QA | 1 | `node test/comments.cjs issues` names only #271, #274, #275, #276, #279 | those |
 | 6 | **The full test once,** then one push | QA | 1 to 5, 10 | `python3 test/qa.py live` is all ok, and the live app shows the new version | - |
 | 10 | Step 3 says which four it is on: "part 1 of 2" (the first four corners) and "part 2 of 2" (the last four), in both ways; today only the Beginner hears it, not in every solve. `test/cells.cjs` says TODO | App | - | `cells.cjs` has no TODO for Step 3, in both languages | - |
-| 11 | Lessons: a page plays one turn, and every page has a name for a link. Today 15 of 42 pages play several (up to 10, the rows of Step 2's lesson) and 14 have no name. First ask Boaz: he wanted "all moves on one page" in the guiding (#221) | App | Boaz | `cells.cjs` has no TODO for the lessons | #230 |
+| 11 | Lessons: **not done, as Boaz said** (2027-01-01: "Keep lessons as now"): a row of turns stays on one page | - | - | closed | #230 |
 | 7 | The films: joined and checked (in work today) | Video | Boaz's computer | `check_film.py` passes for the story, Steps 1 to 3 and the full video; all in Drive, in both languages | #155 |
 | 8 | The short clips: finished pieces in colour; the leaf pink and its place cyan; text readable on a phone | Video | - | stills of each clip looked at by the QA | #237, #228 |
 | 9 | New films and thumbnails have the logo, and the description has the email and all links | Video | 7 | seen in one still of each film; `tools/contact.py` passes | #216, #264 |

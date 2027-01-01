@@ -239,8 +239,8 @@ def draw_all_of(sh, p, ox, oy, s):
         sh.purple([(ox + x, oy + y) for x, y in pts], .17 * s)
     for place, label in (p.numbers.items() if isinstance(p.numbers, dict) else p.numbers):
         x, y = flat(spot(p, place)[0] if isinstance(place, str) else place, s)
-        sh.p.append(f'<circle cx="{ox + x:.1f}" cy="{oy + y:.1f}" r="{(.31 if BW else .36) * s:.1f}" fill="{WHITE}" stroke="#1f1f1c" stroke-width="1.5"/>')
-        sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .17 * s:.1f}" font-size="{(.42 if BW else .48) * s:.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{label}</text>')
+        sh.p.append(f'<circle cx="{ox + x:.1f}" cy="{oy + y:.1f}" r="{.37 * s:.1f}" fill="{WHITE}" stroke="#1f1f1c" stroke-width="1.5"/>')
+        sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .19 * s:.1f}" font-size="{.54 * s:.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{label}</text>')
     sh.text(ox - 1.5 * s * C30 - .45 * s, oy + 1.5 * s * 1.75 + 2, "front", 13, cls="muted")
 
 
@@ -555,7 +555,7 @@ def fig_now():
         n = times(step)                                 # one picture for all places (Boaz, 1 January: "highlight the all places in the loop and put number distance from home gate this is the number of times to play the loop")
         strip(f"times-{step}", f"Step {'2.' + str(step) if step < 5 else '3'}, how many times to do the {'loop' if nm == 'loop' else 'top loop'}: " + ", ".join(f"{AT[x]} {k}" for x, k in n.items()),
               [P(M.SOLVED, show=FRAME + home, pink=[x for x in n if x != goal], cyan=[goal], numbers={x: str(k) for x, k in n.items()}, shadows=LEFT_BACK, hold="orange")], 1)
-        if step < 5:                                    # the last move home
+        if last:                                        # the last move home
             name, x, nm, y = now(step)[-2]
             strip(name, f"Orange on top, before {M.LAYER[nm].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT[x]} to {AT[y]}",
                   [P(lying({**{b: b for b in home}, pair: x}), show=FRAME + [pair, *home], pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
@@ -598,7 +598,11 @@ def fig_bw():
     fig_rounds()
     strip("bw-goal-1", "The goal of step 1: every tile lies as on the solved cube; the centres and the single corner have letters, the other corners are grey", [goal_panel(1)], 1)
     fig_sheet()
-    for step in range(1, 5):                            # step 2: the last move of each corner, to its home
+    for step, (_, nm, goal, _) in GO_HOME.items():      # how many times to do the loop, as in the guide (Boaz, 1 January: "Add the number pictures to the cheat sheets")
+        n = times(step)
+        strip(f"bw-times-{step}", f"Step {'2.' + str(step) if step < 5 else '3'}, how many times to do the {'loop' if nm == 'loop' else 'top loop'}: " + ", ".join(f"{AT[x]} {k}" for x, k in n.items()),
+              [P(M.SOLVED, show=FRAME + [GO_HOME[k][0] for k in range(1, step)], pink=[x for x in n if x != goal], cyan=[goal], numbers={x: str(k) for x, k in n.items()}, shadows=LEFT_BACK, hold="orange")], 1)
+    for step in (k for k, g in GO_HOME.items() if g[3]):      # the last move, from the home gate home
         pair = GO_HOME[step][0]
         _, x, nm, y = now(step)[-2]
         strip(f"bw-home-{step}", f"Orange on top, before {M.LAYER[nm].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT[x]} to {AT[y]}",

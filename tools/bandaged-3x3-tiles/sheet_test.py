@@ -26,25 +26,28 @@ def read_story(name):
     """Both sheets tell it as the guide does: every sub-step with its own moves, again and again until the corner lies there."""
     t = html.unescape(open(os.path.join(GUIDE, name), encoding="utf-8").read())
     assert "<strong>Orange on top, white in front, blue on the right,</strong> until the end. Green is left, red at the bottom, yellow at the back." in t
-    assert "advanced" not in t.lower()
+    assert "the corner is there? Do the loop that many times." in t and "advanced" not in t.lower()
     assert not re.search(r"break-(before|after): *(page|always)", t), "a forced page break: an iPhone loses the page after it"
     steps = []
     for k, p, body in re.findall(r"<h2>Step (2\.\d|3): the ([\w-]+ corner|top layer)</h2>(.*?)</section>", t, re.S):
         p = p.replace(" corner", "") if k != "3" else re.search(r"Look for the ([\w-]+) corner", body)[1]
         to = re.search(r"Its home: <b>([a-z ]+)</b>\. Is it home already\?", body)[1]
-        seq, goal, most = re.search(r"Do the (?:top )?loop, <code>([^<]*)</code> until the corner is <b>([a-z ]+)</b> \((\d) times at most\)", body).groups()
+        seq, goal = re.search(r"Do the (?:top )?loop, <code>([^<]*)</code> until the corner is <b>([a-z ]+)</b>\.", body).groups()
+        pict = re.search(r'src="img/((?:bw-)?times-\d)\.svg', body)[1]      # the numbers in the picture of this step
+        say = re.search(r'aria-label="([^"]*)"', open(os.path.join(GUIDE, "img", f"{pict}.svg"), encoding="utf-8").read(3000))[1]
+        assert pict.startswith("bw-") == ("bw" in name) and say.startswith(f"Step {k},"), (k, pict, say)
+        most = {w: int(n) for w, n in re.findall(r"((?:top|bottom) (?:front|back) (?:left|right)) (\d)", say)}
         then = re.search(r": bring it home</h3>\s*<p>Do <code>(.*?)</code>", body)
         gate = re.search(r"<strong>home gate</strong>: ([a-z ]+)\.", body)
         assert bool(gate) == bool(then) and (not gate or gate[1] == goal), (k, goal)
         into = re.search(r": is it ([a-z ]+)\?</h3>\s*<p>No: go to step 2\.1\.2\. Yes: do <code>(.*?)</code> Now it is <b>home</b>: jump to step 2\.2\.", body)
         assert bool(into) == (k == "2.1")
-        steps.append((p, to, seq, to if goal == "home" else goal, then and then[1], into and into.groups(), int(most)))
+        steps.append((p, to, seq, to if goal == "home" else goal, then and then[1], into and into.groups(), most))
     assert [s[0] for s in steps] == [*M.LAYER_ORDER, M.WGO], steps
     picture = lambda k: f"bw-home-{k}" if "bw" in name else S.HOME[k]
-    for k, (p, to, seq, goal, then, *_) in enumerate(steps[:4], 1):      # the pictures of step 2: the same corner, moves and places as the text beside them
+    for k, (p, to, seq, goal, then, *_) in ((k, s) for k, s in enumerate(steps, 1) if s[4]):      # the pictures of step 2: the same corner, moves and places as the text beside them
         say = html.unescape(open(os.path.join(GUIDE, "img", f"{picture(k)}.svg"), encoding="utf-8").read(1500))
-        start = goal if then else next(w for w in WORDS if F.where(M.run(M.from_hand(seq), F.lying({p: AT(w)})), p) == p)
-        assert f'before {then or seq}: the {p} corner goes from {start} to {to}"' in say, (k, say[:400])
+        assert f'before {then}: the {p} corner goes from {goal} to {to}"' in say, (k, say[:400])
         assert re.search(rf"<h2>Step 2\.{k}:(?:(?!</section>).)*img/{picture(k)}\.svg", t, re.S), k
     return steps
 
@@ -62,17 +65,17 @@ def solve_story(name):
                 st, n = play(into[1], st), n + len(into[1].split())
                 assert at(st, p) == to
                 continue
-            k = 0
+            k, said = 0, most[at(st, p)]
             while at(st, p) != goal:
                 st, n, k = play(seq, st), n + len(seq.split()), k + 1
-                assert k <= most, (p, k)
-                seen[p] = max(k, seen.get(p, 0))
+            assert k == said, (p, k, said)
+            seen.setdefault(p, set()).add(k)
             if then:
                 st, n = play(then, st), n + len(then.split())
             assert at(st, p) == to and AT(to) == p
         assert M.order(st) == M.order(M.SOLVED)
         turns.append(n)
-    assert len(everything) == 2520 and all(seen[p] == most for p, *_, most in read_story.steps), seen      # "at most" is really needed once
+    assert len(everything) == 2520 and all(seen[p] | {0} == set(most.values()) for p, *_, most in read_story.steps), seen      # every number in the pictures was used, and was right
     return f"ok  {name}: all 2520 exchanges, the story of the guide {sum(turns) / 2520:.1f} turns, at most {max(turns)}"
 
 
