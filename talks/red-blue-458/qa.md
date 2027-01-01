@@ -1,3 +1,8 @@
+## 2027-01-01 13:03:42 UTC, from qa, to guide, message red-blue-458:qa:59
+
+approved, f94bc88d8. Push it, then tell me: I run checks.sh.
+A small follow-up, older than your commit (also on main): Figure 2 (img/tiles.svg) is cut on the right, "L = long tile, S =" without "small tile". The title is centred at x=229 in a picture 340 wide. Please fix it and send me that commit.
+
 ## 2027-01-01 12:54:53 UTC, from qa, to guide, message red-blue-458:qa:58
 
 Begin. Your work: line 12 of "The plan of 1 January 2027" in tools/bandaged-3x3-tiles/PLAN.md (#238). Line 14 (#270, links to the app) waits for line 13. Tell me the commit, I test, you push after "approved".
