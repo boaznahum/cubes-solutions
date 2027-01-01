@@ -6,8 +6,8 @@ const APPS = {
   '2x2': { keep: '2x2', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 229, 360: 294, 390: 317, 667: 274, 844: 332, 1200: 450 } },
   'beginner-3x3': { keep: 'beginner-3x3', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 223, 360: 294, 390: 317, 667: 274, 844: 332, 1200: 450 } },
   'bandaged-5x5-step2': { keep: 'bandaged-step2', cubes: [16, 18], ways: ['learn', 'quick'], one: m => !/[2xyz]/.test(m), size: { 320: 220, 360: 251, 390: 275, 667: 271, 844: 329, 1200: 408 } },
-  // no voice yet (#251): voice: false leaves the jobs about it out. stays: none of its pages goes on by itself
-  'bandaged-3x3-tiles': { voice: false, stays: true, keep: 'bandaged-3x3-tiles', cubes: [24, 25], one: m => !/[2xyz]/.test(m), size: { 320: 205, 360: 268, 390: 291, 667: 274, 844: 332, 1200: 425 } },
+  // stays: none of its pages goes on by itself
+  'bandaged-3x3-tiles': { stays: true, keep: 'bandaged-3x3-tiles', cubes: [24, 25], one: m => !/[2xyz]/.test(m), size: { 320: 205, 360: 268, 390: 291, 667: 274, 844: 332, 1200: 425 } },
   // its page() is other, and so are its moves; a computer without a graphics card needs a second for a picture, so nothing is drawn where nobody looks
   'polaris-cube': { leaves: true, keep: 'polaris-guided', cubes: [2, 3], one: m => m.kind === 'turn', page: async (site, look) => { const p = await site.page(look, { at: '', voice: true }); p.setDefaultTimeout(150000); return p; }, blind: true, size: { 320: 288, 360: 328, 390: 358, 667: 281, 844: 362, 1200: 608 }, many: 2 },
   skewb: { keep: 'skewb', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 233, 360: 299, 390: 317, 667: 274, 844: 332, 1200: 450 } },
