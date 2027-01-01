@@ -76,7 +76,8 @@ export function script(start, way, { from = 'bank', open = null, intro = false }
     if (hit.do === 'done' && !here) { step({ title: STAGES[name][1], acts: [SAY.step[name], SAY.already[name]], intro: true, wait: false }); return true; }
     if ((!here || here.intro) && name === 'corners') {      // a solved cube, white below: only a picture, the reader's cube stays as it is
       const turnedSo = move(move(solved(), OPEN).next, { kind: 'hold', what: 'FD' }).next;
-      const M = SAY.map; if (slow) { step({ title: 'A simple cube', acts: [SAY.step.corners, M.two, M.hold], intro: true, simple: { cube: turnedSo, numbers: null } }); step({ title: 'The goal of Step 1', acts: [M.same, SAY.goal, M.twist], intro: true, picture: turnedSo, map: { front: 'R', numbers: null } }); }
+      const M = SAY.map; if (slow) { step({ title: 'A simple cube', acts: [SAY.step.corners, M.two, M.hold], intro: true, simple: { cube: turnedSo, numbers: null } }); const eight = CORNERS.map(c => ({ place: nameOf(c), colour: 'cyan' }));      // the pieces that are like the 2x2 flash while the page says so (#284)
+        step({ title: 'The goal of Step 1', acts: [{ say: M.same, marks: eight, flash: 'cyan' }, { say: SAY.goal, marks: [] }, M.twist], intro: true, picture: turnedSo, map: { front: 'R', numbers: null } }); }
       step({ title: 'Which corner comes next?', acts: [...(slow ? [] : [SAY.step.corners]), M.one, M.next, ...why(M.all, M.other, M.other2)], intro: true, simple: { cube: turnedSo, numbers: { DLF: '1', DRF: '2' } } });
     } else if (!here || here.intro) step({ title: STAGES[name][1], acts: [SAY.step[name], ...why(words)], intro: true });
     if ((!here || here.intro) && name === 'stars' && slow) { const marks = signs([...'UDFBRL']); step({ title: 'Is a star in place?', acts: [G.look4, G.whenPlace, G.itsHome, SAY.twisted2, { say: SAY.signs, marks, rest: true }], marks, intro: true }); }
