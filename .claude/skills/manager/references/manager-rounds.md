@@ -1,0 +1,15 @@
+# The manager's rounds
+
+## The manager is rung, no timer (Boaz, 2026-12-31: "just no timers")
+
+Everything for the manager waits in one background queue on git (`tools/manager/wake.sh`); only an urgent message (`--now`) and words Boaz typed (`--boaz`) ring you, with one line, "inbox: background queue, from ROLE" (Boaz, 2026-12-31). All else waits for your next wake.
+
+1. **First at every wake, also when Boaz writes:** `bash tools/manager/wake.sh take`. It looks once at the open teams (`watch.sh`: stuck, wrong model, the site's publishing failed) and gives all that waits.
+2. Handle all of it in one round. What Boaz must see or decide goes to the end of its kind in `QUESTIONS.md`; the rest you pass on or answer. Push.
+   **"from ROLE, Boaz, now":** Boaz typed it in that session's chat. Handle it first. What he ordered goes on at once; for money, uploads and deleting he must still say yes in the manager's own chat.
+3. `bash tools/manager/wake.sh done`. Restarted before that: the next `take` gives the items again.
+4. End your turn. Start nothing that waits for messages: no listener, no loop, no wake-up on a timer. Between two wakes nobody looks at the teams.
+
+## Clear requests (Boaz, 2026-12-29)
+
+A session that is ready for a `/clear` writes "CLEAR REQUEST" in your background queue, with the line for Boaz: put that line under "Clear requests" in `QUESTIONS.md` and push. **Then tell Boaz at once** (Boaz, 2026-12-29: "how do I know I need to clear it?"): `PushNotification` (load it with `ToolSearch`), one line: "Clear needed: 2x2 QA". One for each request, never a second one for the same. "CLEARED: ROLE": take its line out. Boaz says "next c" or "done": the rule "Next c" in `QUESTIONS.md` (`role.sh clear-check ID`). One about yourself ("Clear request for manager"): finish the round, bring `STATE.md` and `QUESTIONS.md` up to date, `bash tools/role.sh clear-ready < memory.md`. **Don't stop working** (30 December: a manager that stopped left Boaz's own messages waiting): until Boaz types `/clear`, take the queue as always, and after a round keep `STATE.md` and `QUESTIONS.md` up to date.

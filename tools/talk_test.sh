@@ -126,4 +126,14 @@ print(due.night(1767225600), due.night(1767225600 + 36000))')     # 02:00 and 12
 has "clear: nobody is asked at night" "True False" "$out"
 has "clear: due at 60% of the context, again at 75%, not while one is open" "240000 None None None None 300000" "$due"
 
+# a session that looks for the first time gets the newest 5 messages, not the whole history
+git clone -q "$tmp/origin.git" "$tmp/new"
+for n in 1 2 3 4 5 6 7 8; do send qa guide "history-$n" > /dev/null; done
+first=$(cd "$tmp/new" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sguide CLAUDE_PROJECT_DIR="$tmp/new" bash "$here/role.sh" news)
+has "the first look: the newest" history-8 "$first"; has "the first look: the fifth" history-4 "$first"
+hasnt "the first look: not the sixth" history-3 "$first"; has "the first look: says that there are more" "older ones are in" "$first"
+send qa guide after-first > /dev/null
+second=$(cd "$tmp/new" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sguide CLAUDE_PROJECT_DIR="$tmp/new" bash "$here/role.sh" news)
+has "the second look: the new one" after-first "$second"; hasnt "the second look: nothing old" history-8 "$second"
+
 [ $fails = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
