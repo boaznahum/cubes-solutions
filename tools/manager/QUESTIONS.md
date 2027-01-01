@@ -6,7 +6,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Everything goes in the queue, until Boaz says "next q", no matter what** (Boaz, 2026-12-27, 14:29 UTC: "everything goes to queue from now, till i ask next q, no matter what"). Questions, answers and results of other sessions, "it is live", "it is broken", links, pictures: each one is an item here, and none is told by itself. It replaces the older rule that a notification goes before a question. When the program wants an answer and Boaz wrote nothing: "Nothing to do now." and the queue line, no news in it. What Boaz asks or orders in the chat is still answered at once, but only that.
 - **The order (Boaz, 2026-12-27, 14:45 UTC: "answers first priority, then notifications, then questions, above all the pending"):** the pending one, then answers, then notifications, then questions, then tasks. Among the questions: first what stops a session, then small ones, then what needs a picture or a review. News of the same thing becomes one item; what is no longer true goes out.
 - **A message to Boaz ends with one short line: only the kinds that aren't empty, in the order of the priority, in bold on its own line, nothing more: "🔴 **5 questions, 2 tasks**", "🔴 **1 pending, 1 answer, 4 questions**"; nothing at all: "🔴 **Queue empty**".** (Boaz, 2026-12-27, 15:23 UTC: "we have too many categories, there is no space on the line"; before: all five, also with 0, and the sum.) An answer is what Boaz asked for, from me or from another session; a notification is news, also with something to look at; a question needs an answer of Boaz; **a task is something that only Boaz can do** (Boaz, 2026-12-27: "add to q my pending task, seems it is a new category"), like taking photos. A task comes last, because Boaz does it at a time of their own; it stays until it is done. Every item below says which it is. No question in it, no open question again.
-- **"Clear requests"** (Boaz, 2026-12-29): a session is saved and ready for his `/clear` (it goes on working meanwhile, 2026-12-31); one line each under that heading, with the link to its chat. Counted in the last line after "pending"; "next" gives it after the pending one. It is a task: it stays until the session says "CLEARED".
+- **"Clear requests"** (Boaz, 2026-12-29): a session is saved and ready for his `/clear` (it goes on working meanwhile, 2026-12-31); `bash tools/role.sh clears` prints them, one line each, with the link to its chat. Counted in the last line after "pending"; "next" gives it after the pending one. It is a task: it is out of the list by itself when he has cleared.
 - **"Blocks others" comes above "pending"** (Boaz, 2026-12-28: "make it blocks others, distinguish from other pending"). What stops the work of a session until Boaz answers stands under "Blocks others" and says whom ("Blocks: ..."). "Pending" waits for Boaz but stops nobody. The line: "🔴 **2 block others, 2 pending, 1 task**", counted by `queue_line.py`, never by hand. The map "Cube sessions" shows "Blocked by you" only for what is under "Blocks others".
 - **A question that was asked and has no answer yet is "pending"** (Boaz, 2026-12-27: "dont pop from queue", say that a question is pending). As long as one is pending, no other question is taken from the queue. The last line begins with it: "🔴 **1 pending, 1 notification, 2 questions**". The pending one stands below under "Pending", not in the numbered list.
 - **One numbered batch** (Boaz, 2026-12-28): the manager gives Boaz all questions of all cubes in one numbered list, Boaz answers them in one message, and each QA gets one message with its answers. It replaces "one question at a time" below; what is said there about "pending", "next" and tasks stays.
@@ -14,7 +14,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Long or simple?** (Boaz, 27 December, 22:40 UTC: "if tasks are long then call them long-term tasks simple tasks are tasks"): only a simple thing of a few minutes is a task; a try of several steps on a real puzzle is long-term.
 - **Long-term tasks are not popped from the queue** (Boaz, 2026-12-27: "it's a long-term task. I don't want to add it to the queue"). A *task* is something Boaz does in a few minutes. A *long-term task* takes longer or has no hurry (review a guide, listen to videos): it stands in its own list below and never comes with "next". **It is counted in the last line, after the tasks** (Boaz, 2026-12-28: "I need to see them just that I need explicitly ask to pop next"): "🔴 **3 tasks, 7 long-term**". Only "next long task" shows the first of them, "long tasks" the list; it stays until it is done.
 - **"Next a", "next n", "next q", "next t"** (Boaz, 2026-12-27: "next n"): the first answer, notification, question or task. "Next", "next item", "next item from queue": the first item of all, by the priority (pending, answers, notifications, questions, tasks), at once and alone: no question back which kind, no list, nothing before it (Boaz, 2026-12-27: "When I say next item from queue, just bring me the next item. According to the priority").
-- **"Next c"** (Boaz, 2026-12-29: "When I say next 2 c your show me from queue"): show the first line under "Clear requests" (its link, type `/clear`); "next 2 c": the first two. It stays until checked. **Boaz says "done":** run `bash tools/role.sh clear-check ID` for each one shown (also when its line went out already with "CLEARED"). YES: take the line out, say the clear time and the request time. NO or UNSURE: keep the line and say what was found. Never take Boaz's "done" alone.
+- **"Next c"** (Boaz, 2026-12-29: "When I say next 2 c your show me from queue"): show the first line of `bash tools/role.sh clears` (its link, type `/clear`); "next 2 c": the first two. It stays until checked. **Boaz says "done":** run `bash tools/role.sh clear-check ID` for each one shown. YES: say the clear time and the request time. NO or UNSURE: say what was found. Never take Boaz's "done" alone.
 - **What is popped and what stays** (Boaz, 2026-12-29: "if only my eyes are needed then pop. If I need to answer or do a task then you don't pop and continue to nag me"). "Pop" is taking an item out of the queue, not a box on the screen. Only to be seen (answers, notifications): popped once shown. Needs an answer or a task (blocks others, pending, questions, tasks, long-term): stays, and I keep reminding Boaz until it is answered or done.
 - **"Next q" ("next", "ask me"):** give the first one alone, a question or news, with its picture or link, short, with its prefix. Answered: (#140, 28 December, about 20:30 UTC, Boaz: "wait, refresh": wait for the Polaris tests and green; to Cube infra.)
 Answered: take it out here, pass the answer on, say how many are left.
@@ -45,16 +45,7 @@ Answered: (Q-ef3f, 1 January, in the guide's chat: "Yes, push step 4a together w
 
 ## Clear requests
 
-- **[Clear Cube infra]** (1 January, 15:03) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
-- **[Clear video server]** (1 January, 11:38) Ready. On your Windows computer, in its Claude window, type /clear.
-- **[Clear Cube manager]** (1 January, 15:20) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
-- **[Clear 3x3 QA]** (1 January, 14:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
-- **[Clear 3x3 app]** (1 January, 15:25) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
-- **[Clear 3x3 guide]** (1 January, 15:26) Ready. Open https://claude.ai/code/session_01YRgLpZk9Mn3kpzFeUeXGtY and type /clear.
-- **[Clear Bandaged 3x3 QA]** (1 January, 15:29) Ready. Open https://claude.ai/code/session_01YRgLpbfoV5gGTFby875JYj and type /clear.
-- **[Clear Bandaged 3x3 app]** (1 January, 15:19) Ready. Open https://claude.ai/code/session_01YRgLpbA8HNJTGDemX36ck7 and type /clear.
-- **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
-
+The list makes itself: `bash tools/role.sh clears`. Write no lines here (2027-01-01).
 
 ## Pending
 
@@ -114,9 +105,11 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+3z. *Notification.* **[Bandaged 3x3 app]** (1 January, 15:54) 0.16 is live. New since 0.11: signs on the corners, Settings, "Moves", a lesson beside the cube, "Back" on every page, clearer arrows (#266, #272, #257, #267, #231, #265, #260, #259). https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+
 3y. *Notification.* **[3x3]** (1 January, 15:26) 1.50 and the guide's new step 4a are live: in Beginner one sequence for the whole yellow cross (#278), with the new arrows (#277). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c04&step=4a.1
 
-3x. *Question.* **[Bandaged 3x3 app]** Q-8da9 (1 January, 15:18) Your goal is to finish this app today with all its issues. Does it also mean #276 (lock and tick travel with the piece) and #279 (play with the cube)? You had said "don't start it" and "after the 3x3". Yes or no. All else goes on meanwhile.
+3x. *Question.* **[Bandaged 3x3 app]** Q-8da9 (1 January, 15:18) Does the goal for today also mean #279, play with the cube, in this app? You had said "after the 3x3", and the 3x3 is finished now; its shared part is not built yet. Yes or no. (#276, lock and tick: "Yes, start with this", 15:59, in the QA's chat.)
 
 3w. *Question.* **[Bandaged 3x3]** Q-ad4d (1 January, 15:13) May #239 (the whole app) and #240 (all the films) be closed? The QA read both: all in them stands in smaller issues. Yes or no.
 

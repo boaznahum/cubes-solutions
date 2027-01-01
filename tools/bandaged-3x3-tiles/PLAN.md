@@ -12,7 +12,7 @@ Boaz, in the QA's chat: "Ok make goal to finish app today with all issues in ban
 | 4 | #260, #265, #259; #258, #268; #271 | 6, 7 |
 | 5 | #275, #274, #276 | waited for his word |
 | 6 | #230; #281; #282 | 8, 9, 10 |
-| 7 | #279, free play: not yet in `apps/shared/`, and its design put it after the 3x3 app | waited for his word |
+| not today | #279, free play: **stays open, to remember.** Boaz, 1 January: "No, I want to do it first in the 3 on 3, but I need to leave it as an open. I want to remember that I need to do it." After the 3x3 app has it | waits |
 | 8 | #251, the voice, with the words frozen | 13 |
 | after | #270, the guide links to the app | 14 |
 

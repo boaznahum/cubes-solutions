@@ -70,6 +70,34 @@ What they read and need not (`tools/designer/start_look.py` shows it):
 - Guide and Video: old messages of the talks, 5,000 to 12,000, also through `talk.sh read`. For infra: `news` is enough at the start; `role.sh take` should not name `talk.sh read` any more.
 - Guide, App, Video: `role.sh take` left them on the old branch of the role, without the newest `main` ("unrelated histories", because the clone has little history): files were missing. For infra: `take` ends with the newest `main` in the branch.
 
+## During the work (1 January 2027, the session "Token saver")
+
+What costs most is not the start but a full context: in one piece of the manager's record 30 steps read 9.0 million tokens again and added 73,000 new ones. 292 notes in `runs/` since midnight: 242,000 tokens on average.
+
+| Changed | Before (since midnight) | Tested |
+| --- | --- | --- |
+| A clear request at 350,000 tokens, once (Boaz typed "350" to Q-046a), in place of 240,000 and 300,000. Sessions get fuller than before, so this one costs more tokens, not fewer | 56% of the notes over 240,000 | `talk_test.sh` |
+| The manager's hook says when its queue is empty: no `wake.sh take` then. Every ring stays as it was | 36 of 107 looks were empty, some of them because Boaz wrote | `wake_test.sh`. It also says when something waits: silence was read as "empty" (found by the comparison, repaired the same hour) |
+| The list of clear requests makes itself (`role.sh clears`); one message for each request, none for "cleared" | 103 requests for 10 clears | `talk_test.sh`; the real list has 8, the one written by hand had 9: the 3x3 guide was in it, and it has ended |
+| A restart (`resume`) prints one line; a new start, a `/clear` and a compaction print all | about 2,000 tokens each time (an estimate from the length of the texts) | `talk_test.sh`, not with a real role |
+| A rule changed: the hook shows the changed lines, or the command for them; designs are not named | 38 commits that changed rules or designs | by hand, in a small repository of its own |
+
+**The same small job, old files (`b16957fc`) and new (`3527baea`)** (`tools/cube-infra/compare_tokens.sh`): three managers each, Sonnet, medium, nine messages, a restart before each one, in a closed copy. The mean of three, and the lowest and highest:
+
+| | Old | New | |
+| --- | --- | --- | --- |
+| Tokens read again | 1,206,000 (960,000 to 1,624,000) | 656,000 (561,000 to 761,000) | -46% |
+| New tokens in the chat | 24,100 | 17,200 | -28% |
+| Written by the session | 8,200 | 3,900 | -53% |
+| Steps | 40 (35 to 50) | 26 (25 to 27) | -34% |
+| Cost at list prices | $0.30 (0.23 to 0.37) | $0.17 (0.14 to 0.23) | -42% |
+
+All six answered the three questions with a known answer rightly. The job is made of what was changed (clear requests, a ring for nothing, a changed rule, restarts), so a whole working day saves less. Three of each are few: the dearest new one cost as much as the cheapest old one.
+
+Not tested: a day of real work with these changes; the limit of 350,000. Compaction comes at about 367,000, soon after a request at 350,000: look whether memories are saved in time.
+
+Replaced, for Boaz to see: the two limits 240,000 and 300,000; "the manager puts the line under Clear requests in `QUESTIONS.md`" and "CLEARED: take its line out"; "read again those that are yours".
+
 ## Still open
 
 - The texts of points 3 and 4 (the Designer).
