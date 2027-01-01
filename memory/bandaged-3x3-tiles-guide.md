@@ -1,11 +1,11 @@
-Saved 2027-01-01 21:58 UTC, commit 3aaa96b8a
+Saved 2027-01-01 22:01 UTC, commit cbb1af75a
 
 # Memory of bandaged-3x3-tiles-guide, 1 January 2027, late evening Israel time
 
 **Live now** (main b23ff5e5f, 1 January): the NEW story in the guide and both cheat sheets. Boaz: "Publish and give me link I want to read in browser". He got the links with ?new=3; next time a higher number (his browser keeps old pages). He is reading it: wait for his comments.
 **His order** "Tell qa ti fix the app and the video": given to the QA in guide:52, with the list of changes.
 
-**IN WORK, not on main: 3aaa96b8a**, "Add the number pictures to the cheat sheets" (Boaz): both sheets, two pages everywhere, all checks pass. Asked the QA in guide:53. After its "approved": push to main (his order; no more yes needed), look live, give links with ?new=4.
+**Also live** (cbb1af75a): the number pictures on both cheat sheets; he got links with ?new=4. Nothing of mine is open. App 0.23 is done and tested against the new guide; the video session rewrites its films since 23:47 (QA, qa:92).
 **His other orders today:** "So tell manager to open issue to all cubes and that you did in this": in the manager's queue (number pictures for all cubes). "Make sure app and video work on the latest version": asked the QA in guide:53 where both stand; app 0.23 on main has the new story, the video had no commit yet. Tell him the answer. He is done reading the guide ("I'm done").
 
 **What he decided, 1 January (also in guides/bandaged-3x3-tiles/README.md)**
