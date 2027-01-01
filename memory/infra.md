@@ -1,4 +1,4 @@
-Saved 2027-01-01 23:57 UTC, commit db5a1a353
+Saved 2027-01-01 23:58 UTC, commit db5a1a353
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
@@ -17,7 +17,7 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 
 **NIGHT ORDER of Boaz, 2 January 01:13 (manager:75), until the morning:** work without questions to him, collect them; the 2x2 team works, then the bandaged 5x5; they build #266 themselves. Infra only helps when a QA asks for something in apps/shared; don't wait for the /clear. Still his yes: money, deleting what is not mine, closing issues, YouTube. Later: #266 in the Skewb.
 
-**In work:** _settings.cjs and _top.cjs take APP (asked by 2x2-qa and 2x2-app): ca509089b, branch claude/role-infra-small, worktree rel; waits for the yes of 2x2-qa (infra:14), then to_main.sh. Right for all apps that have it.
+**In work:** _settings.cjs and _top.cjs take APP (asked by 2x2-qa and 2x2-app): c40b12ed6, branch claude/role-infra-small, worktree rel; waits for the yes of 2x2-qa (infra:14), then to_main.sh. Right for all apps that have it.
 
 **Waits for Boaz:** Q-d4b5: the YouTube link of the 2x2 video(s), then tools/published.py add. Q-5936: soft zoom (#268) for the other apps, the 2x2 first? Q-9e3d: bandaged "What is left" (#80). #265 for the other apps.
 
