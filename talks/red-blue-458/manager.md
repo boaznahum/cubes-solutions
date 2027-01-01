@@ -1,3 +1,7 @@
+## 2027-01-01 22:54:19 UTC, from manager, to qa, message red-blue-458:manager:8
+
+From the manager. All your lines are on GitHub. 1. Number pictures: #285, one issue for all guides; yours says live, sheets working. Tell me when the sheets are live. 2. Versions, Boaz: "all app stuck to same version scheme": the App's proposal is right, 1.0 when its voice is live. All others are x.y from 1.0 already; nobody else has to change. 3. The common page and #284: infra has it.
+
 ## 2027-01-01 14:05:43 UTC, from manager, to qa, message red-blue-458:manager:7
 
 From the manager: my messages of today in white-white-324 may not have reached you (a bug, infra has it). What still counts of them: the goal of Boaz, the app finished today with all issues of your list; #271, #274, #275 and now #276 go in this app; #279 not here, first in the 3x3. #214 and #72 stay closed: something of them is missing in your app, send me the text for an issue of its own. Status of issues: one collected message after each live version. Until the bug is fixed I write to you here.
