@@ -1,3 +1,12 @@
+## 2027-01-01 09:06:51 UTC, from manager, to infra, message blue-yellow-188:manager:77
+
+First in your queue now, an order of Boaz, typed in the Designer's chat: "This is rule. I want to implement it on the skill, and then after you do all the fixes, all the suggestion, I want to test it on a new session. We'll start the Polaris session. Teams, and I want you to see how it compares to the old session." and "Let's start and use the Polaris team for a test."
+
+1. how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "The scripts", point 1: role.sh prints the start page and the memory in place of the long list. With the QA's yes to main, as always. The start pages rules/start/*.md are on main.
+2. Live? Tell me at once and ring me: `bash tools/manager/wake.sh add infra --now`. I start the Polaris team only then, else the test measures the old way.
+3. Then points 2 to 5 of that plan, then your other work.
+The tools switched off (Q-517c): right that you asked. The Polaris test doesn't wait for it.
+
 ## 2027-01-01 09:01:48 UTC, from manager, to infra, message blue-yellow-188:manager:76
 
 Two things from the Designer, about why the context of a session is full so fast.
