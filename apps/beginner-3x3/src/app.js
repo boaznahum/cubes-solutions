@@ -13,6 +13,7 @@ import { back as inColour, startOf } from './colours.js';
 import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { Speed } from '../../shared/auto.js';
+import { needed } from './view.js';
 import { wayBack } from '../../shared/back.js';
 import { list as movesList } from '../../shared/moves.js';
 import { MOVES, small as movePicture } from './moves.js';
@@ -258,6 +259,7 @@ $('choose').onclick = async () => {
 
 // ---- 3. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(line);
+drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return ['pace', 'movesBtn'].map($).filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };
 // The steps are made from parts (way.js).
 let parts = [], from = 'photos', steps = [], at = 0, busy = false, moving = false, turned = 0, waits = null;      // turned: turns of this screen that the drawing has made; moving: it makes one now; waits: after a reload in the middle of a page: go on after so many turns
 const wayNow = () => parts[parts.length - 1].way;
@@ -398,6 +400,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   drawing.stop(); paint(s); bar.says('Pause'); bar.show(false);
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = marksAt(i, done);       // the outlines that are on the cube now
+  if (!(await drawing.look(needed(steps)[i], cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500)) || !on()) return;      // other hidden faces: only where a new piece begins (#258)
   drawing.show(cube, drawn);
   const look = bar.looks(i);
   if (look) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
@@ -440,7 +443,7 @@ go.run = 0;
 function halt(done = null) {
   if (!$('guide').hidden && steps.length) keep();                     // the lists too: "My cubes" goes on at the same turn
   go.run++; auto.end(); busy = moving = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); const s = steps[at], part = done !== null && done < s.turn.length; turned = part ? done : s.turn.length; waits = part ? done : null;
-  paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
+  paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.faces = needed(steps)[at]; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The page while nothing moves: its end, or where it waits. */
 function stands() { const s = steps[at]; if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }
