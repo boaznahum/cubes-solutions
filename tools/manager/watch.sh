@@ -20,7 +20,7 @@ wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wa
   for f in $(git ls-tree --name-only origin/claude/step2-video-inbox roles/ runs/); do
     role=$(git show "origin/claude/step2-video-inbox:$f"); id=$(basename "$f" .md)
     grep -q '^session: .' <<<"$role" || continue
-    [[ $id != *-auditor && $id != *-creator ]] || continue      # Boaz chooses their model at each start
+    [[ $id != *-auditor && $id != *-creator && $id != *-planner ]] || continue      # Boaz chooses their model at each start
     m=$(sed -n 's/^model: //p' <<<"$role"); e=$(sed -n 's/^effort: //p' <<<"$role")
     level=medium; case $id in manager|*-qa|sessions-watcher) want=sonnet ;; *) want=opus ;; esac
     [[ $id != *-qa ]] || ! git cat-file -e "origin/claude/step2-video-inbox:roles/${id%-qa}-creator.md" 2>/dev/null || want=opus      # a new cube

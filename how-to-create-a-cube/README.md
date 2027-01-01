@@ -12,6 +12,7 @@ Everything that a new cube needs, and the check of an old one (Boaz, 2027-01-01,
 | [`NEW-CUBE.md`](NEW-CUBE.md) | a new cube, step by step: the session "Cube creator X", its team, its issues |
 | [`NEW-APP.md`](NEW-APP.md), [`QA-PROMPT.md`](QA-PROMPT.md) | a new app, step by step; the first words to its QA |
 | [`SYNC-CAPABILITIES.md`](SYNC-CAPABILITIES.md) | "sync the capabilities": the commits since the last time go into `CAPABILITIES.md`, in a session of its own |
+| [`WORKING-PLAN.md`](WORKING-PLAN.md) | the plan for the team of a cube: who writes it, what is in it, and how it becomes work |
 | [`CHECK-A-CUBE.md`](CHECK-A-CUBE.md) | "sync the 3x3": is something missing in a cube that we have? |
 
 Who does what, the sessions and the issues: [`rules/`](../rules/).

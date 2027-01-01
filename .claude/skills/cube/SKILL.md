@@ -15,12 +15,13 @@ The work is described in `how-to-create-a-cube/`. **Read only the file of your j
 | a new cube | `how-to-create-a-cube/GENERAL.md`, then `NEW-CUBE.md` there |
 | a new app for a cube that has a guide | `how-to-create-a-cube/GENERAL.md`, then `NEW-APP.md` there |
 | a QA for an app | `how-to-create-a-cube/QA-PROMPT.md` |
-| to check or sync a cube | `how-to-create-a-cube/GENERAL.md`, then `CHECK-A-CUBE.md` there |
+| to check or sync a cube | `how-to-create-a-cube/GENERAL.md`, then `CHECK-A-CUBE.md` there: also a session "Cube creator X" |
+| the manager got a plan from a creator | `how-to-create-a-cube/WORKING-PLAN.md`, "From the plan to the work" |
 | to sync the list itself (CAPABILITIES.md) | `how-to-create-a-cube/SYNC-CAPABILITIES.md`: it runs in a new session, one at a time |
 | to add a general instruction | `how-to-create-a-cube/GENERAL.md`: his words, with the date, in "Boaz's own instructions"; push |
 
 What a cube must have is in `how-to-create-a-cube/CAPABILITIES.md`, the one list.
 
-**A new cube or app starts on Opus or higher** (Boaz, 2027-01-01). So the work isn't done in this chat: you open a new session, "Cube creator X", on the model that Boaz names. He named none: ask him, with buttons (`NEW-CUBE.md`, section 0). For a new app look at your own model first (`get_session` without an id); a smaller one: tell Boaz in one line which `/model` to type. A check can run on any model.
+**A new cube or app starts on Opus or higher** (Boaz, 2027-01-01). So the work isn't done in this chat: you open a new session, "Cube creator X", on the model that Boaz names. He named none: ask him, with buttons (`NEW-CUBE.md`, section 0). For a new app look at your own model first (`get_session` without an id); a smaller one: tell Boaz in one line which `/model` to type. A check is done in such a session too. In every case the creator plans, the manager makes the team or starts the tree, and the QA works until all is done.
 
 Boaz didn't name the cube: ask, with buttons.
