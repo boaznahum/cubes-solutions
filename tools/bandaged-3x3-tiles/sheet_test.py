@@ -30,18 +30,17 @@ def read(name):
     round_ = {"Loop": code("The loop"), "Top circle": code("The top circle")}
     table = lambda s: {at: int(k) for at, k in re.findall(r"<b>([a-z ]+)</b> (\d)×", s)}
     steps = []
-    for p, to, name_, goal, rest in re.findall(r"<p><strong>(\w{3}) to ([a-z ]+)\.</strong> (Loop|Top circle) until it is <b>([a-z ]+)</b>: (.*?)</p>", t):
+    for p, to, name_, goal, rest in re.findall(r"<p><strong>([\w-]+) to ([a-z ]+)\.</strong> (Loop|Top circle) until it is <b>([a-z ]+)</b>: (.*?)</p>", t):
         then = re.search(r"Then <code>(.*?)</code>", rest)
         steps.append((p, to, round_[name_], to if goal == "home" else goal, table(rest), then and then[1], re.findall(r"Is it <b>([a-z ]+)</b>: first hold white on top, blue in front, Loop 2×, hold orange on top again; then it is top front left", rest)))
     last = round_["Top circle"], table(re.search(r"<h2>Step 3:.*?</section>", t, re.S)[0])
-    adv = [(p, to, {at: s for at, s in re.findall(r"<li><b>([a-z ]+)</b> <code>(.*?)</code>", ul)}) for p, to, ul in re.findall(r"\w+: (\w{3}) to ([a-z ]+)\.</strong>.*?<ul>(.*?)</ul>", t, re.S)]
+    adv = [(p, to, {at: s for at, s in re.findall(r"<li><b>([a-z ]+)</b> <code>(.*?)</code>", ul)}) for p, to, ul in re.findall(r"\w+: ([\w-]+) to ([a-z ]+)\.</strong>.*?<ul>(.*?)</ul>", t, re.S)]
     assert len(steps) == 4 and len(last[1]) == 2 and len(adv) == 5, name
     return steps, last, adv
 
 
 def solve_all(name):
-    short = {"".join(w[0].upper() for w in p.split("-")): p for p in M.PAIRS}
-    at = lambda st, p: next(w for w in WORDS if AT(w) == F.where(st, short[p]))
+    at = lambda st, p: next(w for w in WORDS if AT(w) == F.where(st, p))
     everything = list(F._mixed())
     assert len(everything) == 2520
     steps, last, adv = read(name)
@@ -67,8 +66,8 @@ def solve_all(name):
             assert at(st, p) == goal
             if then:
                 st, n = play(then, st), n + len(then.split())
-            assert at(st, p) == to and AT(to) == short[p]
-        for _ in range(last[1].get(at(st, "WGO"), 0)):
+            assert at(st, p) == to and AT(to) == p
+        for _ in range(last[1].get(at(st, M.WGO), 0)):
             st, n = play(last[0], st), n + len(last[0].split())
         assert M.order(st) == M.order(M.SOLVED)
         turns["steps"].append(n)
