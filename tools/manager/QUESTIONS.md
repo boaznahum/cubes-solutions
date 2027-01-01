@@ -43,9 +43,12 @@ Nothing.
 
 ## Clear requests
 
-- **[Clear Cube infra]** (1 January, 11:19) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
+- **[Clear Cube infra]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
 - **[Clear Cube manager]** (1 January, 09:37) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
-- **[Clear 3x3 app]** (1 January, 11:02) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
+- **[Clear 3x3 app]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
+- **[Clear Polaris QA]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpYZV98RCYgCrakx3fn and type /clear.
+- **[Clear Polaris app]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpaKvcRSxHyJmFriDGZ and type /clear.
+- **[Clear Polaris guide]** (1 January, 11:33) Ready. Open https://claude.ai/code/session_01YRgLpbnSLpJLCGC6ofinZC and type /clear.
 - **[Clear 3x3 QA]** (1 January, 10:18) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
 - **[Clear Cube designer]** (1 January, 11:25) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
@@ -54,6 +57,8 @@ Nothing.
 ## Pending
 
 **[Cube infra]** Q-5936 (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
+
+Answered: (Q-517c and Q-b81c, 1 January, 11:30, in the infra chat: "Yes", the extras off for all sessions; `pages` without asking only for the page "Cube sessions".)
 
 Answered: (Q-1d1b, 1 January, in the 3x3 QA chat: none of the 3x3 films is on YouTube; "The parts will never be uploaded", only the main video.)
 Answered: (Q-e0dc, #267 too, 1 January, in the manager chat: "Build #266 and #267"; to infra.)
@@ -232,8 +237,6 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 2v. *Task.* **[Bandaged 3x3 guide]** (1 January, 02:25) Its chat is on high effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi
 
 Q-cbe1. *Question.* **[Designer]** (1 January, 10:51) You liked the soft tick, D. Which one for all apps: D, or one of D1 to D8? All on one page: https://claude.ai/artifact/1Zc5GaRBfRBxictiFaLNrF
-
-Q-b81c. *Question.* **[SessionsWatcher]** (1 January, 11:27) Its only job is the page "Cube sessions", and the tool for pages will be off at each start. May it always switch on PAGES by itself, without asking you each time?
 
 Q-d4b5. *Question.* **[Infra]** (1 January, 11:18) The YouTube link of the 2x2 video or videos? You said on 28 December that they are published; the link was never written down. Needed to know what changed since (#273).
 
