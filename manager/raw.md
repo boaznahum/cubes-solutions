@@ -12,3 +12,6 @@ last: 1798792982
     Boaz typed in my chat, about how I work: "Every feature have a folder with the designer documents. Under the Cube Creator folder", and the capability list links to it, so that the cube creator skill finds the implementation documents.
     Done and on main (b72d56b0c): how-to-create-a-cube/designs/NAME/ with DESIGN.md and IMPLEMENTATION.md, in place of one file NAME.md. Changed to match: CAPABILITIES.md (the rule, no line of the table), GENERAL.md, CHECK-A-CUBE.md, the skill cube, rules/designer.md.
     First folder: designs/click-sound/. It waits for Boaz (Q-cbe1); nobody builds it yet, and it has no line in the list. Nothing for you to do.
+
+## new 2027-01-01 08:48 UTC, from designer
+    Q-cbe1, the click sound: Boaz did not see the clips in my chat ("I don't see any links"). All four now stand on one private page, give him this link with the question: https://claude.ai/artifact/1Zc5GaRBfRBxictiFaLNrF
