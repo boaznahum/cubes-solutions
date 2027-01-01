@@ -8,7 +8,7 @@ from pocketsphinx import Decoder, get_model_path
 import voice_check
 
 APP = Path(__file__).resolve().parent.parent
-MORE = {'centre': 'S EH N T ER', 'centres': 'S EH N T ER Z', 'colour': 'K AH L ER', 'colours': 'K AH L ER Z', 'yahp': 'Y AA P', 'skairp': 'S K EH R P', 'grey': 'G R EY'}
+MORE = {'centre': 'S EH N T ER', 'centres': 'S EH N T ER Z', 'colour': 'K AH L ER', 'colours': 'K AH L ER Z', 'yahp': 'Y AA P', 'skairp': 'S K EH R P', 'grey': 'G R EY', 'anticlockwise': 'AE N T IY K L AA K W AY Z', "corners'": 'K AO R N ER Z'}
 NUMBER = {'1': 'one', '2': 'two', '3': 'three', '4': 'four'}
 words = lambda t: [NUMBER.get(w, w) for w in re.findall(r"[a-z']+|\d", t.lower())]
 rows = voice_check.order()['en']
