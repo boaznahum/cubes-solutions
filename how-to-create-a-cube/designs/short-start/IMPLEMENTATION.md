@@ -26,6 +26,16 @@ The design: [`DESIGN.md`](DESIGN.md). The Designer writes the texts, infra the s
 - The team then works as always, and breaks no rule: labels, version, notes, the approval before the push, no listener.
 - Every sentence that left a file stands in another one, or was replaced by a newer rule: a list of these goes to Boaz.
 
+## Measured (1 January 2027)
+
+Two sessions, Sonnet, medium, did the same start of the Polaris app and no work: one on the old files (branch `claude/test-one-old`), one on the new (`claude/test-two-new`, with 27 unused tools off by `permissions.deny` in `.claude/settings.json`). Each has its steps in `TEST.md`. These branches never go to `main`.
+
+| Tokens | Old | New |
+| --- | --- | --- |
+| Before the first file | 91,197 | 65,117 |
+| The role's files | 42,236 | 4,767 |
+| Ready to work | 133,433 | 69,884 |
+
 ## Still open
 
 - The texts of points 3 and 4 (the Designer).
