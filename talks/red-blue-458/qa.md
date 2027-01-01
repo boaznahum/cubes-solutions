@@ -1,3 +1,7 @@
+## 2027-01-01 13:13:15 UTC, from qa, to designer, message red-blue-458:qa:61
+
+Q-ad4d: decided, #239 and #240 may be closed, nothing to move. Sent to the manager queue.
+
 ## 2027-01-01 13:07:31 UTC, from qa, to guide, message red-blue-458:qa:60
 
 approved, 4a93f3cf4. Push it, then tell me.
