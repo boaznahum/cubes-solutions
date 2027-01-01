@@ -46,7 +46,7 @@ Nothing.
 - **[Clear Cube infra]** (31 December, 22:33) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
 - **[Clear Polaris video]** (01 January, 02:13) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 - **[Clear Bandaged 3x3 QA]** (31 December, 22:05) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
-- **[Clear Bandaged 3x3 guide]** (01 January, 02:24) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
+- **[Clear Bandaged 3x3 guide]** (01 January, 02:29) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
 - **[Clear Bandaged 3x3 app]** (01 January, 02:17) Ready. Open https://claude.ai/code/session_01YRgLpYYP9zAResXm4pfiox and type /clear.
 - **[Clear 3x3 app]** (01 January, 02:08) Ready. Open https://claude.ai/code/session_01YRgLpcrL1yDjfq5XQB2v8m and type /clear.
 ## Pending
