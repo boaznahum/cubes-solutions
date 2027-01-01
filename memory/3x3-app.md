@@ -1,4 +1,4 @@
-Saved 2027-01-01 01:51 UTC, commit fa5adccb3
+Saved 2027-01-01 02:25 UTC, commit 8df9b8f41
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -7,8 +7,8 @@ Saved 2027-01-01 01:51 UTC, commit fa5adccb3
 - 1.38 is live (#255). Boaz has a private copy of 1.38: https://claude.ai/artifact/VFDBGptELRUkBuYAzwaLFF; #255 and #134 closed on his word, 31 December ("Works", "Close both").
 
 ## In work: 1.41, with the QA (qa:240: tests it after infra's run)
-- **1.40 is live** (67e9cea9, #223: reload keeps the turn; line and 3x3-live done).
-- 1.41 = commit 171d26a72 (#256, #231, #263), with the QA: publish exactly this one (merge main in a worktree), NOT the later 1167a5964.
+- 1.40 was #223, live.
+- **1.41 is live** (a9f63fe3c; qa:254): #256, #231, #263, lines and 3x3-live done.
 - Boaz's /goal in my chat: "finish app all issues fixed". Infra's plan stands in the comments of the issues (1 January, 00:51). #261, #262: the 3x3 has them, lines written. Small for us: #231 (Back on the four dots and "Does your cube look like this?"), #263 (first screen sideways). Medium: #257, #260 (infra's shared part first). #258: Boaz sees pictures first. Large: #230 (words, clips), #259 (one app first).
 - Synced 31 December: #223 was the only open app issue not live; all others wait for Boaz to look. comments.cjs live: all FIXED (#79 fails only on a busy machine).
 - The test repair a45c43556 and tools/issue-app-live.py (use it when an app is live) are in main (qa:234, qa:235).
@@ -29,3 +29,4 @@ Saved 2027-01-01 01:51 UTC, commit fa5adccb3
 - #265 (arrows in Step 2 and for the next corner in Step 6): done in 9381a42a1 for 1.42, script.mjs all right. #266, #267, #268: wait (infra's shared part, Boaz's word).
 - #258/#268: Boaz, 1 January, in my chat: "3 and 4 (but 4 is case if 3), but we need to decide it can't jump any time what is the boundaries, in step in move ?" So: only the hidden faces that matter, none when none does. Counted on 120 cubes, Beginner, 119 pages: by page 62 changes, by piece (s.round) 23, by step 5 (but there 84% of the pages keep two or three... both side faces). I suggest: it changes only when a new piece begins (a new round), smoothly, never during the moves. Waits for his answer. Pictures: build/near.cjs.
 - 1.42 = fa5adccb3 on my branch: #257, #260, #265, with infra's files of 847ed6d98 (only shared moves, solid, arrow and two tests). Sent to the QA (app:127); my full qa.py runs into scratchpad qa3.txt.
+- 1.42 full qa.py: 62 ok, red only 'the speed' (1483 ms, busy machine; run alone again) and the live comments (#256 before the push). Waits for the QA.
