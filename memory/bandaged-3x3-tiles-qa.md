@@ -1,4 +1,4 @@
-Saved 2027-01-01 13:36 UTC, commit 8262a6048
+Saved 2027-01-01 13:41 UTC, commit b603783a5
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 13:30 UTC
 Boaz (my chat): "Ok make goal to finish app today with all issues in bandaged the cube creator update the list" -> table at the top of tools/bandaged-3x3-tiles/PLAN.md. "Ask guide to give first priority to be cheat page" -> done, Guide has it.
@@ -10,3 +10,4 @@ Line 11 (my tests) still to write. Manager: #239/#240 I decided close; Boaz is a
 He likes: one thing at a time, tables, a picture when he asks.
 Guide: e19fb44ec (hidden faces on the black-and-white loop and top circle) approved, the Guide pushes.
 App 0.14 63038766d approved about 13:45, covers 0.12, 0.13; App pushes. After it: checks.sh, then a collected issue status (#266 #272 #257 #267 #263 #280) to the manager queue.
+0.14 pushed (b16957fc), pages was still publishing 13:42: check live, then send manager queue the collected issue status. Testing b4be4a58e (0.15, 0.16): qa.py in background, log qa16.log, worktree wt16; arrows looked at: good.
