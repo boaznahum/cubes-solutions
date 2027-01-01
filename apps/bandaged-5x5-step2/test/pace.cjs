@@ -18,7 +18,7 @@ const KEEP = 'bandaged-step2', NONE = "The pale squares don't matter now. They j
   const state = p => p.evaluate(() => { const b = document.getElementById('rolled'), s = document.getElementById('subtitle').getBoundingClientRect(), r = b.getBoundingClientRect(); return { old: [...b.querySelectorAll('.old')].map(e => e.textContent), text: document.getElementById('subtitle').textContent, low: Math.round(r.bottom - s.bottom), next: !document.getElementById('next').disabled, choice: document.getElementById('speed').checkVisibility(), pressed: document.getElementById('speed').dataset.now }; });
   await Promise.all([
     async () => {                                                      // how long each sentence waits, at three speeds
-      await Promise.all(['slow', 'normal', 'fast'].map(async pace => {
+      await Promise.all(['slow', 'normal', 'quick', 'fast'].map(async pace => {
         const p = await opening(await open(false, pace)), l = (await said(p, 5)).filter(x => x[1]), k = l.findIndex(x => /R becomes|each turn/.test(x[1])), i = k > 0 ? k - 1 : 2, want = timeFor(l[i][1]) / PACE.reader[pace], took = l[i + 1][0] - l[i][0], st = await state(p);
         ok(near(took, want) && st.pressed === pace, `${pace}, kept from the last visit: "${l[i][1]}" waited ${Math.round(took)} ms, the settings say ${Math.round(want)}`);
       }));
@@ -44,8 +44,8 @@ const KEEP = 'bandaged-step2', NONE = "The pale squares don't matter now. They j
       const q = await opening(await open(true)), g = await q.waitForFunction(none => { const k = window.said.findIndex(x => x[1] === none); return k >= 0 && window.said[k + 1] && window.said.slice(k, k + 2); }, NONE, { timeout: 30000 }).then(h => h.jsonValue()); ok(near(g[1][0] - g[0][0], timeFor(NONE)), `a sentence without a clip waits as without the voice: ${Math.round(g[1][0] - g[0][0])} ms, ${timeFor(NONE)}`);
     },
     async () => {                                                      // the choice and the language: kept, and in Hebrew
-      const p = await open(false); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(300); ok((await state(p)).pressed === 'fast', 'the choice is kept after a reload');
-      await p.click('#lang2'); await p.waitForTimeout(400); const w = await p.evaluate(() => document.getElementById('pace').innerText.replace(/\s+/g, ' ')); ok(w === 'אוטומטי מהר', `Hebrew: ${w}`);
+      const p = await open(false); await p.click('#speed'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(300); ok((await state(p)).pressed === 'quick', 'the choice is kept after a reload');
+      await p.click('#lang2'); await p.waitForTimeout(400); const w = await p.evaluate(() => document.getElementById('pace').innerText.replace(/\s+/g, ' ')); ok(w === 'אוטומטי זריז', `Hebrew: ${w}`);
     },
   ].map(f => f().catch(e => ok(false, 'stopped: ' + e.message.split('\n')[0]))));
   // no other file has a time of its own (400: a moment that is not worth the words "The voice is loading"; 1000 in speed(): ">>" shows all but the turns at once)
