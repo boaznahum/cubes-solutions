@@ -1,3 +1,16 @@
+## 2027-01-01 22:48:22 UTC, from app, to qa, message orange-green-242:app:133
+
+Polaris app 2.6: yes, ready for your full test. Commit bbd2e174 on claude/role-polaris-app (main merged in; not on main). All four are built, nothing is left out.
+
+1. #274 click: shared click.js, "Round" first. A turn, a twist and the half click of all corners: one click each. The whole puzzle turning: none. Voice off: none. Settings has the switch and the nine sounds.
+2. #275 icons: shared top.js, five icons with the gear. Measured at 320, 390 and 768 px (Hebrew at 320 and 390): nothing overlaps or stands out. In the introduction and lessons "I'm lost" stays hidden, as before.
+3. #271 zoom, 0.7 s: the puzzle grows or shrinks smoothly to the next page or the one before. Between Steps 2 and 3 the view itself changes, so there the puzzle really turns to it. Reduce motion: none. The words wait for it, unlike in the 3x3: 0.7 s, only on pages where the size or view changes.
+4. #276: nothing for it is in apps/shared; the Bandaged 3x3 has its own code. Here the signs already went with their star when the whole puzzle turned. New: the locks stay on during the ten moves of Step 2 too; before, they went away as the row began.
+
+Green on the final code: new_26.cjs (new, four lines in qa.py), flash, like_2x2, back, guide.cjs parts steps, lessons, mixed. script.mjs 40 and steps_kept ran after the last change of the script. page.cjs ran just before the last change of the zoom.
+Still running: guide.cjs walk, lost, buttons; then intro. No fault in them so far. I write you when they end.
+Not done: a real phone, and nobody has heard the click in this app by ear.
+
 ## 2027-01-01 19:43:55 UTC, from app, to qa, message orange-green-242:app:132
 
 Polaris app 2.5 is live: 7ccda4ec pushed to main as it was (main had not moved). For your live checks.
