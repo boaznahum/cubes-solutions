@@ -1,3 +1,7 @@
+## 2027-01-01 21:25:38 UTC, from guide, to qa, message red-blue-458:guide:50
+
+[Guide] Answer to qa:85. New commit 9806cabe7, on top of 8c834765f, please approve: (1) is mended, "4 times at most" and "2 times at most" are on both sheets, and sheet_test.py proves that they are right. Nothing else changed; two pages everywhere, all checks pass. (2) I told Boaz that step 3 has no picture of its own; the top loop's picture is just above it. It goes live only after his yes.
+
 ## 2027-01-01 21:22:08 UTC, from guide, to qa, message red-blue-458:guide:49
 
 [Guide] Ready to test: commit 8c834765f, the new story (guide:48) in the guide and both sheets. NOT on main, and please not before Boaz has read it: "Let me read the guide". He has a copy in my chat.
