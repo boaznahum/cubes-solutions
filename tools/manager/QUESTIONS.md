@@ -43,12 +43,10 @@ Nothing.
 
 
 - **[Clear 3x3 QA]** (01 January, 03:31) Ready. Open https://claude.ai/code/session_01YRgLpbD7cvPoDFkRN3GK8B and type /clear.
-- **[Clear Polaris QA]** (01 January, 02:53) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
 - **[Clear 3x3 app]** (01 January, 03:44) Ready. Open https://claude.ai/code/session_01YRgLpcrL1yDjfq5XQB2v8m and type /clear.
 - **[Clear Bandaged 3x3 video]** (01 January, 02:40) Ready. Open https://claude.ai/code/session_01YRgLpbE3BE4o2u6yNRAFWT and type /clear.
 - **[Clear Cube manager]** (01 January, 04:33) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
 - **[Clear Cube infra]** (01 January, 03:38) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
-- **[Clear Polaris video]** (01 January, 02:13) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 - **[Clear Bandaged 3x3 QA]** (01 January, 03:47) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
 - **[Clear Bandaged 3x3 app]** (01 January, 02:17) Ready. Open https://claude.ai/code/session_01YRgLpYYP9zAResXm4pfiox and type /clear.
 ## Pending
@@ -94,6 +92,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+2z. *Notification.* **[Polaris video]** (1 January, 04:35) The team is closed with the five films unfinished (#155): your computer was still drawing (about 1,450 of 5,132 pictures at 02:58). The star clip with voice (#237) is too large for Drive: when the video is opened again, choose whether it comes through your computer or smaller.
 
 2y. *Notification.* **[3x3 app]** (1 January, 04:26) 1.41 is live: Back on every page (#231), a sideways phone (#263), Back at the top of the ready cubes (#256). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
