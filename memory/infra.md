@@ -1,4 +1,4 @@
-Saved 2027-01-01 01:33 UTC, commit 54165acc
+Saved 2027-01-01 01:35 UTC, commit 54165acc
 
 **State on 31 December 2026, 23:00 Israel time.** IN WORK: #225 and #219 for 2x2 1.30, Skewb 1.30, bandaged 2.35, committed on claude/role-infra 35454459, NOT on main. All tests have run: nothing new is red (second_tap, #75, menu.cjs: red on main too). Boaz, 1 January, through the manager: "3x3 QA approves them" (these three versions only). Asked the 3x3 QA (blue-yellow-188, infra:47, then the newer commit 8d6e07fd with #256, Back at the top of the ready cubes); push after its yes. #256: my three lines are "working"; 3x3, Polaris, bandaged 3x3 take it with their next version. Main with 3x3 1.39 and Polaris 2.0 is merged. Then: main merged, one commit without previews/, to_main.sh, live look, the lines and labels of #219 and #225 ("live, Boaz looks. To check: ..."), message to the QA and the manager.
 #269 is ON MAIN, 0add8bd3; Boaz looks. His general instructions go in GENERAL.md, "Boaz's own instructions". In CAPABILITIES.md the rows #219, #225, #256 are "yes" for 2x2, Skewb, bandaged on my branch only: right after the push of the apps.
@@ -22,3 +22,10 @@ No session waits for a /clear any more (Boaz, 31 December): save after each task
 - All tests: apps/shared/test/all.py --only WORD, never --help; split, a background command ends after 2 hours at most, reasons are printed only at the end; 30 minutes for each test. Many reds come from load: repeat alone, compare with a worktree of origin/main.
 - After a change of the bandaged app.css: python3 build/stamp.py there. The branch has only previews/ more than main; the logo is never the plain-colour B.
 - No GitHub Actions. Times for Boaz: Israel time.
+
+**Design of #257 and #260 (in work)**
+- `apps/shared/solid.js`: the axis and the ring as a body, painted in 2D on the canvas (a net of rods and cones as in polaris src/solid.js, points put there by the app's `at()`, sorted by depth, view direction from at() itself), so no app's render.js changes. An arrow of arrows.js with `axis` and `far` (as the 3x3's `ring(move)` in 1167a5964 gives: {pts, axis, far}) is drawn by it; each draw.js has one line: `a.axis ? solid(...) : arrow(...)`. `whole()` there: the ring for any axis, for the 2x2, Skewb, bandaged.
+- `apps/shared/arrow.js`: option `bold` (small pictures 1.5).
+- `apps/shared/moves.js`: button #movesBtn in #cubebox, bottom corner opposite Auto; it opens a whole page over the app (fixed): Back at the top, each move as a small picture with its letter, large "Back to your step" below. Ways back: both buttons, a tap on a picture, the phone's Back (pushState {moves}, popstate, then the app's keep()). bar.menu(true/false) holds the guiding. Words and looks inside, as auto.js.
+- App: src/moves.js with MOVES and small(canvas, cube, move). Letters used: 2x2 R L U D F B x y z; Skewb R L y side; bandaged: count from the ready cubes. Test: compare with the 3x3's test/moves.mjs.
+- When the shared files are pushed: tell the 3x3 app the commit (talk blue-yellow-188, app).
