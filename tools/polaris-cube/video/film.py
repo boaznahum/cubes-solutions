@@ -191,6 +191,8 @@ class Film:
             own = {("star", AXIS[NAME[words[1]]])}
         else:
             own = {corner_piece([w for w in words if w != "corner"])}
+            if self.step == "3" and {("corner", q[1]) for q in LEAVES - leaves_home(self.pose)} == own:
+                self.keep = ALL                              # the last corner: where its own three leaves lie is what matters now
         self.marks = tuple(("pink", q, True) for q in sorted(own, key=repr))
         self.rest(0.3)
 
@@ -309,8 +311,6 @@ class Film:
             if np.allclose(self.place_of(leaf), self.pose[leaf] @ P.MIDDLE[leaf], atol=1e-3):      # it is home: no more outline of a place
                 self.keep = frozenset(STARS | CORNERS | leaves_home(self.pose) | {leaf})
                 self.marks = self.marks[:1]
-        if self.step == "3" and not hold and leaves_home(self.pose) == LEAVES:      # the last ones came home: nothing is grey any more
-            self.keep = ALL
         self.rest(0.25)
         self.letter = ""
 
