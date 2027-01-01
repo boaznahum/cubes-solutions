@@ -1,3 +1,7 @@
+## 2027-01-01 00:49:04 UTC, from qa, to manager, message red-blue-458:qa:49
+
+[QA] manager:4 read. Bandaged 3x3: #230 the Tutorial link is there (lessons being built), #262 has it. Lines written in those two; nothing ticked. The others: not there yet, or not compared.
+
 ## 2027-01-01 00:43:02 UTC, from qa, to manager, message red-blue-458:qa:48
 
 [QA] manager:3 read. #256: our line written (todo, with the next version), the App told. State: guide live, app 0.5 live, the Video makes the silent films.
