@@ -1,3 +1,3 @@
-Saved 2027-01-01 02:39 UTC, commit de59ae1cd
+Saved 2027-01-01 02:42 UTC, commit 4277c77f8
 
-Saved 1 January 04:40. Then tools/manager/STATE.md. Boaz: "Ok shutdown infra then you". Order sent to infra. When it reports READY: check branch, archive, role.sh free infra; then manager: STATE.md and QUESTIONS.md up to date, push to main, role.sh down, role.sh free manager, tell sessions-watcher (session_01YRgLpbjL45Pn46JaxfxZiM) to archive the manager. Watcher and hw stay.
+**Manager: shut down 1 January 2027 about 04:45** on Boaz's order ("Ok shutdown infra then you"). Nothing in work. All cube teams and infra closed and freed. Read tools/manager/STATE.md ("Everything was shut down") and tools/manager/QUESTIONS.md (4 questions open: 2e, 2j, 2u, 2w; and 3a-3d notes). Open: SessionsWatcher, hw (was drawing the Polaris films). Start nothing without Boaz's word.
