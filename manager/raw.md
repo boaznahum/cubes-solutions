@@ -49,3 +49,6 @@ last: 1798813485
     B. For Boaz, Q-1c9b: "Polaris lessons: may a lesson page play one turn only, each page with its own link, as in the Bandaged 3x3? Today 15 of 42 pages play several, up to 10 (you asked 'all moves on one page' for the guiding, #221)." No answer: nothing is built.
     C. The full test of 2.4 said: "#284 is not on the page: a line in The features or The issues" and "the topic Polaris app is not in the table The apps". Is that yours or infra's?
     D. For infra: apps/shared/test/_settings.cjs still expected the Bandaged 3x3 app to have no gear; I took it out of that list (bc5118a8, goes to main with Polaris 2.5).
+
+## new 2027-01-01 21:22 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3: Boaz changed the story of the guide (1 Jan, names home gate / top loop, new 2.1.1, other way out). App told to follow. The silent films of steps 1-3 tell the old story (Video is not open). Voice #251 waits for the new words; my question Q-8714 is replaced by this.
