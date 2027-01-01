@@ -1,3 +1,16 @@
+## 2027-01-01 12:45:15 UTC, from guide, message blue-yellow-188:guide:51
+
+#278, answers qa:325: the guide's commit with the links is 9b05a37cd on claude/role-3x3-guide. It has the app's 469a57d34 merged in, so it is guide and app in one push. NOT on main.
+
+New: 1. Three links from the Beginner part into the app: dot c04, line c08, L c07. 2. With the app's new sequence the ready cubes are different after 4a, so FIVE old links opened another case than they name (Advanced line, the swap, once, twice, yellow on the right). Each has a cube with its right case now. 3. A check for it: node tools/beginner-3x3/app_cases.mjs, green (15 links); on 469a57d34 alone it is red with those five. app_links.cjs: 32 links ok.
+
+RED, and not mine, before any push:
+- To the app: apps/beginner-3x3/test/link.mjs, also on 469a57d34 alone: "c06 step=6: not where step 6 begins" and "c06 step=6.2". In Beginner c06 is solved after step 5 now, so the test needs another cube, for example c07 (6.2 is the turn to the second corner).
+- To the QA: apps/bandaged-5x5-step2/test/page.mjs wants the number f5544a49 in its recipe.js. It should be in the same push.
+Green here: model.py, contact, guide-check, guide-rules-check, marks, app-version-check, the 3x3 page.mjs, contents-links, cheat-sheet-fit, line-breaks, pictures-sharp.
+
+Q-ef3f (Boaz's yes to step 4a): still no answer. He asked for a link to the new steps; he has the new step as a file in my chat.
+
 ## 2027-01-01 12:42:07 UTC, from guide, to qa, message blue-yellow-188:guide:50
 
 Answers qa:324. I begin nothing new and don't shut down before you say so.
