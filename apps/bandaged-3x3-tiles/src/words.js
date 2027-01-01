@@ -19,7 +19,7 @@ const UI = {
   'Tap a cube to go on with it. The last five stay here, and all those with a name.': 'לחצו על קובייה כדי להמשיך איתה. חמש האחרונות נשמרות כאן, וגם כל אלה שיש להן שם.',
   'This browser forgets your cubes when you close the page. Allow site data (cookies) for this site to keep them.': 'הדפדפן הזה שוכח את הקוביות שלכם כשסוגרים את הדף. כדי לשמור אותן, אפשרו לאתר לשמור נתונים (עוגיות).',
   'No cubes yet. A cube that you start is kept here, and you can give it a name.': 'אין עדיין קוביות. קובייה שמתחילים לפתור נשמרת כאן, ואפשר לתת לה שם.',
-  'Introduction': 'הקדמה', 'The puzzle and how it turns': 'הקובייה ואיך היא מסתובבת', 'Step 1': 'שלב 1', 'Step 2': 'שלב 2', 'Step 3': 'שלב 3', 'The shape': 'הצורה', 'The loop': 'הלולאה', 'The top circle': 'הסבב העליון',
+  'Introduction': 'הקדמה', 'The puzzle and how it turns': 'הקובייה ואיך היא מסתובבת', 'Step 1': 'שלב 1', 'Step 2': 'שלב 2', 'Step 3': 'שלב 3', 'The shape': 'הצורה', 'The bottom layer': 'השכבה התחתונה', 'The top layer': 'השכבה העליונה',
   'A face doesn\'t turn': 'פאה שלא מסתובבת', 'Blue can\'t be freed': 'אי אפשר לשחרר את הכחולה', 'Orange and green don\'t turn': 'הכתומה והירוקה לא מסתובבות', 'The last moves': 'המהלכים האחרונים',
   'The first corner': 'הפינה הראשונה', 'It isn\'t in the loop': 'היא לא בתוך הלולאה', 'The second corner': 'הפינה השנייה', 'The third corner': 'הפינה השלישית', 'The fourth corner': 'הפינה הרביעית', 'Once': 'פעם אחת', 'Twice': 'פעמיים', 'Every corner straight home': 'כל פינה ישר הביתה',
   'Next page': 'לדף הבא', 'Back to the start of the page. Twice: the previous page': 'לתחילת הדף. פעמיים: לדף הקודם',

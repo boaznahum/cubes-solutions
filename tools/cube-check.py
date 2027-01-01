@@ -1,5 +1,5 @@
 """What does this cube lack, compared with the list of what a cube must have (how-to-create-a-cube/CAPABILITIES.md) and with every issue for all apps?
-Boaz says "sync the 3x3": how-to-create-a-cube/CHECK-A-CUBE.md; this is its first step. It only reads.
+Boaz says "check the 3x3": how-to-create-a-cube/CHECK-A-CUBE.md; this is its first step. It only reads.
 
     python3 tools/cube-check.py 3x3 [--quick]      --quick: without model.py, which takes minutes for some puzzles
 
@@ -55,6 +55,20 @@ head, *rows = table("The features", listed)
 column = head.index(topic)
 told = [r for r in rows if len(r) == len(head) and any(r[1:]) and not re.match(r"yes|no: ", r[column])]
 say("The app: not there yet", [f"{r[column]}: {plain(r[0])[:150]}" for r in told])
+# A "yes" is not believed where its row names a test for every app, `apps/shared/test/NAME APP`: the test is run (Boaz, 2027-01-01). --quick: not run, only named.
+proof, unproven = [], []
+for r in rows:
+    if len(r) == len(head) and r[column] == "yes":
+        for name in re.findall(r"`apps/shared/test/(\S+) APP`", r[0]):
+            if "--quick" in sys.argv:
+                unproven.append(f"not run: {name}, for: {plain(r[0])[:90]}")
+                continue
+            t = subprocess.run(["node", f"apps/shared/test/{name}", os.path.basename(folder)], cwd=ROOT, capture_output=True, text=True, env={**os.environ, "NODE_PATH": subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()})
+            if t.returncode:
+                proof.append(f"yes, but {name} says: {' / '.join(l for l in (t.stdout + t.stderr).strip().splitlines() if 'WRONG' in l or 'Error' in l)[:400] or 'exit ' + str(t.returncode)}. For: {plain(r[0])[:90]}")
+say('The app: "yes" in the list, and its test says no', proof)
+if unproven:
+    say('The app: "yes" with a test that --quick did not run', unproven, False)
 told = {int(n) for r in told for n in re.findall(r"#(\d+)", r[0])}      # their issues are not said twice
 
 every, own, other, no_row = [], [], [], []
