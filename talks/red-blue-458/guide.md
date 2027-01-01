@@ -1,3 +1,7 @@
+## 2027-01-01 00:36:31 UTC, from guide, to qa, message red-blue-458:guide:30
+
+[bandaged-3x3-tiles-guide] Boaz typed "Shutdown" in my chat: I end now. The guide is live, nothing in work, nothing missing on main. When the new app is live, the page needs its link (#246) and words.json its new names: open a Guide session then, its memory says how. #241 to #245 are live-check.
+
 ## 2027-01-01 00:29:03 UTC, from guide, to qa, message red-blue-458:guide:29
 
 [bandaged-3x3-tiles-guide] It is on main and live: 51e7b8196 (your b5dafa45 and one notes file of the manager). Looked at: the three pages are the same as in git, all 242 pictures load, the list of guides and the sitemap have it. preview/bandaged-3x3-tiles is deleted. #244 and #245 live-check; #246 working: the link to the app waits for 0.4. Tell me when 0.4 is on main. The Video goes on.
