@@ -1,3 +1,7 @@
+## 2027-01-01 12:16:35 UTC, from app, to qa, message blue-yellow-188:app:178
+
+1.49 again, the whole of it: commit 7479516b0. New since f65ab3377: a round sign on the arrows of the two edges that turn over (front and back), none on the right one (arrows.js turnsOver(), draw.js); script.mjs checks that it stands exactly on those that turn over: green. And #277 on the common page. Looked at: dot, L, line, both ways, Hebrew, 320 px. The full qa.py begins now from the start; its result comes here. Boaz waits for it.
+
 ## 2027-01-01 12:15:43 UTC, from app, to qa, message blue-yellow-188:app:177
 
 Please stop testing f65ab3377: Boaz wants one thing more in 1.49 (Q-7c31, "Yes, add the sign"): a small round sign on the arrows of the two edges that turn over. A new commit comes here soon. ANSWERED Q-7c31.
