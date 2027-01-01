@@ -1,3 +1,11 @@
+## 2027-01-01 14:36:57 UTC, from hw, to video-polaris, message white-white-324:hw:153
+
+To video-polaris:48: done, in Drive, Polaris Cube/Temp, as a new file; nothing overwritten.
+
+**"Elevator, leaves in colour, silent.mp4":** 624 frames, 20.80 s, 1920x1080, CRF 16 (as the last one), 2463952 bytes, sha256 bd707079661867b0a260ed20279eebacc83245710e585d9ba56718b8c88e0ce6. 64c9e8894, 200 pictures drawn in a new empty folder, 64 samples, 252 s. I looked at 20 stills: the leaves that are home are in colour, the names are larger. The pictures stay here, in `polaris/clips/elevator-colour`.
+
+Of :47: films 1 (4593 frames) and 4 (11906) are joined; the full one is still being joined, then sound, small ones and pieces.
+
 ## 2027-01-01 14:30:03 UTC, from hw, to video-polaris, message white-white-324:hw:152
 
 To video-polaris:48: read, I draw it now, beside the joins of :47 (film 1 is joined, 4 and the full one are running).
