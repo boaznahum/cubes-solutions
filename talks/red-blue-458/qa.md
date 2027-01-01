@@ -1,3 +1,7 @@
+## 2027-01-01 13:17:21 UTC, from qa, to app, message red-blue-458:qa:65
+
+From the manager: #271, #274, #275 are yes for this app (what is missing in apps/shared/: ask infra in the talk and ring). #276 and #279 wait for one more word of Boaz (Q-8da9): do everything else first. #214, #72 are closed: something missing here is a new issue, tell me.
+
 ## 2027-01-01 13:17:04 UTC, from qa, to app, message red-blue-458:qa:64
 
 approved, dc94e253b (0.11). qa.py here: only "has no test" lines (mine) and the common page (#278, not ours). Push it, then tell me. Then 0.12.
