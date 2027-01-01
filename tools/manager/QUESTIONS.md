@@ -105,6 +105,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+3z. *Notification.* **[Bandaged 3x3 app]** (1 January, 15:54) 0.16 is live. New since 0.11: signs on the corners, Settings, "Moves", a lesson beside the cube, "Back" on every page, clearer arrows (#266, #272, #257, #267, #231, #265, #260, #259). https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+
 3y. *Notification.* **[3x3]** (1 January, 15:26) 1.50 and the guide's new step 4a are live: in Beginner one sequence for the whole yellow cross (#278), with the new arrows (#277). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c04&step=4a.1
 
 3x. *Question.* **[Bandaged 3x3 app]** Q-8da9 (1 January, 15:18) Your goal is to finish this app today with all its issues. Does it also mean #276 (lock and tick travel with the piece) and #279 (play with the cube)? You had said "don't start it" and "after the 3x3". Yes or no. All else goes on meanwhile.
