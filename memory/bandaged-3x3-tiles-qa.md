@@ -1,4 +1,4 @@
-Saved 2027-01-01 21:24 UTC, commit 7ccda4ec2
+Saved 2027-01-01 21:26 UTC, commit 7ccda4ec2
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 13:30 UTC
 Boaz (my chat): "Ok make goal to finish app today with all issues in bandaged the cube creator update the list" -> table at the top of tools/bandaged-3x3-tiles/PLAN.md. "Ask guide to give first priority to be cheat page" -> done, Guide has it.
@@ -24,3 +24,4 @@ Guide 847f5c597 (black-and-white sheet rewritten after Boaz: follow the story, n
 cd9bb3db8 (print fix of the black-and-white sheet: Boaz "The print doesnt work") approved 16:55.
 Boaz approved the b/w sheet (to the Guide). b5484fb46 colour sheet approved by me 17:12.
 21:30 Boaz NEW STORY (guide:48): App told to follow, voice waits, Q-8714 dropped, manager told (films old). Guide 8c834765f tested+approved, push only after Boaz read it.
+9806cabe7 (sheets got the max-loops counts) approved; live only after Boaz yes.
