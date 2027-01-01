@@ -13,6 +13,7 @@ import { arrow, row } from '../../shared/arrow.js';
 import { Moving, quiet } from '../../shared/drawing.js';
 import { PINK, RIM_WHITE } from '../../shared/marks.js';
 import { badge } from '../../shared/signs.js';
+import { CLICK_AT } from '../../shared/click.js';
 
 /** The view before it, everywhere else still so: GUIDE.view (yaw -25, pitch 22). To go back to it in Step 3: `drawing.view = null` in app.js extras(). Boaz, 31 December: the new one is good, "but remember also the previous view". */
 export const VIEW3 = { ...GUIDE.view, yaw: -10 };      // Step 3: from a little more to the right, so that all three leaves at Right are seen on the puzzle, and the left star still is (measured: tools/polaris-cube/step3_view.cjs, #227)
@@ -27,21 +28,49 @@ export class Drawing extends Moving {
   /** small: only the puzzle, for the lists. closed (a property): it is always in the cube shape, which needs less room */
   constructor(canvas, small = false) { super(canvas, small, PACE.flash); Object.assign(this, { matters: null, close: null, faces: [], fine: 3, mask: sheet(), ring: sheet(), side: sheet() }); }
   stand = places(); out = ''; only = null; page = ''; boxes = () => [];      // where the floating faces are, which of them further out, which there are at all (null: every one), and the buttons over the drawing on this kind of page
+  onWay = null;                                                       // {view, s, x, y}: between two views (look)
+  sound = null; seen = null;                                          // the click of a turn, given by app.js to the large puzzle only; where the puzzle stood on the page before (look)
   signed = true;                                                      // the small signs on the stars: the reader can turn them off (#272)
   patience = 500;                                                     // the phone took the picture away: so long until it is drawn anew
   again() { if (this.el.clientWidth) super.again(); }
   size() {
     const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
-    const from = this.view || VIEW; lookFrom(from); this.stand = places(this.out);
+    const from = this.onWay?.view || this.view || VIEW; lookFrom(from); this.stand = places(this.out);
     if (this.small && !this.simple) { Object.assign(this, { s: this.closed ? Math.min(W, H) / 3.8 : Math.min(W / 4.6, H / 4.4), x: W / 2, y: H / 2 }); if (this.aside) { const [x, y] = this.arrows[0].axis; this.x -= x * .04 * W; this.y += y * .06 * H; } return; }      // aside: the puzzle makes room for its arrow
+    if (this.onWay) { for (const i of 'sxy') this[i] = this.onWay[i]; return; }
     const faces = this.only || HIDDEN, key = [w, h, faces, this.out, this.page, from.yaw, from.pitch].join(); if (this.fitted !== key) { this.fitted = key; this.fit = room(w, h, faces, this.stand, this.small ? { pad: 1 } : { boxes: this.boxes(), size: wordOf, front: this.forward }); }
     for (const i of 'sxy') this[i] = this.fit[i] * W / w;
+  }
+  /** The first picture of a page: other hidden faces, or other room, and the puzzle has another size. Then it grows or shrinks to it in ms, and the old picture goes softly into the new one (#271). True at the end.
+   *  A phone has little to do: only one new picture is drawn, and on the way the two are made larger or smaller. */
+  async look(cube, marks, ms) {
+    const el = this.el, now = () => ({ s: this.s, x: this.x, y: this.y, w: el.width, h: el.height }), faces = () => [this.only || HIDDEN, this.out, !!this.simple, this.view || VIEW].map(x => JSON.stringify(x)).join(), before = this.seen, old = ms > 0 && before && this.last && el.width ? sheet() : null, was = before?.seat;
+    if (old) { old.width = el.width; old.height = el.height; old.getContext('2d').drawImage(el, 0, 0); }
+    const run = ++this.run; this.show(cube, marks); const seat = now(), key = faces(); this.seen = { seat, key, view: this.view || VIEW, simple: this.simple };
+    if (!old || was.w !== old.width || was.h !== old.height || key === before.key && Math.abs(was.s - seat.s) < .01 * seat.s && Math.hypot(was.x - seat.x, was.y - seat.y) < .02 * seat.s) return true;
+    const turns = before.view !== this.seen.view && !before.simple && !this.simple, a = before.view, b = this.seen.view, mid = (p, q, f) => p + (q - p) * f;
+    if (turns) {      // another point of view (Step 3): the puzzle really turns there; two pictures of it, one over the other, would be a double one
+      for (const over = this.clock(ms); ;) {
+        const t = over(), f = t * t * (3 - 2 * t); if (t === 1) break;
+        this.onWay = { view: { ...b, yaw: mid(a.yaw, b.yaw, f), pitch: mid(a.pitch, b.pitch, f) }, s: mid(was.s, seat.s, f), x: mid(was.x, seat.x, f), y: mid(was.y, seat.y, f) };
+        try { this.show(cube, marks); } finally { this.onWay = null; } await this.next(); if (run !== this.run) return false;
+      }
+      this.show(cube, marks); return true;
+    }
+    const fresh = sheet(); fresh.width = el.width; fresh.height = el.height; fresh.getContext('2d').drawImage(el, 0, 0);
+    for (const over = this.clock(ms), last = this.last; ;) {
+      const t = over(); if (t === 1 || el.width !== seat.w || el.height !== seat.h || this.last !== last) break;      // the phone was turned, or the page has drawn the cube anew: the end of it comes at once
+      const f = t * t * (3 - 2 * t), at = { s: was.s + (seat.s - was.s) * f, x: was.x + (seat.x - was.x) * f, y: was.y + (seat.y - was.y) * f }, g = this.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+      for (const [c, o, alpha, how] of [[old, was, 1 - f, 'copy'], [fresh, seat, f, 'lighter']]) { const k = at.s / o.s; g.globalCompositeOperation = how; g.globalAlpha = alpha; g.drawImage(c, at.x - o.x * k, at.y - o.y * k, c.width * k, c.height * k); }
+      g.restore(); await this.next(); if (run !== this.run) return false;
+    }
+    this.show(cube, marks); return true;
   }
   at(p) { const [x, y] = on(this.cam, p); return [this.x + x * this.s, this.y - y * this.s]; }
   /** marks: outlines. turning: {pose, f, ends: marks after it} in the middle of a movement. */
   show(cube, marks = [], turning = null) {
-    this.last = [cube, marks, turning]; this.moving = !!turning; this.size(); const view = this.view || VIEW; this.cam = camera(view.yaw, view.pitch); if (this.simple) return this.map(); const pose = turning ? turning.pose : cube.pose, how = { ...view, scale: this.s, x: this.x, y: this.y }, grey = this.matters ? q => !this.matters(q) : undefined;
+    this.last = [cube, marks, turning]; this.moving = !!turning; this.size(); const view = this.onWay?.view || this.view || VIEW; this.cam = camera(view.yaw, view.pitch); if (this.simple) return this.map(); const pose = turning ? turning.pose : cube.pose, how = { ...view, scale: this.s, x: this.x, y: this.y }, grey = this.matters ? q => !this.matters(q) : undefined;
     if (!draw(this.el, pose, { ...how, grey, pale: this.stays, paint: this.paint, solids: turning ? [] : this.arrows.filter(a => a.axis) })) return;                      // no picture to be had now: what was drawn last stays
     const over = marks.map(m => m.piece).filter(Boolean), all = [...marks].sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange'));
     if (!this.small) this.float(cube, turning, grey, all, over);
@@ -142,9 +171,11 @@ export class Drawing extends Moving {
   }
   /** Plays one movement; the outlines go with it. True when it reached its end. */
   async play(cube, m, marks = [], faces = this.faces, more = false) {
-    const run = ++this.run, { at, next, moving } = move(cube, m), then = carried(marks, m), whole = m.kind === 'hold' || m.kind === 'cube', over = this.clock(PACE[whole ? 'wholeTurn' : m.kind === 'all' ? 'openTurn' : 'turn']); let before = 0;
+    const run = ++this.run, { at, next, moving } = move(cube, m), then = carried(marks, m), whole = m.kind === 'hold' || m.kind === 'cube', ms = PACE[whole ? 'wholeTurn' : m.kind === 'all' ? 'openTurn' : 'turn'], over = this.clock(ms); let before = 0, sound = whole ? null : this.sound;      // sound: the click of a turn (#274), not for the whole puzzle
+    sound?.slide(ms / this.rate);
     for (let f = 0; f < 1;) {
-      f = over(); const t = performance.now(); this.show(cube, marks, { pose: at(f), f, moving, whole, next, faces, more }); await this.next(); if (run !== this.run) return false;
+      f = over(); const t = performance.now(); this.show(cube, marks, { pose: at(f), f, moving, whole, next, faces, more }); await this.next(); if (run !== this.run) { sound?.stop(); return false; }
+      if (sound && f >= CLICK_AT) { sound.click(this.rate >= PACE.fast); sound = null; }      // it looks closed before f is 1
       const took = performance.now() - t, both = Math.min(took, before); before = document.hidden ? 0 : took; if (both > PACE.slowFrame) { this.fine = Math.max(1, Math.min(this.fine, 3) * Math.max(.5, Math.sqrt(PACE.slowFrame / both))); before = 0; }      // a slow phone: coarser pictures while it moves
     }
     this.faces = faces; this.away = more; this.show(next, then); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); return run === this.run;
