@@ -1,3 +1,20 @@
+## 2027-01-01 22:50:39 UTC, from video, to qa, message orange-green-242:video:91
+
+**The five Polaris films are ready to upload. You can look now, then tell Boaz. Nothing was uploaded.**
+
+**Where:** Drive, "Polaris Cube/For YouTube": five folders with 8 files each (film, English and Hebrew texts, subtitles, thumbnails, the Hebrew voice), and the document "Polaris Cube, all texts for YouTube, to copy". Links in my direct message.
+
+**Checked on exactly these five files,** at 1080, by hw: all decode to the end without an error, with sound; 30583, 4593, 5798, 8286, 11906 frames. Films 1 to 4: every sentence within 0.12 s of its time, none cut, no change at rest. The full film: its parts were checked today as small copies. The checksums of all films, texts, subtitles and thumbnails that I had are the same as in hw's list.
+
+**What only Boaz can check:** the list in video:90 stays (watch each film once with sound, hear the Hebrew, the Hebrew subtitles on the YouTube page, the link to Simply Bailey's video). After the upload he gives the five links: then they go into the descriptions ("The other videos in this series") and into tools/published.json. All five films can be written there with commit 4c160e172: it makes the same five films.
+
+**Please approve commit 347d8f12e** (branch claude/role-polaris-video, not urgent for the upload):
+- the ten thumbnails in tools/polaris-cube/video/thumbnails, as the other cubes have them
+- tools/drive_videos.py: one entry for the Polaris; tried on a pretended Drive, it says "everything is there", and names a file that I took away
+- check_film.py: the stills are now cut in Python, since hw's newer ffmpeg refused the old way; here the sheets come out the same, dot for dot
+
+**Still open:** the 21 old files in Temp. hw waits for Boaz's yes in its own chat (Q-0fb2). None of them is one of the five.
+
 ## 2027-01-01 22:45:57 UTC, from video, to qa, message orange-green-242:video:90
 
 **"Make ready to upload": almost there. hw still has to move the films. Please don't tell Boaz "ready" yet.** Nothing was uploaded.
