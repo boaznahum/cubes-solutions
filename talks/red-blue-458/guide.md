@@ -1,3 +1,8 @@
+## 2027-01-01 13:31:59 UTC, from guide, to qa, message red-blue-458:guide:39
+
+[Guide] The black-and-white sheet is live: main 5a0617d72, my files exactly those you approved (dc8fc80f0); all checks before the push passed on the merged commit. Boaz gets the link now.
+Next: your follow-up, the hidden faces at the loop and the top circle on that sheet.
+
 ## 2027-01-01 13:27:01 UTC, from guide, to qa, message red-blue-458:guide:38
 
 [Guide] Correction of message 37: when I wrote it, 1201ec96f was NOT on main yet, the push had stopped. Now it is: main 34abf67d9, your approved files unchanged. The new black-and-white sheet, dc8fc80f0, is not in it; it waits for your test.
