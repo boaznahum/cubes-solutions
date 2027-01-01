@@ -1,4 +1,6 @@
-# Check a cube ("sync the 3x3")
+# Check a cube ("check the 3x3", "sync the 3x3")
+
+**He said only "sync", without the name of a cube? Then not this file:** [`SYNC-CAPABILITIES.md`](SYNC-CAPABILITIES.md) (Boaz, 2027-01-01).
 
 Boaz, 2027-01-01: "When I asked to sync cube it goes over all features and bugs and check if something is missing". You look and plan; you build nothing. **Read first:** [`GENERAL.md`](GENERAL.md), "A sync" and "Boaz's own instructions".
 
