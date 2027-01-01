@@ -26,7 +26,7 @@ export const carried = (marks, move) => marks.map(m => {
 
 export class Drawing extends Moving {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
-  constructor(canvas, small = false) { super(canvas, small, PACE.flash); this.matters = null; }
+  constructor(canvas, small = false) { super(canvas, small, PACE.flash); this.matters = null; this.stays = null; }
   again() { if (this.kept) this.kept.key = null; super.again(); }      // the phone may have emptied what is kept too
   size() {
     const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
@@ -48,7 +48,7 @@ export class Drawing extends Moving {
     return null;
   }
 
-  /** this.matters(piece, colour, square) = false: that square is drawn grey. A piece keeps its colour or its grey when it moves. */
+  /** this.stays(square): grey too, also a centre (the list of moves). this.matters(piece, colour, square) = false: that square is drawn grey. A piece keeps its colour or its grey when it moves. */
   show(cube, marks = [], turning) {
     this.last = [cube, marks, turning];
     const S = scene(); if (!S) return;                                // no picture to be had now: what was drawn last stays
@@ -56,7 +56,7 @@ export class Drawing extends Moving {
     const { width: w, height: h } = this.el, g = this.g;
     const grey = {};
     if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); }
-    const shown = id => (grey[id] ? 'grey' : cube.colours[id]);
+    const shown = id => (grey[id] || this.stays?.(id) ? 'grey' : cube.colours[id]);
     const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
     const layer = draw => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); };
     g.clearRect(0, 0, w, h);
@@ -67,8 +67,8 @@ export class Drawing extends Moving {
       if (!turning && M.length) layer(() => outlines(S, M));
     }
     layer(() => solid(S, shown, M, turning));
+    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s * (a.bold || 1), a);
     if (this.small) return;
-    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     this.names([['left', [-1.5 - OUT, 1.86, -.36]], ['back', [-.36, 1.86, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]].map(([t, p]) => [T(t), p]), .37 * this.s);
   }
 

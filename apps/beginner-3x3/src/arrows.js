@@ -31,6 +31,11 @@ function layer(move, from) {
   const trim = !c ? 0 : from.length === 3 ? .23 : .1, first = way < 0 ? Math.min(start - trim, Math.PI * .76) : Math.max(start + trim, -Math.PI * .26), last = end - way * trim;      // (behind the edge of the cube nothing is seen)
   return row(f => { const t = first + (last - first) * f; return put(t, (1.5 + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8)); });
 }
+/** The whole cube turns (#260): the axis out of the side that is seen, and a ring round it, open at the front, where its head is. axis: to the middle of that side; far: where the axis ends, in parts of it. */
+export function ring(move) {
+  const { a, b, axis: i, sign } = PLANE[{ x: 'R', y: 'U', z: 'F' }[move[0]]], axis = [0, 0, 0], way = Math.sign(sign * quarters(move)); axis[i] = 1.5;
+  return [{ pts: row(f => { const t = Math.PI / 4 + way * (-245 + 285 * f) * Math.PI / 180, p = []; p[a] = Math.cos(t); p[b] = Math.sin(t); p[i] = 1.95; return p; }, 60), axis, far: 1.85 }];
+}
 /** From p to q, pulled to c on the way. */
 const curve = (p, c, q) => row(t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t));
 /** What an algorithm does -> what is drawn: ['swap', a, b]: they change places; ['round', a, b, c]: each to the next, on the top; ['in', side]: the top front edge goes down to the right (1) or the left (-1);
