@@ -7,6 +7,7 @@ Under construction (#247 to #249). The common page for all apps: [`how-to-create
 - **Beginner or Advanced** at any moment: the pages up to here stay, the rest comes from the other way (`pagesOf` in `src/parts.js`). A cube kept by a version before 0.4 begins at its first page (`METHOD`).
 - **A page plays by itself** (0.5): a sentence, its outline flashes, the arrow of the first turn, the turns. The buttons, Auto and the speeds are those of all apps (`../shared/bar.js`, `auto.js`). The app has no sound yet (#251): `voice.on` is false, and a sentence waits as long as it takes to read it.
 - **The Tutorial** (0.6): five lessons in `src/lesson.js`, played on the page of the guiding, and buttons to ready cubes. A link to one page: `#learn=moves&step=Up` (U'), `#learn=loop&step=loop1`. Each sentence has its own outlines and its own pieces in colour.
+- **The light blue outline** (#280) is a place: `src/slot.js` says with which turns it goes; `test/places.mjs`: after the last turn the piece stands in it. To look at it: `tools/bandaged-3x3-tiles/outline_shots.cjs`.
 - **A link from the guide** (#219): `#ready=ygr-ubl&step=2.1` opens this ready cube where step 2.1 begins; `src/link.js`, the ids are in `cubes.json`.
 - **Reading photos:** not square by square. `src/real.js` knows all 1,108,800 cubes and finds the one nearest to the six photos. No two look alike (`test/all_cubes.mjs`), so there is no page "Which one is your cube?".
 - **Ready cubes:** `cubes.json`, one for each case of the method. `node build/bank.mjs` makes it again.

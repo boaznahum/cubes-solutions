@@ -111,7 +111,7 @@ function lies(ids, out) {
   return { spin: [...x, ...cross(z, x), ...z], place: middle(a, b).map((v, i) => (n[i] ? n[i] * far : v)) };
 }
 const outlined = (S, m, ids, how) => { for (const [mesh, colour] of [['line', m.colour === 'orange' ? 'edge' : 'line'], ['frame', m.colour]]) S.put(mesh + (ids.length - 1), LIN[colour], { ...how, alpha: m.alpha ?? 1, plain: true }); };
-/** The cube itself. tiles: [{ids: its one or two squares, colour: 'W' ... or 'grey'}]; marks: [{tiles, colour, alpha}]; t: {axis, layers, angle} while a layer turns. */
+/** The cube itself. tiles: [{ids: its one or two squares, colour: 'W' ... or 'grey'}]; marks: [{tiles, colour, alpha, still: it doesn't go with the turn}]; t: {axis, layers, angle} while a layer turns. */
 export function solid(S, tiles, marks, t) {
   const spun = t && rotation(t.axis, t.angle), turnOf = p => (t && t.layers.includes(p[t.axis]) ? spun : ONE);
   S.rimmed(() => {
@@ -120,7 +120,7 @@ export function solid(S, tiles, marks, t) {
     for (const { ids: [a, b] } of tiles) if (b) S.put('joint', LIN.body, { place: middle(PLACE[a], PLACE[b]), turn: turnOf(PLACE[a]) });
     S.put('core', LIN.body);
   });
-  for (const m of marks) for (const ids of m.tiles) outlined(S, m, ids, { ...lies(ids), turn: turnOf(PLACE[ids[0]]) });
+  for (const m of marks) for (const ids of m.tiles) outlined(S, m, ids, { ...lies(ids), turn: m.still ? ONE : turnOf(PLACE[ids[0]]) });
 }
 /** The three hidden faces: they float beside the cube, seen from inside, as if through the cube. */
 export function floating(S, tiles) {
