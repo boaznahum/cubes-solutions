@@ -3,6 +3,7 @@
 import { AXIS, spec, spun } from './cube.js';
 import { FLOAT, onPicture } from './render.js';
 import { row } from '../../shared/arrow.js';
+import { whole } from '../../shared/solid.js';
 const LIFT = 1.1;
 /** Out from the middle to just above the surface, round over the edges. */
 const over = p => { const l = p.reduce((s, v) => s + Math.abs(v) ** 9, 0) ** (1 / 9); return p.map(v => v * LIFT / l); };
@@ -24,6 +25,8 @@ function centre(a, b) {
   const from = FLOAT.B.map((v, i) => v - [.35, -.1][i]), to = onPicture(q).map((v, i) => v + [.12, .08][i]), mid = [1.15, 1.95];
   return row(f => [0, 1].map(i => from[i] * (1 - f) ** 2 + 2 * mid[i] * f * (1 - f) + to[i] * f * f));
 }
-const KIND = { turn: m => [{ pts: turn(m) }], hands: m => [{ pts: hands(m) }], centre: (a, b) => [{ pts: centre(a, b) }] };
+/** The whole Skewb turns (#260): the axis out of the side that is seen, and a ring round it. */
+export const ring = move => { const { axis, by } = spec(move); return whole(axis, Math.sign(by), { eye: CAM.to }); };
+const KIND = { turn: m => [{ pts: turn(m) }], hands: ring, centre: (a, b) => [{ pts: centre(a, b) }] };
 /** ['turn', move]; ['hands', move]: the whole Skewb; ['centre', from, to] */
 export const drawn = list => list.flatMap(([kind, ...a]) => KIND[kind](...a));

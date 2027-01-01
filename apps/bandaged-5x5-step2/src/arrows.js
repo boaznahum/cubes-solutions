@@ -7,6 +7,7 @@
 // ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', side, top]: this side comes up; ['drop', side, top]: the top goes down to this side. a, b, side, top: squares.
 import { PLACE, SPIN, spec } from './cube.js';
 import { row as points } from '../../shared/arrow.js';
+import { whole } from '../../shared/solid.js';
 
 const LIFT = .12, row = f => points(f, 40), FLOOR = -4.6;      // FLOOR: so far down the bottom face floats (draw.js)
 const out = id => PLACE[id].map((v, i) => v + SPIN[id][i] * (.5 + LIFT) + (id[0] === 'D' && i === 1 ? FLOOR : 0));
@@ -54,3 +55,7 @@ const KIND = { turn: (move, at) => (spec(move)[0] === 1 ? around(move, at) : whe
   roll: (side, top) => roll(side, top), drop: (side, top) => roll(side, top).reverse() };
 /** Each: its points; both: a head at each end; dash: in pieces. */
 export const drawn = list => list.flatMap(([kind, ...a]) => (kind === 'round' ? a.map((p, i) => bow(p, a[(i + 1) % a.length])) : [KIND[kind](...a)]));
+/** The whole cube turns (#260): the axis out of the side that is seen, and a ring round it. */
+export const ring = move => { const [ax] = spec(move); return whole([0, 1, 2].map(i => (i === ax ? 2.5 : 0)), Math.sign(sweep(move))); };
+/** The same list for the Drawing: { pts, both, dash }, and for the whole cube its ring. */
+export const arrows = list => list.flatMap(a => (a[0] === 'turn' && 'xyz'.includes(a[1][0]) ? ring(a[1]) : drawn([a]).map(pts => ({ pts, both: pts.both, dash: pts.dash }))));

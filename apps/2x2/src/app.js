@@ -15,6 +15,8 @@ import { PACE, timeFor } from './pace.js';
 import { Speed } from '../../shared/auto.js';
 import { wayBack } from '../../shared/back.js';
 import { Bar } from '../../shared/bar.js';
+import { list } from '../../shared/moves.js';
+import { MOVES, small } from './moves.js';
 import { about, packed, ready } from './bank.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
@@ -373,6 +375,7 @@ let leaving = false;
 // Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
 // There the page begins as always. Next and >> are two buttons, each always in its own place (Boaz, issue 83).
 const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
+list({ moves: MOVES, small, bar, cube: () => steps[at].cube, keep: () => keep() });      // the button "Moves" (#257)
 const speed = new Speed({ box: $('pace'), PACE, turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); } });      // below Auto
 
 /** The outline that a sentence names flashes until the sentence is over: pink for a piece, cyan for its place (#202). t is the English sentence in Hebrew too: the words are translated only when they are shown or spoken. */
