@@ -258,3 +258,15 @@ assert PLACES[0] == PLACES[1] == TABLE["2.2"][-2][0] and PLACES[2] == PLACES[3] 
 HOLD = {"U": "top", "F": "front", "R": "right"}
 assert " ".join(FACE[BLUE[HOLD[m[0]]]] + m[1:] for m in M.to_hand(LOOP).split()) == TABLE["2.2"][-2][1]      # the same turns as the sequence of step 2.2.2
 print("ok  what the loop does, 4 loops = 1 backwards, the way home in front is the loop with the next letters")
+
+# ---- "Matters" in steps 2.1 to 3: the corner of the step, and the ones that stay home really stay in every move of the step -----
+order = [p for _, p in PARTS_2]
+for k, corner in enumerate(order, 1):
+    line = re.search(rf'<h3 id="part-{k}">.*?<strong>Matters:</strong> (.*?)<br><strong>Doesn\'t matter:</strong> the grey corners.</p>', HTML, re.S)[1]
+    home = re.findall(r"the (\w+-\w+-\w+) corner", line)
+    assert home[0] == corner and (home[1:] == order[:k - 1] or k == 4 and "the three corners of steps 2.1 to 2.3 stay home" in line), line
+    for _, seq, *_ in TABLE[f"2.{k}"]:
+        assert not seq or all(play({b: b for b in M.PAIRS}, seq)[b] == b for b in order[:k - 1]), (k, seq)
+assert "<strong>Matters:</strong> the three corners on top, and that the bottom layer stays as it is." in HTML
+assert all(play({b: b for b in M.PAIRS}, seq)[b] == b for _, seq, *_ in TABLE["3"] if seq for b in order)
+print("ok  what matters in steps 2.1 to 3")
