@@ -339,7 +339,7 @@ voice.speed = tempo; voice.held = () => inHand; voice.time = t => timeFor(T(t));
 function quiet() { drawing.rate = bar.rush ? PACE.fast : tempo(); $('rolled').classList.toggle('off', !voice.on); speed.show(pace); Speed.spoken(voice.audio, PACE.spoken[pace]); if (voice.on) { inHand = false; $('rolled').scrollTop = 0; } }
 // The buttons under the drawing, Pause and >> too: ../../shared/bar.js
 const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number: i => number(i), go: i => go(i), next, runOn: () => runOn(), hurried: quiet, rushes: () => { through = false; }, held: () => drawing.rest(), auto: { box: $('pace'), PACE } }), { auto } = bar;
-list({ moves: MOVES, small, bar, cube: () => steps[at].cube, keep: () => keep() });      // the button "Moves" (#257)
+list({ moves: MOVES, small, bar, name: m => ({ y: T('Turn left'), side: T('Lay it on its side') }[m] || m), note: ["R and L: this corner goes clockwise, as you look at it. With ' the other way.", "R ו-L: הפינה הזו מסתובבת עם כיוון השעון, כשמסתכלים עליה. עם ' בכיוון ההפוך."], cube: () => steps[at].cube, keep: () => keep() });      // the button "Moves" (#257)
 const speed = new Speed({ box: $('pace'), PACE, turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); if (through && !bar.rush) drawing.rate = PACE.fast; } });      // below Auto
 // Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
 // There the page begins as always. Next and >> are two buttons, each always in its own place (issue 83).

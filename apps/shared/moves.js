@@ -8,10 +8,12 @@ const WORDS = {
 const LOOK = `#cubebox { position: relative; } #movesBtn { position: absolute; bottom: 0; inset-inline-end: 0; width: 64px; height: 46px; min-height: 0; padding: 0; font-size: .8rem; line-height: 1.1; color: var(--accent); }
 #moves { position: fixed; inset: 0; z-index: 30; box-sizing: border-box; display: flex; flex-direction: column; max-width: 900px; margin: 0 auto; padding: .4rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); } #moves[hidden] { display: none; }
 #moves .head { flex: none; display: flex; align-items: center; gap: .8rem; } #moves .head button { flex: none; min-height: 44px; padding: .4rem 1rem; } #moves h2 { border: 0; margin: 0; padding: 0; font-size: 1.25rem; } #moves p { flex: none; margin: .4rem 0; font-size: .92rem; line-height: 1.35; color: var(--muted); }
-#moves .all { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: .3rem; direction: ltr; } #moves figure { margin: 0; min-width: 0; min-height: 0; position: relative; container-type: size; display: grid; place-items: center; cursor: pointer; }
+#moves .all { flex: 1 1 0; min-height: 0; overflow: hidden auto; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: .3rem; direction: ltr; } #moves figure { margin: 0; min-width: 0; min-height: 0; position: relative; container-type: size; display: grid; place-items: center; cursor: pointer; }
 #moves figcaption { position: absolute; top: 0; left: .1rem; margin: 0; font: 700 1.25rem/1 ui-monospace, Menlo, monospace; color: var(--fg); } #moves figcaption.words { font: 600 .82rem/1.2 system-ui, sans-serif; } #moves canvas { display: block; width: min(100cqw, 82cqh); align-self: end; }
 #moves .done { flex: none; width: 100%; min-height: 52px; margin-top: .5rem; }
 @media (max-height: 480px) { #moves .done { display: none; } #moves p { margin: .2rem 0; font-size: .85rem; } }`;      // on its side: "Back" at the top is enough, and the pictures need the room
+
+const SMALLEST = 78;
 
 export function list({ moves, small, cube, bar, keep = () => {}, name = m => m, note = null }) {
   const el = (tag, cls, ...inside) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside); return e; }, looks = el('style', '', LOOK); document.head.append(looks);
@@ -20,8 +22,8 @@ export function list({ moves, small, cube, bar, keep = () => {}, name = m => m, 
   document.getElementById('cubebox').append(open); document.body.append(page); let ours = false;
   const say = () => { const w = words(); open.textContent = w.button; back.textContent = w.back; done.textContent = w.done; title.textContent = w.title; says.textContent = note ? note[document.documentElement.lang === 'he' ? 1 : 0] : w.note; page.setAttribute('aria-label', w.title); }; say();
   new MutationObserver(say).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  /** As many in a row as makes the pictures largest. */
-  const fit = () => { const { width: w, height: h } = all.getBoundingClientRect(), n = moves.length, size = k => Math.min(w / k, h / Math.ceil(n / k) * .82); let best = 1; for (let k = 2; k <= n; k++) if (size(k) > size(best)) best = k; all.style.setProperty('--n', best); };
+  /** As many in a row as makes the pictures largest. Too many moves for one screen: the list moves, and the buttons stay. */
+  const fit = () => { const { width: w, height: h } = all.getBoundingClientRect(), n = moves.length, size = k => Math.min(w / k, h / Math.ceil(n / k) * .82); let best = 1; for (let k = 2; k <= n; k++) if (size(k) > size(best)) best = k; const long = size(best) < SMALLEST; if (long) best = Math.max(1, Math.floor(w / SMALLEST)); all.style.setProperty('--n', best); all.style.gridAutoRows = long ? `${w / best * 1.15}px` : ''; };
   const draw = () => { fit(); const c = cube(); all.querySelectorAll('canvas').forEach((e, i) => small(e, c, moves[i])); };
   const shut = () => { if (page.hidden) return; page.hidden = true; all.replaceChildren(); document.documentElement.style.overflow = ''; bar.menu(false); open.focus({ preventScroll: true }); };
   const close = () => { shut(); if (ours) { ours = false; history.back(); } };

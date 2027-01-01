@@ -25,8 +25,10 @@ function centre(a, b) {
   const from = FLOAT.B.map((v, i) => v - [.35, -.1][i]), to = onPicture(q).map((v, i) => v + [.12, .08][i]), mid = [1.15, 1.95];
   return row(f => [0, 1].map(i => from[i] * (1 - f) ** 2 + 2 * mid[i] * f * (1 - f) + to[i] * f * f));
 }
+/** Where the reader stands: the direction that is a point on the picture. */
+const EYE = (([x, y]) => [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]])([0, 1].map(j => [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(e => onPicture(e)[j])));
 /** The whole Skewb turns (#260): the axis out of the side that is seen, and a ring round it. */
-export const ring = move => { const { axis, by } = spec(move); return whole(axis, Math.sign(by), { eye: CAM.to }); };
+export const ring = move => { const { axis, by } = spec(move); return whole(axis, Math.sign(by), { eye: EYE }); };
 const KIND = { turn: m => [{ pts: turn(m) }], hands: ring, centre: (a, b) => [{ pts: centre(a, b) }] };
 /** ['turn', move]; ['hands', move]: the whole Skewb; ['centre', from, to] */
 export const drawn = list => list.flatMap(([kind, ...a]) => KIND[kind](...a));
