@@ -123,7 +123,6 @@ export const EXACT = {
   Edit: 'עריכה', 'A name for this cube': 'שם לקובייה', Save: 'שמירה', Saved: 'נשמרה', OK: 'אישור', 'Change the name': 'שינוי השם', Cancel: 'ביטול', Delete: 'מחיקה', 'Delete this cube?': 'למחוק את הקובייה?', 'Yes, delete': 'כן, למחוק', No: 'לא', 'Done. Tap to start again.': 'גמורה. לחצו כדי להתחיל מחדש.', 'From the start': 'מההתחלה', 'Step 2: the long tiles up': 'שלב 2: האריחים הארוכים למעלה',
   'Choose a cube': 'בחירת קובייה',
   'Real cubes. The numbers are the cases of the guide that each one needs. Blue and grey cases are the harder ones.': 'קוביות אמיתיות. המספרים הם המקרים במדריך שכל קובייה צריכה. המקרים הכחולים והאפורים קשים יותר.',
-  'Back to the photos': 'חזרה לתמונות',
   // photos
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'הסרת התמונה', Done: 'סיום', Found: 'נמצאה', 'Tap: show the corners': 'לחצו וסמנו את הפינות',
   'Waiting for your photos…': 'ממתינים לתמונות שלכם…',
