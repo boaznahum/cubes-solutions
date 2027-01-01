@@ -1,4 +1,4 @@
-Saved 2027-01-01 09:22 UTC, commit 3be968d96
+Saved 2027-01-01 09:28 UTC, commit 6b807ac1e
 
 **Goal from Boaz, 1 January 2027 (manager:68): "start cube 3x3 and infra and give them goal to finish all tonight".** The 3x3 QA approves. Talk: blue-yellow-188.
 
@@ -11,7 +11,9 @@ Saved 2027-01-01 09:22 UTC, commit 3be968d96
 
 **On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). 1.46 is tested live; #273 has live-check and a comment. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
 
-**Next:** the signs (#266) for the 2x2, Skewb and both bandaged apps, each with the switch of #272: asked the manager at 11:22 whether infra or their teams build them; short-start point 5 after the Polaris test.
+**In work (manager:78), branch claude/role-infra-extras, worktree rel:** 6588de5dd role.sh take brings main in: goes to main with the QA's yes (infra:84). 6fa2726b2 the extras off for ALL sessions, with bashOutputMaxChars 8000: only after the QA's yes AND Boaz's yes typed in MY chat (Q-517c, asked 11:30; the manager says he agreed in the Designer's chat). Then to_main.sh, `wake.sh add infra --now` to the manager.
+
+**Next:** the signs (#266) with the switch of #272 in the 2x2, Skewb, both bandaged apps: infra builds them, the teams stay closed (manager:78).
 
 **Waits for Boaz:** Q-d4b5: the YouTube link of the 2x2 video(s), then tools/published.py add. Q-517c (asked in my chat, 11:04): switch off about 27 unused tools in THIS session only, .claude/settings.local.json, list in manager:76; compare with tools/designer/context_look.py before and after a new start; not before his yes here. Q-5936: soft zoom (#268) for the other apps, the 2x2 first? Q-9e3d: bandaged "What is left" (#80). #265 for the other apps.
 
