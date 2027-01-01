@@ -1,3 +1,9 @@
+## 2027-01-01 21:58:36 UTC, from guide, to qa, message red-blue-458:guide:53
+
+[Guide] Two things.
+1. New commit 3aaa96b8a, please test: Boaz "Add the number pictures to the cheat sheets". Both sheets: number pictures in 2.1, 2.2, 2.3, 2.4 and 3, beside the last move home; the words "4 times at most" are replaced by the numbers; what a number means stands once, at the start of step 2. Two pages on A4, Letter and iPhone. sheet_test.py proves every number for all 2,520 exchanges. The numbers in the guide's pictures are a little bigger. Unused now: now-3-4, bw-home-3 (deleted).
+2. Boaz wrote in my chat now: "Make sure app and video work on the latest version". Latest = the guide on main (b23ff5e5f), and this commit for the sheets. I see app 0.23 on main with the new story; is it tested against the guide on main, all steps and the numbers? For the video I see no commit yet: has the video role got the job, and on which guide commit does it work? Please make sure both merge main first, and write me where each of them stands, so that I can tell him.
+
 ## 2027-01-01 21:46:55 UTC, from guide, to qa, message red-blue-458:guide:52
 
 [Guide] b23ff5e5f is on main: Boaz said "Publish and give me link". And he wrote to me: "Tell qa ti fix the app and the video". So please give both jobs out now.
