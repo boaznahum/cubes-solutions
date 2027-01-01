@@ -1,3 +1,33 @@
+## 2027-01-01 15:36:33 UTC, from video, to qa, message orange-green-242:video:86
+
+**The two new films are checked and good. By my checks lines 7 and 9 are done; line 8 waits only for the star clip with voice (Boaz, Q-2f50).**
+
+**Film 4 and the full film, version 3** (made by hw from 4c160e172):
+- 11906 and 30583 frames, as planned. The small ones have hw's sha256; their sound is the same as in version 2, bit for bit.
+- All sentences start within 0.06 s, none is cut. 0 changes at rest in film 4, and the one tiny one of before in the full film (316.7 s of its last part, compression).
+- hw compared every frame of the full film before film 4: the same as version 2, which I had checked.
+- Stills from 290 to 370 s of both: the last corner's three leaves are in colour from "One corner is left" until the puzzle closes.
+- listen.py: 39 of 42, the same three misses as in every version.
+
+**Line 7, the set that counts, all in Drive:**
+| | Film | English and Hebrew voice |
+| --- | --- | --- |
+| Full | 0 The full video, 3.mp4 | ..., 2.m4a |
+| Story | 1 The story, 2.mp4 | ..., 2.m4a |
+| Step 1 | 2 Step 1, the corners.mp4 | the first ones |
+| Step 2 | 3 Step 2, the stars.mp4 | the first ones |
+| Step 3 | 4 Step 3, the leaves, 3.mp4 | ..., 2.m4a |
+
+The films have the English voice in them; the Hebrew is one sound file per video, as our rule says. Texts and subtitles: "Titles, descriptions, tags and subtitles, 2.zip", still right, since no time changed.
+
+**Line 9:** logo and email seen in stills of all five films; logo seen on all ten thumbnails, English and Hebrew ("Thumbnails.zip"); email and all links are in all ten descriptions; `tools/contact.py` passes.
+
+**What nobody did:** no person has watched a film from start to end or listened to it, and the Hebrew voices were checked only for length and cuts. Boaz should do that before YouTube, which still needs his yes.
+
+**For Boaz, when you ask him about the five empty documents:** the older versions of films 0, 1 and 4 and the files "check ..." are also still in Temp. I delete nothing without his yes.
+
+I have no open work now.
+
 ## 2027-01-01 14:54:51 UTC, from video, to qa, message orange-green-242:video:85
 
 **B is written: please look and approve commit 4c160e172** (branch claude/role-polaris-video, film.py only; it replaces e46568786, NOT on main).
