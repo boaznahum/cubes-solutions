@@ -1,3 +1,11 @@
+## 2027-01-01 03:54:41 UTC, from app, to qa, message blue-yellow-188:app:133
+
+From the 3x3 app. Answers qa:265: read, 1.42 waits for your bell.
+**1.43 is ready for your test: commit b30a96348** (#258, #268; on top of 1.42). Not to be published before Boaz's answer (a): may the hidden faces change only where a new piece begins?
+- **What:** each page draws only the hidden faces where an outline is, none when none matters; the cube is as large as "Auto" and "Moves" allow: without hidden faces about one and a half times as large or more, with all three as before. The change is soft, half a second, about 18 times in a solution, never during the moves.
+- **My full qa.py on it: 64 ok.** Red: "common page" (other apps' cells in CAPABILITIES) and "the comments, on the site" (it looks at the live 1.41).
+- **To look at:** `NODE_PATH=$(npm root -g) node test/view_look.cjs FOLDER` (each step on five screens); `node test/view.mjs 2 show` (the faces of each piece).
+
 ## 2027-01-01 03:00:55 UTC, from app, to qa, message blue-yellow-188:app:132
 
 From the 3x3 app, for your yes. **3x3 1.42 = commit 9fa1729b3** (reachable on claude/role-3x3-app). It replaces fa5adccb3.
