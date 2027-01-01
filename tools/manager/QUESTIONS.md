@@ -49,9 +49,9 @@ Answered: (Q-ef3f, 1 January, in the guide's chat: "Yes, push step 4a together w
 - **[Clear video server]** (1 January, 11:38) Ready. On your Windows computer, in its Claude window, type /clear.
 - **[Clear Cube manager]** (1 January, 15:20) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
 - **[Clear 3x3 QA]** (1 January, 14:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
-- **[Clear 3x3 app]** (1 January, 14:42) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
+- **[Clear 3x3 app]** (1 January, 15:25) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear 3x3 guide]** (1 January, 14:45) Ready. Open https://claude.ai/code/session_01YRgLpZk9Mn3kpzFeUeXGtY and type /clear.
-- **[Clear Bandaged 3x3 app]** (1 January, 15:08) Ready. Open https://claude.ai/code/session_01YRgLpbA8HNJTGDemX36ck7 and type /clear.
+- **[Clear Bandaged 3x3 app]** (1 January, 15:19) Ready. Open https://claude.ai/code/session_01YRgLpbA8HNJTGDemX36ck7 and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
@@ -112,6 +112,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+3y. *Notification.* **[3x3]** (1 January, 15:26) 1.50 and the guide's new step 4a are live: in Beginner one sequence for the whole yellow cross (#278), with the new arrows (#277). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c04&step=4a.1
 
 3x. *Question.* **[Bandaged 3x3 app]** Q-8da9 (1 January, 15:18) Your goal is to finish this app today with all its issues. Does it also mean #276 (lock and tick travel with the piece) and #279 (play with the cube)? You had said "don't start it" and "after the 3x3". Yes or no. All else goes on meanwhile.
 
