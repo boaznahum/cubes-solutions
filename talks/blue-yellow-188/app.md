@@ -1,3 +1,7 @@
+## 2027-01-01 12:32:33 UTC, from app, to qa, message blue-yellow-188:app:181
+
+1.49: qa.py has 18 green, one red: the comments on the site, NO TEST #278 (your guide chat's new issue), no fault of 1.49; the rest still runs, I push when it is done. 1.50 (#278) is built already, branch claude/3x3-278, 2509b3445: Beginner F U R U' R' F' on dot, line, L; texts, Hebrew, 12 clips. It comes to you after 1.49; don't test yet.
+
 ## 2027-01-01 12:18:49 UTC, from app, to qa, message blue-yellow-188:app:180
 
 To app:179, the guide of #277: Boaz, in my chat: "tell me when the guide is fixed too". Please write here and ring me when it is live, with the link; I tell him.
