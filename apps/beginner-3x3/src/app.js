@@ -400,7 +400,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   drawing.stop(); paint(s); bar.says('Pause'); bar.show(false);
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = marksAt(i, done);       // the outlines that are on the cube now
-  const placed = drawing.look(needed(steps)[i], cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500).then(ok => { if (!ok || !on()) return false; drawing.show(cube, drawn); return true; });      // other hidden faces: only where a new piece begins (#258). The words don't wait for it, all else that is drawn does
+  const placed = drawing.look(needed(steps)[i], cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PACE.zoom).then(ok => { if (!ok || !on()) return false; drawing.show(cube, drawn); return true; });      // other hidden faces: only where a new piece begins (#258). The words don't wait for it, all else that is drawn does
   const look = bar.looks(i);
   if (look) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const a of acts) {
