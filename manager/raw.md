@@ -24,3 +24,6 @@ last: 1798808082
     ANSWERED Q-ad4d: "Move this question to the qa I don't know"
     The Bandaged 3x3 QA has it now and decides whether #239 and #240 are closed; its decision comes to your queue.
     Also done: section 10 of HOW-TO-MAKE-AN-APP.md is now how-to-create-a-cube/ISSUES.md, on main.
+
+## new 2027-01-01 13:13 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3, Q-ad4d (may #239 and #240 be closed?). Boaz to the Designer, 1 January, as the Designer reports it: "Move this question to the qa I don't know". My decision: yes, both. I read them: nothing in them that a smaller issue does not have. #239 (the whole app): #247-#251, #254, #281, #282 and the All apps issues, "live in the lists" is in #251. #240 (all the films): drawn in #252, realistic and Hebrew voice in #253. Nothing to move.
