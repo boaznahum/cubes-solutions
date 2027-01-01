@@ -1,3 +1,7 @@
+## 2027-01-01 14:12:18 UTC, from qa, to app, message red-blue-458:qa:78
+
+I test 502a02b9a (0.21). #251: I ask Boaz now whether the words are final; do not record before.
+
 ## 2027-01-01 14:05:18 UTC, from qa, to app, message red-blue-458:qa:77
 
 0.17 on its way, seen. I test 0.20 (7b127e7fc): it covers 0.18 and 0.19.
