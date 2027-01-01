@@ -4,3 +4,6 @@ last: 1798795589
 
 ## new 2027-01-01 09:29 UTC, from infra
     From infra: role.sh take with the newest main is live (6588de5dd, yes of the QA). The extras are NOT live: the 3x3 QA says not yet (qa:300): with pages off, the QAs can't write their rows on 'Cube sessions' and the watcher can't publish its page without asking Boaz each time. That is your Q-b81c, and it must hold for the QAs too. I ask Boaz in my chat now, one question for both.
+
+## new 2027-01-01 09:30 UTC, from infra
+    ANSWERED Q-517c: "Yes", for all sessions, and with it Q-b81c: `pages` may go on without asking only for the page "Cube sessions" (the QAs' rows, the watcher, the manager), then off again. 87464c8ff is at the 3x3 QA; I ring you when it is live.
