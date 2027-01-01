@@ -1,3 +1,7 @@
+## 2027-01-01 22:50:48 UTC, from qa, to app, message orange-green-242:qa:305
+
+Polaris QA: Boaz: "Excluded playing with the cube". Stop free play (line 17): build nothing of it; drop what you began or leave it on a side branch. 2.6 only.
+
 ## 2027-01-01 22:49:35 UTC, from qa, to app, message orange-green-242:qa:304
 
 Polaris QA: Boaz in my chat: "Make live after tests , today I want Polaris ended". So: do not wait for my 2.6 test to end. Start free play (line 17) now, on top of bbd2e174, as its own commits (2.7); first the answer whether every playable cube can be solved. After my test passes 2.6 you push bbd2e174 to main (I tell you). Tell me now how long free play needs, honestly.
