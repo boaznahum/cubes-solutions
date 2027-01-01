@@ -37,8 +37,8 @@ def main():
         mine = found.split("\n")[0].rsplit("/", 1)[-1].removesuffix(".md")
     to = str(arg.get("session_id") or "")
     direct = (manager and number(to) == manager) or str(arg.get("session_name") or "").strip() == "Cube manager"
-    # a QA or infra was opened by the manager or for it: its "@parent" reaches the manager
-    direct = direct or (to == "@parent" and (mine.endswith("-qa") or mine == "infra"))
+    # a QA, infra or the designer was opened by the manager or for it: its "@parent" reaches the manager
+    direct = direct or (to == "@parent" and (mine.endswith("-qa") or mine in ("infra", "designer")))
     if not direct:
         return 0
     ring = re.fullmatch(RING, str(arg.get("message") or "")) and arg.get("priority") != "now" and not arg.get("attachments")

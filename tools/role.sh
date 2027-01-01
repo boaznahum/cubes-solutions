@@ -16,7 +16,7 @@
 #     bash tools/role.sh proof CUBE [WORD]            # do they all reach each other? (skill manager, part D). Without WORD: gives a new one
 #     bash tools/role.sh new ID "TITLE" TALK:ME ...   # for the manager: a new role      (drop ID: takes a role away)
 #
-# ID = CUBE-JOB: 3x3-qa, bandaged-app, skewb-guide, polaris-video, 3x3-auditor, skewb-creator; and manager, infra, cloud, hw.
+# ID = CUBE-JOB: 3x3-qa, bandaged-app, skewb-guide, polaris-video, 3x3-auditor, skewb-creator; and manager, infra, designer, cloud, hw.
 # The role is in roles/ID.md on the inbox branch: its session, its state, its talks. Its memory: memory/ID.md there.
 # Its work: the branch claude/role-ID, whatever branch the session is on. Public, all of it: nothing private.
 gitdir=$(cd "${CLAUDE_PROJECT_DIR:-.}" && git rev-parse --absolute-git-dir) || exit 0
@@ -31,7 +31,7 @@ session=${CLAUDE_CODE_REMOTE_SESSION_ID#*_}
 field() { sed -n "s/^$1: //p" <<< "$role"; }
 ids() { git grep -l '^state: ' "$ref" -- roles/ | sed -n 's/^.*:roles\/\([^/]*\)\.md$/\1/p'; }
 load() { role=$(git show "$ref:roles/$1.md" 2>/dev/null) && [ -n "$role" ]; }
-norm() { tr 'A-Z _' 'a-z--' <<< "$*" | sed 's/^the-//; s/^budget-\|^5x5-\|^bandaged-5x5-/bandaged-/; s/^hardware$/hw/; s/^cube-infra$/infra/; s/^cube-manager$/manager/'; }
+norm() { tr 'A-Z _' 'a-z--' <<< "$*" | sed 's/^the-//; s/^budget-\|^5x5-\|^bandaged-5x5-/bandaged-/; s/^hardware$/hw/; s/^cube-infra$/infra/; s/^cube-manager$/manager/; s/^cube-designer$/designer/'; }
 due() {     # ID: no restarts by the SessionsWatcher since 2026-12-28: they broke the tree
   :
 }
@@ -113,6 +113,7 @@ show() {    # ID: all that a session of this role must know
     video) read="$read rules/worker.md, and how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md, how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md section 7" ;;
     watcher) read="rules/all-roles.md and the skill sessions-watcher" ;;
     auditor) read="$read rules/auditor.md" ;;
+    designer) read="$read rules/designer.md" ;;
     creator|planner) read="$read rules/sessions.md rules/issues.md how-to-create-a-cube/GENERAL.md how-to-create-a-cube/WORKING-PLAN.md how-to-create-a-cube/NEW-CUBE.md" ;;
   esac
   echo "- Read these rules, and no others unless your work needs them: $read."
@@ -123,6 +124,7 @@ show() {    # ID: all that a session of this role must know
   for t in $(field talk); do echo "- Read your talk: bash tools/talk.sh read ${t/:/ }      Write in it: bash tools/talk.sh send ${t/:/ } TO < message.md"; done
   [ "$job" = manager ] || echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
   case $job in
+    designer) echo "- You work for all cubes, under the manager: bash tools/manager/wake.sh add designer < message.md (ring only if it prints RING). No task yet: say that you are ready, and wait." ;;
     manager) echo "- Tell Boaz in two lines that you are here and what waits for them."
              echo "- At every wake, also when Boaz writes: first bash tools/manager/wake.sh take; handle all in one round; what is for Boaz goes to the end of its kind in QUESTIONS.md; push; then wake.sh done."
              echo "- No timer, no listener (Boaz, 2026-12-31): who writes to you rings you (\"inbox: background queue, from ROLE\"). Start nothing that waits for messages." ;;
