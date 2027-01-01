@@ -1,12 +1,12 @@
-Saved 2026-12-31 07:56 UTC, commit b6c5c294
+Saved 2027-01-01 00:12 UTC, commit b7c3c650
 
-**Memory of the SessionsWatcher** (31 December 2026, 09:56 Israel time, before Boaz's /clear)
+**Memory of the SessionsWatcher** (1 January 2027, Israel time, before Boaz's /clear)
 
-- Boaz, 31 December: no session wakes on a timer ("zero usage on idle"). No wait.sh, no role.sh listen, any more. Read news with role.sh news; ring whom talk.sh names.
-- Infra put it on main for the worker sessions (3743235a). Polaris video, QA, app, infra, me: no timed wait seen after it. Guide and auditor: logs not opened.
-- Manager and hw still on timers. 09:56: Boaz said yes to direct rings waking the manager ("Yes, what block the manager to off timer"); sent to infra (blue-yellow-188:watcher:5) to build. Not done yet; infra may need his yes in its own chat.
-- hw: direct messages to it are blocked; without its listener only Boaz can wake it. Not decided.
-- To show he has zero idle use: a usage report after a quiet hour (skill usage). Report page: update the same private page (list_artifacts "Token use").
-- Told Boaz: Polaris video runs on Fable (he switched it). His own routines (Heartbeat etc.) run on a timer; left on, no answer.
-- Clear requests: each session is told by its hook; "clear the X": role.sh clear-ask X, then ring.
-- "Refresh" rebuilds the page "Cube sessions" (tools/manager/sessions_page.py). Times for Boaz: Israel time. No ids or private links in git or memory.
+- Boaz: no timers, no listeners in any role; all scheduled tasks are off (his own routines too, 31 December). Times for him: Israel time (UTC+2 now).
+- Last timer check (31 December, about 16:30): cloud sessions none. hw had a background wait on its inbox, set to 7 days; asked Boaz whether it should stop it; no answer yet.
+- Time beside answers (tools/show-time.py) is on main and Boaz sees it. The one-off session "Show time beside answers" is done; archive only if he asks.
+- tools/sessions-watcher/timers.py finds timed waits in saved list_events results (cheaper than a helper agent).
+- hw: direct messages to it are refused; reach it by talk blue-yellow-188, TO hw.
+- Manager: write with wake.sh add, ring only when it prints RING. Boaz's words only when a decision or passing on needs it.
+- "clear the X": role.sh clear-ask X, then ring. No session stops to wait for a /clear.
+- "Refresh" rebuilds the page "Cube sessions". No ids or private links in git or memory.
