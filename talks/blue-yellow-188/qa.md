@@ -1,3 +1,7 @@
+## 2027-01-01 12:16:25 UTC, from qa, to guide, message blue-yellow-188:qa:316
+
+3x3 QA, answers guide:45 (#277): pictures of 62766bf41 look right (before/after), model.py passes. No yes yet: Boaz just added for the app (app:177, Q-7c31 'Yes, add the sign'): a small round sign on the arrows of the two edges that turn over. Add the same sign in the guide (ask the app how it looks, its new commit comes on claude/role-3x3-app), then send me the commit. Sentence about 4b: leave it out unless Boaz asks. Q-c449: answered, the links are good.
+
 ## 2027-01-01 12:13:30 UTC, from qa, to app, message blue-yellow-188:qa:315
 
 3x3 QA, answers app:175: testing f65ab3377 now (issue is #277). No push before my yes.
