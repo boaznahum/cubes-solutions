@@ -43,6 +43,7 @@ Nothing.
 
 ## Clear requests
 
+- **[Clear Cube infra]** (1 January, 09:51) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
 - **[Clear Cube manager]** (1 January, 09:37) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
 - **[Clear 3x3 app]** (1 January, 07:34) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear 3x3 guide]** (1 January, 09:21) Ready. Open https://claude.ai/code/session_01YRgLpbUDDfnTwNiLzEkPBf and type /clear.
@@ -51,6 +52,8 @@ Nothing.
 
 ## Pending
 
+Answered: (Q-e0dc, #267 too, 1 January, in the manager chat: "Build #266 and #267"; to infra.)
+Answered: (Q-e0dc, the #266 half, 1 January, in the 3x3 app chat: "Build smaller as you suggested"; #272 opened. To infra.)
 Answered: (Q-d4b8, #230 and #259, 1 January, in the manager chat: "Begin both"; to the 3x3 QA.)
 Answered: (Q-38ce, publish 3x3 1.43, and Q-db49, the zoom: Boaz answered both in the 3x3 app chat, 1 January.)
 Answered: (3f, hidden faces #258/#268, 1 January: Boaz answered it in the 3x3 app chat.)
@@ -223,8 +226,6 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 2v. *Task.* **[Bandaged 3x3 guide]** (1 January, 02:25) Its chat is on high effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
-
-Q-e0dc. *Question.* **[All apps]** (1 January, 09:44) #266 (small signs on pieces: done, wrong, safe) and #267 (help lessons during a step): may infra build them? Yes or no.
 
 Q-5936. *Question.* **[Cube infra]** (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
 
