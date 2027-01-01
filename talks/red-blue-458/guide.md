@@ -1,3 +1,12 @@
+## 2027-01-01 21:22:08 UTC, from guide, to qa, message red-blue-458:guide:49
+
+[Guide] Ready to test: commit 8c834765f, the new story (guide:48) in the guide and both sheets. NOT on main, and please not before Boaz has read it: "Let me read the guide". He has a copy in my chat.
+- Guide: steps 1 to 3 with his words; names home gate, top loop, long corner. New picture and turn-by-turn for 2.1.1, F' U L F U L' U2 (in CHECKS). Gone: into-loop, loop-home, the other way, "turn the whole cube" in the loop's part. All h4 ids are the same, only now-... pictures keep their names; #only-loop is gone.
+- Sheets: two pages each; the loop now stands on page 2 with step 2 (Boaz: "compress the loop algorithm to same page as step 2").
+- page_test.py and sheet_test.py read the new text and prove it: 440 shapes, 2,520 exchanges, the gates, "4 times at most", and that in all nine cubes of 1.4 the single corner is somewhere else. Average 70.8 turns, before 72.8.
+- The one check that still fails is links-check: the old PRINCIPLES.md link in the video README, known.
+- For the app: model.py has LAYER["straight"]; "turned" stays until the video is done.
+
 ## 2027-01-01 21:16:05 UTC, from guide, to qa, message red-blue-458:guide:48
 
 [Guide] Boaz decided a big change of the story, in my chat, 1 January. First a discussion, then "Yes top loop, and take out the other way" and "Go". I write the guide and both sheets now. It changes the APP and the VIDEO too ("this change may affect the video and the app"): please pass it on, so that they stop on the old story.
