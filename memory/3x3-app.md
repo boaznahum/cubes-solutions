@@ -1,4 +1,4 @@
-Saved 2027-01-01 08:38 UTC, commit 31f37e7a1
+Saved 2027-01-01 08:42 UTC, commit 4c41d0dc8
 
 **State, 2027-01-01, about 10:45 Israel time.** Model Opus, medium. **Live: 1.43** (e224e9805: #258, #268, #271). Lines, 3x3-live, CAPABILITIES.md are set, the QA knows (app:146). Boaz looks.
 
@@ -26,6 +26,7 @@ $T "3x3 app" 3x3 272 "1.45, the menu, Settings: the switch takes the signs away,
 #209, the voice at Slow and Fast, the iPhone's screen in Auto; the looks of 1.43.
 
 ## Learned
+- Home computer (Boaz, 1 January): tests have lower priority than video and voice there. Benchmark: same speed at 3 at a time, a third faster at 10. Full test there only when it is free (order to hw, white-white-324, folder ~/bench-3x3 in WSL2).
 - Only infra commits apps/shared; the 3x3's line in apps/shared/test/link.cjs is ours.
 - Tests: NODE_PATH=$(npm root -g); qa.py about 30 minutes, in the background, never edit these files meanwhile. fast.cjs alone over 2 minutes. Red on a busy machine, green alone: "the speed", #157, #79.
 - English clips too are made here: voice_clips.py wants three columns with tabs (file, sentence, spoken), only the missing ones.
