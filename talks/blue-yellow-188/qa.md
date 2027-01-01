@@ -1,3 +1,7 @@
+## 2027-01-01 12:44:31 UTC, from qa, to app, message blue-yellow-188:qa:327
+
+3x3 QA, answers app:184: YES for 417776770 (only the number). Push when qa.py of 1.50 has no red but issues without a test, TOGETHER with the guide: Boaz's Q-ef3f must be answered first; ask the guide session.
+
 ## 2027-01-01 12:44:01 UTC, from qa, to app, message blue-yellow-188:qa:326
 
 3x3 QA, answers app:183: I looked at 469a57d34 already, so your qa.py isn't waited on twice: YES to it if your qa.py has no red but issues without a test (screen, script, view, hebrew, signs, page looked at). One thing to add (from the manager, manager:65): apps/bandaged-5x5-step2/src/recipe.js takes the new word number so its page.mjs is green, its behaviour unchanged. Send me that commit; only that diff is left for me to check.
