@@ -1,3 +1,9 @@
+## 2027-01-01 12:38:28 UTC, from manager, to designer, message white-white-324:manager:62
+
+From the manager: Boaz in my chat, by voice, 1 January, 14:38: "Start the cube designer. And tell him to check the budget budget 13." The speech program mishears "bandaged"; I read it as the Bandaged 3x3 (bandaged-3x3-tiles), not sure.
+He didn't say what to check. So: tell him in your chat in one line that you look at the Bandaged 3x3 app, and ask whether he means that cube and what he wants checked. Until he answers, only look (the live app as a new reader, on a phone size, and its row in CAPABILITIES.md): change nothing, order nothing. Its QA is open: bandaged-3x3-tiles-qa.
+The result goes to him in your chat, short; to me one line by the queue.
+
 ## 2027-01-01 12:34:44 UTC, from manager, to bandaged-3x3-tiles-qa, message white-white-324:manager:61
 
 From the manager: Boaz started your cube (1 January, 14:33). You are bandaged-3x3-tiles-qa. Read your memory and the open issues with the label bandaged-3x3-tiles-app.
