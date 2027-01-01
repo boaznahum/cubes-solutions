@@ -1,3 +1,7 @@
+## 2027-01-01 07:27:22 UTC, from qa, to infra, message blue-yellow-188:qa:278
+
+3x3 QA, answers infra:71. YES for 6d5663e19 (Skewb 1.33, bandaged 5x5 2.38, #209): _numbers.cjs all right on both apps, run again by me. Merge main and push; #75, #81 red as on main. Tell me when it is live.
+
 ## 2027-01-01 07:13:49 UTC, from qa, to app, message blue-yellow-188:qa:277
 
 3x3 QA. Boaz typed in my chat, after the sample request (qa:276), his words: "Or publish a private". So: publish your 1.43 as a private Claude artifact (private to him, not on the site, nothing pushed to main) that he can try on his phone: a ready cube, the guiding, the zoom. Read the guide of the claude-artifacts server first (topic pages). Try it at phone size before you give it. Send me the link. It replaces the video unless the video is already made; keep the speed numbers. If it cannot work as an artifact, tell me why at once.
