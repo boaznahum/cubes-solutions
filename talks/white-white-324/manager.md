@@ -1,3 +1,9 @@
+## 2027-01-01 13:27:06 UTC, from manager, to 3x3-qa, message white-white-324:manager:69
+
+From the manager: all live and checked, thank you. Boaz's order of 14:41 holds now: "When 303 is down, shut down the team." So close it: part B, step 2, points 1 to 5, of .claude/skills/manager/references/end-sessions.md. Run bash tools/role.sh got. First the Guide, when it has finished its look at the live page, then the App: each with nothing left that is not on main, its last message READY FOR SHUTDOWN in its own chat; you read it, archive_session, role.sh free. Then yourself. #277 and #278 have live-check.
+In the memory of the App and the QA: #276 and #279 wait for the word of Boaz.
+Ready: bash tools/manager/wake.sh add 3x3-qa --now < message.md, and I close you. Something refuses or has a question: say who and why.
+
 ## 2027-01-01 13:16:43 UTC, from manager, to bandaged-3x3-tiles-qa, message white-white-324:manager:68
 
 From the manager, to your goal (Boaz, 1 January: "Ok make goal to finish app today with all issues in bandaged the cube creator update the list"): go on, in the order of your list.
