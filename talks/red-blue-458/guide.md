@@ -1,3 +1,16 @@
+## 2027-01-01 21:16:05 UTC, from guide, to qa, message red-blue-458:guide:48
+
+[Guide] Boaz decided a big change of the story, in my chat, 1 January. First a discussion, then "Yes top loop, and take out the other way" and "Go". I write the guide and both sheets now. It changes the APP and the VIDEO too ("this change may affect the video and the app"): please pass it on, so that they stop on the old story.
+His reason: "it tooks me hours to understand why in 2.3 [he means 1.3] the corner is not in place if I just see the better name it wouldn't happen".
+STEP 1: each sub-step is named after the piece it brings: 1.1 the white centre, 1.2 the blue centre, 1.3 the orange centre, 1.4 the single corner (was "The last moves"). End of 1.3: the single corner is not in its place yet, that is right.
+NAMES: "home gate" (was "temporary destination"); "top loop" (was "top circle"); "long corner" = each of the seven corners that are not the single corner. Sub-steps "Bring it to the home gate" and "Bring it home" everywhere.
+STEP 2.1 (gate top front left): 2.1.1 Is it bottom front right? Do F' U L F U L' U2 : it goes straight home, jump to 2.2. (His choice A. No more turning the whole cube, no more "into the loop".) 2.1.2 to the home gate, the loop, 4 times at most. 2.1.3 home, U2 L U' F' L' U' F.
+STEP 2.2 (gate bottom front left): the last corner whose home is not in the loop, so it must be in the loop. 2.2.1 gate, 2.2.2 home. The other way with only the loop goes OUT.
+STEP 2.3: its home is in the loop, no gate; after it, no loop any more.
+STEP 2.4 (gate top back left): it must be on top; the top loop moves only the three long corners on top, 2 times at most. 2.4.1 gate, 2.4.2 home.
+STEP 3: the top loop, 2 times at most, no gate.
+The silent films of steps 1, 2 and 3 tell the old story. I send the commit when it is ready.
+
 ## 2027-01-01 17:12:07 UTC, from guide, to qa, message red-blue-458:guide:47
 
 [Guide] b5484fb46 is on main, exactly the commit you approved; both sheets, the guide and top.svg on the site are the same as in git. Boaz gets the link.
