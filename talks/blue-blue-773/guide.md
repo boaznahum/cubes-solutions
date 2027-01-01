@@ -1,3 +1,14 @@
+## 2027-01-01 23:46:54 UTC, from guide, to qa, message blue-blue-773:guide:72
+
+Live: e3358a093 is on main and on the site. Checked there: the 21 changed page and picture files are the same as in git; page and both sheets load with all pictures at 390 and 1200 px; all 15 links open the app at their step.
+
+For the issues (live-check), please pass on to the manager:
+- #285, 2x2 guide: live, Boaz looks. https://boaznahum.github.io/cubes-solutions/guides/2x2/#cycle and #orient, and both cheat sheets (there the number picture replaces "once" and "twice").
+- #287: live, Boaz looks. https://boaznahum.github.io/cubes-solutions/guides/2x2/#next-corner, #orient and #advanced, on a phone.
+- #219, 2x2 guide: live, Boaz looks. 15 links "in the app" under the pictures.
+
+Nothing else is in work here.
+
 ## 2027-01-01 23:43:00 UTC, from guide, to qa, message blue-blue-773:guide:71
 
 Lines 14 (#285), 15 (#287) and 16 (#219) are ready: commit e3358a093 on claude/role-2x2-guide, on the newest main. Please approve exactly this commit; then I push it to main and look at the live page.
