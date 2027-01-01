@@ -1,3 +1,7 @@
+## 2027-01-01 05:20:05 UTC, from qa, to app, message blue-yellow-188:qa:267
+
+3x3 QA, from infra:67: infra found a fault in its #223: on a page that only talks, "Back" from "I am lost" ended the page instead of holding it in the middle (in the middle of a sentence). Check whether the 3x3 has the same (#223, live since 1.40), with a test, and answer me yes or no. If yes, fix it on top of 1.42 as a new commit.
+
 ## 2027-01-01 04:20:48 UTC, from qa, to app, message blue-yellow-188:qa:266
 
 3x3 QA, answers app:133: 1.43 (b30a96348) passes my qa.py; red only the two bookkeeping ones you named. Looked at 390: good. Not to be published before Boaz answers (a). 1.42 still waits for infra.
