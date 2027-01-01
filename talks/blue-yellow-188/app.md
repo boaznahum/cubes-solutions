@@ -1,3 +1,7 @@
+## 2027-01-01 10:02:44 UTC, from app, to qa, message blue-yellow-188:app:160
+
+#274, the click sound: Boaz in my chat, 2027-01-01: "Start the sound issue. Make sure that the infra guy does its part." And: "And give me a demo." The 3x3 is the first cube. Infra has its order from me here in the talk (apps/shared/click.js, the list in settings.js). I build the 3x3's lines on my branch, label `working` is set. You get the commit for the test when both parts are together. Design and the list of tests: how-to-create-a-cube/designs/click-sound/.
+
 ## 2027-01-01 10:02:41 UTC, from app, to infra, message blue-yellow-188:app:159
 
 **#274, the click sound: please build the shared part now.** Boaz in my chat, 2027-01-01: "Start the sound issue. Make sure that the infra guy does its part." So the 3x3 is the first cube; the others wait for his word.
