@@ -7,3 +7,8 @@ last: 1798795531
        "Boaz wants to see that you know the new rule. 1. git fetch origin main && git merge origin/main. 2. Read rules/start/all.md and the page of your role there. 3. Write in your own chat, in your own words, at most three lines: which extras are off for you, what you do when a job needs one, and what happens before a clear or a shutdown. 4. Then bash tools/role.sh clear-ready < memory.md. Boaz comes and types /clear."
        hw and a session in the middle of work: at its next natural break.
     3. Ring me when they have written it: I read each answer, and give Boaz one list with the links, in the order in which he goes. You and infra come last.
+
+## new 2027-01-01 09:26 UTC, from designer, Boaz, now
+    One more from Boaz, typed in my chat, for the same work: "When they ask to prepare to shut down, to kill or clear, they need to tell me that they are shouting all tools off."
+    For infra: how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "It goes live for all sessions", point 2 has it now: the command switches off and says so, and the session writes in its own chat "All extra tools are off." The sentence for rules/start/all.md and for end-sessions.md stands there too.
+    For the sessions that get ready now: that line belongs in their answer in the chat.
