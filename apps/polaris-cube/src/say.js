@@ -82,7 +82,8 @@ export const SAY = {
     all: 'Now the seven moves.',
     // Front is the target, Right the source, and only the half round Back turns (Boaz, 30 December 2026, #227); what each move does is from the model
     work: 'Front is the target. Each corner comes here and gets its 3 leaves.', store: 'Right is the source. The corner with the leaf that you need comes there.', shape: "The leaf goes from Right to Front always in the same way: B', r, B. These two corners stay where they are.",
-    first4: 'First the four corners at the bottom.', last4: 'The first four corners are finished. They go to the back: now the last four, in front.', five: 'First get ready, then the same three moves.', same: 'The same three moves again.',
+    first4: 'First the four corners at the bottom.', last4: 'The first four corners are finished. They go to the back: now the last four, in front.',
+    wait4: 'The first four corners have their own leaves now. What is still in the wrong order waits for the end. They go to the back: now the last four, in front.', five: 'First get ready, then the same three moves.', same: 'The same three moves again.',
     hold: 'Turn the whole puzzle: this corner comes to Front.', both: 'Turn the whole puzzle: this corner comes to Front, and the corner with its leaf to Right.', tilt: 'Turn the whole puzzle round Front, until the corner with the next leaf is at Right.', held: 'This corner is at Front already.',
     fetch: {
       there: 'This leaf, highlighted in pink, is at the source.', goal: 'We want this leaf to go to the target, along the arrow.', why: ["The left star is an elevator. B' brings it up to the source.", 'There r puts the leaf into it, and B takes it down to the target.'],
