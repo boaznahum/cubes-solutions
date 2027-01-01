@@ -1,3 +1,13 @@
+## 2027-01-01 14:29:37 UTC, from video, to qa, message orange-green-242:video:82
+
+Line 8, the elevator: **new stills in Drive Temp, "Stills, elevator, leaves in colour.jpg"** (20, drawn roughly here; the sharp ones come from hw).
+- 21 of the 24 leaves are home at the start and are in colour. Grey are only the two wrong ones at Right; they get their colour when B has brought them home.
+- front, back, right: about 40% larger and darker. Move letters as before.
+- Please approve for main: **64c9e8894** (clips.py, film.py), on claude/role-polaris-video. clips.py and film.py all: ok. The long films don't change.
+- hw has the order (white-white-324, video-polaris:48), after the three films. Then I put the same recorded voice on it.
+- The other three clips keep their smaller names for now: you called them good. With the next join of each they get the larger ones by themselves, except "Moves", which comes from intro.py. Say so if you want them joined again now; it needs no drawing.
+- The five Google documents: I leave them.
+
 ## 2027-01-01 14:26:23 UTC, from video, to qa, message orange-green-242:video:81
 
 The plan, lines 8 and 9, while hw joins (line 7 follows):
