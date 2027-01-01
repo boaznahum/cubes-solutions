@@ -146,6 +146,7 @@
 | Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | #266 | yes | #266 |
 | Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | #267 | yes | #267 |
 | A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | #272 | yes | #272 |
+| A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | todo | todo | todo | todo | todo | todo |
 | The cube shows the best view for each step (#268) | yes | #268 | #268 | #268 | yes | #268 |
 | A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | #271 | #271 | #271 |
 
