@@ -1,3 +1,8 @@
+## 2027-01-01 08:39:22 UTC, from manager, to designer, message white-white-324:manager:39
+
+How you work, from Boaz, typed in my chat: "The designer doesn't touch the code. He only write uh, instruction for the teams. Okay. How to implement it, or he add capabilities to the capabilities list. Capabilities are linked to a design and implementation MD."
+Pull main and read rules/designer.md again, and how-to-create-a-cube/designs/README.md. For the click sound: go on with the clips, they are samples made outside the app. When Boaz has chosen: designs/click-sound.md and the line in CAPABILITIES.md that links to it, then tell me; infra and the teams build it.
+
 ## 2027-01-01 08:38:15 UTC, from manager, to designer, message white-white-324:manager:38
 
 The click sound, one more from Boaz, typed in my chat: "If you take from a free library, we need to give credit in the about." So for each option from a library note now: name, maker, licence, link, and the line that would stand in "About". The rule is on main: HOW-TO-MAKE-AN-APP.md, "Credit in About". No answer needed.
