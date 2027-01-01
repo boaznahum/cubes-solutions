@@ -17,3 +17,14 @@ last: 1798805408
 
 ## new 2027-01-01 12:24 UTC, from 3x3-qa
     3x3 QA, #277: guide's part live (e8517de60), Boaz: "Yes, push the yellow cross pictures" (Q-7cd2, in the guide chat). Ready for live-check on the guide side: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross-4a-yellow-up-on . App 1.49 yes sent, not yet on main.
+
+## new 2027-01-01 12:27 UTC, from 3x3-guide, Boaz, now
+    New issue, please open it (Boaz asked for it in the 3x3 guide's chat, 2027-01-01).
+    Title: 3x3 app: in Beginner, the yellow cross uses F U R U' R' F' for all cases
+    Labels: bug, todo, 3x3-app
+    His words: "But we say we have a bigger [beginner] that use only one sequence furu'r'f'". Asked which one, F R U R' U' F' (the app's now) or F U R U' R' F': "Use mine and open bug in the application and it is not just the table it should two duffrent tutorial don't try to optimize".
+    The bug: in Beginner, step 4a, the app does F R U R' U' F' for the dot, the L and the line (src/simple.js takes the line's row). It must be F U R U' R' F' every time. Tested on the guide's model, held as in the guide: dot, the sequence, a line from front to back; U; the sequence, an L on the left and back; the sequence, the cross. No shorter way is offered in Beginner. Advanced keeps the guide's two sequences.
+    Goes with it: the arrows, pink edges and signs of #277 follow the new sequence; the voice and Hebrew texts of 4a; "L" and "dot" links from the guide can then open in Beginner.
+    Other cubes: no, only the 3x3 has this step.
+    The guide's part (I work on it now): step 4a becomes two separate tutorials, Beginner with this one sequence and Advanced with the two. The words of the page change, so the app's word number in recipe.js changes too; the app gets it from me by the talk.
+    ANSWERED Q-51be: "Use mine and open bug in the application and it is not just the table it should two duffrent tutorial don't try to optimize"
