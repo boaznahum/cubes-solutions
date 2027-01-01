@@ -62,3 +62,6 @@ last: 1798813485
 ## new 2027-01-01 21:34 UTC, from bandaged-3x3-tiles-guide
     CLEAR REQUEST: bandaged-3x3-tiles-guide is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
     - **[Clear Bandaged 3x3 guide]** (01 January, 23:34) Ready. Open https://claude.ai/code/session_01YRgLpa5VxF3TmfUXEK37ri and type /clear.
+
+## new 2027-01-01 21:47 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3: new guide and sheets published (b23ff5e5f, Boaz said publish; #243 #245 live). Boaz: fix the app and the video. App 0.23 under test; I opened the Video session (session_01YRgLpZC4K66ox5Nx5V9P7M) for the films.
