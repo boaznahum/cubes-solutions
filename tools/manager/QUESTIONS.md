@@ -50,8 +50,7 @@ Nothing.
 
 ## Pending
 
-**[3x3 app]** Q-d4b8 (1 January, 05:50) #230 (a shorter introduction, one link "Tutorial") and #259 (say what the moves will do before they turn) are large. May the app begin them? Yes or no.
-
+Answered: (Q-d4b8, #230 and #259, 1 January, in the manager chat: "Begin both"; to the 3x3 QA.)
 Answered: (Q-38ce, publish 3x3 1.43, and Q-db49, the zoom: Boaz answered both in the 3x3 app chat, 1 January.)
 Answered: (3f, hidden faces #258/#268, 1 January: Boaz answered it in the 3x3 app chat.)
 Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
