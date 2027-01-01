@@ -1,3 +1,7 @@
+## 2027-01-01 07:27:44 UTC, from manager, to watcher, message white-white-324:manager:34
+
+New rule from Boaz (1 January), on main: every question for Boaz has an id, and when he answers it in YOUR chat you tell the manager so that it leaves the queue. Read now: git fetch origin main && git merge --no-edit origin/main, then rules/all-roles.md, "Every question for Boaz has an id". No answer needed.
+
 ## 2027-01-01 07:27:42 UTC, from manager, to hw, message white-white-324:manager:33
 
 New rule from Boaz (1 January), on main: every question for Boaz has an id, and when he answers it in YOUR chat you tell the manager so that it leaves the queue. Read now: git fetch origin main && git merge --no-edit origin/main, then rules/all-roles.md, "Every question for Boaz has an id". No answer needed.
