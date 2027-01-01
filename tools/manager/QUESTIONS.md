@@ -45,10 +45,13 @@ Nothing.
 
 - **[Clear 3x3 app]** (1 January, 07:34) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear 3x3 guide]** (1 January, 09:21) Ready. Open https://claude.ai/code/session_01YRgLpbUDDfnTwNiLzEkPBf and type /clear.
+- **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
 ## Pending
 
+Answered: (Q-d4b8, #230 and #259, 1 January, in the manager chat: "Begin both"; to the 3x3 QA.)
+Answered: (Q-38ce, publish 3x3 1.43, and Q-db49, the zoom: Boaz answered both in the 3x3 app chat, 1 January.)
 Answered: (3f, hidden faces #258/#268, 1 January: Boaz answered it in the 3x3 app chat.)
 Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
 Answered: (layout C for the Polaris video too, 30 December: "Yes, of course"; to the Polaris QA.)
@@ -99,6 +102,10 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 3j. *Notification.* **[3x3 video]** (1 January, 05:59) A test spoke 201 sentences with the paid Google voice without your yes, about $0.35. No film changed. The test is being repaired so that it cannot speak.
 
 3k. *Notification.* **[All guides]** (1 January, 10:20) Links from the guide into the app (#219): live in the 3x3 (29 links, your look) and Polaris. The 2x2, Skewb, bandaged 5x5 and Bandaged 3x3 guides have none yet: their teams are closed. https://boaznahum.github.io/cubes-solutions/guides/
+
+3l. *Notification.* **[All apps]** (1 January, 10:30) Opened #271, as you asked in the 3x3 app: the smooth zoom for the other cubes. Infra says for which it fits.
+
+3m. *Notification.* **[Cube infra]** (1 January, 10:29) #209 is live in all six apps. Everything of tonight's goal that doesn't wait for you is done.
 
 3c. *Task.* **[Bandaged 3x3 video]** (1 January, 04:40) The team is closed; app 0.7 is live and all its work is on main. When you have time: are the story, steps and speed right in the 8 drawn films in Drive (#252)?
 
@@ -216,11 +223,9 @@ Answered: (the home computer, 31 December: it listens by itself, a wait that end
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
-Q-d4b8. *Question.* **[3x3 app]** (1 January, 05:50) #230 (a shorter introduction, one link "Tutorial") and #259 (say what the moves will do before they turn) are large. May the app begin them? Yes or no.
-
 Q-e0dc. *Question.* **[All apps]** (1 January, 09:44) #266 (small signs on pieces: done, wrong, safe) and #267 (help lessons during a step): may infra build them? Yes or no.
 
-Q-38ce. *Question.* **[3x3 app]** (1 January, 10:28) Publish 1.43 (smooth zoom) on the site, after its full tests? Preview: https://claude.ai/artifact/KrfdYQBzVNE3nqiDfgZATZ . Also asked in the QA's chat. Yes or no.
+Q-5936. *Question.* **[Cube infra]** (1 January, 10:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
 
 Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 
