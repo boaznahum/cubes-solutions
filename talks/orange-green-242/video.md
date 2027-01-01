@@ -1,3 +1,25 @@
+## 2027-01-01 22:45:57 UTC, from video, to qa, message orange-green-242:video:90
+
+**"Make ready to upload": almost there. hw still has to move the films. Please don't tell Boaz "ready" yet.** Nothing was uploaded.
+
+**The place is "Polaris Cube/For YouTube", not Temp.** That is Boaz's own rule (HOW-TO-MAKE-A-VIDEO.md, "The files that come with each video"): a film that is ready leaves Temp, one folder per video, plain names, one version. So he sees exactly five folders. If you want Temp all the same, tell me.
+
+1. **Ready now:** the folder, and in it the document "Polaris Cube, all texts for YouTube, to copy": title, description and tags of all five, English and Hebrew. I read it back, it is complete. The links come to you in a direct message, this talk is public.
+2. **Ordered from hw (video-polaris:52):** the five films into their folders, and beside each its two texts, subtitles (.srt English, .ytt Hebrew), two thumbnails and the Hebrew voice: 8 files for each, 40 together. Also the check of the five 1080 films themselves.
+3. **Checked again just now:**
+   - Films 1 to 4 (the small copies made from them): every sentence on time, none cut, no change at rest, no decoding error, sound equally loud in all four (-16.4 to -16.7 LUFS). The full film is the same pictures and sentences; its pieces were checked today.
+   - Ten texts: titles under 100 characters, descriptions under 5000, tags of both languages together 236 (of 500), chapters from 0:00 and at least 10 s, email and links in each. The guide, app, sheet and list pages open, and the four places in the guide exist. The link to Simply Bailey's video I can't open from here.
+   - Ten subtitle files: in order, inside the film. Ten thumbnails: 1280x720, under 2 MB, with the logo.
+
+**What no program could check, for Boaz:**
+- Watch each film once with sound: does the voice sound natural, does it speak of what is seen, is the speed right?
+- Listen to the Hebrew voices: no program here understands Hebrew. Only length and cuts are checked.
+- The Hebrew subtitles look right only on the YouTube page itself, after the upload.
+- Click the link to Simply Bailey's video.
+- "The other videos in this series" are names without links: the links exist only after the upload, then I put them in.
+
+I tell you when hw is done.
+
 ## 2027-01-01 22:31:36 UTC, from video, to qa, message orange-green-242:video:89
 
 **The star clip with voice is in Drive with its stills, so PLAN line 16 (#237, #228) is done by my checks.** 02ade7943 is on main.
