@@ -1,7 +1,7 @@
 // Turns the solution (engine.js) into steps for the reader. Every step: what is said, what to turn, what to see. It is data: tests read it too.
 // acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say}: first the
 // sentence, then the turn. A pink outline goes with its piece when the cube turns, a cyan one is a place and stays; in step 1 it goes with the top, in steps 2 and 3 with the turn that takes its place away and with the one that brings it back.
-// Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
+// Two ways. "beginner": with the reasons; in Step 1 each turn has its own page and its own reason the first time; a row of moves is always on one page, after the arrows that say what it will do (#259). "advanced": what to do.
 import { STEPS, next } from './engine.js';
 import { carried, movedTo } from './draw.js';
 import { NAMES } from './legal.js';
@@ -158,7 +158,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
   }
 
   /** A case: words[k] before its part number k. arrows[k]: what this part does (the kinds in arrows.js), shown with the last of its words, or with the name of its first turn if there
-   *  are none; gone when that turn starts. also[k]: pieces that are orange only in this part. A row of moves is slow the first time (one move for each Next) and flowing after that. */
+   *  are none; gone when that turn starts. also[k]: pieces that are orange only in this part. All moves of a row are on one page (#259): first the words and the arrows say what they will do. The first time the Beginner hears "Now do the moves" and has a moment before them. */
   function play(name, parts, words, marks, tail = null, arrows = [], also = []) {
     parts.forEach((moves, k) => {
       const plain = marks, more = (also[k] || []).filter(m => !marks.some(o => o.at === m.at && o.colour === m.colour)), gone = !!k && !!also[k - 1];
@@ -167,9 +167,7 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
       const fresh = slow && moves.length > 1 && !known.has('row ' + row), again = slow && moves.length > 1 && !fresh && !k && !told.has(row);
       known.add('row ' + row); if (again) told.add(row);
       marks = [...marks, ...more];
-      if (!fresh) { step({ ...base, title: row, acts: [...said, ...(again ? [SAY.same] : []), ...row1, ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(plain, moves); return; }
-      moves.forEach((m, i) => { step({ ...base, title: row, at: i, acts: [...(i ? [] : [...said, SAY.moves]), ...turns([m]), ...(i === moves.length - 1 ? done : [])], before: marks, marks: after(marks, [m]) }); marks = after(marks, [m]); });
-      marks = after(plain, moves);
+      step({ ...base, title: row, acts: [...said, ...(again ? [SAY.same] : fresh ? [SAY.moves, { rest: true }] : []), ...row1, ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(plain, moves);
     });
   }
   /** The round arrow for turns that only bring something to where it must be: from the orange piece to where it goes. Of two, the one that ends on the left. */
