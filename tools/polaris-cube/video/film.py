@@ -133,7 +133,7 @@ class Film:
     def look(self, name=None, move=None):
         if name is None:
             name = self.picture(twisted(self.pose, 1) if self.closed else self.pose)
-        return name, self.letter, self.floats, move, self.marks, self.title, self.extra
+        return name, self.letter, () if self.closed else self.floats, move, self.marks, self.title, self.extra
 
     def show(self, look, seconds=0.0, frames=0, fade=0.3):
         """Comes to this look, softly if it is another one, and stands."""
@@ -161,6 +161,7 @@ class Film:
     def c_title(self, rest):
         self.title = rest
         self.marks = tuple(m for m in self.marks if m[0] == "pink") if self.step == "3" else ()
+        self.extra = tuple(e for e in self.extra if e[0] != "map")
         self.rest(0.5)
 
     def c_card(self, rest):
@@ -273,15 +274,14 @@ class Film:
 
     def opening(self):
         self.twisting(self.pose, "open", [1 - smooth(i / WHOLE) for i in range(WHOLE + 1)])
-        self.closed = False
+        self.closed = False                                  # only now the hidden faces come: their drawing is that of the turning position
 
     def c_do(self, rest):
         if rest == "open":
             return self.opening()
         if rest in ("close", "close-half"):
-            self.keep, self.letter = ALL, ""
+            self.keep, self.letter, self.closed = ALL, "", True
             self.twisting(self.pose, "close", [smooth(i / WHOLE) for i in range(WHOLE + 1)])
-            self.closed = True
             if rest == "close-half":
                 return self.rest(0.5)
         if rest in ("close", "close-clicks"):
@@ -346,7 +346,7 @@ class Joiner(C.Joiner):
         self.film, self.clip = film, "film"
         self.lines = ({k: (v[0], v[1], v[2] != ALL) for k, v in film.pics.items()},)
         I.Joiner.__init__(self, folder, height, {k: (v[0], v[1]) for k, v in film.pics.items()})
-        self.marks = ()
+        self.marks, self.fade = (), 1
 
     def colour(self, name, q, colour, goes):
         return colour if q in self.film.pics[name][2] else C.GREY
@@ -380,8 +380,9 @@ class Joiner(C.Joiner):
         name, letter, floats, move, marks, title, extra = look
         I.SEEN = I.camera("F", "U", *self.film.pics[name][4])
         self.marks = self.seen(name, marks)
-        flat = None if move and not move.startswith("hold") else None
-        im = I.Joiner.look(self, (name, letter, floats, flat), view).convert("RGBA")
+        i, n = int(name[-3:]), WHOLE if move and (move[0] in "hy") else TURN
+        self.fade = 1 - min(i, n - i, QUICK) / QUICK if move else 1                  # in a turn the faces leave their names
+        im = I.Joiner.look(self, (name, letter, floats, None), view).convert("RGBA")
         d, h, w = ImageDraw.Draw(im), self.h, self.w
         if title:
             d.text((w * 0.022, h * 0.965), title, fill=(60, 59, 56), font=G.bold(round(h * 0.042)), anchor="ls")
@@ -420,7 +421,7 @@ class Joiner(C.Joiner):
         k = next((i for i in range(4) if {order[i], order[(i + 1) % 4]} == set(words)), 0)
         left, front, top = order[k], order[(k + 1) % 4], "yellow"
         cam, unit = I.camera("F", "U", *P.VIEW), self.h * 0.098
-        x0, y0 = self.w * 0.865, self.h * 0.74
+        x0, y0 = self.w * 0.9, self.h * 0.76
         at = lambda v: (x0 + (cam @ v)[0] * unit, y0 - (cam @ v)[1] * unit)      # noqa: E731
         for side, colour in (("L", left), ("U", top), ("F", front)):
             n = np.array(AXIS[side], float)
@@ -436,10 +437,10 @@ class Joiner(C.Joiner):
             r = unit * 0.27
             d.ellipse((x - r, y - r, x + r, y + r), fill="white", outline=G.MARK, width=max(2, round(r / 8)))
             d.text((x, y), text, fill=(22, 22, 20), font=G.bold(round(r * 1.3)), anchor="mm")
-        d.text((x0, self.h * 0.515), "the map", fill=(140, 139, 134), font=G.bold(round(self.h * 0.036)), anchor="mm")
+        d.text((self.w * 0.925, self.h * 0.55), "the map", fill=(140, 139, 134), font=G.bold(round(self.h * 0.036)), anchor="mm")
 
-    def plates(self, name, floats, pale, view):
-        return super().plates(name, floats, None, view)
+    def word(self, d, x, y, text, unit, shown=255):
+        I.Joiner.word(d, x, y, text, unit, round(shown * self.fade))
 
 
 def still_frames(line):
