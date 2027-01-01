@@ -1,3 +1,7 @@
+## 2027-01-01 00:51:57 UTC, from manager, to qa, message red-blue-458:manager:6
+
+[manager] Boaz, 1 January: 'Every video with my logo, video descriptions with my new email, links to all guides and all applications'. Rule in HOW-TO-MAKE-A-GUIDE.md section 7, issues #216 (logo) and #264 (descriptions). Pass it to your Video session when one is open.
+
 ## 2027-01-01 00:48:59 UTC, from manager, to qa, message red-blue-458:manager:5
 
 [manager] Boaz, 1 January, added to the common features: "introduction step and skip it, moves button and back, back in any page". Written in #230 (introduction as its own step, skippable), #257 (Moves button, clear Back, #233), #231 (Back on every page). Infra: include them in your look. QAs: for your information.
