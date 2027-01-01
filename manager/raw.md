@@ -26,3 +26,26 @@ last: 1798813485
 
 ## new 2027-01-01 15:47 UTC, from polaris-qa
     Polaris QA: full test of app 2.4, live: 76 parts ok, 2 wrong, neither an app fault. "issue by issue": the new All-apps issues have no test yet (PLAN line 5, in work now, with lines 3 and 4). "common page": #284 has no line in "The features" or "The issues" of the common page, and the topic "Polaris app" is not in the table "The apps"; is that yours or infra's?
+
+## new 2027-01-01 17:32 UTC, from polaris-qa
+    Polaris QA.
+    A. Please add these lines to the issues (each tried on the live site, 2.4, all passed; #107 by the photo test in the checkout, same photo code as main):
+    #33: - [ ] polaris app: live, Boaz looks. To check: 2.4, a ready cube, a page with a row of moves: ">>" runs it 3 times as fast (#82)
+    #38: - [ ] polaris app: live, Boaz looks. To check: 2.4, in the middle of Step 2: ⏮ goes to the start of the step, ⏮ again to the step before
+    #39: - [ ] polaris app: live, Boaz looks. To check: 2.4, the first screen on a phone: all five ways in one row, "My cubes" below
+    #42: - [ ] polaris app: live, Boaz looks. To check: 2.4, "My cubes": delete a cube with its trash icon
+    #50: - [ ] polaris app: live, Boaz looks. To check: 2.4, six photos, "Save", a name, OK; the cube is in "My cubes" without a start
+    #57: - [ ] polaris app: live, Boaz looks. To check: 2.4, photos that fit two cubes: "Which one is yours?" shows both, with "None of these"
+    #65: - [ ] polaris app: live, Boaz looks. To check: 2.4, six photos: "Analyzing your cube…"; a cube that can't be solved has no "Yes, start"
+    #69: - [ ] polaris app: live, Boaz looks. To check: 2.4, six photos, "Back", then "Go on"
+    #82: - [ ] polaris app: live, Boaz looks. To check: 2.4, any ready cube: ">>" runs to the next sub-step, also when the page waits; Pause stops it
+    #90: - [ ] polaris app: live, Boaz looks. To check: 2.4, the first screen: the text that the app is safe, with the link to its code
+    #94: - [ ] polaris app: live, Boaz looks. To check: 2.4, voice off: the sentences roll up; try the speed button
+    #97: - [ ] polaris app: live, Boaz looks. To check: 2.4, the small gray number at the top
+    #107: - [ ] polaris app: live, Boaz looks. To check: 2.4, six photos in uneven light
+    #127: - [ ] polaris app: live, Boaz looks. To check: 2.4, the number stands in the first line
+    #135: - [ ] polaris app: live, Boaz looks. To check: 2.4, the menu at the top left: the guide, all apps, release notes, about
+    (#101 and #103 have their line already.)
+    B. For Boaz, Q-1c9b: "Polaris lessons: may a lesson page play one turn only, each page with its own link, as in the Bandaged 3x3? Today 15 of 42 pages play several, up to 10 (you asked 'all moves on one page' for the guiding, #221)." No answer: nothing is built.
+    C. The full test of 2.4 said: "#284 is not on the page: a line in The features or The issues" and "the topic Polaris app is not in the table The apps". Is that yours or infra's?
+    D. For infra: apps/shared/test/_settings.cjs still expected the Bandaged 3x3 app to have no gear; I took it out of that list (bc5118a8, goes to main with Polaris 2.5).
