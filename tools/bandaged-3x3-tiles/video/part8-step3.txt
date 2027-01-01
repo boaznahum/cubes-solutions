@@ -9,40 +9,42 @@ card off
 title Step 3: the top layer
 text The bottom layer is ready. Hold the cube as before:|orange on top, white in front.
 during shadows left back bottom
-text The goal: the last three corners are home, and the cube is solved.
+text The goal: the last three long corners are home, and the cube is solved.
 goal 3 5 step3
-text They are all home, or none of them is.|So look at one corner only: the white-green-orange one.
+text They come home together.|So look at one corner only: the white-green-orange one.
 outline white-green-orange
 wait 0.5
-text Its home is top front left.
-wait 0.3
-text Now: it is top back left.|The goal: top front left.
+text Its home is top front left, and that is in the top loop.|So it needs no home gate: the top loop itself brings it home.
+outline place top front left
+wait 1
+text The number says how many times to do the top loop,|until the corner is home.
+times 3 = 1
+wait 2.5
+text Ours is top back left, at number 1. So one top loop.
 lies white-green-orange: top back left
-wait 0.3
-text Do the top circle, the same as in step 2.4.
 follow white-green-orange: R U R' F2 L F L' U' F
 speed 1.2
 do R U R' F2 L F L' U' F
 lies white-green-orange: top front left
 merge
-text It is home, and with it all the others. The cube is solved.
+text It is home, and with it the others. The cube is solved.
 outline none
 wait 1.5
 
-title Step 3: the other place
+title Step 3: two top loops
 text
 show before orange R U R' F2 L F L' U' F R U R' F2 L F L' U' F
 wait 1
-text Is your corner top back right? Then do the top circle twice.
+text Is your corner top back right? That is number 2: do the top loop twice.
 lies white-green-orange: top back right
-outline white-green-orange
-wait 1
+times 3 = 2
+wait 1.5
 text The first time.
 follow white-green-orange: R U R' F2 L F L' U' F
 speed 0.8
 do R U R' F2 L F L' U' F
 lies white-green-orange: top back left
-text Now it is top back left. Once more.
+text The second time.
 follow white-green-orange: R U R' F2 L F L' U' F
 do R U R' F2 L F L' U' F
 lies white-green-orange: top front left

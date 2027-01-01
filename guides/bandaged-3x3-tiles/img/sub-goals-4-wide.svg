@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 435" role="img" aria-label="The two goals of step 2.4: the white-green-red corner is top back left, the temporary destination; then it is home, bottom front left"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 435" role="img" aria-label="Step 2.4: the white-green-red corner is at its home gate, top back left; then it is home, bottom front left"><style>
 .ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#1d1d20}.go{stroke:#1f62c8;fill:none}.goh{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 @media screen and (prefers-color-scheme: dark){.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0a0a0c;stroke:#4a4a4e}.go{stroke:#8fb6f0}.goh{fill:#8fb6f0}}
-</style><text x="192" y="22" font-size="18" font-weight="600" class="ink" text-anchor="middle">Sub-goal</text>
-<text x="192" y="41" font-size="14" class="muted" text-anchor="middle">temporary: top back left</text>
+</style><text x="192" y="22" font-size="18" font-weight="600" class="ink" text-anchor="middle">The home gate</text>
+<text x="192" y="41" font-size="14" class="muted" text-anchor="middle">top back left</text>
 <polygon points="287.7,53.0 376.1,104.0 376.1,206.0 287.7,155.0" class="body"/>
 <text x="306" y="196" font-size="13" class="muted" text-anchor="middle">back</text>
 <polygon points="344.6,181.0 344.0,182.9 342.6,183.7 340.7,183.2 323.1,173.0 321.1,171.3 319.7,168.9 319.2,166.4 319.2,112.0 319.7,110.1 321.1,109.3 323.1,109.8 340.7,120.0 342.6,121.7 344.0,124.1 344.6,126.6" fill="#e9e93a"/>
@@ -28,8 +28,8 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-f
 <polygon points="243.6,142.6 245.0,141.2 245.0,139.6 243.6,138.2 195.9,110.6 193.4,109.8 190.6,109.8 188.2,110.6 169.9,121.2 168.5,122.6 168.5,124.2 169.9,125.6 217.6,153.1 220.1,153.9 222.9,153.9 225.3,153.1" fill="none" stroke="#ffffff" stroke-width="8.2" stroke-linejoin="round"/>
 <polygon points="243.6,142.6 245.0,141.2 245.0,139.6 243.6,138.2 195.9,110.6 193.4,109.8 190.6,109.8 188.2,110.6 169.9,121.2 168.5,122.6 168.5,124.2 169.9,125.6 217.6,153.1 220.1,153.9 222.9,153.9 225.3,153.1" fill="none" stroke="#ff2bd6" stroke-width="4.8" stroke-linejoin="round"/>
 <text x="133" y="302" font-size="13" class="muted" text-anchor="middle">front</text>
-<text x="576" y="22" font-size="18" font-weight="600" class="ink" text-anchor="middle">Main goal</text>
-<text x="576" y="41" font-size="14" class="muted" text-anchor="middle">home: bottom front left</text>
+<text x="576" y="22" font-size="18" font-weight="600" class="ink" text-anchor="middle">Home</text>
+<text x="576" y="41" font-size="14" class="muted" text-anchor="middle">bottom front left</text>
 <polygon points="671.8,53.0 760.1,104.0 760.1,206.0 671.8,155.0" class="body"/>
 <text x="690" y="196" font-size="13" class="muted" text-anchor="middle">back</text>
 <polygon points="728.6,181.0 728.1,182.9 726.7,183.7 724.8,183.2 707.1,173.0 705.2,171.3 703.8,168.9 703.3,166.4 703.3,112.0 703.8,110.1 705.2,109.3 707.1,109.8 724.8,120.0 726.7,121.7 728.1,124.1 728.6,126.6" fill="#e9e93a"/>

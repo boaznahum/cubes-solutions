@@ -1,6 +1,6 @@
 # Bandaged 3x3 with 2x1 tiles: the videos
 
-**Status (1 January 2027):** V1 (#252). All eight silent drawn films are in Drive, `My-Videos-ai/Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`, for Boaz to judge the story. No voice yet (after Gate 2); the realistic films are V2. Boaz's rules for a video: [`PRINCIPLES.md`](../../bandaged-5x5/video/PRINCIPLES.md) and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
+**Status (1 January 2027, evening):** V1 (#252), with the new story of the guide (b23ff5e5f): the home gate, the top loop, 2.1.1 straight home, the numbers on the loop, no turn of the whole cube in steps 2 and 3. The silent drawn films are in Drive, `My-Videos-ai/Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`, for Boaz to judge the story. No voice yet (after Gate 2); the realistic films are V2. The rules for a video: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
 
 **The words are those of the page on the site** (`guides/bandaged-3x3-tiles/index.html`), not of `words.json`.
 
@@ -12,6 +12,8 @@
 | `part1-story.txt` ... | the scripts, one per film |
 | `stills.py` | every scene of a script on sheets, in seconds |
 | `check.py` | the cube against the guide's model, and all commands, with made-up words: run it after a change here or in the guide's model |
+| `subtitle_width.py` | the subtitles that reach the address in the corner: run it after a change of a script |
+| `new_story_edit.py` | the one-time edit to the new story of 1 January, for the record |
 | `free_turns.py` | the free faces after some moves, to choose the moves of a script |
 | `drawn_films.sh` | the silent films, with a small copy for Drive and a sheet of pictures to look at |
 
@@ -31,6 +33,7 @@ As in the [2x2](../../2x2/video/README.md): `voice`, `room hebrew`, `solve FILE`
 | `cases last 3` / `cases off` | the guide's cubes of step 1 that need a sequence (`blue`, `orange`, `last`), each with its moves; the third one in blue |
 | `show before MOVES` / `show before orange MOVES` | the cube that these moves solve; `orange`: in the hold of steps 2 and 3 |
 | `way ...` | as `follow`, but the moves come later or not at all |
+| `times 2.1 = 1` | the guide's numbers on the cube: how many times to do the loop (`2.4`, `3`: the top loop) from each place, 0 in light blue. `= 1`: our corner is at number 1, or it stops |
 | `text` with nothing | no words, before another cube comes: picture first, then its sentence |
 | `outline blocks U` | pink round the blocks with a tile in the way of `U`; it stops if nothing is |
 | `follow yellow-green-red: F R F' ...` | what the moves will do, before they are done: the block pink, its new place light blue, a purple arrow. The place is worked out, not typed; the next `do` must bring it there |

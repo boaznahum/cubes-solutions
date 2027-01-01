@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "0101e"
+V = "0101h"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -24,7 +24,7 @@ code = lambda s: f"<code>{s}</code>"
 at_ = F.AT.get                                         # where a corner lies: "top front left"
 corner = lambda p: f"the {p} corner"
 big = lambda s: s[0].upper() + s[1:]
-NAMED = {"loop": "the loop", "back": "home at the back", "front": "home in front", "top": "the top circle", "swap": "home on the left"}
+NAMED = {"loop": "the loop", "straight": "straight home (step 2.1.1)", "back": "from the gate home (step 2.1.3)", "front": "from the gate home (step 2.2.2)", "top": "the top loop", "swap": "from the gate home (step 2.4.2)"}
 link = lambda n: f'<a href="#t-{n}">turn by turn</a>'
 do = lambda n: f"{code(L[n])} ({link(n)})"
 
@@ -60,9 +60,9 @@ def moves():
 
 
 def turn_by_turn():
-    follow = {"loop": M.WGR, "back": M.YGR, "front": M.WBR, "top": M.WGO, "swap": M.WGR}
+    follow = {"loop": M.WGR, "straight": M.YGR, "back": M.YGR, "front": M.WBR, "top": M.WGO, "swap": M.WGR}
     out = []
-    for n, seq in ((n, s) for n, s in L.items() if n in NAMED):
+    for n, seq in ((n, L[n]) for n in NAMED):
         out.append(f'<h3 id="t-{n}">{big(NAMED[n])}: {code(seq)}</h3>')
         k = 6 if len(seq.split()) > 8 else 9
         out.append(fig(f"t-{n}-a", f"The cube before each turn; the arrow is the turn to do now. Outlined: {corner(follow[n])}, so that you can follow it.") + "\n  " + BACK)
@@ -71,39 +71,33 @@ def turn_by_turn():
     return "\n  ".join(out)
 
 
-def now(step, words, second="", outside="", other=""):
-    """The "Now" sentences with their pictures. words: what to say at the place where it stops; second: a heading before that place; outside: the place that is not in the loop; other: another way home, after that place."""
+def times(step):
+    """The corner is at one of these places; the number there says how many times to do the loop. No list, no picture for each place (Boaz, 1 January: "Why you complvated it so much")."""
+    _, nm, goal, last = F.GO_HOME[step]
+    part, n = f"2.{step}" if step < 5 else "3", len(F.times(step))
+    there = "at the home gate" if last else "home"
+    return (f"<p>The corner is at one of these {'five' if n == 5 else 'three'} places. <strong>The number says how many times to do {NAMED[nm]}</strong> until the corner is {there}:</p>\n  "
+            f"<p>{do(nm)}</p>\n  " + fig(f"times-{step}", f"How many times to do {NAMED[nm]}. 0: the corner is {there} already, {at_(goal)}.", f' data-times="{part}"') + "\n  " + BACK)
+
+
+def now(step):
+    """The end of a step: from the home gate home, and the goal."""
     pair, nm, goal, last = F.GO_HOME[step]
-    rows, out = F.now(step), []
-    part = f"2.{step}" if step < 5 else "3"
-    out.append("<p><strong>Where is it now?</strong> Start there, and go on down until it is home:</p>\n  <ul>" + outside
-               + "".join(f'\n    <li><a href="#{n}">{at_(x)}</a></li>' for n, x, s, _ in rows if s) + "\n  </ul>\n  " + BACK)
-    for n, x, s, y in rows:
+    part, out = f"2.{step}" if step < 5 else "3", []
+    for n, x, s, y in F.now(step)[-2 if last else -1:]:
         head = f"Now it is {at_(x)}."
         if s:
-            say = words + " Bring it home:" if s == last else f"Do {NAMED[s]}:"
-            out += [second] if second and s == last else []
-            out.append(f'<p id="{n}"><strong>{head}</strong> {say} {do(s)}</p>\n  '
-                       + fig(n, f"Where the {'sequence' if s == last else NAMED[s][4:]} takes it: to {at_(y)}.", f' data-now="{part}"') + "\n  " + BACK)
+            out.append(f'<p id="{n}"><strong>{head}</strong> This is the home gate. Bring it home: {do(s)}</p>\n  '
+                       + fig(n, f"Where the sequence takes it: to {at_(y)}.", f' data-now="{part}"') + "\n  " + BACK)
         else:
-            out += [other] if other else []
-            then = f"Step {part} is finished.</strong> Go on with step {'2.' + str(step + 1) if step < 4 else '3'}." if step < 5 else "The cube is solved.</strong>"
+            then = f"Step {part} is finished.</strong> Go on with <a href=\"#{'part-' + str(step + 1) if step < 4 else 'top'}\">step {'2.' + str(step + 1) if step < 4 else '3'}</a>." if step < 5 else "The cube is solved.</strong>"
             out.append(f'<p><strong>{head} It is home. {then}</p>\n  '
                        + fig(n, f"{big(corner(pair))} is home." if step < 5 else "The solved cube.", f' data-now="{part}"') + "\n  " + BACK)
     return "\n  ".join(out)
 
 
-SECOND_2 = f"""<h4 id="home-2">Step 2.2.2: from there to its home</h4>
-  <p><strong>Now:</strong> the corner is bottom front left.</p>
-  <p><strong>Main goal:</strong> the corner is home, bottom front right.</p>
-  <p><strong>What to do:</strong> {code(L["front"])}. Or use only the loop: go to <a href="#only-loop">the other way</a>.</p>
-  <p>It is easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F.</p>"""
-SECOND_4 = f"""<h4 id="home-4">Step 2.4.2: from there to its home</h4>
-  <p><strong>Now:</strong> the corner is top back left.</p>
-  <p><strong>Main goal:</strong> the corner is home, bottom front left.</p>
-  <p><strong>What to do:</strong> {code(L["swap"])}.</p>"""
-OTHER_2 = f"""<p id="only-loop"><strong>The other way, only with the loop.</strong> Is the corner still bottom front left? Do {code("y' x'")}, the loop once, and {code("x y")}. After {code("y' x'")} blue is on top and orange in front. The picture shows all of it: follow the blue arrows.</p>
-  """ + fig("loop-home", "Before, the algorithm, after ... until the corner is home. The arrows show what the next algorithm does.", ' data-flow="2.2.2"') + "\n  " + BACK
+GATE = "Bring it to the home gate"                      # the same two names in 2.1, 2.2 and 2.4 (Boaz, 1 January)
+HOME = "Bring it home"
 
 
 def colours(p):
@@ -175,10 +169,10 @@ def page():
   {BACK}
 
   <h2 id="parts">The parts and their names</h2>
-  <p>The names are those of every 3x3: <strong>corners</strong> and <strong>centres</strong>. Only, here most of them have an edge stuck to them.</p>
+  <p>The names are those of every 3x3: <strong>corners</strong> and <strong>centres</strong>. Only, here most of them have an edge stuck to them. In this guide "corner" alone always means a long corner.</p>
   <table class="tight">
     <tr><th>Name</th><th>How many</th><th>What it is</th><th>Its tiles</th></tr>
-    <tr><td><strong><a href="#parts-corner">Corner</a></strong></td><td>7</td><td>a corner, with the edge next to it stuck to it</td><td>2 long, 1 small</td></tr>
+    <tr><td><strong><a href="#parts-corner">Long corner</a></strong></td><td>7</td><td>a corner, with the edge next to it stuck to it</td><td>2 long, 1 small</td></tr>
     <tr><td><strong><a href="#parts-others">Single corner</a></strong></td><td>1</td><td>a corner with nothing stuck to it</td><td>3 small</td></tr>
     <tr><td><strong><a href="#parts-centres">Centre</a></strong></td><td>4</td><td>a centre, with an edge stuck to it</td><td>1 long, 1 small</td></tr>
     <tr><td><strong><a href="#parts-others">Red and yellow centre</a></strong></td><td>1</td><td>two centres, stuck together by the edge between them</td><td>2 long</td></tr>
@@ -186,8 +180,8 @@ def page():
   <p>In the pictures below only the part with the name is in colour. A hidden face floats beside the cube, as if you saw through it.</p>
   {BACK}
 
-  <h3 id="parts-corner">The corners</h3>
-  <p><strong>Each corner has one edge stuck to it.</strong> Two long tiles lie across both, round the corner of the cube, and hold them together. A small tile sits on the third face of the corner. They always move as one piece, so forget the edge: <strong>it comes along with its corner</strong>.</p>
+  <h3 id="parts-corner">The long corners</h3>
+  <p><strong>Each long corner has one edge stuck to it.</strong> Two long tiles lie across both, round the corner of the cube, and hold them together. A small tile sits on the third face of the corner. They always move as one piece, so forget the edge: <strong>it comes along with its corner</strong>.</p>
   {fig("pair", "One corner, outlined. C is the corner, E the edge that is stuck to it. After a turn of the right face they are still together.")}
   {BACK}
   <p>A corner has three colours, and <strong>these three colours are its name</strong>: white-green-red, for example.</p>
@@ -250,21 +244,22 @@ def page():
   {BACK}
   <p><strong>What there is to remember:</strong></p>
   <ul>
-    <li>for step 1: three centres, one after the other, and then one picture;</li>
-    <li>for step 2: <strong>the loop</strong>, {code(L["loop"])}, and three short ways home;</li>
-    <li>for step 3: one circle, done once or twice.</li>
+    <li>for step 1: three centres, one after the other, and then the single corner, with one picture;</li>
+    <li>for step 2: <strong>the loop</strong>, {code(L["loop"])}, and four short ways home;</li>
+    <li>for steps 2.4 and 3: <strong>the top loop</strong>, {code(L["top"])}.</li>
   </ul>
-  <p>A whole solve takes about 80 turns. The <a href="#advanced">advanced way</a> replaces steps 2 and 3 and needs about 40 turns instead of 73, but it has 19 sequences.</p>
+  <p>A whole solve takes about 80 turns. The <a href="#advanced">advanced way</a> replaces steps 2 and 3 and needs about 40 turns instead of 71, but it has 19 sequences.</p>
   {BACK}
 
   <h2 id="read">How to read a picture</h2>
   <p>An example, from step 2:</p>
-  {fig("now-1-1", "The corner is bottom back right. The moves take it to top back right.")}
+  {fig("now-1-5", "The corner is top front left. The moves take it to bottom back left.")}
   {BACK}
   <ul>
     <li><strong>Pink outline:</strong> the part to look at now. Find it on your cube.</li>
     <li><strong>Light blue outline:</strong> where it goes.</li>
     <li><strong>Purple arrow:</strong> the way it goes. In a picture of one turn: which way to turn.</li>
+    <li><strong>A number on a corner:</strong> how many times to do the loop, when the corner is there.</li>
     <li><strong>Grey:</strong> doesn't matter now. Your cube can have any colour there.</li>
     <li><strong>The faces beside the cube:</strong> left, back and bottom, which you can't see from the front. You see them as if you look through the cube.</li>
     <li><strong>Blue arrow between two cubes:</strong> do the moves beside it. Then your cube looks like the next one.</li>
@@ -294,16 +289,23 @@ def page():
 
   <h3 id="shape-rule">What to do</h3>
   <p>Like on a 3x3 cube, you begin with white. Hold the cube with <strong>white on top, blue in front, orange on the right</strong>, all the time.</p>
+  <p><strong>The story:</strong> four pieces go to their places, one after the other. First three centres, then the single corner:</p>
+  <ul>
+    <li><a href="#part-white">Step 1.1</a>: the white centre points left.</li>
+    <li><a href="#part-blue">Step 1.2</a>: the blue centre points down.</li>
+    <li><a href="#part-orange">Step 1.3</a>: the orange centre points to the back.</li>
+    <li><a href="#part-last">Step 1.4</a>: the single corner comes to its place, in the middle, where the three faces meet.</li>
+  </ul>
   <p>A face doesn't turn? <strong>Push the faces at the single corner.</strong> Only these can turn.</p>
   <p><strong>The centre</strong> of a face is the long tile in its middle. It points to the edge that it covers. Other long tiles of the same colour don't count.</p>
 
-  <h4 id="part-white">Step 1.1: White</h4>
+  <h4 id="part-white">Step 1.1: the white centre</h4>
   <p>Turn white until the white <strong>centre</strong> points <strong>left</strong>.</p>
   <p>White doesn't turn? Turn another face, until white turns. Three turns are always enough.</p>
   {fig("part-1", "The white centre points left.")}
   {BACK}
 
-  <h4 id="part-blue">Step 1.2: Blue</h4>
+  <h4 id="part-blue">Step 1.2: the blue centre</h4>
   <p>From now on, don't turn white.</p>
   <p>Turn blue until the blue <strong>centre</strong> points <strong>down</strong>.</p>
   <p>It points down already? Go to <a href="#part-orange">step 1.3</a>.</p>
@@ -312,23 +314,26 @@ def page():
   {BACK}
   <p><strong>Only white turns, nothing else?</strong> Then your cube is number 1, 3 or 4 here. Look where the single corner is (outlined).</p>
   <p><strong>Only white and green turn?</strong> Then it is number 2. Turn green until your cube looks like the picture.</p>
-  <p>Do the moves above the picture. Then the cube is ready, and step 1 is finished: go to <a href="#new-hold">the new hold</a>.</p>
+  <p>Do the moves above the picture. They also bring the single corner to its place. Then the cube is ready, and step 1 is finished: jump to <a href="#new-hold">the new hold</a>.</p>
   {fig("part-blue", "Blue doesn't turn: four cubes, each with its moves.")}
   {BACK}
 
-  <h4 id="part-orange">Step 1.3: Orange</h4>
+  <h4 id="part-orange">Step 1.3: the orange centre</h4>
   <p>From now on, don't turn white and blue.</p>
   <p>Turn orange until the orange <strong>centre</strong> points <strong>to the back</strong>.</p>
   <p>It points to the back already? Go to <a href="#part-last">step 1.4</a>.</p>
   {fig("part-3", "The orange centre points to the back, and white and blue are still right.")}
   {BACK}
+  <p><strong>The single corner is not in its place yet? That is right.</strong> <a href="#part-last">Step 1.4</a> brings it.</p>
   <p><strong>Orange doesn't turn?</strong> Turn green, until orange turns.</p>
-  <p><strong>Green doesn't turn either?</strong> Then your cube is one of these nine. Look where the single corner is (outlined), find your cube, and do its moves. Then the cube is ready, and step 1 is finished: go to <a href="#new-hold">the new hold</a>.</p>
+  <p><strong>Green doesn't turn either?</strong> Then your cube is one of these nine. Look where the single corner is (outlined), find your cube, and do its moves. They also bring the single corner to its place. Then the cube is ready, and step 1 is finished: jump to <a href="#new-hold">the new hold</a>.</p>
   {fig("part-orange", "Orange and green don't turn: nine cubes, each with its moves.")}
   {BACK}
 
-  <h4 id="part-last">Step 1.4: The last moves</h4>
-  <p>The three centres are right. Now only ten cubes are possible. One is <a href="#ready">ready</a>. The other nine are here: find yours and do its moves. Then go to <a href="#new-hold">the new hold</a>.</p>
+  <h4 id="part-last">Step 1.4: the single corner</h4>
+  <p>The three centres are right. Now the single corner goes to its place: on top, in front, on the right.</p>
+  <p>Is it there already? Then the cube is <a href="#ready">ready</a>: jump to <a href="#new-hold">the new hold</a>.</p>
+  <p>If not, your cube is one of these nine. Find where the single corner is now, and do the moves of that cube. Then the single corner is in its place, the cube is ready, and step 1 is finished: go to <a href="#new-hold">the new hold</a>.</p>
   {fig("part-last", "White, blue and orange are right: nine cubes, each with its moves. Look first where the single corner is (outlined). You don't see it? Then it is behind.")}
   {BACK}
 
@@ -356,8 +361,6 @@ def page():
   {fig("loop", "One loop: each arrow shows where a corner goes. Only two corners are not in the loop: the grey ones, bottom front right and bottom back left.")}
   <p>So you can bring a corner to any of these five places: do the loop, look where the corner is, and do the loop again.</p>
   {BACK}
-  <p><strong>Your corner is not in the loop? Turn the whole cube</strong>, with the single corner still on top, in front, on the right. Then the same loop runs through other corners, and yours is in it. Afterwards turn the cube back.</p>
-  <p>Only one corner is never in the loop, however you turn the cube: the one opposite the single corner, bottom back left.</p>
   <p><strong>Shorter:</strong> 4 loops do the same as 1 loop backwards, {code("U F2 R F' U' R' F'")}.</p>
   {BACK}
 
@@ -378,97 +381,80 @@ def page():
   {BACK}
 
   <h3 id="part-1">Step 2.1: the {a} corner</h3>
-  <p>{colours(a)} Is it home already? Go to <a href="#part-2">step 2.2</a>.</p>
+  <p>{colours(a)} Is it home already? Jump to <a href="#part-2">step 2.2</a>.</p>
   {matters(a, [])}
-  {fig("p1-goal", f"The main goal of step 2.1: {corner(a)} is home, {at_(a)}.")}
+  {fig("p1-goal", f"The goal of step 2.1: {corner(a)} is home, {at_(a)}.")}
   {BACK}
-  <p><strong>The story:</strong> the home of this corner is <strong>not in the loop</strong>. So the loop brings it to a <strong>temporary destination</strong>, top front left, and from there one sequence brings it home. Maybe the corner itself is not in the loop either. Then you first bring it in. So there are two sub-goals on the way to the main goal:</p>
-  <ul>
-    <li><a href="#stuck">Step 2.1.1</a>, <strong>sub-goal 1:</strong> bring it into the loop. (Is it there already? Skip this.)</li>
-    <li><a href="#loop-1">Step 2.1.2</a>, <strong>sub-goal 2:</strong> the loop brings it to the temporary destination, top front left.</li>
-    <li><a href="#home-1">Step 2.1.3</a>, <strong>main goal:</strong> from there, bring it home, bottom back left.</li>
-  </ul>
-  {fig("sub-goals-1", "The two sub-goals and the main goal of step 2.1.")}
+  <p><strong>The story:</strong> the way home goes through the <strong>home gate</strong>, top front left. The loop brings the corner to the gate, and from there one move takes it home.</p>
+  <p>Two places are not in the loop. One is the home of this corner. The other one is <strong>bottom front right</strong>. Is the corner there? Then another move takes it straight home.</p>
+  {fig("sub-goals-1", "The home gate of step 2.1, and home.")}
   {BACK}
-  <h4 id="stuck">Step 2.1.1: into the loop</h4>
-  <p><strong>Now:</strong> the corner is anywhere, in the loop or not.</p>
-  <p><strong>Sub-goal 1:</strong> the corner is in the loop.</p>
-  <p><strong>What to do:</strong> look at <strong>bottom front right</strong>. It is the only place that is not in the loop. Is your corner there?</p>
-  <ul>
-    <li><strong>No:</strong> it is in the loop already. Do nothing here, go to <a href="#loop-1">step 2.1.2</a>.</li>
-    <li><strong>Yes:</strong> do {code("x y")}, the loop, the loop again, and {code("y' x'")}. The picture shows all of it: follow the blue arrows.</li>
-  </ul>
-  <p>{code("x")} turns the whole cube the way of {code("R")}, {code("y")} turns the whole cube the way of {code("U")}. After {code("x y")} white is on top and blue in front.</p>
-  {BACK}
-  {fig("into-loop", "Before, the algorithm, after, the next algorithm, after ... until the corner is in the loop. The arrows show what the next algorithm does.", ' data-flow="2.1.1"')}
-  {BACK}
-  <p>Now the corner is <strong>top front left</strong>. That is the temporary destination already, so skip step 2.1.2 and go to <a href="#home-1">step 2.1.3</a>.</p>
 
-  <h4 id="loop-1">Step 2.1.2: the loop, to the temporary destination</h4>
-  <p><strong>Now:</strong> the corner is in the loop.</p>
-  <p><strong>Sub-goal 2:</strong> the corner is top front left.</p>
-  <p><strong>What to do:</strong> do the loop, {code(L["loop"])}, again and again, until the corner is top front left.</p>
-  {fig("loop", "What one loop does: every corner goes along its arrow, to the next place.")}
+  <h4 id="stuck">Step 2.1.1: is it bottom front right?</h4>
+  <p><strong>No:</strong> go to <a href="#loop-1">step 2.1.2</a>.</p>
+  <p><strong>Yes:</strong> do {do("straight")}</p>
+  {fig("straight", "Where the sequence takes it: straight home, to bottom back left.", ' data-straight="2.1"')}
   {BACK}
-  {now(1, "This is the temporary destination: sub-goal 2 is reached.", '<h4 id="home-1">Step 2.1.3: from there to its home</h4>\n  <p><strong>Now:</strong> the corner is top front left.</p>\n  <p><strong>Main goal:</strong> the corner is home, bottom back left.</p>', '\n    <li><strong>bottom front right</strong>: not in the loop. <a href="#stuck">Step 2.1.1</a> first.</li>')}
+  <p>Now it is home. Jump to <a href="#part-2">step 2.2</a>.</p>
+
+  <h4 id="loop-1">Step 2.1.2: {GATE[0].lower() + GATE[1:]}</h4>
+  <p>Here the corner is <strong>always in the loop</strong>: its home and bottom front right are finished already.</p>
+  {times(1)}
+  <h4 id="home-1">Step 2.1.3: {HOME[0].lower() + HOME[1:]}</h4>
+  {now(1)}
 
   <h3 id="part-2">Step 2.2: the {b} corner</h3>
-  <p>{colours(b)} Is it home already? Go to <a href="#part-3">step 2.3</a>.</p>
+  <p>{colours(b)} Is it home already? Jump to <a href="#part-3">step 2.3</a>.</p>
   {matters(b, [a])}
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
-  <p><strong>The story:</strong> two places are not in the loop. In one of them, bottom back left, the corner of step 2.1 is already home. The other one is <strong>the home of this corner</strong>. So your corner is always in the loop, but its home is not. The loop brings it to a <strong>temporary destination</strong>, bottom front left, and from there one sequence brings it home. So there is one sub-goal on the way to the main goal:</p>
-  <ul>
-    <li><a href="#loop-2">Step 2.2.1</a>, <strong>sub-goal:</strong> the loop brings it to the temporary destination, bottom front left.</li>
-    <li><a href="#home-2">Step 2.2.2</a>, <strong>main goal:</strong> from there, bring it home, bottom front right.</li>
-  </ul>
-  {fig("sub-goals-2", "The sub-goal and the main goal of step 2.2.")}
+  <p><strong>The story:</strong> the home of this corner is not in the loop. It is the last one like that: the other one was the home of {corner(a)}, and that corner is home now. So if this corner is not home, <strong>it must be in the loop</strong>.</p>
+  <p>Its <strong>home gate</strong> is bottom front left. The loop brings it there, and from there one move takes it home.</p>
+  {fig("sub-goals-2", "The home gate of step 2.2, and home.")}
   {BACK}
-  <h4 id="loop-2">Step 2.2.1: the loop, to the temporary destination</h4>
-  <p><strong>Now:</strong> the corner is in the loop.</p>
-  <p><strong>Sub-goal:</strong> the corner is bottom front left.</p>
-  <p><strong>What to do:</strong> do the loop, {code(L["loop"])}, again and again, until the corner is bottom front left.</p>
-  {now(2, "This is the temporary destination: the sub-goal is reached.", SECOND_2, other=OTHER_2)}
+  <h4 id="loop-2">Step 2.2.1: {GATE[0].lower() + GATE[1:]}</h4>
+  {times(2)}
+  <h4 id="home-2">Step 2.2.2: {HOME[0].lower() + HOME[1:]}</h4>
+  <p>The move is easy to remember: it is the loop, only each letter is the next one: F → U, U → R, R → F.</p>
+  {now(2)}
 
   <h3 id="part-3">Step 2.3: the {c} corner</h3>
-  <p>{colours(c)} Is it home already? Go to <a href="#part-4">step 2.4</a>.</p>
+  <p>{colours(c)} Is it home already? Jump to <a href="#part-4">step 2.4</a>.</p>
   {matters(c, [a, b])}
   {fig("p3-goal", f"The goal of step 2.3: {corner(c)} is home, {at_(c)}.")}
   {BACK}
-  <p><strong>The story:</strong> the corner is in the loop, and <strong>its home too</strong>. So the loop alone brings it home.</p>
-  <p><strong>Now:</strong> the corner is in the loop.</p>
-  <p><strong>Main goal:</strong> the corner is home, bottom back right. There are no sub-goals here.</p>
-  <p><strong>What to do:</strong> do the loop, {code(L["loop"])}, again and again, until the corner is home.</p>
-  {now(3, "")}
+  <p><strong>The story:</strong> the two places that are not in the loop are full: their corners are home. So if this corner is not home, <strong>it must be in the loop</strong>.</p>
+  <p><strong>Its home is in the loop too</strong>, the first one like that. So it needs no home gate: the loop itself brings it home.</p>
+  {times(3)}
+  {now(3)}
+  <p><strong>From now on, don't use the loop any more.</strong> It would take this corner away from its home.</p>
 
   <h3 id="part-4">Step 2.4: the {d} corner</h3>
-  <p>{colours(d)} Is it home already? Go to <a href="#top">step 3</a>.</p>
+  <p>{colours(d)} Is it home already? Jump to <a href="#top">step 3</a>.</p>
   {matters(d, [a, b, c])}
   {fig("p4-goal", f"The goal of step 2.4: {corner(d)} is home, {at_(d)}.")}
   {BACK}
-  <p><strong>The story:</strong> no loop now, it would move a corner that is home. <strong>The top circle</strong> moves only the three corners on top. It brings the corner to a <strong>temporary destination</strong>, top back left, and from there one sequence brings it home. So there is one sub-goal on the way to the main goal:</p>
-  <ul>
-    <li><a href="#top-circle-4">Step 2.4.1</a>, <strong>sub-goal:</strong> the top circle brings it to the temporary destination, top back left.</li>
-    <li><a href="#home-4">Step 2.4.2</a>, <strong>main goal:</strong> from there, bring it home, bottom front left.</li>
-  </ul>
-  {fig("sub-goals-4", "The sub-goal and the main goal of step 2.4.")}
+  <p><strong>The story:</strong> this is the last corner of the bottom layer. The other three are home, so if this one is not home, <strong>it must be on top</strong>.</p>
+  <p>Its home is in the loop, but we can't use the loop any more: it would move {corner(c)}. So we use another loop, <strong>the top loop</strong>. It moves only the three long corners on top.</p>
+  {fig("top", "What one top loop does: the three long corners on top go along their arrows, to the next place.")}
   {BACK}
-  <h4 id="top-circle-4">Step 2.4.1: the top circle, to the temporary destination</h4>
-  <p><strong>Now:</strong> the corner is on top, at one of three places.</p>
-  <p><strong>Sub-goal:</strong> the corner is top back left.</p>
-  <p><strong>What to do:</strong> do the top circle, {code(L["top"])}, until the corner is top back left.</p>
-  {now(4, "This is the temporary destination: the sub-goal is reached.", SECOND_4)}
+  <p>Its <strong>home gate</strong> is top back left, and that is in the top loop. The top loop brings the corner there, and from there one move takes it home.</p>
+  {fig("sub-goals-4", "The home gate of step 2.4, and home.")}
+  {BACK}
+  <h4 id="top-circle-4">Step 2.4.1: {GATE[0].lower() + GATE[1:]}</h4>
+  {times(4)}
+  <h4 id="home-4">Step 2.4.2: {HOME[0].lower() + HOME[1:]}</h4>
+  {now(4)}
 
   <h2 id="top">{STEP[2]}</h2>
   <p>Hold the cube as in step 2: orange on top, white in front. Look for the corner with these three colours: <strong>white, green and orange</strong>. Its home is <strong>top front left</strong>. Is it home already? Then the cube is solved.</p>
   <p><strong>Matters:</strong> the three corners on top, and that the bottom layer stays as it is.<br><strong>Doesn't matter:</strong> nothing any more.</p>
   {fig("goal-3", f"The goal of step 3: {corner(M.WGO)} is home, {at_(M.WGO)}, and the cube is solved.")}
   {BACK}
-  <p><strong>The story:</strong> only the three corners on top are left. They are all home, or none of them is. <strong>The top circle</strong> moves just these three, each to the next place. So when one of them comes home, <strong>all three come home</strong>. You look at one corner only.</p>
-  <p><strong>Now:</strong> the bottom layer is ready. The white-green-orange corner is on top, but not home.</p>
-  <p><strong>Main goal:</strong> the corner is home, top front left, and the cube is solved. There are no sub-goals here.</p>
-  <p><strong>What to do:</strong> do the top circle, {code(L["top"])}, until the corner is home. That is once or twice.</p>
-  {now(5, "")}
+  <p><strong>The story:</strong> the bottom layer is ready, so this corner <strong>must be on top</strong>. Its home is in the top loop. So, as in step 2.3, it needs no home gate: the top loop itself brings it home.</p>
+  <p>The other two long corners on top come home with it. So you look at one corner only.</p>
+  {times(5)}
+  {now(5)}
 
   <h2 id="turn-by-turn">Every sequence, turn by turn</h2>
   <p>Orange on top, white in front, blue on the right.</p>
@@ -476,14 +462,14 @@ def page():
   {turn_by_turn()}
 
   <h2 id="advanced">The advanced way</h2>
-  <p>By <a href="{JAAP}">Jaap Scherphuis</a>. It replaces steps 2 and 3: <strong>one corner after the other goes straight home</strong>, each with a sequence of its own. That is 19 sequences, but only about 40 turns in place of 73, and never more than 59.</p>
+  <p>By <a href="{JAAP}">Jaap Scherphuis</a>. It replaces steps 2 and 3: <strong>one corner after the other goes straight home</strong>, each with a sequence of its own. That is 19 sequences, but only about 40 turns in place of 71, and never more than 59.</p>
   <p>It begins with the right shape: do <a href="#shape">step 1</a> first. The <a href="#new-hold">hold</a> with orange on top is the same as in steps 2 and 3. His page holds the cube another way, so there the same sequences have other letters. It also has a second solution, which is easier to remember, and another way to the shape.</p>
   {BACK}
   {advanced()}
 
   <h2 id="sources">Sources and assumptions</h2>
   <ul>
-    <li>Steps 2 and 3: <a href="{WEB}">Bandaged Cube</a> on Multiwingspan, Twisting Puzzles. The order of the corners, the loop, the top circle and the last way home are from there. The first way home (step 2.1) is a shorter one of our own.</li>
+    <li>Steps 2 and 3: <a href="{WEB}">Bandaged Cube</a> on Multiwingspan, Twisting Puzzles. The order of the corners, the loop, the top loop and the last way home are from there. The first way home (step 2.1) is a shorter one of our own.</li>
     <li>The advanced way: <a href="{JAAP}">Bicube / Bandaged Rubik's Cube</a> on Jaap's Puzzle Page, solution 1, written here for our hold.</li>
     <li>Step 1 and all pictures are our own.</li>
     <li><strong>The name:</strong> Jaap's page calls this puzzle Bicube, and Multiwingspan calls it Meffert's Bandaged Cube.</li>

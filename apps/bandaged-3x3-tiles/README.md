@@ -1,10 +1,10 @@
-# Bandaged 3x3 with long tiles: the app
+# Bicube (bandaged) 3x3: the app
 
 Under construction (#247 to #249). The common page for all apps: [`how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md`](../../how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md).
 
 - **Everything about the cube comes from the guide** when the page opens: `cube.json` and `look.json` in `guides/bandaged-3x3-tiles/`. The method is in `src/engine.js`: the three steps of the page since 0.4, and Jaap Scherphuis's way as Advanced; its tables are those of `model.py`, and `test/same_solution.py` compares them and plays all shapes and exchanges there. The sentences are in `src/guide.js`, in the page's words; `words.json` is not read any more.
 - **A letter is a place:** after step 1 the drawn cube is really turned (`y' x'`), so U is orange from then on, also in the engine.
-- **Beginner or Advanced** at any moment: the pages up to here stay, the rest comes from the other way (`pagesOf` in `src/parts.js`). A cube kept by a version before 0.4 begins at its first page (`METHOD`).
+- **Beginner or Advanced** at any moment: the pages up to here stay, the rest comes from the other way (`pagesOf` in `src/parts.js`). A cube kept by a version before 0.22 begins at its first page (`METHOD`).
 - **A page plays by itself** (0.5): a sentence, its outline flashes, the arrow of the first turn, the turns. The buttons, Auto and the speeds are those of all apps (`../shared/bar.js`, `auto.js`). The app has no sound yet (#251): `voice.on` is false, and a sentence waits as long as it takes to read it.
 - **The Tutorial** (0.6): five lessons in `src/lesson.js`, played on the page of the guiding, and buttons to ready cubes. A link to one page: `#learn=moves&step=Up` (U'), `#learn=loop&step=loop1`. Each sentence has its own outlines and its own pieces in colour.
 - **The light blue outline** (#280) is a place: `src/slot.js` says with which turns it goes; `test/places.mjs`: after the last turn the piece stands in it. To look at it: `tools/bandaged-3x3-tiles/outline_shots.cjs`.
