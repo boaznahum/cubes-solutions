@@ -28,14 +28,20 @@ SITE = "https://boaznahum.github.io/cubes-solutions/"
 # cube: (QA, Guide, App, Video), each one (state, what it does now, session id); A page to review can
 # follow as a fourth value. "For you" looks like a link and opens the chat of the session (Boaz, 2026-12-27); the page has its own link
 ROWS = {
+    "Bandaged 3x3 2x1 Tiles": [
+        ('archived', 'Shut down.', 'session_01YRgLpc9AmKmPqfr5fGPVYC'),
+        ('archived', 'Shut down. The guide is live.', 'session_01YRgLpZoBvLyNms6idjkvvi'),
+        ('archived', 'Shut down. App 0.7 is live.', 'session_01YRgLpYYP9zAResXm4pfiox'),
+        ('archived', 'Shut down. Eight films in Drive wait for your review (#252).', 'session_01YRgLpbE3BE4o2u6yNRAFWT'),
+    ],
     "3x3": [
-        ("wait", "The tap on the logo is live in the 3x3 guide and cheat sheets. Waits for your review.", "session_01YRgLpaRTVnYXaxeZYJJTSN"),
-        ("wait", "Done, all on main.", "session_01YRgLpakjsH54qFHYiQzAkR"),
-        ("wait", "Auto (the play mode) is live.", "session_01YRgLpZtB4rHHy4MhQmRa1z"),
-        ("wait", "The finished videos can be uploaded from For YouTube. New ones get the logo.", "session_01YRgLpcSxqqT53kBRfWFyoS"),
+        ('archived', 'Shut down. App 1.41 is live; 1.42 (Moves list, arrows) is not on main and needs a full test.', 'session_01YRgLpbD7cvPoDFkRN3GK8B'),
+        ('archived', 'Shut down. Done, all on main.', 'session_01YRgLpakjsH54qFHYiQzAkR'),
+        ('archived', 'Shut down. The 1.42 work is committed, half done.', 'session_01YRgLpcrL1yDjfq5XQB2v8m'),
+        ('archived', 'Shut down. The videos can be uploaded from For YouTube.', 'session_01YRgLpcSxqqT53kBRfWFyoS'),
     ],
     "2x2": [
-        ("wait", "You approved the logo in videos; only new videos get it.", "session_01YRgLpYL41LUCwm6tWg2kxS"),
+        ("archived", "Shut down.", "session_01YRgLpYL41LUCwm6tWg2kxS"),
         ("archived", "Shut down. Nothing left off main.", "session_01YRgLpa9RLeJRpWogfQu63H"),
         ("archived", "Shut down. App 1.25 is on main.", "session_01YRgLpYtNSNvyXTKt8f8o77"),
         ("archived", "Shut down. The sample with the logo is made.", "session_01YRgLpb599fu6dsJbY1e8KT"),
@@ -47,10 +53,10 @@ ROWS = {
         ('archived', 'Shut down. No videos in work.', 'session_01YRgLpbneycAcbVbGgwa8XK'),
     ],
     "Polaris": [
-        ("archived", "Shut down. Nothing lost.", "session_01YRgLpZPa7NpfJAZRyzACmX"),
-        ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpYYz8FBnYUb6cQfpvK', SITE + "guides/polaris-cube/"),
-        ('archived', 'Shut down. App 1.7 is on main.', 'session_01YRgLpcjta4KCDRYGvagtxQ', SITE + "apps/polaris-cube/"),
-        ('archived', 'Shut down. Nothing left off main.', 'session_01YRgLpbXtUVKSBLpDTEqQFq'),
+        ('archived', 'Shut down. Asks: how to send the star clip, through your computer or as a smaller file?', 'session_01YRgLpcfe64aYHWc8fkQtoy'),
+        ('archived', 'Shut down. Your review of the open items, any time.', 'session_01YRgLpZQvTyx2c8ZDbo1DTr', SITE + 'guides/polaris-cube/'),
+        ('archived', 'Shut down.', 'session_01YRgLpZ5zviQ7jM1y2sYG2r', SITE + 'apps/polaris-cube/'),
+        ('archived', 'Shut down.', 'session_01YRgLpa8NajzTKMLX7W7fgf'),
     ],
     "Bandaged 5x5": [
         ('archived', 'Shut down on your word. Nothing left off main.', 'session_01YRgLpbXHWcAQXVXRT1PA99'),
@@ -67,21 +73,28 @@ ROWS = {
 }
 
 OTHERS = [
-    ('Manager', 'work', 'The manager. Restarted on a clear context. Write "next" in its chat for your queue.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
-    ('SessionsWatcher', 'wait', 'Makes this page. The two-hour restarts are off.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
-    ("Home computer", "wait", "Listening, its queue is empty. Done today: the logos in Drive (#214) and the Polaris cleanup (#120).", "session_01YRgLpcNrnYz4zqYj4cdmkz"),
+    ('Manager', 'archived', 'Shut down on your word, with all its teams. Say “start the manager” to the SessionsWatcher.', 'session_01YRgLpchH4D31L1PUdXnt6Z'),
+    ('SessionsWatcher', 'wait', 'Makes this page. No timers.', 'session_01YRgLpbjL45Pn46JaxfxZiM'),
+    ('Home computer', 'wait', 'Open, nothing asked of it.', 'session_01YRgLpbKV71d4GnZf6phYaJ'),
     ('Google (reserve)', 'archived', 'Closed, nothing runs there. Starts again if the home computer fails, and draws nothing without your yes.', 'session_01YRgLpaVqup5FTN9TLM6KXj'),
-    ("Shared code", "wait", "Nothing in work: Auto and the speed are live in all five apps.", "session_01YRgLpa3nkcvXXHL6YuQfDF"),
-    ("Logo design", "wait", "The logo is on main; the shared code took it over.", "session_01YRgLpaikJQ89hTT9hrQvpy"),
-    ("Google Photos", "wait", "No Google Photos connector was found.", "session_01YRgLpYme8ednsZw5xwpSL8"),
+    ('Shared code', 'archived', 'Shut down. Published 2x2 1.31, Skewb 1.31 and bandaged 2.36 for your review.', 'session_01YRgLpa3nkcvXXHL6YuQfDF'),
+    ('Logo design', 'closed', 'Deleted. The logo is on main.', ''),
+    ('Google Photos', 'archived', 'No Google Photos connector was found.', 'session_01YRgLpYme8ednsZw5xwpSL8'),
     ("Cache question", "archived", "Explained the cache in a file for you.", "session_01YRgLpbPRUkxCvQMaz6io7w"),
-    ("Usage report", "wait", "Made your usage report again.", "session_01YRgLpcXzT3zpL81sp6bzAr"),
+    ('Usage report', 'archived', 'Made your usage report again.', 'session_01YRgLpcXzT3zpL81sp6bzAr'),
     ("Temporary session", "archived", "Shut down. The new public address is live.", "session_01YRgLpYwEaUH1HV7FzXUJpT"),
 ]
 
 # ended sessions of roles that have a newer one, and tests; each is pushed: (title, what it was, session id)
 NOT_ARCHIVED = []
 OLD = [
+    ('3x3 QA', "1 January.", 'session_01YRgLpaRTVnYXaxeZYJJTSN'),
+    ('3x3 app', "1 January.", 'session_01YRgLpZtB4rHHy4MhQmRa1z'),
+    ('Polaris QA', "1 January.", 'session_01YRgLpZPa7NpfJAZRyzACmX'),
+    ('Polaris guide', "1 January.", 'session_01YRgLpYYz8FBnYUb6cQfpvK'),
+    ('Polaris app', "1 January.", 'session_01YRgLpcjta4KCDRYGvagtxQ'),
+    ('Polaris video', "1 January.", 'session_01YRgLpbXtUVKSBLpDTEqQFq'),
+    ('video-creation-hw-server', "1 January.", 'session_01YRgLpcNrnYz4zqYj4cdmkz'),
     ("2x2 video", "29 December, 16:18.", "session_01YRgLpa4XATNxBpGPkfXERd"),
     ("2x2 guide", "29 December.", "session_01YRgLpcH8jgRy95KwaaLjnm"),
     ("2x2 video", "29 December.", "session_01YRgLpZ64tuQ2SBZELDJugh"),
@@ -225,7 +238,7 @@ TODO = [
     ("Listen to the Hebrew of the 3x3 videos", "One by one, a long-term task. Write “next long task” when you want it.", ""),
     ("Try Auto in the apps", "The new switch that plays the solution by itself, and the speed button.", SITE + "apps/"),
     ("Review the apps", "New versions of all five apps are live.", SITE + "apps/"),
-    ("Your queue", "Write \"next\" in the manager's chat.", CHAT + "session_01YRgLpchH4D31L1PUdXnt6Z"),
+    ("Questions waiting for you", "2e, 2j, 2u and 2w are queued. Say “start the manager” to the SessionsWatcher when you want them.", CHAT + "session_01YRgLpbjL45Pn46JaxfxZiM"),
 ]
 
 # model and effort level of every open session (Boaz, 2026-12-27). Never assumed (Boaz, 2026-12-28: "It should check, not assuming"):
