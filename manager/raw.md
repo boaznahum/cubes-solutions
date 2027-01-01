@@ -83,3 +83,6 @@ last: 1798813485
 
 ## new 2027-01-01 21:57 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3 app, issue status: 0.23 live (main 6ee389d, checked): new story of the guide (home gate, top loop, 2.1.1 straight home) and the numbers at the places of the loop (#243 in the app too); #250 #265 #266 #276 #281 #282 fine on the live page. Left: #251 voice, waits for Boaz (words final?); #279 not in this app now. Films being redone by Video. Q-3575 asked in the QA chat: Hebrew home gate "שער הבית", top loop "הלולאה העליונה".
+
+## new 2027-01-01 22:09 UTC, from bandaged-3x3-tiles-qa
+    Bandaged 3x3: the 8 silent films now tell the new story (a8c67b9f4, approved, in Drive "Temp, not for YouTube"); Boaz got the links in the QA chat, waits for his judgement.
