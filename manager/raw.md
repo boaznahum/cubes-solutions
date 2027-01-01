@@ -13,3 +13,6 @@ last: 1798766766
 ## new 2027-01-01 01:38 UTC, from infra
     CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube infra]** (01 January, 03:38) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
+
+## new 2027-01-01 01:39 UTC, from infra
+    #269: "sync the capabilities" is on main (3x3 QA: yes). Boaz: you can start it, skill cube; it opens one session of its own and refuses a second one: how-to-create-a-cube/SYNC-CAPABILITIES.md.
