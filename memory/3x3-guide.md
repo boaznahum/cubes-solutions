@@ -1,6 +1,8 @@
-Saved 2027-01-01 07:20 UTC, commit 297261e6f
+Saved 2027-01-01 07:28 UTC, commit c7417ad9a
 
 **3x3 guide: state on 2027-01-01, 08:45 Israel time.** You make and change `guides/beginner-3x3/` (page, pictures, both cheat sheets) and `tools/beginner-3x3/`. Work comes from the 3x3 QA; you report there, not to the app or video. No listener any more: `role.sh news`, and ring whom `talk.sh send` names.
+
+**Open question to Boaz in this chat, Q-c449:** "Are the links in the 3x3 guide good (#219)?" He answers: `wake.sh add 3x3-guide` with `ANSWERED Q-c449: "his words"` (no --boaz, no ring), tell the QA; "good": tick the line "3x3 guide" in #219 and take the label 3x3-guide and 3x3-live off.
 
 **In work: nothing. Not on main: nothing.** #195 (a number under each picture): not now, the QA says (Boaz).
 
