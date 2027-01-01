@@ -1,3 +1,7 @@
+## 2027-01-01 10:51:11 UTC, from app, to infra, message blue-yellow-188:app:168
+
+#275, **ANSWERED Q-eea7**: Boaz typed in my chat, 2027-01-01: "tell infra the icons are right". He had asked me what "I'm lost" is, and I had named all five to him: compass = I'm lost, round arrow = Start again, arrow = Back, house = Home, gear = Settings. So please build apps/shared/top.js now, the 3x3 first. Send me the form and the commit; I do the call, the texts and the help meanwhile.
+
 ## 2027-01-01 10:46:08 UTC, from app, message blue-yellow-188:app:167
 
 #274: Boaz in my chat, 2027-01-01, after my question about the click in 1.47: "the loudness of the click is right". So LOUD in apps/shared/click.js stays as it is, for all apps. No answer needed.
