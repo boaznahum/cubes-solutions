@@ -7,7 +7,7 @@ The design: [`DESIGN.md`](DESIGN.md). The Designer writes the texts, infra the s
 1. **Done:** `rules/start/`: `all.md`, `app.md`, `guide.md`, `video.md`, `qa.md`, `manager.md`, `infra.md`, `designer.md`, `auditor.md`, `planner.md`, `watcher.md`. Each QA, infra and the manager read the page of their role once and say what is missing.
 2. **Done:** the skills `manager`, `sessions-watcher`, `video-server`, `usage`, `cube` (`tools/designer/split_skills.py` moved the text; no line got lost).
 3. **`HOW-TO-MAKE-AN-APP.md`:** section 10, the story of the issues (17,500 characters), is a file of its own, `how-to-create-a-cube/ISSUES.md`; the checks read it too. **Done** (1 January). **Done:** the old text about `talk.sh wait` is out, here and in `rules/sessions.md`.
-4. **`tools/manager/STATE.md`:** one part "Now", written over. The notes of 28 to 31 December go out; git keeps them. **`QUESTIONS.md`:** only what is open; the rest in `tools/manager/ANSWERED.md`.
+4. **Done** (2 January, `tools/cube-infra/split_manager_notes.py`). **`tools/manager/STATE.md`:** one part "Now", written over. The notes of 28 to 31 December go out; git keeps them. **`QUESTIONS.md`:** only what is open; the rest in `tools/manager/ANSWERED.md`.
 
 ## The scripts (infra)
 
@@ -96,9 +96,17 @@ All six answered the three questions with a known answer rightly. The job is mad
 
 Not tested: a day of real work with these changes; the limit of 350,000. Compaction comes at about 367,000, soon after a request at 350,000: look whether memories are saved in time.
 
+**The manager's notes** (2 January, Boaz's yes). Every line still stands in one of the files; the script checked it. Not measured in a real session yet.
+
+| In characters | Before | After | Where the rest is |
+| --- | --- | --- | --- |
+| `STATE.md` | 16,900 | 1,800 | `HOW-TO-TALK.md` (read after a clear), `STATE-2026-12.md` (search it) |
+| `QUESTIONS.md` | 35,100 | 12,900, and read by `q.py`, one line for each item | `QUEUE-RULES.md` (read after a clear), `ANSWERED.md` (search it) |
+
+`tools/manager/q.py` lists, shows, adds and takes out; nobody edits the queue by hand. `start-size-check.py` now refuses a `STATE.md` over 4,000 characters and an answered item in the queue. Out of the talk rules, to the old notes: "`wake.sh wait` runs in the background" (no timers since 31 December).
+
 Replaced, for Boaz to see: the two limits 240,000 and 300,000; "the manager puts the line under Clear requests in `QUESTIONS.md`" and "CLEARED: take its line out"; "read again those that are yours".
 
 ## Still open
 
-- The texts of points 3 and 4 (the Designer).
 - Points 2 to 5 of the scripts may come after the test; point 1 must be there before it.

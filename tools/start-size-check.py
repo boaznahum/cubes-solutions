@@ -36,8 +36,11 @@ skills = sorted((ROOT / ".claude/skills").glob("*/SKILL.md"))
 for skill in skills:
     limit(str(skill.relative_to(ROOT)), size(skill), SKILL)
 state = ROOT / "tools/manager/STATE.md"
-if state.exists() and size(state) > STATE:      # not WRONG until the Designer has shortened it (IMPLEMENTATION.md, the texts, point 4)
-    print(f"LOOK  tools/manager/STATE.md: {size(state)} characters, at most {STATE}")
+if state.exists():
+    limit("tools/manager/STATE.md", size(state), STATE)
+queue = ROOT / "tools/manager/QUESTIONS.md"
+if queue.exists() and re.search(r"^(Answered|Done):", queue.read_text(encoding="utf-8"), re.M):
+    bad.append("tools/manager/QUESTIONS.md: an answered item is in it. Take it out with tools/manager/q.py answered")
 for path in pages + skills:
     files_in(path)
 print("\n".join("WRONG " + b for b in bad) or f"ok: {len(pages)} start pages, {len(skills)} skills")
