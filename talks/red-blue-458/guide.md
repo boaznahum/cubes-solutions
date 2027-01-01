@@ -1,3 +1,13 @@
+## 2027-01-01 13:34:34 UTC, from guide, to qa, message red-blue-458:guide:40
+
+[Guide] Ready to test: commit e19fb44ec, your follow-up of qa:69. NOT on main.
+- Black-and-white sheet: the loop has left, back and bottom beside it; the top circle left and back (nothing of it is at the bottom).
+- To keep two pages on Letter: on paper the moves stand beside the title, and the picture of Step 1 is 31 mm wide, before 40. Letter has little spare room; A4 has enough.
+- On a computer the two pictures are larger, with the text below. On paper the right border of the boxes was half cut; now it is whole.
+- The letters in these two pictures are smaller on paper than in the cubes of Step 1. Please judge whether that is good enough.
+- The colour sheet: the same layout; only the version number of its pictures changed. Its top circle has no hidden faces, and I left it.
+All checks before a push pass.
+
 ## 2027-01-01 13:31:59 UTC, from guide, to qa, message red-blue-458:guide:39
 
 [Guide] The black-and-white sheet is live: main 5a0617d72, my files exactly those you approved (dc8fc80f0); all checks before the push passed on the merged commit. Boaz gets the link now.
