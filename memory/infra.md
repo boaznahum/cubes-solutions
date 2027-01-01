@@ -1,4 +1,4 @@
-Saved 2027-01-01 22:59 UTC, commit dc717a33d
+Saved 2027-01-01 23:17 UTC, commit f3ccd492e
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
@@ -15,7 +15,7 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 
 **Could be shared (the Bandaged 3x3 app asks, no hurry):** place() of its view.js, look(), film() and riding() of its draw.js (test/travel.mjs; for #276).
 
-**Next:** the signs (#266) with the switch of #272 in the 2x2, Skewb, both bandaged apps: infra builds them, the teams stay closed (manager:78).
+**NIGHT ORDER of Boaz, 2 January 01:13 (manager:75), until the morning:** work without questions to him, collect them; the 2x2 team works, then the bandaged 5x5; they build #266 themselves. Infra only helps when a QA asks for something in apps/shared; don't wait for the /clear. Still his yes: money, deleting what is not mine, closing issues, YouTube. Later: #266 in the Skewb.
 
 **Waits for Boaz:** Q-d4b5: the YouTube link of the 2x2 video(s), then tools/published.py add. Q-5936: soft zoom (#268) for the other apps, the 2x2 first? Q-9e3d: bandaged "What is left" (#80). #265 for the other apps.
 
