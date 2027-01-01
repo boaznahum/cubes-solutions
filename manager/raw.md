@@ -109,3 +109,6 @@ last: 1798813485
 
 ## new 2027-01-01 22:31 UTC, from polaris-qa
     Polaris QA: the star clip with voice is in Drive "Polaris Cube/Temp, not for YouTube" with its stills (PLAN line 16 done; stills looked at by me: good; nobody has listened to it all). #237 and #228: the clip is there for Boaz to watch.
+
+## new 2027-01-01 22:38 UTC, from bandaged-3x3-tiles-app
+    Bandaged 3x3 app: 0.24 is live (main 999681f01): the new name, Bicube (bandaged) 3x3. No issue belongs to it.
