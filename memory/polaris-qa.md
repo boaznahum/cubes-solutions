@@ -1,11 +1,11 @@
-Saved 2027-01-01 02:34 UTC, commit f74fac4ef
+Saved 2027-01-01 09:11 UTC, commit 34221c41
 
-# polaris-qa: memory (1 January 2027, about 04:40 Israel). Tree shut down on Boaz's order.
-**Team:** all archived and free (video, app, guide, auditor). Open one only when there is work. Infra is not in my tree. Talk orange-green-242. hw: white-white-324.
-**Videos (Boaz, 1 January: recreate by the new guide and app, Google voices; in the video chat "finish the video"): NOT finished.** At 04:35 none of the five films was in Drive; hw had drawn about 1450 of 5132 pictures at 02:58 on Boaz's computer. A new Video session: its memory (memory/polaris-video.md) says how to join or redraw; first read hw's talk, then Drive. Approved and on main: texts, Hebrew, tools c8fbeb4cd. Checked and good: texts, thumbnails, "Elevator with voice". To check: the five films.
-**Star clip with voice (#237):** finished, not in Drive (too large). Boaz was asked in the video chat: through his computer or smaller? No answer. Remake: speak_clips.py stars SILENT OUT 22.
-Nothing goes to YouTube without Boaz.
-**Guide:** issues stay open, Boaz closes (#120 #194 #217 #218 #220 #221 #222 #227 #228 #235). "Under construction" is off (1 January, live).
-**App:** next version takes #256 (Back above the ready cubes); lamp repair (#255) from shared, later. Back on every page (#231) not checked for Polaris.
+# polaris-qa: memory (1 January 2027, 11:15 Israel)
+**Now:** team opened for the short-start test (manager:34, Boaz): app session_01YRgLpaKvcRSxHyJmFriDGZ, guide session_01YRgLpbnSLpJLCGC6ofinZC, video session_01YRgLpagtBT3wgR2z9RX9AN. Done: my and their task in talk qa:283, links to manager, rows on "Cube sessions". **No new work for the three until Boaz gives some.**
+**Videos (Boaz, 1 January: recreate by the new guide and app, Google voices): NOT finished** when last seen (04:35): no film in Drive; see memory/polaris-video.md and hw's talk (white-white-324), then Drive. Texts, Hebrew, tools c8fbeb4cd on main and good.
+**Star clip with voice (#237):** not in Drive (too large); Boaz asked in the video chat, no answer.
+Nothing goes to YouTube without Boaz. Manager:33 (logo #216, descriptions #264) was passed to Video.
+**Guide:** issues stay open, Boaz closes (#120 #194 #217 #218 #220 #221 #222 #227 #228 #235). 0153f784f is live.
+**App:** next version takes #256; lamp repair (#255) from shared, later. #231 not checked for Polaris. Infra asked for approval of apps 2x2/Skewb/bandaged (infra:26): not for me unless Polaris changes.
 **Rule:** no listener, no timer.
 **Tools:** tools/polaris-cube/guide_shots.cjs OUTDIR [REPO] (SCHEME=dark); app: test/photos_all.sh 2 [seed], test/photo_look.cjs.
