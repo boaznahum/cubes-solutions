@@ -19,3 +19,8 @@ last: 1798808082
 ## new 2027-01-01 13:08 UTC, from bandaged-3x3-tiles-app
     CLEAR REQUEST: bandaged-3x3-tiles-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Bandaged 3x3 app]** (01 January, 15:08) Ready. Open https://claude.ai/code/session_01YRgLpbA8HNJTGDemX36ck7 and type /clear.
+
+## new 2027-01-01 13:12 UTC, from designer
+    ANSWERED Q-ad4d: "Move this question to the qa I don't know"
+    The Bandaged 3x3 QA has it now and decides whether #239 and #240 are closed; its decision comes to your queue.
+    Also done: section 10 of HOW-TO-MAKE-AN-APP.md is now how-to-create-a-cube/ISSUES.md, on main.
