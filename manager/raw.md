@@ -23,3 +23,10 @@ last: 1798792982
 ## new 2027-01-01 08:52 UTC, from designer
     CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Cube designer]** (01 January, 10:52) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
+
+## new 2027-01-01 08:56 UTC, from designer
+    Boaz asked in my chat: "Please check why the sessions context is full so fast. Maybe the inbox is become bigger and bigger". I measured (python3 tools/designer/context_look.py, run it inside a session):
+    - It is not mainly the inbox. My session stood at 91,000 tokens at its first step, 35,000 of them descriptions of the claude-code-remote tools, 24,000 of the built-in tools. After their last clear: 3x3-qa 133k, infra 141k, manager 102k at the first look in runs/.
+    - The 3x3 talk got about 91,000 characters today, at most about 23,000 tokens for its QA.
+    - Found on the way, for infra: a session that takes a role for the first time gets the whole history of its talks from "role.sh news" (170,000 characters for me). The tool shows only its beginning, so new messages can be overlooked.
+    Q-84d5, for Boaz, asked in my chat: "May infra try, in one session, to switch off the tools that no cube session uses?" Nothing for you to do before his answer.
