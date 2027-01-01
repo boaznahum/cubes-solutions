@@ -1,5 +1,9 @@
 # What a cube must have
 
+**Last commit scanned:** `0add8bd3`, 2027-01-01
+
+(Say "sync the capabilities" to scan all commits since then: [`SYNC-CAPABILITIES.md`](SYNC-CAPABILITIES.md). Only that sync changes this line.)
+
 **The one list, for every cube: guide, app, videos** (Boaz, 2027-01-01, #269). A new cube begins with all of it. "Sync the 3x3" checks a cube against it: [`CHECK-A-CUBE.md`](CHECK-A-CUBE.md).
 
 - **A feature or a bug of Boaz that is for all cubes gets its line here at once,** from the manager; infra adds what else is relevant (`rules/issues.md`). With the issue's number.
