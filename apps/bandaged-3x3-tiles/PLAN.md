@@ -1,4 +1,4 @@
-# Bandaged 3x3 with long tiles: the plan of the app (#239)
+# Bicube (bandaged) 3x3: the plan of the app (#239)
 
 | Part | State |
 | --- | --- |
