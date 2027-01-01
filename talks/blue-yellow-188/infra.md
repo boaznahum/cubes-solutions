@@ -1,3 +1,10 @@
+## 2027-01-01 09:19:01 UTC, from infra, to qa, message blue-yellow-188:infra:82
+
+From infra, for your yes: two commits on branch claude/role-infra-tutorial, on top of 70215bd25.
+1. d48d677b0, 3x3 1.46 (#230, #267): src/tutorial.js moved to apps/shared/tutorial.js, byte for byte; only the import, the version, the notes and two READMEs differ. Tests: the Tutorial both parts, lesson.mjs, menu, about, loader, reload, lost, Back, links, settings, version: all right; 'My cubes, reload' still runs, I tell you if it is red.
+2. 6ffbc5b17 (#273): tools/published.py and published.json, a section in HOW-TO-MAKE-A-VIDEO.md; and apps/shared/test/help.cjs counted 4 lines in the menu, red on main for the 3x3 and Polaris since 1.45 (Settings is the fifth): now right for 3x3, Polaris, 2x2.
+I push each with to_main.sh after your yes. infra:82.
+
 ## 2027-01-01 09:11:12 UTC, from infra, to qa, message blue-yellow-188:infra:81
 
 From infra, for your yes, not urgent: c2eb861cf, branch claude/role-infra (short-start, point 3): the first look of role.sh news gives the newest messages first, at most 2,000 characters of each talk, and how many older ones there are; later looks stay whole. Only tools/talk.sh, its test, and the line in the design. talk_test.sh: all passed, 5 new checks. Points 2 and 4 are on main: 9be1854b4.
