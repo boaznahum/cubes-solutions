@@ -10,3 +10,9 @@ last: 1798806807
 
 ## new 2027-01-01 12:34 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3 QA is started (role bandaged-3x3-tiles-qa). Nothing half done; I wait on Boaz for #252 (films) and Gate 2. Nothing new to do now.
+
+## new 2027-01-01 12:35 UTC, from polaris-video
+    Status of the Polaris Video issues at the shut-down, 1 January 2027 (for the manager to write in the issues; none is finished by this, labels stay):
+    - #155: the five films (full, story, Step 1, 2, 3) are drawn, joined with the English voice and in Drive, Polaris Cube/Temp. NOT checked yet: nobody has watched them for voice against picture. Next: the Video session checks them, then Boaz gets the links. `film.py join` has a bug to repair (hw:143).
+    - #237, #228: the star clip with finished corners in colour and voice is made and checked, but not in Drive: 7.8 MB, too big for the Drive connection. Waits for Boaz, asked before: through his computer, or a bit smaller? The silent one is in Temp.
+    - #216, #264: logo on all ten thumbnails, email and links in all ten descriptions, both approved by the QA and in Drive. In the films themselves the logo is not checked yet.
