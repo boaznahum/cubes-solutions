@@ -37,7 +37,7 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 
 ## Blocks others
 
-Nothing.
+**[3x3 guide]** Q-ef3f (1 January, 14:31) Is the new step 4a good, two separate tutorials, Beginner with only `F U R U' R' F'` and Advanced with two sequences? The picture is in the chat: https://claude.ai/code/session_01YRgLpZk9Mn3kpzFeUeXGtY Blocks: the 3x3 guide and the 3x3 app 1.50 (#278), which go live together.
 
 
 
