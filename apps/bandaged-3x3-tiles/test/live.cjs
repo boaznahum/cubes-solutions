@@ -8,7 +8,7 @@ const { open, ready } = require('./site.cjs'), here = process.argv.includes('her
     ok((await over())[0] <= 0, 'the first screen is not too wide'); await p.click('#choose'); await p.locator('#list button').first().click(); await p.waitForSelector('#guide:not([hidden])'); const o2 = await over(); ok(o2[0] <= 0 && o2[1] <= 0, `the guiding is on one screen ${o2}`);
     const picture = () => p.evaluate(() => { const c = document.getElementById('cube'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0, n = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3]) n++; s = (s * 31 + d[i]) >>> 0; } return [n / (d.length / 4), s]; });
     while (!await p.locator('#moves span').count()) await p.click('#next'); const before = await picture(); ok(before[0] > .15, 'there is a cube'); await p.click('#next'); await p.waitForSelector('#moves .was', { timeout: 20000 }); ok((await picture())[1] !== before[1], 'Next turns it');
-    const at = await p.evaluate(() => location.hash); await p.reload(); await ready(p); await p.waitForSelector('#guide:not([hidden])'); ok(await p.evaluate(() => location.hash) === at, 'a reload keeps the place'); ok(!p.errors.length, `no error ${p.errors}`);
+    await p.click('#pause'); await p.waitForTimeout(2500); const at = await p.evaluate(() => location.hash); await p.reload(); await ready(p); await p.waitForSelector('#guide:not([hidden])'); ok(await p.evaluate(() => location.hash) === at, 'a reload keeps the place'); ok(!p.errors.length, `no error ${p.errors}`);
   } catch (e) { ok(false, e.message.split('\n')[0]); } }));
   await app.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

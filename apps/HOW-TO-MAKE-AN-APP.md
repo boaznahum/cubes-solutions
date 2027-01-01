@@ -169,7 +169,7 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | **The speed also with the voice,** in one button beside Auto (Boaz, 2026-12-29): [PLAY-MODE.md](PLAY-MODE.md), "The speed" (#212) | yes | yes | yes | yes | yes | todo |
 | **A fourth speed, "Quick", between Normal and Fast** (#225; Boaz, 2026-12-30: "start with the Polaris application"): the shared part is there, the app takes it with two small changes, [PLAY-MODE.md](PLAY-MODE.md) | yes | #225 | #225 | #225 | yes | todo |
 | **The app pauses when the reader leaves it** (another app, a locked phone), the voice too, and stays on Pause until they tap "Go on", with Auto and without (Boaz, 2026-12-30: "No, user need to continue"; 2026-12-31: "Stays paused, yes"). In `apps/shared/bar.js`, nothing to do in an app (#224) | yes | yes | yes | yes | yes | todo |
-| **After a reload in the middle of a page it goes on after the same movement,** not at the beginning of the step (#223) | #223 | #223 | #223 | #223 | yes | yes |
+| **After a reload in the middle of a page it goes on after the same movement,** not at the beginning of the step (#223) | yes | #223 | #223 | #223 | yes | yes |
 | **A green "?" beside the menu opens "How to use the app"** (Boaz, 31 December: "Button in nice color", then "Green"): one text for all apps in `shared/help.js`; an app adds lines of its own with `help: [...]` in `ABOUT` (#226) | yes | yes | yes | yes | yes | yes |
 | **"Back" at the top, beside "Home":** one screen back, to where this cube was opened (the ready cubes, "My cubes", the scramble, "Is this your cube?"), also after a reload; the photos and the scramble are gone then, so the first screen comes (Boaz, 2026-12-31: "For all cubes open issue"). `apps/shared/back.js`, test `apps/shared/test/_back.cjs` (#231) | yes | yes | yes | yes | yes | yes |
 | **What a step has finished keeps its colours** (#232), never grey or pale, in every later step, and no later step destroys it (Boaz, 2026-12-30: "every step that finished should keep its color", for all cubes). Only the last step may look broken on its way, and says so. The check: `apps/shared/test/_kept.mjs APP`, where a new app adds its steps; the Polaris: its `test/steps_kept.mjs` | yes | yes | yes | yes | yes | todo: its steps in `_kept.mjs` |
@@ -213,6 +213,19 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes | yes | yes | yes |
 | Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | yes | yes |
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes | yes |
+| **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
+| In the list of ready cubes, Back at the top (#256) | #256 | #256 | #256 | #256 | #256 | #256 |
+| A "Moves" button: every move with its letter, and a clear Back to the step (#257) | #257 | #257 | #257 | #257 | yes | #257 |
+| Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | #258 | #258 | #258 | #258 | yes | #258 |
+| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | #259 | #259 | #259 | #259 | yes | #259 |
+| Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | #260 | #260 | #260 | #260 | yes | #260 |
+| Six photos on one page: camera, gallery, four dots (#261) | yes | yes | yes | yes | yes | yes |
+| A "Save" button on "Is this your cube?" (#262) | yes | yes | yes | yes | yes | yes |
+| On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | #263 | #263 | #263 | #263 | yes | #263 |
+| An arrow from the piece to its place, before the moves (#265) | #265 | #265 | #265 | #265 | yes | #265 |
+| Small signs on pieces: done, wrong, safe (#266) | #266 | #266 | #266 | #266 | yes | #266 |
+| Help lessons beside the cube during a step, which return to it (#267) | #267 | #267 | #267 | #267 | yes | #267 |
+| The cube shows the best view for each step (#268) | #268 | #268 | #268 | #268 | yes | #268 |
 
 ## How an app follows its guide
 

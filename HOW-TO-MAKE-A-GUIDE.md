@@ -78,7 +78,7 @@ From top to bottom:
 1. Crumb line, with the "Cheat sheet" and "B&W cheat" buttons.
 2. Title, and right under it the credit: every video, web page, book or person the guide is built on, by name (never "the PDF"), with a link. A Sources section at the end can add detail but doesn't replace it.
 3. A few lines: what this puzzle is, and under them the line that asks for comments ("The public address", section 1). A photo with its background removed.
-4. The contents box, with every section and sub-section.
+4. The contents box, with every section and sub-section. (The Bicube's has only the sections, steps and sub-steps, `data-short`: Boaz agreed to it on 1 January 2027. For another guide ask him.)
 5. The cheat sheet section.
 6. The notation, then the story, then the steps.
 7. Sources. One plain line for a real assumption ("This page assumes ...").
@@ -201,6 +201,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. All the principles:
   - Hebrew: `tools/bandaged-5x5/video/voice_he.py VIDEO.mp4 HEBREW.srt OUT.m4a --voice Umbriel`, for every cube. The Google key it needs is on Boaz's computer since 2026-12-24 (how to run it there: `tools/local-machine-remote-control/STATE.md`), and in the cloud. The key is never in git, in Drive or in a chat.
 - New words or new timing in a video: make its Hebrew voice again too, also the full video's.
 - The Hebrew description is the whole one: links, chapters, moves.
+- **Every video has the logo, and every description (English and Hebrew) has boaznahumcubes@gmail.com and links to all guides and all apps** (Boaz, 2027-01-01; #216, #264). New videos only; published ones stay as they are (Boaz, the same day).
 - The Hebrew thumbnail goes in YouTube Studio, on the video's Languages page, beside the Hebrew audio: add the audio first. (From guides on the web, not tried yet; not every channel has it.)
 - **Vowel points (ניקוד) for the Hebrew voice: only a few** (Boaz, 2026-12-25, after a sample of three: all points "sound awful", a few "is the best"). Only on a word that can be read in two ways: פונֶה, עולָה, שלָהּ, אותָהּ, עֲשו. The list of the 3x3 app: `ONLY` in `apps/beginner-3x3/src/he.js`.
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.

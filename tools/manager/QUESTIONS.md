@@ -35,19 +35,23 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 
 ## Blocks others
 
-3a. *Question.* **[Cube infra]** (31 December, 22:33) Blocks: infra. #225 and #219 for the 2x2, Skewb and bandaged apps need a QA's yes before publishing, and their three QAs are closed. A: the 3x3 QA approves them (infra's advice, mine too: it just passed the same two in the 3x3). B: I open the three QAs.
+Nothing.
+
 
 
 ## Clear requests
 
 
+- **[Clear 3x3 QA]** (01 January, 02:57) Ready. Open https://claude.ai/code/session_01YRgLpbD7cvPoDFkRN3GK8B and type /clear.
+- **[Clear Polaris QA]** (01 January, 02:53) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
+- **[Clear 3x3 app]** (01 January, 02:51) Ready. Open https://claude.ai/code/session_01YRgLpcrL1yDjfq5XQB2v8m and type /clear.
+- **[Clear Bandaged 3x3 video]** (01 January, 02:40) Ready. Open https://claude.ai/code/session_01YRgLpbE3BE4o2u6yNRAFWT and type /clear.
 - **[Clear Cube manager]** (31 December, 22:27) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
 - **[Clear Cube infra]** (31 December, 22:33) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
-- **[Clear Polaris video]** (31 December, 17:28) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
-- **[Clear Polaris QA]** (31 December, 19:16) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
-- **[Clear Polaris app]** (31 December, 22:30) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
-- **[Clear Bandaged 3x3 QA]** (31 December, 22:05) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
-- **[Clear Bandaged 3x3 guide]** (31 December, 22:24) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
+- **[Clear Polaris video]** (01 January, 02:13) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
+- **[Clear Bandaged 3x3 QA]** (01 January, 02:40) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
+- **[Clear Bandaged 3x3 guide]** (01 January, 02:29) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
+- **[Clear Bandaged 3x3 app]** (01 January, 02:17) Ready. Open https://claude.ai/code/session_01YRgLpYYP9zAResXm4pfiox and type /clear.
 ## Pending
 
 Answered: (the three old Polaris clips, 30 December: "everything should be according to the new guide and match the application": made again; to the Polaris QA.)
@@ -91,6 +95,10 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+Answered: (1 January: four guiding features common too, #265 to #268; videos: "Only new videos".)
+
+Answered: (3a, 1 January: "3x3 QA approves them": 2x2 1.30, Skewb 1.30, bandaged 2.35. To infra and the 3x3 QA.)
 
 2t. *Notification.* **[3x3 app]** (31 December, 22:31) 1.39 is live: links that open a ready cube at a step (#219) and the speed "Quick" (#225). The 3x3 guide has no such links yet (its Guide is closed). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
@@ -176,16 +184,17 @@ Answered: (#226, 31 December, in the Polaris app's chat: "Button in nice color":
 
 2e. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no. The same chat also asks about the length of the "sharp moves" clip (up to about 28 minutes of drawing on your computer): answer both there.
 
-2f. *Question.* **[All apps]** (31 December, 00:54) #230, the Polaris first screen now has one link "Tutorial" instead of the list of steps (1.19, not on the site). The same in the other apps? Yes or no.
+Answered: (2f and 2i, 1 January: yes, the Tutorial link and Skip intro in all apps; with six more Polaris features: #230, #257 to #263. Infra looks first, builds nothing yet.)
 
 Answered: (#231, 31 December, in the Polaris app's chat: a Back button, for all cubes; to infra.)
 
 
-2i. *Question.* **[All apps]** (31 December, 01:44) "Skip intro" (in the Polaris app): in the other apps too? Yes or no.
 
 2j. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
 
-2s. *Question.* **[3x3 app]** (31 December, 22:28) #255, your shiny black cube: 3x3 app 1.38 is live and reads it. Take your six photos again: is the cube it shows yours? https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+Answered: (#255: Boaz closed it on their word in the 3x3 app chat, "Works", "Close both", 31 December.)
+
+2u. *Question.* **[Polaris]** (1 January, 02:10) The red "under construction" flag is off the Polaris app. Take it off the Polaris guide in the list of guides too? Yes or no.
 
 Answered: (#226, 31 December, in the infra chat, to colour, place and text: "Green". Infra builds the common part in green, then the Polaris app takes it.)
 
@@ -194,6 +203,12 @@ Answered: (the manager's timer, 31 December: "if message arrive you wake up acco
 
 
 Answered: (the home computer, 31 December: it listens by itself, a wait that ends only with a message; no script needed.)
+
+2v. *Task.* **[Bandaged 3x3 guide]** (1 January, 02:25) Its chat is on high effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi
+
+2w. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
+
+2x. *Question.* **[Cube infra]** (1 January, 02:51) May infra begin with the four small or shared ones: sideways phone (#263), Back on every page (#231), Moves list (#257), clearer arrows (#260)? And is the 3x3 the model for the Tutorial (#230) and "say the moves first" (#259)? Infra advises yes to both.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
