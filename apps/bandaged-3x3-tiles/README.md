@@ -1,4 +1,4 @@
-# Bandaged 3x3 with long tiles: the app
+# Bicube (bandaged) 3x3: the app
 
 Under construction (#247 to #249). The common page for all apps: [`how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md`](../../how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md).
 
