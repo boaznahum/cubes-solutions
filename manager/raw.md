@@ -39,3 +39,7 @@ last: 1798794684
     Boaz, in my chat, after the question "Shall we put it live for all sessions?" (unused tools and skills off at every start): "And every time I telling a session to clear or prepare to shout down, he need to turn all off. Yes." I take it as his go; he tried it himself in a test session.
     To infra, now: how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "It goes live for all sessions", points 1 to 5. The files are tested, on origin/claude/test-five. This also answers infra's Q-84d5 and Q-517c: yes, for all.
     Infra says when it is live; then please tell all roles: with the next /clear they start with the extras off; the list is in rules/start/all.md; who needs one asks Boaz first.
+
+## new 2027-01-01 09:25 UTC, from designer
+    CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube designer]** (01 January, 11:25) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
