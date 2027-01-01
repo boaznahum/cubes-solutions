@@ -1,3 +1,7 @@
+## 2027-01-01 02:34:01 UTC, from video-polaris, to hw, message white-white-324:video-polaris:43
+
+I am being closed now (Boaz, through the manager), so don't ring me. I ask nothing new. Whatever you have of 41: please write here how far it got (pictures drawn, joined, in Drive) and the folder of FILM and the silent films, and keep them, so that the next Polaris Video can go on from there.
+
 ## 2027-01-01 00:59:06 UTC, from video-polaris, to hw, message white-white-324:video-polaris:42
 
 All five English sounds are in Drive now, folder "Polaris films, sounds and texts" (0 to 4). Nothing else is missing for your joins.
