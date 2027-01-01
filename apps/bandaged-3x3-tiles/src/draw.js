@@ -7,12 +7,14 @@ import { C30, OUT, floating, hidden, outlines, scene, solid } from './render.js'
 import { turning as arrowsOf } from './arrows.js';
 import { arrow } from '../../shared/arrow.js';
 import { solid as body } from '../../shared/solid.js';
+import { CLICK_AT } from '../../shared/click.js';
 import { badge } from '../../shared/signs.js';
 import { Moving, inside } from '../../shared/drawing.js';
 
 export class Drawing extends Moving {
   /** small: only the cube, without the hidden faces (the pictures in the lists, and by hand) */
   constructor(canvas, small = false) { super(canvas, small, PACE.flash); }
+  sound = null;                                                       // only the big cube of the guiding has one (app.js)
   signs = []; signed = true;                                          // the signs on the corners (guide.js, #266), and whether the reader wants them (#272)
   /** The guiding (view.js, #258): the picture fills its room, and only these hidden faces are drawn. free(): the boxes of the buttons on it. null: all faces, in the shape of the picture. */
   faces = null; free = () => [];
@@ -100,8 +102,8 @@ export class Drawing extends Moving {
   async play(cube, moves, marks = [], speed = 1) {
     const run = ++this.run; let c = cube.copy();
     for (const m of moves) {
-      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, over = this.clock((k === 2 ? PACE.halfTurn : PACE.turn) / speed);
-      for (let f = 0; f < 1;) { f = over(); if (run !== this.run) return false; this.show(c, marks, { axis, layers, angle: angle * (f * f * (3 - 2 * f)) }); if (f < 1) await this.next(); }
+      const [axis, layers, k] = spec(m), angle = quarters(m) * Math.PI / 2, ms = (k === 2 ? PACE.halfTurn : PACE.turn) / speed, over = this.clock(ms); let sound = 'xyz'.includes(m[0]) ? null : this.sound; sound?.slide(ms / this.rate);      // none when the whole cube is turned
+      for (let f = 0; f < 1;) { f = over(); if (run !== this.run) { sound?.stop(); return false; } if (sound && f >= CLICK_AT) { sound.click(this.rate >= PACE.fast); sound = null; } this.show(c, marks, { axis, layers, angle: angle * (f * f * (3 - 2 * f)) }); if (f < 1) await this.next(); }
       c = c.copy().turn(m); marks = marks.map(x => (x.still ? x : { ...x, ids: x.ids.map(id => carry(m)[id]), tiles: x.tiles?.map(t => t.map(id => carry(m)[id])) })); this.show(c, marks); await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); if (run !== this.run) return false;
     }
     return true;

@@ -28,12 +28,16 @@ import { Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { asked as linkOf, pageOf as pageOfStep } from './link.js';
 import { LESSONS, lesson } from './lesson.js';
+import { clicks } from '../../shared/click.js';
+import { top } from '../../shared/top.js';
 import { needed } from './view.js';
 import { cubeAt, history, number, pagesOf, starts } from './parts.js';
 
 const $ = id => document.getElementById(id), KEEP = 'bandaged-3x3-tiles', SCREENS = ['photos', 'tutorial', 'library', 'bank', 'mix', 'hand', 'corners', 'check', 'lost', 'guide'];
-const set = settings(KEEP, { signs: true }, () => { drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
+const click = clicks(), set = settings(KEEP, { signs: true, sound: click }, name => { if (name !== 'signs') return; drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
 $('version').textContent = VERSION; menu({ version: VERSION, notes: NOTES, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
+top({ lost: $('lostBtn'), again: $('again'), back: $('out'), home: $('restart'), settings: set });      // icons at the top of the guiding, and the gear (#275)
+addEventListener('click', () => click.unlock(), { once: true, capture: true });      // a phone lets a page sound only after a tap
 const screen = name => { if (['photos', 'library', 'tutorial'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('lang').hidden = name !== 'photos'; $('tools').hidden = name !== 'guide'; document.querySelector('main').classList.toggle('guiding', name === 'guide'); $('name').hidden = !['photos', 'corners'].includes(name); say(''); scrollTo(0, 0); };
 let noticed = '', told = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; };
@@ -217,7 +221,7 @@ async function choose() {
 $('choose').onclick = choose;
 
 // ---- 3. the guiding: a page for each part of the solution. One thing after the other: a sentence, the outline that it speaks of, and then the turns. For now without a voice (#251): each sentence waits as long as it takes to read it
-const drawing = new Drawing($('cube')), voice = new Voice(line); voice.on = false; drawing.signed = set.now.signs;
+const drawing = new Drawing($('cube')), voice = new Voice(line); voice.on = false; drawing.signed = set.now.signs; drawing.sound = click;      // a click for each turn of a layer (#274); with the voice (#251): only while it is on
 drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [$('pace'), $('movesBtn'), lessons.box].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };      // the buttons on the picture (#258)
 /** The words of a page; without the signs nothing explains them */
 const pageOf = (p, lang) => { const r = page(p, lang), seen = l => l.filter(x => x[2] !== 'signs' || set.now.signs); return { ...r, lines: seen(r.lines), then: seen(r.then) }; };
