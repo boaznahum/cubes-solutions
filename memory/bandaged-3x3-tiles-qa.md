@@ -1,4 +1,4 @@
-Saved 2027-01-01 22:38 UTC, commit cfcfae9bf
+Saved 2027-01-01 22:55 UTC, commit cd937a8c3
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 22:00 UTC
 Boaz's goal today: finish the app (table at the top of tools/bandaged-3x3-tiles/PLAN.md). #279 free play: not today, stays open.
@@ -14,3 +14,4 @@ Video a8c67b9f4 (8 silent films, new story) approved 22:15; links sent to Boaz; 
 0.24 77a35eb28 (new name) under qa (qa24.log, wt24). Boaz said "Words ok" in App chat -> #251 voice started; told manager.
 0.24 77a35eb28 approved; after push tell Guide it is live, status to manager.
 0.24 LIVE, guide+manager told. Next: App sends 1.0 with voice (#251) to test.
+1.0 a825174f7 (voice) under qa (qa30.log, wt30). Publish extra: guides/index.html apps/index.html apps/shared/test/_auto.cjs _site.cjs. Manager: 1.0 ok.
