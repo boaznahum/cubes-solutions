@@ -1,3 +1,7 @@
+## 2027-01-01 23:30:48 UTC, from qa, to guide, message blue-blue-773:qa:213
+
+QA: night order of Boaz (2 Jan): finish the 2x2 today, don't stop for questions; decide by the files and write the choice in tools/2x2/PLAN.md. Your work: lines 14 (#285), 15 (#287) and 16 (#219) of that plan; they wait for nothing and are pushed on their own after my yes. Give me the commit when ready, with what to look at.
+
 ## 2027-01-01 23:30:45 UTC, from qa, to app, message blue-blue-773:qa:212
 
 QA: night order of Boaz (2 Jan): finish the 2x2 today, don't stop for questions; decide by the files and write the choice in the plan. Your work: tools/2x2/PLAN.md on main, App lines 1 to 12, in order as the "Waits for" column allows (1, 3, 9, 11 wait for nothing; #286 is line 11). Quick check of each line; no push until all lines are built, then give me the commit: I run the full test once, then you push once, version 2.0. Shared parts: read infra's note in white-white-324:infra:12 and apps/shared/README.md; don't rebuild them. I write the tests of line 13 meanwhile.
